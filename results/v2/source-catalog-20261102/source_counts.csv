@@ -1,0 +1,12 @@
+dataset,count,unit,song_or_group_count,qualification,source
+MSRBench,3250,paired clip-conditions,250,"source clip labels, original songs unknown",results/v2/song-ids-20261102/clip_to_song.csv
+Challenge non-blind,125,paired vocal clips,,original songs unknown,results/v2/song-ids-20261102/official/challenge_metadata.jsonl
+Challenge streaming,16,paired vocal clips,,original songs unknown,results/v2/song-ids-20261102/official/challenge_metadata.jsonl
+RawStems,3889,raw vocal files,489,official archive directories; per-song audio rights require review,results/v2/song-ids-20261102/rawstems_vocal_tracks.csv
+RawStems synthetic,1000,paired vocal examples,,source songs unknown,results/v2/feasibility-20261102/msr_test_set.zip.members.json
+MoisesDB,235,vocal target UUIDs audited,235,benchmark subset; paper reports 240 total,results/v2/source-catalog-20261102/moises_vocal_ids.csv
+MedleyDB V1,,clips not enumerated,64,official subset with vocal metadata; audio access restricted,results/v2/source-catalog-20261102/medley_official_subset_ids.csv
+MedleyDB V2,,clips not enumerated,29,official subset with vocal metadata; rights/access review pending,results/v2/source-catalog-20261102/medley_official_subset_ids.csv
+MUSDB25,1100,raw entries under vocal-labelled stems,149,candidate metadata; transformed raws and labels need validation,results/v2/source-catalog-20261102/vocal_song_catalog.csv
+MUSDB18-HQ,150,full tracks with vocals.wav,150,"publisher count; processed targets, educational use",https://zenodo.org/records/3338373
+DSD100,100,full tracks with vocals stems,100,publisher count; overlaps MUSDB18 and original-source rights,https://sigsep.github.io/datasets/dsd100.html

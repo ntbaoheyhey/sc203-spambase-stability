@@ -58,6 +58,10 @@ def build():
             t = doc.add_table(rows=0, cols=len(values[0])); t.style = 'Light Shading Accent 1'
             t.autofit = False
             widths = [4.2, 3, 6.4, 3.2]
+            if values[0][0] == 'Contrast':
+                widths = [6.0, 2.7, 2.5, 5.6]
+            elif values[0][0] == 'Control':
+                widths = [5.0, 3.5, 3.5, 4.8]
             for j, data in enumerate(values):
                 cells = t.add_row().cells
                 pr = t.rows[-1]._tr.get_or_add_trPr(); pr.append(OxmlElement('w:cantSplit'))

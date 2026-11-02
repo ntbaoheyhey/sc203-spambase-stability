@@ -69,3 +69,8 @@ Có các nguồn tiềm năng để mở rộng thật, nhất là RawStems vớ
 MedleyDB với raw tracks. Cần license, raw-target provenance, đoạn cắt và
 manifest mới được commit trước xác nhận. Không trộn target đã xử lý của MSS
 vào endpoint khôi phục nguồn thô chỉ để đủ mẫu. Test hiện tại vẫn bị chặn.
+
+Kiểm tra độ phân giải kiểm định: với tối đa4 bài độc lập ở pilot non-blind,
+p nhỏ nhất của Wilcoxon exact hai phía là0,125 ngay cả khi mọi chênh lệch
+cùng dấu. Vì vậy không thể đạt alpha0,05, kể cả trước Holm. Đây là bound
+toán học (power_feasibility.json), không phải mô phỏng power đã đăng ký.

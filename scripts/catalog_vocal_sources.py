@@ -46,6 +46,9 @@ def main():
             'count_unit':'metadata song with explicit vocal label; no activity or raw-audio dry provenance validation'}
     url='https://raw.githubusercontent.com/moises-ai/moises-db/'+inventory['moisesdb']['revision']+'/benchmark/oracle4.csv'
     response=requests.get(url,timeout=35);response.raise_for_status();(OUT/'moises_oracle_header.txt').write_text('\n'.join(response.text.splitlines()[:3])+'\n')
+    benchmark_rows=list(csv.DictReader(response.text.splitlines()))
+    vocal_ids=sorted({r['track_id'] for r in benchmark_rows if r['stem']=='vocals'})
+    f=(OUT/'moises_vocal_ids.csv').open('w',newline='');w=csv.writer(f);w.writerow(['song_id','source_url','evidence']);w.writerows([i,url,'published benchmark has vocal target row'] for i in vocal_ids);f.close()
     summary['MoisesDB']={'published_songs':240,'benchmark_header':response.text.splitlines()[0],'benchmark_rows':len(response.text.splitlines())-1,'source_url':url,'audio_not_downloaded':True}
     summary['command']='python scripts/catalog_vocal_sources.py';summary['elapsed_seconds']=time.perf_counter()-start
     (OUT/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n');print(json.dumps(summary,ensure_ascii=False))

@@ -1,4 +1,5 @@
 """Evidence-based rubric audit. Missing evidence is FAIL, never a silent skip."""
+import argparse
 import csv
 import hashlib
 import json
@@ -15,6 +16,10 @@ def load(path, default=None):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--test-exit-code', type=int, default=-1)
+    parser.add_argument('--reproduce-exit-code', type=int, default=-1)
+    args = parser.parse_args()
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     names = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'], text=True).split('\0')
     matches = []
@@ -46,10 +51,10 @@ def main():
     records = []
     def add(key, passed, reason):
         records.append({'criterion': key, 'status': 'PASS' if passed else 'FAIL', 'evidence_or_reason': reason})
-    test_ok = 'passed' in log and 'All checks passed!' in log and 'FAILED' not in log
+    test_ok = args.test_exit_code == 0 and 'passed' in log and 'All checks passed!' in log and 'FAILED' not in log
     add('A1', test_ok and not matches and load('results/v2/verification/clean_environment.json').get('success') is True and load('.qa/ci_run.json').get('conclusion') == 'success' and load('.qa/ci_run.json').get('headSha') == commit,
         'Fresh local venv + make test + personal-path scan; independent Linux CI evidence required in .qa/ci_run.json')
-    add('A2', False, 'make reproduce regenerates numeric tables/figures from preserved per-clip CSVs; raw-audio inference not reproduced end-to-end. Numeric check=' + str(repro.get('numeric_tables_pass', False)))
+    add('A2', False, 'make reproduce regenerates numeric tables/figures from preserved per-clip CSVs; raw-audio inference not reproduced end-to-end. Numeric check=' + str(repro.get('numeric_tables_pass', False) and args.reproduce_exit_code == 0))
     add('A3', (ROOT/'environment.lock').is_file() and len(load('results/v2/integrity/data_checkpoint_manifest.json', [])) > 0,
         'environment.lock and SHA256 manifest for 47 data/checkpoint files')
     add('B1', False, 'Pilot song mapping unresolved (song-ids-20261102/split_check.json); proxy CI is not song-level')
@@ -74,7 +79,8 @@ def main():
     add('G2', (ROOT/'docs/BLOCKERS.md').is_file(), 'Failures retained unchanged; no relaxation of rubric')
     done = all(row['status'] == 'PASS' for row in records)
     result = {'commit': commit, 'status': 'DONE' if done else 'CHƯA DONE', 'criteria': records,
-              'evaluated_worktree': 'Audit includes working tree; commit must be recorded after final code commit'}
+              'command_exit_codes': {'make_test': args.test_exit_code, 'make_reproduce': args.reproduce_exit_code},
+              'evaluated_worktree': 'Audit includes working tree; final report records committed source head'}
     (ROOT/'.qa/final_check.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
     with (ROOT/'.qa/final_check.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, list(records[0])); writer.writeheader(); writer.writerows(records)

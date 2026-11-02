@@ -13,3 +13,6 @@
 Đọc scripts/final_check.sh để kiểm đủ rubric, không chỉ số test. Thiếu bằng chứng là FAIL. Báo cáo kết quả local tách khỏi CI; trạng thái CI cuối nằm trong mô tả PR/GitHub Checks, không suy từ việc YAML hợp lệ.
 
 Notebook đã kiểm AST 6 cell Python; bỏ lệnh tự chạy test và lượt cuối cũ, chưa thực thi GPU.
+
+Lượt tiếp tục: thêm test wiring thứ tự phục hồi, tổng30 test CPU. Báo cáo
+validation mới ở ORDER_VALIDATION.md; không dùng hash để suy song ID.

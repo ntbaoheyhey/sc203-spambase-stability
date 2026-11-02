@@ -57,7 +57,7 @@ make reproduce
 sh scripts/final_check.sh
 ```
 
-`make test` chạy 29 test, coverage mọi src, lint và hồi quy pilot; `make reproduce`
+`make test` chạy 30 test, coverage mọi src, lint và hồi quy pilot; `make reproduce`
 tái tạo bảng/hình từ CSV điểm đã lưu và phổ đo từ WAV cũ. Đây chưa phải tái lập
 raw-audio inference từ đầu (A2 vẫn FAIL). `final_check.sh` trả exit 1 khi còn FAIL.
 Song ID và nguồn mở rộng: [SONG_IDS](docs/SONG_IDS.md), [VOCAL_SOURCES](docs/VOCAL_SOURCES.md).

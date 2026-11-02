@@ -8,6 +8,7 @@ test:
 
 reproduce:
 	$(PYTHON) scripts/reproduce.py --out .qa/reproduced
+	$(PYTHON) scripts/analyze_order_validation.py --out .qa/order-validation
 	$(PYTHON) scripts/compare_reproduction.py
 
 final-check:

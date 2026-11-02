@@ -6,6 +6,8 @@ SC203 Scientific Methods · Bảo, Thảo Anh, Nhật · 2 tháng 11 năm 2026
 
 Pilot dùng checkpoint có sẵn trên CPU, không huấn luyện. Validation có trung bình full−base = −1,30 dB SI-SDR, chỉ 4/12 clip tăng; ca xấu nhất 215_DT0 giảm −11,4 dB. Test tăng +0,136 dB, là mức tăng nhỏ; endpoint H2 non-blind +0,178 dB chưa đạt ngưỡng thực dụng +0,5 dB. Chỉ 4 clip mỗi điều kiện nên kết quả là thăm dò. Khoảng 95% trên proxy validation toàn tập là [−3,376411; +0,017283] dB, chứa 0: không phân biệt được hiệu ứng ở cấp proxy. Chưa có mapping bài hát để suy luận ở cấp bài. Demo xuất tám tệp nhưng keyboards gần im lặng. Nghiên cứu mở rộng ở trạng thái CHƯA DONE; chưa mở test xác nhận, chưa chạy GPU notebook. Nguồn: paired_differences.csv và statistics.csv trong results/v2/pilot-reanalysis, tạo từ hai scores.csv pilot gốc.
 
+Lượt bổ sung đã chạy ba đồ thị đảo trên đúng 12 clip validation, kiểm tra official song metadata và positive control keyboards; đây vẫn là thăm dò, không phải test xác nhận.
+
 ## Giới thiệu và câu hỏi nghiên cứu
 
 Music Source Restoration ước lượng các nguồn thô từ một bản phối đã qua xử lý hoặc suy hao [1]. Quá trình xử lý có mất thông tin, vì vậy không thể bảo đảm khôi phục chính xác từng tệp ban đầu. Hệ thống X-LANCE cung cấp chuỗi khử nhiễu, tách nguồn và khử vang vocals [2]; cách tổ chức mô-đun cũng là động cơ của Restore Separate Restore [3]. Chúng tôi hỏi điều kiện nào khiến phục hồi trước hoặc sau tách nguồn có ích, theo loại nhiễu, mức vang, nhạc cụ và SNR đầu vào.
@@ -18,7 +20,7 @@ Music Source Restoration ước lượng các nguồn thô từ một bản ph�
 - H2: full−base cải thiện có ích ít nhất +0,5 dB. Pilot non-blind không đạt ngưỡng theo trung bình +0,178211 dB; CI proxy [ +0,039558; +0,374437 ] dB không thay thế xác nhận ở cấp bài. Trạng thái xác nhận: không kết luận được, chưa chạy test mới.
 - H3: một gate chọn trên validation tránh giảm chất lượng so với luôn full mà không kém base. Chưa chọn gate, chưa có CI hoặc test xác nhận; không kết luận được.
 
-Đăng ký trước nghiên cứu mới đã được commit tại 08a689b trước mọi xác nhận. Điểm pilot đã được xem trước mốc đó; mọi phân tích trong báo cáo này là hồi cứu. Không trình bày lại pilot như một thí nghiệm đã đăng ký trước. PREREGISTRATION.md khóa lưới gate dựa trên LSD giữa mixture và đầu ra denoise; gate không được xem target khi áp dụng. Kế hoạch này chưa được kiểm thử bằng dữ liệu xác nhận.
+Đăng ký trước nghiên cứu mới đã được commit tại 08a689b trước mọi xác nhận. Điểm pilot đã được xem trước mốc đó; các phân tích lại pilot là hồi cứu. Ablation mới là validation thăm dò theo bổ sung đã commit trước suy luận. Không trình bày lại pilot như một thí nghiệm đã đăng ký trước. PREREGISTRATION.md khóa lưới gate dựa trên LSD giữa mixture và đầu ra denoise; gate không được xem target khi áp dụng. Kế hoạch này chưa được kiểm thử bằng dữ liệu xác nhận.
 
 ## Phương pháp
 
@@ -28,7 +30,7 @@ SI-SDR zero-mean dùng một hệ số chiếu chung cho stereo [6]; metric bổ
 
 Validation gồm bốn source clip lặp qua DT0, DT4, DT6. Test gồm bốn non-blind và bốn streaming. Thống kê mới tính chênh lệch từng clip, trung bình trong proxy group, rồi bootstrap cả group 10.000 lần [10]. Các seed 203, 1203, 2203 chỉ kiểm độ nhạy Monte Carlo, không phải ba lần suy luận. Wilcoxon hai phía trên trung bình nhóm [11], Holm trên toàn family 28 contrast hồi cứu [12], triển khai với SciPy [13]. Mean/median dB, paired dz, rank-biserial, tỷ lệ tăng và leave-one-proxy-group-out đều có trong statistics.csv. Không gọi các phép này là CI hay leave-one-song-out khi chưa xác minh ID bài.
 
-Pilot hiện chỉ có hai trục ablation denoise/dereverb. Trục vị trí đảo và moderator nhạc cụ chưa chạy. Phân tích công suất trước test cần các bài độc lập và chưa thực hiện; không thay bằng observed power từ test đã xem.
+Pilot hiện chỉ có hai trục ablation denoise/dereverb. Trục vị trí đảo đã chạy trong bổ sung validation bên dưới; moderator nhạc cụ chưa chạy. Phân tích công suất trước test cần các bài độc lập và chưa thực hiện; không thay bằng observed power từ test đã xem.
 
 ## Kết quả thăm dò
 
@@ -56,7 +58,7 @@ Hình 2. Test pilot có bảy trong tám clip tăng nhưng độ lớn nhỏ. Kh
 
 ## Phân tích thất bại
 
-Chỉ một ca full−base giảm hơn 3 dB trong pilot: 215_DT0, −11,445084 dB. Trường hợp này được giữ nguyên, không sửa âm thanh. Welch PSD đo từ ba WAV target/base/full đã lưu dùng chung trục và đơn vị dBFS/Hz; hash tệp đầu vào ghi trong failure-audit/provenance.json. Phổ full suy giảm ở nhiều vùng so với target, đặc biệt các vùng ngoài dải trung. Đây là bằng chứng về thay đổi phổ, không đủ để phân biệt mất thành phần hữu ích, sai pha, khác căn chỉnh hay tác động riêng của denoise/dereverb. Chưa có thí nghiệm cơ chế để chọn một nguyên nhân chắc chắn.
+Chỉ một ca full−base giảm hơn 3 dB trong pilot: 215_DT0, −11,445084 dB. Trường hợp này được giữ nguyên, không sửa âm thanh. Welch PSD đo từ ba WAV target/base/full đã lưu dùng chung trục và đơn vị dBFS/Hz; hash tệp đầu vào ghi trong failure-audit/provenance.json. Phổ full suy giảm ở nhiều vùng so với target, đặc biệt các vùng ngoài dải trung. Đây là bằng chứng về thay đổi phổ, không đủ để phân biệt mất thành phần hữu ích, sai pha, khác căn chỉnh hay tác động riêng của denoise/dereverb. Phần bổ sung đối chiếu các nhánh và chỉ ra bước dereverb đi cùng mức giảm; cơ chế âm học sâu hơn chưa được xác nhận.
 
 ![Phổ của ca giảm mạnh nhất](../results/v2/pilot-reanalysis/215_DT0_spectrum.png)
 
@@ -68,7 +70,56 @@ Demo chỉ có một bản phối thật, chưa đủ ba bản phối theo rubri
 
 Mẫu chỉ 4 clip mỗi điều kiện. Metadata challenge không có song_id; validation ID cũng chưa xác minh bài gốc. Audit nguồn công khai tìm được 125 vocals non-blind và chỉ 16 vocals streaming có target. Vì vậy chưa đạt 30 clip và 15 bài mỗi điều kiện hay chứng minh không rò bài giữa hai split. RawStems có tên bài nhưng X-LANCE công bố đã học RawStems; chưa có danh sách đầy đủ để kiểm contamination. Dùng một tập RawStems mới với suy hao tổng hợp là nghiên cứu khác và phải công khai phạm vi trước khi chạy.
 
-Chỉ CPU inference pilot; GPU notebook chưa chạy. Không huấn luyện hoặc đổi checkpoint. Tests integration dùng FakeStore để kiểm logic, không chứng minh chất lượng mạng. make reproduce tạo lại bảng và hình từ điểm CSV và phổ đã đo; chưa tái chạy toàn pipeline từ raw audio/checkpoint nên A2 còn FAIL. Các giới hạn này không thể khắc phục bằng thêm bootstrap hay nhân bản clip. Chưa chạy gate, power theo bài, thứ tự đảo, đánh giá nhạc cụ mở rộng hoặc nghiên cứu nghe có hệ thống.
+Pilot và ablation đảo tiếp theo chạy CPU; GPU notebook chưa chạy. Không huấn luyện hoặc đổi checkpoint. Tests integration dùng FakeStore để kiểm logic, không chứng minh chất lượng mạng. make reproduce tạo lại bảng và hình từ điểm CSV và phổ đã đo; chưa tái chạy toàn pipeline từ raw audio/checkpoint nên A2 còn FAIL. Các giới hạn này không thể khắc phục bằng thêm bootstrap hay nhân bản clip. Chưa chạy gate, power theo bài, đánh giá nhạc cụ mở rộng hoặc nghiên cứu nghe có hệ thống; thứ tự đảo đã chạy ở bổ sung validation.
+
+## Bổ sung kiểm tra ID và nguồn dữ liệu
+
+Lượt tiếp tục đã trích ID từ thư mục Artist|Title của RawStems và official roster MSRKit, không suy từ hash audio. Sáu archive hiện có 489 thư mục bài chứa 3889 raw vocal tracks; roster ghi 444 train và 49 test, archive đối chiếu được 440 train và đủ 49 test, không trùng ID chính thức. Tuy nhiên 20 dòng pilot vẫn chưa ánh xạ về bài gốc. Kiểm tra disjoint trả FAIL vì missing IDs, không báo hai tập rỗng là không trùng. Test xác nhận chưa mở. Nguồn: results/v2/song-ids-20261102/pilot_clip_to_song.csv và rawstems_vocal_tracks.csv; docs/SONG_IDS.md ghi URL và lệnh.
+
+Nguồn mở rộng đã kiểm kê gồm 3.250 cặp MSRBench vocals (250 source clips qua 13 điều kiện); 141 challenge vocals có target; 1.000 synthetic vocals pairs trong RawStems; 489 bài RawStems gốc; 235 UUID vocals MoisesDB từ benchmark chính thức; 150 tracks MUSDB18-HQ theo release; 64 vocal songs MedleyDB V1 và 29 V2 theo metadata/roster; 149 metadata vocals MUSDB25. Không cộng các nguồn trùng bài và không coi processed MSS stems là dry MSR ground truth. License/khả năng truy cập/giới hạn từng nguồn ở docs/VOCAL_SOURCES.md và source-catalog-20261102/vocal_song_catalog.csv. Chưa đủ 15 bài xác minh cho cohort hiện tại. Power mô phỏng theo bài chưa chạy; với tối đa 4 bài của pilot non-blind, p nhỏ nhất của Wilcoxon exact hai phía là 0,125 nên không thể đạt alpha 0,05 ngay cả trước Holm. Đây là giới hạn độ phân giải kiểm định, không phải N_power được ước lượng từ test.
+
+## Bổ sung ablation đảo thứ tự đã chạy
+
+Đã chạy 36 output CPU mới trên đủ 12 validation clips: D(S(x)), S(R(x)), D(S(R(x))). Đối chứng base/pre/post/full dùng 48 WAV pilot đã lưu, tính lại SI-SDR khớp số cũ trong 1e-6. Commit giao thức trước inference là 20bd693; checkpoint, chunk 5 s, overlap 50%, fp32, 4 threads và guard 10 dB giữ nguyên. R trên mixture là stress test ngoài phân phối của dereverb vocals. Không chạy test, không chọn nhánh theo điểm để thay cấu hình xác nhận.
+
+Bảng 2. Chênh lệch SI-SDR của mọi contrast đã khai báo, đơn vị dB; mean theo 12 clip, không phải 12 bài. Source: order-validation-20261102/analysis/summary.csv.
+
+| Contrast | Mean dB | Clip tăng | Min đến max dB |
+|---|---:|---:|---|
+| denoise_after-pre | -0.011322 | 3/12 | [-0.070210, +0.017906] |
+| dereverb_before-post | +0.105257 | 2/12 | [-0.789914, +3.822802] |
+| reverse_full-full | +0.093641 | 4/12 | [-0.826360, +3.795057] |
+| denoise_after-base | -0.003991 | 4/12 | [-0.014335, +0.004103] |
+| dereverb_before-base | -1.202471 | 0/12 | [-7.636108, +0.000000] |
+| reverse_full-base | -1.206893 | 2/12 | [-7.650027, +0.004103] |
+
+![Ablation đảo thứ tự](../results/v2/order-validation-20261102/analysis/order_changes.png)
+
+Hình 4. Ba contrast thứ tự trên từng clip validation; trục ngang Δ SI-SDR dB, trục dọc ID clip. Không suy luận significance theo bài khi IDs chưa xác minh. Nguồn: analysis/paired_deltas.csv.
+
+Reverse_full so với full có mean +0,093641 dB nhưng median −0,026464 dB và chỉ 4/12 clip tăng; so với base vẫn −1,206893 dB, chỉ 2/12 tăng. Không coi đây là cải tiến tổng quát. Guard kích hoạt ở cả bốn DT4 trong nhánh R trước tách; post/full gốc cũng bật guard trên bốn DT4. R bị bỏ qua, nên điểm bằng nhau không chứng minh hai thứ tự tương đương khi dereverb thực sự chạy. Nguồn: timings.csv và scores.csv của validation.
+
+## Bổ sung nguyên nhân ca xấu và kiểm tra keyboards
+
+Phân rã 215_DT0: pre−base chỉ −0,006648 dB, post−base−11,458911 dB, full−pre−11,438436 dB. Với clip này, mức giảm đi cùng dereverb sau tách, không phải denoise trước tách. Zero-lag correlation giảm 0,150355→0,040688; năng lượng chiếu target giảm 241,689→3,186 mạnh hơn phần dư 10449,404→1921,092. SNR tăng 4,901932 dB và LSD giảm 0,140430 dB, nên không diễn giải thành chất lượng nghe giảm tương ứng. RMS giảm 7,447543 dB dưới guard 10 dB nên guard không kích hoạt. Dải 2–8 kHz và 8–22,05 kHz bị suy giảm công suất/tương quan pha. Đây là bằng chứng về module và waveform, chưa phân biệt chắc mất backing vocals với thay đổi room/phase; không shift tín hiệu hoặc sửa metric. Nguồn: failure-diagnostics-20261102/contrasts.csv, metrics.csv, bands.csv.
+
+Upstream hỗ trợ keyboards: ans.py chọn key_mss, config target_stem Kbs và code chuyển head index 5. Positive control validation chọn trước filename đầu tiên, Keyboards/target/0.flac, có tín hiệu. Đã chạy trực tiếp key_mss và denoise→key_mss, không thay file demo.
+
+Bảng 3. Keyboard control validation, SI-SDR dB và RMS dBFS; target tự so với nó chỉ là mốc phép đo, không phải model. Source: keyboards-control-20261102/measurements.csv.
+
+| Control | RMS dBFS | SI-SDR dB | Peak |
+|---|---:|---:|---:|
+| target | -28.600192 | Không áp dụng | 0.28411630 |
+| direct_key | -23.467943 | -5.242081 | 0.48927611 |
+| denoise_then_key | -23.476236 | -5.233779 | 0.48920405 |
+
+Mẫu đối chứng tạo output không im lặng, nhưng SI-SDR trực tiếp −5,242081 dB và sau denoise −5,233779 dB vẫn âm. Điều này chứng minh adapter không luôn trả im lặng; không chứng minh chất lượng phục hồi đã đạt.
+
+Chưa có reference keyboards được xác minh cho chính demo nb_Vocals_054. Kiểm 189 keyboard-mixture LFS entries không tìm thấy encoded file trùng input; chỉ dùng cho exact-file lookup, không suy song ID. Không loại trừ cùng PCM khác encoding. Control không chứng minh keyboards vắng mặt hay phục hồi đúng trong demo. Keyboards demo vẫn −102,309422 dBFS và giới hạn này chưa giải quyết.
+
+## Trạng thái thực hiện sau bổ sung
+
+ĐÃ CHẠY: đối chiếu metadata/roster/license, 12 clip đảo thứ tự CPU, diagnostic 215_DT0 và keyboard validation control, tests/lint/coverage, cập nhật bảng/hình. BỊ CHẶN: song identity của cohort hiện tại và xác nhận không trùng bài; test xác nhận chỉ được mở khi mục này PASS cùng các điều kiện prereg. CHƯA CHẠY: test xác nhận, gate fit/eval theo bài, power mô phỏng theo bài, GPU notebook, train/fine-tune, ba demo và nghiên cứu nghe. Không tuyên bố DONE khi final_check còn FAIL.
 
 ## Kết luận
 

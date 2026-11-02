@@ -32,7 +32,7 @@ def main():
                 'mean_delta_db':float(np.mean(v)),'median_delta_db':float(np.median(v)),'minimum_delta_db':min(v),'maximum_delta_db':max(v),
                 'improved_clips':sum(x>0 for x in v),'failed_below_minus3':sum(x < -3 for x in v),'inference':'exploratory_only_song_ids_unverified'})
     write_csv(out/'paired_deltas.csv',deltas);write_csv(out/'summary.csv',summaries)
-    fig,axes=plt.subplots(1,3,figsize=(13,5),layout='constrained')
+    fig,axes=plt.subplots(3,1,figsize=(8,7.4),layout='constrained')
     for ax,contrast in zip(axes,['denoise_after-pre','dereverb_before-post','reverse_full-full']):
         rr=[r for r in deltas if r['contrast']==contrast];v=[r['delta_si_sdr_db'] for r in rr]
         ax.barh([r['clip_id'] for r in rr],v,color=['#a34b37' if x<0 else '#28706a' for x in v]);ax.axvline(0,color='black',linewidth=.8)
