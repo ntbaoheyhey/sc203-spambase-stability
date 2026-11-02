@@ -1,3 +1,15 @@
+# Trạng thái sau lần tiếp tục ngày 2026-11-02
+
+Mục xác nhận song ID của cohort hiện tại vẫn FAIL; chi tiết docs/SONG_IDS.md.
+Đã tìm official RawStems train/test names và kiểm archive (440 train +49 test
+có vocals, không trùng ID); không dùng kết quả đó để gán ID giả cho MSRBench
+hay challenge. Danh mục mở rộng: docs/VOCAL_SOURCES.md. Metadata không đủ
+là lý do khóa test xác nhận, không chặn ablation validation người dùng đã
+cho phép. Lượt đảo thứ tự và chẩn đoán mới báo ở docs/ORDER_VALIDATION.md,
+docs/FAILURE_215_DT0.md, docs/KEYBOARDS_CONTROL.md sau khi chạy đủ.
+
+---
+
 # Giới hạn đã kiểm tra và điều kiện để tiếp tục xác nhận
 
 Trạng thái nghiên cứu mở rộng: **CHƯA DONE**. Dừng mở test xác nhận theo cổng dữ liệu đã đăng ký; không hạ rubric.

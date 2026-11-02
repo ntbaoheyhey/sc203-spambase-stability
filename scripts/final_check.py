@@ -47,15 +47,15 @@ def main():
     def add(key, passed, reason):
         records.append({'criterion': key, 'status': 'PASS' if passed else 'FAIL', 'evidence_or_reason': reason})
     test_ok = 'passed' in log and 'All checks passed!' in log and 'FAILED' not in log
-    add('A1', test_ok and not matches and load('results/v2/verification/clean_environment.json').get('success') is True and load('.qa/ci_run.json').get('conclusion') == 'success',
+    add('A1', test_ok and not matches and load('results/v2/verification/clean_environment.json').get('success') is True and load('.qa/ci_run.json').get('conclusion') == 'success' and load('.qa/ci_run.json').get('headSha') == commit,
         'Fresh local venv + make test + personal-path scan; independent Linux CI evidence required in .qa/ci_run.json')
     add('A2', False, 'make reproduce regenerates numeric tables/figures from preserved per-clip CSVs; raw-audio inference not reproduced end-to-end. Numeric check=' + str(repro.get('numeric_tables_pass', False)))
     add('A3', (ROOT/'environment.lock').is_file() and len(load('results/v2/integrity/data_checkpoint_manifest.json', [])) > 0,
         'environment.lock and SHA256 manifest for 47 data/checkpoint files')
-    add('B1', False, 'No verified song mapping; proxy bootstrap/Holm is exploratory, not song-level CI')
+    add('B1', False, 'Pilot song mapping unresolved (song-ids-20261102/split_check.json); proxy CI is not song-level')
     add('B2', False, 'CI interpretation stated; prospective power simulation not run with verified independent songs')
     add('B3', False, '3 bootstrap seeds + leave-one-proxy-group-out executed; not leave-one-song-out or 3 stochastic inference repetitions')
-    add('C1', False, 'Software rejects missing song IDs; actual manifests cannot prove disjoint songs')
+    add('C1', False, 'Official RawStems roster disjoint, but current 20 pilot rows lack original song IDs; C1 remains unverified')
     add('C2', False, 'Preregistration committed at 08a689b before confirmation, but no confirmatory run log exists')
     add('C3', False, 'Confirmatory test not consumed; exclusive-receipt unit test is not an executed locked evaluation')
     add('D1', qa.get('all_pages_visually_reviewed') is True and qa.get('document_sha256') == hashlib.sha256((ROOT/'report/Bao_cao_SC203_MSR.docx').read_bytes()).hexdigest() and all(s in report for s in ['Tóm tắt','Giới thiệu','Giả thuyết','Phương pháp','Kết quả','Phân tích thất bại','Hạn chế','Kết luận']),
@@ -67,7 +67,7 @@ def main():
     add('D5', len(refs) >= 12 and all(r.get('verified') for r in refs), f'{sum(r.get("verified",False) for r in refs)}/{len(refs)} references existence verified')
     add('E1', False, 'Only one real demo mixture; keyboards near-silent. No fabricated 3-mixture claim')
     key = next((r for r in demo.get('stems', []) if r['stem'] == 'keyboards'), {})
-    add('E2', key.get('non_silent') is False and 'keyboards' in report, 'Keyboards RMS/peak documented, unresolved source-quality limitation')
+    add('E2', key.get('non_silent') is False and 'keyboards' in report, 'Demo keyboards RMS/peak documented; validation positive-control result separate; demo source identity unresolved')
     add('F1', test_ok and coverage >= 80, f'All src included: {coverage:.4f}% statement coverage; lint E9/F')
     add('F2', test_ok and (ROOT/'tests/test_research.py').is_file(), 'Regression checks original pilot numbers and 17 byte-preserved files')
     add('G1', sum(line.startswith('| R') for line in red.splitlines()) >= 10, 'At least 10 threats with observed checks and unresolved issues')

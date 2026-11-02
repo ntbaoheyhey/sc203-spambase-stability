@@ -60,6 +60,8 @@ sh scripts/final_check.sh
 `make test` chạy 29 test, coverage mọi src, lint và hồi quy pilot; `make reproduce`
 tái tạo bảng/hình từ CSV điểm đã lưu và phổ đo từ WAV cũ. Đây chưa phải tái lập
 raw-audio inference từ đầu (A2 vẫn FAIL). `final_check.sh` trả exit 1 khi còn FAIL.
+Song ID và nguồn mở rộng: [SONG_IDS](docs/SONG_IDS.md), [VOCAL_SOURCES](docs/VOCAL_SOURCES.md).
+Ablation đảo: [ORDER_VALIDATION](docs/ORDER_VALIDATION.md); chẩn đoán [215_DT0](docs/FAILURE_215_DT0.md).
 Các output mới ở `results/v2/<run_id>/`; kết quả tạm tái lập ở `.qa/`.
 Không chạy lại test để chọn gate. Bootstrap theo proxy group chỉ là thăm dò.
 
