@@ -1,0 +1,527 @@
+[
+  {
+    "key": "msr",
+    "url": "https://arxiv.org/abs/2505.21827",
+    "resolved_url": "https://arxiv.org/abs/2505.21827",
+    "status": 200,
+    "sha256": "7dcda51557c2c70d8dc187d732622222062c507bbbe2c3a5bb1481c1ba84b083",
+    "elapsed_seconds": 0.14946249999775318,
+    "title": "Music Source Restoration",
+    "abstract": "We introduce Music Source Restoration (MSR), a novel task addressing the gap between idealized source separation and real-world music production. Current Music Source Separation (MSS) approaches assume mixtures are simple sums of sources, ignoring signal degradations employed during music production like equalization, compression, and reverb. MSR models mixtures as degraded sums of individually degraded sources, with the goal of recovering original, undegraded signals. Due to the lack of data for MSR, we present RawStems, a dataset annotation of 578 songs with unprocessed source signals organized into 8 primary and 17 secondary instrument groups, totaling 354.13 hours. To the best of our knowledge, RawStems is the first dataset that contains unprocessed music stems with hierarchical categories. We consider spectral filtering, dynamic range compression, harmonic distortion, reverb and lossy codec as possible degradations, and establish U-Former as a baseline method, demonstrating the feasibility of MSR on our dataset. We release the RawStems dataset annotations, degradation simulation pipeline, training code and pre-trained models to be publicly available.",
+    "authors": [
+      "Zang, Yongyi",
+      "Dai, Zheqi",
+      "Plumbley, Mark D.",
+      "Kong, Qiuqiang"
+    ],
+    "year": "2025",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "xlance",
+    "url": "https://arxiv.org/abs/2602.09042",
+    "resolved_url": "https://arxiv.org/abs/2602.09042",
+    "status": 200,
+    "sha256": "1d375c5e42d7c146e5d898f02d8f35bf0d7a292a6412f116add8c70fa3fc7fb2",
+    "elapsed_seconds": 0.14294487499864772,
+    "title": "The SJTU X-LANCE Lab System for MSR Challenge 2025",
+    "abstract": "This report describes the system submitted to the music source restoration (MSR) Challenge 2025. Our approach is composed of sequential BS-RoFormers, each dealing with a single task including music source separation (MSS), denoise and dereverb. To support 8 instruments given in the task, we utilize pretrained checkpoints from MSS community and finetune the MSS model with several training schemes, including (1) mixing and cleaning of datasets; (2) random mixture of music pieces for data augmentation; (3) scale-up of audio length. Our system achieved the first rank in all three subjective and three objective evaluation metrics, including an MMSNR score of 4.4623 and an FAD score of 0.1988. We have open-sourced all the code and checkpoints at this https URL .",
+    "authors": [
+      "Zhu, Jinxuan",
+      "Qiu, Hao",
+      "Zhu, Haina",
+      "Yu, Jianwei",
+      "Yu, Kai",
+      "Chen, Xie"
+    ],
+    "year": "2026",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "restoreseparate",
+    "url": "https://arxiv.org/abs/2610.08284",
+    "resolved_url": "https://arxiv.org/abs/2610.08284",
+    "status": 200,
+    "sha256": "a5d413cd7d2c667a2e724c9232abf90fc1730aa4775515b6a2ad148951a86b65",
+    "elapsed_seconds": 0.15395316699869,
+    "title": "Restore, Separate, Restore: A Modular Framework for Music Source Restoration",
+    "abstract": "Music Source Restoration (MSR) seeks to recover original, unprocessed instrument stems from mixed, mastered, and possibly degraded recordings. Unlike conventional source separation, which treats the mixture as a linear sum of clean sources, MSR must additionally invert nonlinear production effects, such as equalization and compression, and transmission-related degradations, such as codec artifacts. We propose a three-stage framework built around this distinction: (1) a mixture restoration model that addresses degradation before separation, (2) a single model that separates the restored mixture into eight target stems (vocals, guitars, keyboards, synthesizers, bass, drums, percussion, and orchestra), and (3) stem-specific restoration experts fine-tuned on the separator's own residual artifacts. Each stage improves restoration quality over the previous one on the MSR Challenge test set. We release code and models to support future research in MSR at this https URL .",
+    "authors": [
+      "Morocutti, Tobias",
+      "Karystinaios, Emmanouil",
+      "Widmer, Gerhard"
+    ],
+    "year": "2026",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "msrbench",
+    "url": "https://arxiv.org/abs/2510.10995",
+    "resolved_url": "https://arxiv.org/abs/2510.10995",
+    "status": 200,
+    "sha256": "1eb7f3c98423e452b14a43d86d854f96125fc5750fa5db5a2e395d162ebb9a47",
+    "elapsed_seconds": 0.3934663750042091,
+    "title": "MSRBench: A Benchmarking Dataset for Music Source Restoration",
+    "abstract": "Music Source Restoration (MSR) extends source separation to realistic settings where signals undergo production effects (equalization, compression, reverb) and real-world degradations, with the goal of recovering the original unprocessed sources. Existing benchmarks cannot measure restoration fidelity: synthetic datasets use unprocessed stems but unrealistic mixtures, while real production datasets provide only already-processed stems without clean references. We present MSRBench, the first benchmark explicitly designed for MSR evaluation. MSRBench contains raw stem-mixture pairs across eight instrument classes, where mixtures are produced by professional mixing engineers. These raw-processed pairs enable direct evaluation of both separation accuracy and restoration fidelity. Beyond controlled studio conditions, the mixtures are augmented with twelve real-world degradations spanning analog artifacts, acoustic environments, and lossy codecs. Baseline experiments with U-Net and BSRNN achieve SI-SNR of -37.8 dB and -23.4 dB respectively, with perceptual quality (FAD CLAP) around 0.7-0.8, demonstrating substantial room for improvement and the need for restoration-specific architectures.",
+    "authors": [
+      "Zang, Yongyi",
+      "Hai, Jiarui",
+      "Ge, Wanying",
+      "Kong, Qiuqiang",
+      "Dai, Zheqi",
+      "Wang, Helin",
+      "Mitsufuji, Yuki",
+      "Plumbley, Mark D."
+    ],
+    "year": "2025",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "challenge",
+    "url": "https://arxiv.org/abs/2601.04343",
+    "resolved_url": "https://arxiv.org/abs/2601.04343",
+    "status": 200,
+    "sha256": "6544960b80e67bb67ae58d7bfffd10e2785e84f953ee2fc93c998c5ddcfe0772",
+    "elapsed_seconds": 0.16744916699826717,
+    "title": "Summary of The Inaugural Music Source Restoration Challenge",
+    "abstract": "Music Source Restoration (MSR) aims to recover original, unprocessed instrument stems from professionally mixed and degraded audio, requiring the reversal of both production effects and real-world degradations. We present the inaugural MSR Challenge, which features objective evaluation on studio-produced mixtures using Multi-Mel-SNR, Zimtohrli, and FAD-CLAP, alongside subjective evaluation on real-world degraded recordings. Five teams participated in the challenge. The winning system achieved 4.46 dB Multi-Mel-SNR and 3.47 MOS-Overall, corresponding to relative improvements of 91% and 18% over the second-place system, respectively. Per-stem analysis reveals substantial variation in restoration difficulty across instruments, with bass averaging 4.59 dB across all teams, while percussion averages only 0.29 dB. The dataset, evaluation protocols, and baselines are available at this https URL .",
+    "authors": [
+      "Zang, Yongyi",
+      "Hai, Jiarui",
+      "Ge, Wanying",
+      "Kong, Qiuqiang",
+      "Dai, Zheqi",
+      "Wang, Helin",
+      "Mitsufuji, Yuki",
+      "Plumbley, Mark D."
+    ],
+    "year": "2026",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "sisdr",
+    "url": "https://arxiv.org/abs/1811.02508",
+    "resolved_url": "https://arxiv.org/abs/1811.02508",
+    "status": 200,
+    "sha256": "173df61be25f09afa750b38cce1a5bbf70afae5d014adfc7bdeb3bc1a901ec3b",
+    "elapsed_seconds": 0.1746857079997426,
+    "title": "SDR - half-baked or well done?",
+    "abstract": "In speech enhancement and source separation, signal-to-noise ratio is a ubiquitous objective measure of denoising/separation quality. A decade ago, the BSS_eval toolkit was developed to give researchers worldwide a way to evaluate the quality of their algorithms in a simple, fair, and hopefully insightful way: it attempted to account for channel variations, and to not only evaluate the total distortion in the estimated signal but also split it in terms of various factors such as remaining interference, newly added artifacts, and channel errors. In recent years, hundreds of papers have been relying on this toolkit to evaluate their proposed methods and compare them to previous works, often arguing that differences on the order of 0.1 dB proved the effectiveness of a method over others. We argue here that the signal-to-distortion ratio (SDR) implemented in the BSS_eval toolkit has generally been improperly used and abused, especially in the case of single-channel separation, resulting in misleading results. We propose to use a slightly modified definition, resulting in a simpler, more robust measure, called scale-invariant SDR (SI-SDR). We present various examples of critical failure of the original SDR that SI-SDR overcomes.",
+    "authors": [
+      "Roux, Jonathan Le",
+      "Wisdom, Scott",
+      "Erdogan, Hakan",
+      "Hershey, John R."
+    ],
+    "year": "2018",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "bsroformer",
+    "url": "https://arxiv.org/abs/2309.02612",
+    "resolved_url": "https://arxiv.org/abs/2309.02612",
+    "status": 200,
+    "sha256": "0ac4dcf2a2dd93a01d2eb77087c3b51e8315384da9cc9158b4368934912272f7",
+    "elapsed_seconds": 0.21319620800204575,
+    "title": "Music Source Separation with Band-Split RoPE Transformer",
+    "abstract": "Music source separation (MSS) aims to separate a music recording into multiple musically distinct stems, such as vocals, bass, drums, and more. Recently, deep learning approaches such as convolutional neural networks (CNNs) and recurrent neural networks (RNNs) have been used, but the improvement is still limited. In this paper, we propose a novel frequency-domain approach based on a Band-Split RoPE Transformer (called BS-RoFormer). BS-RoFormer relies on a band-split module to project the input complex spectrogram into subband-level representations, and then arranges a stack of hierarchical Transformers to model the inner-band as well as inter-band sequences for multi-band mask estimation. To facilitate training the model for MSS, we propose to use the Rotary Position Embedding (RoPE). The BS-RoFormer system trained on MUSDB18HQ and 500 extra songs ranked the first place in the MSS track of Sound Demixing Challenge (SDX23). Benchmarking a smaller version of BS-RoFormer on MUSDB18HQ, we achieve state-of-the-art result without extra training data, with 9.80 dB of average SDR.",
+    "authors": [
+      "Lu, Wei-Tsung",
+      "Wang, Ju-Chiang",
+      "Kong, Qiuqiang",
+      "Hung, Yun-Ning"
+    ],
+    "year": "2023",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "htdemucs",
+    "url": "https://arxiv.org/abs/2211.08553",
+    "resolved_url": "https://arxiv.org/abs/2211.08553",
+    "status": 200,
+    "sha256": "c8ecbf010ef74214c6643b232904a7ed5998b23ad53a65603f23bbc673fe8207",
+    "elapsed_seconds": 0.13611029199819313,
+    "title": "Hybrid Transformers for Music Source Separation",
+    "abstract": "A natural question arising in Music Source Separation (MSS) is whether long range contextual information is useful, or whether local acoustic features are sufficient. In other fields, attention based Transformers have shown their ability to integrate information over long sequences. In this work, we introduce Hybrid Transformer Demucs (HT Demucs), an hybrid temporal/spectral bi-U-Net based on Hybrid Demucs, where the innermost layers are replaced by a cross-domain Transformer Encoder, using self-attention within one domain, and cross-attention across domains. While it performs poorly when trained only on MUSDB, we show that it outperforms Hybrid Demucs (trained on the same data) by 0.45 dB of SDR when using 800 extra training songs. Using sparse attention kernels to extend its receptive field, and per source fine-tuning, we achieve state-of-the-art results on MUSDB with extra training data, with 9.20 dB of SDR.",
+    "authors": [
+      "Rouard, Simon",
+      "Massa, Francisco",
+      "Défossez, Alexandre"
+    ],
+    "year": "2022",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "moisesdb",
+    "url": "https://arxiv.org/abs/2307.15913",
+    "resolved_url": "https://arxiv.org/abs/2307.15913",
+    "status": 200,
+    "sha256": "41f641649cb5e7698b84f7c37da4a9d44d740271783e0c5326c20c7fcc0af23e",
+    "elapsed_seconds": 0.1134815420009545,
+    "title": "Moisesdb: A dataset for source separation beyond 4-stems",
+    "abstract": "In this paper, we introduce the MoisesDB dataset for musical source separation. It consists of 240 tracks from 45 artists, covering twelve musical genres. For each song, we provide its individual audio sources, organized in a two-level hierarchical taxonomy of stems. This will facilitate building and evaluating fine-grained source separation systems that go beyond the limitation of using four stems (drums, bass, other, and vocals) due to lack of data. To facilitate the adoption of this dataset, we publish an easy-to-use Python library to download, process and use MoisesDB. Alongside a thorough documentation and analysis of the dataset contents, this work provides baseline results for open-source separation models for varying separation granularities (four, five, and six stems), and discuss their results.",
+    "authors": [
+      "Pereira, Igor",
+      "Araújo, Felipe",
+      "Korzeniowski, Filip",
+      "Vogl, Richard"
+    ],
+    "year": "2023",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "demucs",
+    "url": "https://arxiv.org/abs/1909.01174",
+    "resolved_url": "https://arxiv.org/abs/1909.01174",
+    "status": 200,
+    "sha256": "64dfd3083e9931bc58907f272ad697755715c83413591c383da06e32f9a82b52",
+    "elapsed_seconds": 0.12900208299834048,
+    "title": "Demucs: Deep Extractor for Music Sources with extra unlabeled data remixed",
+    "abstract": "We study the problem of source separation for music using deep learning with four known sources: drums, bass, vocals and other accompaniments. State-of-the-art approaches predict soft masks over mixture spectrograms while methods working on the waveform are lagging behind as measured on the standard MusDB benchmark. Our contribution is two fold. (i) We introduce a simple convolutional and recurrent model that outperforms the state-of-the-art model on waveforms, that is, Wave-U-Net, by 1.6 points of SDR (signal to distortion ratio). (ii) We propose a new scheme to leverage unlabeled music. We train a first model to extract parts with at least one source silent in unlabeled tracks, for instance without bass. We remix this extract with a bass line taken from the supervised dataset to form a new weakly supervised training example. Combining our architecture and scheme, we show that waveform methods can play in the same ballpark as spectrogram ones.",
+    "authors": [
+      "Défossez, Alexandre",
+      "Usunier, Nicolas",
+      "Bottou, Léon",
+      "Bach, Francis"
+    ],
+    "year": "2019",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "hybrid",
+    "url": "https://arxiv.org/abs/2111.03600",
+    "resolved_url": "https://arxiv.org/abs/2111.03600",
+    "status": 200,
+    "sha256": "1862820011e3538a7aaf81d9ab4a78b7e3d5040a75307657e111735a987eb0bb",
+    "elapsed_seconds": 0.12485524999647168,
+    "title": "Hybrid Spectrogram and Waveform Source Separation",
+    "abstract": "Source separation models either work on the spectrogram or waveform domain. In this work, we show how to perform end-to-end hybrid source separation, letting the model decide which domain is best suited for each source, and even combining both. The proposed hybrid version of the Demucs architecture won the Music Demixing Challenge 2021 organized by Sony. This architecture also comes with additional improvements, such as compressed residual branches, local attention or singular value regularization. Overall, a 1.4 dB improvement of the Signal-To-Distortion (SDR) was observed across all sources as measured on the MusDB HQ dataset, an improvement confirmed by human subjective evaluation, with an overall quality rated at 2.83 out of 5 (2.36 for the non hybrid Demucs), and absence of contamination at 3.04 (against 2.37 for the non hybrid Demucs and 2.44 for the second ranking model submitted at the competition).",
+    "authors": [
+      "Défossez, Alexandre"
+    ],
+    "year": "2021",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "openunmix",
+    "url": "https://arxiv.org/abs/1909.08496",
+    "resolved_url": "https://arxiv.org/abs/1909.08496",
+    "status": 200,
+    "sha256": "d722362776786a64db38add803614097e1fb2d6c4e458d947e56a9cdbb13872b",
+    "elapsed_seconds": 0.12789245900057722,
+    "title": "Exploring Bit-Slice Sparsity in Deep Neural Networks for Efficient ReRAM-Based Deployment",
+    "abstract": "Emerging resistive random-access memory (ReRAM) has recently been intensively investigated to accelerate the processing of deep neural networks (DNNs). Due to the in-situ computation capability, analog ReRAM crossbars yield significant throughput improvement and energy reduction compared to traditional digital methods. However, the power hungry analog-to-digital converters (ADCs) prevent the practical deployment of ReRAM-based DNN accelerators on end devices with limited chip area and power budget. We observe that due to the limited bit-density of ReRAM cells, DNN weights are bit sliced and correspondingly stored on multiple ReRAM bitlines. The accumulated current on bitlines resulted by weights directly dictates the overhead of ADCs. As such, bitwise weight sparsity rather than the sparsity of the full weight, is desirable for efficient ReRAM deployment. In this work, we propose bit-slice L1, the first algorithm to induce bit-slice sparsity during the training of dynamic fixed-point DNNs. Experiment results show that our approach achieves 2x sparsity improvement compared to previous algorithms. The resulting sparsity allows the ADC resolution to be reduced to 1-bit of the most significant bit-slice and down to 3-bit for the others bits, which significantly speeds up processing and reduces power and area overhead.",
+    "authors": [
+      "Zhang, Jingyang",
+      "Yang, Huanrui",
+      "Chen, Fan",
+      "Wang, Yitu",
+      "Li, Hai"
+    ],
+    "year": "2019",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "bsrnn",
+    "url": "https://arxiv.org/abs/2209.15174",
+    "resolved_url": "https://arxiv.org/abs/2209.15174",
+    "status": 200,
+    "sha256": "2f5cc98405b836aaba06b3a2d1e5b10b144fa1eb8d17ab4864a1f9bfd745e490",
+    "elapsed_seconds": 0.11825449999741977,
+    "title": "Music Source Separation with Band-split RNN",
+    "abstract": "The performance of music source separation (MSS) models has been greatly improved in recent years thanks to the development of novel neural network architectures and training pipelines. However, recent model designs for MSS were mainly motivated by other audio processing tasks or other research fields, while the intrinsic characteristics and patterns of the music signals were not fully discovered. In this paper, we propose band-split RNN (BSRNN), a frequency-domain model that explictly splits the spectrogram of the mixture into subbands and perform interleaved band-level and sequence-level modeling. The choices of the bandwidths of the subbands can be determined by a priori knowledge or expert knowledge on the characteristics of the target source in order to optimize the performance on a certain type of target musical instrument. To better make use of unlabeled data, we also describe a semi-supervised model finetuning pipeline that can further improve the performance of the model. Experiment results show that BSRNN trained only on MUSDB18-HQ dataset significantly outperforms several top-ranking models in Music Demixing (MDX) Challenge 2021, and the semi-supervised finetuning stage further improves the performance on all four instrument tracks.",
+    "authors": [
+      "Luo, Yi",
+      "Yu, Jianwei"
+    ],
+    "year": "2022",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "spleeter",
+    "url": "https://arxiv.org/abs/1911.13254",
+    "resolved_url": "https://arxiv.org/abs/1911.13254",
+    "status": 200,
+    "sha256": "89e7e142f18973a8b1bddf507c661c5df8e929c17d4d9f4e4a2088b947d97b60",
+    "elapsed_seconds": 0.13675470800080802,
+    "title": "Music Source Separation in the Waveform Domain",
+    "abstract": "Source separation for music is the task of isolating contributions, or stems, from different instruments recorded individually and arranged together to form a song. Such components include voice, bass, drums and any other this http URL to many audio synthesis tasks where the best performances are achieved by models that directly generate the waveform, the state-of-the-art in source separation for music is to compute masks on the magnitude spectrum. In this paper, we compare two waveform domain architectures. We first adapt Conv-Tasnet, initially developed for speech source separation,to the task of music source separation. While Conv-Tasnet beats many existing spectrogram-domain methods, it suffersfrom significant artifacts, as shown by human evaluations. We propose instead Demucs, a novel waveform-to-waveform model,with a U-Net structure and bidirectional this http URL on the MusDB dataset show that, with proper data augmentation, Demucs beats allexisting state-of-the-art architectures, including Conv-Tasnet, with 6.3 SDR on average, (and up to 6.8 with 150 extra training songs, even surpassing the IRM oracle for the bass source).Using recent development in model quantization, Demucs can be compressed down to 120MBwithout any loss of this http URL also provide human evaluations, showing that Demucs benefit from a large advantagein terms of the naturalness of the audio. However, it suffers from some bleeding,especially between the vocals and other source.",
+    "authors": [
+      "Défossez, Alexandre",
+      "Usunier, Nicolas",
+      "Bottou, Léon",
+      "Bach, Francis"
+    ],
+    "year": "2019",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "dfnet",
+    "url": "https://arxiv.org/abs/2110.05588",
+    "resolved_url": "https://arxiv.org/abs/2110.05588",
+    "status": 200,
+    "sha256": "2e347a4f743016b0dda6a067a057803fc664dedda045081eb6dfd4d78ecdf73b",
+    "elapsed_seconds": 0.13101237500086427,
+    "title": "DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio based on Deep Filtering",
+    "abstract": "Complex-valued processing has brought deep learning-based speech enhancement and signal extraction to a new level. Typically, the process is based on a time-frequency (TF) mask which is applied to a noisy spectrogram, while complex masks (CM) are usually preferred over real-valued masks due to their ability to modify the phase. Recent work proposed to use a complex filter instead of a point-wise multiplication with a mask. This allows to incorporate information from previous and future time steps exploiting local correlations within each frequency band. In this work, we propose DeepFilterNet, a two stage speech enhancement framework utilizing deep filtering. First, we enhance the spectral envelope using ERB-scaled gains modeling the human frequency perception. The second stage employs deep filtering to enhance the periodic components of speech. Additionally to taking advantage of perceptual properties of speech, we enforce network sparsity via separable convolutions and extensive grouping in linear and recurrent layers to design a low complexity architecture. We further show that our two stage deep filtering approach outperforms complex masks over a variety of frequency resolutions and latencies and demonstrate convincing performance compared to other state-of-the-art models.",
+    "authors": [
+      "Schröter, Hendrik",
+      "Escalante-B., Alberto N.",
+      "Rosenkranz, Tobias",
+      "Maier, Andreas"
+    ],
+    "year": "2021",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "dfnettwo",
+    "url": "https://arxiv.org/abs/2206.00312",
+    "resolved_url": "https://arxiv.org/abs/2206.00312",
+    "status": 200,
+    "sha256": "d1ff713f49d8629434d29bbc53d663f78c03b77c9679c6e8069236f89b40a4f2",
+    "elapsed_seconds": 0.14116220799769508,
+    "title": "A Spectral Method for Depth-Separated Solution of a Wavenumber Integration Model in Horizontally Stratified Fluid Acoustic Waveguides",
+    "abstract": "The wavenumber integration model is considered to be the most accurate algorithm for arbitrary horizontally stratified media in computational ocean acoustics. In contrast to the normal mode approach, it considers not only the discrete wavenumber spectrum but also the continuous spectrum components, eliminating errors in the model approximation for horizontally stratified media. Traditionally, analytical and semianalytical methods have been used to solve the depth-separated wave equation in the wavenumber integration method, and numerical solutions have generally focused on the finite difference method and the finite element method. In this paper, an algorithm for solving the depth equation using the Chebyshev--Tau spectral method combined with a domain decomposition strategy is proposed, and a numerical program named WISpec is developed accordingly. The proposed algorithm can simulate not only the sound field excited by a point source but also the sound field excited by an infinite line source. The key idea of the algorithm is to first discretize the depth equations for each layer via the Chebyshev--Tau spectral method and then solve the equations for each layer simultaneously by incorporating boundary and interface conditions. Several representative numerical experiments are devised to test the accuracy and speed of WISpec. The high consistency of the results of different software programs running under the same configuration proves that the numerical algorithm proposed in this paper is accurate, reliable and numerically stable.",
+    "authors": [
+      "Tu, Houwang",
+      "Wang, Yongxian",
+      "Liu, Wei",
+      "Ma, Shuqing",
+      "Wang, Xiaodong"
+    ],
+    "year": "2022",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "speechdemucs",
+    "url": "https://arxiv.org/abs/2006.12847",
+    "resolved_url": "https://arxiv.org/abs/2006.12847",
+    "status": 200,
+    "sha256": "72adf96cc3767991bd93e6ee6c04b3ca6b7284b1d9d2ce2f60b0dae875ed92d3",
+    "elapsed_seconds": 0.13929875000030734,
+    "title": "Real Time Speech Enhancement in the Waveform Domain",
+    "abstract": "We present a causal speech enhancement model working on the raw waveform that runs in real-time on a laptop CPU. The proposed model is based on an encoder-decoder architecture with skip-connections. It is optimized on both time and frequency domains, using multiple loss functions. Empirical evidence shows that it is capable of removing various kinds of background noise including stationary and non-stationary noises, as well as room reverb. Additionally, we suggest a set of data augmentation techniques applied directly on the raw waveform which further improve model performance and its generalization abilities. We perform evaluations on several standard benchmarks, both using objective metrics and human judgements. The proposed model matches state-of-the-art performance of both causal and non causal methods while working directly on the raw waveform.",
+    "authors": [
+      "Defossez, Alexandre",
+      "Synnaeve, Gabriel",
+      "Adi, Yossi"
+    ],
+    "year": "2020",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "nara",
+    "url": "https://arxiv.org/abs/1805.04755",
+    "resolved_url": "https://arxiv.org/abs/1805.04755",
+    "status": 200,
+    "sha256": "c283acfd5c98391348b8edf5587e721fb58f6514a26fab854f7ebcfa7df935b8",
+    "elapsed_seconds": 0.36852758399618324,
+    "title": "A Simple and Effective Model-Based Variable Importance Measure",
+    "abstract": "In the era of \"big data\", it is becoming more of a challenge to not only build state-of-the-art predictive models, but also gain an understanding of what's really going on in the data. For example, it is often of interest to know which, if any, of the predictors in a fitted model are relatively influential on the predicted outcome. Some modern algorithms---like random forests and gradient boosted decision trees---have a natural way of quantifying the importance or relative influence of each feature. Other algorithms---like naive Bayes classifiers and support vector machines---are not capable of doing so and model-free approaches are generally used to measure each predictor's importance. In this paper, we propose a standardized, model-based approach to measuring predictor importance across the growing spectrum of supervised learning algorithms. Our proposed method is illustrated through both simulated and real data examples. The R code to reproduce all of the figures in this paper is available in the supplementary materials.",
+    "authors": [
+      "Greenwell, Brandon M.",
+      "Boehmke, Bradley C.",
+      "McCarthy, Andrew J."
+    ],
+    "year": "2018",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "nisqa",
+    "url": "https://arxiv.org/abs/2104.09494",
+    "resolved_url": "https://arxiv.org/abs/2104.09494",
+    "status": 200,
+    "sha256": "b4ad548ff7faf6078dc4c1bb690a05aa687be5fd3dffe9666afc1dc1818d0247",
+    "elapsed_seconds": 0.21358987499843352,
+    "title": "NISQA: A Deep CNN-Self-Attention Model for Multidimensional Speech Quality Prediction with Crowdsourced Datasets",
+    "abstract": "In this paper, we present an update to the NISQA speech quality prediction model that is focused on distortions that occur in communication networks. In contrast to the previous version, the model is trained end-to-end and the time-dependency modelling and time-pooling is achieved through a Self-Attention mechanism. Besides overall speech quality, the model also predicts the four speech quality dimensions Noisiness, Coloration, Discontinuity, and Loudness, and in this way gives more insight into the cause of a quality degradation. Furthermore, new datasets with over 13,000 speech files were created for training and validation of the model. The model was finally tested on a new, live-talking test dataset that contains recordings of real telephone calls. Overall, NISQA was trained and evaluated on 81 datasets from different sources and showed to provide reliable predictions also for unknown speech samples. The code, model weights, and datasets are open-sourced.",
+    "authors": [
+      "Mittag, Gabriel",
+      "Naderi, Babak",
+      "Chehadi, Assmaa",
+      "Möller, Sebastian"
+    ],
+    "year": "2021",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "cdpam",
+    "url": "https://arxiv.org/abs/2102.05109",
+    "resolved_url": "https://arxiv.org/abs/2102.05109",
+    "status": 200,
+    "sha256": "9a4750bf93b98313a4f5331d4ac0de802be93b812140c90bb96de9628d448502",
+    "elapsed_seconds": 0.4753976669962867,
+    "title": "CDPAM: Contrastive learning for perceptual audio similarity",
+    "abstract": "Many speech processing methods based on deep learning require an automatic and differentiable audio metric for the loss function. The DPAM approach of Manocha et al. learns a full-reference metric trained directly on human judgments, and thus correlates well with human perception. However, it requires a large number of human annotations and does not generalize well outside the range of perturbations on which it was trained. This paper introduces CDPAM, a metric that builds on and advances DPAM. The primary improvement is to combine contrastive learning and multi-dimensional representations to build robust models from limited data. In addition, we collect human judgments on triplet comparisons to improve generalization to a broader range of audio perturbations. CDPAM correlates well with human responses across nine varied datasets. We also show that adding this metric to existing speech synthesis and enhancement methods yields significant improvement, as measured by objective and subjective tests.",
+    "authors": [
+      "Manocha, Pranay",
+      "Jin, Zeyu",
+      "Zhang, Richard",
+      "Finkelstein, Adam"
+    ],
+    "year": "2021",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "visqol",
+    "url": "https://arxiv.org/abs/2004.09584",
+    "resolved_url": "https://arxiv.org/abs/2004.09584",
+    "status": 200,
+    "sha256": "5eb657c2fc75de856c0265b1b0294e0b084ac0140278b5784f92eac6d869fd3e",
+    "elapsed_seconds": 0.2327608749983483,
+    "title": "ViSQOL v3: An Open Source Production Ready Objective Speech and Audio Metric",
+    "abstract": "Estimation of perceptual quality in audio and speech is possible using a variety of methods. The combined v3 release of ViSQOL and ViSQOLAudio (for speech and audio, respectively,) provides improvements upon previous versions, in terms of both design and usage. As an open source C++ library or binary with permissive licensing, ViSQOL can now be deployed beyond the research context into production usage. The feedback from internal production teams at Google has helped to improve this new release, and serves to show cases where it is most applicable, as well as to highlight limitations. The new model is benchmarked against real-world data for evaluation purposes. The trends and direction of future work is discussed.",
+    "authors": [
+      "Chinen, Michael",
+      "Lim, Felicia S. C.",
+      "Skoglund, Jan",
+      "Gureev, Nikita",
+      "O&#39;Gorman, Feargus",
+      "Hines, Andrew"
+    ],
+    "year": "2020",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "dnsmos",
+    "url": "https://arxiv.org/abs/2010.15258",
+    "resolved_url": "https://arxiv.org/abs/2010.15258",
+    "status": 200,
+    "sha256": "25a84ad5bab4d45c5e72185c78deeb74f42335654aa86c86f5f22a3a76059ad7",
+    "elapsed_seconds": 0.16646779100119602,
+    "title": "DNSMOS: A Non-Intrusive Perceptual Objective Speech Quality metric to evaluate Noise Suppressors",
+    "abstract": "Human subjective evaluation is the gold standard to evaluate speech quality optimized for human perception. Perceptual objective metrics serve as a proxy for subjective scores. The conventional and widely used metrics require a reference clean speech signal, which is unavailable in real recordings. The no-reference approaches correlate poorly with human ratings and are not widely adopted in the research community. One of the biggest use cases of these perceptual objective metrics is to evaluate noise suppression algorithms. This paper introduces a multi-stage self-teaching based perceptual objective metric that is designed to evaluate noise suppressors. The proposed method generalizes well in challenging test conditions with a high correlation to human ratings.",
+    "authors": [
+      "Reddy, Chandan K A",
+      "Gopal, Vishak",
+      "Cutler, Ross"
+    ],
+    "year": "2020",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "scnet",
+    "url": "https://arxiv.org/abs/2401.13276",
+    "resolved_url": "https://arxiv.org/abs/2401.13276",
+    "status": 200,
+    "sha256": "a20aa3373a355273e5ab48b33eef40bbe7badf3e9c6f3801d31406cfa51826dd",
+    "elapsed_seconds": 0.17547666699829279,
+    "title": "SCNet: Sparse Compression Network for Music Source Separation",
+    "abstract": "Deep learning-based methods have made significant achievements in music source separation. However, obtaining good results while maintaining a low model complexity remains challenging in super wide-band music source separation. Previous works either overlook the differences in subbands or inadequately address the problem of information loss when generating subband features. In this paper, we propose SCNet, a novel frequency-domain network to explicitly split the spectrogram of the mixture into several subbands and introduce a sparsity-based encoder to model different frequency bands. We use a higher compression ratio on subbands with less information to improve the information density and focus on modeling subbands with more information. In this way, the separation performance can be significantly improved using lower computational consumption. Experiment results show that the proposed model achieves a signal to distortion ratio (SDR) of 9.0 dB on the MUSDB18-HQ dataset without using extra data, which outperforms state-of-the-art methods. Specifically, SCNet's CPU inference time is only 48% of HT Demucs, one of the previous state-of-the-art models.",
+    "authors": [
+      "Tong, Weinan",
+      "Zhu, Jiaxu",
+      "Chen, Jun",
+      "Kang, Shiyin",
+      "Jiang, Tao",
+      "Li, Yang",
+      "Wu, Zhiyong",
+      "Meng, Helen"
+    ],
+    "year": "2024",
+    "read_scope": "abstract"
+  },
+  {
+    "key": "bss_eval",
+    "url": "https://api.crossref.org/works/10.1109/TSA.2005.858005",
+    "resolved_url": "https://api.crossref.org/works/10.1109/TSA.2005.858005",
+    "status": 200,
+    "sha256": "fbafa7fc110791b05316700ec97ee82bea77c9dba98a97bd3c72f02feabed233",
+    "elapsed_seconds": 0.903633791996981,
+    "title": "Performance measurement in blind audio source separation",
+    "authors": [
+      "E. Vincent",
+      "R. Gribonval",
+      "C. Fevotte"
+    ],
+    "year": "2006",
+    "doi": "10.1109/tsa.2005.858005",
+    "abstract": "",
+    "read_scope": "publisher metadata only"
+  },
+  {
+    "key": "efron",
+    "url": "https://api.crossref.org/works/10.1214/aos/1176344552",
+    "resolved_url": "https://api.crossref.org/works/10.1214/aos/1176344552",
+    "status": 200,
+    "sha256": "7804e790778b436e9a7eb15082d081f0fdee876945981d80b93637954f7cca88",
+    "elapsed_seconds": 0.8546407079993514,
+    "title": "Bootstrap Methods: Another Look at the Jackknife",
+    "authors": [
+      "B. Efron"
+    ],
+    "year": "1979",
+    "doi": "10.1214/aos/1176344552",
+    "abstract": "We discuss the following problem: given a random sample $\\mathbf{X} = (X_1, X_2, \\cdots, X_n)$ from an unknown probability distribution $F$, estimate the sampling distribution of some prespecified random variable $R(\\mathbf{X}, F)$, on the basis of the observed data $\\mathbf{x}$. (Standard jackknife theory gives an approximate mean and variance in the case $R(\\mathbf{X}, F) = \\theta(\\hat{F}) - \\theta(F), \\theta$ some parameter of interest.) A general method, called the \"bootstrap,\" is introduced, and shown to work satisfactorily on a variety of estimation problems. The jackknife is shown to be a linear approximation method for the bootstrap. The exposition proceeds by a series of examples: variance of the sample median, error rates in a linear discriminant analysis, ratio estimation, estimating regression parameters, etc.",
+    "read_scope": "publisher metadata and abstract"
+  },
+  {
+    "key": "wilcoxon",
+    "url": "https://api.crossref.org/works/10.2307/3001968",
+    "resolved_url": "https://api.crossref.org/works/10.2307/3001968",
+    "status": 200,
+    "sha256": "2d0ee2fed03052ba21f72e19399cf22cf3547509b21cbc1f701acce56dee12b7",
+    "elapsed_seconds": 0.798222249999526,
+    "title": "Individual Comparisons by Ranking Methods",
+    "authors": [
+      "Frank Wilcoxon"
+    ],
+    "year": "1945",
+    "doi": "10.2307/3001968",
+    "abstract": "",
+    "read_scope": "publisher metadata only"
+  },
+  {
+    "key": "holm",
+    "url": "https://www.jstor.org/stable/4615733",
+    "error": "420 Client Error: Enhance Your Calm for url: https://www.jstor.org/stable/4615733",
+    "elapsed_seconds": 0.2678442920005182
+  },
+  {
+    "key": "musdb",
+    "url": "https://zenodo.org/api/records/3338373",
+    "resolved_url": "https://zenodo.org/api/records/3338373",
+    "status": 200,
+    "sha256": "ce99267787d9575ccc8c2a024971bfb0b5a643b122248358034fee9473c8e05d",
+    "elapsed_seconds": 0.7470845839998219,
+    "title": "MUSDB18-HQ - an uncompressed version of MUSDB18",
+    "authors": [
+      "Rafii, Zafar",
+      "Liutkus, Antoine",
+      "Stöter, Fabian-Robert",
+      "Mimilakis, Stylianos Ioannis",
+      "Bittner, Rachel"
+    ],
+    "year": "2019",
+    "doi": "10.5281/zenodo.3338373",
+    "abstract": "MUSDB18-HQ is the uncompressed version of the MUSDB18 dataset. It consists of a total of 150 full-track songs of different styles and includes both the stereo mixtures and the original sources, divided between a training subset and a test subset. Its purpose is to serve as a reference database for the design and the evaluation of source separation algorithms. The objective of such signal processing methods is to estimate one or more sources from a set of mixtures, e.g. for karaoke applications. It has been used as the official dataset in the professionally-produced music recordings task for SiSEC 2018, which is the international campaign for the evaluation of source separation algorithms. musdb18-hq contains two folders, a folder with a training set: “train”, composed of 100 songs, and a folder with a test set: “test”, composed of 50 songs. Supervised approaches should be trained on the training set and tested on both sets. All files from the musdb18-hq dataset are saved as uncompressed wav files. Within each track folder, the user finds mixture.wav drums.wav bass.wav, other.wav, vocals.wav All signals are stereophonic and encoded at 44.1kHz. LICENSE MUSDBHQ: is provided for educational purposes only and the material contained in them should not be used for any commercial purpose without the express permission of the copyright holders: 100 tracks are taken from the DSD100 data set, which is itself derived from The ‘Mixing Secrets’ Free Multitrack Download Library. Please refer to this original resource for any question regarding your rights on your use of the DSD100 data. 46 tracks are taken from the MedleyDB licensed under Creative Commons (BY-NC-SA 4.0). 2 tracks were kindly provided by Native Instruments originally part of their stems pack. 2 tracks a from from the Canadian rock band The Easton Ellises as part of the heise stems remix competition, licensed under Creative Commons (BY-NC-SA 3.0). REFERENCE If you use the MUSDB dataset for your research - Cite the MUSDB18 Dataset @misc{MUSDB18HQ, author = {Rafii, Zafar and Liutkus, Antoine and Fabian-Robert St{\\\"o}ter and Mimilakis, Stylianos Ioannis and Bittner, Rachel}, title = {{MUSDB18-HQ} - an uncompressed version of MUSDB18}, month = dec, year = 2019, doi = {10.5281/zenodo.3338373}, url = {https://doi.org/10.5281/zenodo.3338373} } If compare your results with SiSEC 2018 Participants - Cite the SiSEC 2018 LVA/ICA Paper @inproceedings{SiSEC18, author=\"St{\\\"o}ter, Fabian-Robert and Liutkus, Antoine and Ito, Nobutaka\", title=\"The 2018 Signal Separation Evaluation Campaign\", booktitle=\"Latent Variable Analysis and Signal Separation: 14th International Conference, LVA/ICA 2018, Surrey, UK\", year=\"2018\", pages=\"293--305\" }",
+    "read_scope": "dataset description and license",
+    "license": {
+      "id": "other-nc"
+    },
+    "files": [
+      {
+        "id": "db71bc7f-e9ca-4ae3-8b3a-50e02c15c926",
+        "key": "musdb18hq.zip",
+        "size": 22656664047,
+        "checksum": "md5:12d4f2ecd55245a4688754dd76363103",
+        "links": {
+          "self": "https://zenodo.org/api/records/3338373/files/musdb18hq.zip/content"
+        }
+      }
+    ]
+  },
+  {
+    "key": "mushra",
+    "url": "https://www.itu.int/rec/R-REC-BS.1534/en",
+    "resolved_url": "https://www.itu.int/rec/R-REC-BS.1534/en",
+    "status": 200,
+    "sha256": "659bfa559fdffb044f8c3f420ce04061d3acab9bed1cd6e33c3fd44ba44d2278",
+    "elapsed_seconds": 1.0531759169971338,
+    "title": "BS.1534 : Method for the subjective assessment of intermediate quality level of audio systems",
+    "abstract": "BS.1534 : Method for the subjective assessment of intermediate quality level of audio systems var lang_version = null; var MenuLinkedBy='AllWebMenus [4]', awmBN='624'; awmAltUrl=''; awmBuildMenu(); Français Español Home : ITU-R : Publications : Recommendations : BS Series : BS.1534 Recently posted - Search Recommendations BS.1534 : Method for the subjective assessment of intermediate quality level of audio systems Recommendation BS.1534 Approved in 2015-10 Managed by R00-SG06 Main Number Title Status Questions BS.1534-3 (10/2015) Method for the subjective assessment of intermediate quality level of audio systems In force (Main) 62/6 Previous versions Number Title Status Questions BS.1534-2 (06/2014) Method for the subjective assessment of intermediate quality level of audio systems Superseded 62/6 BS.1534-1 (01/03) Method for the subjective assessment of intermediate quality level of audio systems Superseded 220/10 BS.1534-0 (06/01) Method for the subjective assessment of intermediate quality level of coding systems Approved in accordance with Resolution ITU-R 45 Superseded 220/10 Top - Feedback - Contact us - Copyright © ITU 2008 All Rights Reserved Contact for this page : ITU-R Web coordinator Updated : 2023-07-20 // var _tag=new WebTrends(); _tag.dcsGetId(); // // _tag.dcsCustom=function(){ // Add custom parameters here. //_tag.DCSext.param_name=param_value; } _tag.dcsCollect(); //",
+    "read_scope": "landing-page description",
+    "year": "",
+    "authors": []
+  }
+]

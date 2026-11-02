@@ -14,3 +14,19 @@ Việc tiếp theo: bảo toàn thay đổi chưa commit của phiên trước; 
 - Rubric A–J mới nghiêm hơn rubric v2; không lấy PASS cũ chuyển sang PASS mới.
 - Thay đổi có sẵn lúc bắt đầu được bảo toàn trong commit P0, không nhận là kết quả vừa chạy.
 - Cả hai lượt gọi inventory đầu thất bại do lỗi cú pháp inline; không tạo số liệu. Baseline lần đầu dùng environment gốc thiếu pytest-cov; đã đổi sang environment sạch của v2.
+
+## 2026-11-02 06:10 UTC — commit 6105b0c8db8a417a27b1e7143d3315a98860db7a
+
+Giai đoạn hiện tại: P1 đang dở — người dùng yêu cầu dừng để chuyển CLI. · Rubric: 0/10 PASS, 10 FAIL, 0 BLOCKED (tạm do checker A–J chưa triển khai; không phải kết quả audit mới).
+Đã chạy thật: baseline CPU 30 tests PASS, 89.16% coverage, lint E9/F; push P0 và cập nhật draft PR #1. Đính chính mô tả P0: CSV legacy có 11 PASS/20, 9 FAIL. Mở 29 URL literature; phát hiện ba arXiv không đúng chủ đề và một key Spleeter gán nhầm bài Demucs; chưa đưa vào bibliography.
+Chưa chạy: test xác nhận, gate, power theo bài, grid, GPU, nghe, LaTeX/Word v3, final_check A–J, CI HEAD verification.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): CUDA=False và song ID pilot unresolved, như audit ban đầu. Phiên dừng theo yêu cầu, không phải dự án hoàn tất.
+Việc tiếp theo: chuyển Codex CLI với prompt bàn giao ngoài repo tại workspace; sửa literature mapping, hoàn tất P1 rồi preregistration v3. Không có tiến trình nghiên cứu còn chạy lúc dừng.
+
+## 2026-11-02 06:25 UTC — commit 6105b0c8db8a417a27b1e7143d3315a98860db7a
+
+Giai đoạn hiện tại: P1 hoàn tất nội dung; bắt đầu P2/P3. · Rubric: 0/10 PASS, 10 FAIL, 0 BLOCKED (chưa chạy checker A–J; không thay bảng này bằng suy đoán PASS).
+Đã chạy thật: kiểm working tree và remote; CI PR run 41397717703 thành công tại HEAD bàn giao. Snapshot 195 tệp trước sửa. Sửa mapping literature, 28 nguồn có locator và phạm vi đọc, refs.bib, LIT_LOG, related_work; citation audit 28/28. Đọc abstract/metadata và các phần 1–4.1 của NARA-WPE, không nhận đã audit toàn phương pháp mọi bài. Kiểm central directory MUSDB18-HQ: 150 tên bài, 100 train/50 test, không trùng tên, chưa tải audio. Software check: 31 tests PASS, lint/pilot/literature PASS, 4.412841 giây toàn lượt; coverage chính xác trong coverage.json (hiển thị làm tròn 90% không đủ chứng minh >=90%).
+Chưa chạy: test xác nhận, suy luận v3, gate/power trên bài thật, grid, GPU, nghe, LaTeX/Word v3, checker A–J.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): song ID pilot, contamination và license từng nguồn chưa giải quyết; roster mới không phải cohort đủ điều kiện. CUDA chưa có. Holm URL 403/420; không đưa nguồn lỗi vào bibliography. Không cần con người làm gì để tiếp tục phần CPU.
+Việc tiếp theo: commit P1, bổ sung protocol v3 và khóa cổng test; xây công cụ thống kê/gate, checker và bản thảo thăm dò. Các tên thư mục run là định danh, thời gian thực lấy từ run.json. Bốn lệnh Python inline lỗi cú pháp trước thực thi; không tạo số liệu. Lượt lint đầu lỗi import thừa, giữ tests.log rồi sửa và chạy lại bằng check_software.py. Bản fetch script kế thừa giữ trong resume-audit; archive cũ không bị sửa, chỉ bổ sung run.json hồi cứu với các trường thời gian/runtime không biết để null.
