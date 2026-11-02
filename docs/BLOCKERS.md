@@ -1,3 +1,60 @@
+# T002 — Song ID pilot: hành động con người
+
+**2026-11-02: 20/20 clip UNVERIFIED; CHƯA DONE.** Từng dòng và URL sơ cấp:
+[SONG_IDS.md](SONG_IDS.md). Nguồn và revision hiện hành đã được kiểm tra lại:
+[audit T002](../results/v3/t002-song-ids-20261102T1104Z/summary.json).
+Các nhóm dưới đây chỉ gom yêu cầu metadata; không phải nhóm bài đã xác minh.
+Không có lượt liên hệ tác giả, tải audio/archive hoặc test xác nhận trong T002.
+
+| Nhóm UNVERIFIED | Clip cần mapping (đủ mọi dòng pilot) | Bằng chứng thiếu | Hành động chính xác của con người |
+|---|---|---|---|
+| MSRB-65 | `65_DT0`, `65_DT4`, `65_DT6` | MSRBench chỉ định nghĩa nhãn clip 65 | Yêu cầu maintainer MSRBench cung cấp bài gốc + crop của 65 và xác nhận DT0/DT4/DT6 liên hệ với cùng đoạn nào, theo schema bên dưới. |
+| MSRB-169 | `169_DT0`, `169_DT4`, `169_DT6` | MSRBench chỉ định nghĩa nhãn clip 169 | Yêu cầu maintainer MSRBench cung cấp bài gốc + crop của 169 và liên hệ từng DT0/DT4/DT6, theo schema bên dưới. |
+| MSRB-215 | `215_DT0`, `215_DT4`, `215_DT6` | MSRBench chỉ định nghĩa nhãn clip 215 | Yêu cầu maintainer MSRBench cung cấp bài gốc + crop của 215 và liên hệ từng DT0/DT4/DT6, theo schema bên dưới. |
+| MSRB-223 | `223_DT0`, `223_DT4`, `223_DT6` | MSRBench chỉ định nghĩa nhãn clip 223 | Yêu cầu maintainer MSRBench cung cấp bài gốc + crop của 223 và liên hệ từng DT0/DT4/DT6, theo schema bên dưới. |
+| CH-NB | `nb_Vocals_054`, `nb_Vocals_101`, `nb_Vocals_095`, `nb_Vocals_013` | Challenge chỉ có file_id và thuộc tính kỹ thuật | Yêu cầu organizer challenge/maintainer release cung cấp crosswalk từng file_id sang bài gốc + crop, alias với MSRBench/RawStems nếu có và quan hệ augmentation, theo schema bên dưới. |
+| CH-STR | `str_Vocals_012`, `str_Vocals_000`, `str_Vocals_006`, `str_Vocals_005` | Streaming chỉ có file_id và thuộc tính kỹ thuật | Yêu cầu organizer challenge/maintainer release cung cấp bài gốc + crop trước codec cho từng file_id, quan hệ với non-blind và MSRBench/RawStems nếu có, theo schema bên dưới. |
+
+**Schema cần nhận từ nguồn chính thức cho mọi nhóm:** `dataset`,
+`dataset_revision`, `clip_id`, `official_song_id`, nguồn/artist/title để
+nhận diện bài gốc, `clip_start_seconds`, `clip_end_seconds`, `stem`,
+`parent_clip_id` và transformation/codec. Nếu các release dùng namespace
+khác nhau, cần bảng alias/canonical identity do nguồn xác nhận; không so số
+trực tiếp. Cần đủ thông tin phân biệt các bản ghi/cùng bài để audit leakage.
+Lưu URL/revision công khai hoặc tệp/xác nhận do tác giả cung cấp và ngày
+nhận; hash tệp dùng cho provenance, không suy ID từ hash audio. Con người
+đặt tài liệu được phép lưu vào inbox và ghi quyết định; chưa có inbox thì
+cung cấp đường dẫn tài liệu và ghi quyết định trong docs/BLOCKERS.md.
+Không cần và không được gửi credentials/token. Agent không tự gửi email.
+
+**Ba lựa chọn cho mọi nhóm chưa giải quyết (không tự đổi dataset):**
+
+1. **Mapping chính thức:** con người thực hiện yêu cầu ở từng hàng trên và
+   cung cấp chứng cứ. Sau đó mới kiểm cùng bài qua split/codec/stem/crop và
+   loại toàn bộ bài pilot test khỏi test mới. Không coi metadata thiếu là
+   bằng chứng không trùng. Mapping này không tự mở cổng xác nhận.
+2. **Cohort mới có license:** nếu không lấy được mapping, con người chọn
+   release và phạm vi quyền nghiên cứu/attribution; cung cấp roster bài,
+   target semantics và các đoạn cắt có nguồn. Chưa xác định được bài pilot
+   test thì chưa chứng minh được loại chúng khỏi cohort mới: cần bằng chứng
+   độc lập từ nguồn hoặc giữ BLOCKED. Phải audit pretraining overlap và
+   đăng ký manifest/estimand mới trước suy luận; không nhận là test cũ.
+3. **Nghiên cứu mới dựa trên RawStems:** con người ghi quyết định rõ ràng
+   về cohort, license từng nguồn và mức contamination với X-LANCE/MoisesDB.
+   X-LANCE đã dùng RawStems; tự chia roster không tạo holdout pretrained độc
+   lập. Nếu thiếu training roster, phải công khai giới hạn in-domain và
+   preregister nghiên cứu riêng, không tuyên bố đáp ứng cổng độc lập hiện
+   hành. Chọn subset và ngân sách tải cụ thể; tải bộ khoảng 187,5 GB hoặc
+   archive nhiều GB chỉ được làm sau quyết định con người trong inbox.
+   Không tải bộ này để thử đoán thứ tự clip. RawStems không tự giải quyết
+   identity của pilot hoặc điều kiện loại bài pilot test.
+
+Các yêu cầu sample size/power, license, contamination, cohort/gate/tool/device
+locks trong PREREGISTRATION.md vẫn giữ nguyên. Không sửa nhãn/hash trong
+manifest cũ, không mở test, không giảm rubric để gỡ blocker.
+
+---
+
 # Trạng thái sau lần tiếp tục ngày 2026-11-02
 
 Mục xác nhận song ID của cohort hiện tại vẫn FAIL; chi tiết docs/SONG_IDS.md.

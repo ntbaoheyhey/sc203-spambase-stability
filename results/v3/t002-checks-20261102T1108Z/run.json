@@ -1,0 +1,77 @@
+{
+  "commit": "b76456c40eb4ace01e73a6b14dc55f0bcc7c41e7",
+  "seed": null,
+  "command": "PYTHONPATH=src python .codex-orchestrator/verification/T002-20261102T1103Z/check_runner.py",
+  "kind": "isolated_CPU_software_and_readiness_checks",
+  "status": "completed",
+  "started_utc": "2026-11-02T11:07:38.097172+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "ruff": "0.17.3",
+    "torch": "2.8.0"
+  },
+  "working_tree_dirty": true,
+  "paths": [
+    "results/v3/t002-checks-20261102T1108Z"
+  ],
+  "elapsed_seconds": 9.225698499998543,
+  "commands": [
+    {
+      "command": [
+        "make",
+        "test"
+      ],
+      "environment": {
+        "PYTHON": "python",
+        "PYTHONPATH": "src"
+      },
+      "exit_code": 0,
+      "started_utc": "2026-11-02T11:07:38.114119+00:00",
+      "elapsed_seconds": 3.1416495419980492
+    },
+    {
+      "command": [
+        "sh",
+        "scripts/final_check.sh",
+        "--fast",
+        "--out",
+        "results/v3/t002-checks-20261102T1108Z-fast"
+      ],
+      "environment": {
+        "PYTHON": "python",
+        "PYTHONPATH": "src"
+      },
+      "exit_code": 0,
+      "started_utc": "2026-11-02T11:07:41.256291+00:00",
+      "elapsed_seconds": 5.449973791997763
+    },
+    {
+      "command": [
+        "python",
+        "scripts/v3/preflight.py",
+        "--out",
+        "results/v3/t002-readiness-20261102T1108Z"
+      ],
+      "environment": {
+        "PYTHON": "python",
+        "PYTHONPATH": "src"
+      },
+      "exit_code": 2,
+      "started_utc": "2026-11-02T11:07:46.706558+00:00",
+      "elapsed_seconds": 0.5991770420077955
+    }
+  ],
+  "checkout": ".qa/t002-checkout",
+  "checkout_commit": "b76456c40eb4ace01e73a6b14dc55f0bcc7c41e7",
+  "checkout_docs": "Uncommitted T002 SONG_IDS.md and BLOCKERS.md copied for checking; code at recorded commit.",
+  "confirmation_open": false,
+  "inference": false,
+  "training": false,
+  "ended_utc": "2026-11-02T11:07:47.313951+00:00"
+}

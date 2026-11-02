@@ -68,3 +68,24 @@ Việc tiếp theo: tiếp tục T002/T003 và các tác vụ paper đã có tro
 | H | FAIL |
 | I | BLOCKED |
 | J | FAIL |
+
+## 2026-11-02 11:10 UTC — commit b76456c40eb4ace01e73a6b14dc55f0bcc7c41e7
+
+Giai đoạn hiện tại: P0/T002 — audit metadata hoàn tất, identity cần con người; nghiên cứu **CHƯA DONE**. · Rubric: 1/10 PASS, 3 FAIL, 6 BLOCKED.
+Đã chạy thật: audit sơ cấp MSRBench/challenge/MSRKit/RawStems tại commit trên, 12.286202s, tải 793894 bytes metadata; revision hiện hành trùng pin và hai Voc rosters + challenge metadata trùng byte snapshot trước. [SONG_IDS.md](SONG_IDS.md) ghi đúng 20 clip (12 validation, 8 test), đều UNVERIFIED; song_id để trống, overlap unknown. [BLOCKERS.md](BLOCKERS.md) ghi sáu nhóm yêu cầu, clip cụ thể, schema và ba lựa chọn con người. `make test` exit 0, 3.141650s, 39 tests PASS, coverage chính xác 92.10220673635308%, lint/pilot PASS. `PYTHON=python sh scripts/final_check.sh --fast --out results/v3/t002-checks-20261102T1108Z-fast` exit 0, 5.449974s, in SOFTWARE PASS; RESEARCH CHƯA DONE. `python scripts/v3/preflight.py --out results/v3/t002-readiness-20261102T1108Z` exit 2 đúng dự kiến, 0.599177s, metadata-only và confirmation CLOSED. Checks chạy trong `.qa/t002-checkout` tại commit trên, với hai docs T002 được copy vào; code không đổi. [run.json](../results/v3/t002-checks-20261102T1108Z/run.json), [audit nguồn](../results/v3/t002-song-ids-20261102T1104Z/summary.json), [tự kiểm acceptance](../results/v3/t002-checks-20261102T1108Z/acceptance_check.json) và [rubric](../results/v3/t002-checks-20261102T1108Z-fast/rubric_status.csv) ghi bằng chứng. Cả 239 tệp results/demo/report đã snapshot giữ nguyên SHA256. Đường dẫn cục bộ trong command/log mới được xuất thành relative/placeholder; raw/export SHA256 ghi trong log_export.json, không sửa số liệu.
+Chưa chạy: inference/training, đọc/chấm điểm test audio mới, full final_check, xác nhận v3, power/gate trên bài thật, GPU, nghe hoặc build paper/Word. Không tải audio/ZIP/RawStems archive; roster central directory tái dùng evidence v2 và ghi rõ không tải lại. Không có ALL PASS hay CI xanh được nhận cho commit kiểm tra/commit evidence T002; query CI nhánh con trả danh sách rỗng.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): cả 20 clip thiếu crosswalk bài gốc/crop từ nguồn chính thức; mỗi nhóm trong BLOCKERS có yêu cầu tới maintainer/organizer để con người thực hiện. Nếu không có mapping, chọn cohort có license hoặc nghiên cứu RawStems mới với disclosure contamination và preregistration; không trộn namespace hoặc dùng hash làm song ID. Các khóa còn thiếu và sample-size/power gate giữ nguyên.
+Việc tiếp theo: con người cung cấp mapping/đầu vào hoặc quyết định cohort theo BLOCKERS; tiếp tục queue đã có, không tạo tác vụ trùng. Chỉ push nhánh con orchestrator-sc203; PR #1 giữ draft và mô tả phân biệt child commit với PR head. Không có detached job. Một lệnh inline cập nhật progress lỗi encoding trước thực thi; thay bằng patch, không tạo số liệu hay thay kết quả.
+
+| Rubric | Trạng thái tại commit kiểm tra |
+|---|---|
+| A | BLOCKED |
+| B | BLOCKED |
+| C | BLOCKED |
+| D | BLOCKED |
+| E | BLOCKED |
+| F | PASS |
+| G | FAIL |
+| H | FAIL |
+| I | BLOCKED |
+| J | FAIL |
