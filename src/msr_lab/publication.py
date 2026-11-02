@@ -7,6 +7,8 @@ import re
 import subprocess
 import time
 
+from msr_lab.path_audit import ABSOLUTE
+
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -66,6 +68,9 @@ def build_pdf(out):
         for prefix, replacement in [(str(Path.cwd()), '$REPO'), (str(Path.home()), '$HOME'),
                                     (tex_root, '$TEX_RUNTIME')]:
             text = text.replace(prefix, replacement)
+        # TeX wraps long installation paths across log lines. Redact residual
+        # host roots too; full-prefix replacement alone cannot catch those.
+        text = ABSOLUTE.sub('$HOST_ROOT/', text)
         portable = '\n'.join(line.rstrip() for line in text.splitlines()).rstrip() + '\n'
         (out / name).write_text(portable)
         exports.append(dict(path=name, raw_sha256=hashlib.sha256(raw).hexdigest(),

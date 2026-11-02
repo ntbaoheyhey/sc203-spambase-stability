@@ -69,7 +69,8 @@ def fake_compiler(tmp_path, monkeypatch):
                                     ('Citation undefined\n' if state['undefined'] else ''))
         (out / 'main.bbl').write_text(r'\bibitem{msr}')
         (out / 'main.blg').write_text('fixture')
-        return subprocess.CompletedProcess(command, int(state['fail']), 'fixture log')
+        return subprocess.CompletedProcess(command, int(state['fail']),
+            'fixture log\n(' + '/' + 'usr/local/texlive/20\n26basic/font.pfb)   \n')
 
     monkeypatch.setattr(publication.subprocess, 'run', run)
     monkeypatch.setattr(publication.subprocess, 'check_output', lambda *a, **k: 'tool fixture\n')
@@ -82,6 +83,10 @@ def test_build_keeps_pass_logs_and_does_not_invent_page_limit(fake_compiler):
     result = publication.build_pdf(out)
     assert result['pages'] == 4 and len(result['steps']) == 4
     assert result['page_limit'] is None
+    exported = (out / 'build-1.log').read_text()
+    assert not publication.ABSOLUTE.search(exported)
+    assert '$HOST_ROOT/' in exported
+    assert result['log_exports'][0]['raw_sha256'] != result['log_exports'][0]['export_sha256']
     audit = publication.audit_publication(root, out, refs)
     assert audit['pdf_build_pass'] and audit['citations_pass']
     assert not audit['page_limit_pass'] and not audit['self_review_pass']
