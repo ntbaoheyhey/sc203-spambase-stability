@@ -4,6 +4,10 @@
 
 Người dùng đã làm rõ A/A* là rank venue xuất bản của **paper gốc**, không phải nơi nhóm dự định nộp bài. Khuyến nghị H2/target ICME ban đầu đã supersede; xem AMENDMENT_PAPER_FIRST.md và snapshots trong superseded/. Không có model experiment nào chạy dưới plan cũ.
 
+## Checkpoint heartbeat — 2026-11-03T02:57:05.402358+07:00
+
+[VERIFIED] Trigger UTC 2026-11-02T19:45:39.535Z; kiểm tra trên nhánh research-v4-rescope tại commit 123f3be5f0f7cade71577f237ddd69e7c695b689. Worktree sạch trước checkpoint, không có tiến trình fetch/smoke/test SC203 đang chạy. Counts giữ nguyên: 47 tài liệu verified, 118 score rows REPORTED, 0 model runs thật; không có command failure mới. Đã cập nhật handoff và xóa lịch định kỳ vì phase được giao đã hoàn tất, bước tiếp theo cần nhóm duyệt paper/đề tài, download/VAE và ngân sách GPU. Không chạy baseline, training hoặc tải dữ liệu/checkpoint. Đây không phải tuyên bố nghiên cứu hoàn tất.
+
 ## Đọc trước
 
 1. PAPER_SELECTION.md — publication/rank evidence, so finalists, baseline/gap/compute.
@@ -33,7 +37,7 @@ Worktree: /Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v4-rescope. Bra
 
 715 file thuộc results/pilot_*,results/v2,results/v3,demo giữ nguyên hash. Checkout v2/repository có thay đổi v3 chưa commit đã được để nguyên. Raw HTML/PDF cache mới chỉ local trong docs/v4/sources và không commit full papers; relevant metadata/snapshots/access hashes đã giữ.
 
-Automation **sc203-v4-ghi-handoff-v-ti-p-t-c-m-i-gi** ACTIVE, mỗi giờ, target đúng chat01a19d38-b5bb-72a0-b51c-9186cacaf078. Prompt yêu cầu handoff rồi tiếp tục theo latest user instructions, không bypass pause/budget/approval. Receipt ở session/automation_receipt.json. Automation SC203 cũ ở chat khác vẫn PAUSED.
+Automation **sc203-v4-ghi-handoff-v-ti-p-t-c-m-i-gi** đã được **xóa** tại checkpoint heartbeat ngày 03/11/2026: phần công việc được giao đã bàn giao và hiện cần nhóm duyệt trước baseline, nên không còn bước nghiên cứu được phép để tiếp tục theo lịch. Receipt/history ở session/automation_receipt.json và session/heartbeat_20261102T194539Z.json. Không thay đổi automation của chat khác.
 
 ## Counts và files
 
