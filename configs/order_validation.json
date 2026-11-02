@@ -1,0 +1,14 @@
+{
+  "run_id": "order-validation-20261102",
+  "split": "validation",
+  "status": "exploratory_only_no_confirmatory_test",
+  "manifest": "results/pilot_validation/manifest.jsonl",
+  "new_methods": ["denoise_after", "dereverb_before", "reverse_full"],
+  "reused_methods": ["base", "pre", "post", "full"],
+  "device": "cpu", "amp": false, "threads": 4,
+  "chunk_seconds": 5.0, "overlap": 0.5, "seed": 203,
+  "metric": "unchanged_pilot_si_sdr_snr_lsd",
+  "dereverb_guard_drop_db": 10.0,
+  "expected_validation_clips": 12,
+  "test_execution": "forbidden"
+}

@@ -125,3 +125,25 @@ PASS. Thiếu bằng chứng = FAIL, kể cả khi mã kiểm tra đã được 
 Nếu chứng minh giới hạn dữ liệu/tài nguyên, dừng với CHƯA DONE và kế hoạch
 gỡ chặn. Không giảm rubric. Báo cáo Word và Markdown, cả kết quả âm,
 nguồn CSV, thời gian thực thi và ≥12 nguồn thật được xác minh.
+
+## Bổ sung validation theo yêu cầu tiếp tục ngày 2026-11-02
+
+Người dùng yêu cầu làm ngay các việc không phụ thuộc ID. Cho phép chạy
+**thăm dò trên đúng 12 clip validation đã cố định** dù song-ID gate chưa đạt;
+ngoại lệ này chỉ dành validation, không cho phép test xác nhận. Không đổi
+ngưỡng +0,5 dB, −3 dB, RMS guard10 dB, metric, checkpoint hoặc rubric.
+Chạy D(S(x)), S(R(x)), D(S(R(x))) với CPU/fp32/chunk5s/overlap50%/4threads.
+Bốn nhánh chuẩn dùng WAV pilot đã lưu; kiểm hash và tính lại metric so CSV.
+Ghi rõ nhánh tái dùng, nhánh suy luận mới và thời gian, commit/config hash.
+R trên mixture là stress test ngoài phân phối vocals.
+
+215_DT0: phân rã pre−base/post−base/full−pre/full−post; đo projection,
+năng lượng sai số, zero-lag correlation và phổ. Độ trễ chỉ là chẩn đoán:
+không shift waveform/fit gain hoặc thay điểm chính. Dải phổ cố định
+0–200, 200–2000, 2000–8000, 8000–22050 Hz; không suy chất lượng cảm nhận.
+
+Keyboards: kiểm config/adapter/head theo commit upstream. Không đoán target
+của demo từ suffix số. Positive control chọn trước target keyboards đầu tiên
+trong thứ tự filename archive MSRBench, DT0, không chọn theo RMS/score.
+Chạy key_mss trực tiếp và sau denoise. Nếu thiếu target thật của demo thì
+vẫn ghi UNVERIFIED dù control hoạt động. Không đổi checkpoint hay gain.
