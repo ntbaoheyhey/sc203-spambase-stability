@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "state": "preregistered_pending_song_identity",
+  "selection_seed": 203,
+  "stochastic_seeds": [203, 1203, 2203],
+  "bootstrap_repeats": 10000,
+  "ci": 0.95,
+  "holm_alpha": 0.05,
+  "practical_delta_db": 0.5,
+  "failure_delta_db": -3.0,
+  "min_clips_per_split_condition": 30,
+  "min_songs_per_split_condition": 15,
+  "primary_metric": "si_sdr_db",
+  "methods": ["base", "pre", "post", "full"],
+  "sample_rate": 44100,
+  "chunk_seconds": 5.0,
+  "overlap": 0.5,
+  "threads": 4,
+  "device": "cpu",
+  "amp": false,
+  "gate_lsd_thresholds_db": [0, 0.5, 1, 2, 4, 8, "infinity"],
+  "confirmation_test_consumed": false
+}
