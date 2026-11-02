@@ -1,6 +1,6 @@
 # Runlog v4 — contract và cách recall
 
-`src/msr_lab/runlog.py` dùng standard library, local files và POSIX file lock. Không tạo W&B project, không gửi network telemetry. Đã có fixture tests; **chưa nối một training/inference runner H2 thật** vì hướng chưa được nhóm chọn. Các script v2/v3 không tự trở thành v4-compliant; không dùng output mới từ chúng trong report v4 nếu chưa instrument bằng API này.
+`src/msr_lab/runlog.py` dùng standard library, local files và POSIX file lock. Không tạo W&B project, không gửi network telemetry. Đã có fixture tests; **chưa nối một training/inference runner SonicMaster-refiner thật** vì hướng chưa được nhóm chọn. Các script v2/v3 không tự trở thành v4-compliant; không dùng output mới từ chúng trong report v4 nếu chưa instrument bằng API này.
 
 ## Run identity và preflight
 

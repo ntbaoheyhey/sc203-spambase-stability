@@ -1,80 +1,91 @@
-# SC203 v4 handoff
+# SC203 v4 handoff — bản hiện hành sau clarification
 
-**Phase v4-A/B/C/D xong; chờ nhóm chọn hướng và duyệt ngân sách trước khi chạy baseline.** Đây là hoàn tất phần tra cứu/thiết kế/hạ tầng của prompt, không phải nghiên cứu hay paper đã hoàn tất.
+**Phase v4-A/B/C/D xong; chờ nhóm chọn hướng và duyệt ngân sách trước khi chạy baseline.** Paper và đề tài khuyến nghị đã chọn: **SonicMaster (ICML 2026, A*) → Selective Residual Refinement for Content-Preserving Music Restoration**. Đây là hoàn tất search/selection/proposal/logging fixture, không phải research đã hoàn tất.
 
-Nhánh `research-v4-rescope` được tạo từ `origin/orchestrator-sc203`, base `3a77b83`, trong worktree riêng để bảo toàn thay đổi v3 chưa commit ở checkout cũ. Implementation commit: `9ab323406dffff316f73a12f0bc602e1cc007426`. Hai smoke runs ghi đúng SHA này. Đã push và mở [draft PR #3](https://github.com/ntbaoheyhey/sc203-spambase-stability/pull/3) vào `orchestrator-sc203`; metadata nằm trong `session/pr_receipt.json`. Không merge, không push main, không force-push hoặc publish public.
+Người dùng đã làm rõ A/A* là rank venue xuất bản của **paper gốc**, không phải nơi nhóm dự định nộp bài. Khuyến nghị H2/target ICME ban đầu đã supersede; xem AMENDMENT_PAPER_FIRST.md và snapshots trong superseded/. Không có model experiment nào chạy dưới plan cũ.
+
+## Đọc trước
+
+1. PAPER_SELECTION.md — publication/rank evidence, so finalists, baseline/gap/compute.
+2. TOPIC_PROPOSAL.md — method, shortcut controls, hypothesis và success/failure criteria.
+3. CODEX_DEEP_SEARCH_PROMPT.md — prompt copy dùng lại đúng ý TA.
+4. DIRECTION_MEMO.md, HPARAM_PLAN.md, PREREGISTRATION_v4.md và configs/v4_search_space.yaml — kế hoạch hiện hành.
+5. LOGGING.md, SOURCE_METHOD.md và FILE_MANIFEST.csv — hạ tầng, nguồn, toàn bộ file tạo/sửa.
 
 ## Khuyến nghị trong 10 dòng
 
-1. [ASSUMED] Chọn **H2**, robust vocals dưới degradation, LoRA/FiLM + clean-preservation có controls.
-2. [VERIFIED source] Baseline **Sony BS-RoFormer large 72.2M**, `bsroformer_large.zip`, release v1.0.0; archive SHA trong YAML.
-3. [REPORTED] **11.40 dB vocals**, MUSDB18-HQ test, museval median-of-medians; không phải score nhóm tái lập.
-4. [ASSUMED] Mục tiêu **paired Δ≥0.5 dB**, clean retention margin −0.2 dB; chưa có điểm dự đoán tuyệt đối.
-5. Gap corruption **chưa đo**; calibration validation phải thấy ≥1 dB operational headroom ở cả hai conditions.
-6. IRM/IBM là diagnostic, không upper bound mọi model; SDR không có trần hữu hạn.
-7. [VERIFIED rank] Target **ICME A** (CORE2023/ICORE2026); CFP 2027 deadline 30/12/2026 AoE; page limit UNVERIFIED.
-8. Backup stretch **ACM Multimedia A***; chưa có bằng chứng đủ mạnh để cam kết A* trong budget hiện tại.
-9. H1 vướng prior art LoRA/pre-post và 45/46 cross-stem RawStems overlaps; H3 novelty thấp hơn.
-10. [ASSUMED] 64 trials, budget envelope **97 GPU-h**, phải đo throughput/memory trước HPO; không train-from-scratch.
+1. [VERIFIED] Paper: SonicMaster, ICML2026; PMLR https://proceedings.mlr.press/v306/melechovsky26a.html .
+2. [VERIFIED] ICML A* theo CORE2023/ICORE2026, đúng acronym; URL/UTC trong venues/source receipts.
+3. [VERIFIED metadata] Public baseline HF amaai-lab/SonicMaster revision93c7fa73c4dd446c9e656af34524b5f6a416afda, model.safetensors3.452GB, cardApache-2.0.
+4. [REPORTED] Table3 published PDFp8, All snippets: FAD-CLAP0.073, mel-SSIM0.609, PQ7.705; chưa reproduce.
+5. Input tương ứng0.106/0.777/7.026: restoration/perception tốt hơn nhưng fidelity chưa giữ được đồng thời.
+6. [VERIFIED source] Section6/A.10 thừa nhận latent artifacts; theoretical SSIM headroom0.391 không phải achievable gain.
+7. [ASSUMED] Head≤2Mparams, backbone freeze/cache, init tại baseline output; học correction có gate/prompt/loss preservation.
+8. Useful target+0.03SSIM và giữ≥95% attribute benefit; phải hơn best scalar blend để tránh copy-input/simple-tuning shortcut.
+9. [ASSUMED] 32 head trials, fANOVA+PED, OAT≥3seeds, source-cluster statistics, một locked test batch;92GPU-h envelope.
+10. Paper/đề tài đã đề xuất; chưa chứng minh novelty/effectiveness/16GBfit. Không chọn venue nộp bài thay cho chọn anchor.
 
-## Literature và files
+**Data feasibility update:** Full SonicMasterDataset505.5957GB không dùng làm core download. Core protocol là MUSDB18-HQ mixtures22.6567GB,86train/14val/50test songs, corruption theo recipe đã khóa. Đây là extension/OOD evaluation; không gọi paper headline là reproduced baseline trên MUSDB. VAE README/LICENSE endpoints trả401, access/terms còn gate chưa giải quyết; không bypass.
 
-**43 tài liệu verified**, **2 candidates UNVERIFIED bị loại** khỏi bibliography/BibTeX/SOTA; một ID không liên quan cũng bị loại. Coverage A1/A2/A3/A4/A5/A6 = **8/9/8/6/7/5**. SOTA có **104 dòng verified về nguồn/vị trí**, và **cũng chính 104 dòng đó là REPORTED-only chưa tái lập**; 0 dòng model score do nhóm chạy. Không cộng hai count thành 208. Blocked HTTP endpoints và page-without-content không được dùng để nâng verification.
+## Git, automation và bảo toàn
 
-Danh sách đầy đủ file tạo/sửa trong `FILE_MANIFEST.csv` (diff với base), gồm:
+Worktree: /Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v4-rescope. Branch research-v4-rescope tạo từ origin/orchestrator-sc203 tại3a77b8370c8bd00d2b4b1beffd87bcf1a7bd27a3. [Draft PR#3](https://github.com/ntbaoheyhey/sc203-spambase-stability/pull/3) vào orchestrator-sc203; không merge/main/force-push/publish public. Implementation SHA9ab323406dffff316f73a12f0bc602e1cc007426 là SHA trong smoke records; revision sau đó chỉ research/docs/evidence.
 
-- Research: `bibliography.csv`, `refs_v4.bib`, `search_log.csv`, `sota_table.csv`, `baselines.csv`, `datasets.csv`, `venues.csv`, `direction_scores.csv`, `unverified_sources.csv`, `catalog_audit.json`, `build_catalog.py` trong `docs/v4/`.
-- Tài liệu: `LIT_REVIEW.md`, `DIRECTION_MEMO.md`, `LOGGING.md`, `HPARAM_PLAN.md`, `PREREGISTRATION_v4.md`, `SOURCE_METHOD.md`, `HANDOFF.md`; `configs/v4_search_space.yaml`.
-- Code mới: `src/msr_lab/runlog.py`, `tools/recall.py`, `tools/v4_smoke.py`; tests `test_runlog.py`, `test_runlog_audio.py`.
-- Code sửa: `src/msr_lab/models.py`, `src/msr_lab/study_audio.py` — đưa WPE/chunk/overlap/guard vào config, thêm intermediate callback, tính RTF theo duration.
-- Evidence: `docs/v4/sources/` có access/search/GitHub receipts, metadata roster/config snapshots; `docs/v4/session/` có command/error/test/protected-file receipts; `fixture_manifest.json`, `smoke_recall.md`.
-- Run outputs: `results/v4/registry.csv` và hai `<run_id>-smoke/` bên dưới, mỗi run có metadata, metrics, events, summary và integrity receipt.
+715 file thuộc results/pilot_*,results/v2,results/v3,demo giữ nguyên hash. Checkout v2/repository có thay đổi v3 chưa commit đã được để nguyên. Raw HTML/PDF cache mới chỉ local trong docs/v4/sources và không commit full papers; relevant metadata/snapshots/access hashes đã giữ.
 
-**715 file** kế thừa thuộc `results/pilot_*`, `results/v2`, `results/v3`, `demo/` giữ nguyên SHA256. Không chỉnh file kết quả cũ hoặc mở rộng rubric/orchestrator. HTML/PDF source cache chỉ giữ local trong docs/v4 và không commit full papers; access hashes và reviewed transcriptions đã commit. Local Git exclude chỉ dành cho cache này và registry lock file.
+Automation **sc203-v4-ghi-handoff-v-ti-p-t-c-m-i-gi** ACTIVE, mỗi giờ, target đúng chat01a19d38-b5bb-72a0-b51c-9186cacaf078. Prompt yêu cầu handoff rồi tiếp tục theo latest user instructions, không bypass pause/budget/approval. Receipt ở session/automation_receipt.json. Automation SC203 cũ ở chat khác vẫn PAUSED.
 
-## Test và smoke receipts
+## Counts và files
 
-Lệnh kiểm tra cuối:
+**47 tài liệu verified**, **2 candidate UNVERIFIED bị loại** khỏi bibliography/BibTeX/SOTA. Coverage A1/A2/A3/A4/A5/A6=8/10/10/7/7/5. Một arXiv ID tra nhầm không liên quan đã loại. SOTA có **118 rows verified về nguồn/vị trí; cũng chính118 rows đều REPORTED-only**,0 locally reproduced model scores. Không cộng hai count.
 
-```bash
-/Users/bao/Documents/ChatGPT/sc203/.venv/bin/python -m pytest tests/test_runlog.py tests/test_runlog_audio.py tests/test_pipeline.py tests/test_numerics.py tests/test_order.py -q
-```
+Files tạo/sửa đầy đủ ở FILE_MANIFEST.csv, phân biệt committed artifacts và local verification cache:
+- docs/v4/: literature/search/bibliography/BibTeX, SOTA/baseline/dataset/venue CSVs, paper_selection.csv, paper/topic memo, prompt, importance/preregistration/logging/source-method docs, handoff/amendment, receipts và superseded history.
+- configs/v4_search_space.yaml: prospective search-space hiện hành; không là direct runlog input.
+- src/msr_lab/runlog.py, tools/recall.py, tools/v4_smoke.py và tests/test_runlog*.py mới.
+- src/msr_lab/models.py, src/msr_lab/study_audio.py sửa: resolved WPE/chunk/overlap/guard config, event callback và duration-based RTF.
+- results/v4/registry.csv và hai run directories bên dưới. Không sửa bytes của hai smoke records trong revision paper-first.
 
-**[VERIFIED] Exit 0; 41 tests passed; pytest 7.06 s, command wall 7.643386 s.** Trong đó 21 tests runlog/config propagation, 20 regression numeric/ordering fixtures. Bao gồm append-only/concurrency, failed registration, full config columns, stable hash qua hai runs, dirty refusal, SIGTERM/SIGKILL recovery và scanner hardcoded hyperparameters. `session/test_receipt.json` ghi argv/stdout/timing; snapshot của receipt và các số test cũng được successful smoke lưu vào config/secondary metrics, recall được từ registry.
+## Verification và recall
+
+Lệnh pytest cuối:
+    /Users/bao/Documents/ChatGPT/sc203/.venv/bin/python -m pytest tests/test_runlog.py tests/test_runlog_audio.py tests/test_pipeline.py tests/test_numerics.py tests/test_order.py -q
+
+**[VERIFIED] Exit0;41passed; pytest7.06s; command wall7.643386s.** Gồm21runlog/config-propagation và20legacy CPU fixture regressions. Tests gồm append-only, concurrency, failed/dirty registration, all config columns, stable hash qua hai runs, SIGTERM/SIGKILL recovery và hardcoded-hparam scanner. Code/tests không đổi sau lần pass; revision sau chỉ docs/catalog. session/test_receipt.json cũng được successful smoke snapshot/registry secondary metrics giữ.
+
+Bảng dưới sinh nguyên văn từ tools/recall.py --query 'purpose==smoke' --format markdown:
 
 | run_id | purpose | model | seed | primary_metric | primary_value | status | wall_seconds |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 20261102T174756Z-9ab32340-d712cd69 | smoke | identity_fixture | 203 | fixture_mse | 9.999999999999982e-05 | ok | 0.17673725000349805 |
 | 20261102T174810Z-9ab32340-d712cd69 | smoke | identity_fixture | 203 |  |  | failed | 0.22946145800233353 |
 
-Bảng numerical tự động từ recall nằm trong `smoke_recall.md`; không chỉnh value của bảng đó. Hai runs đều dưới 30 giây CPU, không torch/model inference hoặc training. Fake step được đánh `fixture_only=true`; fixture MSE không phải audio research result. Đường dẫn thư mục là `results/v4/<ID>-smoke/`.
+Cả hai dưới30giâyCPU;4synthetic items,1artificial step mỗi run. Failed run là intentional exception có traceback và dirty reason; không phải test suite thất bại. Fixture MSE không là research result. ID base tra được bằng recall; thư mục có suffix-smoke.
 
-```bash
-python tools/recall.py --run-id 20261102T174756Z-9ab32340-d712cd69
-python tools/recall.py --query 'model==identity_fixture & seed==203'
-python tools/recall.py --query 'purpose==smoke' --format markdown
-```
+    python tools/recall.py --run-id 20261102T174756Z-9ab32340-d712cd69
+    python tools/recall.py --query 'model==identity_fixture & seed==203'
 
-Recall kiểm tra config/manifest/artifact hashes; integration receipt xác nhận clean successful preflight, đầy đủ file, failed trace và elapsed cap. `git diff --check` pass. Preregistration/test-receipt enforcement cho real H2 runner **mới là kế hoạch**, chưa có training runner/adaptation implementation.
+Recall kiểm tra hashes/config/manifest/artifacts. Published SonicMaster Table3p8 đã kiểm trực quan; CSV/bib/source-key/topic minimum/YAML budget checks pass. Full-branch git diff --check pass sau normalize whitespace của source snapshots v4 mới.
 
-## Mọi command failure và source-access failure
+## Mọi command failures (8), không che lỗi
 
-`session/command_errors.jsonl` giữ **7 command failures**, gồm:
+1. Initial git fetch + show-ref origin/orchestrator-sc203: exit128, chưa tạo tracking ref; explicit refspec fetch đã sửa trước tạo worktree.
+2. Inline Python metadata inspection: exit1 UnicodeDecodeError ở scholarly response; response không dùng làm evidence, metadata còn lại đọc riêng.
+3. HTDemucs/SCNet inline extraction attempt1: exit1 SyntaxError từ literal backslash-n; chưa đổi file.
+4. Extraction/error-ledger attempt2: exit1 cùng lỗi quoting; cả hai được ghi, rerun bằng multiline template.
+5. Inline protected-file/catalog audit: exit1 SyntaxError từ literal backslash-n; rerun pass, protected bytes không đổi.
+6. tools/v4_smoke.py ... --fail-fixture: exit1 có chủ ý; registry failed/traceback được xác minh.
+7. git diff --check origin/orchestrator-sc203: exit2 trailing whitespace ở source snapshots/BibTeX EOF; normalize chỉ v4 mới, sửa generator, rerun pass.
+8. git rev-parse HEAD origin/research-v4-rescope: exit128 vì restricted fetch refspec không có local tracking ref dù push thành công. git ls-remote origin refs/heads/research-v4-rescope xác minh remote SHA; final verification dùng direct remote ref.
 
-1. `git fetch origin orchestrator-sc203 && git show-ref --verify refs/remotes/origin/orchestrator-sc203 ...`: **exit 128**; fetch không tạo remote-tracking ref do refspec. Explicit fetch `refs/heads/orchestrator-sc203:refs/remotes/origin/orchestrator-sc203` đã thành công trước tạo worktree.
-2. Inline Python HTML metadata inspection: **exit 1, UnicodeDecodeError**, scholarly response không decode UTF-8; bỏ response khỏi usable evidence, đọc các metadata còn lại riêng.
-3. Inline Python HTDemucs/SCNet table extraction attempt 1: **exit 1, SyntaxError**, literal backslash-n trong `if` suite; chưa thay file.
-4. Inline Python extraction/error-ledger attempt 2: **exit 1, SyntaxError**, cùng lỗi quoting trong `with` suite; đã ghi cả hai lần và rerun bằng multiline template.
-5. Inline Python protected-file/catalog-count audit: **exit 1, SyntaxError**, literal backslash-n trong `with`; rerun thành công, không đổi protected bytes.
-6. `tools/v4_smoke.py --test-receipt docs/v4/session/test_receipt.json --allow-dirty --dirty-reason ... --fail-fixture`: **exit 1 có chủ ý**, RuntimeError fixture; đây là test failure path đã được ghi `failed`, không phải test suite thất bại.
-7. `git diff --check origin/orchestrator-sc203`: **exit 2**, trailing whitespace trong source snapshots và blank EOF của BibTeX; đã normalize whitespace ở các file v4 mới, sửa generator và rerun check thành công. Không đổi source facts hoặc protected files.
+Chi tiết argv/errors/resolution ở session/command_errors.jsonl; successful command ledger riêng. Source failures gồm IEEE420/202empty, guessed HF validation401, SemanticScholar429, SCImago/ACM403, guessed PMLR PDF404 (đã mở đúng PDF từ actual landing-page link). Browser challenges/empty content không là verified paper. access.jsonl/web receipts giữ từng URL/UTC/status.
 
-Source access: IEEE Apollo HTTP420 (paper xác minh qua arXiv); guessed validation URLs HTTP401 (đúng alias MSRBench được tìm sau); Semantic Scholar HTTP429; SCImago/ACM DOI HTTP403; web tool chặn CORE/CVF/DOI ở một số lượt (CORE/CVF đọc được qua direct HTTP). OpenReview HTTP200 browser challenge và một IEEE HTTP202 empty body không xác nhận nội dung paper. CVF candidate có abstract nhưng chưa có allowed identifier verified; candidate đó và Enhance Then Separate nằm trong unverified table. Chi tiết mỗi URL/UTC/status ở access/web receipts; không suy diễn 401 thành quyền truy cập hoặc sự tồn tại của private dataset.
+## Chưa làm và bước tiếp theo
 
-## Chưa làm và quyết định cần nhóm
+Chưa tải dataset/checkpoint, chạy baseline/model, train/refiner/HPO/fANOVA/PED thật, measure GPU, test held-out, viết submission hoặc publish. Chưa chứng minh method mới hơn toàn bộ literature hoặc hiệu quả thực tế. Source paper A* không có nghĩa đề tài của nhóm sẽ được accept A*.
 
-Chưa tải dataset/checkpoint, train/fine-tune, inference model, HPO/fANOVA/PED thật, measure GPU, run held-out test, viết paper submission hoặc public release. Không claim cải thiện chất lượng, SOTA, A* feasibility hay novelty đã chứng minh.
+Nhóm cần duyệt paper/đề tài, download model3.45GB+VAE+dataset/storage, license/dependency access và budget92GPU-h giả định. Cap2GB trong phase này được tuân thủ: không tải weights/audio. 16GBfit/RTF và unique source-ID split cần calibration/audit sau duyệt.
 
-Nhóm cần chọn H2 hoặc hướng khác, duyệt **97 GPU-h giả định** và GPU 16GB, duyệt MUSDB18-HQ **22.6567 GB** + checkpoint **0.2708 GB** (challenger optional **0.2664 GB**), storage/output budget và license/provenance gate. MoisesDB optional 30–60 GB là estimate chưa đo. Không cần RawStems 187.5 GB/MSRBench 28.4 GB cho H2 core.
+Sau duyệt: pin exact model/vendor/metric configs, verify weights/IDs, thiết kế versioned refiner campaign registry schema không rewrite smoke registry, nối runner với runlog, calibration train/val, rồi fixed HPO/ablation/confirm. Cấu hình chỉ chọn bằng validation; exclusive receipt trước một test batch. Không dùng kế hoạch H2 trong superseded/ để chạy.
 
-Sau duyệt: nối model runner với runlog; khóa resolved vendor configs và data manifest; calibration train/val; nếu vượt budget hoặc gap không đủ thì amendment trước HPO; chốt config trên validation; claim exclusive test receipt trước một locked test batch. SCImago quartiles, separate Sony weight license và exact Moises download size còn UNVERIFIED. ICME là target A có chứng cứ rank; acceptance vẫn phụ thuộc kết quả và novelty.
+**Phase v4-A/B/C/D xong; chờ nhóm chọn hướng và duyệt ngân sách trước khi chạy baseline.**

@@ -1,5 +1,7 @@
 # SC203 v4 — Literature review và giới hạn bằng chứng
 
+**Amendment sau clarification:** A/A* là rank của paper gốc. Quyết định hiện hành: chọn SonicMaster (ICML2026 A*) và đề xuất selective residual refinement; xem PAPER_SELECTION.md/TOPIC_PROPOSAL.md. Phân tích H1/H2/H3 bên dưới là context, không giữ quyết định target-venue cũ.
+
 Ngày nghiên cứu: 03/11/2026 (Asia/Ho_Chi_Minh); receipts dùng UTC. Bản tóm tắt này được giữ ngắn để tương đương dưới 6 trang A4. `bibliography.csv` chứa metadata lấy từ trang đã mở; `refs_v4.bib` chỉ có tài liệu verified. `[VERIFIED]` xác minh nguồn hoặc phép kiểm tra đã chạy; `[REPORTED]` số tác giả công bố, chưa tái lập; `[ASSUMED]` nhận định/giả thuyết của nhóm. Không dùng số pilot cũ làm evidence cho phương pháp mới.
 
 ## 1. MSR: task có thật, nhưng novelty của pipeline cũ đã hết
@@ -46,4 +48,4 @@ Ngày nghiên cứu: 03/11/2026 (Asia/Ho_Chi_Minh); receipts dùng UTC. Bản t�
 
 [VERIFIED] Metadata audit tìm 45/46 cross-stem overlaps giữa hai split RawStems; test challenge chỉ có `file_id`, không có canonical song ID. `datasets.csv` ghi nguồn, size, license, overlap risk; không có dataset/checkpoint nào được tải. CORE2023: ICASSP B; ICORE2026: Multiconference. ICME A, INTERSPEECH A, ACM Multimedia/AAAI/IJCAI/NeurIPS/ICLR/ICML A*. Không tìm thấy đúng ISMIR/WASPAA/EUSIPCO trong hai bản; không gán rank. SCImago trả 403 nên quartile journal **UNVERIFIED**, không thay bằng website thứ ba.
 
-[ASSUMED] Chọn H2 có điều kiện, target ICME A. H1 vướng novelty và split; H3 phù hợp hỗ trợ báo cáo hơn paper A/A*. Google Scholar response không dùng được; Semantic Scholar API trả 429; OpenReview trả browser challenge; PWC không cung cấp evidence đủ dùng. Search dùng web discovery rồi mở arXiv/PMLR/DOI/ISCA, official repository, HF metadata và CORE; `search_log.csv` đếm kết quả trả về, không giả tổng số hits của internet. Bibliography loại một ID tra nhầm và các candidate chưa mở được. Không tuyên bố systematic review exhaustive hay research hoàn tất.
+[ASSUMED] Quyết định hiện hành chọn paper SonicMaster (ICML2026 A*) rồi nghiên cứu restoration–preservation trade-off bằng lightweight refinement trên frozen output. H2/Sony BS-RoFormer vẫn là một hướng kỹ thuật đáng xét nhưng quyết định cũ dựa trên rank venue dự định nộp nên đã supersede. Google Scholar/Semantic Scholar/OpenReview/PWC access limitations vẫn được ghi trong search/source logs; không tuyên bố review exhaustive hoặc research hoàn tất.

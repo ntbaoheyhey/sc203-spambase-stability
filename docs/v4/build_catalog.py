@@ -26,6 +26,10 @@ def soup(key):
 
 
 PAPERS = {
+    'beats': ('A2', 4, 'ICML2023 audio SSL anchor candidate; strong recognition baseline, khác restoration.'),
+    'restore26': ('A3', 5, 'Steerable restoration bằng semantic stems; prior art chống claim broad preservation/steerability.'),
+    'flowsnic': ('A3', 4, 'Music editing với inversion/attention reuse và higher-order solver để giữ structure.'),
+    'audio_domain': ('A4', 4, 'FRITO frequency-regularized Transformer cho audio domain generalization; author reports ICME2023 acceptance.'),
     'msr': ('A1', 5, 'Định nghĩa MSR và RawStems; split theo stem, không đồng nghĩa global song split.'),
     'msrbench': ('A1', 5, 'Benchmark raw/processed với 12 degradation; phase làm waveform metric khó diễn giải.'),
     'challenge': ('A1', 5, 'Tổng kết challenge, ba metric objective và bảng kết quả đội tham gia.'),
@@ -69,6 +73,7 @@ PAPERS = {
     'reforms': ('A6', 5, 'Reporting standards cho ML-based science; tránh leakage và claims quá mức.'),
 }
 VENUE_OVERRIDES = {
+    'beats': ('ICML', 'conf', 2023),
     'apollo': ('ICASSP', 'conf', 2025), 'ast_adapters': ('INTERSPEECH', 'conf', 2024),
     'datasheets': ('Communications of the ACM', 'journal', 2021),
     'diffusion_survey': ('IEEE Signal Processing Magazine', 'journal', 2025),
@@ -88,10 +93,12 @@ for key, (topic, relevance, contribution) in PAPERS.items():
     def meta(name):
         return [tag['content'] for tag in source.select(f'meta[name="citation_{name}"]')]
     title, authors, identifier = meta('title')[0], meta('author'), meta('arxiv_id')[0]
+    if key == 'beats':
+        authors = [tag['content'] for tag in soup('beats_pmlr').select('meta[name="citation_author"]')]
     venue, venue_type, year = VENUE_OVERRIDES.get(key, ('arXiv; publication venue not established here', 'preprint', int(meta('date')[0][:4])))
     bibliography.append(dict(key=key, title=title, authors='; '.join(authors), year=year,
         venue=venue, venue_type=venue_type, doi_or_arxiv='arXiv:'+identifier,
-        url=access[key+'_abs']['url'], accessed_utc=access[key+'_abs']['accessed_utc'],
+        url=access['beats_pmlr' if key=='beats' else key+'_abs']['url'], accessed_utc=access['beats_pmlr' if key=='beats' else key+'_abs']['accessed_utc'],
         verified='Y', topic=topic, one_line_contribution='[VERIFIED source] '+contribution, relevance=relevance))
 for key, title, authors, year, venue, identifier, contribution in [
     ('fanova','An Efficient Approach for Assessing Hyperparameter Importance','Frank Hutter; Holger Hoos; Kevin Leyton-Brown',2014,'ICML','PMLR 32(1):754-762','Random forest surrogate phân rã main/pairwise variance.'),
@@ -167,6 +174,18 @@ for model,mm,fad in [('RSR Stage2',3.980,0.300),('RSR Stage1+2',4.047,0.293),('R
     loc = 'Tables 1/2' if model!='RSR validation-selected hybrid' else 'Table 3'
     score(model,'rsr',dict(overall=mm),task='MSR',dataset='MSR Challenge test (author re-evaluation)',split='test; mapping to leaderboard release must be reconciled',metric='Multi-Mel-SNR_dB',definition='Section 3.3 multi-resolution scale-invariant mel SNR; source-specific selection on validation',location=loc+'; https://arxiv.org/html/2610.08284v1',extra='Y',flag='PROTOCOL_VARIANT_NOT_DIRECT_LEADERBOARD_COMPARISON')
     score(model,'rsr',dict(overall=fad),task='MSR',dataset='MSR Challenge test (author re-evaluation)',split='test; mapping to leaderboard release must be reconciled',metric='FAD-CLAP',definition='Distributional metric; overall reported by author; does not equal mean stem rows',location=loc+'; https://arxiv.org/html/2610.08284v1',extra='Y',flag='PROTOCOL_VARIANT_NOT_DIRECT_LEADERBOARD_COMPARISON')
+for subset, base, degraded, reference in [
+    ('All', [0.073,0.609,7.705], [0.106,0.777,7.026],7.886),
+    ('Single degradation',[0.069,0.624,7.743],[0.061,0.838,7.321],7.886)]:
+    for model, values in [('SonicMaster Large',base),('Degraded input',degraded)]:
+        for metric, value in zip(['FAD-CLAP','mel_SSIM_128bins','Audiobox_PQ'],values):
+            score(model,'sonicmaster',{'overall':value},extra='Y' if model=='SonicMaster Large' else 'unknown',
+                  task='Text-guided music restoration',dataset='SonicMasterDataset',split='official snippet evaluation: '+subset,
+                  metric=metric,definition='Published Table3 snippet protocol; FAD distributional lower-better; mel-SSIM higher-better; AudioboxPQ predictor higher-better, not human MOS. Never compare against MSR challenge protocol.',
+                  location='Published ICML2026 PDF p8 Table3: https://raw.githubusercontent.com/mlresearch/v306/main/assets/melechovsky26a/melechovsky26a.pdf ; publication https://proceedings.mlr.press/v306/melechovsky26a.html',
+                  code='https://github.com/AMAAI-Lab/SonicMaster',checkpoint='https://huggingface.co/amaai-lab/SonicMaster/tree/93c7fa73c4dd446c9e656af34524b5f6a416afda' if model=='SonicMaster Large' else '',
+                  license='Apache-2.0 model card; VAE dependency separate' if model=='SonicMaster Large' else 'N/A',params=862.987328 if model=='SonicMaster Large' else '',flag='ANCHOR_CONTEXT_NOT_UNIVERSAL_SOTA_CLAIM')
+    score('Ground truth mastered reference','sonicmaster',{'overall':reference},extra='unknown',task='Text-guided music restoration',dataset='SonicMasterDataset',split='official snippet evaluation: '+subset,metric='Audiobox_PQ',definition='Quality predictor score of reference; NOT mathematical maximum',location='Table3 p8 https://raw.githubusercontent.com/mlresearch/v306/main/assets/melechovsky26a/melechovsky26a.pdf',flag='REFERENCE_NOT_ORACLE_BOUND')
 write_csv('sota_table.csv','task,dataset,split,metric,metric_definition,value,model,paper_key,location_in_paper,extra_data(Y/N/unknown),code_url,checkpoint_url,checkpoint_license,params_M,verified_status',sota)
 
 # File-size metadata, no audio transfers. GB is decimal (10^9 bytes).
@@ -185,6 +204,9 @@ dataset('RawStems','MSR',round(raw_bytes/1e9,9),578,'Y','Y','see-original-files;
 dataset('MSRBench (challenge validation)','MSR',round(bench_bytes/1e9,9),'unknown unique songs (250 clip IDs per stem reported)','Y','N','CC-BY-NC-4.0','N','Y noncommercial','https://huggingface.co/datasets/yongyizang/MSRBench','Mapping to RawStems/pretraining songs not provided by inspected card','[VERIFIED metadata] Eight archives; card calls clip key song_id but describes song CLIPS, not canonical song/artist map. 13 versions incl original; never count degradation variants as independent songs. 28.7 GB unzipped reported in card; API archive total differs as expected.')
 dataset('MSR Challenge 2025 non-blind/test release','MSR',round(test_bytes/1e9,9),'unknown unique songs; 1496 clips','Y','N','CC-BY-NC-4.0','N','Y noncommercial','https://huggingface.co/datasets/MSRChallenge/2025TestSet','Checkpoint pretraining overlap unresolved; file_id is not song_id','[VERIFIED metadata] 1496 rows, 1128 targets: 1000 non-blind +128 streaming; 368 cylinder/live/radio lack targets. No canonical song ID field. API sizes cover 2627 files. Blind and non-blind are separate protocols; missing target is not silence. Pinned sha '+test_info['sha'])
 dataset('MSR Challenge validation set alias','MSR',round(bench_bytes/1e9,9),'same as MSRBench','Y','N','CC-BY-NC-4.0','N','Y noncommercial','https://huggingface.co/datasets/yongyizang/MSRBench','same as MSRBench','[VERIFIED card] This is MSRBench, not a second independent dataset. Guessed MSRChallenge/2025ValidationSet returned HTTP401; no inference that private data exists.')
+sonic_info=json.loads((S/'sonic_dataset_info.html').read_text())
+sonic_bytes=sum(x.get('size',0) for x in sonic_info['siblings'])
+dataset('SonicMasterDataset (author release; optional only)','text-guided music restoration',round(sonic_bytes/1e9,9),'[REPORTED] 25000 source excerpts; exact unique source_id count not audited','Y','Y','CC-BY-2.0 per dataset card; retain original attribution','conditional on underlying rights','Y per card; source-level rights review pending','https://huggingface.co/datasets/amaai-lab/SonicMasterDataset','Author training dataset; must honor meta.split; VAE pretraining membership incomplete','[VERIFIED metadata] 3791 files incl1894parquet; full release505.6GB not in core download plan. meta.source_id and meta.split declared in card; top-levelHFtrain is not partition. Current proposal uses MUSDB mixtures as extension/OOD, not this paper protocol. Revision '+sonic_info['sha'])
 write_csv('datasets.csv','name,task,size_GB,n_songs,official_split(Y/N),song_level_ids(Y/N),license,commercial_use,research_use,download_url,known_overlap_with_pretraining,notes',datasets)
 
 venues = []
@@ -244,6 +266,9 @@ baselines = [
     dict(direction='H2 alternative',model='HTDemucs htdemucs_ft',why_strong='Recognized community baseline; public code and weights, htdemucs',reported_score='[REPORTED] 9.00 dB overall cSDR, +800 extra songs; NOT unreleased sparse 9.20 model',upper_bound_or_oracle='IRM Table1 overall 8.22 is already below model; use clean-input degradation control instead',gap_to_perfect='UNMEASURED on degradation grid',gap_estimate_method='Same-song clean/degraded paired control; never subtract incomparable medians/datasets',code_available='Y https://github.com/facebookresearch/demucs',checkpoint_available='Y htdemucs_ft; sparse model N',license='MIT repository; source data heterogeneous',train_cost_estimate_gpu_h='[ASSUMED] adaptation 2-4 per setting; not budgeted unless direction amended',inference_cost='Paper RTF is CPU/hardware-specific, not T4 prediction',risk='800 extra song membership unresolved; switch would require amended preregistration'),
     dict(direction='H3',model='Frozen Sony BS-RoFormer large + Apollo (optional WPE)',why_strong='Recognized separator/restorer, but composition is not established SOTA; mimo,apollo,msst',reported_score='No verified score for this exact composed pipeline; do not sum component scores',upper_bound_or_oracle='Best validation configuration vs baseline, then untouched test; oracle per-item method choice only diagnostic',gap_to_perfect='UNMEASURED and likely small inference-parameter headroom',gap_estimate_method='Compare paired song deltas under frozen search and time cost; WPE can harm nonreverberant music',code_available='Y component code',checkpoint_available='Y component links; combined pipeline not an author checkpoint',license='Mixed component/data terms; check each before download',train_cost_estimate_gpu_h='[ASSUMED] 0 training; 20-50 GPU-h inference search',inference_cost='Must measure; overlap/TTA/ensembles multiply inference work',risk='MSST already analyzes inference knobs and LoRA. Importance alone weak A/A* claim; pipeline no known score'),
 ]
+for row in baselines:
+    row['direction']=row['direction'].replace('H2 (recommended)','H2 (superseded by paper-first clarification)')
+baselines.insert(0,dict(direction='SM-RR (current recommendation)',model='SonicMaster Large, HF 93c7fa73c4dd446c9e656af34524b5f6a416afda',why_strong='Anchor published ICML2026 A*; strong matched restoration/PQ results, not a global SOTA claim',reported_score='[REPORTED] All snippets FAD-CLAP0.073 / mel-SSIM0.609 / PQ7.705; Table3 published PDF p8',upper_bound_or_oracle='SSIM reference-self=1 and AAE=0 are metric ideals; VAE round-trip diagnostic, not universal oracle; reference PQ7.886 not ceiling',gap_to_perfect='[DERIVED from REPORTED] SSIM theoretical gap0.391; achievable gain unknown. Aim +0.03SSIM while retaining95% attribute benefit',gap_estimate_method='Matched validation Pareto comparison vs frozen model, input-copy and best scalar blend; no test selection',code_available='Y https://github.com/AMAAI-Lab/SonicMaster',checkpoint_available='Y model.safetensors 3.452039648GB; NOT downloaded',license='SonicMaster Apache-2.0 card; Stable Audio VAE dependency rights/access unverified',train_cost_estimate_gpu_h='[ASSUMED] 92 total GPU-h incl frozen cache; 32 lightweight head trials; no backbone training',inference_cost='UNMEASURED16GB/RTF; upstream fullsong uses30s/10s overlap, Euler10/guidance1; batch1 calibration required',risk='Weights exceed2GB current phase cap; phase artifacts; scalar-blend shortcut; song split audit pending; method not proven novel or effective'))
 write_csv('baselines.csv','direction,model,why_strong,reported_score,upper_bound_or_oracle,gap_to_perfect,gap_estimate_method,code_available,checkpoint_available,license,train_cost_estimate_gpu_h,inference_cost,risk',baselines)
 
 criteria='baseline_strength,measurable_gap,novelty_vs_lit,compute_feasibility,data_license_clean,song_level_split_available,hparam_importance_fit,venue_fit_A_or_Astar,time_to_first_result'.split(',')
@@ -252,11 +277,11 @@ for direction,values,keys,note in [
     ('H1',[5,3,2,2,2,2,5,2,2],'msr;msrbench;challenge;xlance;cpjku;rsr;lora;film;vanrijn','Strong task baseline, but global split unresolved and large multi-stem training; LoRA/pre-post already prior art.'),
     ('H2',[5,3,3,3,3,5,5,3,3],'mimo;bsroformer;htdemucs;loud;mismatch;mdxv3;fanova;pedanova','Best provisional balance. Gap and GPU cost unmeasured; A venue plausible only with controlled OOD result, no-harm method and credible baseline.'),
     ('H3',[4,2,1,5,3,5,5,1,5],'mimo;apollo;msst;fanova;vanrijn;ablation','Fast and cheap, but diagnostic study overlaps existing system ablations; not main paper under A/A* requirement.')]:
-    scores.append(dict(direction=direction,**dict(zip(criteria,values)),total=sum(values),evidence_keys=keys,rationale='[ASSUMED judgment, not empirical result] '+note))
+    scores.append(dict(direction=direction,**dict(zip(criteria,values)),total=sum(values),evidence_keys=keys,rationale='[SUPERSEDED: these scores used the mistaken future-submission-venue interpretation; see PAPER_SELECTION.md. ASSUMED, not empirical] '+note))
 write_csv('direction_scores.csv',','.join(['direction',*criteria,'total','evidence_keys','rationale']),scores)
 
 search=[]
-for file in ['search_receipts.json','search_receipts2.json','search_receipts3.json']:
+for file in ['search_receipts.json','search_receipts2.json','search_receipts3.json','search_receipts_anchor.json']:
     for receipt in json.loads((S/file).read_text()):
         text='\n'.join(x.get('text','') for x in receipt['result'].get('content',[]) if x['type']=='text')
         ids=set(re.findall(r'【(turn[^】]+)】',text))

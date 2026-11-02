@@ -1,0 +1,175 @@
+# [ASSUMED] Prospective design only. This file does not launch experiments.
+# Sampled values must be converted into runlog.resolve_config overrides.
+schema_version: 1
+direction: H2
+status: pending_group_choice_and_budget
+budget_gpu_hours: 97
+gpu_assumption: single T4 or P100 class device with 16 GB; throughput unmeasured
+baseline:
+  model: Sony BS-RoFormer large
+  repo: https://github.com/SonyResearch/mimo-audio-separation
+  revision: e172761a0798bef8a549d440a276218529b53edb
+  checkpoint_release: v1.0.0
+  checkpoint_file: bsroformer_large.zip
+  archive_sha256: d6821c99f72e341aa23b3ddd49faec6942025793e763f586abec2725fb2eab55
+  archive_bytes: 270751876
+  checkpoint_license: unknown separately; repository MIT verified
+  reported_vocals_csdr_db: 11.40
+  report_source: https://github.com/SonyResearch/mimo-audio-separation/blob/main/README.md
+  source_key: mimo
+  frozen_baseline_has_no_adaptation_hparams: true
+sampling:
+  method: scrambled_Sobol_numeric_plus_independent_balanced_categorical
+  n_trials: 64
+  seed: 203
+  no_pruning: true
+  replacement_of_failed_trials: false
+  failed_trials_in_registry: true
+  budget_per_trial_gpu_hours_assumed: 0.625
+  freeze_design_before_any_validation_scores: true
+search_space:
+  training.lora_rank:
+    type: categorical
+    values: [4, 8, 16]
+    baseline_adaptation_default: 8
+    source: "lora; cpjku. [ASSUMED] range chosen for memory; not claimed published optimum."
+  training.lora_alpha_over_rank:
+    type: categorical
+    values: [1, 2, 4]
+    baseline_adaptation_default: 2
+    resolved_key: training.lora_alpha
+    transform: training.lora_alpha_over_rank * training.lora_rank
+    source: "lora scaling convention; [ASSUMED] range. Analyze ratio and rank, not collinear derived alpha as a third independent dimension."
+  training.adapter_layers:
+    type: categorical
+    values: [last2_qv, all_qv, all_qkvo]
+    baseline_adaptation_default: last2_qv
+    source: "mimo backbone depth=6; lora; [ASSUMED] attachment choices, must export exact module names before run."
+  training.learning_rate:
+    type: log
+    low: 0.00001
+    high: 0.0003
+    baseline_adaptation_default: 0.0001
+    source: "mimo configs/optimizer/separator_only.yaml uses 0.0004 for original training; [ASSUMED] smaller adaptation interval."
+  training.batch_size:
+    type: categorical
+    values: [1, 2]
+    baseline_adaptation_default: 1
+    derived_grad_accumulation: 4 / batch_size
+    source: "mimo trainer default batch=1; [ASSUMED] microbatch domain for 16GB; effective batch fixed at 4."
+  training.steps:
+    type: categorical
+    values: [512, 1024]
+    baseline_adaptation_default: 1024
+    source: "[ASSUMED] partial adaptation budget, not source training schedule; training-from-scratch prohibited in this budget."
+  training.loss_stft_weight:
+    type: log
+    low: 0.5
+    high: 2.0
+    baseline_adaptation_default: 1.0
+    source: "mimo siso-bsroformer-2src_base.yaml loss_lambdas: waveform=2, MRSTFT=1; [ASSUMED] sensitivity interval."
+  training.augmentation_probability:
+    type: continuous
+    low: 0.25
+    high: 1.0
+    baseline_adaptation_default: 0.5
+    source: "loud supports augmentation; rsr mixture mastering probability 0.5 is related evidence, not optimal H2 value; interval ASSUMED."
+  training.clean_loss_weight:
+    type: categorical
+    values: [0.0, 0.25, 1.0, 2.0]
+    baseline_adaptation_default: 1.0
+    source: "[ASSUMED] clean-output distillation weight; no paper claims this is new by itself."
+  training.chunk_seconds:
+    type: categorical
+    values: [2.0, 4.0]
+    baseline_adaptation_default: 4.0
+    source: "mimo README small models train 4s, large 8s; [ASSUMED] memory-limited adaptation 2/4s."
+  training.conditioning:
+    type: categorical
+    values: [none, film_mixture_features]
+    baseline_adaptation_default: film_mixture_features
+    source: "film; [ASSUMED] frozen feature extractor from mixture, no oracle SNR/RT60 at inference."
+  audio.chunk_seconds:
+    type: categorical
+    values: [4.0, 8.0]
+    baseline_adaptation_default: 8.0
+    frozen_baseline_default: 8.0
+    source: https://github.com/SonyResearch/mimo-audio-separation/blob/main/docs/evaluation.md
+  audio.overlap:
+    type: continuous
+    low: 0.25
+    high: 0.75
+    baseline_adaptation_default: 0.5
+    frozen_baseline_default: 0.5
+    source: "mimo evaluation default=0.5; htdemucs uses 0.25; [ASSUMED] upper endpoint."
+fixed:
+  audio:
+    sample_rate: 44100
+    channels: 2
+    tta: false
+    ensemble_weights: [1.0]
+    offline: true
+    amp: true
+    order: separate
+  training:
+    optimizer: AdamW
+    betas: [0.8, 0.99]
+    weight_decay: 0.001
+    epsilon: 0.00000001
+    grad_clip: 1.0
+    lora_dropout: 0.0
+    loss_time_weight: 2.0
+    stft_fft_sizes: [4096, 2048, 1024, 512, 256]
+    stft_hops: [147, 147, 147, 147, 147]
+    schedule: constant
+    conditioning_hidden_dim: 64
+    conditioning_features: [spectral_flatness, crest_factor, high_band_ratio]
+    conditioning_feature_version: v4-proposed-v1
+  runtime:
+    precision: float32_stft_plus_fp16_network
+    deterministic_algorithms: true
+    cudnn_benchmark: false
+    seed_libraries: [python, numpy, torch]
+    workers: 2
+    gradient_checkpointing: true
+  rationale: "Fixed backbone/optimizer/numerical choices are controls, not zero-importance estimates. Resolve vendor config including feature/STFT constants before running; implementation is deferred until direction approval."
+seed_schedule:
+  hpo_python_numpy_torch_cuda: 203
+  dataloader_workers: [203, 204]
+  degradation_seed_is_separate_from_model_seed: true
+data:
+  dataset: MUSDB18-HQ
+  official_test_songs: 50
+  adaptation_train_songs: 86
+  validation_songs: 14
+  validation_list_source: https://github.com/sigsep/sigsep-mus-db/blob/master/musdb/configs/mus.yaml
+  targets: vocals_primary_accompaniment_secondary_processed_stems
+  training_degradations:
+    snr_db: [10, 20, 30]
+    rt60_seconds: [0.0, 0.15, 0.3]
+    codec: [none, mp3]
+    codec_bitrate_kbps: [96, 128]
+    noise: synthetic_white_and_pink
+    composition: isolated_corruptions_only
+  validation_conditions:
+    - {id: noise_reverb, snr_db: 10, rt60_seconds: 0.3, codec: none}
+    - {id: codec, snr_db: null, rt60_seconds: 0.0, codec: mp3, bitrate_kbps: 64}
+  final_test_conditions:
+    - {id: noise_reverb_ood, snr_db: 5, rt60_seconds: 0.5, codec: none}
+    - {id: codec_composition_ood, snr_db: 15, rt60_seconds: 0.0, codec: mp3, bitrate_kbps: 64}
+  clean_control: true
+  degradation_seeds: {train: 203, validation: 1203, test: 2203}
+statistics:
+  model_seeds: [203, 1203, 2203]
+  primary: mean_song_paired_delta_of_median_frame_museval_vocals_SDR
+  useful_delta_db: 0.5
+  clean_retention_margin_db: -0.2
+  bootstrap_cluster: song
+  bootstrap_replicates: 10000
+  bootstrap_seed: 3203
+  importance_bootstrap_trials: 200
+  importance_seed: 4203
+  fANOVA: {n_trees: 64, max_depth: 16, pairwise_top_k: 3}
+  PED_ANOVA: {target_quantile: 0.25, region_quantile: 1.0, evaluate_on_local: false}
+  surrogate_min_oof_r2: 0.3
+  multiplicity: Holm_3_preregistered_paired_Wilcoxon_comparisons
