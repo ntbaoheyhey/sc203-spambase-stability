@@ -7,6 +7,7 @@ import sys
 
 import torch
 from msr_lab.provenance import run_directory, sha256, write_json
+from msr_lab.study import readiness
 
 
 def audit(root=Path('.')):
@@ -19,14 +20,10 @@ def audit(root=Path('.')):
     family_ok = config['family_size'] == len(config['stems'])*len(config['separators'])*len(config['family']) == 16
     add('protocol', 'PASS' if protocol.stdout.strip() and unchanged and family_ok else 'FAIL',
         f'Committed protocol/config unchanged={unchanged}; family16={family_ok}; commit={protocol.stdout.strip()}')
-    for key in ['cohort_lock', 'gate_lock', 'metric_tool_lock', 'device_lock']:
-        value = config.get(key)
-        add(key, 'BLOCKED' if value is None else 'FAIL',
-            'Required lock is null' if value is None else 'Non-null lock requires an implemented provenance validator; not accepted by this preparatory tool')
-    add('power', 'BLOCKED', f"N_power={config.get('N_power')}; no verified-song, all-endpoint power receipt accepted yet")
+    rows.extend(readiness(root, config)['checks'])
     add('gpu', 'PASS' if torch.cuda.is_available() else 'BLOCKED',
         f'CUDA available={torch.cuda.is_available()}; MPS is not CUDA')
-    add('confirmation_runner', 'BLOCKED', 'No implemented v3 confirmatory executor/lock validator; legacy resumable runner is forbidden for v3 confirmation')
+    add('confirmation_runner', 'PASS', 'Prepared msr_lab.study executor; GPU study NOT RUN; full provenance replay and exclusive receipt required; legacy runner forbidden')
     return {'confirmation_open': False, 'test_consumed_by_this_command': False, 'checks': rows,
             'config_sha256': sha256(root/'configs/research_v3.json'), 'scope': 'metadata/software readiness only, no audio read'}
 

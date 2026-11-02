@@ -30,13 +30,20 @@ def overlap_add(forward, x, chunk=441000, hop=220500):
     return (out/np.maximum(norm,1e-8))[:,left:left+length]
 
 class ModelStore:
-    def __init__(self,device='cpu',chunk_seconds=10.,cache_size=2,amp=False):
+    def __init__(self,device='cpu',chunk_seconds=10.,cache_size=2,amp=False,offline=False):
         if device not in ['cpu','cuda']: raise ValueError('Use cpu or cuda; MPS complex STFT is not supported by this runner')
         if device=='cuda' and not torch.cuda.is_available(): raise RuntimeError('CUDA GPU is not available')
         self.device=device;self.chunk=int(chunk_seconds*SR);self.cache=OrderedDict()
-        self.cache_size=cache_size;self.amp=amp
+        self.cache_size=cache_size;self.amp=amp;self.offline=offline
         pins=ROOT/'configs/artifact_pins.json'
         self.pins=__import__('json').loads(pins.read_text()) if pins.exists() else {}
+
+    def checkpoint(self, url, path):
+        if self.offline:
+            if not path.is_file() or not path.stat().st_size:
+                raise FileNotFoundError('Offline study requires all pre-verified checkpoints')
+            return path
+        return fetch(url, path)
 
     def load(self,name):
         if name in self.cache:
@@ -54,7 +61,7 @@ class ModelStore:
                     x=torch.nn.functional.pad(x,(0,1))
                     return x[:,:,:-pad_t,:] if pad_t else x
             model=FixedUFormer(module.UFormerConfig())
-            path=fetch(hf_url('yongyizang/MSR_UFormers',UFORMER_REV,'checkpoints/'+ckpt+'.pth'),ROOT/'checkpoints'/(name+'.pth'))
+            path=self.checkpoint(hf_url('yongyizang/MSR_UFormers',UFORMER_REV,'checkpoints/'+ckpt+'.pth'),ROOT/'checkpoints'/(name+'.pth'))
         else:
             vendor=ROOT/'third_party/xlance-msr';sys.path.insert(0,str(vendor)) if str(vendor) not in sys.path else None
             cfg=yaml.load((vendor/'configs'/f'{name}.yaml').read_text(),Loader=yaml.FullLoader)
@@ -66,7 +73,7 @@ class ModelStore:
                 from models.bs_roformer.mel_band_roformer import MelBandRoformer
                 model=MelBandRoformer(**params)
             else: raise ValueError(cfg['model']['name'])
-            path=fetch(hf_url('chenxie95/xlance-msr-ckpt',self.pins.get('xlance_checkpoint_revision',XLANCE_REV),name+'.pth'),ROOT/'checkpoints'/f'{name}.pth')
+            path=self.checkpoint(hf_url('chenxie95/xlance-msr-ckpt',self.pins.get('xlance_checkpoint_revision',XLANCE_REV),name+'.pth'),ROOT/'checkpoints'/f'{name}.pth')
         state=torch.load(path,map_location='cpu',weights_only=True)
         model.load_state_dict(state,strict=True);del state
         # Upstream can force flash-only attention on Ampere. FP32 needs a math fallback.

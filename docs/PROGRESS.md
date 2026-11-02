@@ -250,3 +250,13 @@ Việc tiếp theo: push evidence trên child branch orchestrator-sc203, cập n
 | H | PASS |
 | I | BLOCKED |
 | J | FAIL |
+
+
+## 2026-11-02 15:40 UTC — source base commit d31d04764d544b8573ebcfe44733fda79863bb74 (prepared tree, before delivery commit)
+
+Giai đoạn hiện tại: P2/T016 — đóng gói phần chuẩn bị T015 thành checkout có thể dùng; nghiên cứu **CHƯA DONE**. Rubric gần nhất: 3/10 PASS, 1 FAIL, 6 BLOCKED; chưa chạy lại full audit.
+Đã chạy thật: `make test` exit 0, 10.471300667s, 138 tests PASS, coverage chính xác 96.4021164021164%, lint E9/F và pilot verification PASS. Preflight metadata exit 2, 1.297903708s; CLI `--help` exit 0. [Commands/clock/source hashes](../results/v3/t016-precommit-20261102T1539Z/run.json), [coverage](../results/v3/t016-precommit-20261102T1539Z/coverage.json). Đây là precommit check trên tree đã chuẩn bị, không giả định HEAD đã có executor.
+Thay đổi: thêm V3_GPU_RUNBOOK, V3_LOCK_SCHEMA, requirements-v3-gpu, CLI study và năm module executor/validators/audio/selection/outputs, fixtures; thêm offline checkpoint option và dependency WPE/bottleneck. BLOCKERS có sáu bước người dùng cần làm. Sửa tham chiếu evidence của runbook sang T016. Giữ các log T015 kế thừa, gồm compile failure và các CPU pass, với raw/export SHA256 trong [inherited_exports](../results/v3/t016-precommit-20261102T1539Z/inherited_exports.json); không suy thời gian/commit gốc khi log không có. Chỉ export log mới thay prefix máy và biểu diễn backslash-n; raw log cục bộ giữ nguyên.
+Chưa chạy: CUDA/MPS, neural training/inference, audio download, real-song development/power/gate, test xác nhận, nghe hoặc full final_check; GPU study **NOT EXECUTED**. Regression checks chỉ đọc CSV pilot-test lịch sử. Không ALL PASS.
+Bị chặn: năm lock/value vẫn null; mapping/license/contamination/cohort, GPU runtime/tool validation và real-song gate/power còn thiếu, theo BLOCKERS. PREREGISTRATION/RUBRIC/config/pins không đổi; receipt exclusive mkdir + fsync trước test và cấm retry vẫn có fixtures.
+Việc tiếp theo: commit/push trên child orchestrator-sc203, kiểm checkout sạch đúng commit bằng fast final_check + CLI confirm bị chặn, lưu bằng chứng và CI; cập nhật PR #1 giữ DRAFT/head research-v2. Không job dài; queue.json không sửa.

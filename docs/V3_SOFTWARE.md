@@ -6,20 +6,24 @@ endpoint family with Holm adjustment, and validation-based power curves.
 `gate.py` implements target-free features and grouped rule/logistic/tree CV.
 The test fixtures verify these algorithms, not the research hypotheses.
 
-No eligible cohort, measured N_power, fitted research gate, NARA-WPE adapter,
-perceptual metric lock or v3 confirmatory runner has been completed. A curve
-from one contrast is not N_power. The old resumable experiment runner is not
-a substitute for the prospective one-shot executor. Check readiness without
-reading audio using:
+A dedicated prospective executor, NARA-WPE adapter and provenance validators
+are now prepared in `study*.py`; see [the GPU runbook](V3_GPU_RUNBOOK.md) and
+[lock contract](V3_LOCK_SCHEMA.md). The study has **NOT RUN**. There is still
+no eligible cohort, measured real-song N_power, fitted research gate, validated
+CUDA environment or approved tool/device lock. A fixture curve is not N_power.
+The old resumable experiment runner is not a substitute. Check readiness
+without reading audio using:
 
 ```sh
 python scripts/v3/preflight.py --out results/v3/<fresh-readiness-id>
 ```
 
 Exit 2 means blocked; it does not consume test. Non-null lock placeholders
-are rejected until their provenance validators exist. Even a CUDA runtime
-alone cannot open confirmation. The existing GPU notebook remains legacy,
-has not been executed here, and does not implement v3 confirmation.
+are rejected by committed-source, identity/license/contamination, runtime,
+gate replay and all-endpoint power checks. Even a CUDA runtime alone cannot
+open confirmation. The exclusive receipt is written and synced before any
+test audio/backend access; failure permanently consumes it. The existing GPU
+notebook remains legacy, unexecuted here, and is not the v3 entry point.
 
 `make all` runs software checks and retrospective reproduction only.
 `final_check.sh --fast` can succeed with research BLOCKED/FAIL; it never prints

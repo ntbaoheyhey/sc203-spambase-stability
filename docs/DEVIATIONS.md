@@ -82,3 +82,17 @@ Lượt phần mềm đầu tại `f0f7cd9` được giữ ở
 bắt chuỗi newline trong chính fixture như Windows drive, nên audit FAIL.
 Đã sửa cách viết fixture (tạo newline bằng mã ký tự), không thêm exception
 hoặc nới scanner. Không có test audio hoặc số liệu nghiên cứu mới.
+
+## 2026-11-02 — T015: chuẩn bị executor, trước mọi xác nhận v3
+
+Thêm runbook/entry point riêng cho v3, validators provenance, offline checkpoint
+adapter, NARA-WPE và receipt độc quyền. Không thay đổi PREREGISTRATION.md,
+research_v3 design/locks hoặc artifact pins. Không có inference/training/GPU,
+real-song selection hay test xác nhận mới; đã biết số pilot kế thừa như phần
+trên, không dùng chúng chọn thông số. CPU fixtures chỉ kiểm implementation.
+Candidate được code hỗ trợ là MUSDB18-HQ processed references; source/rights/
+identity/contamination vẫn chưa đủ, không nhận cohort đã hợp lệ. Tool contract
+báo BSS_eval SDR/ViSQOL audio not run theo điều kiện protocol; không giả metric.
+GPU environment recipe chưa chạy; cần measured device receipt trước development.
+Đã sửa lỗi wire-up trong mã chưa commit kế thừa (nhãn development không khớp
+validator) trước mọi run thật. Log kiểm thử của cả hai trạng thái được giữ.

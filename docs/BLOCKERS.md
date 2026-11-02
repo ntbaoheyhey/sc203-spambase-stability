@@ -100,3 +100,50 @@ trang/layout bắt buộc và việc có tính References/appendix hay không; g
 nguồn/decision trong inbox hoặc tài liệu này. Sau đó checker có thể đối
 chiếu PDF đã tạo với giới hạn có thẩm quyền. Không cần suy luận, test audio
 hoặc đổi số liệu để thực hiện việc này. Phản biện SELF_REVIEW là T011 riêng.
+
+## T015 — Đã chuẩn bị lệnh v3; GPU study NOT RUN
+
+Runbook thật: [V3_GPU_RUNBOOK.md](V3_GPU_RUNBOOK.md); contract đầu vào:
+[V3_LOCK_SCHEMA.md](V3_LOCK_SCHEMA.md). Lệnh study duy nhất sau prerequisites:
+`python scripts/v3/study.py confirm --out results/v3/confirm-001`.
+Hiện lệnh dừng exit2 trước model/audio vì cohort, gate, N_power, tool và
+device vẫn null. Chỉ kiểm CPU fixtures/metadata trong T015; **chưa chạy GPU,
+training, real-song development/power/gate, inference hoặc test xác nhận**.
+Không đổi PREREGISTRATION, rubric, dữ liệu cũ hoặc mở khóa bằng placeholder.
+
+Hành động con người còn thiếu, theo đúng thứ tự:
+
+1. Cung cấp mapping chính thức cho đủ tám pilot test clip và canonical alias
+   của candidate; cung cấp training-song roster đầy đủ của **cả hai** checkpoint
+   tại revisions đã pin. Đối chiếu test không trùng pilot/pretraining. Unknown
+   không phải no-overlap; yêu cầu T002 phía trên vẫn còn nguyên.
+2. Quyết định quyền nghiên cứu, attribution và target semantics cho MUSDB18-HQ
+   processed references; lưu nguồn/quyết định tại DATA.md và evidence được phép
+   commit. Phê duyệt ngân sách tải và dung lượng **trước** multi-GB download;
+   không có tải audio/checkpoint trong T015. RawStems ~187,5GB vẫn chưa được
+   phép tải và không tự thay thế cohort. Chuẩn bị roster, file hashes và
+   intervals theo contract, giữ audio ngoài Git, không chọn bằng điểm test.
+3. Cung cấp Linux/NVIDIA runtime do con người quản lý (không tài khoản người
+   khác/paid service trong task này). Cài dependencies, vendor source và đúng
+   năm checkpoints theo runbook; kiểm license/checksum nguồn từng checkpoint.
+   Đo metadata driver/GPU/Python/packages, export full dependency freeze, review
+   và commit device lock trước development. CUDA compatibility/memory/runtime
+   chưa đo; không gọi notebook hay fixtures là xác nhận GPU.
+4. Chạy CPU fixture suite trên code đã commit, giữ log/coverage/hashes để khóa
+   metric/tool; ghi BSS_eval SDR và ViSQOL audio **not run** khi chưa validate.
+   Review và commit cohort/tool/device refs sau protocol. Không đổi estimand,
+   graph, feature/grid, seed, threshold hoặc checkpoint để qua cổng.
+5. Chỉ sau các bước trên, chạy `develop` train/validation bằng entry point mới;
+   commit output rồi chạy `lock` để đo power đủ16 endpoints/ba seeds và chọn
+   gate theo held-out songs. Review generated JSON/CSV và commit gate/N_power
+   trước test. Nếu N_power>50, candidate official test50 không đủ: giữ BLOCKED,
+   không chuyển train sang test, cap N_power hoặc tự tạo cohort lớn hơn.
+6. Trước lệnh confirm, gắn cùng một kho `results/v3` bền vững cho mọi runtime,
+   sao lưu và kiểm quyền exclusive mkdir/fsync. Không dùng registry trống trên
+   máy khác. Sau claim, giữ receipt ngay cả lỗi/crash; đổi --out không retry.
+   Con người ghi deviation và những gì đã thấy nếu đề xuất thay đổi sau test;
+   không xóa receipt hoặc tự mở lượt mới. Sau run, xem missingness/n gate trước
+   mọi claim. Việc chuẩn bị không giải quyết listening/demo/page-limit blockers.
+
+Các bước này là prerequisites thật, không được điền giả trong phiên chuẩn bị.
+Nghiên cứu vẫn **CHƯA DONE**; chỉ software có thể PASS khi full rubric còn chặn.
