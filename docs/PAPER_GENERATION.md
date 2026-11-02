@@ -18,8 +18,9 @@ fresh run containing the identical source, `report.vi.md`, `Bao_cao_MSR.docx`,
 `paper_values.csv`, `provenance.json`, and `run.json`. Old `report/` documents
 and all pre-existing result CSV/WAV files are historical artifacts, preserved
 byte-for-byte. They are not silently relabelled as the current generated report.
-The standalone literature note `paper/related_work.md` is not included in this
-numerical report; publication integration and citation/build review remain open.
+Related-work prose is integrated into both report templates. The longer
+`paper/related_work.md` remains a separate literature note. Both reports cite
+the same verified keys from `refs.bib` and `docs/LIT_LOG.md`.
 
 Edit prose in `templates/paper/main.tex.in` and `report.vi.md.in`; all numeric
 content, including digits in dataset labels, must use registered placeholders.
@@ -66,7 +67,47 @@ limitations are omitted or reversed. Numeric facts retain six decimals to meet
 G's unchanged 1e-6 tolerance: the Abstract's -1.300534 and 0.135995 dB correspond
 to approximately -1.30 and +0.136 dB, with 4/12 positive validation clips.
 
-J remains pending publication/PDF/reviewer audits; G/H PASS does not imply
+J remains pending an authoritative page cap and hostile-reviewer audit; G/H PASS does not imply
 research completion, listening, or eligible data. Run the fast checker in an
 isolated checkout: the legacy wrapper still rewrites its current rubric CSV,
 and the original rubric file must stay unchanged.
+
+## LaTeX build and citation audit
+
+`make paper` now builds `main.pdf` inside the new run directory using
+`pdflatex`, `bibtex`, then two more `pdflatex` passes (shell escape disabled).
+Install a TeX distribution with the standard article, geometry, booktabs,
+lmodern and hyperref packages, plus Poppler (`pdfinfo`, `pdftoppm`). The
+repository's Python requirements remain in `environment.lock`. The build
+records the actual TeX/BibTeX versions in `build.json`, not a guessed runtime.
+No network download occurs during generation.
+
+Every compiler pass is retained as `build-*.log`; the final compiler log,
+BibTeX log, PDF metadata, file hashes and actual page count are recorded.
+Compiler failure or unresolved references abort generation without updating
+the current pointer. Existing output directories are refused. `main.tex`,
+`style.tex`, `refs.bib` and derived `references.bib` are bundled together, so
+the fresh directory can be compiled independently of the repository layout.
+The derived bibliography only adds URL notes from the existing source; it
+does not invent metadata or references.
+
+`references.vi.md` supplies the Word reference section. Citation keys in the
+LaTeX and Vietnamese source must match exactly and resolve to the bibliography
+and reading log. The Markdown dialect uses `[cite:key]`; Word renders it as
+`[key]`, matching the labels in its reference list. Dates, reference titles
+and URL digits are bibliographic metadata, verified independently against
+`refs.bib`; they are not experimental measurements. All scientific numeric
+tokens retain the unchanged CSV provenance and tolerance checks.
+
+`check_paper.py` reports J subchecks under `publication`: actual PDF build,
+citations, page count and hash-bound all-page visual QA. It does not infer
+visual quality from a successful build. `paper/visual_qa.json` can point to a
+review receipt in a fresh result directory; rebuilding makes an old review
+stale unless it binds both current artifact hashes.
+
+**Page-limit blocker:** the checked-in `docs/RUBRIC.md` has no numeric page
+limit, and no megaprompt file is available in this repository. A measured
+page count is therefore reported with `page_limit=null`; page compliance and
+aggregate J stay unpassed. The rubric is not edited or relaxed. A human must
+supply the authoritative limit and whether references/appendices count.
+See `docs/BLOCKERS.md`. The hostile reviews belong to the separate T011 task.

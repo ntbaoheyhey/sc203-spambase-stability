@@ -22,6 +22,9 @@ def report(tmp_path, request):
         template = root / 'templates/paper' / name
         assert old in template.read_text()
         template.write_text(template.read_text().replace(old, new))
+    (root / 'docs').mkdir()
+    shutil.copyfile(paper.ROOT / 'refs.bib', root / 'refs.bib')
+    shutil.copyfile(paper.ROOT / 'docs/LIT_LOG.md', root / 'docs/LIT_LOG.md')
     (root / 'paper').mkdir()
     outputs, provenance = paper.documents(root)
     out = root / 'results/v3/fixture-report'
@@ -29,7 +32,8 @@ def report(tmp_path, request):
     for name, text in outputs.items():
         (out / name).write_text(text)
     (root / 'paper/main.tex').write_text(outputs['main.tex'])
-    paper.write_word(outputs['report.vi.md'], out / 'Bao_cao_MSR.docx')
+    paper.write_word(outputs['report.vi.md'], out / 'Bao_cao_MSR.docx',
+                    paper.references(root, outputs['main.tex'], outputs['report.vi.md'])['word_markdown'])
     write_json(out / 'provenance.json', provenance)
     write_json(out / 'run.json', dict(status='completed', command='fixture', elapsed_seconds=0))
     rows = paper.fact_rows(provenance)

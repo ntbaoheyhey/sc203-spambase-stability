@@ -11,6 +11,7 @@ import re
 import zipfile
 import xml.etree.ElementTree as ET
 
+from msr_lab.publication import references, audit_publication
 from msr_lab.report_checks import claim_scan, limitations_audit
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -142,6 +143,7 @@ def markdown_blocks(text):
     """A small explicit report dialect, shared by authoring and Word verification."""
     blocks = []
     for line in text.splitlines():
+        line = re.sub(r'\[cite:([^]]+)\]', lambda m: '[' + m.group(1).replace(',', ', ') + ']', line)
         if not line.strip() or re.fullmatch(r'[|:\s-]+', line):
             continue
         if line.startswith('|'):
@@ -153,7 +155,8 @@ def markdown_blocks(text):
     return blocks
 
 
-def write_word(text, path):
+def write_word(text, path, bibliography=""):
+    text += "\n" + bibliography
     from docx import Document
     from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
     from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -265,8 +268,9 @@ def audit(root=ROOT):
                 errors.append(f'{name}: differs from CSV-generated content')
         if (root / 'paper/main.tex').read_text() != outputs['main.tex']:
             errors.append('paper/main.tex: differs from CSV-generated content')
+        bibliography = references(root, outputs['main.tex'], outputs['report.vi.md'])
         actual_word, extras = word_text(folder / 'Bao_cao_MSR.docx')
-        expected_word = [cell for _, cells in markdown_blocks(outputs['report.vi.md']) for cell in cells]
+        expected_word = [cell for _, cells in markdown_blocks(outputs['report.vi.md'] + '\n' + bibliography['word_markdown']) for cell in cells]
         if actual_word != expected_word or extras:
             errors.append('Word text differs from CSV-generated Vietnamese report')
         with (folder / 'paper_values.csv').open(newline='') as stream:
@@ -298,6 +302,9 @@ def audit(root=ROOT):
                                       and all(c['passed'] for c in result['limitations_checks']))
     except (OSError, ValueError, KeyError, zipfile.BadZipFile, ET.ParseError) as exc:
         result['errors'].append(f'{type(exc).__name__}: {exc}')
+    if 'bibliography' in locals():
+        result['publication'] = audit_publication(root, folder, bibliography)
+        result['pending_checks'] = result['publication']['pending']
     result['G'] = 'PASS' if result['numbers_pass'] else 'FAIL'
     result['H'] = 'PASS' if result['limitations_pass'] else 'FAIL'
     return result

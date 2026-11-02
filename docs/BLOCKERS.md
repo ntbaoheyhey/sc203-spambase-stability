@@ -86,3 +86,17 @@ Các giới hạn này chứng minh giao thức xác nhận trên release đang 
 5. Tái tạo bảng từ raw audio/checkpoint trên runtime đã khóa, bổ sung ba demo có target hoặc công khai fail; không điều chỉnh WAV pilot để đạt E1.
 
 Hiện không có CUDA trên máy chạy. MPS có sẵn nhưng runner không hỗ trợ STFT phức trên MPS; đây không phải bằng chứng rằng nhóm không có GPU khác. Notebook GPU chưa được chạy và chưa có quyền truy cập runtime Kaggle trong phiên này. Không huấn luyện mới.
+
+
+## T010 — Thiếu giới hạn trang có thẩm quyền
+
+`docs/RUBRIC.md` hiện không có số trang tối đa; repo cũng không chứa tệp
+megaprompt được mô tả trong yêu cầu T010. Bộ dựng PDF đo số trang thực bằng
+Poppler và đối chiếu log LaTeX nhưng không tự đặt giới hạn. J vẫn FAIL;
+`page_limit=null` là BLOCKED, không phải PASS. Không sửa hoặc hạ rubric.
+
+Hành động con người cần làm: cung cấp yêu cầu gốc về số trang tối đa, loại
+trang/layout bắt buộc và việc có tính References/appendix hay không; ghi
+nguồn/decision trong inbox hoặc tài liệu này. Sau đó checker có thể đối
+chiếu PDF đã tạo với giới hạn có thẩm quyền. Không cần suy luận, test audio
+hoặc đổi số liệu để thực hiện việc này. Phản biện SELF_REVIEW là T011 riêng.
