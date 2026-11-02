@@ -89,3 +89,25 @@ Việc tiếp theo: con người cung cấp mapping/đầu vào hoặc quyết �
 | H | FAIL |
 | I | BLOCKED |
 | J | FAIL |
+
+## 2026-11-02 11:28 UTC — commit 51ebd60f8313ed39014c48bb459381d98f03ba2b
+
+Giai đoạn hiện tại: P1/T003 — acceptance portability và bảo toàn hash đạt; nghiên cứu **CHƯA DONE**. · Rubric: 1/10 PASS, 3 FAIL, 6 BLOCKED.
+Đã chạy thật: `make test` exit 0, 4.363470s, 41 tests CPU PASS, coverage chính xác 92.56830601092896%, ruff E9/F PASS. `python tools/verify_pilot.py` exit 0, 0.049793s, 17 pilot files và số liệu gốc khớp. `python scripts/final_check.py --scan-paths` exit 0, 0.284258s: mười tệp còn hit đều có disclosure tại DEVIATIONS và SHA256 ghim tại PATH_EXCEPTIONS; không có hit chưa disclosure hoặc exception stale. `PYTHON=python sh scripts/final_check.sh --fast --out results/v3/t003-path-audit-20261102T1128Z-fast` exit 0, 6.991696s, in SOFTWARE PASS; RESEARCH CHƯA DONE. Preflight riêng exit 2, 0.684920s, metadata-only, confirmation CLOSED. Chạy trong checkout cô lập đúng commit trên; toàn bộ 284 tệp results/demo/report/CSV/WAV đã snapshot không đổi hash, diff hai manifest rỗng. [Acceptance](../results/v3/t003-path-audit-20261102T1128Z/acceptance_check.json), [run/commands](../results/v3/t003-path-audit-20261102T1128Z/run.json), [rubric mới](../results/v3/t003-path-audit-20261102T1128Z-fast/rubric_status.csv), [CI xanh đúng source commit](../results/v3/t003-delivery-20261102T1130Z/ci_source_commit.json), run 41436611660. CI được dispatch CPU trên child branch, không thay workflow hoặc PR head.
+Thay đổi: bỏ ví dụ home directory cá nhân trong ba tài liệu nguồn orchestrator; thêm scanner tracked UTF-8/JSON/Office XML, regression tests, gate trong final_check và disclosure có hash. Bốn log cũ giữ nguyên, sáu tệp runtime/shebang có đường dẫn hệ thống có chủ đích được công khai. Không có hit trong run.json tracked. Evidence mới chỉ trong bốn thư mục t003-path-audit và một t003-delivery; không ghi lại rubric gốc. Lượt đầu tại f0f7cd9 có tests/pilot PASS nhưng scanner/CI FAIL do fixture chứa chuỗi nhìn giống Windows drive; giữ run failed và log, sửa cách tạo newline rồi chạy lại ở commit trên, không nới scanner hoặc thêm exception.
+Chưa chạy: inference/training, full final_check, xác nhận/test audio v3, real-song power/gate, GPU/MPS compute, nghe, build paper/Word, notebook hoặc orchestrator workers. Không có ALL PASS. CI receipt ở trên chứng minh source commit, không tự nhận là CI của commit evidence kế tiếp.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): các blocker nghiên cứu trong BLOCKERS/SONG_IDS/PREREGISTRATION/V3_SOFTWARE giữ nguyên; cần mapping/cohort/license và các lock theo protocol. T003 không còn gap acceptance riêng; không tạo blocker hoặc followup trùng cho các việc đã có trong queue.
+Việc tiếp theo: commit/push evidence chỉ lên orchestrator-sc203 và cập nhật PR #1 giữ DRAFT, nêu rõ source commit và child evidence commit khác PR head research-v2. Tiếp tục queue hiện có; không mở xác nhận. Không có detached job.
+
+| Rubric | Trạng thái tại commit kiểm tra |
+|---|---|
+| A | BLOCKED |
+| B | BLOCKED |
+| C | BLOCKED |
+| D | BLOCKED |
+| E | BLOCKED |
+| F | PASS |
+| G | FAIL |
+| H | FAIL |
+| I | BLOCKED |
+| J | FAIL |

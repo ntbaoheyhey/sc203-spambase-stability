@@ -1,0 +1,60 @@
+{
+  "commit": "f0f7cd924e3a657a71b1b7efc108b2ae5b46b432",
+  "seed": null,
+  "command": "python .codex-orchestrator/verification/T003-20261102T1115Z/verify_t003.py",
+  "kind": "read_only_path_and_preservation_audit",
+  "status": "failed",
+  "started_utc": "2026-11-02T11:22:44.133543+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "ruff": "0.17.3",
+    "torch": "2.8.0"
+  },
+  "working_tree_dirty": false,
+  "paths": [
+    "results/v3/t003-path-audit-20261102T1125Z"
+  ],
+  "elapsed_seconds": 4.013884250001865,
+  "evaluated_commit": "f0f7cd924e3a657a71b1b7efc108b2ae5b46b432",
+  "isolated_checkout": ".qa/t003-checkout",
+  "confirmation_open": false,
+  "test_audio_consumed": false,
+  "commands": [
+    {
+      "command": [
+        "make",
+        "test"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 3.66687266700319
+    },
+    {
+      "command": [
+        "python",
+        "tools/verify_pilot.py"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.04810145900410134
+    },
+    {
+      "command": [
+        "python",
+        "scripts/final_check.py",
+        "--scan-paths"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.2579064159945119
+    }
+  ],
+  "error": "AssertionError: path-audit",
+  "ended_utc": "2026-11-02T11:22:48.136756+00:00"
+}
