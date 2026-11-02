@@ -1,0 +1,59 @@
+{
+  "commit": "09c00e3ec19eaf7e445f579061cad41de997c0af",
+  "seed": 203,
+  "command": "python .codex-orchestrator/verification/T014/render_review.py",
+  "kind": "publication_visual_render",
+  "status": "completed",
+  "started_utc": "2026-11-02T14:13:40.980656+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "python-docx": "1.2.0",
+    "Pillow": "12.3.0"
+  },
+  "working_tree_dirty": true,
+  "paths": [
+    "results/v3/t014-visual-20261102T141340Z"
+  ],
+  "elapsed_seconds": 3.0801926249987446,
+  "commands": [
+    {
+      "command": [
+        "pdftoppm",
+        "-r",
+        "120",
+        "-png",
+        "results/v3/t014-paper-20261102T141321Z/main.pdf",
+        "results/v3/t014-visual-20261102T141340Z/pdf-qa/page"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.7399537919991417,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "$HOME/.codex/plugins/cache/openai-primary-runtime/documents/26.1026.10807/skills/documents/render_docx.py",
+        "results/v3/t014-paper-20261102T141321Z/Bao_cao_MSR.docx",
+        "--output_dir",
+        "results/v3/t014-visual-20261102T141340Z/word-qa",
+        "--emit_pdf"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.3069329589925474,
+      "raw_log_sha256": "1ad5cc67a3d980215f91e9d438bfb379e8b0eee74b4bdc674f791639ebe5b3bd",
+      "export_log_sha256": "38cf0a344399ada8026e3c748aa6866a2ed01f40a4eeb0a5dc5c313aac0c1e87"
+    }
+  ],
+  "inputs": [
+    "results/v3/t014-paper-20261102T141321Z/main.pdf",
+    "results/v3/t014-paper-20261102T141321Z/Bao_cao_MSR.docx"
+  ],
+  "inference_executed": false,
+  "test_consumed": false,
+  "ended_utc": "2026-11-02T14:13:44.050676+00:00"
+}

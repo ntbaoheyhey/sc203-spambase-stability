@@ -12,6 +12,8 @@ MoisesDB mở rộng phân loại nguồn; MUSDB có tên bài nhưng quyền ph
 
 ## Phương pháp
 Base là tách nguồn; full là denoise trước tách nguồn rồi neural dereverb. Số liệu lấy từ CSV điểm đã bảo toàn và bảng phân tích hồi cứu đã lưu. Seed bootstrap {{bootstrap_seed}} và {{bootstrap_repeats}} lần lấy mẫu lại kế thừa phân tích đó, không chọn mới. CI percentile chưa hiệu chỉnh; p dùng family Holm hồi cứu gốc. Nhãn clip và hash target không chứng minh danh tính bài hát. Đây không phải family endpoint xác nhận theo bài của giao thức mới.
+
+SI-SDR dùng tín hiệu đã trừ trung bình và hệ số chiếu chung cho stereo, không dịch thời gian hoặc chỉnh gain theo target. Các điều kiện validation dùng lại nhãn source clip nên các hàng không phải lần lặp độc lập. Nhãn điều kiện không cung cấp mức nhiễu đầu vào hoặc thời gian vang đã đo. Pipeline neural dereverb đã lưu có cơ chế bỏ qua cố định của tác giả khi RMS sụt mạnh; điểm số mô tả pipeline gồm cơ chế đó.
 ## Giả thuyết
 Các giả thuyết về phục hồi, ngưỡng hiệu quả thực tiễn và gate chưa được đánh giá xác nhận; giữ nguyên quy tắc đăng ký. Chưa có cohort hợp lệ được khóa, power đo trên bài thật hoặc gate nghiên cứu. CI chứa không thì không phân biệt được; CI không chứa không ở phân tích proxy thăm dò vẫn không xác nhận giả thuyết.
 
@@ -30,6 +32,7 @@ Có {{val_all_positive}} trong {{val_all_n}} clip validation và {{test_all_posi
 
 Trung bình validation khi loại từng nhóm proxy nằm trong [{{val_leave_min}}, {{val_leave_max}}] dB. Đây không phải phân tích loại từng bài hát đã xác minh.
 Các ablation đảo thứ tự đã lưu dưới đây cũng là validation thăm dò. Bảng chỉ mô tả trung bình; không hỗ trợ kết luận suy diễn về chiều tác động.
+Contrast denoise so sánh khử nhiễu trên nguồn đã tách với tách từ mixture đã khử nhiễu. Contrast dereverb so sánh tách từ mixture đã khử vang với khử vang trên nguồn đã tách. Full đảo khử vang mixture, tách nguồn rồi khử nhiễu nguồn ước lượng. Áp dụng dereverberator học cho vocals lên mixture là stress test ngoài phân phối. Khi bước khử vang bị bỏ qua, điểm có thể bằng nhau mà chưa chứng minh phục hồi tương đương ở các vị trí.
 
 | Contrast | Clip | Chênh lệch trung bình dB |
 |---|---|---|
@@ -55,4 +58,4 @@ Trung bình validation âm và pilot test dương vẫn là quan sát thăm dò.
 Mỗi số đo và nhãn dataset chứa chữ số trong phần khoa học truy tới một dòng và cột CSV. Ledger provenance ghi hash nguồn, selector, lệnh tạo và vị trí ký tự; Word và LaTeX dùng chung registry. Báo cáo cũ giữ nguyên; mỗi báo cáo mới nằm trong thư mục run độc quyền. Các con số thuộc metadata tài liệu tham khảo được đối chiếu riêng với bibliography đã xác minh.
 
 ## Tái lập
-Chạy make paper trong môi trường Python đã khóa với LaTeX, BibTeX và Poppler. Mỗi lượt tạo thư mục kết quả mới gồm PDF, Word tiếng Việt, bản sao bibliography và style, log từng lượt biên dịch, receipt build và thời lượng thực. Mọi số đo và nhãn dữ liệu có chữ số trong phần khoa học truy tới cùng CSV qua ledger. Năm xuất bản và locator tài liệu tham khảo sinh từ refs.bib, không phải số đo thí nghiệm. Audit chỉ đọc dựng lại số liệu và danh sách citation. Tái lập từ audio thô, giới hạn trang được quy định và phản biện độc lập vẫn là yêu cầu riêng.
+Chạy make paper trong môi trường Python đã khóa với LaTeX, BibTeX và Poppler. Mỗi lượt tạo thư mục kết quả mới gồm PDF, Word tiếng Việt, bản sao bibliography và style, log từng lượt biên dịch, receipt build và thời lượng thực. Mọi số đo và nhãn dữ liệu có chữ số trong phần khoa học truy tới cùng CSV qua ledger. Năm xuất bản và locator tài liệu tham khảo sinh từ refs.bib, không phải số đo thí nghiệm. Audit chỉ đọc dựng lại số liệu và danh sách citation. Tự phản biện trong repo ghi các điểm yếu khoa học còn lại; đây là phản biện đối kháng nội bộ, chưa phải phản biện bên ngoài. Tái lập từ audio thô và giới hạn trang có thẩm quyền vẫn chưa được giải quyết.

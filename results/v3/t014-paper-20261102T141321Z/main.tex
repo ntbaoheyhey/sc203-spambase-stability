@@ -1,0 +1,75 @@
+\input{style}
+\title{Restoration and music source separation\\A retrospective pilot audit}
+\author{SC research project}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+All reported measurements are retrospective and exploratory. The full-minus-base SI-SDR mean was -1.300534 dB on 12 validation clips, with bootstrap CI [-3.376411, 0.017283] dB and Holm-adjusted p=1.000000. The already-observed pilot test mean was 0.135995 dB on 8 clips, with CI [0.055504, 0.245294] dB and Holm-adjusted p=0.656250. Observed positive differences occurred in 4/12 validation clips. These intervals use unverified proxy groups, not verified independent songs. The study is underpowered; confirmatory evaluation remains BLOCKED. No new test inference was performed for this report.
+\end{abstract}
+\section*{Introduction and research question}
+We examine the observed difference between source separation with restoration and source separation alone. The existing pilot was seen before preregistration. Its test scores are descriptive historical evidence and cannot select a gate, parameter, threshold, or confirmatory cohort. The present report is an exploratory audit, not evidence that restoration reliably changes performance in a population of songs.
+\section*{Related work}
+Music source restoration targets unprocessed instruments, whereas conventional separation often evaluates processed stems \cite{msr,msrbench,challenge}. The sequential X-LANCE system and Restore, Separate, Restore already combine restoration and separation \cite{xlance,restoreseparate}; this audit makes no architectural novelty claim. Band-split recurrent and transformer systems, hybrid transformers, and Open-Unmix provide separator context \cite{bsrnn,bsroformer,htdemucs,openunmix}. We do not attribute a system comparison to architecture alone.
+
+MoisesDB expands source taxonomies; MUSDB is a named-song separation resource with component-specific rights \cite{moisesdb,musdb}. Neither automatically supplies an independent raw-target cohort. SI-SDR is a signal distortion measure, not a listening score \cite{sisdr}. Bootstrap and rank-test sources provide methodological context only within their recorded reading scope \cite{efron,wilcoxon}. The ITU listening recommendation supplies prospective context, not listening results \cite{mushra}. Reading scopes and archived primary-source locators are retained in the literature log.
+\section*{Methods}
+Base denotes separation alone; full denotes denoising before separation followed by neural dereverberation. We use the preserved SI-SDR score CSVs and their published retrospective summaries. Bootstrap seed 203 and 10000 resamples are inherited from that analysis, not selected anew. Its percentile intervals are unadjusted; the displayed p-values use the historical Holm family of retrospective contrasts. Proxy source-clip labels and target hashes do not establish song identity. These exploratory statistics are not the prospective song-level endpoint family.
+
+SI-SDR uses zero-mean signals and a shared stereo projection coefficient, without target-based time shifting or gain adjustment. Validation conditions reuse source-clip labels, so their rows are not independent replicates. Condition labels do not provide measured input noise levels or reverberation times. The saved neural dereverberation pipeline includes the author's fixed RMS-collapse bypass; its scores describe that guarded pipeline.
+
+\section*{Hypotheses}
+The prospective hypotheses concerning restoration, the practical effect threshold, and gate selection remain unassessed. Their registered decision rules remain unchanged. There is no eligible locked cohort or measured prospective power, and no fitted research gate. An interval containing zero is inconclusive; an interval excluding zero in this exploratory proxy analysis does not establish a confirmatory result.
+\section*{Exploratory results}
+Positive observed full-minus-base differences occurred in 4 of 12 validation clips and 7 of 8 pilot test clips. Counts refer to clips, not songs. All table entries below are retrospective and exploratory.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Split / condition & Clips & Mean dB & CI lower dB & CI upper dB & Holm p\\
+\midrule
+Validation / ALL & 12 & -1.300534 & -3.376411 & 0.017283 & 1.000000\\
+Validation / DT0 & 4 & -3.098615 & -8.585760 & 0.071088 & 1.000000\\
+Validation / DT4 & 4 & 0.018712 & -0.006732 & 0.044156 & 1.000000\\
+Validation / DT6 & 4 & -0.821700 & -1.606681 & -0.036719 & 1.000000\\
+Test / ALL & 8 & 0.135995 & 0.055504 & 0.245294 & 0.656250\\
+Test / non-blind & 4 & 0.178211 & 0.039558 & 0.374437 & 1.000000\\
+Test / streaming & 4 & 0.093779 & 0.032708 & 0.150407 & 1.000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Exploratory validation leave-one-proxy-group-out means ranged from -1.747729 to -0.234139 dB. This is not leave-one-verified-song-out sensitivity.
+
+The following saved order ablations are also exploratory validation evidence. They are descriptive means only; no inferential directional conclusion is supported by this table.
+The denoise contrast compares denoising the separated estimate with separating a denoised mixture. The dereverb contrast compares separating a dereverberated mixture with dereverberating the separated estimate. Reverse full dereverberates the mixture, separates it, then denoises the estimate. Applying the vocals-trained dereverberator to a mixture is an out-of-distribution stress test. A bypassed dereverberation stage can produce equal scores without demonstrating equivalent restoration at the different positions.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Contrast & Clips & Mean difference dB\\
+\midrule
+Denoise after minus before separation & 12 & -0.011322\\
+Dereverb before minus after separation & 12 & 0.105257\\
+Reverse full minus standard full & 12 & 0.093641\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Failure analysis and control}
+The historical validation clip 215\_DT0 had an observed full-minus-base difference of -11.445084 dB. It is retained without modifying its waveform or excluding its score. This observation alone cannot identify the acoustic mechanism.
+
+In the existing demo, keyboards RMS was -102.309422 dBFS and peak amplitude was 0.0001263186. The saved silence check failed. In a separate exploratory validation control with an active reference, direct keyboards extraction had RMS -23.467943 dBFS and SI-SDR -5.242081 dB; denoise-then-extract had RMS -23.476236 dBFS and SI-SDR -5.233779 dB. This control cannot establish correctness or source presence in the demo without a demo reference.
+\section*{Limitations}
+The sample comprises 12 validation clips and 8 already-observed pilot test clips. The sample is small and underpowered; prospective power has not been established. Song identities remain unverified; independence and cross-split song overlap are unknown. All measurements use pretrained checkpoints, with no training in this study. Pilot and saved order/control inference were CPU-only. The GPU notebook was not run. The prospective synthetic noise and reverberation grid has not been run on a research cohort; synthetic degradations cannot establish behavior on real recordings. There was no listening test. Pretraining contamination remains unresolved; overlap with checkpoint training songs cannot be ruled out. Cohort licensing/identity remain unresolved, and there are no locked cohort, power, gate, or metric/device decisions sufficient to open confirmation.
+\section*{Discussion}
+The split means differ in sign, while the validation failure and order ablations show why aggregate pilot scores deserve scrutiny. Dataset and degradation differences, small samples and unresolved song identity prevent a causal explanation of that contrast. The active-reference keyboards control tests a separate input; it does not repair the silent demo or prove that the demo contains keyboards. No gate is selected from these test scores.
+\section*{Ethics and Data License}
+The dataset cards describe noncommercial attribution terms; the exact release and component terms are recorded in the data-license ledger. Research access is not blanket permission to redistribute music. This reporting build reads existing summary CSVs and downloads no audio. No new copyrighted audio is included. Legacy demo files are preserved as historical evidence; their presence is not a release-license determination. A new cohort requires source-specific rights, verified identities and a contamination audit before confirmation. There are no human listening participants or perceptual ratings in this study.
+\section*{Conclusion}
+The negative validation mean and positive pilot test mean remain exploratory observations. Confirmatory research is BLOCKED. This reporting command performs CSV reading and document generation only; it does not train, run inference, consume a test receipt, or estimate an unrecorded runtime.
+
+\section*{Reproducibility}
+Every measured numerical token and numeric dataset label in this source is generated from a specific result CSV row and column. The generated provenance ledger records source hashes, selectors, commands, and character spans. The Vietnamese Word report uses the same value registry. Historical reports are retained unchanged; the current generated source and each fresh report run are audited separately. Run \texttt{make paper} in the locked Python environment with LaTeX, BibTeX and Poppler installed. Each invocation creates a fresh result directory containing the PDF, Vietnamese Word report, copied bibliography and style, per-pass compiler logs, a build receipt and a wall-clock run receipt. Compiler warnings and unresolved references are checked. Bibliographic dates and locators come from the bibliography, not experimental CSVs. A read-only paper audit reconstructs the numerical content and citation lists. The repository self-review records unresolved scientific weaknesses; it is internal adversarial review, not external peer review. Raw-audio reproduction and an authoritative publication page limit remain unresolved.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -67,7 +67,8 @@ limitations are omitted or reversed. Numeric facts retain six decimals to meet
 G's unchanged 1e-6 tolerance: the Abstract's -1.300534 and 0.135995 dB correspond
 to approximately -1.30 and +0.136 dB, with 4/12 positive validation clips.
 
-J remains pending an authoritative page cap and hostile-reviewer audit; G/H PASS does not imply
+J remains pending an authoritative page cap; the completed internal hostile reviews and
+finding dispositions are in [SELF_REVIEW.md](SELF_REVIEW.md). G/H PASS does not imply
 research completion, listening, or eligible data. Run the fast checker in an
 isolated checkout: the legacy wrapper still rewrites its current rubric CSV,
 and the original rubric file must stay unchanged.
@@ -110,7 +111,11 @@ limit, and no megaprompt file is available in this repository. A measured
 page count is therefore reported with `page_limit=null`; page compliance and
 aggregate J stay unpassed. The rubric is not edited or relaxed. A human must
 supply the authoritative limit and whether references/appendices count.
-See `docs/BLOCKERS.md`. The hostile reviews belong to the separate T011 task.
+See `docs/BLOCKERS.md`; its existing exact human action is unchanged. T014 completed
+the internal hostile reviews in `docs/SELF_REVIEW.md`. The current publication
+checker still conservatively hard-codes `self_review_pass=false`; it does not
+validate review contents. Manual review acceptance is recorded separately, and
+neither this document nor the review upgrades aggregate J to PASS.
 
 Compiler logs are exported with host/runtime prefixes replaced by placeholders
 and trailing whitespace normalized. `build.json` records raw and exported
