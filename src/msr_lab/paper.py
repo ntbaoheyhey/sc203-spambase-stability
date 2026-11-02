@@ -172,17 +172,22 @@ def write_word(text, path):
         style.paragraph_format.space_after = Pt(6)
         style.paragraph_format.line_spacing = 1.08
     table = None
-    for kind, content in markdown_blocks(text):
+    blocks = markdown_blocks(text)
+    for index, (kind, content) in enumerate(blocks):
         if kind != 'row':
+            after_table = table is not None
             table = None
-            doc.add_paragraph(content[0], {'title': 'Title', 'heading': 'Heading 1',
-                                          'paragraph': 'Normal'}[kind])
+            paragraph = doc.add_paragraph(content[0], {'title': 'Title', 'heading': 'Heading 1',
+                                                      'paragraph': 'Normal'}[kind])
+            if after_table:
+                paragraph.paragraph_format.space_before = Pt(6)
             continue
         header = table is None
         if header:
+            doc.paragraphs[-1].paragraph_format.keep_with_next = True
             table = doc.add_table(rows=0, cols=len(content))
             table.autofit = False
-            widths = {6: [4.1, .8, 2.9, 2.9, 2.9, 1.8],
+            widths = {6: [5.2, 1.2, 3.0, 3.0, 3.0, 2.0],
                       3: [10.4, 1.0, 6.0], 4: [6.2, 3.8, 3.8, 3.6]}[len(content)]
             for column, width in zip(table.columns, widths):
                 column.width = Cm(width)
@@ -210,11 +215,16 @@ def write_word(text, path):
                 paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT if i == 0 else WD_ALIGN_PARAGRAPH.CENTER
                 paragraph.paragraph_format.space_before = Pt(4)
                 paragraph.paragraph_format.space_after = Pt(4)
+                paragraph.paragraph_format.keep_with_next = (
+                    index + 1 < len(blocks) and blocks[index + 1][0] == 'row')
                 for run in paragraph.runs:
                     run.font.size, run.bold = Pt(9), header
     doc.core_properties.title = 'Phục hồi và tách nguồn âm nhạc qua phân tích thăm dò'
     doc.core_properties.author = 'Nhóm nghiên cứu SC'
     doc.core_properties.subject = STATUS
+    for element in [doc.styles._element, doc._element]:
+        for border in list(element.iter(qn('w:pBdr'))):
+            border.getparent().remove(border)
     doc.save(path)
 
 
