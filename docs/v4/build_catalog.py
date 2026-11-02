@@ -115,6 +115,8 @@ with (ROOT/'refs_v4.bib').open('w') as handle:
         if kind=='article': handle.write(f'  journal = {{{row["venue"]}}},\n')
         handle.write(f'  note = {{Verified source access {row["accessed_utc"]}; verified=Y}}\n}}\n\n')
 
+(ROOT/'refs_v4.bib').write_text((ROOT/'refs_v4.bib').read_text().rstrip()+'\n')
+
 # Numbers below are source transcriptions, never outputs of local inference.
 sota = []
 MM = 'BSS Eval v4 SDR via museval; median 1-s frames within song then median songs; average stems only for overall'

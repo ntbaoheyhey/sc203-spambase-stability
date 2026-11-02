@@ -12,7 +12,7 @@ backbone_model:
   gradient_checkpointing: true
 
   tanh_mask: true
-  
+
   # BS-RoFormer parameters
   dim: 384
   audio_channels: ${..num_channels}
@@ -33,15 +33,15 @@ backbone_model:
 
 
 loss_modules:
-  wave: 
+  wave:
     _target_: model.loss.WaveLoss
     loss_type: "L1"
     decibel: false
 
   snr:
     _target_: model.loss.SNRLoss
-    
-  spec: 
+
+  spec:
     _target_: model.loss.MRSTFTLoss
     n_ffts: [4096, 2048, 1024, 512, 256]
     hop_sizes: [147, 147, 147, 147, 147]

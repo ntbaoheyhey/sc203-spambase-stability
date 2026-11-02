@@ -90,7 +90,7 @@ This creates the container file `container/iterative-separation.sif`.
 
 ### 2. Configure Weights & Biases Logging
 
-The training code also requires a Weights & Biases account to log the training outputs. 
+The training code also requires a Weights & Biases account to log the training outputs.
 Please create an account and follow the instruction.
 
 Once you create your WandB account,

@@ -2,7 +2,7 @@
 
 **Phase v4-A/B/C/D xong; chờ nhóm chọn hướng và duyệt ngân sách trước khi chạy baseline.** Đây là hoàn tất phần tra cứu/thiết kế/hạ tầng của prompt, không phải nghiên cứu hay paper đã hoàn tất.
 
-Nhánh `research-v4-rescope` được tạo từ `origin/orchestrator-sc203`, base `3a77b83`, trong worktree riêng để bảo toàn thay đổi v3 chưa commit ở checkout cũ. Implementation commit: `9ab323406dffff316f73a12f0bc602e1cc007426`. Hai smoke runs ghi đúng SHA này. PR chỉ draft vào `orchestrator-sc203`; URL được ghi trong `session/pr_receipt.json` sau khi tạo. Không merge, không push main, không force-push hoặc publish public.
+Nhánh `research-v4-rescope` được tạo từ `origin/orchestrator-sc203`, base `3a77b83`, trong worktree riêng để bảo toàn thay đổi v3 chưa commit ở checkout cũ. Implementation commit: `9ab323406dffff316f73a12f0bc602e1cc007426`. Hai smoke runs ghi đúng SHA này. Đã push và mở [draft PR #3](https://github.com/ntbaoheyhey/sc203-spambase-stability/pull/3) vào `orchestrator-sc203`; metadata nằm trong `session/pr_receipt.json`. Không merge, không push main, không force-push hoặc publish public.
 
 ## Khuyến nghị trong 10 dòng
 
@@ -59,7 +59,7 @@ Recall kiểm tra config/manifest/artifact hashes; integration receipt xác nh�
 
 ## Mọi command failure và source-access failure
 
-`session/command_errors.jsonl` giữ **6 command failures**, gồm:
+`session/command_errors.jsonl` giữ **7 command failures**, gồm:
 
 1. `git fetch origin orchestrator-sc203 && git show-ref --verify refs/remotes/origin/orchestrator-sc203 ...`: **exit 128**; fetch không tạo remote-tracking ref do refspec. Explicit fetch `refs/heads/orchestrator-sc203:refs/remotes/origin/orchestrator-sc203` đã thành công trước tạo worktree.
 2. Inline Python HTML metadata inspection: **exit 1, UnicodeDecodeError**, scholarly response không decode UTF-8; bỏ response khỏi usable evidence, đọc các metadata còn lại riêng.
@@ -67,6 +67,7 @@ Recall kiểm tra config/manifest/artifact hashes; integration receipt xác nh�
 4. Inline Python extraction/error-ledger attempt 2: **exit 1, SyntaxError**, cùng lỗi quoting trong `with` suite; đã ghi cả hai lần và rerun bằng multiline template.
 5. Inline Python protected-file/catalog-count audit: **exit 1, SyntaxError**, literal backslash-n trong `with`; rerun thành công, không đổi protected bytes.
 6. `tools/v4_smoke.py --test-receipt docs/v4/session/test_receipt.json --allow-dirty --dirty-reason ... --fail-fixture`: **exit 1 có chủ ý**, RuntimeError fixture; đây là test failure path đã được ghi `failed`, không phải test suite thất bại.
+7. `git diff --check origin/orchestrator-sc203`: **exit 2**, trailing whitespace trong source snapshots và blank EOF của BibTeX; đã normalize whitespace ở các file v4 mới, sửa generator và rerun check thành công. Không đổi source facts hoặc protected files.
 
 Source access: IEEE Apollo HTTP420 (paper xác minh qua arXiv); guessed validation URLs HTTP401 (đúng alias MSRBench được tìm sau); Semantic Scholar HTTP429; SCImago/ACM DOI HTTP403; web tool chặn CORE/CVF/DOI ở một số lượt (CORE/CVF đọc được qua direct HTTP). OpenReview HTTP200 browser challenge và một IEEE HTTP202 empty body không xác nhận nội dung paper. CVF candidate có abstract nhưng chưa có allowed identifier verified; candidate đó và Enhance Then Separate nằm trong unverified table. Chi tiết mỗi URL/UTC/status ở access/web receipts; không suy diễn 401 thành quyền truy cập hoặc sự tồn tại của private dataset.
 
