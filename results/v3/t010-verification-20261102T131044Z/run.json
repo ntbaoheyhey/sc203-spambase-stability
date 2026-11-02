@@ -1,0 +1,125 @@
+{
+  "commit": "4dc521c38c4c9b224917591b11798150b8b25f7c",
+  "seed": 203,
+  "command": "python .codex-orchestrator/verification/T010/verify_t010.py",
+  "kind": "publication_acceptance_audit",
+  "status": "completed",
+  "started_utc": "2026-11-02T13:10:44.178701+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "ruff": "0.17.3",
+    "torch": "2.8.0",
+    "python-docx": "1.2.0"
+  },
+  "working_tree_dirty": false,
+  "paths": [
+    "results/v3/t010-verification-20261102T131044Z"
+  ],
+  "elapsed_seconds": 17.65763358300319,
+  "evaluated_commit": "4dc521c38c4c9b224917591b11798150b8b25f7c",
+  "isolated_checkout": ".qa/t010-checkout",
+  "confirmation_open": false,
+  "test_audio_consumed": false,
+  "commands": [
+    {
+      "label": "make-test",
+      "command": [
+        "make",
+        "test"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 6.863733834004961
+    },
+    {
+      "label": "paper-audit",
+      "command": [
+        "python",
+        "scripts/v3/check_paper.py"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.08272166700044181
+    },
+    {
+      "label": "claim-scanner",
+      "command": [
+        "python",
+        "scripts/v3/check_claims.py",
+        "paper/main.tex",
+        "results/v3/t010-paper-20261102T130738Z/report.vi.md"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.024759040999924764
+    },
+    {
+      "label": "literature",
+      "command": [
+        "python",
+        "scripts/v3/check_literature.py"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.04478474998904858
+    },
+    {
+      "label": "path-audit",
+      "command": [
+        "python",
+        "scripts/final_check.py",
+        "--scan-paths"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.33515833299316
+    },
+    {
+      "label": "exclusive-output",
+      "command": [
+        "make",
+        "paper",
+        "PAPER_OUT=results/v3/t010-paper-20261102T130738Z"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "elapsed_seconds": 0.08075187500799075
+    },
+    {
+      "label": "final-check-fast",
+      "command": [
+        "sh",
+        "scripts/final_check.sh",
+        "--fast",
+        "--out",
+        "results/v3/t010-verification-20261102T131044Z-fast"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 9.561648875009269
+    },
+    {
+      "label": "preflight",
+      "command": [
+        "python",
+        "scripts/v3/preflight.py",
+        "--out",
+        "results/v3/t010-verification-20261102T131044Z-readiness"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "elapsed_seconds": 0.5701740420045098
+    }
+  ],
+  "acceptance": "BLOCKED only on authoritative page-limit requirement",
+  "publication_evidence_pass": true,
+  "page_limit_pass": false,
+  "research_status": "CHƯA DONE",
+  "ended_utc": "2026-11-02T13:11:01.826920+00:00"
+}

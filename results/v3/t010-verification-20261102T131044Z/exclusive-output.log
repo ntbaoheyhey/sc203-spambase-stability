@@ -1,0 +1,15 @@
+python scripts/v3/build_paper.py --out results/v3/t010-paper-20261102T130738Z
+Traceback (most recent call last):
+  File "$CHECKOUT/scripts/v3/build_paper.py", line 56, in <module>
+    main()
+  File "$CHECKOUT/scripts/v3/build_paper.py", line 25, in main
+    with run_directory(out, command, seed=203, kind='retrospective_paper_generation',
+  File "$PYTHON_RUNTIME/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "$CHECKOUT/src/msr_lab/provenance.py", line 31, in run_directory
+    path.mkdir(parents=True, exist_ok=False)
+  File "$PYTHON_RUNTIME/lib/python3.11/pathlib.py", line 1116, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: 'results/v3/t010-paper-20261102T130738Z'
+make: *** [paper] Error 1

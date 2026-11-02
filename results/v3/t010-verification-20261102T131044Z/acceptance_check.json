@@ -1,0 +1,131 @@
+{
+  "evaluated_commit": "4dc521c38c4c9b224917591b11798150b8b25f7c",
+  "rubric": {
+    "A": "BLOCKED",
+    "B": "BLOCKED",
+    "C": "BLOCKED",
+    "D": "BLOCKED",
+    "E": "BLOCKED",
+    "F": "PASS",
+    "G": "PASS",
+    "H": "PASS",
+    "I": "BLOCKED",
+    "J": "FAIL"
+  },
+  "criteria": [
+    {
+      "criterion": "PDF builds without error; page count within RUBRIC limit",
+      "build": "PASS",
+      "actual_pages": 4,
+      "page_limit_status": "BLOCKED",
+      "reason": "docs/RUBRIC.md has no numeric page limit; original megaprompt absent",
+      "rubric_sha256": "7f79fce06b378c903549d6d8edab8dce2ae4e1b44af3b288623254d3429ea48b"
+    },
+    {
+      "criterion": "J-related audit items improve with real output",
+      "status": "PASS",
+      "evidence": {
+        "pdf_build_pass": true,
+        "citations_pass": true,
+        "pages": 4,
+        "page_limit": null,
+        "page_limit_pass": false,
+        "visual_qa_pass": true,
+        "self_review_pass": false,
+        "errors": [],
+        "pending": [
+          "Authoritative page limit absent from docs/RUBRIC.md",
+          "Addressed hostile self-review is a separate task"
+        ],
+        "warnings": [],
+        "citation_keys": [
+          "bsrnn",
+          "bsroformer",
+          "challenge",
+          "efron",
+          "htdemucs",
+          "moisesdb",
+          "msr",
+          "msrbench",
+          "musdb",
+          "mushra",
+          "openunmix",
+          "restoreseparate",
+          "sisdr",
+          "wilcoxon",
+          "xlance"
+        ]
+      }
+    },
+    {
+      "criterion": "all cites resolve to refs.bib/LIT_LOG",
+      "status": "PASS",
+      "keys": [
+        "bsrnn",
+        "bsroformer",
+        "challenge",
+        "efron",
+        "htdemucs",
+        "moisesdb",
+        "msr",
+        "msrbench",
+        "musdb",
+        "mushra",
+        "openunmix",
+        "restoreseparate",
+        "sisdr",
+        "wilcoxon",
+        "xlance"
+      ]
+    }
+  ],
+  "sections": {
+    "Introduction and research question": true,
+    "Related work": true,
+    "Methods": true,
+    "Hypotheses": true,
+    "Exploratory results": true,
+    "Failure analysis and control": true,
+    "Limitations": true,
+    "Discussion": true,
+    "Ethics and Data License": true,
+    "Conclusion": true,
+    "Reproducibility": true,
+    "Tóm tắt": true,
+    "Giới thiệu và câu hỏi nghiên cứu": true,
+    "Nghiên cứu liên quan": true,
+    "Phương pháp": true,
+    "Giả thuyết": true,
+    "Kết quả thăm dò": true,
+    "Phân tích thất bại và control": true,
+    "Hạn chế": true,
+    "Thảo luận": true,
+    "Đạo đức và giấy phép dữ liệu": true,
+    "Kết luận": true,
+    "Tái lập": true,
+    "Abstract": true,
+    "References": true
+  },
+  "G": "PASS",
+  "H": "PASS",
+  "path_audit_pass": true,
+  "literature": {
+    "pass": true,
+    "references": 28,
+    "cited": 28,
+    "problems": []
+  },
+  "coverage_percent": 94.74868717179295,
+  "preserved_file_count": 425,
+  "changed_preserved_files": [],
+  "manifest_diff_exit": 0,
+  "research_status": "CHƯA DONE",
+  "task_acceptance": "BLOCKED only on authoritative page-limit requirement",
+  "confirmation_open": false,
+  "outputs": "results/v3/t010-paper-20261102T130738Z",
+  "notes": [
+    "No rubric change or invented page cap.",
+    "SELF_REVIEW belongs to queued T011.",
+    "Initial test suite passed but exact coverage was below 90%; retained failed coverage log."
+  ]
+}

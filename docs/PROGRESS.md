@@ -155,3 +155,26 @@ Việc tiếp theo: commit/push evidence chỉ trên child branch orchestrator-s
 | H | PASS |
 | I | BLOCKED |
 | J | FAIL |
+
+
+## 2026-11-02 13:14 UTC — commit 4dc521c38c4c9b224917591b11798150b8b25f7c
+
+Giai đoạn hiện tại: P1/T010 — đã dựng PDF và Word; acceptance giới hạn trang BLOCKED; nghiên cứu **CHƯA DONE**. · Rubric: 3/10 PASS, 1 FAIL, 6 BLOCKED.
+Đã chạy thật: tại commit trên trong checkout cô lập `.qa/t010-checkout`, `make test` exit 0, 6.863734s: 107 CPU tests PASS, coverage chính xác 94.74868717179295%, lint E9/F và pilot verification PASS. Paper audit exit 0, 0.082722s; G/H PASS, mọi số đo khoa học dùng CSV cũ, 15 citation chung resolve trong refs.bib và LIT_LOG; literature audit 28 nguồn PASS. Claim scanner exit 0. `PYTHON=python sh scripts/final_check.sh --fast --out results/v3/t010-verification-20261102T131044Z-fast` exit 0, 9.561649s; SOFTWARE PASS; RESEARCH CHƯA DONE. Preflight exit 2 đúng dự kiến, 0.570174s; confirmation CLOSED, không tiêu thụ test. Lệnh cố dùng lại thư mục report bị từ chối exit 2. [Acceptance từng tiêu chí](../results/v3/t010-verification-20261102T131044Z/acceptance_check.json), [commands và thời lượng](../results/v3/t010-verification-20261102T131044Z/run.json), [bảng rubric](../results/v3/t010-verification-20261102T131044Z-fast/rubric_status.csv). Cả 425 tệp baseline giữ nguyên SHA256, manifest diff rỗng; không ghi lại rubric CSV gốc. CI đúng source commit xanh, run 41450490359; [receipt](../results/v3/t010-delivery-20261102T131303Z/ci_source_commit.json), kèm các job/step từ GitHub.
+Thay đổi: `make paper` gọi bộ dựng LaTeX/BibTeX, lưu PDF, log từng pass, số trang thật và hash; bổ sung related work, Discussion, Ethics and Data License, Reproducibility, References ở cả hai ngôn ngữ. [PDF](../results/v3/t010-paper-20261102T130738Z/main.pdf) có 4 trang gồm references; [Word](../results/v3/t010-paper-20261102T130738Z/Bao_cao_MSR.docx) cũng 4 trang, cùng registry CSV. Generator tại commit `514b5a7a2c3cec148bdb6d6ceab3b177a6412848` chạy 0.614575s; toàn lệnh make paper 0.754575s. Không warning ở log LaTeX cuối và không citation chưa resolve. Render PDF 0.609925s; render Word 1.041397s. Đã xem toàn bộ trang PDF/Word; PNG cuối trùng byte các trang vừa xem, [QA theo hash hai artifact](../results/v3/t010-visual-20261102T130739Z/visual_qa.json). Sửa xuống dòng tách dấu âm trong Abstract bằng rút gọn câu; không đổi số. Log TeX xuất portable có SHA256 raw/export; raw giữ cục bộ, không đổi số liệu. Các candidate trước còn đường dẫn runtime hoặc label citation chưa tối ưu được giữ nguyên cục bộ và không commit. Lượt test đầu 89 tests PASS nhưng coverage 89.96960486322189% chưa đạt; đã thêm regression tests cho module build/citation/QA và kiểm lại đạt, giữ log thất bại ban đầu.
+Chưa chạy: inference/training, chấm điểm test audio mới, xác nhận, power/gate trên bài thật, GPU/MPS, nghe, notebook, full final_check, hostile reviews hoặc nộp/xuất bản. Không có ALL PASS. CI trên chứng minh source commit, không tự nhận CI của commit evidence kế tiếp.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): `docs/RUBRIC.md` không quy định số trang tối đa; megaprompt được nhắc trong task không có trong repo. Đã ghi tại BLOCKERS: con người cung cấp giới hạn có thẩm quyền, layout và có tính references/appendix không. Không tự đặt cap, không sửa rubric; `page_limit=null`, không nhận compliance PASS. J có PDF/citation/visual QA thật nhưng còn FAIL vì thiếu cap và SELF_REVIEW của T011 riêng. Các blocker song-ID/cohort/license/contamination và protocol locks vẫn nguyên.
+Việc tiếp theo: cung cấp cap gốc rồi đối chiếu 4 trang; thực hiện T011 đã có trong queue. Chỉ push child branch orchestrator-sc203, giữ PR #1 DRAFT và head research-v2 không đổi. Không tạo followup trùng và không có detached job.
+
+| Rubric | Trạng thái tại commit kiểm tra |
+|---|---|
+| A | BLOCKED |
+| B | BLOCKED |
+| C | BLOCKED |
+| D | BLOCKED |
+| E | BLOCKED |
+| F | PASS |
+| G | PASS |
+| H | PASS |
+| I | BLOCKED |
+| J | FAIL |
