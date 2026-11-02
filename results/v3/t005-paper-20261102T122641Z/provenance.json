@@ -1,0 +1,2040 @@
+{
+  "schema": 1,
+  "status": "retrospective_exploratory_NOT_confirmatory",
+  "tolerance": "0.000001",
+  "inputs": {
+    "results/v2/pilot-reanalysis/statistics.csv": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+    "results/v2/pilot-reanalysis/paired_differences.csv": "01a1416cdc9b44ce066c2d3d0475a4136b130e9a5d6e613ccab3a15b86030f98",
+    "results/v2/order-validation-20261102/analysis/summary.csv": "d38cbf3200fd58e57bf829d5b44a802cabf32105429be5b05196005c8630cc0a",
+    "results/v2/pilot-reanalysis/demo_stems.csv": "f131976c77e898560070bdee9b833e5ece40da90450112e4ed4415f231b4da8a",
+    "results/v2/keyboards-control-20261102/measurements.csv": "06d7f40fb9a7c927ec2bfad7aaf92c9dea2e715b65ab553bf88385f7ec77ec8d"
+  },
+  "facts": {
+    "val_all_mean": {
+      "key": "val_all_mean",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 2,
+      "selector": {
+        "split": "validation",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "mean_delta_db",
+      "value": "-1.3005343567839485",
+      "display": "-1.300534",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_all_low": {
+      "key": "val_all_low",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 2,
+      "selector": {
+        "split": "validation",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_low_db",
+      "value": "-3.3764112266659447",
+      "display": "-3.376411",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_all_high": {
+      "key": "val_all_high",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 2,
+      "selector": {
+        "split": "validation",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_high_db",
+      "value": "0.017283450596283778",
+      "display": "0.017283",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_all_holm": {
+      "key": "val_all_holm",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 2,
+      "selector": {
+        "split": "validation",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "holm_p",
+      "value": "1.0",
+      "display": "1.000000",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_all_n": {
+      "key": "val_all_n",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 2,
+      "selector": {
+        "split": "validation",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "n_clips",
+      "value": "12",
+      "display": "12",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_all_positive": {
+      "key": "val_all_positive",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 2,
+      "selector": {
+        "split": "validation",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "positive_clips",
+      "value": "4",
+      "display": "4",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_all_condition": {
+      "key": "val_all_condition",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 2,
+      "selector": {
+        "split": "validation",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "condition",
+      "value": "ALL",
+      "display": "ALL",
+      "numeric": false,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_clean_mean": {
+      "key": "val_clean_mean",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 14,
+      "selector": {
+        "split": "validation",
+        "condition": "DT0",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "mean_delta_db",
+      "value": "-3.098615281801252",
+      "display": "-3.098615",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_clean_low": {
+      "key": "val_clean_low",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 14,
+      "selector": {
+        "split": "validation",
+        "condition": "DT0",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_low_db",
+      "value": "-8.585759995458323",
+      "display": "-8.585760",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_clean_high": {
+      "key": "val_clean_high",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 14,
+      "selector": {
+        "split": "validation",
+        "condition": "DT0",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_high_db",
+      "value": "0.07108791946527315",
+      "display": "0.071088",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_clean_holm": {
+      "key": "val_clean_holm",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 14,
+      "selector": {
+        "split": "validation",
+        "condition": "DT0",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "holm_p",
+      "value": "1.0",
+      "display": "1.000000",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_clean_n": {
+      "key": "val_clean_n",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 14,
+      "selector": {
+        "split": "validation",
+        "condition": "DT0",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "n_clips",
+      "value": "4",
+      "display": "4",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_clean_condition": {
+      "key": "val_clean_condition",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 14,
+      "selector": {
+        "split": "validation",
+        "condition": "DT0",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "condition",
+      "value": "DT0",
+      "display": "DT0",
+      "numeric": false,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_noise_mean": {
+      "key": "val_noise_mean",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 26,
+      "selector": {
+        "split": "validation",
+        "condition": "DT4",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "mean_delta_db",
+      "value": "0.018712252272857555",
+      "display": "0.018712",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_noise_low": {
+      "key": "val_noise_low",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 26,
+      "selector": {
+        "split": "validation",
+        "condition": "DT4",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_low_db",
+      "value": "-0.006731702988108879",
+      "display": "-0.006732",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_noise_high": {
+      "key": "val_noise_high",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 26,
+      "selector": {
+        "split": "validation",
+        "condition": "DT4",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_high_db",
+      "value": "0.04415620753382399",
+      "display": "0.044156",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_noise_holm": {
+      "key": "val_noise_holm",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 26,
+      "selector": {
+        "split": "validation",
+        "condition": "DT4",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "holm_p",
+      "value": "1.0",
+      "display": "1.000000",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_noise_n": {
+      "key": "val_noise_n",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 26,
+      "selector": {
+        "split": "validation",
+        "condition": "DT4",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "n_clips",
+      "value": "4",
+      "display": "4",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_noise_condition": {
+      "key": "val_noise_condition",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 26,
+      "selector": {
+        "split": "validation",
+        "condition": "DT4",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "condition",
+      "value": "DT4",
+      "display": "DT4",
+      "numeric": false,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_reverb_mean": {
+      "key": "val_reverb_mean",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 38,
+      "selector": {
+        "split": "validation",
+        "condition": "DT6",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "mean_delta_db",
+      "value": "-0.8217000408234512",
+      "display": "-0.821700",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_reverb_low": {
+      "key": "val_reverb_low",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 38,
+      "selector": {
+        "split": "validation",
+        "condition": "DT6",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_low_db",
+      "value": "-1.6066813859653148",
+      "display": "-1.606681",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_reverb_high": {
+      "key": "val_reverb_high",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 38,
+      "selector": {
+        "split": "validation",
+        "condition": "DT6",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_high_db",
+      "value": "-0.03671869568158748",
+      "display": "-0.036719",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_reverb_holm": {
+      "key": "val_reverb_holm",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 38,
+      "selector": {
+        "split": "validation",
+        "condition": "DT6",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "holm_p",
+      "value": "1.0",
+      "display": "1.000000",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_reverb_n": {
+      "key": "val_reverb_n",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 38,
+      "selector": {
+        "split": "validation",
+        "condition": "DT6",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "n_clips",
+      "value": "4",
+      "display": "4",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_reverb_condition": {
+      "key": "val_reverb_condition",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 38,
+      "selector": {
+        "split": "validation",
+        "condition": "DT6",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "condition",
+      "value": "DT6",
+      "display": "DT6",
+      "numeric": false,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_all_mean": {
+      "key": "test_all_mean",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 50,
+      "selector": {
+        "split": "test",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "mean_delta_db",
+      "value": "0.13599483531113454",
+      "display": "0.135995",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_all_low": {
+      "key": "test_all_low",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 50,
+      "selector": {
+        "split": "test",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_low_db",
+      "value": "0.05550441107493104",
+      "display": "0.055504",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_all_high": {
+      "key": "test_all_high",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 50,
+      "selector": {
+        "split": "test",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_high_db",
+      "value": "0.2452939802339238",
+      "display": "0.245294",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_all_holm": {
+      "key": "test_all_holm",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 50,
+      "selector": {
+        "split": "test",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "holm_p",
+      "value": "0.65625",
+      "display": "0.656250",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_all_n": {
+      "key": "test_all_n",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 50,
+      "selector": {
+        "split": "test",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "n_clips",
+      "value": "8",
+      "display": "8",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_all_positive": {
+      "key": "test_all_positive",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 50,
+      "selector": {
+        "split": "test",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "positive_clips",
+      "value": "7",
+      "display": "7",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_all_condition": {
+      "key": "test_all_condition",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 50,
+      "selector": {
+        "split": "test",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "condition",
+      "value": "ALL",
+      "display": "ALL",
+      "numeric": false,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_nonblind_mean": {
+      "key": "test_nonblind_mean",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 62,
+      "selector": {
+        "split": "test",
+        "condition": "non-blind",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "mean_delta_db",
+      "value": "0.17821087734351038",
+      "display": "0.178211",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_nonblind_low": {
+      "key": "test_nonblind_low",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 62,
+      "selector": {
+        "split": "test",
+        "condition": "non-blind",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_low_db",
+      "value": "0.039557894372169056",
+      "display": "0.039558",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_nonblind_high": {
+      "key": "test_nonblind_high",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 62,
+      "selector": {
+        "split": "test",
+        "condition": "non-blind",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_high_db",
+      "value": "0.3744373866846308",
+      "display": "0.374437",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_nonblind_holm": {
+      "key": "test_nonblind_holm",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 62,
+      "selector": {
+        "split": "test",
+        "condition": "non-blind",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "holm_p",
+      "value": "1.0",
+      "display": "1.000000",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_nonblind_n": {
+      "key": "test_nonblind_n",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 62,
+      "selector": {
+        "split": "test",
+        "condition": "non-blind",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "n_clips",
+      "value": "4",
+      "display": "4",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_nonblind_condition": {
+      "key": "test_nonblind_condition",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 62,
+      "selector": {
+        "split": "test",
+        "condition": "non-blind",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "condition",
+      "value": "non-blind",
+      "display": "non-blind",
+      "numeric": false,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_streaming_mean": {
+      "key": "test_streaming_mean",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 74,
+      "selector": {
+        "split": "test",
+        "condition": "streaming",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "mean_delta_db",
+      "value": "0.09377879327875871",
+      "display": "0.093779",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_streaming_low": {
+      "key": "test_streaming_low",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 74,
+      "selector": {
+        "split": "test",
+        "condition": "streaming",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_low_db",
+      "value": "0.03270756154441001",
+      "display": "0.032708",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_streaming_high": {
+      "key": "test_streaming_high",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 74,
+      "selector": {
+        "split": "test",
+        "condition": "streaming",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "ci_high_db",
+      "value": "0.15040716282598532",
+      "display": "0.150407",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_streaming_holm": {
+      "key": "test_streaming_holm",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 74,
+      "selector": {
+        "split": "test",
+        "condition": "streaming",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "holm_p",
+      "value": "1.0",
+      "display": "1.000000",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_streaming_n": {
+      "key": "test_streaming_n",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 74,
+      "selector": {
+        "split": "test",
+        "condition": "streaming",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "n_clips",
+      "value": "4",
+      "display": "4",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "test_streaming_condition": {
+      "key": "test_streaming_condition",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 74,
+      "selector": {
+        "split": "test",
+        "condition": "streaming",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "condition",
+      "value": "streaming",
+      "display": "streaming",
+      "numeric": false,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "bootstrap_seed": {
+      "key": "bootstrap_seed",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 2,
+      "selector": {
+        "split": "validation",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "seed",
+      "value": "203",
+      "display": "203",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "bootstrap_repeats": {
+      "key": "bootstrap_repeats",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 2,
+      "selector": {
+        "split": "validation",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "repeats",
+      "value": "10000",
+      "display": "10000",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_leave_min": {
+      "key": "val_leave_min",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 2,
+      "selector": {
+        "split": "validation",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "leave_one_group_out_min_db",
+      "value": "-1.7477293211885516",
+      "display": "-1.747729",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "val_leave_max": {
+      "key": "val_leave_max",
+      "source_csv": "results/v2/pilot-reanalysis/statistics.csv",
+      "source_sha256": "ab5079dace51576223ec368821352447d67e905b37c85e7d0dd6db75a7e71284",
+      "row_number": 2,
+      "selector": {
+        "split": "validation",
+        "condition": "ALL",
+        "contrast": "full-base",
+        "seed": "203"
+      },
+      "column": "leave_one_group_out_max_db",
+      "value": "-0.23413900110898833",
+      "display": "-0.234139",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "worst_clip": {
+      "key": "worst_clip",
+      "source_csv": "results/v2/pilot-reanalysis/paired_differences.csv",
+      "source_sha256": "01a1416cdc9b44ce066c2d3d0475a4136b130e9a5d6e613ccab3a15b86030f98",
+      "row_number": 4,
+      "selector": {
+        "split": "validation",
+        "clip_id": "215_DT0",
+        "contrast": "full-base"
+      },
+      "column": "clip_id",
+      "value": "215_DT0",
+      "display": "215_DT0",
+      "numeric": false,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "worst_delta": {
+      "key": "worst_delta",
+      "source_csv": "results/v2/pilot-reanalysis/paired_differences.csv",
+      "source_sha256": "01a1416cdc9b44ce066c2d3d0475a4136b130e9a5d6e613ccab3a15b86030f98",
+      "row_number": 4,
+      "selector": {
+        "split": "validation",
+        "clip_id": "215_DT0",
+        "contrast": "full-base"
+      },
+      "column": "delta_si_sdr_db",
+      "value": "-11.445084453421416",
+      "display": "-11.445084",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "order_denoise_mean": {
+      "key": "order_denoise_mean",
+      "source_csv": "results/v2/order-validation-20261102/analysis/summary.csv",
+      "source_sha256": "d38cbf3200fd58e57bf829d5b44a802cabf32105429be5b05196005c8630cc0a",
+      "row_number": 2,
+      "selector": {
+        "condition": "ALL",
+        "contrast": "denoise_after-pre"
+      },
+      "column": "mean_delta_db",
+      "value": "-0.011321589134820472",
+      "display": "-0.011322",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/analyze_order_validation.py --out <fresh-analysis-dir>"
+    },
+    "order_denoise_n": {
+      "key": "order_denoise_n",
+      "source_csv": "results/v2/order-validation-20261102/analysis/summary.csv",
+      "source_sha256": "d38cbf3200fd58e57bf829d5b44a802cabf32105429be5b05196005c8630cc0a",
+      "row_number": 2,
+      "selector": {
+        "condition": "ALL",
+        "contrast": "denoise_after-pre"
+      },
+      "column": "n_clips",
+      "value": "12",
+      "display": "12",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/analyze_order_validation.py --out <fresh-analysis-dir>"
+    },
+    "order_dereverb_mean": {
+      "key": "order_dereverb_mean",
+      "source_csv": "results/v2/order-validation-20261102/analysis/summary.csv",
+      "source_sha256": "d38cbf3200fd58e57bf829d5b44a802cabf32105429be5b05196005c8630cc0a",
+      "row_number": 6,
+      "selector": {
+        "condition": "ALL",
+        "contrast": "dereverb_before-post"
+      },
+      "column": "mean_delta_db",
+      "value": "0.10525657571260523",
+      "display": "0.105257",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/analyze_order_validation.py --out <fresh-analysis-dir>"
+    },
+    "order_dereverb_n": {
+      "key": "order_dereverb_n",
+      "source_csv": "results/v2/order-validation-20261102/analysis/summary.csv",
+      "source_sha256": "d38cbf3200fd58e57bf829d5b44a802cabf32105429be5b05196005c8630cc0a",
+      "row_number": 6,
+      "selector": {
+        "condition": "ALL",
+        "contrast": "dereverb_before-post"
+      },
+      "column": "n_clips",
+      "value": "12",
+      "display": "12",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/analyze_order_validation.py --out <fresh-analysis-dir>"
+    },
+    "order_reverse_mean": {
+      "key": "order_reverse_mean",
+      "source_csv": "results/v2/order-validation-20261102/analysis/summary.csv",
+      "source_sha256": "d38cbf3200fd58e57bf829d5b44a802cabf32105429be5b05196005c8630cc0a",
+      "row_number": 10,
+      "selector": {
+        "condition": "ALL",
+        "contrast": "reverse_full-full"
+      },
+      "column": "mean_delta_db",
+      "value": "0.09364129347529282",
+      "display": "0.093641",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/analyze_order_validation.py --out <fresh-analysis-dir>"
+    },
+    "order_reverse_n": {
+      "key": "order_reverse_n",
+      "source_csv": "results/v2/order-validation-20261102/analysis/summary.csv",
+      "source_sha256": "d38cbf3200fd58e57bf829d5b44a802cabf32105429be5b05196005c8630cc0a",
+      "row_number": 10,
+      "selector": {
+        "condition": "ALL",
+        "contrast": "reverse_full-full"
+      },
+      "column": "n_clips",
+      "value": "12",
+      "display": "12",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/analyze_order_validation.py --out <fresh-analysis-dir>"
+    },
+    "keyboard_rms": {
+      "key": "keyboard_rms",
+      "source_csv": "results/v2/pilot-reanalysis/demo_stems.csv",
+      "source_sha256": "f131976c77e898560070bdee9b833e5ece40da90450112e4ed4415f231b4da8a",
+      "row_number": 5,
+      "selector": {
+        "stem": "keyboards"
+      },
+      "column": "rms_dbfs",
+      "value": "-102.30942198982646",
+      "display": "-102.309422",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "keyboard_peak": {
+      "key": "keyboard_peak",
+      "source_csv": "results/v2/pilot-reanalysis/demo_stems.csv",
+      "source_sha256": "f131976c77e898560070bdee9b833e5ece40da90450112e4ed4415f231b4da8a",
+      "row_number": 5,
+      "selector": {
+        "stem": "keyboards"
+      },
+      "column": "peak",
+      "value": "0.0001263185840798542",
+      "display": "0.0001263186",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/reproduce.py --out <fresh-analysis-dir>"
+    },
+    "control_direct_rms": {
+      "key": "control_direct_rms",
+      "source_csv": "results/v2/keyboards-control-20261102/measurements.csv",
+      "source_sha256": "06d7f40fb9a7c927ec2bfad7aaf92c9dea2e715b65ab553bf88385f7ec77ec8d",
+      "row_number": 3,
+      "selector": {
+        "method": "direct_key"
+      },
+      "column": "rms_dbfs",
+      "value": "-23.467942855659153",
+      "display": "-23.467943",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/run_keyboard_control.py (historical; do not rerun for reporting)"
+    },
+    "control_direct_score": {
+      "key": "control_direct_score",
+      "source_csv": "results/v2/keyboards-control-20261102/measurements.csv",
+      "source_sha256": "06d7f40fb9a7c927ec2bfad7aaf92c9dea2e715b65ab553bf88385f7ec77ec8d",
+      "row_number": 3,
+      "selector": {
+        "method": "direct_key"
+      },
+      "column": "si_sdr_db",
+      "value": "-5.24208065795778",
+      "display": "-5.242081",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/run_keyboard_control.py (historical; do not rerun for reporting)"
+    },
+    "control_denoised_rms": {
+      "key": "control_denoised_rms",
+      "source_csv": "results/v2/keyboards-control-20261102/measurements.csv",
+      "source_sha256": "06d7f40fb9a7c927ec2bfad7aaf92c9dea2e715b65ab553bf88385f7ec77ec8d",
+      "row_number": 4,
+      "selector": {
+        "method": "denoise_then_key"
+      },
+      "column": "rms_dbfs",
+      "value": "-23.476236055139182",
+      "display": "-23.476236",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/run_keyboard_control.py (historical; do not rerun for reporting)"
+    },
+    "control_denoised_score": {
+      "key": "control_denoised_score",
+      "source_csv": "results/v2/keyboards-control-20261102/measurements.csv",
+      "source_sha256": "06d7f40fb9a7c927ec2bfad7aaf92c9dea2e715b65ab553bf88385f7ec77ec8d",
+      "row_number": 4,
+      "selector": {
+        "method": "denoise_then_key"
+      },
+      "column": "si_sdr_db",
+      "value": "-5.233779039385801",
+      "display": "-5.233779",
+      "numeric": true,
+      "status": "retrospective_exploratory_NOT_confirmatory",
+      "producer_command": "python scripts/run_keyboard_control.py (historical; do not rerun for reporting)"
+    }
+  },
+  "occurrences": {
+    "main.tex": [
+      {
+        "key": "val_all_mean",
+        "start": 295,
+        "end": 304,
+        "display": "-1.300534"
+      },
+      {
+        "key": "val_all_n",
+        "start": 311,
+        "end": 313,
+        "display": "12"
+      },
+      {
+        "key": "val_all_low",
+        "start": 351,
+        "end": 360,
+        "display": "-3.376411"
+      },
+      {
+        "key": "val_all_high",
+        "start": 362,
+        "end": 370,
+        "display": "0.017283"
+      },
+      {
+        "key": "val_all_holm",
+        "start": 395,
+        "end": 403,
+        "display": "1.000000"
+      },
+      {
+        "key": "test_all_mean",
+        "start": 446,
+        "end": 454,
+        "display": "0.135995"
+      },
+      {
+        "key": "test_all_n",
+        "start": 461,
+        "end": 462,
+        "display": "8"
+      },
+      {
+        "key": "test_all_low",
+        "start": 479,
+        "end": 487,
+        "display": "0.055504"
+      },
+      {
+        "key": "test_all_high",
+        "start": 489,
+        "end": 497,
+        "display": "0.245294"
+      },
+      {
+        "key": "test_all_holm",
+        "start": 522,
+        "end": 530,
+        "display": "0.656250"
+      },
+      {
+        "key": "val_all_positive",
+        "start": 574,
+        "end": 575,
+        "display": "4"
+      },
+      {
+        "key": "val_all_n",
+        "start": 576,
+        "end": 578,
+        "display": "12"
+      },
+      {
+        "key": "bootstrap_seed",
+        "start": 1493,
+        "end": 1496,
+        "display": "203"
+      },
+      {
+        "key": "bootstrap_repeats",
+        "start": 1501,
+        "end": 1506,
+        "display": "10000"
+      },
+      {
+        "key": "val_all_positive",
+        "start": 2354,
+        "end": 2355,
+        "display": "4"
+      },
+      {
+        "key": "val_all_n",
+        "start": 2359,
+        "end": 2361,
+        "display": "12"
+      },
+      {
+        "key": "test_all_positive",
+        "start": 2383,
+        "end": 2384,
+        "display": "7"
+      },
+      {
+        "key": "test_all_n",
+        "start": 2388,
+        "end": 2389,
+        "display": "8"
+      },
+      {
+        "key": "val_all_condition",
+        "start": 2654,
+        "end": 2657,
+        "display": "ALL"
+      },
+      {
+        "key": "val_all_n",
+        "start": 2660,
+        "end": 2662,
+        "display": "12"
+      },
+      {
+        "key": "val_all_mean",
+        "start": 2665,
+        "end": 2674,
+        "display": "-1.300534"
+      },
+      {
+        "key": "val_all_low",
+        "start": 2677,
+        "end": 2686,
+        "display": "-3.376411"
+      },
+      {
+        "key": "val_all_high",
+        "start": 2689,
+        "end": 2697,
+        "display": "0.017283"
+      },
+      {
+        "key": "val_all_holm",
+        "start": 2700,
+        "end": 2708,
+        "display": "1.000000"
+      },
+      {
+        "key": "val_clean_condition",
+        "start": 2724,
+        "end": 2727,
+        "display": "DT0"
+      },
+      {
+        "key": "val_clean_n",
+        "start": 2730,
+        "end": 2731,
+        "display": "4"
+      },
+      {
+        "key": "val_clean_mean",
+        "start": 2734,
+        "end": 2743,
+        "display": "-3.098615"
+      },
+      {
+        "key": "val_clean_low",
+        "start": 2746,
+        "end": 2755,
+        "display": "-8.585760"
+      },
+      {
+        "key": "val_clean_high",
+        "start": 2758,
+        "end": 2766,
+        "display": "0.071088"
+      },
+      {
+        "key": "val_clean_holm",
+        "start": 2769,
+        "end": 2777,
+        "display": "1.000000"
+      },
+      {
+        "key": "val_noise_condition",
+        "start": 2793,
+        "end": 2796,
+        "display": "DT4"
+      },
+      {
+        "key": "val_noise_n",
+        "start": 2799,
+        "end": 2800,
+        "display": "4"
+      },
+      {
+        "key": "val_noise_mean",
+        "start": 2803,
+        "end": 2811,
+        "display": "0.018712"
+      },
+      {
+        "key": "val_noise_low",
+        "start": 2814,
+        "end": 2823,
+        "display": "-0.006732"
+      },
+      {
+        "key": "val_noise_high",
+        "start": 2826,
+        "end": 2834,
+        "display": "0.044156"
+      },
+      {
+        "key": "val_noise_holm",
+        "start": 2837,
+        "end": 2845,
+        "display": "1.000000"
+      },
+      {
+        "key": "val_reverb_condition",
+        "start": 2861,
+        "end": 2864,
+        "display": "DT6"
+      },
+      {
+        "key": "val_reverb_n",
+        "start": 2867,
+        "end": 2868,
+        "display": "4"
+      },
+      {
+        "key": "val_reverb_mean",
+        "start": 2871,
+        "end": 2880,
+        "display": "-0.821700"
+      },
+      {
+        "key": "val_reverb_low",
+        "start": 2883,
+        "end": 2892,
+        "display": "-1.606681"
+      },
+      {
+        "key": "val_reverb_high",
+        "start": 2895,
+        "end": 2904,
+        "display": "-0.036719"
+      },
+      {
+        "key": "val_reverb_holm",
+        "start": 2907,
+        "end": 2915,
+        "display": "1.000000"
+      },
+      {
+        "key": "test_all_condition",
+        "start": 2925,
+        "end": 2928,
+        "display": "ALL"
+      },
+      {
+        "key": "test_all_n",
+        "start": 2931,
+        "end": 2932,
+        "display": "8"
+      },
+      {
+        "key": "test_all_mean",
+        "start": 2935,
+        "end": 2943,
+        "display": "0.135995"
+      },
+      {
+        "key": "test_all_low",
+        "start": 2946,
+        "end": 2954,
+        "display": "0.055504"
+      },
+      {
+        "key": "test_all_high",
+        "start": 2957,
+        "end": 2965,
+        "display": "0.245294"
+      },
+      {
+        "key": "test_all_holm",
+        "start": 2968,
+        "end": 2976,
+        "display": "0.656250"
+      },
+      {
+        "key": "test_nonblind_condition",
+        "start": 2986,
+        "end": 2995,
+        "display": "non-blind"
+      },
+      {
+        "key": "test_nonblind_n",
+        "start": 2998,
+        "end": 2999,
+        "display": "4"
+      },
+      {
+        "key": "test_nonblind_mean",
+        "start": 3002,
+        "end": 3010,
+        "display": "0.178211"
+      },
+      {
+        "key": "test_nonblind_low",
+        "start": 3013,
+        "end": 3021,
+        "display": "0.039558"
+      },
+      {
+        "key": "test_nonblind_high",
+        "start": 3024,
+        "end": 3032,
+        "display": "0.374437"
+      },
+      {
+        "key": "test_nonblind_holm",
+        "start": 3035,
+        "end": 3043,
+        "display": "1.000000"
+      },
+      {
+        "key": "test_streaming_condition",
+        "start": 3053,
+        "end": 3062,
+        "display": "streaming"
+      },
+      {
+        "key": "test_streaming_n",
+        "start": 3065,
+        "end": 3066,
+        "display": "4"
+      },
+      {
+        "key": "test_streaming_mean",
+        "start": 3069,
+        "end": 3077,
+        "display": "0.093779"
+      },
+      {
+        "key": "test_streaming_low",
+        "start": 3080,
+        "end": 3088,
+        "display": "0.032708"
+      },
+      {
+        "key": "test_streaming_high",
+        "start": 3091,
+        "end": 3099,
+        "display": "0.150407"
+      },
+      {
+        "key": "test_streaming_holm",
+        "start": 3102,
+        "end": 3110,
+        "display": "1.000000"
+      },
+      {
+        "key": "val_leave_min",
+        "start": 3220,
+        "end": 3229,
+        "display": "-1.747729"
+      },
+      {
+        "key": "val_leave_max",
+        "start": 3233,
+        "end": 3242,
+        "display": "-0.234139"
+      },
+      {
+        "key": "order_denoise_n",
+        "start": 3612,
+        "end": 3614,
+        "display": "12"
+      },
+      {
+        "key": "order_denoise_mean",
+        "start": 3617,
+        "end": 3626,
+        "display": "-0.011322"
+      },
+      {
+        "key": "order_dereverb_n",
+        "start": 3670,
+        "end": 3672,
+        "display": "12"
+      },
+      {
+        "key": "order_dereverb_mean",
+        "start": 3675,
+        "end": 3683,
+        "display": "0.105257"
+      },
+      {
+        "key": "order_reverse_n",
+        "start": 3721,
+        "end": 3723,
+        "display": "12"
+      },
+      {
+        "key": "order_reverse_mean",
+        "start": 3726,
+        "end": 3734,
+        "display": "0.093641"
+      },
+      {
+        "key": "worst_clip",
+        "start": 3847,
+        "end": 3855,
+        "display": "215\\_DT0"
+      },
+      {
+        "key": "worst_delta",
+        "start": 3902,
+        "end": 3912,
+        "display": "-11.445084"
+      },
+      {
+        "key": "keyboard_rms",
+        "start": 4091,
+        "end": 4102,
+        "display": "-102.309422"
+      },
+      {
+        "key": "keyboard_peak",
+        "start": 4131,
+        "end": 4143,
+        "display": "0.0001263186"
+      },
+      {
+        "key": "control_direct_rms",
+        "start": 4284,
+        "end": 4294,
+        "display": "-23.467943"
+      },
+      {
+        "key": "control_direct_score",
+        "start": 4311,
+        "end": 4320,
+        "display": "-5.242081"
+      },
+      {
+        "key": "control_denoised_rms",
+        "start": 4354,
+        "end": 4364,
+        "display": "-23.476236"
+      },
+      {
+        "key": "control_denoised_score",
+        "start": 4381,
+        "end": 4390,
+        "display": "-5.233779"
+      },
+      {
+        "key": "val_all_n",
+        "start": 4538,
+        "end": 4540,
+        "display": "12"
+      },
+      {
+        "key": "test_all_n",
+        "start": 4562,
+        "end": 4563,
+        "display": "8"
+      }
+    ],
+    "report.vi.md": [
+      {
+        "key": "val_all_mean",
+        "start": 206,
+        "end": 215,
+        "display": "-1.300534"
+      },
+      {
+        "key": "val_all_n",
+        "start": 223,
+        "end": 225,
+        "display": "12"
+      },
+      {
+        "key": "val_all_low",
+        "start": 246,
+        "end": 255,
+        "display": "-3.376411"
+      },
+      {
+        "key": "val_all_high",
+        "start": 257,
+        "end": 265,
+        "display": "0.017283"
+      },
+      {
+        "key": "val_all_holm",
+        "start": 291,
+        "end": 299,
+        "display": "1.000000"
+      },
+      {
+        "key": "test_all_mean",
+        "start": 338,
+        "end": 346,
+        "display": "0.135995"
+      },
+      {
+        "key": "test_all_n",
+        "start": 354,
+        "end": 355,
+        "display": "8"
+      },
+      {
+        "key": "test_all_low",
+        "start": 366,
+        "end": 374,
+        "display": "0.055504"
+      },
+      {
+        "key": "test_all_high",
+        "start": 376,
+        "end": 384,
+        "display": "0.245294"
+      },
+      {
+        "key": "test_all_holm",
+        "start": 399,
+        "end": 407,
+        "display": "0.656250"
+      },
+      {
+        "key": "val_all_positive",
+        "start": 412,
+        "end": 413,
+        "display": "4"
+      },
+      {
+        "key": "val_all_n",
+        "start": 414,
+        "end": 416,
+        "display": "12"
+      },
+      {
+        "key": "bootstrap_seed",
+        "start": 1137,
+        "end": 1140,
+        "display": "203"
+      },
+      {
+        "key": "bootstrap_repeats",
+        "start": 1144,
+        "end": 1149,
+        "display": "10000"
+      },
+      {
+        "key": "val_all_positive",
+        "start": 1733,
+        "end": 1734,
+        "display": "4"
+      },
+      {
+        "key": "val_all_n",
+        "start": 1741,
+        "end": 1743,
+        "display": "12"
+      },
+      {
+        "key": "test_all_positive",
+        "start": 1763,
+        "end": 1764,
+        "display": "7"
+      },
+      {
+        "key": "test_all_n",
+        "start": 1771,
+        "end": 1772,
+        "display": "8"
+      },
+      {
+        "key": "val_all_condition",
+        "start": 2047,
+        "end": 2050,
+        "display": "ALL"
+      },
+      {
+        "key": "val_all_n",
+        "start": 2053,
+        "end": 2055,
+        "display": "12"
+      },
+      {
+        "key": "val_all_mean",
+        "start": 2058,
+        "end": 2067,
+        "display": "-1.300534"
+      },
+      {
+        "key": "val_all_low",
+        "start": 2070,
+        "end": 2079,
+        "display": "-3.376411"
+      },
+      {
+        "key": "val_all_high",
+        "start": 2082,
+        "end": 2090,
+        "display": "0.017283"
+      },
+      {
+        "key": "val_all_holm",
+        "start": 2093,
+        "end": 2101,
+        "display": "1.000000"
+      },
+      {
+        "key": "val_clean_condition",
+        "start": 2117,
+        "end": 2120,
+        "display": "DT0"
+      },
+      {
+        "key": "val_clean_n",
+        "start": 2123,
+        "end": 2124,
+        "display": "4"
+      },
+      {
+        "key": "val_clean_mean",
+        "start": 2127,
+        "end": 2136,
+        "display": "-3.098615"
+      },
+      {
+        "key": "val_clean_low",
+        "start": 2139,
+        "end": 2148,
+        "display": "-8.585760"
+      },
+      {
+        "key": "val_clean_high",
+        "start": 2151,
+        "end": 2159,
+        "display": "0.071088"
+      },
+      {
+        "key": "val_clean_holm",
+        "start": 2162,
+        "end": 2170,
+        "display": "1.000000"
+      },
+      {
+        "key": "val_noise_condition",
+        "start": 2186,
+        "end": 2189,
+        "display": "DT4"
+      },
+      {
+        "key": "val_noise_n",
+        "start": 2192,
+        "end": 2193,
+        "display": "4"
+      },
+      {
+        "key": "val_noise_mean",
+        "start": 2196,
+        "end": 2204,
+        "display": "0.018712"
+      },
+      {
+        "key": "val_noise_low",
+        "start": 2207,
+        "end": 2216,
+        "display": "-0.006732"
+      },
+      {
+        "key": "val_noise_high",
+        "start": 2219,
+        "end": 2227,
+        "display": "0.044156"
+      },
+      {
+        "key": "val_noise_holm",
+        "start": 2230,
+        "end": 2238,
+        "display": "1.000000"
+      },
+      {
+        "key": "val_reverb_condition",
+        "start": 2254,
+        "end": 2257,
+        "display": "DT6"
+      },
+      {
+        "key": "val_reverb_n",
+        "start": 2260,
+        "end": 2261,
+        "display": "4"
+      },
+      {
+        "key": "val_reverb_mean",
+        "start": 2264,
+        "end": 2273,
+        "display": "-0.821700"
+      },
+      {
+        "key": "val_reverb_low",
+        "start": 2276,
+        "end": 2285,
+        "display": "-1.606681"
+      },
+      {
+        "key": "val_reverb_high",
+        "start": 2288,
+        "end": 2297,
+        "display": "-0.036719"
+      },
+      {
+        "key": "val_reverb_holm",
+        "start": 2300,
+        "end": 2308,
+        "display": "1.000000"
+      },
+      {
+        "key": "test_all_condition",
+        "start": 2318,
+        "end": 2321,
+        "display": "ALL"
+      },
+      {
+        "key": "test_all_n",
+        "start": 2324,
+        "end": 2325,
+        "display": "8"
+      },
+      {
+        "key": "test_all_mean",
+        "start": 2328,
+        "end": 2336,
+        "display": "0.135995"
+      },
+      {
+        "key": "test_all_low",
+        "start": 2339,
+        "end": 2347,
+        "display": "0.055504"
+      },
+      {
+        "key": "test_all_high",
+        "start": 2350,
+        "end": 2358,
+        "display": "0.245294"
+      },
+      {
+        "key": "test_all_holm",
+        "start": 2361,
+        "end": 2369,
+        "display": "0.656250"
+      },
+      {
+        "key": "test_nonblind_condition",
+        "start": 2379,
+        "end": 2388,
+        "display": "non-blind"
+      },
+      {
+        "key": "test_nonblind_n",
+        "start": 2391,
+        "end": 2392,
+        "display": "4"
+      },
+      {
+        "key": "test_nonblind_mean",
+        "start": 2395,
+        "end": 2403,
+        "display": "0.178211"
+      },
+      {
+        "key": "test_nonblind_low",
+        "start": 2406,
+        "end": 2414,
+        "display": "0.039558"
+      },
+      {
+        "key": "test_nonblind_high",
+        "start": 2417,
+        "end": 2425,
+        "display": "0.374437"
+      },
+      {
+        "key": "test_nonblind_holm",
+        "start": 2428,
+        "end": 2436,
+        "display": "1.000000"
+      },
+      {
+        "key": "test_streaming_condition",
+        "start": 2446,
+        "end": 2455,
+        "display": "streaming"
+      },
+      {
+        "key": "test_streaming_n",
+        "start": 2458,
+        "end": 2459,
+        "display": "4"
+      },
+      {
+        "key": "test_streaming_mean",
+        "start": 2462,
+        "end": 2470,
+        "display": "0.093779"
+      },
+      {
+        "key": "test_streaming_low",
+        "start": 2473,
+        "end": 2481,
+        "display": "0.032708"
+      },
+      {
+        "key": "test_streaming_high",
+        "start": 2484,
+        "end": 2492,
+        "display": "0.150407"
+      },
+      {
+        "key": "test_streaming_holm",
+        "start": 2495,
+        "end": 2503,
+        "display": "1.000000"
+      },
+      {
+        "key": "val_leave_min",
+        "start": 2565,
+        "end": 2574,
+        "display": "-1.747729"
+      },
+      {
+        "key": "val_leave_max",
+        "start": 2576,
+        "end": 2585,
+        "display": "-0.234139"
+      },
+      {
+        "key": "order_denoise_n",
+        "start": 2891,
+        "end": 2893,
+        "display": "12"
+      },
+      {
+        "key": "order_denoise_mean",
+        "start": 2896,
+        "end": 2905,
+        "display": "-0.011322"
+      },
+      {
+        "key": "order_dereverb_n",
+        "start": 2946,
+        "end": 2948,
+        "display": "12"
+      },
+      {
+        "key": "order_dereverb_mean",
+        "start": 2951,
+        "end": 2959,
+        "display": "0.105257"
+      },
+      {
+        "key": "order_reverse_n",
+        "start": 2990,
+        "end": 2992,
+        "display": "12"
+      },
+      {
+        "key": "order_reverse_mean",
+        "start": 2995,
+        "end": 3003,
+        "display": "0.093641"
+      },
+      {
+        "key": "worst_clip",
+        "start": 3064,
+        "end": 3071,
+        "display": "215_DT0"
+      },
+      {
+        "key": "worst_delta",
+        "start": 3100,
+        "end": 3110,
+        "display": "-11.445084"
+      },
+      {
+        "key": "keyboard_rms",
+        "start": 3235,
+        "end": 3246,
+        "display": "-102.309422"
+      },
+      {
+        "key": "keyboard_peak",
+        "start": 3260,
+        "end": 3272,
+        "display": "0.0001263186"
+      },
+      {
+        "key": "control_direct_rms",
+        "start": 3402,
+        "end": 3412,
+        "display": "-23.467943"
+      },
+      {
+        "key": "control_direct_score",
+        "start": 3428,
+        "end": 3437,
+        "display": "-5.242081"
+      },
+      {
+        "key": "control_denoised_rms",
+        "start": 3467,
+        "end": 3477,
+        "display": "-23.476236"
+      },
+      {
+        "key": "control_denoised_score",
+        "start": 3493,
+        "end": 3502,
+        "display": "-5.233779"
+      },
+      {
+        "key": "val_all_n",
+        "start": 3613,
+        "end": 3615,
+        "display": "12"
+      },
+      {
+        "key": "test_all_n",
+        "start": 3635,
+        "end": 3636,
+        "display": "8"
+      }
+    ]
+  }
+}
