@@ -133,3 +133,25 @@ Việc tiếp theo: commit/push evidence trên child branch orchestrator-sc203; 
 | H | FAIL |
 | I | BLOCKED |
 | J | FAIL |
+
+## 2026-11-02 12:31 UTC — commit b2306e7fab27c78d7dd77dd9ddf64081452afd35
+
+Giai đoạn hiện tại: P1/T005 — acceptance claim scanner và H đạt; nghiên cứu **CHƯA DONE**. · Rubric: 3/10 PASS, 1 FAIL, 6 BLOCKED.
+Đã chạy thật: tại commit trên, `make test` exit 0, 9.499669s, 89 CPU tests PASS, coverage chính xác 94.1812136325852%, ruff E9/F và pilot verification PASS. Claim scanner exit 0, 0.033025s trên LaTeX và Markdown tiếng Việt; ví dụ thiếu CI/Holm exit 1 đúng dự kiến, 0.055106s, có unit test CLI. `python scripts/v3/check_paper.py` exit 0, 0.110550s, G/H PASS; mọi số Abstract đối chiếu độc lập tới dòng/cột CSV trong [abstract_csv_trace.csv](../results/v3/t005-verification-20261102T122852Z/abstract_csv_trace.csv). `PYTHON=python sh scripts/final_check.sh --fast --out results/v3/t005-verification-20261102T122852Z-fast` exit 0, 13.801487s, SOFTWARE PASS; RESEARCH CHƯA DONE. Preflight exit 2 đúng dự kiến, 0.862193s, metadata-only và confirmation CLOSED. Path scanner exit 0, 0.391760s, không hit chưa disclosure. Checks chạy trong checkout cô lập `.qa/t005-checkout`, không ghi lại rubric gốc. [Run và commands](../results/v3/t005-verification-20261102T122852Z/run.json), [acceptance](../results/v3/t005-verification-20261102T122852Z/acceptance_check.json), [rubric](../results/v3/t005-verification-20261102T122852Z-fast/rubric_status.csv). CI source commit xanh, run 41444868014; [receipt và G/H từ CI](../results/v3/t005-delivery-20261102T123142Z/ci_source_commit.json).
+Thay đổi: thêm `report_checks.py` và CLI `check_claims.py`; yêu cầu CI số và p Holm cùng câu, CI không chứa không và đúng dấu, p dưới ngưỡng đăng ký; từ chối thiếu, sai, mơ hồ hoặc mượn evidence câu khác. Scanner chỉ kiểm văn bản, không xác minh endpoint/song independence và không mở confirmation. H kiểm disclosure trong đúng Abstract/Limitations của hai bản, cần G và Word equivalence. Tests sửa bỏ/đảo ý hạn chế hoặc gán sai mean split vẫn cho G PASS nhưng H FAIL. Abstract ghi validation -1.300534 dB, 4/12 clip dương và pilot test 0.135995 dB, toàn bộ exploratory và confirmation BLOCKED. Giữ sáu chữ số thập phân để không nới tolerance G; tương ứng khoảng -1.30 và +0.136 dB. Limitations nêu 12 validation/8 pilot test clips, underpowered, pretrained/no training, CPU-only, synthetic/real, chưa nghe, song ID và overlap/contamination chưa xác minh. [Word mới](../results/v3/t005-paper-20261102T122641Z/Bao_cao_MSR.docx) sinh từ CSV cùng registry, không sửa báo cáo cũ. Generator tại 2091ce3f38f848f85278393532be4ad8d22b5413 chạy 0.137854708s; render Word 2.221741417s, cả hai trang đã xem sạch, [visual QA](../results/v3/t005-verification-20261102T122852Z/word_visual_qa.json). Toàn bộ 376 tệp baseline giữ nguyên SHA256, manifest diff rỗng. Không sửa rubric, protocol, CSV/WAV hay tham số nghiên cứu.
+Chưa chạy: inference/training, chấm điểm test audio mới, xác nhận, power/gate trên bài thật, GPU/MPS, nghe, notebook, full final_check, LaTeX PDF và hostile reviews. Không có ALL PASS. CI ở trên thuộc source commit; không suy ra CI của commit evidence kế tiếp.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): identity/cohort/license/contamination và các lock chưa đủ theo BLOCKERS/SONG_IDS/PREREGISTRATION/V3_SOFTWARE; con người cung cấp mapping hoặc quyết định cohort như đã ghi tại BLOCKERS. H ghi đúng các giới hạn, không giải quyết cổng dữ liệu. T005 không còn gap acceptance riêng, không tạo followup trùng.
+Việc tiếp theo: commit/push evidence chỉ trên child branch orchestrator-sc203; giữ PR #1 DRAFT, head research-v2 không đổi; kiểm CI đúng delivery commit và cập nhật PR table. Tiếp tục queue hiện có cho J/các việc còn lại. Không có detached job.
+
+| Rubric | Trạng thái tại commit kiểm tra |
+|---|---|
+| A | BLOCKED |
+| B | BLOCKED |
+| C | BLOCKED |
+| D | BLOCKED |
+| E | BLOCKED |
+| F | PASS |
+| G | PASS |
+| H | PASS |
+| I | BLOCKED |
+| J | FAIL |
