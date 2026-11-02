@@ -1,0 +1,94 @@
+{
+  "commit": "0e76ec4cd097f743efc99aa52e724d1fa2840c74",
+  "seed": null,
+  "command": "python .codex-orchestrator/verification/T004/verify_t004.py",
+  "kind": "retrospective_paper_acceptance_audit",
+  "status": "completed",
+  "started_utc": "2026-11-02T12:03:31.787563+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "ruff": "0.17.3",
+    "torch": "2.8.0",
+    "python-docx": "1.2.0"
+  },
+  "working_tree_dirty": true,
+  "paths": [
+    "results/v3/t004-verification-20261102T1205Z"
+  ],
+  "elapsed_seconds": 13.880419625013019,
+  "evaluated_commit": "0e76ec4cd097f743efc99aa52e724d1fa2840c74",
+  "isolated_checkout": ".qa/t004-checkout",
+  "confirmation_open": false,
+  "test_audio_consumed": false,
+  "commands": [
+    {
+      "command": [
+        "make",
+        "test"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 4.945510457997443
+    },
+    {
+      "command": [
+        "python",
+        "scripts/v3/check_paper.py"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.07826566700532567
+    },
+    {
+      "command": [
+        "python",
+        "scripts/final_check.py",
+        "--scan-paths"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.29444487499131355
+    },
+    {
+      "command": [
+        "sh",
+        "scripts/final_check.sh",
+        "--fast",
+        "--out",
+        "results/v3/t004-verification-20261102T1205Z-fast"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 7.68121283299115
+    },
+    {
+      "command": [
+        "python",
+        "scripts/v3/preflight.py",
+        "--out",
+        "results/v3/t004-verification-20261102T1205Z-readiness"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "elapsed_seconds": 0.6394738329981919
+    },
+    {
+      "command": [
+        "python",
+        "scripts/v3/build_paper.py",
+        "--out",
+        "results/v3/t004-paper-20261102T1156Z"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "elapsed_seconds": 0.07563220801239368
+    }
+  ],
+  "ended_utc": "2026-11-02T12:03:45.655006+00:00"
+}

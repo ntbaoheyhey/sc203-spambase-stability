@@ -111,3 +111,25 @@ Việc tiếp theo: commit/push evidence chỉ lên orchestrator-sc203 và cập
 | H | FAIL |
 | I | BLOCKED |
 | J | FAIL |
+
+## 2026-11-02 12:03 UTC — commit 0e76ec4cd097f743efc99aa52e724d1fa2840c74
+
+Giai đoạn hiện tại: P1/T004 — acceptance số liệu paper và Word đạt; nghiên cứu **CHƯA DONE**. · Rubric: 2/10 PASS, 2 FAIL, 6 BLOCKED.
+Đã chạy thật: tại commit trên, `make test` exit 0, 4.945510s: 53 tests CPU PASS, coverage chính xác 93.92888117953166%, ruff E9/F và pilot verification PASS. `python scripts/v3/check_paper.py` exit 0, 0.078266s; G PASS, 62 facts, 74 insertions mỗi bản, toàn bộ 71 token số trong `paper/main.tex` và 71 token trong Markdown tiếng Việt truy được tới dòng/cột CSV; sai khác tối đa 4.53421416e-7 < 1e-6, claim scan rỗng. `PYTHON=python sh scripts/final_check.sh --fast --out results/v3/t004-verification-20261102T1205Z-fast` exit 0, 7.681213s: SOFTWARE PASS; RESEARCH CHƯA DONE. Preflight riêng exit 2 đúng dự kiến, 0.639474s, metadata-only, confirmation CLOSED. Scanner exit 0, 0.294445s; lệnh cố ghi lại thư mục paper đã có bị từ chối exit 1 đúng dự kiến, 0.075632s. Các kiểm tra chạy ở checkout cô lập `.qa/t004-checkout`; không ghi lại rubric gốc. [Acceptance](../results/v3/t004-verification-20261102T1205Z/acceptance_check.json), [run và thời lượng](../results/v3/t004-verification-20261102T1205Z/run.json), [mọi token số](../results/v3/t004-verification-20261102T1205Z/all_numeric_tokens.csv), [G audit thật](../results/v3/t004-verification-20261102T1205Z-fast/paper_audit.json). CI đúng commit nguồn xanh, run 41440661840; không suy ra CI của commit evidence kế tiếp.
+Thay đổi: `make paper`, generator và checker mới, registry CSV cùng các template không chứa literal số thủ công; kiểm Word/LaTeX/ledger và từ chối dữ liệu mơ hồ, artifact bị sửa, source drift, số không truy được và claim hướng tác động. `paper/generated.json` chỉ tới [Word mới](../results/v3/t004-paper-20261102T1156Z/Bao_cao_MSR.docx); command và clock trong run.json ghi thời gian dựng 0.084930708s tại code commit 44420294. Mọi giá trị ghi retrospective exploratory, bao gồm validation âm và pilot test dương; không gán proxy thành song ID. Đã render và xem cả hai trang Word bằng documents runtime, glyph/table không cắt; [visual QA](../results/v3/t004-verification-20261102T1205Z/word_visual_qa.json). Thời lượng render riêng không được ghi, để null. Bản đầu còn border title và header hẹp được giữ nguyên ở t004-paper-20261102T1153Z; đã sửa layout trong code rồi dựng thư mục mới. Lượt test đầu có hai import thừa, đã sửa và chạy sạch trước commit code. Cả 323 file baseline giữ nguyên SHA256, manifest diff rỗng; không đổi CSV/WAV/report cũ. Lần export evidence đầu bị scanner chặn vì log traceback runtime và manifest còn đường dẫn tuyệt đối; toàn bộ bản raw giữ nguyên cục bộ ở t004-verification-20261102T1200Z và không commit. Sửa exporter để ghi đường dẫn tương đối, thay prefix runtime trong log mới và chạy lại toàn bộ kiểm tra ở thư mục mới; không thêm exception hoặc nới scanner. Một lệnh cập nhật ignore lỗi cú pháp trước thực thi rồi được sửa; không thay số liệu. Bản portable có hash raw/export và không ghi lại kết quả cũ.
+Chưa chạy: suy luận/training, đọc hoặc chấm điểm test audio mới, xác nhận, power/gate trên bài thật, GPU/MPS compute, nghe, notebook, full final_check, LaTeX PDF và hostile-reviewer review. H/J để FAIL có chủ đích chờ audit tài liệu/xuất bản riêng; Word render không được nhận là J PASS. Không có ALL PASS; `paper/related_work.md` vẫn là ghi chú literature riêng chưa tích hợp bản xuất bản.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): blocker nghiên cứu tại BLOCKERS/SONG_IDS/PREREGISTRATION/V3_SOFTWARE giữ nguyên; cần mapping/cohort/license hợp lệ và các khóa trước xác nhận. T004 không còn gap acceptance riêng. Không hạ rubric, không đổi protocol, không mở test.
+Việc tiếp theo: commit/push evidence trên child branch orchestrator-sc203; giữ PR #1 DRAFT và head research-v2 không đổi, cập nhật mô tả phân biệt child commit. Tiếp tục các tác vụ H/J đã có trong queue, không tạo followup trùng. Không có detached job.
+
+| Rubric | Trạng thái tại commit kiểm tra |
+|---|---|
+| A | BLOCKED |
+| B | BLOCKED |
+| C | BLOCKED |
+| D | BLOCKED |
+| E | BLOCKED |
+| F | PASS |
+| G | PASS |
+| H | FAIL |
+| I | BLOCKED |
+| J | FAIL |
