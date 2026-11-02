@@ -1,0 +1,6 @@
+# Đặt REPO là đường dẫn repo trên Mac (sau khi checkout nhánh orchestrator-sc203), ví dụ: export REPO="$HOME/sc203-spambase-stability"
+cd "$REPO/.codex-orchestrator/src" && codex exec --help | grep -E 'sandbox|approve|bypass|output-last' && REPO="$REPO" python3 orch-sc203.py init --seed seed.json && REPO="$REPO" python3 orch-sc203.py status
+cd "$REPO/.codex-orchestrator/src" && REPO="$REPO" CODEX_FLAGS='-s workspace-write --approve-for-me' MAX_HOURS=24 nohup python3 orch-sc203.py run >> ../orch.out 2>&1 &   # hoặc: tmux new -d -s sc203 "..."
+echo "- [ ] việc cần làm thêm" >> "$REPO/.codex-orchestrator/inbox.md"
+REPO="$REPO" python3 "$REPO/.codex-orchestrator/src/orch-sc203.py" status; tail -n 20 "$REPO/.codex-orchestrator/logs/orchestrator.log"
+touch "$REPO/.codex-orchestrator/STOP"   # dừng sau bước hiện tại; rm STOP rồi chạy lại dòng 2 để tiếp tục
