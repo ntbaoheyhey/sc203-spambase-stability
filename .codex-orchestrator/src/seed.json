@@ -28,7 +28,7 @@
   {
    "title": "Fix absolute paths in tracked files without changing numbers",
    "priority": "P1",
-   "detail": "Scan tracked files for /Users/ and other absolute paths (scripts/final_check.py scanner). Fix code/docs; for old run.json files use a documented hash-preserving approach (sidecar or disclosure), never alter numeric results or WAV/CSV bytes. Verify with tools/verify_pilot.py.",
+   "detail": "Scan tracked files for personal home-directory paths and other absolute paths (scripts/final_check.py scanner). Fix code/docs; for old run.json files use a documented hash-preserving approach (sidecar or disclosure), never alter numeric results or WAV/CSV bytes. Verify with tools/verify_pilot.py.",
    "acceptance_criteria": [
     "scanner returns empty or each remaining hit is disclosed in docs/DEVIATIONS.md",
     "tools/verify_pilot.py passes and old result hashes unchanged (diff of docs/checksums or preserved_files.csv)"

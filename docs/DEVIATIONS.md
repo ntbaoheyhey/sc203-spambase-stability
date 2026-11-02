@@ -33,3 +33,46 @@ triển khai (chiều rule, missing-cell policy, pink noise/RIR và CV folds).
 Các bổ sung này có trước suy luận v3 và trước commit protocol, không có
 điểm test mới để lựa chọn. Hai lệnh snapshot inline lỗi cú pháp trước khi
 thực thi; lượt thứ ba thành công, không mất hoặc sửa kết quả cũ.
+
+## 2026-11-02 — T003: disclosure đường dẫn, bảo toàn hash
+
+Thực hiện sau khi đã thấy số liệu pilot kế thừa, trước mọi xác nhận v3.
+Chỉ sửa ví dụ đường dẫn cá nhân trong ba tài liệu nguồn orchestrator và
+thêm kiểm tra portability; không đổi tham số, rubric, CSV, WAV, số liệu,
+report cũ hoặc bất kỳ kết quả cũ nào. Không chạy inference/test xác nhận.
+
+Chọn **disclosure có SHA256** thay vì sửa log hoặc run metadata cũ.
+`docs/PATH_EXCEPTIONS.json` ghim toàn bộ byte của từng tệp dưới đây; mỗi hit
+còn lại phải có cả hash khớp và hàng disclosure tại đây. Không dùng whitelist
+theo thư mục: tệp mới hoặc byte thay đổi làm kiểm tra FAIL. Không có hit
+trong `run.json` tracked tại lúc audit T003; nếu phát hiện metadata cũ sau
+này, giữ nguyên bản gốc và ghi disclosure/sidecar có hash, không ghi đè nó.
+
+| Tệp còn hit | Lý do giữ nguyên và phạm vi |
+|---|---|
+| `.codex-orchestrator/src/orch-sc203.py` | Shebang hệ điều hành chuẩn, không phải home directory của người dùng. |
+| `.codex-orchestrator/src/test/codex` | Shebang hệ điều hành chuẩn của fixture. Không chạy worker trong T003. |
+| `.codex-orchestrator/src/test/run-tests.sh` | Shebang chuẩn và null device cho redirection; không phải dữ liệu cá nhân. Không chạy orchestrator trong T003. |
+| `scripts/final_check.sh` | Shebang shell chuẩn cần cho script. |
+| `scripts/final_check_v2.sh` | Shebang shell chuẩn của checker lịch sử. |
+| `notebooks/SC203_MSR_GPU.ipynb` | Root workspace/input do Kaggle/Colab quy định, gồm ví dụ input audio; không chứa home directory cá nhân. Notebook legacy chưa chạy, không coi là runner xác nhận v3. |
+| `results/review/keyboards_recheck.log` | Traceback Python/Homebrew kế thừa; giữ nguyên bằng chứng môi trường và lỗi, không sửa log hồi tố. |
+| `results/v3/audit-20261102T0600/baseline-tests.log` | Log pytest kế thừa có đường dẫn checkout cũ; byte và số liệu giữ nguyên. |
+| `results/v3/check-20261102T0642/reproduction.log` | Log lệnh Python kế thừa có đường dẫn interpreter cũ; không đổi bằng chứng tái lập. |
+| `results/v3/check-20261102T0642/tests.log` | Log tests/lint/pilot kế thừa có đường dẫn interpreter cũ; không đổi bằng chứng kiểm thử. |
+
+Chạy read-only: `PYTHONPATH=src python scripts/final_check.py --scan-paths`.
+Scanner kiểm Git-tracked UTF-8, string JSON/notebook đã decode và XML trong
+Office ZIP, nhận diện root hệ điều hành/runtime thông dụng cùng Windows
+drive; bỏ qua URL/đường dẫn tương đối và binary audio. Kết quả chỉ ghi
+tên tệp tương đối, vị trí và hash, không sao chép đường dẫn cá nhân.
+Đây không phải bộ dò PII tùy ý hoặc dò đường dẫn trong binary/PDF. Checker
+A–J lưu `path_audit.json`; software gate FAIL nếu có hit chưa disclosure
+hoặc hash/disclosure cũ không còn khớp. Không nâng trạng thái nghiên cứu.
+
+Bằng chứng T003 ở `results/v3/t003-path-audit-20261102T1125Z/`, bao gồm
+`preserved_files.csv`, `preserved_files_after.csv` (diff phải rỗng),
+`path_audit.json` và log `tools/verify_pilot.py`. Check chạy trong checkout
+cô lập để không ghi lại `results/rubric_status.csv` gốc. Log mới được xuất
+thành đường dẫn tương đối/placeholder có hash raw và hash bản xuất trong
+`log_export.json`; chính sách này không áp dụng hồi tố cho bốn log cũ.
