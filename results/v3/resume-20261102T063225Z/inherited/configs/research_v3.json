@@ -1,0 +1,33 @@
+{
+  "version": 3,
+  "status": "protocol_only_confirmation_closed",
+  "stems": ["vocals", "bass"],
+  "separators": ["xlance", "uformer"],
+  "artifact_pins": "configs/artifact_pins.json",
+  "restoration": {
+    "D": {"tool": "xlance_denoise", "checkpoint": "denoise.pth"},
+    "W": {"tool": "nara_wpe", "version": "0.0.11", "n_fft": 2048, "hop": 512, "taps": 10, "delay": 3, "iterations": 3, "psd_context": 0}
+  },
+  "graphs": {
+    "base": ["S"], "pre_denoise": ["D", "S"], "pre_dereverb": ["W", "S"],
+    "pre_full": ["D", "W", "S"], "pre_full_reverse": ["W", "D", "S"],
+    "post_denoise": ["S", "D"], "post_dereverb": ["S", "W"],
+    "post_full": ["S", "D", "W"], "post_full_reverse": ["S", "W", "D"],
+    "always": ["D", "S", "W"]
+  },
+  "sample_rate": 44100, "chunk_seconds": 5, "overlap": 0.5, "threads": 4, "precision": "fp32",
+  "clip_seconds": 10, "clips_per_song": 3,
+  "snr_db": [0, 10, 20], "rt60_seconds": [0.0, 0.3, 0.6], "noise_types": ["white", "pink"],
+  "clean_control": true, "seeds": [203, 1203, 2203],
+  "primary_metric": "si_sdr_db_joint_stereo_zero_mean",
+  "secondary_metrics": ["snr_db", "lsd_db", "bss_eval_sdr", "visqol_audio"],
+  "bootstrap_repeats": 10000, "alpha": 0.05, "useful_effect_db": 0.5, "severe_harm_db": -3,
+  "family": ["always_minus_base_zero", "always_minus_base_half", "gate_minus_base_zero", "gate_minus_always_zero"],
+  "family_size": 16, "multiplicity": "Holm", "paired_test": "Wilcoxon_two_sided_wilcox_auto",
+  "cv_folds": 5, "gate_thresholds_db": [0, 0.5, 1, 2, 4, 8, null],
+  "logistic_C": [0.1, 1.0, 10.0], "tree_max_depth": [1, 2, 3], "tree_min_samples_leaf": 5,
+  "gate_features": ["denoise_lsd_db", "log_rms", "spectral_flatness", "spectral_centroid_fraction", "base_energy_ratio"],
+  "power_target": 0.8, "power_repeats": 10000, "power_n_grid": [50, 75, 100, 150, 200, 300, 500],
+  "test_min_songs": 50, "N_power": null,
+  "cohort_lock": null, "gate_lock": null, "metric_tool_lock": null, "device_lock": null
+}

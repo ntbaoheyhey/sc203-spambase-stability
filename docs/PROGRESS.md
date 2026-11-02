@@ -30,3 +30,11 @@ Giai đoạn hiện tại: P1 hoàn tất nội dung; bắt đầu P2/P3. · Rub
 Chưa chạy: test xác nhận, suy luận v3, gate/power trên bài thật, grid, GPU, nghe, LaTeX/Word v3, checker A–J.
 Bị chặn (lý do + bằng chứng + con người cần làm gì): song ID pilot, contamination và license từng nguồn chưa giải quyết; roster mới không phải cohort đủ điều kiện. CUDA chưa có. Holm URL 403/420; không đưa nguồn lỗi vào bibliography. Không cần con người làm gì để tiếp tục phần CPU.
 Việc tiếp theo: commit P1, bổ sung protocol v3 và khóa cổng test; xây công cụ thống kê/gate, checker và bản thảo thăm dò. Các tên thư mục run là định danh, thời gian thực lấy từ run.json. Bốn lệnh Python inline lỗi cú pháp trước thực thi; không tạo số liệu. Lượt lint đầu lỗi import thừa, giữ tests.log rồi sửa và chạy lại bằng check_software.py. Bản fetch script kế thừa giữ trong resume-audit; archive cũ không bị sửa, chỉ bổ sung run.json hồi cứu với các trường thời gian/runtime không biết để null.
+
+## 2026-11-02 06:33 UTC — commit 348b3168411f433410bfd0bd8223ec0f871a8beb
+
+Giai đoạn hiện tại: P2 protocol hoàn tất; cohort/gate chưa khóa. · Rubric: chưa đánh giá A–J bằng checker mới; không gán PASS/FAIL/BLOCKED bằng suy đoán.
+Đã chạy thật: đọc handoff và trạng thái Git; xác minh CI P1 SUCCESS đúng HEAD; bảo toàn bốn tệp P2 kế thừa và hash kết quả trong resume-20261102T063225Z; kiểm JSON, family16, toàn bộ locks null, literature28 và hash bảo toàn trong p2-protocol-20261102T0633. Coverage P1 chính xác 89.6604938271605%, chưa đạt90% dù dòng hiển thị làm tròn90. Không gọi helper/subagent theo chỉ dẫn người dùng.
+Chưa chạy: inference v3, power/gate trên bài thật, test xác nhận, GPU, nghe, paper/Word v3. Hai lệnh snapshot inline lỗi cú pháp trước thực thi; đã sửa và lưu thành công.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): cohort độc lập/identity/license/contamination chưa duyệt, N_power=null, gate và tool/device locks null. CUDA chưa có. Cần metadata chính thức và runtime CUDA để hoàn tất nghiên cứu; phần CPU vẫn tiếp tục.
+Việc tiếp theo: commit P2 trước mọi xác nhận; triển khai/kiểm thử công cụ CPU cho suy giảm, thống kê, gate và cổng kiểm tra; nâng checker A–J và tài liệu.
