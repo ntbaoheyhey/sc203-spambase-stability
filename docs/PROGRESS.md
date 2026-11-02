@@ -46,3 +46,25 @@ Giai đoạn hiện tại: P3/P5 phần mềm chuẩn bị; không phải thí n
 Chưa chạy: suy luận v3, power/gate trên bài thật, WPE/ViSQOL, full raw reproduction, xác nhận, GPU, nghe. Không có N_power hoặc gate lock được tạo từ fixtures.
 Bị chặn (lý do + bằng chứng + con người cần làm gì): cohort/license/contamination và runtime như trước; runner xác nhận/validators còn chưa triển khai. docs/V3_SOFTWARE.md phân biệt phần đã làm và còn thiếu. Không cần con người thao tác để tiếp tục paper hồi cứu.
 Việc tiếp theo: dựng paper/Word mới từ CSV cũ và tự phản biện, giữ báo cáo/WAV cũ. Sửa các FAIL tài liệu mà không nới gate nghiên cứu. Một lệnh audit P2 inline lỗi cú pháp đã được thay bằng script audit_protocol.py rồi chạy thành công trước commit. Lệnh lưu mã phần mềm có lỗi in kết quả sau khi patch đã áp dụng; mã đã được tests/lint kiểm tra lại.
+
+
+## 2026-11-02 10:35 UTC — commit 35839857e159d00a468f85c547f727f1fe51252f
+
+Giai đoạn hiện tại: P0/T001 — kiểm kê và kiểm tra CPU hoàn tất; nghiên cứu **CHƯA DONE**. · Rubric: 1/10 PASS, 3 FAIL, 6 BLOCKED.
+Đã chạy thật: kiểm Git log/branch/status và PR #1 (OPEN, DRAFT, head `ea97480b317c426e3784b6aeb8ce5da155cb0fc6`); xác minh `orchestrator-sc203` là nhánh con của `research-v2`. Cài môi trường cục bộ từ `environment.lock`. Tại commit trên, `make test` exit 0, 28.861559s: 39 tests PASS, coverage chính xác 92.10220673635308%, ruff E9/F PASS, pilot verification PASS. `PYTHON=python sh scripts/final_check.sh --fast --out results/v3/t001-inventory-20261102T103226Z-fast` exit 0, 6.239941s; tests/reproduction/literature đều exit 0, in `SOFTWARE PASS; RESEARCH CHƯA DONE`. Đây là fixture tests và tái lập CSV thăm dò có sẵn, không phải suy luận mô hình. Chạy trong checkout cô lập `.qa/t001-checkout` tại cùng commit vì checker ghi lại rubric hiện hành; bản gốc `results/rubric_status.csv` cùng 215 tệp results/demo/report vẫn nguyên SHA256. Log, thời lượng và phiên bản: [t001-inventory-20261102T103226Z/run.json](../results/v3/t001-inventory-20261102T103226Z/run.json); coverage: [make_test_coverage.json](../results/v3/t001-inventory-20261102T103226Z/make_test_coverage.json); bảng mới: [rubric_status.csv](../results/v3/t001-inventory-20261102T103226Z-fast/rubric_status.csv). CI PR head SUCCESS, run 41401410673; không tìm thấy PR-triggered CI cho commit kiểm tra `3583985`, không nhận CI xanh cho nhánh con.
+Chưa chạy: inference/training, full final_check, test xác nhận v3, GPU/MPS compute, power/gate trên bài thật, nghe, dựng paper/Word; không chạy lại pilot inference. Preflight metadata được fast checker gọi nội bộ, không gọi riêng lệnh preflight hay đọc test audio xác nhận.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): cohort/song ID/license/contamination và N_power/gate/tool/device locks chưa đủ theo `docs/BLOCKERS.md`, `docs/SONG_IDS.md`, `docs/PREREGISTRATION.md` và `docs/V3_SOFTWARE.md`; cổng xác nhận vẫn đóng. Cần mapping chính thức hoặc cohort có license/identity xác minh và runtime được khóa như BLOCKERS mô tả. Sáu tệp tracked còn literal đường dẫn người dùng (ba tài liệu orchestrator, ba log cũ), công khai tại [legacy_absolute_path_inventory.json](../results/v3/t001-inventory-20261102T103226Z/legacy_absolute_path_inventory.json); chưa sửa lịch sử. Log mới xuất sang evidence chỉ thay prefix đường dẫn thành `$REPO`/`$CHECKOUT`, có hash bản raw và bản xuất; không đổi số liệu. Các FAIL G/H/J vẫn còn.
+Việc tiếp theo: tiếp tục T002/T003 và các tác vụ paper đã có trong queue; không tạo việc trùng. Giữ PR #1 draft, chỉ commit/push nhánh con `orchestrator-sc203`; không mở test xác nhận. Bằng chứng mới chỉ ở hai thư mục `results/v3/t001-inventory-20261102T103226Z` và `results/v3/t001-inventory-20261102T103226Z-fast`, cùng cập nhật PROGRESS; không sửa code hay rubric.
+
+| Rubric | Trạng thái tại commit kiểm tra |
+|---|---|
+| A | BLOCKED |
+| B | BLOCKED |
+| C | BLOCKED |
+| D | BLOCKED |
+| E | BLOCKED |
+| F | PASS |
+| G | FAIL |
+| H | FAIL |
+| I | BLOCKED |
+| J | FAIL |
