@@ -11,6 +11,7 @@ import re
 import zipfile
 import xml.etree.ElementTree as ET
 
+from msr_lab.report_checks import claim_scan, limitations_audit
 
 ROOT = Path(__file__).resolve().parents[2]
 STATS = 'results/v2/pilot-reanalysis/statistics.csv'
@@ -242,23 +243,12 @@ def word_text(path):
     return [p for p in paragraphs if p], extras
 
 
-def claim_scan(text):
-    """Fail closed on directional assertions; a citation alone cannot clear them.
-
-    Our exploratory template uses descriptive differences. A future confirmatory
-    claim requires a dedicated validator for matched CI/Holm and verified songs.
-    """
-    pattern = re.compile(r'\b(?:improv\w*|hurt\w*|outperform\w*|benefit\w*|significantly|'
-                         r'helps?|harms?)\b|cải thiện|có ý nghĩa thống kê', re.I)
-    return [line.strip() for line in text.splitlines() if pattern.search(line)]
-
-
 def audit(root=ROOT):
     root = Path(root)
     result = dict(numbers_pass=False, unsupported_claims=[], limitations_pass=False,
                   build_qa_review_pass=False, errors=[], tolerance=str(TOLERANCE),
                   scope='Current generated paper and Word; immutable legacy reports excluded explicitly',
-                  pending_checks=['H limitations review', 'J PDF build, visual QA and self-review'])
+                  pending_checks=['J PDF build, visual QA and self-review'])
     try:
         outputs, expected = documents(root)
         pointer = json.loads((root / 'paper/generated.json').read_text())
@@ -303,9 +293,13 @@ def audit(root=ROOT):
         result['max_absolute_error'] = max(float(abs(Decimal(f['value']) - Decimal(f['display'])))
                                           for f in expected['facts'].values() if f['numeric'])
         result['numbers_pass'] = not result['errors']
+        result['limitations_checks'] = limitations_audit(outputs, expected['facts'])
+        result['limitations_pass'] = (result['numbers_pass'] and not result['unsupported_claims']
+                                      and all(c['passed'] for c in result['limitations_checks']))
     except (OSError, ValueError, KeyError, zipfile.BadZipFile, ET.ParseError) as exc:
         result['errors'].append(f'{type(exc).__name__}: {exc}')
     result['G'] = 'PASS' if result['numbers_pass'] else 'FAIL'
+    result['H'] = 'PASS' if result['limitations_pass'] else 'FAIL'
     return result
 
 

@@ -43,17 +43,30 @@ deterministic. All science text and tables must match the generated Vietnamese
 text exactly; updating only a pointer or ledger cannot hide altered values.
 Generation uses the pinned `python-docx` package from `environment.lock`.
 
-The directional-claim scanner is deliberately conservative for this exploratory
-report: assertions such as “improves”, “hurts”, or “cải thiện” fail, even if a
-p-value is appended. The displayed bootstrap intervals use unverified proxy
-groups and the historical Holm family, so they cannot license confirmatory
-song-level claims. Future supported confirmatory claims require a validator
-for matched endpoints, verified songs, intervals and adjusted p-values before
-the scanner can accept them. No rubric threshold is changed.
+The directional-claim scanner runs separately with `python scripts/v3/check_claims.py`
+(default: `paper/main.tex`) or with explicit Markdown/LaTeX paths. It exits 1
+for improve/hurt/help claims without a numeric CI and Holm-adjusted p in the
+same sentence. It also rejects zero-crossing or opposite-direction CIs,
+non-significant/invalid p-values and ambiguous multiple claims. A p-value from
+another sentence or an unadjusted p cannot clear a claim. Wrapped prose is
+supported. This conservative syntax check is not an endpoint, provenance or
+song-independence validator: a syntactic PASS never authorizes confirmation.
+The pilot uses unverified proxy groups and a retrospective Holm family; all
+current prose therefore reports descriptive observations and remains exploratory.
 
-The G audit is integrated with `scripts/final_check.py` through
-`scripts/v3/check_paper.py`. H and J are deliberately pending their own
-limitations/publication/reviewer audits; numeric PASS does not imply research
-completion, a successful PDF build, listening, or eligible data. Run the fast
-checker in an isolated checkout: the legacy wrapper still rewrites its current
-rubric CSV, and the original rubric file must stay unchanged.
+The G/H audit is integrated with `scripts/final_check.py` through
+`scripts/v3/check_paper.py`. H checks each reviewed disclosure in the actual
+Abstract or Limitations section of both reports, plus CSV-sourced Abstract
+means/counts, exploratory/underpowered labels and BLOCKED confirmation. It
+requires G, Word equivalence and the claim scan to pass. The disclosure patterns
+are a conservative regression guard for reviewed prose, not an automated truth
+checker. Changing a reviewed sentence requires reviewing its check too. Tests
+show that a numerically valid generated report still fails H when required
+limitations are omitted or reversed. Numeric facts retain six decimals to meet
+G's unchanged 1e-6 tolerance: the Abstract's -1.300534 and 0.135995 dB correspond
+to approximately -1.30 and +0.136 dB, with 4/12 positive validation clips.
+
+J remains pending publication/PDF/reviewer audits; G/H PASS does not imply
+research completion, listening, or eligible data. Run the fast checker in an
+isolated checkout: the legacy wrapper still rewrites its current rubric CSV,
+and the original rubric file must stay unchanged.

@@ -10,13 +10,18 @@ from msr_lab.provenance import write_json
 
 
 @pytest.fixture
-def report(tmp_path):
+def report(tmp_path, request):
     root = tmp_path
     for source in paper.PRODUCERS:
         target = root / source
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(paper.ROOT / source, target)
     shutil.copytree(paper.ROOT / 'templates/paper', root / 'templates/paper')
+    if hasattr(request, 'param'):
+        name, old, new = request.param
+        template = root / 'templates/paper' / name
+        assert old in template.read_text()
+        template.write_text(template.read_text().replace(old, new))
     (root / 'paper').mkdir()
     outputs, provenance = paper.documents(root)
     out = root / 'results/v3/fixture-report'
@@ -58,7 +63,8 @@ def test_csv_and_both_reports_agree_and_every_digit_is_traced(report):
     assert facts['worst_clip']['value'] == '215_DT0'
     assert all(f['status'] == paper.STATUS and f['source_csv'].startswith('results/')
                and f['producer_command'] for f in facts.values())
-    assert not result['build_qa_review_pass'] and not result['limitations_pass']
+    assert not result['build_qa_review_pass']
+    assert result['H'] == 'PASS' and result['limitations_pass']
     assert (out / 'Bao_cao_MSR.docx').is_file()
 
 
@@ -146,3 +152,27 @@ def test_claim_scanner_catches_english_and_vietnamese_without_inventing_inferenc
     assert paper.claim_scan('Restoration hurts vocals despite p=0.01.')
     assert paper.claim_scan('Phục hồi cải thiện chất lượng.')
     assert not paper.claim_scan('The observed mean difference remains exploratory.')
+
+
+@pytest.mark.parametrize('report', [
+    ('main.tex.in', 'There was no listening test.', 'A listening test was performed.'),
+    ('main.tex.in', 'small and underpowered', 'adequately powered'),
+    ('main.tex.in', 'with no training in this study', 'after training in this study'),
+    ('main.tex.in', 'inference were CPU-only', 'inference used a GPU'),
+    ('main.tex.in', 'synthetic degradations cannot establish behavior on real recordings',
+     'synthetic degradations establish behavior on real recordings'),
+    ('main.tex.in', 'Song identities remain unverified', 'Song identities are verified'),
+    ('main.tex.in', 'Pretraining contamination remains unresolved', 'Pretraining contamination was excluded'),
+    ('main.tex.in', '{{val_all_positive}}/{{val_all_n}} validation clips', 'validation clips'),
+    ('main.tex.in', '{{val_all_n}} validation clips and {{test_all_n}} already-observed pilot test clips',
+     'validation and pilot test clips'),
+    ('main.tex.in', 'confirmatory evaluation remains BLOCKED', 'confirmatory evaluation is complete'),
+    ('main.tex.in', 'mean was {{val_all_mean}}', 'mean was {{test_all_mean}}'),
+    ('report.vi.md.in', 'Chưa có nghiên cứu nghe.', 'Đã có nghiên cứu nghe.'),
+], indirect=True)
+def test_h_rejects_missing_or_reversed_disclosures_even_with_valid_g(report):
+    root, _ = report
+    result = paper.audit(root)
+    assert result['G'] == 'PASS'
+    assert result['H'] == 'FAIL' and not result['limitations_pass']
+    assert any(not check['passed'] for check in result['limitations_checks'])
