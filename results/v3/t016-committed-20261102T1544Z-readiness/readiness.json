@@ -1,0 +1,48 @@
+{
+  "confirmation_open": false,
+  "test_consumed_by_this_command": false,
+  "checks": [
+    {
+      "id": "protocol",
+      "status": "PASS",
+      "reason": "Committed protocol/config unchanged=True; family16=True; commit=8b32cdd282e226f8d75005e27546ea5e1922d02e"
+    },
+    {
+      "id": "cohort_lock",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "gate_lock",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "metric_tool_lock",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "device_lock",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "N_power",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "gpu",
+      "status": "BLOCKED",
+      "reason": "CUDA available=False; MPS is not CUDA"
+    },
+    {
+      "id": "confirmation_runner",
+      "status": "PASS",
+      "reason": "Prepared msr_lab.study executor; GPU study NOT RUN; full provenance replay and exclusive receipt required; legacy runner forbidden"
+    }
+  ],
+  "config_sha256": "fa8ba23b59395725c1db72b5ea9fd8d4d8f0e4fde9951cee12ca7ae10deb98ef",
+  "scope": "metadata/software readiness only, no audio read"
+}

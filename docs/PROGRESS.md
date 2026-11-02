@@ -260,3 +260,27 @@ Thay đổi: thêm V3_GPU_RUNBOOK, V3_LOCK_SCHEMA, requirements-v3-gpu, CLI stud
 Chưa chạy: CUDA/MPS, neural training/inference, audio download, real-song development/power/gate, test xác nhận, nghe hoặc full final_check; GPU study **NOT EXECUTED**. Regression checks chỉ đọc CSV pilot-test lịch sử. Không ALL PASS.
 Bị chặn: năm lock/value vẫn null; mapping/license/contamination/cohort, GPU runtime/tool validation và real-song gate/power còn thiếu, theo BLOCKERS. PREREGISTRATION/RUBRIC/config/pins không đổi; receipt exclusive mkdir + fsync trước test và cấm retry vẫn có fixtures.
 Việc tiếp theo: commit/push trên child orchestrator-sc203, kiểm checkout sạch đúng commit bằng fast final_check + CLI confirm bị chặn, lưu bằng chứng và CI; cập nhật PR #1 giữ DRAFT/head research-v2. Không job dài; queue.json không sửa.
+
+
+## 2026-11-02 15:45 UTC — commit e69e5530c4e8bb92a1afc0559f960a393dd86cf3
+
+Giai đoạn hiện tại: P2/T016 — cả ba tiêu chí giao runbook/executor PASS trên checkout sạch đã commit/push; nghiên cứu **CHƯA DONE**. Rubric: 3/10 PASS, 1 FAIL, 6 BLOCKED.
+Đã chạy thật: `PYTHON=python sh scripts/final_check.sh --fast --out results/v3/t016-committed-20261102T1544Z-fast` exit 0, 15.284919792s, 138 CPU tests, coverage chính xác 96.4021164021164%, lint E9/F, pilot/reproduction/literature PASS. In `SOFTWARE PASS; RESEARCH CHƯA DONE`, không ALL PASS. `python scripts/v3/study.py --help` exit 0; advertised `confirm` exit 2, 0.877623833s; preflight exit 2, 1.576131541s. [Commands/clock](../results/v3/t016-committed-20261102T1544Z/run.json), [full logs/rubric](../results/v3/t016-committed-20261102T1544Z-fast/rubric_status.csv), [acceptance](../results/v3/t016-delivery-20261102T1549Z/acceptance_check.json). CI source commit SUCCESS, run 41474064888: [receipt](../results/v3/t016-delivery-20261102T1549Z/ci_source_commit.json).
+Thay đổi: source commit chứa runbook, lock schema, pinned requirements, CLI và năm modules, 28 fixtures thêm vào suite, offline model support, preflight và docs cần thiết. Evidence commit sau đó chỉ thêm logs/receipt và docs. [Kiểm prerequisites đã tracked](../results/v3/t016-committed-20261102T1544Z/committed_entry_and_prerequisites.json) xác minh source import từ chính checkout. Dependencies CPU đã có, truyền `PYTHONPATH=src`; không gọi đây là kiểm Linux/CUDA recipe. Giữ log lỗi/pass T015; chỉ log export mới thay prefix máy, có raw/export hashes. Fast checker chỉ đổi rubric pointer ở checkout cô lập, không sửa bản gốc.
+Bảo toàn: [682 tệp kết quả/demo/report/protocol/config](../results/v3/t016-delivery-20261102T1549Z/preservation.json) giữ nguyên SHA256; PREREGISTRATION, RUBRIC, design/pins và năm null lock/value không đổi. Receipt namespace trước/sau bằng nhau; command bị chặn trước audio/model. Fixtures thực kiểm fsync/claim-before-backend, giữ receipt khi lỗi, đổi out/path/status vẫn không retry và crash để thư mục rỗng vẫn bị chặn. Fixture metadata không trở thành research locks. queue.json không sửa.
+Chưa chạy: GPU/MPS, neural training/inference, tải audio/checkpoint, real-song development/power/gate, test xác nhận, nghe, CUDA dependency recipe hoặc full final_check. Chỉ thử CLI confirm tới nhánh từ chối missing locks; test chưa tiêu thụ. Regression checks đọc CSV pilot-test lịch sử. GPU study **NOT EXECUTED**.
+Bị chặn: nghiên cứu vẫn cần sáu bước con người ở BLOCKERS (identity/rights/cohort, runtime/checkpoints, tool lock, validation development/gate/power, durable shared registry trước test). Không hạ rubric, không placeholder. Theo SAFETY, status worker BLOCKED dù acceptance T016 PASS vì không có ALL PASS; không tạo followup trùng cho human blockers đã ghi.
+Việc tiếp theo: push evidence trên child orchestrator-sc203, cập nhật PR #1 giữ DRAFT/head research-v2. Các thay đổi child chưa merge vào PR head. Không detached job hoặc PID còn chạy; không subagent/scheduler/timer.
+
+| Rubric | Trạng thái tại commit kiểm tra |
+|---|---|
+| A | BLOCKED |
+| B | BLOCKED |
+| C | BLOCKED |
+| D | BLOCKED |
+| E | BLOCKED |
+| F | PASS |
+| G | PASS |
+| H | PASS |
+| I | BLOCKED |
+| J | FAIL |

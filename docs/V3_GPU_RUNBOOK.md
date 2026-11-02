@@ -214,3 +214,13 @@ regression checks read old pilot CSVs; no new test audio is read.
 Neither these checks nor a prepared runbook prove GPU compatibility or the
 research hypotheses. The legacy notebook is preserved unchanged. The study
 is **NOT RUN; CHƯA DONE**, and PREREGISTRATION/RUBRIC remain unchanged.
+
+T016 delivery verification at committed source `e69e5530c4e8bb92a1afc0559f960a393dd86cf3`:
+138 CPU tests, exact coverage 96.4021164021164%, lint and pilot checks
+passed. The fast audit printed `SOFTWARE PASS; RESEARCH CHƯA DONE`; the actual
+confirm command and readiness both exited 2 with null locks, without a receipt.
+[Commands and measured durations](../results/v3/t016-committed-20261102T1544Z/run.json),
+[acceptance and preservation](../results/v3/t016-delivery-20261102T1549Z/acceptance_check.json),
+and [green source CI](../results/v3/t016-delivery-20261102T1549Z/ci_source_commit.json) are retained.
+These checks used the committed checkout with an existing CPU dependency
+environment and `PYTHONPATH=src`; the Linux/CUDA installation recipe was not run.

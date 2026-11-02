@@ -101,7 +101,7 @@ nguồn/decision trong inbox hoặc tài liệu này. Sau đó checker có thể
 chiếu PDF đã tạo với giới hạn có thẩm quyền. Không cần suy luận, test audio
 hoặc đổi số liệu để thực hiện việc này. Phản biện SELF_REVIEW là T011 riêng.
 
-## T015 — Đã chuẩn bị lệnh v3; GPU study NOT RUN
+## T015/T016 — Đã commit lệnh v3; GPU study NOT EXECUTED
 
 Runbook thật: [V3_GPU_RUNBOOK.md](V3_GPU_RUNBOOK.md); contract đầu vào:
 [V3_LOCK_SCHEMA.md](V3_LOCK_SCHEMA.md). Lệnh study duy nhất sau prerequisites:
@@ -147,3 +147,10 @@ Hành động con người còn thiếu, theo đúng thứ tự:
 
 Các bước này là prerequisites thật, không được điền giả trong phiên chuẩn bị.
 Nghiên cứu vẫn **CHƯA DONE**; chỉ software có thể PASS khi full rubric còn chặn.
+
+T016 đã commit executor/runbook tại `e69e5530c4e8bb92a1afc0559f960a393dd86cf3` trên child
+`orchestrator-sc203`. [Kiểm checkout sạch](../results/v3/t016-committed-20261102T1544Z/acceptance_check.json)
+và [CI đúng source commit](../results/v3/t016-delivery-20261102T1549Z/ci_source_commit.json) PASS
+chỉ cho phần mềm. Lệnh `confirm` thực tế dừng exit 2 trước audio/model,
+không tạo test receipt; năm lock/value vẫn null. Sáu hành động con người
+ở trên còn thiếu nguyên vẹn. Không chạy study để hoàn tất task giao phần mềm.

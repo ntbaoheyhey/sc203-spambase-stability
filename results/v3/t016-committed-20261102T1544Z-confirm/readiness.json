@@ -1,0 +1,33 @@
+{
+  "confirmation_open": false,
+  "test_consumed_by_this_command": false,
+  "checks": [
+    {
+      "id": "cohort_lock",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "gate_lock",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "metric_tool_lock",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "device_lock",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "N_power",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    }
+  ],
+  "scope": "metadata only; confirmation requires full gate/power replay and exclusive claim",
+  "executor": "msr_lab.study; never the legacy pilot runner"
+}
