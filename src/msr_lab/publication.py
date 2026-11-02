@@ -55,6 +55,22 @@ def references(root, tex, markdown):
 def build_pdf(out):
     """Keep every compiler pass and fail on errors or unresolved final citations."""
     out = Path(out)
+    raw_folder = Path('.qa/paper-build-raw') / out.name
+    raw_folder.mkdir(parents=True, exist_ok=False)
+    tex_root = subprocess.check_output(['kpsewhich', '-var-value=TEXMFROOT'], text=True).strip()
+    exports = []
+
+    def export_text(name, text):
+        raw = text.encode('utf-8')
+        (raw_folder / name).write_bytes(raw)
+        for prefix, replacement in [(str(Path.cwd()), '$REPO'), (str(Path.home()), '$HOME'),
+                                    (tex_root, '$TEX_RUNTIME')]:
+            text = text.replace(prefix, replacement)
+        portable = '\n'.join(line.rstrip() for line in text.splitlines()).rstrip() + '\n'
+        (out / name).write_text(portable)
+        exports.append(dict(path=name, raw_sha256=hashlib.sha256(raw).hexdigest(),
+                            export_sha256=hashlib.sha256(portable.encode()).hexdigest()))
+
     commands = [['pdflatex', '-interaction=nonstopmode', '-halt-on-error',
                  '-file-line-error', '-no-shell-escape', 'main.tex'],
                 ['bibtex', 'main']]
@@ -65,7 +81,7 @@ def build_pdf(out):
         run = subprocess.run(command, cwd=out, text=True, stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT, check=False)
         logfile = f'build-{index}.log'
-        (out / logfile).write_text(run.stdout)
+        export_text(logfile, run.stdout)
         steps.append(dict(command=command, exit_code=run.returncode, log=logfile,
                           elapsed_seconds=time.perf_counter() - start))
         if run.returncode:
@@ -74,7 +90,9 @@ def build_pdf(out):
     if re.search(r'undefined|multiply defined|Rerun to get', final, re.I):
         raise ValueError('Unresolved LaTeX references; inspect main.log')
     info = subprocess.run(['pdfinfo', 'main.pdf'], cwd=out, capture_output=True, text=True, check=True)
-    (out / 'pdfinfo.txt').write_text(info.stdout)
+    export_text('pdfinfo.txt', info.stdout)
+    for name in ['main.log', 'main.blg', 'main.bbl']:
+        export_text(name, (out / name).read_text())
     pages = int(re.search(r'^Pages:\s+(\d+)', info.stdout, re.M).group(1))
     versions = {tool: subprocess.check_output([tool, '--version'], stderr=subprocess.STDOUT,
                                              text=True).splitlines()[0]
@@ -83,6 +101,7 @@ def build_pdf(out):
              'main.pdf', 'main.bbl', 'main.blg', 'main.log', 'pdfinfo.txt']
     names += [s['log'] for s in steps]
     receipt = dict(passed=True, pages=pages, steps=steps, tool_versions=versions,
+                   log_exports=exports, raw_logs=str(raw_folder),
                    hashes={name: digest(out / name) for name in names},
                    page_limit=None, page_limit_status='BLOCKED: docs/RUBRIC.md specifies no page limit',
                    warnings=[line for line in final.splitlines()

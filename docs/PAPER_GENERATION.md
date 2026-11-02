@@ -111,3 +111,10 @@ page count is therefore reported with `page_limit=null`; page compliance and
 aggregate J stay unpassed. The rubric is not edited or relaxed. A human must
 supply the authoritative limit and whether references/appendices count.
 See `docs/BLOCKERS.md`. The hostile reviews belong to the separate T011 task.
+
+Compiler logs are exported with host/runtime prefixes replaced by placeholders
+and trailing whitespace normalized. `build.json` records raw and exported
+SHA256 for each log; untouched raw logs remain in ignored `.qa/paper-build-raw/`.
+This is a portable log export, not a change to any measured result. Disposable
+LaTeX `.aux`/`.out` files remain local. Previous build candidates are preserved
+locally when their raw logs cannot pass the tracked-path audit.

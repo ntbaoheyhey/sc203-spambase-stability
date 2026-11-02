@@ -49,6 +49,7 @@ def test_citation_defects_fail_before_authoring(source, case):
 def fake_compiler(tmp_path, monkeypatch):
     """Tool fixture, explicitly not evidence of a real publication build."""
     root = tmp_path
+    monkeypatch.chdir(root)
     out = root / 'results/v3/build-fixture'
     out.mkdir(parents=True)
     (root / 'templates/paper').mkdir(parents=True)
