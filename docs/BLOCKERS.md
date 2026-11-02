@@ -1,0 +1,19 @@
+# Giới hạn đã kiểm tra và điều kiện để tiếp tục xác nhận
+
+Trạng thái nghiên cứu mở rộng: **CHƯA DONE**. Dừng mở test xác nhận theo cổng dữ liệu đã đăng ký; không hạ rubric.
+
+Metadata thực tải ngày 2026-11-02 tại revision đã pin có 1496 hàng, các trường: file_id, mixture_file_name, target_file_name, has_target, subset, instrument, augmentation_type, augmentation_code. Không trường song_id và không bảng mapping bài trong danh sách file release. Riêng vocals có 125 non-blind và 16 streaming có target. Không thể biến 16 file thành 30 clip độc lập bằng nhân bản hoặc coi mỗi augmentation là bài mới. Nguồn: results/v2/feasibility-20261102/metadata_audit.json.
+
+MSRBench có 250 song clips và tên file dạng số nhưng chưa chứng minh một số là một bài gốc duy nhất hoặc xác minh bài trùng với challenge. Archive RawStems_1.zip có tên bài trong thư mục; đây là một hướng thay thế thật, không phải dữ liệu không tồn tại. Tuy nhiên system_card của X-LANCE ghi huấn luyện từ RawStems và MoisesDB, không có danh sách bài đầy đủ để xác minh holdout. Bản msr_test_set.zip chỉ có cặp mixture_N/target_N và không mapping bài; tên số không giải quyết chống rò rỉ. Chưa tải toàn bộ RawStems khoảng 187,5 GB chỉ để tạo một test không kiểm soát.
+
+Các giới hạn này chứng minh giao thức xác nhận trên release đang dùng chưa đạt điều kiện, KHÔNG chứng minh không có dataset khác khả thi. Một nghiên cứu mới trên RawStems có suy hao tổng hợp có thể làm được sau khi công khai phạm vi in-domain/pretraining contamination, chọn bài và đăng ký manifest mới trước suy luận; không được nhận đó là cùng test challenge.
+
+## Kế hoạch gỡ chặn
+
+1. Có mapping bài gốc cho benchmark/challenge, bao gồm đoạn cắt và biến thể, hoặc chọn nguồn độc lập mới với định danh bài và license rõ ràng.
+2. Bảo đảm ≥30 clip và ≥15 bài mỗi split/điều kiện; nguồn streaming hiện tại không đủ. Khóa manifest/hashes và seed trong commit bổ sung trước xác nhận.
+3. Chỉ validation chọn gate, chạy power và ba seed cho ngẫu nhiên; khóa config/gate rồi tiêu thụ test đúng một lần, giữ receipt nếu run lỗi.
+4. Chạy thêm thứ tự phục hồi đảo, moderator nhạc cụ/SNR/RT60 khi có metadata; không suy từ nhãn codec.
+5. Tái tạo bảng từ raw audio/checkpoint trên runtime đã khóa, bổ sung ba demo có target hoặc công khai fail; không điều chỉnh WAV pilot để đạt E1.
+
+Hiện không có CUDA trên máy chạy. MPS có sẵn nhưng runner không hỗ trợ STFT phức trên MPS; đây không phải bằng chứng rằng nhóm không có GPU khác. Notebook GPU chưa được chạy và chưa có quyền truy cập runtime Kaggle trong phiên này. Không huấn luyện mới.

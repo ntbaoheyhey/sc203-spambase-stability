@@ -1,0 +1,32 @@
+{
+  "input": "demo/input.wav",
+  "stems": [
+    "vocals",
+    "guitars",
+    "keyboards",
+    "bass",
+    "synthesizers",
+    "drums",
+    "percussion",
+    "orchestra"
+  ],
+  "sample_rate": 44100,
+  "output_description": "Estimates of unprocessed source groups; recovery is not uniquely identifiable",
+  "denoise": true,
+  "dereverb": true,
+  "guards": {
+    "vocals": false
+  },
+  "chunk_seconds": 5.0,
+  "wall_seconds_including_loading": 758.2810887910018,
+  "device": "cpu",
+  "amp": false,
+  "pins": {
+    "xlance_checkpoint_revision": "c275b1fda995b98fc061ce571327f91b2ca666a2",
+    "uformer_checkpoint_revision": "ae66d47313592d1c1e1d1ff8c977dcae5a037e6a",
+    "music-source-restoration_git_commit": "ff5facb6bfb5e897e29afda985d9fcdfd33ecb3c",
+    "xlance-msr_git_commit": "7f55df1f84b127aaa27f57f9436538529ad09643"
+  },
+  "input_path_base": "project_root",
+  "metadata_revision": "v2 path correction only; eight original audio files unchanged"
+}

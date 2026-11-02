@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sc203-msr"
+version = "0.2.0"
+description = "SC203 reproducible Music Source Restoration pilot"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.6,<2.9", "numpy>=1.26,<3", "scipy>=1.11,<2", "soundfile>=0.12,<0.15", "PyYAML>=6,<7", "requests>=2.31,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "pytest-cov>=7,<8", "ruff>=0.17,<0.18", "matplotlib>=3.8,<4", "remotezip==0.12.6"]
+inference = ["einops>=0.8,<0.9", "beartype==0.18.5", "rotary-embedding-torch==0.8.9", "librosa==0.11.0", "remotezip==0.12.6", "matplotlib>=3.8,<4"]
+report = ["python-docx>=1.1,<2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
