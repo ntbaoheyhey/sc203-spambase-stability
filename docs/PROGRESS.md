@@ -1,0 +1,48 @@
+# Tiến độ nghiên cứu restoration và source separation
+
+## 2026-11-02 06:00 UTC — commit 3f96a73bda81a0c9db9aebc7cb936693cefeb230
+
+Giai đoạn hiện tại: P0 · Rubric: 0/10 PASS, 10 FAIL, 0 BLOCKED (chưa đánh giá rubric A–J mới).
+Đã chạy thật: kiểm kê PR #1 (draft, research-v2), lịch sử preregistration và working tree; đọc final_check v2 (12 PASS/20, 8 FAIL); kiểm CUDA=False, MPS=True. Có kết quả đảo thứ tự 12 clip validation và positive control keyboards từ phiên trước, không chạy lại. Snapshot SHA256 111 file kết quả/demo trong results/v3/audit-20261102T0600/preserved_files.csv.
+Chưa chạy: mọi test xác nhận v3; power theo bài xác minh; grid SNR×RT60; gate; GPU; nghe.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): BLOCKED: GPU — CUDA không có (run.json), runner complex STFT chưa hỗ trợ MPS; cần runtime CUDA. Song ID pilot chưa xác minh 20/20 (docs/SONG_IDS.md); cần mapping chính thức hoặc cohort mới với license và split xác minh. Không nâng nhãn clip thành song ID.
+Việc tiếp theo: bảo toàn thay đổi chưa commit của phiên trước; kiểm tra CPU; P1 tài liệu; P2 bổ sung preregistration trước bất kỳ xác nhận nào. Các snapshot cũ chỉ là exploratory.
+
+## Quy tắc cho phiên này
+- Giữ mọi CSV/WAV cũ nguyên byte; kết quả mới chỉ ở results/v3/<run_id>/, không commit audio mới.
+- GitHub: chỉ research-v2, PR #1 giữ draft; không main push/merge, không thay quyền.
+- Rubric A–J mới nghiêm hơn rubric v2; không lấy PASS cũ chuyển sang PASS mới.
+- Thay đổi có sẵn lúc bắt đầu được bảo toàn trong commit P0, không nhận là kết quả vừa chạy.
+- Cả hai lượt gọi inventory đầu thất bại do lỗi cú pháp inline; không tạo số liệu. Baseline lần đầu dùng environment gốc thiếu pytest-cov; đã đổi sang environment sạch của v2.
+
+## 2026-11-02 06:10 UTC — commit 6105b0c8db8a417a27b1e7143d3315a98860db7a
+
+Giai đoạn hiện tại: P1 đang dở — người dùng yêu cầu dừng để chuyển CLI. · Rubric: 0/10 PASS, 10 FAIL, 0 BLOCKED (tạm do checker A–J chưa triển khai; không phải kết quả audit mới).
+Đã chạy thật: baseline CPU 30 tests PASS, 89.16% coverage, lint E9/F; push P0 và cập nhật draft PR #1. Đính chính mô tả P0: CSV legacy có 11 PASS/20, 9 FAIL. Mở 29 URL literature; phát hiện ba arXiv không đúng chủ đề và một key Spleeter gán nhầm bài Demucs; chưa đưa vào bibliography.
+Chưa chạy: test xác nhận, gate, power theo bài, grid, GPU, nghe, LaTeX/Word v3, final_check A–J, CI HEAD verification.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): CUDA=False và song ID pilot unresolved, như audit ban đầu. Phiên dừng theo yêu cầu, không phải dự án hoàn tất.
+Việc tiếp theo: chuyển Codex CLI với prompt bàn giao ngoài repo tại workspace; sửa literature mapping, hoàn tất P1 rồi preregistration v3. Không có tiến trình nghiên cứu còn chạy lúc dừng.
+
+## 2026-11-02 06:25 UTC — commit 6105b0c8db8a417a27b1e7143d3315a98860db7a
+
+Giai đoạn hiện tại: P1 hoàn tất nội dung; bắt đầu P2/P3. · Rubric: 0/10 PASS, 10 FAIL, 0 BLOCKED (chưa chạy checker A–J; không thay bảng này bằng suy đoán PASS).
+Đã chạy thật: kiểm working tree và remote; CI PR run 41397717703 thành công tại HEAD bàn giao. Snapshot 195 tệp trước sửa. Sửa mapping literature, 28 nguồn có locator và phạm vi đọc, refs.bib, LIT_LOG, related_work; citation audit 28/28. Đọc abstract/metadata và các phần 1–4.1 của NARA-WPE, không nhận đã audit toàn phương pháp mọi bài. Kiểm central directory MUSDB18-HQ: 150 tên bài, 100 train/50 test, không trùng tên, chưa tải audio. Software check: 31 tests PASS, lint/pilot/literature PASS, 4.412841 giây toàn lượt; coverage chính xác trong coverage.json (hiển thị làm tròn 90% không đủ chứng minh >=90%).
+Chưa chạy: test xác nhận, suy luận v3, gate/power trên bài thật, grid, GPU, nghe, LaTeX/Word v3, checker A–J.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): song ID pilot, contamination và license từng nguồn chưa giải quyết; roster mới không phải cohort đủ điều kiện. CUDA chưa có. Holm URL 403/420; không đưa nguồn lỗi vào bibliography. Không cần con người làm gì để tiếp tục phần CPU.
+Việc tiếp theo: commit P1, bổ sung protocol v3 và khóa cổng test; xây công cụ thống kê/gate, checker và bản thảo thăm dò. Các tên thư mục run là định danh, thời gian thực lấy từ run.json. Bốn lệnh Python inline lỗi cú pháp trước thực thi; không tạo số liệu. Lượt lint đầu lỗi import thừa, giữ tests.log rồi sửa và chạy lại bằng check_software.py. Bản fetch script kế thừa giữ trong resume-audit; archive cũ không bị sửa, chỉ bổ sung run.json hồi cứu với các trường thời gian/runtime không biết để null.
+
+## 2026-11-02 06:33 UTC — commit 348b3168411f433410bfd0bd8223ec0f871a8beb
+
+Giai đoạn hiện tại: P2 protocol hoàn tất; cohort/gate chưa khóa. · Rubric: chưa đánh giá A–J bằng checker mới; không gán PASS/FAIL/BLOCKED bằng suy đoán.
+Đã chạy thật: đọc handoff và trạng thái Git; xác minh CI P1 SUCCESS đúng HEAD; bảo toàn bốn tệp P2 kế thừa và hash kết quả trong resume-20261102T063225Z; kiểm JSON, family16, toàn bộ locks null, literature28 và hash bảo toàn trong p2-protocol-20261102T0633. Coverage P1 chính xác 89.6604938271605%, chưa đạt90% dù dòng hiển thị làm tròn90. Không gọi helper/subagent theo chỉ dẫn người dùng.
+Chưa chạy: inference v3, power/gate trên bài thật, test xác nhận, GPU, nghe, paper/Word v3. Hai lệnh snapshot inline lỗi cú pháp trước thực thi; đã sửa và lưu thành công.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): cohort độc lập/identity/license/contamination chưa duyệt, N_power=null, gate và tool/device locks null. CUDA chưa có. Cần metadata chính thức và runtime CUDA để hoàn tất nghiên cứu; phần CPU vẫn tiếp tục.
+Việc tiếp theo: commit P2 trước mọi xác nhận; triển khai/kiểm thử công cụ CPU cho suy giảm, thống kê, gate và cổng kiểm tra; nâng checker A–J và tài liệu.
+
+## 2026-11-02 06:43 UTC — commit 8b32cdd282e226f8d75005e27546ea5e1922d02e
+
+Giai đoạn hiện tại: P3/P5 phần mềm chuẩn bị; không phải thí nghiệm hoàn tất. · Rubric: 1/10 PASS, 3 FAIL, 6 BLOCKED.
+Đã chạy thật: 39 tests CPU PASS, coverage92.10220673635308%, lint sạch; deterministic noise/RIR, complete-cell song statistics, Holm16, power curves, gate rule/logistic/tree và chống test-row leakage được kiểm bằng fixtures. Run p3-software-20261102T0643 mất12.908345959s. Checker A–J --fast đã chạy tại check-20261102T0642, kèm tái lập bảng trong dung sai1e-6 và literature28. Preflight đọc metadata, không đọc test audio, cho protocol PASS và cổng xác nhận CLOSED. Tên run chỉ là ID; thời gian thực lấy từ run.json.
+Chưa chạy: suy luận v3, power/gate trên bài thật, WPE/ViSQOL, full raw reproduction, xác nhận, GPU, nghe. Không có N_power hoặc gate lock được tạo từ fixtures.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): cohort/license/contamination và runtime như trước; runner xác nhận/validators còn chưa triển khai. docs/V3_SOFTWARE.md phân biệt phần đã làm và còn thiếu. Không cần con người thao tác để tiếp tục paper hồi cứu.
+Việc tiếp theo: dựng paper/Word mới từ CSV cũ và tự phản biện, giữ báo cáo/WAV cũ. Sửa các FAIL tài liệu mà không nới gate nghiên cứu. Một lệnh audit P2 inline lỗi cú pháp đã được thay bằng script audit_protocol.py rồi chạy thành công trước commit. Lệnh lưu mã phần mềm có lỗi in kết quả sau khi patch đã áp dụng; mã đã được tests/lint kiểm tra lại.

@@ -1,0 +1,43 @@
+{
+  "command": "python scripts/extract_song_ids.py",
+  "elapsed_seconds": 27.684475541995198,
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/yongyizang/MSRKit/70b715d9f543993d458a6f5fa1600c8b9b2b1c35/data/data_split/Voc_train.txt",
+      "path": "results/v2/song-ids-20261102/official/Voc_train.txt",
+      "sha256": "75d4f7da7b8592850016185bb846e46ec0c50b91ba8f810d417c00f6ae591f22",
+      "bytes": 12274
+    },
+    {
+      "url": "https://raw.githubusercontent.com/yongyizang/MSRKit/70b715d9f543993d458a6f5fa1600c8b9b2b1c35/data/data_split/Voc_test.txt",
+      "path": "results/v2/song-ids-20261102/official/Voc_test.txt",
+      "sha256": "06c6d6c2fcc621df050e442568c4b8f1c2c3a82a24ac3972144a3354bde34f86",
+      "bytes": 1722
+    },
+    {
+      "url": "https://huggingface.co/datasets/MSRChallenge/2025TestSet/resolve/03537c31013126c7f6426f2966a4e9edc66c6ecc/metadata.jsonl",
+      "path": "results/v2/song-ids-20261102/official/challenge_metadata.jsonl",
+      "sha256": "6220c880adc7fbab9ac14ed8335ac97acedd29fc5824340f5a6a3afc82af6613",
+      "bytes": 427950
+    }
+  ],
+  "rawstems_archives": 6,
+  "rawstems_song_directories": 576,
+  "rawstems_vocal_songs": 489,
+  "rawstems_vocal_source_files": 3889,
+  "official_rawstems_train_vocal_songs": 444,
+  "official_rawstems_test_vocal_songs": 49,
+  "official_rawstems_overlap": [],
+  "bench_paired_clip_conditions": 3250,
+  "bench_source_clip_labels": 250,
+  "challenge_vocals_by_subset": {
+    "non-blind": 125,
+    "streaming": 16
+  },
+  "rawstems_synthetic_vocal_pairs": 1000,
+  "pilot_song_identity_gate": "FAIL",
+  "pilot_verified_song_rows": 0,
+  "pilot_val_test_disjoint_songs": "UNVERIFIABLE_NOT_ZERO_OVERLAP",
+  "test_confirmation_authorized": false,
+  "note": "RawStems folder IDs establish its source-file identities only; do not map benchmark numeric clips or infer pretraining independence."
+}

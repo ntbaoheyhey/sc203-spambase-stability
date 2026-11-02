@@ -1,0 +1,37 @@
+{
+  "config": {
+    "run_id": "order-validation-20261102",
+    "split": "validation",
+    "status": "exploratory_only_no_confirmatory_test",
+    "manifest": "results/pilot_validation/manifest.jsonl",
+    "new_methods": [
+      "denoise_after",
+      "dereverb_before",
+      "reverse_full"
+    ],
+    "reused_methods": [
+      "base",
+      "pre",
+      "post",
+      "full"
+    ],
+    "device": "cpu",
+    "amp": false,
+    "threads": 4,
+    "chunk_seconds": 5.0,
+    "overlap": 0.5,
+    "seed": 203,
+    "metric": "unchanged_pilot_si_sdr_snr_lsd",
+    "dereverb_guard_drop_db": 10.0,
+    "expected_validation_clips": 12,
+    "test_execution": "forbidden"
+  },
+  "config_sha256": "477a649dc9eb7582785a9e96a2addfa4bc72f21d0a22cf35cd5701160699fefd",
+  "manifest_sha256": "4718cd8bd3658492183cee18b4006911d8d5e6e0eeccf0aca68fb63d6a700481",
+  "code_commit": "20bd693381d163c1da7f425856ceb4504dfaa34e",
+  "started_utc": "2026-11-02T01:18:58.489385+00:00",
+  "completed": true,
+  "command": "python scripts/run_order_validation.py --pilot-root <original-pilot> --config configs/order_validation.json",
+  "completed_utc": "2026-11-02T01:35:25.001484+00:00",
+  "elapsed_seconds": 986.5266902500007
+}

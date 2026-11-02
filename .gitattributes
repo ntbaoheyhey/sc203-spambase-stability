@@ -1,0 +1,8 @@
+# Preserve published pilot bytes including original CSV line endings.
+results/pilot_test/** -text -whitespace
+results/pilot_validation/** -text -whitespace
+# CSV uses RFC-style CRLF; treat CR as a line terminator, not trailing whitespace.
+*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Public source snapshots intentionally retain original Markdown hard breaks.
+docs/sources/** -text -whitespace
+results/v2/feasibility-20261102/*.md -text -whitespace

@@ -1,73 +1,102 @@
-# SC203 — Spambase feature-selection stability baseline
+# SC203 Music Source Restoration
 
-Thí nghiệm đã triển khai theo kế hoạch: logistic LASSO so với sáu cấu hình Stability Selection; 100 bootstrap bên ngoài, mỗi cấu hình SS có 100 lần lấy nửa mẫu bên trong. Không dùng LLM.
+[![MSR CPU tests](https://github.com/ntbaoheyhey/sc203-spambase-stability/actions/workflows/checks.yml/badge.svg?branch=research-v2)](https://github.com/ntbaoheyhey/sc203-spambase-stability/actions/workflows/checks.yml)
 
+V3 protocol đã commit tại `8b32cdd`, test xác nhận vẫn đóng. `make all`
+chạy kiểm tra phần mềm và tái tạo bảng hồi cứu; không chạy suy luận mới và
+không chứng minh rubric nghiên cứu ALL PASS. `sh scripts/final_check.sh`
+ghi bảng A–J vào `results/rubric_status.csv` và trả exit1 khi còn FAIL/BLOCKED.
+`--fast` chỉ trả thành công theo phần mềm, luôn phân biệt trạng thái nghiên cứu.
+Mỗi lượt có thư mục riêng và `run.json`. Xem [tiến độ](docs/PROGRESS.md),
+[dữ liệu](docs/DATA.md), [protocol](docs/PREREGISTRATION.md).
 
-## Bắt đầu cho ba thành viên
+Nghiên cứu thăm dò đóng góp của khử nhiễu trước tách nguồn và khử vang vocals sau tách nguồn. Chương trình dùng checkpoint công khai của U-Former và X-LANCE; demo xuất tám nhóm nguồn ước lượng. Không bảo đảm tái tạo đúng tệp thô gốc.
 
-**Trạng thái:** baseline seed 1 đã hoàn tất; kiểm tra seed 2/3 và chạy lại trên máy thành viên khác là việc tuần tới, chưa hoàn tất.
+## Trạng thái và kết quả
 
-- [Kế hoạch 7 ngày và prompt AI cho từng người](docs/week-2-plan.md)
-- [Bảng phân công và trạng thái nhiệm vụ](docs/tasks.md)
-- [Cách làm việc bằng nhánh và pull request](CONTRIBUTING.md)
-- [Nhật ký đóng góp và sử dụng AI](docs/work-log.md)
-- [Báo cáo thực nghiệm](docs/report.md) · [Bảng số liệu](results/full/summary.csv)
+**Pilot đã chạy trên CPU. Chưa huấn luyện hoặc fine-tune mạng mới. Notebook GPU chưa chạy.** Số liệu gốc được giữ nguyên trong `results/`; bản sửa không thay checkpoint, chọn lại mẫu hay chỉnh đầu ra để tăng điểm.
 
-![Đối chiếu kết quả với Figure 12(a)](results/full/comparison.png)
+- **Validation: trung bình full−base = −1,30 dB SI-SDR; chỉ 4/12 clip tăng.** Ca xấu nhất `215_DT0`: −11,4 dB.
+- Test: +0,136 dB trên tám clip, là mức tăng nhỏ. Endpoint H2 non-blind +0,178 dB; cả hai đều dưới ngưỡng thực dụng +0,5 dB.
+- Chỉ **4 clip mỗi điều kiện**; validation dùng lại bốn source clip qua ba điều kiện. Các kết quả chỉ mang tính thăm dò, chưa có kết luận thống kê ở cấp bài hát.
+- **Keyboards trong demo gần im lặng**, RMS −102,3 dBFS. Chạy lại đúng nhánh cho cùng các mẫu PCM; chưa có target keyboards để xác nhận chất lượng. Không tăng gain, lọc thêm hoặc thay WAV.
 
-Repo chứa **kết quả tham khảo đã chạy**. Muốn thực sự chạy lại từ đầu, dùng bản clone riêng, đổi tên `results/` thành `results-reference/` và tạo `results/` trống trước khi chạy. Không dùng việc runner bỏ qua checkpoint làm bằng chứng tái tạo độc lập.
+Đọc [báo cáo](report/report.md), [kiểm tra keyboards](docs/KEYBOARDS_AUDIT.md), [trạng thái xác minh](docs/VALIDATION.md) và [quy trình nhóm](CONTRIBUTING.md).
 
-## Chạy từ đầu
+## Cấu trúc
 
-Mở terminal tại thư mục chứa README này. Cần R và công cụ biên dịch tương ứng (Mac: Command Line Tools và Fortran; Homebrew `r` cung cấp các thành phần chính). Bản chạy được ghi trong `results/full/session-info.txt`.
-
-```sh
-Rscript scripts/setup.R
-Rscript tests/test.R
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript scripts/run.R pilot
-Rscript scripts/summarize.R pilot
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript scripts/run.R full 4
-Rscript scripts/summarize.R full
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 Rscript scripts/run.R replay
-Rscript tests/verify_runs.R
-python3 scripts/report.py
+```text
+src/msr_lab/       xử lý audio, suy luận, metric và phân tích
+tests/             12 test gốc + kiểm tra v2, chạy bằng CPU
+configs/           commit và revision cố định
+results/           CSV, JSONL, manifest và hình pilot gốc
+notebooks/         SC203_MSR_GPU.ipynb
+demo/              input và tám WAV gốc, metadata tương đối, trang nghe
+report/            báo cáo Markdown và Word v2
+docs/              protocol, nguồn, đội nhóm, quyết định và audit
+tools/             chuẩn bị upstream, xác minh dữ liệu, dựng báo cáo
 ```
 
-`4` là số tiến trình bootstrap song song trên macOS/Linux; dùng `1` trên Windows. Mỗi tiến trình có RNG xác định riêng. Thời gian chạy lại được phép khác; kết quả chọn đặc trưng phải giống trong cùng môi trường.
+## Cài đặt và kiểm tra
 
-Các thư viện cài vào `.R-library/`, không vào thư viện R toàn cục. `package-lock.csv` ghi phiên bản; setup tải đúng phiên bản, dùng CRAN Archive nếu cần. Đã cài R bằng Homebrew trên máy này để thực hiện thí nghiệm.
+Chạy các lệnh từ root repo, dùng Python 3.11. Đường dẫn trong metadata tính từ root repo; cài editable để package tìm đúng configs/data/checkpoints.
 
-## Tiếp tục khi bị ngắt
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r environment.lock
+python -m pip install --no-deps -e .
+make test
+make reproduce
+```
 
-Chạy lại đúng lệnh `run.R` trước đó. Chỉ bootstrap đã có checkpoint hoàn chỉnh mới được bỏ qua. Manifest kiểm tra cấu hình, checksum dữ liệu, mã xử lý, R và phiên bản hai thư viện chính; nếu khác, dừng để tránh trộn kết quả. Muốn thí nghiệm khác, sao chép thư mục dự án và dùng thư mục kết quả mới. Không sửa config giữa một đợt chạy.
+CI dùng CPU, chạy bộ test mở rộng và kiểm tra checksum/số liệu đã lưu. CI không chạy inference, tải checkpoint hoặc huấn luyện. CI Linux cài Torch CPU trước lock để không tải CUDA. Trên macOS dùng wheel macOS từ lock; không dùng index CPU Linux. Trên CUDA phải khóa runtime trước xác nhận.
 
-`pilot` chạy 5, `full` chạy 100, `replay` chạy 1 bootstrap từ đầu vào thư mục riêng. Full thực sự chạy lại các bootstrap, không sao chép kết quả pilot. Seed gốc là 1; mỗi bootstrap i dùng seed `1 + 10000*i`, khác chuỗi RNG nối tiếp của script tác giả. Toàn bộ indices, folds và RNG được lưu trong RDS.
+## Nghiên cứu v2 và tái lập
 
-## Các đầu ra
+**CHƯA DONE theo rubric nghiên cứu.** Giao thức đã commit tại `08a689b`;
+chưa mở test xác nhận vì metadata không có song ID và vocals streaming chỉ có
+16 clip có target. Xem [giới hạn](docs/BLOCKERS.md), [đăng ký trước](docs/PREREGISTRATION.md),
+[tự phản biện](docs/RED_TEAM.md) và [rubric](docs/RUBRIC.md).
 
-- `docs/report.md`: báo cáo tiếng Việt với kết quả thực tế và giới hạn.
-- `docs/presentation-outline.md`: nội dung trình bày nhóm, không phải file PowerPoint.
-- `results/full/summary.csv`: bảy cấu hình, stability, CI 95%, số đặc trưng và thời gian cộng dồn.
-- `results/full/comparison.png` và `.svg`: đối chiếu với số đọc xấp xỉ Figure 12(a).
-- `results/full/*-selections.csv`: bảy ma trận 100 × 57, tên cột giữ nguyên đặc trưng.
-- `results/full/bootstrap-*.rds`: indices, folds, RNG, tập chọn, tần suất chọn của stabs, tham số và thời gian.
-- `results/tests.log`, `results/verification.log`: kiểm tra công thức, dữ liệu và tái tạo.
-- `results/full/config.txt`, `stabs-defaults.txt`, `session-info.txt`: cấu hình và môi trường.
+```bash
+python -m pip install -r environment.lock
+python -m pip install --no-deps -e .
+make test
+make reproduce
+sh scripts/final_check.sh
+```
 
-## Thiết kế và diễn giải
+`make test` chạy tests CPU, coverage mọi src với ngưỡng90%, lint và hồi quy pilot; `make reproduce`
+tái tạo bảng/hình từ CSV điểm đã lưu và phổ đo từ WAV cũ. Đây chưa phải tái lập
+raw-audio inference từ đầu (A2 vẫn FAIL). `final_check.sh` trả exit 1 khi còn FAIL.
+Song ID và nguồn mở rộng: [SONG_IDS](docs/SONG_IDS.md), [VOCAL_SOURCES](docs/VOCAL_SOURCES.md).
+Ablation đảo: [ORDER_VALIDATION](docs/ORDER_VALIDATION.md); chẩn đoán [215_DT0](docs/FAILURE_215_DT0.md).
+Các output mới ở `results/v3/<run_id>/`; kết quả tạm tái lập ở `.qa/`.
+Không chạy lại test để chọn gate. Bootstrap theo proxy group chỉ là thăm dò.
 
-Dùng toàn bộ Spambase để nghiên cứu độ ổn định qua bootstrap. Không có test set cho accuracy và không báo cáo chất lượng dự đoán. CV 10-fold được dùng để chọn lambda. Các bản sao của cùng quan sát có thể nằm ở nhiều CV folds; đây là lựa chọn bootstrap/CV theo dòng, cần ghi rõ khi diễn giải và không dùng điểm CV như kết quả tổng quát hóa.
+## Demo
 
-Logistic LASSO: `family='binomial'`, `alpha=1`, `standardize=TRUE`, CV deviance, `lambda.1se`. SS: `glmnet.lasso`, `type='conservative'`, MB sampling, assumption none, B=100, cùng family và chuẩn hóa. Các mặc định solver còn lại được khóa theo phiên bản thư viện. Giá trị q được truyền trực tiếp bằng số thực như script gốc; xem q thực tế do stabs trả trong checkpoint.
+Mở `demo/listen.html` tại máy để nghe. Đọc `demo/README.md` trước khi diễn giải chất lượng. Chạy lại vào thư mục khác:
 
-Hàm độ ổn định được viết độc lập trong `R/core.R`, kiểm tra với `vendor/getStability.R` trên cùng ma trận. CI là xấp xỉ tiệm cận, không cắt về [0,1]. Trường hợp luôn rỗng/toàn bộ trả NA kèm trạng thái, không ép điểm. Không suy ra p-value chỉ từ việc hai CI không giao nhau; bản baseline này chưa tái lập dấu kiểm định trong hình gốc.
+```bash
+python -m pip install -e '.[inference]'
+python tools/setup_sources.py
+python -m msr_lab.separate --input demo/input.wav --out results/my_demo --device cpu --chunk 5
+```
 
-Đây là điều chỉnh có kiểm soát để đối chiếu, không tuyên bố tái lập chính xác: repo gốc cung cấp script Housing, chưa xác nhận đầy đủ cấu hình Spambase. Các khác biệt được ghi trong báo cáo. Không chỉnh seed để ép khớp hình.
+Các WAV là float, giữ biên độ gốc. Chỉ có target vocals cho cặp demo đã tải; không tuyên bố chất lượng cả tám nguồn chỉ vì đủ tám file.
 
-## Nguồn
+## Kaggle hoặc Colab
 
-- Nogueira, S., Sechidis, K., & Brown, G. (2018). On the Stability of Feature Selection Algorithms. JMLR, 18(174), 1–54. https://jmlr.org/papers/v18/17-514.html
-- Mã tham khảo: https://github.com/nogueirs/JMLR2018 — commit và nguồn dữ liệu ghi tại `vendor/PROVENANCE.md`.
-- Spambase, UCI Machine Learning Repository: https://archive.ics.uci.edu/dataset/94/spambase
+Nhập `notebooks/SC203_MSR_GPU.ipynb`, bật GPU và Internet. Nạp bản ZIP tải thủ công từ repo private hoặc thư mục nguồn đã giải nén. Không đưa token vào notebook. Mặc định `RUN_EXPLORATORY_VALIDATION = False`; notebook chỉ cho lượt validation thăm dò và demo. Chưa có lệnh mở test xác nhận khi cổng dữ liệu chưa đạt. Notebook đã được chuẩn bị cho layout này nhưng **chưa được thực thi trên GPU**.
 
-Tài liệu đồng bộ trong `sources/` không được thay đổi.
+## Cách làm việc
+
+[Đội nhóm](docs/TEAM.md) · [Kế hoạch tuần](docs/WEEKLY_PLAN.md) · [Quyết định](docs/DECISIONS.md). Làm trên nhánh riêng, mở PR và ghi rõ đã/chưa chạy. Chủ repo review và merge; quy ước này không có nghĩa branch protection đã được bật.
+
+Đề tài trước được lưu tại tag `archive/spambase-v1`. Bảng xử lý toàn bộ file cũ ở [migration inventory](docs/MIGRATION_INVENTORY.md). Tên hiển thị dự án là MSR; slug GitHub chưa được đổi.
+
+## Nguồn và quyền sử dụng
+
+Xem [nguồn và đối chiếu môn học](docs/COURSE_AND_SOURCES.md). Kiến trúc/trọng số thuộc tác giả upstream, không phải mô hình nhóm tự phát minh. Demo sử dụng dữ liệu công khai MSR Challenge 2025TestSet theo CC BY NC 4.0, với attribution trong `demo/README.md`. Không commit dữ liệu riêng tư, token, checkpoint hoặc đường dẫn máy cá nhân.

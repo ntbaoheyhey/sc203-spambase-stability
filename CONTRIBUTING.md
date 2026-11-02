@@ -1,40 +1,27 @@
-# Cách làm việc của nhóm
+# Đóng góp cho SC203 Music Source Restoration
 
-## Bắt đầu
+Đọc README, docs/PREREGISTRATION.md, docs/TEAM.md và docs/DECISIONS.md trước khi nhận việc. Mỗi việc có issue hoặc mục kế hoạch, người phụ trách, đầu ra và người review. Vai trò trong tài liệu không phải thay đổi quyền GitHub.
 
-1. Clone repo private sau khi được cấp quyền.
-2. Đọc [README](README.md), [báo cáo](docs/report.md), [kế hoạch tuần](docs/week-2-plan.md).
-3. Để chạy sạch, làm trên một bản clone riêng: đổi tên `results/` thành `results-reference/`, tạo thư mục `results/` trống rồi chạy các lệnh trong README. Nếu giữ checkpoint cũ, runner có thể bỏ qua tính toán hoặc dừng do khác môi trường; đó không phải lượt chạy lại độc lập.
-4. Giữ thư viện `.R-library/` trên máy, không commit thư viện hoặc thông tin đăng nhập.
+## Nhánh và PR
 
-## Nhánh và review
+- Main là mốc đã review. Không push thẳng main.
+- Tạo nhánh riêng cho từng việc; nhánh chuyển cấu trúc hiện tại là `research-v2`.
+- PR mô tả vấn đề, thay đổi cuối cùng, lệnh đã chạy, kết quả thật và phần chưa chạy. Đính kèm file ID/run config khi thảo luận số liệu.
+- Chỉ chủ repo hoặc thành viên được phép tự quyết định merge. Không tự mời người, đổi quyền, bật branch protection hoặc đổi tên repo qua tác vụ này.
 
-- `main`: bản đã kiểm tra, dùng làm mốc.
-- Mỗi việc dùng một nhánh: ví dụ `bao/method-audit`, `nhat/seed-runs`, `thao/reproduction`.
-- Trước khi sửa: cập nhật main, tạo nhánh mới. Một người phụ trách một file tại một thời điểm.
-- Khi xong: mở pull request, ghi mục tiêu, file thay đổi, lệnh kiểm tra, kết quả và hạn chế. Nhờ một thành viên khác review rồi mới merge.
-- Đây là quy ước nhóm; repo chưa cấu hình bắt buộc review/branch protection.
-- Không sửa seed hoặc tham số để ép kết quả giống paper. Không ghi đè baseline seed 1; dùng thư mục riêng cho thực nghiệm mới.
+## Bảo toàn thực nghiệm
+
+Giữ nguyên checkpoint và pilot gốc. Không chỉnh seed, ngưỡng, gain, audio hoặc chọn lại mẫu để làm đẹp điểm. Thí nghiệm mới phải có output mới và protocol ghi trước; không ghi đè results/pilot_test, results/pilot_validation hoặc demo gốc. Kết quả âm cũng phải được báo cáo. Validation trung bình full−base là −1,30 dB, 4/12 clip tăng.
 
 ## Kiểm tra
 
-```sh
-Rscript tests/test.R
-Rscript tests/verify_runs.R
+```bash
+make test
+make reproduce
 ```
 
-CI chạy hai kiểm tra này với dữ liệu/kết quả đã commit. CI kiểm tra công thức, dữ liệu và tính nhất quán của kết quả đã lưu; **không huấn luyện lại 100 bootstrap**. Chạy độc lập theo README vẫn là đầu việc riêng của nhóm.
+Đó là unit tests CPU và kiểm tra dữ liệu đã lưu; không được gọi là chạy lại toàn bộ neural inference hay kiểm thử GPU. Nếu sửa notebook, kiểm tra cú pháp và nói rõ chưa chạy GPU khi chưa có log.
 
-Khi thay đổi thuật toán hoặc xử lý dữ liệu, phải chạy lại thí nghiệm liên quan trong output mới. Nếu chỉ sửa văn bản, kiểm tra nguồn, số và link; không cần chạy lại toàn bộ.
+## Trao đổi và sử dụng AI
 
-## AI
-
-Có thể dùng AI đọc code, sửa lỗi, phân tích và soạn nháp. Người phụ trách phải kiểm tra đầu ra thật, ghi cách dùng AI trong [nhật ký](docs/work-log.md), và giải thích được phần mình nộp. Không đưa token, mật khẩu hoặc dữ liệu riêng ngoài phạm vi bài tập vào prompt.
-
-## Checklist pull request
-
-- Mục tiêu rõ, không chứa thay đổi ngoài nhiệm vụ.
-- Số liệu truy được về file kết quả và cấu hình.
-- Có lệnh/log kiểm tra thích hợp; không nói đã chạy nếu chưa chạy.
-- Giữ baseline gốc; nêu mọi khác biệt với paper.
-- Cập nhật tài liệu nếu cách chạy hoặc đầu ra thay đổi.
+Dùng issue để ghi câu hỏi hoặc phân tích lỗi; PR để review thay đổi; docs/DECISIONS.md để chốt quyết định có lý do và bằng chứng. Không tạo giả đóng góp hay ghi tên người khác đã làm khi chưa xác nhận. AI có thể hỗ trợ code/tài liệu; người phụ trách kiểm tra số liệu và giải thích phần nộp. Không đăng secrets, thông tin tài khoản, đường dẫn cá nhân hoặc dữ liệu ngoài phạm vi cho phép.
