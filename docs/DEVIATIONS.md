@@ -70,9 +70,15 @@ tên tệp tương đối, vị trí và hash, không sao chép đường dẫn 
 A–J lưu `path_audit.json`; software gate FAIL nếu có hit chưa disclosure
 hoặc hash/disclosure cũ không còn khớp. Không nâng trạng thái nghiên cứu.
 
-Bằng chứng T003 ở `results/v3/t003-path-audit-20261102T1125Z/`, bao gồm
+Bằng chứng T003 ở `results/v3/t003-path-audit-20261102T1128Z/`, bao gồm
 `preserved_files.csv`, `preserved_files_after.csv` (diff phải rỗng),
 `path_audit.json` và log `tools/verify_pilot.py`. Check chạy trong checkout
 cô lập để không ghi lại `results/rubric_status.csv` gốc. Log mới được xuất
 thành đường dẫn tương đối/placeholder có hash raw và hash bản xuất trong
 `log_export.json`; chính sách này không áp dụng hồi tố cho bốn log cũ.
+
+Lượt phần mềm đầu tại `f0f7cd9` được giữ ở
+`results/v3/t003-path-audit-20261102T1125Z/`: tests/pilot pass nhưng scanner
+bắt chuỗi newline trong chính fixture như Windows drive, nên audit FAIL.
+Đã sửa cách viết fixture (tạo newline bằng mã ký tự), không thêm exception
+hoặc nới scanner. Không có test audio hoặc số liệu nghiên cứu mới.

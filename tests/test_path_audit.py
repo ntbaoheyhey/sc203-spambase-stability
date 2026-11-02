@@ -11,7 +11,7 @@ def test_scan_text_office_windows_and_relative_paths(tmp_path):
     (tmp_path / 'log.txt').write_text(personal + '\nhttps://example.org/home/page\n')
     (tmp_path / 'portable.txt').write_text('results/run.json\n' + 'https://host/usr/local\n')
     (tmp_path / 'drive.json').write_text(json.dumps({'path': 'C:' + '\\' + 'work\\file',
-                                                   'count': 3, 'nested': ['as f:\npass']}))
+                                                   'count': 3, 'nested': ['as f:' + chr(10) + 'pass']}))
     (tmp_path / 'binary.wav').write_bytes(b'\xff\x00')
     (tmp_path / 'link').symlink_to(tmp_path / 'log.txt')
     with zipfile.ZipFile(tmp_path / 'report.docx', 'w') as archive:
