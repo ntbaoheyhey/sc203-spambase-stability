@@ -202,3 +202,26 @@ Việc tiếp theo: commit/push evidence chỉ trên child branch orchestrator-s
 | I | BLOCKED |
 | J | FAIL |
 
+
+## 2026-11-02 13:50 UTC — commit 1778eca0053a6ed878a7e6c14ab6542b03175ebf
+
+Giai đoạn hiện tại: P2/T006 lần 2 — self-check acceptance PASS; nghiên cứu **CHƯA DONE**. · Rubric: 3/10 PASS, 1 FAIL, 6 BLOCKED.
+Đã chạy thật: kiểm lỗi verifier trước: model tạm hết capacity và lỗi session, không có verdict hợp lệ; không tự viết thay verdict của verifier. [Bằng chứng lỗi](../results/v3/t006-recheck-20261102T1348Z/verifier_retry_reason.json). Audit chỉ đọc run T006 đã commit, kiểm provenance/source hashes, 12 case/feature/source lines, 120 leave-one-clip-out và tính độc lập lại 120 bootstrap intervals của seeds 203/1203/2203, mỗi seed 10.000 resamples. [Self-check](../results/v3/t006-recheck-20261102T1348Z/acceptance_check.json), [lệnh/thời gian thực](../results/v3/t006-recheck-20261102T1348Z/run.json): 19.591552167s toàn lượt.
+Đã kiểm thật: checkout cô lập đúng commit trên; `make test` exit 0, 8.497303166s, 110 tests, coverage chính xác 94.74868717179295%, lint/pilot PASS. `PYTHON=python sh scripts/final_check.sh --fast --out results/v3/t006-recheck-20261102T1348Z-fast` exit 0, 9.868105667s, SOFTWARE PASS; RESEARCH CHƯA DONE. Preflight exit 2, 0.630672209s, confirmation CLOSED; thử ghi đè output trong checkout bị từ chối exit 1, 0.265198916s, hash analysis vẫn nguyên. Cả 735 tệp results/demo/reports trước lượt này giữ nguyên SHA256; diff manifest rỗng; queue.json không sửa. CI source commit SUCCESS, run 41454548185, [receipt](../results/v3/t006-recheck-20261102T1348Z/ci_source_commit.json); không suy ra CI cho commit evidence kế tiếp.
+Thay đổi: chỉ thêm ba thư mục evidence mới `t006-recheck-20261102T1348Z`, `-fast`, `-readiness` và PROGRESS; không sửa mã phân tích hoặc kết quả cũ. [REPORT gốc](../results/v3/t006-exploratory-20261102T132947Z/REPORT.md) còn nguyên: tám ca âm, bốn comparison không âm, gồm 215_DT0 với phổ/projection cũ. WAV không có nên spectrogram mới không chạy; feature evidence đáp ứng acceptance. Clip labels/proxy groups chưa phải verified songs. Hai lệnh append PROGRESS lỗi cú pháp trước thực thi đã được sửa; không thay kết quả.
+Chưa chạy: inference/training, tải audio, test audio/xác nhận v3, real-song power/gate, GPU/MPS, nghe, spectrogram mới, full final_check hoặc ALL PASS. Không chạy lại analysis CLI thành một run trùng. Regression checks đọc pilot-test CSV lịch sử; audit analysis chỉ dùng validation. Không dùng subagent/helper/scheduler/timer.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): T006 không có gap acceptance riêng. Theo SAFETY, không gắn nhãn DONE khi final_check chưa in ALL PASS; tổng thể CHƯA DONE. Các blocker con người ở BLOCKERS/SONG_IDS/PREREGISTRATION/V3_SOFTWARE giữ nguyên: mapping/cohort/license/locks và giới hạn trang có thẩm quyền. Không tạo yêu cầu/followup trùng hoặc mở confirmation để đổi trạng thái.
+Việc tiếp theo: commit/push evidence trên child branch orchestrator-sc203; cập nhật PR #1 giữ DRAFT/head research-v2; tiếp tục các việc khác đã có trong queue. Không còn detached job. Worker self-check không phải verdict của verifier ngoài.
+
+| Rubric | Trạng thái tại commit kiểm tra |
+|---|---|
+| A | BLOCKED |
+| B | BLOCKED |
+| C | BLOCKED |
+| D | BLOCKED |
+| E | BLOCKED |
+| F | PASS |
+| G | PASS |
+| H | PASS |
+| I | BLOCKED |
+| J | FAIL |
