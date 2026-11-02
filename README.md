@@ -1,5 +1,15 @@
 # SC203 Music Source Restoration
 
+[![MSR CPU tests](https://github.com/ntbaoheyhey/sc203-spambase-stability/actions/workflows/checks.yml/badge.svg?branch=research-v2)](https://github.com/ntbaoheyhey/sc203-spambase-stability/actions/workflows/checks.yml)
+
+V3 protocol đã commit tại `8b32cdd`, test xác nhận vẫn đóng. `make all`
+chạy kiểm tra phần mềm và tái tạo bảng hồi cứu; không chạy suy luận mới và
+không chứng minh rubric nghiên cứu ALL PASS. `sh scripts/final_check.sh`
+ghi bảng A–J vào `results/rubric_status.csv` và trả exit1 khi còn FAIL/BLOCKED.
+`--fast` chỉ trả thành công theo phần mềm, luôn phân biệt trạng thái nghiên cứu.
+Mỗi lượt có thư mục riêng và `run.json`. Xem [tiến độ](docs/PROGRESS.md),
+[dữ liệu](docs/DATA.md), [protocol](docs/PREREGISTRATION.md).
+
 Nghiên cứu thăm dò đóng góp của khử nhiễu trước tách nguồn và khử vang vocals sau tách nguồn. Chương trình dùng checkpoint công khai của U-Former và X-LANCE; demo xuất tám nhóm nguồn ước lượng. Không bảo đảm tái tạo đúng tệp thô gốc.
 
 ## Trạng thái và kết quả
@@ -57,12 +67,12 @@ make reproduce
 sh scripts/final_check.sh
 ```
 
-`make test` chạy 30 test, coverage mọi src, lint và hồi quy pilot; `make reproduce`
+`make test` chạy tests CPU, coverage mọi src với ngưỡng90%, lint và hồi quy pilot; `make reproduce`
 tái tạo bảng/hình từ CSV điểm đã lưu và phổ đo từ WAV cũ. Đây chưa phải tái lập
 raw-audio inference từ đầu (A2 vẫn FAIL). `final_check.sh` trả exit 1 khi còn FAIL.
 Song ID và nguồn mở rộng: [SONG_IDS](docs/SONG_IDS.md), [VOCAL_SOURCES](docs/VOCAL_SOURCES.md).
 Ablation đảo: [ORDER_VALIDATION](docs/ORDER_VALIDATION.md); chẩn đoán [215_DT0](docs/FAILURE_215_DT0.md).
-Các output mới ở `results/v2/<run_id>/`; kết quả tạm tái lập ở `.qa/`.
+Các output mới ở `results/v3/<run_id>/`; kết quả tạm tái lập ở `.qa/`.
 Không chạy lại test để chọn gate. Bootstrap theo proxy group chỉ là thăm dò.
 
 ## Demo

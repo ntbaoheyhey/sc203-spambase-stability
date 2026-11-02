@@ -1,93 +1,75 @@
-"""Evidence-based rubric audit. Missing evidence is FAIL, never a silent skip."""
+"""Evidence-based v3 A-J audit. Fast success means software success only."""
 import argparse
 import csv
-import hashlib
+from datetime import datetime, timezone
 import json
-import subprocess
-import zipfile
 from pathlib import Path
+import runpy
+import shutil
+import subprocess
+import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
-def load(path, default=None):
-    p = ROOT / path
-    return json.loads(p.read_text()) if p.exists() else ({} if default is None else default)
+from msr_lab.provenance import git, run_directory, write_json
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--test-exit-code', type=int, default=-1)
-    parser.add_argument('--reproduce-exit-code', type=int, default=-1)
+    parser.add_argument('--fast', action='store_true')
+    parser.add_argument('--out')
     args = parser.parse_args()
-    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
-    names = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'], text=True).split('\0')
-    matches = []
-    prefix = '/' + 'Users' + '/'
-    for name in sorted(set(names)):
-        p = ROOT / name
-        if not name or not p.is_file() or p.is_symlink():
-            continue
-        if p.suffix == '.docx':
-            with zipfile.ZipFile(p) as archive:
-                texts = [(item, archive.read(item).decode('utf-8', errors='ignore')) for item in archive.namelist() if item.endswith('.xml')]
-        else:
-            try:
-                texts = [(name, p.read_text())]
-            except UnicodeDecodeError:
-                continue
-        if any(prefix in text for _, text in texts):
-            matches.append(name)
-    (ROOT / '.qa').mkdir(exist_ok=True)
-    (ROOT / '.qa/personal_path_scan.json').write_text(json.dumps({'matches': matches, 'files_checked': len(set(names))}, indent=2)+'\n')
-    coverage = load('.qa/coverage.json').get('totals', {}).get('percent_covered', 0)
-    log = (ROOT / '.qa/final_test.log').read_text() if (ROOT / '.qa/final_test.log').exists() else ''
-    repro = load('.qa/reproduction_check.json')
-    refs = load('results/v2/reference-audit/references.json', [])
-    demo = load('results/v2/pilot-reanalysis/demo_audit.json')
-    qa = load('results/v2/verification/word_qa.json')
-    report = (ROOT / 'report/report.md').read_text()
-    red = (ROOT / 'docs/RED_TEAM.md').read_text()
-    records = []
-    def add(key, passed, reason):
-        records.append({'criterion': key, 'status': 'PASS' if passed else 'FAIL', 'evidence_or_reason': reason})
-    test_ok = args.test_exit_code == 0 and 'passed' in log and 'All checks passed!' in log and 'FAILED' not in log
-    add('A1', test_ok and not matches and load('results/v2/verification/clean_environment.json').get('success') is True and load('.qa/ci_run.json').get('conclusion') == 'success' and load('.qa/ci_run.json').get('headSha') == commit,
-        'Fresh local venv + make test + personal-path scan; independent Linux CI evidence required in .qa/ci_run.json')
-    add('A2', False, 'make reproduce regenerates numeric tables/figures from preserved per-clip CSVs; raw-audio inference not reproduced end-to-end. Numeric check=' + str(repro.get('numeric_tables_pass', False) and args.reproduce_exit_code == 0))
-    add('A3', (ROOT/'environment.lock').is_file() and len(load('results/v2/integrity/data_checkpoint_manifest.json', [])) > 0,
-        'environment.lock and SHA256 manifest for 47 data/checkpoint files')
-    add('B1', False, 'Pilot song mapping unresolved (song-ids-20261102/split_check.json); proxy CI is not song-level')
-    add('B2', False, 'CI interpretation stated; prospective power simulation not run with verified independent songs')
-    add('B3', False, '3 bootstrap seeds + leave-one-proxy-group-out executed; not leave-one-song-out or 3 stochastic inference repetitions')
-    add('C1', False, 'Official RawStems roster disjoint, but current 20 pilot rows lack original song IDs; C1 remains unverified')
-    add('C2', False, 'Preregistration committed at 08a689b before confirmation, but no confirmatory run log exists')
-    add('C3', False, 'Confirmatory test not consumed; exclusive-receipt unit test is not an executed locked evaluation')
-    add('D1', qa.get('all_pages_visually_reviewed') is True and qa.get('document_sha256') == hashlib.sha256((ROOT/'report/Bao_cao_SC203_MSR.docx').read_bytes()).hexdigest() and all(s in report for s in ['Tóm tắt','Giới thiệu','Giả thuyết','Phương pháp','Kết quả','Phân tích thất bại','Hạn chế','Kết luận']),
-        'Markdown + visually reviewed Word; both validation and test disclosed')
-    add('D2', False, 'Hypothesis statuses explicit; song-level CI for H1/H2/H3 unavailable, gate not evaluated')
-    add('D3', all(s in report for s in ['CPU','GPU','checkpoint','RawStems','4 clip']), 'Sample size, hardware, pretrained weights and dataset limitations reported')
-    add('D4', (ROOT/'report/CLAIM_SOURCES.csv').is_file() and qa.get('figures_checked') is True,
-        'CSV claim map; plot axes/units/captions visually checked')
-    add('D5', len(refs) >= 12 and all(r.get('verified') for r in refs), f'{sum(r.get("verified",False) for r in refs)}/{len(refs)} references existence verified')
-    add('E1', False, 'Only one real demo mixture; keyboards near-silent. No fabricated 3-mixture claim')
-    key = next((r for r in demo.get('stems', []) if r['stem'] == 'keyboards'), {})
-    add('E2', key.get('non_silent') is False and 'keyboards' in report, 'Demo keyboards RMS/peak documented; validation positive-control result separate; demo source identity unresolved')
-    add('F1', test_ok and coverage >= 80, f'All src included: {coverage:.4f}% statement coverage; lint E9/F')
-    add('F2', test_ok and (ROOT/'tests/test_research.py').is_file(), 'Regression checks original pilot numbers and 17 byte-preserved files')
-    add('G1', sum(line.startswith('| R') for line in red.splitlines()) >= 10, 'At least 10 threats with observed checks and unresolved issues')
-    add('G2', (ROOT/'docs/BLOCKERS.md').is_file(), 'Failures retained unchanged; no relaxation of rubric')
-    done = all(row['status'] == 'PASS' for row in records)
-    result = {'commit': commit, 'status': 'DONE' if done else 'CHƯA DONE', 'criteria': records,
-              'command_exit_codes': {'make_test': args.test_exit_code, 'make_reproduce': args.reproduce_exit_code},
-              'evaluated_worktree': 'Audit includes working tree; final report records committed source head'}
-    (ROOT/'.qa/final_check.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
-    with (ROOT/'.qa/final_check.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, list(records[0])); writer.writeheader(); writer.writerows(records)
-    print('Commit:', commit)
-    for row in records:
-        print(row['criterion'], row['status'], row['evidence_or_reason'], sep=' | ')
-    print(result['status'])
+    out = Path(args.out or ('results/v3/check-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')))
+    commit = git('rev-parse', 'HEAD')
+    readiness = runpy.run_path('scripts/v3/preflight.py')['audit']()
+    with run_directory(out, ' '.join(sys.argv), kind='rubric_and_software_audit', packages=['pytest', 'pytest-cov', 'ruff', 'torch']) as record:
+        commands = [('tests', ['make', 'test', f'PYTHON={sys.executable}']),
+                    ('reproduction', ['make', 'reproduce', f'PYTHON={sys.executable}']),
+                    ('literature', [sys.executable, 'scripts/v3/check_literature.py'])]
+        codes = {}
+        for name, command in commands:
+            with (out / f'{name}.log').open('w') as log:
+                codes[name] = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT).returncode
+            print(name, codes[name], flush=True)
+        coverage_file = Path('.qa/coverage.json')
+        coverage = json.loads(coverage_file.read_text())['totals']['percent_covered'] if coverage_file.exists() else 0
+        if coverage_file.exists():
+            shutil.copyfile(coverage_file, out/'coverage.json')
+        write_json(out/'readiness.json', readiness)
+        software_ok = all(code == 0 for code in codes.values()) and coverage >= 90
+        paper = {}
+        if Path('scripts/v3/check_paper.py').is_file():
+            paper = runpy.run_path('scripts/v3/check_paper.py')['audit']()
+        write_json(out/'paper_audit.json', paper)
+        rows = []
+        def add(id, status, evidence):
+            rows.append({'id': id, 'status': status, 'evidence': evidence, 'commit': commit})
+        add('A', 'BLOCKED' if software_ok else 'FAIL',
+            f'Software checks={codes}; coverage={coverage:.8f}%; {out}; raw-inference reproduction and exact-HEAD CI receipt still required')
+        add('B', 'BLOCKED', 'docs/DATA.md; docs/SONG_IDS.md; readiness.json: no eligible locked cohort or N_power')
+        protocol_ok = readiness['checks'][0]['status'] == 'PASS'
+        add('C', 'BLOCKED' if protocol_ok else 'FAIL', 'Protocol ancestry is recorded; no locked gate/cohort and no first-confirmation receipt to compare')
+        add('D', 'FAIL' if paper.get('unsupported_claims') else 'BLOCKED', 'No verified-song confirmatory family16; paper claim scan: ' + str(paper.get('unsupported_claims', 'paper absent')))
+        add('E', 'BLOCKED', 'No executed gate/base/always/oracle comparison on both models; fixture CV is software evidence only')
+        add('F', 'PASS' if codes['literature'] == 0 else 'FAIL', f'{out}/literature.log; refs.bib and docs/LIT_LOG.md')
+        add('G', 'PASS' if paper.get('numbers_pass') else 'FAIL', f'{out}/paper_audit.json; generated numerical tokens must match current CSVs')
+        add('H', 'PASS' if paper.get('limitations_pass') else 'FAIL', 'paper/main.tex: sample size, underpowered, pretrained/no training, listening, synthetic versus real and contamination')
+        add('I', 'BLOCKED', 'demo/verification.json; docs/KEYBOARDS_CONTROL.md: no verified gate-rescue demo; existing silence unresolved')
+        add('J', 'PASS' if paper.get('build_qa_review_pass') else 'FAIL', f'{out}/paper_audit.json: PDF page limit, all-page visual QA and addressed self-review required')
+        done = all(r['status'] == 'PASS' for r in rows)
+        for path in [out/'rubric_status.csv', Path('results/rubric_status.csv')]:
+            if path == Path('results/rubric_status.csv') and path.exists():
+                shutil.copyfile(path, out/'previous_rubric_status.csv')
+            with path.open('w', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+        record.update(command_exit_codes=codes, coverage_percent=coverage, software_pass=software_ok,
+                      research_done=done, confirmation_open=False, mode='fast' if args.fast else 'full')
+    for row in rows:
+        print(row['id'], row['status'], row['evidence'], sep=' | ')
+    if args.fast:
+        print('SOFTWARE PASS; RESEARCH CHƯA DONE' if software_ok else 'SOFTWARE FAIL; RESEARCH CHƯA DONE')
+        return 0 if software_ok else 1
+    print('ALL PASS' if done else 'CHƯA DONE')
     return 0 if done else 1
 
 

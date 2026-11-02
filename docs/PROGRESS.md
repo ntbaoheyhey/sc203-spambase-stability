@@ -38,3 +38,11 @@ Giai đoạn hiện tại: P2 protocol hoàn tất; cohort/gate chưa khóa. · 
 Chưa chạy: inference v3, power/gate trên bài thật, test xác nhận, GPU, nghe, paper/Word v3. Hai lệnh snapshot inline lỗi cú pháp trước thực thi; đã sửa và lưu thành công.
 Bị chặn (lý do + bằng chứng + con người cần làm gì): cohort độc lập/identity/license/contamination chưa duyệt, N_power=null, gate và tool/device locks null. CUDA chưa có. Cần metadata chính thức và runtime CUDA để hoàn tất nghiên cứu; phần CPU vẫn tiếp tục.
 Việc tiếp theo: commit P2 trước mọi xác nhận; triển khai/kiểm thử công cụ CPU cho suy giảm, thống kê, gate và cổng kiểm tra; nâng checker A–J và tài liệu.
+
+## 2026-11-02 06:43 UTC — commit 8b32cdd282e226f8d75005e27546ea5e1922d02e
+
+Giai đoạn hiện tại: P3/P5 phần mềm chuẩn bị; không phải thí nghiệm hoàn tất. · Rubric: 1/10 PASS, 3 FAIL, 6 BLOCKED.
+Đã chạy thật: 39 tests CPU PASS, coverage92.10220673635308%, lint sạch; deterministic noise/RIR, complete-cell song statistics, Holm16, power curves, gate rule/logistic/tree và chống test-row leakage được kiểm bằng fixtures. Run p3-software-20261102T0643 mất12.908345959s. Checker A–J --fast đã chạy tại check-20261102T0642, kèm tái lập bảng trong dung sai1e-6 và literature28. Preflight đọc metadata, không đọc test audio, cho protocol PASS và cổng xác nhận CLOSED. Tên run chỉ là ID; thời gian thực lấy từ run.json.
+Chưa chạy: suy luận v3, power/gate trên bài thật, WPE/ViSQOL, full raw reproduction, xác nhận, GPU, nghe. Không có N_power hoặc gate lock được tạo từ fixtures.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): cohort/license/contamination và runtime như trước; runner xác nhận/validators còn chưa triển khai. docs/V3_SOFTWARE.md phân biệt phần đã làm và còn thiếu. Không cần con người thao tác để tiếp tục paper hồi cứu.
+Việc tiếp theo: dựng paper/Word mới từ CSV cũ và tự phản biện, giữ báo cáo/WAV cũ. Sửa các FAIL tài liệu mà không nới gate nghiên cứu. Một lệnh audit P2 inline lỗi cú pháp đã được thay bằng script audit_protocol.py rồi chạy thành công trước commit. Lệnh lưu mã phần mềm có lỗi in kết quả sau khi patch đã áp dụng; mã đã được tests/lint kiểm tra lại.

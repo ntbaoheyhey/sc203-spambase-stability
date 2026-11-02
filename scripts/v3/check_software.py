@@ -12,7 +12,7 @@ def main():
     args = parser.parse_args(); out = Path(args.out)
     failed = False
     with run_directory(out, ' '.join(sys.argv), kind='software_verification', packages=['pytest', 'pytest-cov', 'ruff']) as record:
-        commands = [('tests', [sys.executable, '-m', 'pytest', '-q', '--cov=msr_lab', '--cov-report=term-missing', '--cov-report=json:.qa/coverage.json']),
+        commands = [('tests', [sys.executable, '-m', 'pytest', '-q', '--cov=msr_lab', '--cov-report=term-missing', '--cov-report=json:.qa/coverage.json', '--cov-fail-under=90']),
                     ('lint', [sys.executable, '-m', 'ruff', 'check', 'src', 'tests', 'scripts', 'tools', '--select', 'E9,F']),
                     ('pilot', [sys.executable, 'tools/verify_pilot.py']),
                     ('literature', [sys.executable, 'scripts/v3/check_literature.py'])]
