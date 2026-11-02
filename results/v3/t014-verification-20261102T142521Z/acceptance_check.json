@@ -1,0 +1,86 @@
+{
+  "evaluated_commit": "fd04176c539cea6006c87f0d539fa2f5bdfbcc8d",
+  "task": "T014",
+  "criteria": [
+    {
+      "criterion": 1,
+      "status": "PASS",
+      "evidence": "docs/SELF_REVIEW.md",
+      "scores": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "criterion": 2,
+      "status": "PASS",
+      "evidence": "docs/SELF_REVIEW.md, Disposition and not fixed and why",
+      "finding_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ]
+    },
+    {
+      "criterion": 3,
+      "status": "PASS",
+      "evidence": [
+        "results/v3/t014-paper-20261102T141321Z/build.json",
+        "results/v3/t014-visual-20261102T141340Z/visual_qa.json",
+        "results/v3/t014-verification-20261102T142521Z/paper-audit.log",
+        "results/v3/t014-verification-20261102T142521Z/claims.log"
+      ],
+      "pdf_pages": 4,
+      "word_pages": 4,
+      "page_limit": null,
+      "page_compliance": "BLOCKED; original human action unchanged in docs/BLOCKERS.md"
+    }
+  ],
+  "checks": {
+    "three_distinct_reviews_scored_1_to_10": true,
+    "each_has_concrete_weaknesses_and_questions": true,
+    "all_12_substantive_findings_disposed": true,
+    "explicit_not_fixed_and_why": true,
+    "current_report_hashes_bound": true,
+    "number_claim_and_limitation_checks_pass": true,
+    "pdf_build_and_all_page_visual_checks_pass": true,
+    "measured_pages_and_unknown_cap_explicit": true,
+    "original_blocker_unchanged": true,
+    "old_scientific_ledger_identical": true,
+    "all_baseline_tracked_results_preserved": true,
+    "queue_unchanged": true,
+    "coverage_at_least_90": true
+  },
+  "software_status": "PASS",
+  "coverage_percent": 94.74868717179295,
+  "preserved_tracked_result_files": 610,
+  "rubric": {
+    "A": "BLOCKED",
+    "B": "BLOCKED",
+    "C": "BLOCKED",
+    "D": "BLOCKED",
+    "E": "BLOCKED",
+    "F": "PASS",
+    "G": "PASS",
+    "H": "PASS",
+    "I": "BLOCKED",
+    "J": "FAIL"
+  },
+  "research_status": "CHƯA DONE",
+  "all_pass_claimed": false,
+  "new_inference": false,
+  "test_consumed": false,
+  "automated_self_review_flag": false,
+  "automation_note": "Existing checker does not validate self-review content; manual checks above are separate and do not change J.",
+  "regression_scope": "Required regressions read historical pilot-test CSVs; no new test audio or inference."
+}
