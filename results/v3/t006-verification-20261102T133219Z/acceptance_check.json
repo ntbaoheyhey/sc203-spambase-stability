@@ -1,0 +1,61 @@
+{
+  "analysis": "exploratory_only",
+  "evaluated_commit": "433cb844577c792fbdb572cb2a29744673a8daa8",
+  "criteria": [
+    {
+      "criterion": "Fresh v3 directory with commit, command, versions, real wall time",
+      "status": "PASS",
+      "evidence": "results/v3/t006-exploratory-20261102T132947Z/run.json",
+      "elapsed_seconds": 1.76771166700928
+    },
+    {
+      "criterion": "At least ten case reviews or documented fewer failures, with evidence",
+      "status": "PASS",
+      "reviewed_cases": 12,
+      "negative_cases": 8,
+      "nonnegative_comparisons": 4,
+      "includes_215_DT0": true,
+      "evidence": "results/v3/t006-exploratory-20261102T132947Z/failure_cases.csv",
+      "limitation": "No saved WAVs; features and archived spectra used. New spectrograms not run."
+    },
+    {
+      "criterion": "No pre-existing results modified",
+      "status": "PASS",
+      "count": 649,
+      "manifest_diff_exit": 0,
+      "changed_files": []
+    }
+  ],
+  "sensitivity": {
+    "contrasts": 5,
+    "conditions": 4,
+    "leave_one_clip_out_rows": 120,
+    "bootstrap_rows": 120,
+    "seeds": [
+      203,
+      1203,
+      2203
+    ],
+    "resamples": 10000,
+    "song_ids_verified": false
+  },
+  "coverage_percent": 94.74868717179295,
+  "rubric": {
+    "A": "BLOCKED",
+    "B": "BLOCKED",
+    "C": "BLOCKED",
+    "D": "BLOCKED",
+    "E": "BLOCKED",
+    "F": "PASS",
+    "G": "PASS",
+    "H": "PASS",
+    "I": "BLOCKED",
+    "J": "FAIL"
+  },
+  "research_status": "CHƯA DONE",
+  "software_pass": true,
+  "analysis_files_unchanged_after_exclusive_output_check": true,
+  "validation_only_analysis": true,
+  "new_audio_inference": false,
+  "note": "Required software regression checks also read historical pilot-test CSVs; the new analysis does not."
+}

@@ -178,3 +178,27 @@ Việc tiếp theo: cung cấp cap gốc rồi đối chiếu 4 trang; thực hi
 | H | PASS |
 | I | BLOCKED |
 | J | FAIL |
+
+## 2026-11-02 13:34 UTC — commit 433cb844577c792fbdb572cb2a29744673a8daa8
+
+Giai đoạn hiện tại: P2/T006 — acceptance phân tích validation thăm dò đạt; nghiên cứu **CHƯA DONE**. · Rubric: 3/10 PASS, 1 FAIL, 6 BLOCKED.
+Đã chạy thật: `PYTHONPATH=src python scripts/v3/explore_validation.py --out results/v3/t006-exploratory-20261102T132947Z` trên CPU, 1.767711667s, chỉ đọc các CSV/manifest validation đã có. Năm contrast nhánh chuẩn, bốn strata ALL/DT0/DT4/DT6: 120 dòng leave-one-clip-out và 120 dòng bootstrap, 10.000 resamples với seeds 203/1203/2203, theo clip label và source-clip proxy chưa xác minh. Mean full−base −1.300534357 dB; mọi mean leave-one-clip-out vẫn âm, từ −1.432397704 đến −0.378302530 dB. Seed sensitivity chỉ là Monte Carlo của bootstrap, không phải ba lượt suy luận; CI clip và proxy khác nhau, không dùng làm xác nhận theo bài. [Report/CSV](../results/v3/t006-exploratory-20261102T132947Z/REPORT.md), [run.json](../results/v3/t006-exploratory-20261102T132947Z/run.json).
+Đã kiểm thật: tại commit trên trong checkout cô lập `.qa/t006-checkout`, `make test` exit 0, 11.264373333s, 110 tests PASS, coverage chính xác 94.74868717179295%, lint E9/F và pilot verification PASS. `PYTHON=python sh scripts/final_check.sh --fast --out results/v3/t006-verification-20261102T133219Z-fast` exit 0, 14.472348333s, in SOFTWARE PASS; RESEARCH CHƯA DONE. Preflight riêng exit 2 đúng dự kiến, 2.271234125s, metadata-only, confirmation CLOSED. Lệnh cố dùng lại thư mục analysis bị từ chối exit 1, 0.830582916s; mọi output analysis giữ nguyên hash. [Acceptance từng tiêu chí](../results/v3/t006-verification-20261102T133219Z/acceptance_check.json), [commands/thời lượng](../results/v3/t006-verification-20261102T133219Z/run.json), [rubric mới](../results/v3/t006-verification-20261102T133219Z-fast/rubric_status.csv). Cả 649 tệp baseline giữ nguyên SHA256; manifest diff rỗng. CI đúng source commit xanh, run 41453472746, [receipt](../results/v3/t006-delivery-20261102T133424Z/ci_source_commit.json); không suy ra CI của commit evidence kế tiếp.
+Thay đổi: thêm CLI validation-only và ba regression tests cho leakage/cell completeness, trọng số proxy và dấu/denominator leave-one-out. [Failure table](../results/v3/t006-exploratory-20261102T132947Z/failure_cases.csv) xếp đủ 12 clip theo full−base tăng dần, kèm CSV có source line, plot feature và nhận xét riêng. Chỉ có tám delta âm, một ca dưới −3 dB; bốn ca không âm ghi rõ comparison, không chế thêm failure để đủ mười. 215_DT0 đứng đầu, −11.445084453 dB, có projection/band/PSD CSV và plot từ diagnostics cũ; SI-SDR diagnostics khớp pilot trong 1e-6. Đã xem contact sheet đủ 12 ca, plot 215_DT0, spectral và leave-one-out; [visual QA](../results/v3/t006-delivery-20261102T133424Z/visual_qa.json). Mọi kết quả mới gắn exploratory; không sửa metric, threshold, waveform hoặc protocol.
+Chưa chạy: inference/training, test audio hoặc xác nhận v3, power/gate trên bài thật, GPU/MPS, nghe, spectrogram mới, full final_check. WAV validation không có ở checkout và các nơi pilot cục bộ đã kiểm; dùng feature ghi sẵn cho mọi ca, cùng phổ Welch/band đã có cho 215_DT0, không gọi chúng là spectrogram. Không tải audio. Regression checks bắt buộc có đọc CSV pilot-test lịch sử; analysis T006 không đọc chúng. Không có ALL PASS.
+Bị chặn (lý do + bằng chứng + con người cần làm gì): các blocker nghiên cứu tại BLOCKERS/SONG_IDS/PREREGISTRATION/V3_SOFTWARE còn nguyên; con người cung cấp mapping/cohort và locks theo protocol. Clip label và proxy không phải song ID. T006 đáp ứng acceptance bằng feature evidence, không cần quyết định mới hoặc followup trùng.
+Việc tiếp theo: commit/push evidence chỉ trên child branch orchestrator-sc203, cập nhật PR #1 giữ DRAFT/head research-v2; tiếp tục queue hiện có. Không có detached job; mọi phép tính ngắn đã kết thúc, queue.json không sửa.
+
+| Rubric | Trạng thái tại commit kiểm tra |
+|---|---|
+| A | BLOCKED |
+| B | BLOCKED |
+| C | BLOCKED |
+| D | BLOCKED |
+| E | BLOCKED |
+| F | PASS |
+| G | PASS |
+| H | PASS |
+| I | BLOCKED |
+| J | FAIL |
+

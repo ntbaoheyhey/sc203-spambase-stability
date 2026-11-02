@@ -1,0 +1,83 @@
+{
+  "commit": "433cb844577c792fbdb572cb2a29744673a8daa8",
+  "seed": 203,
+  "command": "PYTHONPATH=src python .codex-orchestrator/verification/T006/verify_t006.py",
+  "kind": "exploratory_validation_acceptance",
+  "status": "completed",
+  "started_utc": "2026-11-02T13:32:19.164159+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "ruff": "0.17.3",
+    "torch": "2.8.0"
+  },
+  "working_tree_dirty": true,
+  "paths": [
+    "results/v3/t006-verification-20261102T133219Z"
+  ],
+  "elapsed_seconds": 29.174282082996797,
+  "evaluated_commit": "433cb844577c792fbdb572cb2a29744673a8daa8",
+  "isolated_checkout": ".qa/t006-checkout",
+  "commands": [
+    {
+      "label": "make-test",
+      "command": [
+        "make",
+        "test"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 11.264373333004187
+    },
+    {
+      "label": "final-check-fast",
+      "command": [
+        "sh",
+        "scripts/final_check.sh",
+        "--fast",
+        "--out",
+        "results/v3/t006-verification-20261102T133219Z-fast"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 14.472348333001719
+    },
+    {
+      "label": "preflight",
+      "command": [
+        "python",
+        "scripts/v3/preflight.py",
+        "--out",
+        "results/v3/t006-verification-20261102T133219Z-readiness"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "elapsed_seconds": 2.271234125000774
+    },
+    {
+      "label": "exclusive-output",
+      "command": [
+        "python",
+        "scripts/v3/explore_validation.py",
+        "--out",
+        "results/v3/t006-exploratory-20261102T132947Z"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "elapsed_seconds": 0.830582916009007
+    }
+  ],
+  "confirmation_open": false,
+  "test_audio_consumed": false,
+  "task_acceptance": "PASS",
+  "research_status": "CHƯA DONE",
+  "baseline_files_preserved": 649,
+  "analysis_run": "results/v3/t006-exploratory-20261102T132947Z",
+  "coverage_percent": 94.74868717179295,
+  "ended_utc": "2026-11-02T13:32:48.313231+00:00"
+}
