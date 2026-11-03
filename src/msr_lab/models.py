@@ -7,12 +7,16 @@ import torch
 import yaml
 from .common import ROOT, SR, STEMS, match_length
 from .download import fetch, hf_url
+from .runlog import resolve_config
 
 XLANCE_REV = 'main'  # Replaced with resolved pinned revision by setup script.
 UFORMER_REV = 'ae66d47313592d1c1e1d1ff8c977dcae5a037e6a'
 
-def overlap_add(forward, x, chunk=441000, hop=220500):
+def overlap_add(forward, x, chunk=None, hop=None, *, audio_config=None):
     """Context padding + positive Hann weights; handles <chunk and arbitrary length."""
+    cfg = resolve_config({'audio': audio_config or {}})['audio']
+    chunk = int(cfg['chunk_seconds'] * cfg['sample_rate']) if chunk is None else chunk
+    hop = max(1, int(chunk * (1 - cfg['overlap']))) if hop is None else hop
     if x.ndim!=2 or x.shape[0]!=2 or x.shape[-1]<1: raise ValueError('Expected nonempty stereo audio')
     if not 0<hop<=chunk: raise ValueError('Require 0 < hop <= chunk')
     length=x.shape[-1]; left=chunk//2
@@ -20,20 +24,25 @@ def overlap_add(forward, x, chunk=441000, hop=220500):
     starts=list(range(0,padded.shape[-1]-chunk+1,hop))
     if starts[-1]+chunk<padded.shape[-1]: starts.append(padded.shape[-1]-chunk)
     out=np.zeros_like(padded,dtype=np.float32);norm=np.zeros(padded.shape[-1],dtype=np.float32)
-    window=np.maximum(np.hanning(chunk).astype(np.float32),1e-3)
+    window=np.maximum(np.hanning(chunk).astype(np.float32),cfg['ola_window_floor'])
     for start in starts:
         y=forward(np.ascontiguousarray(padded[:,start:start+chunk]))
         y=match_length(y,chunk)
         if not np.isfinite(y).all(): raise FloatingPointError('Non-finite model output')
         out[:,start:start+chunk]+=y*window;norm[start:start+chunk]+=window
     if (norm[left:left+length]<=0).any(): raise RuntimeError('Uncovered overlap-add samples')
-    return (out/np.maximum(norm,1e-8))[:,left:left+length]
+    return (out/np.maximum(norm,cfg['ola_norm_epsilon']))[:,left:left+length]
 
 class ModelStore:
-    def __init__(self,device='cpu',chunk_seconds=10.,cache_size=2,amp=False,offline=False):
+    def __init__(self,device=None,chunk_seconds=None,cache_size=None,amp=None,offline=None,*,audio_config=None):
+        self.audio_config = resolve_config({'audio': audio_config or {}})['audio']
+        explicit = dict(device=device, chunk_seconds=chunk_seconds, cache_size=cache_size, amp=amp, offline=offline)
+        self.audio_config.update({key: value for key, value in explicit.items() if value is not None})
+        self.audio_config = resolve_config({'audio': self.audio_config})['audio']
+        device, chunk_seconds, cache_size, amp, offline = (self.audio_config[key] for key in explicit)
         if device not in ['cpu','cuda']: raise ValueError('Use cpu or cuda; MPS complex STFT is not supported by this runner')
         if device=='cuda' and not torch.cuda.is_available(): raise RuntimeError('CUDA GPU is not available')
-        self.device=device;self.chunk=int(chunk_seconds*SR);self.cache=OrderedDict()
+        self.device=device;self.chunk=int(chunk_seconds*self.audio_config['sample_rate']);self.cache=OrderedDict()
         self.cache_size=cache_size;self.amp=amp;self.offline=offline
         pins=ROOT/'configs/artifact_pins.json'
         self.pins=__import__('json').loads(pins.read_text()) if pins.exists() else {}
@@ -91,14 +100,19 @@ class ModelStore:
             with torch.inference_mode(),torch.autocast(device_type=self.device,dtype=torch.float16,enabled=self.amp and self.device=='cuda'):
                 y=model(torch.from_numpy(segment[None]).to(self.device))
             return y[0].float().cpu().numpy()
-        return overlap_add(forward,x,self.chunk,self.chunk//2)
+        return overlap_add(forward,x,self.chunk,audio_config=self.audio_config)
 
     def separator(self,stem,x):
         for name in STEMS[stem][1]: x=self.run(name,x)
         return x
 
-def dereverb_with_guard(store,x):
+def dereverb_with_guard(store,x,*,event_callback=None):
+    cfg = getattr(store, 'audio_config', resolve_config()['audio'])
     restored=store.run('dereverb',x)
-    drop=20*np.log10((np.sqrt(np.mean(x.astype('float64')**2))+1e-12)/
-                    (np.sqrt(np.mean(restored.astype('float64')**2))+1e-12))
-    return (x if drop>10 else restored),bool(drop>10)
+    drop=20*np.log10((np.sqrt(np.mean(x.astype('float64')**2))+cfg['guard_epsilon'])/
+                    (np.sqrt(np.mean(restored.astype('float64')**2))+cfg['guard_epsilon']))
+    activated = bool(drop > cfg['guard_drop_db'])
+    if event_callback:
+        event_callback({'guard_activated': activated, 'drop_db': float(drop),
+                        'guard_drop_db': cfg['guard_drop_db'], 'epsilon': cfg['guard_epsilon']})
+    return (x if activated else restored),activated
