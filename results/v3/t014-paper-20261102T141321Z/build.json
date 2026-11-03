@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "pages": 4,
+  "steps": [
+    {
+      "command": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "main.tex"
+      ],
+      "exit_code": 0,
+      "log": "build-1.log",
+      "elapsed_seconds": 0.22829800000181422
+    },
+    {
+      "command": [
+        "bibtex",
+        "main"
+      ],
+      "exit_code": 0,
+      "log": "build-2.log",
+      "elapsed_seconds": 0.036095916002523154
+    },
+    {
+      "command": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "main.tex"
+      ],
+      "exit_code": 0,
+      "log": "build-3.log",
+      "elapsed_seconds": 0.18776345798687544
+    },
+    {
+      "command": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "main.tex"
+      ],
+      "exit_code": 0,
+      "log": "build-4.log",
+      "elapsed_seconds": 0.1840186250046827
+    }
+  ],
+  "tool_versions": {
+    "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "bibtex": "BibTeX 0.99e (TeX Live 2026)"
+  },
+  "log_exports": [
+    {
+      "path": "build-1.log",
+      "raw_sha256": "bd2460e8b0e175c5dd248c569b39ae154514e4c698c09db8175e77288270eb5b",
+      "export_sha256": "5a1f84583269ed5586503c7830bb17e6a169f2f39788a6fbb945fa9b2fed165c"
+    },
+    {
+      "path": "build-2.log",
+      "raw_sha256": "ccecb229badec6d79616beba56856c9d7f907173bd6f4d1e0dafc1c04e32c5a0",
+      "export_sha256": "ccecb229badec6d79616beba56856c9d7f907173bd6f4d1e0dafc1c04e32c5a0"
+    },
+    {
+      "path": "build-3.log",
+      "raw_sha256": "43b64b01fbc8e0641123cf473ef07381b4815c940491590aeeb3e9de36c7f12a",
+      "export_sha256": "67f176f0981902543a2c555831c7d833f1f5e6b5dc6776e65e10961fdb20e90b"
+    },
+    {
+      "path": "build-4.log",
+      "raw_sha256": "c943969354df5b258088affb8b8a2b8263d4d6320ea451bcac3a23e5a2e7bf8e",
+      "export_sha256": "3058511bc75ce66eb63392cadab550cd3d1c030f0345a20aa4146b28ce3ef8b0"
+    },
+    {
+      "path": "pdfinfo.txt",
+      "raw_sha256": "ee2ed0257a85e6fbdb890698b4178148a0ca2ee12387c8ace24a9d6069c4bbbc",
+      "export_sha256": "7e51607990acfb9be2dde9dadc65be6ff958899ad996a6a1921fa9c574b09d14"
+    },
+    {
+      "path": "main.log",
+      "raw_sha256": "f32e18a8daf574471c018d9c64189bc637bd147eb62659948a778bb47af69da7",
+      "export_sha256": "e7b654e5dcf6004f2887cb7bb1191a608ac827ed47718e3d8488e44c2e6bda8b"
+    },
+    {
+      "path": "main.blg",
+      "raw_sha256": "f5040999c2c07686e671bc7caf75a89f9512f1986cea34fe8a077f9936a267be",
+      "export_sha256": "f5040999c2c07686e671bc7caf75a89f9512f1986cea34fe8a077f9936a267be"
+    },
+    {
+      "path": "main.bbl",
+      "raw_sha256": "7d37c8d6832a22dca3a015677a5120b68486342a927c3787747a8ad83cc3227a",
+      "export_sha256": "7d37c8d6832a22dca3a015677a5120b68486342a927c3787747a8ad83cc3227a"
+    }
+  ],
+  "raw_logs": ".qa/paper-build-raw/t014-paper-20261102T141321Z",
+  "hashes": {
+    "main.tex": "32637cbada551597581c4c33b4fb0e429218e36984732f5c81697dc42ab72337",
+    "style.tex": "9d711cce7d07b9f3e46c3d69e7bd79ee58f580e3ae79aec9362227ba7f364686",
+    "refs.bib": "6e8d1fce7e33e08edddd42d9ee77d8b1b621e4f89cd6da9a10e5eaa387f46cef",
+    "references.bib": "ad78c86d8ccf3c4acc92b111d1b2cf7af616339e5854ddce0ef63e8a1a469d76",
+    "references.vi.md": "34c25b8d4149857d54fa0aa770851e42636e67f0d400b0bc4f7d255f090533b1",
+    "main.pdf": "5ad61638101330e544a2ab892c1bafdf768616e069cdca42350d9b1ecccb874a",
+    "main.bbl": "7d37c8d6832a22dca3a015677a5120b68486342a927c3787747a8ad83cc3227a",
+    "main.blg": "f5040999c2c07686e671bc7caf75a89f9512f1986cea34fe8a077f9936a267be",
+    "main.log": "e7b654e5dcf6004f2887cb7bb1191a608ac827ed47718e3d8488e44c2e6bda8b",
+    "pdfinfo.txt": "7e51607990acfb9be2dde9dadc65be6ff958899ad996a6a1921fa9c574b09d14",
+    "build-1.log": "5a1f84583269ed5586503c7830bb17e6a169f2f39788a6fbb945fa9b2fed165c",
+    "build-2.log": "ccecb229badec6d79616beba56856c9d7f907173bd6f4d1e0dafc1c04e32c5a0",
+    "build-3.log": "67f176f0981902543a2c555831c7d833f1f5e6b5dc6776e65e10961fdb20e90b",
+    "build-4.log": "3058511bc75ce66eb63392cadab550cd3d1c030f0345a20aa4146b28ce3ef8b0"
+  },
+  "page_limit": null,
+  "page_limit_status": "BLOCKED: docs/RUBRIC.md specifies no page limit",
+  "warnings": []
+}

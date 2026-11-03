@@ -1,0 +1,78 @@
+{
+  "commit": "09c00e3ec19eaf7e445f579061cad41de997c0af",
+  "seed": null,
+  "command": "python .codex-orchestrator/verification/T014/precommit.py",
+  "kind": "hostile_review_verification",
+  "status": "completed",
+  "started_utc": "2026-11-02T14:21:55.340639+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "ruff": "0.17.3",
+    "python-docx": "1.2.0"
+  },
+  "working_tree_dirty": true,
+  "paths": [
+    "results/v3/t014-precommit-20261102T142155Z"
+  ],
+  "elapsed_seconds": 9.533343250004691,
+  "commands": [
+    {
+      "command": [
+        "make",
+        "test",
+        "PYTHON=$HOME/sc203-spambase-stability/.venv/bin/python"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.353160583996214,
+      "log": "make-test.log",
+      "raw_sha256": "a055255736ddf76eebc76f43a144fe8bcc6219a3eb3dc5f59f31dcc47bd458ec",
+      "export_sha256": "4989b4223394f5d916f2ed608a462542f6df0b20be91d3f60bb4ac172e3d67d8"
+    },
+    {
+      "command": [
+        "$HOME/sc203-spambase-stability/.venv/bin/python",
+        "scripts/v3/check_paper.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.08305041700077709,
+      "log": "paper-audit.log",
+      "raw_sha256": "baf8acaa4ee545d4fe1c570e8c8c947cca4b96966fe6b9f4c5bcb95940056a0a",
+      "export_sha256": "baf8acaa4ee545d4fe1c570e8c8c947cca4b96966fe6b9f4c5bcb95940056a0a"
+    },
+    {
+      "command": [
+        "$HOME/sc203-spambase-stability/.venv/bin/python",
+        "scripts/v3/check_claims.py",
+        "paper/main.tex",
+        "results/v3/t014-paper-20261102T141321Z/report.vi.md"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.02519133299938403,
+      "log": "claims.log",
+      "raw_sha256": "9ce0f4a1f8711feb5a6376849769c2d6122fa002a6dbc3a04f7ac9271e3403b0",
+      "export_sha256": "9ce0f4a1f8711feb5a6376849769c2d6122fa002a6dbc3a04f7ac9271e3403b0"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.008461040997644886,
+      "log": "diff-check.log",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "acceptance_pass": true,
+  "inference_executed": false,
+  "test_consumed": false,
+  "ended_utc": "2026-11-02T14:22:04.863447+00:00"
+}

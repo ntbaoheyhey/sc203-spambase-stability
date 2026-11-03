@@ -1,0 +1,60 @@
+{
+  "evaluated_commit": "1778eca0053a6ed878a7e6c14ab6542b03175ebf",
+  "analysis": "exploratory_only",
+  "criteria": [
+    {
+      "criterion": "Fresh original v3 analysis run with complete provenance and clock duration",
+      "status": "PASS",
+      "evidence": "results/v3/t006-exploratory-20261102T132947Z/run.json",
+      "elapsed_seconds": 1.76771166700928
+    },
+    {
+      "criterion": "At least ten reviewed cases with evidence or documented fewer negative failures",
+      "status": "PASS",
+      "reviewed_cases": 12,
+      "negative_cases": 8,
+      "nonnegative_comparisons": 4,
+      "includes_215_DT0": true,
+      "evidence": "results/v3/t006-exploratory-20261102T132947Z/failure_cases.csv"
+    },
+    {
+      "criterion": "No existing results modified",
+      "status": "PASS",
+      "preserved_files": 735,
+      "changed_files": [],
+      "manifest_diff_exit": 0
+    }
+  ],
+  "leave_one_clip_out_rows_verified": 120,
+  "seeded_intervals_independently_verified": 120,
+  "seeds": [
+    203,
+    1203,
+    2203
+  ],
+  "repeats": 10000,
+  "seed_scope": "Monte Carlo bootstrap only; no replicated inference",
+  "limitation": "Saved WAVs unavailable; scalar features for every case and archived spectra/projection for 215_DT0. New spectrograms not run.",
+  "software_status": "PASS",
+  "coverage_percent": 94.74868717179295,
+  "rubric": {
+    "A": "BLOCKED",
+    "B": "BLOCKED",
+    "C": "BLOCKED",
+    "D": "BLOCKED",
+    "E": "BLOCKED",
+    "F": "PASS",
+    "G": "PASS",
+    "H": "PASS",
+    "I": "BLOCKED",
+    "J": "FAIL"
+  },
+  "research_status": "CHƯA DONE",
+  "all_pass_claimed": false,
+  "queue_unchanged": true,
+  "source_commit_ci": "success",
+  "analysis_run_repeated": false,
+  "new_inference": false,
+  "test_consumed": false,
+  "note": "Required regression tests read historical test CSVs; this task analysis verification uses validation inputs only."
+}

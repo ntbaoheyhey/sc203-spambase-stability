@@ -1,0 +1,72 @@
+{
+  "commit": "35839857e159d00a468f85c547f727f1fe51252f",
+  "seed": null,
+  "command": "make test; PYTHON=python sh scripts/final_check.sh --fast --out results/v3/t001-inventory-20261102T103226Z-fast",
+  "kind": "T001_repository_inventory_and_CPU_verification",
+  "status": "completed",
+  "started_utc": "2026-11-02T10:32:26.832831+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "compute": "CPU only"
+  },
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "ruff": "0.17.3",
+    "torch": "2.8.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "python": "3.11.17"
+  },
+  "paths": [
+    "results/v3/t001-inventory-20261102T103226Z",
+    "results/v3/t001-inventory-20261102T103226Z-fast"
+  ],
+  "elapsed_seconds": 62.263538,
+  "verification_checkout": ".qa/t001-checkout",
+  "inference_executed": false,
+  "training_executed": false,
+  "environment": {
+    "PYTHONPATH": "src",
+    "PYTHON": "python",
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "VECLIB_MAXIMUM_THREADS": "4",
+    "PYTORCH_ENABLE_MPS_FALLBACK": "0"
+  },
+  "commands": [
+    {
+      "command": "make test",
+      "cwd": ".qa/t001-checkout",
+      "started_utc": "2026-11-02T10:32:53.993629+00:00",
+      "ended_utc": "2026-11-02T10:33:22.855494+00:00",
+      "elapsed_seconds": 28.86155937500007,
+      "exit_code": 0,
+      "log": "make-test.log"
+    },
+    {
+      "command": "PYTHON=python sh scripts/final_check.sh --fast --out results/v3/t001-inventory-20261102T103226Z-fast",
+      "cwd": ".qa/t001-checkout",
+      "started_utc": "2026-11-02T10:33:22.856067+00:00",
+      "ended_utc": "2026-11-02T10:33:29.095991+00:00",
+      "elapsed_seconds": 6.239941334002651,
+      "exit_code": 0,
+      "log": "final-check-fast.log"
+    }
+  ],
+  "ended_utc": "2026-11-02T10:33:29.096369+00:00",
+  "preserved_file_count": 215,
+  "coverage_percent": 92.10220673635308,
+  "rubric_counts": {
+    "PASS": 1,
+    "FAIL": 3,
+    "BLOCKED": 6
+  },
+  "research_status": "CH\u01afA DONE",
+  "test_fixtures_only": true,
+  "ci_scope": "PR head ea97480 has successful run 41401410673; commit 3583985 has no PR-triggered workflow run. No green CI claim for the evaluated child commit."
+}

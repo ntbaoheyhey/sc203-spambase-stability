@@ -16,3 +16,7 @@ reproduce:
 
 final-check:
 	PYTHON=$(PYTHON) sh scripts/final_check.sh
+
+paper:
+	$(PYTHON) scripts/v3/build_paper.py $(if $(PAPER_OUT),--out $(PAPER_OUT),)
+	$(PYTHON) scripts/v3/check_paper.py

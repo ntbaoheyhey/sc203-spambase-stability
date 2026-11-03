@@ -10,13 +10,20 @@ import subprocess
 import sys
 
 from msr_lab.provenance import git, run_directory, write_json
+from msr_lab.path_audit import audit as audit_paths
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--fast', action='store_true')
     parser.add_argument('--out')
+    parser.add_argument('--scan-paths', action='store_true',
+                        help='Read-only audit of tracked absolute paths and disclosures')
     args = parser.parse_args()
+    paths = audit_paths()
+    if args.scan_paths:
+        print(json.dumps(paths, indent=2))
+        return 0 if paths['pass'] else 1
     out = Path(args.out or ('results/v3/check-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')))
     commit = git('rev-parse', 'HEAD')
     readiness = runpy.run_path('scripts/v3/preflight.py')['audit']()
@@ -34,7 +41,8 @@ def main():
         if coverage_file.exists():
             shutil.copyfile(coverage_file, out/'coverage.json')
         write_json(out/'readiness.json', readiness)
-        software_ok = all(code == 0 for code in codes.values()) and coverage >= 90
+        write_json(out/'path_audit.json', paths)
+        software_ok = all(code == 0 for code in codes.values()) and coverage >= 90 and paths['pass']
         paper = {}
         if Path('scripts/v3/check_paper.py').is_file():
             paper = runpy.run_path('scripts/v3/check_paper.py')['audit']()
@@ -43,7 +51,7 @@ def main():
         def add(id, status, evidence):
             rows.append({'id': id, 'status': status, 'evidence': evidence, 'commit': commit})
         add('A', 'BLOCKED' if software_ok else 'FAIL',
-            f'Software checks={codes}; coverage={coverage:.8f}%; {out}; raw-inference reproduction and exact-HEAD CI receipt still required')
+            f'Software checks={codes}; coverage={coverage:.8f}%; paths_pass={paths["pass"]}; {out}; raw-inference reproduction and exact-HEAD CI receipt still required')
         add('B', 'BLOCKED', 'docs/DATA.md; docs/SONG_IDS.md; readiness.json: no eligible locked cohort or N_power')
         protocol_ok = readiness['checks'][0]['status'] == 'PASS'
         add('C', 'BLOCKED' if protocol_ok else 'FAIL', 'Protocol ancestry is recorded; no locked gate/cohort and no first-confirmation receipt to compare')
@@ -63,6 +71,7 @@ def main():
                 writer.writeheader()
                 writer.writerows(rows)
         record.update(command_exit_codes=codes, coverage_percent=coverage, software_pass=software_ok,
+                      paths_pass=paths['pass'],
                       research_done=done, confirmation_open=False, mode='fast' if args.fast else 'full')
     for row in rows:
         print(row['id'], row['status'], row['evidence'], sep=' | ')

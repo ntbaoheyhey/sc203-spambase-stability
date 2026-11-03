@@ -1,0 +1,53 @@
+{
+  "commit": "433cb844577c792fbdb572cb2a29744673a8daa8",
+  "seed": null,
+  "command": "python inline T006 CI receipt and visual QA; exact gh commands below",
+  "kind": "exploratory_evidence_delivery",
+  "status": "completed",
+  "started_utc": "2026-11-02T13:34:24.244923+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "Pillow": "13.0.0"
+  },
+  "working_tree_dirty": true,
+  "paths": [
+    "results/v3/t006-delivery-20261102T133424Z"
+  ],
+  "elapsed_seconds": 2.527131583003211,
+  "commands": [
+    {
+      "command": [
+        "gh",
+        "run",
+        "view",
+        "41453472746",
+        "--json",
+        "databaseId,headSha,status,conclusion,url,workflowName"
+      ],
+      "elapsed_seconds": 0.9643359579931712,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gh",
+        "run",
+        "view",
+        "41453472746",
+        "--json",
+        "jobs"
+      ],
+      "elapsed_seconds": 1.5322527500102296,
+      "exit_code": 0
+    }
+  ],
+  "source_commit_ci_green": true,
+  "confirmation_open": false,
+  "research_status": "CHƯA DONE",
+  "analysis_run": "results/v3/t006-exploratory-20261102T132947Z",
+  "verification_run": "results/v3/t006-verification-20261102T133219Z",
+  "ended_utc": "2026-11-02T13:34:26.763657+00:00"
+}

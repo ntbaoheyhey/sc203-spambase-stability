@@ -1,0 +1,75 @@
+\input{style}
+\title{Restoration and music source separation\\A retrospective pilot audit}
+\author{SC research project}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+All reported measurements are retrospective and exploratory. The full-minus-base SI-SDR mean was {{val_all_mean}} dB on {{val_all_n}} validation clips, with bootstrap CI [{{val_all_low}}, {{val_all_high}}] dB and Holm-adjusted p={{val_all_holm}}. The already-observed pilot test mean was {{test_all_mean}} dB on {{test_all_n}} clips, with CI [{{test_all_low}}, {{test_all_high}}] dB and Holm-adjusted p={{test_all_holm}}. Observed positive differences occurred in {{val_all_positive}}/{{val_all_n}} validation clips. These intervals use unverified proxy groups, not verified independent songs. The study is underpowered; confirmatory evaluation remains BLOCKED. No new test inference was performed for this report.
+\end{abstract}
+\section*{Introduction and research question}
+We examine the observed difference between source separation with restoration and source separation alone. The existing pilot was seen before preregistration. Its test scores are descriptive historical evidence and cannot select a gate, parameter, threshold, or confirmatory cohort. The present report is an exploratory audit, not evidence that restoration reliably changes performance in a population of songs.
+\section*{Related work}
+Music source restoration targets unprocessed instruments, whereas conventional separation often evaluates processed stems \cite{msr,msrbench,challenge}. The sequential X-LANCE system and Restore, Separate, Restore already combine restoration and separation \cite{xlance,restoreseparate}; this audit makes no architectural novelty claim. Band-split recurrent and transformer systems, hybrid transformers, and Open-Unmix provide separator context \cite{bsrnn,bsroformer,htdemucs,openunmix}. We do not attribute a system comparison to architecture alone.
+
+MoisesDB expands source taxonomies; MUSDB is a named-song separation resource with component-specific rights \cite{moisesdb,musdb}. Neither automatically supplies an independent raw-target cohort. SI-SDR is a signal distortion measure, not a listening score \cite{sisdr}. Bootstrap and rank-test sources provide methodological context only within their recorded reading scope \cite{efron,wilcoxon}. The ITU listening recommendation supplies prospective context, not listening results \cite{mushra}. Reading scopes and archived primary-source locators are retained in the literature log.
+\section*{Methods}
+Base denotes separation alone; full denotes denoising before separation followed by neural dereverberation. We use the preserved SI-SDR score CSVs and their published retrospective summaries. Bootstrap seed {{bootstrap_seed}} and {{bootstrap_repeats}} resamples are inherited from that analysis, not selected anew. Its percentile intervals are unadjusted; the displayed p-values use the historical Holm family of retrospective contrasts. Proxy source-clip labels and target hashes do not establish song identity. These exploratory statistics are not the prospective song-level endpoint family.
+
+SI-SDR uses zero-mean signals and a shared stereo projection coefficient, without target-based time shifting or gain adjustment. Validation conditions reuse source-clip labels, so their rows are not independent replicates. Condition labels do not provide measured input noise levels or reverberation times. The saved neural dereverberation pipeline includes the author's fixed RMS-collapse bypass; its scores describe that guarded pipeline.
+
+\section*{Hypotheses}
+The prospective hypotheses concerning restoration, the practical effect threshold, and gate selection remain unassessed. Their registered decision rules remain unchanged. There is no eligible locked cohort or measured prospective power, and no fitted research gate. An interval containing zero is inconclusive; an interval excluding zero in this exploratory proxy analysis does not establish a confirmatory result.
+\section*{Exploratory results}
+Positive observed full-minus-base differences occurred in {{val_all_positive}} of {{val_all_n}} validation clips and {{test_all_positive}} of {{test_all_n}} pilot test clips. Counts refer to clips, not songs. All table entries below are retrospective and exploratory.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Split / condition & Clips & Mean dB & CI lower dB & CI upper dB & Holm p\\
+\midrule
+Validation / {{val_all_condition}} & {{val_all_n}} & {{val_all_mean}} & {{val_all_low}} & {{val_all_high}} & {{val_all_holm}}\\
+Validation / {{val_clean_condition}} & {{val_clean_n}} & {{val_clean_mean}} & {{val_clean_low}} & {{val_clean_high}} & {{val_clean_holm}}\\
+Validation / {{val_noise_condition}} & {{val_noise_n}} & {{val_noise_mean}} & {{val_noise_low}} & {{val_noise_high}} & {{val_noise_holm}}\\
+Validation / {{val_reverb_condition}} & {{val_reverb_n}} & {{val_reverb_mean}} & {{val_reverb_low}} & {{val_reverb_high}} & {{val_reverb_holm}}\\
+Test / {{test_all_condition}} & {{test_all_n}} & {{test_all_mean}} & {{test_all_low}} & {{test_all_high}} & {{test_all_holm}}\\
+Test / {{test_nonblind_condition}} & {{test_nonblind_n}} & {{test_nonblind_mean}} & {{test_nonblind_low}} & {{test_nonblind_high}} & {{test_nonblind_holm}}\\
+Test / {{test_streaming_condition}} & {{test_streaming_n}} & {{test_streaming_mean}} & {{test_streaming_low}} & {{test_streaming_high}} & {{test_streaming_holm}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Exploratory validation leave-one-proxy-group-out means ranged from {{val_leave_min}} to {{val_leave_max}} dB. This is not leave-one-verified-song-out sensitivity.
+
+The following saved order ablations are also exploratory validation evidence. They are descriptive means only; no inferential directional conclusion is supported by this table.
+The denoise contrast compares denoising the separated estimate with separating a denoised mixture. The dereverb contrast compares separating a dereverberated mixture with dereverberating the separated estimate. Reverse full dereverberates the mixture, separates it, then denoises the estimate. Applying the vocals-trained dereverberator to a mixture is an out-of-distribution stress test. A bypassed dereverberation stage can produce equal scores without demonstrating equivalent restoration at the different positions.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Contrast & Clips & Mean difference dB\\
+\midrule
+Denoise after minus before separation & {{order_denoise_n}} & {{order_denoise_mean}}\\
+Dereverb before minus after separation & {{order_dereverb_n}} & {{order_dereverb_mean}}\\
+Reverse full minus standard full & {{order_reverse_n}} & {{order_reverse_mean}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Failure analysis and control}
+The historical validation clip {{worst_clip}} had an observed full-minus-base difference of {{worst_delta}} dB. It is retained without modifying its waveform or excluding its score. This observation alone cannot identify the acoustic mechanism.
+
+In the existing demo, keyboards RMS was {{keyboard_rms}} dBFS and peak amplitude was {{keyboard_peak}}. The saved silence check failed. In a separate exploratory validation control with an active reference, direct keyboards extraction had RMS {{control_direct_rms}} dBFS and SI-SDR {{control_direct_score}} dB; denoise-then-extract had RMS {{control_denoised_rms}} dBFS and SI-SDR {{control_denoised_score}} dB. This control cannot establish correctness or source presence in the demo without a demo reference.
+\section*{Limitations}
+The sample comprises {{val_all_n}} validation clips and {{test_all_n}} already-observed pilot test clips. The sample is small and underpowered; prospective power has not been established. Song identities remain unverified; independence and cross-split song overlap are unknown. All measurements use pretrained checkpoints, with no training in this study. Pilot and saved order/control inference were CPU-only. The GPU notebook was not run. The prospective synthetic noise and reverberation grid has not been run on a research cohort; synthetic degradations cannot establish behavior on real recordings. There was no listening test. Pretraining contamination remains unresolved; overlap with checkpoint training songs cannot be ruled out. Cohort licensing/identity remain unresolved, and there are no locked cohort, power, gate, or metric/device decisions sufficient to open confirmation.
+\section*{Discussion}
+The split means differ in sign, while the validation failure and order ablations show why aggregate pilot scores deserve scrutiny. Dataset and degradation differences, small samples and unresolved song identity prevent a causal explanation of that contrast. The active-reference keyboards control tests a separate input; it does not repair the silent demo or prove that the demo contains keyboards. No gate is selected from these test scores.
+\section*{Ethics and Data License}
+The dataset cards describe noncommercial attribution terms; the exact release and component terms are recorded in the data-license ledger. Research access is not blanket permission to redistribute music. This reporting build reads existing summary CSVs and downloads no audio. No new copyrighted audio is included. Legacy demo files are preserved as historical evidence; their presence is not a release-license determination. A new cohort requires source-specific rights, verified identities and a contamination audit before confirmation. There are no human listening participants or perceptual ratings in this study.
+\section*{Conclusion}
+The negative validation mean and positive pilot test mean remain exploratory observations. Confirmatory research is BLOCKED. This reporting command performs CSV reading and document generation only; it does not train, run inference, consume a test receipt, or estimate an unrecorded runtime.
+
+\section*{Reproducibility}
+Every measured numerical token and numeric dataset label in this source is generated from a specific result CSV row and column. The generated provenance ledger records source hashes, selectors, commands, and character spans. The Vietnamese Word report uses the same value registry. Historical reports are retained unchanged; the current generated source and each fresh report run are audited separately. Run \texttt{make paper} in the locked Python environment with LaTeX, BibTeX and Poppler installed. Each invocation creates a fresh result directory containing the PDF, Vietnamese Word report, copied bibliography and style, per-pass compiler logs, a build receipt and a wall-clock run receipt. Compiler warnings and unresolved references are checked. Bibliographic dates and locators come from the bibliography, not experimental CSVs. A read-only paper audit reconstructs the numerical content and citation lists. The repository self-review records unresolved scientific weaknesses; it is internal adversarial review, not external peer review. Raw-audio reproduction and an authoritative publication page limit remain unresolved.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

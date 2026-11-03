@@ -1,0 +1,88 @@
+{
+  "commit": "fd04176c539cea6006c87f0d539fa2f5bdfbcc8d",
+  "seed": null,
+  "command": "PYTHONPATH=src python .codex-orchestrator/verification/T014/verify_source.py",
+  "kind": "hostile_paper_review_acceptance",
+  "status": "completed",
+  "started_utc": "2026-11-02T14:25:21.717327+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "ruff": "0.17.3",
+    "python-docx": "1.2.0"
+  },
+  "working_tree_dirty": false,
+  "paths": [
+    "results/v3/t014-verification-20261102T142521Z"
+  ],
+  "elapsed_seconds": 10.524387209006818,
+  "commands": [
+    {
+      "command": [
+        "sh",
+        "scripts/final_check.sh",
+        "--fast",
+        "--out",
+        "results/v3/t014-verification-20261102T142521Z-fast"
+      ],
+      "cwd": ".qa/t014-checkout",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 9.718359624996083,
+      "log": "final-check-fast.log"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/v3/preflight.py",
+        "--out",
+        "results/v3/t014-verification-20261102T142521Z-readiness"
+      ],
+      "cwd": ".qa/t014-checkout",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "elapsed_seconds": 0.570387457992183,
+      "log": "preflight.log"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/v3/check_paper.py"
+      ],
+      "cwd": ".qa/t014-checkout",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.08991087498725392,
+      "log": "paper-audit.log"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/v3/check_claims.py",
+        "paper/main.tex",
+        "results/v3/t014-paper-20261102T141321Z/report.vi.md"
+      ],
+      "cwd": ".qa/t014-checkout",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.048016125001595356,
+      "log": "claims.log"
+    }
+  ],
+  "task_acceptance": "PASS",
+  "coverage_percent": 94.74868717179295,
+  "research_status": "CHƯA DONE",
+  "inference_executed": false,
+  "test_consumed": false,
+  "output_paths": [
+    "results/v3/t014-verification-20261102T142521Z",
+    "results/v3/t014-verification-20261102T142521Z-fast",
+    "results/v3/t014-verification-20261102T142521Z-readiness"
+  ],
+  "ended_utc": "2026-11-02T14:25:32.233772+00:00"
+}

@@ -1,0 +1,82 @@
+{
+  "commit": "51ebd60f8313ed39014c48bb459381d98f03ba2b",
+  "seed": null,
+  "command": "python .codex-orchestrator/verification/T003-20261102T1115Z/retry/verify_t003.py",
+  "kind": "read_only_path_and_preservation_audit",
+  "status": "completed",
+  "started_utc": "2026-11-02T11:24:39.732275+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "ruff": "0.17.3",
+    "torch": "2.8.0"
+  },
+  "working_tree_dirty": true,
+  "paths": [
+    "results/v3/t003-path-audit-20261102T1128Z"
+  ],
+  "elapsed_seconds": 12.463126499991631,
+  "evaluated_commit": "51ebd60f8313ed39014c48bb459381d98f03ba2b",
+  "isolated_checkout": ".qa/t003-retry-checkout",
+  "confirmation_open": false,
+  "test_audio_consumed": false,
+  "commands": [
+    {
+      "command": [
+        "make",
+        "test"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 4.363469957999769
+    },
+    {
+      "command": [
+        "python",
+        "tools/verify_pilot.py"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.04979270898911636
+    },
+    {
+      "command": [
+        "python",
+        "scripts/final_check.py",
+        "--scan-paths"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.2842583339952398
+    },
+    {
+      "command": [
+        "sh",
+        "scripts/final_check.sh",
+        "--fast",
+        "--out",
+        "results/v3/t003-path-audit-20261102T1128Z-fast"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 6.991695749995415
+    },
+    {
+      "command": [
+        "python",
+        "scripts/v3/preflight.py",
+        "--out",
+        "results/v3/t003-path-audit-20261102T1128Z-readiness"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "elapsed_seconds": 0.684920333995251
+    }
+  ],
+  "ended_utc": "2026-11-02T11:24:52.180844+00:00"
+}

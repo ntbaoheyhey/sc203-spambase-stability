@@ -1,0 +1,111 @@
+{
+  "commit": "b2306e7fab27c78d7dd77dd9ddf64081452afd35",
+  "seed": null,
+  "command": "python .codex-orchestrator/verification/T005/verify_t005.py",
+  "kind": "claim_and_limitations_acceptance_audit",
+  "status": "completed",
+  "started_utc": "2026-11-02T12:28:52.331911+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "ruff": "0.17.3",
+    "torch": "2.8.0",
+    "python-docx": "1.2.0"
+  },
+  "working_tree_dirty": false,
+  "paths": [
+    "results/v3/t005-verification-20261102T122852Z"
+  ],
+  "elapsed_seconds": 24.87665120800375,
+  "evaluated_commit": "b2306e7fab27c78d7dd77dd9ddf64081452afd35",
+  "isolated_checkout": ".qa/t005-checkout",
+  "confirmation_open": false,
+  "test_audio_consumed": false,
+  "commands": [
+    {
+      "label": "make-test",
+      "command": [
+        "make",
+        "test"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 9.499668874996132
+    },
+    {
+      "label": "claim-scanner",
+      "command": [
+        "python",
+        "scripts/v3/check_claims.py",
+        "paper/main.tex",
+        "results/v3/t005-paper-20261102T122641Z/report.vi.md"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.033025124997948296
+    },
+    {
+      "label": "claim-failing-example",
+      "command": [
+        "python",
+        "scripts/v3/check_claims.py",
+        ".qa/t005-unsupported.md"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "elapsed_seconds": 0.05510566600423772
+    },
+    {
+      "label": "paper-audit",
+      "command": [
+        "python",
+        "scripts/v3/check_paper.py"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.11055012499855366
+    },
+    {
+      "label": "path-audit",
+      "command": [
+        "python",
+        "scripts/final_check.py",
+        "--scan-paths"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.39176029099326115
+    },
+    {
+      "label": "final-check-fast",
+      "command": [
+        "sh",
+        "scripts/final_check.sh",
+        "--fast",
+        "--out",
+        "results/v3/t005-verification-20261102T122852Z-fast"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 13.801486750002368
+    },
+    {
+      "label": "preflight",
+      "command": [
+        "python",
+        "scripts/v3/preflight.py",
+        "--out",
+        "results/v3/t005-verification-20261102T122852Z-readiness"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "elapsed_seconds": 0.8621932910027681
+    }
+  ],
+  "ended_utc": "2026-11-02T12:29:17.196670+00:00"
+}

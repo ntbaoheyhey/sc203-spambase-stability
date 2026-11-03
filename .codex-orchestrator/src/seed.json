@@ -1,0 +1,178 @@
+{
+ "tasks": [
+  {
+   "title": "Inventory repo state and refresh PROGRESS",
+   "priority": "P0",
+   "detail": "Read git log/branch/status, PR #1, results/rubric_status.csv, docs/BLOCKERS.md; run `make test` and `final_check.sh --fast` on CPU (logged to files). Add a PROGRESS.md entry in the fixed format. Do not run inference.",
+   "acceptance_criteria": [
+    "PROGRESS.md has a new entry with real commit hash, rubric counts, ran/not-run/blocked/next",
+    "make test and final_check --fast exit codes recorded from real runs"
+   ],
+   "depends_on": [],
+   "goal_link": "criterion 2"
+  },
+  {
+   "title": "Resolve pilot song-ID mapping or document blocker",
+   "priority": "P0",
+   "detail": "Using primary sources only (MSRBench README/metadata, challenge metadata, MSRKit data_split, RawStems rosters), decide per validation/test clip whether a verified song ID exists. Update docs/SONG_IDS.md. No hash-based guessing, no namespace mixing. If unresolved, update BLOCKERS.md with exact human actions and options. No large downloads.",
+   "acceptance_criteria": [
+    "docs/SONG_IDS.md lists each pilot clip with status VERIFIED/UNVERIFIED and a source link or reason",
+    "BLOCKERS.md lists the human action for every UNVERIFIED group",
+    "no clip label is relabelled as song ID without evidence"
+   ],
+   "depends_on": [
+    "Inventory repo state and refresh PROGRESS"
+   ],
+   "goal_link": "criterion 1"
+  },
+  {
+   "title": "Fix absolute paths in tracked files without changing numbers",
+   "priority": "P1",
+   "detail": "Scan tracked files for personal home-directory paths and other absolute paths (scripts/final_check.py scanner). Fix code/docs; for old run.json files use a documented hash-preserving approach (sidecar or disclosure), never alter numeric results or WAV/CSV bytes. Verify with tools/verify_pilot.py.",
+   "acceptance_criteria": [
+    "scanner returns empty or each remaining hit is disclosed in docs/DEVIATIONS.md",
+    "tools/verify_pilot.py passes and old result hashes unchanged (diff of docs/checksums or preserved_files.csv)"
+   ],
+   "depends_on": [
+    "Inventory repo state and refresh PROGRESS"
+   ],
+   "goal_link": "criterion 2"
+  },
+  {
+   "title": "Make paper numbers generated from CSV and pass G check",
+   "priority": "P1",
+   "detail": "Implement or fix the script that generates every number/table in paper/ and the Word report from results/ CSVs; make the G audit (numbers == CSV within 1e-6) pass; label retrospective numbers exploratory.",
+   "acceptance_criteria": [
+    "scripts audit (paper_audit.json) shows G PASS with real output",
+    "every number in paper/main.tex traced to a CSV by the generator"
+   ],
+   "depends_on": [
+    "Fix absolute paths in tracked files without changing numbers"
+   ],
+   "goal_link": "criterion 3"
+  },
+  {
+   "title": "Add claim scanner and honest Limitations section",
+   "priority": "P1",
+   "detail": "Add/repair the scan that flags improve/hurt/helps claims lacking CI and Holm-adjusted p. Write Limitations covering sample size, underpowered, pretrained/no training, CPU-only, synthetic vs real, no listening test, song-ID/contamination status; make Abstract report validation (-1.30 dB, 4/12 up) and test (+0.136 dB) with exploratory labels and BLOCKED confirmation.",
+   "acceptance_criteria": [
+    "H check PASS in audit output",
+    "claim scanner exits 0 and has a unit test with a failing example",
+    "Abstract contains both validation and test numbers sourced from CSV"
+   ],
+   "depends_on": [
+    "Make paper numbers generated from CSV and pass G check"
+   ],
+   "goal_link": "criterion 4"
+  },
+  {
+   "title": "Exploratory sensitivity and failure analysis on existing validation",
+   "priority": "P2",
+   "detail": "On existing validation outputs only: leave-one-clip-out, seed sensitivity where randomness exists, and >=10 worst-case failure analysis incl. 215_DT0 if present, with spectrogram/feature evidence. Output to a fresh results/v3/<run_id>/ with run.json. Everything labelled exploratory. Long computations run detached.",
+   "acceptance_criteria": [
+    "new results/v3 run dir with run.json containing commit, command, versions, real wall time",
+    "failure table has >=10 cases (or documented reason fewer exist) with evidence files",
+    "no existing result file modified"
+   ],
+   "depends_on": [
+    "Inventory repo state and refresh PROGRESS"
+   ],
+   "goal_link": "criterion 7"
+  },
+  {
+   "title": "Investigate silent keyboards stem and demo verification",
+   "priority": "P2",
+   "detail": "Using tools/check_keyboards.py and docs/KEYBOARDS_CONTROL.md, measure why the keyboards stem is silent/poor; fix only in a new output dir if a fix exists, else document the failure with numbers. Verify >=3 distinct mixtures for 8 stems or publish the FAIL. Do not edit pilot WAVs; do not commit new copyrighted audio.",
+   "acceptance_criteria": [
+    "docs/KEYBOARDS_CONTROL.md updated with measured numbers and commands",
+    "demo/verification.json regenerated in a new location or disclosure of why not",
+    "pilot WAV hashes unchanged"
+   ],
+   "depends_on": [
+    "Exploratory sensitivity and failure analysis on existing validation"
+   ],
+   "goal_link": "criterion 6"
+  },
+  {
+   "title": "Prepare one-command GPU runbook for human",
+   "priority": "P2",
+   "detail": "Write a runbook/notebook (new path, not the legacy notebook) that runs the confirmatory pipeline in one command on a CUDA runtime, refuses to open test unless preflight and locks pass, and states it has NOT been executed. Add a unit test that the refusal logic works on fixtures.",
+   "acceptance_criteria": [
+    "runbook file exists with exact one command and prerequisites",
+    "test proves refusal when locks are null",
+    "text says not executed"
+   ],
+   "depends_on": [],
+   "goal_link": "criterion 8"
+  },
+  {
+   "title": "Write BLOCKERS human-action list for cohort and GPU",
+   "priority": "P1",
+   "detail": "Consolidate in docs/BLOCKERS.md: options A (official clip->song mapping from MSRBench/challenge authors), B (new licensed independent cohort, e.g. MUSDB18-HQ 100/50 songs, with contamination disclosure), C (RawStems-based new study, ~187.5 GB, needs human approval), plus GPU needs, each with cost/risk and what the human must do. No downloads.",
+   "acceptance_criteria": [
+    "BLOCKERS.md contains options A/B/C with evidence links and a recommended order",
+    "each option states what is NOT proven (e.g. checkpoint contamination)"
+   ],
+   "depends_on": [],
+   "goal_link": "criterion 9"
+  },
+  {
+   "title": "Build LaTeX paper and Vietnamese Word report from generated data",
+   "priority": "P1",
+   "detail": "Make `make paper` (or documented equivalent) build the LaTeX PDF within the page limit and regenerate the Word report from the same CSVs. Sections per megaprompt (Abstract..References, Ethics & Data License, Reproducibility). No invented references; every \\cite in refs.bib and LIT_LOG.",
+   "acceptance_criteria": [
+    "PDF builds without error (log kept); page count within RUBRIC limit",
+    "J-related audit items improve with real output",
+    "all cites resolve to refs.bib/LIT_LOG"
+   ],
+   "depends_on": [
+    "Add claim scanner and honest Limitations section"
+   ],
+   "goal_link": "criterion 5"
+  },
+  {
+   "title": "Write SELF_REVIEW with three hostile reviewers and fix",
+   "priority": "P2",
+   "detail": "Write docs/SELF_REVIEW.md: three reviewers (score 1-10, weaknesses, questions), then fix what can be fixed in paper/docs and list what cannot with reasons.",
+   "acceptance_criteria": [
+    "SELF_REVIEW.md has 3 reviews and a 'not fixed and why' section",
+    "each fixed item points to the commit"
+   ],
+   "depends_on": [
+    "Build LaTeX paper and Vietnamese Word report from generated data"
+   ],
+   "goal_link": "criterion 5"
+  },
+  {
+   "title": "Evaluate confirmation readiness without opening test",
+   "priority": "P3",
+   "detail": "Run `python scripts/v3/preflight.py --out results/v3/<fresh-readiness-id>`. If cohort/N_power/gate locks are still null or song IDs unverified, record BLOCKED with evidence and do NOT execute confirmation. Only if every lock legitimately exists per PREREGISTRATION may a confirmation run be planned (human-approved via inbox first).",
+   "acceptance_criteria": [
+    "fresh readiness dir with run.json and exit status",
+    "PROGRESS/rubric_status updated to match",
+    "no test audio read when blocked"
+   ],
+   "depends_on": [
+    "Write BLOCKERS human-action list for cohort and GPU"
+   ],
+   "goal_link": "criterion 9"
+  },
+  {
+   "title": "Final report with honest rubric table and PR description",
+   "priority": "P3",
+   "detail": "Run final_check (full and --fast) and write the final PROGRESS entry and update draft PR #1 description: commit hash, rubric table, files changed, what really ran (durations), what did NOT run, CHƯA DONE unless real ALL PASS with CI green.",
+   "acceptance_criteria": [
+    "PROGRESS entry in fixed format with hash and real exit codes",
+    "PR #1 description updated, still draft",
+    "no ALL PASS claim unless final_check printed it"
+   ],
+   "depends_on": [
+    "Evaluate confirmation readiness without opening test",
+    "Write SELF_REVIEW with three hostile reviewers and fix",
+    "Investigate silent keyboards stem and demo verification",
+    "Prepare one-command GPU runbook for human"
+   ],
+   "goal_link": "criterion 10"
+  }
+ ]
+}

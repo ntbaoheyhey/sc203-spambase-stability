@@ -1,0 +1,75 @@
+{
+  "commit": "d31d04764d544b8573ebcfe44733fda79863bb74",
+  "seed": null,
+  "command": "make test; CPU metadata preflight and inherited evidence export",
+  "kind": "T016_precommit_CPU_verification",
+  "status": "completed",
+  "started_utc": "2026-11-02T15:38:19.101349+00:00",
+  "hardware": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "ruff": "0.17.3",
+    "torch": "2.8.0",
+    "nara-wpe": "0.0.11"
+  },
+  "working_tree_dirty": true,
+  "paths": [
+    "results/v3/t016-precommit-20261102T1539Z"
+  ],
+  "elapsed_seconds": 12.533311958992272,
+  "test_consumed": false,
+  "gpu_study": "NOT EXECUTED",
+  "commands": [
+    {
+      "command": [
+        "make",
+        "test"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 10.47130066700629,
+      "log": "results/v3/t016-precommit-20261102T1539Z/tests.log"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/v3/preflight.py",
+        "--out",
+        "results/v3/t016-precommit-20261102T1539Z-readiness"
+      ],
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "elapsed_seconds": 1.2979037080076523,
+      "log": "results/v3/t016-precommit-20261102T1539Z/readiness.log"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/v3/study.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.7328483749879524,
+      "log": "results/v3/t016-precommit-20261102T1539Z/help.log"
+    }
+  ],
+  "coverage_percent": 96.4021164021164,
+  "files": {
+    "src/msr_lab/study_outputs.py": "e0d7b5e81220adcf22c9f70a2be40e5f4cf02a256a885e3f6dcc54c5d09483bb",
+    "src/msr_lab/study_selection.py": "69b610dc0d8c249a208a3d60d65285e948e0b93410474875e66461662430fd97",
+    "src/msr_lab/study_locks.py": "816b814070b06d36b8b215188f3a7d1e801d56d30760106b49046991ab19c94b",
+    "src/msr_lab/study_audio.py": "f3cb06d329450205c0831086b5ac317601b483b18c432dd8ee304a36c7a0afb0",
+    "src/msr_lab/study.py": "716a089859cba64ca79a7b83f9d4c9b98c73c1777a65fe3e92f98397ad2ba522",
+    "src/msr_lab/models.py": "50c18a2ac64312bbbfc236fad96f6f7bb84ac29c17fa3ef98ede5569ecd6d4f2",
+    "tests/test_study.py": "c6ac460d49dcc7a6b81c873a573ef4150149a1e52018d16d4cd4e91b3bc640e8",
+    "requirements-v3-gpu.txt": "845e05da19694bf9583eea6bbd1db6aa1f24325f7dae43a35a38392afcbf39c0",
+    "scripts/v3/study.py": "d3ecea8ce5c6bf2c638c65ae5800ecd83fb1abcd27de2f75856c3de4e677f43f"
+  },
+  "ended_utc": "2026-11-02T15:38:31.626450+00:00"
+}

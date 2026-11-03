@@ -1,0 +1,48 @@
+{
+  "confirmation_open": false,
+  "test_consumed_by_this_command": false,
+  "checks": [
+    {
+      "id": "protocol",
+      "status": "PASS",
+      "reason": "Committed protocol/config unchanged=True; family16=True; commit=8b32cdd282e226f8d75005e27546ea5e1922d02e"
+    },
+    {
+      "id": "cohort_lock",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "gate_lock",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "metric_tool_lock",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "device_lock",
+      "status": "BLOCKED",
+      "reason": "Required lock is null"
+    },
+    {
+      "id": "power",
+      "status": "BLOCKED",
+      "reason": "N_power=None; no verified-song, all-endpoint power receipt accepted yet"
+    },
+    {
+      "id": "gpu",
+      "status": "BLOCKED",
+      "reason": "CUDA available=False; MPS is not CUDA"
+    },
+    {
+      "id": "confirmation_runner",
+      "status": "BLOCKED",
+      "reason": "No implemented v3 confirmatory executor/lock validator; legacy resumable runner is forbidden for v3 confirmation"
+    }
+  ],
+  "config_sha256": "fa8ba23b59395725c1db72b5ea9fd8d4d8f0e4fde9951cee12ca7ae10deb98ef",
+  "scope": "metadata/software readiness only, no audio read"
+}
