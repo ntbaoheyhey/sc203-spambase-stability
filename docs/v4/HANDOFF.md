@@ -4,6 +4,14 @@
 
 Người dùng đã làm rõ A/A* là rank venue xuất bản của **paper gốc**, không phải nơi nhóm dự định nộp bài. Khuyến nghị H2/target ICME ban đầu đã supersede; xem AMENDMENT_PAPER_FIRST.md và snapshots trong superseded/. Không có model experiment nào chạy dưới plan cũ.
 
+## Cập nhật dataset theo TA — 03/11/2026, 21:40 ICT
+
+Người dùng gửi góp ý TA: không dùng MUSDB để train; tìm dataset gần domain SonicMaster. Xem [DATASET_FOLLOWUP_20261103.md](DATASET_FOLLOWUP_20261103.md). **Các mô tả MUSDB86/14train/val trong kế hoạch cũ không còn là phương án để thực thi.** Chưa chốt train dataset/subset mới; khuyến nghị subset song-disjoint của SonicMaster official train trước, MTG-Jamendo để tạo thêm paired data khi cần, FMA/DeepAFx là external-evaluation candidates có điều kiện. Không train/tuning trên MUSDB trong phương án tiếp theo.
+
+Đã mở nguồn chính thức: SonicMaster paper/card, MTG-Jamendo/Zenodo và code mastering, FMA paper/README, DeepAFx paper/downloader, JamendoMaxCaps paper/card, SigSep/MedleyDB. Có căn cứ cần chỉnh diễn đạt: không được khẳng định toàn bộ MUSDB chưa mastering; SigSep tutorial ghi mastered với DAW. Tất cả dataset counts/sizes là metadata hoặc REPORTED, chưa tải/đo audio; corpus quality/overlap và subset budget chưa audit. Budget92GPU-h của plan MUSDB cần tính lại nếu đổi data. Main bibliography47 và SOTA118 không bổ sung score rows trong lượt này.
+
+Artifacts mới: DATASET_FOLLOWUP_20261103.md và hai source-access receipts dataset_followup_20261103_web.json/extra.json; append16queries vào search_log.csv. Hai shell failures mới: exit2 do thiếu text cache và exit1 do quoting script validation, đã log và sửa; HTTP404/403 và arXiv lookup không liên quan đã loại và ghi receipts. Không chạy model/test mới. FILE_MANIFEST.csv có thay đổi từ trước lượt này (xóa dòng TA_APPROVAL_BRIEF); giữ nguyên, không stage thay đổi đó.
+
 ## Checkpoint heartbeat — 2026-11-03T02:57:05.402358+07:00
 
 [VERIFIED] Trigger UTC 2026-11-02T19:45:39.535Z; kiểm tra trên nhánh research-v4-rescope tại commit 123f3be5f0f7cade71577f237ddd69e7c695b689. Worktree sạch trước checkpoint, không có tiến trình fetch/smoke/test SC203 đang chạy. Counts giữ nguyên: 47 tài liệu verified, 118 score rows REPORTED, 0 model runs thật; không có command failure mới. Đã cập nhật handoff và xóa lịch định kỳ vì phase được giao đã hoàn tất, bước tiếp theo cần nhóm duyệt paper/đề tài, download/VAE và ngân sách GPU. Không chạy baseline, training hoặc tải dữ liệu/checkpoint. Đây không phải tuyên bố nghiên cứu hoàn tất.
@@ -77,7 +85,7 @@ Cả hai dưới30giâyCPU;4synthetic items,1artificial step mỗi run. Failed r
 
 Recall kiểm tra hashes/config/manifest/artifacts. Published SonicMaster Table3p8 đã kiểm trực quan; CSV/bib/source-key/topic minimum/YAML budget checks pass. Full-branch git diff --check pass sau normalize whitespace của source snapshots v4 mới.
 
-## Lịch sử command nonzero (10), không che lỗi
+## Lịch sử command nonzero (12), không che lỗi
 
 1. Initial git fetch + show-ref origin/orchestrator-sc203: exit128, chưa tạo tracking ref; explicit refspec fetch đã sửa trước tạo worktree.
 2. Inline Python metadata inspection: exit1 UnicodeDecodeError ở scholarly response; response không dùng làm evidence, metadata còn lại đọc riêng.
@@ -90,6 +98,10 @@ Recall kiểm tra hashes/config/manifest/artifacts. Published SonicMaster Table3
 
 9. Lượt tổng hợp gửi TA ngày 03/11/2026: `rg --files -g AGENTS.md` trả exit1 vì không có match, khiến chuỗi đọc tài liệu dừng. Đã đọc lại bằng lệnh riêng exit0; không phải lỗi test.
 10. Inline Python cập nhật handoff/manifest/ledger trả exit1 SyntaxError do literal backslash-n; script chưa thực thi. Chuyển sang script multiline và ghi cả hai nonzero commands.
+
+11. Lượt tìm dataset tối03/11/2026: đọc text cache SonicMaster không tồn tại, rg exit2; đã dùng primary HTML và metadata thay thế.
+
+12. Script validation inline trả exit1 SyntaxError do literal backslash-n; chạy lại script multiline và xác minh receipts/search rows thành công.
 
 Chi tiết argv/errors/resolution ở session/command_errors.jsonl; successful command ledger riêng. Source failures gồm IEEE420/202empty, guessed HF validation401, SemanticScholar429, SCImago/ACM403, guessed PMLR PDF404 (đã mở đúng PDF từ actual landing-page link). Browser challenges/empty content không là verified paper. access.jsonl/web receipts giữ từng URL/UTC/status.
 

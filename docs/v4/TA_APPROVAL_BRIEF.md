@@ -1,5 +1,7 @@
 # SC203 — Bản tổng hợp xin TA duyệt paper và đề tài
 
+**Cập nhật sau góp ý TA tối03/11/2026:** phần train/validation trên MUSDB trong bản này đã được rút khỏi phương án tiếp theo; MUSDB chỉ còn là ứng viên đánh giá bổ sung. Xem [dataset follow-up](DATASET_FOLLOWUP_20261103.md) trước khi gửi bản này hoặc chạy. Train dataset/subset và budget mới chưa chốt; không suy ra đã được duyệt chạy.
+
 Ngày tổng hợp: **03/11/2026 (Asia/Ho_Chi_Minh)**. Trạng thái: đề xuất để duyệt, **chưa chạy baseline, training hoặc HPO thật**.
 
 Nhóm hiểu yêu cầu là **chọn paper gốc đã xuất bản tại venue A/A*, có baseline mạnh và còn hạn chế có thể cải thiện**, sau đó mới xây dựng đề tài. Rank dưới đây là rank venue của paper gốc; không phải cam kết về venue nộp bài của nhóm.
