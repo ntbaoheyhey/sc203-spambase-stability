@@ -8,6 +8,12 @@ Người dùng đã làm rõ A/A* là rank venue xuất bản của **paper gố
 
 [VERIFIED] Trigger UTC 2026-11-02T19:45:39.535Z; kiểm tra trên nhánh research-v4-rescope tại commit 123f3be5f0f7cade71577f237ddd69e7c695b689. Worktree sạch trước checkpoint, không có tiến trình fetch/smoke/test SC203 đang chạy. Counts giữ nguyên: 47 tài liệu verified, 118 score rows REPORTED, 0 model runs thật; không có command failure mới. Đã cập nhật handoff và xóa lịch định kỳ vì phase được giao đã hoàn tất, bước tiếp theo cần nhóm duyệt paper/đề tài, download/VAE và ngân sách GPU. Không chạy baseline, training hoặc tải dữ liệu/checkpoint. Đây không phải tuyên bố nghiên cứu hoàn tất.
 
+## Bản gửi TA — 2026-11-03T10:52:02.306231+07:00
+
+[VERIFIED] Đã tổng hợp [TA_APPROVAL_BRIEF.md](TA_APPROVAL_BRIEF.md) theo yêu cầu mới: link paper/rank/code/checkpoint/dataset, input/output, gap, protocol, đầu ra và các quyết định xin TA duyệt. Nội dung dùng lại evidence đã xác minh; không mở rộng search hoặc chạy model/test mới. Bản này ghi rõ số paper là REPORTED, head/gain/budget là ASSUMED; phân biệt train/eval reference với inference input, và MUSDB extension với paper headline protocol. Repo private: gửi file/nội dung nếu TA chưa có quyền đọc, không đổi permissions.
+
+Base của lượt tổng hợp là commit `f583a075a0c400e933a9b8b1e294178adeea71e0`, nhánh `research-v4-rescope`. **Trạng thái mới kiểm chứng trên GitHub:** PR #3 đã MERGED vào `orchestrator-sc203` lúc `2026-11-03T03:40:20Z`, merge commit `f7a63a1fab1276510002206b63bbbbbefe11b533`; không còn draft như checkpoint trước. Lượt này không thực hiện merge, chỉ cập nhật tài liệu v4 và ledger/manifest trên nhánh được phép; code, smoke và kết quả cũ không đổi. Lượt này có hai command nonzero: rg no-match và inline Python quoting; đã xử lý và ghi ledger. Bước tiếp theo vẫn là nhóm/TA duyệt proposal, protocol, dependency/download và GPU budget; chưa chạy baseline. GitHub receipt có trong session/commands.jsonl.
+
 ## Đọc trước
 
 1. PAPER_SELECTION.md — publication/rank evidence, so finalists, baseline/gap/compute.
@@ -33,7 +39,7 @@ Người dùng đã làm rõ A/A* là rank venue xuất bản của **paper gố
 
 ## Git, automation và bảo toàn
 
-Worktree: /Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v4-rescope. Branch research-v4-rescope tạo từ origin/orchestrator-sc203 tại3a77b8370c8bd00d2b4b1beffd87bcf1a7bd27a3. [Draft PR#3](https://github.com/ntbaoheyhey/sc203-spambase-stability/pull/3) vào orchestrator-sc203; không merge/main/force-push/publish public. Implementation SHA9ab323406dffff316f73a12f0bc602e1cc007426 là SHA trong smoke records; revision sau đó chỉ research/docs/evidence.
+Worktree: /Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v4-rescope. Branch research-v4-rescope tạo từ origin/orchestrator-sc203 tại3a77b8370c8bd00d2b4b1beffd87bcf1a7bd27a3. [PR#3](https://github.com/ntbaoheyhey/sc203-spambase-stability/pull/3) từng được tạo draft vào orchestrator-sc203; kiểm tra mới ngày03/11/2026 cho thấy đã MERGED như receipt trên. Agent không merge trong lượt tổng hợp này; chỉ commit/push research-v4-rescope, không main/force-push/publish public. Implementation SHA9ab323406dffff316f73a12f0bc602e1cc007426 là SHA trong smoke records; revision sau đó chỉ research/docs/evidence.
 
 715 file thuộc results/pilot_*,results/v2,results/v3,demo giữ nguyên hash. Checkout v2/repository có thay đổi v3 chưa commit đã được để nguyên. Raw HTML/PDF cache mới chỉ local trong docs/v4/sources và không commit full papers; relevant metadata/snapshots/access hashes đã giữ.
 
@@ -71,7 +77,7 @@ Cả hai dưới30giâyCPU;4synthetic items,1artificial step mỗi run. Failed r
 
 Recall kiểm tra hashes/config/manifest/artifacts. Published SonicMaster Table3p8 đã kiểm trực quan; CSV/bib/source-key/topic minimum/YAML budget checks pass. Full-branch git diff --check pass sau normalize whitespace của source snapshots v4 mới.
 
-## Mọi command failures (8), không che lỗi
+## Lịch sử command nonzero (10), không che lỗi
 
 1. Initial git fetch + show-ref origin/orchestrator-sc203: exit128, chưa tạo tracking ref; explicit refspec fetch đã sửa trước tạo worktree.
 2. Inline Python metadata inspection: exit1 UnicodeDecodeError ở scholarly response; response không dùng làm evidence, metadata còn lại đọc riêng.
@@ -81,6 +87,9 @@ Recall kiểm tra hashes/config/manifest/artifacts. Published SonicMaster Table3
 6. tools/v4_smoke.py ... --fail-fixture: exit1 có chủ ý; registry failed/traceback được xác minh.
 7. git diff --check origin/orchestrator-sc203: exit2 trailing whitespace ở source snapshots/BibTeX EOF; normalize chỉ v4 mới, sửa generator, rerun pass.
 8. git rev-parse HEAD origin/research-v4-rescope: exit128 vì restricted fetch refspec không có local tracking ref dù push thành công. git ls-remote origin refs/heads/research-v4-rescope xác minh remote SHA; final verification dùng direct remote ref.
+
+9. Lượt tổng hợp gửi TA ngày 03/11/2026: `rg --files -g AGENTS.md` trả exit1 vì không có match, khiến chuỗi đọc tài liệu dừng. Đã đọc lại bằng lệnh riêng exit0; không phải lỗi test.
+10. Inline Python cập nhật handoff/manifest/ledger trả exit1 SyntaxError do literal backslash-n; script chưa thực thi. Chuyển sang script multiline và ghi cả hai nonzero commands.
 
 Chi tiết argv/errors/resolution ở session/command_errors.jsonl; successful command ledger riêng. Source failures gồm IEEE420/202empty, guessed HF validation401, SemanticScholar429, SCImago/ACM403, guessed PMLR PDF404 (đã mở đúng PDF từ actual landing-page link). Browser challenges/empty content không là verified paper. access.jsonl/web receipts giữ từng URL/UTC/status.
 
