@@ -1,6 +1,7 @@
 """Development evaluation, scalar control selection and source-level summaries."""
 
 from pathlib import Path
+import time
 import numpy as np
 import torch
 from .common import (
@@ -29,6 +30,7 @@ def evaluate(
     device="cuda:0",
     alphas=(0, 0.25, 0.5, 0.75, 1),
     final_lock=None,
+    heartbeat=None,
 ):
     if split == "test":
         from .final import validate_lock
@@ -105,7 +107,9 @@ def evaluate(
         }
         for alpha in alphas:
             methods[f"blend_{alpha:g}"] = x + alpha * (y - x)
+        timings = {}
         for name, (model, cfg) in heads.items():
+            started = time.perf_counter()
             tensor = lambda v: torch.from_numpy(v).unsqueeze(0).to(device)
             methods[name] = (
                 infer_chunks(
@@ -119,11 +123,14 @@ def evaluate(
                 .cpu()
                 .numpy()
             )
+            timings[name] = time.perf_counter() - started
         record = {
             "id": row["id"],
             "source_id": row["source_id"],
             "group": row["group"],
             "specifics": row["specifics"],
+            "head_seconds": timings,
+            "evaluated_seconds": n / 44100,
             "methods": {
                 name: scores(pred, target, row) for name, pred in methods.items()
             },
@@ -157,6 +164,8 @@ def evaluate(
             }
         )
         write_json(out / "progress.json", {"records": records, "noop": noop})
+        if heartbeat is not None:
+            heartbeat()
         print(f"evaluate {split}: {len(records)}/{len(rows)}", flush=True)
     write_jsonl(out / "scores.jsonl", records)
     write_jsonl(out / "noop.jsonl", noop)
@@ -175,6 +184,19 @@ def evaluate(
             "constraint_met": ok,
             "attributes": attributes,
             "n_sources": len(source_values),
+            "parameters": sum(p.numel() for p in heads[method][0].parameters())
+            if method in heads
+            else 0,
+            "mean_head_rtf": float(
+                np.mean(
+                    [
+                        r["head_seconds"][method] / r["evaluated_seconds"]
+                        for r in records
+                    ]
+                )
+            )
+            if method in heads
+            else None,
         }
     feasible_blends = [
         m for m in summary if m.startswith("blend_") and summary[m]["constraint_met"]
@@ -184,6 +206,8 @@ def evaluate(
         if feasible_blends
         else None
     )
+    if split == "test":
+        best = final_lock["scalar_blend"]
     write_json(
         out / "summary.json",
         {
@@ -192,12 +216,18 @@ def evaluate(
             "methods": summary,
             "selected_scalar_blend": best,
             "selection_valid": best is not None,
+            "selection_source": "locked_validation"
+            if split == "test"
+            else "validation",
             "checkpoint_sha256": checkpoint_hashes,
             "code_sha256": source_digest(),
             "baseline_settings": settings,
             "metric_config": METRIC_CONFIG,
         },
     )
+    from .analysis import diagnostics
+
+    write_json(out / "diagnostics.json", diagnostics(records, noop))
     return summary
 
 
@@ -259,8 +289,22 @@ def multiseed_statistics(score_file, blend):
         running = max(running, min(1, (3 - rank) * family[key]["p_unadjusted"]))
         family[key]["p_holm"] = running
     ok, attributes = retained_constraint(averaged, "refiner")
+    from .analysis import mean_by_source
+
+    seed_means = {
+        kind: [mean_by_source(records, kind + suffix, "mel_ssim") for suffix in seeds]
+        for kind in ["refiner", "no_preservation"]
+    }
     return {
         "status": "completed",
+        "seed_sensitivity": {
+            kind: {
+                "means": values,
+                "sample_sd": float(np.std(values, ddof=1)),
+                "range": [min(values), max(values)],
+            }
+            for kind, values in seed_means.items()
+        },
         "seeds": [203, 1203, 2203],
         "comparisons": family,
         "restoration_constraint_met": ok,

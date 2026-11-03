@@ -36,8 +36,16 @@ def create_lock(manifest, validation_summary, checkpoints, out):
         raise ValueError(
             "No valid restoration-constrained scalar control; amend protocol before test"
         )
-    if not {"refiner", "no_preservation"} <= set(checkpoints):
-        raise ValueError("Missing prespecified comparison")
+    starter = {"refiner", "no_preservation"}
+    campaign = {
+        name + suffix
+        for name in ["refiner", "no_preservation", "no_prompt"]
+        for suffix in ["", "_s1203", "_s2203"]
+    }
+    if set(checkpoints) not in (starter, campaign):
+        raise ValueError(
+            "Expected either two starter checkpoints or the complete nine-checkpoint campaign"
+        )
     hashes = {n: sha(p) for n, p in checkpoints.items()}
     if summary["checkpoint_sha256"] != hashes:
         raise ValueError("Unvalidated checkpoint")

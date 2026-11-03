@@ -70,6 +70,7 @@ PY = '/kaggle/temp/sc203_env/bin/python'
 os.environ['PYTHONPATH'] = str(CODE/'src')
 RUN = Path('/kaggle/temp/sc203_run')
 # Choose before the first download: starter=64/16/32, research=128/128/128.
+# Research is recommended for the main study; starter validation misses some attributes.
 # Keep the same profile across sessions. Do not open starter test if planning research.
 PROFILE = 'starter'
 RUN.mkdir(parents=True,exist_ok=True)
@@ -159,7 +160,7 @@ assert all(proc.returncode == 0 for proc,_ in jobs), 'Read train.log / no_preser
             "run('evaluate','--out',RUN/'validation','--checkpoint',RUN/'train/latest.pt','--no-preservation',RUN/'no_preservation/latest.pt')\nprint((RUN/'validation/summary.json').read_text())"
         ),
         md(
-            "## Lưu kết quả phát triển\nNhóm xem validation và calibration. Chạy campaign nhiều seed/HPO trong runbook trước khi coi kết quả là nghiên cứu cuối. Notebook 03 chỉ là một batch đánh giá của bản starter đã khóa."
+            "## Lưu kết quả phát triển\nNhóm xem validation và calibration. Chạy campaign nhiều seed/HPO trong runbook trước khi coi kết quả là nghiên cứu cuối. Notebook 03 mặc định yêu cầu campaign 3 seed; chỉ chọn starter khi chủ động làm nghiên cứu giới hạn."
         ),
         export,
     ],
@@ -171,7 +172,7 @@ save(
         setup,
         restore,
         md(
-            "## Khóa trước khi mở test\nChỉ chạy sau khi đã chốt thiết kế bằng validation. Bộ hiện tại khóa một seed và một tập con: kết quả là exploratory. Không sửa tham số rồi chạy lại cùng test để lựa chọn. Giữ `TEST_CONSUMPTION.json` qua mọi lần resume."
+            "## Khóa trước khi mở test\nChỉ chạy sau khi đã chốt thiết kế bằng validation. Mặc định khóa đầy đủ 9 checkpoint của campaign 3 seed; scope starter chỉ có một seed. Cả hai đều là tập con exploratory. Không sửa tham số rồi chạy lại cùng test để lựa chọn. Giữ `TEST_CONSUMPTION.json` qua mọi lần resume."
         ),
         code("""# Choose scope deliberately. For campaign run notebook 04 BEFORE this notebook.
 FINAL_SCOPE = 'campaign'  # Change to 'starter' only for a deliberately limited final study.
@@ -210,10 +211,10 @@ save(
 campaign('search',24)
 """),
         md(
-            "## Đọc chẩn đoán importance\nfANOVA/PED main effects, 200 bootstrap; báo inconclusive khi dữ liệu/surrogate không đủ. Không tuyên bố pairwise interactions. Nếu bước này báo incomplete, xuất checkpoint trước khi rời phiên."
+            "## Đọc chẩn đoán importance\nfANOVA/PED main effects, 200 bootstrap; báo inconclusive khi dữ liệu/surrogate không đủ. Pairwise surrogate là xấp xỉ partial dependence riêng; xem file pairwise-surrogate.json và điều kiện inconclusive. Nếu bước này báo incomplete, xuất checkpoint trước khi rời phiên."
         ),
         code(
-            "print((RUN/'campaign/selection.json').read_text())\nprint((RUN/'campaign/importance.json').read_text())"
+            "print((RUN/'campaign/selection.json').read_text())\nprint((RUN/'campaign/importance.json').read_text())\nprint('Pairwise:', RUN/'campaign/pairwise-surrogate.json')\nprint('Group stability:', RUN/'campaign/importance-by-group.json')"
         ),
         code(
             "campaign('confirm',18)\nprint((RUN/'campaign/validation/summary.json').read_text())"

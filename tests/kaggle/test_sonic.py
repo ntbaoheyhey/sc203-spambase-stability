@@ -131,6 +131,8 @@ def test_lock_and_consumption_cannot_switch_checkpoint(tmp_path):
         },
     )
     lock = tmp_path / "lock.json"
+    with pytest.raises(ValueError, match="complete nine-checkpoint"):
+        create_lock(manifest, summary, dict(checkpoints, refiner_s1203=str(a)), lock)
     create_lock(manifest, summary, checkpoints, lock)
     open_test(lock, manifest, tmp_path / "campaign", checkpoints)
     open_test(lock, manifest, tmp_path / "campaign", checkpoints)

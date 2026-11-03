@@ -147,6 +147,15 @@ def test_train_resume_validation_lock_test_export(tmp_path, monkeypatch):
     create_lock(manifest, val / "summary.json", heads, lock_path)
     lock = open_test(lock_path, manifest, tmp_path, heads, baseline_settings())
     alpha = float(lock["scalar_blend"].split("_")[1])
+    evaluation_module = importlib.import_module("sonic_refine.evaluate")
+    constraint = evaluation_module.retained_constraint
+
+    def fail_test_blend(records, method):
+        ok, details = constraint(records, method)
+        return (False if method.startswith("blend_") else ok), details
+
+    # A test-side constraint failure must not erase/reselect the validation control.
+    monkeypatch.setattr(evaluation_module, "retained_constraint", fail_test_blend)
     evaluate(
         manifest,
         tmp_path / "audio",
@@ -158,10 +167,16 @@ def test_train_resume_validation_lock_test_export(tmp_path, monkeypatch):
         alphas=(alpha,),
         final_lock=lock,
     )
+    final_summary = read_json(tmp_path / "final/summary.json")
+    assert final_summary["selected_scalar_blend"] == lock["scalar_blend"]
+    assert final_summary["selection_source"] == "locked_validation"
+    assert not final_summary["methods"][lock["scalar_blend"]]["constraint_met"]
+    monkeypatch.setattr(evaluation_module, "retained_constraint", constraint)
     stats = final_statistics(
         tmp_path / "final/scores.jsonl", blend=lock["scalar_blend"]
     )
     assert len(stats["comparisons"]) == 3
+    write_json(tmp_path / "final/statistics.json", stats)
     export = tmp_path / "export.zip"
     subprocess.run(
         [
@@ -187,6 +202,12 @@ def test_train_resume_validation_lock_test_export(tmp_path, monkeypatch):
         [sys.executable, str(ROOT / "scripts/kaggle/report.py"), str(tmp_path)],
         check=True,
         capture_output=True,
+    )
+    assert set(read_json(tmp_path / "report/hypotheses.json")) == {"H1", "H2", "H3"}
+    assert (tmp_path / "report/method-scores.png").stat().st_size > 0
+    assert (
+        "final/statistics.json"
+        in read_json(tmp_path / "report/report-receipt.json")["inputs"]
     )
     restored = tmp_path / "restored"
     command = [

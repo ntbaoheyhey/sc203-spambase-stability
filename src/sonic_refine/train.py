@@ -67,7 +67,16 @@ def get_pair(row, audio_root, cache_root):
     )
 
 
-def train(manifest, audio_root, cache_root, out, config, device="cuda:0", resume=False):
+def train(
+    manifest,
+    audio_root,
+    cache_root,
+    out,
+    config,
+    device="cuda:0",
+    resume=False,
+    heartbeat=None,
+):
     rows = [r for r in read_jsonl(manifest) if r["split"] == "train"]
     validate_rows(rows, {"train"})
     sources = {r["source_id"] for r in rows}
@@ -200,6 +209,8 @@ def train(manifest, audio_root, cache_root, out, config, device="cuda:0", resume
             tmp = out / "latest.tmp"
             torch.save(ck, tmp)
             tmp.replace(out / "latest.pt")
+            if heartbeat is not None:
+                heartbeat()
             print(f"step {step + 1}/{steps}, loss={record['loss']:.5f}", flush=True)
     write_json(
         out / "training.json",

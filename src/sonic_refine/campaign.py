@@ -77,15 +77,20 @@ def run_lane(args):
     campaign = root / "campaign"
     plan = read_json(campaign / f"{args.stage}-plan.json")
     lane = plan["jobs"][args.lane :: args.gpus]
-    elapsed = 0.0
+    # Count every prior job before allowing a retry of an earlier failed job.
+    elapsed = sum(
+        float(read_json(p).get("seconds", 0.0))
+        for job in lane
+        if (p := campaign / args.stage / job["name"] / "job.json").exists()
+    )
     for job in lane:
         folder = campaign / args.stage / job["name"]
         receipt = folder / "job.json"
         prior_seconds = 0.0
+        prev = {}
         if receipt.exists():
             prev = read_json(receipt)
-            prior_seconds = prev["seconds"]
-            elapsed += prior_seconds
+            prior_seconds = float(prev.get("seconds", 0.0))
             if prev["status"] == "completed":
                 if sha(folder / "train/latest.pt") != prev["checkpoint_sha256"]:
                     raise ValueError("Completed campaign checkpoint changed")
@@ -103,8 +108,17 @@ def run_lane(args):
             "config": job["config"],
             "started_utc": now(),
             "status": "running",
+            "seconds": prior_seconds,
+            "attempt": int(prev.get("attempt", 0)) + 1,
+            "time_accounting": "durable heartbeat lower bound after abrupt process death",
         }
         write_json(receipt, record)
+
+        def heartbeat():
+            record["seconds"] = prior_seconds + time.monotonic() - start
+            record["heartbeat_utc"] = now()
+            write_json(receipt, record)
+
         try:
             with run_record(
                 root / "events" / f"campaign-{time.time_ns()}", "campaign_job", job
@@ -117,6 +131,7 @@ def run_lane(args):
                     job["config"],
                     f"cuda:{args.lane}",
                     resume=(folder / "train/lock.json").exists(),
+                    heartbeat=heartbeat,
                 )
                 evaluate(
                     args.manifest,
@@ -125,6 +140,7 @@ def run_lane(args):
                     folder / "validation",
                     {"refiner": checkpoint},
                     device=f"cuda:{args.lane}",
+                    heartbeat=heartbeat,
                 )
             record.update(status="completed", checkpoint_sha256=sha(checkpoint))
         except Exception as exc:
@@ -198,7 +214,13 @@ def run_stage(args):
             "status"
         ] == "completed":
             summary = read_json(folder / "validation/summary.json")
-            completed.append(dict(job, summary=summary))
+            completed.append(
+                dict(
+                    job,
+                    summary=summary,
+                    diagnostics=read_json(folder / "validation/diagnostics.json"),
+                )
+            )
     write_json(
         out / f"{args.stage}-status.json",
         {
@@ -215,13 +237,7 @@ def run_stage(args):
             raise RuntimeError(
                 "Need >=26 completed trials and a feasible candidate; no selection/test unlock"
             )
-        winner = max(
-            valid,
-            key=lambda j: (
-                j["summary"]["methods"]["refiner"]["mean_source_ssim"],
-                -int(j["name"].split("_")[1]),
-            ),
-        )
+        winner = select_winner(valid)
         write_json(
             out / "selection.json",
             {
@@ -229,9 +245,12 @@ def run_stage(args):
                 "winner_config": winner["config"],
                 "feasible": len(valid),
                 "completed": len(completed),
-                "selection": "validation SSIM subject to each attribute retention >=95%",
+                "selection": "validation SSIM subject to attribute retention >=95%; within 0.005 prefer fewer parameters, then lower head RTF, then trial ID",
                 "search_plan_sha256": sha(plan),
                 "manifest_sha256": sha(args.manifest),
+                "prompt_ablation_degenerate": not winner["config"]["head"][
+                    "conditioning"
+                ],
             },
         )
         importance(completed, out / "importance.json")
@@ -255,7 +274,27 @@ def run_stage(args):
         )
 
 
-def importance(completed, path):
+def select_winner(valid):
+    best_score = max(
+        j["summary"]["methods"]["refiner"]["mean_source_ssim"] for j in valid
+    )
+    tied = [
+        j
+        for j in valid
+        if best_score - j["summary"]["methods"]["refiner"]["mean_source_ssim"]
+        <= 0.005 + 1e-12
+    ]
+    return min(
+        tied,
+        key=lambda j: (
+            j["summary"]["methods"]["refiner"]["parameters"],
+            j["summary"]["methods"]["refiner"]["mean_head_rtf"],
+            j["name"],
+        ),
+    )
+
+
+def main_importance(completed, resamples=200):
     """Optuna fANOVA + PED, OOF diagnostic, 200 bootstrap rank uncertainty."""
     import optuna
     from optuna.distributions import FloatDistribution, CategoricalDistribution
@@ -266,12 +305,13 @@ def importance(completed, path):
     )
     from sklearn.ensemble import RandomForestRegressor
     from sklearn.model_selection import KFold, cross_val_predict
-    from sklearn.metrics import r2_score
+    from sklearn.metrics import r2_score, mean_absolute_error
 
     distributions = {k: CategoricalDistribution(v) for k, v in CATEGORIES.items()}
     distributions.update(
         {k: FloatDistribution(lo, hi, log=True) for k, (lo, hi) in LOGS.items()}
     )
+    optuna.logging.set_verbosity(optuna.logging.WARNING)
     study = optuna.create_study(direction="maximize")
     for j in completed:
         study.add_trial(
@@ -282,13 +322,15 @@ def importance(completed, path):
             )
         )
     # Balanced one-hot features for out-of-fold surrogate diagnostics; never training-set R2.
-    import pandas as pd
+    from .interactions import encode
 
-    frame = pd.DataFrame([j["params"] for j in completed])
-    for key in LOGS:
-        frame[key] = np.log(frame[key])
-    x = pd.get_dummies(frame, columns=list(CATEGORIES)).to_numpy(dtype=float)
+    x = encode([j["params"] for j in completed], CATEGORIES, LOGS)
     y = np.array([t.value for t in study.trials])
+    if len(y) < 5 or np.ptp(y) <= 1e-15:
+        return {
+            "interpretation": "inconclusive",
+            "reason": "too few trials or constant objective",
+        }
     model = RandomForestRegressor(
         n_estimators=64, max_depth=16, random_state=4203, n_jobs=1
     )
@@ -307,7 +349,7 @@ def importance(completed, path):
     samples = {k: [] for k in distributions}
     failures = 0
     optuna.logging.set_verbosity(optuna.logging.WARNING)
-    for _ in range(200):
+    for _ in range(resamples):
         boot = optuna.create_study(direction="maximize")
         for index in rng.integers(0, len(study.trials), size=len(study.trials)):
             boot.add_trial(study.trials[int(index)])
@@ -319,7 +361,8 @@ def importance(completed, path):
                 ),
             )
             for key in samples:
-                samples[key].append(values.get(key, 0.0))
+                if key in values:
+                    samples[key].append(values[key])
         except (ValueError, RuntimeError):
             failures += 1
     counts = {
@@ -330,27 +373,89 @@ def importance(completed, path):
         len(completed) >= 26
         and r2 >= 0.3
         and min(n for c in counts.values() for n in c.values()) >= 5
-        and failures <= 20
+        and failures <= 0.1 * resamples
+        and min(map(len, samples.values())) >= 0.9 * resamples
     )
-    write_json(
-        path,
-        {
-            "fANOVA": fanova,
-            "PED_ANOVA": ped,
-            "oof_r2": r2,
-            "category_counts": counts,
-            "bootstrap_resamples": 200,
-            "bootstrap_failures": failures,
-            "fANOVA_ci95": {
-                k: np.quantile(v, [0.025, 0.975]).tolist() if v else None
-                for k, v in samples.items()
-            },
-            "interpretation": "exploratory_main_effects"
-            if reliable
-            else "inconclusive",
-            "objective": "raw validation SSIM; constraint feasibility reported separately",
-            "pairwise_interactions": "not estimated; Optuna public fANOVA interface reports main effects only",
+    return {
+        "fANOVA": fanova,
+        "PED_ANOVA": ped,
+        "oof_r2": r2,
+        "oof_mae": float(mean_absolute_error(y, pred)),
+        "category_counts": counts,
+        "feasibility_by_category": {
+            k: {
+                str(v): sum(
+                    j["params"][k] == v
+                    and j["summary"]["methods"]["refiner"]["constraint_met"]
+                    for j in completed
+                )
+                for v in choices
+            }
+            for k, choices in CATEGORIES.items()
         },
+        "bootstrap_resamples": resamples,
+        "bootstrap_valid_by_parameter": {k: len(v) for k, v in samples.items()},
+        "bootstrap_failures": failures,
+        "fANOVA_ci95": {
+            k: np.quantile(v, [0.025, 0.975]).tolist() if v else None
+            for k, v in samples.items()
+        },
+        "interpretation": "exploratory_main_effects" if reliable else "inconclusive",
+        "objective": "raw validation SSIM; constraint feasibility reported separately",
+        "pairwise_interactions": "see pairwise-surrogate.json; separate approximate estimator",
+    }
+
+
+def importance(completed, path, resamples=200):
+    from .interactions import pairwise_analysis
+    from scipy.stats import spearmanr
+
+    overall = main_importance(completed, resamples)
+    write_json(path, overall)
+    reliable = overall["interpretation"] == "exploratory_main_effects"
+    write_json(
+        Path(path).with_name("pairwise-surrogate.json"),
+        pairwise_analysis(completed, CATEGORIES, LOGS, reliable, resamples),
+    )
+    groups = sorted(
+        set.intersection(*(set(j["diagnostics"]["by_group"]) for j in completed))
+    )
+    results = {}
+    for group in groups:
+        subset = [
+            dict(j, summary={"methods": j["diagnostics"]["by_group"][group]})
+            for j in completed
+        ]
+        results[group] = main_importance(subset, resamples)
+    stability = {}
+    from itertools import combinations
+
+    for a, b in combinations(groups, 2):
+        av, bv = results[a].get("fANOVA", {}), results[b].get("fANOVA", {})
+        keys = sorted(set(av) & set(bv))
+        if not keys:
+            stability[a + " vs " + b] = {"interpretation": "inconclusive"}
+            continue
+        correlation = float(
+            spearmanr([av[k] for k in keys], [bv[k] for k in keys]).statistic
+        )
+        stability[a + " vs " + b] = {
+            "spearman": correlation if np.isfinite(correlation) else None,
+            "top3_overlap": len(
+                set(sorted(av, key=av.get, reverse=True)[:3])
+                & set(sorted(bv, key=bv.get, reverse=True)[:3])
+            ),
+            "interpretation": "exploratory"
+            if all(
+                results[g]["interpretation"] == "exploratory_main_effects"
+                for g in [a, b]
+            )
+            else "inconclusive",
+            "uncertainty": "See paired trial-bootstrap intervals per group; rank correlation is descriptive only",
+        }
+    write_json(
+        Path(path).with_name("importance-by-group.json"),
+        {"groups": results, "stability": stability},
     )
 
 

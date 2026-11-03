@@ -2,7 +2,7 @@
 
 Bộ chuẩn bị cho **Selective Residual Refinement for Content-Preserving Music Restoration with Frozen SonicMaster**. Đề tài và việc dùng dataset chính thức đã được nhóm xác nhận. Phần cần làm tiếp là chạy trên Kaggle và phân tích kết quả thực tế.
 
-**Chưa có kết quả SonicMaster trên GPU.** Kiểm tra CPU/synthetic, import vendor và một cặp audio train đã được thực hiện; chúng không chứng minh chất lượng mô hình hoặc fit T4. Xem `VALIDATION.md` và `validation_receipt.json`.
+**Chưa có kết quả SonicMaster trên GPU.** Kiểm tra CPU/synthetic, import vendor và một cặp audio train đã được thực hiện; chúng không chứng minh chất lượng mô hình hoặc fit T4. Xem `VALIDATION.md` và `validation_receipt.json`. Đọc nhanh: `START_HERE.md`; bản nháp phương pháp: `METHODS_DRAFT.md`.
 
 ## Bắt đầu
 
@@ -37,6 +37,8 @@ Trong cell setup notebook 01, biến `PROFILE`:
 | `starter` (mặc định) | 64 | 16 | 32 | Kiểm tra khả năng chạy và đo chi phí |
 | `research` | 128 | 128 | 128 | Campaign tập con cân đối hơn, vẫn không phải toàn benchmark |
 
+**Khuyến nghị nghiên cứu chính: `research`, sau khi calibration cho thấy đủ tài nguyên.** Audit metadata xác nhận validation starter thiếu airy/boom/bright/mic/vocal có trong test; research có đủ 12 attribute ở validation (mỗi loại ≥3 nguồn). Đây chưa phải bảo đảm power. Xem `data_audit/DATA_AUDIT.md`.
+
 Cả hai chọn một mẫu/bài, cân bằng EQ và Dynamics; không lấy hidden clipping, compound degradation hoặc đoạn không đủ 30 giây. Selection dùng hash mã bài/variant, seed 203, không dùng điểm mô hình. Giữ đúng `meta.split` của tác giả: 23.500 bài train / 500 val / 1.000 test. Không lấy validation từ train.
 
 Muốn chuyển từ starter sang research: **chưa được mở test**, dùng run mới với profile research và chạy lại notebook 01. Bộ mẫu hai profile có giao nhau; không coi test của profile mới là test chưa thấy nếu đã xem kết quả profile cũ. Checkpoint head ràng buộc manifest nên không được chuyển sang manifest khác. Không thay đổi profile của thư mục đã có dữ liệu.
@@ -53,15 +55,15 @@ Cache gồm ba waveform float32 (baseline, VAE roundtrip, clean/no-op) và hai e
 - Input, frozen, VAE roundtrip, 5 scalar blend và head/ablations được chấm song song trên validation. Mel-SSIM dùng recipe chính thức; attribute báo riêng, không gộp các đơn vị không tương thích.
 - Giữ ≥95% lợi ích restoration **từng attribute** so với input. Baseline không cải thiện một attribute thì ratio là undefined và gate không đạt. Không có scalar control hợp lệ ⇒ không mở test; cần xem lại thiết kế trên development và ghi amendment.
 - Source bootstrap 10.000 lần, Wilcoxon hai phía + Holm cho ba so sánh. Multi-seed lấy trung bình metric theo seed trên mỗi bài rồi bootstrap theo bài; không nhân cỡ mẫu lên ba lần và không coi đó là audio ensemble.
-- Báo cáo `report/REPORT.md`, CSV và raw JSON sinh từ dữ liệu chạy. Không tạo điểm giả, không điền số paper vào kết quả nhóm.
+- Báo cáo `report/REPORT.md`, bảng CSV, biểu đồ phương pháp, diagnostics EQ/Dynamics/no-op, danh sách 10 delta thấp nhất và quyết định H1–H3 sinh từ dữ liệu chạy. Không tạo điểm giả, không điền số paper vào kết quả nhóm.
 
 ## Campaign và ngân sách
 
-32 trial cố định: Sobol cho 4 biến log, categorical cân bằng độc lập; không pruning và không thay trial lỗi bằng draw khác. Mỗi trial 1.000 update, batch 2, crop 2 hoặc 4 giây. Ứng viên chọn bằng SSIM validation trong nhóm đạt constraint; tối thiểu 26 trial hoàn thành. Trial lỗi giữ traceback; chỉ resume cùng cấu hình. Seed 203 trong search.
+32 trial cố định: Sobol cho 4 biến log, categorical cân bằng độc lập; không pruning và không thay trial lỗi bằng draw khác. Mỗi trial 1.000 update, batch 2, crop 2 hoặc 4 giây. Ứng viên chọn bằng SSIM validation trong nhóm đạt constraint; trong khoảng 0,005 so với điểm tốt nhất ưu tiên ít tham số, rồi head RTF thấp hơn, rồi trial ID; tối thiểu 26 trial hoàn thành. Trial lỗi giữ traceback; chỉ resume cùng cấu hình. Seed 203 trong search.
 
 Confirmation: seed 203/1203/2203, mỗi seed chạy winner, bỏ identity loss, bỏ prompt. Nếu winner vốn tắt prompt thì no_prompt trùng cấu hình; phải báo là đối chứng suy biến, không diễn giải thành tác dụng của prompt.
 
-fANOVA và PED-ANOVA ở public Optuna API là **main effects**. Có 200 bootstrap CI, OOF R² và category counts. Khi R²<0,3, <26 trial, <5 quan sát/category hoặc bootstrap lỗi quá nhiều, báo `inconclusive`. Không triển khai/khẳng định pairwise interactions trong bản này. Importance chấm raw validation SSIM, feasibility được báo riêng.
+fANOVA và PED-ANOVA ở public Optuna API là **main effects**. Có 200 bootstrap CI, OOF R² và category counts. Khi R²<0,3, <26 trial, <5 quan sát/category hoặc bootstrap lỗi quá nhiều, báo `inconclusive`. Có thêm 45 cặp tương tác bằng double-centered partial dependence surrogate (xấp xỉ riêng, không phải exact tree fANOVA), 200 bootstrap CI/top-3 frequency; chi tiết trong `METHODS_DRAFT.md`. Main effects cũng được fit riêng EQ/Dynamics để kiểm độ ổn định. Importance chấm raw validation SSIM, feasibility được báo riêng.
 
 Notebook 04 có envelope 24 GPU-giờ cho search, 18 cho confirmation, **không phải thời gian đã đo hoặc bảo đảm quota đủ**. Runner dừng giữa các job khi lane hết budget; job đang chạy có thể vượt mốc. Hai T4 chạy 1 giờ tương đương khoảng 2 GPU-giờ. Dùng calibration và `train.log` để dự toán; quota Kaggle do tài khoản hiển thị. Budget đã ghi trong plan; đổi budget cần amendment có ghi nhận, không tự sửa trial plan để tiếp tục im lặng.
 
@@ -85,3 +87,12 @@ Các lệnh CLI tương ứng có trong notebook. Mọi kết quả mới ở `s
 4. Cả nhóm chốt thiết kế, chạy một batch test, dùng báo cáo tự sinh để viết phương pháp/kết quả và nêu giới hạn.
 
 Nguồn, revision và giấy phép nằm trong `THIRD_PARTY.md`; protocol cập nhật ở `AMENDMENT.md`. Chưa có FAD-CLAP/Audiobox PQ, listening study, kết luận novelty hoặc kết quả tái lập toàn paper. Những phần này không được suy ra từ bộ test phần mềm.
+
+## Tài liệu nhóm có thể dùng ngay
+
+- `START_HERE.md`: thứ tự việc cần làm và những phần đã hoàn tất.
+- `METHODS_DRAFT.md`: bản nháp phương pháp và khung kết quả, chưa có điểm GPU.
+- `data_audit/DATA_AUDIT.md`: kiểm kê toàn metadata, coverage từng profile và giao nhau giữa profile.
+- `PROGRESS.md`: tiến độ đã kiểm chứng và phần còn chờ Kaggle.
+
+Bản cập nhật 04/11 thay code digest của gói 03/11; dùng gói mới cho run mới. Nếu đã có cache/checkpoint từ bản cũ, giữ export cũ; runner cố ý không cho trộn hai code digest. Không ghi đè history hoặc tắt kiểm hash để tiếp tục.

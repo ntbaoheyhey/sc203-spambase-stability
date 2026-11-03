@@ -18,7 +18,8 @@ BAND_MAP = {
 }
 
 METRIC_CONFIG = {
-    "version": 1,
+    "version": 2,
+    "rank_biserial": "signed_rank_ties_average_zeros_removed",
     "sr": 44100,
     "mel_bins": 128,
     "n_fft": 2048,
@@ -124,23 +125,41 @@ def retained_constraint(records, method, epsilon=1e-8):
     return feasible, details
 
 
-def paired_summary(records, method, control, seed=3203, resamples=10000):
+def paired_summary(
+    records,
+    method,
+    control,
+    seed=3203,
+    resamples=10000,
+    metric="mel_ssim",
+    higher_is_better=True,
+):
     by_source = {}
     for r in records:
-        d = r["methods"][method]["mel_ssim"] - r["methods"][control]["mel_ssim"]
+        d = r["methods"][method][metric] - r["methods"][control][metric]
+        if not higher_is_better:
+            d = -d
         by_source.setdefault(r["source_id"], []).append(d)
     x = np.array([np.mean(v) for v in by_source.values()])
     if not len(x):
         raise ValueError("No paired sources")
     rng = np.random.default_rng(seed)
-    means = np.array(
-        [rng.choice(x, len(x), replace=True).mean() for _ in range(resamples)]
+    means = rng.choice(x, size=(resamples, len(x)), replace=True).mean(1)
+    from scipy.stats import wilcoxon, rankdata
+
+    nonzero = x[x != 0]
+    ranks = rankdata(np.abs(nonzero))
+    effect = (
+        float(np.sum(ranks * np.sign(nonzero)) / ranks.sum()) if len(nonzero) else None
     )
-    from scipy.stats import wilcoxon
 
     p = 1.0 if np.all(x == 0) else float(wilcoxon(x).pvalue)
     return {
         "n_sources": len(x),
+        "n_nonzero": len(nonzero),
+        "rank_biserial": effect,
+        "metric": metric,
+        "higher_is_better": higher_is_better,
         "mean_delta": float(x.mean()),
         "median_delta": float(np.median(x)),
         "ci95": np.quantile(means, [0.025, 0.975]).tolist(),
