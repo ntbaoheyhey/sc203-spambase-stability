@@ -1,3 +1,5 @@
+> **Cập nhật 03/11/2026:** TA/nhóm đã đồng ý đề tài và chọn official SonicMasterDataset, GPU Kaggle T4 ×2. Nội dung MUSDB/chờ duyệt/ngân sách dưới đây là lịch sử, không dùng để chạy. Protocol và code hiện hành: [Kaggle runbook](../kaggle/README.md), [amendment](../kaggle/AMENDMENT.md).
+
 # Hyperparameter importance — SonicMaster residual refinement
 
 Bản hiện hành theo clarification của TA; thay H2 plan đã lưu trong superseded/. Paper gốc: SonicMaster, ICML2026 A*. Method/head chưa triển khai, chưa training/inference/HPO. Toàn bộ domains của head là **ASSUMED design**, không gán cho paper. Fixed baseline inference lấy từ source/published protocol; kiểm chứng mapping trước reproduction.
