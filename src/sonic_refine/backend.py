@@ -46,6 +46,14 @@ def baseline_settings(steps=10, seed=0, amp=True, include_noop=True):
 
 
 def prepare_assets(out):
+    from .offline_assets import resolve_offline_assets
+
+    offline = resolve_offline_assets()
+    if offline is not None:
+        if sha(offline["checkpoint"]) != CHECKPOINT_SHA:
+            raise ValueError("SonicMaster checkpoint hash mismatch")
+        write_json(Path(out) / "assets.json", offline)
+        return offline
     from huggingface_hub import hf_hub_download, snapshot_download
 
     out = Path(out)

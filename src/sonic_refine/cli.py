@@ -93,15 +93,23 @@ def main():
             raise RuntimeError("Enable GPU T4 x2 in Kaggle Notebook Settings")
         if torch.cuda.device_count() < args.gpus:
             raise RuntimeError("Requested more GPUs than visible")
-        # Check gated config only; no model checkpoint download.
-        from huggingface_hub import hf_hub_download
-        from .common import VAE_REV
+        from .offline_assets import resolve_offline_assets
 
-        hf_hub_download(
-            "stabilityai/stable-audio-open-1.0", "vae/config.json", revision=VAE_REV
-        )
+        offline = resolve_offline_assets()
+        if offline is None:
+            # Check gated config only; no model checkpoint download.
+            from huggingface_hub import hf_hub_download
+            from .common import VAE_REV
+
+            hf_hub_download(
+                "stabilityai/stable-audio-open-1.0", "vae/config.json", revision=VAE_REV
+            )
+            env["asset_access"] = "huggingface"
+        else:
+            env["asset_access"] = "verified_private_input"
+            env["offline_manifest_sha256"] = offline["offline_manifest_sha256"]
         write_json(out / "environment.json", env)
-        print("CUDA and HF access checks passed; model VRAM still requires calibration")
+        print("CUDA and model access checks passed; model VRAM still requires calibration")
         return
     if args.command == "assets":
         from .backend import prepare_assets

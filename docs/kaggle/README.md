@@ -13,7 +13,7 @@ Bộ chuẩn bị cho **Selective Residual Refinement for Content-Preserving Mus
 5. Chạy cell **Export** khi xong hoặc khi một lệnh lỗi. Download `SC203_development.zip` hoặc **Save Version** và giữ output. `/kaggle/temp` sẽ mất khi hết phiên: không chỉ lưu notebook rồi tắt máy.
 6. Tạo một Kaggle Input riêng tư từ ZIP phát triển mới nhất. Notebook 02/04/03 cần **cả ZIP code và đúng một ZIP phát triển**. Không gắn đồng thời nhiều phiên cũ cùng tên.
 
-Không cần GitHub token, không cần sửa source code để chạy mặc định. Notebook tự cài thư viện vào venv riêng và giữ cặp PyTorch/torchaudio CUDA của Kaggle. Hỗ trợ Python 3.10–3.12; preflight dừng nếu image khác hoặc thiếu quyền VAE.
+Không cần GitHub token. Notebook tự cài thư viện vào venv riêng: tái dùng CUDA pair khi Python 3.10–3.12, hoặc cài Python 3.11.14 và PyTorch 2.8.0/cu126 khi image mới dùng Python 3.13+. Có thể gắn input model riêng tư đã kiểm hash thay cho HF Secret. Luồng tự động không cần đăng nhập web được mô tả trong `API_RUN.md`.
 
 ## Chạy theo thứ tự nào?
 

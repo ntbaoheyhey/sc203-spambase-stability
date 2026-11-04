@@ -41,3 +41,7 @@ Người dùng yêu cầu làm tiếp toàn bộ phần chuẩn bị, để vi�
 - Giữ confirmation là hai semantic ablations ×3 seed như amendment 03/11; **không** đổi thành top-2 OAT theo importance. Không tự nhận đã hoàn thành OAT thích nghi hoặc exact ConfigSpace/fANOVA của proposal cũ.
 - Audit metadata mới chỉ mô tả coverage, không đổi sample: starter thiếu 5 attribute ở validation; research có đủ 12. Khuyến nghị research cho nghiên cứu chính nếu calibration/quota cho phép. Starter test là tập con của research test; không mở starter test rồi gọi research test là unseen.
 - Bản thảo phương pháp và báo cáo tự sinh chưa phải paper hoàn tất. Chưa có subjective listening, FAD/PQ, spectral failure explanation hoặc quality improvement thật.
+
+## Vận hành API 04/11/2026 · trước score mô hình đầu tiên
+
+Người dùng đã yêu cầu tự động chạy và cung cấp quyền Kaggle/HF. T4 ×2 đã được cấp thành công. Image GPU thực dùng Python 3.13.16 nên thêm môi trường Python 3.11.14, torch/torchaudio 2.8.0, torchvision 0.23.0/cu126 trong venv riêng. Đây là điều chỉnh runtime trước calibration, chưa thay metric/precision/solver/steps/model/data/search space. Thêm input riêng tư chứa model đã tải hợp lệ và kiểm hash, thay thao tác HF Secret trên web; không đưa token vào notebook hoặc input. Run mới dùng code digest mới, profile research và luồng calibration → baseline → validation → search → confirm → final. Giới hạn thời gian mỗi phiên chỉ dừng/export/resume, không nới ngân sách campaign hay thay tiêu chí mở test. Chi tiết `API_RUN.md`.

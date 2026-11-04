@@ -51,9 +51,14 @@ def save(name, cells):
 
 setup = code("""from pathlib import Path
 import os, sys, zipfile, subprocess, json, hashlib
-from kaggle_secrets import UserSecretsClient
-# Add the private SC203 code ZIP as a Kaggle input. Never paste tokens into a cell.
-os.environ['HF_TOKEN'] = UserSecretsClient().get_secret('HF_TOKEN')
+# Optional private frozen-model input avoids passing credentials to Kaggle.
+asset_manifests = list(Path('/kaggle/input').rglob('SC203_ASSETS.json'))
+if asset_manifests:
+    assert len(asset_manifests) == 1, 'Attach exactly one frozen-assets input.'
+    os.environ['SC203_ASSET_MANIFEST'] = str(asset_manifests[0])
+else:
+    from kaggle_secrets import UserSecretsClient
+    os.environ['HF_TOKEN'] = UserSecretsClient().get_secret('HF_TOKEN')
 os.environ['HF_HOME'] = '/kaggle/temp/huggingface'
 archives = list(Path('/kaggle/input').rglob('SC203_SonicMaster_Kaggle.zip'))
 assert len(archives) == 1, 'Attach exactly one SC203_SonicMaster_Kaggle.zip input.'
