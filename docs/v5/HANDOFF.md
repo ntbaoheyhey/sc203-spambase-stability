@@ -1,6 +1,12 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-07 khoảng 05 giờ 40 Việt Nam. Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-07 khoảng 06 giờ 36 Việt Nam. Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+
+## Cập nhật 06 giờ 36 Việt Nam - phục hồi bộ đếm tải
+
+`transfer-progress.json` dừng ở 1131 artifact lúc 06 giờ 05 dù các worker vẫn ghi thêm tệp. Trong code cũ, lỗi của một future làm thoát vòng cập nhật tiến độ rồi ThreadPool đợi các worker khác. Đã kiểm thư mục có 1977/2296 tệp lúc 06 giờ 35. Đã sửa để ghi lỗi từng artifact, cập nhật tiến độ của mọi future và chỉ kết thúc với lỗi sau khi thu trạng thái của cả lượt. Transfer receipt hoàn tất chỉ được tạo nếu mọi artifact đạt. 12 test download/transport đạt, commit `37816c9`.
+
+Đã dừng riêng downloader cũ 8234, chờ helper 8233 thoát và giải phóng lock, rồi nối cùng inventory/manifest/Range. Helper mới PID 19064, receipt `b2/continuation/resume-transfer-a6-recovery-started.json`, log `resume-transfer-a6-recovery.log`; log fetch tiếp tục append vào `fetch-sweep-a6-cached.log`. Driver B2 PID 5590 và B3 PID 79291 tiếp tục chờ gate. PDF đã bàn giao lúc 05 giờ 38, phần kết luận và số clip đã kiểm hiện vẫn tương ứng bằng chứng mới nhất.
 
 ## Cập nhật 05 giờ 40 Việt Nam - đã bàn giao PDF trước hạn
 
