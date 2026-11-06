@@ -21,6 +21,10 @@ def verify(panel, b0):
         raise ValueError("B1 summary identity mismatch")
     if identity["inputs_sha256"] != sha(panel / "input_manifest.json"):
         raise ValueError("B1 input manifest changed")
+    if identity["code_identity_sha256"] != sha(panel / "code_identity.json"):
+        raise ValueError("B1 code identity changed")
+    if capability["status"] != "offline_smoke_passed" or summary["n_sources"] != 64:
+        raise ValueError("B1 capability or cohort is incomplete")
     for relative, checksum in inputs["files"].items():
         if sha(panel / relative) != checksum:
             raise ValueError("B1 input hash mismatch")
@@ -52,8 +56,16 @@ def verify(panel, b0):
                             ("target", target)]:
             record = read_json(panel / "metrics" / role / f"{row['id']}.json")
             embedding_file = panel / "metrics" / role / f"{row['id']}.npy"
+            output_sha = (baseline_receipt["output_sha256"] if role == "baseline" else
+                          inputs["files"][f"audio/{row['id']}/{'target' if role == 'target' else 'input'}.flac"])
             if (record["identity_sha256"] != identity_sha
                     or record["source_id"] != row["source_id"]
+                    or record["id"] != row["id"] or record["role"] != role
+                    or record["generation_seed"] != 0
+                    or record["output_sha256"] != output_sha
+                    or record["input_sha256"] != inputs["files"][f"audio/{row['id']}/input.flac"]
+                    or record["target_sha256"] != inputs["files"][f"audio/{row['id']}/target.flac"]
+                    or record["recipe_sha256"] != identity["metrics_source_sha256"]
                     or record["embedding_sha256"] != sha(embedding_file)):
                 raise ValueError("Per-source metric identity mismatch")
             recomputed = paired_metrics(audio, target)
