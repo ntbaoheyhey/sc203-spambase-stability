@@ -179,10 +179,12 @@ def main():
         argv = [python, "-m", ENTRY_MODULE, "--worker", str(worker), "--out", worker_out,
                 "--audio", audio_root, "--runtime", TEMP / "frozen", "--metric-assets", metric_assets, *extra]
         jobs.append((f"worker-{worker}", argv, environment))
-    commands(jobs)
-    if MERGE_MODULE is not None:
-        commands([("merge", [python, "-m", MERGE_MODULE, "--out", str(OUT.relative_to(WORK))],
-                   os.environ.copy())], reserve=60)
+    try:
+        commands(jobs)
+    finally:
+        if MERGE_MODULE is not None:
+            commands([("merge", [python, "-m", MERGE_MODULE, "--out", str(OUT.relative_to(WORK))],
+                       os.environ.copy())], reserve=60)
 
 
 if __name__ == "__main__":

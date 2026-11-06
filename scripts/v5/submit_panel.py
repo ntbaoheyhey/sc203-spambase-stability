@@ -24,7 +24,8 @@ def main(args):
         raise ValueError("Commit the runner and amendments before submission")
     ledger = read_json(root / "b2/budget-ledger.json")
     maximum_charge = 2 * args.hard_seconds / 3600
-    if maximum_charge > ledger["remaining_phase_t4_hours"] - ledger["b3_reserved_t4_hours_initial"]:
+    reserve = ledger.get("b3_reserved_t4_hours", ledger["b3_reserved_t4_hours_initial"])
+    if maximum_charge > ledger["remaining_phase_t4_hours"] - reserve:
         raise ValueError("Attempt would exceed the phase budget or B3 reserve")
     out.mkdir(parents=True)
     paths = [Path(name) for name in subprocess.check_output(["git", "ls-files"], text=True).splitlines()
@@ -69,6 +70,7 @@ def main(args):
     write_json(out / "kernel-metadata.json", metadata)
     write_json(out / "build.json", {"utc": now(), "commit": identity["commit"],
                "bundle_sha256": sha(bundle), "spec_sha256": sha(args.spec),
+               "resume_sha256": args.resume_sha, "resume_kernel": args.resume_kernel,
                "script_sha256": sha(out / "run.py"), "maximum_t4_hours": maximum_charge})
     if not args.push:
         print(out)
@@ -80,6 +82,8 @@ def main(args):
     gpu = quota.gpu_quota
     available = (gpu.total_time_allowed - gpu.time_used - gpu.time_reserved).total_seconds() / 3600
     write_json(out / "quota-before.json", {"utc": now(), "available_hours": available,
+               "used_hours": gpu.time_used.total_seconds() / 3600,
+               "reserved_hours": gpu.time_reserved.total_seconds() / 3600,
                "refresh_utc": str(quota.quota_refresh_time)})
     if available < maximum_charge:
         raise ValueError("Wait for sufficient Kaggle quota")
