@@ -18,6 +18,7 @@ BUNDLE_SHA256 = "__BUNDLE_SHA256__"
 ASSET_MANIFEST_SHA256 = "637582f00974fd9bca1afe5e11928ad92df13b05961e6cb86b7be085cb13664e"
 RECOVERY_SHA256 = "4132958b57004be3849d81050bc4bf71e7a3b6a6523118894f89c1c069c27a38"
 AUDIO_ARCHIVE_NAME = "SC203_development.bin"
+OFFLINE_ARCHIVE_NAME = None
 PHASE = "b2"
 RUN_NAME = "v5_panel_20261106T025157Z"
 ATTEMPT_ID = "__ATTEMPT_ID__"
@@ -26,6 +27,7 @@ ENTRY_MODULE = "__ENTRY_MODULE__"
 JOB_ARGS = []
 MERGE_MODULE = None
 RESUME_SHA256 = None
+RESUME_ARCHIVE_NAME = None
 HARD_SECONDS = 1800
 STARTED = time.monotonic()
 WORK = Path.cwd()
@@ -136,7 +138,15 @@ def main():
             path = audio_root / Path(name).relative_to("audio")
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-    assets = unique_input("model-pins.json").parent
+    if OFFLINE_ARCHIVE_NAME:
+        assets = TEMP / "offline-assets"
+        assets.mkdir(parents=True, exist_ok=False)
+        with zipfile.ZipFile(unique_input(OFFLINE_ARCHIVE_NAME)) as archive:
+            if any(not (assets / name).resolve().is_relative_to(assets) for name in archive.namelist()):
+                raise ValueError("Unsafe offline asset archive")
+            archive.extractall(assets)
+    else:
+        assets = unique_input("model-pins.json").parent
     if sha(assets / "manifest.json") != ASSET_MANIFEST_SHA256:
         raise ValueError("Offline asset manifest changed")
     for name, record in json.loads((assets / "manifest.json").read_text())["files"].items():
@@ -166,7 +176,16 @@ def main():
                       NUMBA_CACHE_DIR=str(TEMP / "numba-cache"), OMP_NUM_THREADS="2",
                       MKL_NUM_THREADS="2", OPENBLAS_NUM_THREADS="2")
     if RESUME_SHA256 is not None:
-        previous = unique_input("b2-carry.json")
+        if RESUME_ARCHIVE_NAME:
+            resume_root = TEMP / "resume"
+            resume_root.mkdir(parents=True, exist_ok=False)
+            with zipfile.ZipFile(unique_input(RESUME_ARCHIVE_NAME)) as archive:
+                if any(not (resume_root / name).resolve().is_relative_to(resume_root) for name in archive.namelist()):
+                    raise ValueError("Unsafe resume archive")
+                archive.extractall(resume_root)
+            previous = resume_root / "b2-carry.json"
+        else:
+            previous = unique_input("b2-carry.json")
         if sha(previous) != RESUME_SHA256:
             raise ValueError("Resume carry changed")
         shutil.copyfile(previous, OUT / "previous-carry.json")

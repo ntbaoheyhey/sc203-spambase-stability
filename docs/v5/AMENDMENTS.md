@@ -55,3 +55,11 @@ Shard B2 đầu tiên đã gửi lúc 07:56:53 UTC được giữ tới timeout 
 Ngày 2026-11-06, người dùng yêu cầu “tiếp tục công việc nhé”. Quy trình liên tục ở A1 được khôi phục. Lịch dự phòng hằng giờ đã được xác nhận ACTIVE qua công cụ Automations. Collector của shard `sweep-a1` vẫn hoạt động khi kiểm lúc 09:29 UTC. Agent tiếp tục thu hồi, kiểm chứng và dự toán từ shard này trước lần gửi kế tiếp.
 
 Trần toàn phase áp dụng theo A5 là 36 T4-giờ. Sau lựa chọn validation tại CP3, dự toán lại B3 theo cấu hình đã khóa. Chỉ dẫn này cho phép tiếp tục những bước đã đăng ký và kiểm chứng checkpoint tự động theo A1.
+
+## A9 — tài khoản cá nhân qua API/SDK, dừng chia sẻ
+
+Ngày 2026-11-06, người dùng bổ sung tài khoản `lquangnhtt`, sau đó yêu cầu dừng bước chia sẻ và áp dụng cách API/SDK trong ảnh, không dùng group trong ảnh. Chỉ dẫn mới thay thế phép cấp quyền xem private đã trả lời trước đó. Không thực hiện lời mời hoặc thay đổi quyền chia sẻ. Credential giữ riêng ngoài repo; trước mỗi tiến trình API, xác thực và đối chiếu username với tài khoản được chọn.
+
+Các asset cần thiết được tạo thành bản private trong tài khoản cá nhân tương ứng, gồm model frozen, archive development, wheelhouse offline và carry đã kiểm. Mọi byte khoa học tiếp tục đối chiếu hash gốc. Bản đóng gói `.bin` phục vụ vận chuyển được giải nén và kiểm hash nội dung trước inference; không thay đổi inference hay metric. Notebook tạo bằng API thuộc tài khoản cá nhân, private, Internet tắt. Mã điều khiển từ chối source của tài khoản khác. Dataset được đọc lại owner, quyền private và danh mục file sau tạo; hash nội dung được kiểm tại local và bắt buộc kiểm lại trong GPU transport.
+
+Quota theo từng tài khoản, còn ngân sách khoa học dùng chung một ledger toàn phase với trần 36 T4-giờ. Mỗi shard vẫn tối đa hai giờ wall, tuần tự từ carry đã kiểm; không chạy trùng inference. CP3 và B3 tiếp tục theo A1/A5. Receipt triển khai và kiểm tài khoản nằm dưới `outputs/v5_panel_20261106T025157Z/accounts/`.

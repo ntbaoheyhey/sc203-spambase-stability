@@ -3,17 +3,34 @@
 import argparse
 import base64
 import io
-import os
 import subprocess
 import zipfile
 from pathlib import Path
 
 from sonic_refine.common import now, read_json, sha, write_json
+from sonic_panel.kaggle_accounts import authenticate, sources_for
 
 
 def main(args):
     root = Path("outputs/v5_panel_20261106T025157Z")
     phase = args.phase
+    mapping = read_json(args.asset_map) if args.asset_map else None
+    datasets, sources = sources_for(args.account, mapping, args.resume_kernel, args.resume_dataset)
+    if bool(args.resume_sha) != bool(args.resume_kernel or args.resume_dataset):
+        raise ValueError("A carry source and verified carry hash must be provided together")
+    if args.resume_archive and (not args.resume_dataset or Path(args.resume_archive).name != args.resume_archive):
+        raise ValueError("A resume archive requires a personal dataset and a single filename")
+    if mapping:
+        for ref in datasets:
+            proof_path = mapping.get("receipts", {}).get(ref)
+            # Carry uses its own verification and may be supplied separately.
+            if ref == args.resume_dataset:
+                proof_path = args.resume_dataset_receipt
+            if not proof_path:
+                raise ValueError("Personal datasets require verified privacy and inventory receipts")
+            proof = read_json(proof_path)
+            if proof["dataset"] != ref or proof["account"] != args.account or proof["status"] != "verified_private":
+                raise ValueError("Personal dataset receipt does not match the requested asset")
     out = root / "submissions" / args.slug
     if out.exists():
         raise ValueError("Attempt already prepared. Reconcile its remote state before retrying")
@@ -88,7 +105,10 @@ def main(args):
     script = script.replace("HARD_SECONDS = 1800", f"HARD_SECONDS = {args.hard_seconds}")
     script = script.replace("MERGE_MODULE = None", f"MERGE_MODULE = {args.merge!r}")
     script = script.replace("RESUME_SHA256 = None", f"RESUME_SHA256 = {args.resume_sha!r}")
+    script = script.replace("RESUME_ARCHIVE_NAME = None", f"RESUME_ARCHIVE_NAME = {args.resume_archive!r}")
     script = script.replace('PHASE = "b2"', f"PHASE = {phase!r}")
+    if mapping and mapping.get("offline_archive"):
+        script = script.replace("OFFLINE_ARCHIVE_NAME = None", f"OFFLINE_ARCHIVE_NAME = {mapping['offline_archive']!r}")
     if phase == "b3":
         audio_bundle = read_json(root / "b3/audio-bundle.json")
         script = script.replace('AUDIO_ARCHIVE_NAME = "SC203_development.bin"',
@@ -97,38 +117,36 @@ def main(args):
                                 f"RECOVERY_SHA256 = {audio_bundle['sha256']!r}")
     compile(script, "run.py", "exec")
     (out / "run.py").write_text(script)
-    sources = ["aajayagh/sc203-v5-offline-assets-20261106-a1"]
-    if args.resume_kernel:
-        sources.append(args.resume_kernel)
-    metadata = {"id": "aajayagh/" + args.slug, "title": args.slug.replace("-", " "),
+    metadata = {"id": args.account + "/" + args.slug, "title": args.slug.replace("-", " "),
                 "code_file": "run.py", "language": "python", "kernel_type": "script",
                 "is_private": True, "enable_gpu": True, "enable_internet": False,
-                "dataset_sources": ["aajayagh/sc203-frozen-assets-20261104",
-                                    "aajayagh/sc203-resume-dev-complete-20261104"],
+                "dataset_sources": datasets,
                 "kernel_sources": sources, "competition_sources": []}
     if phase == "b3":
-        metadata["dataset_sources"] = ["aajayagh/sc203-frozen-assets-20261104", audio_bundle["dataset"]]
+        metadata["dataset_sources"] = [datasets[0], audio_bundle["dataset"], *datasets[2:]]
+        if audio_bundle["dataset"].split("/")[0] != args.account:
+            raise ValueError("Held-out audio must belong to the selected personal account")
     write_json(out / "kernel-metadata.json", metadata)
     write_json(out / "build.json", {"utc": now(), "commit": identity["commit"],
                "bundle_sha256": sha(bundle), "spec_sha256": sha(args.spec),
                "resume_sha256": args.resume_sha, "resume_kernel": args.resume_kernel,
+               "resume_dataset": args.resume_dataset, "account": args.account,
                "script_sha256": sha(out / "run.py"), "maximum_t4_hours": maximum_charge})
     if not args.push:
         print(out)
         return
-    os.environ["KAGGLE_API_TOKEN"] = (Path.home() / ".config/sc203/kaggle-token").read_text().strip()
-    from kaggle import api
+    api = authenticate(args.account)
 
     quota = api.quota_view()
     gpu = quota.gpu_quota
     available = (gpu.total_time_allowed - gpu.time_used - gpu.time_reserved).total_seconds() / 3600
-    write_json(out / "quota-before.json", {"utc": now(), "available_hours": available,
+    write_json(out / "quota-before.json", {"utc": now(), "account": args.account, "available_hours": available,
                "used_hours": gpu.time_used.total_seconds() / 3600,
                "reserved_hours": gpu.time_reserved.total_seconds() / 3600,
                "refresh_utc": str(quota.quota_refresh_time)})
     if available < maximum_charge:
         raise ValueError("Wait for sufficient Kaggle quota")
-    intent = {"utc": now(), "kernel": metadata["id"], "attempt_id": args.suffix,
+    intent = {"utc": now(), "kernel": metadata["id"], "account": args.account, "attempt_id": args.suffix,
               "status": "submission_pending", "script_sha256": sha(out / "run.py")}
     write_json(out / "submission-intent.json", intent)
     write_json(active_path, intent)
@@ -139,6 +157,11 @@ def main(args):
     actual = read_json(remote / "kernel-metadata.json")
     if not actual["is_private"] or actual["enable_internet"] or not actual["enable_gpu"]:
         raise ValueError("Remote privacy or offline GPU settings differ")
+    if actual["id"] != metadata["id"]:
+        raise ValueError("Remote notebook belongs to a different account")
+    for key in ("dataset_sources", "kernel_sources"):
+        if sorted(actual[key]) != sorted(metadata[key]):
+            raise ValueError("Remote asset references differ from the submitted sources")
     if sha(remote / actual["code_file"]) != sha(out / "run.py"):
         raise ValueError("Remote source differs from submitted code")
     intent.update(status=api.kernels_status(metadata["id"]).status.name,
@@ -158,6 +181,11 @@ if __name__ == "__main__":
     parser.add_argument("--job-arg", action="append", default=[])
     parser.add_argument("--merge")
     parser.add_argument("--resume-kernel")
+    parser.add_argument("--resume-dataset")
+    parser.add_argument("--resume-dataset-receipt", type=Path)
+    parser.add_argument("--resume-archive")
+    parser.add_argument("--account", default="aajayagh")
+    parser.add_argument("--asset-map", type=Path)
     parser.add_argument("--resume-sha")
     parser.add_argument("--push", action="store_true")
     main(parser.parse_args())

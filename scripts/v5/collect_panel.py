@@ -1,13 +1,13 @@
 """Wait for a bounded panel attempt, fetch evidence, and charge its GPU budget."""
 
 import argparse
-import os
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 from sonic_refine.common import now, read_json, sha, write_json
+from sonic_panel.kaggle_accounts import authenticate
 
 
 def main(wait, phase="b2"):
@@ -15,8 +15,10 @@ def main(wait, phase="b2"):
     active_path = root / phase / "active-run.json"
     active = read_json(active_path)
     kernel, attempt = active["kernel"], active["attempt_id"]
-    os.environ["KAGGLE_API_TOKEN"] = (Path.home() / ".config/sc203/kaggle-token").read_text().strip()
-    from kaggle import api
+    account = active.get("account", kernel.split("/")[0])
+    if account != kernel.split("/")[0]:
+        raise ValueError("Active account differs from kernel owner")
+    api = authenticate(account)
 
     while True:
         status = api.kernels_status(kernel).status.name
@@ -39,7 +41,7 @@ def main(wait, phase="b2"):
     session = read_json(evidence / "session.json")
     quota = api.quota_view()
     gpu = quota.gpu_quota
-    quota_record = {"utc": now(), "refresh_utc": str(quota.quota_refresh_time),
+    quota_record = {"utc": now(), "account": account, "refresh_utc": str(quota.quota_refresh_time),
                     "used_hours": gpu.time_used.total_seconds() / 3600,
                     "remaining_hours": (gpu.total_time_allowed - gpu.time_used).total_seconds() / 3600,
                     "reserved_hours": gpu.time_reserved.total_seconds() / 3600}
@@ -49,12 +51,14 @@ def main(wait, phase="b2"):
     entries = ledger.setdefault("attempts", {})
     if attempt not in entries:
         before = read_json(root / "submissions" / kernel.split("/")[-1] / "quota-before.json")
+        if before.get("account", "aajayagh") != account:
+            raise ValueError("Quota snapshots belong to different accounts")
         api_delta = None
         if "used_hours" in before and before["refresh_utc"] == quota_record["refresh_utc"]:
             api_delta = max(0.0, quota_record["used_hours"] - before["used_hours"])
         # Count both T4s and use the API delta when it records extra allocation time.
         charged = max(session["conservative_t4_hours"], api_delta or 0.0)
-        entries[attempt] = {"kernel": kernel, "charged_t4_hours": charged,
+        entries[attempt] = {"kernel": kernel, "account": account, "charged_t4_hours": charged,
                             "api_quota_delta_hours": api_delta,
                             "session_sha256": sha(evidence / "session.json"),
                             "status": status, "evidence": str(evidence)}

@@ -2,13 +2,13 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import os
 from pathlib import Path
 import time
 
 import requests
 
 from sonic_refine.common import now, write_json
+from sonic_panel.kaggle_accounts import authenticate
 
 
 def fetch(item, out):
@@ -43,10 +43,10 @@ def main():
     args = parser.parse_args()
     if args.out.is_absolute() or args.out.parts[0] != "outputs" or ".." in args.out.parts:
         raise ValueError("Use a relative v5 output directory")
-    if not args.kernel.startswith("aajayagh/sc203-v5-"):
+    owner, slug = args.kernel.split("/")
+    if not slug.startswith("sc203-v5-"):
         raise ValueError("Expected an authorized private v5 kernel")
-    os.environ["KAGGLE_API_TOKEN"] = (Path.home() / ".config/sc203/kaggle-token").read_text().strip()
-    from kaggle import api
+    api = authenticate(owner)
     from kaggle.api.kaggle_api_extended import ApiListKernelSessionOutputRequest
 
     status = api.kernels_status(args.kernel).status.name

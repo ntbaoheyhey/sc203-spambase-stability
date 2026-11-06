@@ -1,6 +1,15 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-06 khoảng 12:32 UTC, 19:32 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-06 khoảng 14:33 UTC, 21:33 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+
+## Tiếp tục lúc 14:33 UTC
+
+- Chỉ dẫn mới nhất theo A9: dừng chia sẻ, dùng API/SDK với credential riêng ngoài repo, đối chiếu username và tạo asset private trong từng tài khoản cá nhân; không dùng group trong ảnh.
+- `sweep-a3` đã COMPLETE, collector PID 37080 đang tải 2198 artifact. Chưa được đánh dấu kiểm chứng hay dùng carry để submit. Đọc progress và ledger thực trước khi tiếp tục.
+- `lquangnhtt` đã xác thực lại qua SDK, còn 30 GPU-giờ. Đang tạo bản model và development private; wheelhouse đã bắt đầu tải từ owner gốc để chuẩn bị bản private có hash giữ nguyên. Log và receipt dưới `accounts/`. Chưa có mapping đủ kiểm chứng cho tài khoản mới.
+- Thêm `sonic_panel.kaggle_accounts`, các tùy chọn account/asset-map/resume-dataset ở submit, collector tự dùng account của active-run. `personal_assets.py` chuẩn bị và tạo dataset private, kiểm owner và inventory. Transport hỗ trợ archive offline/carry `.bin`, vẫn kiểm các hash khoa học trước inference.
+- Bộ Kaggle đạt 55 test; hash các file scientific trong sweep-spec và PREREG giữ nguyên. Receipt `accounts/code-verification.json`. Kiểm local này chưa thay thế việc kiểm remote dataset và run thật.
+- Chỉ chạy shard tiếp theo sau khi collector, verifier và projection đạt. Tài khoản chính vẫn đủ quota cho một shard hai giờ tiếp theo; có thể chạy trong khi tài khoản mới chuẩn bị asset. Chỉ dùng tài khoản mới khi mapping/receipt/carry private đầy đủ.
 
 ## Chỉ dẫn mới nhất
 
