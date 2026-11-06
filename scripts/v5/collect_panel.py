@@ -19,7 +19,7 @@ def main(wait, phase="b2"):
     from kaggle import api
 
     while True:
-        status = api.kernels_status(kernel).to_dict()["status"]
+        status = api.kernels_status(kernel).status.name
         if status != active["status"]:
             print(f"{kernel}: {status}", flush=True)
         active.update(status=status, checked_utc=now())

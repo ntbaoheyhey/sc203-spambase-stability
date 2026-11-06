@@ -49,7 +49,7 @@ def main():
     from kaggle import api
     from kaggle.api.kaggle_api_extended import ApiListKernelSessionOutputRequest
 
-    status = api.kernels_status(args.kernel).to_dict()["status"]
+    status = api.kernels_status(args.kernel).status.name
     if status not in {"COMPLETE", "ERROR"}:
         raise ValueError("Wait for a terminal kernel status before downloading evidence")
     files, token = [], ""

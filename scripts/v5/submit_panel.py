@@ -141,7 +141,7 @@ def main(args):
         raise ValueError("Remote privacy or offline GPU settings differ")
     if sha(remote / actual["code_file"]) != sha(out / "run.py"):
         raise ValueError("Remote source differs from submitted code")
-    intent.update(status=api.kernels_status(metadata["id"]).to_dict()["status"],
+    intent.update(status=api.kernels_status(metadata["id"]).status.name,
                   remote_identity_verified=True, hard_seconds=args.hard_seconds)
     write_json(active_path, intent)
     print(intent)
