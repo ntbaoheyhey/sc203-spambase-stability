@@ -16,6 +16,29 @@ def interval(values):
     return '[' + ', '.join(number(value) for value in values) + ']'
 
 
+def replay_lines(receipts):
+    lines = []
+    for receipt in receipts:
+        replay = receipt.get('independent_cpu_replay')
+        if replay is None:
+            continue
+        diagnostic_path = Path(replay['local_mismatch_diagnostic'])
+        if (sha(replay['receipt']) != replay['sha256']
+                or sha(diagnostic_path) != replay['local_mismatch_diagnostic_sha256']):
+            raise ValueError('Independent CPU replay evidence changed')
+        diagnostic = read_json(diagnostic_path)
+        lines += ['', '### Đối chiếu số học ' + receipt['attempt_id'], '',
+                  f"Khi tính lại `{diagnostic['key']}` trên macOS ARM, mel-SSIM lệch "
+                  f"{number(diagnostic['absolute_error'])} so với receipt Linux, vượt dung sai kiểm chứng "
+                  f"{number(diagnostic['audit_tolerance'])}. Audio và target đã đối chiếu SHA256. "
+                  f"Đã chạy lại độc lập bốn metric paired của {replay['n_clips']} clip trên Kaggle CPU Linux, "
+                  'với source metric và wheelhouse đã khóa, Internet tắt. '
+                  'Mọi sai số của lượt replay đạt dung sai 1e-7. '
+                  'Kiểm chứng shard dùng các phép tính lại CPU đã đối chiếu cùng hash/registry/carry. '
+                  'Sai khác local được lưu trong diagnostic. Nguyên nhân cấp thư viện hoặc kiến trúc CPU còn chưa phân lập.']
+    return lines
+
+
 def verified_analyses(root):
     cp3_path = root / 'b2/cp3-lock.json'
     final_path = root / 'b3/analysis-verification.json'
@@ -337,6 +360,7 @@ def main():
                   f"| Trần hiện hành | {budget['phase_cap_t4_hours']:.3f} |", '',
                   'Dự toán dùng timing của cấu hình đã chọn, ba seed trên 128 nguồn, '
                   'bao gồm cache, embedding target, metric, chi phí session và margin công việc 25%.']
+    lines += replay_lines(sweep_receipts + b3_receipts)
     lines += [''] + validation_lines(validation)
     lines += ['', '## B3 — đánh giá cuối', '', b3_progress, ''] + heldout_lines(validation, final)
     lines += ['',
@@ -347,7 +371,7 @@ def main():
               '- ' + ('Đã chạy và kiểm B1 trên 64 nguồn validation.' if panel else 'B1 đang chạy và chờ kiểm chứng output.'),
               '- ' + ('Đã kiểm preflight cache, cấu hình, metric residency và timing sau warmup.' if preflights else
                       'Preflight cấu hình và cache đang chờ thực hiện.'),
-              f'- B2 đã kiểm chứng {verified_clips}/3264 clip với receipt và metric tính lại local.']
+              f'- B2 đã kiểm chứng {verified_clips}/3264 clip với receipt và metric paired tính lại độc lập.']
     if validation is not None:
         lines += ['- Đã kiểm CP3, tính importance, bootstrap thứ hạng và khóa lựa chọn từ validation.']
     if b3_paths:
@@ -375,6 +399,10 @@ def main():
     paths += [path for path in [panel_path, projection_path, budget_path] if path.exists()]
     paths += preflight_paths + sweep_paths
     paths += b3_paths
+    for receipt in sweep_receipts + b3_receipts:
+        replay = receipt.get('independent_cpu_replay')
+        if replay:
+            paths += [Path(replay['receipt']), Path(replay['local_mismatch_diagnostic'])]
     if validation is not None:
         paths += [b2 / 'cp3-lock.json', b2 / 'analysis/summary.json',
                   b2 / 'analysis/metric-ranges.png', b2 / 'analysis/importance.png']

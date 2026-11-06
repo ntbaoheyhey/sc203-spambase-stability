@@ -9,6 +9,25 @@ from sonic_refine.common import read_json, sha, write_json
 REPORT = Path(__file__).parents[2] / "scripts/v5/report.py"
 
 
+def test_report_discloses_cpu_replay_and_checks_provenance(tmp_path):
+    report = runpy.run_path(str(REPORT))
+    assert report['replay_lines']([{'attempt_id': 'earlier'}]) == []
+    replay = tmp_path / 'cpu.json'
+    diagnostic = tmp_path / 'diagnostic.json'
+    write_json(replay, {'status': 'passed'})
+    write_json(diagnostic, {'key': 'config_39/source', 'absolute_error': 1.969102e-7,
+                            'audit_tolerance': 1e-7})
+    receipt = {'attempt_id': 'sweep-a5', 'independent_cpu_replay': {
+        'receipt': str(replay), 'sha256': sha(replay), 'n_clips': 667,
+        'local_mismatch_diagnostic': str(diagnostic),
+        'local_mismatch_diagnostic_sha256': sha(diagnostic)}}
+    text = '\n'.join(report['replay_lines']([receipt]))
+    assert '667 clip' in text and 'macOS ARM' in text and 'còn chưa phân lập' in text
+    write_json(replay, {'status': 'changed'})
+    with pytest.raises(ValueError, match='replay evidence changed'):
+        report['replay_lines']([receipt])
+
+
 def test_report_requires_locked_validation_and_final_analysis(tmp_path):
     report = runpy.run_path(str(REPORT))
     assert report["verified_analyses"](tmp_path) == (None, None)
