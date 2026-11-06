@@ -1,6 +1,6 @@
 # Checkpoint SC203 v5
 
-Người dùng đã yêu cầu tiếp tục sau handoff ngày 2026-11-06, theo A8. CP2 đã hoàn tất và kiểm chứng, trần phase là 36 T4-giờ. B2 đã kiểm chứng 1240/3264 clip từ hai shard. Dự toán còn lại đã được cập nhật và cho phép tiếp tục shard kế tiếp. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
+Người dùng đã yêu cầu tiếp tục sau handoff ngày 2026-11-06, theo A8. CP2 đã hoàn tất và kiểm chứng, trần phase là 36 T4-giờ. B2 đã kiểm chứng 1652/3264 clip từ ba shard; shard thứ tư đang chạy. Dự toán còn lại đã được cập nhật và cho phép tiếp tục shard kế tiếp. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
 
 ## 2026-11-06 — chuẩn bị B0
 
@@ -273,3 +273,22 @@ Session dùng 3.751246700 T4-giờ, tổng hạch toán 9.851064195, còn 26.148
 ## 2026-11-06 — shard B2 thứ ba đang chạy
 
 Kernel private `aajayagh/sc203-v5-b2-sweep-20261106-a3` đã được gửi lúc 12:31:49 UTC, code commit `86ccd37`, Internet tắt và timeout 7200 giây. Đã đọc lại mã remote và metadata, xác nhận identity và trạng thái RUNNING. Resume từ carry 1240 clip đã kiểm của `sweep-a2`. Collector PID 37080 thu hồi output, log `b2/collect-sweep-a3.log`.
+
+
+## 2026-11-06 — shard B2 thứ ba đã kiểm, shard thứ tư đang chạy
+
+Thu hồi và kiểm chứng local hoàn tất khoảng 14:51 UTC. `sweep-a3` có 412 clip mới, carry 1652/3264 clip. Đã tải đủ 2198 artifact, tổng 4.465 GB, kiểm hash và tính lại 1648 giá trị paired. Sai số tối đa mel-SSIM 3.59401796e-08, MR-STFT 2.25375274e-13, LSD 1.0658141e-13, SI-SDR 1.25499611e-11; đều trong dung sai 1e-7.
+
+Shard dùng 3.780767654 T4-giờ. Tổng phase đã hạch toán 13.631831849, còn 22.368168151 trong trần 36. Dự toán B2 còn 12.267275400 T4-giờ, cộng reserve B3 ba giờ; tổng dự toán toàn phase 28.899107249. Quyết định `within_cap_conditional_b3`. B3 tiếp tục phải dự toán lại tại CP3. Quota tài khoản chính sau a3 còn 6.674411389 GPU-giờ.
+
+Shard private `aajayagh/sc203-v5-b2-sweep-20261106-a4` đã gửi lúc 2026-11-06T14:51:03.065429+00:00, code commit `178894c`, Internet tắt, timeout 7200 giây, resume đúng carry đã kiểm. API xác nhận RUNNING, code remote và source references trùng bản gửi. Collector tiếp tục thu hồi bằng chứng sau phiên.
+
+Theo A9, tài khoản bổ sung `lquangnhtt` đã xác thực lại và còn 30 GPU-giờ trước inference. Đang tạo bản asset private bằng API; chưa có inference trên tài khoản này. Credential nằm ngoài repo, không cấp quyền chia sẻ hoặc dùng group. Mã transport/account đạt 55 test Kaggle và thêm 10 kiểm liên quan sau mở rộng held-out; remote archive path của tài khoản mới còn chờ kiểm thực tế.
+
+| Tệp | SHA256 |
+|---|---|
+| `b2/verifications/sweep-a3.json` | `790c612491e0b57dffc1e8b01b8f8dcb5f5f9ebf4cc2893aee621f805bb2265d` |
+| `b2/remaining-budget-after-sweep-a3.json` | `eaf010c07e358d1f51ff2774c83d07f8ad71cd13cdbd0e1a9ceea51f11e18656` |
+| Carry a3 | `8948b7ab9ec38fca8be595f873b1c5f58581aa4ce3fb6bc140cfd5afee9f5262` |
+
+Đường dẫn bằng chứng trong bảng tính từ `outputs/v5_panel_20261106T025157Z/`.
