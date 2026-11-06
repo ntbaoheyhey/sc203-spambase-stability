@@ -6,6 +6,13 @@ Cập nhật ngày 2026-11-06 khoảng 16:05 UTC (23:05 Việt Nam). Công việ
 
 Người dùng chốt hạn trước 07:00 ngày 07/11/2026, chỉ PDF. Tiếp tục công việc liên tục theo A1/A8 trong lúc chuẩn bị báo cáo. Bản tiến độ sáu trang đã tạo và xem đủ sáu ảnh render lúc 23:23 ngày 06/11. Bản này có B0/B1 đã kiểm, B2 1652/3264 và ghi rõ CP3/B3 chờ thực hiện. File phục vụ người dùng `outputs/v5_panel_20261106T025157Z/teacher-report/SC203_v5_bao_cao.pdf`; version và receipt kiểm nằm trong `teacher-report/versions/20261106T232310+0700/`. Builder `teacher-report/build_pdf.py` dùng ReportLab, Noto Sans và nguồn receipt đã kiểm, có thể tạo bản mới khi kết quả tiến triển. Đầu vào `--font-dir` lấy từ bundled runtime, không ghi đường dẫn cá nhân trong file. Chỉ cập nhật bản phục vụ sau khi render và xem mọi trang. Chốt một bản cập nhật muộn nhất 06:30 để người dùng có thời gian lấy file. Hạn PDF là hạn bàn giao báo cáo, phần thực nghiệm tiếp tục đến điều kiện hoàn tất hoặc blocker ngân sách thực.
 
+## Cập nhật mới nhất lúc 00:15 ngày 07/11 Việt Nam
+
+- A4 đã thu hồi và kiểm đủ 2183/3264 clip. Receipt `b2/verifications/sweep-a4.json`, carry SHA256 `52426010b9c12029e4c60f1afc40bbd3213d24bf31bc1e2f8c52bcfb01b77504`.
+- A5 đang RUNNING từ 17:07:28 UTC, tức 00:07:28 Việt Nam. Helper `advance-a4-a5.py` đang chờ collector a5, sẽ verify/project sau thu hồi. Driver B2 PID 76849 đợi a5 để nối a6, driver B3 PID 79291 đợi CP3. Tránh gửi hoặc verify trùng.
+- Đã hạch toán 17.391215980/36 T4-giờ, còn 18.608784020. Dự toán B2 còn 6.873270601, reserve B3 ba giờ. Quota chính sau a4 4.792410278 GPU-giờ. Driver có thể đổi sang tài khoản bổ sung cho lượt kế tiếp theo quota.
+- CP3/B3 còn chờ. PDF tiến độ và builder đã sẵn sàng, bản cập nhật phải được xem ảnh render trước khi thay file phục vụ.
+
 ## Chỉ dẫn và khóa hiện hành
 
 - Người dùng yêu cầu tiếp tục liên tục; lịch hằng giờ chỉ khôi phục nếu phiên bị ngắt. A1/A8 cho phép tự kiểm CP1–CP3 rồi chuyển bước.

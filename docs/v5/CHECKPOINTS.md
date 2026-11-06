@@ -304,3 +304,20 @@ Kaggle trả slug notebook khác slug yêu cầu vì title khác; đã reconcile
 - Kiểm lại độc lập: `accounts/lquangnhtt/remote-smoke-recheck.json`.
 
 B2 vẫn đang chạy shard 4 từ carry 1652/3264 đã kiểm. Ngân sách toàn phase đã hạch toán 13.631831849/36 T4-giờ trước a4. Quota API lúc 15:55 UTC: tài khoản chính còn 5.604383568 GPU-giờ, tài khoản bổ sung còn 30; đây là quota tài khoản, tách riêng khỏi ledger toàn phase.
+
+
+## 2026-11-07 giờ Việt Nam - shard B2 thứ tư đã kiểm
+
+Cập nhật khoảng 00:15 Việt Nam. Đã tải đủ 2647 artifact của `sweep-a4`, kiểm hash và tính lại 2124 giá trị paired. Carry đạt 2183/3264 clip, gồm 531 clip mới. Sai số tối đa mel-SSIM 6.83235445e-08, các metric paired đều trong dung sai 1e-7.
+
+Tổng hạch toán 17.391215980/36 T4-giờ, còn 18.608784020. Dự toán B2 còn 6.873270601 T4-giờ và reserve B3 ba giờ, quyết định `within_cap_conditional_b3`. B3 chờ dự toán lại sau CP3. Quota tài khoản chính sau a4 còn 4.792410278 GPU-giờ.
+
+Shard private `aajayagh/sc203-v5-b2-sweep-20261106-a5` được gửi lúc 2026-11-06T17:07:28.407855+00:00, Internet tắt, hai T4, timeout 7200 giây, resume carry a4 đã kiểm. Remote identity đã kiểm và trạng thái RUNNING. Collector và helper nối bước hiện có đang sở hữu lượt chạy.
+
+| Bằng chứng | SHA256 |
+|---|---|
+| `b2/verifications/sweep-a4.json` | `9b1218b6ca0cc690be025369b49cb1b4a8ea6ebd621a0b6d9dee83ab70a2f01d` |
+| Carry a4 | `52426010b9c12029e4c60f1afc40bbd3213d24bf31bc1e2f8c52bcfb01b77504` |
+| `b2/remaining-budget-after-sweep-a4.json` | `dc27ec4f2c49ad3225aca4e569ca7e58bfceaee27064c77656e7edba37192727` |
+
+Đường dẫn bằng chứng tính từ `outputs/v5_panel_20261106T025157Z/`.

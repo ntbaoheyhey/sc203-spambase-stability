@@ -1,12 +1,12 @@
 # Báo cáo SC203 v5 Phase C
 
-Cập nhật UTC 2026-11-06T16:02:38.221067+00:00.
+Cập nhật UTC 2026-11-06T17:15:14.574770+00:00.
 
 ## Trạng thái
 
 B0 hoàn tất và đã kiểm chứng. Held-out mới đã kiểm đủ 128 nguồn disjoint. B1 đã chạy offline và qua kiểm chứng.
 
-B2 đã kiểm chứng 1652/3264 clip từ 3 shard. Sweep tiếp tục theo carry đã kiểm và dự toán ngân sách hiện hành. B3 chờ khóa lựa chọn tại CP3. Các checkpoint áp dụng quy trình tiếp tục liên tục được ghi trong `docs/v5/AMENDMENTS.md`, mục A1. Ngưỡng khoa học theo tiền đăng ký. Trần toàn phase hiện hành là 36 T4-giờ, theo ledger và các amendment đã duyệt.
+B2 đã kiểm chứng 2183/3264 clip từ 4 shard. Sweep tiếp tục theo carry đã kiểm và dự toán ngân sách hiện hành. B3 chờ khóa lựa chọn tại CP3. Các checkpoint áp dụng quy trình tiếp tục liên tục được ghi trong `docs/v5/AMENDMENTS.md`, mục A1. Ngưỡng khoa học theo tiền đăng ký. Trần toàn phase hiện hành là 36 T4-giờ, theo ledger và các amendment đã duyệt.
 
 ## B0 — noise floor
 
@@ -122,19 +122,19 @@ Hai phiên preflight có tổng 12 phép kiểm cấu hình trên hai Tesla T4. 
 
 ### Tiến độ sweep và dự toán hiện hành
 
-B2 đã kiểm chứng 1652/3264 clip từ 3 shard. Sweep tiếp tục theo carry đã kiểm và dự toán ngân sách hiện hành.
+B2 đã kiểm chứng 2183/3264 clip từ 4 shard. Sweep tiếp tục theo carry đã kiểm và dự toán ngân sách hiện hành.
 
 | Thành phần | T4-giờ |
 |---|---|
-| Tổng các session đã hạch toán | 13.632 |
-| Phần B2 còn lại theo dự toán | 12.267 |
+| Tổng các session đã hạch toán | 17.391 |
+| Phần B2 còn lại theo dự toán | 6.873 |
 | Dự phòng B3 ban đầu | 3.000 |
-| Tổng dự toán toàn phase | 28.899 |
+| Tổng dự toán toàn phase | 27.264 |
 | Trần hiện hành | 36.000 |
 
-Hệ số timing metric dùng trong dự toán là 2.405 giây/clip. Dự toán có floor preflight, margin công việc 25% và chi phí khởi tạo theo shard. Sau mỗi shard, timing được cập nhật theo mean cộng hai standard error cho mỗi cấu hình, tính riêng số clip còn lại của mỗi worker. Guidance lớn hơn 1 tăng batch transformer và được dự toán riêng. Phần B2 còn lại dự kiến cần 4 shard, mỗi shard tối đa hai giờ wall.
+Hệ số timing metric dùng trong dự toán là 2.614 giây/clip. Dự toán có floor preflight, margin công việc 25% và chi phí khởi tạo theo shard. Sau mỗi shard, timing được cập nhật theo mean cộng hai standard error cho mỗi cấu hình, tính riêng số clip còn lại của mỗi worker. Guidance lớn hơn 1 tăng batch transformer và được dự toán riêng. Phần B2 còn lại dự kiến cần 2 shard, mỗi shard tối đa hai giờ wall.
 
-Dự phòng B3 ba giờ là phân bổ ban đầu. Chi phí thực phụ thuộc cấu hình chọn tại CP3. Kịch bản chọn hai cấu hình đắt nhất cần khoảng 27.389 T4-giờ riêng cho B3. Cần dự toán lại B3 khi đã khóa lựa chọn validation.
+Dự phòng B3 ba giờ là phân bổ ban đầu. Chi phí thực phụ thuộc cấu hình chọn tại CP3. Kịch bản chọn hai cấu hình đắt nhất cần khoảng 27.472 T4-giờ riêng cho B3. Cần dự toán lại B3 khi đã khóa lựa chọn validation.
 
 Dự toán B2 cùng dự phòng B3 ban đầu nằm trong trần hiện hành.
 
@@ -153,7 +153,7 @@ B3 chờ cấu hình CP3, ngân sách hợp lệ và đủ bằng chứng kiểm
 - Đã tải, kiểm ID/hash của 128 nguồn held-out mới.
 - Đã chạy và kiểm B1 trên 64 nguồn validation.
 - Đã kiểm preflight cache, cấu hình, metric residency và timing sau warmup.
-- B2 đã kiểm chứng 1652/3264 clip với receipt và metric tính lại local.
+- B2 đã kiểm chứng 2183/3264 clip với receipt và metric tính lại local.
 
 ## Không làm được/chưa kiểm
 
@@ -176,13 +176,14 @@ Giới hạn gồm subset EQ/Dynamics, ba lượt lặp noise sơ bộ, sample F
 | `outputs/v5_panel_20261106T025157Z/b1/remote-identity-verified.json` | `26b2f059a2a4a701ddee6a15643d7762bb036246d1324fd2fa2f601bbded7326` |
 | `outputs/v5_panel_20261106T025157Z/b1/verification.json` | `c3f5d94912a1ccb4a15f7717203352062cc8b8da4b087400696bda2367ac44dd` |
 | `outputs/v5_panel_20261106T025157Z/b1/b2-budget-projection.json` | `fb4ffd61a1be74f156675e3ae71bb060c0546584be174e65c2120f9e34e39cbf` |
-| `outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json` | `9c355d115e4a4bc0f75c18e67e7b3cc4a70ed316eae6654ea0de549de0e1cb1f` |
+| `outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json` | `d71daeafe41b3cfa5e1d3bb977a62a748d740d7f4d42b9c41ec40562b523e359` |
 | `outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-a1.json` | `640df57f0c618231ebc806567dc7398a4a32d346ab6c2ca879b0f3a77db8fc71` |
 | `outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-steady-a1.json` | `666d5607a48979490033c2bfa0f329ccff9e83a26eb69442183ed4d0b30d7c8f` |
 | `outputs/v5_panel_20261106T025157Z/b2/verifications/sweep-a1.json` | `c71e5a0c3198d6dd7e365c23c73b41405cc15c00033e55a1add0513639d97c08` |
 | `outputs/v5_panel_20261106T025157Z/b2/verifications/sweep-a2.json` | `ab2f8b4889650624991e79504663fcd78b959d3bb326bd96de81434bdd6199e6` |
 | `outputs/v5_panel_20261106T025157Z/b2/verifications/sweep-a3.json` | `790c612491e0b57dffc1e8b01b8f8dcb5f5f9ebf4cc2893aee621f805bb2265d` |
-| `outputs/v5_panel_20261106T025157Z/b2/remaining-budget-after-sweep-a3.json` | `eaf010c07e358d1f51ff2774c83d07f8ad71cd13cdbd0e1a9ceea51f11e18656` |
+| `outputs/v5_panel_20261106T025157Z/b2/verifications/sweep-a4.json` | `9b1218b6ca0cc690be025369b49cb1b4a8ea6ebd621a0b6d9dee83ab70a2f01d` |
+| `outputs/v5_panel_20261106T025157Z/b2/remaining-budget-after-sweep-a4.json` | `dc27ec4f2c49ad3225aca4e569ca7e58bfceaee27064c77656e7edba37192727` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/summary.json` | `11c374c9976f9a24428980871cedd0f08cfde46453a8ad0e07ee936e195d60d7` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/capability.json` | `b65b3cb0d67a53cdd161b8f0bb12a2016f12e2784b434238e7a27f32a6ac6a45` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/session.json` | `9bcce57400cb947a40d57e310b5aec61ab715dae3fb35ed5681588aa231f1571` |
@@ -190,4 +191,4 @@ Giới hạn gồm subset EQ/Dynamics, ba lượt lặp noise sơ bộ, sample F
 
 Final lock lịch sử được khóa bằng SHA256 `6daaf44d54f8b66a8c3387ce18cfdc2530362d4bf237b9b5eded1d7889ecb774`.
 
-Ngân sách đã ghi nhận trong ledger hiện hành là 13.6318318 T4-giờ. Ledger gồm B0, B1, preflight và các shard đã thu đủ session receipt và quota API.
+Ngân sách đã ghi nhận trong ledger hiện hành là 17.391216 T4-giờ. Ledger gồm B0, B1, preflight và các shard đã thu đủ session receipt và quota API.
