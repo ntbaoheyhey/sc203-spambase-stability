@@ -321,3 +321,12 @@ Shard private `aajayagh/sc203-v5-b2-sweep-20261106-a5` được gửi lúc 2026-
 | `b2/remaining-budget-after-sweep-a4.json` | `dc27ec4f2c49ad3225aca4e569ca7e58bfceaee27064c77656e7edba37192727` |
 
 Đường dẫn bằng chứng tính từ `outputs/v5_panel_20261106T025157Z/`.
+
+
+## 2026-11-07 khoảng 03 giờ 15 Việt Nam - CPU replay a5 còn một sai lệch
+
+Replay CPU private/offline trên Linux đã hoàn tất và tính lại bốn metric paired cho đủ 667 clip mới. Một giá trị mel-SSIM ở `config_39/1222343_deg1` lệch 1.969478035102057e-7, vượt dung sai kiểm chứng 1e-7. 666 clip còn lại đạt dung sai này. Sai số tối đa MR-STFT là 4.440892098500626e-15, LSD 1.4210854715202004e-14 và SI-SDR 9.523493105234593e-13. Audio, target, source metric và wheelhouse đã đối chiếu hash. Nguyên nhân số học còn đang điều tra. Receipt replay được giữ nguyên với trạng thái `mismatch`, SHA256 `28c1d9e908899cac8b2d73ff1ec61b9d4bdc19dc69cd7cbb6a9405dbd0f3ebac`.
+
+B2 đã chạy ra carry 2850 clip, số đã công nhận vẫn là 2183/3264. Tổng đã hạch toán 21.149603764/36 T4-giờ, còn 14.850396236. Driver B2 vẫn chờ kiểm chứng a5. Shard a6 và CP3/B3 còn chờ.
+
+Đã gửi diagnostic CPU private/offline `aajayagh/sc203-v5-cpu-backends-a5-20261107`, giữ nguyên source metric và thử các kernel OpenBLAS được CPU hỗ trợ trên đúng clip sai lệch. Source, owner và private/offline/CPU đã kiểm. Bằng chứng dưới `b2/verification-cpu/sweep-a5-backends-a1/`. Đây là kiểm số học, GPU tắt. Tiền đăng ký và dung sai kiểm chứng hiện hành vẫn được dùng làm gate.
