@@ -13,6 +13,12 @@ Người dùng chốt hạn trước 07:00 ngày 07/11/2026, chỉ PDF. Tiếp t
 - Đã hạch toán 17.391215980/36 T4-giờ, còn 18.608784020. Dự toán B2 còn 6.873270601, reserve B3 ba giờ. Quota chính sau a4 4.792410278 GPU-giờ. Driver có thể đổi sang tài khoản bổ sung cho lượt kế tiếp theo quota.
 - CP3/B3 còn chờ. PDF tiến độ và builder đã sẵn sàng, bản cập nhật phải được xem ảnh render trước khi thay file phục vụ.
 
+## Sự cố kiểm chứng a5 đang xử lý lúc 02:32 ngày 07/11
+
+A5 COMPLETE, đã tải đủ 3055 artifact, hạch toán 3.758387784 T4-giờ. Tổng 21.149603764/36, còn 14.850396236. Carry chứa 2850 clip nhưng mới công nhận 2183 từ a4. Local verifier dừng tại config_39/1222343_deg1 vì mel-SSIM trên macOS ARM lệch 1.969102e-7 so với receipt Linux, vượt dung sai 1e-7. Audio và target trùng hash. Các metric paired còn lại khớp trong 1.2e-12. Chưa xác nhận nguyên nhân chi tiết. Helper a4→a5 đã thoát. Driver B2 PID 76849 vẫn đợi a5 đủ verify/project, driver B3 PID 79291 đợi CP3.
+
+Đã gửi CPU private/offline `aajayagh/sc203-v5-paired-cpu-check-a5-20261107` lúc 19:28 UTC, trạng thái RUNNING lúc 19:32 UTC. Kiểm lại toàn bộ 667 clip mới với metric source đã khóa và wheelhouse Linux đã khóa, GPU tắt. Folder `b2/verification-cpu/sweep-a5-a1/` có build, submission, identity và local-diagnostic. Không gửi lại khi chưa kiểm trạng thái. Script tạo `b2/build_cpu_check.py`. Sau COMPLETE dùng fetch_output.py lấy prefix `outputs/v5_panel_20261106T025157Z/b2/verification-cpu/sweep-a5-a1/result/` vào folder `b2/verification-cpu/sweep-a5-a1/download`. Nếu proof passed và mọi điều kiện đạt, helper `b2/import_cpu_check.py` kiểm source/carry/hash/metric trên toàn bộ 667 clip, ghi cache kiểm cho clip chưa được kiểm local rồi gọi verifier đầy đủ để ghi receipt immutable có liên kết replay. Dung sai 1e-7 được kiểm lại trong helper. Sau đó project_sweep.py với carry a5 và output remaining-budget-after-sweep-a5.json, driver hiện có sẽ nối bước. Nếu CPU replay vẫn mismatch thì điều tra thêm trước inference. Cần ghi kết quả replay trong checkpoint, báo cáo và PDF. Hạn PDF trước 07:00, chốt bản cập nhật trước 06:30.
+
 ## Chỉ dẫn và khóa hiện hành
 
 - Người dùng yêu cầu tiếp tục liên tục; lịch hằng giờ chỉ khôi phục nếu phiên bị ngắt. A1/A8 cho phép tự kiểm CP1–CP3 rồi chuyển bước.
