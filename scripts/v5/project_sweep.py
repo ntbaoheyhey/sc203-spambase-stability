@@ -7,9 +7,12 @@ from pathlib import Path
 from sonic_refine.common import now, read_json, sha, write_json
 
 
-def project(preflight, design, remaining):
+def project(preflight, design, remaining, steady=None, b3_reserve=3.0):
     summaries = preflight["summaries"]
     timings = [point for summary in summaries for point in summary["points"]]
+    if steady is not None:
+        timings += [{"config": point["config"], "timing": point["timing"]}
+                    for summary in steady["summaries"] for point in summary["inference_with_metrics_resident"]]
     transformer = {}
     for guided in (False, True):
         transformer[str(guided)] = max(
@@ -18,6 +21,9 @@ def project(preflight, design, remaining):
     overhead = max((record["timing"]["seconds"] - record["timing"]["transformer_seconds"])
                    / math.ceil(30 / record["config"]["segment_seconds"]) for record in timings)
     metric_seconds = max(summary["metric_seconds"] for summary in summaries)
+    if steady is not None:
+        metric_seconds = max(record["seconds"] for summary in steady["summaries"]
+                             for record in summary["metric_repetitions"][1:])
     baseline_seconds = max(summary["baseline_timing"]["seconds"] for summary in summaries)
     warm_seconds = max(summary["cache_warm_seconds"] for summary in summaries)
     points = []
@@ -49,9 +55,11 @@ def project(preflight, design, remaining):
     b3_cache = 128 * warm_seconds
     b3_hours = 1.25 * (b3_work + b3_cache) / 3600
     b3_hours += max(1, math.ceil(b3_hours / 3.4)) * setup_per_shard
-    return {"utc": now(), "decision": "within_phase_cap" if b2_hours + b3_hours <= remaining else "projection_exceeds_cap",
+    return {"utc": now(), "decision": "within_cap_conditional_b3" if b2_hours + b3_reserve <= remaining else "projection_exceeds_cap",
             "b2_projected_t4_hours": b2_hours, "b3_worst_selected_pair_reserve_t4_hours": b3_hours,
-            "remaining_phase_t4_hours": remaining, "projected_remaining_total_t4_hours": b2_hours + b3_hours,
+            "b3_initial_reserve_t4_hours": b3_reserve,
+            "remaining_phase_t4_hours": remaining, "projected_remaining_total_t4_hours": b2_hours + b3_reserve,
+            "worst_pair_scenario_total_t4_hours": b2_hours + b3_hours,
             "measured_transformer_seconds_per_evaluation": transformer,
             "measured_overhead_seconds_per_segment": overhead, "measured_metric_seconds": metric_seconds,
             "baseline_full_seconds": baseline_seconds, "all_cache_warm_seconds": warm_seconds,
@@ -63,24 +71,35 @@ def project(preflight, design, remaining):
                             "Cache preparation cost measured on two sources applies to all sources",
                             "A quarter-second allowance per clip covers disk cache reload",
                             "25 percent work margin and measured setup overhead with a minimum 0.20 T4-hours per shard",
-                            "Held-out reserve uses the two most expensive distinct points, three seeds and 128 sources",
+                            "The original 3 T4-hour B3 allocation is conditional until validation locks actual configurations",
+                            "The worst-pair scenario separately uses the two most expensive points, three seeds and 128 sources",
+                            "Reproject exact B3 cost at CP3; the 30 T4-hour cap remains mandatory",
                             "Later shard timings must replace this projection before further submission"]}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("outputs/v5_panel_20261106T025157Z"))
+    parser.add_argument("--steady", type=Path)
     args = parser.parse_args()
     root = args.root
     active = read_json(root / "b2/active-run.json")
     if active["pending_verification"]:
         raise ValueError("Verify preflight first")
-    receipt = Path(active["verification"])
+    receipt = root / "b2/verifications/preflight-a1.json"
     ledger = read_json(root / "b2/budget-ledger.json")
-    projection = project(read_json(receipt), read_json(root / "b1/b2-design.json"), ledger["remaining_phase_t4_hours"])
+    steady = read_json(args.steady) if args.steady else None
+    projection = project(read_json(receipt), read_json(root / "b1/b2-design.json"),
+                         ledger["remaining_phase_t4_hours"], steady, ledger["b3_reserved_t4_hours_initial"])
     projection["preflight_verification_sha256"] = sha(receipt)
-    write_json(root / "b2/preflight-budget-projection.json", projection)
-    ledger["b3_reserved_t4_hours"] = projection["b3_worst_selected_pair_reserve_t4_hours"]
-    ledger["projection_sha256"] = sha(root / "b2/preflight-budget-projection.json")
+    if args.steady:
+        projection["steady_verification_sha256"] = sha(args.steady)
+    path = root / "b2" / ("steady-budget-projection.json" if args.steady else "preflight-budget-projection.json")
+    if path.exists():
+        raise ValueError("Preserve the previous budget projection")
+    write_json(path, projection)
+    ledger["b3_reserved_t4_hours"] = projection["b3_initial_reserve_t4_hours"]
+    ledger["projection_sha256"] = sha(path)
+    ledger["projection_path"] = str(path)
     write_json(root / "b2/budget-ledger.json", ledger)
     print({key: value for key, value in projection.items() if key not in {"points", "assumptions"}})

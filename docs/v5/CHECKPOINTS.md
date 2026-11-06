@@ -1,6 +1,6 @@
 # Checkpoint SC203 v5
 
-Trạng thái hiện tại ngày 2026-11-06 là CP2 đã hoàn tất và kiểm chứng. Người dùng đã nâng trần toàn phase lên 30 T4-giờ theo A3. B2 đang triển khai preflight theo A4. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
+Trạng thái hiện tại ngày 2026-11-06 là CP2 đã hoàn tất và kiểm chứng. Người dùng đã nâng trần toàn phase lên 30 T4-giờ theo A3. Preflight B2 đã kiểm chứng theo A4. Dự toán sau warmup vượt trần 30 giờ và đang chờ quyết định trước sweep. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
 
 ## 2026-11-06 — chuẩn bị B0
 
@@ -184,3 +184,34 @@ Theo mục ngân sách của tiền đăng ký, giữ B2 ở trạng thái `bloc
 ## 2026-11-06 — tiếp tục B2 theo trần mới
 
 Người dùng đã phê duyệt trần toàn phase 30 T4-giờ, giữ 48 điểm × 64 nguồn. Đã ghi A3 và A4 trước preflight. Ngân sách còn 28.422312815 T4-giờ sau B0/B1, reserve B3 ban đầu 3 T4-giờ. Kiểm runtime, tương đương cache và timing trước shard sweep đầu tiên.
+
+## 2026-11-06 — preflight B2 hoàn tất, dự toán sau warmup
+
+Hai phiên preflight riêng tư với Internet tắt đều đã hoàn tất và được tải, kiểm hash. Phiên đầu có tám phép kiểm cấu hình trên hai Tesla T4. Phiên steady có bốn phép kiểm bổ sung, sáu lượt metric mỗi worker và kiểm waveform khi model metric cùng nằm trên GPU. Waveform chạy mới, cache RAM và cache đọc lại từ đĩa đều trùng bit. Baseline khớp B1.
+
+Các phép kiểm bao phủ Euler/rk4, guidance 1/2/3/5, prompt gốc/rút gọn/rỗng và segment 10/20/30 giây. Giới hạn của preflight là hai nguồn validation. Sweep đầy đủ vẫn cần 48 cấu hình duy nhất, ba lượt lặp baseline và 64 nguồn.
+
+Metric sau warmup mất tối đa 2.05794783 giây/clip. Transformer mất tối đa 0.06852347 giây/lần gọi khi guidance 1 và 0.12194064 khi guidance lớn hơn 1, trong phép đo model metric cùng nằm trên GPU. Peak CUDA được đo khoảng 9.09 GB ở đường cấu hình có metric residency.
+
+| Thành phần | T4-giờ |
+|---|---|
+| Đã hạch toán B0, B1 và hai preflight | 2.333165972 |
+| Còn lại trong trần phase 30 giờ | 27.666834028 |
+| Dự toán B2, gồm margin 25% và setup theo shard | 26.712186973 |
+| Dự phòng B3 ban đầu | 3.000000000 |
+| Tổng toàn phase theo dự toán hiện tại | 32.045352945 |
+
+Dự phòng B3 ba giờ là phân bổ ban đầu, cần tính lại bằng cấu hình được chọn tại CP3. Kịch bản chọn hai cấu hình đắt nhất cần khoảng 26.387594577 T4-giờ riêng cho B3. Tính khả thi của B3 cần được xác nhận sau lựa chọn validation.
+
+Theo quy tắc ngân sách của tiền đăng ký, sweep giữ ở trạng thái `blocked_by_registered_budget`. Đã gửi câu hỏi về ngoại lệ chạy một shard B2 tối đa hai giờ để đo throughput thực trong trần 30 giờ, hoặc nâng trần. Câu hỏi đang chờ trả lời. Các lựa chọn chưa được coi là phê duyệt.
+
+Đã hoàn thiện mã phân tích validation, quy tắc chọn đã khóa, fANOVA/PED-ANOVA, CV năm fold, bootstrap importance 1000 lượt và sensitivity baseline. Kiểm smoke dùng dữ liệu tổng hợp và bộ test Kaggle 40 test đạt. Importance thực nghiệm và CP3 vẫn chờ sweep đủ dữ liệu.
+
+Bộ test toàn repo đạt 198 test và có một lỗi fixture cũ ở `tests/test_study.py::test_wpe_and_synthetic_observation_graphs`. Fixture tạo Backend bằng `object.__new__`, thiếu `audio_config`. Đã đối chiếu cả fixture và mã `study_audio.py` với base `0e376ce`, hai tệp trùng base. Log đã loại đường dẫn local và lưu ở `outputs/v5_panel_20261106T025157Z/b2/tests-complete.log`.
+
+| Tệp | SHA256 |
+|---|---|
+| `outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-a1.json` | `640df57f0c618231ebc806567dc7398a4a32d346ab6c2ca879b0f3a77db8fc71` |
+| `outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-steady-a1.json` | `666d5607a48979490033c2bfa0f329ccff9e83a26eb69442183ed4d0b30d7c8f` |
+| `outputs/v5_panel_20261106T025157Z/b2/steady-budget-projection.json` | `3ce101af8ef3ef7735ba2538a7cd020869b08c1b511f002f5e877171eeed30dc` |
+| `outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json` | `52b8954c560c7da5bf77262d3fd064b95137a9aa5b9ac5a00fb2e70e7f1a95b1` |

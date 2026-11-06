@@ -4,9 +4,9 @@ import argparse
 import base64
 import io
 import os
-from pathlib import Path
 import subprocess
 import zipfile
+from pathlib import Path
 
 from sonic_refine.common import now, read_json, sha, write_json
 
@@ -25,6 +25,11 @@ def main(args):
     ledger = read_json(root / "b2/budget-ledger.json")
     maximum_charge = 2 * args.hard_seconds / 3600
     reserve = ledger.get("b3_reserved_t4_hours", ledger["b3_reserved_t4_hours_initial"])
+    if args.entry == "sonic_panel.b2":
+        projection = read_json(ledger["projection_path"])
+        if (sha(ledger["projection_path"]) != ledger["projection_sha256"]
+                or projection["decision"] != "within_cap_conditional_b3"):
+            raise ValueError("A verified within-cap projection is required before sweep submission")
     if maximum_charge > ledger["remaining_phase_t4_hours"] - reserve:
         raise ValueError("Attempt would exceed the phase budget or B3 reserve")
     out.mkdir(parents=True)

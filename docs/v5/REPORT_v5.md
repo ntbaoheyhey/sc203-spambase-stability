@@ -1,12 +1,12 @@
 # Báo cáo SC203 v5 Phase C
 
-Cập nhật UTC 2026-11-06T04:46:08.980718+00:00.
+Cập nhật UTC 2026-11-06T05:36:07.342043+00:00.
 
 ## Trạng thái
 
 B0 hoàn tất và đã kiểm chứng. Held-out mới đã kiểm đủ 128 nguồn disjoint. B1 đã chạy offline và qua kiểm chứng.
 
-B2 và B3 đang chờ điều kiện thực hiện. Các checkpoint áp dụng quy trình tiếp tục liên tục được ghi trong `docs/v5/AMENDMENTS.md`, mục A1. Ngưỡng khoa học và trần 12 T4-giờ theo tiền đăng ký.
+B2 và B3 đang chờ điều kiện thực hiện. Các checkpoint áp dụng quy trình tiếp tục liên tục được ghi trong `docs/v5/AMENDMENTS.md`, mục A1. Ngưỡng khoa học theo tiền đăng ký. Trần toàn phase hiện hành là 30 T4-giờ, theo ledger và các amendment đã duyệt.
 
 ## B0 — noise floor
 
@@ -99,9 +99,11 @@ Danh sách ID và hash nằm trong `outputs/v5_panel_20261106T025157Z/b1/heldout
 
 Thiết kế đã khóa gồm 48 điểm duy nhất và 3 lượt baseline lặp, mỗi điểm 64 nguồn. PCG64 seed 7203. Các factor gồm steps, guidance, solver Euler/rk4, prompt và độ dài segment. Danh sách nằm trong `outputs/v5_panel_20261106T025157Z/b1/b2-design.json`.
 
-CLI upstream mặc định Euler 10 bước, guidance 1, chunk 30 giây và overlap 10 giây. Hàm inference_flow mặc định 50 bước, guidance 3, duration 10. Baseline dùng defaults steps/guidance/solver của CLI. DEVIATION gồm snippet đơn, common-prefix, precision FP16/FP32 và TF32 tắt. Segment 10/20 giây cần smoke cho quy tắc pad/hard-concat trước sweep.
+CLI upstream mặc định Euler 10 bước, guidance 1, chunk 30 giây và overlap 10 giây. Hàm inference_flow mặc định 50 bước, guidance 3, duration 10. Baseline dùng defaults steps/guidance/solver của CLI. DEVIATION gồm snippet đơn, common-prefix, precision FP16/FP32 và TF32 tắt. Segment 10/20 giây dùng quy tắc pad/hard-concat đã đăng ký.
 
-Sweep đã đăng ký cần 6,080 lượt segment và 416,640 lần gọi transformer. Ngân sách phase còn 10.422 T4-giờ.
+### Dự toán lịch sử tại CP2
+
+Sweep đã đăng ký cần 6,080 lượt segment và 416,640 lần gọi transformer. Ngân sách phase tại CP2 còn 10.422 T4-giờ trong trần cũ 12 giờ.
 
 | Thành phần dự toán | T4-giờ |
 |---|---|
@@ -112,7 +114,27 @@ Sweep đã đăng ký cần 6,080 lượt segment và 416,640 lần gọi transf
 
 Đây là ngoại suy từ 64 timing B1 với đường adapter frozen. Mỗi segment được pad tới 30 giây. Phần ngoài transformer gồm VAE encode, hai lần decode, text encoding và truyền dữ liệu. Dự toán giả định hai GPU được sử dụng hoàn hảo và guidance tăng batch có chi phí bổ sung bằng 0. Metric, setup, export và B3 đều chưa được cộng. Tối ưu cache hoặc lược tính toán phụ cần kiểm tương đương waveform và đo timing riêng trước khi dùng để lập ngân sách.
 
-B2 đang bị chặn bởi dự toán đường chạy hiện tại vượt ngân sách đã khóa. Cần quyết định điều chỉnh thiết kế hoặc ngân sách trước khi chạy sweep.
+Tại CP2, dự toán đường adapter frozen vượt ngân sách cũ. Người dùng sau đó đã duyệt trần 30 T4-giờ tại A3 và preflight cache được triển khai theo A4.
+
+### Preflight đã kiểm chứng
+
+Hai phiên preflight có tổng 12 phép kiểm cấu hình trên hai Tesla T4. Waveform chạy mới, cache RAM và cache đọc lại từ đĩa trùng bit. Baseline khớp B1. Đã kiểm rk4, segment 10/20/30 giây và metric offline cùng nằm trên GPU. Phiên steady kiểm thêm waveform khi model metric đang chiếm bộ nhớ GPU và lặp metric sáu lần mỗi worker.
+
+### Dự toán hiện hành sau warmup
+
+| Thành phần | T4-giờ |
+|---|---|
+| B0, B1 và hai phiên preflight đã hạch toán | 2.333 |
+| Sweep B2 dự toán | 26.712 |
+| Dự phòng B3 ban đầu | 3.000 |
+| Tổng dự toán toàn phase | 32.045 |
+| Trần hiện hành | 30.000 |
+
+Metric sau warmup mất tối đa 2.058 giây/clip. Dự toán dùng timing chậm nhất đã đo, margin công việc 25% và chi phí khởi tạo theo shard. Guidance lớn hơn 1 tăng batch transformer và được dự toán riêng. B2 dự kiến cần 8 shard, mỗi shard tối đa hai giờ wall.
+
+Dự phòng B3 ba giờ là phân bổ ban đầu. Chi phí thực phụ thuộc cấu hình chọn tại CP3. Kịch bản chọn hai cấu hình đắt nhất cần khoảng 26.388 T4-giờ riêng cho B3. Cần dự toán lại B3 khi đã khóa lựa chọn validation.
+
+Dự toán hiện vượt trần phase. Sweep chờ quyết định ngân sách hoặc ngoại lệ chạy một shard đo throughput thực.
 
 Bảng fANOVA, PED-ANOVA, biên độ metric và hai cấu hình đề xuất đang chờ sweep đủ dữ liệu. Quy tắc chọn và các ngưỡng thực tiễn giữ theo tiền đăng ký.
 
@@ -126,11 +148,12 @@ B3 đang chờ khóa cấu hình tại CP3 và ngân sách hợp lệ. Bootstrap
 - Đã chuẩn bị wheelhouse/checkpoint metric trên Kaggle CPU và kiểm hash assets.
 - Đã tải, kiểm ID/hash của 128 nguồn held-out mới.
 - Đã chạy và kiểm B1 trên 64 nguồn validation.
+- Đã kiểm preflight cache, cấu hình, metric residency và timing sau warmup.
 
 ## Không làm được/chưa kiểm
 
 - Sweep B2, importance, lựa chọn cấu hình và phép chấm B3 đang chờ thực hiện.
-- Smoke solver rk4, segment 10/20 giây và mọi tối ưu cache còn chưa chạy.
+- Throughput toàn sweep 64 nguồn và chi phí B3 theo cấu hình được chọn còn chưa đo.
 - Noise floor cho metric ngoài mel-SSIM cần các lượt lặp B2.
 - CLAP/PQ đã chạy offline trên Kaggle. Kiểm local dùng hash embedding và aggregate, còn inference lặp độc lập của hai metric học được chưa thực hiện.
 
@@ -148,7 +171,10 @@ Giới hạn gồm subset EQ/Dynamics, ba lượt lặp noise sơ bộ, sample F
 | `outputs/v5_panel_20261106T025157Z/b1/remote-identity-verified.json` | `26b2f059a2a4a701ddee6a15643d7762bb036246d1324fd2fa2f601bbded7326` |
 | `outputs/v5_panel_20261106T025157Z/b1/verification.json` | `c3f5d94912a1ccb4a15f7717203352062cc8b8da4b087400696bda2367ac44dd` |
 | `outputs/v5_panel_20261106T025157Z/b1/b2-budget-projection.json` | `fb4ffd61a1be74f156675e3ae71bb060c0546584be174e65c2120f9e34e39cbf` |
-| `outputs/v5_panel_20261106T025157Z/b1/budget-ledger.json` | `3f283d3e869fe7cfded07fd41e70f895e65414f9bd6270e02504de1f706c50db` |
+| `outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json` | `52b8954c560c7da5bf77262d3fd064b95137a9aa5b9ac5a00fb2e70e7f1a95b1` |
+| `outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-a1.json` | `640df57f0c618231ebc806567dc7398a4a32d346ab6c2ca879b0f3a77db8fc71` |
+| `outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-steady-a1.json` | `666d5607a48979490033c2bfa0f329ccff9e83a26eb69442183ed4d0b30d7c8f` |
+| `outputs/v5_panel_20261106T025157Z/b2/steady-budget-projection.json` | `3ce101af8ef3ef7735ba2538a7cd020869b08c1b511f002f5e877171eeed30dc` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/summary.json` | `11c374c9976f9a24428980871cedd0f08cfde46453a8ad0e07ee936e195d60d7` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/capability.json` | `b65b3cb0d67a53cdd161b8f0bb12a2016f12e2784b434238e7a27f32a6ac6a45` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/session.json` | `9bcce57400cb947a40d57e310b5aec61ab715dae3fb35ed5681588aa231f1571` |
@@ -156,4 +182,4 @@ Giới hạn gồm subset EQ/Dynamics, ba lượt lặp noise sơ bộ, sample F
 
 Final lock lịch sử được khóa bằng SHA256 `6daaf44d54f8b66a8c3387ce18cfdc2530362d4bf237b9b5eded1d7889ecb774`.
 
-Ngân sách đã ghi nhận trong ledger hiện hành là 1.57768718 T4-giờ. B0 và B1 đã được hạch toán, B1 có session receipt và quota API cuối phiên.
+Ngân sách đã ghi nhận trong ledger hiện hành là 2.33316597 T4-giờ. Ledger gồm B0, B1 và các phiên preflight đã thu đủ session receipt và quota API.
