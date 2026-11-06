@@ -250,3 +250,8 @@ Dự toán theo carry đã kiểm còn 2490 clip, cần 22.000157776 T4-giờ ch
 ## 2026-11-06 — shard B2 thứ hai đang chạy
 
 Kernel private `aajayagh/sc203-v5-b2-sweep-20261106-a2` đã được gửi lúc 10:16:32 UTC từ commit `308e69e`, timeout 7200 giây, Internet tắt và resume carry 774 clip đã kiểm. API trả enum QUEUED bằng giá trị mặc định nên `.to_dict()` thiếu trường status ngay sau submit. Đã đối chiếu submission version 1, SHA256 mã remote và cấu hình private/offline, rồi xác nhận RUNNING. Mã điều khiển dùng `.status.name` để xử lý trạng thái này, bộ Kaggle đạt 48 test. Collector PID 9806 tiếp tục thu hồi và hạch toán sau phiên.
+
+
+## 2026-11-06 — chuẩn bị báo cáo cuối trong lúc shard thứ hai chạy
+
+Lúc 11:30 UTC, shard `sweep-a2` tiếp tục chạy từ 774 clip đã kiểm. Đã mở rộng bộ sinh báo cáo để trình bày importance, bootstrap CI, sensitivity baseline, lựa chọn CP3 và kết quả B3 từ receipt đã khóa. Đã thêm đường kiểm `analyze_heldout.py --verify`, rehash evidence và tính lại mọi thống kê trước khi khóa receipt cuối. Bộ Kaggle đạt 53 test bằng dữ liệu fixture và các kiểm hiện có. Báo cáo thực nghiệm CP3 và B3 còn chờ sweep đầy đủ. Receipt mã và log nằm ở `outputs/v5_panel_20261106T025157Z/b2/final-report-code-verification.json` và `b2/tests-final-report-preparation.log`.

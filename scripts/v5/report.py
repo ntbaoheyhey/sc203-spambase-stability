@@ -12,6 +12,138 @@ def number(value):
     return 'N/A' if value is None else f'{value:.9g}'
 
 
+def interval(values):
+    return '[' + ', '.join(number(value) for value in values) + ']'
+
+
+def verified_analyses(root):
+    cp3_path = root / 'b2/cp3-lock.json'
+    final_path = root / 'b3/analysis-verification.json'
+    validation, final = None, None
+    if cp3_path.exists():
+        lock = read_json(cp3_path)
+        if lock['status'] not in {'verified_selected', 'verified_no_selection'}:
+            raise ValueError('Report requires a verified CP3 lock')
+        folder = root / 'b2/analysis'
+        if sha(folder / 'summary.json') != lock['analysis_sha256']:
+            raise ValueError('Locked validation analysis changed')
+        for name, expected in lock['analysis_files'].items():
+            if sha(folder / name) != expected:
+                raise ValueError('Locked validation analysis artifact changed')
+        validation = read_json(folder / 'summary.json')
+        if (validation['selection']['selected'] != lock['selected']
+                or bool(lock['selected']) != (lock['status'] == 'verified_selected')):
+            raise ValueError('Report selections differ from CP3')
+    if final_path.exists():
+        receipt = read_json(final_path)
+        folder = root / 'b3/analysis'
+        if (validation is None or receipt['status'] != 'verified'
+                or receipt['identity']['cp3_lock_sha256'] != sha(cp3_path)
+                or sha(folder / 'summary.json') != receipt['summary_sha256']):
+            raise ValueError('Report requires verified final results tied to CP3')
+        for name, expected in receipt['analysis_files'].items():
+            if sha(folder / name) != expected:
+                raise ValueError('Verified final-analysis artifact changed')
+        final = read_json(folder / 'summary.json')
+    return validation, final
+
+
+def validation_lines(summary):
+    if summary is None:
+        return ['Bảng fANOVA, PED-ANOVA, biên độ metric và lựa chọn cấu hình đang chờ sweep đủ dữ liệu. '
+                'Quy tắc chọn và các ngưỡng thực tiễn theo tiền đăng ký.']
+    lines = ['### CP3 — biên độ metric và noise', '',
+             'Phân tích dùng 48 điểm duy nhất. Baseline dùng mean của ba lượt lặp bổ sung. '
+             'Sensitivity dùng baseline ở điểm duy nhất đầu tiên. Mỗi metric có 1000 bootstrap theo trial, '
+             'random forest 128 cây, max depth 16 và CV năm fold.', '',
+             '| Metric | Min | Max | Biên độ | SD noise | Ngưỡng thực tiễn | Mean CV R² | Biên độ > 3 SD |',
+             '|---|---|---|---|---|---|---|---|']
+    for row in summary['metrics']:
+        values = [row[key] for key in ('min', 'max', 'range', 'noise_sd', 'practical_threshold', 'surrogate_cv_r2_mean')]
+        lines.append('| ' + ' | '.join([row['metric'], *map(number, values),
+                     'Có' if row['range_exceeds_noise'] else 'Không có ý nghĩa']) + ' |')
+    lines += ['', '![Biên độ metric trên validation](../../' + str(ROOT / 'b2/analysis/metric-ranges.png') + ')', '',
+              '### Importance và độ ổn định thứ hạng', '',
+              'CI percentile 95% và xác suất đứng đầu được tính từ bootstrap trial. '
+              'Khi hòa hạng đầu, mỗi factor nhận phần xác suất bằng nhau. '
+              'Cột sensitivity dùng baseline đầu tiên. CV R² phản ánh khả năng dự đoán của surrogate trên năm fold.']
+    for row in summary['metrics']:
+        lines += ['', f"#### {row['metric']}", '',
+                  'CV R² theo fold ' + ', '.join(number(value) for value in row['surrogate_cv_r2']) + '.']
+        if row['constant_metric'] or not row['range_exceeds_noise']:
+            lines += ['', 'Biên độ nằm trong ngưỡng noise đã đo, importance được ghi không có ý nghĩa.']
+        if row['surrogate_cv_r2_mean'] <= 0:
+            lines += ['', 'Mean CV R² ≤ 0 cho thấy surrogate có khả năng dự đoán hạn chế. '
+                      'Diễn giải thứ hạng cùng biên độ và độ ổn định bootstrap.']
+        for method in ('fanova', 'ped_anova'):
+            lines += ['', f"**{'fANOVA' if method == 'fanova' else 'PED-ANOVA'}**", '',
+                      '| Factor | Importance | CI 95% | CI hạng 95% | Xác suất hạng đầu | Sensitivity |',
+                      '|---|---|---|---|---|---|']
+            for factor, estimate in row['importance'][method].items():
+                bounds = row['bootstrap_intervals'][method][factor]
+                lines.append('| ' + ' | '.join([factor, number(estimate), interval(bounds['importance_ci95']),
+                             interval(bounds['rank_ci95']), number(bounds['probability_top_rank']),
+                             number(row['first_baseline_sensitivity'][method][factor])]) + ' |')
+    lines += ['', '![Importance kèm biên độ và noise](../../' + str(ROOT / 'b2/analysis/importance.png') + ')', '',
+              '### Cấu hình chọn trên validation', '']
+    selected = summary['selection']['selected']
+    if not selected:
+        lines += ['Tập cấu hình đạt quy tắc chọn rỗng. Phase kết thúc tại CP3 theo tiền đăng ký. '
+                  'Held-out giữ trạng thái chưa chấm.']
+        return lines
+    lines += ['| Run | Steps | Guidance | Solver | Prompt | Segment giây | Mean RTF | Metric vượt ngưỡng |',
+              '|---|---|---|---|---|---|---|---|']
+    for row in selected:
+        config = row['config']
+        lines.append('| ' + ' | '.join([row['run_id'], *[str(config[key]) for key in
+                     ('steps', 'guidance', 'solver', 'prompt', 'segment_seconds')], number(row['mean_rtf']),
+                     ', '.join(row['improved'])]) + ' |')
+    lines += ['', '| Run | Metric | Delta có hướng | Ngưỡng thực tiễn | 3 SD noise |', '|---|---|---|---|---|']
+    for row in selected:
+        for metric, delta in row['directed_deltas'].items():
+            lines.append(f"| {row['run_id']} | {metric} | {number(delta)} | "
+                         f"{number(summary['selection']['practical_thresholds'][metric])} | "
+                         f"{number(3 * summary['selection']['baseline_noise_sd'][metric])} |")
+    return lines
+
+
+def heldout_lines(validation, summary):
+    if summary is None:
+        if validation is not None and not validation['selection']['selected']:
+            return ['Phase dừng tại CP3 theo quy tắc chọn. Tập held-out tiếp tục được giữ chưa chấm.']
+        return ['B3 chờ cấu hình CP3, ngân sách hợp lệ và đủ bằng chứng kiểm chứng. '
+                'Bootstrap theo nguồn, Wilcoxon, Holm và phân tích xung đột metric dùng quy tắc đã đăng ký.']
+    lines = [f"Đã chạy và kiểm trên {summary['n_sources']} nguồn held-out, generation seed 203, 1203, 2203. "
+             'Metric theo nguồn được lấy mean ba seed trước khi bootstrap paired. '
+             'FAD là mean của ba FAD theo seed, bootstrap dùng chung chỉ số nguồn giữa mọi seed và phương án. '
+             'Mỗi CI dùng 10000 bootstrap, seed 9203.', '',
+             'Delta dương biểu thị cải thiện ở mọi metric. CI 95% là percentile. '
+             'p thô dùng Wilcoxon hai phía cho metric theo nguồn và bootstrap null-centered cho FAD. '
+             'Holm gộp mọi phép so cấu hình × metric hợp lệ.', '',
+             '| Cấu hình | Metric | N | Baseline | Cấu hình | Delta | CI 95% | p thô | p Holm | Ngưỡng thực tiễn | 3 SD noise | Đạt quy tắc |',
+             '|---|---|---|---|---|---|---|---|---|---|---|---|']
+    for row in summary['comparisons']:
+        if row['status'] != 'complete':
+            lines.append(f"| {row['method']} | {row['metric']} | {row['n_sources']} | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | {row['reason']} |")
+            continue
+        lines.append('| ' + ' | '.join([row['method'], row['metric'], str(row['n_sources']),
+                     number(row['baseline_mean']), number(row['candidate_mean']), number(row['mean_delta']),
+                     interval(row['ci95']), number(row['p_unadjusted']), number(row['p_holm']),
+                     number(row['practical_threshold']), number(row['noise_threshold']),
+                     'Có' if row['supported_under_preregistered_rule'] else 'Chưa đạt']) + ' |')
+    lines += ['', '### Kết luận theo cấu hình và xung đột metric', '']
+    for row in summary['conclusions']:
+        supported = ', '.join(row['supported_metrics']) or 'chưa có metric đạt'
+        improved = ', '.join(row['improved_point_estimates']) or 'tập rỗng'
+        worsened = ', '.join(row['worsened_point_estimates']) or 'tập rỗng'
+        harms = ', '.join(row['practical_harms']) or 'tập rỗng'
+        decision = 'Đạt điều kiện đáng đi tiếp' if row['worth_continuing_under_rule'] else 'Chưa đạt điều kiện đáng đi tiếp'
+        lines += [f"- `{row['method']}`. {decision} theo quy tắc đã đăng ký, với {supported}. "
+                  f"Metric có point estimate cải thiện gồm {improved}. Metric có point estimate xấu đi gồm {worsened}. "
+                  f"Metric xấu đi quá ngưỡng thực tiễn gồm {harms}."]
+    return lines
+
+
 def main():
     b0 = read_json(ROOT / 'download/outputs/v5_panel_20261106T025157Z/summary.json')
     heldout = read_json(B1 / 'heldout-verification.json')
@@ -24,6 +156,7 @@ def main():
     budget_path = B1 / 'budget-ledger.json'
     budget = read_json(budget_path) if budget_path.exists() else read_json(ROOT / 'budget-ledger.json')
     b2 = ROOT / 'b2'
+    validation, final = verified_analyses(ROOT)
     preflight_paths = sorted((b2 / 'verifications').glob('preflight*.json'))
     preflights = [read_json(path) for path in preflight_paths]
     sweep_paths = sorted((b2 / 'verifications').glob('sweep*.json'))
@@ -34,6 +167,28 @@ def main():
     sweep_progress = (f'B2 đã kiểm chứng {verified_clips}/3264 clip từ {len(sweep_receipts)} shard. '
                       'Sweep tiếp tục theo carry đã kiểm và dự toán ngân sách hiện hành.'
                       if sweep_receipts else 'B2 đang thực hiện, kiểm chứng local chờ đủ output của shard đầu.')
+    if validation is not None:
+        sweep_progress = f'B2 hoàn tất, đã kiểm {verified_clips}/3264 clip và khóa CP3.'
+    b3_paths = sorted((ROOT / 'b3/verifications').glob('*.json'))
+    b3_receipts = [read_json(path) for path in b3_paths]
+    if any(receipt['status'] != 'verified' for receipt in b3_receipts):
+        raise ValueError('Report requires verified held-out receipts')
+    b3_clips = sum(receipt['new_clips'] for receipt in b3_receipts)
+    b3_progress = 'B3 chờ khóa lựa chọn tại CP3.'
+    heldout_state = 'Held-out đang ở trạng thái chưa chấm.'
+    if validation is not None:
+        b3_progress = ('B3 chờ đủ inference và kiểm chứng.' if validation['selection']['selected'] else
+                       'Phase kết thúc tại CP3 theo quy tắc chọn đã đăng ký.')
+    if b3_paths:
+        b3_progress = f'B3 đã kiểm chứng {b3_clips} clip từ {len(b3_paths)} shard.'
+        heldout_state = 'Held-out được chấm sau khi khóa cấu hình tại CP3.'
+    b3_active_path = ROOT / 'b3/active-run.json'
+    if b3_active_path.exists():
+        active = read_json(b3_active_path)
+        b3_progress += f" Trạng thái phiên held-out gần nhất là `{active['status']}`."
+        heldout_state = 'Held-out đã được đưa vào phiên B3 theo khóa CP3. Số đã kiểm được ghi riêng ở phần B3.'
+    if final is not None:
+        b3_progress = f'B3 hoàn tất, đã kiểm {b3_clips} clip và tính lại toàn bộ thống kê cuối.'
     if any(receipt['status'] != 'verified' for receipt in preflights):
         raise ValueError('Report requires verified preflight receipts')
     current_projection = None
@@ -52,7 +207,7 @@ def main():
              '## Trạng thái', '',
              'B0 hoàn tất và đã kiểm chứng. Held-out mới đã kiểm đủ 128 nguồn disjoint. '
              + ('B1 đã chạy offline và qua kiểm chứng.' if panel else 'B1 đang chạy trên Kaggle riêng tư với Internet tắt.'), '',
-             (sweep_progress + ' B3 chờ khóa lựa chọn tại CP3. Các checkpoint áp dụng quy trình tiếp tục liên tục '
+             (sweep_progress + ' ' + b3_progress + ' Các checkpoint áp dụng quy trình tiếp tục liên tục '
              'được ghi trong `docs/v5/AMENDMENTS.md`, mục A1. Ngưỡng khoa học theo tiền đăng ký. '
              f"Trần toàn phase hiện hành là {budget.get('phase_cap_t4_hours', 12):g} T4-giờ, theo ledger và các amendment đã duyệt."), '',
              '## B0 — noise floor', '',
@@ -110,7 +265,7 @@ def main():
               ('Đã chọn và kiểm 128 nguồn official test tại revision '
               '`04cc0dd51ff748b41373308d9ee152796c840233` của `amaai-lab/SonicMasterDataset`. '
               'Danh sách loại lấy từ manifest và receipt lịch sử. Đã đối chiếu 256 tệp mới '
-              'với 768 tệp lịch sử bằng hash tệp và hash PCM. Held-out đang ở trạng thái chưa chấm.'), '',
+              'với 768 tệp lịch sử bằng hash tệp và hash PCM. ' + heldout_state), '',
               '| Thuộc tính | Số nguồn |', '|---|---|']
     lines += [f'| {key} | {value} |' for key, value in sorted(heldout['attributes'].items())]
     lines += ['', ('Danh sách ID và hash nằm trong '
@@ -151,7 +306,7 @@ def main():
                   'trên hai Tesla T4. Waveform chạy mới, cache RAM và cache đọc lại từ đĩa trùng bit. '
                   'Baseline khớp B1. Đã kiểm rk4, segment 10/20/30 giây và metric offline cùng nằm trên GPU. '
                   'Phiên steady kiểm thêm waveform khi model metric đang chiếm bộ nhớ GPU và lặp metric sáu lần mỗi worker.')]
-    if current_projection:
+    if current_projection and current_projection.get('phase') != 'b3':
         total = budget['charged_t4_hours'] + current_projection['projected_remaining_total_t4_hours']
         lines += ['', '### Tiến độ sweep và dự toán hiện hành', '', sweep_progress, '',
                   '| Thành phần | T4-giờ |', '|---|---|',
@@ -172,11 +327,19 @@ def main():
                   'Dự toán hiện vượt trần phase. Sweep chờ quyết định ngân sách của người dùng.'
                   if current_projection['decision'] == 'projection_exceeds_cap' else
                   'Dự toán B2 cùng dự phòng B3 ban đầu nằm trong trần hiện hành.']
-    lines += ['', ('Bảng fANOVA, PED-ANOVA, biên độ metric và hai cấu hình đề xuất đang chờ sweep đủ dữ liệu. '
-              'Quy tắc chọn và các ngưỡng thực tiễn giữ theo tiền đăng ký.'), '',
-              '## B3 — đánh giá cuối', '',
-              ('B3 đang chờ khóa cấu hình tại CP3 và ngân sách hợp lệ. Bootstrap theo nguồn, Wilcoxon, '
-              'Holm và phân tích xung đột metric sẽ dùng quy tắc đã đăng ký.'), '',
+    elif current_projection:
+        total = budget['charged_t4_hours'] + current_projection['projected_remaining_total_t4_hours']
+        lines += ['', '### Ngân sách sau lựa chọn CP3', '',
+                  '| Thành phần | T4-giờ |', '|---|---|',
+                  f"| Tổng session đã hạch toán | {budget['charged_t4_hours']:.3f} |",
+                  f"| B3 còn lại theo cấu hình đã khóa | {current_projection['b3_projected_t4_hours']:.3f} |",
+                  f"| Tổng dự toán toàn phase | {total:.3f} |",
+                  f"| Trần hiện hành | {budget['phase_cap_t4_hours']:.3f} |", '',
+                  'Dự toán dùng timing của cấu hình đã chọn, ba seed trên 128 nguồn, '
+                  'bao gồm cache, embedding target, metric, chi phí session và margin công việc 25%.']
+    lines += [''] + validation_lines(validation)
+    lines += ['', '## B3 — đánh giá cuối', '', b3_progress, ''] + heldout_lines(validation, final)
+    lines += ['',
               '## Đã chạy và kiểm', '',
               '- Đã chạy B0 với 192 lượt inference, noise floor và các tham chiếu.',
               '- Đã chuẩn bị wheelhouse/checkpoint metric trên Kaggle CPU và kiểm hash assets.',
@@ -184,11 +347,22 @@ def main():
               '- ' + ('Đã chạy và kiểm B1 trên 64 nguồn validation.' if panel else 'B1 đang chạy và chờ kiểm chứng output.'),
               '- ' + ('Đã kiểm preflight cache, cấu hình, metric residency và timing sau warmup.' if preflights else
                       'Preflight cấu hình và cache đang chờ thực hiện.'),
-              f'- B2 đã kiểm chứng {verified_clips}/3264 clip với receipt và metric tính lại local.', '',
-              '## Không làm được/chưa kiểm', '',
-              '- Sweep B2 đang thực hiện. Importance, lựa chọn cấu hình và phép chấm B3 chờ đủ sweep.',
-              '- Throughput toàn sweep 64 nguồn và chi phí B3 theo cấu hình được chọn còn chưa đo.',
-              '- Noise floor cho metric ngoài mel-SSIM cần các lượt lặp B2.',
+              f'- B2 đã kiểm chứng {verified_clips}/3264 clip với receipt và metric tính lại local.']
+    if validation is not None:
+        lines += ['- Đã kiểm CP3, tính importance, bootstrap thứ hạng và khóa lựa chọn từ validation.']
+    if b3_paths:
+        lines += [f'- B3 đã kiểm {b3_clips} clip với hash, metric paired và carry theo cấu hình CP3.']
+    if final is not None:
+        lines += ['- Đã tính lại mọi CI, Wilcoxon, bootstrap FAD và Holm, rồi khóa receipt thống kê cuối.']
+    lines += ['', '## Không làm được/chưa kiểm', '']
+    if validation is None:
+        lines += ['- Sweep B2 đang thực hiện. Importance, lựa chọn cấu hình và phép chấm B3 chờ đủ sweep.',
+                  '- Throughput toàn sweep và chi phí B3 theo cấu hình được chọn còn chưa đo.',
+                  '- Noise floor cho metric ngoài mel-SSIM cần các lượt lặp B2.']
+    elif final is None:
+        lines += ['- B3 còn chờ đủ phép chạy và kiểm chứng.' if validation['selection']['selected'] else
+                  '- Held-out giữ chưa chấm vì tập cấu hình đạt quy tắc chọn tại CP3 rỗng.']
+    lines += [
               ('- CLAP/PQ đã chạy offline trên Kaggle. Kiểm local dùng hash embedding và aggregate, '
               'còn inference lặp độc lập của hai metric học được chưa thực hiện.'), '',
               ('Giới hạn gồm subset EQ/Dynamics, ba lượt lặp noise sơ bộ, sample FAD 64 nguồn và '
@@ -200,6 +374,12 @@ def main():
              B1 / 'heldout-verification.json', B1 / 'b2-design.json', B1 / 'remote-identity-verified.json']
     paths += [path for path in [panel_path, projection_path, budget_path] if path.exists()]
     paths += preflight_paths + sweep_paths
+    paths += b3_paths
+    if validation is not None:
+        paths += [b2 / 'cp3-lock.json', b2 / 'analysis/summary.json',
+                  b2 / 'analysis/metric-ranges.png', b2 / 'analysis/importance.png']
+    if final is not None:
+        paths += [ROOT / 'b3/analysis-verification.json', ROOT / 'b3/analysis/summary.json']
     if current_projection_path:
         paths.append(current_projection_path)
     if panel:

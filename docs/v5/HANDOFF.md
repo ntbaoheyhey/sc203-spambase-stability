@@ -1,6 +1,6 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-06 khoảng 10:19 UTC, 17:19 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-06 khoảng 11:30 UTC, 18:30 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
 ## Chỉ dẫn mới nhất
 
@@ -42,6 +42,13 @@ Shard đầu tiên `sweep-a1` đã tải đủ, hạch toán và kiểm chứng 
 - Toàn repo trước phiên này có 198 pass và một lỗi fixture WPE cũ thiếu `audio_config`, chi tiết `b2/tests-complete.log`. Phiên này chỉ chạy lại bộ Kaggle liên quan.
 - Mở rộng B3 đã kiểm bằng fixture và validation-only equivalence. End-to-end Kaggle B3, upload audio mới, report cuối cần kiểm/hoàn thiện sau khi có sweep đầy đủ. CP3 lock writer đã được bổ sung và có kiểm thử gate ở phiên tiếp tục.
 
+## Chuẩn bị báo cáo và kiểm thống kê cuối lúc 11:30 UTC
+
+- Đã mở rộng `scripts/v5/report.py` để lấy importance, CI bootstrap thứ hạng, sensitivity và cấu hình từ CP3 lock đã kiểm. Bảng held-out và kết luận yêu cầu receipt thống kê cuối. Các trạng thái còn chờ được ghi riêng.
+- `scripts/v5/analyze_heldout.py --verify` rehash evidence B3 và tính lại từng phép bootstrap, Wilcoxon, Holm trước khi tạo `b3/analysis-verification.json` immutable. Sau khi đã khóa receipt, script từ chối ghi đè.
+- Bộ Kaggle đạt 53 test, bao gồm fixture kiểm gate báo cáo, thay đổi artifact và thống kê. Log `b2/tests-final-report-preparation.log`, receipt `b2/final-report-code-verification.json`. Đây là kiểm local bằng fixture. Phân tích CP3 và held-out thực nghiệm còn chờ sweep.
+- Shard `sweep-a2` tiếp tục RUNNING khi kiểm 11:25 UTC. Collector PID 9806 vẫn hoạt động. Chưa thu đủ evidence của shard này.
+
 ## Thứ tự tiếp tục sau chỉ dẫn của người dùng
 
 1. Đọc chỉ dẫn mới nhất, checkpoint, amendments và active-run. Kiểm kernel, collector, download/verification receipt và ledger.
@@ -52,7 +59,7 @@ Shard đầu tiên `sweep-a1` đã tải đủ, hạch toán và kiểm chứng 
 6. Đủ 3264 clip thì chạy `scripts/v5/analyze_sweep.py`. Optuna 4.2.1 có ở `b2/analysis-deps`. Phân tích gồm fANOVA/PED-ANOVA, CV năm fold, 1000 bootstrap mỗi metric và sensitivity baseline. Tự kiểm CP3, ghi checkpoint và tạo lock immutable.
 7. CP3 lock mà mã B3 chờ gồm `status=verified_selected`, `selected`, `baseline_config`, `heldout_rows_sha256`, `heldout_verification_sha256`, `analysis_sha256`, `b2_carry_sha256`, `timing_projection_path`, `timing_projection_sha256`. Dùng `scripts/v5/lock_cp3.py` sau khi kiểm chứng và dự toán lại đủ 3264 clip. Nếu tập chọn rỗng, hoàn thiện báo cáo dừng tại CP3 theo tiền đăng ký.
 8. Nếu chọn được cấu hình, chuẩn bị B3, dự toán bằng `project_heldout.py`, đối chiếu trần 36 giờ và quota rồi mới upload private/chạy. B3 dùng `--phase b3` ở submit/collect/verify. Carry giữ tên `b2-carry.json` do dùng chung merger. Kiểm riêng chuẩn bị, đóng gói và metadata offline trước lần gửi đầu.
-9. Hoàn thiện báo cáo tiếng Việt, hash, draft PR và trạng thái cuối. Lịch đã ACTIVE theo A8. Khi toàn bộ công việc hoàn tất có bằng chứng, tạm dừng lịch.
+9. Sau khi B3 đã đủ và kiểm, chạy `analyze_heldout.py`, rồi chạy lại với `--verify` để khóa receipt thống kê. Dự toán B3 cuối với carry đầy đủ, sau đó hoàn thiện báo cáo tiếng Việt bằng `report.py`, hash, draft PR và trạng thái cuối. Lịch đã ACTIVE theo A8. Khi toàn bộ công việc hoàn tất có bằng chứng, tạm dừng lịch.
 
 ## Môi trường local
 

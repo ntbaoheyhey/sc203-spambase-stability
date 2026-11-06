@@ -1,6 +1,6 @@
 # Báo cáo SC203 v5 Phase C
 
-Cập nhật UTC 2026-11-06T10:16:16.126357+00:00.
+Cập nhật UTC 2026-11-06T11:27:36.385713+00:00.
 
 ## Trạng thái
 
@@ -138,11 +138,13 @@ Dự phòng B3 ba giờ là phân bổ ban đầu. Chi phí thực phụ thuộc
 
 Dự toán B2 cùng dự phòng B3 ban đầu nằm trong trần hiện hành.
 
-Bảng fANOVA, PED-ANOVA, biên độ metric và hai cấu hình đề xuất đang chờ sweep đủ dữ liệu. Quy tắc chọn và các ngưỡng thực tiễn giữ theo tiền đăng ký.
+Bảng fANOVA, PED-ANOVA, biên độ metric và lựa chọn cấu hình đang chờ sweep đủ dữ liệu. Quy tắc chọn và các ngưỡng thực tiễn theo tiền đăng ký.
 
 ## B3 — đánh giá cuối
 
-B3 đang chờ khóa cấu hình tại CP3 và ngân sách hợp lệ. Bootstrap theo nguồn, Wilcoxon, Holm và phân tích xung đột metric sẽ dùng quy tắc đã đăng ký.
+B3 chờ khóa lựa chọn tại CP3.
+
+B3 chờ cấu hình CP3, ngân sách hợp lệ và đủ bằng chứng kiểm chứng. Bootstrap theo nguồn, Wilcoxon, Holm và phân tích xung đột metric dùng quy tắc đã đăng ký.
 
 ## Đã chạy và kiểm
 
@@ -156,7 +158,7 @@ B3 đang chờ khóa cấu hình tại CP3 và ngân sách hợp lệ. Bootstrap
 ## Không làm được/chưa kiểm
 
 - Sweep B2 đang thực hiện. Importance, lựa chọn cấu hình và phép chấm B3 chờ đủ sweep.
-- Throughput toàn sweep 64 nguồn và chi phí B3 theo cấu hình được chọn còn chưa đo.
+- Throughput toàn sweep và chi phí B3 theo cấu hình được chọn còn chưa đo.
 - Noise floor cho metric ngoài mel-SSIM cần các lượt lặp B2.
 - CLAP/PQ đã chạy offline trên Kaggle. Kiểm local dùng hash embedding và aggregate, còn inference lặp độc lập của hai metric học được chưa thực hiện.
 
