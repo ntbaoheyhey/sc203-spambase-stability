@@ -2,10 +2,10 @@
 
 import argparse
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 from sonic_refine.common import now, read_json, sha, write_json
 
@@ -64,7 +64,11 @@ def main(wait):
         write_json(ledger_path, ledger)
     elif entries[attempt]["session_sha256"] != sha(evidence / "session.json"):
         raise ValueError("Attempt was charged using different evidence")
-    active.update(evidence=str(evidence), budget_charged=True, pending_verification=True)
+    verified = False
+    if active.get("verification"):
+        receipt = Path(active["verification"])
+        verified = receipt.exists() and sha(receipt) == active["verification_sha256"]
+    active.update(evidence=str(evidence), budget_charged=True, pending_verification=not verified)
     write_json(active_path, active)
     print({"status": status, "evidence": str(evidence),
            "charged_t4_hours": entries[attempt]["charged_t4_hours"],
