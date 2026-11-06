@@ -35,3 +35,17 @@ RTF của các cấu hình sweep ghi timing inference sau khi chuẩn bị cache
 Ngày 2026-11-06, sau khi nhận dự toán sau warmup, người dùng chọn rõ “Nâng trần lên 36 T4-giờ, dự toán lại B3 sau khi chọn cấu hình”. Trần toàn phase B0–B3 là 36 T4-giờ, bao gồm 2.333165972 T4-giờ đã hạch toán cho B0, B1 và hai phiên preflight. Dự phòng B3 ban đầu là ba T4-giờ. Sau khi khóa cấu hình tại CP3, phải tính lại chi phí baseline và các cấu hình được chọn trên 128 nguồn, ba seed, rồi đối chiếu với ngân sách thực còn lại.
 
 Tiếp tục thiết kế đã khóa gồm 48 cấu hình duy nhất, ba lượt baseline lặp và 64 nguồn validation. Mỗi shard tối đa hai giờ wall, tiếp tục từ carry đã kiểm chứng. Theo dõi quota tài khoản và reset theo A3. Các ngưỡng khoa học theo SHA256 tiền đăng ký gốc. Mọi chi phí thực tiếp tục được hạch toán và dự toán cập nhật giữa các shard.
+
+## A6 — triển khai thống kê seed của FAD ở B3
+
+Ngày 2026-11-06, trong lúc shard B2 đầu tiên đang chạy và trước khi chấm held-out, làm rõ cách triển khai quy tắc trung bình theo seed cho FAD. Tính FAD riêng trên 128 nguồn cho từng generation seed 203, 1203, 2203, rồi lấy trung bình ba giá trị. Mỗi lượt bootstrap dùng cùng chỉ số nguồn lấy lại cho cả ba seed và cả baseline/cấu hình so sánh. Mỗi FAD riêng dùng covariance mẫu ddof=1 theo recipe đã khóa. Cách tính này giữ toàn bộ embedding của một nguồn trong cùng đơn vị bootstrap và giữ ba lượt inference thật cho mỗi nguồn.
+
+Bootstrap dùng dạng SVD tương đương của công thức Fréchet trên ma trận sample để giảm chi phí CPU, bao gồm cả hai ngưỡng cắt trị riêng và số chiều embedding trong tolerance của recipe đã khóa. Trước phân tích, đối chiếu với hàm covariance đã khóa với dung sai 1e-7. Đã chuẩn bị phép kiểm trên dữ liệu tổng hợp và embedding validation B1. Wilcoxon áp dụng cho metric theo nguồn, FAD dùng phân phối bootstrap null-centered hai phía, Holm gộp toàn bộ so sánh hợp lệ. Ngưỡng FAD tại B3 là max(0.01, 10% FAD baseline held-out), áp dụng cùng công thức tiền đăng ký.
+
+Mã B3 yêu cầu khóa lựa chọn CP3 đã kiểm chứng và đủ 128 nguồn cùng ba seed trước khi cho chấm hoặc phân tích. Cấu hình B3 và chi phí dự toán được lập sau CP3. Mã chuẩn bị và kiểm thử local được ghi riêng với kết quả GPU thực nghiệm.
+
+## A7 — tạm dừng theo yêu cầu người dùng
+
+Ngày 2026-11-06 khoảng 08:20 UTC, người dùng yêu cầu “lưu handoff và tạm dừng”. Chỉ dẫn này tạm ngưng quy trình tiếp tục liên tục ở A1 cho tới khi người dùng yêu cầu tiếp tục. Lịch `sc203-v5-nh-c-ti-p-t-c-m-i-gi` ở trạng thái PAUSED.
+
+Shard B2 đầu tiên đã gửi lúc 07:56:53 UTC được giữ tới timeout tối đa hai giờ để bảo toàn bằng chứng. Collector hiện có chỉ chờ kết thúc, tải output và hạch toán ngân sách. Việc kiểm kết quả, dự toán lại và gửi shard tiếp theo chờ chỉ dẫn tiếp tục. Khi khôi phục, đọc `docs/v5/HANDOFF.md` và đối chiếu receipt, tiến trình thực.

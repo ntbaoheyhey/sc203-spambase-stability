@@ -1,6 +1,6 @@
 # Checkpoint SC203 v5
 
-Trạng thái hiện tại ngày 2026-11-06 là CP2 đã hoàn tất và kiểm chứng. Người dùng đã nâng trần toàn phase lên 36 T4-giờ theo A5. Preflight B2 đã kiểm chứng theo A4. Dự toán B2 cùng dự phòng B3 ban đầu nằm trong trần mới, đang triển khai sweep. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
+Trạng thái hiện tại là tạm dừng theo yêu cầu người dùng ngày 2026-11-06, xem `docs/v5/HANDOFF.md` và A7. CP2 đã hoàn tất và kiểm chứng, trần phase là 36 T4-giờ. Shard B2 đầu tiên đã gửi trước yêu cầu tạm dừng đang chạy với timeout hai giờ và collector thu hồi kết quả. Các shard tiếp theo chờ chỉ dẫn tiếp tục. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
 
 ## 2026-11-06 — chuẩn bị B0
 
@@ -221,3 +221,10 @@ Bộ test toàn repo đạt 198 test và có một lỗi fixture cũ ở `tests/
 Người dùng đã duyệt A5, nâng trần toàn phase lên 36 T4-giờ và yêu cầu tính lại B3 sau khi chọn cấu hình. Sau 2.333165972 T4-giờ đã hạch toán, còn 33.666834028 T4-giờ. Dự toán B2 26.712186973 T4-giờ cộng dự phòng B3 ban đầu ba giờ nằm trong số còn lại. Tiếp tục shard đầu tiên tối đa hai giờ wall trên hai T4, private và Internet tắt. Sau mỗi shard, tải và kiểm carry/metric, hạch toán session và cập nhật dự toán trước shard kế tiếp.
 
 Dự toán theo trần mới lưu riêng ở `outputs/v5_panel_20261106T025157Z/b2/steady-budget-projection-a5.json`. Dự toán trước A5 và ledger trước A5 được lưu làm bằng chứng lịch sử. Quota tài khoản đọc lúc 07:55 UTC còn 14.641940278 GPU-giờ, reset lúc 00:00 UTC ngày 7/11. Lịch reset thuộc quota tài khoản, còn 36 T4-giờ là trần toàn phase.
+
+
+## 2026-11-06 — lưu handoff và tạm dừng
+
+Người dùng yêu cầu “lưu handoff và tạm dừng” khoảng 08:20 UTC. Lịch khôi phục hằng giờ được đặt PAUSED. Handoff ở `docs/v5/HANDOFF.md` ghi kernel, collector, ledger, code đã chuẩn bị và thứ tự resume. Shard `sweep-a1` đã gửi lúc 07:56:53 UTC được giữ tới timeout hai giờ để bảo toàn bằng chứng. Log 08:19 UTC có 98/3264 clip, kiểm chứng local đang chờ output. Collector PID 67286 chỉ thu hồi bằng chứng và hạch toán ngân sách.
+
+Đã chuẩn bị mã B3 với khóa CP3 và kiểm local. FAD sample-subspace giữ hai tolerance trị riêng của recipe gốc, đối chiếu 20 mẫu bootstrap validation B1 đạt sai số tối đa 2.55351295663786e-15. B3 GPU, CP3 lock writer và report cuối còn chờ. Bộ Kaggle liên quan đạt 45 test ở lần kiểm trước handoff, log cuối `outputs/v5_panel_20261106T025157Z/b2/tests-pause-handoff.log`.

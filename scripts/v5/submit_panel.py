@@ -13,6 +13,7 @@ from sonic_refine.common import now, read_json, sha, write_json
 
 def main(args):
     root = Path("outputs/v5_panel_20261106T025157Z")
+    phase = args.phase
     out = root / "submissions" / args.slug
     if out.exists():
         raise ValueError("Attempt already prepared. Reconcile its remote state before retrying")
@@ -23,7 +24,7 @@ def main(args):
     if subprocess.check_output(["git", "status", "--porcelain"]).strip():
         raise ValueError("Commit the runner and amendments before submission")
     ledger = read_json(root / "b2/budget-ledger.json")
-    active_path = root / "b2/active-run.json"
+    active_path = root / phase / "active-run.json"
     if active_path.exists():
         active = read_json(active_path)
         if active["status"] not in {"COMPLETE", "ERROR", "CANCELLED"}:
@@ -32,10 +33,24 @@ def main(args):
             raise ValueError("Charge and verify the previous attempt before submitting another")
     maximum_charge = 2 * args.hard_seconds / 3600
     reserve = ledger.get("b3_reserved_t4_hours", ledger["b3_reserved_t4_hours_initial"])
+    if phase == "b3":
+        reserve = 0
+        if args.entry != "sonic_panel.b2":
+            raise ValueError("Held-out must use the verified configurable panel runner")
+        previous = read_json(root / "b2/active-run.json")
+        if previous.get("pending_verification", True) or previous["status"] != "COMPLETE":
+            raise ValueError("Finish and verify B2 before held-out submission")
+        cp3 = root / "b2/cp3-lock.json"
+        lock = read_json(cp3)
+        spec = read_json(args.spec)
+        if (lock["status"] != "verified_selected" or spec.get("phase") != "b3"
+                or spec["cp3_lock_sha256"] != sha(cp3)):
+            raise ValueError("Held-out submission requires the locked CP3 selections")
     if args.entry == "sonic_panel.b2":
         projection = read_json(ledger["projection_path"])
+        expected_decision = "within_cap_conditional_b3" if phase == "b2" else "within_cap"
         if (sha(ledger["projection_path"]) != ledger["projection_sha256"]
-                or projection["decision"] != "within_cap_conditional_b3"
+                or projection["decision"] != expected_decision
                 or abs(projection["remaining_phase_t4_hours"] - ledger["remaining_phase_t4_hours"]) > 1e-9
                 or projection["projected_remaining_total_t4_hours"] > ledger["remaining_phase_t4_hours"]):
             raise ValueError("A verified within-cap projection is required before sweep submission")
@@ -55,8 +70,11 @@ def main(args):
         for path in sorted(paths):
             archive.write(path, str(path))
         archive.write(out / "code_identity.json", "run-input/code_identity.json")
-        archive.write(root / "b1/input_manifest.json", "run-input/input_manifest.json")
+        input_manifest = root / ("b1" if phase == "b2" else "b3") / "input_manifest.json"
+        archive.write(input_manifest, "run-input/input_manifest.json")
         archive.write(args.spec, "run-input/spec.json")
+        if phase == "b3":
+            archive.write(cp3, "run-input/cp3-lock.json")
     bundle = out / "bundle.zip"
     bundle.write_bytes(stream.getvalue())
     script = Path("scripts/v5/kaggle_panel_run.py").read_text()
@@ -70,6 +88,13 @@ def main(args):
     script = script.replace("HARD_SECONDS = 1800", f"HARD_SECONDS = {args.hard_seconds}")
     script = script.replace("MERGE_MODULE = None", f"MERGE_MODULE = {args.merge!r}")
     script = script.replace("RESUME_SHA256 = None", f"RESUME_SHA256 = {args.resume_sha!r}")
+    script = script.replace('PHASE = "b2"', f"PHASE = {phase!r}")
+    if phase == "b3":
+        audio_bundle = read_json(root / "b3/audio-bundle.json")
+        script = script.replace('AUDIO_ARCHIVE_NAME = "SC203_development.bin"',
+                                f"AUDIO_ARCHIVE_NAME = {audio_bundle['filename']!r}")
+        script = script.replace('RECOVERY_SHA256 = "4132958b57004be3849d81050bc4bf71e7a3b6a6523118894f89c1c069c27a38"',
+                                f"RECOVERY_SHA256 = {audio_bundle['sha256']!r}")
     compile(script, "run.py", "exec")
     (out / "run.py").write_text(script)
     sources = ["aajayagh/sc203-v5-offline-assets-20261106-a1"]
@@ -81,6 +106,8 @@ def main(args):
                 "dataset_sources": ["aajayagh/sc203-frozen-assets-20261104",
                                     "aajayagh/sc203-resume-dev-complete-20261104"],
                 "kernel_sources": sources, "competition_sources": []}
+    if phase == "b3":
+        metadata["dataset_sources"] = ["aajayagh/sc203-frozen-assets-20261104", audio_bundle["dataset"]]
     write_json(out / "kernel-metadata.json", metadata)
     write_json(out / "build.json", {"utc": now(), "commit": identity["commit"],
                "bundle_sha256": sha(bundle), "spec_sha256": sha(args.spec),
@@ -104,7 +131,7 @@ def main(args):
     intent = {"utc": now(), "kernel": metadata["id"], "attempt_id": args.suffix,
               "status": "submission_pending", "script_sha256": sha(out / "run.py")}
     write_json(out / "submission-intent.json", intent)
-    write_json(root / "b2/active-run.json", intent)
+    write_json(active_path, intent)
     response = api.kernels_push(str(out), timeout=str(args.hard_seconds), acc="NvidiaTeslaT4")
     write_json(out / "submission.json", {"utc": now(), "response": response.to_dict()})
     remote = out / "remote"
@@ -116,7 +143,7 @@ def main(args):
         raise ValueError("Remote source differs from submitted code")
     intent.update(status=api.kernels_status(metadata["id"]).to_dict()["status"],
                   remote_identity_verified=True, hard_seconds=args.hard_seconds)
-    write_json(root / "b2/active-run.json", intent)
+    write_json(active_path, intent)
     print(intent)
 
 
@@ -126,6 +153,7 @@ if __name__ == "__main__":
     parser.add_argument("--suffix", required=True)
     parser.add_argument("--spec", type=Path, required=True)
     parser.add_argument("--entry", choices=("sonic_panel.preflight", "sonic_panel.b2"), required=True)
+    parser.add_argument("--phase", choices=("b2", "b3"), default="b2")
     parser.add_argument("--hard-seconds", type=int, default=1800)
     parser.add_argument("--job-arg", action="append", default=[])
     parser.add_argument("--merge")

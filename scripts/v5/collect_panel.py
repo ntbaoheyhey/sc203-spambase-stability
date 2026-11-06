@@ -10,9 +10,9 @@ from pathlib import Path
 from sonic_refine.common import now, read_json, sha, write_json
 
 
-def main(wait):
+def main(wait, phase="b2"):
     root = Path("outputs/v5_panel_20261106T025157Z")
-    active_path = root / "b2/active-run.json"
+    active_path = root / phase / "active-run.json"
     active = read_json(active_path)
     kernel, attempt = active["kernel"], active["attempt_id"]
     os.environ["KAGGLE_API_TOKEN"] = (Path.home() / ".config/sc203/kaggle-token").read_text().strip()
@@ -30,8 +30,8 @@ def main(wait):
             print(active)
             return
         time.sleep(60)
-    destination = root / "b2/downloads" / attempt
-    prefix = f"outputs/{root.name}/b2/{attempt}/"
+    destination = root / phase / "downloads" / attempt
+    prefix = f"outputs/{root.name}/{phase}/{attempt}/"
     if not (destination / "transfer.json").exists():
         subprocess.run([sys.executable, "scripts/v5/fetch_output.py", "--kernel", kernel,
                         "--out", str(destination), "--prefix", prefix], check=True)
@@ -79,4 +79,6 @@ def main(wait):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wait", action="store_true")
-    main(parser.parse_args().wait)
+    parser.add_argument("--phase", choices=("b2", "b3"), default="b2")
+    args = parser.parse_args()
+    main(args.wait, args.phase)

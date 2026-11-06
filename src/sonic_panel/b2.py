@@ -1,4 +1,4 @@
-"""Resumable two-worker validation sweep with immutable per-source evidence."""
+"""Resumable two-worker panel with immutable per-source evidence."""
 
 import argparse
 import json
@@ -43,6 +43,62 @@ def validate_record(record, row, point, spec_sha):
         raise ValueError("Completed clip does not match the registered design")
 
 
+def validate_design(spec):
+    rows, points = spec["rows"], spec["runs"]
+    phase = spec.get("phase", "b2")
+    if phase == "b2":
+        if (len(rows) != 64 or len({row["source_id"] for row in rows}) != 64
+                or any(row["split"] != "validation" for row in rows)
+                or len(points) != 51 or sum(not point["repeat"] for point in points) != 48):
+            raise ValueError("Sweep requires the registered 48+3 runs and 64 validation sources")
+        return
+    if phase != "b3":
+        raise ValueError("Unknown registered phase")
+    lock_path = Path("run-input/cp3-lock.json")
+    if sha(lock_path) != spec["cp3_lock_sha256"]:
+        raise ValueError("Held-out scoring requires the verified CP3 selection lock")
+    lock = read_json(lock_path)
+    if lock["status"] != "verified_selected" or not 1 <= len(lock["selected"]) <= 2:
+        raise ValueError("CP3 must select one or two configurations before held-out scoring")
+    if spec["baseline_config"] != lock["baseline_config"]:
+        raise ValueError("Held-out baseline differs from the locked historical configuration")
+    methods = {"baseline": spec["baseline_config"]}
+    methods.update({point["run_id"]: point["config"] for point in lock["selected"]})
+    expected = {(method, seed) for method in methods for seed in (203, 1203, 2203)}
+    actual = {(point["method"], point["generation_seed"]) for point in points}
+    if (len(rows) != 128 or len({row["source_id"] for row in rows}) != 128
+            or any(row["split"] != "heldout_pending" for row in rows)
+            or len({row["id"] for row in rows}) != 128
+            or actual != expected or len(points) != len(expected)
+            or len({point["run_id"] for point in points}) != len(points)):
+        raise ValueError("Held-out requires the locked 128 sources and all three seeds per method")
+    if digest(rows) != lock["heldout_rows_sha256"]:
+        raise ValueError("Held-out sources differ from the CP3 lock")
+    for point in points:
+        if (point["config"] != methods[point["method"]]
+                or point["config_sha256"] != digest(point["config"])
+                or point["repeat"] != (point["method"] == "baseline")):
+            raise ValueError("Held-out configuration differs from the validation selection")
+
+
+def target_embedding(clap, target, target_sha, metric_assets, cache):
+    identity = {"target_sha256": target_sha,
+                "recipe_sha256": sha(Path("src/sonic_panel/metrics.py")),
+                "model_pins_sha256": sha(metric_assets / "model-pins.json")}
+    path = cache / ("target-" + digest(identity) + ".npy")
+    receipt = path.with_suffix(".json")
+    if receipt.exists():
+        saved = read_json(receipt)
+        if saved["identity"] != identity or saved["sha256"] != sha(path):
+            raise ValueError("Held-out target embedding cache changed")
+        return np.load(path, allow_pickle=False), path
+    with torch.inference_mode():
+        embedding = clap_embedding(clap, target)
+    np.save(path, embedding, allow_pickle=False)
+    write_json(receipt, {"identity": identity, "sha256": sha(path)})
+    return embedding, path
+
+
 def append_registry(path, record, registered):
     key = record_key(record)
     if key in registered:
@@ -76,10 +132,10 @@ def run(args):
     spec = read_json(args.spec)
     spec_sha = sha(args.spec)
     rows, points = spec["rows"], spec["runs"]
-    if (len(rows) != 64 or len({row["source_id"] for row in rows}) != 64
-            or any(row["split"] != "validation" for row in rows)
-            or len(points) != 51 or sum(not point["repeat"] for point in points) != 48):
-        raise ValueError("Sweep requires the registered 48+3 runs and 64 validation sources")
+    phase = spec.get("phase", "b2")
+    validate_design(spec)
+    if sha("run-input/input_manifest.json") != spec["input_manifest_sha256"]:
+        raise ValueError("Panel audio manifest differs from its locked specification")
     for path, expected in spec["scientific_files"].items():
         if sha(path) != expected:
             raise ValueError("Scientific recipe changed after the sweep was locked")
@@ -155,7 +211,7 @@ def run(args):
                 waveform = folder / "audio.npy"
                 np.save(waveform, output, allow_pickle=False)
                 output_sha = sha(waveform)
-                if point["config"] == spec["baseline_config"] and not point["repeat"]:
+                if phase == "b2" and point["config"] == spec["baseline_config"] and not point["repeat"]:
                     if output_sha != spec["baseline_hashes"][row["id"]]:
                         raise ValueError("Sweep baseline differs from verified B1 waveform")
                 metric_started = time.monotonic()
@@ -163,6 +219,10 @@ def run(args):
                 with torch.inference_mode():
                     embedding = clap_embedding(clap, output)
                     metrics["pq"] = pq_score(pq, output)
+                reference_embedding = None
+                if phase == "b3":
+                    reference_embedding, reference_path = target_embedding(
+                        clap, target, target_sha, args.metric_assets, out / "cache")
                 metric_seconds = time.monotonic() - metric_started
                 embedding_path = folder / "embedding.npy"
                 np.save(embedding_path, embedding, allow_pickle=False)
@@ -182,11 +242,14 @@ def run(args):
                           "wall_seconds": time.monotonic() - clip_started,
                           "artifacts": {str(path.relative_to(out.parent)): sha(path)
                                         for path in (waveform, embedding_path)}}
+                if phase == "b3":
+                    record.update(method=point["method"], target_embedding=reference_embedding.tolist())
+                    record["artifacts"][str(reference_path.relative_to(out.parent))] = sha(reference_path)
                 write_json(receipt, record)
                 append_registry(registry, record, registered)
                 new_records.append(record)
                 completed += 1
-                write_json(out / "progress.json", {"utc": now(), "stage": "sweep",
+                write_json(out / "progress.json", {"utc": now(), "stage": "sweep" if phase == "b2" else "heldout",
                            "completed": completed, "expected": len(points) * len(assigned),
                            "new_clips": len(new_records), "latest": key,
                            "wall_seconds": time.monotonic() - started})

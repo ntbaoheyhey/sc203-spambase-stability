@@ -17,6 +17,8 @@ BUNDLE_BASE64 = "__BUNDLE_BASE64__"
 BUNDLE_SHA256 = "__BUNDLE_SHA256__"
 ASSET_MANIFEST_SHA256 = "637582f00974fd9bca1afe5e11928ad92df13b05961e6cb86b7be085cb13664e"
 RECOVERY_SHA256 = "4132958b57004be3849d81050bc4bf71e7a3b6a6523118894f89c1c069c27a38"
+AUDIO_ARCHIVE_NAME = "SC203_development.bin"
+PHASE = "b2"
 RUN_NAME = "v5_panel_20261106T025157Z"
 ATTEMPT_ID = "__ATTEMPT_ID__"
 OUTPUT_SUFFIX = "__OUTPUT_SUFFIX__"
@@ -29,7 +31,7 @@ STARTED = time.monotonic()
 WORK = Path.cwd()
 TEMP = WORK.parent / "temp" / ATTEMPT_ID
 CODE = TEMP / "code"
-OUT = WORK / "outputs" / RUN_NAME / "b2" / OUTPUT_SUFFIX
+OUT = WORK / "outputs" / RUN_NAME / PHASE / OUTPUT_SUFFIX
 
 
 def save(path, value):
@@ -119,9 +121,9 @@ def main():
     shutil.copyfile(CODE / "run-input/code_identity.json", OUT / "code_identity.json")
     inputs = json.loads((CODE / "run-input/input_manifest.json").read_text())
     shutil.copyfile(CODE / "run-input/input_manifest.json", OUT / "input_manifest.json")
-    recovery = unique_input("SC203_development.bin")
+    recovery = unique_input(AUDIO_ARCHIVE_NAME)
     if sha(recovery) != RECOVERY_SHA256:
-        raise ValueError("Development recovery archive changed")
+        raise ValueError("Locked audio archive changed")
     audio_root = TEMP / "audio"
     with zipfile.ZipFile(recovery) as archive:
         for name, expected in inputs["files"].items():
@@ -174,7 +176,7 @@ def main():
     jobs = []
     for worker in range(2):
         environment = dict(os.environ, CUDA_VISIBLE_DEVICES=str(worker))
-        worker_out = f"outputs/{RUN_NAME}/b2/{OUTPUT_SUFFIX}/worker-{worker}"
+        worker_out = f"outputs/{RUN_NAME}/{PHASE}/{OUTPUT_SUFFIX}/worker-{worker}"
         extra = [arg.replace("__MAX_SECONDS__", str(remaining)) for arg in JOB_ARGS]
         argv = [python, "-m", ENTRY_MODULE, "--worker", str(worker), "--out", worker_out,
                 "--audio", audio_root, "--runtime", TEMP / "frozen", "--metric-assets", metric_assets, *extra]
