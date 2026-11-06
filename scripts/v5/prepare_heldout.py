@@ -7,7 +7,9 @@ import zipfile
 from sonic_refine.common import digest, now, read_json, read_jsonl, sha, write_json
 
 
-def main(root):
+def main(root, account="aajayagh"):
+    if account not in {"aajayagh", "lquangnhtt"}:
+        raise ValueError("Use a configured personal account for private held-out inputs")
     lock_path = root / "b2/cp3-lock.json"
     lock = read_json(lock_path)
     if lock["status"] != "verified_selected" or not 1 <= len(lock["selected"]) <= 2:
@@ -59,7 +61,7 @@ def main(root):
         for filename in sorted(files):
             source = root / "b1/heldout-audio" / Path(filename).relative_to("audio")
             archive.write(source, "heldout/" + filename)
-    dataset = "aajayagh/sc203-v5-heldout-20261106"
+    dataset = account + "/sc203-v5-heldout-20261106"
     write_json(bundle_dir / "dataset-metadata.json", {
         "id": dataset, "title": "SC203 v5 locked held-out audio 20261106",
         "licenses": [{"name": "other"}],
@@ -76,4 +78,6 @@ def main(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("outputs/v5_panel_20261106T025157Z"))
-    main(parser.parse_args().root)
+    parser.add_argument("--account", default="aajayagh")
+    args = parser.parse_args()
+    main(args.root, args.account)

@@ -24,7 +24,7 @@ def archive_files(destination, files):
     temporary.replace(destination)
 
 
-def prepare(kind, source, out):
+def prepare(kind, source, out, phase="b2"):
     payload = out / 'payload'
     payload.mkdir(parents=True, exist_ok=True)
     files = {}
@@ -61,8 +61,15 @@ def prepare(kind, source, out):
         files['manifest.json'] = source / 'manifest.json'
         archive_files(payload / 'SC203_v5_offline.bin', files)
         files = {}
+    elif kind == 'heldout':
+        lock = ROOT / 'b2/cp3-lock.json'
+        bundle = read_json(ROOT / 'b3/audio-bundle.json')
+        if (read_json(lock)['status'] != 'verified_selected' or bundle['cp3_lock_sha256'] != sha(lock)
+                or sha(source / bundle['filename']) != bundle['sha256']):
+            raise ValueError('Held-out bundle must match the verified CP3 lock')
+        files[bundle['filename']] = source / bundle['filename']
     elif kind == 'carry':
-        active = read_json(ROOT / 'b2/active-run.json')
+        active = read_json(ROOT / phase / 'active-run.json')
         receipt = read_json(active['verification'])
         if (active['pending_verification'] or sha(active['verification']) != active['verification_sha256']
                 or sha(source / 'b2-carry.json') != receipt['carry_sha256']):
@@ -103,7 +110,7 @@ def main(args):
             if sha(payload / name) != item['sha256']:
                 raise ValueError('Prepared dataset content changed')
     else:
-        payload = prepare(args.kind, args.source, out)
+        payload = prepare(args.kind, args.source, out, args.phase)
         ref = args.account + '/' + args.slug
         write_json(payload / 'dataset-metadata.json', {
             'id': ref, 'title': args.slug.replace('-', ' ')[:50], 'licenses': [{'name': 'other'}],
@@ -153,7 +160,8 @@ def main(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--account', required=True)
-    parser.add_argument('--kind', choices=['frozen', 'development', 'offline', 'carry'], required=True)
+    parser.add_argument('--kind', choices=['frozen', 'development', 'offline', 'carry', 'heldout'], required=True)
+    parser.add_argument('--phase', choices=['b2', 'b3'], default='b2')
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--slug', required=True)
     parser.add_argument('--push', action='store_true')
