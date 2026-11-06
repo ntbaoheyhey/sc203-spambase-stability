@@ -245,3 +245,8 @@ Dự toán theo carry đã kiểm còn 2490 clip, cần 22.000157776 T4-giờ ch
 | `outputs/v5_panel_20261106T025157Z/b2/verifications/sweep-a1.json` | `c71e5a0c3198d6dd7e365c23c73b41405cc15c00033e55a1add0513639d97c08` |
 | `outputs/v5_panel_20261106T025157Z/b2/remaining-budget-after-sweep-a1.json` | `054a3db9995e9d20ba42e8b6a97000b0562f058be63f46d8e26f64b0b5bef30f` |
 | `outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json` | `a9382dc9bae270b8a13e967bd82038fbe7880d75f100b434ce933491d7f14ca6` |
+
+
+## 2026-11-06 — shard B2 thứ hai đang chạy
+
+Kernel private `aajayagh/sc203-v5-b2-sweep-20261106-a2` đã được gửi lúc 10:16:32 UTC từ commit `308e69e`, timeout 7200 giây, Internet tắt và resume carry 774 clip đã kiểm. API trả enum QUEUED bằng giá trị mặc định nên `.to_dict()` thiếu trường status ngay sau submit. Đã đối chiếu submission version 1, SHA256 mã remote và cấu hình private/offline, rồi xác nhận RUNNING. Mã điều khiển dùng `.status.name` để xử lý trạng thái này, bộ Kaggle đạt 48 test. Collector PID 9806 tiếp tục thu hồi và hạch toán sau phiên.

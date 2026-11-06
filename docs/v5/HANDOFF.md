@@ -1,12 +1,12 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-06 khoảng 10:16 UTC, 17:16 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-06 khoảng 10:19 UTC, 17:19 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
 ## Chỉ dẫn mới nhất
 
 Người dùng đã yêu cầu “tiếp tục công việc nhé” sau handoff. Trạng thái công việc là ACTIVE theo A8. Lịch khôi phục hằng giờ `sc203-v5-nh-c-ti-p-t-c-m-i-gi` đã được xác nhận ACTIVE qua công cụ Automations. Tiếp tục kiểm chứng, dự toán và chạy các bước đã được cho phép theo A1 và trần A5.
 
-Shard đầu tiên `sweep-a1` đã tải đủ, hạch toán và kiểm chứng local. Tiến độ 774/3264 clip. Collector cũ đã thoát. Dự toán còn lại đạt điều kiện ngân sách. Đọc `b2/active-run.json` để xác định shard tiếp theo đã được gửi hay còn chờ gửi.
+Shard đầu tiên `sweep-a1` đã tải đủ, hạch toán và kiểm chứng local. Tiến độ 774/3264 clip. Shard `sweep-a2` đã được gửi lúc 10:16:32 UTC, đang RUNNING. Collector PID 9806 chờ thu hồi. Đọc `b2/active-run.json` để xác định trạng thái hiện tại trước mọi thao tác.
 
 ## Khóa và phạm vi
 
@@ -15,7 +15,7 @@ Shard đầu tiên `sweep-a1` đã tải đủ, hạch toán và kiểm chứng 
 - Tiền đăng ký SHA256 `d523f6fd15bb4a21b8bb4543fb127654d41e0cc9ae2c9ee7152e488991177151`.
 - Final lock lịch sử SHA256 `6daaf44d54f8b66a8c3387ce18cfdc2530362d4bf237b9b5eded1d7889ecb774`.
 - Trần toàn phase 36 T4-giờ theo A5. B2 gồm 48 cấu hình, ba baseline repeat, 64 nguồn, tổng 3264 clip. B3 gồm baseline và tối đa hai cấu hình chọn trên validation, 128 nguồn held-out, ba seed.
-- CP1 và CP2 hoàn tất, đã kiểm chứng. Khi người dùng tiếp tục, A1 cho phép tự kiểm checkpoint rồi chuyển bước. Projection vượt trần cần quyết định mới.
+- CP1 và CP2 hoàn tất, đã kiểm chứng. A1 cho phép tự kiểm checkpoint rồi chuyển bước. Projection vượt trần cần quyết định mới.
 - Held-out đã kiểm disjoint, chấm điểm chờ CP3. Giữ evidence cũ, lưới, ngưỡng và các hash khoa học đã khóa.
 
 ## Shard đã kiểm chứng và ngân sách hiện tại
@@ -28,7 +28,9 @@ Shard đầu tiên `sweep-a1` đã tải đủ, hạch toán và kiểm chứng 
 - Ledger đã hạch toán tổng 6.099817495 T4-giờ, còn 29.900182505 giờ trong trần 36.
 - Projection `b2/remaining-budget-after-sweep-a1.json` dự toán 22.000157776 T4-giờ B2 còn lại cộng reserve B3 ba giờ, quyết định `within_cap_conditional_b3`.
 - Quota tài khoản sau thu hồi còn 10.957012193 GPU-giờ, reserve 0, reset 2026-11-07 00:00 UTC.
-- Bước tiếp theo là submit `sweep-a2` tối đa 7200 giây, resume từ kernel và carry trên. Luôn đọc `b2/active-run.json` và trạng thái remote để tránh submit trùng.
+- Shard `sweep-a2` dùng kernel `aajayagh/sc203-v5-b2-sweep-20261106-a2`, commit GPU `308e69e`, timeout 7200 giây, resume từ kernel và carry trên. Chi phí allocation tối đa là bốn T4-giờ, chờ session receipt để hạch toán.
+- Kaggle đã nhận đúng version 1. Phép đọc trạng thái sau submit gặp enum QUEUED bị lược khi serialize. Đã đối chiếu receipt, mã remote, private và Internet tắt rồi khôi phục active-run. Mã điều khiển đã sửa sang `.status.name`, bộ Kaggle đạt 48 test. Commit sửa `c178a69` đã push lên draft PR.
+- Collector PID 9806, command `scripts/v5/collect_panel.py --wait`, log `b2/collect-sweep-a2.log`.
 
 ## Mã và kiểm chứng đã làm trong phiên
 
@@ -43,14 +45,14 @@ Shard đầu tiên `sweep-a1` đã tải đủ, hạch toán và kiểm chứng 
 ## Thứ tự tiếp tục sau chỉ dẫn của người dùng
 
 1. Đọc chỉ dẫn mới nhất, checkpoint, amendments và active-run. Kiểm kernel, collector, download/verification receipt và ledger.
-2. Nếu collector còn chạy, để nó hoàn tất. Nếu đã thoát, đối chiếu `b2/downloads/sweep-a1/transfer.json`, session và ledger. Chỉ gọi lại collector khi cần, script có guard tránh charge cùng attempt hai lần.
-3. Chạy `scripts/v5/verify_panel.py` để kiểm hash, carry, registry và tính lại toàn bộ metric paired mới. Receipt immutable `b2/verifications/sweep-a1.json`. Nếu đã có receipt, kiểm hash và dùng lại.
-4. Chạy `scripts/v5/project_sweep.py` với `--steady outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-steady-a1.json`, `--carry` trỏ tới carry đã kiểm, và `--output-name remaining-budget-after-sweep-a1.json`. Script cập nhật projection pointer trong ledger.
-5. Nếu projection cộng reserve nằm trong trần còn lại và quota đủ, commit runner trước submit `sweep-a2`, tối đa 7200 giây, cùng sweep spec. Truyền kernel trước làm resume source và hash carry đã kiểm. Entry `sonic_panel.b2`, merge `sonic_panel.merge_b2`, job arg `--max-seconds=__MAX_SECONDS__`. Tiếp tục tuần tự theo cùng quy tắc.
+2. Nếu collector còn chạy, để nó hoàn tất. Nếu đã thoát, đối chiếu `b2/downloads/<attempt>/transfer.json`, session và ledger. Chỉ gọi lại collector khi cần, script có guard tránh charge cùng attempt hai lần.
+3. Chạy `scripts/v5/verify_panel.py` để kiểm hash, carry, registry và tính lại toàn bộ metric paired mới. Receipt immutable `b2/verifications/<attempt>.json`. Nếu đã có receipt, kiểm hash và dùng lại.
+4. Chạy `scripts/v5/project_sweep.py` với `--steady outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-steady-a1.json`, `--carry` trỏ tới carry đã kiểm, và `--output-name remaining-budget-after-<attempt>.json`. Script cập nhật projection pointer trong ledger.
+5. Nếu projection cộng reserve nằm trong trần còn lại và quota đủ, commit runner trước submit attempt mới kế tiếp, tối đa 7200 giây, cùng sweep spec. Truyền kernel trước làm resume source và hash carry đã kiểm. Entry `sonic_panel.b2`, merge `sonic_panel.merge_b2`, job arg `--max-seconds=__MAX_SECONDS__`. Tiếp tục tuần tự theo cùng quy tắc.
 6. Đủ 3264 clip thì chạy `scripts/v5/analyze_sweep.py`. Optuna 4.2.1 có ở `b2/analysis-deps`. Phân tích gồm fANOVA/PED-ANOVA, CV năm fold, 1000 bootstrap mỗi metric và sensitivity baseline. Tự kiểm CP3, ghi checkpoint và tạo lock immutable.
 7. CP3 lock mà mã B3 chờ gồm `status=verified_selected`, `selected`, `baseline_config`, `heldout_rows_sha256`, `heldout_verification_sha256`, `analysis_sha256`, `b2_carry_sha256`, `timing_projection_path`, `timing_projection_sha256`. Dùng `scripts/v5/lock_cp3.py` sau khi kiểm chứng và dự toán lại đủ 3264 clip. Nếu tập chọn rỗng, hoàn thiện báo cáo dừng tại CP3 theo tiền đăng ký.
 8. Nếu chọn được cấu hình, chuẩn bị B3, dự toán bằng `project_heldout.py`, đối chiếu trần 36 giờ và quota rồi mới upload private/chạy. B3 dùng `--phase b3` ở submit/collect/verify. Carry giữ tên `b2-carry.json` do dùng chung merger. Kiểm riêng chuẩn bị, đóng gói và metadata offline trước lần gửi đầu.
-9. Hoàn thiện báo cáo tiếng Việt, hash, draft PR và trạng thái cuối. Chỉ bật lại lịch khi chỉ dẫn tiếp tục cho phép khôi phục workflow đó.
+9. Hoàn thiện báo cáo tiếng Việt, hash, draft PR và trạng thái cuối. Lịch đã ACTIVE theo A8. Khi toàn bộ công việc hoàn tất có bằng chứng, tạm dừng lịch.
 
 ## Môi trường local
 
