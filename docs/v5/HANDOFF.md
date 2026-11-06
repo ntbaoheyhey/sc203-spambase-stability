@@ -17,7 +17,7 @@ Cập nhật ngày 2026-11-06 khoảng 15:22 UTC (22:22 Việt Nam). Công việ
 - Receipt `b2/verifications/sweep-a3.json`, SHA256 `790c612491e0b57dffc1e8b01b8f8dcb5f5f9ebf4cc2893aee621f805bb2265d`.
 - `sweep-a4` đã gửi 2026-11-06T14:51:03.065429+00:00, code commit `178894c`, private/offline/T4×2/timeout 7200 giây, resume từ a3. Remote code, owner và source references đã kiểm; trạng thái RUNNING.
 - Tiến trình nối bước `b2/advance-a3-a4.py` PID 68277 đã hoàn tất verify/project/submit a4 và đang đợi collector a4 PID 69934. Log `b2/advance-a3-a4.log` và `b2/collect-sweep-a4.log`. Không chạy lại script nối bước hoặc submit a4.
-- Sau a4, script nối bước chỉ thu hồi/hạch toán, chưa tự verify a4 hay gửi a5. Bước tiếp theo: verify a4, project từ carry mới, chọn tài khoản đủ quota và chỉ gửi shard tiếp khi các gate đạt.
+- Script nối bước a3→a4 chỉ thu hồi/hạch toán. Helper riêng `b2/verify-after-a4.py`, PID 73152, đang chờ collector để tự verify a4 rồi project ngân sách. Log `b2/verify-after-a4.log`, receipt khởi chạy `b2/verify-after-a4-started.json`. Kiểm helper và receipt trước khi verify thủ công để tránh chạy trùng. Chưa có script gửi a5; chọn tài khoản đủ quota sau khi các gate đạt.
 
 ## Ngân sách đã xác nhận sau a3
 
