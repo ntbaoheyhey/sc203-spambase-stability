@@ -49,3 +49,9 @@ Mã B3 yêu cầu khóa lựa chọn CP3 đã kiểm chứng và đủ 128 ngu�
 Ngày 2026-11-06 khoảng 08:20 UTC, người dùng yêu cầu “lưu handoff và tạm dừng”. Chỉ dẫn này tạm ngưng quy trình tiếp tục liên tục ở A1 cho tới khi người dùng yêu cầu tiếp tục. Lịch `sc203-v5-nh-c-ti-p-t-c-m-i-gi` ở trạng thái PAUSED.
 
 Shard B2 đầu tiên đã gửi lúc 07:56:53 UTC được giữ tới timeout tối đa hai giờ để bảo toàn bằng chứng. Collector hiện có chỉ chờ kết thúc, tải output và hạch toán ngân sách. Việc kiểm kết quả, dự toán lại và gửi shard tiếp theo chờ chỉ dẫn tiếp tục. Khi khôi phục, đọc `docs/v5/HANDOFF.md` và đối chiếu receipt, tiến trình thực.
+
+## A8 — tiếp tục sau handoff
+
+Ngày 2026-11-06, người dùng yêu cầu “tiếp tục công việc nhé”. Quy trình liên tục ở A1 được khôi phục. Lịch dự phòng hằng giờ đã được xác nhận ACTIVE qua công cụ Automations. Collector của shard `sweep-a1` vẫn hoạt động khi kiểm lúc 09:29 UTC. Agent tiếp tục thu hồi, kiểm chứng và dự toán từ shard này trước lần gửi kế tiếp.
+
+Trần toàn phase áp dụng theo A5 là 36 T4-giờ. Sau lựa chọn validation tại CP3, dự toán lại B3 theo cấu hình đã khóa. Chỉ dẫn này cho phép tiếp tục những bước đã đăng ký và kiểm chứng checkpoint tự động theo A1.

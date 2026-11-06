@@ -1,6 +1,6 @@
 # Checkpoint SC203 v5
 
-Trạng thái hiện tại là tạm dừng theo yêu cầu người dùng ngày 2026-11-06, xem `docs/v5/HANDOFF.md` và A7. CP2 đã hoàn tất và kiểm chứng, trần phase là 36 T4-giờ. Shard B2 đầu tiên đã gửi trước yêu cầu tạm dừng đang chạy với timeout hai giờ và collector thu hồi kết quả. Các shard tiếp theo chờ chỉ dẫn tiếp tục. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
+Người dùng đã yêu cầu tiếp tục sau handoff ngày 2026-11-06, theo A8. CP2 đã hoàn tất và kiểm chứng, trần phase là 36 T4-giờ. Shard B2 đầu tiên đang chạy với timeout hai giờ và collector thu hồi kết quả. Sau khi tải đủ bằng chứng, kiểm carry và metric rồi dự toán lại trước shard kế tiếp. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
 
 ## 2026-11-06 — chuẩn bị B0
 

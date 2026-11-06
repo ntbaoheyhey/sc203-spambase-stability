@@ -1,12 +1,12 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-06 khoảng 08:24 UTC, 15:24 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật khi khôi phục ngày 2026-11-06 khoảng 09:33 UTC, 16:33 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
 ## Chỉ dẫn mới nhất
 
-Người dùng yêu cầu “lưu handoff và tạm dừng”. Trạng thái công việc là PAUSED. Lịch khôi phục hằng giờ `sc203-v5-nh-c-ti-p-t-c-m-i-gi` đã được xác nhận PAUSED qua công cụ Automations. Đợi người dùng yêu cầu tiếp tục trước khi khởi động thêm thí nghiệm hoặc phân tích.
+Người dùng đã yêu cầu “tiếp tục công việc nhé” sau handoff. Trạng thái công việc là ACTIVE theo A8. Lịch khôi phục hằng giờ `sc203-v5-nh-c-ti-p-t-c-m-i-gi` đã được xác nhận ACTIVE qua công cụ Automations. Tiếp tục kiểm chứng, dự toán và chạy các bước đã được cho phép theo A1 và trần A5.
 
-Shard Kaggle đã gửi trước yêu cầu tạm dừng được giữ tới timeout tối đa hai giờ để bảo toàn bằng chứng đang chạy. Collector hiện có tiếp tục thu hồi output và cập nhật ledger. Đây là phần công việc nền còn chạy tại thời điểm handoff.
+Shard Kaggle đã gửi trước yêu cầu tạm dừng đang chạy tới timeout tối đa hai giờ. Collector PID 67286 vẫn hoạt động lúc 09:29 UTC. Log 09:28 UTC ghi 595/3264 clip. Kiểm chứng local chờ shard xuất output.
 
 ## Khóa và phạm vi
 

@@ -1,6 +1,10 @@
+from pathlib import Path
+import runpy
+
 import pytest
 
 from sonic_panel.analysis import METRICS, select
+from sonic_refine.common import sha, write_json
 
 
 def test_registered_selection_excludes_harm_and_breaks_ties_by_rtf():
@@ -23,4 +27,39 @@ def test_registered_selection_excludes_harm_and_breaks_ties_by_rtf():
     harmful = next(row for row in result["evaluated"] if row["run_id"] == "config_2")
     assert harmful["harmed"] == ["pq"]
     assert not harmful["eligible"]
+
+
+def test_cp3_lock_rejects_running_unverified_and_partial_sweep(tmp_path, monkeypatch):
+    script = runpy.run_path(str(Path(__file__).parents[2] / "scripts/v5/lock_cp3.py"))
+    monkeypatch.chdir(tmp_path)
+    active = {"status": "RUNNING", "pending_verification": True, "budget_charged": False}
+    for status, pending, charged in [("RUNNING", True, False), ("COMPLETE", True, True),
+                                     ("COMPLETE", False, False)]:
+        active.update(status=status, pending_verification=pending, budget_charged=charged)
+        write_json(tmp_path / "b2/active-run.json", active)
+        with pytest.raises(ValueError, match="Finish, charge, and verify"):
+            script["main"](tmp_path)
+        assert not (tmp_path / "b2/cp3-lock.json").exists()
+    spec = tmp_path / "b2/sweep-spec.json"
+    write_json(spec, {})
+    evidence = tmp_path / "evidence"
+    write_json(evidence / "b2-carry.json", {"completed": 1, "spec_sha256": sha(spec)})
+    receipt = tmp_path / "verification.json"
+    write_json(receipt, {"completed": 1, "carry_sha256": sha(evidence / "b2-carry.json")})
+    active.update(status="COMPLETE", pending_verification=False, budget_charged=True,
+                  evidence="evidence", verification="verification.json", verification_sha256=sha(receipt))
+    write_json(tmp_path / "b2/active-run.json", active)
+    with pytest.raises(ValueError, match="3264 verified"):
+        script["main"](tmp_path)
+    assert not (tmp_path / "b2/cp3-lock.json").exists()
+
+
+def test_cp3_lock_preserves_existing_checkpoint(tmp_path):
+    script = runpy.run_path(str(Path(__file__).parents[2] / "scripts/v5/lock_cp3.py"))
+    path = tmp_path / "b2/cp3-lock.json"
+    write_json(path, {"fixture": "previous lock"})
+    original = path.read_bytes()
+    with pytest.raises(ValueError, match="immutable CP3 lock"):
+        script["main"](tmp_path)
+    assert path.read_bytes() == original
 
