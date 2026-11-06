@@ -83,3 +83,28 @@ B1, B2 và B3 chờ các câu duyệt tương ứng. Khả năng offline của t
 - Lượt tải đầu gặp HTTP 429. Đã giảm còn một worker, thêm backoff và tiếp tục từ receipt hợp lệ.
 - Kaggle CPU private `aajayagh/sc203-v5-offline-assets-20261106-a1` đang chuẩn bị wheelhouse, Python runtime và checkpoint metric. Lượt GPU B1 sẽ tắt Internet và chạy capability smoke trước khi chấm validation.
 - Bộ kiểm thử hiện đạt 35 test, có một cảnh báo Wilcoxon với fixture nhỏ. Bảng metric B1 và dự toán B2 theo thời gian transformer đang chờ run thật.
+
+## 2026-11-06 — held-out đã kiểm và B1 đang chạy offline
+
+Đã kiểm độc lập 256 tệp audio của 128 nguồn held-out mới, đối chiếu ID với danh sách loại lịch sử và đối chiếu hash tệp/PCM với 768 tệp audio lịch sử. Kết quả đạt kiểm tra disjoint. Held-out đang giữ ở trạng thái chưa chấm.
+
+| Thuộc tính | Số nguồn |
+|---|---|
+| airy | 11 |
+| boom | 10 |
+| bright | 9 |
+| clarity | 10 |
+| comp | 15 |
+| dark | 13 |
+| mic | 12 |
+| mud | 11 |
+| punch | 8 |
+| vocal | 9 |
+| warm | 10 |
+| xband | 10 |
+
+Danh sách ID và hash nằm ở `outputs/v5_panel_20261106T025157Z/b1/heldout-ids-hashes.json`, SHA256 `ebd641988625df60be689107d248598c53e211007d2c3cee574f44d1ac0d63e4`. Receipt kiểm độc lập nằm ở `outputs/v5_panel_20261106T025157Z/b1/heldout-verification.json`, SHA256 `4533c99592a58abf1a8a1d16e0628a596e77f3144bf7c03fba2367fd9dcb6436`.
+
+B1 private `aajayagh/sc203-v5-b1-panel-20261106-a1` được gửi lúc 04:19:59 UTC, dùng code commit `4f7d569`. Đã đọc lại metadata qua API và xác nhận private, GPU bật, Internet tắt. Wheelhouse CPU chứa 149 tệp với tổng dung lượng 6.535 GB, manifest SHA256 `637582f00974fd9bca1afe5e11928ad92df13b05961e6cb86b7be085cb13664e`.
+
+Khi tiếp tục sau gián đoạn, kiểm kernel và `outputs/v5_panel_20261106T025157Z/b1/active-run.json` trước. Khi kernel kết thúc, tải output, kiểm failure/session/capability, dùng `scripts/v5/verify_b1.py` để tính lại metric paired và kiểm aggregate. Sau đó chạy `scripts/v5/project_budget.py` với ngân sách thực còn lại. Nếu dự toán vượt trần, ghi blocker thiết kế B2 và cần quyết định điều chỉnh từ người dùng.
