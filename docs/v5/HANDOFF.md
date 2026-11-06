@@ -1,6 +1,23 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-07 khoảng 06 giờ 36 Việt Nam. Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-07 khoảng 06 giờ 43 Việt Nam. Công việc PAUSED theo yêu cầu mới nhất “dừng và lưu handoff”. Chỉ tiếp tục khi người dùng yêu cầu tiếp tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+
+## Trạng thái tạm dừng hiện hành
+
+- Đã dừng driver B3 PID 79291, driver B2 PID 5590, helper thu hồi PID 19064 và downloader PID 19065. Đã kiểm cả bốn PID thoát. Các PID trong mục lịch sử bên dưới thuộc các lượt trước.
+- Lịch hằng giờ `sc203-v5-nh-c-ti-p-t-c-m-i-gi` đã được cập nhật PAUSED qua Automations và đọc lại trạng thái. Heartbeat đã xếp hàng trước yêu cầu dừng phải tuân theo A10.
+- A6 có trạng thái Kaggle COMPLETE, carry ghi 3264 clip. Đã xác minh 2850 clip qua a5, 414 clip cuối đang chờ thu hồi/kiểm. CP3 và B3 đang chờ.
+- Inventory local có 1980/2296 tệp, 3.446 GB, cùng 15 tệp `.part` tổng 86.5 MB tại thời điểm dừng. Lượt tải vừa khởi động lại nên bộ đếm progress đang duyệt lại các tệp có sẵn. Giữ các tệp hoàn tất, partial, inventory và hash manifest để resume bằng Range.
+- Ledger đã hạch toán 21.646902677/36 T4-giờ. Chi phí session a6 chờ collector chốt sau thu hồi đầy đủ, cần cộng trước CP3/B3.
+- Receipt tạm dừng `outputs/v5_panel_20261106T025157Z/pause-20261107T0640.json` lưu PID đã dừng, inventory, partial và snapshot active-run/ledger/state.
+- PDF phục vụ đã bàn giao trước hạn, version 05 giờ 38, sáu trang đã xem. File `outputs/v5_panel_20261106T025157Z/teacher-report/SC203_v5_bao_cao.pdf`, SHA256 `d4459f1593594638b3b5a765a7f1881f65dab0754fd9e35afaebccb9afa6a669`. Nội dung dùng 2850 clip đã xác minh và ghi rõ 414 clip chờ kiểm.
+
+## Bước tiếp theo khi người dùng yêu cầu tiếp tục
+
+1. Đọc A10 và chỉ dẫn mới nhất, kiểm PID/lock/receipt thực tế trước khi khởi chạy. Trạng thái driver cũ vẫn phản ánh bước chờ trước tạm dừng, đối chiếu receipt pause để nhận biết mọi driver đã dừng.
+2. Khởi chạy lại helper `b2/continuation/resume-transfer-a6-cached.py` bằng Python control và `PYTHONPATH=src`, lưu receipt khởi chạy mới. Nó tiếp tục cùng inventory/manifest, rồi collect, verify và project. Kiểm `transfer-failures.json` nếu có và dùng URL mới khi cần retry. Mã tải mới ghi tiến độ và lỗi từng artifact, đã qua 12 test download/transport.
+3. Khi cần nối tự động, khởi chạy đúng một `scripts/v5/continue_sweep.py --after sweep-a6` và một `scripts/v5/continue_heldout.py` sau khi xác nhận driver cũ đã thoát. Các gate vẫn yêu cầu đủ bằng chứng, hash, metric, charge và projection. Lịch chỉ khôi phục theo chỉ dẫn tiếp tục của người dùng.
+4. CP3 cần đủ 3264 clip đã kiểm, importance/bootstrap đầy đủ, khóa lựa chọn và ghi checkpoint. B3 dự toán lại theo cấu hình khóa và trần 36 T4-giờ. Nếu kiểm metric a6 sai lệch, điều tra bằng chứng trước khi chuyển bước.
 
 ## Cập nhật 06 giờ 36 Việt Nam - phục hồi bộ đếm tải
 

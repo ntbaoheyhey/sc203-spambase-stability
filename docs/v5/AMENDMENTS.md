@@ -63,3 +63,9 @@ Ngày 2026-11-06, người dùng bổ sung tài khoản `lquangnhtt`, sau đó y
 Các asset cần thiết được tạo thành bản private trong tài khoản cá nhân tương ứng, gồm model frozen, archive development, wheelhouse offline và carry đã kiểm. Mọi byte khoa học tiếp tục đối chiếu hash gốc. Bản đóng gói `.bin` phục vụ vận chuyển được giải nén và kiểm hash nội dung trước inference; không thay đổi inference hay metric. Notebook tạo bằng API thuộc tài khoản cá nhân, private, Internet tắt. Mã điều khiển từ chối source của tài khoản khác. Dataset được đọc lại owner, quyền private và danh mục file sau tạo; hash nội dung được kiểm tại local và bắt buộc kiểm lại trong GPU transport.
 
 Quota theo từng tài khoản, còn ngân sách khoa học dùng chung một ledger toàn phase với trần 36 T4-giờ. Mỗi shard vẫn tối đa hai giờ wall, tuần tự từ carry đã kiểm; không chạy trùng inference. CP3 và B3 tiếp tục theo A1/A5. Receipt triển khai và kiểm tài khoản nằm dưới `outputs/v5_panel_20261106T025157Z/accounts/`.
+
+## A10 — tạm dừng và lưu handoff ngày 07/11
+
+Khoảng 06 giờ 40 Việt Nam ngày 07/11/2026, người dùng yêu cầu “dừng và lưu handoff”. Tạm dừng quy trình liên tục A1/A8 và lịch khôi phục hằng giờ cho tới khi có yêu cầu tiếp tục. Đã dừng các driver B2/B3 cùng helper và downloader a6, kiểm PID đã thoát, giữ tệp hoàn tất và partial để resume. Lịch đã xác nhận PAUSED qua công cụ Automations. Heartbeat cũ đã xếp hàng phải tuân theo yêu cầu dừng mới nhất.
+
+B2 đã xác minh 2850/3264 clip. Carry a6 ghi đủ 3264, còn 414 clip chờ thu hồi đầy đủ và kiểm. Inventory local có 1980/2296 tệp, cùng 15 partial. Ledger đã chốt 21.646902677/36 T4-giờ, session a6 còn chờ collector hạch toán. CP3/B3 chờ tiếp tục. Snapshot tạm dừng ở `outputs/v5_panel_20261106T025157Z/pause-20261107T0640.json`, các bước khôi phục ở `docs/v5/HANDOFF.md`.
