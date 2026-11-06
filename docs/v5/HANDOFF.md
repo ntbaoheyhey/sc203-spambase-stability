@@ -1,12 +1,12 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật khi khôi phục ngày 2026-11-06 khoảng 09:33 UTC, 16:33 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-06 khoảng 10:16 UTC, 17:16 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
 ## Chỉ dẫn mới nhất
 
 Người dùng đã yêu cầu “tiếp tục công việc nhé” sau handoff. Trạng thái công việc là ACTIVE theo A8. Lịch khôi phục hằng giờ `sc203-v5-nh-c-ti-p-t-c-m-i-gi` đã được xác nhận ACTIVE qua công cụ Automations. Tiếp tục kiểm chứng, dự toán và chạy các bước đã được cho phép theo A1 và trần A5.
 
-Shard Kaggle đã gửi trước yêu cầu tạm dừng đang chạy tới timeout tối đa hai giờ. Collector PID 67286 vẫn hoạt động lúc 09:29 UTC. Log 09:28 UTC ghi 595/3264 clip. Kiểm chứng local chờ shard xuất output.
+Shard đầu tiên `sweep-a1` đã tải đủ, hạch toán và kiểm chứng local. Tiến độ 774/3264 clip. Collector cũ đã thoát. Dự toán còn lại đạt điều kiện ngân sách. Đọc `b2/active-run.json` để xác định shard tiếp theo đã được gửi hay còn chờ gửi.
 
 ## Khóa và phạm vi
 
@@ -18,22 +18,17 @@ Shard Kaggle đã gửi trước yêu cầu tạm dừng đang chạy tới time
 - CP1 và CP2 hoàn tất, đã kiểm chứng. Khi người dùng tiếp tục, A1 cho phép tự kiểm checkpoint rồi chuyển bước. Projection vượt trần cần quyết định mới.
 - Held-out đã kiểm disjoint, chấm điểm chờ CP3. Giữ evidence cũ, lưới, ngưỡng và các hash khoa học đã khóa.
 
-## Tiến trình đang chạy
+## Shard đã kiểm chứng và ngân sách hiện tại
 
-- Kernel `aajayagh/sc203-v5-b2-sweep-20261106-a1`, attempt `sweep-a1`.
-- Gửi lúc 2026-11-06T07:56:53.905761Z, timeout 7200 giây, private, Internet tắt, T4×2. Hết timeout dự kiến khoảng 09:57 UTC, 16:57 giờ Việt Nam, phụ thuộc lúc session thực bắt đầu.
+- Kernel `aajayagh/sc203-v5-b2-sweep-20261106-a1`, attempt `sweep-a1`, đã hoàn tất.
 - Commit GPU `9f319f8f1c26bed816b23743859d502e5676a598`.
-- Spec SHA256 `1bc80c8399bfb25c994f4e0ad1ee0eef8c4d634d59a480bb86c5c302be13ea27`.
-- Script SHA256 `00d401970794f961c1fc05ee3f891c7f5f149b48fd77cbfe9250672be192b70d`.
-- Log lúc 08:19 UTC có 98 clip, worker 0 có 50 và worker 1 có 48. Đây là tiến độ từ log, kiểm waveform/metric/receipt local chờ xuất output.
-- Collector PID 67286, command `scripts/v5/collect_panel.py --wait`. Nó poll mỗi phút, tải output, hạch toán ledger rồi thoát. Tiến trình có thể mất khi máy hoặc app đóng. Kiểm lại PID và receipt khi khôi phục.
-- File `b2/active-run.json` trong root output là trạng thái cập nhật gần nhất. Đọc trước khi chạy collector, verifier hoặc submit để tránh trùng.
-
-## Ngân sách khi tạm dừng
-
-Ledger `b2/budget-ledger.json` đã hạch toán B0, B1 và hai preflight tổng 2.333165971716112 T4-giờ, còn 33.66683402828389 giờ. Shard đang chạy sẽ được cộng sau khi có session/quota. Giới hạn allocation shard này là bốn T4-giờ.
-
-Projection `b2/steady-budget-projection-a5.json` dự toán B2 26.712186973 giờ cộng reserve B3 ba giờ. Đây là dự toán trước shard đầu. Mỗi shard hoàn tất phải có projection mới theo clip còn lại và timing đã kiểm. B3 được dự toán lại theo cấu hình tại CP3. Quota tài khoản tách biệt trần phase, reset gần nhất được API ghi là 2026-11-07 00:00 UTC.
+- Receipt `b2/verifications/sweep-a1.json`, SHA256 `c71e5a0c3198d6dd7e365c23c73b41405cc15c00033e55a1add0513639d97c08`.
+- Carry trong `b2/downloads/sweep-a1/outputs/v5_panel_20261106T025157Z/b2/sweep-a1/b2-carry.json`, SHA256 `0f71938de3107dcc66fc65808e18baf5101fdb45b5a0a5fd5c09a1ed5ec01dec`.
+- Đã kiểm 774 clip và tính lại 3096 giá trị paired, tất cả đạt dung sai 1e-7.
+- Ledger đã hạch toán tổng 6.099817495 T4-giờ, còn 29.900182505 giờ trong trần 36.
+- Projection `b2/remaining-budget-after-sweep-a1.json` dự toán 22.000157776 T4-giờ B2 còn lại cộng reserve B3 ba giờ, quyết định `within_cap_conditional_b3`.
+- Quota tài khoản sau thu hồi còn 10.957012193 GPU-giờ, reserve 0, reset 2026-11-07 00:00 UTC.
+- Bước tiếp theo là submit `sweep-a2` tối đa 7200 giây, resume từ kernel và carry trên. Luôn đọc `b2/active-run.json` và trạng thái remote để tránh submit trùng.
 
 ## Mã và kiểm chứng đã làm trong phiên
 
@@ -43,7 +38,7 @@ Projection `b2/steady-budget-projection-a5.json` dự toán B2 26.712186973 gi�
 - A6 ghi cách lấy mean FAD của ba seed và bootstrap theo nguồn với chung chỉ số. Hàm FAD sample-subspace giữ hai tolerance eigenvalue của recipe gốc. Đối chiếu 20 mẫu bootstrap validation B1 đạt sai số tối đa 2.55351295663786e-15. Receipt `b2/final-statistics-validation-equivalence.json`.
 - Bộ Kaggle liên quan đạt 45 test ở lần kiểm trước handoff. Log cuối ở `b2/tests-pause-handoff.log`. Mọi source v5 đã qua biên dịch.
 - Toàn repo trước phiên này có 198 pass và một lỗi fixture WPE cũ thiếu `audio_config`, chi tiết `b2/tests-complete.log`. Phiên này chỉ chạy lại bộ Kaggle liên quan.
-- Mở rộng B3 đã kiểm bằng fixture và validation-only equivalence. End-to-end Kaggle B3, upload audio mới, CP3 lock writer và report cuối cần kiểm/hoàn thiện sau khi có sweep đầy đủ.
+- Mở rộng B3 đã kiểm bằng fixture và validation-only equivalence. End-to-end Kaggle B3, upload audio mới, report cuối cần kiểm/hoàn thiện sau khi có sweep đầy đủ. CP3 lock writer đã được bổ sung và có kiểm thử gate ở phiên tiếp tục.
 
 ## Thứ tự tiếp tục sau chỉ dẫn của người dùng
 
@@ -53,7 +48,7 @@ Projection `b2/steady-budget-projection-a5.json` dự toán B2 26.712186973 gi�
 4. Chạy `scripts/v5/project_sweep.py` với `--steady outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-steady-a1.json`, `--carry` trỏ tới carry đã kiểm, và `--output-name remaining-budget-after-sweep-a1.json`. Script cập nhật projection pointer trong ledger.
 5. Nếu projection cộng reserve nằm trong trần còn lại và quota đủ, commit runner trước submit `sweep-a2`, tối đa 7200 giây, cùng sweep spec. Truyền kernel trước làm resume source và hash carry đã kiểm. Entry `sonic_panel.b2`, merge `sonic_panel.merge_b2`, job arg `--max-seconds=__MAX_SECONDS__`. Tiếp tục tuần tự theo cùng quy tắc.
 6. Đủ 3264 clip thì chạy `scripts/v5/analyze_sweep.py`. Optuna 4.2.1 có ở `b2/analysis-deps`. Phân tích gồm fANOVA/PED-ANOVA, CV năm fold, 1000 bootstrap mỗi metric và sensitivity baseline. Tự kiểm CP3, ghi checkpoint và tạo lock immutable.
-7. CP3 lock mà mã B3 chờ gồm `status=verified_selected`, `selected`, `baseline_config`, `heldout_rows_sha256`, `heldout_verification_sha256`, `analysis_sha256`, `b2_carry_sha256`, `timing_projection_path`, `timing_projection_sha256`. Chỉ ghi sau kiểm chứng. Nếu tập chọn rỗng, hoàn thiện báo cáo dừng tại CP3 theo tiền đăng ký.
+7. CP3 lock mà mã B3 chờ gồm `status=verified_selected`, `selected`, `baseline_config`, `heldout_rows_sha256`, `heldout_verification_sha256`, `analysis_sha256`, `b2_carry_sha256`, `timing_projection_path`, `timing_projection_sha256`. Dùng `scripts/v5/lock_cp3.py` sau khi kiểm chứng và dự toán lại đủ 3264 clip. Nếu tập chọn rỗng, hoàn thiện báo cáo dừng tại CP3 theo tiền đăng ký.
 8. Nếu chọn được cấu hình, chuẩn bị B3, dự toán bằng `project_heldout.py`, đối chiếu trần 36 giờ và quota rồi mới upload private/chạy. B3 dùng `--phase b3` ở submit/collect/verify. Carry giữ tên `b2-carry.json` do dùng chung merger. Kiểm riêng chuẩn bị, đóng gói và metadata offline trước lần gửi đầu.
 9. Hoàn thiện báo cáo tiếng Việt, hash, draft PR và trạng thái cuối. Chỉ bật lại lịch khi chỉ dẫn tiếp tục cho phép khôi phục workflow đó.
 

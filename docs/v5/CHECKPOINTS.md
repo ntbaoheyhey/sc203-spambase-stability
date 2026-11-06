@@ -1,6 +1,6 @@
 # Checkpoint SC203 v5
 
-Người dùng đã yêu cầu tiếp tục sau handoff ngày 2026-11-06, theo A8. CP2 đã hoàn tất và kiểm chứng, trần phase là 36 T4-giờ. Shard B2 đầu tiên đang chạy với timeout hai giờ và collector thu hồi kết quả. Sau khi tải đủ bằng chứng, kiểm carry và metric rồi dự toán lại trước shard kế tiếp. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
+Người dùng đã yêu cầu tiếp tục sau handoff ngày 2026-11-06, theo A8. CP2 đã hoàn tất và kiểm chứng, trần phase là 36 T4-giờ. B2 đã kiểm chứng 774/3264 clip từ shard đầu tiên. Dự toán còn lại đã được cập nhật và cho phép tiếp tục shard kế tiếp. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
 
 ## 2026-11-06 — chuẩn bị B0
 
@@ -228,3 +228,20 @@ Dự toán theo trần mới lưu riêng ở `outputs/v5_panel_20261106T025157Z/
 Người dùng yêu cầu “lưu handoff và tạm dừng” khoảng 08:20 UTC. Lịch khôi phục hằng giờ được đặt PAUSED. Handoff ở `docs/v5/HANDOFF.md` ghi kernel, collector, ledger, code đã chuẩn bị và thứ tự resume. Shard `sweep-a1` đã gửi lúc 07:56:53 UTC được giữ tới timeout hai giờ để bảo toàn bằng chứng. Log 08:19 UTC có 98/3264 clip, kiểm chứng local đang chờ output. Collector PID 67286 chỉ thu hồi bằng chứng và hạch toán ngân sách.
 
 Đã chuẩn bị mã B3 với khóa CP3 và kiểm local. FAD sample-subspace giữ hai tolerance trị riêng của recipe gốc, đối chiếu 20 mẫu bootstrap validation B1 đạt sai số tối đa 2.55351295663786e-15. B3 GPU, CP3 lock writer và report cuối còn chờ. Bộ Kaggle liên quan đạt 45 test ở lần kiểm trước handoff, log cuối `outputs/v5_panel_20261106T025157Z/b2/tests-pause-handoff.log`.
+
+
+## 2026-11-06 — shard B2 đầu tiên đã kiểm chứng
+
+Sau chỉ dẫn tiếp tục ở A8, shard `sweep-a1` hoàn tất với 774/3264 clip. Đã tải 3283 artifact, tổng 8.275 GB, và kiểm hash toàn bộ output. Kiểm chứng local hoàn tất lúc 10:14 UTC. Đã tính lại 3096 giá trị paired, sai số tuyệt đối lớn nhất của mel-SSIM là 7.392858420e-8, MR-STFT 3.947953076e-13, LSD 1.243449788e-13 và SI-SDR 1.762190394e-11. Tất cả đạt dung sai 1e-7. Hash embedding và score CLAP/PQ đã được đối chiếu với receipt.
+
+Session kéo dài 6779.972742 giây trên hai T4, được hạch toán 3.766651523 T4-giờ. Tổng đã dùng 6.099817495 T4-giờ, còn 29.900182505 trong trần 36 giờ. Quota tài khoản sau phiên còn 10.957012193 GPU-giờ, reserve bằng 0 và reset dự kiến 2026-11-07 00:00 UTC.
+
+Dự toán theo carry đã kiểm còn 2490 clip, cần 22.000157776 T4-giờ cho B2 và dự phòng B3 ba giờ. Tổng dự toán toàn phase là 31.099975271 T4-giờ. Quyết định `within_cap_conditional_b3` cho phép shard tiếp theo tối đa hai giờ. B3 sẽ được dự toán lại theo cấu hình tại CP3.
+
+Đã bổ sung `scripts/v5/lock_cp3.py` để kiểm lại registry, artifact, aggregate validation, lựa chọn, 1000 bootstrap cho từng metric, held-out manifest và timing projection trước khi ghi lock immutable. Bộ Kaggle liên quan đạt 47 test. Khóa CP3 thực nghiệm chờ đủ sweep và phân tích.
+
+| Tệp | SHA256 |
+|---|---|
+| `outputs/v5_panel_20261106T025157Z/b2/verifications/sweep-a1.json` | `c71e5a0c3198d6dd7e365c23c73b41405cc15c00033e55a1add0513639d97c08` |
+| `outputs/v5_panel_20261106T025157Z/b2/remaining-budget-after-sweep-a1.json` | `054a3db9995e9d20ba42e8b6a97000b0562f058be63f46d8e26f64b0b5bef30f` |
+| `outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json` | `a9382dc9bae270b8a13e967bd82038fbe7880d75f100b434ce933491d7f14ca6` |

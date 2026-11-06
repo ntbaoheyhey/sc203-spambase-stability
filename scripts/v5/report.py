@@ -26,6 +26,14 @@ def main():
     b2 = ROOT / 'b2'
     preflight_paths = sorted((b2 / 'verifications').glob('preflight*.json'))
     preflights = [read_json(path) for path in preflight_paths]
+    sweep_paths = sorted((b2 / 'verifications').glob('sweep*.json'))
+    sweep_receipts = [read_json(path) for path in sweep_paths]
+    if any(receipt['status'] != 'verified' for receipt in sweep_receipts):
+        raise ValueError('Report requires verified sweep receipts')
+    verified_clips = sum(receipt['new_clips'] for receipt in sweep_receipts)
+    sweep_progress = (f'B2 đã kiểm chứng {verified_clips}/3264 clip từ {len(sweep_receipts)} shard. '
+                      'Sweep tiếp tục theo carry đã kiểm và dự toán ngân sách hiện hành.'
+                      if sweep_receipts else 'B2 đang thực hiện, kiểm chứng local chờ đủ output của shard đầu.')
     if any(receipt['status'] != 'verified' for receipt in preflights):
         raise ValueError('Report requires verified preflight receipts')
     current_projection = None
@@ -44,7 +52,7 @@ def main():
              '## Trạng thái', '',
              'B0 hoàn tất và đã kiểm chứng. Held-out mới đã kiểm đủ 128 nguồn disjoint. '
              + ('B1 đã chạy offline và qua kiểm chứng.' if panel else 'B1 đang chạy trên Kaggle riêng tư với Internet tắt.'), '',
-             ('B2 và B3 đang chờ điều kiện thực hiện. Các checkpoint áp dụng quy trình tiếp tục liên tục '
+             (sweep_progress + ' B3 chờ khóa lựa chọn tại CP3. Các checkpoint áp dụng quy trình tiếp tục liên tục '
              'được ghi trong `docs/v5/AMENDMENTS.md`, mục A1. Ngưỡng khoa học theo tiền đăng ký. '
              f"Trần toàn phase hiện hành là {budget.get('phase_cap_t4_hours', 12):g} T4-giờ, theo ledger và các amendment đã duyệt."), '',
              '## B0 — noise floor', '',
@@ -145,21 +153,23 @@ def main():
                   'Phiên steady kiểm thêm waveform khi model metric đang chiếm bộ nhớ GPU và lặp metric sáu lần mỗi worker.')]
     if current_projection:
         total = budget['charged_t4_hours'] + current_projection['projected_remaining_total_t4_hours']
-        lines += ['', '### Dự toán hiện hành sau warmup', '',
+        lines += ['', '### Tiến độ sweep và dự toán hiện hành', '', sweep_progress, '',
                   '| Thành phần | T4-giờ |', '|---|---|',
-                  f"| B0, B1 và hai phiên preflight đã hạch toán | {budget['charged_t4_hours']:.3f} |",
-                  f"| Sweep B2 dự toán | {current_projection['b2_projected_t4_hours']:.3f} |",
+                  f"| Tổng các session đã hạch toán | {budget['charged_t4_hours']:.3f} |",
+                  f"| Phần B2 còn lại theo dự toán | {current_projection['b2_projected_t4_hours']:.3f} |",
                   f"| Dự phòng B3 ban đầu | {current_projection['b3_initial_reserve_t4_hours']:.3f} |",
                   f"| Tổng dự toán toàn phase | {total:.3f} |",
                   f"| Trần hiện hành | {budget['phase_cap_t4_hours']:.3f} |", '',
-                  (f"Metric sau warmup mất tối đa {current_projection['measured_metric_seconds']:.3f} giây/clip. "
-                  'Dự toán dùng timing chậm nhất đã đo, margin công việc 25% và chi phí khởi tạo theo shard. '
+                  (f"Hệ số timing metric dùng trong dự toán là {current_projection['measured_metric_seconds']:.3f} giây/clip. "
+                  'Dự toán có floor preflight, margin công việc 25% và chi phí khởi tạo theo shard. '
+                  'Sau mỗi shard, timing được cập nhật theo mean cộng hai standard error cho mỗi cấu hình, '
+                  'tính riêng số clip còn lại của mỗi worker. '
                   'Guidance lớn hơn 1 tăng batch transformer và được dự toán riêng. '
-                  f"B2 dự kiến cần {current_projection['estimated_b2_shards']} shard, mỗi shard tối đa hai giờ wall."), '',
+                  f"Phần B2 còn lại dự kiến cần {current_projection['estimated_b2_shards']} shard, mỗi shard tối đa hai giờ wall."), '',
                   ('Dự phòng B3 ba giờ là phân bổ ban đầu. Chi phí thực phụ thuộc cấu hình chọn tại CP3. '
                   f"Kịch bản chọn hai cấu hình đắt nhất cần khoảng {current_projection['b3_worst_selected_pair_reserve_t4_hours']:.3f} "
                   'T4-giờ riêng cho B3. Cần dự toán lại B3 khi đã khóa lựa chọn validation.'), '',
-                  'Dự toán hiện vượt trần phase. Sweep chờ quyết định ngân sách hoặc ngoại lệ chạy một shard đo throughput thực.'
+                  'Dự toán hiện vượt trần phase. Sweep chờ quyết định ngân sách của người dùng.'
                   if current_projection['decision'] == 'projection_exceeds_cap' else
                   'Dự toán B2 cùng dự phòng B3 ban đầu nằm trong trần hiện hành.']
     lines += ['', ('Bảng fANOVA, PED-ANOVA, biên độ metric và hai cấu hình đề xuất đang chờ sweep đủ dữ liệu. '
@@ -173,9 +183,10 @@ def main():
               '- Đã tải, kiểm ID/hash của 128 nguồn held-out mới.',
               '- ' + ('Đã chạy và kiểm B1 trên 64 nguồn validation.' if panel else 'B1 đang chạy và chờ kiểm chứng output.'),
               '- ' + ('Đã kiểm preflight cache, cấu hình, metric residency và timing sau warmup.' if preflights else
-                      'Preflight cấu hình và cache đang chờ thực hiện.'), '',
+                      'Preflight cấu hình và cache đang chờ thực hiện.'),
+              f'- B2 đã kiểm chứng {verified_clips}/3264 clip với receipt và metric tính lại local.', '',
               '## Không làm được/chưa kiểm', '',
-              '- Sweep B2, importance, lựa chọn cấu hình và phép chấm B3 đang chờ thực hiện.',
+              '- Sweep B2 đang thực hiện. Importance, lựa chọn cấu hình và phép chấm B3 chờ đủ sweep.',
               '- Throughput toàn sweep 64 nguồn và chi phí B3 theo cấu hình được chọn còn chưa đo.',
               '- Noise floor cho metric ngoài mel-SSIM cần các lượt lặp B2.',
               ('- CLAP/PQ đã chạy offline trên Kaggle. Kiểm local dùng hash embedding và aggregate, '
@@ -188,7 +199,7 @@ def main():
     paths = [Path('docs/v5/PREREG_v5.md'), ROOT / 'verification.json', B1 / 'heldout-ids-hashes.json',
              B1 / 'heldout-verification.json', B1 / 'b2-design.json', B1 / 'remote-identity-verified.json']
     paths += [path for path in [panel_path, projection_path, budget_path] if path.exists()]
-    paths += preflight_paths
+    paths += preflight_paths + sweep_paths
     if current_projection_path:
         paths.append(current_projection_path)
     if panel:
@@ -199,7 +210,7 @@ def main():
               '`6daaf44d54f8b66a8c3387ce18cfdc2530362d4bf237b9b5eded1d7889ecb774`.'), '',
               'Ngân sách đã ghi nhận trong ledger hiện hành là '
               f"{number(budget['charged_t4_hours'])} T4-giờ. "
-              + ('Ledger gồm B0, B1 và các phiên preflight đã thu đủ session receipt và quota API.' if preflights else
+              + ('Ledger gồm B0, B1, preflight và các shard đã thu đủ session receipt và quota API.' if preflights else
                  'B0 và B1 đã được hạch toán, B1 có session receipt và quota API cuối phiên.' if panel else
                  'Phiên còn chạy được hạch toán sau khi có session receipt và quota API cuối phiên.'), '']
     Path('docs/v5/REPORT_v5.md').write_text('\n'.join(lines))
