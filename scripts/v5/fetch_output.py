@@ -96,12 +96,12 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--prefix", required=True)
     parser.add_argument("--hash-manifest", type=Path, help="Optional locked file/hash manifest relative to prefix")
-    parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--workers", type=int, default=12)
     args = parser.parse_args()
     if args.out.is_absolute() or args.out.parts[0] != "outputs" or ".." in args.out.parts:
         raise ValueError("Use a relative v5 output directory")
-    if not 1 <= args.workers <= 6:
-        raise ValueError("Use between one and six transfer workers")
+    if not 1 <= args.workers <= 12:
+        raise ValueError("Use between one and twelve transfer workers")
     args.out.mkdir(parents=True, exist_ok=True)
     lock = (args.out / ".download.lock").open("a")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
