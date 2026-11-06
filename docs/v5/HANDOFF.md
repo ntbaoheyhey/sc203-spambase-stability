@@ -2,6 +2,12 @@
 
 Cập nhật ngày 2026-11-07 khoảng 03 giờ 50 Việt Nam. Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
+## Cập nhật 05 giờ 10 Việt Nam - tái dùng artifact trùng SHA256
+
+Đã tận dụng 204 artifact có SHA256 trùng bằng chứng đã kiểm ở các shard trước, tương ứng 1.078 GB được sao chép local và kiểm lại hash nguồn/đích. Đã tạo hash manifest của 828 audio/embedding mới từ carry a6 để downloader kiểm nội dung khi resume. Receipt `b2/continuation/a6-reused-verified-artifacts.json`, manifest `b2/transfer-hash-manifest-a6.json`. Mọi receipt/registry mới tiếp tục phải được thu hồi và kiểm đầy đủ.
+
+Helper hiện tại PID 8233, `b2/continuation/resume-transfer-a6-cached.py`, bước đầu fetch bằng manifest rồi collect/verify/project. Helper 5589 đã thoát. Driver B2 PID 5590 và B3 PID 79291 tiếp tục đợi. Trạng thái `transfer-recovery-state.json`, log tải hiện tại `fetch-sweep-a6-cached.log`. Chỉ một downloader đang giữ khóa. Tốc độ sau khi tăng 12 worker đo khoảng 0.38 MB/s. PDF trước hạn sẽ dùng phần đã kiểm nếu thu hồi còn dang dở.
+
 ## Trạng thái mới nhất lúc 05 giờ 02 ngày 07/11 Việt Nam
 
 A6 COMPLETE, carry đã thu có 3264 record, gồm 414 clip mới. Đang tải đủ 2296 artifact trước kiểm chứng, số được công nhận vẫn 2850. Transfer sáu worker chậm khoảng 0.3 MB/s, đã dừng riêng downloader và nối lại cùng inventory/Range với 12 worker sau 11 test download/transport đạt. Commit `fe585c5`. Giữ các tệp hoàn tất và partial để resume.
