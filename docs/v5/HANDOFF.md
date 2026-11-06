@@ -1,6 +1,6 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-06 khoảng 15:22 UTC (22:22 Việt Nam). Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-06 khoảng 15:44 UTC (22:44 Việt Nam). Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
 ## Chỉ dẫn và khóa hiện hành
 
@@ -17,7 +17,7 @@ Cập nhật ngày 2026-11-06 khoảng 15:22 UTC (22:22 Việt Nam). Công việ
 - Receipt `b2/verifications/sweep-a3.json`, SHA256 `790c612491e0b57dffc1e8b01b8f8dcb5f5f9ebf4cc2893aee621f805bb2265d`.
 - `sweep-a4` đã gửi 2026-11-06T14:51:03.065429+00:00, code commit `178894c`, private/offline/T4×2/timeout 7200 giây, resume từ a3. Remote code, owner và source references đã kiểm; trạng thái RUNNING.
 - Tiến trình nối bước `b2/advance-a3-a4.py` PID 68277 đã hoàn tất verify/project/submit a4 và đang đợi collector a4 PID 69934. Log `b2/advance-a3-a4.log` và `b2/collect-sweep-a4.log`. Không chạy lại script nối bước hoặc submit a4.
-- Script nối bước a3→a4 chỉ thu hồi/hạch toán. Helper riêng `b2/verify-after-a4.py`, PID 73152, đang chờ collector để tự verify a4 rồi project ngân sách. Log `b2/verify-after-a4.log`, receipt khởi chạy `b2/verify-after-a4-started.json`. Kiểm helper và receipt trước khi verify thủ công để tránh chạy trùng. Chưa có script gửi a5; chọn tài khoản đủ quota sau khi các gate đạt.
+- Script nối bước a3→a4 chỉ thu hồi/hạch toán. Helper riêng `b2/verify-after-a4.py`, PID 73152, đang chờ collector để tự verify a4 rồi project ngân sách. Log `b2/verify-after-a4.log`, receipt khởi chạy `b2/verify-after-a4-started.json`. Kiểm helper và receipt trước khi verify thủ công để tránh chạy trùng. Helper nối bước `b2/advance-a4-a5.py`, PID 74668, đợi a4 đã kiểm/project; chỉ gửi a5 trên tài khoản chính nếu quota thực còn ít nhất 4 giờ và toàn bộ gate identity/carry/budget/git sạch đạt. Sau a5, helper thu hồi, verify và project rồi dừng; không gửi a6. Log `b2/advance-a4-a5.log`, receipt `b2/advance-a4-a5-started.json`. Không gửi a5 thủ công khi helper này còn hoạt động.
 
 ## Ngân sách đã xác nhận sau a3
 
@@ -29,9 +29,9 @@ Cập nhật ngày 2026-11-06 khoảng 15:22 UTC (22:22 Việt Nam). Công việ
 
 - Credential/profiles lưu ngoài repo ở thư mục cấu hình riêng của người dùng. Module `sonic_panel.kaggle_accounts` đọc file theo account và kiểm username qua SDK trước thao tác. Không in token.
 - Model frozen và development đã upload và kiểm private, owner, tên/size file. Receipt `accounts/lquangnhtt/sc203-frozen-assets-20261106/verified.json` và `accounts/lquangnhtt/sc203-development-20261106/verified.json`. Hai lượt upload đã kết thúc; lỗi HTTP khi đọc metadata ngay sau tạo đã được reconcile, không upload lại.
-- Download wheelhouse cũ PID 66808 đã lỗi transfer. Đang resume bằng PID 72890, `accounts/offline-download-resume.log`, giữ partial và nối HTTP Range, đối chiếu SHA256 manifest đã khóa. Receipt `accounts/download-recovery.json`. Mã tải đã qua 11 kiểm thử, Range thực trả 206; receipt `accounts/download-code-verification.json`.
+- Wheelhouse đã tải đủ 151 tệp, 6.535 GB, và đối chiếu hash/size 149 tệp trong manifest đã khóa. Receipt `accounts/offline-download-verification.json`; transfer SHA256 `849534c4dd0a2bc5f7173ebc120e2aff707086519315b1c2a5641254a6dccf55`. Downloader PID 72890 đã hoàn tất. Mã tải đã qua 11 kiểm thử, Range thực trả 206; receipt `accounts/download-code-verification.json`.
 - Không có transfer chủ ý tạm dừng. Không khởi chạy downloader khác trong cùng output; bản mới có khóa writer và kiểm inventory khi resume.
-- Helper PID 69422, `accounts/finish-personal-assets.py`: chờ offline download, tạo archive có byte/hash khoa học giữ nguyên, upload private và kiểm metadata ba dataset. Nếu thành công ghi `accounts/lquangnhtt/asset-map.json`. Log `accounts/finish-personal-assets.log` và `accounts/upload-offline.log`.
+- Helper PID 69422, `accounts/finish-personal-assets.py`: đã kiểm lại byte/hash và tạo archive offline SHA256 `def7f5910fd533b25eb3813230646609dd1680fc8a84fa7df91dc52ecad28abf`. Upload private đang chạy bằng child PID 73858 từ 15:32 UTC. Khi metadata ba dataset đều đạt, helper ghi `accounts/lquangnhtt/asset-map.json`. Log `accounts/finish-personal-assets.log` và `accounts/upload-offline.log`.
 - Kiểm helper, các upload receipt và mapping trước retry. Upload có intent để tránh tạo trùng khi client bị ngắt. Nếu script lỗi, log chỉ in error class để không lộ signed URL; dùng API read-only để chẩn đoán và reconcile.
 - Mapping mới chỉ có hiệu lực khi cả ba dataset đã `verified_private`; helper CPU PID 70477, `accounts/check-personal-remote.py`, đang chờ mapping. CPU kiểm archive remote và inference thực trên tài khoản mới còn chưa chạy.
 - Carry khi đổi account: dùng `scripts/v5/personal_assets.py --account lquangnhtt --kind carry --source <evidence mới đã kiểm> --slug <slug riêng> --push`. Nó chỉ đóng gói carry và cache đã kiểm. Submit dùng `--account lquangnhtt --asset-map <mapping> --resume-dataset <ref> --resume-dataset-receipt <verified.json> --resume-archive SC203_v5_carry.bin --resume-sha <carry hash>`; không thêm resume-kernel khác owner.
