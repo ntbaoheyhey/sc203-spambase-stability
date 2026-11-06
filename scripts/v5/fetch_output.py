@@ -25,7 +25,7 @@ def fetch(item, out):
                 with temporary.open("wb") as stream:
                     for chunk in response.iter_content(1 << 20):
                         stream.write(chunk)
-                if expected and temporary.stat().st_size != int(expected):
+                if expected and not response.headers.get("Content-Encoding") and temporary.stat().st_size != int(expected):
                     raise ValueError("Incomplete output transfer")
                 temporary.replace(path)
             return {"path": item.file_name, "bytes": path.stat().st_size}
@@ -52,7 +52,7 @@ def main():
     status = api.kernels_status(args.kernel).to_dict()["status"]
     if status not in {"COMPLETE", "ERROR"}:
         raise ValueError("Wait for a terminal kernel status before downloading evidence")
-    files, token = [], None
+    files, token = [], ""
     while True:
         with api.build_kaggle_client() as client:
             request = ApiListKernelSessionOutputRequest()
