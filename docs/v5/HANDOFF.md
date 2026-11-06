@@ -2,6 +2,14 @@
 
 Cập nhật ngày 2026-11-07 khoảng 03 giờ 50 Việt Nam. Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
+## Trạng thái mới nhất lúc 05 giờ 02 ngày 07/11 Việt Nam
+
+A6 COMPLETE, carry đã thu có 3264 record, gồm 414 clip mới. Đang tải đủ 2296 artifact trước kiểm chứng, số được công nhận vẫn 2850. Transfer sáu worker chậm khoảng 0.3 MB/s, đã dừng riêng downloader và nối lại cùng inventory/Range với 12 worker sau 11 test download/transport đạt. Commit `fe585c5`. Giữ các tệp hoàn tất và partial để resume.
+
+Helper thu hồi/verify/project a6 PID 5589, script `b2/continuation/resume-transfer-a6.py`. Driver B2 mới PID 5590 đợi a6 đạt đủ gate rồi chạy analysis/CP3. Driver B3 PID 79291 vẫn đợi CP3. Driver cũ 76849 và downloader cũ 97453 đã thoát. Receipt khởi chạy `b2/continuation/resume-after-a6-started.json`, trạng thái helper `transfer-recovery-state.json`. Tránh khởi chạy collector hoặc verifier khác.
+
+PDF bản phục vụ vẫn là bản đã xem đủ sáu trang lúc 03 giờ 48. Tiếp tục cập nhật theo bằng chứng trước 06 giờ 30 để bàn giao trước 07 giờ.
+
 ## Báo cáo gửi thầy trước 07:00 ngày 07/11 (Việt Nam)
 
 Người dùng chốt hạn trước 07:00 ngày 07/11/2026, chỉ PDF. Tiếp tục công việc liên tục theo A1/A8 trong lúc chuẩn bị báo cáo. Bản tiến độ sáu trang đã tạo và xem đủ sáu ảnh render lúc 23:23 ngày 06/11. Bản này có B0/B1 đã kiểm, B2 1652/3264 và ghi rõ CP3/B3 chờ thực hiện. File phục vụ người dùng `outputs/v5_panel_20261106T025157Z/teacher-report/SC203_v5_bao_cao.pdf`; version và receipt kiểm nằm trong `teacher-report/versions/20261106T232310+0700/`. Builder `teacher-report/build_pdf.py` dùng ReportLab, Noto Sans và nguồn receipt đã kiểm, có thể tạo bản mới khi kết quả tiến triển. Đầu vào `--font-dir` lấy từ bundled runtime, không ghi đường dẫn cá nhân trong file. Chỉ cập nhật bản phục vụ sau khi render và xem mọi trang. Chốt một bản cập nhật muộn nhất 06:30 để người dùng có thời gian lấy file. Hạn PDF là hạn bàn giao báo cáo, phần thực nghiệm tiếp tục đến điều kiện hoàn tất hoặc blocker ngân sách thực.
