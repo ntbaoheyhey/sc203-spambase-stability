@@ -29,7 +29,7 @@ def verify(panel, b0):
             raise ValueError(f"Scientific source differs from submitted version for {relative}")
     errors = {key: 0.0 for key in ["mel_ssim", "mr_stft", "lsd", "si_sdr"]}
     records, embeddings = [], {role: [] for role in ["baseline", "input", "target"]}
-    b0_receipts = {row["id"]: row for path in b0.glob("clips/**/receipt.json")
+    b0_receipts = {row["id"]: row for path in b0.glob("clips/same_0/*.json")
                    if (row := read_json(path))["run_id"] == "same_0"}
     overlap = []
     for index, row in enumerate(inputs["rows"]):
