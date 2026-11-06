@@ -1,6 +1,6 @@
 # Checkpoint SC203 v5
 
-Người dùng đã yêu cầu tiếp tục sau handoff ngày 2026-11-06, theo A8. CP2 đã hoàn tất và kiểm chứng, trần phase là 36 T4-giờ. B2 đã kiểm chứng 774/3264 clip từ shard đầu tiên. Dự toán còn lại đã được cập nhật và cho phép tiếp tục shard kế tiếp. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
+Người dùng đã yêu cầu tiếp tục sau handoff ngày 2026-11-06, theo A8. CP2 đã hoàn tất và kiểm chứng, trần phase là 36 T4-giờ. B2 đã kiểm chứng 1240/3264 clip từ hai shard. Dự toán còn lại đã được cập nhật và cho phép tiếp tục shard kế tiếp. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
 
 ## 2026-11-06 — chuẩn bị B0
 
@@ -255,3 +255,16 @@ Kernel private `aajayagh/sc203-v5-b2-sweep-20261106-a2` đã được gửi lúc
 ## 2026-11-06 — chuẩn bị báo cáo cuối trong lúc shard thứ hai chạy
 
 Lúc 11:30 UTC, shard `sweep-a2` tiếp tục chạy từ 774 clip đã kiểm. Đã mở rộng bộ sinh báo cáo để trình bày importance, bootstrap CI, sensitivity baseline, lựa chọn CP3 và kết quả B3 từ receipt đã khóa. Đã thêm đường kiểm `analyze_heldout.py --verify`, rehash evidence và tính lại mọi thống kê trước khi khóa receipt cuối. Bộ Kaggle đạt 53 test bằng dữ liệu fixture và các kiểm hiện có. Báo cáo thực nghiệm CP3 và B3 còn chờ sweep đầy đủ. Receipt mã và log nằm ở `outputs/v5_panel_20261106T025157Z/b2/final-report-code-verification.json` và `b2/tests-final-report-preparation.log`.
+
+
+## 2026-11-06 — shard B2 thứ hai đã kiểm chứng
+
+Kiểm chứng local hoàn tất khoảng 12:31 UTC. Kernel `aajayagh/sc203-v5-b2-sweep-20261106-a2` hoàn tất với carry 1240/3264 clip, trong đó 466 clip mới. Đã tải 2360 artifact, tổng 5.026 GB, kiểm hash và tính lại 1864 giá trị paired. Sai số tối đa mel-SSIM 4.00630166e-08, MR-STFT 3.6548542e-13, LSD 8.8817842e-14, SI-SDR 1.89537275e-11. Tất cả đạt dung sai 1e-7.
+
+Session dùng 3.751246700 T4-giờ, tổng hạch toán 9.851064195, còn 26.148935805 trong trần 36. Dự toán B2 còn 17.391738653 giờ cộng dự phòng B3 ba giờ, tổng toàn phase 30.242802848. Quyết định `within_cap_conditional_b3` cho phép shard tiếp theo tối đa hai giờ wall. Quota sau thu hồi còn 8.567084167 GPU-giờ, reset 2026-11-07 00:00 UTC.
+
+| Tệp | SHA256 |
+|---|---|
+| `outputs/v5_panel_20261106T025157Z/b2/verifications/sweep-a2.json` | `ab2f8b4889650624991e79504663fcd78b959d3bb326bd96de81434bdd6199e6` |
+| `outputs/v5_panel_20261106T025157Z/b2/remaining-budget-after-sweep-a2.json` | `913bd953481c67a699117e2d9e50018451a3b297a5559c9d39fddb8e861fb348` |
+| `outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json` | `9d4a5d39abac1fb4b163afe9450c6aa84a06a9404129f70f5f00185c94736db5` |

@@ -1,12 +1,12 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-06 khoảng 11:30 UTC, 18:30 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-06 khoảng 12:31 UTC, 19:31 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
 ## Chỉ dẫn mới nhất
 
 Người dùng đã yêu cầu “tiếp tục công việc nhé” sau handoff. Trạng thái công việc là ACTIVE theo A8. Lịch khôi phục hằng giờ `sc203-v5-nh-c-ti-p-t-c-m-i-gi` đã được xác nhận ACTIVE qua công cụ Automations. Tiếp tục kiểm chứng, dự toán và chạy các bước đã được cho phép theo A1 và trần A5.
 
-Shard đầu tiên `sweep-a1` đã tải đủ, hạch toán và kiểm chứng local. Tiến độ 774/3264 clip. Shard `sweep-a2` đã được gửi lúc 10:16:32 UTC, đang RUNNING. Collector PID 9806 chờ thu hồi. Đọc `b2/active-run.json` để xác định trạng thái hiện tại trước mọi thao tác.
+Hai shard `sweep-a1` và `sweep-a2` đã tải đủ, hạch toán và kiểm chứng local. Tiến độ 1240/3264 clip. Shard `sweep-a3` là bước kế tiếp theo dự toán hợp lệ. Đọc `b2/active-run.json` và submission receipt trước mọi thao tác gửi để tiếp tục đúng phiên.
 
 ## Khóa và phạm vi
 
@@ -20,17 +20,13 @@ Shard đầu tiên `sweep-a1` đã tải đủ, hạch toán và kiểm chứng 
 
 ## Shard đã kiểm chứng và ngân sách hiện tại
 
-- Kernel `aajayagh/sc203-v5-b2-sweep-20261106-a1`, attempt `sweep-a1`, đã hoàn tất.
-- Commit GPU `9f319f8f1c26bed816b23743859d502e5676a598`.
-- Receipt `b2/verifications/sweep-a1.json`, SHA256 `c71e5a0c3198d6dd7e365c23c73b41405cc15c00033e55a1add0513639d97c08`.
-- Carry trong `b2/downloads/sweep-a1/outputs/v5_panel_20261106T025157Z/b2/sweep-a1/b2-carry.json`, SHA256 `0f71938de3107dcc66fc65808e18baf5101fdb45b5a0a5fd5c09a1ed5ec01dec`.
-- Đã kiểm 774 clip và tính lại 3096 giá trị paired, tất cả đạt dung sai 1e-7.
-- Ledger đã hạch toán tổng 6.099817495 T4-giờ, còn 29.900182505 giờ trong trần 36.
-- Projection `b2/remaining-budget-after-sweep-a1.json` dự toán 22.000157776 T4-giờ B2 còn lại cộng reserve B3 ba giờ, quyết định `within_cap_conditional_b3`.
-- Quota tài khoản sau thu hồi còn 10.957012193 GPU-giờ, reserve 0, reset 2026-11-07 00:00 UTC.
-- Shard `sweep-a2` dùng kernel `aajayagh/sc203-v5-b2-sweep-20261106-a2`, commit GPU `308e69e`, timeout 7200 giây, resume từ kernel và carry trên. Chi phí allocation tối đa là bốn T4-giờ, chờ session receipt để hạch toán.
-- Kaggle đã nhận đúng version 1. Phép đọc trạng thái sau submit gặp enum QUEUED bị lược khi serialize. Đã đối chiếu receipt, mã remote, private và Internet tắt rồi khôi phục active-run. Mã điều khiển đã sửa sang `.status.name`, bộ Kaggle đạt 48 test. Commit sửa `c178a69` đã push lên draft PR.
-- Collector PID 9806, command `scripts/v5/collect_panel.py --wait`, log `b2/collect-sweep-a2.log`.
+- Hai shard `sweep-a1`, `sweep-a2` đã kiểm tổng 1240 clip. Receipt mới nhất `outputs/v5_panel_20261106T025157Z/b2/verifications/sweep-a2.json` có SHA256 `ab2f8b4889650624991e79504663fcd78b959d3bb326bd96de81434bdd6199e6`.
+- Carry mới nhất `outputs/v5_panel_20261106T025157Z/b2/downloads/sweep-a2/outputs/v5_panel_20261106T025157Z/b2/sweep-a2/b2-carry.json`, SHA256 `1490502c35e834a31fe26805b85abcd92f95aa1feee7f89376871e4d942984b4`.
+- Shard `sweep-a2` chạy từ commit GPU `308e69ec5356fa6ca323ba731855d1422e3a21d5`, có 466 clip mới và 1864 giá trị paired đã tính lại.
+- Ledger tổng 9.851064195 T4-giờ, còn 26.148935805 trong trần 36.
+- Projection `outputs/v5_panel_20261106T025157Z/b2/remaining-budget-after-sweep-a2.json` dự toán B2 còn 17.391738653 T4-giờ cộng reserve B3 ba giờ, quyết định `within_cap_conditional_b3`.
+- Quota tài khoản sau thu hồi còn 8.567084167 GPU-giờ, reserve 0, reset 2026-11-07 00:00 UTC.
+- Bước kế tiếp `sweep-a3` resume từ kernel `aajayagh/sc203-v5-b2-sweep-20261106-a2` và hash carry mới nhất, timeout tối đa 7200 giây. Kiểm active-run và submission receipt để tránh gửi trùng.
 
 ## Mã và kiểm chứng đã làm trong phiên
 
