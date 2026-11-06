@@ -1,6 +1,6 @@
 # Checkpoint SC203 v5
 
-CP2 đã hoàn tất và kiểm chứng. B2 đã kiểm đủ 2850/3264 clip qua năm shard. Trần toàn phase là 36 T4-giờ, đã hạch toán 21.646902677. Tiếp tục theo A1/A8, dự toán lại trước shard kế tiếp. Các mục dưới lưu diễn tiến theo thời điểm ghi.
+CP2 đã hoàn tất và kiểm chứng. B2 đã kiểm đủ 2850/3264 clip qua năm shard. Carry a6 ghi đủ 3264 clip, đang thu hồi và kiểm 414 clip cuối trước CP3. Trần toàn phase là 36 T4-giờ, đã hạch toán 21.646902677, chi phí a6 chờ collector chốt. Tiếp tục theo A1/A8. Các mục dưới lưu diễn tiến theo thời điểm ghi.
 
 ## 2026-11-06 — chuẩn bị B0
 

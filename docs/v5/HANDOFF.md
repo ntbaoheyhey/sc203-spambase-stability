@@ -1,6 +1,12 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-07 khoảng 03 giờ 50 Việt Nam. Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-07 khoảng 05 giờ 40 Việt Nam. Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+
+## Cập nhật 05 giờ 40 Việt Nam - đã bàn giao PDF trước hạn
+
+PDF bản phục vụ đã cập nhật từ version `teacher-report/versions/20261107T053823+0700/`, xem đủ sáu trang render và kiểm lại hash toàn bộ nguồn số liệu trước khi thay file. SHA256 PDF `d4459f1593594638b3b5a765a7f1881f65dab0754fd9e35afaebccb9afa6a669`. Đã gửi link trực tiếp trong chat. Báo cáo ghi B0/B1 đã kiểm, B2 2850 clip đã xác minh và carry đủ 3264 clip với 414 clip cuối chờ thu hồi/kiểm. Chi phí a6 đang chờ collector hạch toán, ledger đã chốt 21.646902677/36 T4-giờ. 29 test reporting/selection/continuation/final-analysis/download đạt, log trong version PDF này.
+
+Downloader a6 PID 8234 và helper PID 8233 đang hoạt động, progress lúc 05 giờ 37 có 840/2296 artifact của lượt resume. Có thêm 204 artifact đã sao chép từ các shard trước với cùng SHA256, có thể được downloader ghi nhận khi tới thứ tự xử lý. Driver B2 PID 5590 đợi gate verify/project a6, driver B3 PID 79291 đợi CP3. Tiếp tục theo dõi ba tiến trình và receipt. Chỉ tạo bản PDF mới nếu có kết quả đã kiểm mới, rồi xem đủ trang trước khi thay bản phục vụ.
 
 ## Cập nhật 05 giờ 10 Việt Nam - tái dùng artifact trùng SHA256
 
