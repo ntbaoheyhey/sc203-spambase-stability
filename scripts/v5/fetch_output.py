@@ -142,16 +142,26 @@ def main():
         manifest = {args.prefix + name: item for name, item in read_json(args.hash_manifest)["files"].items()}
         if not set(manifest).issubset(identity["files"]):
             raise ValueError("Output listing lacks locked manifest files")
-    records = []
+    records, failures = [], []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        pending = [pool.submit(fetch, item, args.out, manifest.get(item.file_name, {}).get("sha256"),
-                               manifest.get(item.file_name, {}).get("bytes")) for item in files]
+        pending = {pool.submit(fetch, item, args.out, manifest.get(item.file_name, {}).get("sha256"),
+                               manifest.get(item.file_name, {}).get("bytes")): item.file_name for item in files}
         for future in as_completed(pending):
-            records.append(future.result())
+            try:
+                records.append(future.result())
+            except Exception as exc:
+                failure = {"path": pending[future], "error_type": type(exc).__name__}
+                failures.append(failure)
+                print({"status": "artifact_failed", **failure}, flush=True)
             write_json(args.out / "transfer-progress.json", {"utc": now(), "completed": len(records),
-                       "expected": len(files), "bytes": sum(record["bytes"] for record in records)})
-            if len(records) % 25 == 0:
+                       "expected": len(files), "failed": len(failures),
+                       "bytes": sum(record["bytes"] for record in records)})
+            if (len(records) + len(failures)) % 25 == 0:
                 print(f"Downloaded {len(records)}/{len(files)} artifacts", flush=True)
+    if failures:
+        write_json(args.out / "transfer-failures.json", {"utc": now(), "files": failures,
+                   "status": "incomplete_preserved_for_resume"})
+        raise RuntimeError(f"Output transfer incomplete for {len(failures)} artifacts")
     write_json(args.out / "transfer.json", {"utc": now(), "kernel": args.kernel,
                "files": sorted(records, key=lambda record: record["path"]),
                "status": "downloaded_pending_hash_verification"})

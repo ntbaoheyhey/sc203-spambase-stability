@@ -1,6 +1,9 @@
 import hashlib
+import json
+from contextlib import nullcontext
 from pathlib import Path
 import runpy
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -119,3 +122,39 @@ def test_sdk_partial_without_size_uses_content_range(tmp_path, monkeypatch, down
     monkeypatch.setattr(requests, "get", lambda *args, **kwargs: Response(206, [b"load"], "bytes 3-6/7"))
     assert downloader(remote, tmp_path)["bytes"] == 7
     assert (tmp_path / "bundle.bin").read_bytes() == b"payload"
+
+
+def test_failed_artifact_keeps_progress_for_other_workers(tmp_path, monkeypatch):
+    script = runpy.run_path(str(Path(__file__).parents[2] / "scripts/v5/fetch_output.py"))
+    main = script["main"]
+    files = [SimpleNamespace(file_name=f"evidence/{name}") for name in ("first", "failed", "last")]
+    response = SimpleNamespace(files=files, next_page_token="")
+    client = SimpleNamespace(kernels=SimpleNamespace(kernels_api_client=SimpleNamespace(
+        list_kernel_session_output=lambda _: response)))
+    api = SimpleNamespace(kernels_status=lambda _: SimpleNamespace(status=SimpleNamespace(name="COMPLETE")),
+                          build_kaggle_client=lambda: nullcontext(client))
+    monkeypatch.setitem(main.__globals__, "authenticate", lambda _: api)
+    monkeypatch.setitem(sys.modules, "kaggle.api.kaggle_api_extended",
+                        SimpleNamespace(ApiListKernelSessionOutputRequest=SimpleNamespace))
+
+    def fetch_fixture(item, out, *_):
+        if item.file_name.endswith("failed"):
+            raise RuntimeError("Private signed URL must not enter the progress receipt")
+        path = out / item.file_name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"verified")
+        return {"path": item.file_name, "bytes": 8, "sha256": hashlib.sha256(b"verified").hexdigest()}
+
+    monkeypatch.setitem(main.__globals__, "fetch", fetch_fixture)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["fetch_output.py", "--kernel", "owner/sc203-v5-fixture",
+        "--out", "outputs/fixture", "--prefix", "evidence/", "--workers", "1"])
+    with pytest.raises(RuntimeError, match="incomplete for 1 artifacts"):
+        main()
+    out = tmp_path / "outputs/fixture"
+    progress = json.loads((out / "transfer-progress.json").read_text())
+    assert (progress["completed"], progress["failed"], progress["expected"]) == (2, 1, 3)
+    assert (out / "evidence/last").read_bytes() == b"verified"
+    assert not (out / "transfer.json").exists()
+    failures = json.loads((out / "transfer-failures.json").read_text())
+    assert failures["files"] == [{"path": "evidence/failed", "error_type": "RuntimeError"}]
