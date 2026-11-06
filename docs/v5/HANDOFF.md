@@ -5,10 +5,11 @@ Cập nhật ngày 2026-11-06 khoảng 14:33 UTC, 21:33 giờ Việt Nam. Đư�
 ## Tiếp tục lúc 14:33 UTC
 
 - Chỉ dẫn mới nhất theo A9: dừng chia sẻ, dùng API/SDK với credential riêng ngoài repo, đối chiếu username và tạo asset private trong từng tài khoản cá nhân; không dùng group trong ảnh.
-- `sweep-a3` đã COMPLETE, collector PID 37080 đang tải 2198 artifact. Chưa được đánh dấu kiểm chứng hay dùng carry để submit. Đọc progress và ledger thực trước khi tiếp tục.
+- `sweep-a3` đã COMPLETE, collector PID 37080 đang tải 2198 artifact. Carry tải về ghi 1652/3264 clip nhưng còn chờ kiểm. Tiến trình nối bước PID 68277 (`b2/advance-a3-a4.py`, log cùng tên) đợi collector hạch toán, rồi tự chạy verifier, projection và gửi duy nhất `sweep-a4` nếu đạt các gate; sau submit nó chạy collector a4. Kiểm tiến trình này và active-run trước thao tác để tránh gửi trùng.
 - `lquangnhtt` đã xác thực lại qua SDK, còn 30 GPU-giờ. Đang tạo bản model và development private; wheelhouse đã bắt đầu tải từ owner gốc để chuẩn bị bản private có hash giữ nguyên. Log và receipt dưới `accounts/`. Chưa có mapping đủ kiểm chứng cho tài khoản mới.
 - Thêm `sonic_panel.kaggle_accounts`, các tùy chọn account/asset-map/resume-dataset ở submit, collector tự dùng account của active-run. `personal_assets.py` chuẩn bị và tạo dataset private, kiểm owner và inventory. Transport hỗ trợ archive offline/carry `.bin`, vẫn kiểm các hash khoa học trước inference.
 - Bộ Kaggle đạt 55 test; hash các file scientific trong sweep-spec và PREREG giữ nguyên. Receipt `accounts/code-verification.json`. Kiểm local này chưa thay thế việc kiểm remote dataset và run thật.
+- Truyền asset PID 67199, 67311, 66808 được SIGSTOP tạm để ưu tiên download a3; tiến trình `accounts/resume-transfers.log` tự SIGCONT sau khi `b2/downloads/sweep-a3/transfer.json` xuất hiện. Kiểm `accounts/transfer-resume.json`; nếu tiến trình chờ bị ngắt, xác minh PID/command rồi SIGCONT thủ công. Không để các transfer này tạm dừng sau khi a3 tải xong.
 - Chỉ chạy shard tiếp theo sau khi collector, verifier và projection đạt. Tài khoản chính vẫn đủ quota cho một shard hai giờ tiếp theo; có thể chạy trong khi tài khoản mới chuẩn bị asset. Chỉ dùng tài khoản mới khi mapping/receipt/carry private đầy đủ.
 
 ## Chỉ dẫn mới nhất
