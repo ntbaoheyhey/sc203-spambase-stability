@@ -1,12 +1,12 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-06 khoảng 12:31 UTC, 19:31 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-06 khoảng 12:32 UTC, 19:32 giờ Việt Nam. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
 ## Chỉ dẫn mới nhất
 
 Người dùng đã yêu cầu “tiếp tục công việc nhé” sau handoff. Trạng thái công việc là ACTIVE theo A8. Lịch khôi phục hằng giờ `sc203-v5-nh-c-ti-p-t-c-m-i-gi` đã được xác nhận ACTIVE qua công cụ Automations. Tiếp tục kiểm chứng, dự toán và chạy các bước đã được cho phép theo A1 và trần A5.
 
-Hai shard `sweep-a1` và `sweep-a2` đã tải đủ, hạch toán và kiểm chứng local. Tiến độ 1240/3264 clip. Shard `sweep-a3` là bước kế tiếp theo dự toán hợp lệ. Đọc `b2/active-run.json` và submission receipt trước mọi thao tác gửi để tiếp tục đúng phiên.
+Hai shard `sweep-a1` và `sweep-a2` đã tải đủ, hạch toán và kiểm chứng local. Tiến độ 1240/3264 clip. Shard `sweep-a3` đã được gửi lúc 12:31:49 UTC và đang RUNNING. Đọc `b2/active-run.json` và submission receipt trước mọi thao tác gửi để tiếp tục đúng phiên.
 
 ## Khóa và phạm vi
 
@@ -26,7 +26,7 @@ Hai shard `sweep-a1` và `sweep-a2` đã tải đủ, hạch toán và kiểm ch
 - Ledger tổng 9.851064195 T4-giờ, còn 26.148935805 trong trần 36.
 - Projection `outputs/v5_panel_20261106T025157Z/b2/remaining-budget-after-sweep-a2.json` dự toán B2 còn 17.391738653 T4-giờ cộng reserve B3 ba giờ, quyết định `within_cap_conditional_b3`.
 - Quota tài khoản sau thu hồi còn 8.567084167 GPU-giờ, reserve 0, reset 2026-11-07 00:00 UTC.
-- Bước kế tiếp `sweep-a3` resume từ kernel `aajayagh/sc203-v5-b2-sweep-20261106-a2` và hash carry mới nhất, timeout tối đa 7200 giây. Kiểm active-run và submission receipt để tránh gửi trùng.
+- Shard `sweep-a3` đang RUNNING, collector PID 37080, log `b2/collect-sweep-a3.log`. GPU code commit `86ccd37`, remote identity đã kiểm. Resume từ kernel `aajayagh/sc203-v5-b2-sweep-20261106-a2` và hash carry mới nhất, timeout tối đa 7200 giây. Kiểm active-run và submission receipt để tránh gửi trùng.
 
 ## Mã và kiểm chứng đã làm trong phiên
 
