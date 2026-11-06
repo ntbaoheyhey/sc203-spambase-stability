@@ -1,6 +1,6 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-06 khoảng 14:52 UTC (21:52 Việt Nam). Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-06 khoảng 15:22 UTC (22:22 Việt Nam). Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
 ## Chỉ dẫn và khóa hiện hành
 
@@ -28,12 +28,12 @@ Cập nhật ngày 2026-11-06 khoảng 14:52 UTC (21:52 Việt Nam). Công việ
 ## Chuẩn bị tài khoản bổ sung đang chạy
 
 - Credential/profiles lưu ngoài repo ở thư mục cấu hình riêng của người dùng. Module `sonic_panel.kaggle_accounts` đọc file theo account và kiểm username qua SDK trước thao tác. Không in token.
-- Upload model private PID 67199: `accounts/upload-frozen.log`; upload development PID 67311: `accounts/upload-development.log`.
-- Download wheelhouse từ owner gốc PID 66808: `accounts/offline-download.log`, progress/receipt trong `accounts/offline-download/`.
-- Ba transfer đã được SIGCONT sau khi a3 tải xong. Receipt `accounts/transfer-resume.json`; không còn chủ ý tạm dừng transfer.
+- Model frozen và development đã upload và kiểm private, owner, tên/size file. Receipt `accounts/lquangnhtt/sc203-frozen-assets-20261106/verified.json` và `accounts/lquangnhtt/sc203-development-20261106/verified.json`. Hai lượt upload đã kết thúc; lỗi HTTP khi đọc metadata ngay sau tạo đã được reconcile, không upload lại.
+- Download wheelhouse cũ PID 66808 đã lỗi transfer. Đang resume bằng PID 72890, `accounts/offline-download-resume.log`, giữ partial và nối HTTP Range, đối chiếu SHA256 manifest đã khóa. Receipt `accounts/download-recovery.json`. Mã tải đã qua 11 kiểm thử, Range thực trả 206; receipt `accounts/download-code-verification.json`.
+- Không có transfer chủ ý tạm dừng. Không khởi chạy downloader khác trong cùng output; bản mới có khóa writer và kiểm inventory khi resume.
 - Helper PID 69422, `accounts/finish-personal-assets.py`: chờ offline download, tạo archive có byte/hash khoa học giữ nguyên, upload private và kiểm metadata ba dataset. Nếu thành công ghi `accounts/lquangnhtt/asset-map.json`. Log `accounts/finish-personal-assets.log` và `accounts/upload-offline.log`.
 - Kiểm helper, các upload receipt và mapping trước retry. Upload có intent để tránh tạo trùng khi client bị ngắt. Nếu script lỗi, log chỉ in error class để không lộ signed URL; dùng API read-only để chẩn đoán và reconcile.
-- Mapping mới chỉ có hiệu lực khi cả ba dataset đã `verified_private`; CPU kiểm archive remote và inference thực trên tài khoản mới còn chưa chạy.
+- Mapping mới chỉ có hiệu lực khi cả ba dataset đã `verified_private`; helper CPU PID 70477, `accounts/check-personal-remote.py`, đang chờ mapping. CPU kiểm archive remote và inference thực trên tài khoản mới còn chưa chạy.
 - Carry khi đổi account: dùng `scripts/v5/personal_assets.py --account lquangnhtt --kind carry --source <evidence mới đã kiểm> --slug <slug riêng> --push`. Nó chỉ đóng gói carry và cache đã kiểm. Submit dùng `--account lquangnhtt --asset-map <mapping> --resume-dataset <ref> --resume-dataset-receipt <verified.json> --resume-archive SC203_v5_carry.bin --resume-sha <carry hash>`; không thêm resume-kernel khác owner.
 
 ## Mã và kiểm tra
