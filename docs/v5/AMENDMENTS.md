@@ -29,3 +29,9 @@ Ngày 2026-11-06, sau B1 và trước khi xem metric của điểm sweep B2, tri
 Preflight kiểm solver Euler/rk4, guidance, prompt, segment và shape trên các nguồn validation đã khóa. So waveform/hash của đường có cache với đường cùng cấu hình chạy mới, đồng thời đối chiếu baseline 30 giây với adapter lịch sử. Cache chỉ giữ latent VAE và kết quả text encoding xác định bởi input/prompt, model và recipe. Bỏ các phép tính auxiliary roundtrip/prompt-embedding khi caller chỉ dùng waveform. Chỉ dùng đường tối ưu sau khi kiểm tương đương output đạt. Mỗi baseline repeat B2 chạy lại adapter đầy đủ để đo nhiễu pipeline.
 
 RTF của các cấu hình sweep ghi timing inference sau khi chuẩn bị cache. Chi phí chuẩn bị cache và metric được ghi riêng, cùng chi phí toàn session trong ledger. Cấu hình baseline trong sweep cũng chạy đường tối ưu và đối chiếu hash với B1 trên mọi nguồn. Baseline repeat được ghi timing pipeline đầy đủ. Quy tắc chọn cấu hình dùng RTF inference của 48 điểm duy nhất.
+
+## A5 — trần toàn phase 36 T4-giờ
+
+Ngày 2026-11-06, sau khi nhận dự toán sau warmup, người dùng chọn rõ “Nâng trần lên 36 T4-giờ, dự toán lại B3 sau khi chọn cấu hình”. Trần toàn phase B0–B3 là 36 T4-giờ, bao gồm 2.333165972 T4-giờ đã hạch toán cho B0, B1 và hai phiên preflight. Dự phòng B3 ban đầu là ba T4-giờ. Sau khi khóa cấu hình tại CP3, phải tính lại chi phí baseline và các cấu hình được chọn trên 128 nguồn, ba seed, rồi đối chiếu với ngân sách thực còn lại.
+
+Tiếp tục thiết kế đã khóa gồm 48 cấu hình duy nhất, ba lượt baseline lặp và 64 nguồn validation. Mỗi shard tối đa hai giờ wall, tiếp tục từ carry đã kiểm chứng. Theo dõi quota tài khoản và reset theo A3. Các ngưỡng khoa học theo SHA256 tiền đăng ký gốc. Mọi chi phí thực tiếp tục được hạch toán và dự toán cập nhật giữa các shard.

@@ -1,6 +1,6 @@
 # Checkpoint SC203 v5
 
-Trạng thái hiện tại ngày 2026-11-06 là CP2 đã hoàn tất và kiểm chứng. Người dùng đã nâng trần toàn phase lên 30 T4-giờ theo A3. Preflight B2 đã kiểm chứng theo A4. Dự toán sau warmup vượt trần 30 giờ và đang chờ quyết định trước sweep. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
+Trạng thái hiện tại ngày 2026-11-06 là CP2 đã hoàn tất và kiểm chứng. Người dùng đã nâng trần toàn phase lên 36 T4-giờ theo A5. Preflight B2 đã kiểm chứng theo A4. Dự toán B2 cùng dự phòng B3 ban đầu nằm trong trần mới, đang triển khai sweep. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
 
 ## 2026-11-06 — chuẩn bị B0
 
@@ -215,3 +215,9 @@ Bộ test toàn repo đạt 198 test và có một lỗi fixture cũ ở `tests/
 | `outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-steady-a1.json` | `666d5607a48979490033c2bfa0f329ccff9e83a26eb69442183ed4d0b30d7c8f` |
 | `outputs/v5_panel_20261106T025157Z/b2/steady-budget-projection.json` | `3ce101af8ef3ef7735ba2538a7cd020869b08c1b511f002f5e877171eeed30dc` |
 | `outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json` | `52b8954c560c7da5bf77262d3fd064b95137a9aa5b9ac5a00fb2e70e7f1a95b1` |
+
+## 2026-11-06 — tiếp tục sweep theo trần 36 T4-giờ
+
+Người dùng đã duyệt A5, nâng trần toàn phase lên 36 T4-giờ và yêu cầu tính lại B3 sau khi chọn cấu hình. Sau 2.333165972 T4-giờ đã hạch toán, còn 33.666834028 T4-giờ. Dự toán B2 26.712186973 T4-giờ cộng dự phòng B3 ban đầu ba giờ nằm trong số còn lại. Tiếp tục shard đầu tiên tối đa hai giờ wall trên hai T4, private và Internet tắt. Sau mỗi shard, tải và kiểm carry/metric, hạch toán session và cập nhật dự toán trước shard kế tiếp.
+
+Dự toán theo trần mới lưu riêng ở `outputs/v5_panel_20261106T025157Z/b2/steady-budget-projection-a5.json`. Dự toán trước A5 và ledger trước A5 được lưu làm bằng chứng lịch sử. Quota tài khoản đọc lúc 07:55 UTC còn 14.641940278 GPU-giờ, reset lúc 00:00 UTC ngày 7/11. Lịch reset thuộc quota tài khoản, còn 36 T4-giờ là trần toàn phase.

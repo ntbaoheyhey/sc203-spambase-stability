@@ -73,7 +73,7 @@ def project(preflight, design, remaining, steady=None, b3_reserve=3.0):
                             "25 percent work margin and measured setup overhead with a minimum 0.20 T4-hours per shard",
                             "The original 3 T4-hour B3 allocation is conditional until validation locks actual configurations",
                             "The worst-pair scenario separately uses the two most expensive points, three seeds and 128 sources",
-                            "Reproject exact B3 cost at CP3; the 30 T4-hour cap remains mandatory",
+                            "Reproject exact B3 cost at CP3; the current authorized phase cap remains mandatory",
                             "Later shard timings must replace this projection before further submission"]}
 
 
@@ -81,6 +81,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("outputs/v5_panel_20261106T025157Z"))
     parser.add_argument("--steady", type=Path)
+    parser.add_argument("--output-name")
     args = parser.parse_args()
     root = args.root
     active = read_json(root / "b2/active-run.json")
@@ -94,7 +95,10 @@ if __name__ == "__main__":
     projection["preflight_verification_sha256"] = sha(receipt)
     if args.steady:
         projection["steady_verification_sha256"] = sha(args.steady)
-    path = root / "b2" / ("steady-budget-projection.json" if args.steady else "preflight-budget-projection.json")
+    output_name = args.output_name or ("steady-budget-projection.json" if args.steady else "preflight-budget-projection.json")
+    if Path(output_name).name != output_name or not output_name.endswith(".json"):
+        raise ValueError("Projection filename must be a single JSON filename")
+    path = root / "b2" / output_name
     if path.exists():
         raise ValueError("Preserve the previous budget projection")
     write_json(path, projection)

@@ -1,12 +1,12 @@
 # Báo cáo SC203 v5 Phase C
 
-Cập nhật UTC 2026-11-06T05:36:07.342043+00:00.
+Cập nhật UTC 2026-11-06T07:56:14.888893+00:00.
 
 ## Trạng thái
 
 B0 hoàn tất và đã kiểm chứng. Held-out mới đã kiểm đủ 128 nguồn disjoint. B1 đã chạy offline và qua kiểm chứng.
 
-B2 và B3 đang chờ điều kiện thực hiện. Các checkpoint áp dụng quy trình tiếp tục liên tục được ghi trong `docs/v5/AMENDMENTS.md`, mục A1. Ngưỡng khoa học theo tiền đăng ký. Trần toàn phase hiện hành là 30 T4-giờ, theo ledger và các amendment đã duyệt.
+B2 và B3 đang chờ điều kiện thực hiện. Các checkpoint áp dụng quy trình tiếp tục liên tục được ghi trong `docs/v5/AMENDMENTS.md`, mục A1. Ngưỡng khoa học theo tiền đăng ký. Trần toàn phase hiện hành là 36 T4-giờ, theo ledger và các amendment đã duyệt.
 
 ## B0 — noise floor
 
@@ -128,13 +128,13 @@ Hai phiên preflight có tổng 12 phép kiểm cấu hình trên hai Tesla T4. 
 | Sweep B2 dự toán | 26.712 |
 | Dự phòng B3 ban đầu | 3.000 |
 | Tổng dự toán toàn phase | 32.045 |
-| Trần hiện hành | 30.000 |
+| Trần hiện hành | 36.000 |
 
 Metric sau warmup mất tối đa 2.058 giây/clip. Dự toán dùng timing chậm nhất đã đo, margin công việc 25% và chi phí khởi tạo theo shard. Guidance lớn hơn 1 tăng batch transformer và được dự toán riêng. B2 dự kiến cần 8 shard, mỗi shard tối đa hai giờ wall.
 
 Dự phòng B3 ba giờ là phân bổ ban đầu. Chi phí thực phụ thuộc cấu hình chọn tại CP3. Kịch bản chọn hai cấu hình đắt nhất cần khoảng 26.388 T4-giờ riêng cho B3. Cần dự toán lại B3 khi đã khóa lựa chọn validation.
 
-Dự toán hiện vượt trần phase. Sweep chờ quyết định ngân sách hoặc ngoại lệ chạy một shard đo throughput thực.
+Dự toán B2 cùng dự phòng B3 ban đầu nằm trong trần hiện hành.
 
 Bảng fANOVA, PED-ANOVA, biên độ metric và hai cấu hình đề xuất đang chờ sweep đủ dữ liệu. Quy tắc chọn và các ngưỡng thực tiễn giữ theo tiền đăng ký.
 
@@ -171,10 +171,10 @@ Giới hạn gồm subset EQ/Dynamics, ba lượt lặp noise sơ bộ, sample F
 | `outputs/v5_panel_20261106T025157Z/b1/remote-identity-verified.json` | `26b2f059a2a4a701ddee6a15643d7762bb036246d1324fd2fa2f601bbded7326` |
 | `outputs/v5_panel_20261106T025157Z/b1/verification.json` | `c3f5d94912a1ccb4a15f7717203352062cc8b8da4b087400696bda2367ac44dd` |
 | `outputs/v5_panel_20261106T025157Z/b1/b2-budget-projection.json` | `fb4ffd61a1be74f156675e3ae71bb060c0546584be174e65c2120f9e34e39cbf` |
-| `outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json` | `52b8954c560c7da5bf77262d3fd064b95137a9aa5b9ac5a00fb2e70e7f1a95b1` |
+| `outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json` | `850488e67b8d0cc61394f6636440680855a84ec40e15c75411e46fb92e51009e` |
 | `outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-a1.json` | `640df57f0c618231ebc806567dc7398a4a32d346ab6c2ca879b0f3a77db8fc71` |
 | `outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-steady-a1.json` | `666d5607a48979490033c2bfa0f329ccff9e83a26eb69442183ed4d0b30d7c8f` |
-| `outputs/v5_panel_20261106T025157Z/b2/steady-budget-projection.json` | `3ce101af8ef3ef7735ba2538a7cd020869b08c1b511f002f5e877171eeed30dc` |
+| `outputs/v5_panel_20261106T025157Z/b2/steady-budget-projection-a5.json` | `11a203532a65d7be186fea787e501705af997cc9b12113c1423c575af782fe9f` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/summary.json` | `11c374c9976f9a24428980871cedd0f08cfde46453a8ad0e07ee936e195d60d7` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/capability.json` | `b65b3cb0d67a53cdd161b8f0bb12a2016f12e2784b434238e7a27f32a6ac6a45` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/session.json` | `9bcce57400cb947a40d57e310b5aec61ab715dae3fb35ed5681588aa231f1571` |

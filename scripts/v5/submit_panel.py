@@ -23,12 +23,21 @@ def main(args):
     if subprocess.check_output(["git", "status", "--porcelain"]).strip():
         raise ValueError("Commit the runner and amendments before submission")
     ledger = read_json(root / "b2/budget-ledger.json")
+    active_path = root / "b2/active-run.json"
+    if active_path.exists():
+        active = read_json(active_path)
+        if active["status"] not in {"COMPLETE", "ERROR", "CANCELLED"}:
+            raise ValueError("Reconcile the active attempt before submitting another")
+        if not active.get("budget_charged") or active.get("pending_verification", True):
+            raise ValueError("Charge and verify the previous attempt before submitting another")
     maximum_charge = 2 * args.hard_seconds / 3600
     reserve = ledger.get("b3_reserved_t4_hours", ledger["b3_reserved_t4_hours_initial"])
     if args.entry == "sonic_panel.b2":
         projection = read_json(ledger["projection_path"])
         if (sha(ledger["projection_path"]) != ledger["projection_sha256"]
-                or projection["decision"] != "within_cap_conditional_b3"):
+                or projection["decision"] != "within_cap_conditional_b3"
+                or abs(projection["remaining_phase_t4_hours"] - ledger["remaining_phase_t4_hours"]) > 1e-9
+                or projection["projected_remaining_total_t4_hours"] > ledger["remaining_phase_t4_hours"]):
             raise ValueError("A verified within-cap projection is required before sweep submission")
     if maximum_charge > ledger["remaining_phase_t4_hours"] - reserve:
         raise ValueError("Attempt would exceed the phase budget or B3 reserve")
