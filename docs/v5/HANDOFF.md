@@ -1,6 +1,6 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-06 khoảng 16:05 UTC (23:05 Việt Nam). Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-07 khoảng 03 giờ 50 Việt Nam. Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
 ## Báo cáo gửi thầy trước 07:00 ngày 07/11 (Việt Nam)
 
@@ -40,6 +40,12 @@ T4 diagnostic `sweep-a5-gpu-host-a1` ERROR trước bước metric vì bootstrap
 ## Cập nhật 03 giờ 50 ngày 07/11 Việt Nam
 
 A5 đã verified 2850/3264 clip, receipt `b2/verifications/sweep-a5.json`. Replay tổng hợp kiểm 666 clip trên CPU Linux và một clip trên host T4, giữ dung sai 1e-7. T4-host khớp chính xác cả bốn metric. Đã rehash toàn bộ bằng chứng a5 và chạy năm test reporting đạt. Chi phí tổng 21.646902677/36 T4-giờ, gồm hai diagnostic. Bước kế tiếp project_sweep.py từ carry a5 để driver B2 PID 76849 nối sweep. Driver B3 PID 79291 đợi CP3. Kiểm state/active-run trước thao tác để tránh submit trùng. PDF cần cập nhật 2850 clip và giải thích replay, xem đủ trang trước thay file phục vụ.
+
+## Shard a6 đang chạy trên tài khoản bổ sung
+
+A6 private/offline `lquangnhtt/sc203-v5-b2-sweep-20261106-a6` đã gửi 20:49:34 UTC và xác nhận RUNNING. Resume carry a5 2850 clip bằng dataset private thuộc lquangnhtt, đã reconcile metadata và kiểm receipt. Projection a5 dự toán 414 clip còn lại tốn 2.064092799 T4-giờ, cộng reserve B3 3 giờ, trong 14.353097323 giờ còn lại. Driver B2 PID 76849 đang sở hữu collector a6 và sẽ verify/project/analyze, tránh thao tác trùng. Driver B3 PID 79291 tiếp tục đợi CP3.
+
+PDF bản phục vụ đã thay bằng bản sáu trang xuất lúc 03 giờ 48, đã xem đủ sáu ảnh render, có 2850 clip và giải thích replay tổng hợp. Receipt `teacher-report/versions/20261107T034837+0700/review-receipt.json`, PDF SHA256 `1ed0e312bb7725c1f97eaaad9de00a875d560ea12323a56a03517d348893612b`. Đã gửi link trong chat. Tiếp tục cập nhật trước 06 giờ 30 khi có kết quả đã kiểm.
 
 ## Chỉ dẫn và khóa hiện hành
 

@@ -1,6 +1,6 @@
 # Báo cáo SC203 v5 Phase C
 
-Cập nhật UTC 2026-11-06T20:48:15.169864+00:00.
+Cập nhật UTC 2026-11-06T20:50:04.843472+00:00.
 
 ## Trạng thái
 
@@ -127,14 +127,14 @@ B2 đã kiểm chứng 2850/3264 clip từ 5 shard. Sweep tiếp tục theo carr
 | Thành phần | T4-giờ |
 |---|---|
 | Tổng các session đã hạch toán | 21.647 |
-| Phần B2 còn lại theo dự toán | 6.873 |
+| Phần B2 còn lại theo dự toán | 2.064 |
 | Dự phòng B3 ban đầu | 3.000 |
-| Tổng dự toán toàn phase | 31.520 |
+| Tổng dự toán toàn phase | 26.711 |
 | Trần hiện hành | 36.000 |
 
-Hệ số timing metric dùng trong dự toán là 2.614 giây/clip. Dự toán có floor preflight, margin công việc 25% và chi phí khởi tạo theo shard. Sau mỗi shard, timing được cập nhật theo mean cộng hai standard error cho mỗi cấu hình, tính riêng số clip còn lại của mỗi worker. Guidance lớn hơn 1 tăng batch transformer và được dự toán riêng. Phần B2 còn lại dự kiến cần 2 shard, mỗi shard tối đa hai giờ wall.
+Hệ số timing metric dùng trong dự toán là 2.624 giây/clip. Dự toán có floor preflight, margin công việc 25% và chi phí khởi tạo theo shard. Sau mỗi shard, timing được cập nhật theo mean cộng hai standard error cho mỗi cấu hình, tính riêng số clip còn lại của mỗi worker. Guidance lớn hơn 1 tăng batch transformer và được dự toán riêng. Phần B2 còn lại dự kiến cần 1 shard, mỗi shard tối đa hai giờ wall.
 
-Dự phòng B3 ba giờ là phân bổ ban đầu. Chi phí thực phụ thuộc cấu hình chọn tại CP3. Kịch bản chọn hai cấu hình đắt nhất cần khoảng 27.472 T4-giờ riêng cho B3. Cần dự toán lại B3 khi đã khóa lựa chọn validation.
+Dự phòng B3 ba giờ là phân bổ ban đầu. Chi phí thực phụ thuộc cấu hình chọn tại CP3. Kịch bản chọn hai cấu hình đắt nhất cần khoảng 27.476 T4-giờ riêng cho B3. Cần dự toán lại B3 khi đã khóa lựa chọn validation.
 
 Dự toán B2 cùng dự phòng B3 ban đầu nằm trong trần hiện hành.
 
@@ -180,7 +180,7 @@ Giới hạn gồm subset EQ/Dynamics, ba lượt lặp noise sơ bộ, sample F
 | `outputs/v5_panel_20261106T025157Z/b1/remote-identity-verified.json` | `26b2f059a2a4a701ddee6a15643d7762bb036246d1324fd2fa2f601bbded7326` |
 | `outputs/v5_panel_20261106T025157Z/b1/verification.json` | `c3f5d94912a1ccb4a15f7717203352062cc8b8da4b087400696bda2367ac44dd` |
 | `outputs/v5_panel_20261106T025157Z/b1/b2-budget-projection.json` | `fb4ffd61a1be74f156675e3ae71bb060c0546584be174e65c2120f9e34e39cbf` |
-| `outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json` | `cbf94e0b9980a343cf44426f7d1c7417ee53c7d27abc89630273980d0e91f103` |
+| `outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json` | `fee3fbac13e534bf95c417527f607b4567f3ac363ab798261c688b80c6d6334e` |
 | `outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-a1.json` | `640df57f0c618231ebc806567dc7398a4a32d346ab6c2ca879b0f3a77db8fc71` |
 | `outputs/v5_panel_20261106T025157Z/b2/verifications/preflight-steady-a1.json` | `666d5607a48979490033c2bfa0f329ccff9e83a26eb69442183ed4d0b30d7c8f` |
 | `outputs/v5_panel_20261106T025157Z/b2/verifications/sweep-a1.json` | `c71e5a0c3198d6dd7e365c23c73b41405cc15c00033e55a1add0513639d97c08` |
@@ -193,7 +193,7 @@ Giới hạn gồm subset EQ/Dynamics, ba lượt lặp noise sơ bộ, sample F
 | `outputs/v5_panel_20261106T025157Z/b2/verification-cpu/sweep-a5-a1/download/outputs/v5_panel_20261106T025157Z/b2/verification-cpu/sweep-a5-a1/result/verification.json` | `28c1d9e908899cac8b2d73ff1ec61b9d4bdc19dc69cd7cbb6a9405dbd0f3ebac` |
 | `outputs/v5_panel_20261106T025157Z/b2/verification-cpu/sweep-a5-gpu-host-a2/download/outputs/v5_panel_20261106T025157Z/b2/verification-cpu/sweep-a5-gpu-host-a2/result/verification.json` | `82d0150a626b49e4d71c9c3497da1d248d9409b03aad7785d9ac5d61549c071a` |
 | `outputs/v5_panel_20261106T025157Z/b2/verification-cpu/sweep-a5-gpu-host-a2/stage-comparison.json` | `bf78f346285760f950ee0b2ef83d0a85575fdb25dc0dc8273abb5010b50cdf18` |
-| `outputs/v5_panel_20261106T025157Z/b2/remaining-budget-after-sweep-a4.json` | `dc27ec4f2c49ad3225aca4e569ca7e58bfceaee27064c77656e7edba37192727` |
+| `outputs/v5_panel_20261106T025157Z/b2/remaining-budget-after-sweep-a5.json` | `7b2c08b9d875d12d52f5c8cae1a1dcd40b7f8a5327e2381afdbc531654b68d84` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/summary.json` | `11c374c9976f9a24428980871cedd0f08cfde46453a8ad0e07ee936e195d60d7` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/capability.json` | `b65b3cb0d67a53cdd161b8f0bb12a2016f12e2784b434238e7a27f32a6ac6a45` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/session.json` | `9bcce57400cb947a40d57e310b5aec61ab715dae3fb35ed5681588aa231f1571` |
