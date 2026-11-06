@@ -1,0 +1,117 @@
+"""Build and submit one private, offline, budget-bounded panel attempt."""
+
+import argparse
+import base64
+import io
+import os
+from pathlib import Path
+import subprocess
+import zipfile
+
+from sonic_refine.common import now, read_json, sha, write_json
+
+
+def main(args):
+    root = Path("outputs/v5_panel_20261106T025157Z")
+    out = root / "submissions" / args.slug
+    if out.exists():
+        raise ValueError("Attempt already prepared. Reconcile its remote state before retrying")
+    if not args.slug.startswith("sc203-v5-") or not 600 <= args.hard_seconds <= 7200:
+        raise ValueError("Use a v5 attempt with a timeout of at most two hours")
+    if Path(args.suffix).name != args.suffix:
+        raise ValueError("Output suffix must be a single directory name")
+    if subprocess.check_output(["git", "status", "--porcelain"]).strip():
+        raise ValueError("Commit the runner and amendments before submission")
+    ledger = read_json(root / "b2/budget-ledger.json")
+    maximum_charge = 2 * args.hard_seconds / 3600
+    if maximum_charge > ledger["remaining_phase_t4_hours"] - ledger["b3_reserved_t4_hours_initial"]:
+        raise ValueError("Attempt would exceed the phase budget or B3 reserve")
+    out.mkdir(parents=True)
+    paths = [Path(name) for name in subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+             if name.startswith(("src/sonic_refine/", "src/sonic_panel/", "vendor/sonicmaster/"))]
+    paths += [Path(name) for name in ["docs/v5/PREREG_v5.md", "docs/v5/PREREG_v5.sha256",
+              "docs/v5/AMENDMENTS.md", "configs/kaggle/manifest_research.jsonl",
+              "scripts/kaggle/requirements.txt"]]
+    identity = {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                "files": {str(path): sha(path) for path in sorted(paths)}}
+    write_json(out / "code_identity.json", identity)
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", zipfile.ZIP_DEFLATED) as archive:
+        for path in sorted(paths):
+            archive.write(path, str(path))
+        archive.write(out / "code_identity.json", "run-input/code_identity.json")
+        archive.write(root / "b1/input_manifest.json", "run-input/input_manifest.json")
+        archive.write(args.spec, "run-input/spec.json")
+    bundle = out / "bundle.zip"
+    bundle.write_bytes(stream.getvalue())
+    script = Path("scripts/v5/kaggle_panel_run.py").read_text()
+    substitutions = {"__BUNDLE_BASE64__": base64.b64encode(stream.getvalue()).decode(),
+                     "__BUNDLE_SHA256__": sha(bundle), "__ATTEMPT_ID__": args.suffix,
+                     "__OUTPUT_SUFFIX__": args.suffix, "__ENTRY_MODULE__": args.entry}
+    for old, new in substitutions.items():
+        script = script.replace(old, new)
+    job_args = ["--spec", "run-input/spec.json", *args.job_arg]
+    script = script.replace("JOB_ARGS = []", f"JOB_ARGS = {job_args!r}")
+    script = script.replace("HARD_SECONDS = 1800", f"HARD_SECONDS = {args.hard_seconds}")
+    script = script.replace("MERGE_MODULE = None", f"MERGE_MODULE = {args.merge!r}")
+    script = script.replace("RESUME_SHA256 = None", f"RESUME_SHA256 = {args.resume_sha!r}")
+    compile(script, "run.py", "exec")
+    (out / "run.py").write_text(script)
+    sources = ["aajayagh/sc203-v5-offline-assets-20261106-a1"]
+    if args.resume_kernel:
+        sources.append(args.resume_kernel)
+    metadata = {"id": "aajayagh/" + args.slug, "title": args.slug.replace("-", " "),
+                "code_file": "run.py", "language": "python", "kernel_type": "script",
+                "is_private": True, "enable_gpu": True, "enable_internet": False,
+                "dataset_sources": ["aajayagh/sc203-frozen-assets-20261104",
+                                    "aajayagh/sc203-resume-dev-complete-20261104"],
+                "kernel_sources": sources, "competition_sources": []}
+    write_json(out / "kernel-metadata.json", metadata)
+    write_json(out / "build.json", {"utc": now(), "commit": identity["commit"],
+               "bundle_sha256": sha(bundle), "spec_sha256": sha(args.spec),
+               "script_sha256": sha(out / "run.py"), "maximum_t4_hours": maximum_charge})
+    if not args.push:
+        print(out)
+        return
+    os.environ["KAGGLE_API_TOKEN"] = (Path.home() / ".config/sc203/kaggle-token").read_text().strip()
+    from kaggle import api
+
+    quota = api.quota_view()
+    gpu = quota.gpu_quota
+    available = (gpu.total_time_allowed - gpu.time_used - gpu.time_reserved).total_seconds() / 3600
+    write_json(out / "quota-before.json", {"utc": now(), "available_hours": available,
+               "refresh_utc": str(quota.quota_refresh_time)})
+    if available < maximum_charge:
+        raise ValueError("Wait for sufficient Kaggle quota")
+    intent = {"utc": now(), "kernel": metadata["id"], "attempt_id": args.suffix,
+              "status": "submission_pending", "script_sha256": sha(out / "run.py")}
+    write_json(out / "submission-intent.json", intent)
+    write_json(root / "b2/active-run.json", intent)
+    response = api.kernels_push(str(out), timeout=str(args.hard_seconds), acc="NvidiaTeslaT4")
+    write_json(out / "submission.json", {"utc": now(), "response": response.to_dict()})
+    remote = out / "remote"
+    api.kernels_pull(metadata["id"], str(remote), metadata=True)
+    actual = read_json(remote / "kernel-metadata.json")
+    if not actual["is_private"] or actual["enable_internet"] or not actual["enable_gpu"]:
+        raise ValueError("Remote privacy or offline GPU settings differ")
+    if sha(remote / actual["code_file"]) != sha(out / "run.py"):
+        raise ValueError("Remote source differs from submitted code")
+    intent.update(status=api.kernels_status(metadata["id"]).to_dict()["status"],
+                  remote_identity_verified=True, hard_seconds=args.hard_seconds)
+    write_json(root / "b2/active-run.json", intent)
+    print(intent)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--slug", required=True)
+    parser.add_argument("--suffix", required=True)
+    parser.add_argument("--spec", type=Path, required=True)
+    parser.add_argument("--entry", choices=("sonic_panel.preflight", "sonic_panel.b2"), required=True)
+    parser.add_argument("--hard-seconds", type=int, default=1800)
+    parser.add_argument("--job-arg", action="append", default=[])
+    parser.add_argument("--merge")
+    parser.add_argument("--resume-kernel")
+    parser.add_argument("--resume-sha")
+    parser.add_argument("--push", action="store_true")
+    main(parser.parse_args())

@@ -1,6 +1,6 @@
 # Checkpoint SC203 v5
 
-Trạng thái hiện tại ngày 2026-11-06 là CP2 đã hoàn tất và kiểm chứng. B2 cần quyết định điều chỉnh thiết kế hoặc ngân sách theo blocker bên dưới. Quy trình làm liên tục và khôi phục sau gián đoạn áp dụng `docs/v5/AMENDMENTS.md`, mục A1. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
+Trạng thái hiện tại ngày 2026-11-06 là CP2 đã hoàn tất và kiểm chứng. Người dùng đã nâng trần toàn phase lên 30 T4-giờ theo A3. B2 đang triển khai preflight theo A4. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
 
 ## 2026-11-06 — chuẩn bị B0
 
@@ -180,3 +180,7 @@ Theo mục ngân sách của tiền đăng ký, giữ B2 ở trạng thái `bloc
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/summary.json` | `11c374c9976f9a24428980871cedd0f08cfde46453a8ad0e07ee936e195d60d7` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/capability.json` | `b65b3cb0d67a53cdd161b8f0bb12a2016f12e2784b434238e7a27f32a6ac6a45` |
 | `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/per-source-metrics.jsonl` | `2b62ff9b4c45160dc8e77297311b12d307e8000f0eeb74ab617348dfb7b5c2d8` |
+
+## 2026-11-06 — tiếp tục B2 theo trần mới
+
+Người dùng đã phê duyệt trần toàn phase 30 T4-giờ, giữ 48 điểm × 64 nguồn. Đã ghi A3 và A4 trước preflight. Ngân sách còn 28.422312815 T4-giờ sau B0/B1, reserve B3 ban đầu 3 T4-giờ. Kiểm runtime, tương đương cache và timing trước shard sweep đầu tiên.

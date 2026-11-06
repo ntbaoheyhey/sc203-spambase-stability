@@ -15,3 +15,17 @@ Lịch `sc203-v5-nh-c-ti-p-t-c-m-i-gi` đã được cập nhật để gửi y�
 Ngày 2026-11-06, trước khi chấm metric B1, chuẩn bị wheelhouse Linux trên Kaggle CPU riêng tư. B1 ghim LAION CLAP 1.1.7 và Audiobox Aesthetics 0.0.4. Phụ thuộc của Audiobox yêu cầu safetensors 0.5.3, nên môi trường B1 dùng phiên bản này thay cho 0.4.5 ở B0. Torch 2.8.0+cu126, NumPy 1.26.4, SciPy 1.14.1, librosa 0.11.0 và scikit-image 0.25.2 được ghim như B0. Hash mọi wheel, checkpoint và tokenizer được khóa trước khi chấm. B1 phải đối chiếu bit-exact waveform baseline trên 32 nguồn trùng với B0 để kiểm ảnh hưởng của môi trường.
 
 Đo thời gian CUDA của các lần gọi transformer trong inference baseline B1 bằng event hooks để dự toán B2. Mọi dự toán phải nêu giả định về scaling, thiết bị và phần chi phí chưa tính. Đường tính waveform tiếp tục dùng adapter frozen đã khóa.
+
+## A3 — trần ngân sách 30 T4-giờ
+
+Ngày 2026-11-06, sau khi nhận bảng CP2 và dự toán B2, người dùng chọn rõ “Giữ 48 điểm × 64 nguồn, nâng trần phase lên 30 T4-giờ”. Trần mới áp dụng cho toàn phase B0–B3, gồm 1.577687185 T4-giờ đã hạch toán đến B1. Thiết kế 48 điểm duy nhất, ba lượt lặp, cohort validation 64 nguồn và held-out 128 nguồn tiếp tục dùng các khóa đã đăng ký. Các ngưỡng khoa học theo SHA256 tiền đăng ký gốc.
+
+Mỗi shard tối đa hai giờ wall. Agent tự theo dõi quota thực, tiếp tục qua thời điểm reset nếu cần và thực hiện các bước đã được cho phép. Giữ hard cap tổng 30 T4-giờ và reserve cho B3 khi dự toán bằng timing mới.
+
+## A4 — preflight triển khai B2 trước sweep
+
+Ngày 2026-11-06, sau B1 và trước khi xem metric của điểm sweep B2, triển khai đường inference cấu hình được từ upstream frozen. Giữ T5 FP32 cho cả nhánh classifier-free guidance, VAE FP32 và transformer autocast FP16. Quy tắc prompt và segment theo tiền đăng ký.
+
+Preflight kiểm solver Euler/rk4, guidance, prompt, segment và shape trên các nguồn validation đã khóa. So waveform/hash của đường có cache với đường cùng cấu hình chạy mới, đồng thời đối chiếu baseline 30 giây với adapter lịch sử. Cache chỉ giữ latent VAE và kết quả text encoding xác định bởi input/prompt, model và recipe. Bỏ các phép tính auxiliary roundtrip/prompt-embedding khi caller chỉ dùng waveform. Chỉ dùng đường tối ưu sau khi kiểm tương đương output đạt. Mỗi baseline repeat B2 chạy lại adapter đầy đủ để đo nhiễu pipeline.
+
+RTF của các cấu hình sweep ghi timing inference sau khi chuẩn bị cache. Chi phí chuẩn bị cache và metric được ghi riêng, cùng chi phí toàn session trong ledger. Cấu hình baseline trong sweep cũng chạy đường tối ưu và đối chiếu hash với B1 trên mọi nguồn. Baseline repeat được ghi timing pipeline đầy đủ. Quy tắc chọn cấu hình dùng RTF inference của 48 điểm duy nhất.
