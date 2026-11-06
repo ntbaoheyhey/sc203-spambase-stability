@@ -1,5 +1,7 @@
 # Checkpoint SC203 v5
 
+Trạng thái hiện tại ngày 2026-11-06 là B1 đang triển khai. Người dùng đã yêu cầu làm liên tục và dùng lịch hằng giờ để khôi phục sau gián đoạn. Áp dụng `docs/v5/AMENDMENTS.md`, mục A1, cho các bước chuyển checkpoint tiếp theo. Các mục bên dưới lưu lại diễn tiến tại thời điểm ghi.
+
 ## 2026-11-06 — chuẩn bị B0
 
 - Nhánh riêng `research-v5-panel`, base commit `0e376ce`.
@@ -73,3 +75,11 @@ Thư mục bằng chứng gốc là `outputs/v5_panel_20261106T025157Z/`. Kết 
 ### Phần chờ checkpoint và chưa kiểm
 
 B1, B2 và B3 chờ các câu duyệt tương ứng. Khả năng offline của toàn bộ metric B1, held-out mới đủ disjoint, sweep 48 điểm, importance và đánh giá held-out đều đang chờ thực hiện. B0 đã bật Internet để bootstrap môi trường. Mã inference dùng assets cục bộ đã kiểm hash, còn khả năng chạy toàn pipeline B1 khi tắt Internet cần được kiểm riêng ở B1. Báo cáo cuối và draft PR thuộc phần bàn giao sau các checkpoint.
+
+## 2026-11-06 — B1 đang chuẩn bị và kiểm offline
+
+- Đã khóa 64 nguồn validation bằng quy tắc đã đăng ký, kiểm hash 128 tệp input/target trước khi đưa vào run B1.
+- Đã chọn 128 nguồn held-out từ 845 nguồn official test đủ điều kiện sau khi loại các ID lịch sử. Cả 12 thuộc tính có ít nhất 8 nguồn trong danh sách. Đang tải và kiểm hash audio, chưa tính metric held-out.
+- Lượt tải đầu gặp HTTP 429. Đã giảm còn một worker, thêm backoff và tiếp tục từ receipt hợp lệ.
+- Kaggle CPU private `aajayagh/sc203-v5-offline-assets-20261106-a1` đang chuẩn bị wheelhouse, Python runtime và checkpoint metric. Lượt GPU B1 sẽ tắt Internet và chạy capability smoke trước khi chấm validation.
+- Bộ kiểm thử hiện đạt 35 test, có một cảnh báo Wilcoxon với fixture nhỏ. Bảng metric B1 và dự toán B2 theo thời gian transformer đang chờ run thật.
