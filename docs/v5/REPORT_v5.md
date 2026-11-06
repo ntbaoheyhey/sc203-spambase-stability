@@ -1,0 +1,159 @@
+# Báo cáo SC203 v5 Phase C
+
+Cập nhật UTC 2026-11-06T04:46:08.980718+00:00.
+
+## Trạng thái
+
+B0 hoàn tất và đã kiểm chứng. Held-out mới đã kiểm đủ 128 nguồn disjoint. B1 đã chạy offline và qua kiểm chứng.
+
+B2 và B3 đang chờ điều kiện thực hiện. Các checkpoint áp dụng quy trình tiếp tục liên tục được ghi trong `docs/v5/AMENDMENTS.md`, mục A1. Ngưỡng khoa học và trần 12 T4-giờ theo tiền đăng ký.
+
+## B0 — noise floor
+
+| Phép đo trên 32 nguồn validation | SD của mean mel-SSIM |
+|---|---|
+| Ba lượt cùng generation seed 0 | 0 |
+| Generation seed 203, 1203, 2203 | 0 |
+
+Có 32/32 nguồn có waveform trùng SHA256 ở cả sáu lượt. SD bằng 0 ở độ chính xác đã đo trên cấu hình và thiết bị này. Ba lượt mỗi nhóm chỉ cho ước lượng sơ bộ. Các hiệu ứng lịch sử 0.0000125 và 0.00063 lớn hơn noise floor đã đo, còn ngưỡng thực tiễn của phase refiner được giữ tại H1 0.03 và H2 0.02.
+
+## B0 — tham chiếu
+
+| Phương án | Mean mel-SSIM |
+|---|---|
+| Copy-input | 0.910448524 |
+| Target tự so | 1 |
+| Frozen baseline | 0.633366443 |
+| Blend alpha 0 | 0.910448524 |
+| Blend alpha 0.25 | 0.839886577 |
+| Blend alpha 0.5 | 0.747009193 |
+| Blend alpha 0.75 | 0.664484096 |
+| Blend alpha 1 | 0.633366443 |
+| Blend alpha 1.25 | 0.636332251 |
+
+Copy-input cao hơn baseline trên cohort B0. Theo quy tắc đã đăng ký, mel-SSIM này không đo được sự cải thiện của model trên tập đã khảo sát. Blend dùng `input + alpha * (baseline - input)`, giữ common-prefix 1,320,960 sample.
+
+## B1 — bảng metric validation
+
+Bảng dùng 64 nguồn validation, gồm 32 Dynamics và 32 EQ.
+
+| Metric | Baseline | Copy-input | Target | Khoảng cách baseline tới target |
+|---|---|---|---|---|
+| mel-SSIM ↑ | 0.631432691 | 0.924205453 | 1 | 0.368567309 |
+| MR-STFT ↓ | 0.886065776 | 0.675901347 | 0 | 0.886065776 |
+| LSD dB ↓ | 14.5544482 | 8.71546856 | 0 | 14.5544482 |
+| SI-SDR dB ↑ | 2.33459651 | 7.4353978 | 100 | 97.6654035 |
+| FAD-CLAP ↓ | 0.362258566 | 0.0970279599 | 1.30104261e-18 | 0.362258566 |
+| Audiobox PQ ↑ | 7.78075708 | 7.68846089 | 7.88310961 | 0.102352537 |
+
+SI-SDR của target tự so có trạng thái +infinity và dùng cap 100 dB theo tiền đăng ký. Khoảng cách hiển thị cho SI-SDR dùng cap này. PQ(target) là tham chiếu nội bộ, trần chất lượng của PQ đang chưa xác định.
+
+Đã tính lại 768 giá trị metric paired trên CPU, đối chiếu 32 baseline trùng B0 theo SHA256, kiểm hash embedding và tính lại aggregate FAD/PQ. Inference của CLAP/PQ được thực hiện trong phiên Kaggle offline. Capability và phiên bản package nằm trong receipt của run.
+
+Trên validation, copy-input tốt hơn baseline ở mel-SSIM, MR-STFT, LSD, SI-SDR và FAD-CLAP. PQ của baseline cao hơn copy-input 0.0922961831 điểm. Các metric đo độ giống target và metric thẩm mỹ học được cho hướng so sánh khác nhau.
+
+### Capability offline và phiên bản
+
+Capability `offline_smoke_passed`, CLAP 512 chiều, Audiobox PQ đã chạy FP32.
+
+| Package | Phiên bản |
+|---|---|
+| audiobox-aesthetics | 0.0.4 |
+| laion-clap | 1.1.7 |
+| librosa | 0.11.0 |
+| numpy | 1.26.4 |
+| safetensors | 0.5.3 |
+| scikit-image | 0.25.2 |
+| scipy | 1.14.1 |
+| torch | 2.8.0+cu126 |
+| torchaudio | 2.8.0+cu126 |
+| transformers | 4.44.0 |
+
+| Model | Revision | SHA256 checkpoint |
+|---|---|---|
+| lukewys/laion_clap | `b3708341862f581175dba5c356a4ebf74a9b6651` | `fae3e9c087f2909c28a09dc31c8dfcdacbc42ba44c70e972b58c1bd1caf6dedd` |
+| facebook/audiobox-aesthetics | `9b1dd8e5df9af7216e836a98974fe3b82c56ded6` | `a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32` |
+
+## Held-out mới
+
+Đã chọn và kiểm 128 nguồn official test tại revision `04cc0dd51ff748b41373308d9ee152796c840233` của `amaai-lab/SonicMasterDataset`. Danh sách loại lấy từ manifest và receipt lịch sử. Đã đối chiếu 256 tệp mới với 768 tệp lịch sử bằng hash tệp và hash PCM. Held-out đang ở trạng thái chưa chấm.
+
+| Thuộc tính | Số nguồn |
+|---|---|
+| airy | 11 |
+| boom | 10 |
+| bright | 9 |
+| clarity | 10 |
+| comp | 15 |
+| dark | 13 |
+| mic | 12 |
+| mud | 11 |
+| punch | 8 |
+| vocal | 9 |
+| warm | 10 |
+| xband | 10 |
+
+Danh sách ID và hash nằm trong `outputs/v5_panel_20261106T025157Z/b1/heldout-ids-hashes.json`.
+
+## B2 — thiết kế, importance và ngân sách
+
+Thiết kế đã khóa gồm 48 điểm duy nhất và 3 lượt baseline lặp, mỗi điểm 64 nguồn. PCG64 seed 7203. Các factor gồm steps, guidance, solver Euler/rk4, prompt và độ dài segment. Danh sách nằm trong `outputs/v5_panel_20261106T025157Z/b1/b2-design.json`.
+
+CLI upstream mặc định Euler 10 bước, guidance 1, chunk 30 giây và overlap 10 giây. Hàm inference_flow mặc định 50 bước, guidance 3, duration 10. Baseline dùng defaults steps/guidance/solver của CLI. DEVIATION gồm snippet đơn, common-prefix, precision FP16/FP32 và TF32 tắt. Segment 10/20 giây cần smoke cho quy tắc pad/hard-concat trước sweep.
+
+Sweep đã đăng ký cần 6,080 lượt segment và 416,640 lần gọi transformer. Ngân sách phase còn 10.422 T4-giờ.
+
+| Thành phần dự toán | T4-giờ |
+|---|---|
+| Transformer, timing thấp nhất đã đo | 6.847 |
+| Phần còn lại của adapter, timing thấp nhất đã đo | 10.133 |
+| Tổng theo timing thấp nhất | 16.980 |
+| Tổng theo timing trung bình | 18.262 |
+
+Đây là ngoại suy từ 64 timing B1 với đường adapter frozen. Mỗi segment được pad tới 30 giây. Phần ngoài transformer gồm VAE encode, hai lần decode, text encoding và truyền dữ liệu. Dự toán giả định hai GPU được sử dụng hoàn hảo và guidance tăng batch có chi phí bổ sung bằng 0. Metric, setup, export và B3 đều chưa được cộng. Tối ưu cache hoặc lược tính toán phụ cần kiểm tương đương waveform và đo timing riêng trước khi dùng để lập ngân sách.
+
+B2 đang bị chặn bởi dự toán đường chạy hiện tại vượt ngân sách đã khóa. Cần quyết định điều chỉnh thiết kế hoặc ngân sách trước khi chạy sweep.
+
+Bảng fANOVA, PED-ANOVA, biên độ metric và hai cấu hình đề xuất đang chờ sweep đủ dữ liệu. Quy tắc chọn và các ngưỡng thực tiễn giữ theo tiền đăng ký.
+
+## B3 — đánh giá cuối
+
+B3 đang chờ khóa cấu hình tại CP3 và ngân sách hợp lệ. Bootstrap theo nguồn, Wilcoxon, Holm và phân tích xung đột metric sẽ dùng quy tắc đã đăng ký.
+
+## Đã chạy và kiểm
+
+- Đã chạy B0 với 192 lượt inference, noise floor và các tham chiếu.
+- Đã chuẩn bị wheelhouse/checkpoint metric trên Kaggle CPU và kiểm hash assets.
+- Đã tải, kiểm ID/hash của 128 nguồn held-out mới.
+- Đã chạy và kiểm B1 trên 64 nguồn validation.
+
+## Không làm được/chưa kiểm
+
+- Sweep B2, importance, lựa chọn cấu hình và phép chấm B3 đang chờ thực hiện.
+- Smoke solver rk4, segment 10/20 giây và mọi tối ưu cache còn chưa chạy.
+- Noise floor cho metric ngoài mel-SSIM cần các lượt lặp B2.
+- CLAP/PQ đã chạy offline trên Kaggle. Kiểm local dùng hash embedding và aggregate, còn inference lặp độc lập của hai metric học được chưa thực hiện.
+
+Giới hạn gồm subset EQ/Dynamics, ba lượt lặp noise sơ bộ, sample FAD 64 nguồn và phép so tham chiếu theo common-prefix. Quota và trần T4-giờ giới hạn thiết kế sweep. Đánh giá nghe chủ quan nằm ngoài các phép đo của phase này.
+
+## Hash và bằng chứng
+
+| Tệp | SHA256 |
+|---|---|
+| `docs/v5/PREREG_v5.md` | `d523f6fd15bb4a21b8bb4543fb127654d41e0cc9ae2c9ee7152e488991177151` |
+| `outputs/v5_panel_20261106T025157Z/verification.json` | `e97316b0a308303007afd25f6d223276539f6da449621e05461f6657a4e900bb` |
+| `outputs/v5_panel_20261106T025157Z/b1/heldout-ids-hashes.json` | `ebd641988625df60be689107d248598c53e211007d2c3cee574f44d1ac0d63e4` |
+| `outputs/v5_panel_20261106T025157Z/b1/heldout-verification.json` | `4533c99592a58abf1a8a1d16e0628a596e77f3144bf7c03fba2367fd9dcb6436` |
+| `outputs/v5_panel_20261106T025157Z/b1/b2-design.json` | `078bea391b8d9595e6c39256386b6a703950dc6de1239d9d3f3d6fcef5590d15` |
+| `outputs/v5_panel_20261106T025157Z/b1/remote-identity-verified.json` | `26b2f059a2a4a701ddee6a15643d7762bb036246d1324fd2fa2f601bbded7326` |
+| `outputs/v5_panel_20261106T025157Z/b1/verification.json` | `c3f5d94912a1ccb4a15f7717203352062cc8b8da4b087400696bda2367ac44dd` |
+| `outputs/v5_panel_20261106T025157Z/b1/b2-budget-projection.json` | `fb4ffd61a1be74f156675e3ae71bb060c0546584be174e65c2120f9e34e39cbf` |
+| `outputs/v5_panel_20261106T025157Z/b1/budget-ledger.json` | `3f283d3e869fe7cfded07fd41e70f895e65414f9bd6270e02504de1f706c50db` |
+| `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/summary.json` | `11c374c9976f9a24428980871cedd0f08cfde46453a8ad0e07ee936e195d60d7` |
+| `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/capability.json` | `b65b3cb0d67a53cdd161b8f0bb12a2016f12e2784b434238e7a27f32a6ac6a45` |
+| `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/session.json` | `9bcce57400cb947a40d57e310b5aec61ab715dae3fb35ed5681588aa231f1571` |
+| `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/per-source-metrics.jsonl` | `2b62ff9b4c45160dc8e77297311b12d307e8000f0eeb74ab617348dfb7b5c2d8` |
+
+Final lock lịch sử được khóa bằng SHA256 `6daaf44d54f8b66a8c3387ce18cfdc2530362d4bf237b9b5eded1d7889ecb774`.
+
+Ngân sách đã ghi nhận trong ledger hiện hành là 1.57768718 T4-giờ. B0 và B1 đã được hạch toán, B1 có session receipt và quota API cuối phiên.

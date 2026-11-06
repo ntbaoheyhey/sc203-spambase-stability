@@ -1,6 +1,6 @@
 # Checkpoint SC203 v5
 
-Trạng thái hiện tại ngày 2026-11-06 là B1 đang triển khai. Người dùng đã yêu cầu làm liên tục và dùng lịch hằng giờ để khôi phục sau gián đoạn. Áp dụng `docs/v5/AMENDMENTS.md`, mục A1, cho các bước chuyển checkpoint tiếp theo. Các mục bên dưới lưu lại diễn tiến tại thời điểm ghi.
+Trạng thái hiện tại ngày 2026-11-06 là CP2 đã hoàn tất và kiểm chứng. B2 cần quyết định điều chỉnh thiết kế hoặc ngân sách theo blocker bên dưới. Quy trình làm liên tục và khôi phục sau gián đoạn áp dụng `docs/v5/AMENDMENTS.md`, mục A1. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
 
 ## 2026-11-06 — chuẩn bị B0
 
@@ -108,3 +108,75 @@ Danh sách ID và hash nằm ở `outputs/v5_panel_20261106T025157Z/b1/heldout-i
 B1 private `aajayagh/sc203-v5-b1-panel-20261106-a1` được gửi lúc 04:19:59 UTC, dùng code commit `4f7d569`. Đã đọc lại metadata qua API và xác nhận private, GPU bật, Internet tắt. Wheelhouse CPU chứa 149 tệp với tổng dung lượng 6.535 GB, manifest SHA256 `637582f00974fd9bca1afe5e11928ad92df13b05961e6cb86b7be085cb13664e`.
 
 Khi tiếp tục sau gián đoạn, kiểm kernel và `outputs/v5_panel_20261106T025157Z/b1/active-run.json` trước. Khi kernel kết thúc, tải output, kiểm failure/session/capability, dùng `scripts/v5/verify_b1.py` để tính lại metric paired và kiểm aggregate. Sau đó chạy `scripts/v5/project_budget.py` với ngân sách thực còn lại. Nếu dự toán vượt trần, ghi blocker thiết kế B2 và cần quyết định điều chỉnh từ người dùng.
+
+## 2026-11-06 — CP2 hoàn tất, B2 gặp giới hạn ngân sách
+
+Kiểm chứng hoàn tất lúc 2026-11-06T04:44:44.201818+00:00. Chuyển bước theo A1, đồng thời áp dụng hard cap 12 T4-giờ đã khóa.
+
+B1 private `aajayagh/sc203-v5-b1-panel-20261106-a1` hoàn tất với Internet tắt. Đã tải 654 artifact và kiểm hash toàn bộ bằng chứng. Có 64 baseline, 192 receipt metric theo nguồn và ba bộ tham chiếu baseline/copy-input/target. Cả 32 baseline trùng cohort B0 có SHA256 giống B0.
+
+Bảng dùng 64 nguồn validation, gồm 32 Dynamics và 32 EQ.
+
+| Metric | Baseline | Copy-input | Target | Khoảng cách baseline tới target |
+|---|---|---|---|---|
+| mel-SSIM ↑ | 0.631432691 | 0.924205453 | 1 | 0.368567309 |
+| MR-STFT ↓ | 0.886065776 | 0.675901347 | 0 | 0.886065776 |
+| LSD dB ↓ | 14.5544482 | 8.71546856 | 0 | 14.5544482 |
+| SI-SDR dB ↑ | 2.33459651 | 7.4353978 | 100 | 97.6654035 |
+| FAD-CLAP ↓ | 0.362258566 | 0.0970279599 | 1.30104261e-18 | 0.362258566 |
+| Audiobox PQ ↑ | 7.78075708 | 7.68846089 | 7.88310961 | 0.102352537 |
+
+SI-SDR của target tự so có trạng thái +infinity và dùng cap 100 dB theo tiền đăng ký. Khoảng cách hiển thị cho SI-SDR dùng cap này. PQ(target) là tham chiếu nội bộ, trần chất lượng của PQ đang chưa xác định.
+
+Đã tính lại 768 giá trị metric paired trên CPU, đối chiếu 32 baseline trùng B0 theo SHA256, kiểm hash embedding và tính lại aggregate FAD/PQ. Inference của CLAP/PQ được thực hiện trong phiên Kaggle offline. Capability và phiên bản package nằm trong receipt của run.
+
+Trên validation, copy-input tốt hơn baseline ở mel-SSIM, MR-STFT, LSD, SI-SDR và FAD-CLAP. PQ của baseline cao hơn copy-input 0.0922961831 điểm. Các metric đo độ giống target và metric thẩm mỹ học được cho hướng so sánh khác nhau.
+
+### Capability offline và phiên bản
+
+Capability `offline_smoke_passed`, CLAP 512 chiều, Audiobox PQ đã chạy FP32.
+
+| Package | Phiên bản |
+|---|---|
+| audiobox-aesthetics | 0.0.4 |
+| laion-clap | 1.1.7 |
+| librosa | 0.11.0 |
+| numpy | 1.26.4 |
+| safetensors | 0.5.3 |
+| scikit-image | 0.25.2 |
+| scipy | 1.14.1 |
+| torch | 2.8.0+cu126 |
+| torchaudio | 2.8.0+cu126 |
+| transformers | 4.44.0 |
+
+| Model | Revision | SHA256 checkpoint |
+|---|---|---|
+| lukewys/laion_clap | `b3708341862f581175dba5c356a4ebf74a9b6651` | `fae3e9c087f2909c28a09dc31c8dfcdacbc42ba44c70e972b58c1bd1caf6dedd` |
+| facebook/audiobox-aesthetics | `9b1dd8e5df9af7216e836a98974fe3b82c56ded6` | `a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32` |
+
+
+Held-out mới đã khóa 128 nguồn disjoint, đủ 12 thuộc tính với ít nhất 8 nguồn mỗi thuộc tính. Danh sách ID/hash có SHA256 `ebd641988625df60be689107d248598c53e211007d2c3cee574f44d1ac0d63e4`. Trạng thái held-out là chưa chấm.
+
+### Quyết định ngân sách trước B2
+
+Tổng B0 và B1 đã hạch toán 1.577687185 T4-giờ, còn 10.422312815 T4-giờ trong trần phase. Quota tài khoản sau B1 là 17.260859167 GPU-giờ. Session B1 được tính bảo thủ 0.638290146 T4-giờ, so với delta API 0.608195264.
+
+Thiết kế khóa có 51 lượt cấu hình trên 64 nguồn, tương ứng 6,080 lượt segment và 416,640 lần gọi transformer. Ngoại suy từ 64 timing thực cho đường adapter frozen cho tổng 16.980271962 T4-giờ theo các timing thấp nhất và 18.261625380 T4-giờ theo timing trung bình. Riêng transformer chiếm 6.847069934 T4-giờ trong phương án timing thấp nhất. Phần ngoài transformer thêm 10.133202029 T4-giờ.
+
+Dự toán giả định hai GPU được sử dụng hoàn hảo, chi phí tăng batch do guidance bằng 0, mỗi segment pad tới 30 giây và giữ công việc adapter đã đo. Metric, setup, export và B3 chưa được cộng. Khả năng tiết kiệm bằng cache hoặc lược tính toán phụ cần được đo và kiểm tương đương output riêng.
+
+Theo mục ngân sách của tiền đăng ký, giữ B2 ở trạng thái `blocked_by_registered_budget`. Sweep B2, smoke segment/solver, importance, lựa chọn cấu hình và B3 còn chờ quyết định điều chỉnh thiết kế hoặc ngân sách. Đã thêm phép kiểm hồi quy để dự toán sweep tính cả phần ngoài transformer trước khi cho phép chạy.
+
+### Hash bằng chứng CP2
+
+| Tệp | SHA256 |
+|---|---|
+| `outputs/v5_panel_20261106T025157Z/b1/verification.json` | `c3f5d94912a1ccb4a15f7717203352062cc8b8da4b087400696bda2367ac44dd` |
+| `outputs/v5_panel_20261106T025157Z/b1/heldout-ids-hashes.json` | `ebd641988625df60be689107d248598c53e211007d2c3cee574f44d1ac0d63e4` |
+| `outputs/v5_panel_20261106T025157Z/b1/heldout-verification.json` | `4533c99592a58abf1a8a1d16e0628a596e77f3144bf7c03fba2367fd9dcb6436` |
+| `outputs/v5_panel_20261106T025157Z/b1/b2-design.json` | `078bea391b8d9595e6c39256386b6a703950dc6de1239d9d3f3d6fcef5590d15` |
+| `outputs/v5_panel_20261106T025157Z/b1/b2-budget-projection.json` | `fb4ffd61a1be74f156675e3ae71bb060c0546584be174e65c2120f9e34e39cbf` |
+| `outputs/v5_panel_20261106T025157Z/b1/budget-ledger.json` | `3f283d3e869fe7cfded07fd41e70f895e65414f9bd6270e02504de1f706c50db` |
+| `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/summary.json` | `11c374c9976f9a24428980871cedd0f08cfde46453a8ad0e07ee936e195d60d7` |
+| `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/capability.json` | `b65b3cb0d67a53cdd161b8f0bb12a2016f12e2784b434238e7a27f32a6ac6a45` |
+| `outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/per-source-metrics.jsonl` | `2b62ff9b4c45160dc8e77297311b12d307e8000f0eeb74ab617348dfb7b5c2d8` |
