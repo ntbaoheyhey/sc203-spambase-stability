@@ -292,3 +292,15 @@ Theo A9, tài khoản bổ sung `lquangnhtt` đã xác thực lại và còn 30 
 | Carry a3 | `8948b7ab9ec38fca8be595f873b1c5f58581aa4ce3fb6bc140cfd5afee9f5262` |
 
 Đường dẫn bằng chứng trong bảng tính từ `outputs/v5_panel_20261106T025157Z/`.
+
+## 2026-11-06 — tài khoản cá nhân bổ sung đã qua kiểm CPU
+
+Lúc 15:57 UTC, kernel private `lquangnhtt/sc203-v5-personal-asset-checks-20261106` hoàn tất với GPU tắt và Internet tắt. Đã kiểm SHA256 trên remote cho 13 tệp model frozen, archive development và toàn bộ 149 tệp wheelhouse/checkpoint offline. Kết quả trùng các hash đã khóa. Đã tải receipt, đối chiếu lại hash output và source, owner, quyền private cùng nguồn dataset. Bước này không tốn GPU; chưa có inference thật trên tài khoản mới.
+
+Kaggle trả slug notebook khác slug yêu cầu vì title khác; đã reconcile theo ref trả về và kiểm mã remote, không gửi notebook trùng. Ba dataset thuộc tài khoản cá nhân, không chia sẻ và không dùng group, đúng A9.
+
+- Mapping: `accounts/lquangnhtt/asset-map.json`, SHA256 `8e81c70a1d7bba6d27864541a67e8ac04e1749f7f256a628072344cea0e36f3e`.
+- CPU verification: `accounts/lquangnhtt/remote-smoke-verification.json`, SHA256 `c4d30d8abeb5d19476b3bd05254f6e2b6f223e2a9cbcd49a01cc602de59ba41e`.
+- Kiểm lại độc lập: `accounts/lquangnhtt/remote-smoke-recheck.json`.
+
+B2 vẫn đang chạy shard 4 từ carry 1652/3264 đã kiểm. Ngân sách toàn phase đã hạch toán 13.631831849/36 T4-giờ trước a4. Quota API lúc 15:55 UTC: tài khoản chính còn 5.604383568 GPU-giờ, tài khoản bổ sung còn 30; đây là quota tài khoản, tách riêng khỏi ledger toàn phase.

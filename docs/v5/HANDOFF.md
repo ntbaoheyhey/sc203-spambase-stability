@@ -1,6 +1,6 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-06 khoảng 15:44 UTC (22:44 Việt Nam). Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-06 khoảng 16:01 UTC (23:01 Việt Nam). Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
 ## Chỉ dẫn và khóa hiện hành
 
@@ -31,15 +31,17 @@ Cập nhật ngày 2026-11-06 khoảng 15:44 UTC (22:44 Việt Nam). Công việ
 - Model frozen và development đã upload và kiểm private, owner, tên/size file. Receipt `accounts/lquangnhtt/sc203-frozen-assets-20261106/verified.json` và `accounts/lquangnhtt/sc203-development-20261106/verified.json`. Hai lượt upload đã kết thúc; lỗi HTTP khi đọc metadata ngay sau tạo đã được reconcile, không upload lại.
 - Wheelhouse đã tải đủ 151 tệp, 6.535 GB, và đối chiếu hash/size 149 tệp trong manifest đã khóa. Receipt `accounts/offline-download-verification.json`; transfer SHA256 `849534c4dd0a2bc5f7173ebc120e2aff707086519315b1c2a5641254a6dccf55`. Downloader PID 72890 đã hoàn tất. Mã tải đã qua 11 kiểm thử, Range thực trả 206; receipt `accounts/download-code-verification.json`.
 - Không có transfer chủ ý tạm dừng. Không khởi chạy downloader khác trong cùng output; bản mới có khóa writer và kiểm inventory khi resume.
-- Helper PID 69422, `accounts/finish-personal-assets.py`: đã kiểm lại byte/hash và tạo archive offline SHA256 `def7f5910fd533b25eb3813230646609dd1680fc8a84fa7df91dc52ecad28abf`. Upload private đang chạy bằng child PID 73858 từ 15:32 UTC. Khi metadata ba dataset đều đạt, helper ghi `accounts/lquangnhtt/asset-map.json`. Log `accounts/finish-personal-assets.log` và `accounts/upload-offline.log`.
-- Kiểm helper, các upload receipt và mapping trước retry. Upload có intent để tránh tạo trùng khi client bị ngắt. Nếu script lỗi, log chỉ in error class để không lộ signed URL; dùng API read-only để chẩn đoán và reconcile.
-- Mapping mới chỉ có hiệu lực khi cả ba dataset đã `verified_private`; helper CPU PID 70477, `accounts/check-personal-remote.py`, đang chờ mapping. CPU kiểm archive remote và inference thực trên tài khoản mới còn chưa chạy.
+- Wheelhouse đã upload thành công lúc 15:46 UTC; metadata tạm trả 403 sau tạo, đã được reconcile, không upload lại. Cả ba dataset đều `verified_private`, mapping `accounts/lquangnhtt/asset-map.json` SHA256 `8e81c70a1d7bba6d27864541a67e8ac04e1749f7f256a628072344cea0e36f3e`.
+- Bài kiểm CPU private/offline đã COMPLETE lúc 15:57 UTC. Kaggle tạo slug từ title: kernel thực là `lquangnhtt/sc203-v5-personal-asset-checks-20261106`, khác slug yêu cầu. Đã đối chiếu response, owner, source SHA, private/offline/CPU và ba source; không gửi lại. Receipt `accounts/lquangnhtt/remote-smoke/identity-reconciliation.json`.
+- Đã kiểm hash remote 13 tệp model, development archive và 149 tệp offline; archive SHA256 `def7f5910fd533b25eb3813230646609dd1680fc8a84fa7df91dc52ecad28abf`. Receipt `accounts/lquangnhtt/remote-smoke-verification.json` SHA256 `c4d30d8abeb5d19476b3bd05254f6e2b6f223e2a9cbcd49a01cc602de59ba41e`; recheck độc lập `remote-smoke-recheck.json`. Không tốn GPU. Các helper upload/CPU đã kết thúc; không khởi chạy lại. Inference trên tài khoản mới còn chưa chạy.
+- Quota API lúc 15:55 UTC: aajayagh còn 5.604383568 GPU-giờ (a4 đang chạy), lquangnhtt còn 30. Reset 2026-11-07 00:00 UTC. Dùng `total_seconds()` của SDK; bản `.to_dict()` duration bỏ phần ngày và không thể dùng để đọc quota.
 - Carry khi đổi account: dùng `scripts/v5/personal_assets.py --account lquangnhtt --kind carry --source <evidence mới đã kiểm> --slug <slug riêng> --push`. Nó chỉ đóng gói carry và cache đã kiểm. Submit dùng `--account lquangnhtt --asset-map <mapping> --resume-dataset <ref> --resume-dataset-receipt <verified.json> --resume-archive SC203_v5_carry.bin --resume-sha <carry hash>`; không thêm resume-kernel khác owner.
 
 ## Mã và kiểm tra
 
 - 55 test Kaggle đạt, một cảnh báo Wilcoxon với fixture nhỏ. Thêm 10 test account/carry/final-analysis đạt sau mở rộng held-out. Receipt `accounts/code-verification.json`, `accounts/code-verification-heldout.json`; hash scientific files và PREREG giữ nguyên.
 - Mã nguồn account/transport đã push lên draft PR #4. PR body đã cập nhật trần 36 và tiến độ, còn cần cập nhật số clip sau a3.
+- `scripts/v5/continue_sweep.py --after sweep-a5` chuẩn bị nối bước sau helper a4→a5, dùng khóa writer riêng; chỉ nhận a5 khi charge/verify/project đều đạt. Tiếp tục B2 tuần tự, giữ owner nếu quota đủ, đổi sang asset private của tài khoản khác khi cần và bắt buộc có CPU proof. Mỗi shard vẫn qua các gate của `submit_panel.py`. Đủ 3264 clip thì chạy analysis, lock CP3, report và ghi checkpoint; B3 cần bước tiếp theo theo lock/dự toán. Kiểm PID/start receipt dưới `b2/continuation/` trước khi chạy. Mã và các gate có 10 test đạt; receipt `b2/continuation-code-verification.json`.
 - `scripts/v5/prepare_heldout.py --account` chọn owner cho audio B3; `personal_assets.py --kind heldout` yêu cầu khóa CP3; `--phase b3 --kind carry` dùng carry B3.
 - Đã chuẩn bị CP3 lock writer, B3 transport, kiểm thống kê và báo cáo cuối. Chúng được kiểm bằng fixture và equivalence trên validation, chưa phải kết quả B3 thật.
 - Toàn repo ở lần kiểm cũ có 198 pass và một lỗi fixture WPE thiếu audio_config, trùng base. Không chạy lại toàn repo trong lần sửa transport.
