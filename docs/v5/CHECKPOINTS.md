@@ -7,3 +7,69 @@
 - B0 đang chuẩn bị, CP1 chờ đủ bảng noise floor và tham chiếu đã kiểm.
 - B1, B2, B3 chờ các checkpoint tương ứng.
 - Yêu cầu tạm thời về quy trình nhóm zaic đã được người dùng hủy, hướng dẫn vừa tạo đã được xóa.
+
+## 2026-11-06 — CP1, B0 hoàn tất và đã kiểm chứng
+
+**Trạng thái chờ nhóm trả lời `CP1: OK` trước khi bắt đầu B1.**
+
+### Phạm vi đã chạy
+
+Kaggle private `aajayagh/sc203-v5-b0-noise-floor-20261106-a1` hoàn tất 192 lượt inference trên 32 nguồn validation, gồm 16 Dynamics và 16 EQ. Mỗi nguồn có ba lượt generation seed 0 và ba lượt với seed 203, 1203, 2203. Commit chạy thí nghiệm là `292cc9d0f9dadb2d6ff8ff3cf5429f031d072402`. Cấu hình frozen dùng Euler 10 bước, guidance 1, snippet stereo 30 giây ở 44.1 kHz và chấm common-prefix 1,320,960 sample theo tiền đăng ký.
+
+Run bắt đầu lúc 2026-11-06T03:03:27Z, hoàn tất B0 lúc 03:29:03Z. Kaggle cấp hai Tesla T4, inference dùng `cuda:0`. Tổng inference 1,317.916639 giây, mean RTF 0.228804972. Wall time B0 1,536.200361 giây. Sổ ngân sách tính bảo thủ cả session là 0.939397039 T4-giờ, còn 11.060602961 trong trần 12 T4-giờ. Quota tài khoản đọc lúc 03:44Z còn 17.869063889 GPU-giờ.
+
+### Noise floor trên mean mel-SSIM
+
+| Nhóm | Generation seed | Mean lượt 1 | Mean lượt 2 | Mean lượt 3 | SD mẫu của ba mean |
+|---|---|---|---|---|---|
+| Lặp cùng seed, nhiễu tính toán CUDA | 0, 0, 0 | 0.633366442923 | 0.633366442923 | 0.633366442923 | 0.0 |
+| Đổi generation seed | 203, 1203, 2203 | 0.633366442923 | 0.633366442923 | 0.633366442923 | 0.0 |
+
+32/32 nguồn có output trùng SHA256 ở cả sáu lượt, tương ứng 100% nguồn. SD của mean và ngưỡng 3 SD đều bằng 0 ở độ chính xác đã đo. Một SD theo nguồn do NumPy trả về là 1.359739956e-16 trên ba giá trị bằng nhau, phản ánh làm tròn số học. Phép kiểm độc lập bằng `statistics.stdev` xác nhận hai SD của mean bằng 0.
+
+| Hiệu ứng lịch sử dùng để đối chiếu | SD cùng seed | SD khác seed | Hiệu ứng trừ ngưỡng 3 SD | Tỷ số với SD |
+|---|---|---|---|---|
+| 0.0000125 | 0.0 | 0.0 | 0.0000125 | N/A, mẫu số bằng 0 |
+| 0.0006300 | 0.0 | 0.0 | 0.0006300 | N/A, mẫu số bằng 0 |
+
+Ba lượt mỗi nhóm cho ước lượng sơ bộ trên cấu hình, thiết bị và 32 nguồn đã khảo sát. Sự bất biến theo seed phù hợp với adapter dùng VAE mode và đường inference upstream đã tắt khởi tạo latent ngẫu nhiên. Khả năng tổng quát sang cấu hình hay thiết bị khác cần kiểm riêng. Các hiệu ứng refiner lịch sử vẫn được diễn giải theo ngưỡng đã khóa của phase trước.
+
+### Tham chiếu trên cùng 32 nguồn
+
+| Phương án | Mean mel-SSIM |
+|---|---|
+| Copy-input | 0.910448523717 |
+| Target tự so | 1.000000000000 |
+| Frozen baseline mới chạy | 0.633366442923 |
+| Blend alpha 0 | 0.910448523717 |
+| Blend alpha 0.25 | 0.839886576615 |
+| Blend alpha 0.5 | 0.747009192665 |
+| Blend alpha 0.75 | 0.664484096223 |
+| Blend alpha 1 | 0.633366443020 |
+| Blend alpha 1.25 | 0.636332250723 |
+
+Copy-input cao hơn baseline 0.277082080794. Theo quy tắc đã đăng ký, metric này không đo được sự cải thiện của model trên tập đã khảo sát. B1 sẽ cung cấp bảng đa metric để đánh giá các khía cạnh chất lượng khác sau khi CP1 được duyệt.
+
+Blend dùng `input + alpha * (baseline - input)`. Với alpha 1, sai khác khoảng 9.66e-11 so với baseline đến từ phép toán float32. Với alpha 1.25, trung bình 0.436531481% sample vượt biên [-1, 1]. Các alpha còn lại có tỷ lệ 0. Target sanity đạt 1 trên từng nguồn. Mean baseline lịch sử 0.642274890 thuộc tập đã dùng ở phase trước, còn mean ở bảng này dùng 32 nguồn validation được khóa riêng cho B0.
+
+### Kiểm chứng và bằng chứng
+
+Thư mục bằng chứng gốc là `outputs/v5_panel_20261106T025157Z/`. Kết quả Kaggle nằm dưới `download/outputs/v5_panel_20261106T025157Z/` trong thư mục đó.
+
+- Đã tải và kiểm hash 192 waveform, 64 tệp input/target và định danh từng receipt. Đã tính lại 480 giá trị metric trên CPU, sai số tuyệt đối lớn nhất 3.134245341e-8, trong dung sai kiểm chứng chéo nền tảng 1e-7. Receipt nằm ở `verification.json`.
+- Ngày 2026-11-06T03:49:00Z, kiểm lại hash toàn bộ 395 tệp bằng chứng đã khóa trong receipt, 14 tệp mã frozen và final lock lịch sử, tất cả đạt. Receipt nằm ở `cp1-recheck.json`.
+- Môi trường Kaggle dùng Python 3.11.14, torch 2.8.0+cu126, CUDA 12.6, cuDNN 91002, NumPy 1.26.4, SciPy 1.14.1, librosa 0.11.0, scikit-image 0.25.2, soundfile 0.13.1, diffusers 0.30.0, transformers 4.44.0.
+- Bộ kiểm thử Kaggle trước checkpoint đạt 32 test, có một cảnh báo Wilcoxon về cỡ mẫu fixture nhỏ. Log ban đầu ở `tests-pinned.log` và log kiểm lại ở `tests-resumed.log`.
+- Script kiểm chứng sắp receipt theo thứ tự run rồi nguồn đã khóa trước khi cộng timing, để tái tạo đúng thứ tự cộng số thực của runner. Bản sửa chỉ phục vụ kiểm chứng kết quả.
+
+| Tệp | SHA256 |
+|---|---|
+| `docs/v5/PREREG_v5.md` | `d523f6fd15bb4a21b8bb4543fb127654d41e0cc9ae2c9ee7152e488991177151` |
+| `input_manifest.json` | `a0c3c86f1b7b6e4a457bc379d16eb33636b489648bad6360c0c0b5d2516a6f4f` |
+| `download/outputs/v5_panel_20261106T025157Z/summary.json` | `67496d79678a92cec9d1cf7e7426bf44217457e546354682e264763741b17801` |
+| `verification.json` | `e97316b0a308303007afd25f6d223276539f6da449621e05461f6657a4e900bb` |
+| Final lock lịch sử | `6daaf44d54f8b66a8c3387ce18cfdc2530362d4bf237b9b5eded1d7889ecb774` |
+
+### Phần chờ checkpoint và chưa kiểm
+
+B1, B2 và B3 chờ các câu duyệt tương ứng. Khả năng offline của toàn bộ metric B1, held-out mới đủ disjoint, sweep 48 điểm, importance và đánh giá held-out đều đang chờ thực hiện. B0 đã bật Internet để bootstrap môi trường. Mã inference dùng assets cục bộ đã kiểm hash, còn khả năng chạy toàn pipeline B1 khi tắt Internet cần được kiểm riêng ở B1. Báo cáo cuối và draft PR thuộc phần bàn giao sau các checkpoint.

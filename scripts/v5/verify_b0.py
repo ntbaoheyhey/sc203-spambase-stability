@@ -44,6 +44,9 @@ def verify(out, evidence):
             records.append(record)
     if max(errors) > 1e-7:
         raise ValueError("Cross-platform metric recomputation exceeds 1e-7 tolerance")
+    run_order = {name: index for index, (name, _) in enumerate(PASSES)}
+    source_order = {row["id"]: index for index, row in enumerate(rows)}
+    records.sort(key=lambda record: (run_order[record["run_id"]], source_order[record["id"]]))
     reproduced = summarize(records, rows)
     original = read_json(evidence / "summary.json")
     for key, value in reproduced.items():
