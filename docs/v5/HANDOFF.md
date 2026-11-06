@@ -23,6 +23,14 @@ A5 COMPLETE, đã tải đủ 3055 artifact, hạch toán 3.758387784 T4-giờ. 
 
 CPU replay `sweep-a5-a1` COMPLETE nhưng proof có `status=mismatch`. Trong 667 clip, vẫn chỉ `config_39/1222343_deg1` mel-SSIM lệch 1.969478035102057e-7. Không chạy `import_cpu_check.py` với proof này. Đã gửi diagnostic CPU `aajayagh/sc203-v5-cpu-backends-a5-20261107`, folder `b2/verification-cpu/sweep-a5-backends-a1/`, identity đã kiểm. Builder `b2/build_cpu_backend_check.py` thử kernel OpenBLAS trên đúng một clip, GPU tắt. Cần kiểm status, thu hồi prefix folder/result/ rồi phân tích summary và receipt từng backend. Không gửi lại kernel. Driver B2 PID 76849 và B3 PID 79291 vẫn sống, đợi gate. Chưa thay dung sai 1e-7. PDF bản phục vụ vẫn là bản đã xem lúc 00 giờ 15, 2183 clip. Cần thêm tình trạng kiểm chứng hiện tại vào bản cập nhật PDF trước 06 giờ 30.
 
+## Cập nhật 03 giờ 30 ngày 07/11 Việt Nam
+
+CPU backend diagnostic đã COMPLETE. Cả default 1/2 thread, Prescott, Sandybridge và Haswell đều còn mel-SSIM lệch khoảng 1.97e-7. Bằng chứng nằm trong `b2/verification-cpu/sweep-a5-backends-a1/download/`.
+
+Đã gửi phép replay đúng một clip trên T4 host với toàn bộ requirements đã khóa. Kernel private/offline `aajayagh/sc203-v5-metric-host-a5-20261107`, folder `b2/verification-cpu/sweep-a5-gpu-host-a1/`. Submit lúc 20:22:33 UTC, hard timeout 2700 giây, maximum charge 1.5 T4-giờ. Gate dự toán và quota đạt trước submit. Trạng thái vẫn RUNNING lúc 20:29 UTC. Chỉ tính lại metric của audio đã có, không chạy inference mới. Cần thu hồi prefix folder/result/, kiểm verification và intermediate mel/db, rồi hạch toán session vào ledger chung trước khi nối sweep. Không submit lại diagnostic. Builder `b2/build_cpu_gpu_host_check.py`.
+
+PDF bản phục vụ đã cập nhật lúc 03:23 Việt Nam, sáu trang đã được xem đầy đủ. Receipt `teacher-report/versions/20261107T032337+0700/review-receipt.json`. Bản này ghi 2183 clip đã công nhận và 667 clip đang kiểm, CPU replay còn một sai lệch. Đã gửi link PDF trong chat lúc khoảng 03:28. Tiếp tục cập nhật theo bằng chứng, hạn bàn giao trước 07:00 và chốt bản muộn nhất 06:30.
+
 ## Chỉ dẫn và khóa hiện hành
 
 - Người dùng yêu cầu tiếp tục liên tục; lịch hằng giờ chỉ khôi phục nếu phiên bị ngắt. A1/A8 cho phép tự kiểm CP1–CP3 rồi chuyển bước.
