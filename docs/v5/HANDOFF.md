@@ -37,6 +37,10 @@ T4 diagnostic `sweep-a5-gpu-host-a1` ERROR trước bước metric vì bootstrap
 
 Đã sửa riêng bootstrap, giải nén huggingface.tar.gz đã khóa và dùng HF_HOME/offline flags giống runner sweep. Worker tính metric giữ cùng source. Retry private/offline `aajayagh/sc203-v5-metric-host-a5-retry-20261107` được gửi lúc 20:34 UTC, đã xác nhận RUNNING lúc 20:35:51 UTC. Folder `b2/verification-cpu/sweep-a5-gpu-host-a2/`, timeout 2700 giây, dự toán tối đa 1.5 T4-giờ đã qua gate. Collector riêng `collect.py` đang chạy, chỉ thu hồi và charge terminal. Không submit hoặc charge lại. Kiểm `status.json`, `download/transfer.json`, `accounting.json` trước bước tiếp. Sau COMPLETE, đọc `download/<folder>/result/verification.json`, bốn intermediate .npy và worker.log. Đã tạo local-stages cùng clip để đối chiếu. Tolerance gate hiện vẫn 1e-7. Driver B2/B3 tiếp tục chờ kiểm a5.
 
+## Cập nhật 03 giờ 50 ngày 07/11 Việt Nam
+
+A5 đã verified 2850/3264 clip, receipt `b2/verifications/sweep-a5.json`. Replay tổng hợp kiểm 666 clip trên CPU Linux và một clip trên host T4, giữ dung sai 1e-7. T4-host khớp chính xác cả bốn metric. Đã rehash toàn bộ bằng chứng a5 và chạy năm test reporting đạt. Chi phí tổng 21.646902677/36 T4-giờ, gồm hai diagnostic. Bước kế tiếp project_sweep.py từ carry a5 để driver B2 PID 76849 nối sweep. Driver B3 PID 79291 đợi CP3. Kiểm state/active-run trước thao tác để tránh submit trùng. PDF cần cập nhật 2850 clip và giải thích replay, xem đủ trang trước thay file phục vụ.
+
 ## Chỉ dẫn và khóa hiện hành
 
 - Người dùng yêu cầu tiếp tục liên tục; lịch hằng giờ chỉ khôi phục nếu phiên bị ngắt. A1/A8 cho phép tự kiểm CP1–CP3 rồi chuyển bước.

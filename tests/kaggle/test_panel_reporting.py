@@ -46,6 +46,31 @@ def test_report_requires_locked_validation_and_final_analysis(tmp_path):
         report["verified_analyses"](tmp_path)
 
 
+def test_report_discloses_composite_replay_without_accepting_failed_cpu_clip(tmp_path):
+    report = runpy.run_path(str(REPORT))
+    diagnostic = tmp_path / 'diagnostic.json'
+    composite = tmp_path / 'composite.json'
+    cpu = tmp_path / 'cpu.json'
+    t4 = tmp_path / 't4.json'
+    stages = tmp_path / 'stages.json'
+    write_json(diagnostic, {'key': 'config_39/source'})
+    write_json(cpu, {'status': 'mismatch'})
+    write_json(t4, {'status': 'passed'})
+    write_json(stages, {'status': 'diagnostic'})
+    write_json(composite, {'status': 'passed', 'audit_tolerance': 1e-7, 'n_clips': 667,
+        'cpu_accepted_clips': 666, 't4_host_accepted_clips': 1, 'maximum_errors': {'mel_ssim': 8.9e-8}})
+    replay = {'receipt': str(composite), 'sha256': sha(composite), 'n_clips': 667,
+        'local_mismatch_diagnostic': str(diagnostic), 'local_mismatch_diagnostic_sha256': sha(diagnostic),
+        'sources': {label: {'receipt': str(path), 'sha256': sha(path)} for label, path in [('cpu', cpu), ('t4', t4)]},
+        'stage_comparison': str(stages), 'stage_comparison_sha256': sha(stages)}
+    receipt = {'attempt_id': 'sweep-a5', 'independent_paired_replay': replay}
+    text = '\n'.join(report['replay_lines']([receipt]))
+    assert '666 clip đạt' in text and 'khớp chính xác' in text and 'host T4' in text
+    write_json(t4, {'status': 'changed'})
+    with pytest.raises(ValueError, match='paired replay evidence changed'):
+        report['replay_lines']([receipt])
+
+
 def test_report_no_selection_and_verified_final_tables():
     report = runpy.run_path(str(REPORT))
     validation = {"selection": {"selected": []}, "metrics": []}

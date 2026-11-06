@@ -1,6 +1,6 @@
 # Checkpoint SC203 v5
 
-Người dùng đã yêu cầu tiếp tục sau handoff ngày 2026-11-06, theo A8. CP2 đã hoàn tất và kiểm chứng, trần phase là 36 T4-giờ. B2 đã kiểm chứng 1652/3264 clip từ ba shard; shard thứ tư đang chạy. Dự toán còn lại đã được cập nhật và cho phép tiếp tục shard kế tiếp. Các mục lịch sử lưu diễn tiến tại thời điểm ghi.
+CP2 đã hoàn tất và kiểm chứng. B2 đã kiểm đủ 2850/3264 clip qua năm shard. Trần toàn phase là 36 T4-giờ, đã hạch toán 21.646902677. Tiếp tục theo A1/A8, dự toán lại trước shard kế tiếp. Các mục dưới lưu diễn tiến theo thời điểm ghi.
 
 ## 2026-11-06 — chuẩn bị B0
 
@@ -330,3 +330,17 @@ Replay CPU private/offline trên Linux đã hoàn tất và tính lại bốn me
 B2 đã chạy ra carry 2850 clip, số đã công nhận vẫn là 2183/3264. Tổng đã hạch toán 21.149603764/36 T4-giờ, còn 14.850396236. Driver B2 vẫn chờ kiểm chứng a5. Shard a6 và CP3/B3 còn chờ.
 
 Đã gửi diagnostic CPU private/offline `aajayagh/sc203-v5-cpu-backends-a5-20261107`, giữ nguyên source metric và thử các kernel OpenBLAS được CPU hỗ trợ trên đúng clip sai lệch. Source, owner và private/offline/CPU đã kiểm. Bằng chứng dưới `b2/verification-cpu/sweep-a5-backends-a1/`. Đây là kiểm số học, GPU tắt. Tiền đăng ký và dung sai kiểm chứng hiện hành vẫn được dùng làm gate.
+
+
+## 2026-11-07 khoảng 03 giờ 50 Việt Nam - shard B2 thứ năm đã kiểm
+
+Đã kiểm hash toàn bộ bằng chứng a5 và đối chiếu registry, carry, audio, target, source metric. Carry đạt 2850/3264 clip, gồm 667 clip mới. Replay CPU Linux có 666 clip đạt dung sai 1e-7. Clip `config_39/1222343_deg1` được tính lại trên CPU của host T4 với môi trường offline đầy đủ của sweep, cả bốn metric khớp chính xác receipt gốc. Bằng chứng tổng hợp đạt dung sai 1e-7, sai số mel-SSIM lớn nhất 8.812180862793895e-8. Receipt CPU có trạng thái mismatch tiếp tục được lưu để truy vết. Intermediate mel/dB ghi nhận sai khác số học giữa môi trường, nguyên nhân cấp thư viện hoặc CPU còn chờ phân lập.
+
+Hai phiên diagnostic T4 đã được hạch toán 0.497298913 T4-giờ, gồm một phiên lỗi bootstrap tokenizer và phiên retry thành công. Tổng phase 21.646902677/36 T4-giờ, còn 14.353097323. B3 chờ dự toán lại sau CP3.
+
+- Receipt a5 `b2/verifications/sweep-a5.json`, SHA256 `c8c04eaec5bcf078580d712dca995a462cb87eef1bc904c4e0ff2dcdc0822b7c`.
+- Carry a5 SHA256 `41d002bec3b6fcd95b0ab8baf523b8a6a6e5a385147c8dc04643705917ea393e`.
+- Composite replay `b2/verification-cpu/sweep-a5-gpu-host-a2/composite-verification.json`, SHA256 `7e6310d2fcc8f3861591faf4b5bd88ef0899c7ef3b39fd4b658a0077e10b54a7`.
+- Recheck độc lập `b2/verification-cpu/sweep-a5-gpu-host-a2/agent-recheck.json`. Năm test reporting đạt.
+
+Đường dẫn trên tính từ `outputs/v5_panel_20261106T025157Z/`. Hạn bàn giao PDF trước 07 giờ ngày 07/11 Việt Nam. Báo cáo dùng kết quả đã kiểm tại thời điểm xuất, tiến trình thực nghiệm tiếp tục theo A1/A8.

@@ -19,7 +19,7 @@ def interval(values):
 def replay_lines(receipts):
     lines = []
     for receipt in receipts:
-        replay = receipt.get('independent_cpu_replay')
+        replay = receipt.get('independent_paired_replay') or receipt.get('independent_cpu_replay')
         if replay is None:
             continue
         diagnostic_path = Path(replay['local_mismatch_diagnostic'])
@@ -27,6 +27,32 @@ def replay_lines(receipts):
                 or sha(diagnostic_path) != replay['local_mismatch_diagnostic_sha256']):
             raise ValueError('Independent CPU replay evidence changed')
         diagnostic = read_json(diagnostic_path)
+        if receipt.get('independent_paired_replay'):
+            proof = read_json(replay['receipt'])
+            if (proof['status'] != 'passed' or proof['audit_tolerance'] != 1e-7
+                    or proof['n_clips'] != replay['n_clips']
+                    or proof['cpu_accepted_clips'] + proof['t4_host_accepted_clips'] != proof['n_clips']
+                    or max(proof['maximum_errors'].values()) > 1e-7):
+                raise ValueError('Composite paired replay is incomplete')
+            for source in replay['sources'].values():
+                if sha(source['receipt']) != source['sha256']:
+                    raise ValueError('Independent paired replay evidence changed')
+            if sha(replay['stage_comparison']) != replay['stage_comparison_sha256']:
+                raise ValueError('Replay stage comparison changed')
+            lines += ['', '### Đối chiếu số học ' + receipt['attempt_id'], '',
+                      f"Replay CPU Linux kiểm lại bốn metric paired trên {proof['n_clips']} clip. "
+                      f"Có {proof['cpu_accepted_clips']} clip đạt dung sai 1e-7. "
+                      f"Riêng `{diagnostic['key']}` có mel-SSIM lệch khoảng 1.97e-7 trên macOS ARM "
+                      'và môi trường CPU Linux. Đã tính lại đúng clip này bằng source và wheelhouse đã khóa '
+                      'trên CPU của host T4, với toàn bộ môi trường offline của sweep. '
+                      'Cả bốn metric khớp chính xác receipt gốc. '
+                      'Bằng chứng tổng hợp dùng 666 clip đạt trên CPU replay và một clip đạt trên host T4. '
+                      'Mọi phép kiểm được công nhận đều đạt dung sai 1e-7. '
+                      'Hash audio, target, source, carry và registry đã được đối chiếu. '
+                      'Intermediate mel/dB ghi nhận sai khác số học giữa các môi trường. '
+                      'Nguyên nhân cấp thư viện hoặc CPU còn chờ phân lập. '
+                      'Các lượt diagnostic được hạch toán trong ledger toàn phase.']
+            continue
         lines += ['', '### Đối chiếu số học ' + receipt['attempt_id'], '',
                   f"Khi tính lại `{diagnostic['key']}` trên macOS ARM, mel-SSIM lệch "
                   f"{number(diagnostic['absolute_error'])} so với receipt Linux, vượt dung sai kiểm chứng "
@@ -400,9 +426,12 @@ def main():
     paths += preflight_paths + sweep_paths
     paths += b3_paths
     for receipt in sweep_receipts + b3_receipts:
-        replay = receipt.get('independent_cpu_replay')
+        replay = receipt.get('independent_paired_replay') or receipt.get('independent_cpu_replay')
         if replay:
             paths += [Path(replay['receipt']), Path(replay['local_mismatch_diagnostic'])]
+            paths += [Path(source['receipt']) for source in replay.get('sources', {}).values()]
+            if replay.get('stage_comparison'):
+                paths.append(Path(replay['stage_comparison']))
     if validation is not None:
         paths += [b2 / 'cp3-lock.json', b2 / 'analysis/summary.json',
                   b2 / 'analysis/metric-ranges.png', b2 / 'analysis/importance.png']
@@ -418,7 +447,7 @@ def main():
               '`6daaf44d54f8b66a8c3387ce18cfdc2530362d4bf237b9b5eded1d7889ecb774`.'), '',
               'Ngân sách đã ghi nhận trong ledger hiện hành là '
               f"{number(budget['charged_t4_hours'])} T4-giờ. "
-              + ('Ledger gồm B0, B1, preflight và các shard đã thu đủ session receipt và quota API.' if preflights else
+              + ('Ledger gồm B0, B1, preflight, các shard và diagnostic đã thu đủ session receipt và quota API.' if preflights else
                  'B0 và B1 đã được hạch toán, B1 có session receipt và quota API cuối phiên.' if panel else
                  'Phiên còn chạy được hạch toán sau khi có session receipt và quota API cuối phiên.'), '']
     Path('docs/v5/REPORT_v5.md').write_text('\n'.join(lines))
