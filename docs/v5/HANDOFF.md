@@ -31,6 +31,12 @@ CPU backend diagnostic đã COMPLETE. Cả default 1/2 thread, Prescott, Sandybr
 
 PDF bản phục vụ đã cập nhật lúc 03:23 Việt Nam, sáu trang đã được xem đầy đủ. Receipt `teacher-report/versions/20261107T032337+0700/review-receipt.json`. Bản này ghi 2183 clip đã công nhận và 667 clip đang kiểm, CPU replay còn một sai lệch. Đã gửi link PDF trong chat lúc khoảng 03:28. Tiếp tục cập nhật theo bằng chứng, hạn bàn giao trước 07:00 và chốt bản muộn nhất 06:30.
 
+## Cập nhật 03 giờ 37 ngày 07/11 Việt Nam
+
+T4 diagnostic `sweep-a5-gpu-host-a1` ERROR trước bước metric vì bootstrap chưa giải nén cache tokenizer cho import CLAP. Collector từ phiên trước đã thu hồi và hạch toán đúng một lần, 0.298727818 T4-giờ. Tổng ledger hiện tại 21.448331582/36, còn 14.551668418. Bằng chứng `b2/verification-cpu/sweep-a5-gpu-host-a1/accounting.json` và `logs/sc203-v5-metric-host-a5-20261107.log`.
+
+Đã sửa riêng bootstrap, giải nén huggingface.tar.gz đã khóa và dùng HF_HOME/offline flags giống runner sweep. Worker tính metric giữ cùng source. Retry private/offline `aajayagh/sc203-v5-metric-host-a5-retry-20261107` được gửi lúc 20:34 UTC, đã xác nhận RUNNING lúc 20:35:51 UTC. Folder `b2/verification-cpu/sweep-a5-gpu-host-a2/`, timeout 2700 giây, dự toán tối đa 1.5 T4-giờ đã qua gate. Collector riêng `collect.py` đang chạy, chỉ thu hồi và charge terminal. Không submit hoặc charge lại. Kiểm `status.json`, `download/transfer.json`, `accounting.json` trước bước tiếp. Sau COMPLETE, đọc `download/<folder>/result/verification.json`, bốn intermediate .npy và worker.log. Đã tạo local-stages cùng clip để đối chiếu. Tolerance gate hiện vẫn 1e-7. Driver B2/B3 tiếp tục chờ kiểm a5.
+
 ## Chỉ dẫn và khóa hiện hành
 
 - Người dùng yêu cầu tiếp tục liên tục; lịch hằng giờ chỉ khôi phục nếu phiên bị ngắt. A1/A8 cho phép tự kiểm CP1–CP3 rồi chuyển bước.
