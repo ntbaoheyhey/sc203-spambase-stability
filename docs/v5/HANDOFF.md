@@ -1,6 +1,6 @@
 # Handoff SC203 v5 Phase C
 
-Cập nhật ngày 2026-11-06 khoảng 16:01 UTC (23:01 Việt Nam). Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
+Cập nhật ngày 2026-11-06 khoảng 16:05 UTC (23:05 Việt Nam). Công việc ACTIVE, tiếp tục liên tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
 ## Chỉ dẫn và khóa hiện hành
 
@@ -18,6 +18,8 @@ Cập nhật ngày 2026-11-06 khoảng 16:01 UTC (23:01 Việt Nam). Công việ
 - `sweep-a4` đã gửi 2026-11-06T14:51:03.065429+00:00, code commit `178894c`, private/offline/T4×2/timeout 7200 giây, resume từ a3. Remote code, owner và source references đã kiểm; trạng thái RUNNING.
 - Tiến trình nối bước `b2/advance-a3-a4.py` PID 68277 đã hoàn tất verify/project/submit a4 và đang đợi collector a4 PID 69934. Log `b2/advance-a3-a4.log` và `b2/collect-sweep-a4.log`. Không chạy lại script nối bước hoặc submit a4.
 - Script nối bước a3→a4 chỉ thu hồi/hạch toán. Helper riêng `b2/verify-after-a4.py`, PID 73152, đang chờ collector để tự verify a4 rồi project ngân sách. Log `b2/verify-after-a4.log`, receipt khởi chạy `b2/verify-after-a4-started.json`. Kiểm helper và receipt trước khi verify thủ công để tránh chạy trùng. Helper nối bước `b2/advance-a4-a5.py`, PID 74668, đợi a4 đã kiểm/project; chỉ gửi a5 trên tài khoản chính nếu quota thực còn ít nhất 4 giờ và toàn bộ gate identity/carry/budget/git sạch đạt. Sau a5, helper thu hồi, verify và project rồi dừng; không gửi a6. Log `b2/advance-a4-a5.log`, receipt `b2/advance-a4-a5-started.json`. Không gửi a5 thủ công khi helper này còn hoạt động.
+- Driver B2 PID 76849, `scripts/v5/continue_sweep.py --after sweep-a5`, đang chờ a5 đủ charge/verify/project. Sau đó tiếp tục tuần tự đến đủ 3264, đổi tài khoản nếu quota yêu cầu, rồi chạy importance và ghi CP3. State/log/start receipt dưới `b2/continuation/`. Không submit a6 hoặc phân tích CP3 thủ công khi driver còn hoạt động.
+- Driver B3 `scripts/v5/continue_heldout.py` đang chờ receipt CP3 đã ghi checkpoint; PID trong `b3/continuation/started.json`, state/log cùng thư mục. Nó tính lại B3 theo cấu hình khóa, dừng với `budget_decision_required` nếu vượt trần; chỉ upload/chạy sau khi dự toán đạt. Nếu CP3 không chọn cấu hình, không chấm held-out. Nếu có, tự thu hồi/verify/project từng shard B3 và tính lại thống kê cuối. `completion.json` chỉ là `complete_pending_agent_review`: agent còn phải kiểm báo cáo/plot, push cập nhật cuối lên draft PR và tạm dừng lịch sau xác nhận bằng chứng. Không khởi chạy driver khác hoặc gửi B3 thủ công khi driver này còn hoạt động.
 
 ## Ngân sách đã xác nhận sau a3
 
@@ -41,7 +43,7 @@ Cập nhật ngày 2026-11-06 khoảng 16:01 UTC (23:01 Việt Nam). Công việ
 
 - 55 test Kaggle đạt, một cảnh báo Wilcoxon với fixture nhỏ. Thêm 10 test account/carry/final-analysis đạt sau mở rộng held-out. Receipt `accounts/code-verification.json`, `accounts/code-verification-heldout.json`; hash scientific files và PREREG giữ nguyên.
 - Mã nguồn account/transport đã push lên draft PR #4. PR body đã cập nhật trần 36 và tiến độ, còn cần cập nhật số clip sau a3.
-- `scripts/v5/continue_sweep.py --after sweep-a5` chuẩn bị nối bước sau helper a4→a5, dùng khóa writer riêng; chỉ nhận a5 khi charge/verify/project đều đạt. Tiếp tục B2 tuần tự, giữ owner nếu quota đủ, đổi sang asset private của tài khoản khác khi cần và bắt buộc có CPU proof. Mỗi shard vẫn qua các gate của `submit_panel.py`. Đủ 3264 clip thì chạy analysis, lock CP3, report và ghi checkpoint; B3 cần bước tiếp theo theo lock/dự toán. Kiểm PID/start receipt dưới `b2/continuation/` trước khi chạy. Mã và các gate có 10 test đạt; receipt `b2/continuation-code-verification.json`.
+- Driver B2/B3 dùng khóa writer riêng và vẫn đi qua gate `submit_panel.py`. Thêm 21 kiểm thử transition/account/budget/thống kê/report đạt; receipt `b2/continuation-heldout-code-verification.json`, log `b2/continuation-heldout-code-tests.log`. Đây là kiểm fixture và code; B3 thật chưa chạy. Driver chỉ commit các tài liệu v5 do quy trình tạo, từ chối staged/change khác; không tự merge hoặc công khai.
 - `scripts/v5/prepare_heldout.py --account` chọn owner cho audio B3; `personal_assets.py --kind heldout` yêu cầu khóa CP3; `--phase b3 --kind carry` dùng carry B3.
 - Đã chuẩn bị CP3 lock writer, B3 transport, kiểm thống kê và báo cáo cuối. Chúng được kiểm bằng fixture và equivalence trên validation, chưa phải kết quả B3 thật.
 - Toàn repo ở lần kiểm cũ có 198 pass và một lỗi fixture WPE thiếu audio_config, trùng base. Không chạy lại toàn repo trong lần sửa transport.
