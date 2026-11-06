@@ -17,6 +17,8 @@ BUNDLE_BASE64 = "__BUNDLE_BASE64__"
 BUNDLE_SHA256 = "__BUNDLE_SHA256__"
 RUN_NAME = "v5_panel_20261106T025157Z"
 ATTEMPT_ID = "b0-a1"
+RESUME_IDENTITY_SHA256 = None
+PARENT_RUN_ID = None
 RECOVERY_SHA256 = "4132958b57004be3849d81050bc4bf71e7a3b6a6523118894f89c1c069c27a38"
 STARTED = time.monotonic()
 WORK = Path.cwd()
@@ -77,6 +79,21 @@ def main():
     (CODE / "outputs").symlink_to(WORK / "outputs", target_is_directory=True)
     for name in ("input_manifest.json", "code_identity.json"):
         shutil.copyfile(CODE / "run-input" / name, OUT / name)
+    if RESUME_IDENTITY_SHA256 is not None:
+        previous = []
+        for path in (WORK.parent / "input").rglob("b0-lock.json"):
+            if json.loads(path.read_text())["identity_sha256"] == RESUME_IDENTITY_SHA256:
+                previous.append(path.parent)
+        if len(previous) != 1:
+            raise ValueError("Attach exactly one matching B0 resume input")
+        previous = previous[0]
+        for name in ("input_manifest.json", "code_identity.json"):
+            if (previous / name).read_bytes() != (OUT / name).read_bytes():
+                raise ValueError("Resume code or input identity differs")
+        for name in ("clips", "attempts"):
+            shutil.copytree(previous / name, OUT / name)
+        for name in ("b0-lock.json", "registry.jsonl", "progress.json"):
+            shutil.copyfile(previous / name, OUT / name)
     inputs = json.loads((OUT / "input_manifest.json").read_text())
     archives = list((WORK.parent / "input").rglob("SC203_development.bin"))
     if len(archives) != 1:
@@ -111,8 +128,11 @@ def main():
              "--index-url", "https://download.pytorch.org/whl/cu126"], "bootstrap-torch")
     command([python, "-m", "pip", "install", "-r", CODE / "scripts/kaggle/requirements.txt"], "bootstrap-deps")
     seconds = int(3250 - (time.monotonic() - STARTED))
-    command([python, "-m", "sonic_panel.b0", "--out", f"outputs/{RUN_NAME}",
-             "--attempt-id", ATTEMPT_ID, "--max-seconds", seconds], "b0", cwd=CODE)
+    task = [python, "-m", "sonic_panel.b0", "--out", f"outputs/{RUN_NAME}",
+            "--attempt-id", ATTEMPT_ID, "--max-seconds", seconds]
+    if PARENT_RUN_ID is not None:
+        task += ["--parent-run-id", PARENT_RUN_ID]
+    command(task, "b0", cwd=CODE)
 
 
 if __name__ == "__main__":
