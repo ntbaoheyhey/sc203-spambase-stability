@@ -72,19 +72,33 @@ def main(args):
     clap, pq, pq_error = metric_models(args.metric_assets)
     if pq is None:
         raise RuntimeError(f"B1 PQ capability could not be reproduced: {pq_error}")
-    metric_started = time.monotonic()
-    with torch.inference_mode():
-        embedding = clap_embedding(clap, baseline)
-        quality = pq_score(pq, baseline)
     previous = spec["baseline_metrics"][row["id"]]
     previous_embedding = np.asarray(previous["embedding"])
-    if np.max(np.abs(embedding - previous_embedding)) > 1e-7 or abs(quality - previous["pq"]) > 1e-5:
-        raise ValueError("Co-resident learned metrics differ from B1")
     target = load_audio(args.audio / row["id"] / "target.flac")[:, :SAMPLES]
-    paired = paired_metrics(baseline, target)
-    for name in ("mel_ssim", "mr_stft", "lsd", "si_sdr"):
-        if abs(paired[name] - previous[name]) > 1e-7:
-            raise ValueError("Preflight paired metric differs from B1")
+    metric_records = []
+    for repetition in range(args.metric_repetitions):
+        metric_started = time.monotonic()
+        paired = paired_metrics(baseline, target)
+        paired_seconds = time.monotonic() - metric_started
+        learned_started = time.monotonic()
+        with torch.inference_mode():
+            embedding = clap_embedding(clap, baseline)
+            quality = pq_score(pq, baseline)
+        if np.max(np.abs(embedding - previous_embedding)) > 1e-7 or abs(quality - previous["pq"]) > 1e-5:
+            raise ValueError("Co-resident learned metrics differ from B1")
+        for name in ("mel_ssim", "mr_stft", "lsd", "si_sdr"):
+            if abs(paired[name] - previous[name]) > 1e-7:
+                raise ValueError("Preflight paired metric differs from B1")
+        metric_records.append({"repetition": repetition, "paired_seconds": paired_seconds,
+                               "learned_seconds": time.monotonic() - learned_started,
+                               "seconds": time.monotonic() - metric_started,
+                               "metrics": {**paired, "pq": quality}})
+    resident_records = []
+    for point in spec["points"]:
+        output, timing = model.infer(audio, row["prompt"], point["config"], input_sha)
+        if array_file_hash(output) != sha(args.out / f"{point['run_id']}.npy"):
+            raise ValueError("Metric model residency changes inference output")
+        resident_records.append({"run_id": point["run_id"], "config": point["config"], "timing": timing})
     write_json(args.out / "summary.json", {"utc": now(), "status": "passed",
                "worker": args.worker, "device": torch.cuda.get_device_name(0),
                "row_id": row["id"], "spec_sha256": sha(args.spec), "cache_warm_seconds": warm_seconds,
@@ -92,7 +106,8 @@ def main(args):
                "cached_and_disk_reloaded_outputs_match": True, "co_resident_metrics_passed": True,
                "clap_max_absolute_error": float(np.max(np.abs(embedding - previous_embedding))),
                "pq_absolute_error": abs(quality - previous["pq"]), "points": records,
-               "metric_seconds": time.monotonic() - metric_started,
+               "metric_seconds": metric_records[0]["seconds"], "metric_repetitions": metric_records,
+               "inference_with_metrics_resident": resident_records,
                "wall_seconds": time.monotonic() - started})
 
 
@@ -104,4 +119,5 @@ if __name__ == "__main__":
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--metric-assets", type=Path, required=True)
     parser.add_argument("--worker", type=int, choices=(0, 1), required=True)
+    parser.add_argument("--metric-repetitions", type=int, default=1)
     main(parser.parse_args())

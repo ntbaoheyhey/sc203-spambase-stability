@@ -51,7 +51,8 @@ def verify(root, active):
                 audio = np.load(path, allow_pickle=False)
                 if audio.shape != (2, SAMPLES) or audio.dtype != np.float32 or not np.isfinite(audio).all():
                     raise ValueError("Invalid preflight output")
-        result.update(kind="preflight", summaries=summaries, checks=8)
+        result.update(kind="preflight", summaries=summaries,
+                      checks=sum(len(summary["points"]) for summary in summaries))
     else:
         spec = read_json(root / "b2/sweep-spec.json")
         if sha(root / "b2/sweep-spec.json") != build["spec_sha256"]:
