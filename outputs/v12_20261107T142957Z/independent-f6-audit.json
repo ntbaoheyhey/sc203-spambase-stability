@@ -1,0 +1,107 @@
+{
+  "utc": "2026-11-07T14:32:15.855789+00:00",
+  "status": "PASS",
+  "source": {
+    "path": "outputs/v11_20261107T134644Z/figures/F6_spectra.csv",
+    "sha256": "6937da3ca655d08e56d3b3e7edb0d4fe9b4f7c7b3f412f35ba3c09329a4827f2"
+  },
+  "checks": [
+    {
+      "source_id": "1332993",
+      "method": "Copy",
+      "count": 1025,
+      "max_abs_db_error": 0.0
+    },
+    {
+      "source_id": "1332993",
+      "method": "Model",
+      "count": 1025,
+      "max_abs_db_error": 0.0
+    },
+    {
+      "source_id": "1332993",
+      "method": "ARM",
+      "count": 1025,
+      "max_abs_db_error": 0.0
+    },
+    {
+      "source_id": "1440382",
+      "method": "Copy",
+      "count": 1025,
+      "max_abs_db_error": 0.0
+    },
+    {
+      "source_id": "1440382",
+      "method": "Model",
+      "count": 1025,
+      "max_abs_db_error": 0.0
+    },
+    {
+      "source_id": "1440382",
+      "method": "ARM",
+      "count": 1025,
+      "max_abs_db_error": 0.0
+    },
+    {
+      "source_id": "1745750",
+      "method": "Copy",
+      "count": 1025,
+      "max_abs_db_error": 0.0
+    },
+    {
+      "source_id": "1745750",
+      "method": "Model",
+      "count": 1025,
+      "max_abs_db_error": 0.0
+    },
+    {
+      "source_id": "1745750",
+      "method": "ARM",
+      "count": 1025,
+      "max_abs_db_error": 0.0
+    }
+  ],
+  "fraction": 1,
+  "tolerance": 1e-10,
+  "waveform_hashes": [
+    {
+      "path": "outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/audio/1332993_deg3/input.flac",
+      "sha256": "8a494cfaee92e4fa83c7b4d9e0407c6fc7f6fb5e69c592cf2f7f675dd19bd67c"
+    },
+    {
+      "path": "outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/baseline/1332993_deg3/audio.npy",
+      "sha256": "fa11d632bfee03c1c4fedd8a41c60c2007bfdce79503422c01ab64b625158da3"
+    },
+    {
+      "path": "outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/audio/1440382_deg1/input.flac",
+      "sha256": "3850a7f9528a8efe120974cea82b1dfccf8b57e681c8bbbde6905a38a7dc9310"
+    },
+    {
+      "path": "outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/baseline/1440382_deg1/audio.npy",
+      "sha256": "0828b8939a10bd4ab7f409cf313e9c44cc328e955cad1f90d9c3877373f8c519"
+    },
+    {
+      "path": "outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/audio/1745750_deg4/input.flac",
+      "sha256": "989ec1d9b2a2768c367a9b97e49e0a77601a2bbed7614b1dddcc2b3ab6f1116f"
+    },
+    {
+      "path": "outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/baseline/1745750_deg4/audio.npy",
+      "sha256": "cf0b3de47387cc383b0d0a23c26a79441a953870d8aea5011aef3f7f3d53c687"
+    }
+  ],
+  "method": "explicit frame FFT Welch independent of scipy.signal.welch; same float32 recipe",
+  "previous_checks": [
+    {
+      "path": "outputs/v11_20261107T134644Z/independent-audit.json",
+      "sha256": "c4f42ff1cdc9d213f0b5e8caf0e445e7c214edee6d6e895d391906f4cc9aa88b"
+    },
+    {
+      "path": "outputs/v11_20261107T134644Z/final-local-audit.json",
+      "sha256": "2fbe5367d873d7317d36e470b09fef399ef138052bc27bc74c08ae1c5d607ffc"
+    }
+  ],
+  "limits": [
+    "learned PQ/CLAP scores are cache based; no independent model rescore",
+    "P13 cannot claim every phase model-level verification"
+  ]
+}

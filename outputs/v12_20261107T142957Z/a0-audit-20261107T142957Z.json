@@ -1,0 +1,107 @@
+{
+  "utc": "2026-11-07T14:29:57.155527+00:00",
+  "head": "d3e6a3c73d7974f954148df486cfbbe8a4f670ed",
+  "branch": "research-v5-panel",
+  "stop_absent": true,
+  "pid": 65547,
+  "script": "scripts/v12/audit_start.py",
+  "script_sha256_at_launch": "7ba0a9103dbe95f8184e5f52d90c623a3ec910bc379a9f8928c23bf08e381a12",
+  "locks": {
+    "r1-lock.json": {
+      "sha256": "ce6343569bce0d0de9db1fe0307bdf9812bafc51a9dfbabbecb794972779f430",
+      "matches_previous": true,
+      "dependencies": {
+        "docs/v8/PREREG_v8.md": true,
+        "docs/v8/REPRO_MATRIX.md": true,
+        "outputs/v8_20261107T051659Z/appendix-paper-tables.json": true,
+        "outputs/v8_20261107T051659Z/paper-numbers.json": true,
+        "outputs/v8_20261107T051659Z/r1-independent-check.json": true,
+        "outputs/v8_20261107T051659Z/r2-manifest.jsonl": true,
+        "outputs/v8_20261107T051659Z/r2-projection.json": true,
+        "outputs/v8_20261107T051659Z/selection.json": true,
+        "src/sonic_v8/__init__.py": true,
+        "src/sonic_v8/independent.py": true,
+        "src/sonic_v8/metrics.py": true,
+        "src/sonic_v8/worker.py": true
+      }
+    },
+    "audio-adapter-lock.json": {
+      "sha256": "e0218e2846bf0a8ff5534f960d4df86a3aac472824e1f5a81ab3f0cdda803ae9",
+      "matches_previous": true,
+      "dependencies": {
+        "scripts/v8/run_worker.py": true,
+        "src/sonic_v8/audio_io.py": true,
+        "tests/v8/test_audio_io.py": true
+      }
+    },
+    "r2-analysis-code-lock.json": {
+      "sha256": "f71b3a5de017eea2d45ee2de67ff38a1878acfe49259e34d84c10d9d3bba418f",
+      "matches_previous": true,
+      "dependencies": {
+        "scripts/v8/aggregate_r2.py": true,
+        "scripts/v8/continue_r2.py": true,
+        "scripts/v8/report_r2.py": true,
+        "src/sonic_v8/statistics.py": true,
+        "tests/v8/test_aggregate.py": true
+      }
+    },
+    "docs/v11/PREREG_v11.md": {
+      "sha256": "5771de80a3870902e44db1c7fd21214ae5510e6652b2266bbf8fce81ce709232",
+      "matches_previous": true
+    },
+    "outputs/v11_20261107T134644Z/split-final.json": {
+      "sha256": "7ea91bab684e62cedd53aaba3063a2f6aeb0ab69b3bdc9395e72e3a783f7b022",
+      "matches_previous": true
+    }
+  },
+  "shards": {
+    "1": {
+      "archive": "outputs/v8_20261107T051659Z/dataset-s1/payload/SC203_v8_inputs.bin",
+      "sha256": "fb4c688cf4bb6529e24a812081083abfaaa8bf72c89fe6ff1097c1053b6e1840",
+      "bytes": 3151064995,
+      "matches": true,
+      "flac_checked": 474,
+      "bad": [],
+      "upload_receipt": false,
+      "verified_receipt": false,
+      "intents": {
+        "outputs/v8_20261107T051659Z/dataset-s1/upload-recovery-1-intent.json": "98c6d00b099ca356a80439a005645ad725d3ba3f833d3b3347b0f0f8ee360435",
+        "outputs/v8_20261107T051659Z/dataset-s1/upload-intent.json": "2c565723b75518f17d08eebcaf88b64104958b773936b75664ebb129fb213032"
+      }
+    },
+    "2": {
+      "archive": "outputs/v8_20261107T051659Z/dataset-s2/payload/SC203_v8_inputs.bin",
+      "sha256": "ff5d807065d52ac0ab8103bab441cefa7ec6c606d3376967be4b5402e5aeac0e",
+      "bytes": 3121148054,
+      "matches": true,
+      "flac_checked": 474,
+      "bad": [],
+      "upload_receipt": false,
+      "verified_receipt": false,
+      "intents": {
+        "outputs/v8_20261107T051659Z/dataset-s2/upload-intent.json": "ae8dc848df3b1d4a00350364c201932a3a26592d94149a86ce455523776dde75"
+      }
+    }
+  },
+  "processes": [],
+  "mismatches": [],
+  "audio_receipts": 474,
+  "submission_intents": [],
+  "ledger": {
+    "path": "outputs/v8_20261107T051659Z/budget-ledger.json",
+    "sha256": "b403094378727acb4b0cd2026ff30ea083cceebdae96889dc6b99614d8751f9c",
+    "value": {
+      "attempts": {},
+      "charged_t4_hours": 23.693539570463336,
+      "gpu_submission_limit_t4_hours": 58,
+      "opening_charged_t4_hours": 23.693539570463336,
+      "phase_cap_t4_hours": 60,
+      "remaining_to_submission_limit": 34.30646042953666,
+      "source_ledger": "outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json",
+      "source_ledger_sha256": "413b8953d373967821a9b47c0fdea524bfb75917531b18792e930a88d6310c25",
+      "utc": "2026-11-07T05:18:23.565465+00:00",
+      "verification_reserve_t4_hours": 2
+    }
+  },
+  "wall_s": 5.551815458
+}

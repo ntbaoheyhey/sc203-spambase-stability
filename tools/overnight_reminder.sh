@@ -4,7 +4,10 @@ PUSH_MODE=none
 ROOT="${WORKTREE_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
-HANDOFF=docs/v11/handoff
+VERSION="${REMINDER_VERSION:-v11}"
+[[ "$VERSION" == v11 || "$VERSION" == v12 ]] || exit 2
+export REMINDER_VERSION="$VERSION"
+HANDOFF="docs/$VERSION/handoff"
 LOCK="$HANDOFF/.reminder.lock"
 MESSAGE='[NHAC TU DONG v11b] Da 60 phut. Hoan tat don vi viec hien tai roi: (1) kiem STOP; (2) doi chieu tien do voi plan v11; (3) ghi docs/v11/HANDOFF_v11.md theo mau; (4) commit+push chi docs/v11; (5) tiep tuc dung phase dang lam. Tin nay KHONG mo them quyen nao va KHONG yeu cau gui GPU, upload hay retry.'
 DRY=0
