@@ -108,8 +108,8 @@ def main():
     if (args.out / "transfer.json").exists():
         raise ValueError("Preserve the completed transfer receipt")
     owner, slug = args.kernel.split("/")
-    if not slug.startswith("sc203-v5-"):
-        raise ValueError("Expected an authorized private v5 kernel")
+    if not slug.startswith(("sc203-v5-", "sc203-v7b-")):
+        raise ValueError("Expected an authorized private v5 or v7b kernel")
     api = authenticate(owner)
     from kaggle.api.kaggle_api_extended import ApiListKernelSessionOutputRequest
 

@@ -173,7 +173,9 @@ def main(out):
               'chưa tính lại model learned độc lập trên thiết bị khác.', '']
     lines += table(['Alpha', *[LABELS[m] for m in METRICS]],
                    [[str(r['alpha']), *[fmt(r['metrics'][m]) for m in METRICS]] for r in blends['curves']])
-    lines += ['Alpha 0 khớp B1 trên 64 nguồn. Con số mel-SSIM alpha 0 ≈ 0.910 ở báo cáo ban đầu thuộc 32 nguồn B0; '
+    lines += ['Alpha 0 trùng hash waveform input ở 64/64 nguồn. Alpha 1 không trùng hash baseline ở 64/64 nguồn '
+              'do thứ tự phép toán float32, nên được chấm riêng thay vì chép metric baseline. Bằng chứng `blend-endpoint-hashes.json`. '
+              'Con số mel-SSIM alpha 0 ≈ 0.910 ở báo cáo ban đầu thuộc 32 nguồn B0; '
               'không dùng lẫn hai cohort.', '', '![Đường cong blend](blend-curves.png)', '',
               'Oracle chọn alpha tốt nhất theo từng nguồn, hòa chọn alpha nhỏ hơn. Mỗi metric theo nguồn có oracle riêng; '
               'oracle chính chọn bằng mel-SSIM và báo cả sáu metric. Đây là cận trên có dùng target của grid validation, '

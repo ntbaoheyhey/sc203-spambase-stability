@@ -123,6 +123,7 @@ def main(out, font_dir):
     p('Alpha 0 tái dùng copy-input khi waveform trùng; các alpha khác chấm offline với recipe/model pinned. '
       'Công thức float32 giữ giá trị vượt [-1,1]. Alpha 0 = 0,9242 mel-SSIM trên 64 nguồn; '
       '0,910 trong báo cáo trước thuộc cohort B0 32 nguồn.', 'small')
+    p('Alpha 0 trùng hash input 64/64. Alpha 1 khác hash baseline 64/64 do phép toán float32, nên đã chấm riêng.', 'small')
     story.append(PageBreak())
     title('04 / Oracle và nhóm', 'Cận trên validation, chưa phải quy tắc triển khai')
     rows = [[LABELS[METRICS.index(m)], f"{r['own_metric_mean']:.4f}", ', '.join(f'{a}: {n}' for a, n in r['alpha_counts'].items())]

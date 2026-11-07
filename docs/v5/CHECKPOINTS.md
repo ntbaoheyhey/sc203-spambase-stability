@@ -354,3 +354,29 @@ Dự toán sau carry a5 còn 414 clip, 2.064092799 T4-giờ cho B2 và reserve B
 Ngày 07/11/2026. Theo A11, F1 phải hoàn tất và tự kiểm rồi dừng chờ “F1: OK”. A6 đã thu hồi/kiểm: đủ 3264/3264 clip B2. Chi phí a6 `1.456868022821111` T4-giờ, tổng trước blend `23.10377069990778/36`. Ngân sách 36 do người dùng phê duyệt trong chat, nguyên văn và định danh mục hỏi tại A11.
 
 Phân tích validation bổ sung nằm trong `outputs/v7b_20261107T042646Z/`. So sánh 48 điểm với baseline/copy-input có 10.000 bootstrap theo nguồn: 0/48 thắng copy-input ở ít nhất hai metric tham chiếu; thực tế 48 điểm đều có số metric tham chiếu thắng bằng 0. Selection provisional theo quy tắc cũ không có cấu hình đủ điều kiện. Importance và chấm blend đang thực hiện; chưa công bố F1 hoàn tất. Held-out chưa chấm.
+
+
+## F1 v7b hoàn tất — dừng chờ “F1: OK”
+
+Khóa lúc 2026-11-07T04:56:40.115147+00:00. Đã hoàn tất và tự kiểm F1 theo yêu cầu v7b mục 2.7/A11. **Không có cấu hình đủ điều kiện.** Chưa chọn nhánh, chưa thực hiện F2, chưa chấm held-out/B3 hoặc chuẩn bị gói nghe thử. Driver tự chuyển B3 và lịch hằng giờ tiếp tục tắt/PAUSED. Những chỉ dẫn tự nối bước trong lịch sử v5 đã được A11 thay thế.
+
+- B2 đủ **3264/3264** clip, gồm 48 điểm duy nhất và ba baseline repeat trên 64 nguồn validation. A6: 414 clip mới, 1656 giá trị paired tính lại, mel-SSIM sai số tối đa 3.131421810742552e-8; chi phí 1.456868022821111 T4-giờ.
+- So sánh đủ 576 dòng (48 × 2 tham chiếu × 6 metric), 10.000 bootstrap paired theo nguồn. **0/48** điểm thắng copy-input ở ít nhất hai metric tham chiếu; tất cả có số metric tham chiếu thắng bằng 0. Không điểm nào cải thiện quá ngưỡng thực tiễn so với baseline.
+- Importance đủ sáu metric, 1000 bootstrap trial/metric. Tất cả 6000 bootstrap giữ nguyên hash sau adapter JSON-only cho numpy.bool_. fANOVA/PED-ANOVA trùng top-1 **1/6** metric, Spearman importance 0.10–0.60. Biên độ đều vượt ngưỡng nhưng chủ yếu do cấu hình làm xấu metric; không chứng minh có cải thiện. Segment 10/20 s lẫn padding lên 30 s và hard-concat.
+- Blend đủ 384 waveform/1536 paired values. Sai số tối đa mel-SSIM 3.6724476459859545e-8, các metric paired đều trong 1e-7. Learned metric dùng source/model pinned, hash receipt/embedding và aggregate đã kiểm; chưa replay learned model độc lập trên thiết bị khác. Alpha chung tốt nhất theo mel-SSIM/FAD là 0. Oracle mel-SSIM theo nguồn: 60 nguồn chọn alpha 0, bốn nguồn chọn 0.25; mean mel-SSIM 0.9268, chỉ là cận trên validation dùng target.
+- EQ, Dynamics và ba mức suy giảm không có thắng thực tiễn trên bốn metric tham chiếu. Nhóm hẹp punch có PQ thắng (n=8), mud có SI-SDR thắng (n=4), chỉ là thăm dò. Spearman FAD theo nguồn là N/A; PQ/mel-SSIM có delta trái dấu ở 36/64 nguồn.
+- Sai khác a5: macOS ARM 1.9691020003431703e-7; Linux CPU 1.969478035102057e-7; CPU trên host T4 với môi trường đầy đủ khớp cả bốn metric (sai số 0). Receipt mismatch giữ nguyên, dung sai không đổi, chưa phân lập nguyên nhân cấp thư viện/lệnh CPU.
+- Blend charge thêm 0.5897688705555555 T4-giờ. Tổng **23.693539570463336/36**, còn **12.306460429536664** T4-giờ. Ledger đã cộng đúng một lần và projection B2 cập nhật sau blend. Dự toán B3 mới thuộc F2, chưa thực hiện; các con số reserve/ba seed trong projection v5 là lịch sử, không phải thiết kế B3 v7b.
+- 27 kiểm thử statistics/selection/final-analysis/reporting/download/transport đạt. Core audit tính lại lựa chọn, kiểm hash toàn bằng chứng sáu shard, registry 3264 dòng khớp carry; registry bổ sung 384 dòng sạch. PDF bảy trang đã xem đủ, tám tệp nhúng khớp byte với nguồn.
+
+Output: `outputs/v7b_20261107T042646Z`. Gói đầy đủ `F1_PACKAGE.md`, PDF `SC203_v7b_F1.pdf`, bảng `comparisons.csv/json`, các phân tích `importance-consistency.json`, `blends.json`, `subgroups.json`, `correlations.json`, `numerical-a5.json`. Khóa F1 liên kết 271 tệp bổ sung cùng hash các bootstrap/receipt gốc. Ngân sách do người dùng phê duyệt, nguyên văn và định danh câu hỏi ở A11.
+
+| Bằng chứng | SHA256 |
+| --- | --- |
+| F1 lock | 54a6920d0bc34a29d6e7a9631bfe874046a2ddf382f7a6114cd710c6666fdb9e |
+| Manifest bổ sung | dd7fe5ab3d469cfadf8f654bc62075be80f112b56a86814097ae2621af8700ef |
+| PDF F1 | 70911c27ae92c0dc23d014f27adbeeda7598f9a8aa1033a70baf68e93e4fb60b |
+| Registry check F1 | 9f0d8967603ca45f6327908abb4b14177853a23c74973c8d44bf5773cbea57ea |
+| Importance summary | f3efeb7c12b4bda3a503c0e14dd6cce768b3a18077a175e9c52970e8890e885f |
+
+**Điểm dừng bắt buộc:** đợi nhóm trả lời “F1: OK”. Chỉ sau đó lập `docs/v5/GATE.md` và dự toán F2; B3 vẫn cần “F2: OK — chạy B3”. Không khởi động lại collector, inference, driver cũ hoặc lịch tự nối.

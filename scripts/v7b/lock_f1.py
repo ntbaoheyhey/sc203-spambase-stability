@@ -44,6 +44,10 @@ def main(out):
     proof = read_json(out / 'blend-verification.json')
     assert proof['status'] == 'verified' and proof['n_blends'] == 384
     assert sha(evidence / 'summary.json') == proof['summary_sha256']
+    assert sha(folder / 'spec.json') == proof['spec_sha256'] == sha(evidence / 'spec.json')
+    accounting = read_json(folder / 'accounting.json')
+    assert accounting['budget_charged'] and accounting['entry'] == ledger['attempts']['v7b-blend-a1']
+    assert sha(evidence / 'session.json') == accounting['entry']['session_sha256']
     for name, expected in proof['files'].items():
         assert sha(evidence / name) == expected
     for record in read_json(evidence / 'summary.json')['records']:
@@ -67,15 +71,40 @@ def main(out):
     comparisons = read_json(out / 'comparisons.json')
     assert len(comparisons['comparisons']) == 48
     assert comparisons['input_identity']['carry_sha256'] == core['b2_carry_sha256']
+    inputs = read_json(out / 'comparison-inputs.json')
+    method = read_json(out / 'method-lock.json')
+    assert comparisons['input_identity'] == inputs
+    assert sha(method['method']) == method['method_sha256'] == inputs['method_sha256']
+    assert sha(out / 'user-request.md') == method['user_request_sha256']
+    assert sha('scripts/v7b/analyze_f1.py') == inputs['script_sha256']
+    assert sha('src/sonic_panel/v7b_analysis.py') == inputs['statistics_source_sha256']
+    assert sha(ROOT / 'b1/verification.json') == inputs['b1_verification_sha256']
     assert comparisons['n_configurations_winning_at_least_two_reference_metrics'] == 0
+    before = read_json(out / 'importance-serialization-before.json')
+    after = read_json(out / 'importance-serialization-after.json')
+    assert after['bootstrap_files_unchanged'] and after['before_sha256'] == sha(out / 'importance-serialization-before.json')
+    assert after['summary_sha256'] == core['analysis_sha256']
+    for path, expected in before['bootstrap_files'].items():
+        assert sha(path) == expected
+    review = read_json(out / 'pdf-review.json')
+    assert review['status'] == 'passed' and review['all_pages_visually_reviewed']
+    assert review['page_count'] == 7 and review['pdf_sha256'] == sha(out / 'SC203_v7b_F1.pdf')
+    for name, expected in review['attachment_sha256'].items():
+        assert sha(out / name) == expected
+    for name, expected in review['rendered_page_sha256'].items():
+        assert sha(out / name) == expected
     files = {str(path): sha(path) for path in [
         out / name for name in ['comparisons.json', 'comparisons.csv', 'subgroups.json', 'correlations.json',
-                               'blends.json', 'blend-verification.json', 'numerical-a5.json',
+                               'blends.json', 'blend-verification.json', 'blend-endpoint-hashes.json', 'numerical-a5.json',
                                'importance-consistency.json', 'importance-serialization-before.json',
                                'importance-serialization-after.json', 'F1_PACKAGE.md',
                                'blend-curves.png', 'importance-practical.png', 'metric-correlations.png',
-                               'SC203_v7b_F1.pdf', 'pdf-review.json', 'statistics-tests.log']
+                               'SC203_v7b_F1.pdf', 'pdf-review.json', 'statistics-tests.log', 'final-tests.log',
+                               'comparison-inputs.json', 'method-lock.json', 'user-request.md',
+                               'blend-a1/spec.json', 'blend-a1/accounting.json', 'blend-a1/identity-verified.json',
+                               'blend-a1/quota-before.json', 'blend-a1/quota-after.json']
     ]}
+    files.update({str(evidence / name): sha(evidence / name) for name in ['session.json', 'summary.json', 'spec.json']})
     files.update({str(path): sha(path) for path in Path('scripts/v7b').glob('*.py')})
     files.update({str(path): sha(path) for path in [Path('src/sonic_panel/v7b_analysis.py'),
                   Path('docs/v5/F1_METHOD_v7b.md'), Path('docs/v5/AMENDMENTS.md'),
