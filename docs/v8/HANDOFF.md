@@ -28,3 +28,9 @@ Python science: `../../.venv/bin/python`; PYTHONPATH cho metric: `outputs/v5_pan
 Native target mono ở 1125372_deg5 đã có từ dataset, không phải file hỏng. Loader mới chỉ lặp mẫu mono thành L/R trong bộ nhớ; FLAC nguyên byte. Worker/metric/PREREG R1 không sửa; wrapper mới khóa trong `audio-adapter-lock.json`. Ba test adapter/metric và thêm hai test quyết định/FAD đạt; tổng 5 test. Receipt raw/canonical hash lưu rõ. Không thay cohort hoặc score để khớp bài.
 
 Có hai downloader sau resume; đã dừng cả hai trước khi thêm singleton/pacing. HTTP 429 được ghi B3; lượt pacing thứ hai đang tiến triển. Các log lỗi cũ giữ nguyên, có traceback đường dẫn tuyệt đối; khi đóng gói chỉ xuất bản bản log đã redact kèm hash nguồn, không ghi đè log gốc. Không đưa token/signed URL vào file.
+
+## Snapshot tiếp tục 05:57 UTC ngày 07/11
+
+Driver R2 duy nhất PID 89271, session 72424, log `continue-r2.log`; chờ upload s1 hoàn tất và helper đóng receipt, rồi tự submit/collect/replay/verify từng shard theo gate. Helper s2 PID 89193, session 97069, log `prepare-shard2.log`; chỉ chuẩn bị dữ liệu, không gửi GPU. Không khởi động driver/helper thứ hai. Downloader 85139 và uploader s1 88263 vẫn chạy tại snapshot. Đã commit/push R1/runner `d4a4776`.
+
+Đã thêm `aggregate_r2.py` (bootstrap 10000 có resume, --only-fad cho từng nhóm/recipe), `report_r2.py` (chỉ dùng aggregate đã công nhận và áp F bảo thủ khi >=2 bảng chưa giải thích), thêm hai test; tổng bảy test đạt. Khóa mã ở `r2-analysis-code-lock.json`. Sau hai shard verified, chạy sáu tác vụ FAD riêng (tối đa hai process CPU), sau đó aggregate đầy đủ và report. Driver không tự chạy R3/R4; agent phải nối sau khi kiểm report/gate.

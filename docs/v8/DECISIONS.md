@@ -1,5 +1,9 @@
 # Quyết định tự động v8-AUTO
 
+## D5 — tự nối R2 có khóa singleton và kiểm độc lập
+
+07/11/2026, 05:57 UTC. Theo mục 2, H1/H2/H7 và A/B/C, driver chỉ gửi GPU sau dataset private đã kiểm; không gửi lại khi có submission-intent. Mỗi shard được thu hồi, hạch toán đúng một lần, replay CPU và kiểm FAD trước shard kế tiếp. Bảy test đạt trước kết quả; nguồn aggregate/report khóa tại `outputs/v8_20261107T051659Z/r2-analysis-code-lock.json`, SHA256 `f71b3a5de017eea2d45ee2de67ff38a1878acfe49259e34d84c10d9d3bba418f`. Không thay PREREG hoặc R1 lock. Bootstrap và ngưỡng phán giữ nguyên.
+
 ## D0 — khởi động theo yêu cầu v8-AUTO
 
 Quy tắc: mở đầu, H1/H2/H3 và mục 2 của yêu cầu mới. Việc gửi prompt là F1: OK và ủy quyền tự chạy R1–R4 trong quy tắc đã khóa. Bằng chứng yêu cầu: outputs/v8_20261107T051659Z/user-request.md, SHA256 2bc74edae5b90bfa2625658142aedff65f0c5f7afdad4a645128362eef49b3a4. Tiếp tục research-v5-panel; không bật lại driver B3 cũ hoặc lịch hằng giờ. Ledger mới kế thừa số đã dùng và SHA256 ledger cũ; giữ nguyên mọi output/lock v5/v7b. Network chỉ phục vụ nguồn khoa học/upstream trong R1/R3, model/dataset revision đã pin, Kaggle private và draft PR #4 được ủy quyền. Ghi từng URL đã truy cập.
