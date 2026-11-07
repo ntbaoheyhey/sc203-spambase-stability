@@ -50,3 +50,16 @@ results/v3/*/main.out
 /outputs/v11_*/paper-build*/*.out
 /outputs/v11_*/paper-build*/*.toc
 /docs/v11/handoff/.reminder.lock
+# v12 transient singleton handles and local listening media
+/outputs/v12_*/.cpu-worker.lock
+/outputs/v12_*/.remote-controller.lock
+/outputs/v12_*/listening/audio/
+/outputs/v12_*/paper-build/*.aux
+/outputs/v12_*/paper-build/*.out
+# Preserve failed raw diagnostic locally; publish only explicitly redacted derivative
+/outputs/v12_20261107T142957Z/tests-complete.log
+
+# v12 final build intermediates and reminder singleton (kept locally)
+/outputs/v12_*/paper-build-final/*.aux
+/outputs/v12_*/paper-build-final/*.out
+/docs/v12/handoff/.reminder.lock

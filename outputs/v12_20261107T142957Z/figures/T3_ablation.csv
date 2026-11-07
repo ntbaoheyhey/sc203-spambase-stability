@@ -1,0 +1,16 @@
+ablation,metric,favorable_delta_vs_final,ci_low,ci_high,threshold,seed_sd_delta,information
+mel_only,mel_ssim,0.0,0.0,0.0,0.02,0.0,within_noise_or_practical_threshold
+mel_only,mr_stft,0.0,0.0,0.0,0.05,0.0,within_noise_or_practical_threshold
+mel_only,lsd,0.0,0.0,0.0,0.5,0.0,within_noise_or_practical_threshold
+mel_only,si_sdr,0.0,0.0,0.0,1.0,0.0,within_noise_or_practical_threshold
+mel_only,pq,0.0,0.0,0.0,0.1,0.0,within_noise_or_practical_threshold
+no_pq,mel_ssim,0.05710906087872085,0.030367832723960007,0.08687913747712722,0.02,0.0,above_practical_and_CI_excludes_zero
+no_pq,mr_stft,0.028799662534207314,-0.015323840068944251,0.07157212251413482,0.05,0.0,within_noise_or_practical_threshold
+no_pq,lsd,0.9494138993419797,0.16327339498889795,1.7323377451626631,0.5,0.0,above_practical_and_CI_excludes_zero
+no_pq,si_sdr,0.38206008049696233,-0.2797493055591745,1.140820241941015,1.0,0.0,within_noise_or_practical_threshold
+no_pq,pq,-0.14469152688980103,-0.22082787342369556,-0.08083227891474964,0.1,0.0,above_practical_and_CI_excludes_zero
+random_alpha,mel_ssim,-0.06349400020770671,-0.08529652223269095,-0.0442248991973393,0.02,0.01685477956661513,above_practical_and_CI_excludes_zero
+random_alpha,mr_stft,-0.020496455837256698,-0.05298223124750381,0.010592116930776437,0.05,0.011094107952446038,within_noise_or_practical_threshold
+random_alpha,lsd,-1.0686727761242547,-1.5982541389274203,-0.5797994948093311,0.5,0.29010581004650543,above_practical_and_CI_excludes_zero
+random_alpha,si_sdr,-1.0545116630648956,-2.8491910374218588,0.09642401717620884,1.0,0.8569419268454761,within_noise_or_practical_threshold
+random_alpha,pq,-0.006892557442188263,-0.024761537238955498,0.00759371109306812,0.1,0.008478350428842386,within_noise_or_practical_threshold

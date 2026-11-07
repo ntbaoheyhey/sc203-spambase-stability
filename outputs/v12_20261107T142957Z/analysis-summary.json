@@ -1,0 +1,93 @@
+{
+  "utc": "2026-11-07T14:52:38.137203+00:00",
+  "scope": "PILOT ONLY, validation selection bias; not held-out",
+  "bootstrap_sources": 10000,
+  "seed": 11203,
+  "final_seeds": 10,
+  "sources": 64,
+  "statistics_family_size": 10,
+  "pareto_success_pilot_criterion": false,
+  "heldout_success": "NA: R2 blocked, no test read or FROZEN_SELECTION",
+  "gate_P1_full": "NA: R2 blocked; band PQ absent",
+  "headroom": [
+    {
+      "metric": "mel_ssim",
+      "headroom": -0.0964509531115153,
+      "ci_low": -0.12890723435426976,
+      "ci_high": -0.06481072421006166,
+      "threshold": 0.02,
+      "gap_to_target": 1.0000000000000002,
+      "practical_positive": false,
+      "target_note": "SI-SDR target self is infinite; no capped100 treated as exact"
+    },
+    {
+      "metric": "mr_stft",
+      "headroom": 0.03718912473150926,
+      "ci_low": -0.021226937082539577,
+      "ci_high": 0.09611147900638319,
+      "threshold": 0.05,
+      "gap_to_target": 0.9491081646194814,
+      "practical_positive": false,
+      "target_note": "SI-SDR target self is infinite; no capped100 treated as exact"
+    },
+    {
+      "metric": "lsd",
+      "headroom": -0.4993885404074039,
+      "ci_low": -1.368764171183326,
+      "ci_high": 0.362700530779724,
+      "threshold": 0.5,
+      "gap_to_target": 0.9971052650392914,
+      "practical_positive": false,
+      "target_note": "SI-SDR target self is infinite; no capped100 treated as exact"
+    },
+    {
+      "metric": "si_sdr",
+      "headroom": -1.4927427592272107,
+      "ci_low": -4.1264614997423275,
+      "ci_high": 0.3948430456227488,
+      "threshold": 1.0,
+      "gap_to_target": null,
+      "practical_positive": false,
+      "target_note": "SI-SDR target self is infinite; no capped100 treated as exact"
+    },
+    {
+      "metric": "pq",
+      "headroom": 0.050696082413196564,
+      "ci_low": 0.022509712539613248,
+      "ci_high": 0.08027604818344115,
+      "threshold": 0.1,
+      "gap_to_target": 0.5258320198241483,
+      "practical_positive": false,
+      "target_note": "SI-SDR target self is infinite; no capped100 treated as exact"
+    },
+    {
+      "metric": "fad_clap",
+      "headroom": -0.052205387410920845,
+      "ci_low": -0.08421560863671877,
+      "ci_high": -0.031625181879882065,
+      "threshold": 0.0362303667066229,
+      "gap_to_target": 1.0,
+      "practical_positive": false,
+      "target_note": "set-level paired source bootstrap, target self FAD zero"
+    }
+  ],
+  "final_seed_metric_sd": {
+    "mel_ssim": 1.1702778228589004e-16,
+    "mr_stft": 0.0,
+    "lsd": 0.0,
+    "si_sdr": 0.0,
+    "pq": 0.0
+  },
+  "unrun": [
+    "R2",
+    "R3",
+    "R4",
+    "P1-full329",
+    "band oracle4/8/16withPQ",
+    "heldout83"
+  ],
+  "interpretation": "COHORT_DIAGNOSTIC is descriptive, not a causal explanation. PQ predictor is not human listening.",
+  "wall_s": 47.950820250000106,
+  "cpu_s": 43.101212000000004,
+  "t4_hours": 0
+}

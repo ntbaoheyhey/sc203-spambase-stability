@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-07T14:52:24.272602+00:00",
+  "issue": "Combined test collection resolved cached v11 pilot instead of v12; experiment scripts themselves ran in fresh processes correctly",
+  "repair": "test imports isolated in subprocess; no scientific code/output edits, repair1of2",
+  "original_log_sha256": "d099873e078c45b44d48d0731bfd80bd0e67d58b54f4619a5e769e7039434ae0",
+  "original_log_local_only": "outputs/v12_20261107T142957Z/tests-complete.log",
+  "disclosure": "Pytest failure log contains absolute local/system paths. Original preserved locally, excluded from git; redacted derivative committed. This is a deviation from no-absolute-path output rule, not silently erased. No credential exposed.",
+  "redacted_log": "outputs/v12_20261107T142957Z/tests-complete-redacted.log"
+}

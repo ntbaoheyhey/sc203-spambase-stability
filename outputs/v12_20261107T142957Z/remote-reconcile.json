@@ -1,0 +1,72 @@
+{
+  "utc": "2026-11-07T14:40:05.549466+00:00",
+  "account": "aajayagh",
+  "operations": [
+    {
+      "operation": "authenticate",
+      "status": "OK",
+      "verified_username": "aajayagh"
+    },
+    {
+      "operation": "quota_view",
+      "status": "OK",
+      "receipt": {
+        "path": "outputs/v12_20261107T142957Z/quota-aajayagh.json",
+        "sha256": "a2cfaeae1b78817f5fb368426f521cb074045a303729006e097736cd2a85f51e"
+      }
+    },
+    {
+      "operation": "dataset_metadata_s1",
+      "error_type": "RemoteStop",
+      "http_status": 403
+    }
+  ],
+  "http_requests": [
+    {
+      "utc": "2026-11-07T14:40:04.065267+00:00",
+      "operation": "authenticate",
+      "endpoint": "/v1/security.OAuthService/IntrospectToken",
+      "method": "POST",
+      "http_status": 200
+    },
+    {
+      "utc": "2026-11-07T14:40:04.553178+00:00",
+      "operation": "authenticate",
+      "endpoint": "/v1/security.OAuthService/IntrospectToken",
+      "method": "POST",
+      "http_status": 200
+    },
+    {
+      "utc": "2026-11-07T14:40:05.052244+00:00",
+      "operation": "quota_view",
+      "endpoint": "/v1/kernels.KernelsApiService/GetAcceleratorQuotaStatistics",
+      "method": "POST",
+      "http_status": 200
+    },
+    {
+      "utc": "2026-11-07T14:40:05.548186+00:00",
+      "operation": "dataset_metadata_s1",
+      "endpoint": "/v1/datasets.DatasetApiService/GetDatasetMetadata",
+      "method": "POST",
+      "http_status": 403
+    }
+  ],
+  "result": {
+    "whole_R2_budget": {
+      "allowed": false,
+      "reason": "account_cap"
+    },
+    "blocked": true,
+    "operation": "dataset_metadata_s1",
+    "error_type": "RemoteStop",
+    "http_status": 403,
+    "next": "CPU backlog; no further account remote operations"
+  },
+  "retry": false,
+  "new_uploads": 0,
+  "new_submissions": 0,
+  "prereg_commit": {
+    "path": "outputs/v12_20261107T142957Z/prereg-commit.json",
+    "sha256": "52d4c608fb2fda6c97fca69f8b80a45078990fed3c8b80dffc7db980cf7e596f"
+  }
+}

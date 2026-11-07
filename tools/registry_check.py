@@ -8,7 +8,24 @@ def sha(p):
   for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
  return h.hexdigest()
 def check(path):
- rows=[json.loads(l) for l in P(path).read_text().splitlines() if l];ids=set();errors=[]
+ lines=[l for l in P(path).read_text().splitlines() if l];rows=[json.loads(l) for l in lines];ids=set();errors=[]
+ # Explicit append-only schema corrections may fill only a missing kind.
+ # Original JSONL bytes and experiment values remain untouched.
+ amendments={}
+ for row in rows:
+  for fix in row.get('parameters',{}).get('schema_corrections',[]):
+   target=fix.get('run_id');fields=fix.get('fields',{})
+   if target in amendments or set(fields)!={'kind'} or fields['kind'] not in {'stat','figure','ablation','hpo_trial','metric','inference','train'}:
+    errors.append(['correction','invalid_or_duplicate',target]);continue
+   amendments[target]=fix
+ for n,r in enumerate(rows):
+  fix=amendments.get(r.get('run_id'))
+  if fix:
+   if 'kind' in r or hashlib.sha256(lines[n].encode()).hexdigest()!=fix.get('original_line_sha256'):
+    errors.append(['correction','target_not_missing_or_hash_mismatch',r.get('run_id')]);continue
+   r.update(fix['fields'])
+ for target in amendments:
+  if not any(r.get('run_id')==target for r in rows):errors.append(['correction','unknown_target',target])
  for n,r in enumerate(rows,1):
   if REQUIRED-r.keys():errors.append([n,'missing fields',sorted(REQUIRED-r.keys())])
   rid=r.get('run_id')
