@@ -18,3 +18,7 @@ Package push/PR body/cleanup đã xác minh, nhóm tuân thủ vận hành sau d
 ## Continuation
 
 P13 vẫnFAIL vìCLAP vượt tolerance,dù predictor/waveform/PQ đạt. V8 chuyểnFAIL: lần dừngtrước chưa hếtviệcCPU hợp lệ. Khôngxóa lịch sử bằng việc chạytiếp. 38PASS/4FAIL/5NA; hardrulecap vẫn3/10. Receipt trong AUDIT_CONTINUATION.md.
+
+## Đính chính sau đối chiếu registry
+
+Các bảng điểm trước là lịch sử. Delivery phát hiện dòng 257 hash claims không khớp vì phụ lục nối tại commit62edca1. **S8 FAIL, 37 PASS / 5 FAIL / 5 NA**, tổng tối đa vẫn **3/10**. Không còn dùng nhãn registry sạch cho trạng thái hiện tại. Bằng chứng `handoff/REGISTRY_H9_20261107T153359Z.json`; không sửa hash hoặc chạy lại nhánh đã dừng.

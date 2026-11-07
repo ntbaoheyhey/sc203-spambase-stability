@@ -8,9 +8,9 @@
 6. Hash file và PCM của 948 FLAC / 474 nguồn khớp; không trùng chính xác khác nguồn/split; chưa loại near-duplicate.
 7. GPU: aajayagh 22,236672; lquangnhtt 1,456868 lịch sử; tổng 23,693540/60, gate 58. GPU mới: 0.
 8. Còn 36,306460 tới trần, 34,306460 tới gate; riêng aajayagh còn 6,763328 < 7 cần cho R2. Chưa có tên account thứ hai.
-9. Acceptance: **38 PASS / 4 FAIL / 5 NA**. S1, P3, P13, V8 FAIL; V8 sửa từ PASS vì lần dừng trước còn việc CPU hợp lệ.
-10. Registry 271 dòng sạch; PDF 6 trang thêm audit, giữ 5 trang số liệu cũ. CPU đo được 0,135121 giờ, chưa gồm toàn phiên.
-11. Phần CPU hợp lệ đã xử lý; full/test vẫn bị chặn. Push, PR và cleanup được ghi bằng receipt delivery riêng.
+9. Acceptance hiện tại: **37 PASS / 5 FAIL / 5 NA**. S1, S8, P3, P13, V8 FAIL; S8 mới FAIL do hash claims.
+10. Registry 271 dòng, **FAIL dòng 257**; PDF 6 trang giữ nguyên. CPU đo được 0,135121 giờ, chưa gồm toàn phiên.
+11. Không dùng Docker cho các audit CPU. R2/full/test, CLAP và registry đang bị chặn; delivery có receipt riêng.
 12. **Một câu hỏi để mở nhánh bị chặn:** quyền dataset ref cũ và quota hợp lệ cho toàn R2 đã được xử lý xong chưa?
 
 ## Đã xác minh
@@ -21,7 +21,7 @@
 - clap: `outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-clap-blocker.json`, SHA256 `2e71014cc1c130d134c2131e3d317a6672f339dcbe13c875ed1e67b1c771b161`.
 - identity: `outputs/v12_20261107T142957Z/continuation-20261107T151020Z/audio-identity-repair1/audio-identity-audit.json`, SHA256 `a86cac552ef64514a912802bf8de40595b0de9c15f7d790eb5ca474825a4583c`.
 - integrity: `outputs/v12_20261107T142957Z/continuation-20261107T151020Z/current-integrity.json`, SHA256 `8a62d58e2ee901f4e4700c62628aa957938f34a278e7da829a8207bf911a9e68`.
-- registry: `outputs/v12_20261107T142957Z/continuation-20261107T151020Z/registry-continuation.json`, SHA256 `30504f6bebcf8302704b33fa52b206d0dcbb22ae6a404251c28c1c989edcf0f8`.
+- Registry sạch ở receipt lịch sử `outputs/v12_20261107T142957Z/continuation-20261107T151020Z/registry-continuation.json`, SHA256 `30504f6bebcf8302704b33fa52b206d0dcbb22ae6a404251c28c1c989edcf0f8`; kết luận này **không còn đúng cho trạng thái hiện tại**, xem kiểm tra delivery bên dưới.
 - failures: `outputs/v12_20261107T142957Z/continuation-20261107T151020Z/failed-attempts-accounting.json`, SHA256 `ceadbae241b5fe6a37cfb41385a10e4cdad3b99ef3598eb78c21ffb8ad4a8b5f`.
 - pdf: `outputs/v12_20261107T142957Z/continuation-20261107T151020Z/paper-addendum/build-receipt.json`, SHA256 `1c93d1a4491019a87572500d9ca62dee5c88a7250c1cfe63212f88e1a71ad63f`.
 - visual: `outputs/v12_20261107T142957Z/continuation-20261107T151020Z/paper-addendum/visual-qa.json`, SHA256 `201178ed4e0fdeddffc3b3d772f454fdefd4dccad4cb27cb07aa926232cc9914`.
@@ -43,4 +43,12 @@
 
 Kết luận “không còn backlog hợp lệ” tại `backlog-closeout.json` lúc 15:03Z là quá sớm. Receipt cũ giữ nguyên; bản này rút lại kết luận đó. V8 FAIL ghi nhận lịch sử dù đã tiếp tục. S1 FAIL về raw log chứa đường dẫn tuyệt đối vẫn giữ; tổng tự chấm tối đa 3/10.
 
-R2 bị H9 (403) và cap tài khoản chặn; CLAP audit đã dừng vì mismatch; full/test phụ thuộc R2. Không còn phép chạy hợp lệ trong backlog theo khóa hiện tại. Dừng theo v12 mục 0 điều 3 sau đóng gói **không đồng nghĩa hoàn tất tái lập**. Chi tiết: BLOCKERS.md và `outputs/v12_20261107T142957Z/continuation-20261107T151020Z/continuation-summary.json`.
+R2 bị H9 (403) và cap tài khoản chặn; CLAP audit đã dừng vì mismatch; full/test phụ thuộc R2. Sau kiểm tra delivery, nhánh registry cũng dừng theo H9 vì hash claims thay đổi. Không còn thí nghiệm hợp lệ trong backlog theo khóa hiện tại; việc bàn giao và báo lỗi vẫn phải hoàn tất. Dừng theo v12 mục 0 điều 3 sau đóng gói **không đồng nghĩa hoàn tất tái lập**. Chi tiết: BLOCKERS.md và `outputs/v12_20261107T142957Z/continuation-20261107T151020Z/continuation-summary.json`.
+
+## Đối chiếu delivery 15:33Z: S8 FAIL
+
+Kiểm mới `handoff/DELIVERY_RECHECK_20261107T153258Z.json` đối chiếu **126 hash đều khớp**, nhưng registry checker báo lỗi dòng 257 (`v12_paper`): `docs/v12/CLAIMS_LEDGER.md` expected `c938a85e9fdce6dc66e019da535670fc6e6f1bcc2736dbf94f7658f5e882646e`, actual `db495fccebee5a3aa9b1ceb2e8206e2ec440691b9dd6c4002e4c6a4aaaa97011`. Git xác minh commit `62edca1` đã nối thêm mục audit vào file được dòng registry cũ ghim hash; bản `1192370` khớp expected. Đây là lỗi đóng gói đã xác định, không phải kết quả khoa học mới.
+
+Receipt `handoff/REGISTRY_H9_20261107T153359Z.json` dừng nhánh registry: không chạy lại checker, không sửa dòng/hash cũ hoặc sửa artefact để đổi FAIL thành PASS. Registry bytes/prefix vẫn giữ. Đã bảo toàn snapshot báo cáo trước sửa; acceptance và PR phải phản ánh 37 PASS / 5 FAIL / 5 NA. 53 test là lần trước, không chạy lại trong delivery.
+
+Snapshot process chỉ có reminder 81952 và caffeinate 81954 thuộc worktree; các Python worktree khác không đụng tới. Không có Docker process quan sát được; launch receipt và lệnh trong REPRODUCIBILITY ghi Python CPU macOS. Không suy ra tình trạng mọi container remote.

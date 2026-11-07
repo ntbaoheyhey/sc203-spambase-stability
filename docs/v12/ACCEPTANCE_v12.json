@@ -1,11 +1,11 @@
 {
-  "utc": "2026-11-07T15:24:37.862026+00:00",
+  "utc": "2026-11-07T15:35:13.825746+00:00",
   "scope": "pilot64 CPU continuation; failed CLAP audit disclosed; R2/full/test unavailable",
   "criteria": [
     {
       "id": "S1",
       "status": "FAIL",
-      "reason": "Raw failed pytest collection log có absolute path local; derivative redact đã track nhưng không xóa vi phạm luật cứng. Không lộ token được phát hiện, không thay số.",
+      "reason": "Raw failed pytest collection log có absolute path local; derivative redact đã track nhưng không xóa vi phạm luật cứng. Không lộ token được phát hiện, không thay số. Delivery phát hiện claims đã thay đổi so với hash ghim; đã dừng theo H9 và giữ bằng chứng.",
       "evidence": [
         {
           "path": "outputs/v12_20261107T142957Z/final-local-audit.json",
@@ -18,6 +18,10 @@
         {
           "path": "docs/v12/handoff/RULE_DEVIATION.json",
           "sha256": "65f66f712f35a72a33a1f8120fb01f60f96d373536d1fbf5299808e047899e8d"
+        },
+        {
+          "path": "docs/v12/handoff/REGISTRY_H9_20261107T153359Z.json",
+          "sha256": "295995fe5d1fe5febcd5996c7c15f7b7062fab4cfe924bc9721ebead54ea303d"
         }
       ]
     },
@@ -105,20 +109,16 @@
     },
     {
       "id": "S8",
-      "status": "PASS",
-      "reason": "Registry271dòng sạch,3failedattemptappend,CPUunknownnull;snapshotmãhashkhớplaunch;prefixcũgiữ. Executorv11thiếuhash vẫn là lịch sử.",
+      "status": "FAIL",
+      "reason": "Registry 271 dòng, lỗi hash claims dòng257. Git xác minh commit62edca1 nối audit sau khi registry ghim bản trước. H9: dừng nhánh, không retry/sửa hash; prefix registry giữ.",
       "evidence": [
         {
-          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/registry-continuation.json",
-          "sha256": "30504f6bebcf8302704b33fa52b206d0dcbb22ae6a404251c28c1c989edcf0f8"
+          "path": "docs/v12/handoff/REGISTRY_H9_20261107T153359Z.json",
+          "sha256": "295995fe5d1fe5febcd5996c7c15f7b7062fab4cfe924bc9721ebead54ea303d"
         },
         {
-          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/failed-attempts-accounting.json",
-          "sha256": "ceadbae241b5fe6a37cfb41385a10e4cdad3b99ef3598eb78c21ffb8ad4a8b5f"
-        },
-        {
-          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/current-integrity.json",
-          "sha256": "8a62d58e2ee901f4e4700c62628aa957938f34a278e7da829a8207bf911a9e68"
+          "path": "docs/v12/handoff/DELIVERY_RECHECK_20261107T153258Z.json",
+          "sha256": "f6bd2c309f1aa3c41d9ff30dc1504e8ade10f5c6446890403b38d8253701f9e4"
         }
       ]
     },
@@ -184,11 +184,11 @@
     {
       "id": "S14",
       "status": "PASS",
-      "reason": "Năm blocker và ba bước tiếp, có dự toán/căn cứ/quyền.",
+      "reason": "Năm blocker hiện tại gồm remote/quota/R2/CLAP/registry; khuyến nghị không mở quyền mới.",
       "evidence": [
         {
           "path": "docs/v12/BLOCKERS.md",
-          "sha256": "81a12cb9bb99b578bc8925000d1906cdd36464551c9a16815f170c2f3600c56c"
+          "sha256": "5331b3091bb4fe23f9aa4251ee08737744cacf26082c70cfc75302d6391878e4"
         },
         {
           "path": "docs/v12/NEXT_EXPERIMENTS.md",
@@ -619,7 +619,7 @@
     {
       "id": "V9",
       "status": "PASS",
-      "reason": "S8attestedprospective;P3chưaR2;P13naycókiểmlearnednhưngCLAPFAIL,nêurõbằngchứngkhôngsửasố.",
+      "reason": "S8 nay FAIL do hash claims, P3 thiếu R2, P13 CLAP FAIL; đều có lý do và bằng chứng, không sửa số.",
       "evidence": [
         {
           "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-clap-blocker.json",
@@ -632,25 +632,39 @@
         {
           "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/registry-continuation.json",
           "sha256": "30504f6bebcf8302704b33fa52b206d0dcbb22ae6a404251c28c1c989edcf0f8"
+        },
+        {
+          "path": "docs/v12/handoff/REGISTRY_H9_20261107T153359Z.json",
+          "sha256": "295995fe5d1fe5febcd5996c7c15f7b7062fab4cfe924bc9721ebead54ea303d"
         }
       ]
     }
   ],
   "counts": {
-    "FAIL": 4,
-    "PASS": 38,
+    "PASS": 37,
+    "FAIL": 5,
     "NA": 5
   },
-  "pending_delivery": [],
+  "pending_delivery": [
+    "Commit/push correction and verify PR body; DONE/cleanup latest reminder."
+  ],
   "overall_hard_rule_status": "FAIL",
   "self_grade_cap": 3,
-  "correction_note": "S1 corrected from premature PASS after reviewing raw local test log; original package snapshot preserved in git.",
+  "correction_note": "S1 corrected from premature PASS after reviewing raw local test log; original package snapshot preserved in git. S8 corrected after final registry check; earlier clean receipt retained as historical.",
   "previous_snapshot": {
-    "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/before-documents/ACCEPTANCE_v12.json",
-    "sha256": "fcb1f6614bb775a048a576461cbd656dc4fe1a2fbb23fc2dedebdc2aa0085906"
+    "path": "docs/v12/handoff/BEFORE_DELIVERY_20261107T153359Z/ACCEPTANCE_v12.json",
+    "sha256": "a6fcc85223074ddadf36c49b887cd5592d7824701e1383a1e92905c3c36e23e4"
   },
   "continuation_summary": {
     "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/continuation-summary.json",
     "sha256": "9f1b8431c9ec0c60153bdc94d8a3e3cfe4eea2163a0b0955edf8948076d083ee"
+  },
+  "delivery_recheck": {
+    "path": "docs/v12/handoff/DELIVERY_RECHECK_20261107T153258Z.json",
+    "sha256": "f6bd2c309f1aa3c41d9ff30dc1504e8ade10f5c6446890403b38d8253701f9e4"
+  },
+  "registry_blocker": {
+    "path": "docs/v12/handoff/REGISTRY_H9_20261107T153359Z.json",
+    "sha256": "295995fe5d1fe5febcd5996c7c15f7b7062fab4cfe924bc9721ebead54ea303d"
   }
 }

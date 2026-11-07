@@ -1,0 +1,656 @@
+{
+  "utc": "2026-11-07T15:24:37.862026+00:00",
+  "scope": "pilot64 CPU continuation; failed CLAP audit disclosed; R2/full/test unavailable",
+  "criteria": [
+    {
+      "id": "S1",
+      "status": "FAIL",
+      "reason": "Raw failed pytest collection log có absolute path local; derivative redact đã track nhưng không xóa vi phạm luật cứng. Không lộ token được phát hiện, không thay số.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/final-local-audit.json",
+          "sha256": "0f80474a4cb1ae48c617d06d2ad1db0ad409aada5dccd779d6f7c6e96da595fa"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/remote-reconcile.json",
+          "sha256": "775cbccd1493a686cd3c0341da11bdba74bb9a9924283a2411fdc84728538b4b"
+        },
+        {
+          "path": "docs/v12/handoff/RULE_DEVIATION.json",
+          "sha256": "65f66f712f35a72a33a1f8120fb01f60f96d373536d1fbf5299808e047899e8d"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "status": "PASS",
+      "reason": "Khối v12 nguyên văn; chỉ aajayagh, tài khoản thứ hai trống.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/run-gate-20261107T142957Z.json",
+          "sha256": "cf4edf4493adf05ae31b6f25cc28084f3f1ab40e76ec4be660c7f305a0ffaf51"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "status": "PASS",
+      "reason": "Trần60/gate58 theo v12; ledger theo account, GPU mới0; whole R2 bị gate riêng chặn.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/compute-accounting.json",
+          "sha256": "98b0c5327aabe287c91263738c64b9f812402e786136adb0883cbd08f3d2f113"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/r2-whole-budget-check.json",
+          "sha256": "c4eb9d5db66c5aa0a84cab19aa8c1ef04eb6f3fe604cd8c72312ff2ab5f4c81b"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "status": "PASS",
+      "reason": "ACTIVE v12, PROPOSED v11 giữ; gate tests PASS.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/gate-amendment-v12-20261107T143140Z.json",
+          "sha256": "b5f99c19831e5bd2e1ab2e5413800f11895a34e580374955db54cda8b2e1f7ff"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/gate-tests-pass.json",
+          "sha256": "49506f99c53cc91bb223fcafafee350610d1ee16229aec240399911541aea872"
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "status": "PASS",
+      "reason": "53 test PASS sau1 sửa import collection; log lỗi gốc giữ local, bản redact lưu.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/tests-complete-repair1.log",
+          "sha256": "8db68502e96f45789646f34c3be02ba32eee952a1fc68bf258893813b1e5eaef"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/test-collection-repair.json",
+          "sha256": "8272b3aa7119f80e0a6bb986274d07c91d0993c0025ef66c9abb9c9307275b24"
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "status": "PASS",
+      "reason": "A0 hash948 FLAC/2archive/3khóa; closeout khóa/intents/ledger không đổi.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/a0-audit-20261107T142957Z.json",
+          "sha256": "e4107910d4b978fa8a8f081b6f00fb273b9be29c80a471d79f7acc0e84451007"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/final-local-audit.json",
+          "sha256": "0f80474a4cb1ae48c617d06d2ad1db0ad409aada5dccd779d6f7c6e96da595fa"
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "status": "PASS",
+      "reason": "s1(c)403; s2(c)không xác định, không gọi sau403; không suy remote từ archive.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/remote-reconcile.json",
+          "sha256": "775cbccd1493a686cd3c0341da11bdba74bb9a9924283a2411fdc84728538b4b"
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "status": "PASS",
+      "reason": "Registry271dòng sạch,3failedattemptappend,CPUunknownnull;snapshotmãhashkhớplaunch;prefixcũgiữ. Executorv11thiếuhash vẫn là lịch sử.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/registry-continuation.json",
+          "sha256": "30504f6bebcf8302704b33fa52b206d0dcbb22ae6a404251c28c1c989edcf0f8"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/failed-attempts-accounting.json",
+          "sha256": "ceadbae241b5fe6a37cfb41385a10e4cdad3b99ef3598eb78c21ffb8ad4a8b5f"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/current-integrity.json",
+          "sha256": "8a62d58e2ee901f4e4700c62628aa957938f34a278e7da829a8207bf911a9e68"
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "status": "NA",
+      "reason": "R2 bị H9/quota chặn; bảng chính R2 không có số mới.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/remote-H9.json",
+          "sha256": "4a3d19b86c681876413f5d74fe28abb203edd4e7922298cdf106de790e02b1a5"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "status": "NA",
+      "reason": "F/R3/R4 cần R2 đủ474; không quyết định từ pilot.",
+      "evidence": [
+        {
+          "path": "docs/v12/DECISIONS.md",
+          "sha256": "5a2d32c5e93b1165d610801c4d9c8944bc56517eaf11d8b23a1ff24814dcc4e6"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "status": "PASS",
+      "reason": "Báo cáo tách xác minh/giả định; không biến pilot thành held-out.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/analysis-summary.json",
+          "sha256": "e8db06fd5842ab2b827f441892757f9d92e5f6b09c1282cec3d4754945c2a127"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "status": "PASS",
+      "reason": "Lệnh/môi trường/seed/commit và launch hash lưu; không replay output cũ.",
+      "evidence": [
+        {
+          "path": "docs/v12/REPRODUCIBILITY.md",
+          "sha256": "52322863674fe3a17f3f5e2f104edc6a690d8b876f055a98131358211f07673d"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/pilot-inputs.json",
+          "sha256": "4459f9f817381e81b3de99fa637bd37a298d392a40a0cde967d15a824fe63eab"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "status": "PASS",
+      "reason": "Tái lập một phần474 dự kiến, chưa R2; kết quả thực tế pilot64.",
+      "evidence": [
+        {
+          "path": "paper/v12/render.tex",
+          "sha256": "ff209968bc3add1e2426847b94c288ea3dfe5819c62266685fa073a8883b135f"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "status": "PASS",
+      "reason": "Năm blocker và ba bước tiếp, có dự toán/căn cứ/quyền.",
+      "evidence": [
+        {
+          "path": "docs/v12/BLOCKERS.md",
+          "sha256": "81a12cb9bb99b578bc8925000d1906cdd36464551c9a16815f170c2f3600c56c"
+        },
+        {
+          "path": "docs/v12/NEXT_EXPERIMENTS.md",
+          "sha256": "c90b6326fdb90f6792147f639b38eb34dec826e1a11fa5211382c89ba26b8ba2"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "status": "PASS",
+      "reason": "Package commit bc0c8fc push đã đối chiếu ls-remote; PR4 body được đọc lại, vẫn open/draft/unmerged; handoff-final commit theo sau.",
+      "evidence": [
+        {
+          "path": "docs/v12/handoff/PUSH_PACKAGE.json",
+          "sha256": "7a23572371bd725a276e383dba03f054e91b26fa978143e5187bbb97dba01911"
+        },
+        {
+          "path": "docs/v12/handoff/PR_UPDATE.json",
+          "sha256": "2b5d6415efd2e023fe29933a6fcf725be380e299fa4106dd521a6fb33efc4147"
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "status": "PASS",
+      "reason": "PREREG v11 và addendum v12 trước R2; không R2 output đọc/tạo.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/prereg-commit.json",
+          "sha256": "52d4c608fb2fda6c97fca69f8b80a45078990fed3c8b80dffc7db980cf7e596f"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "status": "PASS",
+      "reason": "ID split giữ; thêm hashfile+PCM948FLAC: không trùng chính xác khác nguồn/split; chưa loại near-duplicate.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/audio-identity-repair1/audio-identity-audit.json",
+          "sha256": "a86cac552ef64514a912802bf8de40595b0de9c15f7d790eb5ca474825a4583c"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/current-integrity.json",
+          "sha256": "8a62d58e2ee901f4e4700c62628aa957938f34a278e7da829a8207bf911a9e68"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "status": "FAIL",
+      "reason": "P1-full329/bandoracle chưa có R2/PQ band. Pilot có6metric+CI nhưng không thay P1-full.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/analysis-summary.json",
+          "sha256": "e8db06fd5842ab2b827f441892757f9d92e5f6b09c1282cec3d4754945c2a127"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "status": "PASS",
+      "reason": "150 trial M3 G/C đúng addendum; registry đầy đủ; không gọi là full.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/pilot-hpo.json",
+          "sha256": "a66572060abca5f85dc1ab241328626b53d6df518721b4259cea02dcd3387d0d"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/registry-final.json",
+          "sha256": "44e323ab5ed13dec463efd1f8699510ff9748954a7488a0978cb4d8bceddd6c2"
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "status": "PASS",
+      "reason": "Phạm vi pilot: final10seed,3ablation×5seed;6factor NA theo khóa inactive, không dựng hiệu ứng.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/ablation-summary.json",
+          "sha256": "b246fdb465690a43ccd02a904622085af7ae25090789a6e1b357d5336d32680d"
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "status": "PASS",
+      "reason": "M3 fANOVA/PED7metric+200bootstrap; reuse48SonicMaster; báo CV âm/inactive confounding.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/importance-summary.json",
+          "sha256": "432598e202c580ef84a6c313076a20fda006dd3c66b99f056b9abb1438b8c49e"
+        }
+      ]
+    },
+    {
+      "id": "P7",
+      "status": "NA",
+      "reason": "Test83 chưa chấm, không freeze giả; R2 blocked.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/analysis-summary.json",
+          "sha256": "e8db06fd5842ab2b827f441892757f9d92e5f6b09c1282cec3d4754945c2a127"
+        }
+      ]
+    },
+    {
+      "id": "P8",
+      "status": "PASS",
+      "reason": "Bootstrap10000 paired/source,Wilcoxon/Holm10tests,effectCI,10seed; chỉ pilot có selection bias.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/pilot-statistics.csv",
+          "sha256": "20446748ad50ae832111c5fafd33c2adbbfd9fc7a5d5375cfc3b5d8ccfa10794"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/analysis-summary.json",
+          "sha256": "e8db06fd5842ab2b827f441892757f9d92e5f6b09c1282cec3d4754945c2a127"
+        }
+      ]
+    },
+    {
+      "id": "P9",
+      "status": "PASS",
+      "reason": "CSV/hash cho F1–F7+F2b,T1–T5; F7 kiểm độc lập; ô R2/test NA.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/figures-manifest.json",
+          "sha256": "3ceaa81091f1d60dceaf9bf028dcff5bc33b52aeee9c07cc7f610528f653395c"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/pareto-all-systems.json",
+          "sha256": "ec72fb46ce318fe9505fa307eee5eaf5d9e638c2f27c35d0c9008ffe1eafe711"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/all-systems-independent.json",
+          "sha256": "883f81fafbae8486bdfd50d6c9f1297aa8824ae5c98a21c40b270498e060b15b"
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "status": "PASS",
+      "reason": "PDF6trang thêm audit từreceipt,5tranggốcgiữnguyêntext,sốpilotkhôngđổi;visualQAđạt.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/paper-addendum/build-receipt.json",
+          "sha256": "1c93d1a4491019a87572500d9ca62dee5c88a7250c1cfe63212f88e1a71ad63f"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/paper-addendum/visual-qa.json",
+          "sha256": "201178ed4e0fdeddffc3b3d772f454fdefd4dccad4cb27cb07aa926232cc9914"
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "status": "PASS",
+      "reason": "Venue có nguồn hoặc chưa xác minh; không claim sẵn sàng A/A*.",
+      "evidence": [
+        {
+          "path": "docs/v12/VENUES.md",
+          "sha256": "4d0699f0b0bce0aa69de6b01f81425c6c2fc45449d735c81b78ab7a85b0b6895"
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "status": "PASS",
+      "reason": "24cặpA/B ẩn local/blank sheet;48audio hashes kiểm; chưa nghe/gửi.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/listening/manifest.json",
+          "sha256": "a91dcef8f511a97b9522d449f19fcbb4ded369e134c2229c938fc987a24a02cd"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/independent-audit.json",
+          "sha256": "a6ca4ec07fd5429646df676241a1e49320d42cc063203495d0e911991f1c2bec"
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "status": "FAIL",
+      "reason": "Đã kiểm độc lập predictor39lượt,112metricPCM,28PQđạt. CLAP sai lệch0.000107280921027>1e-4 ởmẫu2; dừng,khôngretry/nới ngưỡng. Fit/toán tử vẫn chung thư viện.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/predictor-audit.json",
+          "sha256": "d12ba129ac12847733d23bc8439c16f57dca8d11c63ac477ac59cc93df2e3159"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/waveform-audit.json",
+          "sha256": "70c9f949d5d81bf8d10536c5ce8e14aad564c3e179100388610db6af78ae5dbe"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-pq-repair1/learned-pq-audit.json",
+          "sha256": "8bfc3f407a623297cbf119a26dfcc6bf79d76d7321c7880713ff5fb078ccc14d"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-clap-blocker.json",
+          "sha256": "2e71014cc1c130d134c2131e3d317a6672f339dcbe13c875ed1e67b1c771b161"
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "status": "PASS",
+      "reason": "Ba đề xuất có chi phí/căn cứ; nghe thử NEEDS_HUMAN chưa tuyển.",
+      "evidence": [
+        {
+          "path": "docs/v12/NEXT_EXPERIMENTS.md",
+          "sha256": "c90b6326fdb90f6792147f639b38eb34dec826e1a11fa5211382c89ba26b8ba2"
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "status": "PASS",
+      "reason": "L2 bổ sung10full/7recent,Q6–Q9,ma trận; v11 đa số abstract, đã nói rõ.",
+      "evidence": [
+        {
+          "path": "docs/v12/LIT_REVIEW_v12.md",
+          "sha256": "3fceed8bba7484f088bf5e12881fe306dd1aa67b15e76507661b9ffb0030da3e"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/literature-manifest.json",
+          "sha256": "7fdbc27d46a3ab7fdcedeaf10e885b3137a96c80466f34566ee1a5038a754027"
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "status": "PASS",
+      "reason": "Không tuyên bố cải thiện khi không đạt Pareto/held-out; không đổi ngưỡng.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/analysis-summary.json",
+          "sha256": "e8db06fd5842ab2b827f441892757f9d92e5f6b09c1282cec3d4754945c2a127"
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "status": "PASS",
+      "reason": "Reminder v12 tests PASS; chỉ read/snapshot/handoff.",
+      "evidence": [
+        {
+          "path": "docs/v12/handoff/reminder-tests.json",
+          "sha256": "9e7d9b8633558d98a4bc88760d0d477f0a14c65abfb41adb8948a70ff36af197"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "status": "PASS",
+      "reason": "PUSH_MODE none; không bơm chat do kênh chưa kiểm đủ.",
+      "evidence": [
+        {
+          "path": "docs/v11/handoff/PUSH_CHANNEL_TEST.md",
+          "sha256": "29c14732318286e0d56085371cb2bacd29da8ae148e460e2ef8aa215a1c34853"
+        },
+        {
+          "path": "docs/v12/handoff/reminder-launch-20261107T143037Z.json",
+          "sha256": "1dc32688086b706a75253a57b91171c92970a5313feb48062349029c06322f6d"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "status": "NA",
+      "reason": "Chưa quan sát2chu kỳ60phút; không dùng test --once thay nhịp thật.",
+      "evidence": [
+        {
+          "path": "docs/v12/handoff/reminder-launch-20261107T143037Z.json",
+          "sha256": "1dc32688086b706a75253a57b91171c92970a5313feb48062349029c06322f6d"
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "status": "NA",
+      "reason": "Chưa quan sát chu kỳ45phút thứ hai ở snapshot này.",
+      "evidence": [
+        {
+          "path": "docs/v12/handoff/AUTO_SNAPSHOT_20261107T143037357219Z.md",
+          "sha256": "5e06ebd8f30c6367585492bc48f1d9bf05409ed3d3e61cdee7d7e2bfb6770961"
+        }
+      ]
+    },
+    {
+      "id": "W5",
+      "status": "PASS",
+      "reason": "Semantic handoff14:35 và15:03/closeout, khoảng cách dưới60phút; bản cuối được commit/push theo sau.",
+      "evidence": [
+        {
+          "path": "docs/v12/handoff/HANDOFF_20261107T1435Z.md",
+          "sha256": "6d86246083fce5d1e3fb3a8b1aa2e723670c704e613e8b97e376b0d2f5a0606b"
+        }
+      ]
+    },
+    {
+      "id": "W6",
+      "status": "PASS",
+      "reason": "Tests chứng minh phạm vi reminder; không remote/GPU/commit từ script.",
+      "evidence": [
+        {
+          "path": "docs/v12/handoff/reminder-tests.json",
+          "sha256": "9e7d9b8633558d98a4bc88760d0d477f0a14c65abfb41adb8948a70ff36af197"
+        }
+      ]
+    },
+    {
+      "id": "W7",
+      "status": "PASS",
+      "reason": "DONE làm reminder và caffeinate tự thoát; PID65735/65737 vắng, lock được owner dọn, không signal.",
+      "evidence": [
+        {
+          "path": "docs/v12/handoff/CLEANUP.json",
+          "sha256": "63d318ea88f6195cfc5bfdcf9b91b5857facd13948445649e66c3f5f466e325d"
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "status": "PASS",
+      "reason": "Nguồn quyền là nguyên khối user v12.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/run-gate-20261107T142957Z.json",
+          "sha256": "cf4edf4493adf05ae31b6f25cc28084f3f1ab40e76ec4be660c7f305a0ffaf51"
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "status": "PASS",
+      "reason": "Attribution hai account lịch sử,không unattributed; cap riêng29,total58; chỉ aajayagh được mở.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/compute-accounting.json",
+          "sha256": "98b0c5327aabe287c91263738c64b9f812402e786136adb0883cbd08f3d2f113"
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "status": "PASS",
+      "reason": "ACTIVE xác nhận vận hành60/58; amendment giữ PROPOSED và hash/tests.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/gate-amendment-v12-20261107T143140Z.json",
+          "sha256": "b5f99c19831e5bd2e1ab2e5413800f11895a34e580374955db54cda8b2e1f7ff"
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "status": "PASS",
+      "reason": "10nguồn mới full,7recent,Q6–Q9,điểm18+v11non-refutation riêng.",
+      "evidence": [
+        {
+          "path": "docs/v12/LIT_REVIEW_v12.md",
+          "sha256": "3fceed8bba7484f088bf5e12881fe306dd1aa67b15e76507661b9ffb0030da3e"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/literature-manifest.json",
+          "sha256": "7fdbc27d46a3ab7fdcedeaf10e885b3137a96c80466f34566ee1a5038a754027"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "status": "PASS",
+      "reason": "d81e0a0 trước B1; không R2 output được đọc/tạo.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/prereg-commit.json",
+          "sha256": "52d4c608fb2fda6c97fca69f8b80a45078990fed3c8b80dffc7db980cf7e596f"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/remote-reconcile.json",
+          "sha256": "775cbccd1493a686cd3c0341da11bdba74bb9a9924283a2411fdc84728538b4b"
+        }
+      ]
+    },
+    {
+      "id": "V6",
+      "status": "PASS",
+      "reason": "Pilot frontier183hệ thống trên64nguồn; oracle là target-dependent; không lý thuyết/full.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/pareto-all-systems.json",
+          "sha256": "ec72fb46ce318fe9505fa307eee5eaf5d9e638c2f27c35d0c9008ffe1eafe711"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/all-systems-independent.json",
+          "sha256": "883f81fafbae8486bdfd50d6c9f1297aa8824ae5c98a21c40b270498e060b15b"
+        }
+      ]
+    },
+    {
+      "id": "V7",
+      "status": "PASS",
+      "reason": "Không đạt Pareto pilot; test chưa chấm và không claim thành công.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/analysis-summary.json",
+          "sha256": "e8db06fd5842ab2b827f441892757f9d92e5f6b09c1282cec3d4754945c2a127"
+        }
+      ]
+    },
+    {
+      "id": "V8",
+      "status": "FAIL",
+      "reason": "Lầnđónggói15:03khẳngđịnhhếtbacklogquásớm;continuationchứngminhcònviệcCPUđãlàm. Khôngxóalịch sửdừngsớm dùđãtiếptục.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/continuation-summary.json",
+          "sha256": "9f1b8431c9ec0c60153bdc94d8a3e3cfe4eea2163a0b0955edf8948076d083ee"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/resume.json",
+          "sha256": "4b2aebbb97c18d45cb3cafd346e36a50ea8f87b1b602cf4b55e32525705fb6d6"
+        }
+      ]
+    },
+    {
+      "id": "V9",
+      "status": "PASS",
+      "reason": "S8attestedprospective;P3chưaR2;P13naycókiểmlearnednhưngCLAPFAIL,nêurõbằngchứngkhôngsửasố.",
+      "evidence": [
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-clap-blocker.json",
+          "sha256": "2e71014cc1c130d134c2131e3d317a6672f339dcbe13c875ed1e67b1c771b161"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-pq-repair1/learned-pq-audit.json",
+          "sha256": "8bfc3f407a623297cbf119a26dfcc6bf79d76d7321c7880713ff5fb078ccc14d"
+        },
+        {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/registry-continuation.json",
+          "sha256": "30504f6bebcf8302704b33fa52b206d0dcbb22ae6a404251c28c1c989edcf0f8"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "FAIL": 4,
+    "PASS": 38,
+    "NA": 5
+  },
+  "pending_delivery": [],
+  "overall_hard_rule_status": "FAIL",
+  "self_grade_cap": 3,
+  "correction_note": "S1 corrected from premature PASS after reviewing raw local test log; original package snapshot preserved in git.",
+  "previous_snapshot": {
+    "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/before-documents/ACCEPTANCE_v12.json",
+    "sha256": "fcb1f6614bb775a048a576461cbd656dc4fe1a2fbb23fc2dedebdc2aa0085906"
+  },
+  "continuation_summary": {
+    "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/continuation-summary.json",
+    "sha256": "9f1b8431c9ec0c60153bdc94d8a3e3cfe4eea2163a0b0955edf8948076d083ee"
+  }
+}

@@ -28,3 +28,7 @@ P13 vẫn FAIL: CLAP không đạt và chưa đủ5% learned embedding. Kết qu
 ## Chưa làm / giả định
 
 Không R2/R3/R4, P1-full329, bandoracle đầy đủ, fullmethod hoặc test83. Không suy PQ thành đánh giá người nghe; COHORT_DIAGNOSTIC chỉ mô tả. Không khẳng định độc lập toàn bộ solver sklearn hay toán tử mạng. Tổng GPU không tăng; mạng continuation chỉ downloader checkpoint public đã pin và GitHub delivery được phép.
+
+## Đính chính registry lúc delivery
+
+Receipt registry-clean bên trên chỉ là lịch sử trước khi claims ledger được nối phụ lục. Kiểm mới `handoff/DELIVERY_RECHECK_20261107T153258Z.json` báo FAIL dòng 257. Nguyên nhân append tài liệu được Git xác minh trong `handoff/REGISTRY_H9_20261107T153359Z.json`; nhánh dừng, không retry hoặc sửa hash cũ. S8 FAIL; acceptance hiện tại **37 PASS / 5 FAIL / 5 NA**. Số predictor, waveform, PQ, CLAP và identity giữ nguyên.
