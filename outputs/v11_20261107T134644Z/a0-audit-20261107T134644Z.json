@@ -1,0 +1,93 @@
+{
+  "utc": "2026-11-07T13:46:44.372331+00:00",
+  "head": "4c90e9912ca9fe201ba2389f500c60cde9d60f61",
+  "branch": "research-v5-panel",
+  "ancestor_4c90e99": true,
+  "stop_absent": true,
+  "processes": [],
+  "locks": {
+    "r1-lock.json": {
+      "sha256": "ce6343569bce0d0de9db1fe0307bdf9812bafc51a9dfbabbecb794972779f430",
+      "matches_previous": true,
+      "dependencies": {
+        "docs/v8/PREREG_v8.md": true,
+        "docs/v8/REPRO_MATRIX.md": true,
+        "outputs/v8_20261107T051659Z/appendix-paper-tables.json": true,
+        "outputs/v8_20261107T051659Z/paper-numbers.json": true,
+        "outputs/v8_20261107T051659Z/r1-independent-check.json": true,
+        "outputs/v8_20261107T051659Z/r2-manifest.jsonl": true,
+        "outputs/v8_20261107T051659Z/r2-projection.json": true,
+        "outputs/v8_20261107T051659Z/selection.json": true,
+        "src/sonic_v8/__init__.py": true,
+        "src/sonic_v8/independent.py": true,
+        "src/sonic_v8/metrics.py": true,
+        "src/sonic_v8/worker.py": true
+      }
+    },
+    "audio-adapter-lock.json": {
+      "sha256": "e0218e2846bf0a8ff5534f960d4df86a3aac472824e1f5a81ab3f0cdda803ae9",
+      "matches_previous": true,
+      "dependencies": {
+        "scripts/v8/run_worker.py": true,
+        "src/sonic_v8/audio_io.py": true,
+        "tests/v8/test_audio_io.py": true
+      }
+    },
+    "r2-analysis-code-lock.json": {
+      "sha256": "f71b3a5de017eea2d45ee2de67ff38a1878acfe49259e34d84c10d9d3bba418f",
+      "matches_previous": true,
+      "dependencies": {
+        "scripts/v8/aggregate_r2.py": true,
+        "scripts/v8/continue_r2.py": true,
+        "scripts/v8/report_r2.py": true,
+        "src/sonic_v8/statistics.py": true,
+        "tests/v8/test_aggregate.py": true
+      }
+    }
+  },
+  "shards": {
+    "1": {
+      "archive": "outputs/v8_20261107T051659Z/dataset-s1/payload/SC203_v8_inputs.bin",
+      "bytes": 3151064995,
+      "sha256": "fb4c688cf4bb6529e24a812081083abfaaa8bf72c89fe6ff1097c1053b6e1840",
+      "archive_matches": true,
+      "build_matches_intent": true,
+      "flac_checked": 474,
+      "mismatches": [],
+      "upload_receipt_exists": false,
+      "verified_receipt_exists": false
+    },
+    "2": {
+      "archive": "outputs/v8_20261107T051659Z/dataset-s2/payload/SC203_v8_inputs.bin",
+      "bytes": 3121148054,
+      "sha256": "ff5d807065d52ac0ab8103bab441cefa7ec6c606d3376967be4b5402e5aeac0e",
+      "archive_matches": true,
+      "build_matches_intent": true,
+      "flac_checked": 474,
+      "mismatches": [],
+      "upload_receipt_exists": false,
+      "verified_receipt_exists": false
+    }
+  },
+  "mismatches": [],
+  "ledger": {
+    "attempts": {},
+    "charged_t4_hours": 23.693539570463336,
+    "gpu_submission_limit_t4_hours": 58,
+    "opening_charged_t4_hours": 23.693539570463336,
+    "phase_cap_t4_hours": 60,
+    "remaining_to_submission_limit": 34.30646042953666,
+    "source_ledger": "outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json",
+    "source_ledger_sha256": "413b8953d373967821a9b47c0fdea524bfb75917531b18792e930a88d6310c25",
+    "utc": "2026-11-07T05:18:23.565465+00:00",
+    "verification_reserve_t4_hours": 2,
+    "sha256": "b403094378727acb4b0cd2026ff30ea083cceebdae96889dc6b99614d8751f9c",
+    "effective_cap": 36,
+    "effective_gate": 34,
+    "new_gpu_hours": 0
+  },
+  "submission_intents": [],
+  "audio_receipts_count": 474,
+  "remote_state": "chưa xác minh; không gọi API",
+  "wall_s": 5.3170530796051025
+}

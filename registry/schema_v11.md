@@ -1,0 +1,7 @@
+# Registry v11 — index nối registry lịch sử
+
+`registry/runs.jsonl` là index append-only duy nhất cho v11. Trước v11 không có tệp trung tâm này; dữ liệu nằm ở registry từng worker và F1. Dòng `legacy_catalog` trỏ tới registry cũ có hash, không sao chép hay sửa các dòng lịch sử, không giả làm run mới. Các run v11 dùng parent nối với catalog đã tồn tại. Không được ghi lại file để cập nhật trạng thái: append event với run_id mới và parent trỏ event trước.
+
+Mọi dòng có: run_id, parent_run_id, phase, kind, commit_sha, script_sha256_at_launch, device, wall_s, t4_hours, rtf, seed, parameters, split, metrics (path/SHA256), artifacts (path/SHA256), status. UTC và PID/launch receipt được ghi cho run mới. Null của dữ liệu lịch sử nghĩa là chưa được launch-time attestation, không suy từ hash hiện tại. HPO: mỗi trial (kể cả FAIL/PRUNED) có search và estimator_defaults, đặc trưng, seed, training folds, metric recipes, phiên bản thư viện, parent, prediction/metric CSV và hash. Các tham số không áp dụng phải ghi lý do; không gán mặc định của inference cho train CPU.
+
+Trường parameters giữ cả segment_seconds, overlap, padding, steps, guidance, solver, prompt, alpha, bands, feature set, learning rate, epochs, regularization hoặc lý do null. Không có đường dẫn tuyệt đối. `tools/registry_check.py` kiểm trùng ID, parent, trường bắt buộc, hash và path. Catalog import không chứng minh toàn bộ field lịch sử đầy đủ; audit worker cũ vẫn là nguồn chứng cứ gốc.

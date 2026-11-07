@@ -1,0 +1,377 @@
+{
+  "utc": "2026-11-07T13:50:37.066352+00:00",
+  "status": "PROPOSED_NOT_APPLIED",
+  "reason": "người dùng đặt trần 36, dự phòng 2, gate 34; XAC_NHAN_3 trống nên chưa áp dụng",
+  "before": {
+    "cap": 60,
+    "gate": 58,
+    "reserve": 2
+  },
+  "after_proposed": {
+    "cap": 36,
+    "gate": 34,
+    "reserve": 2
+  },
+  "files": {
+    "scripts/v8/audit_registry.py": {
+      "before_sha256": "4a8d6b0bff0b1575c658d96a39de13fbe2d48ea65f05d876a754f8915af6e554",
+      "proposed_after_sha256": "f4ff9609369f5466f0e514173b56567f22ca8c6baa32169d71fc4657dda00801"
+    },
+    "scripts/v8/collect_r2.py": {
+      "before_sha256": "58ec1796e7de0bb52ddb3097d45537a99c986a6a5b4db198be26119b86a8f2d8",
+      "proposed_after_sha256": "2cd1e78d94b8591bad8ce3a319448d9456b3cae889bfdfb22787fc2eea797d1b"
+    },
+    "scripts/v8/continue_r2.py": {
+      "before_sha256": "7d3e6dbb7e1424cc14e754fab3c44b43dbdab2a6b62caf8c07701ce065ffe52c",
+      "proposed_after_sha256": "06e093831ffe7694fd4f78240be3d2529c596f7b2554d9403afe20920eadec34"
+    },
+    "scripts/v8/report_r2.py": {
+      "before_sha256": "a8ff2dbb51622149f922ec0b1005cde22e82e0691f4ccec31db1dcc706771743",
+      "proposed_after_sha256": "21813de04dd4d8705e9dbc90f5279929fc5e518b912fc8d0fbf41129930ca06b"
+    },
+    "scripts/v8/resume_after_upload.py": {
+      "before_sha256": "e6f2bf28a00bf0afa75f2047f8460f09fcfadfd78b3cf70fad3a31f50488918b",
+      "proposed_after_sha256": "8253661a4fe9a3594b34b3197a44e27b711895ede07a213cb1a1964979391123"
+    },
+    "scripts/v8/submit_r2.py": {
+      "before_sha256": "010b35c8e01c4e418ebbb6d43488ee0e79be26a9c520bb9066a255ce55be8013",
+      "proposed_after_sha256": "c4671f9227ae8fbcb638c8b7d3d248c1bbf70b9e48fa68c24865aada4a22066b"
+    },
+    "scripts/v8/verify_r2.py": {
+      "before_sha256": "ee769efc39307a7707a69054d504d8e20f9a11957ddef0c4ed97c53e546bed6c",
+      "proposed_after_sha256": "9a9467116c4d4a83e8ab341591d0cbc4d62849b1309e3aff0c0c04359a863f75"
+    },
+    "outputs/v8_20261107T051659Z/budget-ledger.json": {
+      "before_sha256": "b403094378727acb4b0cd2026ff30ea083cceebdae96889dc6b99614d8751f9c",
+      "proposed_after_sha256": "6af4af25cd55fd5bce9113a537466de2de39a85ee41322168f1dcd775d49d35f"
+    }
+  },
+  "inventory": [
+    {
+      "file": "scripts/v8/aggregate_r2.py",
+      "line": 1,
+      "text": "\"\"\"Aggregate only recognized R2 evidence; resume immutable bootstrap artifacts.\"\"\""
+    },
+    {
+      "file": "scripts/v8/aggregate_r2.py",
+      "line": 190,
+      "text": "                      'gate_F_requires_cause_review': sum(v['level'] == 'không khớp' for v in decisions.values()) >= 2,"
+    },
+    {
+      "file": "scripts/v8/audit_registry.py",
+      "line": 15,
+      "text": "        raise ValueError('Evidence path escapes the v8 output directory')"
+    },
+    {
+      "file": "scripts/v8/audit_registry.py",
+      "line": 110,
+      "text": "    ledger = read_json(out / 'budget-ledger.json')"
+    },
+    {
+      "file": "scripts/v8/audit_registry.py",
+      "line": 113,
+      "text": "    assert ledger['phase_cap_t4_hours'] == 60 and ledger['gpu_submission_limit_t4_hours'] == 58"
+    },
+    {
+      "file": "scripts/v8/audit_registry.py",
+      "line": 114,
+      "text": "    assert ledger['verification_reserve_t4_hours'] == 2 and charged <= 60"
+    },
+    {
+      "file": "scripts/v8/audit_registry.py",
+      "line": 121,
+      "text": "            'ledger_sha256': sha(out / 'budget-ledger.json'), 'gpu_charged_t4_hours': charged}"
+    },
+    {
+      "file": "scripts/v8/collect_r2.py",
+      "line": 21,
+      "text": "    if not (evidence/'session.json').exists():raise ValueError('Missing session evidence; reserve full budget and do not submit another shard')"
+    },
+    {
+      "file": "scripts/v8/collect_r2.py",
+      "line": 36,
+      "text": "    ledger=read_json(OUT/'budget-ledger.json');key=f'r2-s{index}'"
+    },
+    {
+      "file": "scripts/v8/collect_r2.py",
+      "line": 42,
+      "text": "        ledger['remaining_to_submission_limit']=58-ledger['charged_t4_hours'];ledger['utc']=now()"
+    },
+    {
+      "file": "scripts/v8/collect_r2.py",
+      "line": 43,
+      "text": "        write_json(OUT/'budget-ledger.json',ledger)"
+    },
+    {
+      "file": "scripts/v8/continue_analysis.py",
+      "line": 65,
+      "text": "            assert command[0] in ('audit_registry.py', 'aggregate_r2.py', 'report_r2.py')"
+    },
+    {
+      "file": "scripts/v8/continue_analysis.py",
+      "line": 114,
+      "text": "                run_batch([['aggregate_r2.py', '--only-fad', group] for group in GROUPS[start:start + 2]],"
+    },
+    {
+      "file": "scripts/v8/continue_analysis.py",
+      "line": 117,
+      "text": "            run_batch([['aggregate_r2.py']], 'aggregate')"
+    },
+    {
+      "file": "scripts/v8/continue_analysis.py",
+      "line": 120,
+      "text": "        gate_path = OUT / 'r2-gate-F.json'"
+    },
+    {
+      "file": "scripts/v8/continue_analysis.py",
+      "line": 122,
+      "text": "        if not gate_path.exists():"
+    },
+    {
+      "file": "scripts/v8/continue_analysis.py",
+      "line": 125,
+      "text": "        gate = read_json(gate_path)"
+    },
+    {
+      "file": "scripts/v8/continue_analysis.py",
+      "line": 126,
+      "text": "        assert gate['summary_sha256'] == sha(final) and gate['report_sha256'] == sha(report)"
+    },
+    {
+      "file": "scripts/v8/continue_analysis.py",
+      "line": 130,
+      "text": "                             'summary_sha256': sha(final), 'gate_F_sha256': sha(gate_path),"
+    },
+    {
+      "file": "scripts/v8/continue_analysis.py",
+      "line": 133,
+      "text": "        print({'utc': now(), 'status': 'reported_pending_agent_R3_R4', 'decision': gate['decision']}, flush=True)"
+    },
+    {
+      "file": "scripts/v8/continue_r2.py",
+      "line": 29,
+      "text": "    ledger = read_json(OUT / 'budget-ledger.json')"
+    },
+    {
+      "file": "scripts/v8/continue_r2.py",
+      "line": 32,
+      "text": "                                   'phase_cap_t4_hours': 60, 'submission_limit': 58,"
+    },
+    {
+      "file": "scripts/v8/continue_r2.py",
+      "line": 85,
+      "text": "        status('shard_' + str(index) + '_verified', 'next bounded shard' if index == 1 else 'aggregate and judge')"
+    },
+    {
+      "file": "scripts/v8/continue_r2.py",
+      "line": 86,
+      "text": "    print('Both R2 shards verified; aggregate/report still required', flush=True)"
+    },
+    {
+      "file": "scripts/v8/kaggle_run.py",
+      "line": 79,
+      "text": "        save('session.json',{'wall_seconds':wall,'allocated_gpu_count_budget':2,'conservative_t4_hours':2*wall/3600,'hard_timeout_seconds':HARD_SECONDS,'internet_enabled':False})"
+    },
+    {
+      "file": "scripts/v8/lock_r1.py",
+      "line": 37,
+      "text": "write_json(OUT/'r1-lock.json',{'utc':now(),'status':'verified_R1','prereg_sha256':checksum,'files':{str(p):sha(p) for p in files},'gpu_charged_t4_hours':read_json(OUT/'budget-ledger.json')['charged_t4_hours']})"
+    },
+    {
+      "file": "scripts/v8/prepare_r1.py",
+      "line": 18,
+      "text": "    if len(selected)>n: raise ValueError('Budget cannot cover eight sources per attribute')"
+    },
+    {
+      "file": "scripts/v8/prepare_r1.py",
+      "line": 33,
+      "text": "    # Two sessions each reserve 300 s setup; budget includes 25% margin."
+    },
+    {
+      "file": "scripts/v8/report_r2.py",
+      "line": 1,
+      "text": "\"\"\"Write the Vietnamese reproduction report from recognized, hashed aggregates.\"\"\""
+    },
+    {
+      "file": "scripts/v8/report_r2.py",
+      "line": 23,
+      "text": "    ledger = read_json(OUT / 'budget-ledger.json')"
+    },
+    {
+      "file": "scripts/v8/report_r2.py",
+      "line": 35,
+      "text": "    lines += ['', f'R2 tiêu thụ {r2_charge:.6f} T4-giờ; toàn phase {ledger[\"charged_t4_hours\"]:.6f}/60. '"
+    },
+    {
+      "file": "scripts/v8/report_r2.py",
+      "line": 36,
+      "text": "              'Gate gửi GPU 58, giữ 2 giờ dự phòng. Quota Kaggle tách khỏi ngân sách khoa học.', '',"
+    },
+    {
+      "file": "scripts/v8/report_r2.py",
+      "line": 71,
+      "text": "    lines += ['', 'SI-SDR theo recipe v5 capped tại 100 dB; giá trị tự so sánh không phải chất lượng vô hạn. '"
+    },
+    {
+      "file": "scripts/v8/report_r2.py",
+      "line": 108,
+      "text": "    gate = OUT / 'r2-gate-F.json'"
+    },
+    {
+      "file": "scripts/v8/report_r2.py",
+      "line": 109,
+      "text": "    assert not gate.exists()"
+    },
+    {
+      "file": "scripts/v8/report_r2.py",
+      "line": 110,
+      "text": "    write_json(gate, {'utc': now(), 'rule': 'PREREG_v8 F', 'summary_sha256': sha(summary_path),"
+    },
+    {
+      "file": "scripts/v8/report_r2.py",
+      "line": 114,
+      "text": "    print({'report': str(path), 'gate_F': read_json(gate)['decision']}, flush=True)"
+    },
+    {
+      "file": "scripts/v8/resume_after_upload.py",
+      "line": 22,
+      "text": "def check_locks_and_budget():"
+    },
+    {
+      "file": "scripts/v8/resume_after_upload.py",
+      "line": 27,
+      "text": "    ledger = read_json(OUT / 'budget-ledger.json')"
+    },
+    {
+      "file": "scripts/v8/resume_after_upload.py",
+      "line": 28,
+      "text": "    assert ledger['phase_cap_t4_hours'] == 60"
+    },
+    {
+      "file": "scripts/v8/resume_after_upload.py",
+      "line": 29,
+      "text": "    assert ledger['gpu_submission_limit_t4_hours'] == 58"
+    },
+    {
+      "file": "scripts/v8/resume_after_upload.py",
+      "line": 31,
+      "text": "    assert ledger['charged_t4_hours'] < 58"
+    },
+    {
+      "file": "scripts/v8/resume_after_upload.py",
+      "line": 92,
+      "text": "        check_locks_and_budget()"
+    },
+    {
+      "file": "scripts/v8/resume_after_upload.py",
+      "line": 95,
+      "text": "        check_locks_and_budget()"
+    },
+    {
+      "file": "scripts/v8/resume_after_upload.py",
+      "line": 99,
+      "text": "                    'ledger_sha256': sha(OUT / 'budget-ledger.json'),"
+    },
+    {
+      "file": "scripts/v8/resume_after_upload.py",
+      "line": 100,
+      "text": "                    'action': 'invoke sealed singleton driver once; its gates remain mandatory'})"
+    },
+    {
+      "file": "scripts/v8/resume_after_upload.py",
+      "line": 110,
+      "text": "               'next': 'agent must inspect verification, aggregate, apply F and continue R3/R4'}, flush=True)"
+    },
+    {
+      "file": "scripts/v8/submit_r2.py",
+      "line": 1,
+      "text": "\"\"\"Build and submit one bounded R2 shard, with immutable intent and budget gate.\"\"\""
+    },
+    {
+      "file": "scripts/v8/submit_r2.py",
+      "line": 43,
+      "text": "    ledger=read_json(OUT/'budget-ledger.json');spent=ledger['charged_t4_hours'];r2=sum(v['charged_t4_hours'] for k,v in ledger['attempts'].items() if k.startswith('r2-'))"
+    },
+    {
+      "file": "scripts/v8/submit_r2.py",
+      "line": 44,
+      "text": "    assert spent+3.5<=58 and r2+3.5<=7"
+    },
+    {
+      "file": "scripts/v8/submit_r2.py",
+      "line": 47,
+      "text": "        projection=read_json(OUT/'r2-after-s1-projection.json');assert projection['decision']=='within_r2_budget'"
+    },
+    {
+      "file": "scripts/v8/submit_r2.py",
+      "line": 48,
+      "text": "    write_json(folder/'budget-gate.json',{'utc':now(),'ledger_sha256':sha(OUT/'budget-ledger.json'),'charged_t4_hours':spent,'r2_charged_t4_hours':r2,'estimate_before_margin':2.8,'margin':1.25,'estimate_with_margin':3.5,'hard_seconds':6300,'maximum_charge_without_session':3.5,'gate':58,'phase_cap':60,'r2_cap':7,'decision':'within_cap'})"
+    },
+    {
+      "file": "scripts/v8/verify_r2.py",
+      "line": 60,
+      "text": "    ledger=read_json(OUT/'budget-ledger.json')"
+    },
+    {
+      "file": "scripts/v8/verify_r2.py",
+      "line": 77,
+      "text": "        write_json(OUT/'r2-after-s1-projection.json',{'utc':now(),'decision':'within_r2_budget' if projected<=7 and ledger['charged_t4_hours']+estimate<=58 else 'stop_budget','ledger_sha256':sha(OUT/'budget-ledger.json'),'r2_spent':r2,'remaining_sources':237,'estimate_with_margin':estimate,'projected_r2_total':projected,'margin':1.25,'method':'same-sized shard, measured charge including setup and both allocated GPUs'})"
+    },
+    {
+      "file": "scripts/v8/verify_r2.py",
+      "line": 78,
+      "text": "    write_json(OUT/'status.json',{'utc':now(),'stage':'R2','status':f'shard_{index}_verified','gpu_charged_t4_hours':ledger['charged_t4_hours'],'phase_cap_t4_hours':60,'submission_limit':58,'next':'submit bounded shard 2 after budget gate' if index==1 else 'aggregate and judge R2 tables'})"
+    },
+    {
+      "file": "src/sonic_v8/independent.py",
+      "line": 28,
+      "text": "            bands9=[(20,60),(60,250),(250,500),(500,2000),(2000,4000),(4000,6000),(6000,10000),(10000,16000),(16000,20000)]"
+    },
+    {
+      "file": "src/sonic_v8/worker.py",
+      "line": 44,
+      "text": "    write_json(out/'capability.json',{'utc':now(),'device':torch.cuda.get_device_name(0),'packages':{name:importlib.metadata.version(name) for name in ['numpy','scipy','librosa','scikit-image','torch','torchaudio','laion-clap','audiobox-aesthetics','transformers','safetensors']},'metric_manifest_sha256':sha(a.metric_assets/'manifest.json')})"
+    }
+  ],
+  "locks_unchanged": {
+    "outputs/v8_20261107T051659Z/r1-lock.json": {
+      "sha256": "ce6343569bce0d0de9db1fe0307bdf9812bafc51a9dfbabbecb794972779f430",
+      "dependencies": {
+        "docs/v8/PREREG_v8.md": "cd66da6c7ce1a84bd69aa2b4241a78f245636431944633a7855353a2fe37a34a",
+        "docs/v8/REPRO_MATRIX.md": "4d2ce69a22310a365b69f7bfbd81babeec60a44246ff766e5437629cd394deb6",
+        "outputs/v8_20261107T051659Z/appendix-paper-tables.json": "51ac8e716cc8b0dccd36c49f6dac1337a0a31d0dfeeaa347dbfb99becb2315aa",
+        "outputs/v8_20261107T051659Z/paper-numbers.json": "21e27eb994ee2eae095b42726130ec835d45182c58fadaa60218b682b3462732",
+        "outputs/v8_20261107T051659Z/r1-independent-check.json": "8aebf4b0777f352465346de03e58a22d03812f28a373c536051421b8620a315b",
+        "outputs/v8_20261107T051659Z/r2-manifest.jsonl": "4736ff3e05e63f0e246bf2f6d27c22a2ecf2168a1410464e0b398d705df05ca5",
+        "outputs/v8_20261107T051659Z/r2-projection.json": "8cbfd85d3ac2a5d017fd0e989c6bdbe78351f10ac056c80eaa7198b07d1c77e3",
+        "outputs/v8_20261107T051659Z/selection.json": "f88ad9202e62564392dd50e6bf70be6aef688d501b322338fd2ede1ba1b01fff",
+        "src/sonic_v8/__init__.py": "bf20bbccd3476b4c32f14f3c10e8507fe10c55341ba306df1f0789ec9f51aba8",
+        "src/sonic_v8/independent.py": "82e317f26cfb703dd30705e55b3d8d7c59ee2d384cf05cf212b5993f74bc17eb",
+        "src/sonic_v8/metrics.py": "bb9f14e93b2725fc47af4fb301524f399b08e69ec662ae8258aef6f1b9f89ab9",
+        "src/sonic_v8/worker.py": "672bcd632703f31f6d6fb42fde952d0a687b7cef96b0abd8657d1e816ef3b976"
+      }
+    },
+    "outputs/v8_20261107T051659Z/audio-adapter-lock.json": {
+      "sha256": "e0218e2846bf0a8ff5534f960d4df86a3aac472824e1f5a81ab3f0cdda803ae9",
+      "dependencies": {
+        "scripts/v8/run_worker.py": "501748caa85f894cea83ccf7833ad2cf37aec85d71033e1fd74356f03e0ec5bb",
+        "src/sonic_v8/audio_io.py": "05dd36c11e95f3dbc259ae8802c0b2dca359e7ed4444eb528f57b4db7d818393",
+        "tests/v8/test_audio_io.py": "d70fabb398211cc77e43f09dfde06ca7e0b25f68d7262e4042b9584130798944"
+      }
+    },
+    "outputs/v8_20261107T051659Z/r2-analysis-code-lock.json": {
+      "sha256": "f71b3a5de017eea2d45ee2de67ff38a1878acfe49259e34d84c10d9d3bba418f",
+      "dependencies": {
+        "scripts/v8/aggregate_r2.py": "b2388d9561b4653a2d5c793f970fea1d2193b4da8320fff99c6ecfea23f5d54c",
+        "scripts/v8/continue_r2.py": "7d3e6dbb7e1424cc14e754fab3c44b43dbdab2a6b62caf8c07701ce065ffe52c",
+        "scripts/v8/report_r2.py": "a8ff2dbb51622149f922ec0b1005cde22e82e0691f4ccec31db1dcc706771743",
+        "src/sonic_v8/statistics.py": "ba171e392174914e39930a6b2a6a5ae50eafe5274ccc2d4069a8087fb5de92bb",
+        "tests/v8/test_aggregate.py": "a36239bd4d34429dc6f18b3a1153952ecf7791709ae1e0b41296d9b4ede4766f"
+      }
+    }
+  },
+  "patch": "outputs/v11_20261107T134644Z/gate-amendment-PROPOSED.patch",
+  "patch_sha256": "48e16efa1478d7aa4bacb3e65051146883dc6330bda56ff0c2df1651c77f2dec",
+  "dependency_note": "continue_r2/report_r2 are sealed dependencies; future approval requires additive amendment binding proposed hashes, never overwriting old locks",
+  "production_safe_to_launch": false
+}

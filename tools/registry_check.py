@@ -1,0 +1,30 @@
+"""Validate the append-only v11 index of historical registries and new runs."""
+import argparse,hashlib,json,pathlib,re
+P=pathlib.Path
+REQUIRED={'run_id','parent_run_id','phase','kind','commit_sha','script_sha256_at_launch','device','wall_s','t4_hours','rtf','seed','parameters','split','metrics','artifacts','status'}
+def sha(p):
+ h=hashlib.sha256()
+ with P(p).open('rb') as f:
+  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+ return h.hexdigest()
+def check(path):
+ rows=[json.loads(l) for l in P(path).read_text().splitlines() if l];ids=set();errors=[]
+ for n,r in enumerate(rows,1):
+  if REQUIRED-r.keys():errors.append([n,'missing fields',sorted(REQUIRED-r.keys())])
+  rid=r.get('run_id')
+  if rid in ids:errors.append([n,'duplicate id',rid])
+  parent=r.get('parent_run_id')
+  if parent is not None and parent not in ids:errors.append([n,'missing prior parent',parent])
+  ids.add(rid)
+  if r.get('kind')=='hpo_trial' and (not r.get('parameters',{}).get('search') or 'estimator_defaults' not in r.get('parameters',{})):errors.append([n,'incomplete HPO parameters'])
+  for a in r.get('artifacts',[])+r.get('metrics',[]):
+   p=P(a['path'])
+   if p.is_absolute() or '..' in p.parts:errors.append([n,'absolute/escaping path',str(p)]);continue
+   if not p.is_file() or sha(p)!=a['sha256']:errors.append([n,'artifact missing/hash mismatch',str(p)])
+  if re.search(r'/(?:Users|home|kaggle|private|tmp)/',json.dumps(r)):errors.append([n,'absolute path in record'])
+ return {'status':'clean' if not errors else 'FAIL','rows':len(rows),'errors':errors,'registry_sha256':sha(path)}
+if __name__=='__main__':
+ a=argparse.ArgumentParser();a.add_argument('--registry',default='registry/runs.jsonl');a.add_argument('--out');args=a.parse_args();r=check(args.registry)
+ if args.out:
+  with P(args.out).open('x') as f:json.dump(r,f,indent=2);f.write('\n')
+ print(json.dumps(r));raise SystemExit(bool(r['errors']))
