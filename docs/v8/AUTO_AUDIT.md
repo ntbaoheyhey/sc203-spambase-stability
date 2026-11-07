@@ -32,6 +32,7 @@ Mọi quyết định có nhật ký tại `DECISIONS.md`: D0 khởi động; D1
 - Mã quyết định/aggregate: r2-analysis-code-lock.json còn đúng; bảy test v8 đạt lại. Năm test mới xác minh recovery không gửi trùng, kiểm owner inventory nhiều trang, private control và giữ intent.
 - CPU replay R2: 24/474 nguồn đã chọn trước kết quả, seed 8205. **Chưa chạy**; test mã và kiểm hash không thay cho replay metric.
 - Registry audit/analysis orchestration: chín test mới đạt, gồm fixture đủ 474 nguồn/1422 dòng, phát hiện đổi artifact, thiếu/trùng coverage, STOP, lỗi driver, resume và redact log. Mã mới không thay source đã khóa; chưa có registry-check thật vì R2 chưa chạy.
+- Cohort metadata: mỗi row giữ nguyên từ catalog official; 38 ô đếm thuộc tính được tính lại độc lập. `COHORT_DIAGNOSTIC.md` báo sai khác thành phần mẫu, không coi đây là nguyên nhân đã giải thích mismatch hoặc đổi trọng số phán bảng.
 - B2/F1: ta-evidence-inputs.json kiểm lại SHA256/số dòng của 13 registry với registry-check cũ: 3264 dòng sweep và 384 dòng metric bổ sung. Không gọi đây là replay mới.
 - Bootstrap: benchmark trên dữ liệu tổng hợp chỉ ước lượng thời gian CPU; không tạo score hoặc kết luận R2 và không thay số lần bootstrap đã khóa.
 

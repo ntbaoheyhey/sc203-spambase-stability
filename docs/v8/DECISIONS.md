@@ -1,5 +1,9 @@
 # Quyết định tự động v8-AUTO
 
+## D9 — kiểm thành phần cohort trước score R2
+
+07/11/2026, 07:49 UTC. Theo R2 và H4/H6, chỉ so metadata cohort đã khóa với official test và kiểm mỗi row giữ nguyên từ catalog. Receipt `cohort-diagnostic.json` liên kết SHA256 catalog/manifest/selection; 38 ô đếm thuộc tính được tính lại độc lập. Chênh tỷ lệ lớn nhất là dark, +2.280651 điểm phần trăm. Không có metric/audio mới, không chọn lại cohort, reweight hoặc nới dung sai. Sai khác thành phần **chưa** chứng minh nguyên nhân mismatch và không vô hiệu cổng F. Báo cáo `COHORT_DIAGNOSTIC.md` có năm giới hạn diễn giải; waveform replay N/A cho bước metadata này. Ledger không đổi.
+
 ## D8 — nối receipt upload và analysis sau R2
 
 07/11/2026, 07:44 UTC. Theo mục 2 và H1/H2/H7, giữ hai uploader đang chạy và launcher 9210; không khởi chạy lại upload hoặc inference. Đã đủ 474 input local và hai verification verified. Thêm audit registry độc lập về tính toàn vẹn và wrapper analysis ngoài nguồn đã khóa; wrapper chỉ gọi audit, sáu bootstrap CPU theo recipe/seed đã khóa, aggregate và report sau hai shard verified. Tối đa hai process CPU, dừng khi STOP, receipt lỗi hoặc timeout; không có đường gọi GPU/E. Chín test mới đạt, có fixture 474 nguồn/1422 dòng và kiểm đổi artifact. Không thay metric, ngưỡng, cohort hoặc scientific locks. Ledger 23.693539570463336/60; trạng thái và SHA256 ở receipt continuation-snapshot và analysis-orchestration-tests trong output v8.
