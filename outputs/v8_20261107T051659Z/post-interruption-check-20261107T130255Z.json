@@ -1,0 +1,109 @@
+{
+  "utc": "2026-11-07T13:02:55.115230+00:00",
+  "status": "blocked_existing_upload_processes_no_longer_present",
+  "stop_absent": true,
+  "branch": "research-v5-panel",
+  "head": "af0922a99a4348bb6d643402fb939993e2ad899a",
+  "pid_checks": {
+    "99120": {
+      "ps_returncode": 1,
+      "output": "",
+      "present": false
+    },
+    "4531": {
+      "ps_returncode": 1,
+      "output": "",
+      "present": false
+    },
+    "9210": {
+      "ps_returncode": 1,
+      "output": "",
+      "present": false
+    },
+    "11544": {
+      "ps_returncode": 1,
+      "output": "",
+      "present": false
+    },
+    "99579": {
+      "ps_returncode": 1,
+      "output": "",
+      "present": false
+    }
+  },
+  "research_script_processes": [],
+  "dataset_receipts": {
+    "1": {
+      "upload.json": false,
+      "verified.json": false
+    },
+    "2": {
+      "upload.json": false,
+      "verified.json": false
+    }
+  },
+  "r2_verifications": {
+    "1": false,
+    "2": false
+  },
+  "gpu_submission_intents_local": [],
+  "stop_receipts": [],
+  "ledger": {
+    "attempts": {},
+    "charged_t4_hours": 23.693539570463336,
+    "gpu_submission_limit_t4_hours": 58,
+    "opening_charged_t4_hours": 23.693539570463336,
+    "phase_cap_t4_hours": 60,
+    "remaining_to_submission_limit": 34.30646042953666,
+    "source_ledger": "outputs/v5_panel_20261106T025157Z/b2/budget-ledger.json",
+    "source_ledger_sha256": "413b8953d373967821a9b47c0fdea524bfb75917531b18792e930a88d6310c25",
+    "utc": "2026-11-07T05:18:23.565465+00:00",
+    "verification_reserve_t4_hours": 2
+  },
+  "effective_cap_t4_hours": 36,
+  "remaining_to_cap": 12.306460429536664,
+  "remaining_to_gate_34": 10.306460429536664,
+  "locks": {
+    "r1-lock.json": {
+      "files_checked": 12,
+      "mismatches": []
+    },
+    "audio-adapter-lock.json": {
+      "files_checked": 3,
+      "mismatches": []
+    },
+    "r2-analysis-code-lock.json": {
+      "files_checked": 5,
+      "mismatches": []
+    }
+  },
+  "source_evidence_sha256": {
+    "status.json": "dbab2309d5cd4cb78154d6fff4aa51c18e9c65d3f17c044eddc91bf62ce0f1ec",
+    "budget-ledger.json": "b403094378727acb4b0cd2026ff30ea083cceebdae96889dc6b99614d8751f9c",
+    "continue-analysis.log": "d32768e3e2e896d38b286e86eae67019d4e56786a284841f0a6ac60e731ccdfb",
+    "resume-after-upload.log": "a9c54c57ed565e6ff4d76dc82d1336856827d8b644b6ab5f7e55375d1492f6b3",
+    "dataset-s1/recovery-upload.log": "8b757ff11d4bd36ba49d79e7ad77abaa1ba937919536650411cb509648c14271",
+    "prepare-shard2-resume.log": "f3948cc589f8070b81c4e16125538bf2741a72fe74ca9b3cb57bd81eacc6810a",
+    "dataset-s1/upload-intent.json": "2c565723b75518f17d08eebcaf88b64104958b773936b75664ebb129fb213032",
+    "dataset-s1/upload-recovery-1-intent.json": "98c6d00b099ca356a80439a005645ad725d3ba3f833d3b3347b0f0f8ee360435",
+    "dataset-s2/upload-intent.json": "ae8dc848df3b1d4a00350364c201932a3a26592d94149a86ce455523776dde75",
+    "status-check-20261107T082626Z.json": "b9c2a3271f7faa5f61e97c1f2dc34d738f39471b6303130df7e3dc8637ff7cad",
+    "process-check-20261107T082701Z.json": "d1c751430dffe13856943343c2c0fa17cf293a64c0a242f3ff27d7ffd7830704",
+    "launcher-suspended-20261107T082531Z.json": "06cfddbcd20fc5968f31cdf35fca2b9fb6a113e79b3102dcc04ad230c033a7db"
+  },
+  "historical_input_rehash_receipt": "status-check-20261107T082626Z.json",
+  "input_audio_and_archives_rehashed_again": false,
+  "unknowns": [
+    "Why and when the processes ended after the 08:27 UTC verified live snapshot",
+    "Server-side outcome of the two interrupted/incomplete upload intents",
+    "Global remote GPU inventory not queried in this turn"
+  ],
+  "actions": {
+    "new_upload_or_retry": false,
+    "new_gpu": false,
+    "restart_or_SIGCONT": false,
+    "new_process_signal_after_interruption": false,
+    "source_or_ledger_changed": false
+  },
+  "next": "Stop at H9 and task 2. Preserve intents/partials. No restart or resubmission. Resolve remote upload outcome and budget/account authorization before a new execution decision."
+}

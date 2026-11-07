@@ -1,19 +1,19 @@
 # v8-AUTO — trạng thái bị chặn, chưa có kết luận R2
 
-Snapshot 07/11/2026, 15:27 giờ Việt Nam (08:27 UTC). Nhánh `research-v5-panel`; output `outputs/v8_20261107T051659Z`.
+Snapshot cuối 07/11/2026, **20:02:55 giờ Việt Nam (13:02:55 UTC)**. Nhánh `research-v5-panel`; output `outputs/v8_20261107T051659Z`.
 
-**(a) Đã xác minh.** Worktree thực tế là `sc203/.worktrees/research-v5-panel`, theo cwd của bốn PID; đường dẫn `~/sc203-spambase-stability` hiện ở nhánh `orchestrator-sc203`. Không có `STOP` tại hai gốc. Đủ **474/474 nguồn**, 474 receipt; tính lại SHA256 của **948 FLAC và hai archive**, khớp receipt/build. Mỗi shard local có 237 nguồn; các khóa R1 (12 file), adapter (3), analysis (5) đều khớp. Không giải mã PCM lại trong lượt này.
+**(a) Đã xác minh.** Worktree thực tế `sc203/.worktrees/research-v5-panel`; đường dẫn được nêu ban đầu hiện ở `orchestrator-sc203`. Không có `STOP` tại gốc đang làm. Lúc 15:26 đã đếm **474/474 nguồn**, 474 receipt và tính lại SHA256 **948 FLAC, hai archive**, đều khớp; mỗi shard local 237 nguồn. Các khóa R1/adapter/analysis vẫn khớp khi kiểm lại 20:02; không giải mã PCM hay tính lại hash audio lần nữa sau gián đoạn.
 
-- Uploader s1 **99120**, s2 **4531**, launcher **9210**, analysis **11544**: mỗi loại một bản. Helper s2 **99579** là cha của 4531. Không có downloader hoặc `continue_r2.py` đang chạy trong kiểm kê.
-- Đã SIGSTOP riêng **9210**, xác minh trạng thái **Ts**, theo đồng ý rõ ràng trong chat lúc 15:25. Hai uploader còn sống; analysis đang chờ. Không khởi tạo upload/GPU/process pipeline mới, không sửa code/ledger/khóa.
-- Cả hai dataset vẫn thiếu `upload.json` và `verified.json`; cũng chưa có hai `r2-s*/verification.json`. Vị trí đọc file local lúc 15:26: s1 **90,58%**, s2 **83,66%** — không phải tỷ lệ máy chủ đã nhận.
+- Lúc 15:27: uploader **99120/4531**, launcher **9210**, analysis **11544** mỗi loại một bản; helper s2 **99579** là cha của 4531. Đã SIGSTOP riêng 9210 theo đồng ý trong chat, kiểm **Ts**, giữ uploader chạy khi đó.
+- **Lúc 20:02: cả năm PID đều không còn tồn tại**, không tìm thấy process script nghiên cứu. Không tự khởi động lại. Chưa biết nguyên nhân/thời điểm kết thúc.
+- Hai dataset vẫn thiếu `upload.json`/`verified.json`; hai `r2-s*/verification.json` cũng thiếu. Vị trí đọc local lịch sử s1 **90,58%**, s2 **83,66%** không chứng minh máy chủ nhận đủ.
 
-**(b) Giả định/chưa làm.** Chưa xác minh upload thành công hoặc inventory GPU remote trong lượt này. Không có submission-intent GPU trong output local; ledger chưa có attempt v8. Chưa chạy audit 1422 dòng, sáu bootstrap FAD, aggregate/report, phán F, quyết định R3 cuối hoặc hoàn tất R4; không chạy test mới, E hay train. `COHORT_DIAGNOSTIC` chỉ mô tả thành phần, chưa giải thích được nguyên nhân sai khác metric. Chưa có kết quả R2 để phán khớp/không khớp.
+**(b) Giả định/chưa làm.** Chưa xác minh kết quả upload hoặc inventory GPU remote. Không có submission-intent GPU local; ledger chưa có attempt v8. Chưa chạy audit 1422 dòng, sáu bootstrap FAD, aggregate/report, F, quyết định R3 cuối hoặc hoàn tất R4; không chạy test mới/E/train. `COHORT_DIAGNOSTIC` chỉ mô tả, chưa giải thích nguyên nhân. Chưa có kết luận R2.
 
 **(c) GPU.** Ledger **23,693540 T4-giờ**; trần có hiệu lực **36**, còn **12,306460**; với dự phòng 2 giờ, còn **10,306460** tới gate 34. R2 tối đa 7 giờ đã gồm margin 25%; tổng dự toán 30,693540. Đây là dự toán, không phải số đã chạy. Ledger/code vẫn ghi 60/58: chưa được dùng làm quyền gửi GPU.
 
-**(d) Blocker cần quyết định.** B4: receipt đọc metadata lúc 15:00:17 ghi **403 cho cả hai dataset**; không phải lỗi mới từ uploader, không chứng minh dataset không tồn tại. Không retry. B5: chưa có đồng ý dùng tài khoản `aajayagh`/`lquangnhtt`, đồng thời gate cũ trái trần hiện tại. Launcher đã bị treo, **không SIGCONT** trước khi có quyết định về quyền tài khoản và phương án gate 36 được kiểm chứng. Chưa có đồng ý nâng trần.
+**(d) Blocker cần quyết định.** B4: probe metadata lúc 15:00:17 ghi **403 cả hai dataset**; không chứng minh dataset vắng mặt hay upload thất bại. B5: chưa có đồng ý dùng tài khoản `aajayagh`/`lquangnhtt`, gate cũ 60/58 trái trần 36. B6: uploader/launcher/analysis đã không còn sống nhưng không có receipt hoàn tất. Không retry, SIGCONT hay tạo process thay thế; mọi intent/partial được giữ.
 
-**(e) Đề xuất tiếp theo.** Để hai uploader hiện tại hoàn tất intent cũ; lượt sau chỉ đọc receipt. Giữ launcher treo; giải quyết B4/B5 trước GPU. Chỉ khi R2 hai shard được công nhận mới tiếp tục analysis → F → R3/R4 theo khóa.
+**(e) Đề xuất tiếp theo.** Đối soát chỉ đọc kết quả hai intent cũ trước mọi quyết định recovery; không gửi lại. Cần quyết định người dùng về recovery, quyền tài khoản và gate 36 trước GPU. Chỉ sau hai shard R2 được công nhận mới analysis → F → R3/R4.
 
-Bằng chứng: `status-check-20261107T082626Z.json` (SHA256 `b9c2a3271f7faa5f61e97c1f2dc34d738f39471b6303130df7e3dc8637ff7cad`), `process-check-20261107T082701Z.json`, `launcher-suspended-20261107T082531Z.json` trong output. **Phải đọc process-check kèm status-check:** bộ lọc cột `ps comm` bị cắt ngắn đã trả sai số process bằng 0; receipt bổ sung sửa phần process bằng full args/cwd, giữ nguyên receipt gốc và các kiểm hash.
+Bằng chứng mới nhất: `post-interruption-check-20261107T130255Z.json`, SHA256 `68040554da886185c2ec6cb8768da43c864393e223dcd5868e87ac8ea2242975`. Kiểm hash lịch sử: `status-check-20261107T082626Z.json`; phần process phải đọc kèm `process-check-20261107T082701Z.json` sửa bộ lọc `ps comm` bị cắt ngắn. Receipt SIGSTOP: `launcher-suspended-20261107T082531Z.json`. Tất cả trong output; không sửa/xóa receipt cũ.
