@@ -1,10 +1,10 @@
 """Read only local progress; write only the handoff directory, never interpret logs."""
 import datetime as dt,json,pathlib,re,subprocess,os
 P=pathlib.Path
-version=os.environ.get('REMINDER_VERSION','v11');assert version in ('v11','v12')
+version=os.environ.get('REMINDER_VERSION','v11');assert version in ('v11','v12','v13')
 root=P.cwd();dest=P('docs')/version/'handoff';now=dt.datetime.now(dt.timezone.utc)
 def safe(s):
- s=re.sub(r'(?:/Users/|/home/|/kaggle/|/opt/|/tmp/|/private/)[^\s\"\'<>]+','[path-redacted]',str(s))
+ s=re.sub(r'(?<![\w./<>])/(?:Users|home|kaggle|opt|tmp|private)/[^\s\"\'<>]+','[path-redacted]',str(s))
  s=re.sub(r'(?i)(token|authorization|api[_-]?key|password|secret|signature)\s*[=:]\s*[^\s,;]+',r'\1=[redacted]',s)
  s=re.sub(r'\b(?:gh[pousr]_|sk-|hf_)[A-Za-z0-9_-]+','[redacted]',s)
  s=re.sub(r'https?://\S+\?\S+','[signed-url-redacted]',s)
@@ -20,7 +20,7 @@ status=command(['git','status','--porcelain']);lines.extend([s[3:] for s in stat
 f=newest(list(P('outputs').glob(version+'_*/status.json')))
 if f:
  try:
-  d=json.loads(f.read_text());lines+=['## Status '+str(f),safe(json.dumps({k:d.get(k) for k in ['phase','state','t4_hours','cpu_hours','next','utc']},ensure_ascii=False))]
+  d=json.loads(f.read_text());lines+=['## Status '+str(f),safe(json.dumps({k:d.get(k) for k in ['phase','state','t4_hours','t4_by_account','cpu_hours','next','utc']},ensure_ascii=False))]
  except (ValueError,OSError):lines+=['status chưa đọc được']
 ledger=P('outputs/v8_20261107T051659Z/budget-ledger.json')
 if ledger.exists():

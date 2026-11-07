@@ -5,7 +5,7 @@ ROOT="${WORKTREE_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 VERSION="${REMINDER_VERSION:-v11}"
-[[ "$VERSION" == v11 || "$VERSION" == v12 ]] || exit 2
+[[ "$VERSION" == v11 || "$VERSION" == v12 || "$VERSION" == v13 ]] || exit 2
 export REMINDER_VERSION="$VERSION"
 HANDOFF="docs/$VERSION/handoff"
 LOCK="$HANDOFF/.reminder.lock"

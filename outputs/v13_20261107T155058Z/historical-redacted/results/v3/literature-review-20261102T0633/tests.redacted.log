@@ -1,0 +1,45 @@
+..<RUNTIME_PATH> -m pytest -q --cov=msr_lab --cov-report=term-missing --cov-report=json:.qa/coverage.json --cov-fail-under=80
+..............................                                           [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.17-final-0 _______________
+
+Name                        Stmts   Miss  Cover   Missing
+---------------------------------------------------------
+src/msr_lab/__init__.py         0      0   100%
+src/msr_lab/analyze.py         71      2    97%   81-82
+src/msr_lab/assets.py          22      0   100%
+src/msr_lab/calibrate.py       24      0   100%
+src/msr_lab/common.py          47      0   100%
+src/msr_lab/download.py        98     10    90%   104-113
+src/msr_lab/experiment.py     105      7    93%   110-116
+src/msr_lab/metrics.py         26      0   100%
+src/msr_lab/models.py          83     47    43%   35-39, 42-79, 82-87, 90-91
+src/msr_lab/order.py           15      0   100%
+src/msr_lab/provenance.py      39     39     0%   2-56
+src/msr_lab/research.py        90      0   100%
+src/msr_lab/separate.py        28      0   100%
+---------------------------------------------------------
+TOTAL                         648    105    84%
+Coverage JSON written to file .qa/coverage.json
+Required test coverage of 80% reached. Total coverage: 83.80%
+30 passed in 3.91s
+..<RUNTIME_PATH> -m ruff check src tests scripts tools --select E9,F
+F401 [*] `pathlib.Path` imported but unused
+ --> scripts/v3/fetch_literature.py:8:21
+  |
+6 | import time
+7 | from html import unescape
+8 | from pathlib import Path
+  |                     ^^^^
+9 | import requests
+  |
+help: Remove unused import: `pathlib.Path`
+  |
+7 | from html import unescape
+  - from pathlib import Path
+8 | import requests
+  |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.
+make: *** [test] Error 1

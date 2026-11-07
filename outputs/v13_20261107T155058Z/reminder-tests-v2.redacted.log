@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<WORKTREE><RUNTIME_PATH>", line 41, in <module>
+    put(DOCS / 'handoff/reminder-tests.json', {'utc': now(), 'results': results,
+  File "<WORKTREE><RUNTIME_PATH>", line 38, in put
+    with path.open('x', encoding='utf-8') as stream:
+  File "<RUNTIME_PATH>", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "<RUNTIME_PATH>", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileExistsError: [Errno 17] File exists: 'docs/v13/handoff/reminder-tests.json'

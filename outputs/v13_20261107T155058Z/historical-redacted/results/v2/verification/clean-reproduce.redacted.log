@@ -1,0 +1,62 @@
+..<RUNTIME_PATH> scripts/reproduce.py --out .qa/reproduced
+Reproduced 84 proxy summaries, 80 pairs; 1 failures below -3 dB.
+..<RUNTIME_PATH> scripts/compare_reproduction.py
+{
+  "numeric_tables_pass": true,
+  "tables": [
+    {
+      "file": "demo_correlations.csv",
+      "rows": 28,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "file": "demo_stems.csv",
+      "rows": 8,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "file": "failures.csv",
+      "rows": 1,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "file": "paired_differences.csv",
+      "rows": 80,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "file": "runtime_original.csv",
+      "rows": 108,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "file": "statistics.csv",
+      "rows": 84,
+      "max_absolute_difference": 0.0
+    }
+  ],
+  "figures": [
+    {
+      "file": "215_DT0_spectrum.png",
+      "reference_sha256": "49cc9727e6954b7be2c2c373bd3237beeba40b69febc1509666fe681957d4372",
+      "rebuilt_sha256": "49cc9727e6954b7be2c2c373bd3237beeba40b69febc1509666fe681957d4372",
+      "byte_identical": true,
+      "note": "PNG bytes can differ across OS/font/rendering libraries; source numeric CSV tolerance is authoritative."
+    },
+    {
+      "file": "test_paired.png",
+      "reference_sha256": "cbb6995583b0cb97cf9f951921e3ece14aa55216c65c2a0c21a7dc0c3efce786",
+      "rebuilt_sha256": "cbb6995583b0cb97cf9f951921e3ece14aa55216c65c2a0c21a7dc0c3efce786",
+      "byte_identical": true,
+      "note": "PNG bytes can differ across OS/font/rendering libraries; source numeric CSV tolerance is authoritative."
+    },
+    {
+      "file": "validation_paired.png",
+      "reference_sha256": "8d790bfc0f3e5295c022ba47b5ad31209822ec2f0c28f75e0f8d34280702ed8b",
+      "rebuilt_sha256": "8d790bfc0f3e5295c022ba47b5ad31209822ec2f0c28f75e0f8d34280702ed8b",
+      "byte_identical": true,
+      "note": "PNG bytes can differ across OS/font/rendering libraries; source numeric CSV tolerance is authoritative."
+    }
+  ],
+  "scope": "saved per-clip metric CSVs and measured spectra, not end-to-end raw inference"
+}
