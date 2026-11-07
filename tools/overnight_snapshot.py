@@ -1,7 +1,7 @@
 """Read only local progress; write only the handoff directory, never interpret logs."""
 import datetime as dt,json,pathlib,re,subprocess,os
 P=pathlib.Path
-version=os.environ.get('REMINDER_VERSION','v11');assert version in ('v11','v12','v13')
+version=os.environ.get('REMINDER_VERSION','v11');assert version in ('v11','v12','v13','v14')
 root=P.cwd();dest=P('docs')/version/'handoff';now=dt.datetime.now(dt.timezone.utc)
 def safe(s):
  s=re.sub(r'(?<![\w./<>])/(?:Users|home|kaggle|opt|tmp|private)/[^\s\"\'<>]+','[path-redacted]',str(s))

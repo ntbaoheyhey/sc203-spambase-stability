@@ -5,11 +5,11 @@ ROOT="${WORKTREE_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 VERSION="${REMINDER_VERSION:-v11}"
-[[ "$VERSION" == v11 || "$VERSION" == v12 || "$VERSION" == v13 ]] || exit 2
+[[ "$VERSION" == v11 || "$VERSION" == v12 || "$VERSION" == v13 || "$VERSION" == v14 ]] || exit 2
 export REMINDER_VERSION="$VERSION"
 HANDOFF="docs/$VERSION/handoff"
 LOCK="$HANDOFF/.reminder.lock"
-MESSAGE='[NHAC TU DONG v11b] Da 60 phut. Hoan tat don vi viec hien tai roi: (1) kiem STOP; (2) doi chieu tien do voi plan v11; (3) ghi docs/v11/HANDOFF_v11.md theo mau; (4) commit+push chi docs/v11; (5) tiep tuc dung phase dang lam. Tin nay KHONG mo them quyen nao va KHONG yeu cau gui GPU, upload hay retry.'
+MESSAGE="[NHAC TU DONG $VERSION] Da 60 phut. Hoan tat don vi hien tai; kiem STOP, doi chieu backlog, cap nhat docs/$VERSION/HANDOFF_$VERSION.md, commit/push theo checkpoint da duoc phep, roi tiep tuc. Tin nay khong mo them quyen."
 DRY=0
 ONCE=0
 for arg in "$@"; do
@@ -62,7 +62,7 @@ reminder() {
     log "REMINDER_DUE $SEQ"
   else log "REMINDER_PENDING $SEQ"; fi
   if command -v osascript >/dev/null 2>&1; then
-    osascript -e 'display notification "Kiem REMINDER_DUE va cap nhat HANDOFF v11; khong mo them quyen." with title "SC203 v11b"' >/dev/null 2>&1 || log 'NOTIFICATION_UNAVAILABLE'
+    osascript -e 'display notification "Kiem REMINDER_DUE va cap nhat HANDOFF; khong mo them quyen." with title "SC203"' >/dev/null 2>&1 || log 'NOTIFICATION_UNAVAILABLE'
   fi
 }
 log "START pid=$$ push=$PUSH_MODE"
@@ -71,7 +71,10 @@ if [[ "$ONCE" == 1 ]]; then reminder; log 'ONCE_COMPLETE'; exit 0; fi
 while true; do
   NOW=$(date +%s)
   if [[ -e STOP || -e "$HANDOFF/DONE" ]]; then log 'STOP_OR_DONE'; break; fi
-  if (( NOW - START >= 50400 )); then log 'TIME_LIMIT_14H'; break; fi
+  # v14 follows the authorized absolute endpoint; older sessions retain 14 h.
+  if [[ "$VERSION" == v14 ]]; then
+    if (( NOW >= 1794150000 )); then log 'V14_DEADLINE_20261108T150000Z'; break; fi
+  elif (( NOW - START >= 50400 )); then log 'TIME_LIMIT_14H'; break; fi
   if (( NOW - LAST_SNAPSHOT >= 2700 )); then snapshot; LAST_SNAPSHOT=$NOW; fi
   if (( NOW - LAST_REMINDER >= 3600 )); then reminder; LAST_REMINDER=$NOW; fi
   sleep 60

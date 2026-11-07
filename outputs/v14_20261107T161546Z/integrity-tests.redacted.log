@@ -1,0 +1,68 @@
+.........F.                                                              [100%]
+=================================== FAILURES ===================================
+__________________ test_supersede_does_not_exempt_other_pins ___________________
+
+tmp_path = PosixPath('<RUNTIME_PATH>')
+
+    def test_supersede_does_not_exempt_other_pins(tmp_path):
+        init(tmp_path);p=tmp_path/'registry/runs.jsonl';original=row(tmp_path);p.write_text(json.dumps(original)+'\n')
+        git(tmp_path,'add','.');git(tmp_path,'commit','-m','first');commit=git(tmp_path,'rev-parse','HEAD')
+        (tmp_path/'a.txt').write_text('second')
+        r={'run_id':'second','supersedes':'first','supersede_reason':'new a version','superseded_artifacts':[dict(original['artifacts'][0],historical_commit=commit)],'artifacts':[row(tmp_path)['artifacts'][0]]}
+        with p.open('a') as f:f.write(json.dumps(r)+'\n')
+>       git(tmp_path,'add','.');assert not check_staged(tmp_path);git(tmp_path,'commit','-m','second')
+                                           ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/v14/test_integrity_segment.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/precommit_integrity.py:37: in check_staged
+    errors.extend(check_registry(root, registry, paths))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('<RUNTIME_PATH>')
+registry = 'registry/runs.jsonl', paths = ['a.txt', 'registry/runs.jsonl', '']
+
+    def check_registry(root, registry, paths):
+        errors = []
+        try:
+            new = git(root, 'show', ':' + registry)
+        except subprocess.CalledProcessError:
+            if registry in paths:
+                errors.append([registry, 'registry_deleted'])
+            return errors
+        try:
+            old = git(root, 'show', 'HEAD:' + registry)
+        except subprocess.CalledProcessError:
+            old = b''
+        if not new.startswith(old):
+            errors.append([registry, 'not_append_only'])
+            return errors
+        old_rows = [json.loads(line) for line in old.splitlines() if line]
+        additions = [json.loads(line) for line in new[len(old):].splitlines() if line]
+        seen = set()
+        targets = set()
+        for row in old_rows + additions:
+            target = row.get('supersedes')
+            if target is not None:
+                if target not in seen or target in targets:
+                    errors.append([row['run_id'], 'unknown_forward_or_forked_supersede'])
+                targets.add(target)
+            if row['run_id'] in seen:
+                errors.append([row['run_id'], 'duplicate_run_id'])
+            seen.add(row['run_id'])
+        historical = {(r['supersedes'], a['path']) for r in old_rows if r.get('supersedes') for a in r.get('superseded_artifacts', [])}
+        new_supersedes = {r.get('supersedes'): r for r in additions if r.get('supersedes')}
+        for row in old_rows:
+            for artifact in row.get('artifacts', []) + row.get('metrics', []):
+                path = artifact['path']
+                # Only this explicit historical artifact is superseded; other pins
+                # on the predecessor remain immutable.
+>               if (row['run_id'], path) in historical:
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               TypeError: 'in <string>' requires string as left operand, not tuple
+
+tools/precommit_integrity.py:76: TypeError
+=========================== short test summary info ============================
+FAILED tests/v14/test_integrity_segment.py::test_supersede_does_not_exempt_other_pins
+1 failed, 10 passed in 6.36s

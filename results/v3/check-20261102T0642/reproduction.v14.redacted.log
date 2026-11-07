@@ -1,0 +1,160 @@
+<HOME><RUNTIME_PATH> scripts/reproduce.py --out .qa/reproduced
+Reproduced 84 proxy summaries, 80 pairs; 1 failures below -3 dB.
+<HOME><RUNTIME_PATH> scripts/analyze_order_validation.py --out .qa/order-validation
+[
+  {
+    "condition": "ALL",
+    "contrast": "denoise_after-pre",
+    "n_clips": 12,
+    "proxy_groups": 4,
+    "mean_delta_db": -0.011321589134820472,
+    "median_delta_db": -0.0027311874780906464,
+    "minimum_delta_db": -0.07021015195690694,
+    "maximum_delta_db": 0.017906248565651595,
+    "improved_clips": 3,
+    "failed_below_minus3": 0,
+    "inference": "exploratory_only_song_ids_unverified"
+  },
+  {
+    "condition": "ALL",
+    "contrast": "dereverb_before-post",
+    "n_clips": 12,
+    "proxy_groups": 4,
+    "mean_delta_db": 0.10525657571260523,
+    "median_delta_db": -0.0006074091742620524,
+    "minimum_delta_db": -0.7899141504140843,
+    "maximum_delta_db": 3.8228023408822516,
+    "improved_clips": 2,
+    "failed_below_minus3": 0,
+    "inference": "exploratory_only_song_ids_unverified"
+  },
+  {
+    "condition": "ALL",
+    "contrast": "reverse_full-full",
+    "n_clips": 12,
+    "proxy_groups": 4,
+    "mean_delta_db": 0.09364129347529282,
+    "median_delta_db": -0.02646373588639772,
+    "minimum_delta_db": -0.826360475824913,
+    "maximum_delta_db": 3.795057146196548,
+    "improved_clips": 4,
+    "failed_below_minus3": 0,
+    "inference": "exploratory_only_song_ids_unverified"
+  },
+  {
+    "condition": "ALL",
+    "contrast": "denoise_after-base",
+    "n_clips": 12,
+    "proxy_groups": 4,
+    "mean_delta_db": -0.0039905227812448985,
+    "median_delta_db": -0.00394247259645919,
+    "minimum_delta_db": -0.014335400789704522,
+    "maximum_delta_db": 0.0041028793365462946,
+    "improved_clips": 4,
+    "failed_below_minus3": 0,
+    "inference": "exploratory_only_song_ids_unverified"
+  },
+  {
+    "condition": "ALL",
+    "contrast": "dereverb_before-base",
+    "n_clips": 12,
+    "proxy_groups": 4,
+    "mean_delta_db": -1.202471412280241,
+    "median_delta_db": -0.34396302747224894,
+    "minimum_delta_db": -7.636108445550338,
+    "maximum_delta_db": 0.0,
+    "improved_clips": 0,
+    "failed_below_minus3": 1,
+    "inference": "exploratory_only_song_ids_unverified"
+  },
+  {
+    "condition": "ALL",
+    "contrast": "reverse_full-base",
+    "n_clips": 12,
+    "proxy_groups": 4,
+    "mean_delta_db": -1.2068930633086556,
+    "median_delta_db": -0.3485719459322629,
+    "minimum_delta_db": -7.6500273072248675,
+    "maximum_delta_db": 0.0041028793365462946,
+    "improved_clips": 2,
+    "failed_below_minus3": 1,
+    "inference": "exploratory_only_song_ids_unverified"
+  }
+]
+<HOME><RUNTIME_PATH> scripts/compare_reproduction.py
+{
+  "numeric_tables_pass": true,
+  "tables": [
+    {
+      "file": "results/v2/pilot-reanalysis/demo_correlations.csv",
+      "rows": 28,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "file": "results/v2/pilot-reanalysis/demo_stems.csv",
+      "rows": 8,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "file": "results/v2/pilot-reanalysis/failures.csv",
+      "rows": 1,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "file": "results/v2/pilot-reanalysis/paired_differences.csv",
+      "rows": 80,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "file": "results/v2/pilot-reanalysis/runtime_original.csv",
+      "rows": 108,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "file": "results/v2/pilot-reanalysis/statistics.csv",
+      "rows": 84,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "file": "results/v2/order-validation-20261102/analysis/paired_deltas.csv",
+      "rows": 72,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "file": "results/v2/order-validation-20261102/analysis/summary.csv",
+      "rows": 24,
+      "max_absolute_difference": 0.0
+    }
+  ],
+  "figures": [
+    {
+      "file": "results/v2/pilot-reanalysis/215_DT0_spectrum.png",
+      "reference_sha256": "49cc9727e6954b7be2c2c373bd3237beeba40b69febc1509666fe681957d4372",
+      "rebuilt_sha256": "49cc9727e6954b7be2c2c373bd3237beeba40b69febc1509666fe681957d4372",
+      "byte_identical": true,
+      "note": "PNG bytes can differ across OS/fonts; numeric source tables use fixed 1e-6 tolerance."
+    },
+    {
+      "file": "results/v2/pilot-reanalysis/test_paired.png",
+      "reference_sha256": "cbb6995583b0cb97cf9f951921e3ece14aa55216c65c2a0c21a7dc0c3efce786",
+      "rebuilt_sha256": "cbb6995583b0cb97cf9f951921e3ece14aa55216c65c2a0c21a7dc0c3efce786",
+      "byte_identical": true,
+      "note": "PNG bytes can differ across OS/fonts; numeric source tables use fixed 1e-6 tolerance."
+    },
+    {
+      "file": "results/v2/pilot-reanalysis/validation_paired.png",
+      "reference_sha256": "8d790bfc0f3e5295c022ba47b5ad31209822ec2f0c28f75e0f8d34280702ed8b",
+      "rebuilt_sha256": "8d790bfc0f3e5295c022ba47b5ad31209822ec2f0c28f75e0f8d34280702ed8b",
+      "byte_identical": true,
+      "note": "PNG bytes can differ across OS/fonts; numeric source tables use fixed 1e-6 tolerance."
+    },
+    {
+      "file": "results/v2/order-validation-20261102/analysis/order_changes.png",
+      "reference_sha256": "b43764ec1977c68bdc24333a5d193707ba591e33217f68e9ed89ec966eb220a9",
+      "rebuilt_sha256": "b43764ec1977c68bdc24333a5d193707ba591e33217f68e9ed89ec966eb220a9",
+      "byte_identical": true,
+      "note": "PNG bytes can differ across OS/fonts; numeric source tables use fixed 1e-6 tolerance."
+    }
+  ],
+  "scope": "saved per-clip metric CSVs and measured spectra, not end-to-end raw inference"
+}

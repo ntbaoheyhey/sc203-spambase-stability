@@ -33,13 +33,25 @@ def check_staged(root='.'):
     for path in filter(None, present):
         for finding in text_findings(git(root, 'show', ':' + path)):
             errors.append([path, finding])
+    for registry in ('registry/runs.jsonl', 'registry/v14-runs.jsonl'):
+        errors.extend(check_registry(root, registry, paths))
+    return errors
+
+
+def check_registry(root, registry, paths):
+    errors = []
     try:
-        old = git(root, 'show', 'HEAD:registry/runs.jsonl')
-        new = git(root, 'show', ':registry/runs.jsonl')
+        new = git(root, 'show', ':' + registry)
     except subprocess.CalledProcessError:
+        if registry in paths:
+            errors.append([registry, 'registry_deleted'])
         return errors
+    try:
+        old = git(root, 'show', 'HEAD:' + registry)
+    except subprocess.CalledProcessError:
+        old = b''
     if not new.startswith(old):
-        errors.append(['registry/runs.jsonl', 'not_append_only'])
+        errors.append([registry, 'not_append_only'])
         return errors
     old_rows = [json.loads(line) for line in old.splitlines() if line]
     additions = [json.loads(line) for line in new[len(old):].splitlines() if line]
@@ -54,14 +66,15 @@ def check_staged(root='.'):
         if row['run_id'] in seen:
             errors.append([row['run_id'], 'duplicate_run_id'])
         seen.add(row['run_id'])
-    superseded = {r.get('supersedes') for r in old_rows + additions if r.get('supersedes')}
+    historical_pins = {(r['supersedes'], a['path']) for r in old_rows if r.get('supersedes') for a in r.get('superseded_artifacts', [])}
     new_supersedes = {r.get('supersedes'): r for r in additions if r.get('supersedes')}
     for row in old_rows:
-        # Historical rows are verified through their explicit successor in checker.
-        if row['run_id'] in superseded and row['run_id'] not in new_supersedes:
-            continue
         for artifact in row.get('artifacts', []) + row.get('metrics', []):
             path = artifact['path']
+            # Only this explicit historical artifact is superseded; other pins
+            # on the predecessor remain immutable.
+            if (row['run_id'], path) in historical_pins:
+                continue
             try:
                 current = hashlib.sha256(git(root, 'show', ':' + path)).hexdigest()
             except subprocess.CalledProcessError:
