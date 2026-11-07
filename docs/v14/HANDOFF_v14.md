@@ -1,19 +1,23 @@
-# Bàn giao ngữ nghĩa v14 — đang thực hiện
+# Bàn giao v14 - gói báo cáo đã kiểm QA
 
-UTC: 2026-11-07T16:15:46.516476+00:00. HEAD bắt đầu: 041d0e2b11bce0efebf2a822b04824a1cf03e87d.
+## Verified - Đã xác minh
 
-## Verified — Đã xác minh
+Bản PDF cuối đủ sáu trang, đã kiểm trực quan từng trang. QA_CHECK.json có 266/266 kiểm tra đạt, đối chiếu các bảng và 426 dòng CSV của sáu hình. Bộ kiểm thử kế thừa: 299 PASS, một cảnh báo cỡ mẫu nhỏ; không chạy lại inference. M4/FAD arithmetic đạt; CLAP P13 vẫn FAIL.
 
-Ba khóa v11/v12/split khớp SHA256. Không có STOP. Local có commit v13 041d0e2; remote PR #4 vẫn tại eb63c7c, draft/open/unmerged. Không gọi Kaggle, không upload/GPU mới. Registry local có ba dòng v13 chưa commit; giữ nguyên, một dòng có đường dẫn tuyệt đối nên chưa đưa registry local lên Git.
+Đã có 32 nguồn mới (22 nguồn 2024-2026), sáu hướng được chấm rubric, thiết kế nghe và roadmap sáu tuần. Kết quả khoa học chỉ là validation trên cùng 64 nguồn. Chưa FROZEN_SELECTION, chưa chấm test 83, chưa có kết quả nghe.
 
-Ledger kế thừa: aajayagh 22,236671548; lquangnhtt 1,456868023; tổng chính xác trong ledger 23,693539570463336/60 T4-giờ, gate 58. Quota mới chưa đọc. Intent kế thừa: s1 original + recovery1; s2 original; chưa có submission GPU local (cần đối chiếu lại toàn bộ intent trước hành động).
+R2 s1: old ref 403 bằng token owner; new private ref đã upload blob nhưng create TypeError; intent đã dùng, không gửi lại. R2 s2 thiếu đường input private hợp lệ. MPS lỗi float64. CPU đạt hai pilot, dự toán 26,937 giờ vượt cap 14 giờ; equivalence chỉ 2/8. Các receipt nằm trong outputs/v14_20261107T161546Z và REPRODUCTION_REPORT.md.
 
-Reminder v13 được yêu cầu tự thoát qua DONE; chưa khẳng định đã thoát. Run-gate: `outputs/v14_20261107T161546Z/run-gate-20261107T161546Z.json`.
+Ledger giữ nguyên: aajayagh 22,236671547642224; lquangnhtt 1,456868022821111; tổng 23,693539570463336/60 T4-h, gate 58. Không có submission GPU mới. Ba dòng registry v13 chưa commit và raw log cũ giữ nguyên local; không stage chúng.
 
-## Assumed — Chưa xác minh
+## Assumed - Chưa xác minh
 
-Nguyên nhân 403 là token mặc định chưa được chứng minh. Bản đồ v13 cho thấy bearer SC203 riêng, không có kaggle.json; cần kiểm tra helper cũ và quyền sở hữu trước khi coi điều kiện H9 thay đổi. Kết quả khoa học kế thừa cần trỏ đúng receipt trước báo cáo mới.
+Nguyên nhân primitive của CLAP CPU-T4 chưa xác minh. Chưa biết dataset mới có tồn tại server-side sau TypeError. Chưa có bằng chứng nghe hoặc Pareto improvement. Không suy QA báo cáo đạt thành tái lập khoa học đạt.
 
 ## Bước tiếp theo chính xác
 
-Kiểm tra reminder cũ đã tự thoát; mở hỗ trợ v14, kiểm thử và chạy duy nhất một reminder dưới caffeinate. Hoàn tất WS1.1–1.2 qua bằng chứng supersede v13 và scanner. Đối chiếu TOKEN_MAP, helper token cũ; khóa PREREG_v14 trước mọi kết quả R2/R2-alt/near-duplicate. Tiếp tục backlog đến 08/11/2026 22:00 Việt Nam hoặc STOP.
+Gói để dùng: [monday/README.md](monday/README.md). Xem [REPORT_v14.md](REPORT_v14.md) và [ACCEPTANCE_v14.json](ACCEPTANCE_v14.json) cho nghiệm thu có điều kiện. Các trạng thái BLOCKED được liệt kê trong BACKLOG_STATUS.md, cần thay đổi điều kiện bên ngoài trước khi chạy tiếp.
+
+Khi tiếp nhận lần sau, kiểm STOP, HEAD/PR, khóa, ledger, intent và quota mới trước mọi tác vụ tài khoản. Không phát lại upload đã ghi intent. Không dùng các tài khoản ngoài aajayagh/lquangnhtt. Kế hoạch nghe chưa là quyền tuyển người. PR #4 giữ draft, không merge.
+
+Bản handoff/backlog trước lần rà soát này được giữ trong handoff/BEFORE_QA_CLOSE_20261107T172956Z. Receipt giao Git và kiểm registry ghi riêng trong outputs/v14_20261107T161546Z. Mốc chạy liên tục tới 22:00 ngày 08/11 chưa đáp ứng; không tự chấm PASS.

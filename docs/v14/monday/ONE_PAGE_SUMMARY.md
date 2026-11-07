@@ -11,11 +11,11 @@
 |pq|7.6885|7.7808|7.8332|
 |fad_clap **P13 FAIL**|0.0970|0.3623|0.1324|
 
-Cùng64 nguồn validation, không phải test độc lập. PQ là predictor; FAD-CLAP vẫn P13 FAIL. F1:0/48 cấu hình đủ điều kiện; M3:gain PQ thấp hơn ngưỡng0,10. Chưa có kết quả người nghe hoặc cải thiện Pareto được xác nhận.
+Cùng 64 nguồn validation, không phải test độc lập. PQ là predictor; FAD-CLAP vẫn P13 FAIL. F1: 0/48 cấu hình đủ điều kiện; M3: gain PQ thấp hơn ngưỡng 0,10. Chưa có kết quả người nghe hoặc cải thiện Pareto được xác nhận.
 
 **Đã thêm:** M4 bootstrap nguồn; kiểm thống kê độc lập đạt; FAD theo n và MFCC diagnostic; toàn bộ subgroup;32 nguồn tài liệu mới; thiết kế nghe và roadmap. Copy thắng nhiều reference chưa chứng minh nghe tốt hơn. MFCC đổi thứ hạng FAD chưa chứng minh CLAP sai về perception.
 
-**Blocker:** Kaggle s1 lỗi quyền/tạo dataset; s2 thiếu đường input riêng. MPS float64 lỗi; CPU full ước tính26,937h>14h. Không rerun upload hay chấm test83. GPU giữ23,693540/60 T4-h.
+**Blocker:** Kaggle s1 lỗi quyền/tạo dataset; s2 thiếu đường input riêng. MPS float64 lỗi; CPU full ước tính 26,937 h > 14 h. Không rerun upload hay chấm test 83. GPU giữ 23,693540/60 T4-h.
 
 **TA1:** audit/registry có, legacy caveat rõ. **TA2:** importance có nhưng chưa ổn định. **TA3:** story/nguồn có, chưa sẵn sàng submission. **TA4:** baseline có, gain thực chưa có.
 
