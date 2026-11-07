@@ -1,5 +1,17 @@
 # Handoff SC203 v5 Phase C
 
+## Trạng thái v7b ngày 07/11 — F1 đang thực hiện, thay phần tạm dừng bên dưới
+
+Yêu cầu v7b và A11 có hiệu lực. Chỉ làm F1 rồi dừng chờ “F1: OK”; không khởi động lại driver tự chuyển B3 hoặc lịch hằng giờ. Phương pháp bổ sung đã khóa tại `docs/v5/F1_METHOD_v7b.md`, output `outputs/v7b_20261107T042646Z/`.
+
+- A6 đã thu hồi và kiểm đủ: B2 3264/3264, 414 clip mới, 1656 giá trị paired tính lại, sai số mel-SSIM lớn nhất `3.131421810742552e-8`. Receipt `outputs/v5_panel_20261106T025157Z/b2/verifications/sweep-a6.json`. Carry SHA256 `9fb58ea62d36632124ca6bf1175a3730d44794c9667cf17487522b63d396a1b1`.
+- A6 hạch toán `1.456868022821111` T4-giờ; tổng trước blend `23.10377069990778/36`. Helper resume a6 đã kết thúc verify/project.
+- Phân tích so sánh F1 đã có `comparisons.json`, `comparisons.csv`, `subgroups.json`, `correlations.json`. 48/48 điểm không thắng copy-input trên bất kỳ metric tham chiếu nào theo delta + ngưỡng + CI. Selection provisional theo v5 chọn rỗng; chưa khóa gói F1 cho đến khi đủ importance/blend/audit.
+- Importance đang chạy `scripts/v5/analyze_sweep.py --workers 3`, log `outputs/v7b_20261107T042646Z/importance.log`, bootstrap resumable trong `outputs/v5_panel_20261106T025157Z/b2/analysis/`. Không chạy trùng.
+- Blend private/offline đang chạy `aajayagh/sc203-v7b-validation-blend-metrics-20261107-a1`, tối đa 3600 giây wall / 2 T4-giờ, chỉ chấm metric grid validation, không inference mới. Kaggle chuẩn hóa slug theo title; receipt response + identity đã đối chiếu, không submit lại. Build/spec/remote identity tại `outputs/v7b_20261107T042646Z/blend-a1/`.
+- Collector `scripts/v7b/collect_blend.py` chỉ thu hồi và charge đúng một lần, log `blend-collector.log`. Kiểm status/accounting trước thao tác khác. Local paired replay đang chạy `scripts/v7b/verify_blend.py --stage local`, log `local-blends.log`, cache từng nguồn trong `local-blends/`.
+- Sau COMPLETE: chạy verifier blend `--stage verify`, điều tra sai lệch nếu có, không nới dung sai. Hoàn tất gói F1 với đồ thị/bảng, audit khóa lựa chọn theo A11, cập nhật CHECKPOINTS và handoff, rồi dừng chờ nhóm. FAD không có giá trị theo nguồn; ma trận thứ sáu phải N/A. Oracle từng nguồn có dùng target chỉ là cận trên validation.
+
 Cập nhật ngày 2026-11-07 khoảng 06 giờ 43 Việt Nam. Công việc PAUSED theo yêu cầu mới nhất “dừng và lưu handoff”. Chỉ tiếp tục khi người dùng yêu cầu tiếp tục. Đường dẫn dưới đây tính từ gốc worktree `research-v5-panel`.
 
 ## Trạng thái tạm dừng hiện hành

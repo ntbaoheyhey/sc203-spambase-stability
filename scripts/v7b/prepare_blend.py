@@ -85,14 +85,18 @@ def main(out, push):
     response = api.kernels_push(str(folder), timeout='3600', acc='NvidiaTeslaT4')
     write_json(folder / 'submission.json', {'utc': now(), 'response': response.to_dict()})
     remote = folder / 'remote'
-    api.kernels_pull(metadata['id'], str(remote), metadata=True)
+    actual_ref = '/'.join(response.to_dict()['url'].split('/')[-2:])
+    if actual_ref.split('/')[0] != 'aajayagh':
+        raise ValueError('Unexpected remote owner')
+    api.kernels_pull(actual_ref, str(remote), metadata=True)
     actual = read_json(remote / 'kernel-metadata.json')
-    for key in ['id', 'is_private', 'enable_gpu', 'enable_internet', 'kernel_sources', 'dataset_sources']:
+    assert actual['id'] == actual_ref
+    for key in ['is_private', 'enable_gpu', 'enable_internet', 'kernel_sources', 'dataset_sources']:
         assert sorted(actual[key]) == sorted(metadata[key]) if isinstance(metadata[key], list) else actual[key] == metadata[key]
     assert sha(remote / actual['code_file']) == sha(folder / 'run.py')
     write_json(folder / 'identity-verified.json', {'utc': now(), 'status': 'verified_private_offline',
-               'kernel': metadata['id'], 'script_sha256': sha(folder / 'run.py')})
-    print({'kernel': metadata['id'], 'status': api.kernels_status(metadata['id']).status.name})
+               'kernel': actual_ref, 'script_sha256': sha(folder / 'run.py')})
+    print({'kernel': actual_ref, 'status': api.kernels_status(actual_ref).status.name})
 
 
 if __name__ == '__main__':
