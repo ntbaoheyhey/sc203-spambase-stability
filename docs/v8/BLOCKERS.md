@@ -13,3 +13,9 @@ Target `1125372_deg5` là mono native, bộ đọc v5 chỉ nhận stereo. Ba l�
 Sau resume thấy downloader cũ còn tồn tại cùng downloader mới, có request bị giới hạn. Dừng hai PID, thêm singleton lock và nhịp request; giữ mọi tệp đã tải. Cách khắc phục thứ nhất: một downloader, concurrency 2, tối thiểu hai giây giữa tải audio; dừng lượt khi nhận 429. Chưa được coi input đủ cho tới khi đủ 474 receipt/hash và verification đạt.
 
 B3 cập nhật: lần khắc phục thứ nhất còn HTTP 429 và đã dừng đúng gate. Sau thời gian không gửi request, một probe metadata trả HTTP 200 (`rate-limit-diagnostic.json`). Lần khắc phục thứ hai giữ singleton, pacing cả metadata lẫn audio, và receipt mỗi lượt đặt tên mới. Nếu tiếp tục 429 thì dừng phần tải theo H9; không lặp thêm hoặc đổi IP/tài khoản để né giới hạn.
+
+## B4 — upload s1 bị ngắt khi người dùng tạm dừng: đang recovery
+
+Uploader trước bị dừng theo yêu cầu, có upload-intent/build nhưng chưa có response. Sau khi người dùng cho tiếp tục, status target trả 403; không dùng 403 đơn lẻ làm bằng chứng thiếu dataset. Đã xác minh tài khoản đúng owner, một dataset private control ready, và toàn bộ owner inventory không có ref s1. Receipt `dataset-s1/reconcile-current-session.json` và `reconcile-1794034844350261000.json` ghi bằng chứng.
+
+Cách khắc phục thứ nhất: một recovery cùng ref `aajayagh/sc203-v8-inputs-20261107-s1`, dùng resumable upload của SDK, giữ nguyên upload-intent/build/partial và thêm upload-recovery-1-intent.json. Máy chủ xác nhận HTTP 308 có byte đã nhận; archive 3.151.064.995 byte đang truyền. Chưa coi blocker đã xử lý xong cho tới khi private owner/inventory/hash gate đạt và có verified.json. Không khởi chạy upload thứ hai khi process hiện tại còn sống hoặc chưa reconcile kết quả.
