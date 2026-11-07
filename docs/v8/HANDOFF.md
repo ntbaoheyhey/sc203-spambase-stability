@@ -1,0 +1,30 @@
+# Handoff v8-AUTO đang hoạt động
+
+Không phải yêu cầu tạm dừng. Người dùng cho phép tự chạy R1–R4; trần mới là 60 T4-giờ, gate 58, dự phòng 2. R2 vẫn tối đa 7, margin 25%. Không bật driver B3 hoặc lịch cũ, không chia sẻ asset, không train ngoài E. Chỉ commit/push nhánh research-v5-panel và cập nhật draft PR #4.
+
+Output: `outputs/v8_20261107T051659Z`. R1 đã khóa, mọi hash R1 còn nguyên. Ledger mở đầu 23.693539570463336; chưa có submission GPU v8 tại lần cập nhật này. Luôn đọc receipt và status thật trước khi nối việc; không gửi lại khi đã có submission-intent.
+
+## Công việc đang chạy
+
+- Downloader `scripts/v8/fetch_inputs.py`, PID ghi nhận 85139, session công cụ 49324; log `fetch-inputs-paced.log`. Có singleton lock, 2 worker, pacing, dừng lượt nếu HTTP 429. Lần cập nhật gần nhất 224/474 input, không có blocker mới trong lượt này. Kiểm lại PID/thời điểm và progress trước mọi thao tác.
+- Helper `scripts/v8/prepare_shard_when_ready.py --index 1`, PID ghi nhận 86855, session 45013; log `prepare-shard1.log`. Chờ đủ 237 input đầu, kiểm hash/native audio, đóng gói và tạo dataset private s1. Helper này không gửi GPU. Đọc `dataset-s1/verified.json` trước submit.
+- Quota API lúc 05:39 UTC: aajayagh còn 27.9716638525 giờ, lquangnhtt còn 30; không có reservation. Tách riêng với ledger khoa học.
+
+## Bước tiếp
+
+1. Kiểm STOP, downloader/helper và các receipt. Không chạy downloader thứ hai. Nếu lần pacing này tiếp tục 429 thì H9 đã dùng hai cách khắc phục; dừng phần tải, ghi blocker và làm phần độc lập.
+2. Khi đủ 237 input s1, xác minh `inputs/verification-s1.json` và `dataset-s1/verified.json`. Nếu upload chưa ready, reconcile cùng dataset, không tạo bản trùng. Khi đủ input s2, chạy `verify_inputs_shard.py --index 2`, rồi `private_inputs_shard.py --index 2`.
+3. Kiểm mã mới và test trước GPU, commit R1/runner lên nhánh đã cho phép. `submit_r2.py --index 1` build; chỉ thêm --push khi các gate/receipt đạt. Bắt buộc đối chiếu identity private/offline và ledger trước submit. Shard hard timeout 6300 giây, charge cả hai T4.
+4. `collect_r2.py --index 1` thu hồi khi terminal, kiểm toàn artifact và charge đúng một lần. Dùng Python control. Không chạy lại inference khi chưa kiểm output đang có.
+5. `submit_cpu_replay.py --index 1 --push` chạy private CPU/offline trên 24 nguồn đã chọn trước kết quả (giao với shard); `collect_cpu_replay.py --index 1` thu hồi. `verify_r2.py --index 1` kiểm CPU, waveform, hai công thức FAD, append registry và reproject. Nếu mismatch, giữ receipt và không công nhận giai đoạn; không nới tolerance.
+6. Sau s1 verified và projection within_r2_budget mới submit s2. Chạy quy trình collect/replay/verify tương tự. Sau đó aggregate bảng/CI bootstrap 10000 theo nguồn và phán theo C; áp F trước E. Mã aggregate/report cuối chưa viết xong tại snapshot này.
+7. Khảo sát R3 đã ghi `docs/v8/SCALEUP_OPTIONS.md`, bốn ứng viên và nguồn 2024–2026 đã mở. Điểm sơ bộ S1=10, S2=6, S3=3, S4=9 dựa F1; chưa quyết định E vì chưa có R2. `r3-preliminary-check.json` kiểm lại số và tổng rubric. Training là future work, chưa đủ ba điều kiện.
+8. Hoàn thiện R4, báo cáo tiếng Việt, registry audit, SHA256, AUTO_AUDIT, cập nhật REPORT_v5 và draft PR #4. Không đánh dấu hoàn tất nếu còn thiếu bằng chứng.
+
+## Môi trường và lưu ý
+
+Python science: `../../.venv/bin/python`; PYTHONPATH cho metric: `outputs/v5_panel_20261106T025157Z/verify-deps:src`; OPENBLAS_NUM_THREADS=1 và VECLIB_MAXIMUM_THREADS=1. Python control: `../sonicmaster-kaggle/.qa/kaggle-control/bin/python`, PYTHONPATH=src. Credentials nằm ngoài repo; không in hoặc lưu token.
+
+Native target mono ở 1125372_deg5 đã có từ dataset, không phải file hỏng. Loader mới chỉ lặp mẫu mono thành L/R trong bộ nhớ; FLAC nguyên byte. Worker/metric/PREREG R1 không sửa; wrapper mới khóa trong `audio-adapter-lock.json`. Ba test adapter/metric và thêm hai test quyết định/FAD đạt; tổng 5 test. Receipt raw/canonical hash lưu rõ. Không thay cohort hoặc score để khớp bài.
+
+Có hai downloader sau resume; đã dừng cả hai trước khi thêm singleton/pacing. HTTP 429 được ghi B3; lượt pacing thứ hai đang tiến triển. Các log lỗi cũ giữ nguyên, có traceback đường dẫn tuyệt đối; khi đóng gói chỉ xuất bản bản log đã redact kèm hash nguồn, không ghi đè log gốc. Không đưa token/signed URL vào file.

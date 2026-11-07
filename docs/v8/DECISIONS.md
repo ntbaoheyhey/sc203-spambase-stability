@@ -1,0 +1,26 @@
+# Quyết định tự động v8-AUTO
+
+## D0 — khởi động theo yêu cầu v8-AUTO
+
+Quy tắc: mở đầu, H1/H2/H3 và mục 2 của yêu cầu mới. Việc gửi prompt là F1: OK và ủy quyền tự chạy R1–R4 trong quy tắc đã khóa. Bằng chứng yêu cầu: outputs/v8_20261107T051659Z/user-request.md, SHA256 2bc74edae5b90bfa2625658142aedff65f0c5f7afdad4a645128362eef49b3a4. Tiếp tục research-v5-panel; không bật lại driver B3 cũ hoặc lịch hằng giờ. Ledger mới kế thừa số đã dùng và SHA256 ledger cũ; giữ nguyên mọi output/lock v5/v7b. Network chỉ phục vụ nguồn khoa học/upstream trong R1/R3, model/dataset revision đã pin, Kaggle private và draft PR #4 được ủy quyền. Ghi từng URL đã truy cập.
+
+## D1 — người dùng nâng trần phase
+
+2026-11-07T05:18:23.566579+00:00; chỉ thị mới nhất nguyên văn: “Nâng trần toàn phase lên 60 T4-giờ, giữ 2 giờ dự phòng”. Định danh mục hỏi: `["request_user_input_async","call_9ea63751835c4c26b81cccab00f54cfd",0]`. Thay riêng số H1: trần 60, gate dự toán 58, giữ 2 dự phòng. Không đổi giới hạn 7 giờ riêng R2, margin 25%, giới hạn shard hai giờ hoặc các H-rule khác. Chi phí mở đầu 23.693539570463336 T4-giờ. Receipt: outputs/v8_20261107T051659Z/cap-amendment.json, SHA256 c6d621a9b95bc5f1981326fdb867ddc4e9cb3b6f37189f242d25139d85bcdc77.
+
+## D2 — R1: tập tái lập và hai FAD
+
+Quy tắc A/B/C; input `catalog-overview.json`, `paper-numbers.json`, `r2-projection.json`, toàn bộ SHA trong r1-lock. Full official test dự toán 101.806 T4-giờ nên chọn mẫu phân tầng 474 nguồn, 19 thuộc tính, min 14 nguồn; 7.000 giờ gồm margin 25%. Khóa cohort trước kết quả. Bài dùng default CLAP HTSAT-tiny, khác CLAP HTSAT-base ở v5; chạy hai bộ embedding với tên riêng, không dùng FAD v5 thay số original. Dung sai và ngưỡng F khóa trong PREREG_v8; tự chuyển R2 sau kiểm input và gate ngân sách. Không khởi động driver B3 lịch sử.
+
+Điều gì có thể sai ở đây:
+- Dự toán thêm 6.382 giây/clip cho metric mới là giả định; phải reproject theo shard thật.
+- Cohort một biến thể/nguồn thay tỷ lệ biến thể của official; báo subgroup và không suy rộng con số full test.
+- Code tác giả không khóa version/crop seed cho FAD/PQ; protocol chỉ tái lập phần đã xác minh.
+- Main-table CI không được công bố; tolerance 20% do ta tiền đăng ký, không phải CI tác giả.
+- Nhận định từ snippet không áp dụng full song/piano/RemFX hoặc đánh giá nghe.
+
+## D3 — tương thích input mono, trước GPU R2
+
+Quy tắc B và H2/H9. `input-diagnostic.json` phát hiện target `1125372_deg5` có một kênh, đúng 44.1 kHz/30 giây; không phải tải hỏng. Upstream đọc mono trực tiếp, gộp stereo theo trung bình và trả stereo ratio 0 cho mono. Adapter bổ sung lặp nguyên mẫu mono sang L/R trong bộ nhớ, không chỉnh gain, resample hoặc byte FLAC; stereo là identity. Hai kênh này cho đúng mono signal và stereo ratio của upstream. Đây là sửa tương thích định dạng, không thay cohort/cấu hình/ngưỡng. Worker, metric và PREREG đã khóa giữ nguyên byte; wrapper và loader mới khóa riêng trong `audio-adapter-lock.json`. Ba test đạt trong bộ phụ thuộc đã pin. Receipt native/canonical hash lưu mỗi input mới; báo deviation cho các metric tham chiếu dùng stereo chuẩn hóa.
+
+Lượt resume phát hiện hai downloader cùng tồn tại; đã dừng cả hai, giữ file hoàn tất/partial/receipt, thêm khóa singleton và giới hạn request. HTTP 429 ngừng việc tải mới của lượt đó thay vì tiếp tục retry hàng loạt. Receipt `input-transfer-recovery.json`; không có GPU mới.

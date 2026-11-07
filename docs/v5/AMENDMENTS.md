@@ -79,3 +79,12 @@ Người phê duyệt trần 36 T4-giờ là người dùng trong chính chat SC
 V7b yêu cầu B3 một lượt mỗi cấu hình, bao gồm baseline, copy-input, phương án blend khóa trên validation và tối đa hai cấu hình được chọn. Bằng chứng seed bất biến hiện có áp dụng cho cấu hình B0 đã đo. Phạm vi tất định của các cấu hình khác được báo theo bằng chứng thực tế. Thiết kế B3 rút gọn và dự toán chi tiết sẽ khóa tại F2 trước khi chấm held-out.
 
 Ngưỡng thực tiễn và quy tắc chọn cấu hình tiếp tục lấy từ PREREG_v5 đã khóa. Diễn giải importance ở F1 dùng biên độ so với ngưỡng thực tiễn theo v7b. Dữ liệu B0/B1 đã kiểm được tái dùng. Các phân tích bổ sung F1 và phép chấm blend trên 64 validation thuộc phạm vi v7b. Phép chạy Kaggle private dùng các quyền tài khoản đã được người dùng cho phép trong chat. File phương pháp `docs/v5/F1_METHOD_v7b.md` khóa các chi tiết triển khai trước khi tính phân tích bổ sung.
+
+
+## A12 — v8-AUTO và trần phase 60 T4-giờ
+
+Ngày 07/11/2026, yêu cầu SC203 v8-AUTO thay quy trình dừng F1/F2/F3 bằng tự chạy R1–R4 trong các quy tắc đã khóa. Việc gửi prompt là F1: OK. Không khởi động lại driver B3 v5/v7b; không bật lịch hằng giờ cũ. Bằng chứng nguyên văn ở `outputs/v8_20261107T051659Z/user-request.md`, SHA256 `2bc74edae5b90bfa2625658142aedff65f0c5f7afdad4a645128362eef49b3a4`.
+
+Người dùng trả lời nguyên văn “Nâng trần toàn phase lên 60 T4-giờ, giữ 2 giờ dự phòng”, định danh mục hỏi `["request_user_input_async","call_9ea63751835c4c26b81cccab00f54cfd",0]`. Trần khoa học chung mọi tài khoản là 60; gate dự toán là 58; giữ 2 giờ dự phòng; margin 25% và giới hạn riêng R2 7 T4-giờ vẫn áp dụng. Ledger mở đầu v8 kế thừa 23.693539570463336 T4-giờ từ F1; receipt `outputs/v8_20261107T051659Z/cap-amendment.json`. Quota tài khoản là thông tin vận hành riêng, không cộng thêm vào trần.
+
+Đọc `docs/v8/SESSION.json`, `docs/v8/HANDOFF.md`, `docs/v8/CHECKPOINTS.md`, `docs/v8/DECISIONS.md` và status/receipt hiện có để tiếp tục. Mọi dữ liệu mới ở `outputs/v8_20261107T051659Z/`; giữ nguyên baseline/lock/kết quả cũ. R1 đã khóa; R2 đang chuẩn bị input theo cohort 474 nguồn. Chưa chạy GPU v8 tại thời điểm amendment này. Chỉ chuyển bước theo các gate và kiểm độc lập của PREREG_v8; STOP và H9 tiếp tục có hiệu lực.

@@ -1,5 +1,8 @@
 # Handoff SC203 v5 Phase C
 
+> Trạng thái mới nhất: v8-AUTO đang hoạt động theo A12; các điểm dừng F1/v5 bên dưới là lịch sử. Đọc docs/v8/HANDOFF.md và docs/v8/SESSION.json. Trần phase 60 T4-giờ, gate 58, dự phòng 2. Không khởi động driver B3 cũ.
+
+
 
 ## F1 v7b hoàn tất — dừng chờ “F1: OK”
 
