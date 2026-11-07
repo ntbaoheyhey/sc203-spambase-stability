@@ -1,0 +1,72 @@
+{
+  "utc": "2026-11-07T15:22:21.718392+00:00",
+  "events": [
+    {
+      "run_id": "v12_continuation_failed_learned_pq",
+      "launch": {
+        "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned_pq-launch.json",
+        "sha256": "78e42320add1e783dd4216d5656190fda313468b152cb3f1bfb8760406882de0"
+      },
+      "log": {
+        "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned_pq.log",
+        "sha256": "114d4fa7c31867c581d30ebca4d836132921e4b02749e23fb3441b1efc615a99"
+      },
+      "source_snapshot": {
+        "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/source-snapshots/8059e7a3443e59e2cc586cd6da4edecc3cc23f8268bd51bd3b1f217b5b9e61c5.py",
+        "sha256": "8059e7a3443e59e2cc586cd6da4edecc3cc23f8268bd51bd3b1f217b5b9e61c5"
+      },
+      "reason": "CPU dependency namespace omitted pinned torchaudio default _CPU; no metric evaluated; one CPU repair, original log retained",
+      "cpu_s": null,
+      "approximate_elapsed_s": 1.8569459915161133
+    },
+    {
+      "run_id": "v12_continuation_failed_learned_clap",
+      "launch": {
+        "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned_clap-launch.json",
+        "sha256": "a0cdef30f6bb87b9c41da21e78cd1d9d6c6701acff4a919b7aae9daa768b10d6"
+      },
+      "log": {
+        "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned_clap.log",
+        "sha256": "aca249ec5a27f331226c812a76102156bee293d7abb32057a819f3e56f773595"
+      },
+      "source_snapshot": {
+        "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/source-snapshots/78488a4419c31937ab732c02f610cd88bf461fb52a8536438feb594e9277f8a1.py",
+        "sha256": "78488a4419c31937ab732c02f610cd88bf461fb52a8536438feb594e9277f8a1"
+      },
+      "reason": "Second embedding exceeds preregistered verification tolerance; stopped without retry or tolerance change",
+      "cpu_s": null,
+      "approximate_elapsed_s": 4.668287992477417
+    },
+    {
+      "run_id": "v12_continuation_failed_audio_identity",
+      "launch": {
+        "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/audio_identity-launch.json",
+        "sha256": "58779423c58daa23392013a160b29632d6ca3df3b69f0cd6e028062f973b937f"
+      },
+      "log": {
+        "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/audio_identity.log",
+        "sha256": "9b5673c5bea2b45e5c498f10b35f67c9da1a26dc513cfbd147c7263f5cd7e775"
+      },
+      "source_snapshot": {
+        "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/source-snapshots/feb3d10c3dad50ec6bf6c97d8887713840cb4127a0d7a31d3fdf85992c661e86.py",
+        "sha256": "feb3d10c3dad50ec6bf6c97d8887713840cb4127a0d7a31d3fdf85992c661e86"
+      },
+      "reason": "CPU audit did not handle 160 legacy receipts without formats; one schema repair; originals unchanged",
+      "cpu_s": null,
+      "approximate_elapsed_s": 0.09285879135131836
+    }
+  ],
+  "prelaunch_repairs": [
+    {
+      "issue": "Literal newline escape in initial learned-audit source; syntax fixed before launch receipt or scoring",
+      "repairs": 1,
+      "limit_per_cpu_blocker": 2
+    },
+    {
+      "issue": "Two read-only inline wheel-source inspection commands had the same newline syntax error; corrected command was read-only",
+      "experimental_run": false
+    }
+  ],
+  "no_remote_retry": true,
+  "no_scientific_tolerance_change": true
+}

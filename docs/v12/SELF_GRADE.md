@@ -14,3 +14,7 @@ Không trừ vì kết quả âm. P3/P13FAIL và giới hạn pilot vẫn giữ;
 ## Chấm cuối sau delivery
 
 Package push/PR body/cleanup đã xác minh, nhóm tuân thủ vận hành sau delivery có thể tăng từ1.8 lên2.0 về delivery, nhưng **S1 FAIL** vì raw pytest log local có absolute path. Theo luật hard-rule cap, tổng cuối **3/10**, không dùng điểm quy đổi6.9/8 phía trên để tuyên bố đạt. Receipt `handoff/RULE_DEVIATION.json`; P3/P13 vẫnFAIL, số khoa học không thay.
+
+## Continuation
+
+P13 vẫnFAIL vìCLAP vượt tolerance,dù predictor/waveform/PQ đạt. V8 chuyểnFAIL: lần dừngtrước chưa hếtviệcCPU hợp lệ. Khôngxóa lịch sử bằng việc chạytiếp. 38PASS/4FAIL/5NA; hardrulecap vẫn3/10. Receipt trong AUDIT_CONTINUATION.md.

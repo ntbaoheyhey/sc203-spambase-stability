@@ -18,3 +18,19 @@ Do not rerun those commands into the existing output: exclusive-create receipts 
 Scientific algorithm: train-fold mean reference rank selects scalar ARM-G; prediction is projected to the nearest candidate with cached PQ≥modelPQ−.10. Ties select the smaller alpha. Every GBM/MLP trial has defaults, fold IDs, training loss, versions and prediction hash in registry. Inactive family/features of G are retained in trial records but must not be interpreted as used features. The selected G model has no train loss trajectory; 10 seeds of a deterministic model do not add independent sources. Compute cost of evaluating PQ on candidates is excluded by reuse of old cache and is required in deployment.
 
 Implementation errors caught before experiment launch: literal newline syntax in remote draft, pilot and schema-correction helper were repaired once each; no trials replayed. First schema audit exposed three v12 rows without `kind`: explicit append-only kind=stat corrections refer to original row SHA; scientific fields are never corrected by that mechanism. The old v11 compile executor hash remains unknown; the new attested compile does not recreate history.
+
+
+## Continuation P13
+
+Các lệnh đã chạy tuần tự dưới cùng biến PYTHONPATH/thread như phần đầu:
+
+ - `../../.venv/bin/python scripts/v12/independent_predictor.py`
+ - `python3 scripts/v12/fetch_audit_models.py` (public checkpoint GET duy nhất; không Kaggle; file partial giữ nguyên tên sau verify)
+ - `../../.venv/bin/python scripts/v12/independent_waveform.py`
+ - `../../.venv/bin/python scripts/v12/independent_learned.py pq` (lỗiCPU namespace trước metric)
+ - `../../.venv/bin/python scripts/v12/independent_learned.py pq --attempt 2` (sửaCPU1lần,28mẫuPASS)
+ - `../../.venv/bin/python scripts/v12/independent_learned.py clap` (FAIL mẫu2,dừng khôngretry)
+ - `../../.venv/bin/python scripts/v12/audit_audio_identity.py` (schema cũ thiếuformats; sửaCPU1lần vào output mới,948hashPASS)
+ - `python scripts/v12/paper_audit_addendum.py` dùng Pythonbundled Codex,reportlab4.4.9,pypdf6.21.4; ghépPDF gốc với phụlục,không compile lạiLaTeX/sửa số cũ.
+
+Các launch receipt ghi PID/SHA; phiên bản script lỗi và sau sửa được giữ trong source-snapshots, hash khớplaunch; snapshot tạo sau, không giảvờ ghi trước. Failedrun đều appendregistry,CPUunknown=null. Không replay các lệnh trên vàooutput cũ: exclusive-create bảo vệreceipt. Learned audit bật HF_HUB_OFFLINE=1,TRANSFORMERS_OFFLINE=1; không tokenizer/network. Kế thừa tolerance1e-7/1e-4 từ CPU replay v8 và ghi plan trước scoring. Không sửa tolerance theo sai lệch.

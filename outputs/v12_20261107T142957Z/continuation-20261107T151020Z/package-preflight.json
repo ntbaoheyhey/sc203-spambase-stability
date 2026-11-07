@@ -1,0 +1,57 @@
+{
+  "utc": "2026-11-07T15:26:21.840943+00:00",
+  "status": "PASS",
+  "staged_files": 188,
+  "max_staged_file_bytes": 1489959,
+  "secrets_or_absolute_local_path_findings": [],
+  "local_models_not_staged": true,
+  "launch_checks": [
+    {
+      "launch": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/metric_model_download-launch.json",
+      "script": "scripts/v12/fetch_audit_models.py",
+      "matching_current_or_snapshot": true
+    },
+    {
+      "launch": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned_pq-launch.json",
+      "script": "scripts/v12/independent_learned.py",
+      "matching_current_or_snapshot": true
+    },
+    {
+      "launch": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/predictor_independent-launch.json",
+      "script": "scripts/v12/independent_predictor.py",
+      "matching_current_or_snapshot": true
+    },
+    {
+      "launch": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/audio_identity-launch.json",
+      "script": "scripts/v12/audit_audio_identity.py",
+      "matching_current_or_snapshot": true
+    },
+    {
+      "launch": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/paper_audit_addendum-launch.json",
+      "script": "scripts/v12/paper_audit_addendum.py",
+      "matching_current_or_snapshot": true
+    },
+    {
+      "launch": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned_clap-launch.json",
+      "script": "scripts/v12/independent_learned.py",
+      "matching_current_or_snapshot": true
+    },
+    {
+      "launch": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned_pq_repair1-launch.json",
+      "script": "scripts/v12/independent_learned.py",
+      "matching_current_or_snapshot": true
+    },
+    {
+      "launch": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/audio_identity_repair1-launch.json",
+      "script": "scripts/v12/audit_audio_identity.py",
+      "matching_current_or_snapshot": true
+    },
+    {
+      "launch": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/waveform_independent-launch.json",
+      "script": "scripts/v12/independent_waveform.py",
+      "matching_current_or_snapshot": true
+    }
+  ],
+  "scientific_and_registry_check": "current-integrity.json and registry-continuation.json",
+  "new_scripts_ast_parse_pass": 9
+}

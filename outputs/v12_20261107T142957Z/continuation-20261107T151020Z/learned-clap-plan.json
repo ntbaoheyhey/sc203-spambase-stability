@@ -1,0 +1,42 @@
+{
+  "utc": "2026-11-07T15:19:14.404043+00:00",
+  "mode": "clap",
+  "selection": {
+    "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/waveform-audit-plan.json",
+    "sha256": "7e568f528e8c5a0b27417cb8115c27aebf255fde3ca4ec68508e59a72147d5e9"
+  },
+  "checkpoint": {
+    "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/local-models/clap.pt.partial",
+    "sha256": "fae3e9c087f2909c28a09dc31c8dfcdacbc42ba44c70e972b58c1bd1caf6dedd"
+  },
+  "device": "cpu",
+  "tolerance": 0.0001,
+  "tolerance_source": {
+    "path": "src/sonic_v8/cpu_replay.py",
+    "sha256": "c6a8b063fe60ace24d738eda16d2a810424ccc696755cce1e4ac046195d3d6c2"
+  },
+  "code_dependencies": [
+    {
+      "path": "scripts/v12/independent_waveform.py",
+      "sha256": "4cc604fad54a1642755c21ea9c7fea61aa6377dd63859ad307b6a1068bcf538c"
+    },
+    {
+      "path": "scripts/v12/continuation_common.py",
+      "sha256": "7711bb278e0f838ffb1f10fe9d6d01f1e6ffe9c7661846bd62aa8c601eb0ad53"
+    }
+  ],
+  "wheels": [
+    {
+      "path": "outputs/v5_panel_20261106T025157Z/accounts/offline-download/outputs/v5_panel_20261106T025157Z/b1/offline-assets/wheelhouse/laion_clap-1.1.7-py3-none-any.whl",
+      "sha256": "5451024fb9563a6f781945648151d2342845c0e06efb9304c4a9e08ae5711209"
+    },
+    {
+      "path": "outputs/v5_panel_20261106T025157Z/accounts/offline-download/outputs/v5_panel_20261106T025157Z/b1/offline-assets/wheelhouse/torchlibrosa-0.1.0-py3-none-any.whl",
+      "sha256": "89b65fd28b833ceb6bc74a3d0d87e2924ddc5a845d0a246b194952a4e12a38cb"
+    }
+  ],
+  "no_network": true,
+  "no_selection": true,
+  "heldout": false,
+  "shared_parts": "Pinned model architecture, weights and neural-network library. Independent input pipeline, model loading and output aggregation."
+}

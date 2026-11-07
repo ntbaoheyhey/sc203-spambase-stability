@@ -1,0 +1,11 @@
+[system-path] UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at [system-path]
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+clap 1507582_deg3 0 error 8.925367708531584e-05 seconds 0.27
+clap 1507582_deg3 0.25 error 0.0001072809210270892 seconds 0.22
+Traceback (most recent call last):
+  File "[system-path]", line 125, in <module>
+    try:main(args.mode,args.attempt)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[system-path]", line 118, in main
+    raise RuntimeError('learned metric mismatch')
+RuntimeError: learned metric mismatch

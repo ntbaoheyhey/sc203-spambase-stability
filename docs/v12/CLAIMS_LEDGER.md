@@ -46,3 +46,13 @@ Mọi số thực nghiệm trong bảng được sinh từ CSV; đơn vị là n
 
 File nguồn và locator đầy đủ: outputs/v12_20261107T142957Z/claims.json.
 Không claim cải thiện, full reproduction, nhân quả hoặc kết quả nghe thử. COHORT_DIAGNOSTIC mô tả.
+
+## Kiểm chứng continuation
+
+| Claim | Giá trị | Receipt + SHA256 |
+|---|---|---|
+|predictor|39 lượt;2496 prediction;195 means|`outputs/v12_20261107T142957Z/continuation-20261107T151020Z/predictor-audit.json` d12ba129ac12847733d23bc8439c16f57dca8d11c63ac477ac59cc93df2e3159|
+|waveform|28 waveform;112 metrics;max2.4586574887131007e-8|`outputs/v12_20261107T142957Z/continuation-20261107T151020Z/waveform-audit.json` 70c9f949d5d81bf8d10536c5ce8e14aad564c3e179100388610db6af78ae5dbe|
+|pq|28 mẫu;max2.86102294921875e-6|`outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-pq-repair1/learned-pq-audit.json` 8bfc3f407a623297cbf119a26dfcc6bf79d76d7321c7880713ff5fb078ccc14d|
+|clap|FAIL:0.0001072809210270892>1e-4;mẫu2|`outputs/v12_20261107T142957Z/continuation-20261107T151020Z/learned-clap-blocker.json` 2e71014cc1c130d134c2131e3d317a6672f339dcbe13c875ed1e67b1c771b161|
+|identity|948FLAC;474nguồn;0nhómtrùngkhácnguồn/split|`outputs/v12_20261107T142957Z/continuation-20261107T151020Z/audio-identity-repair1/audio-identity-audit.json` a86cac552ef64514a912802bf8de40595b0de9c15f7d790eb5ca474825a4583c|
