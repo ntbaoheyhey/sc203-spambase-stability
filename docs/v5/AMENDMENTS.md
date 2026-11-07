@@ -1,5 +1,9 @@
 # Điều chỉnh quy trình SC203 v5
 
+## A14 — tiếp tục v8 từ handoff sau lỗi kết nối chat
+
+Ngày 07/11/2026, người dùng yêu cầu “tiếp tục công việc từ handoff”. Yêu cầu này kết thúc tạm dừng A13 và tiếp tục phạm vi R1–R4 đã khóa theo A12. Chat trước đã gỡ STOP sau yêu cầu “tiếp tục” nhưng bị lỗi kết nối; downloader vẫn sống. Đã kiểm process, khóa và receipt trước khi nối, không khởi động trùng hoặc nâng ngân sách. Reconcile upload s1 bằng tài khoản đúng owner, private control và complete owner inventory; một recovery cùng ref giữ nguyên intent cũ. Chi tiết và hash tại `outputs/v8_20261107T051659Z/resume-current-session.json` và `docs/v8/HANDOFF.md`. Không bật driver B3 hoặc lịch cũ.
+
 ## A13 — tạm dừng v8-AUTO theo người dùng, 07/11/2026 05:58 UTC
 
 Người dùng yêu cầu “lưu handoff và dừng”. Tạm ngưng mọi bước tự nối tới khi có chỉ thị tiếp tục. STOP đã tạo ở gốc worktree; driver, hai helper, uploader và downloader v8 đã kết thúc, kiểm PID không còn. Không gửi GPU v8; ledger giữ 23.693539570463336/60 T4-giờ, dự phòng 2. Có 305/474 receipt input. Upload dataset s1 bị ngắt trước response, phải reconcile cùng ref trước mọi upload lại; giữ nguyên dữ liệu, partial và intent. Handoff hiện hành: `docs/v8/HANDOFF.md`; receipt `outputs/v8_20261107T051659Z/pause-20261107T055812Z.json`. Các heartbeat và chỉ dẫn tự chạy trước đây không được gỡ STOP hoặc khôi phục công việc khi chưa có yêu cầu mới. Không bật lịch cũ.

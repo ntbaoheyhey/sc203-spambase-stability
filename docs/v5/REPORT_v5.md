@@ -1,5 +1,15 @@
 # Báo cáo SC203 v5 Phase C
 
+## Cập nhật hiện hành — v7b/F1 và v8, ngày 07/11/2026
+
+B2 đã hoàn tất và được kiểm đủ 3264/3264 clip. Gói F1 v7b đã khóa: 48 cấu hình, 576 so sánh với baseline/copy-input trên sáu metric, 10.000 bootstrap paired theo nguồn. **0/48 cấu hình đủ điều kiện**; không có điểm nào thắng copy-input ở ít nhất hai metric tham chiếu hoặc cải thiện quá ngưỡng thực tiễn so với baseline. F1 là kết quả validation, không phải kết luận tái lập bài trên test. Bằng chứng: `outputs/v7b_20261107T042646Z/F1_PACKAGE.md`, `f1-lock.json`, `registry-check.json`.
+
+Theo A12, công việc chuyển sang v8-AUTO R1–R4. R1 đã khóa cohort tái lập một phần 474 nguồn/19 thuộc tính, protocol, dung sai và rubric trước kết quả. R2 đang chuẩn bị dữ liệu private sau khi tiếp tục từ lần tạm dừng; chưa có submission GPU hoặc kết luận bảng R2 ở lần cập nhật này. Báo cáo tái lập sẽ chỉ được công nhận sau kiểm waveform, replay CPU và hai công thức FAD. R3 mới có khảo sát và điểm sơ bộ; E/R4 chưa thực hiện, chưa train.
+
+Ngân sách hiện hành: **23.693539570463336/60 T4-giờ**, gate 58 và dự phòng 2; riêng R2 tối đa 7 gồm margin. Không bật driver B3 hoặc lịch cũ. Trạng thái và bằng chứng mới: `docs/v8/HANDOFF.md`, `PREREG_v8.md`, `REPRO_MATRIX.md`, `SCALEUP_OPTIONS.md`, và `outputs/v8_20261107T051659Z/status.json`.
+
+## Snapshot báo cáo v5 trước khi hoàn tất B2 — giữ để truy vết
+
 Cập nhật UTC 2026-11-06T20:50:04.843472+00:00.
 
 ## Trạng thái

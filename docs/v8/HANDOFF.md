@@ -1,3 +1,20 @@
+# Handoff v8-AUTO — ĐANG TIẾP TỤC
+
+Người dùng yêu cầu “tiếp tục công việc từ handoff” ngày 07/11/2026. Chat trước bị systemError sau khi gỡ STOP đúng yêu cầu “tiếp tục”; một downloader sống sót. Đã kiểm chỉ có một downloader và chưa có GPU submission-intent R2. Receipt mới: outputs/v8_20261107T051659Z/resume-current-session.json. Snapshot bên dưới được giữ nguyên như lịch sử; các câu “đã tạm dừng” trong snapshot không còn là trạng thái hiện tại.
+
+## Trạng thái nối việc đã kiểm lúc 07:02 UTC (14:02 Việt Nam)
+
+- Downloader PID 93230, log fetch-inputs-resume-science-0652.log: đang tải tiếp từ receipt; 358/474 ở lần kiểm gần nhất, blocked=0. Không bật downloader thứ hai; nếu gặp 429 lần này thì H9 dừng phần tải.
+- Reconcile s1: credential đúng owner, private control dataset ready; complete owner inventory không có s1; status s1 trả 403. Receipt reconcile-current-session.json và reconcile-1794034844350261000.json. Đã cho đúng một lần recovery vào cùng ref, giữ upload-intent gốc. Không xóa upload-recovery-1-intent.json hoặc gửi lại.
+- Uploader recovery PID 99120, session 74094, log dataset-s1/recovery-upload.log. Chưa có upload.json/verified.json tại lần kiểm này. Process này đã nạp phiên bản script trước khi thêm finish(); khi nó hoàn tất cần tự đóng input-preparation-s1.json sau kiểm receipt, không chạy recovery lần nữa.
+- Helper s2 PID 99579, session 24410, log prepare-shard2-resume.log. Chờ đủ 237 input s2 rồi verify/package/upload private; không gửi GPU.
+- Chưa bật driver R2 trong chat hiện tại. Sau s1 verified và input-preparation-s1.json, kiểm process/intent/budget rồi chạy đúng một continue_r2.py.
+- R1, audio-adapter và analysis lock đều đúng hash. Bảy test v8 đạt lại; năm test recovery bổ sung đạt. Không sửa worker, metric, cohort, ngưỡng hoặc khóa.
+- Ledger vẫn 23.693539570463336/60 T4-giờ; gate 58, dự phòng 2, R2 tối đa 7, margin 25%.
+- Draft PR #4 còn mô tả v5 cũ; đang chuẩn bị cập nhật trung thực theo v8. Không merge/đóng PR hoặc nhận xét.
+
+## Snapshot lịch sử được bảo toàn
+
 # Handoff v8-AUTO — ĐÃ TẠM DỪNG THEO NGƯỜI DÙNG
 
 **Chỉ thị mới nhất:** “lưu handoff và dừng”, ngày 07/11/2026. Đã tạm dừng lúc 05:58:12 UTC (12:58:12 Việt Nam). Chỉ nối việc sau yêu cầu tiếp tục rõ ràng của người dùng. `STOP` tồn tại ở gốc worktree; không xóa hoặc khởi động lại do heartbeat cũ. Những mô tả tiến trình hoạt động bên dưới là snapshot lịch sử.
