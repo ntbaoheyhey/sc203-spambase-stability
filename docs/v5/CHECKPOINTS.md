@@ -354,4 +354,3 @@ Dự toán sau carry a5 còn 414 clip, 2.064092799 T4-giờ cho B2 và reserve B
 Ngày 07/11/2026. Theo A11, F1 phải hoàn tất và tự kiểm rồi dừng chờ “F1: OK”. A6 đã thu hồi/kiểm: đủ 3264/3264 clip B2. Chi phí a6 `1.456868022821111` T4-giờ, tổng trước blend `23.10377069990778/36`. Ngân sách 36 do người dùng phê duyệt trong chat, nguyên văn và định danh mục hỏi tại A11.
 
 Phân tích validation bổ sung nằm trong `outputs/v7b_20261107T042646Z/`. So sánh 48 điểm với baseline/copy-input có 10.000 bootstrap theo nguồn: 0/48 thắng copy-input ở ít nhất hai metric tham chiếu; thực tế 48 điểm đều có số metric tham chiếu thắng bằng 0. Selection provisional theo quy tắc cũ không có cấu hình đủ điều kiện. Importance và chấm blend đang thực hiện; chưa công bố F1 hoàn tất. Held-out chưa chấm.
-
