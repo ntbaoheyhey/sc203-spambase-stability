@@ -1,10 +1,10 @@
 {
-  "utc": "2026-11-07T14:17:36.570232+00:00",
+  "utc": "2026-11-07T14:21:23.975234+00:00",
   "criteria": [
     {
       "id": "S1",
       "status": "PASS",
-      "reason": "Không API/upload/GPU mới, không thay science locks; nhánh offline và phụ lục giới hạn.",
+      "reason": "Không API Kaggle/upload/GPU mới, không thay science locks; nhánh offline và phụ lục giới hạn.",
       "evidence": [
         {
           "path": "docs/v11/REPRODUCIBILITY.md",
@@ -12,7 +12,7 @@
         },
         {
           "path": "docs/v11/RULE_AUDIT.md",
-          "sha256": "9220bb6ce1970c45fd124102065e41c1484bdad682436fd8f6b70d65f45634b8"
+          "sha256": "a47549561ea3a2affbfa2c4dd12c18b996a3bdf21860e250e956d6542ab8d971"
         },
         {
           "path": "outputs/v11_20261107T134644Z/final-local-audit.json",
@@ -189,12 +189,16 @@
     },
     {
       "id": "S15",
-      "status": "NA",
-      "reason": "Chờ verify push + PR body ở delivery receipt cuối; không gọi hoàn tất trước.",
+      "status": "PASS",
+      "reason": "Package/status commit đã push và ls-remote khớp; PR4 body updated, vẫn open/draft/unmerged; final docs theo sau.",
       "evidence": [
         {
-          "path": "docs/v11/HANDOFF_v11.md",
-          "sha256": "9131c1e8a427d9f5f91629da9cd6555b5ed7345dc550f561e455b7284f4c3d55"
+          "path": "docs/v11/handoff/DELIVERY_20261107T142123Z.json",
+          "sha256": "f1b4d184bafafa6027e9a5d9d76b68a93e97a1828bf20fd4cb1338d59b6eba6a"
+        },
+        {
+          "path": "docs/v11/handoff/PR_UPDATE_20261107T141847Z.json",
+          "sha256": "2d0b1a4a5331e515fe21dea085f7de095a0ac48a6fc978426c1768c4c4c7d373"
         }
       ]
     },
@@ -443,7 +447,7 @@
       "evidence": [
         {
           "path": "docs/v11/handoff/reminder.log",
-          "sha256": "fa922d884a45624734c88c674d6e0b76d7a495df2b4dfdf9b75cb5e82b56a6b2"
+          "sha256": "d451924318f802647c9fa9da190fd049ecaf3af9309d64d373f5e540b1cddb69"
         }
       ]
     },
@@ -453,19 +457,19 @@
       "reason": "Chưa đủ 45 phút để quan sát snapshot tự động thứ hai; có snapshot đầu và snapshot kiểm tay.",
       "evidence": [
         {
-          "path": "docs/v11/handoff/AUTO_SNAPSHOT_latest.md",
-          "sha256": "63d24cc42c144413c572d3ef07b44ba3c20a6c9e26541e11f72e440ac2114319"
+          "path": "docs/v11/handoff/AUTO_SNAPSHOT_20261107T142124948974Z.md",
+          "sha256": "47967faeb32b8d2b69490abec543f8478f3234fe45c125611bbb85b4c6c0418d"
         }
       ]
     },
     {
       "id": "W5",
       "status": "PASS",
-      "reason": "Handoff đủ mục, khoảng cách dưới 75 phút; commit/push lịch sử được verify.",
+      "reason": "Ba semantic handoff, mọi khoảng cách dưới75 phút; bản cuối commit/push docs-only theo sau.",
       "evidence": [
         {
-          "path": "docs/v11/HANDOFF_v11.md",
-          "sha256": "9131c1e8a427d9f5f91629da9cd6555b5ed7345dc550f561e455b7284f4c3d55"
+          "path": "docs/v11/handoff/HANDOFF_20261107T142123Z.md",
+          "sha256": "aaf4023db7ca37f9b678f9f5123b2bb5e8a5bcca77413ea85e515930b74efb72"
         }
       ]
     },
@@ -482,24 +486,25 @@
     },
     {
       "id": "W7",
-      "status": "NA",
-      "reason": "Chờ DONE và quan sát exit/lock cleanup sau delivery.",
+      "status": "PASS",
+      "reason": "DONE làm reminder tự thoát; PID52964/52965 vắng, lock đã bỏ, không signal hoặc launchd.",
       "evidence": [
         {
+          "path": "docs/v11/handoff/CLEANUP_20261107T142037Z.json",
+          "sha256": "aef1604618e5773f748e629a1c4f7dc29f4f33e8771caa41cbbf4d099f10b474"
+        },
+        {
           "path": "docs/v11/handoff/reminder.log",
-          "sha256": "fa922d884a45624734c88c674d6e0b76d7a495df2b4dfdf9b75cb5e82b56a6b2"
+          "sha256": "d451924318f802647c9fa9da190fd049ecaf3af9309d64d373f5e540b1cddb69"
         }
       ]
     }
   ],
   "counts": {
-    "PASS": 25,
-    "NA": 10,
+    "PASS": 27,
+    "NA": 8,
     "FAIL": 3
   },
-  "pending_delivery": [
-    "S15",
-    "W7"
-  ],
+  "pending_delivery": [],
   "scope": "offline pilot; full R2/held-out gated"
 }

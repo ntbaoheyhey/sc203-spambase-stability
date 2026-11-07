@@ -20,6 +20,6 @@
 - **Kaggle/API tài khoản, upload, downloader, GPU submission:** không gọi trong v11 theo lộ trình/launch local; không có inventory remote mới để suy trạng thái server.
 - **Tài liệu chỉ đọc:** Phase L/venue dùng công cụ web theo các URL trong LIT_REVIEW/VENUES; tiếp nối này mở IJCAI PED-ANOVA và PMLR Hutter2014. Các tool-call cũ không có bản log lệnh độc lập đầy đủ; không dựng lại timestamps/response giả.
 - **GitHub:** đọc metadata PR4 (ba lần trong lượt tiếp nối do hai kết quả đầu không được in), git push origin HEAD:research-v5-panel và update body PR4 ở Z; delivery receipt ghi commit/ref/kết quả sau khi thực hiện. Không API Kaggle hoặc tài khoản bị khóa nào được dùng cho GitHub.
-- **Local:** pytest v8/v11, CPU postprocessing, xelatex/pdftoppm, registry checker, Git local, ps/hash/df. Hai lần đọc runtime-dependencies không tạo nghiên cứu; không scheduling hoặc bơm chat mới.
+- **Local:** pytest v8/v11, CPU postprocessing, xelatex/pdftoppm, registry checker, Git local, ps/hash/df. Ba lần đọc runtime-dependencies không tạo nghiên cứu; không scheduling hoặc bơm chat mới.
 
 Tuyên bố PASS tuân thủ chỉ giới hạn hành động đã ghi nhận; chi tiết thiếu attestation compilation và kiểm độc lập chưa đầy đủ được chấm FAIL riêng. Không dùng điểm tự chấm để nói đã hoàn thành toàn bộ paper.
