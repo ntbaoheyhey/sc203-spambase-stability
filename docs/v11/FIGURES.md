@@ -1,0 +1,14 @@
+# Hình và bảng v11
+
+Tất cả từ registry và file metric có hash; script tools/make_figures_v11.py. Phạm vi validation pilot.
+
+- F1_blend: outputs/v11_20261107T134644Z/figures/F1_blend.png SHA256 a3dee453feaa68817976d148c1b420c02d0b4de2db6cb38b9fdedaa5df60af06; CSV outputs/v11_20261107T134644Z/figures/F1_blend.csv SHA256 242de280f9b91060f4ec2cccb4a5c2654873c6aa223d58d95f7ebcf45046a09d
+- F2_comparison: outputs/v11_20261107T134644Z/figures/F2_comparison.png SHA256 ac15e6559a8ac02e2e83999cb0eff77914b023397277aaae532d5508e33b24cb; CSV outputs/v11_20261107T134644Z/figures/F2_comparison.csv SHA256 435e59122e9df78d393186ec4b1bc9196324bd33e1139f0832c6f2af69074ffa
+- F3_alpha: outputs/v11_20261107T134644Z/figures/F3_alpha.png SHA256 104d4937c7d0f8d21068f110fadcb5e3ddca7eda0741aa21df1e8c72f9e779a2; CSV outputs/v11_20261107T134644Z/figures/F3_alpha.csv SHA256 e2598016560a0e7ea95e94680f77aa2bfcae8099e2593b88ce2937509775b53b
+- F4_importance: outputs/v11_20261107T134644Z/figures/F4_importance.png SHA256 e06b9fdf0702a009fd3c0cc5295ff148d0888529008d7524bfe70f9970706a72; CSV outputs/v11_20261107T134644Z/figures/F4_importance.csv SHA256 09175a14c484f0b1dc939692c4217c94ee93bd654a036d6eb43bd2c2193f574b
+- F4b_ranges: outputs/v11_20261107T134644Z/figures/F4b_ranges.png SHA256 49e7c1a1b24ece0a09f5fe3a42c4a08c91b2f0602b0de93260030b24b0a43ce9; CSV outputs/v11_20261107T134644Z/figures/F4b_ranges.csv SHA256 4a1ed8aecf0216da15f059b0d6ca014c58cf07c9ce3bc5af61d93a03b887e1ba
+- F4c_marginals: outputs/v11_20261107T134644Z/figures/F4c_marginals.png SHA256 7a019d78811270b7f520905d3db74dbde62607507fb439f30459868a82833114; CSV outputs/v11_20261107T134644Z/figures/F4c_marginals.csv SHA256 5c9b11ec06c23eb2135b1c262930a67e8b0c3aa875193d09ea8827ec3ed48e58
+- F5_correlations: outputs/v11_20261107T134644Z/figures/F5_correlations.png SHA256 b3cd95f5b6e30bbbfe9f0b690dcaee58a3ac429a66cb939f0ef89301f76e8a79; CSV outputs/v11_20261107T134644Z/figures/F5_correlations.csv SHA256 61a106fa71669d1ebcc4b01e8f8abe90ad0cc149ded38cdf315587d33d9bdb7d
+- F6_spectra: outputs/v11_20261107T134644Z/figures/F6_spectra.png SHA256 d3712b4f827e84b0b99692bfc17fb2ca995b4266add3ad1b429533c72e1874c1; CSV outputs/v11_20261107T134644Z/figures/F6_spectra.csv SHA256 6937da3ca655d08e56d3b3e7edb0d4fe9b4f7c7b3f412f35ba3c09329a4827f2
+
+T1 R2, T2 held-out, T3 ablation: NA có lý do; T2_pilot là bảng bổ sung validation, không thay T2 held-out. T4/T5 có CSV nguồn trong manifest. Gói nghe 24 cặp local, chưa nghe thử.

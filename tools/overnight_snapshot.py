@@ -10,7 +10,7 @@ def safe(s):
  return s
 
 def command(args):
- p=subprocess.run(args,text=True,capture_output=True);return safe(p.stdout.strip()) if p.returncode==0 else 'chưa khả dụng'
+ p=subprocess.run(args,text=True,capture_output=True);return safe(p.stdout.rstrip()) if p.returncode==0 else 'chưa khả dụng'
 def newest(paths):return max(paths,key=lambda p:p.stat().st_mtime,default=None)
 def describe(p):return str(p)+' | '+dt.datetime.fromtimestamp(p.stat().st_mtime,dt.timezone.utc).isoformat() if p else 'không có'
 hand=P('docs/v11/HANDOFF_v11.md');stale=not hand.exists() or now.timestamp()-hand.stat().st_mtime>4500
@@ -33,7 +33,7 @@ for line in ps.splitlines():
  if len(fields)<4:continue
  tokens=fields[3].split()
  # Only executable argument tokens, never shell command bodies or their quoted content.
- if not re.search(r'(python[^/]*|bash|sh)$',fields[2]):continue
+ if not re.search(r'(python[^/]*|bash|sh)$',fields[2],re.I):continue
  for token in tokens[1:3]:
   if token.startswith('-'):continue
   name=P(token).name

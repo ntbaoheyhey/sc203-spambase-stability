@@ -100,3 +100,7 @@ S18: Konstantinos Sechidis, Grigorios Tsoumakas, Ioannis Vlahavas (2011), *On th
 
 ## Research bổ sung sau G-P1 pilot FAIL
 Ngày 2026-11-07: mở lại abstract S15 (arXiv:2608.07781), S11 (1711.06077) và S04 (2502.15602). S15 dùng tín hiệu ASR để định vị đoạn speech bị suppress; pilot âm nhạc này chỉ chọn alpha toàn clip nên không có bằng chứng cơ chế tương đương. S11 là lý thuyết ảnh, không giải thích nhân quả kết quả âm nhạc. S04 cảnh báo bias FAD/cỡ mẫu; không đổi metric. Kết quả pilot không đủ headroom theo gate và cấu hình chọn quay về copy-input; đây là quan sát, không chứng minh mọi adaptive mixing thất bại. Đề xuất nghiên cứu sau: dữ liệu độc lập và nghe thử, không tuning lại đêm nay.
+
+
+## Research bổ sung sau P4 — 2026-11-07T14:14:26.844007+00:00
+Đã mở lại S05 (abstract + HTML toàn văn đoạn 1–3) và S09 (abstract), receipt `literature-importance-followup.json`. fANOVA mô tả biến thiên surrogate toàn miền; PED-ANOVA nhấn vùng chất lượng tốt. Hai thứ hạng có thể khác; đây là căn cứ không ép chúng đồng nhất, chưa chứng minh nguyên nhân lệch ở dữ liệu của ta. ARM có rho −0.50 tới 0.0228 theo `importance-summary.json`; tham số inactive và chỉ 40 trial giới hạn diễn giải. Không đổi search, ngưỡng, metric hoặc chọn lại cấu hình.
