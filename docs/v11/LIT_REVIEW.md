@@ -94,3 +94,6 @@ Chọn ARM làm thử nghiệm thăm dò CPU; adaptive mixing có prior art, đi
 
 ## Nguồn bị chặn / giới hạn
 Holm PDF tại ime.usp.br trả 403; không retry. Link PMLR thử cho Bouthillier không khả dụng; bản arXiv khác đã mở và được ghi riêng. Một số truy vấn CORE không mở được; hạng không có trang mở được giữ “chưa xác minh”. Không có kiểm tra trích dẫn xuôi bao phủ toàn bộ Scholar/Semantic Scholar; mới chỉ tìm theo tên/năm.
+
+## Research bổ sung trước khóa split — S18/S19
+S18: Konstantinos Sechidis, Grigorios Tsoumakas, Ioannis Vlahavas (2011), *On the Stratification of Multi-label Data*, ECML PKDD. Đã mở brochure hội nghị chứa abstract: https://www.ecmlpkdd2011.org/brochure.pdf ; PDF tác giả timeout, không retry. S19: Piotr Szymański, Tomasz Kajdanowicz (2017), *A Network Perspective on Stratification of Multi-Label Data*, arXiv:1704.08756, https://arxiv.org/abs/1704.08756, abstract đã mở. Các nguồn ủng hộ giữ phân bố nhãn thay vì floor độc lập cho tổ hợp nhãn hiếm; không chứng minh split cụ thể của ta tối ưu. Khóa iterative first-order với thứ tự hash và quota toàn cục; không áp dụng second-order chưa cài. Bản split thử 176/41/195 giữ nguyên làm bằng chứng lỗi metadata trước metric; bản chốt 247/82/83 và cách ly 62 nguồn. Không có số R2 hay test nào dùng cho sửa này.
