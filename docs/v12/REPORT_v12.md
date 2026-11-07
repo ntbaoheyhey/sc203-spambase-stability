@@ -52,3 +52,7 @@ Kiểm mới `handoff/DELIVERY_RECHECK_20261107T153258Z.json` đối chiếu **1
 Receipt `handoff/REGISTRY_H9_20261107T153359Z.json` dừng nhánh registry: không chạy lại checker, không sửa dòng/hash cũ hoặc sửa artefact để đổi FAIL thành PASS. Registry bytes/prefix vẫn giữ. Đã bảo toàn snapshot báo cáo trước sửa; acceptance và PR phải phản ánh 37 PASS / 5 FAIL / 5 NA. 53 test là lần trước, không chạy lại trong delivery.
 
 Snapshot process chỉ có reminder 81952 và caffeinate 81954 thuộc worktree; các Python worktree khác không đụng tới. Không có Docker process quan sát được; launch receipt và lệnh trong REPRODUCIBILITY ghi Python CPU macOS. Không suy ra tình trạng mọi container remote.
+
+## Delivery đã xác minh
+
+Gói đính chính `8de799c` đã push và đối chiếu remote; PR #4 đã cập nhật và đọc lại đúng nội dung, vẫn open/draft/unmerged. Receipt: `handoff/PUSH_DELIVERY_CORRECTION.json` và `handoff/PR_DELIVERY_CORRECTION.json`. Reminder 81952/caffeinate 81954 tự thoát sau DONE, lock đã được owner dọn, không signal: `handoff/CLEANUP_DELIVERY_CORRECTION.json`. Trạng thái cuối là **blocked**, `task_fully_achieved=false`; không còn tiến trình nghiên cứu thuộc tác vụ này đang chạy. Các hash/lỗi và số liệu âm ở trên được giữ nguyên.
