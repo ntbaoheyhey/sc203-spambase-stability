@@ -7,7 +7,7 @@ Bảng snippet 3: **chưa đủ dữ liệu để phán**.
 Scale-up: chưa chọn để thực hiện; S1 dẫn đầu rubric sơ bộ 10/15, chờ R2 và gate F.
 GPU đã hạch toán: **23.693539570463336/60 T4-giờ**; chưa gửi GPU v8, gate 58, dự phòng 2.
 NEEDS_HUMAN: nghe thử/tuyển người; dữ liệu và exact evaluation list full song/piano/RemFX nếu muốn mở rộng.
-BLOCKERS: thiếu dữ liệu full song/piano/RemFX; tải input có giới hạn H9; upload s1 bị ngắt đang được khôi phục cùng ref.
+BLOCKERS: thiếu dữ liệu full song/piano/RemFX; upload s1 bị ngắt đang được khôi phục cùng ref. B3 tải input đã giải quyết, đủ 474/474.
 Chưa có quyết định ngoài quy tắc cần nhóm trả lời để nối phần tự động hiện tại.
 
 ## Công việc và mức công nhận
@@ -15,7 +15,7 @@ Chưa có quyết định ngoài quy tắc cần nhóm trả lời để nối p
 | Giai đoạn | Đã làm và bằng chứng | Chưa làm/chưa được công nhận |
 | --- | --- | --- |
 | R1 | Đối chiếu bài/upstream; REPRO_MATRIX và PREREG khóa SHA256. Cohort 474 nguồn/19 thuộc tính. Kiểm trích số độc lập trong r1-independent-check.json. | Tái lập full test, full song, piano, RemFX và mọi baseline ngoài SonicMaster/copy-input không thuộc kết quả đã có. |
-| R2 | Mã runner, kiểm input, private/offline, budget, thu hồi, CPU replay, registry, bootstrap và report đã chuẩn bị. Input s1 đã kiểm local; dữ liệu còn lại tiếp tục tải. | Chưa có GPU submission hoặc metric R2 được công nhận ở lần cập nhật này. Chưa phán bảng, chưa có CI R2. |
+| R2 | Đủ 474/474 input, hai shard đã kiểm local; hai gói private đang upload. Runner, budget, thu hồi, CPU replay, registry audit, bootstrap và report đã chuẩn bị; launcher nối receipt s1 với driver R2. | Chưa có GPU submission hoặc metric R2 được công nhận ở lần cập nhật này. Chưa phán bảng, chưa có CI R2. |
 | R3 | Mười nguồn nghiên cứu 2024–2026 và nguồn CORE đã mở; bốn ứng viên được chấm sơ bộ. Receipt r3-preliminary-check.json kiểm lại rubric. | Chưa chọn E vì chưa có R2; điểm sơ bộ không phải quyết định thực nghiệm. S2/S3 train vẫn future work. |
 | R4 | Cập nhật báo cáo v5, đối chiếu bốn tiêu chí TA, khôi phục nhật ký/handoff và draft PR #4. | Chưa thực hiện E, chưa tạo gói nghe thử, chưa có registry-check R2 hoặc khóa gói cuối. |
 
@@ -31,6 +31,7 @@ Mọi quyết định có nhật ký tại `DECISIONS.md`: D0 khởi động; D1
 - Adapter mono: bảo toàn byte FLAC, chỉ lặp mẫu thành L/R trong bộ nhớ; audio-adapter-lock.json còn đúng. Không thay cohort, metric hoặc PREREG.
 - Mã quyết định/aggregate: r2-analysis-code-lock.json còn đúng; bảy test v8 đạt lại. Năm test mới xác minh recovery không gửi trùng, kiểm owner inventory nhiều trang, private control và giữ intent.
 - CPU replay R2: 24/474 nguồn đã chọn trước kết quả, seed 8205. **Chưa chạy**; test mã và kiểm hash không thay cho replay metric.
+- Registry audit/analysis orchestration: chín test mới đạt, gồm fixture đủ 474 nguồn/1422 dòng, phát hiện đổi artifact, thiếu/trùng coverage, STOP, lỗi driver, resume và redact log. Mã mới không thay source đã khóa; chưa có registry-check thật vì R2 chưa chạy.
 - B2/F1: ta-evidence-inputs.json kiểm lại SHA256/số dòng của 13 registry với registry-check cũ: 3264 dòng sweep và 384 dòng metric bổ sung. Không gọi đây là replay mới.
 - Bootstrap: benchmark trên dữ liệu tổng hợp chỉ ước lượng thời gian CPU; không tạo score hoặc kết luận R2 và không thay số lần bootstrap đã khóa.
 

@@ -14,6 +14,8 @@ Sau resume thấy downloader cũ còn tồn tại cùng downloader mới, có re
 
 B3 cập nhật: lần khắc phục thứ nhất còn HTTP 429 và đã dừng đúng gate. Sau thời gian không gửi request, một probe metadata trả HTTP 200 (`rate-limit-diagnostic.json`). Lần khắc phục thứ hai giữ singleton, pacing cả metadata lẫn audio, và receipt mỗi lượt đặt tên mới. Nếu tiếp tục 429 thì dừng phần tải theo H9; không lặp thêm hoặc đổi IP/tài khoản để né giới hạn.
 
+B3 đã giải quyết lúc 07:22 UTC: downloader hoàn tất 474/474, blocked=0; hai verification input đều đạt, mỗi shard 237 nguồn. Không cần tải thêm. Hai dataset private vẫn đang upload, không đồng nhất hoàn tất tải local với ready remote.
+
 ## B4 — upload s1 bị ngắt khi người dùng tạm dừng: đang recovery
 
 Uploader trước bị dừng theo yêu cầu, có upload-intent/build nhưng chưa có response. Sau khi người dùng cho tiếp tục, status target trả 403; không dùng 403 đơn lẻ làm bằng chứng thiếu dataset. Đã xác minh tài khoản đúng owner, một dataset private control ready, và toàn bộ owner inventory không có ref s1. Receipt `dataset-s1/reconcile-current-session.json` và `reconcile-1794034844350261000.json` ghi bằng chứng.

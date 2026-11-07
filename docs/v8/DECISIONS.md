@@ -1,5 +1,16 @@
 # Quyết định tự động v8-AUTO
 
+## D8 — nối receipt upload và analysis sau R2
+
+07/11/2026, 07:44 UTC. Theo mục 2 và H1/H2/H7, giữ hai uploader đang chạy và launcher 9210; không khởi chạy lại upload hoặc inference. Đã đủ 474 input local và hai verification verified. Thêm audit registry độc lập về tính toàn vẹn và wrapper analysis ngoài nguồn đã khóa; wrapper chỉ gọi audit, sáu bootstrap CPU theo recipe/seed đã khóa, aggregate và report sau hai shard verified. Tối đa hai process CPU, dừng khi STOP, receipt lỗi hoặc timeout; không có đường gọi GPU/E. Chín test mới đạt, có fixture 474 nguồn/1422 dòng và kiểm đổi artifact. Không thay metric, ngưỡng, cohort hoặc scientific locks. Ledger 23.693539570463336/60; trạng thái và SHA256 ở receipt continuation-snapshot và analysis-orchestration-tests trong output v8.
+
+Điều gì có thể sai ở đây:
+- Offset local không chứng minh server đã nhận toàn archive; vẫn cần upload response và private metadata/inventory.
+- Test fixture không chứng minh kernel thật chạy thành công hoặc metric CPU/GPU khớp.
+- Replay CPU chưa chạy; không công nhận R2 chỉ vì inference hoặc upload kết thúc.
+- Mọi bảng còn thiếu metric phải giữ trạng thái chưa đủ dữ liệu; wrapper không tự nới ngưỡng.
+- Driver analysis chỉ tới report/gate F; quyết định R3 và audit R4 vẫn cần agent hoàn tất.
+
 ## D6 — tạm dừng theo chỉ thị mới nhất
 
 2026-11-07T05:58:12 UTC. Người dùng yêu cầu “lưu handoff và dừng”. Đã tạo STOP và kết thúc driver/helper/uploader/downloader; không có GPU submission-intent R2. Giữ mọi byte input, partial, build và upload-intent để reconcile khi tiếp tục. Không thay scientific lock, cohort, ngưỡng hay ngân sách. Receipt `outputs/v8_20261107T051659Z/pause-20261107T055812Z.json`; 305/474 input, ledger 23.693539570463336/60. Quy tắc tự nối tạm ngưng cho tới chỉ thị mới; lịch cũ không được bật lại.

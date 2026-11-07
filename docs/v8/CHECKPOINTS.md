@@ -1,5 +1,9 @@
 # Checkpoint v8-AUTO
 
+## R2 — hoàn tất input local, 07/11/2026 07:44 UTC
+
+Đủ 474/474 nguồn, 948 FLAC; cả hai shard đã kiểm hash/native format, mỗi shard có một target mono được adapter đã khóa bảo toàn mẫu. Không có blocker tải mới và không cần downloader nữa. Hai upload private tiếp tục; launcher 9210 đã nối receipt s1 với driver R2 duy nhất. Chưa có GPU submission-intent hoặc metric mới. R1/adapter/analysis locks còn nguyên; ledger 23.693539570463336/60. Chín test audit/analysis orchestration mới đạt; đây là kiểm mã bằng fixture, không thay replay CPU của kết quả thật.
+
 ## Tạm dừng theo người dùng — 07/11/2026 05:58 UTC
 
 Chỉ thị “lưu handoff và dừng” thay thế tự nối bước cho tới yêu cầu tiếp tục. STOP đã tạo, năm tiến trình local đã kết thúc và kiểm PID không còn. Có 305/474 receipt input; s1 đủ 237 và đã kiểm local, upload bị dừng trước response nên cần reconcile. Chưa gửi GPU v8; ledger 23.693539570463336/60, giữ 2 dự phòng; chưa có kết quả R2/R4. R1, adapter và mã analysis còn đúng hash, bảy test đạt. Receipt `outputs/v8_20261107T051659Z/pause-20261107T055812Z.json`; hướng dẫn nối tại `docs/v8/HANDOFF.md`. Không tự nối do heartbeat cũ.
