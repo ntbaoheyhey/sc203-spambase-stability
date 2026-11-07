@@ -1,0 +1,40 @@
+{
+  "account": "aajayagh",
+  "dataset": "aajayagh/sc203-v14-inputs-s1-20261107",
+  "old_ref": "aajayagh/sc203-v8-inputs-20261107-s1",
+  "deviation": "byte-identical new ref",
+  "gpu_submissions": 0,
+  "old_ref_calls": 0,
+  "automatic_retries": 0,
+  "status": "blocked",
+  "operation": "create_private_dataset",
+  "error_type": "TypeError",
+  "http_status": null,
+  "action": "STOP_SHARD; retain intent; never resend",
+  "utc": "2026-11-07T16:27:07.701248+00:00",
+  "http_requests": [
+    {
+      "utc": "2026-11-07T16:23:56.085903+00:00",
+      "operation": "authenticate",
+      "endpoint": "/v1/security.OAuthService/IntrospectToken",
+      "method": "POST",
+      "http_status": 200
+    },
+    {
+      "utc": "2026-11-07T16:23:58.193169+00:00",
+      "operation": "start_blob_upload",
+      "endpoint": "/v1/blobs.BlobApiService/StartBlobUpload",
+      "method": "POST",
+      "http_status": 200
+    },
+    {
+      "utc": "2026-11-07T16:27:07.700618+00:00",
+      "operation": "upload_bytes",
+      "endpoint": "signed_blob_upload",
+      "method": "PUT",
+      "http_status": 200
+    }
+  ],
+  "wall_s": 194.13910354200198,
+  "cpu_s": 9.763739
+}

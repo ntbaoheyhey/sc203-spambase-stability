@@ -1,0 +1,38 @@
+{
+  "utc": "2026-11-07T16:28:26.771919+00:00",
+  "label": "DEVICE DEVIATION",
+  "device": "mps",
+  "status": "blocked",
+  "parameters": {
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1,
+    "seed": 0,
+    "seconds": 30,
+    "transformer_autocast": "float16",
+    "vae_text": "float32"
+  },
+  "test_scored": false,
+  "network": false,
+  "sources_completed": [],
+  "asset_manifest": {
+    "path": "outputs/v5_panel_20261106T025157Z/accounts/lquangnhtt/sc203-frozen-assets-20261106/payload/SC203_ASSETS.json",
+    "sha256": "db7ec26647a678a0d1b7a757bedc81500765514fd0548ba39f740b8208bc22e1"
+  },
+  "versions": {
+    "torch": "2.8.0",
+    "diffusers": "0.30.0",
+    "transformers": "4.44.0",
+    "numpy": "1.26.4",
+    "librosa": "0.11.0"
+  },
+  "setup_seconds": 43.69076062500244,
+  "stage": "inference_1666469_deg2",
+  "error_type": "TypeError",
+  "reason": "Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead.",
+  "traceback": "Traceback (most recent call last):\n  File \"<WORKTREE><RUNTIME_PATH>\", line 75, in <module>\n    pred = model.inference_flow(latent, row['prompt'], audiocond_latents=None, num_inference_steps=10, guidance_scale=1, duration=30, seed=0, disable_progress=True, solver='Euler')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 120, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 479, in inference_flow\n    velo_pred = self.transformer(\n                ^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 1773, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 1784, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 381, in forward\n    image_rotary_emb = self.pos_embed(ids)\n                       ^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 1773, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 1784, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 65, in forward\n    [rope(ids[..., i], self.axes_dim[i], self.theta) for i in range(n_axes)],\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 65, in <listcomp>\n    [rope(ids[..., i], self.axes_dim[i], self.theta) for i in range(n_axes)],\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 41, in rope\n    scale = torch.arange(0, dim, 2, dtype=torch.float64, device=pos.device) / dim\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead.\n",
+  "utc_finished": "2026-11-07T16:29:17.649059+00:00",
+  "wall_s": 50.87834095799917,
+  "cpu_s": 12.608443000000001,
+  "peak_ram_bytes": 6210437120
+}

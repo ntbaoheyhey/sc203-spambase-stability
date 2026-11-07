@@ -1,0 +1,189 @@
+
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/kaggle/test_analysis.py ________________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/kaggle/test_analysis.py:8: in <module>
+    from sonic_refine.metrics import paired_summary
+src/sonic_refine/metrics.py:5: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+______________ ERROR collecting tests/kaggle/test_integration.py _______________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/kaggle/test_integration.py:22: in <module>
+    from sonic_refine.evaluate import evaluate, final_statistics
+src/sonic_refine/evaluate.py:19: in <module>
+    from .metrics import scores, retained_constraint, paired_summary, METRIC_CONFIG
+src/sonic_refine/metrics.py:5: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+______________ ERROR collecting tests/kaggle/test_panel_carry.py _______________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/kaggle/test_panel_carry.py:6: in <module>
+    from sonic_panel.b2 import read_carry, validate_design
+src/sonic_panel/b2.py:13: in <module>
+    from sonic_panel.b1 import metric_models, pq_score
+src/sonic_panel/b1.py:14: in <module>
+    from sonic_panel.metrics import paired_metrics, frechet_distance, clap_embedding, mono_48k
+src/sonic_panel/metrics.py:6: in <module>
+    from sonic_refine.metrics import mel_ssim
+src/sonic_refine/metrics.py:5: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+__________ ERROR collecting tests/kaggle/test_panel_final_analysis.py __________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/kaggle/test_panel_final_analysis.py:6: in <module>
+    from sonic_panel.final_analysis import (
+src/sonic_panel/final_analysis.py:6: in <module>
+    from sonic_panel.analysis import DIRECTIONS
+src/sonic_panel/analysis.py:7: in <module>
+    from sonic_panel.metrics import frechet_distance
+src/sonic_panel/metrics.py:6: in <module>
+    from sonic_refine.metrics import mel_ssim
+src/sonic_refine/metrics.py:5: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+_____________ ERROR collecting tests/kaggle/test_panel_metrics.py ______________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/kaggle/test_panel_metrics.py:4: in <module>
+    from sonic_panel.metrics import paired_metrics, frechet_distance, clap_embedding
+src/sonic_panel/metrics.py:6: in <module>
+    from sonic_refine.metrics import mel_ssim
+src/sonic_refine/metrics.py:5: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+____________ ERROR collecting tests/kaggle/test_panel_selection.py _____________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/kaggle/test_panel_selection.py:6: in <module>
+    from sonic_panel.analysis import METRICS, select
+src/sonic_panel/analysis.py:7: in <module>
+    from sonic_panel.metrics import frechet_distance
+src/sonic_panel/metrics.py:6: in <module>
+    from sonic_refine.metrics import mel_ssim
+src/sonic_refine/metrics.py:5: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+_________________ ERROR collecting tests/kaggle/test_sonic.py __________________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/kaggle/test_sonic.py:10: in <module>
+    from sonic_refine.metrics import METRIC_CONFIG
+src/sonic_refine/metrics.py:5: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+_________________ ERROR collecting tests/test_v7b_analysis.py __________________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_v7b_analysis.py:3: in <module>
+    from sonic_panel.metrics import frechet_distance
+src/sonic_panel/metrics.py:6: in <module>
+    from sonic_refine.metrics import mel_ssim
+src/sonic_refine/metrics.py:5: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+___________________ ERROR collecting tests/v11/test_pilot.py ___________________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/v11/test_pilot.py:4: in <module>
+    from pilot import snap,composite,features
+scripts/v11/pilot.py:4: in <module>
+    import optuna
+E   ModuleNotFoundError: No module named 'optuna'
+__________________ ERROR collecting tests/v8/test_audio_io.py __________________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/v8/test_audio_io.py:4: in <module>
+    from sonic_v8.independent import upstream_functions
+src/sonic_v8/independent.py:8: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+__________________ ERROR collecting tests/v8/test_metrics.py ___________________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/v8/test_metrics.py:2: in <module>
+    from sonic_v8.metrics import score
+src/sonic_v8/metrics.py:5: in <module>
+    from sonic_refine.metrics import BAND_MAP, BANDS
+src/sonic_refine/metrics.py:5: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+_________________ ERROR collecting tests/v8/test_statistics.py _________________
+ImportError while importing test module '<WORKTREE><RUNTIME_PATH>'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<RUNTIME_PATH>@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/v8/test_statistics.py:2: in <module>
+    from sonic_v8.statistics import decide_table,match_cell,same_direction,weighted_frechet,frechet_scipy
+src/sonic_v8/statistics.py:4: in <module>
+    from sonic_panel.metrics import frechet_distance
+src/sonic_panel/metrics.py:6: in <module>
+    from sonic_refine.metrics import mel_ssim
+src/sonic_refine/metrics.py:5: in <module>
+    from skimage.metrics import structural_similarity
+E   ModuleNotFoundError: No module named 'skimage'
+=========================== short test summary info ============================
+ERROR tests/kaggle/test_analysis.py
+ERROR tests/kaggle/test_integration.py
+ERROR tests/kaggle/test_panel_carry.py
+ERROR tests/kaggle/test_panel_final_analysis.py
+ERROR tests/kaggle/test_panel_metrics.py
+ERROR tests/kaggle/test_panel_selection.py
+ERROR tests/kaggle/test_sonic.py
+ERROR tests/test_v7b_analysis.py
+ERROR tests/v11/test_pilot.py
+ERROR tests/v8/test_audio_io.py
+ERROR tests/v8/test_metrics.py
+ERROR tests/v8/test_statistics.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 12 errors during collection !!!!!!!!!!!!!!!!!!!
+12 errors in 5.03s

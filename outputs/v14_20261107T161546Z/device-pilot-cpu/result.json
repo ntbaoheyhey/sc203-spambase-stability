@@ -1,0 +1,119 @@
+{
+  "utc": "2026-11-07T16:29:35.202171+00:00",
+  "label": "DEVICE DEVIATION",
+  "device": "cpu",
+  "status": "pilot_complete",
+  "parameters": {
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1,
+    "seed": 0,
+    "seconds": 30,
+    "transformer_autocast": "float16",
+    "vae_text": "float32"
+  },
+  "test_scored": false,
+  "network": false,
+  "sources_completed": [
+    {
+      "source_id": "1666469",
+      "id": "1666469_deg2",
+      "seconds": 137.86967933399865,
+      "rtf": 4.595655977799955,
+      "peak_ram_bytes": 8908570624,
+      "mac": {
+        "mel_ssim": 0.5757636474796689,
+        "mr_stft": 0.8868553632293482,
+        "lsd": 15.526824485589831,
+        "si_sdr": 1.2185337000481808,
+        "si_sdr_status": "finite_capped_at_100"
+      },
+      "t4": {
+        "mel_ssim": 0.5757599397079048,
+        "mr_stft": 0.8869023428656124,
+        "lsd": 15.527328285764073,
+        "si_sdr": 1.2174424824212597,
+        "si_sdr_status": "finite_capped_at_100"
+      },
+      "abs_delta": {
+        "mel_ssim": 3.7077717640610075e-06,
+        "mr_stft": 4.6979636264210534e-05,
+        "lsd": 0.0005038001742416753
+      },
+      "tolerances": {
+        "mel_ssim": 0.005,
+        "mr_stft": 0.01,
+        "lsd": 0.1
+      },
+      "pass": true,
+      "waveform": {
+        "path": "outputs/v14_20261107T161546Z/local-only/device-cpu/1666469_deg2.npy",
+        "sha256": "5c83800df502ae35ce5f98889028f663d154666d141e1c490317352913eb9794"
+      },
+      "t4_waveform": {
+        "path": "outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/baseline/1666469_deg2/audio.npy",
+        "sha256": "606cbdfffdf6fd1e6d01f7138957c7ac0d8a7ecfda143f45eaec8b298c7a5a87"
+      }
+    },
+    {
+      "source_id": "1528570",
+      "id": "1528570_deg1",
+      "seconds": 163.66554645799624,
+      "rtf": 5.455518215266541,
+      "peak_ram_bytes": 9266937856,
+      "mac": {
+        "mel_ssim": 0.6139329323292351,
+        "mr_stft": 0.9297231701023841,
+        "lsd": 14.350291104735346,
+        "si_sdr": 0.3998168871507462,
+        "si_sdr_status": "finite_capped_at_100"
+      },
+      "t4": {
+        "mel_ssim": 0.6139258095845617,
+        "mr_stft": 0.9296676631270855,
+        "lsd": 14.349877682677317,
+        "si_sdr": 0.39983473260408076,
+        "si_sdr_status": "finite_capped_at_100"
+      },
+      "abs_delta": {
+        "mel_ssim": 7.1227446734045685e-06,
+        "mr_stft": 5.550697529865811e-05,
+        "lsd": 0.00041342205802941123
+      },
+      "tolerances": {
+        "mel_ssim": 0.005,
+        "mr_stft": 0.01,
+        "lsd": 0.1
+      },
+      "pass": true,
+      "waveform": {
+        "path": "outputs/v14_20261107T161546Z/local-only/device-cpu/1528570_deg1.npy",
+        "sha256": "0c7b8bea1a98f7ceb319f0a56fa5935895c7e63d3eafb3a60c17076c6ab18c52"
+      },
+      "t4_waveform": {
+        "path": "outputs/v5_panel_20261106T025157Z/b1/download/outputs/v5_panel_20261106T025157Z/b1/panel/baseline/1528570_deg1/audio.npy",
+        "sha256": "c756764fcd0af978a95ab6a8377a99e3dc7779151d5dfc0b9496437d57397924"
+      }
+    }
+  ],
+  "asset_manifest": {
+    "path": "outputs/v5_panel_20261106T025157Z/accounts/lquangnhtt/sc203-frozen-assets-20261106/payload/SC203_ASSETS.json",
+    "sha256": "db7ec26647a678a0d1b7a757bedc81500765514fd0548ba39f740b8208bc22e1"
+  },
+  "versions": {
+    "torch": "2.8.0",
+    "diffusers": "0.30.0",
+    "transformers": "4.44.0",
+    "numpy": "1.26.4",
+    "librosa": "0.11.0"
+  },
+  "setup_seconds": 8.798404749999463,
+  "equivalence_gate_so_far": true,
+  "inference_474_margin_seconds": 96971.83627636277,
+  "full_authorized": false,
+  "next": "Eight-source equivalence and inference/scoring cost required; no automatic full run",
+  "utc_finished": "2026-11-07T16:35:04.640155+00:00",
+  "wall_s": 329.4352377079995,
+  "cpu_s": 457.956582,
+  "peak_ram_bytes": 9266937856
+}

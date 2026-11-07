@@ -1,0 +1,825 @@
+{
+  "utc": "2026-11-07T17:19:22.815267+00:00",
+  "outputs": [
+    {
+      "path": "docs/v14/monday/figures/01_pareto.csv",
+      "sha256": "12e497f3b487f65e459e83ea2f2aafa267b1ebb264b3c0400b4420f31eb6266e"
+    },
+    {
+      "path": "docs/v14/monday/figures/01_pareto.png",
+      "sha256": "da61c25a29f024ad6375f9d6a124bfb6cdc945883da513a32228537ad007eb34"
+    },
+    {
+      "path": "docs/v14/monday/figures/02_blend.csv",
+      "sha256": "6b83cff4652e29ec727ebf5b20c2500d26fe392c1791f5bb8dcb19eda9455298"
+    },
+    {
+      "path": "docs/v14/monday/figures/02_blend.png",
+      "sha256": "972c26db4cb0230edbec6f9ebdc04e7491d50e74e19e7d31ae42d5891961f0e3"
+    },
+    {
+      "path": "docs/v14/monday/figures/03_noop.csv",
+      "sha256": "59299c7781117b649d357c6d2fbdb21f335c67ca763efc08a9e750fa8666f8ec"
+    },
+    {
+      "path": "docs/v14/monday/figures/03_noop.png",
+      "sha256": "e99d0030ccbcf00bb176cf705beb43e3191c2950c991043aa89f55f4ae078896"
+    },
+    {
+      "path": "docs/v14/monday/figures/04_importance.csv",
+      "sha256": "c70d8acc5e4b409ebda875f23d4c4babc0dfca5fe165c6dc4506e3f3b700ba42"
+    },
+    {
+      "path": "docs/v14/monday/figures/04_importance.png",
+      "sha256": "47976959ce90fb33f88e98f5016b38c8c06d5ae13e0f67e3f78368206f4ec0d9"
+    },
+    {
+      "path": "docs/v14/monday/figures/05_fad_stability.csv",
+      "sha256": "8afd63020159361fd878778cb73a16191f7edf73c9e11cddf9f07c46dd2427d8"
+    },
+    {
+      "path": "docs/v14/monday/figures/05_fad_stability.png",
+      "sha256": "8762a9e7507c89d51ea0d54123a26fa53c12f4401bff897d62fd9dadc025e775"
+    },
+    {
+      "path": "docs/v14/monday/figures/06_gpu_ledger.csv",
+      "sha256": "9e842cf4f1499c579d985664df090353fa3147cb944604316ae434ef7ad015bd"
+    },
+    {
+      "path": "docs/v14/monday/figures/06_gpu_ledger.png",
+      "sha256": "3c8d81d3a03420960090c976f47dd5eb176f707d24f636d2afe8433d5af0d71c"
+    },
+    {
+      "path": "docs/v14/M4_REPORT.md",
+      "sha256": "13b88e80c2bb9a14ebdafcdcc202b7922af9867e54f455370dc478515d61562d"
+    },
+    {
+      "path": "docs/v14/monday/BAO_CAO_THU_HAI.md",
+      "sha256": "7174ed4d2b021b723fdbf78bf792d6dc07727ca15fca01746e9120c7c92de15e"
+    },
+    {
+      "path": "docs/v14/monday/ONE_PAGE_SUMMARY.md",
+      "sha256": "0b27e4947158fa298e883a70b4ea7f54d6549921a72bb68e441587af73fd62e6"
+    },
+    {
+      "path": "docs/v14/monday/SLIDES_OUTLINE.md",
+      "sha256": "13967b787a620bd5d25596deb516e520dba6eceed99884dc555d1f1a19d57903"
+    },
+    {
+      "path": "docs/v14/monday/FIGURE_MANIFEST.json",
+      "sha256": "1e98d333616b6994c6013a40cd9f03e7d55675b0ea37628d6ab27343d710df34"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "method": "Copy",
+        "metric": "mel_ssim"
+      },
+      "field": "mean",
+      "source_value": "0.9242054531457434",
+      "displayed": "0.9242",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "method": "SonicMaster",
+        "metric": "mel_ssim"
+      },
+      "field": "mean",
+      "source_value": "0.6314326906864662",
+      "displayed": "0.6314",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "M3-pilot",
+        "method": "M3_selected_OOF",
+        "metric": "mel_ssim"
+      },
+      "field": "mean",
+      "source_value": "0.8670963922670225",
+      "displayed": "0.8671",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "method": "Copy",
+        "metric": "mr_stft"
+      },
+      "field": "mean",
+      "source_value": "0.6759013474759867",
+      "displayed": "0.6759",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "method": "SonicMaster",
+        "metric": "mr_stft"
+      },
+      "field": "mean",
+      "source_value": "0.8860657828791219",
+      "displayed": "0.8861",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "M3-pilot",
+        "method": "M3_selected_OOF",
+        "metric": "mr_stft"
+      },
+      "field": "mean",
+      "source_value": "0.704701010010194",
+      "displayed": "0.7047",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "method": "Copy",
+        "metric": "lsd"
+      },
+      "field": "mean",
+      "source_value": "8.715468556368933",
+      "displayed": "8.7155",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "method": "SonicMaster",
+        "metric": "lsd"
+      },
+      "field": "mean",
+      "source_value": "14.554448266612866",
+      "displayed": "14.5544",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "M3-pilot",
+        "method": "M3_selected_OOF",
+        "metric": "lsd"
+      },
+      "field": "mean",
+      "source_value": "9.664882455710913",
+      "displayed": "9.6649",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "method": "Copy",
+        "metric": "si_sdr"
+      },
+      "field": "mean",
+      "source_value": "7.435397804852499",
+      "displayed": "7.4354",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "method": "SonicMaster",
+        "metric": "si_sdr"
+      },
+      "field": "mean",
+      "source_value": "2.334596511028569",
+      "displayed": "2.3346",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "M3-pilot",
+        "method": "M3_selected_OOF",
+        "metric": "si_sdr"
+      },
+      "field": "mean",
+      "source_value": "7.053337724355536",
+      "displayed": "7.0533",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "method": "Copy",
+        "metric": "pq"
+      },
+      "field": "mean",
+      "source_value": "7.688460893929005",
+      "displayed": "7.6885",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "method": "SonicMaster",
+        "metric": "pq"
+      },
+      "field": "mean",
+      "source_value": "7.780757084488869",
+      "displayed": "7.7808",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "M3-pilot",
+        "method": "M3_selected_OOF",
+        "metric": "pq"
+      },
+      "field": "mean",
+      "source_value": "7.833152420818806",
+      "displayed": "7.8332",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "method": "Copy",
+        "metric": "fad_clap"
+      },
+      "field": "mean",
+      "source_value": "0.09702795991591284",
+      "displayed": "0.0970",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "method": "SonicMaster",
+        "metric": "fad_clap"
+      },
+      "field": "mean",
+      "source_value": "0.36230366706622896",
+      "displayed": "0.3623",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+        "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c"
+      },
+      "selector": {
+        "dataset": "M3-pilot",
+        "method": "M3_selected_OOF",
+        "metric": "fad_clap"
+      },
+      "field": "mean",
+      "source_value": "0.13242326923194436",
+      "displayed": "0.1324",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "mel_ssim"
+      },
+      "field": "copy_wins",
+      "source_value": "64",
+      "displayed": "64",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "mel_ssim"
+      },
+      "field": "prob_ci_low",
+      "source_value": "1.0",
+      "displayed": "1.0000",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "mel_ssim"
+      },
+      "field": "prob_ci_high",
+      "source_value": "1.0",
+      "displayed": "1.0000",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "mr_stft"
+      },
+      "field": "copy_wins",
+      "source_value": "48",
+      "displayed": "48",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "mr_stft"
+      },
+      "field": "prob_ci_low",
+      "source_value": "0.640625",
+      "displayed": "0.6406",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "mr_stft"
+      },
+      "field": "prob_ci_high",
+      "source_value": "0.84375",
+      "displayed": "0.8438",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "lsd"
+      },
+      "field": "copy_wins",
+      "source_value": "53",
+      "displayed": "53",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "lsd"
+      },
+      "field": "prob_ci_low",
+      "source_value": "0.734375",
+      "displayed": "0.7344",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "lsd"
+      },
+      "field": "prob_ci_high",
+      "source_value": "0.921875",
+      "displayed": "0.9219",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "si_sdr"
+      },
+      "field": "copy_wins",
+      "source_value": "47",
+      "displayed": "47",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "si_sdr"
+      },
+      "field": "prob_ci_low",
+      "source_value": "0.625",
+      "displayed": "0.6250",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "si_sdr"
+      },
+      "field": "prob_ci_high",
+      "source_value": "0.84375",
+      "displayed": "0.8438",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "pq"
+      },
+      "field": "copy_wins",
+      "source_value": "28",
+      "displayed": "28",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "pq"
+      },
+      "field": "prob_ci_low",
+      "source_value": "0.3125",
+      "displayed": "0.3125",
+      "status": "PASS"
+    },
+    {
+      "kind": "reported_value",
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+        "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb"
+      },
+      "selector": {
+        "dataset": "v5-64",
+        "group": "all",
+        "metric": "pq"
+      },
+      "field": "prob_ci_high",
+      "source_value": "0.5625",
+      "displayed": "0.5625",
+      "status": "PASS"
+    },
+    {
+      "kind": "narrative_constant",
+      "name": "old_validation_sources",
+      "expected": 64,
+      "actual": 64,
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/summary.json",
+        "sha256": "2e3367d058c3ebbd1a8bcaf999b5884eb859c542fb899cad48385821807406af"
+      },
+      "locator": "datasets.v5-64.sources",
+      "status": "PASS"
+    },
+    {
+      "kind": "narrative_constant",
+      "name": "F1_configs",
+      "expected": 48,
+      "actual": 48,
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/m4/summary.json",
+        "sha256": "2e3367d058c3ebbd1a8bcaf999b5884eb859c542fb899cad48385821807406af"
+      },
+      "locator": "datasets.v7b-F1-48.inference_configs",
+      "status": "PASS"
+    },
+    {
+      "kind": "narrative_constant",
+      "name": "new_literature",
+      "expected": 32,
+      "actual": 32,
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/literature/reviewed.json",
+        "sha256": "a7e6c2b68c8bf75db9bd87f1731fad9e4e653ac40f8d782fcc34a9c3533a620d"
+      },
+      "locator": "count",
+      "status": "PASS"
+    },
+    {
+      "kind": "narrative_constant",
+      "name": "recent_literature",
+      "expected": 22,
+      "actual": 22,
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/literature/reviewed.json",
+        "sha256": "a7e6c2b68c8bf75db9bd87f1731fad9e4e653ac40f8d782fcc34a9c3533a620d"
+      },
+      "locator": "recent_count",
+      "status": "PASS"
+    },
+    {
+      "kind": "narrative_constant",
+      "name": "FAD_audited",
+      "expected": 200,
+      "actual": 200,
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/fad-stability/result.json",
+        "sha256": "98a06b009aed3e4df912ed5cfd0f3dd8f3ac57b3f4509c22511c099e486245de"
+      },
+      "locator": "independent_values",
+      "status": "PASS"
+    },
+    {
+      "kind": "narrative_constant",
+      "name": "FAD_total",
+      "expected": 4000,
+      "actual": 4000,
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/fad-stability/result.json",
+        "sha256": "98a06b009aed3e4df912ed5cfd0f3dd8f3ac57b3f4509c22511c099e486245de"
+      },
+      "locator": "replicate_values",
+      "status": "PASS"
+    },
+    {
+      "kind": "narrative_constant",
+      "name": "T4_total",
+      "expected": 23.693539570463336,
+      "actual": 23.693539570463336,
+      "source": {
+        "path": "outputs/v14_20261107T161546Z/ledger-plan.json",
+        "sha256": "c3892127229e528c36d14cf62bfa7718ad9dc36e60dfc6d00263c3210ee73fd1"
+      },
+      "locator": "total_t4_hours",
+      "status": "PASS"
+    }
+  ],
+  "source_pins": [
+    {
+      "path": "outputs/v14_20261107T161546Z/m4/means.csv",
+      "sha256": "96c1807663727ca0bfe1ddb3e59e7b35799668b4902f1e25d2ea972039bc093c",
+      "registry_run_ids": [
+        "v14_m4_analysis"
+      ]
+    },
+    {
+      "path": "outputs/v14_20261107T161546Z/m4/noop-subgroups.csv",
+      "sha256": "7a0b65d3d2c703f1555a4037de43895f204bff7f977badc3105f63c148e70afb",
+      "registry_run_ids": [
+        "v14_m4_analysis"
+      ]
+    },
+    {
+      "path": "outputs/v14_20261107T161546Z/fad-stability/summary.csv",
+      "sha256": "8afd63020159361fd878778cb73a16191f7edf73c9e11cddf9f07c46dd2427d8",
+      "registry_run_ids": [
+        "v14_fad_stability"
+      ]
+    },
+    {
+      "path": "outputs/v14_20261107T161546Z/m4/pareto.csv",
+      "sha256": "12e497f3b487f65e459e83ea2f2aafa267b1ebb264b3c0400b4420f31eb6266e",
+      "registry_run_ids": [
+        "v14_m4_analysis"
+      ]
+    },
+    {
+      "path": "outputs/v11_20261107T134644Z/figures/F4_importance.csv",
+      "sha256": "09175a14c484f0b1dc939692c4217c94ee93bd654a036d6eb43bd2c2193f574b",
+      "registry_run_ids": [
+        "figures_v11"
+      ]
+    },
+    {
+      "path": "outputs/v8_20261107T051659Z/budget-ledger-accounts.jsonl",
+      "sha256": "0195bf24cb2a4271d15d4981f71c269cef1684cc72e3ca2ce360203dfa9324b2",
+      "registry_run_ids": [
+        "v12_gate_activation"
+      ]
+    },
+    {
+      "path": "outputs/v14_20261107T161546Z/ledger-plan.json",
+      "sha256": "c3892127229e528c36d14cf62bfa7718ad9dc36e60dfc6d00263c3210ee73fd1",
+      "registry_run_ids": [
+        "v14_route_plan"
+      ]
+    },
+    {
+      "path": "outputs/v14_20261107T161546Z/independent-m4/result.json",
+      "sha256": "8c9bffd3be8f79d6cb5e1bc10c96950d1794263cf7c330ac7e3ad1768bf04678",
+      "registry_run_ids": [
+        "v14_independent_m4"
+      ]
+    },
+    {
+      "path": "outputs/v14_20261107T161546Z/fad-stability/result.json",
+      "sha256": "98a06b009aed3e4df912ed5cfd0f3dd8f3ac57b3f4509c22511c099e486245de",
+      "registry_run_ids": [
+        "v14_fad_stability"
+      ]
+    },
+    {
+      "path": "outputs/v14_20261107T161546Z/literature/reviewed.json",
+      "sha256": "a7e6c2b68c8bf75db9bd87f1731fad9e4e653ac40f8d782fcc34a9c3533a620d",
+      "registry_run_ids": [
+        "v14_literature_review"
+      ]
+    },
+    {
+      "path": "outputs/v14_20261107T161546Z/near-duplicates/report.json",
+      "sha256": "ad2ffd25de065f32c892da791ca68011695c4a8ea28b2ebbdedcdc11e5cff8be",
+      "registry_run_ids": [
+        "v14_near_duplicates"
+      ]
+    },
+    {
+      "path": "outputs/v14_20261107T161546Z/m4/summary.json",
+      "sha256": "2e3367d058c3ebbd1a8bcaf999b5884eb859c542fb899cad48385821807406af",
+      "registry_run_ids": [
+        "v14_m4_analysis"
+      ]
+    },
+    {
+      "path": "docs/v14/PREREG_v14.md",
+      "sha256": "5c5f168c852b25bcaddd805b4f255fee8073a6a200ee08c8369df37f56b5901c",
+      "registry_run_ids": []
+    },
+    {
+      "path": "docs/v12/PREREG_v12.md",
+      "sha256": "fc2502d78cfba18952fc8c4a9fee93f12da9a2d5d57e93d3ed30973d9f680359",
+      "registry_run_ids": []
+    },
+    {
+      "path": "docs/v14/CLAP_DIAGNOSIS.md",
+      "sha256": "e8270f60a498179ceeebad84f9cd1fb8fd73498aaf9dd264d3c8e403066b986e",
+      "registry_run_ids": [
+        "v14_diagnostic_documents"
+      ]
+    },
+    {
+      "path": "docs/v14/REPRODUCTION_REPORT.md",
+      "sha256": "7b395bef8d5cc359d193e296c6da8293ea1fcf2a689e3380a2695e783ba5bd4f",
+      "registry_run_ids": [
+        "v14_diagnostic_documents"
+      ]
+    },
+    {
+      "path": "docs/v14/NEAR_DUPLICATES.md",
+      "sha256": "16cb26335612d2c1cf8f176f921e4fcb12f0668046b8e5cd0f3696bfc7b58299",
+      "registry_run_ids": [
+        "v14_diagnostic_documents"
+      ]
+    },
+    {
+      "path": "docs/v14/LISTENING_DESIGN.md",
+      "sha256": "af426c3c5210ce22939aa37604cac80e0658784863c76d9484e9691b734aae8c",
+      "registry_run_ids": [
+        "v14_remaining_plans"
+      ]
+    },
+    {
+      "path": "docs/v14/DIRECTIONS_v14.md",
+      "sha256": "15f1d641cb183a26a7f42ce0146512923d89330afa485031a8d5eba127ceb703",
+      "registry_run_ids": [
+        "v14_remaining_plans"
+      ]
+    },
+    {
+      "path": "docs/v8/TA_EVIDENCE.md",
+      "sha256": "f3ba92181a501e83213f4b3c1670e74467842fff151da03bb6463acc922a4493",
+      "registry_run_ids": []
+    }
+  ],
+  "numeric_scope": "Every plotted value appears in its exact CSV; primary report table values checked against source rows. Narrative design/history constants require final semantic audit, not fabricated automatic proof.",
+  "science_status": "not_complete_R2_or_listener_or_method_improvement"
+}
