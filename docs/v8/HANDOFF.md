@@ -1,10 +1,32 @@
-# Handoff v8-AUTO đang hoạt động
+# Handoff v8-AUTO — ĐÃ TẠM DỪNG THEO NGƯỜI DÙNG
 
-Không phải yêu cầu tạm dừng. Người dùng cho phép tự chạy R1–R4; trần mới là 60 T4-giờ, gate 58, dự phòng 2. R2 vẫn tối đa 7, margin 25%. Không bật driver B3 hoặc lịch cũ, không chia sẻ asset, không train ngoài E. Chỉ commit/push nhánh research-v5-panel và cập nhật draft PR #4.
+**Chỉ thị mới nhất:** “lưu handoff và dừng”, ngày 07/11/2026. Đã tạm dừng lúc 05:58:12 UTC (12:58:12 Việt Nam). Chỉ nối việc sau yêu cầu tiếp tục rõ ràng của người dùng. `STOP` tồn tại ở gốc worktree; không xóa hoặc khởi động lại do heartbeat cũ. Những mô tả tiến trình hoạt động bên dưới là snapshot lịch sử.
+
+## Trạng thái đã kiểm khi dừng
+
+- Đã kết thúc năm PID: driver 89271; helper s2 89193; helper s1 86855; uploader s1 88263; downloader 85139. Kiểm cả năm đã không còn tồn tại. Không có submission-intent GPU R2, chưa tạo kernel R2 và không có GPU v8 đang chạy do các script này.
+- Có **305/474** receipt input; s1 đủ 237 nguồn, `inputs/verification-s1.json` đã kiểm. S2 chưa đủ, chưa đóng dataset. Không xóa audio, partial hoặc receipt.
+- S1 có archive local 3.151.064.995 byte, build và upload-intent. Uploader bị dừng trước khi có `upload.json`; **chưa biết dataset remote đã được tạo hay chưa**, chưa có `verified.json`. Khi tiếp tục phải reconcile cùng ref `aajayagh/sc203-v8-inputs-20261107-s1` trước khi xem xét upload mới; không gửi trùng hoặc xóa intent cũ.
+- Ledger **23.693539570463336/60 T4-giờ**; giữ 2 giờ dự phòng, gate 58. Chưa phát sinh GPU v8. R2 vẫn có trần riêng 7 và margin 25%.
+- R1, audio adapter và mã tổng hợp còn đúng hash đã khóa. Bảy test v8 đạt. Chỉ mới chuẩn bị mã aggregate/report, **chưa có kết quả hoặc phán R2**; chưa thực hiện E/R4 hay train.
+- Đã push đến commit `376462d` trên `research-v5-panel`; draft PR #4 vẫn mở/draft, body còn là trạng thái cũ v5, cần cập nhật khi tiếp tục/đóng gói. Không merge hoặc gửi nhận xét.
+
+Receipt dừng: `outputs/v8_20261107T051659Z/pause-20261107T055812Z.json`, SHA256 `b0cbee209f28b41154dee16f056cd0b452c3dd654d3941b5afa9d4d99b26a6b5`. Trạng thái hiện tại trong `status.json`. Handoff trước khi dừng giữ nguyên tại `outputs/v8_20261107T051659Z/handoff-before-pause-20261107T055812Z.md`.
+
+## Thứ tự tiếp tục sau khi người dùng cho phép
+
+1. Đọc chỉ thị mới nhất, receipt dừng, status, ledger và khóa. Kiểm không có process/kernel mới; chỉ sau yêu cầu tiếp tục mới gỡ STOP.
+2. Reconcile upload s1 qua API/metadata private cùng owner. Nếu ready, lập receipt đối chiếu build/inventory rồi xác minh; nếu thiếu/đang xử lý, giữ bằng chứng và xử lý có giới hạn theo H9. Driver chờ `upload.json` và `input-preparation-s1.json`; helper s1 đã bị dừng nên không được chỉ bật driver rồi chờ hai tệp này tự xuất hiện.
+3. Resume đúng **một** downloader từ 305 receipt, giữ singleton/pacing. Lượt pacing thứ hai trước khi dừng chưa gặp 429 mới; nếu tiếp tục gặp 429 thì dừng phần tải theo H9. Khi đủ s2, verify và đóng dataset private s2.
+4. Sau dataset s1 verified, kiểm lại code/hash/budget rồi nối `continue_r2.py` duy nhất. Driver chỉ tự tới hai shard verified; aggregate/R3/R4 cần agent nối theo hướng dẫn lịch sử bên dưới. Không chạy lại inference khi đã có intent/receipt mới.
+
+## Phạm vi vẫn được khóa
+
+Khi người dùng cho tiếp tục: R1–R4 tự động trong quy tắc, trần 60 T4-giờ, gate 58, dự phòng 2. R2 tối đa 7, margin 25%. Không bật driver B3 hoặc lịch cũ, không chia sẻ asset, không train ngoài E. Chỉ commit/push nhánh research-v5-panel và cập nhật draft PR #4.
 
 Output: `outputs/v8_20261107T051659Z`. R1 đã khóa, mọi hash R1 còn nguyên. Ledger mở đầu 23.693539570463336; chưa có submission GPU v8 tại lần cập nhật này. Luôn đọc receipt và status thật trước khi nối việc; không gửi lại khi đã có submission-intent.
 
-## Công việc đang chạy
+## Snapshot lịch sử trước khi dừng — các PID dưới đây đã kết thúc
 
 - Downloader `scripts/v8/fetch_inputs.py`, PID ghi nhận 85139, session công cụ 49324; log `fetch-inputs-paced.log`. Có singleton lock, 2 worker, pacing, dừng lượt nếu HTTP 429. Lần cập nhật gần nhất 224/474 input, không có blocker mới trong lượt này. Kiểm lại PID/thời điểm và progress trước mọi thao tác.
 - Helper `scripts/v8/prepare_shard_when_ready.py --index 1`, PID ghi nhận 86855, session 45013; log `prepare-shard1.log`. Chờ đủ 237 input đầu, kiểm hash/native audio, đóng gói và tạo dataset private s1. Helper này không gửi GPU. Đọc `dataset-s1/verified.json` trước submit.

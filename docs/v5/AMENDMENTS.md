@@ -1,5 +1,9 @@
 # Điều chỉnh quy trình SC203 v5
 
+## A13 — tạm dừng v8-AUTO theo người dùng, 07/11/2026 05:58 UTC
+
+Người dùng yêu cầu “lưu handoff và dừng”. Tạm ngưng mọi bước tự nối tới khi có chỉ thị tiếp tục. STOP đã tạo ở gốc worktree; driver, hai helper, uploader và downloader v8 đã kết thúc, kiểm PID không còn. Không gửi GPU v8; ledger giữ 23.693539570463336/60 T4-giờ, dự phòng 2. Có 305/474 receipt input. Upload dataset s1 bị ngắt trước response, phải reconcile cùng ref trước mọi upload lại; giữ nguyên dữ liệu, partial và intent. Handoff hiện hành: `docs/v8/HANDOFF.md`; receipt `outputs/v8_20261107T051659Z/pause-20261107T055812Z.json`. Các heartbeat và chỉ dẫn tự chạy trước đây không được gỡ STOP hoặc khôi phục công việc khi chưa có yêu cầu mới. Không bật lịch cũ.
+
 ## A1 — tiếp tục liên tục và khôi phục sau gián đoạn
 
 Ngày 2026-11-06, sau khi xem kết quả B0 và CP1, người dùng làm rõ yêu cầu làm việc liên tục vì họ có thể ít theo dõi chat. Lịch hằng giờ được dùng để khôi phục công việc nếu phiên bị ngắt do nguyên nhân khách quan.

@@ -1,5 +1,9 @@
 # Quyết định tự động v8-AUTO
 
+## D6 — tạm dừng theo chỉ thị mới nhất
+
+2026-11-07T05:58:12 UTC. Người dùng yêu cầu “lưu handoff và dừng”. Đã tạo STOP và kết thúc driver/helper/uploader/downloader; không có GPU submission-intent R2. Giữ mọi byte input, partial, build và upload-intent để reconcile khi tiếp tục. Không thay scientific lock, cohort, ngưỡng hay ngân sách. Receipt `outputs/v8_20261107T051659Z/pause-20261107T055812Z.json`; 305/474 input, ledger 23.693539570463336/60. Quy tắc tự nối tạm ngưng cho tới chỉ thị mới; lịch cũ không được bật lại.
+
 ## D5 — tự nối R2 có khóa singleton và kiểm độc lập
 
 07/11/2026, 05:57 UTC. Theo mục 2, H1/H2/H7 và A/B/C, driver chỉ gửi GPU sau dataset private đã kiểm; không gửi lại khi có submission-intent. Mỗi shard được thu hồi, hạch toán đúng một lần, replay CPU và kiểm FAD trước shard kế tiếp. Bảy test đạt trước kết quả; nguồn aggregate/report khóa tại `outputs/v8_20261107T051659Z/r2-analysis-code-lock.json`, SHA256 `f71b3a5de017eea2d45ee2de67ff38a1878acfe49259e34d84c10d9d3bba418f`. Không thay PREREG hoặc R1 lock. Bootstrap và ngưỡng phán giữ nguyên.

@@ -1,6 +1,6 @@
 # Handoff SC203 v5 Phase C
 
-> Trạng thái mới nhất: v8-AUTO đang hoạt động theo A12; các điểm dừng F1/v5 bên dưới là lịch sử. Đọc docs/v8/HANDOFF.md và docs/v8/SESSION.json. Trần phase 60 T4-giờ, gate 58, dự phòng 2. Không khởi động driver B3 cũ.
+> Trạng thái mới nhất: **v8-AUTO ĐÃ TẠM DỪNG** theo yêu cầu “lưu handoff và dừng”, A13, lúc 05:58 UTC ngày 07/11/2026. STOP tồn tại, năm tiến trình local đã kết thúc; không khởi động lại do heartbeat. Đọc docs/v8/HANDOFF.md và receipt dừng. Trần phase 60 T4-giờ, gate 58, dự phòng 2; đã dùng 23.693539570463336. Chỉ tiếp tục sau chỉ thị mới; không bật driver B3/lịch cũ.
 
 
 
