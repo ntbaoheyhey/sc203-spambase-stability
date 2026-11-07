@@ -1,0 +1,879 @@
+{
+  "utc": "2026-11-07T17:33:26.350427+00:00",
+  "launch_receipts": [
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/clap-diagnosis-launch.json",
+        "sha256": "5d75ace30630127bc3c4771c819f601e4bc7d72ab6d9a56602efb5ce680a97c8"
+      },
+      "phase": "clap-diagnosis",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/diagnose_clap.py",
+      "pid": 40449
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/clap-diagnosis-v2-launch.json",
+        "sha256": "0f8c52b3739ad8473366f8c7b67ec1f233cf48105a81f656e40ff3a95c96b7c6"
+      },
+      "phase": "clap-diagnosis-v2",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/diagnose_clap_v2.py",
+      "pid": 40946
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/clap-diagnosis-v2-wrapper-launch.json",
+        "sha256": "226c1997394bbeb128b9df31173ac1decafd4b54c43f0383d49069ec3653671f"
+      },
+      "phase": "clap-diagnosis-v2-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-u",
+          "scripts/v14/diagnose_clap_v2.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 40932
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/clap-diagnosis-wrapper-launch.json",
+        "sha256": "b8c5f5493eeeea04d5ae3061e76d951e3aacfc05a49908c38b1a583018f790c8"
+      },
+      "phase": "clap-diagnosis-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-u",
+          "scripts/v14/diagnose_clap.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 40094
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/clap-diagnosis-wrapper-syntax-fix-launch.json",
+        "sha256": "9fb3cb04e1246ae3fe909bf4e0df726f2fb581bee1f59e1a26f9a8f1b771d93a"
+      },
+      "phase": "clap-diagnosis-wrapper-syntax-fix",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-u",
+          "scripts/v14/diagnose_clap.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 40438
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/close-delivery-launch.json",
+        "sha256": "bf5342656d5a32d75f81c5b8aa7ce080475eb222813a55c424f8052c9dd69916"
+      },
+      "phase": "close-delivery",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/close_delivery.py",
+      "pid": 57716
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/device-cpu-wrapper-launch.json",
+        "sha256": "94678e5db349e9012f8d6980e40e3dc6ff233d49771fc78f4dbd3d3ea0d00f95"
+      },
+      "phase": "device-cpu-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "scripts/v14/device_pilot.py",
+          "cpu"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 21797
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/device-environment-launch.json",
+        "sha256": "791d674cf49145afd6cfdebc0597693a79440fc3890b87b7260fd53903e52da1"
+      },
+      "phase": "device-environment",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/setup_device.py",
+      "pid": 19134
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/device-mps-wrapper-launch.json",
+        "sha256": "aebdbeb163a56de093e720af59db2179113eb07022894c0d3aeb4b6a4835d044"
+      },
+      "phase": "device-mps-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "scripts/v14/device_pilot.py",
+          "mps"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 21200
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/device-pilot-cpu-launch.json",
+        "sha256": "52e8e386acf53104cfb94344b330531132327734c797bbbae14721e66abd5c06"
+      },
+      "phase": "device-pilot-cpu",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/device_pilot.py",
+      "pid": 21808
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/device-pilot-mps-launch.json",
+        "sha256": "f36c761b76c6a61bcaa885ed0eb0f507b89699c00826baf3ee0aa73849cd30c4"
+      },
+      "phase": "device-pilot-mps",
+      "device": "mps",
+      "parameters": {},
+      "script": "scripts/v14/device_pilot.py",
+      "pid": 21211
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/diagnostic-documents-launch.json",
+        "sha256": "c708dce5efece4480680b94bc86028d332753a0a7f4ea5ee297d8433a0b07665"
+      },
+      "phase": "diagnostic-documents",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/document_diagnoses.py",
+      "pid": 42698
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/fad-stability-launch.json",
+        "sha256": "b9e436b49565cbfcb58088ed8ebce33f86a2ff1db27ac3d110f9a55c23ea0f13"
+      },
+      "phase": "fad-stability",
+      "device": "cpu",
+      "parameters": {
+        "seed": 13007,
+        "bootstrap": 200,
+        "sizes": [
+          16,
+          24,
+          32,
+          48,
+          64
+        ]
+      },
+      "script": "scripts/v14/fad_stability.py",
+      "pid": 44564
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/fad-stability-wrapper-launch.json",
+        "sha256": "195b9622a90dfc69cb42d9b980368baf4a540ddf6ef69c60b8d960e70c209623"
+      },
+      "phase": "fad-stability-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-u",
+          "scripts/v14/fad_stability.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 44553
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/full-tests-fixture-fix-launch.json",
+        "sha256": "d7c4980ed31c17761402bb96b4f702a57bded34d2d9168dadc0d4354878aafaf"
+      },
+      "phase": "full-tests-fixture-fix",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-m",
+          "pytest",
+          "-q"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 39092
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/full-tests-launch.json",
+        "sha256": "1a20c94dce9791234145eb14915a05ae3fb18572f0c1ffe41e3ae0a8ed47f68a"
+      },
+      "phase": "full-tests",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          "<HOME><RUNTIME_PATH>",
+          "-m",
+          "pytest",
+          "-q"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 18849
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/full-tests-resume-launch.json",
+        "sha256": "dda6783cc46431cb32e32d3022be67e22a24142781cddfa1d36845c3db79a748"
+      },
+      "phase": "full-tests-resume",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-m",
+          "pytest",
+          "-q"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 37314
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/independent-m4-launch.json",
+        "sha256": "b7f41eb5287f6c2b7501d01e04eb9bb1c99746e86fb3a59d6e8cd40710d95e42"
+      },
+      "phase": "independent-m4",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/independent_m4.py",
+      "pid": 44717
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/independent-m4-wrapper-launch.json",
+        "sha256": "59f76ba3640cfc81f91bc61584a9b543d126005ccd0e2914083face1c62563a2"
+      },
+      "phase": "independent-m4-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-u",
+          "scripts/v14/independent_m4.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 44706
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/integrity-tests-launch.json",
+        "sha256": "4374cc1c8f31f74bd6497b0be78e56a5303aa3aac1eaf735d52986d33226ee8f"
+      },
+      "phase": "integrity-tests",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          "<HOME><RUNTIME_PATH>",
+          "-m",
+          "pytest",
+          "tests/v13",
+          "tests/v14",
+          "-q"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 13710
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/integrity-tests-v2-launch.json",
+        "sha256": "9885701018c4911f7504957f4fa98f6a1f85782fd3ed4a860fdb15e30f43da96"
+      },
+      "phase": "integrity-tests-v2",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          "<HOME><RUNTIME_PATH>",
+          "-m",
+          "pytest",
+          "tests/v13",
+          "tests/v14",
+          "-q"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 14450
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/literature-fulltext-launch.json",
+        "sha256": "0030117c808064075f0132b9288d99c5f5051f9e2d33d851f5eb7af4d94a7977"
+      },
+      "phase": "literature-fulltext",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/fetch_literature_fulltext.py",
+      "pid": 43382
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/literature-fulltext-wrapper-launch.json",
+        "sha256": "57653ede06b3c631eedf0e4da3e9837d0c54da5bd23eff1a4c81e8926cfee160"
+      },
+      "phase": "literature-fulltext-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-u",
+          "scripts/v14/fetch_literature_fulltext.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 43370
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/literature-metadata-launch.json",
+        "sha256": "c2aaf45f47a96492046d5bcdade9b4cb5c033b0dc9174da47d547a1ae8888022"
+      },
+      "phase": "literature-metadata",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/literature_metadata.py",
+      "pid": 43685
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/literature-metadata-wrapper-launch.json",
+        "sha256": "088142febf81c3983b8cccbe8fe9400a18fd940c087687a62394c5cf06793a7f"
+      },
+      "phase": "literature-metadata-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-u",
+          "scripts/v14/literature_metadata.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 43673
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/literature-review-launch.json",
+        "sha256": "f0d412a41f70e2b3cf855a0635081e23d954076a52a9a21b0830474b023a60fe"
+      },
+      "phase": "literature-review",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/write_literature_review.py",
+      "pid": 44015
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/m4-analysis-launch.json",
+        "sha256": "3c3a11175e4dca29e75bcad6ed7833417be7c9275ddda418a3943b5dc991f42b"
+      },
+      "phase": "m4-analysis",
+      "device": "cpu",
+      "parameters": {
+        "bootstrap": 10000,
+        "seed": 13007
+      },
+      "script": "scripts/v14/m4_analysis.py",
+      "pid": 42688
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/m4-analysis-wrapper-launch.json",
+        "sha256": "f1477a93b50ecb69d6efb4c5e71da332db8cb3d506b85aec9592d48c49724f4d"
+      },
+      "phase": "m4-analysis-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-u",
+          "scripts/v14/m4_analysis.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 42445
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/m4-analysis-wrapper-v2-launch.json",
+        "sha256": "a77a6af4bbaf010310a320060b2e3ff83f226cc7cb437e8434177f5544cf7727"
+      },
+      "phase": "m4-analysis-wrapper-v2",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-u",
+          "scripts/v14/m4_analysis.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 42469
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/m4-analysis-wrapper-v3-launch.json",
+        "sha256": "a1b0a6582cb05e094b4cb5188bbe061da55c1c555b925a22a0534ba07e0dc960"
+      },
+      "phase": "m4-analysis-wrapper-v3",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-u",
+          "scripts/v14/m4_analysis.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 42677
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/monday-build-wrapper-launch.json",
+        "sha256": "7e898c1e488489c5713c71f4f110b52ccc729ade198b9b5c2d7e20756c212d7e"
+      },
+      "phase": "monday-build-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "scripts/v14/build_monday.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 45899
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/monday-package-launch.json",
+        "sha256": "580f41a52641eec1aa8338aed72b7e240d73b86d8c31d2e4886f58064f57f244"
+      },
+      "phase": "monday-package",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/build_monday.py",
+      "pid": 45911
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/monday-pdf-final-launch.json",
+        "sha256": "e836eaf9a22c71a620c735e06a3c0b668f341521229217a4b3a1f4682b6a38de"
+      },
+      "phase": "monday-pdf-final",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/render_monday_pdf_final.py",
+      "pid": 52350
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/monday-pdf-final-wrapper-launch.json",
+        "sha256": "62e9be4bf92adc065434b268112f194682bbd99c08098f256462ca34528d54d9"
+      },
+      "phase": "monday-pdf-final-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          "<HOME><RUNTIME_PATH>",
+          "scripts/v14/render_monday_pdf_final.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 52298
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/monday-pdf-launch.json",
+        "sha256": "63839d495bfd446a8ea42e62f05236c66b1eb5fa87222c04eaf3aae7b268e928"
+      },
+      "phase": "monday-pdf",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/render_monday_pdf.py",
+      "pid": 46889
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/monday-pdf-wrapper-launch.json",
+        "sha256": "e3d4a58770fb2a13f41eeb7722246468df2b8c87d2968a42f608290718428b1c"
+      },
+      "phase": "monday-pdf-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          "<HOME><RUNTIME_PATH>",
+          "scripts/v14/render_monday_pdf.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 46877
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/monday-qa-final-launch.json",
+        "sha256": "a0abed021a8dc982cb633a0c4a09907a3d1634222a06259349bb94a567771902"
+      },
+      "phase": "monday-qa-final",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/finalize_monday_qa.py",
+      "pid": 54105
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/near-duplicates-launch.json",
+        "sha256": "e6f532a25567ba1d91b54fc9981a6e6667dbed1b70026c427aaec0090f7e059b"
+      },
+      "phase": "near-duplicates",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/near_duplicates.py",
+      "pid": 37364
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/near-duplicates-wrapper-launch.json",
+        "sha256": "f94d573d2cf173e93ac8c3dcef015b54613e5f3a43534ce94f95569590af5558"
+      },
+      "phase": "near-duplicates-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-u",
+          "scripts/v14/near_duplicates.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 37346
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/new-private-s1-launch.json",
+        "sha256": "9934f1da49fbf3c74650632cfeec1408245dff098693184369a2b8a67498499f"
+      },
+      "phase": "new-private-s1",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/upload_new_s1.py",
+      "pid": 18577
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/packaging-audit-launch.json",
+        "sha256": "a0f53ca88ee8ef32a6bdec1a0ef02659b42418e574f06c2db5b2a0902fc8b560"
+      },
+      "phase": "packaging-audit",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/package_audit.py",
+      "pid": 13048
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/packaging-wrapper-launch.json",
+        "sha256": "16c98d8438139ab3f39dbafbf4064fc6a662a51ca6c973da1ad7da464d65be7b"
+      },
+      "phase": "packaging-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          "python3",
+          "scripts/v14/package_audit.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 13023
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/push-monday-qa-launch.json",
+        "sha256": "5fac0d255a1ac19009490bb7b11df32793a24d580169889e67c4e28a08010070"
+      },
+      "phase": "push-monday-qa",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          "git",
+          "push",
+          "origin",
+          "research-v5-panel"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 57308
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/push-prereg-launch.json",
+        "sha256": "415d7731488fe711bf58873d0d418e504103955bc1379d5fb54af3b17a4bd79e"
+      },
+      "phase": "push-prereg",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          "git",
+          "push",
+          "origin",
+          "research-v5-panel:research-v5-panel"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 17560
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/quota-aajayagh-launch.json",
+        "sha256": "89866ff6c16720b1703e8e07a89281f9c9e32ca6bab7400e664aada775fe2746"
+      },
+      "phase": "quota-aajayagh",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/quota_probe.py",
+      "pid": 14844
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/quota-lquangnhtt-launch.json",
+        "sha256": "20c70229b3dc6c5c535f99e7dbaebb67ebd6ae3b50147d35f316f72b0a22cb7f"
+      },
+      "phase": "quota-lquangnhtt",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/quota_probe.py",
+      "pid": 14976
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/refine-presentation-launch.json",
+        "sha256": "4d444b1b4f67e4675240cea551c79a1e176ad63c58b10d9c8daf92778465b531"
+      },
+      "phase": "refine-presentation",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/refine_presentation.py",
+      "pid": 52311
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/reminder-process-launch.json",
+        "sha256": "5a9d1cbc2940d4bd49e08d96c91e573edf075c7e8c08fbb8feda560c88be9a4b"
+      },
+      "phase": null,
+      "device": null,
+      "parameters": null,
+      "script": {
+        "path": "tools/overnight_reminder.sh",
+        "sha256": "c0a22175f02e70d520f3794c73c8e8c005b00ea91513f5de573f67d3c738d3ae"
+      },
+      "pid": 12441
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/reminder-start-launch.json",
+        "sha256": "8c5dc5d91b3f642c06b271b45f03c28a29760207f89ee2983d0345e6ddce835a"
+      },
+      "phase": "reminder-start",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/start_reminder.py",
+      "pid": 11975
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/reminder-start-v2-launch.json",
+        "sha256": "d48d291d94ec492a1282ea3434b2d6fedc2ae5410e80df8f5427356225d94542"
+      },
+      "phase": "reminder-start-v2",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/start_reminder.py",
+      "pid": 12439
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/reminder-tests-launch.json",
+        "sha256": "60b28f7fce125a6ba32601fa908dceb1b3970ba1d5f2a106778bca55537ac141"
+      },
+      "phase": "reminder-tests",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          "python3",
+          "scripts/v14/test_reminder.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 11690
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/route-plan-launch.json",
+        "sha256": "900fadfcffa34d831cd75c7182f544a1c70fdb24faae20b9a69be11a054ab75f"
+      },
+      "phase": "route-plan",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/plan_routes.py",
+      "pid": 18139
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/setup-device-wrapper-launch.json",
+        "sha256": "d007cd51b1bbb7dcd1b605a9a13a943643c027e8fc090ea92899932a775332d7"
+      },
+      "phase": "setup-device-wrapper",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          "<HOME><RUNTIME_PATH>",
+          "scripts/v14/setup_device.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 19120
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/test-deps-launch.json",
+        "sha256": "702742ba193772e95d72c43b34ec9378129394a5ee6399fdf2a02d7c1b73b50b"
+      },
+      "phase": "test-deps",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-m",
+          "pip",
+          "install",
+          "pytest>=8,<10",
+          "matplotlib>=3.8,<4",
+          "remotezip==0.12.6",
+          "nara-wpe==0.0.11",
+          "optuna>=4,<5",
+          "python-docx>=1.1,<2",
+          "ped-anova>=0.0.1"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 21338
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/test-deps-v2-launch.json",
+        "sha256": "09d999e42dc2467ad22267cc9656bf5bf38d182ca91fa406895b218489964586"
+      },
+      "phase": "test-deps-v2",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          ".qa/v14-device/bin/python",
+          "-m",
+          "pip",
+          "install",
+          "pytest>=8,<10",
+          "matplotlib>=3.8,<4",
+          "remotezip==0.12.6",
+          "nara-wpe==0.0.11",
+          "optuna>=4,<5",
+          "python-docx>=1.1,<2"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 21489
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/token-map-launch.json",
+        "sha256": "5506afb0b8b52108e034d234ae066a506bba1c1751344c6889a599ad20e12a7f"
+      },
+      "phase": "token-map",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          "python3",
+          "scripts/v14/token_map.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 12592
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/token-map-local-launch.json",
+        "sha256": "51f3227ffb060d3182ea3a8d4520c54671c13c10749d6a8a49ee153373a19b4e"
+      },
+      "phase": "token-map-local",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/token_map.py",
+      "pid": 12679
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/token-map-wrapper-v2-launch.json",
+        "sha256": "b3c3c301ffa02f21d5a9a4cdd3bd7fe8adcd59a10605c03e8e1534ced6220dc4"
+      },
+      "phase": "token-map-wrapper-v2",
+      "device": "cpu",
+      "parameters": {
+        "command": [
+          "python3",
+          "scripts/v14/token_map.py"
+        ]
+      },
+      "script": "scripts/v14/run_logged.py",
+      "pid": 12667
+    },
+    {
+      "receipt": {
+        "path": "outputs/v14_20261107T161546Z/write-plans-launch.json",
+        "sha256": "711baa5a8bba38ab41691a5a9866e59993bf94bcf979a7757a6fd9059c6af835"
+      },
+      "phase": "write-plans",
+      "device": "cpu",
+      "parameters": {},
+      "script": "scripts/v14/write_plans.py",
+      "pid": 45508
+    }
+  ],
+  "additional_observed_actions": [
+    "GitHub get_pr_info for PR4 before and after report push",
+    "GitHub update_pull_request title/body; receipt pr-monday-final.json",
+    "Installed pypdf 7.0.0 in local report QA environment",
+    "Local source/PDF/PNG reads, report QA authoring and checks; no inference",
+    "Git stage/precommit/commit/push to research-v5-panel only"
+  ],
+  "scope": "Available v14 repository receipts plus observed delivery actions, not an exhaustive historical host/tool transcript.",
+  "complete_historical_command_attestation": false,
+  "new_kaggle_calls_in_delivery": 0,
+  "new_gpu_submissions_in_delivery": 0
+}
