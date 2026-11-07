@@ -21,3 +21,15 @@ B3 đã giải quyết lúc 07:22 UTC: downloader hoàn tất 474/474, blocked=0
 Uploader trước bị dừng theo yêu cầu, có upload-intent/build nhưng chưa có response. Sau khi người dùng cho tiếp tục, status target trả 403; không dùng 403 đơn lẻ làm bằng chứng thiếu dataset. Đã xác minh tài khoản đúng owner, một dataset private control ready, và toàn bộ owner inventory không có ref s1. Receipt `dataset-s1/reconcile-current-session.json` và `reconcile-1794034844350261000.json` ghi bằng chứng.
 
 Cách khắc phục thứ nhất: một recovery cùng ref `aajayagh/sc203-v8-inputs-20261107-s1`, dùng resumable upload của SDK, giữ nguyên upload-intent/build/partial và thêm upload-recovery-1-intent.json. Máy chủ xác nhận HTTP 308 có byte đã nhận; archive 3.151.064.995 byte đang truyền. Chưa coi blocker đã xử lý xong cho tới khi private owner/inventory/hash gate đạt và có verified.json. Không khởi chạy upload thứ hai khi process hiện tại còn sống hoặc chưa reconcile kết quả.
+
+### B4 cập nhật — 2026-11-07 08:27 UTC: vẫn chưa được công nhận
+
+Receipt `readiness-inspection-1794038422480574000.json` lúc 08:00:17 UTC ghi HTTP 403 khi đọc metadata cả s1 và s2. Đây là bằng chứng lịch sử của probe, không phải lỗi mới do uploader trả và không đủ chứng minh dataset không tồn tại. Lượt này không gửi probe/retry hay upload mới. Hai uploader 99120/4531 còn sống nhưng cả hai cặp `upload.json`/`verified.json` vẫn thiếu. Theo H9 và task 2, dừng phần R2 phụ thuộc; chỉ hoàn tất kiểm trạng thái và báo cáo. Giữ mọi intent, archive, partial và receipt.
+
+## B5 — gate 60/58 cũ và thiếu đồng ý dùng tài khoản, launcher đã SIGSTOP
+
+Chỉ thị hiện tại trong chat áp trần 36 T4-giờ; chưa xác nhận đồng ý dùng `aajayagh`/`lquangnhtt` cho GPU/upload mới. `budget-ledger.json`, `resume_after_upload.py`, `continue_r2.py` và `submit_r2.py` vẫn dùng 60/58. `cap-amendment.json` là bằng chứng lịch sử, không thay thế yêu cầu xác nhận trong chat hiện tại. R2 dự toán 7 giờ gồm margin 25% vẫn nằm trong gate 34, nhưng số học đó không thay quyền dùng tài khoản hoặc chứng minh gate đang thực thi đúng.
+
+Đã xác minh launcher 9210 có thể gọi driver gửi GPU sau khi s1 hoàn tất. Người dùng đã trả lời: “Cho phép tạm dừng launcher 9210 bằng SIGSTOP; giữ hai uploader chạy.” Đã gửi đúng SIGSTOP cho PID đã đối chiếu args/cwd, kiểm trạng thái Ts lúc 08:25:31 UTC; không signal uploader và không sửa mã/ledger/khóa. Receipt `launcher-suspended-20261107T082531Z.json`. Không SIGCONT hoặc tạo driver thay thế trước quyết định của người dùng về quyền tài khoản và cách cưỡng chế trần 36. Việc cho phép SIGSTOP không phải đồng ý GPU hay nâng trần.
+
+Bằng chứng kiểm tại `outputs/v8_20261107T051659Z/status-check-20261107T082626Z.json` (SHA256 `b9c2a3271f7faa5f61e97c1f2dc34d738f39471b6303130df7e3dc8637ff7cad`) và `process-check-20261107T082701Z.json` (SHA256 `d1c751430dffe13856943343c2c0fa17cf293a64c0a242f3ff27d7ffd7830704`). Receipt process bổ sung sửa lỗi bộ lọc cột comm bị cắt ngắn trong status-check; phần số process bằng 0 của receipt đầu không được dùng. Giữ nguyên receipt đầu; kiểm hash input/archive/khóa không bị ảnh hưởng.
