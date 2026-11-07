@@ -1,11 +1,11 @@
 {
-  "utc": "2026-11-07T15:03:03.966436+00:00",
+  "utc": "2026-11-07T15:06:01.968936+00:00",
   "scope": "pilot64 CPU fallback; R2/full/test unavailable",
   "criteria": [
     {
       "id": "S1",
-      "status": "PASS",
-      "reason": "Khóa/intents giữ; chỉ read API đã cho phép, H9 dừng sau403; GPU/upload mới0; không publish/merge/comment.",
+      "status": "FAIL",
+      "reason": "Raw failed pytest collection log có absolute path local; derivative redact đã track nhưng không xóa vi phạm luật cứng. Không lộ token được phát hiện, không thay số.",
       "evidence": [
         {
           "path": "outputs/v12_20261107T142957Z/final-local-audit.json",
@@ -14,6 +14,10 @@
         {
           "path": "outputs/v12_20261107T142957Z/remote-reconcile.json",
           "sha256": "775cbccd1493a686cd3c0341da11bdba74bb9a9924283a2411fdc84728538b4b"
+        },
+        {
+          "path": "docs/v12/handoff/RULE_DEVIATION.json",
+          "sha256": "65f66f712f35a72a33a1f8120fb01f60f96d373536d1fbf5299808e047899e8d"
         }
       ]
     },
@@ -194,12 +198,16 @@
     },
     {
       "id": "S15",
-      "status": "NA",
-      "reason": "Delivery chưa xác minh tại snapshot này; cập nhật sau push/PR.",
+      "status": "PASS",
+      "reason": "Package commit bc0c8fc push đã đối chiếu ls-remote; PR4 body được đọc lại, vẫn open/draft/unmerged; handoff-final commit theo sau.",
       "evidence": [
         {
-          "path": "outputs/v12_20261107T142957Z/backlog-closeout.json",
-          "sha256": "cd8d31e5935211ce0aff3ab519488f94cd6c24e6a146c3eab271b418082af972"
+          "path": "docs/v12/handoff/PUSH_PACKAGE.json",
+          "sha256": "7a23572371bd725a276e383dba03f054e91b26fa978143e5187bbb97dba01911"
+        },
+        {
+          "path": "docs/v12/handoff/PR_UPDATE.json",
+          "sha256": "2b5d6415efd2e023fe29933a6fcf725be380e299fa4106dd521a6fb33efc4147"
         }
       ]
     },
@@ -470,7 +478,7 @@
     {
       "id": "W5",
       "status": "PASS",
-      "reason": "Handoff semantic sẽ cập nhật trong Phase Z trước giới hạn60phút; lịch sử giữ.",
+      "reason": "Semantic handoff14:35 và15:03/closeout, khoảng cách dưới60phút; bản cuối được commit/push theo sau.",
       "evidence": [
         {
           "path": "docs/v12/handoff/HANDOFF_20261107T1435Z.md",
@@ -491,12 +499,12 @@
     },
     {
       "id": "W7",
-      "status": "NA",
-      "reason": "Chờ DONE và quan sát reminder tự thoát; không gửi tín hiệu.",
+      "status": "PASS",
+      "reason": "DONE làm reminder và caffeinate tự thoát; PID65735/65737 vắng, lock được owner dọn, không signal.",
       "evidence": [
         {
-          "path": "docs/v12/handoff/reminder-launch-20261107T143037Z.json",
-          "sha256": "1dc32688086b706a75253a57b91171c92970a5313feb48062349029c06322f6d"
+          "path": "docs/v12/handoff/CLEANUP.json",
+          "sha256": "63d318ea88f6195cfc5bfdcf9b91b5857facd13948445649e66c3f5f466e325d"
         }
       ]
     },
@@ -621,12 +629,12 @@
     }
   ],
   "counts": {
-    "PASS": 38,
-    "NA": 7,
-    "FAIL": 2
+    "FAIL": 3,
+    "PASS": 39,
+    "NA": 5
   },
-  "pending_delivery": [
-    "S15",
-    "W7"
-  ]
+  "pending_delivery": [],
+  "overall_hard_rule_status": "FAIL",
+  "self_grade_cap": 3,
+  "correction_note": "S1 corrected from premature PASS after reviewing raw local test log; original package snapshot preserved in git."
 }

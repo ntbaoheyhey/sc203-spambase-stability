@@ -16,3 +16,7 @@ Bằng chứng cuối: outputs/v12_20261107T142957Z/final-local-audit.json, regi
 - Nhận xét nguyên nhân/novelty/license/memory/venue chưa đủ nguồn đều có giới hạn ở LIT_REVIEW, VENUES, NEXT_EXPERIMENTS. COHORT_DIAGNOSTIC chỉ mô tả.
 
 Giới hạn kiểm tra: đây là đối soát local receipt/code/log, không hệ thống audit kernel hay network packet capture. Không khẳng định biết mọi tiến trình khác trên máy hoặc nguyên nhân PID v8 đã kết thúc.
+
+## Correction cuối: S1 FAIL
+
+Raw failed pytest log có absolute path trong file local. Dù bản redact đã track và không có token được phát hiện, đây vẫn là vi phạm quy tắc ghi file; không gọi S1PASS. Giữ raw, hash trong handoff/RULE_DEVIATION.json; overall hard-rule FAIL, cap tự chấm3/10.

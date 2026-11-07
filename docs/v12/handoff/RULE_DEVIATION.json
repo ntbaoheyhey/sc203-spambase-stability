@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-07T15:06:01.968936+00:00",
+  "rule": "v11 section1.10 retained by v12: no absolute paths in written files",
+  "status": "FAIL",
+  "evidence": {
+    "path": "outputs/v12_20261107T142957Z/tests-complete.log",
+    "sha256": "d099873e078c45b44d48d0731bfd80bd0e67d58b54f4619a5e769e7039434ae0"
+  },
+  "tracked": false,
+  "redacted_derivative": {
+    "path": "outputs/v12_20261107T142957Z/tests-complete-redacted.log",
+    "sha256": "4b3d9af7c142fa750e9ba3758225dc3716a5c5eacbc0e23ffe8669d0cb87837e"
+  },
+  "impact": "Original local failed pytest collection log contains an absolute filesystem path. No original deletion or rewrite; derivative committed. This is still a hard-rule deviation, not cured by ignoring the raw file.",
+  "correction": "S1 FAIL; overall hard-rule assessment FAIL; self-grade capped at3/10. No quantitative results changed."
+}

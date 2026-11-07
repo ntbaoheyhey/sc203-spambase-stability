@@ -8,7 +8,7 @@
 6. GPU aajayagh=22.236672; lquangnhtt=1.456868 **lịch sử**, không dùng mới; tổng=23.693540/60, GPU mới0.
 7. Còn36.306460 tới trần60,34.306460 tới gate58; riêng aajayagh còn6.763328 theo cap29 bảo thủ, không đủ R2+margin7.
 8. CPU đo được 0.105747giờ (phạm vi trong compute-accounting); không phải tổngCPU toàn phiên hay12giờ wall-clock.
-9. Acceptance hiện tại 38PASS/2FAIL/7NA; P3/P13 còn FAIL; S15/W7 chờ delivery cuối.
+9. Acceptance cuối 39 PASS / 3 FAIL / 5 NA; S1/P3/P13 FAIL; delivery và cleanup đã xác minh. S1 vi phạm log local absolute path, tổng tự chấm tối đa 3/10.
 10. PDF5trang, F1–F7/F2b, T1–T5,24cặpA/B local. Chưa nghe thử hoặc sẵn sàng A/A*.
 11. Đã làm CPU backlog hợp lệ; H9 chặn remote, không retry/đổi ref/account. Phase Z theo điều kiện3 v12, không chờ để làm tiếp phần còn hợp lệ.
 12. **Câu hỏi duy nhất:** Sau khi bạn sửa quyền dataset/token của ref cũ, bạn có muốn mở một phiên đối soát mới với kế hoạch quota đủ cho R2 không?
@@ -29,8 +29,14 @@
 - Không R2/R3/R4,P1-full329,bandoracleK4/8/16 cóPQ,fullmethod,held-out83,LoRA hoặc nghe thử. Tái lập một phần474 mới là phạm vi kế hoạch; số đã đo chỉpilot64.
 - Chưa rescore độc lập learnedPQ/CLAP hoặc independent end-to-end GBM/MLP; P13FAIL giữ. Alias audio khácID chưa được kiểm. G tất định nên10seed không tăng cỡ mẫu.
 - COHORT_DIAGNOSTIC là mô tả, không nguyên nhân đã giải thích. PQ không thay đánh giá người. Hạng/deadline venue nào chưa mở đủ nguồn ghi chưa xác minh.
-- Nhịp reminder45/60phút chưa đủ chu kỳ quan sát; PUSH_MODE none. DONE/cleanup và git delivery được ghi riêng sau kiểm thực.
+- Nhịp reminder45/60phút chưa đủ chu kỳ quan sát; PUSH_MODE none. DONE/cleanup và package push/PR body đã xác minh ở handoff/CLEANUP.json, PUSH_PACKAGE.json, PR_UPDATE.json.
 
 ## Blocker và bước tiếp
 
 Xem BLOCKERS.md, NEEDS_HUMAN.md và NEXT_EXPERIMENTS.md: sửa quyền dataset và giải quyết quota trước phiênR2 mới; thiết kế nghe thử độc lập cần người; can thiệp band/LoRA chỉ sau prereg/data-disjoint mới. Không thử lại trong phiênH9 hiện tại.
+
+## Đối soát cuối và vi phạm quy tắc
+
+Package `bc0c8fc` đã push, PR4 vẫn open/draft/unmerged; receipt trong handoff. Reminder65735/caffeinate65737 đã tự thoát qua DONE, không signal. Handoff-final commit đi sau package.
+
+**S1 FAIL:** log pytest collection lỗi gốc có absolute path local; hash ở `handoff/RULE_DEVIATION.json`. Bản gốc được giữ local (không track), derivative redact đã commit. Việc redact không xóa vi phạm quy tắc ghi file, nên overall hard-rule assessment FAIL và tự chấm **3/10 tối đa**. Không đổi số khoa học hoặc xóa bằng chứng. S1 trong snapshot package được sửa công khai tại bước này.
