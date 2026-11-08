@@ -9,7 +9,7 @@ from dataclasses import asdict
 from pathlib import Path
 from b1_trial_journal import TrialJournal, canonical, digest, MAX_PER_FOLD
 from b1_score_cache import validate_bundle, validate_expectation, hash_value
-from b1_selection_cv import evaluate_inner_cv
+from b1_selection_cv import evaluate_inner_cv, predict_partition, fit_routes, normalizers
 from b1_selection_transform import SelectionConfig
 
 
@@ -60,6 +60,7 @@ class SelectionRunner:
         from b1_score_cache import valid_hash
         if not valid_hash(protocol_sha256):
             raise ValueError('Committed protocol hash required')
+        self._check_stop()
         self.rows=rows;self.folds=folds;self.pins=input_pins;self.runtime=runtime
         self.provider=provider;self.scope=scope;self.include_clip=include_clip
         self.directory=Path(directory)
@@ -73,6 +74,10 @@ class SelectionRunner:
         self.artifacts=self.directory/'artifacts';self.artifacts.mkdir(exist_ok=True)
 
     def close(self):self.journal.close()
+
+    def _check_stop(self):
+        if Path('STOP').exists():
+            raise InterruptedError('Root STOP requested; preserve pending work')
 
     def _put(self,value):
         raw=canonical(value)+b'\n';pin=digest(raw);name=pin+'.json';path=self.artifacts/name
@@ -103,6 +108,7 @@ class SelectionRunner:
         pins={r['sample_id']:self.pins[r['sample_id']] for r in rows}
         initial=sum(s['fold']==fold for s in self.journal.state['slots'])
         while True:
+            self._check_stop()
             slots=[s for s in self.journal.state['slots'] if s['fold']==fold]
             pending=self.journal._pending(fold)
             if pending is None and (len(slots)>=MAX_PER_FOLD or len(slots)-initial>=maximum_new_allocations):
@@ -136,3 +142,136 @@ class SelectionRunner:
                               config_sha256=slot['config_sha256']))
             self.journal.finalize(fold)
         return self.journal.counts()
+
+    def _completed_fold(self,fold):
+        self.journal._audit()
+        slots=[s for s in self.journal.state['slots'] if s['fold']==fold]
+        if len(slots)!=MAX_PER_FOLD or any(s['status'] not in ('COMPLETE','FAIL') for s in slots):
+            raise RuntimeError('Consume the committed fold budget and resolve every intent before choosing')
+        return slots
+
+    def _tie_key(self,config):
+        return (config['alpha'],config['time_width']*config['frequency_width'],config['clamp_factor'],
+                ('B1-0','B1-C','route').index(config['transfer']),canonical(config))
+
+    def _read_index(self,name):
+        path=self.directory/name
+        if not path.exists():return None
+        index=json.loads(path.read_bytes())
+        if set(index)!={'specification_hash','artifact'} or index['specification_hash']!=self.specification_hash:
+            raise RuntimeError('Evaluation index belongs to a different study')
+        return self.read_artifact(index['artifact'])
+
+    def _write_index(self,name,value):
+        pin=self._put(value)
+        payload=dict(specification_hash=self.specification_hash,artifact=pin)
+        path=self.directory/name
+        # Same-directory link makes the finished index visible atomically;
+        # existing records are checked, never overwritten.
+        raw=canonical(payload)+b'\n'
+        if path.exists():
+            if path.read_bytes()!=raw:raise RuntimeError('Refusing to overwrite an evaluation index')
+            return
+        temporary=self.directory/('.pending-'+name)
+        if temporary.exists() and temporary.read_bytes()!=raw:
+            raise RuntimeError('Interrupted index requires explicit recovery')
+        if not temporary.exists():
+            with temporary.open('xb') as stream:
+                stream.write(raw);stream.flush();os.fsync(stream.fileno())
+        os.link(temporary,path)
+        descriptor=os.open(self.directory,os.O_RDONLY)
+        try:os.fsync(descriptor)
+        finally:os.close(descriptor)
+        temporary.unlink()
+
+    def _all_scores(self,config):
+        self._check_stop()
+        bundle=self.provider(self.rows,config,self.pins,self.runtime)
+        table,binding=validate_bundle(bundle,rows=self.rows,config=config,input_pins=self.pins,
+            runtime=self.runtime,scope=self.scope)
+        return table,binding,self._put(bundle)
+
+    def evaluate_outer(self,fold):
+        """Choose from inner objectives, persist that choice, then expose held-out scores."""
+        self._check_stop()
+        if type(fold) is not int or not 0<=fold<5:raise ValueError('Invalid outer fold')
+        slots=self._completed_fold(fold)
+        candidates=[]
+        for slot in slots:
+            if slot['status']!='COMPLETE':continue
+            payload=self.read_artifact(slot['result']['evidence']['evaluation'])
+            summary=payload['evaluation']['summary']
+            if summary['feasible'] and summary['delta_ssim']>0:
+                candidates.append((slot,summary))
+        winner=min(candidates,key=lambda pair:(-pair[1]['ssim'],*self._tie_key(pair[0]['config']))) if candidates else None
+        config=(SelectionConfig(**winner[0]['config']) if winner else SelectionConfig('B1-0',0.,1,1,30))
+        choice=dict(scope=self.scope,fold=fold,status='SELECTED_FROM_INNER_CV' if winner else 'SONICMASTER_FALLBACK',
+            config=asdict(config),slot_id=winner[0]['slot_id'] if winner else None,
+            inner_summary=winner[1] if winner else None,trial_slots_sha256=hash_value(slots),
+            selection_uses_outer_scores=False)
+        self._write_index(f'outer-{fold}-intent.json',choice)
+        cached=self._read_index(f'outer-{fold}-result.json')
+        if cached is not None:
+            if cached['choice']!=choice:raise RuntimeError('Outer choice differs from its persisted intent')
+            return cached
+        table,binding,bundle_pin=self._all_scores(config)
+        meta=self.folds[fold]
+        fitted=[r for r in self.rows if r['source_id'] in set(meta['fitting_sources'])]
+        held=[r for r in self.rows if r['source_id'] in set(meta['held_out_sources'])]
+        evaluated=predict_partition(fitted,held,table,config,include_clip=self.include_clip,fold=fold)
+        result=dict(scope=self.scope,choice=choice,evaluation=evaluated,binding=binding,bundle_evidence=bundle_pin,
+            interpretation='Held-out performance of the selection procedure; no single fixed method claim')
+        self._write_index(f'outer-{fold}-result.json',result)
+        return result
+
+    def final_comparison(self):
+        """Re-evaluate the fixed sampled union on five validation folds; no new suggestions."""
+        self._check_stop()
+        for fold in range(5):self._completed_fold(fold)
+        # Outer results are a separate procedure estimate and must be completed
+        # before the full-validation fit can expose every source to selection.
+        if any(self._read_index(f'outer-{f}-result.json') is None for f in range(5)):
+            raise RuntimeError('Complete outer evaluations before the final validation comparison')
+        slots=self.journal.state['slots']
+        configs={hash_value(s['config']):s['config'] for s in slots if 'config' in s}
+        union=dict(scope=self.scope,configurations=configs,trial_slots_sha256=hash_value(slots),
+            new_optuna_suggestions=0,failed_trials_remain_failed=True)
+        self._write_index('final-candidate-union.json',union)
+        partitions=[dict(fitting_sources=f['fitting_sources'],held_out_sources=f['held_out_sources']) for f in self.folds]
+        results=[]
+        for config_hash,config_dict in sorted(configs.items()):
+            self._check_stop()
+            name='final-'+config_hash+'.json';result=self._read_index(name)
+            if result is None:
+                config=SelectionConfig(**config_dict)
+                try:
+                    table,binding,bundle_pin=self._all_scores(config)
+                    evaluated=evaluate_inner_cv(self.rows,table,config,partitions,scope=self.scope,include_clip=self.include_clip)
+                    result=dict(scope=self.scope,config=config_dict,config_sha256=config_hash,status='EVALUATED',
+                        evaluation=evaluated,binding=binding,bundle_evidence=bundle_pin)
+                except TrialUnavailable as exc:
+                    result=dict(scope=self.scope,config=config_dict,config_sha256=config_hash,status='UNAVAILABLE',reason=str(exc))
+                self._write_index(name,result)
+            if result['config']!=config_dict or result['config_sha256']!=config_hash:
+                raise RuntimeError('Final evaluation changed its sampled configuration')
+            results.append(result)
+        eligible=[r for r in results if r['status']=='EVALUATED' and r['evaluation']['summary']['feasible']
+                  and r['evaluation']['summary']['delta_ssim']>0]
+        winner=min(eligible,key=lambda r:(-r['evaluation']['summary']['ssim'],*self._tie_key(r['config']))) if eligible else None
+        fitted=None
+        if winner:
+            bundle=self.read_artifact(winner['bundle_evidence']);config=SelectionConfig(**winner['config'])
+            table,_=validate_bundle(bundle,rows=self.rows,config=config,input_pins=self.pins,runtime=self.runtime,scope=self.scope)
+            fitted=(fit_routes(self.rows,table,include_clip=self.include_clip) if config.transfer=='route'
+                else dict(routes={},denominators=normalizers(self.rows,table),
+                          fitting_sources=sorted({r['source_id'] for r in self.rows})))
+        summary=dict(scope=self.scope,status='SYNTHETIC_SELECTION' if winner else 'NO_NONTRIVIAL_SELECTION',
+            sampled_unique_configurations=len(configs),evaluated=sum(r['status']=='EVALUATED' for r in results),
+            unavailable=sum(r['status']=='UNAVAILABLE' for r in results),
+            chosen_config=winner['config'] if winner else None,
+            validation_summary=winner['evaluation']['summary'] if winner else None,
+            final_fitting=fitted,counts=self.journal.counts(),new_optuna_suggestions=0,
+            candidate_results_sha256=hash_value(results),frozen_selection_created=False,
+            independent_generalization_estimate=False)
+        self._write_index('synthetic-selection-summary.json',summary)
+        return summary

@@ -1,6 +1,6 @@
 # v16 handoff — continuing, not Final Z
 
-2026-11-08 20:48Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
+2026-11-08 20:56Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
 
 ## Verified
 
@@ -23,7 +23,9 @@
 - WS5 transform85/85PASS: alpha0 produces identical PCM16 to S; fixed-B1 reduction and clamp/smoothing controls pass. Synthetic missing-codec-band case shows S=V can still attenuate a V=0 band to1/30; formula unchanged.
 - WS5 source-CV arithmetic31/31PASS: training-only routes/normalizers, disjoint source folds, no held-out influence, signed normalized deltas pooled before per-attribute positive part. Caller still must bind score caches to transform/runtime/audio hashes.
 - Prospective64source folds:5outer/4inner, max150total trials,30per seed. Cache covers EQ/Dynamics only; no test data may fill selection gaps.
-- Optuna4.5.0 added with every pre-existing package version unchanged. See `selection-runtime-prepare`. Durable scheduler48/48, importance21/21, cache identity22/22 and integrated inner-CV runner25/25 now pass on invented sources/scores only. The integrated fixture retains1FAIL among150allocated slots, completes149 and never replaces failures or rescores a stored result after resume. Official-val scope is disconnected. Outer winner evaluation, final comparison, freeze and actual scoring provenance remain pending; zero real trials. See `WS5_TRIAL_ACCOUNTING.md` and `WS5_CACHE_CONTRACT.md`.
+- Optuna4.5.0 added with every pre-existing package version unchanged. See `selection-runtime-prepare`. Durable scheduler48/48, importance21/21, cache identity22/22 and integrated inner-CV runner25/25 now pass on invented sources/scores only. The integrated fixture retains1FAIL among150allocated slots, completes149 and never replaces failures or rescores a stored result after resume. Official-val scope is disconnected. Outer winner evaluation and final comparison now pass23synthetic controls; freeze and actual scoring provenance remain pending; zero real trials. See `WS5_TRIAL_ACCOUNTING.md` and `WS5_CACHE_CONTRACT.md`.
+- Outer/final continuation completed23/23controls: held-out perturbation changes evaluation feasibility without changing inner selection/routes/normalizers; final comparison preserves150allocations149complete1FAIL and does not add suggestions. Reopened results do not call the provider again. No real freeze exists. See `WS5_OUTER_AND_FINAL.md`.
+- Coverage audit: only comp has enough fitting support for routes in the64-source cache. Other labels retain S by the prospective rule. PQ-only cost estimates are extrapolations, not completion promises. See `WS5_COVERAGE_AND_COST.md`.
 - Listening26CPU roundtrips/export verified; UI25checks, contract2checks, vi/en visualPASS. No real B1 listening audio or listeners; A15 incomplete.
 
 ## Ledger and processes
@@ -40,12 +42,12 @@ Runtimes: `.qa/v16-metrics311/bin/python` for CPU metrics/Optuna; `.qa/v14-devic
 
 B1 gain, cancellation and novelty remain unproven. `PROPOSED_GATE_AMENDMENT.md` was explicitly submitted to the user in the preceding continuation; no reply/approval observed. General continuation instructions do not amend locked gates. The new PQ audit adds an external failure; no tolerance is relaxed.
 
-GitHub connector failed in an earlier segment; gh CLI reads work. Remote verified at `eee414a6`, PR4OPEN/DRAFT and repository private at20:34Z. Push only `research-v5-panel`. History `f71e0f59` included8local-path receipts, corrected by portable exports at `4e9b111b`; A18 must retain that deviation. No token output, outside contact or public publication.
+GitHub connector failed in an earlier segment; gh CLI reads work. Remote verified at `ba94d403`, PR4OPEN/DRAFT and repository private at20:49Z; connector read also confirms this head and draft status during this continuation. Push only `research-v5-panel`. History `f71e0f59` included8local-path receipts, corrected by portable exports at `4e9b111b`; A18 must retain that deviation. No token output, outside contact or public publication.
 
 ## Exact next steps
 
-1. Check `outputs/v16_20261108T162135Z/selection-scheduler-checkpoint/result.json` for the published scheduling/importance/cache/inner-CV head. If absent, finish that prepared checkpoint; otherwise do not repeat its exclusive-create script. Keep D1 bytes unchanged and verify private/draft. Previous checkpoint is `eee414a6`.
-2. Continue the unconnected selection pipeline with outer-fold winner evaluation, final fixed-candidate comparison and committed-freeze/test-once enforcement using synthetic fixtures only. Add real execution provenance only after the original gates pass or an explicit amendment is approved and committed. No official-val trial is currently authorized past the failing gates.
+1. Preserve the completed outer/final and coverage continuation in an exclusive checkpoint. `selection-scheduler-checkpoint/result.json` confirms ba94d403 was published; do not rerun that script.
+2. Continue committed-freeze/test-once enforcement and per-sample execution provenance using synthetic fixtures only. The outer/final controls are complete and need not be repeated without a code change. Official-val remains disconnected; original gates or explicit committed amendment still required.
 3. New baseline diagnostics need a new causal hypothesis. Do not repeat the completed50sample CPU-dispatch search. Preserve all FAILs and original baseline tables.
 4. If amendment is approved: archive exact authorization and commit before any new-branch metric. Implement canonical common-support baseline/comparator scoring and phase-flag strata, retaining the original reproduction tables. Without approval, keep B1 unscored.
 5. Semantic handoff/commit/push at least every60min; STOP check at least every15min. Continue through09Nov13:00Z, then Final Z acceptance/report. No early Final Z.
