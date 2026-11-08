@@ -1,3 +1,13 @@
+# Current continuation: authorized canonical protocol and recovery
+
+The user explicitly approved the KL/PQ/lag amendment at commit `356e9f90`. Original failures are retained; the pending-language below records the previous implementation snapshot. Official execution now requires a committed canonical-runtime audit in addition to that authorization.
+
+Aggregate analysis now saves each distinct completed group with exact table, source, runtime and include-clipping bindings. On interruption, the next attempt reuses verified groups and retains earlier attempt receipts. All 11 recovery controls passed on constructed tables: the resumed report is bit-for-bit equal to the original uncached implementation; corrupted/rehashed results, changed inputs/policy, and concurrent writers are refused. There were no new official scores or model calls in that test. Evidence: `outputs/v16_20261108T162135Z/aggregate-group-recovery/result.json`.
+
+Every analysis attempt has separate intent/result/report files. A group interrupted before its durable completion may repeat deterministic statistics, never a learned evaluator call. Actual official execution and visual QA remain required.
+
+---
+
 # Collected-table analysis: implemented, official execution not verified
 
 The prospective command is `PYTHONPATH=scripts/v16:src .qa/v14-device/bin/python scripts/v16/b1_official_analysis.py`.

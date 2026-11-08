@@ -1,0 +1,78 @@
+[
+  {
+    "name": "input_common_prefix_scalar_repeat",
+    "passed": true
+  },
+  {
+    "name": "input_identity",
+    "passed": true,
+    "values": {
+      "ssim": 1.0,
+      "kl_x1000": 0.0,
+      "xband": 0.0
+    }
+  },
+  {
+    "name": "input_upstream_mel_file_adapter",
+    "passed": true
+  },
+  {
+    "name": "input_common_prefix_PQ_repeat",
+    "passed": true
+  },
+  {
+    "name": "input_common_prefix_CLAP_repeat",
+    "passed": true,
+    "maximum_absolute_error": 0.0
+  },
+  {
+    "name": "input_PCM_identity",
+    "passed": true
+  },
+  {
+    "name": "sonicmaster_common_prefix_scalar_repeat",
+    "passed": true
+  },
+  {
+    "name": "sonicmaster_identity",
+    "passed": true,
+    "values": {
+      "ssim": 1.0,
+      "kl_x1000": 0.0,
+      "xband": 0.0
+    }
+  },
+  {
+    "name": "sonicmaster_upstream_mel_file_adapter",
+    "passed": true
+  },
+  {
+    "name": "sonicmaster_common_prefix_PQ_repeat",
+    "passed": true
+  },
+  {
+    "name": "sonicmaster_common_prefix_CLAP_repeat",
+    "passed": true,
+    "maximum_absolute_error": 0.0
+  },
+  {
+    "name": "sonicmaster_PCM_identity",
+    "passed": true
+  },
+  {
+    "name": "numerical_runtime_unchanged",
+    "passed": true
+  },
+  {
+    "name": "sources_unchanged",
+    "passed": true
+  },
+  {
+    "name": "no_new_unapproved_metric_discrepancy",
+    "passed": true,
+    "failures": {
+      "kl_x1000": 139,
+      "pq": 4
+    }
+  }
+]

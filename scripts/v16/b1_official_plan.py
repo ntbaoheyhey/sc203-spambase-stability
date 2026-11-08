@@ -162,7 +162,8 @@ def load_plan(kind):
             or row['official_split']!=fold['official_split']):
             raise RuntimeError('Validation identity/fold differs from committed selection protocol')
     prereg=verify_preregistration()
-    gates=original_gate_report()
+    from b1_authorized_protocol import execution_gate_report
+    gates=execution_gate_report()
     rows=copy.deepcopy(test['rows'] if kind=='fixed_test' else val['rows'])
     rowpaths={r['sample_id']:{ROLE[b]:d['path'] for b,d in r['audio'].items()} for r in rows}
     rowpins={r['sample_id']:{ROLE[b]:d['sha256'] for b,d in r['audio'].items()} for r in rows}
@@ -193,7 +194,8 @@ def require_execution_plan(kind):
     A returned plan is the metadata input to a later controller, never a way to
     enter the generated-fixture executor. No caller can inject a gate report.
     """
-    report=require_original_gates()
+    from b1_authorized_protocol import require_execution_gates
+    report=require_execution_gates()
     plan=load_plan(kind)
     if plan['gates']!=report:
         raise RuntimeError('Scientific evidence changed during plan preparation')

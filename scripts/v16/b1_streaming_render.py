@@ -26,20 +26,8 @@ from lossless_dyadic_archive import DYADIC_BRANCHES, write_dyadic, decode_dyadic
 
 def original_official_gate():
     """Read actual pinned evidence; no caller-provided PASS or override flag."""
-    summary=read(OUT/'step0-summary/result.json')
-    mode_pin=summary['vae_stochasticity']
-    if artifact(mode_pin['path']) != mode_pin: raise RuntimeError('VAE evidence changed')
-    external=summary['parity'];pin=external['source_receipt']
-    if artifact(pin['path']) != pin: raise RuntimeError('Baseline parity evidence changed')
-    ensure_realdata_gates(dict(status=summary['status'],
-        ready_for_B1=summary.get('ready_for_B1',False),
-        expected=1400,completed=summary['samples'],lag_flagged_files=summary['lag_flags'],
-        stochasticity_status=read(mode_pin['path'])['status']),
-        dict(status=external['status'],samples=external['samples'],
-            failed_checks=sum(external['failed_by_metric'].values()),relative_tolerance=1e-6))
-    pq=read(OUT/'pq-baseline-audit-v2/result.json')
-    if pq['status']!='PASS' or pq['samples']<50 or pq['failed_pq_checks']:
-        raise RuntimeError('Original external PQ parity remains closed')
+    from b1_authorized_protocol import require_execution_gates
+    return require_execution_gates()
 
 
 class StreamingFixedRender:
@@ -79,6 +67,7 @@ class StreamingFixedRender:
                     raise ValueError('Input shorter than common prefix')
         self.directory=Path(directory);self.directory.mkdir(parents=True,exist_ok=True)
         self.lock=(self.directory/'.lock').open('a')
+        self.verified_files={}
         self.bytes_hashed=0;self.audio_reads=0;self.renders=0
         try:
             fcntl.flock(self.lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -88,6 +77,7 @@ class StreamingFixedRender:
                 libsndfile=sf.__libsndfile_version__,
                 stft=asdict(LOCK),recipe='lossless_exact_archive_then_clamp_PCM16',headroom_bytes=15*2**30)
             atomic_json(self.directory/'binding.json',self.binding)
+            self.binding_pin=artifact(self.directory/'binding.json')
             self.verify()
         except BaseException:
             self.close();raise
@@ -98,11 +88,28 @@ class StreamingFixedRender:
 
     def verify(self):
         stop()
-        if self.lock.closed or read(self.directory/'binding.json')!=self.binding:
-            raise RuntimeError('Renderer closed or binding changed')
-        if any(sha(p)!=v for p,v in self.sources.items()):
-            raise RuntimeError('Rendering implementation changed')
+        if self.lock.closed:raise RuntimeError('Renderer closed')
+        self.verify_file(self.binding_pin)
+        for p,v in self.sources.items():self.verify_file(dict(path=p,sha256=v))
         if self.scope=='official_test': original_official_gate()
+
+    def verify_file(self,pin):
+        """Hash immutable metadata once; rehash on any filesystem identity change.
+
+        Original/derived audio still receives its existing before/after SHA checks.
+        This avoids reparsing the complete 1400-row binding at every metric call.
+        """
+        path=Path(pin['path'])
+        stat=path.stat()
+        signature=(stat.st_dev,stat.st_ino,stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns)
+        cached=self.verified_files.get(str(path))
+        if cached!=(pin['sha256'],signature):
+            if path.is_symlink() or artifact(path)!=pin:
+                raise RuntimeError('Renderer metadata or implementation changed')
+            after=path.stat()
+            if signature!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns):
+                raise RuntimeError('Renderer evidence changed during verification')
+            self.verified_files[str(path)]=(pin['sha256'],signature)
 
     def load(self,desc):
         """Hash only the touched source before and after its actual payload read."""

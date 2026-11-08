@@ -1,0 +1,335 @@
+{
+  "status": "PASS_CANONICAL_CONTROLS_EXTERNAL_DEVIATIONS_REPORTED",
+  "authorization": {
+    "path": "docs/v16/GATE_AMENDMENT_AUTHORIZED.json",
+    "sha256": "dd723e66f65813b2f1ec73a895fb477a782db868d037319bbcc2720f0c37197f"
+  },
+  "external_samples": 50,
+  "external_pairs": 150,
+  "external_failures_by_metric": {
+    "kl_x1000": 139,
+    "pq": 4
+  },
+  "external_max_abs_error": {
+    "airy": 6.938893903907228e-18,
+    "big": 7.771561172376096e-16,
+    "boom": 5.551115123125783e-17,
+    "bright": 1.734723475976807e-18,
+    "clarity": 0.0,
+    "clip": 6.505213034913027e-19,
+    "comp": 0.0,
+    "dark": 1.3877787807814457e-17,
+    "kl_x1000": 0.00018225423991680145,
+    "mic": 2.220446049250313e-16,
+    "mix": 7.771561172376096e-16,
+    "mud": 0.0,
+    "pq": 8.58306884765625e-06,
+    "punch": 4.440892098500626e-16,
+    "real": 9.992007221626409e-16,
+    "small": 7.771561172376096e-16,
+    "ssim": 8.186417255195977e-08,
+    "stereo": 0.0,
+    "vocal": 1.1102230246251565e-16,
+    "volume": 0.0,
+    "warm": 2.220446049250313e-16,
+    "xband": 3.3306690738754696e-16
+  },
+  "internal_checks": 15,
+  "internal_failures": 0,
+  "sources": [
+    {
+      "path": "scripts/v16/audit_canonical_runtime.py",
+      "sha256": "d0990b604813a8ee36f42220a70d199b4faf11dc1ea4e676fe8ac37bbf38c86b"
+    },
+    {
+      "path": "scripts/v16/b1_streaming_scores.py",
+      "sha256": "6c85131fd4a906583020a03871ce657aab0f377e4d222a0f938b743d53b81bc3"
+    },
+    {
+      "path": "scripts/v16/upstream_runtime.py",
+      "sha256": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126"
+    },
+    {
+      "path": "scripts/v16/pq_baseline_audit.py",
+      "sha256": "da0461a070fd9187ee007bfad61783d53a4ffab37bc448e008a835ebf52bbb2e"
+    },
+    {
+      "path": "scripts/v16/b1_clap_runtime.py",
+      "sha256": "619de84339d3a82292fd65f67ff6cf570d21657e9546c5cd25f0910f65c1fa57"
+    },
+    {
+      "path": "scripts/v16/b1_transfer.py",
+      "sha256": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e"
+    },
+    {
+      "path": "vendor/sonicmaster/evaluation/extract_kl_ssim_mass.py",
+      "sha256": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85"
+    },
+    {
+      "path": "vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py",
+      "sha256": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/intent.json",
+      "sha256": "b5a3fbd88c4ed592c13b7c34dd3dc0751aa639604ab750ab8cb22675d813b42a"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/runtime.json",
+      "sha256": "850a73dcf18b87e08b147b26db0d6f78c3be25fa0d402d18641f831b50ccbe6d"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/controls.json",
+      "sha256": "b76d30c9ac388cd2de0466c691fb6cea03db1e0d93e0bef1c9db1bfba15b61c6"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1272896_deg2.json",
+      "sha256": "2452d00b38d4858dbf806cfb8a286011df46aca041e321eea79002b7bc232967"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1825567_deg2.json",
+      "sha256": "5d40fc4e1f951e49bd3cb95a2b866d30d81dfd5625bd1d29458d5db95c360fd3"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/2222342_deg5.json",
+      "sha256": "8e60f6fd6770c005963848e12eaaf3681a7469006ebcb7c5e911d20fe6a54481"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1990977_deg3.json",
+      "sha256": "772abfe8710adf8f9a7493ae87b7af9e69176444fd9bce366f87bafd11e18a6b"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1967116_deg7.json",
+      "sha256": "aa76945b4d0089ef883ba940559bddff3e2a1be886b30db9af9297aeb0a2815c"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1892342_deg2.json",
+      "sha256": "77c23f2829e76b4c32521ed4125b8ac9e60b5c3b968d1f96af138bef53c4c693"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1249708_deg1.json",
+      "sha256": "2b3c41769f1770ff5af16df5dc3edf804094eeaf3ce4a58e21733e40b84534af"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/2214302_deg1.json",
+      "sha256": "9e32808354da6024654aeca35e56c374ba81daf333625a85e70a5657ab7c08d4"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1986042_deg4.json",
+      "sha256": "c4be1e42d30e53893823bf27632a60c7050c73518b09a0e08383c333c0613ab7"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/2227150_deg7.json",
+      "sha256": "7864463522b3fd37d0dc24191eed1c6e17078fd02a23542a5158d0201f129f73"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1533574_deg1.json",
+      "sha256": "386bbab7348564c24e0a9c00529c75eda5791a9f8452e6d31e5e5e1a842e02cb"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1368681_deg2.json",
+      "sha256": "b63b00e065b833031c0ff0a702ee4d12e91f27c39a83928c46e5101cbb45e2e3"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1540493_deg4.json",
+      "sha256": "e1cad230f18704ac9758f6e61cf91c9b331dc8ccf3f4c24531241a97933aa141"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/2026555_deg7.json",
+      "sha256": "63717ddb3cf755e3d38be63c2b78a17e39be67369fe801175966d1ddc5177880"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1759142_deg7.json",
+      "sha256": "e3d8f6e6d434ddbd234cdea68c31b24e7e3f6bfb90bc6e3ae9e95a24b85c8ca6"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1640646_deg1.json",
+      "sha256": "c1355f683c6af085b7bd2f14c47396482783861b607da0bbb7aa6e78cb1fff25"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1336708_deg2.json",
+      "sha256": "478b8f145033f0d731f14ad5f7feb6ec067d3ef8c2df049b3117ab93f1d17450"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1900415_deg5.json",
+      "sha256": "1f38d627a987a654dbf3229c84a75835d0e1089037c1573006e05bd9d2796ad1"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1045452_deg6.json",
+      "sha256": "09d3a6e28dd604b605f15658751af17385dde36a0f593aad49842deb4d7bd332"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1202963_deg1.json",
+      "sha256": "1828545764c4966a51477d6d8d22e7ac076d6b319ad33ac6266cd0dc810ee8da"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1371603_deg5.json",
+      "sha256": "0855b1bf609f09634ac5f7490aa5608b29758709474d183c495b71de782e114b"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1252118_deg7.json",
+      "sha256": "36e99ab1362c45057e81f00f3a0b9db00d951ae36e798c0964d2156b2f647ce3"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1306637_deg7.json",
+      "sha256": "b4eabc06fac71e7815def1e7a44484028d3c74fb282236dbfa880416089db7bf"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1371603_deg7.json",
+      "sha256": "3e0292682a9ebe2ca5ccdf3a8fc238f147f052554838453cf32ac6efbf75b36f"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1699847_deg3.json",
+      "sha256": "919dff7300cc1bb9a6f37088f1cc9b42324939976ccfd00db910007088568e5e"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1658372_deg6.json",
+      "sha256": "9a4f9a5adc21f428238b599a0a1e862559894b25f5ccb283a85e853c01ce4b12"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1368681_deg5.json",
+      "sha256": "ede1912500052fa84218af0f52c4b5a88a1e9ce89928d933a40907280a1b3a09"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1855974_deg5.json",
+      "sha256": "c5576e4b9f63830b1c8c09cba55b2284c89f2d87b5f3dadbd3f1ec847fd99669"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1725586_deg5.json",
+      "sha256": "12979ad2d2327e3a14cdc8f62bcbcdbcb74e1a68f40d9252ff44990d4f042a5a"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1465370_deg1.json",
+      "sha256": "42bd7b4f89221636c32a9fc0593c9f3a8c733273bbed4e8fe7e977d27714b215"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/75035_deg3.json",
+      "sha256": "aae0acdd69420b1a39f16a24de3418015b472de68b4184c37ce34b843f31a705"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/459401_deg4.json",
+      "sha256": "b6db33a064943074a81e10bebcbd2209360bd0568c21a4a08f7a4eda4619a237"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1808321_deg3.json",
+      "sha256": "05a5bffe5df87071e7df7e40da6de34c97ce64e347d34464ef143924c6d4832c"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1441804_deg2.json",
+      "sha256": "d76fe4309c0b86f67691c4cf5408bef92b026bd14a3d6c0fb465fffc8addf4cc"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1484478_deg3.json",
+      "sha256": "2fbab4a36948d13311a962910c00bacc6e3b73f674fb6fb9c48bee09f1d9674d"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/262598_deg1.json",
+      "sha256": "3ae6290fcea7c0bb414a632549f44a8de607604b876e427210a8f05249c7316c"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/2025485_deg7.json",
+      "sha256": "2cfdff753a904170bbcf5f9db0a2d19771c13227bcbf6c829d17ec8f1af3af38"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1371698_deg3.json",
+      "sha256": "25843076ae20343ff30dd8b0eb268ff3986fd9d471c3318349e87377dd863339"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1811880_deg1.json",
+      "sha256": "c897d7dc0e8fcb54e5b1ac5f20fd32e6a1d4bfdfc7dea3a33057becdc6b241a1"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/986498_deg6.json",
+      "sha256": "a6174b9284eb2b4bd09ddabc640d9d07ab06e40e3bc565fc09949dd72153fc79"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1748208_deg1.json",
+      "sha256": "b05beaf20720fb5d73922f476549ad07a62bb15d8b85a6e79faa94f7e75ae063"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1341754_deg5.json",
+      "sha256": "2205a2db62261bf2ea7a95d21fd31b4b5c954747c88712bdc75299508035cde6"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1336708_deg1.json",
+      "sha256": "d7889ef8bbef03545ef8153ca8dcc9af04d9529f50a80012ef19669854a818f1"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/986498_deg4.json",
+      "sha256": "fc03cf19d683b766d327dec536bce59dba0c0bffb0869662a30d68c9b88f1fa7"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/12858_deg6.json",
+      "sha256": "0cfd669967f5e1d9013438a893f8e10873301bd85eb5ee0374a23c9537c49b73"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1585651_deg2.json",
+      "sha256": "20ffee4c20d83e553546a1bf6f28cf52fcc07476c0a94f8c368b41a5425cfe40"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1879185_deg6.json",
+      "sha256": "78d7097a5715081595b8c42f2fcc8e5fc1c3a70813f84af472c0fd5c6bcc74ed"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1290091_deg6.json",
+      "sha256": "c1f69231fc1bd82525f716d3c8460b61fc9dd84b89cd820df45d01bf0d5837fd"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1723623_deg3.json",
+      "sha256": "9d3a9857efef2b64cfe9d296e0e5ea9526f17a877daa297305c875fd159ba337"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/canonical-runtime-audit-v2/1399724_deg2.json",
+      "sha256": "cabe4f5d327aa5945165c37e67e5a33a6ed02b6631d2d93a5d4661e27ee21778"
+    }
+  ],
+  "original_gates": {
+    "status": "BLOCKED",
+    "failures": [
+      {
+        "gate": "Step0",
+        "status": "FAIL",
+        "flags": 387,
+        "limit": 14
+      },
+      {
+        "gate": "external_scalar_parity",
+        "status": "FAIL",
+        "failures": {
+          "kl_x1000": 139
+        }
+      },
+      {
+        "gate": "external_PQ_parity",
+        "status": "FAIL",
+        "failures": 4
+      }
+    ],
+    "evidence": [
+      {
+        "path": "outputs/v16_20261108T162135Z/step0-summary/result.json",
+        "sha256": "f059e414ac8f2097624c01a633e8721ac1831648abe710cc38b8109fb35e2def"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/pq-baseline-audit-v2/result.json",
+        "sha256": "5ad6b6fa93b4f0a8534fab0f5c94745fe9338da9c8300c4f3bb62ca614d05aa4"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/vae-mode-check/result.json",
+        "sha256": "c87bd8e8303b2f3970fda37ee231605dabcf2787bdd4ac6fe5f689b1c3e3408f"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/kaggle-cpu-parity-collected-v2/parity50/result.json",
+        "sha256": "ae50ededf91ac609d276ca53865212e64281031789d848bb1ff5972b91aecb01"
+      }
+    ],
+    "amendment_accepted": false,
+    "caller_override_allowed": false
+  },
+  "external_parity_exact": false,
+  "utc": "2026-11-08T23:43:48.344207+00:00",
+  "wall_s": 207.66392554200138,
+  "new_B1_scores": 0,
+  "new_gpu_hours": 0
+}

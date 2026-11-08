@@ -6,6 +6,7 @@ Official numerical execution remains unverified until actual evidence exists.
 """
 import fcntl
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -30,7 +31,8 @@ def prepare_analysis():
     pins = [clip_pin] + [committed_source('scripts/v16/' + n + '.py') for n in (
         'b1_official_analysis', 'b1_collected_evidence', 'b1_complete_analysis',
         'b1_analysis_contract', 'b1_aggregate_statistics', 'b1_statistics',
-        'b1_decision_rules', 'target_guard', 'baseline_analysis', 'b1_report_export')]
+        'b1_decision_rules', 'target_guard', 'baseline_analysis', 'b1_report_export',
+        'b1_group_cache', 'b1_authorized_protocol')]
     reader = EvidenceReader()
     saved = reader.document(artifact(RUN_ROOT / 'binding.json'))
     if saved != binding:
@@ -69,28 +71,33 @@ def run():
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         verify_binding(binding)
-        if DEST.exists():
-            raise RuntimeError('Analysis already started; inspect retained receipts before resuming')
-        ctx = launch('b1-official-analysis', __file__, device='cpu-statistics',
+        DEST.mkdir(exist_ok=True)
+        attempts=DEST/'attempts';attempts.mkdir(exist_ok=True)
+        number=len(list(attempts.iterdir()))
+        attempt=attempts/f'{number:04d}';attempt.mkdir()
+        ctx = launch('b1-official-analysis-'+str(number), __file__, device='cpu-statistics',
             parameters=dict(seed=20261108, source_resamples=1000, threads=2,
                 scope='official_test', selection=False, new_metric_calls=0, new_gpu_hours=0))
-        DEST.mkdir()
-        atomic_document(DEST / 'intent.json', dict(utc=now(), sources=sources,
+        atomic_document(attempt / 'intent.json', dict(utc=now(), sources=sources,
             controller_binding=artifact(RUN_ROOT / 'binding.json'), completed_attempts=completed,
             parameters=ctx['parameters']))
+        atomic_document(DEST/'binding.json',dict(sources=sources,
+            controller_binding=artifact(RUN_ROOT/'binding.json'),parameters=ctx['parameters']))
         result = None
+        cache = None
         try:
             tables, evidence = verify_collection(LOCAL_ROOT / 'campaign', LOCAL_ROOT / 'scores',
                 LOCAL_ROOT / 'renders', scope='official_test', reader=reader)
             verify_binding(binding)
             if tables['manifest'] != binding['plan']['rows']:
                 raise RuntimeError('Collected manifest differs from official protocol')
-            atomic_document(DEST / 'collection-evidence.json', evidence)
+            atomic_document(attempt / 'collection-evidence.json', evidence)
             # Numerical imports occur after actual evidence checks, never before.
             from threadpoolctl import threadpool_limits
             from b1_complete_analysis import complete_analysis
             from b1_decision_rules import evaluate_rules
             from b1_report_export import export_report
+            from b1_group_cache import GroupCache
             from baseline_analysis import frechet
             import importlib.metadata
             import platform
@@ -98,6 +105,10 @@ def run():
                 python=platform.python_version(), machine=platform.machine(),
                 packages={name: importlib.metadata.version(name) for name in ('numpy', 'scipy', 'matplotlib')},
                 threads=2, seed=20261108, source_resamples=1000))
+            cache=GroupCache(DEST/'groups',binding=dict(scope='official_test',
+                tables=artifact(LOCAL_ROOT/'campaign/tables.json'),sources=sources,
+                runtime=artifact(DEST/'statistical-runtime.json'),
+                parameters=dict(include_clip=True,seed=20261108,source_resamples=1000)))
             summary = read(OUT / 'step0-summary/result.json')
             external = summary['parity']
             step0 = dict(status=summary['status'], ready_for_B1=summary['ready_for_B1'],
@@ -116,19 +127,19 @@ def run():
             with threadpool_limits(limits=2):
                 analysis = complete_analysis(tables['manifest'], tables['scores'], tables['embeddings'],
                     checked_fad, scope='official_test', include_clip=True,
-                    step0=step0, parity=parity, checkpoint=checkpoint)
-            analysis['verified_collection'] = artifact(DEST / 'collection-evidence.json')
+                    step0=step0, parity=parity, checkpoint=checkpoint,aggregate_cache=cache)
+            analysis['verified_collection'] = artifact(attempt / 'collection-evidence.json')
             analysis['controller_binding'] = artifact(RUN_ROOT / 'binding.json')
             checkpoint()
             decisions = evaluate_rules(analysis, scope='official_test')
-            atomic_document(DEST / 'analysis.json', analysis)
-            atomic_document(DEST / 'decisions.json', decisions)
-            exported = export_report(DEST / 'report', analysis, decisions, tables)
+            atomic_document(attempt / 'analysis.json', analysis)
+            atomic_document(attempt / 'decisions.json', decisions)
+            exported = export_report(attempt / 'report', analysis, decisions, tables)
             checkpoint()
             result = dict(status='COMPLETE_PENDING_VISUAL_QA', scientific_verdict=decisions['scientific_verdict'],
                 table=artifact(LOCAL_ROOT / 'campaign/tables.json'), exports=exported,
-                analysis=artifact(DEST / 'analysis.json'), decisions=artifact(DEST / 'decisions.json'),
-                collection=artifact(DEST / 'collection-evidence.json'),
+                analysis=artifact(attempt / 'analysis.json'), decisions=artifact(attempt / 'decisions.json'),
+                collection=artifact(attempt / 'collection-evidence.json'),
                 statistical_runtime=artifact(DEST / 'statistical-runtime.json'),
                 metric_calls=0, model_calls=0, new_gpu_hours=0, selection_performed=False)
         except BaseException as exc:
@@ -139,8 +150,11 @@ def run():
             raise
         finally:
             result.update(utc=now(), wall_s=time.monotonic()-ctx['start'])
-            atomic_document(DEST / 'result.json', result)
-            record(ctx, 'v16_official_fixed_analysis', [DEST / 'intent.json', DEST / 'result.json'],
+            if cache is not None:
+                result.update(groups_computed=cache.computed,groups_reused=cache.reused)
+                cache.close()
+            atomic_document(attempt / 'result.json', result)
+            record(ctx, 'v16_official_fixed_analysis_'+str(number), [attempt / 'intent.json', attempt / 'result.json'],
                 status=result['status'], split='official_test', seed=20261108)
         return result
     finally:

@@ -1,0 +1,115 @@
+{
+  "numeric": {
+    "machine": "arm64",
+    "system": "Darwin",
+    "torch_threads": 2,
+    "torch_interop_threads": 12,
+    "deterministic_algorithms": false,
+    "torch_build_sha256": "bb3c6b7b7e101efd54dadc724dab329da4d1a5cb6f246199bf74a957977f86aa",
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "prefix": "libopenblas",
+        "version": "0.3.23.dev",
+        "num_threads": 2,
+        "architecture": "armv8"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "prefix": "libomp",
+        "version": null,
+        "num_threads": 2
+      }
+    ]
+  },
+  "pq": {
+    "checkpoint": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/local-models/audiobox.pt.partial",
+      "sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32"
+    },
+    "wheel": {
+      "path": "outputs/v5_panel_20261106T025157Z/accounts/offline-download/outputs/v5_panel_20261106T025157Z/b1/offline-assets/wheelhouse/audiobox_aesthetics-0.0.4-py3-none-any.whl",
+      "sha256": "e9e596c2a6180e3cf3aa92013bfc838ba46b109603c1fc00c6ed7e3b4054291a"
+    },
+    "model_configuration": {
+      "proj_num_layer": 5,
+      "proj_ln": true,
+      "proj_act_fn": "gelu",
+      "proj_dropout": 0.0,
+      "nth_layer": 13,
+      "use_weighted_layer_sum": true,
+      "precision": "32",
+      "normalize_embed": true,
+      "output_dim": 1
+    },
+    "target_transform": {
+      "CE": {
+        "mean": 5.06865,
+        "std": 1.93029
+      },
+      "CU": {
+        "mean": 5.73633,
+        "std": 1.75669
+      },
+      "PC": {
+        "mean": 3.18591,
+        "std": 1.86637
+      },
+      "PQ": {
+        "mean": 6.57505,
+        "std": 1.51466
+      }
+    },
+    "strict_state_dict": true,
+    "parameter_elements": 103859112,
+    "precision": "torch.float32",
+    "autocast": false,
+    "device": "cpu",
+    "construction": "Explicit CPU construction from verified checkpoint; unchanged released predictor methods",
+    "packages": {
+      "torch": "2.8.0",
+      "torchaudio": "2.8.0",
+      "numpy": "1.26.4",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1"
+    }
+  },
+  "clap": {
+    "audio_branch_tensors": 287,
+    "audio_projection_tensors": 4,
+    "unused_text_and_training_tensors": 214,
+    "strict_audio_state_dict": true,
+    "all_parameters_cpu": true,
+    "loader": "Exact pinned HTSAT-base and projection; audio-only path, unchanged weights; tokenizer and text tower not loaded",
+    "checkpoint": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/local-models/clap.pt.partial",
+      "sha256": "fae3e9c087f2909c28a09dc31c8dfcdacbc42ba44c70e972b58c1bd1caf6dedd"
+    },
+    "wheels": [
+      {
+        "path": "outputs/v5_panel_20261106T025157Z/accounts/offline-download/outputs/v5_panel_20261106T025157Z/b1/offline-assets/wheelhouse/laion_clap-1.1.7-py3-none-any.whl",
+        "sha256": "5451024fb9563a6f781945648151d2342845c0e06efb9304c4a9e08ae5711209"
+      },
+      {
+        "path": "outputs/v5_panel_20261106T025157Z/accounts/offline-download/outputs/v5_panel_20261106T025157Z/b1/offline-assets/wheelhouse/torchlibrosa-0.1.0-py3-none-any.whl",
+        "sha256": "89b65fd28b833ceb6bc74a3d0d87e2924ddc5a845d0a246b194952a4e12a38cb"
+      }
+    ],
+    "implementation": {
+      "path": "scripts/v16/b1_clap_runtime.py",
+      "sha256": "619de84339d3a82292fd65f67ff6cf570d21657e9546c5cd25f0910f65c1fa57"
+    },
+    "loader_source": {
+      "path": "scripts/v12/independent_learned.py",
+      "sha256": "78488a4419c31937ab732c02f610cd88bf461fb52a8536438feb594e9277f8a1"
+    },
+    "recipe_source": {
+      "path": "scripts/v15/clap_core_repair1.py",
+      "sha256": "946c2b106e1e45251d29a0fc2ec38149b02d5ff48fb2fec3aa965bd981f4075a"
+    },
+    "mean": "3 normalized 10s crop vectors; float64 normalization/mean; no renormalization afterwards",
+    "extraction": "Unchanged ASTs of wheel/definitions/load_clap only; no legacy common import"
+  }
+}

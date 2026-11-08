@@ -43,10 +43,17 @@ def join_embeddings(manifest, records):
 
 
 def complete_analysis(manifest, scores, embedding_records, frechet, *, scope,
-                      include_clip, step0=None, parity=None, checkpoint=None):
+                      include_clip, step0=None, parity=None, checkpoint=None,
+                      aggregate_cache=None):
     validate_manifest(manifest, scope)
     if scope != 'synthetic':
-        ensure_realdata_gates(step0 or {}, parity or {})
+        from b1_authorized_protocol import require_execution_gates
+        require_execution_gates()
+    if aggregate_cache is not None and aggregate_cache.scope != scope:
+        raise ValueError('Aggregate cache scope differs from input scope')
+    if aggregate_cache is not None:
+        aggregate_cache.verify_analysis(manifest, scores, embedding_records,
+                                        include_clip=include_clip)
     table = index_scores(manifest, scores)
     arrays = join_embeddings(manifest, embedding_records)
     report = analyze(manifest, scores, scope=scope, step0=step0, parity=parity)
@@ -67,22 +74,29 @@ def complete_analysis(manifest, scores, embedding_records, frechet, *, scope,
             if not rows:
                 cache[key] = None
             else:
-                ix = [index[sid] for sid in key]
-                subset = {b: a[ix] for b, a in arrays.items()}
-                selected = {b: subset[b] for b in set(METHODS + COMPARATORS)}
-                fad = fad_contrasts(rows, selected, subset['clean'], frechet)
-                values = {b: (float(frechet(subset[b], subset['clean']))
-                              if len(rows) >= 2 else None)
-                          for b in (*BRANCHES, 'oracle_upper_bound')}
-                if any(v is not None and not np.isfinite(v) for v in values.values()):
-                    raise ValueError('Nonfinite group FAD')
-                errors = {b: {sid: {a: table[sid, b, a] for a in row['attributes']}
-                              for sid, row in zip(key, rows)} for b in BRANCHES}
-                guards = {b: target_guard(rows, errors['input'], errors['sonicmaster'], errors[b],
-                                          include_clip=include_clip) for b in BRANCHES}
-                contrasts = guard_contrasts(rows, {b: errors[b] for b in selected},
-                                           include_clip=include_clip)
-                cache[key] = (fad, values, guards, contrasts)
+                def calculate_group():
+                    ix = [index[sid] for sid in key]
+                    subset = {b: a[ix] for b, a in arrays.items()}
+                    selected = {b: subset[b] for b in set(METHODS + COMPARATORS)}
+                    fad = fad_contrasts(rows, selected, subset['clean'], frechet)
+                    values = {b: (float(frechet(subset[b], subset['clean']))
+                                  if len(rows) >= 2 else None)
+                              for b in (*BRANCHES, 'oracle_upper_bound')}
+                    if any(v is not None and not np.isfinite(v) for v in values.values()):
+                        raise ValueError('Nonfinite group FAD')
+                    errors = {b: {sid: {a: table[sid, b, a] for a in row['attributes']}
+                                  for sid, row in zip(key, rows)} for b in BRANCHES}
+                    guards = {b: target_guard(rows, errors['input'], errors['sonicmaster'], errors[b],
+                                              include_clip=include_clip) for b in BRANCHES}
+                    contrasts = guard_contrasts(rows, {b: errors[b] for b in selected},
+                                               include_clip=include_clip)
+                    # Retain only fields consumed by the report: raw NumPy
+                    # draw arrays/tuple-key maps need not enter a JSON cache.
+                    return ({k:fad[k] for k in ('contrasts','limitation')}, values, guards,
+                        {k:contrasts[k] for k in ('contrasts','limitation',
+                            'draws_missing_original_attribute_support')})
+                cache[key] = (calculate_group() if aggregate_cache is None else
+                    aggregate_cache.get_or_compute(key,calculate_group))
         n_sources = len({str(r['source_id']) for r in rows})
         common = dict(group=group, n_samples=len(rows), n_sources=n_sources)
         if cache[key] is None:

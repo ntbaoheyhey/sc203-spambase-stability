@@ -77,7 +77,8 @@ def members(manifest, group, metric):
 def analyze(manifest, scores, *, scope, step0=None, parity=None):
     validate_manifest(manifest, scope)
     if scope != 'synthetic':
-        ensure_realdata_gates(step0 or {}, parity or {})
+        from b1_authorized_protocol import require_execution_gates
+        require_execution_gates()
     table = index_scores(manifest, scores)
     contrasts, pvalues = [], {}
     for contrast in planned_family():

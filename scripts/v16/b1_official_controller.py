@@ -17,7 +17,8 @@ import time
 import traceback
 
 from common import OUT, artifact, now, put, read, record, redact, sha, stop
-from b1_official_plan import require_execution_plan, original_gate_report
+from b1_official_plan import require_execution_plan
+from b1_authorized_protocol import execution_gate_report
 
 RUN_ROOT = OUT / 'b1-official-fixed'
 LOCAL_ROOT = OUT / 'local-only/b1-official-fixed'
@@ -97,24 +98,24 @@ def prepare():
     """No model import, audio payload, lock, output directory or model download."""
     plan = require_execution_plan('fixed_test')
     if (plan['kind'] != 'fixed_test' or plan['scope'] != 'official_test'
-            or plan['aliases_allowed'] or plan['gates']['status'] != 'PASS'):
+            or plan['aliases_allowed'] or plan['gates']['status'] not in ('PASS', 'PASS_WITH_DISCLOSED_DEVIATIONS')):
         raise RuntimeError('Exact original fixed-test plan and passing gates required')
     branch = subprocess.check_output(['git', 'branch', '--show-current'], text=True).strip()
     if branch != 'research-v5-panel':
         raise RuntimeError('Official work is restricted to research-v5-panel')
     sources = [committed_source('scripts/v16/' + name + '.py') for name in (
-        'b1_official_controller', 'b1_official_plan', 'b1_streaming_render',
+        'b1_official_controller', 'b1_official_plan', 'b1_authorized_protocol', 'b1_streaming_render',
         'b1_streaming_scores', 'b1_streaming_campaign', 'b1_clap_runtime',
         'pq_baseline_audit', 'upstream_runtime', 'b1_transfer', 'common')]
     return dict(plan=plan, identity_sha256=plan['identity_sha256'], sources=sources,
                 seed=SEED, threads=THREADS, kind='fixed_test', selection=False,
-                gates_amended=False, paths=dict(receipts=str(RUN_ROOT), audio=str(LOCAL_ROOT)))
+                gates_amended=plan['gates'].get('amendment_accepted', False), paths=dict(receipts=str(RUN_ROOT), audio=str(LOCAL_ROOT)))
 
 
 def verify_binding(binding):
     stop()
-    gates = original_gate_report()
-    if gates['status'] != 'PASS' or gates != binding['plan']['gates']:
+    gates = execution_gate_report()
+    if gates['status'] not in ('PASS', 'PASS_WITH_DISCLOSED_DEVIATIONS') or gates != binding['plan']['gates']:
         raise RuntimeError('Scientific gate evidence changed during the run')
     for pin in binding['sources']:
         if artifact(pin['path']) != pin:
@@ -151,6 +152,11 @@ def _numeric_run(binding, maximum_samples):
         clap, clap_pin = load_clap_v2()
         engine = StreamingScores(LOCAL_ROOT / 'scores', renderer=renderer,
             predictor=predictor, pq_coverage=pq, clap=clap, clap_coverage=clap_pin)
+        if binding['gates_amended']:
+            audited = read(OUT / 'canonical-runtime-audit-v2/runtime.json')
+            if (engine.binding['numeric_runtime'] != audited['numeric'] or
+                    engine.binding['pq'] != audited['pq'] or engine.binding['clap'] != audited['clap']):
+                raise RuntimeError('Scoring runtime differs from canonical pre-experiment audit')
         campaign = StreamingCampaign(LOCAL_ROOT / 'campaign', engine=engine)
         atomic_json(RUN_ROOT / 'runtime.json', dict(scorer=engine.binding,
             renderer=renderer.binding, campaign=campaign.binding, controller_sha256=digest(binding)))

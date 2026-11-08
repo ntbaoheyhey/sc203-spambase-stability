@@ -1,9 +1,17 @@
 """Explicit user-approved deviations; original evidence remains unchanged."""
 from pathlib import Path
+import copy
+import subprocess
 from common import OUT, artifact, read, stop
 
 AUTH = Path('docs/v16/GATE_AMENDMENT_AUTHORIZED.json')
 CANONICAL = OUT / 'canonical-runtime-audit-v2/result.json'
+_verified = None
+
+
+def _signature(path):
+    s=Path(path).stat()
+    return (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
 
 
 def authorization():
@@ -29,7 +37,14 @@ def authorization():
 
 
 def execution_gate_report():
+    global _verified
     from b1_official_plan import original_gate_report, committed_json
+    stop()
+    if _verified is not None:
+        report, signatures = _verified
+        if all(Path(p).exists() and _signature(p)==v for p,v in signatures.items()):
+            return copy.deepcopy(report)
+        _verified=None
     original = original_gate_report()
     if not AUTH.exists():
         return original
@@ -45,9 +60,15 @@ def execution_gate_report():
     for item in audit['sources'] + audit['evidence']:
         if artifact(item['path']) != item:
             raise RuntimeError('Canonical audit source/evidence changed')
-    return dict(status='PASS_WITH_DISCLOSED_DEVIATIONS', failures=[], **authorized,
+    report = dict(status='PASS_WITH_DISCLOSED_DEVIATIONS', failures=[], **authorized,
         amendment_accepted=True, canonical_audit=pin, exact_external_parity=False,
         lag_physically_resolved=False, caller_override_allowed=False)
+    auth=read(AUTH)
+    paths=[AUTH,CANONICAL,*[p['path'] for p in audit['sources']+audit['evidence']+
+        original['evidence']+auth['proposal_documents']+auth['original_evidence']],
+        Path(subprocess.check_output(['git','rev-parse','--git-path','index'],text=True).strip())]
+    _verified=(copy.deepcopy(report),{str(p):_signature(p) for p in paths})
+    return report
 
 
 def require_execution_gates():

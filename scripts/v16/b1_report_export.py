@@ -13,8 +13,8 @@ def export_report(directory, report, decisions, tables):
     from b1_statistics import paired_summary
     scope = report['scope']
     if scope == 'official_test':
-        from b1_official_plan import require_original_gates
-        require_original_gates()
+        from b1_authorized_protocol import require_execution_gates
+        require_execution_gates()
     if scope not in ('synthetic', 'official_test') or tables['scope'] != scope or decisions['scope'] != scope:
         raise ValueError('Report, decisions and input table scopes must agree')
     if decisions != evaluate_rules(report, scope=scope):

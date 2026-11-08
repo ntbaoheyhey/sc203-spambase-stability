@@ -63,7 +63,8 @@ def render(x, v, s, config, *, scope, resolved_route=None, sample_rate=44100,
     if scope not in ('synthetic', 'official_val'):
         raise ValueError('Prospective selection transform is restricted to official val or synthetic data')
     if scope != 'synthetic':
-        ensure_realdata_gates(step0 or {}, parity or {})
+        from b1_authorized_protocol import require_execution_gates
+        require_execution_gates()
     config.validate()
     if config.transfer == 'route':
         if resolved_route not in ('S', 'B1-0', 'B1-C'):

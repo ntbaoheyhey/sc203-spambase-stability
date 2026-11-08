@@ -59,8 +59,8 @@ The official wrapper additionally binds these directories to its controller.
 """
     stop()
     if scope == 'official_test':
-        from b1_official_plan import require_original_gates
-        require_original_gates()
+        from b1_authorized_protocol import require_execution_gates
+        require_execution_gates()
     elif scope != 'synthetic':
         raise ValueError('Explicit fixed-test or generated-fixture scope required')
     reader = reader or EvidenceReader()

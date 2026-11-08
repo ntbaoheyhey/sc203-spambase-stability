@@ -19,8 +19,8 @@ def finite(value):
 
 def evaluate_rules(report, *, scope):
     if scope == 'official_test':
-        from b1_official_plan import require_original_gates
-        require_original_gates()
+        from b1_authorized_protocol import require_execution_gates
+        require_execution_gates()
         if report.get('samples') != 1400 or report.get('sources') != 200 or not report.get('verified_collection'):
             raise RuntimeError('Complete verified official collection required')
     elif scope != 'synthetic':

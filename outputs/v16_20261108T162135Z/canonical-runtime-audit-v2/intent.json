@@ -1,0 +1,164 @@
+{
+  "utc": "2026-11-08T23:40:20.716346+00:00",
+  "authorization": {
+    "path": "docs/v16/GATE_AMENDMENT_AUTHORIZED.json",
+    "sha256": "dd723e66f65813b2f1ec73a895fb477a782db868d037319bbcc2720f0c37197f"
+  },
+  "parameters": {
+    "seed": 20261108,
+    "threads": 2,
+    "samples": 50,
+    "branches": [
+      "input",
+      "vae",
+      "sonicmaster"
+    ],
+    "new_B1_scores": 0,
+    "new_gpu_hours": 0,
+    "causal_reason": "User-approved canonical runtime activation"
+  },
+  "sources": [
+    {
+      "path": "scripts/v16/audit_canonical_runtime.py",
+      "sha256": "d0990b604813a8ee36f42220a70d199b4faf11dc1ea4e676fe8ac37bbf38c86b"
+    },
+    {
+      "path": "scripts/v16/b1_streaming_scores.py",
+      "sha256": "6c85131fd4a906583020a03871ce657aab0f377e4d222a0f938b743d53b81bc3"
+    },
+    {
+      "path": "scripts/v16/upstream_runtime.py",
+      "sha256": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126"
+    },
+    {
+      "path": "scripts/v16/pq_baseline_audit.py",
+      "sha256": "da0461a070fd9187ee007bfad61783d53a4ffab37bc448e008a835ebf52bbb2e"
+    },
+    {
+      "path": "scripts/v16/b1_clap_runtime.py",
+      "sha256": "619de84339d3a82292fd65f67ff6cf570d21657e9546c5cd25f0910f65c1fa57"
+    },
+    {
+      "path": "scripts/v16/b1_transfer.py",
+      "sha256": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e"
+    },
+    {
+      "path": "vendor/sonicmaster/evaluation/extract_kl_ssim_mass.py",
+      "sha256": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85"
+    },
+    {
+      "path": "vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py",
+      "sha256": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083"
+    }
+  ],
+  "sample_ids": [
+    "1272896_deg2",
+    "1825567_deg2",
+    "2222342_deg5",
+    "1990977_deg3",
+    "1967116_deg7",
+    "1892342_deg2",
+    "1249708_deg1",
+    "2214302_deg1",
+    "1986042_deg4",
+    "2227150_deg7",
+    "1533574_deg1",
+    "1368681_deg2",
+    "1540493_deg4",
+    "2026555_deg7",
+    "1759142_deg7",
+    "1640646_deg1",
+    "1336708_deg2",
+    "1900415_deg5",
+    "1045452_deg6",
+    "1202963_deg1",
+    "1371603_deg5",
+    "1252118_deg7",
+    "1306637_deg7",
+    "1371603_deg7",
+    "1699847_deg3",
+    "1658372_deg6",
+    "1368681_deg5",
+    "1855974_deg5",
+    "1725586_deg5",
+    "1465370_deg1",
+    "75035_deg3",
+    "459401_deg4",
+    "1808321_deg3",
+    "1441804_deg2",
+    "1484478_deg3",
+    "262598_deg1",
+    "2025485_deg7",
+    "1371698_deg3",
+    "1811880_deg1",
+    "986498_deg6",
+    "1748208_deg1",
+    "1341754_deg5",
+    "1336708_deg1",
+    "986498_deg4",
+    "12858_deg6",
+    "1585651_deg2",
+    "1879185_deg6",
+    "1290091_deg6",
+    "1723623_deg3",
+    "1399724_deg2"
+  ],
+  "manifest": {
+    "path": "outputs/v16_20261108T162135Z/official-execution-preflight-v2/test_manifest.json",
+    "sha256": "b6ec3d30e49b9dfd42133805f1143f820bf5016b4b78b0dc6b38f1dd5fef36de"
+  },
+  "baseline_inputs": [
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400_handoff_light/raw_metrics/evaluation/per_sample.csv",
+      "sha256": "760be1d8e06057789839dc1388632825fc119b3051f80ba7d8f6a24afbe974e5"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400_handoff_light/raw_metrics/fad_pq/pq_records.jsonl",
+      "sha256": "4e1320460cc24a73272d3312af8219ee10acd745c44276b0f713967122902095"
+    }
+  ],
+  "external_support": "original branch lengths; common-prefix controls separate",
+  "original_failures": {
+    "status": "BLOCKED",
+    "failures": [
+      {
+        "gate": "Step0",
+        "status": "FAIL",
+        "flags": 387,
+        "limit": 14
+      },
+      {
+        "gate": "external_scalar_parity",
+        "status": "FAIL",
+        "failures": {
+          "kl_x1000": 139
+        }
+      },
+      {
+        "gate": "external_PQ_parity",
+        "status": "FAIL",
+        "failures": 4
+      }
+    ],
+    "evidence": [
+      {
+        "path": "outputs/v16_20261108T162135Z/step0-summary/result.json",
+        "sha256": "f059e414ac8f2097624c01a633e8721ac1831648abe710cc38b8109fb35e2def"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/pq-baseline-audit-v2/result.json",
+        "sha256": "5ad6b6fa93b4f0a8534fab0f5c94745fe9338da9c8300c4f3bb62ca614d05aa4"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/vae-mode-check/result.json",
+        "sha256": "c87bd8e8303b2f3970fda37ee231605dabcf2787bdd4ac6fe5f689b1c3e3408f"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/kaggle-cpu-parity-collected-v2/parity50/result.json",
+        "sha256": "ae50ededf91ac609d276ca53865212e64281031789d848bb1ff5972b91aecb01"
+      }
+    ],
+    "amendment_accepted": false,
+    "caller_override_allowed": false
+  }
+}

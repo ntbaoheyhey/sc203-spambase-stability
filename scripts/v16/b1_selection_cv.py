@@ -16,7 +16,8 @@ def validate_manifest(rows, scope, step0=None, parity=None):
     if scope not in ('synthetic', 'official_val'):
         raise ValueError('Selection requires official validation or synthetic fixtures')
     if scope == 'official_val':
-        ensure_realdata_gates(step0 or {}, parity or {})
+        from b1_authorized_protocol import require_execution_gates
+        require_execution_gates()
     expected_split = 'val' if scope == 'official_val' else 'synthetic'
     if not rows or any(r.get('official_split') != expected_split for r in rows):
         raise ValueError('Every row must explicitly match its declared split')

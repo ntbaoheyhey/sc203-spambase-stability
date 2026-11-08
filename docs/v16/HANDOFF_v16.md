@@ -1,31 +1,27 @@
-# v16 handoff — continuing, not Final Z
+# v16 handoff — authorized B1 continuation, not Final Z
 
-Semantic checkpoint: 2026-11-08T23:32:55.961744+00:00. Branch research-v5-panel; prior local/remote HEAD 374560ece96b6323b2d42324889778097f8bde6a.
-Continue until 2026-11-09 13:00Z or a real root STOP. Use this existing shared-project .worktrees/research-v5-panel worktree; the home clone is a different dirty branch.
+Semantic checkpoint: 2026-11-08T23:43:59.543758+00:00. Continue until 2026-11-09 13:00Z or a real root STOP. Correct worktree is the existing shared-project `.worktrees/research-v5-panel`; home clone is a different dirty branch. Push only research-v5-panel; PR4 remains private/open/draft/unmerged.
 
 ## Verified
 
-- Preserved the inherited batching correction and 18/18 recovery audit. Existing reminder PID56534 continues; no v15/inference/scoring controller was killed or duplicated.
-- Added a prospective official collected-table verifier and analysis/report command. It links each scalar and CLAP vector to the exact completed evaluation receipt, fixed rendering specification, original sample/source and runtime/model/source hashes. There are no alternate-cohort or caller-gate arguments.
-- New audit passed29/29 using only already-computed generated fixtures: table corruption, source/branch mismatch, invocation/seal changes, render-formula mismatch, full export counts and unchanged original rule outcomes. No new model/metric/transform was run, no official audio was read, no GPU hours added. The plot's explicit synthetic-only title, axes, legend and captions were visually checked.
-- Two preceding failures are preserved: wrong superseded fixture directory, then missing Matplotlib in the statistics-only environment. The passing audit used existing .qa/v14-device; no package changes. Exact failed audit sources and the audited adapter source remain archived. Later runtime/output-receipt and canonical-clipping-pin additions passed a separate actual-gate refusal check; the successful official numerical path is still unverified.
-- Exports retain23groups,5750mean cells,4600Holm slots,322criterion cells and92fidelity-budget components. The oracle is selected by SSIM only; both fixed B1 variants remain visible, with no test-based selection.
-- Preserved the inherited uncommitted Mac7000 projection and its registry row. It extrapolates474 earlier clips: about19.19h inference plus10.86h scalar/PQ metrics, excluding downloads/FAD/B1/training; it is not a new7000clip run.
-- Earlier evidence unchanged:5600testWAV and256valWAV verified,98exact overlaps, canonical clipping agreement, FAD gap unresolved. Fifteen new full-text sources read; research rubric14/21FAIL. D1MD/PDF are byte-identical to delivered7e97845e.
+The user has explicitly approved both KL/PQ/lag amendments, repeatedly. Authorization was committed/pushed at356e9f90 before dependent work. `GATE_AMENDMENT_AUTHORIZED.json` pins the unchanged proposals and original failed evidence. Do not ask again. The original387lag flags,139KLfailures,4PQfailures remain failures, not numerical PASSes. Authorized experiment uses one pinned runtime, all samples/original timing, canonical common prefix, all seven win criteria and val-only selection.
 
-## Scientific blockers and assumptions
+The canonical audit completed50 original baseline samples /150pairs under `.qa/v14-device`:15/15internal controls PASS; external139KL and4PQ discrepancies retained. No B1score has yet run. Initial setup failed on CSV UTF8 BOM before any model import; original source and FAIL retained. Corrected audit: `scripts/v16/audit_canonical_runtime.py`, output `canonical-runtime-audit-v2`; execsession95663completed. Source numeric functions are unchanged from f5d79321. Do not modify those audited source files while it runs.
 
-Original gates remain closed:387/1400rawlagflags(limit14),139KLparityfailures,4/150PQparityfailures. Combined PROPOSED_GATE_AMENDMENT.md and PROPOSED_GATE_AMENDMENT_PQ_ADDENDUM.md remains pending; no answer arrived. Do not treat generic continuation as permission to amend it. No official B1score, real selection, freeze, trained pilot or method win exists. Val64 covers singleEQ/Dynamics only.
+Aggregate recovery now passes11/11 constructed-table controls, with bit-identical resumed/original reports. Model calls0, official audio0 for that recovery test. Group cache/checkpoint retains exact tables/source/runtime/policy, locking/seals and previous failed attempts. Rendering metadata verification now hashes immutable metadata once and rechecks on inode/size/mtime/ctime change; actual audio SHA checks remain unchanged. Adapter audit covers original failures and metadata changes separately.
 
-Unproven: successful official numerical integration, full-music analysis runtime, B1efficacy/novelty, learned/B2feasibility. Receipt consistency is not independent execution attestation. Full-cohort FAD bootstrap cost and analysis recovery deserve review before any permitted launch. Historical cadence/path deviations remain.
+D1 MD/PDF remain delivered unchanged at7e97845e. Existing5600testWAV,256valWAV,98overlaps,baseline/fidelity/FAD reports remain. Fifteen full-text sources/research docs committed; rubric14/21FAIL, no efficacy/novelty win. Val64 covers only singleEQ/Dynamics. No training or extra GPU allocation.
 
-## Exact next steps
+## Running and next actions
 
-1. Finish this checkpoint commit/push on research-v5-panel, verify remote SHA and update PR4 body while retaining private/open/draft/unmerged.
-2. Review the prospective full-cohort statistics runtime and recovery. Reuse existing embeddings/receipts; do not repeat completed model calls without a causal reason. Official command: PYTHONPATH=scripts/v16:src .qa/v14-device/bin/python scripts/v16/b1_official_analysis.py; it currently refuses at the original gates.
-3. Continue independent source, statistic, report and backlog work. Keep all original FAILs. Do not fabricate PASS evidence or rename official sources as synthetic fixtures.
-4. If an explicit scoped amendment arrives, preserve/commit it before dependent work. Otherwise retain B1NOTSCORED and continue independent tasks.
-5. Check STOP every<=15min and before launches. Semantic handoff/commit/push every<=60min. FinalZ only at cutoff or actualSTOP; audit backlog line by line and report honest acceptance/weaknesses.
+1. Canonical-runtime-audit-v2 finished; commit its JSON evidence and all authorized adapter sources before any B1 launch. Audit original50 differences are disclosed, not silently corrected.
+2. Run `PYTHONPATH=scripts/v16:src .qa/v14-device/bin/python scripts/v16/b1_official_controller.py --maximum-samples 1` for the first sample in the immutable1400manifest; then resume same campaign for the full remainder after verified receipt. Source changes to controller/render/scorer and dependencies are prohibited during a bound run. Do not duplicate metrics or inference.
+3. Complete all B1 comparisons with `b1_official_analysis.py`; its group checkpoint supports safe statistics-only resume. Add flagged/unflagged diagnostic reports from original lag diagnostics without selecting methods or changing4600Holm slots.
+4. Continue WS5 official-val adapter/selection, then listening and genuine results reports. Selection is at most150 trials total across5seeds, source CV, freeze before single selected test. Existing providers are mostly synthetic-only; do not relabel official data as synthetic. Research does not yet recommend learned/B2 training.
+5. STOP before launches/every15min; semantic handoff+commit+push<=60min. Reminder PID56534 remains; v15controllers completed, none killed/duplicated. FinalZ only at13:00Z or realSTOP, with honest A1-A20 and backlog review.
 
-Ledger35.495520382encumberedT4h; fullWS4reservation retained. No new allocation. F4up to2h remains conditional.
-Resume with this file and outputs/v16_20261108T162135Z/local-only/user-request.txt. Prior handoff: outputs/v16_20261108T162135Z/collected-analysis-checkpoint/HANDOFF.previous.md.
+Ledger35.495520382encumberedT4h, fullWS4reservation retained; no new allocation. F4<=2h remains conditional. Need no new human approval for amended KL/PQ/lag experiment. User recruits listeners only.
+
+## Assumed / unresolved
+
+Official end-to-end execution, full runtime/storage, B1efficacy, selected config, listening and training are not established. Exact cross-runtime reproduction/physical lag remain unresolved and must stay disclosed. Old docs with pending amendment language are historical; this handoff and authorization are current. Prior historical path/cadence deviations remain.

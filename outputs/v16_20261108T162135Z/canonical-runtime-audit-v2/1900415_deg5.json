@@ -1,0 +1,128 @@
+[
+  {
+    "sample_id": "1900415_deg5",
+    "source_id": "1900415",
+    "branch": "input",
+    "checks": [
+      {
+        "metric": "ssim",
+        "actual": 0.6663096765769745,
+        "expected": 0.6663096964017644,
+        "abs_error": 1.982478992079706e-08,
+        "passed": true
+      },
+      {
+        "metric": "kl_x1000",
+        "actual": 3.0440385453402996,
+        "expected": 3.0440285205841064,
+        "abs_error": 1.002475619316101e-05,
+        "passed": false
+      },
+      {
+        "metric": "clip",
+        "actual": 5.087782805279299e-06,
+        "expected": 5.0877828052793e-06,
+        "abs_error": 8.470329472543003e-22,
+        "passed": true
+      },
+      {
+        "metric": "xband",
+        "actual": 0.010758003858418519,
+        "expected": 0.010758003858418408,
+        "abs_error": 1.1102230246251565e-16,
+        "passed": true
+      },
+      {
+        "metric": "pq",
+        "actual": 6.97396993637085,
+        "expected": 6.97396993637085,
+        "abs_error": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "sample_id": "1900415_deg5",
+    "source_id": "1900415",
+    "branch": "vae",
+    "checks": [
+      {
+        "metric": "ssim",
+        "actual": 0.5358683617592565,
+        "expected": 0.5358683640071451,
+        "abs_error": 2.2478886529953e-09,
+        "passed": true
+      },
+      {
+        "metric": "kl_x1000",
+        "actual": 4.091658629477024,
+        "expected": 4.0916829109191895,
+        "abs_error": 2.4281442165374756e-05,
+        "passed": false
+      },
+      {
+        "metric": "clip",
+        "actual": 5.0910996359157975e-06,
+        "expected": 5.091099635915798e-06,
+        "abs_error": 8.470329472543003e-22,
+        "passed": true
+      },
+      {
+        "metric": "xband",
+        "actual": 0.004548950508898364,
+        "expected": 0.004548950508898586,
+        "abs_error": 2.220446049250313e-16,
+        "passed": true
+      },
+      {
+        "metric": "pq",
+        "actual": 6.917504787445068,
+        "expected": 6.917505264282227,
+        "abs_error": 4.76837158203125e-07,
+        "passed": true
+      }
+    ]
+  },
+  {
+    "sample_id": "1900415_deg5",
+    "source_id": "1900415",
+    "branch": "sonicmaster",
+    "checks": [
+      {
+        "metric": "ssim",
+        "actual": 0.6397136888711562,
+        "expected": 0.639713709455994,
+        "abs_error": 2.0584837834292102e-08,
+        "passed": true
+      },
+      {
+        "metric": "kl_x1000",
+        "actual": 2.9175085946917534,
+        "expected": 2.9175047874450684,
+        "abs_error": 3.807246685028076e-06,
+        "passed": false
+      },
+      {
+        "metric": "clip",
+        "actual": 1.936396437075302e-06,
+        "expected": 1.936396437075304e-06,
+        "abs_error": 2.117582368135751e-21,
+        "passed": true
+      },
+      {
+        "metric": "xband",
+        "actual": 0.01162617348153372,
+        "expected": 0.011626173481533941,
+        "abs_error": 2.220446049250313e-16,
+        "passed": true
+      },
+      {
+        "metric": "pq",
+        "actual": 7.9946064949035645,
+        "expected": 7.994607448577881,
+        "abs_error": 9.5367431640625e-07,
+        "passed": true
+      }
+    ]
+  }
+]
