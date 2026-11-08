@@ -1,0 +1,26 @@
+# Fixed-branch execution connected on generated audio
+
+The fixed WS3 pipeline now exports all nine registered branches and joins actual upstream scalar/attribute scores, released Audiobox PQ, project MR-STFT/LSD and the existing CPU-v2 CLAP encoder with the complete analysis tables. This is software integration evidence on two previously generated short stereo signals. It is not an experiment on SonicMasterDataset and establishes neither external evaluator parity nor B1 efficacy.
+
+The run produced 108 scalar/attribute records and twenty 512-dimensional embeddings, including clean. Four already-completed X/S scalar/PQ calls were reused by exact file/runtime identity; fourteen additional scalar/PQ calls, eighteen supplementary-fidelity calls and twenty CLAP calls ran. One direct CLAP repeat matched its stored vector exactly. The encoder is the pinned HTSAT-base CPU-v2 recipe from v15: three ten-second crops, zero padding of short crops, quantization, per-crop normalization and the mean of those vectors. It must not be relabelled as the teammate's run1400 cached embedding recipe or the separate original HTSAT-tiny path.
+
+The rendering receipts preserve pre-clamp float waveforms as well as exported PCM16, out-of-range fractions, all input hashes and the fixed formula. Clean never enters the transform. Every branch uses the same declared support, with no waveform shifts, gain normalization or independent channel alignment. The four blend/residual formulas and both B1 transforms were checked against independently exported PCM bytes. The supplementary metrics are evaluated on those exported bytes. Source/variant associations use explicit IDs throughout the complete-table analysis; all 23 groups and 4,600 comparison slots remain visible, including absent groups.
+
+The first integration attempt failed before scoring because importing a legacy `common` module collided with the v16 module. The repair loads only the unchanged `wheel`, `definitions` and `load_clap` function ASTs, verifies the checkpoint/wheels and avoids that legacy import. No dependency was installed or changed. The original FAIL and implementation snapshot are preserved.
+
+The repaired integration passed 36 of 37 checks. The remaining assertion compared the order of metric rows: JSON sorts supplementary metric keys, so resumed rows put LSD before MR-STFT while freshly computed rows put MR-STFT first. This was not a numerical mismatch. A separate seven-check audit compared the complete keyed tables and all embeddings, and passed with **zero model or metric calls**. All 108 values and twenty vectors are exactly equal after resume; every file receipt still matches. The historical 36/37 result is retained rather than rewritten. Consumers must join by sample, branch and metric, which the analysis already enforces.
+
+Durable completion recovery, rejection of changed embeddings and refusal to repeat an ambiguous embedding intent were checked. A second writer is excluded. The fixed executor still rejects official scope before creating an execution directory. No official-val trial, real frozen configuration, test verdict or inference GPU use resulted from this work.
+
+Evidence:
+
+- `outputs/v16_20261108T162135Z/b1-fixed-file-controls/`: initial import failure and preserved implementation.
+- `outputs/v16_20261108T162135Z/b1-fixed-file-controls-repair1/`: actual calls, full synthetic tables, model binding and 36/37 receipt.
+- `outputs/v16_20261108T162135Z/b1-fixed-resume-audit/`: 7/7 identity-based recovery checks and canonical scalar export.
+- `scripts/v16/b1_fixed_execution.py` and `scripts/v16/b1_clap_runtime.py`.
+
+Remaining before official execution: the original technical gates or an explicitly approved committed amendment; verified full input inventory; agreed common-support baseline recipe; execution receipts connected to the official manifest; every registered breakdown, listening export and honest seven-criterion report. The generated-audio integration cannot substitute for any of those scientific conditions.
+
+The synthetic report now exports all 5,750 mean slots and 4,600 contrasts, with all 23 groups present. Its nine-point chart was visually checked: labels and scope text are legible, and it explicitly disclaims method evidence. The reporting script completed its artifacts but failed to append its registry record because a local `record` dictionary shadowed the registry function. A separate recovery preserved the original source and FAIL, checked table identities and added the visual-QA receipt, without rendering or scoring again. The original process traceback/duration was unavailable and is recorded as such, not reconstructed. Evidence: `b1-synthetic-report/` and `synthetic-report-receipt-recovery/` under the current output directory.
+
+Official input manifests are now prepared from verified metadata with zero waveform reads; their execution remains blocked. The fixture's whole-inventory hashing and uncompressed storage do not scale directly to run1400. See `B1_OFFICIAL_EXECUTION_PREFLIGHT.md` and `LOSSLESS_FLOAT_STORAGE.md` for the actual capacity calculation and a bit-exact archive implementation. These preparation checks are not evidence that the complete real-data executor is ready or that enough disk space has been secured.

@@ -1,6 +1,6 @@
 # v16 handoff — continuing, not Final Z
 
-2026-11-08 21:28Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
+2026-11-08 21:38Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
 
 ## Verified
 
@@ -45,14 +45,21 @@ Runtimes: `.qa/v16-metrics311/bin/python` for CPU metrics/Optuna; `.qa/v14-devic
 
 B1 gain, cancellation and novelty remain unproven. `PROPOSED_GATE_AMENDMENT.md` was explicitly submitted to the user in the preceding continuation; no reply/approval observed. General continuation instructions do not amend locked gates. The new PQ audit adds an external failure; no tolerance is relaxed.
 
-GitHub connector failed in an earlier segment; gh CLI reads work. Remote verified at `ba94d403`, PR4OPEN/DRAFT and repository private at20:49Z; connector read also confirms this head and draft status during this continuation. Push only `research-v5-panel`. History `f71e0f59` included8local-path receipts, corrected by portable exports at `4e9b111b`; A18 must retain that deviation. No token output, outside contact or public publication.
+GitHub connector failed in an earlier segment; gh CLI reads work. Remote verified at `ff891b00`, PR4OPEN/DRAFT/unmerged at21:31Z via the GitHub connector. A new checkpoint follows this handoff. Push only `research-v5-panel`. History `f71e0f59` included8local-path receipts, corrected by portable exports at `4e9b111b`; A18 must retain that deviation. No token output, outside contact or public publication.
+
+## Newly verified in this continuation
+
+- The inherited fixed-branch integration produced all108 scalar values and20 CLAP vectors. Its remaining row-order assertion was resolved by the already-completed7/7 identity audit; no model/metric call was repeated. All25 decision-rule controls pass on fabricated scores, with no scientific verdict.
+- The synthetic report has5750mean slots/4600contrasts/all23groups. Its chart passed visual QA. Registry registration had failed from local `record` name shadowing; a separate recovery retained the original FAIL/source and restored the receipt without rerendering or rescoring. Original traceback and duration were unavailable and are not invented.
+- Metadata-only official execution preflight joins5856file records:1400test samples/200sources and64val samples/64sources, disjoint. Current file sizes and prior verified hashes agree. No waveform payload was reread and no real-data gate was opened. Original omitted `existing_verified` enum FAIL/source retained; the first failure receipt mistakenly named it `skipped_verified`, corrected explicitly in LOSSLESS_FLOAT_STORAGE.md.
+- Storage is a real execution constraint: naive nine-branch float64+PCM16 test layout310.02GiB; baseline reuse214.56GiB; available218.05GiB before15GiB headroom. Maximum two-variant150×64validation render storage472.42GiB additional. No research output deleted. Lossless gzip archive45/45controls passed on18already-rendered generated arrays, bit-identical to their original npy files. Fixture bytes37,751,040→17,439,412 are not a music compression forecast. No new audio/model/metric or GPU call in these audits.
 
 ## Exact next steps
 
-1. Check `execution-delay-checkpoint/result.json` before any checkpoint retry. Inherited execution/delay results are verified without reruns. `fad-freeze-checkpoint/result.json` already confirms its earlier push. It preserves the inherited completed phase/FAD/freeze work; no experiment needs repeating. One initial plotting import-failure source snapshot is unavailable; its FAIL and disclosed source-provenance gap are retained. All scientific outputs and completed-control sources have verified pins or a preserved versioned document mapping.
-2. File-backed execution is complete for selection scalar/PQ caches. Next connect all nine fixed WS3 branches, supplementary MR-STFT/LSD and CPU-v2 CLAP to the prepared analysis tables using generated signals. Preserve immutable run/source bindings; keep official-data entry points closed. Do not repeat completed fixtures without a relevant code change.
-3. Residual-phase delay diagnostic is finished and does not clear the gate. Do not repeat it, shift audio, replace raw lag counts or call fitted slopes physical delays.
-4. If the pending amendment is approved: archive exact authorization and commit before any new-branch metric. Implement canonical common-support baseline/comparator scoring and phase-flag strata, retaining original reproduction tables. No approval has arrived at this checkpoint; B1 stays unscored.
-5. Semantic handoff/commit/push at least every60min; STOP check at least every15min. Continue through09Nov13:00Z, then Final Z acceptance/report. No early Final Z.
+1. Verify the fixed-report/storage checkpoint result before any commit/push retry. Keep all inherited receipts and their failure/source mapping. Do not repeat completed synthetic/model controls.
+2. Prepare a per-sample, bounded storage execution adapter using exact waveform-hash validation on each touched input, and the tested lossless float archive. The existing synthetic fixture verifies the entire inventory repeatedly and must not be scaled literally. Both official manifests exist under official-execution-preflight-v2; scientific gates remain closed. No actual full-run capacity or runtime is claimed yet.
+3. No further phase/CPU-dispatch repeat is justified by the present evidence. If a genuinely new causal hypothesis becomes available, prerecord its diagnostic; never shift channels or relax the raw gate to manufacture a PASS.
+4. Pending amendment is still unanswered. If explicitly approved, preserve the exact user authorization, review its scope (including later PQ-parity finding), commit before scoring, then connect canonical common-support scoring and flagged/unflagged strata. Without approval or original gate resolution, do not render/score B1 on official data, launch real selection, or fit a learned pilot.
+5. Maintain semantic handoff/commit/push<=60min and STOP checks<=15min. Continue through09Nov13:00Z; Final Z only at that time or real STOP. Review remaining independent work from the existing roadmap and preserve a truthful backlog.
 
-Resume with this file, `PROPOSED_GATE_AMENDMENT.md`, `WS5_FROZEN_TEST_CONTRACT.md`, `WS5_CACHE_CONTRACT.md`, `FAD_REFERENCE_COUPLING.md` and current receipts. Full user request is in `outputs/v16_20261108T162135Z/local-only/user-request.txt`.
+Resume from this file, PROPOSED_GATE_AMENDMENT.md, B1_OFFICIAL_EXECUTION_PREFLIGHT.md, LOSSLESS_FLOAT_STORAGE.md and the existing WS5 contracts. Full user request: outputs/v16_20261108T162135Z/local-only/user-request.txt.
