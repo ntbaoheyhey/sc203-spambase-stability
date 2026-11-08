@@ -57,3 +57,11 @@ Evidence: `operator-provenance-val/result.json`, `operator-source-audit/result.j
 ## Separate fixed-baseline PQ audit (2026-11-08T20:23Z)
 
 Released direct resampling was checked on the same50 locked sampleIDs, three branches each. Four of150PQ comparisons exceed the original1e-6relative tolerance (maximum absolute8.583e-6); external PQ parity is FAIL. The historical resampling detour changes PQ by at most0.000264168 on these pairs. No baseline table is replaced and the KL/alignment failures remain. See `PQ_PREPROCESSING_AUDIT.md` and `pq-baseline-audit-v2/result.json`.
+
+## Noninvertible-filter phase reference (2026-11-08T21:01Z)
+
+The earlier phase diagnostic covered 21 stable-inverse shelf/xband filters. A new, separately recorded diagnostic covers all eight remaining known-filter validation cases: clarity, mud and vocal. Their upstream Butterworth/Chebyshev filters have a known forward phase, even though spectral zeros prevent a stable exact inverse. Eight impulse-response versus analytic-response controls passed. The analysis reads only V/S audio, uses the earlier fixed spectral window/coherence/power settings, and excludes undefined transfer phase below a prospectively fixed relative magnitude of 1e-8. It generates no inverse waveform.
+
+The inverse-phase reference reduces phase error in 16/16 examined channels. For the six previously flagged files (12 channels), median error falls from 0.6610 to 0.1077 radians; for the two unflagged files (four channels), from 0.2097 to 0.0508. This extends evidence that intended filter-phase changes contribute to correlation lags. It does not estimate a physical delay or establish that all timing differences are harmless. The microphone cases and the input/VAE flag are not explained by these filters. Original lag counts and the gate remain FAIL; no audio was shifted or excluded.
+
+Evidence: `outputs/v16_20261108T162135Z/alignment-filter-phase-val/{intent,records,operator-controls,result}.json`; exact source hashes match `operator-source-audit/result.json`.
