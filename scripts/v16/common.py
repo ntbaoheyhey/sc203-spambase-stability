@@ -41,7 +41,16 @@ def put(path, value):
 
 
 def artifact(path):
-    return {'path': str(path), 'sha256': sha(path)}
+    # Python may resolve __file__ to an absolute path even for a relative launch.
+    # Keep portable receipts without changing the bytes being hashed.
+    return {'path': portable_path(path), 'sha256': sha(path)}
+
+
+def portable_path(path):
+    value = Path(path)
+    if value.is_absolute():
+        return value.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    return value.as_posix()
 
 
 def stop():
@@ -57,6 +66,7 @@ def mutex(kind='cpu-worker'):
 
 def launch(name, script, device='cpu', parameters=None):
     stop()
+    script = portable_path(script)
     receipt = {'utc': now(), 'pid': os.getpid(), 'phase': name,
                'script': script, 'script_sha256_at_launch': sha(script),
                'common_sha256': sha('scripts/v16/common.py'),
