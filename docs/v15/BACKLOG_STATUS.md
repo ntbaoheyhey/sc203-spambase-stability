@@ -1,6 +1,6 @@
 # Backlog v15 - chưa Final Z
 
-Cập nhật UTC: 2026-11-08T06:39:08.796494+00:00. DONE có receipt; BLOCKED không tự đồng nghĩa acceptance PASS.
+Cập nhật UTC: 2026-11-08T06:55:17.131231+00:00. DONE có receipt; BLOCKED không tự đồng nghĩa acceptance PASS.
 
 | Thứ tự | Mục | Trạng thái | Bằng chứng / bước tiếp theo |
 |---|---|---|---|
