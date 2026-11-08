@@ -1,6 +1,8 @@
-# v16 full-text reading log — incomplete, G-R remains CLOSED
+# v16 full-text reading log
 
 Only entries explicitly marked READ_FULL count as read. PDFs and hashes are archived in the v16 output literature fetch receipts. Literature is background evidence; no outside dataset is used for training or evaluation. This log is not the final novelty decision.
+
+Completion note: 15 new full-text sources and two reused full-text sources are recorded below. The initial resume summary stated 15 before the final two entries had been preserved; the resumed audit completed those reads and records them explicitly. The research gate requires the final review and decision files to be committed, not this note alone.
 
 ## 2407.14358v2 — READ_FULL
 
@@ -89,3 +91,51 @@ Côme Peladeau, Geoffroy Peeters. *Blind Estimation of Audio Effects Using an Au
 Read abstract, §§1–5, all equations, Tables1–5, Figure1, footnotes and full references. A network sees wet audio and predicts effect parameters; differentiable effects apply those parameters to the dry training signal. Dry/wet pairs are required during training even though inference is blind. EQ, compressor and clipper form an ordered chain. §2.1.2's neural compressor predicts gain applied to the input; a hybrid uses proxy training and actual DSP at evaluation. Tables2–5 distinguish audio reconstruction from parameter accuracy: audio-loss training helps the full chain and EQ, but parameter-loss training is better for compression/clipping in their setup. Signals are peak-normalized before each effect; evaluation RMS-normalizes each output independently. These conventions remove the absolute-level problem central to SonicMaster's volume attribute. No subjective listening result is provided.
 
 Relevance: close C precedent; differentiable inverse effects and input-preserving gain models are established. Correct effect parameters need not minimize waveform/spectral error, and known parameters cannot invert information destroyed by clipping or mono collapse. The SC203 oracle must use the actual generator and reversal order, document quantization/normalization losses, and retain level-sensitive metrics. Their use of another dataset is background literature only; SC203 still uses SonicMaster exclusively.
+
+## 1710.11439v4 — READ_FULL
+
+Yoshiaki Bando, Masato Mimura, Katsutoshi Itoyama, Kazuyoshi Yoshii, Tatsuya Kawahara. *Statistical Speech Enhancement Based on Probabilistic Integration of Variational Autoencoder and Non-negative Matrix Factorization*. ICASSP 2018; arXiv v4, 19 March 2018. https://arxiv.org/abs/1710.11439
+
+Read abstract, §§1–6, equations1–26, both result tables, figure captions and references in the complete archived text (`bando2018.txt`). §3.5 Eq26 is direct generative-prior-to-mask precedent: a VAE models speech power, NMF models noise, posterior parameters form a Wiener gain applied to the observed complex STFT. It preserves observed phase instead of synthesizing the final waveform from the generative decoder. MCMC alternates speech latent and noise parameters; this is not a diffusion output ratio. Results are16kHz mono noise suppression and improve unseen-noise SDR but do not uniformly beat the supervised model on matched noise. Background conversational speech can be enhanced incorrectly.
+
+Novelty: pre-empts any claim that using a generative model only to estimate a spectral mask is new. B1's specific comparison is a quotient between restored and roundtrip outputs of the same frozen music codec; whether that cancels codec error and preserves mastering edits remains an empirical hypothesis. Wiener gain is bounded by1 and models additive noise; mastering gain can exceed1 and includes phase/noninvertible effects. This distinction must be tested, not claimed as automatic superiority.
+
+## 1911.07023v3 — READ_FULL
+
+Min Jin Chong, David Forsyth. *Effectively Unbiased FID and Inception Score and where to find them*. CVPR 2020; arXiv v3,15June2020. https://arxiv.org/abs/1911.07023
+
+Read abstract, §§1–7, all tables/captions/references, Appendix Algorithm1 and PyTorch listing. §3 derives model-dependent O(1/N) bias; matching sample counts does not remove it. §4.3 tests extrapolation from50k to100k images, using at least5k observations per FID; uniformly spaced N outperforms uniformly spaced1/N in that setting. FID∞ remains an estimate, with possible higher-order bias. QMC controls latent generation; it is not retroactively available for a fixed audio cache. The pseudocode shuffles a finite activation pool without replacement while prose discusses sampling with replacement; these are different resampling protocols and must be specified.
+
+Relevance/novelty: pre-empts general infinite-sample Fréchet extrapolation novelty. SC203's source-clustered subsets with only200 sources and1400 correlated variants are a small-data sensitivity analysis, not a guaranteed unbiased recovery of the paper score. Audio/CLAP application must cite the separate FAD adaptation source. Extrapolation does not fix reference/crop/checkpoint mismatch or prove perceptual quality.
+
+## 2504.04751v2 — READ_FULL
+
+Eloi Moliner, Michal Švento, Alec Wright, Lauri Juvela, Pavel Rajmic, Vesa Välimäki. *Unsupervised Estimation of Nonlinear Audio Effects: Comparing Diffusion-Based and Adversarial Approaches*. DAFx25, Ancona,2–5September2025; arXiv v2,24September2025. https://arxiv.org/abs/2504.04751
+
+Read abstract, §§1–8, all equations and figures, references, and appended Algorithms1–2 (all9pages). §§3.1/4.2 alternate diffusion posterior clean estimates and effect-operator optimization; Wiener–Hammerstein model combines STFT EQ, a41-control-point spline and another EQ. It optimizes phase as well as magnitude. §5:101reverse/EMsteps with20operator updates each; quoted runtime is H200, not T4. Score model needs clean-data training;70minutes fine-tuning excludes pretraining. Diffusion is more stable on scant data; adversarial wins some heavy-distortion/log-spectral metrics. §6 explicitly says clean reconstruction quality was not evaluated. Effect emulation success does not demonstrate restoration success.
+
+Relevance/novelty: close prior work for C and D; a generative prior plus differentiable inverse-effect estimation is established. B1 is a cheaper frozen-model edit-transfer hypothesis, not the first generative/DSP hybrid. True parameters cannot invert many-to-one distortion, and model-family accuracy matters. SC203 C-oracle can establish a ceiling for reversible dataset effects only, with clipping/stereo loss and quantization reported. No outside dataset is used here.
+
+## 2511.11686v4 — READ_FULL
+
+Qing Yao, Lijian Gao, Qirong Mao, Ming Dong. *Regularized Schrödinger Bridge via Distortion-Perception Perturbation for High-Fidelity Speech Enhancement*. IEEE/ACM Transactions on Audio, Speech, and Language Processing, 2026, DOI 10.1109/TASLPRO.2026.3717234; arXiv v4, 1 August 2026. https://arxiv.org/abs/2511.11686
+
+Read abstract, §§I–VI, all eight tables, Algorithm 1, figure captions and references across the complete 15-page text; reread the initially truncated §§V-C–V-H. §§III-C/IV-D: a predictive network approximates a posterior mean, cached for training; both training states and targets interpolate between that estimate and clean speech with fixed weight t². The predictor is absent at inference. On VoiceBank+DEMAND, Table II reports SI-SDR 17.8→18.8 dB versus SB with PESQ unchanged at 3.04; DNSMOS 3.57→3.56. The denoising fidelity score remains below some discriminative models. Twelve listeners rate ten samples; mean MUSHRA 80.81 versus SB 74.78, not a universal power justification. Two networks each need about 40 A100-hours on the larger tasks; no evidence this fits a two-T4-hour pilot. The paper acknowledges missing deep theoretical analysis of prediction drift. Its reference list dates Blau–Michaeli incorrectly as 2017 CVPR; cite that source's own publication metadata instead.
+
+Relevance/novelty: directly pre-empts generic fidelity-preserving guidance, posterior-mean interpolation, and training/inference mismatch mitigation as new contributions for D or B1-learned. It does not use SonicMaster's VAE or an S/V edit quotient. The ideal-latent training proposal must test mismatch with real S explicitly; supplying only ideal outputs during training is not equivalent to this paper's joint perturbation. Improvements in two empirical metrics do not prove the theoretical Pareto frontier was reached.
+
+## 2409.10753v2 — READ_FULL
+
+Julius Richter, Danilo de Oliveira, Timo Gerkmann. *Investigating Training Objectives for Generative Speech Enhancement*. ICASSP 2025, DOI 10.1109/ICASSP49660.2025.10887784; arXiv v2, 18 January 2025, initial preprint 2024. https://arxiv.org/abs/2409.10753
+
+Read abstract, §§I–V, both tables, all equations and Figure 1, plus complete references in the five-page archived text. §II-B adds differentiable PESQ to complex-spectrogram prediction and waveform L1 loss. Table II: SB M5 has PESQ 2.91/SI-SDR 19.4 dB; increasing the PESQ-loss weight to 1e-3 produces PESQ 3.70 but SI-SDR 8.3 dB and DNSMOS 3.44 versus 3.59. Smaller weights partially trade the metrics back. The PESQetarian comparator scores PESQ 3.82 yet POLQA 1.46 and SI-SDR −19.8 dB. §IV's prose says M7/M8 have higher ESTOI than M5, but the table gives 0.87 versus 0.88; the table does not support that statement. Uses two RTX A6000 GPUs; no music result or listening study in this paper.
+
+Relevance/novelty: strong recent evidence for keeping independent metrics and listening, and for refusing to call a predictor-optimized score a quality win. Pre-empts general perceptual-loss augmentation of generative enhancement. Supports Section 7's independent target guard and comparators; does not justify tuning PQ/KL thresholds to achieve a win. A B1-learned loss must not be evaluated only with the objective it directly optimizes.
+
+## 2311.01616v2 — READ_FULL, reused/background, NOT counted new
+
+Azalea Gui, Hannes Gamper, Sebastian Braun, Dimitra Emmanouilidou. *Adapting Frechet Audio Distance for Generative Music Evaluation*. ICASSP 2024; arXiv v2, 5 March 2024. https://arxiv.org/abs/2311.01616
+
+Read abstract, §§1–6, all tables and figure captions and complete references. §3.3 already applies FID∞-style extrapolation to audio embedding frames: sample with replacement at different sizes, fit a line in 1/N and extrapolate. Table 1/§3.2 include Microsoft CLAP and LAION CLAP; this is not a new CLAP application for SC203. §4.4 uses 300 excerpts, ten internal listeners, separate acoustic/musical quality ratings, and correlations within each source set. Reference composition changes rankings and genre bias. Per-song FAD uses multiple temporal embeddings; this does not validate computing a covariance from one pooled embedding per song. Figure 1 includes very poor linear fit for one test set (AudioLDM R²=0.00).
+
+Relevance: WS1 is a source-clustered finite-cache sensitivity analysis, with an explicit departure from frame-wise sampling with replacement. The extrapolation is neither a corrected reproduction score nor evidence that all paper gaps are sample-size bias. Broad novelty for FAD∞, CLAP-FAD, or reference sensitivity is pre-empted. Outside datasets in this source are literature context only.

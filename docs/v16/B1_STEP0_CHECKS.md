@@ -39,3 +39,7 @@ Kaggle CPU: 50 samples / 537 checks; failures by metric: {'kl_x1000': 139}. Max 
 Package versions match the original reported versions. Function ASTs match for the metric functions; the source-file byte difference is in top-level print encoding, not the computed metric. Float32 mean/log/FFT/BLAS behavior remains a candidate cause, not a verified attribution. No replacement metric or numerical correction has been authorized by this diagnostic.
 
 Evidence: `outputs/v16_20261108T162135Z/step0-summary/result.json`, `lag_diagnostics.csv`, `mechanism.csv`; `step0/result.json`; `vae-mode-check/result.json`.
+
+## Shared-stereo delay probe (2026-11-08T18:11:50Z)
+
+A fixed, clean-free correction advanced V by the original mono X–V lag and S by the sum of mono X–V and V–S lags, with identical L/R shifts and zero padding. Rechecking all1400 retained samples left142 flags (3 newly flagged), against14 allowed. This correction is **not adopted**. Original387flags and all original audio are retained. A single shared delay cannot explain the full observed discrepancy. This does not establish the cause of every flag or count as a B1 efficacy test. Evidence: `outputs/v16_20261108T162135Z/alignment-shared-shift-probe/result.json`.

@@ -1,0 +1,71 @@
+{
+  "utc": "2026-11-08T18:37:30.500617+00:00",
+  "status": "SOURCE_TRACE_COMPLETE_PARITY_STILL_FAIL",
+  "kernel_source": {
+    "path": "outputs/v16_20261108T162135Z/local-only/run1400-code/kernel-source.txt",
+    "sha256": "3bd871a3919538e19de8f05dce7338852f5b96b9a60b49e6d8aee560a29f420e"
+  },
+  "metrics": [
+    {
+      "name": "extract_kl_ssim_mass.py",
+      "embedded_sha256": "24082cfcc09c263c5fe3f71cc97e7aaaa62866f82a613e8083004aefa86434a7",
+      "local": {
+        "path": "vendor/sonicmaster/evaluation/extract_kl_ssim_mass.py",
+        "sha256": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85"
+      },
+      "function_names": [
+        "compute_kl",
+        "compute_ssim",
+        "evaluate_folder",
+        "get_log_mel"
+      ],
+      "all_function_asts_equal": true
+    },
+    {
+      "name": "evaluate_control_multiple_degs_mass.py",
+      "embedded_sha256": "ee3f888cdd4404bedb06d506cab321b90587d54be43261c7d85225157939cd91",
+      "local": {
+        "path": "vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py",
+        "sha256": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083"
+      },
+      "function_names": [
+        "band_energy_ratio",
+        "compute_improvement",
+        "dynamic_range_std",
+        "estimate_rt60",
+        "evaluate_sample",
+        "load_audio",
+        "modulation_spectrum_distance",
+        "multiband_spectral_profile",
+        "process_jsonl",
+        "rms_energy",
+        "save_summary_to_csv",
+        "spectral_balance_metrics",
+        "spectral_flatness",
+        "stereo_energy_ratio",
+        "summarize_metrics",
+        "transient_strength"
+      ],
+      "all_function_asts_equal": false
+    }
+  ],
+  "wrapper_sha256": "f8ac6bf7c2088e35b954c6600b4392cdf05c1fdba5b8bf889391e43660eafa3f",
+  "original_python": [
+    "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]"
+  ],
+  "parity_python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "package_versions_equal": true,
+  "input_path": "Original hash-verified PCM16 WAVs; librosa.load default float32 mono; original lengths",
+  "kl_direction": "output_to_clean",
+  "kl_scale": 1000,
+  "alignment": "none",
+  "gain": "none",
+  "failed_checks": 139,
+  "gate_changed": false,
+  "new_methods_scored": false,
+  "verified_cause": null,
+  "limitation": "Matching function ASTs and package versions does not prove identical compiled libraries, CPU dispatch, or arithmetic. Python patch releases differ. No causal attribution is established."
+}

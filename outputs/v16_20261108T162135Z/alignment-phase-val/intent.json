@@ -1,0 +1,57 @@
+{
+  "utc": "2026-11-08T18:31:39.599968+00:00",
+  "parameters": {
+    "split": "official_val",
+    "segment_seconds": [
+      1,
+      9
+    ],
+    "bands_hz": [
+      [
+        50,
+        200
+      ],
+      [
+        200,
+        1000
+      ],
+      [
+        1000,
+        4000
+      ],
+      [
+        4000,
+        16000
+      ]
+    ],
+    "bandpass_order": 4,
+    "filter_phase": "zero",
+    "bandpass_trim_each_end_s": 1,
+    "lag_limits": {
+      "raw": 2048,
+      "bands": 128
+    },
+    "welch_nperseg": 4096,
+    "welch_hop": 2048,
+    "phase_coherence_min": 0.8,
+    "phase_power_floor_db": -60,
+    "phase_range_hz": [
+      50,
+      16000
+    ],
+    "clean_used": false,
+    "correction_adopted": false,
+    "gate_changed": false,
+    "new_methods_scored": false
+  },
+  "inputs": [
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/kaggle-val64-collected-v2/val64/result.json",
+      "sha256": "120c20fb8a5edfe5bf037503616f3a08e0113bf135af9688961ae8f811ad5e9d"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/alignment-val-diagnostic/result.json",
+      "sha256": "09191301872aa2402095e6dfa493c10e85be44057b8202fcfa291ae360dbabf2"
+    }
+  ]
+}

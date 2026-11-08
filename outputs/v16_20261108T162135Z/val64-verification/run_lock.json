@@ -1,0 +1,30 @@
+{
+  "code_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+  "weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+  "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+  "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+  "model_revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+  "seed": 0,
+  "steps": 10,
+  "guidance": 1,
+  "solver": "Euler",
+  "precision": "float32",
+  "vae_mode": "mode",
+  "torch": "2.11.0+cu130",
+  "device": "Kaggle T4",
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "allocated_t4_count": 2,
+  "official_split": "val",
+  "target_used_for_selection": false,
+  "packages": {
+    "diffusers": "0.35.1",
+    "transformers": "4.57.1",
+    "numpy": "2.1.3",
+    "librosa": "0.11.0",
+    "soundfile": "0.14.0"
+  },
+  "selection_order": "Round-robin sorted degradation groups; source SHA256(source_id+v16-val) within group; no metric selection.",
+  "worker_deadline_seconds": 900,
+  "session_timeout_seconds": 1200
+}
