@@ -1,0 +1,51 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "official_budget_scope_creates_nothing",
+      "passed": true
+    },
+    {
+      "name": "official_scope_did_not_create_directory",
+      "passed": true
+    },
+    {
+      "name": "second_study_writer_refused",
+      "passed": true
+    },
+    {
+      "name": "outside_output_root_refused",
+      "passed": true
+    },
+    {
+      "name": "category_overrun_refused_before_write",
+      "passed": true
+    },
+    {
+      "name": "external_disk_pressure_stops_writes",
+      "passed": true
+    },
+    {
+      "name": "rejected_writes_leave_no_artifact",
+      "passed": true
+    },
+    {
+      "name": "prior_scores_reused_without_metric_calls",
+      "passed": true
+    },
+    {
+      "name": "alias_scores_equal_existing_two_signal_scores",
+      "passed": true
+    }
+  ],
+  "total": 9,
+  "passed": 9,
+  "error_type": "RuntimeError",
+  "message": "Pinned Optuna4.5.0 required",
+  "traceback": "Traceback (most recent call last):\n  File \"<WORKTREE><RUNTIME_PATH>\", line 93, in main\n    runner = BudgetSelectionRunner(local/'study', **args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 55, in __init__\n    super().__init__(*args, journal_factory=lambda *a, **kw: BudgetJournal(*a, budget=budget, **kw), **kwargs)\n  File \"<WORKTREE><RUNTIME_PATH>\", line 73, in __init__\n    self.journal=journal_factory(self.directory/'journal',scope=scope,specification_hash=self.specification_hash)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 55, in <lambda>\n    super().__init__(*args, journal_factory=lambda *a, **kw: BudgetJournal(*a, budget=budget, **kw), **kwargs)\n                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 40, in __init__\n    super().__init__(*args, **kwargs)\n  File \"<WORKTREE><RUNTIME_PATH>\", line 44, in __init__\n    raise RuntimeError('Pinned Optuna4.5.0 required')\nRuntimeError: Pinned Optuna4.5.0 required\n",
+  "official_audio_read": false,
+  "real_trials": 0,
+  "new_gpu_hours": 0,
+  "utc": "2026-11-08T22:29:11.173764+00:00",
+  "wall_s": 2.1333197499989183
+}

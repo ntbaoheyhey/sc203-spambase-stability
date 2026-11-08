@@ -33,3 +33,11 @@ intermediate-audio retention tradeoff; implementation evidence is in
 `WS5_MEMORY_EXECUTION.md`. No existing audio was removed. A whole-study resource
 envelope and official-data/controller adapter remain pending. The original
 scientific gates, 150-allocation cap, source CV and frozen-test rules are unchanged.
+
+Continuation 22:44Z: the whole-study budget and separate model worker now connect
+to the complete source-CV/importance pipeline. The inherited generated-signal
+campaign passed 17/17 checks, with 150 allocations and 600 actual generated-audio
+scalar/PQ evaluations. All completed scores are preserved; no calls were repeated
+while ingesting them. The two signals' ten aliases are explicitly dependent
+fixtures. See `WS5_BUDGETED_EXECUTION.md` for resources, the retained failures and
+the receipt-label correction. Official controller/gate binding remains pending.

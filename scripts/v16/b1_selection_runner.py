@@ -51,7 +51,7 @@ def constraint_vector(summary):
 
 class SelectionRunner:
     def __init__(self,directory,*,rows,folds,input_pins,runtime,provider,scope,
-                 protocol_sha256,include_clip):
+                 protocol_sha256,include_clip,journal_factory=TrialJournal):
         # Check scope before any path is created or callback is invoked.
         validate_expectation(rows,SelectionConfig('B1-0',1.,1,1,30),input_pins,runtime,scope=scope)
         validate_partitions(rows,folds)
@@ -70,7 +70,7 @@ class SelectionRunner:
             protocol_sha256=protocol_sha256,include_clip=include_clip,scope=scope,
             implementation={name:digest(Path(__file__).with_name(name).read_bytes()) for name in sources})
         self.specification_hash=hash_value(spec)
-        self.journal=TrialJournal(self.directory/'journal',scope=scope,specification_hash=self.specification_hash)
+        self.journal=journal_factory(self.directory/'journal',scope=scope,specification_hash=self.specification_hash)
         self.artifacts=self.directory/'artifacts';self.artifacts.mkdir(exist_ok=True)
 
     def close(self):self.journal.close()
