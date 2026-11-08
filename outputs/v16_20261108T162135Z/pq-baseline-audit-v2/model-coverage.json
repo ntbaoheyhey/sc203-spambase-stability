@@ -1,0 +1,52 @@
+{
+  "checkpoint": {
+    "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/local-models/audiobox.pt.partial",
+    "sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32"
+  },
+  "wheel": {
+    "path": "outputs/v5_panel_20261106T025157Z/accounts/offline-download/outputs/v5_panel_20261106T025157Z/b1/offline-assets/wheelhouse/audiobox_aesthetics-0.0.4-py3-none-any.whl",
+    "sha256": "e9e596c2a6180e3cf3aa92013bfc838ba46b109603c1fc00c6ed7e3b4054291a"
+  },
+  "model_configuration": {
+    "proj_num_layer": 5,
+    "proj_ln": true,
+    "proj_act_fn": "gelu",
+    "proj_dropout": 0.0,
+    "nth_layer": 13,
+    "use_weighted_layer_sum": true,
+    "precision": "32",
+    "normalize_embed": true,
+    "output_dim": 1
+  },
+  "target_transform": {
+    "CE": {
+      "mean": 5.06865,
+      "std": 1.93029
+    },
+    "CU": {
+      "mean": 5.73633,
+      "std": 1.75669
+    },
+    "PC": {
+      "mean": 3.18591,
+      "std": 1.86637
+    },
+    "PQ": {
+      "mean": 6.57505,
+      "std": 1.51466
+    }
+  },
+  "strict_state_dict": true,
+  "parameter_elements": 103859112,
+  "precision": "torch.float32",
+  "autocast": false,
+  "device": "cpu",
+  "construction": "Explicit CPU construction from verified checkpoint; unchanged released predictor methods",
+  "packages": {
+    "torch": "2.8.0",
+    "torchaudio": "2.8.0",
+    "numpy": "1.26.4",
+    "librosa": "0.11.0",
+    "soundfile": "0.13.1"
+  }
+}

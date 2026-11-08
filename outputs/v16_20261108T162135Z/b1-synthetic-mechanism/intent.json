@@ -1,0 +1,52 @@
+{
+  "utc": "2026-11-08T20:07:19.470494+00:00",
+  "parameters": {
+    "scope": "analytical_synthetic_only",
+    "sample_rate": 44100,
+    "frames": 65536,
+    "stft_bin_indices": [
+      20,
+      320
+    ],
+    "amplitudes": [
+      0.12,
+      0.08
+    ],
+    "variants": [
+      "B1-0",
+      "B1-C"
+    ],
+    "discarded_diagnostic_edge_frames": 2048,
+    "real_audio_read": false,
+    "real_method_scored": false,
+    "constants_changed": false
+  },
+  "implementation": {
+    "path": "scripts/v16/b1_transfer.py",
+    "sha256": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e"
+  },
+  "input_sha256": [
+    {
+      "case": "shared_scalar_codec_no_edit",
+      "x": "58aad8df76bfd0d797ca8a46111275f3e8031bf1119a392d14996e3bae4e408d",
+      "v": "0304f356ab9ef482f0f0b3a7a6b9b0520ab6b2ac69fae7b81fe8c1da22ad8d69",
+      "s": "0304f356ab9ef482f0f0b3a7a6b9b0520ab6b2ac69fae7b81fe8c1da22ad8d69",
+      "target": "58aad8df76bfd0d797ca8a46111275f3e8031bf1119a392d14996e3bae4e408d"
+    },
+    {
+      "case": "missing_codec_band_no_edit",
+      "x": "58aad8df76bfd0d797ca8a46111275f3e8031bf1119a392d14996e3bae4e408d",
+      "v": "98b3406a5e55433aea2d2ead0bd26366bd32b3c7fe65f6ff2739ccd528b6c4f4",
+      "s": "98b3406a5e55433aea2d2ead0bd26366bd32b3c7fe65f6ff2739ccd528b6c4f4",
+      "target": "58aad8df76bfd0d797ca8a46111275f3e8031bf1119a392d14996e3bae4e408d"
+    },
+    {
+      "case": "shared_frequency_codec_magnitude_and_phase_edit",
+      "x": "58aad8df76bfd0d797ca8a46111275f3e8031bf1119a392d14996e3bae4e408d",
+      "v": "350ed73fbbd0bc5438d8414a3a035ad6a07ac58d4aa77fd13054c837e582fd2d",
+      "s": "f00595da844acdc2d6075122d80557e6b386bdf2236598ca3eb18c2b3a792f4a",
+      "target": "8d8c9ed5a97b89c2841ef169c1903a25b958e1bf9d2d8e7c7983db3394029ed0"
+    }
+  ],
+  "interpretation": "Synthetic mechanism diagnostic; neither a test-set result nor a validation selection; interior crop is diagnostic only."
+}

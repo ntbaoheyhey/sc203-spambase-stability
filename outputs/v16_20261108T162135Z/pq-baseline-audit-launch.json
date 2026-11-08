@@ -1,0 +1,29 @@
+{
+  "utc": "2026-11-08T20:18:06.062048+00:00",
+  "pid": 68014,
+  "phase": "pq-baseline-audit",
+  "script": "scripts/v16/pq_baseline_audit.py",
+  "script_sha256_at_launch": "b0b270af4edb221282fe8915d9b9332a96b80c7fb175a9d8dcb79e99ac92cf79",
+  "common_sha256": "24e92057bba8d9a1313d842d1f7edac493d2340aef20a39a446601bdc0daa465",
+  "commit_sha": "cef2dd145cc5462d4010898073ad1177002e04a8",
+  "device": "cpu",
+  "parameters": {
+    "samples": 50,
+    "branches": [
+      "input",
+      "vae",
+      "sonicmaster"
+    ],
+    "seed": 20261108,
+    "threads": 2,
+    "methods": [
+      "released_direct_44100_to_16000",
+      "historical_44100_to_48000_to_16000"
+    ],
+    "relative_tolerance": 1e-06,
+    "absolute_floor": 1e-12,
+    "real_B1_scored": false,
+    "recompute_baseline_for_audit_only": true,
+    "gpu": false
+  }
+}

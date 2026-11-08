@@ -1,0 +1,118 @@
+{
+  "utc": "2026-11-08T20:24:57.023090+00:00",
+  "status": "DIAGNOSTIC_COMPLETE_EXTERNAL_PARITY_FAIL",
+  "groups": {
+    "All": {
+      "direct_minus_historical": {
+        "pairs": 150,
+        "sources": 46,
+        "mean": -5.440711975097656e-06,
+        "ci95": [
+          -1.3741749484522814e-05,
+          1.0890508788863012e-06
+        ],
+        "max_absolute": 0.00026416778564453125,
+        "minimum": -0.00019359588623046875,
+        "maximum": 0.00026416778564453125
+      },
+      "direct_minus_teammate": {
+        "pairs": 150,
+        "sources": 46,
+        "mean": -1.7102559407552082e-06,
+        "ci95": [
+          -2.109948326559628e-06,
+          -1.3234155152946596e-06
+        ],
+        "max_absolute": 8.58306884765625e-06,
+        "minimum": -8.58306884765625e-06,
+        "maximum": 1.430511474609375e-06
+      },
+      "failed_external_PQ_checks": 4
+    },
+    "input": {
+      "direct_minus_historical": {
+        "pairs": 50,
+        "sources": 46,
+        "mean": -1.667022705078125e-05,
+        "ci95": [
+          -2.8392374515533446e-05,
+          -8.639092538871019e-06
+        ],
+        "max_absolute": 0.00019359588623046875,
+        "minimum": -0.00019359588623046875,
+        "maximum": 1.4781951904296875e-05
+      },
+      "direct_minus_teammate": {
+        "pairs": 50,
+        "sources": 46,
+        "mean": -1.9741058349609373e-06,
+        "ci95": [
+          -2.414160049878634e-06,
+          -1.5067680209290748e-06
+        ],
+        "max_absolute": 7.152557373046875e-06,
+        "minimum": -7.152557373046875e-06,
+        "maximum": 1.430511474609375e-06
+      },
+      "failed_external_PQ_checks": 2
+    },
+    "vae": {
+      "direct_minus_historical": {
+        "pairs": 50,
+        "sources": 46,
+        "mean": -9.989738464355468e-06,
+        "ci95": [
+          -1.992554653163145e-05,
+          4.4682534103220475e-07
+        ],
+        "max_absolute": 0.00012731552124023438,
+        "minimum": -0.00012159347534179688,
+        "maximum": 0.00012731552124023438
+      },
+      "direct_minus_teammate": {
+        "pairs": 50,
+        "sources": 46,
+        "mean": -1.86920166015625e-06,
+        "ci95": [
+          -2.4484395980834963e-06,
+          -1.3674385142776201e-06
+        ],
+        "max_absolute": 8.58306884765625e-06,
+        "minimum": -8.58306884765625e-06,
+        "maximum": 1.430511474609375e-06
+      },
+      "failed_external_PQ_checks": 2
+    },
+    "sonicmaster": {
+      "direct_minus_historical": {
+        "pairs": 50,
+        "sources": 46,
+        "mean": 1.033782958984375e-05,
+        "ci95": [
+          -1.729220760111906e-06,
+          2.4834801169002756e-05
+        ],
+        "max_absolute": 0.00026416778564453125,
+        "minimum": -7.152557373046875e-05,
+        "maximum": 0.00026416778564453125
+      },
+      "direct_minus_teammate": {
+        "pairs": 50,
+        "sources": 46,
+        "mean": -1.2874603271484376e-06,
+        "ci95": [
+          -1.63349052941645e-06,
+          -9.534535584626377e-07
+        ],
+        "max_absolute": 4.76837158203125e-06,
+        "minimum": -4.76837158203125e-06,
+        "maximum": 9.5367431640625e-07
+      },
+      "failed_external_PQ_checks": 0
+    }
+  },
+  "no_new_method_scored": true,
+  "baseline_table_replaced": false,
+  "original_gates_unchanged": true,
+  "interval_scope": "Descriptive source-cluster bootstrap on fixed 50-sample audit subset; no simultaneous coverage"
+}

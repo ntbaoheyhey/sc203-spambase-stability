@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-08T20:18:06.135688+00:00",
+  "parameters": {
+    "samples": 50,
+    "branches": [
+      "input",
+      "vae",
+      "sonicmaster"
+    ],
+    "seed": 20261108,
+    "threads": 2,
+    "methods": [
+      "released_direct_44100_to_16000",
+      "historical_44100_to_48000_to_16000"
+    ],
+    "relative_tolerance": 1e-06,
+    "absolute_floor": 1e-12,
+    "real_B1_scored": false,
+    "recompute_baseline_for_audit_only": true,
+    "gpu": false
+  },
+  "sample_ids": [
+    "1272896_deg2",
+    "1825567_deg2",
+    "2222342_deg5",
+    "1990977_deg3",
+    "1967116_deg7",
+    "1892342_deg2",
+    "1249708_deg1",
+    "2214302_deg1",
+    "1986042_deg4",
+    "2227150_deg7",
+    "1533574_deg1",
+    "1368681_deg2",
+    "1540493_deg4",
+    "2026555_deg7",
+    "1759142_deg7",
+    "1640646_deg1",
+    "1336708_deg2",
+    "1900415_deg5",
+    "1045452_deg6",
+    "1202963_deg1",
+    "1371603_deg5",
+    "1252118_deg7",
+    "1306637_deg7",
+    "1371603_deg7",
+    "1699847_deg3",
+    "1658372_deg6",
+    "1368681_deg5",
+    "1855974_deg5",
+    "1725586_deg5",
+    "1465370_deg1",
+    "75035_deg3",
+    "459401_deg4",
+    "1808321_deg3",
+    "1441804_deg2",
+    "1484478_deg3",
+    "262598_deg1",
+    "2025485_deg7",
+    "1371698_deg3",
+    "1811880_deg1",
+    "986498_deg6",
+    "1748208_deg1",
+    "1341754_deg5",
+    "1336708_deg1",
+    "986498_deg4",
+    "12858_deg6",
+    "1585651_deg2",
+    "1879185_deg6",
+    "1290091_deg6",
+    "1723623_deg3",
+    "1399724_deg2"
+  ],
+  "inputs": [
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400_handoff_light/manifest1400.csv",
+      "sha256": "419b27ccfe37fc5093b40c4f02cfcdf64e4c34955f80ad42d44cac7478abfc08"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400_handoff_light/sonicmaster_wav/audio_inventory.csv",
+      "sha256": "cca4b11f8f1de89b5e6e16834c8ac2e4d301d63268c82d00a2f3a7ce0ae6d750"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400_handoff_light/raw_metrics/fad_pq/pq_records.jsonl",
+      "sha256": "4e1320460cc24a73272d3312af8219ee10acd745c44276b0f713967122902095"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/step0/intent.json",
+      "sha256": "f79f3cea4a8da753909734d88e19b0f5e7ca924995e9ced126c604129980e7ee"
+    }
+  ],
+  "hypothesis": "Same-runtime controlled preprocessing contrast; external CPU/GPU parity is separately reported",
+  "support": "Original per-branch lengths, no alignment, gain adjustment or common-prefix crop"
+}

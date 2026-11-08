@@ -1,57 +1,53 @@
-# Bàn giao v16 — đang tiếp tục
+# v16 handoff — continuing, not Final Z
 
-UTC 2026-11-08T20:06:12.819607+00:00. Branch research-v5-panel. STOP không tồn tại. D1 2026-11-09 00:30Z; Final Z 13:00Z. Chưa phải Final Z.
+2026-11-08 20:31Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
 
 ## Verified
 
-- Prereg 11b652c, support amendment 1acbc21, trước mọi B1 metric. Chưa chấm B1 hoặc chọn tham số.
-- Run1400: 5600/5600 WAV khớp SHA256. VAE mode deterministic trên official-val seed0/0/1. Cùng44.1kHz stereo; V/S ngắn2040frames, dùng support amendment.
-- Step0:387/1400 cờ lag, trần14. Shared stereo shift clean-free vẫn142cờ (3mới); không áp dụng. Official-val12/64cờ,6V/S không có shift chung thỏa mono/L/R. Synthetic known-delay controls192/192PASS. Residual phase lớn hơn ở nhóm V/S bịflag; chưa chứng minh physical delay.
-- Latest controlled Haswell/scalar CPUdispatch checks finished18:57Z:137/150KLfailures,0SSIMfailures; not fixed. No model/download/metric jobs currently running.
-- Baseline parity50mẫu/537checks:139lỗiKL, max KL×1000 absolute0.0001834630966. SSIM/attributes khớp. Package versions và KL function AST khớp; compiled arithmetic chưa xác định. Không nới1e-6relative.
-- Research đủ15new READ_FULL,11initial2024–2026; reading receipts/notes đã có. Commit này lưu LIT_REVIEW và NOVELTY, mở G-R; Step0/parity vẫn độc lập. B1 rubric14/21, thresholdFAIL trung thực; giữ B1 để kiểm giả thuyết, không nhận win. Sửa tên Yochai Blau theo arXiv, không đổi count.
-- WS4 complete64official-val sources,256WAV verified,0overlap run1400; mean inference8.192s/sample. Không chạy lại. F5=NO. Ledger final giữ nguyên reservation1h bảo thủ, runtime upper estimate0.742789h, không nhận billed exact.
-- Clip canonical audit xong: hai implementations trên cùng WAV chênh0;11matched inputs khớp tuyệt đối. Pipeline-deviation98pairs đã cóCI. FAD parity9cellsPASS; FAD-vs1/n không giải thích hết papergap. Source bootstrap FAD1000resamples đã xong, percentile intervals có upward/rank bias, không diễn giải là corrected populationCI.
-- V15R2/P1controllers đã xong, không kill/duplicate. P1-full329 chỉ descriptive/exploratory officialtest.
+- D1 MD/PDF4pages was pushed at `7e97845e` before its deadline, with every page visually checked. Delivered v14/v15 and v16 D1 bytes stay unchanged.
+- Prereg `11b652c` and support amendment `1acbc21` precede any B1 metric. No real B1 score, validation trial, freeze or selected test exists.
+- Run1400:5600/5600 WAVs verified. Official-val64:256WAVs verified, zero source overlap with run1400; mean inference8.192s/sample. Do not repeat downloads/inference.
+- X/C1323000frames; V/S1320960frames, stereo44.1kHzPCM16. Common prefix is committed. VAE mode latents/decodes are deterministic on the checked official-val file at seeds0/0/1.
+- Step0 raw lag flags387/1400, limit14. Shared stereo shift probe leaves142, including3new; not adopted. Val12/64flagged;6V/S pairs have no shared shift satisfying mono/L/R. No independent channel shifts or dropped samples.
+- Known-EQ21operators and42/42inverse-identity controls. Expected inverse-EQ phase explains part of validation lag flags, not all physical timing or a gate PASS.
+- Baseline parity50samples/537checks has139KLfailures; maxKLx1000error0.0001834631. Haswell/scalar leaves137/150KLfails,0SSIMfails. AST/package versions checked; original runtime cause unresolved. Do not repeat completed CPU-dispatch probes.
+- Cached-mean KL precision audit: float32 arithmetic error exceeds tolerance146/150pairs; max0.000189590KLx1000; float64 versus Decimal<=2.84e-14. Numerical sensitivity is established, exact reproduction is not.
+- New PQ audit:50fixedIDs,150baseline pairs,46sources. Direct44.1→16kHz versus historic44.1→48→16kHz: max absolute change0.000264168PQ; mean−0.000005441, sourceCI[−0.000013742,+0.000001089]. Direct versus teammate still fails4/150PQ checks at1e-6relative, max8.583e-6. Original tables retained. Two repeat/file-API controls match exactly. Initial missing-rich FAIL retained.
+- Clipping implementations agree on identical WAVs;11matched inputs agree. Device/pipeline98pairs have CIs. FAD9cell parity passes; FAD-vs1/n does not explain the paper gap. Source-bootstrap FAD has rank/bias limitations.
+- Research15new READ_FULL sources,11first-posted2024–2026. G-R docs committed `f71e0f59`. B1 rubric14/21 fails the15threshold honestly; no novelty/win claim. B2design266400adapter parameters;3paper sections have source/claim reviewPASS.
+- V15 R2/P1 controllers finished, none killed/duplicated. P1-full329official-test sources remain descriptive/exploratory;2961metric receipts and8stage hashes ingested. Raw scores unchanged.
 
-## Ledger
+## Verified implementation, not method evidence
 
-Prior24.034732859T4-h + run1400 provisional10.460787523 + WS4reserved1.0 =35.495520382encumbered<58. Run1400 runtime chưa billingexact. F4extra≤2T4-h chỉ khi core chờ/xong và research/Step0 phù hợp; chưa training. registry/v16-gpu-ledger.jsonl append-only.
+- Cached VRG guard1299/1299PASS. Scalar contract4600Holm slots15/15PASS. AggregateFAD/guard13/13; integrated tables21/21PASS. Every registered branch/group remains, including absent groups. No method verdict emitted.
+- WS5 transform85/85PASS: alpha0 produces identical PCM16 to S; fixed-B1 reduction and clamp/smoothing controls pass. Synthetic missing-codec-band case shows S=V can still attenuate a V=0 band to1/30; formula unchanged.
+- WS5 source-CV arithmetic31/31PASS: training-only routes/normalizers, disjoint source folds, no held-out influence, signed normalized deltas pooled before per-attribute positive part. Caller still must bind score caches to transform/runtime/audio hashes.
+- Prospective64source folds:5outer/4inner, max150total trials,30per seed. Cache covers EQ/Dynamics only; no test data may fill selection gaps.
+- Optuna4.5.0 added with every pre-existing package version unchanged. See `selection-runtime-prepare`. Scheduler, importance and freeze integration still pending; zero real trials.
+- Listening26CPU roundtrips/export verified; UI25checks, contract2checks, vi/en visualPASS. No real B1 listening audio or listeners; A15 incomplete.
 
-## Runtime / processes
+## Ledger and processes
 
-Chỉ reminderPID56534 còn chạy lúcresume; không còn model/download/metrics job. Recheck ps và STOP trước mỗi launch. Metrics .qa/v16-metrics311/bin/python; model .qa/v14-device/bin/python; remote .qa/v15-remote/bin/python; docker sc203-v16-parity:x86. Active worktree đúngresearch-v5-panel; home clone orchestrator-sc203 có thay đổi khác, không sửa ở đó.
+Three append-only ledgers total35.495520382T4-h encumbered: prior24.034732859 + run1400 provisional10.460787523 + WS4reservation1.0. Gate58. WS4runtime upper estimate0.742789h is not exact billing and is not credited back. F4extra<=2h only with the specified method/budget conditions; no training launched.
 
-## Assumed / chưa xác minh
+ReminderPID56534 remains running. No model/download/metric job at checkpoint. No controller restart or duplicate. Check processes and rootSTOP before launches and at least every15min.
 
-B1cancellation, PQgain, novelty, phép sửaalignment đều chưa được chứng minh. Float32CPUdispatch/BLAS/FFT có thể giải thích KL nhưng chưa có causal evidence. Không dùng corrected scores để ép parity; không shift riêng L/R vì có thể phá stereo edits.
+Inherited automatic snapshots displayed historical v8 total23.69354 under a generic label. Fixed the snapshot to read all three ledgers, explicitly label reservations, and include the v16 reminder process. Launch accounting was already correct. Historical snapshots and the first verification FAIL from a transcribed expected-number typo remain; independent Decimal verificationPASS.
 
-## Latest continuation checkpoint
+Runtimes: `.qa/v16-metrics311/bin/python` for CPU metrics/Optuna; `.qa/v14-device/bin/python` for models; `.qa/v15-remote/bin/python` for Kaggle; Docker `sc203-v16-parity:x86`. Active worktree is correct. Home clone is on `orchestrator-sc203` with unrelated changes: do not touch it.
 
-- D1 pushed and remote-verified at7e97845e before deadline. MD/PDF frozen; no change to delivered v14/v15 packages.
-- Listening preparation:26CPU VAE roundtrips and PCM16 export verification complete. Synthetic UI25/25checks, frontend/backend contract2/2, visual review vi/enPASS. No real B1 listening audio, no listener sessions and no final deliveryQA; A15remains incomplete.
-- Known-EQ official-val diagnostic:21stable operators,42/42synthetic inverse controlsPASS. Missing random normalization/DC values prevent an exact full-level C-oracle. No C branch scored.
-- B1 transfer/statistics synthetic controls completed, B2architecture/memory design completed, three paper sections have evidence-reviewPASS. These are implementation/design/document outcomes, not a method win.
-- Proposed gate amendment prepared and submitted as an explicit user question during this continuation. No reply/approval yet. Original gates remain active. General instruction to continue does not silently amend locked thresholds.
-- GitHub connector failure inherited from preceding segment; existing gh CLI reads succeed. PR4open/draft; repository private. Fetch confirms branch history without touching home clone. Push only research-v5-panel.
-- Registry audit found five historical pins to mutable reports (Step0, validation coverage, corrected literature citation and pre-final D1 MD/PDF). Original rows retained; current report snapshots and explanations are archived in checkpoint-listening-ui. No immutable experiment output mismatch found.
+## Assumed and pending
+
+B1 gain, cancellation and novelty remain unproven. `PROPOSED_GATE_AMENDMENT.md` was explicitly submitted to the user in the preceding continuation; no reply/approval observed. General continuation instructions do not amend locked gates. The new PQ audit adds an external failure; no tolerance is relaxed.
+
+GitHub connector failed in an earlier segment; gh CLI reads work. Remote verified at `cef2dd14`, PR4OPEN/DRAFT and repository private at20:29Z. Push only `research-v5-panel`. History `f71e0f59` included8local-path receipts, corrected by portable exports at `4e9b111b`; A18 must retain that deviation. No token output, outside contact or public publication.
 
 ## Exact next steps
 
-1. Checkpoint-listening-ui đã push tại c39ce242, remote FETCH_HEAD/PR4 head đã đối chiếu. Tiếp tục commit/push checkpoint-b1-support đang chuẩn bị; verify draft/private/head sau ghi.
-2. Continue numeric-provenance diagnosis on fixed baselines and timing/phase diagnostics on official val. Preserve original FAILs; no B1 scoring or selection until gates pass or explicit amendment approval arrives.
-3. If amendment approved: archive the exact user authorization, commit the amendment before any new-branch metric; implement canonical common-support baseline/comparator evaluation, retaining original reproduction tables.
-4. Otherwise continue independent implementation: prospective WS5 source-fold/search specification, end-to-end synthetic scoring/statistics/target-guard checks, listening packaging infrastructure. Do not run real B1 selection or training.
-5. Respect64-source val coverage (EQ/Dynamics only); no test-driven routing. C-oracle remains subordinate, with partial operator limits documented. No new GPU launch without ledger/intent/STOP checks.
-6. Handoff≤60min, STOPcheck≤15min; continue until13:00Z09/11 or realSTOP. FinalZnot yet due. ReminderPID56534 was only active v16controller at resume.
+1. Commit/push the current aggregate/transform/CV/PQ/snapshot checkpoint. Keep D1 bytes unchanged; verify remote head/private/draft. Last completed checkpoint is `cef2dd14`.
+2. Implement bounded Optuna scheduling, append-only trial intents, failure/interruption budget accounting, resume identity and importance extraction using synthetic fixtures only. No official-val trial until original gates pass or an explicit amendment is approved and committed.
+3. New baseline diagnostics need a new causal hypothesis. Do not repeat the completed50sample CPU-dispatch search. Preserve all FAILs and original baseline tables.
+4. If amendment is approved: archive exact authorization and commit before any new-branch metric. Implement canonical common-support baseline/comparator scoring and phase-flag strata, retaining the original reproduction tables. Without approval, keep B1 unscored.
+5. Semantic handoff/commit/push at least every60min; STOP check at least every15min. Continue through09Nov13:00Z, then Final Z acceptance/report. No early Final Z.
 
-Resume: read outputs/v16_20261108T162135Z/local-only/user-request.txt, this handoff, PROPOSED_GATE_AMENDMENT and latest receipts; check for any user answer before dependent work. Do not repeat downloads/inference.
-
-## Continuation20:05Z — verified additions
-
-- Guard cached-VRG contract1299/1299PASS; no new audio or selection. Source-fold manifest64official-val,5outer/4inner,0overlaprun1400,0trials; plan max150total remains prospective.
-- KLprecision audit holds cached mean vectors fixed: float32 arithmetic error exceeds original tolerance146/150pairs; maxKL×1000error0.000189590, float64-vsDecimal max2.84e-14. This identifies numerical sensitivity, not the original runtime cause, and does not clear parity. See KL_NUMERICAL_PRECISION.md.
-- Complete scalar analysis contract reserves4600comparisons;15/15synthetic controlsPASS. Rejects missing/duplicate/nonfinite rows, preserves source clusters/absent groups, labels oracle. FADaggregate layer still pending; no B1verdict generated.
-- v15completion ingestion verified2961P1metric receipts,329/329officialtest,8controller-stage hashes, historical independent audit1554checks. Corrected P1report/statusindexes after archiving originals; historical oraclePASS grants no method selection. Mondayaddendum unchanged.
-- No newGPUlaunch, no realB1score, no trial/freeze. No reply to pending gateamendment observed. Sameledger35.495520382encumbered. STOPabsent; onlyexistingreminder56534 active.
-- Next independent tasks: finish aggregate FAD/guard analysis contracts and identity/export synthetic controls, then prospective selection execution infrastructure. Continue baseline provenance/timing only when a new causal diagnostic is justified; do not repeat the completed50sample CPUdispatch searches.
+Resume with this file, `PROPOSED_GATE_AMENDMENT.md`, `WS5_CV_IMPLEMENTATION.md`, `PQ_PREPROCESSING_AUDIT.md` and current receipts. Full user request is in `outputs/v16_20261108T162135Z/local-only/user-request.txt`.

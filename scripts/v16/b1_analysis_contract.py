@@ -30,6 +30,8 @@ def validate_manifest(manifest, scope):
         raise ValueError('This fixed-test analysis is not a selection runner')
     if not manifest:
         raise ValueError('Empty manifest')
+    if any(r.get('sample_id') is None for r in manifest):
+        raise ValueError('Sample identity required')
     ids = [str(r['sample_id']) for r in manifest]
     if any(not sid for sid in ids) or len(set(ids)) != len(ids):
         raise ValueError('Unique nonempty sample IDs required')
