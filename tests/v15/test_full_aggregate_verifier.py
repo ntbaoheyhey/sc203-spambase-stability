@@ -21,6 +21,19 @@ def test_independent_percentile_interpolates_and_bootstrap_keeps_constant():
     assert len(audit.bootstrap_subset([str(i) for i in range(101)])) == 6
 
 
+def test_headroom_distinguishes_best_system_mean_from_per_source_best():
+    candidate, copy, model = [2., 2.], [3., 0.], [0., 3.]
+    assert audit.headroom_value(candidate, copy, model, 'best_system_mean') == .5
+    assert audit.headroom_value(candidate, copy, model, 'per_source_best') == -1.
+
+
+def test_headroom_uses_the_paired_baseline_on_each_source():
+    assert audit.headroom_value([5., 2.], [1., 3.], [2., 2.], 'Copy') == 1.5
+    assert audit.headroom_value([5., 2.], [1., 3.], [2., 2.], 'SonicMaster') == 1.5
+    assert audit.headroom_bootstrap([5., 2.], [1., 3.], [2., 2.], 'Copy', 15007) == [-1., 4.]
+    assert audit.headroom_bootstrap([5., 2.], [1., 3.], [2., 2.], 'SonicMaster', 15007) == [0., 3.]
+
+
 @pytest.mark.parametrize('actual,expected', [(1., 1.000001), (None, 0.), (float('nan'), 0.)])
 def test_wrong_or_missing_aggregate_is_rejected(actual, expected):
     with pytest.raises(AssertionError):

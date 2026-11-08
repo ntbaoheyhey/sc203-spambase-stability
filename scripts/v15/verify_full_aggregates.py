@@ -41,6 +41,26 @@ def bootstrap_subset(keys):
         (k + 'v15-independent-aggregate').encode()).hexdigest())[:math.ceil(.05 * len(keys))])
 
 
+def headroom_value(candidate, copy, model, reference):
+    if reference == 'best_system_mean':
+        return mean(candidate) - max(mean(copy), mean(model))
+    if reference == 'Copy':
+        baseline = copy
+    elif reference == 'SonicMaster':
+        baseline = model
+    else:
+        assert reference == 'per_source_best'
+        baseline = [max(a, b) for a, b in zip(copy, model)]
+    return mean(v - b for v, b in zip(candidate, baseline))
+
+
+def headroom_bootstrap(candidate, copy, model, reference, seed):
+    draws = np.random.default_rng(seed).integers(len(candidate), size=(10000, len(candidate)))
+    samples = [headroom_value([candidate[i] for i in draw], [copy[i] for i in draw],
+                             [model[i] for i in draw], reference) for draw in draws]
+    return [percentile(samples, p) for p in [2.5, 97.5]]
+
+
 def mean(values):
     values = list(values)
     assert values and all(math.isfinite(v) for v in values)
@@ -155,8 +175,12 @@ def p1_checks():
                 -DIRECTION[metric] * values[row['id'], NAMES[j]][metric], j))
             values[row['id'], 'scalar_oracle_' + metric] = values[row['id'], NAMES[chosen]]
     summary = list(csv.DictReader((root / 'summary.csv').open()))
-    checks, by_group, series = [], {}, {}
+    checks, by_group, series, headroom_series = [], {}, {}, {}
     methods = NAMES + ['SonicMaster'] + ['scalar_oracle_' + m for m in METRICS]
+    headrooms = list(csv.DictReader((root / 'headroom.csv').open()))
+    assert len(headrooms) == 990
+    keys = [(r['split'], r['method'], r['metric'], r['reference']) for r in headrooms]
+    assert len(keys) == len(set(keys))
     assert len(summary) == 3 * len(methods) * 6
     keys = [(r['split'], r['method'], r['metric']) for r in summary]
     assert len(keys) == len(set(keys))
@@ -184,6 +208,31 @@ def p1_checks():
             for key, expected in verdict.items():
                 assert result['gates'][group][name][key] == expected, (group, name, key)
         by_group[group] = independent
+        for r in [r for r in headrooms if r['split'] == group]:
+            assert int(r['sources']) == len(selected)
+            name, metric, reference = r['method'], r['metric'], r['reference']
+            key = '/'.join([group, name, metric, reference])
+            if metric == 'fad_clap_v2':
+                assert reference in ['Copy', 'SonicMaster']
+                base_name = 'alpha_0' if reference == 'Copy' else 'SonicMaster'
+                delta = means[base_name][metric] - means[name][metric]
+                arrays = []
+                for method in [base_name, name]:
+                    fad = read(root / 'fad' / (group + '-' + method) / 'summary.json')
+                    pin = fad['bootstrap']
+                    assert sha(pin['path']) == pin['sha256']
+                    array = np.load(pin['path'], allow_pickle=False)
+                    assert array.shape == (10000,) and np.isfinite(array).all()
+                    arrays.append(array)
+                differences = [float(a) - float(b) for a, b in zip(*arrays)]
+                for label, p in [('ci_low', 2.5), ('ci_high', 97.5)]:
+                    close(float(r[label]), percentile(differences, p), 'headroom/' + key + '/' + label, checks)
+            else:
+                vectors = [[DIRECTION[metric] * values[row['id'], method][metric]
+                            for row in selected] for method in [name, 'alpha_0', 'SonicMaster']]
+                delta = headroom_value(*vectors, reference)
+                headroom_series[key] = (*vectors, reference, [float(r['ci_low']), float(r['ci_high'])])
+            close(float(r['favorable_delta']), delta, 'headroom/' + key, checks)
     passed = [name for name, g in by_group['trainval'].items() if g['pass']]
     assert set(passed) == set(result['passed_candidates'])
     assert result['gate_P1_full'] == ('PASS' if passed else 'FAIL')
@@ -194,7 +243,13 @@ def p1_checks():
         expected = independent_bootstrap(values_for_series, 15007)
         for tail in range(2):
             close(ci[tail], expected[tail], 'bootstrap/' + key + '/' + str(tail), checks)
-    return checks, [completion_path, root / 'result.json', root / 'summary.csv']
+    for key in sorted(bootstrap_subset(headroom_series)):
+        stop()
+        candidate, copy, model, reference, ci = headroom_series[key]
+        expected = headroom_bootstrap(candidate, copy, model, reference, 15007)
+        for tail in range(2):
+            close(ci[tail], expected[tail], 'headroom-bootstrap/' + key + '/' + str(tail), checks)
+    return checks, [completion_path, root / 'result.json', root / 'summary.csv', root / 'headroom.csv']
 
 
 def main():
