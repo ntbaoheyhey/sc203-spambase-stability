@@ -8,13 +8,17 @@ class RemoteStop(BaseException):
     def __init__(self,status):self.status=status
 
 class Session:
-    def __init__(self,account,dest,allowed):
+    def __init__(self,account,dest,allowed,read_only_account_lock=False,cpu_parity_lock=False):
         stop()
         assert account in PROFILES
         assert os.environ.get('KAGGLE_CONFIG_DIR')==str(Path.home()/'.config/sc203')
         self.account=account;self.dest=Path(dest);self.dest.mkdir(parents=True,exist_ok=True)
         self.allowed=set(allowed)|{'IntrospectToken'};self.transport=[];self.blocked=False;self.storage_hosts=set();self.operation='authenticate'
-        self.guard=mutex('remote-controller')
+        if read_only_account_lock:
+            assert all(name.startswith(('Get','List','Introspect')) for name in self.allowed)
+        assert not (read_only_account_lock and cpu_parity_lock)
+        self.guard=mutex('remote-cpu-parity' if cpu_parity_lock else
+                         'remote-read-'+account if read_only_account_lock else 'remote-controller')
         credential=Path(os.environ['KAGGLE_CONFIG_DIR'])/PROFILES[account]
         assert credential.stat().st_mode&0o077==0
         os.environ['KAGGLE_API_TOKEN']=credential.read_text().strip()
@@ -42,6 +46,9 @@ class Session:
         requests.Session.send=send
         with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
             from kaggle import api
+            if api.config_values.get(api.CONFIG_NAME_USER) != account:
+                os.environ['KAGGLE_API_TOKEN']=credential.read_text().strip()
+                api.authenticate()
             self.api=api
             assert api.config_values.get(api.CONFIG_NAME_USER)==account,'Identity mismatch'
             api.with_retry=lambda fn,*a,**kw:fn

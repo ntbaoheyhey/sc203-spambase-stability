@@ -1,0 +1,87 @@
+{
+  "sample_id": "1723623_deg3",
+  "checks": [
+    {
+      "branch": "input",
+      "metric": "ssim",
+      "actual": 0.45411722811361027,
+      "expected": 0.45411722239848656,
+      "abs_error": 5.715123707616954e-09,
+      "tolerance": 4.541172223984865e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "input",
+      "metric": "kl_x1000",
+      "actual": 12.915331870317459,
+      "expected": 12.915242195129395,
+      "abs_error": 8.96751880645752e-05,
+      "tolerance": 1.2915242195129394e-05,
+      "pass_check": false
+    },
+    {
+      "branch": "input",
+      "metric": "real",
+      "actual": 0.7257434439346634,
+      "expected": 0.7257434439346624,
+      "abs_error": 9.992007221626409e-16,
+      "tolerance": 7.257434439346624e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "vae",
+      "metric": "ssim",
+      "actual": 0.43184230861384,
+      "expected": 0.4318422993840406,
+      "abs_error": 9.229799369236957e-09,
+      "tolerance": 4.318422993840406e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "vae",
+      "metric": "kl_x1000",
+      "actual": 9.767644107341766,
+      "expected": 9.767651557922363,
+      "abs_error": 7.450580596923828e-06,
+      "tolerance": 9.767651557922363e-06,
+      "pass_check": true
+    },
+    {
+      "branch": "vae",
+      "metric": "real",
+      "actual": 0.7816504666890449,
+      "expected": 0.7816504666890445,
+      "abs_error": 4.440892098500626e-16,
+      "tolerance": 7.816504666890444e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "ssim",
+      "actual": 0.5205126034833983,
+      "expected": 0.5205126202107472,
+      "abs_error": 1.6727348839395972e-08,
+      "tolerance": 5.205126202107472e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "kl_x1000",
+      "actual": 0.7253433577716351,
+      "expected": 0.7254466414451599,
+      "abs_error": 0.00010328367352485657,
+      "tolerance": 7.254466414451599e-07,
+      "pass_check": false
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "real",
+      "actual": 0.4047175896011179,
+      "expected": 0.40471758960111803,
+      "abs_error": 1.1102230246251565e-16,
+      "tolerance": 4.0471758960111803e-07,
+      "pass_check": true
+    }
+  ],
+  "pass": false
+}

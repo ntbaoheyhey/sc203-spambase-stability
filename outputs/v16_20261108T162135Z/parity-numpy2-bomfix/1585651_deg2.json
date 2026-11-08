@@ -1,0 +1,88 @@
+{
+  "utc": "2026-11-08T17:03:44.919862+00:00",
+  "sample_id": "1585651_deg2",
+  "checks": [
+    {
+      "branch": "input",
+      "metric": "ssim",
+      "actual": 0.9123396040786456,
+      "expected": 0.9123396396837785,
+      "error": 3.560513295308709e-08,
+      "tolerance": 9.123396396837785e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "input",
+      "metric": "kl_x1000",
+      "actual": 5.781158447265625,
+      "expected": 5.7811784744262695,
+      "error": 2.002716064453125e-05,
+      "tolerance": 5.78117847442627e-06,
+      "pass_check": false
+    },
+    {
+      "branch": "input",
+      "metric": "comp",
+      "actual": 0.06025770335225956,
+      "expected": 0.06025770335225956,
+      "error": 0.0,
+      "tolerance": 6.025770335225955e-08,
+      "pass_check": true
+    },
+    {
+      "branch": "vae",
+      "metric": "ssim",
+      "actual": 0.5391380635122787,
+      "expected": 0.5391380612157505,
+      "error": 2.296528189837943e-09,
+      "tolerance": 5.391380612157505e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "vae",
+      "metric": "kl_x1000",
+      "actual": 5.058114528656006,
+      "expected": 5.058136463165283,
+      "error": 2.193450927734375e-05,
+      "tolerance": 5.058136463165283e-06,
+      "pass_check": false
+    },
+    {
+      "branch": "vae",
+      "metric": "comp",
+      "actual": 0.06002076655798811,
+      "expected": 0.06002076655798811,
+      "error": 0.0,
+      "tolerance": 6.00207665579881e-08,
+      "pass_check": true
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "ssim",
+      "actual": 0.5942696205727714,
+      "expected": 0.5942696516022921,
+      "error": 3.102952061961872e-08,
+      "tolerance": 5.94269651602292e-07,
+      "pass_check": true
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "kl_x1000",
+      "actual": 0.3161545693874359,
+      "expected": 0.3161715567111969,
+      "error": 1.6987323760986328e-05,
+      "tolerance": 3.161715567111969e-07,
+      "pass_check": false
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "comp",
+      "actual": 0.010424470651074116,
+      "expected": 0.010424470651074116,
+      "error": 0.0,
+      "tolerance": 1.0424470651074115e-08,
+      "pass_check": true
+    }
+  ],
+  "pass": false
+}
