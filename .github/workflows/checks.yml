@@ -1,7 +1,7 @@
 name: MSR CPU tests
 on:
   push:
-    branches: [research-v2]
+    branches: [research-v2, research-v5-panel]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -21,6 +21,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r environment.lock
+          python -m pip install -r requirements-ci-v15.txt
           python -m pip install --no-deps -e .
       - name: CPU tests lint reproduction and fast research audit
         run: sh scripts/final_check.sh --fast --out .qa/ci-fast
