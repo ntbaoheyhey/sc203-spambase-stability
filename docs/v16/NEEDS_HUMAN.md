@@ -12,3 +12,5 @@
 - Người dùng vẫn tự tuyển người nghe. Bộ nghe có B1 chưa thể giao khi chưa có audio B1 hợp lệ; không dùng bản lặp X/S mang nhãn B1 để lấp chỗ trống.
 
 Đã gửi câu hỏi rõ ràng về bản sửa hai chốt trong lượt tiếp tục sau19:48Z. Đang chờ câu trả lời; chưa coi im lặng hay yêu cầu tiếp tục chung là đồng ý sửa protocol. Các phần độc lập vẫn tiếp tục.
+
+21:45Z: đã gửi bản hỏi cập nhật, nêu rõ cả phát hiện PQ muộn hơn, kèm `PROPOSED_GATE_AMENDMENT_PQ_ADDENDUM.md`. Đề xuất giờ bao gồm KL, PQ và chốt lag thô; tất cả tiêu chí thắng và quy tắc chỉ chọn trên validation giữ nguyên. Chưa có câu trả lời, chưa áp dụng bản sửa. Bộ xử lý từng mẫu và lưu trữ chính xác vẫn được hoàn thiện độc lập.

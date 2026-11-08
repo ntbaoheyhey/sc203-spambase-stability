@@ -1,6 +1,6 @@
 # v16 handoff — continuing, not Final Z
 
-2026-11-08 21:38Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
+2026-11-08 21:50Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
 
 ## Verified
 
@@ -35,7 +35,7 @@
 
 Three append-only ledgers total35.495520382T4-h encumbered: prior24.034732859 + run1400 provisional10.460787523 + WS4reservation1.0. Gate58. WS4runtime upper estimate0.742789h is not exact billing and is not credited back. F4extra<=2h only with the specified method/budget conditions; no training launched.
 
-ReminderPID56534 remains running. No model/download/metric job at checkpoint. No controller restart or duplicate. Check processes and rootSTOP before launches and at least every15min.
+ReminderPID56534 remains running. No model/download/metric job at checkpoint; the streaming fixture controls have finished. No controller restart or duplicate. Check processes and rootSTOP before launches and at least every15min.
 
 Inherited automatic snapshots displayed historical v8 total23.69354 under a generic label. Fixed the snapshot to read all three ledgers, explicitly label reservations, and include the v16 reminder process. Launch accounting was already correct. Historical snapshots and the first verification FAIL from a transcribed expected-number typo remain; independent Decimal verificationPASS.
 
@@ -56,10 +56,18 @@ GitHub connector failed in an earlier segment; gh CLI reads work. Remote verifie
 
 ## Exact next steps
 
-1. Verify the fixed-report/storage checkpoint result before any commit/push retry. Keep all inherited receipts and their failure/source mapping. Do not repeat completed synthetic/model controls.
-2. Prepare a per-sample, bounded storage execution adapter using exact waveform-hash validation on each touched input, and the tested lossless float archive. The existing synthetic fixture verifies the entire inventory repeatedly and must not be scaled literally. Both official manifests exist under official-execution-preflight-v2; scientific gates remain closed. No actual full-run capacity or runtime is claimed yet.
+1. Fixed-report/storage checkpoint verified at8274e388 locally and remotely; no retry needed. The new streaming checkpoint includes61/61controls and a conservative175.41GiBfixed-test capacity bound. Keep all failure/source mapping; do not repeat completed controls.
+2. The bounded renderer is ready and gate-protected; see B1_STREAMING_EXECUTION.md. It checks touched inputs only, reuses baseline/common-prefix bytes, and stores three dyadic comparison branches exactly in float32 with a float64-bit recovery check. B1 and alpha0.1retainfloat64. Fixed-test allocation now fits without entropy assumptions; max150trial validation storage does not. A bounded scoring/cache adapter and actual long-clip runtime measurement remain; no official B1 score exists.
 3. No further phase/CPU-dispatch repeat is justified by the present evidence. If a genuinely new causal hypothesis becomes available, prerecord its diagnostic; never shift channels or relax the raw gate to manufacture a PASS.
-4. Pending amendment is still unanswered. If explicitly approved, preserve the exact user authorization, review its scope (including later PQ-parity finding), commit before scoring, then connect canonical common-support scoring and flagged/unflagged strata. Without approval or original gate resolution, do not render/score B1 on official data, launch real selection, or fit a learned pilot.
+4. The updated question explicitly links PROPOSED_GATE_AMENDMENT_PQ_ADDENDUM.md and covers KL/PQ/raw lag; still unanswered. If explicitly approved, preserve the exact user authorization, review its scope, commit before scoring, then connect canonical common-support scoring and flagged/unflagged strata. Without approval or original gate resolution, do not render/score B1 on official data, launch real selection, or fit a learned pilot.
 5. Maintain semantic handoff/commit/push<=60min and STOP checks<=15min. Continue through09Nov13:00Z; Final Z only at that time or real STOP. Review remaining independent work from the existing roadmap and preserve a truthful backlog.
 
 Resume from this file, PROPOSED_GATE_AMENDMENT.md, B1_OFFICIAL_EXECUTION_PREFLIGHT.md, LOSSLESS_FLOAT_STORAGE.md and the existing WS5 contracts. Full user request: outputs/v16_20261108T162135Z/local-only/user-request.txt.
+
+## Streaming continuation verified at 2026-11-08 21:50Z
+
+- Original metadata-wrapper integration FAIL retained with its source; v2passed58/58, then exact dyadic storage integration passed61/61. All PCM and original float64 bits match the prior generated fixture; zero model/metric/official-audio calls. Inputs are checked per touched sample, no cohort-wide waveform scan.
+- Full fixed-test upper allocation188,341,739,144bytes (175.41GiB), versus233,927,921,664free at audit, leaving29,480,055,160bytes after15GiBheadroom. No compression ratio assumed; no outputs deleted. The150trial validation upper bound512,410,656,000bytes still does not fit.
+- PR4was verifiedOPEN/DRAFT/unmerged at8274e388. A new checkpoint follows; draft status and original D1 bytes stay unchanged.
+
+- Publication pre-stage scan matched its own directory-prefix literal. No file was staged and no commit/push occurred on that attempt. Original source and audit PASS remain; a separate publication FAIL records the later failure. Corrected scan checks actual user-directory paths; no experiment is rerun for publication recovery.

@@ -1,0 +1,38 @@
+{
+  "utc": "2026-11-08T21:49:21.589691+00:00",
+  "status": "PASS",
+  "sample_count": 1400,
+  "support_frames": 1320960,
+  "fixed_test_upper_bytes": 188341739144,
+  "free_bytes": 233927921664,
+  "headroom_bytes": 16106127360,
+  "fixed_test_fits_without_entropy_saving": true,
+  "remaining_after_fixed_test_and_headroom_bytes": 29480055160,
+  "validation_two_variant_trial_upper_bytes": 3416071040,
+  "maximum_150_trial_validation_upper_bytes": 512410656000,
+  "full_test_and_150_trials_fit": false,
+  "unique_trimmed_reference_count": 1599,
+  "derived_per_sample_upper_bytes": 128022399,
+  "comparison_branch_float_storage_itemsize": {
+    "blend_0p5": 4,
+    "vrg_residual_0p25": 4,
+    "vrg_residual_1": 4,
+    "blend_alpha_0p1": 8,
+    "B1-0": 8,
+    "B1-C": 8
+  },
+  "exactness_proof": {
+    "pcm16_unit": "2^-15",
+    "blend_0p5": "(qx+qs)*2^-16; integer magnitude <=65536",
+    "vrg_residual_0p25": "(4*qs+qx-qv)*2^-17; integer magnitude <=196608",
+    "vrg_residual_1": "(qs+qx-qv)*2^-15; integer magnitude <=98304",
+    "float32_exact_integer_limit": 16777216,
+    "cast_is_verified_bit_for_bit": true
+  },
+  "compression_ratio_assumed": null,
+  "official_waveform_payloads_read": false,
+  "original_gates_unchanged": true,
+  "output_deleted": false,
+  "new_gpu_hours": 0,
+  "caveat": "Allocation bound at this snapshot, not a reservation or music runtime estimate; capacity checked per output"
+}

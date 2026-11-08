@@ -1,0 +1,9 @@
+# Pending amendment: include the later PQ parity finding
+
+Prepared 2026-11-08 21:45Z. **NOT AUTHORIZED, NOT ACTIVE.** Read together with `PROPOSED_GATE_AMENDMENT.md`; all five proposed safeguards there remain unchanged. This addendum makes the later PQ finding explicit before any B1 rendering, scoring or selection on official data.
+
+The PQ audit compared 150 baseline pairs from 50 fixed sample IDs (46 sources). Direct 44.1-to-16 kHz preprocessing still fails four external checks at the original 1e-6 relative tolerance; maximum absolute error is 8.583e-6 PQ. Two repeat/file-API controls match exactly. The small discrepancy is measured, but its original-runtime cause is unresolved. Source: `PQ_PREPROCESSING_AUDIT.md` and `outputs/v16_20261108T162135Z/pq-baseline-audit-v2/result.json`. No historical baseline value is replaced.
+
+The concrete requested authorization is to apply proposal item 2 to **PQ as well as mel-SSIM, KL and attributes**: pin one canonical local runtime and unchanged upstream functions, use direct 44.1-to-16 kHz preprocessing for PQ, compute every comparison branch on the committed common prefix, verify same-runtime repeatability and identity controls, and publish the external PQ failures alongside the KL failures. This would permit the disclosed canonical-runtime experiment; it would not make external parity pass or establish exact reproduction.
+
+Together, the pending proposal therefore covers external KL parity, external PQ parity, and the raw correlation-lag veto. It preserves every original failure, every sample, original relative timing, both fixed B1 formulas, all seven win criteria, and validation-only selection. No change to tolerances, waveform phase, sample membership or win thresholds is authorized by this document. A general instruction to continue is not treated as approval of this protocol change.
