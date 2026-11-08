@@ -43,3 +43,7 @@ Evidence: `outputs/v16_20261108T162135Z/step0-summary/result.json`, `lag_diagnos
 ## Shared-stereo delay probe (2026-11-08T18:11:50Z)
 
 A fixed, clean-free correction advanced V by the original mono X–V lag and S by the sum of mono X–V and V–S lags, with identical L/R shifts and zero padding. Rechecking all1400 retained samples left142 flags (3 newly flagged), against14 allowed. This correction is **not adopted**. Original387flags and all original audio are retained. A single shared delay cannot explain the full observed discrepancy. This does not establish the cause of every flag or count as a B1 efficacy test. Evidence: `outputs/v16_20261108T162135Z/alignment-shared-shift-probe/result.json`.
+
+## Controlled CPU-dispatch checks (2026-11-08T18:57Z)
+
+The local Linux x86 image used OpenBLAS Haswell with one thread. Keeping NumPy AVX2/FMA3 gave139/150 KL failures; disabling those features gave137/150. Both retained0/150 SSIM failures. Maximum KL×1000 absolute errors were0.00018274784 and0.00018239021. These controls did not resolve the gate. The baseline result remains a numerical-provenance blocker; neither replacement arithmetic nor a relaxed tolerance is adopted. Evidence: `parity-dispatch-haswell-v2/result.json` and `parity-dispatch-haswell-scalar-v2/result.json` under the current output directory.

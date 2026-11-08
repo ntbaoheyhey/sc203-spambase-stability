@@ -1,0 +1,22 @@
+fatal: not a git repository: <HOME><RUNTIME_PATH>
+Traceback (most recent call last):
+  File "<RUNTIME_PATH>", line 74, in <module>
+    main()
+    ~~~~^^
+  File "<RUNTIME_PATH>", line 14, in main
+    ctx = launch(name, __file__, parameters=dict(
+        new_methods_scored=False, relative_tolerance=1e-6, absolute_floor=1e-12,
+        threads=1, numpy_disable_cpu_features=os.environ.get('NPY_DISABLE_CPU_FEATURES', ''),
+        openblas_coretype=os.environ.get('OPENBLAS_CORETYPE', 'default')))
+  File "<RUNTIME_PATH>", line 73, in launch
+    'commit_sha': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+                  ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME_PATH>", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "<RUNTIME_PATH>", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.

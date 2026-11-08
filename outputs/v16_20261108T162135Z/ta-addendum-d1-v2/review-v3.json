@@ -1,0 +1,201 @@
+{
+  "utc": "2026-11-08T19:06:19.349423+00:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "kind": "baseline_source_value",
+      "metric": "ssim",
+      "key": "mean",
+      "rendered": "0.6114",
+      "passed": true
+    },
+    {
+      "kind": "baseline_source_value",
+      "metric": "ssim",
+      "key": "ci_low",
+      "rendered": "0.6028",
+      "passed": true
+    },
+    {
+      "kind": "baseline_source_value",
+      "metric": "ssim",
+      "key": "ci_high",
+      "rendered": "0.6202",
+      "passed": true
+    },
+    {
+      "kind": "baseline_source_value",
+      "metric": "kl_x1000",
+      "key": "mean",
+      "rendered": "0.8868",
+      "passed": true
+    },
+    {
+      "kind": "baseline_source_value",
+      "metric": "kl_x1000",
+      "key": "ci_low",
+      "rendered": "0.8247",
+      "passed": true
+    },
+    {
+      "kind": "baseline_source_value",
+      "metric": "kl_x1000",
+      "key": "ci_high",
+      "rendered": "0.9504",
+      "passed": true
+    },
+    {
+      "kind": "baseline_source_value",
+      "metric": "pq",
+      "key": "mean",
+      "rendered": "7.6938",
+      "passed": true
+    },
+    {
+      "kind": "baseline_source_value",
+      "metric": "pq",
+      "key": "ci_low",
+      "rendered": "7.6210",
+      "passed": true
+    },
+    {
+      "kind": "baseline_source_value",
+      "metric": "pq",
+      "key": "ci_high",
+      "rendered": "7.7620",
+      "passed": true
+    },
+    {
+      "kind": "deviation_source",
+      "metric": "ssim",
+      "source_row": {
+        "branch": "sonicmaster",
+        "metric": "ssim",
+        "mean": "-2.033727131601113e-05",
+        "ci_low": "-3.398005259749142e-05",
+        "ci_high": "-7.376135234300993e-06",
+        "n_samples": "98",
+        "n_sources": "98",
+        "mae": "4.6532627741317465e-05",
+        "max_abs": "0.0003155234631636583"
+      },
+      "expected_rendered": [
+        "-0.0000203",
+        "-0.0000340",
+        "-0.0000074"
+      ],
+      "passed": true
+    },
+    {
+      "kind": "deviation_source",
+      "metric": "kl_x1000",
+      "source_row": {
+        "branch": "sonicmaster",
+        "metric": "kl_x1000",
+        "mean": "-0.0006877338212002286",
+        "ci_low": "-0.0013158543598161",
+        "ci_high": "-9.343654682919376e-05",
+        "n_samples": "98",
+        "n_sources": "98",
+        "mae": "0.0020044835044394286",
+        "max_abs": "0.01776925474405333"
+      },
+      "expected_rendered": [
+        "-0.0006877",
+        "-0.0013159",
+        "-0.0000934"
+      ],
+      "passed": true
+    },
+    {
+      "kind": "deviation_source",
+      "metric": "pq",
+      "source_row": {
+        "branch": "sonicmaster",
+        "metric": "pq",
+        "mean": "-2.0066086126833547e-05",
+        "ci_low": "-0.00025155021219837423",
+        "ci_high": "0.00020225984709603442",
+        "n_samples": "98",
+        "n_sources": "98",
+        "mae": "0.0005988782765913983",
+        "max_abs": "0.005923271179199219"
+      },
+      "expected_rendered": [
+        "-0.0000201",
+        "-0.0002516",
+        "+0.0002023"
+      ],
+      "passed": true
+    },
+    {
+      "kind": "four_pages",
+      "passed": true
+    },
+    {
+      "kind": "no_B1_score_claim",
+      "passed": true
+    },
+    {
+      "kind": "test_hygiene",
+      "passed": true
+    },
+    {
+      "kind": "novelty_threshold_failure",
+      "passed": true
+    },
+    {
+      "kind": "venue_deadline_honest",
+      "passed": true
+    },
+    {
+      "kind": "no_local_home_paths",
+      "passed": true
+    },
+    {
+      "kind": "v2_superscript_glyph_fix",
+      "passed": true
+    },
+    {
+      "kind": "not_final_z",
+      "passed": true
+    }
+  ],
+  "documents": [
+    {
+      "path": "docs/v16/TA_ADDENDUM_DIRECTION_B.md",
+      "sha256": "5e707c75d4335399130877f4508107e8f53e49cf196c8c0f2eec274583645fac"
+    },
+    {
+      "path": "docs/v16/TA_ADDENDUM_DIRECTION_B.pdf",
+      "sha256": "09b0427967eb74a6e16775f79ac418269a59bddbfbd5eda9fa481fe9e67e6e43"
+    }
+  ],
+  "visual_review": {
+    "status": "PASS",
+    "pages": [
+      {
+        "path": "outputs/v16_20261108T162135Z/ta-addendum-d1-v2/render/page-1.png",
+        "sha256": "1627a5ba3673f5fb988e3087ce980020bc61f7e900811fca046e787892959507"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/ta-addendum-d1-v2/render/page-2.png",
+        "sha256": "95df57b80573585bb7634024138534783a593c7487f3e0b13cef1f499229a9c0"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/ta-addendum-d1-v2/render/page-3.png",
+        "sha256": "49a81c699624fd671749cef5845c4caa0b4635863d4e5346b8312ba501620fea"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/ta-addendum-d1-v2/render/page-4.png",
+        "sha256": "b6b774b4c7a330a6b98da722c651ce7521ccdc4937d7ac734e0a6a5ce4155a29"
+      }
+    ],
+    "reviewer": "Codex visual inspection",
+    "observations": "All final v2 pages legible; no clipped table, missing glyph, overlap or unexpected page break observed."
+  },
+  "limitations": [
+    "Receipt audit and visual QA are not scientific approval of a B1 method.",
+    "First rendering FAIL preserved in ta-addendum-d1/visual-review.json."
+  ]
+}
