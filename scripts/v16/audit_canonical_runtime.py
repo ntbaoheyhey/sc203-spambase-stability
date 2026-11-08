@@ -12,10 +12,10 @@ from b1_authorized_protocol import authorization
 
 def main():
     approved = authorization()  # Before any model import or audio read.
-    ctx = launch('canonical-runtime-audit', __file__, parameters=dict(
+    ctx = launch('canonical-runtime-audit-v2', __file__, parameters=dict(
         seed=20261108, threads=2, samples=50, branches=['input','vae','sonicmaster'],
         new_B1_scores=0, new_gpu_hours=0, causal_reason='User-approved canonical runtime activation'))
-    dest = OUT / 'canonical-runtime-audit'; dest.mkdir()
+    dest = OUT / 'canonical-runtime-audit-v2'; dest.mkdir()
     paths = ['scripts/v16/' + n + '.py' for n in (
         'audit_canonical_runtime','b1_streaming_scores','upstream_runtime',
         'pq_baseline_audit','b1_clap_runtime','b1_transfer')]
@@ -27,7 +27,7 @@ def main():
     rows = {r['sample_id']:r for r in read(OUT/'official-execution-preflight-v2/test_manifest.json')['rows']}
     light = OUT/'local-only/run1400_handoff_light'
     expected = {(r['sample_id'],r['branch'],r['metric']):float(r['value']) for r in
-        csv.DictReader((light/'raw_metrics/evaluation/per_sample.csv').open())}
+        csv.DictReader((light/'raw_metrics/evaluation/per_sample.csv').open(encoding='utf-8-sig'))}
     for line in (light/'raw_metrics/fad_pq/pq_records.jsonl').read_text().splitlines():
         r=json.loads(line);expected[r['sample_id'],r['branch'],'pq']=float(r['scores']['PQ'])
     put(dest/'intent.json',dict(utc=now(),authorization=approved['authorization'],
@@ -120,7 +120,7 @@ def main():
     finally:
         result.update(utc=now(),wall_s=time.monotonic()-ctx['start'],new_B1_scores=0,new_gpu_hours=0)
         put(dest/'result.json',result)
-        record(ctx,'v16_canonical_runtime_audit',[dest/'intent.json',dest/'result.json'],
+        record(ctx,'v16_canonical_runtime_audit_v2',[dest/'intent.json',dest/'result.json'],
             status=result['status'],split='official_test_fixed_baseline_audit',seed=20261108)
     print(json.dumps({k:v for k,v in result.items() if k not in ('evidence','sources','controls','traceback')}),flush=True)
     if result['status']!='PASS_CANONICAL_CONTROLS_EXTERNAL_DEVIATIONS_REPORTED':

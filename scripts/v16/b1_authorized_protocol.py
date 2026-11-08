@@ -3,7 +3,7 @@ from pathlib import Path
 from common import OUT, artifact, read, stop
 
 AUTH = Path('docs/v16/GATE_AMENDMENT_AUTHORIZED.json')
-CANONICAL = OUT / 'canonical-runtime-audit/result.json'
+CANONICAL = OUT / 'canonical-runtime-audit-v2/result.json'
 
 
 def authorization():
