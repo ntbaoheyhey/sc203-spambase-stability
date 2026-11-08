@@ -1,0 +1,78 @@
+{
+  "sample_id": "1811458_deg1",
+  "source_id": "1811458",
+  "specifics": [
+    "warm"
+  ],
+  "hidden_clipping": [
+    false,
+    0
+  ],
+  "metadata": {
+    "path": "outputs/v16_20261108T162135Z/val64-parameters-headerfix/1811458_deg1.json",
+    "sha256": "647122e3d20ab17b618ad3c9d44f97894b3aa348d4507c34b158d4aefdcec1b1"
+  },
+  "normalization_factor_recorded": false,
+  "status": "OPERATOR_CHECKED",
+  "sections": [
+    [
+      0.9837911743000999,
+      -1.9027681828427037,
+      0.9210444319772422,
+      1.0,
+      -1.9014877022872747,
+      0.9061160868327707
+    ]
+  ],
+  "inverse_sections": [
+    [
+      1.0164758803731204,
+      -1.9328163862011194,
+      0.9210451470835874,
+      1.0,
+      -1.9341179638009998,
+      0.9362194498568279
+    ]
+  ],
+  "synthetic_controls": [
+    {
+      "signal": "white",
+      "delay_line_inserted": 0,
+      "forward_crosscorr": {
+        "lag_samples": 0,
+        "normalized_correlation": 0.9936516620834257,
+        "silent": false,
+        "search_edge": false
+      },
+      "inverse_max_abs_error": 1.2628786905111156e-15,
+      "inverse_identity_pass": true
+    },
+    {
+      "signal": "coloured",
+      "delay_line_inserted": 0,
+      "forward_crosscorr": {
+        "lag_samples": -1,
+        "normalized_correlation": 0.9449007952937072,
+        "silent": false,
+        "search_edge": false
+      },
+      "inverse_max_abs_error": 4.722784663346857e-16,
+      "inverse_identity_pass": true
+    }
+  ],
+  "forward_check": {
+    "samples": 1323000,
+    "peak_before_optional_normalization": 0.9458822488103448,
+    "upstream_would_randomly_normalize": false,
+    "no_normalization_rmse": 8.809111192698546e-06,
+    "no_normalization_max_abs_error": 1.5258787562977272e-05,
+    "target_gain_fitted": false,
+    "target_delay_fitted": false,
+    "original_float_and_dc_not_available": true
+  },
+  "transfer": {
+    "minimum_magnitude": 0.4466835921510176,
+    "maximum_magnitude": 0.9999999999999702,
+    "phase_span_rad": 0.55862806325076
+  }
+}

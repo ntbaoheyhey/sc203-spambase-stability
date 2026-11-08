@@ -1,6 +1,6 @@
 # Bàn giao v16 — đang tiếp tục
 
-UTC 2026-11-08T19:06:59.766297+00:00. Branch research-v5-panel. STOP không tồn tại. D1 2026-11-09 00:30Z; Final Z 13:00Z. Chưa phải Final Z.
+UTC 2026-11-08T19:50:43.046883+00:00. Branch research-v5-panel. STOP không tồn tại. D1 2026-11-09 00:30Z; Final Z 13:00Z. Chưa phải Final Z.
 
 ## Verified
 
@@ -26,14 +26,23 @@ Chỉ reminderPID56534 còn chạy lúcresume; không còn model/download/metric
 
 B1cancellation, PQgain, novelty, phép sửaalignment đều chưa được chứng minh. Float32CPUdispatch/BLAS/FFT có thể giải thích KL nhưng chưa có causal evidence. Không dùng corrected scores để ép parity; không shift riêng L/R vì có thể phá stereo edits.
 
+## Latest continuation checkpoint
+
+- D1 pushed and remote-verified at7e97845e before deadline. MD/PDF frozen; no change to delivered v14/v15 packages.
+- Listening preparation:26CPU VAE roundtrips and PCM16 export verification complete. Synthetic UI25/25checks, frontend/backend contract2/2, visual review vi/enPASS. No real B1 listening audio, no listener sessions and no final deliveryQA; A15remains incomplete.
+- Known-EQ official-val diagnostic:21stable operators,42/42synthetic inverse controlsPASS. Missing random normalization/DC values prevent an exact full-level C-oracle. No C branch scored.
+- B1 transfer/statistics synthetic controls completed, B2architecture/memory design completed, three paper sections have evidence-reviewPASS. These are implementation/design/document outcomes, not a method win.
+- Proposed gate amendment prepared and submitted as an explicit user question during this continuation. No reply/approval yet. Original gates remain active. General instruction to continue does not silently amend locked thresholds.
+- GitHub connector failure inherited from preceding segment; existing gh CLI reads succeed. PR4open/draft; repository private. Fetch confirms branch history without touching home clone. Push only research-v5-panel.
+- Registry audit found five historical pins to mutable reports (Step0, validation coverage, corrected literature citation and pre-final D1 MD/PDF). Original rows retained; current report snapshots and explanations are archived in checkpoint-listening-ui. No immutable experiment output mismatch found.
+
 ## Exact next steps
 
-1. D1 delivered locally as MD+PDF4pages; final visualQA4/4 and source checks20/20PASS in ta-addendum-d1-v2/review-v3.json. First missing-glyph renderingFAIL and audit key error preserved. Commit/push this checkpoint, verify remote, and update PR4body before continuing.
-2. Numerical provenance: thử controlled CPUdispatch/BLAS trên baseline, giữ nguyên source/inputs; không chọn theo B1 scores.
-3. Alignment: phân biệt minimum-phase EQ với time delay trên officialval; không dùng C để căn, không bỏ mẫu hoặc nới gate. Nếu không giải quyết, ghi BLOCKED, không gọi negative result.
-4. Chuẩn bị B1 implementation + synthetic identity/gain/phase tests, chạy realdata chỉ sau gates.
-5. B1core đang chờ: C-oracle officialval từ true parameters và B2design; không train learned khi decision chưa khuyến nghị.
-6. D1 đã dựng; khi có kết quả mới, làm supplement/version riêng, không sửa snapshot đã giao. Venue đã kiểmofficial: ICML2027deadline chưa công bố, ICLR2027 đã qua18/25Sep2026.
-7. Update handoff≤60min, commit/push chỉresearch-v5-panel, PR4draft. Tiếp tục tới13:00Z09/11 hoặc STOPthật.
+1. Commit/push checkpoint-listening-ui; update PR4body via CLI if connector remains unavailable, verify draft/private/head after the write.
+2. Continue numeric-provenance diagnosis on fixed baselines and timing/phase diagnostics on official val. Preserve original FAILs; no B1 scoring or selection until gates pass or explicit amendment approval arrives.
+3. If amendment approved: archive the exact user authorization, commit the amendment before any new-branch metric; implement canonical common-support baseline/comparator evaluation, retaining original reproduction tables.
+4. Otherwise continue independent implementation: prospective WS5 source-fold/search specification, end-to-end synthetic scoring/statistics/target-guard checks, listening packaging infrastructure. Do not run real B1 selection or training.
+5. Respect64-source val coverage (EQ/Dynamics only); no test-driven routing. C-oracle remains subordinate, with partial operator limits documented. No new GPU launch without ledger/intent/STOP checks.
+6. Handoff≤60min, STOPcheck≤15min; continue until13:00Z09/11 or realSTOP. FinalZnot yet due. ReminderPID56534 was only active v16controller at resume.
 
-Resume: đọc outputs/v16_20261108T162135Z/local-only/user-request.txt, HANDOFF này và receipts mới; không lặp download/inference.
+Resume: read outputs/v16_20261108T162135Z/local-only/user-request.txt, this handoff, PROPOSED_GATE_AMENDMENT and latest receipts; check for any user answer before dependent work. Do not repeat downloads/inference.

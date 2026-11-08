@@ -1,0 +1,33 @@
+{
+  "utc": "2026-11-08T19:33:14.198879+00:00",
+  "parameters": {
+    "sources": 26,
+    "seed": 0,
+    "vae_path": "posterior mode",
+    "dtype": "float32",
+    "threads": 2,
+    "purpose": "Missing V reference for v15 listening items; no B1 yet",
+    "new_methods_scored": false,
+    "B1_rendered": false,
+    "new_gpu_hours": 0
+  },
+  "selection": {
+    "path": "outputs/v15_20261107T234821Z/listening/selection.json",
+    "sha256": "005221dfc6e5400754d987a4447e0bc248e3898cd6cff4ac862d855476b82de6"
+  },
+  "inference": {
+    "path": "outputs/v15_20261107T234821Z/listening/inference/plan.json",
+    "sha256": "9b977cec1083bc9213d67bb5411dd0ae206f4a7c0523f4fa110a409d56c15787"
+  },
+  "asset_manifest": {
+    "path": "outputs/v5_panel_20261106T025157Z/accounts/lquangnhtt/sc203-frozen-assets-20261106/payload/SC203_ASSETS.json",
+    "sha256": "db7ec26647a678a0d1b7a757bedc81500765514fd0548ba39f740b8208bc22e1"
+  },
+  "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+  "versions": {
+    "torch": "2.8.0",
+    "diffusers": "0.30.0",
+    "numpy": "1.26.4"
+  },
+  "caveat": "CPU VAE matches v15 listening device/dtype. Existing S used CPU float16 transformer autocast; not a T4-float32 reproduction."
+}

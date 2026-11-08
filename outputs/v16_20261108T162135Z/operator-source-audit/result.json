@@ -1,0 +1,53 @@
+{
+  "utc": "2026-11-08T19:17:42.687652+00:00",
+  "status": "PASS",
+  "sources": [
+    {
+      "filename": "deg_functions.py",
+      "expected_git_blob": "6338d7275d7d6e6daac159f2ccac23c9759fc5fd",
+      "actual_git_blob": "6338d7275d7d6e6daac159f2ccac23c9759fc5fd",
+      "exact": {
+        "path": "outputs/v16_20261108T162135Z/local-only/degradation-source-exact/deg_functions.py",
+        "sha256": "a1c072f99b6f7fbf08fd480431000d5b152974332a19611cfca1f06b7f9be774"
+      },
+      "diagnostic_copy": {
+        "path": "outputs/v16_20261108T162135Z/local-only/degradation-source/deg_functions.py",
+        "sha256": "38e5fc266ecd9f12fbf409fb982fc61032a175e955ab7ae322dec208b90eb0c5"
+      },
+      "full_ast_equal": true,
+      "copy_only_added_final_newline": true
+    },
+    {
+      "filename": "degrade_final_chunks.py",
+      "expected_git_blob": "a64e1d3fd5f1730e0f790e43fe9845df9b436d78",
+      "actual_git_blob": "a64e1d3fd5f1730e0f790e43fe9845df9b436d78",
+      "exact": {
+        "path": "outputs/v16_20261108T162135Z/local-only/degradation-source-exact/degrade_final_chunks.py",
+        "sha256": "c3a067e3004e717875e04ba813b60aaa735b0c12c523118ce89043e6ee367e5b"
+      },
+      "diagnostic_copy": {
+        "path": "outputs/v16_20261108T162135Z/local-only/degradation-source/degrade_final_chunks.py",
+        "sha256": "d8adc9e2f93b09d9d2f98b64013c410905fbbbcf0ceb04b2d1146bf8a5314b6f"
+      },
+      "full_ast_equal": true,
+      "copy_only_added_final_newline": true
+    },
+    {
+      "filename": "compressor.py",
+      "expected_git_blob": "4a5864f81dfbc780a3e809517ccf19dcad2331d7",
+      "actual_git_blob": "4a5864f81dfbc780a3e809517ccf19dcad2331d7",
+      "exact": {
+        "path": "outputs/v16_20261108T162135Z/local-only/degradation-source-exact/compressor.py",
+        "sha256": "8e936ed6ffa9ac34bd4d39a059160368465e5c85ca835e43f1eea9a3f78512d5"
+      },
+      "diagnostic_copy": {
+        "path": "outputs/v16_20261108T162135Z/local-only/degradation-source/compressor.py",
+        "sha256": "2b93901c23be438bc1c3c7ab6841e1a7a5fba7519102de691adc6ce1a5cba1dc"
+      },
+      "full_ast_equal": true,
+      "copy_only_added_final_newline": true
+    }
+  ],
+  "upstream_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+  "explanation": "Initial tool-to-file copies added one final newline; their ASTs are identical. Exact Git-blob-verified copies are preserved separately. Earlier diagnostic inputs remain unchanged."
+}

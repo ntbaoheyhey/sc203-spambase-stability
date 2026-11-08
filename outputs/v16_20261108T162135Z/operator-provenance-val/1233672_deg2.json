@@ -1,0 +1,78 @@
+{
+  "sample_id": "1233672_deg2",
+  "source_id": "1233672",
+  "specifics": [
+    "warm"
+  ],
+  "hidden_clipping": [
+    false,
+    0
+  ],
+  "metadata": {
+    "path": "outputs/v16_20261108T162135Z/val64-parameters-headerfix/1233672_deg2.json",
+    "sha256": "33604053d6510bc43de9917654b55ecf9c4185d274c73995ac6a21fb1f534424"
+  },
+  "normalization_factor_recorded": false,
+  "status": "OPERATOR_CHECKED",
+  "sections": [
+    [
+      0.957317929532045,
+      -1.868670537112873,
+      0.9124302275340188,
+      1.0,
+      -1.8649294273138584,
+      0.8734892668650777
+    ]
+  ],
+  "inverse_sections": [
+    [
+      1.0445850528348704,
+      -1.9480774043639515,
+      0.9124338319789495,
+      1.0,
+      -1.9519853117410162,
+      0.9531109774367559
+    ]
+  ],
+  "synthetic_controls": [
+    {
+      "signal": "white",
+      "delay_line_inserted": 0,
+      "forward_crosscorr": {
+        "lag_samples": 0,
+        "normalized_correlation": 0.9736192358234291,
+        "silent": false,
+        "search_edge": false
+      },
+      "inverse_max_abs_error": 2.3678975447083417e-15,
+      "inverse_identity_pass": true
+    },
+    {
+      "signal": "coloured",
+      "delay_line_inserted": 0,
+      "forward_crosscorr": {
+        "lag_samples": -2,
+        "normalized_correlation": 0.7884204721556853,
+        "silent": false,
+        "search_edge": false
+      },
+      "inverse_max_abs_error": 1.2871648191747909e-15,
+      "inverse_identity_pass": true
+    }
+  ],
+  "forward_check": {
+    "samples": 1323000,
+    "peak_before_optional_normalization": 1.307225090394554,
+    "upstream_would_randomly_normalize": true,
+    "no_normalization_rmse": 0.03247681104108156,
+    "no_normalization_max_abs_error": 0.3272141040664289,
+    "target_gain_fitted": false,
+    "target_delay_fitted": false,
+    "original_float_and_dc_not_available": true
+  },
+  "transfer": {
+    "minimum_magnitude": 0.12589254117939486,
+    "maximum_magnitude": 0.999999999999911,
+    "phase_span_rad": 1.307031413917938
+  }
+}

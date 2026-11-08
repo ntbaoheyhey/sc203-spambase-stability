@@ -1,0 +1,226 @@
+{
+  "sample_id": "1879185_deg6",
+  "source_id": "1879185",
+  "checks": [
+    {
+      "branch": "input",
+      "check": "repeatable_mel",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "input",
+      "check": "adapter_mel",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "vae",
+      "check": "repeatable_mel",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "vae",
+      "check": "adapter_mel",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "sonicmaster",
+      "check": "repeatable_mel",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "sonicmaster",
+      "check": "adapter_mel",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "clean",
+      "check": "repeatable_mel",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "clean",
+      "check": "adapter_mel",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "input",
+      "check": "adapter_attribute_big",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "input",
+      "check": "adapter_attribute_vocal",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "vae",
+      "check": "adapter_attribute_big",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "vae",
+      "check": "adapter_attribute_vocal",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "sonicmaster",
+      "check": "adapter_attribute_big",
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "branch": "sonicmaster",
+      "check": "adapter_attribute_vocal",
+      "passed": true,
+      "max_abs_error": 0.0
+    }
+  ],
+  "external_checks": [
+    {
+      "branch": "input",
+      "metric": "ssim",
+      "actual": 0.4420302672820159,
+      "expected": 0.442030272310023,
+      "abs_error": 5.028007121765654e-09,
+      "tolerance": 4.42030272310023e-07,
+      "passed": true
+    },
+    {
+      "branch": "input",
+      "metric": "kl_x1000",
+      "actual": 25.929637908935547,
+      "expected": 25.929563522338867,
+      "abs_error": 7.43865966796875e-05,
+      "tolerance": 2.5929563522338864e-05,
+      "passed": false
+    },
+    {
+      "branch": "input",
+      "metric": "big",
+      "actual": 0.5691523722532095,
+      "expected": 0.5691523722532089,
+      "abs_error": 5.551115123125783e-16,
+      "tolerance": 5.691523722532089e-07,
+      "passed": true
+    },
+    {
+      "branch": "input",
+      "metric": "vocal",
+      "actual": 0.4401934083193746,
+      "expected": 0.4401934083193747,
+      "abs_error": 1.1102230246251565e-16,
+      "tolerance": 4.4019340831937467e-07,
+      "passed": true
+    },
+    {
+      "branch": "vae",
+      "metric": "ssim",
+      "actual": 0.3815940113351821,
+      "expected": 0.38159398066014005,
+      "abs_error": 3.067504206200056e-08,
+      "tolerance": 3.8159398066014005e-07,
+      "passed": true
+    },
+    {
+      "branch": "vae",
+      "metric": "kl_x1000",
+      "actual": 21.75371551513672,
+      "expected": 21.75370979309082,
+      "abs_error": 5.7220458984375e-06,
+      "tolerance": 2.175370979309082e-05,
+      "passed": true
+    },
+    {
+      "branch": "vae",
+      "metric": "big",
+      "actual": 0.5861769899541851,
+      "expected": 0.5861769899541857,
+      "abs_error": 5.551115123125783e-16,
+      "tolerance": 5.861769899541856e-07,
+      "passed": true
+    },
+    {
+      "branch": "vae",
+      "metric": "vocal",
+      "actual": 0.4408027853775034,
+      "expected": 0.4408027853775035,
+      "abs_error": 1.1102230246251565e-16,
+      "tolerance": 4.408027853775035e-07,
+      "passed": true
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "ssim",
+      "actual": 0.4729386809776054,
+      "expected": 0.4729386815287788,
+      "abs_error": 5.511734402219304e-10,
+      "tolerance": 4.729386815287788e-07,
+      "passed": true
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "kl_x1000",
+      "actual": 1.0131316184997559,
+      "expected": 1.0130829811096191,
+      "abs_error": 4.863739013671875e-05,
+      "tolerance": 1.013082981109619e-06,
+      "passed": false
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "big",
+      "actual": 0.3362611123522784,
+      "expected": 0.3362611123522786,
+      "abs_error": 2.220446049250313e-16,
+      "tolerance": 3.362611123522786e-07,
+      "passed": true
+    },
+    {
+      "branch": "sonicmaster",
+      "metric": "vocal",
+      "actual": 0.0325265513073264,
+      "expected": 0.03252655130732651,
+      "abs_error": 1.1102230246251565e-16,
+      "tolerance": 3.252655130732651e-08,
+      "passed": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400-wavs-sdkfix/k3/audio/1879185_deg6_input.wav",
+      "sha256": "86b97c570a6d049aba03a2e6ec3cabf7a4365d5cfc237180c0e054d3ba902cc8",
+      "frames": 1323000,
+      "sample_rate": 44100
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400-wavs-sdkfix/k3/audio/1879185_deg6_vae.wav",
+      "sha256": "75d6951662fc57e5914577e743b029c1036850ea0bdcfb4230081b52e36cc2f1",
+      "frames": 1320960,
+      "sample_rate": 44100
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400-wavs-sdkfix/k3/audio/1879185_deg6_sonicmaster.wav",
+      "sha256": "f993bccccdc36472359961cf24da0424392daf761f33eb0e10085e66c61296b8",
+      "frames": 1320960,
+      "sample_rate": 44100
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/run1400-wavs-sdkfix/k3/audio/1879185_deg6_clean.wav",
+      "sha256": "550694ac952f7740e544d07e00b05fc014b0ff0b3217209994b7b1629ff062de",
+      "frames": 1323000,
+      "sample_rate": 44100
+    }
+  ]
+}

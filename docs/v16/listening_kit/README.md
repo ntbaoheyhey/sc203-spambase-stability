@@ -1,0 +1,42 @@
+# Bộ nghe v16 — đang chuẩn bị, chưa sẵn thu điểm
+
+Chưa có audio B1 được phép dựng theo các chốt hiện hành. Không thay B1 bằng bản sao X/S hoặc gọi bộ v15 là bộ v16 đã hoàn tất. Bản v15 đã giao giữ nguyên. Người dùng tự tuyển và tổ chức nghe; agent không liên hệ ai.
+
+## Phạm vi đã khóa
+
+Giữ 24 nguồn chính và 2 nguồn huấn luyện của v15, thuộc official train, không dùng các nguồn này để huấn luyện/chọn phương pháp trong v16. Thêm một block thăm dò riêng gồm bảy mẫu official test đã nghe có chủ đích: `1283374_deg2`, `792131_deg2`, `1577531_deg1`, `1909745_deg6`, `1640646_deg6`, `1811880_deg5`, `1115233_deg5`. Bảy mẫu này đã được một người nghe nhận xét trước, nên không gộp thành tập nghe xác nhận ngẫu nhiên mới.
+
+Thêm B1-0 theo lựa chọn mặc định đã ghi trước khi có metric trong `PREREG_v16_B1.md`. Không chọn B1-0 hay B1-C dựa vào điểm test. Nếu bổ sung B1-C để nghe thăm dò, phải ghi thành phiên bản/protocol riêng trước khi có điểm người nghe và giữ đủ các điều kiện, không chọn lại mẫu theo kết quả.
+
+Với 26 mục cũ, giữ hidden reference, anchor, X, S, FixedBlend và Loudness_DSP rồi thêm B1-0. Hai control cũ trùng X sau cân loudness vẫn được giữ và giải thích trong tài liệu quản trị. PRE-COMP không tồn tại, nên không thêm điều kiện giả. Tên hệ thống được thay bằng mã mù, mapping lưu ngoài thư mục phục vụ web.
+
+## Audio và khác biệt thiết bị
+
+V của 26 mục cũ được chuẩn bị bằng đúng VAE posterior mode trên CPU float32, cùng checkpoint/input với S của bộ v15. S cũ dùng transformer CPU autocast float16; đây không phải output T4 float32 của run1400. Bảy mẫu run1400 dùng đúng X/V/S GPU đã kiểm hash. Phân tích phải giữ hai block và thông tin thiết bị riêng, không quy khác biệt giữa block cho riêng phương pháp.
+
+Trong bản v16, nguồn X/V/S dùng cho công thức B1 phải được quy về cùng support 1,320,960 frames và cùng clamp→PCM16 trước phép chuyển phổ; không trộn S đã cân loudness với V thô. V float chưa clamp được giữ riêng để audit. B1 chỉ được render sau khi các chốt kỹ thuật cho phép. Việc chuẩn bị V trước đó không mở chốt và không tạo kết quả phương pháp.
+
+Lấy giây 10–20 cho mọi điều kiện, fade 10 ms, sau đó cân từng điều kiện về -23 LUFS. Nếu bất kỳ điều kiện nào vượt true peak xấp xỉ -1 dBFS (oversampling 4), áp cùng attenuation bổ sung cho mọi điều kiện của mục đó. Không limiter hoặc nén mới. Xuất PCM24 nghe như v15; reference hiện và hidden reference phải cùng bytes. Phép cân loudness chỉ dùng cho nghe, không dùng tính metric của phương pháp; nó không đánh giá khả năng sửa level tuyệt đối.
+
+## Hai câu bổ sung cho mỗi mục
+
+Giữ điểm chất lượng/độ giống reference 0–100 như bộ cũ. Thêm hai câu với mã điều kiện mù, cho phép không áp dụng hoặc không đánh giá được:
+
+1. **Giọng hát có bị gãy, vỡ hoặc xuất hiện âm lạ không?** Chấm mức lỗi từng điều kiện từ 0 (không nhận thấy) đến 100 (rất rõ). Nếu không có giọng hát, chọn “Không có giọng hát”. Không coi thiếu giọng hát là lỗi bằng 0.
+2. **Tiếng gõ/trống có rõ nét so với Reference không?** Chấm từng điều kiện từ 0 (rất nhòe) đến 100 (rõ nét như Reference). Nếu không có tiếng gõ/trống, chọn “Không có tiếng gõ/trống”. Không bắt buộc xếp hạng khác nhau khi không nghe ra khác biệt.
+
+Hai câu là kết quả bổ sung, không tự cộng thành chỉ số chất lượng mới và không thay bảy tiêu chí metric đã khóa. Thời lượng và mức mệt của phiên cần pilot thật; không coi QA synthetic là xác minh tính dễ sử dụng.
+
+## Điều kiện để gọi là sẵn sàng
+
+- Đủ manifest X/V/S và B1, hash/nguồn/split rõ; mọi output cùng thời lượng, stereo và sample rate, không NaN.
+- Kiểm loudness/true peak sau export, hidden reference bằng reference, không sai mapping mù; không đưa mapping vào web public.
+- Chạy cả cấu hình Việt/Anh, nghe phát mọi loại điều kiện, thử xuất/đọc điểm cho cả hai câu mới và lựa chọn không áp dụng.
+- QA phân tích synthetic tách dữ liệu người nghe thật; số nguồn/người nghe không bị thay bằng số rating độc lập.
+- Có `delivery-qa.json` PASS cho chính phiên bản v16. Hiện chưa có receipt này; A15 chưa hoàn tất.
+
+Nguồn: báo cáo `OBSERVATIONS_REPRODUCE_SONICMASTER.md` của teammate, mục 8; `docs/v15/listening_kit/README.md`; selection và inference receipts trong `outputs/v15_20261107T234821Z/listening/`; các receipt mới trong `outputs/v16_20261108T162135Z/listening-vae-roundtrip/`.
+
+## Kiểm tra chuẩn bị đã hoàn tất
+
+26 VAE roundtrip CPU và bản xuất clamp→PCM16 đã được kiểm lại, giữ bản float gốc. Giao diện supplementary Việt/Anh đạt25/25kiểm tra trình duyệt và2/2kiểm tra đọc dữ liệu xuất; hai ảnh toàn trang đã xem, không mất chữ hoặc chồng điều khiển. Trả lời không áp dụng được giữ `null`, không đổi thành0. Đây là **synthetic QA**, không có B1 thật và không có phiên người nghe. A15vẫn chưa hoàn tất; không phát hành fixture này để thu điểm. Evidence: `outputs/v16_20261108T162135Z/listening-ui-test-typed-scores-layout/`, `listening-roundtrip-verification-v2/`, `checkpoint-listening-ui/listening-visual-review.json`.

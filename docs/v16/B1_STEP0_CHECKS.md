@@ -47,3 +47,9 @@ A fixed, clean-free correction advanced V by the original mono X–V lag and S b
 ## Controlled CPU-dispatch checks (2026-11-08T18:57Z)
 
 The local Linux x86 image used OpenBLAS Haswell with one thread. Keeping NumPy AVX2/FMA3 gave139/150 KL failures; disabling those features gave137/150. Both retained0/150 SSIM failures. Maximum KL×1000 absolute errors were0.00018274784 and0.00018239021. These controls did not resolve the gate. The baseline result remains a numerical-provenance blocker; neither replacement arithmetic nor a relaxed tolerance is adopted. Evidence: `parity-dispatch-haswell-v2/result.json` and `parity-dispatch-haswell-scalar-v2/result.json` under the current output directory.
+
+## Known-operator validation diagnostic (2026-11-08T19:21Z)
+
+Pinned official-val parameters and the upstream generator identify21 stable shelf/xband EQ operators. Synthetic inverse-identity checks pass42/42. Two synthetic forward checks have correlation lag outside±1 despite no inserted delay line. On the21 real validation V/S pairs, the known inverse-EQ phase reduces coherent phase error in33/42 channels, including8/8 channels of the4flagged files. For those8channels, median error is0.4488rad relative to zero phase and0.1503rad relative to inverse EQ. No clean waveform was read in the real V/S phase comparison. This supports an effect-phase explanation for some lag flags; it does not identify every physical delay, justify a correction, or clear the registered gate. All audio remains unshifted.
+
+Evidence: `operator-provenance-val/result.json`, `operator-source-audit/result.json`, `alignment-eq-phase-val/{records,result}.json` under the current output directory. A separate `PROPOSED_GATE_AMENDMENT.md` is pending explicit user review and is **not active**.
