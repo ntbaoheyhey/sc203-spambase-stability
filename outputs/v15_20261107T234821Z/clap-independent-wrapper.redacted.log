@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<WORKTREE><RUNTIME_PATH>", line 146, in <module>
+    main()
+  File "<WORKTREE><RUNTIME_PATH>", line 94, in main
+    model, extractor, coverage = load_hf(checkpoint)
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "<WORKTREE><RUNTIME_PATH>", line 51, in load_hf
+    assert all(k.startswith(allowed_unused) for k in unused), unused
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['audio_model.audio_encoder.head.bias', 'audio_model.audio_encoder.head.weight', 'audio_model.audio_encoder.layers.0.blocks.1.attn_mask', 'audio_model.audio_encoder.layers.1.blocks.1.attn_mask', 'audio_model.audio_encoder.layers.2.blocks.1.attn_mask', 'audio_model.audio_encoder.layers.2.blocks.11.attn_mask', 'audio_model.audio_encoder.layers.2.blocks.3.attn_mask', 'audio_model.audio_encoder.layers.2.blocks.5.attn_mask', 'audio_model.audio_encoder.layers.2.blocks.7.attn_mask', 'audio_model.audio_encoder.layers.2.blocks.9.attn_mask', 'audio_model.audio_encoder.logmel_extractor.melW', 'audio_model.audio_encoder.spectrogram_extractor.stft.conv_imag.weight', 'audio_model.audio_encoder.spectrogram_extractor.stft.conv_real.weight', 'audio_model.audio_encoder.tscam_conv.bias', 'audio_model.audio_encoder.tscam_conv.weight']

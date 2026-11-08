@@ -1,0 +1,322 @@
+{
+  "utc": "2026-11-08T00:55:11.703332+00:00",
+  "new_fulltext_count": 21,
+  "year_2024_2026_count": 21,
+  "sources": [
+    {
+      "id": "2602.23958",
+      "year": 2026,
+      "title": "An Empirical Analysis of Task-Induced Encoder Biasin Fréchet Audio Distance",
+      "url": "https://arxiv.org/html/2602.23958",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/fulltext/2602.23958.json",
+        "sha256": "cfb152af899e25200f47001d34d24d1dce9190c03f43ee2db4cd6f1deef33c7b"
+      },
+      "sections_read": "Abstract, §4.5 và Conclusion",
+      "review_vi": "FAD giữ các bất biến do nhiệm vụ huấn luyện encoder; các trục fidelity, nội dung và cấu trúc có điểm mù khác nhau. Áp dụng báo rõ encoder và phạm vi; không ghép trọng số sau khi nhìn kết quả.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2601.19702",
+      "year": 2026,
+      "title": "SAM Audio Judge: A Unified Multimodal Framework for Perceptual Evaluation of Audio Separation",
+      "url": "https://arxiv.org/html/2601.19702",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/fulltext/2601.19702.json",
+        "sha256": "e9bc02e125814a594df38e4a4c31bb09ad43d53748594b34bc5e08797feaa93d"
+      },
+      "sections_read": "Abstract và §V Conclusions",
+      "review_vi": "SAJ học đánh giá separation theo prompt và phán đoán người nghe. Đây là hướng meta-evaluation có giám sát; chưa chứng minh tính hợp lệ cho stereo mastering hoặc thay PQ trong khóa hiện tại.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2507.06917",
+      "year": 2025,
+      "title": "Musical Source Separation Bake-Off: Comparing Objective Metrics with Human Perception",
+      "url": "https://arxiv.org/html/2507.06917",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/fulltext/2507.06917.json",
+        "sha256": "409949af923cf977ea4c17a16a310eb0d86aac5709f71e7c3d53b4a3a713f6f8"
+      },
+      "sections_read": "Abstract, §4.4 và Conclusion",
+      "review_vi": "Bake-Off đối chiếu metric với nghe trên MUSDB18. Độ tương quan của FAD phụ thuộc stem và encoder, riêng vocal không có tương quan dương trong các embedding khảo sát. Cần tách kết quả theo domain, không đồng nhất điểm fidelity với sở thích.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2409.08514",
+      "year": 2024,
+      "title": "Apollo: Band-sequence Modeling for High-Quality Audio Restoration",
+      "url": "https://arxiv.org/html/2409.08514",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/fulltext/2409.08514.json",
+        "sha256": "ff8fe73173e20b7c202a09f35a3e218244eb5eda7d1cfb205550c06c5ff04d87"
+      },
+      "sections_read": "Abstract, §III-C, §IV và §V",
+      "review_vi": "Apollo dùng band split, giao tiếp giữa dải và tái dựng cho nhạc nén codec. Có benchmark CPU, nhưng đoạn ngắn trong bài không chứng minh tốc độ full-file trên Mac; tác vụ EQ/dynamics của ta là chuyển miền. Chọn bằng license/checkpoint trước metric, không tune.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2610.00607",
+      "year": 2026,
+      "title": "End-to-End Historical Music Restoration in Latent Space",
+      "url": "https://arxiv.org/html/2610.00607",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/fulltext/2610.00607.json",
+        "sha256": "526dcc820348fddd8dd3e3adb5385cf904401f840a138fcf9ab457fd536b1c0f"
+      },
+      "sections_read": "Abstract, §2.3, §3.2, §4 và Conclusion",
+      "review_vi": "SAMECFM dùng latent flow và suy giảm lịch sử tổng hợp, giới hạn nhạc cổ điển không vocal. Bài báo tách chất lượng với bảo toàn đầu vào; điều này ủng hộ hai trục đánh giá, không chứng minh frontier của riêng metric ta.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2508.02391",
+      "year": 2025,
+      "title": "Inference-time Scaling for Diffusion-based Audio Super-resolution",
+      "url": "https://arxiv.org/html/2508.02391",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/fulltext/2508.02391.json",
+        "sha256": "864b8ba1cc488f310ea7787e8124d16a27e62a1368d6d91ca2343f69df79ca18"
+      },
+      "sections_read": "Abstract, §4.3 (Verifier Hacking) và Conclusion",
+      "review_vi": "Tìm kiếm lúc inference có thể tăng điểm verifier nhưng làm xấu thuộc tính khác; có baseline đầu vào độ phân giải thấp. M3/M2 cần kiểm fidelity và cảm nhận riêng. Không tăng budget hoặc đổi verifier trong vòng đã khóa.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2410.17589",
+      "year": 2024,
+      "title": "Challenge on Sound Scene Synthesis: Evaluating Text-to-Audio Generation",
+      "url": "https://arxiv.org/html/2410.17589",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/fulltext/2410.17589.json",
+        "sha256": "1082e636f78dd4bdea24e25ac346dbe484e0e09c0061f41e4a73c0dc5e14df60"
+      },
+      "sections_read": "Abstract và §6 Conclusion",
+      "review_vi": "DCASE sound-scene synthesis dùng FAD-P cùng phán đoán người nghe và thấy tương quan thuận trong tác vụ đó. Là bằng chứng đối trọng: metric không luôn vô dụng; validity gắn tác vụ, encoder và thuộc tính được hỏi.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "cadenza2026",
+      "year": 2026,
+      "title": "The First Cadenza Challenge: Perceptual Evaluation of Machine Learning Systems to Improve Audio Quality of Popular Music for Those with Hearing Loss - PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858752/",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/fulltext/cadenza2026.json",
+        "sha256": "50a1145c0f5f4323ba9fc778a6e395118fce7a1fb03c34f5a734f1c306afefa4"
+      },
+      "sections_read": "Abstract và Discussion",
+      "review_vi": "Cadenza đánh giá nhạc cho người nghe suy giảm thính lực; có hệ thống E021 “do nothing”, không có entrant vượt baseline về chất lượng tổng thể. Đây là tiền lệ identity baseline cần dẫn, không phải phát hiện mới của SC203 hay phép ngoại suy sang người nghe bình thường.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "mistuning2024",
+      "year": 2024,
+      "title": "Mistuning perception in music is asymmetric and relies on both beats and inharmonicity | Communications Psychology",
+      "url": "https://www.nature.com/articles/s44271-024-00141-1",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/fulltext/mistuning2024.json",
+        "sha256": "faa7df08301c4a93af71d3d40a2b43e907ed6f7804932488480ea196c1948a27"
+      },
+      "sections_read": "Abstract và Discussion",
+      "review_vi": "Thao tác beats và inharmonicity cho thấy nhiều tín hiệu ảnh hưởng nhận biết sai cao độ, khác nhau giữa người nghe. Áp dụng cảnh báo một scalar không bao quát cảm nhận; nghiên cứu không kiểm restoration hoặc mel-SSIM của ta.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "dcase2025-impressions",
+      "year": 2025,
+      "title": "A Revisit of Audio Evaluation Through Human Impressions: Defining and Modeling a Multidimensional Perceptual Task",
+      "url": "https://dcase.community/documents/workshop2025/proceedings/DCASE2025Workshop_Nishijima_49.pdf",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/fulltext/dcase2025-impressions.json",
+        "sha256": "c1ae834c35dea0db1a6407db5d1c13b5f17a7fe000f77f14390a3c6e935536c7"
+      },
+      "sections_read": "Abstract, §6 và §7",
+      "review_vi": "Nishijima, Saito và Minematsu mô hình hóa năm chiều ấn tượng của âm thanh môi trường. Điểm cực trị ít dữ liệu và domain đơn sự kiện là giới hạn; không coi một predictor pleasantness là chất lượng nhạc tổng quát.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "dafx25-metrics",
+      "year": 2025,
+      "title": "Evaluating the Performance of Objective Audio Quality Metrics in Response to Common Audio Degradations",
+      "url": "https://dafx25.dii.univpm.it/wp-content/uploads/2025/09/DAFx25_paper_5.pdf",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/additions/dafx25-metrics.json",
+        "sha256": "bf6d8d3005501ec122949ee19c6569524e8855bc64116c6cfb42ad8e11563e7e"
+      },
+      "sections_read": "Abstract, §3 Discussion và §4 Conclusion",
+      "review_vi": "He, Williams và Fazenda kiểm độ nhạy cùng độ ổn định của PEAQ, PEMO-Q, ViSQOL và HAAQI trước suy giảm. Hai tính chất khác nhau; ít thay đổi có thể là ổn định hoặc không nhạy. Không dùng nghiên cứu này để đổi metric sau kết quả.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "versa2025",
+      "year": 2025,
+      "title": "VERSA: A Versatile Evaluation Toolkit for Speech, Audio, and Music",
+      "url": "https://aclanthology.org/2025.naacl-demo.19.pdf",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/additions/versa2025.json",
+        "sha256": "cfe8385d89d0875e7c3fab713ebde9469ddf3c524b267358b35aef8ef755fd00"
+      },
+      "sections_read": "Abstract, §4 Demonstration, §5 và §6",
+      "review_vi": "Shi và cộng sự cung cấp VERSA để thống nhất cấu hình metric trên speech/audio/music. Hữu ích cho tái lập và ghi phiên bản; có nhiều metric không tự tạo validity, và dùng toolkit khác không mặc nhiên là kiểm implementation độc lập.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "power2026",
+      "year": 2026,
+      "title": "The Relation Between Sustained Listening Under Difficult Conditions and Behavioral, Subjective, and Physiological Indicators of Fatigue",
+      "url": "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/3315cdc4-d6e9-4a95-8e5c-d59a8c247f22/content",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/additions/power2026.json",
+        "sha256": "873a2b8d4942611499c31cad09b14781c4121f880ced86573731a9f25f227156"
+      },
+      "sections_read": "Abstract, Methods (Statistical Analysis và power)",
+      "review_vi": "Strasser, Brand và Rennies nghiên cứu listening effort/fatigue, báo power ban đầu bằng G*Power rồi mô phỏng mixedpower bổ sung sau phản biện. Phân biệt planning trước với sensitivity sau; không chuyển N hoặc effect của speech sang bộ nghe nhạc.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2607.03806",
+      "year": 2026,
+      "title": "Probing Low-Level Acoustic Attribute Encoding in CLAP Audio Embeddings",
+      "url": "https://arxiv.org/html/2607.03806",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/citers/2607.03806.json",
+        "sha256": "4f3c0478643ca258d4d323c7ff7ffd6c4becda4fc0a268b27ed674685500cafc"
+      },
+      "sections_read": "§3.1, §4.2 và Conclusion",
+      "review_vi": "Probe CLAP cho thấy loudness, reverberation và spectral content có mức tuyến tính khác nhau và phụ thuộc domain. SonicMaster được dùng làm dataset với split theo bài. Là căn cứ kiểm gain/no-op, không chứng minh CLAP là thước đo cảm nhận hoàn chỉnh.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2607.19605",
+      "year": 2026,
+      "title": "RIME: Enabling Large-Scale Agentic Music Post-Production",
+      "url": "https://arxiv.org/html/2607.19605",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/citers/2607.19605.json",
+        "sha256": "5b4d3123b1de22d36363fdf587ec701f3658790daa18a01928b06664528a0995"
+      },
+      "sections_read": "Abstract, §2 và §6 Conclusion",
+      "review_vi": "RIME/POEMS tạo instruction-edit data theo operator và chuỗi xử lý có ràng buộc. Tác giả nêu metric chỉ là proxy cho tính hữu ích sáng tạo. Phân biệt thực hiện ý định chỉnh sửa với khôi phục một target duy nhất.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2601.14356",
+      "year": 2026,
+      "title": "Single-Step Controllable Music Bandwidth extension with Flow Matching",
+      "url": "https://arxiv.org/html/2601.14356",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/citation-audit/2601.14356.json",
+        "sha256": "0402887e80da3b70638f5f9b9ccb336cf6be181de61265f7e4f1c29f50804cce"
+      },
+      "sections_read": "Abstract, §1 và §4 Conclusion",
+      "review_vi": "Flow matching một bước được điều khiển bằng Dynamic Spectral Contour cho bandwidth extension. Trích SonicMaster ở phần nền; không là tái lập trên cohort ta và không mở rộng thành mô hình sửa mọi suy giảm.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2603.04032",
+      "year": 2026,
+      "title": "Multi-Stage Music Source Restoration with BandSplit-RoFormer Separation and HiFi++ GAN",
+      "url": "https://arxiv.org/html/2603.04032",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/citation-audit/2603.04032.json",
+        "sha256": "7a10064ab8323750dff014bb33a277c8de7c495a7e4b04ac2b2c31ac2c8cec7d"
+      },
+      "sections_read": "Abstract, phần huấn luyện và §3 Results and Limitations",
+      "review_vi": "CP-JKU ghép BandSplit-RoFormer với HiFi++ generalist rồi expert theo nhạc cụ; SonicMasterDataset dùng cho huấn luyện restorer. Đây là separation cộng restoration và có huấn luyện mới, không là baseline drop-in không tune của WS4.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2603.09556",
+      "year": 2026,
+      "title": "ALARM: Audio–Language Alignment for Reasoning Models",
+      "url": "https://arxiv.org/html/2603.09556",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/citation-audit/2603.09556.json",
+        "sha256": "82c26060df12aabf2c1724b31c335bd721f8af15312d3bc91713c5be23573ce1"
+      },
+      "sections_read": "Abstract, danh mục dữ liệu, §4.3 và §5",
+      "review_vi": "ALARM ghép audio encoder vào reasoning LLM, sử dụng SonicMaster trong dữ liệu nhạc. Bài trích dẫn dataset, không kiểm chất lượng restoration; tránh đếm citation này như xác nhận hiệu quả mô hình.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2603.16926",
+      "year": 2026,
+      "title": "Music Source Restoration with Ensemble Separationand Targeted Reconstruction",
+      "url": "https://arxiv.org/html/2603.16926",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/citation-audit/2603.16926.json",
+        "sha256": "2f16f8b24deb0c9594a648b18ad7c4f86837c1fe4fde6ffbd736e3e9d478fdbf"
+      },
+      "sections_read": "Abstract và §1 Introduction",
+      "review_vi": "Ensemble separation rồi BSRNN reconstruction hướng tới stem sạch trong MSR. Bài phân biệt restoration mixture với phục hồi stem. Không dùng số benchmark khác để so trực tiếp SonicMaster trên validation64.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2606.01686",
+      "year": 2026,
+      "title": "HAIM: Human-AI Music Datasets for AI Music Production Tracking Benchmark",
+      "url": "https://arxiv.org/html/2606.01686",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/citation-audit/2606.01686.json",
+        "sha256": "63ba3e5801fb1575793fe09f45bab000f09b617cfdcf80e7fc063eeab3cad595"
+      },
+      "sections_read": "Abstract và §3.2",
+      "review_vi": "HAIM theo dõi can thiệp AI qua các giai đoạn production; dùng SonicMaster để mastering nhạc người tạo. Là ứng dụng downstream, không là nghe mù xác nhận chất lượng khôi phục.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    },
+    {
+      "id": "2609.39963",
+      "year": 2026,
+      "title": "Diptych: Scoped, AI-Interpreted Comparison for Reference Listening in Music Production",
+      "url": "https://arxiv.org/html/2609.39963",
+      "receipt": {
+        "path": "outputs/v15_20261107T234821Z/literature/citation-audit/2609.39963.json",
+        "sha256": "34a756eb7951150323cfdeab12422263f7bb9ab5f8f3f4324f385de7423b26d8"
+      },
+      "sections_read": "Abstract và §2.1/citation context",
+      "review_vi": "DipTych cho người dùng chọn phạm vi so sánh và xem bằng chứng âm thanh; tránh nhận xét AI vượt quá chứng cứ. Liên quan cách trình bày dashboard và claim, không phải mô hình phục hồi thứ hai.",
+      "fulltext_hash_verified": true,
+      "read_all_pages": false,
+      "new_vs_v12_v14": true
+    }
+  ]
+}

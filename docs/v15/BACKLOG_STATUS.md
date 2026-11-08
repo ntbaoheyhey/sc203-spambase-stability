@@ -1,19 +1,19 @@
-# Backlog v15 — đang thực hiện
+# Backlog v15 — chưa Final Z
 
-DONE chỉ cho mục đã có bằng chứng; BLOCKED cần receipt cụ thể. Bảng này chưa phải Final Z.
+DONE có receipt; BLOCKED không đồng nghĩa acceptance PASS. Cập nhật: 2026-11-08T01:02:18.280042+00:00.
 
-| Thứ tự | Mục | Trạng thái | Bằng chứng / bước kế tiếp |
+| Thứ tự | Mục | Trạng thái | Bằng chứng / bước tiếp theo |
 |---|---|---|---|
-| 1 | WS0 + PREREG_v15 | IN_PROGRESS | run-gate, protected-package; chờ commit và reminder |
-| 2 | WS1 s1 reconcile | TODO | listowner, dựng traceback offline, fix/mock |
-| 3 | WS2 s2 | TODO | private local archive upload qua lquangnhtt đã được phép |
-| 4 | WS3 CPU CLAPv2 | TODO | sau preregcommit |
-| 5 | WS5.1–5.2 | TODO | roster fresh, license, inference |
-| 6 | WS2 s1 / R2-alt | PENDING_RECONCILIATION | không create mới/MPScast dưới quyền trống |
-| 7 | WS4 | TODO | nghiên cứu5nguồn, chọn<=2, chạy64 |
-| 8 | WS6 | TODO | oracle-bandK4/8/16 |
-| 9 | WS5.3–5.4 | TODO | listeningkit, syntheticQA, pilotpower |
-| 10 | WS8 | TODO | addendum riêng trước21:00VN08/11 |
-| 11 | WS2 analysis / P1-full / freeze | WAITING_R2 | không test83 trướcfreeze |
-| 12 | WS7 | TODO | >=15fulltextmới,roadmap,venues |
-| 13 | Final Z | WAITING_DEADLINE | sau07:00VN09/11 hoặcSTOP |
+| 1 | WS0 + PREREG | DONE | run-gate; commit3267680; resume-audit; reminder cần successor đúng deadline |
+| 2 | WS1 s1 reconcile | DONE_WITH_LIMITATION | s1-reconcile/outcome.json; traceback là tái hiện, không phải bản gốc |
+| 3 | WS2 s2 | BLOCKED | new-private-s2/verify-result.json:403; không retry/submission |
+| 4 | WS3 FAD-CLAPv2 | DONE | CLAP_V2.md, core/F1 đủ, independentHF PASS |
+| 5 | WS5.1–5.2 | IN_PROGRESS | identity PASS26; SonicMaster CPU active; cần package/loudness QA |
+| 6 | WS2 s1/R2-alt | BLOCKED | s1 outcome; r2-alt decision; hai quyền trống |
+| 7 | WS4 | IN_PROGRESS | DSP64 xong; Apollo đang chạy; còn statistics/report |
+| 8 | WS6 | DONE | BAND_ORACLE_VALIDATION.md; statistics-band/result.json |
+| 9 | WS5.3–5.4 | IN_PROGRESS | Backend/schema/VI-EN/consent/power/synthetic QA xong; còn browser/delivery QA |
+| 10 | WS8 | TODO | Addendum riêng và QA/push trước21:00VN08/11 |
+| 11 | WS2 analysis/P1/freeze | BLOCKED | REPRODUCTION_REPORT.md; thiếuR2, không freeze/test83 |
+| 12 | WS7 | DONE | 21 nguồn mới; LIT_REVIEW, CITATION_AUDIT, PAPER_ROADMAP; CFP2027 chưa truy cập được |
+| 13 | Final Z | WAITING_DEADLINE | Sau07:00VN09/11 hoặc STOP thật |

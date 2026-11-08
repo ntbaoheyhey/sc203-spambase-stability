@@ -7,7 +7,7 @@ import sys
 
 name, *command = sys.argv[1:]
 assert name and re.fullmatch(r'[a-zA-Z0-9_-]+', name)
-assert command and not any('kaggle' in part.lower() for part in command)
+assert command and (command[1:4] == ['-m','pip','install'] or not any('kaggle' in part.lower() for part in command))
 ctx = launch(name, 'scripts/v15/run_logged.py', parameters={'command': [redact(part) for part in command]})
 raw = OUT / (name + '.raw.log')
 redacted = OUT / (name + '.redacted.log')

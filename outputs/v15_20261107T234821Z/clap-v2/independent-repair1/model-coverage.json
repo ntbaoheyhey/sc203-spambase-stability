@@ -1,0 +1,167 @@
+{
+  "implementation": "transformers.ClapAudioModelWithProjection",
+  "version": "4.44.0",
+  "conversion_sha256": "16a1e85406172337d463ddf8d9acf0966f737d23fb41d4bca7ebbd43a444fcae",
+  "audio_tensors_original": 291,
+  "loaded_tensors": 348,
+  "unused_tensors": [
+    "audio_model.audio_encoder.head.bias",
+    "audio_model.audio_encoder.head.weight",
+    "audio_model.audio_encoder.layers.0.blocks.1.attn_mask",
+    "audio_model.audio_encoder.layers.1.blocks.1.attn_mask",
+    "audio_model.audio_encoder.layers.2.blocks.1.attn_mask",
+    "audio_model.audio_encoder.layers.2.blocks.11.attn_mask",
+    "audio_model.audio_encoder.layers.2.blocks.3.attn_mask",
+    "audio_model.audio_encoder.layers.2.blocks.5.attn_mask",
+    "audio_model.audio_encoder.layers.2.blocks.7.attn_mask",
+    "audio_model.audio_encoder.layers.2.blocks.9.attn_mask",
+    "audio_model.audio_encoder.logmel_extractor.melW",
+    "audio_model.audio_encoder.spectrogram_extractor.stft.conv_imag.weight",
+    "audio_model.audio_encoder.spectrogram_extractor.stft.conv_real.weight",
+    "audio_model.audio_encoder.tscam_conv.bias",
+    "audio_model.audio_encoder.tscam_conv.weight"
+  ],
+  "strict_state_dict": true,
+  "attention_masks": [
+    {
+      "tensor": "audio_model.audio_encoder.layers.0.blocks.1.attn_mask",
+      "regenerated_exact": true
+    },
+    {
+      "tensor": "audio_model.audio_encoder.layers.1.blocks.1.attn_mask",
+      "regenerated_exact": true
+    },
+    {
+      "tensor": "audio_model.audio_encoder.layers.2.blocks.1.attn_mask",
+      "regenerated_exact": true
+    },
+    {
+      "tensor": "audio_model.audio_encoder.layers.2.blocks.11.attn_mask",
+      "regenerated_exact": true
+    },
+    {
+      "tensor": "audio_model.audio_encoder.layers.2.blocks.3.attn_mask",
+      "regenerated_exact": true
+    },
+    {
+      "tensor": "audio_model.audio_encoder.layers.2.blocks.5.attn_mask",
+      "regenerated_exact": true
+    },
+    {
+      "tensor": "audio_model.audio_encoder.layers.2.blocks.7.attn_mask",
+      "regenerated_exact": true
+    },
+    {
+      "tensor": "audio_model.audio_encoder.layers.2.blocks.9.attn_mask",
+      "regenerated_exact": true
+    }
+  ],
+  "exact_tensor_copy": true,
+  "frontend": "ClapFeatureExtractor independent NumPy STFT/Slaney mel",
+  "frequency_min": 50,
+  "frequency_max": 14000,
+  "config": {
+    "return_dict": true,
+    "output_hidden_states": false,
+    "output_attentions": false,
+    "torchscript": false,
+    "torch_dtype": null,
+    "use_bfloat16": false,
+    "tf_legacy_loss": false,
+    "pruned_heads": {},
+    "tie_word_embeddings": true,
+    "chunk_size_feed_forward": 0,
+    "is_encoder_decoder": false,
+    "is_decoder": false,
+    "cross_attention_hidden_size": null,
+    "add_cross_attention": false,
+    "tie_encoder_decoder": false,
+    "max_length": 20,
+    "min_length": 0,
+    "do_sample": false,
+    "early_stopping": false,
+    "num_beams": 1,
+    "num_beam_groups": 1,
+    "diversity_penalty": 0.0,
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0,
+    "typical_p": 1.0,
+    "repetition_penalty": 1.0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "encoder_no_repeat_ngram_size": 0,
+    "bad_words_ids": null,
+    "num_return_sequences": 1,
+    "output_scores": false,
+    "return_dict_in_generate": false,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": false,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "architectures": null,
+    "finetuning_task": null,
+    "id2label": {
+      "0": "LABEL_0",
+      "1": "LABEL_1"
+    },
+    "label2id": {
+      "LABEL_0": 0,
+      "LABEL_1": 1
+    },
+    "tokenizer_class": null,
+    "prefix": null,
+    "bos_token_id": null,
+    "pad_token_id": null,
+    "eos_token_id": null,
+    "sep_token_id": null,
+    "decoder_start_token_id": null,
+    "task_specific_params": null,
+    "problem_type": null,
+    "_name_or_path": "",
+    "transformers_version": "4.44.0",
+    "window_size": 8,
+    "num_mel_bins": 64,
+    "spec_size": 256,
+    "patch_size": 4,
+    "patch_stride": [
+      4,
+      4
+    ],
+    "num_classes": 527,
+    "hidden_size": 1024,
+    "depths": [
+      2,
+      2,
+      12,
+      2
+    ],
+    "num_hidden_layers": 4,
+    "num_attention_heads": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "enable_fusion": false,
+    "fusion_type": null,
+    "hidden_act": "gelu",
+    "hidden_dropout_prob": 0.1,
+    "projection_dim": 512,
+    "flatten_patch_embeds": true,
+    "patch_embeds_hidden_size": 128,
+    "enable_patch_layer_norm": true,
+    "drop_path_rate": 0.0,
+    "attention_probs_dropout_prob": 0.0,
+    "qkv_bias": true,
+    "mlp_ratio": 4.0,
+    "patch_embed_input_channels": 1,
+    "aff_block_r": 4,
+    "layer_norm_eps": 1e-05,
+    "initializer_factor": 1.0,
+    "projection_hidden_act": "relu",
+    "model_type": "clap_audio_model"
+  }
+}
