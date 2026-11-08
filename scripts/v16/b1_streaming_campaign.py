@@ -41,7 +41,7 @@ class StreamingCampaign:
         if hash_value(self.engine.renderer.rows)!=self.binding['manifest_sha256']:
             raise RuntimeError('Campaign manifest changed')
 
-    def advance(self,maximum_samples=1):
+    def advance(self,maximum_samples=1,*,before_sample=None,after_sample=None):
         self.verify()
         if type(maximum_samples) is not int or maximum_samples<1:
             raise ValueError('A positive sample limit is required')
@@ -52,6 +52,10 @@ class StreamingCampaign:
             if path.exists():
                 self._sample(row,read(path))
                 continue
+            # A whole batch traverses already completed records once. The
+            # controller still checks gates/capacity before each new sample.
+            if before_sample is not None:
+                before_sample(sid)
             # Granular renderer/scorer intents govern uncertain actual calls.
             # An absent campaign-level result alone never authorizes rescoring.
             sample=self.engine.sample(sid)
@@ -60,6 +64,10 @@ class StreamingCampaign:
             record=dict(sample_id=sid,source_id=row['source_id'],sample=pin,
                 binding_sha256=hash_value(self.binding))
             self._sample(row,record);atomic_json(path,record);completed.append(sid)
+            # The durable record precedes notification. An interrupted callback
+            # cannot make this completed sample eligible for rescoring.
+            if after_sample is not None:
+                after_sample(sid)
             if len(completed)==maximum_samples:break
         return completed
 
