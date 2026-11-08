@@ -1,6 +1,6 @@
 # Bàn giao v16 — đang tiếp tục
 
-UTC 2026-11-08T19:50:43.046883+00:00. Branch research-v5-panel. STOP không tồn tại. D1 2026-11-09 00:30Z; Final Z 13:00Z. Chưa phải Final Z.
+UTC 2026-11-08T20:06:12.819607+00:00. Branch research-v5-panel. STOP không tồn tại. D1 2026-11-09 00:30Z; Final Z 13:00Z. Chưa phải Final Z.
 
 ## Verified
 
@@ -38,7 +38,7 @@ B1cancellation, PQgain, novelty, phép sửaalignment đều chưa được ch�
 
 ## Exact next steps
 
-1. Commit/push checkpoint-listening-ui; update PR4body via CLI if connector remains unavailable, verify draft/private/head after the write.
+1. Checkpoint-listening-ui đã push tại c39ce242, remote FETCH_HEAD/PR4 head đã đối chiếu. Tiếp tục commit/push checkpoint-b1-support đang chuẩn bị; verify draft/private/head sau ghi.
 2. Continue numeric-provenance diagnosis on fixed baselines and timing/phase diagnostics on official val. Preserve original FAILs; no B1 scoring or selection until gates pass or explicit amendment approval arrives.
 3. If amendment approved: archive the exact user authorization, commit the amendment before any new-branch metric; implement canonical common-support baseline/comparator evaluation, retaining original reproduction tables.
 4. Otherwise continue independent implementation: prospective WS5 source-fold/search specification, end-to-end synthetic scoring/statistics/target-guard checks, listening packaging infrastructure. Do not run real B1 selection or training.
@@ -46,3 +46,12 @@ B1cancellation, PQgain, novelty, phép sửaalignment đều chưa được ch�
 6. Handoff≤60min, STOPcheck≤15min; continue until13:00Z09/11 or realSTOP. FinalZnot yet due. ReminderPID56534 was only active v16controller at resume.
 
 Resume: read outputs/v16_20261108T162135Z/local-only/user-request.txt, this handoff, PROPOSED_GATE_AMENDMENT and latest receipts; check for any user answer before dependent work. Do not repeat downloads/inference.
+
+## Continuation20:05Z — verified additions
+
+- Guard cached-VRG contract1299/1299PASS; no new audio or selection. Source-fold manifest64official-val,5outer/4inner,0overlaprun1400,0trials; plan max150total remains prospective.
+- KLprecision audit holds cached mean vectors fixed: float32 arithmetic error exceeds original tolerance146/150pairs; maxKL×1000error0.000189590, float64-vsDecimal max2.84e-14. This identifies numerical sensitivity, not the original runtime cause, and does not clear parity. See KL_NUMERICAL_PRECISION.md.
+- Complete scalar analysis contract reserves4600comparisons;15/15synthetic controlsPASS. Rejects missing/duplicate/nonfinite rows, preserves source clusters/absent groups, labels oracle. FADaggregate layer still pending; no B1verdict generated.
+- v15completion ingestion verified2961P1metric receipts,329/329officialtest,8controller-stage hashes, historical independent audit1554checks. Corrected P1report/statusindexes after archiving originals; historical oraclePASS grants no method selection. Mondayaddendum unchanged.
+- No newGPUlaunch, no realB1score, no trial/freeze. No reply to pending gateamendment observed. Sameledger35.495520382encumbered. STOPabsent; onlyexistingreminder56534 active.
+- Next independent tasks: finish aggregate FAD/guard analysis contracts and identity/export synthetic controls, then prospective selection execution infrastructure. Continue baseline provenance/timing only when a new causal diagnostic is justified; do not repeat the completed50sample CPUdispatch searches.
