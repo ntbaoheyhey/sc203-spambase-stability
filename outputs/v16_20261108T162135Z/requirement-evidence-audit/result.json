@@ -1,0 +1,374 @@
+{
+  "utc": "2026-11-08T22:55:39.388447+00:00",
+  "status": "INTERIM_EVIDENCE_AUDITED",
+  "final_z": false,
+  "items": [
+    {
+      "id": "A1",
+      "status": "PASS",
+      "verified_scope": "Startup and completed v15 controllers inventoried; no duplicate/kill recorded.",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/startup-inventory.json",
+          "sha256": "f537c1db869039a328044f45a4a18b758d09ae822dd2f4f3416acd38a1d6d0c3"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/v15-completion-ingestion/result.json",
+          "sha256": "6d37c7567038ff91032675b589aa1ff9933fb3cc67cc3eec768a5b7fe8c706a5"
+        }
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "A2",
+      "status": "PASS",
+      "verified_scope": "15 new full-text readings,11 recent first preprints; all six topic groups. Source hashes rechecked, no new reading claimed.",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/research-final/result.json",
+          "sha256": "5456582d0c7b13308f07591b53d049dd7ebe99043b27bf254ae8c83a22d5e247"
+        },
+        {
+          "path": "docs/v16/LIT_REVIEW_v16.md",
+          "sha256": "f667cedcc8a48a35d33562dc083bf8f415b8e4986476924c49483640c86af568"
+        },
+        {
+          "path": "docs/v16/LIT_READING_NOTES.md",
+          "sha256": "fec5c17a6b1aa7f05e82db2297ec67afcaf031220a65b061f8c66e3cb18689f5"
+        }
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "A3",
+      "status": "PASS",
+      "verified_scope": "Comparison and explicit reasoned FAIL14/21 satisfy the acceptance alternative; the scientific rubric itself remains FAIL.",
+      "evidence": [
+        {
+          "path": "docs/v16/NOVELTY_AND_DIRECTION_DECISION.md",
+          "sha256": "1e3780a3b035009e555e6ad2b570cb4de66f1537cc463afcf88770f386063e10"
+        }
+      ],
+      "remaining": "No method-readiness or A/A* efficacy claim."
+    },
+    {
+      "id": "A4",
+      "status": "PASS",
+      "verified_scope": "Original preregistration hash and ancestor commit verified; no official B1 metric exists.",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/prereg-commit.json",
+          "sha256": "3d459117bca2119db53807a89d2c8c8b58a4cd6e063f2f63215e77676ba3dd47"
+        },
+        {
+          "path": "docs/v16/PREREG_v16_B1.md",
+          "sha256": "18778cd4dd8fc013b3429e3823c6cdce7bb711a3f6c768ae199815e737d7d1d1"
+        }
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "A5",
+      "status": "FAIL",
+      "verified_scope": "Step0 checks performed; format support and deterministic path documented. Raw lag gate and external KL/PQ parity fail.",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/step0-summary/result.json",
+          "sha256": "f059e414ac8f2097624c01a633e8721ac1831648abe710cc38b8109fb35e2def"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/pq-baseline-audit-v2/result.json",
+          "sha256": "5ad6b6fa93b4f0a8534fab0f5c94745fe9338da9c8300c4f3bb62ca614d05aa4"
+        },
+        {
+          "path": "docs/v16/B1_STEP0_CHECKS.md",
+          "sha256": "75db98211c9f6a3620e6d8df464b261ebc52e66f4aa55fcfeae298efe78df11d"
+        }
+      ],
+      "remaining": "Resolve scientific gates or receive an explicit scoped protocol amendment; diagnostics are not a PASS."
+    },
+    {
+      "id": "A6",
+      "status": "FAIL",
+      "verified_scope": "Fixed B1 implementation/fixture checks exist; official B1-0/C and comparator experiment NOT SCORED.",
+      "evidence": [
+        {
+          "path": "docs/v16/B1_TEST_REPORT.md",
+          "sha256": "f91ad1d065aadd14953a03dd93d19b691809d3672abb94fe479afb3ac1c3075d"
+        },
+        {
+          "path": "docs/v16/B1_STATISTICAL_IMPLEMENTATION.md",
+          "sha256": "089b135344dd5e3b04e6c7b07aa4d81d573ca9d05d30c802b61879ce366a6750"
+        }
+      ],
+      "remaining": "Real fixed experiment, all metrics/breakdowns, CI/Holm and empirical Pareto figure remain."
+    },
+    {
+      "id": "A7",
+      "status": "FAIL",
+      "verified_scope": "All23 baseline fidelity-budget groups and source CIs are present; B1-recovered component absent.",
+      "evidence": [
+        {
+          "path": "docs/v16/FIDELITY_BUDGET.md",
+          "sha256": "48cbd6fe4d1e56a1edba75bbdb1bc05638cfc908c071bf0b7c78773cbc362e29"
+        }
+      ],
+      "remaining": "Complete B1 recovery only after permitted scoring."
+    },
+    {
+      "id": "A8",
+      "status": "PASS",
+      "verified_scope": "Both implementations match on identical WAVs; clip-labelled rows rescored on canonical/original/common support with history retained.",
+      "evidence": [
+        {
+          "path": "docs/v16/CLIP_EVALUATOR_UNIFIED.md",
+          "sha256": "a3286a1ea87643a7d4492df8d65d4a0b6a0c0e3c5856316ebb3577b3e428bfd5"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/clip-audit-dtypefix/result.json",
+          "sha256": "25aa89a79c3eef2d3d26e082f79972ea4cd5b5173777dae33d2e9a1aac61b4c6"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/baseline-reports/clipping_summary.json",
+          "sha256": "7223f276f84a3380d6da72ae89fd71c315b74702c156c90b680664d00355dac9"
+        }
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "A9",
+      "status": "PASS",
+      "verified_scope": "Source-grouped FAD-vs-n and extrapolation complete with uncertainty/reference-coupling limitations; paper gap not explained.",
+      "evidence": [
+        {
+          "path": "docs/v16/FAD_SAMPLE_SIZE.md",
+          "sha256": "b320ce3e1026865ca3640d0c950f14335a876dd436158daae27c12d1059f267c"
+        },
+        {
+          "path": "docs/v16/FAD_REFERENCE_COUPLING.md",
+          "sha256": "a7785083858b28d182af851e016052e055a96adbdcc16ee15ef2d32981f7e26c"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/bootstrap-fad/result.json",
+          "sha256": "5382be6ec569f5af689af32362bee4ae2aea4ff24c20efff4eaffa659a39d5d2"
+        }
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "A10",
+      "status": "PASS",
+      "verified_scope": "Run1400 inventory and5600hash receipts,98exact overlaps and per-sample pipeline deviation exist.",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/run1400_download_parallel_receipt.json",
+          "sha256": "772e9ef146d8db46656df18a5c31798758aac802bc93982a49fbd6f8b3fac7cf"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/baseline-analysis/result.json",
+          "sha256": "38a68d820b93c83b6d463bb2ff9ade10188dcd7bba6c17f442c5df299951da11"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/baseline-analysis/overlap.json",
+          "sha256": "56614fbad542ef042bfb42de747a01991b3a0077142bd2b9a3d10d6e11a6aa84"
+        },
+        {
+          "path": "docs/v16/OVERLAP_1400_vs_474.md",
+          "sha256": "f25034a9c197fd4c288e28a6313e9d9e461f50853834e102ed9496b523379d52"
+        }
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "A11",
+      "status": "PASS",
+      "verified_scope": "64official-val sources/256WAV verified; full1T4h reservation retained; conservative0.742789h bound, not exact billing.",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/val64-verification/result.json",
+          "sha256": "64076636f9424bc9eafb98a0cab10c80b6d190d85b5f51bafaeee9cd48971ede"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/val64-budget-final/result.json",
+          "sha256": "19fdfd0e338f9a6685a0c8fb5f6b4276fe2c496f8443cb838663a46071837db7"
+        },
+        {
+          "path": "docs/v16/VALIDATION_GENERATION.md",
+          "sha256": "861b50c400c453ea8e44323f4a4305dafa096a4d1c9c050385fcad3226235848"
+        }
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "A12",
+      "status": "PASS_TO_DATE",
+      "verified_scope": "No official selection trial/freeze/selected-test score; metadata confirms source-disjoint val/test.",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/official-execution-preflight-v2/result.json",
+          "sha256": "888fa9b644db7c6fc1c0284efd4301a645827f935a2b9495731c50924eb1cc6b"
+        },
+        {
+          "path": "docs/v16/WS5_FROZEN_TEST_CONTRACT.md",
+          "sha256": "cd6eda1febe8b5892f984d9321ae62aff476e3b0452b640243a976030d47746d"
+        }
+      ],
+      "remaining": "Recheck after any later real selection; fixture freezes are not official freezes."
+    },
+    {
+      "id": "A13",
+      "status": "NA",
+      "verified_scope": "No real WS5 trials. fANOVA/PED-ANOVA fixture execution is implementation evidence only.",
+      "evidence": [
+        {
+          "path": "docs/v16/WS5_BUDGETED_EXECUTION.md",
+          "sha256": "37284ac94fd755558b752e85843d6634ce1aaf068f95329a2bd87be02a8bcfb6"
+        },
+        {
+          "path": "docs/v16/WS5_TRIAL_ACCOUNTING.md",
+          "sha256": "e0596925ee2b54881e4eb16f943b9b688ac9baa25ca4f2d1b28d5fbfdaf34cf7"
+        }
+      ],
+      "remaining": "Real-trial importance required if official WS5 runs."
+    },
+    {
+      "id": "A14",
+      "status": "PASS",
+      "verified_scope": "Documented why full oracle is not identified by supplied parameters: normalization/DC/IRs/noninvertibility. Partial operator controls are not a restoration pilot.",
+      "evidence": [
+        {
+          "path": "docs/v16/C_ORACLE_PILOT.md",
+          "sha256": "28d9e8ec4c1f8bf4399e4c7541e5e24a304592263a76feb15ce2e69f957f830e"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/operator-source-audit/result.json",
+          "sha256": "373b8678c884d861b70d11cb4d04219adb9614723503225fbea750da244a4b06"
+        }
+      ],
+      "remaining": "Partial validation oracle remains unscored under the current evaluator gate."
+    },
+    {
+      "id": "A15",
+      "status": "FAIL",
+      "verified_scope": "ListeningUI and26roundtrips prepared; no real B1 audio or final delivery QA.",
+      "evidence": [
+        {
+          "path": "docs/v16/listening_kit/README.md",
+          "sha256": "9a15e506c3db04885ce0581e20b969900e8b1b0bfca16057c2e13ac645775a4a"
+        }
+      ],
+      "remaining": "Render permitted B1, loudness-match and verify all listening conditions; human recruits."
+    },
+    {
+      "id": "A16",
+      "status": "PASS",
+      "verified_scope": "Separate MD/PDF delivered before deadline;4pages visually reviewed; unchanged delivered bytes verified.",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/d1-push-verified.json",
+          "sha256": "35515e9b5aa1068ccfe8d98d28ab5176e7638fe30afe9b906f17e13354ddd036"
+        },
+        {
+          "path": "outputs/v16_20261108T162135Z/ta-addendum-d1-v2/review-v3.json",
+          "sha256": "025ed86075994fdfa5ce0901336e3d182ee0f52f58c8eb0f585fb6b00de7c0d7"
+        }
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "A17",
+      "status": "FAIL",
+      "verified_scope": "One68.7167minute gap between committed semantic handoffs exceeds60; none exceeds75 within v16.",
+      "evidence": [
+        {
+          "path": "outputs/v16_20261108T162135Z/resume-checkpoint-1712.json",
+          "sha256": "ac00faa49543b7f68ee83be5f84b22dbc460506bc6e3846fb7fff24ec8c47269"
+        },
+        {
+          "path": "docs/v16/OPERATIONAL_DEVIATIONS.md",
+          "sha256": "82ce487ca85ab1b4ff133614baf4fec7d865bb2c41e17de8025b68a8a72d309e"
+        }
+      ],
+      "remaining": "Keep cadence going; do not erase historical noncompliance or infer idle time."
+    },
+    {
+      "id": "A18",
+      "status": "FAIL",
+      "verified_scope": "Current restrictions retained; historical absolute-path publication violation prevents a full historical PASS.",
+      "evidence": [
+        {
+          "path": "docs/v16/OPERATIONAL_DEVIATIONS.md",
+          "sha256": "82ce487ca85ab1b4ff133614baf4fec7d865bb2c41e17de8025b68a8a72d309e"
+        }
+      ],
+      "remaining": "Reverify current privacy/draft status at publication and FinalZ; no claim of perfect historical compliance."
+    },
+    {
+      "id": "A19",
+      "status": "PASS_TO_DATE",
+      "verified_scope": "Current reports separate verified facts from hypotheses; P1-full329 explicitly official-test exploratory.",
+      "evidence": [
+        {
+          "path": "docs/v16/V15_RECEIPT_INGESTION.md",
+          "sha256": "f29d566f68bf113431ac888fd07c5b96b4b87966d54041c081ef6298acad9888"
+        },
+        {
+          "path": "docs/v16/NOVELTY_AND_DIRECTION_DECISION.md",
+          "sha256": "1e3780a3b035009e555e6ad2b570cb4de66f1537cc463afcf88770f386063e10"
+        },
+        {
+          "path": "docs/v16/PAPER_ROADMAP_v3.md",
+          "sha256": "49a0194fc716dd2f169ddf8e95a89a9180c0b878faf33d84737e36585369ff13"
+        }
+      ],
+      "remaining": ""
+    },
+    {
+      "id": "A20",
+      "status": "PENDING",
+      "verified_scope": "Current time is before09Nov13:00Z; this is an interim map, not FinalZ.",
+      "evidence": [
+        {
+          "path": "docs/v16/HANDOFF_v16.md",
+          "sha256": "198bccc3f1efa8f9ef5c9d41c636e21c207d38614d94ae5b07c432acd6958b21"
+        }
+      ],
+      "remaining": "Continue authorized independent work; FinalZ requires line-by-line backlog and final acceptance/report at cutoff or realSTOP."
+    }
+  ],
+  "counts": {
+    "PASS": 10,
+    "FAIL": 6,
+    "PASS_TO_DATE": 2,
+    "NA": 1,
+    "PENDING": 1
+  },
+  "source_pins_verified": 30,
+  "original_scientific_gates_unchanged": true,
+  "official_b1_scores": 0,
+  "real_selection_trials": 0,
+  "frozen_selection_exists": false,
+  "metric_calls": 0,
+  "new_gpu_hours": 0,
+  "encumbered_t4_hours": "35.495520381984445087",
+  "ledgers": [
+    {
+      "path": "outputs/v8_20261107T051659Z/budget-ledger-accounts.jsonl",
+      "sha256": "0195bf24cb2a4271d15d4981f71c269cef1684cc72e3ca2ce360203dfa9324b2"
+    },
+    {
+      "path": "registry/v15-gpu-ledger.jsonl",
+      "sha256": "7838d13e4eb77fe8f45a19c319001f8bc70eb6163297149b156a85d171dde4d4"
+    },
+    {
+      "path": "registry/v16-gpu-ledger.jsonl",
+      "sha256": "46ccb785d2c8e50898fbd3e3ad53d74a1ae67e3652bb58c30172f51cc4823abc"
+    }
+  ],
+  "cadence": {
+    "path": "outputs/v16_20261108T162135Z/requirement-evidence-audit/handoff-cadence.json",
+    "sha256": "a9a7abc72afb43bb159a2c2248506560482960af37df7e1e19fb839266e10d15"
+  },
+  "D1_bytes_unchanged": true,
+  "limitation": "Snapshot audit of recorded evidence; no inference rerun or claim that the final acceptance has passed."
+}

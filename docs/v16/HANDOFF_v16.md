@@ -1,70 +1,72 @@
-# v16 handoff — continuing, not Final Z
+# v16 handoff - continuing, not Final Z
 
-Latest semantic checkpoint: 2026-11-08T22:45:48.918223+00:00. Branch `research-v5-panel`;
-previous local/remote HEAD `f701a3718d3e073b7a9b3d54061c6c7d57e7210c`. D1 already delivered; continue until
-09 Nov 13:00Z or a real root STOP. No original scientific gate changed.
+Latest semantic checkpoint: 2026-11-08T22:56:44.499105+00:00. Branch `research-v5-panel`;
+previous local/remote HEAD `44501bf585f6988e2174e451eed1add9a239e377`. D1 delivered and unchanged.
+Continue until09Nov13:00Z or a real rootSTOP. The current time is before cutoff.
 
-## Latest verified continuation
+## Verified continuation
 
-- Ingested the completed split-runtime validation integration: 17/17 checks,
-  150 fixture allocations, 600 generated-signal scalar/PQ calls. No call was
-  repeated in this checkpoint. The two signals' ten aliases are not independent
-  data. Final comparison, retention and completed resume reused scores.
-- Whole-study writer budget is connected: 175.41 GiB fixed test, 16 GiB
-  validation and 15 GiB headroom. Fixture allocation 113,519,520 bytes;
-  15,138 pre-write checks and 310 audits. This is not an OS quota or an official
-  launch. See `WS5_BUDGETED_EXECUTION.md` for limitations and retained failures.
-- Existing environments remain unchanged. The initial Optuna mismatch and later
-  immutable runtime-binding failure remain with exact source snapshots. The
-  verified Torch-first worker order resolved the latter without changing scores.
-- The successful receipt's run_id was accidentally `v16_worker_statistics`.
-  Its phase and hashes were correct. The original row remains; this checkpoint's
-  `registry-label-mapping.json` supplies the intended identity. Source saved
-  before a loop-variable rename; no numerical code or completed run was changed.
-- New full-text ISMIR 2026 latent-arithmetic precedent is archived and added to
-  the direction comparison. It uses a train-estimated global latent shift and
-  still decodes the result. B1 uses per-sample S/V transfer on X, still requiring
-  SonicMaster inference. No broad novelty or method efficacy follows. Rubric
-  remains 14/21. See `LIT_REVIEW_v16_SUPPLEMENT.md`.
-- Baseline-only lag profile retains every sample and all 23 groups. Flags are
-  387/1400: single21.38%, double33.75%, triple40.50%. These are descriptive,
-  composition-confounded strata, not causal timing effects or a selection rule.
-- PR4 verified open/draft/unmerged and repository private through the connector.
-  D1 MD/PDF bytes remain exactly those delivered at7e97845e.
+- Integrated source16 latent-arithmetic comparison into RelatedWork, retaining
+  the original reviewed sections and explicit inference/data dependence.
+- Selectively reread Blau-Michaeli's2020extended version, including theorem2/3
+  and their proofs; visually inspected pages5/6. Its convexity proof mixes
+  estimator distributions, not waveforms. Added PERCEPTION_DISTORTION_SCOPE.md
+  and refreshed the paper source/claim review. No new full-text count or
+  optimal-frontier/efficacy claim follows.
+- Interim REQUIREMENT_EVIDENCE_MAP.md audits allA1-A20:10PASS,6FAIL,
+  2PASS_TO_DATE,1NA,1PENDING. A3 passes only its explicit-failure alternative;
+  the direction rubric itself remains14/21FAIL. A7 is incomplete because the
+  B1-recovery column is absent despite the complete23group baseline table.
+- Found one68min43s gap between committed semantic handoffs16:22and17:30:43Z.
+  The17:12resume receipt shows active work but is not a committed semantic
+  handoff. A17 is not a perfectPASS. No within-v16 gap exceeds75minutes.
+  Deviation appended; historical evidence retained. No idleness inferred.
+- Source PDF/text hashes,1284baseline bootstrap cells' artifacts,98overlaps,
+  prereg ancestry,5600download receipt,256valWAV receipt and D1 delivery hashes
+  rechecked without repeating inference, audio reads or metrics.
+- Earlier bounded split-runtime validation fixture remains17/17PASS with150
+  fixture allocations and600generated-audio scalar/PQ calls, two signals with
+  ten dependent aliases. Those are software checks, not real trials or sources.
 
-## Current constraints and exact next steps
+## Original scientific blockers, unchanged
 
-Original Step0/parity gates remain FAIL: 387 raw lag flags versus14 allowed,
-139 KL parity failures, separate4/150 PQ failures. The explicit combined
-amendment is still unanswered; continuation is not approval. No real B1 score,
-real trial, frozen configuration, learned pilot or new GPU allocation exists.
-Do not repeat completed downloads, inference, synthetic model calls, phase
-probes or CPU dispatch checks without a new causal reason.
+387/1400raw lag flags versus14allowed;139KL external parity failures and
+4/150PQ parity failures. The combined explicit amendment is still pending.
+No officialB1score, real selection trial, frozen configuration, learned pilot
+or newGPUallocation exists. Do not reinterpret a general continue instruction
+as amendment approval or manufacture a PASS. Do not repeat completed numerical
+probes or model fixtures without a new causal reason.
 
-1. Verify this checkpoint's remote SHA and update PR4 body, preserving draft.
-2. Continue independent work: integrate the newly read latent-arithmetic source
-   into the paper with a fresh source/claim review, and audit the remaining
-   requirement/evidence map. Preserve the already-delivered D1 bytes.
-3. Official fixed/validation controllers still need a permitted scientific-gate
-   binding and one-to-one official identities. If explicit amendment approval
-   arrives, preserve and commit its exact scope before connecting official data.
-   Otherwise remain on independent research/implementation; do not manufacture
-   an alignment or evaluator PASS and do not run trained pilots.
-4. Keep semantic handoff/commit/push<=60min and root STOP checks<=15min. No
-   Final Z before09Nov13:00Z unless real STOP; do not declare the task complete.
+## Exact next steps and resume prompt
 
-Ledger unchanged:35.495520382T4-h encumbered, including provisional run1400
-and the full1hWS4reservation. Read all three ledgers/account quota before any
-permitted GPU launch. F4<=2h remains conditional. ReminderPID56534 is inherited;
-no model/score job is live at ingestion. Do not restart or duplicate controllers.
-Home clone is on an unrelated branch with unrelated changes; active worktree
-is this research-v5-panel checkout. The historical absolute-path publication
-deviation remains in OPERATIONAL_DEVIATIONS and must remain in FinalZ.
+1. Verify this checkpoint's remoteSHA and update PR4body while keeping draft,
+   open and unmerged. Current repo privacy/draft was rechecked through GitHub.
+2. Continue prospective official-controller binding and metadata identity audit.
+   Existing fixed renderer/scorer and split-runtime selection are tested on
+   fixtures; a permitted, committed scientific protocol and one-to-one official
+   identities still need connecting. Actual current gates must refuse before
+   any official audio IO/model loading/output creation. Do not alias official
+   sources into synthetic identities to enter the fixture path.
+3. Review remaining scientific/statistical/report requirements independently.
+   REQUIREMENT_EVIDENCE_MAP.md identifies exact remaining work; it is not FinalZ
+   or a scientific authorization. If explicit amendment arrives, preserve its
+   precise scope and commit before any dependent action. Otherwise continue
+   independent work and keep the original failures and test hygiene.
+4. Semantic handoff/commit/push<=60min, STOP checks<=15min and before launches.
+   FinalZ only at09Nov13:00Z or realSTOP; then write acceptance/report with
+   historical cadence/path exceptions, honest incompleteB1status and weaknesses.
 
-Assumed: B1 recovery, novelty and full-music runtime remain unproven. Original
-64-source validation has only single EQ/Dynamics; no official-test source may
-fill that gap. The pipeline checks do not make a method result.
+Ledger remains35.495520382encumberedT4h (three append-only ledgers), including
+provisional run1400 and full1hWS4reservation. F4<=2h remains conditional.
+No model/scoring process was live at resume; inherited reminderPID56534 continues.
+Never kill/duplicate completed v15controllers. Active worktree is this checkout;
+the home clone is on an unrelated branch with unrelated changes.
 
-The previous semantic handoff is preserved in
-`outputs/v16_20261108T162135Z/budgeted-execution-checkpoint/HANDOFF.previous.md`.
-Full request: `outputs/v16_20261108T162135Z/local-only/user-request.txt`.
+Assumed/unproven: B1recovery/novelty, full-music throughput and learned feasibility.
+Val64covers only singleEQ/Dynamics; no official-test source can fill missing
+selection coverage. Baseline decomposition is not a causal identification.
+D1MD/PDF remain byte-identical to7e97845e. Historical absolute-path publication
+deviation remains; no perfect historical security-compliance claim.
+
+Previous handoff: `outputs/v16_20261108T162135Z/source-evidence-checkpoint/HANDOFF.previous.md`.
+Full prompt: `outputs/v16_20261108T162135Z/local-only/user-request.txt`.

@@ -1,0 +1,118 @@
+{
+  "utc": "2026-11-08T22:47:48.201982+00:00",
+  "status": "PASS",
+  "scope": "Primary-source claim review; no scientific gate change",
+  "checks": [
+    {
+      "name": "previous_review_pass",
+      "passed": true
+    },
+    {
+      "name": "unchanged_METHOD_B1",
+      "passed": true
+    },
+    {
+      "name": "unchanged_FIDELITY_BUDGET",
+      "passed": true
+    },
+    {
+      "name": "previous_related_matches_review",
+      "passed": true
+    },
+    {
+      "name": "all_previous_reviewed_text_retained",
+      "passed": true
+    },
+    {
+      "name": "primary_source_hash_abstract.html",
+      "passed": true
+    },
+    {
+      "name": "primary_source_hash_fulltext.html",
+      "passed": true
+    },
+    {
+      "name": "primary_authors",
+      "passed": true
+    },
+    {
+      "name": "primary_date",
+      "passed": true
+    },
+    {
+      "name": "primary_title",
+      "passed": true
+    },
+    {
+      "name": "full_text_reading_disclosed",
+      "passed": true
+    },
+    {
+      "name": "citation_and_scope",
+      "passed": true
+    },
+    {
+      "name": "no_broad_win_claim",
+      "passed": true
+    }
+  ],
+  "reviewer": "authoring agent; primary-source review, not independent external review",
+  "previous_review": {
+    "path": "outputs/v16_20261108T162135Z/paper-latent-precedent-review/previous-review.json",
+    "sha256": "64de0de4409cacdf9af8b6ee2eca6531631310c43338b99e8d077318f4d8f594"
+  },
+  "previous_related": {
+    "path": "outputs/v16_20261108T162135Z/paper-latent-precedent-review/previous-RELATED_WORK.md",
+    "sha256": "1aeda543b9753809b79f16a468e71a8de7b38babd0d236292255c40c76f36b81"
+  },
+  "source_receipt": {
+    "path": "outputs/v16_20261108T162135Z/geometry-literature-supplement/result.json",
+    "sha256": "3d4b2be214c3522032d3afa64a4c807202f33901e0db21f6fa8f446b557b26ad"
+  },
+  "primary_source_files": [
+    {
+      "url": "https://arxiv.org/abs/2608.03721v1",
+      "bytes": 41444,
+      "path": "outputs/v16_20261108T162135Z/local-only/geometry-literature-supplement/abstract.html",
+      "sha256": "2654fc1dbddfee92690fbf9cc795e4c1b562abb2a9e5c6937b8a5202c26a359e"
+    },
+    {
+      "url": "https://arxiv.org/html/2608.03721v1",
+      "bytes": 221948,
+      "path": "outputs/v16_20261108T162135Z/local-only/geometry-literature-supplement/fulltext.html",
+      "sha256": "3eeafbe163ffe58b8e234bd17677e6609dee634a1d5ab07bfa441a540951fbce"
+    }
+  ],
+  "manual_review": [
+    "Primary metadata confirms exact authors, title, date and stated ISMIR acceptance.",
+    "Section3.1 says clean/degraded training splits estimate a displacement; no generative model training.",
+    "Section3.2 defines a global mean latent difference from up to8192paired1.5second chunks and adds it before decoding.",
+    "B1 construction checked against existing registered X/S/V waveform-STFT formulas, with SonicMaster inference cost retained.",
+    "Other datasets and BWE result rows are literature context only; no numerical superiority or SC203 use claimed.",
+    "No first-invention conclusion inferred from the construction difference; current14/21rubric and closed gates remain.",
+    "Original15citations and all previously reviewed text remain; extra source does not silently change the original reading-gate count."
+  ],
+  "sections": [
+    {
+      "path": "paper/v16/METHOD_B1.md",
+      "sha256": "45f0e02f391242b74a3364f9cb04d3111df72feca608b0cfcd8a3fd51dd5f8e7",
+      "status": "PASS",
+      "review_basis": "unchanged bytes from the preserved earlier PASS"
+    },
+    {
+      "path": "paper/v16/FIDELITY_BUDGET.md",
+      "sha256": "9b8b22a1847d05c626b7b5e5f6ed8d56ca3da2a8edf7dec6a2fac8499e1b1b1f",
+      "status": "PASS",
+      "review_basis": "unchanged bytes from the preserved earlier PASS"
+    },
+    {
+      "path": "paper/v16/RELATED_WORK.md",
+      "sha256": "841302dcb230ecbf04f0777c3b4805a0e48269745a38a02e94b8e456330af3d2",
+      "status": "PASS",
+      "review_basis": "preserved original text plus newly reviewed source16"
+    }
+  ],
+  "methods_scored": false,
+  "gates_changed": false,
+  "new_gpu_hours": 0
+}
