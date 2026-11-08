@@ -1,6 +1,6 @@
 # v16 handoff — continuing, not Final Z
 
-2026-11-08 21:50Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
+2026-11-08 22:06Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
 
 ## Verified
 
@@ -39,7 +39,7 @@ ReminderPID56534 remains running. No model/download/metric job at checkpoint; th
 
 Inherited automatic snapshots displayed historical v8 total23.69354 under a generic label. Fixed the snapshot to read all three ledgers, explicitly label reservations, and include the v16 reminder process. Launch accounting was already correct. Historical snapshots and the first verification FAIL from a transcribed expected-number typo remain; independent Decimal verificationPASS.
 
-Runtimes: `.qa/v16-metrics311/bin/python` for CPU metrics/Optuna; `.qa/v14-device/bin/python` for models; `.qa/v15-remote/bin/python` for Kaggle; Docker `sc203-v16-parity:x86`. Active worktree is correct. Home clone is on `orchestrator-sc203` with unrelated changes: do not touch it.
+Runtimes: `.qa/v16-metrics311/bin/python` for statistics/Optuna (no Torch); `.qa/v14-device/bin/python` for model-backed scalar/PQ/CLAP integration; `.qa/v15-remote/bin/python` for Kaggle; Docker `sc203-v16-parity:x86`. Active worktree is correct. Home clone is on `orchestrator-sc203` with unrelated changes: do not touch it.
 
 ## Assumed and pending
 
@@ -57,7 +57,7 @@ GitHub connector failed in an earlier segment; gh CLI reads work. Remote verifie
 ## Exact next steps
 
 1. Fixed-report/storage checkpoint verified at8274e388 locally and remotely; no retry needed. The new streaming checkpoint includes61/61controls and a conservative175.41GiBfixed-test capacity bound. Keep all failure/source mapping; do not repeat completed controls.
-2. The bounded renderer is ready and gate-protected; see B1_STREAMING_EXECUTION.md. It checks touched inputs only, reuses baseline/common-prefix bytes, and stores three dyadic comparison branches exactly in float32 with a float64-bit recovery check. B1 and alpha0.1retainfloat64. Fixed-test allocation now fits without entropy assumptions; max150trial validation storage does not. A bounded scoring/cache adapter and actual long-clip runtime measurement remain; no official B1 score exists.
+2. The bounded renderer is ready and gate-protected; see B1_STREAMING_EXECUTION.md. It checks touched inputs only, reuses baseline/common-prefix bytes, and stores three dyadic comparison branches exactly in float32 with a float64-bit recovery check. B1 and alpha0.1retainfloat64. Fixed-test allocation now fits without entropy assumptions; max150trial validation storage does not. The bounded scoring/cache adapter is now connected and its serialization-only recovery passes21/21; see the continuation below. Generated-long-clip call timings exist; full music runtime and peak memory remain unmeasured. No official B1 score exists.
 3. No further phase/CPU-dispatch repeat is justified by the present evidence. If a genuinely new causal hypothesis becomes available, prerecord its diagnostic; never shift channels or relax the raw gate to manufacture a PASS.
 4. The updated question explicitly links PROPOSED_GATE_AMENDMENT_PQ_ADDENDUM.md and covers KL/PQ/raw lag; still unanswered. If explicitly approved, preserve the exact user authorization, review its scope, commit before scoring, then connect canonical common-support scoring and flagged/unflagged strata. Without approval or original gate resolution, do not render/score B1 on official data, launch real selection, or fit a learned pilot.
 5. Maintain semantic handoff/commit/push<=60min and STOP checks<=15min. Continue through09Nov13:00Z; Final Z only at that time or real STOP. Review remaining independent work from the existing roadmap and preserve a truthful backlog.
@@ -71,3 +71,12 @@ Resume from this file, PROPOSED_GATE_AMENDMENT.md, B1_OFFICIAL_EXECUTION_PREFLIG
 - PR4was verifiedOPEN/DRAFT/unmerged at8274e388. A new checkpoint follows; draft status and original D1 bytes stay unchanged.
 
 - Publication pre-stage scan matched its own directory-prefix literal. No file was staged and no commit/push occurred on that attempt. Original source and audit PASS remain; a separate publication FAIL records the later failure. Corrected scan checks actual user-directory paths; no experiment is rerun for publication recovery.
+
+## Scoring continuation verified at 2026-11-08 22:06Z
+
+- Actual upstream/PQ/CLAP integration ran on one new29.954-second generated stereo fixture:9scalar/PQ +9supplementary +10CLAP calls, reused by a second invented identity. All108scalar rows and20vectors were durable before a sample-row ordering failure. The initial FAIL and exact scorer source remain.
+- Root cause is JSON dictionary sorting changing MR-STFT/LSD row order; metric values never differed. The only code correction is sorting the output row keys. Explicit synthetic migration verifies that sole source difference and every unchanged runtime/model/source pin, retains all28old evaluations and passes21/21resume/integrity controls with zero new model calls or transforms. Evidence: streaming-score-order-recovery.
+- Call times on the generated long signal:11.740s scalar/PQ,6.681s supplementary,3.288s CLAP; full failing process39.342s. Two-identity reopen1.290s. PeakRSS/model-load time unavailable; no invented figures or music ETA. Initial missing-Torch import FAIL recorded separately; no dependency change.
+- GitHub fetch connector failed with Transport closed; gh CLI verified PR4OPEN/DRAFT atb0088731. This continuation uses gh for the authorized body update. No comments/messages.
+- Next: publish the integrated scorer checkpoint, then connect a complete score-table collector/runner and prepare a bounded validation scoring plan that does not require retaining477GiB. Keep original gates closed and use generated fixtures only until the pending explicit amendment is answered or the original checks pass. Do not repeat completed model/phase/CPU-dispatch calls.
+- RootSTOP absent; no live scoring/inference process remains after the recovery. ReminderPID56534continues. Ledger unchanged35.495520382T4-h. Work continues to09Nov13:00Z; no FinalZ yet.
