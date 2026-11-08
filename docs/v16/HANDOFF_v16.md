@@ -1,6 +1,6 @@
 # v16 handoff — continuing, not Final Z
 
-2026-11-08 20:31Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
+2026-11-08 20:48Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
 
 ## Verified
 
@@ -23,7 +23,7 @@
 - WS5 transform85/85PASS: alpha0 produces identical PCM16 to S; fixed-B1 reduction and clamp/smoothing controls pass. Synthetic missing-codec-band case shows S=V can still attenuate a V=0 band to1/30; formula unchanged.
 - WS5 source-CV arithmetic31/31PASS: training-only routes/normalizers, disjoint source folds, no held-out influence, signed normalized deltas pooled before per-attribute positive part. Caller still must bind score caches to transform/runtime/audio hashes.
 - Prospective64source folds:5outer/4inner, max150total trials,30per seed. Cache covers EQ/Dynamics only; no test data may fill selection gaps.
-- Optuna4.5.0 added with every pre-existing package version unchanged. See `selection-runtime-prepare`. Scheduler, importance and freeze integration still pending; zero real trials.
+- Optuna4.5.0 added with every pre-existing package version unchanged. See `selection-runtime-prepare`. Durable scheduler48/48, importance21/21, cache identity22/22 and integrated inner-CV runner25/25 now pass on invented sources/scores only. The integrated fixture retains1FAIL among150allocated slots, completes149 and never replaces failures or rescores a stored result after resume. Official-val scope is disconnected. Outer winner evaluation, final comparison, freeze and actual scoring provenance remain pending; zero real trials. See `WS5_TRIAL_ACCOUNTING.md` and `WS5_CACHE_CONTRACT.md`.
 - Listening26CPU roundtrips/export verified; UI25checks, contract2checks, vi/en visualPASS. No real B1 listening audio or listeners; A15 incomplete.
 
 ## Ledger and processes
@@ -40,14 +40,14 @@ Runtimes: `.qa/v16-metrics311/bin/python` for CPU metrics/Optuna; `.qa/v14-devic
 
 B1 gain, cancellation and novelty remain unproven. `PROPOSED_GATE_AMENDMENT.md` was explicitly submitted to the user in the preceding continuation; no reply/approval observed. General continuation instructions do not amend locked gates. The new PQ audit adds an external failure; no tolerance is relaxed.
 
-GitHub connector failed in an earlier segment; gh CLI reads work. Remote verified at `cef2dd14`, PR4OPEN/DRAFT and repository private at20:29Z. Push only `research-v5-panel`. History `f71e0f59` included8local-path receipts, corrected by portable exports at `4e9b111b`; A18 must retain that deviation. No token output, outside contact or public publication.
+GitHub connector failed in an earlier segment; gh CLI reads work. Remote verified at `eee414a6`, PR4OPEN/DRAFT and repository private at20:34Z. Push only `research-v5-panel`. History `f71e0f59` included8local-path receipts, corrected by portable exports at `4e9b111b`; A18 must retain that deviation. No token output, outside contact or public publication.
 
 ## Exact next steps
 
-1. Commit/push the current aggregate/transform/CV/PQ/snapshot checkpoint. Keep D1 bytes unchanged; verify remote head/private/draft. Last completed checkpoint is `cef2dd14`.
-2. Implement bounded Optuna scheduling, append-only trial intents, failure/interruption budget accounting, resume identity and importance extraction using synthetic fixtures only. No official-val trial until original gates pass or an explicit amendment is approved and committed.
+1. Check `outputs/v16_20261108T162135Z/selection-scheduler-checkpoint/result.json` for the published scheduling/importance/cache/inner-CV head. If absent, finish that prepared checkpoint; otherwise do not repeat its exclusive-create script. Keep D1 bytes unchanged and verify private/draft. Previous checkpoint is `eee414a6`.
+2. Continue the unconnected selection pipeline with outer-fold winner evaluation, final fixed-candidate comparison and committed-freeze/test-once enforcement using synthetic fixtures only. Add real execution provenance only after the original gates pass or an explicit amendment is approved and committed. No official-val trial is currently authorized past the failing gates.
 3. New baseline diagnostics need a new causal hypothesis. Do not repeat the completed50sample CPU-dispatch search. Preserve all FAILs and original baseline tables.
 4. If amendment is approved: archive exact authorization and commit before any new-branch metric. Implement canonical common-support baseline/comparator scoring and phase-flag strata, retaining the original reproduction tables. Without approval, keep B1 unscored.
 5. Semantic handoff/commit/push at least every60min; STOP check at least every15min. Continue through09Nov13:00Z, then Final Z acceptance/report. No early Final Z.
 
-Resume with this file, `PROPOSED_GATE_AMENDMENT.md`, `WS5_CV_IMPLEMENTATION.md`, `PQ_PREPROCESSING_AUDIT.md` and current receipts. Full user request is in `outputs/v16_20261108T162135Z/local-only/user-request.txt`.
+Resume with this file, `PROPOSED_GATE_AMENDMENT.md`, `WS5_TRIAL_ACCOUNTING.md`, `WS5_CACHE_CONTRACT.md`, `PQ_PREPROCESSING_AUDIT.md` and current receipts. Full user request is in `outputs/v16_20261108T162135Z/local-only/user-request.txt`.

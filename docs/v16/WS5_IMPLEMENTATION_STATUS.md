@@ -13,3 +13,5 @@ Still required before WS5 can run: the gates must pass or be explicitly amended,
 Evidence: `outputs/v16_20261108T162135Z/b1-selection-transform-controls/{intent,result}.json` and `scripts/v16/test_b1_selection_transform.py`.
 
 Continuation20:31Z: source-CV arithmetic passed31synthetic controls; see `WS5_CV_IMPLEMENTATION.md`. Optuna4.5.0 was added without changing existing package versions. These additions do not start real trials or bind cached scores to a verified scoring recipe.
+
+Continuation 20:48Z: durable scheduling passed 48 controls, importance extraction 21, cache identity 22 and integrated inner-CV orchestration 25. See `WS5_TRIAL_ACCOUNTING.md` and `WS5_CACHE_CONTRACT.md`. The simulated campaign allocated 150 slots, retained one failure and completed 149; these are invented-source software controls, not real trials. Official validation is still disconnected. Outer winner evaluation, final comparison, committed freezing and real execution provenance remain outstanding.
