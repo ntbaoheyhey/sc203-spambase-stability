@@ -8,6 +8,7 @@ from common import *
 import argparse
 import csv
 import math
+import numpy as np
 from r2_roster import load_roster
 
 METRICS = ['mel_ssim', 'mr_stft', 'lsd', 'si_sdr', 'pq']
@@ -16,6 +17,28 @@ NAMES = ['alpha_0', 'alpha_0.25', 'alpha_0.5', 'alpha_0.75',
 DIRECTION = dict(zip(METRICS, [1, -1, -1, 1, 1]))
 THRESHOLD = dict(zip(METRICS, [.02, .05, .5, 1., .10]))
 TOLERANCE = 1e-10
+
+
+def percentile(values, percent):
+    ordered = sorted(values)
+    at = (len(ordered) - 1) * percent / 100
+    left = math.floor(at)
+    right = math.ceil(at)
+    return ordered[left] + (at - left) * (ordered[right] - ordered[left])
+
+
+def independent_bootstrap(values, seed, repetitions=10000):
+    """Same locked source draws, different summation and percentile route."""
+    values = list(values)
+    indices = np.random.default_rng(seed).integers(len(values), size=(repetitions, len(values)))
+    samples = [math.fsum(values[int(i)] for i in draw) / len(values) for draw in indices]
+    return [percentile(samples, p) for p in [2.5, 97.5]]
+
+
+def bootstrap_subset(keys):
+    """Prospective deterministic >=5% of scalar series, independent of values."""
+    return set(sorted(keys, key=lambda k: hashlib.sha256(
+        (k + 'v15-independent-aggregate').encode()).hexdigest())[:math.ceil(.05 * len(keys))])
 
 
 def mean(values):
@@ -64,7 +87,7 @@ def baseline_checks():
             receipt = read(p)
             assert receipt['id'] == row['id']
             scores[row['id'], role] = receipt['metrics']
-    checks = []
+    checks, series = [], {}
     for name, pin in summary['summaries'].items():
         assert sha(pin['path']) == pin['sha256']
         cell = read(pin['path'])
@@ -88,6 +111,15 @@ def baseline_checks():
             expected = None if any(v is None for v in values) else mean(
                 v * cell['scale'] for v in values)
             close(cell[role]['mean'], expected, name + '/' + role, checks)
+            if expected is not None:
+                series[name + '/' + role] = (
+                    [v * cell['scale'] for v in values], cell[role]['ci95'])
+    for key in sorted(bootstrap_subset(series)):
+        stop()
+        values, ci = series[key]
+        expected = independent_bootstrap(values, 9203)
+        for tail in range(2):
+            close(ci[tail], expected[tail], 'bootstrap/' + key + '/' + str(tail), checks)
     return checks, [OUT / 'r2-alt-cpu-metrics/result.json', root / 'summary.json']
 
 
@@ -123,7 +155,7 @@ def p1_checks():
                 -DIRECTION[metric] * values[row['id'], NAMES[j]][metric], j))
             values[row['id'], 'scalar_oracle_' + metric] = values[row['id'], NAMES[chosen]]
     summary = list(csv.DictReader((root / 'summary.csv').open()))
-    checks, by_group = [], {}
+    checks, by_group, series = [], {}, {}
     methods = NAMES + ['SonicMaster'] + ['scalar_oracle_' + m for m in METRICS]
     assert len(summary) == 3 * len(methods) * 6
     keys = [(r['split'], r['method'], r['metric']) for r in summary]
@@ -142,6 +174,9 @@ def p1_checks():
                 means[name][metric] = fad['mean']
             else:
                 close(float(r['mean']), means[name][metric], group + '/' + name + '/' + metric, checks)
+                series[group + '/' + name + '/' + metric] = (
+                    [values[row['id'], name][metric] for row in selected],
+                    [float(r['ci_low']), float(r['ci_high'])])
         independent = {name: gate(means, name) for name in methods
                        if name not in ['alpha_0', 'SonicMaster']}
         assert set(independent) == set(result['gates'][group])
@@ -153,6 +188,12 @@ def p1_checks():
     assert set(passed) == set(result['passed_candidates'])
     assert result['gate_P1_full'] == ('PASS' if passed else 'FAIL')
     assert result['FROZEN_SELECTION_created'] is False and result['test_scored'] is False
+    for key in sorted(bootstrap_subset(series)):
+        stop()
+        values_for_series, ci = series[key]
+        expected = independent_bootstrap(values_for_series, 15007)
+        for tail in range(2):
+            close(ci[tail], expected[tail], 'bootstrap/' + key + '/' + str(tail), checks)
     return checks, [completion_path, root / 'result.json', root / 'summary.csv']
 
 
@@ -162,7 +203,7 @@ def main():
     args = parser.parse_args()
     ctx = launch('verify-full-aggregates-' + args.stage, 'scripts/v15/verify_full_aggregates.py',
                  device='local-audit', parameters={'stage': args.stage, 'tolerance': TOLERANCE})
-    lock = mutex('verify-full-aggregates')
+    locks = [mutex('verify-full-aggregates'), mutex('heavy-cpu-slot-1')]
     dest = OUT / ('verify-full-aggregates-' + args.stage + '.json')
     checks, evidence = (baseline_checks if args.stage == 'baseline' else p1_checks)()
     put(dest, {'utc': now(), 'status': 'PASS', 'stage': args.stage,
@@ -170,6 +211,7 @@ def main():
                'max_absolute_error': max(c['absolute_error'] for c in checks),
                'evidence': [artifact(p) for p in evidence],
                'no_new_metrics_or_selection': True, 'new_method_test_scored': False,
+               'bootstrap_check': '>=5% scalar series by prospective hash; same locked source draws, math.fsum and independent linear percentile',
                'gate_recomputed_independently': args.stage == 'p1'})
     record(ctx, 'v15_verify_full_aggregates_' + args.stage, [dest])
     print(json.dumps({'stage': args.stage, 'status': 'PASS', 'count': len(checks)}))

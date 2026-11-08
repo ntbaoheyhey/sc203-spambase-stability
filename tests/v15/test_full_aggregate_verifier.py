@@ -15,6 +15,12 @@ def test_compensated_mean_retains_small_residual():
     assert audit.mean([1e16, 1., -1e16]) == 1 / 3
 
 
+def test_independent_percentile_interpolates_and_bootstrap_keeps_constant():
+    assert audit.percentile([20., 0., 10.], 25) == 5.
+    assert audit.independent_bootstrap([3., 3., 3.], 9203, repetitions=20) == [3., 3.]
+    assert len(audit.bootstrap_subset([str(i) for i in range(101)])) == 6
+
+
 @pytest.mark.parametrize('actual,expected', [(1., 1.000001), (None, 0.), (float('nan'), 0.)])
 def test_wrong_or_missing_aggregate_is_rejected(actual, expected):
     with pytest.raises(AssertionError):
