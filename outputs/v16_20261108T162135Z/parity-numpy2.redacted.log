@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<WORKTREE><RUNTIME_PATH>", line 55, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<WORKTREE><RUNTIME_PATH>", line 18, in main
+    scores={(r['sample_id'],r['branch'],r['metric']):float(r['value']) for r in csv.DictReader((light/'raw_metrics/evaluation/per_sample.csv').open())}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKTREE><RUNTIME_PATH>", line 18, in <dictcomp>
+    scores={(r['sample_id'],r['branch'],r['metric']):float(r['value']) for r in csv.DictReader((light/'raw_metrics/evaluation/per_sample.csv').open())}
+             ~^^^^^^^^^^^^^
+KeyError: 'sample_id'

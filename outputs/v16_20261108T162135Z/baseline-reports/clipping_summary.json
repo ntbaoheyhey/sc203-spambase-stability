@@ -1,0 +1,106 @@
+{
+  "utc": "2026-11-08T17:47:49.000070+00:00",
+  "status": "PASS",
+  "summaries": [
+    {
+      "dataset": "R2-alt474",
+      "branch": "input",
+      "n_samples": 74,
+      "n_sources": 74,
+      "original": 0.15184864762585493,
+      "canonical_original": 0.15167361128038412,
+      "canonical_common": 0.15184864762585493,
+      "max_same_wav_implementation_difference": 0.0
+    },
+    {
+      "dataset": "R2-alt474",
+      "branch": "sonicmaster",
+      "n_samples": 74,
+      "n_sources": 74,
+      "original": 0.14241645047558604,
+      "canonical_original": 0.14225253696541432,
+      "canonical_common": 0.14241645047558604,
+      "max_same_wav_implementation_difference": 0.0
+    },
+    {
+      "dataset": "run1400",
+      "branch": "input",
+      "n_samples": 211,
+      "n_sources": 143,
+      "original": 0.010770755614357364,
+      "canonical_original": 0.010770755614357367,
+      "canonical_common": 0.010781411385194336,
+      "max_same_wav_implementation_difference": 0.0
+    },
+    {
+      "dataset": "run1400",
+      "branch": "sonicmaster",
+      "n_samples": 211,
+      "n_sources": 143,
+      "original": 0.001393785487429592,
+      "canonical_original": 0.001393785487429592,
+      "canonical_common": 0.0013954894031924523,
+      "max_same_wav_implementation_difference": 0.0
+    },
+    {
+      "dataset": "run1400",
+      "branch": "vae",
+      "n_samples": 211,
+      "n_sources": 143,
+      "original": 0.010298031946715991,
+      "canonical_original": 0.010298031946715991,
+      "canonical_common": 0.010299413930621516,
+      "max_same_wav_implementation_difference": 0.0
+    }
+  ],
+  "overlap": [
+    {
+      "branch": "input",
+      "support": "canonical_original",
+      "gpu_mean": 0.007420310299573818,
+      "mac_mean": 0.007420310299573818,
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_samples": 11,
+      "n_sources": 11
+    },
+    {
+      "branch": "input",
+      "support": "canonical_common",
+      "gpu_mean": 0.007429272201066783,
+      "mac_mean": 0.007429272201066783,
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_samples": 11,
+      "n_sources": 11
+    },
+    {
+      "branch": "sonicmaster",
+      "support": "canonical_original",
+      "gpu_mean": 0.005159446401426683,
+      "mac_mean": 0.005159292091131911,
+      "mean": -1.5431029477286822e-07,
+      "ci_low": -3.681086489967474e-07,
+      "ci_high": -9.578538902998303e-09,
+      "n_samples": 11,
+      "n_sources": 11
+    },
+    {
+      "branch": "sonicmaster",
+      "support": "canonical_common",
+      "gpu_mean": 0.005165079569928114,
+      "mac_mean": 0.005164925259633342,
+      "mean": -1.5431029477224774e-07,
+      "ci_low": -3.6810864899424944e-07,
+      "ci_high": -9.578538903037931e-09,
+      "n_samples": 11,
+      "n_sources": 11
+    }
+  ],
+  "canonical": "upstream squared-power spectral flatness; librosa default power=2; mean linear difference x1000",
+  "two_implementations_same_waveform_max_difference": 0.0,
+  "old_numbers_retained": true,
+  "paper_absolute_clipping_reproduced": false
+}
