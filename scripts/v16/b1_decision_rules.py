@@ -1,4 +1,4 @@
-"""Transparent implementation of the seven locked criteria, synthetic use only.
+"""Transparent implementation of the seven locked criteria.
 
 This does not authorize official scoring, select a branch, or reinterpret
 unadjusted percentile intervals as simultaneous/Holm-adjusted intervals.
@@ -18,8 +18,15 @@ def finite(value):
 
 
 def evaluate_rules(report, *, scope):
-    if scope!='synthetic' or report.get('scope')!='synthetic':
-        raise RuntimeError('Official method verdict is not connected')
+    if scope == 'official_test':
+        from b1_official_plan import require_original_gates
+        require_original_gates()
+        if report.get('samples') != 1400 or report.get('sources') != 200 or not report.get('verified_collection'):
+            raise RuntimeError('Complete verified official collection required')
+    elif scope != 'synthetic':
+        raise RuntimeError('Explicit generated or official fixed-test scope required')
+    if report.get('scope') != scope:
+        raise RuntimeError('Report scope differs from requested rule scope')
     if report.get('aggregate_estimators_complete') is not True or report.get('family_size')!=4600:
         raise ValueError('Complete scalar, FAD and guard analysis required')
     contrasts={r['contrast_id']:r for r in report['contrasts']}
@@ -88,7 +95,8 @@ def evaluate_rules(report, *, scope):
             statuses=[c['status'] for c in criteria.values()]
             status='NO_REGISTERED_SAMPLES' if not n else 'FAIL' if 'FAIL' in statuses else 'NOT_EVALUABLE' if 'NOT_EVALUABLE' in statuses else 'PASS'
             outcomes.append(dict(method=method,group=group,n_samples=n,n_sources=sources,
-                criteria=criteria,status=status,label='Synthetic rule outcome, not method evidence'))
+                criteria=criteria,status=status,label=('Synthetic rule outcome, not method evidence'
+                    if scope == 'synthetic' else 'Locked fixed-test criteria; inspect all seven requirements')))
     partial=[]; stop_rules=[]
     for method in METHODS:
         types=[r for r in outcomes if r['method']==method and r['group'].startswith('attribute:')]
@@ -104,7 +112,11 @@ def evaluate_rules(report, *, scope):
             gain_below_0p02_every_type=small,pq_drop_over_0p10_every_type=badpq,
             triggered=(small or badpq) if small is not None and badpq is not None else None,
             automatic_direction_change=False))
-    return dict(scope='synthetic',scientific_verdict=None,method_selected=False,groups=outcomes,
+    return dict(scope=scope,scientific_verdict=None if scope=='synthetic' else
+        {method: next(r['status'] for r in outcomes if r['method']==method and r['group']=='All')
+         for method in METHODS},method_selected=False,groups=outcomes,
         partial_diagnostics=partial,stop_diagnostics=stop_rules,
         multiplicity='All4600 Holm slots retained. Criteria1/4 use the locked unadjusted percentile CIs; these are not simultaneous intervals.',
-        limitation='Rule implementation only. Complete official execution, its gates and evidence provenance are still required.')
+        limitation=('Rule implementation only. Complete official execution, its gates and evidence provenance are still required.'
+            if scope=='synthetic' else 'Fixed-test rule assessment only; no route/configuration is selected. '
+            'All per-type outcomes, uncertainty and multiplicity limitations must be reported.'))

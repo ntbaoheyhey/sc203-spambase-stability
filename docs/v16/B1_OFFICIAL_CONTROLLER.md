@@ -19,8 +19,10 @@ invocations remain blocked rather than silently repeated.
 
 The full collection requires 1,400 samples and 200 source identities. Its output
 status is `SCORES_COMPLETE_ANALYSIS_PENDING`, not a success verdict. The final
-analysis, seven-rule assessment and rendered report still need an official
-provenance adapter. No official B1 score or selected configuration exists.
+analysis, seven-rule assessment and rendered report now have a prospective
+provenance adapter, documented in `B1_OFFICIAL_ANALYSIS.md`. Its generated-fixture
+checks pass; its successful official path remains unverified. No official B1
+score or selected configuration exists.
 
 ## Scheduling correction and recovery evidence
 
