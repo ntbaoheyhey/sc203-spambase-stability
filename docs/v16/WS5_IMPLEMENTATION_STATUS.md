@@ -23,3 +23,13 @@ Continuation 21:04Z: committed-freeze/test-once controls now pass 30/30 in isola
 Continuation 21:14Z: file-backed synthetic audio integration now passes 18 controls with eight actual upstream scalar/PQ calls and one extra direct PQ repeat. PCM hashes, model/runtime identities, completion recovery, input/score tamper detection and refusal of ambiguous metric retries are checked. See `WS5_FILE_EXECUTION.md`. The initial metrics-runtime import FAIL is retained; the existing model runtime ran the successful controls without package changes. No official data, study, real freeze or new scientific score is connected.
 
 Continuation 21:27Z: the separate fixed-WS3 pipeline now joins all nine branches, actual scalar/PQ/MR-STFT/LSD and CPU-v2 CLAP on the existing generated fixture. Four scalar calls were reused. The row-order-only resume assertion was resolved by seven exact identity checks without metric recomputation; initial FAILs remain. See `B1_FIXED_FILE_EXECUTION.md`. Twenty-five synthetic boundary checks now cover all seven decision criteria; no official verdict is connected. See `B1_DECISION_RULE_IMPLEMENTATION.md`.
+
+Continuation 22:18Z: validation memory execution passes 25/25 controls with actual
+upstream scalar/PQ calls on two generated signals. All eight score sets and PCM
+hashes match the earlier file path exactly; reopening makes no transform/model
+calls, and a retained candidate reconstructs both float and PCM hashes. The
+prospective storage redesign is in `WS5_STREAMING_RETENTION.md`, with its explicit
+intermediate-audio retention tradeoff; implementation evidence is in
+`WS5_MEMORY_EXECUTION.md`. No existing audio was removed. A whole-study resource
+envelope and official-data/controller adapter remain pending. The original
+scientific gates, 150-allocation cap, source CV and frozen-test rules are unchanged.

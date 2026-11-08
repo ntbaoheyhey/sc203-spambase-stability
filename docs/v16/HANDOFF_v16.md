@@ -1,6 +1,6 @@
 # v16 handoff — continuing, not Final Z
 
-2026-11-08 22:06Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
+2026-11-08 22:22Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
 
 ## Verified
 
@@ -80,3 +80,46 @@ Resume from this file, PROPOSED_GATE_AMENDMENT.md, B1_OFFICIAL_EXECUTION_PREFLIG
 - GitHub fetch connector failed with Transport closed; gh CLI verified PR4OPEN/DRAFT atb0088731. This continuation uses gh for the authorized body update. No comments/messages.
 - Next: publish the integrated scorer checkpoint, then connect a complete score-table collector/runner and prepare a bounded validation scoring plan that does not require retaining477GiB. Keep original gates closed and use generated fixtures only until the pending explicit amendment is answered or the original checks pass. Do not repeat completed model/phase/CPU-dispatch calls.
 - RootSTOP absent; no live scoring/inference process remains after the recovery. ReminderPID56534continues. Ledger unchanged35.495520382T4-h. Work continues to09Nov13:00Z; no FinalZ yet.
+
+## Latest continuation — validation storage, 22:22Z
+
+- Resumed from locally/remotely verified `3748d659`. GitHub connector now works;
+  PR4 was verified open/draft/unmerged at that SHA. Home clone was only read;
+  its unrelated changes remain untouched. No v15/v16 inference or score process
+  was killed or duplicated. ReminderPID56534 continues; root STOP is absent.
+- Inherited campaign collector is complete:16/16 controls,108scalar rows and
+  20vectors reused without new model/metric/render calls. Full source identity,
+  score lineage and coverage are checked before any report. Published with this
+  continuation; do not repeat those completed calls.
+- Full validation float-file retention would need477.22GiB in addition to the
+  175.41GiB fixed test. `WS5_STREAMING_RETENTION.md` prospectively redesigns only
+  the not-yet-run WS5 storage: intermediate audio stays in memory; full hashes,
+  numerical diagnostics, parameters and scores persist; retain/bit-verify the
+  chosen validation artifact before freeze. This is a disclosed operational
+  change to an assistant-added retention choice, not a scientific gate change.
+  Original protocol bytes are preserved in git and the checkpoint snapshot;
+  no research output was deleted and WS3 full-float retention is unchanged.
+- MemorySelection passed25/25 controls on two existing generated signals:8new
+  scalar/PQ calls +1file-API PQ check; all values and PCM hashes equal the prior
+  file execution exactly. Reopening uses zero transforms/calls, retained float
+  reconstruction is exact, corruption/threads/concurrent writers/ambiguous calls
+  are refused. Fixture metadata29,030bytes, largest file5,652bytes; no trial audio
+  file was written.6.409sfixture process is not a music throughput estimate.
+  See `WS5_MEMORY_EXECUTION.md`; source `b1_memory_selection.py`.
+- Proposed combined capacity envelope:175.41GiBfixed +16GiBvalidation/winner
+  +15GiBheadroom=206.41GiB. Free snapshot~218GiB. Whole-study controller enforcement
+  is still required; this is not an OS reservation or blanket launch approval.
+- Inherited symbolic error-model run has6/6identitiesPASS; its three-panel figure
+  has now been visually checked and explained in `B1_CONDITIONAL_ERROR_MODEL.md`.
+  Quotient residual amplification, additive edit bias and magnitude-only phase
+  error are conditional algebra, not identified codec laws or method evidence.
+- All original KL/PQ/raw-lag gates remain closed. The scientific amendment is
+  still pending, with no reply observed. No official B1 render/score, real trial,
+  frozen configuration, learned pilot or new GPU allocation exists.
+
+Next: commit/push this continuation and update PR4body; implement the bounded
+whole-study resource controller and connect the memory provider to the already
+verified source-CV pipeline on generated fixtures only. Preserve all completed
+calls. If explicit scientific authorization arrives, audit its exact scope and
+commit it before official execution. Otherwise continue independent implementation
+and the conditional mechanism/paper work without relaxing or disguising the gates.

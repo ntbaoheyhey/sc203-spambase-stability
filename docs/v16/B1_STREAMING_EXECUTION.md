@@ -40,4 +40,17 @@ Measured call time on this single generated long fixture: scalar/PQ **11.740 s**
 
 The first import-only attempt also failed because the metrics-only environment has no Torch. It made no experiment launch or metric call and is recorded separately. Model/scalar integration uses `.qa/v14-device/bin/python` (Torch 2.8.0, NumPy 1.26.4); `.qa/v16-metrics311/bin/python` remains the distinct statistics/Optuna environment. No package was installed or changed.
 
+## Complete campaign collection, 22:08Z
+
+The new `b1_streaming_campaign.py` verifies manifest/source identity and every
+granular execution receipt before collecting a table. It refuses missing or
+extra samples, nonfinite/misidentified embeddings and altered score lineage.
+All 16 controls passed using the already completed generated long-clip scores:
+108 scalar rows and 20 embedding vectors were collected without a new render,
+metric or model call. Reopening and interrupted outer publication reuse those
+durable granular scores. This connects per-sample work to complete analysis
+input while preserving the original official gates; it emits no method verdict.
+Evidence: `b1-streaming-campaign-controls/{intent,result,tables}.json` under the
+current output directory. Do not repeat its completed model calls.
+
 Evidence: `b1-streaming-score-controls/{intent,fixture,binding,samples,result}.json`, `b1-streaming-score-controls/scorer_at_failure.py`, `streaming-score-import-failure/result.json`, and `streaming-score-order-recovery/{intent,migrations,samples,result}.json` under the current output directory. The original test driver is retained unchanged; do not rerun its completed metric calls. Recovery is explicit and synthetic-only, not a generic override for changed runtime caches.

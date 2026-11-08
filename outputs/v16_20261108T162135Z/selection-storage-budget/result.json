@@ -1,0 +1,89 @@
+{
+  "utc": "2026-11-08T22:10:38.512530+00:00",
+  "status": "PASS",
+  "scope": "resource_arithmetic_only",
+  "free_bytes": 234084835328,
+  "fixed_test_upper_bytes": 188341739144,
+  "per_two_variant_validation_trial_upper_bytes": 3416071040,
+  "headroom_bytes": 16106127360,
+  "max_full_validation_configs_after_fixed_test": 8,
+  "even_five_seed_allocation_upper": 1,
+  "scenarios": [
+    {
+      "trials_per_seed": 1,
+      "total_trials": 5,
+      "upper_allocation_bytes": 221528221704,
+      "additional_free_bytes_required": 0,
+      "fits_now": true,
+      "adaptive_suggestions_per_seed": 0,
+      "note": "Resource scenario only; no trial cap or prospective selection rule changed"
+    },
+    {
+      "trials_per_seed": 5,
+      "total_trials": 25,
+      "upper_allocation_bytes": 289849642504,
+      "additional_free_bytes_required": 55764807176,
+      "fits_now": false,
+      "adaptive_suggestions_per_seed": 0,
+      "note": "Resource scenario only; no trial cap or prospective selection rule changed"
+    },
+    {
+      "trials_per_seed": 10,
+      "total_trials": 50,
+      "upper_allocation_bytes": 375251418504,
+      "additional_free_bytes_required": 141166583176,
+      "fits_now": false,
+      "adaptive_suggestions_per_seed": 0,
+      "note": "Resource scenario only; no trial cap or prospective selection rule changed"
+    },
+    {
+      "trials_per_seed": 11,
+      "total_trials": 55,
+      "upper_allocation_bytes": 392331773704,
+      "additional_free_bytes_required": 158246938376,
+      "fits_now": false,
+      "adaptive_suggestions_per_seed": 1,
+      "note": "Resource scenario only; no trial cap or prospective selection rule changed"
+    },
+    {
+      "trials_per_seed": 15,
+      "total_trials": 75,
+      "upper_allocation_bytes": 460653194504,
+      "additional_free_bytes_required": 226568359176,
+      "fits_now": false,
+      "adaptive_suggestions_per_seed": 5,
+      "note": "Resource scenario only; no trial cap or prospective selection rule changed"
+    },
+    {
+      "trials_per_seed": 20,
+      "total_trials": 100,
+      "upper_allocation_bytes": 546054970504,
+      "additional_free_bytes_required": 311970135176,
+      "fits_now": false,
+      "adaptive_suggestions_per_seed": 10,
+      "note": "Resource scenario only; no trial cap or prospective selection rule changed"
+    },
+    {
+      "trials_per_seed": 30,
+      "total_trials": 150,
+      "upper_allocation_bytes": 716858522504,
+      "additional_free_bytes_required": 482773687176,
+      "fits_now": false,
+      "adaptive_suggestions_per_seed": 20,
+      "note": "Resource scenario only; no trial cap or prospective selection rule changed"
+    }
+  ],
+  "external_data_volume_available": false,
+  "volume_observation": "Only system/APFS/recovery mounts were visible to df; no separate data disk observed",
+  "constraints": [
+    "No output deletion",
+    "No lossy quantization",
+    "No implicit float-retention amendment",
+    "No selection on test",
+    "Original KL/PQ/alignment gates unchanged"
+  ],
+  "outcome": "Full150-trial retention does not fit; resource plan requires additional capacity or explicit prospective redesign",
+  "no_launch": true,
+  "official_waveform_payloads_read": false,
+  "new_gpu_hours": 0
+}
