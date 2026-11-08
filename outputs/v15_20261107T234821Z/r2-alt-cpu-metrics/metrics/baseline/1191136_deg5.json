@@ -1,0 +1,66 @@
+{
+  "utc": "2026-11-08T07:37:16.969244+00:00",
+  "id": "1191136_deg5",
+  "source_id": "1191136",
+  "role": "baseline",
+  "v11_split": "train",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 0.6410962935606677,
+    "mr_stft": 0.8334632324108187,
+    "lsd": 12.87732316595814,
+    "si_sdr": -2.5395778515124046,
+    "si_sdr_status": "finite_capped_at_100",
+    "kl": 0.0007345357444137335,
+    "attributes": {
+      "volume": 0.02935417588936995,
+      "small": 0.30618187693786103
+    },
+    "pq": 7.794950485229492
+  },
+  "intermediate": {
+    "volume": {
+      "estimate": 0.25023681124788894,
+      "target": 0.2795909871372589
+    },
+    "small": {
+      "estimate_norm": 0.9999999999990792,
+      "target_norm": 0.9999999999991247,
+      "length": 10260
+    }
+  },
+  "embedding_sha256": "ac813d4fa5802208b82a089230f73281cfb777d70e54bf71cbb7af3b0503e654",
+  "waveform_pcm_sha256": "cd9c3fcc258d14c59e94febf33c2d7fc51a8d647680d86c0d3fa5ccfc83689fd",
+  "inference_receipt": {
+    "path": "outputs/v15_20261107T234821Z/local-only/mps-shard-s2/1191136_deg5/audio.npy",
+    "sha256": "11accadfec859c7d958a315cc5af4446012542b6a0aa173344d20bd7176cd35d"
+  },
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "9fed5145101ebe05dc1c7166964802b11128ed9587566fb9a4c1f948db8a21cc",
+    "canonical_pcm_sha256": "9fed5145101ebe05dc1c7166964802b11128ed9587566fb9a4c1f948db8a21cc",
+    "channel_adapter": "identity"
+  },
+  "independent": {
+    "differences": {
+      "mel_ssim": 0.0,
+      "kl": 0.0,
+      "lsd": 5.5067062021407764e-14,
+      "mr_stft": 3.219646771412954e-15,
+      "si_sdr": 3.1796787425264483e-13,
+      "attr_volume": 0.0,
+      "attr_small": 1.1102230246251565e-16
+    },
+    "tolerance": 1e-07,
+    "pass": true,
+    "clap_max_abs_error": 6.989068769031048e-06,
+    "clap_tolerance": 0.0001,
+    "clap_pass": true
+  }
+}

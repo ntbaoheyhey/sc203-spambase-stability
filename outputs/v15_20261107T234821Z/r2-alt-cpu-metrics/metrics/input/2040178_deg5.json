@@ -1,0 +1,82 @@
+{
+  "utc": "2026-11-08T08:07:32.905056+00:00",
+  "id": "2040178_deg5",
+  "source_id": "2040178",
+  "role": "input",
+  "v11_split": "quarantine_consumed",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 0.9312652835962352,
+    "mr_stft": 1.202566589035463,
+    "lsd": 14.0272192309587,
+    "si_sdr": -0.04038328355365082,
+    "si_sdr_status": "finite_capped_at_100",
+    "kl": 0.009509148076176643,
+    "attributes": {
+      "clip": 1.92041881565165e-08,
+      "xband": 0.43094364834186316
+    },
+    "pq": 7.903951168060303
+  },
+  "intermediate": {
+    "clip": {
+      "estimate": 3.120568692654795e-08,
+      "target": 1.2001498770031448e-08
+    },
+    "xband": {
+      "estimate": [
+        0.06779194786025758,
+        0.28849784706391984,
+        0.07112404093759984,
+        0.5535819493675778,
+        0.012887443455855851,
+        0.002509151810089206,
+        0.0018052917321526138,
+        0.0017887407936449879,
+        1.3586978902242428e-05
+      ],
+      "target": [
+        0.12362932792510925,
+        0.653306162109741,
+        0.11615764636200165,
+        0.07008903623677978,
+        0.021114263348715398,
+        0.007462966214805758,
+        0.005640054312688627,
+        0.0026005088418778123,
+        3.464828079478813e-08
+      ]
+    }
+  },
+  "embedding_sha256": "35498205e5f41fe5a9a7d9f2fc9c119ad052919c8d5aacc9c62753567d45d523",
+  "waveform_pcm_sha256": "3427f67eeed910d51fd9837cff7e81789f49386de24b71f478e7133dd6ae2748",
+  "inference_receipt": null,
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "d94424bb4376f8217b3ca3c19c2178bfaa20b1f26cc6c279ead95b098c988df1",
+    "canonical_pcm_sha256": "d94424bb4376f8217b3ca3c19c2178bfaa20b1f26cc6c279ead95b098c988df1",
+    "channel_adapter": "identity"
+  },
+  "independent": {
+    "differences": {
+      "mel_ssim": 0.0,
+      "kl": 0.0,
+      "lsd": 1.7763568394002505e-15,
+      "mr_stft": 3.774758283725532e-15,
+      "si_sdr": 8.955336472382669e-14,
+      "attr_clip": 0.0,
+      "attr_xband": 0.0
+    },
+    "tolerance": 1e-07,
+    "pass": true,
+    "clap_max_abs_error": 1.7125337508118454e-06,
+    "clap_tolerance": 0.0001,
+    "clap_pass": true
+  }
+}

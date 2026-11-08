@@ -1,0 +1,79 @@
+{
+  "utc": "2026-11-08T08:06:04.998175+00:00",
+  "id": "1992410_deg2",
+  "source_id": "1992410",
+  "role": "baseline",
+  "v11_split": "val",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 0.6053004847967915,
+    "mr_stft": 0.8885978730759878,
+    "lsd": 14.403172691802727,
+    "si_sdr": -4.572949945483223,
+    "si_sdr_status": "finite_capped_at_100",
+    "kl": 0.0009278507204726338,
+    "attributes": {
+      "mic": 0.007944940867578243
+    },
+    "pq": 7.9881720542907715
+  },
+  "intermediate": {
+    "mic": {
+      "estimate": [
+        0.09388769646096638,
+        0.4844154886813445,
+        0.1645441852245695,
+        0.16381001084647645,
+        0.034743881825595464,
+        0.017730526654988945,
+        0.031098717980933437,
+        0.009768310808869406,
+        1.1815162558831312e-06
+      ],
+      "target": [
+        0.07068254456390738,
+        0.4345553094535726,
+        0.1908946989535968,
+        0.16199354789141018,
+        0.07771032955423089,
+        0.024052512247487005,
+        0.029124882095559933,
+        0.010982940107721937,
+        3.2351325131596914e-06
+      ]
+    }
+  },
+  "embedding_sha256": "f0b5f8a2a3f58814b29b5dddace07af18eef43263ad21c1e22ffbdeb6aedd5e9",
+  "waveform_pcm_sha256": "7926f055daf32105b7066d63b3d38e1ff8e48e8cbc09187818de709d2cd15ced",
+  "inference_receipt": {
+    "path": "outputs/v15_20261107T234821Z/local-only/mps-shard-s1/1992410_deg2/audio.npy",
+    "sha256": "6f102f0c0b01cfe472b1f6f2ebf28968583e3bdb08e67264bba5c0fd821642ff"
+  },
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "aa8624bac97e2b5b6a5e92c1933a8a62f5ece13dde7976f978dd8ae5b34998b6",
+    "canonical_pcm_sha256": "aa8624bac97e2b5b6a5e92c1933a8a62f5ece13dde7976f978dd8ae5b34998b6",
+    "channel_adapter": "identity"
+  },
+  "independent": {
+    "differences": {
+      "mel_ssim": 0.0,
+      "kl": 0.0,
+      "lsd": 1.7763568394002505e-14,
+      "mr_stft": 4.3298697960381105e-15,
+      "si_sdr": 6.199485369506874e-13,
+      "attr_mic": 2.220446049250313e-16
+    },
+    "tolerance": 1e-07,
+    "pass": true,
+    "clap_max_abs_error": 4.362971836670976e-06,
+    "clap_tolerance": 0.0001,
+    "clap_pass": true
+  }
+}

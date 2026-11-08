@@ -1,0 +1,85 @@
+{
+  "utc": "2026-11-08T08:07:35.201974+00:00",
+  "id": "2040178_deg5",
+  "source_id": "2040178",
+  "role": "baseline",
+  "v11_split": "quarantine_consumed",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 0.6583956856052898,
+    "mr_stft": 0.8751215250940761,
+    "lsd": 14.530454187879071,
+    "si_sdr": 1.2122329641038903,
+    "si_sdr_status": "finite_capped_at_100",
+    "kl": 0.0010617319494485855,
+    "attributes": {
+      "clip": 6.54181735819403e-08,
+      "xband": 0.030868094936062684
+    },
+    "pq": 8.431408882141113
+  },
+  "intermediate": {
+    "clip": {
+      "estimate": 7.741967235197176e-08,
+      "target": 1.2001498770031448e-08
+    },
+    "xband": {
+      "estimate": [
+        0.11271641904497177,
+        0.5193762974647449,
+        0.1466181264597049,
+        0.190696092696385,
+        0.01933315372105403,
+        0.004070601589134784,
+        0.004840954439181206,
+        0.0023475971783897846,
+        7.574064335801702e-07
+      ],
+      "target": [
+        0.12362932792510925,
+        0.653306162109741,
+        0.11615764636200165,
+        0.07008903623677978,
+        0.021114263348715398,
+        0.007462966214805758,
+        0.005640054312688627,
+        0.0026005088418778123,
+        3.464828079478813e-08
+      ]
+    }
+  },
+  "embedding_sha256": "6ce3a32cb8630329eaa83e6ba16801bb659b147dd4e97c598c93b25ba63ea307",
+  "waveform_pcm_sha256": "29e5086021d7b918e347ff7da5171fc2429c05e1a90ef2b9759fcb156d798d12",
+  "inference_receipt": {
+    "path": "outputs/v15_20261107T234821Z/local-only/mps-shard-s1/2040178_deg5/audio.npy",
+    "sha256": "b4d1e2e4fdc7a6180dedc38a66632e621c458bfc363d4dc758b7977d93f9a200"
+  },
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "d94424bb4376f8217b3ca3c19c2178bfaa20b1f26cc6c279ead95b098c988df1",
+    "canonical_pcm_sha256": "d94424bb4376f8217b3ca3c19c2178bfaa20b1f26cc6c279ead95b098c988df1",
+    "channel_adapter": "identity"
+  },
+  "independent": {
+    "differences": {
+      "mel_ssim": 0.0,
+      "kl": 0.0,
+      "lsd": 1.4210854715202004e-14,
+      "mr_stft": 5.995204332975845e-15,
+      "si_sdr": 1.7541523789077473e-14,
+      "attr_clip": 0.0,
+      "attr_xband": 0.0
+    },
+    "tolerance": 1e-07,
+    "pass": true,
+    "clap_max_abs_error": 3.398141797131271e-06,
+    "clap_tolerance": 0.0001,
+    "clap_pass": true
+  }
+}

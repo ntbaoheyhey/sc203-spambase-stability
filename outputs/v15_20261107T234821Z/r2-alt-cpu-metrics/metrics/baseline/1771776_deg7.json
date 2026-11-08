@@ -1,0 +1,76 @@
+{
+  "utc": "2026-11-08T07:57:00.531604+00:00",
+  "id": "1771776_deg7",
+  "source_id": "1771776",
+  "role": "baseline",
+  "v11_split": "train",
+  "scope": "fixed_baseline474",
+  "metrics": {
+    "mel_ssim": 0.5751455824475624,
+    "mr_stft": 0.9808354471456666,
+    "lsd": 15.97695884509832,
+    "si_sdr": 1.286339859849241,
+    "si_sdr_status": "finite_capped_at_100",
+    "kl": 0.0015713234897702932,
+    "attributes": {
+      "stereo": 0.02013661961749305,
+      "xband": 0.00622969633336079,
+      "mix": 0.30779889315804987
+    },
+    "pq": 8.367063522338867
+  },
+  "intermediate": {
+    "stereo": {
+      "estimate": 0.222773722611549,
+      "target": 0.20263710299405596
+    },
+    "xband": {
+      "estimate": [
+        0.1646123772552738,
+        0.730266761041596,
+        0.03223642138919985,
+        0.05220514218598099,
+        0.01107304993411129,
+        0.0026728261671574594,
+        0.0052406295979624505,
+        0.0016926019540910615,
+        1.9047462708472073e-07
+      ],
+      "target": [
+        0.11684906706652042,
+        0.6597149767436634,
+        0.08625600760875277,
+        0.06624049743200683,
+        0.03992380559935539,
+        0.014414376194974142,
+        0.01289408584579886,
+        0.0037067078183706296,
+        4.7569055752109e-07
+      ]
+    },
+    "mix": {
+      "estimate_norm": 0.9999999999990989,
+      "target_norm": 0.9999999999990267,
+      "length": 10260
+    }
+  },
+  "embedding_sha256": "0f2cbeedaf4116010050399752f4cf27239371c442b117645deadc68101bf37c",
+  "waveform_pcm_sha256": "f9054d034ad75b9047cebdf28649964d90f623666c17f5587fb8f156fe89007f",
+  "inference_receipt": {
+    "path": "outputs/v15_20261107T234821Z/local-only/mps-shard-s2/1771776_deg7/audio.npy",
+    "sha256": "f01af8488af09ca1baf9d40b52199560875c6881e3aeb8d6ba5224b5b32f03c3"
+  },
+  "device": {
+    "inference": "mps",
+    "metrics": "cpu"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "a96ffd36bc784c709e20edb247e5d2fcaa44dcf677291963b6560eb641842973",
+    "canonical_pcm_sha256": "a96ffd36bc784c709e20edb247e5d2fcaa44dcf677291963b6560eb641842973",
+    "channel_adapter": "identity"
+  },
+  "independent": null
+}
