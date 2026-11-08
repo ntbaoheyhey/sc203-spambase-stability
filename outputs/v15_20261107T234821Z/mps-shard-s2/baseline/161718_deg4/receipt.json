@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-08T06:21:18.785757+00:00",
+  "id": "161718_deg4",
+  "source_id": "161718",
+  "identity_sha256": "afd0f986528ab20cc7e1e0e85b490f22fc4e3a7743726262074d98f9937fd8fd",
+  "device": "mps",
+  "label": "DEVICE DEVIATION",
+  "outputs": {
+    "audio": {
+      "path": "outputs/v15_20261107T234821Z/local-only/mps-shard-s2/161718_deg4/audio.npy",
+      "sha256": "8bf480c0633c588f035f7e5e36721f0de119d1da773c6cd675f263685a699ab7"
+    },
+    "roundtrip": {
+      "path": "outputs/v15_20261107T234821Z/local-only/mps-shard-s2/161718_deg4/roundtrip.npy",
+      "sha256": "b19402b621c2cfa6d152400274be4454618cf8e572203b34be0186966fcf0873"
+    },
+    "prompt_embedding": {
+      "path": "outputs/v15_20261107T234821Z/local-only/mps-shard-s2/161718_deg4/prompt_embedding.npy",
+      "sha256": "69e111cde29324d1c0df9ecd99daaf29572f65d03a1cf7254dd4031c75ab75f4"
+    }
+  },
+  "seconds": 10.309684457999992,
+  "generation_seed": 0,
+  "parameters": {
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1,
+    "seed": 0,
+    "seconds": 30,
+    "transformer_autocast": "float16",
+    "vae_text": "float32",
+    "positional": "float32 MPS only"
+  },
+  "adapter": {
+    "native_channels": 2,
+    "sample_rate": 44100,
+    "frames": 1323000,
+    "native_pcm_sha256": "5383eb8dfee895bd98061df67c16b6d3d9d6e47252853095b103ffffce29adb8",
+    "canonical_pcm_sha256": "5383eb8dfee895bd98061df67c16b6d3d9d6e47252853095b103ffffce29adb8",
+    "channel_adapter": "identity"
+  },
+  "test_scored": false,
+  "target_audio_loaded": false
+}

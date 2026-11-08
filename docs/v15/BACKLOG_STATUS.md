@@ -1,6 +1,6 @@
 # Backlog v15 - chưa Final Z
 
-Cập nhật UTC: 2026-11-08T06:15:38.465914+00:00. DONE có receipt; BLOCKED không tự đồng nghĩa acceptance PASS.
+Cập nhật UTC: 2026-11-08T06:28:37.362402+00:00. DONE có receipt; BLOCKED không tự đồng nghĩa acceptance PASS.
 
 | Thứ tự | Mục | Trạng thái | Bằng chứng / bước tiếp theo |
 |---|---|---|---|
@@ -14,6 +14,6 @@ Cập nhật UTC: 2026-11-08T06:15:38.465914+00:00. DONE có receipt; BLOCKED kh
 | 8 | WS6 | DONE | statistics-band/result.json; K 4/8/16, CI, exploratory |
 | 9 | WS5.3-5.4 | DONE | operator-package/result.json; synthetic QA; pilot quickstart và nhật ký; chưa có dữ liệu người |
 | 10 | WS8 | DONE | monday_addendum/QA_CHECK.json; Đã xác minh push trong outputs/v15_20261107T234821Z/checkpoint3-push-verified.json |
-| 11 | WS2 analysis/P1/freeze | WAITING_INFERENCE | chờ hai shard MPS; chưa freeze/test83 |
+| 11 | WS2 analysis/P1/freeze | WAITING_INFERENCE | baseline474 đã được phép; pipeline local đang tiến hành; P1 chỉ329, phương pháp mới test83 vẫn khóa |
 | 12 | WS7 | DONE | LIT_REVIEW, CITATION_AUDIT, PAPER_ROADMAP; CFP 2027 chưa xác minh |
 | 13 | Final Z | WAITING_DEADLINE | sau 00:00Z 09/11 hoặc STOP thật |

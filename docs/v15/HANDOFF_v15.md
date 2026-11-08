@@ -1,27 +1,26 @@
 # Bàn giao v15 — tiếp tục, chưa Final Z
 
-Cập nhật UTC: 2026-11-08T06:15:38.465781+00:00. HEAD `24f6001f9979a1dfafa2d8e3aa1c40f057c8d3f2`, nhánh `research-v5-panel`; hạn 2026-11-09 00:00Z (07:00 Việt Nam). STOP không tồn tại.
+Cập nhật UTC: 2026-11-08T06:28:37.362259+00:00. HEAD ae196df0595ff4f06eca147c88802d9a55e3d8e7; nhánh research-v5-panel. Hạn 2026-11-09 00:00Z (07:00 Việt Nam), STOP không tồn tại khi lập bản này.
 
 ## Verified
 
-- Người dùng AGREED cho cả S1_CREATE_ONE_MORE_ATTEMPT và MPS_FLOAT32_POSITIONAL_EMBEDDING; receipt r2-authorization/user-approval.json. Bổ sung prospective `PREREG_v15_R2_AUTHORIZED.md` đã commit ở 24f6001 trước output.
-- S1 attempt2/2: owner listing mới xác minh không tồn tại; upload và create private HTTP200, trả ref đúng. Xác minh owner/file list đạt, nhưng SDK xử lý DownloadDataset HTTP302 thành JSONDecodeError, chưa có remote hash. Receipt s1-create-attempt2/verification/result.json; không gửi lại create hoặc nhánh xác minh.
-- S2 Kaggle vẫn BLOCKED vì verify403; không retry. Chưa submit R2 lên Kaggle, chi phí R2 T4 mới bằng0.
-- MPS đạt8/8 đúng mẫu khóa, mọi mel/MR/LSD trong tolerance v14. Dự toán 0.904325giờ/shard, dưới10giờ. Chạy nguyên shard theo thứ tự s2 rồi s1 nếu gate còn hợp lệ; nhãn DEVICE DEVIATION, hai heavyCPUslot, caffeinate/cắm điện. Chỉ inference, chưa mở target metric/test83.
-- MPS s2: in_progress, 5/237 receipt. MPS s1: not_launched, 0/237 receipt. Đọc file thực để lấy tiến độ mới; handoff không hứa hoàn tất.
-- P13v2 PASS, core+48F1 đủ; P13 cũ vẫn FAIL. Apollo/DSP đủ64validation, không đạt gate cải thiện Pareto. Oracle K4/8/16 đủPQ/CI trên64validation, chỉ thăm dò.
-- Bộ nghe đã QA PASS:24main+2training,156WAV; preview không thu điểm. Có PILOT_START_HERE và nhật ký; chưa có người/lịch/dữ liệu pilot, chưa khóaN. Không liên hệ ai.
-- Phụ lục riêng2trang đã push a939864,46mụcQA; phản ánh thời điểm trước quyềnR2 mới. Gói thứ Hai v14 giữ nguyên. WS7 có21nguồn mới toàn văn; CFP2027 chưa xác minh.
-- Đã ghi sai lệch nhịp handoff ở OPERATIONAL_DEVIATIONS.md; không xóa hoặc tự chấmPASS.
+- Đã AGREED hai quyền s1-create/MPS tại 24f6001; kiểm tương đương MPS đạt8/8. Bổ sung metric trước chạy ở fd1138e.
+- Người dùng cho phép chấm Copy/SonicMaster cố định trên474 trước freeze; receipt baseline474-user-approval.json, bổ sung ae196df. Không dùng83test hoặc62consumed để fit/chọn/tune. P1 chỉ247train+82val; phương pháp mới trên83 vẫn khóa đến FROZEN_SELECTION thật.
+- s1 private create lần2 đã thành công; remote hash chưa đạt vì SDK xử lý302 lỗi. s2 verify403 dừng nhánh. Không retry, không có Kaggle R2 submission mới.
+- MPS s2: in_progress, 84/237. MPS s1: not_launched, 0/237. Mỗi shard nguyên vẹn, tuần tự, DEVICE DEVIATION; inference giữ2slot CPU và không chấm target.
+- Trạng thái các phần phụ thuộc: {"original_clap": "pending_or_running", "baseline474": "pending_or_running", "P1_metrics": "pending_or_running", "P1_statistics": "pending_or_running", "controller": "pending_or_running", "R2_tables": "pending_or_running"}. Đọc receipt thực để xác định phần nào đã hoàn tất; không suy từ tiến trình đã launch.
+- Scorer329 lọc roster trước mở audio; 8 kiểm phạm vi PASS. CLAP gốc phải đạt đối chiếu upstream trên synthetic và8validation trước474. Alpha1 trong P1 tính đúng biểu thức float32 đã khóa, không lấy sóng model thay phép trộn.
+- P13v2 PASS, core+48F1; Apollo/DSP đủ64validation và không đạt gate cải thiện. Bộ nghe24main+2training/156WAV QA PASS, hướng dẫn pilot sẵn, chưa có dữ liệu người. WS6 oracle64 hoàn tất; WS7 có21nguồn mới toàn văn.
+- Phụ lục riêng2trang/46mụcQA đã push a939864 trước hạn; phản ánh trạng thái trước quyềnR2 mới. Gói thứ Hai v14 giữ nguyên. Sai lệch nhịp bàn giao lịch sử đã ghi ở OPERATIONAL_DEVIATIONS.md.
 
 ## Ledger / intents
 
-Aajayagh 22.236671547642; lquangnhtt 1.798061311352; tổng 24.034732858994/60T4h, gate58. Không có reservationGPU mới. S1 upload/create lần2 đã tiêu thụ; không gửi lại. MPS resume chỉ bỏ qua receipt có hash đúng, intent dang dở phải đối soát, không tự replay.
+Aajayagh 22.236671547642; lquangnhtt 1.798061311352; tổng 24.034732858994/60T4h, gate58. Không còn reservation GPU. Mọi intent upload/create đã tiêu thụ, không phát lại. Controller local chỉ nối tiếp các bước được phép; kiểm status/hash trước mở bước sau, không có retry, test83 phương pháp mới hoặc FinalZ tự động.
 
 ## Assumed / chưa xác minh
 
-Chưa có đủ hai shard MPS hoặc metric R2; chưa có verdict474, P1-full329, FROZEN_SELECTION hay test83. Không suy equivalence8 thành mọi waveform bitwise giốngT4. Dataset s1 tồn tại private không đồng nghĩa remote hash đạt. Dữ liệu người nghe vẫn thiếu.
+Không suy MPS8/8 thành bitwise equivalence toàn474 hoặc KaggleR2. Không có kết quả mới nếu receipt chưa hoàn tất. Chưa khóaN nghe, chưa xác minh CFP2027. Handoff này không kết luận đạt acceptance và không sửa các FAIL lịch sử.
 
 ## Bước tiếp theo chính xác
 
-Theo dõi s2 hiện có, không khởi động worker trùng; sau hoàn tất kiểm hash, đánh giá lại gate và chạy s1 tuần tự. Chuẩn bị metric/analyzer cho R2-alt ở namespace v15, giữ nguyên các filev8 được khóa và nhãn thiết bị. Đăng ký mọi bổ sung prospective trước tính metric; giữ test83 chưa chấm đến khi freeze hợp lệ. Cập nhật báo cáo/phụ lục bằng bằng chứng mới, commit/push nhánh và bodyPR4 giữ draft/unmerged. Handoff<=75phút, FinalZ chỉ sau hạn hoặc STOP.
+Kiểm controller/worker hiện hữu, không launch trùng. Khi s2 xong, s1 kiểm lại gate rồi chạy. Sau đủ2shard: CLAP gốc preflight → metric baseline474 → bảng tái lập và P1metrics329 → P1statistics. Chỉ xử lý M3full nếu gate hợp lệ; không tạo freeze để mởtest. Rà report/paper/phụ lục theo kết quả mới, commit/push chỉ research-v5-panel và bodyPR4 giữ draft/unmerged. Handoff tối đa75phút, FinalZ chỉ sau hạn hoặc STOP.
