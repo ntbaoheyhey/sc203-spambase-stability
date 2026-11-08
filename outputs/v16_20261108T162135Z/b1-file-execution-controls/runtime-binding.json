@@ -1,0 +1,121 @@
+{
+  "scope": "synthetic",
+  "manifest_sha256": "0d2803a9265bae4028f4f1437869bbb43527a618bccfe160776396e5e4451897",
+  "paths": {
+    "synthetic-audio-0": {
+      "X": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-0-X.wav",
+      "V": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-0-V.wav",
+      "S": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-0-S.wav",
+      "C": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-0-C.wav"
+    },
+    "synthetic-audio-1": {
+      "X": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-1-X.wav",
+      "V": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-1-V.wav",
+      "S": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-1-S.wav",
+      "C": "outputs/v16_20261108T162135Z/local-only/b1-file-execution-controls/inputs/synthetic-audio-1-C.wav"
+    }
+  },
+  "input_pins": {
+    "synthetic-audio-0": {
+      "X": "09120af8e026ca7517bfad454551eead01462c4c073e80446df9e21d5fbd3819",
+      "V": "ff7115c725c9f2734ad29951254904652e237fb71b797dbd7afa90c360e3dac6",
+      "S": "09978a84deac24c55e7b6a2e4f943734ad8991ca95c720f3d972cfa19e997c5a",
+      "C": "545f04b4814725ad65e4c6ad515ad8ef15fdeab1d717e997815ffa53e02b762c"
+    },
+    "synthetic-audio-1": {
+      "X": "55d7666fc53927212933f81d844134aba58982f77ccca15088c27a12c44d4f88",
+      "V": "14fdceb1edc85df21e1fa8f874028bed48629934c96ae8f59c68a56b20605c36",
+      "S": "8ee8584ab8e95432993f1f93d34d5de86e30661a2ff64438d0131254c35a1713",
+      "C": "2c7738712b96e6045c7f9848e02feec5fc4fb98e367c5c1d187ad27c52c8c472"
+    }
+  },
+  "runtime": {
+    "scorer_sha256": "bae351a2595a82c82d31870da38c14c96fadbda5fed5a80e45fba81122923b71",
+    "transform_sha256": "4298d4942f7de8bde7acf401d1e4b3d41948654628309a4b180b51957d476680",
+    "pcm_export_sha256": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+    "package_lock_sha256": "44d95a0131cd62c4f548b41dafa243727986bddfa865ada642dbdd04ad897b75",
+    "stft_lock_sha256": "2e5d0a1bfa6c86d5ce210869f0df81ac9efbe176a5943aa875d9afaf25458a55",
+    "support_frames": 131072,
+    "sample_rate": 44100,
+    "channels": 2,
+    "pcm_subtype": "PCM_16"
+  },
+  "sources": {
+    "scripts/v16/b1_execution.py": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1",
+    "scripts/v16/b1_selection_transform.py": "14bc3ab712c9a2092f0720e7d16087b8a53b113c6788f9e201215d450d90eb4a",
+    "scripts/v16/b1_transfer.py": "257fff55b261680ac55521fab7f8b94c301afdead41ca153a684b99ec50f5b1e",
+    "scripts/v16/upstream_runtime.py": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126",
+    "scripts/v16/pq_baseline_audit.py": "da0461a070fd9187ee007bfad61783d53a4ffab37bc448e008a835ebf52bbb2e",
+    "scripts/v16/b1_frozen_test.py": "842edde69291e55101fc29b64c49e8011a2e0571eecd5908926b6f02788a383c",
+    "scripts/v16/b1_score_cache.py": "fb9c633587fb5acd317dd75cefb10951dd379f0f3e1c4c36fbf488467295d2e0",
+    "scripts/v16/b1_selection_cv.py": "28c6cd56232998e6a965fc089da8e00a0d6ad4233ccfb4f65746e20159459091",
+    "scripts/v16/b1_trial_journal.py": "cba4cc8315634d3a593bb006cacdce866a95fe207fc777bb3fdc77aa38984db7",
+    "scripts/v16/target_guard.py": "ced1c97a17cdb4cfb76cc3158ba7523ceddb090af02593d508e3f19a396d98ad",
+    "vendor/sonicmaster/evaluation/extract_kl_ssim_mass.py": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85",
+    "vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083"
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "librosa": "0.11.0",
+    "soundfile": "0.13.1",
+    "scikit-image": "0.25.2",
+    "torch": "2.8.0",
+    "torchaudio": "2.8.0",
+    "optuna": "4.9.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "model_coverage": {
+    "checkpoint": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/local-models/audiobox.pt.partial",
+      "sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32"
+    },
+    "wheel": {
+      "path": "outputs/v5_panel_20261106T025157Z/accounts/offline-download/outputs/v5_panel_20261106T025157Z/b1/offline-assets/wheelhouse/audiobox_aesthetics-0.0.4-py3-none-any.whl",
+      "sha256": "e9e596c2a6180e3cf3aa92013bfc838ba46b109603c1fc00c6ed7e3b4054291a"
+    },
+    "model_configuration": {
+      "proj_num_layer": 5,
+      "proj_ln": true,
+      "proj_act_fn": "gelu",
+      "proj_dropout": 0.0,
+      "nth_layer": 13,
+      "use_weighted_layer_sum": true,
+      "precision": "32",
+      "normalize_embed": true,
+      "output_dim": 1
+    },
+    "target_transform": {
+      "CE": {
+        "mean": 5.06865,
+        "std": 1.93029
+      },
+      "CU": {
+        "mean": 5.73633,
+        "std": 1.75669
+      },
+      "PC": {
+        "mean": 3.18591,
+        "std": 1.86637
+      },
+      "PQ": {
+        "mean": 6.57505,
+        "std": 1.51466
+      }
+    },
+    "strict_state_dict": true,
+    "parameter_elements": 103859112,
+    "precision": "torch.float32",
+    "autocast": false,
+    "device": "cpu",
+    "construction": "Explicit CPU construction from verified checkpoint; unchanged released predictor methods",
+    "packages": {
+      "torch": "2.8.0",
+      "torchaudio": "2.8.0",
+      "numpy": "1.26.4",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1"
+    }
+  },
+  "kl_unit": "raw KL; upstream kl_x1000 divided by1000"
+}

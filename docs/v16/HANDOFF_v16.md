@@ -1,6 +1,6 @@
 # v16 handoff — continuing, not Final Z
 
-2026-11-08 21:09Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
+2026-11-08 21:28Z. Branch `research-v5-panel`. D1 deadline09Nov00:30Z; Final Z09Nov13:00Z. Root STOP absent at checkpoint. Work continues; this is not a completed-task report.
 
 ## Verified
 
@@ -28,6 +28,9 @@
 - Coverage audit: only comp has enough fitting support for routes in the64-source cache. Other labels retain S by the prospective rule. PQ-only cost estimates are extrapolations, not completion promises. See `WS5_COVERAGE_AND_COST.md`.
 - Listening26CPU roundtrips/export verified; UI25checks, contract2checks, vi/en visualPASS. No real B1 listening audio or listeners; A15 incomplete.
 
+- Inherited file-backed integration completed18/18controls, eight actual upstream scalar/PQ calls and one PQ repeat on generated signals. No official input. Initial missing-torch FAIL retained. See `WS5_FILE_EXECUTION.md`.
+- Residual-delay validation diagnostic completed87/87known-delay synthetic controls. Across29known-filter sources/87windows, the10flagged sources have median absolute fitted delay4.8125→0.5625samples after expected inverse phase;12/30windows still exceed1sample and5/10sources vary by>1sample. No physical-delay or gate PASS is established. See `ALIGNMENT_RESIDUAL_DELAY.md`.
+
 ## Ledger and processes
 
 Three append-only ledgers total35.495520382T4-h encumbered: prior24.034732859 + run1400 provisional10.460787523 + WS4reservation1.0. Gate58. WS4runtime upper estimate0.742789h is not exact billing and is not credited back. F4extra<=2h only with the specified method/budget conditions; no training launched.
@@ -46,9 +49,9 @@ GitHub connector failed in an earlier segment; gh CLI reads work. Remote verifie
 
 ## Exact next steps
 
-1. Check `fad-freeze-checkpoint/result.json` before any checkpoint retry. It preserves the inherited completed phase/FAD/freeze work; no experiment needs repeating. One initial plotting import-failure source snapshot is unavailable; its FAIL and disclosed source-provenance gap are retained. All scientific outputs and completed-control sources have verified pins or a preserved versioned document mapping.
-2. Build per-sample execution provenance with generated synthetic waveforms and actual upstream scalar/PQ calls, so render/metric receipts derive from files rather than self-reported hashes. Keep official-data entry points closed. Do not repeat completed scheduler/CV/freeze fixtures without a code change.
-3. Consider a predeclared validation-only residual-phase delay diagnostic: expected inverse filter phase versus an added shared delay, with known-delay synthetic controls. This must not shift audio, read clean targets, score B1, replace the raw lag count or imply physical-alignment proof.
+1. Check `execution-delay-checkpoint/result.json` before any checkpoint retry. Inherited execution/delay results are verified without reruns. `fad-freeze-checkpoint/result.json` already confirms its earlier push. It preserves the inherited completed phase/FAD/freeze work; no experiment needs repeating. One initial plotting import-failure source snapshot is unavailable; its FAIL and disclosed source-provenance gap are retained. All scientific outputs and completed-control sources have verified pins or a preserved versioned document mapping.
+2. File-backed execution is complete for selection scalar/PQ caches. Next connect all nine fixed WS3 branches, supplementary MR-STFT/LSD and CPU-v2 CLAP to the prepared analysis tables using generated signals. Preserve immutable run/source bindings; keep official-data entry points closed. Do not repeat completed fixtures without a relevant code change.
+3. Residual-phase delay diagnostic is finished and does not clear the gate. Do not repeat it, shift audio, replace raw lag counts or call fitted slopes physical delays.
 4. If the pending amendment is approved: archive exact authorization and commit before any new-branch metric. Implement canonical common-support baseline/comparator scoring and phase-flag strata, retaining original reproduction tables. No approval has arrived at this checkpoint; B1 stays unscored.
 5. Semantic handoff/commit/push at least every60min; STOP check at least every15min. Continue through09Nov13:00Z, then Final Z acceptance/report. No early Final Z.
 
