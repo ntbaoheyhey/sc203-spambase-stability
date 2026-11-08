@@ -92,3 +92,7 @@ results/v3/*/main.out
 
 # Signed output URL diagnostic is preserved locally only.
 /outputs/v15_20261107T234821Z/second-model/gpu-attempt-a1/output-url-diagnosis/result.json
+
+# MPS gate retains an original local process executable path; publish redacted derivative.
+/outputs/v15_*/mps-shard-s*/launch-gate-*.json
+!/outputs/v15_*/mps-shard-s*/launch-gate-*.redacted.json

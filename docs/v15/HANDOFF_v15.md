@@ -1,27 +1,27 @@
-# Bàn giao v15 - tiếp tục, chưa Final Z
+# Bàn giao v15 — tiếp tục, chưa Final Z
 
-Cập nhật UTC: 2026-11-08T02:05:57.251519+00:00. HEAD `ca2f3cdeaec896299f4b1f04d16f88d049a3f1e9`; chỉ nhánh `research-v5-panel`. Hạn kết thúc 2026-11-09 00:00Z, tức 07:00 Việt Nam. STOP không tồn tại khi lập bản này.
+Cập nhật UTC: 2026-11-08T06:15:38.465781+00:00. HEAD `24f6001f9979a1dfafa2d8e3aa1c40f057c8d3f2`, nhánh `research-v5-panel`; hạn 2026-11-09 00:00Z (07:00 Việt Nam). STOP không tồn tại.
 
 ## Verified
 
-- PREREG_v15 tại `3267680` trước metric/inference mới; ba khóa gốc giữ nguyên. QA phụ lục kiểm lại 19 tệp gói thứ Hai v14, không đổi hash.
-- R2 vẫn unavailable: s1 owner listing không có dataset mới, đã tái hiện TypeError offline, thiếu traceback gốc và ô quyền create lần hai còn trống. S2 create HTTP 200 nhưng verify 403, dừng nhánh. Không retry 403; không cast MPS khi thiếu quyền.
-- P13v2 PASS qua Transformers độc lập cùng checkpoint; core và 48 F1 hoàn tất, thứ hạng CPU/T4 giữ nguyên. P13 lịch sử FAIL không sửa.
-- Apollo lượt GPU thứ hai hoàn tất 64/64 nguồn, hash đầu ra khớp; CPU metrics và statistics hoàn tất, kiểm độc lập 7 nguồn PASS. Copy thắng Apollo trên mel/MR ở 64 nguồn, LSD 63, SI 60; Apollo có PQ cao hơn Copy nhưng chưa đạt ngưỡng thực tiễn. Apollo và DSP đều không đạt gate Pareto. Đây là cùng validation 64 tái sử dụng, chưa có test độc lập.
-- Hai lượt Apollo đã đối soát 0.341193288531 T4-giờ; không còn reservation. Giữ mẫu CPU chẩn đoán riêng và lượt GPU OOM ban đầu. Không submit lượt thứ ba.
-- Bộ nghe v3: 24 nguồn main + 2 training, 156 WAV/sáu điều kiện, archive 430 tệp kiểm hash. Browser/audio/synthetic QA PASS. FixedBlend alpha 0 trùng Copy; DSP gần trùng sau cân loudness; M3/Apollo không nằm trong bộ này. Preview không thu điểm. Hướng dẫn `PILOT_START_HERE.md` và mẫu nhật ký bổ sung riêng; archive cũ giữ nguyên.
-- Người dùng muốn pilot sớm nhất có thể. Đã giải thích mục đích và chuẩn bị hướng dẫn; chưa có người phụ trách, lịch hoặc phản hồi thật. Không liên hệ/tuyển người hoặc khóa N main.
-- Oracle K 4/8/16 đủ metric/PQ/CI, chỉ thăm dò dùng target; chưa mở P1-full. WS7 có 21 nguồn mới toàn văn, claim-status và citation/venue audit; CFP ISMIR 2027 chưa xác minh.
-- Phụ lục thứ Hai riêng đúng 2 trang, 46 mục số liệu kiểm nguồn và kiểm hiển thị PASS. Phụ lục QA PASS; checkpoint đang chờ commit/push.
+- Người dùng AGREED cho cả S1_CREATE_ONE_MORE_ATTEMPT và MPS_FLOAT32_POSITIONAL_EMBEDDING; receipt r2-authorization/user-approval.json. Bổ sung prospective `PREREG_v15_R2_AUTHORIZED.md` đã commit ở 24f6001 trước output.
+- S1 attempt2/2: owner listing mới xác minh không tồn tại; upload và create private HTTP200, trả ref đúng. Xác minh owner/file list đạt, nhưng SDK xử lý DownloadDataset HTTP302 thành JSONDecodeError, chưa có remote hash. Receipt s1-create-attempt2/verification/result.json; không gửi lại create hoặc nhánh xác minh.
+- S2 Kaggle vẫn BLOCKED vì verify403; không retry. Chưa submit R2 lên Kaggle, chi phí R2 T4 mới bằng0.
+- MPS đạt8/8 đúng mẫu khóa, mọi mel/MR/LSD trong tolerance v14. Dự toán 0.904325giờ/shard, dưới10giờ. Chạy nguyên shard theo thứ tự s2 rồi s1 nếu gate còn hợp lệ; nhãn DEVICE DEVIATION, hai heavyCPUslot, caffeinate/cắm điện. Chỉ inference, chưa mở target metric/test83.
+- MPS s2: in_progress, 5/237 receipt. MPS s1: not_launched, 0/237 receipt. Đọc file thực để lấy tiến độ mới; handoff không hứa hoàn tất.
+- P13v2 PASS, core+48F1 đủ; P13 cũ vẫn FAIL. Apollo/DSP đủ64validation, không đạt gate cải thiện Pareto. Oracle K4/8/16 đủPQ/CI trên64validation, chỉ thăm dò.
+- Bộ nghe đã QA PASS:24main+2training,156WAV; preview không thu điểm. Có PILOT_START_HERE và nhật ký; chưa có người/lịch/dữ liệu pilot, chưa khóaN. Không liên hệ ai.
+- Phụ lục riêng2trang đã push a939864,46mụcQA; phản ánh thời điểm trước quyềnR2 mới. Gói thứ Hai v14 giữ nguyên. WS7 có21nguồn mới toàn văn; CFP2027 chưa xác minh.
+- Đã ghi sai lệch nhịp handoff ở OPERATIONAL_DEVIATIONS.md; không xóa hoặc tự chấmPASS.
 
-## Ledger và intent
+## Ledger / intents
 
-Aajayagh 22.236671547642; lquangnhtt 1.798061311352; tổng 24.034732858994/60 T4-giờ, gate 58. `registry/v15-gpu-ledger.jsonl` giữ runtime/quota thực và fresh quota của mỗi lượt. Không còn job GPU cần polling. Intent đã gửi không phát lại; hai trường s1-create/MPS-cast vẫn false.
+Aajayagh 22.236671547642; lquangnhtt 1.798061311352; tổng 24.034732858994/60T4h, gate58. Không có reservationGPU mới. S1 upload/create lần2 đã tiêu thụ; không gửi lại. MPS resume chỉ bỏ qua receipt có hash đúng, intent dang dở phải đối soát, không tự replay.
 
 ## Assumed / chưa xác minh
 
-Không suy điểm metric thành sở thích người nghe hoặc khái quát ngoài validation. R2, P1-full, FROZEN_SELECTION và test83 vẫn chưa chạy vì thiếu điều kiện. Pilot cần nhóm xác nhận người phụ trách/thời gian. Reminder successor chỉ tiếp quản sau owner cũ tự thoát; snapshot tự động không thay handoff ngữ nghĩa.
+Chưa có đủ hai shard MPS hoặc metric R2; chưa có verdict474, P1-full329, FROZEN_SELECTION hay test83. Không suy equivalence8 thành mọi waveform bitwise giốngT4. Dataset s1 tồn tại private không đồng nghĩa remote hash đạt. Dữ liệu người nghe vẫn thiếu.
 
 ## Bước tiếp theo chính xác
 
-Hoàn tất pin/path/secret audit và checkpoint commit/push nếu chưa có receipt; cập nhật body PR #4, giữ draft/open/unmerged. Kiểm backlog từng dòng, kiểm STOP và chỉ tiếp tục các phần đã được cho phép. Có thể phát triển khung paper từ kết quả đã kiểm; không đổi protocol, chọn lại mô hình hoặc chạy thêm test. Giữ handoff ngữ nghĩa tối đa 75 phút, mục tiêu 60 phút, và checkpoint khoảng 3 giờ. Final Z chỉ sau 2026-11-09 00:00Z hoặc STOP thật; không tạo acceptance cuối sớm.
+Theo dõi s2 hiện có, không khởi động worker trùng; sau hoàn tất kiểm hash, đánh giá lại gate và chạy s1 tuần tự. Chuẩn bị metric/analyzer cho R2-alt ở namespace v15, giữ nguyên các filev8 được khóa và nhãn thiết bị. Đăng ký mọi bổ sung prospective trước tính metric; giữ test83 chưa chấm đến khi freeze hợp lệ. Cập nhật báo cáo/phụ lục bằng bằng chứng mới, commit/push nhánh và bodyPR4 giữ draft/unmerged. Handoff<=75phút, FinalZ chỉ sau hạn hoặc STOP.

@@ -1,4 +1,4 @@
 # Việc cần con người
 
-- s1: owner listing hoàn tất, không có ref mới; trường S1_CREATE_ONE_MORE_ATTEMPT chưa AGREED nên không tạo lần hai. Receipt: outputs/v15_20261107T234821Z/s1-reconcile/owner-list-endpointfix-result.json.
-- Ai tổ chức pilot nghe nội bộ 3–5 người và vào thời gian nào: chưa được xác định; chưa liên hệ hay tuyển ai.
+- Hai quyền s1-create/MPS đã được người dùng AGREED và ghi nhận ở `r2-authorization/user-approval.json`; không còn chờ xác nhận hai mục này.
+- Pilot nghe nội bộ3–5người: người dùng muốn sớm nhất có thể. Bộ nghe và hướng dẫn đã sẵn; nhóm vẫn cần chỉ định người tổ chức và lịch thực tế. Chưa liên hệ hay tuyển ai; không có dữ liệu người nghe.
