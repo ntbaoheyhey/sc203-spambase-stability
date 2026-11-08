@@ -1,0 +1,59 @@
+{
+  "current": {
+    "pq": {
+      "all_parameters_cpu": true,
+      "loaded_parameter_elements": 103859112,
+      "strict_state_dict": true,
+      "loader": "AesMultiOutput from pinned wheel; explicit CPU construction and independent segmentation/weighted aggregation; pinned torchaudio resampler functions unchanged"
+    },
+    "clap": {
+      "audio_branch_tensors": 287,
+      "audio_projection_tensors": 4,
+      "unused_text_and_training_tensors": 214,
+      "strict_audio_state_dict": true,
+      "all_parameters_cpu": true,
+      "loader": "Exact pinned HTSAT-base and projection; audio-only path, unchanged weights; tokenizer and text tower not loaded"
+    },
+    "pins": [
+      {
+        "utc": "2026-11-07T15:13:13.792095+00:00",
+        "repo": "facebook/audiobox-aesthetics",
+        "http_status": 200,
+        "data": {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/local-models/audiobox.pt.partial",
+          "bytes": 415520834,
+          "sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32"
+        },
+        "expected_sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32",
+        "verified": true,
+        "partial_name_retained": true
+      },
+      {
+        "utc": "2026-11-07T15:15:08.455603+00:00",
+        "repo": "lukewys/laion_clap",
+        "http_status": 200,
+        "data": {
+          "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/local-models/clap.pt.partial",
+          "bytes": 2352471003,
+          "sha256": "fae3e9c087f2909c28a09dc31c8dfcdacbc42ba44c70e972b58c1bd1caf6dedd"
+        },
+        "expected_sha256": "fae3e9c087f2909c28a09dc31c8dfcdacbc42ba44c70e972b58c1bd1caf6dedd",
+        "verified": true,
+        "partial_name_retained": true
+      }
+    ]
+  },
+  "original": {
+    "checkpoint": {
+      "path": "outputs/v8_20261107T051659Z/inputs/630k-audioset-best.pt",
+      "sha256": "8053c9775516af2f4902e1e8281e356cc1bf7a85e8b761908170767b77c3f037"
+    },
+    "model": "HTSAT-tiny",
+    "device": "cpu",
+    "strict_audio_state_dict": true,
+    "audio_branch_tensors": 200,
+    "audio_projection_tensors": 4,
+    "preprocessing": "verbatim pinned quantization/get_audio_features; rand_trunc/repeatpad; seed8203/id",
+    "embedding": "verbatim pinned get_audio_embedding; same operators/weights, not independent model"
+  }
+}
