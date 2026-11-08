@@ -1,6 +1,7 @@
 """Publish separate reports only after complete results and independent audit."""
 import argparse
 import csv
+import math
 from pathlib import Path
 
 import common as c
@@ -25,6 +26,11 @@ def interval(value):
 
 def baseline():
     audit_path, audit = verified('baseline')
+    delta_path = c.OUT / 'verify-baseline-deltas.json'
+    delta_audit = c.read(delta_path)
+    assert delta_audit['status'] == 'PASS'
+    for pin in delta_audit['evidence']:
+        assert c.sha(pin['path']) == pin['sha256']
     root = c.OUT / 'r2-alt-analysis-adapter/r2-analysis'
     summary = c.read(root / 'summary.json')
     assert summary['n_sources'] == 474
@@ -39,7 +45,7 @@ def baseline():
         '| Shard | Nguồn hoàn tất | Thiết bị suy luận | Thiết bị metric | T4-h mới |',
         '|---|---:|---|---|---:|',
     ]
-    sources = [root / 'summary.json', audit_path, root.parent / 'adapter.json']
+    sources = [root / 'summary.json', audit_path, delta_path, root.parent / 'adapter.json']
     for shard in [1, 2]:
         path = c.OUT / f'mps-shard-s{shard}/completion.json'
         item = c.read(path)
@@ -83,6 +89,9 @@ def baseline():
               f"Kiểm tổng hợp độc lập: {audit['count']} mục PASS; sai lệch lớn nhất "
               f"{audit['max_absolute_error']:.3g}, dung sai {audit['tolerance']:.3g}. "
               'Kiểm này không chứng minh tính tương đương thiết bị trên toàn cohort.', '',
+              f"Kiểm riêng toàn bộ CI paired: {delta_audit['scalar_intervals_checked']} khoảng scalar và "
+              f"{delta_audit['fad_intervals_checked']} khoảng FAD; cả ba verdict bảng được tính lại độc lập, PASS. "
+              'Khoảng không xác định được giữ nguyên, không âm thầm loại nguồn.', '',
               '## Assumed / chưa xác minh', '',
               'Không suy thứ hạng metric thành sở thích người nghe, hoặc thành hiệu quả của phương pháp mới. '
               'Chưa có dữ liệu người nghe. Mọi kết luận M3 phụ thuộc gate P1 riêng.', '',
@@ -97,6 +106,14 @@ def p1():
     assert result['status'] == 'complete' and result['sources'] == 329
     assert result['test_scored'] is False and result['FROZEN_SELECTION_created'] is False
     rows = list(csv.DictReader((root / 'noop.csv').open()))
+    from r2_roster import load_roster
+    roster = load_roster('p1_trainval329')
+    observations = []
+    for source in roster:
+        copy = c.read(c.OUT / 'p1-full-cpu-metrics/alpha_0' / (source['id'] + '.json'))
+        model = c.read(c.OUT / 'r2-alt-cpu-metrics/metrics/baseline' / (source['id'] + '.json'))
+        assert copy['v11_split'] == model['v11_split'] == source['v11_split']
+        observations.append((copy['metrics'], model['metrics']))
     lines = ['# P1-full — headroom và gate trên train + validation', '', '## Verified', '',
              'Phạm vi 329 nguồn: 247 train + 82 validation; suy luận MPS/metric CPU, '
              '**DEVICE DEVIATION**. Đây là phân tích thăm dò, oracle được dùng target.', '',
@@ -109,6 +126,13 @@ def p1():
         if row['split'] != 'trainval':
             continue
         assert int(row['sources']) == 329
+        metric = row['metric']
+        direction = -1 if metric in ['mr_stft', 'lsd'] else 1
+        differences = [direction * (a[metric] - b[metric]) for a, b in observations]
+        assert sum(d > 0 for d in differences) == int(row['copy_wins'])
+        assert sum(d < 0 for d in differences) == int(row['model_wins'])
+        assert sum(d == 0 for d in differences) == int(row['ties'])
+        assert abs(math.fsum(differences) / 329 - float(row['copy_favorable_delta'])) <= 1e-10
         lines.append(f"| {row['metric']} | {row['copy_wins']} | {row['model_wins']} | {row['ties']} | "
                      f"{number(row['copy_favorable_delta'])} | {interval([row['ci_low'], row['ci_high']])} |")
     lines += ['', 'Các bảng đầy đủ mean/CI, headroom so từng baseline và per-source-best, '

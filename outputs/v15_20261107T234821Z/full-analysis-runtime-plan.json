@@ -1,0 +1,174 @@
+{
+  "utc": "2026-11-08T07:43:40.294517+00:00",
+  "status": "ESTIMATE_ONLY",
+  "workloads": [
+    {
+      "phase": "R2-all",
+      "sources": 474,
+      "calls": 40000,
+      "estimated_median_wall_hours": 0.21464027777255978,
+      "maximum_observed_times_calls_hours": 0.2295217555608057
+    },
+    {
+      "phase": "R2-single",
+      "sources": 260,
+      "calls": 40000,
+      "estimated_median_wall_hours": 0.05423426110711363,
+      "maximum_observed_times_calls_hours": 0.05662545555525059
+    },
+    {
+      "phase": "R2-multi",
+      "sources": 214,
+      "calls": 40000,
+      "estimated_median_wall_hours": 0.03578448889432669,
+      "maximum_observed_times_calls_hours": 0.0407907444443683
+    },
+    {
+      "phase": "P1-trainval",
+      "sources": 329,
+      "calls": 150000,
+      "estimated_median_wall_hours": 0.3457812291571827,
+      "maximum_observed_times_calls_hours": 0.3907864583349389
+    },
+    {
+      "phase": "P1-train",
+      "sources": 247,
+      "calls": 150000,
+      "estimated_median_wall_hours": 0.18042620831693057,
+      "maximum_observed_times_calls_hours": 0.1927465416808142
+    },
+    {
+      "phase": "P1-val",
+      "sources": 82,
+      "calls": 150000,
+      "estimated_median_wall_hours": 0.019596375011587952,
+      "maximum_observed_times_calls_hours": 0.023572916650967574
+    }
+  ],
+  "timings": {
+    "82": {
+      "median_seconds": 0.00047031300027811085,
+      "maximum_seconds": 0.0005657499996232218,
+      "measured_seconds": [
+        0.0004763750002894085,
+        0.0004477500006032642,
+        0.0005657499996232218,
+        0.0005528749998120475,
+        0.00047566700050083455,
+        0.00041008300013345433,
+        0.00045899999986431794,
+        0.0005043330002081348,
+        0.00046495900005538715,
+        0.000458415999673889
+      ],
+      "synthetic_seed": 901599,
+      "warmups": 1,
+      "measured_draws": 10
+    },
+    "214": {
+      "median_seconds": 0.003220604000489402,
+      "maximum_seconds": 0.0036711669999931473,
+      "measured_seconds": [
+        0.0031850410005063168,
+        0.0036711669999931473,
+        0.0031142500001806184,
+        0.0035067919998255093,
+        0.0031717500005470356,
+        0.0036496249995252583,
+        0.002479457999470469,
+        0.003101999999671534,
+        0.0032561670004724874,
+        0.0033400410002286662
+      ],
+      "synthetic_seed": 901731,
+      "warmups": 1,
+      "measured_draws": 10
+    },
+    "247": {
+      "median_seconds": 0.004330228999606334,
+      "maximum_seconds": 0.004625917000339541,
+      "measured_seconds": [
+        0.0038125829996715765,
+        0.004073332999723789,
+        0.00434191699969233,
+        0.004416124999806925,
+        0.004325832999711565,
+        0.004625917000339541,
+        0.004343667000284768,
+        0.004283000000214088,
+        0.004334624999501102,
+        0.003964292000091518
+      ],
+      "synthetic_seed": 901764,
+      "warmups": 1,
+      "measured_draws": 10
+    },
+    "260": {
+      "median_seconds": 0.004881083499640226,
+      "maximum_seconds": 0.0050962909999725525,
+      "measured_seconds": [
+        0.0049980000003415626,
+        0.0048043329998108675,
+        0.0050962909999725525,
+        0.004870249999839871,
+        0.00429779200021585,
+        0.00484358300036547,
+        0.004303249999793479,
+        0.005093917000522197,
+        0.004891916999440582,
+        0.004931833000227925
+      ],
+      "synthetic_seed": 901777,
+      "warmups": 1,
+      "measured_draws": 10
+    },
+    "329": {
+      "median_seconds": 0.008298749499772384,
+      "maximum_seconds": 0.009378875000038533,
+      "measured_seconds": [
+        0.009378875000038533,
+        0.008190583000214247,
+        0.008161582999491657,
+        0.008724167000764282,
+        0.009053166999365203,
+        0.007950000000164437,
+        0.008240457999818318,
+        0.00835704099972645,
+        0.007438833000378509,
+        0.008637334000013652
+      ],
+      "synthetic_seed": 901846,
+      "warmups": 1,
+      "measured_draws": 10
+    },
+    "474": {
+      "median_seconds": 0.01931762499953038,
+      "maximum_seconds": 0.020656958000472514,
+      "measured_seconds": [
+        0.02021100000001752,
+        0.01891470800001116,
+        0.019381624999368796,
+        0.018413083999803348,
+        0.020656958000472514,
+        0.020546040999761317,
+        0.019578458000069077,
+        0.018213207999906444,
+        0.019253624999691965,
+        0.018892875000346976
+      ],
+      "synthetic_seed": 901991,
+      "warmups": 1,
+      "measured_draws": 10
+    }
+  },
+  "script": {
+    "path": "src/sonic_v8/statistics.py",
+    "sha256": "ba171e392174914e39930a6b2a6a5ae50eafe5274ccc2d4069a8087fb5de92bb"
+  },
+  "estimated_sequential_wall_hours": 0.8504628402597012,
+  "maximum_observed_times_calls_hours": 0.9340438722271454,
+  "limits": "Synthetic matrices; excludes scoring, I/O, independent QA, rendering and contention changes. Actual runtime and completion receipts govern scheduling.",
+  "new_scientific_results": false,
+  "protocol_changed": false,
+  "network": false
+}

@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-08T07:45:27.373938+00:00",
+  "original_path": "scripts/v15/estimate_full_analysis_runtime.py",
+  "original_bytes_preserved": {
+    "path": "outputs/v15_20261107T234821Z/diagnostics/estimate_full_analysis_runtime.syntax-error.py.txt",
+    "sha256": "119d1e9e60d17ce2dc520daa0dacf1457c950aaddc69a1888667bf26597fa16d"
+  },
+  "successor": {
+    "path": "scripts/v15/estimate_full_analysis_runtime_syntaxfix1.py",
+    "sha256": "6b79940cd2b2c9272db40897b74c32316dd2c440fd782ad82155f4aa778aa66b"
+  },
+  "result": {
+    "path": "outputs/v15_20261107T234821Z/full-analysis-runtime-plan.json",
+    "sha256": "103b593a64c1f667b0ddf0ace5e93b7c971ca96ad45eaaf372d73fe25e65075a"
+  },
+  "failures": [
+    {
+      "path": "outputs/v15_20261107T234821Z/full-analysis-runtime-plan-wrapper-result.json",
+      "sha256": "a93e7de3ae7d91af35a0397d2e6f2cdf85bf92348c4c33683f729c10d6bf85c1"
+    },
+    {
+      "path": "outputs/v15_20261107T234821Z/full-analysis-runtime-plan-syntaxfix1-wrapper-result.json",
+      "sha256": "282e7163e6fd98e38b428e6e0ee4c23b738771d19ffb8cfb1121e2c3a3c9226b"
+    }
+  ],
+  "reason": "First wrapper encountered a literal escaped-newline syntax error. The first correction command also had a syntax error, so the second wrapper found no file. The corrected file compiled before the third wrapper and the synthetic timing completed.",
+  "scientific_inference_or_scoring_repeated": false,
+  "source_rename_only": true,
+  "original_logs_preserved": true
+}

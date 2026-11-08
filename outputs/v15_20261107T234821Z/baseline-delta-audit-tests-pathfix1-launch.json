@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-08T07:53:02.909702+00:00",
+  "pid": 66601,
+  "phase": "baseline-delta-audit-tests-pathfix1",
+  "script": "scripts/v15/run_logged.py",
+  "script_sha256_at_launch": "a57a293ff12d791395f5f19af98608c030c7c6aa7a305525d5a275d778c03f44",
+  "common_sha256": "8ffb124a84650499055ab8e9131c4c71b2d87f585b6e2ccafc7b0c7e47531d64",
+  "commit_sha": "b981ac45da608f6f688c224995e10667b41766c9",
+  "device": "cpu",
+  "parameters": {
+    "command": [
+      ".qa/v14-device/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_v15_baseline_delta_audit.py",
+      "tests/v15/test_full_aggregate_verifier.py"
+    ]
+  }
+}
