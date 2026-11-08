@@ -1,180 +1,232 @@
 HANDOFF_FRESH
-# AUTO SNAPSHOT 2026-11-08T00:35:13.868895+00:00
-VN: 2026-11-08T07:35:13.868895+07:00
+# AUTO SNAPSHOT 2026-11-08T02:05:16.202895+00:00
+VN: 2026-11-08T09:05:16.202895+07:00
 Branch: research-v5-panel
-HEAD: 326768051ec713cb48997acfae97fad410b1d10a
+HEAD: ca2f3cdeaec896299f4b1f04d16f88d049a3f1e9
 STOP: False
 DONE: False
 ## Git (chỉ tên file)
+.gitignore
 docs/v13/handoff/reminder-launch.log
 docs/v13/handoff/reminder.log
 docs/v14/handoff/reminder.log
+docs/v15/BACKLOG_STATUS.md
 docs/v15/HANDOFF_v15.md
+docs/v15/PAPER_ROADMAP.md
+docs/v15/REPRODUCTION_REPORT.md
+docs/v15/handoff/AUTO_SNAPSHOT_latest.md
+docs/v15/handoff/reminder.log
+docs/v15/listening_kit/README.md
 registry/runs.jsonl
-scripts/v15/run_logged.py
+registry/v15-runs.jsonl
 docs/v13/handoff/DONE
-docs/v15/NEEDS_HUMAN.md
-docs/v15/handoff/
+docs/v15/SECOND_MODEL.md
+docs/v15/handoff/AUTO_SNAPSHOT_20261108T012015346090Z.md
+docs/v15/handoff/REMINDER_ACK_20261108T015256Z
+docs/v15/listening_kit/PILOT_START_HERE.md
+docs/v15/listening_kit/pilot-session-log.template.json
+docs/v15/monday_addendum/
+output/pdf/sc203_monday_v15_addendum.pdf
 outputs/v13_20261107T155058Z/prereg-commit.json
 outputs/v13_20261107T155058Z/registry-tests-v2-launch.json
-outputs/v15_20261107T234821Z/apollo-dependency-omegaconf-launch.json
-outputs/v15_20261107T234821Z/apollo-dependency-omegaconf-result.json
-outputs/v15_20261107T234821Z/apollo-dependency-omegaconf.redacted.log
-outputs/v15_20261107T234821Z/band-oracle-launch.json
-outputs/v15_20261107T234821Z/band-oracle-wrapper-launch.json
-outputs/v15_20261107T234821Z/band-oracle-wrapper-result.json
-outputs/v15_20261107T234821Z/band-oracle-wrapper.redacted.log
-outputs/v15_20261107T234821Z/band-oracle/
-outputs/v15_20261107T234821Z/clap-core-launch.json
-outputs/v15_20261107T234821Z/clap-core-repair1-launch.json
-outputs/v15_20261107T234821Z/clap-core-repair1-wrapper-launch.json
-outputs/v15_20261107T234821Z/clap-core-repair1-wrapper-result.json
-outputs/v15_20261107T234821Z/clap-core-repair1-wrapper.redacted.log
-outputs/v15_20261107T234821Z/clap-core-wrapper-launch.json
-outputs/v15_20261107T234821Z/clap-core-wrapper-result.json
-outputs/v15_20261107T234821Z/clap-core-wrapper.redacted.log
-outputs/v15_20261107T234821Z/clap-f1-launch.json
-outputs/v15_20261107T234821Z/clap-f1-wrapper-launch.json
-outputs/v15_20261107T234821Z/clap-f1-wrapper-result.json
-outputs/v15_20261107T234821Z/clap-f1-wrapper.redacted.log
-outputs/v15_20261107T234821Z/clap-independent-launch.json
-outputs/v15_20261107T234821Z/clap-independent-repair1-launch.json
-outputs/v15_20261107T234821Z/clap-independent-repair1-wrapper-launch.json
-outputs/v15_20261107T234821Z/clap-independent-repair1-wrapper-result.json
-outputs/v15_20261107T234821Z/clap-independent-repair1-wrapper.redacted.log
-outputs/v15_20261107T234821Z/clap-independent-wrapper-launch.json
-outputs/v15_20261107T234821Z/clap-independent-wrapper-result.json
-outputs/v15_20261107T234821Z/clap-independent-wrapper.redacted.log
-outputs/v15_20261107T234821Z/clap-statistics-launch.json
-outputs/v15_20261107T234821Z/clap-statistics-wrapper-launch.json
-outputs/v15_20261107T234821Z/clap-statistics-wrapper-result.json
-outputs/v15_20261107T234821Z/clap-statistics-wrapper.redacted.log
-outputs/v15_20261107T234821Z/clap-v2/
-outputs/v15_20261107T234821Z/dataset-wrapper-tests-launch.json
-outputs/v15_20261107T234821Z/dataset-wrapper-tests-result.json
-outputs/v15_20261107T234821Z/dataset-wrapper-tests.redacted.log
-outputs/v15_20261107T234821Z/listening-download-launch.json
-outputs/v15_20261107T234821Z/listening-download-parquet-launch.json
-outputs/v15_20261107T234821Z/listening-download-parquet-repair1-launch.json
-outputs/v15_20261107T234821Z/listening-download-recovery1-launch.json
-outputs/v15_20261107T234821Z/listening-download-recovery1-wrapper-launch.json
-outputs/v15_20261107T234821Z/listening-download-recovery1-wrapper-result.json
-outputs/v15_20261107T234821Z/listening-download-recovery1-wrapper.redacted.log
-outputs/v15_20261107T234821Z/listening-download-wrapper-launch.json
-outputs/v15_20261107T234821Z/listening-download-wrapper-result.json
-outputs/v15_20261107T234821Z/listening-download-wrapper.redacted.log
-outputs/v15_20261107T234821Z/listening-parquet-repair1-wrapper-launch.json
-outputs/v15_20261107T234821Z/listening-parquet-wrapper-launch.json
-outputs/v15_20261107T234821Z/listening-parquet-wrapper-result.json
-outputs/v15_20261107T234821Z/listening-parquet-wrapper.redacted.log
-outputs/v15_20261107T234821Z/listening-selection-launch.json
-outputs/v15_20261107T234821Z/listening-selection-wrapper-launch.json
-outputs/v15_20261107T234821Z/listening-selection-wrapper-result.json
-outputs/v15_20261107T234821Z/listening-selection-wrapper.redacted.log
-outputs/v15_20261107T234821Z/listening/
-outputs/v15_20261107T234821Z/literature-additions-launch.json
-outputs/v15_20261107T234821Z/literature-additions-wrapper-launch.json
-outputs/v15_20261107T234821Z/literature-additions-wrapper-result.json
-outputs/v15_20261107T234821Z/literature-additions-wrapper.redacted.log
-outputs/v15_20261107T234821Z/literature-fulltext-launch.json
-outputs/v15_20261107T234821Z/literature-fulltext-repair1-launch.json
-outputs/v15_20261107T234821Z/literature-fulltext-repair1-wrapper-launch.json
-outputs/v15_20261107T234821Z/literature-fulltext-repair1-wrapper-result.json
-outputs/v15_20261107T234821Z/literature-fulltext-repair1-wrapper.redacted.log
-outputs/v15_20261107T234821Z/literature-fulltext-wrapper-launch.json
-outputs/v15_20261107T234821Z/literature-fulltext-wrapper-result.json
-outputs/v15_20261107T234821Z/literature-fulltext-wrapper.redacted.log
-outputs/v15_20261107T234821Z/literature/
-outputs/v15_20261107T234821Z/loudness-dependency-future-launch.json
-outputs/v15_20261107T234821Z/loudness-dependency-future-result.json
-outputs/v15_20261107T234821Z/loudness-dependency-future.redacted.log
-outputs/v15_20261107T234821Z/loudness-dependency-launch.json
-outputs/v15_20261107T234821Z/loudness-dependency-result.json
-outputs/v15_20261107T234821Z/loudness-dependency.redacted.log
-outputs/v15_20261107T234821Z/new-private-s2/
-outputs/v15_20261107T234821Z/prereg-commit.json
-outputs/v15_20261107T234821Z/r2-alt-decision.json
-outputs/v15_20261107T234821Z/reminder-process-launch.json
-outputs/v15_20261107T234821Z/reminder-versioning.json
-outputs/v15_20261107T234821Z/remote-environment-launch.json
-outputs/v15_20261107T234821Z/remote-environment-result.json
-outputs/v15_20261107T234821Z/remote-environment.redacted.log
-outputs/v15_20261107T234821Z/s1-offline-diagnosis-launch.json
-outputs/v15_20261107T234821Z/s1-owner-list-clientfix-launch.json
-outputs/v15_20261107T234821Z/s1-owner-list-endpointfix-launch.json
-outputs/v15_20261107T234821Z/s1-owner-list-launch.json
-outputs/v15_20261107T234821Z/s1-reconcile/
-outputs/v15_20261107T234821Z/s2-private-upload-launch.json
-outputs/v15_20261107T234821Z/s2-remote-verify-launch.json
-outputs/v15_20261107T234821Z/second-model-apollo-recovery1-launch.json
-outputs/v15_20261107T234821Z/second-model-apollo-recovery1-wrapper-launch.json
-outputs/v15_20261107T234821Z/second-model-assets-launch.json
-outputs/v15_20261107T234821Z/second-model-assets-wrapper-launch.json
-outputs/v15_20261107T234821Z/second-model-assets-wrapper-result.json
-outputs/v15_20261107T234821Z/second-model-assets-wrapper.redacted.log
-outputs/v15_20261107T234821Z/second-model-run-launch.json
-outputs/v15_20261107T234821Z/second-model-run-recovery1-wrapper-launch.json
-outputs/v15_20261107T234821Z/second-model-run-recovery1-wrapper-result.json
-outputs/v15_20261107T234821Z/second-model-run-recovery1-wrapper.redacted.log
-outputs/v15_20261107T234821Z/second-model-run-wrapper-launch.json
-outputs/v15_20261107T234821Z/second-model-run-wrapper-result.json
-outputs/v15_20261107T234821Z/second-model-run-wrapper.redacted.log
-outputs/v15_20261107T234821Z/second-model/
-registry/v15-runs.jsonl
-scripts/v15/band_oracle.py
-scripts/v15/clap_core.py
-scripts/v15/clap_core_repair1.py
-scripts/v15/clap_f1.py
-scripts/v15/clap_independent.py
-scripts/v15/clap_independent_repair1.py
-scripts/v15/clap_statistics.py
-scripts/v15/dataset_request.py
-scripts/v15/diagnose_s1.py
-scripts/v15/fetch_literature.py
-scripts/v15/fetch_literature_additions.py
-scripts/v15/fetch_literature_repair1.py
-scripts/v15/list_s1.py
-scripts/v15/list_s1_clientfix.py
-scripts/v15/list_s1_endpointfix.py
-scripts/v15/listening_download.py
-scripts/v15/listening_download_parquet.py
-scripts/v15/listening_download_parquet_repair1.py
-scripts/v15/listening_download_recovery1.py
-scripts/v15/listening_identity.py
-scripts/v15/listening_select.py
-scripts/v15/remote.py
-scripts/v15/second_model_apollo_recovery1.py
-scripts/v15/second_model_assets.py
-scripts/v15/second_model_run.py
-scripts/v15/test_reminder.py
-scripts/v15/upload_s2.py
-scripts/v15/validation_statistics.py
-scripts/v15/verify_s2.py
-tests/v15/
-tools/overnight_reminder_v15.sh
-tools/overnight_snapshot_v15.py
+outputs/v15_20261107T234821Z/addendum-numeric-qa-launch.json
+outputs/v15_20261107T234821Z/addendum-pdf-environment-probe.json
+outputs/v15_20261107T234821Z/addendum-pdf-wrapper-launch.json
+outputs/v15_20261107T234821Z/addendum-pdf-wrapper-result.json
+outputs/v15_20261107T234821Z/addendum-pdf-wrapper.redacted.log
+outputs/v15_20261107T234821Z/addendum-qa-finalize-launch.json
+outputs/v15_20261107T234821Z/apollo-a2-reconcile-20261108T014756Z-launch.json
+outputs/v15_20261107T234821Z/apollo-a2-reconcile-20261108T014858Z-launch.json
+outputs/v15_20261107T234821Z/apollo-a2-reconcile-20261108T015021Z-launch.json
+outputs/v15_20261107T234821Z/apollo-a2-reconcile-20261108T015127Z-launch.json
+outputs/v15_20261107T234821Z/apollo-a2-reconcile-20261108T015255Z-launch.json
+outputs/v15_20261107T234821Z/apollo-a2-reconcile-20261108T015333Z-launch.json
+outputs/v15_20261107T234821Z/apollo-a2-reconcile-20261108T015529Z-launch.json
+outputs/v15_20261107T234821Z/apollo-a2-reconcile-20261108T015604Z-launch.json
+outputs/v15_20261107T234821Z/apollo-a2-reconcile-20261108T015805Z-launch.json
+outputs/v15_20261107T234821Z/apollo-allocator-prepare-launch.json
+outputs/v15_20261107T234821Z/apollo-allocator-submit-launch.json
+outputs/v15_20261107T234821Z/apollo-cpu-runtime-stop-launch.json
+outputs/v15_20261107T234821Z/apollo-gpu-collect-hostfix-launch.json
+outputs/v15_20261107T234821Z/apollo-gpu-collect-launch.json
+outputs/v15_20261107T234821Z/apollo-gpu-prepare-launch.json
+outputs/v15_20261107T234821Z/apollo-gpu-submit-isolated-launch.json
+outputs/v15_20261107T234821Z/apollo-gpu-submit-launch.json
+outputs/v15_20261107T234821Z/apollo-readonly-stack-launch.json
+outputs/v15_20261107T234821Z/apollo-readonly-stack-result.json
+outputs/v15_20261107T234821Z/apollo-readonly-stack.redacted.log
+outputs/v15_20261107T234821Z/apollo-recovery-other-quota-launch.json
+outputs/v15_20261107T234821Z/apollo-status-20261108T013743Z-launch.json
+outputs/v15_20261107T234821Z/apollo-status-20261108T013957Z-launch.json
+outputs/v15_20261107T234821Z/apollo-t4-cpu-scoring-launch.json
+outputs/v15_20261107T234821Z/apollo-t4-scoring-wrapper-launch.json
+outputs/v15_20261107T234821Z/apollo-t4-scoring-wrapper-result.json
+outputs/v15_20261107T234821Z/apollo-t4-scoring-wrapper.redacted.log
+outputs/v15_20261107T234821Z/apollo-t4-statistics-wrapper-launch.json
+outputs/v15_20261107T234821Z/apollo-t4-statistics-wrapper-result.json
+outputs/v15_20261107T234821Z/apollo-t4-statistics-wrapper.redacted.log
+outputs/v15_20261107T234821Z/checkpoint-20261108T015256Z/
+outputs/v15_20261107T234821Z/checkpoint1-pr-update.json
+outputs/v15_20261107T234821Z/checkpoint1-push-launch.json
+outputs/v15_20261107T234821Z/checkpoint1-push-result.json
+outputs/v15_20261107T234821Z/checkpoint1-push.redacted.log
+outputs/v15_20261107T234821Z/listening-audio-qa-launch.json
+outputs/v15_20261107T234821Z/listening-audio-qa-wrapper-launch.json
+outputs/v15_20261107T234821Z/listening-audio-qa-wrapper-result.json
+outputs/v15_20261107T234821Z/listening-audio-qa-wrapper.redacted.log
+outputs/v15_20261107T234821Z/listening-browser-evidence-launch.json
+outputs/v15_20261107T234821Z/listening-browser-regression-launch.json
+outputs/v15_20261107T234821Z/listening-browser-regression-result.json
+outputs/v15_20261107T234821Z/listening-browser-regression.redacted.log
+outputs/v15_20261107T234821Z/listening-config-repair-launch.json
+outputs/v15_20261107T234821Z/listening-delivery-qa-launch.json
+outputs/v15_20261107T234821Z/listening-delivery-tests-launch.json
+outputs/v15_20261107T234821Z/listening-delivery-tests-result.json
+outputs/v15_20261107T234821Z/listening-delivery-tests.redacted.log
+outputs/v15_20261107T234821Z/listening-inference-wrapper-result.json
+outputs/v15_20261107T234821Z/listening-inference-wrapper.redacted.log
+outputs/v15_20261107T234821Z/listening-operator-package-launch.json
+outputs/v15_20261107T234821Z/listening-package-launch.json
+outputs/v15_20261107T234821Z/listening-package-v2-launch.json
+outputs/v15_20261107T234821Z/listening-package-v3-launch.json
+outputs/v15_20261107T234821Z/listening-package-wrapper-launch.json
+outputs/v15_20261107T234821Z/listening-package-wrapper-result.json
+outputs/v15_20261107T234821Z/listening-package-wrapper.redacted.log
+outputs/v15_20261107T234821Z/listening-preview-launch.json
+outputs/v15_20261107T234821Z/listening-preview-v2-launch.json
+outputs/v15_20261107T234821Z/listening-preview-v3-launch.json
+outputs/v15_20261107T234821Z/listening/delivery-qa.json
+outputs/v15_20261107T234821Z/listening/inference/1031295_deg1-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1031295_deg1-result.json
+outputs/v15_20261107T234821Z/listening/inference/1107634_deg4-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1107634_deg4-result.json
+outputs/v15_20261107T234821Z/listening/inference/1160108_deg2-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1160108_deg2-result.json
+outputs/v15_20261107T234821Z/listening/inference/1193344_deg3-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1193344_deg3-result.json
+outputs/v15_20261107T234821Z/listening/inference/1236586_deg1-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1236586_deg1-result.json
+outputs/v15_20261107T234821Z/listening/inference/1370189_deg4-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1370189_deg4-result.json
+outputs/v15_20261107T234821Z/listening/inference/1417022_deg2-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1417022_deg2-result.json
+outputs/v15_20261107T234821Z/listening/inference/1562144_deg2-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1562144_deg2-result.json
+outputs/v15_20261107T234821Z/listening/inference/1578956_deg3-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1578956_deg3-result.json
+outputs/v15_20261107T234821Z/listening/inference/1693114_deg1-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1693114_deg1-result.json
+outputs/v15_20261107T234821Z/listening/inference/1725033_deg4-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1725033_deg4-result.json
+outputs/v15_20261107T234821Z/listening/inference/1750883_deg3-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1750883_deg3-result.json
+outputs/v15_20261107T234821Z/listening/inference/1871512_deg1-intent.json
+outputs/v15_20261107T234821Z/listening/inference/1871512_deg1-result.json
+outputs/v15_20261107T234821Z/listening/inference/2213694_deg1-result.json
+outputs/v15_20261107T234821Z/listening/inference/result.json
+outputs/v15_20261107T234821Z/listening/operator-package/
+outputs/v15_20261107T234821Z/listening/package-v2/
+outputs/v15_20261107T234821Z/listening/package-v3/
+outputs/v15_20261107T234821Z/listening/package/
+outputs/v15_20261107T234821Z/listening/preview-replacement-intent.json
+outputs/v15_20261107T234821Z/listening/preview-replacement-result.json
+outputs/v15_20261107T234821Z/listening/preview-v3-replacement-intent.json
+outputs/v15_20261107T234821Z/listening/preview-v3-replacement-result.json
+outputs/v15_20261107T234821Z/monday-addendum-pdf-launch.json
+outputs/v15_20261107T234821Z/monday-addendum-pdf-receipt.json
+outputs/v15_20261107T234821Z/pilot-priority-user-steering.json
+outputs/v15_20261107T234821Z/quota-sdk-offline-test-launch.json
+outputs/v15_20261107T234821Z/quota-sdk-offline-test-result.json
+outputs/v15_20261107T234821Z/quota-sdk-offline-test.redacted.log
+outputs/v15_20261107T234821Z/reminder-successor-launch.json
+outputs/v15_20261107T234821Z/reminder-successor-plan.json
+outputs/v15_20261107T234821Z/reports-checkpoint2/
+outputs/v15_20261107T234821Z/resume-audit-20261108T0108Z.json
+outputs/v15_20261107T234821Z/resume-checkpoint2-audit-launch.json
+outputs/v15_20261107T234821Z/resume-checkpoint2-audit.json
+outputs/v15_20261107T234821Z/resume-listening-integrity-tests-launch.json
+outputs/v15_20261107T234821Z/resume-listening-integrity-tests-result.json
+outputs/v15_20261107T234821Z/resume-listening-integrity-tests.redacted.log
+outputs/v15_20261107T234821Z/resume2-browser-regression-launch.json
+outputs/v15_20261107T234821Z/resume2-browser-regression-result.json
+outputs/v15_20261107T234821Z/resume2-browser-regression.redacted.log
+outputs/v15_20261107T234821Z/resume2-dataset-tests-launch.json
+outputs/v15_20261107T234821Z/resume2-dataset-tests-result.json
+outputs/v15_20261107T234821Z/resume2-dataset-tests.redacted.log
+outputs/v15_20261107T234821Z/resume2-full-tests-launch.json
+outputs/v15_20261107T234821Z/resume2-full-tests-result.json
+outputs/v15_20261107T234821Z/resume2-full-tests.redacted.log
+outputs/v15_20261107T234821Z/resume2-kaggle-offline-tests-launch.json
+outputs/v15_20261107T234821Z/resume2-kaggle-offline-tests-result.json
+outputs/v15_20261107T234821Z/resume2-kaggle-offline-tests.redacted.log
+outputs/v15_20261107T234821Z/resume2-pareto-env-check-launch.json
+outputs/v15_20261107T234821Z/resume2-pareto-env-check-result.json
+outputs/v15_20261107T234821Z/resume2-pareto-env-check.redacted.log
+outputs/v15_20261107T234821Z/resume2-pr-read.json
+outputs/v15_20261107T234821Z/resume2-v15-tests-launch.json
+outputs/v15_20261107T234821Z/resume2-v15-tests-result.json
+outputs/v15_20261107T234821Z/resume2-v15-tests.redacted.log
+outputs/v15_20261107T234821Z/resume3-pr-read-correction.json
+outputs/v15_20261107T234821Z/resume3-pr-read.json
+outputs/v15_20261107T234821Z/second-model-apollo-recovery1-wrapper-result.json
+outputs/v15_20261107T234821Z/second-model-apollo-recovery1-wrapper.redacted.log
+outputs/v15_20261107T234821Z/second-model-gpu-input-lquangnhtt-sdkfix1-launch.json
+outputs/v15_20261107T234821Z/second-model-gpu-quota-aajayagh-launch.json
+outputs/v15_20261107T234821Z/second-model-gpu-quota-aajayagh-sdkfix1-launch.json
+outputs/v15_20261107T234821Z/second-model-gpu-quota-lquangnhtt-sdkfix1-launch.json
+outputs/v15_20261107T234821Z/second-model/apollo-t4-results/
+outputs/v15_20261107T234821Z/second-model/cpu-stop-intent.json
+outputs/v15_20261107T234821Z/second-model/cpu-stop-result.json
+outputs/v15_20261107T234821Z/second-model/gpu-attempt-a1/
+outputs/v15_20261107T234821Z/second-model/gpu-attempt-a2/
+outputs/v15_20261107T234821Z/second-model/gpu-preflight/
+outputs/v15_20261107T234821Z/second-model/results/Apollo-1070672_deg2.json
+outputs/v15_20261107T234821Z/semantic-checkpoint-20261108T015256Z-launch.json
+outputs/v15_20261107T234821Z/statistics-dsp-wrapper-launch.json
+outputs/v15_20261107T234821Z/statistics-dsp-wrapper-result.json
+outputs/v15_20261107T234821Z/statistics-dsp-wrapper.redacted.log
+outputs/v15_20261107T234821Z/statistics-second-dsp-launch.json
+outputs/v15_20261107T234821Z/statistics-second-dsp/
+outputs/v15_20261107T234821Z/statistics-second-t4-complete-launch.json
+outputs/v15_20261107T234821Z/statistics-second-t4-complete/
+outputs/v15_20261107T234821Z/verified-addendum-launch.json
+registry/v15-gpu-ledger.jsonl
+scripts/v15/apollo_gpu_status.py
+scripts/v15/apollo_recovery_other_quota.py
+scripts/v15/collect_apollo_gpu.py
+scripts/v15/collect_apollo_gpu_hostfix.py
+scripts/v15/finalize_addendum_qa.py
+scripts/v15/listening_config_repair.py
+scripts/v15/listening_delivery_qa.py
+scripts/v15/listening_package_v2.py
+scripts/v15/listening_package_v3.py
+scripts/v15/listening_preview.py
+scripts/v15/listening_preview_v2.py
+scripts/v15/listening_preview_v3.py
+scripts/v15/package_listening_operator.py
+scripts/v15/reconcile_apollo_allocator.py
+scripts/v15/reminder_successor.py
+scripts/v15/render_addendum_pdf.py
+scripts/v15/resume_checkpoint2_audit.py
+scripts/v15/score_apollo_t4.py
+scripts/v15/second_model_gpu_preflight.py
+scripts/v15/second_model_gpu_preflight_sdkfix1.py
+scripts/v15/semantic_checkpoint.py
+scripts/v15/stop_apollo_cpu_for_budget.py
+scripts/v15/submit_apollo_gpu_isolated.py
+scripts/v15/test_apollo_submit_offline.py
+scripts/v15/test_listening_browser_regression.js
+scripts/v15/test_second_model_quota_sdk.py
+scripts/v15/validation_statistics_available.py
+scripts/v15/validation_statistics_t4.py
+scripts/v15/verify_addendum_numbers.py
+scripts/v15/write_verified_addendum.py
+tools/overnight_reminder_v15_endpointfix.sh
 Ledger T4-hours: 23.693539570463336
 ## Process: PID | elapsed | script
-## Tail outputs/v15_20261107T234821Z/listening-parquet-repair1-wrapper.raw.log
-parquet download 2 /26 1992277_deg1 270357969
-parquet download 3 /26 1636774_deg4 532387536
-parquet download 4 /26 1370738_deg4 800956197
-parquet download 5 /26 1386177_deg4 1080823521
-parquet download 6 /26 1924508_deg1 1352078503
-parquet download 7 /26 1429064_deg2 1618481886
-parquet download 8 /26 1521878_deg1 1883481145
-parquet download 9 /26 449356_deg2 2151372981
-parquet download 10 /26 1748074_deg2 2420629289
-parquet download 11 /26 1441818_deg2 2691637761
-parquet download 12 /26 2205990_deg2 2955143551
-parquet download 13 /26 2213694_deg1 3220770122
-parquet download 14 /26 1693114_deg1 3489022026
-parquet download 15 /26 1160108_deg2 3755250242
-parquet download 16 /26 1236586_deg1 4021180036
-parquet download 17 /26 1107634_deg4 4284631325
-parquet download 18 /26 1031295_deg1 4555340872
-parquet download 19 /26 1193344_deg3 4822025292
+## Tail outputs/v15_20261107T234821Z/addendum-pdf-wrapper.redacted.log
+{"pages": 2, "pdf": "output/pdf/sc203_monday_v15_addendum.pdf"}
 ## Mtime
-output: outputs/v15_20261107T234821Z/listening-parquet-repair1-wrapper.raw.log | 2026-11-08T00:35:09.050358+00:00
-docs: docs/v15/HANDOFF_v15.md | 2026-11-08T00:29:17.681401+00:00
-semantic: docs/v15/HANDOFF_v15.md | 2026-11-08T00:29:17.681401+00:00
+output: outputs/v15_20261107T234821Z/addendum-qa-finalize-launch.json | 2026-11-08T02:05:13.654366+00:00
+docs: docs/v15/monday_addendum/QA_CHECK.json | 2026-11-08T02:05:13.963466+00:00
+semantic: docs/v15/HANDOFF_v15.md | 2026-11-08T01:52:56.680483+00:00

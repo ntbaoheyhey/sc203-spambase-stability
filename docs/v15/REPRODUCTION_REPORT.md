@@ -2,7 +2,7 @@
 
 ## Verified
 
-Phạm vi đã khóa: **partial reproduction on the locked 474-source cohort**. Hiện verdict toàn cohort vẫn **unavailable**; không có shard R2 mới hoàn tất và không có T4-hour mới phát sinh.
+Phạm vi đã khóa: **partial reproduction on the locked 474-source cohort**. Hiện verdict toàn cohort vẫn **unavailable**; không có shard R2 mới hoàn tất và không có T4-hour R2 mới phát sinh. WS4 có GPU riêng, đã đối soát dưới đây.
 
 | Shard / route | Thiết bị | Trạng thái | Bằng chứng |
 |---|---|---|---|
@@ -21,7 +21,7 @@ S1: đã đối chiếu client/API và tái hiện lỗi offline. Legacy UploadF
 | M3 full / FROZEN_SELECTION | Gate P1 chưa đạt | Không chạy | unavailable |
 | Test83 một lần | Chưa freeze hợp lệ | Không chạy | unavailable |
 
-Ledger kế thừa: aajayagh 22.236671547642224; lquangnhtt 1.456868022821111; tổng 23.693539570463336/60 T4-h, gate58. Phiên v15 chưa submit GPU nên chưa phát sinh gate cần fresh quota. Không dùng snapshot quota cũ để cấp quyền mới. Không đọc hoặc dùng các tài khoản khác trên Mac.
+Ledger sau WS4: aajayagh 22.236671547642; lquangnhtt 1.798061311352; tổng 24.034732858994/60 T4-h, gate58. Hai lượt Apollo có freshquota/gate và intent riêng; chi phí WS4 0.341193288531 T4-h. R2 không có submission mới. Xem registry/v15-gpu-ledger.jsonl và báo cáo SECOND_MODEL.md. Không dùng snapshot quota cũ để cấp quyền mới. Không đọc hoặc dùng các tài khoản khác trên Mac.
 
 SonicMaster CPU cho bộ nghe sử dụng nguồn mới riêng; Apollo và DSP trên validation64 là WS4. Không dùng chúng để đổi nhãn R2 thành đã hoàn tất.
 

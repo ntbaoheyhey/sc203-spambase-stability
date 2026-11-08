@@ -1,26 +1,27 @@
-# Bàn giao v15 — tiếp tục, chưa Final Z
+# Bàn giao v15 - tiếp tục, chưa Final Z
 
-Cập nhật UTC: 2026-11-08T01:02:18.279727+00:00. Nhánh research-v5-panel; HEAD 326768051ec713cb48997acfae97fad410b1d10a. Deadline 2026-11-09T00:00Z (07:00 Việt Nam). STOP không tồn tại khi lập bản này.
+Cập nhật UTC: 2026-11-08T02:05:57.251519+00:00. HEAD `ca2f3cdeaec896299f4b1f04d16f88d049a3f1e9`; chỉ nhánh `research-v5-panel`. Hạn kết thúc 2026-11-09 00:00Z, tức 07:00 Việt Nam. STOP không tồn tại khi lập bản này.
 
 ## Verified
 
-- PREREG_v15 commit 3267680 trước các metric/inference mới; ba khóa gốc và gói thứ Hai v14 vẫn nguyên trạng.
-- s1: owner listing không có dataset mới, TypeError đã tái hiện offline và mock test; không có traceback gốc. Quyền create lần hai trống. s2: create HTTP200, metadata verify403, dừng nhánh. Không retry Kaggle hoặc submit thêm GPU.
-- CLAP CPU v2 core và đủ F1 hoàn tất; P13v2 PASS bằng Transformers độc lập, thứ hạng không đổi. P13 cũ vẫn FAIL.
-- Band oracle K4/8/16 đủ metric/PQ và CI. Thăm dò trên cùng validation64; không mở P1-full.
-- Listening: 12/26 nguồn SonicMaster CPU hoàn tất; PID46816 vẫn chạy slot1. Chọn 24 main +2 training ngoài các ID cũ; identity PASS. Đã có config/package script, backend local, consent/instructions VI/EN, analysis, pilot/power. Bảy kiểm thử integration PASS và synthetic QA PASS; chưa có package audio đầy đủ/browser QA, chưa sẵn bàn giao pilot.
-- Apollo: 0 receipt nguồn; PID44978 đang chạy CPU slot2, chưa có dự toán full đáng tin. DSP đủ64, chưa tổng hợp chung. Không restart worker hoặc đổi cấu hình sau khi chạy.
-- LIT_REVIEW_v15: 21 nguồn mới có toàn văn, 21 thuộc2024–2026. CITATION_AUDIT kiểm đủ bảy bài trong graph đã mở và các bài tìm thêm; không tuyên bố đầy đủ toàn Internet. PAPER_ROADMAP đã có bảng claim và rà venue; CFP2027 chưa xác minh.
-- Registry v15 kiểm các pin hiện có không sai hash. Có checker staged v15 mới và một regression test PASS. Các thay đổi legacy ngoài v15 được giữ local, không đưa vào checkpoint này.
+- PREREG_v15 tại `3267680` trước metric/inference mới; ba khóa gốc giữ nguyên. QA phụ lục kiểm lại 19 tệp gói thứ Hai v14, không đổi hash.
+- R2 vẫn unavailable: s1 owner listing không có dataset mới, đã tái hiện TypeError offline, thiếu traceback gốc và ô quyền create lần hai còn trống. S2 create HTTP 200 nhưng verify 403, dừng nhánh. Không retry 403; không cast MPS khi thiếu quyền.
+- P13v2 PASS qua Transformers độc lập cùng checkpoint; core và 48 F1 hoàn tất, thứ hạng CPU/T4 giữ nguyên. P13 lịch sử FAIL không sửa.
+- Apollo lượt GPU thứ hai hoàn tất 64/64 nguồn, hash đầu ra khớp; CPU metrics và statistics hoàn tất, kiểm độc lập 7 nguồn PASS. Copy thắng Apollo trên mel/MR ở 64 nguồn, LSD 63, SI 60; Apollo có PQ cao hơn Copy nhưng chưa đạt ngưỡng thực tiễn. Apollo và DSP đều không đạt gate Pareto. Đây là cùng validation 64 tái sử dụng, chưa có test độc lập.
+- Hai lượt Apollo đã đối soát 0.341193288531 T4-giờ; không còn reservation. Giữ mẫu CPU chẩn đoán riêng và lượt GPU OOM ban đầu. Không submit lượt thứ ba.
+- Bộ nghe v3: 24 nguồn main + 2 training, 156 WAV/sáu điều kiện, archive 430 tệp kiểm hash. Browser/audio/synthetic QA PASS. FixedBlend alpha 0 trùng Copy; DSP gần trùng sau cân loudness; M3/Apollo không nằm trong bộ này. Preview không thu điểm. Hướng dẫn `PILOT_START_HERE.md` và mẫu nhật ký bổ sung riêng; archive cũ giữ nguyên.
+- Người dùng muốn pilot sớm nhất có thể. Đã giải thích mục đích và chuẩn bị hướng dẫn; chưa có người phụ trách, lịch hoặc phản hồi thật. Không liên hệ/tuyển người hoặc khóa N main.
+- Oracle K 4/8/16 đủ metric/PQ/CI, chỉ thăm dò dùng target; chưa mở P1-full. WS7 có 21 nguồn mới toàn văn, claim-status và citation/venue audit; CFP ISMIR 2027 chưa xác minh.
+- Phụ lục thứ Hai riêng đúng 2 trang, 46 mục số liệu kiểm nguồn và kiểm hiển thị PASS. Phụ lục QA PASS; checkpoint đang chờ commit/push.
 
-## Ledger, intent và quyền
+## Ledger và intent
 
-Aajayagh22.236671547642224; lquangnhtt1.456868022821111; tổng23.693539570463336/60 T4-h, gate58. GPU v15 mới0. Hai trường s1-create/MPS-cast vẫn false. Không phát lại intent s1v14 hoặc s2v15. Freshquota chỉ có ý nghĩa trước một submission thực được phép; chưa có submission mới.
+Aajayagh 22.236671547642; lquangnhtt 1.798061311352; tổng 24.034732858994/60 T4-giờ, gate 58. `registry/v15-gpu-ledger.jsonl` giữ runtime/quota thực và fresh quota của mỗi lượt. Không còn job GPU cần polling. Intent đã gửi không phát lại; hai trường s1-create/MPS-cast vẫn false.
 
-## Assumed và việc chưa chạy
+## Assumed / chưa xác minh
 
-Chưa biết thời gian full Apollo; số64 DSP không phải kết quả neural thứ hai. Chưa có người nghe thật hoặc N đã khóa. R2 toàn cohort unavailable; không FROZEN_SELECTION/test83. Reminder PID34437 còn dùng endpoint v14 15:00Z08/11; cần successor version mới trước/đúng mốc, không sửa script đang pin. Không coi auto-snapshot là handoff ngữ nghĩa hay Final Z.
+Không suy điểm metric thành sở thích người nghe hoặc khái quát ngoài validation. R2, P1-full, FROZEN_SELECTION và test83 vẫn chưa chạy vì thiếu điều kiện. Pilot cần nhóm xác nhận người phụ trách/thời gian. Reminder successor chỉ tiếp quản sau owner cũ tự thoát; snapshot tự động không thay handoff ngữ nghĩa.
 
-## Bước kế tiếp
+## Bước tiếp theo chính xác
 
-Theo dõi hai worker, tối đa hai heavyCPU. Khi SonicMaster đủ26, chạy listening_package.py, kiểm WAV/config/backend/giao diện, ghi delivery-qa.json. Khi Apollo đủ64, chạy validation_statistics.py second rồi báo cáo mô hình; nếu thời gian trở thành blocker thì ghi receipt thật và vẫn tổng hợp DSP riêng. Viết/push addendum QA trước14:00Z. Commit/push checkpoint và cập nhật body PR4, giữ draft/open/unmerged. Handoff kế tiếp không quá75phút. Final Z chỉ sau deadline hoặc STOP thật.
+Hoàn tất pin/path/secret audit và checkpoint commit/push nếu chưa có receipt; cập nhật body PR #4, giữ draft/open/unmerged. Kiểm backlog từng dòng, kiểm STOP và chỉ tiếp tục các phần đã được cho phép. Có thể phát triển khung paper từ kết quả đã kiểm; không đổi protocol, chọn lại mô hình hoặc chạy thêm test. Giữ handoff ngữ nghĩa tối đa 75 phút, mục tiêu 60 phút, và checkpoint khoảng 3 giờ. Final Z chỉ sau 2026-11-09 00:00Z hoặc STOP thật; không tạo acceptance cuối sớm.

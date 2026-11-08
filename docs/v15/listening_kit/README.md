@@ -1,12 +1,14 @@
 # Bộ nghe SC203 — chạy nội bộ, chưa thu dữ liệu người nghe
 
+Để bắt đầu pilot sớm nhất khi nhóm sẵn sàng, xem [hướng dẫn chạy nhanh](PILOT_START_HERE.md) và [mẫu nhật ký phiên nghe](pilot-session-log.template.json). Các tệp này bổ sung hướng dẫn vận hành; archive 430 tệp đã kiểm hash giữ nguyên.
+
 ## Verified
 
 Bộ nghe dùng 24 nguồn train mới và 2 nguồn huấn luyện riêng, loại các tập nghiên cứu cũ theo ID và kiểm PCM/fingerprint. Các receipt trong `outputs/v15_20261107T234821Z/listening/` là nguồn sự thật về mức hoàn tất; chỉ gọi sẵn triển khai khi có `delivery-qa.json` PASS.
 
-webMUSHRA được giữ nguyên mã nguồn và giấy phép. Backend Python riêng chỉ lắng nghe loopback, không telemetry, không gửi dữ liệu ra ngoài. `public/` chứa ứng dụng, config mù và audio; `admin/` chứa mapping giải mù, loudness và công cụ phân tích. Không phục vụ `admin/` qua web. Không công bố bộ audio hoặc tuyển người trong phiên này.
+Giữ bản webMUSHRA gốc và giấy phép. Bản giao v3 có sửa tương thích YAML và hiển thị lỗi lưu điểm; receipt từng phiên bản giữ mã gốc, bản vá và hash. Backend Python riêng chỉ lắng nghe loopback, không telemetry, không gửi dữ liệu ra ngoài. `public/` chứa ứng dụng, config mù và audio; `admin/` chứa mapping giải mù, loudness và công cụ phân tích. Không phục vụ `admin/` qua web. Không công bố bộ audio hoặc tuyển người trong phiên này.
 
-Sau khi package hoàn tất, từ thư mục `outputs/v15_20261107T234821Z/local-only/listening-kit` chạy:
+QA bàn giao đã PASS; dùng bản **listening-kit-v3**, đã kiểm đủ cấu hình Việt/Anh, phát audio và phản hồi khi chế độ xem thử từ chối lưu. Từ thư mục `outputs/v15_20261107T234821Z/local-only/listening-kit-v3` chạy:
 
 ```bash
 python3 serve.py --public public --responses responses --port 8765

@@ -10,9 +10,9 @@ Các số hiện tại đến từ cùng 64 nguồn validation tái sử dụng.
 |---|---|---|---|
 | Trên validation hiện có, copy thường đạt reference metric tốt hơn SonicMaster | supported, mô tả trong mẫu | v14 M4, cùng nguồn; không là test mới | R2 đầy đủ để mở rộng lên cohort khóa; nghe để diễn giải cảm nhận |
 | Thứ hạng FAD ổn định qua hai implementation CPU cùng checkpoint | supported | CLAP_V2.md; P13v2 PASS, P13 cũ FAIL | Không cần R2 cho phát biểu trong mẫu; R2 nếu khái quát |
-| Kết quả no-op tái diễn ở mô hình neural khác | pending | Apollo đã chọn theo license/checkpoint/khả thi trước metric; đang chạy CPU | WS4 đủ 64, FAD v2, Pareto và no-op; không tune |
-| Chuẩn hóa loudness là baseline hữu ích để kiểm sự nhạy của metric | pending về kết luận số | DSP có output đủ 64, chờ bảng tổng hợp | WS4; không gọi DSP là neural restoration thứ hai |
-| Các metric lệch khỏi chất lượng do người nghe đánh giá trên dữ liệu này | pending | Có thiết kế và phần mềm nghe, chưa có người nghe | Pilot phương sai, khóa N, nghiên cứu nghe; phân tích liên hệ metric–rating prospective vòng sau |
+| Copy thường thắng Apollo trên các reference metric của mẫu hiện có | supported trong mẫu, không đồng nhất với PQ/cảm nhận | Apollo đủ 64 nguồn, FAD v2 và kiểm độc lập; xem SECOND_MODEL.md, không đạt gate Pareto | Chuyển miền codec sang EQ/dynamics; chưa có independent test hoặc nghe Apollo |
+| Chuẩn hóa loudness là baseline hữu ích để kiểm sự nhạy của metric | supported trong mẫu | DSP đủ64 và FADv2; không đạt gate cải thiện, mel/SI gần bất biến gain | Chưa khái quát ngoài validation; DSP không phải neural restoration thứ hai |
+| Các metric lệch khỏi chất lượng do người nghe đánh giá trên dữ liệu này | pending | Bộ nghe QA PASS,24main+2training,156WAV; chưa có người nghe | Pilot phương sai, khóa N, nghiên cứu nghe; phân tích liên hệ metric–rating prospective vòng sau |
 | Mọi mô hình restoration đều thua copy-input về chất lượng cảm nhận | unsupported | Không có dữ liệu hỗ trợ phạm vi này | Không được viết; một bộ nghe cũng không chứng minh “mọi mô hình” |
 | Tái lập kết quả bài SonicMaster trên toàn cohort khóa | pending | R2 unavailable; s1 thiếu quyền create lần hai, s2 metadata403 | Cả hai shard, hash/output, bảng verdict có cột thiết bị; scope “partial reproduction on the locked 474-source cohort” |
 | M3 là phương pháp cải thiện Pareto đã xác nhận | unsupported hiện tại | Pilot chưa qua practical PQ; band oracle có headroom MR-STFT nhưng giảm PQ/mel | P1-full, gate, predictor triển khai, FROZEN_SELECTION commit trước test83 |
@@ -39,4 +39,4 @@ Receipt: `outputs/v15_20261107T234821Z/literature/venue-open.json` và `venue-re
 
 ## Assumed — điều kiện cho vòng tiếp theo
 
-Khả năng hoàn thành Apollo, thay đổi trạng thái dịch vụ Kaggle, pilot nội bộ và N main chưa biết. Deadline paper không được ấn định khi CFP chưa xác minh. Ưu tiên hoàn tất bằng chứng hiện có, chạy pilot với người tổ chức/lịch thật rồi khóa thiết kế nghe trước main. Mọi nghiên cứu mới chỉ định hướng vòng tiếp theo, không đổi khóa v15 theo kết quả đã thấy.
+Trạng thái Apollo và DSP đã ghi trong SECOND_MODEL.md; thay đổi trạng thái dịch vụ Kaggle, pilot nội bộ và N main chưa biết. Deadline paper không được ấn định khi CFP chưa xác minh. Ưu tiên hoàn tất bằng chứng hiện có, chạy pilot với người tổ chức/lịch thật rồi khóa thiết kế nghe trước main. Mọi nghiên cứu mới chỉ định hướng vòng tiếp theo, không đổi khóa v15 theo kết quả đã thấy.
