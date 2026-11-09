@@ -1,0 +1,114 @@
+{
+  "utc": "2026-11-09T22:27:19.188659+00:00",
+  "snapshot": {
+    "binding": {
+      "path": "outputs/v16_20261108T162135Z/b1-official-validation/binding.json",
+      "sha256": "40a1566e74830b7a3201b656898c158964e812c04f224f44bbe5c936b9ff360c"
+    },
+    "journal": {
+      "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/study/journal/events.jsonl",
+      "sha256": "50cd06de4325bce3492fa2856dfaa05e0711d00b30dd7bc233dd620f44be61f3"
+    },
+    "failure": {
+      "path": "outputs/v16_20261108T162135Z/b1-official-validation/attempts/0008/result.json",
+      "sha256": "b9c9141768655d57527765d78917601e1cea44dfba3f13dda11fb5e210f2f8d4"
+    },
+    "diagnosed_intents": [
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/execution/metrics/445cc9ebca50fee42d04d38aff59a1929ccb19f99d5d1c380a0c8ec164c119d3/intent.json",
+        "sha256": "2d947067312dc7666e454dd54f53bbd2c0a50181b8727aa3acb05f0c42843be8"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/execution/metrics/70fa527f09a62273083075360b3da598cefdfcf795143776f17db06d26e29a47/intent.json",
+        "sha256": "ec9caec30dccc0e6943051e8257d822ca353668184fe8116b866521f0755301d"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/execution/metrics/4c63a9fd98189b4762e05901933f6b0fa7d21b3fd3b17c67c58ed3c9b5474320/intent.json",
+        "sha256": "ec8083cd1cdd3cbf034161970b8b854b07a35d06bc332b8ceedc56e93bb874b9"
+      }
+    ],
+    "counts": {
+      "FAIL": 2,
+      "COMPLETE": 148
+    }
+  },
+  "sources": [
+    {
+      "path": "scripts/v18/resume_validation.py",
+      "sha256": "d4ab891c50422f2cdcffda1f27ab35dc70c5bde533196ea07f713e47fb726779"
+    },
+    {
+      "path": "scripts/v18/final_availability.py",
+      "sha256": "eb051bd13ef9e7f663571591bebd9376b18b10e0c974c1b2e4a0c845a67ff5e7"
+    },
+    {
+      "path": "scripts/v16/b1_final_availability.py",
+      "sha256": "25dec29fc65641008c8f76045deff1c94c7e6b431a26750651b9a70e5bb0a1d4"
+    },
+    {
+      "path": "scripts/v16/b1_rolling_budget.py",
+      "sha256": "4680cbcaceb1a00d1f93a406b8ddcd73096110507ad3ebedc3c1a5ff14e16d77"
+    },
+    {
+      "path": "docs/v16/V18_FINAL_AVAILABILITY_AMENDMENT.md",
+      "sha256": "7f77297df606b47546043486fb874c44f1e26c8797a43c67a8b95255ca072950"
+    }
+  ],
+  "diagnosis_pins": [
+    {
+      "path": "outputs/v16_20261108T162135Z/validation-final-availability-audit/result.json",
+      "sha256": "693e8bf56eecdf4a6425d68f1e4e8d5540df7172786d6079415c236afcd8f2f3"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/validation-final-availability-audit/intent.json",
+      "sha256": "980c120c1c95f386a55926dc9c8ee197bf5dc79346f3c49248541bd5a56b0edd"
+    },
+    {
+      "path": "scripts/v16/b1_val_runner.py",
+      "sha256": "4c116d371d242e038019d1571d9042beede204ee53e2d4dfb36593b66e4480f8"
+    },
+    {
+      "path": "scripts/v16/b1_val_memory.py",
+      "sha256": "a2abeb0e30f2f24b0cc7a7bd87bb0dd56bb5363b35b4ef4579035d1fc0d4bc91"
+    },
+    {
+      "path": "scripts/v16/b1_val_provider.py",
+      "sha256": "5ee2f2a6d61ef591185c618150536ec9bdd725e8881b112daf1c4ee47f3dcfcf"
+    },
+    {
+      "path": "scripts/v16/b1_val_remote.py",
+      "sha256": "c43201f86a000b17916c79771ba61799cc7bb8fc32aa996d82b32fa681f3f67e"
+    },
+    {
+      "path": "scripts/v16/b1_val_controller.py",
+      "sha256": "9a2bb6a729dade031edc7363ee8831ad1e7decce8baecc4810bf28a47ec00b19"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v18/state-check.json",
+      "sha256": "01753109cdd7a10a06671e937890a0abc8145bb29c9ae996ca79c37059db9d5a"
+    },
+    {
+      "path": "docs/v16/V18_FINAL_AVAILABILITY_AMENDMENT.md",
+      "sha256": "7f77297df606b47546043486fb874c44f1e26c8797a43c67a8b95255ca072950"
+    }
+  ],
+  "controls": {
+    "path": "outputs/v16_20261108T162135Z/v18/final-availability-controls-ready.json",
+    "sha256": "973ea777db81d12feb1cbe1f5506aa48888bbe47263d52d708c14bded3e1a2a7"
+  },
+  "parameters": {
+    "new_trials": 0,
+    "maximum_total_trials": 150,
+    "unavailable_slots": [
+      0,
+      4,
+      37
+    ],
+    "original_failed_slots": [
+      0,
+      4
+    ],
+    "new_gpu_hours": 0
+  },
+  "pid": 33382
+}

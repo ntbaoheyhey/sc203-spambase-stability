@@ -1,6 +1,12 @@
+# v18 handoff — completed at the authorized second-S2-failure stop
+
+## Final checkpoint — 2026-11-09T23:31:25.112386+00:00
+
+Validation is closed (147 EVALUATED + 3 approved UNAVAILABLE; slots 148 COMPLETE + 2 FAIL). Compression is a real effect under the locked metric. C* is committed/frozen as EXPLORATORY. S2 exhausted its single rerun and stopped on the immutable checker binding before statistics; fixed-B1 criteria and comparisons remain NA. Watcher 31818 is STOPPED_CLEANLY and its exit was observed. REPORT_v18.md and ACCEPTANCE_v18.json are generated from the durable receipts and await the final commit/push. Do not restart watcher or S2; §8 uses its explicit second-failure-stop alternative. No C* test score or approval exists. The only next scientific boundary is explicit user approval of the locked C* test pass; a third S2 attempt is separately unauthorized. RESUME_v18.txt retains the exact requested prompt, but §8 is now closed and does not authorize restarting work.
+
 # v18 handoff — finalization after authorized S2 stop
 
-## Current checkpoint — 2026-11-09T23:32Z
+## Previous stop checkpoint — receipt 2026-11-09T23:27:05Z
 
 The single permitted S2 rerun failed at 23:27:05Z on the old immutable analysis
 binding's checker hash. This consumes the rerun allowance; do not launch S2 again.
@@ -15,6 +21,13 @@ watch/STOP_WATCHER, observe its clean exit; generate REPORT_v18.md and
 ACCEPTANCE_v18.json with actual final audit and CPU receipts; commit/push final
 status under the shared Git lock. No scientific work or retry remains authorized.
 CPU-accounting.json records a measured lower bound, not total campaign CPU time.
+
+This historical checkpoint heading uses the execution receipt time; the initially
+typed 23:32Z label was inaccurate. Git commits and execution receipts are the
+timestamp authority. The final watcher status still displays the original S3 FAIL
+receipt and keeps S2 blinded; validation completion is separately attested in
+v18/validation-completion-recovery/result.json, and the v18 freeze is separately
+committed as FROZEN_SELECTION_v18.json.
 
 ## Previous checkpoint — 2026-11-09T23:24:09Z
 

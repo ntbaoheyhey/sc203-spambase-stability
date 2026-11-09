@@ -1,0 +1,103 @@
+{
+  "utc": "2026-11-09T23:31:25.112057+00:00",
+  "status": "PASS",
+  "interpretation": "Completion contract passes only with explicit A2 amendment and the allowed second-S2-failure stop; this is not scientific success.",
+  "original_unamended_contract_status": "FAIL",
+  "scientific_fixed_B1_verdict": null,
+  "mode": "AUTHORIZED_SECOND_S2_FAILURE_STOP",
+  "items": {
+    "A1": {
+      "status": "PASS",
+      "explanation": "State check committed before either restart; unchanged journal and content-addressed index timeline explain successive 112/124 counts. Final indexes are not journal events.",
+      "evidence": [
+        "docs/v16/V18_STATE_CHECK.md",
+        "outputs/v16_20261108T162135Z/v18/state-check.json",
+        "outputs/v16_20261108T162135Z/v18/final-audit.json"
+      ]
+    },
+    "A2": {
+      "status": "PASS",
+      "explanation": "PASS under explicit user amendment: original 148 COMPLETE + 2 FAIL; 147 EVALUATED + 3 UNAVAILABLE. The original exact-two-UNAVAILABLE wording is FAIL.",
+      "evidence": [
+        "docs/v16/V18_FINAL_AVAILABILITY_AMENDMENT.md",
+        "docs/v16/V18_FINAL_COMPARISON.md",
+        "outputs/v16_20261108T162135Z/v18/completion-boundaries.json"
+      ],
+      "original_wording_status": "FAIL",
+      "user_amended_status": "PASS",
+      "amendment": "Duy\u1ec7t 3 UNAVAILABLE, ti\u1ebfp t\u1ee5c"
+    },
+    "A3": {
+      "status": "PASS",
+      "explanation": "All measurement/identity/normalization/export checks and mechanism delivered; independent synthetic arithmetic matches upstream. No measurement bug found.",
+      "evidence": [
+        "docs/v16/V18_COMP_GUARD_DIAGNOSIS.md",
+        "outputs/v16_20261108T162135Z/v18/comp-audit-v2/controls.json",
+        "outputs/v16_20261108T162135Z/v18/comp-audit-v2/ledger.json"
+      ]
+    },
+    "A4": {
+      "status": "PASS",
+      "explanation": "Scientific binding/statistics/policy diffs are empty; only provenance checking changed. No measurement fix or threshold change.",
+      "evidence": [
+        "outputs/v16_20261108T162135Z/v18/final-audit.json",
+        "docs/v16/OPERATIONAL_DEVIATIONS.md"
+      ]
+    },
+    "A5": {
+      "status": "PASS",
+      "explanation": "Selection, preregistration and freeze committed in order before instrumented error access; agent attestation is not an OS-wide access audit.",
+      "evidence": [
+        "docs/v16/PREREG_v18_CSTAR.md",
+        "FROZEN_SELECTION_v18.json",
+        "outputs/v16_20261108T162135Z/v18/s2-diagnosis/access-intent.json"
+      ]
+    },
+    "A6": {
+      "status": "PASS",
+      "explanation": "PASS for the explicitly permitted clear second-failure stop; exactly one rerun. Numerical S2 completion FAIL; all fixed-B1 scientific verdicts NA.",
+      "evidence": [
+        "docs/v16/V18_S2_DIAGNOSIS.md",
+        "docs/v16/B1_TEST_REPORT.md",
+        "outputs/v16_20261108T162135Z/v18/s2-second-failure.json"
+      ],
+      "numerical_completion_status": "FAIL",
+      "fixed_B1_verdict_status": "NA"
+    },
+    "A7": {
+      "status": "PASS",
+      "explanation": "No C* test score or selected-test directory; zero new GPU hours and unchanged ledgers.",
+      "evidence": [
+        "outputs/v16_20261108T162135Z/v18/final-audit.json",
+        "outputs/v16_20261108T162135Z/v18/cpu-accounting.json"
+      ]
+    },
+    "A8": {
+      "status": "PASS",
+      "explanation": "Watcher kept alive for active run and cleanly exited through STOP_WATCHER. Ten-minute snapshots and committed handoff cadence checked; no process killed.",
+      "evidence": [
+        "docs/v16/WATCH_STATUS.md",
+        "outputs/v16_20261108T162135Z/v18/watcher-stop.json",
+        "outputs/v16_20261108T162135Z/v18/final-audit.json"
+      ]
+    },
+    "A9": {
+      "status": "PASS",
+      "self_grade_out_of_10": 7,
+      "rationale": "Validation/locks/evidence complete and stopping rules respected, but fixed-B1 inference remains unavailable after an avoidable binding-preflight omission; preparation mistakes disclosed.",
+      "lines": [
+        "A1: State check committed before either restart; unchanged journal and content-addressed index timeline explain successive 112/124 counts. Final indexes are not journal events.",
+        "A2: PASS under explicit user amendment: original 148 COMPLETE + 2 FAIL; 147 EVALUATED + 3 UNAVAILABLE. The original exact-two-UNAVAILABLE wording is FAIL.",
+        "A3: All measurement/identity/normalization/export checks and mechanism delivered; independent synthetic arithmetic matches upstream. No measurement bug found.",
+        "A4: Scientific binding/statistics/policy diffs are empty; only provenance checking changed. No measurement fix or threshold change.",
+        "A5: Selection, preregistration and freeze committed in order before instrumented error access; agent attestation is not an OS-wide access audit.",
+        "A6: PASS for the explicitly permitted clear second-failure stop; exactly one rerun. Numerical S2 completion FAIL; all fixed-B1 scientific verdicts NA.",
+        "A7: No C* test score or selected-test directory; zero new GPU hours and unchanged ledgers.",
+        "A8: Watcher kept alive for active run and cleanly exited through STOP_WATCHER. Ten-minute snapshots and committed handoff cadence checked; no process killed."
+      ]
+    }
+  },
+  "new_gpu_hours": 0,
+  "cstar_test_scored": false,
+  "publication_verification": "Verify this file and REPORT_v18.md at the final remote commit; no self-referential commit hash is invented."
+}
