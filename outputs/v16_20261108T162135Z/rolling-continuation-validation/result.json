@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-09T13:18:24.461550+00:00",
+  "result": {
+    "status": "FAIL",
+    "error": "Model worker failed: Ambiguous metric invocation; automatic repetition refused",
+    "traceback": "Traceback (most recent call last):\n  File \"<WORKTREE><RUNTIME_PATH>\", line 70, in main\n    result=run(99)\n           ^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 90, in run\n    final=runner.final_comparison()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 247, in final_comparison\n    table,binding,bundle_pin=self._all_scores(config)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 188, in _all_scores\n    bundle=self.provider(self.rows,config,self.pins,self.runtime)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 72, in __call__\n    return self.request('score', rows=rows, config=asdict(config), pins=pins, runtime=runtime)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 65, in request\n    raise RuntimeError('Model worker failed: '+response.get('error', 'unknown'))\nRuntimeError: Model worker failed: Ambiguous metric invocation; automatic repetition refused\n",
+    "automatic_retry": false,
+    "new_gpu_hours": 0
+  }
+}

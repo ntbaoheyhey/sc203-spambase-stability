@@ -1,0 +1,115 @@
+{
+  "utc": "2026-11-09T13:20:49.940840+00:00",
+  "snapshot": {
+    "binding": {
+      "path": "outputs/v16_20261108T162135Z/b1-official-validation/binding.json",
+      "sha256": "40a1566e74830b7a3201b656898c158964e812c04f224f44bbe5c936b9ff360c"
+    },
+    "journal": {
+      "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/study/journal/events.jsonl",
+      "sha256": "50cd06de4325bce3492fa2856dfaa05e0711d00b30dd7bc233dd620f44be61f3"
+    },
+    "failure": {
+      "path": "outputs/v16_20261108T162135Z/b1-official-validation/attempts/0007/result.json",
+      "sha256": "297895622ce81e881f1638458313c982a78754fef65d953c6060f80b08885589"
+    },
+    "outer": [
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/study/outer-0-result.json",
+        "sha256": "1f61e9a60bf8aed66987385b1756465ca8ebb7b64e1405722e961a7ac63e5019"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/study/outer-1-result.json",
+        "sha256": "09b5a642821aeeb7cdf5965dae6cdf67d4e6eb9c67216fa01ce1169f26c0ceb8"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/study/outer-2-result.json",
+        "sha256": "1b08c952c7bb55b0242e6e861a889a19ed8cc802b500b36ea5fccec66630db71"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/study/outer-3-result.json",
+        "sha256": "c0975f2ae02a121ba3cf6eae77964c0ccb1619bbe6d5303d1e2eaeda7ab7bd26"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/study/outer-4-result.json",
+        "sha256": "e6945693723afdba91134d74707b48743e32c730f68ee9f9bdf5ea5408b50c66"
+      }
+    ],
+    "states": {
+      "FAIL": 2,
+      "COMPLETE": 148
+    },
+    "diagnosed_intents": [
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/execution/metrics/445cc9ebca50fee42d04d38aff59a1929ccb19f99d5d1c380a0c8ec164c119d3/intent.json",
+        "sha256": "2d947067312dc7666e454dd54f53bbd2c0a50181b8727aa3acb05f0c42843be8"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/execution/metrics/4c63a9fd98189b4762e05901933f6b0fa7d21b3fd3b17c67c58ed3c9b5474320/intent.json",
+        "sha256": "ec8083cd1cdd3cbf034161970b8b854b07a35d06bc332b8ceedc56e93bb874b9"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "scripts/v16/b1_final_availability.py",
+      "sha256": "25dec29fc65641008c8f76045deff1c94c7e6b431a26750651b9a70e5bb0a1d4"
+    },
+    {
+      "path": "scripts/v16/resume_validation_final_availability.py",
+      "sha256": "a6b03fd813dd4f9f4dabcb7066a9ec1566b910898f012010c4f827f65bf4c74c"
+    },
+    {
+      "path": "scripts/v16/b1_rolling_budget.py",
+      "sha256": "4680cbcaceb1a00d1f93a406b8ddcd73096110507ad3ebedc3c1a5ff14e16d77"
+    },
+    {
+      "path": "docs/v16/WS5_FINAL_AVAILABILITY.md",
+      "sha256": "b0257209bbc6d8de12f175a3775f7bde079e2f50e63114fcb37e2a7659d1f81b"
+    }
+  ],
+  "diagnosis_pins": [
+    {
+      "path": "outputs/v16_20261108T162135Z/validation-final-availability-audit/result.json",
+      "sha256": "693e8bf56eecdf4a6425d68f1e4e8d5540df7172786d6079415c236afcd8f2f3"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/validation-final-availability-audit/intent.json",
+      "sha256": "980c120c1c95f386a55926dc9c8ee197bf5dc79346f3c49248541bd5a56b0edd"
+    },
+    {
+      "path": "scripts/v16/b1_val_runner.py",
+      "sha256": "4c116d371d242e038019d1571d9042beede204ee53e2d4dfb36593b66e4480f8"
+    },
+    {
+      "path": "scripts/v16/b1_val_memory.py",
+      "sha256": "a2abeb0e30f2f24b0cc7a7bd87bb0dd56bb5363b35b4ef4579035d1fc0d4bc91"
+    },
+    {
+      "path": "scripts/v16/b1_val_provider.py",
+      "sha256": "5ee2f2a6d61ef591185c618150536ec9bdd725e8881b112daf1c4ee47f3dcfcf"
+    },
+    {
+      "path": "scripts/v16/b1_val_remote.py",
+      "sha256": "c43201f86a000b17916c79771ba61799cc7bb8fc32aa996d82b32fa681f3f67e"
+    },
+    {
+      "path": "scripts/v16/b1_val_controller.py",
+      "sha256": "9a2bb6a729dade031edc7363ee8831ad1e7decce8baecc4810bf28a47ec00b19"
+    }
+  ],
+  "controls": {
+    "path": "outputs/v16_20261108T162135Z/validation-final-availability-integration-controls/result.json",
+    "sha256": "be91718c387aec003754f84fa357e35efccd77f5a9c41fdd03a7cd1b36146ba4"
+  },
+  "parameters": {
+    "new_trials": 0,
+    "maximum_total_trials": 150,
+    "original_failed_slots": [
+      0,
+      4
+    ],
+    "only_final_candidate_availability_changed": true,
+    "new_gpu_hours": 0
+  }
+}
