@@ -1,6 +1,6 @@
 # v18 handoff — active authorized continuation
 
-## Current checkpoint — 2026-11-09T23:06Z
+## Current checkpoint — 2026-11-09T23:02:51Z
 
 Validation is complete: 150 final indexes, 147 EVALUATED + approved 3 UNAVAILABLE;
 the original 150 slots remain 148 COMPLETE + 2 FAIL. The wrapper failed only at
@@ -11,10 +11,13 @@ v18/validation-completion-recovery. Never rerun this recovery or the controller.
 The complete compression diagnosis is committed: no measurement bug, outer
 guard 0.084532643, any C* EXPLORATORY. The generated final comparison selects
 B1-0, alpha 0.7985620064527081, time width 3, frequency width 5, clamp 30.
-Publish the final report and completion evidence, retain selected validation
-outputs once through execute_once.py retention, commit retention, then generate
+The final report and completion evidence are committed/pushed in 253194dd.
+Retention was launched once at 23:02:51Z through execute_once.py (PID 54478);
+check v18/retention-execution/result.json. Commit retention, then generate
 and commit preregistration and freeze in that order. No fixed-B1 test metrics
 have been opened; no C* test scoring. Watcher 31818 remains alive and blinded.
+This heading corrects the previous manually written 23:06Z checkpoint time;
+the execution and publication receipts remain the timestamp authority.
 
 ## Previous checkpoint — 2026-11-09T22:51Z
 

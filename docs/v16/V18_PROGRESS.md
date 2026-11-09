@@ -2,7 +2,7 @@
 
 | Checked UTC | Step | Count / rate / ETA | Errors or blockers |
 |---|---|---|---|
-| 2026-11-09T23:06Z | Steps 2–4 complete; selection report prepared | 150/150 final indexes = 147 EVALUATED + 3 UNAVAILABLE; 148 COMPLETE + 2 FAIL; no work remaining in final comparison | Resource-report-only failure diagnosed and completion attested without repeat scoring; 6 controls PASS. Compression audit complete: real effect under locked metric, C* exploratory. Retention/prereg/freeze next. |
+| 2026-11-09T23:02:51Z | Steps 2–4 complete; selection report committed; retention running | 150/150 final indexes = 147 EVALUATED + 3 UNAVAILABLE; 148 COMPLETE + 2 FAIL; no work remaining in final comparison | Resource-report-only failure diagnosed and completion attested without repeat scoring; 6 controls PASS. Compression audit complete: real effect under locked metric, C* exploratory. Retention/prereg/freeze next. Timestamp corrected from manually entered 23:06Z using launch receipt. |
 | 2026-11-09T22:27Z | Step 2 continuation ready | 124/150 indexes; all 150 original slots resolved; 8 adapter tests PASS | Approved 3 UNAVAILABLE; live preflight passed; no new metric call yet. |
 | 2026-11-09T22:01:40.396268+00:00 | Before step 1 | Not measured; ETA unavailable | Root `STOP` exists; research halted under v18 §2.7. No restart or B1 test access. Watcher recorded PID 87838 not alive. |
 | 2026-11-09T22:11:42.274398+00:00 | Re-submission, before step 1 | Not measured; ETA unavailable | Same §2.7 STOP condition; no restart or test access. Awaiting explicit clearance. |
