@@ -1,6 +1,8 @@
-# Bộ nghe v16 — đang chuẩn bị, chưa sẵn thu điểm
+# Bộ nghe v16 — đã qua QA kỹ thuật, sẵn cho pilot
 
-Protocol KL/PQ/lag sửa đổi đã được người dùng chấp thuận; đang dựng B1-0 thật theo lựa chọn đã khóa. Không thay B1 bằng bản sao X/S hoặc gọi bộ v15 là bộ v16 đã hoàn tất. Bản v15 đã giao giữ nguyên. Người dùng tự tuyển và tổ chức nghe; agent không liên hệ ai.
+Trạng thái hiện hành, 2026-11-09 01:05Z: bản local `listening-kit-v3` có B1-0 thật đã đạt QA audio, trình duyệt và kiểm giao diện. Xem [cách mở bộ nghe](OPERATOR.md) và [receipt bàn giao](delivery-qa.json). Có 24 mục chính, 2 mục tập nghe và 7 mục thăm dò riêng; tổng cộng 217 WAV và 8 cấu hình Việt/Anh. Chưa có phiên người nghe thật hay kết luận chủ quan về B1. Người dùng tự tuyển và tổ chức nghe; agent không liên hệ ai. Bản v15 đã giao giữ nguyên.
+
+Các đoạn “chưa hoàn tất” bên dưới là lịch sử chuẩn bị, được thay thế về trạng thái bàn giao bởi receipt trên. Protocol, roster và giới hạn nghiên cứu vẫn giữ nguyên.
 
 ## Phạm vi đã khóa
 
@@ -44,3 +46,11 @@ Nguồn: báo cáo `OBSERVATIONS_REPRODUCE_SONICMASTER.md` của teammate, mục
 ## Tiếp tục theo protocol đã được chấp thuận
 
 Bản dựng giữ nguyên 26 ID/block của v15 và bảy ID thăm dò đã khóa. Công thức B1 dùng cùng prefix và X/V/S clamp→PCM16; Copy/S trong bộ v16 cũng dùng đúng các waveform đó. V15 cũ được giữ nguyên. B1 float trước clamp được giữ riêng; clip nghe lấy từ B1 PCM16 rồi mới cân loudness. HiddenReference/anchor dùng clean gốc trên cùng support. Không có metric, chọn phương pháp, inference mới hoặc dữ liệu người nghe trong bước dựng. Backend v16 kiểm đúng roster/mã mù, hai câu bổ sung và lưu null cho câu không áp dụng; preview từ chối lưu. Bốn kiểm tra HTTP synthetic đã PASS, gồm lưu/đọc, gửi lặp, sai roster và bảo vệ mapping riêng. Các kiểm tra này chưa thay thế QA audio và browser của bản dựng thật.
+
+## Bàn giao đã xác minh
+
+QA audio độc lập kiểm đủ 33 mục/217 WAV stereo 44,1 kHz, 10 giây, PCM24; hash, nguồn và B1 render hợp lệ. Một Copy ở block thăm dò trong bản đầu thấp hơn các điều kiện khác 2,494 LU do ngưỡng lọc R128 thay đổi sau tăng gain. Bản sửa lặp phép đo sau gain và sau xuất PCM24 cho tới khi khớp mục tiêu, giữ nguyên metric audio/B1 thô. Độ lệch LUFS lớn nhất trong bản giao là 0,000000398 LU, dưới ngưỡng QA 0,005; peak đo bằng oversampling 4 không vượt −1 dBFS ngoài dung sai số. Các bản cũ và FAIL ban đầu vẫn được giữ.
+
+Trình duyệt đạt 228 kiểm tra trên 8 cấu hình và đọc được mọi WAV; 8 phiên **synthetic** tạo 1.302 dòng supplementary, không đổi N/A thành 0. Bốn ảnh toàn trang Việt/Anh đã được xem, không chồng/mất điều khiển. Đây là kiểm kỹ thuật trên desktop, chưa xác minh bằng người nghe hoặc trên điện thoại. Pilot nhỏ do người dùng tổ chức sẽ giúp đo thời lượng, mức mệt và hiểu câu hỏi; không có người tham gia nào được liên hệ trong công việc này.
+
+Evidence: `outputs/v16_20261108T162135Z/listening-delivery/`, `listening-real-audio-qa-v2/`, `listening-real-browser-qa-v4/`. Hai control cũ trùng Copy vẫn giữ theo protocol; không coi chúng là phương pháp độc lập mới. Bảy mẫu thăm dò và 24 mục chính phải được báo cáo riêng.

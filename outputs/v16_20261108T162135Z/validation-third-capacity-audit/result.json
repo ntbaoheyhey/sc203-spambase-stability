@@ -1,0 +1,48 @@
+{
+  "utc": "2026-11-09T01:12:04.654417+00:00",
+  "status": "DIAGNOSTIC_COMPLETE",
+  "original_capacity": {
+    "free_bytes": 204609265664,
+    "required_free_bytes": 205670558280,
+    "fixed_used_bytes": 15933686848,
+    "validation_used_bytes": 23490560
+  },
+  "earned_capacity": {
+    "status": "PASS",
+    "free_bytes": 204492562432,
+    "required_free_bytes": 202117707095,
+    "used_fixed_bytes": 16047392000,
+    "used_validation_bytes": 23490560,
+    "realized_credit_bytes": 3439146033,
+    "verified_completed_samples": 143,
+    "verified_completed_branches": 858,
+    "fixed_limit_bytes": 188341739144,
+    "validation_limit_bytes": 17179869184,
+    "headroom_bytes": 16106127360,
+    "future_compression_assumed": false,
+    "output_deleted": false
+  },
+  "allocated": 8,
+  "states": {
+    "FAIL": 2,
+    "COMPLETE": 5,
+    "INTENT": 1
+  },
+  "preserved_metrics": 858,
+  "unresolved_metric_intents": [
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/execution/metrics/445cc9ebca50fee42d04d38aff59a1929ccb19f99d5d1c380a0c8ec164c119d3/intent.json",
+      "sha256": "2d947067312dc7666e454dd54f53bbd2c0a50181b8727aa3acb05f0c42843be8"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/execution/metrics/4c63a9fd98189b4762e05901933f6b0fa7d21b3fd3b17c67c58ed3c9b5474320/intent.json",
+      "sha256": "ec8083cd1cdd3cbf034161970b8b854b07a35d06bc332b8ceedc56e93bb874b9"
+    }
+  ],
+  "original_error": "Model worker failed: Validation budget refused: RuntimeError",
+  "historical_precise_budget_exception": "NOT_RECORDED_BY_REMOTE_PROTOCOL",
+  "new_metrics": 0,
+  "new_trials": 0,
+  "new_gpu_hours": 0,
+  "automatic_retry": false
+}

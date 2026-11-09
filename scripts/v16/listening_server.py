@@ -74,6 +74,7 @@ def main():
     parser.add_argument('--collect',action='store_true')
     parser.add_argument('--synthetic',action='store_true')
     args=parser.parse_args()
+    http.server.ThreadingHTTPServer.request_queue_size=64
     server=http.server.ThreadingHTTPServer(('127.0.0.1',args.port),handler_for(args.public,args.responses,json.loads(args.contract.read_text()),args.collect,args.synthetic))
     print(f'Local listening kit: http://127.0.0.1:{server.server_port}; collection={args.collect}',flush=True)
     server.serve_forever(poll_interval=.5)
