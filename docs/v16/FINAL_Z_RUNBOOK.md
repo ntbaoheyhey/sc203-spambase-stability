@@ -83,6 +83,16 @@ reading receipt or claim the unrecovered pre-correction review bytes were read.
 
 ## Final artifacts and publication
 
+At cutoff, refresh the operational snapshot and repository privacy/draft proof.
+Update current handoff/status/roadmap text **before** generating acceptance:
+`ACCEPTANCE_v16.json` hashes those documents as evidence. Preserve the earlier
+handoff in a separate historical file if replacing it. Once acceptance is
+written, verify every pinned path again and publish those exact bytes together;
+do not run the ordinary progress-checkpoint updater afterward. A later status
+change requires a separate receipt or a new report version, not silently stale
+acceptance hashes. The original validation SVG is now in Git with its exact
+reviewed bytes; see `VALIDATION_FIGURE_DELIVERY.md`.
+
 Write `ACCEPTANCE_v16.json` with exactly A1–A20, each `PASS`, `FAIL` or `NA`,
 an explicit scope and evidence paths. Incomplete required work is `FAIL`, with
 the durable progress and next action; do not substitute `PASS` from synthetic
