@@ -5,6 +5,11 @@ import os
 import resource
 import sys
 import traceback
+from pathlib import Path
+
+# Match the existing fixed controller's local package lookup in this child.
+# No installed dependency or numerical setting changes.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
 
 WIRE = sys.stdout
 
