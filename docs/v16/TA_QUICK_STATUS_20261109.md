@@ -17,7 +17,7 @@ CI của ba chỉ số đầu dùng 1.000 bootstrap theo nguồn, giữ các bi�
 
 **Phần đã sẵn sàng:** 5.600 WAV test đã kiểm hash; 64 nguồn validation có 256 WAV, không trùng nguồn test; 98 cặp trùng giữa GPU và Mac đã đối chiếu. Hai công thức clipping cho cùng giá trị khi chấm cùng WAV và cùng điều kiện. Đã đọc 15 nguồn toàn văn mới; đánh giá hướng B1 vẫn 14/21, dưới chốt 15/21 về độ sẵn sàng của hướng nghiên cứu.
 
-**B1 đang chạy:** 1231/1.400 mẫu đã lưu kết quả tại checkpoint 2026-11-09T11:48:53.114780+00:00. Cả B1-0/B1-C và các đối chứng dùng cùng môi trường chấm cố định. Người dùng đã duyệt protocol sửa đổi; 387 cờ lag, 139 sai khác KL và 4 sai khác PQ vẫn được công khai là kiểm tra gốc chưa đạt. Không dịch audio, loại mẫu hay đổi bảy tiêu chí thắng.
+**B1 đang chạy:** 1280/1.400 mẫu đã lưu kết quả tại checkpoint 2026-11-09T12:17:10.892585+00:00. Cả B1-0/B1-C và các đối chứng dùng cùng môi trường chấm cố định. Người dùng đã duyệt protocol sửa đổi; 387 cờ lag, 139 sai khác KL và 4 sai khác PQ vẫn được công khai là kiểm tra gốc chưa đạt. Không dịch audio, loại mẫu hay đổi bảy tiêu chí thắng.
 
 **Validation:** đã hoàn tất 150 lượt (148 thành công, 2 lỗi cũ vẫn tính vào hạn mức), đủ 5 fold và fANOVA/PED-ANOVA. Đánh giá quy trình chọn trên 72 mẫu/64 nguồn cho Δmel-SSIM +0.207969, ΔPQ +0.016005; nhưng chốt thuộc tính nén 0.084533 vượt giới hạn 0.05. Chỉ 3/5 fold đạt mọi chốt validation. Đây là kết quả của quy trình chọn theo fold, chưa phải một cấu hình cố định hay kết quả test. Tập này chỉ có EQ/Dynamics, gồm 64 mẫu T4 + 8 mẫu MPS, đã dùng trong pilot cũ. Bộ chạy đang so sánh cuối 150 cấu hình đã lấy mẫu; chưa chọn hoặc đóng băng cấu hình. Chi tiết: [phân tích validation](WS5_COMPLETED_TRIAL_ANALYSIS.md).
 

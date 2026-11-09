@@ -116,7 +116,7 @@ Review starting points: `docs/v16/TA_QUICK_STATUS_20261109.md`, `B1_TEST_REPORT.
     for name in args.extra:
         p=Path(name)
         if p.is_absolute() or '..' in p.parts or not p.is_file():raise ValueError('Explicit workspace-relative file required')
-        if not str(p).startswith(('docs/v16/','scripts/v16/','outputs/v16_20261108T162135Z/')):raise ValueError('Unexpected scope')
+        if not str(p).startswith(('docs/v16/','paper/v16/','scripts/v16/','outputs/v16_20261108T162135Z/')):raise ValueError('Unexpected scope')
         if '/local-only/' in str(p):raise ValueError('Local-only file cannot be published')
         selected.append(p)
     selected=sorted(set(portable_path(p) for p in selected))

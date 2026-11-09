@@ -40,3 +40,12 @@ scientific protocol or GPU allocation changed.
 ## 11:30Z completed-validation publication preflight
 
 The checkpoint whitespace check rejected normal trailing spaces in generated SVG path data. No commit or remote update occurred. The original SVG and its hashes remain unchanged locally; the optional SVG was excluded from staging, while the visually reviewed PNG and Markdown are delivered. The full staged whitespace check then runs unchanged. This publication issue changed no scientific result, source binding, trial or process. Evidence: progress-checkpoint-completed-val-1131/failed-publication-preflight.json and publication-intent.json.
+
+## 12:17Z validation-paper publication preflight
+
+The optional original importance SVG was inadvertently included again and hit
+the same known path-whitespace check. No commit or remote mutation occurred.
+It was excluded again without changing its bytes or the existing review; the
+reviewed PNG remains published. The full remaining staged whitespace check
+passed. Evidence: progress-checkpoint-validation-paper-delivery/failed-publication-preflight.json
+and publication-continuation-intent.json. No scoring source or process changed.

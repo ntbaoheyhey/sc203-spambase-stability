@@ -43,6 +43,18 @@ def main():
             raise RuntimeError('Completed validation evidence changed')
     if analysis['status'] != 'PASS' or review['status'] != 'PASS':
         raise RuntimeError('Completed-trial evidence is not reviewed')
+    paper_review = read('paper/v16/review.json')
+    paper_sections = paper_review['sections']
+    if paper_review['status'] != 'PASS' or any(
+            section['status'] != 'PASS' or artifact(section['path']) != {
+                key: section[key] for key in ('path', 'sha256')}
+            for section in paper_sections):
+        raise RuntimeError('Current paper sections require unchanged reviewed evidence')
+    validation_paper = read(OUT/'validation-paper-section/review.json')
+    if (validation_paper['status'] != 'PASS' or
+            any(artifact(pin['path']) != pin for pin in
+                [validation_paper['document'], *validation_paper['inputs']])):
+        raise RuntimeError('Validation paper section or its reviewed sources changed')
     source_map = DOCS/'REQUIREMENT_EVIDENCE_MAP.md'
     entries = re.findall(r'^\| (A\d+) \| ([^|]+) \| (.*?) \|$', source_map.read_text(), re.M)
     if [row[0] for row in entries] != ['A'+str(i) for i in range(1,21)]:
@@ -57,6 +69,8 @@ def main():
     dest = OUT/'final-z'; dest.mkdir()
     put(dest/'intent.json', dict(utc=now(), observation=artifact(args.observation),
         github_state=artifact(args.github_state), source_map=artifact(source_map),
+        paper_review=artifact('paper/v16/review.json'),
+        validation_paper_review=artifact(OUT/'validation-paper-section/review.json'),
         ledgers=[artifact(p) for p in ledgers], parameters=ctx['parameters']))
     fixed = observation['fixed_completed']
     finals = observation['validation_activity']['final_candidate_result_files']
@@ -162,7 +176,7 @@ not a blind method or B1 result.
 | WS6 B2 | Decoder-skip design | Not trained; no B1-learned validation win |
 | WS7 listening | 24 main + 2 training + 7 exploratory items, 217 WAVs, 228 UI checks | No human sessions; user recruits |
 | WS8 D1 | Separate Markdown and four-page visually checked PDF delivered before deadline | Delivered D1/v14/v15 bytes unchanged |
-| WS9 paper | Method, baseline fidelity and Related Work with source review; roadmap | No B1 efficacy section; venue deadlines only as verified in existing audit |
+| WS9 paper | Method, baseline fidelity, Related Work and completed validation procedure with source review; roadmap | No B1 test efficacy claim; venue deadlines only as verified in existing audit |
 | Operations | Private repo, open draft PR4, append-only ledger/registry | Historical path and cadence violations prevent A17/A18 PASS |
 
 ## Assessment and limits

@@ -1,6 +1,6 @@
-# v16 handoff — reviewed outer diagnostics, final comparison and fixed scoring active
+# v16 handoff — validation paper reviewed, final comparison and fixed scoring active
 
-Semantic checkpoint 2026-11-09T11:48:53.114780+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T12:17:10.892585+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -35,6 +35,14 @@ The original journal stayed byte-identical. The supplemental importance cannot
 replace the controller's official importance in a future freeze; compare exact
 outputs when the original final comparison eventually finishes.
 
+The completed validation procedure now has a reviewed fourth paper section at
+`paper/v16/VALIDATION_RESULTS.md`. Its 24 current review/source pins were rechecked
+before publication; the Method, Fidelity Budget and Related Work sections are
+unchanged. The paper retains the compression-guard failure, five fold-specific
+choices, sparse/mixed-device coverage, prior validation exposure and uncompleted
+final selection/test. Final Z now verifies these paper sections and the validation
+section sources before asserting their delivery. This changes documents only.
+
 The current Fidelity Budget introduction now distinguishes the authorized
 comparison from the original failed checks. Its B1 column awaits complete
 reviewed analysis; it is no longer described as blocked by protocol approval.
@@ -48,14 +56,13 @@ the original FAIL. Pre-correction review bytes were not recovered; the recorded
 correction and retained corrected snapshot match the current file. See
 RESEARCH_RECEIPT_LINEAGE.md. No live bound document or scorer was modified.
 
-Latest durable observation: `campaign-observation-outer-diagnostic-handoff-1148/result.json`
-under the output root, at 2026-11-09T11:47:30.577046+00:00. Fixed receipts: 1229/1400;
+Latest durable observation: `campaign-observation-validation-paper-publication/result.json`
+under the output root, at 2026-11-09T12:16:54.961187+00:00. Fixed receipts: 1279/1400;
 150 validation slots resolved, five outer results, and
-23/150 final-candidate result indexes. This last count is metadata
-only, not a selection verdict. The 15/30/60-minute fixed rates are
-108/106/104 samples/hour, projecting roughly 13:22–13:26Z before statistics
-or any selected test. Actual free space was 110.33 GiB; no full-campaign
-reservation is implied. No STOP was present and no new GPU allocation occurred.
+53/150 final-candidate result indexes. Counts are metadata only, not a selection verdict.
+Recent fixed throughput remains about 104 samples/hour; fixed completion is projected
+after 13:00Z, before statistics or any selected test. Actual free disk was
+104.36 GiB. No STOP was present and no new GPU allocation occurred.
 
 The bounded read-only watcher session 90134 observes existing PIDs 92227,
 92388 and 92592 every 55 seconds. It exits on process exit/identity change,

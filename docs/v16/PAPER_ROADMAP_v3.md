@@ -1,12 +1,12 @@
 # Paper roadmap v3 — conditional on the B1 evidence
 
-Updated 2026-11-09T11:48:53.114780+00:00. This is a work plan, not a completed-paper or acceptance claim. D1 is already pushed at `7e97845e`; the four-page PDF and its review receipts remain unchanged. Work continues until 2026-11-09 13:00Z unless a real root STOP is present.
+Updated 2026-11-09T12:17:10.892585+00:00. This is a work plan, not a completed-paper or acceptance claim. D1 is already pushed at `7e97845e`; the four-page PDF and its review receipts remain unchanged. Work continues until 2026-11-09 13:00Z unless a real root STOP is present.
 
 ## Verified starting point
 
 Run1400 is the main checkpoint reproduction; R2-alt474 is the device/pipeline control. All 5,600 run1400 WAVs are verified. Fifteen new full-text sources satisfy the reading requirement; B1's direction rubric remains 14/21. The explicit KL/PQ/lag amendment is active; no repeat permission is needed. Original external-parity and lag failures remain disclosed.
 
-The fixed B1 campaign has 1231/1,400 durable samples. The original validation study has 150 allocated slots ({'FAIL': 2, 'COMPLETE': 148}); its diagnosed hardlink-rename recovery preserves the original trial, all232 pending-slot scores and sampler. Complete final selection, its freeze-bound importance file, freeze and selected-test scoring remain pending. The resolved 150-slot journal now has supplemental fANOVA/PED-ANOVA and all five outer-fold results; see WS5_COMPLETED_TRIAL_ANALYSIS.md. The outer procedure fails the pooled compression guard (0.084533 > 0.05), so its fidelity/PQ gains are not an overall validation win. There is no scientific B1 win yet.
+The fixed B1 campaign has 1280/1,400 durable samples. The original validation study has 150 allocated slots ({'FAIL': 2, 'COMPLETE': 148}); its diagnosed hardlink-rename recovery preserves the original trial, all232 pending-slot scores and sampler. Complete final selection, its freeze-bound importance file, freeze and selected-test scoring remain pending. The resolved 150-slot journal now has supplemental fANOVA/PED-ANOVA and all five outer-fold results; see WS5_COMPLETED_TRIAL_ANALYSIS.md. The outer procedure fails the pooled compression guard (0.084533 > 0.05), so its fidelity/PQ gains are not an overall validation win. There is no scientific B1 win yet.
 
 The selection cache contains 72 examples from 64 distinct official-val sources after the verified eight-example extension. Twelve target labels are observed, still restricted to EQ/Dynamics. Sparse groups and unsupported routes remain limitations; unseen routes retain S. No test source fills this gap. The real B1 listening kit has passed audio and browser QA; no human sessions have occurred.
 
@@ -22,10 +22,10 @@ The selection cache contains 72 examples from 64 distinct official-val sources a
 | B1-learned pilot | At most 5M parameters; official train; test ideal-latent/real-S mismatch on val | Core done/waiting, research recommendation supports training and all gates permit | F4 authorizes at most 2 extra T4-h on lquangnhtt; ledger/intent first |
 | B2 | Design completed; training conditional on B1-learned beating B1 on val | No B2 training under the current evidence | 266,400-parameter adapter proposal; memory estimates are not measured feasibility |
 | Listening | B1-0 condition, hidden reference/anchor/X/S, artifacts and transient questions, loudness/hash QA | Delivered with B1-0; human usability/pilot still pending | User recruits; no contact by agent |
-| Paper sections | Method, baseline Fidelity Budget, Related Work with source/claim review | Can complete independently; use status-labelled text | CPU/document work; no unsupported efficacy claim |
+| Paper sections | Method, baseline Fidelity Budget, Related Work and completed validation procedure with source/claim review | Can complete independently; use status-labelled text | CPU/document work; no unsupported efficacy claim |
 | Final Z | Acceptance A1–A20, full backlog review, honest report and weaknesses | 09 Nov 13:00Z, or real STOP | No early declaration of completion |
 
-The at-most-150-trial limit is interpreted conservatively as total across five seeds, not 150 per seed. A prospective WS5 specification must commit this allocation and all search spaces before any trial. If guards or coverage make selection infeasible, report it instead of relaxing thresholds or freezing a favorable test-informed configuration.
+The committed WS5 specification allocated at most 150 trials total across five seeds, not 150 per seed. All 150 slots have resolved, including the two original failures; the allocation and search spaces were committed before trials. If guards or coverage make selection infeasible, report it instead of relaxing thresholds or freezing a favorable test-informed configuration.
 
 ## Budget and schedule after this checkpoint
 
@@ -44,3 +44,5 @@ The current candidate hypothesis is edit preservation plus fidelity recovery bey
 ## Source and acceptance audit continuation
 
 2026-11-08T22:56:44.499380+00:00: RelatedWork now includes the latent-arithmetic precedent and a version-specific selective review of the perception-distortion theorem. The empirical metric plane is not an identified optimum; estimator randomization is not waveform blending. See PERCEPTION_DISTORTION_SCOPE.md and the refreshed paper/review.json. REQUIREMENT_EVIDENCE_MAP.md separates completed evidence from blocked B1/selection/listening work. Cadence and historical path deviations prevent perfect historical compliance. Existing scientific gates, scope, resource caps and D1bytes are unchanged.
+
+The completed validation procedure now has a source-reviewed paper section at `paper/v16/VALIDATION_RESULTS.md`. It retains the pooled compression-guard failure, overlapping label groups, sparse/mixed-device coverage and final-selection/test limits. The other three paper sections remain unchanged.

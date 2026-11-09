@@ -66,7 +66,7 @@ scientific gate. The explicit KL/PQ/lag authorization remains active.
 | WS6 B2 | Design and measured/static distinction; no unsupported training claim | `B2_DESIGN.md`; no B1-learned validation win |
 | WS7 | B1 listening audio/UI QA; no fabricated listeners or recruitment | `listening_kit/delivery-qa.json`; human sessions remain absent |
 | WS8 D1 | Delivered MD + four-page PDF unchanged; deadline and visual QA | `d1-push-verified.json`; `ta-addendum-d1-v2/review-v3.json` |
-| WS9 paper | Method, fidelity and Related Work hashes match a current review | `paper/v16/review.json`; refresh only sections actually changed |
+| WS9 paper | Method, fidelity, Related Work and completed validation procedure hashes match a current review | `paper/v16/review.json`; refresh only sections actually changed |
 | WS9 roadmap | Measured results, real blockers, conditional cost/dates, official deadlines | `PAPER_ROADMAP_v3.md`; `VENUE_DEADLINE_CHECK.md` |
 | Operations | Semantic cadence, current privacy/draft status, ledger and STOP | `HANDOFF_v16.md`; `OPERATIONAL_DEVIATIONS.md`; three append-only GPU ledgers |
 

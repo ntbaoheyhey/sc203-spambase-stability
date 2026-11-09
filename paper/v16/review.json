@@ -1,10 +1,10 @@
 {
-  "utc": "2026-11-09T02:24:12.738053+00:00",
+  "utc": "2026-11-09T11:53:12.951669+00:00",
   "status": "PASS",
-  "reviewer": "authoring agent; not independent external review",
+  "reviewer": "authoring agent source/claim review; not independent peer review",
   "previous_review": {
-    "path": "outputs/v16_20261108T162135Z/oracle-diagnostic-checkpoint/previous-paper-review.json",
-    "sha256": "02a7beca2a4ebaf84b7e6d0d3dc57f5da63f894dcb44894a654c934ebd8654c6"
+    "path": "outputs/v16_20261108T162135Z/validation-paper-section/previous-paper-review.json",
+    "sha256": "461144881653c823599adeed8caf2e8919656a1e71fe1429b50a057df102f2d3"
   },
   "evidence": [
     {
@@ -30,13 +30,27 @@
     {
       "path": "scripts/v16/upstream_runtime.py",
       "sha256": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/validation-paper-section/intent.json",
+      "sha256": "17b68bc45358a7d1cecf9e3a75958a03264c82ce1bc2c07f34e67a4d0f693619"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/validation-paper-section/review.json",
+      "sha256": "8e903279e415008f9d582050d4f6fb3fb5e41883e42116ba1dead059f0383006"
     }
   ],
   "manual_review": [
     "All preexisting baseline, Method and Related Work text unchanged.",
     "New paragraph checked against all21 diagnostic receipts and exact upstream scaling formulas.",
     "Conditional scale invariance, per-source means, post-result status, missing normalization and no gain fitting explicit.",
-    "Spectral components reproduce existing scores; no new test result, changed metric or efficacy claim."
+    "Spectral components reproduce existing scores; no new test result, changed metric or efficacy claim.",
+    "All scalar values and fold SD checked against complete outer-procedure output",
+    "Guard failure and only three feasible folds retained",
+    "Mixed devices, prior validation exposure, absent labels and overlapping group counts disclosed",
+    "No CI inferred from fold SD; no seed-effect or causal parameter inference",
+    "Importance concerns SSIM objective including infeasible trials, not guard feasibility",
+    "No final configuration, test win, freeze or change to selection rules claimed"
   ],
   "sections": [
     {
@@ -52,6 +66,11 @@
     {
       "path": "paper/v16/RELATED_WORK.md",
       "sha256": "20170a6ccb692d629b787973b0053104119c01fe1b647e34bec7ff24230c06e3",
+      "status": "PASS"
+    },
+    {
+      "path": "paper/v16/VALIDATION_RESULTS.md",
+      "sha256": "69770261970b0a63dee90726045dc4b0aca7ac7d63332ddec90d179f0476d06c",
       "status": "PASS"
     }
   ],
