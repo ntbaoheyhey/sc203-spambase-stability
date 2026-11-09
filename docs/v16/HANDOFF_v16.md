@@ -1,6 +1,6 @@
-# v16 handoff — completed trials, final comparison and fixed scoring active
+# v16 handoff — reviewed outer diagnostics, final comparison and fixed scoring active
 
-Semantic checkpoint 2026-11-09T11:30:23.718207+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T11:48:53.114780+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -48,20 +48,41 @@ the original FAIL. Pre-correction review bytes were not recovered; the recorded
 correction and retained corrected snapshot match the current file. See
 RESEARCH_RECEIPT_LINEAGE.md. No live bound document or scorer was modified.
 
-Latest durable observation: `campaign-observation-validation-analysis-handoff-1130/result.json`
-under the output root, at 2026-11-09T11:29:45.575903+00:00. Fixed receipts: 1197/1400;
+Latest durable observation: `campaign-observation-outer-diagnostic-handoff-1148/result.json`
+under the output root, at 2026-11-09T11:47:30.577046+00:00. Fixed receipts: 1229/1400;
 150 validation slots resolved, five outer results, and
-6/150 final-candidate result indexes. This last count is metadata
-only, not a selection verdict. The fixed 15/30/60-minute rates are
-100.0/102.0/102.0 samples/hour. Full fixed reporting is still unlikely by 13:00Z;
-statistics, review and a selected test add time. Actual free space was
-113.51 GiB; no full-campaign reservation is implied.
-No root STOP was present and no new GPU allocation occurred.
+23/150 final-candidate result indexes. This last count is metadata
+only, not a selection verdict. The 15/30/60-minute fixed rates are
+108/106/104 samples/hour, projecting roughly 13:22–13:26Z before statistics
+or any selected test. Actual free space was 110.33 GiB; no full-campaign
+reservation is implied. No STOP was present and no new GPU allocation occurred.
 
-The current read-only monitor session 38721 is bounded and may have ended;
-it is not a scorer. Use a fresh metadata-only observation rather than assuming
-its liveness. Observer/checkpoint process matching now includes the prepared
-final-availability continuation, without changing any active bound source.
+The bounded read-only watcher session 90134 observes existing PIDs 92227,
+92388 and 92592 every 55 seconds. It exits on process exit/identity change,
+selection artifact appearance, root STOP or the 13:00Z cutoff. Its script is
+watch_campaign_metadata.py; evidence is metadata-watch-resume-1138/. A watcher
+exit is a request to inspect original receipts, never an automatic retry.
+Use a fresh observation after any interruption; do not assume its liveness.
+
+A new completed-validation diagnostic is delivered at WS5_OUTER_BREAKDOWNS.md
+and outer-validation-diagnostic/. All 19 labels and five folds are retained.
+Group counts overlap: 72 unique samples/64 sources have 77 label memberships
+because five samples carry two labels. The first review incorrectly asserted
+disjoint counts and failed; that receipt remains. The corrected independent
+per-group arithmetic matches source predictions within 1e-12, and all numerical
+outputs stayed unchanged. Compression fold 3 contributes +0.133432 to the pooled
+signed worsening; other folds contribute negative amounts. No sample is removed
+and no final-selection rule changes. Small clarity/punch groups also show PQ
+losses; these are post-result diagnostics, not fixed-method test verdicts.
+
+The document-only final_z_incomplete.py is prepared for the expected unfinished
+state. It refuses before 13:00Z, stale observations/privacy evidence, or any new
+complete fixed/selection state requiring review. It creates no score, freeze,
+process change or publication. At cutoff, supply a fresh observer result and a
+fresh GitHub metadata JSON with utc/private/draft/state/branch. Review every
+output and publish only after source/whitespace/security checks. If the actual
+scientific state differs, update the report from that evidence instead of using
+this incomplete-state template. This preparation is not Final Z.
 
 The PR narrative was shortened to measured results, current limits and review
 entry points at 7183bfc9. A transient erroneous PR-body publication was restored
