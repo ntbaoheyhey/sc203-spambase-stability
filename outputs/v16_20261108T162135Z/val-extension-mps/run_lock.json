@@ -1,0 +1,88 @@
+{
+  "utc": "2026-11-09T00:08:30.509143+00:00",
+  "parameters": {
+    "plan": {
+      "path": "outputs/v16_20261108T162135Z/val-coverage-extension-plan-v4/plan.json",
+      "sha256": "ba3250d964a6974f3ce05c1302591d9b8961d8ffa76fd9763505e3019b5ab82c"
+    },
+    "policy": {
+      "path": "docs/v16/WS5_VALIDATION_COVERAGE_EXTENSION.md",
+      "sha256": "e6cdd422b4ee6f7550d8c7b99321825ef747c76a6f10b999d88d772aa644e330"
+    },
+    "samples": 8,
+    "source_scope": "existing 64 official_val sources",
+    "steps": 10,
+    "guidance": 1,
+    "seed": 0,
+    "solver": "Euler",
+    "precision": "float32",
+    "vae_mode": "mode",
+    "new_gpu_hours": 0,
+    "metric_calls": 0,
+    "automatic_retries": 0,
+    "maximum_wall_seconds": 5400
+  },
+  "asset_manifest": {
+    "path": "outputs/v5_panel_20261106T025157Z/accounts/lquangnhtt/sc203-frozen-assets-20261106/payload/SC203_ASSETS.json",
+    "sha256": "db7ec26647a678a0d1b7a757bedc81500765514fd0548ba39f740b8208bc22e1"
+  },
+  "checkpoint_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+  "model_revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+  "vae_revision": "f21265c1e2710b3bd2386596943f0007f55f802e",
+  "text_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+  "vendor_sources": [
+    {
+      "path": "vendor/sonicmaster/LICENSE",
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+    },
+    {
+      "path": "vendor/sonicmaster/configs/tangoflux_config.yaml",
+      "sha256": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884"
+    },
+    {
+      "path": "vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py",
+      "sha256": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083"
+    },
+    {
+      "path": "vendor/sonicmaster/evaluation/extract_kl_ssim_mass.py",
+      "sha256": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85"
+    },
+    {
+      "path": "vendor/sonicmaster/infer_single.py",
+      "sha256": "6841e95cfffd04825f4eb2a08c4f490570d373629daa0cd4701c90f98c2d34f6"
+    },
+    {
+      "path": "vendor/sonicmaster/model.py",
+      "sha256": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1"
+    },
+    {
+      "path": "vendor/sonicmaster/requirements_sonic.txt",
+      "sha256": "79b2d97b1d6e85d81ee0d63d331525b84c9ca4771b37559e0dceaa3ffc82eb09"
+    },
+    {
+      "path": "vendor/sonicmaster/utils.py",
+      "sha256": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac"
+    }
+  ],
+  "positional_patch": {
+    "module": "diffusers.models.transformers.transformer_flux.rope",
+    "original_source_sha256": "a71da2b468cab85e11df476c4187368a295da536122ffc5ccae49791551ab518",
+    "mps_dtype": "float32",
+    "other_devices": "delegate original",
+    "package_files_modified": false
+  },
+  "equivalence": {
+    "path": "outputs/v15_20261107T234821Z/mps-equivalence8/result.json",
+    "sha256": "d0d6e30fcab3fa2a91b04d64ae3c6b3e567486f6c2a5858505f32517b4970ac2"
+  },
+  "packages": {
+    "torch": "2.8.0",
+    "diffusers": "0.30.0",
+    "transformers": "4.44.0",
+    "numpy": "1.26.4",
+    "soundfile": "0.13.1"
+  },
+  "device": "MPS",
+  "device_equivalence_claim": false,
+  "tf32": false
+}
