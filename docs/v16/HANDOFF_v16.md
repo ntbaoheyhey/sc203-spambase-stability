@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T05:35:44.008145+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T05:44:10.873344+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,8 +8,8 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 587/1400 durable sample receipts.
-Original validation now has 55 allocated slots: {'FAIL': 2, 'COMPLETE': 52, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 601/1400 durable sample receipts.
+Original validation now has 57 allocated slots: {'FAIL': 2, 'COMPLETE': 54, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
 The latest observation uses metadata only; it does not inspect partial B1
@@ -84,9 +84,11 @@ results. No official fixed analysis has run. See B1_PARALLEL_STATISTICS.md.
 Conservative encumbered ledger 35.495520382 T4h; no new GPU use in this resume.
 Read all three ledgers before a permitted launch: v8 budget-ledger-accounts,
 registry/v15-gpu-ledger.jsonl and registry/v16-gpu-ledger.jsonl. Latest read-only
-quota check at 2026-11-09 02:05Z: aajayagh 23.688817 h and lquangnhtt 29.621491 h
+quota check at 2026-11-09 05:39Z: aajayagh 23.688817 h and lquangnhtt 29.621491 h
 available, neither reserved. These are weekly quota hours, distinct from the
 project ledger; reset 2026-11-14 00:00Z. Only these two accounts are authorized.
+See QUOTA_STATUS_20261109.md and quota-refresh-20261109T0539Z/ for the fresh
+read-only receipts. No submission or new GPU use occurred.
 
 ## Assumed / pending
 
