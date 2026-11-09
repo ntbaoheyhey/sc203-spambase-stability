@@ -32,5 +32,29 @@ invocation of the old test was refused at its exclusive launch-file creation;
 it performed no numerical work and changed no old receipt.
 
 No fixed-test analysis has run yet. Parallel scheduling does not establish a
-measured full-cohort speedup or completion-time guarantee. Selected-test analysis
-and its separate 2300-slot family are unchanged.
+measured full-cohort speedup or completion-time guarantee.
+
+## Selected analysis and statistical-runtime verification
+
+The selected-test adapter now uses the same bounded group scheduling, with its
+own unchanged 2300-slot Holm family. Its frozen official-validation denominators
+remain explicit inputs, including unresolved attributes absent from validation.
+There is no combined-family inference claim. The committed freeze will pin the
+new selected scheduling module before any selected-test scoring can begin.
+
+Twenty generated controls passed in each of two environments. The scorer-side
+environment has NumPy 2.1.3; the existing report/statistics environment has NumPy
+1.26.4. In each environment, sequential and parallel reports are bit-identical,
+including 512-dimensional rank-deficient fixtures. The fixed-test controls also
+passed 18/18 in the report environment. Cross-environment report digests differ;
+these tests establish scheduling equivalence within each environment, not
+bitwise numerical equivalence between package versions. Neither running scorer
+nor its packages were changed. Actual report runtime versions remain recorded.
+
+Evidence under the directory named by `docs/v16/OUTPUT`:
+`selected-parallel-controls/result.json`,
+`selected-parallel-controls-statistical-runtime/result.json`, and
+`parallel-aggregate-controls-v2-statistical-runtime/result.json`.
+All use generated tables, make no model calls and consume no GPU hours. No
+official selected configuration, selected-test result or scientific verdict
+exists at this checkpoint.

@@ -60,3 +60,11 @@ visually checked and clearly labelled. No official efficacy follows from these
 controls. Freeze now pins the selected analysis before scoring. Validation
 retention uses the reviewed realized-storage credit while preserving original
 category limits and 15 GiB headroom. See selected-final-review/result.json.
+
+Selected aggregate preparation now uses four group workers with two numerical
+threads each. Its 2300-slot family and frozen validation normalizers are
+unchanged; the fixed 4600-slot family stays separate. Twenty generated controls
+pass in both scorer-side and report environments, each matching its own
+sequential reference bit for bit. This does not claim equivalence between the
+two NumPy/SciPy versions. Freeze pins the new module before any selected test.
+See B1_PARALLEL_STATISTICS.md. Neither active scorer was changed or restarted.

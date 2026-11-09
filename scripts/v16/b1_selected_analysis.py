@@ -12,7 +12,8 @@ ROOT=OUT/'b1-selected-test'
 LOCAL=OUT/'local-only/b1-selected-test'
 DEST=OUT/'b1-selected-analysis'
 MODULES=('b1_selected_analysis','b1_selected_contract','b1_selected_aggregates',
-    'b1_selected_statistics','b1_selected_rules','b1_selected_report','b1_selected_group_cache')
+    'b1_selected_statistics','b1_selected_rules','b1_selected_report','b1_selected_group_cache',
+    'b1_selected_parallel')
 
 
 def collect(frozen, reader):
@@ -78,7 +79,8 @@ def run():
         number=len(list(attempts.iterdir()));attempt=attempts/f'{number:04d}';attempt.mkdir()
         ctx=launch('selected-analysis-'+str(number),__file__,parameters=dict(
             scope='official_test',new_metrics=0,new_gpu_hours=0,source_resamples=1000,
-            seed=20261108,selected_holm_slots=2300,fixed_holm_slots_unchanged=4600))
+            seed=20261108,selected_holm_slots=2300,fixed_holm_slots_unchanged=4600,
+            group_workers=4,threads_per_worker=2))
         atomic_document(attempt/'intent.json',dict(utc=now(),sources=sources,
             collection=evidence,parameters=ctx['parameters']))
         result=None;cache=None
@@ -90,10 +92,12 @@ def run():
             from b1_selected_rules import evaluate_rules
             from b1_selected_report import export_report
             from b1_selected_group_cache import GroupCache
+            from b1_selected_parallel import precompute
             from baseline_analysis import frechet
             atomic_document(DEST/'tables.json',tables)
             atomic_document(DEST/'statistical-runtime.json',dict(python=platform.python_version(),
-                machine=platform.machine(),threads=2,packages={n:importlib.metadata.version(n)
+                machine=platform.machine(),threads=2,group_workers=4,threads_per_worker=2,
+                packages={n:importlib.metadata.version(n)
                     for n in ('numpy','scipy','matplotlib')}))
             denominators=frozen.value['denominators']
             cache=GroupCache(DEST/'groups',binding=dict(scope='official_test',
@@ -103,11 +107,10 @@ def run():
             def checkpoint():
                 frozen.verify()
                 if any(artifact(p['path'])!=p for p in sources):raise RuntimeError('Analysis source changed')
-            def checked_fad(a,b):stop();return frechet(a,b)
             with threadpool_limits(limits=2):
                 report=complete_analysis(tables['manifest'],tables['scores'],tables['embeddings'],
-                    checked_fad,scope='official_test',include_clip=True,frozen_denominators=denominators,
-                    checkpoint=checkpoint,aggregate_cache=cache)
+                    frechet,scope='official_test',include_clip=True,frozen_denominators=denominators,
+                    checkpoint=checkpoint,aggregate_cache=cache,aggregate_precompute=precompute)
             atomic_document(attempt/'collection-evidence.json',evidence)
             report.update(verified_collection=artifact(attempt/'collection-evidence.json'),
                 verified_selected_freeze=frozen.pin)

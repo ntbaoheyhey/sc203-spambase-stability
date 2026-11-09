@@ -1,14 +1,14 @@
 # v16 handoff — parallel statistics verified; scoring continues
 
-Semantic checkpoint 2026-11-09T02:09:40.369739+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T02:20:37.919686+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch research-v5-panel; private PR4 remains open/draft. The user explicitly approved
 KL/PQ/lag amendments; do not ask again. Retain139 KL,4 PQ mismatches,387 lag flags,
 all original audio and all seven scientific criteria. This is not Final Z.
 
 ## Verified
 
-Fixed PID68544 remains running with 251/1400 durable sample receipts.
-Original validation now has 16 allocated slots: {'FAIL': 2, 'COMPLETE': 13, 'INTENT': 1}.
+Fixed PID68544 remains running with 271/1400 durable sample receipts.
+Original validation now has 19 allocated slots: {'FAIL': 2, 'COMPLETE': 16, 'INTENT': 1}.
 Its former PID96837 stopped at01:44Z when a fixed writer removed a redundant
 `.float.npy.gz.pending` hardlink between directory listing and stat. Slot10's
 232 per-file scalar/PQ receipts were complete (58 fitting examples); no new
@@ -82,6 +82,9 @@ No measured completion-time guarantee. Historical cadence/path deviations remain
    preserving the4600-slot Holm family and23 groups.
    Review plot/report, recover durable groups if interrupted, run387-flag strata.
    The selected family2300 slots stays separate; no joint-family claim.
+Its parallel adapter passed20/20 controls in each of the two runtimes;
+fixed controls passed18/18 in the report runtime too. Equivalence is
+within each runtime, not across NumPy/SciPy versions. No scorer changed.
 4. C pilot is complete. Use its explicit scope/level limitations in the roadmap;
    do not turn its true parameters into a deployable-method claim. Preserve the
    primary B1 priority. Paper status review is complete; no new source reading

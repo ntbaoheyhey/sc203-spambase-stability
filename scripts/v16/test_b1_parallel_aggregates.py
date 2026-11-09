@@ -45,11 +45,13 @@ def fixture(width=5, one_source=False):
     return dict(scope='synthetic',manifest=rows,scores=scores,embeddings=vectors)
 
 
-def main():
-    ctx=launch('parallel-aggregate-controls-v2',__file__,parameters=dict(
+def main(label="parallel-aggregate-controls-v2"):
+    if not label.startswith("parallel-aggregate-controls-v2"):
+        raise ValueError("Synthetic runtime-check label required")
+    ctx=launch(label,__file__,parameters=dict(
         data='generated scalar and embedding tables only',new_audio_reads=0,
         new_model_calls=0,new_gpu_hours=0,threads_per_worker=2))
-    dest=OUT/'parallel-aggregate-controls-v2';dest.mkdir()
+    dest=OUT/label;dest.mkdir()
     before=Path('scripts/v16/b1_complete_analysis.py').read_bytes()
     old=subprocess.check_output(['git','show','HEAD:scripts/v16/b1_complete_analysis.py'])
     (dest/'sequential-before.py').write_bytes(old)
@@ -147,7 +149,7 @@ def main():
         raise
     finally:
         put(dest/'result.json',dict(utc=now(),**result))
-        record(ctx,'v16_parallel_aggregate_controls_v2',[dest/'intent.json',dest/'result.json'],
+        record(ctx,"v16_"+label.replace("-","_"),[dest/'intent.json',dest/'result.json'],
                status=result['status'],split='synthetic',seed=20261109)
     print(json.dumps({k:v for k,v in result.items() if k!='checks'}))
 

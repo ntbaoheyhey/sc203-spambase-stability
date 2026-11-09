@@ -17,7 +17,7 @@ MODULES = ('b1_official_freeze', 'b1_selected_transfer', 'b1_selected_execution'
     'b1_selected_evidence', 'b1_collected_evidence', 'common',
     'b1_selected_analysis', 'b1_selected_contract', 'b1_selected_aggregates',
     'b1_selected_statistics', 'b1_selected_rules', 'b1_selected_report',
-    'b1_selected_group_cache', 'b1_statistics', 'baseline_analysis')
+    'b1_selected_group_cache', 'b1_selected_parallel', 'b1_statistics', 'baseline_analysis')
 
 
 def payload():
