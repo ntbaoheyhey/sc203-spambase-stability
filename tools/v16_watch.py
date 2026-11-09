@@ -79,7 +79,8 @@ class Watcher:
         path = self.flags / ('WAKE_CODEX_' + name + '_' + stamp)
         path.touch(exist_ok=False)
         write(path.with_suffix('.json'), dict(utc=utc(), event=name, reason=reason,
-              push_wake=False, human_resume='docs/v16/RESUME_v16b.txt'), exclusive=True)
+              push_wake=False, human_resume=self.config.get('resume_document',
+                  'docs/v16/RESUME_v16b.txt')), exclusive=True)
         self.state['events'].append(name)
 
     def completed_fixed(self):
@@ -97,7 +98,8 @@ class Watcher:
                 or any(self.out.glob('b1-official-analysis-*-launch.json')))
 
     def launch_s2(self, completion):
-        if self.prior_s2_intent() or (self.root / 'STOP').exists():
+        if (not self.config.get('s2_auto_launch', True)
+                or self.prior_s2_intent() or (self.root / 'STOP').exists()):
             return False
         path, receipt = completion
         if not self.fixture:
@@ -136,6 +138,20 @@ class Watcher:
         study = self.out / 'local-only/b1-official-validation/study'
         metrics = self.out / 'local-only/b1-official-validation/execution/metrics'
         processes = dict(self.config['processes'])
+        registry = self.config.get('process_registry')
+        if registry:
+            relative = Path(registry)
+            if relative.is_absolute() or '..' in relative.parts:
+                raise ValueError('Process registry must be repository-relative')
+            path = self.root / relative
+            if path.exists():
+                entries = read(path)['processes']
+                for label, entry in entries.items():
+                    if (not isinstance(label, str) or type(entry['pid']) is not int
+                            or entry['pid'] <= 0 or not isinstance(entry['signature'], str)
+                            or not entry['signature']):
+                        raise ValueError('Invalid watched process identity')
+                processes.update(entries)
         dispatch = self.watch / 's2-dispatch.json'
         if dispatch.exists() and read(dispatch).get('pid'):
             result = read(dispatch)
@@ -149,7 +165,9 @@ class Watcher:
             validation_metric_results=len(list(metrics.glob('*/result.json'))),
             s1_complete_receipt=bool(self.completed_fixed()),
             s2_intent_exists=self.prior_s2_intent(),
-            s2_result_status=read(s2_results[-1]).get('status') if s2_results else None,
+            s2_result_status=(None if self.config.get('blind_s2_results', False)
+                else read(s2_results[-1]).get('status') if s2_results else None),
+            s2_results_blinded=self.config.get('blind_s2_results', False),
             s3_result_status=read(s3).get('result', {}).get('status') if s3.exists() else None,
             selection_exists=(self.out / 'b1-official-validation/selection.json').exists(),
             freeze_exists=(self.root / 'FROZEN_SELECTION_v16.json').exists(),
@@ -168,10 +186,12 @@ class Watcher:
             f"Fixed S1: {row['fixed_completed']}/1400; completion receipt: {row['s1_complete_receipt']}",
             f"Validation S3: {row['final_candidate_indexes']}/150 indexes; metric results: {row['validation_metric_results']}",
             'Alive: ' + json.dumps(row['alive'], sort_keys=True),
-            'S2 status: ' + str(row['s2_result_status']) + '; intent: ' + str(row['s2_intent_exists']),
+            'S2 status: ' + ('BLINDED_V18' if row.get('s2_results_blinded')
+                else str(row['s2_result_status'])) + '; intent: ' + str(row['s2_intent_exists']),
             'S3 status: ' + str(row['s3_result_status']) + '; selection: ' + str(row['selection_exists']),
             f"Free disk: {row['disk_free_gib']:.2f} GiB; STOP: {row['stop_exists']}; push wake: OFF",
-            'Resume: docs/v16/RESUME_v16b.txt; flags: docs/v16/watch/; metadata is not a verdict.']
+            'Resume: ' + self.config.get('resume_document', 'docs/v16/RESUME_v16b.txt')
+                + '; flags: docs/v16/watch/; metadata is not a verdict.']
         target = self.root / 'docs/v16/WATCH_STATUS.md'
         temp = target.with_suffix('.tmp')
         temp.write_text('\n'.join(lines) + '\n')
@@ -204,7 +224,8 @@ class Watcher:
             self.state['events'].remove('LOW_DISK')
         if row['s2_result_status']:
             self.event('S2_FINISHED', dict(status=row['s2_result_status']))
-        if row['s1_complete_receipt'] and not row['alive'].get('fixed', False) and not self.prior_s2_intent():
+        if (self.config.get('s2_auto_launch', True) and row['s1_complete_receipt']
+                and not row['alive'].get('fixed', False) and not self.prior_s2_intent()):
             try:
                 self.launch_s2(self.completed_fixed())
             except Exception as exc:

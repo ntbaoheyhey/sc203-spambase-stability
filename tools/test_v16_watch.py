@@ -99,6 +99,48 @@ class WatchTests(unittest.TestCase):
         self.assertIn('STALL_fixed',self.watcher.state['events'])
         self.assertIn('LOW_DISK',self.watcher.state['events'])
 
+    def test_v18_disables_launch_even_without_prior_intent(self):
+        self.complete()
+        self.config['s2_auto_launch'] = False
+        self.watcher.tick()
+        self.assertFalse(self.watcher.launch_s2(self.watcher.completed_fixed()))
+        self.assertFalse((self.out/'watch/s2-intent.json').exists())
+        self.assertFalse((self.root/'dummy-count').exists())
+
+    def test_v18_never_reads_blinded_s2_result(self):
+        self.complete()
+        self.config.update(s2_auto_launch=False, blind_s2_results=True)
+        result = self.out/'b1-official-analysis/attempts/0000/result.json'
+        write(result, dict(status='FORBIDDEN_TO_READ', scientific_values='fixture'))
+        original = read
+        def permitted(path):
+            if Path(path) == result:
+                raise AssertionError('Blinded S2 result was opened')
+            return original(path)
+        with patch('v16_watch.read', side_effect=permitted):
+            self.assertTrue(self.watcher.tick())
+        self.assertIn('BLINDED_V18', (self.root/'docs/v16/WATCH_STATUS.md').read_text())
+        self.assertNotIn('S2_FINISHED', self.watcher.state['events'])
+
+    def test_v18_process_registry_updates_without_second_watcher(self):
+        self.config.update(s2_auto_launch=False,
+                           process_registry='outputs/fixture/watch/v18-processes.json')
+        path = self.root/self.config['process_registry']
+        write(path, dict(processes={'validation':dict(pid=12345, signature='v18-controller')}))
+        with patch('v16_watch.process_alive', return_value=True) as probe:
+            first = self.watcher.snapshot()
+            probe.assert_any_call(12345, 'v18-controller')
+        self.assertEqual(first['pids']['validation'], 12345)
+        write(path, dict(processes={'validation':dict(pid=12346, signature='v18-controller')}))
+        with patch('v16_watch.process_alive', return_value=True):
+            second = self.watcher.snapshot()
+        self.assertEqual(second['pids']['validation'], 12346)
+
+    def test_v18_rejects_nonportable_process_registry(self):
+        self.config['process_registry'] = '../outside.json'
+        with self.assertRaises(ValueError):
+            self.watcher.snapshot()
+
 
 if __name__=='__main__':
     stream=io.StringIO()

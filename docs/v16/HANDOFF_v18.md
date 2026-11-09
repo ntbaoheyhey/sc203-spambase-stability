@@ -42,3 +42,7 @@ Additional user request completed: `tietietie` was verified and added, bringing 
 ## Active resume checkpoint — 2026-11-09T22:20:15.572757+00:00
 
 The user explicitly confirmed clearing the old STOP with `tiếp tục nhé`. Fetch/pull completed at HEAD 7f354354. Both old stop files were archived in `outputs/v16_20261108T162135Z/v18/resume-authorization.json` and removed. Step 1 audit is complete; see `V18_STATE_CHECK.md`. The journal and snapshots pass integrity checks, and final comparison has 124 indexes (122 evaluated + 2 unavailable). A third unresolved metric intent from the prior STOP was discovered for slot 37 / sample 1558414_deg2. No score can be recovered from retained validation artifacts. No controller restart is permitted before a concrete coverage decision; do not blindly launch the old resume script. No test metrics opened, no GPU work. Watcher remains stopped at this pre-restart checkpoint.
+
+## Coverage decision accepted — 2026-11-09T22:22:07.637087+00:00
+
+User approved three UNAVAILABLE configurations, explicitly amending final-union coverage only. See V18_FINAL_AVAILABILITY_AMENDMENT.md. Keep 148 COMPLETE + 2 FAIL. Prepare and test the exact-third-request adapter before the single continuation. Watcher safety controls pass 12 tests; S2 auto-launch disabled and results blinded.
