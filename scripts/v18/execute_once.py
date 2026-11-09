@@ -12,13 +12,27 @@ from common import OUT, artifact, now, stop
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=['retention', 's2'])
+    parser.add_argument('stage', choices=['retention', 'retention-recovery', 's2'])
     args = parser.parse_args()
     stop()
-    if args.stage == 'retention':
+    if args.stage in ('retention', 'retention-recovery'):
         command = ['.qa/v16-metrics311/bin/python', 'scripts/v18/retain_validation.py']
         assert (OUT/'b1-official-validation/selection.json').is_file()
         assert (OUT/'v18/validation-continuation/result.json').is_file()
+        if args.stage == 'retention-recovery':
+            from close_validation import committed
+            committed('docs/v16/V18_RETENTION_DIAGNOSIS.md')
+            committed('docs/v16/OPERATIONAL_DEVIATIONS.md')
+            committed('scripts/v18/retain_validation.py')
+            previous = json.loads((OUT/'v18/retention-execution/result.json').read_text())
+            failure = json.loads((OUT/'b1-official-validation/selected-retention/attempts/0000/result.json').read_text())
+            assert previous['status'] == failure['status'] == 'FAIL'
+            assert failure['error'] == "Model worker failed: [Errno 2] No such file or directory: 'outputs/v16_20261108T162135Z/local-only/b1-official-validation/selected-artifacts/1516185_deg2'"
+            assert not (OUT/'local-only/b1-official-validation/selected-artifacts').exists()
+            controls = json.loads((OUT/'v18/retention-controls.json').read_text())
+            assert controls['status'] == 'PASS'
+            for pin in controls['sources']:
+                assert artifact(pin['path']) == pin
     else:
         from close_validation import committed
         committed('docs/v16/V18_FINAL_COMPARISON.md')

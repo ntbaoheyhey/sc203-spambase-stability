@@ -2,6 +2,7 @@
 
 | Checked UTC | Step | Count / rate / ETA | Errors or blockers |
 |---|---|---|---|
+| 2026-11-09T23:06:39Z | Preregistration committed; retention repair ready | 150/150 final indexes; 0/72 retained; original 21524 intents / 21521 results unchanged | Missing collection parent diagnosed; 3 generated-audio controls PASS after portable-fixture correction. One retention-recovery launch next; test remains blinded. |
 | 2026-11-09T23:02:51Z | Steps 2–4 complete; selection report committed; retention running | 150/150 final indexes = 147 EVALUATED + 3 UNAVAILABLE; 148 COMPLETE + 2 FAIL; no work remaining in final comparison | Resource-report-only failure diagnosed and completion attested without repeat scoring; 6 controls PASS. Compression audit complete: real effect under locked metric, C* exploratory. Retention/prereg/freeze next. Timestamp corrected from manually entered 23:06Z using launch receipt. |
 | 2026-11-09T22:27Z | Step 2 continuation ready | 124/150 indexes; all 150 original slots resolved; 8 adapter tests PASS | Approved 3 UNAVAILABLE; live preflight passed; no new metric call yet. |
 | 2026-11-09T22:01:40.396268+00:00 | Before step 1 | Not measured; ETA unavailable | Root `STOP` exists; research halted under v18 §2.7. No restart or B1 test access. Watcher recorded PID 87838 not alive. |

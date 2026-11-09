@@ -91,3 +91,25 @@ preserves the original FAIL receipts. Commit the metadata-only adapter and
 synthetic controls before the single completion-attestation recovery; do not
 restart the controller or rescore/reselect. A current resource snapshot is not
 the unavailable historical report. All bound scientific sources remain unchanged.
+
+## v18 selected-output retention parent directory — 2026-11-09T23:03:43Z
+
+The first retention failed on its first sample because the collection root was
+absent and original per-sample creation is exclusive. See
+V18_RETENTION_DIAGNOSIS.md. No retained sample or metric intent was created;
+the existing selected recipe was reconstructed and hash-checked. Create only
+the collection root in the v18 wrapper, preserve every bound scientific source,
+test the original retention method with generated audio and commit before one
+diagnosed restart using retention-recovery. Preserve the first failure and its
+0.010749103 measured CPU-hours; no automatic retry is allowed.
+
+The first development control used an external temporary directory, which the
+portable-artifact check correctly refused; the fixture now lives under .qa and
+all three cases pass. A subsequent ad hoc receipt heredoc repeated the earlier
+literal-newline quoting mistake and failed before execution. Publication then
+refused the absent receipt before staging. Ad hoc receipt writing was stopped;
+check_retention.py now executes the generated controls and durably records its
+own results, source hashes and unchanged metric counts. One multi-file patch
+also failed atomically on a missing context line before any file was edited.
+These preparation mistakes are disclosed, not scientific retries; no test data
+or official metric was read or invoked by them.

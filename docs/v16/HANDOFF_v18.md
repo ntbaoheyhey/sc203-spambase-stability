@@ -1,6 +1,18 @@
 # v18 handoff — active authorized continuation
 
-## Current checkpoint — 2026-11-09T23:02:51Z
+## Current checkpoint — 2026-11-09T23:06:39Z
+
+Preregistration committed/pushed as f29c9ba9; test outputs remain blinded.
+The first retention failed before saving its first sample, because the collection
+directory was absent. V18_RETENTION_DIAGNOSIS.md diagnoses the path failure;
+the v18 wrapper creates only the parent and preserves all exclusive per-sample
+and scientific checks. Three generated-audio tests PASS; original metric counts
+remain 21524 intents / 21521 results. Commit diagnosis/adapter/controls, then
+one diagnosed restart: execute_once.py retention-recovery under nohup caffeinate.
+Never repeat retention or recovery automatically. Freeze only after 72 retained
+artifacts and the successful recovery are committed. See original checkpoint below.
+
+## Previous checkpoint — 2026-11-09T23:02:51Z
 
 Validation is complete: 150 final indexes, 147 EVALUATED + approved 3 UNAVAILABLE;
 the original 150 slots remain 148 COMPLETE + 2 FAIL. The wrapper failed only at
