@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T05:44:10.873344+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T05:50:08.941467+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,13 +8,14 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 601/1400 durable sample receipts.
-Original validation now has 57 allocated slots: {'FAIL': 2, 'COMPLETE': 54, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 611/1400 durable sample receipts.
+Original validation now has 59 allocated slots: {'FAIL': 2, 'COMPLETE': 56, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
-The latest observation uses metadata only; it does not inspect partial B1
-metric values or make a scientific decision. Per-fold allocations are
-30/25/0/0/0. Both original failed slots remain charged to the 150-slot budget.
+Progress observations use metadata only; they do not inspect partial B1
+metric values or make a scientific decision. Read per-fold allocations from
+the latest progress checkpoint intent. Both original failed slots remain
+charged to the 150-slot budget.
 
 Observation: `outputs/v16_20261108T162135Z/campaign-observation-capacity-0540/result.json`.
 The UTC inside a receipt is authoritative; its human-readable label is not a
@@ -33,6 +34,15 @@ per-write guards remain. Eight boundary controls passed. No score replay,
 new ambiguous invocation, sampler reset, deletion or new GPU use occurred.
 Free space at 05:34Z was 118.09 GiB; this is not a full-campaign reservation.
 See BOUNDED_STORAGE_CONTINUATION.md and rolling-storage-preflight-v2/.
+
+A metadata-only 05:48Z growth observation (559 to 608 completions) indicates a
+possible later reservation stop: recent allocation projects 33.59 GiB free at
+completion versus 38.85 GiB currently required, roughly the last 51 samples.
+This assumes unchanged average growth and excludes future external/validation
+writes; it is not a guarantee. See REPORTING_CAPACITY.md and
+disk-growth-observation/result.json. If a real refusal occurs, diagnose exact
+remaining writes/retention before any continuation. Do not alter pinned live
+modules or delete outputs to act on this estimate. All original guards remain.
 
 An earlier fixed-writer hardlink publication interrupted validation at slot 10.
 Its 232 completed metric receipts were reused under a diagnosed continuation;

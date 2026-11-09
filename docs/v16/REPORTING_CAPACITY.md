@@ -66,3 +66,28 @@ unfinished scoring/statistics from a negative scientific result and preserve
 any still-running authorized process. Evidence:
 `outputs/v16_20261108T162135Z/campaign-observation-capacity-0540/result.json`
 (the receipt's UTC field, not the observation label, is the measured time).
+
+## Disk-growth observation at 05:48Z
+
+Between 559 and 608 durable completions, fixed-output allocated bytes rose from
+60,892,651,104 to 66,324,022,304: about 110.84 MB per completed sample. This
+includes the partly rendered current sample, so the quotient is not an exact
+per-sample cost. No audio, score values or archive contents were read.
+
+If the remaining 792 samples consume that recent mean, projected free space
+after scoring is about 33.59 GiB, below the current rolling requirement of
+38.85 GiB. That approximation would place a reservation stop around the last
+51 samples. It is a planning warning, not a predicted failure time: compression,
+the partial sample, validation writes and unrelated disk writers can change it.
+No future compression credit was applied to either active execution gate.
+
+If an actual refusal occurs, preserve the receipts and diagnose the exact
+remaining writes. Review an upper bound for the remaining fixed tail and any
+completed-validation retention obligations before proposing a continuation.
+Do not edit pinned live budget modules, replay scores, remove research outputs,
+shrink the cohort or relax the 15 GiB headroom to satisfy this projection.
+This observation supplies no permission to bypass the current guards.
+
+Evidence: `outputs/v16_20261108T162135Z/disk-growth-observation/result.json`;
+the source, prospective intent, prior storage pin and registry entry are retained.
+The two current scorers continue unchanged.
