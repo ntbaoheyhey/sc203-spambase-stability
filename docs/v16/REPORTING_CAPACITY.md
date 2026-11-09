@@ -38,3 +38,8 @@ A stored follow-up at02:35Z records294completions,107samples/hour over the
 preceding hour and10.34projected remaining scoring hours. Evidence:
 `outputs/v16_20261108T162135Z/campaign-observation-resume-0235/result.json`.
 The snapshot is not atomic across the two active workers.
+
+Metadata clarification: the first observer receipt named its list of opaque
+receipt-file stems `fixed_sample_ids`; those values are file identifiers, not
+dataset source/variant IDs. Subsequent observations use `fixed_receipt_stems`.
+The old receipt is retained unchanged, and all completion counts are unaffected.

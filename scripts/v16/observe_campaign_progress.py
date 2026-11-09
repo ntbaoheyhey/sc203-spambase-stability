@@ -41,7 +41,7 @@ def main():
             'scripts/v16/resume_validation_after_rename.py', 'scripts/v16/b1_val_worker.py',
             'scripts/v16/b1_official_analysis.py', 'scripts/v16/b1_selected_execution.py'))]
     result = dict(utc=stamp.isoformat(), status='OBSERVED', fixed_completed=len(files),
-        fixed_expected=1400, fixed_sample_ids=[p.stem for p in files], windows=windows,
+        fixed_expected=1400, fixed_receipt_stems=[p.stem for p in files], windows=windows,
         validation_allocated=len(slots), validation_states=dict(Counter(s['status'] for s in slots.values())),
         validation_per_fold=[sum(s['fold'] == f for s in slots.values()) for f in range(5)],
         journal=dict(path=str(journal), complete_prefix_bytes=len(prefix),
@@ -56,7 +56,7 @@ def main():
     put(dest / 'result.json', result)
     record(ctx, 'v16_campaign_observation_' + args.label.replace('-', '_'),
            [dest / 'intent.json', dest / 'result.json'], status='OBSERVED')
-    print(json.dumps({k: v for k, v in result.items() if k not in ('fixed_sample_ids', 'processes')}))
+    print(json.dumps({k: v for k, v in result.items() if k not in ('fixed_receipt_stems', 'processes')}))
 
 
 if __name__ == '__main__':
