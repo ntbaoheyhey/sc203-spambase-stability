@@ -7,3 +7,4 @@
 | 2026-11-09T22:11:42.274398+00:00 | Re-submission, before step 1 | Not measured; ETA unavailable | Same §2.7 STOP condition; no restart or test access. Awaiting explicit clearance. |
 | 2026-11-09T22:20:15.572757+00:00 | Step 1 audit complete; continuation gated | 150 slots = 148 COMPLETE + 2 FAIL; final 124/150 = 122 EVALUATED + 2 UNAVAILABLE; rate 0, ETA pending | Third lost request from historical STOP; preserve no-repeat rule and request coverage amendment before restart. |
 | 2026-11-09T22:30:19.735542+00:00 | Step 2 running; step 3 controls | 125/150 indexes at direct check; rate/ETA not yet stable | No new error; canonical worker alive; synthetic compression controls PASS. |
+| 2026-11-09T22:36:57.221608+00:00 | Step 2 running; 3b mechanism complete | 132/150 indexes; mechanism 28/28; 26/26 reconstructed selected hashes match | No controller error. One diagnostic provenance assertion corrected; no metric repeats. |

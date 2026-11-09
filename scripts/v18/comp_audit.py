@@ -275,7 +275,24 @@ def ledger():
             x=[r[k] for r in sub];y=[r['signed_normalized_change'] for r in sub]
             value=float(spearmanr(x,y).statistic) if len(set(x))>1 and len(set(y))>1 else None
             correlations[branch]['spearman'][k]=value
+    events=[json.loads(line) for line in (STUDY/'journal/events.jsonl').read_text().splitlines()]
+    slots={e['details']['slot_id']:e['details'] for e in events if 'slot_id' in e['details']}
+    inner=[]
+    for slot in slots.values():
+        if slot['status']!='COMPLETE':continue
+        trial=content(slot['result']['evidence']['evaluation'])
+        bundle=content(trial['bundle_evidence'])
+        subrows=[r for r in rows if r['sample_id'] in bundle['scores']['X']]
+        table,_=validate_bundle(bundle,rows=subrows,config=SelectionConfig(**slot['config']),
+            input_pins={r['sample_id']:binding['input_pins'][r['sample_id']] for r in subrows},
+            runtime=runtime,scope='official_val')
+        inner.append(dict(slot_id=slot['slot_id'],fold=slot['fold'],config=slot['config'],
+            config_sha256=slot['config_sha256'],evaluation_summary=trial['evaluation']['summary'],
+            comp_scores={b:{r['sample_id']:table[b][r['sample_id']]['errors']['comp']
+                for r in subrows if 'comp' in r['attributes']} for b in table}))
+    assert len(inner)==148 and any(r['slot_id']==37 for r in inner)
     result=dict(utc=now(),status='PASS',evaluated=147,unavailable=3,comp_samples=28,
+        original_inner_evaluations=inner,inner_evaluations_count=148,
         unique_metric_receipts_checked=receipts,per_sample_records=records,
         configuration_records=config_records,associations=correlations,
         causal=False,all_sampled_configs_retained=True,new_official_metric_calls=0)
