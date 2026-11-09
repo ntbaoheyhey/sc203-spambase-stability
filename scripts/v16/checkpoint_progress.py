@@ -65,8 +65,14 @@ def main():
     text=re.sub(r'\d+/1400',f'{len(fixed)}/1400',text)
     evidence.write_text(text)
     quick=DOCS/'TA_QUICK_STATUS_20261109.md';text=quick.read_text()
-    text=re.sub(r'ít nhất \d+/1\.400 mẫu đã lưu kết quả tại checkpoint này',
-        f'{len(fixed)}/1.400 mẫu đã lưu kết quả tại checkpoint {stamp}',text,count=1)
+    # Match the stable paragraph label, not its original one-use qualifier.
+    # Otherwise every checkpoint after the first leaves the TA count stale.
+    text, replacements=re.subn(r'(?m)^(\*\*B1 đang chạy:\*\* ).*?( Cả B1)',
+        lambda match: match.group(1)+
+            f'{len(fixed)}/1.400 mẫu đã lưu kết quả tại checkpoint {stamp}.'+
+            match.group(2),text,count=1)
+    if replacements!=1:
+        raise RuntimeError('TA progress paragraph missing; refuse a stale checkpoint')
     text=text.replace('Trial đầu bị ngắt bởi kiểm dung lượng và được giữ là FAIL trong tổng hạn mức 150;',
         'Hai trial bị ngắt được giữ là FAIL trong tổng hạn mức 150;')
     quick.write_text(text)
