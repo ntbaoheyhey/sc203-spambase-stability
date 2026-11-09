@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T10:08:21.327806+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T10:23:37.577939+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,8 +8,8 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 1058/1400 durable sample receipts.
-Original validation now has 129 allocated slots: {'FAIL': 2, 'COMPLETE': 126, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 1085/1400 durable sample receipts.
+Original validation now has 133 allocated slots: {'FAIL': 2, 'COMPLETE': 130, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
 Progress observations use metadata only; they do not inspect partial B1
@@ -30,26 +30,28 @@ the original FAIL. Pre-correction review bytes were not recovered; the recorded
 correction and retained corrected snapshot match the current file. See
 RESEARCH_RECEIPT_LINEAGE.md. No live bound document or scorer was modified.
 
-Observation: `outputs/v16_20261108T162135Z/campaign-observation-semantic-1010/result.json`.
-At 2026-11-09T10:08:05.477208+00:00, fixed completion was 1058/1400; validation had
-129 allocations ({'FAIL': 2, 'COMPLETE': 126, 'INTENT': 1}) and fold allocations
-[30, 30, 30, 30, 9]. Four outer-fold results exist; the fifth fold is active.
-The observer counted 14,926 metric results/seals with recent writes, without
-reading scores. Three unresolved intents include the two historical losses
-and current work; they are not three new failures. Snapshots are not atomic.
+Observation: `outputs/v16_20261108T162135Z/campaign-observation-resume-handoff-1024/result.json`.
+At 2026-11-09T10:23:25.973241+00:00, fixed completion was 1084/1400;
+validation had 133 allocations ({'FAIL': 2, 'COMPLETE': 130, 'INTENT': 1}) and fold
+allocations [30, 30, 30, 30, 13]. Four outer-fold results exist; the fifth fold
+is active. The observer counted 15,440 metric results and
+15,440 seals with recent writes, without reading scores.
+Two unresolved metric intents were observed at this instant, matching the
+two historical losses. Active trial calls can fall between observations;
+the still-pending trial is not a new failure. Snapshots are not atomic.
 
-The fixed 15/30/60-minute rates are 100/104/106 samples per hour, projecting
-3.23–3.42 more scoring hours, excluding statistics, verification, visual review
-and any selected test. This exceeds the 2.87 hours remaining to 13:00Z; a
-complete reviewed report by cutoff is still unlikely at those measured rates.
-Keep all registered work and report actual incompleteness at Final Z. Actual
-free disk was 127.80 GiB, not a reservation. See REPORTING_CAPACITY.md.
+The fixed 15/30/60-minute rates are 100/100/104 samples per hour,
+projecting 3.04–3.16 more scoring hours, excluding statistics,
+verification, visual review and any selected test. Completion plus review by
+13:00Z remains unlikely at those measured rates. Keep all registered work and
+report actual incompleteness at Final Z. Actual free disk was
+124.99 GiB, not a reservation. See REPORTING_CAPACITY.md.
 
-Read-only monitor exec session 49806 checks STOP and process liveness every
-15 seconds and emits phase/count milestones. It is not another scorer. The
-original fixed PID 92227, validation PID 92388 and model PID 92592 remain the
-only campaign workers. No new score, GPU launch, restart or changed binding
-was initiated by this observation. No final selection or freeze exists.
+Read-only monitor exec session 49806 still returns progress and checks STOP
+and process liveness. It is not another scorer. Original fixed PID 92227,
+validation PID 92388 and model child PID 92592 remain active. No new score,
+GPU launch, restart or changed binding was initiated by this observation.
+No final selection or freeze exists. No current root STOP was present.
 
 The PR narrative was shortened to measured results, current limits and review
 entry points at 7183bfc9. A transient erroneous PR-body publication was restored
@@ -179,11 +181,13 @@ results. No official fixed analysis has run. See B1_PARALLEL_STATISTICS.md.
 Conservative encumbered ledger 35.495520382 T4h; no new GPU use in this resume.
 Read all three ledgers before a permitted launch: v8 budget-ledger-accounts,
 registry/v15-gpu-ledger.jsonl and registry/v16-gpu-ledger.jsonl. Latest read-only
-quota check at 2026-11-09 05:39Z: aajayagh 23.688817 h and lquangnhtt 29.621491 h
+quota check at 2026-11-09 10:19Z: aajayagh 22.599658 h and lquangnhtt 29.621491 h
 available, neither reserved. These are weekly quota hours, distinct from the
 project ledger; reset 2026-11-14 00:00Z. Only these two accounts are authorized.
-See QUOTA_STATUS_20261109.md and quota-refresh-20261109T0539Z/ for the fresh
-read-only receipts. No submission or new GPU use occurred.
+The aajayagh used-quota increase since 05:39Z is not attributable from this
+quota endpoint, so it is not labelled as B1 use or added to the project ledger.
+See QUOTA_STATUS_20261109.md and quota-refresh-20261109T1021Z/ (actual receipt
+timestamps are 10:19Z). No submission or new GPU use occurred in this resume.
 
 ## Assumed / pending
 
