@@ -51,3 +51,10 @@ preserved and its ambiguous candidate invocation is not repeated. The corrected
 concurrent allocation wrapper preserves all150-slot, source-CV, numerical and
 scientific rules. No complete selection, importance, freeze or selected-test
 result exists yet. See WS5_STORAGE_RECOVERY.md and current HANDOFF_v16.md.
+
+## Selected-test adapter review, 2026-11-09T00:36:18.509545+00:00
+
+The original official study remains active. Reviewed selected validation retention,
+committed freeze and one-pass test adapters now have metadata-lineage and generated
+transfer controls; see WS5_SELECTED_TEST_EXECUTION.md. No complete real selection,
+freeze or selected-test score exists. Original scientific criteria stay intact.

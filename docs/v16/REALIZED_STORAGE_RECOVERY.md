@@ -33,3 +33,13 @@ The audit's seven accounting controls passed. The credit receipt is in
 at launch and during execution because unrelated filesystem growth can still
 cause a legitimate stop. Earlier numerical KL/PQ/lag discrepancies remain
 disclosed under the user's authorized amended protocol.
+
+Continuation: free space fell again before launch, so both initial wrappers
+refused before any numerical call. The original clean inventory contains200
+distinct hashes across1400 paths. Verified APFS copy-on-write clones for1200
+duplicates retained every path, byte, length and modification timestamp while
+restoring about6.36GB of physical space. Five generated-byte controls passed;
+the earlier unsupported xattr API failure remains recorded. Fresh capacity
+passed with about5GB margin and both original campaigns restarted. Evidence:
+apfs-clean-clone/result.json, capacity-resume-checkpoint/clone-files.jsonl and
+storage-recovery-after-clone/result.json. No logical artifact was deleted.
