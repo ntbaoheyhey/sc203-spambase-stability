@@ -1,4 +1,6 @@
-# v18 handoff — STOP gate
+# v18 handoff — active authorized continuation
+
+Current checkpoint 2026-11-09T22:30Z: the historical STOP was explicitly cleared and three UNAVAILABLE configurations approved. State check and approval are committed. Watcher PID 31818 is alive, with S2 auto-launch disabled and S2 results blinded. The new exact-third-request adapter passes eight generated-data controls and live read-only preflight. Next: commit the adapter and deviation under the shared git lock, then launch scripts/v18/resume_validation.py once with PYTHONPATH=scripts/v18:scripts/v16:src and .qa/v16-metrics311/bin/python under nohup caffeinate -dimsu. Its once-only receipt directory is outputs/v16_20261108T162135Z/v18/validation-continuation. Starting count 124/150 final indexes. Keep S2 blinded until selection/preregistration/freeze commits; no C* test scoring. Earlier stop notes below are historical.
 
 Checked UTC: 2026-11-09T22:01:40.396268+00:00.
 
