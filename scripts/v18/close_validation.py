@@ -120,6 +120,14 @@ def prereg():
     s,importance,binding,chosen=evidence();assert chosen
     prior=[committed(DOCS/name) for name in ('V18_FINAL_COMPARISON.md','V18_COMP_GUARD_DIAGNOSIS.md','V18_FINAL_AVAILABILITY_AMENDMENT.md')]
     selection=committed(ROOT/'selection.json');env=read(LOCAL_RUNTIME)
+    source_pins=binding['sources']+[artifact(p) for p in (
+        'scripts/v18/close_validation.py','scripts/v16/b1_selected_transfer.py',
+        'scripts/v16/b1_selected_execution.py','scripts/v16/b1_selected_contract.py',
+        'scripts/v16/b1_selected_rules.py')]
+    for pin in source_pins:
+        assert artifact(pin['path'])==pin
+        committed(pin['path'])
+    environment={k:env[k] for k in ('runtime','packages','model')}
     text=f'''# v18 C* locked preregistration
 
 UTC {now()}. Frozen after full validation comparison and diagnosis, before any
@@ -138,8 +146,14 @@ C* config SHA256: `{hash_value(chosen['config'])}`.
 Use the existing canonical Mac CPU runtime, identical common support, original
 relative timing, PCM16 export and upstream metrics. Preserve all scientific
 bindings and the approved KL/PQ/lag amendment. No Kaggle or GPU scoring is allowed.
-The exact source and environment hashes are locked in FROZEN_SELECTION_v18.json,
-including selection, fitting sources, routes and validation denominators.
+The canonical-JSON environment SHA256 is `{hash_value(environment)}`. Exact
+environment and source pins are registered below and will also be bound by
+FROZEN_SELECTION_v18.json, including selection, fitting sources, routes and
+validation denominators.
+
+```json
+{json.dumps(dict(environment=environment,implementations=source_pins),indent=2)}
+```
 
 The analysis retains 23 groups (All, Single/Double/Triple, 19 degradation labels),
 1000 source-cluster resamples, seed 20261108, the locked Holm family of 4600 slots,
