@@ -1,6 +1,22 @@
 # v18 handoff — active authorized continuation
 
-## Current checkpoint — 2026-11-09T22:51Z
+## Current checkpoint — 2026-11-09T23:06Z
+
+Validation is complete: 150 final indexes, 147 EVALUATED + approved 3 UNAVAILABLE;
+the original 150 slots remain 148 COMPLETE + 2 FAIL. The wrapper failed only at
+resource-report serialization after selection and importance were durable.
+Commit 322a765d diagnoses this and tests the metadata-only adapter (6 PASS).
+The single completion attestation succeeded at 23:00:13Z; its directory is
+v18/validation-completion-recovery. Never rerun this recovery or the controller.
+The complete compression diagnosis is committed: no measurement bug, outer
+guard 0.084532643, any C* EXPLORATORY. The generated final comparison selects
+B1-0, alpha 0.7985620064527081, time width 3, frequency width 5, clamp 30.
+Publish the final report and completion evidence, retain selected validation
+outputs once through execute_once.py retention, commit retention, then generate
+and commit preregistration and freeze in that order. No fixed-B1 test metrics
+have been opened; no C* test scoring. Watcher 31818 remains alive and blinded.
+
+## Previous checkpoint — 2026-11-09T22:51Z
 
 Use this section and the final mechanism checkpoint below; intermediate STOP
 and launch-preparation notes are historical, retained for provenance.
