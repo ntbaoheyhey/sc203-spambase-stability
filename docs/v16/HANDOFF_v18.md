@@ -1,6 +1,18 @@
 # v18 handoff — active authorized continuation
 
-## Current checkpoint — 2026-11-09T23:06:39Z
+## Current checkpoint — 2026-11-09T23:10:10Z
+
+Diagnosed retention restart launched once at 23:07:48Z after commit 53cd3542.
+Wrapper 58087, retention controller 58104 and worker 58318 are alive; all are
+registered with watcher 31818. Eight of 72 selected sample artifacts had been
+retained at 23:09:40Z; no error. Wait for
+v18/retention-recovery-execution/result.json. Do not launch another attempt.
+Preregistration f29c9ba9 remains locked. After successful retention, commit the
+retention result, generate close_validation.py freeze, commit freeze, then run
+read_s2_error.py once to record the first access and expose only the old error.
+No test metric access yet. PR #4 private/open/draft verified via read-only connector.
+
+## Previous checkpoint — 2026-11-09T23:06:39Z
 
 Preregistration committed/pushed as f29c9ba9; test outputs remain blinded.
 The first retention failed before saving its first sample, because the collection
