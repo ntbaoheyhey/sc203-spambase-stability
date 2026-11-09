@@ -51,6 +51,19 @@ class EvidenceReader:
         return self.documents[str(path)]
 
 
+def verify_metric_input(reader, recorded, expected):
+    """A content-addressed invocation may reuse identical bytes at another path."""
+    if recorded is None or expected is None:
+        if recorded != expected:
+            raise ValueError('Metric reference presence differs')
+        return
+    if recorded['sha256'] != expected['sha256']:
+        raise ValueError('Metric input content differs')
+    # Verify both physical files and retain their distinct provenance pins.
+    reader.verify(recorded)
+    reader.verify(expected)
+
+
 def verify_collection(directory, score_directory, render_directory, *, scope, reader=None):
     """Verify a completed campaign and reconstruct its exact flattened tables.
 
@@ -172,9 +185,10 @@ The official wrapper additionally binds these directories to its controller.
                 expected_result_path = score_directory / expected_kind / digest(request) / 'result.json'
                 seal = doc(expected_result_path.with_name('complete.json'))
                 if (pin['path'] != str(expected_result_path) or result['request'] != request or
-                        result['audio'] != audio or result['clean'] != ref or
                         seal != dict(result_sha256=pin['sha256'])):
                     raise ValueError('Metric invocation association or completion differs')
+                verify_metric_input(reader, result['audio'], audio)
+                verify_metric_input(reader, result['clean'], ref)
                 value = result['value']
                 if kind == 'embedding':
                     if len(value) != 512 or any(type(v) not in (int, float) or not math.isfinite(v) for v in value):

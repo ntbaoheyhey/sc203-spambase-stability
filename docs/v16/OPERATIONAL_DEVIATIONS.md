@@ -113,3 +113,15 @@ own results, source hashes and unchanged metric counts. One multi-file patch
 also failed atomically on a missing context line before any file was edited.
 These preparation mistakes are disclosed, not scientific retries; no test data
 or official metric was read or invoked by them.
+
+## v18 fixed-B1 S2 provenance repair — 2026-11-09T23:24:09Z
+
+After selection, preregistration and freeze commits, the old S2 error was opened
+through an instrumented access intent. The checker incorrectly required equal
+paths for content-addressed cache reuse: three VAE invocation references for
+1825567_deg4 reuse byte-identical deg3 audio. All 39,200 request/seal references
+were checked; only those three path comparisons differed. Verify both physical
+files against the matching content hash, preserving all other checks. Seven
+generated-content tests PASS. See V18_S2_DIAGNOSIS.md and its pinned receipts.
+Commit before the single S2 rerun; no metric, input, table, statistical rule or
+test-selected parameter changes. A second S2 failure ends that step.

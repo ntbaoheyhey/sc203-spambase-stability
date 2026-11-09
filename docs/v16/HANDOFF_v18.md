@@ -1,6 +1,18 @@
 # v18 handoff — active authorized continuation
 
-## Current checkpoint — 2026-11-09T23:21:20Z
+## Current checkpoint — 2026-11-09T23:24:09Z
+
+C* freeze committed/pushed as 29e881eb after preregistration f29c9ba9 and complete
+retention 40b0c3c2. The first old S2 error access was recorded at 23:22:00Z.
+V18_S2_DIAGNOSIS.md identifies a check-only path/hash mismatch for three valid
+content-addressed VAE cache reuses. Full metadata audit: 1400 samples / 39200
+invocation references; seven generated tests PASS. All scientific/statistical
+sources remain unchanged; only b1_collected_evidence.py has a check repair.
+Commit this diagnosis/repair/control evidence, then launch execute_once.py s2
+once under nohup caffeinate. No S2 rerun has started yet. If it fails, stop S2.
+Watcher 31818 is alive, S2 auto-launch disabled; no C* test score or approval.
+
+## Previous checkpoint — 2026-11-09T23:21:20Z
 
 Retention recovery PASS at 23:20:58Z: 72/72 selected samples retained, zero new
 metrics/trials/GPU, 0.200520705 measured CPU-hours. All three retention processes

@@ -2,6 +2,7 @@
 
 | Checked UTC | Step | Count / rate / ETA | Errors or blockers |
 |---|---|---|---|
+| 2026-11-09T23:24:09Z | C* frozen; S2 diagnosis complete | Retention 72/72; 39200 fixed-test request/seal references checked; 7 generated controls PASS | Three byte-identical VAE cache aliases caused the old path-equality refusal. Check-only repair ready to commit before the one S2 rerun; C* test remains unscored. |
 | 2026-11-09T23:21:20Z | Retention complete; freeze next | 72/72 selected validation artifacts; recovery PASS; zero new metrics | Retention took 787.848 s wall / 0.200521 measured CPU-hours. Preregistration committed; test still blinded until committed freeze. |
 | 2026-11-09T23:10:10Z | Retention recovery running | 8/72 retained at 23:09:40Z; rate not stable enough for a reliable ETA | No new failure; wrapper/controller/worker alive and registered; prereg committed, freeze pending, test blinded. |
 | 2026-11-09T23:06:39Z | Preregistration committed; retention repair ready | 150/150 final indexes; 0/72 retained; original 21524 intents / 21521 results unchanged | Missing collection parent diagnosed; 3 generated-audio controls PASS after portable-fixture correction. One retention-recovery launch next; test remains blinded. |
