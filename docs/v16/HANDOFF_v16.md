@@ -1,66 +1,61 @@
-# v16 handoff — approved protocol active; original B1 campaigns continue
+# v16 handoff — allocation guard reviewed; continue original B1 studies
 
-Semantic checkpoint: 2026-11-09T01:22:44.456311+00:00. Continue until 2026-11-09 13:00Z or root STOP.
-Branch research-v5-panel; PR4 OPEN/draft verified with the working GitHub connector.
-The user's explicit KL/PQ/lag amendment is active. Do not ask again. Keep original
-139 KL mismatches, 4 PQ mismatches and 387 lag flags disclosed, with no PASS relabel.
+Semantic checkpoint 2026-11-09T01:30:40.749944+00:00. Work until 2026-11-09 13:00Z or root STOP.
+Branch research-v5-panel, PR4 open/draft; private repository verified by connector.
+The KL/PQ/lag amendment is explicitly authorized. Do not ask permission again.
+Preserve139 KL mismatches,4 PQ mismatches,387 lag flags and all seven criteria.
 
 ## Verified
 
-Fixed controller PID68544 is preserved: 165/1400 durable sample receipts.
-Validation has 9 original slots, states {'FAIL': 2, 'COMPLETE': 6, 'INTENT': 1}. Slots0/4 remain FAIL.
-Pending-only controller PID85277 resumes slot7, with zero new allocations. Its
-preflight proved 212 complete reusable requests and20 unlaunched ones, disjoint
-from the2 old ambiguous calls. The original trial/sampler/config are unchanged.
-See pending-resume-dispatch/, validation-pending-resume/ and its raw local log.
-A new refusal records exact budget operation/error; no blind retry is allowed.
-The third historical refusal only recorded RuntimeError; exact old cause unknown.
+Fixed PID68544 preserved, 178/1400 durable samples at this checkpoint.
+Original validation study: 9 slots, {'FAIL': 2, 'COMPLETE': 6, 'INTENT': 1}; failures0/4 remain counted.
+Pending-only PID85277 completed slot7 and erroneously allocated slot8. Preserve
+slot8 and its results. This is an invocation-bound deviation, not an excess of
+the total150/per-fold30 budgets. No sampler reset or test-dependent selection.
+See OPERATIONAL_DEVIATIONS.md and pending-allocation-deviation/.
 
-Selected retention/freeze/execution/analysis adapters reviewed; selected statistics
-25/25, selected rules25/25, lag strata26/26 controls PASS. Prior14 lineage/transfer
-unit methods retained without repeating metric calls. Four incomplete-prerequisite
-entry points refuse without new selected outputs. Synthetic Pareto plot visually
-PASS. Evidence selected-final-review/; these controls are not method efficacy.
-Retention uses verified realized-storage credit; original limits/headroom intact.
-The selected freeze binds analysis implementations before its one test pass.
+Prospective bounded_runner clamps the inherited per-call allowance against the
+remaining invocation allowance before any new slot.11 synthetic journal controls
+PASS, including pending-only, failed-slot counting and stored-result recovery.
+New one-use continue_validation_bounded.py keeps every original source/binding,
+sampler, scorer and budget. It accepts only the diagnosed completed9-slot state,
+checks both historical ambiguous calls unchanged and refuses any new ambiguity,
+then permits at most141 new slots. Its7 metadata preflight controls PASS. The
+initial fixture-format FAIL is retained with launch-source bytes; corrected
+fixture uses JSONL, with no real metrics or trial allocations from these tests.
+No live pinned controller source was edited. No duplicate controller launched.
 
-Real B1-0 listening kit delivered:24 main+2 training official-train items and7
-separate previously heard test items;217WAVs,8 VI/EN configs,228 browser checks
-PASS. No human sessions. See listening_kit/OPERATOR.md and delivery-qa.json.
-Earlier loudness and browser FAILs are preserved. User recruits; contact nobody.
+Selected-test/lag report adapters already reviewed (selected statistics25/25,
+rules25/25, lag26/26); original1400 and150-slot prerequisites still apply.
+Real B1-0 listening kit delivered:24 main+2 training and7 separate previously
+heard test items,217 WAVs,8 VI/EN configs,228 browser checks. No human sessions.
+Research15 new full texts/11recent; rubric14/21 FAIL. No learned pilot recommended.
+D1 at7e97845e unchanged; ledger35.495520382 encumbered T4h; no new GPU use.
 
-Research15 new full sources/11recent; rubric14/21 FAIL, no learned-training
-recommendation. D1 at7e97845e unchanged. Ledger35.495520382 encumbered T4h;
-no new GPU use. Free space 188.06GiB at checkpoint.
-Current roadmap/evidence map/B1 status now reflect approval and real execution;
-proposal-time PENDING documents remain immutable and historical.
+## Assumed / pending
 
-## Assumed / unresolved
-
-No complete fixed analysis, validation selection/importance, freeze, selected test
-or scientific B1 verdict. Val72 has64sources and12labels, still EQ/Dynamics only.
-Unsupported routes retain S. No completion-time promise. Selected-test storage
-still requires36GiB plus15GiB headroom after the full original fixed campaign.
+No complete fixed analysis, validation selection/importance, frozen selection,
+selected test or scientific B1 verdict. Val72 has64sources,12labels, EQ/Dynamics
+only. Unseen routes retain S. No completion-time promise. Preserve whole-study
+storage constraints and15GiB headroom. Prior historical deviations remain.
 
 ## Exact next steps
 
-1. Keep fixed PID68544 running. Observe pending-only PID85277 outcome. If PARTIAL
-   with8 allocated,6complete,2failed,0pending, write a committed continuation wrapper
-   for the same study's remaining142 slots with diagnostic budget receipts. Verify
-   prior ambiguous intents unchanged and no new unresolved request before launching.
-   Do not reuse old wrapper blindly: it is pinned to an earlier failure receipt.
-2. If pending-only fails, inspect exact refusal and durable numerical intents;
-   preserve every result and count any genuinely lost trial without replacement.
-3. After150 slots resolve, inspect complete selection/importance. No feasible
-   positive choice means a negative selection report, no freeze. Otherwise retain
-   validation, commit metadata, create/commit freeze, then one selected test pass
-   after1400 fixed samples finish. No test score is used to choose or tune.
-4. After1400 fixed samples, run full official analysis with durable group recovery,
-   unchanged4600-slot Holm family and descriptive387-flag strata. Keep all controls,
-   groups, original discrepancies, source CIs and seven criteria. Selected-family
-   analysis has2300 slots; no joint-family multiplicity claim.
-5. Continue independent C-oracle/paper work only while core waits; update semantic
-   handoff/commit/push within60min, PR body only. Check STOP before launches/every15min.
-   FinalZ13:00Z requires honest acceptance/report and line-by-line backlog; not now.
+1. Observe PID85277/slot8. Expected underlying attempt PARTIAL with9 allocated,
+   7complete,2failed,0pending, then wrapper FAIL on its original8-slot assertion.
+   Do not call this a failed metric or replace slot8. If this exact state holds,
+   launch committed continue_validation_bounded.py once using
+   .qa/v16-metrics311/bin/python; write a dispatch intent first. Its preflight
+   rejects anything else. Keep fixed PID68544 running. No blind retries.
+2. After150 slots resolve, inspect selection/importance; a nonpositive/infeasible
+   outcome is negative selection, no freeze. Otherwise retain validation, commit,
+   freeze/commit, then one selected test pass after original fixed1400 completes.
+3. After1400 fixed samples, run full official analysis, durable group recovery,
+   unchanged4600-slot Holm family and387-flag strata. Selected family2300 slots
+   is separate. Show every comparator/group and seven criteria; no tuning on test.
+4. While core waits, continue bounded validation-only C-oracle/paper work. No
+   learned-scale work without research support. User recruits listeners; no contact.
+5. STOP before launches/every15min; semantic handoff/commit/push<=60min, PR body
+   only. At13:00Z perform honest FinalZ, A1–A20 and line-by-line backlog review.
 
-Resume with this handoff and promptv16. Active execution, not FinalZ.
+Resume from this handoff and promptv16. Active execution; not FinalZ.

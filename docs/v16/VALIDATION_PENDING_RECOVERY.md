@@ -19,3 +19,7 @@ this source review. User approval of the KL/PQ/lag amendment remains active.
 
 Evidence: pending-slot7-preflight/result.json, validation-third-capacity-audit/result.json,
 and pending-resume-source-review/result.json under the v16 output directory.
+
+## Allocation correction, 2026-11-09T01:30:40.750119+00:00
+
+The pending-only controller completed slot7 then allocated slot8 despite its zero-new-trial request. The total150 and fold30 caps were not exceeded. The original execution remains intact. A prospective invocation guard passed11 synthetic journal controls; the new continuation preflight passed7 metadata cases. It refuses unresolved/new ambiguous calls and resumes only the original study with141 remaining slots after slot8 completes. The first preflight test fixture used pretty JSON instead of JSONL; its FAIL and launch source are preserved, and the corrected fixture PASS does not rerun any official metric. See validation-allocation-guard-controls/, bounded-validation-preflight-controls{,-v2}/ and scripts/v16/continue_validation_bounded.py.

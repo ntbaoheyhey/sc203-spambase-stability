@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-09T01:24:09.771058+00:00",
+  "status": "OPERATIONAL_ALLOCATION_BOUND_FAIL",
+  "original_slot": 7,
+  "new_slot": 8,
+  "total_limit": 150,
+  "per_fold_limit": 30,
+  "observed_allocated": 9,
+  "total_limit_exceeded": false,
+  "numerical_protocol_changed": false,
+  "sampler_reset": false,
+  "reason": "Controller run(0) calls advance_fold(maximum_new_allocations=1); runner resolves pending then allocates one new slot. Wrapper only checks allocation after return.",
+  "action": "Preserve running slot8 and all receipts; add prospective allocation guard before next continuation. No kill/replay."
+}
