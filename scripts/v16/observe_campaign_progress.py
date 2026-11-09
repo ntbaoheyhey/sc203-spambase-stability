@@ -30,6 +30,29 @@ def main():
     events = [json.loads(line) for line in prefix.splitlines() if line.strip()]
     slots = {e['details']['slot_id']: e['details'] for e in events
              if 'slot_id' in e['details']}
+    # Trial counts pause during held-out/final comparisons. Observe only file
+    # names and timestamps so those phases do not look like a stalled study.
+    # An intent without a result may be active or a preserved historical
+    # ambiguity; this observer does not classify it as failure or repair it.
+    study = journal.parent.parent
+    metric_root = study.parent / 'execution/metrics'
+    metric_results = list(metric_root.glob('*/result.json'))
+    metric_seals = list(metric_root.glob('*/complete.json'))
+    unresolved = [p for p in metric_root.glob('*/intent.json')
+                  if not (p.parent / 'result.json').exists()]
+    latest_metric_time = max((p.stat().st_mtime for p in metric_results), default=None)
+    validation_activity = dict(
+        metric_result_files=len(metric_results), metric_completion_seals=len(metric_seals),
+        intents_without_result=len(unresolved),
+        latest_metric_result_utc=(dt.datetime.fromtimestamp(latest_metric_time, dt.timezone.utc).isoformat()
+                                  if latest_metric_time is not None else None),
+        outer_result_folds=[f for f in range(5) if (study / f'outer-{f}-result.json').exists()],
+        outer_pending_folds=[f for f in range(5) if (study / f'outer-{f}-intent.json').exists()
+                             and not (study / f'outer-{f}-result.json').exists()],
+        final_candidate_union_exists=(study / 'final-candidate-union.json').exists(),
+        final_candidate_result_files=sum(bool(re.fullmatch(r'final-[a-f0-9]{64}\.json', p.name))
+                                         for p in study.glob('final-*.json')),
+        evidence_scope='Filenames and timestamps only; no score values or completion seals verified.')
     windows = []
     for minutes in (15, 30, 60):
         count = sum(stamp.timestamp() - minutes * 60 <= t <= stamp.timestamp() for t in times)
@@ -45,6 +68,7 @@ def main():
         fixed_expected=1400, fixed_receipt_stems=[p.stem for p in files], windows=windows,
         validation_allocated=len(slots), validation_states=dict(Counter(s['status'] for s in slots.values())),
         validation_per_fold=[sum(s['fold'] == f for s in slots.values()) for f in range(5)],
+        validation_activity=validation_activity,
         journal=dict(path=str(journal), complete_prefix_bytes=len(prefix),
             complete_prefix_sha256=hashlib.sha256(prefix).hexdigest(),
             trailing_partial_bytes=len(raw)-len(prefix), last_event_utc=events[-1]['utc']),

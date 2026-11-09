@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T05:50:08.941467+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T06:00:05.895052+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,8 +8,8 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 611/1400 durable sample receipts.
-Original validation now has 59 allocated slots: {'FAIL': 2, 'COMPLETE': 56, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 629/1400 durable sample receipts.
+Original validation now has 61 allocated slots: {'FAIL': 2, 'COMPLETE': 58, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
 Progress observations use metadata only; they do not inspect partial B1
@@ -17,12 +17,22 @@ metric values or make a scientific decision. Read per-fold allocations from
 the latest progress checkpoint intent. Both original failed slots remain
 charged to the 150-slot budget.
 
-Observation: `outputs/v16_20261108T162135Z/campaign-observation-capacity-0540/result.json`.
+Observation: `outputs/v16_20261108T162135Z/campaign-observation-validation-stage-0600/result.json`.
 The UTC inside a receipt is authoritative; its human-readable label is not a
-timestamp. Fixed rates over the last 15/30/60 minutes were 104/74/87 samples
-per hour. This projects 7.84–11.01 more scoring hours, excluding statistics,
+timestamp. At 05:59:46Z the fixed count was 629 and validation had allocated
+61 slots (58 complete, two historical failures, one pending). Fixed rates over
+the last 15/30/60 minutes were 108/106/89 samples per hour. This projects
+7.14–8.66 more scoring hours, excluding statistics,
 verification and review. The longer windows contain the storage interruption.
 There is no completion guarantee by 13:00Z; see REPORTING_CAPACITY.md.
+
+The metadata observer now counts validation metric files and outer/final-stage
+markers, without loading their score values or changing either active scorer.
+At that observation, 7,141 metric result files and seals existed; outer-fold
+results 0 and 1 existed and fold 2 had begun. Three intents lacked results:
+this includes the two preserved historical ambiguities and current work, not
+three newly failed trials. File existence is operational progress, not verified
+scientific completion. Snapshots across workers are not atomic.
 
 ### Storage and preserved recovery history
 
