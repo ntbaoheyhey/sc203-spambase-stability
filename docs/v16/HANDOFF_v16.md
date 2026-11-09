@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T09:11:30.427274+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T09:40:59.496172+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,8 +8,8 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 958/1400 durable sample receipts.
-Original validation now has 113 allocated slots: {'FAIL': 2, 'COMPLETE': 110, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 1012/1400 durable sample receipts.
+Original validation now has 121 allocated slots: {'FAIL': 2, 'COMPLETE': 118, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
 Progress observations use metadata only; they do not inspect partial B1
@@ -30,20 +30,26 @@ the original FAIL. Pre-correction review bytes were not recovered; the recorded
 correction and retained corrected snapshot match the current file. See
 RESEARCH_RECEIPT_LINEAGE.md. No live bound document or scorer was modified.
 
-Observation: `outputs/v16_20261108T162135Z/campaign-observation-semantic-0903/result.json`.
-At 2026-11-09T09:02:57.552556+00:00, fixed completion was 943/1400; validation had
-110 allocations ({'FAIL': 2, 'COMPLETE': 107, 'INTENT': 1}) and fold allocations
-[30, 30, 30, 20, 0]. Three outer-fold result files exist. The observer counted
-12,801 metric results/seals and recent writes, without reading scores.
-The three unresolved metric intents include the two retained historical losses
-and current work; they are not three new failures. Snapshots are not atomic.
+Observation: `outputs/v16_20261108T162135Z/campaign-observation-fourth-outer-0941/result.json`.
+At 2026-11-09T09:40:39.353480+00:00, fixed completion was 1011/1400; validation had
+121 allocations ({'FAIL': 2, 'COMPLETE': 118, 'INTENT': 1}) and fold allocations
+[30, 30, 30, 30, 1]. Four outer-fold result files now exist; the fifth fold
+has started. The observer counted 14,047 metric results/seals with recent writes,
+without reading scores. Three unresolved intents include the two historical
+losses and current work; they are not three new failures. Snapshots are not atomic.
 
-The fixed 15/30/60-minute rates are 108/104/103 samples per hour, projecting
-4.23–4.44 more scoring hours, excluding statistics, verification, visual review
-and any selected test. This exceeds the remaining time to 13:00Z; a complete
-reviewed report by cutoff is unlikely at those measured rates. Keep all
-registered work and report actual incompleteness at Final Z. See
-REPORTING_CAPACITY.md. Actual free disk was 139.96 GiB, not a reservation.
+The fixed 15/30/60-minute rates are 108/110/107 samples per hour, projecting
+3.54–3.64 more scoring hours, excluding statistics, verification, visual review
+and any selected test. This exceeds the 3.32 hours remaining to 13:00Z; a
+complete reviewed report by cutoff is still unlikely at those measured rates.
+Keep all registered work and report actual incompleteness at Final Z. Actual
+free disk was 132.98 GiB, not a reservation. See REPORTING_CAPACITY.md.
+
+The PR narrative was shortened to measured results, current limits and review
+entry points at 7183bfc9. A transient erroneous PR-body publication was restored
+and disclosed in OPERATIONAL_DEVIATIONS.md; no scientific source or process
+changed. Future body publication must check the preparation command exit and
+body content before the connector call. PR4 remains private/open/draft.
 
 GitHub connector reads/updates now succeeded: repository private, PR4 open and
 draft, head cfe08888 at the 07:28Z publication. Subsequent checkpoint results
