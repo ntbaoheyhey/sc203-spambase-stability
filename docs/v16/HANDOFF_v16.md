@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T09:03:12.014610+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T09:11:30.427274+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,8 +8,8 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 943/1400 durable sample receipts.
-Original validation now has 110 allocated slots: {'FAIL': 2, 'COMPLETE': 107, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 958/1400 durable sample receipts.
+Original validation now has 113 allocated slots: {'FAIL': 2, 'COMPLETE': 110, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
 Progress observations use metadata only; they do not inspect partial B1

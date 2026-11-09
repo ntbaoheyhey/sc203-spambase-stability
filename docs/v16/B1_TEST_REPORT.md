@@ -1,6 +1,6 @@
 # Fixed B1 test report — execution in progress
 
-Current status 2026-11-09T09:03:12.014610+00:00: 943/1,400 fixed sample receipts are durable. The original campaign is running under the user-authorized KL/PQ/lag amendment. This is progress, not a method verdict or Final Z.
+Current status 2026-11-09T09:11:30.427274+00:00: 958/1,400 fixed sample receipts are durable. The original campaign is running under the user-authorized KL/PQ/lag amendment. This is progress, not a method verdict or Final Z.
 
 Protocol `11b652c`, common-support amendment `1acbc21`, and research gate documents `f71e0f59` precede any B1 score. Input inventory is complete and verified. Original lag and external KL/PQ checks remain FAIL. GATE_AMENDMENT_AUTHORIZED.md records explicit permission for one canonical-runtime comparison with all original failures disclosed. Every sample, formula, comparator and all seven criteria remain fixed. The complete analysis is pending.
 

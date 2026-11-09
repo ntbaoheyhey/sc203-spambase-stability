@@ -15,3 +15,14 @@ Correction at resume18:xxZ: home clone exists on orchestrator-sc203; prior state
 2026-11-09T00:36:18.509545+00:00: Selected-adapter unittest invocation was observed before its verification receipt was recorded. The receipt is explicitly labelled post-execution ingestion; no prospective timestamp is invented. Fourteen software tests passed on invented metadata/generated signals, with no official scoring or new trials. Future launches retain the existing intent-first rule.
 
 2026-11-09T01:24:09.776536+00:00: The pending-only wrapper requested zero new trials, but the inherited controller passes one new allocation to advance_fold while a pending trial exists. Slot7 completed and slot8 was allocated. The total150 and fold30 limits remain intact; no test score was used and no sampler reset occurred. Preserve the running slot and original results; do not kill/replay. Add a prospective allocation guard before any next continuation. The wrapper's final bound assertion is expected to fail after slot8 resolves. Evidence: pending-allocation-deviation/.
+
+## PR body publication correction, 09:04Z
+
+The 09:03Z checkpoint push succeeded. During its PR-body update, a Python
+preparation command failed with a syntax error; its nonzero exit was not checked
+before the returned text was sent as the description. The committed description
+was immediately reread with exit/content checks and restored via the connector.
+Returned body equality, open/draft state and head 33f455ab were verified.
+No scientific evidence, active process, trial, GPU allocation or source changed.
+The reconciliation receipt is explicitly post-execution, not a fabricated intent:
+`outputs/v16_20261108T162135Z/progress-checkpoint-continuation-0903/pr-update-result.json`.
