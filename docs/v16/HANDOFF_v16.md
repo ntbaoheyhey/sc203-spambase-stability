@@ -1,13 +1,13 @@
 # v16 handoff — parallel statistics verified; scoring continues
 
-Semantic checkpoint 2026-11-09T02:20:37.919686+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T02:24:12.741270+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch research-v5-panel; private PR4 remains open/draft. The user explicitly approved
 KL/PQ/lag amendments; do not ask again. Retain139 KL,4 PQ mismatches,387 lag flags,
 all original audio and all seven scientific criteria. This is not Final Z.
 
 ## Verified
 
-Fixed PID68544 remains running with 271/1400 durable sample receipts.
+Fixed PID68544 remains running with 277/1400 durable sample receipts.
 Original validation now has 19 allocated slots: {'FAIL': 2, 'COMPLETE': 16, 'INTENT': 1}.
 Its former PID96837 stopped at01:44Z when a fixed writer removed a redundant
 `.float.npy.gz.pending` hardlink between directory listing and stat. Slot10's
@@ -58,6 +58,13 @@ lquangnhtt29.621491h available; neither has reserved quota. Reset2026-11-14
 project T4-hour ledger. The first local Python probe failed before HTTP because
 its old client did not recognize bearer-token profiles; the existing remote
 runtime succeeded without credential changes, submissions or GPU use.
+
+The completed21-source oracle fidelity diagnostic is now reviewed and published.
+The12 missing-normalization cases have mean direct SNR13.300dB and level
+error−3.677dB despite near-one mel-SSIM. Upstream per-signal mel scaling
+explains the scale invariance; no level/delay correction or new selection.
+All21 stored MR-STFT decompositions agree;83 document checks and visual
+QA passed after fixing footer overlap. Paper review refreshed.
 
 ## Assumed / pending
 

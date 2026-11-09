@@ -83,4 +83,6 @@ The same canonical CPU scalar/PQ runtime is used for X, S and O. Exact cached X/
 
 Execution calls: {"controls": 1, "new_scalar_pq": 29, "reused_scalar_pq": 34, "supplementary": 63}. No CLAP/FAD, training, new GPU hours, B1 trial or official-test score was introduced. The first dispatch failed before any metric because it used the controller environment without PyTorch; that failure is preserved. The separate diagnosed repair uses the existing pinned model environment.
 
+Follow-up diagnostic: [why near-one mel-SSIM does not establish waveform recovery](C_ORACLE_FIDELITY_DIAGNOSTIC.md). On the same 21 sources, the 12 flagged for missing normalization have mean direct SNR 13.300 dB and mean level error -3.677 dB. Upstream mel normalization makes this compatible with near-one mel-SSIM. This post-result analysis changes no audio, metric or success criterion and fits no gain or delay.
+
 Evidence: `docs/v16/C_PARTIAL_ORACLE_PROTOCOL.md`; `outputs/v16_20261108T162135Z/c-partial-oracle-plan/`; `outputs/v16_20261108T162135Z/c-partial-oracle-runtime-repair/`; `outputs/v16_20261108T162135Z/c-partial-oracle-analysis/summary.json`. The earlier operator-only report is preserved in the analysis directory.

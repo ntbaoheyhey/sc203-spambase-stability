@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-09T01:56:03.771960+00:00",
+  "sources": [
+    {
+      "path": "outputs/v16_20261108T162135Z/c-partial-oracle-plan/plan.json",
+      "sha256": "e4a6a235d510c9146fd5bb78d33a859b4d562980b13eb43e05abf1c874050297"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/c-partial-oracle-runtime-repair/result.json",
+      "sha256": "b7ccafd5dc1e191b4cab6eb7dcad60e5907715bd4b1c57833d2674c0120fa8a5"
+    },
+    {
+      "path": "scripts/v16/diagnose_oracle_fidelity.py",
+      "sha256": "ce11da6f0d599aedae9f0fae4bdb2c6be23e2ecf6ea22cc23947354db17af7d8"
+    },
+    {
+      "path": "src/sonic_panel/metrics.py",
+      "sha256": "b556aa48a11dabac658579956b2f0e086a9a4f2514d7ae4eeb4873a87d2137e4"
+    },
+    {
+      "path": "scripts/v16/upstream_runtime.py",
+      "sha256": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126"
+    },
+    {
+      "path": "vendor/sonicmaster/evaluation/extract_kl_ssim_mass.py",
+      "sha256": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85"
+    }
+  ],
+  "parameters": {
+    "scope": "official_val_post_result_diagnostic",
+    "samples": 21,
+    "threads": 2,
+    "low_reference_db": -60,
+    "new_model_calls": 0,
+    "new_gpu_hours": 0,
+    "audio_modified": false,
+    "fitted_gain": false,
+    "test_audio_read": false
+  },
+  "predeclared_outputs": [
+    "direct RMSE/SNR/RMS level difference and DC error",
+    "unchanged MR-STFT convergence and log components",
+    "log-error fraction in reference bins below -60 dB relative to each channel maximum",
+    "synthetic scalar-gain invariance using unchanged upstream mel evaluator"
+  ],
+  "interpretation": "Diagnostic after observing oracle results; no confirmatory method claim"
+}
