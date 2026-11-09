@@ -171,3 +171,14 @@ Validation has 110/150 allocations (107 complete, two historical failures, one
 active); three outer evaluations are complete. Free space is 139.96 GiB.
 This is an operational forecast, not a result or a change to trial limits.
 Evidence: `outputs/v16_20261108T162135Z/campaign-observation-semantic-0903/result.json`.
+
+## 10:56Z continuation observation
+
+At 2026-11-09T10:56:08.914786+00:00, fixed completion was 1140/1400 and validation
+had 143/150 allocations ({'FAIL': 2, 'COMPLETE': 140, 'INTENT': 1}). Four outer
+folds have result files. The unchanged 15/30/60-minute rate observations
+(100/102/102 samples/hour) project 2.55–2.60 remaining scoring hours,
+excluding analysis, verification, visual review and any selected test. Only
+2.06 hours remain to the 13:00Z reporting cutoff. Free space is
+119.31 GiB; this is an observation, not a storage reservation.
+No scorer or scientific protocol changed. Evidence: `outputs/v16_20261108T162135Z/campaign-observation-semantic-1056/result.json`.

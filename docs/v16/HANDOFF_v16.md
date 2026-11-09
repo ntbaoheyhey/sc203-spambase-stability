@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T10:23:37.577939+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T10:56:09.472862+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,8 +8,8 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 1085/1400 durable sample receipts.
-Original validation now has 133 allocated slots: {'FAIL': 2, 'COMPLETE': 130, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 1140/1400 durable sample receipts.
+Original validation now has 143 allocated slots: {'FAIL': 2, 'COMPLETE': 140, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
 Progress observations use metadata only; they do not inspect partial B1
@@ -30,22 +30,23 @@ the original FAIL. Pre-correction review bytes were not recovered; the recorded
 correction and retained corrected snapshot match the current file. See
 RESEARCH_RECEIPT_LINEAGE.md. No live bound document or scorer was modified.
 
-Observation: `outputs/v16_20261108T162135Z/campaign-observation-resume-handoff-1024/result.json`.
-At 2026-11-09T10:23:25.973241+00:00, fixed completion was 1084/1400;
-validation had 133 allocations ({'FAIL': 2, 'COMPLETE': 130, 'INTENT': 1}) and fold
-allocations [30, 30, 30, 30, 13]. Four outer-fold results exist; the fifth fold
-is active. The observer counted 15,440 metric results and
-15,440 seals with recent writes, without reading scores.
-Two unresolved metric intents were observed at this instant, matching the
-two historical losses. Active trial calls can fall between observations;
-the still-pending trial is not a new failure. Snapshots are not atomic.
+Observation: `outputs/v16_20261108T162135Z/campaign-observation-semantic-1056/result.json`.
+At 2026-11-09T10:56:08.914786+00:00, fixed completion was 1140/1400;
+validation had 143 allocations ({'FAIL': 2, 'COMPLETE': 140, 'INTENT': 1}) and fold
+allocations [30, 30, 30, 30, 23]. Completed outer-fold result files:
+[0, 1, 2, 3]; the fifth fold remains active. The observer counted
+16,517 metric results and 16,518 seals with recent
+writes, without reading scores. It observed 2 intents without results;
+two are historical losses and the count may include the current metric call.
+The pending trial is not a new failure. Snapshots are not atomic.
 
-The fixed 15/30/60-minute rates are 100/100/104 samples per hour,
-projecting 3.04–3.16 more scoring hours, excluding statistics,
-verification, visual review and any selected test. Completion plus review by
-13:00Z remains unlikely at those measured rates. Keep all registered work and
-report actual incompleteness at Final Z. Actual free disk was
-124.99 GiB, not a reservation. See REPORTING_CAPACITY.md.
+The fixed 15/30/60-minute rates are 100/102/102 samples per hour,
+projecting 2.55–2.60 more scoring hours, versus 2.06 hours to
+13:00Z. Statistics, verification, visual review and any selected test add time.
+A complete reviewed B1 report by cutoff remains unlikely at these rates.
+Keep all registered work and report actual incompleteness at Final Z.
+Actual free disk was 119.31 GiB, not a reservation.
+See REPORTING_CAPACITY.md.
 
 Read-only monitor exec session 49806 still returns progress and checks STOP
 and process liveness. It is not another scorer. Original fixed PID 92227,

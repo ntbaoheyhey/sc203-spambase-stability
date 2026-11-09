@@ -26,3 +26,13 @@ Returned body equality, open/draft state and head 33f455ab were verified.
 No scientific evidence, active process, trial, GPU allocation or source changed.
 The reconciliation receipt is explicitly post-execution, not a fabricated intent:
 `outputs/v16_20261108T162135Z/progress-checkpoint-continuation-0903/pr-update-result.json`.
+
+## 10:56Z handoff publication preflight
+
+The metadata checkpoint was prepared, but its local whitespace check rejected
+a retained historical redacted commit log with an extra blank line at EOF.
+No commit or remote update occurred in that failed attempt. The original log
+was left unchanged and excluded from this publication staging set. The failure
+and the diagnosed publication continuation have separate receipts under
+`progress-checkpoint-semantic-1056/`. No active scorer, trial, model, metric,
+scientific protocol or GPU allocation changed.
