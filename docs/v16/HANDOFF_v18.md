@@ -1,6 +1,17 @@
 # v18 handoff — active authorized continuation
 
-## Current checkpoint — 2026-11-09T23:10:10Z
+## Current checkpoint — 2026-11-09T23:21:20Z
+
+Retention recovery PASS at 23:20:58Z: 72/72 selected samples retained, zero new
+metrics/trials/GPU, 0.200520705 measured CPU-hours. All three retention processes
+have exited. Preserve the first failure and successful diagnosed recovery.
+Commit retention result/receipts, then run close_validation.py freeze once and
+commit FROZEN_SELECTION_v18.json and pre-s2-access-attestation.json. Preregistration
+f29c9ba9 already committed. Only then run read_s2_error.py and diagnose the original
+S2 check failure. No fixed-B1 test metric has been accessed yet; no C* test score.
+Watcher 31818 remains active. Original validation remains 147 + 3, slots 148 + 2.
+
+## Previous checkpoint — 2026-11-09T23:10:10Z
 
 Diagnosed retention restart launched once at 23:07:48Z after commit 53cd3542.
 Wrapper 58087, retention controller 58104 and worker 58318 are alive; all are
