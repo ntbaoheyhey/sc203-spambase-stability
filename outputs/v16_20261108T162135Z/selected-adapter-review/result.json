@@ -1,0 +1,75 @@
+{
+  "utc": "2026-11-09T00:35:15.061692+00:00",
+  "status": "SOFTWARE_CHECKS_PASS_OFFICIAL_EXECUTION_PENDING",
+  "source_revisions_preserved": [
+    {
+      "path": "scripts/v16/b1_official_freeze.py",
+      "sha256": "811c865bfbd50fba7ee4b51623a8fa14edb43f058bbe6b39e410c3c31d4026e2",
+      "preserved_as": "outputs/v16_20261108T162135Z/selected-adapter-review/before/b1_official_freeze.py"
+    },
+    {
+      "path": "scripts/v16/b1_selected_execution.py",
+      "sha256": "7fbc329a1066af22f6dfbf11acdc3dae64c8a285b52d397f5154c288fab0910c",
+      "preserved_as": "outputs/v16_20261108T162135Z/selected-adapter-review/before/b1_selected_execution.py"
+    },
+    {
+      "path": "scripts/v16/retain_selected_validation.py",
+      "sha256": "237242ca52c60ce1187230f387aefadd01fa1213b620d3140ac5403d67ca551f",
+      "preserved_as": "outputs/v16_20261108T162135Z/selected-adapter-review/before/retain_selected_validation.py"
+    }
+  ],
+  "sources": [
+    {
+      "path": "scripts/v16/b1_official_freeze.py",
+      "sha256": "6fba9cf46f8d968ad948eac709cf9b115c1c4c8972bd3723310fd0d4e422c183"
+    },
+    {
+      "path": "scripts/v16/b1_selected_transfer.py",
+      "sha256": "252b6edc9ea72e18e31e90e11d9e7c8cb8884b5a582b22c68208afc70de4016f"
+    },
+    {
+      "path": "scripts/v16/b1_selected_execution.py",
+      "sha256": "3c07dee34680da4f8c15b36cf76855ffc01aca40e0c18aea301d670dc5cbc011"
+    },
+    {
+      "path": "scripts/v16/b1_selected_evidence.py",
+      "sha256": "bd66bbc1412895e134337a3515b96707bc50eaa07d4beebb05d0d092cf11e8be"
+    },
+    {
+      "path": "scripts/v16/b1_selection_finalization.py",
+      "sha256": "0e987fea30ec3384c7370f0f76b0f79276acacc5df0ff79889e036e624932146"
+    },
+    {
+      "path": "scripts/v16/retain_selected_validation.py",
+      "sha256": "7fd5a94c0563b12319bc40532cdf66bb24587ae004f53068bb57e9235ac7ed46"
+    },
+    {
+      "path": "scripts/v16/test_b1_selected_evidence.py",
+      "sha256": "baa55d0a1e369b4d2dd9dcecec1e60adf9d35c224f33dea424fb52bca2647985"
+    },
+    {
+      "path": "scripts/v16/test_b1_selected_transfer.py",
+      "sha256": "2ae23c41e34f60f506f8f1b0db5e8a8606feaf38e47ad2b8724d851fd8c005ca"
+    }
+  ],
+  "verification": {
+    "unittest_command": "PYTHONPATH=scripts/v16:src .qa/v16-metrics311/bin/python -m unittest -v test_b1_selected_evidence test_b1_selected_transfer",
+    "unittest_methods_passed": 14,
+    "unittest_wall_s": 1.839,
+    "bitwise_transfer_cases": 21,
+    "no_freeze_refusal_before_numerical_imports": true,
+    "incomplete_validation_refuses_freeze": true,
+    "compiled_modules": 8
+  },
+  "limitations": [
+    "Unit tests used invented metadata and generated signals, not independent official sources.",
+    "A full committed-freeze integration requires completed real validation; it has not run.",
+    "The test invocation was observed before this receipt was recorded; this is not a prospective launch receipt."
+  ],
+  "new_metric_calls": 0,
+  "new_model_calls": 0,
+  "new_trials": 0,
+  "new_gpu_hours": 0,
+  "frozen_selection_created": false,
+  "selected_test_scored": false
+}

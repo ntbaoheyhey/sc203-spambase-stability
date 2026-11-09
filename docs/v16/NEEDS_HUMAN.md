@@ -23,3 +23,8 @@
 and disclosure. Earlier PENDING statements are historical. No user permission
 blocks the B1 fixed or validation execution; both are running. Listening
 recruitment remains solely the user's responsibility.
+
+Current continuation: protocol approval remains resolved and must not be requested
+again. The listening kit is technically delivered; OPERATOR.md contains the local
+launcher and recruitment remains the user's task. No human listening evidence
+has been fabricated. Current interruptions are operational, not missing consent.
