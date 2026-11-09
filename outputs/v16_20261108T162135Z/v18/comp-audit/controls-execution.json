@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-09T22:29:48.416566+00:00",
+  "source": {
+    "path": "scripts/v18/comp_audit.py",
+    "sha256": "ffaa3fe9e4ef50c8d39da077124ce52a354a3794f142c96275ebdf34167edfa3"
+  },
+  "wall_seconds": 0.5680365830012306,
+  "cpu_seconds": 0.5035820000000001,
+  "result": {
+    "utc": "2026-11-09T22:29:48.415608+00:00",
+    "status": "PASS",
+    "synthetic": [
+      {
+        "case": "identity",
+        "independent": 0.0,
+        "upstream": 0.0,
+        "wrapped": 0.0
+      },
+      {
+        "case": "compressor",
+        "independent": 0.03478492987196083,
+        "upstream": 0.03478492987196083,
+        "wrapped": 0.03478492987196083
+      },
+      {
+        "case": "gain_half",
+        "independent": 0.03131629703956947,
+        "upstream": 0.03131629703956947,
+        "wrapped": 0.03131629703956947
+      },
+      {
+        "case": "gain_double",
+        "independent": 0.06263259407913895,
+        "upstream": 0.06263259407913895,
+        "wrapped": 0.06263259407913895
+      }
+    ],
+    "gain_law": "d(g*y)=abs(g)*d(y); comp error uses linear amplitude units",
+    "pcm_file_memory_bytes_identical": true,
+    "asymmetric_channels_preserved": true,
+    "fitting_denominator_and_positive_part_checks": true,
+    "independent_of_real_guard_outcome": true,
+    "new_official_metric_calls": 0,
+    "sources": [
+      {
+        "path": "scripts/v18/comp_audit.py",
+        "sha256": "ffaa3fe9e4ef50c8d39da077124ce52a354a3794f142c96275ebdf34167edfa3"
+      },
+      {
+        "path": "scripts/v16/upstream_runtime.py",
+        "sha256": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126"
+      },
+      {
+        "path": "vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py",
+        "sha256": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083"
+      },
+      {
+        "path": "scripts/v16/b1_execution.py",
+        "sha256": "5ada0fa9865d9639dbcc4b6d7c4be76cbc3bca9041ebe17b57c25f6bfff3d0d1"
+      },
+      {
+        "path": "scripts/v16/b1_selection_cv.py",
+        "sha256": "7d3b425246c743545d1bc2cc961be637a544c207d252697d3659d6dc9507f1c3"
+      }
+    ]
+  },
+  "new_gpu_hours": 0
+}

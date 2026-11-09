@@ -2,7 +2,8 @@
 
 | Checked UTC | Step | Count / rate / ETA | Errors or blockers |
 |---|---|---|---|
-| 2026-11-09T22:30Z | Step 2 continuation ready | 124/150 indexes; all 150 original slots resolved; 8 adapter tests PASS | Approved 3 UNAVAILABLE; live preflight passed; no new metric call yet. |
+| 2026-11-09T22:27Z | Step 2 continuation ready | 124/150 indexes; all 150 original slots resolved; 8 adapter tests PASS | Approved 3 UNAVAILABLE; live preflight passed; no new metric call yet. |
 | 2026-11-09T22:01:40.396268+00:00 | Before step 1 | Not measured; ETA unavailable | Root `STOP` exists; research halted under v18 §2.7. No restart or B1 test access. Watcher recorded PID 87838 not alive. |
 | 2026-11-09T22:11:42.274398+00:00 | Re-submission, before step 1 | Not measured; ETA unavailable | Same §2.7 STOP condition; no restart or test access. Awaiting explicit clearance. |
 | 2026-11-09T22:20:15.572757+00:00 | Step 1 audit complete; continuation gated | 150 slots = 148 COMPLETE + 2 FAIL; final 124/150 = 122 EVALUATED + 2 UNAVAILABLE; rate 0, ETA pending | Third lost request from historical STOP; preserve no-repeat rule and request coverage amendment before restart. |
+| 2026-11-09T22:30:19.735542+00:00 | Step 2 running; step 3 controls | 125/150 indexes at direct check; rate/ETA not yet stable | No new error; canonical worker alive; synthetic compression controls PASS. |
