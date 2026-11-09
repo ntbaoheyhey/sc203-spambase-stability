@@ -18,3 +18,8 @@
 ## Resolved by explicit user approval
 
 2026-11-08T23:38:30.146982+00:00: User authorized both KL/PQ/lag proposals explicitly. See GATE_AMENDMENT_AUTHORIZED.json and .md. No additional approval is needed for those changes; prospective numerical controls and all other original conditions still apply.
+
+2026-11-09T00:24:03.032979+00:00: the user again explicitly approved the documented amended protocol
+and disclosure. Earlier PENDING statements are historical. No user permission
+blocks the B1 fixed or validation execution; both are running. Listening
+recruitment remains solely the user's responsibility.

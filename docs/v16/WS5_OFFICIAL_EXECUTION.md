@@ -15,3 +15,13 @@ remain pending. No frozen selection or selected test result exists.
 Evidence: val-extension-verification, val-extension-mps,
 val-extension-parquet and val-extension-adapter-audit under the v16 output root.
 The accepted KL/PQ/lag amendment applies; original external failures remain.
+
+## Current official execution, 2026-11-09T00:24:03.032979+00:00
+
+The authorized KL/PQ/lag amendment is active. Validation72 is verified and real
+metrics are running in the original study. Common-prefix memory/file control
+passed. Trial0 is retained as FAIL after a storage interruption;96 scores were
+preserved and its ambiguous candidate invocation is not repeated. The corrected
+concurrent allocation wrapper preserves all150-slot, source-CV, numerical and
+scientific rules. No complete selection, importance, freeze or selected-test
+result exists yet. See WS5_STORAGE_RECOVERY.md and current HANDOFF_v16.md.

@@ -41,3 +41,13 @@ scalar/PQ evaluations. All completed scores are preserved; no calls were repeate
 while ingesting them. The two signals' ten aliases are explicitly dependent
 fixtures. See `WS5_BUDGETED_EXECUTION.md` for resources, the retained failures and
 the receipt-label correction. Official controller/gate binding remains pending.
+
+## Current official execution, 2026-11-09T00:24:03.032979+00:00
+
+The authorized KL/PQ/lag amendment is active. Validation72 is verified and real
+metrics are running in the original study. Common-prefix memory/file control
+passed. Trial0 is retained as FAIL after a storage interruption;96 scores were
+preserved and its ambiguous candidate invocation is not repeated. The corrected
+concurrent allocation wrapper preserves all150-slot, source-CV, numerical and
+scientific rules. No complete selection, importance, freeze or selected-test
+result exists yet. See WS5_STORAGE_RECOVERY.md and current HANDOFF_v16.md.
