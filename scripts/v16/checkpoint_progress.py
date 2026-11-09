@@ -25,7 +25,7 @@ def main():
     hours=sum(Decimal(str(json.loads(line)['t4_hours'])) for p in ledgers for line in p.read_text().splitlines() if line.strip())
     raw=subprocess.check_output(['ps','-Ao','pid,ppid,etime,%cpu,%mem,command'],text=True)
     processes=[redact(line) for line in raw.splitlines() if any(s in line for s in
-        ('scripts/v16/run_b1_earned_budget.py fixed','scripts/v16/resume_validation_after_rename.py',
+        ('scripts/v16/resume_campaign_rolling.py','scripts/v16/run_b1_earned_budget.py fixed','scripts/v16/resume_validation_after_rename.py',
          'scripts/v16/b1_val_worker.py','scripts/v16/b1_official_analysis.py','scripts/v16/b1_selected_execution.py'))]
     stamp=now()
     snapshot=dict(utc=stamp,fixed_completed=len(fixed),validation_allocated=len(slots),
@@ -80,6 +80,7 @@ def main():
     body=re.sub(r'Current checkpoint \([^\n]+?Both scoring controllers',
         f'Current checkpoint ({stamp}): {len(fixed)}/1400 fixed B1 sample receipts are durable. '
         f'The original validation study has {len(slots)} allocated slots: {states}. Both scoring controllers',body,count=1)
+    body+='\nThe 05:10Z full-campaign storage reservation stopped both scorers after 559 fixed completions and 51 validation allocations (48 complete, two historical failures, one pending). The reviewed continuation keeps 15 GiB headroom, an 8 GiB fixed-write window, the entire remaining validation allowance and both original category ceilings. Eight boundary controls passed. Both original campaigns resumed under commit 4701f672; no score, sampler, audio or scientific criterion changed. See docs/v16/BOUNDED_STORAGE_CONTINUATION.md.\n'
     body+='\nRuntime identity audit: both active audio scorers use NumPy 1.26.4 / SciPy 1.14.1 / PyTorch 2.8.0, the same packages used by the report environment. NumPy 2.1.3 belongs to the controller test environment. No scorer or result changed.\n'
     (dest/'pr-body.md').write_text(body)
     record(ctx,'v16_'+name.replace('-','_'),[dest/'intent.json'],status='METADATA_VERIFIED')

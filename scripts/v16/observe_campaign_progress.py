@@ -37,7 +37,7 @@ def main():
             projected_remaining_scoring_hours=(1400 - len(files)) / rate if rate else None))
     processes = subprocess.check_output(['ps', '-Ao', 'pid,ppid,etime,%cpu,%mem,command'], text=True)
     relevant = [redact(line) for line in processes.splitlines() if
-        any(marker in line for marker in ('scripts/v16/run_b1_earned_budget.py fixed',
+        any(marker in line for marker in ('scripts/v16/resume_campaign_rolling.py', 'scripts/v16/run_b1_earned_budget.py fixed',
             'scripts/v16/resume_validation_after_rename.py', 'scripts/v16/b1_val_worker.py',
             'scripts/v16/b1_official_analysis.py', 'scripts/v16/b1_selected_execution.py'))]
     result = dict(utc=stamp.isoformat(), status='OBSERVED', fixed_completed=len(files),

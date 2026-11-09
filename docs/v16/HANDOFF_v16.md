@@ -1,14 +1,27 @@
 # v16 handoff — scoring active; Final Z checklist prepared
 
-Semantic checkpoint 2026-11-09T04:49:21.068687+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T05:19:30.954249+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch research-v5-panel; private PR4 remains open/draft. The user explicitly approved
 KL/PQ/lag amendments; do not ask again. Retain139 KL,4 PQ mismatches,387 lag flags,
 all original audio and all seven scientific criteria. This is not Final Z.
 
 ## Verified
 
-Fixed PID68544 remains running with 523/1400 durable sample receipts.
-Original validation now has 47 allocated slots: {'FAIL': 2, 'COMPLETE': 44, 'INTENT': 1}.
+At05:10Z both prior controllers stopped because the whole-remaining-campaign
+storage reservation no longer fit, despite roughly120GiB free. At05:18Z
+commit4701f672 resumed the original fixed and validation campaigns with a
+reviewed8GiB fixed-write window, remaining16GiB validation allowance and15GiB
+headroom. Original category caps and per-write guards remain; no deletion or
+future compression assumption. Eight boundary controls passed. No score replay,
+new ambiguous invocation, sampler reset or new GPU use. Fixed PID92227 and
+validation PID92388; the latter resumes slot50 and may allocate at most99 new
+slots. Historical failed slots0/4 and both storage FAIL receipts are preserved.
+See BOUNDED_STORAGE_CONTINUATION.md and rolling-dispatch-{fixed,validation}/.
+The earlier process descriptions below are historical, not current launches.
+
+
+Fixed PID92227 is the bounded-storage continuation, running with 559/1400 durable sample receipts.
+Original validation now has 51 allocated slots: {'FAIL': 2, 'COMPLETE': 48, 'INTENT': 1}.
 Its former PID96837 stopped at01:44Z when a fixed writer removed a redundant
 `.float.npy.gz.pending` hardlink between directory listing and stat. Slot10's
 232 per-file scalar/PQ receipts were complete (58 fitting examples); no new
@@ -91,8 +104,9 @@ No measured completion-time guarantee. Historical cadence/path deviations remain
 
 ## Exact next steps
 
-1. Observe fixed PID68544 and rename-continuation PID3761, plus its model child.
-   Read validation-rename-dispatch/dispatch.json and local-only/validation-rename-dispatch/controller.log.
+1. Observe fixed PID92227 and validation PID92388, plus its model child.
+   Read rolling-dispatch-fixed/dispatch.json and rolling-dispatch-validation/dispatch.json;
+   logs are local-only/rolling-dispatch-{fixed,validation}/controller.log.
    Do not launch duplicates. On a new failure diagnose its receipts; never replay
    an ambiguous metric or replace a failed slot.
 2. After150 original slots resolve, inspect selection/importance. If final
