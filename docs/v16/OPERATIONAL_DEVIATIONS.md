@@ -65,3 +65,18 @@ User approved `Duyệt 3 UNAVAILABLE, tiếp tục`; the exact bounded amendment
 ## v18 diagnostic float-hash check — 2026-11-09T22:30:58.318250+00:00
 
 The first mechanism diagnostic stopped at its first selected-output float hash assertion. Its PCM hash already matched the original receipt. The new diagnostic incorrectly hashed naked ndarray bytes, while the unchanged canonical raw_array_bytes serializes an NPY container with a header. This is a diagnostic provenance-check bug, not a compression measurement bug. Fix only the diagnostic to use canonical raw_array_bytes, and add a synthetic NPY roundtrip check. Preserve the first directory and failure evidence; use comp-audit-v2 for one diagnosed rerun after this entry is committed. No official scorer, PQ invocation, trial, official cache write, threshold change, controller interruption or test access occurred. Evidence: outputs/v16_20261108T162135Z/v18/comp-audit/mechanism-failure.json. Initial failed diagnostic CPU time was not instrumented and will be disclosed as unmeasured overhead.
+
+## v18 scratch command quoting — 2026-11-09T22:51Z
+
+Three ad hoc Python heredocs contained a literal escaped newline at a block
+boundary and failed parsing before executing: two read-only metadata commands
+(the same malformed scratch command was inadvertently repeated) and one handoff
+update. The malformed approach was abandoned. The third shell was not fail-closed
+and continued to the independently guarded publication helper; commit 007bf1da
+contains only the valid compression report-table change although its message also
+mentions the handoff. The handoff and progress update are corrected separately
+using apply_patch. No scoring, trial, journal, controller, scientific source or
+test-data access occurred through these failed commands. Subsequent shell mutation
+blocks must use set -e; the publication helper itself already checks every Git
+operation while holding the shared lock. Scratch/import CPU overhead is not fully
+instrumented. These are operational mistakes, not additional scientific retries.

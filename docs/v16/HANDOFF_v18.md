@@ -1,5 +1,46 @@
 # v18 handoff — active authorized continuation
 
+## Current checkpoint — 2026-11-09T22:51Z
+
+Use this section and the final mechanism checkpoint below; intermediate STOP
+and launch-preparation notes are historical, retained for provenance.
+Last watcher tick 22:42:11Z: 137/150 final indexes, controller 33382 and worker
+34795 alive, watcher 31818 alive, 21182 persisted metric results. Its S3 FAIL
+label reads the old continuation receipt and is not a new v18 failure. S2
+auto-launch remains disabled and test metric outputs remain blinded. Wait for
+v18/validation-continuation/result.json; never launch another continuation.
+
+Reporting scripts are ready. close_validation.py now pins environment and code
+inside preregistration itself. execute_once.py retention/s2 provides once-only
+child execution and CPU accounting. audit_completion.py checks the final 150
+indexes, exact three unresolved requests, unchanged journal and scientific
+bindings, and absent C* test directories. publish_checkpoint.py holds the shared
+Git lock, checks explicit portable paths, commits/pushes and verifies remote HEAD.
+All are committed. report_comp.py now quantifies raw/clamped/smoothed correlations.
+Slot 37 ranks 26/30 in its original fold and is infeasible; slots 0/4 have no
+complete fold objective. Missingness alone determines UNAVAILABLE status.
+GPU ledgers sum to 35.495520381984445087 T4-hours including provisional reservation;
+v18 has launched zero GPU work. No bound scientific source has changed.
+
+Next order: finish validation; comp_audit.py ledger then report_comp.py in
+.qa/v14-device; commit full diagnosis; close_validation.py report in metrics311;
+commit selection, importance, binding, runtime and continuation evidence; audit
+completion; retain 72 selected validation artifacts without scoring using
+execute_once.py retention under nohup caffeinate; commit retention; generate and
+commit prereg; generate and commit freeze; only then diagnose and retry S2 once.
+All commands use PYTHONPATH=scripts/v18:scripts/v16:src. Preserve receipt-exclusive
+creation and do not rerun a failed step without its committed diagnosis.
+
+Three scratch heredoc commands failed Python parsing before executing (two
+read-only metadata commands and one handoff update). The malformed pattern was
+abandoned. The last shell continued to the guarded publication helper, committing
+only the independent report-table change as 007bf1da; its message overstates the
+handoff update. No score, trial, controller or scientific source changed. Use
+apply_patch for edits and fail-closed shell execution going forward. These errors
+and uninstrumented shell/import overhead must not be hidden in the final audit.
+
+## Historical checkpoints
+
 Preparation checkpoint (completed before launch 2026-11-09T22:27:15Z): the historical STOP was explicitly cleared and three UNAVAILABLE configurations approved. State check and approval are committed. Watcher PID 31818 is alive, with S2 auto-launch disabled and S2 results blinded. The new exact-third-request adapter passes eight generated-data controls and live read-only preflight. Next: commit the adapter and deviation under the shared git lock, then launch scripts/v18/resume_validation.py once with PYTHONPATH=scripts/v18:scripts/v16:src and .qa/v16-metrics311/bin/python under nohup caffeinate -dimsu. Its once-only receipt directory is outputs/v16_20261108T162135Z/v18/validation-continuation. Starting count 124/150 final indexes. Keep S2 blinded until selection/preregistration/freeze commits; no C* test scoring. Earlier stop notes below are historical.
 
 Checked UTC: 2026-11-09T22:01:40.396268+00:00.
