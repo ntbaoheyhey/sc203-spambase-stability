@@ -49,3 +49,7 @@ It was excluded again without changing its bytes or the existing review; the
 reviewed PNG remains published. The full remaining staged whitespace check
 passed. Evidence: progress-checkpoint-validation-paper-delivery/failed-publication-preflight.json
 and publication-continuation-intent.json. No scoring source or process changed.
+
+## v18 pre-restart diagnosis — 2026-11-09T22:20:15.572757+00:00
+
+User explicitly confirmed resuming and clearing the historical STOP. Both stop files are archived by hash/content in `outputs/v16_20261108T162135Z/v18/resume-authorization.json`. No restart has occurred. State audit validates 599 journal events and all snapshots/index evidence, but finds a third unpersisted metric invocation created 0.947 seconds before the historical user STOP: slot 37, sample 1558414_deg2, B1-0. Its result and completion marker are absent. Existing exact-two availability preflight must refuse this state; no blind retry was attempted. The no-repeat rule remains binding. Proposed fix is a separately approved exact-third-request UNAVAILABLE adapter, preserving original 148 COMPLETE + 2 FAIL, with a new continuation receipt and fixture controls before launch. The original acceptance A2 would require an explicit coverage amendment. See V18_STATE_CHECK.md and v18/state-check.json; no thresholds, pinned scientific sources or results changed.

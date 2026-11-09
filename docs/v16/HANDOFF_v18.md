@@ -1,0 +1,44 @@
+# v18 handoff — STOP gate
+
+Checked UTC: 2026-11-09T22:01:40.396268+00:00.
+
+## Verified
+
+- Active branch: `research-v5-panel`; local HEAD at inspection: `7f354354d9090c189d6766ff8f9ce33ff7f1cc7e`.
+- Root `STOP` exists. Its recorded reason is the prior explicit user request to stop research and export the verified report, at `2026-11-09T13:36:52.509905+00:00`.
+- v18 section 2.7 explicitly requires writing status and stopping when root `STOP` exists. The file was preserved.
+- Process inventory found no B1 controller or `v16_watch.py`. Recorded watcher PID 87838 is not alive. No restart occurred.
+- No B1 test output, per-sample test data, or S2 metric log was opened. No scoring, rendering, S2 retry, GPU work, trial allocation, process termination, or selection occurred.
+- Existing unrelated modified/untracked files were preserved.
+
+## Pending / not verified
+
+- Remote HEAD was not fetched or pulled because the STOP gate ended research work.
+- The 112 versus 124 count, journal integrity, all 150 slots, compression diagnosis, lost requests, C* selection/preregistration/freeze, and S2 verdict remain unverified in this chat.
+- The user subsequently supplied three Kaggle tokens and explicitly requested adding three accounts for SC203. Account setup is a separate authorized task; it does not clear root STOP or authorize a B1 Kaggle run. Never put credentials in committed files.
+
+## Resume
+
+First obtain explicit direction clearing the STOP condition. Preserve all v18 restrictions, including validation-only selection and no test peeking before the required commits. Then begin at step 1 after checking branch, remote history, PIDs and locks; commit the state check before any restart. Do not treat this stop note as a completed state check.
+
+The original v18 request remains in the chat attachment. `RESUME_v18.txt` contains the requested resume prompt, which remains subordinate to the STOP gate.
+
+## Account setup completed
+
+Three additional Kaggle profiles were verified active and registered locally: `sirvesta128`, `mnhcutephoomaique`, and `vientaifjs`. Each had 30 available GPU quota hours. See `docs/v16/KAGGLE_ACCOUNTS_20261110.md`. This new account authorization supersedes the future-runs two-account restriction for account setup; the B1 Mac-only requirement, root STOP, and legacy runner allowlist remain unchanged. No notebook or metric call was launched.
+
+These v18 stop notes and the account note are local, uncommitted files. No pull, commit or push was performed after detecting STOP.
+
+Additional user request completed: `tietietie` was verified and added, bringing local profiles to 6; its verified available GPU quota was 30 hours. No GPU job launched. See the updated account note.
+
+## Re-submitted v18 request — 2026-11-09T22:11:42.274398+00:00
+
+- Latest submitted prompt is byte-identical to the initial v18 request; SHA256 `c064a9bd0b12b7055159807b4193b6d48c009679cd274f5848c6c0faa7b12d7b`.
+- Section 2.7 still explicitly says to write status and stop if root STOP exists. Root STOP still exists and is preserved.
+- Matching watcher/controller/analysis processes: []. No process was started, restarted, or terminated.
+- No B1 test metrics were opened. No remote pull, score, trial, selection, or GPU action occurred.
+- Awaiting explicit instruction to clear the old STOP gate before beginning v18 step 1. Existing account setup remains recorded separately.
+
+## Active resume checkpoint — 2026-11-09T22:20:15.572757+00:00
+
+The user explicitly confirmed clearing the old STOP with `tiếp tục nhé`. Fetch/pull completed at HEAD 7f354354. Both old stop files were archived in `outputs/v16_20261108T162135Z/v18/resume-authorization.json` and removed. Step 1 audit is complete; see `V18_STATE_CHECK.md`. The journal and snapshots pass integrity checks, and final comparison has 124 indexes (122 evaluated + 2 unavailable). A third unresolved metric intent from the prior STOP was discovered for slot 37 / sample 1558414_deg2. No score can be recovered from retained validation artifacts. No controller restart is permitted before a concrete coverage decision; do not blindly launch the old resume script. No test metrics opened, no GPU work. Watcher remains stopped at this pre-restart checkpoint.
