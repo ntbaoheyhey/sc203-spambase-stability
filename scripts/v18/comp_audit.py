@@ -24,10 +24,11 @@ from common import OUT, artifact, now, read, stop
 from b1_val_score_cache import hash_value, validate_bundle
 from b1_transfer import transfer, LOCK
 from b1_selection_transform import SelectionConfig, render, smooth_ratio
+from lossless_float_archive import raw_array_bytes
 
 LOCAL = OUT/'local-only/b1-official-validation'
 STUDY = LOCAL/'study'
-DEST = OUT/'v18/comp-audit'
+DEST = OUT/'v18/comp-audit-v2'
 
 
 def write(path, value):
@@ -99,6 +100,9 @@ def controls():
         p=Path(temp)/'control.wav'; write_pcm(p,signal)
         assert p.read_bytes() == raw
     assert decoded[0,0] == -1 and decoded[1,1] == 32767/32768
+    encoded=raw_array_bytes(signal)
+    assert encoded.startswith(b'\x93NUMPY')
+    assert np.array_equal(np.load(io.BytesIO(encoded),allow_pickle=False),signal)
     # A single-channel impulse must stay in that channel through both transfers.
     x=np.zeros((8192,2));x[2048,0]=.2;x[4096,1]=.4
     for variant in ('B1-0','B1-C'):
@@ -185,7 +189,7 @@ def mechanism():
             path=LOCAL/'execution/renders'/(hash_value(spec)+'.json');receipt=read(path)
             assert receipt['specification']==spec
             assert hashlib.sha256(raw).hexdigest()==receipt['pcm_sha256']
-            assert hashlib.sha256(np.ascontiguousarray(y).tobytes()).hexdigest()==receipt['float_sha256']
+            assert hashlib.sha256(raw_array_bytes(y)).hexdigest()==receipt['float_sha256']
             render_pins.append(artifact(path))
             float_stats['outer']=dict(comp_error=compression(y,waves['C']),
                 out_of_range_fraction=float(np.mean(abs(y)>1)))
@@ -282,11 +286,17 @@ def ledger():
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('stage',choices=['controls','mechanism','ledger']);a=parser.parse_args()
     stop();start=time.monotonic();before=resource.getrusage(resource.RUSAGE_SELF)
-    with threadpool_limits(limits=2):result=globals()[a.stage]()
-    after=resource.getrusage(resource.RUSAGE_SELF)
-    write(DEST/(a.stage+'-execution.json'),dict(utc=now(),source=artifact(__file__),
-        wall_seconds=time.monotonic()-start,cpu_seconds=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,
-        result=result,new_gpu_hours=0))
+    result=dict(status='FAIL')
+    try:
+        with threadpool_limits(limits=2):result=globals()[a.stage]()
+    except BaseException as exc:
+        result=dict(status='FAIL',error_type=type(exc).__name__,error=str(exc))
+        raise
+    finally:
+        after=resource.getrusage(resource.RUSAGE_SELF)
+        write(DEST/(a.stage+'-execution.json'),dict(utc=now(),source=artifact(__file__),
+            wall_seconds=time.monotonic()-start,cpu_seconds=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,
+            result=result,new_gpu_hours=0))
     print(json.dumps(dict(stage=a.stage,**{k:v for k,v in result.items() if k in ('status','samples','evaluated','pcm_hash_checks','unique_metric_receipts_checked')})))
 
 
