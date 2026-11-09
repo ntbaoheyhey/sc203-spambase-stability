@@ -70,6 +70,13 @@ Receipt names without a directory are relative to the directory recorded in
 `docs/v16/OUTPUT`; document names are relative to `docs/v16`. Historical FAILs
 must remain visible, including the handoff-cadence and absolute-path deviations.
 
+For A2/A3, retain the 07:21Z delivery audit's exact-hash FAIL alongside the
+07:26Z research-document lineage diagnosis. All 34 source/prior-review/notes
+pins match; the two document differences are the recorded bibliography
+correction and additive latent-arithmetic supplement. Current locked documents
+remain unchanged. See RESEARCH_RECEIPT_LINEAGE.md; do not rewrite the earlier
+reading receipt or claim the unrecovered pre-correction review bytes were read.
+
 ## Final artifacts and publication
 
 Write `ACCEPTANCE_v16.json` with exactly A1–A20, each `PASS`, `FAIL` or `NA`,

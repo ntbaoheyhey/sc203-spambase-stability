@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T07:24:07.947056+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T07:27:53.617089+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,8 +8,8 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 777/1400 durable sample receipts.
-Original validation now has 84 allocated slots: {'FAIL': 2, 'COMPLETE': 81, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 784/1400 durable sample receipts.
+Original validation now has 85 allocated slots: {'FAIL': 2, 'COMPLETE': 82, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
 Progress observations use metadata only; they do not inspect partial B1
@@ -21,6 +21,14 @@ The current Fidelity Budget introduction now distinguishes the authorized
 comparison from the original failed checks. Its B1 column awaits complete
 reviewed analysis; it is no longer described as blocked by protocol approval.
 No baseline value, locked document or paper section changed in this correction.
+
+Delivery evidence audit at 07:21Z found two historical research-document hash
+differences. Both have documented lineage: the bibliography correction before
+f71e0f59 and two additive precedent passages at 44501bf5. The separate 07:26Z
+audit verifies all 34 unchanged source/prior-review/notes pins and preserves
+the original FAIL. Pre-correction review bytes were not recovered; the recorded
+correction and retained corrected snapshot match the current file. See
+RESEARCH_RECEIPT_LINEAGE.md. No live bound document or scorer was modified.
 
 Observation: `outputs/v16_20261108T162135Z/campaign-observation-capacity-provenance-checkpoint/result.json`.
 At 07:15:42Z, fixed completion was 764/1400 and validation had allocated
