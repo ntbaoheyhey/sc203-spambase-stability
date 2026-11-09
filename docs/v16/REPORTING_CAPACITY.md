@@ -140,3 +140,24 @@ selected-test preflight is still required after selection/freeze and fixed
 completion. No future compression credit or guaranteed finish is inferred.
 
 Evidence: `outputs/v16_20261108T162135Z/capacity-refresh-free-space-increase/`.
+
+## Progress at 08:04Z
+
+The retained metadata observation has 844/1,400 fixed receipts and 94 allocated
+validation slots (91 complete, two preserved failures, one pending). Three
+outer folds have result files; fold allocations are [30, 30, 30, 4, 0]. The
+original 150-slot journal continues, with no final selection or freeze.
+
+Fixed completion rates over 15/30/60 minutes are 104/98/99 samples per hour.
+The remaining 556 samples project to 5.35–5.67 scoring hours, compared with
+4.92 hours until the 13:00Z reporting cutoff. These rates make a fully reviewed
+report by cutoff unlikely; they are estimates, not a promise of completion
+time. Statistics, verification, visual review, interruptions and selected test
+are additional work. No sample or analysis is removed to meet the clock.
+
+Actual free space is 151.24 GiB. An observational system check found both
+scorers using approximately one CPU core each and no recorded thermal or
+performance warning. No process was changed. Neither this free-space value
+nor current CPU utilization establishes future completion or selected capacity.
+
+Evidence: `outputs/v16_20261108T162135Z/campaign-observation-semantic-0805/result.json`.
