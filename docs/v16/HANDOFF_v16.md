@@ -43,6 +43,11 @@ choices, sparse/mixed-device coverage, prior validation exposure and uncompleted
 final selection/test. Final Z now verifies these paper sections and the validation
 section sources before asserting their delivery. This changes documents only.
 
+The original reviewed validation-importance SVG is now published unchanged;
+a narrow file attribute preserves its hashed Matplotlib path data. The PNG and
+existing review remain unchanged. See VALIDATION_FIGURE_DELIVERY.md and
+validation-figure-publication/. Earlier whitespace refusals remain recorded.
+
 The current Fidelity Budget introduction now distinguishes the authorized
 comparison from the original failed checks. Its B1 column awaits complete
 reviewed analysis; it is no longer described as blocked by protocol approval.
