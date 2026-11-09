@@ -44,7 +44,7 @@ def join_embeddings(manifest, records):
 
 def complete_analysis(manifest, scores, embedding_records, frechet, *, scope,
                       include_clip, step0=None, parity=None, checkpoint=None,
-                      aggregate_cache=None):
+                      aggregate_cache=None, aggregate_precompute=None):
     validate_manifest(manifest, scope)
     if scope != 'synthetic':
         from b1_authorized_protocol import require_execution_gates
@@ -64,6 +64,9 @@ def complete_analysis(manifest, scores, embedding_records, frechet, *, scope,
     # Overlapping registered groups may have exactly the same membership.
     # Cache mathematical work only, while retaining every group in the report.
     cache = {}
+    if aggregate_precompute is not None:
+        cache = aggregate_precompute(manifest, table, arrays, frechet=frechet,
+            include_clip=include_clip, checkpoint=checkpoint, cache=aggregate_cache)
     fad_groups, guard_groups = [], []
     for group in GROUPS:
         if checkpoint is not None:

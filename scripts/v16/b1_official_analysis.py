@@ -32,7 +32,7 @@ def prepare_analysis():
         'b1_official_analysis', 'b1_collected_evidence', 'b1_complete_analysis',
         'b1_analysis_contract', 'b1_aggregate_statistics', 'b1_statistics',
         'b1_decision_rules', 'target_guard', 'baseline_analysis', 'b1_report_export',
-        'b1_group_cache', 'b1_authorized_protocol')]
+        'b1_group_cache', 'b1_authorized_protocol', 'b1_parallel_aggregates')]
     reader = EvidenceReader()
     saved = reader.document(artifact(RUN_ROOT / 'binding.json'))
     if saved != binding:
@@ -77,6 +77,7 @@ def run():
         attempt=attempts/f'{number:04d}';attempt.mkdir()
         ctx = launch('b1-official-analysis-'+str(number), __file__, device='cpu-statistics',
             parameters=dict(seed=20261108, source_resamples=1000, threads=2,
+                group_workers=4, threads_per_worker=2,
                 scope='official_test', selection=False, new_metric_calls=0, new_gpu_hours=0))
         atomic_document(attempt / 'intent.json', dict(utc=now(), sources=sources,
             controller_binding=artifact(RUN_ROOT / 'binding.json'), completed_attempts=completed,
@@ -98,13 +99,15 @@ def run():
             from b1_decision_rules import evaluate_rules
             from b1_report_export import export_report
             from b1_group_cache import GroupCache
+            from b1_parallel_aggregates import precompute
             from baseline_analysis import frechet
             import importlib.metadata
             import platform
             atomic_document(DEST / 'statistical-runtime.json', dict(
                 python=platform.python_version(), machine=platform.machine(),
                 packages={name: importlib.metadata.version(name) for name in ('numpy', 'scipy', 'matplotlib')},
-                threads=2, seed=20261108, source_resamples=1000))
+                threads=2, group_workers=4, threads_per_worker=2,
+                seed=20261108, source_resamples=1000))
             cache=GroupCache(DEST/'groups',binding=dict(scope='official_test',
                 tables=artifact(LOCAL_ROOT/'campaign/tables.json'),sources=sources,
                 runtime=artifact(DEST/'statistical-runtime.json'),
@@ -121,13 +124,11 @@ def run():
                 for pin in sources:
                     if artifact(pin['path']) != pin:
                         raise RuntimeError('Analysis implementation changed during computation')
-            def checked_fad(a, b):
-                stop()  # Keep STOP responsive within every source-resample loop.
-                return frechet(a, b)
             with threadpool_limits(limits=2):
                 analysis = complete_analysis(tables['manifest'], tables['scores'], tables['embeddings'],
-                    checked_fad, scope='official_test', include_clip=True,
-                    step0=step0, parity=parity, checkpoint=checkpoint,aggregate_cache=cache)
+                    frechet, scope='official_test', include_clip=True,
+                    step0=step0, parity=parity, checkpoint=checkpoint,aggregate_cache=cache,
+                    aggregate_precompute=precompute)
             analysis['verified_collection'] = artifact(attempt / 'collection-evidence.json')
             analysis['controller_binding'] = artifact(RUN_ROOT / 'binding.json')
             checkpoint()

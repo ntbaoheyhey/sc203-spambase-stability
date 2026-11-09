@@ -1,14 +1,14 @@
-# v16 handoff — oracle measured; concurrent validation scan repaired
+# v16 handoff — parallel statistics verified; scoring continues
 
-Semantic checkpoint 2026-11-09T01:53:47.453786+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T02:09:40.369739+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch research-v5-panel; private PR4 remains open/draft. The user explicitly approved
 KL/PQ/lag amendments; do not ask again. Retain139 KL,4 PQ mismatches,387 lag flags,
 all original audio and all seven scientific criteria. This is not Final Z.
 
 ## Verified
 
-Fixed PID68544 remains running with 221/1400 durable sample receipts.
-Original validation now has 13 allocated slots: {'FAIL': 2, 'COMPLETE': 10, 'INTENT': 1}.
+Fixed PID68544 remains running with 251/1400 durable sample receipts.
+Original validation now has 16 allocated slots: {'FAIL': 2, 'COMPLETE': 13, 'INTENT': 1}.
 Its former PID96837 stopped at01:44Z when a fixed writer removed a redundant
 `.float.npy.gz.pending` hardlink between directory listing and stat. Slot10's
 232 per-file scalar/PQ receipts were complete (58 fitting examples); no new
@@ -43,6 +43,22 @@ Reading requirement15 new full texts/11recent; scientific direction rubric14/21
 FAIL remains; no learned training recommended. D1 at7e97845e unchanged.
 Ledger35.495520382 encumbered T4h; no new GPU use in this continuation.
 
+Parallel fixed-test statistics now pass18/18 generated controls, including
+bit-identical full reports and512-dimensional rank-deficient embeddings.
+Four group workers each use two numerical threads; all23 groups,1000 source
+resamples,4600 Holm slots and all success criteria remain unchanged. Only the
+parent writes durable groups; complete groups resume without new workers.
+First fixture-seal failure retained, corrected only for copied synthetic paths.
+See B1_PARALLEL_STATISTICS.md. No actual fixed analysis has run; start it only
+after all1400 scoring receipts complete. The two current scorers were untouched.
+
+Fresh read-only Kaggle quota at2026-11-09 02:05Z: aajayagh23.688817h,
+lquangnhtt29.621491h available; neither has reserved quota. Reset2026-11-14
+00:00Z. These are Kaggle weekly quota hours, distinct from the conservative
+project T4-hour ledger. The first local Python probe failed before HTTP because
+its old client did not recognize bearer-token profiles; the existing remote
+runtime succeeded without credential changes, submissions or GPU use.
+
 ## Assumed / pending
 
 No complete fixed B1 analysis, final150-slot validation selection/importance,
@@ -62,7 +78,8 @@ No measured completion-time guarantee. Historical cadence/path deviations remain
    and commit FROZEN_SELECTION_v16.json, then one selected test pass only after
    the original fixed1400 campaign completes. See WS5_SELECTED_TEST_EXECUTION.md.
 3. After fixed1400 scores complete, run b1_official_analysis.py in the existing
-   statistical environment, preserving the4600-slot Holm family and23 groups.
+   statistical environment; it now uses four verified group workers while
+   preserving the4600-slot Holm family and23 groups.
    Review plot/report, recover durable groups if interrupted, run387-flag strata.
    The selected family2300 slots stays separate; no joint-family claim.
 4. C pilot is complete. Use its explicit scope/level limitations in the roadmap;
