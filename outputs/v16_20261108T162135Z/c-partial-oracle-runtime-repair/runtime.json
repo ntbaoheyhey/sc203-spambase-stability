@@ -1,0 +1,120 @@
+{
+  "numeric": {
+    "machine": "arm64",
+    "system": "Darwin",
+    "torch_threads": 2,
+    "torch_interop_threads": 12,
+    "deterministic_algorithms": false,
+    "torch_build_sha256": "bb3c6b7b7e101efd54dadc724dab329da4d1a5cb6f246199bf74a957977f86aa",
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "prefix": "libopenblas",
+        "version": "0.3.23.dev",
+        "num_threads": 2,
+        "architecture": "armv8"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "prefix": "libomp",
+        "version": null,
+        "num_threads": 2
+      }
+    ]
+  },
+  "pq": {
+    "checkpoint": {
+      "path": "outputs/v12_20261107T142957Z/continuation-20261107T151020Z/local-models/audiobox.pt.partial",
+      "sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32"
+    },
+    "wheel": {
+      "path": "outputs/v5_panel_20261106T025157Z/accounts/offline-download/outputs/v5_panel_20261106T025157Z/b1/offline-assets/wheelhouse/audiobox_aesthetics-0.0.4-py3-none-any.whl",
+      "sha256": "e9e596c2a6180e3cf3aa92013bfc838ba46b109603c1fc00c6ed7e3b4054291a"
+    },
+    "model_configuration": {
+      "proj_num_layer": 5,
+      "proj_ln": true,
+      "proj_act_fn": "gelu",
+      "proj_dropout": 0.0,
+      "nth_layer": 13,
+      "use_weighted_layer_sum": true,
+      "precision": "32",
+      "normalize_embed": true,
+      "output_dim": 1
+    },
+    "target_transform": {
+      "CE": {
+        "mean": 5.06865,
+        "std": 1.93029
+      },
+      "CU": {
+        "mean": 5.73633,
+        "std": 1.75669
+      },
+      "PC": {
+        "mean": 3.18591,
+        "std": 1.86637
+      },
+      "PQ": {
+        "mean": 6.57505,
+        "std": 1.51466
+      }
+    },
+    "strict_state_dict": true,
+    "parameter_elements": 103859112,
+    "precision": "torch.float32",
+    "autocast": false,
+    "device": "cpu",
+    "construction": "Explicit CPU construction from verified checkpoint; unchanged released predictor methods",
+    "packages": {
+      "torch": "2.8.0",
+      "torchaudio": "2.8.0",
+      "numpy": "1.26.4",
+      "librosa": "0.11.0",
+      "soundfile": "0.13.1"
+    }
+  },
+  "validation_runtime": {
+    "channels": 2,
+    "package_lock_sha256": "44d95a0131cd62c4f548b41dafa243727986bddfa865ada642dbdd04ad897b75",
+    "pcm_export_sha256": "a2abeb0e30f2f24b0cc7a7bd87bb0dd56bb5363b35b4ef4579035d1fc0d4bc91",
+    "pcm_subtype": "PCM_16",
+    "sample_rate": 44100,
+    "scorer_sha256": "39454eab878d4173be8c283350cc8d33de319bc0efe929b4755d4f712a113a64",
+    "stft_lock_sha256": "2e5d0a1bfa6c86d5ce210869f0df81ac9efbe176a5943aa875d9afaf25458a55",
+    "support_frames": 1320960,
+    "transform_sha256": "e636e0895d578413fd72e8e01b7979472e4d1d2ece33f818b9fb131abbfd6ed4"
+  },
+  "source_pins": [
+    {
+      "path": "scripts/v16/run_c_partial_oracle.py",
+      "sha256": "430d92493b0267f1c0a11fd884ff6d8b9ff95feafa1cdd5280173c8e28ae392c"
+    },
+    {
+      "path": "scripts/v16/operator_provenance_val.py",
+      "sha256": "9d14775f843c8dd3974634d6abd4acd972e8aed25566dd97ce47c3343bbdc94c"
+    },
+    {
+      "path": "scripts/v16/upstream_runtime.py",
+      "sha256": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126"
+    },
+    {
+      "path": "scripts/v16/pq_baseline_audit.py",
+      "sha256": "da0461a070fd9187ee007bfad61783d53a4ffab37bc448e008a835ebf52bbb2e"
+    },
+    {
+      "path": "scripts/v16/b1_val_memory.py",
+      "sha256": "a2abeb0e30f2f24b0cc7a7bd87bb0dd56bb5363b35b4ef4579035d1fc0d4bc91"
+    },
+    {
+      "path": "scripts/v16/b1_streaming_scores.py",
+      "sha256": "6c85131fd4a906583020a03871ce657aab0f377e4d222a0f938b743d53b81bc3"
+    },
+    {
+      "path": "scripts/v16/lossless_float_archive.py",
+      "sha256": "850d5f609ff7fe9b3fa74992b9710e9aa86194570d1be690fc1325c800d5758d"
+    }
+  ]
+}

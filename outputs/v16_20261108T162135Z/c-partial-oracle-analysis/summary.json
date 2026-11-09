@@ -1,0 +1,1480 @@
+{
+  "utc": "2026-11-09T01:47:08.280329+00:00",
+  "status": "ANALYSIS_COMPLETE",
+  "groups": [
+    {
+      "name": "All eligible EQ",
+      "samples": 21,
+      "sources": 21,
+      "means": {
+        "X": {
+          "ssim": 0.9484776158364241,
+          "pq": 7.8946148327418735,
+          "kl": 0.0030575348438495503,
+          "mr_stft": 0.46747825709208984,
+          "lsd": 5.975662231585282
+        },
+        "S": {
+          "ssim": 0.6417393857346458,
+          "pq": 7.916737011500767,
+          "kl": 0.0006418683028425134,
+          "mr_stft": 0.826078154888517,
+          "lsd": 13.873374240267863
+        },
+        "O": {
+          "ssim": 0.9998859676963422,
+          "pq": 7.9953692981175015,
+          "kl": 2.0766891555723532e-05,
+          "mr_stft": 0.3150284231087194,
+          "lsd": 5.799460058175227
+        }
+      },
+      "oracle_minus_s": {
+        "ssim": {
+          "mean": 0.3581465819616965,
+          "samples": 21,
+          "sources": 21,
+          "ci95": [
+            0.336201930076743,
+            0.38013400831685895
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "pq": {
+          "mean": 0.07863228661673409,
+          "samples": 21,
+          "sources": 21,
+          "ci95": [
+            0.0228979990595863,
+            0.13531363294238136
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "kl": {
+          "mean": -0.0006211014112867899,
+          "samples": 21,
+          "sources": 21,
+          "ci95": [
+            -0.0008535081102522805,
+            -0.00043958825216331695
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "mr_stft": {
+          "mean": -0.5110497317797973,
+          "samples": 21,
+          "sources": 21,
+          "ci95": [
+            -0.6059569555084978,
+            -0.4084644876414626
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "lsd": {
+          "mean": -8.073914182092636,
+          "samples": 21,
+          "sources": 21,
+          "ci95": [
+            -9.20593367347183,
+            -6.970485822982605
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        }
+      },
+      "attribute_errors": {
+        "airy": {
+          "means": {
+            "X": 0.004707410131392852,
+            "S": 0.004001107796546058,
+            "O": 2.5085316848055816e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.00400108271122921,
+            "samples": 1,
+            "sources": 1,
+            "ci95": null,
+            "ci_status": "NOT_ESTIMATED_SINGLE_SOURCE"
+          }
+        },
+        "boom": {
+          "means": {
+            "X": 0.2532524313442534,
+            "S": 0.06317505856837946,
+            "O": 5.449382984671717e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.06317500407454961,
+            "samples": 3,
+            "sources": 3,
+            "ci95": [
+              -0.11011467736252911,
+              -0.024902439241335284
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        },
+        "bright": {
+          "means": {
+            "X": 0.009668725142631526,
+            "S": 0.005401061757465226,
+            "O": 5.068581078427562e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.005401011071654442,
+            "samples": 4,
+            "sources": 4,
+            "ci95": [
+              -0.00921015220088172,
+              -0.0015918699424271637
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        },
+        "dark": {
+          "means": {
+            "X": 0.06690451233000298,
+            "S": 0.006011437128774941,
+            "O": 2.1942627604775063e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.006011415186147336,
+            "samples": 3,
+            "sources": 3,
+            "ci95": [
+              -0.010133231498740285,
+              -0.00025690865638837543
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        },
+        "warm": {
+          "means": {
+            "X": 0.4994273886290816,
+            "S": 0.09702798682866313,
+            "O": 0.0008703231925352994
+          },
+          "oracle_minus_s": {
+            "mean": -0.09615766363612784,
+            "samples": 4,
+            "sources": 4,
+            "ci95": [
+              -0.16536221528013792,
+              -0.02695311199211775
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        },
+        "xband": {
+          "means": {
+            "X": 0.14558531991492693,
+            "S": 0.017650175037751997,
+            "O": 6.595252080201137e-05
+          },
+          "oracle_minus_s": {
+            "mean": -0.017584222516949983,
+            "samples": 6,
+            "sources": 6,
+            "ci95": [
+              -0.030465650349584,
+              -0.007706250593212616
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        }
+      },
+      "clipping": {
+        "X": {
+          "maximum_preclamp_peak": 0.999969482421875,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "S": {
+          "maximum_preclamp_peak": 1.0,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "O": {
+          "maximum_preclamp_peak": 1.0159096135640238,
+          "mean_out_of_range_fraction": 9.192448781838316e-07,
+          "samples_with_out_of_range": 2
+        }
+      }
+    },
+    {
+      "name": "airy",
+      "samples": 1,
+      "sources": 1,
+      "means": {
+        "X": {
+          "ssim": 0.9665480187052653,
+          "pq": 8.457672119140625,
+          "kl": 0.00039236710290424526,
+          "mr_stft": 0.34136985310998497,
+          "lsd": 6.3391914119024415
+        },
+        "S": {
+          "ssim": 0.7148900941783384,
+          "pq": 8.398100852966309,
+          "kl": 0.00020139483967795968,
+          "mr_stft": 0.8048296551863778,
+          "lsd": 15.621985232335454
+        },
+        "O": {
+          "ssim": 0.9999972256376317,
+          "pq": 8.459640502929688,
+          "kl": 8.688130037626252e-08,
+          "mr_stft": 0.31362884605764235,
+          "lsd": 7.240961038921391
+        }
+      },
+      "oracle_minus_s": {
+        "ssim": {
+          "mean": 0.28510713145929334,
+          "samples": 1,
+          "sources": 1,
+          "ci95": null,
+          "ci_status": "NOT_ESTIMATED_SINGLE_SOURCE"
+        },
+        "pq": {
+          "mean": 0.061539649963378906,
+          "samples": 1,
+          "sources": 1,
+          "ci95": null,
+          "ci_status": "NOT_ESTIMATED_SINGLE_SOURCE"
+        },
+        "kl": {
+          "mean": -0.00020130795837758342,
+          "samples": 1,
+          "sources": 1,
+          "ci95": null,
+          "ci_status": "NOT_ESTIMATED_SINGLE_SOURCE"
+        },
+        "mr_stft": {
+          "mean": -0.4912008091287355,
+          "samples": 1,
+          "sources": 1,
+          "ci95": null,
+          "ci_status": "NOT_ESTIMATED_SINGLE_SOURCE"
+        },
+        "lsd": {
+          "mean": -8.381024193414063,
+          "samples": 1,
+          "sources": 1,
+          "ci95": null,
+          "ci_status": "NOT_ESTIMATED_SINGLE_SOURCE"
+        }
+      },
+      "attribute_errors": {
+        "airy": {
+          "means": {
+            "X": 0.004707410131392852,
+            "S": 0.004001107796546058,
+            "O": 2.5085316848055816e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.00400108271122921,
+            "samples": 1,
+            "sources": 1,
+            "ci95": null,
+            "ci_status": "NOT_ESTIMATED_SINGLE_SOURCE"
+          }
+        }
+      },
+      "clipping": {
+        "X": {
+          "maximum_preclamp_peak": 0.910003662109375,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "S": {
+          "maximum_preclamp_peak": 1.0,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "O": {
+          "maximum_preclamp_peak": 0.8853384625383502,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        }
+      }
+    },
+    {
+      "name": "boom",
+      "samples": 3,
+      "sources": 3,
+      "means": {
+        "X": {
+          "ssim": 0.9861804538639162,
+          "pq": 7.598745663960774,
+          "kl": 0.00175593257881701,
+          "mr_stft": 0.4534315834462264,
+          "lsd": 4.668440501078523
+        },
+        "S": {
+          "ssim": 0.5994875778819683,
+          "pq": 7.716922124226888,
+          "kl": 0.00040769959256673854,
+          "mr_stft": 0.8478396497641224,
+          "lsd": 13.265544017802517
+        },
+        "O": {
+          "ssim": 0.9999997863255228,
+          "pq": 7.808561007181804,
+          "kl": -3.719653089243972e-08,
+          "mr_stft": 0.32523268105422054,
+          "lsd": 4.8857286250186815
+        }
+      },
+      "oracle_minus_s": {
+        "ssim": {
+          "mean": 0.40051220844355456,
+          "samples": 3,
+          "sources": 3,
+          "ci95": [
+            0.3494700600072844,
+            0.4571096803458167
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "pq": {
+          "mean": 0.09163888295491536,
+          "samples": 3,
+          "sources": 3,
+          "ci95": [
+            -0.05884408950805664,
+            0.3208427429199219
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "kl": {
+          "mean": -0.00040773678909763095,
+          "samples": 3,
+          "sources": 3,
+          "ci95": [
+            -0.0004981231170333444,
+            -0.0002420201743831285
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "mr_stft": {
+          "mean": -0.5226069687099018,
+          "samples": 3,
+          "sources": 3,
+          "ci95": [
+            -0.6642700932727837,
+            -0.33051433495327975
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "lsd": {
+          "mean": -8.379815392783835,
+          "samples": 3,
+          "sources": 3,
+          "ci95": [
+            -10.494912428671977,
+            -6.3389212011076905
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        }
+      },
+      "attribute_errors": {
+        "boom": {
+          "means": {
+            "X": 0.2532524313442534,
+            "S": 0.06317505856837946,
+            "O": 5.449382984671717e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.06317500407454961,
+            "samples": 3,
+            "sources": 3,
+            "ci95": [
+              -0.11011467736252911,
+              -0.024902439241335284
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        }
+      },
+      "clipping": {
+        "X": {
+          "maximum_preclamp_peak": 0.94000244140625,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "S": {
+          "maximum_preclamp_peak": 1.0,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "O": {
+          "maximum_preclamp_peak": 0.9746652804308508,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        }
+      }
+    },
+    {
+      "name": "bright",
+      "samples": 4,
+      "sources": 4,
+      "means": {
+        "X": {
+          "ssim": 0.957111902621208,
+          "pq": 8.11124336719513,
+          "kl": 0.0009052008899743669,
+          "mr_stft": 0.3583524386852403,
+          "lsd": 6.442386097339027
+        },
+        "S": {
+          "ssim": 0.6651187020030992,
+          "pq": 8.108354568481445,
+          "kl": 0.0003781384584726766,
+          "mr_stft": 0.7040717217374214,
+          "lsd": 12.926762848894297
+        },
+        "O": {
+          "ssim": 0.9999530572101851,
+          "pq": 8.121500730514526,
+          "kl": 1.036985249669442e-06,
+          "mr_stft": 0.24605922470249983,
+          "lsd": 6.366771529096808
+        }
+      },
+      "oracle_minus_s": {
+        "ssim": {
+          "mean": 0.3348343552070858,
+          "samples": 4,
+          "sources": 4,
+          "ci95": [
+            0.2807064776816902,
+            0.3913354356586724
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "pq": {
+          "mean": 0.013146162033081055,
+          "samples": 4,
+          "sources": 4,
+          "ci95": [
+            -0.13925671577453613,
+            0.17402172088623047
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "kl": {
+          "mean": -0.00037710147322300713,
+          "samples": 4,
+          "sources": 4,
+          "ci95": [
+            -0.0004255998109670145,
+            -0.0003220563279491273
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "mr_stft": {
+          "mean": -0.45801249703492153,
+          "samples": 4,
+          "sources": 4,
+          "ci95": [
+            -0.5014835744888049,
+            -0.403050933745664
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "lsd": {
+          "mean": -6.559991319797488,
+          "samples": 4,
+          "sources": 4,
+          "ci95": [
+            -7.828147450957114,
+            -5.8719633914406915
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        }
+      },
+      "attribute_errors": {
+        "bright": {
+          "means": {
+            "X": 0.009668725142631526,
+            "S": 0.005401061757465226,
+            "O": 5.068581078427562e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.005401011071654442,
+            "samples": 4,
+            "sources": 4,
+            "ci95": [
+              -0.00921015220088172,
+              -0.0015918699424271637
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        }
+      },
+      "clipping": {
+        "X": {
+          "maximum_preclamp_peak": 0.92999267578125,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "S": {
+          "maximum_preclamp_peak": 1.0,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "O": {
+          "maximum_preclamp_peak": 0.9167671349735823,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        }
+      }
+    },
+    {
+      "name": "dark",
+      "samples": 3,
+      "sources": 3,
+      "means": {
+        "X": {
+          "ssim": 0.9600530862814018,
+          "pq": 7.910629590352376,
+          "kl": 0.0011356470737761508,
+          "mr_stft": 0.4243582419379485,
+          "lsd": 6.240037298416449
+        },
+        "S": {
+          "ssim": 0.6410889348112232,
+          "pq": 7.822529474894206,
+          "kl": 0.00048465832757453126,
+          "mr_stft": 0.7695492038563727,
+          "lsd": 13.389289284391486
+        },
+        "O": {
+          "ssim": 0.999998252788041,
+          "pq": 7.890550295511882,
+          "kl": -3.1261948881441036e-08,
+          "mr_stft": 0.3967471951498946,
+          "lsd": 6.494306820618404
+        }
+      },
+      "oracle_minus_s": {
+        "ssim": {
+          "mean": 0.3589093179768179,
+          "samples": 3,
+          "sources": 3,
+          "ci95": [
+            0.3249234613581926,
+            0.3762229462289885
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "pq": {
+          "mean": 0.06802082061767578,
+          "samples": 3,
+          "sources": 3,
+          "ci95": [
+            0.054375648498535156,
+            0.0925908088684082
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "kl": {
+          "mean": -0.0004846895895234127,
+          "samples": 3,
+          "sources": 3,
+          "ci95": [
+            -0.0006966113399471396,
+            -0.0003261036827808539
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "mr_stft": {
+          "mean": -0.3728020087064782,
+          "samples": 3,
+          "sources": 3,
+          "ci95": [
+            -0.6588097764532852,
+            0.016635626470044462
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "lsd": {
+          "mean": -6.894982463773082,
+          "samples": 3,
+          "sources": 3,
+          "ci95": [
+            -9.244126469272285,
+            -5.699860841273472
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        }
+      },
+      "attribute_errors": {
+        "dark": {
+          "means": {
+            "X": 0.06690451233000298,
+            "S": 0.006011437128774941,
+            "O": 2.1942627604775063e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.006011415186147336,
+            "samples": 3,
+            "sources": 3,
+            "ci95": [
+              -0.010133231498740285,
+              -0.00025690865638837543
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        }
+      },
+      "clipping": {
+        "X": {
+          "maximum_preclamp_peak": 0.980010986328125,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "S": {
+          "maximum_preclamp_peak": 1.0,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "O": {
+          "maximum_preclamp_peak": 0.8710220188706462,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        }
+      }
+    },
+    {
+      "name": "warm",
+      "samples": 4,
+      "sources": 4,
+      "means": {
+        "X": {
+          "ssim": 0.9417347130648452,
+          "pq": 7.906289339065552,
+          "kl": 0.006411659618606791,
+          "mr_stft": 0.47395497428013766,
+          "lsd": 4.509233190447311
+        },
+        "S": {
+          "ssim": 0.6707109576732533,
+          "pq": 7.847273230552673,
+          "kl": 0.0004938037600368261,
+          "mr_stft": 0.9106216991426022,
+          "lsd": 14.543773378620152
+        },
+        "O": {
+          "ssim": 0.9999738002517847,
+          "pq": 8.058251857757568,
+          "kl": 1.6004862857244007e-07,
+          "mr_stft": 0.19928937477249026,
+          "lsd": 4.752962668258241
+        }
+      },
+      "oracle_minus_s": {
+        "ssim": {
+          "mean": 0.32926284257853167,
+          "samples": 4,
+          "sources": 4,
+          "ci95": [
+            0.29746375209723824,
+            0.36106193305982515
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "pq": {
+          "mean": 0.21097862720489502,
+          "samples": 4,
+          "sources": 4,
+          "ci95": [
+            0.13688063621520996,
+            0.2850766181945801
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "kl": {
+          "mean": -0.0004936437114082537,
+          "samples": 4,
+          "sources": 4,
+          "ci95": [
+            -0.0007192681033103554,
+            -0.000268019319506152
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "mr_stft": {
+          "mean": -0.711332324370112,
+          "samples": 4,
+          "sources": 4,
+          "ci95": [
+            -0.8782971331033711,
+            -0.48576780106004336
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "lsd": {
+          "mean": -9.790810710361912,
+          "samples": 4,
+          "sources": 4,
+          "ci95": [
+            -12.173528827942192,
+            -7.305953418308099
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        }
+      },
+      "attribute_errors": {
+        "warm": {
+          "means": {
+            "X": 0.4994273886290816,
+            "S": 0.09702798682866313,
+            "O": 0.0008703231925352994
+          },
+          "oracle_minus_s": {
+            "mean": -0.09615766363612784,
+            "samples": 4,
+            "sources": 4,
+            "ci95": [
+              -0.16536221528013792,
+              -0.02695311199211775
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        }
+      },
+      "clipping": {
+        "X": {
+          "maximum_preclamp_peak": 0.989990234375,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "S": {
+          "maximum_preclamp_peak": 1.0,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "O": {
+          "maximum_preclamp_peak": 1.0159096135640238,
+          "mean_out_of_range_fraction": 4.826035610465116e-06,
+          "samples_with_out_of_range": 2
+        }
+      }
+    },
+    {
+      "name": "xband",
+      "samples": 6,
+      "sources": 6,
+      "means": {
+        "X": {
+          "ssim": 0.9195658051132455,
+          "pq": 7.788497130076091,
+          "kl": 0.004312280604305367,
+          "mr_stft": 0.5855124029683111,
+          "lsd": 7.102967483626372
+        },
+        "S": {
+          "ssim": 0.6160981382440397,
+          "pq": 7.902085065841675,
+          "kl": 0.0011854994809255004,
+          "mr_stft": 0.8719785588484831,
+          "lsd": 14.312038166108309
+        },
+        "O": {
+          "ssim": 0.9996510914661639,
+          "pq": 7.937795082728068,
+          "kl": 7.190584688269534e-05,
+          "mr_stft": 0.3924390021188601,
+          "lsd": 5.988109509404491
+        }
+      },
+      "oracle_minus_s": {
+        "ssim": {
+          "mean": 0.38355295322212424,
+          "samples": 6,
+          "sources": 6,
+          "ci95": [
+            0.3436899165780949,
+            0.4206357935034735
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "pq": {
+          "mean": 0.03571001688639323,
+          "samples": 6,
+          "sources": 6,
+          "ci95": [
+            -0.049096266428629555,
+            0.13151192665100098
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "kl": {
+          "mean": -0.001113593634042805,
+          "samples": 6,
+          "sources": 6,
+          "ci95": [
+            -0.0016506156497076317,
+            -0.0006613371244791703
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "mr_stft": {
+          "mean": -0.47953955672962295,
+          "samples": 6,
+          "sources": 6,
+          "ci95": [
+            -0.6705246944351577,
+            -0.24567084410359716
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "lsd": {
+          "mean": -8.323928656703817,
+          "samples": 6,
+          "sources": 6,
+          "ci95": [
+            -11.037916686935125,
+            -5.573157523719035
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        }
+      },
+      "attribute_errors": {
+        "xband": {
+          "means": {
+            "X": 0.14558531991492693,
+            "S": 0.017650175037751997,
+            "O": 6.595252080201137e-05
+          },
+          "oracle_minus_s": {
+            "mean": -0.017584222516949983,
+            "samples": 6,
+            "sources": 6,
+            "ci95": [
+              -0.030465650349584,
+              -0.007706250593212616
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        }
+      },
+      "clipping": {
+        "X": {
+          "maximum_preclamp_peak": 0.999969482421875,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "S": {
+          "maximum_preclamp_peak": 1.0,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "O": {
+          "maximum_preclamp_peak": 0.9446231225518721,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        }
+      }
+    },
+    {
+      "name": "Missing normalization: no",
+      "samples": 9,
+      "sources": 9,
+      "means": {
+        "X": {
+          "ssim": 0.9458945033588301,
+          "pq": 8.011259661780464,
+          "kl": 0.002438925727296414,
+          "mr_stft": 0.3699924075109858,
+          "lsd": 5.090564078134055
+        },
+        "S": {
+          "ssim": 0.6424325013091472,
+          "pq": 7.959097915225559,
+          "kl": 0.0007558618413491382,
+          "mr_stft": 0.8250701847142743,
+          "lsd": 13.557789100401054
+        },
+        "O": {
+          "ssim": 0.9997556580803687,
+          "pq": 8.041489760080973,
+          "kl": 4.7976800628093644e-05,
+          "mr_stft": 0.159341079536442,
+          "lsd": 4.95376682767358
+        }
+      },
+      "oracle_minus_s": {
+        "ssim": {
+          "mean": 0.35732315677122145,
+          "samples": 9,
+          "sources": 9,
+          "ci95": [
+            0.3326892046305455,
+            0.38082455878061255
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "pq": {
+          "mean": 0.0823918448554145,
+          "samples": 9,
+          "sources": 9,
+          "ci95": [
+            -0.012568859259287515,
+            0.18135574393802215
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "kl": {
+          "mean": -0.0007078850407210445,
+          "samples": 9,
+          "sources": 9,
+          "ci95": [
+            -0.0011559649390653448,
+            -0.00042132274439212993
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "mr_stft": {
+          "mean": -0.6657291051778322,
+          "samples": 9,
+          "sources": 9,
+          "ci95": [
+            -0.7651986079846993,
+            -0.5711442963290543
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "lsd": {
+          "mean": -8.604022272727471,
+          "samples": 9,
+          "sources": 9,
+          "ci95": [
+            -10.445831139709027,
+            -6.874080712529632
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        }
+      },
+      "attribute_errors": {
+        "boom": {
+          "means": {
+            "X": 0.10550189042015397,
+            "S": 0.054507984015545574,
+            "O": 8.839576112751324e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.05450789561978445,
+            "samples": 1,
+            "sources": 1,
+            "ci95": null,
+            "ci_status": "NOT_ESTIMATED_SINGLE_SOURCE"
+          }
+        },
+        "bright": {
+          "means": {
+            "X": 0.011993182350375348,
+            "S": 0.006795137034668303,
+            "O": 1.6493211456303225e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.006795120541456846,
+            "samples": 1,
+            "sources": 1,
+            "ci95": null,
+            "ci_status": "NOT_ESTIMATED_SINGLE_SOURCE"
+          }
+        },
+        "dark": {
+          "means": {
+            "X": 0.01492171014293503,
+            "S": 0.0039505152644853615,
+            "O": 8.234634500052084e-09
+          },
+          "oracle_minus_s": {
+            "mean": -0.003950507029850862,
+            "samples": 2,
+            "sources": 2,
+            "ci95": [
+              -0.007644105403313348,
+              -0.00025690865638837543
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        },
+        "warm": {
+          "means": {
+            "X": 0.3998150550275044,
+            "S": 0.028693656192324613,
+            "O": 0.0017405442002068616
+          },
+          "oracle_minus_s": {
+            "mean": -0.02695311199211775,
+            "samples": 2,
+            "sources": 2,
+            "ci95": [
+              -0.04750162017650128,
+              -0.0064046038077342216
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        },
+        "xband": {
+          "means": {
+            "X": 0.16504189551659876,
+            "S": 0.010841537975449808,
+            "O": 0.00013190469619258258
+          },
+          "oracle_minus_s": {
+            "mean": -0.010709633279257225,
+            "samples": 3,
+            "sources": 3,
+            "ci95": [
+              -0.023530565088377697,
+              -0.002493921203547411
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        }
+      },
+      "clipping": {
+        "X": {
+          "maximum_preclamp_peak": 0.97528076171875,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "S": {
+          "maximum_preclamp_peak": 1.0,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "O": {
+          "maximum_preclamp_peak": 1.0159096135640238,
+          "mean_out_of_range_fraction": 2.144904715762274e-06,
+          "samples_with_out_of_range": 2
+        }
+      }
+    },
+    {
+      "name": "Missing normalization: yes",
+      "samples": 12,
+      "sources": 12,
+      "means": {
+        "X": {
+          "ssim": 0.9504149501946196,
+          "pq": 7.807131210962932,
+          "kl": 0.003521491681264403,
+          "mr_stft": 0.540592644277918,
+          "lsd": 6.639485846673703
+        },
+        "S": {
+          "ssim": 0.6412195490537697,
+          "pq": 7.884966333707173,
+          "kl": 0.0005563731489625449,
+          "mr_stft": 0.8268341325191989,
+          "lsd": 14.110063095167968
+        },
+        "O": {
+          "ssim": 0.9999836999083226,
+          "pq": 7.9607789516448975,
+          "kl": 3.5945975144594894e-07,
+          "mr_stft": 0.43179393078792755,
+          "lsd": 6.433729981051464
+        }
+      },
+      "oracle_minus_s": {
+        "ssim": {
+          "mean": 0.35876415085455277,
+          "samples": 12,
+          "sources": 12,
+          "ci95": [
+            0.32504231891776414,
+            0.3937135598170973
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "pq": {
+          "mean": 0.0758126179377238,
+          "samples": 12,
+          "sources": 12,
+          "ci95": [
+            0.01002109448115031,
+            0.14431981046994527
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "kl": {
+          "mean": -0.000556013689211099,
+          "samples": 12,
+          "sources": 12,
+          "ci95": [
+            -0.0007626624043380511,
+            -0.00037000508220721436
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "mr_stft": {
+          "mean": -0.39504020173127136,
+          "samples": 12,
+          "sources": 12,
+          "ci95": [
+            -0.5098951329072465,
+            -0.2681880779488368
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        },
+        "lsd": {
+          "mean": -7.676333114116507,
+          "samples": 12,
+          "sources": 12,
+          "ci95": [
+            -9.111499463287325,
+            -6.303866716203723
+          ],
+          "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+        }
+      },
+      "attribute_errors": {
+        "airy": {
+          "means": {
+            "X": 0.004707410131392852,
+            "S": 0.004001107796546058,
+            "O": 2.5085316848055816e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.00400108271122921,
+            "samples": 1,
+            "sources": 1,
+            "ci95": null,
+            "ci_status": "NOT_ESTIMATED_SINGLE_SOURCE"
+          }
+        },
+        "boom": {
+          "means": {
+            "X": 0.3271277018063031,
+            "S": 0.0675085958447964,
+            "O": 3.754286420631914e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.0675085583019322,
+            "samples": 2,
+            "sources": 2,
+            "ci95": [
+              -0.11011467736252911,
+              -0.024902439241335284
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        },
+        "bright": {
+          "means": {
+            "X": 0.008893906073383586,
+            "S": 0.004936369998397534,
+            "O": 6.208334389359975e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.0049363079150536405,
+            "samples": 3,
+            "sources": 3,
+            "ci95": [
+              -0.011625183860306594,
+              -0.0012523402299836634
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        },
+        "dark": {
+          "means": {
+            "X": 0.1708701167041389,
+            "S": 0.010133280857354099,
+            "O": 4.935861381422102e-08
+          },
+          "oracle_minus_s": {
+            "mean": -0.010133231498740285,
+            "samples": 1,
+            "sources": 1,
+            "ci95": null,
+            "ci_status": "NOT_ESTIMATED_SINGLE_SOURCE"
+          }
+        },
+        "warm": {
+          "means": {
+            "X": 0.5990397222306587,
+            "S": 0.16536231746500166,
+            "O": 1.0218486373725355e-07
+          },
+          "oracle_minus_s": {
+            "mean": -0.16536221528013792,
+            "samples": 2,
+            "sources": 2,
+            "ci95": [
+              -0.20222466270886408,
+              -0.12849976785141176
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        },
+        "xband": {
+          "means": {
+            "X": 0.12612874431325513,
+            "S": 0.024458812100054184,
+            "O": 3.454114401909199e-10
+          },
+          "oracle_minus_s": {
+            "mean": -0.024458811754642745,
+            "samples": 3,
+            "sources": 3,
+            "ci95": [
+              -0.04694490469464363,
+              -0.01232420937934886
+            ],
+            "ci_status": "POINTWISE_EXPLORATORY_SOURCE_BOOTSTRAP"
+          }
+        }
+      },
+      "clipping": {
+        "X": {
+          "maximum_preclamp_peak": 0.999969482421875,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "S": {
+          "maximum_preclamp_peak": 1.0,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        },
+        "O": {
+          "maximum_preclamp_peak": 0.9633244309550747,
+          "mean_out_of_range_fraction": 0.0,
+          "samples_with_out_of_range": 0
+        }
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "sample_id": "1516185_deg2",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1544697_deg3",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1936136_deg1",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "632410_deg4",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1937073_deg4",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1606051_deg4",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "26325_deg1",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1155340_deg2",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1528570_deg1",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1458848_deg2",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1689841_deg2",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1322093_deg1",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1070672_deg2",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1640100_deg4",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1689626_deg2",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1559122_deg3",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1361099_deg1",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1507582_deg3",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "2067814_deg3",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1987830_deg1",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1879522_deg3",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1891022_deg2",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1446052_deg3",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1745750_deg4",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1832901_deg2",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "2058351_deg4",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1558414_deg2",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "2207238_deg1",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1282930_deg4",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1388733_deg4",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "160495_deg3",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1715128_deg1",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1901991_deg4",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "150207_deg4",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "2214473_deg2",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1806770_deg3",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "131448_deg1",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1329630_deg4",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1857331_deg3",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1843852_deg1",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1717201_deg3",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1332993_deg3",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    },
+    {
+      "sample_id": "1222343_deg1",
+      "reason": "IR unavailable, nonlinear/stateful effect, or inverse has unit-circle zeros; no substitute fitted."
+    }
+  ],
+  "calls": {
+    "new_scalar_pq": 29,
+    "reused_scalar_pq": 34,
+    "supplementary": 63,
+    "controls": 1
+  },
+  "inputs": [
+    {
+      "path": "outputs/v16_20261108T162135Z/c-partial-oracle-plan/plan.json",
+      "sha256": "e4a6a235d510c9146fd5bb78d33a859b4d562980b13eb43e05abf1c874050297"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/c-partial-oracle-runtime-repair/result.json",
+      "sha256": "b7ccafd5dc1e191b4cab6eb7dcad60e5907715bd4b1c57833d2674c0120fa8a5"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/c-partial-oracle-runtime-repair/baseline-control-result.json",
+      "sha256": "f33b611719a0df4e56975a5293d0dd3b6f0daa7f4e64640ad8de7c400aab60a1"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/c-partial-oracle-runtime-repair/runtime.json",
+      "sha256": "c588a4442e2a6e242c4705e952978ff9914c6e321ba769a82f2f56b7c269e19a"
+    }
+  ],
+  "control": {
+    "utc": "2026-11-09T01:44:09.671845+00:00",
+    "status": "PASS",
+    "maximum_absolute_error": 0.0,
+    "original": {
+      "errors": {
+        "warm": 0.5452911838581811
+      },
+      "kl": 0.0072006601840257645,
+      "pq": 7.892235279083252,
+      "ssim": 0.948231046927416
+    },
+    "repeated": {
+      "ssim": 0.948231046927416,
+      "pq": 7.892235279083252,
+      "kl": 0.0072006601840257645,
+      "errors": {
+        "warm": 0.5452911838581811
+      }
+    }
+  },
+  "samples": 21,
+  "sources": 21,
+  "claim": "validation-only true-parameter partial EQ diagnostic",
+  "new_metrics": 0,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261109
+}

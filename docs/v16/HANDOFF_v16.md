@@ -1,73 +1,75 @@
-# v16 handoff — allocation guard reviewed; continue original B1 studies
+# v16 handoff — oracle measured; concurrent validation scan repaired
 
-Semantic checkpoint 2026-11-09T01:30:40.749944+00:00. Work until 2026-11-09 13:00Z or root STOP.
-Branch research-v5-panel, PR4 open/draft; private repository verified by connector.
-The KL/PQ/lag amendment is explicitly authorized. Do not ask permission again.
-Preserve139 KL mismatches,4 PQ mismatches,387 lag flags and all seven criteria.
+Semantic checkpoint 2026-11-09T01:53:47.453786+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Branch research-v5-panel; private PR4 remains open/draft. The user explicitly approved
+KL/PQ/lag amendments; do not ask again. Retain139 KL,4 PQ mismatches,387 lag flags,
+all original audio and all seven scientific criteria. This is not Final Z.
 
 ## Verified
 
-Fixed PID68544 preserved, 178/1400 durable samples at this checkpoint.
-Original validation study: 9 slots, {'FAIL': 2, 'COMPLETE': 6, 'INTENT': 1}; failures0/4 remain counted.
-Pending-only PID85277 completed slot7 and erroneously allocated slot8. Preserve
-slot8 and its results. This is an invocation-bound deviation, not an excess of
-the total150/per-fold30 budgets. No sampler reset or test-dependent selection.
-See OPERATIONAL_DEVIATIONS.md and pending-allocation-deviation/.
+Fixed PID68544 remains running with 221/1400 durable sample receipts.
+Original validation now has 13 allocated slots: {'FAIL': 2, 'COMPLETE': 10, 'INTENT': 1}.
+Its former PID96837 stopped at01:44Z when a fixed writer removed a redundant
+`.float.npy.gz.pending` hardlink between directory listing and stat. Slot10's
+232 per-file scalar/PQ receipts were complete (58 fitting examples); no new
+ambiguous call existed. Two original failed slots0/4 and their ambiguous intents
+remain preserved. The new one-use continuation PID3761 reused pending slot10,
+completed it, and advanced to slot11 without resetting the sampler or studies.
+It may allocate at most139 new slots from the original11, bounded at150 total
+and30 per fold. Nine hardlink/accounting controls PASS. The adapter charges the
+surviving published inode once, refusing missing ordinary/validation files and
+symlinks. Original numerical bindings, storage caps and15GiB headroom unchanged.
+See WS5_CONCURRENT_RENAME_RECOVERY.md and validation-rename-preflight/.
 
-Prospective bounded_runner clamps the inherited per-call allowance against the
-remaining invocation allowance before any new slot.11 synthetic journal controls
-PASS, including pending-only, failed-slot counting and stored-result recovery.
-New one-use continue_validation_bounded.py keeps every original source/binding,
-sampler, scorer and budget. It accepts only the diagnosed completed9-slot state,
-checks both historical ambiguous calls unchanged and refuses any new ambiguity,
-then permits at most141 new slots. Its7 metadata preflight controls PASS. The
-initial fixture-format FAIL is retained with launch-source bytes; corrected
-fixture uses JSONL, with no real metrics or trial allocations from these tests.
-No live pinned controller source was edited. No duplicate controller launched.
+C partial EQ oracle completed21/21 official-val sources, six EQ labels. Known
+upstream filter coefficients only; no clean-fitted gain/lag/DC or test audio.
+All-eligible mel-SSIM X/S/O=0.948478/0.641739/0.999886. O−S=+0.358147,
+95% source-bootstrap CI[+0.336202,+0.380134]. PQ O−S=+0.078632,
+CI[+0.022898,+0.135314]. MR-STFT O=0.315028 and LSD O=5.799460 remain
+nonzero;12 cases have an unrecorded normalization branch. Two have out-of-range
+oracle samples. These are pointwise exploratory true-parameter diagnostic
+results, not a deployable method, B1 win or general all-effects result. The first
+oracle dispatch failed before metrics in the controller-only environment; the
+separate repaired attempt used the pinned model environment and exact baseline
+repeat control. All receipts retained. C_ORACLE_PILOT.md contains every group,
+attribute error and clipping statistic. Six bootstrap controls PASS.
 
-Selected-test/lag report adapters already reviewed (selected statistics25/25,
-rules25/25, lag26/26); original1400 and150-slot prerequisites still apply.
-Real B1-0 listening kit delivered:24 main+2 training and7 separate previously
-heard test items,217 WAVs,8 VI/EN configs,228 browser checks. No human sessions.
-Research15 new full texts/11recent; rubric14/21 FAIL. No learned pilot recommended.
-D1 at7e97845e unchanged; ledger35.495520382 encumbered T4h; no new GPU use.
+Paper method/fidelity sections now state the active amendment, current val72
+coverage and pending full results. Original equations, historical numbers and
+Related Work are unchanged; review.json refreshed with source checks.
+B1-0 listening kit remains delivered:24 main+2 training plus7 exploratory,
+217 WAVs,8 VI/EN configs,228 browser checks; no human sessions.
+Reading requirement15 new full texts/11recent; scientific direction rubric14/21
+FAIL remains; no learned training recommended. D1 at7e97845e unchanged.
+Ledger35.495520382 encumbered T4h; no new GPU use in this continuation.
 
 ## Assumed / pending
 
-No complete fixed analysis, validation selection/importance, frozen selection,
-selected test or scientific B1 verdict. Val72 has64sources,12labels, EQ/Dynamics
-only. Unseen routes retain S. No completion-time promise. Preserve whole-study
-storage constraints and15GiB headroom. Prior historical deviations remain.
+No complete fixed B1 analysis, final150-slot validation selection/importance,
+FROZEN_SELECTION, selected test or scientific B1 verdict. Val72 contains64
+sources and12labels restricted to EQ/Dynamics; unseen/ambiguous routes retain S.
+No measured completion-time guarantee. Historical cadence/path deviations remain.
 
 ## Exact next steps
 
-1. Observe PID85277/slot8. Expected underlying attempt PARTIAL with9 allocated,
-   7complete,2failed,0pending, then wrapper FAIL on its original8-slot assertion.
-   Do not call this a failed metric or replace slot8. If this exact state holds,
-   launch committed continue_validation_bounded.py once using
-   .qa/v16-metrics311/bin/python; write a dispatch intent first. Its preflight
-   rejects anything else. Keep fixed PID68544 running. No blind retries.
-2. After150 slots resolve, inspect selection/importance; a nonpositive/infeasible
-   outcome is negative selection, no freeze. Otherwise retain validation, commit,
-   freeze/commit, then one selected test pass after original fixed1400 completes.
-3. After1400 fixed samples, run full official analysis, durable group recovery,
-   unchanged4600-slot Holm family and387-flag strata. Selected family2300 slots
-   is separate. Show every comparator/group and seven criteria; no tuning on test.
-4. While core waits, continue bounded validation-only C-oracle/paper work. No
-   learned-scale work without research support. User recruits listeners; no contact.
-5. STOP before launches/every15min; semantic handoff/commit/push<=60min, PR body
-   only. At13:00Z perform honest FinalZ, A1–A20 and line-by-line backlog review.
+1. Observe fixed PID68544 and rename-continuation PID3761, plus its model child.
+   Read validation-rename-dispatch/dispatch.json and local-only/validation-rename-dispatch/controller.log.
+   Do not launch duplicates. On a new failure diagnose its receipts; never replay
+   an ambiguous metric or replace a failed slot.
+2. After150 original slots resolve, inspect selection/importance. If final
+   NO_NONTRIVIAL_SELECTION, report it and do not freeze. Otherwise retain exact
+   selected validation artifacts, commit their metadata/runtime/importance, create
+   and commit FROZEN_SELECTION_v16.json, then one selected test pass only after
+   the original fixed1400 campaign completes. See WS5_SELECTED_TEST_EXECUTION.md.
+3. After fixed1400 scores complete, run b1_official_analysis.py in the existing
+   statistical environment, preserving the4600-slot Holm family and23 groups.
+   Review plot/report, recover durable groups if interrupted, run387-flag strata.
+   The selected family2300 slots stays separate; no joint-family claim.
+4. C pilot is complete. Use its explicit scope/level limitations in the roadmap;
+   do not turn its true parameters into a deployable-method claim. Preserve the
+   primary B1 priority. Paper status review is complete; no new source reading
+   or efficacy claim was added. User recruits listeners; no contact by agent.
+5. Check STOP before launches/every15min. Semantic handoff+commit/push<=60min,
+   update PR4 body only. At13:00Z do honest FinalZ A1–A20 and line-by-line backlog.
 
-Resume from this handoff and promptv16. Active execution; not FinalZ.
-
-## Continuation ready at 2026-11-09T01:35:04.382456+00:00
-
-Slot8 has completed:9allocated,7complete,2failed,0pending. Its historical wrapper
-then raised the anticipated invocation-bound assertion. Original ambiguous calls
-remain unchanged; fixed PID68544 is preserved with187 durable samples.
-Conservative storage fast path passed13controls and a read-only runtime audit:
-0.097–0.102s versus2.28–2.81s per proof;1,324,709,824 additional bytes reserved.
-See CONSERVATIVE_STORAGE_FASTPATH.md. Original numeric/budget bindings unchanged.
-This checkpoint commits before dispatching continue_validation_bounded.py once.
-Check bounded-validation-dispatch/dispatch.json and its local-only/controller.log
-for the actual PID/status; do not launch a duplicate. Remaining study slots141.
+Resume from this handoff and promptv16; preserve the current processes and receipts.

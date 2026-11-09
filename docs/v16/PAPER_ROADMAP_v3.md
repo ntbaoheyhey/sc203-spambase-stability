@@ -1,12 +1,12 @@
 # Paper roadmap v3 — conditional on the B1 evidence
 
-Updated 2026-11-09T01:21:07.393668+00:00. This is a work plan, not a completed-paper or acceptance claim. D1 is already pushed at `7e97845e`; the four-page PDF and its review receipts remain unchanged. Work continues until 2026-11-09 13:00Z unless a real root STOP is present.
+Updated 2026-11-09T01:50:49.831940+00:00. This is a work plan, not a completed-paper or acceptance claim. D1 is already pushed at `7e97845e`; the four-page PDF and its review receipts remain unchanged. Work continues until 2026-11-09 13:00Z unless a real root STOP is present.
 
 ## Verified starting point
 
 Run1400 is the main checkpoint reproduction; R2-alt474 is the device/pipeline control. All 5,600 run1400 WAVs are verified. Fifteen new full-text sources satisfy the reading requirement; B1's direction rubric remains 14/21. The explicit KL/PQ/lag amendment is active; no repeat permission is needed. Original external-parity and lag failures remain disclosed.
 
-The fixed B1 campaign has 162/1,400 durable samples. The original validation study has 8 allocated slots ({'FAIL': 2, 'COMPLETE': 5, 'INTENT': 1}); its pending-only continuation retains the original trial and sampler. Complete selection, importance, freeze and selected-test scoring remain pending. There is no scientific B1 win yet.
+The fixed B1 campaign has 215/1,400 durable samples. The original validation study has 12 allocated slots ({'FAIL': 2, 'COMPLETE': 9, 'INTENT': 1}); its diagnosed hardlink-rename recovery preserves the original trial, all232 pending-slot scores and sampler. Complete selection, importance, freeze and selected-test scoring remain pending. There is no scientific B1 win yet.
 
 The selection cache contains 72 examples from 64 distinct official-val sources after the verified eight-example extension. Twelve target labels are observed, still restricted to EQ/Dynamics. Sparse groups and unsupported routes remain limitations; unseen routes retain S. No test source fills this gap. The real B1 listening kit has passed audio and browser QA; no human sessions have occurred.
 
@@ -18,7 +18,7 @@ The selection cache contains 72 examples from 64 distinct official-val sources a
 | Fixed B1 experiment | B1-0/B1-C, all comparators, full breakdowns, source CIs, Holm, PQ/FAD and target guard | Authorized amended protocol active; complete original campaign pending | No new inference GPU needed; metric runtime unmeasured |
 | Validation selection | Source 5-fold CV, Optuna at most 150 total trials across 5 seeds, fANOVA/PED-ANOVA | Original val-only study running; complete all original slots before selection | Existing val cache; no automatic extra T4 launch |
 | Single selected test | Committed FROZEN_SELECTION_v16 then one full test score | Only after a validation-selected configuration exists | No test-driven changes or retries of configurations |
-| C partial oracle | Known stable-EQ inverse with normalization limitations, official val only | Core waiting; evaluator gate permits scoring; predefine exclusions/level assumptions | CPU; no claim of full oracle from incomplete metadata |
+| C partial oracle | Complete21-source true-parameter EQ diagnostic; SSIM O−S+0.35815, PQ+0.07863 with source intervals | All predeclared labels and normalization strata reported; full-level inverse remains incomplete | No new GPU; no blind/deployable method claim |
 | B1-learned pilot | At most 5M parameters; official train; test ideal-latent/real-S mismatch on val | Core done/waiting, research recommendation supports training and all gates permit | F4 authorizes at most 2 extra T4-h on lquangnhtt; ledger/intent first |
 | B2 | Design completed; training conditional on B1-learned beating B1 on val | No B2 training under the current evidence | 266,400-parameter adapter proposal; memory estimates are not measured feasibility |
 | Listening | B1-0 condition, hidden reference/anchor/X/S, artifacts and transient questions, loudness/hash QA | Delivered with B1-0; human usability/pilot still pending | User recruits; no contact by agent |
