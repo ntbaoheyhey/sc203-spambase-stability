@@ -1,14 +1,14 @@
 # v16 handoff — scoring active; Final Z checklist prepared
 
-Semantic checkpoint 2026-11-09T03:19:37.479905+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T04:03:52.572442+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch research-v5-panel; private PR4 remains open/draft. The user explicitly approved
 KL/PQ/lag amendments; do not ask again. Retain139 KL,4 PQ mismatches,387 lag flags,
 all original audio and all seven scientific criteria. This is not Final Z.
 
 ## Verified
 
-Fixed PID68544 remains running with 371/1400 durable sample receipts.
-Original validation now has 30 allocated slots: {'FAIL': 2, 'COMPLETE': 28}.
+Fixed PID68544 remains running with 447/1400 durable sample receipts.
+Original validation now has 39 allocated slots: {'FAIL': 2, 'COMPLETE': 36, 'INTENT': 1}.
 Its former PID96837 stopped at01:44Z when a fixed writer removed a redundant
 `.float.npy.gz.pending` hardlink between directory listing and stat. Slot10's
 232 per-file scalar/PQ receipts were complete (58 fitting examples); no new

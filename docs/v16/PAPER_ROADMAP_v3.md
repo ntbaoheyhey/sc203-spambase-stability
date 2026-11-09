@@ -1,12 +1,12 @@
 # Paper roadmap v3 — conditional on the B1 evidence
 
-Updated 2026-11-09T03:19:37.479905+00:00. This is a work plan, not a completed-paper or acceptance claim. D1 is already pushed at `7e97845e`; the four-page PDF and its review receipts remain unchanged. Work continues until 2026-11-09 13:00Z unless a real root STOP is present.
+Updated 2026-11-09T04:03:52.572442+00:00. This is a work plan, not a completed-paper or acceptance claim. D1 is already pushed at `7e97845e`; the four-page PDF and its review receipts remain unchanged. Work continues until 2026-11-09 13:00Z unless a real root STOP is present.
 
 ## Verified starting point
 
 Run1400 is the main checkpoint reproduction; R2-alt474 is the device/pipeline control. All 5,600 run1400 WAVs are verified. Fifteen new full-text sources satisfy the reading requirement; B1's direction rubric remains 14/21. The explicit KL/PQ/lag amendment is active; no repeat permission is needed. Original external-parity and lag failures remain disclosed.
 
-The fixed B1 campaign has 371/1,400 durable samples. The original validation study has 30 allocated slots ({'FAIL': 2, 'COMPLETE': 28}); its diagnosed hardlink-rename recovery preserves the original trial, all232 pending-slot scores and sampler. Complete selection, importance, freeze and selected-test scoring remain pending. There is no scientific B1 win yet.
+The fixed B1 campaign has 447/1,400 durable samples. The original validation study has 39 allocated slots ({'FAIL': 2, 'COMPLETE': 36, 'INTENT': 1}); its diagnosed hardlink-rename recovery preserves the original trial, all232 pending-slot scores and sampler. Complete selection, importance, freeze and selected-test scoring remain pending. There is no scientific B1 win yet.
 
 The selection cache contains 72 examples from 64 distinct official-val sources after the verified eight-example extension. Twelve target labels are observed, still restricted to EQ/Dynamics. Sparse groups and unsupported routes remain limitations; unseen routes retain S. No test source fills this gap. The real B1 listening kit has passed audio and browser QA; no human sessions have occurred.
 
