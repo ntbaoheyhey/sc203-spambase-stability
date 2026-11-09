@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T06:00:05.895052+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T06:41:27.841219+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,8 +8,8 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 629/1400 durable sample receipts.
-Original validation now has 61 allocated slots: {'FAIL': 2, 'COMPLETE': 58, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 705/1400 durable sample receipts.
+Original validation now has 73 allocated slots: {'FAIL': 2, 'COMPLETE': 70, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
 Progress observations use metadata only; they do not inspect partial B1
@@ -17,22 +17,43 @@ metric values or make a scientific decision. Read per-fold allocations from
 the latest progress checkpoint intent. Both original failed slots remain
 charged to the 150-slot budget.
 
-Observation: `outputs/v16_20261108T162135Z/campaign-observation-validation-stage-0600/result.json`.
-The UTC inside a receipt is authoritative; its human-readable label is not a
-timestamp. At 05:59:46Z the fixed count was 629 and validation had allocated
-61 slots (58 complete, two historical failures, one pending). Fixed rates over
-the last 15/30/60 minutes were 108/106/89 samples per hour. This projects
-7.14–8.66 more scoring hours, excluding statistics,
-verification and review. The longer windows contain the storage interruption.
+Observation: `outputs/v16_20261108T162135Z/campaign-observation-continuation-0640/result.json`.
+At 06:39:45Z, fixed completion was 702/1400 and validation had allocated
+73 slots (70 complete, two historical failures, one pending), with fold
+allocations [30, 30, 13, 0, 0]. The 15/30/60-minute fixed rates were
+108/110/108 samples per hour, projecting 6.35–6.46 additional scoring hours,
+excluding statistics, verification, visual review and any selected test.
 There is no completion guarantee by 13:00Z; see REPORTING_CAPACITY.md.
 
-The metadata observer now counts validation metric files and outer/final-stage
-markers, without loading their score values or changing either active scorer.
-At that observation, 7,141 metric result files and seals existed; outer-fold
-results 0 and 1 existed and fold 2 had begun. Three intents lacked results:
-this includes the two preserved historical ambiguities and current work, not
-three newly failed trials. File existence is operational progress, not verified
-scientific completion. Snapshots across workers are not atomic.
+Metadata observations found 8,446 validation metric results/seals, two completed
+outer-fold results and recent writes. Three intents without results include
+both preserved historical ambiguities and current work; they are not three
+new failures. This is operational evidence, not a scientific verdict.
+Free space was 105.59 GiB. Snapshots across workers are not atomic.
+
+### Newly diagnosed final-validation blocker and prepared recovery
+
+Metadata-only audit at 06:36Z proves the final fixed-union comparison will
+encounter the retained ambiguous metric requests from original failed slots
+0 and 4. The current runner correctly refuses repetitions but propagates that
+refusal instead of recording candidate unavailability. No new active failure
+has occurred. See WS5_FINAL_AVAILABILITY.md and validation-final-availability-audit/.
+
+The separate adapter preserves both failed slots and every sampled candidate,
+records exact known lost requests as UNAVAILABLE during final comparison only,
+and leaves unknown errors fatal. Fourteen generated metadata tests pass,
+including the original final comparison with 150 allocated slots, unchanged
+journal/failure counts and cache reuse. The entrypoint refuses the currently
+active controller and creates no continuation. No active pinned source or
+process changed; no metric, trial or GPU hour was added.
+
+After all 150 original slots and five outer evaluations finish, if the existing
+controller actually stops with that exact ambiguity refusal, inspect its receipt
+then use the committed resume_validation_final_availability.py in the controller
+environment. It refuses other failures, new lost calls, incomplete trials,
+a prior selection/freeze or a changed binding; it cannot allocate any trial.
+Do not launch it while the current controller runs. Selection must disclose
+unavailable candidates and preserve the recovery provenance before freezing.
 
 ### Storage and preserved recovery history
 
@@ -127,8 +148,10 @@ historical compliance. Current repository privacy/draft status is verified.
    under local-only/. Do not duplicate them. Use observe_campaign_progress.py
    with a unique --label for a durable metadata-only snapshot. Check STOP before
    launches/every 15 min. New failures require receipt diagnosis, not blind retry.
-2. After 150 original slots resolve, await the complete outer/final comparison
-   and importance. If NO_NONTRIVIAL_SELECTION, report it without a freeze.
+2. After 150 original slots resolve, await all five outer results and diagnose
+   the expected final-union lost-call refusal as described above; do not retry
+   ambiguous metrics. Complete the final comparison and importance using only
+   the reviewed, receipt-bound continuation when its prerequisites hold. If NO_NONTRIVIAL_SELECTION, report it without a freeze.
    Otherwise retain exact selected validation artifacts, commit their metadata,
    runtime and importance, then create and commit FROZEN_SELECTION_v16.json.
    Only then one selected-test pass, after fixed 1,400 completes. See

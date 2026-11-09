@@ -1,6 +1,6 @@
 # WS5 implementation and ongoing official selection
 
-Current 2026-11-09T06:00:05.895052+00:00: original selection continues; 61 slots allocated, states {'FAIL': 2, 'COMPLETE': 58, 'INTENT': 1}. Slot10 reused all232 completed scalar/PQ receipts; no new ambiguous metric exists. All150 original slots must resolve before selection/importance. See WS5_CONCURRENT_RENAME_RECOVERY.md. Earlier paragraphs below are historical implementation checkpoints.
+Current 2026-11-09T06:41:27.841219+00:00: original selection continues; 73 slots allocated, states {'FAIL': 2, 'COMPLETE': 70, 'INTENT': 1}. Slot10 reused all232 completed scalar/PQ receipts; no new ambiguous metric exists. All150 original slots must resolve before selection/importance. See WS5_CONCURRENT_RENAME_RECOVERY.md. Earlier paragraphs below are historical implementation checkpoints.
 
 The search specification remains `WS5_PROSPECTIVE_SELECTION.md`. `scripts/v16/b1_selection_transform.py` now implements its waveform transform, independently of Optuna, route fitting or test scoring. Every official-validation call still requires the original Step0/parity gate. The public selection transform rejects official-test scope. No trial or frozen configuration exists.
 
@@ -60,3 +60,10 @@ The original official study remains active. Reviewed selected validation retenti
 committed freeze and one-pass test adapters now have metadata-lineage and generated
 transfer controls; see WS5_SELECTED_TEST_EXECUTION.md. No complete real selection,
 freeze or selected-test score exists. Original scientific criteria stay intact.
+
+
+Final-stage availability audit at 06:36Z: the retained lost calls from slots 0/4
+would stop the fixed-union comparison. A separate receipt-bound continuation is
+prepared and passed 14 generated controls plus active-controller refusal. It is
+not installed in the live study. See WS5_FINAL_AVAILABILITY.md; report unavailable
+candidates without interpreting missing scores as poor performance.

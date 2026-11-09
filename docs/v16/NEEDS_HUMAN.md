@@ -1,5 +1,19 @@
 # Việc cần con người v16
 
+## Trạng thái hiện tại
+
+Không còn câu hỏi xin quyền nào chặn B1. Người dùng đã đồng ý bản sửa
+KL/PQ/lag; tiếp tục hai lượt chấm hiện hữu theo
+`GATE_AMENDMENT_AUTHORIZED.md`, không hỏi lại. Các đoạn chờ quyền bên dưới
+là lịch sử trước khi được đồng ý, không phải trạng thái đang chờ.
+
+Bộ nghe có B1 đã hoàn tất kiểm tra kỹ thuật; cách chạy nằm trong
+`listening_kit/OPERATOR.md`. Người dùng tự tuyển người và tổ chức nghe khi
+thuận tiện. Chưa có kết quả nghe từ con người; việc này không chặn lượt
+chấm B1 hoặc lựa chọn tham số trên official validation đang chạy.
+
+## Thông tin đầu vào và lịch sử
+
 - Người dùng tự tổ chức nghe và tuyển người; không liên hệ ai từ phiên này.
 - JOIN / LEVEL_EXPORT / CLIP_AUDIT_V2 không khả dụng; không yêu cầu lại.
 - PRE-COMP không tồn tại; thí nghiệm teammate là post-hoc VRG. F5=NO; tự chuẩn bị official-val.
