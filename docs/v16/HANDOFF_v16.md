@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T06:41:27.841219+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T06:53:58.588784+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,8 +8,8 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 705/1400 durable sample receipts.
-Original validation now has 73 allocated slots: {'FAIL': 2, 'COMPLETE': 70, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 726/1400 durable sample receipts.
+Original validation now has 76 allocated slots: {'FAIL': 2, 'COMPLETE': 73, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
 Progress observations use metadata only; they do not inspect partial B1
@@ -17,19 +17,25 @@ metric values or make a scientific decision. Read per-fold allocations from
 the latest progress checkpoint intent. Both original failed slots remain
 charged to the 150-slot budget.
 
-Observation: `outputs/v16_20261108T162135Z/campaign-observation-continuation-0640/result.json`.
-At 06:39:45Z, fixed completion was 702/1400 and validation had allocated
-73 slots (70 complete, two historical failures, one pending), with fold
-allocations [30, 30, 13, 0, 0]. The 15/30/60-minute fixed rates were
-108/110/108 samples per hour, projecting 6.35–6.46 additional scoring hours,
+Observation: `outputs/v16_20261108T162135Z/campaign-observation-resume-before-checkpoint-0656/result.json`.
+At 06:53:39Z, fixed completion was 725/1400 and validation had allocated
+76 slots (73 complete, two historical failures, one pending), with fold
+allocations [30, 30, 16, 0, 0]. The 15/30/60-minute fixed rates were
+100/106/108 samples per hour, projecting 6.25–6.75 additional scoring hours,
 excluding statistics, verification, visual review and any selected test.
 There is no completion guarantee by 13:00Z; see REPORTING_CAPACITY.md.
 
-Metadata observations found 8,446 validation metric results/seals, two completed
+Metadata observations found 8,851 validation metric results/seals, two completed
 outer-fold results and recent writes. Three intents without results include
 both preserved historical ambiguities and current work; they are not three
 new failures. This is operational evidence, not a scientific verdict.
-Free space was 105.59 GiB. Snapshots across workers are not atomic.
+Free space was 102.43 GiB. Snapshots across workers are not atomic.
+
+This resume verified the private repository and remote branch at 64522f30.
+The GitHub connector's PR read lost transport; the read-only CLI fallback
+confirmed PR4 OPEN and draft on research-v5-panel. The checkpoint writer now
+includes the prepared final-validation availability adapter in the PR body.
+Only reporting text changed; no active scorer, trial allocation or runtime did.
 
 ### Newly diagnosed final-validation blocker and prepared recovery
 
