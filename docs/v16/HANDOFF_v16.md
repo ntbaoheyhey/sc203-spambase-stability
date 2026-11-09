@@ -1,14 +1,14 @@
-# v16 handoff — parallel statistics verified; scoring continues
+# v16 handoff — scoring active; Final Z checklist prepared
 
-Semantic checkpoint 2026-11-09T02:27:42.962669+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T02:35:38.577403+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch research-v5-panel; private PR4 remains open/draft. The user explicitly approved
 KL/PQ/lag amendments; do not ask again. Retain139 KL,4 PQ mismatches,387 lag flags,
 all original audio and all seven scientific criteria. This is not Final Z.
 
 ## Verified
 
-Fixed PID68544 remains running with 283/1400 durable sample receipts.
-Original validation now has 20 allocated slots: {'FAIL': 2, 'COMPLETE': 17, 'INTENT': 1}.
+Fixed PID68544 remains running with 295/1400 durable sample receipts.
+Original validation now has 22 allocated slots: {'FAIL': 2, 'COMPLETE': 19, 'INTENT': 1}.
 Its former PID96837 stopped at01:44Z when a fixed writer removed a redundant
 `.float.npy.gz.pending` hardlink between directory listing and stat. Slot10's
 232 per-file scalar/PQ receipts were complete (58 fitting examples); no new
@@ -71,6 +71,16 @@ validation audio scoring use NumPy1.26.4/SciPy1.14.1/Torch2.8.0, matching
 the reporting environment. NumPy2.1.3 belongs to the separate controller
 test environment. See reporting-runtime-identity/result.json; no live
 runtime or metric result changed.
+
+A resumed read-only observation at02:35Z found294 fixed completions and21
+validation allocations (18complete,2failed,1pending). The recent-hour rate
+was107fixed samples/hour; scoring alone projects another10.3hours if that rate
+persists. This is not a guarantee. A generated512-dimensional FAD benchmark
+measured0.052–0.091s per existing call; full statistics add material time after
+scoring. See REPORTING_CAPACITY.md. Neither scorer or estimator changed.
+FINAL_Z_RUNBOOK.md now enumerates every backlog item, honest PASS/FAIL/NA
+handling, complete-cohort and freeze ordering, review and publication steps.
+No FinalZ artifact or scientific conclusion has been created early.
 
 ## Assumed / pending
 
