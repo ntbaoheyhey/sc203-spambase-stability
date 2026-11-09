@@ -6,6 +6,21 @@ import traceback
 
 def main():
     stop()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--runtime-repair', action='store_true')
+    args = parser.parse_args()
+    name = 'c-partial-oracle'
+    if args.runtime_repair:
+        previous = read(OUT / 'c-partial-oracle/result.json')
+        if (previous.get('status') != 'FAIL' or
+                previous.get('error') != "No module named 'torch'" or
+                previous.get('completed_samples') != 0 or
+                any(previous.get('calls', {}).values()) or
+                set(previous.get('calls', {})) != {'new_scalar_pq', 'reused_scalar_pq', 'supplementary', 'controls'} or
+                (OUT / 'c-partial-oracle/score-intents').exists()):
+            raise RuntimeError('Runtime repair requires the diagnosed pre-metric import failure')
+        name = 'c-partial-oracle-runtime-repair'
     from b1_official_plan import committed_json
     from b1_official_controller import committed_source
     from b1_authorized_protocol import require_execution_gates
@@ -20,9 +35,10 @@ def main():
     guard = mutex('c-partial-oracle')
     from b1_realized_storage import RealizedSavings, allocation
     savings = RealizedSavings()
-    dest = OUT / 'c-partial-oracle'; local = OUT / 'local-only/c-partial-oracle'
+    dest = OUT / name; local = OUT / 'local-only' / name
     def resources():
-        stop(); used = allocation([dest, local])
+        stop(); used = allocation(list(dict.fromkeys([
+            dest, local, OUT / 'c-partial-oracle', OUT / 'local-only/c-partial-oracle'])))
         if used > plan['budget_bytes']: raise RuntimeError('Partial-oracle1GiB cap exceeded')
         core = savings.capacity()
         if core['free_bytes'] < core['required_free_bytes'] + plan['budget_bytes'] - used + plan['additional_margin_bytes']:
@@ -30,7 +46,7 @@ def main():
         return dict(core=core, oracle_used_bytes=used, oracle_limit_bytes=plan['budget_bytes'])
     storage = resources()
     dest.mkdir(); local.mkdir()
-    ctx = launch('c-partial-oracle', __file__, parameters=dict(
+    ctx = launch(name, __file__, parameters=dict(
         plan=plan_pin, samples=21, source_count=21, threads=2, new_gpu_hours=0,
         selected_B1_trials=0, scope='official_val_partial_oracle'))
     put(dest / 'intent.json', dict(utc=now(), sources=sources, storage=storage, parameters=ctx['parameters']))
@@ -174,7 +190,7 @@ def main():
         raise
     finally:
         put(dest / 'result.json', dict(utc=now(), **result))
-        record(ctx, 'v16_c_partial_oracle', [dest / 'intent.json', dest / 'result.json'],
+        record(ctx, 'v16_' + name.replace('-', '_'), [dest / 'intent.json', dest / 'result.json'],
                status=result['status'], split='official_val', seed=20261108)
         guard.close()
     print(json.dumps({k:v for k,v in result.items() if k not in ('records', 'storage')}), flush=True)
