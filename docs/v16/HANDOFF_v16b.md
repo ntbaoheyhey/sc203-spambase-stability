@@ -1,43 +1,36 @@
-# v16b handoff — S1 complete, launching reviewed watcher and S2
+# v16b handoff - STOPPED BY USER, progress report exported
 
-The user extended the task beyond the 20:00 cutoff: keep this chat active until
-S1–S5 in CODEX_PROMPT_v16b.md are complete, then stop the watcher cleanly.
-The cutoff REPORT_v16/ACCEPTANCE_v16 and their pinned evidence stay unchanged.
+The latest explicit user request overrides the earlier keep-running instruction:
+stop research and export only the verified work completed so far. Do not remove
+STOP, restart the watcher, relaunch S2 or continue selection without a new user
+request to resume. This is a paused/incomplete research state, not S1-S5 completion.
 
-Verified S1: 1400/1400, controller attempt 0003 completed at 13:32:14Z on 09 Nov.
-No partial B1 numerical result has been read or used for selection. S2 is the
-committed b1_official_analysis.py entry point; all 23 groups, 4600 Holm slots,
-1000 source resamples and canonical-runtime rules remain unchanged.
+STOP was created at 2026-11-09T13:36:52Z. Verification at 13:38:29Z confirms
+fixed PID 92227, validation PID 80957, worker PID 81306, watcher PID 87838 and
+S2 PID 87858 are no longer alive with their expected command signatures.
 
-The tools/v16_watch.py watcher passed eight temporary-fixture controls. It
-runs under nohup/caffeinate, checks metadata every ten minutes, creates wake
-flags and launches S2 at most once behind an exclusive durable intent. It never
-chooses a method, freezes, scores a selected test, starts a GPU or kills a process.
-Read WATCH_STATUS.md and outputs/v16_20261108T162135Z/watch/daemon.json for its
-actual PID after launch. Never relaunch S2 if any intent exists, even on failure.
-The optional push-wake probe and default-off choice are documented in
-tools/v16_watch_PUSH_TEST.md; pull flags plus RESUME_v16b.txt remain available.
+- S1: 1400/1400 with completion receipt, attempt 0003 at 13:32:14Z.
+- S2: dispatched at 13:34:44Z; attempt 0000 failed at 13:34:58Z after 12.146s:
+  `Metric invocation association or completion differs`. Zero new model/metric
+  calls; no scientific verdict. Root cause not diagnosed in the stop/report task.
+- S3: original 150 allocations resolved (148 COMPLETE, 2 FAIL); five outer
+  evaluations completed. Final comparison stopped at 124/150 candidate indexes.
+  The continuation receipt says FAIL with `STOP requested; retain all partial
+  files`, because the worker wraps STOP as a RuntimeError. Preserve that receipt.
+- S4: no final selection, freeze or selected test. Do not infer
+  NO_NONTRIVIAL_SELECTION from the unfinished comparison.
+- S5: no complete-v16b acceptance. Exported a separately labelled progress report.
 
-S3: existing final-availability continuation PID 80957 and child 81306. Preserve
-their original journal and two ambiguous requests. Inspect its result on exit;
-no new trial allocation or replay. If NO_NONTRIVIAL_SELECTION, report it with
-no freeze/test. Otherwise follow WS5_SELECTED_TEST_EXECUTION.md and
-WS5_SELECTION_RECOVERY_PROVENANCE.md: retain validation artifacts, commit exact
-selection/runtime/importance/successful recovery, commit freeze, then one test
-only after storage preflight. Selected statistics have their own 2300 slots.
+Deliverables: `docs/v16/BAO_CAO_DUNG_20261109.md` and
+`output/pdf/SC203_BAO_CAO_TIEN_DO_20261109.pdf`.
+Stop verification and evidence manifest:
+`outputs/v16_20261108T162135Z/user-stop-report-20261109/`.
+The old cutoff report and acceptance remain unchanged. No GPU was launched.
+The historical keep-running handoff is archived as
+`user-stop-report-20261109/HANDOFF_v16b_before_stop.md` under the output root.
 
-S5: write complete B1 report/fidelity budget, paper sections and refreshed review
-receipts; deliver REPORT_v16_complete.md and ACCEPTANCE_v16_complete.json.
-All seven win criteria and the approved KL/PQ/lag amendment remain. No new
-training is authorized by v16b; research readiness stays 14/21 FAIL. No human
-listening data; user recruits. Project ledger remains 35.495520382 T4h.
-
-All Git mutations must hold the shared advisory lock at
-outputs/v16_20261108T162135Z/local-only/watch/git-publication.lock (use
-v16_watch.lock). The watcher also skips any nonempty staged index. Keep PR4
-private, open and draft. Do not send messages or comments. Semantic handoff and
-PR-body updates at most 60 minutes apart; use bounded polling in this chat.
-
-Resume: read current watch files and wake flags, then continue S2 review, S3/S4,
-and S5. Before finalizing, create watch/STOP_WATCHER only after S1–S5 meet the
-end condition, observe the clean exit and commit the final status.
+If explicitly resumed later: inspect the actual failed S2 and stopped S3 receipts
+before modifying anything; preserve all prior intents and ambiguous calls. The
+watcher must never relaunch S2 automatically after its existing durable intent.
+All prior protocol amendments, seven win criteria and validation-only selection
+remain in force. A failed bookkeeping audit is not a scientific verdict.
