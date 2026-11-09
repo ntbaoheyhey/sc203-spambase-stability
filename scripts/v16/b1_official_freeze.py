@@ -8,6 +8,7 @@ from b1_val_controller import prepare
 
 FREEZE = Path('FROZEN_SELECTION_v16.json')
 MODULES = ('b1_official_freeze', 'b1_selected_transfer', 'b1_selected_execution',
+    'b1_selection_recovery_provenance',
     'b1_selection_finalization', 'b1_selection_transform', 'b1_transfer',
     'b1_streaming_scores', 'b1_streaming_render', 'b1_execution',
     'b1_frozen_test', 'lossless_float_archive', 'upstream_runtime',
@@ -36,6 +37,8 @@ def payload():
     chosen = validate_final(summary, summary['counts'], binding['rows'])
     if chosen is None:
         raise RuntimeError('No nontrivial validation winner; no method freeze is allowed')
+    from b1_selection_recovery_provenance import recovery_provenance
+    recovery = recovery_provenance(summary, sp, ip)
     if (retention['status'] != 'RETAINED_PENDING_COMMITTED_FREEZE' or
             retention['chosen'] != chosen or retention['selection'] != sp or
             retention['importance'] != ip or importance['counts'] != summary['counts'] or
@@ -84,6 +87,7 @@ def payload():
         selection_result=sp, retention_result=rp, importance_result=ip,
         validation_runtime=runtime_pin, canonical_runtime=cp,
         validation_binding=artifact(ROOT/'binding.json'),
+        validation_recovery=recovery,
         test_plan_identity=test['identity_sha256'], test_manifest_sha256=digest(test['rows']),
         test_samples=1400, test_sources=200, support_frames=test['support_frames'],
         implementations=[committed_source('scripts/v16/'+n+'.py') for n in MODULES],
@@ -114,6 +118,8 @@ class OfficialFreeze:
         self.pins = [self.pin, *self.value['implementations'], *self.plan['manifests'],
             *[self.value[k] for k in ('selection_result','retention_result','importance_result',
                 'validation_runtime','canonical_runtime','validation_binding')]]
+        if self.value['validation_recovery'] is not None:
+            self.pins += self.value['validation_recovery']['pins']
         self.commit = __import__('subprocess').check_output(
             ['git','log','-1','--format=%H','--',str(FREEZE)],text=True).strip()
         self.verify()

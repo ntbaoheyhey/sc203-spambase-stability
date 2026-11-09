@@ -91,3 +91,52 @@ This observation supplies no permission to bypass the current guards.
 Evidence: `outputs/v16_20261108T162135Z/disk-growth-observation/result.json`;
 the source, prospective intent, prior storage pin and registry entry are retained.
 The two current scorers continue unchanged.
+
+## Selected-test storage is a separate gate
+
+The 06:58Z metadata audit checked the committed selected-test capacity predicate
+without importing a scorer or reading metric values. Before an empty selected
+campaign can start, `b1_selected_execution.py` requires 36 GiB for its retained
+outputs plus 15 GiB headroom: 51 GiB of actual free space. A completed fixed
+campaign and committed validation-selected freeze are separate prerequisites.
+
+The historical 05:48Z projection above leaves 33.59 GiB after fixed scoring,
+about 17.41 GiB below that initial selected-test requirement. This is a forecast,
+not an observed refusal. It excludes later validation, selected-validation
+retention, report and external writes. The measured 101.3 GiB free at 06:58Z
+does not reserve that space for a future selected test while fixed outputs grow.
+
+Recheck actual capacity after the prerequisites complete. Selected-validation
+retention also has its own budget gate; this calculation does not clear it.
+Do not infer that all remaining work fits because fixed scoring is running.
+If the actual selected-test preflight refuses, preserve the chosen configuration
+and all existing outputs, record the measured shortage, and continue independent
+reporting. A disk refusal cannot justify choosing a different candidate,
+deleting research outputs, dropping samples or reducing the 15 GiB headroom.
+
+Evidence: `outputs/v16_20261108T162135Z/selected-capacity-forecast/{intent,result}.json`.
+The audit changes no capacity check, active process, audio, metric, trial or
+GPU allocation. There is no selected configuration or selected campaign yet.
+
+## Free-space increase observed at 07:16Z
+
+The disk now reports 162,641,174,528 free bytes (151.47 GiB), independently
+confirmed by the filesystem report. This is a substantial increase from the
+07:10Z observation, despite continued fixed-output growth. Its cause has not
+been determined; this continuation removed no research output and attributes
+no cleanup action to itself.
+
+At 765 completed fixed samples, retained fixed allocation is 83,506,970,848
+bytes. Growth since the 608-sample observation averages 109.45 MB per completion.
+If that mean persists for the remaining 635 samples, the refreshed estimate
+leaves 86.75 GiB free, approximately 35.75 GiB above the selected-test initial
+51 GiB requirement. This supersedes the earlier shortage forecast for current
+planning, while retaining the original observations unchanged.
+
+It remains a descriptive estimate: it includes partial-sample allocation and
+excludes future validation, retention, statistics and unrelated writes. Neither
+the 8 GiB rolling window nor the 15 GiB headroom changed. The separate actual
+selected-test preflight is still required after selection/freeze and fixed
+completion. No future compression credit or guaranteed finish is inferred.
+
+Evidence: `outputs/v16_20261108T162135Z/capacity-refresh-free-space-increase/`.

@@ -1,5 +1,13 @@
 # WS5 durable accounting and importance — synthetic verification only
 
+Historical software checkpoint: the zero-trial and closed-gate statements below
+describe its original pre-authorization state. Official validation is now
+running under the approved KL/PQ/lag amendment. See `HANDOFF_v16.md` and
+`WS5_IMPLEMENTATION_STATUS.md` for current execution, and
+`WS5_FINAL_AVAILABILITY.md` for the prepared final-stage continuation. Real
+fANOVA/PED-ANOVA still require the completed original study; the generated
+controls documented here are not those results.
+
 The scheduler, cache identity checks and inner source-CV execution are implemented. There are still **zero official-validation trials, zero B1 scores and no frozen selection**. The original Step0 and external evaluator gates remain closed. These controls verify software behavior; their invented objective values are not scientific evidence or TA2 hyperparameter findings.
 
 ## Trial allocation and recovery

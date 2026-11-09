@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T06:53:58.588784+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T07:17:34.470152+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,8 +8,8 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 726/1400 durable sample receipts.
-Original validation now has 76 allocated slots: {'FAIL': 2, 'COMPLETE': 73, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 767/1400 durable sample receipts.
+Original validation now has 82 allocated slots: {'FAIL': 2, 'COMPLETE': 79, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
 Progress observations use metadata only; they do not inspect partial B1
@@ -17,25 +17,24 @@ metric values or make a scientific decision. Read per-fold allocations from
 the latest progress checkpoint intent. Both original failed slots remain
 charged to the 150-slot budget.
 
-Observation: `outputs/v16_20261108T162135Z/campaign-observation-resume-before-checkpoint-0656/result.json`.
-At 06:53:39Z, fixed completion was 725/1400 and validation had allocated
-76 slots (73 complete, two historical failures, one pending), with fold
-allocations [30, 30, 16, 0, 0]. The 15/30/60-minute fixed rates were
-100/106/108 samples per hour, projecting 6.25–6.75 additional scoring hours,
+Observation: `outputs/v16_20261108T162135Z/campaign-observation-capacity-provenance-checkpoint/result.json`.
+At 07:15:42Z, fixed completion was 764/1400 and validation had allocated
+82 slots (79 complete, two historical failures, one pending), with fold
+allocations [30, 30, 22, 0, 0]. The 15/30/60-minute fixed rates were
+108/106/106 samples per hour, projecting 5.89–6.00 additional scoring hours,
 excluding statistics, verification, visual review and any selected test.
-There is no completion guarantee by 13:00Z; see REPORTING_CAPACITY.md.
+A complete reviewed result by 13:00Z remains at risk; see REPORTING_CAPACITY.md.
 
-Metadata observations found 8,851 validation metric results/seals, two completed
+Metadata observations found 9,532 validation metric results/seals, two completed
 outer-fold results and recent writes. Three intents without results include
-both preserved historical ambiguities and current work; they are not three
-new failures. This is operational evidence, not a scientific verdict.
-Free space was 102.43 GiB. Snapshots across workers are not atomic.
+both preserved historical ambiguities and current work, not three new failures.
+This is operational evidence, not a scientific verdict. Snapshots across workers
+are not atomic. The subsequent storage audit is described below.
 
-This resume verified the private repository and remote branch at 64522f30.
-The GitHub connector's PR read lost transport; the read-only CLI fallback
-confirmed PR4 OPEN and draft on research-v5-panel. The checkpoint writer now
-includes the prepared final-validation availability adapter in the PR body.
-Only reporting text changed; no active scorer, trial allocation or runtime did.
+This resume verified the private repository and remote branch at 148d5429.
+The GitHub connector could read repository privacy but its PR read failed;
+the read-only CLI fallback confirmed PR4 OPEN and draft on research-v5-panel.
+No current scorer, trial allocation, numerical runtime or scientific gate changed.
 
 ### Newly diagnosed final-validation blocker and prepared recovery
 
@@ -61,6 +60,16 @@ a prior selection/freeze or a changed binding; it cannot allocate any trial.
 Do not launch it while the current controller runs. Selection must disclose
 unavailable candidates and preserve the recovery provenance before freezing.
 
+The future freeze now explicitly binds a successful final-availability
+continuation, its exact selection/importance, original journal, five outer
+results and lost-call/failure evidence. Sixteen generated lineage controls pass;
+the actual incomplete validation still refuses before freeze creation. Commit
+the continuation intent/result alongside completed selection evidence before
+freezing. See WS5_SELECTION_RECOVERY_PROVENANCE.md and
+resume-freeze-provenance-review/result.json. All 36 active source/control pins
+and the delivered D1/paper hashes remained unchanged at 07:15Z. No new score,
+trial, process or GPU allocation resulted from this prospective safeguard.
+
 ### Storage and preserved recovery history
 
 At 05:10Z both scorers stopped on the conservative full-campaign disk reservation,
@@ -80,6 +89,19 @@ writes; it is not a guarantee. See REPORTING_CAPACITY.md and
 disk-growth-observation/result.json. If a real refusal occurs, diagnose exact
 remaining writes/retention before any continuation. Do not alter pinned live
 modules or delete outputs to act on this estimate. All original guards remain.
+
+Selected-test capacity is a separate pending condition: the committed executor
+requires 36 GiB of retained-output allowance plus 15 GiB headroom before its
+first sample. A fresh 07:16Z observation found 151.47 GiB free; the cause of
+that increase is not determined and this continuation removed no research
+output. At 765 fixed completions the refreshed mean-growth projection leaves
+86.75 GiB after fixed scoring, about 35.75 GiB above the selected initial gate.
+It supersedes the earlier shortage forecast for current planning, but excludes
+future validation, retention, analysis and external writes. Check real space
+after selection/freeze and fixed completion. Selected-validation retention has
+its own gate too. See capacity-refresh-free-space-increase/result.json and
+REPORTING_CAPACITY.md. Preserve the validation choice if capacity is insufficient;
+do not switch candidates or remove research outputs to make a pass fit.
 
 An earlier fixed-writer hardlink publication interrupted validation at slot 10.
 Its 232 completed metric receipts were reused under a diagnosed continuation;
@@ -159,8 +181,10 @@ historical compliance. Current repository privacy/draft status is verified.
    ambiguous metrics. Complete the final comparison and importance using only
    the reviewed, receipt-bound continuation when its prerequisites hold. If NO_NONTRIVIAL_SELECTION, report it without a freeze.
    Otherwise retain exact selected validation artifacts, commit their metadata,
-   runtime and importance, then create and commit FROZEN_SELECTION_v16.json.
-   Only then one selected-test pass, after fixed 1,400 completes. See
+   runtime, importance and any successful final-availability continuation
+   intent/result, then create and commit FROZEN_SELECTION_v16.json.
+   Only then one selected-test pass, after fixed 1,400 completes and the actual
+   selected storage preflight passes (initially 51 GiB free). See
    WS5_SELECTED_TEST_EXECUTION.md; no replacing failed/ambiguous trials.
 3. After all 1,400 fixed receipts and the controller's completion result exist,
    run `PYTHONPATH=scripts/v16:src .qa/v14-device/bin/python scripts/v16/b1_official_analysis.py`.

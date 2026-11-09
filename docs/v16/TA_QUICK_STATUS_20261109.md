@@ -17,7 +17,7 @@ CI của ba chỉ số đầu dùng 1.000 bootstrap theo nguồn, giữ các bi�
 
 **Phần đã sẵn sàng:** 5.600 WAV test đã kiểm hash; 64 nguồn validation có 256 WAV, không trùng nguồn test; 98 cặp trùng giữa GPU và Mac đã đối chiếu. Hai công thức clipping cho cùng giá trị khi chấm cùng WAV và cùng điều kiện. Đã đọc 15 nguồn toàn văn mới; đánh giá hướng B1 vẫn 14/21, dưới chốt 15/21 về độ sẵn sàng của hướng nghiên cứu.
 
-**B1 đang chạy:** 726/1.400 mẫu đã lưu kết quả tại checkpoint 2026-11-09T06:53:58.588784+00:00. Cả B1-0/B1-C và các đối chứng dùng cùng môi trường chấm cố định. Người dùng đã duyệt protocol sửa đổi; 387 cờ lag, 139 sai khác KL và 4 sai khác PQ vẫn được công khai là kiểm tra gốc chưa đạt. Không dịch audio, loại mẫu hay đổi bảy tiêu chí thắng.
+**B1 đang chạy:** 767/1.400 mẫu đã lưu kết quả tại checkpoint 2026-11-09T07:17:34.470152+00:00. Cả B1-0/B1-C và các đối chứng dùng cùng môi trường chấm cố định. Người dùng đã duyệt protocol sửa đổi; 387 cờ lag, 139 sai khác KL và 4 sai khác PQ vẫn được công khai là kiểm tra gốc chưa đạt. Không dịch audio, loại mẫu hay đổi bảy tiêu chí thắng.
 
 **Validation:** đã xác minh đủ 72 mẫu từ 64 nguồn official-val, giữ nguyên fold và không trùng nguồn test. 64 mẫu dùng T4, 8 biến thể bổ sung dùng MPS; phải báo giới hạn trộn thiết bị. Đã bắt đầu chấm trial thật sau kiểm tương đương bộ chấm trong bộ nhớ/tệp. Hai trial bị ngắt được giữ là FAIL trong tổng hạn mức 150; không chạy lại phép chấm có kết quả chưa lưu. Bộ chọn đang chạy tiếp sau sửa cách tính dung lượng, chưa có cấu hình được chọn hoặc đóng băng.
 

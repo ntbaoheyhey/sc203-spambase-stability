@@ -33,6 +33,14 @@ scientific gate. The explicit KL/PQ/lag authorization remains active.
    `FROZEN_SELECTION_v16.json`, then run the one selected test only after the
    original fixed campaign completes. The selected 2,300-slot Holm family is
    separate. Preserve all unresolved validation-normalized target guards.
+   For a recovered final selection, commit the successful continuation intent
+   and result before freezing. The freeze binds that recovery, original failed
+   calls and unchanged journal as described in WS5_SELECTION_RECOVERY_PROVENANCE.md.
+   Check actual selected storage separately: an empty campaign requires 36 GiB
+   plus 15 GiB headroom. Free space increased at 07:16Z; earlier shortage
+   forecasts are historical. Only a current preflight establishes capacity. Preserve
+   the selected configuration and outputs if blocked; report the shortage
+   without changing candidates or claiming a scientific failure.
 
 ## Backlog review, in the prompt's order
 

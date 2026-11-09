@@ -68,3 +68,10 @@ pass in both controller and report environments, each matching its own
 sequential reference bit for bit. This does not claim equivalence between the
 two NumPy/SciPy versions. Freeze pins the new module before any selected test.
 See B1_PARALLEL_STATISTICS.md. Neither active scorer was changed or restarted.
+
+The prospective freeze also binds any completed final-availability continuation,
+including its exact selection/importance, original journal, failure and lost-call
+evidence. Commit its successful intent/result before creating a recovered freeze.
+Sixteen generated lineage controls pass; no real selection or freeze was created.
+See WS5_SELECTION_RECOVERY_PROVENANCE.md. Original active scorer sources remain
+unchanged.
