@@ -30,11 +30,14 @@ def fresh(path,value):
 def evidence():
     stop()
     summary=read(ROOT/'selection.json');importance=read(ROOT/'importance.json')
-    binding=read(ROOT/'binding.json');continuation=read(OUT/'v18/validation-continuation/result.json')
+    binding=read(ROOT/'binding.json');continuation=read(OUT/'v18/validation-completion-recovery/result.json')
     assert summary['evaluated']==147 and summary['unavailable']==3
     assert summary['counts']['complete']==148 and summary['counts']['failed']==2
-    assert continuation['result']['status']=='SELECTION_COMPLETE_PENDING_RETENTION_AND_FREEZE'
-    assert continuation['result']['new_allocations']==0 and not continuation['result']['selected_test_scored']
+    assert continuation['status']=='SELECTION_COMPLETE_PENDING_RETENTION_AND_FREEZE'
+    assert continuation['new_allocations']==continuation['new_metrics']==0 and not continuation['selected_test_scored']
+    assert artifact(continuation['original_failure']['path'])==continuation['original_failure']
+    assert continuation['selection']==artifact(ROOT/'selection.json')
+    assert continuation['importance']==artifact(ROOT/'importance.json')
     assert importance['counts']==summary['counts']
     diagnosis=read(OUT/'v18/comp-audit-v2/verdict.json')
     assert diagnosis['verdict']=='NO_MEASUREMENT_BUG_FOUND_REAL_EFFECT'
@@ -229,6 +232,7 @@ def freeze():
         environment=dict(runtime=env['runtime'],packages=env['packages'],model=env['model']),
         implementations=sources,validation_counts=s['counts'],unavailable_slots=[0,4,37],
         continuation=committed(OUT/'v18/validation-continuation/result.json'),
+        completion_recovery=committed(OUT/'v18/validation-completion-recovery/result.json'),
         test_plan_identity=retention['test_plan_identity'],test_samples=1400,test_sources=200,
         common_support_frames=1320960,selected_test_passes=1,selected_test_scored=False,
         explicit_user_test_approval_required=True,test_dependent_selection=False,

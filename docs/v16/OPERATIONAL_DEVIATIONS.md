@@ -80,3 +80,14 @@ test-data access occurred through these failed commands. Subsequent shell mutati
 blocks must use set -e; the publication helper itself already checks every Git
 operation while holding the shared lock. Scratch/import CPU overhead is not fully
 instrumented. These are operational mistakes, not additional scientific retries.
+
+## v18 final resource-report serialization — 2026-11-09T22:59Z
+
+Attempt 0009 and the v18 continuation wrapper failed after all 150 final indexes,
+selection, importance and worker statistics were durable. StudyBudget.report
+duplicates headroom_bytes (and output_deleted) when unpacking a rolling capacity
+snapshot. V18_VALIDATION_COMPLETION_RECOVERY.md diagnoses the exact ordering and
+preserves the original FAIL receipts. Commit the metadata-only adapter and
+synthetic controls before the single completion-attestation recovery; do not
+restart the controller or rescore/reselect. A current resource snapshot is not
+the unavailable historical report. All bound scientific sources remain unchanged.

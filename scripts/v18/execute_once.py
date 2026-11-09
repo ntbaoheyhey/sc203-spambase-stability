@@ -16,7 +16,7 @@ def main():
     args = parser.parse_args()
     stop()
     if args.stage == 'retention':
-        command = ['.qa/v16-metrics311/bin/python', 'scripts/v16/retain_selected_validation.py']
+        command = ['.qa/v16-metrics311/bin/python', 'scripts/v18/retain_validation.py']
         assert (OUT/'b1-official-validation/selection.json').is_file()
         assert (OUT/'v18/validation-continuation/result.json').is_file()
     else:

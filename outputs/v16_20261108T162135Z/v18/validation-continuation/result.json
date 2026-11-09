@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-09T22:57:20.193633+00:00",
+  "result": {
+    "status": "FAIL",
+    "error": "dict() got multiple values for keyword argument 'headroom_bytes'",
+    "error_type": "TypeError",
+    "traceback": "Traceback (most recent call last):\n  File \"<WORKTREE><RUNTIME_PATH>\", line 111, in main\n    result = run(0)\n             ^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 96, in run\n    atomic_document(dest/'resources.json',budget.report())\n                                          ^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 46, in report\n    result = super().report()\n             ^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 21, in report\n    return dict(super().report(),realized_savings=self.last_earned_capacity)\n                ^^^^^^^^^^^^^^^^\n  File \"<WORKTREE><RUNTIME_PATH>\", line 142, in report\n    return dict(scope='official_val', limits_bytes=self.limits, headroom_bytes=self.headroom,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: dict() got multiple values for keyword argument 'headroom_bytes'\n",
+    "automatic_retry": false,
+    "new_gpu_hours": 0
+  },
+  "cpu_usage": {
+    "controller_seconds": 287.22571600000003,
+    "waited_children_seconds": 2003.3559659999999,
+    "total_cpu_hours": 0.6362726894444445
+  }
+}
