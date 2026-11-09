@@ -1,14 +1,14 @@
 # v16 handoff — parallel statistics verified; scoring continues
 
-Semantic checkpoint 2026-11-09T02:24:12.741270+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T02:27:42.962669+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch research-v5-panel; private PR4 remains open/draft. The user explicitly approved
 KL/PQ/lag amendments; do not ask again. Retain139 KL,4 PQ mismatches,387 lag flags,
 all original audio and all seven scientific criteria. This is not Final Z.
 
 ## Verified
 
-Fixed PID68544 remains running with 277/1400 durable sample receipts.
-Original validation now has 19 allocated slots: {'FAIL': 2, 'COMPLETE': 16, 'INTENT': 1}.
+Fixed PID68544 remains running with 283/1400 durable sample receipts.
+Original validation now has 20 allocated slots: {'FAIL': 2, 'COMPLETE': 17, 'INTENT': 1}.
 Its former PID96837 stopped at01:44Z when a fixed writer removed a redundant
 `.float.npy.gz.pending` hardlink between directory listing and stat. Slot10's
 232 per-file scalar/PQ receipts were complete (58 fitting examples); no new
@@ -65,6 +65,12 @@ error−3.677dB despite near-one mel-SSIM. Upstream per-signal mel scaling
 explains the scale invariance; no level/delay correction or new selection.
 All21 stored MR-STFT decompositions agree;83 document checks and visual
 QA passed after fixing footer overlap. Paper review refreshed.
+
+Runtime identity clarified from both bound receipts: actual fixed and
+validation audio scoring use NumPy1.26.4/SciPy1.14.1/Torch2.8.0, matching
+the reporting environment. NumPy2.1.3 belongs to the separate controller
+test environment. See reporting-runtime-identity/result.json; no live
+runtime or metric result changed.
 
 ## Assumed / pending
 

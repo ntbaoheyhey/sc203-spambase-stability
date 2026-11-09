@@ -42,9 +42,12 @@ remain explicit inputs, including unresolved attributes absent from validation.
 There is no combined-family inference claim. The committed freeze will pin the
 new selected scheduling module before any selected-test scoring can begin.
 
-Twenty generated controls passed in each of two environments. The scorer-side
+Twenty generated controls passed in each of two environments. The controller
 environment has NumPy 2.1.3; the existing report/statistics environment has NumPy
-1.26.4. In each environment, sequential and parallel reports are bit-identical,
+1.26.4. The actual fixed and validation audio scorers both use NumPy 1.26.4,
+SciPy 1.14.1 and PyTorch 2.8.0, as recorded in their bound runtime receipts.
+The earlier term "scorer-side" for the controller environment was inaccurate;
+the model worker runs separately. In each environment, sequential and parallel reports are bit-identical,
 including 512-dimensional rank-deficient fixtures. The fixed-test controls also
 passed 18/18 in the report environment. Cross-environment report digests differ;
 these tests establish scheduling equivalence within each environment, not
