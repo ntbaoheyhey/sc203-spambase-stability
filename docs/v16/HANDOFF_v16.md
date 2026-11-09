@@ -1,6 +1,6 @@
-# v16 handoff — original campaigns active, no scientific verdict
+# v16 handoff — completed trials, final comparison and fixed scoring active
 
-Semantic checkpoint 2026-11-09T10:56:09.472862+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T11:30:23.718207+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,14 +8,32 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 1140/1400 durable sample receipts.
-Original validation now has 143 allocated slots: {'FAIL': 2, 'COMPLETE': 140, 'INTENT': 1}.
-Validation controller PID 92388 and its model child PID 92592 remain active.
-No controller was killed, duplicated, restarted or modified in this resume.
-Progress observations use metadata only; they do not inspect partial B1
-metric values or make a scientific decision. Read per-fold allocations from
-the latest progress checkpoint intent. Both original failed slots remain
-charged to the 150-slot budget.
+Fixed PID 92227 remains the original bounded-storage continuation. Original
+validation controller PID 92388 and model child PID 92592 remain active.
+All 150 original validation slots resolved at 11:22Z: 148 COMPLETE, two FAIL,
+30 per fold. All five outer evaluations completed before the fixed-union final
+comparison began. No controller was killed, duplicated, restarted or modified.
+No final selection or freeze exists; do not choose from partial final results.
+
+Completed-trial analysis is now delivered at
+`completed-validation-analysis/` and `completed-validation-report/` under the
+output root; see WS5_COMPLETED_TRIAL_ANALYSIS.md. A separate hash-verified copy
+of the complete journal used the unchanged importance module and original
+journal integrity checks, without locking the live study or allocating/scoring.
+Both fANOVA and PED-ANOVA computed in all five studies. Mean alpha importance
+is 0.530664 and 0.626947 respectively; fold SD is not a confidence interval.
+
+The five-fold outer selection procedure (72 samples, 64 sources) has pooled
+mel-SSIM delta +0.207969 and PQ delta +0.016005 versus S. KL x1000 is
+0.578269 versus 0.608125. It FAILS the compression target guard: 0.084533
+versus limit 0.05 (28 samples, 27 sources), despite mean guard 0.015312.
+Three of five outer folds are feasible. This is a completed validation procedure
+estimate, not a fixed-method test win. Seed/fold confounding, sparse coverage,
+mixed devices and prior use of validation sources are disclosed. No criterion,
+search space, route or final-selection rule changed after these findings.
+The original journal stayed byte-identical. The supplemental importance cannot
+replace the controller's official importance in a future freeze; compare exact
+outputs when the original final comparison eventually finishes.
 
 The current Fidelity Budget introduction now distinguishes the authorized
 comparison from the original failed checks. Its B1 column awaits complete
@@ -30,29 +48,20 @@ the original FAIL. Pre-correction review bytes were not recovered; the recorded
 correction and retained corrected snapshot match the current file. See
 RESEARCH_RECEIPT_LINEAGE.md. No live bound document or scorer was modified.
 
-Observation: `outputs/v16_20261108T162135Z/campaign-observation-semantic-1056/result.json`.
-At 2026-11-09T10:56:08.914786+00:00, fixed completion was 1140/1400;
-validation had 143 allocations ({'FAIL': 2, 'COMPLETE': 140, 'INTENT': 1}) and fold
-allocations [30, 30, 30, 30, 23]. Completed outer-fold result files:
-[0, 1, 2, 3]; the fifth fold remains active. The observer counted
-16,517 metric results and 16,518 seals with recent
-writes, without reading scores. It observed 2 intents without results;
-two are historical losses and the count may include the current metric call.
-The pending trial is not a new failure. Snapshots are not atomic.
+Latest durable observation: `campaign-observation-validation-analysis-handoff-1130/result.json`
+under the output root, at 2026-11-09T11:29:45.575903+00:00. Fixed receipts: 1197/1400;
+150 validation slots resolved, five outer results, and
+6/150 final-candidate result indexes. This last count is metadata
+only, not a selection verdict. The fixed 15/30/60-minute rates are
+100.0/102.0/102.0 samples/hour. Full fixed reporting is still unlikely by 13:00Z;
+statistics, review and a selected test add time. Actual free space was
+113.51 GiB; no full-campaign reservation is implied.
+No root STOP was present and no new GPU allocation occurred.
 
-The fixed 15/30/60-minute rates are 100/102/102 samples per hour,
-projecting 2.55–2.60 more scoring hours, versus 2.06 hours to
-13:00Z. Statistics, verification, visual review and any selected test add time.
-A complete reviewed B1 report by cutoff remains unlikely at these rates.
-Keep all registered work and report actual incompleteness at Final Z.
-Actual free disk was 119.31 GiB, not a reservation.
-See REPORTING_CAPACITY.md.
-
-Read-only monitor exec session 49806 still returns progress and checks STOP
-and process liveness. It is not another scorer. Original fixed PID 92227,
-validation PID 92388 and model child PID 92592 remain active. No new score,
-GPU launch, restart or changed binding was initiated by this observation.
-No final selection or freeze exists. No current root STOP was present.
+The current read-only monitor session 38721 is bounded and may have ended;
+it is not a scorer. Use a fresh metadata-only observation rather than assuming
+its liveness. Observer/checkpoint process matching now includes the prepared
+final-availability continuation, without changing any active bound source.
 
 The PR narrative was shortened to measured results, current limits and review
 entry points at 7183bfc9. A transient erroneous PR-body publication was restored
@@ -81,7 +90,7 @@ journal/failure counts and cache reuse. The entrypoint refuses the currently
 active controller and creates no continuation. No active pinned source or
 process changed; no metric, trial or GPU hour was added.
 
-After all 150 original slots and five outer evaluations finish, if the existing
+All 150 original slots and five outer evaluations are now complete. If the existing
 controller actually stops with that exact ambiguity refusal, inspect its receipt
 then use the committed resume_validation_final_availability.py in the controller
 environment. It refuses other failures, new lost calls, incomplete trials,
@@ -192,8 +201,9 @@ timestamps are 10:19Z). No submission or new GPU use occurred in this resume.
 
 ## Assumed / pending
 
-No complete fixed B1 analysis, final 150-slot selection/importance,
-FROZEN_SELECTION, selected test or scientific B1 verdict. Val72 has 64 sources
+No complete fixed B1 analysis, final fixed-union selection or its freeze-bound
+importance file, FROZEN_SELECTION, selected test or scientific B1 verdict.
+Complete-trial importance and outer-procedure analysis are delivered separately. Val72 has 64 sources
 and 12 labels restricted to EQ/Dynamics; 64 samples use T4 and 8 added variants
 use MPS. Disclose mixed-device and coverage limits. Unseen/ambiguous routes
 retain S. Do not infer a winner from partial test scores or validation trials.
@@ -207,7 +217,7 @@ historical compliance. Current repository privacy/draft status is verified.
    under local-only/. Do not duplicate them. Use observe_campaign_progress.py
    with a unique --label for a durable metadata-only snapshot. Check STOP before
    launches/every 15 min. New failures require receipt diagnosis, not blind retry.
-2. After 150 original slots resolve, await all five outer results and diagnose
+2. All 150 original slots and five outer results are complete. Await and diagnose
    the expected final-union lost-call refusal as described above; do not retry
    ambiguous metrics. Complete the final comparison and importance using only
    the reviewed, receipt-bound continuation when its prerequisites hold. If NO_NONTRIVIAL_SELECTION, report it without a freeze.

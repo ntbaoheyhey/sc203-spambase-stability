@@ -1,6 +1,6 @@
 # WS5 implementation and ongoing official selection
 
-Current 2026-11-09T10:56:09.472862+00:00: original selection continues; 143 slots allocated, states {'FAIL': 2, 'COMPLETE': 140, 'INTENT': 1}. Slot10 reused all232 completed scalar/PQ receipts; no new ambiguous metric exists. All150 original slots must resolve before selection/importance. See WS5_CONCURRENT_RENAME_RECOVERY.md. Earlier paragraphs below are historical implementation checkpoints.
+Current 2026-11-09T11:30:23.718207+00:00: original selection continues; 150 slots allocated, states {'FAIL': 2, 'COMPLETE': 148}. Slot10 reused all232 completed scalar/PQ receipts; no new ambiguous metric exists. All150 original slots must resolve before selection/importance. See WS5_CONCURRENT_RENAME_RECOVERY.md. Earlier paragraphs below are historical implementation checkpoints.
 
 The search specification remains `WS5_PROSPECTIVE_SELECTION.md`. `scripts/v16/b1_selection_transform.py` now implements its waveform transform, independently of Optuna, route fitting or test scoring. Every official-validation call still requires the original Step0/parity gate. The public selection transform rejects official-test scope. No trial or frozen configuration exists.
 
@@ -67,3 +67,7 @@ would stop the fixed-union comparison. A separate receipt-bound continuation is
 prepared and passed 14 generated controls plus active-controller refusal. It is
 not installed in the live study. See WS5_FINAL_AVAILABILITY.md; report unavailable
 candidates without interpreting missing scores as poor performance.
+
+## Complete-trial analysis, 2026-11-09 11:26Z
+
+All 150 original allocations and five outer evaluations are complete. The unchanged controller now performs the fixed-union final comparison. Supplemental fANOVA/PED-ANOVA and source-fold variance are delivered from a verified separate journal copy, with no new trial or metric call. The outer procedure has delta mel-SSIM +0.207969 and delta PQ +0.016005 but fails the compression guard (0.084533 > 0.05); this is not a fixed-method win. See WS5_COMPLETED_TRIAL_ANALYSIS.md. Official final selection, its freeze-bound importance, retention, freeze and selected test remain pending.

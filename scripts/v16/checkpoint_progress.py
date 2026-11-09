@@ -26,6 +26,7 @@ def main():
     raw=subprocess.check_output(['ps','-Ao','pid,ppid,etime,%cpu,%mem,command'],text=True)
     processes=[redact(line) for line in raw.splitlines() if any(s in line for s in
         ('scripts/v16/resume_campaign_rolling.py','scripts/v16/run_b1_earned_budget.py fixed','scripts/v16/resume_validation_after_rename.py',
+         'scripts/v16/resume_validation_final_availability.py',
          'scripts/v16/b1_val_worker.py','scripts/v16/b1_official_analysis.py','scripts/v16/b1_selected_execution.py'))]
     stamp=now()
     snapshot=dict(utc=stamp,fixed_completed=len(fixed),validation_allocated=len(slots),
@@ -76,13 +77,29 @@ def main():
     text=text.replace('Trial đầu bị ngắt bởi kiểm dung lượng và được giữ là FAIL trong tổng hạn mức 150;',
         'Hai trial bị ngắt được giữ là FAIL trong tổng hạn mức 150;')
     quick.write_text(text)
+    completed_validation_note=''
+    completed_validation=OUT/'completed-validation-analysis/result.json'
+    if completed_validation.exists():
+        analysis=read(completed_validation)
+        review=OUT/'completed-validation-report/review.json'
+        if (analysis['status']!='PASS' or not review.exists() or read(review)['status']!='PASS'
+            or any(artifact(p['path'])!=p for p in analysis['outputs'])):
+            raise RuntimeError('Completed-validation note requires reviewed unchanged evidence')
+        completed_validation_note=('The 150 original validation slots have resolved (148 complete, two failures), '
+            'and all five outer evaluations are complete. A separate verified copy of that complete journal '
+            'produced fANOVA/PED-ANOVA in all five studies without touching the live controller or invoking metrics. '
+            'The outer selection procedure gives pooled delta mel-SSIM +0.207969 and delta PQ +0.016005, '
+            'but fails the compression target guard (0.084533 > 0.05); three of five folds are feasible. '
+            'This is procedure evaluation on validation, not a fixed-method test win. '
+            'See `docs/v16/WS5_COMPLETED_TRIAL_ANALYSIS.md`. Its supplemental importance does not replace '
+            'the original controller output required for freezing.\n\n')
     body=f"""This draft reproduces the SonicMaster checkpoint on its original dataset and tests whether transferring its spectral edits to the input can recover detail lost by the VAE. Run1400 (200 official-test sources, seven variants each) is the main reproduction; Mac R2-alt474 is the pipeline/device control. P1-full329 remains exploratory. This is neither training from scratch nor a reproduction of every paper experiment.
 
 Run1400 All: KL ×1000 0.8868 (source-bootstrap 95% CI [0.8247, 0.9504]), mel-SSIM 0.6114 [0.6028, 0.6202], and Audiobox PQ 7.6938 [7.6210, 7.7620]. Paper values are 0.888, 0.609 and 7.705. FAD 0.109114 remains above the paper's 0.073; the finite-pool sample-size analysis does not explain that gap. The VAE roundtrip's fidelity loss motivates B1 but does not establish a B1 win.
 
-Current checkpoint ({stamp}): {len(fixed)}/1400 fixed B1 sample receipts; {len(slots)}/150 validation allocations, states {states}. The original campaigns retain their failed slots, sampler and 30-slot-per-fold limits. Full fixed-cohort statistics, final validation selection/importance, a committed freeze, selected test and scientific verdict remain pending. No new GPU allocation occurred.
+Current checkpoint ({stamp}): {len(fixed)}/1400 fixed B1 sample receipts; {len(slots)}/150 validation allocations, states {states}. The original campaigns retain their failed slots, sampler and 30-slot-per-fold limits. Full fixed-cohort statistics, final validation selection and its freeze-bound importance output, a committed freeze, selected test and scientific verdict remain pending. No new GPU allocation occurred.
 
-B1-0/B1-C and all preregistered controls use one canonical scoring environment under the explicit KL/PQ/lag amendment. All audio, 139 external KL differences, four PQ differences, 387 lag flags and seven win criteria are retained. Selection uses 72 examples from 64 source-disjoint official-validation sources, limited to EQ/Dynamics; 64 examples use T4 and eight use MPS. A selected configuration must be committed before its one test pass. The two historically lost metric requests cannot be replayed; final comparison has a reviewed, conditional availability continuation that preserves their failures and discloses unavailable candidates.
+{completed_validation_note}B1-0/B1-C and all preregistered controls use one canonical scoring environment under the explicit KL/PQ/lag amendment. All audio, 139 external KL differences, four PQ differences, 387 lag flags and seven win criteria are retained. Selection uses 72 examples from 64 source-disjoint official-validation sources, limited to EQ/Dynamics; 64 examples use T4 and eight use MPS. A selected configuration must be committed before its one test pass. The two historically lost metric requests cannot be replayed; final comparison has a reviewed, conditional availability continuation that preserves their failures and discloses unavailable candidates.
 
 Delivered evidence includes all 5,600 WAV hashes, 98 exact overlap comparisons, canonical clipping rescoring, source-bootstrap baseline tables and FAD sensitivity. The exploratory true-parameter EQ oracle on 21 validation sources improves mel-SSIM over S by 0.358147 [0.336202, 0.380134] and PQ by 0.078632 [0.022898, 0.135314], but retains level errors; it is not a deployable method. The B1 listening kit passed technical QA (217 WAVs and 228 browser checks); no human listening sessions exist. Literature covers 15 new full texts, 11 recent; the direction rubric remains 14/21 FAIL and learned training is not recommended.
 

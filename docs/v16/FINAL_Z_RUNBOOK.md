@@ -25,6 +25,10 @@ scientific gate. The explicit KL/PQ/lag authorization remains active.
 4. Validation requires all 150 original allocations resolved, 30 per outer
    fold, including failures; complete outer evaluations, final fixed-union
    comparison and fANOVA/PED-ANOVA. Report undefined importance explicitly.
+   Supplemental complete-trial importance and all five outer-fold summaries now
+   exist in `completed-validation-analysis/` with reviewed report
+   `WS5_COMPLETED_TRIAL_ANALYSIS.md`. They satisfy A13 if hashes remain valid,
+   but cannot replace the official final controller output for freezing.
    The five seeds are confounded with five folds by the committed design;
    do not describe their variation as an isolated seed effect.
 5. If selection is `NO_NONTRIVIAL_SELECTION`, report it and create no freeze.

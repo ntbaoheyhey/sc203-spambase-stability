@@ -36,3 +36,7 @@ was left unchanged and excluded from this publication staging set. The failure
 and the diagnosed publication continuation have separate receipts under
 `progress-checkpoint-semantic-1056/`. No active scorer, trial, model, metric,
 scientific protocol or GPU allocation changed.
+
+## 11:30Z completed-validation publication preflight
+
+The checkpoint whitespace check rejected normal trailing spaces in generated SVG path data. No commit or remote update occurred. The original SVG and its hashes remain unchanged locally; the optional SVG was excluded from staging, while the visually reviewed PNG and Markdown are delivered. The full staged whitespace check then runs unchanged. This publication issue changed no scientific result, source binding, trial or process. Evidence: progress-checkpoint-completed-val-1131/failed-publication-preflight.json and publication-intent.json.
