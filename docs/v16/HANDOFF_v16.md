@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T08:05:25.731926+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T09:03:12.014610+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,8 +8,8 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 845/1400 durable sample receipts.
-Original validation now has 94 allocated slots: {'FAIL': 2, 'COMPLETE': 91, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 943/1400 durable sample receipts.
+Original validation now has 110 allocated slots: {'FAIL': 2, 'COMPLETE': 107, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
 Progress observations use metadata only; they do not inspect partial B1
@@ -30,20 +30,20 @@ the original FAIL. Pre-correction review bytes were not recovered; the recorded
 correction and retained corrected snapshot match the current file. See
 RESEARCH_RECEIPT_LINEAGE.md. No live bound document or scorer was modified.
 
-Observation: `outputs/v16_20261108T162135Z/campaign-observation-semantic-0805/result.json`.
-At 2026-11-09T08:04:49.254746+00:00, fixed completion was 844/1400; validation had
-94 allocations ({'FAIL': 2, 'COMPLETE': 91, 'INTENT': 1}) and fold allocations
-[30, 30, 30, 4, 0]. Three outer-fold result files exist. The observer counted
-10,986 metric results/seals and recent writes, without reading scores.
+Observation: `outputs/v16_20261108T162135Z/campaign-observation-semantic-0903/result.json`.
+At 2026-11-09T09:02:57.552556+00:00, fixed completion was 943/1400; validation had
+110 allocations ({'FAIL': 2, 'COMPLETE': 107, 'INTENT': 1}) and fold allocations
+[30, 30, 30, 20, 0]. Three outer-fold result files exist. The observer counted
+12,801 metric results/seals and recent writes, without reading scores.
 The three unresolved metric intents include the two retained historical losses
 and current work; they are not three new failures. Snapshots are not atomic.
 
-The fixed 15/30/60-minute rates are 104/98/99 samples per hour, projecting
-5.35–5.67 more scoring hours, excluding statistics, verification, visual review
+The fixed 15/30/60-minute rates are 108/104/103 samples per hour, projecting
+4.23–4.44 more scoring hours, excluding statistics, verification, visual review
 and any selected test. This exceeds the remaining time to 13:00Z; a complete
 reviewed report by cutoff is unlikely at those measured rates. Keep all
 registered work and report actual incompleteness at Final Z. See
-REPORTING_CAPACITY.md. Actual free disk was 151.24 GiB, not a reservation.
+REPORTING_CAPACITY.md. Actual free disk was 139.96 GiB, not a reservation.
 
 GitHub connector reads/updates now succeeded: repository private, PR4 open and
 draft, head cfe08888 at the 07:28Z publication. Subsequent checkpoint results

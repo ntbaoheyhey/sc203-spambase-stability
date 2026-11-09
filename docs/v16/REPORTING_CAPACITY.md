@@ -161,3 +161,13 @@ performance warning. No process was changed. Neither this free-space value
 nor current CPU utilization establishes future completion or selected capacity.
 
 Evidence: `outputs/v16_20261108T162135Z/campaign-observation-semantic-0805/result.json`.
+
+## 09:03Z continuation observation
+
+At 09:02:57Z, 943/1400 fixed completions remain on the original campaign.
+Recent rates 108/104/103 samples per hour project 4.23–4.44 more scoring hours,
+excluding reporting and any selected test, against 3.95 hours to cutoff.
+Validation has 110/150 allocations (107 complete, two historical failures, one
+active); three outer evaluations are complete. Free space is 139.96 GiB.
+This is an operational forecast, not a result or a change to trial limits.
+Evidence: `outputs/v16_20261108T162135Z/campaign-observation-semantic-0903/result.json`.
