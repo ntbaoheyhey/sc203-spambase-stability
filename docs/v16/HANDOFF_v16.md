@@ -1,6 +1,6 @@
 # v16 handoff — original campaigns active, no scientific verdict
 
-Semantic checkpoint 2026-11-09T07:17:34.470152+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
+Semantic checkpoint 2026-11-09T07:24:07.947056+00:00. Continue until 2026-11-09 13:00Z or a real root STOP.
 Branch `research-v5-panel`; private PR #4 is open/draft, verified through GitHub
 at this continuation. The user explicitly approved the KL/PQ/lag amendments;
 do not ask again. Retain all 139 KL mismatches, four PQ mismatches, 387 lag
@@ -8,14 +8,19 @@ flags, original audio and all seven success criteria. This is not Final Z.
 
 ## Verified current state
 
-Fixed PID 92227 is the bounded-storage continuation, running with 767/1400 durable sample receipts.
-Original validation now has 82 allocated slots: {'FAIL': 2, 'COMPLETE': 79, 'INTENT': 1}.
+Fixed PID 92227 is the bounded-storage continuation, running with 777/1400 durable sample receipts.
+Original validation now has 84 allocated slots: {'FAIL': 2, 'COMPLETE': 81, 'INTENT': 1}.
 Validation controller PID 92388 and its model child PID 92592 remain active.
 No controller was killed, duplicated, restarted or modified in this resume.
 Progress observations use metadata only; they do not inspect partial B1
 metric values or make a scientific decision. Read per-fold allocations from
 the latest progress checkpoint intent. Both original failed slots remain
 charged to the 150-slot budget.
+
+The current Fidelity Budget introduction now distinguishes the authorized
+comparison from the original failed checks. Its B1 column awaits complete
+reviewed analysis; it is no longer described as blocked by protocol approval.
+No baseline value, locked document or paper section changed in this correction.
 
 Observation: `outputs/v16_20261108T162135Z/campaign-observation-capacity-provenance-checkpoint/result.json`.
 At 07:15:42Z, fixed completion was 764/1400 and validation had allocated

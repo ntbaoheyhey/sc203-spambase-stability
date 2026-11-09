@@ -2,7 +2,7 @@
 
 Verified: original per-sample metrics, 200 official-test sources ×7 variants; no baseline metric recomputation. 1000 source bootstrap resamples, seed20261108. The two deltas telescope numerically but do not identify independent causal components.
 
-B1 recovery is not available: Step0 alignment and evaluator parity remain closed. All predefined types are reported, including types with less evidence.
+B1 recovery awaits the complete fixed campaign and its reviewed analysis. The user-approved KL/PQ/lag amendment permits the ongoing canonical-runtime comparison; the original external parity and lag checks remain FAIL. All predefined types are reported below, including types with less evidence. The baseline values and their original support are unchanged; the B1 column is pending complete-cohort analysis, not evidence that no partial score has been computed. Current execution: `HANDOFF_v16.md`; authorization: `GATE_AMENDMENT_AUTHORIZED.md`.
 
 | Group | N samples/sources | X | V | S | Codec V−X [95% CI] | Restoration S−V [95% CI] | B1 recovery |
 |---|---:|---:|---:|---:|---|---|---|
