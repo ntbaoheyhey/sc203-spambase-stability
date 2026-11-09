@@ -59,3 +59,15 @@ storage constraints and15GiB headroom. Prior historical deviations remain.
    only. At13:00Z perform honest FinalZ, A1–A20 and line-by-line backlog review.
 
 Resume from this handoff and promptv16. Active execution; not FinalZ.
+
+## Continuation ready at 2026-11-09T01:35:04.382456+00:00
+
+Slot8 has completed:9allocated,7complete,2failed,0pending. Its historical wrapper
+then raised the anticipated invocation-bound assertion. Original ambiguous calls
+remain unchanged; fixed PID68544 is preserved with187 durable samples.
+Conservative storage fast path passed13controls and a read-only runtime audit:
+0.097–0.102s versus2.28–2.81s per proof;1,324,709,824 additional bytes reserved.
+See CONSERVATIVE_STORAGE_FASTPATH.md. Original numeric/budget bindings unchanged.
+This checkpoint commits before dispatching continue_validation_bounded.py once.
+Check bounded-validation-dispatch/dispatch.json and its local-only/controller.log
+for the actual PID/status; do not launch a duplicate. Remaining study slots141.

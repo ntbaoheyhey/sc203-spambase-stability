@@ -57,7 +57,7 @@ def main():
     stop()
     pins = [committed_source('scripts/v16/' + name + '.py') for name in
             ('continue_validation_bounded', 'b1_validation_allocation_guard',
-             'b1_earned_budget', 'b1_realized_storage')]
+             'b1_earned_budget', 'b1_realized_storage', 'b1_conservative_release_budget')]
     controls_path = OUT / 'validation-allocation-guard-controls/result.json'
     controls = read(controls_path)
     implementation = read(OUT / 'validation-allocation-guard-controls/intent.json')['implementation']
@@ -83,14 +83,14 @@ def main():
 
     import b1_val_budget
     import b1_val_budgeted_journal
-    from b1_earned_budget import EarnedStudyBudget
+    from b1_conservative_release_budget import ConservativeReleaseBudget
     from b1_validation_allocation_guard import bounded_runner
     from b1_val_controller import run
 
     original_budget = b1_val_budget.StudyBudget
     original_runner = b1_val_budgeted_journal.BudgetSelectionRunner
 
-    class DiagnosticBudget(EarnedStudyBudget):
+    class DiagnosticBudget(ConservativeReleaseBudget):
         def diagnose(self, operation, exc, **arguments):
             path = dest / ('budget-refusal-' + str(len(list(dest.glob('budget-refusal-*.json')))) + '.json')
             put(path, dict(utc=now(), operation=operation, error_type=type(exc).__name__,
