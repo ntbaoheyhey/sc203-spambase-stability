@@ -58,3 +58,26 @@ If that second analysis attempt fails, stop S2 and report; do not retry again.
 Evidence: `v18/s2-diagnosis/access-intent.json`, `original-error.json`,
 `provenance-controls.json`, and the unchanged original attempt 0000 under the v16
 output root. The full audit pins the fixed table and repaired check source.
+
+## Observed second failure — stop, no third attempt
+
+The single rerun started at 2026-11-09T23:27:04Z after repair commit 3401e4a7
+was pushed. Its wrapper exited with code 3 at 23:27:05Z:
+`Immutable controller document differs`. The retained analysis binding pins the
+old b1_collected_evidence.py hash; the new intent pins the committed repaired hash.
+That is the only binding difference. Source pins, controller binding and statistical
+parameters were compared without opening test metric values.
+
+The immutable binding write precedes collection verification, numerical imports
+and the inner try/finally. Consequently attempt 0001 has an intent but no inner
+result receipt; the outer execution wrapper durably records FAIL. No analysis,
+decision, group cache, statistical runtime or report was generated. Preserve all
+original files; do not overwrite the binding or fabricate an inner result.
+
+The alias audit verified all request references but missed the existing binding's
+incompatibility with a changed checker hash. This was an avoidable preflight
+omission, not a statistical or scientific failure. The one permitted rerun is now
+exhausted. v18 explicitly requires stopping S2 after a second failure, irrespective
+of whether the new cause is understood. No third attempt was launched or authorized.
+All seven fixed-B1 criteria, CIs, Holm results and comparator verdicts remain NA.
+See `v18/s2-second-failure.json` and `v18/s2-execution/` under the output root.

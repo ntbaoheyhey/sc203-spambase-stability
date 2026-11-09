@@ -1,0 +1,61 @@
+{
+  "utc": "2026-11-09T23:28:50.760856+00:00",
+  "status": "SECOND_FAILURE_STOP",
+  "classification": "Immutable analysis binding rejects the committed provenance-check repair",
+  "error": "Immutable controller document differs",
+  "reruns": 1,
+  "total_attempt_intents": 2,
+  "old_source": {
+    "path": "scripts/v16/b1_collected_evidence.py",
+    "sha256": "aeb3839e9a1591ed6f20a84586703c574fae8ce3d4de1a6b7fa2ce7239e40ad1"
+  },
+  "repaired_source": {
+    "path": "scripts/v16/b1_collected_evidence.py",
+    "sha256": "175de7dfaa285eab3ef5d5c4e48b87b9c54bb350e26571102aba1119b99c4406"
+  },
+  "old_binding": {
+    "path": "outputs/v16_20261108T162135Z/b1-official-analysis/binding.json",
+    "sha256": "ada38a7f6f0aa9d37e8e7dba964491350029a155a12c8b3559693c1ed41a93a3"
+  },
+  "second_intent": {
+    "path": "outputs/v16_20261108T162135Z/b1-official-analysis/attempts/0001/intent.json",
+    "sha256": "ec2d00197d559f53e8b8ae9cabd1cf18a9cb56ec37cb67c1f074f3c7c0cd39e2"
+  },
+  "wrapper_result": {
+    "path": "outputs/v16_20261108T162135Z/v18/s2-execution/result.json",
+    "sha256": "7f24528d2bc085806226acdf0d738fc5911b54483d869b6a2d89c10eb1ad6620"
+  },
+  "log": {
+    "path": "outputs/v16_20261108T162135Z/v18/s2-execution/stdout.log",
+    "sha256": "c281f78fbd03ce9a2991c948bda4559d4bf1cb5f7d46876cb623fffef19c6ff8"
+  },
+  "failure_location": "b1_official_analysis.run: atomic_document(DEST/binding.json), before its try/finally",
+  "absent_outputs": [
+    "outputs/v16_20261108T162135Z/b1-official-analysis/groups",
+    "outputs/v16_20261108T162135Z/b1-official-analysis/statistical-runtime.json",
+    "outputs/v16_20261108T162135Z/b1-official-analysis/attempts/0001/result.json",
+    "outputs/v16_20261108T162135Z/b1-official-analysis/attempts/0001/analysis.json",
+    "outputs/v16_20261108T162135Z/b1-official-analysis/attempts/0001/decisions.json",
+    "outputs/v16_20261108T162135Z/b1-official-analysis/attempts/0001/collection-evidence.json",
+    "outputs/v16_20261108T162135Z/b1-official-analysis/attempts/0001/report"
+  ],
+  "original_attempt_preserved": true,
+  "numerical_analysis_started": false,
+  "fixed_B1_verdict": null,
+  "criteria": {
+    "1": "NA",
+    "2": "NA",
+    "3": "NA",
+    "4": "NA",
+    "5": "NA",
+    "6": "NA",
+    "7": "NA"
+  },
+  "metric_calls": 0,
+  "model_calls": 0,
+  "new_gpu_hours": 0,
+  "cstar_test_scored": false,
+  "third_attempt_authorized": false,
+  "explanation": "The attempt intent was durable before binding refusal. The inner result writer was not reached; the outer wrapper durably records FAIL. No replacement inner receipt is fabricated.",
+  "preflight_omission": "The full cache-alias audit did not check that a repaired source pin conflicts with the retained immutable analysis binding. This avoidable omission consumed the permitted rerun."
+}

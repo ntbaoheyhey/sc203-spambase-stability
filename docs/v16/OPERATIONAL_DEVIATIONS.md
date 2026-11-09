@@ -125,3 +125,22 @@ files against the matching content hash, preserving all other checks. Seven
 generated-content tests PASS. See V18_S2_DIAGNOSIS.md and its pinned receipts.
 Commit before the single S2 rerun; no metric, input, table, statistical rule or
 test-selected parameter changes. A second S2 failure ends that step.
+
+## v18 second S2 failure and mandatory stop — 2026-11-09T23:27:05Z
+
+The single rerun after commit 3401e4a7 failed before statistics: the existing
+immutable analysis binding still pins the pre-repair checker hash. Only that pin
+differs from the new intent. The full alias preflight missed this binding conflict;
+it was an avoidable omission. The unchanged entry point writes this binding before
+its try/finally, so attempt 0001 has no inner result. The outer execution wrapper
+records FAIL/exit 3. Both original attempts and the old binding remain intact.
+No numerical result, official metric call or GPU work was produced. Per v18,
+S2 is stopped permanently for this run; there is no third attempt, further repair
+or implied fixed-B1 verdict. See V18_S2_DIAGNOSIS.md and v18/s2-second-failure.json.
+
+Finalization also encountered two metadata-only scratch errors: a read used
+watch/state.json instead of local-only/watch/state.json, and a separate metadata
+heredoc repeated the previously disclosed literal-newline syntax mistake. The
+read made no changes and the malformed Python never executed. The independently
+completed close_s2_stop.py result remains durable; it was not repeated. Ad hoc
+metadata heredocs are abandoned in favor of the standalone finalization script.

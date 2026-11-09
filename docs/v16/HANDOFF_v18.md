@@ -1,6 +1,22 @@
-# v18 handoff — active authorized continuation
+# v18 handoff — finalization after authorized S2 stop
 
-## Current checkpoint — 2026-11-09T23:24:09Z
+## Current checkpoint — 2026-11-09T23:32Z
+
+The single permitted S2 rerun failed at 23:27:05Z on the old immutable analysis
+binding's checker hash. This consumes the rerun allowance; do not launch S2 again.
+See V18_S2_DIAGNOSIS.md, B1_TEST_REPORT.md and v18/s2-second-failure.json.
+There is no fixed-B1 scientific verdict, CI, Holm result or reviewed S2 figure.
+The original binding and both attempts are preserved. C* remains frozen and
+EXPLORATORY; no C* test scoring is authorized or present. Validation remains
+147 EVALUATED + 3 UNAVAILABLE, with original slots 148 COMPLETE + 2 FAIL.
+
+Remaining packaging: commit the stop report; stop watcher 31818 via
+watch/STOP_WATCHER, observe its clean exit; generate REPORT_v18.md and
+ACCEPTANCE_v18.json with actual final audit and CPU receipts; commit/push final
+status under the shared Git lock. No scientific work or retry remains authorized.
+CPU-accounting.json records a measured lower bound, not total campaign CPU time.
+
+## Previous checkpoint — 2026-11-09T23:24:09Z
 
 C* freeze committed/pushed as 29e881eb after preregistration f29c9ba9 and complete
 retention 40b0c3c2. The first old S2 error access was recorded at 23:22:00Z.

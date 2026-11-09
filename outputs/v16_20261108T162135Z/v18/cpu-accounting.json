@@ -1,0 +1,98 @@
+{
+  "utc": "2026-11-09T23:27:36.979604+00:00",
+  "scope": "This v18 run only, not the historical full B1 campaign",
+  "rows": [
+    {
+      "stage": "validation continuation",
+      "cpu_seconds": 2290.581682,
+      "evidence": {
+        "path": "outputs/v16_20261108T162135Z/v18/validation-continuation/result.json",
+        "sha256": "a6fe18358a93196ffbb3ed778ad9bfec4f27b608aac8b82ccd253e634ad41d77"
+      }
+    },
+    {
+      "stage": "completion attestation",
+      "cpu_seconds": 8.511028999999999,
+      "evidence": {
+        "path": "outputs/v16_20261108T162135Z/v18/validation-completion-recovery/result.json",
+        "sha256": "c0d79a28a283a4292c71473710ad22c6ccef938b53f5b824a4409fefeb2e8280"
+      }
+    },
+    {
+      "stage": "synthetic compression controls",
+      "cpu_seconds": 0.4970859999999999,
+      "evidence": {
+        "path": "outputs/v16_20261108T162135Z/v18/comp-audit-v2/controls-execution.json",
+        "sha256": "3041db08876975a11997878de0aaece6a957382345ee1063b233a8b001b44e0f"
+      }
+    },
+    {
+      "stage": "validation compression mechanism",
+      "cpu_seconds": 40.97427999999999,
+      "evidence": {
+        "path": "outputs/v16_20261108T162135Z/v18/comp-audit-v2/mechanism-execution.json",
+        "sha256": "65fff4811aef4fadd8c74bf9752c1b44e66d1b06f46019f6a1ed258b4b941d9e"
+      }
+    },
+    {
+      "stage": "full validation receipt audit",
+      "cpu_seconds": 7.707470000000001,
+      "evidence": {
+        "path": "outputs/v16_20261108T162135Z/v18/comp-audit-v2/ledger-execution.json",
+        "sha256": "3fa0b5874dcf796dce9bd3a3a9176a3cc163e32ad81b1aadb582a69266f02f83"
+      }
+    },
+    {
+      "stage": "first retention failure",
+      "cpu_seconds": 38.696769999999994,
+      "evidence": {
+        "path": "outputs/v16_20261108T162135Z/v18/retention-execution/result.json",
+        "sha256": "a0aca105214ecbcc08ce2c2939628f8fc04eb65653adb7fbd736463ff35838bd"
+      }
+    },
+    {
+      "stage": "diagnosed retention recovery",
+      "cpu_seconds": 721.8745369999999,
+      "evidence": {
+        "path": "outputs/v16_20261108T162135Z/v18/retention-recovery-execution/result.json",
+        "sha256": "3d5b2eeb1bebafa365ee1e66c10809a57d3dac926fb340f997a22f2adf1e9dc1"
+      }
+    },
+    {
+      "stage": "single fixed-B1 S2 rerun",
+      "cpu_seconds": 1.3179480000000001,
+      "evidence": {
+        "path": "outputs/v16_20261108T162135Z/v18/s2-execution/result.json",
+        "sha256": "7f24528d2bc085806226acdf0d738fc5911b54483d869b6a2d89c10eb1ad6620"
+      }
+    }
+  ],
+  "pending_stages": [],
+  "measured_cpu_seconds": 3110.1608019999994,
+  "measured_cpu_hours_lower_bound": 0.863933556111111,
+  "exact_total_cpu_hours_available": false,
+  "excluded_uninstrumented_work": [
+    "Original failed descriptive mechanism before its accounting wrapper",
+    "Imports outside measurement intervals, development tests and syntax checks",
+    "Watcher, shell, Git, connector, report generation and orchestration overhead"
+  ],
+  "overlap_policy": "One receipt per disjoint stage; nested original worker/attempt counters are not summed again",
+  "new_gpu_hours": 0,
+  "gpu_ledger_t4_hours_unchanged": "35.495520381984445087",
+  "gpu_ledger_evidence": [
+    {
+      "path": "outputs/v8_20261107T051659Z/budget-ledger-accounts.jsonl",
+      "sha256": "0195bf24cb2a4271d15d4981f71c269cef1684cc72e3ca2ce360203dfa9324b2"
+    },
+    {
+      "path": "registry/v15-gpu-ledger.jsonl",
+      "sha256": "7838d13e4eb77fe8f45a19c319001f8bc70eb6163297149b156a85d171dde4d4"
+    },
+    {
+      "path": "registry/v16-gpu-ledger.jsonl",
+      "sha256": "46ccb785d2c8e50898fbd3e3ad53d74a1ae67e3652bb58c30172f51cc4823abc"
+    }
+  ],
+  "gpu_ledger_includes_historical_provisional_reservations": true,
+  "gpu_gate_t4_hours": 58
+}
