@@ -154,12 +154,12 @@ Both channels' numeric envelopes/gain records are retained; gain figures show L.
 
 ![Transfer gain](figures/v18/comp_gain.png)
 
-| Case | Stratum | Outer crest dB | Outer envelope corr C | Raw gain / target corr L | Smoothed / target corr L | High-clamped bins L |
-|---|---|---:|---:|---:|---:|---:|
+| Case | Stratum | Outer crest dB | Outer envelope corr C | Raw gain / target corr L | Clamped / target corr L | Smoothed / target corr L | High-clamped bins L |
+|---|---|---:|---:|---:|---:|---:|---:|
 '''
     for f in d['figures']:
         r=f['ratio_detail'][0];v=f['features']['outer']
-        body+=f"| {f['sample_id']} | {f['category']} | {v['crest_db']:.4f} | {v['envelope_correlation_C']:.6f} | {r['target_gain_correlations']['raw']:.6f} | {r['target_gain_correlations']['smoothed']:.6f} | {r['diagnostics']['fraction_ratio_high_clamped']:.4%} |\n"
+        body+=f"| {f['sample_id']} | {f['category']} | {v['crest_db']:.4f} | {v['envelope_correlation_C']:.6f} | {r['target_gain_correlations']['raw']:.6f} | {r['target_gain_correlations']['clamped']:.6f} | {r['target_gain_correlations']['smoothed']:.6f} | {r['diagnostics']['fraction_ratio_high_clamped']:.4%} |\n"
     body+='''
 The S/V magnitude ratio carries time-varying gain correction: its energy-weighted
 gain follows the clean/input gain in the inspected cases. The three worst cases
