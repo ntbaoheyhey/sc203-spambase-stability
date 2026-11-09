@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-09T01:36:14.171587+00:00",
+  "proof": {
+    "counts": {
+      "allocated": 9,
+      "per_fold": [
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "complete": 7,
+      "failed": 2,
+      "pending": 0,
+      "real_trials": 9,
+      "scope": "official_val"
+    },
+    "journal": {
+      "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/study/journal/events.jsonl",
+      "sha256": "f62a49f6d747d4ca2aab1b99e1f65bc99bfc19f8719576832990dc812715233d"
+    },
+    "prior_controller": {
+      "path": "outputs/v16_20261108T162135Z/b1-official-validation/attempts/0004/result.json",
+      "sha256": "86e0030b21ffb349b613344f84d2ce45b509b76587be2ea87bc30416540dc7f3"
+    },
+    "prior_wrapper": {
+      "path": "outputs/v16_20261108T162135Z/validation-pending-resume/result.json",
+      "sha256": "39b1e70d3dd8c8634815d409855623508914d20e7b0bb559c55ffa6c216cc7e3"
+    },
+    "preserved_ambiguous_intents": [
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/execution/metrics/445cc9ebca50fee42d04d38aff59a1929ccb19f99d5d1c380a0c8ec164c119d3/intent.json",
+        "sha256": "2d947067312dc7666e454dd54f53bbd2c0a50181b8727aa3acb05f0c42843be8"
+      },
+      {
+        "path": "outputs/v16_20261108T162135Z/local-only/b1-official-validation/execution/metrics/4c63a9fd98189b4762e05901933f6b0fa7d21b3fd3b17c67c58ed3c9b5474320/intent.json",
+        "sha256": "ec8083cd1cdd3cbf034161970b8b854b07a35d06bc332b8ceedc56e93bb874b9"
+      }
+    ],
+    "binding": {
+      "path": "outputs/v16_20261108T162135Z/b1-official-validation/binding.json",
+      "sha256": "40a1566e74830b7a3201b656898c158964e812c04f224f44bbe5c936b9ff360c"
+    }
+  },
+  "storage": {
+    "free_bytes": 202154995712,
+    "required_free_bytes": 196173414564,
+    "used_fixed_bytes": 20928549440,
+    "used_validation_bytes": 26954080,
+    "realized_credit_bytes": 4498817604,
+    "verified_completed_samples": 188,
+    "verified_completed_branches": 1128,
+    "fixed_limit_bytes": 188341739144,
+    "validation_limit_bytes": 17179869184,
+    "headroom_bytes": 16106127360,
+    "future_compression_assumed": false,
+    "output_deleted": false
+  },
+  "sources": [
+    {
+      "path": "scripts/v16/continue_validation_bounded.py",
+      "sha256": "29c54bcb75b5f43cebe3b80b4eebe46f96d7da14ca26a3d74f796de6c20899b5"
+    },
+    {
+      "path": "scripts/v16/b1_validation_allocation_guard.py",
+      "sha256": "f4e65d9f99393f7c84e74a48facf6084b1538b652ffe873733793eb1e927076d"
+    },
+    {
+      "path": "scripts/v16/b1_earned_budget.py",
+      "sha256": "4af370ba447a070a2016d4c6c62e8ee3d29cf769ea52fbd81203306152da4280"
+    },
+    {
+      "path": "scripts/v16/b1_realized_storage.py",
+      "sha256": "f7df5b8ec3498fe2669d728f4c9d0ec883e221ce0e49a4762dee389bfeccd95d"
+    },
+    {
+      "path": "scripts/v16/b1_conservative_release_budget.py",
+      "sha256": "aba1e94a6928578d2770af21197426dca25b9fba27f4fb4d27f93c37af2fa7ec"
+    }
+  ],
+  "controls": {
+    "path": "outputs/v16_20261108T162135Z/validation-allocation-guard-controls/result.json",
+    "sha256": "79df1e04e43ca61eb1e0248dee551aae8c3a23118a5f1cfcc934f640cf001cb2"
+  },
+  "parameters": {
+    "maximum_new_trials": 141,
+    "total_cap": 150,
+    "prior_allocated": 9,
+    "sampler_reset": false,
+    "numerical_recipe_changed": false,
+    "new_gpu_hours": 0
+  }
+}
