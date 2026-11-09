@@ -43,3 +43,26 @@ Metadata clarification: the first observer receipt named its list of opaque
 receipt-file stems `fixed_sample_ids`; those values are file identifiers, not
 dataset source/variant IDs. Subsequent observations use `fixed_receipt_stems`.
 The old receipt is retained unchanged, and all completion counts are unaffected.
+
+## Continuation at 2026-11-09 05:34Z
+
+The post-recovery observation records 585/1,400 fixed completions, with 55
+validation allocations (52 complete, two historical failures and one pending).
+The 15/30/60-minute fixed rates are 104/74/87 samples per hour, projecting
+7.84/11.01/9.37 further hours for scoring alone. The longer windows include the
+05:10Z storage interruption; even the 15-minute rate is only a short-window
+estimate. They do not establish a completion time or a scientific outcome.
+
+Free space is 126,796,570,624 bytes (118.09 GiB). Both existing controllers are
+active under the reviewed bounded-storage continuation; no process was replaced
+or new Kaggle work launched. The observer now records free bytes alongside the
+counts, without reading scores or changing the active scorers. No full-campaign
+disk guarantee is inferred from available space. The 15 GiB headroom, per-write
+guards and category ceilings remain in force.
+
+There are approximately 7.43 hours until the 13:00Z reporting cutoff. A complete
+reviewed result by that cutoff is therefore at risk. Final Z will distinguish
+unfinished scoring/statistics from a negative scientific result and preserve
+any still-running authorized process. Evidence:
+`outputs/v16_20261108T162135Z/campaign-observation-capacity-0540/result.json`
+(the receipt's UTC field, not the observation label, is the measured time).

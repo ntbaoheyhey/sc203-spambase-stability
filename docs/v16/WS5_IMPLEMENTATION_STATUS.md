@@ -1,6 +1,6 @@
 # WS5 implementation and ongoing official selection
 
-Current 2026-11-09T05:19:30.954249+00:00: original selection continues; 51 slots allocated, states {'FAIL': 2, 'COMPLETE': 48, 'INTENT': 1}. Slot10 reused all232 completed scalar/PQ receipts; no new ambiguous metric exists. All150 original slots must resolve before selection/importance. See WS5_CONCURRENT_RENAME_RECOVERY.md. Earlier paragraphs below are historical implementation checkpoints.
+Current 2026-11-09T05:35:44.008145+00:00: original selection continues; 55 slots allocated, states {'FAIL': 2, 'COMPLETE': 52, 'INTENT': 1}. Slot10 reused all232 completed scalar/PQ receipts; no new ambiguous metric exists. All150 original slots must resolve before selection/importance. See WS5_CONCURRENT_RENAME_RECOVERY.md. Earlier paragraphs below are historical implementation checkpoints.
 
 The search specification remains `WS5_PROSPECTIVE_SELECTION.md`. `scripts/v16/b1_selection_transform.py` now implements its waveform transform, independently of Optuna, route fitting or test scoring. Every official-validation call still requires the original Step0/parity gate. The public selection transform rejects official-test scope. No trial or frozen configuration exists.
 

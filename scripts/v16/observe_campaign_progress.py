@@ -2,6 +2,7 @@
 from common import *
 import argparse
 from collections import Counter
+import shutil
 
 
 def main():
@@ -50,6 +51,7 @@ def main():
         processes=relevant, stop_exists=Path('STOP').exists(),
         selection_exists=(OUT / 'b1-official-validation/selection.json').exists(),
         freeze_exists=Path('FROZEN_SELECTION_v16.json').exists(),
+        disk_free_bytes=shutil.disk_usage('.').free,
         scoring_forecast_excludes='Statistics, verification, visual review, selected test and interruptions.',
         snapshot_is_atomic_across_workers=False, scientific_verdict=None,
         new_metric_calls=0, new_gpu_hours=0)
