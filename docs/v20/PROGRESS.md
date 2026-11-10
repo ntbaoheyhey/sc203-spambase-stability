@@ -333,3 +333,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:27:23.998714+00:00 — PRE-STEP local poll-checkpoint repair: authority=fix-1 tooling repair and section 5e; duplicate check=all five observers exited, original submissions unchanged; account=none/GPU=0. The executor launched overlapping status observers; account mutex refused four, so remote reads remained serialized. Preserve raw logs and stage portable redacted copies only; no scientific retry.
 
 2026-11-10T19:27:24.000591+00:00 — RESULT local tooling repaired: existing raw logs retained outside commit, exact task index recovered; future same-account observations wait for process completion. Dev1 replacement RUNNING; four descriptive jobs RUNNING in saved watcher observations. No job submitted or metric repeated.
+
+2026-11-10T19:27:43.334611+00:00 — PRE-STEP R/poll codec-score-run1400-4part-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:27:46.237579+00:00 — RESULT R/poll codec-score-run1400-4part-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T192743.334858+0000/result.json; no retry.
