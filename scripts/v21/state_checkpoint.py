@@ -51,7 +51,7 @@ def main():
     names = ['codec-generate-1'] + ['ablation-score-2-' + str(i) for i in range(1, 5)]
     for p in sorted(base.glob('*/submission-intent.json')):
         if p.parent.name.startswith(('codec-score-dev-1', 'codec-score-run1400',
-                                     'ablation-score-1-', 'codec-comparison-score', 'bootstrap-', 'codec-dev1p2', 'fgd-audio-', 'baseline-gen-', 'baseline-score-', 'metric-cache-export')):
+                                     'ablation-score-1-', 'codec-comparison-score', 'bootstrap-', 'codec-dev1p2', 'fgd-audio-', 'baseline-gen-', 'baseline-score-', 'metric-cache-export', 'codec-metadata-export')):
             if p.parent.name not in names:
                 names.append(p.parent.name)
     jobs = []

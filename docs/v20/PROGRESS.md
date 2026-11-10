@@ -2267,3 +2267,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:09:49.656918+00:00 — PRE-STEP R/poll ablation-score-1-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T23:09:51.784591+00:00 — RESULT R/poll ablation-score-1-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T230949.657153+0000/result.json; no retry.
+
+2026-11-10T23:10:34.112067+00:00 — PRE-STEP R/metadata transfer status tracking: authority=AUTHORIZATION.md fix-1/5b/fix-3; duplicate check=unique transfer submission and existing state writer; account=none/GPU=0. Inventory-only change, no original job mutation.
+
+2026-11-10T23:10:34.138366+00:00 — RESULT R/transfer tracking: unique transfer included in live STATE; source owners and all seals unchanged. Evidence=outputs/v16_20261108T162135Z/v21/metadata-transfer-tracking-v1/receipt.json
