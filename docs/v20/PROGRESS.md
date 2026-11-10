@@ -1163,3 +1163,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:19:45.776059+00:00 — PRE-STEP 5e/baseline GPU submit baseline-gen-dev3-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=vientaifjs; quota=fresh exact-account check and conservative reservation inside submit_gpu before a sole SaveKernel. No training, metric or test-data action.
 
 2026-11-10T21:19:45.813283+00:00 — RESULT 5e/baseline GPU submit baseline-gen-dev3-assets: PARKED_RECONCILE_NO_RESUBMIT; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-submit-2026-11-10T211945.776218+0000/result.json
+
+2026-11-10T21:19:52.964154+00:00 — PRE-STEP 5e/baseline GPU submit baseline-gen-dev4-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=aajayagh; quota=fresh exact-account check and conservative reservation inside submit_gpu before a sole SaveKernel. No training, metric or test-data action.
+
+2026-11-10T21:19:53.001607+00:00 — RESULT 5e/baseline GPU submit baseline-gen-dev4-assets: PARKED_RECONCILE_NO_RESUBMIT; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-submit-2026-11-10T211952.964338+0000/result.json
