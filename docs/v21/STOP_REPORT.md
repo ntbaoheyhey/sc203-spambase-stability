@@ -1,3 +1,7 @@
+# Historical stop — superseded by amendment-2
+
+The user explicitly continued at 2026-11-10 17:24Z and replaced the impossible expected-audio-hash-from-metadata wording. This stop is no longer active. Phase R continues without new audio; FGD uses HF revision tree/LFS provenance under AUTHORIZATION.md amendment-2. Historical evidence below is preserved.
+
 # v21 evidence-backed stop
 
 Updated 2026-11-10T17:20:11.768253+00:00. This is a user-listed stop condition, not F2 success.

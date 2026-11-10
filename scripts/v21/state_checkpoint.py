@@ -35,12 +35,18 @@ def main():
     mismatch = bool(previous and head != previous)
     # These folders are the original pending jobs named in HANDOFF_v20.md.
     names = ['codec-generate-1'] + ['ablation-score-2-' + str(i) for i in range(1, 5)]
+    for p in sorted(base.glob('*/submission-intent.json')):
+        if p.parent.name.startswith(('codec-score-dev-1', 'codec-score-run1400',
+                                     'ablation-score-1-', 'codec-comparison-score')):
+            if p.parent.name not in names:
+                names.append(p.parent.name)
     jobs = []
     for name in names:
         folder = base / name
         files = {n: folder / n for n in ('spec.json', 'submission.json',
                  'submission-intent.json', 'latest-status.json')}
-        spec, saved, intent, status = (read(files[n]) for n in files)
+        spec, saved, intent = (read(files[n]) for n in ('spec.json', 'submission.json', 'submission-intent.json'))
+        status = read(files['latest-status.json']) if files['latest-status.json'].exists() else dict(status='NOT_YET_POLLED',utc=intent['utc'])
         receipt = folder / 'metadata-collection.json'
         collection = None
         if receipt.exists():
@@ -54,7 +60,7 @@ def main():
             ref=saved['ref'].removeprefix('/code/'), kernel_id=saved['kernel_id'],
             submitted_utc=intent['utc'], status=status['status'], status_utc=status['utc'],
             collection=collection, sources={n:dict(path=str(p),sha256=sha(p))
-                                           for n,p in files.items()}))
+                                           for n,p in files.items() if p.exists()}))
     raw = subprocess.check_output(['ps', '-axo', 'pid,ppid,etime,command'], text=True)
     processes = [line.strip().replace(str(Path.home()), '<HOME>') for line in raw.splitlines()
                  if ('tools/v16_watch.py' in line or 'scripts/v20/kaggle_job.py' in line
@@ -91,7 +97,7 @@ def main():
         f'Evidence: `{evidence_path}`; status is copied from timestamped receipts, not a new remote poll.',
         f'Disk free: {free/10**9:.3f} GB ({free} bytes); minimum 50 GB (AUTHORIZATION.md:63).',
         f'STOP files present: {json.dumps(stops)}.',
-        'Jobs below are original identities; terminal status does not mean collection is complete.',
+        'Jobs below retain original identities; terminal status does not mean collection is complete.',
         '| Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |',
         '|---|---|---|---|---|',
     ]
@@ -108,13 +114,16 @@ def main():
               'Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.',
               'Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.',
               'No Phase R group verdict yet; F0/F1/F2 remain gated. No partial group statistics.',
+              'AMENDMENT-2 (user 2026-11-10 17:24Z): Phase R needs no new audio; metadata has no audio hashes and must never block Phase R. Prior STOP_REPORT is superseded.',
+              'FGD train provenance: commit pinned HF revision tree path/size/LFS SHA256 before download; verify stored shard bytes/size; one re-download on mismatch, second mismatch STOP; non-LFS ETag+size marked weaker.',
+              'FGD decoded clip first-seen hashes go to registry; reuse must match. Cross-check source IDs and official TRAIN split against verified metadata, zero test/validation. Asset STOP means failure of amendment-2 B.1–B.4.',
               'DO NOT STOP UNTIL DONE (user 2026-11-10 17:07Z; AUTHORIZATION.md persistence amendment).',
               'DONE: F2 freeze/prereg committed+pushed, or evidence-backed stop: non-codec Phase R; F0.1 FAIL; identical prior; root STOP; required asset not hash-verifiable; all six quotas exhausted; required authorization missing; same failure twice.',
               'Running jobs, phase transitions and diagnosable errors do not end the turn. While waiting: serialized read-only polls <=9 min plus novelty/design, adapter tests after novelty, train metadata audits or next bundles; scientific gates remain closed until met.',
               'Before pausing output: write exact next action here and execute it. Only at DONE finalize STATE/HANDOFF, stop watcher with STOP_WATCHER (not external caffeinate), push and report section 7.',
               'Before each step: append PROGRESS with phase/step, authorization line, duplicate check and account/quota; after it update STATE and commit/push exact task paths.',
               'After compaction/gap >15 min, before submit/download/GPU spend, or uncertainty: read STATE → AUTHORIZATION → HANDOFF_v21 → PROGRESS tail; pull ff-only; reconcile HEAD/receipts before action.',
-              'Resume: Continue SC203 v21 from this file; execute the re-entry protocol, respect UI stop, finish original Phase R collections without resubmitting, resolve private-source access for approved accounts, then follow HANDOFF_v21; no fresh-test scoring.']
+              'Resume: Read STATE → AUTHORIZATION → HANDOFF → PROGRESS and pull/reconcile; continue Phase R original collections and HANDOFF steps 2–6 across six accounts. Amendment-2 supersedes the audio-hash stop; no fresh-test scoring.']
     assert len(lines) <= 60, len(lines)
     state.write_text('\n'.join(lines)+'\n')
     if args.handoff:

@@ -1,13 +1,13 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T17:20:58.083465+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: STOP finalized: required FGD metadata audio digests absent
-Exact next action: Honor STOP_REPORT.md. Resume only after explicit continuation resolves the audio-hash contract; first reconcile existing collector receipts and follow mandatory re-entry.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8d3f65870cde6cbe877fa471dbfc5da64d814f45`.
+Updated UTC: 2026-11-10T17:27:06.139149+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: R resumed by amendment-2; watcher restart authorized
+Exact next action: Archive prior STOP_WATCHER, verify singleton free and restart status-only watcher; preserve original collector; submit verified dev1 bundles once.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `684033b809baa87690988e985d359d4a9f130cd9`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T172058.083465+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 162.287 GB (162286780416 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T172706.139149+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 162.208 GB (162207621120 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: ["outputs/v16_20261108T162135Z/watch/STOP_WATCHER"].
-Jobs below are original identities; terminal status does not mean collection is complete.
+Jobs below retain original identities; terminal status does not mean collection is complete.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
 |---|---|---|---|---|
 | aajayagh | aajayagh/sc203-v20-codec-generate-1-20261110 / 144161954 | 2026-11-10T08:12:58.491774+00:00 | COMPLETE / 2026-11-10T16:27:57.610908+00:00 | 450 file hashes PASS |
@@ -17,18 +17,20 @@ Jobs below are original identities; terminal status does not mean collection is 
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-4-20261110 / 144203392 | 2026-11-10T13:07:39.900562+00:00 | RUNNING / 2026-11-10T16:42:07.728638+00:00 | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 92453 92377    36:43 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
-- 6101 37137    04:18 caffeinate -i -s
-Blockers: AUTHORIZATION.md:47,88; audio-hash-contract/audit.json has zero expected audio digests; watcher stopped cleanly.
+- 92453 92377    42:51 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
+Blockers: none recorded
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
 Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.
 Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.
 No Phase R group verdict yet; F0/F1/F2 remain gated. No partial group statistics.
+AMENDMENT-2 (user 2026-11-10 17:24Z): Phase R needs no new audio; metadata has no audio hashes and must never block Phase R. Prior STOP_REPORT is superseded.
+FGD train provenance: commit pinned HF revision tree path/size/LFS SHA256 before download; verify stored shard bytes/size; one re-download on mismatch, second mismatch STOP; non-LFS ETag+size marked weaker.
+FGD decoded clip first-seen hashes go to registry; reuse must match. Cross-check source IDs and official TRAIN split against verified metadata, zero test/validation. Asset STOP means failure of amendment-2 B.1–B.4.
 DO NOT STOP UNTIL DONE (user 2026-11-10 17:07Z; AUTHORIZATION.md persistence amendment).
 DONE: F2 freeze/prereg committed+pushed, or evidence-backed stop: non-codec Phase R; F0.1 FAIL; identical prior; root STOP; required asset not hash-verifiable; all six quotas exhausted; required authorization missing; same failure twice.
 Running jobs, phase transitions and diagnosable errors do not end the turn. While waiting: serialized read-only polls <=9 min plus novelty/design, adapter tests after novelty, train metadata audits or next bundles; scientific gates remain closed until met.
 Before pausing output: write exact next action here and execute it. Only at DONE finalize STATE/HANDOFF, stop watcher with STOP_WATCHER (not external caffeinate), push and report section 7.
 Before each step: append PROGRESS with phase/step, authorization line, duplicate check and account/quota; after it update STATE and commit/push exact task paths.
 After compaction/gap >15 min, before submit/download/GPU spend, or uncertainty: read STATE → AUTHORIZATION → HANDOFF_v21 → PROGRESS tail; pull ff-only; reconcile HEAD/receipts before action.
-Resume: Honor STOP_REPORT.md; after explicit continuation read STATE → AUTHORIZATION → HANDOFF → PROGRESS, pull and reconcile committed receipts and active collector. Preserve unsubmitted bundles and no fresh-test scoring.
+Resume: Read STATE → AUTHORIZATION → HANDOFF → PROGRESS and pull/reconcile; continue Phase R original collections and HANDOFF steps 2–6 across six accounts. Amendment-2 supersedes the audio-hash stop; no fresh-test scoring.

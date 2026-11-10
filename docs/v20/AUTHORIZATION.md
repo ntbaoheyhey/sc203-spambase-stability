@@ -44,7 +44,7 @@ Current disposition: onboarding evidence is in `docs/v21/ONBOARDING_CHECK.md`; f
 The user explicitly drops the **full audio local** requirement from section B. This supersedes the blocked disposition above; continue without waiting for another approval.
 
 1. Phase R uses existing Kaggle outputs/caches only. Collect original jobs; never resubmit them. No local audio is needed.
-2. For FGD, fetch only selected official-TRAIN clips at SonicMasterDataset revision `04cc0dd51ff748b41373308d9ee152796c840233`, preferably inside Kaggle with the same loader as v20 inputs-headerfix. Verify every file's SHA256 against the 1,894 verified metadata files before use and retain receipts. Do not invent an expected audio hash where metadata contains none; inspect the provenance schema before implementing this requirement.
+2. Historical wording, superseded by amendment-2 below: FGD audio was to be compared against expected SHA256 in the verified metadata. The user corrected this impossible requirement at 17:24Z; metadata contains no audio hashes. Use amendment-2's HF revision/file provenance and train-only cross-check instead.
 3. Download audio to the Mac only if strictly necessary, report size first, retain at least 30 GB free, and never fetch test-split audio beyond what already exists.
 4. Spread new jobs over all six authorized accounts, including the four unused profiles. Verify identity and pinned private assets before first job on each account. All other v21b conditions and scientific gates remain unchanged.
 
@@ -91,3 +91,19 @@ Implementation of the already-authorized six-account job distribution may provis
 4. Diagnose errors and record deviations. Permit one recovery per failure type; the same failure twice requires a documented stop. Never resubmit a running or sealed job.
 5. Before any pause in output, overwrite STATE with the exact next action, then execute it immediately.
 6. Only when truly DONE, send the section-7 final report, finalize STATE and HANDOFF, stop the watcher cooperatively via STOP_WATCHER (never external caffeinate 68504), and push.
+
+## v21b amendment-2 — explicit user correction 2026-11-10 17:24Z
+
+This replaces the 16:25Z item 2 requirement to verify audio hashes against metadata. The user identifies that wording as a prompt error, not an executor error. The prior hash-contract stop is superseded. Continue immediately without waiting; all scientific gates and the persistence rules remain active.
+
+A. **Phase R needs no new audio and must proceed now.** Restart the watcher status-only, collect the original codec-generate-1 and four ablation-score-2 jobs (reuse verified collections; never resubmit), then follow HANDOFF_v20 immediate steps 2–6 across all six approved accounts. The FGD audio-provenance issue must never block Phase R. Preserve existing collectors and remote jobs; archive the prior STOP_WATCHER evidence before the authorized watcher restart.
+
+B. **FGD new audio, official train only:**
+
+1. Pin HF dataset revision `04cc0dd51ff748b41373308d9ee152796c840233`. Resolve every required stored file/shard through the HF API tree at that revision; record path, size and LFS oid (SHA256 of the stored file/shard) as the expected hash. Commit the manifest before downloading.
+2. Download preferably inside Kaggle. Recompute each stored file/shard SHA256 and size; require exact matches with the committed expected LFS oid and size. A mismatch fails that file; allow one re-download. A second mismatch stops with evidence.
+3. Compute per-clip SHA256 of decoded audio as a first-seen registry receipt. Later reuse must match that receipt.
+4. If a required file is non-LFS and has no LFS oid, use HF ETag plus size at the pinned revision as the expected identity; label this weaker provenance.
+5. Cross-check audio source IDs and splits against the 1,894 verified metadata files: official train only, zero test or validation clips used. Retain the existing no-new-test-audio boundary.
+
+C. The "asset not hash-verifiable" stop now means failure of B.1–B.4, **not absence of audio hashes in metadata**. Metadata-only hash-contract evidence remains valid historical evidence but is no longer a blocker. No fresh-test scoring, sealed-request duplication, other Kaggle profiles, merge/publication or external awake-process control is authorized. Keep at least 50 GB free. Continue without waiting, as expressly instructed by the user (including the user's section 5c reference).
