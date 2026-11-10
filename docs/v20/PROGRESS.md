@@ -1999,3 +1999,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:44:17.842531+00:00 — PRE-STEP R/poll baseline-score-dev1-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev1-part2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T22:44:19.972127+00:00 — RESULT R/poll baseline-score-dev1-part2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T224417.842729+0000/result.json; no retry.
+
+2026-11-10T22:44:25.374051+00:00 — PRE-STEP R/poll baseline-score-dev3-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:44:28.339809+00:00 — RESULT R/poll baseline-score-dev3-part2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T224425.374246+0000/result.json; no retry.
