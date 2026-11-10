@@ -665,3 +665,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:26:07.586989+00:00 — PRE-STEP R/submit ablation-score-1-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T20:26:12.659267+00:00 — RESULT R/submit ablation-score-1-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T202607.587212+0000/result.json; no retry.
+
+2026-11-10T20:26:43.393383+00:00 — PRE-STEP 5e/offline wheel private asset upload: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=unique pinned archive/dataset intents, previous bootstrap has no scientific output; account=sirvesta128, CPU only/GPU=0; no public resource, model, metric or audio.
+
+2026-11-10T20:26:43.496570+00:00 — LOCAL TOOLING DIAGNOSIS offline-wheel upload: missing KAGGLE_CONFIG_DIR failed the Session precondition before transport or upload intent. Preserve upload-result.json; use the pinned remote interpreter and explicit SC203 config, with a separate receipt. This is fix-1 local repair, not a remote retry.
+
+2026-11-10T20:27:00.288031+00:00 — RESULT 5e/offline wheel asset upload: CREATED_PENDING_VERIFICATION; no scientific call.
