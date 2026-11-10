@@ -41,3 +41,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: Original dev1 part2, same-bundle recovery, and later bootstrap-only probe; all evidence retained.
 - Next alternative: Use four already-working profiles for Phase R now; prepare exact pinned Linux offline wheels before another sirvesta128 bootstrap. No immediate repeated network probe.
 - User decision: None for authorized alternatives; no runtime-pin or gate waiver requested.
+
+## 2026-11-10T20:33:43.282633+00:00 — sirvesta128 offline bootstrap PASS
+
+- Item: a verified offline installation now bypasses the parked PyPI DNS dependency. The earlier failures stay unchanged.
+- Evidence: `outputs/v16_20261108T162135Z/v20b/bootstrap-sir-offline/collected/offline-bootstrap/result.json`, SHA256 `1bd01b5ae10ec609bca840a71d49dc90a92307d01ba3c89e42a9cd43afc144d9`; Python and all pinned runtime packages match, with zero model/metric/audio calls. Private wheel dataset version 1 and mounted archive/per-wheel hashes were verified before installation.
+- Attempts: one new offline-only CPU bootstrap after exact pinned wheel preparation; local missing-config repair occurred before any remote upload and is recorded separately. No duplicate scientific partition was submitted.
+- Next alternative: use the same verified offline asset for future otherwise-authorized jobs on this account, after private-input/identity/quota verification. Existing running/complete Phase R owners are never replaced.
+- User decision: none for this operational alternative. Phase R and F0/F1 scientific gates remain closed until their own evidence passes.
