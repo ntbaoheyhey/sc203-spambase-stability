@@ -141,6 +141,21 @@ class WatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.watcher.snapshot()
 
+    def test_remote_stall_is_status_only(self):
+        row=dict(ref='aajayagh/invented',status='RUNNING')
+        self.watcher.remote_stalls([row], now=100)
+        self.watcher.remote_stalls([row], now=2799)
+        self.assertNotIn('KAGGLE_STALL_invented', self.watcher.state['events'])
+        self.watcher.remote_stalls([row], now=2800)
+        self.assertIn('KAGGLE_STALL_invented', self.watcher.state['events'])
+        self.assertFalse((self.root/'dummy-count').exists())
+
+    def test_remote_transition_resets_observation(self):
+        self.watcher.remote_stalls([dict(ref='aajayagh/invented',status='QUEUED')], now=100)
+        self.watcher.remote_stalls([dict(ref='aajayagh/invented',status='RUNNING')], now=2700)
+        self.watcher.remote_stalls([dict(ref='aajayagh/invented',status='COMPLETE')], now=6000)
+        self.assertNotIn('KAGGLE_STALL_invented', self.watcher.state['events'])
+
 
 if __name__=='__main__':
     stream=io.StringIO()

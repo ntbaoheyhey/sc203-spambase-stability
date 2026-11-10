@@ -179,6 +179,8 @@ class Watcher:
                     if result.returncode:
                         self.event('KAGGLE_POLL_FAILED_'+folder.name,dict(returncode=result.returncode,manual_diagnosis=True))
                     if latest.exists(): previous = read(latest)
+                if previous and (self.root/folder/'submission-intent.json').exists():
+                    previous = dict(previous, submitted_utc=read(self.root/folder/'submission-intent.json')['utc'])
                 kaggle.append(previous)
                 if previous.get('status') in ('COMPLETE','ERROR','CANCELLED'):
                     self.event('KAGGLE_EXIT_'+folder.name,dict(ref=previous['ref'],status=previous['status']))
@@ -222,12 +224,30 @@ class Watcher:
         temp.replace(target)
         write(self.state_path, self.state)
 
+    def remote_stalls(self, rows, now=None):
+        now = time.time() if now is None else now
+        observed = self.state.setdefault('remote_observations', {})
+        for row in rows:
+            ref, status = row.get('ref'), row.get('status')
+            if not ref or status not in ('RUNNING', 'QUEUED'):
+                continue
+            old = observed.get(ref)
+            submitted = dt.datetime.fromisoformat(row['submitted_utc']).timestamp() if row.get('submitted_utc') else now
+            since = old['since'] if old and old['status'] == status else now if old else min(submitted, now)
+            observed[ref] = dict(status=status, since=since)
+            if now-since >= 2700:
+                self.event('KAGGLE_STALL_'+ref.split('/')[-1], dict(
+                    ref=ref, status=status, unchanged_seconds=now-since,
+                    progress_observable=False, manual_diagnosis=True,
+                    interpretation='No observable state progress for 45 minutes; this is not proof computation has stalled. No launch or kill action.'))
+
     def tick(self):
         row = self.snapshot()
         if row['stop_exists'] or (self.watch / 'STOP_WATCHER').exists():
             row['watcher_status'] = 'STOPPED_ROOT_STOP' if row['stop_exists'] else 'STOPPED_CLEANLY'
             self.persist(row)
             return False
+        self.remote_stalls(row.get('kaggle', []))
         for label, alive in row['alive'].items():
             if not alive and self.state['alive'].get(label, True):
                 self.event('EXIT_' + label, dict(pid=row['pids'][label], process_alive=False))
