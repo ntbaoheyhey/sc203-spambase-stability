@@ -1965,3 +1965,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:37:38.506045+00:00 — PRE-STEP 5e/continuation reconciliation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=exact-once amendment entries, original collector13589 receipt and existing job intents/processes; account=none/GPU=0. Reuse all original jobs and sealed data; no restart, download or metric request.
 
 2026-11-10T22:37:38.929935+00:00 — RESULT 5e/continuation reconciliation: amendment counts and collector13589 receipt hashes PASS; original jobs/processes retained. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T223738.506322+0000/evidence.json
+
+2026-11-10T22:38:32.405100+00:00 — STATE HEAD mismatch: prior checkpoint fc48b5d49c1b425a70907c01e78753f7e62a0192, live 7fe31adc7465d638b1ea7ab93c7621c419679a55; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T223832.405100+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
