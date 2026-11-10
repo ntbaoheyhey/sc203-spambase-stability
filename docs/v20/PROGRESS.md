@@ -425,3 +425,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:47:57.132518+00:00 — RESULT 5e/pure-train-shard alternative: metadata v2 and LFS expected pins complete; v1 preserved, no audio or metrics. Eligible sources=9678, required shards=474; split counts unchanged.
 
 2026-11-10T19:49:14.214266+00:00 — PRE-STEP 5e/FGD pinned-runtime synthetic bootstrap: authority=AUTHORIZATION.md fix-3 independent design/code/tests and allowed CPU bootstrap; duplicate check=unique absent folder, mnhcutephoomaique original codec job COMPLETE, no inputs/data/metrics; account=mnhcutephoomaique, CPU/GPU=0. Check adapter contracts on pinned runtime without checkpoint/data download.
+
+2026-11-10T19:49:22.736167+00:00 — PRE-STEP R/submit bootstrap-fgd-mnh: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-fgd-mnh/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:49:26.206842+00:00 — RESULT R/submit bootstrap-fgd-mnh: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T194922.736573+0000/result.json; no retry.
