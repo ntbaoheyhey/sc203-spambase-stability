@@ -805,3 +805,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:41:08.833881+00:00 — PRE-STEP R/poll ablation-score-1-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T20:41:10.967441+00:00 — RESULT R/poll ablation-score-1-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T204108.834073+0000/result.json; no retry.
+
+2026-11-10T20:41:15.999127+00:00 — PRE-STEP 5e/baseline pilot grant: authority=AUTHORIZATION.md fix-3 section 5e and private-sharing interpretation; duplicate check=committed unique baseline pilot with no submission intent, immutable source and retained IAM bindings; account=mnhcutephoomaique, GPU=0. No job, metric or audio download.
+
+2026-11-10T20:41:17.125213+00:00 — PRE-STEP R/poll fgd-audio-dev-part-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-audio-dev-part-3/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:41:19.277253+00:00 — RESULT R/poll fgd-audio-dev-part-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T204117.125401+0000/result.json; no retry.
+
+2026-11-10T20:41:19.554942+00:00 — RESULT 5e/baseline pilot grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T204116.129830+0000/result.json
