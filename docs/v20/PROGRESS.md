@@ -2649,3 +2649,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:44:14.146229+00:00 — PRE-STEP 5e/paper methods draft: authority=AUTHORIZATION.md fix-3 research/report queue; duplicate check=absent methods artifact and committed protocol/preparation receipts, no incomplete outcome reads or analysis; account=none/GPU=0. Separate registered Phase R, executed software preparation and conditional unrun FGD.
 
 2026-11-10T23:44:14.148189+00:00 — RESULT 5e/paper methods draft: locked intervention/statistical protocol and conditional unrun FGD separated; no incomplete outcome analysis; evidence=outputs/v16_20261108T162135Z/v21/paper-methods-preparation-v1/receipt.json
+
+2026-11-10T23:45:13.860552+00:00 — PRE-STEP 5e/F0 original-metadata staging runtime preparation: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T23:45:59.007337+00:00 — PRE-STEP 5e/F0 original metadata staging bootstrap: authority=AUTHORIZATION.md fix-3 preparation queue; duplicate check=unique new staging module not covered by prior 98-test bootstrap, original complete train-dev pilot receipt only; account=sirvesta128, verified original offline runtime/private owned assets, CPU/GPU=0. Test eight synthetic cases and byte-identical staging/reuse of existing metadata; no audio access, model, inference or metric call.
+
+2026-11-10T23:45:59.042940+00:00 — RESULT 5e/F0 staging bootstrap prepared: source hashes and original 505 metadata file hashes PASS; no scientific call; evidence=outputs/v16_20261108T162135Z/v21/fgd-stage-bootstrap-preparation-v1/receipt.json
