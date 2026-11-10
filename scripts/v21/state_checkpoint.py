@@ -45,8 +45,9 @@ def main():
         folder = base / name
         files = {n: folder / n for n in ('spec.json', 'submission.json',
                  'submission-intent.json', 'latest-status.json')}
-        spec, saved, intent = (read(files[n]) for n in ('spec.json', 'submission.json', 'submission-intent.json'))
-        status = read(files['latest-status.json']) if files['latest-status.json'].exists() else dict(status='NOT_YET_POLLED',utc=intent['utc'])
+        spec, intent = (read(files[n]) for n in ('spec.json', 'submission-intent.json'))
+        saved = read(files['submission.json']) if files['submission.json'].exists() else dict(ref=spec['ref'],kernel_id='UNASSIGNED')
+        status = read(files['latest-status.json']) if files['latest-status.json'].exists() else dict(status='NOT_YET_POLLED' if files['submission.json'].exists() else 'SUBMISSION_UNRESOLVED',utc=intent['utc'])
         receipt = folder / 'metadata-collection.json'
         collection = None
         if receipt.exists():

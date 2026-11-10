@@ -203,3 +203,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T18:09:22.031113+00:00 — PRE-STEP R/dev1-part2-diagnosis: authority=AUTHORIZATION.md v21c fix-1 item 5; duplicate check=original ERROR log and empty metadata receipt, original collector reconciled in 64f99b48, other three parts COMPLETE; account=sirvesta128, CPU-only/GPU=0, no submission at this step.
 
 2026-11-10T18:09:22.041228+00:00 — RESULT R/dev1-part2-diagnosis: bootstrap DNS failure before metric worker; one identical-payload recovery prepared and original retained. Evidence=outputs/v16_20261108T162135Z/v21/fix-1/dev1-dns-diagnosis/diagnosis.json; watcher already live and not restarted; collector publication reconciled.
+
+2026-11-10T18:10:07.174088+00:00 — PRE-STEP R/dev1-part2-recovery-submit: authority=AUTHORIZATION.md v21c fix-1 item 5; duplicate check=original ERROR before metric worker, zero output files, sole recovery intent absent, immutable script/payload/input pins equal and committed; account=sirvesta128, CPU-only/GPU=0, 12-hour session ceiling unchanged.
+
+2026-11-10T18:10:14.297322+00:00 — RESULT R/dev1-part2-recovery-submit: BLOCKED_RECONCILE_NO_RESUBMIT; recovery_number=1; original and parts 1/3/4 preserved; evidence=outputs/v16_20261108T162135Z/v21/fix-1/dev1-dns-recovery-submit/result.json
+
+2026-11-10T18:12:11.247758+00:00 — PRE-STEP R/rejected-request-reconciliation: authority=AUTHORIZATION.md fix-1 items 1/5; duplicate check=SaveKernel HTTP400 with no returned kernel ID, inspect complete owner listing before any corrected request; account=sirvesta128, read-only/GPU=0. Repair STATE helper for an unresolved intent without inventing a kernel.
+
+2026-11-10T18:12:14.374846+00:00 — RESULT R/rejected-request-reconciliation: complete owner listing confirms no recovery job created; corrected operational title/ref prepared with original payload. New job/metric/GPU=0; receipt=outputs/v16_20261108T162135Z/v21/fix-1/rejected-request-reconciliation/receipt.json
+
+2026-11-10T18:12:14.425565+00:00 — STATE HEAD mismatch: prior checkpoint 06ac763419c320a5833d72c2cc3f57a878783021, live c9547125c584017cb7ad61577d91876461180067; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T181214.425565+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
