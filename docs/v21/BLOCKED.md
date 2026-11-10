@@ -73,3 +73,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one pre-launch grant preflight, which performed zero permission writes; one read-only inventory diagnosis. Zero submitted jobs or model downloads.
 - Next alternative: v2 plans reuse byte-identical scripts/input payloads with the existing full lquangnhtt private model set. Preserve v1 unused; wait for the original collector lock before private grants and verification.
 - User decision: none. Model downloads, public resources and provenance weakening are not needed.
+
+## 2026-11-10T21:22:12.370654+00:00 — baseline submit waits for local upload lock
+
+- Item: four first-dispatch preflights could not acquire the global remote-controller lock.
+- Evidence: `outputs/v16_20261108T162135Z/v21/baseline-local-lock-repair-v1/diagnosis.json`; zero identity/quota/SaveKernel calls and no reservations or remote jobs.
+- Attempts: one local lock acquisition per unique prepared owner; original receipts preserved.
+- Next alternative: finish the original private cache upload, verify lock release, then make each first real submission with a separate result receipt. Continue read-only Phase R monitoring meanwhile.
+- User decision: none; fix-1 permits local serialization repair, with scientific payloads and guards unchanged.

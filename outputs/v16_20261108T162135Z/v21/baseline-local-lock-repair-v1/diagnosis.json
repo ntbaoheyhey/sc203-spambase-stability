@@ -1,0 +1,64 @@
+{
+  "utc": "2026-11-10T21:22:12.370142+00:00",
+  "status": "LOCAL_LOCK_BEFORE_ANY_REMOTE_CALL",
+  "jobs": [
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev1-assets",
+      "original_result": {
+        "path": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev1-assets/submission-result.json",
+        "sha256": "e9611656cf0903a05b81038bbadb31222c0e44e9077b4f2857c79cb1152f618a"
+      },
+      "remote_calls": 0,
+      "reservations": 0,
+      "submission_intent": false,
+      "original_ref": "mnhcutephoomaique/sc203-v20-baseline-gen-dev1-assets-20261110"
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev2-assets",
+      "original_result": {
+        "path": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev2-assets/submission-result.json",
+        "sha256": "5a8bdc52a0a8f74b0f3e8a3694e1b6bf822c01bf82f0f45ed65bf00d9dc4f46a"
+      },
+      "remote_calls": 0,
+      "reservations": 0,
+      "submission_intent": false,
+      "original_ref": "tietietie/sc203-v20-baseline-gen-dev2-assets-20261110"
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev3-assets",
+      "original_result": {
+        "path": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev3-assets/submission-result.json",
+        "sha256": "b2920ef748bd6ee1d7883e77104b3637c3b09a86a3910d0387e68359732577ba"
+      },
+      "remote_calls": 0,
+      "reservations": 0,
+      "submission_intent": false,
+      "original_ref": "vientaifjs/sc203-v20-baseline-gen-dev3-assets-20261110"
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev4-assets",
+      "original_result": {
+        "path": "outputs/v16_20261108T162135Z/v20b/baseline-gen-dev4-assets/submission-result.json",
+        "sha256": "c5c191067e5114c21294a4bfa8f31f6972c14576ee623ccac715da1bc7f8c74b"
+      },
+      "remote_calls": 0,
+      "reservations": 0,
+      "submission_intent": false,
+      "original_ref": "aajayagh/sc203-v20-baseline-gen-dev4-assets-20261110"
+    }
+  ],
+  "mutex_source": {
+    "path": "scripts/v16/remote.py",
+    "sha256": "dc75649673a1d19fcf2420ae1b29880424b3e10d96c495af6160eaf39f2ad305"
+  },
+  "diagnosis": "Every mutating Session, regardless of account, shares remote-controller. The active private metric upload holds it. All four failures occurred before identity, quota or SaveKernel. This is local serialization, not quota exhaustion or remote job failure.",
+  "next_action": "Wait for the original upload to finish, confirm global lock is free, then use the same immutable scientific bundle/ref once. New result filename preserves original local failure.",
+  "original_submitter_sha256": "b2d8f33fb47fa05258376bc59af4aba5fbd9b69d274f471c5595520dc9cb081f",
+  "fixed_submitter_sha256": "3cff51570a2264132d7c794048b162fd202ef78b71b2810eab2424d193fc6249",
+  "original_wrapper_sha256": "1553ca617f33a27dd4a81dd31c17995f1d514aec3ba01dee8c90b49ca60a7621",
+  "fixed_wrapper_sha256": "c5a52813bdc70b4ea47a2013007144175a8cd62548e833e6858a0d63ac5cef59",
+  "scientific_payloads_changed": false,
+  "new_jobs": 0,
+  "metric_calls": 0,
+  "gpu_hours": 0
+}

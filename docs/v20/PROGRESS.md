@@ -1199,3 +1199,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:21:48.275254+00:00 — PRE-STEP R/poll ablation-score-1-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T21:21:52.541998+00:00 — RESULT R/poll ablation-score-1-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T212148.275445+0000/result.json; no retry.
+
+2026-11-10T21:22:12.313102+00:00 — PRE-STEP 5e/baseline local controller-lock diagnosis: authority=AUTHORIZATION.md fix-1 local-tooling repair and fix-3; duplicate check=all four dispatch results, no budget/submission intent/identity or endpoint receipts, no GPU reservations; account=none/GPU=0. The private cache upload holds the existing global remote-controller mutex. Preserve every failure receipt and prepare a distinct local-result filename for each first real submit after lock release.
+
+2026-11-10T21:22:12.370871+00:00 — RESULT 5e/baseline controller-lock diagnosis: four local failures precede all remote calls; repair changes only guarded local result/evidence filenames. Evidence=outputs/v16_20261108T162135Z/v21/baseline-local-lock-repair-v1/diagnosis.json
