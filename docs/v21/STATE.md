@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T17:08:18.243245+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: R/resumed from identical v21b with existing amendments
-Exact next action: Prepare the four missing dev-1 codec bundles with separate destination accounts and original source owners; provision and verify minimum private shared inputs before one submission per bundle. Preserve the progressing original ablation collector.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8a3ea74399dd48846349e0ae92804cf341380e60`.
+Updated UTC: 2026-11-10T17:09:07.018995+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: R/continuous execution under DO NOT STOP UNTIL DONE
+Exact next action: Prepare four missing dev-1 codec bundles with explicit destination-account routing and original-owner input refs; validate disjoint source ownership, checkpoint, then privately grant and verify source access before any sole submission.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8252b52b96dd5b288cbe9ad747c181466bd140cb`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T170818.243245+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 162.519 GB (162519277568 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T170907.018995+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 162.566 GB (162565767168 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below are original identities; terminal status does not mean collection is complete.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
@@ -17,15 +17,19 @@ Jobs below are original identities; terminal status does not mean collection is 
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-4-20261110 / 144203392 | 2026-11-10T13:07:39.900562+00:00 | RUNNING / 2026-11-10T16:42:07.728638+00:00 | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 37847     1 05:11:04 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 92453 92377    24:03 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
-- 68504 37137 03:18:01 caffeinate -i -s
-Blockers: Four recipient accounts require verified private source grants before first new jobs; no public rollout. | Original lquangnhtt collector is progressing and holds read lock; do not duplicate.
+- 37847     1 05:11:53 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 92453 92377    24:52 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
+- 68504 37137 03:18:50 caffeinate -i -s
+Blockers: Recipient private inputs require verified grants before first new-account job; no public rollout. | Original lquangnhtt collector holds read lock and continues metadata collection; retain it.
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
 Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.
 Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.
 No Phase R group verdict yet; F0/F1/F2 remain gated. No partial group statistics.
+DO NOT STOP UNTIL DONE (user 2026-11-10 17:07Z; AUTHORIZATION.md persistence amendment).
+DONE: F2 freeze/prereg committed+pushed, or evidence-backed stop: non-codec Phase R; F0.1 FAIL; identical prior; root STOP; required asset not hash-verifiable; all six quotas exhausted; required authorization missing; same failure twice.
+Running jobs, phase transitions and diagnosable errors do not end the turn. While waiting: serialized read-only polls <=9 min plus novelty/design, adapter tests after novelty, train metadata audits or next bundles; scientific gates remain closed until met.
+Before pausing output: write exact next action here and execute it. Only at DONE finalize STATE/HANDOFF, stop watcher with STOP_WATCHER (not external caffeinate), push and report section 7.
 Before each step: append PROGRESS with phase/step, authorization line, duplicate check and account/quota; after it update STATE and commit/push exact task paths.
 After compaction/gap >15 min, before submit/download/GPU spend, or uncertainty: read STATE → AUTHORIZATION → HANDOFF_v21 → PROGRESS tail; pull ff-only; reconcile HEAD/receipts before action.
 Resume: Continue SC203 v21 from this file; execute the re-entry protocol, respect UI stop, finish original Phase R collections without resubmitting, resolve private-source access for approved accounts, then follow HANDOFF_v21; no fresh-test scoring.

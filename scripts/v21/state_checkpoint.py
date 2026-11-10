@@ -108,6 +108,10 @@ def main():
               'Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.',
               'Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.',
               'No Phase R group verdict yet; F0/F1/F2 remain gated. No partial group statistics.',
+              'DO NOT STOP UNTIL DONE (user 2026-11-10 17:07Z; AUTHORIZATION.md persistence amendment).',
+              'DONE: F2 freeze/prereg committed+pushed, or evidence-backed stop: non-codec Phase R; F0.1 FAIL; identical prior; root STOP; required asset not hash-verifiable; all six quotas exhausted; required authorization missing; same failure twice.',
+              'Running jobs, phase transitions and diagnosable errors do not end the turn. While waiting: serialized read-only polls <=9 min plus novelty/design, adapter tests after novelty, train metadata audits or next bundles; scientific gates remain closed until met.',
+              'Before pausing output: write exact next action here and execute it. Only at DONE finalize STATE/HANDOFF, stop watcher with STOP_WATCHER (not external caffeinate), push and report section 7.',
               'Before each step: append PROGRESS with phase/step, authorization line, duplicate check and account/quota; after it update STATE and commit/push exact task paths.',
               'After compaction/gap >15 min, before submit/download/GPU spend, or uncertainty: read STATE → AUTHORIZATION → HANDOFF_v21 → PROGRESS tail; pull ff-only; reconcile HEAD/receipts before action.',
               'Resume: Continue SC203 v21 from this file; execute the re-entry protocol, respect UI stop, finish original Phase R collections without resubmitting, resolve private-source access for approved accounts, then follow HANDOFF_v21; no fresh-test scoring.']

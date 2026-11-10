@@ -80,3 +80,14 @@ The user asks whether making Kaggle resources public could let the four accounts
 The user reattached the identical v21b prompt (SHA256 `fbf185a333807da6fcffe23125486435fd41f3df603d13d593628bdc51f0c6c7`); a repository copy is `docs/v21/CODEX_PROMPT_v21b.md`. Continue the original Phase R → conditional FGD scope. The specific 16:25Z data and 16:51Z anti-context-loss amendments remain applicable; the repeated base prompt does not undo them. No UI control or public rollout is newly authorized.
 
 Implementation of the already-authorized six-account job distribution may provision private read access to the exact required SC203 sources among those six accounts, preserving existing bindings, private visibility and original kernel versions. This is an operational interpretation of lines 22, 33, 36 and 49, not a claim that a new explicit public/share approval was supplied. Verify identity, policy readback, recipient access and pinned source hashes before first use; never grant a foreign group or profile.
+
+## v21b persistence amendment — user 2026-11-10 17:07Z
+
+**DO NOT STOP UNTIL DONE.** Continue immediately; do not ask questions answerable from the repository.
+
+1. DONE means only (a) F2 freeze and prereg committed and pushed, then stop before fresh-test scoring; or (b) a documented stop: Phase R branch is not codec >=70%; F0.1 FAIL; identical prior method found; root STOP exists; a required asset cannot be verified by hash; all six accounts are out of actual quota with jobs still needed; or the next step requires authorization not given. Each stop must cite evidence.
+2. Running jobs, phase transitions, partial summaries, diagnosable errors and repository-answerable questions are not reasons to end the turn.
+3. While Kaggle runs, poll read-only at intervals <=9 minutes, serialized per account. Continue nonduplicating novelty research/FGD_NOVELTY.md, FGD_DESIGN.md, adapter code and unit tests (w=0 bit-exact, zero-init, gate parsing), train manifests/metadata audits, next bundles and report skeletons. This explicitly permits preparation during Phase R; it does not open training/scoring gates or waive the novelty-before-method-code order.
+4. Diagnose errors and record deviations. Permit one recovery per failure type; the same failure twice requires a documented stop. Never resubmit a running or sealed job.
+5. Before any pause in output, overwrite STATE with the exact next action, then execute it immediately.
+6. Only when truly DONE, send the section-7 final report, finalize STATE and HANDOFF, stop the watcher cooperatively via STOP_WATCHER (never external caffeinate 68504), and push.
