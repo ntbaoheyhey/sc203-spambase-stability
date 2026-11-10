@@ -92,6 +92,7 @@ def poll(folder,spec,collect):
                 session.operation='v20_list_terminal_outputs'
                 with session.api.build_kaggle_client() as c: listing=c.kernels.kernels_api_client.list_kernel_session_output(req)
                 logs.append(listing.log or '')
+                (output/'kernel.redacted.log').write_text(redact('\n'.join(logs)))
                 for entry in listing.files:
                     rel=Path(entry.file_name); assert not rel.is_absolute() and '..' not in rel.parts
                     url=urlsplit(entry.url)
@@ -101,9 +102,11 @@ def poll(folder,spec,collect):
                     if not target.exists():
                         with session.requests.Session() as http:
                             response=http.get(entry.url,stream=True); assert response.status_code==200
-                            with target.open('xb') as f:
+                            partial=target.with_name(target.name+'.download-partial')
+                            with partial.open('xb') as f:
                                 for block in response.iter_content(1024*1024):
                                     if block: f.write(block)
+                            partial.replace(target)
                     files.append(dict(path=str(target),sha256=sha(target),bytes=target.stat().st_size))
                 if not listing.next_page_token: break
                 req.page_token=listing.next_page_token

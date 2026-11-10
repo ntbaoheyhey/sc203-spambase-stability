@@ -230,3 +230,7 @@ The single SaveKernel call succeeded (kernel 144151057, version 1), but Kaggle d
 ## v20b watcher capability update — 2026-11-10
 
 The inherited watcher ignored kaggle_registry. Add read-only polling of registered kernels and terminal WAKE flags; no scoring, GPU launch or process kill. Twelve existing fixture controls pass after keeping the status layout compatible. Stop the watcher launched in this same v20b run (59138) cooperatively, archive its exact stop marker and verify its singleton lock is released, then remove only that administrative marker and restart under nohup caffeinate with the updated code. No root STOP is removed.
+
+## v20b input preparation HTTP 502 — 2026-11-10
+
+Both CPU input notebooks failed at the Hugging Face datasets-server rows endpoint with HTTP 502, before any metric, V/S generation or GPU session. Preserve their terminal logs, WAVs and per-row receipts. The single diagnosed restart for this shared failure uses revision-pinned Parquet byte ranges instead of the failed rows service, with identity checks and complete reuse of hashed existing WAVs; it does not change source selection or fetch fresh-test clean audio. No automatic retry is allowed, and recurrence of this failure stops input preparation. This entry is committed before restart dispatch. Local inspection also corrected a parse-time newline typo in a git-pull wrapper and an unapplied patch; neither executed a scientific request. The collector now writes terminal logs before bulk outputs and downloads via temporary files before atomic rename.
