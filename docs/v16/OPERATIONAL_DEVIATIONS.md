@@ -206,3 +206,7 @@ The correction calls the existing, unchanged scripts/v19/v18_freeze.py install()
 An additional ad hoc restart-documentation command failed parsing at a literal escaped newline before execution; no restart, data change or flag removal occurred in that failed invocation. Multiline script generation was corrected before this successful checkpoint.
 
 During the final monitoring handoff, an administrative command to append the 1304-sample progress line failed at Python parsing because of a literal newline escape. The separate closeout-script commit succeeded, and the missing progress line was then added with a direct patch. This did not execute scorer code, change data, interrupt the controller, or consume a restart; the active continuation remained healthy.
+
+## v20b authorized continuation — 2026-11-10T06:46:55.582091+00:00
+
+Read existing C1–C3 authorization without rewriting it; v20b supplies the approved C2/C3 scope. No root STOP exists. Remove only the STOP_WATCHER matching v20a clean shutdown (SHA256 f9940f223fae31e3cf013390135d5de8f93595b0f91d57a5d7af995605b78fb4), preserving its bytes in v20b/preparation.json, before restarting the status-only watcher. Original scientific sources, frozen C*, score receipts and prior stop evidence remain unchanged. The preparation script initially failed Python parsing before any side effect; the literal newline escape was corrected before successful preparation, with no scientific process launched or restarted.
