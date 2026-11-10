@@ -95,6 +95,11 @@ def build(kind):
         lines.append('| '+group+f" | {row['n_samples']} / {row['comp_samples']} | "+' | '.join(
             fmt(row['branches'][n]['mean_frame_rms'])+' / '+fmt(row['branches'][n]['compression_absolute_error']) for n in names)+' |')
     if kind=='selected':
+        rms_start = lines.index('## Compression error next to level (descriptive only)')
+        rms_note = ['# v19 descriptive RMS level note', '',
+            'Fixed B1-0/B1-C: confirmatory verdict unavailable after the S2 stop. C*: EXPLORATORY. All values below are descriptive and cannot replace any criterion.', ''] + lines[rms_start:]
+        rms_note += ['', 'Evidence: outputs/v16_20261108T162135Z/v19/rms-fixed/result.json and v19/rms-selected/result.json. Original audio hashes and sample values are retained in those directories.']
+        (DOCS/'RMS_LEVEL_NOTE_v19.md').write_text('\n'.join(rms_note)+'\n')
         guard = next(r for r in analysis['guard_groups'] if r['group']=='All')['branches']['B1-selected']
         lines += ['', '## Complete target guard — EXPLORATORY', '',
             'Frozen validation denominators only. The mean limit is 0.02; each eligible attribute limit is 0.05 (at least 10 samples and 5 sources). Raw errors are retained even when the denominator is absent. This table does not resolve an unknown overall guard.', '',
@@ -105,8 +110,11 @@ def build(kind):
                 ' | '.join(fmt(r[k]) for k in ('candidate_mean_error','baseline_mean_error','denominator','normalized_deterioration'))+
                 ' | '+r['normalization_status']+' |')
         absent=['small','big','mix','real','volume','stereo','clip']
+        manifest=read(dest.parent.parent/'tables.json')['manifest']
+        absent_union=[r for r in manifest if set(r['attributes']) & set(absent)]
         lines += ['', '## Validation-absent stratum — EXPLORATORY','',
             'These seven labels had no frozen validation denominator. Each normalized guard remains NA; no test denominator is substituted. Raw errors below use all test samples carrying the named label (overlapping label strata).','',
+            f"The union carrying at least one validation-absent label contains {len(absent_union)} unique test samples / {len({r['source_id'] for r in absent_union})} sources. Different raw attribute units are not pooled into one error. No extra inferential group or Holm slot is added.", '',
             '| Label | N / sources | C* raw absolute error | S raw absolute error | Normalized guard |',
             '|---|---:|---:|---:|---|']
         for attr in absent:

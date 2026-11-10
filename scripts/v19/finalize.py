@@ -58,10 +58,13 @@ def main():
     # Receipts retain commit references from before execution; verify their ancestry.
     provenance = []
     for intent in (s2_intent, b_intent):
-        for key in ('preflight', 'part_a'):
-            pin = intent.get(key)
+        pins = list(intent.get('prerequisites', []))
+        pins += [intent[key] for key in ('preflight', 'part_a') if key in intent]
+        for pin in pins:
             if pin and 'commit' in pin:
                 subprocess.run(['git','merge-base','--is-ancestor',pin['commit'],'HEAD'], check=True)
+                committed_at = subprocess.check_output(['git','show','-s','--format=%cI',pin['commit']], text=True).strip()
+                assert datetime.fromisoformat(committed_at) < datetime.fromisoformat(intent['utc'])
                 raw = subprocess.check_output(['git','show',pin['commit']+':'+pin['path']])
                 import hashlib
                 assert hashlib.sha256(raw).hexdigest() == pin['sha256']
