@@ -16,8 +16,9 @@ def dev_bundle():
 
 
 def completed_codec_scores(shard):
+    from codec_score_owners import completed_owner_folders
     expected = {r['id']:r['source_id'] for r in read(BASE/'data/dev.json')['rows'] if r['role']=='dev-'+str(shard)}
-    folders = sorted(p.parent for p in BASE.glob('codec-score-dev-'+str(shard)+'*/spec.json'))
+    folders = completed_owner_folders(BASE, shard)
     assert folders, 'No completed dev codec score bundle'
     seen = set()
     for folder in folders:

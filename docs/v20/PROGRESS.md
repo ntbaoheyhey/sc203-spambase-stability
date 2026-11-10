@@ -383,3 +383,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:40:37.829308+00:00 — RESULT 5e/FGD implementation: synthetic unit contracts and hash-verified full-size pinned-decoder bypass/zero-init checks PASS; prompt table fixed from official-train metadata only. Evidence=outputs/v16_20261108T162135Z/v21/fgd-contracts-v1; no real audio, scoring, F0 training or GPU spend.
 
 2026-11-10T19:42:22.302760+00:00 — RESULT 5e/FGD design checkpoint: 182099 trainable parameters; 8 synthetic tests and actual pinned-decoder bit-exact contracts PASS; 140-clause fixed table parses official-train metadata with ambiguity disclosed. Training/scoring gates remain closed. Next independent item: train manifests and pinned HF LFS provenance.
+
+2026-11-10T19:43:07.647561+00:00 — PRE-STEP R recovery owner resolution for downstream ablation packaging: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T19:43:50.807325+00:00 — RESULT v21 bind downstream codec ownership to verified recovery receipts; exact paths checkpointed, no new job/metric/GPU spend.
