@@ -18,7 +18,10 @@ def dev1_partition(chunk):
     return chosen[(chunk-1)*5:chunk*5]+[extra[chunk-1]]
 
 
-def main(cohort, shard, parts=2, chunk=None):
+def main(cohort, shard, parts=2, chunk=None, destination_account=None):
+    if destination_account is not None:
+        from remote_v20c import ACCOUNTS
+        assert destination_account in ACCOUNTS
     files,spec=dev_bundle()
     files['codec_worker.py']='scripts/v20/codec_worker.py'
     spec.update(mode='score',cohort=cohort)
@@ -70,7 +73,9 @@ def main(cohort, shard, parts=2, chunk=None):
     suffix=('-4part' if cohort=='run1400' and parts==4 else '')
     name='codec-score-'+cohort+suffix+'-'+str(shard)
     if cohort=='dev' and parts==4: name+='-4part-'+str(chunk)
-    print(pack(name,account,files,
+    # Input references retain their original owner. Only the new notebook's
+    # execution identity changes; private access is verified before submit.
+    print(pack(name,destination_account or account,files,
         'from kaggle_runtime import configure\nconfigure()\nfrom codec_worker import main\nmain(bundle["spec"])',
         spec,timeout=43200,kernels=kernels))
 
@@ -79,4 +84,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('cohort',choices=['run1400','dev']);p.add_argument('shard',type=int)
     p.add_argument('--parts',type=int,choices=(2,4),default=2)
     p.add_argument('--chunk',type=int,choices=(1,2,3,4))
-    a=p.parse_args();main(a.cohort,a.shard,a.parts,a.chunk)
+    p.add_argument('--account',help='Destination account; does not rename source references')
+    a=p.parse_args();main(a.cohort,a.shard,a.parts,a.chunk,a.account)
