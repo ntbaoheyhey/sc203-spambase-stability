@@ -2643,3 +2643,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:42:37.839105+00:00 — PRE-STEP R/bounded poll codec-metadata-export-v2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-10T23:42:40.678210+00:00 — RESULT R/bounded poll codec-metadata-export-v2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T234237.838822+0000/result.json; original remote job retained.
+
+2026-11-10T23:43:14.169345+00:00 — PRE-STEP 5e/paper methods from locked protocol and preparation receipts: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T23:44:14.146229+00:00 — PRE-STEP 5e/paper methods draft: authority=AUTHORIZATION.md fix-3 research/report queue; duplicate check=absent methods artifact and committed protocol/preparation receipts, no incomplete outcome reads or analysis; account=none/GPU=0. Separate registered Phase R, executed software preparation and conditional unrun FGD.
+
+2026-11-10T23:44:14.148189+00:00 — RESULT 5e/paper methods draft: locked intervention/statistical protocol and conditional unrun FGD separated; no incomplete outcome analysis; evidence=outputs/v16_20261108T162135Z/v21/paper-methods-preparation-v1/receipt.json
