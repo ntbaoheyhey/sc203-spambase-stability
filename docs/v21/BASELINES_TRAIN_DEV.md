@@ -25,3 +25,7 @@ Twelve synthetic boundary/statistical tests pass before any baseline score is re
 ## 2026-11-10T20:55:31.689665+00:00 — remaining fixed-inference owners prepared
 
 Four immutable bundles cover the remaining 63 sources and retain the original seven-clip pilot as sole owner of its source. They reuse the exact pilot worker and pinned model/runtime bytes on mnhcutephoomaique, tietietie, vientaifjs and aajayagh. No job was submitted or quota reserved. Launch requires the original pilot result, recipient input verification, private model mapping and fresh account quota; all mounted bytes are checked again before inference. The shared model dataset stays private. Evidence: `outputs/v16_20261108T162135Z/v21/baseline-generation-parts-v1/receipt.json`.
+
+## 2026-11-10T20:58:17.140745+00:00 — complete private asset binding correction
+
+The unsubmitted v1 part plans are preserved and parked: their aajayagh dataset contains only VAE. The original old-generation worker fetched other model weights, whereas this baseline worker requires all pins already mounted. Version 2 retains identical scientific scripts and input payloads, binding the existing verified full private lquangnhtt model dataset. No GPU job, download or permission change occurred during the failed preflight. The original lquangnhtt pilot already used this full model set and remains unchanged. Evidence: `outputs/v16_20261108T162135Z/v21/baseline-generation-parts-v2/receipt.json`.

@@ -949,3 +949,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:57:24.254675+00:00 — PRE-STEP 5e/private model inventory diagnosis: authority=AUTHORIZATION.md fix-3/private read verification; duplicate check=failed metadata-only assertion and zero permission writes, no jobs/metrics; account=aajayagh/GPU=0. Retrieve actual filenames/sizes to diagnose the local filename expectation; preserve all model pins.
 
 2026-11-10T20:57:26.357174+00:00 — RESULT 5e/private model inventory diagnosis: actual filenames retained without changing model pins or permissions; evidence=outputs/v16_20261108T162135Z/v21/baseline-model-inventory/2026-11-10T205724.254879+0000/result.json
+
+2026-11-10T20:58:17.133673+00:00 — PRE-STEP 5e/rebind complete baseline model assets: authority=AUTHORIZATION.md fix-1 repairable local paths and fix-3 alternatives; duplicate check=all four original prepared parts have no submission intent/job, scientific payloads preserved; account=none/GPU=0. Diagnose incorrect model-dataset choice before any launch; create separately versioned plans against the existing full verified private dataset.
+
+2026-11-10T20:58:17.141304+00:00 — RESULT 5e/rebind complete baseline assets: v1 preserved unused, v2 scientific script/input bytes identical, complete existing model set selected; zero jobs/downloads/GPU. Evidence=outputs/v16_20261108T162135Z/v21/baseline-generation-parts-v2/receipt.json
+
+2026-11-10T20:58:18.265399+00:00 — PRE-STEP R/poll ablation-score-1-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-2/spec.json; re-entry document digests recorded in operation receipt.

@@ -1,0 +1,29 @@
+{
+  "utc": "2026-11-10T20:58:17.140745+00:00",
+  "status": "CORRECTED_BEFORE_ANY_REMOTE_JOB",
+  "diagnosis": "Original aajayagh generation pilot mounted only VAE and fetched other weights remotely. New baseline worker intentionally forbids such downloads, so that dataset cannot satisfy its full model contract.",
+  "evidence": {
+    "path": "outputs/v16_20261108T162135Z/v21/baseline-model-inventory/2026-11-10T205724.254879+0000/result.json",
+    "sha256": "6fbceab3224c3457e2d9aeb1deca18d721c4c2834d9a0daf9efe18e502285315"
+  },
+  "original_full_private_mapping": {
+    "path": "outputs/v5_panel_20261106T025157Z/accounts/lquangnhtt/sc203-frozen-assets-20261106/verified.json",
+    "sha256": "7d24bee12f426d446abb42ec2ecb637aa9aae44178cf9d12e13f28e0445e6fd6"
+  },
+  "prior_plan": {
+    "path": "outputs/v16_20261108T162135Z/v21/baseline-generation-parts-v1/distribution.json",
+    "sha256": "d64151eb093275c1471962f540c26b22e741c406e84db43923371b6604ec80ed"
+  },
+  "replacement_plan": {
+    "path": "outputs/v16_20261108T162135Z/v21/baseline-generation-parts-v2/distribution.json",
+    "sha256": "799dc2512b9c9b01a3a78a28517308a766363685b1f1ee2d61c1eac641748fb9"
+  },
+  "scientific_scripts_and_inputs_unchanged": true,
+  "old_plans_preserved": true,
+  "old_intents": 0,
+  "new_jobs": 0,
+  "downloads": 0,
+  "gpu_hours": 0,
+  "metric_calls": 0,
+  "next": "Wait for original lquangnhtt collector lock release, verify original pilot, and verify/share full private model mapping before any new source owner launch."
+}

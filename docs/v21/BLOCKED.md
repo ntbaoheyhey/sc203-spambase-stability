@@ -65,3 +65,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one bounded owner/recipient operation; no kernel or download.
 - Next alternative: diagnose the retained error; retry later after account-lock release or use a verified allowed account without duplicating source ownership.
 - User decision: none for authorized private access; public resources remain forbidden.
+
+## 2026-11-10T20:58:17.140745+00:00 — prepared baseline v1 model binding parked
+
+- Item: VAE-only dataset cannot satisfy the new no-download baseline worker. The expected model hashes did not change.
+- Evidence: `outputs/v16_20261108T162135Z/v21/baseline-generation-parts-v2/receipt.json`; actual inventory contains only VAE files.
+- Attempts: one pre-launch grant preflight, which performed zero permission writes; one read-only inventory diagnosis. Zero submitted jobs or model downloads.
+- Next alternative: v2 plans reuse byte-identical scripts/input payloads with the existing full lquangnhtt private model set. Preserve v1 unused; wait for the original collector lock before private grants and verification.
+- User decision: none. Model downloads, public resources and provenance weakening are not needed.
