@@ -2435,3 +2435,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:24:10.168406+00:00 — PRE-STEP R/diagnose failed metadata transfer: authority=AUTHORIZATION.md fix-3; duplicate check=terminal original export ERROR, zero completed archives, source metric jobs remain COMPLETE; account=aajayagh, CPU/GPU=0. Read the original log before action; no integrity check or source pin is relaxed.
 
 2026-11-10T23:24:10.345735+00:00 — RESULT R/metadata export parked: diagnosed original inventory mismatch with missing/extra cause still unknown; immutable diagnostic prepared, no scientific rerun. Evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-inventory-v1/receipt.json
+
+2026-11-10T23:24:33.489209+00:00 — PRE-STEP R/legacy codec owner reconciliation: authority=AUTHORIZATION.md fix-1 and Phase R; duplicate check=committed historical run ledger and submission-result hash, original COMPLETE summary and all collected hashes; account=lquangnhtt, GPU=0. The stronger local observer preflight found submission.json untracked; reconcile its original live identity instead of creating another job.
+
+2026-11-10T23:24:36.885131+00:00 — RESULT R/legacy owner reconciliation: live private version/source and original committed registry agree; complete original summary hashes pass; no new job. Evidence=outputs/v16_20261108T162135Z/v21/legacy-codec-owner-v1/receipt.json
