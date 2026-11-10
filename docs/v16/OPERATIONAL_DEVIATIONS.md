@@ -329,3 +329,5 @@ Before any run1400 codec-scoring job is packaged or submitted, use four disjoint
 ## v20c watcher awake assertion — 2026-11-10T13:47Z
 
 Watcher PID 37847 remains alive, with scientific auto-launch disabled. Process inventory and power assertions show no remaining caffeinate helper; the app currently prevents idle sleep. Attach one nohup caffeinate -dimsu -w helper to the existing watcher PID, recording its separate identity and verifying its power assertion. Do not restart or replace the watcher, any scientific controller, or any Kaggle job. No render, metric request or scientific setting changes.
+
+Follow-up at 14:01Z: the attached helper exited at 13:49:11Z; the available log does not establish why. Another session now owns caffeinate -i -s PID 68504 and holds idle/system sleep assertions. No further helper is launched; preserve that external process and do not kill it at closeout. Watcher PID 37847 and all remote jobs remain untouched. Evidence: v20c/user-continue/awake-observation-20261110T1400Z.json.
