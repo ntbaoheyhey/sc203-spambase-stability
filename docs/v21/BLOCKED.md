@@ -81,3 +81,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one local lock acquisition per unique prepared owner; original receipts preserved.
 - Next alternative: finish the original private cache upload, verify lock release, then make each first real submission with a separate result receipt. Continue read-only Phase R monitoring meanwhile.
 - User decision: none; fix-1 permits local serialization repair, with scientific payloads and guards unchanged.
+
+## 2026-11-10T21:28:54.844531+00:00 — resolved local baseline registry collision
+
+- Item: dev1 first real submission succeeded, then local registry append found the earlier lock-failure operation ID.
+- Evidence: `outputs/v16_20261108T162135Z/v21/baseline-local-registry-repair-v1/evidence.json`; one successful SaveKernel, version 1, private T4 verified.
+- Attempts: one remote submission, no retry; original failed local receipt preserved.
+- Next alternative: reconcile the successful original job, append a distinct registry operation ID, and use that local naming repair for remaining first submissions.
+- User decision: none; local tooling repair under fix-1.

@@ -1249,3 +1249,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:27:55.347147+00:00 — PRE-STEP 5e/baseline GPU submit baseline-gen-dev1-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=mnhcutephoomaique; quota=fresh exact-account check and conservative reservation inside submit_gpu before a sole SaveKernel. No training, metric or test-data action.
 
 2026-11-10T21:28:01.878806+00:00 — RESULT 5e/baseline GPU submit baseline-gen-dev1-assets: PARKED_DIAGNOSE_NO_RETRY; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-submit-2026-11-10T212755.347351+0000/result.json
+
+2026-11-10T21:28:54.842070+00:00 — PRE-STEP 5e/local submission registry repair: authority=AUTHORIZATION.md fix-1 and fix-3; duplicate check=successful private kernel identity and single SaveKernel transport, original local failure retained; account=none/GPU=0. Do not submit dev1 again. Append a distinct operation ID and repair only local helper imports/registry naming for remaining first submissions.
+
+2026-11-10T21:28:54.844843+00:00 — RESULT 5e/local registry repair: sole successful dev1 kernel retained; appended success record without changing failure evidence or quota reservation. Evidence=outputs/v16_20261108T162135Z/v21/baseline-local-registry-repair-v1/evidence.json
