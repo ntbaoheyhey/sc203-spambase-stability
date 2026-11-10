@@ -179,3 +179,7 @@ Both amendment entries remain exactly once in AUTHORIZATION and STATE. The origi
 ## 2026-11-10T23:08:28.991175+00:00 — exact metadata transfer alternative
 
 The three remaining terminal run1400 codec owners are bound by original private kernel version, source hash, terminal metadata listing and original result bytes. A new private CPU bundle copies only those metadata files into archives with SHA256/size per member. No metric/model call or audio copy is implemented. Local import must verify archive and every member, refuse changed existing bytes, and preserve the original job identity in its collection receipt. The original part2 collection and collector13589 remain untouched. Six synthetic transfer-integrity tests pass. Evidence: `outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v1/preparation/receipt.json`.
+
+## 2026-11-10T23:09:11.592641+00:00 — overnight continuation reconciliation
+
+Both amendment entries remain exactly once in AUTHORIZATION and STATE. The original collector13589 result and all 8797 recorded file hashes pass; no second collector or watcher restart was launched. Current original job identities and saved statuses, live collectors, disk and HEAD are recorded in `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T230911.264484+0000/evidence.json`. No partial group statistics, inference or metric request occurred.
