@@ -38,3 +38,14 @@ The user supplied CODEX PROMPT v21b to this chat. The timestamps below are the u
 - The v21b onboarding prerequisite is still active: unresolved unknown data/checkpoint locations or hashes require stopping and asking; no substitute download. The user's follow-up authorized a machine-wide filename search only. It did not waive the full-local-audio prerequisite or authorize a new data download.
 
 Current disposition: onboarding evidence is in `docs/v21/ONBOARDING_CHECK.md`; full local dataset audio has not been verified. No v21 research job, training, metric request or GPU session has been launched. Existing jobs and status-only watcher remain intact.
+
+## v21b amendment — explicit user approval 2026-11-10 16:25Z
+
+The user explicitly drops the **full audio local** requirement from section B. This supersedes the blocked disposition above; continue without waiting for another approval.
+
+1. Phase R uses existing Kaggle outputs/caches only. Collect original jobs; never resubmit them. No local audio is needed.
+2. For FGD, fetch only selected official-TRAIN clips at SonicMasterDataset revision `04cc0dd51ff748b41373308d9ee152796c840233`, preferably inside Kaggle with the same loader as v20 inputs-headerfix. Verify every file's SHA256 against the 1,894 verified metadata files before use and retain receipts. Do not invent an expected audio hash where metadata contains none; inspect the provenance schema before implementing this requirement.
+3. Download audio to the Mac only if strictly necessary, report size first, retain at least 30 GB free, and never fetch test-split audio beyond what already exists.
+4. Spread new jobs over all six authorized accounts, including the four unused profiles. Verify identity and pinned private assets before first job on each account. All other v21b conditions and scientific gates remain unchanged.
+
+This amendment authorizes continuation from onboarding; it does not open FGD before Phase R or authorize fresh-test scoring, sealed-request duplicates, test-driven choices, merge or publication.

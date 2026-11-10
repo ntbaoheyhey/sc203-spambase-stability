@@ -1,6 +1,6 @@
 # SC203 v21 handoff — onboarding data prerequisite
 
-Updated 2026-11-10 16:23Z. **BLOCKED_FULL_LOCAL_AUDIO_UNVERIFIED**, not a scientific verdict or a user pause. The user authorized searching the machine after the missing full-audio prerequisite was raised; that search is complete. Await a verifiable local location or an explicit amendment to section B before new research work. Do not interpret silence or the search authorization as permission to download.
+Updated 2026-11-10 16:27Z. **ACTIVE — onboarding data prerequisite superseded.** Explicit user approval at 16:25Z drops the full-local-audio requirement. Phase R continues with existing Kaggle outputs/caches, collecting original jobs without resubmission. FGD later fetches only selected official-TRAIN clips at the pinned revision, preferably inside Kaggle; Mac audio downloads require strict need, prior size reporting and at least 30 GB free. No new test-split audio. See AUTHORIZATION.md v21b amendment. Historical onboarding findings remain preserved.
 
 ## Authorization carried forward
 
@@ -37,7 +37,7 @@ All version 1. No v21 collection, packaging or submission yet because onboarding
 3. Audit all eight ablation jobs before the single full-support analysis and reports. Include the existing forty-source SAME-L/DAC/EnCodec outputs without regenerating them. Answer R0-vs-R2 ViSQOL and whether full support confirms the prior dev-2 X/V/S/Cv pattern. Keep train/test tables separate and preserve measurement/boundary-extension gates.
 4. Stop on any non-codec/unresolved branch. Only the codec branch permits FGD novelty search, new train-only source-disjoint manifests/audit and F0. User v21b remains authoritative for F0/F1/F2; no part is marked complete here.
 
-Proposed prerequisite amendment for the user to review: allow Phase R to use its existing hash-pinned Kaggle outputs, and later retrieve only the frozen official-train rows from the same pinned SonicMasterDataset revision if required for FGD, reusing verified local audio whenever available. No substitute dataset, full redownload, fresh-test scoring or scientific threshold change is proposed. This amendment is **not yet approved**.
+The prerequisite amendment was explicitly **approved at 16:25Z**. No further permission is required within that scope. Existing hash-pinned Kaggle outputs are the Phase R inputs; later selected train retrieval must preserve revision, metadata/file provenance and all gates. Spread new jobs over six accounts after private asset verification.
 
 ## Accounting and remaining results
 
@@ -45,4 +45,4 @@ Logged v20 T4-hours: aajayagh 4.537314861; lquangnhtt 4.177372492; each other au
 
 Phase R H1–H4/branch and full codec/ViSQOL conclusions pending. F0 not run. G-F1 not run. Deviations: stale checkout path, unverified full audio assertion, distinct legacy environment lock, three local parse/compile failures before side effects, and a corrected audit assumption (standalone asset manifest is local-only; its hash/content is pinned inside the committed generation bundle). No claim of manual-monitoring coverage before this chat. All evidence and inherited dirty artifacts retained.
 
-Resume line: `Resume SC203 v21: read ONBOARDING_CHECK.md, HANDOFF_v21.md and AUTHORIZATION.md; resolve the section-B full-audio prerequisite, then recheck STOP/jobs and collect the original kernels once before causal closure; never score fresh-test G4.`
+Resume line: `Resume SC203 v21: read HANDOFF_v21.md and AUTHORIZATION.md including the 16:25Z amendment; full-local-audio is no longer required. Recheck STOP/jobs, collect original kernels once, and close Phase R with existing Kaggle outputs; never score fresh-test G4.`
