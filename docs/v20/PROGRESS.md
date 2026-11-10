@@ -153,3 +153,11 @@ Resume: read docs/v21/HANDOFF_v21.md and ONBOARDING_CHECK.md; resolve the explic
 2026-11-10T17:34:43.816876+00:00 — RESULT R/collector-lock-diagnosis: one local recovery prepared and syntax PASS; no remote failure/retry. Existing targets retained; pooled HTTP and serialized status polling added. Evidence=outputs/v16_20261108T162135Z/v21/collector-recovery/diagnosis.json
 
 2026-11-10T17:35:12.772783+00:00 — PRE-STEP R/collector-replacement: authority=AUTHORIZATION.md:90–91,99; diagnosis=outputs/v16_20261108T162135Z/v21/collector-recovery/diagnosis.json; duplicate check=exact live parent/child commands match diagnosed receipts, no remote cancel or resubmit; account=lquangnhtt, metadata-only/GPU=0. One diagnosed local collection recovery; preserve every completed/partial file and external caffeinate.
+
+2026-11-10T17:35:18.042632+00:00 — PRE-STEP R/collect-json ablation-score-2-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-2-2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T17:35:30.977352+00:00 — PRE-STEP F0/novelty-full-text-review: authority=AUTHORIZATION.md:90 and CODEX_PROMPT_v21b.md F0 novelty gate; duplicate check=FGD_NOVELTY.md existing query log reused, no adapter/training/metric request; account=none/GPU=0. Inspect closest primary sources and exact decoder conditioning while Phase R jobs run.
+
+2026-11-10T17:35:31.024024+00:00 — PRE-STEP R/poll codec-score-dev-1-4part-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T17:35:33.190312+00:00 — RESULT R/poll codec-score-dev-1-4part-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T173531.024375+0000/result.json; no retry.
