@@ -2281,3 +2281,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:12:22.341658+00:00 — PRE-STEP R/original metadata import preparation: authority=AUTHORIZATION.md fix-1/fix-3 and Phase R collection; duplicate check=one existing private transfer, no original collection receipt for its three owners; account=none/GPU=0. Prepare byte-verifying importer, never a scorer.
 
 2026-11-10T23:12:22.508193+00:00 — RESULT R/import preparation: seven integrity tests PASS, including corrupted archives, unsafe members and changed existing bytes; evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v1/import-preparation/receipt.json
+
+2026-11-10T23:12:29.201954+00:00 — PRE-STEP 5e/final baseline CPU dispatch preparation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=committed whole-source ownership, seven existing launches and original last-shard generation receipt; account=none/GPU=0. Read completed five-account cache proof, preserving the earlier four-account receipt and all metric/source hashes.
+
+2026-11-10T23:12:29.278686+00:00 — RESULT 5e/final baseline dispatch: five cache runtimes hash-verified; prior local-lock collision diagnosed before another private grant. Evidence=outputs/v16_20261108T162135Z/v21/baseline-complete-cache-dispatch-v1/receipt.json

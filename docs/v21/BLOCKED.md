@@ -177,3 +177,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one bounded operation; zero metrics/jobs.
 - Next alternative: inspect transport, retain verified owner-local route, continue independent work.
 - User decision: none for existing private six-account scope.
+
+## 2026-11-10T23:12:29.278104+00:00 — last-shard permission observer diagnosis
+
+- Item: prior aajayagh grant preflight collided with a local account lock before any permission write.
+- Evidence: `outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T230323.917019+0000/result.json`; BlockingIOError, permission_writes=0, no HTTP status.
+- Attempts: one local lock refusal, zero remote grant attempts in that operation.
+- Next alternative: run the original private grant/readback after the competing observer exits, then verify the recipient and submit the unchanged unique owner.
+- User decision: none; fix-1 permits local-tool repair and fix-3 permits this existing private scope.
