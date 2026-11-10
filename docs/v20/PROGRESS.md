@@ -1703,3 +1703,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:20:53.399716+00:00 — RESULT R/bounded live observation ablation-score-1-1: {"elapsed_seconds": 7201.32392189, "completed_records": 169, "row": "R7-1164872_deg4"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T222036.712588+0000/result.json
 
 2026-11-10T22:20:58.780346+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-10T222052.842493+0000/result.json
+
+2026-11-10T22:21:05.119424+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev3-part2/distribution.json and original source identities/receipts; account=vientaifjs, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-10T22:21:10.757580+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-10T222105.119634+0000/result.json
