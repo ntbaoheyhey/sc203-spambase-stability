@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T17:17:21.712379+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: R/recipient vientaifjs: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED
-Exact next action: Inspect recipient receipts and verify worker pinned-byte enforcement before sole submissions.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `fe19f04a24bb15716eb017ef15f109c0fb3cf0cf`.
+Updated UTC: 2026-11-10T17:18:30.585956+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: STOP: required FGD audio SHA256 absent from verified metadata
+Exact next action: Finalize evidence-backed stop report and HANDOFF; write STOP_WATCHER, verify cooperative watcher exit, push.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `a7f333df1d0b8500d7d1019d45975f60b338decb`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T171721.712379+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 162.357 GB (162356510720 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T171830.585956+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 162.346 GB (162346291200 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below are original identities; terminal status does not mean collection is complete.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
@@ -17,10 +17,10 @@ Jobs below are original identities; terminal status does not mean collection is 
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-4-20261110 / 144203392 | 2026-11-10T13:07:39.900562+00:00 | RUNNING / 2026-11-10T16:42:07.728638+00:00 | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 37847     1 05:20:07 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 92453 92377    33:06 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
-- 6101 37137    00:41 caffeinate -i -s
-Blockers: none recorded
+- 37847     1 05:21:16 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 92453 92377    34:15 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
+- 6101 37137    01:50 caffeinate -i -s
+Blockers: AUTHORIZATION.md:47 requires expected audio SHA256 from metadata; exhaustive audit found none (v21/audio-hash-contract/audit.json).
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
 Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.
