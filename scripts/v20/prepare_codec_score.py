@@ -19,6 +19,10 @@ def main(cohort, shard, parts=2):
             attributes=r['attributes'],official_split='test') for r in rows if r['source_id'] in sources]
         assert len(sources)==200//parts and len(spec['rows'])==1400//parts
         spec['source_partition']=dict(parts=parts,shard=shard,sources=sources)
+        for prior in BASE.glob('codec-score-run1400*/inputs.json'):
+            owned=read(prior)['source_partition']
+            assert owned['parts']==parts, 'Never mix two-part and four-part layouts'
+            assert not set(owned['sources'])&set(sources), 'Source already assigned to a scoring bundle'
         account='aajayagh'
         kernels=[account+'/sonicmaster-1400-infer-'+str(i) for i in range(1,5)]
         kernels += [account+'/sc203-v20-codec-generate-1-20261110',account+'/sc203-v20-calibration50-aliasfix-20261110']
