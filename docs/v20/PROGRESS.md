@@ -379,3 +379,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:38:32.973443+00:00 — PRE-STEP R/poll codec-score-run1400-4part-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T19:38:35.096843+00:00 — RESULT R/poll codec-score-run1400-4part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T193832.973670+0000/result.json; no retry.
+
+2026-11-10T19:40:37.829308+00:00 — RESULT 5e/FGD implementation: synthetic unit contracts and hash-verified full-size pinned-decoder bypass/zero-init checks PASS; prompt table fixed from official-train metadata only. Evidence=outputs/v16_20261108T162135Z/v21/fgd-contracts-v1; no real audio, scoring, F0 training or GPU spend.
+
+2026-11-10T19:42:22.302760+00:00 — RESULT 5e/FGD design checkpoint: 182099 trainable parameters; 8 synthetic tests and actual pinned-decoder bit-exact contracts PASS; 140-clause fixed table parses official-train metadata with ambiguity disclosed. Training/scoring gates remain closed. Next independent item: train manifests and pinned HF LFS provenance.
