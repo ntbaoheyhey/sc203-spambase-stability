@@ -1845,3 +1845,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:30:24.682766+00:00 — RESULT R/bounded live observation ablation-score-1-1: {"elapsed_seconds": 7761.869908075, "completed_records": 184, "row": "sensitivity-gain-1dB"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T223008.014984+0000/result.json
 
 2026-11-10T22:30:25.034467+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev2-part1/distribution.json and original source identities/receipts; account=tietietie, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-10T22:30:34.962841+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-10T223025.034677+0000/result.json
