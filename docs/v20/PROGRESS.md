@@ -945,3 +945,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:56:39.345835+00:00 — PRE-STEP 5e/private baseline model grant: authority=AUTHORIZATION.md six-account private access and fix-3 baseline queue; duplicate check=committed unique source plan, existing pinned dataset only; account=aajayagh, quota=read-only/zero GPU. Preserve visibility, dataset version and all existing IAM bindings; no model/data download or kernel submission.
 
 2026-11-10T20:56:46.733982+00:00 — RESULT 5e/private baseline model grant aajayagh: PARKED_DIAGNOSE_NO_RETRY; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-model-grant-2026-11-10T205639.346023+0000/result.json
+
+2026-11-10T20:57:24.254675+00:00 — PRE-STEP 5e/private model inventory diagnosis: authority=AUTHORIZATION.md fix-3/private read verification; duplicate check=failed metadata-only assertion and zero permission writes, no jobs/metrics; account=aajayagh/GPU=0. Retrieve actual filenames/sizes to diagnose the local filename expectation; preserve all model pins.
+
+2026-11-10T20:57:26.357174+00:00 — RESULT 5e/private model inventory diagnosis: actual filenames retained without changing model pins or permissions; evidence=outputs/v16_20261108T162135Z/v21/baseline-model-inventory/2026-11-10T205724.254879+0000/result.json
