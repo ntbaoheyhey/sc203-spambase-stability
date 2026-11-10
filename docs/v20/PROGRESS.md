@@ -1849,3 +1849,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:30:34.962841+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-10T223025.034677+0000/result.json
 
 2026-11-10T22:30:40.625579+00:00 — PRE-STEP 5e/baseline score launch preflight baseline-score-dev2-part1: authority=AUTHORIZATION.md fix-3; duplicate check=global submitted baseline ownership, committed nine-part source plan, pilot exclusion and original receipt hashes; account=tietietie, CPU/GPU=0. Passing pinned runtime/cache and private inputs, unchanged scientific bytes, complete-session bound verified.
+
+2026-11-10T22:30:45.999118+00:00 — PRE-STEP R/submit baseline-score-dev2-part1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:30:50.158001+00:00 — PRE-STEP 5e/F0 evaluation execution provenance and sealed baseline guards: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T22:30:51.417050+00:00 — RESULT R/submit baseline-score-dev2-part1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T223045.999314+0000/result.json; no retry.
