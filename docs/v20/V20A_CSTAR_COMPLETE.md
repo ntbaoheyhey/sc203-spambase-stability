@@ -22,3 +22,5 @@ The metadata monitor recorded 87 checks with a maximum gap of 155.685 seconds, b
 **no C* criteria analysis yet; it is done by S2-lite in v20b**
 
 Receipts: `outputs/v16_20261108T162135Z/v20a/result.json`, `v20a/restart-01/audit.json`, `v20a/final-freeze-audit.json`, and `b1-selected-test/collection.json`.
+
+Watcher closeout at 2026-11-10T06:41:35.314078+00:00: **STOPPED_CLEANLY** through STOP_WATCHER after the completion commit. Controller and watcher are absent; all five controller/renderer/scorer/watcher locks are released. Root STOP remains absent. Receipt: `v20a/watcher-stop.json`, SHA256 `803fa27b69bdf94f8d591536e424dbc654c33bebd2af4f5202d7e9d9aedb1e78`.
