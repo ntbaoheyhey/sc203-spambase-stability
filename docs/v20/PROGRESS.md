@@ -657,3 +657,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:25:35.382962+00:00 — RESULT R/submit ablation-score-1-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T202530.331446+0000/result.json; no retry.
 
 2026-11-10T20:25:37.295799+00:00 — RESULT R/poll codec-score-run1400-4part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T202535.207758+0000/result.json; no retry.
+
+2026-11-10T20:25:43.827672+00:00 — PRE-STEP 5e/offline wheel private asset upload: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=unique pinned archive/dataset intents, previous bootstrap has no scientific output; account=sirvesta128, CPU only/GPU=0; no public resource, model, metric or audio.
+
+2026-11-10T20:25:43.967864+00:00 — RESULT 5e/offline wheel asset upload: PARKED_RECONCILE_NO_RETRY; no scientific call.
