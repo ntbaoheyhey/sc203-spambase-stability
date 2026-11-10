@@ -2075,3 +2075,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:52:45.353699+00:00 — RESULT R/poll baseline-score-dev3-part3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T225242.508373+0000/result.json; no retry.
 
 2026-11-10T22:52:52.536560+00:00 — RESULT R/bounded live observation ablation-score-1-1: {"elapsed_seconds": 9090.270731777, "completed_records": 219, "row": "R7-1181918_deg4-float"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T225235.199688+0000/result.json
+
+2026-11-10T22:55:19.922730+00:00 — RESULT 5e/F0 sealed-metric integration: eleven synthetic scoring tests and thirteen gate regressions PASS; exact original cache reuse and actual seal verification, zero real metrics/inference/GPU. Evidence=outputs/v16_20261108T162135Z/v21/fgd-scoring-preparation-v1/receipt.json
+
+2026-11-10T22:55:20.667703+00:00 — PRE-STEP R/poll ablation-score-1-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:55:22.888501+00:00 — RESULT R/poll ablation-score-1-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T225520.667923+0000/result.json; no retry.

@@ -193,7 +193,11 @@ def run_f0_gate(spec):
         for key in ('result', 'metric_audit', 'run_lock'):
             pin = owner[key]
             require((pin['path'], pin['sha256']) in collected, 'Result/audit/lock absent from original collection')
-        result, audit, lock = [pinned_json(owner[name]) for name in ('result', 'metric_audit', 'run_lock')]
+        # Verify actual request keys, result digests and complete.json seals too.
+        # A summary audit alone cannot certify all underlying metric bytes.
+        from sonic_panel.fgd_f0_scoring import verified_cache_root
+        _, verified_seals, verified_owner = verified_cache_root(owner)
+        result, audit, lock = [verified_owner[name] for name in ('result', 'metric_audit', 'run_lock')]
         require(audit['status'] == 'PASS' and audit['pending_intents'] == 0
                 and audit['changed_imported_results'] == 0, 'Metric seals are incomplete or changed')
         new = set(audit['new_request_results'])
