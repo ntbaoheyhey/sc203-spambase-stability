@@ -745,3 +745,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:32:17.597928+00:00 — PRE-STEP R/submit fgd-audio-dev-part-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-audio-dev-part-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T20:32:22.902714+00:00 — RESULT R/submit fgd-audio-dev-part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T203217.598158+0000/result.json; no retry.
+
+2026-11-10T20:32:54.201771+00:00 — PRE-STEP R/collect-json bootstrap-sir-offline: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-sir-offline/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:32:59.141780+00:00 — RESULT R/collect-json bootstrap-sir-offline: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T203254.202025+0000/result.json; no retry.
