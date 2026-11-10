@@ -1133,3 +1133,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:15:12.840144+00:00 — PRE-STEP R/bounded live observation baseline-gen-dev-pilot: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=lquangnhtt, GPU=0. Timeout detaches observer only.
 
 2026-11-10T21:15:30.225289+00:00 — RESULT R/bounded live observation baseline-gen-dev-pilot: {"elapsed_seconds": 194.826944481, "completed": 1, "expected": 7}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T211512.840654+0000/result.json
+
+2026-11-10T21:16:39.058785+00:00 — PRE-STEP 5e/private pinned metric cache prepare: authority=AUTHORIZATION.md fix-3 train-dev baselines and private six-account asset provision; duplicate check=canonical cache manifest and one-time create/upload intents, existing local verified checkpoint files; account=sirvesta128, GPU=0. No model/audio download, metric, public resource or runtime change.
+
+2026-11-10T21:16:40.358765+00:00 — RESULT 5e/private metric cache preparation: two existing checkpoint hashes PASS, five synthetic integrity tests PASS; zero transfer. Evidence=outputs/v16_20261108T162135Z/v21/metric-cache-v1/preparation.json
