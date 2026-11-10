@@ -1,5 +1,9 @@
 # S2-lite implementation amendment — authorized C2
 
+## v20c FAD-only reproduction amendment — approval 2026-11-10 08:40Z
+
+User approval recorded in AUTHORIZATION.md at commit 83f9c048 permits absolute error <= 1e-6 only for the nine Table 3 FAD baseline-reproduction cells. All 138 fidelity-budget points and confidence limits, and all 27 Table 3 KL/mel-SSIM/PQ means retain their original requirements (point error <= 1e-9; exact committed CIs). No scientific criterion, Holm family, bootstrap, metric request or official-test sample changes. The original stopped receipt remains immutable. Recompute baseline reproduction into v20c/baseline-reproduction.json and commit its passing receipt before the first fixed-B1 value is read. Official fixed-B1 and C* analyses each require an exclusive, non-replayable intent and per-group result seals; no audio scorer is invoked. C* stays EXPLORATORY, with validation-absent targets unresolved and separately reported.
+
 Registered 2026-11-10T06:46:55.582091+00:00, before reading any fixed-B1 test value in v20b. C2 authorizes an independent minimal implementation of the existing specification, one official fixed-B1 run followed by one C* analysis. No metric request, audio render, threshold, scientific lock, sample or comparator changes. The v20a authorization is read and preserved; the complete v20b user instruction supplies C2/C3 scope. C* remains EXPLORATORY.
 
 ## Locked criteria, verbatim from PREREG_v16_B1.md

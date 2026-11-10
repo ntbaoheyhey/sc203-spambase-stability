@@ -12,7 +12,7 @@ ROOT=Path('outputs/v16_20261108T162135Z'); LIGHT=ROOT/'local-only/run1400_handof
 def read(p):return json.loads(Path(p).read_text())
 def pin(p):return dict(path=str(p),sha256=hashlib.sha256(Path(p).read_bytes()).hexdigest())
 
-def main():
+def main(*, fad_tolerance=1e-9, destination=None):
     assert not Path('STOP').exists()
     fixture=read(ROOT/'v20b/synthetic.json'); assert fixture['status']=='PASS'
     assert pin('scripts/v20/s2_lite.py')==fixture['sources'][0]
@@ -54,11 +54,13 @@ def main():
             exp=next(r['fad_clap'] for r in fad_expected if r['group']==group and r['branch']==b)
             a,c=vectors[b],vectors['clean']; ca,cc=np.cov(a,rowvar=False),np.cov(c,rowvar=False)
             original=float((a.mean(0)-c.mean(0))@(a.mean(0)-c.mean(0))+np.trace(ca+cc-2*sqrtm(ca@cc).real))
-            table3.append(dict(group=group,branch=b,metric='fad_clap',actual=values[b],expected=exp,error=abs(values[b]-exp),passed=abs(values[b]-exp)<=1e-9,original_sqrtm_replay=original,original_sqrtm_error=abs(original-exp)))
+            table3.append(dict(group=group,branch=b,metric='fad_clap',actual=values[b],expected=exp,error=abs(values[b]-exp),passed=abs(values[b]-exp)<=fad_tolerance,original_sqrtm_replay=original,original_sqrtm_error=abs(original-exp)))
     passed=all(r['pass_point'] and r['pass_ci'] for r in cells) and all(r['passed'] for r in table3)
     sources=[LIGHT/'manifest1400.csv',LIGHT/'raw_metrics/evaluation/per_sample.csv',ROOT/'baseline-reports/fidelity_budget.json',LIGHT/'raw_metrics/evaluation/summary.csv',LIGHT/'raw_metrics/fad_pq/pq_records.jsonl',LIGHT/'raw_metrics/fad_pq/audiobox_pq_summary.json',LIGHT/'raw_metrics/fad_pq/clap_embeddings.npz',LIGHT/'raw_metrics/fad_pq/fad_clap.json']
     result=dict(status='PASS' if passed else 'STOP_BASELINE_REPRODUCTION',fidelity_budget=cells,table3=table3,source_resamples=1000,seed=20261108,new_metric_calls=0,B1_values_read=False,inputs=list(map(pin,sources)),implementation=pin('scripts/v20/s2_lite.py'),validation=pin(ROOT/'v20b/synthetic.json'),rng_consumption_difference=False)
-    p=ROOT/'v20b/baseline-reproduction.json'
+    result['fad_tolerance']=fad_tolerance
+    p=Path(destination) if destination else ROOT/'v20b/baseline-reproduction.json'
+    p.parent.mkdir(parents=True,exist_ok=True)
     with p.open('x') as f:json.dump(result,f,indent=2,allow_nan=False); f.write('\n')
     print(json.dumps(dict(status=result['status'],budget_cells=len(cells),max_budget_error=max(max(r['error'].values()) for r in cells),table3_cells=len(table3),failed=[r for r in table3 if not r['passed']])))
 
