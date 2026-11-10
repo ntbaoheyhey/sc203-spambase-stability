@@ -1,0 +1,9 @@
+# v20 source manifests
+
+Metadata audit PASS at dataset revision 04cc0dd51ff748b41373308d9ee152796c840233: 25,000 sources, including 23,500 train, 500 validation and 1,000 test; seven variants each. All 1,894 pinned metadata files match their hashes. After excluding prior cohorts, 353 untouched test sources remain. Seed 20261110 selects 100 fresh-test sources (700 samples), stratified using degradation metadata; generation only is authorized, scoring is forbidden in this run.
+
+VRG's 280/140 samples are respectively official validation/test, so neither is reused for development. A new 48-source train manifest (336 samples) is source-disjoint from all recorded cohorts and fresh test. Its 24/24-source halves both contain all 19 types; full-dev coverage is at least eight distinct sources per type. The deterministic metadata-only swap and exact per-half coverage are in the audit. No efficacy value, audio render or metric was used to select these manifests.
+
+Evidence: `outputs/v16_20261108T162135Z/v20b/data/audit.json`, `dev.json`, `fresh-test.json`, `official-test-sources.json`. Every manifest has a SHA256 in the audit; each sample has a metadata-row SHA256. WAV hashes will be recorded after generation.
+
+Assumption pending verification: all selected train sources have usable audio and generation fits the authorized GPU budget. Coverage does not imply adequate statistical power; the prescribed power estimate remains due before G2.
