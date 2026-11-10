@@ -1655,3 +1655,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:18:29.357918+00:00 — PRE-STEP 5e/local source-materialization repair: authority=AUTHORIZATION.md fix-1; duplicate check=baseline bundle/plan already prepared and unsubmitted, source hashes embedded in immutable packed run.py; account=none/GPU=0. Retain upstream whitespace and local source files byte-identically; no scientific changes.
 
 2026-11-10T22:18:29.444994+00:00 — RESULT 5e/local materialization repair: upstream sources preserved, exact immutable bundles and pending bootstrap preparation reconciled without rerun; evidence=outputs/v16_20261108T162135Z/v21/baseline-source-materialization-repair-v1/result.json
+
+2026-11-10T22:18:49.175984+00:00 — PRE-STEP 5e/shared private-cache recipient verify: authority=AUTHORIZATION.md fix-3 and existing private scope; duplicate check=single original lquangnhtt dataset and committed bootstrap identity; account=lquangnhtt, CPU/GPU=0. Read-only metadata, no download or metric.
+
+2026-11-10T22:18:51.156597+00:00 — RESULT 5e/shared cache recipient lquangnhtt: VERIFIED_PRIVATE_DATASET_RECIPIENT; evidence=outputs/v16_20261108T162135Z/v21/cache-lq-bootstrap-v1/access/lquangnhtt/2026-11-10T221849.176212+0000/result.json
