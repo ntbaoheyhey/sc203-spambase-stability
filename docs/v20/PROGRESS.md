@@ -1447,3 +1447,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:50:32.497916+00:00 — PRE-STEP R/bounded live observation ablation-score-1-1: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=mnhcutephoomaique, GPU=0. Timeout detaches observer only.
 
 2026-11-10T21:50:49.310178+00:00 — RESULT R/bounded live observation ablation-score-1-1: {"elapsed_seconds": 5383.850401225, "completed_records": 120, "row": "sensitivity-gain-3dB"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T215032.498524+0000/result.json
+
+2026-11-10T21:52:01.751182+00:00 — PRE-STEP R/poll ablation-score-1-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T21:52:03.885392+00:00 — RESULT R/poll ablation-score-1-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T215201.751395+0000/result.json; no retry.
