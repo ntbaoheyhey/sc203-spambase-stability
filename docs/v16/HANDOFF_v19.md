@@ -1,44 +1,29 @@
-# v19 active handoff
+# v19 handoff — explicitly stopped by the user
 
-## User-requested pause — 2026-11-10T02:35:56Z
+## Current state — 2026-11-10T02:47:40Z
 
-The user requested: save the handoff and stop, waiting for an explicit continue. Agent work is paused after this checkpoint. No new scoring, analysis or RMS process was launched during this resume. Preserve the existing C* scorer PID 96105 and watcher PID 89287; both were verified alive. Do not create a root STOP or stop the scorer mid-request: existing intents cannot be repeated. At pause, 829/1400 completion seals exist, no terminal scoring receipt exists, and free disk is 172.36 GiB. Scoring ETA about 41 minutes is an estimate, not a completion claim. The watcher cannot launch analysis or scoring; analysis and selected RMS await the user's next continue. Any handoff cadence gap caused by this explicit pause must be disclosed, not reported as continuous agent coverage.
+The user first paused agent work, then explicitly requested stopping the C* checkpoint as well. This latest instruction supersedes the previous keepalive handoff. **C* and the watcher have both exited. Wait for the user's explicit continue; do not launch anything or remove either stop flag.**
 
-On an explicit continue, first inspect selected-run-result.json, process identities, WATCH_STATUS and current WAKE flags. A completed scorer needs no restart. An error after metric output ends Part B with a diagnosis. If scoring succeeded, proceed only with the first unfinished analysis/RMS step below. Keep the no-fourth-S2 and no-second-C*-pass rules.
+- C*: **972/1400 complete samples**, 428 not completed. The metadata audit verified all 972 sample receipt hashes and all **2916 metric request results and completion seals**. There are **zero unpersisted metric intents**. Existing audio, float archives, metrics, intents and seals remain on disk; none were deleted or replayed.
+- One next-sample render intent exists for `1971212_deg7`; its directory contains only `intent.json`. It was created after the scorer had passed its initial guard but before the next guarded input load observed STOP. No metric request exists for that sample. Preserve this intent; do not delete it or silently rerender.
+- Scorer PID **96105** and watcher PID **89287** were both confirmed absent. Selected-controller, score-cache and watcher singleton locks were confirmed released. The watcher exited through `watch/STOP_WATCHER` with `STOPPED_CLEANLY`; root `STOP` then stopped the scorer cooperatively. No termination signal or second controller was used.
+- Scoring wrapper: `STOPPED_PART_B`; inner attempt 0000: `FAIL` with `STOP requested; retain all partial files`. These describe the explicit user stop, not a scientific failure verdict. C* remains **EXPLORATORY** and has no complete official-test verdict.
+- C* measured CPU lower bound: 8166.51456 seconds; new GPU hours: 0. No Kaggle or training was started. The existing GPU ledger is unchanged.
 
-The untracked local CODEX_PROMPT_v19_ALL_IN_ONE.md preserves the supplied request. It was omitted from this checkpoint because its literal example of a forbidden absolute home path triggered the publication guard. The guard refused before staging; no prompt bytes or scientific evidence were modified. The portable resume prompt is committed in RESUME_v19.txt.
+Authoritative checkpoint: `outputs/v16_20261108T162135Z/v19/user-stop/result.json`. Its `completed-evidence-index.json` pins every completed sample and metric receipt. The latest WATCH_STATUS includes a post-exit note; its original final watcher snapshot correctly precedes scorer exit by several seconds.
 
-Continue the saved CODEX_PROMPT_v19_ALL_IN_ONE.md. U1/U2 are already approved. No GPU, Kaggle, training, extra test pass, fourth S2 attempt, merge or outside message is authorized.
+## Part A remains terminal
 
-Part A STOPPED: sole v19 attempt 0002 failed at missing Step 0 ready_for_B1 after verification and imports, before any groups. See V19_S2_STOP_DIAGNOSIS.md and v19/part-a-result.json, committed/pushed in 990464e8. Never run a fourth S2 or edit the summary to rerun. Fixed descriptive RMS completed: 1400/1400 and all 23 groups, in v19/rms-fixed/result.json and RMS_LEVEL_NOTE_v19.md; seven criteria remain NA. Watcher PID 89287 remains alive. Dynamic registry includes s2 and s2_v19 aliases (same exited PID 92350), plus RMS/preflight PIDs. Read current receipts/PIDs before doing anything.
+Sole v19 S2 attempt 0002 stopped at missing Step 0 `ready_for_B1`, after verification/imports and before any group. All seven fixed-B1 confirmatory criteria remain NA. No fourth S2 attempt is authorized. See `V19_S2_STOP_DIAGNOSIS.md` and `v19/part-a-result.json`, committed in `990464e8`. Fixed descriptive RMS completed 1400/1400 and all 23 groups; evidence is in `v19/rms-fixed/result.json` and `RMS_LEVEL_NOTE_v19.md`.
 
-Part B: synthetic selected fixture 0000 PASS (real transform/cache/evidence with invented audio and fixture learned models). Read-only v18-freeze compatibility adapter committed; frozen files remain unchanged. Official freeze/model/runtime/storage preflight 0000 PASS. Selected synthetic analysis PASS with 23 groups, 2300 slots, 161 criterion cells. Official C* pass was launched ONCE at 01:35:59Z, PID 96105, through scripts/v19/run_selected.py, after PASS receipts were committed. v19/selected-official-intent.json exists. Never launch a second pass or duplicate this PID. Watch v19/selected-dispatch.log, v19/selected-run-result.json and selected sample completion seals. No metric request with an existing intent may be repeated. If any frozen implementation/environment pin differs, stop Part B.
+## Part B checkpoint and restrictions
 
-After scoring success (SELECTED_SCORES_COMPLETE_ANALYSIS_PENDING), verify no existing analysis/RMS intent and run scripts/v19/run_selected_analysis.py once (committed; 2300 slots) through the v18 compatibility adapter, and scripts/v19/rms_note.py selected once. Use PYTHONPATH=scripts/v16:scripts/v19:src and .qa/v14-device/bin/python. Record their PIDs in watch/v19-processes.json; never duplicate a live or already-intended run. Then run report_parts.py selected and visually inspect both delivery figures plus the unchanged original exporter figure; review all 23 groups and 161 criterion cells. The report generator also updates RMS_LEVEL_NOTE_v19.md. Save a truthful v19/selected-review.json for finalize.py (status PASS, groups_reviewed 23, figure_reviews list, evidence pins). No post-metric retry is allowed.
+The v18 config/freeze is unchanged. Preflight and synthetic selected-path checks passed before the single official pass launched at 01:35:59Z. `v19/selected-official-intent.json` and the existing attempt must remain intact. No selected analysis, selected RMS or second pass was launched. Current v19 rules forbid automatic restart after metric output and prohibit repeating any metric request with an existing intent. A future general continue must first read this stop diagnosis; it is not permission to bypass those constraints or remove the pending render intent.
 
-Prepared delivery scripts figures.py and finalize.py are committed in 1c742aa2. This checkpoint includes reporting-only improvements: verify prerequisite commit timestamps, place all seven RMS branches in the level note, and report the unique validation-absent union separately. Syntax and whitespace checks passed; official outputs remain pending. The fixture figures were reviewed with explicit SYNTHETIC labels; that is not official visual QA. The optional C* versus fixed-B1 table is omitted because Part A had no result. Run finalize.py only after both Parts are terminal and review is complete. Commit/push REPORT_v19.md and ACCEPTANCE_v19.json, write watch/STOP_WATCHER, observe watcher exit, then run finalize.py --closed and commit/push its final status. Keep handoffs at most 60 minutes apart. This checkpoint: 02:36Z; next checkpoint due before 03:36Z (target 03:20Z). Remote was read and pulled at resume; it matched local HEAD 9689221e, with no new remote commits.
+Prepared reporting scripts remain available: `report_parts.py`, `figures.py`, `finalize.py`. Reporting improvements were saved in `94fc4f9a`. The partial 972-sample checkpoint cannot be passed to the complete-1400 analysis or reported as an exploratory pass. Final v19 report/acceptance closeout has not been run because the user requested stopping and waiting. The stop diagnosis is in `V19_CSTAR_STOP_DIAGNOSIS.md`; future authorized closeout can report the two documented stops honestly without any new scoring.
 
-## Latest metadata snapshot
+## Stop procedure and publication
 
-{
-  "utc": "2026-11-10T02:35:56.013378+00:00",
-  "part_a": "STOPPED_NO_FOURTH_ATTEMPT",
-  "cstar_samples": 829,
-  "expected": 1400,
-  "cstar_pid": 96105,
-  "cstar_alive": true,
-  "rate_samples_per_hour": 829.83,
-  "eta_scoring_hours": 0.688,
-  "rate_is_estimate": true,
-  "results": {},
-  "free_gib": 172.36,
-  "watcher_pid": 89287,
-  "watcher_alive": true,
-  "wake_flags": [
-    "WAKE_CODEX_STALL_s2_20261110T012924872181Z",
-    "WAKE_CODEX_EXIT_selected_preflight_20261110T013926588144Z",
-    "WAKE_CODEX_EXIT_s2_v19_20261110T013926587538Z",
-    "WAKE_CODEX_EXIT_fixed_rms_20261110T013926587926Z"
-  ],
-  "root_stop": false
-}
+`scripts/v19/stop_checkpoint.py` briefly suspended the existing scorer to inspect persistence, then issued root STOP at a boundary with no outstanding metric/render intents and resumed that same PID only to let its existing cooperative checks exit. No in-flight metric had to run further. The final audit found the later guard-bounded render intent described above and no lost metric output. The stop scripts use standard-library metadata/process operations only.
+
+`STOP` and `outputs/v16_20261108T162135Z/watch/STOP_WATCHER` are retained. Do not restart the watcher merely because it is absent: it is intentionally stopped. Keep the original raw local prompt; its forbidden-home-path example was excluded from publication by the guard. `RESUME_v19.txt` now points to this stopped state. No merge, PR metadata update, outside message or publication beyond the authorized private branch checkpoint occurred. Any handoff cadence gap during the explicit user pause must be disclosed.

@@ -13,3 +13,4 @@
 | 2026-11-10T02:34:53.817944+00:00 | B C* monitoring | 816/1400; 831.2/h; ETA 0.70h (estimate) | No terminal receipt |
 | 2026-11-10T02:35:56.013378+00:00 | B C* monitoring | 829/1400; 829.8/h; ETA 0.69h (estimate) | No terminal receipt |
 | 2026-11-10T02:35:56Z | User-requested pause; save handoff and wait for explicit continue | C* PID 96105 and watcher PID 89287 alive; 829/1400; no new launches | Existing run preserved; analysis/RMS wait for user resume |
+| 2026-11-10T02:47:40Z | User explicitly stops C* as well; cooperative exit verified | 972/1400; 2916 completed metric receipts; scorer and watcher absent; ETA not applicable | 0 unpersisted metric intents; next sample 1971212_deg7 has render intent only; no automatic restart |
