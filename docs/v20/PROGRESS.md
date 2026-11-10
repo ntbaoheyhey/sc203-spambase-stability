@@ -607,3 +607,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:19:23.011088+00:00 — PRE-STEP R/dev1 ablation verify mnhcutephoomaique: authority=AUTHORIZATION.md:82 and fix-3 section 5e; duplicate check=committed distribution with original input identities, existing IAM bindings preserved; account=mnhcutephoomaique, CPU only/GPU=0. No job, metric, audio download or public resource.
 
 2026-11-10T20:19:48.701677+00:00 — RESULT R/dev1 ablation verify mnhcutephoomaique: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T201923.126221+0000/result.json
+
+2026-11-10T20:19:57.434410+00:00 — PRE-STEP R/dev1 ablation verify aajayagh: authority=AUTHORIZATION.md:82 and fix-3 section 5e; duplicate check=committed distribution with original input identities, existing IAM bindings preserved; account=aajayagh, CPU only/GPU=0. No job, metric, audio download or public resource.
+
+2026-11-10T20:19:59.625472+00:00 — RESULT R/dev1 ablation verify aajayagh: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T201957.552367+0000/result.json
