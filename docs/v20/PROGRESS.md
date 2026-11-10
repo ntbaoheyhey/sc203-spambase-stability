@@ -2757,3 +2757,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:53:48.801318+00:00 — PRE-STEP R/prepare ablation-metadata-export-1-4: authority=AUTHORIZATION.md fix-3 and Phase R collection; duplicate check=original terminal source/version/summary/inventory receipt, no owner collector or receipt and no transfer bundle; account=vientaifjs, CPU/GPU=0. Same-owner private input only; exact original metadata, no metrics/models/audio.
 
 2026-11-10T23:53:48.831503+00:00 — RESULT R/prepare ablation-metadata-export-1-4: committed original source pins and unchanged seal transport; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/preparations/ablation-metadata-export-1-4/receipt.json
+
+2026-11-10T23:53:58.465729+00:00 — PRE-STEP R/submit ablation-metadata-export-1-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-metadata-export-1-4/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T23:54:05.462147+00:00 — RESULT R/submit ablation-metadata-export-1-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T235358.465945+0000/result.json; no retry.
