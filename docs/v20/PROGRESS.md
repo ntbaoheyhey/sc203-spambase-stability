@@ -2359,3 +2359,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:15:21.668258+00:00 — RESULT R/submit baseline-score-dev4-part2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T231516.143967+0000/result.json; no retry.
 
 2026-11-10T23:15:22.564388+00:00 — PRE-STEP R/collect-json codec-metadata-export: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-metadata-export/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T23:15:25.351945+00:00 — RESULT R/collect-json codec-metadata-export: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T231522.564593+0000/result.json; no retry.
