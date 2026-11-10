@@ -1525,3 +1525,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:58:33.063130+00:00 — PRE-STEP 5e diagnose denied dataset IAM and prepare a private hash-preserving cache-output alternative with zero metrics or GPU: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
 
 2026-11-10T21:59:27.846155+00:00 — RESULT 5e/cache grant diagnosis: owner dataset IAM returned 403; prepared private hash-identical output alternative and three synthetic integrity tests PASS. Evidence=outputs/v16_20261108T162135Z/v21/cache-export-preparation-v1/receipt.json
+
+2026-11-10T22:01:34.573382+00:00 — RESULT R/collect-json baseline-score-dev-pilot: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T215757.092919+0000/result.json; no retry.
