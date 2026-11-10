@@ -1623,3 +1623,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:15:56.862618+00:00 — PRE-STEP 5e/resume local checkpoint reconciliation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=existing exact-once entries, original collector receipt, pending cache creation receipt and live process inventory; account=none/GPU=0. No watcher restart, collector duplication, remote mutation or metric call.
 
 2026-11-10T22:15:57.371851+00:00 — RESULT 5e/resume reconciliation: exact-once authorizations and original collector hashes PASS; preserve upstream ViSQOL model locally unchanged and commit its hash receipt. Alternate cache creation succeeded and must not repeat. Evidence=outputs/v16_20261108T162135Z/v21/resume-2215-reconciliation/result.json
+
+2026-11-10T22:16:19.373247+00:00 — PRE-STEP 5e/alternate-owner private cache verify: authority=AUTHORIZATION.md fix-3 allowed-account alternatives and private asset provision; duplicate check=original sirvesta128 dataset/kernel grants denied and preserved, no new metric requests, exact local model/wheel pins reused; account=lquangnhtt, GPU=0. No audio/model download or public resource.
+
+2026-11-10T22:16:23.345433+00:00 — RESULT 5e/alternate-owner private cache verify: VERIFIED_PRIVATE_CACHE_METADATA; evidence=outputs/v16_20261108T162135Z/v21/combined-cache-lq-v1/operations/verify-2026-11-10T221620.621040+0000/result.json
