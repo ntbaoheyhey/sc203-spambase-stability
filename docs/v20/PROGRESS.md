@@ -1387,3 +1387,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:40:59.413611+00:00 — PRE-STEP 5e prepare F0 sigma calibration from hash-pinned stored train latents, with no launch before the scientific gate: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
 
 2026-11-10T21:40:59.988115+00:00 — RESULT R/poll ablation-score-1-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T214058.372151+0000/result.json; no retry.
+
+2026-11-10T21:41:06.149544+00:00 — PRE-STEP 5e/baseline GPU poll baseline-gen-dev1-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=mnhcutephoomaique; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
+
+2026-11-10T21:41:08.961355+00:00 — RESULT 5e/baseline GPU poll baseline-gen-dev1-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-poll-2026-11-10T214106.149741+0000/result.json
