@@ -1295,3 +1295,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:32:05.104126+00:00 — RESULT 5e/baseline status tracking: prepared score identities included in compact state; one-pass polls retain existing source owners. Evidence=outputs/v16_20261108T162135Z/v21/baseline-score-state-tracking-v1/result.json
 
 2026-11-10T21:32:23.665769+00:00 — PRE-STEP 5e/baseline score launch binding: authority=AUTHORIZATION.md fix-3 train-dev baselines; duplicate check=unique retained seven-clip source, no prior score owner/intent, original hashes and recipient verification; account=sirvesta128 CPU/GPU=0. Verified offline runtime and private cache preserve every metric pin; no FGD training or selection.
+
+2026-11-10T21:32:29.527265+00:00 — PRE-STEP R/submit baseline-score-dev-pilot: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev-pilot/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T21:32:34.877905+00:00 — RESULT R/submit baseline-score-dev-pilot: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T213229.527320+0000/result.json; no retry.
