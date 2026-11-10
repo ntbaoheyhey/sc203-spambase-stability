@@ -35,13 +35,31 @@ def g2():
     assert read(BASE/'generation-remaining-1/collected/generated/result.json')['status']=='COMPLETE'
     assert read(BASE/'codec-score-dev-1/collected/codec/result.json')['status']=='COMPLETE_DESCRIPTIVE'
     assert (BASE/'pre-g2-review.json').is_file(), 'Commit power and codec interpretation before G2'
+    review=read(BASE/'pre-g2-review.json')
+    causal=review['causal_analysis']
+    assert sha(causal['path'])==causal['sha256']
+    decision=read(causal['path'])
+    assert decision['status']=='COMPLETE' and decision['g2_allowed'] is True
+    assert decision['decision_branch']=='CODEC_G2_ALLOWED'
+    assert decision['extension_required'] is False
+    # The decision and report must already be committed before packaging G2.
+    import subprocess
+    for path in (str(BASE/'pre-g2-review.json'),causal['path'],'docs/v20/CAUSAL_ABLATION.md'):
+        assert subprocess.check_output(['git','show','HEAD:'+path])==Path(path).read_bytes()
+    ablation=[]
+    for chunk in range(1,5):
+        folder=BASE/('ablation-score-1-'+str(chunk))
+        assert read(folder/'latest-status.json')['status']=='COMPLETE'
+        assert read(folder/'collected/ablation-scored/result.json')['status']=='COMPLETE'
+        ablation.append(read(folder/'submission.json')['ref'].removeprefix('/code/'))
     files,spec=dev_bundle()
-    spec.update(phase='G2',rows=[r for r in read(BASE/'data/dev.json')['rows'] if r['role']=='dev-1'])
+    spec.update(phase='G2',causal_analysis=causal,
+        rows=[r for r in read(BASE/'data/dev.json')['rows'] if r['role']=='dev-1'])
     assert len(spec['rows'])==168
     return [pack('g2','aajayagh',files,
         'from kaggle_runtime import configure\nconfigure()\nfrom dev_worker import main\nmain(bundle["spec"])',
         spec,timeout=43200,kernels=['aajayagh/sc203-v20-'+name+'-20261110' for name in
-            ('inputs-1-headerfix','generation-pilot','generation-remaining-1','g1','codec-score-dev-1')])]
+            ('inputs-1-headerfix','generation-pilot','generation-remaining-1','g1','codec-score-dev-1')]+ablation)]
 
 
 def codec():
