@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-10T21:23:21.066795+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-10T21:26:10.814764+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 private metric cache upload
-Exact next action: Continue original Phase R and baseline pilot; verify private cache mounts before fixed train-dev scoring, preserving all runtime and source pins.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b666013a09d11e1d956b02adf2719b96cfe7b5bf`.
+Phase/step: v21 reconcile continuation after completed cache upload
+Exact next action: Poll the eight original Phase R owners, then submit the four uniquely unsubmitted train-dev baseline inference owners using after-local-lock guards; verify the original private cache.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f34130c7f992af6655cdc8a6f76479eec8f504aa`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T212321.066795+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 150.980 GB (150979633152 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T212610.814764+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 150.961 GB (150961262592 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 30 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -28,8 +28,8 @@ All 30 tracked job identities and receipt hashes are in the evidence file; termi
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-audio-dev-pilot-20261110 / 144263199 | 2026-11-10T20:11:41.291809+00:00 | COMPLETE / 2026-11-10T20:18:21.678420+00:00 | unknown / 7200s from start | 28 file hashes PASS |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 87862     1 02:10:03 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 88111 37137 02:09:17 caffeinate -i -s
+- 87862     1 02:12:57 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 88111 37137 02:12:11 caffeinate -i -s
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.

@@ -143,3 +143,7 @@ Both requested fix entries remain present exactly once in AUTHORIZATION and STAT
 ## 2026-11-10T21:11:46.552538+00:00 — completed collector reconciliation
 
 Original dev2 parts 2 and 4 collection receipts and every listed file hash pass. Collector 13589 is absent; its result is reused without recollection. The existing watcher stays active; the one-time restart and both authorization entries are not repeated. The prepared seven-clip baseline pilot remains unsubmitted and may proceed through its fresh quota guard. Evidence: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T211144.344631+0000/evidence.json`. No partial scientific aggregate was computed.
+
+## 2026-11-10T21:26:10.782845+00:00 — context continuation and released upload lock
+
+Both continuation directives remain recorded exactly once; no amendment is repeated. Collector 13589 is absent and its original receipt passes all listed hashes. The status-only watcher remains alive and its prior restart is preserved. The private metric cache was created by the original upload and awaits metadata verification; the global controller lock is now free. Four baseline owners have no submission intent or remote identity. Evidence: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T212609.737355+0000/evidence.json`. Continue with fresh Phase R polls and the first guarded submissions.
