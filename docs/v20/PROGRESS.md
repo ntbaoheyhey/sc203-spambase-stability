@@ -1269,3 +1269,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:29:50.153903+00:00 — PRE-STEP 5e/private pinned metric cache verify: authority=AUTHORIZATION.md fix-3 train-dev baselines and private six-account asset provision; duplicate check=canonical cache manifest and one-time create/upload intents, existing local verified checkpoint files; account=sirvesta128, GPU=0. No model/audio download, metric, public resource or runtime change.
 
 2026-11-10T21:29:54.327546+00:00 — RESULT 5e/private metric cache verify: VERIFIED_PRIVATE_CACHE_METADATA; evidence=outputs/v16_20261108T162135Z/v21/metric-cache-v1/operations/verify-sirvesta128-2026-11-10T212951.501583+0000/result.json
+
+2026-11-10T21:30:02.607001+00:00 — PRE-STEP 5e/fixed baseline metric pilot preparation: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=one original seven-clip train-dev generation owner with metric_calls=0 and no baseline scoring intent; account=sirvesta128 CPU/GPU=0. Use passing exact offline bootstrap and private mounted metric models, unchanged scoring worker/configuration. Pilot source remains owned once in final support; timing only informs later session partitioning.
+
+2026-11-10T21:30:02.635894+00:00 — RESULT 5e/fixed baseline metric pilot prepared: original generation hashes and unique source ownership bound, zero metric/GPU call. Evidence=outputs/v16_20261108T162135Z/v21/baseline-score-pilot-v1/receipt.json

@@ -33,3 +33,7 @@ The unsubmitted v1 part plans are preserved and parked: their aajayagh dataset c
 ## 2026-11-10T21:03:54.643431+00:00 — sealed-result reporting prepared
 
 The report/figure renderer requires the committed complete 64-source analysis and verifies its original collection/audit bindings. It will show all 19 degradation types, compression RMS and the secondary dynamics measure, with descriptive paired source intervals and no winner or gate decision. It has not read real scores or generated a result figure. Evidence: `outputs/v16_20261108T162135Z/v21/baseline-report-preparation-v1/receipt.json`.
+
+## 2026-11-10T21:30:02.635684+00:00 — source-owned metric pilot prepared
+
+The original seven-clip generation pilot now binds a single CPU scoring owner on sirvesta128, using its successful offline bootstrap and exact private checkpoint cache. The fixed M1/B1-0 worker and all metric/runtime source bytes remain unchanged. The source stays in final 64-source support and is excluded from later owners. Private original-input access must pass before its sole launch; the remaining score parts wait for its full timing/integrity receipt. Evidence: `outputs/v16_20261108T162135Z/v21/baseline-score-pilot-v1/receipt.json`. No metric was requested by preparation.
