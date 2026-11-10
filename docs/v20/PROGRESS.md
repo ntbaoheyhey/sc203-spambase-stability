@@ -481,3 +481,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:02:59.586402+00:00 — PRE-STEP R/poll bootstrap-sir-later: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-sir-later/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T20:03:01.688060+00:00 — RESULT R/poll bootstrap-sir-later: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T200259.586694+0000/result.json; no retry.
+
+2026-11-10T20:04:16.250561+00:00 — PRE-STEP 5e train-only audio provenance pilot preparation for baseline data: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T20:04:31.286647+00:00 — PRE-STEP R/collect-json bootstrap-sir-later: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-sir-later/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:04:32.815437+00:00 — RESULT R/collect-json bootstrap-sir-later: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T200431.286847+0000/result.json; no retry.
