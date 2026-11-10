@@ -2635,3 +2635,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:41:39.189651+00:00 — PRE-STEP R/submit codec-metadata-export-v2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-metadata-export-v2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T23:41:45.960282+00:00 — RESULT R/submit codec-metadata-export-v2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T234139.189814+0000/result.json; no retry.
+
+2026-11-10T23:42:07.407097+00:00 — PRE-STEP R/metadata recovery import binding: authority=AUTHORIZATION.md fix-3; duplicate check=single original transport recovery and no new source scorer; account=none/GPU=0. Reuse unchanged seven-test verified importer; bind only the new recovery job/root and add live original-collector guard.
+
+2026-11-10T23:42:07.408670+00:00 — RESULT R/recovery import binding: original import source hashes unchanged, seven prior integrity tests reused; exact recovery wrapper compiled; evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/import-preparation/receipt.json
