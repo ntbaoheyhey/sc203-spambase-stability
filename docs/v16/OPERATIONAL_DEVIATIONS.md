@@ -144,3 +144,21 @@ heredoc repeated the previously disclosed literal-newline syntax mistake. The
 read made no changes and the malformed Python never executed. The independently
 completed close_s2_stop.py result remains durable; it was not repeated. Ad hoc
 metadata heredocs are abandoned in favor of the standalone finalization script.
+
+## v19 authorized binding amendment and watcher restart — 2026-11-10T01:18:44.341067+00:00
+
+U1 authorizes exactly one third S2 attempt; U2 authorizes one frozen C* pass
+after Part A ends. The checker-only analysis-binding amendment is diagnosed in
+V19_S2_BINDING_DIAGNOSIS.md and machine-diffed in v19/s2-binding-diff.json.
+The watcher was cleanly stopped at the end of v18. Restart it once after archiving
+that stop flag; S2/C* auto-launch remains disabled. The v19 metadata registry
+overrides obsolete S2 dispatch PIDs and watches selected-sample progress; fixture
+controls verify no launch and exit/stall/disk behavior. No scientific binding,
+threshold, model, score, trial or GPU allocation changed.
+
+The first v19 setup script was twice invoked with a literal escaped newline in
+two Python block boundaries, causing a SyntaxError before execution. The first
+patch inadvertently preserved the same malformed text. Both were corrected and
+py_compile passed before the first successful setup execution. Subsequent file
+patches use literal multiline text to avoid this recurring preparation error.
+No official attempt, model call or data write occurred in the failed invocations.

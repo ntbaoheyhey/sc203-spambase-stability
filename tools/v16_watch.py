@@ -153,7 +153,7 @@ class Watcher:
                         raise ValueError('Invalid watched process identity')
                 processes.update(entries)
         dispatch = self.watch / 's2-dispatch.json'
-        if dispatch.exists() and read(dispatch).get('pid'):
+        if self.config.get('use_legacy_s2_dispatch', True) and dispatch.exists() and read(dispatch).get('pid'):
             result = read(dispatch)
             processes['s2'] = dict(pid=result['pid'], signature=result['signature'])
         alive = {key: process_alive(value['pid'], value['signature']) for key, value in processes.items()}
@@ -210,6 +210,11 @@ class Watcher:
         counters = dict(fixed=row['fixed_completed'], validation=row['validation_metric_results'])
         # Cached group counts allow S2 progress to be observed without results.
         counters['s2'] = len(list((self.out / 'b1-official-analysis/groups').glob('**/*.json')))
+        for label, relative in self.config.get('progress_counters', {}).items():
+            path = Path(relative)
+            if path.is_absolute() or '..' in path.parts:
+                raise ValueError('Portable progress counter required')
+            counters[label] = len(list((self.root/path).glob('*.json')))
         now = time.time()
         for name, count in counters.items():
             if self.state['counters'].get(name) != count:
