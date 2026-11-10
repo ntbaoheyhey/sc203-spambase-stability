@@ -1599,3 +1599,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:07:11.504753+00:00 — PRE-STEP 5e/alternate-owner private cache prepare: authority=AUTHORIZATION.md fix-3 allowed-account alternatives and private asset provision; duplicate check=original sirvesta128 dataset/kernel grants denied and preserved, no new metric requests, exact local model/wheel pins reused; account=lquangnhtt, GPU=0. No audio/model download or public resource.
 
 2026-11-10T22:07:21.576756+00:00 — RESULT 5e/alternate-owner cache preparation: local pins PASS and read-only SC203 inventory complete; evidence=outputs/v16_20261108T162135Z/v21/combined-cache-lq-v1/manifest.json
+
+2026-11-10T22:07:34.173768+00:00 — PRE-STEP 5e/alternate-owner private cache upload: authority=AUTHORIZATION.md fix-3 allowed-account alternatives and private asset provision; duplicate check=original sirvesta128 dataset/kernel grants denied and preserved, no new metric requests, exact local model/wheel pins reused; account=lquangnhtt, GPU=0. No audio/model download or public resource.
+
+2026-11-10T22:07:35.374300+00:00 — PRE-STEP R/bounded live observation ablation-score-1-3: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=tietietie, GPU=0. Timeout detaches observer only.
+
+2026-11-10T22:07:51.429301+00:00 — RESULT R/bounded live observation ablation-score-1-3: {"elapsed_seconds": 6098.64473098, "completed_records": 132, "row": "R1"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T220735.374840+0000/result.json
