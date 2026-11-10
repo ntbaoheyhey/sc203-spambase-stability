@@ -1437,3 +1437,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:46:53.222929+00:00 — PRE-STEP 5e/baseline GPU poll baseline-gen-dev3-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=vientaifjs; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
 
 2026-11-10T21:46:54.725133+00:00 — RESULT 5e/baseline GPU poll baseline-gen-dev3-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-poll-2026-11-10T214653.223138+0000/result.json
+
+2026-11-10T21:49:40.405494+00:00 — PRE-STEP 5e/context reconciliation: authority=AUTHORIZATION.md fix-1/fix-3 and section 5b; duplicate check=unique authorization headings, original collector receipt, committed submission identities and saved state; account=none/GPU=0. Preserve all original jobs, watcher and collectors.
+
+2026-11-10T21:49:40.893677+00:00 — RESULT 5e/context reconciliation: original collector hashes PASS; both directives exactly once; original baseline submissions retained. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T214940.405687+0000/evidence.json

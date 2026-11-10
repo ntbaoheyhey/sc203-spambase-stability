@@ -151,3 +151,7 @@ Both continuation directives remain recorded exactly once; no amendment is repea
 ## 2026-11-10T21:35:00.481886+00:00 — resumed original baseline and Phase R owners
 
 Both fix entries remain present exactly once. Collector 13589 is absent; its original 8797-file receipt was reverified without recollection. The existing watcher and prior restart are preserved. The four remaining baseline generation owners and the source-owned metric pilot have original submission identities; never submit them again. Evidence: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T213500.141383+0000/evidence.json`. Next: fresh serialized status checks and terminal-only collection.
+
+## 2026-11-10T21:49:40.892105+00:00 — resumed original baseline and Phase R owners
+
+Both fix entries remain present exactly once. Collector 13589 is absent; its original 8797-file receipt was reverified without recollection. The existing watcher and prior restart are preserved. The four remaining baseline generation owners and the source-owned metric pilot have original submission identities; never submit them again. Evidence: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T214940.405687+0000/evidence.json`. Next: fresh serialized status checks and terminal-only collection.
