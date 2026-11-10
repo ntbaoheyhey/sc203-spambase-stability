@@ -2655,3 +2655,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:45:59.007337+00:00 — PRE-STEP 5e/F0 original metadata staging bootstrap: authority=AUTHORIZATION.md fix-3 preparation queue; duplicate check=unique new staging module not covered by prior 98-test bootstrap, original complete train-dev pilot receipt only; account=sirvesta128, verified original offline runtime/private owned assets, CPU/GPU=0. Test eight synthetic cases and byte-identical staging/reuse of existing metadata; no audio access, model, inference or metric call.
 
 2026-11-10T23:45:59.042940+00:00 — RESULT 5e/F0 staging bootstrap prepared: source hashes and original 505 metadata file hashes PASS; no scientific call; evidence=outputs/v16_20261108T162135Z/v21/fgd-stage-bootstrap-preparation-v1/receipt.json
+
+2026-11-10T23:46:18.269650+00:00 — PRE-STEP R/submit bootstrap-fgd-stage: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-fgd-stage/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T23:46:19.525473+00:00 — PRE-STEP R/bounded poll ablation-score-1-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-10T23:46:21.645758+00:00 — RESULT R/bounded poll ablation-score-1-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T234619.525173+0000/result.json; original remote job retained.
+
+2026-11-10T23:46:24.107060+00:00 — RESULT R/submit bootstrap-fgd-stage: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T234618.269861+0000/result.json; no retry.
