@@ -2137,3 +2137,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:00:51.339253+00:00 — RESULT 5e/baseline GPU collect-json baseline-gen-dev4-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-collect-json-2026-11-10T225917.206015+0000/result.json
 
 2026-11-10T23:01:02.081216+00:00 — RESULT fix-1/local bootstrap publication repair: 98 synthetic tests PASS; absolute-path warning kept in original local log, distinct redacted copy committed; staged snapshots preserved, zero remote replay. Evidence=outputs/v16_20261108T162135Z/v21/fgd-integration-bootstrap-publication-repair-v1/receipt.json
+
+2026-11-10T23:01:28.288055+00:00 — RESULT v21 reconcile completed dev4 collection and saved original poll; exact paths checkpointed, no new job/metric/GPU spend.
