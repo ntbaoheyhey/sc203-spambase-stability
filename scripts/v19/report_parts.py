@@ -96,12 +96,15 @@ def build(kind):
         for attr in absent:
             group='attribute:'+attr;row=d[group,'B1-selected']
             lines.append(f"| {attr} | {row['n_samples']}/{row['n_sources']} | {fmt(m[group,attr,'B1-selected'])} | {fmt(m[group,attr,'sonicmaster'])} | NA — no frozen denominator |")
-        lines += ['', '## Descriptive C* / fixed B1-0 / S — EXPLORATORY','',
-            'No comparison in this table selects or changes anything.','',
-            '| Group | C* SSIM / PQ / KL×1000 | fixed B1-0 SSIM / PQ / KL×1000 | S SSIM / PQ / KL×1000 |',
-            '|---|---|---|---|']
-        for group in groups:
-            lines.append('| '+group+' | '+' | '.join(' / '.join(fmt(m[group,metric,b]) for metric in ('ssim','pq','kl_x1000')) for b in ('B1-selected','B1-0','sonicmaster'))+' |')
+        if read(OUT/'v19/part-a-result.json')['status']=='COMPLETE':
+            lines += ['', '## Descriptive C* / fixed B1-0 / S — EXPLORATORY','',
+                'No comparison in this table selects or changes anything.','',
+                '| Group | C* SSIM / PQ / KL×1000 | fixed B1-0 SSIM / PQ / KL×1000 | S SSIM / PQ / KL×1000 |',
+                '|---|---|---|---|']
+            for group in groups:
+                lines.append('| '+group+' | '+' | '.join(' / '.join(fmt(m[group,metric,b]) for metric in ('ssim','pq','kl_x1000')) for b in ('B1-selected','B1-0','sonicmaster'))+' |')
+        else:
+            lines += ['', 'The optional C* / fixed B1-0 / S comparison is omitted because Part A produced no fixed-B1 analysis result.']
     lines += ['', '## Complete result files','',f'Artifacts are under `{dest}/report/`: all_means.csv, all_contrasts.csv (raw p, Holm p, all CIs), target_guard.csv, seven_criteria.csv (full evidence per criterion), fidelity_budget.json and the original REPORT.md. No registered type is omitted. The signed guard and every supported attribute remain visible in analysis.json and decisions.json.','',
         f"Evidence SHA256: analysis `{result['analysis']['sha256']}`; decisions `{result['decisions']['sha256']}`."]
     target=DOCS/('B1_TEST_REPORT.md' if kind=='fixed' else 'CSTAR_TEST_REPORT_v19.md')
