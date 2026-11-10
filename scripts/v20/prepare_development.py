@@ -1,0 +1,68 @@
+"""Package train feasibility and descriptive codec jobs from frozen manifests."""
+import argparse
+from pathlib import Path
+from pack_job import pack, BASE
+from prepare_phase_b_jobs import metric_bundle, read, sha
+
+
+def dev_bundle():
+    files, spec = metric_bundle()
+    files.update({p: 'scripts/v20/'+p for p in ('dev_worker.py', 'm1.py', 's2_lite.py')})
+    files.update({p: 'scripts/v16/'+p for p in ('b1_transfer.py', 'b1_selection_transform.py', 'b1_selected_transfer.py')})
+    spec['m1_config'] = dict(steps=40, loudness_weight=.1, envelope_weight=.1)
+    spec['cstar_config'] = read('FROZEN_SELECTION_v18.json')['config']
+    spec['implementation_hashes'] = {p: sha(v) for p, v in files.items()}
+    return files, spec
+
+
+def g1():
+    pilot = BASE/'generation-pilot'
+    result = read(pilot/'collected/generated/result.json')
+    assert result['status'] == 'COMPLETE' and result['completed'] == result['expected'] == 70
+    files, spec = dev_bundle()
+    spec.update(phase='G1', rows=read(pilot/'inputs.json')['rows'])
+    assert all(r['official_split'] == 'train' for r in spec['rows'])
+    return [pack('g1', 'aajayagh', files,
+        'from kaggle_runtime import configure\nconfigure()\nfrom dev_worker import main\nmain(bundle["spec"])',
+        spec, timeout=21600, kernels=[read(BASE/(name+'/submission.json'))['ref'].removeprefix('/code/')
+            for name in ('inputs-1-headerfix', 'generation-pilot')])]
+
+
+def codec():
+    assets = read('outputs/v5_panel_20261106T025157Z/accounts/lquangnhtt/sc203-frozen-assets-20261106/payload/SC203_ASSETS.json')
+    assets['files'] = [r for r in assets['files'] if r['role'] == 'vae']
+    assets['models'] = {k: v for k, v in assets['models'].items() if k == 'vae'}
+    manifest = read(BASE.parent/'official-execution-preflight-v2/test_manifest.json')['rows']
+    grouped = {}
+    for row in sorted(manifest, key=lambda r: r['sample_id']):
+        source = row['source_id']; pin = row['audio']['clean']['sha256']
+        if source in grouped:
+            assert grouped[source]['clean_sha256'] == pin
+        else:
+            grouped[source] = dict(source_id=source, sample_id=row['sample_id'],
+                clean_sha256=pin, official_split='test')
+    assert len(grouped) == 200
+    dev = read(BASE/'data/dev.json')['rows']
+    folders = []
+    for i, account in enumerate(('aajayagh', 'lquangnhtt'), 1):
+        rows = list(grouped.values()) if i == 1 else []
+        selected = {}
+        for row in sorted(dev, key=lambda r: r['id']):
+            if row['role'] == 'dev-'+str(i):
+                selected.setdefault(row['source_id'], dict(source_id=row['source_id'],
+                    sample_id=row['id'], official_split='train'))
+        assert len(selected) == 24
+        rows += list(selected.values())
+        kernels = [account+'/sc203-v20-inputs-'+str(i)+'-headerfix-20261110']
+        if i == 1: kernels += ['aajayagh/sonicmaster-1400-infer-'+str(j) for j in range(1, 5)]
+        files = {p: 'scripts/v20/'+p for p in ('codec_generate.py', 'generation_worker.py', 'kaggle_runtime.py')}
+        folders.append(pack('codec-generate-'+str(i), account, files,
+            'from kaggle_runtime import configure\nconfigure()\nfrom codec_generate import main\nmain(bundle["spec"])',
+            dict(rows=rows, assets=assets), timeout=43200,
+            datasets=[account+('/sonicmaster-private-vae-f21265c1' if i == 1 else '/sc203-frozen-assets-20261106')], kernels=kernels))
+    return folders
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(); parser.add_argument('step', choices=['g1', 'codec'])
+    for folder in (g1 if parser.parse_args().step == 'g1' else codec)(): print(folder)

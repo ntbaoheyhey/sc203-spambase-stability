@@ -16,3 +16,4 @@
 | 2026-11-10T07:03:03.703546+00:00 | 1400/1400 | A2 stopped at FAD reproduction gate, no official analyses; metadata manifests PASS: 48 train/100 fresh-test sources, no new GPU hours. |
 | 2026-11-10T07:29:02.877971+00:00 | 1400/1400 | A2 remains stopped; Kaggle environment pinned; input CPU notebooks failed HTTP 502, single Parquet recovery dispatched; calibration50 dispatched once; GPU 0 hours. |
 | 2026-11-10T07:49:36.832951+00:00 | 1400/1400 | v20b: both input shards complete (1036 clips); calibration recovery running; M1 synthetic controls pass; first GPU pilot prepared, zero GPU hours yet. |
+| 2026-11-10T08:10:22.944398+00:00 | 1400/1400 | v20b: pilot 70/70, mean 7.830 s/clip; calibration 50/50 complete; G1 and remaining 966 generation clips prepared; total bounded charge 9.5/12 T4-h after both dispatches. |
