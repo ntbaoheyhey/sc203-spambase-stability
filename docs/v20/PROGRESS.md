@@ -2443,3 +2443,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:25:04.248188+00:00 — PRE-STEP R/metadata owner tracking: authority=AUTHORIZATION.md section 5b and fix-1/fix-3; duplicate check=original legacy codec identity and unique unsubmitted metadata inventory; account=none/GPU=0. Update saved-state coverage only, with no remote calls.
 
 2026-11-10T23:25:04.274723+00:00 — RESULT R/metadata owner tracking: legacy dev2, read-only metadata inventory and bounded observer processes retained in STATE evidence; no remote action. Evidence=outputs/v16_20261108T162135Z/v21/metadata-owner-tracking-v2/receipt.json
+
+2026-11-10T23:25:13.360169+00:00 — PRE-STEP R/submit codec-metadata-inventory: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-metadata-inventory/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T23:25:14.499118+00:00 — PRE-STEP R/bounded collect-json codec-score-dev-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-10T23:25:15.716342+00:00 — PRE-STEP R/bounded poll ablation-score-1-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-10T23:25:17.986155+00:00 — RESULT R/bounded poll ablation-score-1-1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T232515.716045+0000/result.json; original remote job retained.
+
+2026-11-10T23:25:20.783348+00:00 — RESULT R/submit codec-metadata-inventory: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T232513.360398+0000/result.json; no retry.
