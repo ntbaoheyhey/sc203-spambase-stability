@@ -917,3 +917,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:54:51.454516+00:00 — PRE-STEP R/poll codec-score-run1400-4part-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-1/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T20:54:52.952946+00:00 — RESULT R/poll codec-score-run1400-4part-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T205451.454724+0000/result.json; no retry.
+
+2026-11-10T20:55:31.607168+00:00 — PRE-STEP 5e/full fixed baseline generation preparation: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=64-source provenance audit and original unsubmitted seven-clip pilot, all remaining source owners disjoint; accounts=mnhcutephoomaique/tietietie/vientaifjs/aajayagh, no GPU reservation. Prepare only; wait for pilot completion and verified private model access/current quota before launch.
+
+2026-11-10T20:55:31.689922+00:00 — RESULT 5e/full fixed baseline generation preparation: four immutable source-disjoint bundles, retained original pilot, no GPU/metric/model call. Evidence=outputs/v16_20261108T162135Z/v21/baseline-generation-parts-v1/receipt.json
