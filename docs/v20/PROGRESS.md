@@ -1869,3 +1869,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:31:29.568753+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-10T223119.602036+0000/result.json
 
 2026-11-10T22:31:35.572641+00:00 — PRE-STEP 5e/baseline score launch preflight baseline-score-dev2-part2: authority=AUTHORIZATION.md fix-3; duplicate check=global submitted baseline ownership, committed nine-part source plan, pilot exclusion and original receipt hashes; account=lquangnhtt, CPU/GPU=0. Passing pinned runtime/cache and private inputs, unchanged scientific bytes, complete-session bound verified.
+
+2026-11-10T22:31:41.003946+00:00 — PRE-STEP R/submit baseline-score-dev2-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:31:46.240228+00:00 — RESULT R/submit baseline-score-dev2-part2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T223141.004168+0000/result.json; no retry.
