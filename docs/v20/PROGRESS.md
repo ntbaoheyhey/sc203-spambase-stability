@@ -1967,3 +1967,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:37:38.929935+00:00 — RESULT 5e/continuation reconciliation: amendment counts and collector13589 receipt hashes PASS; original jobs/processes retained. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T223738.506322+0000/evidence.json
 
 2026-11-10T22:38:32.405100+00:00 — STATE HEAD mismatch: prior checkpoint fc48b5d49c1b425a70907c01e78753f7e62a0192, live 7fe31adc7465d638b1ea7ab93c7621c419679a55; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T223832.405100+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-10T22:38:36.955803+00:00 — PRE-STEP 5e/F0 mounted audio and latent reuse preflight: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T22:41:01.022955+00:00 — PRE-STEP R/bounded live observation ablation-score-1-3: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=tietietie, GPU=0. Timeout detaches observer only.
+
+2026-11-10T22:41:06.132187+00:00 — RESULT 5e/F0 mounted reuse preparation: eleven synthetic asset-integrity tests PASS; original EC/Cv reuse only, zero real data/inference/metrics/GPU. Evidence=outputs/v16_20261108T162135Z/v21/fgd-assets-preparation-v1/receipt.json
