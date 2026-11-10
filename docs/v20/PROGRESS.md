@@ -997,3 +997,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:03:54.641350+00:00 — PRE-STEP 5e/finish inherited baseline report preparation: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=previous preparation PRE-STEP has no result/receipt and no real baseline scores exist; account=none/GPU=0. Store the prepared rendering source and verify syntax only.
 
 2026-11-10T21:03:54.643836+00:00 — RESULT 5e/baseline report preparation: stored renderer syntax PASS; inherited unfinished step completed without reading scores. Evidence=outputs/v16_20261108T162135Z/v21/baseline-report-preparation-v1/receipt.json
+
+2026-11-10T21:04:19.135535+00:00 — PRE-STEP 5e baseline part submission and access guard preparation: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T21:05:10.285462+00:00 — PRE-STEP 5e/baseline part audio grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=immutable original audio receipts and unique generation owners; account=mnhcutephoomaique, GPU=0. Preserve private versions and bindings; no download or job.
+
+2026-11-10T21:05:15.319920+00:00 — RESULT 5e/baseline part audio grant aajayagh: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-part-audio-grant-2026-11-10T210510.285695+0000/result.json
