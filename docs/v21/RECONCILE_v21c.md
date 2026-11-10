@@ -91,3 +91,45 @@ Both user fix entries already exist exactly once in AUTHORIZATION and STATE; nei
 Correction to the initial comparator inventory: `ablation_score.py` already scores `codec:<name>` from the SAME-L/DAC/EnCodec generated outputs, using the same pinned runtime and source ownership. Comparator scoring is IN PROGRESS as part of the eight registered ablation jobs, not a separate missing scoring request. No standalone comparator rescoring will be launched. The dev2 collected receipts are metadata evidence only; no partial group statistics are computed.
 
 Four source-disjoint run1400 descriptive bundles are now PREPARED, not submitted. Existing original-owner inputs are retained. Their test-only results cannot route FGD, choose parameters or affect scientific gates. Missing dev1 recovery has scheduling priority and requires bootstrap PASS. Evidence: `outputs/v16_20261108T162135Z/v21/fix-3/resume-and-run1400-preparation/evidence.json`.
+
+## Overnight checkpoint — 2026-11-10T20:27:46.434486+00:00
+
+Both requested fix entries remain exactly once in AUTHORIZATION and STATE. Original collector 13589 is absent and all saved hashes match its sole receipt. The already-recorded watcher restarts are preserved; no extra restart. Original dev1 part2 DNS diagnosis and failed recovery remain evidence; the subsequent aajayagh recovery completed. Comparator scoring belongs to the eight ablation jobs; do not submit a standalone duplicate. All statuses below are saved observations.
+
+| Step | Status | Evidence (SHA256) |
+|---|---|---|
+| codec-generate-1 | DONE | `outputs/v16_20261108T162135Z/v20b/codec-generate-1/metadata-collection.json` / `6d1e6f402f4d3dfdf1b5239e4696966a31d409fb8bbe55736186295a6fab7f91` |
+| ablation-score-2-1 | DONE | `outputs/v16_20261108T162135Z/v20b/ablation-score-2-1/metadata-collection.json` / `d0da2f86a838fb301a73f69df2a056876a8cb9c10d50c347f7540cc82237d9fd` |
+| ablation-score-2-2 | DONE | `outputs/v16_20261108T162135Z/v20b/ablation-score-2-2/metadata-collection.json` / `97b4a005f1fcc3c7738b890c540ff11cd4535ddd1dc1bd1d15ee0fd2cdf5d7bf` |
+| ablation-score-2-3 | DONE | `outputs/v16_20261108T162135Z/v20b/ablation-score-2-3/metadata-collection.json` / `84de4f32420a4604a36897a27cf24008e21970fe91e976e667ba0c2d5fde0145` |
+| ablation-score-2-4 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/ablation-score-2-4/latest-status.json` / `299ddf9b1b97319f166ecd47abfe4a49656b9a943ecac41aa3f01a25e6e114c7` |
+| codec-score-dev-1-4part-1 | DONE | `outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-1/metadata-collection.json` / `39a8c4dadabbffa2db23aa0982843974c1aea8b691ddbfbbf03c242fd3ff8c43` |
+| codec-score-dev-1-4part-3 | DONE | `outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-3/metadata-collection.json` / `47ab174c65c981e5253fadc6fc8bc1714024c91c2a1d036aa5969cb81a65aa84` |
+| codec-score-dev-1-4part-4 | DONE | `outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-4/metadata-collection.json` / `88e6a037e7fa4a41fef97d3161a0352358cd92e08fad993e153d57b761dccd4e` |
+| codec-dev1p2-aaj | DONE | `outputs/v16_20261108T162135Z/v20b/codec-dev1p2-aaj/metadata-collection.json` / `e863b970dd598846241fc8a15100bdc71ccb29ff0c4107739d83a82631852b14` |
+| codec-score-run1400-4part-1 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-1/latest-status.json` / `3d89690de13f6879960960a36aa56a2b9b5d8ff92d078230d920124a7ea4e414` |
+| codec-score-run1400-4part-2 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-2/latest-status.json` / `78fc31c8d25c4fd3a7e6c487c38dd5f40843690757b6fb9f99c796227e34ce72` |
+| codec-score-run1400-4part-3 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-3/latest-status.json` / `35aaa61e123cd097f573440882bdc5ffd4466f43df3d1d844493cb08e5e2c861` |
+| codec-score-run1400-4part-4 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-4/latest-status.json` / `a9ac6dc076489b2747d1f9b3290e776c02eba1351940236667f690b9892598c2` |
+| ablation-score-1-1 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/ablation-score-1-1/latest-status.json` / `f82130001d9b919e72c6e8845cf58a774d6a10e703f2eca58f352abf74fbb798` |
+| ablation-score-1-2 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/ablation-score-1-2/latest-status.json` / `425160cf90ec528befa8bf3eb2d7d8aac3e87d0e0f2035855c10e31dbb1a25f9` |
+| ablation-score-1-3 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/ablation-score-1-3/submission.json` / `74083a9af53f5fa048f3050b6f2bb1a5b52c55b95b47684ce7594ef79291dbc0` |
+| ablation-score-1-4 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/ablation-score-1-4/submission.json` / `a4814242f3f999f592ede21602919ae8216846a88d2c7f0bf5356a85365c0e9d` |
+| 5d red-team | DONE (preparation only) | `docs/v21/RESEARCH_REDTEAM_FGD.md` / `39b475c162d0126386e35c3635382c3bdc9da031de7fb377b6d2d6b3b10b1247` |
+| 5d alternatives and opened-source ledger | DONE (preparation only) | `docs/v21/RESEARCH_ALTERNATIVES.md` / `557836b87a7f3b7b4d5b4207ed52153e8f70b6fae865af02b51d3a1f3d37b37b` |
+| Novelty scoped review | DONE (preparation only) | `docs/v21/FGD_NOVELTY.md` / `3969bf1c6bb63227471faaee961dc550373470e85746e3768f6e118060c3d975` |
+| FGD design | DONE (preparation only) | `docs/v21/FGD_DESIGN.md` / `d71d609d84e9662645d3392d3a27fd1e05772765bb38ace81b5784b8cf271bb3` |
+| Adapter synthetic pinned-runtime tests | DONE (preparation only) | `outputs/v16_20261108T162135Z/v20b/bootstrap-fgd-mnh/collected/fgd-bootstrap/result.json` / `823dffdf1b141e7661f197c40e2af69d90117a8d47285a6ccd66739cd8145d23` |
+| Train/dev/select manifests and metadata audit | DONE (preparation only) | `outputs/v16_20261108T162135Z/v21/fgd-data-v2/audit.json` / `5dc854286fdbd1f40655e6ca4382aece28d9912dce7bd9e3e3145b335b7ade6b` |
+| HF LFS expected manifest | DONE (preparation only) | `outputs/v16_20261108T162135Z/v21/fgd-lfs-v2/expected.json` / `84f0a132fb2e7d3face967384a4b315254f2807f192d02ac7a773c17dc5c70da` |
+| F0 guarded template only | DONE (preparation only) | `outputs/v16_20261108T162135Z/v21/fgd-f0-preparation-v1/receipt.json` / `6cf0c46ec315c1f4963580167cbda85867be8a108c77d87fac568df8d69bd74d` |
+| Report skeleton and figure script | DONE (preparation only) | `outputs/v16_20261108T162135Z/v21/report-preparation-v1/receipt.json` / `c246949b26a42d69e00be40e2ac88130c3bf1971c595cc987129bc2d7927068b` |
+| Train audio provenance pilot | DONE (preparation only) | `outputs/v16_20261108T162135Z/v20b/fgd-audio-dev-pilot/collected/fgd-audio/result.json` / `be8d79556be3c3d29f202b4a74ea15f9d6d4635187f070596e30e1416a6b4e33` |
+| Full eight-owner ablation audit | NOT STARTED (dependencies/gates pending) | `docs/v21/STATE.md` / `bcd4d244f84e27ed7a32da49d0b2bbd901f2e7cab8fc152ff7446498b3351f4c` |
+| Single full-support analysis | NOT STARTED (dependencies/gates pending) | `docs/v21/STATE.md` / `bcd4d244f84e27ed7a32da49d0b2bbd901f2e7cab8fc152ff7446498b3351f4c` |
+| Causal/ViSQOL/codec final reports | NOT STARTED (dependencies/gates pending) | `docs/v21/STATE.md` / `bcd4d244f84e27ed7a32da49d0b2bbd901f2e7cab8fc152ff7446498b3351f4c` |
+| F0 scientific gate | NOT STARTED (dependencies/gates pending) | `docs/v21/STATE.md` / `bcd4d244f84e27ed7a32da49d0b2bbd901f2e7cab8fc152ff7446498b3351f4c` |
+| F1 scientific gate | NOT STARTED (dependencies/gates pending) | `docs/v21/STATE.md` / `bcd4d244f84e27ed7a32da49d0b2bbd901f2e7cab8fc152ff7446498b3351f4c` |
+| F2 freeze | NOT STARTED (dependencies/gates pending) | `docs/v21/STATE.md` / `bcd4d244f84e27ed7a32da49d0b2bbd901f2e7cab8fc152ff7446498b3351f4c` |
+
+Snapshot: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T202746.140423+0000/evidence.json`. No partial group analysis, fresh-test scoring, training or new GPU use. Section 5e remains active.

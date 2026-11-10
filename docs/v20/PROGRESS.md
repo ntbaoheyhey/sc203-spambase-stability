@@ -675,3 +675,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:27:36.892470+00:00 — PRE-STEP 5e/offline wheel private asset verify: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=unique pinned archive/dataset intents, previous bootstrap has no scientific output; account=sirvesta128, CPU only/GPU=0; no public resource, model, metric or audio.
 
 2026-11-10T20:27:40.084236+00:00 — RESULT 5e/offline wheel asset verify: VERIFIED_PRIVATE; no scientific call.
+
+2026-11-10T20:27:46.140177+00:00 — PRE-STEP 5e/current reconciliation: authority=AUTHORIZATION.md fix-1 and fix-3; duplicate check=existing exact-once entries and original collection receipts; account=none/GPU=0. Append current evidence without repeating onboarding, collection, watcher restart or metrics.
+
+2026-11-10T20:27:46.440907+00:00 — RESULT 5e/current reconciliation: both fix entries exact-once; original collector receipt verified without recollection; completed preparation and pending scientific steps separated. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T202746.140423+0000/evidence.json
