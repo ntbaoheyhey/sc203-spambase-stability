@@ -1799,3 +1799,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:25:49.163723+00:00 — PRE-STEP R/poll baseline-score-dev3-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T22:25:52.061478+00:00 — RESULT R/poll baseline-score-dev3-part2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T222549.163923+0000/result.json; no retry.
+
+2026-11-10T22:28:07.664639+00:00 — PRE-STEP 5e/continuation reconciliation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=exact-once amendment entries, original collector13589 receipt and existing job intents/processes; account=none/GPU=0. Reuse all original jobs and sealed data; no restart, download or metric request.
+
+2026-11-10T22:28:08.044877+00:00 — RESULT 5e/continuation reconciliation: amendment counts and collector13589 receipt hashes PASS; original jobs/processes retained. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T222807.664890+0000/evidence.json
