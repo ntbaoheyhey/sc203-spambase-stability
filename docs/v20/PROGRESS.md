@@ -1605,3 +1605,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:07:35.374300+00:00 — PRE-STEP R/bounded live observation ablation-score-1-3: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=tietietie, GPU=0. Timeout detaches observer only.
 
 2026-11-10T22:07:51.429301+00:00 — RESULT R/bounded live observation ablation-score-1-3: {"elapsed_seconds": 6098.64473098, "completed_records": 132, "row": "R1"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T220735.374840+0000/result.json
+
+2026-11-10T22:09:02.362318+00:00 — PRE-STEP 5e/disjoint baseline source ownership: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=retained pilot source, original generation partitions and no other remaining score owner; account=none/GPU=0. Use metadata and measured timing only; no quality statistics or new metric.
+
+2026-11-10T22:09:02.393855+00:00 — RESULT 5e/baseline ownership locked; 63 sources in nine unique remaining owners, pilot retained. Evidence=outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/ownership.json

@@ -41,3 +41,7 @@ The original seven-clip generation pilot now binds a single CPU scoring owner on
 ## 2026-11-10T22:04:33.497396+00:00 — original baseline score pilot sealed
 
 The original one-source/seven-variant pilot is COMPLETE, collected once, and its 160 sealed requests pass the integrity audit. Measured worker time is 1345.149 seconds; this is used only for session partitioning. No partial quality statistics or method choice is made. The source remains the sole original owner in final support. The three-file private cache export matches all original pins; five recipient runtime/cache dry-runs are prepared before remaining baseline launches. Evidence: `outputs/v16_20261108T162135Z/v21/cache-bootstrap-preparation-v1/receipt.json`.
+
+## 2026-11-10T22:09:02.393630+00:00 — remaining source ownership locked
+
+Nine disjoint CPU owners cover the remaining 63 sources / 441 variants, with at most eight whole sources each. All 64 clean PCM identities are distinct across sources; the original seven-variant pilot is excluded from every new owner. Each bound is twice the measured pilot source time plus 900 seconds, below its nine-hour CPU limit. Actual bundles bind only completed generation receipts and verified private runtime/cache access; no scoring, quality comparison or selection occurred during planning. Evidence: `outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/ownership.json`.
