@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T19:45:54.545199+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 R poll codec-score-run1400-4part-3
+Updated UTC: 2026-11-10T19:46:01.248825+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R poll codec-score-run1400-4part-4
 Exact next action: Continue FGD design/tests and original Phase R collections; do not launch gated training.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7fc746a4fbdbe022e4df19dfd4eabd8be4197183`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `9f1d164cbc53b10a1bdd8d91975f28048b4fc5c6`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T194554.545199+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 155.328 GB (155328483328 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T194601.248825+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 155.328 GB (155327537152 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 17 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -27,12 +27,12 @@ All 17 tracked job identities and receipt hashes are in the evidence file; termi
 | aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-1-20261110 / 144257403 | 2026-11-10T19:21:18.704785+00:00 | RUNNING / 2026-11-10T19:45:38.722205+00:00 | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-2-20261110 / 144257429 | 2026-11-10T19:21:28.971457+00:00 | RUNNING / 2026-11-10T19:45:46.538321+00:00 | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-3-20261110 / 144257453 | 2026-11-10T19:21:39.470958+00:00 | RUNNING / 2026-11-10T19:45:54.484788+00:00 | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-4-20261110 / 144257474 | 2026-11-10T19:21:49.590285+00:00 | RUNNING / 2026-11-10T19:44:05.282420+00:00 | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-4-20261110 / 144257474 | 2026-11-10T19:21:49.590285+00:00 | RUNNING / 2026-11-10T19:46:01.186091+00:00 | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 87862     1    32:36 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 89464 89440    28:59 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-3
-- 88111 37137    31:50 caffeinate -i -s
+- 87862     1    32:43 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 89464 89440    29:06 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-3
+- 88111 37137    31:57 caffeinate -i -s
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
