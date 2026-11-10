@@ -2741,3 +2741,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:51:57.431304+00:00 — PRE-STEP R/ablation metadata transport preparation: authority=AUTHORIZATION.md fix-3 and original Phase R collection; duplicate check=original ablation dev1 owners have no collection receipts or live collectors; account=none/GPU=0. Adapt the tested byte-preserving codec transport to exact ablation summaries. No scorer, audio or model is executed.
 
 2026-11-10T23:51:57.630677+00:00 — RESULT R/ablation metadata transport preparation: 24 integrity tests PASS; preserve original jobs and exact original terminal inventory; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/tool-preparation/receipt.json
+
+2026-11-10T23:52:25.726751+00:00 — PRE-STEP R/original metadata archive inventory ablation-score-1-4: authority=Phase R collection and AUTHORIZATION.md fix-3; duplicate check=terminal original owner, no metadata receipt or live collector; account=vientaifjs, CPU/GPU=0. Read only original status, source identity, metadata listing and result bytes; no metric or audio transfer.
+
+2026-11-10T23:52:58.478911+00:00 — RESULT R/original metadata inventory ablation-score-1-4: PINNED_ORIGINAL_METADATA_INVENTORY; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/sources/ablation-score-1-4/receipt.json
