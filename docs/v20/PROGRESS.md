@@ -1007,3 +1007,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:05:23.697495+00:00 — PRE-STEP 5e/baseline part audio verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=immutable original audio receipts and unique generation owners; account=mnhcutephoomaique, GPU=0. Preserve private versions and bindings; no download or job.
 
 2026-11-10T21:05:28.863187+00:00 — RESULT 5e/baseline part audio verify mnhcutephoomaique: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-part-audio-verify-2026-11-10T210523.697676+0000/result.json
+
+2026-11-10T21:05:36.738046+00:00 — PRE-STEP 5e/baseline part audio verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=immutable original audio receipts and unique generation owners; account=tietietie, GPU=0. Preserve private versions and bindings; no download or job.
+
+2026-11-10T21:05:43.118787+00:00 — RESULT 5e/baseline part audio verify tietietie: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-part-audio-verify-2026-11-10T210536.738284+0000/result.json
