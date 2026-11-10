@@ -30,3 +30,4 @@
 | 2026-11-10T12:31:12.638764+00:00 | 1400/1400 | Codec CPU 144/224 from live log; second tempfix remains queued. Observer session-label issue fixed, zero restarts/metrics. Gated G3 worker and four synthetic halving controls prepared; no G2/G3 launch. |
 | 2026-11-10T13:04:20.965148+00:00 | 1400/1400 | Codec CPU 165/224; second comparison now RUNNING after queue. Prepared final evidence-report assembler; G2 remains closed. Watcher 37847 alive; no new metrics or jobs. |
 | 2026-11-10T13:09:15.481056+00:00 | 1400/1400 | Both comparator shards COMPLETE; four disjoint dev-2 ablation CPU jobs submitted once. Codec CPU 168/224. All 11 GPU sessions terminal, logged 8.714687353 T4-h; exact billing unavailable. |
+| 2026-11-10T13:48:41.653717+00:00 | 1400/1400 | Codec CPU 191/224; all four dev-2 ablation CPU jobs RUNNING with sealed records. Watcher 37847 retained, awake helper 67654 verified. No restart, group analysis or G2 launch. |
