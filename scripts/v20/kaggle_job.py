@@ -10,7 +10,7 @@ import sys
 from urllib.parse import urlsplit
 sys.path.insert(0, 'scripts/v16')
 from common import now, put, sha, artifact, stop, redact
-from remote import Session
+from remote_v20c import Session, ACCOUNTS
 
 BASE = Path('outputs/v16_20261108T162135Z/v20b')
 IMAGE = 'gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01'
@@ -122,7 +122,7 @@ def poll(folder,spec,collect,metadata_only=False):
 def main():
     p=argparse.ArgumentParser(); p.add_argument('action',choices=['submit','poll','collect','collect-json','collect-summary']); p.add_argument('folder')
     a=p.parse_args(); folder=Path(a.folder); spec=json.loads((folder/'spec.json').read_text())
-    assert spec['account'] in ('aajayagh','lquangnhtt') and spec['ref'].startswith(spec['account']+'/')
+    assert spec['account'] in ACCOUNTS and spec['ref'].startswith(spec['account']+'/')
     stop()
     if a.action=='submit': submit(folder,spec)
     else: poll(folder,spec,a.action.startswith('collect'),'summary' if a.action=='collect-summary' else a.action=='collect-json')
