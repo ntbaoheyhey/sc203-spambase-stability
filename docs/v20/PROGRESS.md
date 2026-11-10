@@ -827,3 +827,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:42:39.091549+00:00 — PRE-STEP 5e/baseline observer-lock diagnosis and tracking: authority=AUTHORIZATION.md fix-3; duplicate check=existing collector and failed read-only receipt, no new submission; account=none/GPU=0. Preserve the active collector and repair local state coverage before GPU work.
 
 2026-11-10T20:42:39.094868+00:00 — RESULT 5e/baseline observer-lock diagnosis: local read collision parked without remote call; baseline generation identities added to live-state coverage. Evidence=outputs/v16_20261108T162135Z/v21/baseline-observer-lock/2026-11-10T204239.091832+0000/diagnosis.json
+
+2026-11-10T20:43:49.139488+00:00 — RESULT R/collect-json fgd-audio-dev-part-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T204149.875151+0000/result.json; no retry.
