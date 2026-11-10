@@ -1137,3 +1137,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:16:39.058785+00:00 — PRE-STEP 5e/private pinned metric cache prepare: authority=AUTHORIZATION.md fix-3 train-dev baselines and private six-account asset provision; duplicate check=canonical cache manifest and one-time create/upload intents, existing local verified checkpoint files; account=sirvesta128, GPU=0. No model/audio download, metric, public resource or runtime change.
 
 2026-11-10T21:16:40.358765+00:00 — RESULT 5e/private metric cache preparation: two existing checkpoint hashes PASS, five synthetic integrity tests PASS; zero transfer. Evidence=outputs/v16_20261108T162135Z/v21/metric-cache-v1/preparation.json
+
+2026-11-10T21:16:55.161624+00:00 — PRE-STEP 5e/baseline GPU poll baseline-gen-dev-pilot: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=lquangnhtt; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
+
+2026-11-10T21:16:56.214247+00:00 — PRE-STEP 5e/private pinned metric cache upload: authority=AUTHORIZATION.md fix-3 train-dev baselines and private six-account asset provision; duplicate check=canonical cache manifest and one-time create/upload intents, existing local verified checkpoint files; account=sirvesta128, GPU=0. No model/audio download, metric, public resource or runtime change.
+
+2026-11-10T21:16:56.709458+00:00 — RESULT 5e/baseline GPU poll baseline-gen-dev-pilot: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-poll-2026-11-10T211655.161803+0000/result.json
