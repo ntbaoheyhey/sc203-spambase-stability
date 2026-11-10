@@ -2687,3 +2687,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:47:12.467175+00:00 — RESULT R/bounded live observation ablation-score-1-1: {"elapsed_seconds": 12369.734627306, "completed_records": 308, "row": "R7-1199064_deg7"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T234656.411588+0000/result.json
 
 2026-11-10T23:47:14.433717+00:00 — RESULT R/bounded poll ablation-score-1-1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T234700.503831+0000/result.json; original remote job retained.
+
+2026-11-10T23:47:14.899388+00:00 — RESULT R/bounded live observation ablation-score-1-3: {"elapsed_seconds": 12062.347069291, "completed_records": 290, "row": "R7-1711809_deg1"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T234657.450327+0000/result.json
+
+2026-11-10T23:47:16.185081+00:00 — RESULT R/bounded live observation ablation-score-1-2: {"elapsed_seconds": 12340.556570717, "completed_records": 306, "row": "R5-1439558_deg7"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T234659.498579+0000/result.json
