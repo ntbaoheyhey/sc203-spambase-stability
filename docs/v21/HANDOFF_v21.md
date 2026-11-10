@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-10T19:17:20.266336+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-10T19:18:33.806405+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R submit bootstrap-aajayagh
-Exact next action: Poll bootstrap-only job within 9 minutes; collect original dev2 parts 3/4 and prepare immutable run1400 bundles while full-text research continues.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `e995bafd22aeeca8d897fd7e06a53ec8ab4bcf00`.
+Phase/step: v21 reconcile comparator ownership and prepare run1400 bundles
+Exact next action: Poll and collect bootstrap-aajayagh; on PASS prepare missing dev1 part2 same-payload recovery on aajayagh before scheduling descriptive run1400. Continue full-text research and original dev2 collectors.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `129892ccbd3627d12b6ed77b084525ede8686ccf`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T191720.266336+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 156.118 GB (156117635072 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T191833.806405+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 156.077 GB (156077416448 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 12 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -27,9 +27,9 @@ All 12 tracked job identities and receipt hashes are in the evidence file; termi
 | vientaifjs | vientaifjs/sc203-v20-codec-score-dev-1-4part-4-20261110 / 144243621 | 2026-11-10T17:32:46.377661+00:00 | COMPLETE / 2026-11-10T18:14:07.110675+00:00 | 1851 file hashes PASS |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 87862     1    04:03 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 89464 89440    00:26 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-3
-- 88111 37137    03:17 caffeinate -i -s
+- 87862     1    05:15 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 89464 89440    01:38 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-3
+- 88111 37137    04:29 caffeinate -i -s
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.

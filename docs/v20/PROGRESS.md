@@ -271,3 +271,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:17:16.783349+00:00 — PRE-STEP R/submit bootstrap-aajayagh: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-aajayagh/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T19:17:20.215582+00:00 — RESULT R/submit bootstrap-aajayagh: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T191716.783667+0000/result.json; no retry.
+
+2026-11-10T19:18:33.144869+00:00 — PRE-STEP R/reconcile-and-prepare-run1400: authority=AUTHORIZATION.md v21 addendum and fix-3 section 5e; duplicate check=original collector receipt verified, no run1400 bundles/intents present, original dev1 parts retained; account=aajayagh owner, CPU only/GPU=0. Descriptive official-test codec reconstruction is isolated from all train decisions; no fresh-test scoring or new audio.
+
+2026-11-10T19:18:33.761251+00:00 — RESULT R/reconcile-and-prepare-run1400: four immutable descriptive bundles prepared; comparator scoring identified inside existing ablation worker, so no duplicate comparator jobs; evidence=outputs/v16_20261108T162135Z/v21/fix-3/resume-and-run1400-preparation/evidence.json. Bootstrap PASS still required before missing-part recovery.

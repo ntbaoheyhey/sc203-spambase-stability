@@ -83,3 +83,11 @@ Exactly one fix-1 entry already exists in AUTHORIZATION and STATE; preserved. Co
 Original dev-1 part 2 and sole recovery both ERROR before metrics with identical bootstrap DNS signature. Recovery kernel 144248761; evidence `outputs/v16_20261108T162135Z/v21/fix-1/repeated-remote-dns-stop/diagnosis.json`. Earlier consolidated/fix-1 entries reused exactly once; collector 13589 result remains reconciled. Phase R downstream, F0/F1/F2 and deep research remain unfinished at the written stop. In-flight metadata collectors drain; queued launches and watcher stop cooperatively.
 
 Final stop disposition 2026-11-10T18:26:26.188945+00:00: `outputs/v16_20261108T162135Z/v21/fix-1/repeated-remote-dns-stop/closeout.json` verifies clean watcher exit, exact-once fix-1 entry, original collector receipt, active preserved metadata collectors, private draft PR and zero new scientific calls. Final collection callbacks may advance HEAD; they cannot reopen the stopped scientific task.
+
+## Section-5e continuation reconciliation — 2026-11-10T19:18:33.757075+00:00
+
+Both user fix entries already exist exactly once in AUTHORIZATION and STATE; neither is re-recorded. Original collector 13589 is finished, its 8797 saved file hashes pass without a second collection. Original dev2 part 1 and codec dev1 parts 1/3/4 are collected; dev2 parts 3/4 are being collected sequentially under the existing section-5e helper. The watcher is alive from the already-recorded section-5e restart; no additional restart was performed.
+
+Correction to the initial comparator inventory: `ablation_score.py` already scores `codec:<name>` from the SAME-L/DAC/EnCodec generated outputs, using the same pinned runtime and source ownership. Comparator scoring is IN PROGRESS as part of the eight registered ablation jobs, not a separate missing scoring request. No standalone comparator rescoring will be launched. The dev2 collected receipts are metadata evidence only; no partial group statistics are computed.
+
+Four source-disjoint run1400 descriptive bundles are now PREPARED, not submitted. Existing original-owner inputs are retained. Their test-only results cannot route FGD, choose parameters or affect scientific gates. Missing dev1 recovery has scheduling priority and requires bootstrap PASS. Evidence: `outputs/v16_20261108T162135Z/v21/fix-3/resume-and-run1400-preparation/evidence.json`.

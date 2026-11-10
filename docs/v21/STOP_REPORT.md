@@ -76,3 +76,7 @@ PR #4 OPEN/draft and repository private were rechecked. No fresh-test metric, ne
 ## Superseded task-wide stop — user 2026-11-10 19:08Z
 
 Section 5e explicitly continues the session. The earlier DNS failure evidence remains unchanged; the blocked partition is parked in BLOCKED.md while authorized alternatives and independent work proceed. No scientific gate or integrity requirement is waived.
+
+## Current continuation under section 5e — 2026-11-10T19:18:33.757075+00:00
+
+The user explicitly superseded the earlier repeated-DNS session stop at 19:08Z. The DNS item remains PARKED in BLOCKED.md; bootstrap-only verification precedes recovery on another authorized account. Earlier stop reports above are historical evidence, not current permission blockers. Scientific gates and all hard boundaries remain binding.
