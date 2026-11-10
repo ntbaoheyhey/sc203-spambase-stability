@@ -2285,3 +2285,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:12:29.201954+00:00 — PRE-STEP 5e/final baseline CPU dispatch preparation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=committed whole-source ownership, seven existing launches and original last-shard generation receipt; account=none/GPU=0. Read completed five-account cache proof, preserving the earlier four-account receipt and all metric/source hashes.
 
 2026-11-10T23:12:29.278686+00:00 — RESULT 5e/final baseline dispatch: five cache runtimes hash-verified; prior local-lock collision diagnosed before another private grant. Evidence=outputs/v16_20261108T162135Z/v21/baseline-complete-cache-dispatch-v1/receipt.json
+
+2026-11-10T23:12:37.123331+00:00 — PRE-STEP 5e/bind unique baseline score baseline-score-dev4-part1: authority=AUTHORIZATION.md fix-3; duplicate check=committed complete-cohort ownership, pilot exclusion, original collection seals and absent score bundle/intent; account=aajayagh, CPU/GPU=0. Scientific sources remain byte-identical to successful pilot; input permissions checked before launch.
+
+2026-11-10T23:12:37.152191+00:00 — RESULT 5e/unique baseline part bound with original sealed inputs and unchanged metric/DSP source bytes. Evidence=outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev4-part1/distribution.json
