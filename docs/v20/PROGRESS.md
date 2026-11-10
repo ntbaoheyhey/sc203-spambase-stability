@@ -1303,3 +1303,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:35:00.141111+00:00 — PRE-STEP 5e/context reconciliation: authority=AUTHORIZATION.md fix-1/fix-3 and section 5b; duplicate check=unique authorization headings, original collector receipt, committed submission identities and saved state; account=none/GPU=0. Preserve all original jobs, watcher and collectors.
 
 2026-11-10T21:35:00.483668+00:00 — RESULT 5e/context reconciliation: original collector hashes PASS; both directives exactly once; original baseline submissions retained. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T213500.141383+0000/evidence.json
+
+2026-11-10T21:35:14.037391+00:00 — PRE-STEP R/poll ablation-score-1-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T21:35:17.034542+00:00 — RESULT R/poll ablation-score-1-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T213514.037583+0000/result.json; no retry.
