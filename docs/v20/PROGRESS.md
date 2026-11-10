@@ -1441,3 +1441,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:49:40.405494+00:00 — PRE-STEP 5e/context reconciliation: authority=AUTHORIZATION.md fix-1/fix-3 and section 5b; duplicate check=unique authorization headings, original collector receipt, committed submission identities and saved state; account=none/GPU=0. Preserve all original jobs, watcher and collectors.
 
 2026-11-10T21:49:40.893677+00:00 — RESULT 5e/context reconciliation: original collector hashes PASS; both directives exactly once; original baseline submissions retained. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T214940.405687+0000/evidence.json
+
+2026-11-10T21:50:31.326936+00:00 — PRE-STEP 5e prepare source-cluster F0 gate analysis and full-support integrity checks without scoring or training: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T21:50:32.497916+00:00 — PRE-STEP R/bounded live observation ablation-score-1-1: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=mnhcutephoomaique, GPU=0. Timeout detaches observer only.
+
+2026-11-10T21:50:49.310178+00:00 — RESULT R/bounded live observation ablation-score-1-1: {"elapsed_seconds": 5383.850401225, "completed_records": 120, "row": "sensitivity-gain-3dB"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T215032.498524+0000/result.json
