@@ -595,3 +595,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:18:56.322927+00:00 — PRE-STEP R/dev1 ablation grant aajayagh/sc203-v20-visqol-setup-1-localefix-20261110: authority=AUTHORIZATION.md:82 and fix-3 section 5e; duplicate check=committed distribution with original input identities, existing IAM bindings preserved; account=aajayagh, CPU only/GPU=0. No job, metric, audio download or public resource.
 
 2026-11-10T20:19:02.591198+00:00 — RESULT R/dev1 ablation grant aajayagh/sc203-v20-visqol-setup-1-localefix-20261110: PRIVATE_VIEWERS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T201856.452277+0000/result.json
+
+2026-11-10T20:19:07.622736+00:00 — PRE-STEP R/dev1 ablation grant aajayagh/sc203-v20-inputs-1-headerfix-20261110: authority=AUTHORIZATION.md:82 and fix-3 section 5e; duplicate check=committed distribution with original input identities, existing IAM bindings preserved; account=aajayagh, CPU only/GPU=0. No job, metric, audio download or public resource.
+
+2026-11-10T20:19:08.869396+00:00 — PRE-STEP 5e/offline pinned wheels plan: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=existing local .qa wheel inventory contains only v20c-transformers.whl, reuse by expected hash; account=none/GPU=0. Resolve exact missing pinned Linux CPython3.13 wheels; no environment install, metric, model, audio or public resource.
+
+2026-11-10T20:19:12.043889+00:00 — RESULT R/dev1 ablation grant aajayagh/sc203-v20-inputs-1-headerfix-20261110: PRIVATE_VIEWERS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T201907.754589+0000/result.json
+
+2026-11-10T20:19:13.087216+00:00 — RESULT 5e/offline wheel plan: 12 exact pinned wheels, 25858770 stored bytes; expected PyPI SHA256 saved before download, runtime unchanged.
