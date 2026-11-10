@@ -49,3 +49,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one new offline-only CPU bootstrap after exact pinned wheel preparation; local missing-config repair occurred before any remote upload and is recorded separately. No duplicate scientific partition was submitted.
 - Next alternative: use the same verified offline asset for future otherwise-authorized jobs on this account, after private-input/identity/quota verification. Existing running/complete Phase R owners are never replaced.
 - User decision: none for this operational alternative. Phase R and F0/F1 scientific gates remain closed until their own evidence passes.
+
+## 2026-11-10T20:42:39.091970+00:00 — baseline pilot input verification / local account lock
+
+- Item: lquangnhtt recipient check could not acquire the read lock while the original dev2 part4 collector owns it. No Kaggle request was made.
+- Evidence: `outputs/v16_20261108T162135Z/v21/baseline-observer-lock/2026-11-10T204239.091832+0000/diagnosis.json`; failed read receipt retained.
+- Attempts: one local observer attempt; not a remote/scientific failure.
+- Next alternative: retry after the original collector finishes; continue the three independent train-audio collections and baseline preparation now. Never kill or duplicate the collector.
+- User decision: none.
