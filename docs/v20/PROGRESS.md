@@ -309,3 +309,27 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:22:25.014263+00:00 — PRE-STEP 5d/primary-literature-retrieval: authority=CODEX_PROMPT_v21c section 5d and AUTHORIZATION.md fix-3 independent queue; duplicate check=existing novelty query log reused and new literature receipt directory absent, no scientific metric requests; account=none/GPU=0. Retrieve missing primary full texts, mark failed/abstract-only sources explicitly, and distinguish decoder adaptation from latent conditioning.
 
 2026-11-10T19:22:39.857947+00:00 — RESULT 5d/primary-literature-retrieval: receipt=outputs/v16_20261108T162135Z/v21/literature/2026-11-10T192239.857378+0000/retrieval.json; publication-date and method claims still require reading the returned text. A local helper literal-newline typo during recovery preparation was repaired and py_compile passed before successful execution; no scientific retries were caused.
+
+2026-11-10T19:26:19.479121+00:00 — PRE-STEP R/poll codec-dev1p2-aaj: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-dev1p2-aaj/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:26:20.510532+00:00 — PRE-STEP R/poll codec-score-run1400-4part-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:26:20.549947+00:00 — RESULT R/poll codec-score-run1400-4part-1: returncode=1; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T192620.510827+0000/result.json; no retry.
+
+2026-11-10T19:26:21.652303+00:00 — PRE-STEP R/poll codec-score-run1400-4part-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:26:21.691120+00:00 — RESULT R/poll codec-score-run1400-4part-2: returncode=1; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T192621.652528+0000/result.json; no retry.
+
+2026-11-10T19:26:22.831352+00:00 — PRE-STEP R/poll codec-score-run1400-4part-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-3/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:26:22.871416+00:00 — RESULT R/poll codec-score-run1400-4part-3: returncode=1; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T192622.831558+0000/result.json; no retry.
+
+2026-11-10T19:26:23.947165+00:00 — PRE-STEP R/poll codec-score-run1400-4part-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-4/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:26:23.987105+00:00 — RESULT R/poll codec-score-run1400-4part-4: returncode=1; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T192623.947389+0000/result.json; no retry.
+
+2026-11-10T19:26:25.338038+00:00 — RESULT R/poll codec-dev1p2-aaj: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T192619.479335+0000/result.json; no retry.
+
+2026-11-10T19:27:23.998714+00:00 — PRE-STEP local poll-checkpoint repair: authority=fix-1 tooling repair and section 5e; duplicate check=all five observers exited, original submissions unchanged; account=none/GPU=0. The executor launched overlapping status observers; account mutex refused four, so remote reads remained serialized. Preserve raw logs and stage portable redacted copies only; no scientific retry.
+
+2026-11-10T19:27:24.000591+00:00 — RESULT local tooling repaired: existing raw logs retained outside commit, exact task index recovered; future same-account observations wait for process completion. Dev1 replacement RUNNING; four descriptive jobs RUNNING in saved watcher observations. No job submitted or metric repeated.
