@@ -567,3 +567,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:16:57.790102+00:00 — RESULT R/dev1 ablation grant aajayagh/sc203-v20-generation-remaining-1-20261110: PRIVATE_VIEWERS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T201652.052795+0000/result.json
 
 2026-11-10T20:18:03.506061+00:00 — RESULT local-tooling repair under fix-1: checkpoint/pull race and absolute-path log guard reconciled; index snapshots preserved, no evidence rewritten, remote permission grant 6 already succeeded and must not be repeated. Receipt=outputs/v16_20261108T162135Z/v21/local-publication-reconciliation/receipt.json
+
+2026-11-10T20:18:17.353581+00:00 — PRE-STEP R/poll codec-score-run1400-4part-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:18:18.458323+00:00 — PRE-STEP R/dev1 ablation grant aajayagh/sc203-v20-inputs-1-headerfix-20261110: authority=AUTHORIZATION.md:82 and fix-3 section 5e; duplicate check=committed distribution with original input identities, existing IAM bindings preserved; account=aajayagh, CPU only/GPU=0. No job, metric, audio download or public resource.
+
+2026-11-10T20:18:18.634745+00:00 — RESULT R/dev1 ablation grant aajayagh/sc203-v20-inputs-1-headerfix-20261110: RECONCILE_BEFORE_FURTHER_WRITES; receipt=outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T201818.612912+0000/result.json
+
+2026-11-10T20:18:19.568739+00:00 — PRE-STEP R/collect-json fgd-audio-dev-pilot: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-audio-dev-pilot/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:18:20.911255+00:00 — RESULT R/poll codec-score-run1400-4part-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T201817.353905+0000/result.json; no retry.
