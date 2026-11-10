@@ -611,3 +611,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:19:57.434410+00:00 — PRE-STEP R/dev1 ablation verify aajayagh: authority=AUTHORIZATION.md:82 and fix-3 section 5e; duplicate check=committed distribution with original input identities, existing IAM bindings preserved; account=aajayagh, CPU only/GPU=0. No job, metric, audio download or public resource.
 
 2026-11-10T20:19:59.625472+00:00 — RESULT R/dev1 ablation verify aajayagh: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T201957.552367+0000/result.json
+
+2026-11-10T20:20:05.003666+00:00 — PRE-STEP R/dev1 ablation verify tietietie: authority=AUTHORIZATION.md:82 and fix-3 section 5e; duplicate check=committed distribution with original input identities, existing IAM bindings preserved; account=tietietie, CPU only/GPU=0. No job, metric, audio download or public resource.
+
+2026-11-10T20:20:06.068063+00:00 — PRE-STEP 5e/offline pinned wheels download: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=existing local .qa wheel inventory contains only v20c-transformers.whl, reuse by expected hash; account=none/GPU=0. Resolve exact missing pinned Linux CPython3.13 wheels; no environment install, metric, model, audio or public resource.
+
+2026-11-10T20:20:10.470655+00:00 — RESULT 5e/offline wheel downloads: exact upstream size/SHA256 verified; no environment install or scientific work.
