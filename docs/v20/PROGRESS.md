@@ -297,3 +297,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:21:27.278681+00:00 — PRE-STEP R/submit codec-score-run1400-4part-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T19:21:32.787856+00:00 — RESULT R/submit codec-score-run1400-4part-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T192127.278929+0000/result.json; no retry.
+
+2026-11-10T19:21:37.756367+00:00 — PRE-STEP R/submit codec-score-run1400-4part-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-3/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:21:43.993297+00:00 — RESULT R/submit codec-score-run1400-4part-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T192137.756740+0000/result.json; no retry.
