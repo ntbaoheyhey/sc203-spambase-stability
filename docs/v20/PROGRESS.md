@@ -1767,3 +1767,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:24:30.731924+00:00 — PRE-STEP R/collect-json bootstrap-cache-v2-lq: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-cache-v2-lq/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T22:24:37.291631+00:00 — RESULT R/collect-json bootstrap-cache-v2-lq: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T222430.732119+0000/result.json; no retry.
+
+2026-11-10T22:24:43.023425+00:00 — PRE-STEP R/poll bootstrap-cache-v2-mnh: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-cache-v2-mnh/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:24:45.379742+00:00 — RESULT R/poll bootstrap-cache-v2-mnh: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T222443.023632+0000/result.json; no retry.
