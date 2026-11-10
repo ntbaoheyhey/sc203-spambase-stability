@@ -35,7 +35,12 @@ def build(kind):
     assert analysis['family_size']==len(c)==nslots
     assert len(d)==23*len(methods)
     figdir=DOCS/'figures/v19';figdir.mkdir(exist_ok=True)
-    shutil.copyfile(dest/'report/pareto.png',figdir/(kind+'-pareto.png'))
+    if kind == 'selected':
+        from figures import render
+        delivery_figures = render(analysis, figdir)
+    else:
+        shutil.copyfile(dest/'report/pareto.png',figdir/(kind+'-pareto.png'))
+        delivery_figures = [figdir/(kind+'-pareto.png')]
     label=LABELS[kind]
     lines=['# '+label+' — official-test report','',f'Generated {now()} from complete durable result files. No statistic or metric was recalculated by this report generator.','',
         '1400 samples / 200 sources; all 23 registered groups; 1000 source-cluster resamples, seed 20261108. '+
@@ -49,7 +54,9 @@ def build(kind):
         lines.append('| '+method+' | '+row['status']+' | '+' | '.join(row['criteria'][str(i)]['status'] for i in range(1,8))+' |')
     lines += ['', 'C1: SSIM improvement CI versus S; C2: PQ delta >= -0.10; C3: KL <= 1.05×S; C4: one CI-supported fidelity metric beats both X and blend 0.5; C5: complete group reporting; C6: mean/per-attribute target guard; C7: SSIM/guard point dominance over residual lambda=1.','']
     if kind=='selected':
-        lines += ['C* remains **EXPLORATORY**, including every table and figure in this report. A complete seven-criterion pass could only be an exploratory pass. Unresolved guards remain unresolved. Selection was frozen before access to fixed-B1 results.','']
+        lines += ['C* remains **EXPLORATORY**, including every table and figure in this report. A complete seven-criterion pass could only be an exploratory pass. Unresolved guards remain unresolved. Selection was frozen before access to fixed-B1 results.','',
+            '![EXPLORATORY C* source-cluster intervals](figures/v19/selected-group-intervals.png)','',
+            'The original v16 exporter artifacts are retained byte-for-byte as evidence; their generic selected-test titles do not imply confirmatory status. All v19 delivery figures explicitly carry EXPLORATORY.','']
     for method in methods:
         types=[c['|'.join((g,'ssim',method,'sonicmaster'))] for g in groups if g.startswith('attribute:')]
         order=sorted(types,key=lambda r:r['delta_method_minus_comparator'])
@@ -88,6 +95,15 @@ def build(kind):
         lines.append('| '+group+f" | {row['n_samples']} / {row['comp_samples']} | "+' | '.join(
             fmt(row['branches'][n]['mean_frame_rms'])+' / '+fmt(row['branches'][n]['compression_absolute_error']) for n in names)+' |')
     if kind=='selected':
+        guard = next(r for r in analysis['guard_groups'] if r['group']=='All')['branches']['B1-selected']
+        lines += ['', '## Complete target guard — EXPLORATORY', '',
+            'Frozen validation denominators only. The mean limit is 0.02; each eligible attribute limit is 0.05 (at least 10 samples and 5 sources). Raw errors are retained even when the denominator is absent. This table does not resolve an unknown overall guard.', '',
+            '| Attribute | N / sources | C* raw error | S raw error | Frozen denominator | Normalized worsening | Normalization |',
+            '|---|---:|---:|---:|---:|---:|---|']
+        for r in guard['attributes']:
+            lines.append('| '+r['attribute']+f" | {r['n']} / {r['sources']} | "+
+                ' | '.join(fmt(r[k]) for k in ('candidate_mean_error','baseline_mean_error','denominator','normalized_deterioration'))+
+                ' | '+r['normalization_status']+' |')
         absent=['small','big','mix','real','volume','stereo','clip']
         lines += ['', '## Validation-absent stratum — EXPLORATORY','',
             'These seven labels had no frozen validation denominator. Each normalized guard remains NA; no test denominator is substituted. Raw errors below use all test samples carrying the named label (overlapping label strata).','',
@@ -129,6 +145,7 @@ def build(kind):
     fresh(receipt,dict(utc=now(),status='COMPLETE_PENDING_VISUAL_QA',scientific_label=label,
         groups=23,criteria_cells=23*len(methods)*7,holm_slots=nslots,report=artifact(target),
         source_result=artifact(dest/'result.json'),figure=artifact(figdir/(kind+'-pareto.png')),
+        delivery_figures=[artifact(p) for p in delivery_figures],
         source=artifact(__file__),metric_calls=0))
     print(json.dumps(dict(report=str(target),groups=23,verdict=decisions['scientific_verdict'])))
 
