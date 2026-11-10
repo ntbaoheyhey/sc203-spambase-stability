@@ -2769,3 +2769,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:54:46.361865+00:00 — PRE-STEP 5e/F0 metadata-staging runtime reconciliation: authority=AUTHORIZATION.md fix-3 preparation queue; duplicate check=sole original bootstrap/collection and unchanged original pilot seal hashes; account=none/GPU=0. Verify stored staging evidence only; no scientific scoring, model, audio or training.
 
 2026-11-10T23:54:46.387434+00:00 — RESULT 5e/F0 metadata staging: eight tests PASS, 506 original files staged/reused with unchanged hashes; no scientific gate opened. Evidence=outputs/v16_20261108T162135Z/v21/fgd-stage-runtime-closure-v1/receipt.json
+
+2026-11-10T23:55:06.490505+00:00 — PRE-STEP R/bounded poll ablation-metadata-export-1-4: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-10T23:55:08.723039+00:00 — RESULT R/bounded poll ablation-metadata-export-1-4: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T235506.490225+0000/result.json; original remote job retained.
