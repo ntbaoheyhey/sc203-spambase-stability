@@ -603,3 +603,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:19:12.043889+00:00 — RESULT R/dev1 ablation grant aajayagh/sc203-v20-inputs-1-headerfix-20261110: PRIVATE_VIEWERS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T201907.754589+0000/result.json
 
 2026-11-10T20:19:13.087216+00:00 — RESULT 5e/offline wheel plan: 12 exact pinned wheels, 25858770 stored bytes; expected PyPI SHA256 saved before download, runtime unchanged.
+
+2026-11-10T20:19:23.011088+00:00 — PRE-STEP R/dev1 ablation verify mnhcutephoomaique: authority=AUTHORIZATION.md:82 and fix-3 section 5e; duplicate check=committed distribution with original input identities, existing IAM bindings preserved; account=mnhcutephoomaique, CPU only/GPU=0. No job, metric, audio download or public resource.
+
+2026-11-10T20:19:48.701677+00:00 — RESULT R/dev1 ablation verify mnhcutephoomaique: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T201923.126221+0000/result.json
