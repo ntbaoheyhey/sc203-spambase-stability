@@ -2369,3 +2369,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:16:16.011239+00:00 — RESULT R/bounded live observation ablation-score-1-1: {"elapsed_seconds": 10486.692579123, "completed_records": 256, "row": "sensitivity-mp3-128kbps"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T231558.732858+0000/result.json
 
 2026-11-10T23:16:16.269859+00:00 — RESULT R/bounded live observation codec-metadata-export: null; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T231559.849240+0000/result.json
+
+2026-11-10T23:18:26.061794+00:00 — PRE-STEP 5e/continuation reconciliation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=exact-once amendment entries, original collector13589 receipt and existing job intents/processes; account=none/GPU=0. Reuse all original jobs and sealed data; no restart, download or metric request.
+
+2026-11-10T23:18:26.435082+00:00 — RESULT 5e/continuation reconciliation: amendment counts and collector13589 receipt hashes PASS; original jobs/processes retained. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T231826.062018+0000/evidence.json
