@@ -417,3 +417,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:46:27.071273+00:00 — PRE-STEP 5e/pinned HF LFS manifest: authority=AUTHORIZATION.md amendment-2 B.1 and fix-3 queue; duplicate check=committed fgd-data-v1 audit and absent fgd-lfs-v1 directory; account=none/GPU=0. Fetch HF API tree metadata only at the pinned revision; inspect split composition before any stored-audio transfer.
 
 2026-11-10T19:46:31.937876+00:00 — RESULT 5e/HF provenance: 604 required shard LFS pins resolved, 161009504786 stored bytes; mixed-split whole-shard transfers parked=342. No audio downloaded. Evidence=outputs/v16_20261108T162135Z/v21/fgd-lfs-v1/expected.json
+
+2026-11-10T19:47:52.689394+00:00 — PRE-STEP 5e metadata-only alternative to mixed-split HF shards: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T19:47:54.153467+00:00 — PRE-STEP 5e/pure-train-shard metadata alternative: authority=AUTHORIZATION.md amendment-2 and fix-3 allowed alternatives; duplicate check=v1 has no audio/training/metrics and remains immutable, v2 absent; account=none/GPU=0. Restrict prospective source pool by stored-shard split composition only, preserve seed/counts/stratification and exclude v1 as a recorded cohort. No outcome-based selection.
+
+2026-11-10T19:47:57.132518+00:00 — RESULT 5e/pure-train-shard alternative: metadata v2 and LFS expected pins complete; v1 preserved, no audio or metrics. Eligible sources=9678, required shards=474; split counts unchanged.

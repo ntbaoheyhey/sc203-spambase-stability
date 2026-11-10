@@ -25,3 +25,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: metadata-only LFS resolution; no forbidden transfer attempted.
 - Next alternative: a new, separately versioned metadata-only cohort drawn from sources whose seven variants live entirely in train-only shards, with the same seed/counts/stratification and all prior exclusions; preserve v1 unchanged. Assess storage/session feasibility and commit v2 before audio. Partial HTTP ranges alone cannot prove a whole-file LFS hash.
 - User decision: none required for a provenance-safe train-only preparation alternative under section 5e; changing provenance guarantees or fetching new test audio is not authorized.
+
+## 2026-11-10T19:47:57.132114+00:00 — mixed-shard alternative prepared
+
+- Item: v1 retrieval stays parked and its manifests are unchanged.
+- Evidence: outputs/v16_20261108T162135Z/v21/fgd-data-v2/audit.json and outputs/v16_20261108T162135Z/v21/fgd-lfs-v2/expected.json; v2 has 570/64/32 disjoint sources, all 19 types, all seven variants, and zero mixed-split stored shards.
+- Attempts: metadata-only v2 pool restriction, same seed/stratifier/counts; every v1 source is also excluded as a recorded cohort. No audio or metric has been used by either version.
+- Next alternative: use v2 for prospective gated bundles after storage/session profiling; retain v1 as an unused design receipt.
+- User decision: none for this safe preparation alternative. No change to scientific gates or provenance guarantees.
