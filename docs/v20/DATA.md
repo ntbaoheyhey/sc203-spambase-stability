@@ -7,3 +7,5 @@ VRG's 280/140 samples are respectively official validation/test, so neither is r
 Evidence: `outputs/v16_20261108T162135Z/v20b/data/audit.json`, `dev.json`, `fresh-test.json`, `official-test-sources.json`. Every manifest has a SHA256 in the audit; each sample has a metadata-row SHA256. WAV hashes will be recorded after generation.
 
 Assumption pending verification: all selected train sources have usable audio and generation fits the authorized GPU budget. Coverage does not imply adequate statistical power; the prescribed power estimate remains due before G2.
+
+Generation metadata audit PASS: all 336 train clips and 700 fresh-test clips have V/S SHA256 receipts (2,072 outputs), all 148 sources retain seven variants, no missing or duplicate IDs. Input receipts show no fresh-test clean target access and zero metric requests. Evidence: outputs/v16_20261108T162135Z/v20c/generation-completeness.json.
