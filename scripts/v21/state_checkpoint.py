@@ -111,6 +111,23 @@ def main():
             f'\n{utc} — STATE HEAD mismatch: prior checkpoint {previous}, live {head}; '
             f'reconciled from saved submission/status/collection receipts in {evidence_path}; '
             'collection hashes verified, no inference from branch labels and no resubmission.\n')
+    phase_r_summary = 'No Phase R group verdict yet; F0/F1/F2 remain gated. No partial group statistics.'
+    analysis_path = base.parent/'v21/phase-r-final-v1/analysis.json'
+    audit_path = base.parent/'v21/phase-r-final-v1/audit.json'
+    if analysis_path.exists() and audit_path.exists():
+        try:
+            analysis, analysis_audit = read(analysis_path), read(audit_path)
+            assert analysis['status'] == 'COMPLETE' and analysis_audit['status'] == 'PASS'
+            assert len(analysis['sources']) == analysis_audit['sources']
+            assert analysis['manifest_sha256'] == analysis_audit['manifest_sha256']
+            assert {(r['path'], r['sha256']) for r in analysis['evidence']} == {(r['path'], r['sha256']) for r in analysis_audit['evidence']}
+            assert all(sha(r['path']) == r['sha256'] for r in analysis['evidence'])
+        except (ValueError, KeyError, AssertionError, OSError):
+            phase_r_summary = 'Phase R output exists but is not yet verified for this checkpoint; preserve evidence and keep FGD closed pending reconciliation.'
+        else:
+            phase_r_summary = ('Phase R: '+analysis['decision_branch']+'; sources='+str(len(analysis['sources']))
+                +'; measurement diagnosis='+str(analysis['measurement_check']['requires_diagnosis'])
+                +'; extension='+str(analysis['extension_required'])+'. F0/F1/F2 remain unrun; a codec result alone does not satisfy F0 prerequisites. Evidence: '+str(analysis_path))
     lines = [
         '# SC203 v21 live state',
         f'Updated UTC: {utc}; overwritten after each step (maximum 60 lines).',
@@ -140,7 +157,7 @@ def main():
               'v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.',
               'Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.',
               'Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.',
-              'No Phase R group verdict yet; F0/F1/F2 remain gated. No partial group statistics.',
+              phase_r_summary,
               'AMENDMENT-2 (user 2026-11-10 17:24Z): Phase R needs no new audio; metadata has no audio hashes and must never block Phase R. Prior STOP_REPORT is superseded.',
               'FGD train provenance: commit pinned HF revision tree path/size/LFS SHA256 before download; verify stored shard bytes/size; one re-download on mismatch, second mismatch STOP; non-LFS ETag+size marked weaker.',
               'FGD decoded clip first-seen hashes go to registry; reuse must match. Cross-check source IDs and official TRAIN split against verified metadata, zero test/validation. Asset STOP means failure of amendment-2 B.1–B.4.',

@@ -1377,3 +1377,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:38:42.190517+00:00 — RESULT R/bounded live observation baseline-score-dev-pilot: null; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T213824.857843+0000/result.json
 
 2026-11-10T21:39:59.247153+00:00 — RESULT 5e/Phase R closeout preparation: guarded audit, sole analysis, append-only interpretation and descriptive codec stages prepared; no partial statistics. Evidence=outputs/v16_20261108T162135Z/v21/phase-r-tools-v1/receipt.json
+
+2026-11-10T21:40:32.590609+00:00 — PRE-STEP 5b/Phase R state tracking: authority=AUTHORIZATION.md section 5b/fix-1/fix-3; duplicate check=state writer still contains a fixed pending verdict and existing finalization script is prepared only; account=none/GPU=0. Change operational reporting only, no science or runtime pins.
+
+2026-11-10T21:40:32.618909+00:00 — RESULT 5b/Phase R state tracking: verified finished branch can replace the pending line; missing/unverified evidence keeps training closed. No analysis run. Evidence=outputs/v16_20261108T162135Z/v21/state-phase-r-tracking-v1/receipt.json
