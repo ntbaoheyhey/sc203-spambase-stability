@@ -73,3 +73,7 @@ The user requested research and durable memory. The no-publication, no-resubmit,
 ## 2026-11-10T21:59:27.814051+00:00 — dataset IAM capability limitation
 
 The metric-cache owner could read private metadata and its IAM policy, but the dataset SetIamPolicy call returned 403. The SDK schema therefore does not establish permission-write capability for this resource. No successful grant or publication is claimed. A separately prepared private output-cache kernel preserves all three input file hashes and exercises only the already-authorized private kernel-sharing route after terminal verification. Evidence: `outputs/v16_20261108T162135Z/v21/cache-export-preparation-v1/receipt.json`. Original denied request and private dataset remain unchanged.
+
+## 2026-11-10T22:04:33.497579+00:00 — private output cache verified
+
+The unique private CPU export completed and verified 2793868317 bytes against the original three model/wheel pins, without metrics, audio or model inference. Evidence: `outputs/v16_20261108T162135Z/v20b/metric-cache-export/collected/sc203-private-cache/result.json`. Recipient grants/readback and mounted-byte/runtime dry-runs remain required; successful owner execution does not establish recipient access.
