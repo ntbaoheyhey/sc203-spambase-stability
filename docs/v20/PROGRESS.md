@@ -1659,3 +1659,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:18:49.175984+00:00 — PRE-STEP 5e/shared private-cache recipient verify: authority=AUTHORIZATION.md fix-3 and existing private scope; duplicate check=single original lquangnhtt dataset and committed bootstrap identity; account=lquangnhtt, CPU/GPU=0. Read-only metadata, no download or metric.
 
 2026-11-10T22:18:51.156597+00:00 — RESULT 5e/shared cache recipient lquangnhtt: VERIFIED_PRIVATE_DATASET_RECIPIENT; evidence=outputs/v16_20261108T162135Z/v21/cache-lq-bootstrap-v1/access/lquangnhtt/2026-11-10T221849.176212+0000/result.json
+
+2026-11-10T22:19:11.822243+00:00 — PRE-STEP R/submit bootstrap-cache-v2-lq: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-cache-v2-lq/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:19:17.541119+00:00 — RESULT R/submit bootstrap-cache-v2-lq: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T221911.822470+0000/result.json; no retry.
