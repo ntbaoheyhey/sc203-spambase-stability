@@ -1495,3 +1495,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:55:14.276425+00:00 — RESULT R/bounded live observation baseline-score-dev-pilot: {"elapsed_seconds": 1273.224106758, "completed": 6, "expected": 7, "phase": "FIXED_TRAIN_DEV_BASELINES"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T215457.805142+0000/result.json
 
 2026-11-10T21:55:35.497535+00:00 — RESULT 5e/baseline GPU collect-json baseline-gen-dev2-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-collect-json-2026-11-10T215353.800379+0000/result.json
+
+2026-11-10T21:55:58.341287+00:00 — RESULT 5e/baseline GPU collect-json baseline-gen-dev3-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-collect-json-2026-11-10T215418.977897+0000/result.json
