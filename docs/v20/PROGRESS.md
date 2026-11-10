@@ -1941,3 +1941,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:34:09.923790+00:00 — RESULT R/poll baseline-score-dev3-part1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T223407.298206+0000/result.json; no retry.
 
 2026-11-10T22:34:11.002052+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev1-part1/distribution.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-10T22:34:20.768309+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-10T223411.002260+0000/result.json
