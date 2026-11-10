@@ -283,3 +283,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:20:05.119422+00:00 — PRE-STEP R/prepare-account-alternative: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original and r1 terminal ERROR with empty receipts, aajayagh pinned-runtime bootstrap PASS, replacement folder absent; account=aajayagh, CPU/GPU=0. One missing source partition only; immutable scientific script, payload and all source refs retained.
 
 2026-11-10T19:20:10.080270+00:00 — PRE-STEP R/verify-recovery-inputs: authority=AUTHORIZATION.md fix-3 section 5e and six-account asset verification; duplicate check=read-only metadata/listings/hash checks for committed replacement plan, no new metric; account=aajayagh, CPU/GPU=0.
+
+2026-11-10T19:20:34.600652+00:00 — PRE-STEP R/submit-account-alternative: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=two terminal empty failed originals, unique committed new intent absent, same payload plus bootstrap PASS and private original-owner assets verified; account=aajayagh, CPU/GPU=0, original 12h ceiling.
+
+2026-11-10T19:20:39.596676+00:00 — RESULT R/submit-account-alternative: SUBMITTED_VERIFIED_PRIVATE_CPU; original scientific payload unchanged; source=outputs/v16_20261108T162135Z/v20b/codec-dev1p2-aaj/recovery.json
