@@ -1671,3 +1671,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:19:26.961365+00:00 — RESULT 5e/unique baseline part bound with original sealed inputs and unchanged metric/DSP source bytes. Evidence=outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev3-part2/distribution.json
 
 2026-11-10T22:19:27.356678+00:00 — RESULT 5e/shared cache recipient mnhcutephoomaique: VERIFIED_PRIVATE_DATASET_RECIPIENT; evidence=outputs/v16_20261108T162135Z/v21/cache-lq-bootstrap-v1/access/mnhcutephoomaique/2026-11-10T221922.833856+0000/result.json
+
+2026-11-10T22:19:38.251507+00:00 — PRE-STEP R/submit bootstrap-cache-v2-mnh: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-cache-v2-mnh/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:19:41.858516+00:00 — RESULT R/submit bootstrap-cache-v2-mnh: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T221938.251756+0000/result.json; no retry.
