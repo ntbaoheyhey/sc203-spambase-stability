@@ -2329,3 +2329,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:14:24.381149+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev4-part2/distribution.json and original source identities/receipts; account=aajayagh, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-10T23:14:26.308877+00:00 — RESULT R/poll baseline-score-dev2-part1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T231423.348573+0000/result.json; no retry.
+
+2026-11-10T23:14:30.581390+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-10T231424.381326+0000/result.json
