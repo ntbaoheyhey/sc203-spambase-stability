@@ -131,3 +131,7 @@ Resume: read docs/v21/HANDOFF_v21.md and ONBOARDING_CHECK.md; resolve the explic
 2026-11-10T17:31:07.695271+00:00 — PRE-STEP R/continuation-control: authority=AUTHORIZATION.md:57–67,90–99; duplicate check=HEAD equals STATE checkpoint, original ablation collector alive, dev1-distribution bundles have no intents; account=none, GPU=0. Add narrow re-entry/checkpoint wrapper so each sole CPU submission is recorded/pushed; source=dev1-distribution.json and recipient-verification receipts. Amendment-2 and watcher restart already committed; do not repeat them.
 
 2026-11-10T17:31:51.859118+00:00 — RESULT R/continuation-control: wrapper syntax PASS; no retry/submission/scoring at preparation; immutable bundle and recipient guards required before sole submit. Original collector preserved.
+
+2026-11-10T17:32:01.714705+00:00 — PRE-STEP R/submit codec-score-dev-1-4part-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T17:32:07.020233+00:00 — RESULT R/submit codec-score-dev-1-4part-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T173201.714910+0000/result.json; no retry.
