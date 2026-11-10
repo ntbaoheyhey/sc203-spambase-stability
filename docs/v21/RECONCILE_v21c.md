@@ -133,3 +133,9 @@ Both requested fix entries remain exactly once in AUTHORIZATION and STATE. Origi
 | F2 freeze | NOT STARTED (dependencies/gates pending) | `docs/v21/STATE.md` / `bcd4d244f84e27ed7a32da49d0b2bbd901f2e7cab8fc152ff7446498b3351f4c` |
 
 Snapshot: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T202746.140423+0000/evidence.json`. No partial group analysis, fresh-test scoring, training or new GPU use. Section 5e remains active.
+
+## 2026-11-10T21:03:38.040416+00:00 — continuation ownership reconciliation
+
+Both requested fix entries remain present exactly once in AUTHORIZATION and STATE. Collector 13589 is absent; its original 8797-file receipt was reverified without recollection. Other live collectors remain untouched. Evidence: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T210337.370166+0000/evidence.json`.
+
+**Comparator scoring is already owned by the eight original ablation jobs.** Their immutable worker scores SAME-L, DAC and EnCodec for each of the forty sources, and the stored-score analysis/report already includes these rows. A separate comparator scorer would duplicate requests and must not be launched. Verified terminal parts each contain five rows per comparator; no partial aggregate was computed.

@@ -987,3 +987,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:02:31.537612+00:00 — PRE-STEP R/poll ablation-score-1-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T21:02:33.018557+00:00 — RESULT R/poll ablation-score-1-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T210231.537789+0000/result.json; no retry.
+
+2026-11-10T21:03:06.621827+00:00 — PRE-STEP 5e/resume ownership reconciliation: authority=AUTHORIZATION.md fix-1 and fix-3; duplicate check=original collector receipts, live processes, eight immutable ablation bundles and existing authorization headings; account=none/GPU=0. Read metadata and source only; no partial scientific statistics or remote actions.
+
+2026-11-10T21:03:37.369933+00:00 — PRE-STEP 5e/resume ownership reconciliation: authority=AUTHORIZATION.md fix-1 and fix-3; duplicate check=original collector receipts, live processes, eight immutable ablation bundles and existing authorization headings; account=none/GPU=0. Read metadata and source only; no partial scientific statistics or remote actions.
+
+2026-11-10T21:03:38.042354+00:00 — RESULT 5e/resume ownership reconciliation: fix entries each appear once; collector 13589 receipt verified without recollection; all forty comparator sources already have original ablation owners. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T210337.370166+0000/evidence.json
