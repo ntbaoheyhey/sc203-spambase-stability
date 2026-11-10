@@ -49,3 +49,19 @@ The user explicitly drops the **full audio local** requirement from section B. T
 4. Spread new jobs over all six authorized accounts, including the four unused profiles. Verify identity and pinned private assets before first job on each account. All other v21b conditions and scientific gates remain unchanged.
 
 This amendment authorizes continuation from onboarding; it does not open FGD before Phase R or authorize fresh-test scoring, sealed-request duplicates, test-driven choices, merge or publication.
+
+## v21b anti-context-loss amendment — user 2026-11-10 16:51Z
+
+The user directs immediate adoption and continuation without waiting. These rules apply to every subsequent operational/research step; bootstrap reading and creation of the previously absent state file are recorded in PROGRESS.md.
+
+1. **Live state:** maintain `docs/v21/STATE.md`, at most 60 lines, by overwriting rather than appending. Include current phase/step, exact next action, running jobs (account, kernel reference/ID, submitted UTC), last verified HEAD, blockers, forbidden actions, and one resume line. Update, commit and push after EVERY step, submit, collect or decision.
+2. **Mandatory re-entry:** after any context compaction/summary, any gap over 15 minutes, before any submit/download/GPU spend, or whenever unsure, re-read in order `docs/v21/STATE.md` → this `docs/v20/AUTHORIZATION.md` → latest `docs/v21/HANDOFF_v21.md` → tail of `docs/v20/PROGRESS.md`; then `git pull --ff-only` and compare HEAD with STATE. On mismatch, trust committed receipts/seals, reconcile STATE and record the discrepancy before dependent work.
+3. **Pre-step line:** before each step, write one line in PROGRESS stating phase/step, exact authorization line, whether it duplicates a sealed/running job and how checked, and the account/quota. Read-only administrative steps explicitly state no account and zero GPU spend; stale quota is never treated as current launch permission.
+4. **No memory-derived identifiers:** copy numbers, paths, hashes and kernel IDs from files or command output; cite the source file. Mark missing/unverified facts unknown rather than guessing.
+5. **Handoff:** update `docs/v21/HANDOFF_v21.md` at least every 60 minutes while active, with a paste-ready resume prompt sufficient for a fresh Codex to continue from the repository alone.
+
+Mandatory forbidden list: no fresh-test scoring; no resubmission; no rescoring sealed results; no Kaggle profiles outside the six authorized above; no merge/publication; keep **at least 50 GB free**; never kill external `caffeinate` PID **68504**. The 50 GB minimum supersedes the earlier 30 GB floor. No new test audio, test-driven choices or unrelated-project changes; all earlier scientific gates remain in force.
+
+The user's immediately preceding request stopped browser/computer control; do not resume UI control without a new instruction. API/SDK work and existing status-only monitoring remain authorized. The proposed API permission-sharing example has not yet been supplied as code; a screenshot of a different workflow is not an authorization to use its group or accounts.
+
+Implementation convention: a committed file cannot embed its own final Git commit hash. STATE records the literal pre-checkpoint verified HEAD and resolves its containing checkpoint with `git log -1 --format=%H -- docs/v21/STATE.md`. Compare live HEAD to that resolved checkpoint and verify clean STATE bytes; this avoids falsely treating the expected checkpoint commit as unexplained drift. Any later HEAD advance is a mismatch to reconcile, including watcher-only commits. This convention does not waive receipt/seal verification.

@@ -1,0 +1,132 @@
+"""Write compact live state from saved receipts; never submit or score anything."""
+import argparse
+import datetime as dt
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args], text=True).strip()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--step', required=True)
+    parser.add_argument('--next', required=True)
+    parser.add_argument('--blocker', action='append', default=[])
+    parser.add_argument('--handoff', action='store_true')
+    args = parser.parse_args()
+    utc = dt.datetime.now(dt.timezone.utc).isoformat()
+    base = Path(Path('docs/v16/OUTPUT').read_text().strip()) / 'v20b'
+    state = Path('docs/v21/STATE.md')
+    head = git('rev-parse', 'HEAD')
+    previous = git('log', '-1', '--format=%H', '--', str(state))
+    mismatch = bool(previous and head != previous)
+    # These folders are the original pending jobs named in HANDOFF_v20.md.
+    names = ['codec-generate-1'] + ['ablation-score-2-' + str(i) for i in range(1, 5)]
+    jobs = []
+    for name in names:
+        folder = base / name
+        files = {n: folder / n for n in ('spec.json', 'submission.json',
+                 'submission-intent.json', 'latest-status.json')}
+        spec, saved, intent, status = (read(files[n]) for n in files)
+        receipt = folder / 'metadata-collection.json'
+        collection = None
+        if receipt.exists():
+            value = read(receipt)
+            failures = [r['path'] for r in value['files']
+                        if not Path(r['path']).is_file() or sha(r['path']) != r['sha256']]
+            assert not failures, failures
+            collection = dict(path=str(receipt), sha256=sha(receipt),
+                              files_verified=len(value['files']), utc=value['utc'])
+        jobs.append(dict(name=name, account=spec['account'],
+            ref=saved['ref'].removeprefix('/code/'), kernel_id=saved['kernel_id'],
+            submitted_utc=intent['utc'], status=status['status'], status_utc=status['utc'],
+            collection=collection, sources={n:dict(path=str(p),sha256=sha(p))
+                                           for n,p in files.items()}))
+    raw = subprocess.check_output(['ps', '-axo', 'pid,ppid,etime,command'], text=True)
+    processes = [line.strip().replace(str(Path.home()), '<HOME>') for line in raw.splitlines()
+                 if ('tools/v16_watch.py' in line or 'scripts/v20/kaggle_job.py' in line
+                     or 'caffeinate -i -s' in line)
+                 and ' -lc ' not in line and 'rg ' not in line]
+    quotas = []
+    for p in sorted((base.parent/'v21/accounts').glob('*/inventory.json')):
+        j = read(p)
+        quotas.append(dict(path=str(p),sha256=sha(p),utc=j['utc'],account=j['account'],
+                           gpu_hours=j.get('gpu_hours'),status=j['status']))
+    stops = [p for p in ('STOP', 'STOP_WATCHER', str(base.parent/'watch/STOP_WATCHER'))
+             if Path(p).exists()]
+    free = shutil.disk_usage('.').free
+    evidence = dict(utc=utc, head=head, prior_state_checkpoint=previous or None,
+        head_mismatch=mismatch, jobs=jobs, processes=processes, quota_inventory=quotas,
+        free_bytes=free, stop_files=stops, remote_poll_performed=False,
+        new_jobs=0,new_metric_calls=0,new_gpu_hours=0)
+    dest = base.parent/'v21/state-checkpoints'/utc.replace(':','')
+    dest.mkdir(parents=True, exist_ok=False)
+    evidence_path = dest/'evidence.json'
+    evidence_path.write_text(json.dumps(evidence,indent=2)+'\n')
+    if mismatch:
+        Path('docs/v20/PROGRESS.md').open('a').write(
+            f'\n{utc} — STATE HEAD mismatch: prior checkpoint {previous}, live {head}; '
+            f'reconciled from saved submission/status/collection receipts in {evidence_path}; '
+            'collection hashes verified, no inference from branch labels and no resubmission.\n')
+    lines = [
+        '# SC203 v21 live state',
+        f'Updated UTC: {utc}; overwritten after each step (maximum 60 lines).',
+        f'Phase/step: {args.step}',
+        f'Exact next action: {args.next}',
+        f'Branch: {git("branch", "--show-current")}; last verified pre-checkpoint HEAD: `{head}`.',
+        'Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).',
+        f'Evidence: `{evidence_path}`; status is copied from timestamped receipts, not a new remote poll.',
+        f'Disk free: {free/10**9:.3f} GB ({free} bytes); minimum 50 GB (AUTHORIZATION.md:63).',
+        f'STOP files present: {json.dumps(stops)}.',
+        'Jobs below are original identities; terminal status does not mean collection is complete.',
+        '| Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |',
+        '|---|---|---|---|---|',
+    ]
+    for j in jobs:
+        c = j['collection']
+        label = f"{c['files_verified']} file hashes PASS" if c else 'INCOMPLETE / no receipt'
+        lines.append(f"| {j['account']} | {j['ref']} / {j['kernel_id']} | {j['submitted_utc']} | {j['status']} / {j['status_utc']} | {label} |")
+    lines += [f'Job sources: `{base}/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.',
+              'Observed local processes (from `ps`, full sanitized commands in evidence):']
+    lines += ['- '+line for line in processes]
+    lines += ['Blockers: '+(' | '.join(args.blocker) if args.blocker else 'none recorded'),
+              'Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.',
+              'Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.',
+              'Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.',
+              'Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.',
+              'No Phase R group verdict yet; F0/F1/F2 remain gated. No partial group statistics.',
+              'Before each step: append PROGRESS with phase/step, authorization line, duplicate check and account/quota; after it update STATE and commit/push exact task paths.',
+              'After compaction/gap >15 min, before submit/download/GPU spend, or uncertainty: read STATE → AUTHORIZATION → HANDOFF_v21 → PROGRESS tail; pull ff-only; reconcile HEAD/receipts before action.',
+              'Resume: Continue SC203 v21 from this file; execute the re-entry protocol, respect UI stop, finish original Phase R collections without resubmitting, resolve private-source access for approved accounts, then follow HANDOFF_v21; no fresh-test scoring.']
+    assert len(lines) <= 60, len(lines)
+    state.write_text('\n'.join(lines)+'\n')
+    if args.handoff:
+        handoff = Path('docs/v21/HANDOFF_v21.md')
+        existing = handoff.read_text()
+        marker = '\n## Archived onboarding handoff\n'
+        historical = existing.split(marker,1)[-1] if marker in existing else existing
+        current = '# SC203 v21 handoff — live Phase R continuation\n\n'
+        current += f'Updated {utc}. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.\n\n'
+        current += '\n'.join(lines[2:])+'\n\n'
+        current += 'Authorization carried forward: six explicitly allowed profiles only; real quota and complete-session feasibility, no old project cap. Close Phase R before conditional FGD on official TRAIN. Use existing Phase R outputs/caches; never resubmit original jobs. Selected FGD audio uses the pinned dataset revision and metadata/hash receipts. Keep >=50 GB free, no new test audio, no test-driven choice, no fresh-test G4 scoring, no duplicate sealed metrics, no merge/publication; preserve the private draft PR. Never kill the external awake process. Update STATE/commit/push every step and this handoff at least hourly.\n\n'
+        current += 'Preparation sources: docs/v20/HANDOFF_v20.md immediate steps 2–6 and scripts/v20/prepare_codec_score.py. Do not package or submit dev-2 ablation again. Source permissions for the additional approved accounts are unverified (403); wait for the promised API-sharing code or another verified API route, without UI control or foreign groups/profiles.\n'
+        handoff.write_text(current+marker+historical)
+    print(json.dumps(dict(state=str(state),lines=len(lines),evidence=str(evidence_path),
+                          head=head,head_mismatch=mismatch,free_GB=free/10**9)))
+
+
+if __name__ == '__main__':
+    main()
