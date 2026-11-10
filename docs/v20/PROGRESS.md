@@ -1501,3 +1501,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:56:04.436453+00:00 — PRE-STEP R/poll baseline-score-dev-pilot: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev-pilot/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T21:56:06.032523+00:00 — RESULT R/poll baseline-score-dev-pilot: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T215604.436646+0000/result.json; no retry.
+
+2026-11-10T21:56:58.234461+00:00 — PRE-STEP 5e/baseline GPU accounting baseline-gen-dev2-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=tietietie; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
+
+2026-11-10T21:56:58.266639+00:00 — RESULT 5e/baseline GPU accounting baseline-gen-dev2-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-accounting-2026-11-10T215658.234670+0000/result.json
+
+2026-11-10T21:56:59.359761+00:00 — PRE-STEP 5e/baseline GPU accounting baseline-gen-dev3-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=vientaifjs; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
+
+2026-11-10T21:56:59.392208+00:00 — RESULT 5e/baseline GPU accounting baseline-gen-dev3-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-accounting-2026-11-10T215659.359969+0000/result.json
