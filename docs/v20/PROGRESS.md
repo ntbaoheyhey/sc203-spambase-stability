@@ -219,3 +219,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T18:12:51.443520+00:00 — RESULT R/dev1-part2-recovery-submit: SUBMITTED_VERIFIED_PRIVATE_CPU; recovery_number=1; original and parts 1/3/4 preserved; evidence=outputs/v16_20261108T162135Z/v21/fix-1/dev1-dns-recovery-submit-short/result.json
 
 2026-11-10T18:14:02.598674+00:00 — PRE-STEP R/collection-coordination: authority=AUTHORIZATION.md fix-1 item 6; duplicate check=terminal original IDs, absent receipts, no other collector processes; one subprocess per distinct account, no new scoring/submission/GPU.
+
+2026-11-10T18:14:05.516990+00:00 — PRE-STEP R/collect-original ablation-score-2-1: authority=AUTHORIZATION.md fix-1 item 6 and amendment-2; duplicate check=original COMPLETE kernel and no collection receipt, collector13589 receipt already reconciled and excluded; account=lquangnhtt, serialized reads/metadata only, GPU=0.
+
+2026-11-10T18:14:05.521153+00:00 — PRE-STEP R/collect-original codec-score-dev-1-4part-1: authority=AUTHORIZATION.md fix-1 item 6 and amendment-2; duplicate check=original COMPLETE kernel and no collection receipt, collector13589 receipt already reconciled and excluded; account=mnhcutephoomaique, serialized reads/metadata only, GPU=0.
+
+2026-11-10T18:14:05.524597+00:00 — PRE-STEP R/collect-original codec-score-dev-1-4part-3: authority=AUTHORIZATION.md fix-1 item 6 and amendment-2; duplicate check=original COMPLETE kernel and no collection receipt, collector13589 receipt already reconciled and excluded; account=tietietie, serialized reads/metadata only, GPU=0.
+
+2026-11-10T18:14:05.527392+00:00 — PRE-STEP R/collect-original codec-score-dev-1-4part-4: authority=AUTHORIZATION.md fix-1 item 6 and amendment-2; duplicate check=original COMPLETE kernel and no collection receipt, collector13589 receipt already reconciled and excluded; account=vientaifjs, serialized reads/metadata only, GPU=0.
+
+2026-11-10T18:14:34.971295+00:00 — PRE-STEP R/poll codec-score-dev-1-4part-2-r1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-2-r1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T18:14:37.808015+00:00 — RESULT R/poll codec-score-dev-1-4part-2-r1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T181434.971610+0000/result.json; no retry.
