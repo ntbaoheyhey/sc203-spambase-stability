@@ -287,3 +287,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:20:34.600652+00:00 — PRE-STEP R/submit-account-alternative: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=two terminal empty failed originals, unique committed new intent absent, same payload plus bootstrap PASS and private original-owner assets verified; account=aajayagh, CPU/GPU=0, original 12h ceiling.
 
 2026-11-10T19:20:39.596676+00:00 — RESULT R/submit-account-alternative: SUBMITTED_VERIFIED_PRIVATE_CPU; original scientific payload unchanged; source=outputs/v16_20261108T162135Z/v20b/codec-dev1p2-aaj/recovery.json
+
+2026-11-10T19:21:16.665347+00:00 — PRE-STEP R/run1400-descriptive-submit-sequence: authority=AUTHORIZATION.md v20c item 4, v21 Phase R and fix-3 section 5e; duplicate check=four committed disjoint bundles with no intents, missing train partition already submitted first; account=aajayagh original owner, CPU/GPU=0. No result from these test-only tables may guide train choices or gates. Runtime estimate uses the completed dev2 receipt; no new test audio.
+
+2026-11-10T19:21:17.729354+00:00 — PRE-STEP R/submit codec-score-run1400-4part-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:21:22.060325+00:00 — RESULT R/submit codec-score-run1400-4part-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T192117.729616+0000/result.json; no retry.
