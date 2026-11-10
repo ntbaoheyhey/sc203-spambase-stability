@@ -2361,3 +2361,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:15:22.564388+00:00 — PRE-STEP R/collect-json codec-metadata-export: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-metadata-export/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T23:15:25.351945+00:00 — RESULT R/collect-json codec-metadata-export: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T231522.564593+0000/result.json; no retry.
+
+2026-11-10T23:15:58.732212+00:00 — PRE-STEP R/bounded live observation ablation-score-1-1: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=mnhcutephoomaique, GPU=0. Timeout detaches observer only.
+
+2026-11-10T23:15:59.848746+00:00 — PRE-STEP R/bounded live observation codec-metadata-export: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=aajayagh, GPU=0. Timeout detaches observer only.
+
+2026-11-10T23:16:16.011239+00:00 — RESULT R/bounded live observation ablation-score-1-1: {"elapsed_seconds": 10486.692579123, "completed_records": 256, "row": "sensitivity-mp3-128kbps"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T231558.732858+0000/result.json
+
+2026-11-10T23:16:16.269859+00:00 — RESULT R/bounded live observation codec-metadata-export: null; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T231559.849240+0000/result.json
