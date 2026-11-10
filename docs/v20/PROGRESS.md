@@ -813,3 +813,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:41:19.277253+00:00 — RESULT R/poll fgd-audio-dev-part-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T204117.125401+0000/result.json; no retry.
 
 2026-11-10T20:41:19.554942+00:00 — RESULT 5e/baseline pilot grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T204116.129830+0000/result.json
+
+2026-11-10T20:41:37.820977+00:00 — PRE-STEP 5e/baseline pilot verify: authority=AUTHORIZATION.md fix-3 section 5e and private-sharing interpretation; duplicate check=committed unique baseline pilot with no submission intent, immutable source and retained IAM bindings; account=lquangnhtt, GPU=0. No job, metric or audio download.
+
+2026-11-10T20:41:37.967974+00:00 — RESULT 5e/baseline pilot verify: BLOCKED_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T204137.948202+0000/result.json
+
+2026-11-10T20:41:38.992543+00:00 — PRE-STEP R/collect-json fgd-audio-dev-part-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-audio-dev-part-1/spec.json; re-entry document digests recorded in operation receipt.
