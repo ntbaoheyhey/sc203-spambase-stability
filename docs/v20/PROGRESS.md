@@ -109,3 +109,7 @@ Resume: read docs/v21/HANDOFF_v21.md and ONBOARDING_CHECK.md; resolve the explic
 2026-11-10T17:16:38.828449+00:00 — PRE-CALL R/recipient-read: account=tietietie from outputs/v16_20261108T162135Z/v21/dev1-distribution.json; authority=AUTHORIZATION.md:82; duplicate check=no after-grant recipient receipt, read-only metadata/listing, no submit/download/scoring; quota refreshed, GPU=0.
 
 2026-11-10T17:16:59.334266+00:00 — RESULT R/recipient-read: tietietie RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T171638.975939+0000/result.json; no submit/download/scoring/GPU spend.
+
+2026-11-10T17:17:01.967890+00:00 — PRE-CALL R/recipient-read: account=vientaifjs from outputs/v16_20261108T162135Z/v21/dev1-distribution.json; authority=AUTHORIZATION.md:82; duplicate check=no after-grant recipient receipt, read-only metadata/listing, no submit/download/scoring; quota refreshed, GPU=0.
+
+2026-11-10T17:17:21.671274+00:00 — RESULT R/recipient-read: vientaifjs RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T171702.110626+0000/result.json; no submit/download/scoring/GPU spend.
