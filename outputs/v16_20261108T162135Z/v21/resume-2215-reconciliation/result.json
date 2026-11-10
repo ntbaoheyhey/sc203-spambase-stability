@@ -1,0 +1,74 @@
+{
+  "utc": "2026-11-10T22:15:57.297241+00:00",
+  "status": "RECONCILED_LOCAL_WHITESPACE_CHECKPOINT_NO_REMOTE_REPLAY",
+  "head_before": "47053c8b6726e31dd323ceb16cab268149f96358",
+  "snapshots": [
+    {
+      "path": "docs/v20/PROGRESS.md",
+      "index_sha256": "917e032756100489c745dd80a7d87c0a06d8faaf205f734caca30e23ef804655",
+      "working_sha256": "2490b6c08637fe9bba73b908604ba314da1a5f338c00e209f887ab7753fb0237"
+    },
+    {
+      "path": "docs/v21/HANDOFF_v21.md",
+      "index_sha256": "f32a10d495110a88dc669f0b171f527d5be814d4e9c2efd2e6b76baa115d05f4",
+      "working_sha256": "543cbfc865d9e3f42fefbd36541e235657e9817339bf95b530379fe46e90e2e7"
+    },
+    {
+      "path": "docs/v21/STATE.md",
+      "index_sha256": "059880938ceabdfce8da22cdfc768ffc4dd2cb55484c2a01b3650672c5390e4a",
+      "working_sha256": "ad322663b97f3e99ba7d53f0fae92522f0b03c4f9b8556a62f28ae70dafeffb8"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/visqol-setup-2-localefix/collected/runtime-lock.json",
+      "index_sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8",
+      "working_sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/visqol-setup-2-localefix/collected/visqol-build/libsvm_nu_svr_model.txt",
+      "index_sha256": "1e8246ed33bf36dc5c859351f7110f2cd31f98661989715c0fcf974ec48d3e2e",
+      "working_sha256": "1e8246ed33bf36dc5c859351f7110f2cd31f98661989715c0fcf974ec48d3e2e"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/visqol-setup-2-localefix/summary-collection.json",
+      "index_sha256": "59f68acc1c9263fefb812a558f35293d65a2bcc6721cb81b98d6eeeee4a9872b",
+      "working_sha256": "59f68acc1c9263fefb812a558f35293d65a2bcc6721cb81b98d6eeeee4a9872b"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T221118.173113+0000/evidence.json",
+      "index_sha256": "ad7004508a2c49d72c428902710abc8f239986f2c0b12e834b19b1e9391ebbd1",
+      "working_sha256": "ad7004508a2c49d72c428902710abc8f239986f2c0b12e834b19b1e9391ebbd1"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/visqol-summary-reconciliation-v1/prepare_baseline_score_parts_receipt_fix.py",
+      "index_sha256": "63c5f84461d64eec850ee52365404061c9cee2c6f49333119978755a5438cb36",
+      "working_sha256": "63c5f84461d64eec850ee52365404061c9cee2c6f49333119978755a5438cb36"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/visqol-summary-reconciliation-v1/reconcile_visqol_summary_receipt.py",
+      "index_sha256": "42e211178cc06d9fbd8e44d17a76f60c05cf14f8ea9fbaedfa6b8a5a21dbfe76",
+      "working_sha256": "42e211178cc06d9fbd8e44d17a76f60c05cf14f8ea9fbaedfa6b8a5a21dbfe76"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/visqol-summary-reconciliation-v1/result.json",
+      "index_sha256": "81b353f6390d793affeae01c95c455209b46dca9dfb2d7824f67d68fddf286c9",
+      "working_sha256": "81b353f6390d793affeae01c95c455209b46dca9dfb2d7824f67d68fddf286c9"
+    }
+  ],
+  "diagnosis": "The exact upstream ViSQOL model has trailing spaces. Original model and receipts remain byte-identical; retain the model locally and commit its existing hash receipt, not a whitespace-normalized replacement.",
+  "original_model": {
+    "path": "outputs/v16_20261108T162135Z/v20b/visqol-setup-2-localefix/collected/visqol-build/libsvm_nu_svr_model.txt",
+    "sha256": "1e8246ed33bf36dc5c859351f7110f2cd31f98661989715c0fcf974ec48d3e2e",
+    "bytes": 138117
+  },
+  "original_collector_verified": true,
+  "authorizations_exactly_once": true,
+  "watcher_restart_repeated": false,
+  "cache_created_receipt": {
+    "path": "outputs/v16_20261108T162135Z/v21/combined-cache-lq-v1/created.json",
+    "sha256": "8611b25782242d8ee26d6f7d130907e31426eefa8c5019a37ef160f0be1f81ee"
+  },
+  "downloads": 0,
+  "new_jobs": 0,
+  "metric_calls": 0,
+  "gpu_hours": 0
+}

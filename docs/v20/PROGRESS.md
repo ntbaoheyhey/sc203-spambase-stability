@@ -1613,3 +1613,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:10:26.764845+00:00 — PRE-STEP R/poll ablation-score-1-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-3/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T22:10:30.747439+00:00 — RESULT R/poll ablation-score-1-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T221026.765009+0000/result.json; no retry.
+
+2026-11-10T22:11:18.139675+00:00 — PRE-STEP 5e/local receipt-path repair: authority=AUTHORIZATION.md fix-1; duplicate check=original ViSQOL summary collection digest already bound by committed recipient proof, no new collector; account=none/GPU=0. The new helper incorrectly required metadata-collection.json; retain the original summary receipt and exact file hashes.
+
+2026-11-10T22:11:18.140609+00:00 — RESULT 5e/local receipt-path repair: original hashes PASS, no recollection or metric call; evidence=outputs/v16_20261108T162135Z/v21/visqol-summary-reconciliation-v1/result.json
+
+2026-11-10T22:14:13.959776+00:00 — RESULT 5e/alternate-owner private cache upload: CREATED_PENDING_VERIFICATION; evidence=outputs/v16_20261108T162135Z/v21/combined-cache-lq-v1/operations/upload-2026-11-10T220735.447197+0000/result.json
+
+2026-11-10T22:15:56.862618+00:00 — PRE-STEP 5e/resume local checkpoint reconciliation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=existing exact-once entries, original collector receipt, pending cache creation receipt and live process inventory; account=none/GPU=0. No watcher restart, collector duplication, remote mutation or metric call.
+
+2026-11-10T22:15:57.371851+00:00 — RESULT 5e/resume reconciliation: exact-once authorizations and original collector hashes PASS; preserve upstream ViSQOL model locally unchanged and commit its hash receipt. Alternate cache creation succeeded and must not repeat. Evidence=outputs/v16_20261108T162135Z/v21/resume-2215-reconciliation/result.json
