@@ -1811,3 +1811,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:29:25.250490+00:00 — PRE-STEP 5e/bind unique baseline score baseline-score-dev1-part1: authority=AUTHORIZATION.md fix-3; duplicate check=committed complete-cohort ownership, pilot exclusion, original collection seals and absent score bundle/intent; account=mnhcutephoomaique, CPU/GPU=0. Scientific sources remain byte-identical to successful pilot; input permissions checked before launch.
 
 2026-11-10T22:29:25.281016+00:00 — RESULT 5e/unique baseline part bound with original sealed inputs and unchanged metric/DSP source bytes. Evidence=outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev1-part1/distribution.json
+
+2026-11-10T22:29:31.678014+00:00 — PRE-STEP 5e/bind unique baseline score baseline-score-dev2-part1: authority=AUTHORIZATION.md fix-3; duplicate check=committed complete-cohort ownership, pilot exclusion, original collection seals and absent score bundle/intent; account=tietietie, CPU/GPU=0. Scientific sources remain byte-identical to successful pilot; input permissions checked before launch.
+
+2026-11-10T22:29:31.707624+00:00 — RESULT 5e/unique baseline part bound with original sealed inputs and unchanged metric/DSP source bytes. Evidence=outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev2-part1/distribution.json
