@@ -1,17 +1,16 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T21:07:44.341779+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 observe original codec-score-run1400-4part-1
-Exact next action: Preserve all original Phase R owners; finish private baseline model access after dev2 part4 collector exits, then launch the verified seven-clip pilot.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `5d65cfbb38e0ace13207aff57a5c441a1a6b49d7`.
+Updated UTC: 2026-11-10T21:07:57.849028+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R collect-json ablation-score-2-4
+Exact next action: Continue section-5e queue: missing dev1 partition after bootstrap PASS, research, manifests and report preparation.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `95388509dc87a76e22ae81e65fe5f6fa28dd9fd1`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T210744.341779+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 151.194 GB (151193849856 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T210757.849028+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 151.177 GB (151177351168 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 29 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
 |---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-4-20261110 / 144203392 | 2026-11-10T13:07:39.900562+00:00 | COMPLETE / 2026-11-10T20:15:00.465731+00:00 | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-ablation-score-1-1-20261110 / 144264142 | 2026-11-10T20:20:31.122776+00:00 | RUNNING / 2026-11-10T21:06:07.656911+00:00 | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-ablation-score-1-2-20261110 / 144264176 | 2026-11-10T20:20:46.813020+00:00 | RUNNING / 2026-11-10T21:06:09.718674+00:00 | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-ablation-score-1-3-20261110 / 144264908 | 2026-11-10T20:25:31.342325+00:00 | RUNNING / 2026-11-10T21:06:11.815395+00:00 | INCOMPLETE / no receipt |
@@ -27,9 +26,8 @@ All 29 tracked job identities and receipt hashes are in the evidence file; termi
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-audio-dev-pilot-20261110 / 144263199 | 2026-11-10T20:11:41.291809+00:00 | COMPLETE / 2026-11-10T20:18:21.678420+00:00 | 28 file hashes PASS |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 29398 29378    52:47 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-4
-- 87862     1 01:54:27 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 88111 37137 01:53:41 caffeinate -i -s
+- 87862     1 01:54:41 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 88111 37137 01:53:55 caffeinate -i -s
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.

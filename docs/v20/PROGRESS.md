@@ -1027,3 +1027,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:07:44.235383+00:00 — RESULT R/bounded live observation codec-score-run1400-4part-1: {"elapsed_seconds": 6365.412055405, "completed": 180, "expected": 350}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T210726.810108+0000/result.json
 
 2026-11-10T21:07:44.303244+00:00 — PRE-STEP 5b/live-state session bounds: authority=AUTHORIZATION.md live-state requirement; duplicate check=renderer only, no job/source/evidence rewrite; account=none/GPU=0. Expected completion remains unknown when start/throughput is unverified; copy each session timeout from its committed spec.
+
+2026-11-10T21:07:57.816002+00:00 — RESULT R/collect-json ablation-score-2-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T201458.421637+0000/result.json; no retry.
