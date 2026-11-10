@@ -161,3 +161,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one dataset setter and one separately diagnosed kernel setter; no repeat writes. Five unsubmitted cache bootstrap bundles stay parked.
 - Next alternative: lquangnhtt SC203 private dataset inventory contains no matching combined cache. Upload the same already-local, verified two models and wheel archive once under this allowed owner, then verify private metadata/access before bootstrap or scientific use. The original sirvesta128 owner-local route remains usable.
 - User decision: none within the already-authorized six-account/private scope; no public resource or permission escalation.
+
+## 2026-11-10T22:30:09.196969+00:00 — private plan access parked
+
+- Item: BLOCKED_DIAGNOSE.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-10T223009.047309+0000/result.json`.
+- Attempts: one bounded operation; zero metrics/jobs.
+- Next alternative: inspect transport, retain verified owner-local route, continue independent work.
+- User decision: none for existing private six-account scope.
