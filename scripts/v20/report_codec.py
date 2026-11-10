@@ -66,7 +66,7 @@ def report(result):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--run1400',nargs=2,required=True)
+    p=argparse.ArgumentParser();p.add_argument('--run1400',nargs='+',required=True)
     p.add_argument('--dev',nargs=2,required=True);p.add_argument('--result',required=True)
     p.add_argument('--report',default='docs/v20/CODEC_CEILING.md');a=p.parse_args()
     result=dict(status='COMPLETE_DESCRIPTIVE',cohorts=dict(
