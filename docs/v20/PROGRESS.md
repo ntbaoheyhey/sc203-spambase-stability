@@ -2167,3 +2167,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:02:53.014523+00:00 — PRE-STEP R/poll bootstrap-cache-v2-aaj: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-cache-v2-aaj/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T23:02:56.412933+00:00 — RESULT R/poll bootstrap-cache-v2-aaj: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T230253.014735+0000/result.json; no retry.
+
+2026-11-10T23:03:13.885369+00:00 — PRE-STEP R/original metadata archive inventory codec-score-run1400-4part-1: authority=Phase R collection and AUTHORIZATION.md fix-3; duplicate check=terminal original owner, no metadata receipt or live collector; account=aajayagh, CPU/GPU=0. Read only original status, source identity, metadata listing and result bytes; no metric or audio transfer.
+
+2026-11-10T23:03:23.771860+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev4-part2/distribution.json and original source identities/receipts; account=aajayagh, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-10T23:03:23.938358+00:00 — RESULT 5e/private plan input grant: RECONCILE_BEFORE_FURTHER_WRITES; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-10T230323.776321+0000/result.json
+
+2026-11-10T23:03:24.926745+00:00 — PRE-STEP 5e/baseline GPU accounting baseline-gen-dev4-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=aajayagh; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
+
+2026-11-10T23:03:24.962976+00:00 — RESULT 5e/baseline GPU accounting baseline-gen-dev4-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-accounting-2026-11-10T230324.926997+0000/result.json

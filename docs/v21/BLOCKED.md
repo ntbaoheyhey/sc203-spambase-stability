@@ -169,3 +169,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one bounded operation; zero metrics/jobs.
 - Next alternative: inspect transport, retain verified owner-local route, continue independent work.
 - User decision: none for existing private six-account scope.
+
+## 2026-11-10T23:03:23.938040+00:00 — private plan access parked
+
+- Item: RECONCILE_BEFORE_FURTHER_WRITES.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-10T230323.776321+0000/result.json`.
+- Attempts: one bounded operation; zero metrics/jobs.
+- Next alternative: inspect transport, retain verified owner-local route, continue independent work.
+- User decision: none for existing private six-account scope.
