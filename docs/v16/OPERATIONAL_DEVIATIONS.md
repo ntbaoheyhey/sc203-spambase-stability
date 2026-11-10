@@ -218,3 +218,7 @@ Synthetic fixture passes. Baseline fidelity-budget point/CI cells reproduce exac
 ## v20b account-read preparation correction — 2026-11-10
 
 Both initial account-specific read-only invocations were rejected at Python parse time by the same literal newline escape in the exception clause. No import, directory creation, authentication, API request or GPU session occurred. Correct that local preparation defect once for both account reads, compile before dispatch, and retain this committed diagnosis before the single corrected invocation per account. No scoring/controller restart is involved.
+
+## v20b metadata coverage preparation — 2026-11-10
+
+The initial metadata-only 48-train-source stratification had seven boom sources, failing the prompt's minimum eight where possible. No manifest, audio, generation or score was emitted. Preserve v20b/data/attempt-0.json. Before freezing any data, add deterministic metadata-only swaps minimizing the missing-label source-count deficit at fixed N=48; tie-break by the registered seed hash. One diagnosed preparation restart is allowed; no official-test result drives this repair.
