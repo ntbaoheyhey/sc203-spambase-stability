@@ -1,0 +1,4316 @@
+{
+  "status": "PASS",
+  "sources": 10,
+  "samples": 70,
+  "invertible": 34,
+  "convergence_fraction": 1.0,
+  "max_seconds_per_clip": 7.427653942000006,
+  "power": {
+    "ssim": {
+      "source_sd": 0.05671679388669537,
+      "pilot_sources": 10,
+      "delta": 0.02,
+      "power": 0.8,
+      "required_sources": 64,
+      "available_dev1_sources": 24,
+      "underpowered": true,
+      "approximation": "normal paired source means"
+    },
+    "pq": {
+      "source_sd": 0.26120796672873015,
+      "pilot_sources": 10,
+      "delta": 0.1,
+      "power": 0.8,
+      "required_sources": 54,
+      "available_dev1_sources": 24,
+      "underpowered": true,
+      "approximation": "normal paired source means"
+    }
+  },
+  "efficacy_claim": false,
+  "wall_s": 1449.552892995,
+  "imported_metric_results": 0,
+  "rows": [
+    {
+      "sample_id": "1199064_deg1",
+      "source_id": "1199064",
+      "attributes": [
+        "real"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.012373997999986841,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.3543173198438824,
+          "kl_x1000": 7.109414577484131,
+          "real": 0.3888935285401258,
+          "lsd": 19.65878769225497,
+          "mr_stft": 1.2193849938088086,
+          "rms": 0.1813309214394154,
+          "secondary_dynamics_db_std": 2.8571145954708577
+        },
+        "sonicmaster": {
+          "ssim": 0.484377801533158,
+          "kl_x1000": 0.7023928165435791,
+          "real": 0.347351263775961,
+          "lsd": 15.316864913930768,
+          "mr_stft": 1.0003709785476589,
+          "rms": 0.2747550324688673,
+          "secondary_dynamics_db_std": 2.8997646322514656,
+          "pq": 7.141350269317627
+        },
+        "M1": {
+          "ssim": 0.484377801533158,
+          "kl_x1000": 0.7023928165435791,
+          "real": 0.347351263775961,
+          "lsd": 15.316864913930768,
+          "mr_stft": 1.0003709785476589,
+          "rms": 0.2747550324688673,
+          "secondary_dynamics_db_std": 2.8997646322514656,
+          "pq": 7.141350269317627
+        }
+      },
+      "audio_hashes": {
+        "input": "4e26a5860ce684cc110d2c3521e91df8a984d68ed8ace33df32c36e748601f9b",
+        "sonicmaster": "6336322df788d5df1a917fe229b690cfc124092389dc2fad52831c9b91af8ef1",
+        "M1": "6336322df788d5df1a917fe229b690cfc124092389dc2fad52831c9b91af8ef1",
+        "clean": "d0ada037e0816ea46c08ae56b292d77c75d9ecec0edc36e45f81773ff9113c0b"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1199064_deg2",
+      "source_id": "1199064",
+      "attributes": [
+        "stereo"
+      ],
+      "fit": {
+        "route": [
+          "width",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.7854164838790894,
+        "final_loss": 0.73862224817276,
+        "converged": true,
+        "seconds": 5.1804284610000195,
+        "parameters": {
+          "gain": 0.1405751258134842,
+          "width": 0.41125789284706116
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9999999148618373,
+          "kl_x1000": 3.983532951679081e-05,
+          "stereo": 0.2925665237907823,
+          "lsd": 5.014169420561118,
+          "mr_stft": 0.25876039427101793,
+          "rms": 0.2665783613755901,
+          "secondary_dynamics_db_std": 3.0677971637664605
+        },
+        "sonicmaster": {
+          "ssim": 0.6635340124606944,
+          "kl_x1000": 0.504677414894104,
+          "stereo": 0.10011774968027223,
+          "lsd": 16.298984417271246,
+          "mr_stft": 0.935506498097156,
+          "rms": 0.31292227284373986,
+          "secondary_dynamics_db_std": 3.0369533315104023,
+          "pq": 7.8097944259643555
+        },
+        "M1": {
+          "ssim": 0.9856607706790947,
+          "kl_x1000": 0.005268404260277748,
+          "stereo": 0.2925665237907823,
+          "lsd": 9.085521083729219,
+          "mr_stft": 0.4149977413126478,
+          "rms": 0.30653925043380004,
+          "secondary_dynamics_db_std": 3.0634184723385225,
+          "pq": 8.023058891296387
+        }
+      },
+      "audio_hashes": {
+        "input": "119f8ada8ef96f8d0004c29a3edc97cc9b6fb09c0009db9937277633fea5c8d7",
+        "sonicmaster": "5f0d7414c4f8fc6a214534e2550ba42b77d8a394d6113c97e57d312e6ccfaf8d",
+        "M1": "5c7a13064b96ddcf4711d52e4b3471db474954be30647362b6468758eaf41b84",
+        "clean": "d0ada037e0816ea46c08ae56b292d77c75d9ecec0edc36e45f81773ff9113c0b"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1199064_deg3",
+      "source_id": "1199064",
+      "attributes": [
+        "clip"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011445266000009724,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6358667619547804,
+          "kl_x1000": 1.1845070123672485,
+          "clip": 0.03364917865625556,
+          "lsd": 39.4280534220926,
+          "mr_stft": 2.786151487106481,
+          "rms": 0.7905146526848099,
+          "secondary_dynamics_db_std": 1.2088730302491202
+        },
+        "sonicmaster": {
+          "ssim": 0.604835743799869,
+          "kl_x1000": 0.883878767490387,
+          "clip": 8.911186213777423e-06,
+          "lsd": 14.52204128382496,
+          "mr_stft": 0.8557350369953428,
+          "rms": 0.25674781853985146,
+          "secondary_dynamics_db_std": 2.8984396756429383,
+          "pq": 7.646879196166992
+        },
+        "M1": {
+          "ssim": 0.604835743799869,
+          "kl_x1000": 0.883878767490387,
+          "clip": 8.911186213777423e-06,
+          "lsd": 14.52204128382496,
+          "mr_stft": 0.8557350369953428,
+          "rms": 0.25674781853985146,
+          "secondary_dynamics_db_std": 2.8984396756429383,
+          "pq": 7.646879196166992
+        }
+      },
+      "audio_hashes": {
+        "input": "acc339a21cdf0968acd5be687739d9fd195755f9c0e0f307a7995a75390b1dee",
+        "sonicmaster": "72cf520bcfeaa3cacede7fef33c06b38b6f4d0de74ebd7971084faf0cb71af3f",
+        "M1": "72cf520bcfeaa3cacede7fef33c06b38b6f4d0de74ebd7971084faf0cb71af3f",
+        "clean": "d0ada037e0816ea46c08ae56b292d77c75d9ecec0edc36e45f81773ff9113c0b"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1199064_deg4",
+      "source_id": "1199064",
+      "attributes": [
+        "volume"
+      ],
+      "fit": {
+        "route": [
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 42.766204833984375,
+        "final_loss": 23.051063537597656,
+        "converged": true,
+        "seconds": 5.003363737000029,
+        "parameters": {
+          "gain": 1.9556400775909424
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.8812604762148379,
+          "kl_x1000": 2.728344440460205,
+          "volume": 0.27180482851168347,
+          "lsd": 47.181150783122746,
+          "mr_stft": 2.8377942669550555,
+          "rms": 0.00028356192223922785,
+          "secondary_dynamics_db_std": 2.79068568655168
+        },
+        "sonicmaster": {
+          "ssim": 0.624495022066969,
+          "kl_x1000": 0.7826659083366394,
+          "volume": 0.054467305959793544,
+          "lsd": 16.97869887745728,
+          "mr_stft": 1.0352084370122592,
+          "rms": 0.338645903998009,
+          "secondary_dynamics_db_std": 2.692965092483704,
+          "pq": 7.573183059692383
+        },
+        "M1": {
+          "ssim": 0.8806308103659434,
+          "kl_x1000": 2.7380805015563965,
+          "volume": 0.2701534750447614,
+          "lsd": 34.226858163945394,
+          "mr_stft": 2.304908716076876,
+          "rms": 0.002004482249752753,
+          "secondary_dynamics_db_std": 2.778590572548092,
+          "pq": 7.62661075592041
+        }
+      },
+      "audio_hashes": {
+        "input": "b97e572717309eaf070dfa2166fb9fa7d940336c9828f94f8e04e0aacb41d7db",
+        "sonicmaster": "5781833ac7dea469e370971ffe311b99fd1b6489cd046a38c973c0fdda279a71",
+        "M1": "dc77796e1b50c04deb5443510021de6163c0b2ea293df4298496dcdfd068b2d0",
+        "clean": "d0ada037e0816ea46c08ae56b292d77c75d9ecec0edc36e45f81773ff9113c0b"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1199064_deg5",
+      "source_id": "1199064",
+      "attributes": [
+        "stereo",
+        "small"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011506566000036855,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.573432856384005,
+          "kl_x1000": 2.9234092235565186,
+          "stereo": 0.2925665237907823,
+          "small": 0.6492860417919974,
+          "lsd": 12.675666604765361,
+          "mr_stft": 0.9607741681670351,
+          "rms": 0.1598052982428239,
+          "secondary_dynamics_db_std": 3.7498729876566053
+        },
+        "sonicmaster": {
+          "ssim": 0.5727748305771192,
+          "kl_x1000": 1.1734002828598022,
+          "stereo": 0.09749183373745154,
+          "small": 0.32481623665837817,
+          "lsd": 13.985623091264117,
+          "mr_stft": 0.9279572117598559,
+          "rms": 0.2786711316309682,
+          "secondary_dynamics_db_std": 3.379648149835063,
+          "pq": 7.484128475189209
+        },
+        "M1": {
+          "ssim": 0.5727748305771192,
+          "kl_x1000": 1.1734002828598022,
+          "stereo": 0.09749183373745154,
+          "small": 0.32481623665837817,
+          "lsd": 13.985623091264117,
+          "mr_stft": 0.9279572117598559,
+          "rms": 0.2786711316309682,
+          "secondary_dynamics_db_std": 3.379648149835063,
+          "pq": 7.484128475189209
+        }
+      },
+      "audio_hashes": {
+        "input": "9b266e3ad04c71e906667074197abc275dee82846e9f740a4588de7d9b582831",
+        "sonicmaster": "3dda0ec473e881515e9c46bd1f454f4caa3dd5cf55333666a82bc7be5d63ac73",
+        "M1": "3dda0ec473e881515e9c46bd1f454f4caa3dd5cf55333666a82bc7be5d63ac73",
+        "clean": "d0ada037e0816ea46c08ae56b292d77c75d9ecec0edc36e45f81773ff9113c0b"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1199064_deg6",
+      "source_id": "1199064",
+      "attributes": [
+        "stereo",
+        "dark"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "width",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 1.5136977434158325,
+        "final_loss": 0.9213536381721497,
+        "converged": true,
+        "seconds": 7.2295645600000285,
+        "parameters": {
+          "gain": 0.5513488054275513,
+          "eq": [
+            1.1336063146591187,
+            1.1457213163375854,
+            1.1434153318405151,
+            0.964490532875061,
+            -0.7889760732650757,
+            -1.7770229578018188
+          ],
+          "width": 0.31994712352752686
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9406279719352285,
+          "kl_x1000": 3.0412893295288086,
+          "stereo": 0.2925665237907823,
+          "dark": 0.12413354982245745,
+          "lsd": 6.815809340638642,
+          "mr_stft": 0.6013515307666738,
+          "rms": 0.12847130848814106,
+          "secondary_dynamics_db_std": 3.045328784652821
+        },
+        "sonicmaster": {
+          "ssim": 0.664232014258616,
+          "kl_x1000": 0.48799848556518555,
+          "stereo": 0.09527494459522048,
+          "dark": 0.009253153018438574,
+          "lsd": 15.338304937334355,
+          "mr_stft": 0.8880560895865967,
+          "rms": 0.2887439961617456,
+          "secondary_dynamics_db_std": 2.9424742267097237,
+          "pq": 7.810281753540039
+        },
+        "M1": {
+          "ssim": 0.9543454176139934,
+          "kl_x1000": 1.5123958587646484,
+          "stereo": 0.2925665237907823,
+          "dark": 0.06927593552627832,
+          "lsd": 8.700436811335953,
+          "mr_stft": 0.5320160999839517,
+          "rms": 0.24485119262475918,
+          "secondary_dynamics_db_std": 3.034910517255973,
+          "pq": 8.054630279541016
+        }
+      },
+      "audio_hashes": {
+        "input": "40078bb7d709e411d0f3cac19e6c8ce02aaeae34b11d80a93b9f05c59bb509e1",
+        "sonicmaster": "7533c9e1ea14e746cd0024d9d954784855670e2e629106521397986347569b85",
+        "M1": "31adcbc4e493e36991724d6ead3d9beda95718729a4eee6f0a61b17c37f71112",
+        "clean": "d0ada037e0816ea46c08ae56b292d77c75d9ecec0edc36e45f81773ff9113c0b"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1199064_deg7",
+      "source_id": "1199064",
+      "attributes": [
+        "real",
+        "mic",
+        "volume"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011606292000010399,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.5281549245407494,
+          "kl_x1000": 5.665624618530273,
+          "real": 0.6175556271551639,
+          "mic": 0.10640325552144725,
+          "volume": 0.2648569962500641,
+          "lsd": 32.656431613867426,
+          "mr_stft": 2.0637195842765013,
+          "rms": 0.007603450045264898,
+          "secondary_dynamics_db_std": 3.2906711424149124
+        },
+        "sonicmaster": {
+          "ssim": 0.5284749212374839,
+          "kl_x1000": 1.2239478826522827,
+          "real": 0.3782289980815169,
+          "mic": 0.002047448971013832,
+          "volume": 0.07496235525530898,
+          "lsd": 18.671879084741796,
+          "mr_stft": 1.1746368503807598,
+          "rms": 0.36307514193747437,
+          "secondary_dynamics_db_std": 2.6991765510991415,
+          "pq": 7.479753017425537
+        },
+        "M1": {
+          "ssim": 0.5284749212374839,
+          "kl_x1000": 1.2239478826522827,
+          "real": 0.3782289980815169,
+          "mic": 0.002047448971013832,
+          "volume": 0.07496235525530898,
+          "lsd": 18.671879084741796,
+          "mr_stft": 1.1746368503807598,
+          "rms": 0.36307514193747437,
+          "secondary_dynamics_db_std": 2.6991765510991415,
+          "pq": 7.479753017425537
+        }
+      },
+      "audio_hashes": {
+        "input": "ae1bca3af218e5712026556a95e7ecfa7ddcfbb7270523ad3926d76a4a6ca41e",
+        "sonicmaster": "493485ccf28b2d12bf81659a202417a9c53cd9206616903a79fa13e6d7f2b5b1",
+        "M1": "493485ccf28b2d12bf81659a202417a9c53cd9206616903a79fa13e6d7f2b5b1",
+        "clean": "d0ada037e0816ea46c08ae56b292d77c75d9ecec0edc36e45f81773ff9113c0b"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1576522_deg1",
+      "source_id": "1576522",
+      "attributes": [
+        "stereo"
+      ],
+      "fit": {
+        "route": [
+          "width",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.901941180229187,
+        "final_loss": 0.826484739780426,
+        "converged": true,
+        "seconds": 4.975824769999974,
+        "parameters": {
+          "gain": 0.13655605912208557,
+          "width": 1.2592273950576782
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9999999632488935,
+          "kl_x1000": -4.030202399007976e-05,
+          "stereo": 0.2664374088029734,
+          "lsd": 7.152949875433777,
+          "mr_stft": 0.3931398301366617,
+          "rms": 0.313870752773044,
+          "secondary_dynamics_db_std": 2.8471463302566824
+        },
+        "sonicmaster": {
+          "ssim": 0.690999220263786,
+          "kl_x1000": 0.322497695684433,
+          "stereo": 0.05968632767153326,
+          "lsd": 15.570875238024726,
+          "mr_stft": 0.8717150140433502,
+          "rms": 0.36449878990814993,
+          "secondary_dynamics_db_std": 2.7383494474590475,
+          "pq": 8.035801887512207
+        },
+        "M1": {
+          "ssim": 0.9999999325992233,
+          "kl_x1000": 2.73697169177467e-05,
+          "stereo": 0.2664374088029734,
+          "lsd": 7.21956578934895,
+          "mr_stft": 0.3524482401088364,
+          "rms": 0.3597960433168317,
+          "secondary_dynamics_db_std": 2.8471456756457694,
+          "pq": 8.060349464416504
+        }
+      },
+      "audio_hashes": {
+        "input": "422fbae0aa8d58f8e85d8b168dabc5957c0b5a21137162474151e90ce98cfe17",
+        "sonicmaster": "76a0afc27990cb628aaec795d1d11a6997670cc0153f9f716451955e1030670b",
+        "M1": "33eac1ce41be0499dab32bf22d99f6e78305d2eba78137e724869604b5490a43",
+        "clean": "efafd764b65551b4702e0560505f57acc229a4c9cceadd2b8e3a6286822aec79"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1576522_deg2",
+      "source_id": "1576522",
+      "attributes": [
+        "clip"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011215424000056373,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.7671081387645492,
+          "kl_x1000": 0.8533053398132324,
+          "clip": 0.0066442542679281315,
+          "lsd": 31.365820651372918,
+          "mr_stft": 1.8987957713217967,
+          "rms": 0.7551505625548435,
+          "secondary_dynamics_db_std": 1.4393957613232125
+        },
+        "sonicmaster": {
+          "ssim": 0.640666421427075,
+          "kl_x1000": 0.5001662969589233,
+          "clip": 6.471148002228437e-06,
+          "lsd": 14.651070561019582,
+          "mr_stft": 0.8281730909145127,
+          "rms": 0.3189085177577263,
+          "secondary_dynamics_db_std": 2.9312241238808276,
+          "pq": 8.034469604492188
+        },
+        "M1": {
+          "ssim": 0.640666421427075,
+          "kl_x1000": 0.5001662969589233,
+          "clip": 6.471148002228437e-06,
+          "lsd": 14.651070561019582,
+          "mr_stft": 0.8281730909145127,
+          "rms": 0.3189085177577263,
+          "secondary_dynamics_db_std": 2.9312241238808276,
+          "pq": 8.034469604492188
+        }
+      },
+      "audio_hashes": {
+        "input": "c8134c0beeb87591871954c26a8e68f4cb75276944c82aa7c475e8aaf54f7147",
+        "sonicmaster": "0373a66a8f08a611f1c830c56bf5c83007aace39bac8f903f599ec0378d4ac05",
+        "M1": "0373a66a8f08a611f1c830c56bf5c83007aace39bac8f903f599ec0378d4ac05",
+        "clean": "efafd764b65551b4702e0560505f57acc229a4c9cceadd2b8e3a6286822aec79"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1576522_deg3",
+      "source_id": "1576522",
+      "attributes": [
+        "mix"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011174161999974785,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.630977354278087,
+          "kl_x1000": 2.283440589904785,
+          "mix": 0.5460900187078552,
+          "lsd": 17.308206586761845,
+          "mr_stft": 1.1205902616028816,
+          "rms": 0.3615404328625647,
+          "secondary_dynamics_db_std": 1.9415917347637095
+        },
+        "sonicmaster": {
+          "ssim": 0.5945160712630575,
+          "kl_x1000": 0.9744274616241455,
+          "mix": 0.3517108200745978,
+          "lsd": 15.681807038135302,
+          "mr_stft": 0.968192056636909,
+          "rms": 0.36291662206613534,
+          "secondary_dynamics_db_std": 2.7121439668673424,
+          "pq": 7.876211166381836
+        },
+        "M1": {
+          "ssim": 0.5945160712630575,
+          "kl_x1000": 0.9744274616241455,
+          "mix": 0.3517108200745978,
+          "lsd": 15.681807038135302,
+          "mr_stft": 0.968192056636909,
+          "rms": 0.36291662206613534,
+          "secondary_dynamics_db_std": 2.7121439668673424,
+          "pq": 7.876211166381836
+        }
+      },
+      "audio_hashes": {
+        "input": "55ab4369367c01b48057b1f184f937e764e588a45ef8a4de4c7e7e8e3d2043d4",
+        "sonicmaster": "e2b9dae372bfee1fd338622ac1dae3c5aa87cc0709fcb531b3662acf72861c8e",
+        "M1": "e2b9dae372bfee1fd338622ac1dae3c5aa87cc0709fcb531b3662acf72861c8e",
+        "clean": "efafd764b65551b4702e0560505f57acc229a4c9cceadd2b8e3a6286822aec79"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1576522_deg4",
+      "source_id": "1576522",
+      "attributes": [
+        "real"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.010981119000007311,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6926955841867781,
+          "kl_x1000": 2.520267963409424,
+          "real": 0.45074868735452034,
+          "lsd": 9.964116202068038,
+          "mr_stft": 0.7907794515157466,
+          "rms": 0.1907508473746479,
+          "secondary_dynamics_db_std": 1.6442582631711207
+        },
+        "sonicmaster": {
+          "ssim": 0.6008585253013778,
+          "kl_x1000": 0.701676607131958,
+          "real": 0.31988807783300655,
+          "lsd": 16.59630063758895,
+          "mr_stft": 1.0020058625975825,
+          "rms": 0.38748119402738007,
+          "secondary_dynamics_db_std": 2.5716884462195124,
+          "pq": 7.875527381896973
+        },
+        "M1": {
+          "ssim": 0.6008585253013778,
+          "kl_x1000": 0.701676607131958,
+          "real": 0.31988807783300655,
+          "lsd": 16.59630063758895,
+          "mr_stft": 1.0020058625975825,
+          "rms": 0.38748119402738007,
+          "secondary_dynamics_db_std": 2.5716884462195124,
+          "pq": 7.875527381896973
+        }
+      },
+      "audio_hashes": {
+        "input": "61173bad93b3cb222aba21aa11c11d9d1fc2d96efb8f8ba6e2d645a5f53b2f54",
+        "sonicmaster": "8eee8d21c357490932215b23782e974c50e740fc5966323089bc2d8341377249",
+        "M1": "8eee8d21c357490932215b23782e974c50e740fc5966323089bc2d8341377249",
+        "clean": "efafd764b65551b4702e0560505f57acc229a4c9cceadd2b8e3a6286822aec79"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1576522_deg5",
+      "source_id": "1576522",
+      "attributes": [
+        "real",
+        "comp"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011240098999905968,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.333769706078322,
+          "kl_x1000": 11.233711242675781,
+          "real": 0.6633225964523363,
+          "comp": 0.07706653349656259,
+          "lsd": 20.49711915691235,
+          "mr_stft": 1.4064249721539903,
+          "rms": 0.08371067892886919,
+          "secondary_dynamics_db_std": 2.0572720545456002
+        },
+        "sonicmaster": {
+          "ssim": 0.48151501461420404,
+          "kl_x1000": 1.3535913228988647,
+          "real": 0.49070905496945966,
+          "comp": 0.010004526230498273,
+          "lsd": 15.676812497366926,
+          "mr_stft": 1.050044322716914,
+          "rms": 0.2976826653596891,
+          "secondary_dynamics_db_std": 2.8195911158034317,
+          "pq": 7.193417549133301
+        },
+        "M1": {
+          "ssim": 0.48151501461420404,
+          "kl_x1000": 1.3535913228988647,
+          "real": 0.49070905496945966,
+          "comp": 0.010004526230498273,
+          "lsd": 15.676812497366926,
+          "mr_stft": 1.050044322716914,
+          "rms": 0.2976826653596891,
+          "secondary_dynamics_db_std": 2.8195911158034317,
+          "pq": 7.193417549133301
+        }
+      },
+      "audio_hashes": {
+        "input": "0b15f38eed6c71cd80f8d7fc69f1b8d5c8ab8fab892879e5d608ef95ca6b3a06",
+        "sonicmaster": "d11bfd010ce50405a1206cdbbf92c7ba11b631f38013fe60d9e9030d098b76b6",
+        "M1": "d11bfd010ce50405a1206cdbbf92c7ba11b631f38013fe60d9e9030d098b76b6",
+        "clean": "efafd764b65551b4702e0560505f57acc229a4c9cceadd2b8e3a6286822aec79"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1576522_deg6",
+      "source_id": "1576522",
+      "attributes": [
+        "stereo",
+        "volume"
+      ],
+      "fit": {
+        "route": [
+          "width",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 38.409088134765625,
+        "final_loss": 19.796546936035156,
+        "converged": true,
+        "seconds": 4.888239290000001,
+        "parameters": {
+          "gain": 1.9371973276138306,
+          "width": 1.8342033624649048
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.8792678159082149,
+          "kl_x1000": 3.8787033557891846,
+          "stereo": 0.2664374088029734,
+          "volume": 0.373302511194877,
+          "lsd": 49.657568794363996,
+          "mr_stft": 2.999281927424208,
+          "rms": 0.00037377571561549857,
+          "secondary_dynamics_db_std": 2.84320111318091
+        },
+        "sonicmaster": {
+          "ssim": 0.6685331815653252,
+          "kl_x1000": 0.5479192137718201,
+          "stereo": 0.03918467802569808,
+          "volume": 0.022163914895067582,
+          "lsd": 15.764599843850863,
+          "mr_stft": 0.9149689789893657,
+          "rms": 0.3604748326912749,
+          "secondary_dynamics_db_std": 2.683762751638315,
+          "pq": 8.035881042480469
+        },
+        "M1": {
+          "ssim": 0.8779952008714764,
+          "kl_x1000": 3.8886325359344482,
+          "stereo": 0.2664374088029734,
+          "volume": 0.37108272539704995,
+          "lsd": 36.23841716037341,
+          "mr_stft": 2.4185607017432003,
+          "rms": 0.0025935615134425327,
+          "secondary_dynamics_db_std": 2.849887704378298,
+          "pq": 7.961673259735107
+        }
+      },
+      "audio_hashes": {
+        "input": "bb632d8f9a74233ae39666e7f67e9f215593c30ae50d3a27f33ee0b26917d5fe",
+        "sonicmaster": "63421413c8965920b1f15e48919c2f2acc6e3863e3769103655417d8296f91f4",
+        "M1": "5475fe1dd604b02069f859aa1362f33c9ec12caefa72107a9922714513b12b09",
+        "clean": "efafd764b65551b4702e0560505f57acc229a4c9cceadd2b8e3a6286822aec79"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1576522_deg7",
+      "source_id": "1576522",
+      "attributes": [
+        "bright",
+        "volume",
+        "stereo"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "width",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 10.963078498840332,
+        "final_loss": 2.6562302112579346,
+        "converged": true,
+        "seconds": 7.427653942000006,
+        "parameters": {
+          "gain": 1.8145421743392944,
+          "eq": [
+            1.7605829238891602,
+            1.7927151918411255,
+            1.809126615524292,
+            1.8668867349624634,
+            1.9562128782272339,
+            1.9608920812606812
+          ],
+          "width": 1.7469249963760376
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9166459290461445,
+          "kl_x1000": 3.553112030029297,
+          "bright": 0.007744847574394276,
+          "volume": 0.35556827643843136,
+          "stereo": 0.2664374088029734,
+          "lsd": 31.123777240968806,
+          "mr_stft": 2.0534090540809227,
+          "rms": 0.0181080104720611,
+          "secondary_dynamics_db_std": 2.919322508225421
+        },
+        "sonicmaster": {
+          "ssim": 0.6775968800234414,
+          "kl_x1000": 0.6687530279159546,
+          "bright": 0.004289854743438751,
+          "volume": 0.03729166915094001,
+          "stereo": 0.022636803297995278,
+          "lsd": 18.413438532561926,
+          "mr_stft": 1.0113084173322686,
+          "rms": 0.4230053734271127,
+          "secondary_dynamics_db_std": 2.5285034877705996,
+          "pq": 7.989997863769531
+        },
+        "M1": {
+          "ssim": 0.9222316431919044,
+          "kl_x1000": 3.8185412883758545,
+          "bright": 0.007644131180493241,
+          "volume": 0.23171656981664132,
+          "stereo": 0.2664374088029734,
+          "lsd": 17.985588789530592,
+          "mr_stft": 1.2637425659635946,
+          "rms": 0.14195971709385116,
+          "secondary_dynamics_db_std": 2.7695188312973986,
+          "pq": 8.082321166992188
+        }
+      },
+      "audio_hashes": {
+        "input": "996fc835e1fc2599d18033c69ee0f25185957c2f455fa42c8ba263836187da00",
+        "sonicmaster": "91d37c17882d0b04f10b412980900ad10148c17ee348016ea0544550cefe56e9",
+        "M1": "391e2b538251053500ff8aeab5765c12095025afc1d7cb0e893ba991248ec9f0",
+        "clean": "efafd764b65551b4702e0560505f57acc229a4c9cceadd2b8e3a6286822aec79"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1711809_deg1",
+      "source_id": "1711809",
+      "attributes": [
+        "xband"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 1.5088540315628052,
+        "final_loss": 0.9826182723045349,
+        "converged": true,
+        "seconds": 6.9406328009999925,
+        "parameters": {
+          "gain": 0.5664586424827576,
+          "eq": [
+            -0.7928650379180908,
+            -0.7636367082595825,
+            -0.6170001029968262,
+            0.8723663091659546,
+            1.8528393507003784,
+            1.6900757551193237
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9445074845836475,
+          "kl_x1000": 5.98956823348999,
+          "xband": 0.002516594669209282,
+          "lsd": 9.478186059194883,
+          "mr_stft": 0.5891197618073712,
+          "rms": 0.2263112304070907,
+          "secondary_dynamics_db_std": 4.859661069559113
+        },
+        "sonicmaster": {
+          "ssim": 0.5594018780055257,
+          "kl_x1000": 0.3692585527896881,
+          "xband": 0.0008851334366125618,
+          "lsd": 16.250664906153403,
+          "mr_stft": 0.8959606351264604,
+          "rms": 0.3249551944285359,
+          "secondary_dynamics_db_std": 4.439213154434104,
+          "pq": 8.266789436340332
+        },
+        "M1": {
+          "ssim": 0.9620552151650049,
+          "kl_x1000": 4.517382621765137,
+          "xband": 0.0020565833638367392,
+          "lsd": 11.879940621359498,
+          "mr_stft": 0.6861489434970874,
+          "rms": 0.3672106349258215,
+          "secondary_dynamics_db_std": 4.633226068436825,
+          "pq": 8.165667533874512
+        }
+      },
+      "audio_hashes": {
+        "input": "540f1db73040accbf8553c35d8965eb9f08dd1b4c7a7cff82f5db6c36ac73ce8",
+        "sonicmaster": "a1f1a5c9945f428cbd93235dca4b93969e76ff7d614e31ead21043bb06f2726a",
+        "M1": "2b340d4a3b5e8bb2e3f7ca4312581a97350ee283085f017361e0058f44c71570",
+        "clean": "1f3725b5a77e374a5cbad305bbc3300ab2e0dc77221dfe2c16ece5d9ebb5ae2a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1711809_deg2",
+      "source_id": "1711809",
+      "attributes": [
+        "stereo"
+      ],
+      "fit": {
+        "route": [
+          "width",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.9191664457321167,
+        "final_loss": 0.8503465056419373,
+        "converged": true,
+        "seconds": 4.88822221800001,
+        "parameters": {
+          "gain": 0.2087661772966385,
+          "width": 0.38132524490356445
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9999999742668828,
+          "kl_x1000": -0.00010286558244843036,
+          "stereo": 0.25022730150851313,
+          "lsd": 7.592615586126133,
+          "mr_stft": 0.36618469190758174,
+          "rms": 0.2616708565189301,
+          "secondary_dynamics_db_std": 5.017350277321239
+        },
+        "sonicmaster": {
+          "ssim": 0.594786041921411,
+          "kl_x1000": 0.2506650388240814,
+          "stereo": 0.022943372491832953,
+          "lsd": 14.951959245527242,
+          "mr_stft": 0.8103284342695711,
+          "rms": 0.29834826022010646,
+          "secondary_dynamics_db_std": 4.529763166099368,
+          "pq": 8.309737205505371
+        },
+        "M1": {
+          "ssim": 0.9932682860279829,
+          "kl_x1000": 0.0009381583658978343,
+          "stereo": 0.25022730150851313,
+          "lsd": 9.895442045397226,
+          "mr_stft": 0.5024611852982973,
+          "rms": 0.3220864821189605,
+          "secondary_dynamics_db_std": 5.01328165687569,
+          "pq": 8.250572204589844
+        }
+      },
+      "audio_hashes": {
+        "input": "422206d43cc9ac81aab9cc159ea3ad19eab86ebea5e5b78b8cde540e02c52691",
+        "sonicmaster": "c37c12be59c2327c95ca996e5fd070e581c5b6208138222a1f64bcda8776801b",
+        "M1": "7a3703f261f72842de42e0788638b7d4cf825627a927fc9af1c8a959f410c1ff",
+        "clean": "1f3725b5a77e374a5cbad305bbc3300ab2e0dc77221dfe2c16ece5d9ebb5ae2a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1711809_deg3",
+      "source_id": "1711809",
+      "attributes": [
+        "real"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.01160064499993041,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6249298891584845,
+          "kl_x1000": 5.189661979675293,
+          "real": 0.4359840225291742,
+          "lsd": 13.793367655668748,
+          "mr_stft": 0.9557144613585479,
+          "rms": 0.2119080580306291,
+          "secondary_dynamics_db_std": 3.2075639244469607
+        },
+        "sonicmaster": {
+          "ssim": 0.5336923910933529,
+          "kl_x1000": 0.37408530712127686,
+          "real": 0.31410063985168657,
+          "lsd": 16.216925679865795,
+          "mr_stft": 0.9691769876380923,
+          "rms": 0.33889456718445593,
+          "secondary_dynamics_db_std": 3.9294492365757248,
+          "pq": 8.144575119018555
+        },
+        "M1": {
+          "ssim": 0.5336923910933529,
+          "kl_x1000": 0.37408530712127686,
+          "real": 0.31410063985168657,
+          "lsd": 16.216925679865795,
+          "mr_stft": 0.9691769876380923,
+          "rms": 0.33889456718445593,
+          "secondary_dynamics_db_std": 3.9294492365757248,
+          "pq": 8.144575119018555
+        }
+      },
+      "audio_hashes": {
+        "input": "f1156e2f07e990835820a3578fffc94e8fd83043d8b84c1dc816c3cdbf60e747",
+        "sonicmaster": "86718e9c74269f141e9258424fd78ad91b455924b207e7702143e5285a29feb5",
+        "M1": "86718e9c74269f141e9258424fd78ad91b455924b207e7702143e5285a29feb5",
+        "clean": "1f3725b5a77e374a5cbad305bbc3300ab2e0dc77221dfe2c16ece5d9ebb5ae2a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1711809_deg4",
+      "source_id": "1711809",
+      "attributes": [
+        "boom"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 1.401171326637268,
+        "final_loss": 0.8255859613418579,
+        "converged": true,
+        "seconds": 7.0194082430000435,
+        "parameters": {
+          "gain": 0.524400532245636,
+          "eq": [
+            1.6053818464279175,
+            1.2401524782180786,
+            0.7082124352455139,
+            0.18213185667991638,
+            -0.33778300881385803,
+            -0.47080349922180176
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9308715985530992,
+          "kl_x1000": 9.526270866394043,
+          "boom": 0.6695282510945575,
+          "lsd": 4.166175562892475,
+          "mr_stft": 0.5508344671468787,
+          "rms": 0.10009549722800744,
+          "secondary_dynamics_db_std": 3.6101264664185524
+        },
+        "sonicmaster": {
+          "ssim": 0.5730774788200222,
+          "kl_x1000": 0.3108855187892914,
+          "boom": 0.01845089480221096,
+          "lsd": 14.4810789527813,
+          "mr_stft": 0.8329254348577209,
+          "rms": 0.2712176848291143,
+          "secondary_dynamics_db_std": 4.5200125965768905,
+          "pq": 8.276330947875977
+        },
+        "M1": {
+          "ssim": 0.9330520784839336,
+          "kl_x1000": 7.512478351593018,
+          "boom": 0.6370433016720947,
+          "lsd": 8.0146800130262,
+          "mr_stft": 0.6653328462503485,
+          "rms": 0.1849960796162104,
+          "secondary_dynamics_db_std": 3.6423286087981905,
+          "pq": 8.166175842285156
+        }
+      },
+      "audio_hashes": {
+        "input": "ac3ea7c36a6d429bccc8c33f9085a5a8d0afefa87428c5bb2ff1c857b880cca3",
+        "sonicmaster": "636f71a53e062acf5fa6b416d75de63e9a05f8301aeb860abcf3faab1be97d1b",
+        "M1": "5bd6588190f8fbce18f08491f72286b1f5ce59f53e4334f224a50944b0f3f384",
+        "clean": "1f3725b5a77e374a5cbad305bbc3300ab2e0dc77221dfe2c16ece5d9ebb5ae2a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1711809_deg5",
+      "source_id": "1711809",
+      "attributes": [
+        "small",
+        "comp"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011006968000060624,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6537720164692882,
+          "kl_x1000": 3.124697685241699,
+          "small": 0.662729292988718,
+          "comp": 0.08074700428651693,
+          "lsd": 14.356305273081365,
+          "mr_stft": 1.115199765685886,
+          "rms": 0.05913810994716036,
+          "secondary_dynamics_db_std": 3.76113500655907
+        },
+        "sonicmaster": {
+          "ssim": 0.5187828409602742,
+          "kl_x1000": 0.6556641459465027,
+          "small": 0.375556544916331,
+          "comp": 0.01680572429585145,
+          "lsd": 16.234668595052245,
+          "mr_stft": 0.984342484380729,
+          "rms": 0.31296381908002907,
+          "secondary_dynamics_db_std": 4.720397191042751,
+          "pq": 8.248897552490234
+        },
+        "M1": {
+          "ssim": 0.5187828409602742,
+          "kl_x1000": 0.6556641459465027,
+          "small": 0.375556544916331,
+          "comp": 0.01680572429585145,
+          "lsd": 16.234668595052245,
+          "mr_stft": 0.984342484380729,
+          "rms": 0.31296381908002907,
+          "secondary_dynamics_db_std": 4.720397191042751,
+          "pq": 8.248897552490234
+        }
+      },
+      "audio_hashes": {
+        "input": "b0acba13d50b89993c8686b2949fb8b8d2d604fe665719580269b697ed42711d",
+        "sonicmaster": "c8b7442eb734468c90d2ecfcb7a06eceb03bdfc6d5cd8bf08462c3ce74953707",
+        "M1": "c8b7442eb734468c90d2ecfcb7a06eceb03bdfc6d5cd8bf08462c3ce74953707",
+        "clean": "1f3725b5a77e374a5cbad305bbc3300ab2e0dc77221dfe2c16ece5d9ebb5ae2a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1711809_deg6",
+      "source_id": "1711809",
+      "attributes": [
+        "vocal",
+        "clip"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011310976999993727,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.7411171775032709,
+          "kl_x1000": 13.818394660949707,
+          "vocal": 0.05920934003287101,
+          "clip": 0.0011437826639067563,
+          "lsd": 28.25565608002888,
+          "mr_stft": 1.817856651533712,
+          "rms": 0.6011852985261104,
+          "secondary_dynamics_db_std": 4.907253547833629
+        },
+        "sonicmaster": {
+          "ssim": 0.5020537326387436,
+          "kl_x1000": 0.5772779583930969,
+          "vocal": 0.0009625246873532084,
+          "clip": 7.399057000129008e-05,
+          "lsd": 13.563038704318503,
+          "mr_stft": 0.7723150469393465,
+          "rms": 0.21291463625027368,
+          "secondary_dynamics_db_std": 4.699768975218799,
+          "pq": 8.28580379486084
+        },
+        "M1": {
+          "ssim": 0.5020537326387436,
+          "kl_x1000": 0.5772779583930969,
+          "vocal": 0.0009625246873532084,
+          "clip": 7.399057000129008e-05,
+          "lsd": 13.563038704318503,
+          "mr_stft": 0.7723150469393465,
+          "rms": 0.21291463625027368,
+          "secondary_dynamics_db_std": 4.699768975218799,
+          "pq": 8.28580379486084
+        }
+      },
+      "audio_hashes": {
+        "input": "0edf9eb17379d4e1ba7fd555e10a4b398ea320e257b4f1aad1ca0f7c42a358ef",
+        "sonicmaster": "fc333b655fbd9fe65f4a5add90261a44abaa38cd53c659cc5384220e89e622fd",
+        "M1": "fc333b655fbd9fe65f4a5add90261a44abaa38cd53c659cc5384220e89e622fd",
+        "clean": "1f3725b5a77e374a5cbad305bbc3300ab2e0dc77221dfe2c16ece5d9ebb5ae2a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1711809_deg7",
+      "source_id": "1711809",
+      "attributes": [
+        "stereo",
+        "mix",
+        "mud"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.010896123999941665,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6789078596884134,
+          "kl_x1000": 8.707992553710938,
+          "stereo": 0.25022730150851313,
+          "mix": 0.9492335420523096,
+          "mud": 0.715603355308134,
+          "lsd": 13.230078668229162,
+          "mr_stft": 0.964666076801326,
+          "rms": 0.24815981930719253,
+          "secondary_dynamics_db_std": 4.915801368650901
+        },
+        "sonicmaster": {
+          "ssim": 0.5313117035142234,
+          "kl_x1000": 0.7049732208251953,
+          "stereo": 0.06580744484384202,
+          "mix": 0.35749328563901245,
+          "mud": 0.0014556908521572882,
+          "lsd": 18.375350478145954,
+          "mr_stft": 1.1019389965069777,
+          "rms": 0.3829905288754535,
+          "secondary_dynamics_db_std": 5.848902044392431,
+          "pq": 8.269590377807617
+        },
+        "M1": {
+          "ssim": 0.5313117035142234,
+          "kl_x1000": 0.7049732208251953,
+          "stereo": 0.06580744484384202,
+          "mix": 0.35749328563901245,
+          "mud": 0.0014556908521572882,
+          "lsd": 18.375350478145954,
+          "mr_stft": 1.1019389965069777,
+          "rms": 0.3829905288754535,
+          "secondary_dynamics_db_std": 5.848902044392431,
+          "pq": 8.269590377807617
+        }
+      },
+      "audio_hashes": {
+        "input": "64a4c10705f9efe20365fa629e08d4a62fe6680a9ec7d72a8bdd0a064542b4be",
+        "sonicmaster": "330272755a02956383d27c5788bdbf450564e812cd869202c48515c384a6636d",
+        "M1": "330272755a02956383d27c5788bdbf450564e812cd869202c48515c384a6636d",
+        "clean": "1f3725b5a77e374a5cbad305bbc3300ab2e0dc77221dfe2c16ece5d9ebb5ae2a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1439558_deg1",
+      "source_id": "1439558",
+      "attributes": [
+        "comp"
+      ],
+      "fit": {
+        "route": [
+          "dynamics",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.5214638710021973,
+        "final_loss": 0.5074652433395386,
+        "converged": true,
+        "seconds": 5.114760034000028,
+        "parameters": {
+          "gain": -0.15738444030284882,
+          "threshold": -23.62246322631836,
+          "slope": 0.09164758026599884
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9406325642669464,
+          "kl_x1000": 0.323566734790802,
+          "comp": 0.0219852031447658,
+          "lsd": 4.855054325233341,
+          "mr_stft": 0.42412134098700577,
+          "rms": 0.08711424036869306,
+          "secondary_dynamics_db_std": 5.014031050234307
+        },
+        "sonicmaster": {
+          "ssim": 0.6507938294220489,
+          "kl_x1000": 0.21698081493377686,
+          "comp": 0.012086099471000769,
+          "lsd": 12.059305589631645,
+          "mr_stft": 0.7040109555301872,
+          "rms": 0.09598862846099729,
+          "secondary_dynamics_db_std": 5.641130401464332,
+          "pq": 8.158634185791016
+        },
+        "M1": {
+          "ssim": 0.9467899079042864,
+          "kl_x1000": 0.13250423967838287,
+          "comp": 0.02193514380930748,
+          "lsd": 5.59038498691265,
+          "mr_stft": 0.4586428751958962,
+          "rms": 0.08182043348648928,
+          "secondary_dynamics_db_std": 5.339830975269614,
+          "pq": 8.247209548950195
+        }
+      },
+      "audio_hashes": {
+        "input": "751630660a745a7498b9bb49332b8438c8beb58e69f8548255f942ce2eb9c1d0",
+        "sonicmaster": "774703234e3987555572fece885b16b3941a870e8304ab104c4f8e3840281827",
+        "M1": "e69842a36f9645bec5ba1d76756749d2923db6a4af0490d9131470f961c570f1",
+        "clean": "1b825383ab0cc3d9922369a19885e915835aa64bc13774aa41042ef5f5f1df4a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1439558_deg2",
+      "source_id": "1439558",
+      "attributes": [
+        "xband"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.9728320240974426,
+        "final_loss": 0.8866734504699707,
+        "converged": true,
+        "seconds": 6.722689406999962,
+        "parameters": {
+          "gain": 0.13374833762645721,
+          "eq": [
+            -1.2654777765274048,
+            1.6066386699676514,
+            -1.619381070137024,
+            -1.9160815477371216,
+            1.837653398513794,
+            1.887251853942871
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.8663827911770743,
+          "kl_x1000": 9.333487510681152,
+          "xband": 0.1425907374096903,
+          "lsd": 9.218881355053506,
+          "mr_stft": 0.7395721252222892,
+          "rms": 0.09195681596098644,
+          "secondary_dynamics_db_std": 6.378873300790617
+        },
+        "sonicmaster": {
+          "ssim": 0.6171062015442551,
+          "kl_x1000": 0.5240470767021179,
+          "xband": 0.004348178780385625,
+          "lsd": 12.197090214125826,
+          "mr_stft": 0.7541330672420311,
+          "rms": 0.08751961008310302,
+          "secondary_dynamics_db_std": 5.674093487606661,
+          "pq": 8.052549362182617
+        },
+        "M1": {
+          "ssim": 0.8996530737924313,
+          "kl_x1000": 7.442198276519775,
+          "xband": 0.12233838630880034,
+          "lsd": 8.114473479084745,
+          "mr_stft": 0.6741811348654676,
+          "rms": 0.09465998444060963,
+          "secondary_dynamics_db_std": 6.456387961305761,
+          "pq": 8.159902572631836
+        }
+      },
+      "audio_hashes": {
+        "input": "c8fe4a92e15eae48ddcc09129f38a9f75c10493bdda3bd923085053cddbec72a",
+        "sonicmaster": "5cc0626b66cc09cbdc2c11a53e218c3af80a86d0644ee69e6768efb31cdda01d",
+        "M1": "385e168d7eee2af9bcdff3aeb2ade28b45a9e200165165248a7cce4e333823a2",
+        "clean": "1b825383ab0cc3d9922369a19885e915835aa64bc13774aa41042ef5f5f1df4a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1439558_deg3",
+      "source_id": "1439558",
+      "attributes": [
+        "mic"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 1.9045578241348267,
+        "final_loss": 0.9078168272972107,
+        "converged": true,
+        "seconds": 6.6586881909998965,
+        "parameters": {
+          "gain": 0.8484882712364197,
+          "eq": [
+            1.395601749420166,
+            1.1624733209609985,
+            1.1012822389602661,
+            1.1914407014846802,
+            0.6578819155693054,
+            0.28785982728004456
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.8543056468209177,
+          "kl_x1000": 7.226578712463379,
+          "mic": 0.5904451578665861,
+          "lsd": 8.863401080933961,
+          "mr_stft": 0.8113296753002469,
+          "rms": 0.04319582563165118,
+          "secondary_dynamics_db_std": 5.923067992538726
+        },
+        "sonicmaster": {
+          "ssim": 0.6374698709213528,
+          "kl_x1000": 0.2263222187757492,
+          "mic": 0.0003225424721345904,
+          "lsd": 12.407253976678561,
+          "mr_stft": 0.7409353416468817,
+          "rms": 0.1218284028770193,
+          "secondary_dynamics_db_std": 5.740752324358118,
+          "pq": 8.050670623779297
+        },
+        "M1": {
+          "ssim": 0.8509328353254341,
+          "kl_x1000": 6.877889156341553,
+          "mic": 0.5376328170708884,
+          "lsd": 9.321167731705742,
+          "mr_stft": 0.7617718609270558,
+          "rms": 0.11317169961004096,
+          "secondary_dynamics_db_std": 5.725273390603696,
+          "pq": 8.345108032226562
+        }
+      },
+      "audio_hashes": {
+        "input": "b3e5eed7de9a34726282fcd6ea6e588b55a5b4da5d0cb24930150bc73956e377",
+        "sonicmaster": "72f6528a13cfdabf3b41f430f9256379ef73c85d2d1527e10961e84c940f5335",
+        "M1": "57db7de8e5123c8f35c9af6658ebaf0c7672c0b8f121dbbba7c0a798d793efb5",
+        "clean": "1b825383ab0cc3d9922369a19885e915835aa64bc13774aa41042ef5f5f1df4a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1439558_deg4",
+      "source_id": "1439558",
+      "attributes": [
+        "mix"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011803907999933472,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.662050720880273,
+          "kl_x1000": 2.465219259262085,
+          "mix": 0.5215705645662132,
+          "lsd": 11.919572732830202,
+          "mr_stft": 0.8839451478519763,
+          "rms": 0.0856923734461181,
+          "secondary_dynamics_db_std": 5.000567170890327
+        },
+        "sonicmaster": {
+          "ssim": 0.6030445773440763,
+          "kl_x1000": 1.2557042837142944,
+          "mix": 0.32748206675110986,
+          "lsd": 13.441523993347232,
+          "mr_stft": 0.8755853413967382,
+          "rms": 0.13887727921141438,
+          "secondary_dynamics_db_std": 5.318978295517656,
+          "pq": 7.918572425842285
+        },
+        "M1": {
+          "ssim": 0.6030445773440763,
+          "kl_x1000": 1.2557042837142944,
+          "mix": 0.32748206675110986,
+          "lsd": 13.441523993347232,
+          "mr_stft": 0.8755853413967382,
+          "rms": 0.13887727921141438,
+          "secondary_dynamics_db_std": 5.318978295517656,
+          "pq": 7.918572425842285
+        }
+      },
+      "audio_hashes": {
+        "input": "fe103aa2519bbacad3aaff4e0404e4f24fcf904f8cb3e7f2ea06e4b24400c98a",
+        "sonicmaster": "8ea9dbe39d940e0c971d89384da4f9165205f656b8a12f106c2ea351c97429f5",
+        "M1": "8ea9dbe39d940e0c971d89384da4f9165205f656b8a12f106c2ea351c97429f5",
+        "clean": "1b825383ab0cc3d9922369a19885e915835aa64bc13774aa41042ef5f5f1df4a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1439558_deg5",
+      "source_id": "1439558",
+      "attributes": [
+        "small",
+        "punch"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.01155264699991676,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6061264260335402,
+          "kl_x1000": 2.6277196407318115,
+          "small": 0.44426321831085774,
+          "punch": 0.1768630906808495,
+          "lsd": 16.328034679139257,
+          "mr_stft": 1.0784115595230936,
+          "rms": 0.0912623040062106,
+          "secondary_dynamics_db_std": 4.602099841948538
+        },
+        "sonicmaster": {
+          "ssim": 0.6009993749153693,
+          "kl_x1000": 0.43871161341667175,
+          "small": 0.2581126347868221,
+          "punch": 0.023376796048871995,
+          "lsd": 13.714819501796494,
+          "mr_stft": 0.8940584280720646,
+          "rms": 0.14036856326089156,
+          "secondary_dynamics_db_std": 5.3808249439327875,
+          "pq": 8.160043716430664
+        },
+        "M1": {
+          "ssim": 0.6009993749153693,
+          "kl_x1000": 0.43871161341667175,
+          "small": 0.2581126347868221,
+          "punch": 0.023376796048871995,
+          "lsd": 13.714819501796494,
+          "mr_stft": 0.8940584280720646,
+          "rms": 0.14036856326089156,
+          "secondary_dynamics_db_std": 5.3808249439327875,
+          "pq": 8.160043716430664
+        }
+      },
+      "audio_hashes": {
+        "input": "9e6957706c24b0ef1fd99cfa4646781966ed4b249d7b0e24a6254af1db0ea36a",
+        "sonicmaster": "9f8fa95e23a7c38ffd50ab840b4eb06bd474ce93c7c3c7a82e103cdf20957a73",
+        "M1": "9f8fa95e23a7c38ffd50ab840b4eb06bd474ce93c7c3c7a82e103cdf20957a73",
+        "clean": "1b825383ab0cc3d9922369a19885e915835aa64bc13774aa41042ef5f5f1df4a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1439558_deg6",
+      "source_id": "1439558",
+      "attributes": [
+        "comp",
+        "mud"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "dynamics",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 1.278132677078247,
+        "final_loss": 1.070172905921936,
+        "converged": true,
+        "seconds": 7.053112451000061,
+        "parameters": {
+          "gain": 0.4580979347229004,
+          "eq": [
+            0.8898996114730835,
+            -0.9218820333480835,
+            0.2785498797893524,
+            1.3101943731307983,
+            1.4117648601531982,
+            1.2667198181152344
+          ],
+          "threshold": -23.484134674072266,
+          "slope": -0.27444756031036377
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.8608369309186147,
+          "kl_x1000": 2.1412243843078613,
+          "comp": 0.02818212938058918,
+          "mud": 0.5761618627998003,
+          "lsd": 8.155320543281398,
+          "mr_stft": 0.7722922934714452,
+          "rms": 0.06784740397726725,
+          "secondary_dynamics_db_std": 5.6884925349231725
+        },
+        "sonicmaster": {
+          "ssim": 0.6196581878915404,
+          "kl_x1000": 0.33697426319122314,
+          "comp": 0.005691591560469361,
+          "mud": 0.010839170144877425,
+          "lsd": 12.342795736884835,
+          "mr_stft": 0.7639297085611174,
+          "rms": 0.1110084193928459,
+          "secondary_dynamics_db_std": 6.870555049249138,
+          "pq": 8.004722595214844
+        },
+        "M1": {
+          "ssim": 0.8785301257934598,
+          "kl_x1000": 2.3069753646850586,
+          "comp": 0.02155042930859198,
+          "mud": 0.5075152430906528,
+          "lsd": 7.496511162920746,
+          "mr_stft": 0.6896405049407607,
+          "rms": 0.09132363305209895,
+          "secondary_dynamics_db_std": 5.129700834958899,
+          "pq": 7.822793006896973
+        }
+      },
+      "audio_hashes": {
+        "input": "ce96d594eeda731e30ab988dfbbd61e8ba506662ffcec857e50d5323acce4da0",
+        "sonicmaster": "2ef8c9aa1684bc88e3298667cf3ba9f968d959434778debfed0414ab7f4e0898",
+        "M1": "84978021350e1980c13ade0418707e7b377f887735b1335ab3b40c43d0b1a320",
+        "clean": "1b825383ab0cc3d9922369a19885e915835aa64bc13774aa41042ef5f5f1df4a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1439558_deg7",
+      "source_id": "1439558",
+      "attributes": [
+        "warm",
+        "real",
+        "clip"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011125355999979547,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6135659714883881,
+          "kl_x1000": 6.999497890472412,
+          "warm": 0.23949096233273082,
+          "real": 0.4275390930779239,
+          "clip": 0.001414612720943202,
+          "lsd": 25.071213902150298,
+          "mr_stft": 2.5933402671673216,
+          "rms": 0.415948703409369,
+          "secondary_dynamics_db_std": 3.887063069042114
+        },
+        "sonicmaster": {
+          "ssim": 0.5746517379694491,
+          "kl_x1000": 0.6278076767921448,
+          "warm": 0.04608308722168264,
+          "real": 0.19985222498895788,
+          "clip": 0.00018330313103595547,
+          "lsd": 14.00834660489014,
+          "mr_stft": 0.9858897403359603,
+          "rms": 0.1716959765808336,
+          "secondary_dynamics_db_std": 5.546389363929922,
+          "pq": 7.771697521209717
+        },
+        "M1": {
+          "ssim": 0.5746517379694491,
+          "kl_x1000": 0.6278076767921448,
+          "warm": 0.04608308722168264,
+          "real": 0.19985222498895788,
+          "clip": 0.00018330313103595547,
+          "lsd": 14.00834660489014,
+          "mr_stft": 0.9858897403359603,
+          "rms": 0.1716959765808336,
+          "secondary_dynamics_db_std": 5.546389363929922,
+          "pq": 7.771697521209717
+        }
+      },
+      "audio_hashes": {
+        "input": "4479af3bbae0fe9c59317c778652e1a128a934416dbd92cf67e29c2bbd22ec07",
+        "sonicmaster": "5fca42f0e5b51cc4da53203ac37a9366f2d36ee1102f4985954a244df24456c9",
+        "M1": "5fca42f0e5b51cc4da53203ac37a9366f2d36ee1102f4985954a244df24456c9",
+        "clean": "1b825383ab0cc3d9922369a19885e915835aa64bc13774aa41042ef5f5f1df4a"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1915854_deg1",
+      "source_id": "1915854",
+      "attributes": [
+        "comp"
+      ],
+      "fit": {
+        "route": [
+          "dynamics",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.9490094184875488,
+        "final_loss": 0.7211484909057617,
+        "converged": true,
+        "seconds": 4.893152739000016,
+        "parameters": {
+          "gain": 0.4014308452606201,
+          "threshold": -23.746170043945312,
+          "slope": -0.005428027827292681
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9726020227018557,
+          "kl_x1000": 0.8103195428848267,
+          "comp": 0.00909458595060466,
+          "lsd": 4.924343198939353,
+          "mr_stft": 0.4015497953792109,
+          "rms": 0.08742919707477212,
+          "secondary_dynamics_db_std": 3.194329184603676
+        },
+        "sonicmaster": {
+          "ssim": 0.6196485112390637,
+          "kl_x1000": 0.764456570148468,
+          "comp": 0.019877625495626598,
+          "lsd": 13.494012637357393,
+          "mr_stft": 0.8780904531413122,
+          "rms": 0.14983366870390266,
+          "secondary_dynamics_db_std": 4.25319625832159,
+          "pq": 7.213622093200684
+        },
+        "M1": {
+          "ssim": 0.9722062423087795,
+          "kl_x1000": 0.7955717444419861,
+          "comp": 0.005819744839720337,
+          "lsd": 6.149732211016688,
+          "mr_stft": 0.42427152277016944,
+          "rms": 0.12996615769793382,
+          "secondary_dynamics_db_std": 3.1772537232593354,
+          "pq": 7.533720016479492
+        }
+      },
+      "audio_hashes": {
+        "input": "9d5b9d7cc7ebe69b19c3a9218894d4997542af057a3309a456557bd71aedee4f",
+        "sonicmaster": "b631d55d2241b3f4ee26cd5d36442a2baa41882db2a298e216a7a5a5a0322771",
+        "M1": "4081c7919f1db8f4902146c0295304909ef726044e8f580210cebe78ac551898",
+        "clean": "ac006a02a01705c2b11ec1a178f30f27c5090924854fc865f22dd86dbe54547d"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1915854_deg2",
+      "source_id": "1915854",
+      "attributes": [
+        "bright"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.7126345634460449,
+        "final_loss": 0.5270349979400635,
+        "converged": true,
+        "seconds": 6.702772050999897,
+        "parameters": {
+          "gain": 0.28626638650894165,
+          "eq": [
+            -1.746886968612671,
+            -1.607774257659912,
+            -1.6020855903625488,
+            -1.2566858530044556,
+            1.8685688972473145,
+            1.9210885763168335
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9387213894887009,
+          "kl_x1000": 2.1562325954437256,
+          "bright": 0.06675403483464536,
+          "lsd": 7.685752071478036,
+          "mr_stft": 0.4459743444448712,
+          "rms": 0.1090626533307441,
+          "secondary_dynamics_db_std": 3.9177796064682693
+        },
+        "sonicmaster": {
+          "ssim": 0.627403349469194,
+          "kl_x1000": 0.529848039150238,
+          "bright": 0.021529196535403916,
+          "lsd": 12.583635034729205,
+          "mr_stft": 0.7500085101688864,
+          "rms": 0.11839793594846763,
+          "secondary_dynamics_db_std": 4.008858631138999,
+          "pq": 7.081064701080322
+        },
+        "M1": {
+          "ssim": 0.9781906869201624,
+          "kl_x1000": 0.9510073065757751,
+          "bright": 0.049637842186518295,
+          "lsd": 6.192234640036959,
+          "mr_stft": 0.32492430195138516,
+          "rms": 0.11623916902749862,
+          "secondary_dynamics_db_std": 3.7146014675351022,
+          "pq": 7.402712821960449
+        }
+      },
+      "audio_hashes": {
+        "input": "5a4ac99fe39ca79bf1ba30dee4443ff16d0136bd648b6fbb9f2fb845ec53bb54",
+        "sonicmaster": "dbecd57db9e6dd9e2268736eec262232955ba6a783c85640d5b92f59be76acd0",
+        "M1": "04df79657e12c746e9c49d77ab12781f2ee106e8cce58f551b4080a1696604bf",
+        "clean": "ac006a02a01705c2b11ec1a178f30f27c5090924854fc865f22dd86dbe54547d"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1915854_deg3",
+      "source_id": "1915854",
+      "attributes": [
+        "airy"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.6750779747962952,
+        "final_loss": 0.5640779137611389,
+        "converged": true,
+        "seconds": 6.69745591800006,
+        "parameters": {
+          "gain": 0.21783916652202606,
+          "eq": [
+            -1.49564790725708,
+            -1.3775525093078613,
+            -1.3778071403503418,
+            -1.43912935256958,
+            1.5294764041900635,
+            1.9100348949432373
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9603473530598216,
+          "kl_x1000": 0.917410135269165,
+          "airy": 0.018533748823967956,
+          "lsd": 6.142925681495366,
+          "mr_stft": 0.3053703480693713,
+          "rms": 0.11133196230148339,
+          "secondary_dynamics_db_std": 3.7677544020369074
+        },
+        "sonicmaster": {
+          "ssim": 0.631184351694519,
+          "kl_x1000": 0.5734874606132507,
+          "airy": 0.0018213873058146625,
+          "lsd": 12.922686070593999,
+          "mr_stft": 0.7637294167052303,
+          "rms": 0.12047579757383413,
+          "secondary_dynamics_db_std": 4.002120835864315,
+          "pq": 7.112793445587158
+        },
+        "M1": {
+          "ssim": 0.9849326287404702,
+          "kl_x1000": 0.5940818786621094,
+          "airy": 0.011662883211929318,
+          "lsd": 5.654938363047432,
+          "mr_stft": 0.26186268990840883,
+          "rms": 0.1152810747977695,
+          "secondary_dynamics_db_std": 3.6743210856144293,
+          "pq": 7.400293827056885
+        }
+      },
+      "audio_hashes": {
+        "input": "73e5440fad84bad97a95fcc224ccd33e4265a7e0b9dda53874af8333826a7199",
+        "sonicmaster": "0560127635db02a56cc9fe2f556eff66c5c43dea13ed1f8661338b495ffc6758",
+        "M1": "161ea00f5a9e37879bceecd2ee718069fc9e7bb03f3f8a4f89fbbbea6871e752",
+        "clean": "ac006a02a01705c2b11ec1a178f30f27c5090924854fc865f22dd86dbe54547d"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1915854_deg4",
+      "source_id": "1915854",
+      "attributes": [
+        "small"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.010920268000063516,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6277123777359443,
+          "kl_x1000": 1.537538766860962,
+          "small": 0.35085072682073126,
+          "lsd": 11.579918857156597,
+          "mr_stft": 0.8545822617892345,
+          "rms": 0.12779656029546382,
+          "secondary_dynamics_db_std": 3.167078936325561
+        },
+        "sonicmaster": {
+          "ssim": 0.5477909697136745,
+          "kl_x1000": 1.5235660076141357,
+          "small": 0.28668192664894276,
+          "lsd": 13.210036501445806,
+          "mr_stft": 0.9015293712626563,
+          "rms": 0.1318954121597341,
+          "secondary_dynamics_db_std": 3.7817883606832385,
+          "pq": 6.382395267486572
+        },
+        "M1": {
+          "ssim": 0.5477909697136745,
+          "kl_x1000": 1.5235660076141357,
+          "small": 0.28668192664894276,
+          "lsd": 13.210036501445806,
+          "mr_stft": 0.9015293712626563,
+          "rms": 0.1318954121597341,
+          "secondary_dynamics_db_std": 3.7817883606832385,
+          "pq": 6.382395267486572
+        }
+      },
+      "audio_hashes": {
+        "input": "cfd6caef75ac99c1345200fe5afcacef4d5d47e69fdb54c2f8fd01cba8f21337",
+        "sonicmaster": "59ba1d6cdeff920544952327f6474aa2d4fc1d1679b54f70275d10db6f192c4b",
+        "M1": "59ba1d6cdeff920544952327f6474aa2d4fc1d1679b54f70275d10db6f192c4b",
+        "clean": "ac006a02a01705c2b11ec1a178f30f27c5090924854fc865f22dd86dbe54547d"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1915854_deg5",
+      "source_id": "1915854",
+      "attributes": [
+        "real",
+        "clip"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011477548000016213,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.4539174113711399,
+          "kl_x1000": 7.236008644104004,
+          "real": 0.34324364873466445,
+          "clip": 0.0002783448113060493,
+          "lsd": 31.616611968858518,
+          "mr_stft": 3.426221297992484,
+          "rms": 0.5276194174344878,
+          "secondary_dynamics_db_std": 1.7738177532358164
+        },
+        "sonicmaster": {
+          "ssim": 0.4704184586013428,
+          "kl_x1000": 1.0955098867416382,
+          "real": 0.26379940578803057,
+          "clip": 5.710470265544443e-05,
+          "lsd": 17.69125856636114,
+          "mr_stft": 1.4657436646607778,
+          "rms": 0.22456428160705186,
+          "secondary_dynamics_db_std": 3.6125182942279794,
+          "pq": 6.992701530456543
+        },
+        "M1": {
+          "ssim": 0.4704184586013428,
+          "kl_x1000": 1.0955098867416382,
+          "real": 0.26379940578803057,
+          "clip": 5.710470265544443e-05,
+          "lsd": 17.69125856636114,
+          "mr_stft": 1.4657436646607778,
+          "rms": 0.22456428160705186,
+          "secondary_dynamics_db_std": 3.6125182942279794,
+          "pq": 6.992701530456543
+        }
+      },
+      "audio_hashes": {
+        "input": "9c1fd022f690ca1dcdb10bed215332186fb855af1393c5156fc6792775a3f560",
+        "sonicmaster": "3202a86092eeb1ce3ead895bbc0c1be3229c8b4e6c142bc062c4403fd7a4978a",
+        "M1": "3202a86092eeb1ce3ead895bbc0c1be3229c8b4e6c142bc062c4403fd7a4978a",
+        "clean": "ac006a02a01705c2b11ec1a178f30f27c5090924854fc865f22dd86dbe54547d"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1915854_deg6",
+      "source_id": "1915854",
+      "attributes": [
+        "bright",
+        "comp"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "dynamics",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.9998984932899475,
+        "final_loss": 0.7134647369384766,
+        "converged": true,
+        "seconds": 7.204510821999975,
+        "parameters": {
+          "gain": 0.48779526352882385,
+          "eq": [
+            -0.9076504707336426,
+            -0.7716541886329651,
+            -0.736270546913147,
+            -0.6839452385902405,
+            1.6632705926895142,
+            1.8063862323760986
+          ],
+          "threshold": -23.68534278869629,
+          "slope": -0.1238822489976883
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9069898896129212,
+          "kl_x1000": 1.704604148864746,
+          "bright": 0.06312409550555671,
+          "comp": 0.0059865167683793435,
+          "lsd": 7.89743556443963,
+          "mr_stft": 0.5671156424724915,
+          "rms": 0.08980547200326108,
+          "secondary_dynamics_db_std": 3.481033335226106
+        },
+        "sonicmaster": {
+          "ssim": 0.6224349353327795,
+          "kl_x1000": 0.6686639785766602,
+          "bright": 0.01250648494211945,
+          "comp": 0.013136763705987854,
+          "lsd": 12.958875606967714,
+          "mr_stft": 0.8057347749319926,
+          "rms": 0.1329647284484214,
+          "secondary_dynamics_db_std": 4.259596782822309,
+          "pq": 7.170070171356201
+        },
+        "M1": {
+          "ssim": 0.9501811706888431,
+          "kl_x1000": 0.8009663820266724,
+          "bright": 0.04744072341151792,
+          "comp": 0.0011171359914044637,
+          "lsd": 6.509888592953043,
+          "mr_stft": 0.43212698111496634,
+          "rms": 0.12212517820972468,
+          "secondary_dynamics_db_std": 3.0794192075171294,
+          "pq": 7.498167514801025
+        }
+      },
+      "audio_hashes": {
+        "input": "f717fbaec03b9e2d65d40d059ae5cd9eaaeb9cd5d1a224bba63199e7c146b1d6",
+        "sonicmaster": "45a1b2c8c714c7d3478ea01a41fdac8cad7a9a4e64ef20910ecb191462939afd",
+        "M1": "246da9322375460f061484d70e627e65c3cced3d89e04e86b35ab5ce9c56a5c3",
+        "clean": "ac006a02a01705c2b11ec1a178f30f27c5090924854fc865f22dd86dbe54547d"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1915854_deg7",
+      "source_id": "1915854",
+      "attributes": [
+        "big",
+        "xband",
+        "punch"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011707313999977487,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.4821537654725724,
+          "kl_x1000": 15.15275764465332,
+          "big": 0.6315956691063102,
+          "xband": 0.16074399793902883,
+          "punch": 0.27083904891807675,
+          "lsd": 28.38096554006928,
+          "mr_stft": 2.1138874163833217,
+          "rms": 0.22762791734596788,
+          "secondary_dynamics_db_std": 3.240796848523057
+        },
+        "sonicmaster": {
+          "ssim": 0.4840085903653185,
+          "kl_x1000": 1.4339443445205688,
+          "big": 0.3414826329631302,
+          "xband": 0.004339816714169387,
+          "punch": 0.16077725217310035,
+          "lsd": 14.982512236328239,
+          "mr_stft": 1.116157382621228,
+          "rms": 0.1649373761161323,
+          "secondary_dynamics_db_std": 3.9926359658004067,
+          "pq": 5.473086357116699
+        },
+        "M1": {
+          "ssim": 0.4840085903653185,
+          "kl_x1000": 1.4339443445205688,
+          "big": 0.3414826329631302,
+          "xband": 0.004339816714169387,
+          "punch": 0.16077725217310035,
+          "lsd": 14.982512236328239,
+          "mr_stft": 1.116157382621228,
+          "rms": 0.1649373761161323,
+          "secondary_dynamics_db_std": 3.9926359658004067,
+          "pq": 5.473086357116699
+        }
+      },
+      "audio_hashes": {
+        "input": "625a9afdb9ca393ccd86b844f38dbf29aaa66101d9e16378c6bd2476413d4775",
+        "sonicmaster": "4d18c2868318cbd35fbcee7aa7418189b54f4482364daee04fb2411c04211c52",
+        "M1": "4d18c2868318cbd35fbcee7aa7418189b54f4482364daee04fb2411c04211c52",
+        "clean": "ac006a02a01705c2b11ec1a178f30f27c5090924854fc865f22dd86dbe54547d"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1593268_deg1",
+      "source_id": "1593268",
+      "attributes": [
+        "real"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011240402999874277,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.5203921747401434,
+          "kl_x1000": 5.465146064758301,
+          "real": 0.7914666258561055,
+          "lsd": 12.588958908353897,
+          "mr_stft": 0.9472735181920572,
+          "rms": 0.1701581454202189,
+          "secondary_dynamics_db_std": 2.334118124128403
+        },
+        "sonicmaster": {
+          "ssim": 0.5852651306660183,
+          "kl_x1000": 0.7341115474700928,
+          "real": 0.4473350645855422,
+          "lsd": 16.41857599663614,
+          "mr_stft": 1.025784198622427,
+          "rms": 0.19952363331343878,
+          "secondary_dynamics_db_std": 1.7000405120983269,
+          "pq": 8.070209503173828
+        },
+        "M1": {
+          "ssim": 0.5852651306660183,
+          "kl_x1000": 0.7341115474700928,
+          "real": 0.4473350645855422,
+          "lsd": 16.41857599663614,
+          "mr_stft": 1.025784198622427,
+          "rms": 0.19952363331343878,
+          "secondary_dynamics_db_std": 1.7000405120983269,
+          "pq": 8.070209503173828
+        }
+      },
+      "audio_hashes": {
+        "input": "5a5ee5dfb692a5502f0b25307b66a79b92a6fe76f8c52ff4195b04a3f22da06d",
+        "sonicmaster": "e5c271751d84974dfc661e0c73e4c393e16a2365301b3ee89baa3740bc585e70",
+        "M1": "e5c271751d84974dfc661e0c73e4c393e16a2365301b3ee89baa3740bc585e70",
+        "clean": "f7fb9409619ee40f9fd9897a9c283bb0770fdcb0ac23529f73361b20b2bdfcea"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1593268_deg2",
+      "source_id": "1593268",
+      "attributes": [
+        "punch"
+      ],
+      "fit": {
+        "route": [
+          "dynamics",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.443863183259964,
+        "final_loss": 0.4228832423686981,
+        "converged": true,
+        "seconds": 5.008020176999935,
+        "parameters": {
+          "gain": 0.1347522884607315,
+          "threshold": -23.32876968383789,
+          "slope": -0.04603459686040878
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.943443227678028,
+          "kl_x1000": 0.20489759743213654,
+          "punch": 0.11002000513537569,
+          "lsd": 6.930988411110064,
+          "mr_stft": 0.34086572150171107,
+          "rms": 0.24261630075151835,
+          "secondary_dynamics_db_std": 1.6554081421598468
+        },
+        "sonicmaster": {
+          "ssim": 0.6762987655780116,
+          "kl_x1000": 0.6716238856315613,
+          "punch": 0.16969961714338289,
+          "lsd": 17.579626322646437,
+          "mr_stft": 0.9530881818715091,
+          "rms": 0.2812952388922542,
+          "secondary_dynamics_db_std": 1.7441622630078808,
+          "pq": 8.061545372009277
+        },
+        "M1": {
+          "ssim": 0.9433717476529925,
+          "kl_x1000": 0.2592679262161255,
+          "punch": 0.10812320824707267,
+          "lsd": 7.822026673688602,
+          "mr_stft": 0.373330234454784,
+          "rms": 0.2557124028809192,
+          "secondary_dynamics_db_std": 1.5595093477960231,
+          "pq": 7.714634418487549
+        }
+      },
+      "audio_hashes": {
+        "input": "372b44a11a43418ef80ac48dc8afbaef022b4274caaa70a86dcb1a826e280f07",
+        "sonicmaster": "5ccecaba5333dcb987ff6595d7a80af68b1926a554fa678afa112b2931e52a83",
+        "M1": "e7724f2ec882ac4c847eec9bd3e83b61c7e94f663e030c625e8f4f84249037ae",
+        "clean": "f7fb9409619ee40f9fd9897a9c283bb0770fdcb0ac23529f73361b20b2bdfcea"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1593268_deg3",
+      "source_id": "1593268",
+      "attributes": [
+        "mix"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.0111154250000709,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.7887961780082391,
+          "kl_x1000": 1.684386968612671,
+          "mix": 0.5797134682052634,
+          "lsd": 9.248189856240883,
+          "mr_stft": 0.6870572895456659,
+          "rms": 0.1779297759843962,
+          "secondary_dynamics_db_std": 1.8112733505102108
+        },
+        "sonicmaster": {
+          "ssim": 0.6391129428017726,
+          "kl_x1000": 0.6464819312095642,
+          "mix": 0.42242774621925205,
+          "lsd": 17.41028296157317,
+          "mr_stft": 1.03358942123414,
+          "rms": 0.2763551033493096,
+          "secondary_dynamics_db_std": 1.698061148779603,
+          "pq": 8.063693046569824
+        },
+        "M1": {
+          "ssim": 0.6391129428017726,
+          "kl_x1000": 0.6464819312095642,
+          "mix": 0.42242774621925205,
+          "lsd": 17.41028296157317,
+          "mr_stft": 1.03358942123414,
+          "rms": 0.2763551033493096,
+          "secondary_dynamics_db_std": 1.698061148779603,
+          "pq": 8.063693046569824
+        }
+      },
+      "audio_hashes": {
+        "input": "2d1e249a79008e51144254e0afbe34405479cabee7b448b9267413427b72698b",
+        "sonicmaster": "53d77db1245047c81e8119fdf6b028916eadb6edbec0806d3b55876c730289c7",
+        "M1": "53d77db1245047c81e8119fdf6b028916eadb6edbec0806d3b55876c730289c7",
+        "clean": "f7fb9409619ee40f9fd9897a9c283bb0770fdcb0ac23529f73361b20b2bdfcea"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1593268_deg4",
+      "source_id": "1593268",
+      "attributes": [
+        "real"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.010871220999888465,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6571974493434822,
+          "kl_x1000": 3.481448173522949,
+          "real": 0.560257865894751,
+          "lsd": 15.440867298327467,
+          "mr_stft": 1.0384730714654948,
+          "rms": 0.15474975563664092,
+          "secondary_dynamics_db_std": 2.5916061745164134
+        },
+        "sonicmaster": {
+          "ssim": 0.6363539349281514,
+          "kl_x1000": 0.38034701347351074,
+          "real": 0.2850875447221421,
+          "lsd": 15.914060521591166,
+          "mr_stft": 0.9534064092218126,
+          "rms": 0.1936942908787345,
+          "secondary_dynamics_db_std": 1.8524545236880783,
+          "pq": 8.079858779907227
+        },
+        "M1": {
+          "ssim": 0.6363539349281514,
+          "kl_x1000": 0.38034701347351074,
+          "real": 0.2850875447221421,
+          "lsd": 15.914060521591166,
+          "mr_stft": 0.9534064092218126,
+          "rms": 0.1936942908787345,
+          "secondary_dynamics_db_std": 1.8524545236880783,
+          "pq": 8.079858779907227
+        }
+      },
+      "audio_hashes": {
+        "input": "914375cc15a2691d658e397b651c87a8b5e1722a927708532e49e773e08dacb0",
+        "sonicmaster": "46887b9dc2e4834b396b082fbf1b1517f04d44ec3c74347d8fa114c69af69af1",
+        "M1": "46887b9dc2e4834b396b082fbf1b1517f04d44ec3c74347d8fa114c69af69af1",
+        "clean": "f7fb9409619ee40f9fd9897a9c283bb0770fdcb0ac23529f73361b20b2bdfcea"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1593268_deg5",
+      "source_id": "1593268",
+      "attributes": [
+        "punch",
+        "real"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011181652999994185,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.7467860835827553,
+          "kl_x1000": 3.233365058898926,
+          "punch": 0.10261663380559816,
+          "real": 0.43848570945385906,
+          "lsd": 13.49380627336534,
+          "mr_stft": 0.9251241996896701,
+          "rms": 0.13833622715595556,
+          "secondary_dynamics_db_std": 1.6180435192942735
+        },
+        "sonicmaster": {
+          "ssim": 0.6242883702161929,
+          "kl_x1000": 0.39469394087791443,
+          "punch": 0.160180746908829,
+          "real": 0.34276618960114136,
+          "lsd": 15.862961924150556,
+          "mr_stft": 0.9656114713686047,
+          "rms": 0.19083756548781716,
+          "secondary_dynamics_db_std": 2.029600025857851,
+          "pq": 8.0653657913208
+        },
+        "M1": {
+          "ssim": 0.6242883702161929,
+          "kl_x1000": 0.39469394087791443,
+          "punch": 0.160180746908829,
+          "real": 0.34276618960114136,
+          "lsd": 15.862961924150556,
+          "mr_stft": 0.9656114713686047,
+          "rms": 0.19083756548781716,
+          "secondary_dynamics_db_std": 2.029600025857851,
+          "pq": 8.0653657913208
+        }
+      },
+      "audio_hashes": {
+        "input": "2ed2690525c9318b8049746ef71da948f2a4823ace51ee21ef1f070d7bd48ecb",
+        "sonicmaster": "6d40815d69cf473e1fab1211c0c32b5c3f591a78b60c75277171e8ef6d9d1484",
+        "M1": "6d40815d69cf473e1fab1211c0c32b5c3f591a78b60c75277171e8ef6d9d1484",
+        "clean": "f7fb9409619ee40f9fd9897a9c283bb0770fdcb0ac23529f73361b20b2bdfcea"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1593268_deg6",
+      "source_id": "1593268",
+      "attributes": [
+        "mud",
+        "volume"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 21.31916046142578,
+        "final_loss": 7.2169575691223145,
+        "converged": true,
+        "seconds": 6.755813473999979,
+        "parameters": {
+          "gain": 1.879245638847351,
+          "eq": [
+            1.8668136596679688,
+            1.8738229274749756,
+            1.877492904663086,
+            1.9159705638885498,
+            1.9682871103286743,
+            1.8531702756881714
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9006666045028546,
+          "kl_x1000": 5.298117160797119,
+          "mud": 0.3575307592105694,
+          "volume": 0.22655959066501727,
+          "lsd": 35.726643238536376,
+          "mr_stft": 2.2343247019049235,
+          "rms": 0.002105177732318542,
+          "secondary_dynamics_db_std": 1.8274864839489569
+        },
+        "sonicmaster": {
+          "ssim": 0.6632522348499603,
+          "kl_x1000": 0.5424737334251404,
+          "mud": 0.07768796525194205,
+          "volume": 0.019812167478641424,
+          "lsd": 16.86964418804097,
+          "mr_stft": 0.9597371629762201,
+          "rms": 0.23861167575585238,
+          "secondary_dynamics_db_std": 1.8290763426172085,
+          "pq": 8.134345054626465
+        },
+        "M1": {
+          "ssim": 0.9306642344916233,
+          "kl_x1000": 5.157961368560791,
+          "mud": 0.36585873118853984,
+          "volume": 0.212339412178161,
+          "lsd": 23.1271542794099,
+          "mr_stft": 1.721325505839421,
+          "rms": 0.018536842471552673,
+          "secondary_dynamics_db_std": 1.8283652287543144,
+          "pq": 8.06004524230957
+        }
+      },
+      "audio_hashes": {
+        "input": "e6942614152f576e154f50fa12bfe6a963a2b95e5887791740ffbee7b247bd48",
+        "sonicmaster": "c6a87e642041ffc5c4f546924f59126ad155c86750ce828cc0e81945238052ac",
+        "M1": "45823e8bbba5b1ddeaaeeda9493d9cf3578274012839e406e574d7fc778a2b44",
+        "clean": "f7fb9409619ee40f9fd9897a9c283bb0770fdcb0ac23529f73361b20b2bdfcea"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1593268_deg7",
+      "source_id": "1593268",
+      "attributes": [
+        "stereo",
+        "warm",
+        "volume"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "width",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 22.64082908630371,
+        "final_loss": 7.730445861816406,
+        "converged": true,
+        "seconds": 6.911030006999908,
+        "parameters": {
+          "gain": 1.8833799362182617,
+          "eq": [
+            1.8717190027236938,
+            1.8880504369735718,
+            1.8937817811965942,
+            1.9099525213241577,
+            1.9469482898712158,
+            1.8326772451400757
+          ],
+          "width": 1.7210031747817993
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9031945817595276,
+          "kl_x1000": 1.753821611404419,
+          "stereo": 0.5977434282611201,
+          "warm": 0.2750664043494621,
+          "volume": 0.2264380581688085,
+          "lsd": 32.65283639798599,
+          "mr_stft": 2.0803189148285366,
+          "rms": 0.0019468434813227553,
+          "secondary_dynamics_db_std": 1.9757135966141892
+        },
+        "sonicmaster": {
+          "ssim": 0.6943559472453159,
+          "kl_x1000": 0.49970367550849915,
+          "stereo": 0.1652199098720209,
+          "warm": 0.03279929833686657,
+          "volume": 0.05394659032404436,
+          "lsd": 18.282611312953545,
+          "mr_stft": 1.1124470647652038,
+          "rms": 0.3076087565429532,
+          "secondary_dynamics_db_std": 1.8714608625758022,
+          "pq": 8.101523399353027
+        },
+        "M1": {
+          "ssim": 0.9079831006857783,
+          "kl_x1000": 2.198166847229004,
+          "stereo": 0.5977434282611201,
+          "warm": 0.28565911727108934,
+          "volume": 0.21113543383447142,
+          "lsd": 20.6644681434733,
+          "mr_stft": 1.5702143852612498,
+          "rms": 0.017249467815659843,
+          "secondary_dynamics_db_std": 1.9773995689617243,
+          "pq": 8.242168426513672
+        }
+      },
+      "audio_hashes": {
+        "input": "ebc7ae372f1350c62b394870cf565735e63e7b4d8e157120d82818df11031c57",
+        "sonicmaster": "6e65f568542d19acd78eea365c8b2350ae49d138c5207ab60cff481cfe75e402",
+        "M1": "5fc3d3de661cc456abcdac7ed44b69dfdfb7bd23e8646219d6a133149ef253ca",
+        "clean": "f7fb9409619ee40f9fd9897a9c283bb0770fdcb0ac23529f73361b20b2bdfcea"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1600226_deg1",
+      "source_id": "1600226",
+      "attributes": [
+        "mic"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 1.3275271654129028,
+        "final_loss": 0.8519397377967834,
+        "converged": true,
+        "seconds": 6.738570298000013,
+        "parameters": {
+          "gain": 0.46925094723701477,
+          "eq": [
+            1.7235780954360962,
+            1.55061674118042,
+            1.2569091320037842,
+            0.5544084906578064,
+            -0.4074260890483856,
+            -0.38471028208732605
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.909159606372396,
+          "kl_x1000": 9.289233207702637,
+          "mic": 0.6677365865078133,
+          "lsd": 5.898106441050703,
+          "mr_stft": 0.6504386927231235,
+          "rms": 0.06726931064430393,
+          "secondary_dynamics_db_std": 4.250730833876655
+        },
+        "sonicmaster": {
+          "ssim": 0.6397018820302854,
+          "kl_x1000": 0.3239501416683197,
+          "mic": 0.004290956080177155,
+          "lsd": 13.065643924031436,
+          "mr_stft": 0.8202362691063239,
+          "rms": 0.1453552934541497,
+          "secondary_dynamics_db_std": 3.3173014879328324,
+          "pq": 7.846052646636963
+        },
+        "M1": {
+          "ssim": 0.9104208200346117,
+          "kl_x1000": 8.176329612731934,
+          "mic": 0.6171911505063237,
+          "lsd": 6.895683216608937,
+          "mr_stft": 0.6387561479332874,
+          "rms": 0.11569365309747831,
+          "secondary_dynamics_db_std": 3.9498840324582507,
+          "pq": 7.353240966796875
+        }
+      },
+      "audio_hashes": {
+        "input": "9c12c407ad6f11e6a37ebb41ab861920fdf3ee14c6c3b15564605cb9d00ed132",
+        "sonicmaster": "b0a134a9659e3d556caeb4601296e8bf29d957aaed52d7fce755ef1e917cff6f",
+        "M1": "3173c138368bb61a14db0c82199a0df7c2889d5a4e8a712fbf7fcdce5558bae3",
+        "clean": "897c7af330fcbb9bf2ecedb2e8b36a5a29943324071e45d9658d6ac193492126"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1600226_deg2",
+      "source_id": "1600226",
+      "attributes": [
+        "real"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.010983646999875418,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.49609895678407323,
+          "kl_x1000": 6.526907920837402,
+          "real": 0.6525861329641919,
+          "lsd": 16.26032026747429,
+          "mr_stft": 1.1281399889496029,
+          "rms": 0.18569577923315353,
+          "secondary_dynamics_db_std": 3.3296217375127894
+        },
+        "sonicmaster": {
+          "ssim": 0.5615789554631467,
+          "kl_x1000": 0.4506770074367523,
+          "real": 0.3732128615604337,
+          "lsd": 14.105391338276315,
+          "mr_stft": 0.9038640411334121,
+          "rms": 0.18482057016629438,
+          "secondary_dynamics_db_std": 3.4952037252470554,
+          "pq": 7.802515029907227
+        },
+        "M1": {
+          "ssim": 0.5615789554631467,
+          "kl_x1000": 0.4506770074367523,
+          "real": 0.3732128615604337,
+          "lsd": 14.105391338276315,
+          "mr_stft": 0.9038640411334121,
+          "rms": 0.18482057016629438,
+          "secondary_dynamics_db_std": 3.4952037252470554,
+          "pq": 7.802515029907227
+        }
+      },
+      "audio_hashes": {
+        "input": "41c97787a406773b88b1153936027ee24e1d8db3a02f584ff2f55e98543c1cc1",
+        "sonicmaster": "ac504b6d878a5a5c9ffe435126f5a7124546e7c875335379068422149dab4f3d",
+        "M1": "ac504b6d878a5a5c9ffe435126f5a7124546e7c875335379068422149dab4f3d",
+        "clean": "897c7af330fcbb9bf2ecedb2e8b36a5a29943324071e45d9658d6ac193492126"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1600226_deg3",
+      "source_id": "1600226",
+      "attributes": [
+        "clarity"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 2.0957021713256836,
+        "final_loss": 1.8274295330047607,
+        "converged": true,
+        "seconds": 6.681714412000019,
+        "parameters": {
+          "gain": 0.4339044988155365,
+          "eq": [
+            -1.5171281099319458,
+            -1.465021014213562,
+            -1.3885858058929443,
+            -0.480207622051239,
+            1.9581754207611084,
+            1.9688259363174438
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.7913915349282422,
+          "kl_x1000": 6.463245391845703,
+          "clarity": 0.04491136770761065,
+          "lsd": 19.39397276201888,
+          "mr_stft": 0.8903567841286165,
+          "rms": 0.16129243749305552,
+          "secondary_dynamics_db_std": 3.5976891932835784
+        },
+        "sonicmaster": {
+          "ssim": 0.6514665873698219,
+          "kl_x1000": 0.3772096335887909,
+          "clarity": 0.007908661620119294,
+          "lsd": 14.597423491673798,
+          "mr_stft": 0.7960286805122734,
+          "rms": 0.18039757854508207,
+          "secondary_dynamics_db_std": 3.4670435581415746,
+          "pq": 7.8265790939331055
+        },
+        "M1": {
+          "ssim": 0.8150460488390604,
+          "kl_x1000": 5.732338905334473,
+          "clarity": 0.03512937599628436,
+          "lsd": 16.086174215358568,
+          "mr_stft": 0.84878905075957,
+          "rms": 0.21035120091202728,
+          "secondary_dynamics_db_std": 3.5756749073202907,
+          "pq": 7.697107791900635
+        }
+      },
+      "audio_hashes": {
+        "input": "8d055e4a24ffa62fea95bfa529bfab7925cf20ac1c435955c53125b38292c8fa",
+        "sonicmaster": "3eb6c7a1a962b44e9dded5d2362989570753e2fd1c9ed498e2a9b0e86051f5b5",
+        "M1": "63e6bffd8d0d96ea85291becc56596268f230fdef8eefa9d3a9894fed43e6ffc",
+        "clean": "897c7af330fcbb9bf2ecedb2e8b36a5a29943324071e45d9658d6ac193492126"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1600226_deg4",
+      "source_id": "1600226",
+      "attributes": [
+        "big"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011166199999934179,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6654249181441356,
+          "kl_x1000": 1.056235432624817,
+          "big": 0.3736816659230258,
+          "lsd": 12.441097648293956,
+          "mr_stft": 0.9408561938301833,
+          "rms": 0.05616311014972438,
+          "secondary_dynamics_db_std": 2.878118497194181
+        },
+        "sonicmaster": {
+          "ssim": 0.5813928620233898,
+          "kl_x1000": 0.7217624187469482,
+          "big": 0.40647539698751917,
+          "lsd": 13.999896536073654,
+          "mr_stft": 0.890898863274946,
+          "rms": 0.1793057226929593,
+          "secondary_dynamics_db_std": 4.292704931743667,
+          "pq": 7.90279483795166
+        },
+        "M1": {
+          "ssim": 0.5813928620233898,
+          "kl_x1000": 0.7217624187469482,
+          "big": 0.40647539698751917,
+          "lsd": 13.999896536073654,
+          "mr_stft": 0.890898863274946,
+          "rms": 0.1793057226929593,
+          "secondary_dynamics_db_std": 4.292704931743667,
+          "pq": 7.90279483795166
+        }
+      },
+      "audio_hashes": {
+        "input": "e0a4fb79f3afbb8b7f52aee6bc0cf8492ceb63a94de14cd7def9d6b6f8ae62c4",
+        "sonicmaster": "9fe248fecbd98bd08c64c2ebb23878ac151019d3a2d1f3f521f20e5ebc60fe30",
+        "M1": "9fe248fecbd98bd08c64c2ebb23878ac151019d3a2d1f3f521f20e5ebc60fe30",
+        "clean": "897c7af330fcbb9bf2ecedb2e8b36a5a29943324071e45d9658d6ac193492126"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1600226_deg5",
+      "source_id": "1600226",
+      "attributes": [
+        "clarity",
+        "comp"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "dynamics",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 3.7884674072265625,
+        "final_loss": 2.3085250854492188,
+        "converged": true,
+        "seconds": 7.1852569980001135,
+        "parameters": {
+          "gain": 0.987005352973938,
+          "eq": [
+            0.23490408062934875,
+            0.12507836520671844,
+            0.297695130109787,
+            0.9886402487754822,
+            1.8694056272506714,
+            1.9170676469802856
+          ],
+          "threshold": -24.227294921875,
+          "slope": 0.05457916110754013
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.7176722831842743,
+          "kl_x1000": 5.824256896972656,
+          "clarity": 0.04706385939114647,
+          "comp": 0.03295340495510131,
+          "lsd": 27.466772725922496,
+          "mr_stft": 1.5522813563527063,
+          "rms": 0.06423979648131861,
+          "secondary_dynamics_db_std": 3.407653532029406
+        },
+        "sonicmaster": {
+          "ssim": 0.6426628316604117,
+          "kl_x1000": 0.8177547454833984,
+          "clarity": 0.01407394434841161,
+          "comp": 0.01843508799621609,
+          "lsd": 15.022894996938136,
+          "mr_stft": 0.8665180785262979,
+          "rms": 0.19240535728719235,
+          "secondary_dynamics_db_std": 4.140468372313416,
+          "pq": 7.871524333953857
+        },
+        "M1": {
+          "ssim": 0.7460850029314487,
+          "kl_x1000": 6.958028793334961,
+          "clarity": 0.04329792517478918,
+          "comp": 0.014529033053383426,
+          "lsd": 21.188489995255964,
+          "mr_stft": 1.1598425994066897,
+          "rms": 0.18599139007415613,
+          "secondary_dynamics_db_std": 3.452649335283865,
+          "pq": 7.046492576599121
+        }
+      },
+      "audio_hashes": {
+        "input": "f86d195f89fb212ddeff805dfda41a2b56e70a934f7f149938b16ba1337567ee",
+        "sonicmaster": "90362f9194a2e7cb6dccbe4c21e8383b1a9a93baf06e4240c96357418f0a3549",
+        "M1": "8bc15e74ee1516f906061006ebda7cdc53c94e3ae0b23bffe80d70d30089fb56",
+        "clean": "897c7af330fcbb9bf2ecedb2e8b36a5a29943324071e45d9658d6ac193492126"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1600226_deg6",
+      "source_id": "1600226",
+      "attributes": [
+        "mix",
+        "mic"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.010851305000187494,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6766713412933407,
+          "kl_x1000": 5.688102722167969,
+          "mix": 0.7396889567046709,
+          "mic": 0.3511938336950241,
+          "lsd": 11.896919147224429,
+          "mr_stft": 0.9320774956550943,
+          "rms": 0.06483334709861076,
+          "secondary_dynamics_db_std": 3.810913705695563
+        },
+        "sonicmaster": {
+          "ssim": 0.5793753997778728,
+          "kl_x1000": 0.7604295611381531,
+          "mix": 0.4501369056299712,
+          "mic": 0.0005955452844758069,
+          "lsd": 13.664948416781703,
+          "mr_stft": 0.8788701955280085,
+          "rms": 0.15909883932162117,
+          "secondary_dynamics_db_std": 3.4455086919396782,
+          "pq": 7.805437088012695
+        },
+        "M1": {
+          "ssim": 0.5793753997778728,
+          "kl_x1000": 0.7604295611381531,
+          "mix": 0.4501369056299712,
+          "mic": 0.0005955452844758069,
+          "lsd": 13.664948416781703,
+          "mr_stft": 0.8788701955280085,
+          "rms": 0.15909883932162117,
+          "secondary_dynamics_db_std": 3.4455086919396782,
+          "pq": 7.805437088012695
+        }
+      },
+      "audio_hashes": {
+        "input": "bf2ebd7b295c3ce2b5cd062d05e4838d0a4924d32d0778cb31f0f77285f5bbab",
+        "sonicmaster": "a2a75479fb85f4f6650e1a7e6e5580a105cc2b669b44fe780cc5253848617c85",
+        "M1": "a2a75479fb85f4f6650e1a7e6e5580a105cc2b669b44fe780cc5253848617c85",
+        "clean": "897c7af330fcbb9bf2ecedb2e8b36a5a29943324071e45d9658d6ac193492126"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1600226_deg7",
+      "source_id": "1600226",
+      "attributes": [
+        "punch",
+        "mic",
+        "clip"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.010926523000080124,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.8538036459648403,
+          "kl_x1000": 7.442603588104248,
+          "punch": 0.20525457697614002,
+          "mic": 0.6391614937856995,
+          "clip": 0.022595092816177685,
+          "lsd": 13.932862625304562,
+          "mr_stft": 1.0069605592950777,
+          "rms": 0.17993274975469875,
+          "secondary_dynamics_db_std": 4.333883481035001
+        },
+        "sonicmaster": {
+          "ssim": 0.6318758212060012,
+          "kl_x1000": 0.5513826608657837,
+          "punch": 0.05733554037064925,
+          "mic": 0.0005985060638218354,
+          "clip": 0.00010767406419584779,
+          "lsd": 12.87695220933894,
+          "mr_stft": 0.798584442038908,
+          "rms": 0.1296522815922408,
+          "secondary_dynamics_db_std": 3.504307654596541,
+          "pq": 7.813570022583008
+        },
+        "M1": {
+          "ssim": 0.6318758212060012,
+          "kl_x1000": 0.5513826608657837,
+          "punch": 0.05733554037064925,
+          "mic": 0.0005985060638218354,
+          "clip": 0.00010767406419584779,
+          "lsd": 12.87695220933894,
+          "mr_stft": 0.798584442038908,
+          "rms": 0.1296522815922408,
+          "secondary_dynamics_db_std": 3.504307654596541,
+          "pq": 7.813570022583008
+        }
+      },
+      "audio_hashes": {
+        "input": "742b68cc77cbd8d5ceff6ef3feb59df3e5a989f2c885455963cf31fbae7b0edd",
+        "sonicmaster": "4695cd07cf7423819196de16501efbe0ddaf18fe9ddf6f65e3e8fa62fcb581d9",
+        "M1": "4695cd07cf7423819196de16501efbe0ddaf18fe9ddf6f65e3e8fa62fcb581d9",
+        "clean": "897c7af330fcbb9bf2ecedb2e8b36a5a29943324071e45d9658d6ac193492126"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "85501_deg1",
+      "source_id": "85501",
+      "attributes": [
+        "punch"
+      ],
+      "fit": {
+        "route": [
+          "dynamics",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.39589622616767883,
+        "final_loss": 0.36709609627723694,
+        "converged": true,
+        "seconds": 5.064757468000153,
+        "parameters": {
+          "gain": 0.05801453813910484,
+          "threshold": -23.394254684448242,
+          "slope": 0.02820325270295143
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9540746745028865,
+          "kl_x1000": 0.10790291428565979,
+          "punch": 0.09835673521276256,
+          "lsd": 3.46587088737872,
+          "mr_stft": 0.2398721682967314,
+          "rms": 0.1308161585127131,
+          "secondary_dynamics_db_std": 6.260738650949045
+        },
+        "sonicmaster": {
+          "ssim": 0.6558337058598509,
+          "kl_x1000": 0.12726052105426788,
+          "punch": 0.06412840487597915,
+          "lsd": 11.787557823704963,
+          "mr_stft": 0.7109053852151931,
+          "rms": 0.15803079442958412,
+          "secondary_dynamics_db_std": 6.6413549911352865,
+          "pq": 7.891269207000732
+        },
+        "M1": {
+          "ssim": 0.9545969527807817,
+          "kl_x1000": 0.07506948709487915,
+          "punch": 0.10543390087097415,
+          "lsd": 6.678424391739294,
+          "mr_stft": 0.34441472859148053,
+          "rms": 0.1440356938356143,
+          "secondary_dynamics_db_std": 6.387334008343599,
+          "pq": 7.740235805511475
+        }
+      },
+      "audio_hashes": {
+        "input": "f58dc18177da32011e7c63db8f7e831c19bd6f41d265f81b0a06e1cd37c6d3d7",
+        "sonicmaster": "38dbc0afad2588223023b08382414f12b61d0f3cfb3d45e8d6ab474b3453949c",
+        "M1": "f87640331bb77fd060ee516c6f44118f10f0e3933b0c8ad5a6a4995f3d220dac",
+        "clean": "81ac1d93b5046468549c1e1de01155837039dcb2d4d336f3d86d7ee66ac2cf03"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "85501_deg2",
+      "source_id": "85501",
+      "attributes": [
+        "mix"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011551069000006464,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6026535120258122,
+          "kl_x1000": 3.60353946685791,
+          "mix": 0.6091356168993922,
+          "lsd": 10.061827776680074,
+          "mr_stft": 0.8309613075272448,
+          "rms": 0.08889142258664884,
+          "secondary_dynamics_db_std": 5.131518774849369
+        },
+        "sonicmaster": {
+          "ssim": 0.5833216044950652,
+          "kl_x1000": 0.5744579434394836,
+          "mix": 0.3442043827791728,
+          "lsd": 11.864881126055193,
+          "mr_stft": 0.8348974698118234,
+          "rms": 0.13711009343043248,
+          "secondary_dynamics_db_std": 6.664560882278327,
+          "pq": 7.853374004364014
+        },
+        "M1": {
+          "ssim": 0.5833216044950652,
+          "kl_x1000": 0.5744579434394836,
+          "mix": 0.3442043827791728,
+          "lsd": 11.864881126055193,
+          "mr_stft": 0.8348974698118234,
+          "rms": 0.13711009343043248,
+          "secondary_dynamics_db_std": 6.664560882278327,
+          "pq": 7.853374004364014
+        }
+      },
+      "audio_hashes": {
+        "input": "d85d324296a9d00bfe5590054c92187d31763562cbe7f3271d2880cf3019d0b2",
+        "sonicmaster": "f097c033b704ea0dbda6349bfff3e9ce0800e9b2d93fb3c4674903e2389aecca",
+        "M1": "f097c033b704ea0dbda6349bfff3e9ce0800e9b2d93fb3c4674903e2389aecca",
+        "clean": "81ac1d93b5046468549c1e1de01155837039dcb2d4d336f3d86d7ee66ac2cf03"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "85501_deg3",
+      "source_id": "85501",
+      "attributes": [
+        "real"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.010619227999995928,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.30625389309025763,
+          "kl_x1000": 16.287242889404297,
+          "real": 0.7468021484742584,
+          "lsd": 13.756468255740563,
+          "mr_stft": 1.0705252627875674,
+          "rms": 0.09753809670480718,
+          "secondary_dynamics_db_std": 4.516990356797799
+        },
+        "sonicmaster": {
+          "ssim": 0.4474924106921469,
+          "kl_x1000": 0.8188306093215942,
+          "real": 0.361526388005794,
+          "lsd": 13.864103301585313,
+          "mr_stft": 1.061854140371786,
+          "rms": 0.19039250781403352,
+          "secondary_dynamics_db_std": 5.956115881280747,
+          "pq": 7.55878210067749
+        },
+        "M1": {
+          "ssim": 0.4474924106921469,
+          "kl_x1000": 0.8188306093215942,
+          "real": 0.361526388005794,
+          "lsd": 13.864103301585313,
+          "mr_stft": 1.061854140371786,
+          "rms": 0.19039250781403352,
+          "secondary_dynamics_db_std": 5.956115881280747,
+          "pq": 7.55878210067749
+        }
+      },
+      "audio_hashes": {
+        "input": "8c9560d3199d9b908c2101f386b2740d3575acd0753267f1ec9c9f6024433aab",
+        "sonicmaster": "66c2327f7a44597da6979af5b4708f29c6c610c9e5a67b56fe2b5d3df84c9310",
+        "M1": "66c2327f7a44597da6979af5b4708f29c6c610c9e5a67b56fe2b5d3df84c9310",
+        "clean": "81ac1d93b5046468549c1e1de01155837039dcb2d4d336f3d86d7ee66ac2cf03"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "85501_deg4",
+      "source_id": "85501",
+      "attributes": [
+        "dark"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.7600963711738586,
+        "final_loss": 0.6026884317398071,
+        "converged": true,
+        "seconds": 6.833968495999898,
+        "parameters": {
+          "gain": 0.07035622745752335,
+          "eq": [
+            1.736411690711975,
+            1.7527005672454834,
+            1.790570855140686,
+            1.7485532760620117,
+            -1.8132559061050415,
+            -1.9296989440917969
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9718978421335746,
+          "kl_x1000": 1.8488577604293823,
+          "dark": 0.11395835667132624,
+          "lsd": 5.66801028495832,
+          "mr_stft": 0.4363499660485118,
+          "rms": 0.11004046424399343,
+          "secondary_dynamics_db_std": 6.602999928394155
+        },
+        "sonicmaster": {
+          "ssim": 0.6566846501803211,
+          "kl_x1000": 0.13520406186580658,
+          "dark": 0.004446213584052738,
+          "lsd": 11.718599821052386,
+          "mr_stft": 0.7017505516140384,
+          "rms": 0.1586203808009588,
+          "secondary_dynamics_db_std": 6.662156496397978,
+          "pq": 7.886767387390137
+        },
+        "M1": {
+          "ssim": 0.9887521962205562,
+          "kl_x1000": 0.4502892792224884,
+          "dark": 0.030245582585852984,
+          "lsd": 5.621880417766093,
+          "mr_stft": 0.28116201018149245,
+          "rms": 0.14254694994529168,
+          "secondary_dynamics_db_std": 6.613683192223201,
+          "pq": 8.016280174255371
+        }
+      },
+      "audio_hashes": {
+        "input": "5e47d8ff179b53e2a53aa48f7c699169a30f3b0f4170ff0dbbe24f00699f1992",
+        "sonicmaster": "cc3faf38cbc9f80d26e827407e953fde3f6ce0b5c21eaa45b580c2eee8c41f7b",
+        "M1": "eb44bcbf12a784288fd7f03954cd65f7e00a04fd5b138540113a281ff00888ec",
+        "clean": "81ac1d93b5046468549c1e1de01155837039dcb2d4d336f3d86d7ee66ac2cf03"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "85501_deg5",
+      "source_id": "85501",
+      "attributes": [
+        "volume",
+        "boom"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 39.29853439331055,
+        "final_loss": 20.599300384521484,
+        "converged": true,
+        "seconds": 6.839790597999809,
+        "parameters": {
+          "gain": 2.091552257537842,
+          "eq": [
+            2.1107165813446045,
+            2.119091272354126,
+            2.096557140350342,
+            2.0921828746795654,
+            2.083186149597168,
+            2.031952381134033
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.8470867779030192,
+          "kl_x1000": 4.349720478057861,
+          "volume": 0.14270032069986766,
+          "boom": 0.45942710500474115,
+          "lsd": 47.738390684088756,
+          "mr_stft": 2.89291337428449,
+          "rms": 9.178788229122242e-05,
+          "secondary_dynamics_db_std": null
+        },
+        "sonicmaster": {
+          "ssim": 0.6120072752879482,
+          "kl_x1000": 0.5193931460380554,
+          "volume": 0.03170110231909916,
+          "boom": 0.09178344413755862,
+          "lsd": 12.630627242871336,
+          "mr_stft": 0.8535876247678734,
+          "rms": 0.1147750467462159,
+          "secondary_dynamics_db_std": 7.833831284829044,
+          "pq": 7.964046478271484
+        },
+        "M1": {
+          "ssim": 0.833720268787648,
+          "kl_x1000": 3.577688694000244,
+          "volume": 0.14181902726752615,
+          "boom": 0.4682189417483924,
+          "lsd": 32.215162591350904,
+          "mr_stft": 2.2284934772839384,
+          "rms": 0.0010375920226037229,
+          "secondary_dynamics_db_std": 6.313679744984294,
+          "pq": 7.271069526672363
+        }
+      },
+      "audio_hashes": {
+        "input": "e0260d2f5e18562375b19fc3edefbd59f1b871fc59eb890f95f28c97771710b7",
+        "sonicmaster": "e1573eaa169b060b1dc5ddeb6b748b728f2f42158973e8810b1556dbd9e540ef",
+        "M1": "65a70f2748fb4a2fcaa2a247e704e0a22ede449902e4ed61f330cc43e287efe9",
+        "clean": "81ac1d93b5046468549c1e1de01155837039dcb2d4d336f3d86d7ee66ac2cf03"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "85501_deg6",
+      "source_id": "85501",
+      "attributes": [
+        "comp",
+        "small"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.01084741199997552,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.729374282163264,
+          "kl_x1000": 0.7758325934410095,
+          "comp": 0.01737409557264375,
+          "small": 0.755329884544081,
+          "lsd": 10.102138750941743,
+          "mr_stft": 0.8728970684319955,
+          "rms": 0.11238307170405844,
+          "secondary_dynamics_db_std": 4.274230289070412
+        },
+        "sonicmaster": {
+          "ssim": 0.5919971216342896,
+          "kl_x1000": 0.2909708619117737,
+          "comp": 0.01765616694927355,
+          "small": 0.3708217326450311,
+          "lsd": 12.927323806626065,
+          "mr_stft": 0.907126146013646,
+          "rms": 0.1804109284882341,
+          "secondary_dynamics_db_std": 5.8845267216390456,
+          "pq": 7.769701957702637
+        },
+        "M1": {
+          "ssim": 0.5919971216342896,
+          "kl_x1000": 0.2909708619117737,
+          "comp": 0.01765616694927355,
+          "small": 0.3708217326450311,
+          "lsd": 12.927323806626065,
+          "mr_stft": 0.907126146013646,
+          "rms": 0.1804109284882341,
+          "secondary_dynamics_db_std": 5.8845267216390456,
+          "pq": 7.769701957702637
+        }
+      },
+      "audio_hashes": {
+        "input": "ad624379b9097f5c96808a6538d496d9a04d4a6b7e3ec50b3ecc996fa24b10a6",
+        "sonicmaster": "99ae1c1a218e5461c4969157d9f0466d762f5e46483b0f20d412d0c20358ec83",
+        "M1": "99ae1c1a218e5461c4969157d9f0466d762f5e46483b0f20d412d0c20358ec83",
+        "clean": "81ac1d93b5046468549c1e1de01155837039dcb2d4d336f3d86d7ee66ac2cf03"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "85501_deg7",
+      "source_id": "85501",
+      "attributes": [
+        "mic",
+        "clip",
+        "mix"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011182086999951935,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6180209188177924,
+          "kl_x1000": 16.425214767456055,
+          "mic": 0.7578962547771875,
+          "clip": 0.00040254400194455505,
+          "mix": 0.9648576917720199,
+          "lsd": 12.498072540633741,
+          "mr_stft": 1.0314105851439752,
+          "rms": 0.1370072010627086,
+          "secondary_dynamics_db_std": 6.727244966877138
+        },
+        "sonicmaster": {
+          "ssim": 0.5706401358935654,
+          "kl_x1000": 0.48726168274879456,
+          "mic": 0.0020106285768467513,
+          "clip": 0.002336871386772005,
+          "mix": 0.3788748813076985,
+          "lsd": 11.837245517247851,
+          "mr_stft": 0.8284712623098845,
+          "rms": 0.13975540551867274,
+          "secondary_dynamics_db_std": 6.90522118566577,
+          "pq": 7.90383243560791
+        },
+        "M1": {
+          "ssim": 0.5706401358935654,
+          "kl_x1000": 0.48726168274879456,
+          "mic": 0.0020106285768467513,
+          "clip": 0.002336871386772005,
+          "mix": 0.3788748813076985,
+          "lsd": 11.837245517247851,
+          "mr_stft": 0.8284712623098845,
+          "rms": 0.13975540551867274,
+          "secondary_dynamics_db_std": 6.90522118566577,
+          "pq": 7.90383243560791
+        }
+      },
+      "audio_hashes": {
+        "input": "08a5c7197639fe5367de1f45dd6fa41ffa4eda986d4aa8e840e983f7e868f86e",
+        "sonicmaster": "007e105ec328bea24b2fb12f235bb5b11ca04163ca8bda6da7ac0110f2084d52",
+        "M1": "007e105ec328bea24b2fb12f235bb5b11ca04163ca8bda6da7ac0110f2084d52",
+        "clean": "81ac1d93b5046468549c1e1de01155837039dcb2d4d336f3d86d7ee66ac2cf03"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1134659_deg1",
+      "source_id": "1134659",
+      "attributes": [
+        "comp"
+      ],
+      "fit": {
+        "route": [
+          "dynamics",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 5.634391784667969,
+        "final_loss": 2.0981996059417725,
+        "converged": true,
+        "seconds": 5.0253214530000605,
+        "parameters": {
+          "gain": 1.4527567625045776,
+          "threshold": -24.6142520904541,
+          "slope": 0.4924040138721466
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9647425712165859,
+          "kl_x1000": 1.316394329071045,
+          "comp": 0.04863181185166704,
+          "lsd": 15.429272261736852,
+          "mr_stft": 1.2516520332645618,
+          "rms": 0.03989558638999557,
+          "secondary_dynamics_db_std": 2.100959490544554
+        },
+        "sonicmaster": {
+          "ssim": 0.5388100818691949,
+          "kl_x1000": 0.3186139464378357,
+          "comp": 0.04209421047851003,
+          "lsd": 20.98315012306396,
+          "mr_stft": 1.15196584096131,
+          "rms": 0.3520842817472248,
+          "secondary_dynamics_db_std": 4.403857250163156,
+          "pq": 6.5980424880981445
+        },
+        "M1": {
+          "ssim": 0.9477424310267673,
+          "kl_x1000": 2.480694532394409,
+          "comp": 0.00929205473356949,
+          "lsd": 10.063194319487462,
+          "mr_stft": 0.7489060924700789,
+          "rms": 0.19332450557742317,
+          "secondary_dynamics_db_std": 2.5793413806344194,
+          "pq": 6.898768424987793
+        }
+      },
+      "audio_hashes": {
+        "input": "4da5fa76dc9e1d2835a044823d5970c992d069978cd2b57d33abd73bae8e6d09",
+        "sonicmaster": "369028dbe897722ea3c279838185e292dbbf795ff0fd4a6fae7b866b507f3cf1",
+        "M1": "dd5102a43e37174bd27e095469df9e5a697f218df3ccd9ccf0eceb05e432537b",
+        "clean": "e8ee7d6e941502ae5fc871f89aba19b3142bd2d8e30c051e8ddda65f089357e9"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1134659_deg2",
+      "source_id": "1134659",
+      "attributes": [
+        "punch"
+      ],
+      "fit": {
+        "route": [
+          "dynamics",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.6026365756988525,
+        "final_loss": 0.5560991168022156,
+        "converged": true,
+        "seconds": 5.089632345999917,
+        "parameters": {
+          "gain": 0.1372346132993698,
+          "threshold": -23.471092224121094,
+          "slope": -0.0029434969183057547
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9443623591742677,
+          "kl_x1000": 0.09730815887451172,
+          "punch": 0.12583295048719245,
+          "lsd": 7.676058148183701,
+          "mr_stft": 0.31022212383937947,
+          "rms": 0.27547910947964627,
+          "secondary_dynamics_db_std": 2.2197539220074476
+        },
+        "sonicmaster": {
+          "ssim": 0.5606145496247412,
+          "kl_x1000": 0.2607896327972412,
+          "punch": 0.07189555904057077,
+          "lsd": 18.823676953121595,
+          "mr_stft": 1.0288551717055099,
+          "rms": 0.32661883492444677,
+          "secondary_dynamics_db_std": 2.372318394556605,
+          "pq": 6.787178039550781
+        },
+        "M1": {
+          "ssim": 0.9373238676589034,
+          "kl_x1000": 0.0899754986166954,
+          "punch": 0.14118298564222598,
+          "lsd": 13.787129574375829,
+          "mr_stft": 0.5020446752008029,
+          "rms": 0.31398173974113813,
+          "secondary_dynamics_db_std": 2.209860222863144,
+          "pq": 6.622422695159912
+        }
+      },
+      "audio_hashes": {
+        "input": "a2f1d09a07830719f19847991ff5f584396eca8f2070f4528d8b3c939435e350",
+        "sonicmaster": "dba0970b96614436215c87dd29d96606218d4d6e485de16aad9d6cb480f96025",
+        "M1": "fda43437f2b3b69c53c287a1a0a6ffd15dd338414e6ac41accc770afc1a5c6d8",
+        "clean": "e8ee7d6e941502ae5fc871f89aba19b3142bd2d8e30c051e8ddda65f089357e9"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1134659_deg3",
+      "source_id": "1134659",
+      "attributes": [
+        "clip"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011896494999973584,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.7283876351045617,
+          "kl_x1000": 2.5170390605926514,
+          "clip": 0.04986008987789153,
+          "lsd": 39.90713025259706,
+          "mr_stft": 2.644647965826442,
+          "rms": 0.7964489592099516,
+          "secondary_dynamics_db_std": 0.7535490336451004
+        },
+        "sonicmaster": {
+          "ssim": 0.5419184133706368,
+          "kl_x1000": 0.49328362941741943,
+          "clip": 8.552762072582854e-05,
+          "lsd": 16.807281389642824,
+          "mr_stft": 0.9409094967235442,
+          "rms": 0.26768198878187116,
+          "secondary_dynamics_db_std": 2.286282013831334,
+          "pq": 6.8711700439453125
+        },
+        "M1": {
+          "ssim": 0.5419184133706368,
+          "kl_x1000": 0.49328362941741943,
+          "clip": 8.552762072582854e-05,
+          "lsd": 16.807281389642824,
+          "mr_stft": 0.9409094967235442,
+          "rms": 0.26768198878187116,
+          "secondary_dynamics_db_std": 2.286282013831334,
+          "pq": 6.8711700439453125
+        }
+      },
+      "audio_hashes": {
+        "input": "9ab561596a7799d39ba0c720be4417f3a826c79306922428372ec979ba3300a9",
+        "sonicmaster": "425be9bbcba1d79ee8cba8ea57dbcca7d3dbfe2f0d878f9a265534b4d0441455",
+        "M1": "425be9bbcba1d79ee8cba8ea57dbcca7d3dbfe2f0d878f9a265534b4d0441455",
+        "clean": "e8ee7d6e941502ae5fc871f89aba19b3142bd2d8e30c051e8ddda65f089357e9"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1134659_deg4",
+      "source_id": "1134659",
+      "attributes": [
+        "dark"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 1.1970645189285278,
+        "final_loss": 0.8386139273643494,
+        "converged": true,
+        "seconds": 6.821275503000152,
+        "parameters": {
+          "gain": 0.41961392760276794,
+          "eq": [
+            0.953608512878418,
+            0.9779098033905029,
+            0.9903805255889893,
+            0.6298535466194153,
+            -1.3662582635879517,
+            -2.068039655685425
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9702343572835913,
+          "kl_x1000": 2.0221846103668213,
+          "dark": 0.09220636204204827,
+          "lsd": 5.198269232781027,
+          "mr_stft": 0.4883830581886081,
+          "rms": 0.16307402505648352,
+          "secondary_dynamics_db_std": 2.52324087307235
+        },
+        "sonicmaster": {
+          "ssim": 0.5692757937741222,
+          "kl_x1000": 0.3125841021537781,
+          "dark": 0.006384523537135839,
+          "lsd": 17.31295811766801,
+          "mr_stft": 0.9616739097826721,
+          "rms": 0.29747334821938215,
+          "secondary_dynamics_db_std": 2.4673792775786616,
+          "pq": 6.824801921844482
+        },
+        "M1": {
+          "ssim": 0.983668833251449,
+          "kl_x1000": 0.877616286277771,
+          "dark": 0.0420836545878247,
+          "lsd": 6.667587718589251,
+          "mr_stft": 0.3645280330500443,
+          "rms": 0.26645630769687395,
+          "secondary_dynamics_db_std": 2.4057831161577705,
+          "pq": 7.1945672035217285
+        }
+      },
+      "audio_hashes": {
+        "input": "d491ed272aea676a379a7bfe85fbd7df318ed2ff80f3db37c7633c47cfe2ef83",
+        "sonicmaster": "343af27de3fd41f2752fac6d7b83fcb87577c321f47ed88427aa9eaecb8e8088",
+        "M1": "9ce6b7f76a7cc8a0d2f41f2cff4384c1f94c056215ddb3701ff7e585714e03fa",
+        "clean": "e8ee7d6e941502ae5fc871f89aba19b3142bd2d8e30c051e8ddda65f089357e9"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1134659_deg5",
+      "source_id": "1134659",
+      "attributes": [
+        "stereo",
+        "mix"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011127153999950679,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.636949153264349,
+          "kl_x1000": 4.354067802429199,
+          "stereo": 0.554635962783497,
+          "mix": 0.5238240617070109,
+          "lsd": 10.927094642868484,
+          "mr_stft": 0.8739043012091331,
+          "rms": 0.13528722587441436,
+          "secondary_dynamics_db_std": 4.159950313445879
+        },
+        "sonicmaster": {
+          "ssim": 0.5313496435512989,
+          "kl_x1000": 0.5824612975120544,
+          "stereo": 0.08096605379033112,
+          "mix": 0.36719636653673204,
+          "lsd": 17.295665802043978,
+          "mr_stft": 1.0661973191900003,
+          "rms": 0.2759251347012764,
+          "secondary_dynamics_db_std": 2.3887596743846737,
+          "pq": 6.497469425201416
+        },
+        "M1": {
+          "ssim": 0.5313496435512989,
+          "kl_x1000": 0.5824612975120544,
+          "stereo": 0.08096605379033112,
+          "mix": 0.36719636653673204,
+          "lsd": 17.295665802043978,
+          "mr_stft": 1.0661973191900003,
+          "rms": 0.2759251347012764,
+          "secondary_dynamics_db_std": 2.3887596743846737,
+          "pq": 6.497469425201416
+        }
+      },
+      "audio_hashes": {
+        "input": "fb2b8b8983e8b445ea4f6083d01373d26afd447d56a2f3450982331e92127dd5",
+        "sonicmaster": "1c8540ecea9eebbb388c14202602a801653b15cdb34c628b64961a3170924cfa",
+        "M1": "1c8540ecea9eebbb388c14202602a801653b15cdb34c628b64961a3170924cfa",
+        "clean": "e8ee7d6e941502ae5fc871f89aba19b3142bd2d8e30c051e8ddda65f089357e9"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1134659_deg6",
+      "source_id": "1134659",
+      "attributes": [
+        "clip",
+        "punch"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011293650999959937,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.7264616377564428,
+          "kl_x1000": 2.4271159172058105,
+          "clip": 0.04962998307982412,
+          "punch": 0.05589248465262098,
+          "lsd": 39.62135016960553,
+          "mr_stft": 2.601367104867917,
+          "rms": 0.7829393269332545,
+          "secondary_dynamics_db_std": 0.7659261365028492
+        },
+        "sonicmaster": {
+          "ssim": 0.5399656956294092,
+          "kl_x1000": 0.4923476278781891,
+          "clip": 9.832183994862645e-05,
+          "punch": 0.07986669896904097,
+          "lsd": 16.900384150642868,
+          "mr_stft": 0.9484074389378798,
+          "rms": 0.26732942564418016,
+          "secondary_dynamics_db_std": 2.4321995777115397,
+          "pq": 6.801175594329834
+        },
+        "M1": {
+          "ssim": 0.5399656956294092,
+          "kl_x1000": 0.4923476278781891,
+          "clip": 9.832183994862645e-05,
+          "punch": 0.07986669896904097,
+          "lsd": 16.900384150642868,
+          "mr_stft": 0.9484074389378798,
+          "rms": 0.26732942564418016,
+          "secondary_dynamics_db_std": 2.4321995777115397,
+          "pq": 6.801175594329834
+        }
+      },
+      "audio_hashes": {
+        "input": "dd4257244ea7d6345f6e31f9dec8975dcca00340ef0243d5fff5a166cab20008",
+        "sonicmaster": "8f1283d2be6feff807aa6d542f2d87fce35f420ec0f9d69c2f011397f160e3a7",
+        "M1": "8f1283d2be6feff807aa6d542f2d87fce35f420ec0f9d69c2f011397f160e3a7",
+        "clean": "e8ee7d6e941502ae5fc871f89aba19b3142bd2d8e30c051e8ddda65f089357e9"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "1134659_deg7",
+      "source_id": "1134659",
+      "attributes": [
+        "xband",
+        "volume",
+        "comp"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "dynamics",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 51.45956039428711,
+        "final_loss": 37.037811279296875,
+        "converged": true,
+        "seconds": 7.157302497000046,
+        "parameters": {
+          "gain": 2.3044309616088867,
+          "eq": [
+            2.3298416137695312,
+            2.3288638591766357,
+            2.3225574493408203,
+            2.318006992340088,
+            2.2977030277252197,
+            2.2225935459136963
+          ],
+          "threshold": -24.926963806152344,
+          "slope": 1.6995912790298462
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.3894902027490405,
+          "kl_x1000": 36.572410583496094,
+          "xband": 0.41039672631675816,
+          "volume": 0.25694372518445807,
+          "comp": 0.06031885687764783,
+          "lsd": 60.93270234288197,
+          "mr_stft": 3.579971123050606,
+          "rms": 1.7686518800872623e-05,
+          "secondary_dynamics_db_std": null
+        },
+        "sonicmaster": {
+          "ssim": 0.41026429508116247,
+          "kl_x1000": 4.154021739959717,
+          "xband": 0.014944574487379958,
+          "volume": 0.04410768432302048,
+          "comp": 0.004376397760546158,
+          "lsd": 18.608893580404775,
+          "mr_stft": 1.2110823379094173,
+          "rms": 0.24153983691872272,
+          "secondary_dynamics_db_std": 10.906433353893624,
+          "pq": 5.68301248550415
+        },
+        "M1": {
+          "ssim": 0.46061325311044865,
+          "kl_x1000": 32.02175521850586,
+          "xband": 0.4383373998477993,
+          "volume": 0.256751810998625,
+          "comp": 0.06024751249528875,
+          "lsd": 43.33069966859564,
+          "mr_stft": 2.7438073765639746,
+          "rms": 0.0002472651735870422,
+          "secondary_dynamics_db_std": 3.866713246327585,
+          "pq": 6.847655296325684
+        }
+      },
+      "audio_hashes": {
+        "input": "3ccf3e3ce743d1358622b25ebbe8e0ca8fc4d188533e4c210d1f67e8d1aa645f",
+        "sonicmaster": "724756d5b630c0674d1ebf7741aeb28d9deb3797b1c928d9298b307739ecc812",
+        "M1": "73f0673fd9a7f596303e3fba346e9448f5c972d978f8754a9b25dcf5e84b0da1",
+        "clean": "e8ee7d6e941502ae5fc871f89aba19b3142bd2d8e30c051e8ddda65f089357e9"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "114927_deg1",
+      "source_id": "114927",
+      "attributes": [
+        "stereo"
+      ],
+      "fit": {
+        "route": [
+          "width",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.761745035648346,
+        "final_loss": 0.7381787896156311,
+        "converged": true,
+        "seconds": 4.74758441400013,
+        "parameters": {
+          "gain": 0.14089523255825043,
+          "width": 0.0917653888463974
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.999996236139055,
+          "kl_x1000": 2.5576810003258288e-05,
+          "stereo": 0.43324750030145354,
+          "lsd": 6.118320939936718,
+          "mr_stft": 0.38853888628066696,
+          "rms": 0.17810163220784817,
+          "secondary_dynamics_db_std": 3.8083316130334173
+        },
+        "sonicmaster": {
+          "ssim": 0.6673670589349171,
+          "kl_x1000": 0.3806111514568329,
+          "stereo": 0.09068085239000773,
+          "lsd": 14.165435603109168,
+          "mr_stft": 0.8421102938180721,
+          "rms": 0.21638165628666609,
+          "secondary_dynamics_db_std": 3.378584323461916,
+          "pq": 7.783603668212891
+        },
+        "M1": {
+          "ssim": 0.9998901027084801,
+          "kl_x1000": -9.84891812549904e-06,
+          "stereo": 0.43324750030145354,
+          "lsd": 6.626058918198434,
+          "mr_stft": 0.40851667841975553,
+          "rms": 0.20504591258794727,
+          "secondary_dynamics_db_std": 3.808265665220909,
+          "pq": 7.978973388671875
+        }
+      },
+      "audio_hashes": {
+        "input": "890f5ef593621323961e82658015cedaeb70f8bb389f8ec52e19cf5ef489053d",
+        "sonicmaster": "01438282496b9837331f7f1ba073a8eb16d118ad321ce3c7e51f2d79f98d151e",
+        "M1": "5a408c3a9bf98fbdf92dd4f188857dc4bae2926757f6cffdb2899516fb0cefca",
+        "clean": "e24f81a80906b75f0f2d5537c25afe504ad1f6ffb2f02802d9844ad48569a1b2"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "114927_deg2",
+      "source_id": "114927",
+      "attributes": [
+        "boom"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.8003634810447693,
+        "final_loss": 0.5973505973815918,
+        "converged": true,
+        "seconds": 6.68736617400009,
+        "parameters": {
+          "gain": 0.33622804284095764,
+          "eq": [
+            1.2903496026992798,
+            1.0020453929901123,
+            0.5971738696098328,
+            -0.32904717326164246,
+            -1.095314621925354,
+            -1.0713008642196655
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.983073278206104,
+          "kl_x1000": 1.2732832431793213,
+          "boom": 0.1563384880558034,
+          "lsd": 6.345276706769755,
+          "mr_stft": 0.6254625096587905,
+          "rms": 0.08696546896474835,
+          "secondary_dynamics_db_std": 3.375076075987453
+        },
+        "sonicmaster": {
+          "ssim": 0.6600657548435297,
+          "kl_x1000": 0.33352339267730713,
+          "boom": 0.026100670573059925,
+          "lsd": 12.911034768577277,
+          "mr_stft": 0.7840837467267697,
+          "rms": 0.1424752091164783,
+          "secondary_dynamics_db_std": 3.266669133864084,
+          "pq": 7.748892307281494
+        },
+        "M1": {
+          "ssim": 0.995175614439066,
+          "kl_x1000": 1.0711591243743896,
+          "boom": 0.1521449205209959,
+          "lsd": 6.136131989529736,
+          "mr_stft": 0.48298324620496463,
+          "rms": 0.138398020736979,
+          "secondary_dynamics_db_std": 3.402339341063832,
+          "pq": 7.880709648132324
+        }
+      },
+      "audio_hashes": {
+        "input": "1790cd88145374973a943b9726b5d1dd90564f284ef9106201f9bf822409dacb",
+        "sonicmaster": "af3f63aec60c6ae6a80c79f0ac652377e9703e5a4698c4cdb17b9da42f2a150c",
+        "M1": "6a628bd7efc8a537d1b4c2ae4168f7cfa0a80374d88293e179770f3efd79e7a1",
+        "clean": "e24f81a80906b75f0f2d5537c25afe504ad1f6ffb2f02802d9844ad48569a1b2"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "114927_deg3",
+      "source_id": "114927",
+      "attributes": [
+        "xband"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 0.6887500286102295,
+        "final_loss": 0.5114562511444092,
+        "converged": true,
+        "seconds": 6.964634779000107,
+        "parameters": {
+          "gain": 0.34021449089050293,
+          "eq": [
+            -0.20284903049468994,
+            0.3950686752796173,
+            0.23815804719924927,
+            1.1284334659576416,
+            0.7360689640045166,
+            -0.9709222912788391
+          ]
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.9862932988755926,
+          "kl_x1000": 1.7578033208847046,
+          "xband": 0.05908842144664217,
+          "lsd": 4.722829665342987,
+          "mr_stft": 0.37818026328885984,
+          "rms": 0.14489866550731767,
+          "secondary_dynamics_db_std": 3.210340273878436
+        },
+        "sonicmaster": {
+          "ssim": 0.6552406525263884,
+          "kl_x1000": 0.40448689460754395,
+          "xband": 0.000495800185375872,
+          "lsd": 14.036738265084654,
+          "mr_stft": 0.766052786405429,
+          "rms": 0.2150437335195387,
+          "secondary_dynamics_db_std": 3.238388349644414,
+          "pq": 7.917240142822266
+        },
+        "M1": {
+          "ssim": 0.9895286895618801,
+          "kl_x1000": 1.5930031538009644,
+          "xband": 0.05098056760199454,
+          "lsd": 6.022357663819774,
+          "mr_stft": 0.3735359212397493,
+          "rms": 0.20950481780746721,
+          "secondary_dynamics_db_std": 3.1618737346369215,
+          "pq": 8.08343505859375
+        }
+      },
+      "audio_hashes": {
+        "input": "7b809e439c5e997734e25066bffebef7aff54898acdc45fd4d3232201ddcd0ad",
+        "sonicmaster": "ae34c7cf7a33cf74641e66e8b86d3f4f52ee18ff092ee8e46e5de060a7122bc7",
+        "M1": "cd79a765f8bd8540d0dea4cb5c206926d2f0505403109392bcc625c6291974ac",
+        "clean": "e24f81a80906b75f0f2d5537c25afe504ad1f6ffb2f02802d9844ad48569a1b2"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "114927_deg4",
+      "source_id": "114927",
+      "attributes": [
+        "clip"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.01099642600001971,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.8273617574542607,
+          "kl_x1000": 0.6391181945800781,
+          "clip": 0.0002238979112770955,
+          "lsd": 24.98596119904003,
+          "mr_stft": 1.965931286479181,
+          "rms": 0.5331841211390563,
+          "secondary_dynamics_db_std": 2.616789754994798
+        },
+        "sonicmaster": {
+          "ssim": 0.6232644655060274,
+          "kl_x1000": 0.4488756060600281,
+          "clip": 4.739231132096017e-06,
+          "lsd": 13.240612941424605,
+          "mr_stft": 0.7830135813175665,
+          "rms": 0.13802671568648628,
+          "secondary_dynamics_db_std": 3.412036090884108,
+          "pq": 7.857199192047119
+        },
+        "M1": {
+          "ssim": 0.6232644655060274,
+          "kl_x1000": 0.4488756060600281,
+          "clip": 4.739231132096017e-06,
+          "lsd": 13.240612941424605,
+          "mr_stft": 0.7830135813175665,
+          "rms": 0.13802671568648628,
+          "secondary_dynamics_db_std": 3.412036090884108,
+          "pq": 7.857199192047119
+        }
+      },
+      "audio_hashes": {
+        "input": "825b0c078631639bf72d466e9b50cb1ce0f7af9fae95b5aa1a125597c6ca5213",
+        "sonicmaster": "3ae2c0f60506559a2f957e3c87190e18e377bf92e727d1e578d0fc9d5e55393a",
+        "M1": "3ae2c0f60506559a2f957e3c87190e18e377bf92e727d1e578d0fc9d5e55393a",
+        "clean": "e24f81a80906b75f0f2d5537c25afe504ad1f6ffb2f02802d9844ad48569a1b2"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "114927_deg5",
+      "source_id": "114927",
+      "attributes": [
+        "comp",
+        "xband"
+      ],
+      "fit": {
+        "route": [
+          "eq",
+          "dynamics",
+          "gain"
+        ],
+        "fitted": true,
+        "steps": 40,
+        "initial_loss": 3.370706081390381,
+        "final_loss": 1.339436411857605,
+        "converged": true,
+        "seconds": 7.215894333000051,
+        "parameters": {
+          "gain": 1.1818667650222778,
+          "eq": [
+            0.8227376341819763,
+            0.8601471781730652,
+            1.3572946786880493,
+            1.7824811935424805,
+            1.6021665334701538,
+            1.2698040008544922
+          ],
+          "threshold": -24.331195831298828,
+          "slope": -0.2451060265302658
+        },
+        "fit_support": "fixed first/middle/last two-second V/S windows",
+        "clean_accessed": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6562464432912829,
+          "kl_x1000": 11.306600570678711,
+          "comp": 0.04652528620923323,
+          "xband": 0.17096537567587056,
+          "lsd": 14.26761035269105,
+          "mr_stft": 1.1013434927488344,
+          "rms": 0.06872229491997216,
+          "secondary_dynamics_db_std": 3.097252435003836
+        },
+        "sonicmaster": {
+          "ssim": 0.6068717266750709,
+          "kl_x1000": 0.760782778263092,
+          "comp": 0.009593615736285727,
+          "xband": 0.003938798470256577,
+          "lsd": 14.426838821840555,
+          "mr_stft": 0.8692284190284753,
+          "rms": 0.2430980644595431,
+          "secondary_dynamics_db_std": 3.1766894811509863,
+          "pq": 7.434808254241943
+        },
+        "M1": {
+          "ssim": 0.7914999382691578,
+          "kl_x1000": 7.4416961669921875,
+          "comp": 0.015947910902044192,
+          "xband": 0.16259599048493734,
+          "lsd": 10.369513091506013,
+          "mr_stft": 0.8561035091991535,
+          "rms": 0.21927472350888846,
+          "secondary_dynamics_db_std": 2.522571887358958,
+          "pq": 7.048078536987305
+        }
+      },
+      "audio_hashes": {
+        "input": "312fa9e7a6f61453ea76dc208d28eb08d31da9a3e969f28b7816eb89f72cebfe",
+        "sonicmaster": "c67d364dddd13e3a3ae90d09f09cbd1b4d41cb462511c50fdd3586f1f4753ec7",
+        "M1": "e3fa3d5d302749cea0cac346dbd9999722a6bc6e5e68ada6bfd9d70c3a36cd56",
+        "clean": "e24f81a80906b75f0f2d5537c25afe504ad1f6ffb2f02802d9844ad48569a1b2"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "114927_deg6",
+      "source_id": "114927",
+      "attributes": [
+        "stereo",
+        "clip"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.011722366999947553,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.6619713928059746,
+          "kl_x1000": 1.922696590423584,
+          "stereo": 0.43324750030145354,
+          "clip": 0.001479070162604416,
+          "lsd": 33.13121075557619,
+          "mr_stft": 2.761107391768418,
+          "rms": 0.6586358979800756,
+          "secondary_dynamics_db_std": 2.285328024347209
+        },
+        "sonicmaster": {
+          "ssim": 0.6110990387670324,
+          "kl_x1000": 0.7757641673088074,
+          "stereo": 0.10863937493283349,
+          "clip": 6.707079818642092e-07,
+          "lsd": 14.68614615754296,
+          "mr_stft": 0.8594348114441154,
+          "rms": 0.2056173154195136,
+          "secondary_dynamics_db_std": 3.337238808913953,
+          "pq": 7.823756217956543
+        },
+        "M1": {
+          "ssim": 0.6110990387670324,
+          "kl_x1000": 0.7757641673088074,
+          "stereo": 0.10863937493283349,
+          "clip": 6.707079818642092e-07,
+          "lsd": 14.68614615754296,
+          "mr_stft": 0.8594348114441154,
+          "rms": 0.2056173154195136,
+          "secondary_dynamics_db_std": 3.337238808913953,
+          "pq": 7.823756217956543
+        }
+      },
+      "audio_hashes": {
+        "input": "b351fb5d426388f18e747fcdc1178d9a59f270b9261eb1458ce181e02379f396",
+        "sonicmaster": "46eb21c2d3cb6c27e703e0123692b4dfbbf6c61c6c04f1ebc10589ed3577553c",
+        "M1": "46eb21c2d3cb6c27e703e0123692b4dfbbf6c61c6c04f1ebc10589ed3577553c",
+        "clean": "e24f81a80906b75f0f2d5537c25afe504ad1f6ffb2f02802d9844ad48569a1b2"
+      },
+      "official_split": "train"
+    },
+    {
+      "sample_id": "114927_deg7",
+      "source_id": "114927",
+      "attributes": [
+        "mix",
+        "mic",
+        "comp"
+      ],
+      "fit": {
+        "route": "S",
+        "seconds": 0.012065290000009554,
+        "fitted": false
+      },
+      "scores": {
+        "input": {
+          "ssim": 0.5999154757546458,
+          "kl_x1000": 16.156816482543945,
+          "mix": 0.8103440806992831,
+          "mic": 0.1007741645240996,
+          "comp": 0.03753192272277654,
+          "lsd": 14.77264464885969,
+          "mr_stft": 1.0997562469602478,
+          "rms": 0.0713338652915545,
+          "secondary_dynamics_db_std": 4.6394166466208056
+        },
+        "sonicmaster": {
+          "ssim": 0.5332294942167524,
+          "kl_x1000": 2.5496044158935547,
+          "mix": 0.4487807703662359,
+          "mic": 0.01742292616815211,
+          "comp": 0.02211879546658875,
+          "lsd": 13.831291104103013,
+          "mr_stft": 0.911886122905213,
+          "rms": 0.15464274508790116,
+          "secondary_dynamics_db_std": 2.8010888410592254,
+          "pq": 7.1546454429626465
+        },
+        "M1": {
+          "ssim": 0.5332294942167524,
+          "kl_x1000": 2.5496044158935547,
+          "mix": 0.4487807703662359,
+          "mic": 0.01742292616815211,
+          "comp": 0.02211879546658875,
+          "lsd": 13.831291104103013,
+          "mr_stft": 0.911886122905213,
+          "rms": 0.15464274508790116,
+          "secondary_dynamics_db_std": 2.8010888410592254,
+          "pq": 7.1546454429626465
+        }
+      },
+      "audio_hashes": {
+        "input": "ca41e57809c40813c2287ee396c598d4aee253ee93f9152519cfbfd91e5e6c5c",
+        "sonicmaster": "619ccb714a1c630d69d05e1a755f6549b351a8b6ff350f6526703fef30cfc50a",
+        "M1": "619ccb714a1c630d69d05e1a755f6549b351a8b6ff350f6526703fef30cfc50a",
+        "clean": "e24f81a80906b75f0f2d5537c25afe504ad1f6ffb2f02802d9844ad48569a1b2"
+      },
+      "official_split": "train"
+    }
+  ]
+}

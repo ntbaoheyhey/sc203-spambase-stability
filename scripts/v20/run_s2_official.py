@@ -158,7 +158,8 @@ def main():
     finally:
         result.update(utc=now(),wall_s=time.monotonic()-start,cpu_s=time.process_time()-cpu)
         put(DEST/'result.json',result)
-        with Path('registry/v20-runs.jsonl').open('a') as f:\n+            fcntl.flock(f,fcntl.LOCK_EX)
+        with Path('registry/v20-runs.jsonl').open('a') as f:
+            fcntl.flock(f,fcntl.LOCK_EX)
             f.write(json.dumps(dict(run_id='v20c-s2-lite',utc=now(),kind='Mac_CPU_statistics',
                 status=result['status'],evidence=artifact(DEST/'result.json'),t4_hours=0))+'\n')
         for f in locks: f.close()
