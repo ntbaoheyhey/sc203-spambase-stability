@@ -857,3 +857,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:44:48.424982+00:00 — PRE-STEP R/poll codec-score-run1400-4part-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T20:44:51.165275+00:00 — RESULT R/poll codec-score-run1400-4part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T204448.425221+0000/result.json; no retry.
+
+2026-11-10T20:46:20.576319+00:00 — PRE-STEP 5e/fixed train-dev baseline score preparation: authority=AUTHORIZATION.md fix-3 queue; duplicate check=fgd-dev v2 has no V/S generation or metric owner yet, only original audio receipts; account=none/GPU=0. Bind unchanged metric/DSP implementations, fixed configuration and source-cluster/clean-free boundaries before any results.
+
+2026-11-10T20:46:20.639930+00:00 — RESULT 5e/fixed baseline score preparation: eight boundary tests PASS, pinned metric and DSP source copies recorded, no metric/model/job call. Evidence=outputs/v16_20261108T162135Z/v21/baseline-score-preparation-v1/receipt.json
+
+2026-11-10T20:46:48.779423+00:00 — RESULT R/collect-json fgd-audio-dev-part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T204435.128382+0000/result.json; no retry.
+
+2026-11-10T20:47:06.036423+00:00 — RESULT fix-1 local checkpoint repair: unchanged upstream evaluator whitespace preserved by two-file .gitattributes scope; original index snapshot retained; no scientific or remote replay. Evidence=outputs/v16_20261108T162135Z/v21/baseline-vendor-publication-repair/2026-11-10T204705.557626+0000/receipt.json
