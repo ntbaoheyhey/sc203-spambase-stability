@@ -60,3 +60,16 @@ Inventory and job/deadline evidence: `outputs/v16_20261108T162135Z/v21/reconcile
 First unfinished item: original dev-2 ablation collection is already active on part 2; do not duplicate. Inspect its progress and next-item loop. In parallel diagnose original dev-1 codec part 2 ERROR before any recovery. Then follow the existing handoff dependencies.
 
 Deviation: the prompt claims an already-recorded 5d entry, but AUTHORIZATION.md through amendment-2 has none. Preserve historical bytes and add only the requested v21c consolidated entry; do not fabricate an earlier record. The attached consolidated prompt is preserved by hash. Existing dirty/untracked artifacts are excluded from staging.
+
+## Continuation closeout — 2026-11-10T17:49:32Z clock observation
+
+The attached prompt hash is identical to the committed v21c prompt. The prior reconciliation and authorization entry remain valid; neither was recreated. ff-only pull confirmed HEAD `363d3cb00b14e154ac5856101693b89a231e792a` in the original worktree. The initial obsolete home-clone detour created a temporary checkout, now recoverably archived. All scientific job identities and incomplete collections were preserved.
+
+| Step | Status | Evidence |
+|---|---|---|
+| Prior D-0 reconciliation and consolidated authorization | DONE | Commit `363d3cb0`; identical prompt SHA256 `124ea3c6ac004e9c90c497bdf0209484c48e91411e3a417b54c34872d8881a02` |
+| Original ablation-score-2-2 collection | IN PROGRESS | Original collector PID 13589 observed alive; 7,241 local JSON files in the continuation inventory; evidence `outputs/v16_20261108T162135Z/v21/local-parse-stop-20261110T174932Z/failure-evidence.md` SHA256 `ebb6a22c7e24c182905221295b29df1906377351d06500d233449afbba6973de` |
+| Refresh preparation | IN PROGRESS — STOPPED | Same local parse failure in output chunks `9b2210` and `1d731e`; `outputs/v16_20261108T162135Z/v21/local-parse-stop-20261110T174932Z/failure-evidence.md` SHA256 `ebb6a22c7e24c182905221295b29df1906377351d06500d233449afbba6973de` |
+| Phase R downstream, comparator scoring, FGD, manifests and research | Prior statuses retained | No new research operation executed; prior table and commit `363d3cb0` remain the evidence snapshot |
+
+The stop is required by section 5c's repeated-error rule. It does not resolve the original dev-1 part 2 ERROR or infer any full-support scientific result. Saved kernel statuses remain timestamped observations, not fresh checks. Stop closeout updates STATE/HANDOFF, requests cooperative watcher shutdown, preserves the collector and pushes exact task paths only.

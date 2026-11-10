@@ -1,3 +1,17 @@
+# Current stop — repeated local preparation error
+
+Recorded following the 2026-11-10T17:49:32Z clock observation. The local reconciliation-refresh heredoc failed parsing twice with the same `SyntaxError: unexpected character after line continuation character`: a literal backslash-n was emitted after a `with` statement. Both failures occurred before any Python statement or scientific side effect. The executor's single correction repeated the error. Under CODEX_PROMPT_v21c.md section 5c and AUTHORIZATION.md persistence item 4, further research execution stops; this is not F2 completion.
+
+Evidence: `outputs/v16_20261108T162135Z/v21/local-parse-stop-20261110T174932Z/failure-evidence.md`. The two command output chunks are `9b2210` and `1d731e`. The preexisting D-0 reconciliation and single consolidated authorization entry are preserved. The temporary checkout created from the obsolete table-B path has been recoverably archived; work remains in the original worktree named by ONBOARDING_CHECK.
+
+Phase R H1–H4/branch, full-support ViSQOL and final train/test codec ceilings: pending. F0: not run, not FAIL. G-F1/F2: not reached. New jobs, metric calls, audio downloads and T4-hours: zero. Original collector and all remote jobs are preserved. STOP_WATCHER requests cooperative watcher shutdown; subsequent closeout evidence records the observed result. No external caffeinate process is signalled.
+
+Historical logged GPU runtime estimates: aajayagh 4.537314861 T4-h; lquangnhtt 4.177372492 T4-h; sirvesta128, mnhcutephoomaique, vientaifjs and tietietie each 0. No claim about current quota is made. Manual <=9-minute coverage was not achieved during the path-recovery/dossier-reading interval.
+
+Closeout verified: watcher 10812 reports STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:00 and is absent from ps. Collector 13589 remains alive under its original parent. Eleven accounting receipt hashes PASS; new GPU ledger entries zero. `outputs/v16_20261108T162135Z/v21/local-parse-stop-20261110T174932Z/closeout.json` records hashes and observations. The original collector's existing parent may checkpoint after completion; any subsequent HEAD/STATE advance does not supersede this stop report without explicit continuation.
+
+Decision required: explicit continuation after the repeated local executor error. On continuation, first re-read STATE/AUTHORIZATION/HANDOFF/PROGRESS, pull and reconcile collector progress and saved receipts, then diagnose the original dev-1 part 2 ERROR. Do not resubmit any original running/completed/sealed job. The amendment-2 audio-provenance permission remains valid and is not the blocker.
+
 # Historical stop — superseded by amendment-2
 
 The user explicitly continued at 2026-11-10 17:24Z and replaced the impossible expected-audio-hash-from-metadata wording. This stop is no longer active. Phase R continues without new audio; FGD uses HF revision tree/LFS provenance under AUTHORIZATION.md amendment-2. Historical evidence below is preserved.
