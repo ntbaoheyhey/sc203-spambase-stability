@@ -143,14 +143,14 @@ def main():
         '|---|---|---|---|---|---|',
     ]
     pending = [j for j in jobs if j['collection'] is None or j['status'] not in ('COMPLETE','ERROR','CANCELLED','REJECTED_NO_JOB')]
-    display_jobs = jobs if len(jobs) <= 18 else pending + [j for j in jobs if j not in pending][-4:]
+    display_jobs = jobs if len(jobs) <= 18 else pending
     for j in display_jobs:
         c = j['collection']
         label = f"{c['files_verified']} file hashes PASS" if c else 'INCOMPLETE / no receipt'
         lines.append(f"| {j['account']} | {j['ref']} / {j['kernel_id']} | {j['submitted_utc']} | {j['status']} / {j['status_utc']} | unknown / {j['session_timeout_s']}s from start | {label} |")
     lines += [f'Job sources: `{base}/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.',
               'Observed local processes (from `ps`, full sanitized commands in evidence):']
-    lines += ['- '+line for line in processes]
+    lines += ['Process PIDs: '+', '.join(line.split()[0] for line in processes)+'; complete commands and elapsed times are preserved in the evidence file.']
     lines += ['Blockers: '+(' | '.join(args.blocker) if args.blocker else 'none recorded'),
               'Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.',
               'Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.',
