@@ -35,7 +35,7 @@ def main(shard):
     build=read(BASE/('visqol-setup-'+suffix+'-localefix')/'collected/visqol-build/result.json')
     pin={k:build[k] for k in ('version','source_commit','binary_sha256','model_sha256')}
     files,spec=dev_bundle()
-    for name in ('ablation_score.py','ablation_metrics.py','codec_worker.py','sensitivity_worker.py'):
+    for name in ('ablation_score.py','ablation_metrics.py','codec_worker.py','sensitivity_worker.py','audit_metric_cache.py'):
         files[name]='scripts/v20/'+name
     manifest=BASE.parent/'v20c/ablation-manifest.json'
     rows=[r for r in read(manifest)['rows'] if r['role']=='dev-'+suffix]

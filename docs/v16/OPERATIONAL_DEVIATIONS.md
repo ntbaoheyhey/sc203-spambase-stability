@@ -311,3 +311,7 @@ The user explicitly said “tiếp tục nhé” after the recorded pause. Archi
 ## v20c preservation directory setup — 2026-11-10
 
 The first hop-padding recovery verified the attached archive SHA256, then failed before extraction/model loading because the fresh notebook lacks the parent temporary directory. Its recovery mkdir omitted parents=True. This is a distinct setup failure, not recurrence of the DAC length failure; zero new real renders or metric outputs occurred. Create that parent explicitly; an offline fixture reproduces the original error, then extracts all twenty preserved SAME-L WAVs and verifies every hash with the corrected operation. Allow one diagnosed directory-setup recovery per affected shard, preserving the original failed receipts and the already verified private archives. Recurrence of either failure stops comparison. No existing render/score or running kernel is restarted.
+
+## v20c prospective ablation sealing audit — 2026-11-10
+
+Before the first ablation scoring submission, add a metadata-only closeout to verify every imported/new metric request has its original intent, result and matching seal. Record new request keys separately from inherited cache copies, then reject duplicate new requests across the eight disjoint source jobs before group analysis. Four invented-data controls pass (reuse accounting, missing/corrupted seal, changed inherited result, incorrect request key). No scoring recipe, runtime binding, audio, scientific threshold or existing job is changed; no research metric was run by this check.

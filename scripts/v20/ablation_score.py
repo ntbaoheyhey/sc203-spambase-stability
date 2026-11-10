@@ -11,6 +11,7 @@ from metric_runtime import Metrics, FRAMES, sha, write
 from dev_worker import imported_cache
 from ablation_metrics import Extras, all_metrics, import_extra, latent_distance
 from sensitivity_worker import perturbations
+from audit_metric_cache import snapshot, closeout
 
 
 def inventory(pattern, key, value):
@@ -28,6 +29,7 @@ def main(spec):
     start=time.monotonic();out=Path('ablation-scored');out.mkdir(exist_ok=False)
     assert all(r['official_split']=='train' for r in spec['rows'])
     imported=imported_cache();extra_imported=import_extra()
+    imported_seals=snapshot()
     engine=Metrics(spec);extra=Extras(engine,spec)
     prepared={}
     for p in Path('/kaggle/input').rglob('prepared-audio/result.json'):
@@ -122,6 +124,9 @@ def main(spec):
         source_result=dict(source_id=source,records=sample_records,
             latents=[r for r in latents if r['source_id']==source])
         write(folder/'result.json',source_result);sources.append(source_result)
+    audit=closeout(imported_seals)
+    write(out/'metric-audit.json',audit)
     write(out/'result.json',dict(status='COMPLETE',sources=len(grouped),rows=records,latents=latents,
+        metric_audit_sha256=sha(out/'metric-audit.json'),
         imported_metric_results=imported,imported_extra_results=extra_imported,
         official_split='train',wall_s=time.monotonic()-start))
