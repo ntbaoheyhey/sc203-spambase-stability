@@ -77,3 +77,7 @@ The stop is required by section 5c's repeated-error rule. It does not resolve th
 ## fix-1 continuation reconciliation — 2026-11-10T18:09:22.040685+00:00
 
 Exactly one fix-1 entry already exists in AUTHORIZATION and STATE; preserved. Collector 13589 completed, original 8797-file receipt verified and published in 64f99b48; no second collector. Watcher restart is already published in 942cc609 and PID 41204 remains alive. Dev-1 parts 1/3/4 COMPLETE; part 2 ERROR diagnosed as bootstrap DNS, no metric outputs. One same-payload recovery prepared, not yet submitted. Evidence: `outputs/v16_20261108T162135Z/v21/fix-1/dev1-dns-diagnosis/diagnosis.json`.
+
+## Repeated remote failure reconciliation — 2026-11-10T18:22:23.326343+00:00
+
+Original dev-1 part 2 and sole recovery both ERROR before metrics with identical bootstrap DNS signature. Recovery kernel 144248761; evidence `outputs/v16_20261108T162135Z/v21/fix-1/repeated-remote-dns-stop/diagnosis.json`. Earlier consolidated/fix-1 entries reused exactly once; collector 13589 result remains reconciled. Phase R downstream, F0/F1/F2 and deep research remain unfinished at the written stop. In-flight metadata collectors drain; queued launches and watcher stop cooperatively.

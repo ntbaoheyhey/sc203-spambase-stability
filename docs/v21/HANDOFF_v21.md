@@ -1,14 +1,14 @@
 # SC203 v21 handoff — live Phase R continuation
 
-Updated 2026-11-10T18:19:51.405243+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-10T18:22:23.362162+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R collect-json codec-score-dev-1-4part-2-r1
-Exact next action: Diagnose recovery ERROR from its saved log; apply only the remote failure stop rule with evidence, preserving all running collectors.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `bb18058b749d92be9ca18a48b8813561e3bfe74e`.
+Phase/step: v21 stop on repeated remote bootstrap DNS failure
+Exact next action: Drain current read-only collectors; verify cooperative watcher exit; finalize STOP_REPORT, STATE and HANDOFF and push. Further science requires explicit continuation.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b1674969abf01aa9f14e12bfcab7d92d6e9832cc`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T181951.405243+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 160.716 GB (160716083200 bytes); minimum 50 GB (AUTHORIZATION.md:63).
-STOP files present: [].
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T182223.362162+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 160.666 GB (160665505792 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+STOP files present: ["outputs/v16_20261108T162135Z/watch/STOP_WATCHER"].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
 |---|---|---|---|---|
@@ -25,13 +25,13 @@ Jobs below retain original identities; terminal status does not mean collection 
 | vientaifjs | vientaifjs/sc203-v20-codec-score-dev-1-4part-4-20261110 / 144243621 | 2026-11-10T17:32:46.377661+00:00 | COMPLETE / 2026-11-10T18:14:07.110675+00:00 | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 41204     1    17:53 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 41205 41204    17:53 /usr/bin/caffeinate -dimsu .qa/v16-metrics311/bin/python tools/v16_watch.py
-- 44436 44379    05:46 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-1
-- 44437 44379    05:46 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-1
-- 44438 44379    05:46 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-3
-- 44439 44379    05:46 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-4
-Blockers: none recorded
+- 41204     1    20:25 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 41205 41204    20:25 /usr/bin/caffeinate -dimsu .qa/v16-metrics311/bin/python tools/v16_watch.py
+- 44436 44379    08:18 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-1
+- 44437 44379    08:18 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-1
+- 44438 44379    08:18 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-3
+- 44439 44379    08:18 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-4
+Blockers: ACTIVE STOP: repeated bootstrap_pypi_dns; sole permitted recovery exhausted; no further scientific operation
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.

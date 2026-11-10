@@ -1,3 +1,19 @@
+# ACTIVE STOP — repeated remote DNS failure (2026-11-10T18:22:23.326343+00:00)
+
+The original dev-1 codec part 2 and its sole same-bundle recovery both failed at Kaggle dependency bootstrap: `pypi.org` DNS resolution failed, then pinned-package installation exited from `configure()` before the metric worker. This is a remote-job failure, not a local tooling error. Both terminal collection receipts list zero output files. User fix-1 items 1/5 and v21c section 5c require stopping after this repeated failure. No further recovery was submitted.
+
+Original kernel 144243587; recovery kernel 144248761; account sirvesta128. Script SHA256 `f362ee3ffed0f14f73d6f62c093fd3379b394ba4559150ce8ef2517c7cd80b77` and payload SHA256 `e66519593f4a22d32ddaaa1ff78e4b6402a45ffeeccb687414ca7c2e0a3bb394` match exactly, as do runtime/input pins. Full evidence and log hashes: `outputs/v16_20261108T162135Z/v21/fix-1/repeated-remote-dns-stop/diagnosis.json`.
+
+DONE here means the written stop rule, not Phase R/F2 completion. H1–H4/Holm and the branch remain unresolved; full forty-source R0-vs-R2 ViSQOL and final train/test codec ceilings are unavailable. F0.1/F0.2 and G-F1 have not run and are not FAIL. FGD code/training, later scoring and research completion remain gated/interrupted. No partial-group verdict is substituted.
+
+The sole `v21c fix-1` authorization remains unchanged. Collector 13589 finished and its 8797-file receipt was reconciled in 64f99b48. Watcher restart was performed once in 942cc609. Original dev-1 parts 1/3/4 and all sealed results remain untouched. Current read-only collectors are allowed to finish without being killed or duplicated; queued launches are blocked by STOP_NEW_COLLECTIONS. STOP_WATCHER requests cooperative shutdown; external awake processes are not signalled. Final closeout will record observed exit/collection state.
+
+The rejected long-title HTTP400 request created no kernel, as documented by the earlier complete owner listing; it is not an extra recovery job. The successful short-identity recovery above is the only remote recovery. Historical GPU receipt estimates: {"aajayagh": 4.537314860762777, "lquangnhtt": 4.1773724918466675, "sirvesta128": 0.0, "mnhcutephoomaique": 0.0, "vientaifjs": 0.0, "tietietie": 0.0} T4-h; new v21 GPU hours zero. These are logged estimates, not exact billing or current quota. `outputs/v16_20261108T162135Z/v21/fix-1/repeated-remote-dns-stop/accounting.json` verifies every accounting/log hash.
+
+Further execution requires explicit continuation authorizing an additional recovery after a concrete bootstrap remedy (for example, exact pinned offline wheels or verified network availability). Changing account alone is not evidence that DNS is fixed. Keep scientific pins unchanged; never rescore sealed parts, use fresh test, switch profiles outside the six, merge or publish.
+
+## Preserved earlier stop reports
+
 # Current continuation — local-tooling stop superseded
 
 User 2026-11-10 17:54Z explicitly continued and corrected the repeated-error rule in AUTHORIZATION.md, v21c fix-1. Local tooling errors are not stop reasons. Resume Phase R, preserve original jobs/collector, and diagnose dev-1 part 2 before its one permitted recovery. Historical stop evidence below is retained.
