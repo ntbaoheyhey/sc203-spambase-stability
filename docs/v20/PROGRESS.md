@@ -1515,3 +1515,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:57:21.497349+00:00 — PRE-STEP 5e prepare disjoint CPU baseline score partitions from the retained pilot, preserving all metric worker and runtime pins: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
 
 2026-11-10T21:57:25.802375+00:00 — RESULT 5e/private metric cache grant: PARKED_DIAGNOSE_NO_RETRY; evidence=outputs/v16_20261108T162135Z/v21/metric-cache-v1/operations/grant-sirvesta128-2026-11-10T215721.853237+0000/result.json
+
+2026-11-10T21:57:31.894777+00:00 — PRE-STEP R/poll baseline-score-dev-pilot: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev-pilot/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T21:57:34.599705+00:00 — RESULT R/poll baseline-score-dev-pilot: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T215731.895075+0000/result.json; no retry.
