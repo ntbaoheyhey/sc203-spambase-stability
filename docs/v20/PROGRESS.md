@@ -397,3 +397,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:45:19.979207+00:00 — Operational deviation: one local read-only poll wrapper raced a STATE checkpoint and was refused before Kaggle access; checkpoint completed, then the poll succeeded serially. No remote job or metric was repeated; fix-1 local tooling rule applies.
 
 2026-11-10T19:45:26.668933+00:00 — RESULT 5e/train metadata manifests: 570/64/32 disjoint official-train sources, all seven variants and all 19 labels in each split; prior cohort overlap zero, metadata hashes PASS. Evidence=outputs/v16_20261108T162135Z/v21/fgd-data-v1/audit.json; audio not downloaded.
+
+2026-11-10T19:45:35.762650+00:00 — PRE-STEP R/poll codec-score-run1400-4part-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:45:38.748089+00:00 — RESULT R/poll codec-score-run1400-4part-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T194535.762885+0000/result.json; no retry.
