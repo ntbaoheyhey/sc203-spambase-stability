@@ -34,6 +34,9 @@ def calibration():
     references={}
     for p in (local/'renders/references').glob('*/result.json'):
         r=read(p);references[r['specification']['source_sha256']]=r['audio']['sha256']
+    for sid in selected:
+        for pin in manifest[sid]['audio'].values():
+            if pin['original_frames']==1320960:references[pin['sha256']]=pin['sha256']
     wanted={manifest[s]['audio'][b]['sha256'] for s in selected for b in ('input','vae','sonicmaster','clean')}
     assert wanted<=set(references)
     baseline_hashes={references[h] for h in wanted}
@@ -55,7 +58,7 @@ def calibration():
         for b in ('input','vae','sonicmaster'):
             h=audio[b]['prefix_sha256']
             scalar=cache['scalar_pq',h,clean,tuple(attrs)]
-            extra=cache['supplementary',h,clean,tuple(attrs)]
+            extra=cache['supplementary',h,clean,()]
             embedding=cache['embedding',h,None,()]
             expected[b]=dict(ssim=scalar['ssim'],kl_x1000=scalar['kl_x1000'],pq=scalar['pq'],**scalar['attributes'],**extra,embedding=embedding)
         rows.append(dict(sample_id=sid,source_id=original['source_id'],attributes=attrs,audio=audio,expected=expected))
