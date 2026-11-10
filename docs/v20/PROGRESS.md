@@ -1927,3 +1927,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:33:43.697829+00:00 — PRE-STEP R/poll ablation-score-1-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-3/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T22:33:46.205497+00:00 — RESULT R/poll ablation-score-1-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T223343.698034+0000/result.json; no retry.
+
+2026-11-10T22:33:51.732797+00:00 — PRE-STEP R/poll baseline-score-dev2-part1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:33:53.896439+00:00 — RESULT R/poll baseline-score-dev2-part1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T223351.732994+0000/result.json; no retry.
