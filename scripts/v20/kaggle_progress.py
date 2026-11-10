@@ -35,7 +35,8 @@ def main(folder):
         request = ApiGetKernelSessionLogsStreamRequest()
         request.user_name = account
         request.kernel_slug = slug
-        request.version_label = '1'
+        # The logs API resolves the active session when version_label is absent.
+        # Its version label is not the numeric notebook version returned by save.
         request.wait_for_logs_url_seconds = 1
         signal.alarm(15)
         with session.api.build_kaggle_client() as client:

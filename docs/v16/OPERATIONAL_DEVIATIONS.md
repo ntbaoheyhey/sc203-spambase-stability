@@ -317,3 +317,7 @@ The first hop-padding recovery verified the attached archive SHA256, then failed
 Before the first ablation scoring submission, add a metadata-only closeout to verify every imported/new metric request has its original intent, result and matching seal. Record new request keys separately from inherited cache copies, then reject duplicate new requests across the eight disjoint source jobs before group analysis. Four invented-data controls pass (reuse accounting, missing/corrupted seal, changed inherited result, incorrect request key). No scoring recipe, runtime binding, audio, scientific threshold or existing job is changed; no research metric was run by this check.
 
 Prospective G3 controls first used the transport-only interpreter, which lacks numpy; import failed before any test or research score. The existing canonical device interpreter then passed all four planted-effect/support controls. No dependency, scoring runtime, scientific choice or remote job changed.
+
+## v20c live-log observation — 2026-11-10T12:24Z
+
+The new bounded observer supplied numeric notebook version 1 as a log-session version label; the read API returned HTTP 404 while status remained RUNNING. Omitting that optional label restored observation of the existing active session: 142/224 clean codec sources at elapsed 14957.699 s. The saved submission remains version 1. No kernel was launched, interrupted or retried and no metric was requested. A local locked-pull snippet also failed parsing before side effects; the corrected read/update confirmed the branch was already current.
