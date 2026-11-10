@@ -263,3 +263,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:11:20.633228+00:00 — PRE-STEP section-5e continuation: authority=user 2026-11-10 19:08Z; duplicate check=fix-3 heading absent and original collector control/receipts reviewed; account=none/GPU=0. Reconcile completed collector publication, record the sole amendment, park the repeated DNS blocker and continue independent work.
 
 2026-11-10T19:13:19.249379+00:00 — PRE-STEP section-5e status watcher: authority=AUTHORIZATION.md fix-3 continuation; duplicate check=prior watcher absent, singleton free, no root STOP; account=none/status-only/GPU=0. Archive stop flag exactly, restart monitor once for this continuation, preserve external awake processes.
+
+2026-11-10T19:16:55.316362+00:00 — PRE-STEP R/bootstrap-only prepare: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=unique absent bootstrap folder and original ERROR empty receipts, no metric requests; account=aajayagh, CPU/GPU=0. Preserve pinned runtime and configure/imports only; recovery scoring waits for this dry-run PASS.
+
+2026-11-10T19:16:56.418663+00:00 — PRE-STEP R/collect-json ablation-score-2-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-2-3/spec.json; re-entry document digests recorded in operation receipt.
