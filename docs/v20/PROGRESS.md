@@ -1053,3 +1053,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:11:44.344454+00:00 — PRE-STEP 5e/reconcile completed dev2 part4 collector: authority=AUTHORIZATION.md fix-1 and fix-3; duplicate check=original metadata-collection receipts and process identities, no second collector; account=none/GPU=0. Verify hashes before proceeding with the prepared train-dev baseline pilot.
 
 2026-11-10T21:11:46.559017+00:00 — RESULT 5e/collector reconciliation: both original receipts verified; authorization entries exactly once; baseline pilot remains uniquely unsubmitted. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T211144.344631+0000/evidence.json
+
+2026-11-10T21:12:04.892051+00:00 — PRE-STEP 5e/baseline GPU submit baseline-gen-dev-pilot: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=lquangnhtt; quota=fresh exact-account check and conservative reservation inside submit_gpu before a sole SaveKernel. No training, metric or test-data action.
+
+2026-11-10T21:12:05.937434+00:00 — PRE-STEP R/poll ablation-score-1-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T21:12:08.645966+00:00 — RESULT R/poll ablation-score-1-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T211205.937616+0000/result.json; no retry.
