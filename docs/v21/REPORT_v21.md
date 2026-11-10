@@ -68,3 +68,18 @@ Prepared figures: report-preparation-v1/plot_sealed_phase_r.py validates committ
 ## 2026-11-10T21:39:59.246860+00:00 — complete-support report execution prepared
 
 The four-stage entry point is archived in `outputs/v16_20261108T162135Z/v21/phase-r-tools-v1`. It requires every original collection/hash receipt before the complete-support audit, commits an exclusive intent before the sole analysis, and refuses to replace an existing generated report. Its codec report resolves the documented same-payload recovery owner and keeps descriptive test data separate. The full-train interpretation will explicitly compare X/V/S/Cv ordering and R0/R2 ViSQOL. Only compilation and command-interface checks ran; no group statistics or metrics were computed.
+
+## 2026-11-10T23:33:28.784103+00:00 — verified terminal GPU accounting
+
+All 16 original v20/v21 GPU sessions have terminal receipts; no unresolved reservation is inferred from this ledger. Receipt, log and budget hashes and per-device arithmetic pass. This is a timestamped estimate, not Kaggle billing or current quota. CPU jobs are excluded.
+
+| Account | Terminal sessions | Logged T4-h | With original margins | Retained reservation T4-h |
+|---|---:|---:|---:|---:|
+| aajayagh | 7 | 5.202848272 | 7.536181605 | 27.833333333 |
+| lquangnhtt | 6 | 4.315863622 | 6.315863622 | 22.833333333 |
+| sirvesta128 | 0 | 0.000000000 | 0.000000000 | 0.000000000 |
+| mnhcutephoomaique | 1 | 0.647909413 | 0.981242747 | 4.666666667 |
+| vientaifjs | 1 | 0.737497375 | 1.070830709 | 5.166666667 |
+| tietietie | 1 | 0.633154529 | 0.966487863 | 4.666666667 |
+
+Evidence: `outputs/v16_20261108T162135Z/v21/resource-accounting/2026-11-10T233328.783804+0000/receipt.json`. Failed GPU sessions remain included. No historical reservation credit is released and no new GPU launch is authorized by this snapshot.

@@ -2521,3 +2521,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:31:45.429537+00:00 — RESULT R/bounded live observation baseline-score-dev1-part2: {"elapsed_seconds": 3981.461550204, "completed": 19, "expected": 49, "phase": "FIXED_TRAIN_DEV_BASELINES"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T233129.436800+0000/result.json
 
 2026-11-10T23:31:47.257391+00:00 — RESULT R/bounded live observation codec-metadata-inventory: null; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T233130.521474+0000/result.json
+
+2026-11-10T23:32:56.690424+00:00 — PRE-STEP 5e/verified per-account resource accounting snapshot: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T23:33:28.784952+00:00 — RESULT 5e/resource accounting: 16 original terminal receipts and ledger/log/budget hashes PASS; separate logged estimates and retained reservations; evidence=outputs/v16_20261108T162135Z/v21/resource-accounting/2026-11-10T233328.783804+0000/receipt.json
+
+2026-11-10T23:33:29.771246+00:00 — PRE-STEP R/bounded poll codec-metadata-inventory: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
