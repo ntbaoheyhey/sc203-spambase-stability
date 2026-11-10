@@ -264,3 +264,7 @@ The user briefly paused the first v20c prompt, then supplied a byte-identical re
 The S2-lite driver preparation briefly committed a source with a parse-time newline typo; compilation failed and no official launch occurred. The typo was repaired before a successful 23-group invented-data driver check. Its first fixture path was outside the repository and was correctly rejected by the portable-artifact guard; rerunning the fixture in the local QA directory passed. The successful receipt, not either failed setup, is the prerequisite for official dispatch.
 
 Two administrative v20c git wrappers failed parsing before execution. The corrected straight-line pull confirmed the remote branch was current; the corrected commit uses only existing sealed results. No scientific or remote job was restarted.
+
+## v20c watcher registry recovery — 2026-11-10T09:07:05.774041+00:00
+
+Watcher 94995 exited at 09:01Z with TypeError because the S2 dispatch wrote a scalar PID where snapshot expects {pid, signature}. S2 completed independently with 46 sealed group results and zero new metric calls. Preserve the failed watcher log; repair only the process-registry schema, verify the singleton is free and restart the status-only watcher once. No scientific controller or Kaggle job is stopped, restarted or duplicated. Root STOP and STOP_WATCHER are absent.

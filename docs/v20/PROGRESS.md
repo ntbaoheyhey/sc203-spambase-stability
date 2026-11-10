@@ -20,3 +20,4 @@
 | 2026-11-10T08:25:03.293879+00:00 | 1400/1400 | v20b: G1 and both codec CPU jobs running; remaining GPU shards submitted once (second queued); charged GPU bound 9.5/12, project 44.9955204/58. Pilot terminal logged 0.459533 T4-h. Seven gate/codec controls pass. |
 | 2026-11-10T08:33:58.302950+00:00 | 1400/1400 | v20b: both remaining GPU shards running; G1 and codec CPU active. Watcher refreshed cleanly to PID 94995 with remote 45-minute WAKE; fourteen controls pass. No scoring/kernel restart. |
 | 2026-11-10T08:52:51.778280+00:00 | 1400/1400 | v20c confirmed; FAD-only baseline gate PASS; G1 PASS 34/34 fits, max 7.43 s; power N=64/54 versus dev-1 24. Four existing kernels remain active; G2 waits for causal decision tree. |
+| 2026-11-10T09:07:05.774041+00:00 | 1400/1400 | v20c S2-lite COMPLETE, fixed and C* FAIL; zero rescoring. Forty-source train ablation prereg/manifest committed. Watcher schema recovery diagnosed; four existing kernels remain active. |
