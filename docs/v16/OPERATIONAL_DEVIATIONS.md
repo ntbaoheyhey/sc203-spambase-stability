@@ -210,3 +210,7 @@ During the final monitoring handoff, an administrative command to append the 130
 ## v20b authorized continuation — 2026-11-10T06:46:55.582091+00:00
 
 Read existing C1–C3 authorization without rewriting it; v20b supplies the approved C2/C3 scope. No root STOP exists. Remove only the STOP_WATCHER matching v20a clean shutdown (SHA256 f9940f223fae31e3cf013390135d5de8f93595b0f91d57a5d7af995605b78fb4), preserving its bytes in v20b/preparation.json, before restarting the status-only watcher. Original scientific sources, frozen C*, score receipts and prior stop evidence remain unchanged. The preparation script initially failed Python parsing before any side effect; the literal newline escape was corrected before successful preparation, with no scientific process launched or restarted.
+
+## v20b S2-lite baseline gate — 2026-11-10
+
+Synthetic fixture passes. Baseline fidelity-budget point/CI cells reproduce exactly and all KL/SSIM/PQ mean cells pass, but all nine FAD points exceed the explicitly required 1e-9 tolerance (maximum 8.962923e-8). Original sqrtm replay also exceeds it (maximum 2.001508e-8). This is a numerical validation failure, not a restartable pre-output operational error. Stop A2 before either official run; do not relax the threshold, copy published aggregates as reproduced outputs, or issue any new metric request. REPORT_PHASE_A.md and v20b/baseline-reproduction.json retain the diagnosis. During fixture preparation, a receipt path was made repository-relative before its first commit; no scientific execution was restarted.
