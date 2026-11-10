@@ -1029,3 +1029,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:07:44.303244+00:00 — PRE-STEP 5b/live-state session bounds: authority=AUTHORIZATION.md live-state requirement; duplicate check=renderer only, no job/source/evidence rewrite; account=none/GPU=0. Expected completion remains unknown when start/throughput is unverified; copy each session timeout from its committed spec.
 
 2026-11-10T21:07:57.816002+00:00 — RESULT R/collect-json ablation-score-2-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T201458.421637+0000/result.json; no retry.
+
+2026-11-10T21:08:18.110752+00:00 — PRE-STEP R/bounded live observation ablation-score-1-1: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=mnhcutephoomaique, GPU=0. Timeout detaches observer only.
+
+2026-11-10T21:08:19.360633+00:00 — PRE-STEP 5e/private baseline model grant: authority=AUTHORIZATION.md six-account private access and fix-3 baseline queue; duplicate check=committed unique source plan, existing pinned dataset only; account=lquangnhtt, quota=read-only/zero GPU. Preserve visibility, dataset version and all existing IAM bindings; no model/data download or kernel submission.
+
+2026-11-10T21:08:26.207276+00:00 — RESULT 5e/private baseline model grant lquangnhtt: PRIVATE_MODEL_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-model-grant-2026-11-10T210819.360821+0000/result.json
+
+2026-11-10T21:08:27.230325+00:00 — PRE-STEP 5b/live-state session bounds: authority=AUTHORIZATION.md live-state requirement; duplicate check=renderer only, no job/source/evidence rewrite; account=none/GPU=0. Expected completion remains unknown when start/throughput is unverified; copy each session timeout from its committed spec.
+
+2026-11-10T21:08:27.233125+00:00 — RESULT 5b/live-state session bounds: each job now carries its committed timeout and explicitly unknown end estimate; no guessed deadline or job change.
