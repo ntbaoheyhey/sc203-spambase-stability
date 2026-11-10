@@ -6,6 +6,8 @@ from pathlib import Path
 import sys
 import time
 import types
+import tarfile
+import shutil
 import urllib.request
 import numpy as np
 import soundfile as sf
@@ -70,7 +72,9 @@ def load(pin,device):
         model=DacModel.from_pretrained(root,local_files_only=True).float().to(device).eval().requires_grad_(False)
         def roundtrip(x):
             # Released DAC is mono. Treat L/R independently as two batch items.
-            return model(x[:,None,:]).audio_values.squeeze(1)
+            length=x.shape[-1]
+            padded=torch.nn.functional.pad(x,(0,(-length)%model.config.hop_length))
+            return model(padded[:,None,:]).audio_values.squeeze(1)[...,:length]
     else:
         assert pin['name']=='EnCodec-48k'
         model=EncodecModel.from_pretrained(root,local_files_only=True).float().to(device).eval().requires_grad_(False)
@@ -95,13 +99,36 @@ def main(spec):
     sources={}
     for r in sorted(spec['rows'],key=lambda r:r['id']):sources.setdefault(r['source_id'],r)
     records={s:dict(source_id=s,codecs={},official_split='train') for s in sources}
+    if spec.get('recovery'):
+        recovery=spec['recovery']
+        archives=list(Path('/kaggle/input').rglob(recovery['archive_name']))
+        assert len(archives)==1 and sha(archives[0])==recovery['archive_sha256']
+        prior=Path('/kaggle/temp/codec-preserved');prior.mkdir(exist_ok=False)
+        with tarfile.open(archives[0]) as archive:
+            assert all(m.isfile() and not Path(m.name).is_absolute() and '..' not in Path(m.name).parts for m in archive.getmembers())
+            archive.extractall(prior,filter='data')
+        old=json.loads((prior/'preserved.json').read_text())
+        assert set(old['sources'])==set(sources) and old['metric_calls']==0
+        for source,record in old['sources'].items():
+            pp,pr=prepared[sources[source]['id']]
+            assert record['clean_sha256']==sha(pp/'C.wav')==pr['hashes']['C']['wav_sha256']
+            folder=out/source;folder.mkdir()
+            for name,pin in record['codecs'].items():
+                assert name=='SAME-L' and sha(prior/source/(name+'.wav'))==pin['sha256']
+                for suffix in ('.wav','-intent.json','-result.json'):
+                    shutil.copyfile(prior/source/(name+suffix),folder/(name+suffix))
+            records[source]=record
+        shutil.copyfile(prior/'SAME-L-setup.json',out/'SAME-L-setup.json')
     # Synthetic pipeline checks occur before this model's first real render.
     for pin in spec['codecs']:
+        if all(pin['name'] in r['codecs'] for r in records.values()):
+            assert json.loads((out/(pin['name']+'-setup.json')).read_text())['pin']==pin
+            continue
         model,roundtrip=load(pin,'cuda')
         t=torch.arange(44100,device='cuda',dtype=torch.float32)/44100
         synth=torch.stack([.1*torch.sin(2*torch.pi*440*t),.08*torch.sin(2*torch.pi*660*t)])
         with torch.inference_mode():check=roundtrip(synth)
-        assert check.shape[0]==2 and check.shape[1]>=44100 and torch.isfinite(check).all()
+        assert check.shape[0]==2 and check.shape[1]>=44100 and torch.isfinite(check).all(), (pin['name'],list(check.shape))
         write(out/(pin['name']+'-setup.json'),dict(status='PASS',pin=pin,synthetic_shape=list(check.shape),
             precision='float32',device='cuda',metric_calls=0,source_hashes=spec['source_hashes']))
         for source,row in sorted(sources.items()):
