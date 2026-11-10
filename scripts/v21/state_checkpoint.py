@@ -34,6 +34,8 @@ def main():
     requested_step = args.step
     stop_path = base.parent/'v21/fix-1/repeated-remote-dns-stop/diagnosis.json'
     active_stop = stop_path.exists() and (base.parent/'watch/STOP_WATCHER').exists()
+    overnight = '## v21c fix-3 / section 5e' in Path('docs/v20/AUTHORIZATION.md').read_text()
+    active_stop = active_stop and not overnight
     if active_stop:
         stop_record = read(stop_path)
         assert stop_record['status'] == 'DONE_WRITTEN_STOP_RULE_NOT_SCIENTIFIC_COMPLETION'
@@ -49,7 +51,7 @@ def main():
     names = ['codec-generate-1'] + ['ablation-score-2-' + str(i) for i in range(1, 5)]
     for p in sorted(base.glob('*/submission-intent.json')):
         if p.parent.name.startswith(('codec-score-dev-1', 'codec-score-run1400',
-                                     'ablation-score-1-', 'codec-comparison-score')):
+                                     'ablation-score-1-', 'codec-comparison-score', 'bootstrap-', 'codec-dev1p2')):
             if p.parent.name not in names:
                 names.append(p.parent.name)
     jobs = []
@@ -122,7 +124,9 @@ def main():
         '| Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |',
         '|---|---|---|---|---|',
     ]
-    for j in jobs:
+    pending = [j for j in jobs if j['collection'] is None or j['status'] not in ('COMPLETE','ERROR','CANCELLED','REJECTED_NO_JOB')]
+    display_jobs = jobs if len(jobs) <= 18 else pending + [j for j in jobs if j not in pending][-4:]
+    for j in display_jobs:
         c = j['collection']
         label = f"{c['files_verified']} file hashes PASS" if c else 'INCOMPLETE / no receipt'
         lines.append(f"| {j['account']} | {j['ref']} / {j['kernel_id']} | {j['submitted_utc']} | {j['status']} / {j['status_utc']} | {label} |")
@@ -153,6 +157,26 @@ def main():
                      'Prior STOP_REPORT is superseded.',
                      'Historical audio-provenance stops are superseded; the current remote DNS STOP_REPORT remains active.')
                  for line in lines]
+    if overnight:
+        replacements = {
+            'Blockers:': 'Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: '+(' | '.join(args.blocker) if args.blocker else 'none'),
+            'AMENDMENT-2': 'Provenance: Phase R uses existing outputs/caches. New train audio requires committed pinned HF revision/LFS path-size-hash, verification and decoded-clip reuse receipts; unverifiable assets are parked.',
+            'FGD train provenance:': None,
+            'FGD decoded clip': None,
+            'DO NOT STOP': 'v21c fix-3 / section 5e — user 2026-11-10 19:08Z: overnight never-idle. Soft blockers => PARK + MOVE ON; scientific gates stay branch-local; preserve all hard boundaries.',
+            'DONE:': 'Queue: Phase R > research 5d > FGD design/code/tests > train/LFS manifests > gated F0 bundle > train M1/B1-0 > report/figures > paper/related work.',
+            'Before pausing output:': 'If nothing runnable: poll <=9 min, update STATE and hourly PROGRESS/HANDOFF; do not end merely for infrastructure, quota, permission or scientific-gate blockers.',
+            'Resume:': 'Resume: Read STATE -> AUTHORIZATION -> HANDOFF -> PROGRESS, pull/reconcile receipts/HEAD, choose the highest-value unblocked section-5e item; park failures and continue.',
+        }
+        updated = []
+        for line in lines:
+            found = next((key for key in replacements if line.startswith(key)), None)
+            if found is None:
+                updated.append(line)
+            elif replacements[found] is not None:
+                updated.append(replacements[found])
+        lines = updated
+        lines.insert(10, f'All {len(jobs)} tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.')
     assert len(lines) <= 60, len(lines)
     state.write_text('\n'.join(lines)+'\n')
     if args.handoff:
@@ -160,7 +184,7 @@ def main():
         existing = handoff.read_text()
         marker = '\n## Archived onboarding handoff\n'
         historical = existing.split(marker,1)[-1] if marker in existing else existing
-        current = '# SC203 v21 handoff — '+('active repeated-remote-failure stop' if active_stop else 'live Phase R continuation')+'\n\n'
+        current = '# SC203 v21 handoff — '+('active repeated-remote-failure stop' if active_stop else 'overnight section-5e continuation' if overnight else 'live Phase R continuation')+'\n\n'
         current += f'Updated {utc}. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.\n\n'
         current += '\n'.join(lines[2:])+'\n\n'
         current += 'Authorization carried forward: six explicitly allowed profiles only; real quota and complete-session feasibility, no old project cap. Close Phase R before conditional FGD on official TRAIN. Use existing Phase R outputs/caches; never resubmit original jobs. Selected FGD audio uses the pinned dataset revision and metadata/hash receipts. Keep >=50 GB free, no new test audio, no test-driven choice, no fresh-test G4 scoring, no duplicate sealed metrics, no merge/publication; preserve the private draft PR. Never kill the external awake process. Update STATE/commit/push every step and this handoff at least hourly.\n\n'

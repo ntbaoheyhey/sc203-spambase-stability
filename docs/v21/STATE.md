@@ -1,13 +1,14 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T19:07:48.415771+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: DONE written stop rule: repeated remote bootstrap_pypi_dns
-Exact next action: No further scientific action without explicit continuation. Preserve active original collectors and their receipts; queued launches are blocked. Read STOP_REPORT.md.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4f35df7cf73ea2bb7f8cb6e04a9e9a96f9445a63`.
+Updated UTC: 2026-11-10T19:11:20.731476+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 record section 5e and park repeated DNS blocker
+Exact next action: Restart status-only monitoring with archived stop flag; collect original ablation parts 3/4; prepare CPU bootstrap dry-run and independent Phase R bundles.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `c96335e8390d529d894fd579bdf11262b9e3e0a6`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T190748.415771+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 156.267 GB (156267204608 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T191120.731476+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 156.222 GB (156222423040 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: ["outputs/v16_20261108T162135Z/watch/STOP_WATCHER"].
 Jobs below retain original identities; terminal status does not mean collection is complete.
+All 11 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
 |---|---|---|---|---|
 | aajayagh | aajayagh/sc203-v20-codec-generate-1-20261110 / 144161954 | 2026-11-10T08:12:58.491774+00:00 | COMPLETE / 2026-11-10T16:27:57.610908+00:00 | 450 file hashes PASS |
@@ -23,21 +24,19 @@ Jobs below retain original identities; terminal status does not mean collection 
 | vientaifjs | vientaifjs/sc203-v20-codec-score-dev-1-4part-4-20261110 / 144243621 | 2026-11-10T17:32:46.377661+00:00 | COMPLETE / 2026-11-10T18:14:07.110675+00:00 | 1851 file hashes PASS |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 47805 37137    44:00 caffeinate -i -s
-Blockers: ACTIVE STOP: original and sole recovery failed bootstrap DNS; recovery limit exhausted
+- 76261 37137    01:57 caffeinate -i -s
+Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.
 Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.
 Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.
 No Phase R group verdict yet; F0/F1/F2 remain gated. No partial group statistics.
-AMENDMENT-2 (user 2026-11-10 17:24Z): Phase R needs no new audio; metadata has no audio hashes and must never block Phase R. Historical audio-provenance stops are superseded; the current remote DNS STOP_REPORT remains active.
-FGD train provenance: commit pinned HF revision tree path/size/LFS SHA256 before download; verify stored shard bytes/size; one re-download on mismatch, second mismatch STOP; non-LFS ETag+size marked weaker.
-FGD decoded clip first-seen hashes go to registry; reuse must match. Cross-check source IDs and official TRAIN split against verified metadata, zero test/validation. Asset STOP means failure of amendment-2 B.1–B.4.
-DO NOT STOP UNTIL DONE (user 2026-11-10 17:07Z; AUTHORIZATION.md persistence amendment).
-DONE: F2 freeze/prereg committed+pushed, or evidence-backed stop: non-codec Phase R; F0.1 FAIL; identical prior; root STOP; required asset not hash-verifiable; all six quotas exhausted; required authorization missing; repeated remote/scientific/metric/asset/data-integrity failure only.
+Provenance: Phase R uses existing outputs/caches. New train audio requires committed pinned HF revision/LFS path-size-hash, verification and decoded-clip reuse receipts; unverifiable assets are parked.
+v21c fix-3 / section 5e — user 2026-11-10 19:08Z: overnight never-idle. Soft blockers => PARK + MOVE ON; scientific gates stay branch-local; preserve all hard boundaries.
+Queue: Phase R > research 5d > FGD design/code/tests > train/LFS manifests > gated F0 bundle > train M1/B1-0 > report/figures > paper/related work.
 Running jobs, phase transitions and diagnosable errors do not end the turn. While waiting: serialized read-only polls <=9 min plus novelty/design, adapter tests after novelty, train metadata audits or next bundles; scientific gates remain closed until met.
-Before pausing output: write exact next action here and execute it. Only at DONE finalize STATE/HANDOFF, stop watcher with STOP_WATCHER (not external caffeinate), push and report section 7.
+If nothing runnable: poll <=9 min, update STATE and hourly PROGRESS/HANDOFF; do not end merely for infrastructure, quota, permission or scientific-gate blockers.
 Before each step: append PROGRESS with phase/step, authorization line, duplicate check and account/quota; after it update STATE and commit/push exact task paths.
 After compaction/gap >15 min, before submit/download/GPU spend, or uncertainty: read STATE → AUTHORIZATION → HANDOFF_v21 → PROGRESS tail; pull ff-only; reconcile HEAD/receipts before action.
-Resume: Explicit continuation is required after the repeated remote DNS stop; read STATE, AUTHORIZATION, HANDOFF and STOP_REPORT; reconcile any collector HEAD advances first.
+Resume: Read STATE -> AUTHORIZATION -> HANDOFF -> PROGRESS, pull/reconcile receipts/HEAD, choose the highest-value unblocked section-5e item; park failures and continue.

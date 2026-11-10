@@ -72,3 +72,7 @@ Resume prompt: Read STATE → AUTHORIZATION → HANDOFF_v21 → PROGRESS tail; p
 Watcher 41204 is absent from ps and reports STOPPED_CLEANLY at 2026-11-10T18:22:24.897606+00:00. Its cooperative flag remains present; no external awake process was signalled. Collector 13589's 8797 receipt hashes were reverified without recollection. Existing collector processes and partial bytes are preserved; pending collections are blocked, not deleted. Their later commits may advance HEAD while the explicit remote stop remains active. State rendering now preserves this stop across those callbacks and labels the earlier HTTP400 attempt REJECTED_NO_JOB. Evidence: `outputs/v16_20261108T162135Z/v21/fix-1/repeated-remote-dns-stop/closeout.json`.
 
 PR #4 OPEN/draft and repository private were rechecked. No fresh-test metric, new job, GPU spend or audio download occurred in closeout. The unfinished H1–H4, ViSQOL/full ceilings, comparator scoring, research and FGD tasks remain recorded; no scientific success or failure is fabricated. Final checkpoint resolves with `git log -1 --format=%H -- outputs/v16_20261108T162135Z/v21/fix-1/repeated-remote-dns-stop/closeout.json`.
+
+## Superseded task-wide stop — user 2026-11-10 19:08Z
+
+Section 5e explicitly continues the session. The earlier DNS failure evidence remains unchanged; the blocked partition is parked in BLOCKED.md while authorized alternatives and independent work proceed. No scientific gate or integrity requirement is waived.
