@@ -461,3 +461,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:56:40.150342+00:00 — PRE-STEP R/poll codec-score-run1400-4part-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T19:56:42.886509+00:00 — RESULT R/poll codec-score-run1400-4part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T195640.150614+0000/result.json; no retry.
+
+2026-11-10T19:56:48.154728+00:00 — PRE-STEP R/collect-json codec-dev1p2-aaj: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-dev1p2-aaj/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:58:17.204934+00:00 — PRE-STEP 5e complete guarded F0 template and provenance loss tests: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T19:58:39.683972+00:00 — RESULT 5e/F0 preparation: eight pinned-runtime adapter contracts PASS; six local provenance/loss contracts PASS; missing-prerequisite smoke guard PASS before model/GPU allocation. No F0 training/scoring. Evidence=outputs/v16_20261108T162135Z/v21/fgd-f0-preparation-v1/receipt.json
