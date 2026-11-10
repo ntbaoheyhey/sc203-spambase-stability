@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/submit_gpu_after_local_lock.py", line 106, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/submit_gpu_after_local_lock.py", line 102, in main
+    registry(dict(run_id=folder.name,utc=now(),kind='gpu_kaggle',account=spec['account'],ref=spec['ref'],
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v20/kaggle_job.py", line 23, in registry
+    assert row['run_id'] not in {json.loads(s)['run_id'] for s in f if s.strip()}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
