@@ -2623,3 +2623,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:40:19.253437+00:00 — PRE-STEP R/bounded poll baseline-score-dev3-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-10T23:40:21.409080+00:00 — RESULT R/bounded poll baseline-score-dev3-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T234019.253156+0000/result.json; original remote job retained.
+
+2026-11-10T23:40:36.502462+00:00 — PRE-STEP R/diagnosed original metadata transport recovery: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T23:41:21.842019+00:00 — STATE HEAD mismatch: prior checkpoint 74c10bba168c61559f70425bb7547f9ea409bdec, live d834c0fad1740936d38a2b9d4945c6a4c2e7877b; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T234121.842019+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
