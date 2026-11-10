@@ -1,23 +1,43 @@
-# Fixed B1 test report — second-failure stop
+# Fixed B1 confirmatory report — v19 third-attempt stop
 
-The fixed scoring campaign has 1,400/1,400 stored sample receipts, but **no confirmatory fixed-B1 verdict is available**. S2 failed twice; the one permitted v18 rerun is exhausted. This is an execution failure, not evidence that B1 fails the seven scientific criteria.
+S1 has 1400/1400 stored scores. The sole authorized v19 S2 attempt (0002) stopped at the missing Step 0 ready_for_B1 field after collection verification and numerical imports, before any group computation. There is no confirmatory B1 verdict. A fourth S2 attempt is not authorized. See V19_S2_STOP_DIAGNOSIS.md.
 
-The original attempt 0000 rejected three content-addressed VAE cache aliases because their paths differed. After the committed check repair and seven passing generated-content controls, attempt 0001 refused the changed checker hash in the immutable analysis binding. The wrapper records exit code 3 and `Immutable controller document differs`. The refusal happened before collection verification and statistical imports; no group analysis, figures, CIs or decisions were generated. The inner failure receipt is absent because the binding write precedes its try/finally; the durable outer receipt is retained.
-
-| Locked criterion | B1-0 | B1-C |
+| Criterion | B1-0 | B1-C |
 |---|---|---|
-| 1: mel-SSIM lower CI > 0 versus S | NA | NA |
+| 1: SSIM lower CI > 0 versus S | NA | NA |
 | 2: PQ delta >= -0.10 | NA | NA |
-| 3: KL <= 1.05 times S | NA | NA |
-| 4: one fidelity metric improves over X and blend 0.5 with CI | NA | NA |
-| 5: every registered group retained and reported | NA | NA |
-| 6: mean/per-attribute target guard | NA | NA |
-| 7: SSIM/guard point dominance over residual lambda=1 | NA | NA |
+| 3: KL <= 1.05 × S | NA | NA |
+| 4: One fidelity metric beats X and blend 0.5 with CI | NA | NA |
+| 5: Complete group reporting | NA | NA |
+| 6: Mean/per-attribute target guard | NA | NA |
+| 7: SSIM/guard dominance over residual lambda=1 | NA | NA |
 
-All, Single/Double/Triple and all 19 types remain NOT EVALUABLE. Strongest/weakest types, source-clustered CIs, Holm results, B1 versus residual lambda=1, and B1 versus the 0.5 blend cannot be reported. No partial or validation number substitutes for a fixed-test result. Figure/group review is NA because no S2 output exists.
+| Registered group | B1-0 C1–C7 | B1-C C1–C7 |
+|---|---|---|
+| All | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| Single | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| Double | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| Triple | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:small | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:big | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:mix | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:real | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:volume | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:stereo | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:clip | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:airy | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:boom | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:bright | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:clarity | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:comp | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:dark | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:mic | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:mud | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:punch | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:vocal | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:warm | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
+| attribute:xband | NA/NA/NA/NA/NA/NA/NA | NA/NA/NA/NA/NA/NA/NA |
 
-The original 23 groups, 1,000 source resamples, 4,600 Holm slots, seven criteria, approved KL/PQ/lag amendment and 1e-6 tolerances are unchanged. External parity and lag failures remain disclosed in GATE_AMENDMENT_AUTHORIZED.md. No score, metric call, trial or GPU work was added by S2.
+No strongest/weakest type, CI, Holm decision, residual comparison or blend comparison is available. No figure review can be performed because S2 generated no figure. All 23 groups, 1000 source resamples, seed 20261108, 4600 Holm slots, seven criteria and approved KL/PQ/lag amendment remain unchanged. The descriptive frame-RMS note will be attached from its separate authorized diagnostic receipt; it cannot replace any criterion.
 
-C* is separately frozen as EXPLORATORY after validation; its test scoring is still unauthorized and absent. No third S2 attempt is allowed by v18. The old binding and both attempt intents remain untouched.
-
-Evidence: `outputs/v16_20261108T162135Z/v18/s2-second-failure.json`, `v18/s2-execution/`, `b1-official-analysis/attempts/0001/intent.json`, and `docs/v16/V18_S2_DIAGNOSIS.md`.
+C* remains separately frozen and EXPLORATORY. U2 authorizes its one pass only after this documented Part A stop.

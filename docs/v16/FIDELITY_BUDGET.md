@@ -2,7 +2,7 @@
 
 Verified: original per-sample metrics, 200 official-test sources ×7 variants; no baseline metric recomputation. 1000 source bootstrap resamples, seed20261108. The two deltas telescope numerically but do not identify independent causal components.
 
-B1 recovery is NOT EVALUABLE: S2 reached the explicit second-failure stop, before generating any statistics. The fixed campaign has 1,400 stored receipts, but no reviewed B1 recovery result or CI exists. The original baseline numbers and support below are unchanged; they are not a common-support B1 comparison. See B1_TEST_REPORT.md and v18/s2-second-failure.json. The approved KL/PQ/lag amendment remains unchanged; original external parity and lag checks remain FAIL.
+B1 recovery is NOT EVALUABLE: The sole authorized v19 third S2 attempt stopped at the missing ready_for_B1 field before any group calculation. The fixed campaign has 1,400 stored receipts, but no reviewed B1 recovery result or CI exists. The original baseline numbers and support below are unchanged; they are not a common-support B1 comparison. See B1_TEST_REPORT.md and v19/s2-run-result.json. The approved KL/PQ/lag amendment remains unchanged; original external parity and lag checks remain FAIL.
 
 | Group | N samples/sources | X | V | S | Codec V−X [95% CI] | Restoration S−V [95% CI] | B1 recovery |
 |---|---:|---:|---:|---:|---|---|---|

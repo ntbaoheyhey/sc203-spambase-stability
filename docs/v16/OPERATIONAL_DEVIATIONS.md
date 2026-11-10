@@ -166,3 +166,13 @@ No official attempt, model call or data write occurred in the failed invocations
 ## v19 preflight utility import repair — 2026-11-10T01:28:31.542971+00:00
 
 The first full preflight verified collection metadata but failed its final no-numerical-import assertion: importing close_validation solely for committed/fresh helpers pulled in NumPy. No statistic, metric or model was invoked. The v19 preflight now uses standard-library-only helpers and asserts absence of numerical imports at both entry and exit. Repeated preflight 0001 passed over all 1,400 samples and 122,622 artifacts. The official entry and scientific pins are unchanged. Setup command construction errors had no data/controller side effects and were corrected before the successful pull. The synthetic selected fixture initially selected a statistics-only environment without Torch; it failed before reading data or creating a fixture attempt. It will use the canonical v14-device environment.
+
+## v19 third S2 attempt stopped — 2026-11-10T01:33:49.743625+00:00
+
+Attempt 0002 failed after complete verification and numerical imports at a missing Step 0 ready_for_B1 convenience field. No groups or criteria were calculated. The preflight boundary and synthetic stub did not expose this downstream schema assumption. This is documented in V19_S2_STOP_DIAGNOSIS.md. Part A is stopped; no fourth attempt or scientific patch is made. U2 permits moving to C*.
+
+## v19 C* legacy-freeze compatibility view
+
+The v18 freeze deliberately left the legacy v16 executor disconnected. A read-only v19 adapter binds that exact immutable v18 artifact to the unchanged b1_selected_execution entry point, exposing the equivalent support_frames, canonical_runtime and manifest fields in memory. No freeze, config, normalizer, scientific implementation or environment is changed. The additional selected-analysis modules are checked byte-for-byte against the original freeze commit 29e881eb, before any test pass. The selected family remains exactly 2300 slots as required by v19, separate from fixed 4600. Synthetic selected-path controls passed on two invented samples with fake learned-model providers, real transforms/scalar arithmetic/caches/seals, and zero calls when complete requests are reused. No official audio was used. The adapter must pass freeze/runtime/storage checks before scoring.
+
+The watcher retains old v18 event labels; a v19-specific alias s2_v19 was added for the same existing PID so an old EXIT_s2 event cannot suppress a new exit flag. Thirteen fixture controls passed; no additional process or controller was launched.
