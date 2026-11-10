@@ -429,3 +429,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:49:22.736167+00:00 — PRE-STEP R/submit bootstrap-fgd-mnh: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-fgd-mnh/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T19:49:26.206842+00:00 — RESULT R/submit bootstrap-fgd-mnh: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T194922.736573+0000/result.json; no retry.
+
+2026-11-10T19:50:48.004879+00:00 — PRE-STEP 5e F0 guarded bundle, provenance checks and training-loss contracts: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T19:51:53.505504+00:00 — PRE-STEP R/poll codec-dev1p2-aaj: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-dev1p2-aaj/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:51:55.691220+00:00 — RESULT R/poll codec-dev1p2-aaj: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T195153.505907+0000/result.json; no retry.
