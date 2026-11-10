@@ -49,7 +49,7 @@ def upload(shard):
     assert not (dest/'upload-intent.json').exists(), 'Reconcile only; never resend'
     session=None;result=dict(account=spec['account'],dataset=spec['dataset'])
     try:
-        session=Session(spec['account'],dest/'transport',{'StartBlobUpload','CreateDataset','GetDataset','ListDatasetFiles'})
+        session=Session(spec['account'],dest/'transport',{'StartBlobUpload','CreateDataset'})
         from kagglesdk.blobs.types.blob_api_service import ApiStartBlobUploadRequest,ApiBlobType
         from kagglesdk.datasets.types.dataset_api_service import ApiCreateDatasetRequest,ApiDatasetNewFile,ApiGetDatasetRequest
         stop();put(dest/'upload-intent.json',dict(utc=now(),prepared=artifact(dest/'prepared.json'),single_call=True,private=True))
@@ -71,11 +71,7 @@ def upload(shard):
         with session.api.build_kaggle_client() as c:created=c.datasets.dataset_api_client.create_dataset(req)
         assert not created.error
         put(dest/'created.json',dict(utc=now(),ref=created.ref,status=created.status))
-        req=ApiGetDatasetRequest();req.owner_slug,req.dataset_slug=spec['dataset'].split('/')
-        session.operation='verify_private_preserved_input'
-        with session.api.build_kaggle_client() as c:meta=c.datasets.dataset_api_client.get_dataset(req)
-        assert meta.is_private and meta.ref==spec['dataset']
-        result.update(status='VERIFIED_PRIVATE',archive=spec['archive'],remote_hash_verified_by_worker=True)
+        result.update(status='CREATED_PENDING_VERIFICATION',archive=spec['archive'])
     except BaseException as e:
         result.update(status='BLOCKED_RECONCILE_NO_RETRY',error_type=type(e).__name__,http_status=getattr(e,'status',None),message=redact(str(e)))
     finally:
@@ -84,9 +80,32 @@ def upload(shard):
     print(json.dumps(result))
 
 
+def verify(shard):
+    dest=BASE.parent/'v20c'/('codec-preserved-'+str(shard));spec=read(dest/'prepared.json')
+    assert read(dest/'created.json')['ref'].removeprefix('/datasets/')==spec['dataset']
+    assert not (dest/'verified.json').exists()
+    session=Session(spec['account'],dest/'verification',{'ListDatasets','ListDatasetFiles'},read_only_account_lock=True)
+    try:
+        session.operation='verify_existing_private_owner_inventory';matches=[]
+        for page in range(1,101):
+            rows=session.api.dataset_list(mine=True,page=page)
+            matches.extend(row for row in rows if row.ref.removeprefix('/datasets/')==spec['dataset'])
+            if not rows:break
+        else:raise RuntimeError('Incomplete owner inventory')
+        assert len(matches)==1 and matches[0].is_private
+        listing=session.api.dataset_list_files(spec['dataset'],page_size=100)
+        files=[dict(name=f.name,bytes=f.total_bytes) for f in listing.dataset_files]
+        assert not listing.next_page_token and files==[dict(name='same-preserved.bin',bytes=spec['bytes'])]
+        put(dest/'verified.json',dict(status='VERIFIED_PRIVATE',utc=now(),dataset=spec['dataset'],private=True,
+            version=matches[0].current_version_number,files=files,archive=spec['archive'],
+            remote_hash_check='required in recovery worker before any render',new_create_calls=0))
+        print(json.dumps(read(dest/'verified.json')))
+    finally:session.close()
+
+
 def package(shard):
     dest=BASE.parent/'v20c'/('codec-preserved-'+str(shard));prepared=read(dest/'prepared.json')
-    assert read(dest/'upload-result.json')['status']=='VERIFIED_PRIVATE'
+    assert read(dest/'verified.json')['status']=='VERIFIED_PRIVATE'
     old=BASE/('codec-comparison-'+str(shard));spec=read(old/'inputs.json');meta=read(old/'spec.json')
     files={name:'scripts/v20/'+name for name in ('kaggle_runtime.py','codec_comparison.py','generation_worker.py')}
     # SAME-L is complete; its code stays pinned for source verification, never loaded again.
@@ -101,5 +120,5 @@ def package(shard):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=('prepare','upload','package'));p.add_argument('shard',type=int,choices=(1,2))
-    args=p.parse_args();{'prepare':prepare,'upload':upload,'package':package}[args.action](args.shard)
+    p=argparse.ArgumentParser();p.add_argument('action',choices=('prepare','upload','verify','package'));p.add_argument('shard',type=int,choices=(1,2))
+    args=p.parse_args();{'prepare':prepare,'upload':upload,'verify':verify,'package':package}[args.action](args.shard)
