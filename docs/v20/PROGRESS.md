@@ -2127,3 +2127,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:00:15.064873+00:00 — PRE-STEP R/poll baseline-score-dev3-part1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part1/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T23:00:17.864231+00:00 — RESULT R/poll baseline-score-dev3-part1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T230015.065046+0000/result.json; no retry.
+
+2026-11-10T23:00:24.726119+00:00 — PRE-STEP R/poll baseline-score-dev3-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T23:00:24.777909+00:00 — RESULT 5e/F0 integration preparation: local combined synthetic suite PASS; 98 tests, no real metrics/models/GPU; evidence=outputs/v16_20261108T162135Z/v21/fgd-integration-bootstrap-preparation-v1/receipt.json
+
+2026-11-10T23:00:26.882882+00:00 — RESULT R/poll baseline-score-dev3-part2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T230024.726313+0000/result.json; no retry.
+
+2026-11-10T23:00:51.339253+00:00 — RESULT 5e/baseline GPU collect-json baseline-gen-dev4-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-collect-json-2026-11-10T225917.206015+0000/result.json
+
+2026-11-10T23:01:02.081216+00:00 — RESULT fix-1/local bootstrap publication repair: 98 synthetic tests PASS; absolute-path warning kept in original local log, distinct redacted copy committed; staged snapshots preserved, zero remote replay. Evidence=outputs/v16_20261108T162135Z/v21/fgd-integration-bootstrap-publication-repair-v1/receipt.json
