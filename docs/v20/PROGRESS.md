@@ -553,3 +553,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:16:31.603740+00:00 — PRE-STEP R/dev1 ablation grant aajayagh/sc203-v20-g1-20261110: authority=AUTHORIZATION.md:82 and fix-3 section 5e; duplicate check=committed distribution with original input identities, existing IAM bindings preserved; account=aajayagh, CPU only/GPU=0. No job, metric, audio download or public resource.
 
 2026-11-10T20:16:36.666976+00:00 — RESULT R/dev1 ablation grant aajayagh/sc203-v20-g1-20261110: PRIVATE_VIEWERS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T201631.737319+0000/result.json
+
+2026-11-10T20:16:41.393900+00:00 — PRE-STEP R/dev1 ablation grant aajayagh/sc203-v20-generation-pilot-20261110: authority=AUTHORIZATION.md:82 and fix-3 section 5e; duplicate check=committed distribution with original input identities, existing IAM bindings preserved; account=aajayagh, CPU only/GPU=0. No job, metric, audio download or public resource.
+
+2026-11-10T20:16:47.084388+00:00 — RESULT R/dev1 ablation grant aajayagh/sc203-v20-generation-pilot-20261110: PRIVATE_VIEWERS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T201641.520659+0000/result.json
