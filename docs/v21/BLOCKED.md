@@ -89,3 +89,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one remote submission, no retry; original failed local receipt preserved.
 - Next alternative: reconcile the successful original job, append a distinct registry operation ID, and use that local naming repair for remaining first submissions.
 - User decision: none; local tooling repair under fix-1.
+
+## 2026-11-10T21:57:25.801299+00:00 — private metric cache grant
+
+- Item: PARKED_DIAGNOSE_NO_RETRY.
+- Evidence: `outputs/v16_20261108T162135Z/v21/metric-cache-v1/operations/grant-sirvesta128-2026-11-10T215721.853237+0000/result.json`.
+- Attempts: one bounded operation; no scientific request or automatic retry.
+- Next alternative: diagnose original transport/intent, verify any created resource before another action; continue Phase R and fixed generation.
+- User decision: none for already-authorized private cache alternatives.

@@ -1509,3 +1509,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:56:59.359761+00:00 — PRE-STEP 5e/baseline GPU accounting baseline-gen-dev3-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=vientaifjs; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
 
 2026-11-10T21:56:59.392208+00:00 — RESULT 5e/baseline GPU accounting baseline-gen-dev3-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-accounting-2026-11-10T215659.359969+0000/result.json
+
+2026-11-10T21:57:20.481772+00:00 — PRE-STEP 5e/private pinned metric cache grant: authority=AUTHORIZATION.md fix-3 train-dev baselines and private six-account asset provision; duplicate check=canonical cache manifest and one-time create/upload intents, existing local verified checkpoint files; account=sirvesta128, GPU=0. No model/audio download, metric, public resource or runtime change.
+
+2026-11-10T21:57:21.497349+00:00 — PRE-STEP 5e prepare disjoint CPU baseline score partitions from the retained pilot, preserving all metric worker and runtime pins: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T21:57:25.802375+00:00 — RESULT 5e/private metric cache grant: PARKED_DIAGNOSE_NO_RETRY; evidence=outputs/v16_20261108T162135Z/v21/metric-cache-v1/operations/grant-sirvesta128-2026-11-10T215721.853237+0000/result.json
