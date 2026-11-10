@@ -70,7 +70,7 @@ def submit(folder, spec):
         registry(dict(run_id=folder.name,utc=now(),kind='cpu_kaggle',account=spec['account'],ref=spec['ref'],status=result['status'],t4_hours=0,evidence=artifact(folder/'submission-result.json')))
     print(json.dumps(result),flush=True)
 
-def poll(folder,spec,collect):
+def poll(folder,spec,collect,metadata_only=False):
     # Kaggle derives a new kernel slug from its title, even with slug supplied.
     saved=json.loads((folder/'submission.json').read_text())
     spec=dict(spec,ref=saved['ref'].removeprefix('/code/'))
@@ -84,7 +84,8 @@ def poll(folder,spec,collect):
         row=dict(utc=now(),ref=spec['ref'],status=status)
         put(dest/'status.json',row)
         tmp=folder/'latest-status.tmp'; tmp.write_text(json.dumps(row)+'\n'); tmp.replace(folder/'latest-status.json')
-        if collect and status in ('COMPLETE','ERROR','CANCELLED') and not (folder/'collection.json').exists():
+        receipt=folder/('summary-collection.json' if metadata_only=='summary' else 'metadata-collection.json' if metadata_only else 'collection.json')
+        if collect and status in ('COMPLETE','ERROR','CANCELLED') and not receipt.exists():
             from kagglesdk.kernels.types.kernels_api_service import ApiListKernelSessionOutputRequest
             req=ApiListKernelSessionOutputRequest(); req.user_name,req.kernel_slug=spec['ref'].split('/')
             output=folder/'collected'; output.mkdir(exist_ok=True); files=[]; logs=[]
@@ -95,6 +96,8 @@ def poll(folder,spec,collect):
                 (output/'kernel.redacted.log').write_text(redact('\n'.join(logs)))
                 for entry in listing.files:
                     rel=Path(entry.file_name); assert not rel.is_absolute() and '..' not in rel.parts
+                    if metadata_only and rel.suffix not in ('.json','.jsonl','.txt','.log'): continue
+                    if metadata_only=='summary' and len(rel.parts)>2: continue
                     url=urlsplit(entry.url)
                     assert url.scheme=='https' and (url.hostname=='www.kaggleusercontent.com' or url.hostname.endswith(('.googleusercontent.com','.googleapis.com')))
                     session.storage_hosts.add(url.hostname); session.operation='v20_collect_terminal_output'
@@ -111,17 +114,17 @@ def poll(folder,spec,collect):
                 if not listing.next_page_token: break
                 req.page_token=listing.next_page_token
             (output/'kernel.redacted.log').write_text(redact('\n'.join(logs)))
-            put(folder/'collection.json',dict(utc=now(),status=status,files=files))
+            put(receipt,dict(utc=now(),status=status,files=files,metadata_only=metadata_only))
         print(json.dumps(row),flush=True)
     finally:
         if session: session.close()
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('action',choices=['submit','poll','collect']); p.add_argument('folder')
+    p=argparse.ArgumentParser(); p.add_argument('action',choices=['submit','poll','collect','collect-json','collect-summary']); p.add_argument('folder')
     a=p.parse_args(); folder=Path(a.folder); spec=json.loads((folder/'spec.json').read_text())
     assert spec['account'] in ('aajayagh','lquangnhtt') and spec['ref'].startswith(spec['account']+'/')
     stop()
     if a.action=='submit': submit(folder,spec)
-    else: poll(folder,spec,a.action=='collect')
+    else: poll(folder,spec,a.action.startswith('collect'),'summary' if a.action=='collect-summary' else a.action=='collect-json')
 
 if __name__=='__main__': main()
