@@ -1803,3 +1803,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:28:07.664639+00:00 — PRE-STEP 5e/continuation reconciliation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=exact-once amendment entries, original collector13589 receipt and existing job intents/processes; account=none/GPU=0. Reuse all original jobs and sealed data; no restart, download or metric request.
 
 2026-11-10T22:28:08.044877+00:00 — RESULT 5e/continuation reconciliation: amendment counts and collector13589 receipt hashes PASS; original jobs/processes retained. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T222807.664890+0000/evidence.json
+
+2026-11-10T22:29:00.546610+00:00 — PRE-STEP 5e/independent baseline runtime verification: authority=AUTHORIZATION.md fix-3; duplicate check=original four COMPLETE bootstrap receipts, immutable nine-part source ownership and original active collectors; account=none/GPU=0. Do not let one pending account block already-verified independent owners; no scientific pin, job identity or source assignment changes.
+
+2026-11-10T22:29:00.645128+00:00 — RESULT 5e/independent baseline runtimes: four account proofs PASS, pending aajayagh excluded. Evidence=outputs/v16_20261108T162135Z/v21/baseline-ready-dispatch-v1/receipt.json
