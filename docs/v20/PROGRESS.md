@@ -2407,3 +2407,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:19:57.392971+00:00 — PRE-STEP R/poll baseline-score-dev1-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev1-part2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T23:19:57.424091+00:00 — RESULT R/poll baseline-score-dev1-part2: returncode=1; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T231957.393174+0000/result.json; no retry.
+
+2026-11-10T23:20:04.158621+00:00 — PRE-STEP R/poll baseline-score-dev2-part1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T23:20:06.740139+00:00 — PRE-STEP R/collect-json codec-score-dev-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-dev-2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T23:20:06.774944+00:00 — RESULT R/collect-json codec-score-dev-2: returncode=1; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T232006.740305+0000/result.json; no retry.
+
+2026-11-10T23:20:06.945761+00:00 — RESULT R/poll baseline-score-dev2-part1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T232004.158797+0000/result.json; no retry.
