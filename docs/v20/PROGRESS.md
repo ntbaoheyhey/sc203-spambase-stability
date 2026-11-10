@@ -687,3 +687,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:28:37.830409+00:00 — PRE-STEP R/submit bootstrap-sir-offline: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-sir-offline/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T20:28:42.134189+00:00 — RESULT R/submit bootstrap-sir-offline: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T202837.831219+0000/result.json; no retry.
+
+2026-11-10T20:29:59.562035+00:00 — PRE-STEP 5e/full train-dev audio packaging: authority=AUTHORIZATION.md amendment-2 and fix-3 train M1/B1-0 queue; duplicate check=retain COMPLETE pilot source and shard, exclude all its rows, four disjoint shard owners, no other fgd-dev audio intent; accounts=mnhcutephoomaique,tietietie,vientaifjs; successful pinned runtime receipts, CPU/GPU=0. Expected remaining transfer inside Kaggle=16791375472 bytes; no Mac audio, models, metrics or FGD training.
+
+2026-11-10T20:29:59.562263+00:00 — LOCAL TOOLING REPAIR under fix-1: initial partition helper assumed one stored shard per source and stopped before bundles/intents. Use connected source/shard components, preserving all seven variants and avoiding duplicate shard downloads; no scientific/data-integrity failure.
+
+2026-11-10T20:29:59.617578+00:00 — RESULT 5e/full train-dev audio packaging: four disjoint CPU bundles prepared, successful pilot retained, expected remote bytes=16791375472; no transfer or scientific calls yet. Plan=outputs/v16_20261108T162135Z/v21/fgd-dev-audio-distribution-v1.json
