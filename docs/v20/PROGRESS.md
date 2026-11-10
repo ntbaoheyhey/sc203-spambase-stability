@@ -2797,3 +2797,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:56:22.874120+00:00 — PRE-STEP R/bounded poll ablation-score-1-3: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-10T23:56:25.675371+00:00 — RESULT R/bounded poll ablation-score-1-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T235622.873850+0000/result.json; original remote job retained.
+
+2026-11-10T23:56:31.826341+00:00 — PRE-STEP R/bounded poll baseline-score-dev2-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-10T23:56:34.140200+00:00 — PRE-STEP 5e/baseline closeout orchestration preparation: authority=AUTHORIZATION.md fix-3 report queue; duplicate check=already-tested analysis/render sources retained and no final analysis intent/result; account=none/GPU=0. Add complete-support, committed-source and single-intent entry guards; no real scores are read.
+
+2026-11-10T23:56:34.142682+00:00 — RESULT 5e/baseline closeout wrapper prepared with complete-support/source-hash/intent guards; no analysis or scoring performed. Evidence=outputs/v16_20261108T162135Z/v21/baseline-closeout-preparation-v1/receipt.json
+
+2026-11-10T23:56:34.525950+00:00 — RESULT R/bounded poll baseline-score-dev2-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T235631.826065+0000/result.json; original remote job retained.
