@@ -281,3 +281,11 @@ Both corrected CPU setup builds reached Bazel and failed because the upstream Ar
 ## v20c continuation bookkeeping — 2026-11-10T10:00:52.136470+00:00
 
 Two local synthetic-test invocations lacked torch or the packaged scripts/v16 import path and failed before tests or research metrics; the canonical device interpreter with the correct path then passed all four controls. A redundant local attempt to invoke the already-submitted codec-comparison-1 entry was rejected by its existing-intent guard before authentication or API calls. Both original comparison kernel identities are reconciled; no duplicate job or metric occurred.
+
+## v20c ViSQOL standard-header compatibility — 2026-11-10
+
+The archive-mirror recoveries passed dependency download, then both builds failed in pinned Abseil 20210324: uint8_t/uint64_t undeclared in str_format/extension.h under the newer GCC toolchain. No binary or research metric was produced. This differs from the prior syntax and HTTP failures. Supply the standard cstdint header explicitly through target and host C++ compiler flags, retaining all evaluator/model/dependency revisions and arithmetic. One diagnosed recovery per affected build is committed before launch; recurrence stops this setup. Preserve original terminal logs.
+
+## v20c M/S device matching — before any M/S metric
+
+The original R2 clean codec renders on CPU, while the supplementary M/S generation in the running intervention jobs uses GPU. Preserve those running jobs and outputs. Add a CPU-only M/S render for the same forty registered clean train sources and pinned VAE, so the primary L/R versus M/S contrast holds device/precision/export constant. The already-generated GPU M/S remains a separately labeled descriptive precision check. No L/R render, sealed score, or scientific setting is repeated or changed.

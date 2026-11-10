@@ -30,7 +30,12 @@ def main(spec):
         'http://sourceforge.net/projects/arma/files/armadillo-9.860.2.tar.xz',
         'https://distfiles.macports.org/armadillo/armadillo-9.860.2.tar.xz'))
     env=os.environ.copy();env['PYTHON_BIN_PATH']=sys.executable
-    subprocess.run([str(bazel),'--batch','build',':visqol','-c','opt','--jobs=2'],cwd=source,env=env,check=True)
+    # Abseil 20210324 relied on an indirect cstdint include removed by GCC 13.
+    # Supply the standard header explicitly, without changing numerical code.
+    build=[str(bazel),'--batch','build',':visqol','-c','opt','--jobs=2',
+        '--cxxopt=-include','--cxxopt=cstdint',
+        '--host_cxxopt=-include','--host_cxxopt=cstdint']
+    subprocess.run(build,cwd=source,env=env,check=True)
     shutil.copy2(source/'bazel-bin/visqol',out/'visqol')
     shutil.copy2(source/'model/libsvm_nu_svr_model.txt',out/'libsvm_nu_svr_model.txt')
     t=np.arange(480000,dtype=np.float64)/48000
@@ -52,5 +57,7 @@ def main(spec):
         binary_sha256=sha(out/'visqol'),model_sha256=sha(out/'libsvm_nu_svr_model.txt'),
         synthetic_scores=scores,mode='audio',sample_rate=48000,research_metric_calls=0,
         runtime=json.loads(Path('runtime-lock.json').read_text()),
-        transport_patch='WORKSPACE Armadillo URL uses verified MacPorts mirror; upstream archive digest unchanged')
+        transport_patch='WORKSPACE Armadillo URL uses verified MacPorts mirror; upstream archive digest unchanged',
+        compiler=subprocess.check_output(['g++','--version'],text=True).splitlines()[0],
+        build_flags=build[1:],compatibility_patch='Explicit standard cstdint header for pinned Abseil on GCC 13')
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
