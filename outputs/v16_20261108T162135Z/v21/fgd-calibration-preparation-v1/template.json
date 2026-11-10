@@ -1,0 +1,31 @@
+{
+  "status": "PREPARED_NOT_SUBMITTED_NOT_CALIBRATED",
+  "phase_r_audit": null,
+  "phase_r_analysis": null,
+  "manifest": {
+    "path": "outputs/v16_20261108T162135Z/v20c/ablation-manifest.json",
+    "sha256": "722cca9bd923c9ffceafa0dc838db16fe49d117f8c97ea263b5d0201356492aa"
+  },
+  "generation_results": [
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-generate-1/collected/ablation-generated/result.json",
+      "sha256": "146fbe2337b2d6f5cdc7d657fa7432d32a770612fd532e39a6b78fc456ab343d"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-generate-2/collected/ablation-generated/result.json",
+      "sha256": "f2f76f5e0a5cd180db7961d094dcaa94d7f853312827ed885de13485f76aea88"
+    }
+  ],
+  "output": "fgd-sigma-receipt.json",
+  "expected_shape": [
+    1,
+    64,
+    645
+  ],
+  "required_before_execution": [
+    "Audited complete codec branch with measurement/extension resolved",
+    "Bind and verify original stored EC/Z arrays by generation receipt hashes",
+    "Verify exact agreement with every sealed R7 latent distance",
+    "No new model/metric request; preserve original generation owners and exclusive output"
+  ]
+}
