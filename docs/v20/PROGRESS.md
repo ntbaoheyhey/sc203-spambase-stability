@@ -2505,3 +2505,19 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:30:07.490588+00:00 — RESULT R/bounded poll codec-metadata-inventory: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T233004.597921+0000/result.json; original remote job retained.
 
 2026-11-10T23:30:25.791256+00:00 — RESULT 5e/F0 metadata staging preparation: eight synthetic integrity tests PASS; byte-identical original seals/paths preserved, no real data or remote action. Evidence=outputs/v16_20261108T162135Z/v21/fgd-evidence-stage-preparation-v1/receipt.json
+
+2026-11-10T23:31:27.183756+00:00 — PRE-STEP R/bounded live observation ablation-score-1-3: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=tietietie, GPU=0. Timeout detaches observer only.
+
+2026-11-10T23:31:28.328813+00:00 — PRE-STEP R/bounded live observation ablation-score-1-1: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=mnhcutephoomaique, GPU=0. Timeout detaches observer only.
+
+2026-11-10T23:31:29.436280+00:00 — PRE-STEP R/bounded live observation baseline-score-dev1-part2: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=sirvesta128, GPU=0. Timeout detaches observer only.
+
+2026-11-10T23:31:30.521018+00:00 — PRE-STEP R/bounded live observation codec-metadata-inventory: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=aajayagh, GPU=0. Timeout detaches observer only.
+
+2026-11-10T23:31:44.490648+00:00 — RESULT R/bounded live observation ablation-score-1-3: {"elapsed_seconds": 11098.600932652, "completed_records": 264, "row": "R2-MS-GPU"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T233127.184354+0000/result.json
+
+2026-11-10T23:31:44.982262+00:00 — RESULT R/bounded live observation ablation-score-1-1: {"elapsed_seconds": 11441.715721934, "completed_records": 282, "row": "R7-1199064_deg2-float"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T233128.329383+0000/result.json
+
+2026-11-10T23:31:45.429537+00:00 — RESULT R/bounded live observation baseline-score-dev1-part2: {"elapsed_seconds": 3981.461550204, "completed": 19, "expected": 49, "phase": "FIXED_TRAIN_DEV_BASELINES"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T233129.436800+0000/result.json
+
+2026-11-10T23:31:47.257391+00:00 — RESULT R/bounded live observation codec-metadata-inventory: null; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T233130.521474+0000/result.json
