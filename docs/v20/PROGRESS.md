@@ -195,3 +195,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T17:58:51.700687+00:00 — PRE-STEP original-collector reconciliation: authority=AUTHORIZATION.md v21c fix-1 item 3; duplicate check=collector 13589 and parent absent, original metadata-collection receipt COMPLETE; no second collector/API call; account=lquangnhtt historical receipts only, GPU=0. Verify saved hashes and checkpoint existing output with bounded commit arguments.
 
 2026-11-10T17:58:51.700687+00:00 — RESULT original-collector reconciliation: 8797 saved file hashes PASS; original terminal receipt reused, no collection repeated. Local publication argument-size fix only; worker/spec/scientific bytes unchanged. Evidence=outputs/v16_20261108T162135Z/v21/fix-1/collector-reconciled.json.
+
+2026-11-10T18:01:40.530903+00:00 — PRE-STEP read-only dev1 inspection: authority=AUTHORIZATION.md v21c fix-1 item 5; duplicate check=original submission IDs and no part-2 collection receipt; polls/log collection only, no submit/scoring; accounts=original four recipients, serialized per account, CPU/GPU spend=0. Original collector completed and verified; its publication remains in progress.
+
+2026-11-10T18:01:58.363398+00:00 — PRE-STEP watcher restart: authority=AUTHORIZATION.md v21c fix-1 item 4; duplicate check=original watcher absent and singleton lock free, original collector checked without signalling; account=none, status-only, GPU=0. Archive prior STOP_WATCHER and restart once.

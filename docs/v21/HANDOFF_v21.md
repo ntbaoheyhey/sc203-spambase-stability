@@ -1,14 +1,14 @@
 # SC203 v21 handoff — live Phase R continuation
 
-Updated 2026-11-10T17:58:52.081055+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-10T18:02:01.484747+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 reconcile completed original ablation collector
-Exact next action: Restart status-only watcher once; diagnose original codec dev-1 part 2 ERROR; no duplicate original collection.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d637677fe70146db9f03c980f6809de314dfb2b3`.
+Phase/step: R watcher restarted once under explicit fix-1
+Exact next action: Read original codec dev-1 part 2 ERROR log; preserve collector 13589 and running parts 1/3/4.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `64f99b48e8f6fdbc7081972cbbac9c1aaffacd5c`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T175852.081055+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 161.002 GB (161002164224 bytes); minimum 50 GB (AUTHORIZATION.md:63).
-STOP files present: ["outputs/v16_20261108T162135Z/watch/STOP_WATCHER"].
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T180201.484747+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 160.847 GB (160846524416 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
 |---|---|---|---|---|
@@ -17,12 +17,14 @@ Jobs below retain original identities; terminal status does not mean collection 
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-2-20261110 / 144203375 | 2026-11-10T13:07:29.901255+00:00 | COMPLETE / 2026-11-10T17:35:20.377647+00:00 | 8797 file hashes PASS |
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-3-20261110 / 144203381 | 2026-11-10T13:07:34.843718+00:00 | COMPLETE / 2026-11-10T16:42:02.768750+00:00 | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-4-20261110 / 144203392 | 2026-11-10T13:07:39.900562+00:00 | COMPLETE / 2026-11-10T17:35:20.910796+00:00 | INCOMPLETE / no receipt |
-| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-codec-score-dev-1-4part-1-20261110 / 144243523 | 2026-11-10T17:32:04.192807+00:00 | RUNNING / 2026-11-10T17:51:21.639787+00:00 | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-codec-score-dev-1-4part-2-20261110 / 144243587 | 2026-11-10T17:32:29.568981+00:00 | ERROR / 2026-11-10T17:38:01.841406+00:00 | INCOMPLETE / no receipt |
-| tietietie | tietietie/sc203-v20-codec-score-dev-1-4part-3-20261110 / 144243602 | 2026-11-10T17:32:38.593629+00:00 | RUNNING / 2026-11-10T17:51:23.131611+00:00 | INCOMPLETE / no receipt |
-| vientaifjs | vientaifjs/sc203-v20-codec-score-dev-1-4part-4-20261110 / 144243621 | 2026-11-10T17:32:46.377661+00:00 | RUNNING / 2026-11-10T17:51:26.101624+00:00 | INCOMPLETE / no receipt |
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-codec-score-dev-1-4part-1-20261110 / 144243523 | 2026-11-10T17:32:04.192807+00:00 | COMPLETE / 2026-11-10T18:01:44.173493+00:00 | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-codec-score-dev-1-4part-2-20261110 / 144243587 | 2026-11-10T17:32:29.568981+00:00 | ERROR / 2026-11-10T18:01:52.565776+00:00 | 0 file hashes PASS |
+| tietietie | tietietie/sc203-v20-codec-score-dev-1-4part-3-20261110 / 144243602 | 2026-11-10T17:32:38.593629+00:00 | COMPLETE / 2026-11-10T18:01:45.942025+00:00 | INCOMPLETE / no receipt |
+| vientaifjs | vientaifjs/sc203-v20-codec-score-dev-1-4part-4-20261110 / 144243621 | 2026-11-10T17:32:46.377661+00:00 | COMPLETE / 2026-11-10T18:01:49.031216+00:00 | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
+- 41204 41190    00:03 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 41205 41204    00:03 /usr/bin/caffeinate -dimsu .qa/v16-metrics311/bin/python tools/v16_watch.py
 Blockers: none recorded
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
