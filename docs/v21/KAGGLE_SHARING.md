@@ -1,6 +1,10 @@
+# Live sharing continuation
+
+The repeated v21b continuation now provisions private read access needed for the approved six-account distribution (AUTHORIZATION.md continuation interpretation). Per-resource owner before/after policy, unchanged version/source hash, and single-call intents are saved under `outputs/v16_20261108T162135Z/v21/private-grants/`. A `PRIVATE_VIEWERS_VERIFIED` receipt means owner-side policy verification only; recipient checks and file/hash mapping remain required before submission. The historical read-only report below remains as evidence of what had been tested at that time. No resource is made public.
+
 # Kaggle sharing method for SC203
 
-Research recorded 2026-11-10T17:02:56.179376+00:00. This is a durable operating note, not an executed grant.
+Historical research recorded 2026-11-10T17:02:56.179376+00:00. This is a durable operating note, not an executed grant.
 
 ## Finding
 

@@ -1,13 +1,13 @@
 # SC203 v21 handoff — live Phase R continuation
 
-Updated 2026-11-10T17:11:21.890763+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-10T17:12:09.485559+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: R/private grant helper validated; no grants applied yet
-Exact next action: Apply one source grant using scripts/v21/grant_private_inputs.py and the committed dev1-distribution plan, inspect receipt and checkpoint before the next source. Continue novelty searches between remote operations.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `9840e3efaa119ef248ed5364cbae45bce4237f82`.
+Phase/step: R/private-source 0 PRIVATE_VIEWERS_VERIFIED
+Exact next action: Grant and verify source index 1 from committed dev1-distribution.json, then checkpoint.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f623e7673b9ecc4ff5539d17e0ab54cbaffa3ab4`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T171121.890763+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 162.334 GB (162334081024 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T171209.485559+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 162.378 GB (162377637888 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below are original identities; terminal status does not mean collection is complete.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
@@ -19,10 +19,10 @@ Jobs below are original identities; terminal status does not mean collection is 
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-4-20261110 / 144203392 | 2026-11-10T13:07:39.900562+00:00 | RUNNING / 2026-11-10T16:42:07.728638+00:00 | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 37847     1 05:14:07 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 92453 92377    27:06 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
-- 68504 37137 03:21:04 caffeinate -i -s
-Blockers: Prepared recipient jobs require shared source verification. | Original ablation collector progresses under lquangnhtt account read lock; monitoring must not race it.
+- 37847     1 05:14:55 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 92453 92377    27:54 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
+- 68504 37137 03:21:52 caffeinate -i -s
+Blockers: Recipient access and pinned source checks remain required; existing lquangnhtt collector continues under its account lock.
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
 Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.
@@ -38,7 +38,7 @@ Resume: Continue SC203 v21 from this file; execute the re-entry protocol, respec
 
 Authorization carried forward: six explicitly allowed profiles only; real quota and complete-session feasibility, no old project cap. Close Phase R before conditional FGD on official TRAIN. Use existing Phase R outputs/caches; never resubmit original jobs. Selected FGD audio uses the pinned dataset revision and metadata/hash receipts. Keep >=50 GB free, no new test audio, no test-driven choice, no fresh-test G4 scoring, no duplicate sealed metrics, no merge/publication; preserve the private draft PR. Never kill the external awake process. Update STATE/commit/push every step and this handoff at least hourly.
 
-Preparation sources: docs/v20/HANDOFF_v20.md immediate steps 2–6 and scripts/v20/prepare_codec_score.py. Do not package or submit dev-2 ablation again. Sharing method and evidence: docs/v21/KAGGLE_SHARING.md; the installed SDK supports user/group IAM, owner reads passed, and proposed private grants are saved but unapplied. Recipient access after grant remains unverified; retain original source owners and verify every required asset before a new account job. No UI control or foreign groups/profiles.
+Preparation sources: docs/v20/HANDOFF_v20.md immediate steps 2–6 and scripts/v20/prepare_codec_score.py. Do not package or submit dev-2 ablation again. Sharing method and evidence: docs/v21/KAGGLE_SHARING.md; the installed SDK supports user/group IAM; inspect v21/private-grants receipts for applied owner-side policies and recipient-verification receipts for effective access. Never infer recipient access from an owner-side write alone; retain original source owners and verify every required asset before a new account job. No UI control or foreign groups/profiles.
 
 ## Archived onboarding handoff
 # SC203 v21 handoff — onboarding data prerequisite
