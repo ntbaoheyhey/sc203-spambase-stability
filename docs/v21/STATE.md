@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T23:25:18.022687+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 bounded poll ablation-score-1-1
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `87e64af7f3add57c4f2f90fee19fe060c281e55b`.
+Updated UTC: 2026-11-10T23:25:23.838971+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R submit codec-metadata-inventory
+Exact next action: Collect the sole metadata inventory diagnosis when terminal; preserve original scientific owners and continue legacy dev2 metadata collection and active monitoring.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `751d48fd94c1883465faf1906d65cbfef1cf9d87`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T232518.022687+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 149.366 GB (149365559296 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T232523.838971+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 149.365 GB (149365043200 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 54 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -36,11 +36,11 @@ All 54 tracked job identities and receipt hashes are in the evidence file; termi
 | sirvesta128 | sirvesta128/sc203-v20-metric-cache-export-20261110 / 144275926 | 2026-11-10T22:02:00.354985+00:00 | COMPLETE / 2026-11-10T22:03:58.261483+00:00 | unknown / 1800s from start | 1 file hashes PASS |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 5310 10534    00:08 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python .qa/v21/scripts/bounded_observation.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-2
-- 5362  5310    00:07 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python <HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/bounded_observation.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-2 --remote
-- 5367  5344    00:07 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python .qa/v21/scripts/bounded_observation.py poll outputs/v16_20261108T162135Z/v20b/ablation-score-1-1
-- 87862     1 04:12:02 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 88111 37137 04:11:16 caffeinate -i -s
+- 5310 10534    00:15 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python .qa/v21/scripts/bounded_observation.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-2
+- 5362  5310    00:14 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python <HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/bounded_observation.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-2 --remote
+- 5579  5344    00:05 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python .qa/v21/scripts/bounded_observation.py poll outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part2
+- 87862     1 04:12:09 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 88111 37137 04:11:23 caffeinate -i -s
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
