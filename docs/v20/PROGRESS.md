@@ -2631,3 +2631,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:41:32.082212+00:00 — PRE-STEP R/metadata transport recovery v2: authority=AUTHORIZATION.md fix-3; duplicate check=original export ERROR with zero completed archives, all original metric owners COMPLETE, no active owner collector or receipt; account=aajayagh CPU/GPU=0. Diagnosis: only mount-added __output__.json differs on all three owners; every original terminal member is present. Preserve auxiliary bytes/hash separately and export the exact original inventory.
 
 2026-11-10T23:41:32.303844+00:00 — RESULT R/metadata recovery prepared: exact source/diagnostic bindings and eleven integrity tests PASS; original jobs untouched; evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/preparation/receipt.json
+
+2026-11-10T23:41:39.189651+00:00 — PRE-STEP R/submit codec-metadata-export-v2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-metadata-export-v2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T23:41:45.960282+00:00 — RESULT R/submit codec-metadata-export-v2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T234139.189814+0000/result.json; no retry.
