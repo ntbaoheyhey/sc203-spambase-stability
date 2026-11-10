@@ -89,3 +89,7 @@ Resume: read docs/v21/HANDOFF_v21.md and ONBOARDING_CHECK.md; resolve the explic
 2026-11-10T17:12:26.799718+00:00 — PRE-CALL R/private-source-3: source=aajayagh/sc203-v20-generation-remaining-1-20261110 from dev1-distribution.json; authority=AUTHORIZATION.md:22,33,36,49 and continuation interpretation; duplicate check=current policy membership and original version/script verification, no SaveKernel; account=source owner, recipients=prepared approved profiles, GPU spend=0.
 
 2026-11-10T17:12:32.658062+00:00 — RESULT R/private-source-3: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T171226.951315+0000/result.json; permission writes=1; original version/private/script hash verified if PASS. Zero new jobs/metrics/GPU hours.
+
+2026-11-10T17:12:35.100013+00:00 — PRE-CALL R/private-source-4: source=aajayagh/sc203-v20-inputs-1-headerfix-20261110 from dev1-distribution.json; authority=AUTHORIZATION.md:22,33,36,49 and continuation interpretation; duplicate check=current policy membership and original version/script verification, no SaveKernel; account=source owner, recipients=prepared approved profiles, GPU spend=0.
+
+2026-11-10T17:12:39.408331+00:00 — RESULT R/private-source-4: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T171235.243330+0000/result.json; permission writes=1; original version/private/script hash verified if PASS. Zero new jobs/metrics/GPU hours.

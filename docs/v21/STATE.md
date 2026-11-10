@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T17:12:32.695733+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: R/private-source 3 PRIVATE_VIEWERS_VERIFIED
-Exact next action: Grant and verify source index 4 from committed dev1-distribution.json, then checkpoint.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `be10fae20873ba940a27308e1c7e677b0211674a`.
+Updated UTC: 2026-11-10T17:12:39.445550+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: R/private-source 4 PRIVATE_VIEWERS_VERIFIED
+Exact next action: Verify each recipient can read metadata/output listings and pinned source receipts for all required inputs before any dev-1 job submission.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `98b295da89ae27cbf33fea13a1967569eb23414b`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T171232.695733+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 162.374 GB (162374168576 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T171239.445550+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 162.374 GB (162373955584 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below are original identities; terminal status does not mean collection is complete.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
@@ -17,9 +17,9 @@ Jobs below are original identities; terminal status does not mean collection is 
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-4-20261110 / 144203392 | 2026-11-10T13:07:39.900562+00:00 | RUNNING / 2026-11-10T16:42:07.728638+00:00 | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 37847     1 05:15:18 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 92453 92377    28:17 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
-- 68504 37137 03:22:15 caffeinate -i -s
+- 37847     1 05:15:25 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 92453 92377    28:24 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
+- 68504 37137 03:22:22 caffeinate -i -s
 Blockers: Recipient access and pinned source checks remain required; existing lquangnhtt collector continues under its account lock.
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
