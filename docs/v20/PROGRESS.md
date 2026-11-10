@@ -1265,3 +1265,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:29:30.415153+00:00 — PRE-STEP 5e/baseline GPU submit baseline-gen-dev4-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=aajayagh; quota=fresh exact-account check and conservative reservation inside submit_gpu before a sole SaveKernel. No training, metric or test-data action.
 
 2026-11-10T21:29:37.532189+00:00 — RESULT 5e/baseline GPU submit baseline-gen-dev4-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-submit-2026-11-10T212930.415329+0000/result.json
+
+2026-11-10T21:29:50.153903+00:00 — PRE-STEP 5e/private pinned metric cache verify: authority=AUTHORIZATION.md fix-3 train-dev baselines and private six-account asset provision; duplicate check=canonical cache manifest and one-time create/upload intents, existing local verified checkpoint files; account=sirvesta128, GPU=0. No model/audio download, metric, public resource or runtime change.
+
+2026-11-10T21:29:54.327546+00:00 — RESULT 5e/private metric cache verify: VERIFIED_PRIVATE_CACHE_METADATA; evidence=outputs/v16_20261108T162135Z/v21/metric-cache-v1/operations/verify-sirvesta128-2026-11-10T212951.501583+0000/result.json
