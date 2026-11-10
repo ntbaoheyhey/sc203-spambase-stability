@@ -2309,3 +2309,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:13:40.690480+00:00 — PRE-STEP R/poll baseline-score-dev1-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev1-part2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T23:13:42.762534+00:00 — RESULT R/poll baseline-score-dev1-part2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T231340.690654+0000/result.json; no retry.
+
+2026-11-10T23:13:51.313178+00:00 — PRE-STEP 5e/baseline score launch preflight baseline-score-dev4-part1: authority=AUTHORIZATION.md fix-3; duplicate check=global submitted baseline ownership, committed nine-part source plan, pilot exclusion and original receipt hashes; account=aajayagh, CPU/GPU=0. Passing pinned runtime/cache and private inputs, unchanged scientific bytes, complete-session bound verified.
+
+2026-11-10T23:13:52.408343+00:00 — PRE-STEP R/poll baseline-score-dev3-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T23:13:54.493731+00:00 — RESULT R/poll baseline-score-dev3-part2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T231352.408549+0000/result.json; no retry.
