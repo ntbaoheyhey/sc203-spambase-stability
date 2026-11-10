@@ -147,3 +147,7 @@ Resume: read docs/v21/HANDOFF_v21.md and ONBOARDING_CHECK.md; resolve the explic
 2026-11-10T17:32:44.730780+00:00 — PRE-STEP R/submit codec-score-dev-1-4part-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T17:32:49.858038+00:00 — RESULT R/submit codec-score-dev-1-4part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T173244.731144+0000/result.json; no retry.
+
+2026-11-10T17:33:11.183771+00:00 — PRE-STEP R/collector-lock-diagnosis: authority=AUTHORIZATION.md:90–91,99; duplicate check=ps identifies original collector and parent loop, no second collector or scoring; account=lquangnhtt, read-only local diagnosis/GPU=0. Examine latency and serialization before a bounded collection recovery; source=kaggle_job.py poll and existing transport receipts.
+
+2026-11-10T17:34:43.816876+00:00 — RESULT R/collector-lock-diagnosis: one local recovery prepared and syntax PASS; no remote failure/retry. Existing targets retained; pooled HTTP and serialized status polling added. Evidence=outputs/v16_20261108T162135Z/v21/collector-recovery/diagnosis.json

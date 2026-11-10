@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 from urllib.parse import urlsplit
 sys.path.insert(0, 'scripts/v16')
 from common import now, put, sha, artifact, stop, redact
@@ -77,6 +78,7 @@ def poll(folder,spec,collect,metadata_only=False):
     assert spec['ref'].startswith(spec['account']+'/')
     dest=folder/'polls'/now().replace(':',''); dest.mkdir(parents=True)
     session=None
+    http=None
     try:
         session=Session(spec['account'],dest,{'GetKernelSessionStatus','ListKernelSessionOutput'},read_only_account_lock=True)
         session.operation='v20_status_only'
@@ -84,11 +86,36 @@ def poll(folder,spec,collect,metadata_only=False):
         row=dict(utc=now(),ref=spec['ref'],status=status)
         put(dest/'status.json',row)
         tmp=folder/'latest-status.tmp'; tmp.write_text(json.dumps(row)+'\n'); tmp.replace(folder/'latest-status.json')
+        last_account_poll = 0.0
+        def refresh_account():
+            # Status and collection remain serialized under the same account lock.
+            nonlocal last_account_poll
+            if time.monotonic()-last_account_poll < 180:
+                return
+            for item in json.loads((BASE/'kaggle-runs.json').read_text())['runs']:
+                if item['account'] != spec['account']:
+                    continue
+                peer = Path(item['folder'])
+                if not (peer/'submission.json').exists():
+                    continue
+                previous = json.loads((peer/'latest-status.json').read_text()) if (peer/'latest-status.json').exists() else {}
+                if previous.get('status') in ('COMPLETE','ERROR','CANCELLED'):
+                    continue
+                identity = json.loads((peer/'submission.json').read_text())['ref'].removeprefix('/code/')
+                session.operation = 'v21_serialized_status_during_collection'
+                current = dict(utc=now(), ref=identity, status=session.api.kernels_status(identity).status.name)
+                observation = peer/'polls'/('collection-monitor-'+now().replace(':',''))
+                put(observation/'status.json',current)
+                temp = peer/'latest-status.tmp'
+                temp.write_text(json.dumps(current)+'\n'); temp.replace(peer/'latest-status.json')
+            last_account_poll = time.monotonic()
         receipt=folder/('summary-collection.json' if metadata_only=='summary' else 'metadata-collection.json' if metadata_only else 'collection.json')
         if collect and status in ('COMPLETE','ERROR','CANCELLED') and not receipt.exists():
             from kagglesdk.kernels.types.kernels_api_service import ApiListKernelSessionOutputRequest
             req=ApiListKernelSessionOutputRequest(); req.user_name,req.kernel_slug=spec['ref'].split('/')
             output=folder/'collected'; output.mkdir(exist_ok=True); files=[]; logs=[]
+            http=session.requests.Session()
+            refresh_account()
             while True:
                 session.operation='v20_list_terminal_outputs'
                 with session.api.build_kaggle_client() as c: listing=c.kernels.kernels_api_client.list_kernel_session_output(req)
@@ -103,20 +130,24 @@ def poll(folder,spec,collect,metadata_only=False):
                     session.storage_hosts.add(url.hostname); session.operation='v20_collect_terminal_output'
                     target=output/rel; target.parent.mkdir(parents=True,exist_ok=True)
                     if not target.exists():
-                        with session.requests.Session() as http:
-                            response=http.get(entry.url,stream=True); assert response.status_code==200
-                            partial=target.with_name(target.name+'.download-partial')
+                        partial=target.with_name(target.name+'.download-partial')
+                        if partial.exists():
+                            partial.rename(partial.with_name(partial.name+'.interrupted-'+now().replace(':','')))
+                        with http.get(entry.url,stream=True) as response:
+                            assert response.status_code==200
                             with partial.open('xb') as f:
                                 for block in response.iter_content(1024*1024):
                                     if block: f.write(block)
                             partial.replace(target)
                     files.append(dict(path=str(target),sha256=sha(target),bytes=target.stat().st_size))
+                    refresh_account()
                 if not listing.next_page_token: break
                 req.page_token=listing.next_page_token
             (output/'kernel.redacted.log').write_text(redact('\n'.join(logs)))
             put(receipt,dict(utc=now(),status=status,files=files,metadata_only=metadata_only))
         print(json.dumps(row),flush=True)
     finally:
+        if http: http.close()
         if session: session.close()
 
 def main():

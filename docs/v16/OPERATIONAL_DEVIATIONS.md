@@ -345,3 +345,7 @@ Final Git verification at 2026-11-10T17:20:56.973805+00:00: origin/research-v5-p
 ## v21 amendment-2 authorized watcher restart — 2026-11-10T17:27:57.503927+00:00
 
 User 17:24Z superseded the earlier stop. The inline restart preparation failed parsing before side effects; a compiled script is its one local preparation recovery. Prior watcher absent and singleton free; archived the prior STOP_WATCHER bytes/hash, then restarted the unmodified watcher once with scientific auto-launch disabled. No collector, kernel or external caffeinate restarted. Receipt: outputs/v16_20261108T162135Z/v21/amendment-2-resume/restart.json.
+
+## v21 local collector monitoring recovery
+
+Evidence: outputs/v16_20261108T162135Z/v21/collector-recovery/diagnosis.json. Metadata collection was advancing but held the account read lock without status polling for more than the nine-minute limit. This is a diagnosed local collection/monitoring defect, not a remote job failure. One recovery replaces only the local collector loop, preserving completed and partial downloads. It reuses HTTP connections and polls active same-account jobs every three minutes inside the same serialized session. No remote cancellation, job resubmission or metric/runtime change. Earlier handoff preference to preserve the collector process yields to the user monitoring requirement; all collector evidence and work are preserved. An initial patch-context mismatch made no edit; corrected patch compiled successfully.
