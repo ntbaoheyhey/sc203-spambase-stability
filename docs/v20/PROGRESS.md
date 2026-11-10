@@ -2187,3 +2187,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:04:52.078732+00:00 — PRE-STEP R/poll ablation-score-1-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-1/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T23:04:55.376425+00:00 — RESULT R/poll ablation-score-1-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T230452.078922+0000/result.json; no retry.
+
+2026-11-10T23:05:03.407323+00:00 — PRE-STEP R/original metadata archive inventory codec-score-run1400-4part-4: authority=Phase R collection and AUTHORIZATION.md fix-3; duplicate check=terminal original owner, no metadata receipt or live collector; account=aajayagh, CPU/GPU=0. Read only original status, source identity, metadata listing and result bytes; no metric or audio transfer.
+
+2026-11-10T23:05:04.420593+00:00 — PRE-STEP R/poll ablation-score-1-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-3/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T23:05:07.844177+00:00 — RESULT R/poll ablation-score-1-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T230504.420832+0000/result.json; no retry.
