@@ -1563,3 +1563,21 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:04:52.801885+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/cache-bootstrap-preparation-v1/distribution.json and original source identities/receipts; account=sirvesta128, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-10T22:04:57.262787+00:00 — RESULT 5e/private plan input grant: RECONCILE_BEFORE_FURTHER_WRITES; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-10T220452.802058+0000/result.json
+
+2026-11-10T22:05:17.494656+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/cache-bootstrap-preparation-v1/distribution.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-10T22:05:18.716244+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/cache-bootstrap-preparation-v1/distribution.json and original source identities/receipts; account=tietietie, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-10T22:05:19.851482+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/cache-bootstrap-preparation-v1/distribution.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-10T22:05:20.007728+00:00 — RESULT 5e/private plan input verify: BLOCKED_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-10T220517.494858+0000/result.json
+
+2026-11-10T22:05:20.677267+00:00 — RESULT 5e/private plan input verify: BLOCKED_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-10T220518.716492+0000/result.json
+
+2026-11-10T22:05:20.935813+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/cache-bootstrap-preparation-v1/distribution.json and original source identities/receipts; account=aajayagh, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-10T22:05:21.066412+00:00 — RESULT 5e/private plan input verify: BLOCKED_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-10T220520.936069+0000/result.json
+
+2026-11-10T22:05:22.014150+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/cache-bootstrap-preparation-v1/distribution.json and original source identities/receipts; account=vientaifjs, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-10T22:05:22.420305+00:00 — RESULT 5e/private plan input verify: BLOCKED_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-10T220519.851719+0000/result.json
