@@ -349,3 +349,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:28:23.776259+00:00 — PRE-STEP R/poll codec-score-run1400-4part-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T19:28:25.996609+00:00 — RESULT R/poll codec-score-run1400-4part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T192823.776552+0000/result.json; no retry.
+
+2026-11-10T19:29:20.059460+00:00 — PRE-STEP 5d/full-text methods comparison: authority=CODEX_PROMPT_v21c section 5d and section 5e; duplicate check=existing cached source bytes reused, source inventory distinct, no metric calls; account=none/GPU=0. Compare decoder-side vs latent-side conditioning; all gains/costs for SC203 remain assumptions until measured.
