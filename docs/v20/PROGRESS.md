@@ -1103,3 +1103,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:13:31.850974+00:00 — RESULT 5e/baseline GPU poll baseline-gen-dev-pilot: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-poll-2026-11-10T211329.754411+0000/result.json
 
 2026-11-10T21:13:32.859185+00:00 — PRE-STEP 5e/private baseline model verify: authority=AUTHORIZATION.md six-account private access and fix-3 baseline queue; duplicate check=committed unique source plan, existing pinned dataset only; account=aajayagh, quota=read-only/zero GPU. Preserve visibility, dataset version and all existing IAM bindings; no model/data download or kernel submission.
+
+2026-11-10T21:13:36.816766+00:00 — RESULT 5e/private baseline model verify vientaifjs: RECIPIENT_PRIVATE_MODEL_MAPPING_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-model-verify-2026-11-10T211330.839026+0000/result.json
+
+2026-11-10T21:13:38.481328+00:00 — RESULT 5e/private baseline model verify tietietie: RECIPIENT_PRIVATE_MODEL_MAPPING_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-model-verify-2026-11-10T211331.842552+0000/result.json
