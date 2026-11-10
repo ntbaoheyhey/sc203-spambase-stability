@@ -1757,3 +1757,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:22:58.447594+00:00 — PRE-STEP R/submit baseline-score-dev1-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev1-part2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T22:23:03.781681+00:00 — RESULT R/submit baseline-score-dev1-part2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T222258.447813+0000/result.json; no retry.
+
+2026-11-10T22:24:18.704905+00:00 — RESULT 5e/F0 evaluation preparation: eleven synthetic/canonical-import tests PASS; deterministic paired noise, bit-pattern off path and inherited original Cv ownership; no real inference, metrics or GPU. Evidence=outputs/v16_20261108T162135Z/v21/fgd-evaluation-preparation-v1/receipt.json
+
+2026-11-10T22:24:19.538178+00:00 — PRE-STEP R/poll bootstrap-cache-v2-lq: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-cache-v2-lq/spec.json; re-entry document digests recorded in operation receipt.
