@@ -617,3 +617,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:20:06.068063+00:00 — PRE-STEP 5e/offline pinned wheels download: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=existing local .qa wheel inventory contains only v20c-transformers.whl, reuse by expected hash; account=none/GPU=0. Resolve exact missing pinned Linux CPython3.13 wheels; no environment install, metric, model, audio or public resource.
 
 2026-11-10T20:20:10.470655+00:00 — RESULT 5e/offline wheel downloads: exact upstream size/SHA256 verified; no environment install or scientific work.
+
+2026-11-10T20:20:29.420864+00:00 — PRE-STEP R/submit ablation-score-1-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:20:33.971681+00:00 — RESULT R/dev1 ablation verify tietietie: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T202005.124187+0000/result.json
+
+2026-11-10T20:20:34.988506+00:00 — RESULT R/submit ablation-score-1-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T202029.421047+0000/result.json; no retry.
