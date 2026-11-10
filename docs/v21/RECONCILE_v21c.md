@@ -163,3 +163,7 @@ Both fix entries remain present exactly once. Collector 13589 is absent; its ori
 ## 2026-11-10T22:28:08.014470+00:00 — overnight continuation reconciliation
 
 Both amendment entries remain exactly once in AUTHORIZATION and STATE. The original collector13589 result and all 8797 recorded file hashes pass; no second collector or watcher restart was launched. Current original job identities and saved statuses, live collectors, disk and HEAD are recorded in `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T222807.664890+0000/evidence.json`. No partial group statistics, inference or metric request occurred.
+
+## 2026-11-10T22:37:38.879811+00:00 — overnight continuation reconciliation
+
+Both amendment entries remain exactly once in AUTHORIZATION and STATE. The original collector13589 result and all 8797 recorded file hashes pass; no second collector or watcher restart was launched. Current original job identities and saved statuses, live collectors, disk and HEAD are recorded in `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T223738.506322+0000/evidence.json`. No partial group statistics, inference or metric request occurred.
