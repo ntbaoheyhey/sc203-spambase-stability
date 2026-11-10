@@ -755,3 +755,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:33:43.282416+00:00 — PRE-STEP 5e/offline bootstrap resolution: authority=AUTHORIZATION.md fix-3; duplicate check=original bootstrap terminal receipt, no metric/model/audio calls; account=sirvesta128 existing CPU job, GPU=0. Append outcome without altering historical failures.
 
 2026-11-10T20:33:43.282746+00:00 — RESULT 5e/offline bootstrap resolution: PASS; infrastructure alternative available, scientific gates unchanged. Evidence=outputs/v16_20261108T162135Z/v20b/bootstrap-sir-offline/collected/offline-bootstrap/result.json
+
+2026-11-10T20:36:37.398108+00:00 — PRE-STEP 5e/fixed baseline inference pilot preparation: authority=AUTHORIZATION.md fix-3 train M1/B1-0 queue and amendment-2; duplicate check=one existing fgd-dev pilot source has audio only, no V/S/latent generation; account=lquangnhtt prospective T4, no spend now. Original frozen model settings and mounted pinned assets only; no FGD training or metric call.
+
+2026-11-10T20:36:37.449890+00:00 — RESULT 5e/fixed baseline inference pilot prepared: seven boundary tests PASS, original model pins/settings retained, latent files planned; no GPU spent. Evidence=outputs/v16_20261108T162135Z/v21/baseline-generation-preparation-v1/receipt.json
