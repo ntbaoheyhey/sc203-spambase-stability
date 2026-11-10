@@ -173,3 +173,7 @@ Resume: read docs/v21/HANDOFF_v21.md and ONBOARDING_CHECK.md; resolve the explic
 2026-11-10T17:35:49.653271+00:00 — PRE-STEP R/poll codec-score-dev-1-4part-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T17:35:52.673991+00:00 — RESULT R/poll codec-score-dev-1-4part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T173549.653580+0000/result.json; no retry.
+
+2026-11-10T17:39:34.651160+00:00 — PRE-STEP D-0/reconcile-v21c: authority=user consolidated prompt D-0 and AUTHORIZATION.md anti-context-loss/persistence; duplicate check=ff-only pull, existing submission/collection receipts and live collector inspected; account=none, quota=not applicable, GPU=0. Reuse the verified worktree named by ONBOARDING_CHECK; preserve dirty files and the existing collector.
+
+2026-11-10T17:40:23.336034+00:00 — RESULT D-0/reconcile-v21c: original jobs/partial collections retained; codec-generate-1 450 receipt hashes PASS; dev-1 part 2 ERROR needs original-log diagnosis; 5d historical entry absent and disclosed without re-recording; no new scoring/GPU. Evidence=outputs/v16_20261108T162135Z/v21/reconcile-v21c/evidence.json

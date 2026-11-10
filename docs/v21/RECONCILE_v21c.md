@@ -1,0 +1,62 @@
+# SC203 v21c reconciliation
+
+Observed 2026-11-10T17:40:23.336034+00:00; branch research-v5-panel; verified HEAD `08fbb0d721bb7558d89c80468c7d5a00df961453`. ff-only pull succeeded. PR #4 OPEN/draft; repository private. Correct existing checkout is named in ONBOARDING_CHECK.md; old home clone was read only. No root STOP. Existing collector and watcher retained.
+
+DONE means the listed step has its receipt, not that downstream science is complete. IN PROGRESS includes preserved partial files and an errored original awaiting diagnosis; NOT STARTED means no matching artifact was found in the recorded scope. Kernel statuses below are timestamped saved observations, not fresh API claims.
+
+| Step | Status | Evidence |
+|---|---|---|
+| codec-generate-1 | DONE | `outputs/v16_20261108T162135Z/v20b/codec-generate-1/metadata-collection.json` SHA256 `6d1e6f402f4d3dfdf1b5239e4696966a31d409fb8bbe55736186295a6fab7f91`; kernel 144161954, aajayagh, COMPLETE observed 2026-11-10T16:27:57.610908+00:00 |
+| ablation-score-2-1 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/ablation-score-2-1/latest-status.json` SHA256 `79f34c8bfcef94f7782f8a666eec890c7cef2d7c9d6e915fb95f6d8be8c28e38`; 0 local JSON files, no final collection receipt; kernel 144203362, lquangnhtt, COMPLETE observed 2026-11-10T17:38:21.700804+00:00 |
+| ablation-score-2-2 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/ablation-score-2-2/latest-status.json` SHA256 `2023d820bc5a15d78f0895444bf30db78ba3ae9082b67b4d018146f9b344b732`; 6116 local JSON files, no final collection receipt; kernel 144203375, lquangnhtt, COMPLETE observed 2026-11-10T17:35:20.377647+00:00 |
+| ablation-score-2-3 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/ablation-score-2-3/latest-status.json` SHA256 `53fb0e55de4ca3bbc52448e456c1617f2a9643c106bf2411b6fd09b1f621cd63`; 0 local JSON files, no final collection receipt; kernel 144203381, lquangnhtt, COMPLETE observed 2026-11-10T16:42:02.768750+00:00 |
+| ablation-score-2-4 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/ablation-score-2-4/latest-status.json` SHA256 `ec07c7de1278e0ecc1f3a95b3a15da03e9cd8962eb8d9f17d771fc6ff64caddb`; 0 local JSON files, no final collection receipt; kernel 144203392, lquangnhtt, COMPLETE observed 2026-11-10T17:35:20.910796+00:00 |
+| codec-score-dev-1-4part-1 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-1/latest-status.json` SHA256 `38a4b3153649f9f4f51df04d8f1e50b4c0481de8ba9505a3330702b1b4e62d04`; 0 local JSON files, no final collection receipt; kernel 144243523, mnhcutephoomaique, RUNNING observed 2026-11-10T17:37:59.682305+00:00 |
+| codec-score-dev-1-4part-2 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-2/latest-status.json` SHA256 `07d819c85dd7cee33369ba10afaaa11c7d2e07a2c127b3b6ffb22fca0d1514b4`; 0 local JSON files, no final collection receipt; kernel 144243587, sirvesta128, ERROR observed 2026-11-10T17:38:01.841406+00:00; ERROR requires diagnosis, not resubmission |
+| codec-score-dev-1-4part-3 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-3/latest-status.json` SHA256 `8762ccac9418961a954d358cdd1102e506ed87ab3aa69e423b9eee6f1251f6c5`; 0 local JSON files, no final collection receipt; kernel 144243602, tietietie, RUNNING observed 2026-11-10T17:38:05.584889+00:00 |
+| codec-score-dev-1-4part-4 | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-4/latest-status.json` SHA256 `6fc1bbda20129bc5cd9c725e47f5aa9f7f69e263bbece590f996039b350ed903`; 0 local JSON files, no final collection receipt; kernel 144243621, vientaifjs, RUNNING observed 2026-11-10T17:38:07.839949+00:00 |
+| R.3 run1400 codec part 1 | NOT STARTED | absent (inventory receipt) |
+| R.3 dev-1 ablation part 1 | NOT STARTED | absent (inventory receipt) |
+| R.3 run1400 codec part 2 | NOT STARTED | absent (inventory receipt) |
+| R.3 dev-1 ablation part 2 | NOT STARTED | absent (inventory receipt) |
+| R.3 run1400 codec part 3 | NOT STARTED | absent (inventory receipt) |
+| R.3 dev-1 ablation part 3 | NOT STARTED | absent (inventory receipt) |
+| R.3 run1400 codec part 4 | NOT STARTED | absent (inventory receipt) |
+| R.3 dev-1 ablation part 4 | NOT STARTED | absent (inventory receipt) |
+| R.3 audit all eight ablation jobs | NOT STARTED | `scripts/v20/audit_ablation.py` SHA256 `d74eaa971f59047bf0420778b55db2aa42b304f34537912c1a537ffa0ed01318`; dependencies incomplete; no complete-support result found in inventory |
+| R.3 single complete-support analysis | NOT STARTED | `scripts/v20/analyze_ablation.py` SHA256 `17e5373d87d83b6a3c338683e86fbbd468533b4048a22f6b78f14ee9afad49b6`; dependencies incomplete; no complete-support result found in inventory |
+| R.3 ablation reporting | NOT STARTED | `scripts/v20/report_ablation.py` SHA256 `228607baf6c78fa4e59fb0ef0ab5b1f9034a2a772b197d323ceed2175433a15f`; dependencies incomplete; no complete-support result found in inventory |
+| R.3 complete-support codec reporting | NOT STARTED | `scripts/v20/report_codec.py` SHA256 `4233b093d59eb98db3051677d480dcf9e1abb0f2aeb265ed29ae3a708ebe5406`; dependencies incomplete; no complete-support result found in inventory |
+| CAUSAL_ABLATION report | IN PROGRESS | `docs/v20/CAUSAL_ABLATION.md` SHA256 `cdaf94705f2ba9309917225e3ce7aef600612d91eba9f72065fed7c068a45c40`; finished preregistration preserved; results pending |
+| ViSQOL / METRIC_VALIDITY report | IN PROGRESS | `docs/v20/METRIC_VALIDITY.md` SHA256 `f6650ae88dc968aa084a64e52a9e82c5840c5081edc81052fd7401ec0b7a50f1`; setup and report skeleton complete, full-support Spearman/sensitivity pending |
+| CODEC_CEILING final report | NOT STARTED | absent (inventory receipt) |
+| Comparator generation 1 | DONE | `outputs/v16_20261108T162135Z/v20b/codec-comparison-1-tempfix/collected/codec-comparison/result.json` SHA256 `8cbf7906e6309215aa6321c76ca4db8e74a4085dc817ba7088fe37ea0a5084bb` |
+| Comparator scoring 1 | NOT STARTED | absent (inventory receipt); no scoring bundle/submission found, generation retained |
+| Comparator generation 2 | DONE | `outputs/v16_20261108T162135Z/v20b/codec-comparison-2-tempfix/collected/codec-comparison/result.json` SHA256 `8377f29ddf9adf928027aa8a1c6f1f0549fd9b4c2fe22fd4d15fa4be2e9be2dc` |
+| Comparator scoring 2 | NOT STARTED | absent (inventory receipt); no scoring bundle/submission found, generation retained |
+| FGD novelty | IN PROGRESS | `docs/v21/FGD_NOVELTY.md` SHA256 `4fe5d052cd6b902b83dbb4d385adf077641fb9c3cf995566622ef821e98e0a25`; ten-query log exists; full-text identity check unfinished |
+| FGD_DESIGN.md | NOT STARTED | absent (inventory receipt) |
+| RESEARCH_REDTEAM_FGD.md | NOT STARTED | absent (inventory receipt) |
+| RESEARCH_ALTERNATIVES.md | NOT STARTED | absent (inventory receipt) |
+| DIRECTION_PROPOSAL.md | NOT STARTED | absent (inventory receipt) |
+| FGD adapter and unit tests | NOT STARTED | Source inventory has no FGD adapter/test paths; novelty-before-code gate remains closed |
+| FGD train/dev/select manifests and metadata audit | NOT STARTED | v21 file inventory contains no FGD manifests; no audio download or training authorized before their gates |
+| Authorization v20c 08:40Z | DONE | `docs/v20/AUTHORIZATION.md` SHA256 `f938ee711f1df369f1147c3029ac922b2a3c8da9aa01180ae1b8847178b3a4bb`; heading at line 17; existing entry preserved |
+| Authorization v21b 15:49Z direction | DONE | `docs/v20/AUTHORIZATION.md` SHA256 `f938ee711f1df369f1147c3029ac922b2a3c8da9aa01180ae1b8847178b3a4bb`; heading at line 28; existing entry preserved |
+| Authorization amendment-1 16:25Z | DONE | `docs/v20/AUTHORIZATION.md` SHA256 `f938ee711f1df369f1147c3029ac922b2a3c8da9aa01180ae1b8847178b3a4bb`; heading at line 42; existing entry preserved |
+| Authorization 5b 16:51Z | DONE | `docs/v20/AUTHORIZATION.md` SHA256 `f938ee711f1df369f1147c3029ac922b2a3c8da9aa01180ae1b8847178b3a4bb`; heading at line 53; existing entry preserved |
+| Authorization sharing research | DONE | `docs/v20/AUTHORIZATION.md` SHA256 `f938ee711f1df369f1147c3029ac922b2a3c8da9aa01180ae1b8847178b3a4bb`; heading at line 69; existing entry preserved |
+| Authorization repeated v21b continuation | DONE | `docs/v20/AUTHORIZATION.md` SHA256 `f938ee711f1df369f1147c3029ac922b2a3c8da9aa01180ae1b8847178b3a4bb`; heading at line 78; existing entry preserved |
+| Authorization 5c 17:07Z | DONE | `docs/v20/AUTHORIZATION.md` SHA256 `f938ee711f1df369f1147c3029ac922b2a3c8da9aa01180ae1b8847178b3a4bb`; heading at line 84; existing entry preserved |
+| Authorization amendment-2 17:24Z | DONE | `docs/v20/AUTHORIZATION.md` SHA256 `f938ee711f1df369f1147c3029ac922b2a3c8da9aa01180ae1b8847178b3a4bb`; heading at line 95; existing entry preserved |
+| 5d independent deep research entry | NOT STARTED | `docs/v20/AUTHORIZATION.md` SHA256 `f938ee711f1df369f1147c3029ac922b2a3c8da9aa01180ae1b8847178b3a4bb`; claimed existing 17:35Z entry absent on reconciled HEAD; no duplicate/backdated entry added. Current consolidated prompt section 5d supplies task scope: `docs/v21/CODEX_PROMPT_v21c.md` SHA256 `124ea3c6ac004e9c90c497bdf0209484c48e91411e3a417b54c34872d8881a02` |
+| v21c single consolidated entry | DONE | `docs/v20/AUTHORIZATION.md` SHA256 `f938ee711f1df369f1147c3029ac922b2a3c8da9aa01180ae1b8847178b3a4bb`; exact requested heading added once; no new permissions |
+| Watcher restart | DONE | commit `21d63636`; current process 10812 verified alive; no restart in this session |
+| Local collector replacement | DONE | commit `0ec755e7`; `outputs/v16_20261108T162135Z/v21/collector-recovery/diagnosis.json` SHA256 `22b3a92f832776aaacf1b28a1890a8c3651dd868d706f40c762edd56ed744e04`; active replacement process 13589 retained |
+| Private sharing verification | DONE | `docs/v21/KAGGLE_SHARING.md` SHA256 `31d5f675b49e29da962789c940c0281befa3e20704dab956858895215ddd31f1`; metadata/list access complete; mounted bytes still validated by worker |
+
+Inventory and job/deadline evidence: `outputs/v16_20261108T162135Z/v21/reconcile-v21c/evidence.json`, SHA256 `7818f808b12a0770ef3efb6d9ab2af4dc08a582da7355283fa1fa804b5237612`. Source-file hashes in the table identify this snapshot even when status/log files later advance. No complete-support verdict or partial-group statistic was computed. Dev-2 descriptive values must not be treated as the forty-source causal result.
+
+First unfinished item: original dev-2 ablation collection is already active on part 2; do not duplicate. Inspect its progress and next-item loop. In parallel diagnose original dev-1 codec part 2 ERROR before any recovery. Then follow the existing handoff dependencies.
+
+Deviation: the prompt claims an already-recorded 5d entry, but AUTHORIZATION.md through amendment-2 has none. Preserve historical bytes and add only the requested v21c consolidated entry; do not fabricate an earlier record. The attached consolidated prompt is preserved by hash. Existing dirty/untracked artifacts are excluded from staging.

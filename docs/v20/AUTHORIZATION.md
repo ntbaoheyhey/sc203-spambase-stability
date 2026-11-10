@@ -107,3 +107,5 @@ B. **FGD new audio, official train only:**
 5. Cross-check audio source IDs and splits against the 1,894 verified metadata files: official train only, zero test or validation clips used. Retain the existing no-new-test-audio boundary.
 
 C. The "asset not hash-verifiable" stop now means failure of B.1–B.4, **not absence of audio hashes in metadata**. Metadata-only hash-contract evidence remains valid historical evidence but is no longer a blocker. No fresh-test scoring, sealed-request duplication, other Kaggle profiles, merge/publication or external awake-process control is authorized. Keep at least 50 GB free. Continue without waiting, as expressly instructed by the user (including the user's section 5c reference).
+
+## v21c consolidated prompt, user 2026-11-10 17:37Z, no new permissions
