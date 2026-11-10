@@ -11,3 +11,5 @@ Sensitivity uses 1/5/20 ms positive shifts; gains ±1/±3 dB; MP3/AAC 128 kbps; 
 Literature basis: full-text verification and links are in `CAUSAL_ABLATION.md`. Namgyal et al. use a different spectrogram recipe and dataset; Chinen et al. explicitly discuss ViSQOL limitations on generative/out-of-distribution audio. Neither establishes validity for this restoration setting.
 
 Final tables and verdict will be generated from the sealed v20c analysis result only.
+
+Setup verification completed before research scoring: both accounts produced identical pinned ViSQOL binaries/models and passed synthetic reference-versus-noise ordering. See KAGGLE_ENV.md and the committed localefix build receipts. This validates the operational setup only, not perceptual validity.
