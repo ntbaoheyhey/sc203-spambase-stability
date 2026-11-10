@@ -80,6 +80,7 @@ def main():
         jobs.append(dict(name=name, account=spec['account'],
             ref=saved['ref'].removeprefix('/code/'), kernel_id=saved['kernel_id'],
             submitted_utc=intent['utc'], status=status['status'], status_utc=status['utc'],
+            session_timeout_s=spec['timeout_s'], expected_end='Unknown; actual start/remaining work unverified',
             collection=collection, sources={n:dict(path=str(p),sha256=sha(p))
                                            for n,p in files.items() if p.exists()}))
     raw = subprocess.check_output(['ps', '-axo', 'pid,ppid,etime,command'], text=True)
@@ -121,15 +122,15 @@ def main():
         f'Disk free: {free/10**9:.3f} GB ({free} bytes); minimum 50 GB (AUTHORIZATION.md:63).',
         f'STOP files present: {json.dumps(stops)}.',
         'Jobs below retain original identities; terminal status does not mean collection is complete.',
-        '| Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |',
-        '|---|---|---|---|---|',
+        '| Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |',
+        '|---|---|---|---|---|---|',
     ]
     pending = [j for j in jobs if j['collection'] is None or j['status'] not in ('COMPLETE','ERROR','CANCELLED','REJECTED_NO_JOB')]
     display_jobs = jobs if len(jobs) <= 18 else pending + [j for j in jobs if j not in pending][-4:]
     for j in display_jobs:
         c = j['collection']
         label = f"{c['files_verified']} file hashes PASS" if c else 'INCOMPLETE / no receipt'
-        lines.append(f"| {j['account']} | {j['ref']} / {j['kernel_id']} | {j['submitted_utc']} | {j['status']} / {j['status_utc']} | {label} |")
+        lines.append(f"| {j['account']} | {j['ref']} / {j['kernel_id']} | {j['submitted_utc']} | {j['status']} / {j['status_utc']} | unknown / {j['session_timeout_s']}s from start | {label} |")
     lines += [f'Job sources: `{base}/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.',
               'Observed local processes (from `ps`, full sanitized commands in evidence):']
     lines += ['- '+line for line in processes]
