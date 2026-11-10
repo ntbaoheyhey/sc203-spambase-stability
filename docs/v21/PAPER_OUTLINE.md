@@ -1,0 +1,48 @@
+# Paper outline — outcome-contingent research plan
+
+Prepared from the completed scoped literature review; no main-direction switch or publication is authorized. The final title and claims must follow complete train evidence.
+
+## Working question
+
+Where does structural fidelity change in latent music restoration, and can useful input information be retained without restoring the degradation? Separate reconstruction, generator changes, representation/framing, prompt interventions and metric sensitivity.
+
+## Abstract slots
+
+1. Context: text-guided music restoration through a compressed waveform representation.
+2. Diagnostic design: source-clustered train interventions R0–R7, common metric runtime, controlled perturbations and codec comparisons.
+3. Result: leave effect sizes, ViSQOL agreement and branch blank until sealed full-support analysis.
+4. Method, only if supported: frozen-decoder adaptation conditioned on X with a fixed prompt router, zero initialization and an exact off path.
+5. Outcome: distinguish oracle feasibility, real-latent restoration and all failed gates. No untested fresh-test efficacy claim.
+
+## Introduction
+
+Motivate the mismatch between structure-sensitive metrics and perceived restoration without asserting that either is wrong. State the observed clean roundtrip as a reconstruction point, not a universal decoder bound. Proposed contributions must be limited to what the completed experiments establish: a controlled diagnosis, an evaluated audio adaptation if gates pass, and an auditable evaluation protocol.
+
+## Related work
+
+Use RELATED_WORK.md and the opened-source ledger. Credit StableSR/PGSR for decoder feature injection, PIRA for an audio residual adapter, Music2Latent for multiscale latent conditioning, and LatentFlowSR for noisy-latent training and low-band replacement. Distinguish latent-generator conditioning in DiTSE/AudioLBM from an independent waveform path into the decoder. No first-ever generic decoder-conditioning claim.
+
+## Data and protocol
+
+Use only SonicMaster. Show the official-train cohort exclusion graph, metadata audit, revision/LFS provenance, first-seen decoded identity, all source counts and all 19 types. State that dev gates measure a fixed recipe; fgd-select chooses settings. Keep historical descriptive official-test results in a separate appendix with no decision arrows. Explain common frame support, stereo handling, PCM versus float controls, cache ownership and why repeated deterministic seeds are not independent observations.
+
+## Causal study
+
+Present R0–R7, paired source bootstrap and H1–H4 Holm correction. Show original versus aligned Mel-SSIM, R0/R2 ViSQOL, codec comparators and controlled shift/gain/EQ/compression sensitivity. Report latent distances and deterministic R3 replication. Explain each scientific branch and any registered extension without post-hoc threshold changes.
+
+## Conditional method and experiments
+
+If the codec branch opens, define F_m=F_d+w g(prompt) A_m(X,F_d), the frozen modules, prompt ambiguity, clean target and reliability augmentation. Separate F0 noisy E(C) from F1 predicted latents; detail sigma, losses, sample selection, checkpoints and compute. Compare no-X/no-gate/oracle-only controls, low-band replacement, M1 and B1-0. Show per-type restoration errors, perceptual proxies and useless-input sanity failures. If a gate fails, the final method section reports that negative result; do not present a trained final system.
+
+## Figures and tables
+
+1. Frozen backbone and explicit independent X path, labelled as preparation until trained.
+2. Complete train intervention chain with source intervals.
+3. Mel-SSIM versus ViSQOL clean-codec contrast and sensitivity, with caveats.
+4. Codec comparator reconstruction without compatibility claims.
+5. F0/F1 gate table and all 19 types only if run.
+6. Logged runtime by account and failure/recovery/provenance ledger.
+
+## Limitations and reproducibility
+
+One dataset, limited source support, deterministic seeds, objective perceptual proxies without listening validation, waveform/latent alignment, prompt ambiguity, noisy-oracle mismatch and training compute all limit the claims. Include code/config/data pins, source-level uncertainty and unsuccessful attempts. A/A* suitability is a research objective, not an acceptance prediction. F2 ends at a committed preregistration; fresh-test scoring and publication require separate authority.
