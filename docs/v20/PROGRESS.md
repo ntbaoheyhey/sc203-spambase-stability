@@ -127,3 +127,7 @@ Resume: read docs/v21/HANDOFF_v21.md and ONBOARDING_CHECK.md; resolve the explic
 2026-11-10T17:27:06.099228+00:00 — PRE-STEP v21/amendment-2: apply explicit user correction 17:24Z and resume Phase R independently of FGD provenance; authority=AUTHORIZATION.md amendment-2 A–C; duplicate check=STATE HEAD matched after pull, original collector alive, all dev1 bundles lack intents; account=none, GPU=0. Historical hash audit preserved, prior stop superseded.
 
 2026-11-10T17:27:57.503927+00:00 — PRE-STEP R/watcher-restart: authority=AUTHORIZATION.md amendment-2 A; duplicate check=prior daemon absent and singleton checked, original collector preserved; account=none, status-only, GPU=0. Prior inline command failed parsing before writes; use a compiled script for its one local preparation recovery.
+
+2026-11-10T17:31:07.695271+00:00 — PRE-STEP R/continuation-control: authority=AUTHORIZATION.md:57–67,90–99; duplicate check=HEAD equals STATE checkpoint, original ablation collector alive, dev1-distribution bundles have no intents; account=none, GPU=0. Add narrow re-entry/checkpoint wrapper so each sole CPU submission is recorded/pushed; source=dev1-distribution.json and recipient-verification receipts. Amendment-2 and watcher restart already committed; do not repeat them.
+
+2026-11-10T17:31:51.859118+00:00 — RESULT R/continuation-control: wrapper syntax PASS; no retry/submission/scoring at preparation; immutable bundle and recipient guards required before sole submit. Original collector preserved.
