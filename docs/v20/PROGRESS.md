@@ -1531,3 +1531,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:01:41.353676+00:00 — PRE-STEP 5e/context reconciliation: authority=AUTHORIZATION.md fix-1/fix-3 and section 5b; duplicate check=unique authorization headings, original collector receipt, committed submission identities and saved state; account=none/GPU=0. Preserve all original jobs, watcher and collectors.
 
 2026-11-10T22:01:41.682029+00:00 — RESULT 5e/context reconciliation: original collector hashes PASS; both directives exactly once; original baseline submissions retained. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T220141.353932+0000/evidence.json
+
+2026-11-10T22:01:59.296526+00:00 — PRE-STEP R/submit metric-cache-export: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/metric-cache-export/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:02:03.922249+00:00 — RESULT R/submit metric-cache-export: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T220159.296783+0000/result.json; no retry.
