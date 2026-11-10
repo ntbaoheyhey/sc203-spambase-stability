@@ -789,3 +789,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:40:41.676475+00:00 — RESULT R/poll fgd-audio-dev-part-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T204038.849881+0000/result.json; no retry.
 
 2026-11-10T20:40:41.742572+00:00 — PRE-STEP 5e baseline private-input verification and fresh GPU feasibility: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T20:40:47.042613+00:00 — PRE-STEP R/poll fgd-audio-dev-part-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-audio-dev-part-4/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:40:49.229503+00:00 — RESULT R/poll fgd-audio-dev-part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T204047.042823+0000/result.json; no retry.
