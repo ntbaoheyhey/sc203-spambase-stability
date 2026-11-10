@@ -185,3 +185,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one local lock refusal, zero remote grant attempts in that operation.
 - Next alternative: run the original private grant/readback after the competing observer exits, then verify the recipient and submit the unchanged unique owner.
 - User decision: none; fix-1 permits local-tool repair and fix-3 permits this existing private scope.
+
+## 2026-11-10T23:24:10.343884+00:00 — codec metadata archive parked
+
+- Item: the first private metadata export failed the exact mounted inventory check before completing any archive.
+- Evidence: `outputs/v16_20261108T162135Z/v21/codec-metadata-inventory-v1/receipt.json`; original failure/log/collection hashes retained.
+- Attempts: one metadata-only CPU export, zero scientific reruns and zero completed archives.
+- Next alternative: one metadata-only CPU inventory diagnosis records missing/extra filenames from the original mounts. Preserve the mismatch guard; choose a verified transport alternative only after diagnosis. Independent legacy dev2 collection and all original ablation/baseline owners continue.
+- User decision: none for this authorized read-only diagnosis; no integrity waiver or new scoring is requested.

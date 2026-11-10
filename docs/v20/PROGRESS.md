@@ -2431,3 +2431,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:22:22.432959+00:00 — RESULT R/bounded poll baseline-score-dev1-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T232219.110639+0000/result.json; original remote job retained.
 
 2026-11-10T23:22:23.273824+00:00 — RESULT R/bounded collect-json codec-metadata-export: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T232217.993957+0000/result.json; original remote job retained.
+
+2026-11-10T23:24:10.168406+00:00 — PRE-STEP R/diagnose failed metadata transfer: authority=AUTHORIZATION.md fix-3; duplicate check=terminal original export ERROR, zero completed archives, source metric jobs remain COMPLETE; account=aajayagh, CPU/GPU=0. Read the original log before action; no integrity check or source pin is relaxed.
+
+2026-11-10T23:24:10.345735+00:00 — RESULT R/metadata export parked: diagnosed original inventory mismatch with missing/extra cause still unknown; immutable diagnostic prepared, no scientific rerun. Evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-inventory-v1/receipt.json
