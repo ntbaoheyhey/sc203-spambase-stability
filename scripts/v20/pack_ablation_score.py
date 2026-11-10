@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 from pack_job import BASE, pack
-from prepare_development import dev_bundle
+from prepare_development import dev_bundle, completed_codec_scores
 
 
 def read(path):
@@ -19,7 +19,6 @@ def main(shard):
         'codec-generate-'+suffix: 'codec-generated/result.json',
         'ablation-generate-'+suffix: 'ablation-generated/result.json',
         'codec-comparison-'+suffix+'-tempfix': 'codec-comparison/result.json',
-        'codec-score-dev-'+suffix: 'codec/result.json',
         'codec-ms-cpu-'+suffix: 'codec-ms-cpu/result.json',
         'visqol-setup-'+suffix+'-localefix': 'visqol-build/result.json',
     }
@@ -35,6 +34,7 @@ def main(shard):
     build=read(BASE/('visqol-setup-'+suffix+'-localefix')/'collected/visqol-build/result.json')
     pin={k:build[k] for k in ('version','source_commit','binary_sha256','model_sha256')}
     files,spec=dev_bundle()
+    codec_folders=completed_codec_scores(shard)
     for name in ('ablation_score.py','ablation_metrics.py','codec_worker.py','sensitivity_worker.py','audit_metric_cache.py'):
         files[name]='scripts/v20/'+name
     manifest=BASE.parent/'v20c/ablation-manifest.json'
@@ -44,10 +44,14 @@ def main(shard):
     for chunk in range(4):
         selected=set(sources[chunk*5:(chunk+1)*5])
         subset=[r for r in rows if r['source_id'] in selected];assert len(subset)==35
+        owners=[folder for folder in codec_folders if selected <=
+            {r['source_id'] for r in read(folder/'inputs.json')['rows']}]
+        assert len(owners)==1, 'Exactly one sealed codec-score owner per ablation source partition'
+        codec_ref=read(owners[0]/'submission.json')['ref'].removeprefix('/code/')
         print(pack('ablation-score-'+suffix+'-'+str(chunk+1),account,files,
             'from kaggle_runtime import configure\nconfigure()\nfrom ablation_score import main\nmain(bundle["spec"])',
             dict(spec,rows=subset,source_partition=dict(shard=shard,chunk=chunk+1,sources=sorted(selected))),
-            timeout=43200,kernels=kernels))
+            timeout=43200,kernels=kernels+[codec_ref]))
 
 
 if __name__=='__main__':

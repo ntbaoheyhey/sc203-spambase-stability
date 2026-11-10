@@ -15,6 +15,25 @@ def dev_bundle():
     return files, spec
 
 
+def completed_codec_scores(shard):
+    expected = {r['id']:r['source_id'] for r in read(BASE/'data/dev.json')['rows'] if r['role']=='dev-'+str(shard)}
+    folders = sorted(p.parent for p in BASE.glob('codec-score-dev-'+str(shard)+'*/spec.json'))
+    assert folders, 'No completed dev codec score bundle'
+    seen = set()
+    for folder in folders:
+        assert read(folder/'latest-status.json')['status'] == 'COMPLETE', str(folder)
+        result = read(folder/'collected/codec/result.json')
+        assert result['status'] == 'COMPLETE_DESCRIPTIVE' and result['cohort'] == 'dev'
+        rows = result['rows']; ids = {r['sample_id'] for r in rows}
+        assert len(ids) == len(rows) == result['samples'] and not ids & seen
+        assert ids == {r['sample_id'] for r in read(folder/'inputs.json')['rows']}
+        assert all(r['sample_id'] in expected and r['source_id']==expected[r['sample_id']] for r in rows)
+        assert all(sum(r['source_id']==s for r in rows)==7 for s in {r['source_id'] for r in rows})
+        seen |= ids
+    assert seen == set(expected) and len(seen) == 168
+    return folders
+
+
 def g1():
     pilot = BASE/'generation-pilot'
     result = read(pilot/'collected/generated/result.json')
@@ -33,7 +52,7 @@ def g2():
     assert first['status']=='PASS' and first['sources']==10 and first['samples']==70
     assert set(first['power'])=={'ssim','pq'}
     assert read(BASE/'generation-remaining-1/collected/generated/result.json')['status']=='COMPLETE'
-    assert read(BASE/'codec-score-dev-1/collected/codec/result.json')['status']=='COMPLETE_DESCRIPTIVE'
+    codec_folders = completed_codec_scores(1)
     assert (BASE/'pre-g2-review.json').is_file(), 'Commit power and codec interpretation before G2'
     review=read(BASE/'pre-g2-review.json')
     causal=review['causal_analysis']
@@ -47,11 +66,15 @@ def g2():
     for path in (str(BASE/'pre-g2-review.json'),causal['path'],'docs/v20/CAUSAL_ABLATION.md'):
         assert subprocess.check_output(['git','show','HEAD:'+path])==Path(path).read_bytes()
     ablation=[]
+    inherited_codec_refs=set()
     for chunk in range(1,5):
         folder=BASE/('ablation-score-1-'+str(chunk))
         assert read(folder/'latest-status.json')['status']=='COMPLETE'
         assert read(folder/'collected/ablation-scored/result.json')['status']=='COMPLETE'
         ablation.append(read(folder/'submission.json')['ref'].removeprefix('/code/'))
+        inherited_codec_refs.update(read(folder/'spec.json')['kernels'])
+    codec_refs={read(folder/'submission.json')['ref'].removeprefix('/code/') for folder in codec_folders}
+    assert codec_refs <= inherited_codec_refs, 'Every codec cache must be inherited through ablation outputs'
     files,spec=dev_bundle()
     spec.update(phase='G2',causal_analysis=causal,
         rows=[r for r in read(BASE/'data/dev.json')['rows'] if r['role']=='dev-1'])
@@ -59,7 +82,7 @@ def g2():
     return [pack('g2','aajayagh',files,
         'from kaggle_runtime import configure\nconfigure()\nfrom dev_worker import main\nmain(bundle["spec"])',
         spec,timeout=43200,kernels=['aajayagh/sc203-v20-'+name+'-20261110' for name in
-            ('inputs-1-headerfix','generation-pilot','generation-remaining-1','g1','codec-score-dev-1')]+ablation)]
+            ('inputs-1-headerfix','generation-pilot','generation-remaining-1','g1')]+ablation)]
 
 
 def codec():
