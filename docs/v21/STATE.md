@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T23:25:50.784302+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 bounded poll baseline-score-dev2-part1
+Updated UTC: 2026-11-10T23:25:59.811838+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 bounded poll ablation-score-1-4
 Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7fcc61b19a1ae5f8d680c431b4c0ee2bae0708e1`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `a6caf94d9ec84006a911925543dbf3f5d2c63d21`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T232550.784302+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 149.363 GB (149362565120 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T232559.811838+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 149.361 GB (149360844800 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 54 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -14,7 +14,7 @@ All 54 tracked job identities and receipt hashes are in the evidence file; termi
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-ablation-score-1-1-20261110 / 144264142 | 2026-11-10T20:20:31.122776+00:00 | RUNNING / 2026-11-10T23:25:17.944519+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-ablation-score-1-2-20261110 / 144264176 | 2026-11-10T20:20:46.813020+00:00 | RUNNING / 2026-11-10T23:22:20.649131+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-ablation-score-1-3-20261110 / 144264908 | 2026-11-10T20:25:31.342325+00:00 | RUNNING / 2026-11-10T23:25:43.187845+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| vientaifjs | vientaifjs/sc203-v20-ablation-score-1-4-20261110 / 144264988 | 2026-11-10T20:26:09.870357+00:00 | RUNNING / 2026-11-10T23:19:55.319679+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| vientaifjs | vientaifjs/sc203-v20-ablation-score-1-4-20261110 / 144264988 | 2026-11-10T20:26:09.870357+00:00 | RUNNING / 2026-11-10T23:25:59.728172+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-baseline-score-dev1-part1-20261110 / 144279760 | 2026-11-10T22:34:33.443441+00:00 | RUNNING / 2026-11-10T23:22:22.410485+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-baseline-score-dev1-part2-20261110 / 144278474 | 2026-11-10T22:22:59.467107+00:00 | RUNNING / 2026-11-10T23:22:22.332854+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-baseline-score-dev2-part1-20261110 / 144279414 | 2026-11-10T22:30:47.655960+00:00 | RUNNING / 2026-11-10T23:25:50.700148+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
@@ -36,11 +36,11 @@ All 54 tracked job identities and receipt hashes are in the evidence file; termi
 | sirvesta128 | sirvesta128/sc203-v20-metric-cache-export-20261110 / 144275926 | 2026-11-10T22:02:00.354985+00:00 | COMPLETE / 2026-11-10T22:03:58.261483+00:00 | unknown / 1800s from start | 1 file hashes PASS |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 5310 10534    00:39 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python .qa/v21/scripts/bounded_observation.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-2
-- 5362  5310    00:38 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python <HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/bounded_observation.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-2 --remote
-- 5701  5344    00:05 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python .qa/v21/scripts/bounded_observation.py poll outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part1
-- 87862     1 04:12:33 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 88111 37137 04:11:47 caffeinate -i -s
+- 5310 10534    00:48 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python .qa/v21/scripts/bounded_observation.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-2
+- 5362  5310    00:47 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python <HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/bounded_observation.py collect-json outputs/v16_20261108T162135Z/v20b/codec-score-dev-2 --remote
+- 5779  5344    00:05 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python .qa/v21/scripts/bounded_observation.py poll outputs/v16_20261108T162135Z/v20b/ablation-score-1-4
+- 87862     1 04:12:42 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 88111 37137 04:11:56 caffeinate -i -s
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
