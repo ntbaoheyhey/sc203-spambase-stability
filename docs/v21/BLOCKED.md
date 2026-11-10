@@ -105,3 +105,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one dataset permission write; no retry or public resource.
 - Next alternative: a new private CPU kernel copies the three already-owned, hash-pinned model/wheel files into its output; grant that original private kernel only to the six allowed accounts and verify access. No model/metric/audio call, new model download or dataset permission workaround. If kernel sharing also fails, retain owner-local scoring and park other accounts.
 - User decision: none for the authorized private-output alternative; broader/public access remains forbidden.
+
+## 2026-11-10T22:04:57.262696+00:00 — private plan access parked
+
+- Item: RECONCILE_BEFORE_FURTHER_WRITES.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-10T220452.802058+0000/result.json`.
+- Attempts: one bounded operation; zero metrics/jobs.
+- Next alternative: inspect transport, retain verified owner-local route, continue independent work.
+- User decision: none for existing private six-account scope.
