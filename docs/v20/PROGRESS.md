@@ -1409,3 +1409,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:41:42.318318+00:00 — RESULT R/poll ablation-score-1-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T214139.555476+0000/result.json; no retry.
 
 2026-11-10T21:43:37.649503+00:00 — RESULT 5e/F0 sigma calibration preparation: six synthetic tests PASS; original generation receipts pinned, no actual sigma, latent download, inference or metric call. Evidence=outputs/v16_20261108T162135Z/v21/fgd-calibration-preparation-v1/receipt.json
+
+2026-11-10T21:46:03.000695+00:00 — PRE-STEP R/poll ablation-score-1-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T21:46:05.515548+00:00 — RESULT R/poll ablation-score-1-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T214603.000918+0000/result.json; no retry.
