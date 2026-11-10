@@ -57,3 +57,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one local observer attempt; not a remote/scientific failure.
 - Next alternative: retry after the original collector finishes; continue the three independent train-audio collections and baseline preparation now. Never kill or duplicate the collector.
 - User decision: none.
+
+## 2026-11-10T20:56:46.733679+00:00 — private baseline model grant / aajayagh
+
+- Item: private model mapping is not verified.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/baseline-model-grant-2026-11-10T205639.346023+0000/result.json`.
+- Attempts: one bounded owner/recipient operation; no kernel or download.
+- Next alternative: diagnose the retained error; retry later after account-lock release or use a verified allowed account without duplicating source ownership.
+- User decision: none for authorized private access; public resources remain forbidden.
