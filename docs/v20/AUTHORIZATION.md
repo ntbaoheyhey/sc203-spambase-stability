@@ -109,3 +109,15 @@ B. **FGD new audio, official train only:**
 C. The "asset not hash-verifiable" stop now means failure of B.1–B.4, **not absence of audio hashes in metadata**. Metadata-only hash-contract evidence remains valid historical evidence but is no longer a blocker. No fresh-test scoring, sealed-request duplication, other Kaggle profiles, merge/publication or external awake-process control is authorized. Keep at least 50 GB free. Continue without waiting, as expressly instructed by the user (including the user's section 5c reference).
 
 ## v21c consolidated prompt, user 2026-11-10 17:37Z, no new permissions
+
+
+## v21c fix-1
+
+Explicit user continuation, 2026-11-10 17:54Z. This supersedes the local-tooling stop recorded in aac9508a and authorizes immediate continuation without another question.
+
+1. The same-failure-twice stop applies ONLY to remote jobs, scientific/metric steps, asset verification and data integrity. Local shell quoting, Python syntax, typos and wrong paths in the executor's helper are repairable and are not stop reasons. Save every multiline operational script under `.qa/v21/scripts/`, run `python3 -m py_compile <file>`, then execute it; no multiline Python heredocs.
+2. The only valid worktree is `<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel`. Never use the obsolete home clone.
+3. Do not kill or duplicate collector 13589. If finished, reconcile its receipt and any HEAD advance before acting. Collect ablation-score-2-2 only through that original collector's result.
+4. Restart the status-only watcher once and record the operational deviation, preserving stop evidence and external caffeinate.
+5. Diagnose original codec-score-dev-1-4part-2 ERROR from its log before any action. One recovery under the same bundle spec is allowed after diagnosis. Preserve parts 1/3/4 and never resubmit them while running, queued, complete or sealed.
+6. Continue Phase R HANDOFF steps 2–6 and sections 5b/5c/5d of v21c until DONE. All original scientific gates, six-account restrictions, provenance requirements, >=50 GB disk floor, no fresh-test scoring, no sealed-request duplication, no test-driven selection and no merge/publication remain binding.

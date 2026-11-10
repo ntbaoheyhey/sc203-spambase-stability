@@ -1,3 +1,7 @@
+# Current continuation — local-tooling stop superseded
+
+User 2026-11-10 17:54Z explicitly continued and corrected the repeated-error rule in AUTHORIZATION.md, v21c fix-1. Local tooling errors are not stop reasons. Resume Phase R, preserve original jobs/collector, and diagnose dev-1 part 2 before its one permitted recovery. Historical stop evidence below is retained.
+
 # Current stop — repeated local preparation error
 
 Recorded following the 2026-11-10T17:49:32Z clock observation. The local reconciliation-refresh heredoc failed parsing twice with the same `SyntaxError: unexpected character after line continuation character`: a literal backslash-n was emitted after a `with` statement. Both failures occurred before any Python statement or scientific side effect. The executor's single correction repeated the error. Under CODEX_PROMPT_v21c.md section 5c and AUTHORIZATION.md persistence item 4, further research execution stops; this is not F2 completion.
