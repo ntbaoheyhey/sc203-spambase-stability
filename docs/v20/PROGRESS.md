@@ -1039,3 +1039,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:08:27.230325+00:00 — PRE-STEP 5b/live-state session bounds: authority=AUTHORIZATION.md live-state requirement; duplicate check=renderer only, no job/source/evidence rewrite; account=none/GPU=0. Expected completion remains unknown when start/throughput is unverified; copy each session timeout from its committed spec.
 
 2026-11-10T21:08:27.233125+00:00 — RESULT 5b/live-state session bounds: each job now carries its committed timeout and explicitly unknown end estimate; no guessed deadline or job change.
+
+2026-11-10T21:08:35.628880+00:00 — RESULT R/bounded live observation ablation-score-1-1: {"elapsed_seconds": 2852.46313506, "completed_records": 52, "row": "sensitivity-gain--3dB"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T210818.111238+0000/result.json
