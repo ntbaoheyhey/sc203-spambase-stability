@@ -729,3 +729,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:31:20.363297+00:00 — PRE-STEP R/poll ablation-score-1-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T20:31:22.502617+00:00 — RESULT R/poll ablation-score-1-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T203120.363512+0000/result.json; no retry.
+
+2026-11-10T20:31:44.334489+00:00 — PRE-STEP R/submit fgd-audio-dev-part-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-audio-dev-part-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:31:49.658135+00:00 — RESULT R/submit fgd-audio-dev-part-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T203144.334677+0000/result.json; no retry.
