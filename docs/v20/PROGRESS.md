@@ -2627,3 +2627,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:40:36.502462+00:00 — PRE-STEP R/diagnosed original metadata transport recovery: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
 
 2026-11-10T23:41:21.842019+00:00 — STATE HEAD mismatch: prior checkpoint 74c10bba168c61559f70425bb7547f9ea409bdec, live d834c0fad1740936d38a2b9d4945c6a4c2e7877b; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T234121.842019+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-10T23:41:32.082212+00:00 — PRE-STEP R/metadata transport recovery v2: authority=AUTHORIZATION.md fix-3; duplicate check=original export ERROR with zero completed archives, all original metric owners COMPLETE, no active owner collector or receipt; account=aajayagh CPU/GPU=0. Diagnosis: only mount-added __output__.json differs on all three owners; every original terminal member is present. Preserve auxiliary bytes/hash separately and export the exact original inventory.
+
+2026-11-10T23:41:32.303844+00:00 — RESULT R/metadata recovery prepared: exact source/diagnostic bindings and eleven integrity tests PASS; original jobs untouched; evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/preparation/receipt.json

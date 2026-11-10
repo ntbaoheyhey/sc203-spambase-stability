@@ -193,3 +193,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one metadata-only CPU export, zero scientific reruns and zero completed archives.
 - Next alternative: one metadata-only CPU inventory diagnosis records missing/extra filenames from the original mounts. Preserve the mismatch guard; choose a verified transport alternative only after diagnosis. Independent legacy dev2 collection and all original ablation/baseline owners continue.
 - User decision: none for this authorized read-only diagnosis; no integrity waiver or new scoring is requested.
+
+## 2026-11-10T23:41:32.298455+00:00 — metadata transport diagnosis and bounded recovery
+
+- Item: original codec metadata archive inventory mismatch.
+- Evidence: `outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/preparation/receipt.json`; diagnostic original names, result hashes and all collection pins match.
+- Attempts: one failed transport, one successful read-only inventory diagnosis; no scientific metric rerun.
+- Next alternative: one immutable private CPU transport recovery accepts only the observed mount-added `__output__.json`, records its hash separately, and preserves the full original inventory and every original metric seal. Eleven integrity tests pass.
+- User decision: none for this authorized transport recovery; no missing/changed original file is accepted.
