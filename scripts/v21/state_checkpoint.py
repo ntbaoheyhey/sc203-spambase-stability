@@ -29,6 +29,18 @@ def main():
     args = parser.parse_args()
     utc = dt.datetime.now(dt.timezone.utc).isoformat()
     base = Path(Path('docs/v16/OUTPUT').read_text().strip()) / 'v20b'
+    # Existing read-only collectors may checkpoint after an evidence-backed stop.
+    # Their receipts may advance HEAD, but cannot grant a scientific continuation.
+    requested_step = args.step
+    stop_path = base.parent/'v21/fix-1/repeated-remote-dns-stop/diagnosis.json'
+    active_stop = stop_path.exists() and (base.parent/'watch/STOP_WATCHER').exists()
+    if active_stop:
+        stop_record = read(stop_path)
+        assert stop_record['status'] == 'DONE_WRITTEN_STOP_RULE_NOT_SCIENTIFIC_COMPLETION'
+        args.step = 'DONE written stop rule: repeated remote bootstrap_pypi_dns'
+        args.next = ('No further scientific action without explicit continuation. Preserve active original '
+                     'collectors and their receipts; queued launches are blocked. Read STOP_REPORT.md.')
+        args.blocker = ['ACTIVE STOP: original and sole recovery failed bootstrap DNS; recovery limit exhausted']
     state = Path('docs/v21/STATE.md')
     head = git('rev-parse', 'HEAD')
     previous = git('log', '-1', '--format=%H', '--', str(state))
@@ -48,6 +60,12 @@ def main():
         spec, intent = (read(files[n]) for n in ('spec.json', 'submission-intent.json'))
         saved = read(files['submission.json']) if files['submission.json'].exists() else dict(ref=spec['ref'],kernel_id='UNASSIGNED')
         status = read(files['latest-status.json']) if files['latest-status.json'].exists() else dict(status='NOT_YET_POLLED' if files['submission.json'].exists() else 'SUBMISSION_UNRESOLVED',utc=intent['utc'])
+        rejected_path = base.parent/'v21/fix-1/rejected-request-reconciliation/receipt.json'
+        if not files['submission.json'].exists() and rejected_path.exists():
+            rejected = read(rejected_path)
+            if rejected['rejected_folder'] == str(folder):
+                assert rejected['status'] == 'REJECTED_REQUEST_HAS_NO_CREATED_KERNEL_IN_COMPLETE_OWNER_LIST'
+                status = dict(status='REJECTED_NO_JOB', utc=rejected['utc'])
         receipt = folder / 'metadata-collection.json'
         collection = None
         if receipt.exists():
@@ -79,6 +97,8 @@ def main():
         head_mismatch=mismatch, jobs=jobs, processes=processes, quota_inventory=quotas,
         free_bytes=free, stop_files=stops, remote_poll_performed=False,
         new_jobs=0,new_metric_calls=0,new_gpu_hours=0)
+    evidence['requested_checkpoint_step'] = requested_step
+    evidence['active_stop'] = dict(path=str(stop_path),sha256=sha(stop_path)) if active_stop else None
     dest = base.parent/'v21/state-checkpoints'/utc.replace(':','')
     dest.mkdir(parents=True, exist_ok=False)
     evidence_path = dest/'evidence.json'
@@ -126,6 +146,13 @@ def main():
               'Before each step: append PROGRESS with phase/step, authorization line, duplicate check and account/quota; after it update STATE and commit/push exact task paths.',
               'After compaction/gap >15 min, before submit/download/GPU spend, or uncertainty: read STATE → AUTHORIZATION → HANDOFF_v21 → PROGRESS tail; pull ff-only; reconcile HEAD/receipts before action.',
               'Resume: Read STATE → AUTHORIZATION → HANDOFF → PROGRESS and pull/reconcile; continue Phase R original collections and HANDOFF steps 2–6 across six accounts. Amendment-2 supersedes the audio-hash stop; no fresh-test scoring.']
+    if active_stop:
+        lines = [('Resume: Explicit continuation is required after the repeated remote DNS stop; '
+                  'read STATE, AUTHORIZATION, HANDOFF and STOP_REPORT; reconcile any collector HEAD advances first.')
+                 if line.startswith('Resume:') else line.replace(
+                     'Prior STOP_REPORT is superseded.',
+                     'Historical audio-provenance stops are superseded; the current remote DNS STOP_REPORT remains active.')
+                 for line in lines]
     assert len(lines) <= 60, len(lines)
     state.write_text('\n'.join(lines)+'\n')
     if args.handoff:
@@ -133,7 +160,7 @@ def main():
         existing = handoff.read_text()
         marker = '\n## Archived onboarding handoff\n'
         historical = existing.split(marker,1)[-1] if marker in existing else existing
-        current = '# SC203 v21 handoff — live Phase R continuation\n\n'
+        current = '# SC203 v21 handoff — '+('active repeated-remote-failure stop' if active_stop else 'live Phase R continuation')+'\n\n'
         current += f'Updated {utc}. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.\n\n'
         current += '\n'.join(lines[2:])+'\n\n'
         current += 'Authorization carried forward: six explicitly allowed profiles only; real quota and complete-session feasibility, no old project cap. Close Phase R before conditional FGD on official TRAIN. Use existing Phase R outputs/caches; never resubmit original jobs. Selected FGD audio uses the pinned dataset revision and metadata/hash receipts. Keep >=50 GB free, no new test audio, no test-driven choice, no fresh-test G4 scoring, no duplicate sealed metrics, no merge/publication; preserve the private draft PR. Never kill the external awake process. Update STATE/commit/push every step and this handoff at least hourly.\n\n'

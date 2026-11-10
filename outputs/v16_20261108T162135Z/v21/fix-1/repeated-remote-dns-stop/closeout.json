@@ -1,0 +1,84 @@
+{
+  "utc": "2026-11-10T18:26:26.188945+00:00",
+  "status": "DONE_BY_WRITTEN_REMOTE_FAILURE_STOP",
+  "diagnosis": {
+    "path": "outputs/v16_20261108T162135Z/v21/fix-1/repeated-remote-dns-stop/diagnosis.json",
+    "sha256": "d9bae58f98c870d3f42edc52f50fc925d2049bc2de8683fbc1c8e65a830850a0"
+  },
+  "authorization": {
+    "path": "docs/v20/AUTHORIZATION.md",
+    "sha256": "2aedb527fc130ab49661db9d1e5503e8aa69967bb60de2d0d27a130677af1f1d",
+    "fix1_entry_count": 1
+  },
+  "watcher": {
+    "pid": 41204,
+    "observed_status": "STOPPED_CLEANLY",
+    "status_utc": "2026-11-10T18:22:24.897606+00:00",
+    "process_absent": true,
+    "stop_flag": {
+      "path": "outputs/v16_20261108T162135Z/watch/STOP_WATCHER",
+      "sha256": "32e7c30496fe2e8971a89036caabaf43540b662e85a4e90df6754beae76b7ab5"
+    }
+  },
+  "collector13589": {
+    "receipt": "outputs/v16_20261108T162135Z/v20b/ablation-score-2-2/metadata-collection.json",
+    "sha256": "97b4a005f1fcc3c7738b890c540ff11cd4535ddd1dc1bd1d15ee0fd2cdf5d7bf",
+    "files_verified": 8797,
+    "recollected": false
+  },
+  "active_collectors": [
+    {
+      "account": "lquangnhtt",
+      "name": "ablation-score-2-1",
+      "pid": 44436,
+      "alive": true,
+      "zombie_pending_reap": false,
+      "process": "  PID  PPID ELAPSED COMMAND\n44436 44379   12:19 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-1\n",
+      "local_metadata_files": 2044,
+      "receipt_exists": false,
+      "no_kill_or_replacement": true
+    },
+    {
+      "account": "tietietie",
+      "name": "codec-score-dev-1-4part-3",
+      "pid": 44438,
+      "alive": false,
+      "zombie_pending_reap": true,
+      "process": "  PID  PPID ELAPSED COMMAND\n44438 44379   12:19 <defunct>\n",
+      "local_metadata_files": 1726,
+      "receipt_exists": true,
+      "no_kill_or_replacement": true
+    }
+  ],
+  "pending_queues": {
+    "lquangnhtt": [
+      "ablation-score-2-3",
+      "ablation-score-2-4"
+    ],
+    "mnhcutephoomaique": [],
+    "tietietie": [],
+    "vientaifjs": []
+  },
+  "collection_coordinator_pid": 44379,
+  "no_new_collection_launches": true,
+  "no_external_process_signals": true,
+  "new_jobs": 0,
+  "new_metric_calls": 0,
+  "new_gpu_hours": 0,
+  "new_audio_downloads": 0,
+  "free_bytes": 159744217088,
+  "private_repository": {
+    "isPrivate": true,
+    "nameWithOwner": "ntbaoheyhey/sc203-spambase-stability"
+  },
+  "draft_pr": {
+    "isDraft": true,
+    "state": "OPEN",
+    "url": "https://github.com/ntbaoheyhey/sc203-spambase-stability/pull/4"
+  },
+  "phase_R_verdict": "UNRESOLVED_FULL_SUPPORT_INCOMPLETE",
+  "F0": "NOT_RUN",
+  "G_F1": "NOT_REACHED",
+  "F2": "NOT_REACHED",
+  "final_commit_resolution": "git log -1 --format=%H -- outputs/v16_20261108T162135Z/v21/fix-1/repeated-remote-dns-stop/closeout.json"
+}

@@ -1,13 +1,13 @@
 # SC203 v21 handoff — active repeated-remote-failure stop
 
-Updated 2026-11-10T18:26:26.045045+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-10T18:27:08.516652+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
 Phase/step: DONE written stop rule: repeated remote bootstrap_pypi_dns
 Exact next action: No further scientific action without explicit continuation. Preserve active original collectors and their receipts; queued launches are blocked. Read STOP_REPORT.md.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `86e0c655e556b972b42bc7c4539df161967c8e28`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `223baf35a838ad57a2cb765d499ce8bd909c2be4`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T182626.045045+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 159.739 GB (159739486208 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T182708.516652+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 159.425 GB (159424520192 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: ["outputs/v16_20261108T162135Z/watch/STOP_WATCHER"].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
@@ -25,8 +25,8 @@ Jobs below retain original identities; terminal status does not mean collection 
 | vientaifjs | vientaifjs/sc203-v20-codec-score-dev-1-4part-4-20261110 / 144243621 | 2026-11-10T17:32:46.377661+00:00 | COMPLETE / 2026-11-10T18:14:07.110675+00:00 | 1851 file hashes PASS |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 44436 44379    12:21 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-1
-- 47805 37137    02:35 caffeinate -i -s
+- 44436 44379    13:04 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-1
+- 47805 37137    03:18 caffeinate -i -s
 Blockers: ACTIVE STOP: original and sole recovery failed bootstrap DNS; recovery limit exhausted
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.

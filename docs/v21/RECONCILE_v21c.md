@@ -81,3 +81,5 @@ Exactly one fix-1 entry already exists in AUTHORIZATION and STATE; preserved. Co
 ## Repeated remote failure reconciliation — 2026-11-10T18:22:23.326343+00:00
 
 Original dev-1 part 2 and sole recovery both ERROR before metrics with identical bootstrap DNS signature. Recovery kernel 144248761; evidence `outputs/v16_20261108T162135Z/v21/fix-1/repeated-remote-dns-stop/diagnosis.json`. Earlier consolidated/fix-1 entries reused exactly once; collector 13589 result remains reconciled. Phase R downstream, F0/F1/F2 and deep research remain unfinished at the written stop. In-flight metadata collectors drain; queued launches and watcher stop cooperatively.
+
+Final stop disposition 2026-11-10T18:26:26.188945+00:00: `outputs/v16_20261108T162135Z/v21/fix-1/repeated-remote-dns-stop/closeout.json` verifies clean watcher exit, exact-once fix-1 entry, original collector receipt, active preserved metadata collectors, private draft PR and zero new scientific calls. Final collection callbacks may advance HEAD; they cannot reopen the stopped scientific task.
