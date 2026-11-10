@@ -1045,3 +1045,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:08:41.100175+00:00 — PRE-STEP 5e/baseline pilot verify: authority=AUTHORIZATION.md fix-3 section 5e and private-sharing interpretation; duplicate check=committed unique baseline pilot with no submission intent, immutable source and retained IAM bindings; account=lquangnhtt, GPU=0. No job, metric or audio download.
 
 2026-11-10T21:08:45.929129+00:00 — RESULT 5e/baseline pilot verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T210841.218041+0000/result.json
+
+2026-11-10T21:08:51.761816+00:00 — PRE-STEP 5e/baseline GPU assets baseline-gen-dev-pilot: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=lquangnhtt; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
+
+2026-11-10T21:08:59.713772+00:00 — RESULT 5e/baseline GPU assets baseline-gen-dev-pilot: VERIFIED_PRIVATE_MODEL_MAPPING; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-assets-2026-11-10T210851.762008+0000/result.json
