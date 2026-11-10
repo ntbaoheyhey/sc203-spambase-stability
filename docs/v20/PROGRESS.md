@@ -1083,3 +1083,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:12:54.522475+00:00 — PRE-STEP 5e/private baseline model verify: authority=AUTHORIZATION.md six-account private access and fix-3 baseline queue; duplicate check=committed unique source plan, existing pinned dataset only; account=mnhcutephoomaique, quota=read-only/zero GPU. Preserve visibility, dataset version and all existing IAM bindings; no model/data download or kernel submission.
 
 2026-11-10T21:12:54.715434+00:00 — RESULT R/poll ablation-score-1-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T211252.609209+0000/result.json; no retry.
+
+2026-11-10T21:13:00.118903+00:00 — PRE-STEP R/poll ablation-score-1-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-3/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T21:13:01.389529+00:00 — RESULT 5e/private baseline model verify mnhcutephoomaique: RECIPIENT_PRIVATE_MODEL_MAPPING_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-model-verify-2026-11-10T211254.522626+0000/result.json
+
+2026-11-10T21:13:03.133601+00:00 — RESULT R/poll ablation-score-1-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T211300.119105+0000/result.json; no retry.
