@@ -351,3 +351,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:28:25.996609+00:00 — RESULT R/poll codec-score-run1400-4part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T192823.776552+0000/result.json; no retry.
 
 2026-11-10T19:29:20.059460+00:00 — PRE-STEP 5d/full-text methods comparison: authority=CODEX_PROMPT_v21c section 5d and section 5e; duplicate check=existing cached source bytes reused, source inventory distinct, no metric calls; account=none/GPU=0. Compare decoder-side vs latent-side conditioning; all gains/costs for SC203 remain assumptions until measured.
+
+2026-11-10T19:32:45.580066+00:00 — RESULT 5d scoped review: novelty-before-code comparison complete; no identical method found within reviewed scope, no universal novelty claim; red-team and ranked alternatives saved with verified/assumption labels. No main direction switched, no training gate opened. Evidence=outputs/v16_20261108T162135Z/v21/research-review/receipt.json
