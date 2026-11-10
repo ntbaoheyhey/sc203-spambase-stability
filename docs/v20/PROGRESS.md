@@ -1203,3 +1203,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:22:12.313102+00:00 — PRE-STEP 5e/baseline local controller-lock diagnosis: authority=AUTHORIZATION.md fix-1 local-tooling repair and fix-3; duplicate check=all four dispatch results, no budget/submission intent/identity or endpoint receipts, no GPU reservations; account=none/GPU=0. The private cache upload holds the existing global remote-controller mutex. Preserve every failure receipt and prepare a distinct local-result filename for each first real submit after lock release.
 
 2026-11-10T21:22:12.370871+00:00 — RESULT 5e/baseline controller-lock diagnosis: four local failures precede all remote calls; repair changes only guarded local result/evidence filenames. Evidence=outputs/v16_20261108T162135Z/v21/baseline-local-lock-repair-v1/diagnosis.json
+
+2026-11-10T21:23:21.003625+00:00 — RESULT 5e/private metric cache upload: CREATED_PENDING_VERIFICATION; evidence=outputs/v16_20261108T162135Z/v21/metric-cache-v1/operations/upload-sirvesta128-2026-11-10T211657.582591+0000/result.json
