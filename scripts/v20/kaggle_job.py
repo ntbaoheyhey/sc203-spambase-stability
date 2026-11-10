@@ -52,15 +52,16 @@ def submit(folder, spec):
         with session.api.build_kaggle_client() as c: saved=c.kernels.kernels_api_client.save_kernel(request)
         put(folder/'submission.json',dict(ref=saved.ref,version=saved.version_number,kernel_id=saved.kernel_id,error=redact(saved.error or ''),invalid_kernels=list(saved.invalid_kernel_sources),invalid_datasets=list(saved.invalid_dataset_sources)))
         assert not saved.error and not saved.invalid_kernel_sources and not saved.invalid_dataset_sources
-        assert saved.version_number==1 and saved.ref.removeprefix('/code/')==spec['ref']
-        req=ApiGetKernelRequest(); req.user_name,req.kernel_slug=spec['ref'].split('/')
+        actual_ref=saved.ref.removeprefix('/code/')
+        assert saved.version_number==1 and actual_ref.startswith(spec['account']+'/')
+        req=ApiGetKernelRequest(); req.user_name,req.kernel_slug=actual_ref.split('/')
         session.operation='v20_verify_private_cpu_identity'
         with session.api.build_kaggle_client() as c: remote=c.kernels.kernels_api_client.get_kernel(req)
         meta=remote.metadata
         assert meta.is_private and not meta.enable_gpu and not meta.enable_tpu
         assert hashlib.sha256(remote.blob.source.encode()).hexdigest()==spec['script_sha256']
         assert meta.docker_image==IMAGE, 'Image differs; worker must remain inventory-only'
-        result.update(status='SUBMITTED_VERIFIED_PRIVATE_CPU',image=meta.docker_image)
+        result.update(status='SUBMITTED_VERIFIED_PRIVATE_CPU',ref=actual_ref,image=meta.docker_image)
     except BaseException as e:
         result.update(status='BLOCKED_RECONCILE_NO_RESUBMIT',error_type=type(e).__name__,message=redact(str(e)),http_status=getattr(e,'status',None))
     finally:
@@ -70,6 +71,10 @@ def submit(folder, spec):
     print(json.dumps(result),flush=True)
 
 def poll(folder,spec,collect):
+    # Kaggle derives a new kernel slug from its title, even with slug supplied.
+    saved=json.loads((folder/'submission.json').read_text())
+    spec=dict(spec,ref=saved['ref'].removeprefix('/code/'))
+    assert spec['ref'].startswith(spec['account']+'/')
     dest=folder/'polls'/now().replace(':',''); dest.mkdir(parents=True)
     session=None
     try:
