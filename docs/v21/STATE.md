@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T23:02:28.842320+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 bind unique baseline score baseline-score-dev4-part2
-Exact next action: Verify original private inputs for this single owner, then submit once after local publication/upload locks release; keep scientific gates closed.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f24f826c3f0b2bd71538816719e149b80884e352`.
+Updated UTC: 2026-11-10T23:02:39.249109+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R poll baseline-score-dev3-part3
+Exact next action: Continue original Phase R and fixed train-dev owners; collect terminal results exactly once, preserve active collectors and keep FGD scientific gates intact.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `93f2ff722299d27722ab27a0e462425b516af1f8`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T230228.842320+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 149.705 GB (149704720384 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T230239.249109+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 149.704 GB (149704142848 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 49 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -34,8 +34,8 @@ All 49 tracked job identities and receipt hashes are in the evidence file; termi
 | sirvesta128 | sirvesta128/sc203-v20-metric-cache-export-20261110 / 144275926 | 2026-11-10T22:02:00.354985+00:00 | COMPLETE / 2026-11-10T22:03:58.261483+00:00 | unknown / 1800s from start | 1 file hashes PASS |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 87862     1 03:49:17 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 88111 37137 03:48:31 caffeinate -i -s
+- 87862     1 03:49:22 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 88111 37137 03:48:36 caffeinate -i -s
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
