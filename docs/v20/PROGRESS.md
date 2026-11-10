@@ -1609,3 +1609,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:09:02.362318+00:00 — PRE-STEP 5e/disjoint baseline source ownership: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=retained pilot source, original generation partitions and no other remaining score owner; account=none/GPU=0. Use metadata and measured timing only; no quality statistics or new metric.
 
 2026-11-10T22:09:02.393855+00:00 — RESULT 5e/baseline ownership locked; 63 sources in nine unique remaining owners, pilot retained. Evidence=outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/ownership.json
+
+2026-11-10T22:10:26.764845+00:00 — PRE-STEP R/poll ablation-score-1-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-3/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:10:30.747439+00:00 — RESULT R/poll ablation-score-1-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T221026.765009+0000/result.json; no retry.
