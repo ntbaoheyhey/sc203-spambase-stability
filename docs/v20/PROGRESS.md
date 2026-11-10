@@ -413,3 +413,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:45:59.106169+00:00 — PRE-STEP R/poll codec-score-run1400-4part-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T19:46:01.213329+00:00 — RESULT R/poll codec-score-run1400-4part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T194559.106381+0000/result.json; no retry.
+
+2026-11-10T19:46:27.071273+00:00 — PRE-STEP 5e/pinned HF LFS manifest: authority=AUTHORIZATION.md amendment-2 B.1 and fix-3 queue; duplicate check=committed fgd-data-v1 audit and absent fgd-lfs-v1 directory; account=none/GPU=0. Fetch HF API tree metadata only at the pinned revision; inspect split composition before any stored-audio transfer.
+
+2026-11-10T19:46:31.937876+00:00 — RESULT 5e/HF provenance: 604 required shard LFS pins resolved, 161009504786 stored bytes; mixed-split whole-shard transfers parked=342. No audio downloaded. Evidence=outputs/v16_20261108T162135Z/v21/fgd-lfs-v1/expected.json

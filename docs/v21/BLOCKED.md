@@ -17,3 +17,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: original and first recovery remain ERROR and unchanged; the new account dry-run is COMPLETE.
 - Next alternative: one new same-script/payload recovery on aajayagh, after original-owner private-input verification.
 - User decision: none under section 5e. This does not prove DNS will remain available in a later session; a further failure will be diagnosed and parked.
+
+## 2026-11-10T19:46:31.937558+00:00 — whole-shard retrieval for FGD v1
+
+- Item: 342 required stored shards also contain official validation/test rows; whole-file SHA256 verification would fetch their bytes. The selected clips themselves are all official train.
+- Evidence: outputs/v16_20261108T162135Z/v21/fgd-lfs-v1/expected.json records revision, LFS oid, size and full metadata split composition per shard. No audio was downloaded.
+- Attempts: metadata-only LFS resolution; no forbidden transfer attempted.
+- Next alternative: a new, separately versioned metadata-only cohort drawn from sources whose seven variants live entirely in train-only shards, with the same seed/counts/stratification and all prior exclusions; preserve v1 unchanged. Assess storage/session feasibility and commit v2 before audio. Partial HTTP ranges alone cannot prove a whole-file LFS hash.
+- User decision: none required for a provenance-safe train-only preparation alternative under section 5e; changing provenance guarantees or fetching new test audio is not authorized.
