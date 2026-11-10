@@ -267,3 +267,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:16:55.316362+00:00 — PRE-STEP R/bootstrap-only prepare: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=unique absent bootstrap folder and original ERROR empty receipts, no metric requests; account=aajayagh, CPU/GPU=0. Preserve pinned runtime and configure/imports only; recovery scoring waits for this dry-run PASS.
 
 2026-11-10T19:16:56.418663+00:00 — PRE-STEP R/collect-json ablation-score-2-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-2-3/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:17:16.783349+00:00 — PRE-STEP R/submit bootstrap-aajayagh: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-aajayagh/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T19:17:20.215582+00:00 — RESULT R/submit bootstrap-aajayagh: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T191716.783667+0000/result.json; no retry.
