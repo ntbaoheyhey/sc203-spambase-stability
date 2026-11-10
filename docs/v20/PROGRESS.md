@@ -1519,3 +1519,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:57:31.894777+00:00 — PRE-STEP R/poll baseline-score-dev-pilot: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev-pilot/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T21:57:34.599705+00:00 — RESULT R/poll baseline-score-dev-pilot: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T215731.895075+0000/result.json; no retry.
+
+2026-11-10T21:57:57.092705+00:00 — PRE-STEP R/collect-json baseline-score-dev-pilot: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev-pilot/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T21:58:33.063130+00:00 — PRE-STEP 5e diagnose denied dataset IAM and prepare a private hash-preserving cache-output alternative with zero metrics or GPU: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T21:59:27.846155+00:00 — RESULT 5e/cache grant diagnosis: owner dataset IAM returned 403; prepared private hash-identical output alternative and three synthetic integrity tests PASS. Evidence=outputs/v16_20261108T162135Z/v21/cache-export-preparation-v1/receipt.json

@@ -69,3 +69,7 @@ This command reads owner metadata/IAM, saves proposed private Viewer payloads, a
 No `SetIamPolicy` request, public rollout, group membership change, recipient-after-grant listing, mount test, or shared-source runner modification was executed. The next practical proof is a scoped private grant on an existing required resource followed by read-only access checks under the intended recipients, with policy/version receipts. Keep Phase R collection running independently; it requires no new sharing or local audio.
 
 The user requested research and durable memory. The no-publication, no-resubmit, no-rescore, no-fresh-test and no-UI-control boundaries remain in force; see `docs/v20/AUTHORIZATION.md` sharing-research addendum.
+
+## 2026-11-10T21:59:27.814051+00:00 — dataset IAM capability limitation
+
+The metric-cache owner could read private metadata and its IAM policy, but the dataset SetIamPolicy call returned 403. The SDK schema therefore does not establish permission-write capability for this resource. No successful grant or publication is claimed. A separately prepared private output-cache kernel preserves all three input file hashes and exercises only the already-authorized private kernel-sharing route after terminal verification. Evidence: `outputs/v16_20261108T162135Z/v21/cache-export-preparation-v1/receipt.json`. Original denied request and private dataset remain unchanged.

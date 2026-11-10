@@ -97,3 +97,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one bounded operation; no scientific request or automatic retry.
 - Next alternative: diagnose original transport/intent, verify any created resource before another action; continue Phase R and fixed generation.
 - User decision: none for already-authorized private cache alternatives.
+
+## 2026-11-10T21:59:27.813981+00:00 — dataset cache grant 403 diagnosed; private output alternative
+
+- Item: owner identity/private metadata/GetIamPolicy passed, but SetIamPolicy returned HTTP 403; no successful dataset grant is claimed.
+- Evidence: `outputs/v16_20261108T162135Z/v21/metric-cache-v1/operations/grant-sirvesta128-2026-11-10T215721.853237+0000/result.json` and its retained before-policy, request intent and HTTP-6 receipt.
+- Attempts: one dataset permission write; no retry or public resource.
+- Next alternative: a new private CPU kernel copies the three already-owned, hash-pinned model/wheel files into its output; grant that original private kernel only to the six allowed accounts and verify access. No model/metric/audio call, new model download or dataset permission workaround. If kernel sharing also fails, retain owner-local scoring and park other accounts.
+- User decision: none for the authorized private-output alternative; broader/public access remains forbidden.
