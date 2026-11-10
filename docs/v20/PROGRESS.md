@@ -1973,3 +1973,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:41:01.022955+00:00 — PRE-STEP R/bounded live observation ablation-score-1-3: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=tietietie, GPU=0. Timeout detaches observer only.
 
 2026-11-10T22:41:06.132187+00:00 — RESULT 5e/F0 mounted reuse preparation: eleven synthetic asset-integrity tests PASS; original EC/Cv reuse only, zero real data/inference/metrics/GPU. Evidence=outputs/v16_20261108T162135Z/v21/fgd-assets-preparation-v1/receipt.json
+
+2026-11-10T22:41:17.733271+00:00 — RESULT R/bounded live observation ablation-score-1-3: {"elapsed_seconds": 8091.651292874, "completed_records": 184, "row": "sensitivity-gain-1dB"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T224101.023475+0000/result.json
