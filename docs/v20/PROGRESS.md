@@ -515,3 +515,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:09:56.424267+00:00 — PRE-STEP R/collect-json bootstrap-sir-later: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-sir-later/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T20:09:59.247514+00:00 — RESULT R/collect-json bootstrap-sir-later: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T200956.424543+0000/result.json; no retry.
+
+2026-11-10T20:10:22.445232+00:00 — PRE-STEP R/dev1 ablation packaging: authority=AUTHORIZATION.md v21 addendum and fix-3 section 5e; duplicate check=four canonical folders absent and completed_codec_scores verifies four unique sealed owners; accounts=mnhcutephoomaique/aajayagh/tietietie/vientaifjs, CPU only/GPU=0. Use original pack_ablation_score.main(1) with only destination-account distribution, no metric/runtime/source changes.
+
+2026-11-10T20:10:22.785694+00:00 — RESULT R/dev1 ablation packaging: four original disjoint 5-source partitions prepared using all four verified codec owners. Private input grants and recipient verification remain prerequisites to submission; no scoring or job launched.
