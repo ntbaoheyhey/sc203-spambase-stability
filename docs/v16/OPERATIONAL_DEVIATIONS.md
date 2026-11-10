@@ -365,3 +365,7 @@ HTTP400 response body was not retained by the existing transport. No remote reco
 ## Repeated remote DNS stop — 2026-11-10T18:22:23.326343+00:00
 
 Sole authorized recovery repeated original pypi.org DNS bootstrap failure before scoring. This triggers fix-1's remote-job stop, not its waived local-tooling rule. Immutable script/payload pins and zero-output receipts verified; no further recovery. Evidence: `outputs/v16_20261108T162135Z/v21/fix-1/repeated-remote-dns-stop/diagnosis.json`. Cooperative watcher shutdown and draining existing collectors only; no external caffeinate signal.
+
+## Section-5e monitor continuation — 2026-11-10T19:13:22.258597+00:00
+
+Explicit overnight continuation restarts the status-only watcher after verifying the earlier clean exit and singleton. Previous STOP_WATCHER bytes are archived unchanged; no external caffeinate is signalled. This is a new continuation, not an extra fix-1 restart. Evidence: `outputs/v16_20261108T162135Z/v21/fix-3/watcher/restart.json`.

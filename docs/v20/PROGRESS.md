@@ -261,3 +261,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:07:48.380477+00:00 — RESULT R/collect-original ablation-score-2-1: {"utc": "2026-11-10T19:07:47.245478+00:00", "name": "ablation-score-2-1", "account": "lquangnhtt", "returncode": 0, "new_gpu_hours": 0, "new_metric_calls": 0, "files_verified": 8782, "receipt_sha256": "d0da2f86a838fb301a73f69df2a056876a8cb9c10d50c347f7540cc82237d9fd", "remote_status": "COMPLETE"}; no retry.
 
 2026-11-10T19:11:20.633228+00:00 — PRE-STEP section-5e continuation: authority=user 2026-11-10 19:08Z; duplicate check=fix-3 heading absent and original collector control/receipts reviewed; account=none/GPU=0. Reconcile completed collector publication, record the sole amendment, park the repeated DNS blocker and continue independent work.
+
+2026-11-10T19:13:19.249379+00:00 — PRE-STEP section-5e status watcher: authority=AUTHORIZATION.md fix-3 continuation; duplicate check=prior watcher absent, singleton free, no root STOP; account=none/status-only/GPU=0. Archive stop flag exactly, restart monitor once for this continuation, preserve external awake processes.
