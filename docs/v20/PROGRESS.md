@@ -1527,3 +1527,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:59:27.846155+00:00 — RESULT 5e/cache grant diagnosis: owner dataset IAM returned 403; prepared private hash-identical output alternative and three synthetic integrity tests PASS. Evidence=outputs/v16_20261108T162135Z/v21/cache-export-preparation-v1/receipt.json
 
 2026-11-10T22:01:34.573382+00:00 — RESULT R/collect-json baseline-score-dev-pilot: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T215757.092919+0000/result.json; no retry.
+
+2026-11-10T22:01:41.353676+00:00 — PRE-STEP 5e/context reconciliation: authority=AUTHORIZATION.md fix-1/fix-3 and section 5b; duplicate check=unique authorization headings, original collector receipt, committed submission identities and saved state; account=none/GPU=0. Preserve all original jobs, watcher and collectors.
+
+2026-11-10T22:01:41.682029+00:00 — RESULT 5e/context reconciliation: original collector hashes PASS; both directives exactly once; original baseline submissions retained. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T220141.353932+0000/evidence.json

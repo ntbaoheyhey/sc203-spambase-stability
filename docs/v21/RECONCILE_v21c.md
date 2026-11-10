@@ -155,3 +155,7 @@ Both fix entries remain present exactly once. Collector 13589 is absent; its ori
 ## 2026-11-10T21:49:40.892105+00:00 — resumed original baseline and Phase R owners
 
 Both fix entries remain present exactly once. Collector 13589 is absent; its original 8797-file receipt was reverified without recollection. The existing watcher and prior restart are preserved. The four remaining baseline generation owners and the source-owned metric pilot have original submission identities; never submit them again. Evidence: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T214940.405687+0000/evidence.json`. Next: fresh serialized status checks and terminal-only collection.
+
+## 2026-11-10T22:01:41.680470+00:00 — resumed original baseline and Phase R owners
+
+Both fix entries remain present exactly once. Collector 13589 is absent; its original 8797-file receipt was reverified without recollection. The existing watcher and prior restart are preserved. The four remaining baseline generation owners and the source-owned metric pilot have original submission identities; never submit them again. Evidence: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T220141.353932+0000/evidence.json`. Next: fresh serialized status checks and terminal-only collection.
