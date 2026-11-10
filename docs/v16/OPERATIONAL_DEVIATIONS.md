@@ -353,3 +353,7 @@ Evidence: outputs/v16_20261108T162135Z/v21/collector-recovery/diagnosis.json. Me
 ## Explicit continuation watcher restart — 2026-11-10T18:01:58.363398+00:00
 
 AUTHORIZATION.md v21c fix-1 item 4 permits this single restart. Prior watcher absent and singleton free; prior stop bytes archived by hash. Unmodified status-only watcher restarted under an owned nohup/caffeinate helper, with scientific auto-launch disabled. Original collector and remote jobs preserved; no external awake process signalled. Receipt: `outputs/v16_20261108T162135Z/v21/fix-1/watcher-restart/restart.json`.
+
+## Dev-1 part 2 bootstrap DNS failure — 2026-11-10T18:09:22.040685+00:00
+
+Kaggle DNS resolution of pypi.org failed during pinned dependency bootstrap configure(); worker import/main and scoring were not reached. Original collection lists zero output files. User fix-1 item 5 permits one recovery with identical script/payload/runtime/input pins. Only the new recovery identity and local script path differ; no original is resubmitted or overwritten. A second remote failure of this type triggers the written stop. Evidence: `outputs/v16_20261108T162135Z/v21/fix-1/dev1-dns-diagnosis/diagnosis.json`.

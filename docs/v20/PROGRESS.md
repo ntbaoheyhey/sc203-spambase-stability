@@ -199,3 +199,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T18:01:40.530903+00:00 — PRE-STEP read-only dev1 inspection: authority=AUTHORIZATION.md v21c fix-1 item 5; duplicate check=original submission IDs and no part-2 collection receipt; polls/log collection only, no submit/scoring; accounts=original four recipients, serialized per account, CPU/GPU spend=0. Original collector completed and verified; its publication remains in progress.
 
 2026-11-10T18:01:58.363398+00:00 — PRE-STEP watcher restart: authority=AUTHORIZATION.md v21c fix-1 item 4; duplicate check=original watcher absent and singleton lock free, original collector checked without signalling; account=none, status-only, GPU=0. Archive prior STOP_WATCHER and restart once.
+
+2026-11-10T18:09:22.031113+00:00 — PRE-STEP R/dev1-part2-diagnosis: authority=AUTHORIZATION.md v21c fix-1 item 5; duplicate check=original ERROR log and empty metadata receipt, original collector reconciled in 64f99b48, other three parts COMPLETE; account=sirvesta128, CPU-only/GPU=0, no submission at this step.
+
+2026-11-10T18:09:22.041228+00:00 — RESULT R/dev1-part2-diagnosis: bootstrap DNS failure before metric worker; one identical-payload recovery prepared and original retained. Evidence=outputs/v16_20261108T162135Z/v21/fix-1/dev1-dns-diagnosis/diagnosis.json; watcher already live and not restarted; collector publication reconciled.
