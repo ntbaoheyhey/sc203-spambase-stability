@@ -1,15 +1,17 @@
 """Package registered train intervention shards, after their original V/S finish."""
 import hashlib
+import argparse
 import json
 from pathlib import Path
 from pack_job import pack,BASE
 
 def read(p): return json.loads(Path(p).read_text())
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def main():
+def main(shard):
     manifest=BASE.parent/'v20c/ablation-manifest.json';ablation=read(manifest)
     assets_path='outputs/v5_panel_20261106T025157Z/accounts/lquangnhtt/sc203-frozen-assets-20261106/payload/SC203_ASSETS.json'
     for i,account in enumerate(('aajayagh','lquangnhtt'),1):
+        if i != shard: continue
         if (BASE/('ablation-generate-'+str(i))).exists():continue
         prev=BASE/('generation-remaining-'+str(i))
         assert read(prev/'latest-status.json')['status']=='COMPLETE','Do not duplicate or attach an unfinished source kernel'
@@ -29,4 +31,6 @@ def main():
             datasets=[account+('/sonicmaster-private-vae-f21265c1' if i==1 else '/sc203-frozen-assets-20261106')])
         print(folder)
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('shard',type=int,choices=(1,2))
+    main(parser.parse_args().shard)
