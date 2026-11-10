@@ -1,14 +1,14 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T21:28:54.875262+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 reconcile successful baseline submit after local registry collision
-Exact next action: Continue first submissions of baseline dev2/dev3/dev4 only; poll the already-created dev1 kernel, then verify the original private metric cache.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f4a63f13b0f58a7a8d1c633d6557e3d1755b4571`.
+Updated UTC: 2026-11-10T21:29:11.438050+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 baseline submit baseline-gen-dev2-assets
+Exact next action: Continue original Phase R monitoring and train-dev baseline work; collect each terminal job once, reconcile GPU receipts, and keep FGD training gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `85656e718815fbfc48fab566e99020c6d16d0c9c`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T212854.875262+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 150.900 GB (150899507200 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T212911.438050+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 150.897 GB (150896693248 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 31 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 32 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-ablation-score-1-1-20261110 / 144264142 | 2026-11-10T20:20:31.122776+00:00 | RUNNING / 2026-11-10T21:27:10.483605+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -16,6 +16,7 @@ All 31 tracked job identities and receipt hashes are in the evidence file; termi
 | tietietie | tietietie/sc203-v20-ablation-score-1-3-20261110 / 144264908 | 2026-11-10T20:25:31.342325+00:00 | RUNNING / 2026-11-10T21:27:20.109575+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-ablation-score-1-4-20261110 / 144264988 | 2026-11-10T20:26:09.870357+00:00 | RUNNING / 2026-11-10T21:27:28.967338+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-baseline-dev1-assets-20261110 / 144271687 | 2026-11-10T21:27:57.568393+00:00 | NOT_YET_POLLED / 2026-11-10T21:27:57.568393+00:00 | unknown / 7800s from start | INCOMPLETE / no receipt |
+| tietietie | tietietie/sc203-baseline-dev2-assets-20261110 / 144271911 | 2026-11-10T21:29:06.816338+00:00 | NOT_YET_POLLED / 2026-11-10T21:29:06.816338+00:00 | unknown / 7800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-codec-score-dev-1-4part-2-20261110-dns-recovery / UNASSIGNED | 2026-11-10T18:10:13.076836+00:00 | REJECTED_NO_JOB / 2026-11-10T18:12:14.374389+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-1-20261110 / 144257403 | 2026-11-10T19:21:18.704785+00:00 | RUNNING / 2026-11-10T21:26:34.752508+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-2-20261110 / 144257429 | 2026-11-10T19:21:28.971457+00:00 | RUNNING / 2026-11-10T21:26:46.729509+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -27,8 +28,8 @@ All 31 tracked job identities and receipt hashes are in the evidence file; termi
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-audio-dev-pilot-20261110 / 144263199 | 2026-11-10T20:11:41.291809+00:00 | COMPLETE / 2026-11-10T20:18:21.678420+00:00 | unknown / 7200s from start | 28 file hashes PASS |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 87862     1 02:15:37 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 88111 37137 02:14:51 caffeinate -i -s
+- 87862     1 02:15:54 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 88111 37137 02:15:08 caffeinate -i -s
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
