@@ -1903,3 +1903,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:32:59.895925+00:00 — PRE-STEP R/poll baseline-score-dev2-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T22:32:59.929266+00:00 — RESULT R/poll baseline-score-dev2-part2: returncode=1; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T223259.896134+0000/result.json; no retry.
+
+2026-11-10T22:33:09.249797+00:00 — PRE-STEP R/poll ablation-score-1-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:33:10.005888+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-10T223258.804093+0000/result.json
+
+2026-11-10T22:33:11.595795+00:00 — RESULT R/poll ablation-score-1-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T223309.249991+0000/result.json; no retry.
