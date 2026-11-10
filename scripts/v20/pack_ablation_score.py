@@ -18,7 +18,7 @@ def main(shard):
         'generation-remaining-'+suffix: 'generated/result.json',
         'codec-generate-'+suffix: 'codec-generated/result.json',
         'ablation-generate-'+suffix: 'ablation-generated/result.json',
-        'codec-comparison-'+suffix+'-hopfix': 'codec-comparison/result.json',
+        'codec-comparison-'+suffix+'-tempfix': 'codec-comparison/result.json',
         'codec-score-dev-'+suffix: 'codec/result.json',
         'codec-ms-cpu-'+suffix: 'codec-ms-cpu/result.json',
         'visqol-setup-'+suffix+'-localefix': 'visqol-build/result.json',

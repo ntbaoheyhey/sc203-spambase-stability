@@ -103,7 +103,7 @@ def main(spec):
         recovery=spec['recovery']
         archives=list(Path('/kaggle/input').rglob(recovery['archive_name']))
         assert len(archives)==1 and sha(archives[0])==recovery['archive_sha256']
-        prior=Path('/kaggle/temp/codec-preserved');prior.mkdir(exist_ok=False)
+        prior=Path('/kaggle/temp/codec-preserved');prior.mkdir(parents=True,exist_ok=False)
         with tarfile.open(archives[0]) as archive:
             assert all(m.isfile() and not Path(m.name).is_absolute() and '..' not in Path(m.name).parts for m in archive.getmembers())
             archive.extractall(prior,filter='data')

@@ -103,7 +103,7 @@ def verify(shard):
     finally:session.close()
 
 
-def package(shard):
+def package(shard, tag='hopfix'):
     dest=BASE.parent/'v20c'/('codec-preserved-'+str(shard));prepared=read(dest/'prepared.json')
     assert read(dest/'verified.json')['status']=='VERIFIED_PRIVATE'
     old=BASE/('codec-comparison-'+str(shard));spec=read(old/'inputs.json');meta=read(old/'spec.json')
@@ -114,11 +114,18 @@ def package(shard):
     spec['source_hashes']={name:sha(path) for name,path in files.items()}
     spec['recovery']=dict(archive_name='same-preserved.bin',archive_sha256=prepared['archive']['sha256'],
         prior=artifact(old/'collection.json'),diagnosis=artifact(BASE.parent/'v20c/dac-shape-diagnosis.json'))
-    print(pack('codec-comparison-'+str(shard)+'-hopfix',meta['account'],files,
+    if tag=='tempfix':
+        failed=BASE/('codec-comparison-'+str(shard)+'-hopfix')
+        assert read(failed/'latest-status.json')['status']=='ERROR'
+        spec['recovery']['setup_failure']=artifact(failed/'collected/kernel.redacted.log')
+    print(pack('codec-comparison-'+str(shard)+'-'+tag,meta['account'],files,
         'from kaggle_runtime import configure\nconfigure()\nfrom codec_comparison import main\nmain(bundle["spec"])',
         spec,gpu=True,timeout=7200,datasets=[prepared['dataset']],kernels=meta['kernels']))
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('action',choices=('prepare','upload','verify','package'));p.add_argument('shard',type=int,choices=(1,2))
-    args=p.parse_args();{'prepare':prepare,'upload':upload,'verify':verify,'package':package}[args.action](args.shard)
+    p.add_argument('--tag',choices=('hopfix','tempfix'),default='hopfix')
+    args=p.parse_args()
+    if args.action=='package':package(args.shard,args.tag)
+    else:{'prepare':prepare,'upload':upload,'verify':verify}[args.action](args.shard)

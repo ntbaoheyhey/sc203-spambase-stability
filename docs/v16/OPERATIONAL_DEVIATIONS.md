@@ -307,3 +307,7 @@ The first SAME-L preservation dataset upload and private creation succeeded (HTT
 ## v20c user continue — 2026-11-10T11:56:26.737859+00:00
 
 The user explicitly said “tiếp tục nhé” after the recorded pause. Archive and remove only that root STOP; preserve the pause receipt and all other stop/WAKE artifacts. Prior watcher 4391 has exited and its singleton lock is free. Restart status-only monitoring under nohup caffeinate, with s2_auto_launch=false; reconcile all four existing Kaggle identities before any new dependent job. No scientific controller, remote kernel or completed metric request is restarted.
+
+## v20c preservation directory setup — 2026-11-10
+
+The first hop-padding recovery verified the attached archive SHA256, then failed before extraction/model loading because the fresh notebook lacks the parent temporary directory. Its recovery mkdir omitted parents=True. This is a distinct setup failure, not recurrence of the DAC length failure; zero new real renders or metric outputs occurred. Create that parent explicitly; an offline fixture reproduces the original error, then extracts all twenty preserved SAME-L WAVs and verifies every hash with the corrected operation. Allow one diagnosed directory-setup recovery per affected shard, preserving the original failed receipts and the already verified private archives. Recurrence of either failure stops comparison. No existing render/score or running kernel is restarted.
