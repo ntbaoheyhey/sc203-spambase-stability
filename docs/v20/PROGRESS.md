@@ -2477,3 +2477,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:27:48.256182+00:00 — PRE-STEP 5e/continuation reconciliation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=exact-once amendment entries, original collector13589 receipt and existing job intents/processes; account=none/GPU=0. Reuse all original jobs and sealed data; no restart, download or metric request.
 
 2026-11-10T23:27:48.629600+00:00 — RESULT 5e/continuation reconciliation: amendment counts and collector13589 receipt hashes PASS; original jobs/processes retained. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T232748.256422+0000/evidence.json
+
+2026-11-10T23:27:57.804653+00:00 — PRE-STEP R/bounded poll codec-metadata-inventory: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-10T23:27:59.335422+00:00 — RESULT R/bounded poll codec-metadata-inventory: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T232757.804372+0000/result.json; original remote job retained.
