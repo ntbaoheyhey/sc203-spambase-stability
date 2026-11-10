@@ -1,3 +1,9 @@
+# Current continuation disposition
+
+Verified 2026-11-10T17:08:17.723140+00:00: the original full-local-audio onboarding block below was superseded by AUTHORIZATION.md:42–51. The identical v21b prompt was reattached; the later data/state amendments remain active. HEAD matches the latest STATE checkpoint, no STOP is present, watcher and external caffeinate are alive, and the original ablation collector is progressing. No duplicate collector is launched. Current local evidence: `outputs/v16_20261108T162135Z/v21/resume-checks/2026-11-10T170817.723140+0000/preflight.json`. Earlier hashes/runtime checks below remain timestamped evidence; assets must be verified again at use.
+
+## Preserved original onboarding report
+
 # SC203 v21 onboarding check
 
 Checked 2026-11-10T16:23:30.422200+00:00. Status: **BLOCKED_FULL_LOCAL_AUDIO_UNVERIFIED**. No Phase R submission/collection or FGD work has started in v21; existing jobs are preserved. This is an onboarding stop under section B of the user's v21b prompt, not a scientific failure or user pause.
