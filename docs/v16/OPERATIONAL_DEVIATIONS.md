@@ -162,3 +162,7 @@ patch inadvertently preserved the same malformed text. Both were corrected and
 py_compile passed before the first successful setup execution. Subsequent file
 patches use literal multiline text to avoid this recurring preparation error.
 No official attempt, model call or data write occurred in the failed invocations.
+
+## v19 preflight utility import repair — 2026-11-10T01:28:31.542971+00:00
+
+The first full preflight verified collection metadata but failed its final no-numerical-import assertion: importing close_validation solely for committed/fresh helpers pulled in NumPy. No statistic, metric or model was invoked. The v19 preflight now uses standard-library-only helpers and asserts absence of numerical imports at both entry and exit. Repeated preflight 0001 passed over all 1,400 samples and 122,622 artifacts. The official entry and scientific pins are unchanged. Setup command construction errors had no data/controller side effects and were corrected before the successful pull. The synthetic selected fixture initially selected a statistics-only environment without Torch; it failed before reading data or creating a fixture attempt. It will use the canonical v14-device environment.
