@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-10T20:11:05.145576+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-10T20:14:57.350892+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R collect-json ablation-score-2-3
-Exact next action: Continue section-5e queue: missing dev1 partition after bootstrap PASS, research, manifests and report preparation.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `9efb67fffccc41c298f09d2349d55a74e4b4b195`.
+Phase/step: v21 park repeated bootstrap DNS and continue working accounts
+Exact next action: Finish minimal private grants for distributed dev1 ablation; submit committed one-source provenance pilot.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `1e9a332670b5f55d399951189f90eb8c9813ff70`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T201105.145576+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 152.383 GB (152382746624 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T201457.350892+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 152.333 GB (152332738560 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 19 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -15,18 +15,19 @@ All 19 tracked job identities and receipt hashes are in the evidence file; termi
 |---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-4-20261110 / 144203392 | 2026-11-10T13:07:39.900562+00:00 | COMPLETE / 2026-11-10T17:35:20.910796+00:00 | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-codec-score-dev-1-4part-2-20261110-dns-recovery / UNASSIGNED | 2026-11-10T18:10:13.076836+00:00 | REJECTED_NO_JOB / 2026-11-10T18:12:14.374389+00:00 | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-1-20261110 / 144257403 | 2026-11-10T19:21:18.704785+00:00 | RUNNING / 2026-11-10T20:09:25.971877+00:00 | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-2-20261110 / 144257429 | 2026-11-10T19:21:28.971457+00:00 | RUNNING / 2026-11-10T20:09:34.130489+00:00 | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-3-20261110 / 144257453 | 2026-11-10T19:21:39.470958+00:00 | RUNNING / 2026-11-10T20:09:43.340374+00:00 | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-4-20261110 / 144257474 | 2026-11-10T19:21:49.590285+00:00 | RUNNING / 2026-11-10T20:09:49.832876+00:00 | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-1-20261110 / 144257403 | 2026-11-10T19:21:18.704785+00:00 | RUNNING / 2026-11-10T20:14:22.549481+00:00 | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-2-20261110 / 144257429 | 2026-11-10T19:21:28.971457+00:00 | RUNNING / 2026-11-10T20:14:25.260325+00:00 | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-3-20261110 / 144257453 | 2026-11-10T19:21:39.470958+00:00 | RUNNING / 2026-11-10T20:14:28.110772+00:00 | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-4-20261110 / 144257474 | 2026-11-10T19:21:49.590285+00:00 | RUNNING / 2026-11-10T20:14:29.637113+00:00 | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-codec-score-dev-1-4part-2-20261110 / 144243587 | 2026-11-10T17:32:29.568981+00:00 | ERROR / 2026-11-10T18:01:52.565776+00:00 | 0 file hashes PASS |
 | sirvesta128 | sirvesta128/sc203-v20-codec-score-dev-1-4part-2-20261110-r1 / 144248761 | 2026-11-10T18:12:47.440993+00:00 | ERROR / 2026-11-10T18:19:50.701139+00:00 | 0 file hashes PASS |
 | tietietie | tietietie/sc203-v20-codec-score-dev-1-4part-3-20261110 / 144243602 | 2026-11-10T17:32:38.593629+00:00 | COMPLETE / 2026-11-10T18:14:07.110682+00:00 | 1725 file hashes PASS |
 | vientaifjs | vientaifjs/sc203-v20-codec-score-dev-1-4part-4-20261110 / 144243621 | 2026-11-10T17:32:46.377661+00:00 | COMPLETE / 2026-11-10T18:14:07.110675+00:00 | 1851 file hashes PASS |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 87862     1    57:48 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 88111 37137    57:02 caffeinate -i -s
+- 29398 29378    00:03 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-4
+- 87862     1 01:01:42 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 88111 37137 01:00:56 caffeinate -i -s
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.

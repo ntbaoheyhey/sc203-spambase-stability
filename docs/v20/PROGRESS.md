@@ -521,3 +521,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:10:22.785694+00:00 — RESULT R/dev1 ablation packaging: four original disjoint 5-source partitions prepared using all four verified codec owners. Private input grants and recipient verification remain prerequisites to submission; no scoring or job launched.
 
 2026-11-10T20:11:05.112326+00:00 — RESULT R/collect-json ablation-score-2-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T191656.418879+0000/result.json; no retry.
+
+2026-11-10T20:11:20.101253+00:00 — PRE-STEP R/diagnose later sirvesta128 bootstrap: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=terminal ERROR log and zero-file receipt, no new scientific output; account=sirvesta128, GPU=0. Diagnose only, no retry.
+
+2026-11-10T20:11:20.102015+00:00 — RESULT R/sirvesta128 later bootstrap diagnosed as repeated DNS before all scientific calls; account parked, other accounts continue. Evidence=outputs/v16_20261108T162135Z/v21/fix-3/sir-later-diagnosis/diagnosis.json
+
+2026-11-10T20:11:38.669530+00:00 — PRE-STEP R/submit fgd-audio-dev-pilot: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-audio-dev-pilot/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:11:45.326355+00:00 — RESULT R/submit fgd-audio-dev-pilot: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T201138.669744+0000/result.json; no retry.
+
+2026-11-10T20:14:58.421448+00:00 — PRE-STEP R/collect-json ablation-score-2-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-2-4/spec.json; re-entry document digests recorded in operation receipt.

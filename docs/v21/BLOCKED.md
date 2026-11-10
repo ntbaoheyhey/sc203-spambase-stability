@@ -33,3 +33,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: metadata-only v2 pool restriction, same seed/stratifier/counts; every v1 source is also excluded as a recorded cohort. No audio or metric has been used by either version.
 - Next alternative: use v2 for prospective gated bundles after storage/session profiling; retain v1 as an unused design receipt.
 - User decision: none for this safe preparation alternative. No change to scientific gates or provenance guarantees.
+
+## 2026-11-10T20:11:20.101440+00:00 — sirvesta128 retry-later bootstrap remains parked
+
+- Item: Pinned pip bootstrap fails DNS for pypi.org before synthetic tests or any metric/model call.
+- Evidence: `outputs/v16_20261108T162135Z/v21/fix-3/sir-later-diagnosis/diagnosis.json`; original log/hash and zero-file receipt.
+- Attempts: Original dev1 part2, same-bundle recovery, and later bootstrap-only probe; all evidence retained.
+- Next alternative: Use four already-working profiles for Phase R now; prepare exact pinned Linux offline wheels before another sirvesta128 bootstrap. No immediate repeated network probe.
+- User decision: None for authorized alternatives; no runtime-pin or gate waiver requested.
