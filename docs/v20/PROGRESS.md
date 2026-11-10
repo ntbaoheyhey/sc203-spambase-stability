@@ -1663,3 +1663,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:19:11.822243+00:00 — PRE-STEP R/submit bootstrap-cache-v2-lq: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-cache-v2-lq/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T22:19:17.541119+00:00 — RESULT R/submit bootstrap-cache-v2-lq: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T221911.822470+0000/result.json; no retry.
+
+2026-11-10T22:19:22.833659+00:00 — PRE-STEP 5e/shared private-cache recipient verify: authority=AUTHORIZATION.md fix-3 and existing private scope; duplicate check=single original lquangnhtt dataset and committed bootstrap identity; account=mnhcutephoomaique, CPU/GPU=0. Read-only metadata, no download or metric.
+
+2026-11-10T22:19:26.934577+00:00 — PRE-STEP 5e/bind unique baseline score baseline-score-dev3-part2: authority=AUTHORIZATION.md fix-3; duplicate check=committed complete-cohort ownership, pilot exclusion, original collection seals and absent score bundle/intent; account=sirvesta128, CPU/GPU=0. Scientific sources remain byte-identical to successful pilot; input permissions checked before launch.
+
+2026-11-10T22:19:26.961365+00:00 — RESULT 5e/unique baseline part bound with original sealed inputs and unchanged metric/DSP source bytes. Evidence=outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev3-part2/distribution.json
+
+2026-11-10T22:19:27.356678+00:00 — RESULT 5e/shared cache recipient mnhcutephoomaique: VERIFIED_PRIVATE_DATASET_RECIPIENT; evidence=outputs/v16_20261108T162135Z/v21/cache-lq-bootstrap-v1/access/mnhcutephoomaique/2026-11-10T221922.833856+0000/result.json
