@@ -1497,3 +1497,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:55:35.497535+00:00 — RESULT 5e/baseline GPU collect-json baseline-gen-dev2-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-collect-json-2026-11-10T215353.800379+0000/result.json
 
 2026-11-10T21:55:58.341287+00:00 — RESULT 5e/baseline GPU collect-json baseline-gen-dev3-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-collect-json-2026-11-10T215418.977897+0000/result.json
+
+2026-11-10T21:56:04.436453+00:00 — PRE-STEP R/poll baseline-score-dev-pilot: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev-pilot/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T21:56:06.032523+00:00 — RESULT R/poll baseline-score-dev-pilot: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T215604.436646+0000/result.json; no retry.
