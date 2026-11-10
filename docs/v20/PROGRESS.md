@@ -631,3 +631,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:20:50.374675+00:00 — RESULT R/submit ablation-score-1-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T202045.200090+0000/result.json; no retry.
 
 2026-11-10T20:21:13.719211+00:00 — RESULT R/dev1 ablation verify vientaifjs: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T202043.109161+0000/result.json
+
+2026-11-10T20:21:51.253667+00:00 — PRE-STEP 5e/offline wheel private asset prepare: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=unique pinned archive/dataset intents, previous bootstrap has no scientific output; account=sirvesta128, CPU only/GPU=0; no public resource, model, metric or audio.
+
+2026-11-10T20:21:51.292223+00:00 — RESULT 5e/offline wheel asset prepare: VERIFIED_PRIVATE_ASSET_PREPARED; no scientific call.
