@@ -2139,3 +2139,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:01:02.081216+00:00 — RESULT fix-1/local bootstrap publication repair: 98 synthetic tests PASS; absolute-path warning kept in original local log, distinct redacted copy committed; staged snapshots preserved, zero remote replay. Evidence=outputs/v16_20261108T162135Z/v21/fgd-integration-bootstrap-publication-repair-v1/receipt.json
 
 2026-11-10T23:01:28.288055+00:00 — RESULT v21 reconcile completed dev4 collection and saved original poll; exact paths checkpointed, no new job/metric/GPU spend.
+
+2026-11-10T23:01:37.785158+00:00 — PRE-STEP R/submit bootstrap-f0-integration: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-f0-integration/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T23:01:42.450313+00:00 — RESULT R/submit bootstrap-f0-integration: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T230137.785355+0000/result.json; no retry.
