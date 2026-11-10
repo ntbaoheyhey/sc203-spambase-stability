@@ -2503,3 +2503,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:30:04.598225+00:00 — PRE-STEP R/bounded poll codec-metadata-inventory: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-10T23:30:07.490588+00:00 — RESULT R/bounded poll codec-metadata-inventory: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T233004.597921+0000/result.json; original remote job retained.
+
+2026-11-10T23:30:25.791256+00:00 — RESULT 5e/F0 metadata staging preparation: eight synthetic integrity tests PASS; byte-identical original seals/paths preserved, no real data or remote action. Evidence=outputs/v16_20261108T162135Z/v21/fgd-evidence-stage-preparation-v1/receipt.json
