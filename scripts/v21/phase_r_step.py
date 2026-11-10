@@ -55,19 +55,29 @@ def _checkpoint(step, next_action, paths=(), blockers=()):
 
 
 def reenter():
+    guard = Path('outputs/v16_20261108T162135Z/local-only/watch/v21-state.lock')
+    with guard.open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _reenter_locked()
+
+
+def _reenter_locked():
     # Order is a user requirement. Keep a digest of the exact documents read.
     docs = {}
     for name in ('docs/v21/STATE.md', 'docs/v20/AUTHORIZATION.md',
                  'docs/v21/HANDOFF_v21.md', 'docs/v20/PROGRESS.md'):
         data = Path(name).read_bytes()
         docs[name] = hashlib.sha256(data).hexdigest()
-    subprocess.run(['git', 'pull', '--ff-only', 'origin', 'research-v5-panel'], check=True)
-    assert git('branch', '--show-current') == 'research-v5-panel'
-    assert not git('diff', '--', 'docs/v21/STATE.md')
-    head = git('rev-parse', 'HEAD')
-    prior = git('log', '-1', '--format=%H', '--', 'docs/v21/STATE.md')
+    publication = Path('outputs/v16_20261108T162135Z/local-only/watch/git-publication.lock')
+    with publication.open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        subprocess.run(['git', 'pull', '--ff-only', 'origin', 'research-v5-panel'], check=True)
+        assert git('branch', '--show-current') == 'research-v5-panel'
+        assert not git('diff', '--', 'docs/v21/STATE.md')
+        head = git('rev-parse', 'HEAD')
+        prior = git('log', '-1', '--format=%H', '--', 'docs/v21/STATE.md')
     if head != prior:
-        checkpoint('R reconcile HEAD before operation',
+        _checkpoint('R reconcile HEAD before operation',
                    'Continue the explicitly selected Phase R operation after re-entry.')
     assert not Path('STOP').exists() and not Path('STOP_WATCHER').exists()
     assert shutil.disk_usage('.').free >= 50_000_000_000
@@ -126,7 +136,13 @@ def main():
     if args.action == 'submit' and (folder/'submission-result.json').exists():
         evidence['submission_result'] = read(folder/'submission-result.json')
     (dest/'result.json').write_text(json.dumps(evidence, indent=2)+'\n')
-    paths = [dest]
+    command_log = dest/'command.log'
+    raw_log = command_log.read_text()
+    if str(Path.home()) in raw_log:
+        # Preserve original failure evidence locally; commit a separate redacted copy.
+        command_log = dest/'command.redacted.log'
+        command_log.write_text(raw_log.replace(str(Path.home()), '<HOME>'))
+    paths = [dest/'result.json', command_log]
     if args.action == 'submit':
         paths += [folder, 'registry/v20-runs.jsonl', base/'v20b/kaggle-runs.json']
     else:
