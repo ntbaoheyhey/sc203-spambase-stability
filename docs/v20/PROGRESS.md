@@ -1721,3 +1721,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:21:31.683035+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev3-part2/distribution.json and original source identities/receipts; account=sirvesta128, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-10T22:21:32.069567+00:00 — RESULT R/poll bootstrap-cache-v2-mnh: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T222130.577753+0000/result.json; no retry.
+
+2026-11-10T22:21:37.521129+00:00 — PRE-STEP 5e/F0 deterministic evaluation preparation with inherited clean-codec ownership: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T22:21:38.592590+00:00 — PRE-STEP R/poll bootstrap-cache-v2-tiet: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-cache-v2-tiet/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:21:40.774042+00:00 — RESULT R/poll bootstrap-cache-v2-tiet: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T222138.592822+0000/result.json; no retry.
+
+2026-11-10T22:21:41.445805+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-10T222131.683219+0000/result.json
