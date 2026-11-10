@@ -24,9 +24,11 @@ def main(spec):
     bazel=Path('/kaggle/temp/bazel-5.1.0')
     urllib.request.urlretrieve('https://github.com/bazelbuild/bazel/releases/download/5.1.0/bazel-5.1.0-linux-x86_64',bazel)
     assert sha(bazel)==BAZEL_SHA;bazel.chmod(0o755)
-    # Transport-only mirror protocol adjustment; archive SHA remains upstream.
+    # Transport-only mirror substitution; verified identical upstream archive.
     workspace=source/'WORKSPACE';raw=workspace.read_text()
-    workspace.write_text(raw.replace('http://sourceforge.net/','https://sourceforge.net/'))
+    workspace.write_text(raw.replace(
+        'http://sourceforge.net/projects/arma/files/armadillo-9.860.2.tar.xz',
+        'https://distfiles.macports.org/armadillo/armadillo-9.860.2.tar.xz'))
     env=os.environ.copy();env['PYTHON_BIN_PATH']=sys.executable
     subprocess.run([str(bazel),'--batch','build',':visqol','-c','opt','--jobs=2'],cwd=source,env=env,check=True)
     shutil.copy2(source/'bazel-bin/visqol',out/'visqol')
@@ -50,5 +52,5 @@ def main(spec):
         binary_sha256=sha(out/'visqol'),model_sha256=sha(out/'libsvm_nu_svr_model.txt'),
         synthetic_scores=scores,mode='audio',sample_rate=48000,research_metric_calls=0,
         runtime=json.loads(Path('runtime-lock.json').read_text()),
-        transport_patch='WORKSPACE SourceForge URL uses HTTPS; upstream archive digest unchanged')
+        transport_patch='WORKSPACE Armadillo URL uses verified MacPorts mirror; upstream archive digest unchanged')
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
