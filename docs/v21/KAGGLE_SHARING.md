@@ -1,3 +1,14 @@
+# Verified recipient access — 2026-11-10T17:20:11.768253+00:00
+
+All four prepared dev-1 destinations read metadata and complete output listings for all five original private inputs. Original versions, script hashes and locally collected receipt hashes match. Viewer sharing works without group membership for these API reads. No resource was made public; no new job, mount test or remote audio-byte download occurred. The pinned worker still has to validate mounted byte hashes before any metric.
+
+- mnhcutephoomaique: `outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T171532.250964+0000/result.json`.
+- sirvesta128: `outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T171615.223103+0000/result.json`.
+- tietietie: `outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T171638.975939+0000/result.json`.
+- vientaifjs: `outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T171702.110626+0000/result.json`.
+
+The previous sections below retain historical scope; their unexecuted/pending statements refer to the earlier research stage.
+
 # Live sharing continuation
 
 The repeated v21b continuation now provisions private read access needed for the approved six-account distribution (AUTHORIZATION.md continuation interpretation). Per-resource owner before/after policy, unchanged version/source hash, and single-call intents are saved under `outputs/v16_20261108T162135Z/v21/private-grants/`. A `PRIVATE_VIEWERS_VERIFIED` receipt means owner-side policy verification only; recipient checks and file/hash mapping remain required before submission. The historical read-only report below remains as evidence of what had been tested at that time. No resource is made public.

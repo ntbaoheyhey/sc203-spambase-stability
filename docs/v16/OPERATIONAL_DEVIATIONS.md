@@ -335,3 +335,7 @@ Follow-up at 14:01Z: the attached helper exited at 13:49:11Z; the available log 
 ## v21 re-entry and observer contention — 2026-11-10T17:18:01.572822+00:00
 
 The stale home checkout was inspected read-only and the active checkout recovered from HANDOFF_v21.md. A local metadata-inspection command used an unmatched shell wildcard and a literal newline escape in a Python loop; both failed before data/network changes. The corrected explicit-path inspection succeeded. No job retry, scoring or evidence mutation resulted. The existing ablation-score-2-2 metadata collector holds the per-account read lock continuously while receiving HTTP 200 metadata files; the last remote status poll is consequently stale beyond nine minutes. Preserve serialization and the active collector; do not claim continuous <=9-minute remote coverage. Current collector transport and process evidence are retained in state checkpoints.
+
+## v21 external awake-process observation — 2026-11-10T17:20:11.768253+00:00
+
+At closeout, prior external caffeinate PID 68504 is absent; ps and pmset show caffeinate PID 6101 with the same previously observed parent 37137 and active system/idle-sleep assertions. No kill, signal or restart of either external process was issued by this task. Cause of replacement is unestablished; preserve the current external process too. Watcher alone stopped cooperatively through STOP_WATCHER. Receipt: outputs/v16_20261108T162135Z/v21/stop-closeout/receipt.json.
