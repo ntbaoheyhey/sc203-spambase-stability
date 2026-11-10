@@ -1627,3 +1627,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:16:19.373247+00:00 — PRE-STEP 5e/alternate-owner private cache verify: authority=AUTHORIZATION.md fix-3 allowed-account alternatives and private asset provision; duplicate check=original sirvesta128 dataset/kernel grants denied and preserved, no new metric requests, exact local model/wheel pins reused; account=lquangnhtt, GPU=0. No audio/model download or public resource.
 
 2026-11-10T22:16:23.345433+00:00 — RESULT 5e/alternate-owner private cache verify: VERIFIED_PRIVATE_CACHE_METADATA; evidence=outputs/v16_20261108T162135Z/v21/combined-cache-lq-v1/operations/verify-2026-11-10T221620.621040+0000/result.json
+
+2026-11-10T22:16:35.206402+00:00 — PRE-STEP R/poll ablation-score-1-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:16:38.039431+00:00 — RESULT R/poll ablation-score-1-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T221635.206594+0000/result.json; no retry.
