@@ -50,8 +50,8 @@ def main():
     # These folders are the original pending jobs named in HANDOFF_v20.md.
     names = ['codec-generate-1'] + ['ablation-score-2-' + str(i) for i in range(1, 5)]
     for p in sorted(base.glob('*/submission-intent.json')):
-        if p.parent.name.startswith(('codec-score-dev-1', 'codec-score-run1400',
-                                     'ablation-score-1-', 'codec-comparison-score', 'bootstrap-', 'codec-dev1p2', 'fgd-audio-', 'baseline-gen-', 'baseline-score-', 'metric-cache-export', 'codec-metadata-export')):
+        if p.parent.name.startswith(('codec-score-dev-', 'codec-score-run1400',
+                                     'ablation-score-1-', 'codec-comparison-score', 'bootstrap-', 'codec-dev1p2', 'fgd-audio-', 'baseline-gen-', 'baseline-score-', 'metric-cache-export', 'codec-metadata-')):
             if p.parent.name not in names:
                 names.append(p.parent.name)
     jobs = []
@@ -86,7 +86,7 @@ def main():
     raw = subprocess.check_output(['ps', '-axo', 'pid,ppid,etime,command'], text=True)
     processes = [line.strip().replace(str(Path.home()), '<HOME>') for line in raw.splitlines()
                  if ('tools/v16_watch.py' in line or 'scripts/v20/kaggle_job.py' in line
-                     or 'caffeinate -i -s' in line)
+                     or 'caffeinate -i -s' in line or 'bounded_observation.py' in line)
                  and ' -lc ' not in line and 'rg ' not in line]
     quotas = []
     for p in sorted((base.parent/'v21/accounts').glob('*/inventory.json')):
