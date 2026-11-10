@@ -169,3 +169,7 @@ Resume: read docs/v21/HANDOFF_v21.md and ONBOARDING_CHECK.md; resolve the explic
 2026-11-10T17:35:43.348248+00:00 — PRE-STEP R/poll codec-score-dev-1-4part-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-3/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T17:35:45.735483+00:00 — RESULT R/poll codec-score-dev-1-4part-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T173543.348511+0000/result.json; no retry.
+
+2026-11-10T17:35:49.653271+00:00 — PRE-STEP R/poll codec-score-dev-1-4part-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-dev-1-4part-4/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T17:35:52.673991+00:00 — RESULT R/poll codec-score-dev-1-4part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T173549.653580+0000/result.json; no retry.
