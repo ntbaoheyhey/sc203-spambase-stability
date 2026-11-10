@@ -1975,3 +1975,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:41:06.132187+00:00 — RESULT 5e/F0 mounted reuse preparation: eleven synthetic asset-integrity tests PASS; original EC/Cv reuse only, zero real data/inference/metrics/GPU. Evidence=outputs/v16_20261108T162135Z/v21/fgd-assets-preparation-v1/receipt.json
 
 2026-11-10T22:41:17.733271+00:00 — RESULT R/bounded live observation ablation-score-1-3: {"elapsed_seconds": 8091.651292874, "completed_records": 184, "row": "sensitivity-gain-1dB"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T224101.023475+0000/result.json
+
+2026-11-10T22:41:50.850429+00:00 — PRE-STEP 5e/F0 actual allocation and cumulative budget guard: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T22:43:39.158139+00:00 — RESULT 5e/F0 allocation preparation: actual baseline evidence shows two T4s; new v2 counts all allocated time and retains four-T4-hour cap. Ten synthetic tests PASS; no real quota reservation, training or launch. Evidence=outputs/v16_20261108T162135Z/v21/fgd-f0-preparation-v2/receipt.json
+
+2026-11-10T22:43:40.200899+00:00 — PRE-STEP R/poll baseline-score-dev2-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T22:43:42.941950+00:00 — RESULT R/poll baseline-score-dev2-part2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T224340.201084+0000/result.json; no retry.
