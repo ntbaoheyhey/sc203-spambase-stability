@@ -1127,3 +1127,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:14:56.505620+00:00 — PRE-STEP 5e/baseline GPU assets baseline-gen-dev4-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=aajayagh; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
 
 2026-11-10T21:14:59.736140+00:00 — RESULT 5e/baseline GPU assets baseline-gen-dev4-assets: VERIFIED_PRIVATE_MODEL_MAPPING; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-assets-2026-11-10T211456.505804+0000/result.json
+
+2026-11-10T21:15:11.698785+00:00 — PRE-STEP 5e prepare reusable pinned metric assets for train-dev scoring: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T21:15:12.840144+00:00 — PRE-STEP R/bounded live observation baseline-gen-dev-pilot: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=lquangnhtt, GPU=0. Timeout detaches observer only.
+
+2026-11-10T21:15:30.225289+00:00 — RESULT R/bounded live observation baseline-gen-dev-pilot: {"elapsed_seconds": 194.826944481, "completed": 1, "expected": 7}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T211512.840654+0000/result.json
