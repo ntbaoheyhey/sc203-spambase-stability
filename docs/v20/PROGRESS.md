@@ -1477,3 +1477,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:52:47.128603+00:00 — PRE-STEP 5e/baseline GPU poll baseline-gen-dev3-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=vientaifjs; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
 
 2026-11-10T21:52:49.446626+00:00 — RESULT 5e/baseline GPU poll baseline-gen-dev3-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-poll-2026-11-10T215247.128783+0000/result.json
+
+2026-11-10T21:53:52.966085+00:00 — RESULT 5e/F0 gate analysis preparation: thirteen synthetic tests PASS, complete-support and hash-bound prerequisites required; no real gate/metric/training call. Evidence=outputs/v16_20261108T162135Z/v21/fgd-f0-gate-preparation-v1/receipt.json
+
+2026-11-10T21:53:53.800155+00:00 — PRE-STEP 5e/baseline GPU collect-json baseline-gen-dev2-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=tietietie; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
