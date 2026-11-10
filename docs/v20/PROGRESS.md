@@ -2415,3 +2415,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:20:06.774944+00:00 — RESULT R/collect-json codec-score-dev-2: returncode=1; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T232006.740305+0000/result.json; no retry.
 
 2026-11-10T23:20:06.945761+00:00 — RESULT R/poll baseline-score-dev2-part1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T232004.158797+0000/result.json; no retry.
+
+2026-11-10T23:21:53.436358+00:00 — PRE-STEP R/local observer serialization repair: authority=AUTHORIZATION.md fix-1; duplicate check=three retained observer errors all occurred at the account mutex before authentication/HTTP; account=none/GPU=0. No remote scientific failure or retry is inferred.
+
+2026-11-10T23:21:53.437419+00:00 — RESULT R/local observer repair: all three tracebacks diagnosed before remote side effects; bounded wait helper compiled, original evidence preserved. Evidence=outputs/v16_20261108T162135Z/v21/observer-local-wait-v1/receipt.json

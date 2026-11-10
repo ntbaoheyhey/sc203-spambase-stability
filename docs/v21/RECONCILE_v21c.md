@@ -187,3 +187,7 @@ Both amendment entries remain exactly once in AUTHORIZATION and STATE. The origi
 ## 2026-11-10T23:18:26.400030+00:00 — overnight continuation reconciliation
 
 Both amendment entries remain exactly once in AUTHORIZATION and STATE. The original collector13589 result and all 8797 recorded file hashes pass; no second collector or watcher restart was launched. Current original job identities and saved statuses, live collectors, disk and HEAD are recorded in `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T231826.062018+0000/evidence.json`. No partial group statistics, inference or metric request occurred.
+
+## 2026-11-10T23:21:53.436910+00:00 — local observer serialization repair
+
+Three read-only observer attempts collided with the status-only watcher at the local account mutex before authentication or HTTP. The repair waits at most 45 seconds on that same mutex, preserving endpoint restrictions and permitting no remote retry. This is a repairable local-tooling deviation under fix-1; all original jobs and receipts remain unchanged. Evidence: `outputs/v16_20261108T162135Z/v21/observer-local-wait-v1/receipt.json`.
