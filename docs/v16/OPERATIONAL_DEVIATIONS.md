@@ -315,3 +315,5 @@ The first hop-padding recovery verified the attached archive SHA256, then failed
 ## v20c prospective ablation sealing audit — 2026-11-10
 
 Before the first ablation scoring submission, add a metadata-only closeout to verify every imported/new metric request has its original intent, result and matching seal. Record new request keys separately from inherited cache copies, then reject duplicate new requests across the eight disjoint source jobs before group analysis. Four invented-data controls pass (reuse accounting, missing/corrupted seal, changed inherited result, incorrect request key). No scoring recipe, runtime binding, audio, scientific threshold or existing job is changed; no research metric was run by this check.
+
+Prospective G3 controls first used the transport-only interpreter, which lacks numpy; import failed before any test or research score. The existing canonical device interpreter then passed all four planted-effect/support controls. No dependency, scoring runtime, scientific choice or remote job changed.
