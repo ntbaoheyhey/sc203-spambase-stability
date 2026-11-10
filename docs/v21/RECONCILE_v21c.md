@@ -139,3 +139,7 @@ Snapshot: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T20
 Both requested fix entries remain present exactly once in AUTHORIZATION and STATE. Collector 13589 is absent; its original 8797-file receipt was reverified without recollection. Other live collectors remain untouched. Evidence: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T210337.370166+0000/evidence.json`.
 
 **Comparator scoring is already owned by the eight original ablation jobs.** Their immutable worker scores SAME-L, DAC and EnCodec for each of the forty sources, and the stored-score analysis/report already includes these rows. A separate comparator scorer would duplicate requests and must not be launched. Verified terminal parts each contain five rows per comparator; no partial aggregate was computed.
+
+## 2026-11-10T21:11:46.552538+00:00 — completed collector reconciliation
+
+Original dev2 parts 2 and 4 collection receipts and every listed file hash pass. Collector 13589 is absent; its result is reused without recollection. The existing watcher stays active; the one-time restart and both authorization entries are not repeated. The prepared seven-clip baseline pilot remains unsubmitted and may proceed through its fresh quota guard. Evidence: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T211144.344631+0000/evidence.json`. No partial scientific aggregate was computed.

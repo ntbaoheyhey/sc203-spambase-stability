@@ -1049,3 +1049,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:08:51.761816+00:00 — PRE-STEP 5e/baseline GPU assets baseline-gen-dev-pilot: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=lquangnhtt; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
 
 2026-11-10T21:08:59.713772+00:00 — RESULT 5e/baseline GPU assets baseline-gen-dev-pilot: VERIFIED_PRIVATE_MODEL_MAPPING; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-assets-2026-11-10T210851.762008+0000/result.json
+
+2026-11-10T21:11:44.344454+00:00 — PRE-STEP 5e/reconcile completed dev2 part4 collector: authority=AUTHORIZATION.md fix-1 and fix-3; duplicate check=original metadata-collection receipts and process identities, no second collector; account=none/GPU=0. Verify hashes before proceeding with the prepared train-dev baseline pilot.
+
+2026-11-10T21:11:46.559017+00:00 — RESULT 5e/collector reconciliation: both original receipts verified; authorization entries exactly once; baseline pilot remains uniquely unsubmitted. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T211144.344631+0000/evidence.json
