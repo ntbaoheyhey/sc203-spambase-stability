@@ -28,6 +28,22 @@ def g1():
             for name in ('inputs-1-headerfix', 'generation-pilot')])]
 
 
+def g2():
+    first=read(BASE/'g1/collected/dev-results/result.json')
+    assert first['status']=='PASS' and first['sources']==10 and first['samples']==70
+    assert set(first['power'])=={'ssim','pq'}
+    assert read(BASE/'generation-remaining-1/collected/generated/result.json')['status']=='COMPLETE'
+    assert read(BASE/'codec-score-dev-1/collected/codec/result.json')['status']=='COMPLETE_DESCRIPTIVE'
+    assert (BASE/'pre-g2-review.json').is_file(), 'Commit power and codec interpretation before G2'
+    files,spec=dev_bundle()
+    spec.update(phase='G2',rows=[r for r in read(BASE/'data/dev.json')['rows'] if r['role']=='dev-1'])
+    assert len(spec['rows'])==168
+    return [pack('g2','aajayagh',files,
+        'from kaggle_runtime import configure\nconfigure()\nfrom dev_worker import main\nmain(bundle["spec"])',
+        spec,timeout=43200,kernels=['aajayagh/sc203-v20-'+name+'-20261110' for name in
+            ('inputs-1-headerfix','generation-pilot','generation-remaining-1','g1','codec-score-dev-1')])]
+
+
 def codec():
     assets = read('outputs/v5_panel_20261106T025157Z/accounts/lquangnhtt/sc203-frozen-assets-20261106/payload/SC203_ASSETS.json')
     assets['files'] = [r for r in assets['files'] if r['role'] == 'vae']
@@ -64,5 +80,5 @@ def codec():
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(); parser.add_argument('step', choices=['g1', 'codec'])
-    for folder in (g1 if parser.parse_args().step == 'g1' else codec)(): print(folder)
+    parser = argparse.ArgumentParser(); parser.add_argument('step', choices=['g1', 'g2', 'codec'])
+    for folder in {'g1':g1,'g2':g2,'codec':codec}[parser.parse_args().step](): print(folder)

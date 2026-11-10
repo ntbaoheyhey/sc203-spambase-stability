@@ -23,7 +23,16 @@ def main(spec):
     # Import calibration caches by hash; never repeat an existing request.
     from dev_worker import imported_cache
     imported=imported_cache();engine=Metrics(spec)
-    files={p.name:p for p in Path('/kaggle/input').rglob('*.wav')}
+    files={}
+    for p in Path('/kaggle/input').rglob('*.wav'): files.setdefault(p.name,[]).append(p)
+    prepared={};restored={}
+    for p in Path('/kaggle/input').rglob('prepared-audio/result.json'):
+        summary=json.loads(p.read_text());assert summary['status']=='COMPLETE'
+        for r in summary['rows']:
+            if r['role'].startswith('dev-'):prepared[r['id']]=(p.parent/r['id'],r)
+    for p in Path('/kaggle/input').rglob('generated/*/receipt.json'):
+        r=json.loads(p.read_text())
+        if r['role'].startswith('dev-'):restored[r['id']]=(p.parent,r)
     generated={}
     for p in Path('/kaggle/input').rglob('codec-generated/*/receipt.json'):
         r=json.loads(p.read_text());generated[r['source_id']]=(p.parent,r)
@@ -32,15 +41,26 @@ def main(spec):
         parent,receipt=generated[row['source_id']]
         assert sha(parent/'Cv.wav')==receipt['sha256']
         paths={};waves={}
-        for b,pin in row['audio'].items():
-            p=files[row['sample_id']+'_'+b+'.wav'];assert sha(p)==pin['sha256']
+        audio={}
+        if row['official_split']=='test':
+            assert spec['cohort']=='run1400'
+            for b,pin in row['audio'].items():
+                audio[b]=next(p for p in files[row['sample_id']+'_'+b+'.wav'] if sha(p)==pin['sha256'])
+        else:
+            assert row['official_split']=='train' and spec['cohort']=='dev'
+            pp,pr=prepared[row['sample_id']];gp,gr=restored[row['sample_id']]
+            for b,p,h in [('input',pp/'X.wav',pr['hashes']['X']['wav_sha256']),
+                ('clean',pp/'C.wav',pr['hashes']['C']['wav_sha256']),
+                ('vae',gp/'V.wav',gr['hashes']['V']),('sonicmaster',gp/'S.wav',gr['hashes']['S'])]:
+                assert sha(p)==h;audio[b]=p
+        for b,p in audio.items():
             w,sr=sf.read(p,always_2d=True);assert sr==44100 and len(w)>=FRAMES
             paths[b]=out/(row['sample_id']+'_'+b+'.wav')
             sf.write(paths[b],w[:FRAMES],sr,subtype='PCM_16');waves[b]=w[:FRAMES]
         paths['Cv']=parent/'Cv.wav';waves['Cv'],_=sf.read(paths['Cv'],always_2d=True)
         scores={}
         for b in ('input','vae','sonicmaster','Cv','clean'):
-            scores[b]=engine.score(paths[b],paths['clean'],[],'cheap')
+            scores[b]=engine.score(paths[b],paths['clean'],row['attributes'] if b in ('input','vae','sonicmaster') else [],'cheap')
             scores[b]['pq']=engine.score(paths[b],None,[],'pq')
         aligned={}
         for a,b in (('vae','input'),('Cv','clean')):
@@ -62,12 +82,13 @@ def main(spec):
                     frames=len(aa),lag_shared_across_channels=True,official_metric_changed=False)
                 write(cache/'result.json',answer);write(cache/'complete.json',dict(result_sha256=sha(cache/'result.json')))
             aligned[a+'_'+b]=answer
-        record=dict(source_id=row['source_id'],scores=scores,alignment=aligned)
-        write(out/(row['source_id']+'.json'),record);records.append(record)
+        record=dict(sample_id=row['sample_id'],source_id=row['source_id'],scores=scores,alignment=aligned)
+        write(out/(row['sample_id']+'.json'),record);records.append(record)
+        print(json.dumps(dict(completed=len(records),expected=len(spec['rows']))),flush=True)
     means={b:{m:float(np.mean([r['scores'][b][m] for r in records]))
         for m in ('ssim','pq','kl_x1000','lsd','mr_stft')} for b in ('input','vae','sonicmaster','Cv','clean')}
     score=means['Cv']['ssim'];drop=means['clean']['pq']-means['Cv']['pq']
-    write(out/'result.json',dict(status='COMPLETE_DESCRIPTIVE',sources=len(records),means=means,
+    write(out/'result.json',dict(status='COMPLETE_DESCRIPTIVE',cohort=spec['cohort'],samples=len(records),sources=len({r['source_id'] for r in records}),means=means,
         reconstruction_ceiling_flag=score<=.70 or drop>=.15,codec_not_main_bottleneck_flag=score>=.90,
         universal_decoder_upper_bound_proven=False,selection=False,rows=records,
         wall_s=time.monotonic()-start,imported_metric_results=imported))

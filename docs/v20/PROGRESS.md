@@ -17,3 +17,4 @@
 | 2026-11-10T07:29:02.877971+00:00 | 1400/1400 | A2 remains stopped; Kaggle environment pinned; input CPU notebooks failed HTTP 502, single Parquet recovery dispatched; calibration50 dispatched once; GPU 0 hours. |
 | 2026-11-10T07:49:36.832951+00:00 | 1400/1400 | v20b: both input shards complete (1036 clips); calibration recovery running; M1 synthetic controls pass; first GPU pilot prepared, zero GPU hours yet. |
 | 2026-11-10T08:10:22.944398+00:00 | 1400/1400 | v20b: pilot 70/70, mean 7.830 s/clip; calibration 50/50 complete; G1 and remaining 966 generation clips prepared; total bounded charge 9.5/12 T4-h after both dispatches. |
+| 2026-11-10T08:25:03.293879+00:00 | 1400/1400 | v20b: G1 and both codec CPU jobs running; remaining GPU shards submitted once (second queued); charged GPU bound 9.5/12, project 44.9955204/58. Pilot terminal logged 0.459533 T4-h. Seven gate/codec controls pass. |
