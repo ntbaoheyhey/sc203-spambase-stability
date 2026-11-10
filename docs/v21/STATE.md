@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T20:01:26.506289+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 prepare report skeleton and evidence-limited paper outline
-Exact next action: Finish original codec recovery collection; package and verify dev1 ablation distribution; monitor existing jobs and complete provenance-safe baseline preparation.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d309ed06d3163cb7a0782bd329c6ee7a2ef8d480`.
+Updated UTC: 2026-11-10T20:02:09.623548+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 prepare later pinned-runtime probe on parked account
+Exact next action: Submit the CPU bootstrap once; only PASS permits assigning new disjoint work to this account. Preserve the existing collectors.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `2b4fc3fb45c239ce4d49570ab28073bfd105ac6d`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T200126.506289+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 153.807 GB (153806991360 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T200209.623548+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 153.418 GB (153417551872 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 18 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -31,10 +31,10 @@ All 18 tracked job identities and receipt hashes are in the evidence file; termi
 | aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-4-20261110 / 144257474 | 2026-11-10T19:21:49.590285+00:00 | RUNNING / 2026-11-10T19:59:56.889091+00:00 | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 2466  2440    04:39 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/codec-dev1p2-aaj
-- 87862     1    48:08 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 89464 89440    44:31 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-3
-- 88111 37137    47:22 caffeinate -i -s
+- 2466  2440    05:22 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/codec-dev1p2-aaj
+- 87862     1    48:51 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 89464 89440    45:14 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-3
+- 88111 37137    48:05 caffeinate -i -s
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.

@@ -471,3 +471,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:59:40.604210+00:00 — PRE-STEP 5e report skeleton, complete-support figure preparation and paper outline: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
 
 2026-11-10T20:01:26.467575+00:00 — RESULT 5e/report and paper preparation: pending-result tables, guarded complete-support plotting script, claim-limited paper outline and related-work map saved; no causal analysis, metric or GPU call. Evidence=outputs/v16_20261108T162135Z/v21/report-preparation-v1/receipt.json
+
+2026-11-10T20:02:09.585418+00:00 — PRE-STEP R/bootstrap retry-later alternative: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=unique runtime-only bundle absent, original metric jobs remain ERROR and unchanged; account=sirvesta128, CPU/GPU=0. Verify the same pinned dependency bootstrap before assigning a new disjoint ablation partition; no metric/audio/model work.
