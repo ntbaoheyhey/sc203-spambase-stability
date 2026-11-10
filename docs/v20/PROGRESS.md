@@ -629,3 +629,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:20:45.199862+00:00 — PRE-STEP R/submit ablation-score-1-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T20:20:50.374675+00:00 — RESULT R/submit ablation-score-1-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T202045.200090+0000/result.json; no retry.
+
+2026-11-10T20:21:13.719211+00:00 — RESULT R/dev1 ablation verify vientaifjs: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/recipient-verification/2026-11-10T202043.109161+0000/result.json
