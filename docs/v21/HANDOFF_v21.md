@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-10T23:52:58.515663+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-10T23:53:13.822937+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 pin original codec metadata ablation-score-1-4
-Exact next action: Prepare a private CPU archive of only these exact original metadata bytes; no scorer is rerun, no new audio, and all existing source identities remain unchanged.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8a55a063e312949642480edb4e391f8b639fc47c`.
+Phase/step: v21 bind verified ablation metadata importer
+Exact next action: Collect each unique original-owner metadata transfer when complete, then import byte-identical seals before the single full-support Phase R audit.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ec86a5284e4753ad839cffa3c938159cf0bdc196`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T235258.515663+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 148.800 GB (148800413696 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T235313.822937+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 148.787 GB (148787175424 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 56 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

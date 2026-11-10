@@ -2745,3 +2745,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:52:25.726751+00:00 — PRE-STEP R/original metadata archive inventory ablation-score-1-4: authority=Phase R collection and AUTHORIZATION.md fix-3; duplicate check=terminal original owner, no metadata receipt or live collector; account=vientaifjs, CPU/GPU=0. Read only original status, source identity, metadata listing and result bytes; no metric or audio transfer.
 
 2026-11-10T23:52:58.478911+00:00 — RESULT R/original metadata inventory ablation-score-1-4: PINNED_ORIGINAL_METADATA_INVENTORY; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/sources/ablation-score-1-4/receipt.json
+
+2026-11-10T23:53:13.788331+00:00 — PRE-STEP R/ablation metadata importer binding: authority=AUTHORIZATION.md fix-3; duplicate check=unique prepared original-owner transport and 24-test receipt; account=none/GPU=0. Reuse verified hash/inventory/import contracts without scoring.
+
+2026-11-10T23:53:13.792260+00:00 — RESULT R/ablation importer prepared: original receipt identity and full member SHA256/size checks preserved; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/import-preparation/receipt.json
