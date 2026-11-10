@@ -759,3 +759,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:36:37.398108+00:00 — PRE-STEP 5e/fixed baseline inference pilot preparation: authority=AUTHORIZATION.md fix-3 train M1/B1-0 queue and amendment-2; duplicate check=one existing fgd-dev pilot source has audio only, no V/S/latent generation; account=lquangnhtt prospective T4, no spend now. Original frozen model settings and mounted pinned assets only; no FGD training or metric call.
 
 2026-11-10T20:36:37.449890+00:00 — RESULT 5e/fixed baseline inference pilot prepared: seven boundary tests PASS, original model pins/settings retained, latent files planned; no GPU spent. Evidence=outputs/v16_20261108T162135Z/v21/baseline-generation-preparation-v1/receipt.json
+
+2026-11-10T20:39:49.154017+00:00 — PRE-STEP R/poll ablation-score-1-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:39:52.688764+00:00 — RESULT R/poll ablation-score-1-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T203949.154229+0000/result.json; no retry.
