@@ -1,0 +1,56 @@
+# Kaggle sharing method for SC203
+
+Research recorded 2026-11-10T17:02:56.179376+00:00. This is a durable operating note, not an executed grant.
+
+## Finding
+
+The installed `kagglesdk` 0.1.38 supports `GetIamPolicy` and `SetIamPolicy` for kernel and dataset resources, with direct `UserPrincipal.user_name` or `GroupPrincipal.id` / `.slug` members. Direct username grants do not encode group membership, so they are the first candidate for the approved accounts that have not joined the group. A live grant and recipient output-access test are still needed to confirm effective access; SDK schema support does not prove that test passed.
+
+Public visibility is also represented by `is_private` in kernel metadata and dataset settings. Making a resource public exposes it beyond the approved accounts. It does not establish that every private input needed by a recipient is accessible. No public visibility change or permission mutation was made in this investigation.
+
+## Verified evidence
+
+- Live owner reads of kernel metadata, dataset metadata, and both IAM policies passed; resources remain private and the kernel version matches its original submission receipt.
+- Receipt: `outputs/v16_20261108T162135Z/v21/access-research/2026-11-10T170256.179128+0000/result.json`. Policies, unapplied payloads, per-call HTTP status and verified identity are adjacent. SDK source-file hashes and version are in `sdk-evidence.json` there.
+- Earlier owner policy read: `outputs/v16_20261108T162135Z/v21/access-research/2026-11-10T165647.445308+0000/result.json`.
+- The four recipient inventories in `outputs/v16_20261108T162135Z/v21/accounts/*/inventory.json` authenticated those identities but returned HTTP 403 on the existing private kernel. These are historical pre-grant checks, not fresh quota or access assurances.
+
+| Resource | ID from receipt/API | Version | Private |
+|---|---|---|---|
+| `aajayagh/sc203-v20-codec-generate-1-20261110` | 144161954 | 1 | True |
+| `aajayagh/sonicmaster-private-vae-f21265c1` | 13125549 | 1 | True |
+
+The saved proposed payloads add the other approved usernames as Viewer to these two resources. They have **not** been sent. No group ID is proposed, because the screenshot's example group was not verified as an SC203 group. No browser was controlled. New jobs, metrics, GPU spend, audio downloads and permission mutations are all zero in the inspection receipt.
+
+## Reusable workflow
+
+1. Run the STATE → AUTHORIZATION → HANDOFF → PROGRESS re-entry protocol. Check STOP, HEAD, active work, source receipts and the six-profile allowlist. Before each operation write the authorization/duplicate/account line; checkpoint afterward.
+2. Authenticate the explicit owner through `src/sonic_panel/kaggle_accounts.py`, using the SC203 external profile store and the audited `remote_v20c.Session` transport. Credentials remain outside Git; verify the returned identity. Existing verified credentials can be reused without browser login.
+3. Build the minimum dependency list from the proposed job's exact `spec.json` and original submission/asset receipts. For each resource read its metadata, numeric ID, version, visibility and `GetIamPolicy` as its owner. Keep the true source owner in all input references.
+4. For username sharing, merge approved recipients into the selected Viewer binding. For group sharing after joining, first verify the actual SC203 group and memberships, then use `Principal.group` with its verified ID or slug. Do not copy the foreign group or paths from the screenshot.
+5. Viewer is the candidate role for reading inputs/outputs. The screenshot's notebook Editor role supports collaborative editing but grants more authority; it is not automatically needed for source consumption. Verify effective output access before declaring Viewer sufficient for the full workflow.
+6. Save before/after intent and source hashes. `SetIamPolicy` **replaces the member list of each included role**: preserve all prior members, including fixed/group members. Omitted roles remain unchanged; an included empty binding revokes that role. Read the current policy again immediately before a future write; do not apply a stale saved payload blindly. Owner is output-only.
+7. When applying an authorized sharing change, call the dedicated IAM setter, then `GetIamPolicy` again. Authenticate each recipient separately and verify metadata plus complete output/file listing for every required source. Preserve original kernel ID/version and compare pinned manifests/hashes before the first research job. A successful policy write alone does not prove mounted files are usable.
+8. For future independent jobs, create one immutable committed bundle per job and submit once under its destination account. Existing running/completed/sealed jobs remain untouched. A recipient consumes original-owner inputs; it does not rename those source refs to its own username. Check actual quota before any new session.
+
+For a read-only reproducible inspection, run the existing pinned client environment with `KAGGLE_CONFIG_DIR` pointing to the external SC203 store:
+
+```sh
+.qa/v15-remote/bin/python scripts/v21/inspect_sharing.py outputs/v16_20261108T162135Z/v20b/codec-generate-1
+```
+
+This command reads owner metadata/IAM, saves proposed private Viewer payloads, and uses an endpoint allowlist that excludes setters, downloads and submissions. It does not apply permissions, test recipient access, or verify all dependencies.
+
+## Integration cautions established from source
+
+- `kaggle kernels push` reaches `SaveKernel` in the installed CLI. It is a submission path; do not use a push just to toggle visibility of a completed original job. This investigation has not established a safe no-run kernel-publication endpoint.
+- Dataset metadata update carries `is_private`, but the CLI also supplies other settings and collaborators, including defaults when omitted. Do not use an incomplete metadata file to change visibility or permissions.
+- `src/sonic_panel/kaggle_accounts.py:sources_for` currently requires sources to belong to the destination account. A future verified shared-source mapping needs a narrow extension of that guard; do not remove the six-profile or hash checks. The v20 direct submit path instead reads `datasets` / `kernels` from its spec.
+- `scripts/v20/prepare_codec_score.py` constructs several source refs from its account variable. Changing only that variable can point to nonexistent copies. Preserve original source owners and verified versions when distributing jobs.
+- New resources do not inherit a verified SC203 access guarantee merely because the owner shared an older resource. Apply and verify sharing per new dependency as needed.
+
+## Unverified / next proof
+
+No `SetIamPolicy` request, public rollout, group membership change, recipient-after-grant listing, mount test, or shared-source runner modification was executed. The next practical proof is a scoped private grant on an existing required resource followed by read-only access checks under the intended recipients, with policy/version receipts. Keep Phase R collection running independently; it requires no new sharing or local audio.
+
+The user requested research and durable memory. The no-publication, no-resubmit, no-rescore, no-fresh-test and no-UI-control boundaries remain in force; see `docs/v20/AUTHORIZATION.md` sharing-research addendum.

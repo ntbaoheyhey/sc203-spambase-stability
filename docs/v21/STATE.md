@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T16:54:37.876877+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: R/collection reconciliation; anti-context-loss bootstrap complete
-Exact next action: Observe the existing collect-json process and its metadata receipt; do not start another collector on its account. Then reconcile each original job and checkpoint after each collection.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `1aba6ff48d360423a4a8500781ef29951c54f14d`.
+Updated UTC: 2026-11-10T17:04:16.413474+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: R/sharing feasibility documented; original collection ongoing
+Exact next action: Observe the existing collect-json process and completion receipt without starting a second account collector; reconcile original Phase R jobs. Use docs/v21/KAGGLE_SHARING.md for private username/group sharing; saved grants remain unapplied.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `1ded2e3c4583bf93712517be69780f65892e9f6c`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T165437.876877+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 168.400 GB (168400236544 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T170416.413474+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 163.447 GB (163447070720 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below are original identities; terminal status does not mean collection is complete.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
@@ -17,10 +17,10 @@ Jobs below are original identities; terminal status does not mean collection is 
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-4-20261110 / 144203392 | 2026-11-10T13:07:39.900562+00:00 | RUNNING / 2026-11-10T16:42:07.728638+00:00 | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 37847     1 04:57:24 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 92453 92377    10:23 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
-- 68504 37137 03:04:21 caffeinate -i -s
-Blockers: Four new accounts authenticate but cannot read aajayagh private source (inventory HTTP 403); API permission-sharing code promised by user, not yet provided. | Existing lquangnhtt collector owns the account read lock; incomplete local collection is preserved.
+- 37847     1 05:07:02 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 92453 92377    20:01 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
+- 68504 37137 03:13:59 caffeinate -i -s
+Blockers: Four recipient accounts had historical HTTP 403; no sharing grant or recipient-after-grant check executed. Public rollout not performed. Shared-source owner mapping needs a narrow verified integration change before cross-account jobs. | Existing lquangnhtt collector retains its account read lock; preserve partial downloads and original submissions.
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
 Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.
