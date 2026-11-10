@@ -637,3 +637,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:21:51.292223+00:00 — RESULT 5e/offline wheel asset prepare: VERIFIED_PRIVATE_ASSET_PREPARED; no scientific call.
 
 2026-11-10T20:25:07.240759+00:00 — STATE HEAD mismatch: prior checkpoint 752d119624e310981a532c23827592adad94b4d6, live 879b3370575385a51de588809aa8540279c31eda; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T202507.240759+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-10T20:25:14.162293+00:00 — PRE-STEP R/poll codec-score-run1400-4part-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:25:15.665061+00:00 — RESULT R/poll codec-score-run1400-4part-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T202514.162470+0000/result.json; no retry.
