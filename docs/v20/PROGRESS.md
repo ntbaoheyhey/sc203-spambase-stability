@@ -1381,3 +1381,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:40:32.590609+00:00 — PRE-STEP 5b/Phase R state tracking: authority=AUTHORIZATION.md section 5b/fix-1/fix-3; duplicate check=state writer still contains a fixed pending verdict and existing finalization script is prepared only; account=none/GPU=0. Change operational reporting only, no science or runtime pins.
 
 2026-11-10T21:40:32.618909+00:00 — RESULT 5b/Phase R state tracking: verified finished branch can replace the pending line; missing/unverified evidence keeps training closed. No analysis run. Evidence=outputs/v16_20261108T162135Z/v21/state-phase-r-tracking-v1/receipt.json
+
+2026-11-10T21:40:58.371953+00:00 — PRE-STEP R/poll ablation-score-1-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T21:40:59.413611+00:00 — PRE-STEP 5e prepare F0 sigma calibration from hash-pinned stored train latents, with no launch before the scientific gate: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T21:40:59.988115+00:00 — RESULT R/poll ablation-score-1-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T214058.372151+0000/result.json; no retry.
