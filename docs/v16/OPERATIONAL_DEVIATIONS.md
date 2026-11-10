@@ -289,3 +289,7 @@ The archive-mirror recoveries passed dependency download, then both builds faile
 ## v20c M/S device matching — before any M/S metric
 
 The original R2 clean codec renders on CPU, while the supplementary M/S generation in the running intervention jobs uses GPU. Preserve those running jobs and outputs. Add a CPU-only M/S render for the same forty registered clean train sources and pinned VAE, so the primary L/R versus M/S contrast holds device/precision/export constant. The already-generated GPU M/S remains a separately labeled descriptive precision check. No L/R render, sealed score, or scientific setting is repeated or changed.
+
+## v20c ViSQOL FlatBuffers locale linkage — 2026-11-10
+
+Both stdint recoveries passed the former Abseil compilation failure, then failed linking flatc with undefined flatbuffers::ClassicLocale::instance_. No ViSQOL binary or research score was produced. TensorFlow's pinned dependency is FlatBuffers 1.12.0: util.cpp explicitly defines _XOPEN_SOURCE 600 while base.h enables locale-independent parsing only at 700, so translation units disagree after the newer toolchain headers. Set FLATBUFFERS_LOCALE_INDEPENDENT=1 consistently for host and target C++ compilation; keep all source/model pins and numeric metric definitions. This is a distinct diagnosed linkage failure, with one recovery per affected account; recurrence stops ViSQOL setup. Preserve terminal evidence and commit this diagnosis plus compiled recovery payloads before dispatch. No running generation/scoring job is interrupted or duplicated.

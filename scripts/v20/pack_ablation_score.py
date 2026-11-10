@@ -21,7 +21,7 @@ def main(shard):
         'codec-comparison-'+suffix: 'codec-comparison/result.json',
         'codec-score-dev-'+suffix: 'codec/result.json',
         'codec-ms-cpu-'+suffix: 'codec-ms-cpu/result.json',
-        'visqol-setup-'+suffix+'-stdintfix': 'visqol-build/result.json',
+        'visqol-setup-'+suffix+'-localefix': 'visqol-build/result.json',
     }
     if shard==1:
         dependencies.update({'generation-pilot':'generated/result.json','g1':'dev-results/result.json'})
@@ -32,7 +32,7 @@ def main(shard):
         receipt=read(folder/'collected'/path)
         assert receipt['status'] in ('COMPLETE','PASS','COMPLETE_DESCRIPTIVE'),name
         kernels.append(read(folder/'submission.json')['ref'].removeprefix('/code/'))
-    build=read(BASE/('visqol-setup-'+suffix+'-stdintfix')/'collected/visqol-build/result.json')
+    build=read(BASE/('visqol-setup-'+suffix+'-localefix')/'collected/visqol-build/result.json')
     pin={k:build[k] for k in ('version','source_commit','binary_sha256','model_sha256')}
     files,spec=dev_bundle()
     for name in ('ablation_score.py','ablation_metrics.py','codec_worker.py','sensitivity_worker.py'):

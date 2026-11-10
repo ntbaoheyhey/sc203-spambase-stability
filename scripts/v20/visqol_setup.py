@@ -34,7 +34,9 @@ def main(spec):
     # Supply the standard header explicitly, without changing numerical code.
     build=[str(bazel),'--batch','build',':visqol','-c','opt','--jobs=2',
         '--cxxopt=-include','--cxxopt=cstdint',
-        '--host_cxxopt=-include','--host_cxxopt=cstdint']
+        '--host_cxxopt=-include','--host_cxxopt=cstdint',
+        '--cxxopt=-DFLATBUFFERS_LOCALE_INDEPENDENT=1',
+        '--host_cxxopt=-DFLATBUFFERS_LOCALE_INDEPENDENT=1']
     subprocess.run(build,cwd=source,env=env,check=True)
     shutil.copy2(source/'bazel-bin/visqol',out/'visqol')
     shutil.copy2(source/'model/libsvm_nu_svr_model.txt',out/'libsvm_nu_svr_model.txt')
@@ -59,5 +61,5 @@ def main(spec):
         runtime=json.loads(Path('runtime-lock.json').read_text()),
         transport_patch='WORKSPACE Armadillo URL uses verified MacPorts mirror; upstream archive digest unchanged',
         compiler=subprocess.check_output(['g++','--version'],text=True).splitlines()[0],
-        build_flags=build[1:],compatibility_patch='Explicit standard cstdint header for pinned Abseil on GCC 13')
+        build_flags=build[1:],compatibility_patch='Explicit cstdint header; consistent FlatBuffers locale-independent mode across host and target translation units')
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
