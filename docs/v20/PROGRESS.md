@@ -2753,3 +2753,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:53:30.840352+00:00 — RESULT R/bounded collect-json codec-score-dev-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T232514.498810+0000/result.json; original remote job retained.
 
 2026-11-10T23:53:32.189483+00:00 — RESULT R/bounded collect-json bootstrap-fgd-stage: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T234948.248657+0000/result.json; original remote job retained.
+
+2026-11-10T23:53:48.801318+00:00 — PRE-STEP R/prepare ablation-metadata-export-1-4: authority=AUTHORIZATION.md fix-3 and Phase R collection; duplicate check=original terminal source/version/summary/inventory receipt, no owner collector or receipt and no transfer bundle; account=vientaifjs, CPU/GPU=0. Same-owner private input only; exact original metadata, no metrics/models/audio.
+
+2026-11-10T23:53:48.831503+00:00 — RESULT R/prepare ablation-metadata-export-1-4: committed original source pins and unchanged seal transport; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/preparations/ablation-metadata-export-1-4/receipt.json
