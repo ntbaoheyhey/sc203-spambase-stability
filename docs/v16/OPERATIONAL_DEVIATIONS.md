@@ -339,3 +339,5 @@ The stale home checkout was inspected read-only and the active checkout recovere
 ## v21 external awake-process observation — 2026-11-10T17:20:11.768253+00:00
 
 At closeout, prior external caffeinate PID 68504 is absent; ps and pmset show caffeinate PID 6101 with the same previously observed parent 37137 and active system/idle-sleep assertions. No kill, signal or restart of either external process was issued by this task. Cause of replacement is unestablished; preserve the current external process too. Watcher alone stopped cooperatively through STOP_WATCHER. Receipt: outputs/v16_20261108T162135Z/v21/stop-closeout/receipt.json.
+
+Final Git verification at 2026-11-10T17:20:56.973805+00:00: origin/research-v5-panel is an obsolete local tracking ref because the clone fetch refspec includes main only. Comparing it to HEAD raised an assertion before changes. One diagnostic recovery used git ls-remote on the exact published branch and confirmed HEAD equals STATE checkpoint equals live remote. No force push or Git configuration change.
