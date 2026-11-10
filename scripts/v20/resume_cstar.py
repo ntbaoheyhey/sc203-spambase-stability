@@ -13,6 +13,7 @@ from metadata import committed, fresh
 ROOT = OUT/'b1-selected-test'
 LOCAL = OUT/'local-only/b1-selected-test'
 DEST = OUT/'v20a'
+RUN = DEST/'restart-01'
 PENDING = '1971212_deg7'
 
 
@@ -27,7 +28,7 @@ def prepare_directory(path, spec):
                 or artifact(path/'intent.json') != original['intent']
                 or read(path/'intent.json')['specification'] != spec):
             raise RuntimeError('Unapproved or changed incomplete render; no replay')
-        fresh(DEST/'render-continuation-intent.json', dict(utc=now(), sample_id=PENDING,
+        fresh(RUN/'render-continuation-intent.json', dict(utc=now(), sample_id=PENDING,
             original_intent=original['intent'], same_pass=True, authorized_once=True,
             authorization=artifact('docs/v20/AUTHORIZATION.md')))
     else:
@@ -83,6 +84,11 @@ def renderer_class(frozen):
 
 def main():
     stop()
+    failure=read(DEST/'result.json')
+    assert failure['status']=='STOPPED_V20A' and failure['new_metric_results']==0
+    assert failure['error']=='A verified committed official freeze is required'
+    assert read(DEST/'restart-diagnosis.json')['status']=='DIAGNOSED_PRE_METRIC_RESTART_ONCE'
+    assert not (RUN/'continuation-intent.json').exists()
     # Acquire both original controller locks before imports or durable launch.
     locks = []
     for path in (OUT/'v19/.selected-launch.lock', ROOT/'.lock'):
@@ -99,9 +105,9 @@ def main():
     for entry in index['metric_requests']:
         for pin in entry.values():assert artifact(pin['path']) == pin
     sources = [committed(p) for p in (__file__,'scripts/v20/audit_cstar.py',
-        'docs/v20/AUTHORIZATION.md','docs/v20/CONTINUE.md','docs/v16/OPERATIONAL_DEVIATIONS.md',
+        DEST/'restart-diagnosis.json','docs/v20/AUTHORIZATION.md','docs/v20/CONTINUE.md','docs/v16/OPERATIONAL_DEVIATIONS.md',
         DEST/'canonical-preflight.json')]
-    fresh(DEST/'continuation-intent.json',dict(utc=now(),pid=os.getpid(),sources=sources,
+    fresh(RUN/'continuation-intent.json',dict(utc=now(),pid=os.getpid(),sources=sources,
         attempt='0000',same_pass=True,selected_test_passes=1,initial_samples=972,
         remaining_samples=428,original_intent=artifact(OUT/'v19/selected-official-intent.json'),
         original_stop=artifact(OUT/'v19/user-stop/result.json'),device='cpu',automatic_restart=False))
@@ -111,7 +117,7 @@ def main():
     try:
         import torch
         from threadpoolctl import threadpool_limits
-        from v18_freeze import V18Freeze
+        from v18_freeze import V18Freeze,install
         from b1_streaming_scores import StreamingScores,numeric_runtime
         from b1_selected_execution import capacity
         from b1_selected_evidence import reuse_fixed,verify_sample
@@ -121,6 +127,7 @@ def main():
         from b1_clap_runtime import load_clap_v2
         limits=threadpool_limits(limits=2);torch.set_num_threads(2);torch.manual_seed(20261108)
         os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1')
+        install()  # Same v19 compatibility registration required by apply_frozen.
         frozen=V18Freeze();capacity()
         binding=read(ROOT/'binding.json');runtime=read(ROOT/'runtime.json')
         assert binding['freeze']==frozen.pin and binding['test_manifest_sha256']==hash_value(frozen.rows)
@@ -169,10 +176,10 @@ def main():
             samples=1400,sources=200,results=outputs,manifest_sha256=hash_value(frozen.rows)))
         from audit_cstar import audit
         verified=audit()
-        fresh(DEST/'audit.json',verified)
+        fresh(RUN/'audit.json',verified)
         outcome=dict(status='SELECTED_SCORES_COMPLETE_ANALYSIS_PENDING',attempt='0000',same_pass=True,
             selected_test_passes=1,initial_samples=972,completed_samples=1400,new_samples=428,
-            collection=artifact(ROOT/'collection.json'),metadata_audit=artifact(DEST/'audit.json'),
+            collection=artifact(ROOT/'collection.json'),metadata_audit=artifact(RUN/'audit.json'),
             metric_calls=engine.calls,scientific_label='EXPLORATORY',scientific_verdict=None,
             note='no C* criteria analysis yet; it is done by S2-lite in v20b')
     except BaseException as exc:
@@ -192,7 +199,7 @@ def main():
             continuation_cpu_seconds_lower_bound=elapsed_cpu,
             prior_cpu_seconds_lower_bound=8166.51456,
             total_cpu_seconds_lower_bound=8166.51456+elapsed_cpu,new_gpu_hours=0)
-        fresh(DEST/'result.json',outcome)
+        fresh(RUN/'result.json',outcome)
         for lock in reversed(locks):fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
     print(json.dumps(outcome),flush=True)
     if outcome['status']=='STOPPED_V20A':raise SystemExit(1)
