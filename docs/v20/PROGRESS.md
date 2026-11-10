@@ -18,3 +18,4 @@
 | 2026-11-10T07:49:36.832951+00:00 | 1400/1400 | v20b: both input shards complete (1036 clips); calibration recovery running; M1 synthetic controls pass; first GPU pilot prepared, zero GPU hours yet. |
 | 2026-11-10T08:10:22.944398+00:00 | 1400/1400 | v20b: pilot 70/70, mean 7.830 s/clip; calibration 50/50 complete; G1 and remaining 966 generation clips prepared; total bounded charge 9.5/12 T4-h after both dispatches. |
 | 2026-11-10T08:25:03.293879+00:00 | 1400/1400 | v20b: G1 and both codec CPU jobs running; remaining GPU shards submitted once (second queued); charged GPU bound 9.5/12, project 44.9955204/58. Pilot terminal logged 0.459533 T4-h. Seven gate/codec controls pass. |
+| 2026-11-10T08:33:58.302950+00:00 | 1400/1400 | v20b: both remaining GPU shards running; G1 and codec CPU active. Watcher refreshed cleanly to PID 94995 with remote 45-minute WAKE; fourteen controls pass. No scoring/kernel restart. |
