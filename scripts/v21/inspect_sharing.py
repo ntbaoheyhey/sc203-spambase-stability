@@ -11,7 +11,7 @@ from remote_v20c import ACCOUNTS, Session
 from common import now, put, redact, sha
 
 
-def viewer_plan(policy, owner):
+def viewer_plan(policy, owner, recipients=None):
     """Preserve members of the changed role; omit all other roles unchanged."""
     from kagglesdk.security.types.iam_service import IamPolicy
     proposed = copy.deepcopy(policy.to_dict())
@@ -21,7 +21,8 @@ def viewer_plan(policy, owner):
     members = viewer.setdefault('members', [])
     names = {m.get('user', {}).get('userName') or
              m.get('user', {}).get('avatar', {}).get('userName') for m in members}
-    for account in ACCOUNTS:
+    for account in (ACCOUNTS if recipients is None else recipients):
+        assert account in ACCOUNTS
         if account != owner and account not in names:
             members.append({'user': {'userName': account}})
     return IamPolicy.from_dict({'bindings': [viewer]})

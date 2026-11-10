@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T17:10:06.040818+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: R/four dev-1 codec bundles prepared, zero submitted
-Exact next action: Read current owner policies for the five kernel sources in v21/dev1-distribution.json, add only the four destination usernames as private Viewers preserving members, read back and verify unchanged versions; checkpoint each grant, then verify each recipient source mapping before submission.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b353c454975e24db2aa28a34221b2ff0334b936b`.
+Updated UTC: 2026-11-10T17:11:21.890763+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: R/private grant helper validated; no grants applied yet
+Exact next action: Apply one source grant using scripts/v21/grant_private_inputs.py and the committed dev1-distribution plan, inspect receipt and checkpoint before the next source. Continue novelty searches between remote operations.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `9840e3efaa119ef248ed5364cbae45bce4237f82`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T171006.040818+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 162.368 GB (162368040960 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T171121.890763+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 162.334 GB (162334081024 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below are original identities; terminal status does not mean collection is complete.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
@@ -17,10 +17,10 @@ Jobs below are original identities; terminal status does not mean collection is 
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-4-20261110 / 144203392 | 2026-11-10T13:07:39.900562+00:00 | RUNNING / 2026-11-10T16:42:07.728638+00:00 | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 37847     1 05:12:52 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 92453 92377    25:51 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
-- 68504 37137 03:19:49 caffeinate -i -s
-Blockers: Prepared bundles require private source access verification; no fresh jobs submitted. | Existing lquangnhtt collector owns account lock; do not duplicate it.
+- 37847     1 05:14:07 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 92453 92377    27:06 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
+- 68504 37137 03:21:04 caffeinate -i -s
+Blockers: Prepared recipient jobs require shared source verification. | Original ablation collector progresses under lquangnhtt account read lock; monitoring must not race it.
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
 Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.
