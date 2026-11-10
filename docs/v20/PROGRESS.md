@@ -1281,3 +1281,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:31:04.059944+00:00 — PRE-STEP 5e/baseline score private inputs grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed unique train-dev pilot, original source versions and collection hashes; account=lquangnhtt, GPU=0. Preserve private visibility and all existing IAM bindings. No metric, new job, or audio transfer.
 
 2026-11-10T21:31:07.981524+00:00 — RESULT 5e/baseline score private inputs grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-score-access-grant-2026-11-10T213104.060166+0000/result.json
+
+2026-11-10T21:31:28.952806+00:00 — PRE-STEP 5e/baseline score private inputs grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed unique train-dev pilot, original source versions and collection hashes; account=mnhcutephoomaique, GPU=0. Preserve private visibility and all existing IAM bindings. No metric, new job, or audio transfer.
+
+2026-11-10T21:31:34.822244+00:00 — RESULT 5e/baseline score private inputs grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-score-access-grant-2026-11-10T213128.953022+0000/result.json
