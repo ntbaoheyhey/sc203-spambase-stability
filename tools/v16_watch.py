@@ -159,7 +159,30 @@ class Watcher:
         alive = {key: process_alive(value['pid'], value['signature']) for key, value in processes.items()}
         s2_results = sorted((self.out / 'b1-official-analysis/attempts').glob('*/result.json'))
         s3 = self.out / 'validation-final-availability-continuation/result.json'
-        return dict(utc=utc(), fixed_completed=len(list(fixed.glob('*.json'))),
+        kaggle = []
+        registry = self.config.get('kaggle_registry')
+        if registry and not self.fixture and not (self.root/'STOP').exists():
+            relative = Path(registry)
+            if relative.is_absolute() or '..' in relative.parts:
+                raise ValueError('Portable Kaggle registry required')
+            for job in read(self.root/relative)['runs']:
+                folder = Path(job['folder'])
+                if folder.is_absolute() or '..' in folder.parts:
+                    raise ValueError('Portable job folder required')
+                latest = self.root/folder/'latest-status.json'
+                previous = read(latest) if latest.exists() else {}
+                if previous.get('status') not in ('COMPLETE','ERROR','CANCELLED'):
+                    env = os.environ.copy()
+                    env['KAGGLE_CONFIG_DIR'] = str(Path.home()/'.config/sc203')
+                    command = ['.qa/v15-remote/bin/python','scripts/v20/kaggle_job.py','poll',str(folder)]
+                    result = subprocess.run(command,cwd=self.root,env=env,capture_output=True,timeout=55)
+                    if result.returncode:
+                        self.event('KAGGLE_POLL_FAILED_'+folder.name,dict(returncode=result.returncode,manual_diagnosis=True))
+                    if latest.exists(): previous = read(latest)
+                kaggle.append(previous)
+                if previous.get('status') in ('COMPLETE','ERROR','CANCELLED'):
+                    self.event('KAGGLE_EXIT_'+folder.name,dict(ref=previous['ref'],status=previous['status']))
+        return dict(utc=utc(), kaggle=kaggle, fixed_completed=len(list(fixed.glob('*.json'))),
             final_candidate_indexes=sum(bool(re.fullmatch(r'final-[a-f0-9]{64}\.json', p.name))
                                         for p in study.glob('final-*.json')),
             validation_metric_results=len(list(metrics.glob('*/result.json'))),
@@ -185,7 +208,8 @@ class Watcher:
             'Watcher: ' + str(row['watcher_pid']) + ' / ' + row.get('watcher_status', 'RUNNING'),
             f"Fixed S1: {row['fixed_completed']}/1400; completion receipt: {row['s1_complete_receipt']}",
             f"Validation S3: {row['final_candidate_indexes']}/150 indexes; metric results: {row['validation_metric_results']}",
-            'Alive: ' + json.dumps(row['alive'], sort_keys=True),
+            'Alive: ' + json.dumps(row['alive'], sort_keys=True)
+                + '; Kaggle status only: ' + json.dumps(row.get('kaggle', []), sort_keys=True),
             'S2 status: ' + ('BLINDED_V18' if row.get('s2_results_blinded')
                 else str(row['s2_result_status'])) + '; intent: ' + str(row['s2_intent_exists']),
             'S3 status: ' + str(row['s3_result_status']) + '; selection: ' + str(row['selection_exists']),
