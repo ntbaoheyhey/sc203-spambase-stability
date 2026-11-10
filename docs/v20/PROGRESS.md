@@ -281,3 +281,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:18:48.658913+00:00 — RESULT R/collect-json bootstrap-aajayagh: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T191844.446763+0000/result.json; no retry.
 
 2026-11-10T19:20:05.119422+00:00 — PRE-STEP R/prepare-account-alternative: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original and r1 terminal ERROR with empty receipts, aajayagh pinned-runtime bootstrap PASS, replacement folder absent; account=aajayagh, CPU/GPU=0. One missing source partition only; immutable scientific script, payload and all source refs retained.
+
+2026-11-10T19:20:10.080270+00:00 — PRE-STEP R/verify-recovery-inputs: authority=AUTHORIZATION.md fix-3 section 5e and six-account asset verification; duplicate check=read-only metadata/listings/hash checks for committed replacement plan, no new metric; account=aajayagh, CPU/GPU=0.
