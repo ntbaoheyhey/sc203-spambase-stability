@@ -29,3 +29,7 @@ Four immutable bundles cover the remaining 63 sources and retain the original se
 ## 2026-11-10T20:58:17.140745+00:00 — complete private asset binding correction
 
 The unsubmitted v1 part plans are preserved and parked: their aajayagh dataset contains only VAE. The original old-generation worker fetched other model weights, whereas this baseline worker requires all pins already mounted. Version 2 retains identical scientific scripts and input payloads, binding the existing verified full private lquangnhtt model dataset. No GPU job, download or permission change occurred during the failed preflight. The original lquangnhtt pilot already used this full model set and remains unchanged. Evidence: `outputs/v16_20261108T162135Z/v21/baseline-generation-parts-v2/receipt.json`.
+
+## 2026-11-10T21:03:54.643431+00:00 — sealed-result reporting prepared
+
+The report/figure renderer requires the committed complete 64-source analysis and verifies its original collection/audit bindings. It will show all 19 degradation types, compression RMS and the secondary dynamics measure, with descriptive paired source intervals and no winner or gate decision. It has not read real scores or generated a result figure. Evidence: `outputs/v16_20261108T162135Z/v21/baseline-report-preparation-v1/receipt.json`.

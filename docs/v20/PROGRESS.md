@@ -993,3 +993,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:03:37.369933+00:00 — PRE-STEP 5e/resume ownership reconciliation: authority=AUTHORIZATION.md fix-1 and fix-3; duplicate check=original collector receipts, live processes, eight immutable ablation bundles and existing authorization headings; account=none/GPU=0. Read metadata and source only; no partial scientific statistics or remote actions.
 
 2026-11-10T21:03:38.042354+00:00 — RESULT 5e/resume ownership reconciliation: fix entries each appear once; collector 13589 receipt verified without recollection; all forty comparator sources already have original ablation owners. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T210337.370166+0000/evidence.json
+
+2026-11-10T21:03:54.641350+00:00 — PRE-STEP 5e/finish inherited baseline report preparation: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=previous preparation PRE-STEP has no result/receipt and no real baseline scores exist; account=none/GPU=0. Store the prepared rendering source and verify syntax only.
+
+2026-11-10T21:03:54.643836+00:00 — RESULT 5e/baseline report preparation: stored renderer syntax PASS; inherited unfinished step completed without reading scores. Evidence=outputs/v16_20261108T162135Z/v21/baseline-report-preparation-v1/receipt.json
