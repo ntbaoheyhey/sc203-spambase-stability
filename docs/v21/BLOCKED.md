@@ -153,3 +153,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one bounded operation; zero metrics/jobs.
 - Next alternative: inspect transport, retain verified owner-local route, continue independent work.
 - User decision: none for existing private six-account scope.
+
+## 2026-11-10T22:07:21.576674+00:00 — sirvesta128 owner IAM unavailable; alternate account cache
+
+- Item: both the private dataset and private kernel SetIamPolicy returned HTTP 403. The kernel export itself succeeded with unchanged hashes; no grant success is inferred.
+- Evidence: `outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T220452.931821+0000/result.json`; five recipient read attempts retained, with HTTP denials or a busy local observer lock.
+- Attempts: one dataset setter and one separately diagnosed kernel setter; no repeat writes. Five unsubmitted cache bootstrap bundles stay parked.
+- Next alternative: lquangnhtt SC203 private dataset inventory contains no matching combined cache. Upload the same already-local, verified two models and wheel archive once under this allowed owner, then verify private metadata/access before bootstrap or scientific use. The original sirvesta128 owner-local route remains usable.
+- User decision: none within the already-authorized six-account/private scope; no public resource or permission escalation.
