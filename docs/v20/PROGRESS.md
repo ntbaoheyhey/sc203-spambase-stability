@@ -1359,3 +1359,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:36:55.605331+00:00 — RESULT 5e/baseline GPU poll baseline-gen-dev3-assets: PARKED_DIAGNOSE_NO_RETRY; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-poll-2026-11-10T213655.571823+0000/result.json
 
 2026-11-10T21:37:38.084991+00:00 — STATE HEAD mismatch: prior checkpoint 7463881c27236e7cebf983107055c1f86ac3400c, live d670771311dad5d8973e26700815a89b36d7f856; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T213738.084991+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-10T21:37:42.426725+00:00 — PRE-STEP 5e observer diagnosis: vientaifjs poll hit only the local account mutex before any API request; preserve receipt and retry status after lock release: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-10T21:37:43.617949+00:00 — PRE-STEP 5e/baseline GPU poll baseline-gen-dev3-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=vientaifjs; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
+
+2026-11-10T21:37:45.738955+00:00 — RESULT 5e/baseline GPU poll baseline-gen-dev3-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-poll-2026-11-10T213743.618142+0000/result.json
