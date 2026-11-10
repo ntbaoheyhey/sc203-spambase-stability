@@ -423,3 +423,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T19:47:54.153467+00:00 — PRE-STEP 5e/pure-train-shard metadata alternative: authority=AUTHORIZATION.md amendment-2 and fix-3 allowed alternatives; duplicate check=v1 has no audio/training/metrics and remains immutable, v2 absent; account=none/GPU=0. Restrict prospective source pool by stored-shard split composition only, preserve seed/counts/stratification and exclude v1 as a recorded cohort. No outcome-based selection.
 
 2026-11-10T19:47:57.132518+00:00 — RESULT 5e/pure-train-shard alternative: metadata v2 and LFS expected pins complete; v1 preserved, no audio or metrics. Eligible sources=9678, required shards=474; split counts unchanged.
+
+2026-11-10T19:49:14.214266+00:00 — PRE-STEP 5e/FGD pinned-runtime synthetic bootstrap: authority=AUTHORIZATION.md fix-3 independent design/code/tests and allowed CPU bootstrap; duplicate check=unique absent folder, mnhcutephoomaique original codec job COMPLETE, no inputs/data/metrics; account=mnhcutephoomaique, CPU/GPU=0. Check adapter contracts on pinned runtime without checkpoint/data download.
