@@ -1643,3 +1643,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:16:51.631207+00:00 — PRE-STEP R/poll ablation-score-1-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-1-4/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T22:16:54.389598+00:00 — RESULT R/poll ablation-score-1-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T221651.631405+0000/result.json; no retry.
+
+2026-11-10T22:17:01.970801+00:00 — PRE-STEP 5e/bind unique baseline score baseline-score-dev1-part2: authority=AUTHORIZATION.md fix-3; duplicate check=committed complete-cohort ownership, pilot exclusion, original collection seals and absent score bundle/intent; account=sirvesta128, CPU/GPU=0. Scientific sources remain byte-identical to successful pilot; input permissions checked before launch.
+
+2026-11-10T22:17:02.000111+00:00 — RESULT 5e/unique baseline part bound with original sealed inputs and unchanged metric/DSP source bytes. Evidence=outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev1-part2/distribution.json
+
+2026-11-10T22:17:55.065772+00:00 — PRE-STEP 5e/shared cache runtime preparation: authority=AUTHORIZATION.md fix-3; duplicate check=earlier sirvesta128-export recipient bundles unsubmitted/parked and no v2 runtime identities; account=none/GPU=0. Same verified model/wheel hashes and scientific runtime; bootstrap only, no inference/audio/metrics.
+
+2026-11-10T22:17:55.088022+00:00 — RESULT 5e/shared private-cache dry-runs prepared for five accounts; earlier inaccessible-kernel bundles remain unsubmitted. Evidence=outputs/v16_20261108T162135Z/v21/cache-lq-bootstrap-v1/distribution.json
+
+2026-11-10T22:18:29.357918+00:00 — PRE-STEP 5e/local source-materialization repair: authority=AUTHORIZATION.md fix-1; duplicate check=baseline bundle/plan already prepared and unsubmitted, source hashes embedded in immutable packed run.py; account=none/GPU=0. Retain upstream whitespace and local source files byte-identically; no scientific changes.
+
+2026-11-10T22:18:29.444994+00:00 — RESULT 5e/local materialization repair: upstream sources preserved, exact immutable bundles and pending bootstrap preparation reconciled without rerun; evidence=outputs/v16_20261108T162135Z/v21/baseline-source-materialization-repair-v1/result.json
