@@ -214,3 +214,7 @@ Read existing C1–C3 authorization without rewriting it; v20b supplies the appr
 ## v20b S2-lite baseline gate — 2026-11-10
 
 Synthetic fixture passes. Baseline fidelity-budget point/CI cells reproduce exactly and all KL/SSIM/PQ mean cells pass, but all nine FAD points exceed the explicitly required 1e-9 tolerance (maximum 8.962923e-8). Original sqrtm replay also exceeds it (maximum 2.001508e-8). This is a numerical validation failure, not a restartable pre-output operational error. Stop A2 before either official run; do not relax the threshold, copy published aggregates as reproduced outputs, or issue any new metric request. REPORT_PHASE_A.md and v20b/baseline-reproduction.json retain the diagnosis. During fixture preparation, a receipt path was made repository-relative before its first commit; no scientific execution was restarted.
+
+## v20b account-read preparation correction — 2026-11-10
+
+Both initial account-specific read-only invocations were rejected at Python parse time by the same literal newline escape in the exception clause. No import, directory creation, authentication, API request or GPU session occurred. Correct that local preparation defect once for both account reads, compile before dispatch, and retain this committed diagnosis before the single corrected invocation per account. No scoring/controller restart is involved.
