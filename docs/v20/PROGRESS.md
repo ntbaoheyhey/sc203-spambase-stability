@@ -1021,3 +1021,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:06:37.087574+00:00 — PRE-STEP 5e/baseline part audio verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=immutable original audio receipts and unique generation owners; account=aajayagh, GPU=0. Preserve private versions and bindings; no download or job.
 
 2026-11-10T21:06:45.502462+00:00 — RESULT 5e/baseline part audio verify aajayagh: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-part-audio-verify-2026-11-10T210637.087767+0000/result.json
+
+2026-11-10T21:07:26.809412+00:00 — PRE-STEP R/bounded live observation codec-score-run1400-4part-1: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=aajayagh, GPU=0. Timeout detaches observer only.
+
+2026-11-10T21:07:44.235383+00:00 — RESULT R/bounded live observation codec-score-run1400-4part-1: {"elapsed_seconds": 6365.412055405, "completed": 180, "expected": 350}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T210726.810108+0000/result.json
+
+2026-11-10T21:07:44.303244+00:00 — PRE-STEP 5b/live-state session bounds: authority=AUTHORIZATION.md live-state requirement; duplicate check=renderer only, no job/source/evidence rewrite; account=none/GPU=0. Expected completion remains unknown when start/throughput is unverified; copy each session timeout from its committed spec.
