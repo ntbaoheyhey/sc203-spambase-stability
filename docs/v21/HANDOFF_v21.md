@@ -1,20 +1,20 @@
 # SC203 v21 handoff — live Phase R continuation
 
-Updated 2026-11-10T17:56:23.247876+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-10T17:58:52.081055+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21c fix-1 record explicit continuation once
-Exact next action: Restart status-only watcher once, then collect original dev-1 part 2 error log; preserve collector 13589.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `aac9508ac53836ac3a11054bf81c2f6ea1da7a03`.
+Phase/step: v21 reconcile completed original ablation collector
+Exact next action: Restart status-only watcher once; diagnose original codec dev-1 part 2 ERROR; no duplicate original collection.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d637677fe70146db9f03c980f6809de314dfb2b3`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T175623.247876+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 161.372 GB (161372356608 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T175852.081055+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 161.002 GB (161002164224 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: ["outputs/v16_20261108T162135Z/watch/STOP_WATCHER"].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Metadata collection |
 |---|---|---|---|---|
 | aajayagh | aajayagh/sc203-v20-codec-generate-1-20261110 / 144161954 | 2026-11-10T08:12:58.491774+00:00 | COMPLETE / 2026-11-10T16:27:57.610908+00:00 | 450 file hashes PASS |
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-1-20261110 / 144203362 | 2026-11-10T13:07:23.985730+00:00 | COMPLETE / 2026-11-10T17:38:21.700804+00:00 | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-2-20261110 / 144203375 | 2026-11-10T13:07:29.901255+00:00 | COMPLETE / 2026-11-10T17:35:20.377647+00:00 | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-2-20261110 / 144203375 | 2026-11-10T13:07:29.901255+00:00 | COMPLETE / 2026-11-10T17:35:20.377647+00:00 | 8797 file hashes PASS |
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-3-20261110 / 144203381 | 2026-11-10T13:07:34.843718+00:00 | COMPLETE / 2026-11-10T16:42:02.768750+00:00 | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-ablation-score-2-4-20261110 / 144203392 | 2026-11-10T13:07:39.900562+00:00 | COMPLETE / 2026-11-10T17:35:20.910796+00:00 | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-codec-score-dev-1-4part-1-20261110 / 144243523 | 2026-11-10T17:32:04.192807+00:00 | RUNNING / 2026-11-10T17:51:21.639787+00:00 | INCOMPLETE / no receipt |
@@ -23,7 +23,6 @@ Jobs below retain original identities; terminal status does not mean collection 
 | vientaifjs | vientaifjs/sc203-v20-codec-score-dev-1-4part-4-20261110 / 144243621 | 2026-11-10T17:32:46.377661+00:00 | RUNNING / 2026-11-10T17:51:26.101624+00:00 | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 13589 13571    21:05 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-2
 Blockers: none recorded
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.

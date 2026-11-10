@@ -125,8 +125,9 @@ def main():
             if (folder/name).exists():
                 paths.append(folder/name)
         if args.action == 'collect-json' and (folder/'metadata-collection.json').exists():
-            paths += [f['path'] for f in read(folder/'metadata-collection.json')['files']]
-            paths += [folder/'collected/kernel.redacted.log']
+            # Exact task-owned collection directory avoids macOS ARG_MAX when
+            # thousands of sealed JSON receipts are passed to the commit helper.
+            paths += [folder/'collected']
     progress(f'RESULT R/{args.action} {folder.name}: returncode={result.returncode}; evidence={dest}/result.json; no retry.')
     blocked = result.returncode != 0 or (args.action == 'submit' and
         evidence.get('submission_result', {}).get('status') != 'SUBMITTED_VERIFIED_PRIVATE_CPU')

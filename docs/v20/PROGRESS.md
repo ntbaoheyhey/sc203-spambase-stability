@@ -187,3 +187,11 @@ Resume: read docs/v21/HANDOFF_v21.md and ONBOARDING_CHECK.md; resolve the explic
 RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:00, PID absent from ps; collector 13589 and original parent 13571 preserved. Eleven historical GPU receipt hashes verified; new jobs/metrics/audio downloads/GPU hours/ledger entries zero. STATE is 42 lines. Evidence=outputs/v16_20261108T162135Z/v21/local-parse-stop-20261110T174932Z/closeout.json. Commit/push only exact closeout paths through the existing shared-lock helper. STOP_REPORT remains authoritative if the original collector later advances HEAD/STATE; explicit continuation is required after this repeated local executor error.
 
 2026-11-10T17:56:23.202646+00:00 — PRE-STEP explicit-fix-1 continuation: authority=user 2026-11-10 17:54Z; duplicate check=authorization entry absent, ff-only pull current and original collector 13589 observed alive; account=none, quota=N/A, GPU=0. Record the sole amendment, supersede only the local-tooling stop, then restart watcher once and diagnose original dev-1 part 2.
+
+2026-11-10T17:56:54.753683+00:00 — RESULT R/collect-json ablation-score-2-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T173518.042870+0000/result.json; no retry.
+
+2026-11-10T17:57:20.252701+00:00 — PRE-STEP watcher restart: authority=AUTHORIZATION.md v21c fix-1 item 4; duplicate check=original watcher absent and singleton lock free, original collector checked without signalling; account=none, status-only, GPU=0. Archive prior STOP_WATCHER and restart once.
+
+2026-11-10T17:58:51.700687+00:00 — PRE-STEP original-collector reconciliation: authority=AUTHORIZATION.md v21c fix-1 item 3; duplicate check=collector 13589 and parent absent, original metadata-collection receipt COMPLETE; no second collector/API call; account=lquangnhtt historical receipts only, GPU=0. Verify saved hashes and checkpoint existing output with bounded commit arguments.
+
+2026-11-10T17:58:51.700687+00:00 — RESULT original-collector reconciliation: 8797 saved file hashes PASS; original terminal receipt reused, no collection repeated. Local publication argument-size fix only; worker/spec/scientific bytes unchanged. Evidence=outputs/v16_20261108T162135Z/v21/fix-1/collector-reconciled.json.
