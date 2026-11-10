@@ -683,3 +683,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:28:02.890616+00:00 — PRE-STEP 5e/offline wheel private asset package: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=unique pinned archive/dataset intents, previous bootstrap has no scientific output; account=sirvesta128, CPU only/GPU=0; no public resource, model, metric or audio.
 
 2026-11-10T20:28:02.894927+00:00 — RESULT 5e/offline wheel asset package: PREPARED_OFFLINE_BOOTSTRAP; no scientific call.
+
+2026-11-10T20:28:37.830409+00:00 — PRE-STEP R/submit bootstrap-sir-offline: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-sir-offline/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:28:42.134189+00:00 — RESULT R/submit bootstrap-sir-offline: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T202837.831219+0000/result.json; no retry.
