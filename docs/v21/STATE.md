@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-10T20:18:19.595218+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 verify ablation input grant 7
-Exact next action: Finish recipient verification, then submit each original dev1 ablation partition once.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `2a09bf6c8cdd6ad2ebbaf254d479f291ca63207c`.
+Updated UTC: 2026-11-10T20:18:24.363407+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R poll codec-score-run1400-4part-1
+Exact next action: Continue FGD design/tests and original Phase R collections; do not launch gated training.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0fe6d40637790c0783e1f497ffc780e11eb18874`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T201819.595218+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 152.247 GB (152247128064 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T201824.363407+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 152.242 GB (152241586176 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 20 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -24,10 +24,10 @@ All 20 tracked job identities and receipt hashes are in the evidence file; termi
 | vientaifjs | vientaifjs/sc203-v20-codec-score-dev-1-4part-4-20261110 / 144243621 | 2026-11-10T17:32:46.377661+00:00 | COMPLETE / 2026-11-10T18:14:07.110675+00:00 | 1851 file hashes PASS |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-- 29398 29378    03:24 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-4
-- 30837 30800    00:03 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/fgd-audio-dev-pilot
-- 87862     1 01:05:03 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
-- 88111 37137 01:04:17 caffeinate -i -s
+- 29398 29378    03:27 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/ablation-score-2-4
+- 30837 30800    00:06 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v20/kaggle_job.py collect-json outputs/v16_20261108T162135Z/v20b/fgd-audio-dev-pilot
+- 87862     1 01:05:06 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py
+- 88111 37137 01:04:20 caffeinate -i -s
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
