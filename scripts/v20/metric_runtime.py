@@ -99,7 +99,7 @@ class Metrics:
         from scipy.spatial.distance import cosine,euclidean
         from skimage.metrics import structural_similarity as ssim
         self.spec=spec
-        self.ns=dict(np=np,librosa=librosa,sf=sf,stft=stft,cosine=cosine,euclidean=euclidean,ssim=ssim,SR=44100,sr=44100,fs=44100)
+        self.ns=dict(np=np,librosa=librosa,sf=sf,stft=stft,cosine=cosine,euclidean=euclidean,ssim=ssim,structural_similarity=ssim,SR=44100,sr=44100,fs=44100)
         for filename in ('evaluate_control_multiple_degs_mass.py','extract_kl_ssim_mass.py'):
             definitions(Path(filename).read_text(),None,self.ns)
         definitions(Path('upstream_runtime.py').read_text(),['logmel','attributes','scalar'],self.ns)

@@ -24,12 +24,12 @@ class RemoteFile(io.RawIOBase):
     def __init__(self,url,log):
         self.url,self.log,self.pos=url,log,0
         data,headers=self.get(0,3);assert data==b'PAR1'
-        self.size=int(headers['Content-Range'].split('/')[-1])
+        self.size=int(headers['content-range'].split('/')[-1])
     def get(self,start,end):
         req=urllib.request.Request(self.url+'?sc203v20range='+str(start)+'-'+str(end),headers={'Range':f'bytes={start}-{end}'})
         with urllib.request.urlopen(req,timeout=120) as r:
             assert r.status==206 and r.headers['Content-Range'].startswith(f'bytes {start}-')
-            data=r.read(end-start+2);headers=dict(r.headers)
+            data=r.read(end-start+2);headers={k.lower():v for k,v in r.headers.items()}
         assert len(data)==end-start+1
         self.log.append(dict(range=[start,end],bytes=len(data),http_status=206))
         return data,headers
