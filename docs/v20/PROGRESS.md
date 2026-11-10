@@ -2419,3 +2419,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T23:21:53.436358+00:00 — PRE-STEP R/local observer serialization repair: authority=AUTHORIZATION.md fix-1; duplicate check=three retained observer errors all occurred at the account mutex before authentication/HTTP; account=none/GPU=0. No remote scientific failure or retry is inferred.
 
 2026-11-10T23:21:53.437419+00:00 — RESULT R/local observer repair: all three tracebacks diagnosed before remote side effects; bounded wait helper compiled, original evidence preserved. Evidence=outputs/v16_20261108T162135Z/v21/observer-local-wait-v1/receipt.json
+
+2026-11-10T23:22:17.994251+00:00 — PRE-STEP R/bounded collect-json codec-metadata-export: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-10T23:22:19.110909+00:00 — PRE-STEP R/bounded poll baseline-score-dev1-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-10T23:22:20.298396+00:00 — PRE-STEP R/bounded poll baseline-score-dev1-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-10T23:22:22.353400+00:00 — RESULT R/bounded poll baseline-score-dev1-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T232220.298129+0000/result.json; original remote job retained.
+
+2026-11-10T23:22:22.432959+00:00 — RESULT R/bounded poll baseline-score-dev1-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T232219.110639+0000/result.json; original remote job retained.
+
+2026-11-10T23:22:23.273824+00:00 — RESULT R/bounded collect-json codec-metadata-export: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-10T232217.993957+0000/result.json; original remote job retained.
