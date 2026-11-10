@@ -7,6 +7,9 @@ import zlib
 
 BASE=Path('outputs/v16_20261108T162135Z/v20b')
 def pack(name,account,files,entry,spec,*,gpu=False,timeout=3600,datasets=(),kernels=()):
+    for relative,path in files.items():
+        if relative.endswith('.py'): compile(Path(path).read_text(),relative,'exec')
+    compile(entry,'entry','exec')
     folder=BASE/name;folder.mkdir(exist_ok=False)
     payload=dict(files={name:Path(path).read_text() for name,path in files.items()},spec=spec)
     encoded=base64.b64encode(zlib.compress(json.dumps(payload).encode())).decode()

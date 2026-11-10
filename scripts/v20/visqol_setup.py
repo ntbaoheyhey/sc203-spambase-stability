@@ -37,7 +37,8 @@ def main(spec):
     sf.write(out/'synthetic-reference.wav',wave,48000,subtype='PCM_16')
     sf.write(out/'synthetic-degraded.wav',wave+.05*rng.normal(size=len(t)),48000,subtype='PCM_16')
     import csv
-    with (out/'synthetic.csv').open('w') as f:\n+        w=csv.writer(f);w.writerow(['reference','degraded'])
+    with (out/'synthetic.csv').open('w') as f:
+        w=csv.writer(f);w.writerow(['reference','degraded'])
         for name in ('synthetic-reference.wav','synthetic-degraded.wav'):
             w.writerow([str(out/'synthetic-reference.wav'),str(out/name)])
     subprocess.run([str(out/'visqol'),'--batch_input_csv',str(out/'synthetic.csv'),

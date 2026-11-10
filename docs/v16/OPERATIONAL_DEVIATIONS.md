@@ -268,3 +268,8 @@ Two administrative v20c git wrappers failed parsing before execution. The correc
 ## v20c watcher registry recovery — 2026-11-10T09:07:05.774041+00:00
 
 Watcher 94995 exited at 09:01Z with TypeError because the S2 dispatch wrote a scalar PID where snapshot expects {pid, signature}. S2 completed independently with 46 sealed group results and zero new metric calls. Preserve the failed watcher log; repair only the process-registry schema, verify the singleton is free and restart the status-only watcher once. No scientific controller or Kaggle job is stopped, restarted or duplicated. Root STOP and STOP_WATCHER are absent.
+
+
+## v20c ViSQOL setup recovery — 2026-11-10
+
+The first private CPU ViSQOL setup notebook stopped on a literal newline escape in its packaged worker, before any build or research metric output. Terminal log and original bundle are preserved. A local patch initially left that token unchanged; successful compilation now verifies the correction. Add compilation of every Python payload module to the packer before creating a job folder. One diagnosed setup recovery uses a new explicit notebook identity; the second account bundle was corrected before its first submission. No audio-generation, scoring or existing kernel is restarted. An administrative preparation command also failed parsing before any action; its dependent commit/submission refused absent paths without any remote call.
