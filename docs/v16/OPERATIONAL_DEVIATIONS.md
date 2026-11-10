@@ -277,3 +277,7 @@ The first private CPU ViSQOL setup notebook stopped on a literal newline escape 
 ## v20c ViSQOL retired archive URL — 2026-11-10
 
 Both corrected CPU setup builds reached Bazel and failed because the upstream Armadillo 9.860.2 SourceForge URL returns HTTP 404. This is distinct from the earlier parse failure; neither build produced a research metric. A read-only download verifies the MacPorts mirror against the unchanged upstream SHA256 d856ea58c18998997bcae6689784d2d3eeb5daf1379d569fddc277fe046a996b (4,718,760 bytes). Substitute only that URL, preserving all source/model/dependency pins, and allow one diagnosed recovery per affected build. Recurrence stops ViSQOL setup. Original terminal logs and the mirror receipt remain preserved. This diagnosis and recovery payload are committed before dispatch.
+
+## v20c continuation bookkeeping — 2026-11-10T10:00:52.136470+00:00
+
+Two local synthetic-test invocations lacked torch or the packaged scripts/v16 import path and failed before tests or research metrics; the canonical device interpreter with the correct path then passed all four controls. A redundant local attempt to invoke the already-submitted codec-comparison-1 entry was rejected by its existing-intent guard before authentication or API calls. Both original comparison kernel identities are reconciled; no duplicate job or metric occurred.
