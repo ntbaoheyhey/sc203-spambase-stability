@@ -217,3 +217,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T18:12:43.134554+00:00 — PRE-STEP R/dev1-part2-recovery-submit: authority=AUTHORIZATION.md v21c fix-1 item 5; duplicate check=original ERROR before metric worker, zero output files, sole recovery intent absent, immutable script/payload/input pins equal and committed; account=sirvesta128, CPU-only/GPU=0, 12-hour session ceiling unchanged.
 
 2026-11-10T18:12:51.443520+00:00 — RESULT R/dev1-part2-recovery-submit: SUBMITTED_VERIFIED_PRIVATE_CPU; recovery_number=1; original and parts 1/3/4 preserved; evidence=outputs/v16_20261108T162135Z/v21/fix-1/dev1-dns-recovery-submit-short/result.json
+
+2026-11-10T18:14:02.598674+00:00 — PRE-STEP R/collection-coordination: authority=AUTHORIZATION.md fix-1 item 6; duplicate check=terminal original IDs, absent receipts, no other collector processes; one subprocess per distinct account, no new scoring/submission/GPU.

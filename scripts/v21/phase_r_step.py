@@ -3,6 +3,7 @@
 No retry, scheduler, model call or scientific decision is implemented here.
 """
 import argparse
+import fcntl
 import datetime as dt
 import hashlib
 import json
@@ -34,6 +35,15 @@ def progress(text):
 
 
 def checkpoint(step, next_action, paths=(), blockers=()):
+    # Several independent accounts can finish collection together.
+    # Serialize STATE generation and its commit, not only git publication.
+    guard = Path('outputs/v16_20261108T162135Z/local-only/watch/v21-state.lock')
+    with guard.open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _checkpoint(step, next_action, paths, blockers)
+
+
+def _checkpoint(step, next_action, paths=(), blockers=()):
     command = ['python3', 'scripts/v21/state_checkpoint.py', '--step', step,
                '--next', next_action, '--handoff']
     for blocker in blockers:
