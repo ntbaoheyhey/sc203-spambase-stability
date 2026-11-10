@@ -865,3 +865,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:46:48.779423+00:00 — RESULT R/collect-json fgd-audio-dev-part-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T204435.128382+0000/result.json; no retry.
 
 2026-11-10T20:47:06.036423+00:00 — RESULT fix-1 local checkpoint repair: unchanged upstream evaluator whitespace preserved by two-file .gitattributes scope; original index snapshot retained; no scientific or remote replay. Evidence=outputs/v16_20261108T162135Z/v21/baseline-vendor-publication-repair/2026-11-10T204705.557626+0000/receipt.json
+
+2026-11-10T20:48:09.218730+00:00 — PRE-STEP 5e/full train-dev audio provenance audit: authority=AUTHORIZATION.md amendment-2 and fix-3; duplicate check=all five original complete metadata collections, including part4 whose first publication hit the local staged-index collision; account=none/GPU=0. Read receipts only, no audio download, scientific score or second collection.
+
+2026-11-10T20:48:09.366894+00:00 — RESULT 5e/full train-dev audio audit: PASS 64 sources/448 samples, all 19 types; first-seen receipt and original collection hashes match; part4 published without recollection. Evidence=outputs/v16_20261108T162135Z/v21/fgd-dev-audio-audit-v1/result.json
