@@ -1691,3 +1691,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T22:20:16.554519+00:00 — PRE-STEP R/submit bootstrap-cache-v2-vien: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-cache-v2-vien/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T22:20:20.876508+00:00 — RESULT R/submit bootstrap-cache-v2-vien: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T222016.554709+0000/result.json; no retry.
+
+2026-11-10T22:20:26.896471+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/baseline-score-dev1-part2/distribution.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-10T22:20:30.628098+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-10T222026.896655+0000/result.json
