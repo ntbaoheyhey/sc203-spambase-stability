@@ -635,3 +635,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:21:51.253667+00:00 — PRE-STEP 5e/offline wheel private asset prepare: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=unique pinned archive/dataset intents, previous bootstrap has no scientific output; account=sirvesta128, CPU only/GPU=0; no public resource, model, metric or audio.
 
 2026-11-10T20:21:51.292223+00:00 — RESULT 5e/offline wheel asset prepare: VERIFIED_PRIVATE_ASSET_PREPARED; no scientific call.
+
+2026-11-10T20:25:07.240759+00:00 — STATE HEAD mismatch: prior checkpoint 752d119624e310981a532c23827592adad94b4d6, live 879b3370575385a51de588809aa8540279c31eda; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-10T202507.240759+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
