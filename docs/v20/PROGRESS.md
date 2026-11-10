@@ -1365,3 +1365,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:37:43.617949+00:00 — PRE-STEP 5e/baseline GPU poll baseline-gen-dev3-assets: authority=AUTHORIZATION.md fix-3 train-dev baseline queue; duplicate check=committed original bundle, source support and submission/collection intents; account=vientaifjs; quota=read-only/zero new GPU reservation. No training, metric or test-data action.
 
 2026-11-10T21:37:45.738955+00:00 — RESULT 5e/baseline GPU poll baseline-gen-dev3-assets: COMPLETED_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/baseline-poll-2026-11-10T213743.618142+0000/result.json
+
+2026-11-10T21:38:23.849795+00:00 — PRE-STEP R/bounded live observation ablation-score-1-1: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=mnhcutephoomaique, GPU=0. Timeout detaches observer only.
+
+2026-11-10T21:38:24.857416+00:00 — PRE-STEP R/bounded live observation baseline-score-dev-pilot: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=sirvesta128, GPU=0. Timeout detaches observer only.
+
+2026-11-10T21:38:39.962742+00:00 — RESULT R/bounded live observation ablation-score-1-1: {"elapsed_seconds": 4645.422724584, "completed_records": 100, "row": "R6-114927_deg3"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-10T213823.850279+0000/result.json
+
+2026-11-10T21:38:40.022406+00:00 — PRE-STEP 5e prepare guarded complete-support Phase R audit and reporting entry points; no partial statistics or metric calls: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
