@@ -1299,3 +1299,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T21:32:29.527265+00:00 — PRE-STEP R/submit baseline-score-dev-pilot: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev-pilot/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-10T21:32:34.877905+00:00 — RESULT R/submit baseline-score-dev-pilot: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T213229.527320+0000/result.json; no retry.
+
+2026-11-10T21:35:00.141111+00:00 — PRE-STEP 5e/context reconciliation: authority=AUTHORIZATION.md fix-1/fix-3 and section 5b; duplicate check=unique authorization headings, original collector receipt, committed submission identities and saved state; account=none/GPU=0. Preserve all original jobs, watcher and collectors.
+
+2026-11-10T21:35:00.483668+00:00 — RESULT 5e/context reconciliation: original collector hashes PASS; both directives exactly once; original baseline submissions retained. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T213500.141383+0000/evidence.json

@@ -147,3 +147,7 @@ Original dev2 parts 2 and 4 collection receipts and every listed file hash pass.
 ## 2026-11-10T21:26:10.782845+00:00 — context continuation and released upload lock
 
 Both continuation directives remain recorded exactly once; no amendment is repeated. Collector 13589 is absent and its original receipt passes all listed hashes. The status-only watcher remains alive and its prior restart is preserved. The private metric cache was created by the original upload and awaits metadata verification; the global controller lock is now free. Four baseline owners have no submission intent or remote identity. Evidence: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T212609.737355+0000/evidence.json`. Continue with fresh Phase R polls and the first guarded submissions.
+
+## 2026-11-10T21:35:00.481886+00:00 — resumed original baseline and Phase R owners
+
+Both fix entries remain present exactly once. Collector 13589 is absent; its original 8797-file receipt was reverified without recollection. The existing watcher and prior restart are preserved. The four remaining baseline generation owners and the source-owned metric pilot have original submission identities; never submit them again. Evidence: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T213500.141383+0000/evidence.json`. Next: fresh serialized status checks and terminal-only collection.
