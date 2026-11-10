@@ -531,3 +531,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-10T20:11:45.326355+00:00 — RESULT R/submit fgd-audio-dev-pilot: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-10T201138.669744+0000/result.json; no retry.
 
 2026-11-10T20:14:58.421448+00:00 — PRE-STEP R/collect-json ablation-score-2-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-score-2-4/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-10T20:15:48.449516+00:00 — Operational deviation: current original collection commit scans 8784 blobs with one git process per file, delaying other checkpoints. A read-only byte-equivalence check passed; the local exact-path commit helper now uses one persistent git cat-file process with every existing guard preserved. Running collector/commit processes are untouched. Evidence=outputs/v16_20261108T162135Z/v21/publication-helper-batch-check/receipt.json.
+
+2026-11-10T20:15:49.682334+00:00 — PRE-STEP R/dev1 ablation grant aajayagh/sc203-v20-ablation-generate-1-20261110: authority=AUTHORIZATION.md:82 and fix-3 section 5e; duplicate check=committed distribution with original input identities, existing IAM bindings preserved; account=aajayagh, CPU only/GPU=0. No job, metric, audio download or public resource.
+
+2026-11-10T20:15:55.090467+00:00 — RESULT R/dev1 ablation grant aajayagh/sc203-v20-ablation-generate-1-20261110: PRIVATE_VIEWERS_VERIFIED; receipt=outputs/v16_20261108T162135Z/v21/private-grants/2026-11-10T201549.817041+0000/result.json
