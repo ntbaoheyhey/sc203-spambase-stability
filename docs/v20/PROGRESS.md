@@ -7651,3 +7651,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:43:12.624690+00:00 — PRE-STEP v23/selected original reports f0-real-mount-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=75000000, projected free=87042705216. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-11T20:43:23.417252+00:00 — RESULT v23/selected reports f0-real-mount-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-11T204312.624271+0000/receipt.json
+
+2026-11-11T20:44:30.078164+00:00 — PRE-STEP v23/selected original reports dft-f0-cpu-r1-v22: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=225000000, projected free=86873658816. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-11T20:44:40.193770+00:00 — RESULT v23/selected reports dft-f0-cpu-r1-v22: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-11T204430.077776+0000/receipt.json
