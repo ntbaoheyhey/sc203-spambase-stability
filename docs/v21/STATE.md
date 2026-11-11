@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T09:39:37.505771+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 bind sole F0 sigma calculation
-Exact next action: Execute the committed original forty-source latent RMS calibration once.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `31abbec4e0aa4b8811630d98021645d7d4ebcf8a`.
+Updated UTC: 2026-11-11T09:40:09.004517+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 seal shared F0 original latent sigma
+Exact next action: Bind train cache materialization and actual GPU profiling; both arms use the sealed shared sigma.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7f8fc68cb975a43473275c371b017e86308ceb4b`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T093937.505771+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.846 GB (105846018048 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T094009.004517+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.833 GB (105832988672 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 103 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

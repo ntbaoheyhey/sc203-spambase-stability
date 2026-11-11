@@ -55,3 +55,7 @@ All 64 synthetic integration/regression tests pass locally and in the packaged d
 ## 2026-11-11T07:50:23.771595+00:00 — pinned execution certification collected
 
 The original CPU owner passed all 64 DFT/FGD regression contracts in the pinned Kaggle runtime; receipt `outputs/v16_20261108T162135Z/v20b/bootstrap-dft-execution-v22/collected/dft-execution-bootstrap/result.json`, SHA256 `9a643bda0d30e2c40036499174281f0314ecc92b914e9068fc25e82d27128a9f`. No real audio, pretrained model, scientific metric or GPU was used. This closes software certification only; Phase R, cache/sigma, measured session envelopes and the actual F0 quality gates remain required.
+
+## 2026-11-11T09:40:08.941471+00:00 — shared F0 sigma calibrated
+
+Original 40-source / 280-variant stored float32 EC/R7 arrays reproduce every sealed latent distance. The unchanged RMS estimator gives sigma 0.633526322727. The final 100-source codec gate is bound separately; calibration support remains the prepared forty sources. Evidence: `outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/sigma.json`, SHA256 `310d72108147e727d8630c641bb13df3566356331ea0f1d5403dd3c5b6d6bee0`. No new audio, inference or metric call; both arms must bind this same value. Real train cache and measured GPU/session feasibility remain required.

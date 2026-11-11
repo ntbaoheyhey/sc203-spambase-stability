@@ -5787,3 +5787,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T09:35:57.147465+00:00 — RESULT v22/non-expanding transport prepared: original metadata only, complete gate archive verified; bytes=80724601; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/manifest.json
 
 2026-11-11T09:39:37.461127+00:00 — PRE-STEP v22/F0 sigma calibration: authority=v22 section 2 same prepared estimator; duplicate check=all original array hashes and absent calibration intent; account=none/GPU=0. Exact original forty-source train support, final hundred-source codec gate, zero metrics or inference.
+
+2026-11-11T09:40:08.941966+00:00 — RESULT v22/F0 shared sigma verified: sources=40/samples=280; evidence=outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/sigma.json; no inference or metric calls.
