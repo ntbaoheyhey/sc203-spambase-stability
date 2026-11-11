@@ -228,3 +228,9 @@ Local Git checkpoint collision repaired without repeating any remote action. Evi
 | F2 freeze, preregistration, latent preparation and final report | NOT STARTED | F1 gates pending; no fresh-test scoring. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/f0-recipient-render-binding-v1/receipt.json`. Original prepared bundles are preserved and explicitly superseded only where no submission or intent ever existed.
+
+## 2026-11-11T21:40:08.980565+00:00 — final F0 continuation re-entry
+
+Rehashed the original Phase R analysis/audit, W.1 exact sampler, W.2 mounted dataset, both final CPU training results and the committed recipient distribution. The preceding DONE / IN PROGRESS / NOT STARTED table remains applicable. Both fixed 77-step training runs are retained; quality and sanity are pending. Remaining unique render ownership and submission evidence were reconciled without new compute. No authorization, sealed score, training or completed preparation was repeated.
+
+Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T214008.927548+0000/receipt.json`.

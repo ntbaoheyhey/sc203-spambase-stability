@@ -7891,3 +7891,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:36:58.150245+00:00 — PRE-STEP v23/F0 recipient render bindings: authority=W.6/5b; duplicate check=original immutable partitions, absent submission/intent and global registry; accounts=verified eight SC203 profiles, CPU only/GPU=0. Preserve both submitted partition-01 owners and every original prepared bundle; bind only account and offline-bootstrap account in new never-submitted bundles.
 
 2026-11-11T21:37:01.199165+00:00 — RESULT v23/F0 distribution: 36 unique remaining source partitions bound; no job submitted; evidence=outputs/v16_20261108T162135Z/v23/f0-recipient-render-binding-v1/receipt.json
+
+2026-11-11T21:40:08.927353+00:00 — PRE-STEP v23/D-0 resume final F0: authority=D-0/W.1-W.6/5b/5e; duplicate check=committed distribution, original submissions, final receipts and global registry; account=none/quota=0 GPU. Read metadata only, preserve every original owner and sealed metric; do not repeat authorization or training.
+
+2026-11-11T21:40:08.986072+00:00 — RESULT v23/D-0 final F0 re-entry: original final checkpoints and unique distribution verified; evidence=outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T214008.927548+0000/receipt.json
