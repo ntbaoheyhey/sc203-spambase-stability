@@ -3855,3 +3855,23 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:55:35.889938+00:00 — RESULT R/bounded poll extension-codec-6: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T015533.564950+0000/result.json; original remote job retained.
 
 2026-11-11T01:55:36.937159+00:00 — RESULT R/bounded poll extension-codec-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T015534.737230+0000/result.json; original remote job retained.
+
+2026-11-11T01:58:16.697717+00:00 — PRE-STEP group/inventory: authority=AUTHORIZATION.md additional-accounts/group amendment and user exact group URL; duplicate check=existing owner inventory/IAM before change; account=aajayagh, GPU=0; target=sc203-sonicmaster. No notebook submission or metric call.
+
+2026-11-11T01:58:17.820521+00:00 — PRE-STEP group/inventory: authority=AUTHORIZATION.md additional-accounts/group amendment and user exact group URL; duplicate check=existing owner inventory/IAM before change; account=sirvesta128, GPU=0; target=sc203-sonicmaster. No notebook submission or metric call.
+
+2026-11-11T01:58:18.938413+00:00 — PRE-STEP group/verify: authority=AUTHORIZATION.md additional-accounts/group amendment and user exact group URL; duplicate check=existing owner inventory/IAM before change; account=cementtttt, GPU=0; target=aajayagh/sc203-v20-codec-generate-1-20261110. No notebook submission or metric call.
+
+2026-11-11T01:58:20.123469+00:00 — PRE-STEP group/share: authority=AUTHORIZATION.md additional-accounts/group amendment and user exact group URL; duplicate check=existing owner inventory/IAM before change; account=aajayagh, GPU=0; target=aajayagh/sonicmaster-private-vae-f21265c1. No notebook submission or metric call.
+
+2026-11-11T01:58:21.274555+00:00 — PRE-STEP group/share batch: authority=AUTHORIZATION.md additional-accounts/group amendment; exact user group=sc203-sonicmaster; duplicate check=committed inventory plus previous IAM/readback receipts; owner=vientaifjs, account=vientaifjs, GPU=0; items=10.
+
+2026-11-11T01:58:22.435343+00:00 — PRE-STEP R/bounded poll baseline-score-dev4-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:58:22.484915+00:00 — RESULT group/inventory: SC203_OWNED_INVENTORY_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/v2-inventory-aajayagh-2026-11-11T015816.697352+0000/result.json
+
+2026-11-11T01:58:22.647760+00:00 — RESULT group/share: PARKED_GROUP_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/v2-share-aajayagh-2026-11-11T015820.123126+0000/result.json
+
+2026-11-11T01:58:22.691746+00:00 — RESULT group/verify: RECIPIENT_PRIVATE_METADATA_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/v2-verify-cementtttt-2026-11-11T015818.938010+0000/result.json
+
+2026-11-11T01:58:24.092616+00:00 — RESULT R/bounded poll baseline-score-dev4-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T015822.435033+0000/result.json; original remote job retained.
