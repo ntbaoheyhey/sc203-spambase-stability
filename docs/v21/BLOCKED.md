@@ -337,3 +337,19 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one failed original; one infrastructure recovery prepared, not submitted.
 - Next alternative: same numerical bundle on mnhcutephoomaique, after private source/model access and fresh quota; original extension-codec-3 remains running and is never replaced.
 - User decision: none within v22 pre-metric recovery scope; no scientific/runtime gate waived.
+
+## 2026-11-11T02:58:35.309544+00:00 — extension dataset verify parked
+
+- Item: BlockingIOError for mnhcutephoomaique.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T025831.810834+0000/result.json`.
+- Attempts: one operation, no job/download or metric.
+- Next alternative: diagnose exact error; wait for original account collector or use verified independent owner.
+- User decision: none for approved private six-account access; no public sharing or integrity waiver.
+
+## 2026-11-11T02:58:38.821648+00:00 — private plan access parked
+
+- Item: BLOCKED_DIAGNOSE.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T025834.122349+0000/result.json`.
+- Attempts: one bounded operation; zero metrics/jobs.
+- Next alternative: inspect transport, retain verified owner-local route, continue independent work.
+- User decision: none for existing private six-account scope.

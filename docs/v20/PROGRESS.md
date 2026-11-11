@@ -4109,3 +4109,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:57:39.975289+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T025726.106909+0000/result.json
 
 2026-11-11T02:57:50.994330+00:00 — RESULT R/bounded collect-json baseline-score-dev2-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T023555.043823+0000/result.json; original remote job retained.
+
+2026-11-11T02:58:31.810610+00:00 — PRE-STEP R/extension private dataset verify: authority=AUTHORIZATION.md private six-account scope and registered extension/fix-3; duplicate check=committed unsubmitted owner plan, existing private datasets, no replaced evidence; account=mnhcutephoomaique, GPU=0. No dataset version or visibility change; no download, job or metric.
+
+2026-11-11T02:58:34.122104+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/extension-render-3-cuda-recovery-v1/plan.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T02:58:35.280849+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev4-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:58:35.309839+00:00 — RESULT R/extension dataset verify mnhcutephoomaique: PARKED_DIAGNOSE_NO_JOB; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T025831.810834+0000/result.json
+
+2026-11-11T02:58:37.439130+00:00 — RESULT R/bounded collect-json baseline-score-dev4-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T025835.280501+0000/result.json; original remote job retained.
+
+2026-11-11T02:58:38.821738+00:00 — RESULT 5e/private plan input verify: BLOCKED_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T025834.122349+0000/result.json
