@@ -5077,3 +5077,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T06:05:04.035914+00:00 — RESULT R/bounded poll extension-score-1-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T060500.665443+0000/result.json; original remote job retained.
 
 2026-11-11T06:05:04.234137+00:00 — RESULT R/bounded poll extension-score-3-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T060501.785589+0000/result.json; original remote job retained.
+
+2026-11-11T06:05:27.715624+00:00 — PRE-STEP v22/R collect original sealed metadata extension-score-2-2: authority=v22 R.1 and 5e; duplicate check=original COMPLETE identity, absent receipt and collector; account=lquangnhtt, GPU=0. Use already-produced hash-sealed archive, byte-verifying v21 importer, no new remote job or metric; preserve every original member.
+
+2026-11-11T06:05:29.001177+00:00 — PRE-STEP v22/R collect original sealed metadata extension-score-5-2: authority=v22 R.1 and 5e; duplicate check=original COMPLETE identity, absent receipt and collector; account=vientaifjs, GPU=0. Use already-produced hash-sealed archive, byte-verifying v21 importer, no new remote job or metric; preserve every original member.
