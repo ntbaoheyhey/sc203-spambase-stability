@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T17:49:39.610828+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 bounded collect-json f0-eval-check-r1-v22
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `352825f19f1d5c1be13a0c08fd2a7d43beb5f12e`.
+Updated UTC: 2026-11-11T17:51:10.878883+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 certify original F0 runtime and reconcile Pareto inputs
+Exact next action: Submit the unique third Pareto owner; prepare F0 mounted evaluation without opening F1/F2.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `963c635a0263440c4676da559fce427ccd46da76`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T174939.610828+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 89.980 GB (89979686912 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T175110.878883+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 89.958 GB (89957888000 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 163 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
