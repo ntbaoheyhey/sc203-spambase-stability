@@ -1139,3 +1139,11 @@ The report requires all 64 dev or 32 select sources, seven variants each, with n
 Interior blends are fixed float64 arithmetic on decoded original PCM16 X/S, followed by the existing PCM16 export convention. Endpoint indices refuse rendering and require reuse of original sealed X/S. For F0 arms, reuse the already-sealed cheap/ViSQOL requests and collect their KL values; any missing PQ request must have one separate owner rather than repeat the gate scores. Actual waveform/seal binding, pinned CPU worker, runtime check, timings and scientific reporting remain pending.
 
 Synthetic checks: 16 PASS. Evidence `outputs/v16_20261108T162135Z/v22/blend-frontier-preparation-v1/receipt.json`. No real audio or scientific values were analyzed.
+
+## 2026-11-11T07:50:23.771595+00:00 — original endpoint integration prepared
+
+The worker verifies original collection hashes, seals and exact request identities, and requires aggregate X/S/M1/B1-0 values to equal those seals. It mounts the original baseline-scored PCM16 waveforms and their clean reference; no new generation or raw-audio download is required. Alpha 0/1 cannot enter the renderer or scoring callback. Only cheap/PQ/ViSQOL requests are used for interior points.
+
+A committed complete-dev ownership plan requires serial execution after every predecessor has completed and been collected. Every predecessor cache is inherited before new requests, preserving reuse even if distinct blends quantize to identical bytes. No missing predecessor can be skipped. Partial output/metric intents are retained and refuse automatic replay. This conservative schedule avoids simultaneous duplicate request ownership; session partitions still require measured bounds.
+
+All 28 synthetic contracts pass locally and in the packaged layout. A single CPU runtime certification owner is prepared, not yet submitted. Evidence `outputs/v16_20261108T162135Z/v22/blend-execution-preparation-v1/receipt.json`. Actual scoring remains unbound; fgd-select requires its own future original baseline receipts and implementation extension.

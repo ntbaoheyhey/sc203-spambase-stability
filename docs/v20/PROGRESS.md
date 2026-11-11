@@ -5491,3 +5491,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T07:49:33.619365+00:00 — PRE-STEP R/bounded poll extension-score-3-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T07:49:35.399348+00:00 — RESULT R/bounded poll extension-score-3-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T074933.619062+0000/result.json; original remote job retained.
+
+2026-11-11T07:50:22.472927+00:00 — PRE-STEP v22/seal blend original-endpoint integration: authority=v22 V change 2 and section 5e; duplicate check=original 64-source baselines already sealed, new runtime identity absent, no scientific blend owner; account=mnhcutephoomaique, CPU only/quota=0 GPU. Local 28 synthetic tests PASS. Prepare pinned CPU certification, original endpoint seal bindings and serial predecessor inheritance; no scientific metric or real audio.
+
+2026-11-11T07:50:23.773353+00:00 — RESULT v22/blend execution preparation: 28 synthetic/package tests PASS; evidence=outputs/v16_20261108T162135Z/v22/blend-execution-preparation-v1/receipt.json; original DFT 64-test runtime collected and verified; no scientific request.
+
+2026-11-11T07:50:23.914778+00:00 — PRE-STEP R/bounded poll extension-score-3-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T07:50:27.400674+00:00 — RESULT R/bounded poll extension-score-3-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T075023.914501+0000/result.json; original remote job retained.
+
+2026-11-11T07:52:01.327476+00:00 — PRE-STEP v22/recover local blend publication: authority=fix-1 local-tooling repair; duplicate check=finished preparer and observer, preserved stage index and original observation receipt; account=none/quota=0 GPU. An extra EOF blank line was rejected by diff-check. Preserve exact raw/packed source and staged blobs, publish a separately named whitespace-clean source copy, and include the already-completed poll without replay.
+
+2026-11-11T07:52:02.921992+00:00 — RESULT v22/local blend publication repaired: original code/index/observation preserved; evidence=outputs/v16_20261108T162135Z/v22/blend-checkpoint-recovery/2026-11-11T075201.292485+0000/receipt.json; no scientific work repeated.
