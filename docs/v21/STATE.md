@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T10:33:12.206512+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 R submit train-audio-p21-v22
-Exact next action: Poll the original train-audio-p21-v22 owner; prepare frozen clean-latent caching and matched FGD/DFT GPU profiling, and bind the first blend owner to certified binary metadata.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `448b9605dce6b7401243b854035ec3a4ce336c49`.
+Updated UTC: 2026-11-11T10:35:36.028898+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 bind first train-dev blend with certified binary metadata
+Exact next action: Verify the first blend owner private inputs then submit once; poll the original partition-21 train audio owner and prepare frozen EC/profile prerequisites.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `cfaedd1b56099b005fdb6b45364c94bf5289009d`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T103312.206512+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.743 GB (105742774272 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T103536.028898+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.660 GB (105659772928 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 104 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

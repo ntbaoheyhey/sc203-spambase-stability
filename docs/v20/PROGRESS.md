@@ -5853,3 +5853,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:33:08.171089+00:00 — PRE-STEP R/submit train-audio-p21-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p21-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T10:33:12.169405+00:00 — RESULT R/submit train-audio-p21-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T103308.171299+0000/result.json; no retry.
+
+2026-11-11T10:33:39.862551+00:00 — PRE-STEP v22/bind first fixed blend owner: authority=v22 V change 2 and section 5e; duplicate check=committed complete ownership, original endpoint seals, no blend bundle/submission, first owner has no predecessor; account=lquangnhtt, CPU/GPU=0. Bind original private waveform/metadata mounts, certified source bytes, and conservative session envelope. No scoring or remote launch in this step.
+
+2026-11-11T10:33:45.962941+00:00 — RESULT v22/first blend owner bound to original verified metadata and sealed endpoints; evidence=outputs/v16_20261108T162135Z/v22/blend-first-binding-v2/receipt.json; private input verification still required before submission.
+
+2026-11-11T10:35:35.996729+00:00 — PRE-STEP v22/local blend binding checkpoint repair: authority=fix-1; duplicate check=only the just-prepared unsubmitted bundle and its exact staged paths; account=none/GPU=0. Pinned upstream metric/bootstrap whitespace triggered diff-check. Preserve every original source byte and staged blob; scope whitespace attributes to three exact immutable snapshot paths, without changing numerical code or its hash.
+
+2026-11-11T10:35:35.997457+00:00 — RESULT v22/blend binding local publication repaired; all original source hashes unchanged; evidence=outputs/v16_20261108T162135Z/v22/blend-binding-checkpoint-repair-v1/receipt.json
