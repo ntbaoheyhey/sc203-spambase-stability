@@ -7093,3 +7093,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:35:29.741325+00:00 — PRE-STEP v22/D-0 repeated-request reconciliation: authority=CODEX_PROMPT_v22 D-0 and sections 5b/5e; duplicate check=committed original analyses, collection receipts, immutable submissions and full git history since 1afc4ef3; account=none, GPU=0. Preserve existing amendments, unrelated dirty files, original jobs and sealed results; no repeated experiment or statistical analysis.
 
 2026-11-11T16:35:30.223498+00:00 — RESULT v22/D-0: full 100-source Phase R and fixed baselines already complete; original 570-source cache PASS; both F0 pilots remain unsubmitted; evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T163529.741579+0000/receipt.json. Continue from matched F0 binding, no prior work replay.
+
+2026-11-11T16:36:04.615299+00:00 — PRE-STEP R/bounded poll blend-dev-source-02-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T16:36:07.548505+00:00 — RESULT R/bounded poll blend-dev-source-02-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T163604.614915+0000/result.json; original remote job retained.
