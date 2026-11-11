@@ -3025,3 +3025,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:17:38.114400+00:00 — PRE-STEP R/prepare smaller original codec metadata transports: authority=AUTHORIZATION.md fix-3; duplicate check=cancelled original batch and recovered sole completed part-1 archive, no active collectors or original receipts for parts 3/4; account=aajayagh, CPU/GPU=0. Same audited byte-preserving worker, one original owner per job, 7200-second CPU bound. First owner completed within the prior 1800-second batch window; two-hour per-owner allowance is a conservative transport envelope, not a scientific runtime change.
 
 2026-11-11T00:17:38.182911+00:00 — RESULT R/smaller metadata preparation: two original unmatched owners, unchanged export worker and preserved partial batch; evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-small-parts-v3/preparation/receipt.json
+
+2026-11-11T00:17:47.802597+00:00 — PRE-STEP R/original metadata archive inventory ablation-score-1-3: authority=Phase R collection and AUTHORIZATION.md fix-3; duplicate check=terminal original owner, no metadata receipt or live collector; account=tietietie, CPU/GPU=0. Read only original status, source identity, metadata listing and result bytes; no metric or audio transfer.
+
+2026-11-11T00:17:48.950463+00:00 — PRE-STEP R/collect original metadata archives: authority=Phase R original collection and AUTHORIZATION.md fix-3; duplicate check=one terminal transfer, absent original receipts, no active original collectors, exact source version/result/listing pins; account=mnhcutephoomaique, CPU/GPU=0. Download metadata only, verify archives and all members before writes; zero metric/model/audio calls.
+
+2026-11-11T00:17:56.744939+00:00 — RESULT R/original metadata import ablation-score-1-1: 6148 exact file hashes PASS; original metric identity retained; evidence=outputs/v16_20261108T162135Z/v20b/ablation-score-1-1/metadata-collection.json
