@@ -7089,3 +7089,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:23:17.285755+00:00 — PRE-STEP v22/original full-cache summaries: authority=v22 sections 2/5b/5e; duplicate check=committed original identity, no live collector or receipt; account=lquangnhtt/GPU=0. Collect only bounded verification reports and preserve original metadata/seals.
 
 2026-11-11T16:23:29.070923+00:00 — RESULT v22/original full-cache summaries: PASS_COMPLETE_ORIGINAL_TRAIN_CACHE_CPU_AUDIT; evidence=outputs/v16_20261108T162135Z/v22/original-summary-collections/2026-11-11T162317.286120+0000/receipt.json
+
+2026-11-11T16:35:29.741325+00:00 — PRE-STEP v22/D-0 repeated-request reconciliation: authority=CODEX_PROMPT_v22 D-0 and sections 5b/5e; duplicate check=committed original analyses, collection receipts, immutable submissions and full git history since 1afc4ef3; account=none, GPU=0. Preserve existing amendments, unrelated dirty files, original jobs and sealed results; no repeated experiment or statistical analysis.
+
+2026-11-11T16:35:30.223498+00:00 — RESULT v22/D-0: full 100-source Phase R and fixed baselines already complete; original 570-source cache PASS; both F0 pilots remain unsubmitted; evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T163529.741579+0000/receipt.json. Continue from matched F0 binding, no prior work replay.

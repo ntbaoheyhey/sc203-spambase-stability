@@ -1,25 +1,25 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T16:23:29.132684+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T16:35:30.256115+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 collect full-cache-r1-v22 verification summaries
-Exact next action: Bind matched F0 budgets only from the passing original full-cache audit and fresh quota; reuse certified sparse predecessor for the remaining blend frontier without rescoring seals.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7a276e7814d21d4b57b0ce1b03adbaff85d07cd9`.
+Phase/step: v22 reconcile repeated request at original F0 launch boundary
+Exact next action: Poll original blend-dev-source-02-v22; capture fresh quota; bind matched F0 pilots from full-cache-r1-v22 PASS, verify private inputs, then first-submit each arm once.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b4f295c720eb00518715c22b9854aa3d7f9e4419`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T162329.132684+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 90.410 GB (90410270720 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T163530.256115+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 90.325 GB (90324656128 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 158 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-02-v22-20261110 / 144430688 | 2026-11-11T15:59:28.361963+00:00 | RUNNING / 2026-11-11T16:21:36.683677+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T16:20:39.765460+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T16:20:36.273176+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-02-v22-20261110 / 144430688 | 2026-11-11T15:59:28.361963+00:00 | RUNNING / 2026-11-11T16:30:57.124271+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T16:30:53.543278+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T16:30:50.592962+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 87862; complete commands and elapsed times are preserved in the evidence file.
+Process PIDs: 86002, 87862; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 10 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710, vanthinhh, annguynvn9205 (additional-account amendments).
