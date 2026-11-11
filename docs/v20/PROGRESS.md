@@ -5385,3 +5385,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T07:11:57.064614+00:00 — PRE-STEP v22 independent DFT F0 evaluator preparation: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
 
 2026-11-11T07:12:29.207776+00:00 — RESULT v22/R original metadata extension-score-4-1: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v22/extension-collections/2026-11-11T071155.525703+0000
+
+2026-11-11T07:13:54.666775+00:00 — PRE-STEP v22/R collect original sealed metadata extension-score-4-2: authority=v22 R.1 and 5e; duplicate check=original COMPLETE identity, absent receipt and collector; account=mnhcutephoomaique, GPU=0. Use already-produced hash-sealed archive, byte-verifying v21 importer, no new remote job or metric; preserve every original member.
+
+2026-11-11T07:14:23.320057+00:00 — RESULT v22/R original metadata extension-score-4-2: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v22/extension-collections/2026-11-11T071354.665495+0000
