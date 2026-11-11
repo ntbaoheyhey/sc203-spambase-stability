@@ -3779,3 +3779,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:50:32.609001+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/phase-r-extension-capacity-v1/extension-render-1-capacity-r1/plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-11T01:50:37.095992+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T015032.609194+0000/result.json
+
+2026-11-11T01:50:58.452407+00:00 — PRE-STEP R/extension GPU submit extension-render-1-capacity-r1: authority=AUTHORIZATION.md v20c registered one-time extension and fix-3; duplicate check=original committed disjoint plan, absent submission/accounting, verified exact input and model receipts; account=lquangnhtt; quota=fresh real quota and conservative reservation checked inside submit_gpu before sole SaveKernel. No FGD training, new audio or metric call.
+
+2026-11-11T01:51:24.511563+00:00 — RESULT R/extension GPU submit extension-render-1-capacity-r1: COMPLETE_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-submit-2026-11-11T015058.452590+0000/result.json

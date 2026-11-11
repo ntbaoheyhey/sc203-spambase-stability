@@ -1,14 +1,14 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T01:50:37.132639+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 private plan input verify lquangnhtt
-Exact next action: Continue original Phase R jobs; finish private cache/bootstrap and unique train-dev baseline bindings without opening FGD gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `2c9af914500e2a878f78460033dfe9eab97d7e0b`.
+Updated UTC: 2026-11-11T01:51:24.551718+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 extension GPU submit 1
+Exact next action: Monitor original extension and baseline jobs; preserve all receipts and collect terminal owners once. Complete registered extension before any FGD training.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `60829b7241070c39b304c97ed1dcb845c03f710a`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T015037.132639+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 146.700 GB (146699833344 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T015124.551718+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 146.624 GB (146623934464 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 79 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 80 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-baseline-score-dev1-part1-20261110 / 144279760 | 2026-11-10T22:34:33.443441+00:00 | COMPLETE / 2026-11-11T01:44:21.065706+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
@@ -22,6 +22,7 @@ All 79 tracked job identities and receipt hashes are in the evidence file; termi
 | lquangnhtt | lquangnhtt/sc203-v20-extension-codec-2-20261110 / 144301969 | 2026-11-11T01:22:48.412137+00:00 | RUNNING / 2026-11-11T01:44:22.997274+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-codec-5-20261110 / 144301164 | 2026-11-11T01:15:29.133823+00:00 | RUNNING / 2026-11-11T01:46:23.725057+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-extension-codec-6-20261110 / 144301619 | 2026-11-11T01:19:46.523570+00:00 | RUNNING / 2026-11-11T01:49:12.173832+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-extension-render-1-capacity-r1-20261110 / 144305207 | 2026-11-11T01:51:13.743652+00:00 | NOT_YET_POLLED / 2026-11-11T01:51:13.743652+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-extension-render-2-20261110 / 144301929 | 2026-11-11T01:22:26.915475+00:00 | RUNNING / 2026-11-11T01:35:56.222073+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-extension-render-4-20261110 / 144300631 | 2026-11-11T01:11:58.961382+00:00 | COMPLETE / 2026-11-11T01:46:27.054035+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-render-5-20261110 / 144301044 | 2026-11-11T01:15:04.344532+00:00 | COMPLETE / 2026-11-11T01:46:29.329164+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
