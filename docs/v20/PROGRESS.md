@@ -7069,3 +7069,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:19:20.596676+00:00 — PRE-STEP v22/matched F0 fresh quota: authority=AUTHORIZATION.md v22 V.4 and sections 5b/5e; duplicate check=read-only explicit-account resource observation, no job or metric intent; account=lquangnhtt; GPU=0. Preserve both unsubmitted arms; verify identity through the SC203 adapter and record actual remaining quota without reserving it.
 
 2026-11-11T16:19:24.218204+00:00 — RESULT v22/matched F0 fresh quota: VERIFIED_FRESH_SC203_GPU_QUOTA; evidence=outputs/v16_20261108T162135Z/v22/f0-quota/2026-11-11T161920.596970+0000/receipt.json
+
+2026-11-11T16:20:02.132764+00:00 — PRE-STEP R/bounded poll full-cache-r1-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T16:20:05.091485+00:00 — RESULT R/bounded poll full-cache-r1-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T162002.132466+0000/result.json; original remote job retained.
