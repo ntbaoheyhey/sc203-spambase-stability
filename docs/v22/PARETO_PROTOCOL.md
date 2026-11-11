@@ -62,3 +62,9 @@ All 33,096 metadata files from the ten original full-dev owners are bound to a b
 ## 2026-11-11T08:30:51.866234+00:00 — expanded private metadata transport
 
 Kaggle expanded the original tar archive into its dataset directory. Private owner/version identity is verified; the full API listing remains incomplete after HTTP 429 and is parked without retry. A new directory adapter requires every original file hash, rejects missing/extra files and symlinks, and preserves unchanged destination bytes and modification times. Six packaged synthetic tests and reuse of all 33,096 local original metadata files pass. The owner-local CPU verifier is prepared; remote byte verification remains pending. Evidence: `outputs/v16_20261108T162135Z/v22/expanded-metadata-preparation-v1/receipt.json`. The original upload, two-file expectation and failed readbacks are retained; no archive is uploaded again and no scientific metric is repeated.
+
+## 2026-11-11T08:59:43.336157+00:00 — complete source ownership locked
+
+All 64 train-dev sources / 448 variants have one whole-source owner, with nine new interior points per variant. The first source is chosen by metadata-only ordering among the metadata account's existing baseline owners. Original X/S endpoints are inherited. The existing serial predecessor-cache rule remains unchanged, including cross-source quantization duplicates. No scientific job is bound or submitted by this plan.
+
+A conservative prospective CPU bound is derived from nine times the entire original one-source baseline workload, doubled, plus setup/finalization. It is not measured blend timing. Mounted setup, explicit private input access and the pinned runtime must pass before launch; the first scored source remains part of full support. Evidence: `outputs/v16_20261108T162135Z/v22/blend-ownership-v1/ownership.json` and `outputs/v16_20261108T162135Z/v22/blend-ownership-v1/prospective-envelope.json`.

@@ -5681,3 +5681,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:57:49.355249+00:00 — PRE-STEP R/bounded live observation extension-score-3-1: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=sirvesta128, GPU=0. Timeout detaches observer only.
 
 2026-11-11T08:58:05.897239+00:00 — RESULT R/bounded live observation extension-score-3-1: {"elapsed_seconds": 10915.864119505, "completed_records": 237, "row": "R7-1628518_deg6"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T085749.355889+0000/result.json
+
+2026-11-11T08:59:43.320200+00:00 — PRE-STEP v22/lock original train-dev blend owners: authority=v22 V change 2 and section 5e; duplicate check=complete original baseline metadata and absent blend ownership/bundles/submissions; account=none, GPU=0. Freeze whole-source coverage and a serial predecessor-cache chain. Use original workload timings only; no new audio, metric, method selection or model call.
+
+2026-11-11T08:59:43.343013+00:00 — RESULT v22/blend complete ownership locked; 64 source owners, 448 variants, 4032 new interior waveforms planned; evidence=outputs/v16_20261108T162135Z/v22/blend-ownership-v1/ownership.json; zero audio or metric calls.
+
+2026-11-11T08:59:44.736454+00:00 — PRE-STEP v22/collect original mounted-metadata certification: authority=v22 V change 2 and 5e; duplicate check=original private CPU submission, absent collection/live collector; account=lquangnhtt/GPU=0. Fetch only four verifier summaries; preserve all 33,096 original local metadata files and avoid their repeat transfer. No new scoring or job.
+
+2026-11-11T08:59:48.377079+00:00 — RESULT v22/original metadata certification: ORIGINAL_VERIFIER_STILL_ACTIVE; evidence=outputs/v16_20261108T162135Z/v22/expanded-metadata-collections/2026-11-11T085944.735626+0000/result.json
