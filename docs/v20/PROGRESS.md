@@ -6147,3 +6147,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:44:08.823894+00:00 — PRE-STEP v22/minimal original-output diagnosis: authority=amendment-1/2, v22 5c/5e; duplicate check=original p04 output and immutable LFS receipt, no local transfer receipt; account=lquangnhtt/GPU=0. Kaggle created diagnostic identity but rejected the ERROR-owner input; preserve that kernel, never resubmit. User-visible size announced: 274926853 bytes. Only the failing original pure-train shard is necessary; no new HF/test audio, model or metrics.
 
 2026-11-11T11:44:11.596138+00:00 — RESULT R/submit train-audio-p19-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T114407.630697+0000/result.json; no retry.
+
+2026-11-11T11:44:34.485082+00:00 — RESULT R/bounded collect-json train-audio-p05-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T114017.770386+0000/result.json; original remote job retained.
+
+2026-11-11T11:44:55.511243+00:00 — RESULT R/bounded collect-json train-audio-p02-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T114016.599017+0000/result.json; original remote job retained.
