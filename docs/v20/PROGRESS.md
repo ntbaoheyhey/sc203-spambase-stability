@@ -5831,3 +5831,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:24:51.561934+00:00 — LOCAL TOOLING REPAIR v22/train cache packaging: resolving the venv Python symlink selected its base interpreter without numpy. Use the absolute venv entry without dereferencing it. Preserve the original failed test log and package; scientific code/data unchanged and no job was submitted.
 
 2026-11-11T10:24:54.145388+00:00 — RESULT v22/F0 first audio owner prepared: 24 synthetic tests PASS, committed pure-train provenance and existing shard ownership preserved; no transfer/model/metric/GPU. Evidence=outputs/v16_20261108T162135Z/v22/train-audio-part21-preparation-v2/receipt.json
+
+2026-11-11T10:25:28.171332+00:00 — PRE-STEP v22/collect original mounted-metadata certification: authority=v22 V change 2 and 5e; duplicate check=original private CPU submission, absent collection/live collector; account=lquangnhtt/GPU=0. Fetch only two verifier summaries; preserve all 33,096 original local metadata files and avoid their repeat transfer. No new scoring or job.
+
+2026-11-11T10:25:30.942791+00:00 — RESULT v22/original metadata certification: ORIGINAL_VERIFIER_STILL_ACTIVE; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-collections/2026-11-11T102528.170351+0000/result.json
