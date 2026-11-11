@@ -7735,3 +7735,31 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:10:58.993052+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/f0-distribution-v1/checkpoint-access-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-11T21:11:04.256535+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T211058.993289+0000/result.json
+
+2026-11-11T21:11:53.169583+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=tietietie/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:11:54.388772+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=tnpham1710/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:11:55.702501+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=aajayagh/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:11:57.000280+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=vientaifjs/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:11:57.021618+00:00 — RESULT v23/F0 recipient probe: tnpham1710 RECIPIENT_PROBE_PARKED; evidence=outputs/v16_20261108T162135Z/v23/f0-recipient-probes/tnpham1710-2026-11-11T211154.352129+0000/receipt.json
+
+2026-11-11T21:11:57.190236+00:00 — RESULT v23/F0 recipient probe: tietietie RECIPIENT_PROBE_PARKED; evidence=outputs/v16_20261108T162135Z/v23/f0-recipient-probes/tietietie-2026-11-11T211153.089281+0000/receipt.json
+
+2026-11-11T21:11:58.268689+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=cementtttt/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:11:59.522516+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=mnhcutephoomaique/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:12:00.838982+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=sirvesta128/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:12:02.218467+00:00 — RESULT v23/F0 recipient probe: cementtttt RECIPIENT_PROBE_PARKED; evidence=outputs/v16_20261108T162135Z/v23/f0-recipient-probes/cementtttt-2026-11-11T211158.223407+0000/receipt.json
+
+2026-11-11T21:12:02.318237+00:00 — RESULT v23/F0 recipient probe: vientaifjs RECIPIENT_PROBE_PARKED; evidence=outputs/v16_20261108T162135Z/v23/f0-recipient-probes/vientaifjs-2026-11-11T211156.962987+0000/receipt.json
+
+2026-11-11T21:12:02.587869+00:00 — RESULT v23/F0 recipient probe: aajayagh RECIPIENT_PROBE_PARKED; evidence=outputs/v16_20261108T162135Z/v23/f0-recipient-probes/aajayagh-2026-11-11T211155.660934+0000/receipt.json
+
+2026-11-11T21:12:04.039777+00:00 — RESULT v23/F0 recipient probe: mnhcutephoomaique RECIPIENT_PROBE_PARKED; evidence=outputs/v16_20261108T162135Z/v23/f0-recipient-probes/mnhcutephoomaique-2026-11-11T211159.477816+0000/receipt.json
+
+2026-11-11T21:12:06.199636+00:00 — RESULT v23/F0 recipient probe: sirvesta128 RECIPIENT_PROBE_PARKED; evidence=outputs/v16_20261108T162135Z/v23/f0-recipient-probes/sirvesta128-2026-11-11T211200.800867+0000/receipt.json
