@@ -5469,3 +5469,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T07:40:19.152056+00:00 — PRE-STEP R/bounded poll bootstrap-dft-execution-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T07:40:22.752513+00:00 — RESULT R/bounded poll bootstrap-dft-execution-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T074019.151320+0000/result.json; original remote job retained.
+
+2026-11-11T07:41:08.404694+00:00 — PRE-STEP v22/fixed blend-frontier implementation: authority=v22 V change 2 and section 5e; duplicate check=prospective protocol only and absent actual blend/analysis owners, no sealed values read; account=none/quota=0 GPU. Synthetic tests of alpha adjacency, coordinate envelopes, endpoint refusal, complete clusters and paired bootstrap; no new scientific metric.
+
+2026-11-11T07:41:08.749335+00:00 — RESULT v22/blend-frontier preparation: 16 synthetic tests PASS; evidence=outputs/v16_20261108T162135Z/v22/blend-frontier-preparation-v1/receipt.json; actual waveform/seal execution still unbound.

@@ -1129,3 +1129,13 @@ The original paired CPU bootstrap completed all 29 tests with no failures/errors
 DFT now has independent guarded CPU render and scoring entry points. They verify original whole-source metadata, mounted audio/latent hashes, final checkpoint, measured session envelope and matching metric runtime before use. DFT decodes EC/C only and receives no X or prompt. Existing Cv metric seals are imported and reused; only the new DFT waveform is scored. Existing output directories refuse replay, and interrupted work retains per-sample intents/results.
 
 All 64 synthetic integration/regression tests pass locally and in the packaged dependency layout. A unique CPU-only runtime owner is prepared; no scientific metric, real audio or GPU was used. Evidence `outputs/v16_20261108T162135Z/v22/dft-execution-preparation-v2/receipt.json`. The changed shared asset preflight remains covered by the original FGD regression tests; previously archived bundles are untouched. Pinned runtime certification of this new code is still pending, and neither scientific training gate is open.
+
+## 2026-11-11T07:41:08.747540+00:00 — synthetic blend and complete-source analysis prepared
+
+The fixed grid retains alpha adjacency when Mel-SSIM is nonmonotone. Every matching segment is reported; coordinate-wise best PQ/ViSQOL and lowest KL x 1000 may come from different segments and are explicitly not one attainable waveform. Flat matching segments retain both endpoints. Out-of-range arms are not extrapolated.
+
+The report requires all 64 dev or 32 select sources, seven variants each, with no mixed split or role. It averages variants within source and resamples whole sources with identical draws across every alpha and arm (10,000 draws, seed 20261111). Unbracketed draws remain missing; any conditional intervals are labelled with their counts. This is descriptive reporting and creates no gate or method switch.
+
+Interior blends are fixed float64 arithmetic on decoded original PCM16 X/S, followed by the existing PCM16 export convention. Endpoint indices refuse rendering and require reuse of original sealed X/S. For F0 arms, reuse the already-sealed cheap/ViSQOL requests and collect their KL values; any missing PQ request must have one separate owner rather than repeat the gate scores. Actual waveform/seal binding, pinned CPU worker, runtime check, timings and scientific reporting remain pending.
+
+Synthetic checks: 16 PASS. Evidence `outputs/v16_20261108T162135Z/v22/blend-frontier-preparation-v1/receipt.json`. No real audio or scientific values were analyzed.
