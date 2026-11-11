@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T05:22:39.017298+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 bounded poll extension-score-5-1
+Updated UTC: 2026-11-11T05:23:04.039575+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 bounded poll extension-score-2-1
 Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `78fec6a4bcd55c87142c3d530e4cd196bf6f5fb0`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `e2c2bf2fd5a482317afcfd1a799a67692d2716ac`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T052239.017298+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 111.443 GB (111443156992 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T052304.039575+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 111.443 GB (111442554880 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 95 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
