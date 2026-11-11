@@ -4207,3 +4207,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T03:10:28.311780+00:00 — RESULT R/bounded collect-json extension-codec-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T031025.517779+0000/result.json; original remote job retained.
 
 2026-11-11T03:10:48.828754+00:00 — RESULT R/bounded collect-json extension-codec-4-capacity-r1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T031024.160286+0000/result.json; original remote job retained.
+
+2026-11-11T03:11:14.581937+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev4-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T03:11:43.457827+00:00 — PRE-STEP v22/R bind extension-score-4-1: authority=AUTHORIZATION.md v22 Phase R; duplicate check=committed 12-owner source plan, original full collection hashes, absent bundle/intent; account=mnhcutephoomaique, CPU/GPU=0. Same metric implementation/runtime; no scoring during packaging.
+
+2026-11-11T03:11:43.488636+00:00 — RESULT v22/R bound extension-score-4-1 with original input hashes and sealed metadata export; evidence=outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-4-1/distribution.json
