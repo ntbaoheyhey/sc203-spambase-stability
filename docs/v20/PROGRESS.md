@@ -7129,3 +7129,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:44:18.787994+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/paired-f0-private-access-v1/access-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-11T16:45:57.815313+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T164418.788221+0000/result.json
+
+2026-11-11T16:46:26.534049+00:00 — PRE-STEP v22/full-length CPU evaluation profile preparation: authority=v22 F0 and sections 5b/5e; duplicate check=no eval-profile owner in registry or prepared bundle, original 64-test rendering certification reused; account=none/GPU=0. Extend the existing unsubmitted synthetic profile worker; pin exact decoder/runtime modules and original private model dataset, with no real audio, training, scientific metric or download.
+
+2026-11-11T16:46:33.318465+00:00 — PRE-STEP v22/bind first full-length CPU evaluation profile: authority=v22 F0/5e; duplicate check=absent immutable owner and registry identity, original 64-test certification reused; account=lquangnhtt, CPU only/GPU=0. Pin original model and exact rendering code; synthetic arrays only, no scientific data, optimizer step, metric or checkpoint selection.
+
+2026-11-11T16:46:48.015717+00:00 — PRE-STEP v22/FGD oracle first submission: authority=v22 sections 2/V.4; duplicate check=immutable matched bundles, no arm intent/identity/reservation or registry ref; account=lquangnhtt; quota=fresh live API check inside original submit_gpu. Complete 570-source cache and same original runtime/data/sigma/capacity/loss/steps verified; cumulative arm cap <=8 T4-hours including profile and reservation margin. No quality gate is implied.
+
+2026-11-11T16:46:56.168572+00:00 — RESULT v22/FGD oracle first submission: SUBMITTED_VERIFIED_PRIVATE_T4; evidence=outputs/v16_20261108T162135Z/v22/paired-f0-first-submissions/fgd-2026-11-11T164648.015056+0000/receipt.json
+
+2026-11-11T16:47:05.751701+00:00 — LOCAL TOOL REPAIR v22/CPU profile packaging: resolving the venv interpreter symlink selected base Python and the isolated import failed before any remote job or model call. Preserve v1 package/log; use the original absolute venv path and prepare v2, with numerical modules unchanged.
