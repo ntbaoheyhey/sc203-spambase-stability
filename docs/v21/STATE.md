@@ -1,18 +1,18 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T14:36:12.506352+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 reconcile full-cache and original blend boundary
-Exact next action: Complete original EC collections; finish existing private grants and recipient readback; bind and submit the sole full-cache CPU audit; prepare paired measured budgets. F0 not launched.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0df779c55a43d4e9e5fbdf0ef2dad43f5eec3925`.
+Updated UTC: 2026-11-11T14:38:15.337156+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 verify full-cache launch access
+Exact next action: Collect full-train-cache-v22 once and bind matched F0 budgets from actual full-cache timings; diagnose sparse blend bootstrap separately. No F0 training before complete feasibility.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `243c82df0509ddba51dcdfe4fcb580d9ae0472a1`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T143612.506352+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 97.159 GB (97158823936 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T143815.337156+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 97.060 GB (97060085760 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 154 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-sparse-check-v22-20261110 / 144416806 | 2026-11-11T14:29:43.095314+00:00 | ERROR / 2026-11-11T14:31:55.510933+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T14:28:49.304087+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-blend-sparse-check-v22-20261110 / 144416806 | 2026-11-11T14:29:43.095314+00:00 | ERROR / 2026-11-11T14:36:49.773503+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T14:36:49.786038+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T14:28:47.626115+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.

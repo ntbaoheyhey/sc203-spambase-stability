@@ -6901,3 +6901,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:36:09.702889+00:00 — PRE-STEP v22/full-cache boundary re-entry: authority=AUTHORIZATION.md v22, fix-1/fix-3 and sections 5b/5e; duplicate check=original committed job identities, original collector receipts and active processes; account=none/GPU=0. Preserve the running finite access plan, original EC owners, seals and existing amendments. Reconcile metadata only.
 
 2026-11-11T14:36:12.475447+00:00 — RESULT v22/full-cache boundary reconciled: EC collected=570/570, first blend collection verified; evidence=outputs/v16_20261108T162135Z/v22/full-cache-reentry/2026-11-11T143612.440037+0000/receipt.json
+
+2026-11-11T14:36:46.271259+00:00 — PRE-STEP R/bounded collect-json blend-sparse-check-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T14:38:15.299899+00:00 — PRE-STEP v22/full-cache verified private binding: authority=v22 section 2, amendment-2, sections 5b/5e; duplicate check=absent sole submission intent/ref and 42 original COMPLETE owner receipts; account=lquangnhtt CPU/GPU=0. Recipient listing pins PASS and datasets/runtime equal the passing original CPU I/O job. No encoding, metric, audio download or training.
+
+2026-11-11T14:38:15.300625+00:00 — RESULT v22/full-cache private launch binding PASS; evidence=outputs/v16_20261108T162135Z/v20b/full-train-cache-v22/launch-access-binding.json
