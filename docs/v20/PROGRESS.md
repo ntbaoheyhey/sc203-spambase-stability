@@ -6927,3 +6927,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:43:31.043828+00:00 — PRE-STEP v22/local sparse recovery checkpoint repair: authority=fix-1; duplicate check=only prepared unsubmitted recovery and captured staged blob hashes; account=none/GPU=0. Exact upstream snapshots contain pre-existing whitespace. Preserve bytes and allow whitespace only for three exact snapshot paths; no remote recovery or metric.
 
 2026-11-11T14:43:31.046475+00:00 — RESULT v22/local checkpoint repaired preserving all pinned source and staged bytes; evidence=outputs/v16_20261108T162135Z/v22/sparse-recovery-checkpoint-repair-v1/receipt.json
+
+2026-11-11T14:44:20.643611+00:00 — PRE-STEP R/submit blend-sparse-r1-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-sparse-r1-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T14:44:31.055101+00:00 — RESULT R/submit blend-sparse-r1-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T144420.643965+0000/result.json; no retry.
