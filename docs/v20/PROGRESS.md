@@ -6915,3 +6915,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:40:59.131424+00:00 — PRE-STEP v22/sparse bootstrap diagnosed recovery: authority=v22 section 5c pre-metric infrastructure recovery and 5e; duplicate check=original ERROR identity preserved, first recovery absent, active original collector retained; account=lquangnhtt CPU/GPU=0. Original log proves KeyError account after successful pinned bootstrap. Preserve all numerical/seal code and bind the actual target_account schema, with actual receipt regression checks before any new submission.
 
 2026-11-11T14:41:01.742613+00:00 — RESULT R/bounded collect-json blend-sparse-check-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T143646.270881+0000/result.json; original remote job retained.
+
+2026-11-11T14:41:54.006814+00:00 — PRE-STEP v22/sparse bootstrap diagnosed recovery: authority=v22 section 5c pre-metric infrastructure recovery and 5e; duplicate check=original ERROR identity preserved, first recovery absent, active original collector retained; account=lquangnhtt CPU/GPU=0. Original log proves KeyError account after successful pinned bootstrap. Preserve all numerical/seal code and bind the actual target_account schema, with actual receipt regression checks before any new submission.
+
+2026-11-11T14:41:54.190351+00:00 — RESULT v22/sparse bootstrap recovery prepared; four actual-schema checks PASS; evidence=outputs/v16_20261108T162135Z/v22/blend-sparse-bootstrap-recovery-v2/receipt.json
+
+2026-11-11T14:42:29.041815+00:00 — PRE-STEP v22/full-cache HTTP400 identity diagnosis: authority=v22 sections 5b/5c/5e; duplicate check=single original HTTP400 intent, no returned identity, no recovery; account=lquangnhtt/GPU=0. Wait for the original metadata collector account lock, then inspect exact identity and own SC203 inventory only. Never resubmit an ambiguous request.
+
+2026-11-11T14:42:33.136820+00:00 — RESULT v22/full-cache submit identity diagnosis: PARKED_AMBIGUOUS_SUBMISSION; evidence=outputs/v16_20261108T162135Z/v22/full-cache-submit-diagnosis-v1/receipt.json
+
+2026-11-11T14:43:31.043828+00:00 — PRE-STEP v22/local sparse recovery checkpoint repair: authority=fix-1; duplicate check=only prepared unsubmitted recovery and captured staged blob hashes; account=none/GPU=0. Exact upstream snapshots contain pre-existing whitespace. Preserve bytes and allow whitespace only for three exact snapshot paths; no remote recovery or metric.
+
+2026-11-11T14:43:31.046475+00:00 — RESULT v22/local checkpoint repaired preserving all pinned source and staged bytes; evidence=outputs/v16_20261108T162135Z/v22/sparse-recovery-checkpoint-repair-v1/receipt.json

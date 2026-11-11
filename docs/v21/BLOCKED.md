@@ -547,3 +547,19 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original; zero recoveries submitted.
 - Next alternative: one separately named owner-bound recovery, 31 local tests PASS, same runtime/data/model pins and CPU limit.
 - User decision: none under the allowed pre-metric recovery; no integrity or scientific gate waiver.
+
+## 2026-11-11T14:41:54.190111+00:00 — sparse blend bootstrap schema diagnosis
+
+- Item: original CPU certification ERROR after successful offline bootstrap, before metadata reconstruction or metrics.
+- Evidence: `outputs/v16_20261108T162135Z/v22/blend-sparse-bootstrap-recovery-v2/receipt.json`, preserved original traceback and runtime receipt.
+- Attempts: one original; zero recoveries submitted.
+- Next alternative: unique CPU recovery using target_account; actual receipt passes and three altered receipt cases fail; original twelve sparse-seal tests remain.
+- User decision: none within the pre-metric recovery scope; no numerical, runtime, data or gate change.
+
+## 2026-11-11T14:42:33.136474+00:00 — full-cache first submission rejected
+
+- Item: HTTP400 before identity; PARKED_AMBIGUOUS_SUBMISSION.
+- Evidence: `outputs/v16_20261108T162135Z/v22/full-cache-submit-diagnosis-v1/receipt.json` and original submit transport.
+- Attempts: one original; zero recoveries; no model, metric or GPU.
+- Next alternative: after proven absence, use a separate smaller bundle that stages unchanged result JSON from original hash-verified owner mounts; preserve all 42 input identities. Capture sanitized error body on any later rejection.
+- User decision: none for allowed infrastructure recovery; unresolved identity forbids any recovery.

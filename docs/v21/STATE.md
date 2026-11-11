@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T14:41:01.780548+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 bounded collect-json blend-sparse-check-v22
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d30851077ee27180f8aa29b1e3ce97c03c6ae914`.
+Updated UTC: 2026-11-11T14:43:31.086841+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 preserve sparse recovery source checkpoint
+Exact next action: Submit unique sparse runtime recovery; inspect full-cache rejection evidence and prepare a smaller original-owner transport only after proven absence.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f8a2a5ae798af811f306796ed05fa6cef8192a02`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T144101.780548+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 97.074 GB (97073823744 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T144331.086841+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 96.456 GB (96455602176 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 154 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
