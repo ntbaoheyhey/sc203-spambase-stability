@@ -6053,3 +6053,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:14:21.886307+00:00 — RESULT v22/inherited continuation reconciled: original Phase R and collector hashes PASS; amendments unchanged; EC recovery blocked before HTTP only; live dispatcher and p03 collector preserved. Evidence=outputs/v16_20261108T162135Z/v22/resume-after-packaging/2026-11-11T111420.318250+0000/receipt.json
 
 2026-11-11T11:14:25.378727+00:00 — RESULT R/submit train-audio-p13-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T111421.435861+0000/result.json; no retry.
+
+2026-11-11T11:14:51.953033+00:00 — RESULT R/bounded collect-json train-audio-p03-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T111010.012377+0000/result.json; original remote job retained.
