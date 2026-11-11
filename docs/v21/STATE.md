@@ -1,16 +1,17 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T17:51:10.878883+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 certify original F0 runtime and reconcile Pareto inputs
-Exact next action: Submit the unique third Pareto owner; prepare F0 mounted evaluation without opening F1/F2.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `963c635a0263440c4676da559fce427ccd46da76`.
+Updated UTC: 2026-11-11T17:52:00.523875+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R submit blend-dev-source-03-v22
+Exact next action: Monitor original FGD/DFT pilots and third Pareto owner; prepare CPU evaluation mounted setup using the collected 98-test certification. No F1/F2 until independent gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8e1b90b87638115e63451af37b313e65aff9a284`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T175110.878883+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 89.958 GB (89957888000 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T175200.523875+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 89.955 GB (89954881536 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 163 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 164 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
+| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-03-v22-20261110 / 144448820 | 2026-11-11T17:51:56.090499+00:00 | NOT_YET_POLLED / 2026-11-11T17:51:56.090499+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T17:49:34.197758+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T17:42:30.632600+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-dft-f0-oracle-v22-20261110 / 144438697 | 2026-11-11T16:48:09.185643+00:00 | RUNNING / 2026-11-11T17:49:35.796611+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
