@@ -4529,3 +4529,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T04:31:45.245088+00:00 — RESULT R/bounded poll extension-score-6-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T043143.397115+0000/result.json; original remote job retained.
 
 2026-11-11T04:32:55.286109+00:00 — RESULT 5e/final baseline report: complete support, immutable original scores only; evidence=outputs/v16_20261108T162135Z/v21/baseline-final-v1; metric_calls=0/GPU=0.
+
+2026-11-11T04:35:19.687870+00:00 — PRE-STEP v22/resume after user interruption: authority=AUTHORIZATION.md single v22 entry and latest identical v22 prompt; duplicate check=original submissions, collection hashes and live collectors; account=none, quota=0 GPU. Preserve all remote jobs and original collectors; no repeated amendment.
+
+2026-11-11T04:35:21.670834+00:00 — RESULT v22/continuation after interruption: original collections verified, collector retained, repeated prompt identical; evidence=outputs/v16_20261108T162135Z/v22/resume/2026-11-11T043519.687497+0000/receipt.json
+
+2026-11-11T04:35:47.295396+00:00 — RESULT v22/render3 private transfer upload: CREATED_PRIVATE_PENDING_VERIFICATION; evidence=outputs/v16_20261108T162135Z/v22/render3-private-transfer-v1/operations/upload-2026-11-11T043138.690875+0000/result.json
+
+2026-11-11T04:36:01.304388+00:00 — PRE-STEP v22/local checkpoint reconciliation: authority=AUTHORIZATION.md fix-1 and single v22 entry; duplicate check=inherited baseline report intent/result and staged paths, original remote collectors untouched; account=none/quota=0 GPU. Preserve staged bytes before exact-path index repair; no scientific step replay.
+
+2026-11-11T04:36:01.888072+00:00 — RESULT v22/local checkpoint reconciliation: preserved baseline report and interrupted re-entry receipts; no remote replay; evidence=outputs/v16_20261108T162135Z/v22/checkpoint-recovery/2026-11-11T043601.303918+0000/receipt.json
