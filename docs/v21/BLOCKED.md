@@ -249,3 +249,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one rejected request; no retry or kernel created.
 - Next alternative: preserve reservation and original request, run unique CPU/other-account owners; revisit this partition only with a distinct reconciled operation and verified capacity.
 - User decision: none for allowed alternatives; all FGD and provenance gates remain.
+
+## 2026-11-11T01:08:12.194574+00:00 — extension dataset verify parked
+
+- Item: RemoteStop for sirvesta128.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T010807.367811+0000/result.json`.
+- Attempts: one operation, no job/download or metric.
+- Next alternative: diagnose exact error; wait for original account collector or use verified independent owner.
+- User decision: none for approved private six-account access; no public sharing or integrity waiver.
