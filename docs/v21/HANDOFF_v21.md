@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T01:07:47.747669+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T01:08:08.538420+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 bounded collect-json extension-audio-4
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `a5cd34a23ebfdc4ba5fcf9444fda1698ecff65a9`.
+Phase/step: v21 skip proven rejected identities in read-only observers
+Exact next action: Continue unique extension owners and original baseline collection; never duplicate or resubmit an existing remote job.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ba129d430e6bff7d779363864af1b50245a0e561`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T010747.747669+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 147.505 GB (147504951296 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T010808.538420+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 147.504 GB (147503984640 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 71 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -22,12 +22,12 @@ All 71 tracked job identities and receipt hashes are in the evidence file; termi
 | aajayagh | aajayagh/sc203-v20-baseline-score-dev4-part1-20261110 / 144284402 | 2026-11-10T23:14:04.981712+00:00 | RUNNING / 2026-11-11T01:04:20.538337+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev4-part2-20261110 / 144284519 | 2026-11-10T23:15:17.813457+00:00 | RUNNING / 2026-11-11T01:05:48.106885+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T01:04:25.827953+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| vientaifjs | vientaifjs/sc203-v20-extension-audio-5-20261110 / 144298557 | 2026-11-11T00:57:58.257725+00:00 | COMPLETE / 2026-11-11T01:04:30.121355+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
+| vientaifjs | vientaifjs/sc203-v20-extension-audio-5-20261110 / 144298557 | 2026-11-11T00:57:58.257725+00:00 | COMPLETE / 2026-11-11T01:08:10.979560+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-extension-audio-6-20261110 / 144298663 | 2026-11-11T00:59:02.825416+00:00 | COMPLETE / 2026-11-11T01:04:32.427647+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-extension-codec-1-20261110 / 144299942 | 2026-11-11T01:06:47.595832+00:00 | NOT_YET_POLLED / 2026-11-11T01:06:47.595832+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 39216, 39815, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
+Process PIDs: 39815, 39895, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.

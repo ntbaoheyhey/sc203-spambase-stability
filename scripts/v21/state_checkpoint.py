@@ -68,6 +68,13 @@ def main():
             if rejected['rejected_folder'] == str(folder):
                 assert rejected['status'] == 'REJECTED_REQUEST_HAS_NO_CREATED_KERNEL_IN_COMPLETE_OWNER_LIST'
                 status = dict(status='REJECTED_NO_JOB', utc=rejected['utc'])
+        if (folder/'rejected-no-job.json').exists():
+            rejected=read(folder/'rejected-no-job.json')
+            assert rejected['status']=='REJECTED_NO_JOB'
+            assert sha(files['submission.json'])==rejected['original_submission']['sha256']
+            assert not saved['ref'] and not saved['kernel_id']
+            saved=dict(ref=spec['ref'],kernel_id='UNASSIGNED')
+            status=dict(status='REJECTED_NO_JOB',utc=rejected['utc'])
         receipt = folder / 'metadata-collection.json'
         collection = None
         if receipt.exists():
@@ -142,7 +149,7 @@ def main():
         '| Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |',
         '|---|---|---|---|---|---|',
     ]
-    pending = [j for j in jobs if j['collection'] is None or j['status'] not in ('COMPLETE','ERROR','CANCELLED','REJECTED_NO_JOB')]
+    pending = [j for j in jobs if j['status'] != 'REJECTED_NO_JOB' and (j['collection'] is None or j['status'] not in ('COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED'))]
     display_jobs = jobs if len(jobs) <= 18 else pending
     for j in display_jobs:
         c = j['collection']

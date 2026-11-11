@@ -74,6 +74,15 @@ def submit(folder, spec):
 def poll(folder,spec,collect,metadata_only=False):
     # Kaggle derives a new kernel slug from its title, even with slug supplied.
     saved=json.loads((folder/'submission.json').read_text())
+    rejected_path=folder/'rejected-no-job.json'
+    if rejected_path.exists():
+        rejection=json.loads(rejected_path.read_text())
+        assert rejection['status']=='REJECTED_NO_JOB'
+        assert not saved['ref'] and saved['kernel_id']==0 and saved['version']==0
+        assert artifact(folder/'submission.json')==rejection['original_submission']
+        assert rejection['ref']==spec['ref']
+        print(json.dumps(dict(utc=now(),ref=spec['ref'],status='REJECTED_NO_JOB',remote_calls=0)),flush=True)
+        return
     spec=dict(spec,ref=saved['ref'].removeprefix('/code/'))
     assert spec['ref'].startswith(spec['account']+'/')
     dest=folder/'polls'/now().replace(':',''); dest.mkdir(parents=True)
@@ -100,6 +109,11 @@ def poll(folder,spec,collect,metadata_only=False):
                     continue
                 previous = json.loads((peer/'latest-status.json').read_text()) if (peer/'latest-status.json').exists() else {}
                 if previous.get('status') in ('COMPLETE','ERROR','CANCELLED'):
+                    continue
+                if (peer/'rejected-no-job.json').exists():
+                    rejection=json.loads((peer/'rejected-no-job.json').read_text())
+                    assert rejection['status']=='REJECTED_NO_JOB'
+                    assert artifact(peer/'submission.json')==rejection['original_submission']
                     continue
                 identity = json.loads((peer/'submission.json').read_text())['ref'].removeprefix('/code/')
                 session.operation = 'v21_serialized_status_during_collection'
