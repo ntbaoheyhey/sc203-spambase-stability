@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T00:50:50.296911+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T00:53:00.888605+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 bounded poll baseline-score-dev3-part1
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0b461e52aefedf3267d03cb4e999ca4ceb7b064a`.
+Phase/step: v21 reconcile continuation before registered extension
+Exact next action: Verify and submit only the six unsubmitted extension-audio owners; preserve active original baseline collector.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7d46a6aa90ac715ec293636318dbc91d6953002b`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T005050.296911+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 147.605 GB (147605155840 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T005300.888605+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 147.601 GB (147600728064 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 63 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -16,17 +16,17 @@ All 63 tracked job identities and receipt hashes are in the evidence file; termi
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-baseline-score-dev1-part1-20261110 / 144279760 | 2026-11-10T22:34:33.443441+00:00 | RUNNING / 2026-11-11T00:49:46.919412+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-baseline-score-dev1-part2-20261110 / 144278474 | 2026-11-10T22:22:59.467107+00:00 | RUNNING / 2026-11-11T00:49:57.307891+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-baseline-score-dev2-part1-20261110 / 144279414 | 2026-11-10T22:30:47.655960+00:00 | RUNNING / 2026-11-11T00:50:29.276393+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev2-part2-20261110 / 144279495 | 2026-11-10T22:31:41.985441+00:00 | RUNNING / 2026-11-11T00:48:24.020128+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev2-part2-20261110 / 144279495 | 2026-11-10T22:31:41.985441+00:00 | RUNNING / 2026-11-11T00:51:26.327545+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-baseline-score-dev3-part1-20261110 / 144279546 | 2026-11-10T22:32:26.043833+00:00 | RUNNING / 2026-11-11T00:50:50.211315+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-baseline-score-dev3-part2-20261110 / 144278362 | 2026-11-10T22:22:02.418248+00:00 | RUNNING / 2026-11-11T00:50:17.231553+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev3-part3-20261110 / 144279665 | 2026-11-10T22:33:33.085473+00:00 | COMPLETE / 2026-11-11T00:39:18.484355+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-baseline-score-dev4-part1-20261110 / 144284402 | 2026-11-10T23:14:04.981712+00:00 | RUNNING / 2026-11-11T00:48:46.872613+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev4-part2-20261110 / 144284519 | 2026-11-10T23:15:17.813457+00:00 | RUNNING / 2026-11-11T00:48:25.003022+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev4-part2-20261110 / 144284519 | 2026-11-10T23:15:17.813457+00:00 | RUNNING / 2026-11-11T00:51:26.799519+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T00:49:25.360474+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-codec-score-dev-1-4part-2-20261110-dns-recovery / UNASSIGNED | 2026-11-10T18:10:13.076836+00:00 | REJECTED_NO_JOB / 2026-11-10T18:12:14.374389+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 32457, 32574, 35363, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
+Process PIDs: 32457, 32574, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.

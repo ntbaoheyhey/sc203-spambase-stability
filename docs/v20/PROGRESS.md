@@ -3349,3 +3349,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:50:47.631118+00:00 — PRE-STEP R/bounded poll baseline-score-dev3-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T00:50:50.259350+00:00 — RESULT R/bounded poll baseline-score-dev3-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T005047.630819+0000/result.json; original remote job retained.
+
+2026-11-11T00:52:59.900775+00:00 — PRE-STEP 5e/receipt-backed continuation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=exact-once headings, original collector receipt, committed extension plan and original running processes; account=none/GPU=0. No remote job, recollection, watcher restart or scientific rerun.
+
+2026-11-11T00:53:00.857872+00:00 — RESULT 5e/continuation reconciled: original collector hashes verified, both fix entries exact-once, completed forty-source reports preserved; registered extension is next, FGD remains closed. Evidence=outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-11T005300.851202+0000/receipt.json

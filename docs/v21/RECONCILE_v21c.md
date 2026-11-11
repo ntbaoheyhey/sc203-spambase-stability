@@ -195,3 +195,25 @@ Three read-only observer attempts collided with the status-only watcher at the l
 ## 2026-11-10T23:27:48.592719+00:00 — overnight continuation reconciliation
 
 Both amendment entries remain exactly once in AUTHORIZATION and STATE. The original collector13589 result and all 8797 recorded file hashes pass; no second collector or watcher restart was launched. Current original job identities and saved statuses, live collectors, disk and HEAD are recorded in `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-10T232748.256422+0000/evidence.json`. No partial group statistics, inference or metric request occurred.
+
+## 2026-11-11T00:53:00.851290+00:00 — continuation from forty-source report
+
+Both requested fix entries remain exactly once. Collector 13589 finished; its original collection receipt and all file hashes were verified without recollection. The once-only watcher restart and dev1-part2 DNS diagnosis/recovery are already recorded and are not repeated. The current status-only watcher and original baseline collector are preserved.
+
+| Step | Status | Evidence |
+|---|---|---|
+| analysis.json | DONE (scoped artifact; training gates unchanged) | `outputs/v16_20261108T162135Z/v21/phase-r-final-v1/analysis.json` SHA256 `87fdaf7ec50385cb66584f376b700c53d4f960c3803dbc078c010f0067eab334` |
+| audit.json | DONE (scoped artifact; training gates unchanged) | `outputs/v16_20261108T162135Z/v21/phase-r-extension-v1/audit.json` SHA256 `53721f11e30abdef1135bf4ff3877c3f57881406d9b0cf076bffe3d38a539864` |
+| distribution.json | IN PROGRESS (prepared; recipient access/submission remains) | `outputs/v16_20261108T162135Z/v21/phase-r-extension-cache-v1/distribution.json` SHA256 `37f8bc696635828e62b8fa297183bdb99d7d3cbd3342ccf8f19bd43e07ac9ff8` |
+| diagnosis.json | DONE (scoped artifact; training gates unchanged) | `outputs/v16_20261108T162135Z/v21/fix-1/dev1-dns-diagnosis/diagnosis.json` SHA256 `e3a53857433ff523c7b33f64854ea90f20044f7781b7784a3f1426caec055ade` |
+| restart.json | DONE (scoped artifact; training gates unchanged) | `outputs/v16_20261108T162135Z/v21/fix-1/watcher-restart/restart.json` SHA256 `9f0ae55e6ca059a04225a75070c68b652cef2e13fbab4b0869985dff7af35e0b` |
+| restart.json | DONE (scoped artifact; training gates unchanged) | `outputs/v16_20261108T162135Z/v21/fix-3/watcher/restart.json` SHA256 `f0a4c2bf12488dd4161e82eefadf142bb98ffd3869a7e65c115e16e1f4e68ced` |
+| FGD_DESIGN.md | DONE (scoped artifact; training gates unchanged) | `docs/v21/FGD_DESIGN.md` SHA256 `28780edd744bf621deec605cd4ecac7dd6db4c80156a29bd9b5abf0f2d44afae` |
+| FGD_NOVELTY.md | DONE (scoped artifact; training gates unchanged) | `docs/v21/FGD_NOVELTY.md` SHA256 `3969bf1c6bb63227471faaee961dc550373470e85746e3768f6e118060c3d975` |
+| RESEARCH_REDTEAM_FGD.md | DONE (scoped artifact; training gates unchanged) | `docs/v21/RESEARCH_REDTEAM_FGD.md` SHA256 `39b475c162d0126386e35c3635382c3bdc9da031de7fb377b6d2d6b3b10b1247` |
+| RESEARCH_ALTERNATIVES.md | DONE (scoped artifact; training gates unchanged) | `docs/v21/RESEARCH_ALTERNATIVES.md` SHA256 `557836b87a7f3b7b4d5b4207ed52153e8f70b6fae865af02b51d3a1f3d37b37b` |
+| REPORT_v21.md | DONE (scoped artifact; training gates unchanged) | `docs/v21/REPORT_v21.md` SHA256 `e0e278da9599edb27c15365e0ebe5d57026e6f173f1f02a9686ecbab6d2cd029` |
+| PAPER_OUTLINE.md | DONE (scoped artifact; training gates unchanged) | `docs/v21/PAPER_OUTLINE.md` SHA256 `a534d1b97bbd2bd774a8cbb48426b19b8e70763d453b22fb9c94e486971e232a` |
+| RELATED_WORK.md | DONE (scoped artifact; training gates unchanged) | `docs/v21/RELATED_WORK.md` SHA256 `f6bb705da950e049873c110f083c69adb619285705c5847b98ac49bfaa99b871` |
+
+The completed 40-source audit/analysis requires the single registered extension, already frozen at 60 additional source-disjoint train sources. F0/F1/F2 remain NOT STARTED and gated. Resume unique cache-only CPU owners from their committed distribution plan. Receipt: `outputs/v16_20261108T162135Z/v21/continuation-reconcile/2026-11-11T005300.851202+0000/receipt.json`.
