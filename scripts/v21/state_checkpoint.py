@@ -51,7 +51,7 @@ def main():
     names = ['codec-generate-1'] + ['ablation-score-2-' + str(i) for i in range(1, 5)]
     for p in sorted(base.glob('*/submission-intent.json')):
         if p.parent.name.startswith(('codec-score-dev-', 'codec-score-run1400',
-                                     'ablation-score-1-', 'codec-comparison-score', 'bootstrap-', 'codec-dev1p2', 'fgd-audio-', 'baseline-gen-', 'baseline-score-', 'metric-cache-export', 'codec-metadata-', 'ablation-metadata-', 'extension-')):
+                                     'ablation-score-1-', 'codec-comparison-score', 'bootstrap-', 'codec-dev1p2', 'fgd-audio-', 'baseline-gen-', 'baseline-score-', 'metric-cache-export', 'codec-metadata-', 'ablation-metadata-', 'extension-', 'binary-evidence-', 'train-audio-', 'train-ec-', 'blend-', 'f0-profile-')):
             if p.parent.name not in names:
                 names.append(p.parent.name)
     jobs = []
@@ -76,6 +76,8 @@ def main():
             saved=dict(ref=spec['ref'],kernel_id='UNASSIGNED')
             status=dict(status='REJECTED_NO_JOB',utc=rejected['utc'])
         receipt = folder / 'metadata-collection.json'
+        if not receipt.exists() and (folder/'summary-collection.json').exists():
+            receipt = folder/'summary-collection.json'
         collection = None
         if receipt.exists():
             value = read(receipt)

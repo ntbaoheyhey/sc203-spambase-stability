@@ -5861,3 +5861,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:35:35.996729+00:00 — PRE-STEP v22/local blend binding checkpoint repair: authority=fix-1; duplicate check=only the just-prepared unsubmitted bundle and its exact staged paths; account=none/GPU=0. Pinned upstream metric/bootstrap whitespace triggered diff-check. Preserve every original source byte and staged blob; scope whitespace attributes to three exact immutable snapshot paths, without changing numerical code or its hash.
 
 2026-11-11T10:35:35.997457+00:00 — RESULT v22/blend binding local publication repaired; all original source hashes unchanged; evidence=outputs/v16_20261108T162135Z/v22/blend-binding-checkpoint-repair-v1/receipt.json
+
+2026-11-11T10:36:46.391900+00:00 — PRE-STEP v22/live state coverage: authority=section 5b; duplicate check=existing registered submission intents only, no remote action; account=none/GPU=0. The inherited prefix filter omitted new binary/train/blend names. Extend the current owner families and accept original summary-only collection receipts; no historical evidence is altered.
