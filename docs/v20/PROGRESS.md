@@ -3201,3 +3201,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:33:17.202044+00:00 — RESULT R/metadata archive operation: PARKED_METADATA_IMPORT_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/imports/2026-11-11T003317.062760+0000/result.json
 
 2026-11-11T00:33:18.751491+00:00 — RESULT R/poll baseline-score-dev3-part3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T003315.739967+0000/result.json; no retry.
+
+2026-11-11T00:33:48.199930+00:00 — PRE-STEP 5e local observer lock repair and original metadata import continuation: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-11T00:34:03.534157+00:00 — PRE-STEP R/local metadata-observer repair: authority=AUTHORIZATION.md fix-1/fix-3; diagnosed local BlockingIOError before authentication/transfer, not a remote or integrity failure; bounded 45-second account mutex wait, no remote retry or new job; original byte-verifying importer is unchanged.
+
+2026-11-11T00:34:04.850828+00:00 — PRE-STEP R/collect original metadata archives: authority=Phase R original collection and AUTHORIZATION.md fix-3; duplicate check=one terminal transfer, absent original receipts, no active original collectors, exact source version/result/listing pins; account=aajayagh, CPU/GPU=0. Download metadata only, verify archives and all members before writes; zero metric/model/audio calls.
+
+2026-11-11T00:34:13.512652+00:00 — RESULT R/original metadata import codec-score-run1400-4part-3: 10583 exact file hashes PASS; original metric identity retained; evidence=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-3/metadata-collection.json
