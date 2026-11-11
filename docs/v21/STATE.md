@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T19:40:01.886173+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 poll original F0 and sampler owners
-Exact next action: Collect original terminal sampler and paired CPU checkpoints once; diagnose W.1 before any GPU spend. Finish W.2 private cache and native-dev evaluation timing on Kaggle; F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ab14465441fbeb0bc97bd6310219f9cc74518a3f`.
+Updated UTC: 2026-11-11T19:41:02.085963+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 reconcile original native-dev private access receipts
+Exact next action: Submit unique native-dev I/O job only if all original private input receipts are verified; collect original sampler report when account lock is available. Preserve original CPU pilots and Pareto collector; F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8b00e1539d8eaba87b2629ed06c0ab348aeee8de`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T194001.886173+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 88.472 GB (88472002560 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T194102.085963+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 88.468 GB (88467902464 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 170 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
