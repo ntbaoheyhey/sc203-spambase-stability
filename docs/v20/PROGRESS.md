@@ -3001,3 +3001,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:14:54.907124+00:00 — RESULT R/bounded collect-json ablation-metadata-export-1-1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T001452.150626+0000/result.json; original remote job retained.
 
 2026-11-11T00:14:56.701953+00:00 — RESULT R/cancelled metadata transport observation: ORIGINAL_CANCELLED_TRANSPORT_OBSERVED; evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/cancel-diagnosis/receipt.json
+
+2026-11-11T00:16:13.748944+00:00 — PRE-STEP R/import completed archive from cancelled codec transport: authority=AUTHORIZATION.md fix-3 and original collection; duplicate check=one complete original part-1 manifest, exact original source/version/listing pins, no receipt or active collector; account=aajayagh/GPU=0. Verify complete archive and every original member with unchanged importer. Part-3 partial archive has no manifest and stays untouched; no metrics are rerun.
+
+2026-11-11T00:16:14.811056+00:00 — PRE-STEP R/bounded collect-json ablation-metadata-export-1-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:16:16.104376+00:00 — PRE-STEP R/bounded live observation ablation-score-1-3: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=tietietie, GPU=0. Timeout detaches observer only.
+
+2026-11-11T00:16:19.217076+00:00 — RESULT R/bounded live observation ablation-score-1-3: null; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T001616.104922+0000/result.json
