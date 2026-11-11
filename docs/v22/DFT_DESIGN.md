@@ -1,0 +1,29 @@
+# Matched latent-only decoder control
+
+Prepared 2026-11-11. This implements the small-adapter option in v22 V.2; FGD remains the main arm. Neither arm has trained or passed F0. The registered Phase R extension still gates both.
+
+## Information boundary and capacity
+
+`src/sonic_panel/dft.py` accepts only the latent z and fixed inference controls (strength and gate ablation). It cannot receive X, C, prompts or degradation labels. In F1, z is the original stored SonicMaster prediction, which naturally already depends on X; the control excludes an additional waveform/text path into the decoder.
+
+The frozen Oobleck decoder has 78,122,626 parameters. Both FGD and DFT have exactly **182,099 trainable parameters**, including 19 gate logits. They use the same residual core, five attachment points and width 32. Equal RNG seeds give identical initial core weights. For DFT the two-channel side input is a parameter-free channel-group mean of the current latent-derived hidden features. Its learned convolutions are active, rather than dummy parameters used to pad the count. The other projection retains access to all hidden channels.
+
+DFT's 19 sigmoid gates address fixed channel groups, independent of prompt/type. FGD uses its frozen prompt routing table to select a scalar gate. This is a disclosed architectural difference: equal parameter count does not establish equal functional expressivity. All DFT gates receive gradient in the synthetic contract. Attribute-specific results and the no-gate ablation must accompany any scientific comparison.
+
+Zero-initialized outputs reproduce the base decoder. Strength w=0 directly calls the original decoder, including after the adapter becomes nonzero. Base parameters remain frozen and in evaluation mode; autograd traverses decoder operations so earlier adapters can learn. A checkpoint contains only adapter/gate tensors; base weights stay independently pinned.
+
+## Matched experiment, not an AudioGAR reproduction
+
+[AudioGAR](https://arxiv.org/html/2610.05691), sections 3–4 and appendix E, read in full on 2026-11-11, already adapts an audio decoder with the encoder/generator frozen. It uses generator-denoised intermediate latents, full decoder updates and codec/adversarial losses. DFT here uses a small adapter and the user's locked non-adversarial loss; F0 adds calibrated Gaussian noise without the extra denoising trajectory. Credit the prior method and do not present this as reproducing AudioGAR or inventing decoder-only adaptation.
+
+Extend the existing F0 preparation with paired arms using identical v2 source manifests, latent noise draws, source/window order, initialization seed, AdamW recipe, target C, loss weights and final-step checkpoint rule. DFT has no conditioning augmentation because it has no conditioning input; FGD's existing X/C/noise augmentation must not alter z or C. Match optimizer updates and training examples, and allocate the same measured T4 budget. Count every allocated device and setup time. Profile each arm before fixing a common feasible schedule; do not change losses or tune on fgd-dev.
+
+The v22 cap is **8 T4-hours per pilot arm**, superseding the earlier four-hour preparation. Existing four-hour templates are preserved; a separately versioned bound launch recipe must implement the raised cap. F1 is limited by the user's approximate 60 T4-hour total, real account quota and session feasibility. Checkpoints are at most 30 minutes apart. No adversarial term is added.
+
+Each arm independently needs F0.1: at least +0.05 Mel-SSIM over inherited sealed Cv, source-bootstrap lower CI >0 and ViSQOL not lower, on all 64 fgd-dev sources. DFT does not need meaningless X-replacement sanity arms; FGD still needs all F0.2 checks. Neither arm inherits the other's pass. No sealed Cv/S/X request is repeated. A DFT pass alone does not change the main method: V.6's evidence and rubric still govern any switch.
+
+## Verified preparation and remaining work
+
+Six synthetic CPU tests passed: latent-only interface, capacity/initialization match, exact zero/off path, active gradients with frozen base, checkpoint/no-gate behavior, and invalid inputs. Additional checks using hash-verified actual Oobleck weights and synthetic latents passed bit-pattern equality for zero initialization and w=0 after nonzero adapter weights. The active path is finite and differs from the base.
+
+Evidence: `outputs/v16_20261108T162135Z/v22/dft-contracts-v1/receipt.json`; source and asset hashes are recorded there. Local runtime is torch 2.8.0 / diffusers 0.30.0. This establishes software contracts only; the pinned remote scoring/training runtime has not yet certified this new DFT code. Remaining: remote synthetic contracts, paired worker/asset bindings, sigma calibration, GPU profiling/quota, training, sealed scoring, independent gate analysis, and blend-frontier reporting. No quality gain or scientific gate pass is inferred.

@@ -1,0 +1,57 @@
+{
+  "utc": "2026-11-11T06:24:17.898699+00:00",
+  "status": "PASS_SYNTHETIC_CONTRACTS_NOT_F0",
+  "packages": {
+    "torch": "2.8.0",
+    "diffusers": "0.30.0",
+    "safetensors": "0.5.3"
+  },
+  "source_pins": [
+    {
+      "path": "src/sonic_panel/dft.py",
+      "sha256": "bde5f86f61b4c2e10e32eab29e8b1ab24e88e48e4fc33ff43d9a716ef0b8e02f"
+    },
+    {
+      "path": "tests/v22/test_dft.py",
+      "sha256": "89c971cc05b4c7c7efbb91f42935230e79e2e317fcd96c34847010ab2432ce0b"
+    },
+    {
+      "path": "src/sonic_panel/fgd.py",
+      "sha256": "fc38294e7a5c00fd2fe8a6b86ffce7dfd5babec157355309f4b2ee25d834f9fe"
+    },
+    {
+      "path": "configs/v21/fgd-gate-v1.json",
+      "sha256": "36df3ce96716b4bf78b7924255049427acae793f13d9169782b39712be597731"
+    }
+  ],
+  "pinned_vae_sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b",
+  "pinned_config_sha256": "858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9",
+  "trainable_parameters": 182099,
+  "frozen_decoder_parameters": 78122626,
+  "latent_shape": [
+    1,
+    64,
+    4
+  ],
+  "output_shape": [
+    1,
+    2,
+    8192
+  ],
+  "bit_exact_zero_init": true,
+  "bit_exact_trained_off": true,
+  "latent_only_signature": true,
+  "synthetic_unit_tests": {
+    "count": 6,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 0.121,
+    "command": "PYTHONPATH=src .qa/v14-device/bin/python -m unittest discover -s tests/v22 -p test_dft.py -v",
+    "evidence": "Observed command output in this continuation; tests completed before pinned-weight contracts."
+  },
+  "real_audio": false,
+  "training_performed": false,
+  "metric_calls": 0,
+  "gpu_hours": 0,
+  "limitations": "Local CPU software contracts only. Pinned remote runtime, matched training/loss/data/budget, independent DFT gate, actual feasibility and scientific results remain pending."
+}
