@@ -5677,3 +5677,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:57:02.184812+00:00 — PRE-STEP R/bounded live observation bootstrap-expanded-metadata-v22: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=lquangnhtt, GPU=0. Timeout detaches observer only.
 
 2026-11-11T08:57:19.264270+00:00 — RESULT R/bounded live observation bootstrap-expanded-metadata-v22: null; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T085702.185425+0000/result.json
+
+2026-11-11T08:57:49.355249+00:00 — PRE-STEP R/bounded live observation extension-score-3-1: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=sirvesta128, GPU=0. Timeout detaches observer only.
+
+2026-11-11T08:58:05.897239+00:00 — RESULT R/bounded live observation extension-score-3-1: {"elapsed_seconds": 10915.864119505, "completed_records": 237, "row": "R7-1628518_deg6"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T085749.355889+0000/result.json
