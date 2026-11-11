@@ -4937,3 +4937,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T05:41:33.936227+00:00 — PRE-STEP v22/R bind extension-score-3-2: authority=AUTHORIZATION.md v22 Phase R; duplicate check=committed 12-owner source plan, original full collection hashes, absent bundle/intent; account=sirvesta128, CPU/GPU=0. Same metric implementation/runtime; no scoring during packaging.
 
 2026-11-11T05:41:33.978975+00:00 — RESULT v22/R bound extension-score-3-2 with original input hashes and sealed metadata export; evidence=outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-3-2/distribution.json
+
+2026-11-11T05:42:04.253144+00:00 — PRE-STEP v22/sealed-validity-and-matched-DFT: authority=AUTHORIZATION.md single v22 entry V.5 and section 5e; duplicate check=existing immutable receipts and unstarted preparation inspected; account=none/quota=0 GPU. Local preparation only; no model, metric, audio download, remote submission or GPU spend.
