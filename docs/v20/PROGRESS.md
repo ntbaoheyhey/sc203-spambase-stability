@@ -3923,3 +3923,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:03:40.306847+00:00 — RESULT group/share batch: 11 resources processed; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/batch-share-lquangnhtt-2026-11-11T020256.994355+0000/summary.json
 
 2026-11-11T02:03:42.283204+00:00 — RESULT R/bounded poll extension-codec-4-capacity-r1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T020305.843760+0000/result.json; original remote job retained.
+
+2026-11-11T02:03:50.362923+00:00 — PRE-STEP group/verify batch: authority=AUTHORIZATION.md additional-accounts/group amendment; exact user group=sc203-sonicmaster; duplicate check=committed inventory plus previous IAM/readback receipts; owner=aajayagh, account=cementtttt, GPU=0; items=14.
