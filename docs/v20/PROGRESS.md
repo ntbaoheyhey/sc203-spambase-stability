@@ -4615,3 +4615,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T04:45:42.410497+00:00 — RESULT R/bounded poll extension-score-1-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T044539.086368+0000/result.json; original remote job retained.
 
 2026-11-11T04:45:43.216930+00:00 — RESULT R/bounded poll extension-score-2-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T044541.048960+0000/result.json; original remote job retained.
+
+2026-11-11T04:46:28.453569+00:00 — PRE-STEP v22/R first diagnosed CUDA recovery: authority=single v22 entry sections 1/5c/5e; duplicate check=committed original ERROR with zero completed clips/metrics, no new intent or registry identity, original codec owner preserved; account=mnhcutephoomaique; fresh real quota/reservation/session feasibility checked inside submit_gpu before sole SaveKernel. Remedy=prior-successful GPU account with verified private assets and pinned offline bootstrap.
+
+2026-11-11T04:46:34.785782+00:00 — RESULT v22/R CUDA recovery submit: SUBMITTED_VERIFIED_PRIVATE_T4; evidence=outputs/v16_20261108T162135Z/v22/extension-render-3-private-recovery-v2/submit-2026-11-11T044628.453820+0000/result.json
