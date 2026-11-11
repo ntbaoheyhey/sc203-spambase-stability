@@ -6859,3 +6859,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:23:54.081756+00:00 — PRE-STEP v22/full-cache boundary re-entry: authority=AUTHORIZATION.md v22, fix-1/fix-3 and sections 5b/5e; duplicate check=original committed job identities, original collector receipts and active processes; account=none/GPU=0. Preserve the running finite access plan, original EC owners, seals and existing amendments. Reconcile metadata only.
 
 2026-11-11T14:23:56.931669+00:00 — RESULT v22/full-cache boundary reconciled: EC collected=543/570, first blend collection verified; evidence=outputs/v16_20261108T162135Z/v22/full-cache-reentry/2026-11-11T142356.892813+0000/receipt.json
+
+2026-11-11T14:24:34.235921+00:00 — PRE-STEP v22/original sparse blend integrity: authority=v22 V change 2 and sections 5b/5e; duplicate check=first owner COMPLETE and original sparse collection already sealed, inspect existing metadata only; account=none/GPU=0. Verify every original imported/new request hash and complete union; no copied audio, metric request, new job or selection.
+
+2026-11-11T14:24:35.391685+00:00 — PRE-STEP v22/active cache status batch: authority=v22 section 5/5b/5e; duplicate check=original submitted identities, status-only, no metric or new job; accounts=lquangnhtt; GPU=0. Serialized per account, preserving all running owners and collectors.
+
+2026-11-11T14:24:37.073354+00:00 — RESULT v22/active cache status batch: [["train-ec-p17-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v22/cache-status/2026-11-11T142435.375039+0000/receipt.json
+
+2026-11-11T14:24:43.619987+00:00 — RESULT v22/original sparse blend integrity PASS; requests=10864; evidence=outputs/v16_20261108T162135Z/v22/blend-sparse-original-audit-v2/receipt.json
