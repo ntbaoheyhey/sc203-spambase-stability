@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T09:14:49.189709+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T09:15:18.944175+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 reconcile missing original GPU terminal receipts
-Exact next action: Complete Phase R report, apply its audited branch and bind only permitted F0 prerequisites; finish the per-account resource summary.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `876898ac51fe97f0f68b0ea408cee3415a9034b5`.
+Phase/step: v22 complete combined Phase R analyze
+Exact next action: Render combined Phase R report and apply its branch; keep F0 gated until all actual launch prerequisites are bound.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `a3fd26e82503f0fd98947bdab4c9ae6b85992005`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T091449.189709+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 106.055 GB (106054860800 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T091518.944175+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 106.045 GB (106044944384 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 103 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
