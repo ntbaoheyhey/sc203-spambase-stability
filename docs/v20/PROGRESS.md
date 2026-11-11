@@ -4031,3 +4031,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:31:49.299981+00:00 — PRE-STEP R/bounded collect-json extension-render-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T02:35:32.749797+00:00 — RESULT R/bounded collect-json extension-render-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T023149.299623+0000/result.json; original remote job retained.
+
+2026-11-11T02:35:55.044128+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev2-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:47:51.917122+00:00 — PRE-STEP R/submit extension-codec-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-codec-3/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T02:47:58.257244+00:00 — RESULT R/submit extension-codec-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T024751.917315+0000/result.json; no retry.
