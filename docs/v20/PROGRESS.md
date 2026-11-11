@@ -5809,3 +5809,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T09:46:37.209555+00:00 — PRE-STEP v22/diagnose binary-verifier SaveKernel HTTP400: authority=v22 5c/5e; duplicate check=preserved single submission intent with no returned kernel identity; account=lquangnhtt/GPU=0. Read own SC203 kernel inventory and exact ref before any recovery; no resubmission. Test shorter operational name as a possible remedy only if no original job exists; server root cause is not yet known.
 
 2026-11-11T09:46:41.721861+00:00 — RESULT v22/binary submit diagnosis: PARKED_AMBIGUOUS_SUBMISSION; title_length=51; evidence=outputs/v16_20261108T162135Z/v22/binary-submit-diagnosis-v1/receipt.json
+
+2026-11-11T10:20:46.179881+00:00 — PRE-STEP v22/reconcile binary-verifier identity: authority=v22 5c/5e; duplicate check=one rejected SaveKernel, no returned identity, original receipt preserved. Previous filtered inventory was empty and GetKernel returned 403, so it did not prove absence. Read the complete authenticated owner listing without search/user filters and require an existing known owner as positive control; account=lquangnhtt, GPU=0. No submit, metric, audio or model call.
+
+2026-11-11T10:20:49.430851+00:00 — RESULT v22/binary identity reconciliation: REJECTED_NO_REMOTE_IDENTITY; evidence=outputs/v16_20261108T162135Z/v22/binary-submit-identity-v2/receipt.json; no job submitted.
