@@ -5661,3 +5661,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:54:18.201382+00:00 — PRE-STEP v22/reconcile current continuation: authority=single v22 authorization, D-0 and 5b; duplicate check=original identities, receipts and seals; account=none, quota=0 GPU. Read-only reconciliation; no repeated amendment or remote job.
 
 2026-11-11T08:54:26.098144+00:00 — RESULT v22/current continuation reconciled; original collectors preserved; evidence=outputs/v16_20261108T162135Z/v22/resume/2026-11-11T085418.201040+0000/receipt.json
+
+2026-11-11T08:54:57.482597+00:00 — PRE-STEP v22/collect original mounted-metadata certification: authority=v22 V change 2 and 5e; duplicate check=original private CPU submission, absent collection/live collector; account=lquangnhtt/GPU=0. Fetch only four verifier summaries; preserve all 33,096 original local metadata files and avoid their repeat transfer. No new scoring or job.
+
+2026-11-11T08:55:00.096989+00:00 — RESULT v22/original metadata certification: ORIGINAL_VERIFIER_STILL_ACTIVE; evidence=outputs/v16_20261108T162135Z/v22/expanded-metadata-collections/2026-11-11T085457.481892+0000/result.json
