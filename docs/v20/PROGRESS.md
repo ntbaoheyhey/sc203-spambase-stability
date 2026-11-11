@@ -3653,3 +3653,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:20:23.297704+00:00 — PRE-STEP R/bounded poll extension-render-4: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T01:20:26.835438+00:00 — RESULT R/bounded poll extension-render-4: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T012023.297435+0000/result.json; original remote job retained.
+
+2026-11-11T01:20:41.760866+00:00 — PRE-STEP R/rejected extension identity extension-codec-4: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=explicit session-limit rejection and zero kernel identity, complete owner listing required before an alternative; account=mnhcutephoomaique, read-only/GPU=0. Preserve original request and all evidence.
+
+2026-11-11T01:20:44.637050+00:00 — RESULT R/rejected extension identity extension-codec-4: REJECTED_NO_JOB, original bytes retained; evidence=outputs/v16_20261108T162135Z/v21/extension-capacity-diagnosis/2026-11-11T012041.761089+0000/receipt.json
