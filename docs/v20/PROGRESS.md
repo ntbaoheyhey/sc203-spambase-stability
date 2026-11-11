@@ -3143,3 +3143,19 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:28:08.820181+00:00 — PRE-STEP R/bounded poll baseline-score-dev4-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T00:28:10.351449+00:00 — RESULT R/bounded poll baseline-score-dev4-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T002808.819841+0000/result.json; original remote job retained.
+
+2026-11-11T00:28:18.000817+00:00 — PRE-STEP R/bounded collect-json ablation-metadata-export-1-3: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:28:19.137979+00:00 — PRE-STEP R/bounded collect-json codec-metadata-part3-v3: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:28:20.165877+00:00 — RESULT R/bounded collect-json ablation-metadata-export-1-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T002818.000461+0000/result.json; original remote job retained.
+
+2026-11-11T00:28:20.225845+00:00 — PRE-STEP R/bounded live observation codec-metadata-part4-v3: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=aajayagh, GPU=0. Timeout detaches observer only.
+
+2026-11-11T00:28:20.355449+00:00 — RESULT R/bounded live observation codec-metadata-part4-v3: null; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T002820.226409+0000/result.json
+
+2026-11-11T00:28:21.364119+00:00 — PRE-STEP R/bounded poll baseline-score-dev1-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:28:21.836821+00:00 — RESULT R/bounded collect-json codec-metadata-part3-v3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T002819.137668+0000/result.json; original remote job retained.
+
+2026-11-11T00:28:23.349260+00:00 — RESULT R/bounded poll baseline-score-dev1-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T002821.363844+0000/result.json; original remote job retained.
