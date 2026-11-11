@@ -4091,3 +4091,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:55:12.647153+00:00 — RESULT R/bounded poll extension-codec-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T025510.255921+0000/result.json; original remote job retained.
 
 2026-11-11T02:55:13.004957+00:00 — RESULT R/bounded poll extension-score-5-1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T025511.401898+0000/result.json; original remote job retained.
+
+2026-11-11T02:55:43.629912+00:00 — RESULT R/bounded collect-json baseline-score-dev2-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T023117.913379+0000/result.json; original remote job retained.
