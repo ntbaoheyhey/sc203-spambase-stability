@@ -3091,3 +3091,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:21:18.663989+00:00 — PRE-STEP R/submit codec-metadata-part4-v3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-metadata-part4-v3/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T00:21:24.717745+00:00 — RESULT R/submit codec-metadata-part4-v3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T002118.664215+0000/result.json; no retry.
+
+2026-11-11T00:21:39.190762+00:00 — PRE-STEP R/bounded collect-json ablation-metadata-export-1-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:21:49.715361+00:00 — RESULT R/bounded collect-json ablation-metadata-export-1-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T002139.190446+0000/result.json; original remote job retained.
