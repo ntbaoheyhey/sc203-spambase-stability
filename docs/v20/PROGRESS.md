@@ -4225,3 +4225,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T03:12:53.002438+00:00 — PRE-STEP v22/R bind extension-score-1-1: authority=AUTHORIZATION.md v22 Phase R; duplicate check=committed 12-owner source plan, original full collection hashes, absent bundle/intent; account=aajayagh, CPU/GPU=0. Same metric implementation/runtime; no scoring during packaging.
 
 2026-11-11T03:12:53.031982+00:00 — RESULT v22/R bound extension-score-1-1 with original input hashes and sealed metadata export; evidence=outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-1-1/distribution.json
+
+2026-11-11T03:13:14.900177+00:00 — PRE-STEP v22/R bind extension-score-1-2: authority=AUTHORIZATION.md v22 Phase R; duplicate check=committed 12-owner source plan, original full collection hashes, absent bundle/intent; account=aajayagh, CPU/GPU=0. Same metric implementation/runtime; no scoring during packaging.
+
+2026-11-11T03:13:14.942992+00:00 — RESULT v22/R bound extension-score-1-2 with original input hashes and sealed metadata export; evidence=outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-1-2/distribution.json
+
+2026-11-11T03:13:16.184185+00:00 — PRE-STEP v22/research and matched DFT design: authority=AUTHORIZATION.md single v22 entry V.5 and section 5e; duplicate check=existing immutable receipts and unstarted preparation inspected; account=none/quota=0 GPU. Required full texts cached and read; prior 19-source ledger reused; new targeted searches retained locally. No direction switch or training.
