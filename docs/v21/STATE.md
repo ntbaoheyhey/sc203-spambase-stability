@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T02:28:25.667444+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 private plan input verify sirvesta128
-Exact next action: Continue original Phase R jobs; finish private cache/bootstrap and unique train-dev baseline bindings without opening FGD gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `2947b4e3e63e8885d739e22ecdddf2a78cbe70eb`.
+Updated UTC: 2026-11-11T02:28:50.585105+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 preserve full-text literature receipts
+Exact next action: Read required full texts, complete the new research critique while original collectors run, then bind available extension scorers.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ee52bd90b4449095dce3fae7307fec1d057d270a`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T022825.667444+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 146.126 GB (146126102528 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T022850.585105+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 146.122 GB (146121736192 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 81 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -20,12 +20,11 @@ All 81 tracked job identities and receipt hashes are in the evidence file; termi
 | lquangnhtt | lquangnhtt/sc203-v20-extension-codec-4-capacity-r1-20261110 / 144305384 | 2026-11-11T01:53:22.708016+00:00 | RUNNING / 2026-11-11T02:28:04.127452+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-extension-render-1-capacity-r1-20261110 / 144305207 | 2026-11-11T01:51:13.743652+00:00 | COMPLETE / 2026-11-11T02:28:03.639690+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-extension-render-2-20261110 / 144301929 | 2026-11-11T01:22:26.915475+00:00 | COMPLETE / 2026-11-11T02:21:57.014306+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
-| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-extension-render-4-20261110 / 144300631 | 2026-11-11T01:11:58.961382+00:00 | COMPLETE / 2026-11-11T02:25:10.634860+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-render-5-20261110 / 144301044 | 2026-11-11T01:15:04.344532+00:00 | COMPLETE / 2026-11-11T02:26:56.600843+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-extension-render-6-20261110 / 144301576 | 2026-11-11T01:19:20.053515+00:00 | COMPLETE / 2026-11-11T02:26:58.595886+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 63767, 63852, 64213, 64546, 64723, 64779, 65050, 65281, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
+Process PIDs: 63767, 64213, 64546, 64723, 64779, 65050, 65281, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 8 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710 (additional-account amendments).
