@@ -7175,3 +7175,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T17:03:15.537354+00:00 — PRE-STEP v22/D-0 inherited-running-pilot reconciliation: authority=v22 D-0 and 5b/5e; duplicate check=all latest reconciliation table evidence, original identities, current status and sealed hashes; account=none/GPU=0. Preserve prior analyses, authorizations, running pilots and unrelated dirty files.
 
 2026-11-11T17:03:15.866251+00:00 — RESULT v22/D-0 inherited-running-pilot reconciliation: evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T170315.537668+0000/receipt.json; continue original F0 evaluation preparation without replay.
+
+2026-11-11T17:03:50.289114+00:00 — PRE-STEP R/bounded poll f0-eval-cpu-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T17:03:52.970422+00:00 — RESULT R/bounded poll f0-eval-cpu-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T170350.288809+0000/result.json; original remote job retained.
