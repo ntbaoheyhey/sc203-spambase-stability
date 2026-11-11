@@ -2867,3 +2867,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:01:47.862367+00:00 — PRE-STEP R/bounded live observation ablation-score-1-2: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=aajayagh, GPU=0. Timeout detaches observer only.
 
 2026-11-11T00:01:51.214235+00:00 — RESULT R/bounded live observation ablation-score-1-2: {"elapsed_seconds": 13113.185941835, "completed_records": 325, "row": "codec-EnCodec-48k"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T000147.862936+0000/result.json
+
+2026-11-11T00:01:54.297090+00:00 — RESULT R/bounded collect-json ablation-metadata-export-1-4: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T000146.828531+0000/result.json; original remote job retained.
