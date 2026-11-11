@@ -6873,3 +6873,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:26:30.681661+00:00 — PRE-STEP v22/sparse pinned bootstrap binding: authority=v22 V change 2 and 5b/5e; duplicate check=first blend owner COMPLETE, original 10864-seal audit PASS and absent sparse bootstrap identity; account=lquangnhtt CPU/GPU=0. Prepare a unique metadata-only certification using the unchanged original seals and tested adapter; no metrics, model calls or audio downloads.
 
 2026-11-11T14:26:45.539376+00:00 — RESULT R/bounded collect-json train-ec-p17-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T142541.866247+0000/result.json; original remote job retained.
+
+2026-11-11T14:27:23.690184+00:00 — PRE-STEP v22/bind sparse metadata runtime certification: authority=v22 V change 2 and 5b/5e; duplicate check=original sparse collection and 10864-seal audit pinned, no certification intent; account=lquangnhtt CPU/GPU=0. Reuse original private binary metadata and twelve tested seal contracts; no model, audio or metric request.
+
+2026-11-11T14:27:27.159290+00:00 — RESULT v22/sparse runtime certification bound; evidence=outputs/v16_20261108T162135Z/v22/blend-sparse-bootstrap-binding-v1/receipt.json
+
+2026-11-11T14:28:01.893659+00:00 — PRE-STEP v22/full train-cache immutable binding: authority=v22 F0 and amendment-2; duplicate check=all 21 COMPLETE original EC/audio collections, 570 distinct sources/3990 variants, no prior full-cache job; account=lquangnhtt CPU/GPU=0. Bind unchanged certified resolver and full-support guard, retain all hashes and original owner paths; no new encoding, audio download, training or metric.
+
+2026-11-11T14:28:02.080621+00:00 — RESULT v22/full train-cache immutable binding: complete original source support, CPU timeout=6720s; evidence=outputs/v16_20261108T162135Z/v22/full-cache-launch-binding-v1/receipt.json
+
+2026-11-11T14:28:45.494331+00:00 — PRE-STEP v22/local cache binding checkpoint repair: authority=fix-1; duplicate check=only two prepared unsubmitted jobs and captured staged blob hashes; account=none/GPU=0. Original pinned upstream whitespace triggered diff-check, then blocked the next local checkpoint. Preserve both bundles and staged bytes; allow original whitespace only for three exact immutable source snapshots. No remote recovery or scientific change.
+
+2026-11-11T14:28:45.495331+00:00 — RESULT v22/cache binding local checkpoint repaired with both original bundles intact; evidence=outputs/v16_20261108T162135Z/v22/cache-binding-checkpoint-repair-v1/receipt.json
