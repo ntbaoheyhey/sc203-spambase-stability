@@ -83,3 +83,11 @@ All 16 original v20/v21 GPU sessions have terminal receipts; no unresolved reser
 | tietietie | 1 | 0.633154529 | 0.966487863 | 4.666666667 |
 
 Evidence: `outputs/v16_20261108T162135Z/v21/resource-accounting/2026-11-10T233328.783804+0000/receipt.json`. Failed GPU sessions remain included. No historical reservation credit is released and no new GPU launch is authorized by this snapshot.
+
+## 2026-11-11T00:38:54.001810+00:00 — full forty-source interpretation
+
+Evidence: `outputs/v16_20261108T162135Z/v21/phase-r-final-v1/analysis.json`, SHA256 `87fdaf7ec50385cb66584f376b700c53d4f960c3803dbc078c010f0067eab334`. Full train Mel-SSIM: X=0.761023, V=0.532584, S=0.609379, Cv=0.652537. The full-support point estimates confirm the initial dev-2 ordering X > Cv > S > V. This compares ordering on forty causal sources; the descriptive codec cohort contains forty-eight.
+
+R0 clean ViSQOL=4.732101; R2 clean-codec ViSQOL=4.022076; R2−R0=-0.710025. Thus ViSQOL also declines at the full-support point-estimate level. Source-bootstrap row intervals are in the registered table; these are objective metric observations, not a human listening verdict. Cv is a measured reconstruction reference, not a bound on every possible D(z).
+
+Registered branch: **REGISTERED_EXTENSION_REQUIRED**. Measurement diagnosis required: False; extension required: True.

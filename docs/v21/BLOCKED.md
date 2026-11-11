@@ -225,3 +225,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one bounded archive import; completed original receipts and all partial bytes preserved.
 - Next alternative: inspect the original evidence, resume only unmatched transport/import work if verified safe, or use original serialized transfer.
 - User decision: none for allowed transport; no integrity check is waived.
+
+## 2026-11-11T00:38:54.002349+00:00 — FGD branch remains closed after Phase R
+
+- Item: registered branch REGISTERED_EXTENSION_REQUIRED.
+- Evidence: `outputs/v16_20261108T162135Z/v21/phase-r-final-v1/analysis.json`, SHA256 `87fdaf7ec50385cb66584f376b700c53d4f960c3803dbc078c010f0067eab334`; complete forty-source audit PASS.
+- Attempts: one full-support stored-score analysis; zero FGD training attempts.
+- Next alternative: complete any registered measurement diagnosis/extension and independent baseline/report work; no FGD training under this result.
+- User decision: any main-direction switch or scientific gate waiver remains unapproved.

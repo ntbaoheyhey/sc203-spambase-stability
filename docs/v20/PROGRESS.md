@@ -3275,3 +3275,23 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:38:42.520759+00:00 — RESULT R/bounded poll baseline-score-dev1-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003840.129959+0000/result.json; original remote job retained.
 
 2026-11-11T00:38:54.002629+00:00 — RESULT R/final reports: stage complete, original stored scores only; evidence=outputs/v16_20261108T162135Z/v21/phase-r-final-v1; metric_calls=0/GPU=0.
+
+2026-11-11T00:39:15.943987+00:00 — PRE-STEP R/submit bootstrap-fgd-train-cache: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-fgd-train-cache/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T00:39:17.064591+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev3-part3: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:39:18.152592+00:00 — PRE-STEP R/bounded poll baseline-score-dev1-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:39:20.079264+00:00 — RESULT R/submit bootstrap-fgd-train-cache: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T003915.944187+0000/result.json; no retry.
+
+2026-11-11T00:39:20.839110+00:00 — RESULT R/bounded poll baseline-score-dev1-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003918.152304+0000/result.json; original remote job retained.
+
+2026-11-11T00:42:29.600198+00:00 — PRE-STEP R/reconcile interrupted reports checkpoint: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=sole reports intent, completed log and staged report bytes; account=none/GPU=0. Preserve all completed analysis/figure bytes and original collectors; no science rerun.
+
+2026-11-11T00:42:29.959107+00:00 — RESULT R/reports reconciled: generated SVG whitespace caused only a local publication failure; path-specific generated-file attribute preserves its exact bytes. Both fix entries remain exactly once, collector 13589 receipt hash verified, active baseline collector preserved. FGD stays parked at REGISTERED_EXTENSION_REQUIRED. Evidence=outputs/v16_20261108T162135Z/v21/report-checkpoint-reconciliation-v1/receipt.json
+
+2026-11-11T00:42:55.549586+00:00 — PRE-STEP R/bounded poll baseline-score-dev4-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:42:57.162024+00:00 — RESULT R/bounded poll baseline-score-dev4-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T004255.549250+0000/result.json; original remote job retained.
+
+2026-11-11T00:43:14.791462+00:00 — RESULT local checkpoint repair: raw whitespace diagnostic retained byte-for-byte in gzip; no scientific rerun or evidence rewrite. Original report, figure and submission receipts proceed to their intended private checkpoint.
