@@ -4543,3 +4543,23 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T04:36:59.368301+00:00 — PRE-STEP v22/local checkpoint reconciliation: authority=AUTHORIZATION.md fix-1 and single v22 entry; duplicate check=inherited baseline report intent/result and staged paths, original remote collectors untouched; account=none/quota=0 GPU. Preserve staged bytes before exact-path index repair; no scientific step replay.
 
 2026-11-11T04:36:59.983534+00:00 — RESULT v22/local checkpoint reconciliation: preserved baseline report and interrupted re-entry receipts; no remote replay; evidence=outputs/v16_20261108T162135Z/v22/checkpoint-recovery/2026-11-11T043659.367883+0000/receipt.json
+
+2026-11-11T04:38:14.091672+00:00 — PRE-STEP R/bounded poll extension-score-5-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:38:15.286851+00:00 — PRE-STEP R/bounded poll extension-score-4-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:38:15.664216+00:00 — RESULT R/bounded poll extension-score-5-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T043814.091312+0000/result.json; original remote job retained.
+
+2026-11-11T04:38:16.549702+00:00 — PRE-STEP R/bounded poll extension-score-1-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:38:16.844668+00:00 — RESULT R/bounded poll extension-score-4-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T043815.286318+0000/result.json; original remote job retained.
+
+2026-11-11T04:38:17.916415+00:00 — PRE-STEP R/bounded poll extension-score-2-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:38:18.810113+00:00 — RESULT R/bounded poll extension-score-1-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T043816.549345+0000/result.json; original remote job retained.
+
+2026-11-11T04:38:19.163282+00:00 — PRE-STEP R/bounded poll extension-score-6-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:38:20.756324+00:00 — RESULT R/bounded poll extension-score-2-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T043817.916033+0000/result.json; original remote job retained.
+
+2026-11-11T04:38:22.480531+00:00 — RESULT R/bounded poll extension-score-6-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T043819.162960+0000/result.json; original remote job retained.
