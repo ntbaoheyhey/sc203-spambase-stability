@@ -3095,3 +3095,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:21:39.190762+00:00 — PRE-STEP R/bounded collect-json ablation-metadata-export-1-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T00:21:49.715361+00:00 — RESULT R/bounded collect-json ablation-metadata-export-1-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T002139.190446+0000/result.json; original remote job retained.
+
+2026-11-11T00:22:11.046692+00:00 — PRE-STEP 5e prepare train-cache extraction with original-shard reuse: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-11T00:22:17.063648+00:00 — PRE-STEP R/collect original metadata archives: authority=Phase R original collection and AUTHORIZATION.md fix-3; duplicate check=one terminal transfer, absent original receipts, no active original collectors, exact source version/result/listing pins; account=aajayagh, CPU/GPU=0. Download metadata only, verify archives and all members before writes; zero metric/model/audio calls.
+
+2026-11-11T00:22:25.970699+00:00 — RESULT R/original metadata import ablation-score-1-2: 6274 exact file hashes PASS; original metric identity retained; evidence=outputs/v16_20261108T162135Z/v20b/ablation-score-1-2/metadata-collection.json
