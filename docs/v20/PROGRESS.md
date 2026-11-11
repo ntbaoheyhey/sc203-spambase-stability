@@ -3553,3 +3553,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:12:02.301080+00:00 — RESULT R/extension GPU submit extension-render-4: COMPLETE_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-submit-2026-11-11T011155.654621+0000/result.json
 
 2026-11-11T01:12:10.125566+00:00 — RESULT R/bounded collect-json extension-audio-6: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011039.937442+0000/result.json; original remote job retained.
+
+2026-11-11T01:12:52.087879+00:00 — PRE-STEP R/bounded poll baseline-score-dev1-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:12:53.247951+00:00 — PRE-STEP R/submit extension-codec-4: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-codec-4/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T01:12:54.496666+00:00 — RESULT R/bounded poll baseline-score-dev1-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011252.087570+0000/result.json; original remote job retained.
+
+2026-11-11T01:12:57.012937+00:00 — RESULT R/submit extension-codec-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T011253.248140+0000/result.json; no retry.
