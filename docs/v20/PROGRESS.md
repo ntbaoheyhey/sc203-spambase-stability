@@ -6227,3 +6227,21 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:00:25.926161+00:00 — RESULT R/bounded collect-json train-audio-p20-v22: PARKED_OBSERVER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T115940.634675+0000/result.json; original remote job retained.
 
 2026-11-11T12:00:35.063869+00:00 — RESULT R/bounded collect-json train-audio-p15-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T115606.000730+0000/result.json; original remote job retained.
+
+2026-11-11T12:02:03.759319+00:00 — PRE-STEP v22/native mono compatibility: authority=v22 5c diagnosed recovery, amendment-2 and fix-1; duplicate check=original p04 ERROR with zero complete samples, existing locked v8 mono adapter and native FLAC diagnosis, no recovery submitted; account=none/GPU=0. Preserve all original FLAC/shard bytes; explicit channel duplication only, no resample/trim/gain or scientific metric.
+
+2026-11-11T12:02:04.972371+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T115211.683570+0000/mnhcutephoomaique-access.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T12:02:05.197141+00:00 — RESULT 5e/private plan input verify: BLOCKED_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T120204.972627+0000/result.json
+
+2026-11-11T12:02:06.183414+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T115211.683570+0000/vientaifjs-access.json and original source identities/receipts; account=vientaifjs, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T12:02:07.315968+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T115211.683570+0000/aajayagh-access.json and original source identities/receipts; account=aajayagh, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T12:02:08.751788+00:00 — PRE-STEP R/bounded collect-json train-audio-p20-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T12:02:10.834520+00:00 — RESULT v22/native mono compatibility: 21 tests PASS; old v8 adapter exactly matched, original bytes preserved; evidence=outputs/v16_20261108T162135Z/v22/native-mono-compatibility-v1/receipt.json
+
+2026-11-11T12:02:13.823018+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T120207.316291+0000/result.json
+
+2026-11-11T12:02:13.982395+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T120206.183729+0000/result.json

@@ -523,3 +523,19 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original-mount diagnostic submission; no extraction recovery.
 - Next alternative: download only the announced 274926853-byte original pure-train shard with its existing LFS SHA256, then inspect original FLAC headers locally. No HF replacement, crop or data-integrity waiver.
 - User decision: none for the already-authorized minimal train transfer; any unsupported data change remains parked.
+
+## 2026-11-11T12:02:05.196838+00:00 — private plan access parked
+
+- Item: BLOCKED_DIAGNOSE.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T120204.972627+0000/result.json`.
+- Attempts: one bounded operation; zero metrics/jobs.
+- Next alternative: inspect transport, retain verified owner-local route, continue independent work.
+- User decision: none for existing private six-account scope.
+
+## 2026-11-11T12:02:10.833009+00:00 — original p04 native-mono cause verified
+
+- Item: original clean FLAC for all seven variants of train source 108700 is valid mono; X is stereo. The stereo-only extraction guard failed before any complete sample, model or metric. The original stored shard matches its LFS pin.
+- Evidence: `outputs/v16_20261108T162135Z/v22/original-audio-shape-local-v1/diagnosis.json`; compatibility receipt `outputs/v16_20261108T162135Z/v22/native-mono-compatibility-v1/receipt.json`.
+- Attempts: one original extraction; one unavailable ERROR-owner mount diagnostic; zero extraction recoveries submitted. Local 21-test suite passed.
+- Next alternative: separately named CPU recovery using the established v8 mono duplication rule, preserving original bytes and all native/canonical hashes. Run the same contracts in the pinned remote runtime before reading audio. Never relaunch a COMPLETE partition.
+- User decision: none for this diagnosed format compatibility fix; no data, gate, model or metric pin changed.
