@@ -6513,3 +6513,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:52:11.480913+00:00 — RESULT R/bounded collect-json train-ec-p01-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T125121.428588+0000/result.json; original remote job retained.
 
 2026-11-11T12:52:13.603335+00:00 — RESULT R/bounded collect-json train-ec-p05-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T125122.529489+0000/result.json; original remote job retained.
+
+2026-11-11T12:54:17.590291+00:00 — PRE-STEP v22/cache I/O owner-path recovery preparation: authority=v22 section 5c pre-metric infrastructure recovery and fix-1; duplicate check=original I/O ERROR, one original and zero recoveries, all EC originals preserved; account=lquangnhtt CPU/GPU=0. Log proves result lookup ambiguity; the two original collection paths have identical audio-result hash. Bind exact verified notebook-owner mounts and retain all source/hash checks; no numerical, data, model or gate change.
+
+2026-11-11T12:54:56.995063+00:00 — PRE-STEP v22/cache I/O owner-path recovery preparation: authority=v22 section 5c pre-metric infrastructure recovery and fix-1; duplicate check=original I/O ERROR, one original and zero recoveries, all EC originals preserved; account=lquangnhtt CPU/GPU=0. Log proves result lookup ambiguity; the two original collection paths have identical audio-result hash. Bind exact verified notebook-owner mounts and retain all source/hash checks; no numerical, data, model or gate change.
+
+2026-11-11T12:55:04.645413+00:00 — RESULT v22/cache I/O recovery prepared: 31 tests PASS; ambiguity diagnosed from log and retained duplicate result bytes; evidence=outputs/v16_20261108T162135Z/v22/cache-io-owner-recovery-v2/receipt.json

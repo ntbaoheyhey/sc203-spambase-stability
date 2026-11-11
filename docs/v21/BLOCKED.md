@@ -539,3 +539,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original extraction; one unavailable ERROR-owner mount diagnostic; zero extraction recoveries submitted. Local 21-test suite passed.
 - Next alternative: separately named CPU recovery using the established v8 mono duplication rule, preserving original bytes and all native/canonical hashes. Run the same contracts in the pinned remote runtime before reading audio. Never relaunch a COMPLETE partition.
 - User decision: none for this diagnosed format compatibility fix; no data, gate, model or metric pin changed.
+
+## 2026-11-11T12:55:04.645205+00:00 — original cache I/O lookup ambiguity diagnosed
+
+- Item: original I/O CPU profile ERROR before training/model/metrics.
+- Evidence: `outputs/v16_20261108T162135Z/v22/cache-io-owner-recovery-v2/receipt.json`; original traceback and two identical pinned audio-result copies.
+- Attempts: one original; zero recoveries submitted.
+- Next alternative: one separately named owner-bound recovery, 31 local tests PASS, same runtime/data/model pins and CPU limit.
+- User decision: none under the allowed pre-metric recovery; no integrity or scientific gate waiver.

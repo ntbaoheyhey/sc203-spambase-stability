@@ -1,20 +1,20 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T12:52:45.962610+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T12:55:04.676743+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 bounded collect-json train-ec-p05-v22
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f43c0ec66384c3025ad40f547b6c7e0cfdf9ceab`.
+Phase/step: v22 prepare owner-bound cache I/O recovery
+Exact next action: Submit the single prepared CPU I/O recovery with original private inputs; collect audio and EC originals; audit complete train cache before matched F0.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `5d298def82ae82c13a64745e570f2474375102a0`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T125245.962610+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 101.970 GB (101969723392 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T125504.676743+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 101.966 GB (101966282752 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 149 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | COMPLETE / 2026-11-11T12:07:19.732378+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T12:52:11.566683+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T12:55:13.240655+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T12:45:51.558600+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-audio-p04-r1-v22-20261110 / 144395252 | 2026-11-11T12:19:01.537999+00:00 | COMPLETE / 2026-11-11T12:52:11.560594+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
@@ -23,7 +23,7 @@ All 149 tracked job identities and receipt hashes are in the evidence file; term
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-ec-p02-v22-20261110 / 144394769 | 2026-11-11T12:15:50.581297+00:00 | RUNNING / 2026-11-11T12:45:58.149643+00:00 | unknown / 4500s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-ec-p03-v22-20261110 / 144393374 | 2026-11-11T12:07:19.878408+00:00 | COMPLETE / 2026-11-11T12:49:48.333664+00:00 | unknown / 5280s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-train-ec-p06-v22-20261110 / 144394841 | 2026-11-11T12:16:29.058344+00:00 | RUNNING / 2026-11-11T12:46:00.785129+00:00 | unknown / 5520s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p07-v22-20261110 / 144398882 | 2026-11-11T12:43:19.443892+00:00 | RUNNING / 2026-11-11T12:52:12.715381+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p07-v22-20261110 / 144398882 | 2026-11-11T12:43:19.443892+00:00 | RUNNING / 2026-11-11T12:55:14.465002+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-ec-p08-v22-20261110 / 144396768 | 2026-11-11T12:29:58.330679+00:00 | RUNNING / 2026-11-11T12:46:15.851927+00:00 | unknown / 4860s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-train-ec-p09-v22-20261110 / 144396024 | 2026-11-11T12:25:09.608667+00:00 | RUNNING / 2026-11-11T12:46:08.401966+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-train-ec-p10-v22-20261110 / 144396156 | 2026-11-11T12:25:51.042735+00:00 | RUNNING / 2026-11-11T12:51:23.928574+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |

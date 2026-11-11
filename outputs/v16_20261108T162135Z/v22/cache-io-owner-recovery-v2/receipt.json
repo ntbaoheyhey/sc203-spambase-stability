@@ -1,0 +1,30 @@
+{
+  "utc": "2026-11-11T12:55:04.616146+00:00",
+  "status": "PREPARED_DIAGNOSED_IO_OWNER_PATH_RECOVERY",
+  "original_log": {
+    "path": "outputs/v16_20261108T162135Z/v22/io-log-diagnosis/2026-11-11T125120.269880+0000/kernel.redacted.log",
+    "sha256": "07f5d6d086bd75548697571322d98fc75358dfa73f653b3c957c8ef43d1626c0"
+  },
+  "original_spec": {
+    "path": "outputs/v16_20261108T162135Z/v20b/f0-cache-io-v22/spec.json",
+    "sha256": "1819f51de96d296c73bef0fd91d195f850453175860d53d0e0c3fd23821ce5a8"
+  },
+  "native_result": {
+    "path": "outputs/v16_20261108T162135Z/v20b/train-audio-p21-v22/collected/train-audio/result.json",
+    "sha256": "9ce68cb376f683a7215cf78fb7075feb0ce314244a60e19846bee92fc8002e04"
+  },
+  "echoed_result": {
+    "path": "outputs/v16_20261108T162135Z/v20b/train-ec-p21-r1-v22/collected/outputs/v16_20261108T162135Z/v20b/train-audio-p21-v22/collected/train-audio/result.json",
+    "sha256": "9ce68cb376f683a7215cf78fb7075feb0ce314244a60e19846bee92fc8002e04"
+  },
+  "diagnosis": "Two matching result.json files exist: native audio owner and the EC owner metadata echo. Global hash search incorrectly treats verified identical copies as ambiguous.",
+  "remedy": "Bind each result to its original notebook owner at the observed notebooks/account/slug mount. Retain all byte, source, decoded audio and latent checks; never use the echoed metadata as an audio mount.",
+  "folder": "outputs/v16_20261108T162135Z/v20b/f0-cache-io-r1-v22",
+  "tests": 31,
+  "remote_attempts": 1,
+  "remote_recoveries_submitted": 0,
+  "model_calls": 0,
+  "metric_calls": 0,
+  "gpu_hours": 0,
+  "local_tooling_deviation": "First preparation resolved the venv executable symlink to base Python, losing numpy/torch. Preserve v1 test log; use absolute venv executable for v2. No remote recovery or scientific call occurred."
+}
