@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T01:39:54.908244+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 reconcile continuation and original owners
-Exact next action: Poll active extension owners; verify and launch the two proven uncreated capacity alternatives; preserve active baseline collectors and close extension scoring bindings.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4967e56fb46dcb73ff710cf533ec29fb505852ef`.
+Updated UTC: 2026-11-11T01:42:16.918811+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 authorize two verified accounts and private SC203 group access
+Exact next action: Identify the SC203 group, inventory SC203 datasets/notebooks and preserve private existing versions while applying verified group access; keep original Phase R jobs monitored.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `3803c9183e4a84c16b4fd1c653e8f1a842397f9a`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T013954.908244+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 146.967 GB (146967261184 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T014216.918811+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 146.926 GB (146926178304 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 79 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -31,7 +31,7 @@ Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 47785, 47805, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
-Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
+Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); eight profiles: original six plus cementtttt/tnpham1710 under the additional-accounts amendment.
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.
 Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.
 Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.

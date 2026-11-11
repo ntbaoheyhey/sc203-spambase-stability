@@ -3691,3 +3691,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:39:53.777827+00:00 — PRE-STEP 5e/continuation reconciliation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=exact-once amendments, original collector receipt, current HEAD and processes; account=none/GPU=0. No restart, submission, download or metric.
 
 2026-11-11T01:39:54.875280+00:00 — RESULT 5e/continuation reconciliation: requested amendments remain exact-once, original collector receipt verified, existing watcher and two active baseline collectors preserved; evidence=outputs/v16_20261108T162135Z/v21/resume-checks/2026-11-11T013953.778125+0000/receipt.json
+
+2026-11-11T01:41:03.639638+00:00 — PRE-STEP user steering/add two Kaggle accounts: authority=explicit current user request; duplicate check=existing external profile names and verified identity, tokens never logged; account=two user-supplied credentials/GPU=0. Register credentials only, no resource mutation or job.
+
+2026-11-11T01:41:30.237869+00:00 — RESULT user steering/add two Kaggle accounts: identities verified and external owner-only credential profiles saved; receipt=outputs/v16_20261108T162135Z/v21/account-expansion/2026-11-11T014130.236751+0000/receipt.json
+
+2026-11-11T01:42:16.847379+00:00 — PRE-STEP user steering/record account expansion and group scope: authority=explicit user request in current continuation; duplicate check=one registration receipt, unique authorization heading, existing profile identities; account=none/GPU=0. No new job or permission mutation.
+
+2026-11-11T01:42:16.882987+00:00 — RESULT user steering/account expansion: eight-account guard and unique authorization recorded; next resolve exact SC203 group and inventory private resources, preserving ongoing Phase R. Receipt=outputs/v16_20261108T162135Z/v21/account-expansion/2026-11-11T014130.236751+0000/receipt.json

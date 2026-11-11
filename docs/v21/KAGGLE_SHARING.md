@@ -77,3 +77,7 @@ The metric-cache owner could read private metadata and its IAM policy, but the d
 ## 2026-11-10T22:04:33.497579+00:00 — private output cache verified
 
 The unique private CPU export completed and verified 2793868317 bytes against the original three model/wheel pins, without metrics, audio or model inference. Evidence: `outputs/v16_20261108T162135Z/v20b/metric-cache-export/collected/sc203-private-cache/result.json`. Recipient grants/readback and mounted-byte/runtime dry-runs remain required; successful owner execution does not establish recipient access.
+
+## 2026-11-11T01:42:16.882406+00:00 — explicit eight-account/group continuation
+
+The user explicitly added `cementtttt` and `tnpham1710` and requested all SC203 datasets/notebooks grouped under SC203. Both identities are verified and externally registered; eight accounts are now allowed. Exact group discovery and private resource-policy inventory precede any grant. Existing source owners, versions and seals are preserved. No group-wide success is claimed until policy and recipient readback pass.

@@ -10,7 +10,7 @@ import remote
 sys.path.insert(0,'src')
 from sonic_panel.kaggle_accounts import authenticate
 
-ACCOUNTS=('aajayagh','lquangnhtt','sirvesta128','mnhcutephoomaique','vientaifjs','tietietie')
+ACCOUNTS=('aajayagh','lquangnhtt','sirvesta128','mnhcutephoomaique','vientaifjs','tietietie','cementtttt','tnpham1710')
 
 class Session(remote.Session):
     def __init__(self,account,*args,**kwargs):
