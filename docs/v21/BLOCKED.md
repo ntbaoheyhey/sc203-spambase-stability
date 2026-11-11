@@ -620,3 +620,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original pre-metric failure; no recovery submitted.
 - Next: one distinct CPU recovery using explicit original owner/result hash and bounded, stage-specific diagnostics.
 - User decision: none for this infrastructure remedy; scientific gates unchanged.
+
+## 2026-11-11T20:36:13.934374+00:00 — W.2 creation succeeded before readback error
+
+- Item: original recovery returned a successful creation receipt, then HTTPError during immediate metadata readback. Do not recreate the dataset.
+- Evidence: `outputs/v16_20261108T162135Z/v23/dataset-created-reconciliation/2026-11-11T203613.933993+0000/receipt.json`; original created/failure receipts retained.
+- Attempts: one original lookup failure and one diagnosed recovery; one creation acknowledged.
+- Next: run a unique Kaggle CPU verifier of the existing private version and every archive/member hash.
+- User decision: none for existing private readback and mounted verification; no gate change.

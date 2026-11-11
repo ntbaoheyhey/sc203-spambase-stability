@@ -146,3 +146,21 @@ Status: PASS_EXACT_ORIGINAL_F0_SAMPLER_REPLAY. Evidence: `outputs/v16_20261108T1
 | F1 / F2 | NOT STARTED, independently gated | no F0 quality pass |
 
 No new authorization entry, repeated sampler, new encoding or repeated metric. All tests and packaging remain on Kaggle; Mac edits and checks small metadata only.
+
+## 2026-11-11T20:36:13.934374+00:00 — current continuation reconciled
+
+| Item | State | Evidence |
+|---|---|---|
+| D-0 original work, authorizations, Phase R and metadata/model provenance | DONE | Existing original receipts; no amendment or sealed result repeated. |
+| v22 research, validity, fixed train baselines, designs | DONE | Original v21/v22 reports retained. |
+| W.1 exact paired sampler | DONE | Original PASS: 77 steps per arm, 308 windows, zero violations; CUDA cause unproved. |
+| W.2 private dataset | IN PROGRESS | Creation acknowledged; readback `PASS_EXISTING_PRIVATE_W2_DATASET_IDENTITY_AND_INVENTORY` in `outputs/v16_20261108T162135Z/v23/dataset-created-reconciliation/2026-11-11T203613.933993+0000/receipt.json`. Mounted hashes still required. |
+| W.2 consumer software | DONE | Original cache-check certificate: 10/10 Kaggle contracts. |
+| W.3 research / outline / encoder-X contracts | DONE for preparation | Original 13/13 contracts; real pinned-weight profile and F1 integration pending. |
+| F0 native dev I/O | DONE | Original f0-dev-io-v23 PASS on 64 sources / 448 variants, 112 tests. |
+| F0 FGD / DFT CPU training and quality | IN PROGRESS | Preserve original CPU pilots; latest status in STATE; no quality verdict. |
+| v22 blend frontier | IN PROGRESS | Three original owners complete; third owner metadata collection unfinished; no rescore. |
+| W.4 / W.5 / W.6 | IN PROGRESS operations | Disk and eight-profile scope retained; no new GPU spend; all compute on Kaggle. |
+| F1 predicted latents / training / gates / ablations / fANOVA | IN PROGRESS only for existing dev latents; training NOT STARTED | Independent F0 gates remain closed. |
+| V.6 self-switch | NOT STARTED | Existing no-switch proposal retained; missing empirical evidence. |
+| F2 freeze / prereg / final report | NOT STARTED | F1 remains gated; fresh-test scoring forbidden. |
