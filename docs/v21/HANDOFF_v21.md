@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T06:07:24.381924+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T06:08:39.003337+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 collect original extension seals extension-score-5-2
-Exact next action: Collect remaining terminal extension scorers; preserve running part-3 owners and keep F0 gated until combined 100-source analysis.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `34e7dfe029e9190fea8fdeaa9a4b05369d6c9f76`.
+Phase/step: v22 reconcile latest continuation
+Exact next action: Collect terminal original extension scorers through their sealed archives; monitor already-submitted part-3 scorers without duplication. Complete v22 research and matched DFT preparation while combined Phase R gates F0.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `1153dcbe23ae78e7eabbb9309623f876f50715cf`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T060724.381924+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 110.067 GB (110066720768 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T060839.003337+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 110.080 GB (110080180224 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 97 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
