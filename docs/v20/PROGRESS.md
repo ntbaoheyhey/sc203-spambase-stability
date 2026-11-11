@@ -3569,3 +3569,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:13:33.985284+00:00 — RESULT R/extension render owners prepared: part 5 on vientaifjs, CPU/GPU owners fixed to original audio and unchanged scientific source hashes; no submission or metric call. Evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-render-v1/part-5/plan.json
 
 2026-11-11T01:13:35.583378+00:00 — RESULT R/bounded poll baseline-score-dev1-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011331.719459+0000/result.json; original remote job retained.
+
+2026-11-11T01:14:10.483064+00:00 — PRE-STEP R/extension private dataset verify: authority=AUTHORIZATION.md private six-account scope and registered extension/fix-3; duplicate check=committed unsubmitted owner plan, existing private datasets, no replaced evidence; account=vientaifjs, GPU=0. No dataset version or visibility change; no download, job or metric.
+
+2026-11-11T01:14:18.017680+00:00 — RESULT R/extension dataset verify vientaifjs: RECIPIENT_PRIVATE_EXTENSION_DATASETS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T011410.483261+0000/result.json
