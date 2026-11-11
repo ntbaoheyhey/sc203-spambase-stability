@@ -5251,3 +5251,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T06:44:57.164643+00:00 — RESULT R/bounded poll extension-score-1-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T064452.843966+0000/result.json; original remote job retained.
 
 2026-11-11T06:44:59.974901+00:00 — RESULT R/bounded poll extension-score-4-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T064455.769792+0000/result.json; original remote job retained.
+
+2026-11-11T06:46:22.644886+00:00 — PRE-STEP R/bounded poll extension-score-3-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T06:46:23.935036+00:00 — PRE-STEP v22/complete research and prospective Pareto protocol: authority=AUTHORIZATION.md single v22 entry V.5 and section 5e; duplicate check=existing immutable receipts and unstarted preparation inspected; account=none/quota=0 GPU. Continue the cached full-text review started at 06:26Z; record SonicMaster prior bottleneck claim, additional audio precedents, matched DFT red team, and a costed private listening proposal. No new scientific metric, audio download, job or GPU use.
+
+2026-11-11T06:46:24.930250+00:00 — RESULT R/bounded poll extension-score-3-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T064622.644538+0000/result.json; original remote job retained.
+
+2026-11-11T06:46:25.583109+00:00 — PRE-STEP R/bounded poll extension-score-4-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T06:46:28.159795+00:00 — RESULT R/bounded poll extension-score-4-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T064625.582381+0000/result.json; original remote job retained.
