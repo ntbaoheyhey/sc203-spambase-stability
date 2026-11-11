@@ -3581,3 +3581,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:15:02.397903+00:00 — PRE-STEP R/extension GPU submit extension-render-5: authority=AUTHORIZATION.md v20c registered one-time extension and fix-3; duplicate check=original committed disjoint plan, absent submission/accounting, verified exact input and model receipts; account=vientaifjs; quota=fresh real quota and conservative reservation checked inside submit_gpu before sole SaveKernel. No FGD training, new audio or metric call.
 
 2026-11-11T01:15:08.057259+00:00 — RESULT R/extension GPU submit extension-render-5: COMPLETE_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-submit-2026-11-11T011502.398093+0000/result.json
+
+2026-11-11T01:15:26.716107+00:00 — PRE-STEP 5e/re-entry reconciliation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=exact-once entries, original collector receipt and current process inventory; account=none/GPU=0. Preserve inherited extension dispatcher and watcher; no metric, job, download or restart.
+
+2026-11-11T01:15:27.704409+00:00 — RESULT 5e/re-entry reconciliation: both requested amendments already exact-once, original collector bytes verified, inherited dispatcher and watcher preserved; evidence=outputs/v16_20261108T162135Z/v21/resume-checks/2026-11-11T011526.716355+0000/receipt.json
+
+2026-11-11T01:15:27.787378+00:00 — PRE-STEP R/submit extension-codec-5: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-codec-5/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T01:15:33.630317+00:00 — RESULT R/submit extension-codec-5: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T011527.787549+0000/result.json; no retry.
