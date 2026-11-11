@@ -6297,3 +6297,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:14:56.784104+00:00 — PRE-STEP v22/resume F0 cache: authority=AUTHORIZATION.md v22 and section 5e; duplicate check=original submission/collection receipts, preserved collector and single amendment entries; account=none/GPU=0. Reconcile synthetic GPU profile and native-mono recovery; no job, download, metric or model call.
 
 2026-11-11T12:15:01.652250+00:00 — RESULT v22/resume F0 cache: audio=486/570, EC=8/570; original matched profile PASS; evidence=outputs/v16_20261108T162135Z/v22/resume-f0-cache/2026-11-11T121456.783716+0000/receipt.json
+
+2026-11-11T12:15:49.433674+00:00 — PRE-STEP R/submit train-ec-p02-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-ec-p02-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T12:15:55.038278+00:00 — RESULT R/submit train-ec-p02-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T121549.433857+0000/result.json; no retry.
