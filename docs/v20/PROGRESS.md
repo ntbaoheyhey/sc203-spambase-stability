@@ -7143,3 +7143,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:47:30.906234+00:00 — PRE-STEP v22/bind first full-length CPU evaluation profile: authority=v22 F0/5e; duplicate check=absent immutable owner and registry identity, original 64-test certification reused; account=lquangnhtt, CPU only/GPU=0. Pin original model and exact rendering code; synthetic arrays only, no scientific data, optimizer step, metric or checkpoint selection.
 
 2026-11-11T16:47:31.196654+00:00 — RESULT v22/full-length CPU evaluation profile prepared; isolated imports and exact original source pins PASS; evidence=outputs/v16_20261108T162135Z/v22/f0-eval-cpu-profile-preparation-v2/receipt.json
+
+2026-11-11T16:48:06.936739+00:00 — PRE-STEP v22/DFT oracle first submission: authority=v22 sections 2/V.4; duplicate check=immutable matched bundles, no arm intent/identity/reservation or registry ref; account=lquangnhtt; quota=fresh live API check inside original submit_gpu. Complete 570-source cache and same original runtime/data/sigma/capacity/loss/steps verified; cumulative arm cap <=8 T4-hours including profile and reservation margin. No quality gate is implied.
+
+2026-11-11T16:48:13.945580+00:00 — RESULT v22/DFT oracle first submission: SUBMITTED_VERIFIED_PRIVATE_T4; evidence=outputs/v16_20261108T162135Z/v22/paired-f0-first-submissions/dft-2026-11-11T164806.936158+0000/receipt.json

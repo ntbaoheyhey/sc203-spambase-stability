@@ -1,19 +1,20 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T16:47:31.234663+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 prepare full-length CPU F0 evaluation timing
-Exact next action: First-submit the unique private CPU profile after original GPU first submissions; collect its timing before binding complete-source F0 evaluation owners.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7463a2758a5ea20e04bf4f2e7a6b7020e411a1bb`.
+Updated UTC: 2026-11-11T16:48:13.997482+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 first-submit DFT matched oracle pilot
+Exact next action: Preserve running original arms; complete the other matched first submission only if absent, then collect final checkpoints and score each independent F0 gate on full train-dev. Monitor the original Pareto owner.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4895c6d71980ee573d1ee0c13a1918d0bec600d9`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T164731.234663+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 90.286 GB (90285592576 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T164813.997482+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 90.284 GB (90284335104 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 159 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 160 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-02-v22-20261110 / 144430688 | 2026-11-11T15:59:28.361963+00:00 | RUNNING / 2026-11-11T16:43:07.047026+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T16:41:05.847143+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T16:41:03.452391+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-oracle-v22-20261110 / 144438697 | 2026-11-11T16:48:09.185643+00:00 | NOT_YET_POLLED / 2026-11-11T16:48:09.185643+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-oracle-v22-20261110 / 144438495 | 2026-11-11T16:46:51.826402+00:00 | NOT_YET_POLLED / 2026-11-11T16:46:51.826402+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
@@ -25,7 +26,7 @@ Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry)
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.
 Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.
 Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.
-Phase R: CODEC_G2_ALLOWED; sources=100; measurement diagnosis=False; extension=False. F0 original arms: fgd-f0-oracle-v22=NOT_YET_POLLED; F1/F2 remain gated pending independent scientific results; a codec result alone does not satisfy F0 prerequisites. Evidence: outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json
+Phase R: CODEC_G2_ALLOWED; sources=100; measurement diagnosis=False; extension=False. F0 original arms: dft-f0-oracle-v22=NOT_YET_POLLED, fgd-f0-oracle-v22=NOT_YET_POLLED; F1/F2 remain gated pending independent scientific results; a codec result alone does not satisfy F0 prerequisites. Evidence: outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json
 Provenance: Phase R uses existing outputs/caches. New train audio requires committed pinned HF revision/LFS path-size-hash, verification and decoded-clip reuse receipts; unverifiable assets are parked.
 v21c fix-3 / section 5e — user 2026-11-10 19:08Z: overnight never-idle. Soft blockers => PARK + MOVE ON; scientific gates stay branch-local; preserve all hard boundaries.
 Queue: Phase R > research 5d > FGD design/code/tests > train/LFS manifests > gated F0 bundle > train M1/B1-0 > report/figures > paper/related work.
