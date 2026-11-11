@@ -5673,3 +5673,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:56:04.107210+00:00 — PRE-STEP R/bounded poll extension-score-3-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T08:56:06.734278+00:00 — RESULT R/bounded poll extension-score-3-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T085604.106692+0000/result.json; original remote job retained.
+
+2026-11-11T08:57:02.184812+00:00 — PRE-STEP R/bounded live observation bootstrap-expanded-metadata-v22: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=lquangnhtt, GPU=0. Timeout detaches observer only.
+
+2026-11-11T08:57:19.264270+00:00 — RESULT R/bounded live observation bootstrap-expanded-metadata-v22: null; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T085702.185425+0000/result.json
