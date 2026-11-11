@@ -1,22 +1,22 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T10:52:27.544695+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T10:53:21.767206+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R submit train-ec-p21-v22
-Exact next action: Monitor original EC and blend owners; prepare the remaining unique train cache partitions and matched GPU feasibility profile.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `5e8bc2072e912d8be13e6234fab4e07594fcdf80`.
+Phase/step: v22 prepare remaining no-reuse train cache owners
+Exact next action: Submit unique train-audio-p03-v22 and p04-v22 once; monitor EC/blend; extend original-mount reuse for remaining partitions and prepare matched GPU profile.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4725ebded2f47b61a40659c48ba74aa038f7f212`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T105227.544695+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.480 GB (105480155136 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T105321.767206+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.477 GB (105476591616 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 108 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | RUNNING / 2026-11-11T10:50:01.542222+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T10:40:55.726022+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T10:42:55.613840+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p21-v22-20261110 / 144381715 | 2026-11-11T10:52:24.390750+00:00 | NOT_YET_POLLED / 2026-11-11T10:52:24.390750+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | RUNNING / 2026-11-11T10:53:03.226566+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T10:53:01.057335+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T10:52:58.771975+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p21-v22-20261110 / 144381715 | 2026-11-11T10:52:24.390750+00:00 | RUNNING / 2026-11-11T10:53:04.739284+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 88639; complete commands and elapsed times are preserved in the evidence file.
