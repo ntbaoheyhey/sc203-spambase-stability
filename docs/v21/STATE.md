@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T21:31:32.822986+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 observe original F0 training and dev render
-Exact next action: Inspect original render setup/logs, then submit only unique prepared partitions after setup succeeds. Collect final FGD metadata when COMPLETE and bind its matched 77-step CPU checkpoint. W1/W2 are complete; quality/F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `19dde576aa052b25a24ff1c710cfe08c2ca52e30`.
+Updated UTC: 2026-11-11T21:32:22.724225+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 inspect private F0 recipient sirvesta128
+Exact next action: Use verified private recipient assets to distribute only unsubmitted dev partitions. Keep original first DFT render and FGD CPU training; complete gate scoring on Kaggle only.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `89bec33a26dbf786a8e08bbc1fa0dc77131543f6`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T213132.822986+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 86.009 GB (86008700928 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T213222.724225+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 86.017 GB (86016724992 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 180 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -13,7 +13,7 @@ All 180 tracked job identities and receipt hashes are in the evidence file; term
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T21:26:19.602710+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T21:26:18.002421+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-render-01-v23-20261110 / 144473112 | 2026-11-11T20:53:30.771754+00:00 | COMPLETE / 2026-11-11T21:30:56.273251+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-render-01-v23-20261110 / 144473112 | 2026-11-11T20:53:30.771754+00:00 | COMPLETE / 2026-11-11T21:32:18.415510+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-render-01-v23-20261110 / 144475725 | 2026-11-11T21:18:24.980034+00:00 | RUNNING / 2026-11-11T21:31:00.872455+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
