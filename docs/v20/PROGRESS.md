@@ -2895,3 +2895,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:03:22.972664+00:00 — RESULT R/bounded poll codec-metadata-export-v2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T000320.830515+0000/result.json; original remote job retained.
 
 2026-11-11T00:03:51.579762+00:00 — RESULT R/original metadata inventory ablation-score-1-1: PINNED_ORIGINAL_METADATA_INVENTORY; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/sources/ablation-score-1-1/receipt.json
+
+2026-11-11T00:04:53.684059+00:00 — PRE-STEP 5e/F0 train-cache layout: authority=AUTHORIZATION.md fix-3 preparation queue and amendment-2; duplicate check=frozen train manifest and absent layout, existing dev shard owners retained; account=none/GPU=0. Plan disjoint source/shard components and original-byte reuse only; no audio, model, training, metric or remote call.
+
+2026-11-11T00:04:53.838533+00:00 — RESULT 5e/F0 train-cache layout: complete disjoint source/shard support, 21 prospective owners, 33 original stored-shard owners to reuse; no downloads/model/metric/GPU. Evidence=outputs/v16_20261108T162135Z/v21/fgd-train-cache-layout-v1/receipt.json
