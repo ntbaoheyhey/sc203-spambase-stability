@@ -6587,3 +6587,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:09:31.490468+00:00 — RESULT R/bounded collect-json train-ec-p14-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T130834.589466+0000/result.json; original remote job retained.
 
 2026-11-11T13:09:32.259734+00:00 — RESULT R/bounded collect-json train-ec-p09-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T130833.404704+0000/result.json; original remote job retained.
+
+2026-11-11T13:10:30.037461+00:00 — PRE-STEP v22/full cache executor preparation: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
