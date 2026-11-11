@@ -51,7 +51,7 @@ def main():
     names = ['codec-generate-1'] + ['ablation-score-2-' + str(i) for i in range(1, 5)]
     for p in sorted(base.glob('*/submission-intent.json')):
         if p.parent.name.startswith(('codec-score-dev-', 'codec-score-run1400',
-                                     'ablation-score-1-', 'codec-comparison-score', 'bootstrap-', 'codec-dev1p2', 'fgd-audio-', 'baseline-gen-', 'baseline-score-', 'metric-cache-export', 'codec-metadata-', 'ablation-metadata-', 'extension-', 'binary-evidence-', 'train-audio-', 'train-ec-', 'blend-', 'f0-profile-', 'f0-cache-', 'f0-eval-', 'f0-train-', 'full-train-cache-', 'full-cache-', 'fgd-f0-', 'dft-f0-')):
+                                     'ablation-score-1-', 'codec-comparison-score', 'bootstrap-', 'codec-dev1p2', 'fgd-audio-', 'baseline-gen-', 'baseline-score-', 'metric-cache-export', 'codec-metadata-', 'ablation-metadata-', 'extension-', 'binary-evidence-', 'train-audio-', 'train-ec-', 'blend-', 'f0-profile-', 'f0-cache-', 'f0-eval-', 'f0-train-', 'f0-cpu-', 'full-train-cache-', 'full-cache-', 'fgd-f0-', 'dft-f0-')):
             if p.parent.name not in names:
                 names.append(p.parent.name)
     jobs = []

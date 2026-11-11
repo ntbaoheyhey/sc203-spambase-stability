@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T18:11:39.504478+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 prepare pinned CPU recovery runtime certification
-Exact next action: Submit unique f0-cpu-check-v22 once; monitor CPU training timing and original Pareto owner; scientific CPU recovery remains gated by complete timing and exact runtime contracts.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7269c92e14bae1d5e44197e84c556a4d4a3335ae`.
+Updated UTC: 2026-11-11T18:12:32.864204+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 track CPU profile and contract owners
+Exact next action: Submit f0-cpu-check-v22 once; monitor original CPU timing and third Pareto owner; bind scientific CPU recovery only after feasibility and exact remote contracts pass.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d273a836f61e23e08acdcbeb4b91cc284a5b70fc`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T181139.504478+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 89.730 GB (89729531904 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T181232.864204+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 89.725 GB (89725370368 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 165 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

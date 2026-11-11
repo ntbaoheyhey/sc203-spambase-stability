@@ -7351,3 +7351,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:11:39.416697+00:00 — PRE-STEP v22/CPU recovery runtime certification preparation: authority=v22 2/5b/5e; duplicate check=CPU timing original running, no CPU contract owner or registry identity; account=lquangnhtt/CPU/GPU=0. Certify only 16 new device/session/immutable-overlay tests; no data, model, training, scoring or original-test replay.
 
 2026-11-11T18:11:39.473696+00:00 — RESULT v22/CPU recovery runtime certification prepared; evidence=outputs/v16_20261108T162135Z/v22/cpu-f0-runtime-preparation-v1/receipt.json
+
+2026-11-11T18:12:32.833252+00:00 — PRE-STEP v22/CPU contract owner tracking: authority=v22 5b/5e; duplicate check=unique committed f0-cpu-check-v22 prepared, no submission; account=none/GPU=0. Add its prefix to saved-receipt state tracking; no model, metric, test or remote job.
+
+2026-11-11T18:12:32.833508+00:00 — RESULT v22/CPU contract owner tracking: f0-cpu and f0-train owners included in live state.
