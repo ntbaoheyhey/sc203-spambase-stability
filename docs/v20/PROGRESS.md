@@ -5615,3 +5615,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:26:13.082475+00:00 — PRE-STEP v22/verify expanded original metadata: authority=v22 private SC203 access and section 5e; duplicate check=one original creation, preserved 403 and partial-listing receipts, zero upload/grant/job/metric retry; account=lquangnhtt, GPU=0. Diagnose automatic archive expansion using complete paginated listing and original member inventory; byte hashes still required on mount.
 
 2026-11-11T08:26:15.722983+00:00 — RESULT v22/expanded metadata inventory: PARKED_EXPANDED_METADATA_DIAGNOSIS; evidence=outputs/v16_20261108T162135Z/v22/blend-metadata-transport-v1/operations/verify-expanded-2026-11-11T082613.081958+0000/result.json
+
+2026-11-11T08:27:27.184956+00:00 — PRE-STEP v22/verify expanded original metadata: authority=v22 private SC203 access and section 5e; duplicate check=one original creation, preserved 403 and partial-listing receipts, zero upload/grant/job/metric retry; account=lquangnhtt, GPU=0. Repair local SDK version-path format from owner/slug/versions/1 to documented owner/slug/1; prior attempt made no file-list request. Diagnose automatic archive expansion using complete paginated listing and original member inventory; byte hashes still required on mount.
+
+2026-11-11T08:28:12.613972+00:00 — PRE-STEP R/bounded live observation extension-score-3-2: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=sirvesta128, GPU=0. Timeout detaches observer only.
+
+2026-11-11T08:28:30.038852+00:00 — RESULT R/bounded live observation extension-score-3-2: {"elapsed_seconds": 9058.82574509, "completed_records": 189, "row": "R7-1986938_deg6"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T082812.614556+0000/result.json
