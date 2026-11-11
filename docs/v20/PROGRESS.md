@@ -6077,3 +6077,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:18:16.516158+00:00 — PRE-STEP R/submit train-audio-p16-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p16-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T11:18:21.058768+00:00 — RESULT R/submit train-audio-p16-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T111816.516436+0000/result.json; no retry.
+
+2026-11-11T11:21:17.474797+00:00 — PRE-STEP v22/first actual ec submission: authority=AUTHORIZATION.md v22 V.4/F0, fix-1 and section 5e; duplicate check=committed immutable bundle and original proof, absent remote intent/identity and registry ref, original dispatcher finished; account=lquangnhtt; quota=CPU only/GPU=0. Preserve local-lock failure; bounded mutex wait, zero automatic remote retries. Profile uses synthetic inputs only and is charged to both pilot arm caps.
+
+2026-11-11T11:21:22.152530+00:00 — RESULT v22/first actual ec submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v22/first-actual-submissions/ec-2026-11-11T112117.475042+0000/result.json
