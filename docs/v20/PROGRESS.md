@@ -5443,3 +5443,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T07:32:33.034327+00:00 — PRE-STEP v22/seal DFT mount/render/score integration: authority=single v22 entry and section 5e; duplicate check=original paired CPU receipt verified, unique new bootstrap identity absent, all scientific jobs remain gated; account=mnhcutephoomaique, CPU only/quota=0 GPU. Package current new code and verify dependency layout; never repeat scientific scores or original bootstrap.
 
 2026-11-11T07:32:42.559835+00:00 — RESULT v22/DFT original-mount execution prepared: 64 local/package tests PASS, prior paired 29-test remote receipt verified; evidence=outputs/v16_20261108T162135Z/v22/dft-execution-preparation-v2/receipt.json; no scientific execution or GPU.
+
+2026-11-11T07:33:36.151551+00:00 — PRE-STEP R/submit bootstrap-dft-execution-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-dft-execution-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T07:33:42.018899+00:00 — RESULT R/submit bootstrap-dft-execution-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T073336.151876+0000/result.json; no retry.
