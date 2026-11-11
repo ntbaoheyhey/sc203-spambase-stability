@@ -91,3 +91,7 @@ Evidence: `outputs/v16_20261108T162135Z/v21/phase-r-final-v1/analysis.json`, SHA
 R0 clean ViSQOL=4.732101; R2 clean-codec ViSQOL=4.022076; R2−R0=-0.710025. Thus ViSQOL also declines at the full-support point-estimate level. Source-bootstrap row intervals are in the registered table; these are objective metric observations, not a human listening verdict. Cv is a measured reconstruction reference, not a bound on every possible D(z).
 
 Registered branch: **REGISTERED_EXTENSION_REQUIRED**. Measurement diagnosis required: False; extension required: True.
+
+## 2026-11-11T09:22:14.589606+00:00 — single registered Phase R extension closed
+
+All 100 official-train sources passed the complete-support audit and unchanged registered analysis. Recorded branch: **CODEC_G2_ALLOWED**. Final report `docs/v22/PHASE_R_FINAL.md`, SHA256 `a7672443066360d49456334a996b1beda7e902244dcedbb9acc8e36d58b1e0bf`. Original forty-source sensitivity/codec supplements and descriptive train/test cohorts stay separate. No fresh-test score, duplicate metric or F0 result is implied.

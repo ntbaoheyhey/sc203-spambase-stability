@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T09:21:43.098784+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 bind final Phase R report
-Exact next action: Render the sole committed report intent from sealed values.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `1d9fd09c78a7bd8872eb1c814fa4b52cd46d992f`.
+Updated UTC: 2026-11-11T09:24:20.472385+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 finish registered Phase R report checkpoint
+Exact next action: Retrieve original forty-source EC/R7 arrays for shared F0 sigma, diagnose cancelled metadata verifier, and bind train cache/profile prerequisites.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0c6c7ce502662f213a23026f19c460e649d4e8d3`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T092143.098784+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.967 GB (105967087616 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T092420.472385+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.937 GB (105936883712 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 103 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
