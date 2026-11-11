@@ -7683,3 +7683,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:58:43.040753+00:00 — PRE-STEP v23/selected original reports dft-f0-render-01-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=525000000, projected free=86257169088. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-11T20:58:44.501963+00:00 — RESULT v23/selected reports dft-f0-render-01-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-11T205843.040388+0000/receipt.json
+
+2026-11-11T21:00:59.642571+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=aajayagh/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:01:00.788006+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=mnhcutephoomaique/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:01:01.994315+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=vientaifjs/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:01:27.746789+00:00 — PRE-STEP v22/next serial Pareto binding: authority=v22 V change 2 and 5b/5e; duplicate check=first uncollected registered owner, no existing folder or registry identity, all earlier owners collected; account=lquangnhtt/CPU/GPU=0. Preserve every source and scientific scorer; extend only sparse original-seal transport to the complete predecessor chain.
+
+2026-11-11T21:01:38.697467+00:00 — RESULT v23/next serial Pareto bound: 20 contracts scheduled on Kaggle before scoring; Mac serialized original code/JSON only, all prior seals retained; evidence=outputs/v16_20261108T162135Z/v22/blend-dev-source-04-v22-binding-v1/receipt.json
