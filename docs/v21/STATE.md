@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T00:02:41.520239+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 reconcile original codec metadata archive import
-Exact next action: Continue complete-support codec report if imports pass; otherwise park that action and continue original Phase R and fixed train-dev owners.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8f4ba3e72fbc1c44eb10405b361c80721b8caa4e`.
+Updated UTC: 2026-11-11T00:02:47.163724+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 bounded poll ablation-score-1-1
+Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7b552ce469246d5063d20be3dfd8f435b77867fa`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T000241.520239+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 148.665 GB (148664668160 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T000247.163724+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 148.665 GB (148664881152 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 57 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
