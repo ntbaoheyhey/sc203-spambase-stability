@@ -193,3 +193,20 @@ DFT F0 rendering IN PROGRESS (19 partitions prepared, not submitted). Fixed fina
 ## 2026-11-11T21:07:52.973660+00:00 — FGD final evaluation bound
 
 FGD F0 rendering IN PROGRESS (19 partitions prepared, not submitted). Fixed final CPU checkpoint, original whole-source plan and certified numerical code are bound without local audio/checkpoint/model work. Runtime compatibility receipts reference the original passing 112-test certificate; no new test run is claimed. Existing Cv seals remain unchanged. Quality, F1 and F2 remain pending. Evidence: `outputs/v16_20261108T162135Z/v23/fgd-final-render-binding-v1/receipt.json`.
+
+## 2026-11-11T21:16:34.577485+00:00 — D-0 continuation after handoff
+
+| Item | State | Evidence |
+|---|---|---|
+| Phase R, provenance, v22 research/designs/validity/baselines | DONE | Prior committed reports; Phase R analysis/audit hashes rechecked. |
+| W.1 exact sampler; W.2 private cache and mounted hashes | DONE | Original PASS receipts rechecked; no rerun. |
+| W.3 research/outline/encoder-X contracts | DONE for preparation | Original remote 13/13 tests; pinned-weight profile and F1 integration pending. |
+| FGD and DFT CPU training | DONE | Both original final results: exactly 77 steps, zero metric calls. |
+| F0 quality and FGD sanity | IN PROGRESS | DFT first render submitted; FGD first dispatch failed locally before remote intent. Remaining partitions not submitted. |
+| Private distribution | IN PROGRESS | Checkpoint grants verified; some baseline input grants still required. |
+| Pareto frontier | IN PROGRESS | First three original owners collected; fourth prepared, not submitted. |
+| W.4/W.5/W.6 and operations | IN PROGRESS | Kaggle-only compute, eight profiles, disk guard and watcher retained. |
+| F1/G-F1/ablations/seeds/fANOVA and V.6 switch | NOT STARTED | F0 quality gates pending; existing dev latents retained. |
+| F2 freeze/prereg/final report | NOT STARTED | F1 remains gated; fresh-test scoring forbidden. |
+
+Local Git checkpoint collision repaired without repeating any remote action. Evidence: `outputs/v16_20261108T162135Z/v23/checkpoint-recovery/2026-11-11T211633.866947+0000/receipt.json`.

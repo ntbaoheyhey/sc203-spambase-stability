@@ -7763,3 +7763,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:12:04.039777+00:00 — RESULT v23/F0 recipient probe: mnhcutephoomaique RECIPIENT_PROBE_PARKED; evidence=outputs/v16_20261108T162135Z/v23/f0-recipient-probes/mnhcutephoomaique-2026-11-11T211159.477816+0000/receipt.json
 
 2026-11-11T21:12:06.199636+00:00 — RESULT v23/F0 recipient probe: sirvesta128 RECIPIENT_PROBE_PARKED; evidence=outputs/v16_20261108T162135Z/v23/f0-recipient-probes/sirvesta128-2026-11-11T211200.800867+0000/receipt.json
+
+2026-11-11T21:16:33.867426+00:00 — PRE-STEP v23/D-0 local checkpoint recovery: authority=D-0 and fix-1; duplicate check=original recipient receipts, final CPU results and staged index; account=none/quota=0 GPU. Preserve staged bytes and original failed logs; no remote request, scientific rerun or authorization duplication.
+
+2026-11-11T21:16:34.578171+00:00 — RESULT v23/D-0 checkpoint recovery: both original 77-step CPU results verified; FGD render remains never submitted; evidence=outputs/v16_20261108T162135Z/v23/checkpoint-recovery/2026-11-11T211633.866947+0000/receipt.json
