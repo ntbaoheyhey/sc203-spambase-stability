@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T19:57:33.490871+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 reconcile original dataset failure and active collectors
-Exact next action: Collect W2 original failure log under the existing account mutex; retain original sampler/Pareto collectors and CPU pilots. Finish native-dev access and I/O; GPU retry requires W1 PASS and verified prepared dataset.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `6f9fb0e46d5a0234b7bb5e7c51899967c77aee0f`.
+Updated UTC: 2026-11-11T19:59:04.953563+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 queue original dataset diagnostics
+Exact next action: Preserve the original sampler, Pareto and W2 diagnostic collectors; all API reads serialize by account. Continue encoder-X ablation implementation and native-dev evaluation preparation while CPU pilots run.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b91d8fcb4a4e7d43cf3bf11b4f063e3a0bb7bf03`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T195733.490871+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 88.182 GB (88182165504 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T195904.953563+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 88.177 GB (88177004544 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 171 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -22,7 +22,7 @@ All 171 tracked job identities and receipt hashes are in the evidence file; term
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 37809; complete commands and elapsed times are preserved in the evidence file.
-Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: Original W2 worker ERROR: diagnose before recovery
+Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: latest v23 W.1-W.6; active profiles are aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710. Earlier extra-account records remain historical; no new use outside the latest eight-profile scope.
 v23 execution: ALL training, scoring, analysis, audio/window processing, tests and dataset packaging on Kaggle. Mac: git, code/docs, orchestration and small JSON/log checks only. No bulky audio downloads; <60 GB parks downloads, <50 GB hard stop.
