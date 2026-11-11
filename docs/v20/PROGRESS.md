@@ -7593,3 +7593,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:20:01.038267+00:00 — RESULT v23/W.1 selected summaries: PASS_EXACT_ORIGINAL_F0_SAMPLER_REPLAY; evidence=outputs/v16_20261108T162135Z/v23/sampler-summary-collection/2026-11-11T195221.375101+0000/receipt.json
 
 2026-11-11T20:20:05.752947+00:00 — RESULT v23/W.2 diagnostics: ORIGINAL_DATASET_DIAGNOSTICS_COLLECTED; evidence=outputs/v16_20261108T162135Z/v23/dataset-diagnostics/2026-11-11T195904.916937+0000/receipt.json
+
+2026-11-11T20:23:08.749457+00:00 — PRE-STEP v23/poll: authority=v23 D-0, W.1-W.6 and 5b/5e; duplicate check=committed original identities and saved terminal receipts; account=lquangnhtt CPU observations only/quota=0 GPU. Preserve original jobs, all seals and inherited code; no resubmission, scoring or audio transfer.
+
+2026-11-11T20:23:12.781031+00:00 — RESULT v23/poll: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-cpu-r1-v22", "RUNNING"], ["f0-sampler-v23", "COMPLETE"], ["blend-dev-source-03-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v23/original-continuation/2026-11-11T202308.749174+0000/receipt.json
