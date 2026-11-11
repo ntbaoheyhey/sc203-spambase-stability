@@ -6491,3 +6491,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:46:12.332391+00:00 — PRE-STEP R/bounded poll train-ec-p18-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T12:46:14.378566+00:00 — RESULT R/bounded poll train-ec-p18-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T124612.332108+0000/result.json; original remote job retained.
+
+2026-11-11T12:47:34.939042+00:00 — PRE-STEP v22/cache I/O original-log diagnosis: authority=v22 sections 2,5b,5c,5e; duplicate check=committed original f0-cache-io identity, no new job or metric; account=lquangnhtt, CPU observation only/GPU=0. Read original terminal log before any recovery; preserve all existing collectors and receipts.
+
+2026-11-11T12:47:35.115288+00:00 — RESULT v22/cache I/O original-log observation: {'type': 'BlockingIOError', 'message': '[Errno 35] Resource temporarily unavailable'}; evidence=outputs/v16_20261108T162135Z/v22/io-log-diagnosis/2026-11-11T124734.938703+0000/receipt.json; no recovery submitted.
