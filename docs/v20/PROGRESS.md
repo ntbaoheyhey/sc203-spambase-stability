@@ -6667,3 +6667,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:41:10.397194+00:00 — PRE-STEP v22/full-cache private access plan: authority=v22 F0 and private SC203 input reuse; duplicate check=21 distinct original partitions and 570 source IDs; account=lquangnhtt CPU/GPU=0. Preserve all original owners; prepare read access only, with no permission write or new job.
 
 2026-11-11T13:41:10.406678+00:00 — RESULT v22/full-cache private access plan: 42 unique original owners; evidence=outputs/v16_20261108T162135Z/v22/full-cache-access-v1/receipt.json
+
+2026-11-11T13:41:46.278625+00:00 — PRE-STEP v22/blend owned-result collection: authority=v22 V.2/section 5e and fix-1; duplicate check=original remote COMPLETE, no full collection receipt and original interrupted local collector exited; account=lquangnhtt, GPU=0. Preserve downloaded files; collect only missing new-result seals. Imported seals are verified and referenced at original owner paths, never claimed as newly downloaded remote copies.
+
+2026-11-11T13:41:52.252073+00:00 — RESULT v22/blend incremental collection: PARKED_TRANSFER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v22/blend-owned-collection/2026-11-11T134146.278102+0000/receipt.json; original imports reused without scoring.
