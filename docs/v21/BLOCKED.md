@@ -265,3 +265,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one operation, no job/download or metric.
 - Next alternative: diagnose exact error; wait for original account collector or use verified independent owner.
 - User decision: none for approved private six-account access; no public sharing or integrity waiver.
+
+## 2026-11-11T01:20:44.636860+00:00 — rejected extension owner reconciled
+
+- Item: extension-codec-4; Maximum batch CPU session count of 5 reached.
+- Evidence: `outputs/v16_20261108T162135Z/v21/extension-capacity-diagnosis/2026-11-11T012041.761089+0000/receipt.json`; zero ID/version and complete owner listing confirm no job.
+- Attempts: one original SaveKernel, no retry or metric.
+- Next alternative: equivalent immutable bundle on another verified allowed account; retain original request and all reservations.
+- User decision: none for approved alternatives; no scientific gate or integrity waiver.
