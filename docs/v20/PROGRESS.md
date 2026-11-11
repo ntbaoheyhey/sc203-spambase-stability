@@ -4125,3 +4125,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:58:58.431953+00:00 — PRE-STEP R/submit extension-score-6-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-score-6-1/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T02:59:03.367183+00:00 — RESULT R/submit extension-score-6-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T025858.432115+0000/result.json; no retry.
+
+2026-11-11T03:00:03.899544+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev4-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T03:00:05.029437+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-6-2/distribution.json and original source identities/receipts; account=tietietie, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T03:00:17.764273+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T030005.029641+0000/result.json
