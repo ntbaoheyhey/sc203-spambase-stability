@@ -579,3 +579,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one bounded operation; zero metrics/jobs.
 - Next alternative: inspect transport, retain verified owner-local route, continue independent work.
 - User decision: none for existing private six-account scope.
+
+## 2026-11-11T17:40:16.224051+00:00 — final-checkpoint CPU certification package imports
+
+- Item: original f0-eval-check-v22 ERROR; tests.v21/v22 imports fail after successful pinned bootstrap.
+- Evidence: `outputs/v16_20261108T162135Z/v20b/f0-eval-check-v22/collected/f0-eval-transport-bootstrap/tests.log` and `outputs/v16_20261108T162135Z/v20b/f0-eval-check-v22/metadata-collection.json`.
+- Attempts: one original CPU-only certification; no recovery submitted, no scientific scoring or training.
+- Next alternative: separately named recovery adding explicit local test-package markers and an isolated import check; all original scientific source hashes and tests remain unchanged.
+- User decision: none within the authorized pre-metric recovery scope; all quality gates remain closed.
