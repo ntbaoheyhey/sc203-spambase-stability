@@ -1,16 +1,16 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T12:36:44.860644+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T12:37:26.044019+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 bounded collect-json train-audio-p04-r1-v22
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `fe6580b91ec87b3abd264eafb71eff9064e1ab45`.
+Phase/step: v21 R submit train-ec-p19-v22
+Exact next action: Continue unique verified train EC owners and native-mono p04 recovery; preserve all original collectors and sealed metrics; full cache and I/O profile precede F0.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7a7707d741bd060355159b7beedf3bad718bdc40`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T123644.860644+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 102.389 GB (102389354496 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T123726.044019+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 102.382 GB (102381797376 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 145 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 146 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | COMPLETE / 2026-11-11T12:07:19.732378+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -21,7 +21,7 @@ All 145 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v20-train-audio-p17-mono-v22-20261110 / 144395419 | 2026-11-11T12:20:13.134090+00:00 | COMPLETE / 2026-11-11T12:28:35.490309+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-train-ec-p01-v22-20261110 / 144393008 | 2026-11-11T12:04:57.951568+00:00 | RUNNING / 2026-11-11T12:35:15.559517+00:00 | unknown / 5280s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-ec-p02-v22-20261110 / 144394769 | 2026-11-11T12:15:50.581297+00:00 | RUNNING / 2026-11-11T12:35:19.385253+00:00 | unknown / 4500s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p03-v22-20261110 / 144393374 | 2026-11-11T12:07:19.878408+00:00 | RUNNING / 2026-11-11T12:34:37.878239+00:00 | unknown / 5280s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p03-v22-20261110 / 144393374 | 2026-11-11T12:07:19.878408+00:00 | RUNNING / 2026-11-11T12:37:40.022588+00:00 | unknown / 5280s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-train-ec-p05-v22-20261110 / 144393718 | 2026-11-11T12:09:40.513277+00:00 | RUNNING / 2026-11-11T12:35:17.145316+00:00 | unknown / 4740s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-train-ec-p06-v22-20261110 / 144394841 | 2026-11-11T12:16:29.058344+00:00 | RUNNING / 2026-11-11T12:35:21.704752+00:00 | unknown / 5520s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-ec-p08-v22-20261110 / 144396768 | 2026-11-11T12:29:58.330679+00:00 | RUNNING / 2026-11-11T12:35:36.554030+00:00 | unknown / 4860s from start | INCOMPLETE / no receipt |
@@ -33,10 +33,11 @@ All 145 tracked job identities and receipt hashes are in the evidence file; term
 | aajayagh | aajayagh/sc203-v20-train-ec-p15-v22-20261110 / 144396496 | 2026-11-11T12:28:07.879569+00:00 | RUNNING / 2026-11-11T12:35:33.647032+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-train-ec-p16-v22-20261110 / 144395075 | 2026-11-11T12:17:44.169797+00:00 | RUNNING / 2026-11-11T12:35:25.664632+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-ec-p18-v22-20261110 / 144397249 | 2026-11-11T12:32:47.505879+00:00 | RUNNING / 2026-11-11T12:35:42.023552+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
+| tietietie | tietietie/sc203-v20-train-ec-p19-v22-20261110 / 144397915 | 2026-11-11T12:37:21.291685+00:00 | NOT_YET_POLLED / 2026-11-11T12:37:21.291685+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 88639; complete commands and elapsed times are preserved in the evidence file.
-Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: Observer evidence requires diagnosis; never resubmit remote owner
+Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 8 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710 (additional-account amendments).
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.
