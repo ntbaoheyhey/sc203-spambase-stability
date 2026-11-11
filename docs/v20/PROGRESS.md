@@ -7597,3 +7597,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:23:08.749457+00:00 — PRE-STEP v23/poll: authority=v23 D-0, W.1-W.6 and 5b/5e; duplicate check=committed original identities and saved terminal receipts; account=lquangnhtt CPU observations only/quota=0 GPU. Preserve original jobs, all seals and inherited code; no resubmission, scoring or audio transfer.
 
 2026-11-11T20:23:12.781031+00:00 — RESULT v23/poll: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-cpu-r1-v22", "RUNNING"], ["f0-sampler-v23", "COMPLETE"], ["blend-dev-source-03-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v23/original-continuation/2026-11-11T202308.749174+0000/receipt.json
+
+2026-11-11T20:23:47.931225+00:00 — PRE-STEP R/bounded collect-json f0-cache-check-v23: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T20:23:53.527012+00:00 — RESULT R/bounded collect-json f0-cache-check-v23: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T202347.930845+0000/result.json; original remote job retained.
