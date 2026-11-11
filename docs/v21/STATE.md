@@ -1,28 +1,28 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T19:52:21.414916+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 queue original sampler metadata collection
-Exact next action: Preserve the original sampler collector while it waits for the serialized account lock; monitor W2 dataset job and CPU pilots. Prepare GPU recovery only after collected W1 PASS.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `55028d958b341ca3e357d25c27260d032c07e381`.
+Updated UTC: 2026-11-11T19:57:33.490871+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 reconcile original dataset failure and active collectors
+Exact next action: Collect W2 original failure log under the existing account mutex; retain original sampler/Pareto collectors and CPU pilots. Finish native-dev access and I/O; GPU retry requires W1 PASS and verified prepared dataset.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `6f9fb0e46d5a0234b7bb5e7c51899967c77aee0f`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T195221.414916+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 88.281 GB (88280629248 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T195733.490871+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 88.182 GB (88182165504 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 171 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-03-v22-20261110 / 144448820 | 2026-11-11T17:51:56.090499+00:00 | COMPLETE / 2026-11-11T19:02:41.213682+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T19:51:20.642016+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T19:44:41.416934+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-cpu-r1-v22-20261110 / 144455578 | 2026-11-11T18:32:10.840090+00:00 | RUNNING / 2026-11-11T19:51:22.812989+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T19:57:26.749853+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T19:54:53.517792+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-cpu-r1-v22-20261110 / 144455578 | 2026-11-11T18:32:10.840090+00:00 | RUNNING / 2026-11-11T19:57:27.621043+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | NOT_YET_POLLED / 2026-11-11T19:51:33.870813+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-sampler-v23-20261110 / 144462790 | 2026-11-11T19:19:33.351829+00:00 | COMPLETE / 2026-11-11T19:36:11.424322+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-cpu-r1-v22-20261110 / 144455467 | 2026-11-11T18:31:15.768667+00:00 | RUNNING / 2026-11-11T19:51:21.749054+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-cpu-r1-v22-20261110 / 144455467 | 2026-11-11T18:31:15.768667+00:00 | RUNNING / 2026-11-11T19:57:27.195644+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 37809; complete commands and elapsed times are preserved in the evidence file.
-Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
+Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: Original W2 worker ERROR: diagnose before recovery
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: latest v23 W.1-W.6; active profiles are aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710. Earlier extra-account records remain historical; no new use outside the latest eight-profile scope.
 v23 execution: ALL training, scoring, analysis, audio/window processing, tests and dataset packaging on Kaggle. Mac: git, code/docs, orchestration and small JSON/log checks only. No bulky audio downloads; <60 GB parks downloads, <50 GB hard stop.

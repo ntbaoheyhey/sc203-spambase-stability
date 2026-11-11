@@ -104,3 +104,16 @@ D-0 DONE: original Phase R/sigma/preparation/research receipt bytes match HEAD. 
 ## 2026-11-11T19:50:49.352753+00:00 — W.2 unsubmitted dependency omission repaired
 
 W.2 remains IN PROGRESS. The original unsubmitted bundle omitted its authentication import. Its bytes are preserved; the new bundle includes the exact adapter and an import preflight. This local packaging correction consumes no remote recovery. W.1 PASS and every mounted hash still gate creation of the same private dataset. Evidence: `outputs/v16_20261108T162135Z/v23/prepared-dataset-preparation-v2/receipt.json`.
+
+## 2026-11-11T19:57:33.455478+00:00 — original W.2 terminal state reconciled
+
+| Item | State | Evidence |
+|---|---|---|
+| W.1 sampler | IN PROGRESS: COMPLETE kernel, original collector pending | Original identity and saved poll in receipt below. |
+| W.2 dataset | IN PROGRESS: original worker ERROR; diagnosis required | Original worker retained; no recovery submitted. |
+| F0 paired CPU | IN PROGRESS: both original workers RUNNING | Existing CPU pair is preserved. |
+| W.3 literature / outline | DONE | Prior research-closeout receipt; no repeat review. |
+| W.3 encoder-X implementation | NOT STARTED | F1 training remains gated. |
+| F1 / F2 | NOT STARTED | No F0 quality result. |
+
+Phase R and sigma bytes still match committed evidence. No new authorization, job, metric, analysis or asset download. Evidence: `outputs/v16_20261108T162135Z/v23/session-reentry/2026-11-11T195733.315058+0000/receipt.json`.

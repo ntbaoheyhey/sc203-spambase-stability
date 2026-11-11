@@ -603,3 +603,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original scientific pilot per arm, zero recoveries; all logs, losses and full reservations retained.
 - Next alternative: matched CPU profile under section 5e, then only a feasible, certified immutable CPU recovery. No unchanged CUDA retry or evaluation of incomplete weights.
 - User decision: none for the explicitly permitted CPU alternative; no gate or integrity waiver.
+
+## 2026-11-11T19:57:33.455478+00:00 — original W.2 dataset worker needs diagnosis
+
+- Item: f0-dataset-v2-v23 reports ERROR; failure location and dataset creation state are not yet known.
+- Evidence: `outputs/v16_20261108T162135Z/v23/session-reentry/2026-11-11T195733.315058+0000/receipt.json` and original latest-status.json.
+- Attempts: one submitted CPU worker; zero recoveries.
+- Next alternative: preserve the active original collectors, retrieve the small original log/failure receipt under the account lock, then repair only the diagnosed cause.
+- User decision: none for authorized diagnosis/recovery; no integrity or gate waiver.

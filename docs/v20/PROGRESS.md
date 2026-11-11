@@ -7539,3 +7539,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:51:37.555706+00:00 — RESULT R/submit f0-dataset-v2-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T195132.199399+0000/result.json; no retry.
 
 2026-11-11T19:52:21.375764+00:00 — PRE-STEP v23/W.1 selected summary collection: authority=W.1/W.4/W.6 and 5b; duplicate check=committed original COMPLETE identity, no receipt/live sampler collector; account=lquangnhtt CPU observations/quota=0 GPU. Wait on the original account lock without interrupting the Pareto collector. At most 75 MB metadata; projected free bytes=88205821760; zero audio/latent downloads.
+
+2026-11-11T19:57:33.315355+00:00 — PRE-STEP v23/W.2 terminal reconciliation: authority=v23 D-0/W.1-W.6 and 5b; duplicate check=committed original identities, saved terminal status, preserved live sampler and Pareto collectors; account=lquangnhtt observations only/quota=0 GPU. No submit, download, scientific computation or credential access.
+
+2026-11-11T19:57:33.456379+00:00 — RESULT v23/W.2 original ERROR retained; CPU pair running; original collectors preserved; evidence=outputs/v16_20261108T162135Z/v23/session-reentry/2026-11-11T195733.315058+0000/receipt.json
