@@ -2993,3 +2993,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:13:37.903127+00:00 — RESULT R/bounded poll ablation-score-1-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T001336.216391+0000/result.json; original remote job retained.
 
 2026-11-11T00:13:40.161728+00:00 — RESULT R/bounded collect-json codec-metadata-export-v2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T001337.358110+0000/result.json; original remote job retained.
+
+2026-11-11T00:14:51.088480+00:00 — PRE-STEP R/codec metadata transport cancellation diagnosis: authority=AUTHORIZATION.md fix-3; duplicate check=original transfer identity, no replacement or scoring; account=aajayagh, GPU=0. Read original status/log/output inventory and any finished metadata manifests before choosing an alternative. Preserve all partial archive bytes.
+
+2026-11-11T00:14:52.150915+00:00 — PRE-STEP R/bounded collect-json ablation-metadata-export-1-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:14:54.907124+00:00 — RESULT R/bounded collect-json ablation-metadata-export-1-1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T001452.150626+0000/result.json; original remote job retained.
+
+2026-11-11T00:14:56.701953+00:00 — RESULT R/cancelled metadata transport observation: ORIGINAL_CANCELLED_TRANSPORT_OBSERVED; evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/cancel-diagnosis/receipt.json
