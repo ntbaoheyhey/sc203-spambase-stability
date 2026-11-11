@@ -1,22 +1,21 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T18:15:00.892070+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 observe original CPU continuation owners
-Exact next action: Collect original COMPLETE CPU profile/contracts or Pareto owner once; bind matched 77-step CPU recovery only with measured complete-session feasibility and certified runtime; keep F1/F2 gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `11bda4e8d5cb66ff9843f405c577c1bc6ee1c5de`.
+Updated UTC: 2026-11-11T18:18:20.341552+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 bounded collect-json f0-cpu-check-v22
+Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `65b95510c33b6cacf9df93246690fffdf9d9541e`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T181500.892070+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 89.675 GB (89674539008 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T181820.341552+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 89.631 GB (89630945280 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 166 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-03-v22-20261110 / 144448820 | 2026-11-11T17:51:56.090499+00:00 | RUNNING / 2026-11-11T18:15:00.811817+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T18:13:13.843572+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-03-v22-20261110 / 144448820 | 2026-11-11T17:51:56.090499+00:00 | RUNNING / 2026-11-11T18:18:15.992518+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T18:18:15.418537+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T18:13:10.987048+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-f0-cpu-check-v22-20261110 / 144452513 | 2026-11-11T18:13:08.770925+00:00 | COMPLETE / 2026-11-11T18:14:58.644496+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-f0-train-cpu-v22-20261110 / 144451400 | 2026-11-11T18:06:30.128625+00:00 | RUNNING / 2026-11-11T18:14:55.972515+00:00 | unknown / 10800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-f0-train-cpu-v22-20261110 / 144451400 | 2026-11-11T18:06:30.128625+00:00 | RUNNING / 2026-11-11T18:18:17.128829+00:00 | unknown / 10800s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 5843; complete commands and elapsed times are preserved in the evidence file.
