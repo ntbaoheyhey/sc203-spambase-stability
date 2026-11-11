@@ -6753,3 +6753,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:59:41.929379+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T135937.667315+0000/result.json
 
 2026-11-11T13:59:53.832036+00:00 — RESULT R/bounded collect-json train-ec-p04-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T135855.384828+0000/result.json; original remote job retained.
+
+2026-11-11T14:00:16.917369+00:00 — PRE-STEP v22/full-cache boundary re-entry: authority=AUTHORIZATION.md v22, fix-1/fix-3 and sections 5b/5e; duplicate check=original committed job identities, original collector receipts and active processes; account=none/GPU=0. Preserve the running finite access plan, original EC owners, seals and existing amendments. Reconcile metadata only.
+
+2026-11-11T14:00:20.051414+00:00 — RESULT v22/full-cache boundary reconciled: EC collected=515/570, first blend collection verified; evidence=outputs/v16_20261108T162135Z/v22/full-cache-reentry/2026-11-11T140020.011228+0000/receipt.json
