@@ -7167,3 +7167,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:57:30.878524+00:00 — PRE-STEP v22/original F0 bounded logs: authority=sections 5b/5e; duplicate check=only committed original pilot and CPU-profile identities; account=lquangnhtt/GPU=0. Read-only serialized streams, at most 15 seconds each; no retry, metric or job mutation.
 
 2026-11-11T16:58:21.913655+00:00 — RESULT v22/original F0 bounded logs saved; evidence=outputs/v16_20261108T162135Z/v22/f0-live-observations/2026-11-11T165730.878103+0000/receipt.json
+
+2026-11-11T17:01:16.981041+00:00 — PRE-STEP v22/original F0 and Pareto status: authority=v22 sections 2/5b/5e; duplicate check=committed original identities, read-only serialized poll, terminal owners skipped; account=lquangnhtt/GPU=0. No resubmission, scientific metric, model call or repeated seal.
+
+2026-11-11T17:01:25.495232+00:00 — RESULT v22/original F0 and Pareto status: [["fgd-f0-oracle-v22", "RUNNING"], ["dft-f0-oracle-v22", "RUNNING"], ["f0-eval-cpu-v22", "RUNNING"], ["blend-dev-source-02-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/f0-active-observations/2026-11-11T170116.980544+0000/receipt.json
