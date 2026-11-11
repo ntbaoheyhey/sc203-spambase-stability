@@ -3209,3 +3209,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:34:04.850828+00:00 — PRE-STEP R/collect original metadata archives: authority=Phase R original collection and AUTHORIZATION.md fix-3; duplicate check=one terminal transfer, absent original receipts, no active original collectors, exact source version/result/listing pins; account=aajayagh, CPU/GPU=0. Download metadata only, verify archives and all members before writes; zero metric/model/audio calls.
 
 2026-11-11T00:34:13.512652+00:00 — RESULT R/original metadata import codec-score-run1400-4part-3: 10583 exact file hashes PASS; original metric identity retained; evidence=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-3/metadata-collection.json
+
+2026-11-11T00:34:38.710389+00:00 — RESULT R/metadata archive operation: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/imports/2026-11-11T003404.850902+0000/result.json
+
+2026-11-11T00:34:39.901328+00:00 — PRE-STEP R/bounded collect-json ablation-metadata-export-1-3: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:34:40.972400+00:00 — PRE-STEP R/bounded collect-json codec-metadata-part4-v3: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:34:48.504796+00:00 — RESULT R/bounded collect-json ablation-metadata-export-1-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003439.900998+0000/result.json; original remote job retained.
+
+2026-11-11T00:34:51.496076+00:00 — RESULT R/bounded collect-json codec-metadata-part4-v3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003440.972076+0000/result.json; original remote job retained.
