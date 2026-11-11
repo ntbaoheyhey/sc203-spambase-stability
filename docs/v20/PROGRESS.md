@@ -6671,3 +6671,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:41:46.278625+00:00 — PRE-STEP v22/blend owned-result collection: authority=v22 V.2/section 5e and fix-1; duplicate check=original remote COMPLETE, no full collection receipt and original interrupted local collector exited; account=lquangnhtt, GPU=0. Preserve downloaded files; collect only missing new-result seals. Imported seals are verified and referenced at original owner paths, never claimed as newly downloaded remote copies.
 
 2026-11-11T13:41:52.252073+00:00 — RESULT v22/blend incremental collection: PARKED_TRANSFER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v22/blend-owned-collection/2026-11-11T134146.278102+0000/receipt.json; original imports reused without scoring.
+
+2026-11-11T13:47:08.900904+00:00 — PRE-STEP v22/context continuation: authority=AUTHORIZATION.md:57-67, fix-1/fix-3 and v22; duplicate check=original committed identities, complete collection hashes and live local collectors; account=none/GPU=0. Reconcile successful I/O recovery, full-cache preparation and original native-mono results. No remote replay, metric, training or amendment.
+
+2026-11-11T13:47:15.893636+00:00 — RESULT v22/context continuation: original evidence rehashed; collected sources={"audio": 570, "ec": 486}; no new job or scientific result; evidence=outputs/v16_20261108T162135Z/v22/context-continuation/2026-11-11T134708.900635+0000/receipt.json
