@@ -72,3 +72,7 @@ A conservative prospective CPU bound is derived from nine times the entire origi
 ## 2026-11-11T10:32:29.097790+00:00 — original binary metadata certified
 
 The original private CPU verifier passed all 33,124 membership checks over 33,123 unique files and six transport tests in 62.257 seconds. One identical manifest belongs to both archives, so its reuse is required. A local collector assumption was corrected using the committed member inventories; original bytes and reports were unchanged. Evidence: `outputs/v16_20261108T162135Z/v22/binary-summary-reconciliation-v1/receipt.json`. Owner-local transport is verified; no scoring or second kernel was launched.
+
+## 2026-11-11T14:24:43.619131+00:00 — original sparse predecessor verified
+
+The first source has 189 newly owned sealed requests and reuses 10675 unchanged original requests. Its incremental collection is preserved. The strict transport adapter resolves referenced original collections, rejects duplicate ownership and conflicting bytes, and verifies the complete original audit union. Twelve synthetic tests pass; the actual original metadata passes without rescoring or audio transfer. Pinned-runtime certification still precedes the next owner. Evidence: `outputs/v16_20261108T162135Z/v22/blend-sparse-original-audit-v2/receipt.json`; SHA256 `5e5054dfdf49ab19398db49fae23233efa85e7e12c727aec347f83060c03cb43`.
