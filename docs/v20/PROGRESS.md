@@ -4403,3 +4403,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T04:17:42.042164+00:00 — RESULT R/bounded poll extension-score-4-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T041739.462036+0000/result.json; original remote job retained.
 
 2026-11-11T04:17:42.127083+00:00 — RESULT R/bounded poll extension-score-6-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T041737.921907+0000/result.json; original remote job retained.
+
+2026-11-11T04:18:18.224197+00:00 — RESULT R/bounded poll extension-score-2-1: PARKED_OBSERVER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T041732.832073+0000/result.json; original remote job retained.
