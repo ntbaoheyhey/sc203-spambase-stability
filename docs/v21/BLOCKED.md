@@ -651,3 +651,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original request; no recovery.
 - Next: wait for a verified free slot or use an already-authorized account after private-input verification; preserve original evidence and use a distinct recovery owner.
 - User decision: none; existing jobs are uninterrupted.
+
+## 2026-11-11T22:38:21.492825+00:00 — distributed FGD scorer private access
+
+- Item: first recipient read of the newly created private render returned HTTP403; no score job was submitted. The original transport is preserved.
+- Evidence: `outputs/v16_20261108T162135Z/v23/f0-capacity-access-continuation-v1/receipt.json`.
+- Attempts: one recipient probe, zero scientific attempts. The local missing summary handler is repaired separately.
+- Next: read and merge only approved private Viewer grants on the exact three dependencies, then verify recipient access. Preserve all existing permissions and original versions.
+- User decision: none under the existing private SC203 distribution authority.

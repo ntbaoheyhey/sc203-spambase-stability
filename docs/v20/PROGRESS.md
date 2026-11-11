@@ -8183,3 +8183,17 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T22:35:49.835413+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-11T22:37:09.598417+00:00 — RESULT v23/F0 wave observation: 34 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-11T223549.835128+0000/receipt.json
+
+2026-11-11T22:37:44.344198+00:00 — PRE-STEP v23/F0 capacity and scorer access continuation: authority=W.6/5b/5e; duplicate check=original rejected-no-job receipt, absent replacement and never-submitted distributed FGD scorer; accounts=lquangnhtt/vientaifjs, preparation only/GPU=0. Preserve all original bytes. Prepare a distinct unchanged render recovery and private read access; no submission or metric.
+
+2026-11-11T22:38:21.406288+00:00 — PRE-STEP v23/F0 capacity and scorer access continuation: authority=W.6/5b/5e; duplicate check=original rejected-no-job receipt, absent replacement and never-submitted distributed FGD scorer; accounts=lquangnhtt/vientaifjs, preparation only/GPU=0. Preserve all original bytes. Prepare a distinct unchanged render recovery and private read access; no submission or metric.
+
+2026-11-11T22:38:21.493024+00:00 — RESULT v23/F0 capacity and access prepared: byte-identical DFT partition 17 recovery and exact private access plan; no remote action. Evidence=outputs/v16_20261108T162135Z/v23/f0-capacity-access-continuation-v1/receipt.json
+
+2026-11-11T22:39:02.319057+00:00 — PRE-STEP R/submit fgd-f0-render-18-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-render-18-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T22:39:08.589017+00:00 — RESULT R/submit fgd-f0-render-18-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T223902.319484+0000/result.json; no retry.
+
+2026-11-11T22:40:10.807012+00:00 — PRE-STEP v23/local publication closeout: authority=5b/fix-1; duplicate check=preserved successful original submission and local staged paths; account=none/GPU=0. Archive the extra-newline preparation snapshot as byte-exact JSON and finish only local Git checkpoints. No remote retry, test or scientific call.
+
+2026-11-11T22:40:11.491678+00:00 — RESULT v23/local publication closeout: original FGD partition 18 is submitted once; byte-exact preparation snapshot preserved; evidence=outputs/v16_20261108T162135Z/v23/capacity-publication-repair/2026-11-11T224010.806662+0000/receipt.json
