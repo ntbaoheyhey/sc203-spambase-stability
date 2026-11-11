@@ -7545,3 +7545,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:57:33.456379+00:00 — RESULT v23/W.2 original ERROR retained; CPU pair running; original collectors preserved; evidence=outputs/v16_20261108T162135Z/v23/session-reentry/2026-11-11T195733.315058+0000/receipt.json
 
 2026-11-11T19:59:04.917272+00:00 — PRE-STEP v23/W.2 original diagnostics: authority=W.2/W.4/W.6 and 5b; duplicate check=original ERROR identity, no diagnostic receipt or live duplicate; account=lquangnhtt/quota=0 GPU. Queue behind the original account collector without interruption. Only small JSON/logs, maximum 175 MB; projected free bytes=88003978816. No audio/latent/archive transfer.
+
+2026-11-11T20:00:43.987163+00:00 — PRE-STEP v23/native-dev mounted verification binding: authority=W.6, 5e CPU alternatives and amendment-2; duplicate check=unsubmitted immutable native-I/O spec, no registry owner; account=lquangnhtt CPU/quota=0 GPU. Eight original recipient receipts retained; remaining sources have original same-owner private identity or verified private viewer grant. Verify recipient mount and every byte inside the already-prepared CPU diagnostic before any later scientific use. No recipient-readback claim is made for the two missing API receipts.
+
+2026-11-11T20:00:43.988262+00:00 — RESULT v23/native-dev CPU mount verifier ready; original preparation unchanged; evidence=outputs/v16_20261108T162135Z/v23/native-dev-mount-check/2026-11-11T200043.987376+0000/receipt.json
