@@ -7671,3 +7671,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:51:57.373885+00:00 — RESULT v23/DFT final render: 19 immutable bundles ready; evidence=outputs/v16_20261108T162135Z/v23/dft-final-render-binding-v1/receipt.json
 
 2026-11-11T20:52:51.325320+00:00 — RESULT v22/serial blend collection: PASS_SERIAL_OWNED_SEALS_AND_ORIGINAL_INPUT_REUSE; evidence=outputs/v16_20261108T162135Z/v22/serial-blend-collections/2026-11-11T204552.621279+0000/receipt.json
+
+2026-11-11T20:53:29.730120+00:00 — PRE-STEP R/submit dft-f0-render-01-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-render-01-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T20:53:36.018012+00:00 — RESULT R/submit dft-f0-render-01-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T205329.730362+0000/result.json; no retry.
