@@ -3665,3 +3665,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:22:04.384182+00:00 — PRE-STEP R/extension capacity alternative extension-render-1-capacity-r1: authority=AUTHORIZATION.md fix-3 alternate-account scope; duplicate check=one refused request, zero identity and committed complete owner listing, no created kernel or replacement folder; account=lquangnhtt, preparation/GPU=0. Preserve source support, scientific worker bytes and original rejection; exact input/asset/quota checks precede launch.
 
 2026-11-11T01:22:04.437958+00:00 — RESULT R/extension capacity alternative prepared: extension-render-1-capacity-r1, no remote job or metric, original refusal preserved; evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-capacity-v1/extension-render-1-capacity-r1/plan.json
+
+2026-11-11T01:22:23.622995+00:00 — PRE-STEP R/extension private dataset grant: authority=AUTHORIZATION.md private six-account scope and registered extension/fix-3; duplicate check=committed unsubmitted owner plan, existing private datasets, no replaced evidence; account=lquangnhtt, GPU=0. No dataset version or visibility change; no download, job or metric.
+
+2026-11-11T01:22:24.712032+00:00 — PRE-STEP R/extension GPU submit extension-render-2: authority=AUTHORIZATION.md v20c registered one-time extension and fix-3; duplicate check=original committed disjoint plan, absent submission/accounting, verified exact input and model receipts; account=lquangnhtt; quota=fresh real quota and conservative reservation checked inside submit_gpu before sole SaveKernel. No FGD training, new audio or metric call.
+
+2026-11-11T01:22:26.949885+00:00 — RESULT R/extension dataset grant lquangnhtt: PARKED_DIAGNOSE_NO_JOB; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-grant-2026-11-11T012223.623195+0000/result.json
+
+2026-11-11T01:22:31.536863+00:00 — RESULT R/extension GPU submit extension-render-2: COMPLETE_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-submit-2026-11-11T012224.712255+0000/result.json
