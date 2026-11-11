@@ -7917,3 +7917,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:42:44.411334+00:00 — PRE-STEP R/submit fgd-f0-render-03-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-render-03-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T21:42:50.652787+00:00 — RESULT R/submit fgd-f0-render-03-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T214244.411510+0000/result.json; no retry.
+
+2026-11-11T21:43:54.419623+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=lquangnhtt/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-11T21:43:55.605008+00:00 — PRE-STEP R/submit dft-f0-render-03-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-render-03-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T21:44:00.537346+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-11T214354.419272+0000/receipt.json
+
+2026-11-11T21:44:01.745357+00:00 — RESULT R/submit dft-f0-render-03-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T214355.605208+0000/result.json; no retry.
