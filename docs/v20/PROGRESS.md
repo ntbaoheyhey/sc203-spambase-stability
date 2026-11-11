@@ -4695,3 +4695,23 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T05:04:40.767727+00:00 — PRE-STEP v22/resume after user interruption: authority=AUTHORIZATION.md single v22 entry and latest identical v22 prompt; duplicate check=original submissions, collection hashes and live collectors; account=none, quota=0 GPU. Preserve all remote jobs and original collectors; no repeated amendment.
 
 2026-11-11T05:04:45.335527+00:00 — RESULT v22/continuation after interruption: original collections verified, collector retained, repeated prompt identical; evidence=outputs/v16_20261108T162135Z/v22/resume/2026-11-11T050440.767255+0000/receipt.json
+
+2026-11-11T05:05:14.108635+00:00 — PRE-STEP R/bounded poll extension-score-2-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T05:05:15.963061+00:00 — PRE-STEP R/bounded poll extension-score-1-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T05:05:17.645982+00:00 — RESULT R/bounded poll extension-score-2-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T050514.108197+0000/result.json; original remote job retained.
+
+2026-11-11T05:05:17.713076+00:00 — PRE-STEP R/bounded poll extension-render-3-private-r1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T05:05:19.457930+00:00 — PRE-STEP R/bounded poll extension-score-5-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T05:05:20.175718+00:00 — RESULT R/bounded poll extension-score-1-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T050515.962677+0000/result.json; original remote job retained.
+
+2026-11-11T05:05:20.465443+00:00 — RESULT R/bounded poll extension-render-3-private-r1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T050517.712745+0000/result.json; original remote job retained.
+
+2026-11-11T05:05:21.603808+00:00 — PRE-STEP R/bounded poll extension-score-6-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T05:05:23.724764+00:00 — RESULT R/bounded poll extension-score-5-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T050519.457326+0000/result.json; original remote job retained.
+
+2026-11-11T05:05:25.778400+00:00 — RESULT R/bounded poll extension-score-6-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T050521.603233+0000/result.json; original remote job retained.
