@@ -8277,3 +8277,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T23:03:38.763321+00:00 — PRE-STEP R/submit dft-f0-render-18-balance-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-render-18-balance-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T23:03:44.287281+00:00 — RESULT R/submit dft-f0-render-18-balance-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T230338.763526+0000/result.json; no retry.
+
+2026-11-11T23:04:18.032534+00:00 — PRE-STEP v22/original serial blend collection: authority=v22 V change 2 and 5b/5e; duplicate check=original committed identity, absent collection and active collector, complete ordered predecessor receipts; account=lquangnhtt/GPU=0. Download only summaries and new seals; retain all inherited seals at their original owners. No metric, audio or job execution.
+
+2026-11-11T23:04:19.127657+00:00 — PRE-STEP R/submit dft-f0-render-19-balance-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tnpham1710, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-render-19-balance-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T23:04:25.019160+00:00 — RESULT R/submit dft-f0-render-19-balance-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T230419.127841+0000/result.json; no retry.
