@@ -3031,3 +3031,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:17:48.950463+00:00 — PRE-STEP R/collect original metadata archives: authority=Phase R original collection and AUTHORIZATION.md fix-3; duplicate check=one terminal transfer, absent original receipts, no active original collectors, exact source version/result/listing pins; account=mnhcutephoomaique, CPU/GPU=0. Download metadata only, verify archives and all members before writes; zero metric/model/audio calls.
 
 2026-11-11T00:17:56.744939+00:00 — RESULT R/original metadata import ablation-score-1-1: 6148 exact file hashes PASS; original metric identity retained; evidence=outputs/v16_20261108T162135Z/v20b/ablation-score-1-1/metadata-collection.json
+
+2026-11-11T00:18:08.911465+00:00 — RESULT R/metadata archive operation: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/imports/2026-11-11T001748.950693+0000/result.json
+
+2026-11-11T00:18:10.103299+00:00 — PRE-STEP R/submit codec-metadata-part3-v3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-metadata-part3-v3/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T00:18:11.205105+00:00 — PRE-STEP R/bounded poll baseline-score-dev4-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:18:12.579472+00:00 — RESULT R/bounded poll baseline-score-dev4-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T001811.204816+0000/result.json; original remote job retained.
