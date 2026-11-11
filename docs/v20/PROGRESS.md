@@ -7211,3 +7211,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T17:21:33.403595+00:00 — RESULT v22/serial blend collection: PASS_SERIAL_OWNED_SEALS_AND_ORIGINAL_INPUT_REUSE; evidence=outputs/v16_20261108T162135Z/v22/serial-blend-collections/2026-11-11T171400.588812+0000/receipt.json
 
 2026-11-11T17:21:35.329264+00:00 — RESULT v22/original F0 and Pareto status: [["fgd-f0-oracle-v22", "RUNNING"], ["dft-f0-oracle-v22", "RUNNING"], ["f0-eval-cpu-v22", "COMPLETE"], ["blend-dev-source-02-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v22/f0-active-observations/2026-11-11T172028.958948+0000/receipt.json
+
+2026-11-11T17:23:14.567159+00:00 — PRE-STEP v22/original F0 bounded logs: authority=sections 5b/5e; duplicate check=only committed original pilot and CPU-profile identities; account=lquangnhtt/GPU=0. Read-only serialized streams, at most 15 seconds each; no retry, metric or job mutation.
+
+2026-11-11T17:23:49.589789+00:00 — RESULT v22/original F0 bounded logs saved; evidence=outputs/v16_20261108T162135Z/v22/f0-live-observations/2026-11-11T172314.566814+0000/receipt.json
