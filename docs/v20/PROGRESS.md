@@ -3177,3 +3177,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:29:31.891595+00:00 — PRE-STEP R/bounded poll baseline-score-dev3-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T00:29:34.871550+00:00 — RESULT R/bounded poll baseline-score-dev3-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T002931.891278+0000/result.json; original remote job retained.
+
+2026-11-11T00:32:24.993855+00:00 — PRE-STEP R/bounded collect-json ablation-metadata-export-1-3: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:32:26.077937+00:00 — PRE-STEP R/bounded collect-json codec-metadata-part3-v3: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:32:27.233883+00:00 — PRE-STEP R/bounded collect-json codec-metadata-part4-v3: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:32:28.786406+00:00 — RESULT R/bounded collect-json ablation-metadata-export-1-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003224.993539+0000/result.json; original remote job retained.
+
+2026-11-11T00:32:34.971798+00:00 — RESULT R/bounded collect-json codec-metadata-part3-v3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003226.077626+0000/result.json; original remote job retained.
+
+2026-11-11T00:32:36.851925+00:00 — RESULT R/bounded collect-json codec-metadata-part4-v3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003227.233548+0000/result.json; original remote job retained.
