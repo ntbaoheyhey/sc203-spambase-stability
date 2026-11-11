@@ -164,3 +164,24 @@ No new authorization entry, repeated sampler, new encoding or repeated metric. A
 | F1 predicted latents / training / gates / ablations / fANOVA | IN PROGRESS only for existing dev latents; training NOT STARTED | Independent F0 gates remain closed. |
 | V.6 self-switch | NOT STARTED | Existing no-switch proposal retained; missing empirical evidence. |
 | F2 freeze / prereg / final report | NOT STARTED | F1 remains gated; fresh-test scoring forbidden. |
+
+## 2026-11-11T20:47:19.753471+00:00 — original W.2 and DFT completion
+
+This supersedes earlier pending wording; all original v22/v23 rows and evidence remain preserved.
+
+| Item | State | Evidence |
+|---|---|---|
+| D-0; Phase R; provenance; v22 research/validity/designs/baselines | DONE | Existing committed reports and original analysis/audit hashes rechecked in receipt below. |
+| W.1 paired sampler/bounds | DONE | Original two 77-step traces passed; CUDA cause remains unknown. |
+| W.2 private versioned dataset and mounted bytes | DONE | `outputs/v16_20261108T162135Z/v20b/f0-real-mount-v23/collected-summary/prepared-mount-verification/result.json`, SHA256 `d2c70e95180773199768e3bfe8bc5fd61962b881627074b56bf2d874b30a6b47`; 1496 verified members, version 1. |
+| W.3 literature/outline and encoder-X contracts | DONE for preparation | Original 13/13 remote contracts; pinned-weight profile/F1 integration still pending. |
+| Native-dev I/O and CPU evaluation compatibility | DONE | Original 64-source/448-variant I/O PASS and 112 contracts. |
+| DFT CPU training | DONE | `outputs/v16_20261108T162135Z/v20b/dft-f0-cpu-r1-v22/collected-summary/dft-f0/result.json`, SHA256 `356bf9cbc7593df8c3651c007ebe7805f14767588a9573b29c8f545b2b37c5ff`; 77 fixed steps; final adapter bytes must still be checked on Kaggle before use. |
+| FGD CPU training; both F0 quality gates; F0.2 | IN PROGRESS | Original FGD retained; no quality result or gate verdict. |
+| GPU recovery | NOT STARTED | Preserve the in-flight CPU pair; no repeat of a completed pilot. W.1 settings remain required if a future diagnosed GPU recovery is needed. |
+| Pareto frontier | IN PROGRESS | Original third owner COMPLETE, missing metadata only; no rescoring. |
+| W.4/W.5/W.6 and ongoing operations | IN PROGRESS | Eight-profile scope, disk guard, Kaggle-only compute, original watcher/accounting retained. |
+| F1/G-F1/ablations/seeds/type robustness/fANOVA; V.6 switch | NOT STARTED | Independent F0 gates still closed; existing dev latents retained. |
+| F2 freeze/prereg/final report | NOT STARTED | F1 remains gated; fresh-test scoring forbidden. |
+
+Receipt: `outputs/v16_20261108T162135Z/v23/mount-and-dft-reconciliation/2026-11-11T204719.624242+0000/receipt.json`. No duplicate authorization, job, model call, sealed metric or statistical analysis.

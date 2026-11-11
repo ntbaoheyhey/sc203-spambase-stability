@@ -7661,3 +7661,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:45:52.621008+00:00 — PRE-STEP v23/Pareto resume transport: maximum missing metadata transfer 100 MB; projected free bytes=86966865664. Adopt original interrupted JSON only after pinned owner/script and full seal/summary verification. No inherited metric downloads.
 
 2026-11-11T20:46:50.007842+00:00 — STATE HEAD mismatch: prior checkpoint 6f27f9f2dc66589a9bf491f428563162167e708e, live cef1b1a16b735f46546af05a8318b293c0c2abca; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T204650.007842+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-11T20:47:19.623875+00:00 — PRE-STEP v23/D-0 W2 and original DFT closure: authority=D-0, W.1/W.2/W.6 and 5b/5e; duplicate check=original COMPLETE mount certificate and original DFT final metadata, no evaluation submission; account=none/quota=0 GPU. Check JSON receipts only; no audio, checkpoint transfer, model, metric or statistical recomputation.
+
+2026-11-11T20:47:19.754877+00:00 — RESULT v23/W2 DONE and DFT CPU fixed-step training DONE; quality remains pending; evidence=outputs/v16_20261108T162135Z/v23/mount-and-dft-reconciliation/2026-11-11T204719.624242+0000/receipt.json
