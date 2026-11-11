@@ -6849,3 +6849,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:17:34.593719+00:00 — PRE-STEP v22/active cache status batch: authority=v22 section 5/5b/5e; duplicate check=original submitted identities, status-only, no metric or new job; accounts=lquangnhtt; GPU=0. Serialized per account, preserving all running owners and collectors.
 
 2026-11-11T14:17:37.040770+00:00 — RESULT v22/active cache status batch: [["train-ec-p17-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cache-status/2026-11-11T141734.575487+0000/receipt.json
+
+2026-11-11T14:18:26.193339+00:00 — PRE-STEP v22/original sparse blend integrity: authority=v22 V change 2 and sections 5b/5e; duplicate check=first owner COMPLETE and original sparse collection already sealed, inspect existing metadata only; account=none/GPU=0. Verify every original imported/new request hash and complete union; no copied audio, metric request, new job or selection.
+
+2026-11-11T14:20:09.365981+00:00 — PRE-STEP v22/sparse predecessor transport: authority=v22 Pareto reporting and sections 5b/5e; duplicate check=original first blend owner COMPLETE and collected, zero new metric or job; account=none/GPU=0. Test inherited-source reconstruction against immutable original seals before binding another blend owner. Local draft/compilation preceded this log; no execution, data change or scientific call occurred.
+
+2026-11-11T14:20:09.628764+00:00 — RESULT v22/sparse predecessor transport: 12 synthetic tests PASS, prior empty imported directory assumption diagnosed; evidence=outputs/v16_20261108T162135Z/v22/blend-sparse-cache-preparation-v2/receipt.json; no original evidence or metric changed.
