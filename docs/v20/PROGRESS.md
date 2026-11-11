@@ -3117,3 +3117,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:25:36.273819+00:00 — RESULT R/bounded collect-json ablation-metadata-export-1-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T002533.376902+0000/result.json; original remote job retained.
 
 2026-11-11T00:25:36.599192+00:00 — RESULT R/bounded collect-json codec-metadata-part3-v3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T002534.517539+0000/result.json; original remote job retained.
+
+2026-11-11T00:26:22.658857+00:00 — PRE-STEP 5e prepare frozen clean latent cache construction: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-11T00:27:07.931662+00:00 — PRE-STEP R/bounded poll baseline-score-dev4-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:27:10.184530+00:00 — RESULT R/bounded poll baseline-score-dev4-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T002707.931361+0000/result.json; original remote job retained.
