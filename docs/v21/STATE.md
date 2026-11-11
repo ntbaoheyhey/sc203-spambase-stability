@@ -1,17 +1,18 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T21:19:09.549945+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 prepare private F0 sources and new-profile bootstraps
-Exact next action: Apply only missing private source viewers serially, then verify all recipients. Run the two unique CPU runtime-only bootstraps before new-profile research use; preserve original DFT/FGD renders and all final weights.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4f01d30fb139487214f64cd5ce72d6cdd9fc39b5`.
+Updated UTC: 2026-11-11T21:20:06.271659+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R submit bootstrap-f0-cement-v23
+Exact next action: Continue private F0 grants and collect the original runtime-only bootstrap; preserve both first renders.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f5c97dc53a4301f90fa61ab81cf3a997e96e5a9c`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T211909.549945+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 86.624 GB (86623727616 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T212006.271659+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 86.597 GB (86597074944 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 178 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 179 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T21:16:10.636473+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| cementtttt | cementtttt/sc203-v20-bootstrap-f0-cement-v23-20261110 / 144475880 | 2026-11-11T21:20:03.682089+00:00 | NOT_YET_POLLED / 2026-11-11T21:20:03.682089+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T21:16:07.677648+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-dft-f0-render-01-v23-20261110 / 144473112 | 2026-11-11T20:53:30.771754+00:00 | RUNNING / 2026-11-11T21:17:20.272323+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
