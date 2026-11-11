@@ -3645,3 +3645,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:19:44.713768+00:00 — PRE-STEP R/submit extension-codec-6: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-codec-6/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T01:19:50.325309+00:00 — RESULT R/submit extension-codec-6: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T011944.713930+0000/result.json; no retry.
+
+2026-11-11T01:20:03.647323+00:00 — PRE-STEP R/extension private dataset verify: authority=AUTHORIZATION.md private six-account scope and registered extension/fix-3; duplicate check=committed unsubmitted owner plan, existing private datasets, no replaced evidence; account=lquangnhtt, GPU=0. No dataset version or visibility change; no download, job or metric.
+
+2026-11-11T01:20:12.566173+00:00 — RESULT R/extension dataset verify lquangnhtt: RECIPIENT_PRIVATE_EXTENSION_DATASETS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T012003.647480+0000/result.json
