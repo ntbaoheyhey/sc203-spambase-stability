@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T00:32:49.031778+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T00:33:07.518569+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 bounded collect-json codec-metadata-part4-v3
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ebd16f12df1c6676554cd5313da8ec1441771f0a`.
+Phase/step: v21 R poll baseline-score-dev2-part2
+Exact next action: Collect terminal original owners once; keep FGD gates closed pending full-support analysis and continue independent section-5e work.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `cc93a9051647bc002b94158db68e123e6a8f5daf`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T003249.031778+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 148.036 GB (148035981312 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T003307.518569+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 148.036 GB (148036030464 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 62 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -16,11 +16,11 @@ All 62 tracked job identities and receipt hashes are in the evidence file; termi
 | tietietie | tietietie/sc203-v20-ablation-metadata-export-1-3-20261110 / 144293556 | 2026-11-11T00:21:02.154875+00:00 | RUNNING / 2026-11-11T00:32:28.746239+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-ablation-score-1-3-20261110 / 144264908 | 2026-11-10T20:25:31.342325+00:00 | COMPLETE / 2026-11-11T00:17:05.037843+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-baseline-score-dev1-part1-20261110 / 144279760 | 2026-11-10T22:34:33.443441+00:00 | RUNNING / 2026-11-11T00:28:23.327753+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-baseline-score-dev1-part2-20261110 / 144278474 | 2026-11-10T22:22:59.467107+00:00 | RUNNING / 2026-11-11T00:28:58.885340+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
-| tietietie | tietietie/sc203-v20-baseline-score-dev2-part1-20261110 / 144279414 | 2026-11-10T22:30:47.655960+00:00 | RUNNING / 2026-11-11T00:29:24.618200+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev2-part2-20261110 / 144279495 | 2026-11-10T22:31:41.985441+00:00 | RUNNING / 2026-11-11T00:27:49.178869+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-baseline-score-dev1-part2-20261110 / 144278474 | 2026-11-10T22:22:59.467107+00:00 | RUNNING / 2026-11-11T00:33:04.789080+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
+| tietietie | tietietie/sc203-v20-baseline-score-dev2-part1-20261110 / 144279414 | 2026-11-10T22:30:47.655960+00:00 | RUNNING / 2026-11-11T00:33:07.044768+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev2-part2-20261110 / 144279495 | 2026-11-10T22:31:41.985441+00:00 | RUNNING / 2026-11-11T00:33:09.238836+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-baseline-score-dev3-part1-20261110 / 144279546 | 2026-11-10T22:32:26.043833+00:00 | RUNNING / 2026-11-11T00:29:34.827741+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-baseline-score-dev3-part2-20261110 / 144278362 | 2026-11-10T22:22:02.418248+00:00 | RUNNING / 2026-11-11T00:29:14.107051+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-baseline-score-dev3-part2-20261110 / 144278362 | 2026-11-10T22:22:02.418248+00:00 | RUNNING / 2026-11-11T00:33:03.253711+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev3-part3-20261110 / 144279665 | 2026-11-10T22:33:33.085473+00:00 | RUNNING / 2026-11-11T00:28:00.340625+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-baseline-score-dev4-part1-20261110 / 144284402 | 2026-11-10T23:14:04.981712+00:00 | RUNNING / 2026-11-11T00:32:28.236381+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev4-part2-20261110 / 144284519 | 2026-11-10T23:15:17.813457+00:00 | RUNNING / 2026-11-11T00:28:10.310918+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
@@ -31,8 +31,8 @@ All 62 tracked job identities and receipt hashes are in the evidence file; termi
 | aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-4-20261110 / 144257474 | 2026-11-10T19:21:49.590285+00:00 | COMPLETE / 2026-11-10T22:19:12.173407+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 29422, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
-Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
+Process PIDs: 29717, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
+Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: Operation requires diagnosis; never resubmit
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.

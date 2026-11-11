@@ -3189,3 +3189,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:32:34.971798+00:00 — RESULT R/bounded collect-json codec-metadata-part3-v3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003226.077626+0000/result.json; original remote job retained.
 
 2026-11-11T00:32:36.851925+00:00 — RESULT R/bounded collect-json codec-metadata-part4-v3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003227.233548+0000/result.json; original remote job retained.
+
+2026-11-11T00:33:07.456748+00:00 — PRE-STEP R/poll baseline-score-dev2-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T00:33:07.488466+00:00 — RESULT R/poll baseline-score-dev2-part2: returncode=1; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T003307.456941+0000/result.json; no retry.
