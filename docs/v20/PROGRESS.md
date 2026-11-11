@@ -7533,3 +7533,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:50:49.347133+00:00 — PRE-STEP v23/W.2 packaging repair before first submit: authority=v23 W.2/W.6 and local-tooling fix-1; duplicate check=original preparation has no intent, remote identity or registry row; account=lquangnhtt CPU/quota=0 GPU. Preserve v1 unchanged and ship the missing authentication module in a new immutable bundle. No training, scoring, audio processing or local tests.
 
 2026-11-11T19:50:49.353112+00:00 — RESULT v23/W.2 complete package prepared; evidence=outputs/v16_20261108T162135Z/v23/prepared-dataset-preparation-v2/receipt.json; original v1 never submitted, no remote failure or scientific change
+
+2026-11-11T19:51:32.199182+00:00 — PRE-STEP R/submit f0-dataset-v2-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-dataset-v2-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T19:51:37.555706+00:00 — RESULT R/submit f0-dataset-v2-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T195132.199399+0000/result.json; no retry.
