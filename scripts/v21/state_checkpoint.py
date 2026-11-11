@@ -51,7 +51,7 @@ def main():
     names = ['codec-generate-1'] + ['ablation-score-2-' + str(i) for i in range(1, 5)]
     for p in sorted(base.glob('*/submission-intent.json')):
         if p.parent.name.startswith(('codec-score-dev-', 'codec-score-run1400',
-                                     'ablation-score-1-', 'codec-comparison-score', 'bootstrap-', 'codec-dev1p2', 'fgd-audio-', 'baseline-gen-', 'baseline-score-', 'metric-cache-export', 'codec-metadata-', 'ablation-metadata-', 'extension-', 'binary-evidence-', 'train-audio-', 'train-ec-', 'blend-', 'f0-profile-', 'f0-cache-', 'full-train-cache-', 'full-cache-')):
+                                     'ablation-score-1-', 'codec-comparison-score', 'bootstrap-', 'codec-dev1p2', 'fgd-audio-', 'baseline-gen-', 'baseline-score-', 'metric-cache-export', 'codec-metadata-', 'ablation-metadata-', 'extension-', 'binary-evidence-', 'train-audio-', 'train-ec-', 'blend-', 'f0-profile-', 'f0-cache-', 'full-train-cache-', 'full-cache-', 'fgd-f0-', 'dft-f0-')):
             if p.parent.name not in names:
                 names.append(p.parent.name)
     jobs = []
@@ -141,6 +141,11 @@ def main():
             phase_r_summary = ('Phase R: '+analysis['decision_branch']+'; sources='+str(len(analysis['sources']))
                 +'; measurement diagnosis='+str(analysis['measurement_check']['requires_diagnosis'])
                 +'; extension='+str(analysis['extension_required'])+'. F0/F1/F2 remain unrun; a codec result alone does not satisfy F0 prerequisites. Evidence: '+str(analysis_path))
+    f0_jobs = [job for job in jobs if job['name'].startswith(('fgd-f0-', 'dft-f0-'))]
+    if f0_jobs:
+        phase_r_summary = phase_r_summary.replace('F0/F1/F2 remain unrun',
+            'F0 original arms: ' + ', '.join(job['name'] + '=' + job['status'] for job in f0_jobs)
+            + '; F1/F2 remain gated pending independent scientific results')
     lines = [
         '# SC203 v21 live state',
         f'Updated UTC: {utc}; overwritten after each step (maximum 60 lines).',

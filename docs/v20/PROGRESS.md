@@ -7061,3 +7061,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:17:09.704294+00:00 — PRE-STEP v22/full-cache original progress observation: authority=sections 5b/5e; duplicate check=single original running full-cache-r1-v22 identity; account=lquangnhtt/GPU=0. Bounded read-only live logs, no retry or job mutation.
 
 2026-11-11T16:17:26.655322+00:00 — RESULT v22/full-cache original log observation saved; evidence=outputs/v16_20261108T162135Z/v22/full-cache-live-observations/2026-11-11T161726.654178+0000/receipt.json
+
+2026-11-11T16:18:02.714061+00:00 — PRE-STEP v22/paired F0 launch-control completion: authority=v22 sections 2/V.4 and 5b/5e; duplicate check=original full-cache and Pareto jobs retained, both pilot arms have no submission; account=none/GPU=0. Continue interrupted local preparation with crash-window launch guards and explicit arm tracking; no metric, model or remote request.
+
+2026-11-11T16:18:02.797441+00:00 — RESULT v22/paired F0 launch controls: 6 crash-window checks PASS; both arms tracked separately; original scientific worker unchanged; evidence=outputs/v16_20261108T162135Z/v22/paired-f0-launch-control-preparation-v1/receipt.json
