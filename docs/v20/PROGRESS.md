@@ -5763,3 +5763,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T09:22:14.590121+00:00 — RESULT v22/Phase R final report complete: branch=CODEC_G2_ALLOWED; evidence=outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/report/receipt.json; no metrics or statistical replay.
 
 2026-11-11T09:24:20.439172+00:00 — LOCAL TOOLING REPAIR v22/final report checkpoint: valid generated SVG path spacing failed Git whitespace check. Preserve every report/figure byte and original receipt hash; exact-file .gitattributes convention matches prior Phase R figures. Restore only this failed checkpoint index, then commit/push exact paths; no analysis or metric rerun.
+
+2026-11-11T09:28:42.388538+00:00 — STATE HEAD mismatch: prior checkpoint 26e1ced356c71f85afee4ec064498110acb43b66, live b3a1f9ada28e2e44ec628c2af23ecce996d380c1; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T092842.388538+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
