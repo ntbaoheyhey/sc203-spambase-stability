@@ -7355,3 +7355,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:12:32.833252+00:00 — PRE-STEP v22/CPU contract owner tracking: authority=v22 5b/5e; duplicate check=unique committed f0-cpu-check-v22 prepared, no submission; account=none/GPU=0. Add its prefix to saved-receipt state tracking; no model, metric, test or remote job.
 
 2026-11-11T18:12:32.833508+00:00 — RESULT v22/CPU contract owner tracking: f0-cpu and f0-train owners included in live state.
+
+2026-11-11T18:13:06.936013+00:00 — PRE-STEP R/submit f0-cpu-check-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-cpu-check-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T18:13:11.511820+00:00 — RESULT R/submit f0-cpu-check-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T181306.936216+0000/result.json; no retry.

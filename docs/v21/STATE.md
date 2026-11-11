@@ -1,21 +1,22 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T18:12:32.864204+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 track CPU profile and contract owners
-Exact next action: Submit f0-cpu-check-v22 once; monitor original CPU timing and third Pareto owner; bind scientific CPU recovery only after feasibility and exact remote contracts pass.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d273a836f61e23e08acdcbeb4b91cc284a5b70fc`.
+Updated UTC: 2026-11-11T18:13:11.548594+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R submit f0-cpu-check-v22
+Exact next action: Monitor original CPU timing, CPU contracts and third Pareto owner; bind matched CPU recovery only after complete 77-step feasibility and certified runtime.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0b1b123dd2e2ccc585718a5e802d8130427adb2f`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T181232.864204+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 89.725 GB (89725370368 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T181311.548594+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 89.721 GB (89721311232 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 165 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 166 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-03-v22-20261110 / 144448820 | 2026-11-11T17:51:56.090499+00:00 | RUNNING / 2026-11-11T18:07:31.919771+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T18:03:05.329012+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T18:03:02.674824+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-03-v22-20261110 / 144448820 | 2026-11-11T17:51:56.090499+00:00 | RUNNING / 2026-11-11T18:13:17.240219+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T18:13:13.843572+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T18:13:10.987048+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-f0-train-cpu-v22-20261110 / 144451400 | 2026-11-11T18:06:30.128625+00:00 | RUNNING / 2026-11-11T18:10:22.757105+00:00 | unknown / 10800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-f0-cpu-check-v22-20261110 / 144452513 | 2026-11-11T18:13:08.770925+00:00 | NOT_YET_POLLED / 2026-11-11T18:13:08.770925+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-f0-train-cpu-v22-20261110 / 144451400 | 2026-11-11T18:06:30.128625+00:00 | RUNNING / 2026-11-11T18:13:20.626403+00:00 | unknown / 10800s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 5843; complete commands and elapsed times are preserved in the evidence file.
