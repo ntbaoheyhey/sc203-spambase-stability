@@ -5769,3 +5769,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T09:30:30.174934+00:00 — PRE-STEP v22/F0 bind original sigma support: authority=v22 section 2 same prepared sigma and R codec branch; duplicate check=original EC/R7 hashes and absent calibration intent; account=original aajayagh/lquangnhtt owners, GPU=0. Preserve the prepared forty-source calibration subset while using the final hundred-source branch; no new inference, audio or metrics. Planned local latent transfer <=64 MB.
 
 2026-11-11T09:30:30.176443+00:00 — LOCAL TOOLING REPAIR v22/sigma preparation: original generators used summary-collection.json, not metadata-collection.json; submission/summary/runtime receipts were local-only while collected result bytes were already committed. Reconcile and commit these unchanged original receipts before transfer; no remote or scientific failure occurred.
+
+2026-11-11T09:31:00.370506+00:00 — PRE-STEP v22/diagnose cancelled original metadata verifier: authority=v22 5c/5e; duplicate check=original submission and retained HTTP400 from output-list endpoint, no recovery or new collector; account=lquangnhtt/GPU=0. Read the original log once through the separate bounded streaming endpoint before deciding any remedy.
+
+2026-11-11T09:31:02.381380+00:00 — RESULT v22/original cancelled verifier logs: ORIGINAL_CANCEL_LOGS_OBSERVED; evidence=outputs/v16_20261108T162135Z/v22/metadata-verifier-cancel-diagnosis-v1/receipt.json; diagnosis remains pending log inspection, original preserved.

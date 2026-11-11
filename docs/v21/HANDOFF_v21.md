@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T09:30:30.212225+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T09:31:02.429581+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 bind original forty-source F0 sigma calibration
-Exact next action: Retrieve only the 320 hash-pinned original EC/R7 arrays, then run the registered sigma estimator once; continue train cache preparation.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8a08f79539533b3d0e8361f7026791f29d69ea2e`.
+Phase/step: v22 inspect cancelled metadata verifier log
+Exact next action: Read retained original verifier log, record concrete diagnosis/remedy, then continue shared sigma and F0 train cache prerequisites.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b85be653a2bf0772851350272e6cd9accab703f7`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T093030.212225+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.890 GB (105890209792 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T093102.429581+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.854 GB (105854451712 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 103 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
