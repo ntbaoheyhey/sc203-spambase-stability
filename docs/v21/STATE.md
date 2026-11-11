@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T03:13:51.224694+00:00; overwritten after each step (maximum 60 lines).
+Updated UTC: 2026-11-11T03:14:24.490880+00:00; overwritten after each step (maximum 60 lines).
 Phase/step: v21 private plan input verify mnhcutephoomaique
 Exact next action: Continue original Phase R jobs; finish private cache/bootstrap and unique train-dev baseline bindings without opening FGD gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `a0e7b11563d6483f13436b1eeb97a2a2c5c198a1`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `c1303cf15d8a45b0dfeaf7e5ec355683711260f4`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T031351.224694+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 145.300 GB (145299738624 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T031424.490880+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 145.295 GB (145294827520 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 90 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -16,8 +16,8 @@ All 90 tracked job identities and receipt hashes are in the evidence file; termi
 | sirvesta128 | sirvesta128/sc203-v20-bootstrap-extension-cuda-sir-20261110 / 144314585 | 2026-11-11T03:09:55.296667+00:00 | ERROR / 2026-11-11T03:12:08.209752+00:00 | unknown / 600s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T03:12:11.169343+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-extension-codec-3-20261110 / 144311965 | 2026-11-11T02:47:54.256937+00:00 | RUNNING / 2026-11-11T03:10:28.269352+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-extension-score-2-1-20261110 / 144313912 | 2026-11-11T03:04:33.388818+00:00 | RUNNING / 2026-11-11T03:11:16.415944+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-extension-score-2-2-20261110 / 144314030 | 2026-11-11T03:05:36.227393+00:00 | RUNNING / 2026-11-11T03:11:17.457888+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-extension-score-2-1-20261110 / 144313912 | 2026-11-11T03:04:33.388818+00:00 | RUNNING / 2026-11-11T03:14:19.563460+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-extension-score-2-2-20261110 / 144314030 | 2026-11-11T03:05:36.227393+00:00 | RUNNING / 2026-11-11T03:14:20.650660+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-score-5-1-20261110 / 144312421 | 2026-11-11T02:51:24.392997+00:00 | RUNNING / 2026-11-11T03:08:28.789068+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-score-5-2-20261110 / 144312990 | 2026-11-11T02:56:37.888709+00:00 | RUNNING / 2026-11-11T03:08:32.611771+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-extension-score-6-1-20261110 / 144313319 | 2026-11-11T02:58:59.635487+00:00 | RUNNING / 2026-11-11T03:08:34.832727+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
