@@ -7477,3 +7477,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:18:51.883294+00:00 — PRE-STEP v23/W.1 local dispatch handoff: authority=v23 W.1/W.6, 5b and fix-1; duplicate check=original immutable sampler spec plus absent submission/intent/registry identity; account=lquangnhtt CPU/quota=0 GPU. The local waiter has no remote job or child; handoff only that waiter under the existing submission mutex. Preserve the original read-only collector, its serialized peer polls, every partial file and both CPU pilots.
 
 2026-11-11T19:18:51.919876+00:00 — RESULT v23/W.1 local-only waiter handoff complete; no remote owner interrupted; evidence=outputs/v16_20261108T162135Z/v23/dispatch-handoff/2026-11-11T191851.882951+0000/result.json
+
+2026-11-11T19:19:27.872275+00:00 — PRE-STEP R/submit f0-sampler-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-sampler-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T19:19:38.783279+00:00 — RESULT R/submit f0-sampler-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T191927.872529+0000/result.json; no retry.
