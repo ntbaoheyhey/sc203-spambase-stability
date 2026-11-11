@@ -7009,3 +7009,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T15:58:27.259787+00:00 — PRE-STEP v22/full-cache original progress observation: authority=sections 5b/5e; duplicate check=single original running full-cache-r1-v22 identity; account=lquangnhtt/GPU=0. Bounded read-only live logs, no retry or job mutation.
 
 2026-11-11T15:58:43.606944+00:00 — RESULT v22/full-cache original log observation saved; evidence=outputs/v16_20261108T162135Z/v22/full-cache-live-observations/2026-11-11T155843.605550+0000/receipt.json
+
+2026-11-11T15:59:27.038876+00:00 — PRE-STEP v22/second serial Pareto owner first submission: authority=v22 V change 2 and 5e; duplicate check=committed sole-source ownership, no intent or registry identity, original 10864 seals certified and recipient input pins verified; account=lquangnhtt/CPU/GPU=0. Same pinned scorer and private datasets; 19 contracts repeat before scoring. No prior owner or sealed request is replayed.
+
+2026-11-11T15:59:34.711563+00:00 — RESULT v22/second Pareto first submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v22/second-blend-submission/2026-11-11T155927.038145+0000/receipt.json

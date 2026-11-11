@@ -1,16 +1,17 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T15:58:43.651981+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 observe original full-cache progress
-Exact next action: Inspect original bounded log, retain the running cache audit; finish second Pareto owner private preflight and gated paired F0 compact binding from original audit results.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `622ed6dc7bf740df4937c1c698acc4d6b8b92cd3`.
+Updated UTC: 2026-11-11T15:59:34.769842+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 submit second serial Pareto blend owner
+Exact next action: Monitor original full-cache-r1-v22 and blend-dev-source-02-v22; collect complete original summaries and bind matched F0 only after cache verification and fresh quota.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f40fb8fa8c0675fed4f0bfc49fca3eea2358cea9`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T155843.651981+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 92.563 GB (92562722816 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T155934.769842+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 92.559 GB (92558807040 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 157 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 158 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
+| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-02-v22-20261110 / 144430688 | 2026-11-11T15:59:28.361963+00:00 | NOT_YET_POLLED / 2026-11-11T15:59:28.361963+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T15:50:06.669831+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T15:50:03.504223+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
