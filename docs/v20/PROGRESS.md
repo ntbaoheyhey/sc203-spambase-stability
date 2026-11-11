@@ -6955,3 +6955,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:57:12.206464+00:00 — PRE-STEP v22/full-cache first diagnosed CPU recovery: authority=v22 pre-metric infrastructure recovery and 5e; duplicate check=original rejection proven absent, new immutable ref has no intent/registry entry; account=lquangnhtt/GPU=0. Same 42 verified private original inputs, pins, timeout and runtime; smaller metadata transport passed 46 tests. Capture sanitized server rejection detail without retries.
 
 2026-11-11T14:57:17.109091+00:00 — RESULT v22/full-cache CPU recovery: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v22/full-cache-recovery-submission/2026-11-11T145712.205760+0000/receipt.json
+
+2026-11-11T14:59:04.328469+00:00 — PRE-STEP R/bounded poll full-cache-r1-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T14:59:07.205122+00:00 — RESULT R/bounded poll full-cache-r1-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T145904.328126+0000/result.json; original remote job retained.
