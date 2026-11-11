@@ -6021,3 +6021,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:10:11.044989+00:00 — RESULT R/bounded poll train-audio-p02-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T111008.806674+0000/result.json; original remote job retained.
 
 2026-11-11T11:10:12.072301+00:00 — RESULT R/submit train-audio-p05-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T111007.613424+0000/result.json; no retry.
+
+2026-11-11T11:11:06.093490+00:00 — PRE-STEP R/bounded poll train-audio-p01-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T11:11:07.261207+00:00 — PRE-STEP R/submit train-audio-p06-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p06-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T11:11:09.027336+00:00 — RESULT R/bounded poll train-audio-p01-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T111106.093173+0000/result.json; original remote job retained.
+
+2026-11-11T11:11:11.816684+00:00 — RESULT R/submit train-audio-p06-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T111107.261403+0000/result.json; no retry.
