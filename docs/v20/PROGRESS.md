@@ -7433,3 +7433,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:41:34.730604+00:00 — PRE-STEP v22/original CPU owner status: authority=v22 5b/5e; duplicate check=committed original identities, terminal owners skipped; account=lquangnhtt/GPU=0. Serialized read-only polls, no resubmission, metrics or model calls.
 
 2026-11-11T18:41:44.651145+00:00 — RESULT v22/original CPU owner status: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-cpu-r1-v22", "RUNNING"], ["blend-dev-source-03-v22", "RUNNING"], ["f0-eval-cpu-check-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cpu-active-observations/2026-11-11T184134.730015+0000/receipt.json
+
+2026-11-11T18:43:24.709950+00:00 — PRE-STEP v22/native F0 evaluation input profile: authority=v22 2/5b/5e; duplicate check=original render timings and submitted evaluator contracts retained, no native-dev IO profile or scientific evaluator identity; account=none/GPU=0. Factor only the unchanged asset verifier for an independent train-dev provenance/timing probe; retain final-checkpoint guards on every scientific renderer. No model, metric, training or download.
+
+2026-11-11T18:47:19.316841+00:00 — STATE HEAD mismatch: prior checkpoint 61a2281915f24f6fae0edaadd95c855ab30cbf55, live 3a52a8b6604d31acd295da98702584d9ec1db21a; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T184719.316841+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
