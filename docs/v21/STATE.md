@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T00:20:28.957538+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 reconcile inherited continuation and preserved owners
-Exact next action: Poll original Phase R and baseline owners; collect the metadata inventory diagnosis when complete, preserving the active legacy dev2 collector.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `bfad6cc10f20bbc4cc7977aad3711a3e34c69f99`.
+Updated UTC: 2026-11-11T00:20:44.814764+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 prepare ablation-metadata-export-1-3
+Exact next action: Submit the unique owner-local CPU metadata transfer once; preserve all original scientific jobs and collect its archive only after terminal verification.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0aafeb224308c3fe032048f44ece865bad049989`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T002028.957538+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 148.220 GB (148219842560 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T002044.814764+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 148.218 GB (148217864192 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 60 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
