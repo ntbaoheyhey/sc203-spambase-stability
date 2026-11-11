@@ -3435,3 +3435,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:00:42.648004+00:00 — PRE-STEP R/submit extension-audio-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-audio-2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T01:00:48.919499+00:00 — RESULT R/submit extension-audio-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T010042.648199+0000/result.json; no retry.
+
+2026-11-11T01:01:42.420632+00:00 — RESULT R/bounded collect-json extension-audio-1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010007.250404+0000/result.json; original remote job retained.
