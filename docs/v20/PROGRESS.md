@@ -6527,3 +6527,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:56:56.623356+00:00 — RESULT R/bounded collect-json train-audio-p04-r1-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T125209.322563+0000/result.json; original remote job retained.
 
 2026-11-11T12:57:03.278972+00:00 — PRE-STEP v22/cache-I/O owner binding: authority=v22 F0 and private original-cache reuse; duplicate check=absent intent/ref and committed original p21 receipts; account=lquangnhtt CPU/GPU=0. Both private kernels belong to this account, have complete original collections and passing pinned bootstrap. Reuse the identical successfully mounted datasets/model/evidence pins; no permission change or transfer.
+
+2026-11-11T12:58:13.446479+00:00 — PRE-STEP R/submit f0-cache-io-r1-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-cache-io-r1-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T12:58:20.292181+00:00 — RESULT R/submit f0-cache-io-r1-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T125813.446779+0000/result.json; no retry.

@@ -1,19 +1,20 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T12:57:40.362382+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 bind original private cache I/O inputs
-Exact next action: Submit the uniquely bound CPU cache-I/O profile once, then collect original train caches and complete matched F0 feasibility.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `528b5f4b8bf042926684192874c2ee6f2e4421f9`.
+Updated UTC: 2026-11-11T12:58:20.328558+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R submit f0-cache-io-r1-v22
+Exact next action: Collect the original CPU cache-I/O profile and train EC owners; no duplicate encoding or metrics. Complete 570-source cache and measured common budget before F0.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `293aaa89f859ac6f8dee3d2322f02a63c45baa26`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T125740.362382+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 101.923 GB (101922844672 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T125820.328558+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 101.928 GB (101928325120 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 149 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 150 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | COMPLETE / 2026-11-11T12:07:19.732378+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T12:55:13.240655+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T12:56:28.996974+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-r1-v22-20261110 / 144401431 | 2026-11-11T12:58:16.202823+00:00 | NOT_YET_POLLED / 2026-11-11T12:58:16.202823+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-audio-p11-mono-v22-20261110 / 144395334 | 2026-11-11T12:19:37.684887+00:00 | COMPLETE / 2026-11-11T12:28:34.381314+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-audio-p17-mono-v22-20261110 / 144395419 | 2026-11-11T12:20:13.134090+00:00 | COMPLETE / 2026-11-11T12:28:35.490309+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
