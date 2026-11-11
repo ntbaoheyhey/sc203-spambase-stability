@@ -3533,3 +3533,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:10:30.153734+00:00 — RESULT R/extension dataset verify mnhcutephoomaique: RECIPIENT_PRIVATE_EXTENSION_DATASETS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T011020.550420+0000/result.json
 
 2026-11-11T01:10:39.937724+00:00 — PRE-STEP R/bounded collect-json extension-audio-6: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:10:56.341258+00:00 — RESULT R/bounded collect-json extension-audio-5: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010924.532851+0000/result.json; original remote job retained.
+
+2026-11-11T01:10:59.316624+00:00 — PRE-STEP R/bounded poll baseline-score-dev2-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:11:01.583798+00:00 — RESULT R/bounded poll baseline-score-dev2-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011059.316379+0000/result.json; original remote job retained.
