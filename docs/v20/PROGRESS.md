@@ -3087,3 +3087,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:21:00.410264+00:00 — PRE-STEP R/submit ablation-metadata-export-1-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-metadata-export-1-3/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T00:21:05.945628+00:00 — RESULT R/submit ablation-metadata-export-1-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T002100.410471+0000/result.json; no retry.
+
+2026-11-11T00:21:18.663989+00:00 — PRE-STEP R/submit codec-metadata-part4-v3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/codec-metadata-part4-v3/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T00:21:24.717745+00:00 — RESULT R/submit codec-metadata-part4-v3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T002118.664215+0000/result.json; no retry.
