@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T12:41:41.651419+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T12:42:14.400731+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R submit train-ec-p20-v22
-Exact next action: Continue unique verified train EC owners and native-mono p04 recovery; preserve all original collectors and sealed metrics; full cache and I/O profile precede F0.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `73e2ed393827c0de11a4c5b0799c4f9a51f92874`.
+Phase/step: v22 bind original owner-private EC p07 inputs
+Exact next action: Submit the original p07 EC owner once; preserve original blend collector and defer other collections until the lquangnhtt read lock is free.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4349c3b5b873f721d70e3a1262c29c3be0e5173c`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T124141.651419+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 102.370 GB (102370340864 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T124214.400731+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 102.363 GB (102363451392 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 148 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -26,7 +26,7 @@ All 148 tracked job identities and receipt hashes are in the evidence file; term
 | vientaifjs | vientaifjs/sc203-v20-train-ec-p05-v22-20261110 / 144393718 | 2026-11-11T12:09:40.513277+00:00 | RUNNING / 2026-11-11T12:35:17.145316+00:00 | unknown / 4740s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-train-ec-p06-v22-20261110 / 144394841 | 2026-11-11T12:16:29.058344+00:00 | RUNNING / 2026-11-11T12:41:10.351325+00:00 | unknown / 5520s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-ec-p08-v22-20261110 / 144396768 | 2026-11-11T12:29:58.330679+00:00 | RUNNING / 2026-11-11T12:35:36.554030+00:00 | unknown / 4860s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-train-ec-p09-v22-20261110 / 144396024 | 2026-11-11T12:25:09.608667+00:00 | RUNNING / 2026-11-11T12:35:27.849365+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-train-ec-p09-v22-20261110 / 144396024 | 2026-11-11T12:25:09.608667+00:00 | RUNNING / 2026-11-11T12:42:15.885183+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-train-ec-p10-v22-20261110 / 144396156 | 2026-11-11T12:25:51.042735+00:00 | RUNNING / 2026-11-11T12:36:02.151695+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-train-ec-p12-v22-20261110 / 144394955 | 2026-11-11T12:17:05.357011+00:00 | RUNNING / 2026-11-11T12:35:23.124954+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-train-ec-p13-v22-20261110 / 144396317 | 2026-11-11T12:26:56.780213+00:00 | RUNNING / 2026-11-11T12:35:30.886428+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |

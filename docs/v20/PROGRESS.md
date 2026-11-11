@@ -6461,3 +6461,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:41:10.374954+00:00 — RESULT R/bounded poll train-ec-p06-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T124108.193986+0000/result.json; original remote job retained.
 
 2026-11-11T12:41:14.317622+00:00 — RESULT R/submit train-ec-p20-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T124109.320244+0000/result.json; no retry.
+
+2026-11-11T12:42:13.394962+00:00 — PRE-STEP v22/owner-local EC binding: authority=v22 F0, amendment-2 and original private-input reuse; duplicate check=absent p07 intent/ref, committed COMPLETE original audio collection/private submission and pinned bootstrap; account=lquangnhtt CPU/GPU=0. Reuse owner-private readback and identical successfully mounted model/evidence datasets; no new permission or repeated collection.
+
+2026-11-11T12:42:14.378037+00:00 — PRE-STEP R/bounded poll train-ec-p09-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T12:42:15.907476+00:00 — RESULT R/bounded poll train-ec-p09-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T124214.377770+0000/result.json; original remote job retained.
