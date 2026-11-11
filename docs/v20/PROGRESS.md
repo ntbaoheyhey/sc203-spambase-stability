@@ -6615,3 +6615,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:15:08.308432+00:00 — RESULT v22/active cache status batch: [["train-ec-p18-v22", "COMPLETE"], ["train-ec-p20-v22", "RUNNING"], ["train-ec-p19-v22", "RUNNING"], ["train-ec-p04-v22", "RUNNING"], ["train-ec-p07-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cache-status/2026-11-11T131337.418808+0000/receipt.json
 
 2026-11-11T13:17:39.902610+00:00 — RESULT R/bounded collect-json train-audio-p17-mono-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T131257.894428+0000/result.json; original remote job retained.
+
+2026-11-11T13:18:18.344464+00:00 — PRE-STEP R/bounded collect-json train-ec-p03-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T13:19:55.176385+00:00 — RESULT R/bounded collect-json train-ec-p03-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T131818.344134+0000/result.json; original remote job retained.
