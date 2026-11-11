@@ -6,6 +6,34 @@ from pathlib import Path
 
 
 def authenticate(account="aajayagh"):
+    # W.6 permits dataset packaging inside an already-authorized Kaggle job.
+    # Use only that platform session's credential, never a default Kaggle file.
+    if os.environ.get("KAGGLE_KERNEL_RUN_TYPE"):
+        allowed = {"aajayagh", "lquangnhtt", "sirvesta128", "mnhcutephoomaique",
+                   "vientaifjs", "tietietie", "cementtttt", "tnpham1710"}
+        if account not in allowed or not Path("/kaggle/working").is_dir():
+            raise ValueError("Native session must belong to an allowed SC203 account")
+        native_path = os.environ.get("KAGGLE_API_V1_TOKEN")
+        if not native_path or not Path(native_path).is_file():
+            raise ValueError("Native scoped Kaggle credential required; no fallback")
+        native_token = Path(native_path).read_text().strip()
+        if not native_token:
+            raise ValueError("Empty native scoped Kaggle credential")
+        os.environ["KAGGLE_API_TOKEN"] = native_token
+        os.environ["KAGGLE_CONFIG_DIR"] = "/kaggle/temp/sc203-empty-credential-config"
+        os.environ["KAGGLE_ENABLE_OAUTH"] = "false"
+        for key in ("KAGGLE_USERNAME", "KAGGLE_KEY"):
+            os.environ.pop(key, None)
+        config = Path(os.environ["KAGGLE_CONFIG_DIR"])
+        if config.exists() and any(config.iterdir()):
+            raise ValueError("Fallback credential configuration must be absent")
+        from kaggle import api
+
+        # Never invoke the legacy/default credential fallback on re-entry.
+        if not api._authenticate_with_access_token():
+            raise ValueError("Native credential verification failed")
+        require_identity(api, account)
+        return api
     directory = Path.home() / ".config/sc203"
     profiles = json.loads((directory / "kaggle-profiles.json").read_text())
     token_name = profiles["accounts"][account]["token_file"]
