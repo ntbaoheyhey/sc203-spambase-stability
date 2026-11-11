@@ -5211,3 +5211,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T06:35:31.624851+00:00 — PRE-STEP v22/reconcile current continuation: authority=single v22 authorization, D-0 and 5b; duplicate check=original identities, receipts and seals; account=none, quota=0 GPU. Read-only reconciliation; no repeated amendment or remote job.
 
 2026-11-11T06:35:38.955507+00:00 — RESULT v22/current continuation reconciled; original collectors preserved; evidence=outputs/v16_20261108T162135Z/v22/resume/2026-11-11T063531.624468+0000/receipt.json
+
+2026-11-11T06:36:16.020873+00:00 — PRE-STEP v22/R collect original sealed metadata extension-score-1-1: authority=v22 R.1 and 5e; duplicate check=original COMPLETE identity, absent receipt and collector; account=aajayagh, GPU=0. Use already-produced hash-sealed archive, byte-verifying v21 importer, no new remote job or metric; preserve every original member.
+
+2026-11-11T06:36:55.636281+00:00 — RESULT v22/R original metadata extension-score-1-1: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v22/extension-collections/2026-11-11T063616.019614+0000
