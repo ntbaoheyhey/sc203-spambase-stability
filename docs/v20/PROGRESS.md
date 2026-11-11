@@ -3247,3 +3247,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:37:05.525595+00:00 — RESULT R/final codec: stage complete, original stored scores only; evidence=outputs/v16_20261108T162135Z/v21/phase-r-final-v1; metric_calls=0/GPU=0.
 
 2026-11-11T00:37:09.098443+00:00 — PRE-STEP R/final analyze: authority=HANDOFF_v20 steps 5-6 and AUTHORIZATION.md fix-3; duplicate check=complete original owner receipts/hash seals and absent stage intent; account=none/GPU=0. Stored-score operations only; no partial group statistics or new metrics.
+
+2026-11-11T00:37:27.510629+00:00 — PRE-STEP 5e prepare pinned CPU verification of new train-cache modules: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-11T00:37:28.582991+00:00 — PRE-STEP R/bounded poll baseline-score-dev2-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:37:29.118298+00:00 — RESULT R/final analyze: stage complete, original stored scores only; evidence=outputs/v16_20261108T162135Z/v21/phase-r-final-v1; metric_calls=0/GPU=0.
+
+2026-11-11T00:37:30.961201+00:00 — RESULT R/bounded poll baseline-score-dev2-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003728.582697+0000/result.json; original remote job retained.
