@@ -1,14 +1,14 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T20:00:44.019198+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 bind original native-dev mounted verification
-Exact next action: Submit f0-dev-io-v23 once as the private CPU mounted-byte verifier. SaveKernel rejects inaccessible sources; worker verifies pinned hashes before audio reads and calls no model or metric. Preserve original collectors and CPU training.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `98e55718b3270ffcb31d70e1e4f6fd566f5f0eda`.
+Updated UTC: 2026-11-11T20:02:12.831342+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R submit f0-dev-io-v23
+Exact next action: Monitor original CPU pilots and native-dev I/O verification; preserve W1/W2 collectors. No GPU retry before original W1 PASS and mounted prepared-dataset verification; F1/F2 gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b184faaef3e0cf07eb5841676e1fe798d820697d`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T200044.019198+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 88.155 GB (88154660864 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T200212.831342+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 88.150 GB (88150118400 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 171 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 172 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-03-v22-20261110 / 144448820 | 2026-11-11T17:51:56.090499+00:00 | COMPLETE / 2026-11-11T19:02:41.213682+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -17,6 +17,7 @@ All 171 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v20-dft-f0-cpu-r1-v22-20261110 / 144455578 | 2026-11-11T18:32:10.840090+00:00 | RUNNING / 2026-11-11T20:00:29.822579+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-f0-dev-io-v23-20261110 / 144467665 | 2026-11-11T20:02:08.407125+00:00 | NOT_YET_POLLED / 2026-11-11T20:02:08.407125+00:00 | unknown / 10800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-sampler-v23-20261110 / 144462790 | 2026-11-11T19:19:33.351829+00:00 | COMPLETE / 2026-11-11T19:36:11.424322+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-cpu-r1-v22-20261110 / 144455467 | 2026-11-11T18:31:15.768667+00:00 | RUNNING / 2026-11-11T20:00:29.368446+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.

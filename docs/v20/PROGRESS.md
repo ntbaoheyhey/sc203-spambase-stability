@@ -7549,3 +7549,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:00:43.987163+00:00 — PRE-STEP v23/native-dev mounted verification binding: authority=W.6, 5e CPU alternatives and amendment-2; duplicate check=unsubmitted immutable native-I/O spec, no registry owner; account=lquangnhtt CPU/quota=0 GPU. Eight original recipient receipts retained; remaining sources have original same-owner private identity or verified private viewer grant. Verify recipient mount and every byte inside the already-prepared CPU diagnostic before any later scientific use. No recipient-readback claim is made for the two missing API receipts.
 
 2026-11-11T20:00:43.988262+00:00 — RESULT v23/native-dev CPU mount verifier ready; original preparation unchanged; evidence=outputs/v16_20261108T162135Z/v23/native-dev-mount-check/2026-11-11T200043.987376+0000/receipt.json
+
+2026-11-11T20:01:58.175066+00:00 — PRE-STEP v23 W.3 encoder-X implementation preparation: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-11T20:02:06.012302+00:00 — PRE-STEP R/submit f0-dev-io-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-dev-io-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T20:02:12.794685+00:00 — RESULT R/submit f0-dev-io-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T200206.012501+0000/result.json; no retry.
