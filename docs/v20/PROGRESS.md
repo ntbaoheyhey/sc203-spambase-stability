@@ -7185,3 +7185,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T17:04:59.876498+00:00 — PRE-STEP v22/f0-evaluation-transport-preparation: authority=AUTHORIZATION.md single v22 entry V.5 and section 5e; duplicate check=existing immutable receipts and unstarted preparation inspected; account=none/quota=0 GPU. Extend existing certified FGD/DFT evaluators with final-checkpoint transport and complete-source ownership; no numeric code, gate, training, metric or remote job changes. Verify existing code and original dev owners before new preparation.
 
 2026-11-11T17:05:23.210638+00:00 — RESULT R/bounded collect-json f0-eval-cpu-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T170432.278623+0000/result.json; original remote job retained.
+
+2026-11-11T17:09:00.200317+00:00 — PRE-STEP v22/original F0 and Pareto status: authority=v22 sections 2/5b/5e; duplicate check=committed original identities, read-only serialized poll, terminal owners skipped; account=lquangnhtt/GPU=0. No resubmission, scientific metric, model call or repeated seal.
+
+2026-11-11T17:09:08.814911+00:00 — RESULT v22/original F0 and Pareto status: [["fgd-f0-oracle-v22", "RUNNING"], ["dft-f0-oracle-v22", "RUNNING"], ["f0-eval-cpu-v22", "COMPLETE"], ["blend-dev-source-02-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v22/f0-active-observations/2026-11-11T170900.199785+0000/receipt.json
