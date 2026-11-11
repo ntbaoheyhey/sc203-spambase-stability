@@ -8157,3 +8157,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T22:30:35.967446+00:00 — PRE-STEP v23/W.3 pinned encoder-X cost binding: authority=W.3/W.6/5e; duplicate check=absent cost owner/registry and original 13-test certificate; account=cementtttt/CPU/GPU=0. Prepare synthetic pinned-weight window/backward and full-length forward cost on Kaggle; no real audio, optimization, metric or local model call.
 
 2026-11-11T22:30:36.016489+00:00 — RESULT v23/W.3 cost binding prepared; evidence=outputs/v16_20261108T162135Z/v23/encoder-x-cost-preparation-v1/receipt.json
+
+2026-11-11T22:31:11.932221+00:00 — PRE-STEP v23/F0 unsubmitted scorer distribution: authority=W.6/5e; duplicate check=original never submitted, no intent or registry identity, same unique render/score requests; account=vientaifjs/CPU/GPU=0. Preserve original bundle and change only execution account to avoid the occupied lquangnhtt slots. Verify all private inputs before a sole new submission.
+
+2026-11-11T22:31:12.033955+00:00 — RESULT v23/F0 scorer account-only distribution; preserve original unused owner, do not submit it; evidence=outputs/v16_20261108T162135Z/v23/fgd-score01-distribution-v1/receipt.json
