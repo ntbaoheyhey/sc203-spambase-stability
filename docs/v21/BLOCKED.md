@@ -403,3 +403,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - User decision: none for authorized private transfer within the disk/provenance boundaries; any account verification that ultimately requires the user stays parked.
 
 The two original baseline dev4 collectors disconnected at signed storage GET. Complete files remain. A locally repaired bounded transport resumes only missing metadata under the same account mutex; no remote job or sealed metric is repeated.
+
+## 2026-11-11T08:18:29.695898+00:00 — alternate private cache verify parked
+
+- Item: PARKED_DIAGNOSE_NO_RETRY.
+- Evidence: `outputs/v16_20261108T162135Z/v22/blend-metadata-transport-v1/operations/verify-2026-11-11T081826.123813+0000/result.json`.
+- Attempts: one operation, no retry or scientific call.
+- Next alternative: inspect saved request/transport, retain owner-local scoring and original jobs.
+- User decision: none for permitted private alternatives.
