@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T21:44:33.823316+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T21:45:10.232500+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R submit dft-f0-render-03-dist-v23
+Phase/step: v21 R submit fgd-f0-render-04-dist-v23
 Exact next action: Continue unique distributed F0 renders and original sealed-Cv scoring; poll active owners within nine minutes. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b513a496ca4dce499d20ef28f6b6eee045040bfe`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `cd1c48d183a34811d6154a4e69cab3342d08df38`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T214433.823316+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 85.912 GB (85912375296 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T214510.232500+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 85.910 GB (85910396928 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 184 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -19,13 +19,13 @@ All 184 tracked job identities and receipt hashes are in the evidence file; term
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-dft-f0-render-03-dist-v23-20261110 / 144478210 | 2026-11-11T21:43:57.294991+00:00 | NOT_YET_POLLED / 2026-11-11T21:43:57.294991+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-render-01-v23-20261110 / 144475725 | 2026-11-11T21:18:24.980034+00:00 | RUNNING / 2026-11-11T21:40:46.081457+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-render-01-v23-20261110 / 144475725 | 2026-11-11T21:18:24.980034+00:00 | RUNNING / 2026-11-11T21:45:11.751277+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-fgd-f0-render-02-dist-v23-20261110 / 144477944 | 2026-11-11T21:40:47.024623+00:00 | NOT_YET_POLLED / 2026-11-11T21:40:47.024623+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-f0-render-03-dist-v23-20261110 / 144478107 | 2026-11-11T21:42:45.785801+00:00 | NOT_YET_POLLED / 2026-11-11T21:42:45.785801+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 37809; complete commands and elapsed times are preserved in the evidence file.
-Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
+Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: Operation requires diagnosis; never resubmit
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: latest v23 W.1-W.6; active profiles are aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710. Earlier extra-account records remain historical; no new use outside the latest eight-profile scope.
 v23 execution: ALL training, scoring, analysis, audio/window processing, tests and dataset packaging on Kaggle. Mac: git, code/docs, orchestration and small JSON/log checks only. No bulky audio downloads; <60 GB parks downloads, <50 GB hard stop.

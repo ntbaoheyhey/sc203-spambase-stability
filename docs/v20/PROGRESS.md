@@ -7925,3 +7925,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:44:00.537346+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-11T214354.419272+0000/receipt.json
 
 2026-11-11T21:44:01.745357+00:00 — RESULT R/submit dft-f0-render-03-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T214355.605208+0000/result.json; no retry.
+
+2026-11-11T21:45:07.724120+00:00 — PRE-STEP R/submit blend-dev-source-04-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-dev-source-04-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T21:45:08.854650+00:00 — PRE-STEP v23/F0 original continuation: authority=D-0, W.1/W.6 and 5b/5e; duplicate check=original committed spec/submission and existing result collections; account=lquangnhtt read-only/quota=0 GPU. Poll and read small logs only; retain original training/rendering, prepared datasets and all sealed metrics.
+
+2026-11-11T21:45:10.068074+00:00 — PRE-STEP R/submit fgd-f0-render-04-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-render-04-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T21:45:10.200057+00:00 — RESULT R/submit fgd-f0-render-04-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T214510.068272+0000/result.json; no retry.
+
+2026-11-11T21:45:15.852550+00:00 — RESULT R/submit blend-dev-source-04-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T214507.724346+0000/result.json; no retry.
+
+2026-11-11T21:45:28.542900+00:00 — RESULT v23/F0 original continuation: [["fgd-f0-render-01-v23", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v23/f0-continuation-observations/2026-11-11T214508.854284+0000/receipt.json
