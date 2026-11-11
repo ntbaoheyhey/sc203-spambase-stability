@@ -1,16 +1,16 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T12:31:40.026764+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T12:32:11.583202+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 bounded poll train-ec-p09-v22
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `63e9e1df53f131bc2c19f997100e63509e701863`.
+Phase/step: v21 R submit train-ec-p14-v22
+Exact next action: Continue unique verified train EC owners and native-mono p04 recovery; preserve all original collectors and sealed metrics; full cache and I/O profile precede F0.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `3de4048e3b4cec84f951af86963319548b730490`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T123140.026764+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 102.432 GB (102431887360 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T123211.583202+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 102.421 GB (102420811776 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 143 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 144 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | COMPLETE / 2026-11-11T12:07:19.732378+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -29,6 +29,7 @@ All 143 tracked job identities and receipt hashes are in the evidence file; term
 | vientaifjs | vientaifjs/sc203-v20-train-ec-p10-v22-20261110 / 144396156 | 2026-11-11T12:25:51.042735+00:00 | NOT_YET_POLLED / 2026-11-11T12:25:51.042735+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-train-ec-p12-v22-20261110 / 144394955 | 2026-11-11T12:17:05.357011+00:00 | RUNNING / 2026-11-11T12:25:05.910289+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-train-ec-p13-v22-20261110 / 144396317 | 2026-11-11T12:26:56.780213+00:00 | NOT_YET_POLLED / 2026-11-11T12:26:56.780213+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-ec-p14-v22-20261110 / 144397054 | 2026-11-11T12:31:40.881138+00:00 | NOT_YET_POLLED / 2026-11-11T12:31:40.881138+00:00 | unknown / 4860s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-train-ec-p15-v22-20261110 / 144396496 | 2026-11-11T12:28:07.879569+00:00 | NOT_YET_POLLED / 2026-11-11T12:28:07.879569+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-train-ec-p16-v22-20261110 / 144395075 | 2026-11-11T12:17:44.169797+00:00 | RUNNING / 2026-11-11T12:25:08.134855+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
