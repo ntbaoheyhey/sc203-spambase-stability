@@ -214,6 +214,26 @@ def main():
                 updated.append(replacements[found])
         lines = updated
         lines.insert(10, f'All {len(jobs)} tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.')
+    if len(lines) > 60:
+        # Compact only the display: preserve every original job field and
+        # the complete per-job evidence in the timestamped JSON above.
+        table_start = next(i for i, line in enumerate(lines) if line.startswith('| Account |'))
+        table_end = next(i for i in range(table_start + 2, len(lines)) if not lines[i].startswith('|'))
+        groups = {}
+        for job in display_jobs:
+            groups.setdefault(job['account'], []).append(job)
+        compact = []
+        for account, group in groups.items():
+            columns = [[account], [], [], [], [], []]
+            for job in group:
+                collected = job['collection']
+                columns[1].append(f"{job['ref']} / {job['kernel_id']}")
+                columns[2].append(job['submitted_utc'])
+                columns[3].append(f"{job['status']} / {job['status_utc']}")
+                columns[4].append(f"unknown / {job['session_timeout_s']}s from start")
+                columns[5].append(f"{collected['files_verified']} file hashes PASS" if collected else 'INCOMPLETE / no receipt')
+            compact.append('| ' + ' | '.join('<br>'.join(column) for column in columns) + ' |')
+        lines[table_start + 2:table_end] = compact
     assert len(lines) <= 60, len(lines)
     state.write_text('\n'.join(lines)+'\n')
     if args.handoff:

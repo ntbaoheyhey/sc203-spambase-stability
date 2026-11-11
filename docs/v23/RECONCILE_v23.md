@@ -252,3 +252,15 @@ Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T220009.0
 Rehashed the original Phase R analysis/audit, W.1 exact sampler, W.2 mounted dataset, both final CPU training results and the committed recipient distribution. The preceding DONE / IN PROGRESS / NOT STARTED table remains applicable. Both fixed 77-step training runs are retained; quality and sanity are pending. Remaining unique render ownership and submission evidence were reconciled without new compute. No authorization, sealed score, training or completed preparation was repeated.
 
 Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T220909.190694+0000/receipt.json`.
+
+## 2026-11-11T22:17:04.789642+00:00 — final F0 continuation re-entry
+
+Rehashed the original Phase R analysis/audit, W.1 exact sampler, W.2 mounted dataset, both final CPU training results and the committed recipient distribution. The preceding DONE / IN PROGRESS / NOT STARTED table remains applicable. Both fixed 77-step training runs are retained; quality and sanity are pending. Remaining unique render ownership and submission evidence were reconciled without new compute. No authorization, sealed score, training or completed preparation was repeated.
+
+Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T221704.732742+0000/receipt.json`.
+
+## 2026-11-11T22:19:09.365893+00:00 — local STATE layout repair
+
+The growing active-job table exceeded the 60-line display guard after successful original submissions. The display now groups rows by account, preserving every kernel identity, submission/status time and session bound. Original receipts and pre-repair code are retained; no remote job or scientific step was repeated. F0 rendering/scoring remains IN PROGRESS; F1/F2 are NOT STARTED and gated.
+
+Evidence: `outputs/v16_20261108T162135Z/v23/state-checkpoint-closeout/2026-11-11T221909.336454+0000/receipt.json`.
