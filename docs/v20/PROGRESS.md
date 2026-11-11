@@ -5317,3 +5317,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T06:58:27.132379+00:00 — PRE-STEP v22/DFT pinned synthetic CPU preparation: authority=v22 mandatory DFT and section 5e; duplicate check=DFT local-only receipt and unique absent bootstrap identity; account=mnhcutephoomaique, CPU/GPU=0. Reuse passing owner-local offline wheel cache; no audio, scientific metric, pretrained model or training.
 
 2026-11-11T06:58:27.189233+00:00 — RESULT v22/DFT runtime bundle prepared; pinned offline CPU only, training gate remains closed; evidence=outputs/v16_20261108T162135Z/v22/dft-bootstrap-preparation-v1/receipt.json
+
+2026-11-11T06:59:03.897307+00:00 — PRE-STEP R/submit bootstrap-dft-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-dft-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T06:59:12.718463+00:00 — RESULT R/submit bootstrap-dft-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T065903.897530+0000/result.json; no retry.
