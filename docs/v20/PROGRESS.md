@@ -3235,3 +3235,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:35:40.589547+00:00 — RESULT R/original metadata import codec-score-run1400-4part-4: 10583 exact file hashes PASS; original metric identity retained; evidence=outputs/v16_20261108T162135Z/v20b/codec-score-run1400-4part-4/metadata-collection.json
 
 2026-11-11T00:35:52.793198+00:00 — RESULT R/metadata archive operation: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/imports/2026-11-11T003529.424636+0000/result.json
+
+2026-11-11T00:36:10.476413+00:00 — RESULT R/metadata archive operation: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/imports/2026-11-11T003530.579801+0000/result.json
