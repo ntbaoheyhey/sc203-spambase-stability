@@ -7641,3 +7641,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:38:25.836585+00:00 — PRE-STEP R/submit f0-real-mount-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-real-mount-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T20:38:33.665770+00:00 — RESULT R/submit f0-real-mount-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T203825.836794+0000/result.json; no retry.
+
+2026-11-11T20:39:13.620240+00:00 — PRE-STEP v22/original serial blend collection: authority=v22 V change 2 and 5b/5e; duplicate check=original committed identity, absent collection and active collector, complete ordered predecessor receipts; account=lquangnhtt/GPU=0. Download only summaries and new seals; retain all inherited seals at their original owners. No metric, audio or job execution.
+
+2026-11-11T20:42:28.505654+00:00 — PRE-STEP v23/poll: authority=v23 D-0, W.1-W.6 and 5b/5e; duplicate check=committed original identities and saved terminal receipts; account=lquangnhtt CPU observations only/quota=0 GPU. Preserve original jobs, all seals and inherited code; no resubmission, scoring or audio transfer.
+
+2026-11-11T20:42:32.869985+00:00 — RESULT v23/poll: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-cpu-r1-v22", "COMPLETE"], ["f0-sampler-v23", "COMPLETE"], ["blend-dev-source-03-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v23/original-continuation/2026-11-11T204228.505369+0000/receipt.json
