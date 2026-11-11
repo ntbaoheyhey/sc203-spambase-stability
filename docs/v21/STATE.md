@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T20:36:18.290277+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 reconcile existing private W2 dataset
-Exact next action: Verify existing W2 version on Kaggle before any consumer; preserve CPU pair and collect missing Pareto seals. Bind evaluation only after final complete checkpoints; F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `422c68b15e8838e41e857982b77bb0df73c98260`.
+Updated UTC: 2026-11-11T20:37:37.790838+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 prepare existing W2 mounted-byte verifier
+Exact next action: First-submit f0-real-mount-v23 once on the verified owner; preserve CPU pilots. Continue missing original Pareto collection. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `2a17ed44f87262bcf37fd86e27153e17f374e210`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T203618.290277+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 87.196 GB (87196340224 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T203737.790838+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 87.193 GB (87193432064 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 175 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

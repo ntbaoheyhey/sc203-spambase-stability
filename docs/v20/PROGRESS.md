@@ -7633,3 +7633,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:36:13.934316+00:00 — PRE-STEP v23/W.2 created-dataset readback: authority=W.2/W.4/W.6 and 5b/5e; duplicate check=original created.json records platform Ok before later HTTPError, immutable version-1 job and collection retained; account=lquangnhtt read-only/quota=0 GPU. Inspect existing private dataset inventory only; no upload, creation retry, metric, model or audio transfer.
 
 2026-11-11T20:36:18.227895+00:00 — RESULT v23/W.2 existing dataset: PASS_EXISTING_PRIVATE_W2_DATASET_IDENTITY_AND_INVENTORY; evidence=outputs/v16_20261108T162135Z/v23/dataset-created-reconciliation/2026-11-11T203613.933993+0000/receipt.json
+
+2026-11-11T20:37:37.637755+00:00 — PRE-STEP v23/W.2 actual mount preparation: authority=W.2/W.6 and 5b; duplicate check=existing private dataset version 1, original ten-test certificate and original W1 PASS; unique mount verifier has no job identity; account=lquangnhtt CPU/quota=0 GPU. Serialize code and small manifests on Mac only. Kaggle verifies archive plus every member hash and first/last consumer windows; no repeat sampler, encoding, training or metric.
+
+2026-11-11T20:37:37.760470+00:00 — RESULT v23/W.2 actual mount verifier prepared; evidence=outputs/v16_20261108T162135Z/v23/real-mount-preparation-v1/receipt.json
