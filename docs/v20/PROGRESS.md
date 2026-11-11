@@ -2961,3 +2961,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:08:17.678645+00:00 — PRE-STEP R/bounded poll baseline-score-dev3-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T00:08:19.816575+00:00 — RESULT R/bounded poll baseline-score-dev3-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T000817.677992+0000/result.json; original remote job retained.
+
+2026-11-11T00:09:08.629164+00:00 — PRE-STEP R/bounded poll codec-metadata-export-v2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:09:09.785124+00:00 — PRE-STEP R/prepare ablation-metadata-export-1-2: authority=AUTHORIZATION.md fix-3 and Phase R collection; duplicate check=original terminal source/version/summary/inventory receipt, no owner collector or receipt and no transfer bundle; account=aajayagh, CPU/GPU=0. Same-owner private input only; exact original metadata, no metrics/models/audio.
+
+2026-11-11T00:09:09.808499+00:00 — RESULT R/prepare ablation-metadata-export-1-2: committed original source pins and unchanged seal transport; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/preparations/ablation-metadata-export-1-2/receipt.json
+
+2026-11-11T00:09:11.479622+00:00 — RESULT R/bounded poll codec-metadata-export-v2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T000908.628857+0000/result.json; original remote job retained.
