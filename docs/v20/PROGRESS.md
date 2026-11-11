@@ -4121,3 +4121,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:58:37.439130+00:00 — RESULT R/bounded collect-json baseline-score-dev4-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T025835.280501+0000/result.json; original remote job retained.
 
 2026-11-11T02:58:38.821738+00:00 — RESULT 5e/private plan input verify: BLOCKED_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T025834.122349+0000/result.json
+
+2026-11-11T02:58:58.431953+00:00 — PRE-STEP R/submit extension-score-6-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-score-6-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T02:59:03.367183+00:00 — RESULT R/submit extension-score-6-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T025858.432115+0000/result.json; no retry.
