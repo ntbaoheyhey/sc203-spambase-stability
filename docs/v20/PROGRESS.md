@@ -7563,3 +7563,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:06:26.720677+00:00 — PRE-STEP v23/W.3 encoder-X adapter: authority=W.3/W.6 and section 5e; duplicate check=no encoder-X module, bundle, remote identity or sealed output; account=mnhcutephoomaique prospective CPU contracts, quota=0 GPU. Code and metadata only on Mac; all synthetic execution will run on Kaggle. Preserve original FGD/DFT modules and running owners.
 
 2026-11-11T20:08:04.082429+00:00 — RESULT v23/W.3 encoder-X prepared, not tested; evidence=outputs/v16_20261108T162135Z/v23/encoder-x-preparation-v1/receipt.json
+
+2026-11-11T20:08:53.774910+00:00 — PRE-STEP R/submit encoder-x-check-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/encoder-x-check-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T20:08:58.344615+00:00 — RESULT R/submit encoder-x-check-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T200853.775092+0000/result.json; no retry.
