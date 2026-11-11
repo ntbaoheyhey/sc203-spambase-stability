@@ -5879,3 +5879,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:44:16.051438+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/resume-cache-blend/2026-11-11T104346.453231+0000/blend-access-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-11T10:44:32.186221+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T104416.051808+0000/result.json
+
+2026-11-11T10:45:18.883892+00:00 — PRE-STEP v22/frozen EC execution preparation: authority=AUTHORIZATION.md v22 F0 and section 5e; duplicate check=original COMPLETE partition-21 audio/collection and no EC owner; account=none/GPU=0. Extend the certified frozen clean-cache callback, keep one EC per source and all seven variants, run synthetic integrity tests before binding any CPU model job.
+
+2026-11-11T10:46:07.195869+00:00 — PRE-STEP R/submit blend-dev-source-01-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-dev-source-01-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T10:46:13.391224+00:00 — RESULT R/submit blend-dev-source-01-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T104607.196081+0000/result.json; no retry.
