@@ -3699,3 +3699,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:42:16.847379+00:00 — PRE-STEP user steering/record account expansion and group scope: authority=explicit user request in current continuation; duplicate check=one registration receipt, unique authorization heading, existing profile identities; account=none/GPU=0. No new job or permission mutation.
 
 2026-11-11T01:42:16.882987+00:00 — RESULT user steering/account expansion: eight-account guard and unique authorization recorded; next resolve exact SC203 group and inventory private resources, preserving ongoing Phase R. Receipt=outputs/v16_20261108T162135Z/v21/account-expansion/2026-11-11T014130.236751+0000/receipt.json
+
+2026-11-11T01:43:16.438942+00:00 — PRE-STEP user steering/SC203 group read: authority=AUTHORIZATION.md additional-accounts/group amendment; duplicate check=read-only inventory and existing owner identities; account=aajayagh/GPU=0. No grants, submissions, downloads or visibility changes.
+
+2026-11-11T01:43:18.138377+00:00 — RESULT user steering/SC203 group: PARKED_READ_DIAGNOSIS; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/read-group-aajayagh-2026-11-11T014316.438546+0000/result.json
