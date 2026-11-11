@@ -5923,3 +5923,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:56:02.545542+00:00 — PRE-STEP R/submit train-audio-p04-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p04-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T10:56:07.308200+00:00 — RESULT R/submit train-audio-p04-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T105602.545740+0000/result.json; no retry.
+
+2026-11-11T10:56:36.039059+00:00 — PRE-STEP v22/bind remaining original-reuse train partitions: authority=v22 section 2/amendment-2/section 5e; duplicate check=all frozen partitions and original shard owners, existing p03/p04/p21 preserved, no prepared or submitted owner for the remaining eighteen; accounts=five previously bootstrapped SC203 profiles, CPU/GPU=0. Original mounts cannot become downloads; private recipient verification remains required before submission.
+
+2026-11-11T10:56:36.593035+00:00 — RESULT v22/all remaining eighteen unique train-audio partitions prepared; 29 synthetic tests PASS, original download function unchanged, whole-source/shard ownership retained; evidence=outputs/v16_20261108T162135Z/v22/train-audio-reuse-preparation-v1/receipt.json
