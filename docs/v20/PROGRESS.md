@@ -8259,3 +8259,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T22:59:56.783150+00:00 — PRE-STEP v23/D-0 resume final F0: authority=D-0/W.1-W.6/5b/5e; duplicate check=committed distribution, original submissions, final receipts and global registry; account=none/quota=0 GPU. Read metadata only, preserve every original owner and sealed metric; do not repeat authorization or training.
 
 2026-11-11T22:59:56.848172+00:00 — RESULT v23/D-0 final F0 re-entry: original final checkpoints and unique distribution verified; evidence=outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T225956.783376+0000/receipt.json
+
+2026-11-11T23:00:31.215727+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-11T23:01:24.098965+00:00 — PRE-STEP v23/F0 remaining render distribution: authority=W.6/5b/5e; duplicate check=two original prepared partitions have no submission, intent, result or registry identity; accounts=tietietie/tnpham1710, preparation only/GPU=0. Reuse verified recipient/private asset/bootstrap receipts. Preserve original preparations and change only execution-account fields.
+
+2026-11-11T23:01:24.310183+00:00 — RESULT v23/F0 last two unsubmitted DFT partitions redistributed without scientific changes; evidence=outputs/v16_20261108T162135Z/v23/f0-remaining-render-balance-v1/receipt.json
+
+2026-11-11T23:01:46.770901+00:00 — RESULT v23/F0 wave observation: 34 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-11T230031.215405+0000/receipt.json
