@@ -4477,3 +4477,25 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T04:26:12.936816+00:00 — RESULT R/bounded poll extension-score-4-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T042610.215484+0000/result.json; original remote job retained.
 
 2026-11-11T04:26:13.197708+00:00 — RESULT R/bounded poll extension-score-6-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T042609.054710+0000/result.json; original remote job retained.
+
+2026-11-11T04:29:08.861766+00:00 — PRE-STEP R/bounded poll extension-score-4-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:29:09.978559+00:00 — PRE-STEP R/bounded poll extension-score-2-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:29:11.050003+00:00 — PRE-STEP R/bounded poll extension-score-1-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:29:11.089245+00:00 — RESULT R/bounded poll extension-score-4-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T042908.861343+0000/result.json; original remote job retained.
+
+2026-11-11T04:29:12.073241+00:00 — RESULT R/bounded poll extension-score-2-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T042909.978255+0000/result.json; original remote job retained.
+
+2026-11-11T04:29:12.120781+00:00 — PRE-STEP R/bounded poll extension-score-5-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:29:12.407772+00:00 — RESULT v22/render3 private transfer download: VERIFIED_ORIGINAL_BYTES_PACKAGED; evidence=outputs/v16_20261108T162135Z/v22/render3-private-transfer-v1/operations/download-2026-11-11T042540.068897+0000/result.json
+
+2026-11-11T04:29:13.743425+00:00 — PRE-STEP R/bounded poll extension-score-6-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:29:14.361932+00:00 — RESULT R/bounded poll extension-score-1-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T042911.049697+0000/result.json; original remote job retained.
+
+2026-11-11T04:29:15.409519+00:00 — RESULT R/bounded poll extension-score-5-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T042912.120453+0000/result.json; original remote job retained.
+
+2026-11-11T04:29:16.458346+00:00 — RESULT R/bounded poll extension-score-6-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T042913.743161+0000/result.json; original remote job retained.
