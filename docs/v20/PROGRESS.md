@@ -6293,3 +6293,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:14:08.974663+00:00 — PRE-STEP v22/finish inherited local checkpoint: authority=fix-1 and v22 D-0; duplicate check=successful original vientaifjs verification receipt, empty index and exact pending STATE; account=none/GPU=0. Re-entry refused uncommitted STATE before remote work. Preserve original snapshot and finish its interrupted checkpoint; never repeat verification or collectors.
 
 2026-11-11T12:14:08.975213+00:00 — RESULT v22/local checkpoint reconciled: evidence=outputs/v16_20261108T162135Z/v22/pending-access-checkpoint-recovery/2026-11-11T121408.973613+0000/receipt.json; no remote operation repeated.
+
+2026-11-11T12:14:56.784104+00:00 — PRE-STEP v22/resume F0 cache: authority=AUTHORIZATION.md v22 and section 5e; duplicate check=original submission/collection receipts, preserved collector and single amendment entries; account=none/GPU=0. Reconcile synthetic GPU profile and native-mono recovery; no job, download, metric or model call.
+
+2026-11-11T12:15:01.652250+00:00 — RESULT v22/resume F0 cache: audio=486/570, EC=8/570; original matched profile PASS; evidence=outputs/v16_20261108T162135Z/v22/resume-f0-cache/2026-11-11T121456.783716+0000/receipt.json

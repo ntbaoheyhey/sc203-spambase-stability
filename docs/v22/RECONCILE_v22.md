@@ -1688,3 +1688,16 @@ Latest operational table; evidence `outputs/v16_20261108T162135Z/v22/resume-afte
 | Train audio / EC cache | IN PROGRESS | Collect original owners, submit unique prepared EC owners; separately bind p04 recovery |
 | Matched F0 GPU profile | DONE | Original `f0-profile-v22` passed; actual cache I/O feasibility remains |
 | F0 FGD/DFT, F1 and F2 | NOT STARTED | No quality result or new training; prerequisites stay binding |
+
+## 2026-11-11T12:14:56.783716+00:00 — F0 cache/profile continuation
+
+Evidence: `outputs/v16_20261108T162135Z/v22/resume-f0-cache/2026-11-11T121456.783716+0000/receipt.json`; SHA256 `9b99fcdcb3ad62a83347701a4b95d8f7e17cc5788bf577789731997517311606`. Existing amendments, original collector, watcher, jobs and sealed metrics preserved.
+
+| Item | State | Evidence / remaining |
+|---|---|---|
+| Phase R / fixed baselines / research | DONE | Original committed results retained; codec branch on 100 sources |
+| Matched synthetic F0 device profile | DONE | `outputs/v16_20261108T162135Z/v20b/f0-profile-v22/collected/f0-profile/result.json`; real cache I/O still required |
+| Train audio / EC cache | IN PROGRESS | 486/570 audio sources and 8/570 EC sources collected; original running owners preserved |
+| Native-mono preparation | DONE | Existing diagnosed p04 recovery and first p11/p17 owners remain unsubmitted |
+| Blend frontier | IN PROGRESS | Original first owner COMPLETE; existing collector retained |
+| F0 quality gates / F1 / F2 | NOT STARTED | No scientific training result; finish cache, I/O profiling and immutable matched budget first |
