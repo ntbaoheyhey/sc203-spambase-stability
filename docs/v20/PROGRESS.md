@@ -4135,3 +4135,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T03:00:40.341316+00:00 — PRE-STEP R/submit extension-score-6-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-score-6-2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T03:00:45.264689+00:00 — RESULT R/submit extension-score-6-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T030040.341509+0000/result.json; no retry.
+
+2026-11-11T03:03:00.712819+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/extension-render-3-cuda-recovery-v1/plan.json and original source identities/receipts; account=sirvesta128, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T03:03:01.829649+00:00 — PRE-STEP R/extension private dataset verify: authority=AUTHORIZATION.md private six-account scope and registered extension/fix-3; duplicate check=committed unsubmitted owner plan, existing private datasets, no replaced evidence; account=mnhcutephoomaique, GPU=0. No dataset version or visibility change; no download, job or metric.
+
+2026-11-11T03:03:04.827385+00:00 — RESULT 5e/private plan input grant: RECONCILE_BEFORE_FURTHER_WRITES; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T030300.713041+0000/result.json
+
+2026-11-11T03:03:09.297490+00:00 — RESULT R/extension dataset verify mnhcutephoomaique: PARKED_DIAGNOSE_NO_JOB; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T030301.829849+0000/result.json
