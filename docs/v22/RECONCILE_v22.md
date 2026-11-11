@@ -1701,3 +1701,16 @@ Evidence: `outputs/v16_20261108T162135Z/v22/resume-f0-cache/2026-11-11T121456.78
 | Native-mono preparation | DONE | Existing diagnosed p04 recovery and first p11/p17 owners remain unsubmitted |
 | Blend frontier | IN PROGRESS | Original first owner COMPLETE; existing collector retained |
 | F0 quality gates / F1 / F2 | NOT STARTED | No scientific training result; finish cache, I/O profiling and immutable matched budget first |
+
+## 2026-11-11T12:34:54.954472+00:00 — original-cache context continuation
+
+Evidence: `outputs/v16_20261108T162135Z/v22/context-continuation/2026-11-11T123454.954472+0000/receipt.json`; SHA256 `99d2a0571b778ebb877aa669ad3ac61168a84e3af58751e0ee83658e4c7e9faa`. Original collector, watcher, jobs and sealed results retained; no amendment repeated.
+
+| Item | State | Evidence / remaining |
+|---|---|---|
+| Phase R / fixed baselines / research | DONE | Original committed results retained; 100-source codec branch |
+| Shared loader and I/O profile package | DONE | Existing cache-io-preparation-v2 receipt; original CPU owner submitted |
+| Train audio / EC cache | IN PROGRESS | 486/570 audio sources and 8/570 EC sources collected; preserve running owners |
+| Native-mono p04/p11/p17 | IN PROGRESS | Original owners reported COMPLETE; collect their results once, without repeating extraction |
+| Blend frontier | IN PROGRESS | Original first owner COMPLETE; preserve live original collector |
+| F0 quality gates / F1 / F2 | NOT STARTED | Complete cache, actual I/O feasibility and immutable matched budgets precede training |
