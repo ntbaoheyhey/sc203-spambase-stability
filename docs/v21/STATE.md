@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T19:51:37.593187+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 R submit f0-dataset-v2-v23
-Exact next action: Collect original W.1 and W.2 metadata after completion; verify the private dataset mount before any GPU recovery. Preserve both CPU pilots and the active Pareto collector; finish native-dev evaluation access and timing.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ebc77eb40f8af6d7251df2bb33e514af47e297c2`.
+Updated UTC: 2026-11-11T19:52:21.414916+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 queue original sampler metadata collection
+Exact next action: Preserve the original sampler collector while it waits for the serialized account lock; monitor W2 dataset job and CPU pilots. Prepare GPU recovery only after collected W1 PASS.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `55028d958b341ca3e357d25c27260d032c07e381`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T195137.593187+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 88.296 GB (88295620608 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T195221.414916+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 88.281 GB (88280629248 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 171 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

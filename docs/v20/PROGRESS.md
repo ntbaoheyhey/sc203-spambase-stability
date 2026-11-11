@@ -7537,3 +7537,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:51:32.199182+00:00 — PRE-STEP R/submit f0-dataset-v2-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-dataset-v2-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T19:51:37.555706+00:00 — RESULT R/submit f0-dataset-v2-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T195132.199399+0000/result.json; no retry.
+
+2026-11-11T19:52:21.375764+00:00 — PRE-STEP v23/W.1 selected summary collection: authority=W.1/W.4/W.6 and 5b; duplicate check=committed original COMPLETE identity, no receipt/live sampler collector; account=lquangnhtt CPU observations/quota=0 GPU. Wait on the original account lock without interrupting the Pareto collector. At most 75 MB metadata; projected free bytes=88205821760; zero audio/latent downloads.
