@@ -7463,3 +7463,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:05:04.239741+00:00 — PRE-STEP v22/original CPU owner status: authority=v22 5b/5e; duplicate check=committed original identities, terminal owners skipped; account=lquangnhtt/GPU=0. Serialized read-only polls, no resubmission, metrics or model calls.
 
 2026-11-11T19:06:35.273335+00:00 — RESULT v22/original CPU owner status: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-cpu-r1-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cpu-active-observations/2026-11-11T190504.239397+0000/receipt.json
+
+2026-11-11T19:11:06.794346+00:00 — PRE-STEP v23/W.1 exact sampler and W.2 prepared-window export: authority=AUTHORIZATION.md v23 W.1/W.2/W.6; duplicate check=original failed GPU IDs, running CPU IDs and unique new diagnostic name; account=lquangnhtt CPU/GPU=0. Mac edits/serializes code and JSON only; all replay, tests, audio/window processing and EC packaging execute on Kaggle. No new encoder, metric or training call.
+
+2026-11-11T19:11:07.028527+00:00 — RESULT v23/W.1 immutable CPU diagnostic prepared; evidence=outputs/v16_20261108T162135Z/v23/sampler-replay-preparation-v1/receipt.json; original science unchanged, no local tests/audio/analysis, no new job yet.

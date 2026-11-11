@@ -72,3 +72,7 @@ Current logged T4-hours by account from unique v20b gpu-accounting receipts: {"a
 Active new-use scope is the six names plus cementtttt and tnpham1710, as observed after the v22 cutoff. Two additional historical profile entries are preserved but not used under latest W.5.
 First unfinished action: build and submit one model-free Kaggle CPU sampler replay using original committed manifests/configuration and 77 updates for both arms; collect completed Pareto metadata while CPU training continues. W.2 reuses original cache; no new encoding.
 No quality gate or direction-switch pass is inferred. All future compute and tests run on Kaggle.
+
+## 2026-11-11T19:11:07.027170+00:00 — original-schedule diagnostic prepared
+
+W.1 is IN PROGRESS: one model-free CPU bundle reuses the exact original sampler and loader for both 77-step arms (308 windows each), with explicit hop-2048 bounds and paired byte traces. Existing loader already rejects invalid offset/length and latent/audio shape mismatches; no indexing bug or CUDA cause is inferred. Nine new boundary tests run only on Kaggle. The same job prepares W.2 windows and copies original full EC/sigma bytes remotely; private dataset creation and mounted-hash verification remain pending. Original CPU pilots and the active third-Pareto collector are preserved. Evidence: `outputs/v16_20261108T162135Z/v23/sampler-replay-preparation-v1/receipt.json`.
