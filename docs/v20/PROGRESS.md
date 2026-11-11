@@ -5927,3 +5927,23 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:56:36.039059+00:00 — PRE-STEP v22/bind remaining original-reuse train partitions: authority=v22 section 2/amendment-2/section 5e; duplicate check=all frozen partitions and original shard owners, existing p03/p04/p21 preserved, no prepared or submitted owner for the remaining eighteen; accounts=five previously bootstrapped SC203 profiles, CPU/GPU=0. Original mounts cannot become downloads; private recipient verification remains required before submission.
 
 2026-11-11T10:56:36.593035+00:00 — RESULT v22/all remaining eighteen unique train-audio partitions prepared; 29 synthetic tests PASS, original download function unchanged, whole-source/shard ownership retained; evidence=outputs/v16_20261108T162135Z/v22/train-audio-reuse-preparation-v1/receipt.json
+
+2026-11-11T10:57:06.535252+00:00 — PRE-STEP R/bounded poll train-audio-p03-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T10:57:07.844566+00:00 — PRE-STEP v22/binary evidence private verify: authority=AUTHORIZATION.md SC203 private sharing and v22 section 5e; duplicate check=original dataset creation/id/version/private listing, prior exact-operation receipts, no new upload; account=aajayagh/GPU=0. Preserve owners/versions/bindings; verify recipients before their first cache job.
+
+2026-11-11T10:57:08.436838+00:00 — RESULT R/bounded poll train-audio-p03-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T105706.534722+0000/result.json; original remote job retained.
+
+2026-11-11T10:57:08.957824+00:00 — PRE-STEP v22/binary evidence private verify: authority=AUTHORIZATION.md SC203 private sharing and v22 section 5e; duplicate check=original dataset creation/id/version/private listing, prior exact-operation receipts, no new upload; account=vientaifjs/GPU=0. Preserve owners/versions/bindings; verify recipients before their first cache job.
+
+2026-11-11T10:57:10.119630+00:00 — PRE-STEP v22/binary evidence private verify: authority=AUTHORIZATION.md SC203 private sharing and v22 section 5e; duplicate check=original dataset creation/id/version/private listing, prior exact-operation receipts, no new upload; account=tietietie/GPU=0. Preserve owners/versions/bindings; verify recipients before their first cache job.
+
+2026-11-11T10:57:10.231650+00:00 — RESULT v22/binary evidence private verify: VERIFIED_PRIVATE_ACCESS; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/private-access/verify-vientaifjs-2026-11-11T105708.957548+0000/result.json
+
+2026-11-11T10:57:10.367196+00:00 — RESULT v22/binary evidence private verify: VERIFIED_PRIVATE_ACCESS; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/private-access/verify-aajayagh-2026-11-11T105707.844325+0000/result.json
+
+2026-11-11T10:57:11.343971+00:00 — PRE-STEP v22/binary evidence private verify: authority=AUTHORIZATION.md SC203 private sharing and v22 section 5e; duplicate check=original dataset creation/id/version/private listing, prior exact-operation receipts, no new upload; account=mnhcutephoomaique/GPU=0. Preserve owners/versions/bindings; verify recipients before their first cache job.
+
+2026-11-11T10:57:12.179524+00:00 — RESULT v22/binary evidence private verify: VERIFIED_PRIVATE_ACCESS; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/private-access/verify-tietietie-2026-11-11T105710.119344+0000/result.json
+
+2026-11-11T10:57:14.040289+00:00 — RESULT v22/binary evidence private verify: VERIFIED_PRIVATE_ACCESS; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/private-access/verify-mnhcutephoomaique-2026-11-11T105711.343720+0000/result.json
