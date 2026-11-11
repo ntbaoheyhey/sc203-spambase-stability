@@ -1,14 +1,14 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T20:15:39.284625+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 bounded collect-json encoder-x-check-v23
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0b555b6ac714d817fe5408ac365f3fb78300b010`.
+Updated UTC: 2026-11-11T20:17:43.859597+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 verify encoder-X and prepare original-cache contracts
+Exact next action: First-submit unique f0-cache-check-v23 on mnhcutephoomaique; preserve original collectors and CPU pilots. Read W1 and W2 diagnostics when account lock releases; no F1 before quality gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `97d9fb14ec35821f93534989b39f8c5a82dda44c`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T201539.284625+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 87.639 GB (87639261184 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T201743.859597+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 87.597 GB (87597211648 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 172 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 173 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-03-v22-20261110 / 144448820 | 2026-11-11T17:51:56.090499+00:00 | COMPLETE / 2026-11-11T19:02:41.213682+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |

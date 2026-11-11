@@ -125,3 +125,7 @@ D-0 DONE: original Phase R/sigma/preparation/research receipt bytes match HEAD. 
 ## 2026-11-11T20:08:04.081389+00:00 — W.3 encoder-X software prepared
 
 Implementation is IN PROGRESS: separate 128-channel frozen-encoder tap, matched-capacity projection and thirteen new Kaggle-only contracts prepared. No tests or model execution on Mac. F1 training remains NOT STARTED and gated. Evidence: `outputs/v16_20261108T162135Z/v23/encoder-x-preparation-v1/receipt.json`.
+
+## 2026-11-11T20:17:43.828512+00:00 — original encoder contracts verified
+
+W.3 software contracts DONE: original Kaggle CPU owner passed 13/13 tests, including 182,099 active parameters, all 128 feature channels, gradient flow, frozen modules, zero/off bit equality and feature-reuse hashes. Source bytes match the committed module and immutable submission. This uses synthetic data/random model weights; real pinned-weight cost/profile and F1 integration remain pending. W.2 cache consumer IN PROGRESS: inherited code packaged for ten Kaggle-only transport/sampler contracts. Original W.1/W.2/Pareto collectors and both CPU pilots are preserved. F0 quality IN PROGRESS; F1/F2 NOT STARTED and gated. Evidence: `outputs/v16_20261108T162135Z/v23/cache-consumer-preparation-v1/receipt.json`.

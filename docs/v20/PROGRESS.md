@@ -7577,3 +7577,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:15:34.473214+00:00 — PRE-STEP R/bounded collect-json encoder-x-check-v23: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T20:15:39.240189+00:00 — RESULT R/bounded collect-json encoder-x-check-v23: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T201534.472869+0000/result.json; original remote job retained.
+
+2026-11-11T20:17:43.750408+00:00 — PRE-STEP v23/W.3 original certificate closure and W.2 cache consumer: authority=W.3/W.2/W.6 and 5b; duplicate check=original encoder collection, existing preparation hashes and absent unique cache-check identity; account=mnhcutephoomaique prospective CPU, quota=0 GPU. Mac verifies small receipts and serializes code only; all tests run on Kaggle.
+
+2026-11-11T20:17:43.829124+00:00 — RESULT v23/W.3 original 13/13 contracts verified; W.2 cache consumer prepared for remote tests; evidence=outputs/v16_20261108T162135Z/v23/cache-consumer-preparation-v1/receipt.json
