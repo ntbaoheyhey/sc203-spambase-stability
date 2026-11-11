@@ -3673,3 +3673,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:22:26.949885+00:00 — RESULT R/extension dataset grant lquangnhtt: PARKED_DIAGNOSE_NO_JOB; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-grant-2026-11-11T012223.623195+0000/result.json
 
 2026-11-11T01:22:31.536863+00:00 — RESULT R/extension GPU submit extension-render-2: COMPLETE_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-submit-2026-11-11T012224.712255+0000/result.json
+
+2026-11-11T01:22:45.490311+00:00 — PRE-STEP R/extension capacity alternative extension-codec-4-capacity-r1: authority=AUTHORIZATION.md fix-3 alternate-account scope; duplicate check=one refused request, zero identity and committed complete owner listing, no created kernel or replacement folder; account=lquangnhtt, preparation/GPU=0. Preserve source support, scientific worker bytes and original rejection; exact input/asset/quota checks precede launch.
+
+2026-11-11T01:22:45.543948+00:00 — RESULT R/extension capacity alternative prepared: extension-codec-4-capacity-r1, no remote job or metric, original refusal preserved; evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-capacity-v1/extension-codec-4-capacity-r1/plan.json
+
+2026-11-11T01:22:46.600982+00:00 — PRE-STEP R/submit extension-codec-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-codec-2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T01:22:51.825848+00:00 — RESULT R/submit extension-codec-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T012246.601143+0000/result.json; no retry.
