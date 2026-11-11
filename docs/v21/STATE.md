@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T20:21:07.445682+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 collect original sampler summaries
-Exact next action: Read the original W1 verdict and W2 dataset result; verify every mounted cache hash before a matched single-T4 recovery. Preserve original CPU pilots and all scientific gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `6477b969297c1e911696941d23866c041a58c34f`.
+Updated UTC: 2026-11-11T20:21:40.734827+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 collect original dataset failure evidence
+Exact next action: Read original W2 error and creation-stage receipts; check dataset existence before any distinct diagnosed recovery. Preserve original CPU pair and all F0 gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `27b38454c6558b5502e9f2e9eae4f250f110c0a6`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T202107.445682+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 87.528 GB (87527837696 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T202140.734827+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 87.526 GB (87526359040 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 174 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
