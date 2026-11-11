@@ -7347,3 +7347,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:10:58.235992+00:00 — PRE-STEP v22/CPU execution adapter: authority=v22 2/5b/5e; duplicate check=original GPU attempts terminal, CPU timing original running, no CPU training recovery identity; account=none/GPU=0. New local contracts only; retain original numerical modules and recipe.
 
 2026-11-11T18:10:58.348727+00:00 — RESULT v22/CPU execution adapter: 16 local contracts PASS, numerical sources unchanged; evidence=outputs/v16_20261108T162135Z/v22/cpu-f0-contracts-v1/receipt.json
+
+2026-11-11T18:11:39.416697+00:00 — PRE-STEP v22/CPU recovery runtime certification preparation: authority=v22 2/5b/5e; duplicate check=CPU timing original running, no CPU contract owner or registry identity; account=lquangnhtt/CPU/GPU=0. Certify only 16 new device/session/immutable-overlay tests; no data, model, training, scoring or original-test replay.
+
+2026-11-11T18:11:39.473696+00:00 — RESULT v22/CPU recovery runtime certification prepared; evidence=outputs/v16_20261108T162135Z/v22/cpu-f0-runtime-preparation-v1/receipt.json
