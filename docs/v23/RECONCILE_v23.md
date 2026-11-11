@@ -1,0 +1,74 @@
+# v23 reconciliation
+
+Observed 2026-11-11T19:00:36.391152+00:00. Latest authority: CODEX_PROMPT_v23.md.
+Evidence: `outputs/v16_20261108T162135Z/v23/reconcile/2026-11-11T190036.288653+0000/receipt.json`, SHA256 `276790d491129c5bdbf82086d8541184332d0748d749190ea9026316ae986051`.
+Initial ff-only pull had no commits after `1146b981`; current HEAD `5134988cc0ed87f331e2c27e4d179c89aade804f` includes only the original-owner observation checkpoint.
+No resubmission or rescoring. Existing dirty native-I/O helper edits are preserved and excluded from this commit.
+
+| Item | State | Evidence / scope |
+|---|---|---|
+| v21 onboarding, metadata/model hashes and original collector | DONE | `docs/v21/ONBOARDING_CHECK.md` |
+| v21 authorizations, amendments, fix-1/fix-3 and 5b-5e | DONE | `docs/v20/AUTHORIZATION.md` |
+| v21 forty-source analysis; original extension and baseline collections | DONE | `docs/v22/PHASE_R_FINAL.md` |
+| v21 extension registration and source ownership | DONE | `docs/v21/PHASE_R_EXTENSION.md` |
+| v21 novelty, alternatives, red team, adapter/runtime contracts | DONE | `docs/v21/FGD_DESIGN.md` |
+| v21/v22 570/64/32 train manifests and pinned LFS provenance | DONE | `outputs/v16_20261108T162135Z/v21/fgd-data-v2/audit.json` |
+| v21 M1/B1-0 fixed train-dev baseline report | DONE | `docs/v21/BASELINES_TRAIN_DEV.md` |
+| v21 report skeleton, related work and sealed figures | DONE | `docs/v21/REPORT_v21.md` |
+| Private SC203 group sharing | IN PROGRESS (PARKED) | `docs/v21/BLOCKED.md` |
+| v22 R.1-R.4: full 100-source audit, H1-H4, codec branch and report | DONE | `docs/v22/PHASE_R_FINAL.md` |
+| v22 V.4 single direction authorization and compute rules | DONE | `docs/v20/AUTHORIZATION.md` |
+| v22 V.5 literature, novelty, DFT red-team and listening protocol | DONE | `docs/v22/RESEARCH_v22.md` |
+| v22 metric validity from original sealed results | DONE | `docs/v22/METRIC_VALIDITY_FINDINGS.md` |
+| v22 matched DFT, worker and evaluation contracts | DONE (PREPARATION) | `docs/v22/DFT_DESIGN.md` |
+| v22 common sigma; 570-source original train/EC cache | DONE | `outputs/v16_20261108T162135Z/v20b/full-cache-r1-v22/collected-summary/full-train-cache-owner/result.json` |
+| v22 matched budgets and immutable F0 launch binding | DONE | `outputs/v16_20261108T162135Z/v22/paired-f0-launch-binding-v2/receipt.json` |
+| v22 F0.1 FGD; F0.1 DFT; F0.2 FGD quality | IN PROGRESS (ORIGINAL CPU RECOVERIES SUBMITTED; NO QUALITY RESULT) | `docs/v22/DFT_DESIGN.md` |
+| v22 F1 predicted latents | IN PROGRESS (DEV EXISTS) | `docs/v21/BASELINES_TRAIN_DEV.md` |
+| v22 F1 matched training, seeds and G-F1/19 types | NOT STARTED | `docs/v22/DIRECTION_PROPOSAL.md` |
+| v22 ablations, low-band/select-only choices and fANOVA | NOT STARTED | `docs/v22/PARETO_PROTOCOL.md` |
+| v22 blend frontier | IN PROGRESS (THIRD OWNER COMPLETE; COLLECTION PENDING) | `docs/v22/PARETO_PROTOCOL.md` |
+| v22 V.6 direction proposal | DONE (NO SWITCH; EMPIRICAL EVIDENCE PENDING) | `docs/v22/DIRECTION_PROPOSAL.md` |
+| v22 F2 preregistration/freeze and permitted latent preparation | NOT STARTED | `docs/v22/DIRECTION_PROPOSAL.md` |
+| v22 state/handoff/watcher/accounting operations | IN PROGRESS | `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T163529.741579+0000/receipt.json` |
+| v22 final report/cooperative watcher stop | NOT STARTED | `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T163529.741579+0000/receipt.json` |
+| v22 CPU timing and whole-source plan | DONE (PREPARATION; FINAL BINDINGS PENDING) | `outputs/v16_20261108T162135Z/v22/f0-evaluation-transport-preparation-v1/receipt.json` |
+| v22 final-checkpoint transport runtime certification | DONE (ORIGINAL RECOVERY: 98 TESTS PASS) | `outputs/v16_20261108T162135Z/v20b/f0-eval-check-r1-v22/collected/f0-eval-transport-bootstrap/result.json` |
+| v22 matched CPU training profile | DONE (ORIGINAL COMPLETE; COLLECTED) | `outputs/v16_20261108T162135Z/v22/f0-cuda-diagnosis-cpu-profile-v1/receipt.json` |
+| v22 CPU execution contracts | DONE (ORIGINAL 16 TESTS PASS) | `outputs/v16_20261108T162135Z/v20b/f0-cpu-check-v22/collected/cpu-f0-contracts/result.json` |
+| v22 matched CPU recovery binding and private preflight | DONE (ORIGINAL CPU RECOVERIES SUBMITTED) | `outputs/v16_20261108T162135Z/v22/cpu-f0-launch-binding-v1/receipt.json` |
+| v22 CPU final-evaluation compatibility | DONE (ORIGINAL COMPLETE; COLLECTED) | `outputs/v16_20261108T162135Z/v22/cpu-f0-evaluation-preparation-v1/receipt.json` |
+| v22 native-dev provenance and I/O profile | IN PROGRESS (INHERITED PREPARATION) | `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T184853.262837+0000/receipt.json` |
+| v23 D-0 reconcile and single W authorization | DONE | This table and immutable receipt below; current originals retained. |
+| v23 W.1 exact 77-step sampler CPU dry-run | NOT STARTED | No v23 job identity; both original CUDA failures retained. |
+| v23 W.1 permanent bounds and diagnosed indexing remedy | NOT STARTED | Only after exact replay; no root cause assumed. |
+| v23 W.1 single-T4 recovery / matching | NOT STARTED | Requires passing dry-run, real quota and unique recovery; preserve CPU jobs. |
+| v23 W.2 versioned Kaggle window/EC/sigma dataset | NOT STARTED | Original full cache is complete; do not regenerate EC or download audio. |
+| v23 W.3 DisCoder novelty correction / research | NOT STARTED | Extend existing full-text review without repeating v22. |
+| v23 W.3 encoder-X skip F1 ablation | NOT STARTED | Preparation permitted; F1 training gated. |
+| v23 W.4 disk guard | DONE | Free bytes in receipt; no Mac audio transfer planned. |
+| v23 W.5 account and budget scope | DONE | Eight active names and logged-hours receipts below; refresh quota before spend. |
+| v23 W.6 Kaggle-only compute | IN PROGRESS | Enforced for all new compute; Mac orchestration only. |
+| v23 F0 paired quality and F0.2 | IN PROGRESS | Original CPU recoveries RUNNING; no quality result. |
+| v23 F1 / G-F1 / Pareto / seeds / 19 types | NOT STARTED | Gated by independent F0 evidence. |
+| v23 F2 freeze / prereg / fresh-test stop | NOT STARTED | F1 and select-only final choice pending; fresh-test scoring prohibited. |
+
+## Original jobs
+
+| Job | Account / kernel ID | Status / observed UTC |
+|---|---|---|
+| fgd-f0-oracle-v22 | lquangnhtt / 144438495 | ERROR / 2026-11-11T17:56:16.637320+00:00 |
+| dft-f0-oracle-v22 | lquangnhtt / 144438697 | ERROR / 2026-11-11T17:58:32.729190+00:00 |
+| fgd-f0-cpu-r1-v22 | lquangnhtt / 144455467 | RUNNING / 2026-11-11T18:58:41.974241+00:00 |
+| dft-f0-cpu-r1-v22 | lquangnhtt / 144455578 | RUNNING / 2026-11-11T18:58:45.610931+00:00 |
+| f0-eval-cpu-check-v22 | lquangnhtt / 144456784 | COMPLETE / 2026-11-11T18:49:30.937002+00:00 |
+| blend-dev-source-03-v22 | lquangnhtt / 144448820 | COMPLETE / 2026-11-11T18:54:13.895283+00:00 |
+
+## Verified facts
+
+Phase R remains CODEC_G2_ALLOWED: codec share 97.869939% [97.195972, 98.458065]; H1 supported, H2-H4 effect gates not met; ViSQOL C 4.732101 and Cv 4.030873. Values copied from docs/v22/PHASE_R_FINAL.md; hashed analysis/audit verified, not recomputed.
+CUDA FGD/DFT stopped after 8/26 of 77 updates with no final checkpoint; the immutable diagnosis receipt remains the source. Data dependence is a hypothesis, not a proven out-of-bounds diagnosis.
+Current logged T4-hours by account from unique v20b gpu-accounting receipts: {"aajayagh": 5.202848271923889, "lquangnhtt": 10.535176189532223, "mnhcutephoomaique": 2.698610006795, "sirvesta128": 0.12575226704555556, "tietietie": 1.5840696779233332, "vientaifjs": 1.6570358651738888}. Total 21.80349227839389. These are logged runtime estimates, not billed quota or reservation release.
+Active new-use scope is the six names plus cementtttt and tnpham1710, as observed after the v22 cutoff. Two additional historical profile entries are preserved but not used under latest W.5.
+First unfinished action: build and submit one model-free Kaggle CPU sampler replay using original committed manifests/configuration and 77 updates for both arms; collect completed Pareto metadata while CPU training continues. W.2 reuses original cache; no new encoding.
+No quality gate or direction-switch pass is inferred. All future compute and tests run on Kaggle.

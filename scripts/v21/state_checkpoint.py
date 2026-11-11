@@ -171,7 +171,8 @@ def main():
     lines += ['Process PIDs: '+', '.join(line.split()[0] for line in processes)+'; complete commands and elapsed times are preserved in the evidence file.']
     lines += ['Blockers: '+(' | '.join(args.blocker) if args.blocker else 'none recorded'),
               'Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.',
-              'Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 10 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710, vanthinhh, annguynvn9205 (additional-account amendments).',
+              'Authorization: latest v23 W.1-W.6; active profiles are aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710. Earlier extra-account records remain historical; no new use outside the latest eight-profile scope.',
+              'v23 execution: ALL training, scoring, analysis, audio/window processing, tests and dataset packaging on Kaggle. Mac: git, code/docs, orchestration and small JSON/log checks only. No bulky audio downloads; <60 GB parks downloads, <50 GB hard stop.',
               'v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.',
               'Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.',
               'Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.',
