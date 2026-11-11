@@ -4239,3 +4239,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T03:14:13.670370+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-4-2/distribution.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-11T03:14:24.454092+00:00 — RESULT 5e/private plan input verify: BLOCKED_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T031413.670567+0000/result.json
+
+2026-11-11T03:23:51.731340+00:00 — RESULT R/bounded collect-json baseline-score-dev4-part1: PARKED_OBSERVER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T030003.899204+0000/result.json; original remote job retained.
+
+2026-11-11T03:23:51.731693+00:00 — RESULT R/bounded collect-json baseline-score-dev4-part2: PARKED_OBSERVER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T031114.581182+0000/result.json; original remote job retained.
