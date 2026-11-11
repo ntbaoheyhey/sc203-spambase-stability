@@ -1,0 +1,3901 @@
+{
+  "ref": "vientaifjs/sc203-v20-train-audio-p13-v22-20261110",
+  "private": true,
+  "version": 1,
+  "original_submission": {
+    "path": "outputs/v16_20261108T162135Z/v20b/train-audio-p13-v22/submission.json",
+    "sha256": "81b2b0ff94986646016c7899e060f3fd253c3ad7f9077a656753f1e426b4a731"
+  },
+  "source_sha256": "9b20eba1aecf8835d352c4cbbf90cb3d453355b90eb50894dab40d99d2baa495",
+  "collection": {
+    "path": "outputs/v16_20261108T162135Z/v20b/train-audio-p13-v22/metadata-collection.json",
+    "sha256": "fa5a1c24a4c1d9e27b041d7052bf931d44e0a735fb35f134ce229bdf98cb7982"
+  },
+  "files": [
+    ".v20-install-attempted",
+    "__pycache__/kaggle_runtime.cpython-313.pyc",
+    "__pycache__/offline_bootstrap_worker.cpython-313.pyc",
+    "__pycache__/stage_original_metadata_v22.cpython-313.pyc",
+    "__pycache__/test_train_partition_audio_v22.cpython-313.pyc",
+    "__pycache__/test_train_partition_reuse_v22.cpython-313.pyc",
+    "__pycache__/train_partition_audio_reuse_v22.cpython-313.pyc",
+    "__pycache__/train_partition_audio_v22.cpython-313.pyc",
+    "kaggle_runtime.py",
+    "offline-bootstrap/result.json",
+    "offline_bootstrap_worker.py",
+    "outputs/v16_20261108T162135Z/v20b/ablation-score-1-1/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/ablation-score-1-2/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/ablation-score-1-3/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/ablation-score-1-4/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/ablation-score-2-1/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/ablation-score-2-2/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/ablation-score-2-3/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/ablation-score-2-4/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/extension-score-1-1/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/extension-score-1-2/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/extension-score-2-1/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/extension-score-2-2/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/extension-score-3-1/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/extension-score-3-2/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/extension-score-4-1/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/extension-score-4-2/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/extension-score-5-1/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/extension-score-5-2/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/extension-score-6-1/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v20b/extension-score-6-2/collected/ablation-scored/result.json",
+    "outputs/v16_20261108T162135Z/v21/fgd-data-v2/audit.json",
+    "outputs/v16_20261108T162135Z/v21/fgd-data-v2/fgd-dev.json",
+    "outputs/v16_20261108T162135Z/v21/fgd-data-v2/fgd-select.json",
+    "outputs/v16_20261108T162135Z/v21/fgd-data-v2/fgd-train.json",
+    "outputs/v16_20261108T162135Z/v21/fgd-lfs-v2/expected.json",
+    "outputs/v16_20261108T162135Z/v21/fgd-train-cache-layout-v1/plan.json",
+    "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json",
+    "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/audit.json",
+    "runtime-lock.json",
+    "sonic_panel/__init__.py",
+    "sonic_panel/__pycache__/__init__.cpython-313.pyc",
+    "sonic_panel/__pycache__/fgd_contracts.cpython-313.pyc",
+    "sonic_panel/__pycache__/fgd_train_audio.cpython-313.pyc",
+    "sonic_panel/__pycache__/fgd_train_shards.cpython-313.pyc",
+    "sonic_panel/fgd_contracts.py",
+    "sonic_panel/fgd_train_audio.py",
+    "sonic_panel/fgd_train_shards.py",
+    "stage_original_metadata_v22.py",
+    "test_train_partition_audio_v22.py",
+    "test_train_partition_reuse_v22.py",
+    "tests/v21/__pycache__/test_fgd_train_audio.cpython-313.pyc",
+    "tests/v21/__pycache__/test_fgd_train_shards.cpython-313.pyc",
+    "tests/v21/test_fgd_train_audio.py",
+    "tests/v21/test_fgd_train_shards.py",
+    "train-audio-owner/intent.json",
+    "train-audio-owner/result.json",
+    "train-audio-owner/tests.log",
+    "train-audio-owner/verified-shards/00045-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00045-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00045-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/00090-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00090-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00090-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/00119-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00119-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00119-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/00296-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00296-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00296-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/00321-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00321-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00321-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/00384-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00384-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00384-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/00397-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00397-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00397-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/00465-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00465-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00465-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/00489-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00489-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00489-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/00617-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00617-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00617-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/00753-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00753-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00753-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/00804-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00804-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00804-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/00909-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/00909-attempt-1.parquet",
+    "train-audio-owner/verified-shards/00909-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/01063-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/01063-attempt-1.parquet",
+    "train-audio-owner/verified-shards/01063-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/01145-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/01145-attempt-1.parquet",
+    "train-audio-owner/verified-shards/01145-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/01375-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/01375-attempt-1.parquet",
+    "train-audio-owner/verified-shards/01375-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/01459-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/01459-attempt-1.parquet",
+    "train-audio-owner/verified-shards/01459-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/01483-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/01483-attempt-1.parquet",
+    "train-audio-owner/verified-shards/01483-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/01648-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/01648-attempt-1.parquet",
+    "train-audio-owner/verified-shards/01648-attempt-1.verified.json",
+    "train-audio-owner/verified-shards/01741-attempt-1.intent.json",
+    "train-audio-owner/verified-shards/01741-attempt-1.parquet",
+    "train-audio-owner/verified-shards/01741-attempt-1.verified.json",
+    "train-audio/1058328_deg1/C.flac",
+    "train-audio/1058328_deg1/X.flac",
+    "train-audio/1058328_deg1/first-seen-C.json",
+    "train-audio/1058328_deg1/first-seen-X.json",
+    "train-audio/1058328_deg1/receipt.json",
+    "train-audio/1058328_deg2/C.flac",
+    "train-audio/1058328_deg2/X.flac",
+    "train-audio/1058328_deg2/first-seen-C.json",
+    "train-audio/1058328_deg2/first-seen-X.json",
+    "train-audio/1058328_deg2/receipt.json",
+    "train-audio/1058328_deg3/C.flac",
+    "train-audio/1058328_deg3/X.flac",
+    "train-audio/1058328_deg3/first-seen-C.json",
+    "train-audio/1058328_deg3/first-seen-X.json",
+    "train-audio/1058328_deg3/receipt.json",
+    "train-audio/1058328_deg4/C.flac",
+    "train-audio/1058328_deg4/X.flac",
+    "train-audio/1058328_deg4/first-seen-C.json",
+    "train-audio/1058328_deg4/first-seen-X.json",
+    "train-audio/1058328_deg4/receipt.json",
+    "train-audio/1058328_deg5/C.flac",
+    "train-audio/1058328_deg5/X.flac",
+    "train-audio/1058328_deg5/first-seen-C.json",
+    "train-audio/1058328_deg5/first-seen-X.json",
+    "train-audio/1058328_deg5/receipt.json",
+    "train-audio/1058328_deg6/C.flac",
+    "train-audio/1058328_deg6/X.flac",
+    "train-audio/1058328_deg6/first-seen-C.json",
+    "train-audio/1058328_deg6/first-seen-X.json",
+    "train-audio/1058328_deg6/receipt.json",
+    "train-audio/1058328_deg7/C.flac",
+    "train-audio/1058328_deg7/X.flac",
+    "train-audio/1058328_deg7/first-seen-C.json",
+    "train-audio/1058328_deg7/first-seen-X.json",
+    "train-audio/1058328_deg7/receipt.json",
+    "train-audio/1097911_deg1/C.flac",
+    "train-audio/1097911_deg1/X.flac",
+    "train-audio/1097911_deg1/first-seen-C.json",
+    "train-audio/1097911_deg1/first-seen-X.json",
+    "train-audio/1097911_deg1/receipt.json",
+    "train-audio/1097911_deg2/C.flac",
+    "train-audio/1097911_deg2/X.flac",
+    "train-audio/1097911_deg2/first-seen-C.json",
+    "train-audio/1097911_deg2/first-seen-X.json",
+    "train-audio/1097911_deg2/receipt.json",
+    "train-audio/1097911_deg3/C.flac",
+    "train-audio/1097911_deg3/X.flac",
+    "train-audio/1097911_deg3/first-seen-C.json",
+    "train-audio/1097911_deg3/first-seen-X.json",
+    "train-audio/1097911_deg3/receipt.json",
+    "train-audio/1097911_deg4/C.flac",
+    "train-audio/1097911_deg4/X.flac",
+    "train-audio/1097911_deg4/first-seen-C.json",
+    "train-audio/1097911_deg4/first-seen-X.json",
+    "train-audio/1097911_deg4/receipt.json",
+    "train-audio/1097911_deg5/C.flac",
+    "train-audio/1097911_deg5/X.flac",
+    "train-audio/1097911_deg5/first-seen-C.json",
+    "train-audio/1097911_deg5/first-seen-X.json",
+    "train-audio/1097911_deg5/receipt.json",
+    "train-audio/1097911_deg6/C.flac",
+    "train-audio/1097911_deg6/X.flac",
+    "train-audio/1097911_deg6/first-seen-C.json",
+    "train-audio/1097911_deg6/first-seen-X.json",
+    "train-audio/1097911_deg6/receipt.json",
+    "train-audio/1097911_deg7/C.flac",
+    "train-audio/1097911_deg7/X.flac",
+    "train-audio/1097911_deg7/first-seen-C.json",
+    "train-audio/1097911_deg7/first-seen-X.json",
+    "train-audio/1097911_deg7/receipt.json",
+    "train-audio/1123793_deg1/C.flac",
+    "train-audio/1123793_deg1/X.flac",
+    "train-audio/1123793_deg1/first-seen-C.json",
+    "train-audio/1123793_deg1/first-seen-X.json",
+    "train-audio/1123793_deg1/receipt.json",
+    "train-audio/1123793_deg2/C.flac",
+    "train-audio/1123793_deg2/X.flac",
+    "train-audio/1123793_deg2/first-seen-C.json",
+    "train-audio/1123793_deg2/first-seen-X.json",
+    "train-audio/1123793_deg2/receipt.json",
+    "train-audio/1123793_deg3/C.flac",
+    "train-audio/1123793_deg3/X.flac",
+    "train-audio/1123793_deg3/first-seen-C.json",
+    "train-audio/1123793_deg3/first-seen-X.json",
+    "train-audio/1123793_deg3/receipt.json",
+    "train-audio/1123793_deg4/C.flac",
+    "train-audio/1123793_deg4/X.flac",
+    "train-audio/1123793_deg4/first-seen-C.json",
+    "train-audio/1123793_deg4/first-seen-X.json",
+    "train-audio/1123793_deg4/receipt.json",
+    "train-audio/1123793_deg5/C.flac",
+    "train-audio/1123793_deg5/X.flac",
+    "train-audio/1123793_deg5/first-seen-C.json",
+    "train-audio/1123793_deg5/first-seen-X.json",
+    "train-audio/1123793_deg5/receipt.json",
+    "train-audio/1123793_deg6/C.flac",
+    "train-audio/1123793_deg6/X.flac",
+    "train-audio/1123793_deg6/first-seen-C.json",
+    "train-audio/1123793_deg6/first-seen-X.json",
+    "train-audio/1123793_deg6/receipt.json",
+    "train-audio/1123793_deg7/C.flac",
+    "train-audio/1123793_deg7/X.flac",
+    "train-audio/1123793_deg7/first-seen-C.json",
+    "train-audio/1123793_deg7/first-seen-X.json",
+    "train-audio/1123793_deg7/receipt.json",
+    "train-audio/1259435_deg1/C.flac",
+    "train-audio/1259435_deg1/X.flac",
+    "train-audio/1259435_deg1/first-seen-C.json",
+    "train-audio/1259435_deg1/first-seen-X.json",
+    "train-audio/1259435_deg1/receipt.json",
+    "train-audio/1259435_deg2/C.flac",
+    "train-audio/1259435_deg2/X.flac",
+    "train-audio/1259435_deg2/first-seen-C.json",
+    "train-audio/1259435_deg2/first-seen-X.json",
+    "train-audio/1259435_deg2/receipt.json",
+    "train-audio/1259435_deg3/C.flac",
+    "train-audio/1259435_deg3/X.flac",
+    "train-audio/1259435_deg3/first-seen-C.json",
+    "train-audio/1259435_deg3/first-seen-X.json",
+    "train-audio/1259435_deg3/receipt.json",
+    "train-audio/1259435_deg4/C.flac",
+    "train-audio/1259435_deg4/X.flac",
+    "train-audio/1259435_deg4/first-seen-C.json",
+    "train-audio/1259435_deg4/first-seen-X.json",
+    "train-audio/1259435_deg4/receipt.json",
+    "train-audio/1259435_deg5/C.flac",
+    "train-audio/1259435_deg5/X.flac",
+    "train-audio/1259435_deg5/first-seen-C.json",
+    "train-audio/1259435_deg5/first-seen-X.json",
+    "train-audio/1259435_deg5/receipt.json",
+    "train-audio/1259435_deg6/C.flac",
+    "train-audio/1259435_deg6/X.flac",
+    "train-audio/1259435_deg6/first-seen-C.json",
+    "train-audio/1259435_deg6/first-seen-X.json",
+    "train-audio/1259435_deg6/receipt.json",
+    "train-audio/1259435_deg7/C.flac",
+    "train-audio/1259435_deg7/X.flac",
+    "train-audio/1259435_deg7/first-seen-C.json",
+    "train-audio/1259435_deg7/first-seen-X.json",
+    "train-audio/1259435_deg7/receipt.json",
+    "train-audio/1281304_deg1/C.flac",
+    "train-audio/1281304_deg1/X.flac",
+    "train-audio/1281304_deg1/first-seen-C.json",
+    "train-audio/1281304_deg1/first-seen-X.json",
+    "train-audio/1281304_deg1/receipt.json",
+    "train-audio/1281304_deg2/C.flac",
+    "train-audio/1281304_deg2/X.flac",
+    "train-audio/1281304_deg2/first-seen-C.json",
+    "train-audio/1281304_deg2/first-seen-X.json",
+    "train-audio/1281304_deg2/receipt.json",
+    "train-audio/1281304_deg3/C.flac",
+    "train-audio/1281304_deg3/X.flac",
+    "train-audio/1281304_deg3/first-seen-C.json",
+    "train-audio/1281304_deg3/first-seen-X.json",
+    "train-audio/1281304_deg3/receipt.json",
+    "train-audio/1281304_deg4/C.flac",
+    "train-audio/1281304_deg4/X.flac",
+    "train-audio/1281304_deg4/first-seen-C.json",
+    "train-audio/1281304_deg4/first-seen-X.json",
+    "train-audio/1281304_deg4/receipt.json",
+    "train-audio/1281304_deg5/C.flac",
+    "train-audio/1281304_deg5/X.flac",
+    "train-audio/1281304_deg5/first-seen-C.json",
+    "train-audio/1281304_deg5/first-seen-X.json",
+    "train-audio/1281304_deg5/receipt.json",
+    "train-audio/1281304_deg6/C.flac",
+    "train-audio/1281304_deg6/X.flac",
+    "train-audio/1281304_deg6/first-seen-C.json",
+    "train-audio/1281304_deg6/first-seen-X.json",
+    "train-audio/1281304_deg6/receipt.json",
+    "train-audio/1281304_deg7/C.flac",
+    "train-audio/1281304_deg7/X.flac",
+    "train-audio/1281304_deg7/first-seen-C.json",
+    "train-audio/1281304_deg7/first-seen-X.json",
+    "train-audio/1281304_deg7/receipt.json",
+    "train-audio/1317108_deg1/C.flac",
+    "train-audio/1317108_deg1/X.flac",
+    "train-audio/1317108_deg1/first-seen-C.json",
+    "train-audio/1317108_deg1/first-seen-X.json",
+    "train-audio/1317108_deg1/receipt.json",
+    "train-audio/1317108_deg2/C.flac",
+    "train-audio/1317108_deg2/X.flac",
+    "train-audio/1317108_deg2/first-seen-C.json",
+    "train-audio/1317108_deg2/first-seen-X.json",
+    "train-audio/1317108_deg2/receipt.json",
+    "train-audio/1317108_deg3/C.flac",
+    "train-audio/1317108_deg3/X.flac",
+    "train-audio/1317108_deg3/first-seen-C.json",
+    "train-audio/1317108_deg3/first-seen-X.json",
+    "train-audio/1317108_deg3/receipt.json",
+    "train-audio/1317108_deg4/C.flac",
+    "train-audio/1317108_deg4/X.flac",
+    "train-audio/1317108_deg4/first-seen-C.json",
+    "train-audio/1317108_deg4/first-seen-X.json",
+    "train-audio/1317108_deg4/receipt.json",
+    "train-audio/1317108_deg5/C.flac",
+    "train-audio/1317108_deg5/X.flac",
+    "train-audio/1317108_deg5/first-seen-C.json",
+    "train-audio/1317108_deg5/first-seen-X.json",
+    "train-audio/1317108_deg5/receipt.json",
+    "train-audio/1317108_deg6/C.flac",
+    "train-audio/1317108_deg6/X.flac",
+    "train-audio/1317108_deg6/first-seen-C.json",
+    "train-audio/1317108_deg6/first-seen-X.json",
+    "train-audio/1317108_deg6/receipt.json",
+    "train-audio/1317108_deg7/C.flac",
+    "train-audio/1317108_deg7/X.flac",
+    "train-audio/1317108_deg7/first-seen-C.json",
+    "train-audio/1317108_deg7/first-seen-X.json",
+    "train-audio/1317108_deg7/receipt.json",
+    "train-audio/1325249_deg1/C.flac",
+    "train-audio/1325249_deg1/X.flac",
+    "train-audio/1325249_deg1/first-seen-C.json",
+    "train-audio/1325249_deg1/first-seen-X.json",
+    "train-audio/1325249_deg1/receipt.json",
+    "train-audio/1325249_deg2/C.flac",
+    "train-audio/1325249_deg2/X.flac",
+    "train-audio/1325249_deg2/first-seen-C.json",
+    "train-audio/1325249_deg2/first-seen-X.json",
+    "train-audio/1325249_deg2/receipt.json",
+    "train-audio/1325249_deg3/C.flac",
+    "train-audio/1325249_deg3/X.flac",
+    "train-audio/1325249_deg3/first-seen-C.json",
+    "train-audio/1325249_deg3/first-seen-X.json",
+    "train-audio/1325249_deg3/receipt.json",
+    "train-audio/1325249_deg4/C.flac",
+    "train-audio/1325249_deg4/X.flac",
+    "train-audio/1325249_deg4/first-seen-C.json",
+    "train-audio/1325249_deg4/first-seen-X.json",
+    "train-audio/1325249_deg4/receipt.json",
+    "train-audio/1325249_deg5/C.flac",
+    "train-audio/1325249_deg5/X.flac",
+    "train-audio/1325249_deg5/first-seen-C.json",
+    "train-audio/1325249_deg5/first-seen-X.json",
+    "train-audio/1325249_deg5/receipt.json",
+    "train-audio/1325249_deg6/C.flac",
+    "train-audio/1325249_deg6/X.flac",
+    "train-audio/1325249_deg6/first-seen-C.json",
+    "train-audio/1325249_deg6/first-seen-X.json",
+    "train-audio/1325249_deg6/receipt.json",
+    "train-audio/1325249_deg7/C.flac",
+    "train-audio/1325249_deg7/X.flac",
+    "train-audio/1325249_deg7/first-seen-C.json",
+    "train-audio/1325249_deg7/first-seen-X.json",
+    "train-audio/1325249_deg7/receipt.json",
+    "train-audio/1325251_deg1/C.flac",
+    "train-audio/1325251_deg1/X.flac",
+    "train-audio/1325251_deg1/first-seen-C.json",
+    "train-audio/1325251_deg1/first-seen-X.json",
+    "train-audio/1325251_deg1/receipt.json",
+    "train-audio/1325251_deg2/C.flac",
+    "train-audio/1325251_deg2/X.flac",
+    "train-audio/1325251_deg2/first-seen-C.json",
+    "train-audio/1325251_deg2/first-seen-X.json",
+    "train-audio/1325251_deg2/receipt.json",
+    "train-audio/1325251_deg3/C.flac",
+    "train-audio/1325251_deg3/X.flac",
+    "train-audio/1325251_deg3/first-seen-C.json",
+    "train-audio/1325251_deg3/first-seen-X.json",
+    "train-audio/1325251_deg3/receipt.json",
+    "train-audio/1325251_deg4/C.flac",
+    "train-audio/1325251_deg4/X.flac",
+    "train-audio/1325251_deg4/first-seen-C.json",
+    "train-audio/1325251_deg4/first-seen-X.json",
+    "train-audio/1325251_deg4/receipt.json",
+    "train-audio/1325251_deg5/C.flac",
+    "train-audio/1325251_deg5/X.flac",
+    "train-audio/1325251_deg5/first-seen-C.json",
+    "train-audio/1325251_deg5/first-seen-X.json",
+    "train-audio/1325251_deg5/receipt.json",
+    "train-audio/1325251_deg6/C.flac",
+    "train-audio/1325251_deg6/X.flac",
+    "train-audio/1325251_deg6/first-seen-C.json",
+    "train-audio/1325251_deg6/first-seen-X.json",
+    "train-audio/1325251_deg6/receipt.json",
+    "train-audio/1325251_deg7/C.flac",
+    "train-audio/1325251_deg7/X.flac",
+    "train-audio/1325251_deg7/first-seen-C.json",
+    "train-audio/1325251_deg7/first-seen-X.json",
+    "train-audio/1325251_deg7/receipt.json",
+    "train-audio/1325276_deg1/C.flac",
+    "train-audio/1325276_deg1/X.flac",
+    "train-audio/1325276_deg1/first-seen-C.json",
+    "train-audio/1325276_deg1/first-seen-X.json",
+    "train-audio/1325276_deg1/receipt.json",
+    "train-audio/1325276_deg2/C.flac",
+    "train-audio/1325276_deg2/X.flac",
+    "train-audio/1325276_deg2/first-seen-C.json",
+    "train-audio/1325276_deg2/first-seen-X.json",
+    "train-audio/1325276_deg2/receipt.json",
+    "train-audio/1325276_deg3/C.flac",
+    "train-audio/1325276_deg3/X.flac",
+    "train-audio/1325276_deg3/first-seen-C.json",
+    "train-audio/1325276_deg3/first-seen-X.json",
+    "train-audio/1325276_deg3/receipt.json",
+    "train-audio/1325276_deg4/C.flac",
+    "train-audio/1325276_deg4/X.flac",
+    "train-audio/1325276_deg4/first-seen-C.json",
+    "train-audio/1325276_deg4/first-seen-X.json",
+    "train-audio/1325276_deg4/receipt.json",
+    "train-audio/1325276_deg5/C.flac",
+    "train-audio/1325276_deg5/X.flac",
+    "train-audio/1325276_deg5/first-seen-C.json",
+    "train-audio/1325276_deg5/first-seen-X.json",
+    "train-audio/1325276_deg5/receipt.json",
+    "train-audio/1325276_deg6/C.flac",
+    "train-audio/1325276_deg6/X.flac",
+    "train-audio/1325276_deg6/first-seen-C.json",
+    "train-audio/1325276_deg6/first-seen-X.json",
+    "train-audio/1325276_deg6/receipt.json",
+    "train-audio/1325276_deg7/C.flac",
+    "train-audio/1325276_deg7/X.flac",
+    "train-audio/1325276_deg7/first-seen-C.json",
+    "train-audio/1325276_deg7/first-seen-X.json",
+    "train-audio/1325276_deg7/receipt.json",
+    "train-audio/1364908_deg1/C.flac",
+    "train-audio/1364908_deg1/X.flac",
+    "train-audio/1364908_deg1/first-seen-C.json",
+    "train-audio/1364908_deg1/first-seen-X.json",
+    "train-audio/1364908_deg1/receipt.json",
+    "train-audio/1364908_deg2/C.flac",
+    "train-audio/1364908_deg2/X.flac",
+    "train-audio/1364908_deg2/first-seen-C.json",
+    "train-audio/1364908_deg2/first-seen-X.json",
+    "train-audio/1364908_deg2/receipt.json",
+    "train-audio/1364908_deg3/C.flac",
+    "train-audio/1364908_deg3/X.flac",
+    "train-audio/1364908_deg3/first-seen-C.json",
+    "train-audio/1364908_deg3/first-seen-X.json",
+    "train-audio/1364908_deg3/receipt.json",
+    "train-audio/1364908_deg4/C.flac",
+    "train-audio/1364908_deg4/X.flac",
+    "train-audio/1364908_deg4/first-seen-C.json",
+    "train-audio/1364908_deg4/first-seen-X.json",
+    "train-audio/1364908_deg4/receipt.json",
+    "train-audio/1364908_deg5/C.flac",
+    "train-audio/1364908_deg5/X.flac",
+    "train-audio/1364908_deg5/first-seen-C.json",
+    "train-audio/1364908_deg5/first-seen-X.json",
+    "train-audio/1364908_deg5/receipt.json",
+    "train-audio/1364908_deg6/C.flac",
+    "train-audio/1364908_deg6/X.flac",
+    "train-audio/1364908_deg6/first-seen-C.json",
+    "train-audio/1364908_deg6/first-seen-X.json",
+    "train-audio/1364908_deg6/receipt.json",
+    "train-audio/1364908_deg7/C.flac",
+    "train-audio/1364908_deg7/X.flac",
+    "train-audio/1364908_deg7/first-seen-C.json",
+    "train-audio/1364908_deg7/first-seen-X.json",
+    "train-audio/1364908_deg7/receipt.json",
+    "train-audio/1376131_deg1/C.flac",
+    "train-audio/1376131_deg1/X.flac",
+    "train-audio/1376131_deg1/first-seen-C.json",
+    "train-audio/1376131_deg1/first-seen-X.json",
+    "train-audio/1376131_deg1/receipt.json",
+    "train-audio/1376131_deg2/C.flac",
+    "train-audio/1376131_deg2/X.flac",
+    "train-audio/1376131_deg2/first-seen-C.json",
+    "train-audio/1376131_deg2/first-seen-X.json",
+    "train-audio/1376131_deg2/receipt.json",
+    "train-audio/1376131_deg3/C.flac",
+    "train-audio/1376131_deg3/X.flac",
+    "train-audio/1376131_deg3/first-seen-C.json",
+    "train-audio/1376131_deg3/first-seen-X.json",
+    "train-audio/1376131_deg3/receipt.json",
+    "train-audio/1376131_deg4/C.flac",
+    "train-audio/1376131_deg4/X.flac",
+    "train-audio/1376131_deg4/first-seen-C.json",
+    "train-audio/1376131_deg4/first-seen-X.json",
+    "train-audio/1376131_deg4/receipt.json",
+    "train-audio/1376131_deg5/C.flac",
+    "train-audio/1376131_deg5/X.flac",
+    "train-audio/1376131_deg5/first-seen-C.json",
+    "train-audio/1376131_deg5/first-seen-X.json",
+    "train-audio/1376131_deg5/receipt.json",
+    "train-audio/1376131_deg6/C.flac",
+    "train-audio/1376131_deg6/X.flac",
+    "train-audio/1376131_deg6/first-seen-C.json",
+    "train-audio/1376131_deg6/first-seen-X.json",
+    "train-audio/1376131_deg6/receipt.json",
+    "train-audio/1376131_deg7/C.flac",
+    "train-audio/1376131_deg7/X.flac",
+    "train-audio/1376131_deg7/first-seen-C.json",
+    "train-audio/1376131_deg7/first-seen-X.json",
+    "train-audio/1376131_deg7/receipt.json",
+    "train-audio/1457485_deg1/C.flac",
+    "train-audio/1457485_deg1/X.flac",
+    "train-audio/1457485_deg1/first-seen-C.json",
+    "train-audio/1457485_deg1/first-seen-X.json",
+    "train-audio/1457485_deg1/receipt.json",
+    "train-audio/1457485_deg2/C.flac",
+    "train-audio/1457485_deg2/X.flac",
+    "train-audio/1457485_deg2/first-seen-C.json",
+    "train-audio/1457485_deg2/first-seen-X.json",
+    "train-audio/1457485_deg2/receipt.json",
+    "train-audio/1457485_deg3/C.flac",
+    "train-audio/1457485_deg3/X.flac",
+    "train-audio/1457485_deg3/first-seen-C.json",
+    "train-audio/1457485_deg3/first-seen-X.json",
+    "train-audio/1457485_deg3/receipt.json",
+    "train-audio/1457485_deg4/C.flac",
+    "train-audio/1457485_deg4/X.flac",
+    "train-audio/1457485_deg4/first-seen-C.json",
+    "train-audio/1457485_deg4/first-seen-X.json",
+    "train-audio/1457485_deg4/receipt.json",
+    "train-audio/1457485_deg5/C.flac",
+    "train-audio/1457485_deg5/X.flac",
+    "train-audio/1457485_deg5/first-seen-C.json",
+    "train-audio/1457485_deg5/first-seen-X.json",
+    "train-audio/1457485_deg5/receipt.json",
+    "train-audio/1457485_deg6/C.flac",
+    "train-audio/1457485_deg6/X.flac",
+    "train-audio/1457485_deg6/first-seen-C.json",
+    "train-audio/1457485_deg6/first-seen-X.json",
+    "train-audio/1457485_deg6/receipt.json",
+    "train-audio/1457485_deg7/C.flac",
+    "train-audio/1457485_deg7/X.flac",
+    "train-audio/1457485_deg7/first-seen-C.json",
+    "train-audio/1457485_deg7/first-seen-X.json",
+    "train-audio/1457485_deg7/receipt.json",
+    "train-audio/1540895_deg1/C.flac",
+    "train-audio/1540895_deg1/X.flac",
+    "train-audio/1540895_deg1/first-seen-C.json",
+    "train-audio/1540895_deg1/first-seen-X.json",
+    "train-audio/1540895_deg1/receipt.json",
+    "train-audio/1540895_deg2/C.flac",
+    "train-audio/1540895_deg2/X.flac",
+    "train-audio/1540895_deg2/first-seen-C.json",
+    "train-audio/1540895_deg2/first-seen-X.json",
+    "train-audio/1540895_deg2/receipt.json",
+    "train-audio/1540895_deg3/C.flac",
+    "train-audio/1540895_deg3/X.flac",
+    "train-audio/1540895_deg3/first-seen-C.json",
+    "train-audio/1540895_deg3/first-seen-X.json",
+    "train-audio/1540895_deg3/receipt.json",
+    "train-audio/1540895_deg4/C.flac",
+    "train-audio/1540895_deg4/X.flac",
+    "train-audio/1540895_deg4/first-seen-C.json",
+    "train-audio/1540895_deg4/first-seen-X.json",
+    "train-audio/1540895_deg4/receipt.json",
+    "train-audio/1540895_deg5/C.flac",
+    "train-audio/1540895_deg5/X.flac",
+    "train-audio/1540895_deg5/first-seen-C.json",
+    "train-audio/1540895_deg5/first-seen-X.json",
+    "train-audio/1540895_deg5/receipt.json",
+    "train-audio/1540895_deg6/C.flac",
+    "train-audio/1540895_deg6/X.flac",
+    "train-audio/1540895_deg6/first-seen-C.json",
+    "train-audio/1540895_deg6/first-seen-X.json",
+    "train-audio/1540895_deg6/receipt.json",
+    "train-audio/1540895_deg7/C.flac",
+    "train-audio/1540895_deg7/X.flac",
+    "train-audio/1540895_deg7/first-seen-C.json",
+    "train-audio/1540895_deg7/first-seen-X.json",
+    "train-audio/1540895_deg7/receipt.json",
+    "train-audio/1541073_deg1/C.flac",
+    "train-audio/1541073_deg1/X.flac",
+    "train-audio/1541073_deg1/first-seen-C.json",
+    "train-audio/1541073_deg1/first-seen-X.json",
+    "train-audio/1541073_deg1/receipt.json",
+    "train-audio/1541073_deg2/C.flac",
+    "train-audio/1541073_deg2/X.flac",
+    "train-audio/1541073_deg2/first-seen-C.json",
+    "train-audio/1541073_deg2/first-seen-X.json",
+    "train-audio/1541073_deg2/receipt.json",
+    "train-audio/1541073_deg3/C.flac",
+    "train-audio/1541073_deg3/X.flac",
+    "train-audio/1541073_deg3/first-seen-C.json",
+    "train-audio/1541073_deg3/first-seen-X.json",
+    "train-audio/1541073_deg3/receipt.json",
+    "train-audio/1541073_deg4/C.flac",
+    "train-audio/1541073_deg4/X.flac",
+    "train-audio/1541073_deg4/first-seen-C.json",
+    "train-audio/1541073_deg4/first-seen-X.json",
+    "train-audio/1541073_deg4/receipt.json",
+    "train-audio/1541073_deg5/C.flac",
+    "train-audio/1541073_deg5/X.flac",
+    "train-audio/1541073_deg5/first-seen-C.json",
+    "train-audio/1541073_deg5/first-seen-X.json",
+    "train-audio/1541073_deg5/receipt.json",
+    "train-audio/1541073_deg6/C.flac",
+    "train-audio/1541073_deg6/X.flac",
+    "train-audio/1541073_deg6/first-seen-C.json",
+    "train-audio/1541073_deg6/first-seen-X.json",
+    "train-audio/1541073_deg6/receipt.json",
+    "train-audio/1541073_deg7/C.flac",
+    "train-audio/1541073_deg7/X.flac",
+    "train-audio/1541073_deg7/first-seen-C.json",
+    "train-audio/1541073_deg7/first-seen-X.json",
+    "train-audio/1541073_deg7/receipt.json",
+    "train-audio/1572511_deg1/C.flac",
+    "train-audio/1572511_deg1/X.flac",
+    "train-audio/1572511_deg1/first-seen-C.json",
+    "train-audio/1572511_deg1/first-seen-X.json",
+    "train-audio/1572511_deg1/receipt.json",
+    "train-audio/1572511_deg2/C.flac",
+    "train-audio/1572511_deg2/X.flac",
+    "train-audio/1572511_deg2/first-seen-C.json",
+    "train-audio/1572511_deg2/first-seen-X.json",
+    "train-audio/1572511_deg2/receipt.json",
+    "train-audio/1572511_deg3/C.flac",
+    "train-audio/1572511_deg3/X.flac",
+    "train-audio/1572511_deg3/first-seen-C.json",
+    "train-audio/1572511_deg3/first-seen-X.json",
+    "train-audio/1572511_deg3/receipt.json",
+    "train-audio/1572511_deg4/C.flac",
+    "train-audio/1572511_deg4/X.flac",
+    "train-audio/1572511_deg4/first-seen-C.json",
+    "train-audio/1572511_deg4/first-seen-X.json",
+    "train-audio/1572511_deg4/receipt.json",
+    "train-audio/1572511_deg5/C.flac",
+    "train-audio/1572511_deg5/X.flac",
+    "train-audio/1572511_deg5/first-seen-C.json",
+    "train-audio/1572511_deg5/first-seen-X.json",
+    "train-audio/1572511_deg5/receipt.json",
+    "train-audio/1572511_deg6/C.flac",
+    "train-audio/1572511_deg6/X.flac",
+    "train-audio/1572511_deg6/first-seen-C.json",
+    "train-audio/1572511_deg6/first-seen-X.json",
+    "train-audio/1572511_deg6/receipt.json",
+    "train-audio/1572511_deg7/C.flac",
+    "train-audio/1572511_deg7/X.flac",
+    "train-audio/1572511_deg7/first-seen-C.json",
+    "train-audio/1572511_deg7/first-seen-X.json",
+    "train-audio/1572511_deg7/receipt.json",
+    "train-audio/1653167_deg1/C.flac",
+    "train-audio/1653167_deg1/X.flac",
+    "train-audio/1653167_deg1/first-seen-C.json",
+    "train-audio/1653167_deg1/first-seen-X.json",
+    "train-audio/1653167_deg1/receipt.json",
+    "train-audio/1653167_deg2/C.flac",
+    "train-audio/1653167_deg2/X.flac",
+    "train-audio/1653167_deg2/first-seen-C.json",
+    "train-audio/1653167_deg2/first-seen-X.json",
+    "train-audio/1653167_deg2/receipt.json",
+    "train-audio/1653167_deg3/C.flac",
+    "train-audio/1653167_deg3/X.flac",
+    "train-audio/1653167_deg3/first-seen-C.json",
+    "train-audio/1653167_deg3/first-seen-X.json",
+    "train-audio/1653167_deg3/receipt.json",
+    "train-audio/1653167_deg4/C.flac",
+    "train-audio/1653167_deg4/X.flac",
+    "train-audio/1653167_deg4/first-seen-C.json",
+    "train-audio/1653167_deg4/first-seen-X.json",
+    "train-audio/1653167_deg4/receipt.json",
+    "train-audio/1653167_deg5/C.flac",
+    "train-audio/1653167_deg5/X.flac",
+    "train-audio/1653167_deg5/first-seen-C.json",
+    "train-audio/1653167_deg5/first-seen-X.json",
+    "train-audio/1653167_deg5/receipt.json",
+    "train-audio/1653167_deg6/C.flac",
+    "train-audio/1653167_deg6/X.flac",
+    "train-audio/1653167_deg6/first-seen-C.json",
+    "train-audio/1653167_deg6/first-seen-X.json",
+    "train-audio/1653167_deg6/receipt.json",
+    "train-audio/1653167_deg7/C.flac",
+    "train-audio/1653167_deg7/X.flac",
+    "train-audio/1653167_deg7/first-seen-C.json",
+    "train-audio/1653167_deg7/first-seen-X.json",
+    "train-audio/1653167_deg7/receipt.json",
+    "train-audio/1653946_deg1/C.flac",
+    "train-audio/1653946_deg1/X.flac",
+    "train-audio/1653946_deg1/first-seen-C.json",
+    "train-audio/1653946_deg1/first-seen-X.json",
+    "train-audio/1653946_deg1/receipt.json",
+    "train-audio/1653946_deg2/C.flac",
+    "train-audio/1653946_deg2/X.flac",
+    "train-audio/1653946_deg2/first-seen-C.json",
+    "train-audio/1653946_deg2/first-seen-X.json",
+    "train-audio/1653946_deg2/receipt.json",
+    "train-audio/1653946_deg3/C.flac",
+    "train-audio/1653946_deg3/X.flac",
+    "train-audio/1653946_deg3/first-seen-C.json",
+    "train-audio/1653946_deg3/first-seen-X.json",
+    "train-audio/1653946_deg3/receipt.json",
+    "train-audio/1653946_deg4/C.flac",
+    "train-audio/1653946_deg4/X.flac",
+    "train-audio/1653946_deg4/first-seen-C.json",
+    "train-audio/1653946_deg4/first-seen-X.json",
+    "train-audio/1653946_deg4/receipt.json",
+    "train-audio/1653946_deg5/C.flac",
+    "train-audio/1653946_deg5/X.flac",
+    "train-audio/1653946_deg5/first-seen-C.json",
+    "train-audio/1653946_deg5/first-seen-X.json",
+    "train-audio/1653946_deg5/receipt.json",
+    "train-audio/1653946_deg6/C.flac",
+    "train-audio/1653946_deg6/X.flac",
+    "train-audio/1653946_deg6/first-seen-C.json",
+    "train-audio/1653946_deg6/first-seen-X.json",
+    "train-audio/1653946_deg6/receipt.json",
+    "train-audio/1653946_deg7/C.flac",
+    "train-audio/1653946_deg7/X.flac",
+    "train-audio/1653946_deg7/first-seen-C.json",
+    "train-audio/1653946_deg7/first-seen-X.json",
+    "train-audio/1653946_deg7/receipt.json",
+    "train-audio/1747282_deg1/C.flac",
+    "train-audio/1747282_deg1/X.flac",
+    "train-audio/1747282_deg1/first-seen-C.json",
+    "train-audio/1747282_deg1/first-seen-X.json",
+    "train-audio/1747282_deg1/receipt.json",
+    "train-audio/1747282_deg2/C.flac",
+    "train-audio/1747282_deg2/X.flac",
+    "train-audio/1747282_deg2/first-seen-C.json",
+    "train-audio/1747282_deg2/first-seen-X.json",
+    "train-audio/1747282_deg2/receipt.json",
+    "train-audio/1747282_deg3/C.flac",
+    "train-audio/1747282_deg3/X.flac",
+    "train-audio/1747282_deg3/first-seen-C.json",
+    "train-audio/1747282_deg3/first-seen-X.json",
+    "train-audio/1747282_deg3/receipt.json",
+    "train-audio/1747282_deg4/C.flac",
+    "train-audio/1747282_deg4/X.flac",
+    "train-audio/1747282_deg4/first-seen-C.json",
+    "train-audio/1747282_deg4/first-seen-X.json",
+    "train-audio/1747282_deg4/receipt.json",
+    "train-audio/1747282_deg5/C.flac",
+    "train-audio/1747282_deg5/X.flac",
+    "train-audio/1747282_deg5/first-seen-C.json",
+    "train-audio/1747282_deg5/first-seen-X.json",
+    "train-audio/1747282_deg5/receipt.json",
+    "train-audio/1747282_deg6/C.flac",
+    "train-audio/1747282_deg6/X.flac",
+    "train-audio/1747282_deg6/first-seen-C.json",
+    "train-audio/1747282_deg6/first-seen-X.json",
+    "train-audio/1747282_deg6/receipt.json",
+    "train-audio/1747282_deg7/C.flac",
+    "train-audio/1747282_deg7/X.flac",
+    "train-audio/1747282_deg7/first-seen-C.json",
+    "train-audio/1747282_deg7/first-seen-X.json",
+    "train-audio/1747282_deg7/receipt.json",
+    "train-audio/1747654_deg1/C.flac",
+    "train-audio/1747654_deg1/X.flac",
+    "train-audio/1747654_deg1/first-seen-C.json",
+    "train-audio/1747654_deg1/first-seen-X.json",
+    "train-audio/1747654_deg1/receipt.json",
+    "train-audio/1747654_deg2/C.flac",
+    "train-audio/1747654_deg2/X.flac",
+    "train-audio/1747654_deg2/first-seen-C.json",
+    "train-audio/1747654_deg2/first-seen-X.json",
+    "train-audio/1747654_deg2/receipt.json",
+    "train-audio/1747654_deg3/C.flac",
+    "train-audio/1747654_deg3/X.flac",
+    "train-audio/1747654_deg3/first-seen-C.json",
+    "train-audio/1747654_deg3/first-seen-X.json",
+    "train-audio/1747654_deg3/receipt.json",
+    "train-audio/1747654_deg4/C.flac",
+    "train-audio/1747654_deg4/X.flac",
+    "train-audio/1747654_deg4/first-seen-C.json",
+    "train-audio/1747654_deg4/first-seen-X.json",
+    "train-audio/1747654_deg4/receipt.json",
+    "train-audio/1747654_deg5/C.flac",
+    "train-audio/1747654_deg5/X.flac",
+    "train-audio/1747654_deg5/first-seen-C.json",
+    "train-audio/1747654_deg5/first-seen-X.json",
+    "train-audio/1747654_deg5/receipt.json",
+    "train-audio/1747654_deg6/C.flac",
+    "train-audio/1747654_deg6/X.flac",
+    "train-audio/1747654_deg6/first-seen-C.json",
+    "train-audio/1747654_deg6/first-seen-X.json",
+    "train-audio/1747654_deg6/receipt.json",
+    "train-audio/1747654_deg7/C.flac",
+    "train-audio/1747654_deg7/X.flac",
+    "train-audio/1747654_deg7/first-seen-C.json",
+    "train-audio/1747654_deg7/first-seen-X.json",
+    "train-audio/1747654_deg7/receipt.json",
+    "train-audio/1761783_deg1/C.flac",
+    "train-audio/1761783_deg1/X.flac",
+    "train-audio/1761783_deg1/first-seen-C.json",
+    "train-audio/1761783_deg1/first-seen-X.json",
+    "train-audio/1761783_deg1/receipt.json",
+    "train-audio/1761783_deg2/C.flac",
+    "train-audio/1761783_deg2/X.flac",
+    "train-audio/1761783_deg2/first-seen-C.json",
+    "train-audio/1761783_deg2/first-seen-X.json",
+    "train-audio/1761783_deg2/receipt.json",
+    "train-audio/1761783_deg3/C.flac",
+    "train-audio/1761783_deg3/X.flac",
+    "train-audio/1761783_deg3/first-seen-C.json",
+    "train-audio/1761783_deg3/first-seen-X.json",
+    "train-audio/1761783_deg3/receipt.json",
+    "train-audio/1761783_deg4/C.flac",
+    "train-audio/1761783_deg4/X.flac",
+    "train-audio/1761783_deg4/first-seen-C.json",
+    "train-audio/1761783_deg4/first-seen-X.json",
+    "train-audio/1761783_deg4/receipt.json",
+    "train-audio/1761783_deg5/C.flac",
+    "train-audio/1761783_deg5/X.flac",
+    "train-audio/1761783_deg5/first-seen-C.json",
+    "train-audio/1761783_deg5/first-seen-X.json",
+    "train-audio/1761783_deg5/receipt.json",
+    "train-audio/1761783_deg6/C.flac",
+    "train-audio/1761783_deg6/X.flac",
+    "train-audio/1761783_deg6/first-seen-C.json",
+    "train-audio/1761783_deg6/first-seen-X.json",
+    "train-audio/1761783_deg6/receipt.json",
+    "train-audio/1761783_deg7/C.flac",
+    "train-audio/1761783_deg7/X.flac",
+    "train-audio/1761783_deg7/first-seen-C.json",
+    "train-audio/1761783_deg7/first-seen-X.json",
+    "train-audio/1761783_deg7/receipt.json",
+    "train-audio/1802707_deg1/C.flac",
+    "train-audio/1802707_deg1/X.flac",
+    "train-audio/1802707_deg1/first-seen-C.json",
+    "train-audio/1802707_deg1/first-seen-X.json",
+    "train-audio/1802707_deg1/receipt.json",
+    "train-audio/1802707_deg2/C.flac",
+    "train-audio/1802707_deg2/X.flac",
+    "train-audio/1802707_deg2/first-seen-C.json",
+    "train-audio/1802707_deg2/first-seen-X.json",
+    "train-audio/1802707_deg2/receipt.json",
+    "train-audio/1802707_deg3/C.flac",
+    "train-audio/1802707_deg3/X.flac",
+    "train-audio/1802707_deg3/first-seen-C.json",
+    "train-audio/1802707_deg3/first-seen-X.json",
+    "train-audio/1802707_deg3/receipt.json",
+    "train-audio/1802707_deg4/C.flac",
+    "train-audio/1802707_deg4/X.flac",
+    "train-audio/1802707_deg4/first-seen-C.json",
+    "train-audio/1802707_deg4/first-seen-X.json",
+    "train-audio/1802707_deg4/receipt.json",
+    "train-audio/1802707_deg5/C.flac",
+    "train-audio/1802707_deg5/X.flac",
+    "train-audio/1802707_deg5/first-seen-C.json",
+    "train-audio/1802707_deg5/first-seen-X.json",
+    "train-audio/1802707_deg5/receipt.json",
+    "train-audio/1802707_deg6/C.flac",
+    "train-audio/1802707_deg6/X.flac",
+    "train-audio/1802707_deg6/first-seen-C.json",
+    "train-audio/1802707_deg6/first-seen-X.json",
+    "train-audio/1802707_deg6/receipt.json",
+    "train-audio/1802707_deg7/C.flac",
+    "train-audio/1802707_deg7/X.flac",
+    "train-audio/1802707_deg7/first-seen-C.json",
+    "train-audio/1802707_deg7/first-seen-X.json",
+    "train-audio/1802707_deg7/receipt.json",
+    "train-audio/1941093_deg1/C.flac",
+    "train-audio/1941093_deg1/X.flac",
+    "train-audio/1941093_deg1/first-seen-C.json",
+    "train-audio/1941093_deg1/first-seen-X.json",
+    "train-audio/1941093_deg1/receipt.json",
+    "train-audio/1941093_deg2/C.flac",
+    "train-audio/1941093_deg2/X.flac",
+    "train-audio/1941093_deg2/first-seen-C.json",
+    "train-audio/1941093_deg2/first-seen-X.json",
+    "train-audio/1941093_deg2/receipt.json",
+    "train-audio/1941093_deg3/C.flac",
+    "train-audio/1941093_deg3/X.flac",
+    "train-audio/1941093_deg3/first-seen-C.json",
+    "train-audio/1941093_deg3/first-seen-X.json",
+    "train-audio/1941093_deg3/receipt.json",
+    "train-audio/1941093_deg4/C.flac",
+    "train-audio/1941093_deg4/X.flac",
+    "train-audio/1941093_deg4/first-seen-C.json",
+    "train-audio/1941093_deg4/first-seen-X.json",
+    "train-audio/1941093_deg4/receipt.json",
+    "train-audio/1941093_deg5/C.flac",
+    "train-audio/1941093_deg5/X.flac",
+    "train-audio/1941093_deg5/first-seen-C.json",
+    "train-audio/1941093_deg5/first-seen-X.json",
+    "train-audio/1941093_deg5/receipt.json",
+    "train-audio/1941093_deg6/C.flac",
+    "train-audio/1941093_deg6/X.flac",
+    "train-audio/1941093_deg6/first-seen-C.json",
+    "train-audio/1941093_deg6/first-seen-X.json",
+    "train-audio/1941093_deg6/receipt.json",
+    "train-audio/1941093_deg7/C.flac",
+    "train-audio/1941093_deg7/X.flac",
+    "train-audio/1941093_deg7/first-seen-C.json",
+    "train-audio/1941093_deg7/first-seen-X.json",
+    "train-audio/1941093_deg7/receipt.json",
+    "train-audio/1941216_deg1/C.flac",
+    "train-audio/1941216_deg1/X.flac",
+    "train-audio/1941216_deg1/first-seen-C.json",
+    "train-audio/1941216_deg1/first-seen-X.json",
+    "train-audio/1941216_deg1/receipt.json",
+    "train-audio/1941216_deg2/C.flac",
+    "train-audio/1941216_deg2/X.flac",
+    "train-audio/1941216_deg2/first-seen-C.json",
+    "train-audio/1941216_deg2/first-seen-X.json",
+    "train-audio/1941216_deg2/receipt.json",
+    "train-audio/1941216_deg3/C.flac",
+    "train-audio/1941216_deg3/X.flac",
+    "train-audio/1941216_deg3/first-seen-C.json",
+    "train-audio/1941216_deg3/first-seen-X.json",
+    "train-audio/1941216_deg3/receipt.json",
+    "train-audio/1941216_deg4/C.flac",
+    "train-audio/1941216_deg4/X.flac",
+    "train-audio/1941216_deg4/first-seen-C.json",
+    "train-audio/1941216_deg4/first-seen-X.json",
+    "train-audio/1941216_deg4/receipt.json",
+    "train-audio/1941216_deg5/C.flac",
+    "train-audio/1941216_deg5/X.flac",
+    "train-audio/1941216_deg5/first-seen-C.json",
+    "train-audio/1941216_deg5/first-seen-X.json",
+    "train-audio/1941216_deg5/receipt.json",
+    "train-audio/1941216_deg6/C.flac",
+    "train-audio/1941216_deg6/X.flac",
+    "train-audio/1941216_deg6/first-seen-C.json",
+    "train-audio/1941216_deg6/first-seen-X.json",
+    "train-audio/1941216_deg6/receipt.json",
+    "train-audio/1941216_deg7/C.flac",
+    "train-audio/1941216_deg7/X.flac",
+    "train-audio/1941216_deg7/first-seen-C.json",
+    "train-audio/1941216_deg7/first-seen-X.json",
+    "train-audio/1941216_deg7/receipt.json",
+    "train-audio/1997079_deg1/C.flac",
+    "train-audio/1997079_deg1/X.flac",
+    "train-audio/1997079_deg1/first-seen-C.json",
+    "train-audio/1997079_deg1/first-seen-X.json",
+    "train-audio/1997079_deg1/receipt.json",
+    "train-audio/1997079_deg2/C.flac",
+    "train-audio/1997079_deg2/X.flac",
+    "train-audio/1997079_deg2/first-seen-C.json",
+    "train-audio/1997079_deg2/first-seen-X.json",
+    "train-audio/1997079_deg2/receipt.json",
+    "train-audio/1997079_deg3/C.flac",
+    "train-audio/1997079_deg3/X.flac",
+    "train-audio/1997079_deg3/first-seen-C.json",
+    "train-audio/1997079_deg3/first-seen-X.json",
+    "train-audio/1997079_deg3/receipt.json",
+    "train-audio/1997079_deg4/C.flac",
+    "train-audio/1997079_deg4/X.flac",
+    "train-audio/1997079_deg4/first-seen-C.json",
+    "train-audio/1997079_deg4/first-seen-X.json",
+    "train-audio/1997079_deg4/receipt.json",
+    "train-audio/1997079_deg5/C.flac",
+    "train-audio/1997079_deg5/X.flac",
+    "train-audio/1997079_deg5/first-seen-C.json",
+    "train-audio/1997079_deg5/first-seen-X.json",
+    "train-audio/1997079_deg5/receipt.json",
+    "train-audio/1997079_deg6/C.flac",
+    "train-audio/1997079_deg6/X.flac",
+    "train-audio/1997079_deg6/first-seen-C.json",
+    "train-audio/1997079_deg6/first-seen-X.json",
+    "train-audio/1997079_deg6/receipt.json",
+    "train-audio/1997079_deg7/C.flac",
+    "train-audio/1997079_deg7/X.flac",
+    "train-audio/1997079_deg7/first-seen-C.json",
+    "train-audio/1997079_deg7/first-seen-X.json",
+    "train-audio/1997079_deg7/receipt.json",
+    "train-audio/2015181_deg1/C.flac",
+    "train-audio/2015181_deg1/X.flac",
+    "train-audio/2015181_deg1/first-seen-C.json",
+    "train-audio/2015181_deg1/first-seen-X.json",
+    "train-audio/2015181_deg1/receipt.json",
+    "train-audio/2015181_deg2/C.flac",
+    "train-audio/2015181_deg2/X.flac",
+    "train-audio/2015181_deg2/first-seen-C.json",
+    "train-audio/2015181_deg2/first-seen-X.json",
+    "train-audio/2015181_deg2/receipt.json",
+    "train-audio/2015181_deg3/C.flac",
+    "train-audio/2015181_deg3/X.flac",
+    "train-audio/2015181_deg3/first-seen-C.json",
+    "train-audio/2015181_deg3/first-seen-X.json",
+    "train-audio/2015181_deg3/receipt.json",
+    "train-audio/2015181_deg4/C.flac",
+    "train-audio/2015181_deg4/X.flac",
+    "train-audio/2015181_deg4/first-seen-C.json",
+    "train-audio/2015181_deg4/first-seen-X.json",
+    "train-audio/2015181_deg4/receipt.json",
+    "train-audio/2015181_deg5/C.flac",
+    "train-audio/2015181_deg5/X.flac",
+    "train-audio/2015181_deg5/first-seen-C.json",
+    "train-audio/2015181_deg5/first-seen-X.json",
+    "train-audio/2015181_deg5/receipt.json",
+    "train-audio/2015181_deg6/C.flac",
+    "train-audio/2015181_deg6/X.flac",
+    "train-audio/2015181_deg6/first-seen-C.json",
+    "train-audio/2015181_deg6/first-seen-X.json",
+    "train-audio/2015181_deg6/receipt.json",
+    "train-audio/2015181_deg7/C.flac",
+    "train-audio/2015181_deg7/X.flac",
+    "train-audio/2015181_deg7/first-seen-C.json",
+    "train-audio/2015181_deg7/first-seen-X.json",
+    "train-audio/2015181_deg7/receipt.json",
+    "train-audio/2189406_deg1/C.flac",
+    "train-audio/2189406_deg1/X.flac",
+    "train-audio/2189406_deg1/first-seen-C.json",
+    "train-audio/2189406_deg1/first-seen-X.json",
+    "train-audio/2189406_deg1/receipt.json",
+    "train-audio/2189406_deg2/C.flac",
+    "train-audio/2189406_deg2/X.flac",
+    "train-audio/2189406_deg2/first-seen-C.json",
+    "train-audio/2189406_deg2/first-seen-X.json",
+    "train-audio/2189406_deg2/receipt.json",
+    "train-audio/2189406_deg3/C.flac",
+    "train-audio/2189406_deg3/X.flac",
+    "train-audio/2189406_deg3/first-seen-C.json",
+    "train-audio/2189406_deg3/first-seen-X.json",
+    "train-audio/2189406_deg3/receipt.json",
+    "train-audio/2189406_deg4/C.flac",
+    "train-audio/2189406_deg4/X.flac",
+    "train-audio/2189406_deg4/first-seen-C.json",
+    "train-audio/2189406_deg4/first-seen-X.json",
+    "train-audio/2189406_deg4/receipt.json",
+    "train-audio/2189406_deg5/C.flac",
+    "train-audio/2189406_deg5/X.flac",
+    "train-audio/2189406_deg5/first-seen-C.json",
+    "train-audio/2189406_deg5/first-seen-X.json",
+    "train-audio/2189406_deg5/receipt.json",
+    "train-audio/2189406_deg6/C.flac",
+    "train-audio/2189406_deg6/X.flac",
+    "train-audio/2189406_deg6/first-seen-C.json",
+    "train-audio/2189406_deg6/first-seen-X.json",
+    "train-audio/2189406_deg6/receipt.json",
+    "train-audio/2189406_deg7/C.flac",
+    "train-audio/2189406_deg7/X.flac",
+    "train-audio/2189406_deg7/first-seen-C.json",
+    "train-audio/2189406_deg7/first-seen-X.json",
+    "train-audio/2189406_deg7/receipt.json",
+    "train-audio/2206649_deg1/C.flac",
+    "train-audio/2206649_deg1/X.flac",
+    "train-audio/2206649_deg1/first-seen-C.json",
+    "train-audio/2206649_deg1/first-seen-X.json",
+    "train-audio/2206649_deg1/receipt.json",
+    "train-audio/2206649_deg2/C.flac",
+    "train-audio/2206649_deg2/X.flac",
+    "train-audio/2206649_deg2/first-seen-C.json",
+    "train-audio/2206649_deg2/first-seen-X.json",
+    "train-audio/2206649_deg2/receipt.json",
+    "train-audio/2206649_deg3/C.flac",
+    "train-audio/2206649_deg3/X.flac",
+    "train-audio/2206649_deg3/first-seen-C.json",
+    "train-audio/2206649_deg3/first-seen-X.json",
+    "train-audio/2206649_deg3/receipt.json",
+    "train-audio/2206649_deg4/C.flac",
+    "train-audio/2206649_deg4/X.flac",
+    "train-audio/2206649_deg4/first-seen-C.json",
+    "train-audio/2206649_deg4/first-seen-X.json",
+    "train-audio/2206649_deg4/receipt.json",
+    "train-audio/2206649_deg5/C.flac",
+    "train-audio/2206649_deg5/X.flac",
+    "train-audio/2206649_deg5/first-seen-C.json",
+    "train-audio/2206649_deg5/first-seen-X.json",
+    "train-audio/2206649_deg5/receipt.json",
+    "train-audio/2206649_deg6/C.flac",
+    "train-audio/2206649_deg6/X.flac",
+    "train-audio/2206649_deg6/first-seen-C.json",
+    "train-audio/2206649_deg6/first-seen-X.json",
+    "train-audio/2206649_deg6/receipt.json",
+    "train-audio/2206649_deg7/C.flac",
+    "train-audio/2206649_deg7/X.flac",
+    "train-audio/2206649_deg7/first-seen-C.json",
+    "train-audio/2206649_deg7/first-seen-X.json",
+    "train-audio/2206649_deg7/receipt.json",
+    "train-audio/337581_deg1/C.flac",
+    "train-audio/337581_deg1/X.flac",
+    "train-audio/337581_deg1/first-seen-C.json",
+    "train-audio/337581_deg1/first-seen-X.json",
+    "train-audio/337581_deg1/receipt.json",
+    "train-audio/337581_deg2/C.flac",
+    "train-audio/337581_deg2/X.flac",
+    "train-audio/337581_deg2/first-seen-C.json",
+    "train-audio/337581_deg2/first-seen-X.json",
+    "train-audio/337581_deg2/receipt.json",
+    "train-audio/337581_deg3/C.flac",
+    "train-audio/337581_deg3/X.flac",
+    "train-audio/337581_deg3/first-seen-C.json",
+    "train-audio/337581_deg3/first-seen-X.json",
+    "train-audio/337581_deg3/receipt.json",
+    "train-audio/337581_deg4/C.flac",
+    "train-audio/337581_deg4/X.flac",
+    "train-audio/337581_deg4/first-seen-C.json",
+    "train-audio/337581_deg4/first-seen-X.json",
+    "train-audio/337581_deg4/receipt.json",
+    "train-audio/337581_deg5/C.flac",
+    "train-audio/337581_deg5/X.flac",
+    "train-audio/337581_deg5/first-seen-C.json",
+    "train-audio/337581_deg5/first-seen-X.json",
+    "train-audio/337581_deg5/receipt.json",
+    "train-audio/337581_deg6/C.flac",
+    "train-audio/337581_deg6/X.flac",
+    "train-audio/337581_deg6/first-seen-C.json",
+    "train-audio/337581_deg6/first-seen-X.json",
+    "train-audio/337581_deg6/receipt.json",
+    "train-audio/337581_deg7/C.flac",
+    "train-audio/337581_deg7/X.flac",
+    "train-audio/337581_deg7/first-seen-C.json",
+    "train-audio/337581_deg7/first-seen-X.json",
+    "train-audio/337581_deg7/receipt.json",
+    "train-audio/intent.json",
+    "train-audio/result.json",
+    "train-audio/shard-00045.json",
+    "train-audio/shard-00090.json",
+    "train-audio/shard-00119.json",
+    "train-audio/shard-00296.json",
+    "train-audio/shard-00321.json",
+    "train-audio/shard-00384.json",
+    "train-audio/shard-00397.json",
+    "train-audio/shard-00465.json",
+    "train-audio/shard-00489.json",
+    "train-audio/shard-00617.json",
+    "train-audio/shard-00753.json",
+    "train-audio/shard-00804.json",
+    "train-audio/shard-00909.json",
+    "train-audio/shard-01063.json",
+    "train-audio/shard-01084.json",
+    "train-audio/shard-01145.json",
+    "train-audio/shard-01375.json",
+    "train-audio/shard-01459.json",
+    "train-audio/shard-01483.json",
+    "train-audio/shard-01622.json",
+    "train-audio/shard-01648.json",
+    "train-audio/shard-01741.json",
+    "train_partition_audio_reuse_v22.py",
+    "train_partition_audio_v22.py",
+    "verified-offline-wheels/accelerate-1.11.0-py3-none-any.whl",
+    "verified-offline-wheels/audiobox_aesthetics-0.0.4-py3-none-any.whl",
+    "verified-offline-wheels/diffusers-0.35.1-py3-none-any.whl",
+    "verified-offline-wheels/huggingface_hub-0.36.0-py3-none-any.whl",
+    "verified-offline-wheels/laion_clap-1.1.7-py3-none-any.whl",
+    "verified-offline-wheels/pyloudnorm-0.1.1-py3-none-any.whl",
+    "verified-offline-wheels/sentencepiece-0.2.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "verified-offline-wheels/submitit-1.5.3-py3-none-any.whl",
+    "verified-offline-wheels/timm-1.0.22-py3-none-any.whl",
+    "verified-offline-wheels/tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "verified-offline-wheels/torchlibrosa-0.1.0-py3-none-any.whl",
+    "verified-offline-wheels/transformers-4.57.1-py3-none-any.whl",
+    "wheels-expected.json"
+  ],
+  "pages": 3,
+  "local_pins_verified": [
+    {
+      "path": "offline-bootstrap/result.json",
+      "sha256": "3fbe018b276ff0412443ae2c8dacaa1b0db6d2373a9197b57abd560f0c4b2428"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-score-1-1/collected/ablation-scored/result.json",
+      "sha256": "c7c6d2935a46123e6a485296055777e1b6e297c15be01713054f7c1f7dcc93ef"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-score-1-2/collected/ablation-scored/result.json",
+      "sha256": "107d27d11bf5b66b4cf0b28e30dc3f1c511e418ad3d072d92a6c82c82b1da62d"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-score-1-3/collected/ablation-scored/result.json",
+      "sha256": "6d93955333c25bb6bd17b1ee6b574e4182701f11bc9476e52d5e5ac146ae2aef"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-score-1-4/collected/ablation-scored/result.json",
+      "sha256": "507449714ced2171648d21f43ad32d4e8c3ee465789b71a8544ab6cfe55c6716"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-score-2-1/collected/ablation-scored/result.json",
+      "sha256": "f793365f55e8a84bc08b113f43d18fff25a32d70a9658bb821ae5f027b926096"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-score-2-2/collected/ablation-scored/result.json",
+      "sha256": "c0ca36f6d32dc162aeedb04f2e537f31c262a9b628a956811626080d3470d6d3"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-score-2-3/collected/ablation-scored/result.json",
+      "sha256": "a089d7d86b9d19d6a8c2cd6728689e43e31e2b10520e39a65dd99c792c76190f"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-score-2-4/collected/ablation-scored/result.json",
+      "sha256": "616182f4e0c7448c874bafd61c0a4f6b5a82b298d2ffd3a33a2b0a02d345e5a0"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-score-1-1/collected/ablation-scored/result.json",
+      "sha256": "779357552a4631e5b0d2112f70d2fc68de62cc5a6f971664ebf71ca875445f8e"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-score-1-2/collected/ablation-scored/result.json",
+      "sha256": "b65177af341ddff0fc61cdc967c332d9d57ed910c2edda30930f8c83c46b8a7a"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-score-2-1/collected/ablation-scored/result.json",
+      "sha256": "baaa95a08bc497f9048a62bbe1121d5756872dc33235e037c856541ea9539475"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-score-2-2/collected/ablation-scored/result.json",
+      "sha256": "97c81f91f6b86c637f5f07041abc55b218274eadd5234e6b89728682e74c4499"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-score-3-1/collected/ablation-scored/result.json",
+      "sha256": "37d387ced01819ba30c7d3eb54a4faf2bda187cf66563a32cf29abf0d0778a80"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-score-3-2/collected/ablation-scored/result.json",
+      "sha256": "6e317bb541571212613eca4632b194bb4ed147102937680a3bdddbcf1dbcf092"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-score-4-1/collected/ablation-scored/result.json",
+      "sha256": "499c5009351f3fdd7ce0347c6315c2d033ac8e9b82747e0c0b033d605508dd1d"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-score-4-2/collected/ablation-scored/result.json",
+      "sha256": "eac1b1e45399986f34c624f01299abf6b52bda43a12b35bdb11e0b23394aec9f"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-score-5-1/collected/ablation-scored/result.json",
+      "sha256": "e3d9252897c297b7acabfc29987596ffe2650482d6a39856f0ac11e79674c7a9"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-score-5-2/collected/ablation-scored/result.json",
+      "sha256": "ce64bc9748bf48ce950dfe0bc556202421770ca4cec66f0218d56d3aead361c3"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-score-6-1/collected/ablation-scored/result.json",
+      "sha256": "74d382b462d0dce47227a5880add4c47e28f7b6d77c79302a5c414e6d7e78415"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-score-6-2/collected/ablation-scored/result.json",
+      "sha256": "7accbf2ed4520bb4750d07a058ea7f471acd60a3884470182d9dd6397636268b"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/fgd-data-v2/audit.json",
+      "sha256": "5dc854286fdbd1f40655e6ca4382aece28d9912dce7bd9e3e3145b335b7ade6b"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/fgd-data-v2/fgd-dev.json",
+      "sha256": "ac4b7cfc214bab1418bad011d4a5a958f9fecc09f9120dc8a8c1c8843227daf4"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/fgd-data-v2/fgd-select.json",
+      "sha256": "6bb0fded3def202e4f87bbfd8691aaccbfe288ffb597ceccd73b46e53319552b"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/fgd-data-v2/fgd-train.json",
+      "sha256": "3f9bc24d3fd64298013de6f7bdcdab4a9d96affedfff1391732bf6d1b7e73e6e"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/fgd-lfs-v2/expected.json",
+      "sha256": "84f0a132fb2e7d3face967384a4b315254f2807f192d02ac7a773c17dc5c70da"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/fgd-train-cache-layout-v1/plan.json",
+      "sha256": "437dce96d0898a33f12ce42df8b6f1b6f602ee40727b0a57cec80ab8d66a0e3e"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json",
+      "sha256": "70148c141a425093bab76c82455b2621a625767047aac293b59f439a57b30bac"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/audit.json",
+      "sha256": "882f597f645c27ec9da39e43d9553d7e561139152da2aa2812e9c8006bd2a583"
+    },
+    {
+      "path": "runtime-lock.json",
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    },
+    {
+      "path": "train-audio-owner/intent.json",
+      "sha256": "c716b9ae96e22431ab0880c09456337c7235a27c36453484f6e71355e3356bf3"
+    },
+    {
+      "path": "train-audio-owner/result.json",
+      "sha256": "52e4ffbb0787e012b127275757c5b81cd7914bdf5ca57482619a8a9940ebdb60"
+    },
+    {
+      "path": "train-audio-owner/tests.log",
+      "sha256": "05bd57ffc20b2da2b9e8a89d8bfd7648afaa450bc9dcf24b167e2bb8ac10b821"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00045-attempt-1.intent.json",
+      "sha256": "39eb9b13c503373b11f135ef324f340049a026a01ac44854a87ddb61b4933270"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00045-attempt-1.verified.json",
+      "sha256": "5d7dcb4f566d95e65ba7c003ba8b858c10c5b40a6c76844251efa7db63aff30d"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00090-attempt-1.intent.json",
+      "sha256": "380ca02d2ec8424453ee3ea23150562bfc463d289779989b4a8d197ff366c7d0"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00090-attempt-1.verified.json",
+      "sha256": "a3e6d652680fa20facbd1239760c6eb9d42d48d84eaaf6d27ef16b06f388ae76"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00119-attempt-1.intent.json",
+      "sha256": "1ddc9053a600d061a600ba1c820ae5253e20e6d37b617a54129bcd31b674ba5c"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00119-attempt-1.verified.json",
+      "sha256": "b44f7583afcc13126670c4ce631342cf14327efec05b9cf8507099e4ab604501"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00296-attempt-1.intent.json",
+      "sha256": "f2d39414bf4ba05cf2b9745a9a12abbefbc8ffee6bb66cec94c4e6a4f4475ace"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00296-attempt-1.verified.json",
+      "sha256": "ca54996415bec5263b598b17a1bddd53523a8b56b21f5c44c0b4192635646c6d"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00321-attempt-1.intent.json",
+      "sha256": "720fc9552ff8c5902f148bfc56d466012e8a86a4a566957462a346ad8e88b093"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00321-attempt-1.verified.json",
+      "sha256": "e4016999178d245c51bee453debe4ae137533969c9b1a92f8136e9ac9aca56b5"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00384-attempt-1.intent.json",
+      "sha256": "f242af4ffcc4d7e5814df7678b7a3946afbbbcc109cc72444cd08b368cd3ec92"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00384-attempt-1.verified.json",
+      "sha256": "1b6f21dfe43531771f8107430d35068f9cdeb234173363f912e57d899e299dde"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00397-attempt-1.intent.json",
+      "sha256": "1263bcd26bb4bf76258d6622f3428d7620fd97688110117d452163a315902d27"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00397-attempt-1.verified.json",
+      "sha256": "f599b376379a95b31a56114393e93c37287dd4b78922b1145b03f614b63695a2"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00465-attempt-1.intent.json",
+      "sha256": "8d3fdb47deb03201d1e7c3a166e51dfbdfdaeea36c93d0d1ac4279787edad56d"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00465-attempt-1.verified.json",
+      "sha256": "0f029308b7a3836a01eb84e2729b7f46dd2e8acb5c3259819ca3f69ba944bd12"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00489-attempt-1.intent.json",
+      "sha256": "4671074a453f1e522fe64ce46f52291e55671f246a168fdbf107c7f63c699317"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00489-attempt-1.verified.json",
+      "sha256": "c2d1653b15a98d252839c7b8362ee355e5a26a65e12d3c4e703ea63dafddd02e"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00617-attempt-1.intent.json",
+      "sha256": "07bc908ce95c7c02a1b9ed1aa5c783fcae0f328a52cfe6139058b45628f76a0b"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00617-attempt-1.verified.json",
+      "sha256": "0d7b4fd5a08ed20ba16280cf10c4727a78f6ea33e29db3da980077848418a4e6"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00753-attempt-1.intent.json",
+      "sha256": "9ffd34e2a0182040d6df6d3ff7d5d2c34a9c6713bc07fc1fc6f9c349368f18b0"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00753-attempt-1.verified.json",
+      "sha256": "fba222594399217c979c067b95272932a7fe156e7b57e18e399ebd35df317de5"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00804-attempt-1.intent.json",
+      "sha256": "2dde2b045b47bc6dd1ebb6d12797242a48427b83fb729aac3227275f77e5119e"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00804-attempt-1.verified.json",
+      "sha256": "85604c792fb1faa52d828f9b1c9b963285e51e4b80119c8d4aacb1a4788d7ba0"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00909-attempt-1.intent.json",
+      "sha256": "c970cf947f6779903436eaf8e2f63bfa5a3d1dbe71dd43ceb3bd51e6a16334ab"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/00909-attempt-1.verified.json",
+      "sha256": "d2bc80e472c3a62104e5862f0dd95ea4ed77b3880b3ecfd2022f3ea7e7689f05"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01063-attempt-1.intent.json",
+      "sha256": "c2e05a767e5b1fc0e01c08fb672307927e4ee9c8909cd60636f18a83105f503c"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01063-attempt-1.verified.json",
+      "sha256": "704187764d4ddb5a8e089ed0f52b3209f393cf125da0c7a513ac041d8145367b"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01145-attempt-1.intent.json",
+      "sha256": "45b7582d82e250bacbebd231a362a24e8f668d37b561e13114545717e46f8483"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01145-attempt-1.verified.json",
+      "sha256": "1b53444bf83b7a01742131aa1e3c78a77cc5a59073982c615dcab1ea8d1fe8d1"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01375-attempt-1.intent.json",
+      "sha256": "ac1d906ee1b6b2ab83d6498429b50fc0019b7d798606044f4d5b3a598e40e563"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01375-attempt-1.verified.json",
+      "sha256": "087eae985d0b8b37853f408d01beca00d325a3ee6009708cb54091336943f131"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01459-attempt-1.intent.json",
+      "sha256": "8e69ebcc830fb8d882aa3031c270161eef8cb116e875912e8f6995528fee5e46"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01459-attempt-1.verified.json",
+      "sha256": "1bb44074bbcba42db179afcf41e733fd387ea41fecf656aac41b83ec245e7fc4"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01483-attempt-1.intent.json",
+      "sha256": "680ab4de3dbee65d2dac64da6b8629a198d97867cd1abf4a6a60c0b454199def"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01483-attempt-1.verified.json",
+      "sha256": "ab1d25c3cd17fd41b39df933d71738b3fac978b8da1e87d69aea3fe889a9e939"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01648-attempt-1.intent.json",
+      "sha256": "c3275c4ca08dceda68213a820b8543d68fe30a6ec6b05c53af3dc105b74c9e3d"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01648-attempt-1.verified.json",
+      "sha256": "51b52e30ff0f5ecd8ccd43319ffde808b9b07ceb299726ba0f80b118418621ce"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01741-attempt-1.intent.json",
+      "sha256": "61878b19af796c70bb07bdff53f6c7bf2c78e641211673723d61cafcff7b8682"
+    },
+    {
+      "path": "train-audio-owner/verified-shards/01741-attempt-1.verified.json",
+      "sha256": "37abf70bed3c3cb4893c433b3c0067e3cea688153dbfeb1fe458aee2079445d5"
+    },
+    {
+      "path": "train-audio/1058328_deg1/first-seen-C.json",
+      "sha256": "df9eb03bef9f16b778af957e3ca988bac3aa33e9b7d855649a5e882bdafd5a05"
+    },
+    {
+      "path": "train-audio/1058328_deg1/first-seen-X.json",
+      "sha256": "cad26ef8cfe6fbd68f34d18cf939ef17a8d1a175c1ac80b4acfd74cd1c15ba08"
+    },
+    {
+      "path": "train-audio/1058328_deg1/receipt.json",
+      "sha256": "e92217f2c27449fcc64ae26d8cc7b9c5cdcce2a7c36e12c934210b5362b23da4"
+    },
+    {
+      "path": "train-audio/1058328_deg2/first-seen-C.json",
+      "sha256": "a4394ab7f9e32668b03f15851bbefc8a990983c2758da00f99bc577d6060c254"
+    },
+    {
+      "path": "train-audio/1058328_deg2/first-seen-X.json",
+      "sha256": "ba9192643eaf5e134b2d071ba809581b025ff8c3619ebf1819aacf6efe6413a4"
+    },
+    {
+      "path": "train-audio/1058328_deg2/receipt.json",
+      "sha256": "31400d426c25ac0c9f7c79dd12d86475b1ef9db80530f02614698140b6d410b8"
+    },
+    {
+      "path": "train-audio/1058328_deg3/first-seen-C.json",
+      "sha256": "c52b8ce31ede3a752331e6040f080da0fdbee430ad792aa46c522ffce1291e3d"
+    },
+    {
+      "path": "train-audio/1058328_deg3/first-seen-X.json",
+      "sha256": "c74341aa24956be25d1ce53b934e119046356dc54c8eef54aa990130e2d0c00b"
+    },
+    {
+      "path": "train-audio/1058328_deg3/receipt.json",
+      "sha256": "c9942429248832d8d01cdbf5071e3c57bbdac972eef7ce3f86d49e60a197e756"
+    },
+    {
+      "path": "train-audio/1058328_deg4/first-seen-C.json",
+      "sha256": "5a9ffacd017b485dcb796d8f3c1771136aa0cccd7d189fe41c07e9af5a0f95c5"
+    },
+    {
+      "path": "train-audio/1058328_deg4/first-seen-X.json",
+      "sha256": "1ea911bb3f210b1e129c36650a281a5bee9b92ec56e65971295189afbe283d56"
+    },
+    {
+      "path": "train-audio/1058328_deg4/receipt.json",
+      "sha256": "e63573c1b9755b598c0be90bf60b41d6a20b0ddb23e5760acb888a13a35f03bb"
+    },
+    {
+      "path": "train-audio/1058328_deg5/first-seen-C.json",
+      "sha256": "917fab846d0a244453070488690dc5989e9974d02c131c6e02bfcab8ccaeae02"
+    },
+    {
+      "path": "train-audio/1058328_deg5/first-seen-X.json",
+      "sha256": "598a1375fdfc7dadeeed4d1d515e75c29d0cb40799ce1a02232a94ecf8b2f48d"
+    },
+    {
+      "path": "train-audio/1058328_deg5/receipt.json",
+      "sha256": "7980cc18861489c6c4ca10dabb482cd4c29739e16a43fd94a76c221a54f33823"
+    },
+    {
+      "path": "train-audio/1058328_deg6/first-seen-C.json",
+      "sha256": "b36a7f1320d3809167da1904ec1b755b7ffddf041c8d09c14ca9df3a5be58844"
+    },
+    {
+      "path": "train-audio/1058328_deg6/first-seen-X.json",
+      "sha256": "782561015b5cf4c0500d1f4d6689fd7771a4f139c85703eea0e44fb0b73ed521"
+    },
+    {
+      "path": "train-audio/1058328_deg6/receipt.json",
+      "sha256": "a7cfc351a70a8518f31603c18017bcade4d70724f899ef9d6074cc4fd73bd1f0"
+    },
+    {
+      "path": "train-audio/1058328_deg7/first-seen-C.json",
+      "sha256": "a68db43eb83824034341f0456717a2e6e38be79d19e00f10c91a15ba791eb0de"
+    },
+    {
+      "path": "train-audio/1058328_deg7/first-seen-X.json",
+      "sha256": "eb35f13bf938c226840093cfa9180e8988ca4e61f82424ca3acd0ad2434e91ec"
+    },
+    {
+      "path": "train-audio/1058328_deg7/receipt.json",
+      "sha256": "e8d9254f7ad23bb026da0904ae277f7e1b69796838a05e380696538010546fe3"
+    },
+    {
+      "path": "train-audio/1097911_deg1/first-seen-C.json",
+      "sha256": "d881ef787442533cb8f26cfb666e92c187c4513de241832311f0adb392bf3850"
+    },
+    {
+      "path": "train-audio/1097911_deg1/first-seen-X.json",
+      "sha256": "a5206e05ac3c7b114d4eaed567d8c6130f6a0356e7454a88bb9c8094631e1a6c"
+    },
+    {
+      "path": "train-audio/1097911_deg1/receipt.json",
+      "sha256": "a0fe9da03c5f019a67e9903276b11f681f3a3cad6ddf121e8f58c29003026c3e"
+    },
+    {
+      "path": "train-audio/1097911_deg2/first-seen-C.json",
+      "sha256": "a1f3b85345079f76d83194272a206385c6c441eeb12a3d4dffb7ba59c6709332"
+    },
+    {
+      "path": "train-audio/1097911_deg2/first-seen-X.json",
+      "sha256": "6b95a94f670f6c35a2743204952695c80b9df4932ff56171b756740a13d837b5"
+    },
+    {
+      "path": "train-audio/1097911_deg2/receipt.json",
+      "sha256": "b951b039b837472d656e1ae25365df7af7a8f1f37bc4d27aac6abc83a6061b4f"
+    },
+    {
+      "path": "train-audio/1097911_deg3/first-seen-C.json",
+      "sha256": "2f255d72c7aa94e5317ac1709b68ccf8ebefe15cb386c600a316a6e5d890e394"
+    },
+    {
+      "path": "train-audio/1097911_deg3/first-seen-X.json",
+      "sha256": "f93bc91a1115a1758275697cc9d77857b08d995458a9f7e1f68c198a9f72ad11"
+    },
+    {
+      "path": "train-audio/1097911_deg3/receipt.json",
+      "sha256": "d3a6c52cc65af2abb579ce7d288bd3066c1ed50b0ae38c093563f1637f07b753"
+    },
+    {
+      "path": "train-audio/1097911_deg4/first-seen-C.json",
+      "sha256": "529bee7e2694b2805a2d38d920e2addb1e5d701924ab10270fd9960bebb15540"
+    },
+    {
+      "path": "train-audio/1097911_deg4/first-seen-X.json",
+      "sha256": "6886f2046064343eedb7dfe65b34c3f168cdc069c8ad99fdbd816bb602403bd3"
+    },
+    {
+      "path": "train-audio/1097911_deg4/receipt.json",
+      "sha256": "90cb8ef6bb6731e7e9ec873d720b6106c48042f483935f5ba551a25406ff4328"
+    },
+    {
+      "path": "train-audio/1097911_deg5/first-seen-C.json",
+      "sha256": "8f365a7f48d7f8deaf1e4335f977ac5a55443fb8333a4c4cd4d2cf379dcbcead"
+    },
+    {
+      "path": "train-audio/1097911_deg5/first-seen-X.json",
+      "sha256": "ed705fc42688ab39ab74e6f0001e5ab3fd8d0014a09cf66bf3c946e86d451034"
+    },
+    {
+      "path": "train-audio/1097911_deg5/receipt.json",
+      "sha256": "e7570902f8bf81ebd9ac563d7d6e3dc998158aa1cebabb041bd74ed48f270645"
+    },
+    {
+      "path": "train-audio/1097911_deg6/first-seen-C.json",
+      "sha256": "5fa250a04d0ad52b866e793640f77422a24a66e2665653a2c447c351251d134e"
+    },
+    {
+      "path": "train-audio/1097911_deg6/first-seen-X.json",
+      "sha256": "4cda7f3bbaf6872b53097637d738840d910aa9a0659999a5a80a15ab08c4a5bd"
+    },
+    {
+      "path": "train-audio/1097911_deg6/receipt.json",
+      "sha256": "a6c1c719bb2e96708d682bfffa6138f114e94175dd17c5a5d5f872316fff2cfd"
+    },
+    {
+      "path": "train-audio/1097911_deg7/first-seen-C.json",
+      "sha256": "566ceed2e281f46a17ca545f044d1f3e3437971165539ba78846762bc413a935"
+    },
+    {
+      "path": "train-audio/1097911_deg7/first-seen-X.json",
+      "sha256": "29ed42168310af0dbdbf94e103d5e07bee5766092f8f55897f1be20607184fd0"
+    },
+    {
+      "path": "train-audio/1097911_deg7/receipt.json",
+      "sha256": "f0a9c597259d12726fb02596fb3dfb70ee5b7d0892740e8c4a1e599609b684e8"
+    },
+    {
+      "path": "train-audio/1123793_deg1/first-seen-C.json",
+      "sha256": "fd028077fe2079c5cb9786480d4f7c4542535bcf72250731c72c8acfa0cbde02"
+    },
+    {
+      "path": "train-audio/1123793_deg1/first-seen-X.json",
+      "sha256": "4c3ba4bb18ba261a09eb04c064a39ff0b7f3b9fa68af6451b8586030fe17e3f1"
+    },
+    {
+      "path": "train-audio/1123793_deg1/receipt.json",
+      "sha256": "d275e3b0c7f452cf3ca24d964df42d843c61dead8139eccd49ef0775d5773dff"
+    },
+    {
+      "path": "train-audio/1123793_deg2/first-seen-C.json",
+      "sha256": "dd64f6031ca152a1b7c6467ecf649a1f309ff7a9c453b773ea940bb03bf1a416"
+    },
+    {
+      "path": "train-audio/1123793_deg2/first-seen-X.json",
+      "sha256": "40c6cdfb06dc68641478e87b979e5f691f2a9bf26910353da50a121053926baf"
+    },
+    {
+      "path": "train-audio/1123793_deg2/receipt.json",
+      "sha256": "453e0e4d17de3d6a62e036db7e21e119ce24850cdcbe40fe9ca25aaceae1f991"
+    },
+    {
+      "path": "train-audio/1123793_deg3/first-seen-C.json",
+      "sha256": "2a698da0e7ac2f6c0c798fc2b793562d58aae6d8937f04e88bf3ef4840d284d0"
+    },
+    {
+      "path": "train-audio/1123793_deg3/first-seen-X.json",
+      "sha256": "872f470a6e07cb4a5971febdddfbc08751b1fbdd7b859c78cf09ee44bc3b506e"
+    },
+    {
+      "path": "train-audio/1123793_deg3/receipt.json",
+      "sha256": "74073e4380da753cb305155b6e55e86ae0dc8e0ac4b2c79f04e0b5f71106fed0"
+    },
+    {
+      "path": "train-audio/1123793_deg4/first-seen-C.json",
+      "sha256": "5c9c0269080f51f4b98de1996145f92adb15edba946892e1f731c36d39e920ef"
+    },
+    {
+      "path": "train-audio/1123793_deg4/first-seen-X.json",
+      "sha256": "9bb9643e74ce1a19e8b759045a8973d8a12b2bfdd91584028f9638679fb56eb8"
+    },
+    {
+      "path": "train-audio/1123793_deg4/receipt.json",
+      "sha256": "faf453e2bf2a167b60e398e66aefe072eb5256f9b103994b6022d0df2aafae96"
+    },
+    {
+      "path": "train-audio/1123793_deg5/first-seen-C.json",
+      "sha256": "458f2ab2a7953054b83fb12c7e0e792d11fd3932ea604c5ba6ca53458170979d"
+    },
+    {
+      "path": "train-audio/1123793_deg5/first-seen-X.json",
+      "sha256": "f59f385e5f653a692db1299a611828bbdf9adda1fc63ecdb96c3cbb2c34d86e3"
+    },
+    {
+      "path": "train-audio/1123793_deg5/receipt.json",
+      "sha256": "81231f338272b44a1acebbdd3d9124b776ae1fa655747786b9a3f7fba795fb73"
+    },
+    {
+      "path": "train-audio/1123793_deg6/first-seen-C.json",
+      "sha256": "14cf46b4b0aabde4ab284a2feaed8980277834a27dee34f9fc5f44cf073c5147"
+    },
+    {
+      "path": "train-audio/1123793_deg6/first-seen-X.json",
+      "sha256": "f1e35897ecdcd63c4663a6b5fe2b7f5ef182c2abee1d4298f5eea9158e8eb46a"
+    },
+    {
+      "path": "train-audio/1123793_deg6/receipt.json",
+      "sha256": "d6ea41e0ef8c2174b1dfc6bd669f7e0b5afef8a476d6b3959191f2368d894533"
+    },
+    {
+      "path": "train-audio/1123793_deg7/first-seen-C.json",
+      "sha256": "d79eb053a6d50ee2316429e29c441be35c717d0afe5576aec1d6bb5277a50090"
+    },
+    {
+      "path": "train-audio/1123793_deg7/first-seen-X.json",
+      "sha256": "f66c6a8aa465a2b79a08e3b964d3c806d9e2117a4a9551101ada02cbf281ec62"
+    },
+    {
+      "path": "train-audio/1123793_deg7/receipt.json",
+      "sha256": "48f7d486d3a705b9728ca94b08cd47aec045c80d061b984129921a8c8ca21242"
+    },
+    {
+      "path": "train-audio/1259435_deg1/first-seen-C.json",
+      "sha256": "6695ae7bac933cfc47eeb3eab1cf37bf4097cbbf8a16ec1541093d25ff120c2f"
+    },
+    {
+      "path": "train-audio/1259435_deg1/first-seen-X.json",
+      "sha256": "1a5e3331e6fd03b9a7fefbc1c0653fe29d9dc181996df90204543f1d235c122d"
+    },
+    {
+      "path": "train-audio/1259435_deg1/receipt.json",
+      "sha256": "15575f7a7e0d7b0744e303450c99603dd6d5ecc524049c8ba50329cd3b1555d0"
+    },
+    {
+      "path": "train-audio/1259435_deg2/first-seen-C.json",
+      "sha256": "2e029fe357d47d699e4de454d3a9ff9237d7b06a2a94ccc991bd3c022d9411e2"
+    },
+    {
+      "path": "train-audio/1259435_deg2/first-seen-X.json",
+      "sha256": "4d87dee41e8382762233080d7e34407a3830670697bf6c399a095f6f3a08ba82"
+    },
+    {
+      "path": "train-audio/1259435_deg2/receipt.json",
+      "sha256": "2b7cb746fbfcd1bf1d2ff54a2416399f6e557f8e4fc9039b839b645023bc5be8"
+    },
+    {
+      "path": "train-audio/1259435_deg3/first-seen-C.json",
+      "sha256": "f8aa9b82115cc3694c013b078e6ec3b6aca81b30a2c4693af78c0f0c8239ee0a"
+    },
+    {
+      "path": "train-audio/1259435_deg3/first-seen-X.json",
+      "sha256": "48366ff4e747869d703faa8eb7d5a3ed16e0f3e7bf98f6bf37b1ed29639579db"
+    },
+    {
+      "path": "train-audio/1259435_deg3/receipt.json",
+      "sha256": "5d85ebbd1f2c7c207388edbca5f300216c2150195ace83062d323ebaed4beba3"
+    },
+    {
+      "path": "train-audio/1259435_deg4/first-seen-C.json",
+      "sha256": "94a55ace57182edc11b4a077480ef31a4414adcb98c11c6f1ca3ae141ce1e113"
+    },
+    {
+      "path": "train-audio/1259435_deg4/first-seen-X.json",
+      "sha256": "2aa708c914358fc100dd43f6bd5139c4766ff3d40ac5a734f76f0607e2771432"
+    },
+    {
+      "path": "train-audio/1259435_deg4/receipt.json",
+      "sha256": "55f65b920ae378ce7b47855da80f978ccfaa0a6ed02ae7e028a5e3b7ded8b455"
+    },
+    {
+      "path": "train-audio/1259435_deg5/first-seen-C.json",
+      "sha256": "74f79417a2cea0ac9af4637c4d3222f17c03e2d59ad891abad3a7cee22ec6654"
+    },
+    {
+      "path": "train-audio/1259435_deg5/first-seen-X.json",
+      "sha256": "22290118ae26bcb2331365cd9fe55a1a094be3bef5f1ad1268c2f553c7cb34ff"
+    },
+    {
+      "path": "train-audio/1259435_deg5/receipt.json",
+      "sha256": "0498e199929cc738c4bca75c814061232e4b4e2638c438a3151c0c30139adfab"
+    },
+    {
+      "path": "train-audio/1259435_deg6/first-seen-C.json",
+      "sha256": "255a1017b4e586319b3dc9b1f715334104668ac644a0b9a01bc886a0a2da0cd2"
+    },
+    {
+      "path": "train-audio/1259435_deg6/first-seen-X.json",
+      "sha256": "1f4f2b5f5337185ac32ed0a3e5286b5e29adc525d699727598f724146d60b32c"
+    },
+    {
+      "path": "train-audio/1259435_deg6/receipt.json",
+      "sha256": "379511fd3f942b923734d208125207263719843bb137e0b9116e4161d79d8537"
+    },
+    {
+      "path": "train-audio/1259435_deg7/first-seen-C.json",
+      "sha256": "52c5f2865afcaa657d0e69a4b5939f1e6c557db3ef9f1a38c35098a82851ffc1"
+    },
+    {
+      "path": "train-audio/1259435_deg7/first-seen-X.json",
+      "sha256": "3b0cd9c4f04fbb8e8382d7aea75c38f52b41af4ad01ed74edabfbaf6b0aaa6a1"
+    },
+    {
+      "path": "train-audio/1259435_deg7/receipt.json",
+      "sha256": "9f81b9588341aefbfe471a357504526ab5b28fe9acadeb4c0c3bf7c464534333"
+    },
+    {
+      "path": "train-audio/1281304_deg1/first-seen-C.json",
+      "sha256": "efcd57c0f800b66e17d5c2f83dec6bf898b6fe255051d212d224357f4ee71362"
+    },
+    {
+      "path": "train-audio/1281304_deg1/first-seen-X.json",
+      "sha256": "47f4b9ecdc9cca0c153d34b0068cdbe06744a7eea73d93ee8d5f610009c2b4a3"
+    },
+    {
+      "path": "train-audio/1281304_deg1/receipt.json",
+      "sha256": "b8e4623d1a87999ca3c69368207cc0e52d3f04407beafb9b99b527b9bd581164"
+    },
+    {
+      "path": "train-audio/1281304_deg2/first-seen-C.json",
+      "sha256": "a880a9322fc7fe1a5335df3459481dae4082424273cfb76ccac006584fde253f"
+    },
+    {
+      "path": "train-audio/1281304_deg2/first-seen-X.json",
+      "sha256": "f1dbc6375b2adb6a8a47ef580a61c3c7eb342b6fcfb85e9d3ee240815e0f86d9"
+    },
+    {
+      "path": "train-audio/1281304_deg2/receipt.json",
+      "sha256": "1c194bb78f9228e10711d92543aabe3d4811dbae3197527f27b4e0c7dbb1b077"
+    },
+    {
+      "path": "train-audio/1281304_deg3/first-seen-C.json",
+      "sha256": "b9b2e9ea6739395af7541bd44803f99a7e520c155b2d5901256c88abe13b3ee9"
+    },
+    {
+      "path": "train-audio/1281304_deg3/first-seen-X.json",
+      "sha256": "b0b9b7c127c49d629975e0d37934afc2199babc6e7021ba96941eb661ecf8f39"
+    },
+    {
+      "path": "train-audio/1281304_deg3/receipt.json",
+      "sha256": "fa7d0a89c38325d246ca2bfc8810747d402aba403530fb69002ec24e1a85c4d9"
+    },
+    {
+      "path": "train-audio/1281304_deg4/first-seen-C.json",
+      "sha256": "bfc7bc85a0403797b87583df1e2c128180b39619b1f1c0f92395146ad7daae74"
+    },
+    {
+      "path": "train-audio/1281304_deg4/first-seen-X.json",
+      "sha256": "6a7f097d0cdebbc09019b7477393c440bfc99ad9ab809511cae51faa021ee99a"
+    },
+    {
+      "path": "train-audio/1281304_deg4/receipt.json",
+      "sha256": "40f2ea93d7fc26177394f7011a41174cb38eea03843553dbd6c6c783cbf12d95"
+    },
+    {
+      "path": "train-audio/1281304_deg5/first-seen-C.json",
+      "sha256": "431ddc090f421252cc61f288b23301ffed1fcfc0af1dfde456fe682c7be3e362"
+    },
+    {
+      "path": "train-audio/1281304_deg5/first-seen-X.json",
+      "sha256": "630619d6f90dcf442b8eadab1a91d8e5063398b5b9375778f57af7f543184391"
+    },
+    {
+      "path": "train-audio/1281304_deg5/receipt.json",
+      "sha256": "bb56dd1d053acfe88f408569419fc77f49c9255fee83a5b95c74724d574e58f3"
+    },
+    {
+      "path": "train-audio/1281304_deg6/first-seen-C.json",
+      "sha256": "72a4bfb038027f2b640001b44f2b5d8bce6186866bf6c2ae5f116a969ae5b1ab"
+    },
+    {
+      "path": "train-audio/1281304_deg6/first-seen-X.json",
+      "sha256": "7169c1de0e49e81b5fac9b2541ce419155e6e7b1766f7ddc5a1eb303cbedc9e6"
+    },
+    {
+      "path": "train-audio/1281304_deg6/receipt.json",
+      "sha256": "60c727fc563ce9dc7f3add5cddf33407986ad79e65c18b1b3a57abce8147d698"
+    },
+    {
+      "path": "train-audio/1281304_deg7/first-seen-C.json",
+      "sha256": "16af8d40fcb9626e99a736edf720f7867bb1fe3b109ee49f0d3ff3967a09b477"
+    },
+    {
+      "path": "train-audio/1281304_deg7/first-seen-X.json",
+      "sha256": "46d96911c73b3eccbeda6210fe216adb21ac7b45d59f954c093130bfe73958fb"
+    },
+    {
+      "path": "train-audio/1281304_deg7/receipt.json",
+      "sha256": "3ea8b012fef55cb253f7d8e6d1cae829c685ac98380fb514ab17ae398eb35af6"
+    },
+    {
+      "path": "train-audio/1317108_deg1/first-seen-C.json",
+      "sha256": "24e4cf0e42164168b056a6c24a6ab904abd2fac06dfb7613f843e3486d03e460"
+    },
+    {
+      "path": "train-audio/1317108_deg1/first-seen-X.json",
+      "sha256": "07c06066524c3d5533e432f374bb290c85be0900ed96c98fa2fdee45c52f4812"
+    },
+    {
+      "path": "train-audio/1317108_deg1/receipt.json",
+      "sha256": "04c232a8e6227f1e700fc7deacf43fcb29b3d0eff541593175f06ae8f7fa2f54"
+    },
+    {
+      "path": "train-audio/1317108_deg2/first-seen-C.json",
+      "sha256": "f043614a26a76e07b990e565c91ecede1e0930403165c378f84edb90df45d71a"
+    },
+    {
+      "path": "train-audio/1317108_deg2/first-seen-X.json",
+      "sha256": "808b682ac0a1cafddc0604a785f3f503e3c22550307930e85adbfd80e0016287"
+    },
+    {
+      "path": "train-audio/1317108_deg2/receipt.json",
+      "sha256": "e9de530b3b28de81c86d7634dcfbbf1122d9cbb5991a742d2f1d56e82e65da33"
+    },
+    {
+      "path": "train-audio/1317108_deg3/first-seen-C.json",
+      "sha256": "43956132e194b28286cb324479fe18f7407fba280a7b29c64347d00a180e6132"
+    },
+    {
+      "path": "train-audio/1317108_deg3/first-seen-X.json",
+      "sha256": "5260d1c07bf635440167961666bd1f817c9fe3f5e66a87c90d2a434e9fa56ea7"
+    },
+    {
+      "path": "train-audio/1317108_deg3/receipt.json",
+      "sha256": "ed39edb2dbcd1f2fedea85209dd0166aeee8b30b1456762b55299107200c68ce"
+    },
+    {
+      "path": "train-audio/1317108_deg4/first-seen-C.json",
+      "sha256": "cffb2c93d232d4b4b5432c361b90242f5b19273760b1535401420a9c21d1ce16"
+    },
+    {
+      "path": "train-audio/1317108_deg4/first-seen-X.json",
+      "sha256": "8a58ba9ae6e903a9f6947aa77bb67047c5546203e3d3744be8b4357d4ec2a0db"
+    },
+    {
+      "path": "train-audio/1317108_deg4/receipt.json",
+      "sha256": "f592b33f754ea85eacd95d24ea5c5bfc7de3554938265c9662857de45eb1b2eb"
+    },
+    {
+      "path": "train-audio/1317108_deg5/first-seen-C.json",
+      "sha256": "d6a7dc62f6b26e84fce5b1f87f1c029f5adf7a5489412a01342184a8b63146ec"
+    },
+    {
+      "path": "train-audio/1317108_deg5/first-seen-X.json",
+      "sha256": "e428e1524c73100d30c2fff204dca557189f3775ebc743f19a062a70f0584171"
+    },
+    {
+      "path": "train-audio/1317108_deg5/receipt.json",
+      "sha256": "16e5b57913f3db78b3172195e1f0262dc6ee1d81bb884ae61f47d98079127607"
+    },
+    {
+      "path": "train-audio/1317108_deg6/first-seen-C.json",
+      "sha256": "715171f2cfe8075e60940b629dc78b9a0ce85448c73d397ab594f69195e71df3"
+    },
+    {
+      "path": "train-audio/1317108_deg6/first-seen-X.json",
+      "sha256": "1b0aba7c964e1af9ef1a6ecf43cc7a2a480f924ada2b03def880f3aef131ec9d"
+    },
+    {
+      "path": "train-audio/1317108_deg6/receipt.json",
+      "sha256": "5211da12de9bea87e10651dba1e49f232c2e0055e5ae325c94dca17b013423f3"
+    },
+    {
+      "path": "train-audio/1317108_deg7/first-seen-C.json",
+      "sha256": "0b72b21be7d718410022f1733af82be6cb195a5858a9e102acde860c328bb84a"
+    },
+    {
+      "path": "train-audio/1317108_deg7/first-seen-X.json",
+      "sha256": "976e87ee8b89c2c925475671704c39bf63098c6a5c3cd506af17ac38ec45eb8a"
+    },
+    {
+      "path": "train-audio/1317108_deg7/receipt.json",
+      "sha256": "8ad605642cc346a6e27caf30d0b6b84ac0a82730d432d2ff8082a4c820986853"
+    },
+    {
+      "path": "train-audio/1325249_deg1/first-seen-C.json",
+      "sha256": "a6f2e65532aa027e760546489843a2bf927a286a42025a79bfd15c6af9b16ef6"
+    },
+    {
+      "path": "train-audio/1325249_deg1/first-seen-X.json",
+      "sha256": "7da8d0dd402849adadd83583fe1fa4a2b01447e72c07e45a9996b7386beeaeef"
+    },
+    {
+      "path": "train-audio/1325249_deg1/receipt.json",
+      "sha256": "d9243da4a387c0b0a3ca44c2a2eacb8f534619f0190421ad842703a969aceff7"
+    },
+    {
+      "path": "train-audio/1325249_deg2/first-seen-C.json",
+      "sha256": "0ada1d1a00251f224fae3299cfaad476dab3fe52c4ec0be3f89b71bdf0c432d1"
+    },
+    {
+      "path": "train-audio/1325249_deg2/first-seen-X.json",
+      "sha256": "f09d3b988b8302d41bc2809add63044e0dd2708352f52a3a60435f04bcfb34b9"
+    },
+    {
+      "path": "train-audio/1325249_deg2/receipt.json",
+      "sha256": "d60080730d243dcc0cd19bc4599885fc8ac37bd24b7217dbb4e8b88e601b0a1c"
+    },
+    {
+      "path": "train-audio/1325249_deg3/first-seen-C.json",
+      "sha256": "1e7d66af9529033ab2adf5e85e635a6a9e3e4ab2c3f23805884878e00d136dd6"
+    },
+    {
+      "path": "train-audio/1325249_deg3/first-seen-X.json",
+      "sha256": "1a1510201c9c1aa7feff65b7f343a3679a11844cd507ed83072fdce26d7ba1c0"
+    },
+    {
+      "path": "train-audio/1325249_deg3/receipt.json",
+      "sha256": "82bc49d0aebb38d2a75d494e712025909d7784be708a4ce156272540555cfcd9"
+    },
+    {
+      "path": "train-audio/1325249_deg4/first-seen-C.json",
+      "sha256": "2dcef3871eb1dd5dc8fc66dfc28d87e1989e008f32770275542a9cb536275b84"
+    },
+    {
+      "path": "train-audio/1325249_deg4/first-seen-X.json",
+      "sha256": "aaf60cc76c9c90fbc9af0a06b2b984e136f353fb4cf64d93793f158bd2620c46"
+    },
+    {
+      "path": "train-audio/1325249_deg4/receipt.json",
+      "sha256": "df7f4976b42e5ab28e89b4df6ab4b7c5b809b1bcac1a5590811d6114c77d00db"
+    },
+    {
+      "path": "train-audio/1325249_deg5/first-seen-C.json",
+      "sha256": "ca5d3336cd9acde4943d48548536ae29f2732414d95868954108a3a9ab27a895"
+    },
+    {
+      "path": "train-audio/1325249_deg5/first-seen-X.json",
+      "sha256": "2c1809be7872b09fd91c0c81bd156f8d8b0691b1da4fc33632b8a4e738aacacd"
+    },
+    {
+      "path": "train-audio/1325249_deg5/receipt.json",
+      "sha256": "35b66468c7936bd3b96c7fe79d2de45cb269adc32f99db67b96fc6e671b744cd"
+    },
+    {
+      "path": "train-audio/1325249_deg6/first-seen-C.json",
+      "sha256": "459cd0388acb9e629e0db9c87e8d87d68070dc2827084ec8cf7499f1255a3f24"
+    },
+    {
+      "path": "train-audio/1325249_deg6/first-seen-X.json",
+      "sha256": "a37852a25b0892a392d22f68209057115385b9ddfc6196015fd6ffaf406e57b4"
+    },
+    {
+      "path": "train-audio/1325249_deg6/receipt.json",
+      "sha256": "37d867bb417be395d3b15d396a2688298765342a4a094a3fa7e196020aa6dfd3"
+    },
+    {
+      "path": "train-audio/1325249_deg7/first-seen-C.json",
+      "sha256": "91434d6d583e0771d0748f05b0ee2cd9779dadbd16a2f3786f07861aee5750c2"
+    },
+    {
+      "path": "train-audio/1325249_deg7/first-seen-X.json",
+      "sha256": "59a2e225422c0ad1a1e2ce96a876b812b19d08a3d9e54803d42d4dc9cbbe2633"
+    },
+    {
+      "path": "train-audio/1325249_deg7/receipt.json",
+      "sha256": "1583181e6cead73410756c56906f049343cfe57f994653e8bce7cc5bc23381c5"
+    },
+    {
+      "path": "train-audio/1325251_deg1/first-seen-C.json",
+      "sha256": "acae2e1df8b96acbaa972b4d609f06ef607110c3b8733c842f1ef1e28550f850"
+    },
+    {
+      "path": "train-audio/1325251_deg1/first-seen-X.json",
+      "sha256": "7cd99ca2ff7556e608c007cd1ccc5fa247728a9cf4a1a1c0ec233afb73b29a7d"
+    },
+    {
+      "path": "train-audio/1325251_deg1/receipt.json",
+      "sha256": "b0ce58fe6c8585d6928ed1e04db19f53136dff678e7371e3c1c5220892de940d"
+    },
+    {
+      "path": "train-audio/1325251_deg2/first-seen-C.json",
+      "sha256": "8e52822e3ef51e1de90714b2ad41388ca0064f4f3e0f8125fa80ad8728f4d64b"
+    },
+    {
+      "path": "train-audio/1325251_deg2/first-seen-X.json",
+      "sha256": "40e7516b17c6cc4e7238104d29195322865bdcfac2396edf141f8ff39b13dd5f"
+    },
+    {
+      "path": "train-audio/1325251_deg2/receipt.json",
+      "sha256": "e64e2964b6b84351f79080eabc7a616ec8c5046ac22ea584ac59c498932bb2c8"
+    },
+    {
+      "path": "train-audio/1325251_deg3/first-seen-C.json",
+      "sha256": "446fd795e5b8934d4d05e0abe1bd7e6b98dfe7530ceecfcc8cb97a825917b3a3"
+    },
+    {
+      "path": "train-audio/1325251_deg3/first-seen-X.json",
+      "sha256": "da051983848046504d500dd893a2f76076cc7405c26300a16525f286a5ddca3c"
+    },
+    {
+      "path": "train-audio/1325251_deg3/receipt.json",
+      "sha256": "c2c9750feed323f0d9cfd66a14f15253c75c4a06982f259411522395c0c49010"
+    },
+    {
+      "path": "train-audio/1325251_deg4/first-seen-C.json",
+      "sha256": "d28f50914dabd6898c925e1b63bdb8a2c1c2cfae8b1ce2accc160b6514eae657"
+    },
+    {
+      "path": "train-audio/1325251_deg4/first-seen-X.json",
+      "sha256": "49ac40420067f5b4473f4688d18cabca6e378148073c2ed7311b0c68d8913681"
+    },
+    {
+      "path": "train-audio/1325251_deg4/receipt.json",
+      "sha256": "2279eb20b33d5dd3adbe44da9ec04783cc96fcb310789807cda752cd1f791b39"
+    },
+    {
+      "path": "train-audio/1325251_deg5/first-seen-C.json",
+      "sha256": "3bb6a20817ff5542e32ed4cff134b561a38cb8b0633bc257959c883c201e4bde"
+    },
+    {
+      "path": "train-audio/1325251_deg5/first-seen-X.json",
+      "sha256": "d2a14c8f27b973d86319b11079cc5b94c04bb75dfb2588f0e366d4b588ac7975"
+    },
+    {
+      "path": "train-audio/1325251_deg5/receipt.json",
+      "sha256": "f410ff5333024f8f3ddc5a3bf295b983a91f695a0b71beba0f110f5764f04264"
+    },
+    {
+      "path": "train-audio/1325251_deg6/first-seen-C.json",
+      "sha256": "1c33f6f412528bc4f9136bab5be95efb0221dea9692a101d16d895aab508f6b7"
+    },
+    {
+      "path": "train-audio/1325251_deg6/first-seen-X.json",
+      "sha256": "fb491ae1af09ead56a1caf24caeec3f8f275ef829c4d58677219a5d55633a2e9"
+    },
+    {
+      "path": "train-audio/1325251_deg6/receipt.json",
+      "sha256": "cc979824974cb8c25254d484a956c84e2e610bbf799878d3ffed7b159748409f"
+    },
+    {
+      "path": "train-audio/1325251_deg7/first-seen-C.json",
+      "sha256": "93bd840ec2421e0929516eb88932fa8946f4796f8dfbbc0eeef766606164a3aa"
+    },
+    {
+      "path": "train-audio/1325251_deg7/first-seen-X.json",
+      "sha256": "5df6f13d2f730faa91c8693d7d49e7214ee6b4a1b7090a123fd324997fd8edf6"
+    },
+    {
+      "path": "train-audio/1325251_deg7/receipt.json",
+      "sha256": "751ad247010a3a212002831c2b8526df1adda008d8949331c5d3822ae6210486"
+    },
+    {
+      "path": "train-audio/1325276_deg1/first-seen-C.json",
+      "sha256": "f307de5fbd7670993285374cecae208756f567494d8fe357f347193a6ada627e"
+    },
+    {
+      "path": "train-audio/1325276_deg1/first-seen-X.json",
+      "sha256": "7c5d37574e4ea79d3ba3d96529e95c7c1f678899b3536c0199eb58c822dc6a82"
+    },
+    {
+      "path": "train-audio/1325276_deg1/receipt.json",
+      "sha256": "eba0b762caca743d5db0bc5fd8fa0f38c148360ed18713753f6c22a529ce8384"
+    },
+    {
+      "path": "train-audio/1325276_deg2/first-seen-C.json",
+      "sha256": "21b4d0dee60089a47b58791e645cd3148f0a2274f350d78482ec5488ed362bcb"
+    },
+    {
+      "path": "train-audio/1325276_deg2/first-seen-X.json",
+      "sha256": "99baedf3e5cb953c1e9f2bd80305d62908d46e95802b88753d1e9c9e77b6f3d1"
+    },
+    {
+      "path": "train-audio/1325276_deg2/receipt.json",
+      "sha256": "a374a6b8f8f18a0437243845ddebde426a48fd35325c7d628964fcb44a3ac481"
+    },
+    {
+      "path": "train-audio/1325276_deg3/first-seen-C.json",
+      "sha256": "e20fd179f883236d21f65634c3ccd8b96749936afdb6d3bf2f2a0d2d3497bb7b"
+    },
+    {
+      "path": "train-audio/1325276_deg3/first-seen-X.json",
+      "sha256": "455c175ed6195352321e93fae9e46d8ba17222791f609669f77b288a1514a981"
+    },
+    {
+      "path": "train-audio/1325276_deg3/receipt.json",
+      "sha256": "b8b65a9d00eb88c3edcf2c0adf7d291a9175aaee9549d1a8e0b9ae1749ddab7d"
+    },
+    {
+      "path": "train-audio/1325276_deg4/first-seen-C.json",
+      "sha256": "8ea931a3c3ecaec629e7915e0b3e0bfa3f62c2904c773e1e96ee7fca181654c9"
+    },
+    {
+      "path": "train-audio/1325276_deg4/first-seen-X.json",
+      "sha256": "8b6e9519c119e3ba5e79ba05e489584a60dd74d5ca3aab619e927792be167a9b"
+    },
+    {
+      "path": "train-audio/1325276_deg4/receipt.json",
+      "sha256": "e2a1cb3b97b20ef0cca0d7565f4b93a8dd108d572ab25746ce60dcc70e9c0b30"
+    },
+    {
+      "path": "train-audio/1325276_deg5/first-seen-C.json",
+      "sha256": "465e8eb56607e18236146fdb6e9a4ddf8ab45065abb98757a7d250d7690208ad"
+    },
+    {
+      "path": "train-audio/1325276_deg5/first-seen-X.json",
+      "sha256": "b91adf8a27a5434153fb64bec7559488cd926ba4438d926bf1fadb1eb48c3fe4"
+    },
+    {
+      "path": "train-audio/1325276_deg5/receipt.json",
+      "sha256": "8db3cc29dbfdbcde336da78f6feb136ed831c69f561eba33597e20bbc27bcb82"
+    },
+    {
+      "path": "train-audio/1325276_deg6/first-seen-C.json",
+      "sha256": "a894c6cb28d9c13d15a7a16c9cbddd859e6810c8402f9a30680835f17228124a"
+    },
+    {
+      "path": "train-audio/1325276_deg6/first-seen-X.json",
+      "sha256": "1e99be13d6d802b3cbe432d078c18f89cb016ca9905780a605ded24c64eeeb92"
+    },
+    {
+      "path": "train-audio/1325276_deg6/receipt.json",
+      "sha256": "4b1d5450592270db882daf2344305ff2875b1d282ae494e7a7e1db0af3cf12ac"
+    },
+    {
+      "path": "train-audio/1325276_deg7/first-seen-C.json",
+      "sha256": "fdfbd05531c4efe1e3eb7ab4edd074d7bd29efd280ecf7b598f6dff7f6b6f470"
+    },
+    {
+      "path": "train-audio/1325276_deg7/first-seen-X.json",
+      "sha256": "6cd29d831ff7a856975bf492a6bd9ab089a0ddea6a043548fac722f317242c87"
+    },
+    {
+      "path": "train-audio/1325276_deg7/receipt.json",
+      "sha256": "ec3d00b9cf9d53334857e26584d52c9669c852c16db8fe2e2860501241117eb3"
+    },
+    {
+      "path": "train-audio/1364908_deg1/first-seen-C.json",
+      "sha256": "65b8bd45bfbf10ba81beee38bba243d5f7077d8723c251386cb4e3a5136f6c79"
+    },
+    {
+      "path": "train-audio/1364908_deg1/first-seen-X.json",
+      "sha256": "9b3d63dce3df83fa9f1a15784934c0da160a0cf402a3f30bbe40d248c33f8090"
+    },
+    {
+      "path": "train-audio/1364908_deg1/receipt.json",
+      "sha256": "edc3645e1dfaac073d10ceb1b60a40c96e25bd575f1a396566f9a900433b9e1c"
+    },
+    {
+      "path": "train-audio/1364908_deg2/first-seen-C.json",
+      "sha256": "f15c56b173778ba0e1d2eb71f30440a58ebfd5aa6992cefcae619e0c92069e9c"
+    },
+    {
+      "path": "train-audio/1364908_deg2/first-seen-X.json",
+      "sha256": "d3b4c0658d37b7303832b8784dfc553572e9b9a8bf8c5f5d9761d73fd9da4177"
+    },
+    {
+      "path": "train-audio/1364908_deg2/receipt.json",
+      "sha256": "c7e38db6ea9a3502c545499cc030729d90a9e902ca196f23bf3ba1b11db2b691"
+    },
+    {
+      "path": "train-audio/1364908_deg3/first-seen-C.json",
+      "sha256": "4a2a9d5011ab1d7995fe1e9dfddc60f03b8aa83b6a6e085132d823204a3f7028"
+    },
+    {
+      "path": "train-audio/1364908_deg3/first-seen-X.json",
+      "sha256": "c0d720253f89661510586b4c5723b75a9b13dad2178a3add2333460ee27293a3"
+    },
+    {
+      "path": "train-audio/1364908_deg3/receipt.json",
+      "sha256": "744db97b3b683e8a2e923629426f1e5b6a5e6a40d8d11b967c15d2b8c29d3e32"
+    },
+    {
+      "path": "train-audio/1364908_deg4/first-seen-C.json",
+      "sha256": "35bed07927649bf6c1c5205f5fa1dde995f0bebae3fad6cbc1f2a77b79e82cec"
+    },
+    {
+      "path": "train-audio/1364908_deg4/first-seen-X.json",
+      "sha256": "52b67a23ac007dfd578255f1790079135b6b6b6f67d31437aded520fbf7fdd29"
+    },
+    {
+      "path": "train-audio/1364908_deg4/receipt.json",
+      "sha256": "78f1f57626f562ea86aa5edab917680134087a03bf37c27a4d5b6ea5405b5fe4"
+    },
+    {
+      "path": "train-audio/1364908_deg5/first-seen-C.json",
+      "sha256": "8db7168285dd0669688f46a8d9e8dccf9de1ba117d4a8cabe5206bbb4dd6ae7d"
+    },
+    {
+      "path": "train-audio/1364908_deg5/first-seen-X.json",
+      "sha256": "3782a4ae3da1c150e5845f1ca96b66fd9d8951d031c39a972a62a800a7501d43"
+    },
+    {
+      "path": "train-audio/1364908_deg5/receipt.json",
+      "sha256": "fb82b375a8a6a4eaaa32531b5537ec2c29aa9b2173c86ba8c7d37cabce98eacb"
+    },
+    {
+      "path": "train-audio/1364908_deg6/first-seen-C.json",
+      "sha256": "eee9a76749536c8a8b81fd2d7569d05a65d2d902db3eba02519dcc2e9b884268"
+    },
+    {
+      "path": "train-audio/1364908_deg6/first-seen-X.json",
+      "sha256": "9308486f9a780c576d84bb2fa3673b22074188ff553adc006a8cc6161c9288c0"
+    },
+    {
+      "path": "train-audio/1364908_deg6/receipt.json",
+      "sha256": "16e20ec9742bff223060e534eb7c252328486db9666d48cc7ca5e21c8df329e0"
+    },
+    {
+      "path": "train-audio/1364908_deg7/first-seen-C.json",
+      "sha256": "25e51e174e9ba7885e5b41a40c5b83da4ce589ae745367167f4d1bf19276a23b"
+    },
+    {
+      "path": "train-audio/1364908_deg7/first-seen-X.json",
+      "sha256": "f84a0f31cf5001e775fee435a24ed0e388692968bbbdfe63471d64f593b02223"
+    },
+    {
+      "path": "train-audio/1364908_deg7/receipt.json",
+      "sha256": "891db587aba088f328ef0f44400e6acb23ea45091549209cd5175b5810226d69"
+    },
+    {
+      "path": "train-audio/1376131_deg1/first-seen-C.json",
+      "sha256": "d60b258a6cad4148c51e0a451dc97d493718b49eef2519d293934406816f6bf5"
+    },
+    {
+      "path": "train-audio/1376131_deg1/first-seen-X.json",
+      "sha256": "a301edbd5f114bd46a3d28c78e7051dd4878a3ce044954713f4218dcdaa68585"
+    },
+    {
+      "path": "train-audio/1376131_deg1/receipt.json",
+      "sha256": "e427111288233fb5bfdacdebe849054b714a3add928cf09efd76374d7b342772"
+    },
+    {
+      "path": "train-audio/1376131_deg2/first-seen-C.json",
+      "sha256": "a48497eda768d69488cb6b66686a3aaf02da33492249aec9a78cf4d511544fdb"
+    },
+    {
+      "path": "train-audio/1376131_deg2/first-seen-X.json",
+      "sha256": "8964237365aa097d251fcd77026c4cd8388d449ca5346f1b242366af647b12d5"
+    },
+    {
+      "path": "train-audio/1376131_deg2/receipt.json",
+      "sha256": "447530fdc99d660b592818b42248eb4c9957feb0cc6d0a0a7f072effad82d3da"
+    },
+    {
+      "path": "train-audio/1376131_deg3/first-seen-C.json",
+      "sha256": "2f8405e87cedad3f5b4e7ee8d7d070f3be90a94fd6e3ac168b49147bede40300"
+    },
+    {
+      "path": "train-audio/1376131_deg3/first-seen-X.json",
+      "sha256": "2b13857dea2fb6fd41f3ff4c30bee0c7999f76b0ddba169c34bed3508bc3d637"
+    },
+    {
+      "path": "train-audio/1376131_deg3/receipt.json",
+      "sha256": "ed99945c406145305e1e3fd645db29ed80618ca4058fcb58c24362e3b2452c78"
+    },
+    {
+      "path": "train-audio/1376131_deg4/first-seen-C.json",
+      "sha256": "35ffa1e0295ac3a959481723ef14cf332f020010107808279061ce4e16c2b576"
+    },
+    {
+      "path": "train-audio/1376131_deg4/first-seen-X.json",
+      "sha256": "96b30618c642343d11152f5dc69390d52a1484e8e8857c69712bac0d5ca87a4e"
+    },
+    {
+      "path": "train-audio/1376131_deg4/receipt.json",
+      "sha256": "357c1e9c17ad044619223d9fcce8510a57d78498eb3921024f814058891fe2b3"
+    },
+    {
+      "path": "train-audio/1376131_deg5/first-seen-C.json",
+      "sha256": "a07052f772c2291f827f257a681a957b0c60982774931c5d30982d80cb2a822e"
+    },
+    {
+      "path": "train-audio/1376131_deg5/first-seen-X.json",
+      "sha256": "7c0f5031fe2e003ca6f88eb201411e6aa8b877089e3bccf855a6769369129119"
+    },
+    {
+      "path": "train-audio/1376131_deg5/receipt.json",
+      "sha256": "de36882a346376e4e66488dad5a89f758974c102f6d12be561cd258fd757da11"
+    },
+    {
+      "path": "train-audio/1376131_deg6/first-seen-C.json",
+      "sha256": "abfbe37e16738f65f86dae22d73a1b5c8d1d157f4d028fcaf57e04e1ec0aac0d"
+    },
+    {
+      "path": "train-audio/1376131_deg6/first-seen-X.json",
+      "sha256": "40969c140daab3591409e5de1d0ed6426c0a6195add2ad85d9d2f558e24cc235"
+    },
+    {
+      "path": "train-audio/1376131_deg6/receipt.json",
+      "sha256": "40b7e2b178631ecc8c6d21aef0827f75219885b000bf5ecf80542b9a91891377"
+    },
+    {
+      "path": "train-audio/1376131_deg7/first-seen-C.json",
+      "sha256": "bde4c174345f1edb900f7daa1ece694e2c22e43c57ed6026388238f35a36c6e4"
+    },
+    {
+      "path": "train-audio/1376131_deg7/first-seen-X.json",
+      "sha256": "938b1c55d8b72cc529278d5b26f16f254d971f9c192db1d63b8341678c32439e"
+    },
+    {
+      "path": "train-audio/1376131_deg7/receipt.json",
+      "sha256": "3d0ee5095885167fac1a35f36117a092e9c311843284dc537273dfc4961da76c"
+    },
+    {
+      "path": "train-audio/1457485_deg1/first-seen-C.json",
+      "sha256": "c1064cba44eb1d3c0e29089ff118e73fe116860f35ccc607d302dc3c6aab42de"
+    },
+    {
+      "path": "train-audio/1457485_deg1/first-seen-X.json",
+      "sha256": "e98430223a445e39a43261d581828155dee09405ab23e39b152ddb345e8c55a5"
+    },
+    {
+      "path": "train-audio/1457485_deg1/receipt.json",
+      "sha256": "41532a7d0519d59f0a2fbad422a94694d99477fa219cd62127091c6e1157f058"
+    },
+    {
+      "path": "train-audio/1457485_deg2/first-seen-C.json",
+      "sha256": "e85979f427271bc9ff5bbdeb1d1fc5ab6997deabb9ac57e1b2c522e5892d7d49"
+    },
+    {
+      "path": "train-audio/1457485_deg2/first-seen-X.json",
+      "sha256": "12b984558e5b4f510604a2a9adfa746cc3666b445eb9d0585e217271677b8bda"
+    },
+    {
+      "path": "train-audio/1457485_deg2/receipt.json",
+      "sha256": "663993bf6baed1d57f1d5edfeb2f4f18c00f082448be46a1038f127c76c36825"
+    },
+    {
+      "path": "train-audio/1457485_deg3/first-seen-C.json",
+      "sha256": "39b2587dbac07ad2a468d6106d979c6505e7a3221ad9c1a5e1e2b3c23a3fa132"
+    },
+    {
+      "path": "train-audio/1457485_deg3/first-seen-X.json",
+      "sha256": "65006b0047ada353068ce4bcc654c66de70683981ec6b0f6a4adcbe5611ee054"
+    },
+    {
+      "path": "train-audio/1457485_deg3/receipt.json",
+      "sha256": "389cce67b6666cb672fd45a3e72cf6fcaa97cae67a0ce83cc7d1b2236c8ea7e4"
+    },
+    {
+      "path": "train-audio/1457485_deg4/first-seen-C.json",
+      "sha256": "0a54dc25d6131fe7a30c205f0d84b5b27d801faef5379dad26290ea1d935db2d"
+    },
+    {
+      "path": "train-audio/1457485_deg4/first-seen-X.json",
+      "sha256": "c8984598123ccfcbcb2f073c1f14c8a47abfad54e396ce9a05b7543423114de2"
+    },
+    {
+      "path": "train-audio/1457485_deg4/receipt.json",
+      "sha256": "87af6805e650f92099f0fe40f093419fa3093c6277f4efbb97f2cd4d7fefded7"
+    },
+    {
+      "path": "train-audio/1457485_deg5/first-seen-C.json",
+      "sha256": "b7018cb440e4870fd4b98a7707faba9c90f4a9005565c9e4ea51caeba6e7e4cd"
+    },
+    {
+      "path": "train-audio/1457485_deg5/first-seen-X.json",
+      "sha256": "db1465a5249e3c8dc24ae0292802097402bee57a5833452d0279ffaf1c503b52"
+    },
+    {
+      "path": "train-audio/1457485_deg5/receipt.json",
+      "sha256": "210d2541f51b2b594e0fe1348ca20219295084846c578cdb4fdeef2c9cea11a6"
+    },
+    {
+      "path": "train-audio/1457485_deg6/first-seen-C.json",
+      "sha256": "80f1287b8e7b0eee5225db588bd5a5acae12190c2757e2d37a2080acdb8868ae"
+    },
+    {
+      "path": "train-audio/1457485_deg6/first-seen-X.json",
+      "sha256": "5e9c8a971a92bef49b47068756a025a6a776433dfc0cd1ab9bf573d243e01805"
+    },
+    {
+      "path": "train-audio/1457485_deg6/receipt.json",
+      "sha256": "9363d7a5c146069c8ffe37c427ef8c18ca0be79d5a38eac38727e433c6f3a309"
+    },
+    {
+      "path": "train-audio/1457485_deg7/first-seen-C.json",
+      "sha256": "b4209539e5eadf40487f261464d6506007fe6cde2bcccf7e5a34260b37aa1390"
+    },
+    {
+      "path": "train-audio/1457485_deg7/first-seen-X.json",
+      "sha256": "39fb90f6711b757408fe7cc24893802282392f69ca26399ad5fa5667240e1db5"
+    },
+    {
+      "path": "train-audio/1457485_deg7/receipt.json",
+      "sha256": "95591ace24cdf4114dbeb2c04f7d326ff6dffe65c9458d34cb81d917a93ac9b9"
+    },
+    {
+      "path": "train-audio/1540895_deg1/first-seen-C.json",
+      "sha256": "15176cbd9722fc9f60a4164118e24bd1961162dd460b26831f0a0995038d8d54"
+    },
+    {
+      "path": "train-audio/1540895_deg1/first-seen-X.json",
+      "sha256": "c90b6cf975192be968e3c4d2691942b5744fc8e069bf4977d12b723fabae2d7f"
+    },
+    {
+      "path": "train-audio/1540895_deg1/receipt.json",
+      "sha256": "3e07eecabe8c61c030d2ad562443e9de32fa7bd800e302030112471c19960dd8"
+    },
+    {
+      "path": "train-audio/1540895_deg2/first-seen-C.json",
+      "sha256": "ead49df6a280d7e750b4d400dcf948a32091fae40c03354afc03bb67cf9aa364"
+    },
+    {
+      "path": "train-audio/1540895_deg2/first-seen-X.json",
+      "sha256": "4075d668f941cb8eb4c4fa951c8cb8cd555167bd46d440e9694830608d9d1622"
+    },
+    {
+      "path": "train-audio/1540895_deg2/receipt.json",
+      "sha256": "cbe8ebba170abe57bd4df26c8f6a8c59c944bd48a2684a9e4ea2f3a6065142a3"
+    },
+    {
+      "path": "train-audio/1540895_deg3/first-seen-C.json",
+      "sha256": "e308f9a9cbcc755b963dd533269b00bba2f8866aee52369c521eebc54c5723b7"
+    },
+    {
+      "path": "train-audio/1540895_deg3/first-seen-X.json",
+      "sha256": "a0188cc1322797fbc128890a35d1c15a9d62496e8e3f8efdc156ca81b5f7b8b4"
+    },
+    {
+      "path": "train-audio/1540895_deg3/receipt.json",
+      "sha256": "05209face9c3f27dc0f1bb9ab55ecd7c59a4c7cf1a9d5a1faefa1c9a2eb3bb87"
+    },
+    {
+      "path": "train-audio/1540895_deg4/first-seen-C.json",
+      "sha256": "7bf30573b4665f26dfa4d812140ca07f73fbe9e255190128b64cfe2d750261e3"
+    },
+    {
+      "path": "train-audio/1540895_deg4/first-seen-X.json",
+      "sha256": "e1e1cbfdea13db30309d868ec86f7e089089d54551c9f1115a9bb533f5fa9795"
+    },
+    {
+      "path": "train-audio/1540895_deg4/receipt.json",
+      "sha256": "708ae3f5f1ef8acc8a668523055ba79ba0c0d43d2a6740de3e2759493c3f1f94"
+    },
+    {
+      "path": "train-audio/1540895_deg5/first-seen-C.json",
+      "sha256": "5680d9c964475812c42e2f0915e53858c3c1c507a732e2a16ddc68e1a7b77385"
+    },
+    {
+      "path": "train-audio/1540895_deg5/first-seen-X.json",
+      "sha256": "628d254f4fb20800f286c485ddbc165fd32ab6c5f8e491e3aa6c0a91a2083284"
+    },
+    {
+      "path": "train-audio/1540895_deg5/receipt.json",
+      "sha256": "715ff09090c7de5088cbee292b6f428bde7e6407b1b10f71021f5dd92def8ec3"
+    },
+    {
+      "path": "train-audio/1540895_deg6/first-seen-C.json",
+      "sha256": "ca5ad5737e5e3a6f669ce8c1bc9fd4db5549be488dfdded5ca80bd468bc89740"
+    },
+    {
+      "path": "train-audio/1540895_deg6/first-seen-X.json",
+      "sha256": "51abfc51b448ae4579b1f89a18c38ba4f3a6acf45229568594d82a5f02759d9e"
+    },
+    {
+      "path": "train-audio/1540895_deg6/receipt.json",
+      "sha256": "9c9d897d4a9958ece47fbadab90a40dbdce05d5a90a5eea4bee937136be7f964"
+    },
+    {
+      "path": "train-audio/1540895_deg7/first-seen-C.json",
+      "sha256": "264ef9cb29ae6f80b60e222c6969ed2815af5988b78fdd8601d1b9be27625e99"
+    },
+    {
+      "path": "train-audio/1540895_deg7/first-seen-X.json",
+      "sha256": "a0fb4f3f718dceb115c46800713fd37304d6dbd778e35363ff353aa92e6b09ee"
+    },
+    {
+      "path": "train-audio/1540895_deg7/receipt.json",
+      "sha256": "184097d55b1605a8d2d47f6b3927bc5700a80e0c0664107a9d6309d8c71a325e"
+    },
+    {
+      "path": "train-audio/1541073_deg1/first-seen-C.json",
+      "sha256": "6c131cf0b57d3a65814227ff1d9ff66fcc21e8a51062b67cffb5f7cfd29e2b5e"
+    },
+    {
+      "path": "train-audio/1541073_deg1/first-seen-X.json",
+      "sha256": "da20ea8efc016e709a54651091785d43f4e13d8b1df6e385ae0f3184054072c7"
+    },
+    {
+      "path": "train-audio/1541073_deg1/receipt.json",
+      "sha256": "b90fca7d4c6d70f6fb5fe9a15a8443de805be80480445852148fecf54a9f4232"
+    },
+    {
+      "path": "train-audio/1541073_deg2/first-seen-C.json",
+      "sha256": "9829356a3cb9f9c59dcd7edcdf1c545d0a7e655ba13994459463fe8737e19d0e"
+    },
+    {
+      "path": "train-audio/1541073_deg2/first-seen-X.json",
+      "sha256": "174feb36fa8adfbc5ffc437386e97725b979806a46874f192d5e410a41e27b50"
+    },
+    {
+      "path": "train-audio/1541073_deg2/receipt.json",
+      "sha256": "acf59e402857a29ef7a2401d992aba474368a5ecb7611602d92bda3ebe0d57ba"
+    },
+    {
+      "path": "train-audio/1541073_deg3/first-seen-C.json",
+      "sha256": "e5b8cfae553923912a565abc395c6c92bfc1d0e8d0d45af867c76aacba4910ac"
+    },
+    {
+      "path": "train-audio/1541073_deg3/first-seen-X.json",
+      "sha256": "326b6dd89f56d1ea10e985f5f7406183fb7299de4b25fdf795b429b88acc79ee"
+    },
+    {
+      "path": "train-audio/1541073_deg3/receipt.json",
+      "sha256": "aa78ba2fcb0d510ed6435a9712c9c9a91d388974f23b1ce8604a8c901d29316c"
+    },
+    {
+      "path": "train-audio/1541073_deg4/first-seen-C.json",
+      "sha256": "3631bbc9b7d55a08eb5835f9b39293066b01cf2f02b308afb53e67847913bce4"
+    },
+    {
+      "path": "train-audio/1541073_deg4/first-seen-X.json",
+      "sha256": "a360fd52605046722e6f09c52bebabeb6dfd1b98c35021b0fc1ff8ad60de6519"
+    },
+    {
+      "path": "train-audio/1541073_deg4/receipt.json",
+      "sha256": "dd80fe377c2b42bc3c76108630fbd6197283d0ec36bac041f95c2335101fc3fe"
+    },
+    {
+      "path": "train-audio/1541073_deg5/first-seen-C.json",
+      "sha256": "481dc40c00c97b42e6712987f743ef415cc93cebc9a04d46d14fee58540c54c6"
+    },
+    {
+      "path": "train-audio/1541073_deg5/first-seen-X.json",
+      "sha256": "2916f406a1acd1075f292929875ab9104fa046177c59682f6de6be7051ff8639"
+    },
+    {
+      "path": "train-audio/1541073_deg5/receipt.json",
+      "sha256": "52175a5cc86a4c910bebe27766c0243e6c07763415fe8bf77f1607d040733f89"
+    },
+    {
+      "path": "train-audio/1541073_deg6/first-seen-C.json",
+      "sha256": "18748242d98d4acb23c8508b826881e8da6ced9be695a7697bf953fe297dcbc0"
+    },
+    {
+      "path": "train-audio/1541073_deg6/first-seen-X.json",
+      "sha256": "1f12d19d6c5b77879542c0588de59fc3aa0b3573f40be7aa508d28a528c9e46c"
+    },
+    {
+      "path": "train-audio/1541073_deg6/receipt.json",
+      "sha256": "37b64a4e6613fb5879b8d47ddccc750df1df817e2c14a37b85f01e41ded28d71"
+    },
+    {
+      "path": "train-audio/1541073_deg7/first-seen-C.json",
+      "sha256": "7b394f1715469e2feeceec5f494cf9b9308ac59dfa248a94e1ca2d6dd8fa1289"
+    },
+    {
+      "path": "train-audio/1541073_deg7/first-seen-X.json",
+      "sha256": "894e42e4d1e2ea8d9b3fe07c340713572816af6341e7e5d3b93a67d1a3592b5e"
+    },
+    {
+      "path": "train-audio/1541073_deg7/receipt.json",
+      "sha256": "8b04d72e092c624a0d01136a7403e746472bb4fa87d6f7d084c8b93521b204c1"
+    },
+    {
+      "path": "train-audio/1572511_deg1/first-seen-C.json",
+      "sha256": "d8049de46952d1c8164a67d5c1cda3706077ca65abbe3a4c422094165c79882e"
+    },
+    {
+      "path": "train-audio/1572511_deg1/first-seen-X.json",
+      "sha256": "f3c9f31474c8951a4d98001e0556f2c572b36d83a2c036bd9a9a2e5e233b1183"
+    },
+    {
+      "path": "train-audio/1572511_deg1/receipt.json",
+      "sha256": "c332502f0bcba6861ce255a3ee9ba9eb8b0e929e9301d26e7c1bf6ac570207ab"
+    },
+    {
+      "path": "train-audio/1572511_deg2/first-seen-C.json",
+      "sha256": "d76302b28bbe5df14c0c1e32cb1923d1d7bbddb5125f5cb1e51b5d934407c71a"
+    },
+    {
+      "path": "train-audio/1572511_deg2/first-seen-X.json",
+      "sha256": "f0ba7120b8565144dbcb31b7769be0080cc3c181f48eeb403506b6e0417df89b"
+    },
+    {
+      "path": "train-audio/1572511_deg2/receipt.json",
+      "sha256": "c2d12eb1a4fbbe9654e73b36c2c4d36f7ad20393533e17799bf1fa20cb89be0c"
+    },
+    {
+      "path": "train-audio/1572511_deg3/first-seen-C.json",
+      "sha256": "3bccdcb9dcd937940d1418dd05f7430927144140918885e60ce1c4c6c07f210b"
+    },
+    {
+      "path": "train-audio/1572511_deg3/first-seen-X.json",
+      "sha256": "095226320d122ed5a575d0092ebe1abe78b1bfd1653d94bc83cc629798d34a9f"
+    },
+    {
+      "path": "train-audio/1572511_deg3/receipt.json",
+      "sha256": "e7d735c64cb033bfadd263e658b372440034a7966b6ba5375c250ea670e22f0b"
+    },
+    {
+      "path": "train-audio/1572511_deg4/first-seen-C.json",
+      "sha256": "9892a15e747801943faa587bfb0c2b3a02732fad663153a5506c4f2038ece47f"
+    },
+    {
+      "path": "train-audio/1572511_deg4/first-seen-X.json",
+      "sha256": "a0aa7181b8f9205463cb74406536cf90af1a5828250e786847f184cfe7f43b97"
+    },
+    {
+      "path": "train-audio/1572511_deg4/receipt.json",
+      "sha256": "aee584defa9720560995858402ee344b30b0d0c3f8ab5bb350222079d815d0cb"
+    },
+    {
+      "path": "train-audio/1572511_deg5/first-seen-C.json",
+      "sha256": "3082560b07946a9a0e28e8c3570a5f536a6219c829015763d5cc7a366658c7fc"
+    },
+    {
+      "path": "train-audio/1572511_deg5/first-seen-X.json",
+      "sha256": "2e1f27d9fa6083ea7239a805164ca0170d85b316e74e04bfd3637b711d0b2ab4"
+    },
+    {
+      "path": "train-audio/1572511_deg5/receipt.json",
+      "sha256": "0ae7e97528c6bb6e6f7e24a7d1cd4e1f8e29343e170dd3e1b48a9161c2db1786"
+    },
+    {
+      "path": "train-audio/1572511_deg6/first-seen-C.json",
+      "sha256": "afd0a7a658cacf92b2e4a6d7680bc749accea4adf9696f6b04f04c0269dee49b"
+    },
+    {
+      "path": "train-audio/1572511_deg6/first-seen-X.json",
+      "sha256": "206fa4cbc3fde5c7166e469cada7801f3ac1a50560c721aad0d657c32a937cac"
+    },
+    {
+      "path": "train-audio/1572511_deg6/receipt.json",
+      "sha256": "00d41a479428891849e3dc3bb26f860f1f7f4b8054b8734dcd79977a1cad8edf"
+    },
+    {
+      "path": "train-audio/1572511_deg7/first-seen-C.json",
+      "sha256": "cb0ddd4393fc6d35dd2e4369bde0f71e3d447d5120cb0be62c1f13fd2b15346c"
+    },
+    {
+      "path": "train-audio/1572511_deg7/first-seen-X.json",
+      "sha256": "34e6673db2e10c305556735a59a529fc06287e1d2b8940a6ce785d42e7662cd8"
+    },
+    {
+      "path": "train-audio/1572511_deg7/receipt.json",
+      "sha256": "ceba26cd729a0fdb29bb34eb819489ec6fbfb675bb5932e55dbac390d03dbf6d"
+    },
+    {
+      "path": "train-audio/1653167_deg1/first-seen-C.json",
+      "sha256": "725226027611e7ae3a629dd7562f2cc49c78ae0535a38020480c752e6472ff60"
+    },
+    {
+      "path": "train-audio/1653167_deg1/first-seen-X.json",
+      "sha256": "ea870b7b68b22575537d03fa995e9d7ef87e964c085fa86ae0dcbdb2c68c7463"
+    },
+    {
+      "path": "train-audio/1653167_deg1/receipt.json",
+      "sha256": "945069bf5204f084cd9cc52aa7b6bd759f80bc74fbce6ae5b43ff0b1d138735d"
+    },
+    {
+      "path": "train-audio/1653167_deg2/first-seen-C.json",
+      "sha256": "237a4a2843b0251ef76261268b1ae12b96fa66addc0ae256c510944288f69293"
+    },
+    {
+      "path": "train-audio/1653167_deg2/first-seen-X.json",
+      "sha256": "6be05aa8dbe56a55874354687fd0dee05af5e9c46cb5d3eab82bcabe1cbbb79e"
+    },
+    {
+      "path": "train-audio/1653167_deg2/receipt.json",
+      "sha256": "16248920b43101207bb449b1f1bf7c32487461c4e58af4bf9a6d7e2b60d36d60"
+    },
+    {
+      "path": "train-audio/1653167_deg3/first-seen-C.json",
+      "sha256": "5bbdb6138640c578f015ce29a167ee3cdf8f9195f56f26e0293d3a5a17f9b520"
+    },
+    {
+      "path": "train-audio/1653167_deg3/first-seen-X.json",
+      "sha256": "faefe61f66147a2a1501796c2bda8484303af4098468753bfa4356e5830fbc51"
+    },
+    {
+      "path": "train-audio/1653167_deg3/receipt.json",
+      "sha256": "37835f8e4c9f9f1215fb24bb1b17cb9978929485e4552a425b60cd512fc6c81f"
+    },
+    {
+      "path": "train-audio/1653167_deg4/first-seen-C.json",
+      "sha256": "35f924dfd638755aad522ebc7cd1c9ea72cb0466aea016aee770554d8677129e"
+    },
+    {
+      "path": "train-audio/1653167_deg4/first-seen-X.json",
+      "sha256": "2188de5cccf9d53fc3cf66d10923de13f7441a5068c9907b531971808b3f0e92"
+    },
+    {
+      "path": "train-audio/1653167_deg4/receipt.json",
+      "sha256": "25a859aed39702aaef8ea4086dd4d4b59d101e584dafc880247a9d4b12dc04cc"
+    },
+    {
+      "path": "train-audio/1653167_deg5/first-seen-C.json",
+      "sha256": "76519392310f1e182bc3a6cdb0e544716532c09ec74cf3f3cf3275a0217b7af2"
+    },
+    {
+      "path": "train-audio/1653167_deg5/first-seen-X.json",
+      "sha256": "7ccb581822d44afba7ad97c4f214b83127f34964071aa629adebdba5a4d224e2"
+    },
+    {
+      "path": "train-audio/1653167_deg5/receipt.json",
+      "sha256": "ea2378069597517516f6145ad611e9b744ffcb09c6ba6ed3e946258ff9c7f039"
+    },
+    {
+      "path": "train-audio/1653167_deg6/first-seen-C.json",
+      "sha256": "9586437e99ec48d91531ba8ceb67557d1b13c2f1c161c4e79aeeacbb3e32165d"
+    },
+    {
+      "path": "train-audio/1653167_deg6/first-seen-X.json",
+      "sha256": "7fea3a2182536ef31062c74dda42192eecac8a1317b5a61e37f3525f350e0c12"
+    },
+    {
+      "path": "train-audio/1653167_deg6/receipt.json",
+      "sha256": "55915cfbef599dac4644de7958edf141a77e4a5540b05c0db6136cc3d0aa5a68"
+    },
+    {
+      "path": "train-audio/1653167_deg7/first-seen-C.json",
+      "sha256": "31fe868ef532790396e4274236470742d151b24972e559af87f9aa5c91824756"
+    },
+    {
+      "path": "train-audio/1653167_deg7/first-seen-X.json",
+      "sha256": "82dd82187e169de4ae1b100f4a5f2e92d212fdbbfd7fa7cb775b02cc5e2cbcd1"
+    },
+    {
+      "path": "train-audio/1653167_deg7/receipt.json",
+      "sha256": "32ce31f99320825cf19c1db416281d8fe2de4cc69077f0ad82bfa91e838eccdb"
+    },
+    {
+      "path": "train-audio/1653946_deg1/first-seen-C.json",
+      "sha256": "95cfbd451baf19fff22adc6523d2850e7ff2527c375e5297951d7b691c7de10c"
+    },
+    {
+      "path": "train-audio/1653946_deg1/first-seen-X.json",
+      "sha256": "97d1a2f7b1b72361d66d2fac06e813bd591f1ecaf787cf246531ba960d1a729f"
+    },
+    {
+      "path": "train-audio/1653946_deg1/receipt.json",
+      "sha256": "a9d51b4841c4567a062eebb6ee122a41ab695813a28e0c0c2570acf2f5f121a3"
+    },
+    {
+      "path": "train-audio/1653946_deg2/first-seen-C.json",
+      "sha256": "e4cbd097906c89bf767628561b45b9724103b7be11e80850331d7db670683edd"
+    },
+    {
+      "path": "train-audio/1653946_deg2/first-seen-X.json",
+      "sha256": "8f79c8bdf79d30ef93c14765546681c19f8e41ee5040f77a1019be41508a35e9"
+    },
+    {
+      "path": "train-audio/1653946_deg2/receipt.json",
+      "sha256": "dba8e4b1d2a7a8660f5aaf94df8708847940d09982ef401da210f0e3fab80fe1"
+    },
+    {
+      "path": "train-audio/1653946_deg3/first-seen-C.json",
+      "sha256": "5bac0dc3c83e8edd0a4f41fe55471a313b2aa8e2166f7702bad6f8644ae9c2a8"
+    },
+    {
+      "path": "train-audio/1653946_deg3/first-seen-X.json",
+      "sha256": "8cddd1678c8113b88eba80a8234747df257c86cdf802a665340678f2bb10a075"
+    },
+    {
+      "path": "train-audio/1653946_deg3/receipt.json",
+      "sha256": "1ed9a8b1fadc5ff27952d87f83a92494dac4f131c8d7604972b4732a4705b498"
+    },
+    {
+      "path": "train-audio/1653946_deg4/first-seen-C.json",
+      "sha256": "d6a0f3575412c80c87d04366a96a75ef9eed3a81fc30ec03b8a195f41091f610"
+    },
+    {
+      "path": "train-audio/1653946_deg4/first-seen-X.json",
+      "sha256": "416646380fe2231c54a2d14dbf3e32f846986df41a009742a22eb37a6d9d4111"
+    },
+    {
+      "path": "train-audio/1653946_deg4/receipt.json",
+      "sha256": "6e2f8e513809c6812c03c19ed2c721bd45d354e5b81aae1c799b0387562c6293"
+    },
+    {
+      "path": "train-audio/1653946_deg5/first-seen-C.json",
+      "sha256": "bfa212cbf1843defbdc9120caee7851a57f83168747dde4c4628d0648720ae07"
+    },
+    {
+      "path": "train-audio/1653946_deg5/first-seen-X.json",
+      "sha256": "406fe90723b0bf40b9e7904cba14153f0ee1c7a8433942c1e54fd22898151a6f"
+    },
+    {
+      "path": "train-audio/1653946_deg5/receipt.json",
+      "sha256": "6926876627c867b29f6313df2c16a0923032ae24b100c69e5efaeb430c28f2cf"
+    },
+    {
+      "path": "train-audio/1653946_deg6/first-seen-C.json",
+      "sha256": "177d9b602d1c92c2b052f38e2ec6551b2287426d01f9198efea134c2649ca93a"
+    },
+    {
+      "path": "train-audio/1653946_deg6/first-seen-X.json",
+      "sha256": "796138c7c8482f194d36f5de0f1eec086b25e85c1fbd06adf05349a032686e99"
+    },
+    {
+      "path": "train-audio/1653946_deg6/receipt.json",
+      "sha256": "5b4786c39407ab46ccc8076f67a07d9cc7cc7ff1d3eeec9be42733d3b9f8f5ce"
+    },
+    {
+      "path": "train-audio/1653946_deg7/first-seen-C.json",
+      "sha256": "2755adea786ae4e64033329549c92755c4831a83d23f403592e4c164988744ed"
+    },
+    {
+      "path": "train-audio/1653946_deg7/first-seen-X.json",
+      "sha256": "c996be67504255a33abbca17b7ee28b8d2e24f6fa030b140adfbe38ba4ef209d"
+    },
+    {
+      "path": "train-audio/1653946_deg7/receipt.json",
+      "sha256": "a55744bcaf70675e83eba4a3013210911694b81be02f36356f799a8a8555cd22"
+    },
+    {
+      "path": "train-audio/1747282_deg1/first-seen-C.json",
+      "sha256": "3712d620a789837e00fca1db2b4e93891444310a292c6eb7f6fde9321702ab98"
+    },
+    {
+      "path": "train-audio/1747282_deg1/first-seen-X.json",
+      "sha256": "104a850dd00b47190ad99d928df1c8bd2149b5844ce48b8017471f01f5d6f2ec"
+    },
+    {
+      "path": "train-audio/1747282_deg1/receipt.json",
+      "sha256": "405b50d5a7dc556ecc956115c2dee29c4d61982a90e17546f3987305116198d2"
+    },
+    {
+      "path": "train-audio/1747282_deg2/first-seen-C.json",
+      "sha256": "fc5538d94807aeb224532105471a5653df85f84909e8f975274b1a9027ac3963"
+    },
+    {
+      "path": "train-audio/1747282_deg2/first-seen-X.json",
+      "sha256": "ebc6218b97eb15be722c7e8684fead7fc4e78c36a2c446072932f0806ae4edb8"
+    },
+    {
+      "path": "train-audio/1747282_deg2/receipt.json",
+      "sha256": "402ad1103b2c856bddeeeea07b702db4812515e666f2e77da2d30c9fffe9809f"
+    },
+    {
+      "path": "train-audio/1747282_deg3/first-seen-C.json",
+      "sha256": "4f37eeebe69471185a40e7161e4b57d966953be8a322443eb2ea5ea3db092790"
+    },
+    {
+      "path": "train-audio/1747282_deg3/first-seen-X.json",
+      "sha256": "98db742e089c2558784ca9eb934ef2881abf3f1580d80b54c87afb830201ee75"
+    },
+    {
+      "path": "train-audio/1747282_deg3/receipt.json",
+      "sha256": "6e039a2fe5ef67fde4d0bdf5b60b900b3361285283d1bc86cbc60973702e59d7"
+    },
+    {
+      "path": "train-audio/1747282_deg4/first-seen-C.json",
+      "sha256": "64f2172cc53e6ba02e715e1d2c5b532bc6d69b32c7008bb4854905872f259890"
+    },
+    {
+      "path": "train-audio/1747282_deg4/first-seen-X.json",
+      "sha256": "ab330dc03c9a3faf6126d43b8871d1f9055f09e6f1e7c2d11056d02ab29d188f"
+    },
+    {
+      "path": "train-audio/1747282_deg4/receipt.json",
+      "sha256": "3ea24d2c3946d8a275205363f2fc4ee0f491969ee8f7acca7f5421ee5999c58a"
+    },
+    {
+      "path": "train-audio/1747282_deg5/first-seen-C.json",
+      "sha256": "0073097cfe3a6b143de8ce01702d7e4378f64cf5a4ab8dddc9cc4f9d8330e9cc"
+    },
+    {
+      "path": "train-audio/1747282_deg5/first-seen-X.json",
+      "sha256": "c1bfb84a362ae0d98ef6763fceccd56284e482235154e073f254e6fd5515860a"
+    },
+    {
+      "path": "train-audio/1747282_deg5/receipt.json",
+      "sha256": "4a8877e61e2a93a99eeddbb881fd461c35c0bc20efb07f0ed61dd5e9d61142db"
+    },
+    {
+      "path": "train-audio/1747282_deg6/first-seen-C.json",
+      "sha256": "9119a35bb5e0bb4a95821ef4f89f149ba0051ae7dd87793de705b739e2fb69f6"
+    },
+    {
+      "path": "train-audio/1747282_deg6/first-seen-X.json",
+      "sha256": "aaaa33a7d2bbde3d5d66d4f65fff40f84aa66ea7bc8ce22f929fd5b1eda154ac"
+    },
+    {
+      "path": "train-audio/1747282_deg6/receipt.json",
+      "sha256": "b4242aa756703b51df171724f47362deda9208a36032ccfa6e4679129c655e19"
+    },
+    {
+      "path": "train-audio/1747282_deg7/first-seen-C.json",
+      "sha256": "4fad59bf12808fe32c2a209f8a80decb4a4026e429a01336c1ecfd8aca6c714d"
+    },
+    {
+      "path": "train-audio/1747282_deg7/first-seen-X.json",
+      "sha256": "f777ca68be5116480668abc909e157ad5b85d898a3f07cf02596d13e8d77cfcb"
+    },
+    {
+      "path": "train-audio/1747282_deg7/receipt.json",
+      "sha256": "915bfbdef8b9291c28e75c18b1a796127b3df6ce0d24c6784afdc7606d691bf1"
+    },
+    {
+      "path": "train-audio/1747654_deg1/first-seen-C.json",
+      "sha256": "a21a52bb8bb3bc84af83421adaf47936d08f33a51e8f8d4a952ebabf4227278e"
+    },
+    {
+      "path": "train-audio/1747654_deg1/first-seen-X.json",
+      "sha256": "428d0bfdf4f430ea3b5629253ba92123385998049b0a52e672e2da67fd145b4e"
+    },
+    {
+      "path": "train-audio/1747654_deg1/receipt.json",
+      "sha256": "f6e928f027238a4721f7a9f983895f666fddeffb186834b111d51a63e9386c9e"
+    },
+    {
+      "path": "train-audio/1747654_deg2/first-seen-C.json",
+      "sha256": "fa03991dbc04ec16200eaac60ee38c69fea2be239a5af6607964026f061beced"
+    },
+    {
+      "path": "train-audio/1747654_deg2/first-seen-X.json",
+      "sha256": "6ea2b9e091e8099a17aa1995b88760eda4f66c677b0bb531473e3375fd47eb9e"
+    },
+    {
+      "path": "train-audio/1747654_deg2/receipt.json",
+      "sha256": "bee8c967ab37006a39a65ef34a4fe13e07327d07b3f5a62f536b698738049132"
+    },
+    {
+      "path": "train-audio/1747654_deg3/first-seen-C.json",
+      "sha256": "433f3c7191995425333f7b9a97508b8421534a7889d8f67136759bbd987d50c4"
+    },
+    {
+      "path": "train-audio/1747654_deg3/first-seen-X.json",
+      "sha256": "34ca8dddf533e6585ef43544a640f25355deae1a7c9b41fb24d2dfe9cb7bfe35"
+    },
+    {
+      "path": "train-audio/1747654_deg3/receipt.json",
+      "sha256": "260fc121b3a2981cd52e87073fa1125126ef4b8f5ef8e1511649e20b7a4e0cd8"
+    },
+    {
+      "path": "train-audio/1747654_deg4/first-seen-C.json",
+      "sha256": "ef95ab592092c7ac14f49326ba49a140a9e8021e1432af64639cd5e65dc48ea6"
+    },
+    {
+      "path": "train-audio/1747654_deg4/first-seen-X.json",
+      "sha256": "47edd679b02fee0105cd093a59a5cf1915aa596131aa554e384a28bee1569ae9"
+    },
+    {
+      "path": "train-audio/1747654_deg4/receipt.json",
+      "sha256": "100285ace70a8e08e5330931b2268e04742a742c2d96a47d1efbcedba5a6d06d"
+    },
+    {
+      "path": "train-audio/1747654_deg5/first-seen-C.json",
+      "sha256": "b5577f6c0b17c89d4c482347a7ed9b03fc7a2d03fe12d7ffa4b83b73701f75ea"
+    },
+    {
+      "path": "train-audio/1747654_deg5/first-seen-X.json",
+      "sha256": "f6f7ac8b52defb77ebc49f8e65116b924799d5c5853937055eecd4247bf05a5a"
+    },
+    {
+      "path": "train-audio/1747654_deg5/receipt.json",
+      "sha256": "3666e7eb7bcf39a5ecf063144f890b1c67e2e2a1b57eba118158b35136d70f22"
+    },
+    {
+      "path": "train-audio/1747654_deg6/first-seen-C.json",
+      "sha256": "d3acf181580d8450ac07bbdff1e680108e136d0ecc7f95f288c4bd4a1d51d569"
+    },
+    {
+      "path": "train-audio/1747654_deg6/first-seen-X.json",
+      "sha256": "dc365dca71f4c0df19708902951f47f40b15ddae8092cef683ae0566747385dc"
+    },
+    {
+      "path": "train-audio/1747654_deg6/receipt.json",
+      "sha256": "e5bf0b79131939f119cd77c480a23b48eee199dfaacce7c53e30ad639e323f3e"
+    },
+    {
+      "path": "train-audio/1747654_deg7/first-seen-C.json",
+      "sha256": "b88314b3074732bc0e27f2fc6b01e760dfe7df9d1c534e6797ae40865f56ccf5"
+    },
+    {
+      "path": "train-audio/1747654_deg7/first-seen-X.json",
+      "sha256": "8237375ddf2910c39d8653f7f31c66407eee694da7a673f114737d91694702d2"
+    },
+    {
+      "path": "train-audio/1747654_deg7/receipt.json",
+      "sha256": "ceb31db8152fddaf1997a7fb63c1c3427f3e1d2cf09de6047ed34ce203860736"
+    },
+    {
+      "path": "train-audio/1761783_deg1/first-seen-C.json",
+      "sha256": "41379a08a53dcb06d9228f968a0c9e0c8a40a53c90d361d34299a07873c7670c"
+    },
+    {
+      "path": "train-audio/1761783_deg1/first-seen-X.json",
+      "sha256": "721be11ecc42475c0d08f4df912c84c6a77a5d326c7635f9b5ccdedf07b520b5"
+    },
+    {
+      "path": "train-audio/1761783_deg1/receipt.json",
+      "sha256": "41edb977ad57b0d2413ffcfbe8a951471654d17cb80c7642da6d8ee222e92ec0"
+    },
+    {
+      "path": "train-audio/1761783_deg2/first-seen-C.json",
+      "sha256": "2298830373ee12b0180f904f022d6940fd85ddc51b3c90ed41b67d8f8db011cb"
+    },
+    {
+      "path": "train-audio/1761783_deg2/first-seen-X.json",
+      "sha256": "1c8b299b3aa014e935045bd27980dedc21a2f1ad6006a4300959050f64fbf991"
+    },
+    {
+      "path": "train-audio/1761783_deg2/receipt.json",
+      "sha256": "665d40cf5fd6f9fbb54096d8121c55361ed9ba704c488416717fc9e8d240ab09"
+    },
+    {
+      "path": "train-audio/1761783_deg3/first-seen-C.json",
+      "sha256": "f548a4a32e49730e41d34888434d7c45f6e51e35e8177e33c3f7b20d99b8cd46"
+    },
+    {
+      "path": "train-audio/1761783_deg3/first-seen-X.json",
+      "sha256": "9498aa7e4b89536faf56fe18840f58026b0cbd30c5c06c37e5cb01d679dc0b3f"
+    },
+    {
+      "path": "train-audio/1761783_deg3/receipt.json",
+      "sha256": "f6cc39d03ff42dc24a0848ae599fb2f400e94b81ee700a41f8b7ae9fe6c7c439"
+    },
+    {
+      "path": "train-audio/1761783_deg4/first-seen-C.json",
+      "sha256": "70961361a4cd9c4598b8319a7cb9f92a5011382f6b15c10e1875c0aad0030f23"
+    },
+    {
+      "path": "train-audio/1761783_deg4/first-seen-X.json",
+      "sha256": "5bbc5070a3a6d0c37cbcf89f21dcead26716b40d4ac6a83e4ecfc00ea55b0f59"
+    },
+    {
+      "path": "train-audio/1761783_deg4/receipt.json",
+      "sha256": "27ce5f6458ced9f578db389e5639d92f23b6a96329300eeab0a6b3639359e1d3"
+    },
+    {
+      "path": "train-audio/1761783_deg5/first-seen-C.json",
+      "sha256": "b93f6631e38346867d2ad17fd2f33ab7314feb29fe6a1d762158a96a2fd81ee9"
+    },
+    {
+      "path": "train-audio/1761783_deg5/first-seen-X.json",
+      "sha256": "bfc178e91805957457f928a261cd03d2da04622c8925df31b4e5102f7536c428"
+    },
+    {
+      "path": "train-audio/1761783_deg5/receipt.json",
+      "sha256": "377a714db8284197757952e6e3537e94790225fdfa976ef7f0df85443fb092f0"
+    },
+    {
+      "path": "train-audio/1761783_deg6/first-seen-C.json",
+      "sha256": "34294fb35b583688ed01fac966d12106302baa2cb7f4ca45a9b4bd80edb8103b"
+    },
+    {
+      "path": "train-audio/1761783_deg6/first-seen-X.json",
+      "sha256": "911e0a6c775cbbf2478104795315b18fb82810e61bfc6c569d8f797dd56e15a6"
+    },
+    {
+      "path": "train-audio/1761783_deg6/receipt.json",
+      "sha256": "45c6cf55e64780a25237ad6dbaec03d9115824e24bd0dd313b9c107a79d2f5d4"
+    },
+    {
+      "path": "train-audio/1761783_deg7/first-seen-C.json",
+      "sha256": "ffbb9a28f8d82ed985f2451dfd0a33517d332df6147e4479ea9ec5e49212a051"
+    },
+    {
+      "path": "train-audio/1761783_deg7/first-seen-X.json",
+      "sha256": "1cb754600ee3f572b01e5da6f4bc0d62de3707b817404bea3925f44daa079cdc"
+    },
+    {
+      "path": "train-audio/1761783_deg7/receipt.json",
+      "sha256": "9a35125418f80beea84385e9e97cd8176e15cdd88a8654a2191d9bdd6ad4cce8"
+    },
+    {
+      "path": "train-audio/1802707_deg1/first-seen-C.json",
+      "sha256": "db654b5ae12ac8f33e7e6c448d09c626846091a8345b4388f8f10a2e6613e277"
+    },
+    {
+      "path": "train-audio/1802707_deg1/first-seen-X.json",
+      "sha256": "181839174f7c087eec6838edfa9d83d2d9b16440ac38a2557b63f30b5cc3d313"
+    },
+    {
+      "path": "train-audio/1802707_deg1/receipt.json",
+      "sha256": "cc19be2d3ff420b5f3e5cb0437cdb9b6d05c96214bb43f9084ca07eda2e91f96"
+    },
+    {
+      "path": "train-audio/1802707_deg2/first-seen-C.json",
+      "sha256": "0e2d40460cc29a3fccddf602eacf02e4da90416d574979bd51d7c61c3004fb9c"
+    },
+    {
+      "path": "train-audio/1802707_deg2/first-seen-X.json",
+      "sha256": "903b845ec75029dc8cef6935fcff72eb527545bbf3df1b17c5437ad9f85893b1"
+    },
+    {
+      "path": "train-audio/1802707_deg2/receipt.json",
+      "sha256": "aeaf1d3989f5c128aa21e022a4301812242e5b7a0101df7a0e251ad12f4d86b0"
+    },
+    {
+      "path": "train-audio/1802707_deg3/first-seen-C.json",
+      "sha256": "522990e946c32a539107686a43e2cbec43ade84e31fde8b81cc405756feb83aa"
+    },
+    {
+      "path": "train-audio/1802707_deg3/first-seen-X.json",
+      "sha256": "c86e067837d39431700adcdf722f507f6d8854d93a19019be51f9367843dd75d"
+    },
+    {
+      "path": "train-audio/1802707_deg3/receipt.json",
+      "sha256": "c0e3bb26291cf282a840ff3314ad8faf6019b17426258c7e204514dbd48226e8"
+    },
+    {
+      "path": "train-audio/1802707_deg4/first-seen-C.json",
+      "sha256": "197ac44c505845afe0e55cb9ddcc90f2e9667ed72512e696268b99158e6395c4"
+    },
+    {
+      "path": "train-audio/1802707_deg4/first-seen-X.json",
+      "sha256": "92f82222ac55dd6ad7493274da7f4d2c8b35d1d8f80b49ee923bd13a9bb2bc5a"
+    },
+    {
+      "path": "train-audio/1802707_deg4/receipt.json",
+      "sha256": "485fdbf536d441e1037376b4d557ede014855b4e777b08412ca4a2e972ba8ee4"
+    },
+    {
+      "path": "train-audio/1802707_deg5/first-seen-C.json",
+      "sha256": "01a3d9051e77957965f4132de0377b597c8c3d5208e32fe375a7d900eee915de"
+    },
+    {
+      "path": "train-audio/1802707_deg5/first-seen-X.json",
+      "sha256": "cef1f9ccfa6cc97a91085717dc5db08d2e439bf246ca3badc82be0732cdaf386"
+    },
+    {
+      "path": "train-audio/1802707_deg5/receipt.json",
+      "sha256": "c21d9c2647098727ae468b2198ae6af2facd805c603f24a875f8f9de1950a0f2"
+    },
+    {
+      "path": "train-audio/1802707_deg6/first-seen-C.json",
+      "sha256": "5e47db751d0c28805235edbc17d0f814e53809b7ca48c42f8f91e1009a281382"
+    },
+    {
+      "path": "train-audio/1802707_deg6/first-seen-X.json",
+      "sha256": "3f9da0fbbb38fe13d73ff34f33412e970565249673b4642f92f770f6f1183933"
+    },
+    {
+      "path": "train-audio/1802707_deg6/receipt.json",
+      "sha256": "af93ae7da7e084ab142ab5b9902bae90cfcdc709e4f3cf479b585e0fecbb9a52"
+    },
+    {
+      "path": "train-audio/1802707_deg7/first-seen-C.json",
+      "sha256": "f8a9867b22b9260d2f1410bfc61c37503bb35765595923897ed1a6f59b859706"
+    },
+    {
+      "path": "train-audio/1802707_deg7/first-seen-X.json",
+      "sha256": "ba2437559c5765242321eec2af765826435b1964f6a3ae33211f240911f1e93f"
+    },
+    {
+      "path": "train-audio/1802707_deg7/receipt.json",
+      "sha256": "adf8870327ec7ba96d0cb3fc5eddd98140b49ec2ae6ddbfe2583279152486491"
+    },
+    {
+      "path": "train-audio/1941093_deg1/first-seen-C.json",
+      "sha256": "fadb8c54aed2ab80e283a22c7e5178cadff7c39fb8245cab4fd1d6d830657780"
+    },
+    {
+      "path": "train-audio/1941093_deg1/first-seen-X.json",
+      "sha256": "3f8fb0b8cd137181e1ebc57a922250769ab8f406578f83e2eac3159aeb470816"
+    },
+    {
+      "path": "train-audio/1941093_deg1/receipt.json",
+      "sha256": "a6095a0cdcae33b87f62f090795ba1d318c826888a03a1cb604cc811153c1337"
+    },
+    {
+      "path": "train-audio/1941093_deg2/first-seen-C.json",
+      "sha256": "da4fe15394a608e8a6bad3bd9025ff77070809d6dc0f8788ce7bc82cefa61dfc"
+    },
+    {
+      "path": "train-audio/1941093_deg2/first-seen-X.json",
+      "sha256": "ac8f93df80dee43675566fa9819a7a6fcf7795446afc3ef7f961dfc11a37be60"
+    },
+    {
+      "path": "train-audio/1941093_deg2/receipt.json",
+      "sha256": "c10fcdd39924e03e805c21111aff25b662e38e802aaf77e5674b027f26acbb70"
+    },
+    {
+      "path": "train-audio/1941093_deg3/first-seen-C.json",
+      "sha256": "ce97e2bae2826d0fed6858b008497461c476379bd7bf496ef4238fc530ad7c55"
+    },
+    {
+      "path": "train-audio/1941093_deg3/first-seen-X.json",
+      "sha256": "28d6da97071b9f2dc8ee20c531762d4ba0f21a934ba4deb84d6a85e2a09f60e1"
+    },
+    {
+      "path": "train-audio/1941093_deg3/receipt.json",
+      "sha256": "6d35b69151afc72606fb48c363fbdfee03c741d1e4a1f57c67652c0430bc721c"
+    },
+    {
+      "path": "train-audio/1941093_deg4/first-seen-C.json",
+      "sha256": "a22bc2b4a03da90d412b48cdb154cc44a0f2814510aef6bb06c6a52509cfe429"
+    },
+    {
+      "path": "train-audio/1941093_deg4/first-seen-X.json",
+      "sha256": "50b5e5e118aee1d6fa106db25aa2c7e1940eda2ae4aaf3b3754f23e7a3e12bf9"
+    },
+    {
+      "path": "train-audio/1941093_deg4/receipt.json",
+      "sha256": "3caee8a5412fecb447d2db6de264af8881f8103ebb938b2308ae308ac4e0bd55"
+    },
+    {
+      "path": "train-audio/1941093_deg5/first-seen-C.json",
+      "sha256": "842156339f64bb359e9ed960712e357902f0a74a732c1cc7489aadce27e9e39f"
+    },
+    {
+      "path": "train-audio/1941093_deg5/first-seen-X.json",
+      "sha256": "2c245eaf82fab92151e6b9488223bbc50dab27a739bbedb77b8fd577c7982cb6"
+    },
+    {
+      "path": "train-audio/1941093_deg5/receipt.json",
+      "sha256": "8aa9e46a1d2e6ddf501ff4dfa4e425fdca41de1427295852f469a20c8bac4981"
+    },
+    {
+      "path": "train-audio/1941093_deg6/first-seen-C.json",
+      "sha256": "58248290ab92958eb7adc7c6544ed14f1146030b7060a18e7fdcf12e24fe6bb2"
+    },
+    {
+      "path": "train-audio/1941093_deg6/first-seen-X.json",
+      "sha256": "142c6d0d1752f929c2ca695e3f32effbf0a66163b34a38bac80a6b02a9dc70d9"
+    },
+    {
+      "path": "train-audio/1941093_deg6/receipt.json",
+      "sha256": "9e9ac72a737ad39a24cd518c857aa27f7bf72748cb68593a2b53476af9934b54"
+    },
+    {
+      "path": "train-audio/1941093_deg7/first-seen-C.json",
+      "sha256": "bf00e4a792d0047dc1fb3ff9beafa04f10538e6e21a728f207d5f0f06f260948"
+    },
+    {
+      "path": "train-audio/1941093_deg7/first-seen-X.json",
+      "sha256": "67ae7b47754272bf0fe0e37d737647d73e0a04648ade705d4224337396808dc2"
+    },
+    {
+      "path": "train-audio/1941093_deg7/receipt.json",
+      "sha256": "ff2a3cc9b6de51b2d6ab7e31b36b3063876f74f831de2d8f1f6ea38c05612897"
+    },
+    {
+      "path": "train-audio/1941216_deg1/first-seen-C.json",
+      "sha256": "fe9baf3eabe599a30026cb07c54c4aa7e6ee6c39d25f837f2143ffb5a5956521"
+    },
+    {
+      "path": "train-audio/1941216_deg1/first-seen-X.json",
+      "sha256": "6293843959b73f142588148e3eb2c1aad99d692d668ede99c6f115449055f2d8"
+    },
+    {
+      "path": "train-audio/1941216_deg1/receipt.json",
+      "sha256": "8764c7e60272348a4425ab05791b610755165fdc6e261f9df579395e54539af7"
+    },
+    {
+      "path": "train-audio/1941216_deg2/first-seen-C.json",
+      "sha256": "640f724e1d37a98f0c36682968357e82ea623b8c2be8cbebd747f56e07b2f926"
+    },
+    {
+      "path": "train-audio/1941216_deg2/first-seen-X.json",
+      "sha256": "743dfb18f7811a3730b307332d1497d17552fe45c15375bfbd638f542d1cfe66"
+    },
+    {
+      "path": "train-audio/1941216_deg2/receipt.json",
+      "sha256": "7128ccd356d8ae00e1b9d63cf3be86a31907b9550e25285b276aac5145ae33cf"
+    },
+    {
+      "path": "train-audio/1941216_deg3/first-seen-C.json",
+      "sha256": "1d39efceab1f163a7e935666494591cd458154a38c4654bea380b4820474c17c"
+    },
+    {
+      "path": "train-audio/1941216_deg3/first-seen-X.json",
+      "sha256": "eeb29491093ca8453ebfedf4e8eb26be17ff2c28f79c26714149e134f1ddbddb"
+    },
+    {
+      "path": "train-audio/1941216_deg3/receipt.json",
+      "sha256": "898bb5cd35769b03006956f36f1307178e7b92d40d984b8dde148fa1ebc40bcd"
+    },
+    {
+      "path": "train-audio/1941216_deg4/first-seen-C.json",
+      "sha256": "63dcf94d0a5fa172aa81dc12f9080d1499e3336b48d5056a4fe441a4804e42ea"
+    },
+    {
+      "path": "train-audio/1941216_deg4/first-seen-X.json",
+      "sha256": "aa8a899851cfe0f431f0f593bc7a52be09a3ae4ce861f06f58c6489ddf71be01"
+    },
+    {
+      "path": "train-audio/1941216_deg4/receipt.json",
+      "sha256": "2b4faf27d10504b7eb382064a6f7f938040621cfac74d1fda829002f94aa753f"
+    },
+    {
+      "path": "train-audio/1941216_deg5/first-seen-C.json",
+      "sha256": "5a64d81f80a92dab0b880bb48e42eb1835199c5519ae28b04c7c68beda561d4f"
+    },
+    {
+      "path": "train-audio/1941216_deg5/first-seen-X.json",
+      "sha256": "9e2b0a461c022e5bdcab18008c25f564d3c98e311306575ee891f3b984678437"
+    },
+    {
+      "path": "train-audio/1941216_deg5/receipt.json",
+      "sha256": "1d41b85793324612e1fa137c5dba3c7bc4c775fc538aded68d879e719472fe96"
+    },
+    {
+      "path": "train-audio/1941216_deg6/first-seen-C.json",
+      "sha256": "3258b21039270122a4b483f6eb0de1ad415314086b175f7bb62259c98ca1a302"
+    },
+    {
+      "path": "train-audio/1941216_deg6/first-seen-X.json",
+      "sha256": "4d8867d440cb5259747c5c6f0f0fe5a82048731d5ddb37351aded7b704477e3e"
+    },
+    {
+      "path": "train-audio/1941216_deg6/receipt.json",
+      "sha256": "4e22918de086f4ad78982ad0cdbdc3a7f6db3758a800c8d7a7a5a4729ddec7d1"
+    },
+    {
+      "path": "train-audio/1941216_deg7/first-seen-C.json",
+      "sha256": "f0712c8bda749264703beb817aef63e9e8f016f616db58388da03ef8b2056a47"
+    },
+    {
+      "path": "train-audio/1941216_deg7/first-seen-X.json",
+      "sha256": "629140f2f4c90e4bc7216ef78a10003d4a6f9661c7d42d422f920326f99b5301"
+    },
+    {
+      "path": "train-audio/1941216_deg7/receipt.json",
+      "sha256": "ef09970929cb61a453d4cde0f8a8dd7745e545ecc928e73abfd8c4b9a7de23b6"
+    },
+    {
+      "path": "train-audio/1997079_deg1/first-seen-C.json",
+      "sha256": "d5c3b1bce203ff370ab104acf477442c38e321b039ad4cc79071dd0937ad74f0"
+    },
+    {
+      "path": "train-audio/1997079_deg1/first-seen-X.json",
+      "sha256": "ebaeedd26c75a4c0198f6d74e4536cef51615f64d5e516e591d9b9058ad838ed"
+    },
+    {
+      "path": "train-audio/1997079_deg1/receipt.json",
+      "sha256": "e9dfdb35bc1f33e2f9d08c6575a8657c3521953bd551308d4caa7040ffc17286"
+    },
+    {
+      "path": "train-audio/1997079_deg2/first-seen-C.json",
+      "sha256": "9083e7906e8518390c5880c3f35cfca4937c3e5cc183109344ce7060d49909d4"
+    },
+    {
+      "path": "train-audio/1997079_deg2/first-seen-X.json",
+      "sha256": "0b3d6f01f11c8513cce8ae004ba2ba9b0174d36439fc641dd6ff96f682dcc042"
+    },
+    {
+      "path": "train-audio/1997079_deg2/receipt.json",
+      "sha256": "8b675ced777dfcd1a5bc351f022d146e6bc4c33b1b1f313f5d5e1ed1fa9b77c6"
+    },
+    {
+      "path": "train-audio/1997079_deg3/first-seen-C.json",
+      "sha256": "fbd80430e920b89ebe66906128a5c8b4aaf97cd3e9be7c7df14747e5c5e000e0"
+    },
+    {
+      "path": "train-audio/1997079_deg3/first-seen-X.json",
+      "sha256": "4036deb99b24749f447e80d25369242488a9e490d0a791610134af7052c65e7e"
+    },
+    {
+      "path": "train-audio/1997079_deg3/receipt.json",
+      "sha256": "c07980f0d0e638024c9b40cd5b100fcda58088befd6c50c66af3942d22dc0558"
+    },
+    {
+      "path": "train-audio/1997079_deg4/first-seen-C.json",
+      "sha256": "f40df0af6ae30442c0b49a5c0173977519b4155e53307298e9eb106b5a5e74d6"
+    },
+    {
+      "path": "train-audio/1997079_deg4/first-seen-X.json",
+      "sha256": "a25e2c80f7c756e6f35eaa3a8d89aa50ee460a61bf2de5de3032da670d9d6806"
+    },
+    {
+      "path": "train-audio/1997079_deg4/receipt.json",
+      "sha256": "364e9f4925f487c70688ff7274cf4f0c6fc4b6ac2e7ffd5cbd7e5439610998b3"
+    },
+    {
+      "path": "train-audio/1997079_deg5/first-seen-C.json",
+      "sha256": "d1fa8ac7014180f4a1246b92af419caa50850133ed8bc1bd027c681a4c8d245c"
+    },
+    {
+      "path": "train-audio/1997079_deg5/first-seen-X.json",
+      "sha256": "e8836026ce331ab4e9f2f82d019e124ed3d105c3bd13a6bf998911e9871b74ff"
+    },
+    {
+      "path": "train-audio/1997079_deg5/receipt.json",
+      "sha256": "64027d0efce440b5f375e4582af84be65c4d4cd3fbc055029d973d3ec3283670"
+    },
+    {
+      "path": "train-audio/1997079_deg6/first-seen-C.json",
+      "sha256": "0895f4937f83ebcf486ad516b90673377bff96b7d83366b9195496aa142169a5"
+    },
+    {
+      "path": "train-audio/1997079_deg6/first-seen-X.json",
+      "sha256": "56c952cf1d21225366a676489088d248aeef4ce86ff54bd49697d0b0d2ea477b"
+    },
+    {
+      "path": "train-audio/1997079_deg6/receipt.json",
+      "sha256": "e26dea89f3943a8cd184a209116b38acfb82798154ea1c7096ef3845cd209e40"
+    },
+    {
+      "path": "train-audio/1997079_deg7/first-seen-C.json",
+      "sha256": "6a07a8d5021ed89048915dbfcb45c9aac7c4a78a80c37efe6cefc581d8f47318"
+    },
+    {
+      "path": "train-audio/1997079_deg7/first-seen-X.json",
+      "sha256": "bd2b4424985889eec665330edb0f7d85fea1ea4ab1920c6568083e85f409510d"
+    },
+    {
+      "path": "train-audio/1997079_deg7/receipt.json",
+      "sha256": "de05c07aa430d00893ab23ccfa4df4f744e3f2392f6f402917e768bc91780801"
+    },
+    {
+      "path": "train-audio/2015181_deg1/first-seen-C.json",
+      "sha256": "bcd7824f5caf86dc2174c31503b106dd84c31a77abcdea6e4094b10fcf168bdd"
+    },
+    {
+      "path": "train-audio/2015181_deg1/first-seen-X.json",
+      "sha256": "95084a1939a924bfa1c48997a040e2b32dda279b0545d422ebf84142ae65594d"
+    },
+    {
+      "path": "train-audio/2015181_deg1/receipt.json",
+      "sha256": "fe9525d15f769012c7097e855cde3086556814b14ece50fc3f15e966ddadc1b7"
+    },
+    {
+      "path": "train-audio/2015181_deg2/first-seen-C.json",
+      "sha256": "97684834e1628d99577840ff3c2aff1b0eb2868157500daa9c593e68544f2a98"
+    },
+    {
+      "path": "train-audio/2015181_deg2/first-seen-X.json",
+      "sha256": "150500a29f5adca8482e76098d25f98ed382e28d9b772cb7d9f15f07beaf89bf"
+    },
+    {
+      "path": "train-audio/2015181_deg2/receipt.json",
+      "sha256": "da35866f2ed7fe2480a497bc700938eca1ffa8d2385101850931d7c5581aed63"
+    },
+    {
+      "path": "train-audio/2015181_deg3/first-seen-C.json",
+      "sha256": "db7485909ae3d2e8ac534803525b2bee01eeb5548459874c947bd2253ea5d56d"
+    },
+    {
+      "path": "train-audio/2015181_deg3/first-seen-X.json",
+      "sha256": "8cfff7ee89d68c9dfb588d21b509f747a3d2be964d87b6dea81728b8005aa454"
+    },
+    {
+      "path": "train-audio/2015181_deg3/receipt.json",
+      "sha256": "3a018a7e685fdaaf7701405c4579357484d4b0c27b216ad69a07dea5631653a5"
+    },
+    {
+      "path": "train-audio/2015181_deg4/first-seen-C.json",
+      "sha256": "99c2e6758b71200827a1fe8ea5a39f887b1110eb8885a2849980c9046f6caf93"
+    },
+    {
+      "path": "train-audio/2015181_deg4/first-seen-X.json",
+      "sha256": "1466438c18ce4568bfa08ced3caf9ff225a4ff5d6b8d0e813935506b768de766"
+    },
+    {
+      "path": "train-audio/2015181_deg4/receipt.json",
+      "sha256": "d9192450b96b59396c0dc2bb39f04e7b371ab5310897b2490c54ba22c551cdb1"
+    },
+    {
+      "path": "train-audio/2015181_deg5/first-seen-C.json",
+      "sha256": "1685dad133236cc828c24723332e954e39cc05bde4d6864fbb87f99c5937494f"
+    },
+    {
+      "path": "train-audio/2015181_deg5/first-seen-X.json",
+      "sha256": "a8c75e36d8f812869367be7e91a073a7dd44a6464ecd1f6702345d6e4359c49e"
+    },
+    {
+      "path": "train-audio/2015181_deg5/receipt.json",
+      "sha256": "f05e06b15651a2b97f8bf866608d6a38a121d8274b52ea5e26357d94d595e1aa"
+    },
+    {
+      "path": "train-audio/2015181_deg6/first-seen-C.json",
+      "sha256": "949e1e09afe1db1996de825dd12d0a9e43db8269d87ea631c88dfc3779ff056f"
+    },
+    {
+      "path": "train-audio/2015181_deg6/first-seen-X.json",
+      "sha256": "5da8eb0954fd148f30f1944458568ca716edd87a639f153cd7d6594083ae0229"
+    },
+    {
+      "path": "train-audio/2015181_deg6/receipt.json",
+      "sha256": "5d1f4f6d93abcd68d5d7a6b04be90a2721b81158e0cfb9b473d45e49a80ffb6b"
+    },
+    {
+      "path": "train-audio/2015181_deg7/first-seen-C.json",
+      "sha256": "9b3a69f12918d71f2ddb908b4e27eed527deb1a118b9001217b3cf6f32449a26"
+    },
+    {
+      "path": "train-audio/2015181_deg7/first-seen-X.json",
+      "sha256": "3ce4037eb66d4f03f6a47ed3f2acea452acd7d253e4a4e3f26aa874458daaa57"
+    },
+    {
+      "path": "train-audio/2015181_deg7/receipt.json",
+      "sha256": "2fb46a7d4f6cf12dac6330cbcd3e7a984a2f330f1ea9d1f711c83ff34b69bb6b"
+    },
+    {
+      "path": "train-audio/2189406_deg1/first-seen-C.json",
+      "sha256": "6c80456745bbc8445d6781059ca90a71038ad2f95429be60a8081345e51f1b43"
+    },
+    {
+      "path": "train-audio/2189406_deg1/first-seen-X.json",
+      "sha256": "0a30fe6dad70fef55b1fbe9a022b46beb63365e4082bb24c39ee702bb1699d60"
+    },
+    {
+      "path": "train-audio/2189406_deg1/receipt.json",
+      "sha256": "5f070b6429be0462a89f8c090659481b1e08b4a2d8c1697c78b4836e12bb4d00"
+    },
+    {
+      "path": "train-audio/2189406_deg2/first-seen-C.json",
+      "sha256": "2ddab32ad0441f9b47bbc22432d36b0178f29bc7a056045fe4092b7f641884a2"
+    },
+    {
+      "path": "train-audio/2189406_deg2/first-seen-X.json",
+      "sha256": "e1e8fcee0c3851c58878135aaa62079b4e3730dbf807ef49480a4a61b6a4be28"
+    },
+    {
+      "path": "train-audio/2189406_deg2/receipt.json",
+      "sha256": "c7027f1fbd6c9c6858b30fe728302601b0a54186f67b414b66eebc6d2b90a71f"
+    },
+    {
+      "path": "train-audio/2189406_deg3/first-seen-C.json",
+      "sha256": "7c6c2e78129db9a163dddc2f61679fbb31765bf0e4e6a86864d4236e63464407"
+    },
+    {
+      "path": "train-audio/2189406_deg3/first-seen-X.json",
+      "sha256": "3a80e1dd4388b60c5e1b1e9ef3ce335f8a8534ddf5e15a6ba6f2e2d12429f4f3"
+    },
+    {
+      "path": "train-audio/2189406_deg3/receipt.json",
+      "sha256": "860f4e87b1b54a10a25c1c531e6c3e8a1cb1d7364ccfd9c69576bfee13a82036"
+    },
+    {
+      "path": "train-audio/2189406_deg4/first-seen-C.json",
+      "sha256": "be011d4c061e4d412c259b9a039f257b6478796e4c6fe7b9f88778fd94635183"
+    },
+    {
+      "path": "train-audio/2189406_deg4/first-seen-X.json",
+      "sha256": "e0b2458de6272bff4f2892610262f2c97988c12ddb67f9677e6f1cc43848131d"
+    },
+    {
+      "path": "train-audio/2189406_deg4/receipt.json",
+      "sha256": "0b2c3af55f979742ba5a181764c1618230eae9ad9d208313efdf40fa45a751e6"
+    },
+    {
+      "path": "train-audio/2189406_deg5/first-seen-C.json",
+      "sha256": "cb42fc460e230d5c2edcd733ac1bcad21e83cacecfb14a97b3503e52ce20f9e0"
+    },
+    {
+      "path": "train-audio/2189406_deg5/first-seen-X.json",
+      "sha256": "68a46427a31a9094ff819a9720fcfe6fa410223bc1e171f19e6a2fbc27b20395"
+    },
+    {
+      "path": "train-audio/2189406_deg5/receipt.json",
+      "sha256": "ee282659fdd28518860328dd3a9b43ad473fc75cc21097d7f703feb365f3902a"
+    },
+    {
+      "path": "train-audio/2189406_deg6/first-seen-C.json",
+      "sha256": "5d77891d76927c542639389e8c2f8a23b69ef894330ff36768b2678b4aa88218"
+    },
+    {
+      "path": "train-audio/2189406_deg6/first-seen-X.json",
+      "sha256": "2aa65dbe560fe03fced0c3325a90424562972488dd59bcc8c7e962bb085ae1f0"
+    },
+    {
+      "path": "train-audio/2189406_deg6/receipt.json",
+      "sha256": "dfcf51179df596270e170b168abfc5a99a1c0533c4e96aa19261d46f303b8e6a"
+    },
+    {
+      "path": "train-audio/2189406_deg7/first-seen-C.json",
+      "sha256": "3b4f7aff630d2b5e4e30d79957164741e19c28ea576500b6755381e31fe3dec2"
+    },
+    {
+      "path": "train-audio/2189406_deg7/first-seen-X.json",
+      "sha256": "853a9dbb6219ce16c3955bf6ee5c22961d28b0a70ceb5e88770b2824555a946e"
+    },
+    {
+      "path": "train-audio/2189406_deg7/receipt.json",
+      "sha256": "824635ba0a2d74b6fab1e7655dfca9e0826c75d21483d2ba54bbee12256fd0f2"
+    },
+    {
+      "path": "train-audio/2206649_deg1/first-seen-C.json",
+      "sha256": "7aab0428afeb3e818574c316a33aa8e9249e95ce2859773ba0f62e95d8225f59"
+    },
+    {
+      "path": "train-audio/2206649_deg1/first-seen-X.json",
+      "sha256": "b8ed3ef699fbdf82090e0e48fe3dea5647ac6b5c4fe24226e5bcba8342a4211e"
+    },
+    {
+      "path": "train-audio/2206649_deg1/receipt.json",
+      "sha256": "e0c135fb942d6222e8eb773abe4ca51cd290858d7af43f92d8c6605922fc60d1"
+    },
+    {
+      "path": "train-audio/2206649_deg2/first-seen-C.json",
+      "sha256": "8d516682c7d8792c997de78090bfa508c35ac6d2de0a0de6be198e56ae6a4425"
+    },
+    {
+      "path": "train-audio/2206649_deg2/first-seen-X.json",
+      "sha256": "bc3b02c4d2e99143c5cebb770ad1973e4f4dde25a1ad6a8367a3cca06dbd8e00"
+    },
+    {
+      "path": "train-audio/2206649_deg2/receipt.json",
+      "sha256": "3f2097d9cc396094c329f377b7fec88dec80da34c804ced87505c90631d29f74"
+    },
+    {
+      "path": "train-audio/2206649_deg3/first-seen-C.json",
+      "sha256": "49cd0f1ccecf62682ee8a4a0f40c360ddaf13335a97e49cc15acf3c418347a3e"
+    },
+    {
+      "path": "train-audio/2206649_deg3/first-seen-X.json",
+      "sha256": "28eee6d89cd29b0a9cd7fcda5d02705d50b61b064106941e28505d7ebfadcd4f"
+    },
+    {
+      "path": "train-audio/2206649_deg3/receipt.json",
+      "sha256": "445ba0d26b6fc337d813344b4096d26078b61b732ca5488cf8b6017fa0f7df65"
+    },
+    {
+      "path": "train-audio/2206649_deg4/first-seen-C.json",
+      "sha256": "295ee806e806e19b37725cd16dc34ff9ebf682df8611ec581c1d7e59a05eb2b3"
+    },
+    {
+      "path": "train-audio/2206649_deg4/first-seen-X.json",
+      "sha256": "de7cdf34b6cea20a56a9af5f41c7a079e4ea7a7139ada554646b5190df387eba"
+    },
+    {
+      "path": "train-audio/2206649_deg4/receipt.json",
+      "sha256": "a0017c026b21d9c6d52ab44bb4eef5d124662c412da958a6c30e4dbd775b3d8e"
+    },
+    {
+      "path": "train-audio/2206649_deg5/first-seen-C.json",
+      "sha256": "0628918459caabd9e48aab0d5d4998499c8b319b0f34cf663c4dfb28b01e5de3"
+    },
+    {
+      "path": "train-audio/2206649_deg5/first-seen-X.json",
+      "sha256": "43a893e0994a679ecc557ef5d8f794f330e161969e1bc49f5921d2642c92002c"
+    },
+    {
+      "path": "train-audio/2206649_deg5/receipt.json",
+      "sha256": "4406ab25a27c0d02a7d85e8a843bfa158bb0b009ad7f108820f10cd8e312b133"
+    },
+    {
+      "path": "train-audio/2206649_deg6/first-seen-C.json",
+      "sha256": "4f292d772dbfbf798fe53746f03db6f1f7dc6b0deabbe97f70979e10b130a25b"
+    },
+    {
+      "path": "train-audio/2206649_deg6/first-seen-X.json",
+      "sha256": "b22f574a8644274a16d8d95d85bd449355162db8a4c5e801f25c708a36c5c6d3"
+    },
+    {
+      "path": "train-audio/2206649_deg6/receipt.json",
+      "sha256": "eeba562ed7ec6c09e6f90a808beb83665b323c842ddb59822add665f5bcbb87f"
+    },
+    {
+      "path": "train-audio/2206649_deg7/first-seen-C.json",
+      "sha256": "9a575645982ea299fd2b609ca9fdb58a41e17122e103ff1147136fdb7fe1342f"
+    },
+    {
+      "path": "train-audio/2206649_deg7/first-seen-X.json",
+      "sha256": "34cf34648d11e46895b1645beb40dbb232590d07e10d1b9dd010e4a8dc5e46ed"
+    },
+    {
+      "path": "train-audio/2206649_deg7/receipt.json",
+      "sha256": "c901866fb1d1fb6f3d604305ba139e78e79905170bab07b95f71af1b7f645b25"
+    },
+    {
+      "path": "train-audio/337581_deg1/first-seen-C.json",
+      "sha256": "5b6f9831174bf0f030894859204bf49eb2af0c77f92e504b3e0fba80f4fdb4e1"
+    },
+    {
+      "path": "train-audio/337581_deg1/first-seen-X.json",
+      "sha256": "688c3eeb92d7800293b24075d45fce1fd64516b4b8b80f80f3bbfda58596a219"
+    },
+    {
+      "path": "train-audio/337581_deg1/receipt.json",
+      "sha256": "f7b2ed8bdb2f2546147e49512cb16a22789c945015ca49eefed87618c27a51f5"
+    },
+    {
+      "path": "train-audio/337581_deg2/first-seen-C.json",
+      "sha256": "3ea8353e6b25e6d9e3dcea3107a6471193fa2aa3fdbff425b4dd7b941cf5b849"
+    },
+    {
+      "path": "train-audio/337581_deg2/first-seen-X.json",
+      "sha256": "f7c373b020eaf47739ccef6f9ec8af5d363f342c4e70b879f65ce2fae370b448"
+    },
+    {
+      "path": "train-audio/337581_deg2/receipt.json",
+      "sha256": "f13f5d4d900c85c7b926685f35ed9289325ddc44938e0157f97e21e819dbb965"
+    },
+    {
+      "path": "train-audio/337581_deg3/first-seen-C.json",
+      "sha256": "e4e549715d8a11db50f57d4ff4b603982bdde53262697f2546a57a8b77766cd4"
+    },
+    {
+      "path": "train-audio/337581_deg3/first-seen-X.json",
+      "sha256": "de102f7c39a1e2336f8064b89bf293b55f0f625233ddb7692a884c6e386462e4"
+    },
+    {
+      "path": "train-audio/337581_deg3/receipt.json",
+      "sha256": "21174c5ce232db23bb5a675f1badb73674964d92c997a8622a57658dac2018f9"
+    },
+    {
+      "path": "train-audio/337581_deg4/first-seen-C.json",
+      "sha256": "3996b95657a028cf43ea0f610997022a2f426b3432b1a7af174469759eb948c3"
+    },
+    {
+      "path": "train-audio/337581_deg4/first-seen-X.json",
+      "sha256": "50fc42c250b67fd027f845c1a00736d6ab0e7c780b604684e490fa8c46b63e16"
+    },
+    {
+      "path": "train-audio/337581_deg4/receipt.json",
+      "sha256": "6620e6a78c847d7368a6b98a412cdfe0982d1c0b485550574cc96c7cc5a57458"
+    },
+    {
+      "path": "train-audio/337581_deg5/first-seen-C.json",
+      "sha256": "d80e5b9f17fa5d8055511b946a1ec1950b70789fdd2fbdd8b64ceca2ec382464"
+    },
+    {
+      "path": "train-audio/337581_deg5/first-seen-X.json",
+      "sha256": "60a2336fc007ddc5fc5c2592e33ad2d80287e5b053dc90c70cb8ec67c8cc214b"
+    },
+    {
+      "path": "train-audio/337581_deg5/receipt.json",
+      "sha256": "f6919fadfe4ac02cf8f361350fa0be20b314b0420cb65f68079e514f731868a0"
+    },
+    {
+      "path": "train-audio/337581_deg6/first-seen-C.json",
+      "sha256": "705d1cad1c68c07cdd32fb91d1e17acc49fbdcc521207714ed359a489bfa565f"
+    },
+    {
+      "path": "train-audio/337581_deg6/first-seen-X.json",
+      "sha256": "309b0036449b615fcbeb60d6712fa405eb8719dc7981f4fe588843adbd139de3"
+    },
+    {
+      "path": "train-audio/337581_deg6/receipt.json",
+      "sha256": "a3e70cccd6d070cfcf90e063d1e1940e089dec861caadfeea1b17daef0805eea"
+    },
+    {
+      "path": "train-audio/337581_deg7/first-seen-C.json",
+      "sha256": "a2167c32dd8eeac358397efd44abacc286c49d54d5bbbc6a016476ed1c5929db"
+    },
+    {
+      "path": "train-audio/337581_deg7/first-seen-X.json",
+      "sha256": "79ee2cdfd8ed2003966aaff67aa0ef8df56d8df283192ccbe680452282002f61"
+    },
+    {
+      "path": "train-audio/337581_deg7/receipt.json",
+      "sha256": "4100a83d9604f08f5762ad87887935ae02f21391c1acb61fc78fcb71d7e9b7af"
+    },
+    {
+      "path": "train-audio/intent.json",
+      "sha256": "d67c3d4bf33fa2370531d0f6ce75a008cfe951b520aac8485ccb65b5e559b66b"
+    },
+    {
+      "path": "train-audio/result.json",
+      "sha256": "1636546a9dd7281214ecab42feca6ae657a77d084ad56c6489dd0cfab24b063b"
+    },
+    {
+      "path": "train-audio/shard-00045.json",
+      "sha256": "97cde2f7a6ad5403b04472fbe8afe341697aaf5016bba6e08eebb47dd4ff5655"
+    },
+    {
+      "path": "train-audio/shard-00090.json",
+      "sha256": "1ff3ce9f3c74b5c759f44d900d59765698187bd6668e7e9176c08ed22fb6ae92"
+    },
+    {
+      "path": "train-audio/shard-00119.json",
+      "sha256": "cea7b57df09a328771d8abb9c14116d0ea8261eca04eee782e44c93e74413f3b"
+    },
+    {
+      "path": "train-audio/shard-00296.json",
+      "sha256": "87659d8be8d5cd8ffb0cbe5377556a7ca8029d063aeecdb85fd43db8fdefd7d5"
+    },
+    {
+      "path": "train-audio/shard-00321.json",
+      "sha256": "b810e0813a3374d75a88adad2c3502f452ea2b3ecbba021f3c00dfb8f4236eab"
+    },
+    {
+      "path": "train-audio/shard-00384.json",
+      "sha256": "92a9393aea33f3d99119a3cc4769ef1219f7cc59e3f82498b5003061676eb643"
+    },
+    {
+      "path": "train-audio/shard-00397.json",
+      "sha256": "6c4fd0769ec344617a6656ad629cbec639fae2b78e935d3485acf5308781e4f7"
+    },
+    {
+      "path": "train-audio/shard-00465.json",
+      "sha256": "61fe21c0c5b83646592df5caf4a6597b4cffb6ec24f31c6cd67207aa021f0903"
+    },
+    {
+      "path": "train-audio/shard-00489.json",
+      "sha256": "4f667bbc64b87daf1731236ef3c8cf9d652fffd338ccc875afd1528c2f8dd938"
+    },
+    {
+      "path": "train-audio/shard-00617.json",
+      "sha256": "347310517e905b8cded75fe34cddc57dc23062a2ca5e36dfc964b3470acbbae0"
+    },
+    {
+      "path": "train-audio/shard-00753.json",
+      "sha256": "7ec7ae08ca5ec82d93225f4d8b87967f82aa3b6ca765feb9d582dd47b0e5c7a1"
+    },
+    {
+      "path": "train-audio/shard-00804.json",
+      "sha256": "6b0e3d3111babbd358e3de8c02da92d0c8ee7b4e53dfce5014582361d6d8179a"
+    },
+    {
+      "path": "train-audio/shard-00909.json",
+      "sha256": "2ecd5dbf898df2ca7ca0c6688b4fde95c53f06f7e6f0de3f5e27b89ab01ec2f7"
+    },
+    {
+      "path": "train-audio/shard-01063.json",
+      "sha256": "ca0278a9dc351d48f0a31ca8126db1577cab6e13521a6fcaab60716456231fa6"
+    },
+    {
+      "path": "train-audio/shard-01084.json",
+      "sha256": "9c382bd59e6de7613ad746f9e27a8025bb139421835d23b36ba0e1c16a3a5119"
+    },
+    {
+      "path": "train-audio/shard-01145.json",
+      "sha256": "da1176379b62a9440c0f8e87d127cfb123553c1b0af06728d15989e8ee7bc99a"
+    },
+    {
+      "path": "train-audio/shard-01375.json",
+      "sha256": "2a9869a8898b7422f95907baead49dc464b0d372151c2e02f6b7d32ce2448cfa"
+    },
+    {
+      "path": "train-audio/shard-01459.json",
+      "sha256": "aaec8364e5ae2160e16bf0d31ad70052c2c8fba04dd44fc1fda6db33fcb72f02"
+    },
+    {
+      "path": "train-audio/shard-01483.json",
+      "sha256": "94056098e49595e55f134eb839a1de85a139652326e0dbb460252e89f372b85e"
+    },
+    {
+      "path": "train-audio/shard-01622.json",
+      "sha256": "d0372800db6ff5be5328ae83a40798b7e65802e64bc756c071bc905eeb2aec0a"
+    },
+    {
+      "path": "train-audio/shard-01648.json",
+      "sha256": "7f1bb4b23186fb54a1e078451c942588a26f35516d732bde207e678a398567b2"
+    },
+    {
+      "path": "train-audio/shard-01741.json",
+      "sha256": "baf46070ed8056eceb14efd5b2e45a419b4dd6e82b0947967e3c3ba0185020be"
+    },
+    {
+      "path": "wheels-expected.json",
+      "sha256": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441"
+    }
+  ],
+  "remote_file_bytes_verified": false
+}

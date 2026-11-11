@@ -6289,3 +6289,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:09:46.739576+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T120937.290319+0000/result.json
 
 2026-11-11T12:09:48.810148+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T120938.374374+0000/result.json
+
+2026-11-11T12:14:08.974663+00:00 — PRE-STEP v22/finish inherited local checkpoint: authority=fix-1 and v22 D-0; duplicate check=successful original vientaifjs verification receipt, empty index and exact pending STATE; account=none/GPU=0. Re-entry refused uncommitted STATE before remote work. Preserve original snapshot and finish its interrupted checkpoint; never repeat verification or collectors.
+
+2026-11-11T12:14:08.975213+00:00 — RESULT v22/local checkpoint reconciled: evidence=outputs/v16_20261108T162135Z/v22/pending-access-checkpoint-recovery/2026-11-11T121408.973613+0000/receipt.json; no remote operation repeated.
