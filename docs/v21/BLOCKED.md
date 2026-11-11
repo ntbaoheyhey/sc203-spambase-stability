@@ -643,3 +643,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one bounded operation; zero metrics/jobs.
 - Next alternative: inspect transport, retain verified owner-local route, continue independent work.
 - User decision: none for existing private six-account scope.
+
+## 2026-11-11T22:29:31.282886+00:00 — DFT render partition 17 CPU capacity
+
+- Item: Kaggle rejected the original request at the five-session CPU limit; empty ref and zero kernel/version prove no job was created.
+- Evidence: `outputs/v16_20261108T162135Z/v20b/dft-f0-render-17-v23/rejected-no-job.json`.
+- Attempts: one original request; no recovery.
+- Next: wait for a verified free slot or use an already-authorized account after private-input verification; preserve original evidence and use a distinct recovery owner.
+- User decision: none; existing jobs are uninterrupted.

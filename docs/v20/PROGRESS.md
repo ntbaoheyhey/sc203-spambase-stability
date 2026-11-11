@@ -8149,3 +8149,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T22:28:34.927123+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=lquangnhtt/GPU=0. No new metric, job, audio download or permission write.
 
 2026-11-11T22:28:41.849511+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-11T222834.926837+0000/receipt.json
+
+2026-11-11T22:29:31.281664+00:00 — PRE-STEP v23/F0 capacity diagnosis: authority=W.6/5b/5e; duplicate check=original SaveKernel rejection with empty ref and zero kernel/version; account=lquangnhtt/GPU=0. This is a pre-metric capacity rejection, not a running job. Preserve original dispatch and defer any recovery until an available slot or verified alternative account.
+
+2026-11-11T22:29:31.283178+00:00 — CORRECTION to local-observer-repair: the scorer input probe separately hit BlockingIOError, but the final poll failed because the original DFT partition 17 submission had an empty ref after a real capacity rejection. The absent-polls guard repair remains valid. No scientific result was lost. Evidence=outputs/v16_20261108T162135Z/v23/f0-capacity-diagnosis/2026-11-11T222931.281876+0000/receipt.json
