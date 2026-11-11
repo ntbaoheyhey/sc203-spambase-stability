@@ -6645,3 +6645,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:35:49.946073+00:00 — RESULT R/bounded collect-json train-ec-p18-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T133450.633067+0000/result.json; original remote job retained.
 
 2026-11-11T13:35:51.479278+00:00 — RESULT R/bounded collect-json train-ec-p20-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T133449.429228+0000/result.json; original remote job retained.
+
+2026-11-11T13:37:52.970133+00:00 — PRE-STEP v22/native-mono clean EC owners: authority=v22 F0, fix-1 and section 5e; duplicate check=original COMPLETE collections and no existing EC owner for partitions 4/11/17; accounts=original audio owners/CPU/GPU=0. Preserve the frozen encoder and all audio/model pins, extend only the already-verified native-mono adapter and its contracts. Encode each source once; no download or metric.
+
+2026-11-11T13:37:53.811723+00:00 — PRE-STEP R/bounded collect-json train-ec-p07-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T13:37:59.274414+00:00 — RESULT v22/remaining original EC owners prepared: 1; evidence=outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T133752.969839+0000/receipt.json
+
+2026-11-11T13:37:59.321358+00:00 — STATE HEAD mismatch: prior checkpoint cb4d1806d1f7ddab61799d8a88b165f775eaf043, live 0cdb1035e34278e0fb7bc9e875efdd0e63fae849; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T133759.321358+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
