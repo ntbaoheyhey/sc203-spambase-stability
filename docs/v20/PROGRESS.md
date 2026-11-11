@@ -3445,3 +3445,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:02:02.524136+00:00 — PRE-STEP R/bounded poll extension-audio-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T01:02:05.009783+00:00 — RESULT R/bounded poll extension-audio-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010202.523843+0000/result.json; original remote job retained.
+
+2026-11-11T01:02:39.709121+00:00 — PRE-STEP R/extension private dataset verify: authority=AUTHORIZATION.md private six-account scope and registered extension/fix-3; duplicate check=committed unsubmitted owner plan, existing private datasets, no replaced evidence; account=aajayagh, GPU=0. No dataset version or visibility change; no download, job or metric.
+
+2026-11-11T01:02:40.779661+00:00 — PRE-STEP R/bounded poll extension-audio-3: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:02:43.184277+00:00 — RESULT R/bounded poll extension-audio-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010240.779360+0000/result.json; original remote job retained.
+
+2026-11-11T01:02:47.160871+00:00 — RESULT R/extension dataset verify aajayagh: RECIPIENT_PRIVATE_EXTENSION_DATASETS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T010239.709321+0000/result.json
