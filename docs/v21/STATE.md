@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T12:33:47.694874+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 bounded poll train-ec-p02-v22
+Updated UTC: 2026-11-11T12:34:22.662154+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 bounded poll train-ec-p01-v22
 Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4a836983251e1e8356b8cbc906528f6a97b66ecf`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b08f06b24a89ba4407da4e9b41204b5ceee807d8`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T123347.694874+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 102.412 GB (102411984896 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T123422.662154+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 102.395 GB (102395441152 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 145 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -17,9 +17,9 @@ All 145 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v20-train-audio-p04-r1-v22-20261110 / 144395252 | 2026-11-11T12:19:01.537999+00:00 | COMPLETE / 2026-11-11T12:25:31.985997+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-audio-p11-mono-v22-20261110 / 144395334 | 2026-11-11T12:19:37.684887+00:00 | COMPLETE / 2026-11-11T12:28:34.381314+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-audio-p17-mono-v22-20261110 / 144395419 | 2026-11-11T12:20:13.134090+00:00 | COMPLETE / 2026-11-11T12:28:35.490309+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| tietietie | tietietie/sc203-v20-train-ec-p01-v22-20261110 / 144393008 | 2026-11-11T12:04:57.951568+00:00 | RUNNING / 2026-11-11T12:24:56.647969+00:00 | unknown / 5280s from start | INCOMPLETE / no receipt |
+| tietietie | tietietie/sc203-v20-train-ec-p01-v22-20261110 / 144393008 | 2026-11-11T12:04:57.951568+00:00 | RUNNING / 2026-11-11T12:34:22.577386+00:00 | unknown / 5280s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-ec-p02-v22-20261110 / 144394769 | 2026-11-11T12:15:50.581297+00:00 | RUNNING / 2026-11-11T12:33:47.600912+00:00 | unknown / 4500s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p03-v22-20261110 / 144393374 | 2026-11-11T12:07:19.878408+00:00 | RUNNING / 2026-11-11T12:31:36.394697+00:00 | unknown / 5280s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p03-v22-20261110 / 144393374 | 2026-11-11T12:07:19.878408+00:00 | RUNNING / 2026-11-11T12:34:37.878239+00:00 | unknown / 5280s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-train-ec-p05-v22-20261110 / 144393718 | 2026-11-11T12:09:40.513277+00:00 | RUNNING / 2026-11-11T12:24:58.798479+00:00 | unknown / 4740s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-train-ec-p06-v22-20261110 / 144394841 | 2026-11-11T12:16:29.058344+00:00 | RUNNING / 2026-11-11T12:30:00.139517+00:00 | unknown / 5520s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-ec-p08-v22-20261110 / 144396768 | 2026-11-11T12:29:58.330679+00:00 | NOT_YET_POLLED / 2026-11-11T12:29:58.330679+00:00 | unknown / 4860s from start | INCOMPLETE / no receipt |
