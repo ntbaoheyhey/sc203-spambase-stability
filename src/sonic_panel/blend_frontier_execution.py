@@ -130,7 +130,8 @@ def verify_inputs(spec):
                 'Incomplete or duplicate original baseline source')
         owners_seen.update(rows)
         subset = set(rows) & set(selected)
-        require(subset, 'Unrelated baseline owner')
+        # Other full-dev owners supply their original seals to the global
+        # cache even when this shard has no waveforms from those sources.
         runtimes.add(lock['metric_binding'])
         visqols.add(json.dumps(lock['visqol'], sort_keys=True))
         root = Path(owner['result']['path']).parent.parent

@@ -40,7 +40,8 @@ def metric_vector(score):
         value = score[key]
         require(type(value) in (int, float) and np.isfinite(value), 'Missing/nonfinite scalar '+key)
         values.append(float(value))
-    require(values[2] >= 0, 'KL x 1000 cannot be negative')
+    # The pinned finite-precision upstream recipe has sealed small negative
+    # values. Keep their signed values exactly; do not clamp or rescore them.
     return np.asarray(values, dtype=np.float64)
 
 
@@ -89,7 +90,6 @@ def matched_envelope(frontier, arm):
     frontier, arm = np.asarray(frontier, dtype=np.float64), np.asarray(arm, dtype=np.float64)
     require(frontier.shape == (11, 4) and arm.shape == (4,)
             and np.isfinite(frontier).all() and np.isfinite(arm).all(), 'Finite fixed-grid means required')
-    require((frontier[:, 2] >= 0).all() and arm[2] >= 0, 'KL scale/sign invalid')
     target = float(arm[0])
     brackets = []
     for index in range(10):

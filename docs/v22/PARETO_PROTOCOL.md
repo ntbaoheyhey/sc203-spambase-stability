@@ -48,3 +48,9 @@ The worker verifies original collection hashes, seals and exact request identiti
 A committed complete-dev ownership plan requires serial execution after every predecessor has completed and been collected. Every predecessor cache is inherited before new requests, preserving reuse even if distinct blends quantize to identical bytes. No missing predecessor can be skipped. Partial output/metric intents are retained and refuse automatic replay. This conservative schedule avoids simultaneous duplicate request ownership; session partitions still require measured bounds.
 
 All 28 synthetic contracts pass locally and in the packaged layout. A single CPU runtime certification owner is prepared, not yet submitted. Evidence `outputs/v16_20261108T162135Z/v22/blend-execution-preparation-v1/receipt.json`. Actual scoring remains unbound; fgd-select requires its own future original baseline receipts and implementation extension.
+
+## 2026-11-11T08:05:18.440899+00:00 — signed original metric compatibility
+
+The original Kaggle CPU bootstrap passed 28 tests and was collected once. Full real-evidence binding then found a local reporting-validator assumption: 13 sealed endpoint/arm KL values are slightly negative (minimum KL x 1000 -0.00017436510825064033). The pinned upstream formula is unchanged. Reporting now preserves signed finite values exactly, without clamping, rescoring, or altering any gate. All four X/S/M1/B1-0 branches on all 64 sources / 448 variants now match their original request seals.
+
+The actual worker will import all original full-dev baseline caches before requesting new interior points, including owners whose waveforms are not used in the current shard. The changed reporting code passes 31 local tests; a separate immutable CPU certification is prepared. Original bootstrap and evidence remain unchanged. Receipt: `outputs/v16_20261108T162135Z/v22/blend-execution-preparation-v2/receipt.json`. Scientific blend scoring remains unstarted.

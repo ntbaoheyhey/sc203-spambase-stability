@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 from sonic_panel.blend_frontier import (
-    blend_interior, bootstrap_report, complete_source_arrays, matched_envelope,
+    blend_interior, bootstrap_report, complete_source_arrays, matched_envelope, metric_vector,
 )
 
 
@@ -83,12 +83,22 @@ class EnvelopeTests(unittest.TestCase):
         self.assertTrue(all(abs(v) < 1e-14 for v in result['quality_advantage'].values()))
         self.assertFalse(any(b['arm_strictly_better_all_quality'] for b in result['brackets']))
 
-    def test_nonfinite_missing_grid_and_negative_kl_are_rejected(self):
+    def test_nonfinite_and_missing_grid_are_rejected(self):
         curve = grid()
         for bad in (curve[:10], np.full_like(curve, np.nan)):
             with self.assertRaises(ValueError): matched_envelope(bad, curve[5])
-        arm = curve[5].copy(); arm[2] = -.1
+        arm = curve[5].copy(); arm[2] = np.nan
         with self.assertRaises(ValueError): matched_envelope(curve, arm)
+
+    def test_signed_upstream_kl_is_preserved_without_clamping(self):
+        value = -0.00010283361189067364
+        score = dict(ssim=.5, pq=8., kl_x1000=value, visqol=4.1)
+        self.assertEqual(metric_vector(score)[2], value)
+        curve = grid(); curve[:, 2] = value
+        arm = curve[5].copy(); arm[2] = value*2
+        result = matched_envelope(curve, arm)
+        self.assertEqual(result['envelope']['kl_x1000'], value)
+        self.assertEqual(result['quality_advantage']['kl_x1000'], -value)
 
 
 class CompleteSupportTests(unittest.TestCase):

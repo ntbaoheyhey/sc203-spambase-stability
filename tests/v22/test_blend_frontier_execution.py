@@ -31,7 +31,7 @@ class BlendExecutionTests(unittest.TestCase):
         path.write_text(json.dumps(value, sort_keys=True)+'\n')
         return dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
 
-    def fixture(self):
+    def fixture(self, kl_value=.2):
         rows = [dict(id=f'{i}_deg{j}', source_id=str(i), specifics=['volume'],
                      official_split='train', role='fgd-dev') for i in range(64) for j in range(1,8)]
         manifest = self.pin('manifest.json', dict(role='fgd-dev', sources=64, rows=rows))
@@ -51,7 +51,7 @@ class BlendExecutionTests(unittest.TestCase):
             for branch in ('input', 'sonicmaster', 'M1', 'B1-0'):
                 audio = hashlib.sha256((meta['id']+branch).encode()).hexdigest()
                 row['audio_hashes'][branch] = audio
-                scores = dict(ssim=.65, kl_x1000=.2, pq=7.5, visqol=dict(value=4.1))
+                scores = dict(ssim=.65, kl_x1000=kl_value, pq=7.5, visqol=dict(value=4.1))
                 row['scores'][branch] = scores
                 items = [
                     ('metrics', dict(audio=audio, clean='c'*64, attributes=['volume'], kind='cheap', runtime=self.binding),
@@ -94,6 +94,31 @@ class BlendExecutionTests(unittest.TestCase):
         rows[0]['scores']['input']['ssim'] += .01
         with self.assertRaisesRegex(ValueError, 'aggregate disagrees'):
             verify_metric_values(self.root/'original', rows[0], 'input', self.binding, self.visqol)
+
+    def test_sealed_signed_kl_endpoint_is_reused_exactly(self):
+        signed = -0.00010283361189067364
+        spec, _, _ = self.fixture(kl_value=signed)
+        value = verify_inputs(spec)
+        self.assertEqual(value['samples']['0_deg1']['endpoints']['10']['kl_x1000'], signed)
+        self.assertEqual(value['metric_calls'], 0)
+
+    def test_other_original_sources_can_supply_global_cache_without_waveforms(self):
+        spec, rows, _ = self.fixture()
+        original = spec['baseline_owners'][0]
+        data = json.loads(Path(original['result']['path']).read_text())
+        lock = json.loads(Path(original['run_lock']['path']).read_text())
+        extra = copy.deepcopy(data)
+        for row in extra['rows']:
+            row['sample_id'] = row['sample_id'].replace('0_', '1_')
+            row['source_id'] = '1'
+        real = __import__('sonic_panel.fgd_f0_bindings', fromlist=['verify_baseline_owner']).verify_baseline_owner
+        extra_owner = dict(original, global_cache_only=True)
+        def verify(owner):
+            return (extra, lock, {'unique-unrelated-seal':'a'*64}) if owner is extra_owner else real(owner)
+        spec['baseline_owners'].append(extra_owner)
+        with patch('sonic_panel.blend_frontier_execution.verify_baseline_owner', side_effect=verify):
+            value = verify_inputs(spec)
+        self.assertEqual(set(value['samples']), {row['id'] for row in rows[:7]})
 
     def test_changed_collected_seal_is_refused(self):
         spec, _, _ = self.fixture()

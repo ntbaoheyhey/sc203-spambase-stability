@@ -5529,3 +5529,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:03:49.799353+00:00 — PRE-STEP R/bounded poll extension-score-3-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T08:03:52.507459+00:00 — RESULT R/bounded poll extension-score-3-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T080349.798901+0000/result.json; original remote job retained.
+
+2026-11-11T08:05:18.361635+00:00 — PRE-STEP v22/blend signed-KL compatibility: authority=v22 V change 2 and fix-1 local code repair; duplicate check=original 28-test bootstrap collected, zero scientific blend owners, all ten original train-dev collections verified; account=mnhcutephoomaique, CPU/GPU=0. Preserve observed signed upstream values and all original seals. Include all original dev cache owners before new interior requests. Prepare a new immutable software certification for changed code, not a repeat of the original job.
+
+2026-11-11T08:05:18.442409+00:00 — RESULT v22/blend binding repaired: 31 tests PASS, 64-source original values match seals, scientific calls=0; evidence=outputs/v16_20261108T162135Z/v22/blend-execution-preparation-v2/receipt.json
+
+2026-11-11T08:06:35.838085+00:00 — PRE-STEP v22/local signed-blend publication repair: authority=fix-1; duplicate check=preparer exited, no new job/metric intent; account=none/GPU=0. Original archived bootstrap source contains an EOF blank line. Preserve raw source and staged blobs, commit an equivalent separately named publication copy, and resume the already-prepared bundle.
+
+2026-11-11T08:06:37.529800+00:00 — RESULT v22/local publication repaired; evidence=outputs/v16_20261108T162135Z/v22/blend-signed-publication-repair-v1/receipt.json; no scientific or remote replay.
