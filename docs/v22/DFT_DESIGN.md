@@ -63,3 +63,7 @@ Original 40-source / 280-variant stored float32 EC/R7 arrays reproduce every sea
 ## 2026-11-11T12:39:34.684773+00:00 — complete train-cache assembly prepared
 
 The assembly guard requires all 21 original partitions, 570 train sources and 3,990 variants, with unique source/latent ownership and unchanged manifest/model/causal pins. It calls the already-tested mounted-byte resolver without encoding or scoring again. Eight synthetic integrity tests passed. Evidence: `outputs/v16_20261108T162135Z/v22/full-train-cache-preparation-v1/receipt.json`. Full real-cache audit and pinned remote certification remain required; no F0 quality result is implied.
+
+## 2026-11-11T13:11:53.843839+00:00 — owner-bound I/O resolved; complete-cache execution prepared
+
+The sole I/O recovery passed on the pinned runtime with 31 contracts and eight measured original-data batch loads. The native audio and latent owner paths remove the identical metadata-echo ambiguity while retaining all hash checks. Complete-support CPU execution extends the existing assembly guard; 39 packaged synthetic tests pass. Evidence: `outputs/v16_20261108T162135Z/v22/full-train-cache-execution-preparation-v1/receipt.json`. All 21 original EC owners must finish before its sole launch; no F0 quality result is implied.

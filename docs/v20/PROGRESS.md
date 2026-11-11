@@ -6597,3 +6597,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:11:44.908215+00:00 — PRE-STEP v22/full-cache executor: authority=v22 sections 2/5b/5e; duplicate check=original owner-path I/O PASS, original full-support guard and unchanged original owners; account=none/GPU=0. Package the full 21-partition CPU audit and measured shared loader. Local worker drafting occurred while the pre-step helper awaited the publication mutex; no remote/model/metric call occurred during drafting.
 
 2026-11-11T13:11:53.844042+00:00 — RESULT v22/full-cache executor preparation: 39 tests PASS; original I/O result and collection verified; evidence=outputs/v16_20261108T162135Z/v22/full-train-cache-execution-preparation-v1/receipt.json
+
+2026-11-11T13:12:24.737459+00:00 — PRE-STEP R/bounded collect-json train-ec-p15-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T13:12:46.257105+00:00 — RESULT R/bounded collect-json train-ec-p13-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T131143.564240+0000/result.json; original remote job retained.
