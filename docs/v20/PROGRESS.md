@@ -5849,3 +5849,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:32:29.034868+00:00 — PRE-STEP v22/local binary-summary reconciliation: authority=fix-1 and v22 5e; duplicate check=original COMPLETE kernel and two already-downloaded summaries, no live collector or new network; account=none/GPU=0. Default output pagination succeeded. The local collector incorrectly assumed disjoint archives; require exact committed overlap, identical member hashes, and observed create/reuse counts before certifying. No job, download, model or metric.
 
 2026-11-11T10:32:29.098049+00:00 — RESULT v22/original binary metadata certified: 33124 membership checks/33123 unique files, six tests PASS; original COMPLETE job retained; collector-only errors resolved from exact manifests. Evidence=outputs/v16_20261108T162135Z/v22/binary-summary-reconciliation-v1/receipt.json
+
+2026-11-11T10:33:08.171089+00:00 — PRE-STEP R/submit train-audio-p21-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p21-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T10:33:12.169405+00:00 — RESULT R/submit train-audio-p21-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T103308.171299+0000/result.json; no retry.
