@@ -6495,3 +6495,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:47:34.939042+00:00 — PRE-STEP v22/cache I/O original-log diagnosis: authority=v22 sections 2,5b,5c,5e; duplicate check=committed original f0-cache-io identity, no new job or metric; account=lquangnhtt, CPU observation only/GPU=0. Read original terminal log before any recovery; preserve all existing collectors and receipts.
 
 2026-11-11T12:47:35.115288+00:00 — RESULT v22/cache I/O original-log observation: {'type': 'BlockingIOError', 'message': '[Errno 35] Resource temporarily unavailable'}; evidence=outputs/v16_20261108T162135Z/v22/io-log-diagnosis/2026-11-11T124734.938703+0000/receipt.json; no recovery submitted.
+
+2026-11-11T12:50:07.873752+00:00 — PRE-STEP v22/local collector transport yield: authority=fix-1 local tooling repair and v22 section 5e; duplicate check=one exact local read-only child, no metadata receipt, original remote blend COMPLETE; account=lquangnhtt, GPU=0. Operational deviation: SIGINT only this local transfer to preserve received files and release the blocked account lock. No remote cancel, resubmit, metric, or signal to collector 13589/watcher/caffeinate.
+
+2026-11-11T12:50:07.905599+00:00 — RESULT R/bounded collect-json blend-dev-source-01-v22: PARKED_OBSERVER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T120717.688789+0000/result.json; original remote job retained.
