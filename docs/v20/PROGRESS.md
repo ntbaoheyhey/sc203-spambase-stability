@@ -7417,3 +7417,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:34:37.407185+00:00 — PRE-STEP v22/CPU F0 evaluation certification: authority=v22 2/5b/5e; duplicate check=original 98-test certificate retained, new CPU plan validation only; account=lquangnhtt/CPU/GPU=0. Preserve all numerical renderers, metrics and gates; certify both original GPU and complete CPU recovery bindings with original seal fault tests.
 
 2026-11-11T18:34:46.910296+00:00 — RESULT v22/CPU F0 evaluation compatibility: 106 packaged tests and original committed CPU plans PASS; evidence=outputs/v16_20261108T162135Z/v22/cpu-f0-evaluation-preparation-v1/receipt.json
+
+2026-11-11T18:35:33.020002+00:00 — PRE-STEP v22/original CPU owner status: authority=v22 5b/5e; duplicate check=committed original identities, terminal owners skipped; account=lquangnhtt/GPU=0. Serialized read-only polls, no resubmission, metrics or model calls.
+
+2026-11-11T18:35:42.688232+00:00 — RESULT v22/original CPU owner status: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-cpu-r1-v22", "RUNNING"], ["blend-dev-source-03-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cpu-active-observations/2026-11-11T183533.019647+0000/receipt.json
