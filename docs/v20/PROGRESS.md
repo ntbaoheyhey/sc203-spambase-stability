@@ -3823,3 +3823,35 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:53:27.965535+00:00 — RESULT R/bounded poll extension-render-6: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T015325.612515+0000/result.json; original remote job retained.
 
 2026-11-11T01:53:29.084551+00:00 — RESULT R/bounded poll extension-render-1-capacity-r1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T015326.846963+0000/result.json; original remote job retained.
+
+2026-11-11T01:55:26.569978+00:00 — PRE-STEP group/share: authority=AUTHORIZATION.md additional-accounts/group amendment and user exact group URL; duplicate check=existing owner inventory/IAM before change; account=aajayagh, GPU=0; target=aajayagh/sc203-v20-codec-generate-1-20261110. No notebook submission or metric call.
+
+2026-11-11T01:55:27.716958+00:00 — PRE-STEP group/inventory: authority=AUTHORIZATION.md additional-accounts/group amendment and user exact group URL; duplicate check=existing owner inventory/IAM before change; account=tietietie, GPU=0; target=sc203-sonicmaster. No notebook submission or metric call.
+
+2026-11-11T01:55:28.933519+00:00 — PRE-STEP group/inventory: authority=AUTHORIZATION.md additional-accounts/group amendment and user exact group URL; duplicate check=existing owner inventory/IAM before change; account=vientaifjs, GPU=0; target=sc203-sonicmaster. No notebook submission or metric call.
+
+2026-11-11T01:55:30.072373+00:00 — PRE-STEP group/inventory: authority=AUTHORIZATION.md additional-accounts/group amendment and user exact group URL; duplicate check=existing owner inventory/IAM before change; account=lquangnhtt, GPU=0; target=sc203-sonicmaster. No notebook submission or metric call.
+
+2026-11-11T01:55:31.299423+00:00 — PRE-STEP group/inventory: authority=AUTHORIZATION.md additional-accounts/group amendment and user exact group URL; duplicate check=existing owner inventory/IAM before change; account=mnhcutephoomaique, GPU=0; target=sc203-sonicmaster. No notebook submission or metric call.
+
+2026-11-11T01:55:32.096489+00:00 — RESULT group/inventory: SC203_OWNED_INVENTORY_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/v2-inventory-vientaifjs-2026-11-11T015528.933231+0000/result.json
+
+2026-11-11T01:55:32.307837+00:00 — RESULT group/inventory: SC203_OWNED_INVENTORY_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/v2-inventory-tietietie-2026-11-11T015527.716676+0000/result.json
+
+2026-11-11T01:55:32.414235+00:00 — PRE-STEP R/bounded poll extension-codec-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:55:33.565306+00:00 — PRE-STEP R/bounded poll extension-codec-6: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:55:33.771151+00:00 — RESULT group/inventory: SC203_OWNED_INVENTORY_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/v2-inventory-mnhcutephoomaique-2026-11-11T015531.299141+0000/result.json
+
+2026-11-11T01:55:33.945625+00:00 — RESULT group/share: SC203_GROUP_IAM_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/v2-share-aajayagh-2026-11-11T015526.569699+0000/result.json
+
+2026-11-11T01:55:34.431606+00:00 — RESULT group/inventory: SC203_OWNED_INVENTORY_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/v2-inventory-lquangnhtt-2026-11-11T015530.072045+0000/result.json
+
+2026-11-11T01:55:34.737533+00:00 — PRE-STEP R/bounded poll extension-codec-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:55:35.766420+00:00 — RESULT R/bounded poll extension-codec-1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T015532.413585+0000/result.json; original remote job retained.
+
+2026-11-11T01:55:35.889938+00:00 — RESULT R/bounded poll extension-codec-6: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T015533.564950+0000/result.json; original remote job retained.
+
+2026-11-11T01:55:36.937159+00:00 — RESULT R/bounded poll extension-codec-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T015534.737230+0000/result.json; original remote job retained.
