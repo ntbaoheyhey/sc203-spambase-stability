@@ -7775,3 +7775,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:18:23.033713+00:00 — PRE-STEP v23/F0 first remote submit after local mutex release: authority=W.6 and fix-1; duplicate check=original local BlockingIOError, no HTTP/identity/intent/kernel/registered ref; account=lquangnhtt, CPU/GPU=0. Preserve original failed dispatch receipt and use a new attempt receipt; immutable source, rows and scientific pins unchanged.
 
 2026-11-11T21:18:29.116633+00:00 — RESULT v23/F0 first remote submit: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/local-dispatch-recovery/2026-11-11T211829.115010+0000/receipt.json
+
+2026-11-11T21:19:09.513134+00:00 — PRE-STEP v23/F0 private input distribution: authority=W.6 and recorded private SC203 sharing; duplicate check=existing immutable source notebooks, original recipient HTTP403 receipts and absent new bootstrap identities; account=none/GPU=0. Prepare private read grants only, retaining all owners, versions, bindings and source bytes.
+
+2026-11-11T21:19:09.518658+00:00 — RESULT v23/F0 shared inputs plan prepared; evidence=outputs/v16_20261108T162135Z/v23/shared-f0-inputs-v1/receipt.json
