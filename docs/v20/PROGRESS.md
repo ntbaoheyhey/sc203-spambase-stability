@@ -8029,3 +8029,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T22:01:43.015141+00:00 — PRE-STEP v23/first CPU request after local lock: authority=fix-1/W.6; duplicate check=all original failures are local-only with no HTTP/intent/identity; account=sirvesta128/GPU=0; wait for existing global controller mutex, then one remote call only.
 
 2026-11-11T22:01:47.816067+00:00 — RESULT v23/first CPU request after local lock: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/local-dispatch-recovery/2026-11-11T220143.014816+0000/receipt.json
+
+2026-11-11T22:02:51.401569+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-11T22:03:33.450110+00:00 — RESULT v23/F0 wave observation: 18 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-11T220251.401230+0000/receipt.json
