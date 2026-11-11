@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T13:38:53.686634+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T13:39:50.696857+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 bounded collect-json train-ec-p07-v22
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b91e6be9b4ec3ed1cea38a160ce5829321ed8ec9`.
+Phase/step: v22 bind original owner-private inputs train-ec-p17-v22
+Exact next action: Submit this first native-mono EC owner once; preserve all original collectors. Complete full train-cache audit and measured matched F0 budget next.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8bb6b1fbaab859f1b6fda5add38dfc4f5543e2b5`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T133853.686634+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 99.902 GB (99901542400 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T133950.696857+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 99.823 GB (99823333376 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 152 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
