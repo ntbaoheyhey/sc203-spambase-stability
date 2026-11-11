@@ -7247,3 +7247,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T17:34:30.023219+00:00 — PRE-STEP v22/local checkpoint repair: authority=fix-1 and 5b/5e; duplicate check=completed third-owner 20-test preparation and original CPU poll receipts, no third-owner submit; account=none/GPU=0. Three byte-identical upstream snapshots retain whitespace. Preserve every staged blob and original bundle; apply the established path-specific snapshot whitespace attributes, without replaying work.
 
 2026-11-11T17:34:31.338915+00:00 — RESULT v22/checkpoint repair: original preparation, CPU poll, source hashes and staged patch retained; evidence=outputs/v16_20261108T162135Z/v22/third-owner-checkpoint-reconciliation/2026-11-11T173430.022893+0000/receipt.json
+
+2026-11-11T17:37:47.694108+00:00 — PRE-STEP v22/original F0 and Pareto status: authority=v22 sections 2/5b/5e; duplicate check=committed original identities, read-only serialized poll, terminal owners skipped; account=lquangnhtt/GPU=0. No resubmission, scientific metric, model call or repeated seal.
+
+2026-11-11T17:37:51.876979+00:00 — RESULT v22/original F0 and Pareto status: [["fgd-f0-oracle-v22", "RUNNING"], ["dft-f0-oracle-v22", "RUNNING"], ["f0-eval-cpu-v22", "COMPLETE"], ["blend-dev-source-02-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v22/f0-active-observations/2026-11-11T173747.693830+0000/receipt.json
