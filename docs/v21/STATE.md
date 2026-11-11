@@ -1,14 +1,14 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T05:55:32.320956+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 private plan input verify sirvesta128
-Exact next action: Continue original Phase R jobs; finish private cache/bootstrap and unique train-dev baseline bindings without opening FGD gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `2ef7391ad33cc17c817132858bded0ffb7caa5c5`.
+Updated UTC: 2026-11-11T05:56:04.145120+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R submit extension-score-3-2
+Exact next action: Continue unique extension score owners and render-3 diagnosed recovery; preserve original collectors and keep F0 closed.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ff01d831f0d6ac0cf9f323e4c69ae858de6a92f1`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T055532.320956+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 110.878 GB (110877544448 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T055604.145120+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 110.845 GB (110844989440 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 96 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 97 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T05:51:06.165595+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
@@ -17,6 +17,7 @@ All 96 tracked job identities and receipt hashes are in the evidence file; termi
 | lquangnhtt | lquangnhtt/sc203-v20-extension-score-2-1-20261110 / 144313912 | 2026-11-11T03:04:33.388818+00:00 | COMPLETE / 2026-11-11T05:49:25.747337+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-extension-score-2-2-20261110 / 144314030 | 2026-11-11T03:05:36.227393+00:00 | COMPLETE / 2026-11-11T05:51:40.647252+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-extension-score-3-1-20261110 / 144337035 | 2026-11-11T05:54:53.311916+00:00 | NOT_YET_POLLED / 2026-11-11T05:54:53.311916+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-extension-score-3-2-20261110 / 144337167 | 2026-11-11T05:55:59.885451+00:00 | NOT_YET_POLLED / 2026-11-11T05:55:59.885451+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-extension-score-4-1-20261110 / 144321075 | 2026-11-11T03:56:25.948579+00:00 | RUNNING / 2026-11-11T05:51:22.991869+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-extension-score-4-2-20261110 / 144321287 | 2026-11-11T03:57:35.001356+00:00 | RUNNING / 2026-11-11T05:51:40.017772+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-score-5-1-20261110 / 144312421 | 2026-11-11T02:51:24.392997+00:00 | RUNNING / 2026-11-11T05:51:09.932436+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
