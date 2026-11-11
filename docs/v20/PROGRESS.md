@@ -6765,3 +6765,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:02:10.907704+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/full-cache-access-v1/access-plan.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-11T14:02:15.518843+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T140210.907937+0000/result.json
+
+2026-11-11T14:02:49.556330+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/full-cache-access-v1/access-plan.json and original source identities/receipts; account=tietietie, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T14:02:55.223817+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T140249.556597+0000/result.json
+
+2026-11-11T14:02:56.595468+00:00 — PRE-STEP v22/matched F0 budget preparation: authority=v22 V.4/F0 and sections 5b/5e; duplicate check=both scientific F0 arms unsubmitted, existing device profile retained, full-support CPU cache not yet certified; account=none/GPU=0. Verify a local arithmetic-only planner against synthetic complete-session, cumulative-cap, shared-account quota and stale-runtime failures. No real quota or training claim.
+
+2026-11-11T14:02:56.665536+00:00 — RESULT v22/matched budget planner: 9 packaged tests PASS; no GPU reservation, training or quality result; evidence=outputs/v16_20261108T162135Z/v22/matched-budget-preparation-v1/receipt.json
