@@ -7395,3 +7395,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:25:09.125794+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/cpu-f0-launch-binding-v1/access-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-11T18:26:44.143164+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T182509.126208+0000/result.json
+
+2026-11-11T18:29:51.463630+00:00 — PRE-STEP v22/D-0 CPU launch-ready continuation: authority=v22 D-0,2,5b,5e; duplicate check=latest complete reconciliation table, original terminal collections, committed CPU binding and recipient proof; account=none/GPU=0. Preserve existing science and single authorization; reconcile only the unfinished CPU recovery submissions.
+
+2026-11-11T18:29:51.719642+00:00 — RESULT v22/D-0 CPU launch boundary reconciled; evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T182951.463274+0000/receipt.json
