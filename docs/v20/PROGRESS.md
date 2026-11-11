@@ -5915,3 +5915,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:54:40.968353+00:00 — PRE-STEP R/submit train-audio-p03-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p03-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T10:54:45.096653+00:00 — RESULT R/submit train-audio-p03-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T105440.968554+0000/result.json; no retry.
+
+2026-11-11T10:55:24.103194+00:00 — PRE-STEP v22/binary evidence private grant: authority=AUTHORIZATION.md SC203 private sharing and v22 section 5e; duplicate check=original dataset creation/id/version/private listing, prior exact-operation receipts, no new upload; account=lquangnhtt/GPU=0. Preserve owners/versions/bindings; verify recipients before their first cache job.
+
+2026-11-11T10:55:29.632187+00:00 — RESULT v22/binary evidence private grant: VERIFIED_PRIVATE_ACCESS; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/private-access/grant-lquangnhtt-2026-11-11T105524.102977+0000/result.json
