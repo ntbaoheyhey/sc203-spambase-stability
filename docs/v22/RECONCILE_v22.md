@@ -1677,3 +1677,14 @@ Latest operational table; evidence `outputs/v16_20261108T162135Z/v22/resume-afte
 | Shared F0 sigma calibration | DONE | `outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/sigma.json`; `310d72108147e727d8630c641bb13df3566356331ea0f1d5403dd3c5b6d6bee0` | Reuse original committed result. |
 | Original binary metadata certification | DONE | `outputs/v16_20261108T162135Z/v20b/binary-evidence-v22/summary-collection.json`; `df1c03d71467eba2f81f320bf51481b5b3d38deb7c92945cdf2f8b7bf53ee9f9` | Reuse original committed result. |
 | Paired FGD/DFT pinned execution contracts | DONE | `outputs/v16_20261108T162135Z/v20b/bootstrap-dft-execution-v22/collected/dft-execution-bootstrap/result.json`; `9a643bda0d30e2c40036499174281f0314ecc92b914e9068fc25e82d27128a9f` | Reuse original committed result. |
+
+## 2026-11-11T12:02:10.833009+00:00 — continued native-mono recovery
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R / fixed baselines / research | DONE | Original committed results retained; no repeated analysis |
+| Original p04 extraction diagnosis | DONE | `outputs/v16_20261108T162135Z/v22/original-audio-shape-local-v1/diagnosis.json`; valid mono C, unchanged LFS shard |
+| Mono compatibility implementation | DONE | `outputs/v16_20261108T162135Z/v22/native-mono-compatibility-v1/receipt.json`; 21 tests; original bytes preserved |
+| Train audio / EC cache | IN PROGRESS | Collect original owners, submit unique prepared EC owners; separately bind p04 recovery |
+| Matched F0 GPU profile | DONE | Original `f0-profile-v22` passed; actual cache I/O feasibility remains |
+| F0 FGD/DFT, F1 and F2 | NOT STARTED | No quality result or new training; prerequisites stay binding |

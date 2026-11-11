@@ -13,6 +13,7 @@ import numpy as np
 from sonic_panel.fgd_contracts import (
     decoded_audio_digest, pinned_json, require_codec_branch, sha256_file,
 )
+from sonic_panel.fgd_audio_channels import verify_decoded_reuse
 
 
 def write_new(path, value):
@@ -125,8 +126,7 @@ def build_clean_cache(spec, encode_mode, output):
                 raise ValueError('Clean target changed before encoding')
             wave, rate = sf.read(row['C']['path'],dtype='float32',always_2d=True)
             first = pinned_json(row['first_seen_C'])
-            if wave.shape != (1323000,2) or decoded_audio_digest(wave,rate) != first['decoded']:
-                raise ValueError('Clean decoded audio differs from first-seen identity')
+            wave = verify_decoded_reuse(wave, rate, first)
             latent = np.asarray(encode_mode(np.ascontiguousarray(wave.T[None])))
             if latent.shape != (1,64,645) or latent.dtype != np.float32 or not np.isfinite(latent).all():
                 raise ValueError('Frozen encode.mode must return finite float32 (1,64,645)')

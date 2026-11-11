@@ -14,6 +14,7 @@ from sonic_panel.fgd_contracts import (
     verify_stored_shard,
 )
 from sonic_panel.fgd_train_shards import gated_partition
+from sonic_panel.fgd_audio_channels import canonical_audio
 
 
 def write_new(path, value):
@@ -124,9 +125,8 @@ def extract_partition(spec, mount_roots, new_paths, output):
                     if not isinstance(body, bytes):
                         raise ValueError('Original FLAC bytes required')
                     wave, rate = sf.read(io.BytesIO(body), dtype='float32', always_2d=True)
-                    if wave.shape != (1323000, 2) or rate != 44100 or not np.isfinite(wave).all():
-                        raise ValueError('Expected finite 30-second stereo original audio')
-                    decoded = decoded_audio_digest(wave, rate)
+                    canonical, native_info = canonical_audio(wave, rate)
+                    decoded = decoded_audio_digest(canonical, rate)
                     if branch == 'C':
                         previous = clean_by_source.setdefault(row['source_id'], decoded)
                         if previous != decoded:
@@ -135,11 +135,15 @@ def extract_partition(spec, mount_roots, new_paths, output):
                     with audio.open('xb') as stream:
                         stream.write(body)
                     first = folder/('first-seen-'+branch+'.json')
-                    first_seen_receipt(first, dict(id=row['id'], source_id=row['source_id'],
+                    first_value = dict(id=row['id'], source_id=row['source_id'],
                         role='fgd-train', official_split='train', branch=branch, decoded=decoded,
                         original_flac_sha256=sha256_file(audio),
                         manifest_sha256=spec['manifest']['sha256'],
-                        stored_shard_receipt_sha256=receipts[name]['sha256']))
+                        stored_shard_receipt_sha256=receipts[name]['sha256'])
+                    # Existing stereo receipt schema/digest remains unchanged.
+                    if wave.shape[1] == 1:
+                        first_value['native_audio'] = native_info
+                    first_seen_receipt(first, first_value)
                     record[branch] = dict(path=str(audio), sha256=sha256_file(audio))
                     record['first_seen_'+branch] = dict(path=str(first), sha256=sha256_file(first))
                 write_new(folder/'receipt.json', record)
