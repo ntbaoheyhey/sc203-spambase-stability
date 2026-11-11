@@ -419,3 +419,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one operation, no retry or scientific call.
 - Next alternative: inspect saved request/transport, retain owner-local scoring and original jobs.
 - User decision: none for permitted private alternatives.
+
+## 2026-11-11T08:19:57.053242+00:00 — new private metadata readback diagnosis
+
+- Item: PARKED_READBACK_DIAGNOSED.
+- Evidence: `outputs/v16_20261108T162135Z/v22/blend-metadata-transport-v1/operations/diagnose-listing-2026-11-11T081957.053138+0000/result.json`; original CreateDataset returned success, original owner GetDataset returned 403.
+- Attempts: one creation, one direct readback, one independent own-dataset/list-files diagnosis; no duplicate upload, metric or permission write.
+- Next alternative: use verified listing identity for owner IAM readback if available; otherwise keep the original private resource parked and use a proven owner-local transport.
+- User decision: none for currently authorized read-only/private alternatives.
