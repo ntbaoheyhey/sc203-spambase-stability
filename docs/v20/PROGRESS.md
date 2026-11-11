@@ -4933,3 +4933,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T05:41:06.219599+00:00 — RESULT R/bounded poll extension-score-2-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T054103.898579+0000/result.json; original remote job retained.
 
 2026-11-11T05:41:11.486142+00:00 — RESULT R/bounded poll extension-score-4-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T054105.733960+0000/result.json; original remote job retained.
+
+2026-11-11T05:41:33.936227+00:00 — PRE-STEP v22/R bind extension-score-3-2: authority=AUTHORIZATION.md v22 Phase R; duplicate check=committed 12-owner source plan, original full collection hashes, absent bundle/intent; account=sirvesta128, CPU/GPU=0. Same metric implementation/runtime; no scoring during packaging.
+
+2026-11-11T05:41:33.978975+00:00 — RESULT v22/R bound extension-score-3-2 with original input hashes and sealed metadata export; evidence=outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-3-2/distribution.json
