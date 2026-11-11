@@ -5313,3 +5313,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T06:57:05.697135+00:00 — RESULT R/bounded poll extension-score-3-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T065701.770659+0000/result.json; original remote job retained.
 
 2026-11-11T06:57:06.263122+00:00 — RESULT R/bounded poll extension-score-4-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T065703.246747+0000/result.json; original remote job retained.
+
+2026-11-11T06:58:27.132379+00:00 — PRE-STEP v22/DFT pinned synthetic CPU preparation: authority=v22 mandatory DFT and section 5e; duplicate check=DFT local-only receipt and unique absent bootstrap identity; account=mnhcutephoomaique, CPU/GPU=0. Reuse passing owner-local offline wheel cache; no audio, scientific metric, pretrained model or training.
+
+2026-11-11T06:58:27.189233+00:00 — RESULT v22/DFT runtime bundle prepared; pinned offline CPU only, training gate remains closed; evidence=outputs/v16_20261108T162135Z/v22/dft-bootstrap-preparation-v1/receipt.json
