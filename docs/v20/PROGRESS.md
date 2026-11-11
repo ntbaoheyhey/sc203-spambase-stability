@@ -6845,3 +6845,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:16:58.946120+00:00 — PRE-STEP v22/sparse predecessor transport: authority=v22 Pareto reporting and sections 5b/5e; duplicate check=original first blend owner COMPLETE and collected, zero new metric or job; account=none/GPU=0. Test inherited-source reconstruction against immutable original seals before binding another blend owner. Local draft/compilation preceded this log; no execution, data change or scientific call occurred.
 
 2026-11-11T14:16:59.313035+00:00 — RESULT v22/sparse predecessor transport: 10 synthetic tests PASS; evidence=outputs/v16_20261108T162135Z/v22/blend-sparse-cache-preparation-v1/receipt.json; no original evidence or metric changed.
+
+2026-11-11T14:17:34.593719+00:00 — PRE-STEP v22/active cache status batch: authority=v22 section 5/5b/5e; duplicate check=original submitted identities, status-only, no metric or new job; accounts=lquangnhtt; GPU=0. Serialized per account, preserving all running owners and collectors.
+
+2026-11-11T14:17:37.040770+00:00 — RESULT v22/active cache status batch: [["train-ec-p17-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cache-status/2026-11-11T141734.575487+0000/receipt.json
