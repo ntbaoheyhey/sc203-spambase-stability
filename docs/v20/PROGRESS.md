@@ -7215,3 +7215,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T17:23:14.567159+00:00 — PRE-STEP v22/original F0 bounded logs: authority=sections 5b/5e; duplicate check=only committed original pilot and CPU-profile identities; account=lquangnhtt/GPU=0. Read-only serialized streams, at most 15 seconds each; no retry, metric or job mutation.
 
 2026-11-11T17:23:49.589789+00:00 — RESULT v22/original F0 bounded logs saved; evidence=outputs/v16_20261108T162135Z/v22/f0-live-observations/2026-11-11T172314.566814+0000/receipt.json
+
+2026-11-11T17:24:24.179321+00:00 — PRE-STEP v22/seal inherited final-checkpoint transport: authority=v22 sections 2/5b/5e; duplicate check=original CPU profile collection and complete source ownership, no F0 render/scoring submission; account=none/GPU=0. Finish the inherited 17:16 preparation using exact numerical renderers and sealed Cv. Only synthetic tests and metadata partitioning; final checkpoints and actual mounted setup remain required.
+
+2026-11-11T17:24:33.242032+00:00 — RESULT v22/F0 evaluation transport preparation: packaged tests PASS; 19 complete-source groups per arm; evidence=outputs/v16_20261108T162135Z/v22/f0-evaluation-transport-preparation-v1/receipt.json

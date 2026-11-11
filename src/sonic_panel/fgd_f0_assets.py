@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
 
 import numpy as np
 
@@ -34,7 +35,20 @@ def contained(root, relative):
     return path
 
 
-def locate(root, pattern, digest):
+def locate(root, pattern, digest, owner_ref=None):
+    if owner_ref is not None:
+        require(isinstance(owner_ref, str) and
+                re.fullmatch(r'[A-Za-z0-9_-]+/[A-Za-z0-9_-]+', owner_ref),
+                'Invalid bound original notebook owner')
+        root = Path(root)
+        target = contained(root, 'notebooks/'+owner_ref+'/'+pattern)
+        current = root
+        for part in target.relative_to(root).parts:
+            current = current/part
+            require(not current.is_symlink(), 'Symlink in bound original notebook path')
+        require(target.is_file() and sha256_file(target) == digest,
+                'Missing or changed bound original notebook result')
+        return target
     matches = [path for path in Path(root).rglob(pattern)
                if path.is_file() and sha256_file(path) == digest]
     require(len(matches) == 1, 'Exactly one original mounted result required')
@@ -80,7 +94,7 @@ def verify_f0_mounted_assets(spec, input_root, *, arm='FGD'):
     clean_refs = {row['source_id']: row for row in verified['clean_rows']}
     audio, generated, verified_shards = {}, {}, set()
     for owner in spec['audio_results']:
-        result_path = locate(input_root, 'fgd-audio/result.json', owner['sha256'])
+        result_path = locate(input_root, 'fgd-audio/result.json', owner['sha256'], owner.get('owner_ref'))
         result = read(result_path)
         records = owner_rows(result, 'COMPLETE_VERIFIED_TRAIN_AUDIO', spec['manifest']['sha256'])
         require(result['expected_lfs_sha256'] == spec['lfs_manifest']['sha256']
@@ -130,7 +144,7 @@ def verify_f0_mounted_assets(spec, input_root, *, arm='FGD'):
                 clean_reference=clean_refs[meta['source_id']])
     require(set(audio) == set(selected), 'Missing original audio support')
     for owner in spec['generated_results']:
-        result_path = locate(input_root, 'fgd-baseline-generated/result.json', owner['sha256'])
+        result_path = locate(input_root, 'fgd-baseline-generated/result.json', owner['sha256'], owner.get('owner_ref'))
         result = read(result_path)
         records = owner_rows(result, 'COMPLETE_FIXED_BASELINE_GENERATION', spec['manifest']['sha256'])
         require(result['metric_calls'] == result['training_steps'] == 0
