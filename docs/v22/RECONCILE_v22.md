@@ -619,3 +619,11 @@ Evidence: `outputs/v16_20261108T162135Z/v22/resume/2026-11-11T055136.117630+0000
 | extension-score-6-2 | COMPLETE | IN PROGRESS | 2026-11-11T05:41:03.712316+00:00 |
 
 Combined Phase R remains unfinished. FGD/DFT training remains gated. No sealed scores were recomputed, and no job or amendment was duplicated.
+
+## 2026-11-11T05:57:00.366210+00:00 — metric validity side track complete
+
+| Item | State | Evidence |
+|---|---|---|
+| v22 metric validity from sealed forty-source data | DONE | `outputs/v16_20261108T162135Z/v22/metric-validity-v1/receipt.json`, SHA256 `7dd712bba341eb9d99d95ab4c0d584a30fb46ec0bb33f9a37b2be6a4147c7080` |
+
+No scoring, bootstrap rerun or scientific gate change.

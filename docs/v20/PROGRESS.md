@@ -5001,3 +5001,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T05:56:04.109774+00:00 — RESULT R/submit extension-score-3-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T055558.891127+0000/result.json; no retry.
 
 2026-11-11T05:56:24.539147+00:00 — RESULT v22/R original metadata extension-score-6-2: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v22/extension-collections/2026-11-11T055557.749858+0000
+
+2026-11-11T05:57:00.365127+00:00 — PRE-STEP v22/metric validity: authority=v22 V change 3 and 5e; duplicate check=committed complete forty-source analysis/audit and original evidence hashes, report absent; account=none, quota=0 GPU. Render stored estimates/intervals only, zero score or bootstrap calls.
+
+2026-11-11T05:57:00.366499+00:00 — RESULT v22/metric validity report complete; zero scientific recomputation; evidence=outputs/v16_20261108T162135Z/v22/metric-validity-v1/receipt.json
