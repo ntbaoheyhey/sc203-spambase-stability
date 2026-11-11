@@ -6973,3 +6973,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T15:05:47.164953+00:00 — RESULT v22/account reconciliation: vanthinhh, 9 profiles; supplied key matches original owner-only credential and identity; no duplicate registration or authorization. Evidence=outputs/v16_20261108T162135Z/v22/account-resume-reconciliation/2026-11-11T150547.164443+0000/receipt.json
 
 2026-11-11T15:06:13.850103+00:00 — PRE-STEP v22/F0 compact owner transport: authority=v22 section 2 and 5b/5e; duplicate check=both arms unsubmitted, original full-cache-r1-v22 RUNNING, existing scientific worker and entry preserved; account=none/GPU=0. Prepare only hash-bound original metadata staging for the smaller recovery, plus integrity tests. No job, model, score or data change.
+
+2026-11-11T15:07:43.914491+00:00 — RESULT v22/compact F0 original-owner transport: 22 packaged integrity/entry tests PASS; unchanged certified worker and gates, no jobs or model calls; evidence=outputs/v16_20261108T162135Z/v22/paired-f0-owner-transport-preparation-v1/receipt.json
