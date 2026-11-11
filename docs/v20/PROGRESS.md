@@ -2869,3 +2869,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:01:51.214235+00:00 — RESULT R/bounded live observation ablation-score-1-2: {"elapsed_seconds": 13113.185941835, "completed_records": 325, "row": "codec-EnCodec-48k"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T000147.862936+0000/result.json
 
 2026-11-11T00:01:54.297090+00:00 — RESULT R/bounded collect-json ablation-metadata-export-1-4: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T000146.828531+0000/result.json; original remote job retained.
+
+2026-11-11T00:02:16.200523+00:00 — PRE-STEP R/collect original metadata archives: authority=Phase R original collection and AUTHORIZATION.md fix-3; duplicate check=one terminal transfer, absent original receipts, no active original collectors, exact source version/result/listing pins; account=vientaifjs, CPU/GPU=0. Download metadata only, verify archives and all members before writes; zero metric/model/audio calls.
+
+2026-11-11T00:02:17.233369+00:00 — PRE-STEP R/bounded poll ablation-score-1-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:02:18.662377+00:00 — RESULT R/bounded poll ablation-score-1-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T000217.233053+0000/result.json; original remote job retained.
+
+2026-11-11T00:02:24.402667+00:00 — RESULT R/original metadata import ablation-score-1-4: 6211 exact file hashes PASS; original metric identity retained; evidence=outputs/v16_20261108T162135Z/v20b/ablation-score-1-4/metadata-collection.json
