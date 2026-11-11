@@ -289,3 +289,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one operation, no job/download or metric.
 - Next alternative: diagnose exact error; wait for original account collector or use verified independent owner.
 - User decision: none for approved private six-account access; no public sharing or integrity waiver.
+
+## 2026-11-11T01:22:45.543879+00:00 — equivalent capacity alternative prepared
+
+- Item: extension-codec-4 was never created.
+- Evidence: `outputs/v16_20261108T162135Z/v20b/extension-codec-4/rejected-no-job.json`; new immutable plan `outputs/v16_20261108T162135Z/v21/phase-r-extension-capacity-v1/extension-codec-4-capacity-r1/plan.json`.
+- Attempts: original refused request retained; alternative not submitted.
+- Next alternative: use lquangnhtt after recipient input/model verification and fresh session/quota checks; identical scientific files and source support.
+- User decision: none within fix-3; no integrity or scientific gate waived.
