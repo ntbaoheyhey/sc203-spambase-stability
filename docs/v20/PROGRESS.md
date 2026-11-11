@@ -3325,3 +3325,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:48:46.895779+00:00 — RESULT R/bounded poll baseline-score-dev4-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T004845.337959+0000/result.json; original remote job retained.
 
 2026-11-11T00:48:49.664913+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T004844.219030+0000/result.json
+
+2026-11-11T00:49:23.139594+00:00 — PRE-STEP R/bounded poll codec-metadata-export-v2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:49:25.407613+00:00 — RESULT R/bounded poll codec-metadata-export-v2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T004923.139263+0000/result.json; original remote job retained.
