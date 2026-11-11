@@ -8075,3 +8075,33 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T22:14:33.809549+00:00 — PRE-STEP R/submit fgd-f0-render-12-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-render-12-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T22:14:40.338433+00:00 — RESULT R/submit fgd-f0-render-12-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T221433.809800+0000/result.json; no retry.
+
+2026-11-11T22:15:14.823550+00:00 — PRE-STEP R/submit dft-f0-render-12-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-render-12-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T22:15:22.121951+00:00 — RESULT R/submit dft-f0-render-12-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T221514.823755+0000/result.json; no retry.
+
+2026-11-11T22:15:52.473469+00:00 — PRE-STEP R/submit fgd-f0-render-13-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-render-13-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T22:15:59.314495+00:00 — RESULT R/submit fgd-f0-render-13-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T221552.473668+0000/result.json; no retry.
+
+2026-11-11T22:16:29.442683+00:00 — PRE-STEP R/submit fgd-f0-render-14-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-render-14-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T22:16:35.255184+00:00 — RESULT R/submit fgd-f0-render-14-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T221629.442898+0000/result.json; no retry.
+
+2026-11-11T22:17:04.732421+00:00 — PRE-STEP v23/D-0 resume final F0: authority=D-0/W.1-W.6/5b/5e; duplicate check=committed distribution, original submissions, final receipts and global registry; account=none/quota=0 GPU. Read metadata only, preserve every original owner and sealed metric; do not repeat authorization or training.
+
+2026-11-11T22:17:04.795587+00:00 — RESULT v23/D-0 final F0 re-entry: original final checkpoints and unique distribution verified; evidence=outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T221704.732742+0000/receipt.json
+
+2026-11-11T22:17:05.932057+00:00 — PRE-STEP R/submit fgd-f0-render-15-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=cementtttt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-render-15-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T22:17:12.301719+00:00 — RESULT R/submit fgd-f0-render-15-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T221705.932292+0000/result.json; no retry.
+
+2026-11-11T22:18:06.194480+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-11T22:18:07.392952+00:00 — PRE-STEP R/submit fgd-f0-render-16-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tnpham1710, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-render-16-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T22:18:11.591838+00:00 — PRE-STEP v23/local state layout repair: authority=5b/fix-1/W.6; duplicate check=original live job identities retained, no remote request; account=none/quota=0 GPU. More active jobs overflowed the 60-line STATE limit. Group display rows by account while retaining every identity, timestamp, status, session bound and original evidence receipt.
+
+2026-11-11T22:18:11.595224+00:00 — RESULT v23/local state layout repair: syntax compiled; original code retained; evidence=outputs/v16_20261108T162135Z/v23/state-layout-repair/2026-11-11T221811.591500+0000/receipt.json. Pending completed operations need checkpoint reconciliation only, never resubmission.
+
+2026-11-11T22:18:13.328843+00:00 — RESULT R/submit fgd-f0-render-16-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T221807.393206+0000/result.json; no retry.
