@@ -1,16 +1,17 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T08:11:19.860243+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 bounded poll extension-score-3-2
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `a63a18b6e4a488a916f2380918472bcdbc6efbda`.
+Updated UTC: 2026-11-11T08:11:55.759805+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R submit bootstrap-blend-signed-v22
+Exact next action: Collect this unique software certification after completion; prepare immutable original metadata cache and serial blend owners; monitor original extension-score-3-1/2.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `da3008e25abe1783ee3ffe956e64a196c1dc7e13`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T081119.860243+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 107.440 GB (107440467968 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T081155.759805+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 107.419 GB (107419226112 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 101 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 102 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-bootstrap-blend-signed-v22-20261110 / 144357042 | 2026-11-11T08:11:52.203222+00:00 | NOT_YET_POLLED / 2026-11-11T08:11:52.203222+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T08:04:48.585118+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-extension-score-3-1-20261110 / 144337035 | 2026-11-11T05:54:53.311916+00:00 | RUNNING / 2026-11-11T08:10:46.699026+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-extension-score-3-2-20261110 / 144337167 | 2026-11-11T05:55:59.885451+00:00 | RUNNING / 2026-11-11T08:11:19.765915+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
