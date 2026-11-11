@@ -7159,3 +7159,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:54:06.747575+00:00 — PRE-STEP v22/original F0 and Pareto status: authority=v22 sections 2/5b/5e; duplicate check=committed original identities, read-only serialized poll, terminal owners skipped; account=lquangnhtt/GPU=0. No resubmission, scientific metric, model call or repeated seal.
 
 2026-11-11T16:54:17.340497+00:00 — RESULT v22/original F0 and Pareto status: [["fgd-f0-oracle-v22", "RUNNING"], ["dft-f0-oracle-v22", "RUNNING"], ["f0-eval-cpu-v22", "RUNNING"], ["blend-dev-source-02-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/f0-active-observations/2026-11-11T165406.747217+0000/receipt.json
+
+2026-11-11T16:55:50.518039+00:00 — PRE-STEP v22/D-0 active-pilot reconciliation: authority=v22 D-0 and sections 5b/5e; duplicate check=prior full reconciliation, original committed submissions and sealed analysis hashes; account=none/GPU=0. Preserve all completed work and the single authorization entry; add the omitted CPU timing owner to live-state tracking without modifying any experiment.
+
+2026-11-11T16:55:50.884418+00:00 — RESULT v22/D-0 active-pilot reconciliation: original FGD/DFT running, CPU evaluation owner added to live tracking, all prior Phase R/research/baseline evidence retained; evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T165550.518321+0000/receipt.json

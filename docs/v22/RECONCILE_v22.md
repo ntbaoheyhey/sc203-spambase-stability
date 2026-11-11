@@ -1842,3 +1842,38 @@ Evidence: `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T163529.74
 | v22 final report/cooperative watcher stop | NOT STARTED | `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T163529.741579+0000/receipt.json` |
 
 Next: fresh serialized poll of the original blend owner, fresh quota, then bind and first-submit matched F0 pilots from the passing full-cache audit. No gate pass is inferred from cache or software verification.
+
+## 2026-11-11T16:55:50.877305+00:00 — original F0 pilots active, no replay
+
+Evidence: `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T165550.518321+0000/receipt.json`, SHA256 `9a8a74cc12cee7c5878ba62c7970c71c2dbdf4b18a8a1bc42731b7b6680075e9`. All earlier rows remain historical. The original pilot identities and runtime-profile owner are verified against committed submissions; no prior work or amendment was repeated.
+
+| Item | State | Evidence (hashes in receipt) |
+|---|---|---|
+| v21 onboarding, metadata/model hashes and original collector | DONE | `docs/v21/ONBOARDING_CHECK.md` |
+| v21 authorizations, amendments, fix-1/fix-3 and 5b-5e | DONE | `docs/v20/AUTHORIZATION.md` |
+| v21 forty-source analysis; original extension and baseline collections | DONE | `docs/v22/PHASE_R_FINAL.md` |
+| v21 extension registration and source ownership | DONE | `docs/v21/PHASE_R_EXTENSION.md` |
+| v21 novelty, alternatives, red team, adapter/runtime contracts | DONE | `docs/v21/FGD_DESIGN.md` |
+| v21/v22 570/64/32 train manifests and pinned LFS provenance | DONE | `outputs/v16_20261108T162135Z/v21/fgd-data-v2/audit.json` |
+| v21 M1/B1-0 fixed train-dev baseline report | DONE | `docs/v21/BASELINES_TRAIN_DEV.md` |
+| v21 report skeleton, related work and sealed figures | DONE | `docs/v21/REPORT_v21.md` |
+| Private SC203 group sharing | IN PROGRESS (PARKED) | `docs/v21/BLOCKED.md` |
+| v22 R.1-R.4: full 100-source audit, H1-H4, codec branch and report | DONE | `docs/v22/PHASE_R_FINAL.md` |
+| v22 V.4 single direction authorization and compute rules | DONE | `docs/v20/AUTHORIZATION.md` |
+| v22 V.5 literature, novelty, DFT red-team and listening protocol | DONE | `docs/v22/RESEARCH_v22.md` |
+| v22 metric validity from original sealed results | DONE | `docs/v22/METRIC_VALIDITY_FINDINGS.md` |
+| v22 matched DFT, worker and evaluation contracts | DONE (PREPARATION) | `docs/v22/DFT_DESIGN.md` |
+| v22 common sigma; 570-source original train/EC cache | DONE | `outputs/v16_20261108T162135Z/v20b/full-cache-r1-v22/collected-summary/full-train-cache-owner/result.json` |
+| v22 matched budgets and immutable F0 launch binding | DONE | `outputs/v16_20261108T162135Z/v22/paired-f0-launch-binding-v2/receipt.json` |
+| v22 F0.1 FGD; F0.1 DFT; F0.2 FGD quality | IN PROGRESS (ORIGINAL PILOTS RUNNING) | `docs/v22/DFT_DESIGN.md` |
+| v22 F1 predicted latents | IN PROGRESS (DEV EXISTS) | `docs/v21/BASELINES_TRAIN_DEV.md` |
+| v22 F1 matched training, seeds and G-F1/19 types | NOT STARTED | `docs/v22/DIRECTION_PROPOSAL.md` |
+| v22 ablations, low-band/select-only choices and fANOVA | NOT STARTED | `docs/v22/PARETO_PROTOCOL.md` |
+| v22 blend frontier | IN PROGRESS (ORIGINAL SECOND OWNER) | `docs/v22/PARETO_PROTOCOL.md` |
+| v22 V.6 direction proposal | DONE (NO SWITCH; EMPIRICAL EVIDENCE PENDING) | `docs/v22/DIRECTION_PROPOSAL.md` |
+| v22 F2 preregistration/freeze and permitted latent preparation | NOT STARTED | `docs/v22/DIRECTION_PROPOSAL.md` |
+| v22 state/handoff/watcher/accounting operations | IN PROGRESS | `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T163529.741579+0000/receipt.json` |
+| v22 final report/cooperative watcher stop | NOT STARTED | `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T163529.741579+0000/receipt.json` |
+| v22 CPU evaluation timing and full-source partition binding | IN PROGRESS | `outputs/v16_20261108T162135Z/v20b/f0-eval-cpu-v22/submission.json` |
+
+Next: monitor the original pilots; collect the original CPU evaluation timing and bind complete-source dev evaluations to the final checkpoints only. F1/F2 and any direction switch remain independently gated.
