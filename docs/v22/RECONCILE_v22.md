@@ -1451,3 +1451,13 @@ All 100 official-train sources passed the complete-support audit and unchanged r
 | Blend metadata transport | IN PROGRESS | Original cancellation parked; binary alternative prepared |
 
 All original authorizations remain single entries. New transport evidence: `outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/manifest.json`.
+
+## 2026-11-11T10:24:54.145081+00:00 — current F0 continuation
+
+| Item | State | Evidence / next |
+|---|---|---|
+| Phase R final / baseline / research / validity | DONE | Existing committed sealed reports retained |
+| Shared F0 sigma | DONE | `outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/sigma.json` |
+| Binary evidence verification | IN PROGRESS | Unique short-name verifier submitted after complete owner absence audit |
+| First fixed train cache partition | IN PROGRESS | `outputs/v16_20261108T162135Z/v22/train-audio-part21-preparation-v2/receipt.json`; 24 tests PASS; CPU audio owner prepared |
+| Real F0 training, F0/F1 gates and F2 freeze | NOT STARTED | Full cache, measured GPU feasibility and immutable paired training plan still required |
