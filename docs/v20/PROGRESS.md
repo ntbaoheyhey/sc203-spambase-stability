@@ -3307,3 +3307,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:45:09.217674+00:00 — PRE-STEP R/registered one-time extension manifest: authority=AUTHORIZATION.md v20c item 4, CAUSAL_ABLATION.md:24 and fix-3; duplicate check=original forty-source result/manifest immutable, no extension directory or submission, all FGD/prior sources excluded; account=none/GPU=0. Select sixty additional official-train sources by metadata only from already hash-verified cached shards. No audio transfer, metric call or FGD training.
 
 2026-11-11T00:45:11.994262+00:00 — RESULT R/registered extension frozen: original 40 preserved + 60 disjoint train sources; cached shards only, no new HF/Mac audio, no metric/model/GPU calls. Evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-v1/audit.json
+
+2026-11-11T00:46:04.018553+00:00 — PRE-STEP R/prepare cache-only extension materialization and integrity tests: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-11T00:47:59.795332+00:00 — PRE-STEP R/extension cache CPU bundles: authority=registered one-time extension and AUTHORIZATION.md fix-3; duplicate check=frozen new sixty-source manifest, unique absent six job folders, original forty/FGD cohorts excluded; six approved accounts, CPU/GPU=0. Each account has a passing pinned offline bootstrap; launch still requires exact recipient access. No audio downloaded or metric/model call.
+
+2026-11-11T00:47:59.927621+00:00 — RESULT R/extension cache bundles prepared: six accounts, ten complete new train sources each; eight integrity tests passed; original evidence and ongoing baseline collector preserved. Evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-cache-v1/receipt.json
