@@ -6435,3 +6435,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:37:19.633566+00:00 — PRE-STEP R/submit train-ec-p19-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-ec-p19-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T12:37:26.006860+00:00 — RESULT R/submit train-ec-p19-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T123719.633776+0000/result.json; no retry.
+
+2026-11-11T12:37:57.436669+00:00 — PRE-STEP v22/remaining clean EC owners: authority=v22 F0 and section 5e; duplicate check=original COMPLETE collections, no existing EC folder for each partition, p21 preserved; accounts=original audio owners/CPU/GPU=0. Reuse the byte-identical successful eleven-test EC package and pinned models; no download or metric, each source encoded once. Bounds use twice the observed original per-source maximum plus setup/finalization headroom.
+
+2026-11-11T12:37:57.498282+00:00 — RESULT v22/remaining original EC owners prepared: 1; evidence=outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T123757.436376+0000/receipt.json
+
+2026-11-11T12:38:03.931988+00:00 — RESULT R/bounded collect-json train-audio-p11-mono-v22: PARKED_OBSERVER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T123718.481493+0000/result.json; original remote job retained.
