@@ -7655,3 +7655,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:44:30.078164+00:00 — PRE-STEP v23/selected original reports dft-f0-cpu-r1-v22: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=225000000, projected free=86873658816. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-11T20:44:40.193770+00:00 — RESULT v23/selected reports dft-f0-cpu-r1-v22: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-11T204430.077776+0000/receipt.json
+
+2026-11-11T20:45:29.118765+00:00 — PRE-STEP v22/original serial blend collection: authority=v22 V change 2 and 5b/5e; duplicate check=original committed identity, absent collection and active collector, complete ordered predecessor receipts; account=lquangnhtt/GPU=0. Download only summaries and new seals; retain all inherited seals at their original owners. No metric, audio or job execution.
+
+2026-11-11T20:45:52.621008+00:00 — PRE-STEP v23/Pareto resume transport: maximum missing metadata transfer 100 MB; projected free bytes=86966865664. Adopt original interrupted JSON only after pinned owner/script and full seal/summary verification. No inherited metric downloads.
+
+2026-11-11T20:46:50.007842+00:00 — STATE HEAD mismatch: prior checkpoint 6f27f9f2dc66589a9bf491f428563162167e708e, live cef1b1a16b735f46546af05a8318b293c0c2abca; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T204650.007842+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
