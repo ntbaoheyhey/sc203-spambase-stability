@@ -3927,3 +3927,17 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:03:50.362923+00:00 — PRE-STEP group/verify batch: authority=AUTHORIZATION.md additional-accounts/group amendment; exact user group=sc203-sonicmaster; duplicate check=committed inventory plus previous IAM/readback receipts; owner=aajayagh, account=cementtttt, GPU=0; items=14.
 
 2026-11-11T02:04:12.551469+00:00 — RESULT group/verify batch: 14 resources processed; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/batch-verify-aajayagh-2026-11-11T020350.362587+0000/summary.json
+
+2026-11-11T02:05:13.074393+00:00 — PRE-STEP group/share batch: authority=AUTHORIZATION.md additional-accounts/group amendment; exact user group=sc203-sonicmaster; duplicate check=committed inventory plus previous IAM/readback receipts; owner=sirvesta128, account=sirvesta128, GPU=0; items=4.
+
+2026-11-11T02:05:14.205231+00:00 — PRE-STEP user steering/add one Kaggle account: authority=explicit latest user request; duplicate check=external profile identity, no credential output; account=user-supplied/GPU=0. No job or dataset/notebook modification.
+
+2026-11-11T02:05:15.458464+00:00 — PRE-STEP R/bounded poll extension-render-1-capacity-r1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:05:16.768234+00:00 — PRE-STEP group/verify batch: authority=AUTHORIZATION.md additional-accounts/group amendment; exact user group=sc203-sonicmaster; duplicate check=committed inventory plus previous IAM/readback receipts; owner=lquangnhtt, account=cementtttt, GPU=0; items=11.
+
+2026-11-11T02:05:16.777890+00:00 — RESULT group/share batch: 1 resources processed; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/batch-share-sirvesta128-2026-11-11T020513.073994+0000/summary.json
+
+2026-11-11T02:05:18.310382+00:00 — RESULT R/bounded poll extension-render-1-capacity-r1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T020515.457720+0000/result.json; original remote job retained.
+
+2026-11-11T02:05:24.040901+00:00 — RESULT user steering/account registration: verified sirvesta128, external owner-only storage, 8 authorized profiles; evidence=outputs/v16_20261108T162135Z/v21/account-expansion/2026-11-11T020524.000462+0000/receipt.json
