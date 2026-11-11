@@ -1,17 +1,17 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T09:09:04.820027+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 collect original extension seals extension-score-3-1
-Exact next action: Collect remaining terminal extension scorers; preserve running part-3 owners and keep F0 gated until combined 100-source analysis.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `6dfac2477d606d6bff149f57c599c02d719a152a`.
+Updated UTC: 2026-11-11T09:09:45.357844+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 collect original metadata certification
+Exact next action: Bind unique owner-local blend scoring after verified metadata and timing inputs; monitor original Phase R scorers and preserve closed F0 gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `467de6000ad9e3cf91ac471b115d2d4f24984d97`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T090904.820027+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 106.175 GB (106174984192 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T090945.357844+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 106.144 GB (106143727616 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 103 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | RUNNING / 2026-11-11T09:05:56.012395+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | RUNNING / 2026-11-11T09:09:45.270597+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T09:05:51.740091+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-extension-score-3-2-20261110 / 144337167 | 2026-11-11T05:55:59.885451+00:00 | RUNNING / 2026-11-11T09:05:53.714682+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
