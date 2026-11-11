@@ -67,3 +67,7 @@ The assembly guard requires all 21 original partitions, 570 train sources and 3,
 ## 2026-11-11T13:11:53.843839+00:00 — owner-bound I/O resolved; complete-cache execution prepared
 
 The sole I/O recovery passed on the pinned runtime with 31 contracts and eight measured original-data batch loads. The native audio and latent owner paths remove the identical metadata-echo ambiguity while retaining all hash checks. Complete-support CPU execution extends the existing assembly guard; 39 packaged synthetic tests pass. Evidence: `outputs/v16_20261108T162135Z/v22/full-train-cache-execution-preparation-v1/receipt.json`. All 21 original EC owners must finish before its sole launch; no F0 quality result is implied.
+
+## 2026-11-11T14:02:56.663913+00:00 — matched execution envelope prepared
+
+The arithmetic-only planner passes nine synthetic tests, including cumulative per-arm usage with the launcher margin, combined same-account quota, stale quota, incomplete cache and mismatched runtime. Both arms receive identical fixed steps and timeout derived from the slower measured arm. Original profiles and model/data pins remain unchanged. Evidence: `outputs/v16_20261108T162135Z/v22/matched-budget-preparation-v1/receipt.json`; SHA256 `b740c852d04ff27998b2c042693b3a47d910a839fb5a8935482d75942ccb6333`. Full-cache certification and fresh quota still precede any concrete F0 binding or GPU launch.
