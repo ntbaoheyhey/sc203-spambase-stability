@@ -7197,3 +7197,17 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T17:11:58.787790+00:00 — PRE-STEP v22/original F0 and Pareto status: authority=v22 sections 2/5b/5e; duplicate check=committed original identities, read-only serialized poll, terminal owners skipped; account=lquangnhtt/GPU=0. No resubmission, scientific metric, model call or repeated seal.
 
 2026-11-11T17:12:03.350258+00:00 — RESULT v22/original F0 and Pareto status: [["fgd-f0-oracle-v22", "RUNNING"], ["dft-f0-oracle-v22", "RUNNING"], ["f0-eval-cpu-v22", "COMPLETE"], ["blend-dev-source-02-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v22/f0-active-observations/2026-11-11T171158.787391+0000/receipt.json
+
+2026-11-11T17:12:46.553256+00:00 — PRE-STEP v22/original serial blend collection: authority=v22 V change 2 and 5b/5e; duplicate check=original committed identity, absent collection and active collector, complete ordered predecessor receipts; account=lquangnhtt/GPU=0. Download only summaries and new seals; retain all inherited seals at their original owners. No metric, audio or job execution.
+
+2026-11-11T17:13:46.510022+00:00 — LOCAL TOOL REPAIR v22/serial blend collection: the remote-only interpreter lacked numpy before any network call or output transfer. Use the existing Python 3.11 device environment with the existing SC203 SDK directory appended; no installation or metric-runtime change. Resume the original second owner only; GPU=0 and no job or metric replay.
+
+2026-11-11T17:13:47.799053+00:00 — PRE-STEP v22/original serial blend collection: authority=v22 V change 2 and 5b/5e; duplicate check=original committed identity, absent collection and active collector, complete ordered predecessor receipts; account=lquangnhtt/GPU=0. Download only summaries and new seals; retain all inherited seals at their original owners. No metric, audio or job execution.
+
+2026-11-11T17:16:17.691169+00:00 — PRE-STEP v22/F0 whole-source evaluation and final-checkpoint transport: authority=v22 sections 2/5b/5e; duplicate check=original CPU profile collected, both original pilots active, no F0 dev renderer or scorer submitted; account=none/GPU=0. Reuse exact scientific renderers and gates. Prepare source-disjoint CPU partitions, final-only checkpoint integrity and explicit native-owner metadata resolution; no real audio, model or metric call.
+
+2026-11-11T17:20:28.959312+00:00 — PRE-STEP v22/original F0 and Pareto status: authority=v22 sections 2/5b/5e; duplicate check=committed original identities, read-only serialized poll, terminal owners skipped; account=lquangnhtt/GPU=0. No resubmission, scientific metric, model call or repeated seal.
+
+2026-11-11T17:21:33.403595+00:00 — RESULT v22/serial blend collection: PASS_SERIAL_OWNED_SEALS_AND_ORIGINAL_INPUT_REUSE; evidence=outputs/v16_20261108T162135Z/v22/serial-blend-collections/2026-11-11T171400.588812+0000/receipt.json
+
+2026-11-11T17:21:35.329264+00:00 — RESULT v22/original F0 and Pareto status: [["fgd-f0-oracle-v22", "RUNNING"], ["dft-f0-oracle-v22", "RUNNING"], ["f0-eval-cpu-v22", "COMPLETE"], ["blend-dev-source-02-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v22/f0-active-observations/2026-11-11T172028.958948+0000/receipt.json
