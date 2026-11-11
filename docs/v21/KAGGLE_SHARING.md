@@ -81,3 +81,18 @@ The unique private CPU export completed and verified 2793868317 bytes against th
 ## 2026-11-11T01:42:16.882406+00:00 — explicit eight-account/group continuation
 
 The user explicitly added `cementtttt` and `tnpham1710` and requested all SC203 datasets/notebooks grouped under SC203. Both identities are verified and externally registered; eight accounts are now allowed. Exact group discovery and private resource-policy inventory precede any grant. Existing source owners, versions and seals are preserved. No group-wide success is claimed until policy and recipient readback pass.
+
+## 2026-11-11T02:02:16.531151+00:00 — SC203 group coverage checkpoint
+
+User-confirmed group: `sc203-sonicmaster`, IAM ID `5657558`. Owner policy readback and a new member read succeeded for the first kernel; dataset Viewer IAM also succeeds. The earlier dataset IAM limitation is resource-specific historical evidence. Numbered SDK list pages use resource refs as identities because kernel list IDs/versions/privacy may be omitted; every write uses fresh Get metadata. Exact counts and pending refs: `outputs/v16_20261108T162135Z/v21/sc203-group/snapshot-2026-11-11T020216.530163+0000/summary.json`.
+
+| Account | In group | Datasets granted / inventoried | Notebooks granted / inventoried | Recipient reads |
+|---|---|---|---|---|
+| aajayagh | True | 11/14 | 1/123 | 1 |
+| lquangnhtt | True | 0/11 | 0/49 | 0 |
+| sirvesta128 | True | 0/4 | 0/12 | 0 |
+| mnhcutephoomaique | True | 0/4 | 0/31 | 0 |
+| vientaifjs | True | 0/0 | 10/10 | 10 |
+| tietietie | False | 0/4 | 0/30 | 0 |
+| cementtttt | True | 0/0 | 0/0 | 0 |
+| tnpham1710 | True | 0/0 | 0/0 | 0 |
