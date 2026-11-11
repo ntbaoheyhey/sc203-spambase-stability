@@ -121,3 +121,7 @@ Phase R and sigma bytes still match committed evidence. No new authorization, jo
 ## 2026-11-11T20:04:50.429137+00:00 — continuation reconciled from original identities
 
 D-0 DONE: original Phase R/sigma/preparation/research receipt bytes match HEAD. W.3 literature and outline DONE; encoder-X implementation NOT STARTED. W.1 original sampler and CPU pilots remain IN PROGRESS until their terminal receipts. W.2 private dataset IN PROGRESS; F0 quality pending; F1/F2 NOT STARTED and gated. No authorization duplicated and no job or metric repeated. Evidence: `outputs/v16_20261108T162135Z/v23/original-continuation/2026-11-11T200450.310860+0000/receipt.json`.
+
+## 2026-11-11T20:08:04.081389+00:00 — W.3 encoder-X software prepared
+
+Implementation is IN PROGRESS: separate 128-channel frozen-encoder tap, matched-capacity projection and thirteen new Kaggle-only contracts prepared. No tests or model execution on Mac. F1 training remains NOT STARTED and gated. Evidence: `outputs/v16_20261108T162135Z/v23/encoder-x-preparation-v1/receipt.json`.

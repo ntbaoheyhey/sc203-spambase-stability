@@ -1,25 +1,25 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T20:04:50.465768+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 reconcile original F0 and sampler owners
-Exact next action: Collect original terminal sampler and paired CPU checkpoints once; diagnose W.1 before any GPU spend. Finish W.2 private cache and native-dev evaluation timing on Kaggle; F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `e642c61c9f51941b46f4ade03cc38e0550db6074`.
+Updated UTC: 2026-11-11T20:08:04.116414+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 prepare matched encoder-X contracts
+Exact next action: Submit the unique encoder-x-check-v23 CPU certification on mnhcutephoomaique after re-entry. Preserve original W1/W2/Pareto collectors and CPU pair; native-dev I/O is running; F1/F2 gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4c470d29012989eac91a34dd2bf6ed84dce33b8d`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T200450.465768+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 88.047 GB (88046768128 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T200804.116414+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 87.910 GB (87910494208 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 172 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-03-v22-20261110 / 144448820 | 2026-11-11T17:51:56.090499+00:00 | COMPLETE / 2026-11-11T19:02:41.213682+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T20:03:30.316614+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T20:06:32.374490+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T20:04:56.314000+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-cpu-r1-v22-20261110 / 144455578 | 2026-11-11T18:32:10.840090+00:00 | RUNNING / 2026-11-11T20:03:31.415901+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-cpu-r1-v22-20261110 / 144455578 | 2026-11-11T18:32:10.840090+00:00 | RUNNING / 2026-11-11T20:06:34.549261+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-f0-dev-io-v23-20261110 / 144467665 | 2026-11-11T20:02:08.407125+00:00 | RUNNING / 2026-11-11T20:03:31.863524+00:00 | unknown / 10800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-f0-dev-io-v23-20261110 / 144467665 | 2026-11-11T20:02:08.407125+00:00 | RUNNING / 2026-11-11T20:06:35.674095+00:00 | unknown / 10800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-sampler-v23-20261110 / 144462790 | 2026-11-11T19:19:33.351829+00:00 | COMPLETE / 2026-11-11T19:36:11.424322+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-cpu-r1-v22-20261110 / 144455467 | 2026-11-11T18:31:15.768667+00:00 | RUNNING / 2026-11-11T20:03:30.768158+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-cpu-r1-v22-20261110 / 144455467 | 2026-11-11T18:31:15.768667+00:00 | RUNNING / 2026-11-11T20:06:33.478028+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 37809; complete commands and elapsed times are preserved in the evidence file.
