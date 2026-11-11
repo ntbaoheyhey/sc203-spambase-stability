@@ -1,16 +1,16 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T20:37:37.790838+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T20:38:33.703028+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 prepare existing W2 mounted-byte verifier
-Exact next action: First-submit f0-real-mount-v23 once on the verified owner; preserve CPU pilots. Continue missing original Pareto collection. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `2a17ed44f87262bcf37fd86e27153e17f374e210`.
+Phase/step: v21 R submit f0-real-mount-v23
+Exact next action: Collect the unique real W2 mounted-byte certificate; preserve original F0 CPU pair and finish original Pareto metadata. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0f9727797c7352a67d2f15e978ad433c924c4e89`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T203737.790838+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 87.193 GB (87193432064 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T203833.703028+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 87.192 GB (87192383488 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 175 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 176 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-03-v22-20261110 / 144448820 | 2026-11-11T17:51:56.090499+00:00 | COMPLETE / 2026-11-11T19:02:41.213682+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -19,6 +19,7 @@ All 175 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v20-dft-f0-cpu-r1-v22-20261110 / 144455578 | 2026-11-11T18:32:10.840090+00:00 | RUNNING / 2026-11-11T20:35:33.135632+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-f0-real-mount-v23-20261110 / 144471570 | 2026-11-11T20:38:28.481571+00:00 | NOT_YET_POLLED / 2026-11-11T20:38:28.481571+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-cpu-r1-v22-20261110 / 144455467 | 2026-11-11T18:31:15.768667+00:00 | RUNNING / 2026-11-11T20:35:26.530507+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):

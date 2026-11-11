@@ -7637,3 +7637,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:37:37.637755+00:00 — PRE-STEP v23/W.2 actual mount preparation: authority=W.2/W.6 and 5b; duplicate check=existing private dataset version 1, original ten-test certificate and original W1 PASS; unique mount verifier has no job identity; account=lquangnhtt CPU/quota=0 GPU. Serialize code and small manifests on Mac only. Kaggle verifies archive plus every member hash and first/last consumer windows; no repeat sampler, encoding, training or metric.
 
 2026-11-11T20:37:37.760470+00:00 — RESULT v23/W.2 actual mount verifier prepared; evidence=outputs/v16_20261108T162135Z/v23/real-mount-preparation-v1/receipt.json
+
+2026-11-11T20:38:25.836585+00:00 — PRE-STEP R/submit f0-real-mount-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-real-mount-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T20:38:33.665770+00:00 — RESULT R/submit f0-real-mount-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T203825.836794+0000/result.json; no retry.
