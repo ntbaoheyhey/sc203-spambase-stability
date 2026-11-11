@@ -1,0 +1,51 @@
+..................<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v14-device/lib/python3.11/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+......EEEE
+======================================================================
+ERROR: test_all_seven_variants_share_single_clean_owner (test_cache_io_resolver_v22.ResolverTests.test_all_seven_variants_share_single_clean_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/outputs/v16_20261108T162135Z/v22/cache-io-preparation-v1/package/test_cache_io_resolver_v22.py", line 29, in setUp
+    row[key]['path'] = str(Path('train-audio') / Path(row[key]['path']).relative_to(self.root / 'out'))
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 730, in relative_to
+    raise ValueError("{!r} is not in the subpath of {!r}"
+ValueError: 'train-audio/shard-123.json' is not in the subpath of '/private/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmp82pf0w_l/out' OR one path is relative and the other is absolute.
+
+======================================================================
+ERROR: test_corrupted_mounted_latent_rejected (test_cache_io_resolver_v22.ResolverTests.test_corrupted_mounted_latent_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/outputs/v16_20261108T162135Z/v22/cache-io-preparation-v1/package/test_cache_io_resolver_v22.py", line 29, in setUp
+    row[key]['path'] = str(Path('train-audio') / Path(row[key]['path']).relative_to(self.root / 'out'))
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 730, in relative_to
+    raise ValueError("{!r} is not in the subpath of {!r}"
+ValueError: 'train-audio/shard-123.json' is not in the subpath of '/private/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmpvcx0iqxm/out' OR one path is relative and the other is absolute.
+
+======================================================================
+ERROR: test_foreign_clean_receipt_rejected (test_cache_io_resolver_v22.ResolverTests.test_foreign_clean_receipt_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/outputs/v16_20261108T162135Z/v22/cache-io-preparation-v1/package/test_cache_io_resolver_v22.py", line 29, in setUp
+    row[key]['path'] = str(Path('train-audio') / Path(row[key]['path']).relative_to(self.root / 'out'))
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 730, in relative_to
+    raise ValueError("{!r} is not in the subpath of {!r}"
+ValueError: 'train-audio/shard-123.json' is not in the subpath of '/private/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmpyz1lph2n/out' OR one path is relative and the other is absolute.
+
+======================================================================
+ERROR: test_partial_ec_support_rejected (test_cache_io_resolver_v22.ResolverTests.test_partial_ec_support_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/outputs/v16_20261108T162135Z/v22/cache-io-preparation-v1/package/test_cache_io_resolver_v22.py", line 29, in setUp
+    row[key]['path'] = str(Path('train-audio') / Path(row[key]['path']).relative_to(self.root / 'out'))
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 730, in relative_to
+    raise ValueError("{!r} is not in the subpath of {!r}"
+ValueError: 'train-audio/shard-123.json' is not in the subpath of '/private/var/folders/lc/mz_cryms1dx3rc8w3gy5ksfw0000gp/T/tmpbyb33lft/out' OR one path is relative and the other is absolute.
+
+----------------------------------------------------------------------
+Ran 28 tests in 3.330s
+
+FAILED (errors=4)

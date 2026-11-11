@@ -6351,3 +6351,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:25:08.637403+00:00 — PRE-STEP R/submit train-ec-p09-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-ec-p09-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T12:25:13.697174+00:00 — RESULT R/submit train-ec-p09-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T122508.637603+0000/result.json; no retry.
+
+2026-11-11T12:25:45.800895+00:00 — PRE-STEP v22/cache I/O profile preparation: authority=v22 F0/V.4 and fix-1/section 5e; duplicate check=original p21 audio/EC COMPLETE, no cache-I/O owner or intent, original GPU profile retained; account=lquangnhtt CPU/GPU=0. Finish inherited shared-loader work, verify multi-variant latent ownership, and package one original-cache timing job; no encoder, training, metric or Mac audio transfer.
+
+2026-11-11T12:25:46.931279+00:00 — PRE-STEP R/submit train-ec-p10-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-ec-p10-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T12:25:52.186938+00:00 — RESULT v22/cache I/O profile prepared: 28 synthetic tests PASS; shared original-byte loader and source-level latent owner verified; evidence=outputs/v16_20261108T162135Z/v22/cache-io-preparation-v2/receipt.json
+
+2026-11-11T12:25:55.628458+00:00 — RESULT R/submit train-ec-p10-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T122546.931507+0000/result.json; no retry.
