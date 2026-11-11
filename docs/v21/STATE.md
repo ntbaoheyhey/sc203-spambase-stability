@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T21:30:59.472936+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 private plan input grant vientaifjs
-Exact next action: Continue original Phase R jobs; finish private cache/bootstrap and unique train-dev baseline bindings without opening FGD gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4a54dd488ab5620147df6bbc5370d5a7eb7d6689`.
+Updated UTC: 2026-11-11T21:31:32.822986+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 observe original F0 training and dev render
+Exact next action: Inspect original render setup/logs, then submit only unique prepared partitions after setup succeeds. Collect final FGD metadata when COMPLETE and bind its matched 77-step CPU checkpoint. W1/W2 are complete; quality/F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `19dde576aa052b25a24ff1c710cfe08c2ca52e30`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T213059.472936+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 86.059 GB (86059220992 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T213132.822986+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 86.009 GB (86008700928 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 180 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
