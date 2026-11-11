@@ -80,3 +80,7 @@ W.1 is IN PROGRESS: one model-free CPU bundle reuses the exact original sampler 
 ## 2026-11-11T19:16:06.790993+00:00 — resumed original dispatch after summary
 
 Original W.1 preparation and its single waiting dispatcher are retained; no second submit is started. The original Pareto collector serializes account reads and refreshes running peers during collection. CPU pilots retain their identities. Rechecked committed Phase R, sigma and preparation bytes. This is a metadata-only reconciliation, not a new scientific analysis. Evidence: `outputs/v16_20261108T162135Z/v23/session-reentry/2026-11-11T191606.716450+0000/receipt.json`.
+
+## 2026-11-11T19:24:34.212304+00:00 — W.3 review complete; original dry-run submitted
+
+W.3 research and paper-outline correction are DONE. The mandatory frozen-encoder-X F1 ablation is specified; implementation and remote tests remain NOT STARTED, and F1 remains gated. W.1 is IN PROGRESS with the original submitted f0-sampler-v23; W.2 export runs in that same CPU job and private dataset creation remains pending. No repeat submission or quality verdict. STATE now tracks the sampler identity and the handoff restates the latest eight-profile scope. Evidence: `outputs/v16_20261108T162135Z/v23/research-closeout/2026-11-11T192434.164601+0000/receipt.json`.

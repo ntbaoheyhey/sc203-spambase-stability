@@ -10,7 +10,7 @@ Where does structural fidelity change in latent music restoration, and can usefu
 
 1. Context: text-guided music restoration through a compressed waveform representation.
 2. Diagnostic design: source-clustered train interventions R0–R7, common metric runtime, controlled perturbations and codec comparisons.
-3. Result: leave effect sizes, ViSQOL agreement and branch blank until sealed full-support analysis.
+3. Result: use the completed 100-source registered analysis from `docs/v22/PHASE_R_FINAL.md`: codec share 97.869939% [97.195972, 98.458065], CODEC_G2_ALLOWED, H1 supported and H2–H4 effect gates not met. Keep the original forty-source sensitivity and codec comparison separate.
 4. Method, only if supported: frozen-decoder adaptation conditioned on X with a fixed prompt router, zero initialization and an exact off path.
 5. Outcome: distinguish oracle feasibility, real-latent restoration and all failed gates. No untested fresh-test efficacy claim.
 
@@ -20,7 +20,7 @@ Motivate the mismatch between structure-sensitive metrics and perceived restorat
 
 ## Related work
 
-Use RELATED_WORK.md and the opened-source ledger. Credit StableSR/PGSR for decoder feature injection, PIRA for an audio residual adapter, Music2Latent for multiscale latent conditioning, and LatentFlowSR for noisy-latent training and low-band replacement. Distinguish latent-generator conditioning in DiTSE/AudioLBM from an independent waveform path into the decoder. No first-ever generic decoder-conditioning claim.
+Use RELATED_WORK.md and the opened-source ledgers in `docs/v22/RESEARCH_v22.md` and `docs/v23/RESEARCH_v23.md`. Credit DisCoder (ICASSP 2025) as the closest audio input-feature-skip/decoder-adaptation precedent and AudioGAR as the generation-aware decoder fine-tuning precedent. Credit StableSR/PGSR for decoder feature injection, PIRA for an audio residual adapter, Music2Latent for multiscale latent conditioning, and LatentFlowSR for noisy-latent training and low-band replacement. Distinguish latent-generator conditioning in DiTSE/AudioLBM from an independent input path into the decoder. The unproven combination is degraded-input conditioning plus a prompt-derived per-degradation gate in a frozen text-guided restorer, with a causal codec-bottleneck analysis. No first-ever decoder-conditioning or decoder-fine-tuning claim.
 
 ## Data and protocol
 
@@ -32,7 +32,7 @@ Present R0–R7, paired source bootstrap and H1–H4 Holm correction. Show origi
 
 ## Conditional method and experiments
 
-If the codec branch opens, define F_m=F_d+w g(prompt) A_m(X,F_d), the frozen modules, prompt ambiguity, clean target and reliability augmentation. Separate F0 noisy E(C) from F1 predicted latents; detail sigma, losses, sample selection, checkpoints and compute. Compare no-X/no-gate/oracle-only controls, low-band replacement, M1 and B1-0. Show per-type restoration errors, perceptual proxies and useless-input sanity failures. If a gate fails, the final method section reports that negative result; do not present a trained final system.
+The codec branch has opened F0 feasibility, with all subsequent gates retained. Define F_m=F_d+w g(prompt) A_m(X,F_d), the frozen modules, prompt ambiguity, clean target and reliability augmentation. Separate F0 noisy E(C) from F1 predicted latents; detail sigma, losses, sample selection, checkpoints and compute. Compare mandatory matched DFT, no-gate/oracle-only controls, strength settings, low-band replacement, M1 and B1-0. Add the W.3 DisCoder-style `FGD-encoder-X` feature-skip ablation with frozen Oobleck encoder features replacing the waveform branch and matched active capacity; report differences from original DisCoder. Show the X/S blend frontier, all 19 types, perceptual proxies and useless-input sanity failures. If a gate fails, report the negative result; do not present a trained final system or treat a no-X control pass as an automatic main-method switch.
 
 ## Figures and tables
 
