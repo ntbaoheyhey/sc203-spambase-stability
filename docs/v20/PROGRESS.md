@@ -6531,3 +6531,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:58:13.446479+00:00 — PRE-STEP R/submit f0-cache-io-r1-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-cache-io-r1-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T12:58:20.292181+00:00 — RESULT R/submit f0-cache-io-r1-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T125813.446779+0000/result.json; no retry.
+
+2026-11-11T13:01:09.540154+00:00 — PRE-STEP v22/context continuation: authority=AUTHORIZATION.md:57-67, fix-1/fix-3 and v22; duplicate check=original committed identities, complete collection hashes and live local collectors; account=none/GPU=0. Reconcile cache I/O preparation and original native-mono results. No remote replay, metric, training or amendment.
+
+2026-11-11T13:01:14.748640+00:00 — RESULT v22/context continuation: original evidence rehashed; collected sources={"audio": 515, "ec": 62}; no new job or scientific result; evidence=outputs/v16_20261108T162135Z/v22/context-continuation/2026-11-11T130109.539916+0000/receipt.json

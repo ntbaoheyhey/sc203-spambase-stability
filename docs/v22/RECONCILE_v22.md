@@ -1714,3 +1714,16 @@ Evidence: `outputs/v16_20261108T162135Z/v22/context-continuation/2026-11-11T1234
 | Native-mono p04/p11/p17 | IN PROGRESS | Original owners reported COMPLETE; collect their results once, without repeating extraction |
 | Blend frontier | IN PROGRESS | Original first owner COMPLETE; preserve live original collector |
 | F0 quality gates / F1 / F2 | NOT STARTED | Complete cache, actual I/O feasibility and immutable matched budgets precede training |
+
+## 2026-11-11T13:01:09.539916+00:00 — original-cache context continuation
+
+Evidence: `outputs/v16_20261108T162135Z/v22/context-continuation/2026-11-11T130109.539916+0000/receipt.json`; SHA256 `d56e04d5e3304d7921fa03567bc9c6cf6cc3de9c1974878337e9082b1438ab17`. Original collector, watcher, jobs and sealed results retained; no amendment repeated.
+
+| Item | State | Evidence / remaining |
+|---|---|---|
+| Phase R / fixed baselines / research | DONE | Original committed results retained; 100-source codec branch |
+| Shared loader and I/O profile package | IN PROGRESS | Owner-path repair committed, 31 tests passed; sole f0-cache-io-r1-v22 submitted, preserve original error |
+| Train audio / EC cache | IN PROGRESS | 515/570 audio sources and 62/570 EC sources collected; preserve running owners |
+| Native-mono p04/p11/p17 | IN PROGRESS | Original owners reported COMPLETE; collect their results once, without repeating extraction |
+| Blend frontier | IN PROGRESS | Original first owner COMPLETE; preserve live original collector |
+| F0 quality gates / F1 / F2 | NOT STARTED | Complete cache, actual I/O feasibility and immutable matched budgets precede training |

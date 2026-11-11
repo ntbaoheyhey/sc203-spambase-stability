@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T12:58:20.328558+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 R submit f0-cache-io-r1-v22
-Exact next action: Collect the original CPU cache-I/O profile and train EC owners; no duplicate encoding or metrics. Complete 570-source cache and measured common budget before F0.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `293aaa89f859ac6f8dee3d2322f02a63c45baa26`.
+Updated UTC: 2026-11-11T13:01:14.781446+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 reconcile continuing original cache owners
+Exact next action: Collect original COMPLETE audio/EC and sole f0-cache-io-r1-v22 recovery; preserve all active owners; verify full 570-source cache and measured matched F0 budgets before training.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `58c74e80e29492186e51c90664d4efffe40f54dd`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T125820.328558+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 101.928 GB (101928325120 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T130114.781446+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 101.880 GB (101879828480 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 150 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
