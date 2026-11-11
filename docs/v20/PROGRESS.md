@@ -6139,3 +6139,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:42:27.938875+00:00 — PRE-STEP R/submit train-audio-p18-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p18-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T11:42:33.553522+00:00 — RESULT R/submit train-audio-p18-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T114227.939079+0000/result.json; no retry.
+
+2026-11-11T11:43:18.496638+00:00 — RESULT R/bounded collect-json train-ec-p21-r1-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T114226.841357+0000/result.json; original remote job retained.
