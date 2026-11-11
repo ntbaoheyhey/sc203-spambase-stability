@@ -173,8 +173,8 @@ def verify_bindings(spec):
     require_codec_branch(spec['phase_r_audit'], spec['phase_r_analysis'])
     manifest, sigma, training, config, checkpoint, evaluation, plans = [pinned_json(spec[name]) for name in
         ('manifest', 'sigma_receipt', 'training_result', 'training_config', 'checkpoint_receipt', 'evaluation_spec', 'matched_plans')]
-    from sonic_panel.paired_decoder_training import validate_matched_plans
-    validate_matched_plans(plans)
+    from sonic_panel.f0_plan_validation import validate_evaluation_training_plans
+    validate_evaluation_training_plans(plans)
     require(config['arm'] == training['arm'] == checkpoint['arm'] == evaluation['arm'] == 'DFT',
             'Cannot inherit another arm training result')
     require(config['matched_plans'] == spec['matched_plans']

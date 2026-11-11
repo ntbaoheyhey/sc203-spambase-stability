@@ -83,3 +83,7 @@ Both original pilots ended in CUDA illegal memory access before their fixed fina
 ## 2026-11-11T18:10:58.347554+00:00 — explicit CPU recovery guards
 
 Sixteen local boundary contracts pass; evidence `outputs/v16_20261108T162135Z/v22/cpu-f0-contracts-v1/receipt.json`. Every original numerical module and scientific recipe field is retained. Only execution device, full-session timing and checkpoint interval can change. The complete original step count, zero initialization, source/window schedule and paired seed domains remain fixed. CPU Gaussian draws may differ from CUDA; both recovery arms share CPU draws. No incomplete or diagnostic weights may be reused. Actual CPU timing, immutable matched binding and remote runtime certification still precede scientific recovery.
+
+## 2026-11-11T18:34:46.901930+00:00 — CPU final-plan evaluation compatibility
+
+The original DFT binding validator accepted GPU plans only. A new dispatch first validates the original GPU ancestry, then the already-certified matched CPU recovery contract. Partial training, altered recipes, mixed devices, changed seals and runtime mismatches still reject. The original 98 regression tests plus eight CPU boundary cases pass locally. Numerical rendering, scoring and gate functions are unchanged. Pinned remote certification and complete final checkpoints remain required. Evidence: `outputs/v16_20261108T162135Z/v22/cpu-f0-evaluation-preparation-v1/receipt.json`.

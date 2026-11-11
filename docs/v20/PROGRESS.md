@@ -7411,3 +7411,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:32:08.257818+00:00 — PRE-STEP v22/DFT CPU recovery first submission: authority=v22 2/5b/5e; duplicate check=original CUDA attempt terminal and accounted, unique CPU folder has no intent, identity or registry ref; account=lquangnhtt/CPU/GPU=0. Matched full recipe, measured session envelope, runtime certificate and original recipient pins verified; one diagnosed recovery, no gate change.
 
 2026-11-11T18:32:15.820931+00:00 — RESULT v22/DFT CPU recovery first submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v22/cpu-f0-first-submissions/dft-2026-11-11T183208.257141+0000/receipt.json
+
+2026-11-11T18:33:46.616470+00:00 — PRE-STEP v22/CPU final-evaluation compatibility: authority=v22 2/5b/5e; duplicate check=original evaluation certificate and committed CPU plans, no scientific evaluation owner; account=none/GPU=0. Extend only training-plan validation for CPU final checkpoints; retain original GPU validation, numerical code, scoring pins and gates. Verify malformed/partial/mismatched CPU evidence rejects before metrics.
+
+2026-11-11T18:34:37.407185+00:00 — PRE-STEP v22/CPU F0 evaluation certification: authority=v22 2/5b/5e; duplicate check=original 98-test certificate retained, new CPU plan validation only; account=lquangnhtt/CPU/GPU=0. Preserve all numerical renderers, metrics and gates; certify both original GPU and complete CPU recovery bindings with original seal fault tests.
+
+2026-11-11T18:34:46.910296+00:00 — RESULT v22/CPU F0 evaluation compatibility: 106 packaged tests and original committed CPU plans PASS; evidence=outputs/v16_20261108T162135Z/v22/cpu-f0-evaluation-preparation-v1/receipt.json
