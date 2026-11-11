@@ -3165,3 +3165,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:28:58.332824+00:00 — RESULT 5e/frozen clean cache preparation: eight synthetic tests PASS; one latent per source, original evidence retained, zero real model/audio/metric/GPU; evidence=outputs/v16_20261108T162135Z/v21/fgd-clean-cache-preparation-v1/receipt.json
 
 2026-11-11T00:28:58.906549+00:00 — RESULT R/bounded poll baseline-score-dev1-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T002856.425622+0000/result.json; original remote job retained.
+
+2026-11-11T00:29:12.047377+00:00 — PRE-STEP R/bounded poll baseline-score-dev3-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:29:14.147504+00:00 — RESULT R/bounded poll baseline-score-dev3-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T002912.047101+0000/result.json; original remote job retained.
