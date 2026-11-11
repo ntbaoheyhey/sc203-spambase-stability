@@ -3685,3 +3685,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:35:19.356057+00:00 — RESULT R/bounded collect-json baseline-score-dev3-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011610.239775+0000/result.json; original remote job retained.
 
 2026-11-11T01:37:57.399657+00:00 — RESULT R/bounded collect-json baseline-score-dev1-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011607.913760+0000/result.json; original remote job retained.
+
+2026-11-11T01:38:26.661616+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev3-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:39:53.777827+00:00 — PRE-STEP 5e/continuation reconciliation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=exact-once amendments, original collector receipt, current HEAD and processes; account=none/GPU=0. No restart, submission, download or metric.
+
+2026-11-11T01:39:54.875280+00:00 — RESULT 5e/continuation reconciliation: requested amendments remain exact-once, original collector receipt verified, existing watcher and two active baseline collectors preserved; evidence=outputs/v16_20261108T162135Z/v21/resume-checks/2026-11-11T013953.778125+0000/receipt.json
