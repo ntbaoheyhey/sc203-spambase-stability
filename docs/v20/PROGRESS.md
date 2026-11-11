@@ -5339,3 +5339,27 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T07:01:27.968717+00:00 — RESULT R/bounded poll extension-score-4-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T070125.569338+0000/result.json; original remote job retained.
 
 2026-11-11T07:01:29.368807+00:00 — RESULT R/bounded poll extension-score-3-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T070126.809313+0000/result.json; original remote job retained.
+
+2026-11-11T07:03:31.384528+00:00 — PRE-STEP R/bounded collect-json bootstrap-dft-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T07:03:32.110786+00:00 — RESULT v22/paired F0 preparation: 19 local contracts PASS; each unbound template refused before model/GPU use. No training or scientific metric. Evidence=outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/receipt.json
+
+2026-11-11T07:03:33.013360+00:00 — PRE-STEP v22/R collect original sealed metadata extension-score-1-2: authority=v22 R.1 and 5e; duplicate check=original COMPLETE identity, absent receipt and collector; account=aajayagh, GPU=0. Use already-produced hash-sealed archive, byte-verifying v21 importer, no new remote job or metric; preserve every original member.
+
+2026-11-11T07:03:34.263932+00:00 — PRE-STEP R/bounded poll extension-score-4-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T07:03:36.309723+00:00 — PRE-STEP R/bounded poll extension-score-3-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T07:03:43.986023+00:00 — RESULT R/bounded collect-json bootstrap-dft-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T070331.384138+0000/result.json; original remote job retained.
+
+2026-11-11T07:03:44.638045+00:00 — RESULT R/bounded poll extension-score-3-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T070336.309434+0000/result.json; original remote job retained.
+
+2026-11-11T07:03:46.888999+00:00 — RESULT R/bounded poll extension-score-4-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T070334.263560+0000/result.json; original remote job retained.
+
+2026-11-11T07:04:23.980678+00:00 — RESULT v22/R original metadata extension-score-1-2: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v22/extension-collections/2026-11-11T070333.011893+0000
+
+2026-11-11T07:08:23.178592+00:00 — PRE-STEP v22/reconcile interrupted paired preparation and original collections: authority=single v22 entry D-0, 5b and fix-1; duplicate check=existing result/collection receipts, live processes and staged blobs; account=none/quota=0 GPU. Preserve inherited index bytes, verify receipts, finish exact-path checkpoint only; do not rerun workers or collectors.
+
+2026-11-11T07:08:51.702839+00:00 — PRE-STEP v22/reconcile interrupted paired preparation and original collections: authority=single v22 entry D-0, 5b and fix-1; duplicate check=existing result/collection receipts, live processes and staged blobs; account=none/quota=0 GPU. Preserve inherited index bytes, verify receipts, finish exact-path checkpoint only; do not rerun workers or collectors.
+
+2026-11-11T07:08:53.154250+00:00 — RESULT v22/reconcile interrupted checkpoints: original extension-score-1-2 collection verified; original DFT pinned runtime 6 tests PASS; paired local 19 tests retained. Evidence=outputs/v16_20261108T162135Z/v22/checkpoint-recovery/2026-11-11T070851.702442+0000/receipt.json; no remote replay, no scientific gate opened.

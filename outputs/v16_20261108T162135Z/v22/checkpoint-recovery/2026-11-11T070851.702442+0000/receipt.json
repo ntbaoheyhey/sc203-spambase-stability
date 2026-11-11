@@ -1,0 +1,166 @@
+{
+  "utc": "2026-11-11T07:08:53.145696+00:00",
+  "status": "INTERRUPTED_CHECKPOINTS_RECONCILED_NO_REPLAY",
+  "original_head": "d6463241d400784962217a6fc1ab89e530853460",
+  "diagnosis": "Inherited paired preparation tests.log contains an absolute home path, so the publication guard rejected it and left a staged index. Later completed collection/poll checkpoints could not publish. No worker or scientific-result replay is needed.",
+  "remedy": "Preserved staged blobs and original test log unchanged locally; a separately named redacted log and raw/redacted hashes are committed. Exact-path checkpoint includes completed original receipts and preparation.",
+  "redacted_files": [
+    {
+      "original": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/tests.log",
+      "original_sha256": "da94ea1d82f0e56188f2d1c43c33048e37ff98be03954e80ddecc0ccc0d7f6bd",
+      "redacted": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/tests.redacted.log",
+      "redacted_sha256": "5a479dcb5614ed68ec89588b24488eee7ce1ac9f9187d60ee34eac6762e24ff3",
+      "original_preserved": true
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/v20/PROGRESS.md",
+      "staged_sha256": "3fa2a20fbf73723150de279ae61392537672991289000136bb3c25fb342b96b3",
+      "current_sha256": "174c3f039211d9d8b890c1ffacee9e3e27a62e9db33dd116c6106ac957efe6c6"
+    },
+    {
+      "path": "docs/v21/HANDOFF_v21.md",
+      "staged_sha256": "2fb8e51721a89812a63e10951e70e4f7e986abe9a5322edaed8cd52176662947",
+      "current_sha256": "f81728e2ecde727b49679e0db5bad35af3c48e34bdab2a10d6913dd9f5a1b3be"
+    },
+    {
+      "path": "docs/v21/STATE.md",
+      "staged_sha256": "3118024ec1bcb9602e618f74682618ae1f06ebb1b609d28df78370d2f6cb4808",
+      "current_sha256": "186678d7913c99174ef07cd5eb03276ca0d2e54958b6245031bab69f1495584c"
+    },
+    {
+      "path": "docs/v22/DFT_DESIGN.md",
+      "staged_sha256": "8e3929e75a546d044299ef03039b1a0fdb0a4fc2c474bc323127ba3c2bbfa84c",
+      "current_sha256": "8e3929e75a546d044299ef03039b1a0fdb0a4fc2c474bc323127ba3c2bbfa84c"
+    },
+    {
+      "path": "docs/v22/RECONCILE_v22.md",
+      "staged_sha256": "e740d0963776681e8ee1abe55ab12ae6ed031ac2d94b4adf1cc7bf230f0ac524",
+      "current_sha256": "e740d0963776681e8ee1abe55ab12ae6ed031ac2d94b4adf1cc7bf230f0ac524"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T070336.335524+0000/evidence.json",
+      "staged_sha256": "ce45e5b50a4949ca8837827ff0d0379a7509cfccc52954400c3f5caf60ec8537",
+      "current_sha256": "ce45e5b50a4949ca8837827ff0d0379a7509cfccc52954400c3f5caf60ec8537"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/build_paired_oracle_worker_v22.py",
+      "staged_sha256": "0f1407b62aeb0dfd31ca60ffe10ece7174c5bd3528b79c480e7378e04c131c8e",
+      "current_sha256": "0f1407b62aeb0dfd31ca60ffe10ece7174c5bd3528b79c480e7378e04c131c8e"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/dft-template.json",
+      "staged_sha256": "3abeae87937d1c4aee5dde8dfaaa1acadb8ceb8b81f4478089e4175c7f630440",
+      "current_sha256": "3abeae87937d1c4aee5dde8dfaaa1acadb8ceb8b81f4478089e4175c7f630440"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/fgd-template.json",
+      "staged_sha256": "5540ad8764d11d2384295b2990b9d50171b832627e00355e1d2a0b6ce5b9bc05",
+      "current_sha256": "5540ad8764d11d2384295b2990b9d50171b832627e00355e1d2a0b6ce5b9bc05"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/paired_oracle_worker_v22.py",
+      "staged_sha256": "645f3191b1ef407b31ff8af0d38e05fd4ff3f25fa80a8bbfdc8ad717fff62a0a",
+      "current_sha256": "645f3191b1ef407b31ff8af0d38e05fd4ff3f25fa80a8bbfdc8ad717fff62a0a"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/receipt.json",
+      "staged_sha256": "bed7126e218133b687ca33498ba49ae295e1ec9cb91ce444239ef0e9cc280b2c",
+      "current_sha256": "bed7126e218133b687ca33498ba49ae295e1ec9cb91ce444239ef0e9cc280b2c"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/seal_paired_f0_preparation_v22.py",
+      "staged_sha256": "c551be468c1513f6af4a7ce8a8e4bb133507d5bfcb702f477cc44fbcd8b7f952",
+      "current_sha256": "c551be468c1513f6af4a7ce8a8e4bb133507d5bfcb702f477cc44fbcd8b7f952"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/sonic_panel/dft.py",
+      "staged_sha256": "bde5f86f61b4c2e10e32eab29e8b1ab24e88e48e4fc33ff43d9a716ef0b8e02f",
+      "current_sha256": "bde5f86f61b4c2e10e32eab29e8b1ab24e88e48e4fc33ff43d9a716ef0b8e02f"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/sonic_panel/fgd.py",
+      "staged_sha256": "fc38294e7a5c00fd2fe8a6b86ffce7dfd5babec157355309f4b2ee25d834f9fe",
+      "current_sha256": "fc38294e7a5c00fd2fe8a6b86ffce7dfd5babec157355309f4b2ee25d834f9fe"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/sonic_panel/fgd_budget.py",
+      "staged_sha256": "ee5b3d419c56a2b1116c08911b1fb3a35bd198ee4d31c783c100331c5735c124",
+      "current_sha256": "ee5b3d419c56a2b1116c08911b1fb3a35bd198ee4d31c783c100331c5735c124"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/sonic_panel/fgd_contracts.py",
+      "staged_sha256": "bd88f22cf74a48d575e0fb3cb04495ca1774d98ef9f7c4e79328d4420a41a576",
+      "current_sha256": "bd88f22cf74a48d575e0fb3cb04495ca1774d98ef9f7c4e79328d4420a41a576"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/sonic_panel/fgd_training.py",
+      "staged_sha256": "7118ac65f06526ba1bdcc68816f4464965880d909b9991f59aa7895c5920a2c5",
+      "current_sha256": "7118ac65f06526ba1bdcc68816f4464965880d909b9991f59aa7895c5920a2c5"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/sonic_panel/paired_decoder_training.py",
+      "staged_sha256": "90b8b4ff73125d873193613e8d12b0a67e3eec50c9f38fc8c53c5803efb61531",
+      "current_sha256": "90b8b4ff73125d873193613e8d12b0a67e3eec50c9f38fc8c53c5803efb61531"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/tests.log",
+      "staged_sha256": "da94ea1d82f0e56188f2d1c43c33048e37ff98be03954e80ddecc0ccc0d7f6bd",
+      "current_sha256": "da94ea1d82f0e56188f2d1c43c33048e37ff98be03954e80ddecc0ccc0d7f6bd"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/tests/v22/test_dft.py",
+      "staged_sha256": "89c971cc05b4c7c7efbb91f42935230e79e2e317fcd96c34847010ab2432ce0b",
+      "current_sha256": "89c971cc05b4c7c7efbb91f42935230e79e2e317fcd96c34847010ab2432ce0b"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/tests/v22/test_paired_decoder_training.py",
+      "staged_sha256": "b28519e69360919c7fa36603aa4b27af686361ae5218a84fdbfdd86622251c32",
+      "current_sha256": "b28519e69360919c7fa36603aa4b27af686361ae5218a84fdbfdd86622251c32"
+    },
+    {
+      "path": "src/sonic_panel/paired_decoder_training.py",
+      "staged_sha256": "90b8b4ff73125d873193613e8d12b0a67e3eec50c9f38fc8c53c5803efb61531",
+      "current_sha256": "90b8b4ff73125d873193613e8d12b0a67e3eec50c9f38fc8c53c5803efb61531"
+    },
+    {
+      "path": "tests/v22/test_paired_decoder_training.py",
+      "staged_sha256": "b28519e69360919c7fa36603aa4b27af686361ae5218a84fdbfdd86622251c32",
+      "current_sha256": "b28519e69360919c7fa36603aa4b27af686361ae5218a84fdbfdd86622251c32"
+    }
+  ],
+  "collections": [
+    {
+      "owner": "extension-score-1-2",
+      "receipt": "outputs/v16_20261108T162135Z/v20b/extension-score-1-2/metadata-collection.json",
+      "sha256": "a2dd39e1e20d12912c953b04368f40eb158e72cdb3cbc201edc4b529cb434de5",
+      "files": 3686
+    },
+    {
+      "owner": "bootstrap-dft-v22",
+      "receipt": "outputs/v16_20261108T162135Z/v20b/bootstrap-dft-v22/metadata-collection.json",
+      "sha256": "a45cd38bb59d7ea0f1e704bb019c349d04ae088782b5a4be1b959127b11dd707",
+      "files": 5
+    }
+  ],
+  "local_processes": [
+    "87862     1    11:55:32 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py"
+  ],
+  "dft": {
+    "path": "outputs/v16_20261108T162135Z/v20b/bootstrap-dft-v22/collected/dft-bootstrap/result.json",
+    "sha256": "4e43684bb7c9a2a208a11f8d491c698d43e267b04d0507115a3511c972e7aab2",
+    "tests": 6,
+    "pinned_runtime_pass": true
+  },
+  "paired": {
+    "path": "outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/receipt.json",
+    "sha256": "bed7126e218133b687ca33498ba49ae295e1ec9cb91ce444239ef0e9cc280b2c",
+    "tests": 19,
+    "local_only": true
+  },
+  "authorization_entries_added": 0,
+  "remote_jobs": 0,
+  "metric_calls": 0,
+  "gpu_hours": 0
+}

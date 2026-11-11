@@ -27,3 +27,13 @@ Each arm independently needs F0.1: at least +0.05 Mel-SSIM over inherited sealed
 Six synthetic CPU tests passed: latent-only interface, capacity/initialization match, exact zero/off path, active gradients with frozen base, checkpoint/no-gate behavior, and invalid inputs. Additional checks using hash-verified actual Oobleck weights and synthetic latents passed bit-pattern equality for zero initialization and w=0 after nonzero adapter weights. The active path is finite and differs from the base.
 
 Evidence: `outputs/v16_20261108T162135Z/v22/dft-contracts-v1/receipt.json`; source and asset hashes are recorded there. Local runtime is torch 2.8.0 / diffusers 0.30.0. This establishes software contracts only; the pinned remote scoring/training runtime has not yet certified this new DFT code. Remaining: remote synthetic contracts, paired worker/asset bindings, sigma calibration, GPU profiling/quota, training, sealed scoring, independent gate analysis, and blend-frontier reporting. No quality gain or scientific gate pass is inferred.
+
+## 2026-11-11T07:03:32.107799+00:00 — paired F0 template preparation
+
+The preserved v21 worker is extended in a new version for FGD and DFT. Source/window choice and latent noise use independent step-addressed RNG domains, so FGD condition augmentation cannot change DFT noise or data order. Both arms must bind the same seed, optimizer, loss, fixed number of updates, provenance and allocated T4 session budget. All allocated devices and previous arm attempts count toward the eight-hour per-arm cap. Measured bounds include checkpoint I/O, and a partial final step schedule cannot become a completed pilot. DFT receives only the noisy latent; C stays the training target.
+
+Nineteen local synthetic tests pass, and both unbound templates refuse before model/GPU use. Evidence: `outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/receipt.json`. This is preparation only; remote paired runtime, actual cache/calibration/feasibility bindings, full DFT evaluation and the Phase R gate remain required. Original v21 bundles are unchanged.
+
+## 2026-11-11T07:08:53.145696+00:00 — original DFT runtime collection verified
+
+The original CPU bootstrap passed all six DFT synthetic contracts with zero failures/errors in the pinned Kaggle runtime. Collected receipt hashes and current DFT/FGD/test source hashes match. Evidence: `outputs/v16_20261108T162135Z/v20b/bootstrap-dft-v22/collected/dft-bootstrap/result.json`, SHA256 `4e43684bb7c9a2a208a11f8d491c698d43e267b04d0507115a3511c972e7aab2`. No real audio, pretrained model, scientific metric or GPU was used. This closes the DFT adapter runtime check only; the separately added paired worker still needs remote runtime certification, and Phase R still gates training.

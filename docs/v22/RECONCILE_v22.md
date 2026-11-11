@@ -1096,3 +1096,22 @@ Combined Phase R remains unfinished. FGD/DFT training remains gated. No sealed s
 | Actual 100-source audit / analysis | NOT STARTED | Waiting for every original scorer collection; no partial summaries |
 
 The entry point verifies original collection bytes, metric seals, runtime, source/variant ownership and original analysis inputs before opening an exclusive audit/analysis intent. It never modifies the registered statistical core or sealed results. Forty-source supplemental rows remain separate.
+
+## 2026-11-11T07:03:32.107799+00:00 — paired training preparation
+
+| Item | State | Evidence |
+|---|---|---|
+| Paired FGD/DFT oracle worker, RNG and 8 T4-h per-arm budget contracts | DONE locally, real bindings pending | `outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/receipt.json`; 19 synthetic tests |
+| F0 FGD / DFT quality, F1 and F2 | NOT STARTED | Complete registered Phase R still gates actual training |
+
+## 2026-11-11T07:08:53.145696+00:00 — interrupted checkpoints reconciled
+
+| Item | State | Evidence |
+|---|---|---|
+| extension-score-1-2 original metadata | DONE / hashes verified | `outputs/v16_20261108T162135Z/v20b/extension-score-1-2/metadata-collection.json`; SHA256 `a2dd39e1e20d12912c953b04368f40eb158e72cdb3cbc201edc4b529cb434de5` |
+| bootstrap-dft-v22 original metadata | DONE / hashes verified | `outputs/v16_20261108T162135Z/v20b/bootstrap-dft-v22/metadata-collection.json`; SHA256 `a45cd38bb59d7ea0f1e704bb019c349d04ae088782b5a4be1b959127b11dd707` |
+| DFT pinned synthetic runtime | DONE / 6 tests PASS | `outputs/v16_20261108T162135Z/v20b/bootstrap-dft-v22/collected/dft-bootstrap/result.json` |
+| Paired F0 templates | DONE locally / 19 tests; remote paired test pending | `outputs/v16_20261108T162135Z/v22/paired-f0-preparation-v1/receipt.json` |
+| Combined Phase R and F0/F1/F2 | IN PROGRESS / gated | Four original extension owners still pending; never resubmit |
+
+Recovery evidence: `outputs/v16_20261108T162135Z/v22/checkpoint-recovery/2026-11-11T070851.702442+0000/receipt.json`. No authorization, remote job or sealed metric was repeated.
