@@ -6821,3 +6821,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:11:04.937811+00:00 — RESULT v22/full-cache boundary reconciled: EC collected=515/570, first blend collection verified; evidence=outputs/v16_20261108T162135Z/v22/full-cache-reentry/2026-11-11T141104.901975+0000/receipt.json
 
 2026-11-11T14:11:08.709803+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T141103.533656+0000/result.json
+
+2026-11-11T14:12:18.809795+00:00 — PRE-STEP v22/active cache status batch: authority=v22 section 5/5b/5e; duplicate check=original submitted identities, status-only, no metric or new job; accounts=lquangnhtt; GPU=0. Serialized per account, preserving all running owners and collectors.
+
+2026-11-11T14:12:20.180461+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/full-cache-access-v1/access-plan.json and original source identities/receipts; account=vientaifjs, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T14:12:25.413208+00:00 — RESULT v22/active cache status batch: [["train-ec-p11-v22", "COMPLETE"], ["train-ec-p17-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cache-status/2026-11-11T141218.768642+0000/receipt.json
+
+2026-11-11T14:12:26.306136+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T141220.180703+0000/result.json
