@@ -6855,3 +6855,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:20:09.365981+00:00 — PRE-STEP v22/sparse predecessor transport: authority=v22 Pareto reporting and sections 5b/5e; duplicate check=original first blend owner COMPLETE and collected, zero new metric or job; account=none/GPU=0. Test inherited-source reconstruction against immutable original seals before binding another blend owner. Local draft/compilation preceded this log; no execution, data change or scientific call occurred.
 
 2026-11-11T14:20:09.628764+00:00 — RESULT v22/sparse predecessor transport: 12 synthetic tests PASS, prior empty imported directory assumption diagnosed; evidence=outputs/v16_20261108T162135Z/v22/blend-sparse-cache-preparation-v2/receipt.json; no original evidence or metric changed.
+
+2026-11-11T14:23:54.081756+00:00 — PRE-STEP v22/full-cache boundary re-entry: authority=AUTHORIZATION.md v22, fix-1/fix-3 and sections 5b/5e; duplicate check=original committed job identities, original collector receipts and active processes; account=none/GPU=0. Preserve the running finite access plan, original EC owners, seals and existing amendments. Reconcile metadata only.
+
+2026-11-11T14:23:56.931669+00:00 — RESULT v22/full-cache boundary reconciled: EC collected=543/570, first blend collection verified; evidence=outputs/v16_20261108T162135Z/v22/full-cache-reentry/2026-11-11T142356.892813+0000/receipt.json
