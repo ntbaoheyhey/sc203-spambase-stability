@@ -1,16 +1,16 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T00:58:46.890333+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T00:59:06.777918+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 private plan input verify tietietie
-Exact next action: Continue original Phase R jobs; finish private cache/bootstrap and unique train-dev baseline bindings without opening FGD gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `15f794de2b00cf46538096588d7a047214d0dc20`.
+Phase/step: v21 R submit extension-audio-6
+Exact next action: Monitor original extension cache owners and baseline jobs; collect terminal JSON once and prepare fixed Phase R generation without opening FGD.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `e9ae2c49b948dc4d3820d841a640b9dd0c48fb52`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T005846.890333+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 147.602 GB (147601809408 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T005906.777918+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 147.603 GB (147602530304 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 67 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 68 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-baseline-score-dev1-part1-20261110 / 144279760 | 2026-11-10T22:34:33.443441+00:00 | RUNNING / 2026-11-11T00:54:03.516695+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
@@ -27,6 +27,7 @@ All 67 tracked job identities and receipt hashes are in the evidence file; termi
 | sirvesta128 | sirvesta128/sc203-v20-extension-audio-3-20261110 / 144298331 | 2026-11-11T00:56:11.294836+00:00 | RUNNING / 2026-11-11T00:57:31.491466+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-extension-audio-4-20261110 / 144298431 | 2026-11-11T00:56:52.997188+00:00 | NOT_YET_POLLED / 2026-11-11T00:56:52.997188+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-audio-5-20261110 / 144298557 | 2026-11-11T00:57:58.257725+00:00 | NOT_YET_POLLED / 2026-11-11T00:57:58.257725+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
+| tietietie | tietietie/sc203-v20-extension-audio-6-20261110 / 144298663 | 2026-11-11T00:59:02.825416+00:00 | NOT_YET_POLLED / 2026-11-11T00:59:02.825416+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
