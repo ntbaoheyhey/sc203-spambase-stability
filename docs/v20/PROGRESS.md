@@ -3473,3 +3473,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:05:08.751335+00:00 — RESULT R/bounded poll extension-audio-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010506.264116+0000/result.json; original remote job retained.
 
 2026-11-11T01:05:08.842759+00:00 — RESULT R/bounded poll extension-audio-4: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010507.406831+0000/result.json; original remote job retained.
+
+2026-11-11T01:05:44.693540+00:00 — PRE-STEP R/bounded collect-json extension-audio-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:05:45.777508+00:00 — PRE-STEP R/bounded collect-json extension-audio-4: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:06:01.436684+00:00 — PRE-STEP R/extension capacity diagnosis: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=zero kernel ID/version and server concurrency rejection, preserve single SaveKernel evidence and verify full owner listing; account=aajayagh, read-only/GPU=0. Exact-once authorization and original collector hashes verified; no watcher restart or metric call.
+
+2026-11-11T01:06:10.476263+00:00 — RESULT R/extension capacity diagnosis: REJECTED_NO_JOB; original collector verified and both fix entries exact-once; no new kernel or watcher restart. Evidence=outputs/v16_20261108T162135Z/v21/extension-capacity-diagnosis/2026-11-11T010601.436908+0000/receipt.json

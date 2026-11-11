@@ -241,3 +241,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one guarded operation, no automatic retry.
 - Next alternative: reconcile exact created identity or local preflight; retain any running job, use another unblocked owner meanwhile.
 - User decision: none within registered extension; FGD gates unchanged.
+
+## 2026-11-11T01:06:10.476098+00:00 — extension GPU capacity diagnosis
+
+- Item: extension-render-1 was rejected before job creation by the two-session account limit.
+- Evidence: `outputs/v16_20261108T162135Z/v21/extension-capacity-diagnosis/2026-11-11T010601.436908+0000/receipt.json`; zero kernel ID/version, one SaveKernel, complete owner listing.
+- Attempts: one rejected request; no retry or kernel created.
+- Next alternative: preserve reservation and original request, run unique CPU/other-account owners; revisit this partition only with a distinct reconciled operation and verified capacity.
+- User decision: none for allowed alternatives; all FGD and provenance gates remain.
