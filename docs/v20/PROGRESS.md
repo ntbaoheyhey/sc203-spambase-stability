@@ -5625,3 +5625,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:30:03.197937+00:00 — PRE-STEP v22/reconcile metadata observer 429: authority=fix-1/5e; duplicate check=original observer exited, retained HTTP receipts, no retry or job; account=none/GPU=0. The remote guard inherits BaseException, so original observer exited before writing its summary; preserve that failure and park pagination.
 
 2026-11-11T08:30:03.203886+00:00 — RESULT v22/metadata 429 preserved and pagination parked; evidence=outputs/v16_20261108T162135Z/v22/blend-metadata-transport-v1/operations/verify-expanded-2026-11-11T082727.184463+0000/result.json
+
+2026-11-11T08:30:32.741298+00:00 — PRE-STEP v22/prepare expanded-mount certification: authority=v22 private asset transport and section 5e; duplicate check=original created dataset version 1 and private owner listing, new CPU owner absent, no scientific blend owner; account=lquangnhtt, CPU only/GPU=0. API pagination hit 429 and is parked, with no retry. Prepare owner-local mounted-byte verification after cooldown; preserve archive and all failed readbacks.
+
+2026-11-11T08:30:51.866858+00:00 — RESULT v22/expanded staging prepared: six tests and complete local hash reuse PASS; evidence=outputs/v16_20261108T162135Z/v22/expanded-metadata-preparation-v1/receipt.json
