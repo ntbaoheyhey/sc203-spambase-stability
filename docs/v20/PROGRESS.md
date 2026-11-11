@@ -5037,3 +5037,21 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T06:01:21.632854+00:00 — PRE-STEP v22/reconcile current continuation: authority=single v22 authorization, D-0 and 5b; duplicate check=original identities, receipts and seals; account=none, quota=0 GPU. Read-only reconciliation; no repeated amendment or remote job.
 
 2026-11-11T06:01:26.684958+00:00 — RESULT v22/current continuation reconciled; original collectors preserved; evidence=outputs/v16_20261108T162135Z/v22/resume/2026-11-11T060121.632541+0000/receipt.json
+
+2026-11-11T06:01:59.572845+00:00 — PRE-STEP v22/R collect original sealed metadata extension-score-6-1: authority=v22 R.1 and 5e; duplicate check=original COMPLETE identity, absent receipt and collector; account=tietietie, GPU=0. Use already-produced hash-sealed archive, byte-verifying v21 importer, no new remote job or metric; preserve every original member.
+
+2026-11-11T06:02:00.747046+00:00 — PRE-STEP v22/R collect original sealed metadata extension-score-2-1: authority=v22 R.1 and 5e; duplicate check=original COMPLETE identity, absent receipt and collector; account=lquangnhtt, GPU=0. Use already-produced hash-sealed archive, byte-verifying v21 importer, no new remote job or metric; preserve every original member.
+
+2026-11-11T06:02:02.318285+00:00 — PRE-STEP v22/R collect original sealed metadata extension-score-5-1: authority=v22 R.1 and 5e; duplicate check=original COMPLETE identity, absent receipt and collector; account=vientaifjs, GPU=0. Use already-produced hash-sealed archive, byte-verifying v21 importer, no new remote job or metric; preserve every original member.
+
+2026-11-11T06:02:03.484336+00:00 — PRE-STEP R/bounded poll extension-score-4-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T06:02:04.653031+00:00 — PRE-STEP R/bounded poll extension-score-1-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T06:02:05.829063+00:00 — PRE-STEP R/bounded poll extension-score-3-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T06:02:06.338360+00:00 — RESULT R/bounded poll extension-score-4-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T060203.483996+0000/result.json; original remote job retained.
+
+2026-11-11T06:02:07.407566+00:00 — RESULT R/bounded poll extension-score-1-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T060204.652621+0000/result.json; original remote job retained.
+
+2026-11-11T06:02:09.156903+00:00 — RESULT R/bounded poll extension-score-3-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T060205.828753+0000/result.json; original remote job retained.
