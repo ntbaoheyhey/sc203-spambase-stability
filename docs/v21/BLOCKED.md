@@ -635,3 +635,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Evidence: `outputs/v16_20261108T162135Z/v23/f0-distribution-v1/receipt.json`.
 - Next: preserve owners/versions, grant approved private viewers to the two final CPU checkpoint notebooks, then verify recipients; no duplicate scientific jobs.
 - User decision: none within existing private SC203 sharing authority.
+
+## 2026-11-11T21:09:03.889117+00:00 — private plan access parked
+
+- Item: RECONCILE_BEFORE_FURTHER_WRITES.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T210903.699155+0000/result.json`.
+- Attempts: one bounded operation; zero metrics/jobs.
+- Next alternative: inspect transport, retain verified owner-local route, continue independent work.
+- User decision: none for existing private six-account scope.
