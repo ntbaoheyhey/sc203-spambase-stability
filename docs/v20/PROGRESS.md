@@ -3637,3 +3637,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:19:17.853083+00:00 — PRE-STEP R/extension GPU submit extension-render-6: authority=AUTHORIZATION.md v20c registered one-time extension and fix-3; duplicate check=original committed disjoint plan, absent submission/accounting, verified exact input and model receipts; account=tietietie; quota=fresh real quota and conservative reservation checked inside submit_gpu before sole SaveKernel. No FGD training, new audio or metric call.
 
 2026-11-11T01:19:24.658268+00:00 — RESULT R/extension GPU submit extension-render-6: COMPLETE_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-submit-2026-11-11T011917.853287+0000/result.json
+
+2026-11-11T01:19:43.610438+00:00 — PRE-STEP R/extension scoring preparation: authority=AUTHORIZATION.md registered extension, CAUSAL_ABLATION.md:24–28 and fix-3; duplicate check=sixty frozen disjoint train sources, no extension scorer or metric intent; account=none/GPU=0. Extend R0–R7 and registered side interventions unchanged; preserve explicitly forty-source sensitivity/public-codec supplements separately.
+
+2026-11-11T01:19:44.128867+00:00 — RESULT R/extension scoring preparation: ten boundary tests PASS, unchanged causal scoring core and initial-only supplements pinned; original forty-source figures visually verified. Evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-score-v1/receipt.json
+
+2026-11-11T01:19:44.713768+00:00 — PRE-STEP R/submit extension-codec-6: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-codec-6/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T01:19:50.325309+00:00 — RESULT R/submit extension-codec-6: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T011944.713930+0000/result.json; no retry.
