@@ -1772,3 +1772,15 @@ Evidence: `outputs/v16_20261108T162135Z/v22/full-cache-reentry/2026-11-11T140020
 | First blend owner | DONE | Original new-request seals collected; full frontier still incomplete |
 | Full-cache audit and matched F0 budgets | IN PROGRESS | Original-cache entry has 8 passing tests; full-support remote audit pending |
 | F0 quality / F1 / F2 | NOT STARTED | No training or gate result inferred from software tests |
+
+## 2026-11-11T14:11:04.902084+00:00 — resumed full-cache boundary
+
+Evidence: `outputs/v16_20261108T162135Z/v22/full-cache-reentry/2026-11-11T141104.901975+0000/receipt.json`; SHA256 `11fba7e98736c0eae48aeebdbc7599d2f39ee90b719290d0eba6743ec417ae8e`. Earlier complete work and single authorization entries retained.
+
+| Item | State | Evidence / remaining |
+|---|---|---|
+| Phase R, baseline report, research | DONE | Original 100-source codec branch and prior committed reports retained |
+| Original EC cache | IN PROGRESS | 515/570 sources collected; preserve every original owner |
+| First blend owner | DONE | Original new-request seals collected; full frontier still incomplete |
+| Full-cache audit and matched F0 budgets | IN PROGRESS | Original-cache entry has 8 passing tests; full-support remote audit pending |
+| F0 quality / F1 / F2 | NOT STARTED | No training or gate result inferred from software tests |
