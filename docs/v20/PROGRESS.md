@@ -3981,3 +3981,19 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:25:30.222765+00:00 — RESULT R/bounded collect-json extension-codec-6: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T022504.040691+0000/result.json; original remote job retained.
 
 2026-11-11T02:25:35.502020+00:00 — RESULT R/bounded collect-json extension-codec-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T022509.021286+0000/result.json; original remote job retained.
+
+2026-11-11T02:26:53.129756+00:00 — PRE-STEP R/bounded collect-json extension-render-5: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:26:54.270631+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev4-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:26:55.355988+00:00 — PRE-STEP R/extension private dataset verify: authority=AUTHORIZATION.md private six-account scope and registered extension/fix-3; duplicate check=committed unsubmitted owner plan, existing private datasets, no replaced evidence; account=sirvesta128, GPU=0. No dataset version or visibility change; no download, job or metric.
+
+2026-11-11T02:26:56.495817+00:00 — PRE-STEP R/bounded collect-json extension-render-6: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:26:57.133871+00:00 — RESULT R/bounded collect-json baseline-score-dev4-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T022654.270314+0000/result.json; original remote job retained.
+
+2026-11-11T02:26:57.863743+00:00 — PRE-STEP R/bounded collect-json extension-codec-4-capacity-r1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:26:59.599544+00:00 — RESULT R/bounded collect-json extension-codec-4-capacity-r1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T022657.863345+0000/result.json; original remote job retained.
+
+2026-11-11T02:27:02.252780+00:00 — RESULT R/extension dataset verify sirvesta128: RECIPIENT_PRIVATE_EXTENSION_DATASETS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T022655.356235+0000/result.json
