@@ -210,3 +210,21 @@ FGD F0 rendering IN PROGRESS (19 partitions prepared, not submitted). Fixed fina
 | F2 freeze/prereg/final report | NOT STARTED | F1 remains gated; fresh-test scoring forbidden. |
 
 Local Git checkpoint collision repaired without repeating any remote action. Evidence: `outputs/v16_20261108T162135Z/v23/checkpoint-recovery/2026-11-11T211633.866947+0000/receipt.json`.
+
+## 2026-11-11T21:37:01.197848+00:00 — distributed F0 continuation
+
+| Item | State | Evidence |
+|---|---|---|
+| Phase R, manifests, model provenance, v22 research/design/validity/baselines | DONE | Original committed receipts retained. |
+| W.1 exact sampler and W.2 private mounted dataset | DONE | Original PASS hashes retained. |
+| W.3 literature, paper outline and encoder-X software contracts | DONE for preparation | Pinned-weight profiling and F1 integration still pending. |
+| FGD/DFT CPU training | DONE | Original matched 77-step final checkpoints, no retraining. |
+| F0 rendering, scoring and sanity | IN PROGRESS | Both original first render owners retained; remaining unique partitions distributed. |
+| Private assets and original runtime bootstrap | DONE for selected recipients | Hashed original per-account receipts in distribution record. |
+| Pareto frontier | IN PROGRESS | First three source owners collected; subsequent registered owners pending. |
+| W.4/W.5/W.6 and state/accounting | IN PROGRESS | Kaggle-only compute; original ledger, disk and eight-profile limits retained. |
+| F1/G-F1/ablations/seeds/type robustness/fANOVA | NOT STARTED | Independent F0 gates still pending; existing dev latents retained. |
+| V.6 method switch | NOT STARTED | No-switch proposal remains binding. |
+| F2 freeze, preregistration, latent preparation and final report | NOT STARTED | F1 gates pending; no fresh-test scoring. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/f0-recipient-render-binding-v1/receipt.json`. Original prepared bundles are preserved and explicitly superseded only where no submission or intent ever existed.
