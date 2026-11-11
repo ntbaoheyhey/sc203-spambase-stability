@@ -1,17 +1,16 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T13:56:28.037555+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 private plan input grant mnhcutephoomaique
-Exact next action: Continue original Phase R jobs; finish private cache/bootstrap and unique train-dev baseline bindings without opening FGD gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f9d078ec475b8bef29f08a779ea27f9a7655d2c3`.
+Updated UTC: 2026-11-11T13:57:02.396603+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 collect owned blend seals with original input reuse
+Exact next action: Finish original train cache collections and diagnosed I/O recovery; use the first blend owner timing to prepare remaining disjoint source owners.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `3934816f96d1bc8f9b84861ae47228594060c0f2`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T135628.037555+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 98.035 GB (98034794496 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T135702.396603+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 97.830 GB (97830232064 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 153 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | COMPLETE / 2026-11-11T12:07:19.732378+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T13:48:07.195964+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T13:48:04.932256+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
