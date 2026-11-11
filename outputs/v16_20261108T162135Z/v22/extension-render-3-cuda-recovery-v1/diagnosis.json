@@ -1,0 +1,53 @@
+{
+  "utc": "2026-11-11T02:57:03.460755+00:00",
+  "status": "DIAGNOSED_PRE_METRIC_INFRASTRUCTURE_NO_CUDA",
+  "original_folder": "outputs/v16_20261108T162135Z/v20b/extension-render-3",
+  "original_evidence": [
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-render-3/latest-status.json",
+      "sha256": "450b094dfcbd7ead0e28efae54c6b4f7c19b749e695a2cf95092b56853c174f2"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-render-3/metadata-collection.json",
+      "sha256": "10add0a68fc17b2558393b46fd8ea019ccf6b04dcbe3d676575c594e32039ad6"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-render-3/gpu-accounting.json",
+      "sha256": "9fabb184186ecbdcf0ab1817f8ce2a76c569396562049c398d19b56dbf726d04"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-render-3/collected/kernel.redacted.log",
+      "sha256": "d3633a303adc8aaa75049b36b506b84f4cffec77b74ca38111f400153bd65577"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-render-3/collected/generated/result.json",
+      "sha256": "1ea65393f36a52a8ebc2857f64e9eec13d033b508df93ce54f7304d054b9b3a9"
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/extension-render-3/collected/extension-render/failure.json",
+      "sha256": "19b3e03f049af9695ec4239ddcc8200358013b984d8cec23d7336beabb4bafd1"
+    }
+  ],
+  "observations": [
+    "Submission metadata requested private T4; runtime torch.cuda.is_available assertion failed.",
+    "Offline pinned bootstrap passed; zero completed clips, zero scientific metrics, no completed stage.",
+    "Actual cause of absent CUDA drivers is unproven; do not claim a scientific or package-pin failure."
+  ],
+  "attempts": {
+    "original": 1,
+    "recoveries_prepared": 1,
+    "recoveries_submitted": 0,
+    "post_metric": 0
+  },
+  "remedy": "Move unchanged numerical worker and source support to mnhcutephoomaique, which completed original extension-render-4 under pinned offline runtime; require fresh quota and private input verification.",
+  "passing_gpu_owner": {
+    "path": "outputs/v16_20261108T162135Z/v20b/extension-render-4/collected/extension-render/result.json",
+    "sha256": "26b71907ded2e3334a536c2e7b972f523cb3f33230c9d97b17864001beb9928a"
+  },
+  "bootstrap": {
+    "path": "outputs/v16_20261108T162135Z/v20b/bootstrap-cache-v2-mnh/collected/offline-bootstrap/result.json",
+    "sha256": "3e0a39c0251fd7a3e98acb153fb21f74a276a57e82a11e5f53936d9948caf6ce"
+  },
+  "metric_calls": 0,
+  "gpu_hours": 0
+}

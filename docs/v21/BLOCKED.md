@@ -329,3 +329,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one audited share operation; inspect before retry.
 - Next alternative: diagnose IAM/platform capability; retain original resources and continue independent SC203 work.
 - User decision: only if a platform membership/permission constraint remains.
+
+## 2026-11-11T02:57:03.512348+00:00 — extension-render-3 no CUDA diagnosed
+
+- Item: original private T4 job failed its CUDA availability guard before any completed clip or metric. Underlying platform cause remains unproven.
+- Evidence: `outputs/v16_20261108T162135Z/v22/extension-render-3-cuda-recovery-v1/diagnosis.json`; original log, collection and GPU accounting preserved.
+- Attempts: one failed original; one infrastructure recovery prepared, not submitted.
+- Next alternative: same numerical bundle on mnhcutephoomaique, after private source/model access and fresh quota; original extension-codec-3 remains running and is never replaced.
+- User decision: none within v22 pre-metric recovery scope; no scientific/runtime gate waived.

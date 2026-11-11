@@ -4099,3 +4099,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:56:36.145759+00:00 — PRE-STEP R/submit extension-score-5-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-score-5-2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T02:56:42.513582+00:00 — RESULT R/submit extension-score-5-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T025636.145989+0000/result.json; no retry.
+
+2026-11-11T02:57:03.419666+00:00 — PRE-STEP v22/R diagnose original render-3 CUDA failure and prepare recovery: authority=AUTHORIZATION.md v22 section 1/5c/5e; duplicate check=original ERROR, completed=0, no stage receipts, existing collection and GPU accounting; account=mnhcutephoomaique prospective, GPU=0 in preparation. Scientific payload and original seals preserved; no submit.
+
+2026-11-11T02:57:03.512536+00:00 — RESULT v22/R render-3 diagnosis recorded; immutable unchanged-science recovery prepared with passing prior GPU/runtime evidence. outputs/v16_20261108T162135Z/v22/extension-render-3-cuda-recovery-v1/plan.json

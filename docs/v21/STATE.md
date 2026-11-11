@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T02:56:42.550410+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 R submit extension-score-5-2
-Exact next action: Verify and submit other unique extension scorers; diagnose render-3 recovery while original collectors run.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7df9548bf5a35f1682636d095411cb9396c354b5`.
+Updated UTC: 2026-11-11T02:57:03.550125+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 diagnose absent CUDA and prepare render recovery
+Exact next action: Verify recovery private model/audio access and fresh quota, then launch only this new diagnosed owner; continue unique extension CPU scorers.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `671895e6e8ce669e843d311b6fa7376e56f50183`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T025642.550410+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 145.580 GB (145580019712 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T025703.550125+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 145.569 GB (145569103872 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 85 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -13,7 +13,7 @@ All 85 tracked job identities and receipt hashes are in the evidence file; termi
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev2-part2-20261110 / 144279495 | 2026-11-10T22:31:41.985441+00:00 | COMPLETE / 2026-11-11T02:35:57.948768+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-baseline-score-dev4-part1-20261110 / 144284402 | 2026-11-10T23:14:04.981712+00:00 | COMPLETE / 2026-11-11T02:37:58.443506+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev4-part2-20261110 / 144284519 | 2026-11-10T23:15:17.813457+00:00 | RUNNING / 2026-11-11T02:54:07.495902+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev4-part2-20261110 / 144284519 | 2026-11-10T23:15:17.813457+00:00 | RUNNING / 2026-11-11T02:57:08.673031+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T02:48:08.176372+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-extension-codec-3-20261110 / 144311965 | 2026-11-11T02:47:54.256937+00:00 | RUNNING / 2026-11-11T02:55:12.607350+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-extension-codec-4-capacity-r1-20261110 / 144305384 | 2026-11-11T01:53:22.708016+00:00 | COMPLETE / 2026-11-11T02:45:04.861547+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
