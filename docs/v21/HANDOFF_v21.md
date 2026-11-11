@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T05:56:04.145120+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T05:56:28.056174+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R submit extension-score-3-2
-Exact next action: Continue unique extension score owners and render-3 diagnosed recovery; preserve original collectors and keep F0 closed.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ff01d831f0d6ac0cf9f323e4c69ae858de6a92f1`.
+Phase/step: v22 collect original extension seals extension-score-6-2
+Exact next action: Collect remaining terminal extension scorers; preserve running part-3 owners and keep F0 gated until combined 100-source analysis.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ff4c02bb6c559c7b4bfb7f39abe7cac8898f6a41`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T055604.145120+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 110.845 GB (110844989440 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T055628.056174+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 110.799 GB (110799491072 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 97 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -25,7 +25,6 @@ All 97 tracked job identities and receipt hashes are in the evidence file; termi
 | vientaifjs | vientaifjs/sc203-v20-extension-score-5-1-20261110 / 144312421 | 2026-11-11T02:51:24.392997+00:00 | RUNNING / 2026-11-11T05:51:09.932436+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-score-5-2-20261110 / 144312990 | 2026-11-11T02:56:37.888709+00:00 | COMPLETE / 2026-11-11T05:41:04.851425+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-extension-score-6-1-20261110 / 144313319 | 2026-11-11T02:58:59.635487+00:00 | COMPLETE / 2026-11-11T05:49:21.358317+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| tietietie | tietietie/sc203-v20-extension-score-6-2-20261110 / 144313521 | 2026-11-11T03:00:41.457842+00:00 | COMPLETE / 2026-11-11T05:41:03.712316+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 23874; complete commands and elapsed times are preserved in the evidence file.

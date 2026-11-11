@@ -4999,3 +4999,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T05:55:58.890904+00:00 — PRE-STEP R/submit extension-score-3-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-score-3-2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T05:56:04.109774+00:00 — RESULT R/submit extension-score-3-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T055558.891127+0000/result.json; no retry.
+
+2026-11-11T05:56:24.539147+00:00 — RESULT v22/R original metadata extension-score-6-2: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v22/extension-collections/2026-11-11T055557.749858+0000
