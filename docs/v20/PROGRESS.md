@@ -4979,3 +4979,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T05:53:14.647731+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-3-1/distribution.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-11T05:53:19.359871+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T055314.647936+0000/result.json
+
+2026-11-11T05:54:11.536416+00:00 — PRE-STEP v22/metric-validity-report: authority=AUTHORIZATION.md single v22 entry V.5 and section 5e; duplicate check=existing immutable receipts and unstarted preparation inspected; account=none/quota=0 GPU. Local preparation only; no model, metric, audio download, remote submission or GPU spend.
+
+2026-11-11T05:54:12.799242+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-3-1/distribution.json and original source identities/receipts; account=sirvesta128, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T05:54:25.437986+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T055412.799521+0000/result.json
