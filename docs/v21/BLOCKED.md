@@ -467,3 +467,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one transport recovery submission, no scientific call; original expanded verifier had cancelled without logs.
 - Next alternative: shorten the operational title/ref with identical payload only after the absence audit passes; otherwise preserve and reconcile the original.
 - User decision: none for the allowed infrastructure alternative; no integrity waiver.
+
+## 2026-11-11T10:29:32.447289+00:00 — metadata verifier summary observation parked
+
+- Item: PARKED_SUMMARY_OBSERVER_DIAGNOSE.
+- Evidence: `outputs/v16_20261108T162135Z/v22/binary-evidence-collections/2026-11-11T102928.048187+0000/result.json`.
+- Attempts: one read-only bounded observation, no retry or new job.
+- Next alternative: diagnose retained original log/transport; resume only missing transfer if permitted.
+- User decision: none for diagnosis; no integrity waiver.
