@@ -7263,3 +7263,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T17:40:50.182908+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/blend-dev-source-03-v22-binding-v1/access-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-11T17:41:10.161581+00:00 — RESULT 5e/private plan input verify: BLOCKED_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T174050.183102+0000/result.json
+
+2026-11-11T17:41:45.897663+00:00 — PRE-STEP v22/F0 CPU test-package recovery preparation: authority=v22 sections 2/5b/5e and pre-metric recovery; duplicate check=original ERROR collection and traceback, no recovery identity or folder; account=lquangnhtt/CPU/GPU=0. Add explicit local tests package markers and verify imported test origins. Original scientific sources, test cases, runtime and gates stay unchanged.
+
+2026-11-11T17:41:55.225187+00:00 — RESULT v22/F0 test-package recovery: 98 isolated packaged tests PASS, original numerical hashes unchanged; recovery not yet submitted; evidence=outputs/v16_20261108T162135Z/v22/f0-evaluation-runtime-recovery-v1/receipt.json
