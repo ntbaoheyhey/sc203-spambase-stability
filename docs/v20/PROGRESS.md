@@ -7457,3 +7457,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:00:36.288458+00:00 — PRE-STEP v23/D-0: authority=user v23 D-0 and W.1-W.6; duplicate check=original submissions, latest saved polls, seals and current git history; account=none/quota=0 GPU. Metadata-only reconciliation; preserve inherited dirty code and all running jobs.
 
 2026-11-11T19:00:37.844758+00:00 — RESULT v23/D-0: hashes and original identities verified; evidence=outputs/v16_20261108T162135Z/v23/reconcile/2026-11-11T190036.288653+0000/receipt.json; two CPU pilots RUNNING, third Pareto and evaluator COMPLETE; no scientific replay.
+
+2026-11-11T19:02:38.258190+00:00 — PRE-STEP R/bounded collect-json blend-dev-source-03-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T19:05:04.239741+00:00 — PRE-STEP v22/original CPU owner status: authority=v22 5b/5e; duplicate check=committed original identities, terminal owners skipped; account=lquangnhtt/GPU=0. Serialized read-only polls, no resubmission, metrics or model calls.
+
+2026-11-11T19:06:35.273335+00:00 — RESULT v22/original CPU owner status: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-cpu-r1-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cpu-active-observations/2026-11-11T190504.239397+0000/receipt.json
