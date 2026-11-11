@@ -3273,3 +3273,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:38:42.165936+00:00 — PRE-STEP R/final reports: authority=HANDOFF_v20 steps 5-6 and AUTHORIZATION.md fix-3; duplicate check=complete original owner receipts/hash seals and absent stage intent; account=none/GPU=0. Stored-score operations only; no partial group statistics or new metrics.
 
 2026-11-11T00:38:42.520759+00:00 — RESULT R/bounded poll baseline-score-dev1-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003840.129959+0000/result.json; original remote job retained.
+
+2026-11-11T00:38:54.002629+00:00 — RESULT R/final reports: stage complete, original stored scores only; evidence=outputs/v16_20261108T162135Z/v21/phase-r-final-v1; metric_calls=0/GPU=0.
