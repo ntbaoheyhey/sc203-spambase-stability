@@ -7101,3 +7101,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:36:42.337874+00:00 — PRE-STEP v22/matched F0 fresh quota: authority=AUTHORIZATION.md v22 V.4 and sections 5b/5e; duplicate check=read-only explicit-account resource observation, no job or metric intent; account=lquangnhtt; GPU=0. Preserve both unsubmitted arms; verify identity through the SC203 adapter and record actual remaining quota without reserving it.
 
 2026-11-11T16:36:45.452957+00:00 — RESULT v22/matched F0 fresh quota: VERIFIED_FRESH_SC203_GPU_QUOTA; evidence=outputs/v16_20261108T162135Z/v22/f0-quota/2026-11-11T163642.338141+0000/receipt.json
+
+2026-11-11T16:37:40.574653+00:00 — PRE-STEP v22/immutable paired F0 binding: authority=v22 sections 2/V.4 and 5b/5e; duplicate check=both scientific arms unsubmitted and original profile is the only prior F0 GPU intent, complete 21-owner cache collected and pinned; account=lquangnhtt; quota=committed fresh explicit-account receipt covering both reservations. Bind same steps, data, sigma, capacity, losses and allocated timeout; no job or scientific metric in this step.
+
+2026-11-11T16:37:59.252039+00:00 — LOCAL TOOL REPAIR v22/F0 binding: system python lacked torch before any files, job or reservation were created; preserve the empty output directory and continue with the pinned device interpreter. Fix-1 applies; no remote retry or scientific change.
+
+2026-11-11T16:37:59.419299+00:00 — PRE-STEP v22/immutable paired F0 binding: authority=v22 sections 2/V.4 and 5b/5e; duplicate check=both scientific arms unsubmitted and original profile is the only prior F0 GPU intent, complete 21-owner cache collected and pinned; account=lquangnhtt; quota=committed fresh explicit-account receipt covering both reservations. Bind same steps, data, sigma, capacity, losses and allocated timeout; no job or scientific metric in this step.
+
+2026-11-11T16:38:00.580621+00:00 — RESULT v22/paired immutable F0 bundles prepared, fixed_steps=77; evidence=outputs/v16_20261108T162135Z/v22/paired-f0-launch-binding-v2/receipt.json

@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T16:36:45.511242+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T16:38:00.617339+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 record explicit-account matched F0 quota
-Exact next action: Use complete-cache audit and fresh quota to bind the two immutable F0 arms; each launch rechecks live quota and complete-session feasibility.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d2c0de75d8934878ce219a544741ef1795232e0c`.
+Phase/step: v22 bind matched original-cache FGD and DFT oracle pilots
+Exact next action: Read original full-cache private input as recipient, then first-submit each immutable arm with fresh live quota and ledger reservation. No scientific gate has passed.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `037eb692416d8b1ab361c03101d9f75f07cf9e82`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T163645.511242+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 90.312 GB (90311847936 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T163800.617339+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 90.311 GB (90311254016 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 158 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
