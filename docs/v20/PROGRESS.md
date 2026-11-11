@@ -7387,3 +7387,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:23:55.441982+00:00 — PRE-STEP v22/matched CPU recovery binding: authority=v22 sections 2/V.4/5b/5e; duplicate check=both original CUDA pilots terminal, collected and accounted; CPU timing and contracts complete; no recovery identity or folder; account=lquangnhtt/CPU/GPU=0. Keep original full step count, seed, model, data, loss and source bytes; fresh zero-init. Complete measured setup/compute/cache/checkpoint envelope fits before any submission.
 
 2026-11-11T18:23:55.552194+00:00 — RESULT v22/matched CPU recovery bound: full_steps=77, timeout_seconds=21360, no new T4; evidence=outputs/v16_20261108T162135Z/v22/cpu-f0-launch-binding-v1/receipt.json
+
+2026-11-11T18:24:32.124160+00:00 — PRE-STEP v22/original CPU owner status: authority=v22 5b/5e; duplicate check=committed original identities, terminal owners skipped; account=lquangnhtt/GPU=0. Serialized read-only polls, no resubmission, metrics or model calls.
+
+2026-11-11T18:24:34.759727+00:00 — RESULT v22/original CPU owner status: [["blend-dev-source-03-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cpu-active-observations/2026-11-11T182432.123750+0000/receipt.json
