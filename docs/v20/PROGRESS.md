@@ -7771,3 +7771,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:17:17.970790+00:00 — PRE-STEP v23/F0 original continuation: authority=D-0, W.1/W.6 and 5b/5e; duplicate check=original committed spec/submission and existing result collections; account=lquangnhtt read-only/quota=0 GPU. Poll and read small logs only; retain original training/rendering, prepared datasets and all sealed metrics.
 
 2026-11-11T21:17:37.724393+00:00 — RESULT v23/F0 original continuation: [["dft-f0-render-01-v23", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v23/f0-continuation-observations/2026-11-11T211717.970508+0000/receipt.json
+
+2026-11-11T21:18:23.033713+00:00 — PRE-STEP v23/F0 first remote submit after local mutex release: authority=W.6 and fix-1; duplicate check=original local BlockingIOError, no HTTP/identity/intent/kernel/registered ref; account=lquangnhtt, CPU/GPU=0. Preserve original failed dispatch receipt and use a new attempt receipt; immutable source, rows and scientific pins unchanged.
+
+2026-11-11T21:18:29.116633+00:00 — RESULT v23/F0 first remote submit: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/local-dispatch-recovery/2026-11-11T211829.115010+0000/receipt.json
