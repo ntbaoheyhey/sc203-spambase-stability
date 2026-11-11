@@ -1,24 +1,23 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T17:48:26.699709+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T17:49:39.610828+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 observe original matched pilots and CPU evaluation
-Exact next action: Collect the original CPU evaluation profile if COMPLETE; prepare full-source F0 evaluation bindings while both original pilots run. Retain the original Pareto owner and independent gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `309b25710cfb8534eb27d03c1503b07cf96eb4aa`.
+Phase/step: v21 bounded collect-json f0-eval-check-r1-v22
+Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `352825f19f1d5c1be13a0c08fd2a7d43beb5f12e`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T174826.699709+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 89.969 GB (89969074176 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T174939.610828+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 89.980 GB (89979686912 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 163 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T17:42:33.475331+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T17:49:34.197758+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T17:42:30.632600+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-oracle-v22-20261110 / 144438697 | 2026-11-11T16:48:09.185643+00:00 | RUNNING / 2026-11-11T17:48:26.612336+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-oracle-v22-20261110 / 144438697 | 2026-11-11T16:48:09.185643+00:00 | RUNNING / 2026-11-11T17:49:35.796611+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-f0-eval-check-r1-v22-20261110 / 144447487 | 2026-11-11T17:43:48.089015+00:00 | NOT_YET_POLLED / 2026-11-11T17:43:48.089015+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-oracle-v22-20261110 / 144438495 | 2026-11-11T16:46:51.826402+00:00 | RUNNING / 2026-11-11T17:48:24.315767+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-oracle-v22-20261110 / 144438495 | 2026-11-11T16:46:51.826402+00:00 | RUNNING / 2026-11-11T17:49:34.724441+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 5843; complete commands and elapsed times are preserved in the evidence file.
