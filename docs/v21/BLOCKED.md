@@ -483,3 +483,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one read-only bounded observation, no retry or new job.
 - Next alternative: diagnose retained original log/transport; resume only missing transfer if permitted.
 - User decision: none for diagnosis; no integrity waiver.
+
+## 2026-11-11T10:32:29.097988+00:00 — binary verifier collection resolved
+
+- Item: original COMPLETE verifier is certified, no remote job failure.
+- Evidence: `outputs/v16_20261108T162135Z/v22/binary-summary-reconciliation-v1/receipt.json`.
+- Attempts: rejected page_size=1000 read, successful server-default read; local validation repaired for exactly one hash-identical overlapping file. Both downloaded reports were reused.
+- Next alternative: use certified owner-local binary transport for the first train cache and blend owner.
+- User decision: none; no integrity requirement changed.

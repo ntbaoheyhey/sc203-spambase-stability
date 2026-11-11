@@ -5845,3 +5845,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:30:52.315974+00:00 — PRE-STEP v22/collect original mounted-metadata certification: authority=v22 V change 2 and 5e; duplicate check=original private CPU submission, absent collection/live collector; account=lquangnhtt/GPU=0. Fetch only two verifier summaries; preserve all 33,096 original local metadata files and avoid their repeat transfer. No new scoring or job.
 
 2026-11-11T10:31:01.143248+00:00 — RESULT v22/original metadata certification: PARKED_SUMMARY_OBSERVER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-collections/2026-11-11T103052.315416+0000/result.json
+
+2026-11-11T10:32:29.034868+00:00 — PRE-STEP v22/local binary-summary reconciliation: authority=fix-1 and v22 5e; duplicate check=original COMPLETE kernel and two already-downloaded summaries, no live collector or new network; account=none/GPU=0. Default output pagination succeeded. The local collector incorrectly assumed disjoint archives; require exact committed overlap, identical member hashes, and observed create/reuse counts before certifying. No job, download, model or metric.
+
+2026-11-11T10:32:29.098049+00:00 — RESULT v22/original binary metadata certified: 33124 membership checks/33123 unique files, six tests PASS; original COMPLETE job retained; collector-only errors resolved from exact manifests. Evidence=outputs/v16_20261108T162135Z/v22/binary-summary-reconciliation-v1/receipt.json
