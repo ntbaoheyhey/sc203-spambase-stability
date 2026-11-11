@@ -304,3 +304,9 @@ Evidence: `outputs/v16_20261108T162135Z/v23/f0-remaining-render-balance-v1/recei
 ## 2026-11-11T23:06:31.670961+00:00 — exact recovered scorer routing
 
 Full-support gate preparation now names the committed FGD temporary-parent owner and DFT first recovery for partition 1. Other partitions retain their original names. This changes two path expressions only; numerical modules, all nineteen-partition checks, seal verification and thresholds are unchanged. Gates remain NOT STARTED. Evidence: `outputs/v16_20261108T162135Z/v23/f0-gate-owner-routing-v1/receipt.json`.
+
+## 2026-11-11T23:58:52.814919+00:00 — final F0 continuation re-entry
+
+Rehashed the original Phase R analysis/audit, W.1 exact sampler, W.2 mounted dataset, both final CPU training results and the committed recipient distribution. The preceding DONE / IN PROGRESS / NOT STARTED table remains applicable. Both fixed 77-step training runs are retained; quality and sanity are pending. Remaining unique render ownership and submission evidence were reconciled without new compute. No authorization, sealed score, training or completed preparation was repeated.
+
+Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T235852.753888+0000/receipt.json`.
