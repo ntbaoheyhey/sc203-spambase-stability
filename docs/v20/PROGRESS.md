@@ -5983,3 +5983,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:04:13.516561+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T110403.363212+0000/result.json
 
 2026-11-11T11:04:15.103855+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T110402.230646+0000/result.json
+
+2026-11-11T11:06:28.756447+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/train-cache-access-union-v1/lquangnhtt.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T11:06:29.916337+00:00 — PRE-STEP v22/EC p21 packaging diagnosis and recovery preparation: authority=v22 section 5c pre-metric recovery and section 5e; duplicate check=original ERROR collection, zero encoder/metric/training calls, no recovery intent; account=lquangnhtt/CPU/GPU=0. Log proves the synthetic clean-cache test fixture was omitted from the immutable package. Add only its transitive fixture dependencies and verify tests in an isolated package; scientific code/data/model pins remain byte-identical.
+
+2026-11-11T11:06:32.302646+00:00 — PRE-STEP R/submit train-audio-p01-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p01-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T11:06:33.144436+00:00 — RESULT v22/EC packaging diagnosis: isolated 11/11 tests PASS; original worker/model/data hashes unchanged; recovery prepared only. Evidence=outputs/v16_20261108T162135Z/v22/train-ec-packaging-recovery-v1/receipt.json
+
+2026-11-11T11:06:37.398138+00:00 — RESULT R/submit train-audio-p01-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T110632.302872+0000/result.json; no retry.
+
+2026-11-11T11:06:42.576588+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T110628.756674+0000/result.json

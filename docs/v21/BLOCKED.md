@@ -491,3 +491,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: rejected page_size=1000 read, successful server-default read; local validation repaired for exactly one hash-identical overlapping file. Both downloaded reports were reused.
 - Next alternative: use certified owner-local binary transport for the first train cache and blend owner.
 - User decision: none; no integrity requirement changed.
+
+## 2026-11-11T11:06:33.099003+00:00 — train EC partition 21 packaging diagnosis
+
+- Item: original ERROR before any encoder, training or metric call; synthetic test dependency was missing.
+- Evidence: `outputs/v16_20261108T162135Z/v22/train-ec-packaging-recovery-v1/receipt.json`; original log, tests and six-file collection retained.
+- Attempts: one original remote attempt; zero recoveries submitted.
+- Next alternative: one separately named recovery with unchanged scientific worker and three added fixture dependencies; all eleven tests pass in the isolated packaged environment. Original private input evidence remains applicable to the identical mounts.
+- User decision: none under v22 pre-metric recovery scope; no gate, data or runtime change.
