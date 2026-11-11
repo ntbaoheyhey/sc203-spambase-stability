@@ -499,3 +499,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original remote attempt; zero recoveries submitted.
 - Next alternative: one separately named recovery with unchanged scientific worker and three added fixture dependencies; all eleven tests pass in the isolated packaged environment. Original private input evidence remains applicable to the identical mounts.
 - User decision: none under v22 pre-metric recovery scope; no gate, data or runtime change.
+
+## 2026-11-11T11:14:20.318250+00:00 — EC packaging recovery first submission delayed by local lock
+
+- Item: first recovery request could not acquire the local controller lock; no remote attempt occurred.
+- Evidence: `outputs/v16_20261108T162135Z/v22/resume-after-packaging/2026-11-11T111420.318250+0000/receipt.json`; no intent, identity or HTTP receipt exists. Original packaging error and passing eleven-test recovery bundle are retained.
+- Attempts: one local lock refusal, zero remote recovery requests.
+- Next alternative: preserve the active dispatcher/collector, then use a distinct receipt and registry operation for the first unchanged recovery request after lock release. Continue independent monitoring and matched-profile binding.
+- User decision: none; local-tool repair is authorized by fix-1. Scientific gates and evidence remain unchanged.

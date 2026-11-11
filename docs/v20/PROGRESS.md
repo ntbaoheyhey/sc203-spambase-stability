@@ -6045,3 +6045,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:13:46.252840+00:00 — PRE-STEP R/submit train-audio-p12-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p12-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T11:13:50.812721+00:00 — RESULT R/submit train-audio-p12-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T111346.253046+0000/result.json; no retry.
+
+2026-11-11T11:14:20.318501+00:00 — PRE-STEP v22/reconcile inherited packaging continuation: authority=AUTHORIZATION.md v22, fix-1 and section 5e; duplicate check=original remote identities, saved receipts and live dispatcher/collector processes; account=none/GPU=0. Preserve the running dispatch batch and p03 collector. Inspect the EC recovery local-lock failure before its first remote request; never re-record amendments or rerun sealed science.
+
+2026-11-11T11:14:21.435671+00:00 — PRE-STEP R/submit train-audio-p13-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p13-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T11:14:21.886307+00:00 — RESULT v22/inherited continuation reconciled: original Phase R and collector hashes PASS; amendments unchanged; EC recovery blocked before HTTP only; live dispatcher and p03 collector preserved. Evidence=outputs/v16_20261108T162135Z/v22/resume-after-packaging/2026-11-11T111420.318250+0000/receipt.json
+
+2026-11-11T11:14:25.378727+00:00 — RESULT R/submit train-audio-p13-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T111421.435861+0000/result.json; no retry.
