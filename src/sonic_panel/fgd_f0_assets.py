@@ -81,6 +81,16 @@ def verify_f0_mounted_assets(spec, input_root, *, arm='FGD'):
         verified = verify_bindings(spec)
     else:
         raise ValueError('Unknown F0 arm')
+    return _verify_original_dev_assets(spec, input_root, verified)
+
+
+def _verify_original_dev_assets(spec, input_root, verified):
+    """Shared byte checks; callers establish immutable metadata bindings first.
+
+    The independent CPU I/O profiler may use this without a trained model.
+    Scientific renderers must enter through verify_f0_mounted_assets above.
+    This helper has no model or metric interface.
+    """
     require(all(spec.get(key) for key in ('audio_results', 'generated_results', 'lfs_manifest', 'dataset_revision')),
             'Missing original audio/latent bindings')
     lfs = pinned_json(spec['lfs_manifest'])

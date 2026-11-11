@@ -88,3 +88,7 @@ W.3 research and paper-outline correction are DONE. The mandatory frozen-encoder
 ## 2026-11-11T19:29:24.436289+00:00 — continuation reconciled from original identities
 
 D-0 DONE: original Phase R/sigma/preparation/research receipt bytes match HEAD. W.3 literature and outline DONE; encoder-X implementation NOT STARTED. W.1 original sampler and CPU pilots remain IN PROGRESS until their terminal receipts. W.2 private dataset IN PROGRESS; F0 quality pending; F1/F2 NOT STARTED and gated. No authorization duplicated and no job or metric repeated. Evidence: `outputs/v16_20261108T162135Z/v23/original-continuation/2026-11-11T192924.302071+0000/receipt.json`.
+
+## 2026-11-11T19:33:43.386261+00:00 — native-dev evaluation I/O prepared
+
+Inherited profiler is bound to all 64 train-dev sources and 19 original whole-source groups. The unchanged scientific entry still checks final weights before mounted audio; the separate I/O path has no model/metric interface. Run 112 contracts and original-byte timing on Kaggle after private-input verification. No new job submitted here. Evidence: `outputs/v16_20261108T162135Z/v23/native-dev-io-preparation-v1/receipt.json`.
