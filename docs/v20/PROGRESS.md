@@ -6123,3 +6123,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:40:31.853274+00:00 — PRE-STEP R/submit audio-shape-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/audio-shape-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T11:40:35.624536+00:00 — RESULT R/submit audio-shape-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T114031.853507+0000/result.json; no retry.
+
+2026-11-11T11:41:12.468685+00:00 — PRE-STEP R/submit train-audio-p07-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p07-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T11:41:13.283506+00:00 — RESULT R/bounded collect-json f0-profile-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T114002.367770+0000/result.json; original remote job retained.
+
+2026-11-11T11:41:17.897108+00:00 — RESULT R/submit train-audio-p07-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T114112.468892+0000/result.json; no retry.
