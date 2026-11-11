@@ -6663,3 +6663,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:40:29.027049+00:00 — PRE-STEP R/submit train-ec-p17-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-ec-p17-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T13:40:34.304792+00:00 — RESULT R/submit train-ec-p17-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T134029.027241+0000/result.json; no retry.
+
+2026-11-11T13:41:10.397194+00:00 — PRE-STEP v22/full-cache private access plan: authority=v22 F0 and private SC203 input reuse; duplicate check=21 distinct original partitions and 570 source IDs; account=lquangnhtt CPU/GPU=0. Preserve all original owners; prepare read access only, with no permission write or new job.
+
+2026-11-11T13:41:10.406678+00:00 — RESULT v22/full-cache private access plan: 42 unique original owners; evidence=outputs/v16_20261108T162135Z/v22/full-cache-access-v1/receipt.json
