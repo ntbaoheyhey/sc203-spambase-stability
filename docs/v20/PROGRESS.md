@@ -4407,3 +4407,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T04:18:18.224197+00:00 — RESULT R/bounded poll extension-score-2-1: PARKED_OBSERVER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T041732.832073+0000/result.json; original remote job retained.
 
 2026-11-11T04:18:25.037534+00:00 — PRE-STEP v22/render3 private byte transfer plan: authority=AUTHORIZATION.md v22 pre-metric alternatives, private SC203 provisioning and amendment-1 existing-cache train audio; duplicate check=original failed render has zero completed clips, original audio COMPLETE with verified hashes, distinct transfer intents; account=sirvesta128, GPU=0. No original job rerun, new HF audio, test data, model or metric.
+
+2026-11-11T04:19:13.239898+00:00 — PRE-STEP R/bounded poll extension-score-5-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:19:15.453859+00:00 — RESULT R/bounded poll extension-score-5-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T041913.239057+0000/result.json; original remote job retained.
