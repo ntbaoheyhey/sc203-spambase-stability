@@ -8283,3 +8283,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T23:04:19.127657+00:00 — PRE-STEP R/submit dft-f0-render-19-balance-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tnpham1710, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-render-19-balance-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T23:04:25.019160+00:00 — RESULT R/submit dft-f0-render-19-balance-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T230419.127841+0000/result.json; no retry.
+
+2026-11-11T23:04:55.971064+00:00 — PRE-STEP v23/Pareto resume transport: maximum missing metadata transfer 100 MB; projected free bytes=85515566848. Adopt original interrupted JSON only after pinned owner/script and full seal/summary verification. No inherited metric downloads.
+
+2026-11-11T23:05:02.778936+00:00 — PRE-STEP R/submit fgd-f0-render-19-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-render-19-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T23:05:08.688708+00:00 — RESULT R/submit fgd-f0-render-19-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T230502.779194+0000/result.json; no retry.
