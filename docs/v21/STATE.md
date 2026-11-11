@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T01:23:04.171462+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 prepare equivalent capacity alternative extension-codec-4-capacity-r1
-Exact next action: Verify private datasets and original input access for the equivalent owner, then submit only after fresh session/quota feasibility; preserve all active jobs.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0eab9b6def079a0a431d20dc7cd0ae9bd2a43031`.
+Updated UTC: 2026-11-11T01:23:21.536309+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R submit extension-codec-2
+Exact next action: Monitor original extension owners and baseline collections; complete pinned score bindings before any new metrics.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `fc60df62d7633bf8bdbfa42a6e91c698896c4151`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T012304.171462+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 147.252 GB (147252084736 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T012321.536309+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 147.249 GB (147248828416 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 79 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
