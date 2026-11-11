@@ -5897,3 +5897,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:50:59.527318+00:00 — PRE-STEP v22/reconcile saved EC boundary: authority=AUTHORIZATION.md v22, fix-1 and section 5e; duplicate check=committed original blend submission, train-audio collection, prepared EC owner and previous all-item reconciliation; account=none/GPU=0. Preserve original jobs, seals, watcher and single amendments; verify current receipts before continuing the unfinished EC step.
 
 2026-11-11T10:51:00.997930+00:00 — RESULT v22/reconciled original EC/blend boundary: 45 rows; original blend already submitted, train audio collection verified, Phase R codec branch retained; evidence=outputs/v16_20261108T162135Z/v22/resume-ec-boundary/2026-11-11T105059.527082+0000/receipt.json
+
+2026-11-11T10:51:28.372036+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/train-ec-part21-preparation-v1/access-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T10:51:33.334825+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T105128.372266+0000/result.json
