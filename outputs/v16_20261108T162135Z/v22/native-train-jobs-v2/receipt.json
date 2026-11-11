@@ -1,0 +1,78 @@
+{
+  "utc": "2026-11-11T12:09:45.450157+00:00",
+  "status": "PREPARED_NATIVE_COMPATIBLE_TRAIN_OWNERS",
+  "jobs": [
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/train-audio-p04-r1-v22",
+      "account": "lquangnhtt",
+      "partition": 4,
+      "source_refs": [],
+      "datasets": [
+        "lquangnhtt/sc203-v22-evidence-binary-20261111",
+        "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110"
+      ],
+      "prior_plan": {
+        "path": "outputs/v16_20261108T162135Z/v20b/train-audio-p04-v22/spec.json",
+        "sha256": "ce3a9493eb7b5f9942675dc69bbd1e68a755c9aa3f9f886580b43d994d0e0346"
+      },
+      "recovery": true,
+      "expected_tests": 28,
+      "expected_kaggle_download_bytes": 5507395469
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/train-audio-p11-mono-v22",
+      "account": "lquangnhtt",
+      "partition": 11,
+      "source_refs": [
+        "vientaifjs/sc203-v20-fgd-audio-dev-part-3-20261110",
+        "mnhcutephoomaique/sc203-v20-fgd-audio-dev-part-4-20261110"
+      ],
+      "datasets": [
+        "lquangnhtt/sc203-v22-evidence-binary-20261111",
+        "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110"
+      ],
+      "prior_plan": {
+        "path": "outputs/v16_20261108T162135Z/v20b/train-audio-p11-v22/spec.json",
+        "sha256": "97255a2b31f928d38d9ab94ae206804db13ffb66f8686c5c2a925ea51477ead5"
+      },
+      "recovery": false,
+      "expected_tests": 33,
+      "expected_kaggle_download_bytes": 5344403195
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/train-audio-p17-mono-v22",
+      "account": "lquangnhtt",
+      "partition": 17,
+      "source_refs": [
+        "mnhcutephoomaique/sc203-v20-fgd-audio-dev-part-1-20261110",
+        "tietietie/sc203-v20-fgd-audio-dev-part-2-20261110",
+        "vientaifjs/sc203-v20-fgd-audio-dev-part-3-20261110",
+        "mnhcutephoomaique/sc203-v20-fgd-audio-dev-part-4-20261110"
+      ],
+      "datasets": [
+        "lquangnhtt/sc203-v22-evidence-binary-20261111",
+        "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110"
+      ],
+      "prior_plan": {
+        "path": "outputs/v16_20261108T162135Z/v20b/train-audio-p17-v22/spec.json",
+        "sha256": "1f5c083dd439fd59d5f569bf238dd7b2033e5fe58403a2ce076d78ca87316a5a"
+      },
+      "recovery": false,
+      "expected_tests": 33,
+      "expected_kaggle_download_bytes": 4729977099
+    }
+  ],
+  "compatibility": {
+    "path": "outputs/v16_20261108T162135Z/v22/native-mono-compatibility-v1/receipt.json",
+    "sha256": "b57751d2370e31f37eb9e4386a87cfb142bf09b949348694d29ab6999e6a0b9d"
+  },
+  "recovery_attempts_submitted": 0,
+  "new_jobs": 0,
+  "metric_calls": 0,
+  "model_calls": 0,
+  "gpu_hours": 0,
+  "mac_audio_downloads": 0,
+  "original_error_mount": "Rejected by Kaggle; same revision and LFS identities retrieved inside the separately named CPU recovery",
+  "original_unsubmitted_plans": "p11/p17 preserved as superseded operational plans; only new mono-compatible owners may be submitted",
+  "local_tooling_deviation": "v1 resolved the Python executable symlink and bypassed its virtualenv, so local imports failed before any remote action. v2 preserves the venv executable path. Original failed test log/package retained."
+}
