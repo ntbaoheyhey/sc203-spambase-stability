@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T20:20:24.213436+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 bounded collect-json blend-dev-source-03-v22
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `523263dc0ee1fff6741086de55e419f6c68fee22`.
+Updated UTC: 2026-11-11T20:21:07.445682+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 collect original sampler summaries
+Exact next action: Read the original W1 verdict and W2 dataset result; verify every mounted cache hash before a matched single-T4 recovery. Preserve original CPU pilots and all scientific gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `6477b969297c1e911696941d23866c041a58c34f`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T202024.213436+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 87.512 GB (87511592960 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T202107.445682+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 87.528 GB (87527837696 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 174 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -23,7 +23,7 @@ All 174 tracked job identities and receipt hashes are in the evidence file; term
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 37809; complete commands and elapsed times are preserved in the evidence file.
-Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: Observer evidence requires diagnosis; never resubmit remote owner
+Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: latest v23 W.1-W.6; active profiles are aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710. Earlier extra-account records remain historical; no new use outside the latest eight-profile scope.
 v23 execution: ALL training, scoring, analysis, audio/window processing, tests and dataset packaging on Kaggle. Mac: git, code/docs, orchestration and small JSON/log checks only. No bulky audio downloads; <60 GB parks downloads, <50 GB hard stop.
