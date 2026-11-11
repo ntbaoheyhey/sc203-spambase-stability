@@ -8153,3 +8153,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T22:29:31.281664+00:00 — PRE-STEP v23/F0 capacity diagnosis: authority=W.6/5b/5e; duplicate check=original SaveKernel rejection with empty ref and zero kernel/version; account=lquangnhtt/GPU=0. This is a pre-metric capacity rejection, not a running job. Preserve original dispatch and defer any recovery until an available slot or verified alternative account.
 
 2026-11-11T22:29:31.283178+00:00 — CORRECTION to local-observer-repair: the scorer input probe separately hit BlockingIOError, but the final poll failed because the original DFT partition 17 submission had an empty ref after a real capacity rejection. The absent-polls guard repair remains valid. No scientific result was lost. Evidence=outputs/v16_20261108T162135Z/v23/f0-capacity-diagnosis/2026-11-11T222931.281876+0000/receipt.json
+
+2026-11-11T22:30:35.967446+00:00 — PRE-STEP v23/W.3 pinned encoder-X cost binding: authority=W.3/W.6/5e; duplicate check=absent cost owner/registry and original 13-test certificate; account=cementtttt/CPU/GPU=0. Prepare synthetic pinned-weight window/backward and full-length forward cost on Kaggle; no real audio, optimization, metric or local model call.
+
+2026-11-11T22:30:36.016489+00:00 — RESULT v23/W.3 cost binding prepared; evidence=outputs/v16_20261108T162135Z/v23/encoder-x-cost-preparation-v1/receipt.json
