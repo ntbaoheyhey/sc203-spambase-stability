@@ -7163,3 +7163,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:55:50.518039+00:00 — PRE-STEP v22/D-0 active-pilot reconciliation: authority=v22 D-0 and sections 5b/5e; duplicate check=prior full reconciliation, original committed submissions and sealed analysis hashes; account=none/GPU=0. Preserve all completed work and the single authorization entry; add the omitted CPU timing owner to live-state tracking without modifying any experiment.
 
 2026-11-11T16:55:50.884418+00:00 — RESULT v22/D-0 active-pilot reconciliation: original FGD/DFT running, CPU evaluation owner added to live tracking, all prior Phase R/research/baseline evidence retained; evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T165550.518321+0000/receipt.json
+
+2026-11-11T16:57:30.878524+00:00 — PRE-STEP v22/original F0 bounded logs: authority=sections 5b/5e; duplicate check=only committed original pilot and CPU-profile identities; account=lquangnhtt/GPU=0. Read-only serialized streams, at most 15 seconds each; no retry, metric or job mutation.
+
+2026-11-11T16:58:21.913655+00:00 — RESULT v22/original F0 bounded logs saved; evidence=outputs/v16_20261108T162135Z/v22/f0-live-observations/2026-11-11T165730.878103+0000/receipt.json
