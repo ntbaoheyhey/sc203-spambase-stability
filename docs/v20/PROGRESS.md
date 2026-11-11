@@ -3625,3 +3625,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:17:47.050468+00:00 — RESULT R/bounded collect-json baseline-score-dev4-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011744.275781+0000/result.json; original remote job retained.
 
 2026-11-11T01:17:51.870894+00:00 — RESULT R/extension dataset verify tietietie: RECIPIENT_PRIVATE_EXTENSION_DATASETS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T011743.205023+0000/result.json
+
+2026-11-11T01:18:40.010760+00:00 — PRE-STEP R/extension render owner 2: authority=AUTHORIZATION.md registered extension and fix-3; duplicate check=unique new train sources, original complete audio hash receipt, absent render owner folders; account=lquangnhtt, GPU=0 preparation only. GPU launch still requires fresh quota, exact recipient access and private model verification.
+
+2026-11-11T01:18:40.042153+00:00 — RESULT R/extension render owners prepared: part 2 on lquangnhtt, CPU/GPU owners fixed to original audio and unchanged scientific source hashes; no submission or metric call. Evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-render-v1/part-2/plan.json
+
+2026-11-11T01:18:41.625053+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/phase-r-extension-render-v1/part-6/plan.json and original source identities/receipts; account=tietietie, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T01:18:45.552738+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T011841.625221+0000/result.json
