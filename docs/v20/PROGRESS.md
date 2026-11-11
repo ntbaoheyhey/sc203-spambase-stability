@@ -4013,3 +4013,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:28:50.549392+00:00 — RESULT v22/V.5 full texts fetched with hashes; reading and findings still pending. Evidence=outputs/v16_20261108T162135Z/v22/literature/2026-11-11T022850.549052+0000/retrieval.json
 
 2026-11-11T02:28:52.337049+00:00 — RESULT R/bounded collect-json extension-render-4: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T022507.781107+0000/result.json; original remote job retained.
+
+2026-11-11T02:29:33.792451+00:00 — PRE-STEP R/extension GPU submit extension-render-3: authority=AUTHORIZATION.md v20c registered one-time extension and fix-3; duplicate check=original committed disjoint plan, absent submission/accounting, verified exact input and model receipts; account=sirvesta128; quota=fresh real quota and conservative reservation checked inside submit_gpu before sole SaveKernel. No FGD training, new audio or metric call.
+
+2026-11-11T02:29:34.892100+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev1-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:29:39.915675+00:00 — RESULT R/extension GPU submit extension-render-3: COMPLETE_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-submit-2026-11-11T022933.792681+0000/result.json
