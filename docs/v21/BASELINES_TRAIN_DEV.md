@@ -45,3 +45,7 @@ The original one-source/seven-variant pilot is COMPLETE, collected once, and its
 ## 2026-11-10T22:09:02.393630+00:00 — remaining source ownership locked
 
 Nine disjoint CPU owners cover the remaining 63 sources / 441 variants, with at most eight whole sources each. All 64 clean PCM identities are distinct across sources; the original seven-variant pilot is excluded from every new owner. Each bound is twice the measured pilot source time plus 900 seconds, below its nine-hour CPU limit. Actual bundles bind only completed generation receipts and verified private runtime/cache access; no scoring, quality comparison or selection occurred during planning. Evidence: `outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/ownership.json`.
+
+## 2026-11-11T04:32:55.285717+00:00 — complete descriptive train-dev report
+
+All 64 official-train sources / 448 variants passed the original-owner/collection audit. The stored-score analysis and report are complete: `outputs/v16_20261108T162135Z/v21/baseline-final-v1/analysis.json` (SHA256 `36034a166765beb1d8d6c63324733e52094c283237deb92cffb951f025a8f053`), report `outputs/v16_20261108T162135Z/v21/baseline-final-v1/report/REPORT.md`. The fixed M1/B1-0 comparisons report all 19 degradation types and source-bootstrap uncertainty, without choosing a method, opening a scientific gate or accessing fresh test.

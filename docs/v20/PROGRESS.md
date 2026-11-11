@@ -4539,3 +4539,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T04:36:01.304388+00:00 — PRE-STEP v22/local checkpoint reconciliation: authority=AUTHORIZATION.md fix-1 and single v22 entry; duplicate check=inherited baseline report intent/result and staged paths, original remote collectors untouched; account=none/quota=0 GPU. Preserve staged bytes before exact-path index repair; no scientific step replay.
 
 2026-11-11T04:36:01.888072+00:00 — RESULT v22/local checkpoint reconciliation: preserved baseline report and interrupted re-entry receipts; no remote replay; evidence=outputs/v16_20261108T162135Z/v22/checkpoint-recovery/2026-11-11T043601.303918+0000/receipt.json
+
+2026-11-11T04:36:59.368301+00:00 — PRE-STEP v22/local checkpoint reconciliation: authority=AUTHORIZATION.md fix-1 and single v22 entry; duplicate check=inherited baseline report intent/result and staged paths, original remote collectors untouched; account=none/quota=0 GPU. Preserve staged bytes before exact-path index repair; no scientific step replay.
+
+2026-11-11T04:36:59.983534+00:00 — RESULT v22/local checkpoint reconciliation: preserved baseline report and interrupted re-entry receipts; no remote replay; evidence=outputs/v16_20261108T162135Z/v22/checkpoint-recovery/2026-11-11T043659.367883+0000/receipt.json
