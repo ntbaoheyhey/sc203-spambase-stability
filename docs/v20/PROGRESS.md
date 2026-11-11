@@ -4083,3 +4083,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:52:11.924024+00:00 — RESULT v22/R bound extension-score-2-2 with original input hashes and sealed metadata export; evidence=outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-2-2/distribution.json
 
 2026-11-11T02:54:07.732670+00:00 — RESULT R/bounded collect-json baseline-score-dev1-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T022934.891768+0000/result.json; original remote job retained.
+
+2026-11-11T02:55:10.256254+00:00 — PRE-STEP R/bounded poll extension-codec-3: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:55:11.402186+00:00 — PRE-STEP R/bounded poll extension-score-5-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:55:12.647153+00:00 — RESULT R/bounded poll extension-codec-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T025510.255921+0000/result.json; original remote job retained.
+
+2026-11-11T02:55:13.004957+00:00 — RESULT R/bounded poll extension-score-5-1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T025511.401898+0000/result.json; original remote job retained.
