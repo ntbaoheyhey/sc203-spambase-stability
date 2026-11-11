@@ -1087,3 +1087,12 @@ Evidence: `outputs/v16_20261108T162135Z/v22/resume/2026-11-11T065450.449670+0000
 | extension-score-6-2 | COMPLETE | DONE / hashes verified | 2026-11-11T05:41:03.712316+00:00 |
 
 Combined Phase R remains unfinished. FGD/DFT training remains gated. No sealed scores were recomputed, and no job or amendment was duplicated.
+
+## 2026-11-11T06:57:05.155685+00:00 — combined analysis preparation complete
+
+| Item | State | Evidence |
+|---|---|---|
+| Common-support integrity and unchanged analysis entry point | DONE, preparation only | `outputs/v16_20261108T162135Z/v22/combined-analysis-preparation-v1/receipt.json`; 14 synthetic tests |
+| Actual 100-source audit / analysis | NOT STARTED | Waiting for every original scorer collection; no partial summaries |
+
+The entry point verifies original collection bytes, metric seals, runtime, source/variant ownership and original analysis inputs before opening an exclusive audit/analysis intent. It never modifies the registered statistical core or sealed results. Forty-source supplemental rows remain separate.
