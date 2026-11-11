@@ -7429,3 +7429,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:40:05.798229+00:00 — PRE-STEP R/submit f0-eval-cpu-check-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-eval-cpu-check-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T18:40:10.956989+00:00 — RESULT R/submit f0-eval-cpu-check-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T184005.798420+0000/result.json; no retry.
+
+2026-11-11T18:41:34.730604+00:00 — PRE-STEP v22/original CPU owner status: authority=v22 5b/5e; duplicate check=committed original identities, terminal owners skipped; account=lquangnhtt/GPU=0. Serialized read-only polls, no resubmission, metrics or model calls.
+
+2026-11-11T18:41:44.651145+00:00 — RESULT v22/original CPU owner status: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-cpu-r1-v22", "RUNNING"], ["blend-dev-source-03-v22", "RUNNING"], ["f0-eval-cpu-check-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cpu-active-observations/2026-11-11T184134.730015+0000/receipt.json
