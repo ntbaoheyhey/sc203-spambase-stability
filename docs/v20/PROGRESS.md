@@ -7609,3 +7609,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:26:45.343876+00:00 — PRE-STEP v23/W.2 mount diagnosis: authority=W.2/W.6 and 5b/5e; duplicate check=original ERROR/diagnostic receipt and original W1 PASS, no recovery submission; account=lquangnhtt/read-only/quota=0 GPU. Check original JSON bindings, canonical notebook mount resolver, dataset absence, and original CPU logs. No model, metric, audio download or remote mutation.
 
 2026-11-11T20:27:24.122328+00:00 — RESULT v23/W.2 mount diagnosis; original source/manifest pins match; evidence=outputs/v16_20261108T162135Z/v23/mount-diagnosis/2026-11-11T202645.343585+0000/receipt.json
+
+2026-11-11T20:28:14.864489+00:00 — PRE-STEP v23/W.2 recovery preparation: authority=W.2/W.6 and diagnosed pre-metric infrastructure recovery rule; duplicate check=original ERROR with no creation receipt, complete authenticated owner dataset inventory proves target absent, unique recovery folder/ref; account=lquangnhtt prospective CPU/quota=0 GPU. Repair only notebook-mount lookup and 403-safe absence verification. Keep original sampler, every window/EC/sigma byte and scientific settings. Fourteen contracts execute on Kaggle only.
+
+2026-11-11T20:28:14.875154+00:00 — RESULT v23/W.2 recovery prepared; W1 PASS and cache contracts verified; evidence=outputs/v16_20261108T162135Z/v23/prepared-dataset-recovery-r1/receipt.json

@@ -133,3 +133,16 @@ W.3 software contracts DONE: original Kaggle CPU owner passed 13/13 tests, inclu
 ## 2026-11-11T20:20:01.038047+00:00 — original W.1 summary observation
 
 Status: PASS_EXACT_ORIGINAL_F0_SAMPLER_REPLAY. Evidence: `outputs/v16_20261108T162135Z/v23/sampler-summary-collection/2026-11-11T195221.375101+0000/receipt.json`. No model, metric or training replay; no audio or latent transferred. CUDA root cause is not inferred from a bounds pass.
+
+## 2026-11-11T20:28:14.873730+00:00 — W.1 closed; W.2 diagnosed recovery ready
+
+| Item | Current state | Evidence |
+|---|---|---|
+| W.1 exact sampler and bounds | DONE: both 77-step / 308-window traces pass; zero violations; CUDA cause remains unknown | `outputs/v16_20261108T162135Z/v20b/f0-sampler-v23/collected-summary/f0-sampler-replay/result.json`, SHA256 `724f0d58f7267d6a0866b2fe00bb93b9af0cf3dcb8117c83531a19a67b237852` |
+| W.2 dataset | IN PROGRESS: original lookup failure diagnosed; one distinct CPU recovery prepared, not submitted | `outputs/v16_20261108T162135Z/v23/prepared-dataset-recovery-r1/receipt.json` |
+| W.2 consumer contracts | DONE: 10/10 Kaggle tests pass; real mounted dataset still required | `outputs/v16_20261108T162135Z/v20b/f0-cache-check-v23/collected/cache-consumer-bootstrap/result.json`, SHA256 `4c2e252cf38f39e4a5b6e8240dc3f127745617dfa2f1d7a2270a52b3f387c959` |
+| W.3 literature and encoder-X contracts | DONE for preparation; pinned-weight profile and F1 integration pending | prior original 13/13 certificate |
+| F0 paired CPU quality | IN PROGRESS: preserve both original CPU pilots; no quality result | original submitted identities |
+| F1 / F2 | NOT STARTED, independently gated | no F0 quality pass |
+
+No new authorization entry, repeated sampler, new encoding or repeated metric. All tests and packaging remain on Kaggle; Mac edits and checks small metadata only.
