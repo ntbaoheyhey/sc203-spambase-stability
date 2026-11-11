@@ -79,3 +79,7 @@ The original full-length CPU profile is COMPLETE and collected. Its synthetic ti
 ## 2026-11-11T18:01:08.689742+00:00 — original CUDA attempts preserved
 
 Both original pilots ended in CUDA illegal memory access before their fixed final step. They have no F0 quality result. Evidence `outputs/v16_20261108T162135Z/v22/f0-cuda-diagnosis-cpu-profile-v1/receipt.json`. A synthetic CPU training profile is prepared for both unchanged models and loss functions. Only device execution and diagnostic accounting differ; CPU feasibility, guards and actual recovery remain pending.
+
+## 2026-11-11T18:10:58.347554+00:00 — explicit CPU recovery guards
+
+Sixteen local boundary contracts pass; evidence `outputs/v16_20261108T162135Z/v22/cpu-f0-contracts-v1/receipt.json`. Every original numerical module and scientific recipe field is retained. Only execution device, full-session timing and checkpoint interval can change. The complete original step count, zero initialization, source/window schedule and paired seed domains remain fixed. CPU Gaussian draws may differ from CUDA; both recovery arms share CPU draws. No incomplete or diagnostic weights may be reused. Actual CPU timing, immutable matched binding and remote runtime certification still precede scientific recovery.
