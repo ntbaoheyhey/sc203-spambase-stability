@@ -2899,3 +2899,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:04:53.684059+00:00 — PRE-STEP 5e/F0 train-cache layout: authority=AUTHORIZATION.md fix-3 preparation queue and amendment-2; duplicate check=frozen train manifest and absent layout, existing dev shard owners retained; account=none/GPU=0. Plan disjoint source/shard components and original-byte reuse only; no audio, model, training, metric or remote call.
 
 2026-11-11T00:04:53.838533+00:00 — RESULT 5e/F0 train-cache layout: complete disjoint source/shard support, 21 prospective owners, 33 original stored-shard owners to reuse; no downloads/model/metric/GPU. Evidence=outputs/v16_20261108T162135Z/v21/fgd-train-cache-layout-v1/receipt.json
+
+2026-11-11T00:05:17.259170+00:00 — LOCAL TOOLING REPAIR under fix-1: preparation of ablation-metadata-export-1-1 read its prerequisite before the original inventory process committed it; git-show refused before bundle creation or remote action. The original inventory now completed and is committed; resume the same unstarted preparation, preserving the original local log .qa/v21/prepare-ablation-export-1-1-0003.log.
+
+2026-11-11T00:05:18.550850+00:00 — PRE-STEP R/prepare ablation-metadata-export-1-1: authority=AUTHORIZATION.md fix-3 and Phase R collection; duplicate check=original terminal source/version/summary/inventory receipt, no owner collector or receipt and no transfer bundle; account=mnhcutephoomaique, CPU/GPU=0. Same-owner private input only; exact original metadata, no metrics/models/audio.
+
+2026-11-11T00:05:18.575803+00:00 — RESULT R/prepare ablation-metadata-export-1-1: committed original source pins and unchanged seal transport; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/preparations/ablation-metadata-export-1-1/receipt.json
+
+2026-11-11T00:05:19.634060+00:00 — PRE-STEP R/bounded poll ablation-score-1-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
