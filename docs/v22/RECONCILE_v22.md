@@ -1437,3 +1437,17 @@ Combined Phase R remains unfinished. FGD/DFT training remains gated. No sealed s
 ## 2026-11-11T09:22:14.589885+00:00 — single registered Phase R extension closed
 
 All 100 official-train sources passed the complete-support audit and unchanged registered analysis. Recorded branch: **CODEC_G2_ALLOWED**. Final report `docs/v22/PHASE_R_FINAL.md`, SHA256 `a7672443066360d49456334a996b1beda7e902244dcedbb9acc8e36d58b1e0bf`. Original forty-source sensitivity/codec supplements and descriptive train/test cohorts stay separate. No fresh-test score, duplicate metric or F0 result is implied.
+
+## 2026-11-11T09:35:57.147243+00:00 — current unfinished boundary
+
+| Item | State | Evidence / next |
+|---|---|---|
+| Phase R complete common-support analysis/report | DONE | `docs/v22/PHASE_R_FINAL.md`; original 100-source codec branch verified |
+| Baseline M1/B1-0, research and metric validity | DONE | Existing sealed reports retained |
+| Shared F0 sigma | IN PROGRESS | Original 320-array transfer only; no repeated model or score |
+| Matched FGD/DFT code and pinned synthetic contracts | DONE | Existing paired and DFT runtime receipts |
+| F0 actual train audio/EC cache and GPU feasibility | NOT STARTED | Reuse prepared 21-part layout; next bind smallest whole partition |
+| F0/F1/F2 quality gates | NOT STARTED | No training or quality pass inferred |
+| Blend metadata transport | IN PROGRESS | Original cancellation parked; binary alternative prepared |
+
+All original authorizations remain single entries. New transport evidence: `outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/manifest.json`.

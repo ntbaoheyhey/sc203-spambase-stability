@@ -5781,3 +5781,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T09:34:44.137169+00:00 — RESULT v22/F0 original latent retrieval ablation-generate-1: VERIFIED_ORIGINAL_LATENTS; evidence=outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/collect-ablation-generate-1-2026-11-11T093134.175340+0000/result.json
 
 2026-11-11T09:35:06.009034+00:00 — RESULT v22/F0 original latent retrieval ablation-generate-2: VERIFIED_ORIGINAL_LATENTS; evidence=outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/collect-ablation-generate-2-2026-11-11T093154.217093+0000/result.json
+
+2026-11-11T09:35:54.990846+00:00 — PRE-STEP v22/non-expanding evidence transport: authority=v22 5e, private SC203 asset provisioning and open Phase R codec branch; duplicate check=cancelled original verifier, empty original log, original uploaded dataset and seals retained; account=none/GPU=0. Prepare a distinct .bin transport for original baseline metadata and full Phase R gate evidence. Cancellation cause is unknown; avoid automatic tar expansion and tens of thousands of mounted files using the proven offline-wheels .bin convention. No model/audio/metric call or repeated scientific work.
+
+2026-11-11T09:35:57.147465+00:00 — RESULT v22/non-expanding transport prepared: original metadata only, complete gate archive verified; bytes=80724601; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/manifest.json

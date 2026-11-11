@@ -451,3 +451,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one read-only bounded observation, no retry or new job.
 - Next alternative: diagnose retained original log/transport; resume only missing transfer if permitted.
 - User decision: none for diagnosis; no integrity waiver.
+
+## 2026-11-11T09:35:57.146959+00:00 — original metadata verifier cancellation diagnosed to available evidence
+
+- Item: original private CPU verifier is CANCEL_ACKNOWLEDGED; output-list API returned HTTP400 and the independent log stream returned an empty JSON list. No worker result or metric output is observed; the exact platform cause is unknown.
+- Evidence: `outputs/v16_20261108T162135Z/v22/metadata-verifier-cancel-diagnosis-v1/receipt.json`; original dataset, kernel and all receipts retained.
+- Attempts: original verifier and two distinct read-only observations; no repeated science.
+- Next alternative: new private non-expanding .bin transport, using the already proven offline-wheel naming convention, with complete member/hash verification; original full 33,096-file dataset remains unchanged. Preparation: `outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/manifest.json`. This addresses mount fanout as a possible infrastructure factor, not a proven root cause.
+- User decision: none for this allowed private alternative; no integrity or gate waiver.
