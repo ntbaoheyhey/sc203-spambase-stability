@@ -5403,3 +5403,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T07:21:09.072687+00:00 — PRE-STEP v22/seal DFT evaluator and paired runtime package: authority=single v22 entry and section 5e; duplicate check=unique absent bootstrap identity, inherited source preparation and completed six-test DFT receipt; account=mnhcutephoomaique, CPU only/GPU=0. Local prior 16-test run passed after PYTHONPATH repair; this check validates the packaged dependency layout, not scientific data.
 
 2026-11-11T07:21:10.798293+00:00 — RESULT v22/DFT evaluation package: 29 synthetic contracts PASS, unique CPU bootstrap prepared; evidence=outputs/v16_20261108T162135Z/v22/dft-evaluation-preparation-v1/receipt.json; both training arms remain gated.
+
+2026-11-11T07:21:41.322804+00:00 — PRE-STEP R/bounded poll extension-score-3-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T07:21:43.984740+00:00 — RESULT R/bounded poll extension-score-3-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T072141.322463+0000/result.json; original remote job retained.
