@@ -4735,3 +4735,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T05:07:27.074154+00:00 — RESULT R/bounded poll extension-score-5-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T050725.257969+0000/result.json; original remote job retained.
 
 2026-11-11T05:07:28.359124+00:00 — RESULT R/bounded poll extension-score-6-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T050726.785353+0000/result.json; original remote job retained.
+
+2026-11-11T05:09:04.600823+00:00 — PRE-STEP v22/research completion: authority=single v22 entry V.5 and 5e; duplicate check=three saved primary full texts reused, only absent Upsample_Upmix text fetched; account=none, quota=0 GPU. Review existing sealed analyses only; no new audio or scientific metrics.
