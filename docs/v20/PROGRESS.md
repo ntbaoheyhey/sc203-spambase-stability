@@ -4065,3 +4065,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:51:23.202936+00:00 — PRE-STEP R/submit extension-score-5-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-score-5-1/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T02:51:28.105985+00:00 — RESULT R/submit extension-score-5-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T025123.205711+0000/result.json; no retry.
+
+2026-11-11T02:51:49.562158+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-5-2/distribution.json and original source identities/receipts; account=vientaifjs, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T02:51:50.840069+00:00 — PRE-STEP v22/R bind extension-score-2-1: authority=AUTHORIZATION.md v22 Phase R; duplicate check=committed 12-owner source plan, original full collection hashes, absent bundle/intent; account=lquangnhtt, CPU/GPU=0. Same metric implementation/runtime; no scoring during packaging.
+
+2026-11-11T02:51:50.867796+00:00 — RESULT v22/R bound extension-score-2-1 with original input hashes and sealed metadata export; evidence=outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-2-1/distribution.json
+
+2026-11-11T02:51:51.808547+00:00 — PRE-STEP R/extension GPU accounting extension-render-3: authority=AUTHORIZATION.md v20c registered one-time extension and fix-3; duplicate check=original committed disjoint plan, absent submission/accounting, verified exact input and model receipts; account=sirvesta128; quota=terminal logged runtime only. No FGD training, new audio or metric call.
+
+2026-11-11T02:51:51.840162+00:00 — RESULT R/extension GPU accounting extension-render-3: COMPLETE_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-accounting-2026-11-11T025151.808745+0000/result.json
+
+2026-11-11T02:52:02.325056+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T025149.562436+0000/result.json
