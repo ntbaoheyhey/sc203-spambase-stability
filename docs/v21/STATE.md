@@ -1,21 +1,21 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T17:41:55.265367+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 prepare diagnosed F0 runtime test package recovery
-Exact next action: Submit the unique CPU f0-eval-check-r1-v22 once, then verify its original certification. Continue original pilots and prepared third Pareto owner; do not open F1/F2.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `c977567be28e82516db1892e3df60ac33774e343`.
+Updated UTC: 2026-11-11T17:43:12.816689+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: R reconcile HEAD before operation
+Exact next action: Continue the explicitly selected Phase R operation after re-entry.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `6bda8eb6322648da520d11806cd65331fa3496bb`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T174155.265367+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 89.954 GB (89953837056 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T174312.816689+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 89.981 GB (89981284352 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 162 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T17:38:41.893231+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T17:32:16.138863+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-oracle-v22-20261110 / 144438697 | 2026-11-11T16:48:09.185643+00:00 | RUNNING / 2026-11-11T17:38:42.890926+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T17:42:33.475331+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T17:42:30.632600+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-oracle-v22-20261110 / 144438697 | 2026-11-11T16:48:09.185643+00:00 | RUNNING / 2026-11-11T17:42:37.876245+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-oracle-v22-20261110 / 144438495 | 2026-11-11T16:46:51.826402+00:00 | RUNNING / 2026-11-11T17:38:42.448103+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-oracle-v22-20261110 / 144438495 | 2026-11-11T16:46:51.826402+00:00 | RUNNING / 2026-11-11T17:42:35.083679+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 5843; complete commands and elapsed times are preserved in the evidence file.
