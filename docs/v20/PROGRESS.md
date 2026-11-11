@@ -4213,3 +4213,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T03:11:43.457827+00:00 — PRE-STEP v22/R bind extension-score-4-1: authority=AUTHORIZATION.md v22 Phase R; duplicate check=committed 12-owner source plan, original full collection hashes, absent bundle/intent; account=mnhcutephoomaique, CPU/GPU=0. Same metric implementation/runtime; no scoring during packaging.
 
 2026-11-11T03:11:43.488636+00:00 — RESULT v22/R bound extension-score-4-1 with original input hashes and sealed metadata export; evidence=outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-4-1/distribution.json
+
+2026-11-11T03:12:05.044927+00:00 — PRE-STEP v22/R bind extension-score-4-2: authority=AUTHORIZATION.md v22 Phase R; duplicate check=committed 12-owner source plan, original full collection hashes, absent bundle/intent; account=mnhcutephoomaique, CPU/GPU=0. Same metric implementation/runtime; no scoring during packaging.
+
+2026-11-11T03:12:05.090458+00:00 — RESULT v22/R bound extension-score-4-2 with original input hashes and sealed metadata export; evidence=outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-4-2/distribution.json
+
+2026-11-11T03:12:06.499798+00:00 — PRE-STEP R/bounded poll bootstrap-extension-cuda-sir: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T03:12:08.234248+00:00 — RESULT R/bounded poll bootstrap-extension-cuda-sir: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T031206.499377+0000/result.json; original remote job retained.
