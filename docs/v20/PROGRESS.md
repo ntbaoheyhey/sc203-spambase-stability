@@ -2981,3 +2981,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:10:03.663188+00:00 — RESULT R/bounded collect-json ablation-metadata-export-1-1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T001001.393048+0000/result.json; original remote job retained.
 
 2026-11-11T00:10:16.737032+00:00 — RESULT R/bounded live observation codec-metadata-export-v2: null; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T000959.946851+0000/result.json
+
+2026-11-11T00:10:49.088180+00:00 — PRE-STEP 5e/F0 mounted train-shard reuse preparation: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-11T00:12:52.882022+00:00 — RESULT 5e/F0 original train-shard reuse: 11 synthetic integrity tests PASS; all 21 frozen layout partitions validated using metadata only. No real audio/model/metric/GPU. Evidence=outputs/v16_20261108T162135Z/v21/fgd-train-shard-reuse-preparation-v1/receipt.json
