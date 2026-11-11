@@ -3613,3 +3613,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:16:11.350604+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev4-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T01:16:14.420397+00:00 — RESULT R/bounded collect-json baseline-score-dev4-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011611.350310+0000/result.json; original remote job retained.
+
+2026-11-11T01:17:42.125580+00:00 — PRE-STEP R/extension private dataset grant: authority=AUTHORIZATION.md private six-account scope and registered extension/fix-3; duplicate check=committed unsubmitted owner plan, existing private datasets, no replaced evidence; account=lquangnhtt, GPU=0. No dataset version or visibility change; no download, job or metric.
+
+2026-11-11T01:17:43.204784+00:00 — PRE-STEP R/extension private dataset verify: authority=AUTHORIZATION.md private six-account scope and registered extension/fix-3; duplicate check=committed unsubmitted owner plan, existing private datasets, no replaced evidence; account=tietietie, GPU=0. No dataset version or visibility change; no download, job or metric.
+
+2026-11-11T01:17:44.276112+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev4-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:17:45.737790+00:00 — RESULT R/extension dataset grant lquangnhtt: PARKED_DIAGNOSE_NO_JOB; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-grant-2026-11-11T011742.125849+0000/result.json
+
+2026-11-11T01:17:47.050468+00:00 — RESULT R/bounded collect-json baseline-score-dev4-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011744.275781+0000/result.json; original remote job retained.
+
+2026-11-11T01:17:51.870894+00:00 — RESULT R/extension dataset verify tietietie: RECIPIENT_PRIVATE_EXTENSION_DATASETS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T011743.205023+0000/result.json

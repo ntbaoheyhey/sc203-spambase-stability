@@ -257,3 +257,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one operation, no job/download or metric.
 - Next alternative: diagnose exact error; wait for original account collector or use verified independent owner.
 - User decision: none for approved private six-account access; no public sharing or integrity waiver.
+
+## 2026-11-11T01:17:45.737554+00:00 — extension dataset grant parked
+
+- Item: BlockingIOError for lquangnhtt.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/extension-assets-grant-2026-11-11T011742.125849+0000/result.json`.
+- Attempts: one operation, no job/download or metric.
+- Next alternative: diagnose exact error; wait for original account collector or use verified independent owner.
+- User decision: none for approved private six-account access; no public sharing or integrity waiver.
