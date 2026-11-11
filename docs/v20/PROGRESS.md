@@ -4195,3 +4195,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T03:09:20.957427+00:00 — PRE-STEP R/bounded poll extension-score-2-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T03:09:24.553716+00:00 — RESULT R/bounded poll extension-score-2-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T030920.957115+0000/result.json; original remote job retained.
+
+2026-11-11T03:09:52.406490+00:00 — PRE-STEP v22/R synthetic T4 probe submit: authority=AUTHORIZATION.md v22 pre-metric infrastructure alternatives; duplicate check=unique committed unsubmitted probe, original failed scientific owner untouched; account=sirvesta128, fresh real quota and full-session bound checked by submit_gpu. No audio, pretrained model, metric or training.
+
+2026-11-11T03:09:58.458007+00:00 — RESULT v22/R CUDA probe SUBMITTED_VERIFIED_PRIVATE_T4; evidence=outputs/v16_20261108T162135Z/v22/cuda-probe-sir-v1/submit-2026-11-11T030952.406706+0000/result.json
