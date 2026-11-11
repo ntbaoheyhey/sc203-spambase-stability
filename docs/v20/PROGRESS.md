@@ -8021,3 +8021,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T22:00:09.018447+00:00 — PRE-STEP v23/D-0 resume final F0: authority=D-0/W.1-W.6/5b/5e; duplicate check=committed distribution, original submissions, final receipts and global registry; account=none/quota=0 GPU. Read metadata only, preserve every original owner and sealed metric; do not repeat authorization or training.
 
 2026-11-11T22:00:09.077499+00:00 — RESULT v23/D-0 final F0 re-entry: original final checkpoints and unique distribution verified; evidence=outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T220009.018704+0000/receipt.json
+
+2026-11-11T22:00:53.422885+00:00 — PRE-STEP v23/first CPU request after local lock: authority=fix-1/W.6; duplicate check=all original failures are local-only with no HTTP/intent/identity; account=sirvesta128/GPU=0; wait for existing global controller mutex, then one remote call only.
+
+2026-11-11T22:01:00.239377+00:00 — RESULT v23/first CPU request after local lock: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/local-dispatch-recovery/2026-11-11T220053.422589+0000/receipt.json
