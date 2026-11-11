@@ -628,3 +628,10 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original lookup failure and one diagnosed recovery; one creation acknowledged.
 - Next: run a unique Kaggle CPU verifier of the existing private version and every archive/member hash.
 - User decision: none for existing private readback and mounted verification; no gate change.
+
+## 2026-11-11T21:07:50.288840+00:00 — F0 recipient checkpoint access
+
+- Item: three recipients reached HTTP403 on an original private dependency; original probe transports retained. Local exception handling omitted a summary, now repaired.
+- Evidence: `outputs/v16_20261108T162135Z/v23/f0-distribution-v1/receipt.json`.
+- Next: preserve owners/versions, grant approved private viewers to the two final CPU checkpoint notebooks, then verify recipients; no duplicate scientific jobs.
+- User decision: none within existing private SC203 sharing authority.

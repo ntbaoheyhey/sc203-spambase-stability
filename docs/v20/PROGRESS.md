@@ -7711,3 +7711,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:06:57.312574+00:00 — PRE-STEP v23/selected original reports fgd-f0-cpu-r1-v22: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=225000000, projected free=86434624960. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-11T21:07:08.052803+00:00 — RESULT v23/selected reports fgd-f0-cpu-r1-v22: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-11T210657.312173+0000/receipt.json
+
+2026-11-11T21:07:50.224679+00:00 — PRE-STEP v23/F0 distribution: authority=W.6 and recorded private SC203 sharing; duplicate check=original access transports and final CPU owner identities; account=none/quota=0 GPU. Diagnose unshared checkpoint kernels, retain failed read transports, and prepare private viewer grants; no job, model or metric.
+
+2026-11-11T21:07:50.289690+00:00 — RESULT v23/F0 distribution plan prepared; evidence=outputs/v16_20261108T162135Z/v23/f0-distribution-v1/receipt.json
+
+2026-11-11T21:07:51.507616+00:00 — PRE-STEP v23/FGD final render binding: authority=v23 section 2/W.1/W.6 and 5b; duplicate check=original complete CPU final checkpoint, existing whole-source plan, absent render owners; account=lquangnhtt CPU/quota=0 GPU. Serialize 19 immutable source partitions, retaining original 112-test certificate, numerical code and sealed Cv; adapter verification/rendering only on Kaggle.
+
+2026-11-11T21:07:52.974484+00:00 — RESULT v23/FGD final render: 19 immutable bundles ready; evidence=outputs/v16_20261108T162135Z/v23/fgd-final-render-binding-v1/receipt.json

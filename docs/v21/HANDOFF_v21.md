@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T21:07:08.095752+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T21:07:51.470137+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 collect selected fgd-f0-cpu-r1-v22 reports
-Exact next action: Use only verified original summaries; preserve running CPU pair and resume Pareto missing seals. W2 requires private dataset and mounted-byte verification; F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `00e4ac386597f2fa0824e115bcf4d02b46a3312a`.
+Phase/step: v23 prepare private final checkpoint distribution
+Exact next action: Grant the two original private final CPU checkpoint notebooks to approved recipients, then verify dependencies before assigning unique unsubmitted render partitions. Collect original FGD final metadata; preserve running first DFT render.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `bafde530b40bb1d6bbb3c0e715893dc9c2e459da`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T210708.095752+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 86.660 GB (86660108288 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T210751.470137+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 86.655 GB (86655102976 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 177 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
