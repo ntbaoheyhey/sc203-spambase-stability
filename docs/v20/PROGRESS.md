@@ -5959,3 +5959,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:00:31.194347+00:00 — PRE-STEP R/bounded poll train-ec-p21-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T11:00:32.863580+00:00 — RESULT R/bounded poll train-ec-p21-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T110031.194046+0000/result.json; original remote job retained.
+
+2026-11-11T11:03:25.894134+00:00 — PRE-STEP v22/reconcile train distribution: authority=AUTHORIZATION.md v22 and section 5e; duplicate check=committed cache layout, original submitted owners, sole collector receipts and single amendment entries; account=none/GPU=0. Retain all running/completed jobs and diagnose the existing EC error before any recovery.
+
+2026-11-11T11:03:28.254314+00:00 — RESULT v22/train distribution reconciled: 45 items; original Phase R audit and collector hashes PASS; no repeated amendment/job/score. Evidence=outputs/v16_20261108T162135Z/v22/resume-train-distribution/2026-11-11T110325.893635+0000/receipt.json
