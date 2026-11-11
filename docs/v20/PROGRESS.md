@@ -6041,3 +6041,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:13:12.498824+00:00 — PRE-STEP R/submit train-audio-p10-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p10-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T11:13:16.505366+00:00 — RESULT R/submit train-audio-p10-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T111312.499026+0000/result.json; no retry.
+
+2026-11-11T11:13:46.252840+00:00 — PRE-STEP R/submit train-audio-p12-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p12-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T11:13:50.812721+00:00 — RESULT R/submit train-audio-p12-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T111346.253046+0000/result.json; no retry.
