@@ -6885,3 +6885,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:28:45.494331+00:00 — PRE-STEP v22/local cache binding checkpoint repair: authority=fix-1; duplicate check=only two prepared unsubmitted jobs and captured staged blob hashes; account=none/GPU=0. Original pinned upstream whitespace triggered diff-check, then blocked the next local checkpoint. Preserve both bundles and staged bytes; allow original whitespace only for three exact immutable source snapshots. No remote recovery or scientific change.
 
 2026-11-11T14:28:45.495331+00:00 — RESULT v22/cache binding local checkpoint repaired with both original bundles intact; evidence=outputs/v16_20261108T162135Z/v22/cache-binding-checkpoint-repair-v1/receipt.json
+
+2026-11-11T14:29:41.227548+00:00 — PRE-STEP R/submit blend-sparse-check-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-sparse-check-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T14:29:48.051248+00:00 — RESULT R/submit blend-sparse-check-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T142941.227791+0000/result.json; no retry.
