@@ -5423,3 +5423,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T07:25:38.059790+00:00 — RESULT R/bounded poll bootstrap-paired-f0-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T072535.828584+0000/result.json; original remote job retained.
 
 2026-11-11T07:25:39.411624+00:00 — RESULT R/bounded poll extension-score-3-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T072537.198932+0000/result.json; original remote job retained.
+
+2026-11-11T07:26:38.301044+00:00 — PRE-STEP R/bounded collect-json bootstrap-paired-f0-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T07:26:43.088631+00:00 — RESULT R/bounded collect-json bootstrap-paired-f0-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T072638.300653+0000/result.json; original remote job retained.
