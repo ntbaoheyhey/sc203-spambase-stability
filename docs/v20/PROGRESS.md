@@ -7139,3 +7139,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:46:56.168572+00:00 — RESULT v22/FGD oracle first submission: SUBMITTED_VERIFIED_PRIVATE_T4; evidence=outputs/v16_20261108T162135Z/v22/paired-f0-first-submissions/fgd-2026-11-11T164648.015056+0000/receipt.json
 
 2026-11-11T16:47:05.751701+00:00 — LOCAL TOOL REPAIR v22/CPU profile packaging: resolving the venv interpreter symlink selected base Python and the isolated import failed before any remote job or model call. Preserve v1 package/log; use the original absolute venv path and prepare v2, with numerical modules unchanged.
+
+2026-11-11T16:47:30.906234+00:00 — PRE-STEP v22/bind first full-length CPU evaluation profile: authority=v22 F0/5e; duplicate check=absent immutable owner and registry identity, original 64-test certification reused; account=lquangnhtt, CPU only/GPU=0. Pin original model and exact rendering code; synthetic arrays only, no scientific data, optimizer step, metric or checkpoint selection.
+
+2026-11-11T16:47:31.196654+00:00 — RESULT v22/full-length CPU evaluation profile prepared; isolated imports and exact original source pins PASS; evidence=outputs/v16_20261108T162135Z/v22/f0-eval-cpu-profile-preparation-v2/receipt.json
