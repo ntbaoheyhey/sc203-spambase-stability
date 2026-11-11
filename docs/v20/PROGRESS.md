@@ -7227,3 +7227,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T17:29:20.424489+00:00 — PRE-STEP v22/D-0 inherited-running-pilot reconciliation: authority=v22 D-0 and 5b/5e; duplicate check=all latest reconciliation table evidence, original identities, current status and sealed hashes; account=none/GPU=0. Preserve prior analyses, authorizations, running pilots and unrelated dirty files.
 
 2026-11-11T17:29:20.673949+00:00 — RESULT v22/D-0 inherited-running-pilot reconciliation: evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T172920.424694+0000/receipt.json; continue original F0 evaluation preparation without replay.
+
+2026-11-11T17:30:18.445891+00:00 — PRE-STEP v22/F0 final-transport runtime certification preparation: authority=v22 sections 2/5b/5e; duplicate check=original CPU profile collected, inherited 98-test package committed, no runtime-certification owner or registry identity; account=lquangnhtt/CPU/GPU=0. Reuse the exact prepared code and original private offline dataset. Synthetic contracts only; no model loading, real audio, training, or metric request.
+
+2026-11-11T17:30:18.490665+00:00 — RESULT v22/F0 runtime certification prepared: exact inherited 98-test package, original owner/private datasets; evidence=outputs/v16_20261108T162135Z/v22/f0-evaluation-runtime-v1/receipt.json
