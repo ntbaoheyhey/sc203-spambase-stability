@@ -5739,3 +5739,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T09:13:03.753074+00:00 — RESULT v22/combined Phase R audit: COMPLETE; evidence=outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/audit.json; original forty-source result unchanged; metric_calls=0/GPU=0.
 
 2026-11-11T09:13:05.169506+00:00 — PRE-STEP v22/terminal GPU accounting: authority=v22 V.4 and section 5e; duplicate check=read original ledger and terminal receipt hashes only, no quota reservation or new session; account=none/GPU=0. Include all eight authorized profile names and distinguish billed usage from retained reservations.
+
+2026-11-11T09:14:23.309942+00:00 — PRE-STEP v22/combined Phase R analyze: authority=v22 R.2 and committed extension scope; duplicate check=all twenty original collections/seals, complete common support and absent exclusive stage intent; account=none/quota=0 GPU. Stored-score audit or single unchanged registered analysis; no new metric calls.
