@@ -6169,3 +6169,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:49:12.419154+00:00 — PRE-STEP v22/download exact original failing train shard: authority=amendment-1/2 and committed plan; account=lquangnhtt, GPU=0; absent completed transfer and unchanged expected LFS pin. Size already announced, keep >=50 GB. No automatic network retry; preserve any partial and existing collector.
 
 2026-11-11T11:50:03.095443+00:00 — RESULT v22/original shard transfer: VERIFIED_ORIGINAL_TRAIN_SHARD; evidence=outputs/v16_20261108T162135Z/v22/original-audio-shape-local-v1/download-2026-11-11T114912.419389+0000/result.json
+
+2026-11-11T11:50:33.714430+00:00 — PRE-STEP R/bounded poll train-audio-p19-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T11:50:36.038962+00:00 — RESULT R/bounded poll train-audio-p19-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T115033.714097+0000/result.json; original remote job retained.
