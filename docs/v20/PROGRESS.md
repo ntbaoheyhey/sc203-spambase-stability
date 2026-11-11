@@ -7025,3 +7025,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:05:06.642363+00:00 — PRE-STEP R/bounded poll blend-dev-source-02-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T16:05:08.355798+00:00 — RESULT R/bounded poll blend-dev-source-02-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T160506.642056+0000/result.json; original remote job retained.
+
+2026-11-11T16:06:22.483234+00:00 — PRE-STEP v22/serial Pareto collection preparation: authority=v22 V change 2 and sections 5b/5e; duplicate check=original second owner RUNNING, first collection sealed; account=none/GPU=0. Prepare bounded metadata-only collection with all predecessor seals referenced, immutable identity checks and no metric execution.
+
+2026-11-11T16:08:22.436096+00:00 — PRE-STEP v22/serial Pareto collector validation: authority=v22 V change 2 and 5b/5e; duplicate check=original first owner complete/collected and second owner running; account=none/GPU=0. Six local checks include original immutable first-owner evidence, disjoint new ownership, incomplete inheritance, pending-intent and path rejection. No new metric or remote read.
+
+2026-11-11T16:08:32.016225+00:00 — RESULT v22/serial Pareto collector: 6 tests PASS including original sealed evidence; evidence=outputs/v16_20261108T162135Z/v22/serial-blend-collection-preparation-v1/receipt.json
