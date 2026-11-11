@@ -7473,3 +7473,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:16:06.716144+00:00 — PRE-STEP v23/D-0 continuation after summary: authority=v23 D-0, W.1-W.6 and 5b; duplicate check=original committed sampler preparation and live first-submit process, original CPU identities and active Pareto collector; account=none/quota=0 GPU. Preserve every live process; inspect metadata only and do not repeat the W authorization.
 
 2026-11-11T19:16:06.798571+00:00 — RESULT v23/D-0 continuation: original first-submit dispatcher and Pareto collector preserved; evidence=outputs/v16_20261108T162135Z/v23/session-reentry/2026-11-11T191606.716450+0000/receipt.json; continue W.3 research while account serialization completes.
+
+2026-11-11T19:18:51.883294+00:00 — PRE-STEP v23/W.1 local dispatch handoff: authority=v23 W.1/W.6, 5b and fix-1; duplicate check=original immutable sampler spec plus absent submission/intent/registry identity; account=lquangnhtt CPU/quota=0 GPU. The local waiter has no remote job or child; handoff only that waiter under the existing submission mutex. Preserve the original read-only collector, its serialized peer polls, every partial file and both CPU pilots.
+
+2026-11-11T19:18:51.919876+00:00 — RESULT v23/W.1 local-only waiter handoff complete; no remote owner interrupted; evidence=outputs/v16_20261108T162135Z/v23/dispatch-handoff/2026-11-11T191851.882951+0000/result.json
