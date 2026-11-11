@@ -3021,3 +3021,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:17:05.077214+00:00 — RESULT R/bounded poll ablation-score-1-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T001702.940131+0000/result.json; original remote job retained.
 
 2026-11-11T00:17:10.895415+00:00 — RESULT R/bounded collect-json ablation-metadata-export-1-1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T001704.085679+0000/result.json; original remote job retained.
+
+2026-11-11T00:17:38.114400+00:00 — PRE-STEP R/prepare smaller original codec metadata transports: authority=AUTHORIZATION.md fix-3; duplicate check=cancelled original batch and recovered sole completed part-1 archive, no active collectors or original receipts for parts 3/4; account=aajayagh, CPU/GPU=0. Same audited byte-preserving worker, one original owner per job, 7200-second CPU bound. First owner completed within the prior 1800-second batch window; two-hour per-owner allowance is a conservative transport envelope, not a scientific runtime change.
+
+2026-11-11T00:17:38.182911+00:00 — RESULT R/smaller metadata preparation: two original unmatched owners, unchanged export worker and preserved partial batch; evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-small-parts-v3/preparation/receipt.json
