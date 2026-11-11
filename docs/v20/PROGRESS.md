@@ -6613,3 +6613,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:13:41.953580+00:00 — RESULT v22/remaining original EC owners prepared: 1; evidence=outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T131336.543001+0000/receipt.json
 
 2026-11-11T13:15:08.308432+00:00 — RESULT v22/active cache status batch: [["train-ec-p18-v22", "COMPLETE"], ["train-ec-p20-v22", "RUNNING"], ["train-ec-p19-v22", "RUNNING"], ["train-ec-p04-v22", "RUNNING"], ["train-ec-p07-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cache-status/2026-11-11T131337.418808+0000/receipt.json
+
+2026-11-11T13:17:39.902610+00:00 — RESULT R/bounded collect-json train-audio-p17-mono-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T131257.894428+0000/result.json; original remote job retained.
