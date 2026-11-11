@@ -6185,3 +6185,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:52:11.683901+00:00 — PRE-STEP v22/remaining clean EC owners: authority=v22 F0 and section 5e; duplicate check=original COMPLETE collections, no existing EC folder for each partition, p21 preserved; accounts=original audio owners/CPU/GPU=0. Reuse the byte-identical successful eleven-test EC package and pinned models; no download or metric, each source encoded once. Bounds use twice the observed original per-source maximum plus setup/finalization headroom.
 
 2026-11-11T11:52:11.997649+00:00 — RESULT v22/remaining original EC owners prepared: 7; evidence=outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T115211.683570+0000/receipt.json
+
+2026-11-11T11:52:42.438444+00:00 — RESULT R/bounded collect-json train-audio-p08-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T114815.423997+0000/result.json; original remote job retained.
+
+2026-11-11T11:52:59.027565+00:00 — RESULT R/bounded collect-json train-audio-p10-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T114814.250418+0000/result.json; original remote job retained.
