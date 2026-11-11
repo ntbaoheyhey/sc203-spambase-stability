@@ -1,16 +1,16 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T13:34:50.624685+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T13:35:31.220446+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 bind original owner-private inputs train-ec-p11-v22
-Exact next action: Submit this first native-mono EC owner once; preserve all original collectors. Complete full train-cache audit and measured matched F0 budget next.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `5b13be1436eed7525ad5a25147a1b6448514965b`.
+Phase/step: v21 R submit train-ec-p11-v22
+Exact next action: Finish unique EC owners and full-cache preparation; preserve blend collector and read-lock serialization. Collect original native-mono/I/O results when available.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `41f609b382492815f66eaeb1b9472d4f6d76f150`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T133450.624685+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 100.149 GB (100149235712 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T133531.220446+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 100.019 GB (100018917376 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 151 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 152 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | COMPLETE / 2026-11-11T12:07:19.732378+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -19,9 +19,7 @@ All 151 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-ec-p04-v22-20261110 / 144403361 | 2026-11-11T13:09:12.158485+00:00 | RUNNING / 2026-11-11T13:34:14.898139+00:00 | unknown / 5280s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-ec-p07-v22-20261110 / 144398882 | 2026-11-11T12:43:19.443892+00:00 | COMPLETE / 2026-11-11T13:27:40.393636+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
-| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-ec-p18-v22-20261110 / 144397249 | 2026-11-11T12:32:47.505879+00:00 | COMPLETE / 2026-11-11T13:34:52.777295+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
-| tietietie | tietietie/sc203-v20-train-ec-p19-v22-20261110 / 144397915 | 2026-11-11T12:37:21.291685+00:00 | COMPLETE / 2026-11-11T13:34:51.291178+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-train-ec-p20-v22-20261110 / 144398501 | 2026-11-11T12:41:10.340196+00:00 | COMPLETE / 2026-11-11T13:34:51.578611+00:00 | unknown / 5280s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p11-v22-20261110 / 144407934 | 2026-11-11T13:35:26.889169+00:00 | NOT_YET_POLLED / 2026-11-11T13:35:26.889169+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 88639; complete commands and elapsed times are preserved in the evidence file.
