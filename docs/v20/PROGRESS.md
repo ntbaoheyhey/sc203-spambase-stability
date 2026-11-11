@@ -7489,3 +7489,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:24:34.164371+00:00 — PRE-STEP v23/W.3 review closeout and state tracking: authority=v23 W.3, W.6 and 5b; duplicate check=original research draft, submission identities and unchanged Phase R receipts; account=none/quota=0 GPU. Preserve all experiments and inherited code; correct missing sampler tracking and obsolete handoff account count.
 
 2026-11-11T19:24:34.212949+00:00 — RESULT v23/W.3: narrowed DisCoder claim and F1 encoder-X design recorded; original jobs preserved; evidence=outputs/v16_20261108T162135Z/v23/research-closeout/2026-11-11T192434.164601+0000/receipt.json
+
+2026-11-11T19:25:08.065927+00:00 — RESULT v22/original CPU owner status: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-cpu-r1-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cpu-active-observations/2026-11-11T192337.503434+0000/receipt.json

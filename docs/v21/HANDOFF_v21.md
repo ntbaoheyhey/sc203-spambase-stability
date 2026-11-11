@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T19:24:34.242099+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T19:25:08.373667+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 finish DisCoder review and track original sampler
-Exact next action: Collect original f0-sampler-v23 when complete; W.1 PASS precedes GPU recovery. Reuse its Kaggle prepared windows for W.2 private dataset. Preserve CPU pilots and Pareto collector; finish native evaluation IO preparation without local compute.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `edde3f0e83041cef233301796a015d2e5ad40721`.
+Phase/step: v22 observe original CPU continuation owners
+Exact next action: Collect original terminal CPU certification, F0 recovery or Pareto owners once. Prepare native evaluation input timing and bind scoring only to complete checkpoints; keep F1/F2 gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `db4ca71fde6d2b23d8190024b3f9514280fb8be3`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T192434.242099+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 87.706 GB (87705886720 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T192508.373667+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 87.683 GB (87683268608 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 170 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
