@@ -8267,3 +8267,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T23:01:24.310183+00:00 — RESULT v23/F0 last two unsubmitted DFT partitions redistributed without scientific changes; evidence=outputs/v16_20261108T162135Z/v23/f0-remaining-render-balance-v1/receipt.json
 
 2026-11-11T23:01:46.770901+00:00 — RESULT v23/F0 wave observation: 34 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-11T230031.215405+0000/receipt.json
+
+2026-11-11T23:02:33.866598+00:00 — PRE-STEP R/submit fgd-f0-score-01-temp-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-01-temp-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T23:02:39.948757+00:00 — RESULT R/submit fgd-f0-score-01-temp-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T230233.866816+0000/result.json; no retry.
