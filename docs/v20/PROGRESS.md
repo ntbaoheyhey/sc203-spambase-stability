@@ -4037,3 +4037,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:47:51.917122+00:00 — PRE-STEP R/submit extension-codec-3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-codec-3/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T02:47:58.257244+00:00 — RESULT R/submit extension-codec-3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T024751.917315+0000/result.json; no retry.
+
+2026-11-11T02:49:08.419917+00:00 — PRE-STEP v22/R bind extension-score-5-1: authority=AUTHORIZATION.md v22 Phase R; duplicate check=committed 12-owner source plan, original full collection hashes, absent bundle/intent; account=vientaifjs, CPU/GPU=0. Same metric implementation/runtime; no scoring during packaging.
+
+2026-11-11T02:49:08.446825+00:00 — RESULT v22/R bound extension-score-5-1 with original input hashes and sealed metadata export; evidence=outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-5-1/distribution.json
