@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T11:08:29.907846+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T11:08:57.770410+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R submit train-ec-p21-r1-v22
-Exact next action: Collect the sole diagnosed EC recovery; distribute original verified train partitions; monitor blend and bind matched profiling.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `e51189e0c8dd4343168b0cc3acea2fe73a7d524a`.
+Phase/step: v21 R submit train-audio-p02-v22
+Exact next action: Continue verified unique train cache owners; collect original EC/audio errors before recovery; monitor first blend and prepare matched device profiling.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `196d97e40dafc235820adce10cf921e218769cca`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T110829.907846+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.228 GB (105228181504 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T110857.770410+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.229 GB (105229332480 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 112 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -19,11 +19,10 @@ All 112 tracked job identities and receipt hashes are in the evidence file; term
 | tietietie | tietietie/sc203-v20-train-audio-p01-v22-20261110 / 144383800 | 2026-11-11T11:06:33.956057+00:00 | NOT_YET_POLLED / 2026-11-11T11:06:33.956057+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-audio-p02-v22-20261110 / 144384027 | 2026-11-11T11:08:00.849245+00:00 | NOT_YET_POLLED / 2026-11-11T11:08:00.849245+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-audio-p03-v22-20261110 / 144382054 | 2026-11-11T10:54:42.151498+00:00 | COMPLETE / 2026-11-11T11:03:13.148693+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-train-audio-p04-v22-20261110 / 144382255 | 2026-11-11T10:56:04.337516+00:00 | ERROR / 2026-11-11T11:08:00.271736+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 88639; complete commands and elapsed times are preserved in the evidence file.
-Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: Operation requires diagnosis; never resubmit
+Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 8 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710 (additional-account amendments).
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.
