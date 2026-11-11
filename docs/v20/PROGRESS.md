@@ -6105,3 +6105,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:30:04.527775+00:00 — RESULT R/bounded collect-json train-audio-p12-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T112416.004704+0000/result.json; original remote job retained.
 
 2026-11-11T11:39:05.103113+00:00 — STATE HEAD mismatch: prior checkpoint bfce7753632a3377869c28305a7fcbe1d2df7f15, live 9f80f255439cbe3e818cd9c345c11d9d5b2e25bb; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T113905.103113+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-11T11:39:32.741617+00:00 — PRE-STEP v22/original train audio shape diagnosis: authority=amendment-2, v22 section 5c diagnosis and 5e; duplicate check=original p04 ERROR with zero completed samples, preserved one X first-seen receipt and no diagnostic owner; account=lquangnhtt CPU/GPU=0. Original kernel log suppresses the inner ValueError, so its precise cause remains unverified. Read seven original source variants from already verified mounted shards; no HF transfer, crop, model or metric.
+
+2026-11-11T11:39:32.756312+00:00 — RESULT v22/original train audio diagnostic prepared with unchanged provenance contracts; evidence=outputs/v16_20261108T162135Z/v22/train-audio-shape-diagnosis-v1/receipt.json

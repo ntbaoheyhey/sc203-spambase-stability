@@ -507,3 +507,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one local lock refusal, zero remote recovery requests.
 - Next alternative: preserve the active dispatcher/collector, then use a distinct receipt and registry operation for the first unchanged recovery request after lock release. Continue independent monitoring and matched-profile binding.
 - User decision: none; local-tool repair is authorized by fix-1. Scientific gates and evidence remain unchanged.
+
+## 2026-11-11T11:39:32.748861+00:00 — original train partition 4 extraction parked
+
+- Item: original extraction ERROR (ValueError), zero complete samples; exact inner cause is hidden by the original error wrapper.
+- Evidence: `outputs/v16_20261108T162135Z/v22/train-audio-shape-diagnosis-v1/receipt.json` and original kernel log/collection.
+- Attempts: one original extraction; no recovery submitted.
+- Next alternative: one CPU header/hash diagnostic on the original mounted shards and the seven variants of the first failing source. Preserve all bytes and receipts; no new download or training use.
+- User decision: none for diagnosis; any unresolved data-integrity change remains parked.
