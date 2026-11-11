@@ -8007,3 +8007,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:56:18.984970+00:00 — RESULT R/submit f0-score-audit-check-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T215618.853722+0000/result.json; no retry.
 
 2026-11-11T21:56:23.996569+00:00 — RESULT R/submit fgd-f0-render-09-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T215617.721943+0000/result.json; no retry.
+
+2026-11-11T21:57:25.291971+00:00 — RESULT v23/completed-operation checkpoint reconciliation: outputs/v16_20261108T162135Z/v23/local-checkpoint-closeout/2026-11-11T215725.289686+0000/receipt.json; no resubmit, poll or metric repeated.
+
+2026-11-11T21:57:26.457490+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-11T21:57:27.614763+00:00 — PRE-STEP R/submit dft-f0-render-09-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-render-09-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T21:57:34.038600+00:00 — RESULT R/submit dft-f0-render-09-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T215727.614924+0000/result.json; no retry.
