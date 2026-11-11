@@ -4371,3 +4371,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T04:06:02.717623+00:00 — RESULT R/bounded poll extension-score-1-2: PARKED_OBSERVER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T040517.138090+0000/result.json; original remote job retained.
 
 2026-11-11T04:06:07.875267+00:00 — PRE-STEP v22/render3 private byte transfer plan: authority=AUTHORIZATION.md v22 pre-metric alternatives, private SC203 provisioning and amendment-1 existing-cache train audio; duplicate check=original failed render has zero completed clips, original audio COMPLETE with verified hashes, distinct transfer intents; account=sirvesta128, GPU=0. No original job rerun, new HF audio, test data, model or metric.
+
+2026-11-11T04:06:53.096500+00:00 — PRE-STEP v22/render3 private byte transfer plan: authority=AUTHORIZATION.md v22 pre-metric alternatives, private SC203 provisioning and amendment-1 existing-cache train audio; duplicate check=original failed render has zero completed clips, original audio COMPLETE with verified hashes, distinct transfer intents; account=sirvesta128, GPU=0. No original job rerun, new HF audio, test data, model or metric.
+
+2026-11-11T04:07:21.355687+00:00 — PRE-STEP v22/research-v22-fulltext-and-transfer-diagnosis: authority=AUTHORIZATION.md single v22 entry V.5 and section 5e; duplicate check=existing immutable receipts and unstarted preparation inspected; account=none/quota=0 GPU. Local preparation only; no model, metric, audio download, remote submission or GPU spend.
+
+2026-11-11T04:08:06.212996+00:00 — PRE-STEP v22/render3 private byte transfer plan: authority=AUTHORIZATION.md v22 pre-metric alternatives, private SC203 provisioning and amendment-1 existing-cache train audio; duplicate check=original failed render has zero completed clips, original audio COMPLETE with verified hashes, distinct transfer intents; account=sirvesta128, GPU=0. No original job rerun, new HF audio, test data, model or metric.
+
+2026-11-11T04:11:43.061843+00:00 — RESULT R/bounded collect-json baseline-score-dev4-part1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T035739.818443+0000/result.json; original remote job retained.
