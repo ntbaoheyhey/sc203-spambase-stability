@@ -84,3 +84,7 @@ Original W.1 preparation and its single waiting dispatcher are retained; no seco
 ## 2026-11-11T19:24:34.212304+00:00 — W.3 review complete; original dry-run submitted
 
 W.3 research and paper-outline correction are DONE. The mandatory frozen-encoder-X F1 ablation is specified; implementation and remote tests remain NOT STARTED, and F1 remains gated. W.1 is IN PROGRESS with the original submitted f0-sampler-v23; W.2 export runs in that same CPU job and private dataset creation remains pending. No repeat submission or quality verdict. STATE now tracks the sampler identity and the handoff restates the latest eight-profile scope. Evidence: `outputs/v16_20261108T162135Z/v23/research-closeout/2026-11-11T192434.164601+0000/receipt.json`.
+
+## 2026-11-11T19:29:24.436289+00:00 — continuation reconciled from original identities
+
+D-0 DONE: original Phase R/sigma/preparation/research receipt bytes match HEAD. W.3 literature and outline DONE; encoder-X implementation NOT STARTED. W.1 original sampler and CPU pilots remain IN PROGRESS until their terminal receipts. W.2 private dataset IN PROGRESS; F0 quality pending; F1/F2 NOT STARTED and gated. No authorization duplicated and no job or metric repeated. Evidence: `outputs/v16_20261108T162135Z/v23/original-continuation/2026-11-11T192924.302071+0000/receipt.json`.
