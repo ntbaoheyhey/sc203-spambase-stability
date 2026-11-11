@@ -5995,3 +5995,17 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:06:37.398138+00:00 — RESULT R/submit train-audio-p01-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T110632.302872+0000/result.json; no retry.
 
 2026-11-11T11:06:42.576588+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T110628.756674+0000/result.json
+
+2026-11-11T11:07:58.637041+00:00 — PRE-STEP R/bounded collect-json train-audio-p04-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T11:07:59.773446+00:00 — PRE-STEP R/submit train-audio-p02-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p02-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T11:08:00.946968+00:00 — PRE-STEP v22/bind matched synthetic T4 profile: authority=v22 V.4/F0 and section 5e; duplicate check=no prior profile submission, original paired contracts and sigma retained, zero real audio; account=lquangnhtt. One 900-second T4 session, all allocated devices charged conservatively to each arm; fresh quota/private assets required before launch. Same batch/window/loss/model as the paired template; synthetic weights never reused for scientific training.
+
+2026-11-11T11:08:02.138851+00:00 — PRE-STEP R/submit train-ec-p21-r1-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-ec-p21-r1-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T11:08:02.146052+00:00 — RESULT v22/matched synthetic profile prepared; isolated imports PASS, original certified numerical modules unchanged; fresh quota before the sole GPU profile. Evidence=outputs/v16_20261108T162135Z/v22/matched-device-profile-v1/receipt.json
+
+2026-11-11T11:08:02.280938+00:00 — RESULT R/submit train-ec-p21-r1-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T110802.139084+0000/result.json; no retry.
+
+2026-11-11T11:08:03.668161+00:00 — RESULT R/submit train-audio-p02-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T110759.773679+0000/result.json; no retry.
