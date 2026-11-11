@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T16:38:00.617339+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 bind matched original-cache FGD and DFT oracle pilots
-Exact next action: Read original full-cache private input as recipient, then first-submit each immutable arm with fresh live quota and ledger reservation. No scientific gate has passed.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `037eb692416d8b1ab361c03101d9f75f07cf9e82`.
+Updated UTC: 2026-11-11T16:39:12.030463+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 prepare original private F0 input verification
+Exact next action: Verify paired-f0-private-access-v1/access-plan.json as lquangnhtt, then first-submit each matched arm exactly once with fresh quota.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `04adc7d90273107bc14cc38cd64542e8bb6eb75b`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T163800.617339+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 90.311 GB (90311254016 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T163912.030463+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 90.315 GB (90315046912 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 158 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

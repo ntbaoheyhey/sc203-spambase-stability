@@ -7109,3 +7109,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:37:59.419299+00:00 — PRE-STEP v22/immutable paired F0 binding: authority=v22 sections 2/V.4 and 5b/5e; duplicate check=both scientific arms unsubmitted and original profile is the only prior F0 GPU intent, complete 21-owner cache collected and pinned; account=lquangnhtt; quota=committed fresh explicit-account receipt covering both reservations. Bind same steps, data, sigma, capacity, losses and allocated timeout; no job or scientific metric in this step.
 
 2026-11-11T16:38:00.580621+00:00 — RESULT v22/paired immutable F0 bundles prepared, fixed_steps=77; evidence=outputs/v16_20261108T162135Z/v22/paired-f0-launch-binding-v2/receipt.json
+
+2026-11-11T16:39:07.352737+00:00 — PRE-STEP v22/F0 private access preparation: authority=v22 sections 2/V.4, existing private SC203 input reuse and fix-1; duplicate check=two committed immutable arms with no submission intent, identical 43 original mounts; account=none/GPU=0. Validate the prepared local summary-path repair against original collection formats before a read-only recipient check; unchanged hash/listing checks and no scientific worker edits.
+
+2026-11-11T16:39:11.989868+00:00 — RESULT v22/F0 private access plan: 15310 original file hashes and six path boundaries PASS; evidence=outputs/v16_20261108T162135Z/v22/paired-f0-private-access-v1/receipt.json

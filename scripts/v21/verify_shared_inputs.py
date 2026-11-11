@@ -12,6 +12,15 @@ from remote_v20c import Session, ACCOUNTS
 from quota_sdk import fetch_quota
 
 
+def collection_relative_path(path, owner_folder, receipt):
+    """Map either original collection format to the unchanged remote filename."""
+    root_name = 'collected-summary' if Path(receipt).name == 'summary-collection.json' else 'collected'
+    relative = Path(path).relative_to(Path(owner_folder) / root_name)
+    if relative.is_absolute() or '..' in relative.parts or not relative.parts:
+        raise ValueError('Collected evidence must stay inside its original owner root')
+    return str(relative)
+
+
 def main(plan_path, account):
     from kagglesdk.kernels.types.kernels_api_service import (
         ApiGetKernelRequest, ApiListKernelSessionOutputRequest)
@@ -72,7 +81,7 @@ def main(plan_path, account):
                 for f in read(receipt)['files']:
                     path = Path(f['path'])
                     assert hashlib.sha256(path.read_bytes()).hexdigest() == f['sha256']
-                    relative = str(path.relative_to(saved_path.parent/'collected'))
+                    relative = collection_relative_path(path, saved_path.parent, receipt)
                     assert relative in files, 'Pinned collected file absent from recipient listing'
                     verified.append(dict(path=relative, sha256=f['sha256']))
                 assert verified
