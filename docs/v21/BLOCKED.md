@@ -571,3 +571,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one rejected submission; no recovery submitted yet.
 - Next alternative: unique smaller CPU recovery with unchanged 42 mounts and all hashes; 46 tests passed. Capture sanitized response body if rejected again.
 - User decision: none within pre-metric recovery authority; no integrity waiver.
+
+## 2026-11-11T16:43:05.507712+00:00 — private plan access parked
+
+- Item: BLOCKED_DIAGNOSE.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T164305.365770+0000/result.json`.
+- Attempts: one bounded operation; zero metrics/jobs.
+- Next alternative: inspect transport, retain verified owner-local route, continue independent work.
+- User decision: none for existing private six-account scope.
