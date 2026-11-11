@@ -5175,3 +5175,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T06:24:37.243087+00:00 — RESULT R/bounded poll extension-score-3-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T062431.693935+0000/result.json; original remote job retained.
 
 2026-11-11T06:24:39.274773+00:00 — RESULT R/bounded poll extension-score-4-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T062434.100146+0000/result.json; original remote job retained.
+
+2026-11-11T06:25:02.537229+00:00 — RESULT v22/verify matched latent-only DFT control: Six local synthetic tests passed; pinned Oobleck verified 182099 matched trainable parameters and bit-pattern exact zero/off paths. No real audio, training or metrics; remote runtime and F0 remain pending.
