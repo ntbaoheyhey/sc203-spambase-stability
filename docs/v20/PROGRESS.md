@@ -5797,3 +5797,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T09:42:49.030013+00:00 — PRE-STEP v22/verify binary evidence dataset: authority=v22 5e private SC203 transport; duplicate check=single upload intent/creation and absent verified receipt, original expanded dataset and cancelled kernel retained; account=lquangnhtt/GPU=0. Use owner listing plus version-pinned file listing, avoiding the already-diagnosed GetDataset denial. No audio, model, metric or job call.
 
 2026-11-11T09:42:54.197095+00:00 — RESULT v22/binary evidence inventory: VERIFIED_PRIVATE_NONEXPANDING_EVIDENCE_INVENTORY; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/operations/verify-binary-2026-11-11T094249.030283+0000/result.json
+
+2026-11-11T09:43:32.029542+00:00 — PRE-STEP v22/bind binary evidence CPU verifier: authority=v22 5c infrastructure recovery and 5e; duplicate check=cancelled original verifier and distinct absent recovery owner/intent; account=lquangnhtt/CPU only/GPU=0. Recovery 1 changes only transport: four non-expanding files and standard-library verification, eliminating tens of thousands of input mount files and dependency installation. Original cancellation root cause remains unknown; no scientific work is repeated.
+
+2026-11-11T09:43:32.123051+00:00 — RESULT v22/binary evidence CPU recovery prepared; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-verifier-preparation-v1/receipt.json
