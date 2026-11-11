@@ -7081,3 +7081,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:21:34.300275+00:00 — RESULT v22/full-cache original log observation saved; evidence=outputs/v16_20261108T162135Z/v22/full-cache-live-observations/2026-11-11T162134.299141+0000/receipt.json
 
 2026-11-11T16:21:36.707917+00:00 — RESULT R/bounded poll blend-dev-source-02-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T162131.832519+0000/result.json; original remote job retained.
+
+2026-11-11T16:22:41.042380+00:00 — PRE-STEP R/bounded poll full-cache-r1-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T16:22:42.779559+00:00 — RESULT R/bounded poll full-cache-r1-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T162241.042079+0000/result.json; original remote job retained.
