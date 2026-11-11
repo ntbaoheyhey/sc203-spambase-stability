@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T11:08:02.178746+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T11:08:29.907846+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 prepare bounded matched decoder device profile
-Exact next action: Launch one verified synthetic T4 profile; continue original train caches and EC recovery, then bind matched feasible real training only after complete cache.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d78dd11c606bc03e90228848dbde085915733777`.
+Phase/step: v21 R submit train-ec-p21-r1-v22
+Exact next action: Collect the sole diagnosed EC recovery; distribute original verified train partitions; monitor blend and bind matched profiling.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `e51189e0c8dd4343168b0cc3acea2fe73a7d524a`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T110802.178746+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.278 GB (105278312448 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T110829.907846+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.228 GB (105228181504 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 112 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -23,7 +23,7 @@ All 112 tracked job identities and receipt hashes are in the evidence file; term
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 88639; complete commands and elapsed times are preserved in the evidence file.
-Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
+Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: Operation requires diagnosis; never resubmit
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 8 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710 (additional-account amendments).
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.
