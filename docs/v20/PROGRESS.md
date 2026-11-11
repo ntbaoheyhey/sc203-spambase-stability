@@ -5561,3 +5561,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:13:50.868684+00:00 — PRE-STEP R/bounded live observation extension-score-3-1: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=sirvesta128, GPU=0. Timeout detaches observer only.
 
 2026-11-11T08:14:07.938776+00:00 — RESULT R/bounded live observation extension-score-3-1: {"elapsed_seconds": 8279.35927816, "completed_records": 179, "row": "R6-1451445_deg3"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T081350.869527+0000/result.json
+
+2026-11-11T08:14:39.840058+00:00 — PRE-STEP R/bounded collect-json bootstrap-blend-signed-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T08:14:46.460958+00:00 — RESULT R/bounded collect-json bootstrap-blend-signed-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T081439.839608+0000/result.json; original remote job retained.
