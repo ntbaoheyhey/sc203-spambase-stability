@@ -8115,3 +8115,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T22:19:09.366648+00:00 — RESULT v23/local state checkpoint closeout: five original successful submissions preserved; evidence=outputs/v16_20261108T162135Z/v23/state-checkpoint-closeout/2026-11-11T221909.336454+0000/receipt.json
 
 2026-11-11T22:19:11.408860+00:00 — RESULT v23/F0 wave observation: 28 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-11T221806.194145+0000/receipt.json
+
+2026-11-11T22:20:39.810440+00:00 — PRE-STEP R/submit fgd-f0-render-17-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-render-17-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T22:20:41.060578+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-01-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=525000000, projected free=85273412288. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-11T22:20:46.596226+00:00 — RESULT R/submit fgd-f0-render-17-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T222039.810669+0000/result.json; no retry.
+
+2026-11-11T22:20:55.200091+00:00 — RESULT v23/selected reports fgd-f0-render-01-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-11T222041.060198+0000/receipt.json
