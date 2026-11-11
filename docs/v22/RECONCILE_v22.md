@@ -1019,3 +1019,15 @@ Evidence: `outputs/v16_20261108T162135Z/v22/resume/2026-11-11T064416.984074+0000
 | extension-score-6-2 | COMPLETE | DONE / hashes verified | 2026-11-11T05:41:03.712316+00:00 |
 
 Combined Phase R remains unfinished. FGD/DFT training remains gated. No sealed scores were recomputed, and no job or amendment was duplicated.
+
+## 2026-11-11T06:49:04.837332+00:00 — research and prospective comparison closed
+
+| Item | State | Evidence |
+|---|---|---|
+| V.5 full-text research, red team, scoped novelty, costed listening proposal | DONE | `docs/v22/RESEARCH_v22.md`; source hashes in `outputs/v16_20261108T162135Z/v22/research-completion-v1/receipt.json` |
+| V.6 main-direction review | DONE / no switch | `docs/v22/DIRECTION_PROPOSAL.md`; 4/18, empirical criteria missing |
+| X/S blend reporting specification | DONE, execution NOT STARTED | `docs/v22/PARETO_PROTOCOL.md` |
+| Matched DFT code/contracts | DONE locally, remote validation pending | `docs/v22/DFT_DESIGN.md` |
+| Combined Phase R / F0 / F1 / F2 | IN PROGRESS / NOT STARTED / NOT STARTED / NOT STARTED | Original extension scorers remain owned; gates unchanged |
+
+No new authorization, job, scientific score or main-method switch. SonicMaster already states a latent-bottleneck hypothesis; proposed novelty is narrowed accordingly.
