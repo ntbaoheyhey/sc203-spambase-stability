@@ -1,28 +1,28 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T14:45:11.599465+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T14:50:13.918980+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 reconcile complete full-cache owner inventory
+Phase/step: v22 register user-supplied account vanthinhh
 Exact next action: Prepare the smaller original-owner-metadata full-cache recovery after proven absence; submit unique sparse bootstrap recovery and preserve all original seals.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `de0e8a03b850433bbfdc21d747f90b77fb97759d`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b52d5d3f1c0849e203c19b876445dd6788bffdbe`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T144511.599465+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 95.931 GB (95930867712 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T145013.918980+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 94.832 GB (94831984640 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 155 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-sparse-r1-v22-20261110 / 144419332 | 2026-11-11T14:44:24.979821+00:00 | NOT_YET_POLLED / 2026-11-11T14:44:24.979821+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T14:39:51.120485+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T14:38:52.907497+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-blend-sparse-r1-v22-20261110 / 144419332 | 2026-11-11T14:44:24.979821+00:00 | RUNNING / 2026-11-11T14:49:11.993088+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T14:49:07.759798+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T14:49:03.817134+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 55356; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
-Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 8 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710 (additional-account amendments).
+Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 9 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710, vanthinhh (additional-account amendments).
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.
 Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.
 Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.
@@ -36,7 +36,7 @@ Before each step: append PROGRESS with phase/step, authorization line, duplicate
 After compaction/gap >15 min, before submit/download/GPU spend, or uncertainty: read STATE → AUTHORIZATION → HANDOFF_v21 → PROGRESS tail; pull ff-only; reconcile HEAD/receipts before action.
 Resume: Read STATE -> AUTHORIZATION -> HANDOFF -> PROGRESS, pull/reconcile receipts/HEAD, choose the highest-value unblocked section-5e item; park failures and continue.
 
-Authorization carried forward: 8 explicitly allowed profiles only (additional-account amendments); real quota and complete-session feasibility, no old project cap. Close Phase R before conditional FGD on official TRAIN. Use existing Phase R outputs/caches; never resubmit original jobs. Selected FGD audio uses the pinned dataset revision and metadata/hash receipts. Keep >=50 GB free, no new test audio, no test-driven choice, no fresh-test G4 scoring, no duplicate sealed metrics, no merge/publication; preserve the private draft PR. Never kill the external awake process. Update STATE/commit/push every step and this handoff at least hourly.
+Authorization carried forward: 9 explicitly allowed profiles only (additional-account amendments); real quota and complete-session feasibility, no old project cap. Close Phase R before conditional FGD on official TRAIN. Use existing Phase R outputs/caches; never resubmit original jobs. Selected FGD audio uses the pinned dataset revision and metadata/hash receipts. Keep >=50 GB free, no new test audio, no test-driven choice, no fresh-test G4 scoring, no duplicate sealed metrics, no merge/publication; preserve the private draft PR. Never kill the external awake process. Update STATE/commit/push every step and this handoff at least hourly.
 
 Preparation sources: docs/v20/HANDOFF_v20.md immediate steps 2–6 and scripts/v20/prepare_codec_score.py. Do not package or submit dev-2 ablation again. Sharing method and evidence: docs/v21/KAGGLE_SHARING.md; the installed SDK supports user/group IAM; inspect v21/private-grants receipts for applied owner-side policies and recipient-verification receipts for effective access. Never infer recipient access from an owner-side write alone; retain original source owners and verify every required asset before a new account job. No UI control or foreign groups/profiles.
 

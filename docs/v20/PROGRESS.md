@@ -6935,3 +6935,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:45:06.762321+00:00 — PRE-STEP v22/complete full-cache identity reconciliation: authority=v22 sections 5b/5c/5e; duplicate check=preserved original HTTP400 and no returned identity, zero recovery; account=lquangnhtt/GPU=0. Filtered listing was empty and exact GetKernel returned nondiagnostic 403. Use complete authenticated owner listing without search/user filters and known original sparse owner as positive control; no job, download or metric.
 
 2026-11-11T14:45:11.545997+00:00 — RESULT v22/full-cache owner inventory: REJECTED_NO_REMOTE_IDENTITY; evidence=outputs/v16_20261108T162135Z/v22/full-cache-submit-identity-v2/receipt.json
+
+2026-11-11T14:49:41.012887+00:00 — PRE-STEP v22/user-requested account registration: authority=latest explicit user request; duplicate check=verified identity and external SC203 profile names; account=user-supplied, GPU=0. Preserve research state; no remote job or resource sharing mutation.
+
+2026-11-11T14:50:13.883394+00:00 — RESULT v22/account registration: vanthinhh, 9 verified profile names, external owner-only credential saved; evidence=outputs/v16_20261108T162135Z/v21/account-expansion/2026-11-11T145013.789871+0000/receipt.json. Private assets/bootstrap/quota not inferred; ongoing research resume action retained.
