@@ -1,0 +1,118 @@
+{
+  "status": "PASS_REAL_PRIVATE_PREPARED_F0_MOUNT",
+  "dataset": "lquangnhtt/sc203-v23-prepared-f0-20261111",
+  "dataset_id": 13268129,
+  "dataset_version": 1,
+  "package_sha256": "7f447d408e30bcbb50c674632b15da3238ff7c6799d246bf8b1c3dab70a02ece",
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "sonic_panel/__init__.py": "ccf415f2c6c893570e754fe3fddad7cc563eb0d7dc572d898b0408a0fd7e334a",
+    "sonic_panel/f0_prepared_cache.py": "c0dbd164b06c5405121c9a6cfa15c613da5c251fbce803657efc27fa9431d8e7",
+    "sonic_panel/paired_decoder_training.py": "90b8b4ff73125d873193613e8d12b0a67e3eec50c9f38fc8c53c5803efb61531",
+    "sonic_panel/fgd_training.py": "7118ac65f06526ba1bdcc68816f4464965880d909b9991f59aa7895c5920a2c5",
+    "sonic_panel/fgd_budget.py": "ee5b3d419c56a2b1116c08911b1fb3a35bd198ee4d31c783c100331c5735c124",
+    "verify_prepared_mount_worker_v23.py": "95ec7b69ea36bc06bbc602207b8b2bf8ba2213933e07414202a0b2421b03cc85",
+    "outputs/v16_20261108T162135Z/v20b/f0-sampler-v23/collected-summary/f0-sampler-replay/result.json": "724f0d58f7267d6a0866b2fe00bb93b9af0cf3dcb8117c83531a19a67b237852",
+    "outputs/v16_20261108T162135Z/v21/fgd-data-v2/fgd-train.json": "3f9bc24d3fd64298013de6f7bdcdab4a9d96affedfff1391732bf6d1b7e73e6e"
+  },
+  "mounted": {
+    "status": "PASS_PREPARED_F0_MOUNT",
+    "package_sha256": "7f447d408e30bcbb50c674632b15da3238ff7c6799d246bf8b1c3dab70a02ece",
+    "archive_sha256": "03bb1fc853824ffb8e15d06a8129f99d7c0d99b49d297d2e69744c40872061d1",
+    "members": 1496,
+    "member_bytes": 747079251,
+    "official_split": "train",
+    "model_calls": 0,
+    "metric_calls": 0,
+    "training_steps": 0
+  },
+  "consumer_probes": [
+    {
+      "step": 1,
+      "index": 0,
+      "shapes": [
+        [
+          2,
+          131072
+        ],
+        [
+          2,
+          131072
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "float32",
+        "float32"
+      ]
+    },
+    {
+      "step": 77,
+      "index": 3,
+      "shapes": [
+        [
+          2,
+          131072
+        ],
+        [
+          2,
+          131072
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "dtype": [
+        "float32",
+        "float32",
+        "float32"
+      ]
+    }
+  ],
+  "runtime": {
+    "python": "3.13.16",
+    "packages": {
+      "numpy": "2.1.3",
+      "scipy": "1.16.3",
+      "librosa": "0.11.0",
+      "torch": "2.11.0+cu130",
+      "torchaudio": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "soundfile": "0.14.0",
+      "pandas": "2.3.3",
+      "scikit-image": "0.25.2",
+      "transformers": "4.57.1",
+      "diffusers": "0.35.1",
+      "accelerate": "1.11.0",
+      "huggingface-hub": "0.36.0",
+      "tokenizers": "0.22.1",
+      "safetensors": "0.8.0",
+      "audiobox-aesthetics": "0.0.4",
+      "laion-clap": "1.1.7",
+      "torchlibrosa": "0.1.0",
+      "timm": "1.0.22",
+      "submitit": "1.5.3",
+      "pyloudnorm": "0.1.1",
+      "sentencepiece": "0.2.1"
+    },
+    "device_for_metrics": "cpu",
+    "threads": 2,
+    "metric_calls": 0,
+    "setup_verified": true
+  },
+  "original_sampler_replayed": false,
+  "new_encodings": 0,
+  "model_calls": 0,
+  "metric_calls": 0,
+  "training_steps": 0,
+  "gpu_hours": 0,
+  "mac_audio_bytes": 0,
+  "wall_seconds": 11.351358844000004
+}

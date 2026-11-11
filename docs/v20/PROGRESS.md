@@ -7647,3 +7647,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:42:28.505654+00:00 — PRE-STEP v23/poll: authority=v23 D-0, W.1-W.6 and 5b/5e; duplicate check=committed original identities and saved terminal receipts; account=lquangnhtt CPU observations only/quota=0 GPU. Preserve original jobs, all seals and inherited code; no resubmission, scoring or audio transfer.
 
 2026-11-11T20:42:32.869985+00:00 — RESULT v23/poll: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-cpu-r1-v22", "COMPLETE"], ["f0-sampler-v23", "COMPLETE"], ["blend-dev-source-03-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v23/original-continuation/2026-11-11T204228.505369+0000/receipt.json
+
+2026-11-11T20:43:12.624690+00:00 — PRE-STEP v23/selected original reports f0-real-mount-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=75000000, projected free=87042705216. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-11T20:43:23.417252+00:00 — RESULT v23/selected reports f0-real-mount-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-11T204312.624271+0000/receipt.json
