@@ -587,3 +587,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original CPU-only certification; no recovery submitted, no scientific scoring or training.
 - Next alternative: separately named recovery adding explicit local test-package markers and an isolated import check; all original scientific source hashes and tests remain unchanged.
 - User decision: none within the authorized pre-metric recovery scope; all quality gates remain closed.
+
+## 2026-11-11T17:41:10.161483+00:00 — private plan access parked
+
+- Item: BLOCKED_DIAGNOSE.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T174050.183102+0000/result.json`.
+- Attempts: one bounded operation; zero metrics/jobs.
+- Next alternative: inspect transport, retain verified owner-local route, continue independent work.
+- User decision: none for existing private six-account scope.
