@@ -3193,3 +3193,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:33:07.456748+00:00 — PRE-STEP R/poll baseline-score-dev2-part2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev2-part2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T00:33:07.488466+00:00 — RESULT R/poll baseline-score-dev2-part2: returncode=1; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T003307.456941+0000/result.json; no retry.
+
+2026-11-11T00:33:15.739403+00:00 — PRE-STEP R/poll baseline-score-dev3-part3: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/baseline-score-dev3-part3/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T00:33:17.062564+00:00 — PRE-STEP R/collect original metadata archives: authority=Phase R original collection and AUTHORIZATION.md fix-3; duplicate check=one terminal transfer, absent original receipts, no active original collectors, exact source version/result/listing pins; account=aajayagh, CPU/GPU=0. Download metadata only, verify archives and all members before writes; zero metric/model/audio calls.
+
+2026-11-11T00:33:17.202044+00:00 — RESULT R/metadata archive operation: PARKED_METADATA_IMPORT_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/imports/2026-11-11T003317.062760+0000/result.json
+
+2026-11-11T00:33:18.751491+00:00 — RESULT R/poll baseline-score-dev3-part3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T003315.739967+0000/result.json; no retry.

@@ -217,3 +217,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one original metadata-only transport recovery; its 1800-second configured session bound and observed cancellation are consistent with timeout, but the empty log does not prove the cancellation cause.
 - Next alternative: retain all original output; prepare single-owner CPU metadata transports for unmatched parts 3/4 with a larger bounded session, after confirming the original cancellation. No part-1 export or scoring duplication.
 - User decision: none for this metadata-only continuation; no scientific or integrity gate waived.
+
+## 2026-11-11T00:33:17.201722+00:00 — exact metadata import parked
+
+- Item: BlockingIOError during original metadata transport/import.
+- Evidence: `outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/imports/2026-11-11T003317.062760+0000/result.json`.
+- Attempts: one bounded archive import; completed original receipts and all partial bytes preserved.
+- Next alternative: inspect the original evidence, resume only unmatched transport/import work if verified safe, or use original serialized transfer.
+- User decision: none for allowed transport; no integrity check is waived.
