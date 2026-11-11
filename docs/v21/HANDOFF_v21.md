@@ -1,16 +1,16 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T01:06:10.514191+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T01:06:51.433931+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 reconcile rejected extension GPU capacity
-Exact next action: Prepare/launch independent original extension CPU owners and other accounts; retry this unexecuted source partition later via a distinct reconciled operation only when capacity is verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `dd748eac1b61da8cd2229e403ce25efe4ae99a32`.
+Phase/step: v21 R submit extension-codec-1
+Exact next action: Monitor original extension GPU/CPU and baseline owners; no FGD training until the registered extension and prerequisites pass.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8a784f96f3e80f37fd64a13df05317bd2f9596e7`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T010610.514191+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 147.498 GB (147497873408 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T010651.433931+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 147.500 GB (147500032000 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 70 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 71 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-baseline-score-dev1-part1-20261110 / 144279760 | 2026-11-10T22:34:33.443441+00:00 | RUNNING / 2026-11-11T01:05:47.283027+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
@@ -27,6 +27,7 @@ All 70 tracked job identities and receipt hashes are in the evidence file; termi
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-extension-audio-4-20261110 / 144298431 | 2026-11-11T00:56:52.997188+00:00 | COMPLETE / 2026-11-11T01:05:47.274058+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-audio-5-20261110 / 144298557 | 2026-11-11T00:57:58.257725+00:00 | COMPLETE / 2026-11-11T01:04:30.121355+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-extension-audio-6-20261110 / 144298663 | 2026-11-11T00:59:02.825416+00:00 | COMPLETE / 2026-11-11T01:04:32.427647+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-extension-codec-1-20261110 / 144299942 | 2026-11-11T01:06:47.595832+00:00 | NOT_YET_POLLED / 2026-11-11T01:06:47.595832+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 | aajayagh |  / 0 | 2026-11-11T01:03:50.566644+00:00 | REJECTED_NO_JOB / 2026-11-11T01:06:10.475751+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):

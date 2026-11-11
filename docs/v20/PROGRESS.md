@@ -3481,3 +3481,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:06:01.436684+00:00 — PRE-STEP R/extension capacity diagnosis: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=zero kernel ID/version and server concurrency rejection, preserve single SaveKernel evidence and verify full owner listing; account=aajayagh, read-only/GPU=0. Exact-once authorization and original collector hashes verified; no watcher restart or metric call.
 
 2026-11-11T01:06:10.476263+00:00 — RESULT R/extension capacity diagnosis: REJECTED_NO_JOB; original collector verified and both fix entries exact-once; no new kernel or watcher restart. Evidence=outputs/v16_20261108T162135Z/v21/extension-capacity-diagnosis/2026-11-11T010601.436908+0000/receipt.json
+
+2026-11-11T01:06:45.845364+00:00 — PRE-STEP R/submit extension-codec-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-codec-1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T01:06:51.396382+00:00 — RESULT R/submit extension-codec-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T010645.845551+0000/result.json; no retry.
