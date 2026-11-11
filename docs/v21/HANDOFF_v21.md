@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T01:55:34.761682+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T01:55:54.617126+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 group inventory vientaifjs
+Phase/step: v21 group inventory tietietie
 Exact next action: Finish private SC203 group IAM coverage and recipient readback; retain original Phase R jobs and scientific gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b72f88f99d1660c4e98c7abf133c12e237c71e4e`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `bbbb351224f9b8fd783e72fd8fe78d3375d7ff2d`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T015534.761682+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 146.625 GB (146625249280 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T015554.617126+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 146.610 GB (146609684480 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 81 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
