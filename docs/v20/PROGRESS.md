@@ -6081,3 +6081,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:21:17.474797+00:00 — PRE-STEP v22/first actual ec submission: authority=AUTHORIZATION.md v22 V.4/F0, fix-1 and section 5e; duplicate check=committed immutable bundle and original proof, absent remote intent/identity and registry ref, original dispatcher finished; account=lquangnhtt; quota=CPU only/GPU=0. Preserve local-lock failure; bounded mutex wait, zero automatic remote retries. Profile uses synthetic inputs only and is charged to both pilot arm caps.
 
 2026-11-11T11:21:22.152530+00:00 — RESULT v22/first actual ec submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v22/first-actual-submissions/ec-2026-11-11T112117.475042+0000/result.json
+
+2026-11-11T11:21:55.706141+00:00 — PRE-STEP v22/first actual profile submission: authority=AUTHORIZATION.md v22 V.4/F0, fix-1 and section 5e; duplicate check=committed immutable bundle and original proof, absent remote intent/identity and registry ref, original dispatcher finished; account=lquangnhtt; quota=fresh real quota and conservative two-device reservation within submit_gpu. Preserve local-lock failure; bounded mutex wait, zero automatic remote retries. Profile uses synthetic inputs only and is charged to both pilot arm caps.
+
+2026-11-11T11:22:00.876079+00:00 — RESULT v22/first actual profile submission: SUBMITTED_VERIFIED_PRIVATE_T4; evidence=outputs/v16_20261108T162135Z/v22/first-actual-submissions/profile-2026-11-11T112155.706356+0000/result.json
