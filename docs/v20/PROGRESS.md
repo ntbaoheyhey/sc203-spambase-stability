@@ -7731,3 +7731,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:09:05.004731+00:00 — RESULT R/submit fgd-f0-render-01-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T210904.845869+0000/result.json; no retry.
 
 2026-11-11T21:09:08.895864+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T210902.611001+0000/result.json
+
+2026-11-11T21:10:58.993052+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/f0-distribution-v1/checkpoint-access-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T21:11:04.256535+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T211058.993289+0000/result.json
