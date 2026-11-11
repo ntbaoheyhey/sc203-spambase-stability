@@ -4159,3 +4159,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T03:05:35.142124+00:00 — PRE-STEP R/submit extension-score-2-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-score-2-2/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T03:05:39.745040+00:00 — RESULT R/submit extension-score-2-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T030535.142314+0000/result.json; no retry.
+
+2026-11-11T03:06:03.421951+00:00 — PRE-STEP v22/R CUDA infrastructure diagnosis: authority=AUTHORIZATION.md v22 sections 1/5c/5e; duplicate check=original render-3 ERROR before any completed clip/metric, no probe identity, mnh recovery never submitted; account=sirvesta128, zero GPU in preparation. Cross-account source IAM returned 403; use original owner with a passing pinned synthetic T4 dry-run before considering recovery.
+
+2026-11-11T03:06:03.426710+00:00 — RESULT v22/R CUDA probe prepared; no scientific execution. Evidence=outputs/v16_20261108T162135Z/v22/cuda-probe-sir-v1/receipt.json

@@ -369,3 +369,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one operation, no job/download or metric.
 - Next alternative: diagnose exact error; wait for original account collector or use verified independent owner.
 - User decision: none for approved private six-account access; no public sharing or integrity waiver.
+
+## 2026-11-11T03:06:03.426494+00:00 — render-3 alternate-account inputs parked
+
+- Item: prepared mnh recovery cannot read original sir audio or sir offline wheel dataset; owner IAM SetIamPolicy returned HTTP 403.
+- Evidence: `outputs/v16_20261108T162135Z/v21/private-grants/2026-11-11T030300.863056+0000/result.json` and `outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T030301.829849+0000/result.json`.
+- Attempts: one diagnosed owner grant; no recovery job submitted; all original evidence preserved.
+- Next alternative: a bounded synthetic driver/runtime probe on original owner sirvesta128. Only a passing probe permits preparing the unchanged scientific recovery there; otherwise park and continue independent owners/research.
+- User decision: none for this permitted diagnostic; no public access, data transfer or integrity waiver.
