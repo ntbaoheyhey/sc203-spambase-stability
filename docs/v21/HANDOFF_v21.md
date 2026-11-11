@@ -1,37 +1,37 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T11:39:32.797961+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T11:40:35.659016+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 diagnose original train extraction boundary
-Exact next action: Submit the original-mount CPU audio diagnostic once; monitor EC/profile and collect terminal train caches; no shape fix before evidence.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `908662fb89e8fdf85e42ee49bb4ec7bf7d31861e`.
+Phase/step: v21 R submit audio-shape-v22
+Exact next action: Collect original audio-shape diagnostic; preserve failed p04 bytes; collect train caches and EC/profile, then bind complete matched F0.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `23305850e5d2afa2b244680736b7122d56380fe8`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T113932.797961+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 104.721 GB (104720502784 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T114035.659016+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 104.283 GB (104283447296 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 124 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | RUNNING / 2026-11-11T11:34:06.465691+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T11:34:04.189740+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T11:34:01.837289+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-f0-profile-v22-20261110 / 144386157 | 2026-11-11T11:21:58.009222+00:00 | COMPLETE / 2026-11-11T11:34:16.171815+00:00 | unknown / 900s from start | INCOMPLETE / no receipt |
-| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-audio-p02-v22-20261110 / 144384027 | 2026-11-11T11:08:00.849245+00:00 | COMPLETE / 2026-11-11T11:23:41.894584+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| vientaifjs | vientaifjs/sc203-v20-train-audio-p05-v22-20261110 / 144384355 | 2026-11-11T11:10:09.363562+00:00 | COMPLETE / 2026-11-11T11:23:44.044797+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-train-audio-p06-v22-20261110 / 144384505 | 2026-11-11T11:11:08.275144+00:00 | COMPLETE / 2026-11-11T11:22:31.291169+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | RUNNING / 2026-11-11T11:40:06.082789+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T11:40:05.586316+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T11:40:16.984406+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-f0-profile-v22-20261110 / 144386157 | 2026-11-11T11:21:58.009222+00:00 | COMPLETE / 2026-11-11T11:40:05.571437+00:00 | unknown / 900s from start | INCOMPLETE / no receipt |
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-audio-p02-v22-20261110 / 144384027 | 2026-11-11T11:08:00.849245+00:00 | COMPLETE / 2026-11-11T11:40:19.320196+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| vientaifjs | vientaifjs/sc203-v20-train-audio-p05-v22-20261110 / 144384355 | 2026-11-11T11:10:09.363562+00:00 | COMPLETE / 2026-11-11T11:40:19.178901+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-train-audio-p06-v22-20261110 / 144384505 | 2026-11-11T11:11:08.275144+00:00 | COMPLETE / 2026-11-11T11:40:16.970722+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-audio-p08-v22-20261110 / 144384656 | 2026-11-11T11:12:08.399590+00:00 | COMPLETE / 2026-11-11T11:23:45.493051+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-train-audio-p09-v22-20261110 / 144384739 | 2026-11-11T11:12:41.026720+00:00 | COMPLETE / 2026-11-11T11:23:04.013772+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-train-audio-p10-v22-20261110 / 144384814 | 2026-11-11T11:13:13.595243+00:00 | COMPLETE / 2026-11-11T11:23:47.079292+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-train-audio-p13-v22-20261110 / 144384992 | 2026-11-11T11:14:22.493899+00:00 | COMPLETE / 2026-11-11T11:34:08.083045+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-audio-p14-v22-20261110 / 144385237 | 2026-11-11T11:16:12.870756+00:00 | COMPLETE / 2026-11-11T11:23:50.885471+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-train-audio-p15-v22-20261110 / 144385403 | 2026-11-11T11:17:15.641359+00:00 | COMPLETE / 2026-11-11T11:24:16.977846+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| tietietie | tietietie/sc203-v20-train-audio-p16-v22-20261110 / 144385567 | 2026-11-11T11:18:18.193115+00:00 | COMPLETE / 2026-11-11T11:34:10.955608+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p21-r1-v22-20261110 / 144386062 | 2026-11-11T11:21:19.198300+00:00 | RUNNING / 2026-11-11T11:34:13.206268+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| tietietie | tietietie/sc203-v20-train-audio-p16-v22-20261110 / 144385567 | 2026-11-11T11:18:18.193115+00:00 | COMPLETE / 2026-11-11T11:40:20.368394+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p21-r1-v22-20261110 / 144386062 | 2026-11-11T11:21:19.198300+00:00 | COMPLETE / 2026-11-11T11:40:06.557446+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 88639; complete commands and elapsed times are preserved in the evidence file.
-Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
+Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: Operation requires diagnosis; never resubmit
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 8 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710 (additional-account amendments).
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.
