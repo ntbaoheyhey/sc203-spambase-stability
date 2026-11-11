@@ -3403,3 +3403,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:57:31.530271+00:00 — RESULT R/bounded poll extension-audio-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T005728.011750+0000/result.json; original remote job retained.
 
 2026-11-11T00:57:39.835045+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T005729.107691+0000/result.json
+
+2026-11-11T00:57:56.506296+00:00 — PRE-STEP R/submit extension-audio-5: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-audio-5/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T00:58:01.350119+00:00 — RESULT R/submit extension-audio-5: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T005756.506507+0000/result.json; no retry.
