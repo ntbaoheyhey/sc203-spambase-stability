@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T08:59:44.724159+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 lock complete train-dev blend ownership
-Exact next action: Collect original metadata verifier and Phase R owners; after verified transport, bind the first unique blend owner using original endpoints and a proven CPU envelope.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `722b07df0b660e46b0c3a562d21062009593165c`.
+Updated UTC: 2026-11-11T09:00:13.431577+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 collect original metadata certification
+Exact next action: Bind unique owner-local blend scoring after verified metadata and timing inputs; monitor original Phase R scorers and preserve closed F0 gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `fb102a568ed79c6b6ac94104b405a8436e67ebc8`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T085944.724159+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 106.306 GB (106306240512 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T090013.431577+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 106.305 GB (106304548864 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 103 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
