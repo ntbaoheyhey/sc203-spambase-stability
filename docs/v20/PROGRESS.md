@@ -5609,3 +5609,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:25:37.172085+00:00 — PRE-STEP R/bounded poll extension-score-3-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T08:25:41.351660+00:00 — RESULT R/bounded poll extension-score-3-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T082537.171741+0000/result.json; original remote job retained.
+
+2026-11-11T08:26:11.714768+00:00 — PRE-STEP v22/expanded metadata staging: authority=v22 private transport and fix-1/5e; duplicate check=original archive/listing and six existing tar tests retained, no scientific owner launched; account=none/GPU=0. Add a read-only expanded-mount adapter with exact member hashes and unchanged destination reuse.
+
+2026-11-11T08:26:13.082475+00:00 — PRE-STEP v22/verify expanded original metadata: authority=v22 private SC203 access and section 5e; duplicate check=one original creation, preserved 403 and partial-listing receipts, zero upload/grant/job/metric retry; account=lquangnhtt, GPU=0. Diagnose automatic archive expansion using complete paginated listing and original member inventory; byte hashes still required on mount.
+
+2026-11-11T08:26:15.722983+00:00 — RESULT v22/expanded metadata inventory: PARKED_EXPANDED_METADATA_DIAGNOSIS; evidence=outputs/v16_20261108T162135Z/v22/blend-metadata-transport-v1/operations/verify-expanded-2026-11-11T082613.081958+0000/result.json
