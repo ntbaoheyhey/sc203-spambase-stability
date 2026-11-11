@@ -5055,3 +5055,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T06:02:07.407566+00:00 — RESULT R/bounded poll extension-score-1-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T060204.652621+0000/result.json; original remote job retained.
 
 2026-11-11T06:02:09.156903+00:00 — RESULT R/bounded poll extension-score-3-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T060205.828753+0000/result.json; original remote job retained.
+
+2026-11-11T06:02:32.232270+00:00 — RESULT v22/R original metadata extension-score-6-1: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v22/extension-collections/2026-11-11T060159.571685+0000
+
+2026-11-11T06:02:33.850717+00:00 — RESULT v22/R original metadata extension-score-2-1: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v22/extension-collections/2026-11-11T060200.746073+0000
+
+2026-11-11T06:02:39.498279+00:00 — RESULT v22/R original metadata extension-score-5-1: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v22/extension-collections/2026-11-11T060202.317194+0000
