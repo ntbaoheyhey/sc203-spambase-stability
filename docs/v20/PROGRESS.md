@@ -7223,3 +7223,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T17:28:39.656239+00:00 — PRE-STEP v22/original F0 and Pareto status: authority=v22 sections 2/5b/5e; duplicate check=committed original identities, read-only serialized poll, terminal owners skipped; account=lquangnhtt/GPU=0. No resubmission, scientific metric, model call or repeated seal.
 
 2026-11-11T17:28:44.297741+00:00 — RESULT v22/original F0 and Pareto status: [["fgd-f0-oracle-v22", "RUNNING"], ["dft-f0-oracle-v22", "RUNNING"], ["f0-eval-cpu-v22", "COMPLETE"], ["blend-dev-source-02-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v22/f0-active-observations/2026-11-11T172839.655948+0000/receipt.json
+
+2026-11-11T17:29:20.424489+00:00 — PRE-STEP v22/D-0 inherited-running-pilot reconciliation: authority=v22 D-0 and 5b/5e; duplicate check=all latest reconciliation table evidence, original identities, current status and sealed hashes; account=none/GPU=0. Preserve prior analyses, authorizations, running pilots and unrelated dirty files.
+
+2026-11-11T17:29:20.673949+00:00 — RESULT v22/D-0 inherited-running-pilot reconciliation: evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T172920.424694+0000/receipt.json; continue original F0 evaluation preparation without replay.

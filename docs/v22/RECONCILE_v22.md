@@ -1980,3 +1980,38 @@ Next: collect original CPU timing once terminal and prepare whole-source F0 eval
 | v22 CPU timing and whole-source plan | DONE (PREPARATION; FINAL BINDINGS PENDING) | `outputs/v16_20261108T162135Z/v22/f0-evaluation-transport-preparation-v1/receipt.json` |
 
 Original paired pilots remain in progress. Original CPU timing and second Pareto collection are reused; no scientific or authorization replay. Next: bind final-checkpoint evaluation after its independent prerequisites and continue the registered serial Pareto owners.
+
+## 2026-11-11T17:29:20.668157+00:00 — continuation reconciled from original owners
+
+Evidence: `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T172920.424694+0000/receipt.json`, SHA256 `2239fdcdb5e640d1118a7bd88329d7523f66aeb9c0fc457496bcc34abb522f45`. The inherited Phase R analysis and all completed rows are reused unchanged. Original FGD/DFT pilots remain active; CPU timing and second Pareto owner are collected. No duplicate job, metric, analysis or authorization was created. The complete current table follows.
+
+| Item | State | Evidence (hashes in receipt) |
+|---|---|---|
+| v21 onboarding, metadata/model hashes and original collector | DONE | `docs/v21/ONBOARDING_CHECK.md` |
+| v21 authorizations, amendments, fix-1/fix-3 and 5b-5e | DONE | `docs/v20/AUTHORIZATION.md` |
+| v21 forty-source analysis; original extension and baseline collections | DONE | `docs/v22/PHASE_R_FINAL.md` |
+| v21 extension registration and source ownership | DONE | `docs/v21/PHASE_R_EXTENSION.md` |
+| v21 novelty, alternatives, red team, adapter/runtime contracts | DONE | `docs/v21/FGD_DESIGN.md` |
+| v21/v22 570/64/32 train manifests and pinned LFS provenance | DONE | `outputs/v16_20261108T162135Z/v21/fgd-data-v2/audit.json` |
+| v21 M1/B1-0 fixed train-dev baseline report | DONE | `docs/v21/BASELINES_TRAIN_DEV.md` |
+| v21 report skeleton, related work and sealed figures | DONE | `docs/v21/REPORT_v21.md` |
+| Private SC203 group sharing | IN PROGRESS (PARKED) | `docs/v21/BLOCKED.md` |
+| v22 R.1-R.4: full 100-source audit, H1-H4, codec branch and report | DONE | `docs/v22/PHASE_R_FINAL.md` |
+| v22 V.4 single direction authorization and compute rules | DONE | `docs/v20/AUTHORIZATION.md` |
+| v22 V.5 literature, novelty, DFT red-team and listening protocol | DONE | `docs/v22/RESEARCH_v22.md` |
+| v22 metric validity from original sealed results | DONE | `docs/v22/METRIC_VALIDITY_FINDINGS.md` |
+| v22 matched DFT, worker and evaluation contracts | DONE (PREPARATION) | `docs/v22/DFT_DESIGN.md` |
+| v22 common sigma; 570-source original train/EC cache | DONE | `outputs/v16_20261108T162135Z/v20b/full-cache-r1-v22/collected-summary/full-train-cache-owner/result.json` |
+| v22 matched budgets and immutable F0 launch binding | DONE | `outputs/v16_20261108T162135Z/v22/paired-f0-launch-binding-v2/receipt.json` |
+| v22 F0.1 FGD; F0.1 DFT; F0.2 FGD quality | IN PROGRESS (ORIGINAL PILOTS RUNNING) | `docs/v22/DFT_DESIGN.md` |
+| v22 F1 predicted latents | IN PROGRESS (DEV EXISTS) | `docs/v21/BASELINES_TRAIN_DEV.md` |
+| v22 F1 matched training, seeds and G-F1/19 types | NOT STARTED | `docs/v22/DIRECTION_PROPOSAL.md` |
+| v22 ablations, low-band/select-only choices and fANOVA | NOT STARTED | `docs/v22/PARETO_PROTOCOL.md` |
+| v22 blend frontier | IN PROGRESS (SECOND OWNER COLLECTED) | `docs/v22/PARETO_PROTOCOL.md` |
+| v22 V.6 direction proposal | DONE (NO SWITCH; EMPIRICAL EVIDENCE PENDING) | `docs/v22/DIRECTION_PROPOSAL.md` |
+| v22 F2 preregistration/freeze and permitted latent preparation | NOT STARTED | `docs/v22/DIRECTION_PROPOSAL.md` |
+| v22 state/handoff/watcher/accounting operations | IN PROGRESS | `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T163529.741579+0000/receipt.json` |
+| v22 final report/cooperative watcher stop | NOT STARTED | `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T163529.741579+0000/receipt.json` |
+| v22 CPU timing and whole-source plan | DONE (PREPARATION; FINAL BINDINGS PENDING) | `outputs/v16_20261108T162135Z/v22/f0-evaluation-transport-preparation-v1/receipt.json` |
+
+Next: certify the prepared final-checkpoint transport and bind the next serial Pareto owner. Reuse collected CPU timing and whole-source plan. F1, F2 and V.6 remain closed pending their own evidence.
