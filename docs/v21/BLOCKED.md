@@ -475,3 +475,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one read-only bounded observation, no retry or new job.
 - Next alternative: diagnose retained original log/transport; resume only missing transfer if permitted.
 - User decision: none for diagnosis; no integrity waiver.
+
+## 2026-11-11T10:31:01.143099+00:00 — metadata verifier summary observation parked
+
+- Item: PARKED_SUMMARY_OBSERVER_DIAGNOSE.
+- Evidence: `outputs/v16_20261108T162135Z/v22/binary-evidence-collections/2026-11-11T103052.315416+0000/result.json`.
+- Attempts: one read-only bounded observation, no retry or new job.
+- Next alternative: diagnose retained original log/transport; resume only missing transfer if permitted.
+- User decision: none for diagnosis; no integrity waiver.
