@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T06:25:56.341758+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 verify matched latent-only DFT control
-Exact next action: Finish v22 full-text research and Pareto preparation; collect original terminal extension scorers and keep both F0 arms gated until complete Phase R.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `a41d14e8ee42a561b017680eea307cee7aecf72a`.
+Updated UTC: 2026-11-11T06:30:15.246544+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 reconcile latest continuation
+Exact next action: Collect terminal original extension scorers through their sealed archives; monitor already-submitted part-3 scorers without duplication. Complete v22 research and matched DFT preparation while combined Phase R gates F0.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7b5491719ef46147917a25f0bfbeea7c4e5cfac8`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T062556.341758+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 109.936 GB (109935681536 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T063015.246544+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 109.893 GB (109893033984 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 97 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
