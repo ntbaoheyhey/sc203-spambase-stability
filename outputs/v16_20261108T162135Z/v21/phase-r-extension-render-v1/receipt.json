@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-11T00:58:34.202337+00:00",
+  "status": "PREPARED_UNSUBMITTED",
+  "tests": 8,
+  "metric_calls": 0,
+  "model_calls": 0,
+  "gpu_hours": 0,
+  "original_ablation_worker_sha256": "adee71ba245ca477fca2963177173f45320c7055b70c9b2717206b600196fcde",
+  "adapted_ablation_worker_sha256": "df6020094911665250154694ba5cf2d531d0cb013b35f7efd4b1c3b277df7c74",
+  "only_ablation_change": "Input discovery also includes the same owner local generated/*/receipt.json; all numeric code identical.",
+  "model_loading": "Identical frozen weights, seed, solver, precision and source code. Strict mounted hashes replace optional network fallback.",
+  "timing": {
+    "vs": {
+      "path": "outputs/v16_20261108T162135Z/v20b/generation-pilot/collected/generated/result.json",
+      "sha256": "df923ffd42f2547db1bf6640c1f2bd793b4fec4eb137dcc97da123225bb9048f",
+      "observed_max_seconds": 12.265875464999965,
+      "observed_wall_seconds": 761.809801534,
+      "units_per_owner": 70,
+      "conservative_stage_seconds": 2318
+    },
+    "ablation": {
+      "path": "outputs/v16_20261108T162135Z/v20b/ablation-generate-1/collected/ablation-generated/result.json",
+      "sha256": "146fbe2337b2d6f5cdc7d657fa7432d32a770612fd532e39a6b78fc456ab343d",
+      "observed_max_seconds": 7.136247952999952,
+      "observed_wall_seconds": 2320.086089649,
+      "units_per_owner": 180,
+      "conservative_stage_seconds": 3170
+    },
+    "codec": {
+      "path": "outputs/v16_20261108T162135Z/v20b/codec-generate-2/collected/codec-generated/result.json",
+      "sha256": "8eced1d6ec1127f77981532611bdf0a86690b62db4c8245baabf6f7949a9874e",
+      "observed_max_seconds": 124.65746182599969,
+      "observed_wall_seconds": 2948.356987089,
+      "units_per_owner": 10,
+      "conservative_stage_seconds": 3094
+    },
+    "ms": {
+      "path": "outputs/v16_20261108T162135Z/v20b/codec-ms-cpu-1/collected/codec-ms-cpu/result.json",
+      "sha256": "ebe46a3ca6c19b5bc07009b66a287fd809a433d6c28e085a36e3c67aeb8f40ce",
+      "observed_max_seconds": 103.55399914300006,
+      "observed_wall_seconds": 2035.010012326,
+      "units_per_owner": 10,
+      "conservative_stage_seconds": 2672
+    }
+  },
+  "manifest_sha256": "a4f967c01bc57441e0527032d59a5c4b8d6177c022ac11d3bb9b95ef6c298595"
+}
