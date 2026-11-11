@@ -5641,3 +5641,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:37:52.733529+00:00 — PRE-STEP v22/reconcile current continuation: authority=single v22 authorization, D-0 and 5b; duplicate check=original identities, receipts and seals; account=none, quota=0 GPU. Read-only reconciliation; no repeated amendment or remote job.
 
 2026-11-11T08:38:01.494811+00:00 — RESULT v22/current continuation reconciled; original collectors preserved; evidence=outputs/v16_20261108T162135Z/v22/resume/2026-11-11T083752.733075+0000/receipt.json
+
+2026-11-11T08:39:47.097130+00:00 — PRE-STEP R/submit bootstrap-expanded-metadata-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-expanded-metadata-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T08:39:53.242745+00:00 — RESULT R/submit bootstrap-expanded-metadata-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T083947.097383+0000/result.json; no retry.
