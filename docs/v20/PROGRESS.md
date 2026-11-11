@@ -3963,3 +3963,21 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:21:32.952330+00:00 — PRE-STEP v22/D-0: authority=single v22 reviewer-direction entry; duplicate check=original submission IDs, metadata receipts, active process inventory; account=explicit original owners, GPU=0; read-only statuses only. Preserve all unrelated dirty paths and completed seals.
 
 2026-11-11T02:21:58.740764+00:00 — RESULT v22/D-0: original receipts reconciled and status-only reads complete; evidence=outputs/v16_20261108T162135Z/v22/reconcile/2026-11-11T022132.943286+0000/receipt.json; no resubmission, scoring or GPU spend. Next: original terminal metadata collection and extension score binding.
+
+2026-11-11T02:25:04.041060+00:00 — PRE-STEP R/bounded collect-json extension-codec-6: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:25:05.294600+00:00 — PRE-STEP R/bounded collect-json extension-codec-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:25:06.501123+00:00 — PRE-STEP R/bounded collect-json extension-codec-5: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:25:07.781420+00:00 — PRE-STEP R/bounded collect-json extension-render-4: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:25:09.021584+00:00 — PRE-STEP R/bounded collect-json extension-codec-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:25:26.569040+00:00 — RESULT R/bounded collect-json extension-codec-5: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T022506.500808+0000/result.json; original remote job retained.
+
+2026-11-11T02:25:27.549484+00:00 — RESULT R/bounded collect-json extension-codec-1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T022505.294245+0000/result.json; original remote job retained.
+
+2026-11-11T02:25:30.222765+00:00 — RESULT R/bounded collect-json extension-codec-6: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T022504.040691+0000/result.json; original remote job retained.
+
+2026-11-11T02:25:35.502020+00:00 — RESULT R/bounded collect-json extension-codec-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T022509.021286+0000/result.json; original remote job retained.
