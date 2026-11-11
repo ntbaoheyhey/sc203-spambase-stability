@@ -411,3 +411,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one operation, no retry or scientific call.
 - Next alternative: inspect saved request/transport, retain owner-local scoring and original jobs.
 - User decision: none for permitted private alternatives.
+
+## 2026-11-11T08:19:01.065212+00:00 — alternate private cache grant parked
+
+- Item: PARKED_DIAGNOSE_NO_RETRY.
+- Evidence: `outputs/v16_20261108T162135Z/v22/blend-metadata-transport-v1/operations/grant-2026-11-11T081900.903202+0000/result.json`.
+- Attempts: one operation, no retry or scientific call.
+- Next alternative: inspect saved request/transport, retain owner-local scoring and original jobs.
+- User decision: none for permitted private alternatives.

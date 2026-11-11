@@ -5585,3 +5585,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:18:26.085519+00:00 — PRE-STEP 5e/alternate-owner private cache verify: authority=AUTHORIZATION.md fix-3 allowed-account alternatives and private asset provision; duplicate check=committed original metadata archive and absent upload intent verified, no new metric requests, exact original metadata pins reused; account=lquangnhtt, GPU=0. No audio/model download or public resource.
 
 2026-11-11T08:18:29.696311+00:00 — RESULT 5e/alternate-owner private cache verify: PARKED_DIAGNOSE_NO_RETRY; evidence=outputs/v16_20261108T162135Z/v22/blend-metadata-transport-v1/operations/verify-2026-11-11T081826.123813+0000/result.json
+
+2026-11-11T08:19:00.861864+00:00 — PRE-STEP 5e/alternate-owner private cache grant: authority=AUTHORIZATION.md fix-3 allowed-account alternatives and private asset provision; duplicate check=committed original metadata archive and absent upload intent verified, no new metric requests, exact original metadata pins reused; account=lquangnhtt, GPU=0. No audio/model download or public resource.
+
+2026-11-11T08:19:01.065295+00:00 — RESULT 5e/alternate-owner private cache grant: PARKED_DIAGNOSE_NO_RETRY; evidence=outputs/v16_20261108T162135Z/v22/blend-metadata-transport-v1/operations/grant-2026-11-11T081900.903202+0000/result.json
