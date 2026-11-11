@@ -515,3 +515,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original extraction; no recovery submitted.
 - Next alternative: one CPU header/hash diagnostic on the original mounted shards and the seven variants of the first failing source. Preserve all bytes and receipts; no new download or training use.
 - User decision: none for diagnosis; any unresolved data-integrity change remains parked.
+
+## 2026-11-11T11:44:08.824164+00:00 — ERROR-owner mount unavailable
+
+- Item: diagnostic SaveKernel returned a real kernel identity and marked the original p04 input invalid; it must not be resubmitted.
+- Evidence: `outputs/v16_20261108T162135Z/v20b/audio-shape-v22/submission.json` and `outputs/v16_20261108T162135Z/v22/original-audio-shape-local-v1/plan.json`.
+- Attempts: one original-mount diagnostic submission; no extraction recovery.
+- Next alternative: download only the announced 274926853-byte original pure-train shard with its existing LFS SHA256, then inspect original FLAC headers locally. No HF replacement, crop or data-integrity waiver.
+- User decision: none for the already-authorized minimal train transfer; any unsupported data change remains parked.
