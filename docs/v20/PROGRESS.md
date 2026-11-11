@@ -7379,3 +7379,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:20:46.684061+00:00 — PRE-STEP R/bounded collect-json f0-train-cpu-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T18:21:37.788732+00:00 — RESULT R/bounded collect-json f0-train-cpu-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T182046.683655+0000/result.json; original remote job retained.
+
+2026-11-11T18:23:18.993841+00:00 — PRE-STEP v22/D-0 original CPU results: authority=v22 D-0 and 5b/5e; duplicate check=original submissions, terminal collections, complete reconciliation table; account=none/GPU=0. Verify original CPU profile and execution contracts; retain all Phase R/baseline seals and both failed GPU pilots, without repeating tests or metrics.
+
+2026-11-11T18:23:19.311693+00:00 — RESULT v22/D-0 CPU results verified; evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T182318.992420+0000/receipt.json
