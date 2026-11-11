@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T14:38:15.337156+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 verify full-cache launch access
+Updated UTC: 2026-11-11T14:38:54.993879+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R submit full-train-cache-v22
 Exact next action: Collect full-train-cache-v22 once and bind matched F0 budgets from actual full-cache timings; diagnose sparse blend bootstrap separately. No F0 training before complete feasibility.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `243c82df0509ddba51dcdfe4fcb580d9ae0472a1`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `5c4e4762331ea75b0c32ba9c49a92d512c9e5609`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T143815.337156+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 97.060 GB (97060085760 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T143854.993879+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 97.066 GB (97065852928 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 154 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -13,12 +13,12 @@ All 154 tracked job identities and receipt hashes are in the evidence file; term
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-sparse-check-v22-20261110 / 144416806 | 2026-11-11T14:29:43.095314+00:00 | ERROR / 2026-11-11T14:36:49.773503+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T14:36:49.786038+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T14:28:47.626115+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T14:38:52.907497+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 55356; complete commands and elapsed times are preserved in the evidence file.
-Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
+Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: Operation requires diagnosis; never resubmit
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 8 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710 (additional-account amendments).
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.

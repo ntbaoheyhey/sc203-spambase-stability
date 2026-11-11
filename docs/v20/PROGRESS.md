@@ -6907,3 +6907,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:38:15.299899+00:00 — PRE-STEP v22/full-cache verified private binding: authority=v22 section 2, amendment-2, sections 5b/5e; duplicate check=absent sole submission intent/ref and 42 original COMPLETE owner receipts; account=lquangnhtt CPU/GPU=0. Recipient listing pins PASS and datasets/runtime equal the passing original CPU I/O job. No encoding, metric, audio download or training.
 
 2026-11-11T14:38:15.300625+00:00 — RESULT v22/full-cache private launch binding PASS; evidence=outputs/v16_20261108T162135Z/v20b/full-train-cache-v22/launch-access-binding.json
+
+2026-11-11T14:38:49.916003+00:00 — PRE-STEP R/submit full-train-cache-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/full-train-cache-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T14:38:54.956764+00:00 — RESULT R/submit full-train-cache-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T143849.916343+0000/result.json; no retry.
