@@ -3505,3 +3505,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:08:11.001650+00:00 — RESULT R/bounded poll extension-audio-5: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010808.519258+0000/result.json; original remote job retained.
 
 2026-11-11T01:08:12.194801+00:00 — RESULT R/extension dataset verify sirvesta128: PARKED_DIAGNOSE_NO_JOB; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T010807.367811+0000/result.json
+
+2026-11-11T01:08:27.981603+00:00 — PRE-STEP R/bounded poll extension-audio-5: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:08:30.409442+00:00 — RESULT R/bounded poll extension-audio-5: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010827.981314+0000/result.json; original remote job retained.
