@@ -6965,3 +6965,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T15:02:47.801414+00:00 — PRE-STEP R/bounded poll full-cache-r1-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T15:02:50.614706+00:00 — RESULT R/bounded poll full-cache-r1-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T150247.800912+0000/result.json; original remote job retained.
+
+2026-11-11T15:03:45.933485+00:00 — PRE-STEP v22/account registration reconciliation: authority=latest explicit user account request and sections 5b/5e; duplicate check=original committed registration receipt and external SC203 profiles; account=user-supplied, GPU=0. Verify the existing credential only; preserve authorization entries.
+
+2026-11-11T15:05:09.728211+00:00 — PRE-STEP v22/account registration reconciliation: authority=latest explicit user account request and sections 5b/5e; duplicate check=original committed registration receipt and external SC203 profiles; account=user-supplied, GPU=0. Verify the existing credential only; preserve authorization entries.
+
+2026-11-11T15:05:47.164953+00:00 — RESULT v22/account reconciliation: vanthinhh, 9 profiles; supplied key matches original owner-only credential and identity; no duplicate registration or authorization. Evidence=outputs/v16_20261108T162135Z/v22/account-resume-reconciliation/2026-11-11T150547.164443+0000/receipt.json
+
+2026-11-11T15:06:13.850103+00:00 — PRE-STEP v22/F0 compact owner transport: authority=v22 section 2 and 5b/5e; duplicate check=both arms unsubmitted, original full-cache-r1-v22 RUNNING, existing scientific worker and entry preserved; account=none/GPU=0. Prepare only hash-bound original metadata staging for the smaller recovery, plus integrity tests. No job, model, score or data change.
