@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T06:03:50.908451+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 collect original extension seals extension-score-2-1
+Updated UTC: 2026-11-11T06:04:23.245011+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 collect original extension seals extension-score-5-1
 Exact next action: Collect remaining terminal extension scorers; preserve running part-3 owners and keep F0 gated until combined 100-source analysis.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `208b62d4c3e2efc4442f78bc86e48004cdcc0c1a`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `6f6ad5bcd9faeea1adcf2d638d24fdbbd317137e`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T060350.908451+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 110.241 GB (110241284096 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T060423.245011+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 110.195 GB (110194855936 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 97 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
