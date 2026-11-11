@@ -1115,3 +1115,9 @@ The entry point verifies original collection bytes, metric seals, runtime, sourc
 | Combined Phase R and F0/F1/F2 | IN PROGRESS / gated | Four original extension owners still pending; never resubmit |
 
 Recovery evidence: `outputs/v16_20261108T162135Z/v22/checkpoint-recovery/2026-11-11T070851.702442+0000/receipt.json`. No authorization, remote job or sealed metric was repeated.
+
+## 2026-11-11T07:21:10.797418+00:00 — independent DFT evaluation preparation
+
+DFT uses the same sample-addressed latent perturbation and source-bootstrap F0.1 thresholds, while its decoder receives only z. A DFT pass cannot open FGD or switch the main method. Final checkpoint, matched plan, complete 64-source support, unchanged original Cv seals and runtime bindings are required. Failed exact-off observations remain explicit; no X-replacement F0.2 result is invented for DFT.
+
+The packaged local check passed 29 paired/evaluator tests after an initial local import-path repair. A unique pinned CPU bootstrap is prepared, not yet submitted; no model, real audio, scientific score or GPU was used. Evidence: `outputs/v16_20261108T162135Z/v22/dft-evaluation-preparation-v1/receipt.json`. Mounted DFT rendering/scoring and actual launch prerequisites remain unfinished.

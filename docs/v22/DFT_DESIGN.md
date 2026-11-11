@@ -37,3 +37,9 @@ Nineteen local synthetic tests pass, and both unbound templates refuse before mo
 ## 2026-11-11T07:08:53.145696+00:00 — original DFT runtime collection verified
 
 The original CPU bootstrap passed all six DFT synthetic contracts with zero failures/errors in the pinned Kaggle runtime. Collected receipt hashes and current DFT/FGD/test source hashes match. Evidence: `outputs/v16_20261108T162135Z/v20b/bootstrap-dft-v22/collected/dft-bootstrap/result.json`, SHA256 `4e43684bb7c9a2a208a11f8d491c698d43e267b04d0507115a3511c972e7aab2`. No real audio, pretrained model, scientific metric or GPU was used. This closes the DFT adapter runtime check only; the separately added paired worker still needs remote runtime certification, and Phase R still gates training.
+
+## 2026-11-11T07:21:10.797418+00:00 — independent DFT evaluation preparation
+
+DFT uses the same sample-addressed latent perturbation and source-bootstrap F0.1 thresholds, while its decoder receives only z. A DFT pass cannot open FGD or switch the main method. Final checkpoint, matched plan, complete 64-source support, unchanged original Cv seals and runtime bindings are required. Failed exact-off observations remain explicit; no X-replacement F0.2 result is invented for DFT.
+
+The packaged local check passed 29 paired/evaluator tests after an initial local import-path repair. A unique pinned CPU bootstrap is prepared, not yet submitted; no model, real audio, scientific score or GPU was used. Evidence: `outputs/v16_20261108T162135Z/v22/dft-evaluation-preparation-v1/receipt.json`. Mounted DFT rendering/scoring and actual launch prerequisites remain unfinished.
