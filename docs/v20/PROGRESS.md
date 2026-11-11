@@ -8209,3 +8209,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T22:44:31.294534+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-11T22:45:47.674364+00:00 — RESULT v23/F0 wave observation: 34 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-11T224431.294205+0000/receipt.json
+
+2026-11-11T22:46:28.736499+00:00 — PRE-STEP v23/F0 scorer temporary-directory recovery: authority=5c pre-metric infrastructure recovery/W.6/5b; duplicate check=original ERROR, collected failure and certified source order before the first score_sample; accounts=lquangnhtt/vientaifjs, preparation only/GPU=0. Preserve failed owner, all scientific bytes and unused FGD bundles; create only the missing Kaggle temporary parent before the unchanged scorer.
+
+2026-11-11T22:46:28.978356+00:00 — RESULT v23/F0 temporary-directory remedy prepared with byte-identical scientific payloads; evidence=outputs/v16_20261108T162135Z/v23/f0-score-temp-recovery-v1/receipt.json

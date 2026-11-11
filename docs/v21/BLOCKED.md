@@ -659,3 +659,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one recipient probe, zero scientific attempts. The local missing summary handler is repaired separately.
 - Next: read and merge only approved private Viewer grants on the exact three dependencies, then verify recipient access. Preserve all existing permissions and original versions.
 - User decision: none under the existing private SC203 distribution authority.
+
+## 2026-11-11T22:46:28.978002+00:00 — first DFT scorer temporary-directory failure
+
+- Item: missing /kaggle/temp parent prevents ViSQOL setup; zero samples scored and failure occurs before the first metric call.
+- Evidence: `outputs/v16_20261108T162135Z/v23/f0-score-temp-recovery-v1/receipt.json`; original traceback, partial report and scientific code retained.
+- Attempts: one original pre-metric failure; first diagnosed recovery prepared, not submitted.
+- Next: create only the missing temporary parent in the launch entry; verify inputs and capacity, then submit the distinct recovery once. Apply the same setup to the never-submitted FGD scorer.
+- User decision: none under existing pre-metric recovery authority; metric pins and gates remain unchanged.
