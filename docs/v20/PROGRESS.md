@@ -6991,3 +6991,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T15:15:52.786015+00:00 — PRE-STEP v22/second-owner checkpoint reconciliation: authority=fix-1 and v22 5b/5e; duplicate check=original preparation and completed log observation receipts, no submission intent; account=none/GPU=0. Preserve staged blobs and pinned source bytes; finish local whitespace-rejected checkpoint without repeating preparation, tests, logs, metrics or remote jobs.
 
 2026-11-11T15:16:13.274351+00:00 — RESULT v22/local checkpoint reconciled: all 19-test preparation evidence, original live log and pinned bundle bytes retained; evidence=outputs/v16_20261108T162135Z/v22/second-owner-checkpoint-reconciliation/2026-11-11T151552.785566+0000/receipt.json
+
+2026-11-11T15:55:14.720964+00:00 — STATE HEAD mismatch: prior checkpoint 7ee11ec5150313bcdda067b387cf4cc7d9e8cec5, live db6f44cec267a7bfbd9c23a5080ce29f6c52e9c7; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T155514.720964+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.

@@ -1,23 +1,23 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T15:16:13.307520+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 reconcile second Pareto owner checkpoint
-Exact next action: Poll original full-cache-r1-v22; verify second Pareto owner private access and submit it once; bind paired F0 only after the original full-cache audit passes and fresh quota is verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `e4297421a0cfa868f38553374f2bf2129b07cc51`.
+Updated UTC: 2026-11-11T15:55:14.720964+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: R reconcile HEAD before operation
+Exact next action: Continue the explicitly selected Phase R operation after re-entry.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `db6f44cec267a7bfbd9c23a5080ce29f6c52e9c7`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T151613.307520+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 93.295 GB (93294804992 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T155514.720964+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 92.601 GB (92600606720 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 157 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T15:09:28.278660+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T15:09:24.996739+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T15:50:06.669831+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T15:50:03.504223+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-full-cache-r1-v22-20261110 / 144421278 | 2026-11-11T14:57:13.368078+00:00 | RUNNING / 2026-11-11T15:09:30.070360+00:00 | unknown / 6720s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-full-cache-r1-v22-20261110 / 144421278 | 2026-11-11T14:57:13.368078+00:00 | RUNNING / 2026-11-11T15:50:08.314721+00:00 | unknown / 6720s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 87862, 55356; complete commands and elapsed times are preserved in the evidence file.
+Process PIDs: 87862; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 9 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710, vanthinhh (additional-account amendments).
