@@ -2915,3 +2915,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:05:55.939569+00:00 — PRE-STEP R/original metadata archive inventory ablation-score-1-2: authority=Phase R collection and AUTHORIZATION.md fix-3; duplicate check=terminal original owner, no metadata receipt or live collector; account=aajayagh, CPU/GPU=0. Read only original status, source identity, metadata listing and result bytes; no metric or audio transfer.
 
 2026-11-11T00:05:59.500818+00:00 — RESULT R/submit ablation-metadata-export-1-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T000554.663479+0000/result.json; no retry.
+
+2026-11-11T00:06:10.568056+00:00 — PRE-STEP R/bounded poll baseline-score-dev4-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:06:32.976565+00:00 — RESULT R/original metadata inventory ablation-score-1-2: PINNED_ORIGINAL_METADATA_INVENTORY; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/sources/ablation-score-1-2/receipt.json
+
+2026-11-11T00:06:35.487029+00:00 — RESULT R/bounded poll baseline-score-dev4-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T000610.567776+0000/result.json; original remote job retained.
