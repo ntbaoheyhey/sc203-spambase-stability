@@ -1,16 +1,16 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T12:29:14.532385+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T12:30:00.197064+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R submit f0-cache-io-v22
-Exact next action: Collect the original CPU cache-I/O profile and train EC owners; no duplicate encoding or metrics. Complete 570-source cache and measured common budget before F0.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `cfca5fbe185e24c06c1d58a72cb3ad0244cf4649`.
+Phase/step: v21 bounded poll train-ec-p06-v22
+Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b55b8ebb8565ffd410f9c827c6042b0dd679d948`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T122914.532385+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 102.455 GB (102455119872 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T123000.197064+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 102.433 GB (102433312768 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 142 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 143 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | COMPLETE / 2026-11-11T12:07:19.732378+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -23,7 +23,8 @@ All 142 tracked job identities and receipt hashes are in the evidence file; term
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-ec-p02-v22-20261110 / 144394769 | 2026-11-11T12:15:50.581297+00:00 | RUNNING / 2026-11-11T12:25:00.882290+00:00 | unknown / 4500s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-ec-p03-v22-20261110 / 144393374 | 2026-11-11T12:07:19.878408+00:00 | RUNNING / 2026-11-11T12:28:33.959540+00:00 | unknown / 5280s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-train-ec-p05-v22-20261110 / 144393718 | 2026-11-11T12:09:40.513277+00:00 | RUNNING / 2026-11-11T12:24:58.798479+00:00 | unknown / 4740s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-train-ec-p06-v22-20261110 / 144394841 | 2026-11-11T12:16:29.058344+00:00 | RUNNING / 2026-11-11T12:25:04.246231+00:00 | unknown / 5520s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-train-ec-p06-v22-20261110 / 144394841 | 2026-11-11T12:16:29.058344+00:00 | RUNNING / 2026-11-11T12:30:00.139517+00:00 | unknown / 5520s from start | INCOMPLETE / no receipt |
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-ec-p08-v22-20261110 / 144396768 | 2026-11-11T12:29:58.330679+00:00 | NOT_YET_POLLED / 2026-11-11T12:29:58.330679+00:00 | unknown / 4860s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-train-ec-p09-v22-20261110 / 144396024 | 2026-11-11T12:25:09.608667+00:00 | NOT_YET_POLLED / 2026-11-11T12:25:09.608667+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-train-ec-p10-v22-20261110 / 144396156 | 2026-11-11T12:25:51.042735+00:00 | NOT_YET_POLLED / 2026-11-11T12:25:51.042735+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-train-ec-p12-v22-20261110 / 144394955 | 2026-11-11T12:17:05.357011+00:00 | RUNNING / 2026-11-11T12:25:05.910289+00:00 | unknown / 5400s from start | INCOMPLETE / no receipt |

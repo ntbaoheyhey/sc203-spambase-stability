@@ -6377,3 +6377,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:29:09.942572+00:00 — PRE-STEP R/submit f0-cache-io-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-cache-io-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T12:29:14.484052+00:00 — RESULT R/submit f0-cache-io-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T122909.942758+0000/result.json; no retry.
+
+2026-11-11T12:29:55.601987+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T120716.971787+0000/tietietie-access.json and original source identities/receipts; account=tietietie, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T12:29:56.694743+00:00 — PRE-STEP R/submit train-ec-p08-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-ec-p08-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T12:29:57.973451+00:00 — PRE-STEP R/bounded poll train-ec-p06-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T12:30:00.161824+00:00 — RESULT R/bounded poll train-ec-p06-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T122957.973162+0000/result.json; original remote job retained.
+
+2026-11-11T12:30:02.104376+00:00 — RESULT R/submit train-ec-p08-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T122956.694972+0000/result.json; no retry.
+
+2026-11-11T12:30:03.530364+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T122955.602305+0000/result.json
