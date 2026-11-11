@@ -7031,3 +7031,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:08:22.436096+00:00 — PRE-STEP v22/serial Pareto collector validation: authority=v22 V change 2 and 5b/5e; duplicate check=original first owner complete/collected and second owner running; account=none/GPU=0. Six local checks include original immutable first-owner evidence, disjoint new ownership, incomplete inheritance, pending-intent and path rejection. No new metric or remote read.
 
 2026-11-11T16:08:32.016225+00:00 — RESULT v22/serial Pareto collector: 6 tests PASS including original sealed evidence; evidence=outputs/v16_20261108T162135Z/v22/serial-blend-collection-preparation-v1/receipt.json
+
+2026-11-11T16:09:06.127679+00:00 — PRE-STEP v22/full-cache original progress observation: authority=sections 5b/5e; duplicate check=single original running full-cache-r1-v22 identity; account=lquangnhtt/GPU=0. Bounded read-only live logs, no retry or job mutation.
+
+2026-11-11T16:09:22.599428+00:00 — RESULT v22/full-cache original log observation saved; evidence=outputs/v16_20261108T162135Z/v22/full-cache-live-observations/2026-11-11T160922.598183+0000/receipt.json
