@@ -233,3 +233,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one full-support stored-score analysis; zero FGD training attempts.
 - Next alternative: complete any registered measurement diagnosis/extension and independent baseline/report work; no FGD training under this result.
 - User decision: any main-direction switch or scientific gate waiver remains unapproved.
+
+## 2026-11-11T01:03:52.181065+00:00 — extension GPU submit parked
+
+- Item: extension-render-1 / PARKED_RECONCILE_NO_RESUBMIT.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/extension-submit-2026-11-11T010346.901318+0000/result.json`.
+- Attempts: one guarded operation, no automatic retry.
+- Next alternative: reconcile exact created identity or local preflight; retain any running job, use another unblocked owner meanwhile.
+- User decision: none within registered extension; FGD gates unchanged.
