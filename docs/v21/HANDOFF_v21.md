@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T14:14:53.469498+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T14:16:59.344831+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 bounded collect-json train-ec-p11-v22
-Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `efcd63b9542c154a2190338b005d7effcec6280d`.
+Phase/step: v22 prepare strict sparse blend predecessor transport
+Exact next action: Finish sole original EC collections and full-cache verification for matched F0; independently certify sparse blend predecessor seals before any next scoring owner.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `570d868724300001e4a1efc5049e1fc6958a761e`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T141453.469498+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 97.522 GB (97521651712 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T141659.344831+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 97.520 GB (97520328704 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 153 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -19,7 +19,7 @@ All 153 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v20-train-ec-p17-v22-20261110 / 144408718 | 2026-11-11T13:40:30.600497+00:00 | RUNNING / 2026-11-11T14:13:35.460307+00:00 | unknown / 5040s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 87862, 88639; complete commands and elapsed times are preserved in the evidence file.
+Process PIDs: 87862, 55356; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 8 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710 (additional-account amendments).
