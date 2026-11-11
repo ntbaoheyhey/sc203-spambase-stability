@@ -7767,3 +7767,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:16:33.867426+00:00 — PRE-STEP v23/D-0 local checkpoint recovery: authority=D-0 and fix-1; duplicate check=original recipient receipts, final CPU results and staged index; account=none/quota=0 GPU. Preserve staged bytes and original failed logs; no remote request, scientific rerun or authorization duplication.
 
 2026-11-11T21:16:34.578171+00:00 — RESULT v23/D-0 checkpoint recovery: both original 77-step CPU results verified; FGD render remains never submitted; evidence=outputs/v16_20261108T162135Z/v23/checkpoint-recovery/2026-11-11T211633.866947+0000/receipt.json
+
+2026-11-11T21:17:17.970790+00:00 — PRE-STEP v23/F0 original continuation: authority=D-0, W.1/W.6 and 5b/5e; duplicate check=original committed spec/submission and existing result collections; account=lquangnhtt read-only/quota=0 GPU. Poll and read small logs only; retain original training/rendering, prepared datasets and all sealed metrics.
+
+2026-11-11T21:17:37.724393+00:00 — RESULT v23/F0 original continuation: [["dft-f0-render-01-v23", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v23/f0-continuation-observations/2026-11-11T211717.970508+0000/receipt.json
