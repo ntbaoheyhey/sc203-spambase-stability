@@ -5805,3 +5805,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T09:44:08.161894+00:00 — PRE-STEP R/submit bootstrap-binary-evidence-v22-r1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-binary-evidence-v22-r1/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T09:44:11.491630+00:00 — RESULT R/submit bootstrap-binary-evidence-v22-r1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T094408.162229+0000/result.json; no retry.
+
+2026-11-11T09:46:37.209555+00:00 — PRE-STEP v22/diagnose binary-verifier SaveKernel HTTP400: authority=v22 5c/5e; duplicate check=preserved single submission intent with no returned kernel identity; account=lquangnhtt/GPU=0. Read own SC203 kernel inventory and exact ref before any recovery; no resubmission. Test shorter operational name as a possible remedy only if no original job exists; server root cause is not yet known.
+
+2026-11-11T09:46:41.721861+00:00 — RESULT v22/binary submit diagnosis: PARKED_AMBIGUOUS_SUBMISSION; title_length=51; evidence=outputs/v16_20261108T162135Z/v22/binary-submit-diagnosis-v1/receipt.json

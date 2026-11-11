@@ -459,3 +459,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: original verifier and two distinct read-only observations; no repeated science.
 - Next alternative: new private non-expanding .bin transport, using the already proven offline-wheel naming convention, with complete member/hash verification; original full 33,096-file dataset remains unchanged. Preparation: `outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/manifest.json`. This addresses mount fanout as a possible infrastructure factor, not a proven root cause.
 - User decision: none for this allowed private alternative; no integrity or gate waiver.
+
+## 2026-11-11T09:46:41.721182+00:00 — first binary verifier submit rejected
+
+- Item: SaveKernel HTTP400 before a kernel ID was returned; PARKED_AMBIGUOUS_SUBMISSION.
+- Evidence: `outputs/v16_20261108T162135Z/v22/binary-submit-diagnosis-v1/receipt.json`; all original submit receipts retained.
+- Attempts: one transport recovery submission, no scientific call; original expanded verifier had cancelled without logs.
+- Next alternative: shorten the operational title/ref with identical payload only after the absence audit passes; otherwise preserve and reconcile the original.
+- User decision: none for the allowed infrastructure alternative; no integrity waiver.
