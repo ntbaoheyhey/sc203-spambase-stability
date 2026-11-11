@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T18:23:19.348041+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T18:23:55.586573+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 reconcile completed original CPU profile and contracts
-Exact next action: Bind matched full-step CPU recovery from original cache and measured timing; verify private inputs and submit each unique recovery once. Monitor original Pareto owner; F1/F2 stay gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0002900549529b60bc79598210b248c63d27828f`.
+Phase/step: v22 bind measured matched CPU F0 recovery
+Exact next action: Verify cpu-f0-launch-binding-v1/access-plan.json private inputs; submit each unique CPU recovery once with the locked full recipe. Keep original pilots and F1/F2 gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `2fb3cac22faae35e20337f493644d452f9c9f946`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T182319.348041+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 89.529 GB (89528852480 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T182355.586573+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 89.498 GB (89497874432 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 166 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
