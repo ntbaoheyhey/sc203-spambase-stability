@@ -4619,3 +4619,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T04:46:28.453569+00:00 — PRE-STEP v22/R first diagnosed CUDA recovery: authority=single v22 entry sections 1/5c/5e; duplicate check=committed original ERROR with zero completed clips/metrics, no new intent or registry identity, original codec owner preserved; account=mnhcutephoomaique; fresh real quota/reservation/session feasibility checked inside submit_gpu before sole SaveKernel. Remedy=prior-successful GPU account with verified private assets and pinned offline bootstrap.
 
 2026-11-11T04:46:34.785782+00:00 — RESULT v22/R CUDA recovery submit: SUBMITTED_VERIFIED_PRIVATE_T4; evidence=outputs/v16_20261108T162135Z/v22/extension-render-3-private-recovery-v2/submit-2026-11-11T044628.453820+0000/result.json
+
+2026-11-11T04:47:42.321370+00:00 — PRE-STEP R/bounded poll extension-score-6-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:47:43.590411+00:00 — PRE-STEP R/bounded poll extension-score-5-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:47:45.236674+00:00 — RESULT R/bounded poll extension-score-6-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T044742.321022+0000/result.json; original remote job retained.
+
+2026-11-11T04:47:45.931271+00:00 — RESULT R/bounded poll extension-score-5-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T044743.590113+0000/result.json; original remote job retained.
