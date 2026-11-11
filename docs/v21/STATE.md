@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T01:21:24.256697+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 private plan input verify lquangnhtt
-Exact next action: Continue original Phase R jobs; finish private cache/bootstrap and unique train-dev baseline bindings without opening FGD gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `e0c1f84c39bd0e36f3d0a449b963d89ef475243f`.
+Updated UTC: 2026-11-11T01:22:04.473102+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 prepare equivalent capacity alternative extension-render-1-capacity-r1
+Exact next action: Verify private datasets and original input access for the equivalent owner, then submit only after fresh session/quota feasibility; preserve all active jobs.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8325ad2c8537f58e28721f43a1cc94dd27534d3a`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T012124.256697+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 147.301 GB (147301396480 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T012204.473102+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 147.298 GB (147297710080 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 77 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -21,10 +21,10 @@ All 77 tracked job identities and receipt hashes are in the evidence file; termi
 | lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev4-part2-20261110 / 144284519 | 2026-11-10T23:15:17.813457+00:00 | RUNNING / 2026-11-11T01:17:47.028189+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T01:14:48.186870+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-extension-codec-1-20261110 / 144299942 | 2026-11-11T01:06:47.595832+00:00 | RUNNING / 2026-11-11T01:14:50.326220+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
-| vientaifjs | vientaifjs/sc203-v20-extension-codec-5-20261110 / 144301164 | 2026-11-11T01:15:29.133823+00:00 | RUNNING / 2026-11-11T01:19:15.101519+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
+| vientaifjs | vientaifjs/sc203-v20-extension-codec-5-20261110 / 144301164 | 2026-11-11T01:15:29.133823+00:00 | RUNNING / 2026-11-11T01:22:17.002202+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-extension-codec-6-20261110 / 144301619 | 2026-11-11T01:19:46.523570+00:00 | NOT_YET_POLLED / 2026-11-11T01:19:46.523570+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-extension-render-4-20261110 / 144300631 | 2026-11-11T01:11:58.961382+00:00 | RUNNING / 2026-11-11T01:20:26.813296+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
-| vientaifjs | vientaifjs/sc203-v20-extension-render-5-20261110 / 144301044 | 2026-11-11T01:15:04.344532+00:00 | RUNNING / 2026-11-11T01:19:13.964602+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
+| vientaifjs | vientaifjs/sc203-v20-extension-render-5-20261110 / 144301044 | 2026-11-11T01:15:04.344532+00:00 | RUNNING / 2026-11-11T01:22:16.589634+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-extension-render-6-20261110 / 144301576 | 2026-11-11T01:19:20.053515+00:00 | NOT_YET_POLLED / 2026-11-11T01:19:20.053515+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):

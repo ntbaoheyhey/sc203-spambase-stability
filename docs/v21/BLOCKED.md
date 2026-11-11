@@ -273,3 +273,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one original SaveKernel, no retry or metric.
 - Next alternative: equivalent immutable bundle on another verified allowed account; retain original request and all reservations.
 - User decision: none for approved alternatives; no scientific gate or integrity waiver.
+
+## 2026-11-11T01:22:04.437695+00:00 — equivalent capacity alternative prepared
+
+- Item: extension-render-1 was never created.
+- Evidence: `outputs/v16_20261108T162135Z/v20b/extension-render-1/rejected-no-job.json`; new immutable plan `outputs/v16_20261108T162135Z/v21/phase-r-extension-capacity-v1/extension-render-1-capacity-r1/plan.json`.
+- Attempts: original refused request retained; alternative not submitted.
+- Next alternative: use lquangnhtt after recipient input/model verification and fresh session/quota checks; identical scientific files and source support.
+- User decision: none within fix-3; no integrity or scientific gate waived.

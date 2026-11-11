@@ -3661,3 +3661,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:21:18.605350+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v21/phase-r-extension-render-v1/part-2/plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-11T01:21:24.212780+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T012118.605509+0000/result.json
+
+2026-11-11T01:22:04.384182+00:00 — PRE-STEP R/extension capacity alternative extension-render-1-capacity-r1: authority=AUTHORIZATION.md fix-3 alternate-account scope; duplicate check=one refused request, zero identity and committed complete owner listing, no created kernel or replacement folder; account=lquangnhtt, preparation/GPU=0. Preserve source support, scientific worker bytes and original rejection; exact input/asset/quota checks precede launch.
+
+2026-11-11T01:22:04.437958+00:00 — RESULT R/extension capacity alternative prepared: extension-render-1-capacity-r1, no remote job or metric, original refusal preserved; evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-capacity-v1/extension-render-1-capacity-r1/plan.json
