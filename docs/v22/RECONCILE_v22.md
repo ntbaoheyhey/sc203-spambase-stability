@@ -1760,3 +1760,15 @@ Evidence: `outputs/v16_20261108T162135Z/v22/context-continuation/2026-11-11T1347
 |---|---|---|
 | Paired F0 original-cache entry | DONE locally | `outputs/v16_20261108T162135Z/v22/paired-f0-entry-preparation-v1/receipt.json`; 8 synthetic ownership/integrity tests; same certified training worker |
 | F0 FGD/DFT quality | NOT STARTED | Wait for full-cache audit, measured paired session bounds and fresh quota; entry tests repeat before any training |
+
+## 2026-11-11T14:00:20.011406+00:00 — resumed full-cache boundary
+
+Evidence: `outputs/v16_20261108T162135Z/v22/full-cache-reentry/2026-11-11T140020.011228+0000/receipt.json`; SHA256 `04a6049d2de7291b54db7223fb01c640826aaa98649755e8b696d415c8eb98cd`. Earlier complete work and single authorization entries retained.
+
+| Item | State | Evidence / remaining |
+|---|---|---|
+| Phase R, baseline report, research | DONE | Original 100-source codec branch and prior committed reports retained |
+| Original EC cache | IN PROGRESS | 515/570 sources collected; preserve every original owner |
+| First blend owner | DONE | Original new-request seals collected; full frontier still incomplete |
+| Full-cache audit and matched F0 budgets | IN PROGRESS | Original-cache entry has 8 passing tests; full-support remote audit pending |
+| F0 quality / F1 / F2 | NOT STARTED | No training or gate result inferred from software tests |
