@@ -3959,3 +3959,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:07:29.345297+00:00 — RESULT R/bounded poll baseline-score-dev4-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T020726.581472+0000/result.json; original remote job retained.
 
 2026-11-11T02:07:48.818294+00:00 — RESULT group/share batch: 4 resources processed; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/batch-share-tietietie-2026-11-11T020727.770441+0000/summary.json
+
+2026-11-11T02:21:32.952330+00:00 — PRE-STEP v22/D-0: authority=single v22 reviewer-direction entry; duplicate check=original submission IDs, metadata receipts, active process inventory; account=explicit original owners, GPU=0; read-only statuses only. Preserve all unrelated dirty paths and completed seals.
+
+2026-11-11T02:21:58.740764+00:00 — RESULT v22/D-0: original receipts reconciled and status-only reads complete; evidence=outputs/v16_20261108T162135Z/v22/reconcile/2026-11-11T022132.943286+0000/receipt.json; no resubmission, scoring or GPU spend. Next: original terminal metadata collection and extension score binding.

@@ -1,0 +1,83 @@
+# v22 reconciliation
+
+Observed UTC: 2026-11-11T02:21:58.733737+00:00. Initial HEAD `1afc4ef32a8874efbc888dd9d2f6c093e7cdbc4f`; ff-only pull was current; no commits after known `1afc4ef3`. Status labels describe the listed item only. A prepared bundle is not an executed experiment.
+
+Live-state drift: inherited STATE contained stale RUNNING values despite terminal poll receipts. Fresh reads below take precedence; immutable submissions and seals remain untouched. Prior complete collections were rehashed. Profile names were observed after the V.4 cutoff; credentials were not printed. PR #4 was verified OPEN/draft and repository PRIVATE.
+
+| Item | State | Evidence | Remaining / scope |
+|---|---|---|---|
+| v21 onboarding / metadata and model pins | DONE | `docs/v21/ONBOARDING_CHECK.md`; SHA256 `d51da6547fa0b4269fb40f871ee26f030c24535dc76a0e3954c466afaa24c68b` | Existing verification retained; no full-audio prerequisite. |
+| v21 authorization / amendments / fix-1 and fix-3 | DONE | `docs/v20/AUTHORIZATION.md`; SHA256 `98d71771186e6fa2f23617fd42369a3c94f74738b7b5152c52132e18949578c6` | Exactly one new v22 entry; no old amendment repeated. |
+| v21 fix-2 naming | NOT STARTED | `docs/v20/AUTHORIZATION.md`; SHA256 `98d71771186e6fa2f23617fd42369a3c94f74738b7b5152c52132e18949578c6` | No entry named fix-2 found; do not invent or re-record one. Applicable rules consolidated in v22. |
+| Original collector 13589 / ablation-score-2-2 | DONE | `outputs/v16_20261108T162135Z/v20b/ablation-score-2-2/metadata-collection.json`; SHA256 `97b4a005f1fcc3c7738b890c540ff11cd4535ddd1dc1bd1d15ee0fd2cdf5d7bf` | Original result only; no second collector. |
+| Original forty-source Phase R audit/analysis | DONE | `outputs/v16_20261108T162135Z/v21/phase-r-final-v1/analysis.json`; SHA256 `87fdaf7ec50385cb66584f376b700c53d4f960c3803dbc078c010f0067eab334` | REGISTERED_EXTENSION_REQUIRED; preserve original forty-source result. |
+| Train/test codec report closeout | IN PROGRESS | `outputs/v16_20261108T162135Z/v21/phase-r-final-v1/analysis.json`; SHA256 `87fdaf7ec50385cb66584f376b700c53d4f960c3803dbc078c010f0067eab334` | Reconcile completed descriptive report artifacts; never use test for selection. |
+| Registered +60 source extension and provenance | DONE | `outputs/v16_20261108T162135Z/v21/phase-r-extension-v1/audit.json`; SHA256 `53721f11e30abdef1135bf4ff3877c3f57881406d9b0cf076bffe3d38a539864` | 100-source combined manifest fixed; no second extension. |
+| Extension scoring core / ownership template | DONE | `outputs/v16_20261108T162135Z/v21/phase-r-extension-score-v1/receipt.json`; SHA256 `d880353755430965fae548859e4e296ddcfb8219bda398dd7401929d1033a601` | Launch binding and scoring remain unfinished; original numeric core unchanged. |
+| v21 novelty / alternatives / red team | DONE | `docs/v21/RESEARCH_ALTERNATIVES.md`; SHA256 `fcf84e1ca71c352ecd22ed38b3d8a04dbbbf73ecb1dd0180e433991a59aa1f41` | Prior reviewed ledger retained; v22 full-text additions pending. |
+| FGD adapter, design and synthetic runtime | DONE | `outputs/v16_20261108T162135Z/v21/fgd-integration-runtime-closure-v1/receipt.json`; SHA256 `b4f9168e8d885fac0886229fa735fe899fd2a032945a986e046759583c7483bf` | 98 tests; preparation only, not quality evidence. |
+| FGD evidence staging runtime | DONE | `outputs/v16_20261108T162135Z/v21/fgd-stage-runtime-closure-v1/receipt.json`; SHA256 `41752daa23eb174bd7a24685d8b59c2ad54a247bb3082f8890912e9c900920db` | Original metadata reused with verified hashes. |
+| fgd-data-v2 570/64/32 manifests | DONE | `outputs/v16_20261108T162135Z/v21/fgd-data-v2/audit.json`; SHA256 `5dc854286fdbd1f40655e6ca4382aece28d9912dce7bd9e3e3145b335b7ade6b` | Official train only; v1 mixed-shard cohort stays unused. |
+| HF LFS provenance | DONE | `outputs/v16_20261108T162135Z/v21/fgd-lfs-v2/expected.json`; SHA256 `84f0a132fb2e7d3face967384a4b315254f2807f192d02ac7a773c17dc5c70da` | Stored-shard size/hash pins; no new Mac audio. |
+| 64-source train-dev audio | DONE | `outputs/v16_20261108T162135Z/v21/fgd-dev-audio-audit-v1/result.json`; SHA256 `337a9ee2e96c0036b9a481a51830fea103519ffbac698bdeb58f45c442db57ce` | Original owners and decoded first-seen receipts reused. |
+| F0 bundle / guards / cache preparation | IN PROGRESS | `outputs/v16_20261108T162135Z/v21/fgd-f0-preparation-v2/receipt.json`; SHA256 `c0bec7bce6062c0627d32d7dc4fe3f6d9e425c41f39eee92c9db87317e2be4e1` | Extend existing preparation for matched DFT and new per-arm cap; no launch. |
+| 570-source train-cache layout/extraction/EC preparation | IN PROGRESS | `outputs/v16_20261108T162135Z/v21/fgd-clean-cache-preparation-v1/receipt.json`; SHA256 `14cda73e456ab4d0ad27b332681e3a8c967d847e1ab6cb00066556fc5916d352` | Layout and synthetic contracts exist; real cache pipeline still gated. |
+| M1/B1-0 train-dev baselines | IN PROGRESS | `outputs/v16_20261108T162135Z/v21/baseline-score-parts-v1/ownership.json`; SHA256 `c1dfdafeb6da58904b6d56b85b432bd3c498d8278ec47a12a52b1aabc3a11a87` | Original unique scoring owners; collect pending results then analyze once. |
+| Report skeleton / sealed figures / paper outline | DONE | `docs/v21/REPORT_v21.md`; SHA256 `e0e278da9599edb27c15365e0ebe5d57026e6f173f1f02a9686ecbab6d2cd029` | Preparatory and forty-source sections exist; final reports remain pending. |
+| SC203 private group sharing | IN PROGRESS | `docs/v21/BLOCKED.md`; SHA256 `9706f4a36a6f801162283d4053ed4670759e52b648d9d9bc44694daa77af50e1` | Parked; no priority over Phase R and no invitations inferred. |
+| v22 D-0 reconciliation | DONE | `outputs/v16_20261108T162135Z/v22/reconcile/2026-11-11T022132.943286+0000/receipt.json`; SHA256 `2ffc359e5ae0ab19a865aedeecc9b25cc6ccb8a82a311823d3c3570116d1baa8` | Fresh read-only status and original file hashes; checkpoint commit follows. |
+| v22 R.1 original extension/baseline collection | IN PROGRESS | `outputs/v16_20261108T162135Z/v22/reconcile/2026-11-11T022132.943286+0000/receipt.json`; SHA256 `2ffc359e5ae0ab19a865aedeecc9b25cc6ccb8a82a311823d3c3570116d1baa8` | See owner table below; never resubmit. |
+| v22 R.2 combined integrity / unchanged 100-source analysis | NOT STARTED | `outputs/v16_20261108T162135Z/v21/phase-r-extension-score-v1/receipt.json`; SHA256 `d880353755430965fae548859e4e296ddcfb8219bda398dd7401929d1033a601` | Wait for complete original and new causal scoring support. |
+| v22 R.3 PHASE_R_FINAL | NOT STARTED | `docs/v22/PHASE_R_FINAL.md` | H1-H4 Holm, shares, ViSQOL, separate train/test codec tables. |
+| v22 R.4 branch decision / independent F0 gates | NOT STARTED | `outputs/v16_20261108T162135Z/v21/phase-r-final-v1/analysis.json`; SHA256 `87fdaf7ec50385cb66584f376b700c53d4f960c3803dbc078c010f0067eab334` | Both training arms remain closed pending complete extension. |
+| v22 V.4 compute / single authorization | DONE | `docs/v20/AUTHORIZATION.md`; SHA256 `98d71771186e6fa2f23617fd42369a3c94f74738b7b5152c52132e18949578c6` | 8 T4-h per pilot arm; approximately 60 total F1; current quota still required. |
+| v22 V.5 research / AudioGAR / PGSR / Transfer VAE | NOT STARTED | `docs/v22/RESEARCH_v22.md` | Full-text verification and new literature search required. |
+| v22 listening-test protocol | NOT STARTED | `docs/v22/RESEARCH_v22.md` | MUSHRA-like hidden reference/anchor and volunteer time costs. |
+| v22 mandatory matched DFT implementation | NOT STARTED | `docs/v22/DFT_DESIGN.md` | No X; matched capacity, losses, data and T4 budget. |
+| v22 F0.1 FGD | NOT STARTED | `outputs/v16_20261108T162135Z/v21/fgd-f0-preparation-v2/receipt.json`; SHA256 `c0bec7bce6062c0627d32d7dc4fe3f6d9e425c41f39eee92c9db87317e2be4e1` | Unchanged +0.05 / CI >0 / ViSQOL gate. |
+| v22 F0.1 DFT | NOT STARTED | `docs/v22/DFT_DESIGN.md` | Same gate independently; no inherited pass. |
+| v22 F0.2 FGD | NOT STARTED | `outputs/v16_20261108T162135Z/v21/fgd-f0-gate-preparation-v1/receipt.json`; SHA256 `cfdb5e21cf10ecf8672b1b3b3e3b08101554cf4485db0f50ca2a97ee5d5b8ee6` | Real X=C / noise / w=0 checks pending. |
+| v22 F1 stored predicted latents | IN PROGRESS | `docs/v21/BASELINES_TRAIN_DEV.md`; SHA256 `5ac45a9c94fb7a0b100c893790dc0b5325351dce0748e7e5f08b5e5f53a64e5e` | Existing dev inference/latents reused; full train/select pending. |
+| v22 F1 matched training and >=2 seeds | NOT STARTED | `docs/v22/CODEX_PROMPT_v22.md`; SHA256 `f19ab15e09e1cd8cd6db61f2066afcc5c687b7cf72ee8ffabb86b271a5a62766` | Only individually passing arms may proceed. |
+| v22 G-F1 and all 19 degradation types | NOT STARTED | `docs/v22/CODEX_PROMPT_v22.md`; SHA256 `f19ab15e09e1cd8cd6db61f2066afcc5c687b7cf72ee8ffabb86b271a5a62766` | All locked quality and attribute thresholds unchanged. |
+| v22 ablations / low-band / select-only choices / fANOVA | NOT STARTED | `docs/v22/CODEX_PROMPT_v22.md`; SHA256 `f19ab15e09e1cd8cd6db61f2066afcc5c687b7cf72ee8ffabb86b271a5a62766` | Reuse fixed baselines; no dev tuning. |
+| v22 blend frontier Pareto report | NOT STARTED | `docs/v22/PARETO_PROTOCOL.md` | Alpha 0..1 step 0.1; reuse S/X and endpoint seals; no new generation. |
+| v22 metric-validity side track | NOT STARTED | `docs/v22/METRIC_VALIDITY_FINDINGS.md` | CPU reporting from sealed forty-source sensitivity/results only. |
+| v22 V.6 proposal / rubric / optional self-switch | NOT STARTED | `docs/v22/DIRECTION_PROPOSAL.md` | No switch: all seven evidence conditions required first. |
+| v22 F2 preregistration / freeze | NOT STARTED | `docs/v22/PREREG_FGD.md` | Only reached after train-only choices and gates; stop before G4 scoring. |
+| v22 F2 fresh-test latent preparation | NOT STARTED | `docs/v22/CODEX_PROMPT_v22.md`; SHA256 `f19ab15e09e1cd8cd6db61f2066afcc5c687b7cf72ee8ffabb86b271a5a62766` | No scoring or selection; no new test audio; defer until freeze. |
+| v22 operations / state / handoff / watcher / ledger | IN PROGRESS | `outputs/v16_20261108T162135Z/v22/reconcile/2026-11-11T022132.943286+0000/receipt.json`; SHA256 `2ffc359e5ae0ab19a865aedeecc9b25cc6ccb8a82a311823d3c3570116d1baa8` | Watcher 87862 retained; original external awake process untouched; step checkpoints. |
+| v22 final report and cooperative watcher stop | NOT STARTED | `docs/v22/CODEX_PROMPT_v22.md`; SHA256 `f19ab15e09e1cd8cd6db61f2066afcc5c687b7cf72ee8ffabb86b271a5a62766` | Do only at legitimate DONE; soft blockers do not end work. |
+
+## Original owner reconciliation
+
+| Owner | Account | Kernel ID | Status / UTC | Metadata collection |
+|---|---|---|---|---|
+| baseline-score-dev-pilot | sirvesta128 | 144272276 | COMPLETE / 2026-11-10T21:57:59.922687+00:00 | 505 hashes verified |
+| baseline-score-dev1-part1 | mnhcutephoomaique | 144279760 | COMPLETE / 2026-11-11T02:21:39.949026+00:00 | NOT COLLECTED |
+| baseline-score-dev1-part2 | sirvesta128 | 144278474 | COMPLETE / 2026-11-11T01:16:10.764948+00:00 | 3610 hashes verified |
+| baseline-score-dev2-part1 | tietietie | 144279414 | COMPLETE / 2026-11-11T02:21:39.704133+00:00 | NOT COLLECTED |
+| baseline-score-dev2-part2 | lquangnhtt | 144279495 | COMPLETE / 2026-11-11T02:21:40.634533+00:00 | NOT COLLECTED |
+| baseline-score-dev3-part1 | vientaifjs | 144279546 | COMPLETE / 2026-11-11T01:16:13.010734+00:00 | 3055 hashes verified |
+| baseline-score-dev3-part2 | sirvesta128 | 144278362 | COMPLETE / 2026-11-11T01:38:29.312360+00:00 | 3100 hashes verified |
+| baseline-score-dev3-part3 | lquangnhtt | 144279665 | COMPLETE / 2026-11-11T00:39:18.484355+00:00 | 2605 hashes verified |
+| baseline-score-dev4-part1 | aajayagh | 144284402 | RUNNING / 2026-11-11T02:21:40.353439+00:00 | NOT COLLECTED |
+| baseline-score-dev4-part2 | lquangnhtt | 144284519 | RUNNING / 2026-11-11T02:21:45.201910+00:00 | NOT COLLECTED |
+| extension-audio-1 | aajayagh | 144298209 | COMPLETE / 2026-11-11T01:00:10.281394+00:00 | 217 hashes verified |
+| extension-audio-2 | lquangnhtt | 144299062 | COMPLETE / 2026-11-11T01:05:47.605775+00:00 | 217 hashes verified |
+| extension-audio-3 | sirvesta128 | 144298331 | COMPLETE / 2026-11-11T01:03:22.166353+00:00 | 217 hashes verified |
+| extension-audio-4 | mnhcutephoomaique | 144298431 | COMPLETE / 2026-11-11T01:05:47.274058+00:00 | 217 hashes verified |
+| extension-audio-5 | vientaifjs | 144298557 | COMPLETE / 2026-11-11T01:09:26.841443+00:00 | 217 hashes verified |
+| extension-audio-6 | tietietie | 144298663 | COMPLETE / 2026-11-11T01:10:42.721069+00:00 | 217 hashes verified |
+| extension-codec-1 | aajayagh | 144299942 | COMPLETE / 2026-11-11T02:21:43.910224+00:00 | NOT COLLECTED |
+| extension-codec-2 | lquangnhtt | 144301969 | COMPLETE / 2026-11-11T02:21:49.294379+00:00 | NOT COLLECTED |
+| extension-codec-4-capacity-r1 | lquangnhtt | 144305384 | RUNNING / 2026-11-11T02:21:53.050091+00:00 | NOT COLLECTED |
+| extension-codec-5 | vientaifjs | 144301164 | COMPLETE / 2026-11-11T02:21:39.759952+00:00 | NOT COLLECTED |
+| extension-codec-6 | tietietie | 144301619 | COMPLETE / 2026-11-11T02:21:42.194160+00:00 | NOT COLLECTED |
+| extension-render-1-capacity-r1 | lquangnhtt | 144305207 | RUNNING / 2026-11-11T02:21:54.700655+00:00 | NOT COLLECTED |
+| extension-render-2 | lquangnhtt | 144301929 | COMPLETE / 2026-11-11T02:21:57.014306+00:00 | NOT COLLECTED |
+| extension-render-4 | mnhcutephoomaique | 144300631 | COMPLETE / 2026-11-11T02:21:42.936840+00:00 | NOT COLLECTED |
+| extension-render-5 | vientaifjs | 144301044 | COMPLETE / 2026-11-11T02:21:43.191465+00:00 | NOT COLLECTED |
+| extension-render-6 | tietietie | 144301576 | COMPLETE / 2026-11-11T02:21:45.447326+00:00 | NOT COLLECTED |
+
+First unfinished action: collect every terminal extension render/codec and baseline owner without an original metadata receipt, serialized by account; preserve any active collector. Then bind the already-prepared unique extension scorers. Original codec-metadata-export-v2 cancellation is retained. FGD/DFT stay gated.
