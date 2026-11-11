@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T13:37:59.321358+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T13:38:53.686634+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 prepare remaining original train EC owners
-Exact next action: Verify owner-local inputs for each account, submit each unique EC owner once within CPU capacity; finish original audio diagnosis and matched F0 cache binding.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0cdb1035e34278e0fb7bc9e875efdd0e63fae849`.
+Phase/step: v21 bounded collect-json train-ec-p07-v22
+Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b91e6be9b4ec3ed1cea38a160ce5829321ed8ec9`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T133759.321358+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 99.954 GB (99953582080 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T133853.686634+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 99.902 GB (99901542400 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 152 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -18,7 +18,6 @@ All 152 tracked job identities and receipt hashes are in the evidence file; term
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T13:37:47.063289+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-ec-p04-v22-20261110 / 144403361 | 2026-11-11T13:09:12.158485+00:00 | RUNNING / 2026-11-11T13:37:59.661175+00:00 | unknown / 5280s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p07-v22-20261110 / 144398882 | 2026-11-11T12:43:19.443892+00:00 | COMPLETE / 2026-11-11T13:37:58.568901+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-ec-p11-v22-20261110 / 144407934 | 2026-11-11T13:35:26.889169+00:00 | RUNNING / 2026-11-11T13:38:00.119561+00:00 | unknown / 5160s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):

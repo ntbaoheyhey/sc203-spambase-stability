@@ -6653,3 +6653,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:37:59.274414+00:00 — RESULT v22/remaining original EC owners prepared: 1; evidence=outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T133752.969839+0000/receipt.json
 
 2026-11-11T13:37:59.321358+00:00 — STATE HEAD mismatch: prior checkpoint cb4d1806d1f7ddab61799d8a88b165f775eaf043, live 0cdb1035e34278e0fb7bc9e875efdd0e63fae849; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T133759.321358+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-11T13:38:38.112538+00:00 — PRE-STEP v22/full-cache launch binding preparation: authority=v22 sections 2/5b/5e; duplicate check=original prepared executor and current unique audio/EC identities, no full-cache job; account=lquangnhtt CPU/GPU=0. Prepare committed original-owner access and immutable complete-cache inputs only; no download, encoding, score or training.
+
+2026-11-11T13:38:53.652265+00:00 — RESULT R/bounded collect-json train-ec-p07-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T133753.811344+0000/result.json; original remote job retained.
