@@ -393,3 +393,13 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one bounded operation; zero metrics/jobs.
 - Next alternative: inspect transport, retain verified owner-local route, continue independent work.
 - User decision: none for existing private six-account scope.
+
+## 2026-11-11T03:58:55.855064+00:00 — original-owner CUDA probe failed; private transfer alternative
+
+- Item: sirvesta128 synthetic GPU probe did not find nvidia-smi; GPU usability is not established. Phone verification and the platform root cause are unproven.
+- Evidence: `outputs/v16_20261108T162135Z/v20b/bootstrap-extension-cuda-sir/collected/cuda-probe/result.json`; diagnosis and original hashes in `outputs/v16_20261108T162135Z/v22/resume/2026-11-11T035852.249061+0000/receipt.json`.
+- Attempts: one original pre-metric render failure and one synthetic probe; the prepared mnh recovery remains unsubmitted.
+- Next alternative: inspect exact original train-only audio output hashes/sizes, then minimally transfer unchanged private assets to a proven GPU owner if needed. Reuse verified local bytes; no scientific regeneration, public sharing or new HF audio.
+- User decision: none for authorized private transfer within the disk/provenance boundaries; any account verification that ultimately requires the user stays parked.
+
+The two original baseline dev4 collectors disconnected at signed storage GET. Complete files remain. A locally repaired bounded transport resumes only missing metadata under the same account mutex; no remote job or sealed metric is repeated.

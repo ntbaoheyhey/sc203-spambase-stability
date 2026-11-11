@@ -81,3 +81,56 @@ Live-state drift: inherited STATE contained stale RUNNING values despite termina
 | extension-render-6 | tietietie | 144301576 | COMPLETE / 2026-11-11T02:21:45.447326+00:00 | NOT COLLECTED |
 
 First unfinished action: collect every terminal extension render/codec and baseline owner without an original metadata receipt, serialized by account; preserve any active collector. Then bind the already-prepared unique extension scorers. Original codec-metadata-export-v2 cancellation is retained. FGD/DFT stay gated.
+
+## 2026-11-11T03:58:55.855064+00:00 — continuation reconciliation
+
+Latest observed original-owner states below supersede the initial owner table; terminal job status alone is not collection completion. Every completed metadata collection was hash-verified again. No job was resubmitted and no sealed metric was requested. Single v22 authorization remains unchanged.
+
+Evidence: `outputs/v16_20261108T162135Z/v22/resume/2026-11-11T035852.249061+0000/receipt.json` (SHA256 `3177d629a8b2aca6fff073673c6d0338d1c7249e3c7ffa7e9da46d3456b0cb58`).
+
+| Owner | State | Metadata collection | Last status UTC |
+|---|---|---|---|
+| baseline-score-dev-pilot | COMPLETE | DONE / hashes verified | 2026-11-10T21:57:59.922687+00:00 |
+| baseline-score-dev1-part1 | COMPLETE | DONE / hashes verified | 2026-11-11T02:29:37.647438+00:00 |
+| baseline-score-dev1-part2 | COMPLETE | DONE / hashes verified | 2026-11-11T01:16:10.764948+00:00 |
+| baseline-score-dev2-part1 | COMPLETE | DONE / hashes verified | 2026-11-11T02:31:20.749156+00:00 |
+| baseline-score-dev2-part2 | COMPLETE | DONE / hashes verified | 2026-11-11T02:35:57.948768+00:00 |
+| baseline-score-dev3-part1 | COMPLETE | DONE / hashes verified | 2026-11-11T01:16:13.010734+00:00 |
+| baseline-score-dev3-part2 | COMPLETE | DONE / hashes verified | 2026-11-11T01:38:29.312360+00:00 |
+| baseline-score-dev3-part3 | COMPLETE | DONE / hashes verified | 2026-11-11T00:39:18.484355+00:00 |
+| baseline-score-dev4-part1 | COMPLETE | IN PROGRESS | 2026-11-11T03:57:42.771677+00:00 |
+| baseline-score-dev4-part2 | COMPLETE | IN PROGRESS | 2026-11-11T03:58:04.519567+00:00 |
+| bootstrap-extension-cuda-sir | ERROR | DONE / hashes verified | 2026-11-11T03:51:58.571700+00:00 |
+| extension-audio-1 | COMPLETE | DONE / hashes verified | 2026-11-11T01:00:10.281394+00:00 |
+| extension-audio-2 | COMPLETE | DONE / hashes verified | 2026-11-11T01:05:47.605775+00:00 |
+| extension-audio-3 | COMPLETE | DONE / hashes verified | 2026-11-11T01:03:22.166353+00:00 |
+| extension-audio-4 | COMPLETE | DONE / hashes verified | 2026-11-11T01:05:47.274058+00:00 |
+| extension-audio-5 | COMPLETE | DONE / hashes verified | 2026-11-11T01:09:26.841443+00:00 |
+| extension-audio-6 | COMPLETE | DONE / hashes verified | 2026-11-11T01:10:42.721069+00:00 |
+| extension-codec-1 | COMPLETE | DONE / hashes verified | 2026-11-11T02:25:07.395815+00:00 |
+| extension-codec-2 | COMPLETE | DONE / hashes verified | 2026-11-11T02:25:10.516438+00:00 |
+| extension-codec-3 | COMPLETE | DONE / hashes verified | 2026-11-11T03:49:58.493106+00:00 |
+| extension-codec-4 | REJECTED_NO_JOB | NOT STARTED | 2026-11-11T01:20:44.636277+00:00 |
+| extension-codec-4-capacity-r1 | COMPLETE | DONE / hashes verified | 2026-11-11T03:10:27.077962+00:00 |
+| extension-codec-5 | COMPLETE | DONE / hashes verified | 2026-11-11T02:25:08.005035+00:00 |
+| extension-codec-6 | COMPLETE | DONE / hashes verified | 2026-11-11T02:25:07.112145+00:00 |
+| extension-render-1 | REJECTED_NO_JOB | NOT STARTED | 2026-11-11T01:06:10.475751+00:00 |
+| extension-render-1-capacity-r1 | COMPLETE | DONE / hashes verified | 2026-11-11T02:28:03.639690+00:00 |
+| extension-render-2 | COMPLETE | DONE / hashes verified | 2026-11-11T02:31:51.535834+00:00 |
+| extension-render-3 | ERROR | DONE / hashes verified | 2026-11-11T02:49:58.294077+00:00 |
+| extension-render-3-cuda-r1 | PREPARED_NOT_SUBMITTED | NOT STARTED | unknown |
+| extension-render-4 | COMPLETE | DONE / hashes verified | 2026-11-11T02:25:10.634860+00:00 |
+| extension-render-5 | COMPLETE | DONE / hashes verified | 2026-11-11T02:26:56.600843+00:00 |
+| extension-render-6 | COMPLETE | DONE / hashes verified | 2026-11-11T02:26:58.595886+00:00 |
+| extension-score-1-1 | RUNNING | IN PROGRESS | 2026-11-11T03:57:49.329061+00:00 |
+| extension-score-1-2 | RUNNING | IN PROGRESS | 2026-11-11T03:57:49.840576+00:00 |
+| extension-score-2-1 | RUNNING | IN PROGRESS | 2026-11-11T03:58:04.532640+00:00 |
+| extension-score-2-2 | RUNNING | IN PROGRESS | 2026-11-11T03:58:05.643862+00:00 |
+| extension-score-4-1 | SUBMITTED_NOT_POLLED | IN PROGRESS | unknown |
+| extension-score-4-2 | SUBMITTED_NOT_POLLED | IN PROGRESS | unknown |
+| extension-score-5-1 | RUNNING | IN PROGRESS | 2026-11-11T03:55:00.257418+00:00 |
+| extension-score-5-2 | RUNNING | IN PROGRESS | 2026-11-11T03:55:02.064608+00:00 |
+| extension-score-6-1 | RUNNING | IN PROGRESS | 2026-11-11T03:55:04.195040+00:00 |
+| extension-score-6-2 | RUNNING | IN PROGRESS | 2026-11-11T03:55:06.325097+00:00 |
+
+Phase R combined analysis and F0/F1/F2 are still unopened. Both private score-4 owners now have distinct original submission receipts. Prior dispatcher remains the sole submission controller for its pass; preserve any remaining local process.
