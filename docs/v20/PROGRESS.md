@@ -4587,3 +4587,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T04:40:25.449572+00:00 — RESULT R/bounded poll extension-score-4-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T044019.102350+0000/result.json; original remote job retained.
 
 2026-11-11T04:40:25.838773+00:00 — RESULT R/bounded poll extension-score-6-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T044022.944375+0000/result.json; original remote job retained.
+
+2026-11-11T04:43:23.952703+00:00 — PRE-STEP v22/R private render recovery binding: authority=AUTHORIZATION.md v22 pre-metric remedies/private provisioning; duplicate check=original render ERROR with zero completed clips, prior cuda-r1 never submitted, original audio/codec COMPLETE retained; account=mnhcutephoomaique prospective/GPU=0. Only replace inaccessible mounts with verified byte-identical private copies; scientific payload unchanged.
+
+2026-11-11T04:43:24.023835+00:00 — RESULT v22/R private recovery prepared: exact numerical payload retained; previous unsubmitted candidate preserved; evidence=outputs/v16_20261108T162135Z/v22/extension-render-3-private-recovery-v2/plan.json

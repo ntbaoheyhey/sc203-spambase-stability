@@ -1,0 +1,84 @@
+{
+  "utc": "2026-11-11T04:43:24.023418+00:00",
+  "status": "PREPARED_PRIVATE_MOUNT_RECOVERY_NOT_SUBMITTED",
+  "jobs": [
+    {
+      "account": "mnhcutephoomaique",
+      "folder": "outputs/v16_20261108T162135Z/v20b/extension-render-3-private-r1",
+      "source_refs": [],
+      "dataset": "lquangnhtt/sc203-frozen-assets-20261106",
+      "asset_mapping": "outputs/v16_20261108T162135Z/v22/extension-render-3-private-recovery-v2/asset-mapping.json",
+      "dataset_evidence": {
+        "path": "outputs/v5_panel_20261106T025157Z/accounts/lquangnhtt/sc203-frozen-assets-20261106/verified.json",
+        "sha256": "7d24bee12f426d446abb42ec2ecb637aa9aae44178cf9d12e13f28e0445e6fd6"
+      },
+      "audio_result": {
+        "path": "outputs/v16_20261108T162135Z/v20b/extension-audio-3/collected/prepared-audio/result.json",
+        "sha256": "5d82fbf6c4a5fa9185a48c0926dc1895bc8ca686eacd6b7551ec4c42bae99e68"
+      },
+      "source_ids": [
+        "951321",
+        "1293731",
+        "1628518",
+        "1802972",
+        "1832183",
+        "1292118",
+        "1986938",
+        "1434555",
+        "1451445",
+        "1777562"
+      ],
+      "spec_sha256": "1690a09161873839c954a7698f464f9aa2ecf46cd762421fdae1640ee9e934a6",
+      "mode": "gpu",
+      "required_bootstrap": {
+        "path": "outputs/v16_20261108T162135Z/v20b/bootstrap-cache-v2-mnh/collected/offline-bootstrap/result.json",
+        "sha256": "3e0a39c0251fd7a3e98acb153fb21f74a276a57e82a11e5f53936d9948caf6ce"
+      },
+      "failed_original": {
+        "path": "outputs/v16_20261108T162135Z/v22/extension-render-3-cuda-recovery-v1/diagnosis.json",
+        "sha256": "35d1f31cb4e6076517a713d290d76e0084bb58f56207480e78c4e432c6c057cc"
+      },
+      "private_audio_copy": {
+        "path": "outputs/v16_20261108T162135Z/v22/render3-private-transfer-v1/verified.json",
+        "sha256": "a64c552400307b6ffd7cd2dfa838440be5448227dc39418820360f122d2e9205"
+      }
+    }
+  ],
+  "original_diagnosis": {
+    "path": "outputs/v16_20261108T162135Z/v22/extension-render-3-cuda-recovery-v1/diagnosis.json",
+    "sha256": "35d1f31cb4e6076517a713d290d76e0084bb58f56207480e78c4e432c6c057cc"
+  },
+  "prior_unsubmitted_plan": {
+    "path": "outputs/v16_20261108T162135Z/v22/extension-render-3-cuda-recovery-v1/plan.json",
+    "sha256": "cb0c583190ffad184971ca824c92a99eae92cadbf152fda6d9e38e9d61450acc"
+  },
+  "private_audio_copy": {
+    "path": "outputs/v16_20261108T162135Z/v22/render3-private-transfer-v1/verified.json",
+    "sha256": "a64c552400307b6ffd7cd2dfa838440be5448227dc39418820360f122d2e9205"
+  },
+  "original_audio_result": {
+    "path": "outputs/v16_20261108T162135Z/v20b/extension-audio-3/collected/prepared-audio/result.json",
+    "sha256": "5d82fbf6c4a5fa9185a48c0926dc1895bc8ca686eacd6b7551ec4c42bae99e68"
+  },
+  "unchanged_payload_sha256": "449e158f9ea1a64ecd272a8c37dc055b67a12892dc9f7697e97731d99b535245",
+  "new_payload_sha256": "449e158f9ea1a64ecd272a8c37dc055b67a12892dc9f7697e97731d99b535245",
+  "numerical_worker_hashes": {
+    "extension_render_worker.py": "756ddb04420880395a366696d4f34c54df3bffeed9623193f231e212bb25851b",
+    "test_extension_render.py": "47b60c8e4b76efc71def86d48aab8d04b0cc92940080574f3e1d1c65e25496e0",
+    "ablation_generate.py": "df6020094911665250154694ba5cf2d531d0cb013b35f7efd4b1c3b277df7c74",
+    "generation_worker.py": "5c9e9eb9f050a143849b0acc52d5bc08517b186060f5fc563a7946f376635cdc",
+    "codec_generate.py": "12b52e361738d8b431f9c50c4ef0cfc65e43968d00c8bd6a31a6896fc807a6e0",
+    "codec_ms_cpu.py": "3c0b4ca73f6c86f3c71d16aa80b4cd36f399e196e6aa0e112186247561d79006",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "extension-manifest.json": "a4f967c01bc57441e0527032d59a5c4b8d6177c022ac11d3bb9b95ef6c298595",
+    "model.py": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "utils.py": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac",
+    "configs/tangoflux_config.yaml": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884"
+  },
+  "only_change": "Dataset mounts: use previously successful pinned lquangnhtt model/wheel datasets and recipient-owned original-byte audio copy; no kernel source dependency.",
+  "infrastructure_recoveries_submitted": 0,
+  "metric_calls": 0,
+  "gpu_hours": 0
+}
