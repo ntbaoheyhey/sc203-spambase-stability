@@ -1,17 +1,18 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T00:20:44.814764+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 prepare ablation-metadata-export-1-3
-Exact next action: Submit the unique owner-local CPU metadata transfer once; preserve all original scientific jobs and collect its archive only after terminal verification.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0aafeb224308c3fe032048f44ece865bad049989`.
+Updated UTC: 2026-11-11T00:21:05.983136+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R submit ablation-metadata-export-1-3
+Exact next action: Collect the original ablation metadata exports once terminal; submit the remaining prepared codec part4 metadata transport and preserve all scientific owners.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `97675c06572f8d00c2672ff40a6ab09ba1bb3b0a`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T002044.814764+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 148.218 GB (148217864192 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T002105.983136+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 148.217 GB (148216700928 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 60 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 61 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | aajayagh | aajayagh/sc203-v20-ablation-metadata-export-1-2-20261110 / 144291880 | 2026-11-11T00:09:36.236721+00:00 | RUNNING / 2026-11-11T00:16:22.536924+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| tietietie | tietietie/sc203-v20-ablation-metadata-export-1-3-20261110 / 144293556 | 2026-11-11T00:21:02.154875+00:00 | NOT_YET_POLLED / 2026-11-11T00:21:02.154875+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-ablation-score-1-2-20261110 / 144264176 | 2026-11-10T20:20:46.813020+00:00 | COMPLETE / 2026-11-11T00:05:22.993283+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-ablation-score-1-3-20261110 / 144264908 | 2026-11-10T20:25:31.342325+00:00 | COMPLETE / 2026-11-11T00:17:05.037843+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-baseline-score-dev1-part1-20261110 / 144279760 | 2026-11-10T22:34:33.443441+00:00 | RUNNING / 2026-11-11T00:17:06.323167+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
