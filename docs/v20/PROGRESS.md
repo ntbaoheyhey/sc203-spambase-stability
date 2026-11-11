@@ -6273,3 +6273,19 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:07:23.812657+00:00 — RESULT R/submit train-ec-p03-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T120718.883634+0000/result.json; no retry.
 
 2026-11-11T12:07:41.854687+00:00 — RESULT R/bounded collect-json train-audio-p20-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T120208.751425+0000/result.json; original remote job retained.
+
+2026-11-11T12:09:36.177342+00:00 — PRE-STEP v22/native train recovery preparation: authority=v22 5c diagnosed one-recovery rule, amendment-2 and fix-1; duplicate check=p04 ERROR/zero complete samples, p11/p17 never submitted, absent new owner names; account=lquangnhtt CPU/GPU=0. Preserve original attempts and pins. ERROR-owner mount was rejected; the recovery repeats only pinned pure-train shard retrieval inside Kaggle under the same ownership, never model/metric work. No Mac transfer. Recreated first-seen X must match its original receipt byte-for-byte.
+
+2026-11-11T12:09:37.290098+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T120716.971787+0000/aajayagh-access.json and original source identities/receipts; account=aajayagh, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T12:09:38.374088+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T120716.971787+0000/vientaifjs-access.json and original source identities/receipts; account=vientaifjs, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T12:09:39.501889+00:00 — PRE-STEP R/submit train-ec-p05-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-ec-p05-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T12:09:44.294853+00:00 — RESULT R/submit train-ec-p05-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T120939.502076+0000/result.json; no retry.
+
+2026-11-11T12:09:45.450707+00:00 — RESULT v22/native train owners prepared: p04 recovery 28 tests; p11/p17 33 tests each; inherited first-seen X verification mandatory; evidence=outputs/v16_20261108T162135Z/v22/native-train-jobs-v2/receipt.json
+
+2026-11-11T12:09:46.739576+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T120937.290319+0000/result.json
+
+2026-11-11T12:09:48.810148+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T120938.374374+0000/result.json
