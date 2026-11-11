@@ -7509,3 +7509,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:37:44.766907+00:00 — PRE-STEP v23/local native-I/O checkpoint repair: authority=v23 D-0/5b and fix-1; duplicate check=existing immutable bundle and inherited staged index, no original collector active; account=none/quota=0 GPU. Preserve every staged blob; no preparation rerun, test, audio or remote job.
 
 2026-11-11T19:37:47.006790+00:00 — RESULT v23/local checkpoint repaired without rewriting pinned bytes; evidence=outputs/v16_20261108T162135Z/v23/checkpoint-recovery/2026-11-11T193744.766543+0000/receipt.json
+
+2026-11-11T19:38:30.909386+00:00 — PRE-STEP v23/poll: authority=v23 D-0, W.1-W.6 and 5b/5e; duplicate check=committed original identities and saved terminal receipts; account=lquangnhtt CPU observations only/quota=0 GPU. Preserve original jobs, all seals and inherited code; no resubmission, scoring or audio transfer.
+
+2026-11-11T19:40:01.854693+00:00 — RESULT v23/poll: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-cpu-r1-v22", "RUNNING"], ["f0-sampler-v23", "COMPLETE"], ["blend-dev-source-03-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v23/original-continuation/2026-11-11T193830.909098+0000/receipt.json
