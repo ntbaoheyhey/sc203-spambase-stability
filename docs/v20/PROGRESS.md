@@ -7585,3 +7585,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:18:51.223149+00:00 — PRE-STEP R/submit f0-cache-check-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-cache-check-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T20:18:55.461199+00:00 — RESULT R/submit f0-cache-check-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T201851.223386+0000/result.json; no retry.
+
+2026-11-11T20:19:50.170140+00:00 — PRE-STEP v22/local collector transport yield: authority=fix-1 local tooling repair and v22 section 5e; duplicate check=one exact local read-only child, no metadata receipt, original remote blend COMPLETE; account=lquangnhtt, GPU=0. Operational deviation: SIGINT only this local transfer to preserve received files and release the blocked account lock. No remote cancel, resubmit, metric, or signal to collector 13589/watcher/caffeinate.
+
+2026-11-11T20:19:50.201928+00:00 — RESULT R/bounded collect-json blend-dev-source-03-v22: PARKED_OBSERVER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T190238.257801+0000/result.json; original remote job retained.
+
+2026-11-11T20:20:01.038267+00:00 — RESULT v23/W.1 selected summaries: PASS_EXACT_ORIGINAL_F0_SAMPLER_REPLAY; evidence=outputs/v16_20261108T162135Z/v23/sampler-summary-collection/2026-11-11T195221.375101+0000/receipt.json
+
+2026-11-11T20:20:05.752947+00:00 — RESULT v23/W.2 diagnostics: ORIGINAL_DATASET_DIAGNOSTICS_COLLECTED; evidence=outputs/v16_20261108T162135Z/v23/dataset-diagnostics/2026-11-11T195904.916937+0000/receipt.json
