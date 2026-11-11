@@ -7441,3 +7441,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:47:51.471142+00:00 — PRE-STEP v22/original CPU owner status: authority=v22 5b/5e; duplicate check=committed original identities, terminal owners skipped; account=lquangnhtt/GPU=0. Serialized read-only polls, no resubmission, metrics or model calls.
 
 2026-11-11T18:47:59.291958+00:00 — RESULT v22/original CPU owner status: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-cpu-r1-v22", "RUNNING"], ["blend-dev-source-03-v22", "RUNNING"], ["f0-eval-cpu-check-v22", "COMPLETE"]]; evidence=outputs/v16_20261108T162135Z/v22/cpu-active-observations/2026-11-11T184751.470068+0000/receipt.json
+
+2026-11-11T18:48:53.263689+00:00 — PRE-STEP v22/D-0 native evaluation continuation: authority=v22 D-0,2,5b,5e; duplicate check=complete reconciliation table, committed original CPU identities and saved receipts; account=none/GPU=0. Preserve unfinished native-I/O helpers and all sealed science; no submission, model, audio download or metric replay.
+
+2026-11-11T18:48:53.539264+00:00 — RESULT v22/D-0 native evaluation continuation reconciled; evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T184853.262837+0000/receipt.json

@@ -2277,3 +2277,44 @@ Evidence: `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T183903.79
 | v22 CPU final-evaluation compatibility | DONE (106 LOCAL TESTS; REMOTE CERTIFICATION NOT SUBMITTED) | `outputs/v16_20261108T162135Z/v22/cpu-f0-evaluation-preparation-v1/receipt.json` |
 
 Next: first-submit prepared CPU evaluator certification, monitor original F0/Pareto owners, then bind evaluation only to complete checkpoints and measured session feasibility.
+
+## 2026-11-11T18:48:53.532424+00:00 — original CPU and native-I/O continuation reconciled
+
+Evidence: `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T184853.262837+0000/receipt.json`, SHA256 `2e2862a385d0803b5f371036397ce7f9e2256cc42596fa9a53aa66343af33e87`. Existing submissions and the single authorization retained.
+
+| Item | State | Evidence (hashes in receipt) |
+|---|---|---|
+| v21 onboarding, metadata/model hashes and original collector | DONE | `docs/v21/ONBOARDING_CHECK.md` |
+| v21 authorizations, amendments, fix-1/fix-3 and 5b-5e | DONE | `docs/v20/AUTHORIZATION.md` |
+| v21 forty-source analysis; original extension and baseline collections | DONE | `docs/v22/PHASE_R_FINAL.md` |
+| v21 extension registration and source ownership | DONE | `docs/v21/PHASE_R_EXTENSION.md` |
+| v21 novelty, alternatives, red team, adapter/runtime contracts | DONE | `docs/v21/FGD_DESIGN.md` |
+| v21/v22 570/64/32 train manifests and pinned LFS provenance | DONE | `outputs/v16_20261108T162135Z/v21/fgd-data-v2/audit.json` |
+| v21 M1/B1-0 fixed train-dev baseline report | DONE | `docs/v21/BASELINES_TRAIN_DEV.md` |
+| v21 report skeleton, related work and sealed figures | DONE | `docs/v21/REPORT_v21.md` |
+| Private SC203 group sharing | IN PROGRESS (PARKED) | `docs/v21/BLOCKED.md` |
+| v22 R.1-R.4: full 100-source audit, H1-H4, codec branch and report | DONE | `docs/v22/PHASE_R_FINAL.md` |
+| v22 V.4 single direction authorization and compute rules | DONE | `docs/v20/AUTHORIZATION.md` |
+| v22 V.5 literature, novelty, DFT red-team and listening protocol | DONE | `docs/v22/RESEARCH_v22.md` |
+| v22 metric validity from original sealed results | DONE | `docs/v22/METRIC_VALIDITY_FINDINGS.md` |
+| v22 matched DFT, worker and evaluation contracts | DONE (PREPARATION) | `docs/v22/DFT_DESIGN.md` |
+| v22 common sigma; 570-source original train/EC cache | DONE | `outputs/v16_20261108T162135Z/v20b/full-cache-r1-v22/collected-summary/full-train-cache-owner/result.json` |
+| v22 matched budgets and immutable F0 launch binding | DONE | `outputs/v16_20261108T162135Z/v22/paired-f0-launch-binding-v2/receipt.json` |
+| v22 F0.1 FGD; F0.1 DFT; F0.2 FGD quality | IN PROGRESS (ORIGINAL CPU RECOVERIES SUBMITTED; NO QUALITY RESULT) | `docs/v22/DFT_DESIGN.md` |
+| v22 F1 predicted latents | IN PROGRESS (DEV EXISTS) | `docs/v21/BASELINES_TRAIN_DEV.md` |
+| v22 F1 matched training, seeds and G-F1/19 types | NOT STARTED | `docs/v22/DIRECTION_PROPOSAL.md` |
+| v22 ablations, low-band/select-only choices and fANOVA | NOT STARTED | `docs/v22/PARETO_PROTOCOL.md` |
+| v22 blend frontier | IN PROGRESS (THIRD OWNER SUBMITTED) | `docs/v22/PARETO_PROTOCOL.md` |
+| v22 V.6 direction proposal | DONE (NO SWITCH; EMPIRICAL EVIDENCE PENDING) | `docs/v22/DIRECTION_PROPOSAL.md` |
+| v22 F2 preregistration/freeze and permitted latent preparation | NOT STARTED | `docs/v22/DIRECTION_PROPOSAL.md` |
+| v22 state/handoff/watcher/accounting operations | IN PROGRESS | `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T163529.741579+0000/receipt.json` |
+| v22 final report/cooperative watcher stop | NOT STARTED | `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T163529.741579+0000/receipt.json` |
+| v22 CPU timing and whole-source plan | DONE (PREPARATION; FINAL BINDINGS PENDING) | `outputs/v16_20261108T162135Z/v22/f0-evaluation-transport-preparation-v1/receipt.json` |
+| v22 final-checkpoint transport runtime certification | DONE (ORIGINAL RECOVERY: 98 TESTS PASS) | `outputs/v16_20261108T162135Z/v20b/f0-eval-check-r1-v22/collected/f0-eval-transport-bootstrap/result.json` |
+| v22 matched CPU training profile | DONE (ORIGINAL COMPLETE; COLLECTED) | `outputs/v16_20261108T162135Z/v22/f0-cuda-diagnosis-cpu-profile-v1/receipt.json` |
+| v22 CPU execution contracts | DONE (ORIGINAL 16 TESTS PASS) | `outputs/v16_20261108T162135Z/v20b/f0-cpu-check-v22/collected/cpu-f0-contracts/result.json` |
+| v22 matched CPU recovery binding and private preflight | DONE (ORIGINAL CPU RECOVERIES SUBMITTED) | `outputs/v16_20261108T162135Z/v22/cpu-f0-launch-binding-v1/receipt.json` |
+| v22 CPU final-evaluation compatibility | IN PROGRESS (ORIGINAL REMOTE CERTIFICATION SUBMITTED) | `outputs/v16_20261108T162135Z/v22/cpu-f0-evaluation-preparation-v1/receipt.json` |
+| v22 native-dev provenance and I/O profile | IN PROGRESS (INHERITED PREPARATION) | `outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T184853.262837+0000/receipt.json` |
+
+Next: collect the original CPU evaluator certificate once, finish the inherited native input profile, and bind scientific evaluation only to complete final checkpoints.
