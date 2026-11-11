@@ -6555,3 +6555,17 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:04:00.092403+00:00 — RESULT R/bounded collect-json train-ec-p12-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T130249.147205+0000/result.json; original remote job retained.
 
 2026-11-11T13:04:04.619118+00:00 — RESULT R/bounded collect-json train-ec-p06-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T130247.938609+0000/result.json; original remote job retained.
+
+2026-11-11T13:06:11.392655+00:00 — PRE-STEP R/bounded collect-json train-audio-p11-mono-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T13:06:12.602106+00:00 — PRE-STEP R/bounded collect-json train-ec-p08-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T13:06:13.824680+00:00 — PRE-STEP R/bounded collect-json train-ec-p16-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T13:06:44.604882+00:00 — PRE-STEP v22/native-mono clean EC owners: authority=v22 F0, fix-1 and section 5e; duplicate check=original COMPLETE collections and no existing EC owner for partitions 4/11/17; accounts=original audio owners/CPU/GPU=0. Preserve the frozen encoder and all audio/model pins, extend only the already-verified native-mono adapter and its contracts. Encode each source once; no download or metric.
+
+2026-11-11T13:06:49.490943+00:00 — RESULT v22/remaining original EC owners prepared: 1; evidence=outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T130644.604607+0000/receipt.json
+
+2026-11-11T13:07:03.971653+00:00 — RESULT R/bounded collect-json train-ec-p08-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T130612.601668+0000/result.json; original remote job retained.
+
+2026-11-11T13:07:14.286785+00:00 — RESULT R/bounded collect-json train-ec-p16-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T130613.824292+0000/result.json; original remote job retained.
