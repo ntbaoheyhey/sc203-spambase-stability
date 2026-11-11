@@ -4057,3 +4057,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:50:03.369043+00:00 — RESULT R/bounded collect-json extension-render-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T024956.767982+0000/result.json; original remote job retained.
 
 2026-11-11T02:50:11.198724+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T024957.893526+0000/result.json
+
+2026-11-11T02:50:18.567362+00:00 — PRE-STEP v22/R bind extension-score-6-2: authority=AUTHORIZATION.md v22 Phase R; duplicate check=committed 12-owner source plan, original full collection hashes, absent bundle/intent; account=tietietie, CPU/GPU=0. Same metric implementation/runtime; no scoring during packaging.
+
+2026-11-11T02:50:18.612630+00:00 — RESULT v22/R bound extension-score-6-2 with original input hashes and sealed metadata export; evidence=outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-6-2/distribution.json
