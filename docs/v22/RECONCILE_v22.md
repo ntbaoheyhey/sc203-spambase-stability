@@ -1513,3 +1513,11 @@ Latest table supersedes earlier operational statuses. Evidence: `outputs/v16_202
 | Shared F0 sigma calibration | DONE | `outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/sigma.json`; `310d72108147e727d8630c641bb13df3566356331ea0f1d5403dd3c5b6d6bee0` | Reuse original committed result. |
 | Original binary metadata certification | DONE | `outputs/v16_20261108T162135Z/v20b/binary-evidence-v22/summary-collection.json`; `df1c03d71467eba2f81f320bf51481b5b3d38deb7c92945cdf2f8b7bf53ee9f9` | Reuse original committed result. |
 | Paired FGD/DFT pinned execution contracts | DONE | `outputs/v16_20261108T162135Z/v20b/bootstrap-dft-execution-v22/collected/dft-execution-bootstrap/result.json`; `9a643bda0d30e2c40036499174281f0314ecc92b914e9068fc25e82d27128a9f` | Reuse original committed result. |
+
+## 2026-11-11T10:46:54.857783+00:00 — original train cache and first clean EC owner
+
+| Item | State | Evidence |
+|---|---|---|
+| Partition 21 original train audio | DONE | `outputs/v16_20261108T162135Z/v20b/train-audio-p21-v22/collected/train-audio/result.json`; SHA256 `9ce68cb376f683a7215cf78fb7075feb0ce314244a60e19846bee92fc8002e04`; eight sources, 56 variants, committed collection verified |
+| Full 570-source train audio/EC cache | IN PROGRESS | Frozen layout unchanged; first CPU EC owner prepared with eleven passing synthetic tests |
+| F0 training and scientific gates | NOT STARTED | Full cache and matched measured device feasibility still required |

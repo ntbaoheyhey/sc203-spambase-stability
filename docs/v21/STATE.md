@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T10:46:13.427770+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 R submit blend-dev-source-01-v22
-Exact next action: Monitor the sole blend owner; bind and submit frozen clean-EC for original train partition 21, then continue full train-cache preparation and matched device profiling.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ff9166f0b7346c764bf7e84c8897eaa95f7c1ee2`.
+Updated UTC: 2026-11-11T10:46:54.898857+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 prepare original train clean latent owner
+Exact next action: Verify and submit the sole partition-21 EC CPU owner; monitor original blend; prepare remaining unique train partitions and matched GPU profile.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f27758ca1f1a9fd4a6268ab2f61625a86b7d7686`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T104613.427770+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.496 GB (105495982080 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T104654.898857+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.498 GB (105498378240 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 107 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

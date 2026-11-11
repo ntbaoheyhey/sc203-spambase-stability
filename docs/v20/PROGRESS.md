@@ -5885,3 +5885,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:46:07.195869+00:00 — PRE-STEP R/submit blend-dev-source-01-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-dev-source-01-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T10:46:13.391224+00:00 — RESULT R/submit blend-dev-source-01-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T104607.196081+0000/result.json; no retry.
+
+2026-11-11T10:46:54.830615+00:00 — PRE-STEP v22/bind frozen CPU EC partition 21: authority=v22 F0 and section 5e; duplicate check=original COMPLETE audio/collection with unique eight sources, absent EC owner, immutable 570-source manifest preserved; account=lquangnhtt/CPU/GPU=0. Reuse certified clean-cache module and mounted hashes, no new audio or scientific metrics. Conservative session bound from existing CPU encode-plus-decode timing, without rerunning it.
+
+2026-11-11T10:46:54.865433+00:00 — RESULT v22/frozen CPU EC owner prepared; original train audio collection verified, eleven tests PASS; evidence=outputs/v16_20261108T162135Z/v22/train-ec-part21-preparation-v1/receipt.json
