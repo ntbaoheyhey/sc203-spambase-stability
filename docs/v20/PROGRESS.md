@@ -7359,3 +7359,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:13:06.936013+00:00 — PRE-STEP R/submit f0-cpu-check-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-cpu-check-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T18:13:11.511820+00:00 — RESULT R/submit f0-cpu-check-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T181306.936216+0000/result.json; no retry.
+
+2026-11-11T18:13:46.026103+00:00 — PRE-STEP v22/original CPU continuation logs: authority=v22 5b/5e; duplicate check=original committed CPU profile and third Pareto identities, no submission or scoring; account=lquangnhtt/GPU=0. Bounded read-only log streams serialized on the account.
+
+2026-11-11T18:14:19.186356+00:00 — RESULT v22/original CPU continuation logs retained; evidence=outputs/v16_20261108T162135Z/v22/cpu-continuation-observations/2026-11-11T181346.025517+0000/receipt.json
