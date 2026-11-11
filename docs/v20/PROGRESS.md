@@ -7113,3 +7113,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T16:39:07.352737+00:00 — PRE-STEP v22/F0 private access preparation: authority=v22 sections 2/V.4, existing private SC203 input reuse and fix-1; duplicate check=two committed immutable arms with no submission intent, identical 43 original mounts; account=none/GPU=0. Validate the prepared local summary-path repair against original collection formats before a read-only recipient check; unchanged hash/listing checks and no scientific worker edits.
 
 2026-11-11T16:39:11.989868+00:00 — RESULT v22/F0 private access plan: 15310 original file hashes and six path boundaries PASS; evidence=outputs/v16_20261108T162135Z/v22/paired-f0-private-access-v1/receipt.json
+
+2026-11-11T16:42:30.810890+00:00 — STATE HEAD mismatch: prior checkpoint a8112cf493d5893021693531c2d00cc8fe602f4d, live 0957a8b69e9150a1dcc540a2317edcd6d673a28e; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T164230.810890+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
