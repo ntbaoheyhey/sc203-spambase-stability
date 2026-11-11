@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T13:47:58.587646+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 observe active original cache owners
-Exact next action: Finish original audio/EC collections and the diagnosed owner-bound I/O recovery; bind matched F0 only after full cache and budget verification.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f7cb3a9ac74ab1815a2bd8aed85faf4609bb0f1a`.
+Updated UTC: 2026-11-11T13:48:35.507939+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v22 diagnose local blend collector configuration
+Exact next action: Resume missing owned blend metadata with the explicit SC203 environment; retain all prior downloaded files and original seals.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `81934cc62881656f767c3cc98718353b772f4875`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T134758.587646+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 99.398 GB (99397672960 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T134835.507939+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 99.379 GB (99379245056 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 153 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
