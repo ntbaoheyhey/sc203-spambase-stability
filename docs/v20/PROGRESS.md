@@ -7231,3 +7231,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T17:30:18.445891+00:00 — PRE-STEP v22/F0 final-transport runtime certification preparation: authority=v22 sections 2/5b/5e; duplicate check=original CPU profile collected, inherited 98-test package committed, no runtime-certification owner or registry identity; account=lquangnhtt/CPU/GPU=0. Reuse the exact prepared code and original private offline dataset. Synthetic contracts only; no model loading, real audio, training, or metric request.
 
 2026-11-11T17:30:18.490665+00:00 — RESULT v22/F0 runtime certification prepared: exact inherited 98-test package, original owner/private datasets; evidence=outputs/v16_20261108T162135Z/v22/f0-evaluation-runtime-v1/receipt.json
+
+2026-11-11T17:31:05.958207+00:00 — PRE-STEP R/submit f0-eval-check-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-eval-check-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T17:31:12.701243+00:00 — RESULT R/submit f0-eval-check-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T173105.958390+0000/result.json; no retry.
