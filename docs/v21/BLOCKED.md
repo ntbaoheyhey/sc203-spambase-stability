@@ -297,3 +297,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: original refused request retained; alternative not submitted.
 - Next alternative: use lquangnhtt after recipient input/model verification and fresh session/quota checks; identical scientific files and source support.
 - User decision: none within fix-3; no integrity or scientific gate waived.
+
+## 2026-11-11T01:53:25.880780+00:00 — SC203 group operation parked
+
+- Item: inventory aajayagh.
+- Evidence: `outputs/v16_20261108T162135Z/v21/sc203-group/v2-inventory-aajayagh-2026-11-11T015321.023529+0000/result.json`.
+- Attempts: one audited operation; no automatic remote retry.
+- Next alternative: inspect endpoint capability or current policy; continue independent SC203 work.
+- User decision: none until the diagnosed platform limitation is established.
