@@ -3041,3 +3041,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:18:12.579472+00:00 — RESULT R/bounded poll baseline-score-dev4-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T001811.204816+0000/result.json; original remote job retained.
 
 2026-11-11T00:18:15.731878+00:00 — RESULT R/submit codec-metadata-part3-v3: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T001810.103477+0000/result.json; no retry.
+
+2026-11-11T00:18:21.094902+00:00 — RESULT R/original metadata inventory ablation-score-1-3: PINNED_ORIGINAL_METADATA_INVENTORY; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/sources/ablation-score-1-3/receipt.json
