@@ -5629,3 +5629,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:30:32.741298+00:00 — PRE-STEP v22/prepare expanded-mount certification: authority=v22 private asset transport and section 5e; duplicate check=original created dataset version 1 and private owner listing, new CPU owner absent, no scientific blend owner; account=lquangnhtt, CPU only/GPU=0. API pagination hit 429 and is parked, with no retry. Prepare owner-local mounted-byte verification after cooldown; preserve archive and all failed readbacks.
 
 2026-11-11T08:30:51.866858+00:00 — RESULT v22/expanded staging prepared: six tests and complete local hash reuse PASS; evidence=outputs/v16_20261108T162135Z/v22/expanded-metadata-preparation-v1/receipt.json
+
+2026-11-11T08:32:17.638664+00:00 — PRE-STEP R/bounded poll extension-score-3-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T08:32:21.205594+00:00 — RESULT R/bounded poll extension-score-3-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T083217.638325+0000/result.json; original remote job retained.
