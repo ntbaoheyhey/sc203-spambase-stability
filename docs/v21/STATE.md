@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T11:00:02.375587+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 bounded poll train-audio-p04-v22
+Updated UTC: 2026-11-11T11:00:32.897912+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 bounded poll train-ec-p21-v22
 Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `5fde9c49f6a0b580ce3149c7c431e838696f12b7`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `dbfb8158ccf60eb6e56f53fd90589b82723a63c0`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T110002.375587+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.367 GB (105366577152 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T110032.897912+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.342 GB (105342255104 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 110 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -16,7 +16,7 @@ All 110 tracked job identities and receipt hashes are in the evidence file; term
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T10:52:58.771975+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-audio-p03-v22-20261110 / 144382054 | 2026-11-11T10:54:42.151498+00:00 | RUNNING / 2026-11-11T10:57:08.407768+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-train-audio-p04-v22-20261110 / 144382255 | 2026-11-11T10:56:04.337516+00:00 | RUNNING / 2026-11-11T10:59:33.850767+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p21-v22-20261110 / 144381715 | 2026-11-11T10:52:24.390750+00:00 | RUNNING / 2026-11-11T10:53:04.739284+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-train-ec-p21-v22-20261110 / 144381715 | 2026-11-11T10:52:24.390750+00:00 | ERROR / 2026-11-11T11:00:32.838806+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 88639; complete commands and elapsed times are preserved in the evidence file.
