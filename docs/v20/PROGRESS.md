@@ -5145,3 +5145,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T06:17:09.321853+00:00 — RESULT R/bounded poll extension-score-1-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T061705.558722+0000/result.json; original remote job retained.
 
 2026-11-11T06:17:09.942473+00:00 — RESULT R/bounded poll extension-score-4-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T061708.119138+0000/result.json; original remote job retained.
+
+2026-11-11T06:22:14.558308+00:00 — PRE-STEP v22/reconcile current continuation: authority=single v22 authorization, D-0 and 5b; duplicate check=original identities, receipts and seals; account=none, quota=0 GPU. Read-only reconciliation; no repeated amendment or remote job.
+
+2026-11-11T06:22:21.404727+00:00 — RESULT v22/current continuation reconciled; original collectors preserved; evidence=outputs/v16_20261108T162135Z/v22/resume/2026-11-11T062214.557937+0000/receipt.json
