@@ -7819,3 +7819,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:25:21.469234+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/shared-f0-inputs-v1/access-plan.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-11T21:25:27.410006+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T212521.469395+0000/result.json
+
+2026-11-11T21:26:30.725139+00:00 — PRE-STEP R/bounded collect-json bootstrap-f0-tnpham-v23: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tnpham1710, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T21:26:32.062817+00:00 — PRE-STEP v23/selected original reports dft-f0-render-01-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=525000000, projected free=85989208768. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-11T21:26:33.244536+00:00 — PRE-STEP v23/F0 original continuation: authority=D-0, W.1/W.6 and 5b/5e; duplicate check=original committed spec/submission and existing result collections; account=lquangnhtt read-only/quota=0 GPU. Poll and read small logs only; retain original training/rendering, prepared datasets and all sealed metrics.
+
+2026-11-11T21:26:33.600154+00:00 — RESULT v23/selected reports dft-f0-render-01-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-11T212632.062076+0000/receipt.json
+
+2026-11-11T21:26:35.031534+00:00 — RESULT R/bounded collect-json bootstrap-f0-tnpham-v23: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T212630.724800+0000/result.json; original remote job retained.
+
+2026-11-11T21:26:58.218192+00:00 — RESULT v23/F0 original continuation: [["dft-f0-render-01-v23", "RUNNING"], ["fgd-f0-render-01-v23", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v23/f0-continuation-observations/2026-11-11T212633.244082+0000/receipt.json
