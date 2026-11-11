@@ -58,9 +58,15 @@ def owner_rows(result, status, manifest_hash):
     return rows
 
 
-def verify_f0_mounted_assets(spec, input_root):
+def verify_f0_mounted_assets(spec, input_root, *, arm='FGD'):
     """All scientific/provenance guards precede access to mounted audio."""
-    verified = verify_f0_evaluation_bindings(spec)
+    if arm == 'FGD':
+        verified = verify_f0_evaluation_bindings(spec)
+    elif arm == 'DFT':
+        from sonic_panel.dft_f0 import verify_bindings
+        verified = verify_bindings(spec)
+    else:
+        raise ValueError('Unknown F0 arm')
     require(all(spec.get(key) for key in ('audio_results', 'generated_results', 'lfs_manifest', 'dataset_revision')),
             'Missing original audio/latent bindings')
     lfs = pinned_json(spec['lfs_manifest'])
@@ -165,7 +171,7 @@ def verify_f0_mounted_assets(spec, input_root):
         audio_downloads=0, clean_latents_regenerated=0)
 
 
-def load_f0_sample(record):
+def _load_original_sample(record, branches):
     """Recheck original first-seen audio and EC bytes at each actual use."""
     import soundfile as sf
     require(not Path('STOP').exists(), 'Root STOP')
@@ -173,7 +179,7 @@ def load_f0_sample(record):
                 'generation_receipt', 'generation_result', 'clean_latent'):
         require(sha256_file(record[key]['path']) == record[key]['sha256'], 'Original evidence changed on reuse')
     waves = {}
-    for branch in ('X', 'C'):
+    for branch in branches:
         assets = record['audio'][branch]
         for key in ('flac', 'pcm16', 'first_seen'):
             require(sha256_file(assets[key]['path']) == assets[key]['sha256'], 'Audio/first-seen bytes changed on reuse')
@@ -195,4 +201,15 @@ def load_f0_sample(record):
     latent = np.load(record['clean_latent']['path'], allow_pickle=False)
     require(latent.shape == (1, 64, 645) and latent.dtype == np.float32 and np.isfinite(latent).all(),
             'Original EC must be finite float32 with the pinned full length')
+    return latent, waves
+
+
+def load_f0_sample(record):
+    latent, waves = _load_original_sample(record, ('X', 'C'))
     return latent, waves['X'], waves['C']
+
+
+def load_f0_reference(record):
+    """DFT evaluation reads the original EC/C only; X is not decoded."""
+    latent, waves = _load_original_sample(record, ('C',))
+    return latent, waves['C']

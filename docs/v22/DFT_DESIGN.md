@@ -43,3 +43,11 @@ The original CPU bootstrap passed all six DFT synthetic contracts with zero fail
 DFT uses the same sample-addressed latent perturbation and source-bootstrap F0.1 thresholds, while its decoder receives only z. A DFT pass cannot open FGD or switch the main method. Final checkpoint, matched plan, complete 64-source support, unchanged original Cv seals and runtime bindings are required. Failed exact-off observations remain explicit; no X-replacement F0.2 result is invented for DFT.
 
 The packaged local check passed 29 paired/evaluator tests after an initial local import-path repair. A unique pinned CPU bootstrap is prepared, not yet submitted; no model, real audio, scientific score or GPU was used. Evidence: `outputs/v16_20261108T162135Z/v22/dft-evaluation-preparation-v1/receipt.json`. Mounted DFT rendering/scoring and actual launch prerequisites remain unfinished.
+
+## 2026-11-11T07:32:42.558718+00:00 — original-mount DFT execution prepared
+
+The original paired CPU bootstrap completed all 29 tests with no failures/errors; receipt `outputs/v16_20261108T162135Z/v20b/bootstrap-paired-f0-v22/collected/paired-f0-bootstrap/result.json`, SHA256 `185d6ccfca605763ac68fd6a461c5fb296352d4c978bccd06e32ee11299bee84`. This is original collected evidence, not a repeated bootstrap.
+
+DFT now has independent guarded CPU render and scoring entry points. They verify original whole-source metadata, mounted audio/latent hashes, final checkpoint, measured session envelope and matching metric runtime before use. DFT decodes EC/C only and receives no X or prompt. Existing Cv metric seals are imported and reused; only the new DFT waveform is scored. Existing output directories refuse replay, and interrupted work retains per-sample intents/results.
+
+All 64 synthetic integration/regression tests pass locally and in the packaged dependency layout. A unique CPU-only runtime owner is prepared; no scientific metric, real audio or GPU was used. Evidence `outputs/v16_20261108T162135Z/v22/dft-execution-preparation-v2/receipt.json`. The changed shared asset preflight remains covered by the original FGD regression tests; previously archived bundles are untouched. Pinned runtime certification of this new code is still pending, and neither scientific training gate is open.
