@@ -7517,3 +7517,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:41:02.018529+00:00 — PRE-STEP v23/native-dev original access evidence: authority=W.6/F0 and 5b; duplicate check=unsubmitted immutable I/O bundle, existing recipient receipts and original source identities; account=lquangnhtt/quota=0 GPU. Reuse proven private inputs without duplicate calls. Correction: original Pareto collector remains active and is preserved; its serialized peer status reads cover monitoring.
 
 2026-11-11T19:41:02.047962+00:00 — RESULT v23/native-dev access evidence: MISSING_ORIGINAL_ACCESS_EVIDENCE; missing=["lquangnhtt/sc203-v20-baseline-gen-dev-pilot-20261110", "mnhcutephoomaique/sc203-baseline-dev1-assets-20261110"]; evidence=outputs/v16_20261108T162135Z/v23/native-dev-access-reuse/2026-11-11T194102.018748+0000/receipt.json
+
+2026-11-11T19:44:17.227047+00:00 — PRE-STEP v23/W.2 private prepared dataset: authority=W.2/W.6 and 5b; duplicate check=original sampler COMPLETE, no dataset worker identity and unique canonical dataset; account=lquangnhtt CPU/quota=0 GPU. All original-byte hashing, packaging, tests and upload execute in Kaggle. Native scoped session credential must introspect as the same SC203 owner; never use fallback credentials, print tokens or put credentials in Git. Worker requires exact W.1 PASS before any dataset write.
+
+2026-11-11T19:44:17.231776+00:00 — RESULT v23/W.2 worker prepared; evidence=outputs/v16_20261108T162135Z/v23/prepared-dataset-preparation-v1/receipt.json; no remote action yet

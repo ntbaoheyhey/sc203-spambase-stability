@@ -92,3 +92,7 @@ D-0 DONE: original Phase R/sigma/preparation/research receipt bytes match HEAD. 
 ## 2026-11-11T19:33:43.386261+00:00 — native-dev evaluation I/O prepared
 
 Inherited profiler is bound to all 64 train-dev sources and 19 original whole-source groups. The unchanged scientific entry still checks final weights before mounted audio; the separate I/O path has no model/metric interface. Run 112 contracts and original-byte timing on Kaggle after private-input verification. No new job submitted here. Evidence: `outputs/v16_20261108T162135Z/v23/native-dev-io-preparation-v1/receipt.json`.
+
+## 2026-11-11T19:44:17.231295+00:00 — W.2 private dataset worker prepared
+
+Original W.1 owner is COMPLETE; its PASS report is not yet locally collected. A unique CPU worker requires that PASS and every original member hash before packaging/upload. The Mac transfers no audio/latent. Native Kaggle session identity must match the allowed owner, with no default credentials or credential export. Seven contracts execute only on Kaggle. Dataset creation and mounted verification remain pending. Evidence: `outputs/v16_20261108T162135Z/v23/prepared-dataset-preparation-v1/receipt.json`.
