@@ -6413,3 +6413,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:34:19.776131+00:00 — PRE-STEP R/bounded poll train-ec-p01-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T12:34:22.624772+00:00 — RESULT R/bounded poll train-ec-p01-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T123419.775821+0000/result.json; original remote job retained.
+
+2026-11-11T12:34:54.954705+00:00 — PRE-STEP v22/context continuation: authority=AUTHORIZATION.md:57-67, fix-1/fix-3 and v22; duplicate check=original committed identities, complete collection hashes and live local collectors; account=none/GPU=0. Reconcile cache I/O preparation and original native-mono results. No remote replay, metric, training or amendment.
+
+2026-11-11T12:34:56.041276+00:00 — PRE-STEP R/bounded poll train-ec-p12-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T12:34:58.277766+00:00 — RESULT R/bounded poll train-ec-p12-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T123456.040975+0000/result.json; original remote job retained.
+
+2026-11-11T12:34:59.784902+00:00 — RESULT v22/context continuation: original evidence rehashed; collected sources={"audio": 486, "ec": 8}; no new job or scientific result; evidence=outputs/v16_20261108T162135Z/v22/context-continuation/2026-11-11T123454.954472+0000/receipt.json
