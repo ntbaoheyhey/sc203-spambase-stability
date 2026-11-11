@@ -6993,3 +6993,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T15:16:13.274351+00:00 — RESULT v22/local checkpoint reconciled: all 19-test preparation evidence, original live log and pinned bundle bytes retained; evidence=outputs/v16_20261108T162135Z/v22/second-owner-checkpoint-reconciliation/2026-11-11T151552.785566+0000/receipt.json
 
 2026-11-11T15:55:14.720964+00:00 — STATE HEAD mismatch: prior checkpoint 7ee11ec5150313bcdda067b387cf4cc7d9e8cec5, live db6f44cec267a7bfbd9c23a5080ce29f6c52e9c7; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T155514.720964+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-11T15:55:52.287700+00:00 — PRE-STEP R/bounded poll full-cache-r1-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T15:55:57.162395+00:00 — RESULT R/bounded poll full-cache-r1-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T155552.287155+0000/result.json; original remote job retained.
