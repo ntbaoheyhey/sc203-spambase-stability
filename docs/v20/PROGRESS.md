@@ -8017,3 +8017,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:57:34.038600+00:00 — RESULT R/submit dft-f0-render-09-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T215727.614924+0000/result.json; no retry.
 
 2026-11-11T21:58:00.649179+00:00 — RESULT v23/F0 wave observation: 16 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-11T215726.457165+0000/receipt.json
+
+2026-11-11T22:00:09.018447+00:00 — PRE-STEP v23/D-0 resume final F0: authority=D-0/W.1-W.6/5b/5e; duplicate check=committed distribution, original submissions, final receipts and global registry; account=none/quota=0 GPU. Read metadata only, preserve every original owner and sealed metric; do not repeat authorization or training.
+
+2026-11-11T22:00:09.077499+00:00 — RESULT v23/D-0 final F0 re-entry: original final checkpoints and unique distribution verified; evidence=outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T220009.018704+0000/receipt.json
