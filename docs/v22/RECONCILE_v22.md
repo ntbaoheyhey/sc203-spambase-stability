@@ -1031,3 +1031,59 @@ Combined Phase R remains unfinished. FGD/DFT training remains gated. No sealed s
 | Combined Phase R / F0 / F1 / F2 | IN PROGRESS / NOT STARTED / NOT STARTED / NOT STARTED | Original extension scorers remain owned; gates unchanged |
 
 No new authorization, job, scientific score or main-method switch. SonicMaster already states a latent-bottleneck hypothesis; proposed novelty is narrowed accordingly.
+
+## 2026-11-11T06:54:57.767656+00:00 — latest user continuation reconciled
+
+Latest attachment matches the committed v22 prompt. Existing authorizations are unchanged. All completed original extension/baseline collections were rehashed. Baseline train-dev analysis/report and sealed metric-validity report are already complete; original render/codec owners are collected, including the successful private render-3 recovery. Part-3 scorers already have original submission receipts; do not submit them again. Saved statuses below are timestamped observations, not a fresh remote poll.
+
+Evidence: `outputs/v16_20261108T162135Z/v22/resume/2026-11-11T065450.449670+0000/receipt.json`, SHA256 `d8f6ed9ec253947b69e6a8f110dec8e76adcd89540589dc31ceb759932ae71d6`.
+
+| Owner | Saved state | Collection | Observed UTC |
+|---|---|---|---|
+| baseline-score-dev-pilot | COMPLETE | DONE / hashes verified | 2026-11-10T21:57:59.922687+00:00 |
+| baseline-score-dev1-part1 | COMPLETE | DONE / hashes verified | 2026-11-11T02:29:37.647438+00:00 |
+| baseline-score-dev1-part2 | COMPLETE | DONE / hashes verified | 2026-11-11T01:16:10.764948+00:00 |
+| baseline-score-dev2-part1 | COMPLETE | DONE / hashes verified | 2026-11-11T02:31:20.749156+00:00 |
+| baseline-score-dev2-part2 | COMPLETE | DONE / hashes verified | 2026-11-11T02:35:57.948768+00:00 |
+| baseline-score-dev3-part1 | COMPLETE | DONE / hashes verified | 2026-11-11T01:16:13.010734+00:00 |
+| baseline-score-dev3-part2 | COMPLETE | DONE / hashes verified | 2026-11-11T01:38:29.312360+00:00 |
+| baseline-score-dev3-part3 | COMPLETE | DONE / hashes verified | 2026-11-11T00:39:18.484355+00:00 |
+| baseline-score-dev4-part1 | COMPLETE | DONE / hashes verified | 2026-11-11T03:57:42.771677+00:00 |
+| baseline-score-dev4-part2 | COMPLETE | DONE / hashes verified | 2026-11-11T03:58:04.519567+00:00 |
+| bootstrap-extension-cuda-sir | ERROR | DONE / hashes verified | 2026-11-11T03:51:58.571700+00:00 |
+| extension-audio-1 | COMPLETE | DONE / hashes verified | 2026-11-11T01:00:10.281394+00:00 |
+| extension-audio-2 | COMPLETE | DONE / hashes verified | 2026-11-11T01:05:47.605775+00:00 |
+| extension-audio-3 | COMPLETE | DONE / hashes verified | 2026-11-11T01:03:22.166353+00:00 |
+| extension-audio-4 | COMPLETE | DONE / hashes verified | 2026-11-11T01:05:47.274058+00:00 |
+| extension-audio-5 | COMPLETE | DONE / hashes verified | 2026-11-11T01:09:26.841443+00:00 |
+| extension-audio-6 | COMPLETE | DONE / hashes verified | 2026-11-11T01:10:42.721069+00:00 |
+| extension-codec-1 | COMPLETE | DONE / hashes verified | 2026-11-11T02:25:07.395815+00:00 |
+| extension-codec-2 | COMPLETE | DONE / hashes verified | 2026-11-11T02:25:10.516438+00:00 |
+| extension-codec-3 | COMPLETE | DONE / hashes verified | 2026-11-11T03:49:58.493106+00:00 |
+| extension-codec-4 | REJECTED_NO_JOB | NOT STARTED | 2026-11-11T01:20:44.636277+00:00 |
+| extension-codec-4-capacity-r1 | COMPLETE | DONE / hashes verified | 2026-11-11T03:10:27.077962+00:00 |
+| extension-codec-5 | COMPLETE | DONE / hashes verified | 2026-11-11T02:25:08.005035+00:00 |
+| extension-codec-6 | COMPLETE | DONE / hashes verified | 2026-11-11T02:25:07.112145+00:00 |
+| extension-render-1 | REJECTED_NO_JOB | NOT STARTED | 2026-11-11T01:06:10.475751+00:00 |
+| extension-render-1-capacity-r1 | COMPLETE | DONE / hashes verified | 2026-11-11T02:28:03.639690+00:00 |
+| extension-render-2 | COMPLETE | DONE / hashes verified | 2026-11-11T02:31:51.535834+00:00 |
+| extension-render-3 | ERROR | DONE / hashes verified | 2026-11-11T02:49:58.294077+00:00 |
+| extension-render-3-cuda-r1 | PREPARED_NOT_SUBMITTED | NOT STARTED | unknown |
+| extension-render-3-private-r1 | COMPLETE | DONE / hashes verified | 2026-11-11T05:29:41.759981+00:00 |
+| extension-render-4 | COMPLETE | DONE / hashes verified | 2026-11-11T02:25:10.634860+00:00 |
+| extension-render-5 | COMPLETE | DONE / hashes verified | 2026-11-11T02:26:56.600843+00:00 |
+| extension-render-6 | COMPLETE | DONE / hashes verified | 2026-11-11T02:26:58.595886+00:00 |
+| extension-score-1-1 | COMPLETE | DONE / hashes verified | 2026-11-11T06:30:44.458125+00:00 |
+| extension-score-1-2 | RUNNING | IN PROGRESS | 2026-11-11T06:53:10.504148+00:00 |
+| extension-score-2-1 | COMPLETE | DONE / hashes verified | 2026-11-11T05:49:25.747337+00:00 |
+| extension-score-2-2 | COMPLETE | DONE / hashes verified | 2026-11-11T05:51:40.647252+00:00 |
+| extension-score-3-1 | RUNNING | IN PROGRESS | 2026-11-11T06:53:18.065578+00:00 |
+| extension-score-3-2 | RUNNING | IN PROGRESS | 2026-11-11T06:53:19.873973+00:00 |
+| extension-score-4-1 | RUNNING | IN PROGRESS | 2026-11-11T06:53:13.648243+00:00 |
+| extension-score-4-2 | RUNNING | IN PROGRESS | 2026-11-11T06:53:16.369467+00:00 |
+| extension-score-5-1 | COMPLETE | DONE / hashes verified | 2026-11-11T05:57:28.260615+00:00 |
+| extension-score-5-2 | COMPLETE | DONE / hashes verified | 2026-11-11T05:41:04.851425+00:00 |
+| extension-score-6-1 | COMPLETE | DONE / hashes verified | 2026-11-11T05:49:21.358317+00:00 |
+| extension-score-6-2 | COMPLETE | DONE / hashes verified | 2026-11-11T05:41:03.712316+00:00 |
+
+Combined Phase R remains unfinished. FGD/DFT training remains gated. No sealed scores were recomputed, and no job or amendment was duplicated.
