@@ -5081,3 +5081,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T06:05:27.715624+00:00 — PRE-STEP v22/R collect original sealed metadata extension-score-2-2: authority=v22 R.1 and 5e; duplicate check=original COMPLETE identity, absent receipt and collector; account=lquangnhtt, GPU=0. Use already-produced hash-sealed archive, byte-verifying v21 importer, no new remote job or metric; preserve every original member.
 
 2026-11-11T06:05:29.001177+00:00 — PRE-STEP v22/R collect original sealed metadata extension-score-5-2: authority=v22 R.1 and 5e; duplicate check=original COMPLETE identity, absent receipt and collector; account=vientaifjs, GPU=0. Use already-produced hash-sealed archive, byte-verifying v21 importer, no new remote job or metric; preserve every original member.
+
+2026-11-11T06:06:00.670019+00:00 — RESULT v22/R original metadata extension-score-2-2: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v22/extension-collections/2026-11-11T060527.714166+0000
+
+2026-11-11T06:06:06.935924+00:00 — RESULT v22/R original metadata extension-score-5-2: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v22/extension-collections/2026-11-11T060529.000172+0000
