@@ -96,3 +96,7 @@ User-confirmed group: `sc203-sonicmaster`, IAM ID `5657558`. Owner policy readba
 | tietietie | False | 0/4 | 0/30 | 0 |
 | cementtttt | True | 0/0 | 0/0 | 0 |
 | tnpham1710 | True | 0/0 | 0/0 | 0 |
+
+## 2026-11-11T14:51:42.805230+00:00 — new credential and membership observation
+
+`vanthinhh` is identity-verified and stored outside Git; nine profiles now exist. The authenticated group membership listing did not contain vanthinhh. Group-owner IAM lookup returned HTTP400, so owner exclusion was not verified in this read. No invitation, membership or resource grant was sent. Evidence: `outputs/v16_20261108T162135Z/v22/full-cache-owner-recovery-v1/group-membership-observation.json`. This read used the existing credential-coverage helper; its missing pre-step record is an operational logging deviation. Private assets, bootstrap and current quota remain unverified for the new account.

@@ -6947,3 +6947,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T14:53:44.716798+00:00 — PRE-STEP v22/original sparse summaries: authority=v22 sections 2/5b/5e; duplicate check=committed original identity, no live collector or receipt; account=lquangnhtt/GPU=0. Collect only bounded verification reports and preserve original metadata/seals.
 
 2026-11-11T14:55:35.857700+00:00 — RESULT v22/original sparse summaries: PASS_PINNED_SPARSE_BLEND_PREDECESSOR; evidence=outputs/v16_20261108T162135Z/v22/original-summary-collections/2026-11-11T145344.717090+0000/receipt.json
+
+2026-11-11T14:56:12.549304+00:00 — PRE-STEP v22/full-cache owner-metadata recovery preparation: authority=v22 5c pre-metric recovery and 5e; duplicate check=original HTTP400 has no identity in complete authenticated owner inventory; account=lquangnhtt CPU/GPU=0. Replace embedded original result JSON with exact original owner mounts; preserve all 42 pins, scientific worker, runtime, data, timeout and 39 main contracts. Seven transport integrity tests precede any real reads. Local drafting only before this line.
+
+2026-11-11T14:56:21.886780+00:00 — RESULT v22/full-cache smaller transport prepared: 2752463 -> 109593 source bytes; 46 tests PASS, 42 original metadata pins retained; evidence=outputs/v16_20261108T162135Z/v22/full-cache-owner-recovery-v1/receipt.json. New account group membership read recorded without any permission change.

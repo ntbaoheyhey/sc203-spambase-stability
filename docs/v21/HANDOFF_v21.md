@@ -1,16 +1,16 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T14:55:35.926506+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T14:56:21.937105+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 collect blend-sparse-r1-v22 verification summaries
-Exact next action: Prepare smaller original-owner-metadata full-cache recovery, then bind matched F0 budgets; reuse certified sparse predecessor for the remaining blend frontier without rescoring seals.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0fdbe865172216d70f5131b73b9033b7a0a65789`.
+Phase/step: v22 prepare smaller original-owner full-cache recovery
+Exact next action: Verify original private mount bindings and submit full-cache-r1-v22 exactly once; use certified sparse predecessor for the remaining blend frontier; keep F0 training gated on cache/budget/quota.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `c1fc0ce406a728fd26bc07f29532d237ea306e42`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T145535.926506+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 93.652 GB (93652201472 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T145621.937105+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 93.653 GB (93653438464 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 155 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 156 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T14:49:07.759798+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |

@@ -563,3 +563,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original; zero recoveries; no model, metric or GPU.
 - Next alternative: after proven absence, use a separate smaller bundle that stages unchanged result JSON from original hash-verified owner mounts; preserve all 42 input identities. Capture sanitized error body on any later rejection.
 - User decision: none for allowed infrastructure recovery; unresolved identity forbids any recovery.
+
+## 2026-11-11T14:56:21.885688+00:00 — full-cache absence resolved; smaller transport prepared
+
+- Item: original HTTP400 created no notebook; retained all original evidence.
+- Evidence: `outputs/v16_20261108T162135Z/v22/full-cache-owner-recovery-v1/receipt.json`.
+- Attempts: one rejected submission; no recovery submitted yet.
+- Next alternative: unique smaller CPU recovery with unchanged 42 mounts and all hashes; 46 tests passed. Capture sanitized response body if rejected again.
+- User decision: none within pre-metric recovery authority; no integrity waiver.
