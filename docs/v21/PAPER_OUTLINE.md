@@ -46,3 +46,11 @@ If the codec branch opens, define F_m=F_d+w g(prompt) A_m(X,F_d), the frozen mod
 ## Limitations and reproducibility
 
 One dataset, limited source support, deterministic seeds, objective perceptual proxies without listening validation, waveform/latent alignment, prompt ambiguity, noisy-oracle mismatch and training compute all limit the claims. Include code/config/data pins, source-level uncertainty and unsuccessful attempts. A/A* suitability is a research objective, not an acceptance prediction. F2 ends at a committed preregistration; fresh-test scoring and publication require separate authority.
+
+## 2026-11-11T01:09:23.131875+00:00 — sealed forty-source evidence update
+
+Verified local evidence: `outputs/v16_20261108T162135Z/v21/phase-r-final-v1/analysis.json` (SHA256 `87fdaf7ec50385cb66584f376b700c53d4f960c3803dbc078c010f0067eab334`), accessed 2026-11-11; original 40-source audit PASS. The completed initial cohort supersedes the earlier pending-result wording; the registered 100-source extension remains unfinished. No test result, new metric request, or repeated statistical analysis was used.
+
+The abstract may now report the completed initial train cohort descriptively: X=0.761023, V=0.532584, S=0.609379, Cv=0.652537; clean-codec ViSQOL change -0.710025. Mark these as the initial 40-source study and the registered extension as ongoing. Report the H1 supported / H2-H4 effect-threshold distinctions and retain the original 40-source record in a separate table after the extension. Do not describe the pending 100-source decision or any F0/F1 outcome as complete.
+
+Figures from the sealed original analysis are in `outputs/v16_20261108T162135Z/v21/sealed40-research-update-v1/figures`. They reuse the existing 95% source-bootstrap intervals and preserve the distinction between descriptive reconstruction comparisons and downstream latent compatibility. They require visual QA before inclusion in a final manuscript.

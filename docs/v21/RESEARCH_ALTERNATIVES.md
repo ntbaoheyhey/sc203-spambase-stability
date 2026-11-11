@@ -48,3 +48,11 @@ All links below were opened on **2026-11-10 UTC**. “Verified (full text)” ap
 | S19 | [AudioVAE-MASR, 2026](https://www.mdpi.com/2076-3417/16/13/6760), verified (full text, §3.1–3.2 through web retrieval) | A masked latent restoration model feeds a frozen AudioVAE; its transformer decoder is not an adapted waveform decoder. |
 
 Additional lead: [TF-Restormer, ICML 2026](https://proceedings.mlr.press/v306/shin26c.html), abstract only, opened the same date; rate-decoupled query synthesis is not assumed to share FGD's architecture. Publisher fetch errors for AudioVAE-MASR remain in the original receipts; successful later web access resolved the reading gap without rewriting those receipts.
+
+## 2026-11-11T01:09:23.131875+00:00 — sealed forty-source evidence update
+
+Verified local evidence: `outputs/v16_20261108T162135Z/v21/phase-r-final-v1/analysis.json` (SHA256 `87fdaf7ec50385cb66584f376b700c53d4f960c3803dbc078c010f0067eab334`), accessed 2026-11-11; original 40-source audit PASS. The completed initial cohort supersedes the earlier pending-result wording; the registered 100-source extension remains unfinished. No test result, new metric request, or repeated statistical analysis was used.
+
+The forty-source results strengthen the priority of evaluation-validity analysis and the conditional decoder experiment, without proving that FGD will improve restoration. X=0.761023, V=0.532584, S=0.609379, Cv=0.652537. The stored clean-codec minus S gap is 0.043158; it is a descriptive reference gap, not a bound or a forecast.
+
+Original clean-codec comparison means (Mel-SSIM / ViSQOL) are DAC-44k 0.764138 / 4.200419; EnCodec-48k 0.780886 / 4.384190; SAME-L 0.717813 / 4.080818. These support better reconstruction as an alternative worth studying, but not replacement compatibility with SonicMaster. Keep the existing prospective ranking and no-X/M1 controls; do not switch the main direction from descriptive codec results. No cheap alternative pilot is launched while the registered extension needs resources.

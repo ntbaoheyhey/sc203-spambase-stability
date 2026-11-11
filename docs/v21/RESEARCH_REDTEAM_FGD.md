@@ -31,3 +31,13 @@ F0's perturbed E(C) is optimistic relative to real predicted latents: Gaussian n
 | “Cheap F0 passed but practical training is unproved.” | Report F0 and F1 as separate gates, total per-account cost, all attempted configurations and missing results. No fabricated F1 table. |
 
 Current decision: finish Phase R and the conditional F0 experiment. Neither published image results nor the small descriptive dev-2 table justifies launching FGD before its branch opens. There is no verified evidence yet that an alternative dominates; no main-direction switch is made.
+
+## 2026-11-11T01:09:23.131875+00:00 — sealed forty-source evidence update
+
+Verified local evidence: `outputs/v16_20261108T162135Z/v21/phase-r-final-v1/analysis.json` (SHA256 `87fdaf7ec50385cb66584f376b700c53d4f960c3803dbc078c010f0067eab334`), accessed 2026-11-11; original 40-source audit PASS. The completed initial cohort supersedes the earlier pending-result wording; the registered 100-source extension remains unfinished. No test result, new metric request, or repeated statistical analysis was used.
+
+Full-train Mel-SSIM: X=0.761023, V=0.532584, S=0.609379, Cv=0.652537. The earlier dev-2 ordering is confirmed. R0 ViSQOL=4.732101 and R2=4.022076 (difference -0.710025). Therefore the codec deficit is also present in this perceptual proxy; a claim that the loss is only an image-metric artifact is unsupported. This still does not establish human audibility or a universal decoder bound.
+
+The controls also expose a specific validity limitation: a 20 ms shift changes Mel-SSIM by -0.362352, while its ViSQOL change is -0.00002745 and aligned Mel-SSIM change is zero. This sensitivity cannot explain the observed codec result by itself: the registered timing share is 0.00001666 and the codec aligned score differs negligibly. Distinguish a measured metric weakness from an explanation of this particular deficit.
+
+The codec share point estimate is 97.508%, but the registered branch is still **REGISTERED_EXTENSION_REQUIRED**, because H1/H4 trigger the predeclared boundary extension. A large share does not bypass that rule. H1 meets both its effect threshold and Holm condition; H2 and H4 reject zero but miss their registered effect thresholds, and H3 is unsupported. This distinction belongs in the paper and prevents overclaiming generator/prompt effects. FGD training remains parked until complete extended support is audited.
