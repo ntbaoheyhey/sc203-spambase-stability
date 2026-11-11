@@ -6255,3 +6255,21 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:04:56.248602+00:00 — RESULT R/bounded collect-json train-audio-p07-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T115939.489677+0000/result.json; original remote job retained.
 
 2026-11-11T12:05:01.317518+00:00 — RESULT R/submit train-ec-p01-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T120456.190398+0000/result.json; no retry.
+
+2026-11-11T12:07:14.121811+00:00 — PRE-STEP v22/native train recovery preparation: authority=v22 5c diagnosed one-recovery rule, amendment-2 and fix-1; duplicate check=p04 ERROR/zero complete samples, p11/p17 never submitted, absent new owner names; account=lquangnhtt CPU/GPU=0. Preserve original attempts and pins. ERROR-owner mount was rejected; the recovery repeats only pinned pure-train shard retrieval inside Kaggle under the same ownership, never model/metric work. No Mac transfer. Recreated first-seen X must match its original receipt byte-for-byte.
+
+2026-11-11T12:07:16.433070+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T115211.683570+0000/mnhcutephoomaique-access.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T12:07:16.972086+00:00 — PRE-STEP v22/remaining clean EC owners: authority=v22 F0 and section 5e; duplicate check=original COMPLETE collections, no existing EC folder for each partition, p21 preserved; accounts=original audio owners/CPU/GPU=0. Reuse the byte-identical successful eleven-test EC package and pinned models; no download or metric, each source encoded once. Bounds use twice the observed original per-source maximum plus setup/finalization headroom.
+
+2026-11-11T12:07:17.420959+00:00 — RESULT v22/remaining original EC owners prepared: 9; evidence=outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T120716.971787+0000/receipt.json
+
+2026-11-11T12:07:17.689161+00:00 — PRE-STEP R/bounded collect-json blend-dev-source-01-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T12:07:18.883441+00:00 — PRE-STEP R/submit train-ec-p03-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-ec-p03-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T12:07:22.241669+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T120716.433362+0000/result.json
+
+2026-11-11T12:07:23.812657+00:00 — RESULT R/submit train-ec-p03-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T120718.883634+0000/result.json; no retry.
+
+2026-11-11T12:07:41.854687+00:00 — RESULT R/bounded collect-json train-audio-p20-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T120208.751425+0000/result.json; original remote job retained.
