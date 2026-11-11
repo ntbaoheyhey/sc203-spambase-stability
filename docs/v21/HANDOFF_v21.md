@@ -1,18 +1,19 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T07:52:02.962420+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T07:53:09.266733+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v22 checkpoint sealed blend execution and original poll
-Exact next action: Submit the original unsubmitted blend CPU bootstrap; monitor extension-score-3-1/2 and bind the original train-dev endpoint receipts.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `3923806c0f9486fda8d8751b7d26a28015ad4d27`.
+Phase/step: v21 R submit bootstrap-blend-execution-v22
+Exact next action: Monitor original extension-score-3-1/2 and blend CPU bootstrap; bind original train-dev endpoints without any endpoint rescoring.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `abe1b7312eecd1b8554ebe86487c2bff0183dea7`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T075202.962420+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 107.937 GB (107937366016 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T075309.266733+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 107.915 GB (107914960896 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 100 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 101 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-bootstrap-blend-execution-v22-20261110 / 144354277 | 2026-11-11T07:53:05.724737+00:00 | NOT_YET_POLLED / 2026-11-11T07:53:05.724737+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T07:44:21.273346+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-extension-score-3-1-20261110 / 144337035 | 2026-11-11T05:54:53.311916+00:00 | RUNNING / 2026-11-11T07:49:35.371053+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-extension-score-3-2-20261110 / 144337167 | 2026-11-11T05:55:59.885451+00:00 | RUNNING / 2026-11-11T07:50:27.372455+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |

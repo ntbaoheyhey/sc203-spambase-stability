@@ -5503,3 +5503,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T07:52:01.327476+00:00 — PRE-STEP v22/recover local blend publication: authority=fix-1 local-tooling repair; duplicate check=finished preparer and observer, preserved stage index and original observation receipt; account=none/quota=0 GPU. An extra EOF blank line was rejected by diff-check. Preserve exact raw/packed source and staged blobs, publish a separately named whitespace-clean source copy, and include the already-completed poll without replay.
 
 2026-11-11T07:52:02.921992+00:00 — RESULT v22/local blend publication repaired: original code/index/observation preserved; evidence=outputs/v16_20261108T162135Z/v22/blend-checkpoint-recovery/2026-11-11T075201.292485+0000/receipt.json; no scientific work repeated.
+
+2026-11-11T07:53:03.381956+00:00 — PRE-STEP R/submit bootstrap-blend-execution-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-blend-execution-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T07:53:09.220126+00:00 — RESULT R/submit bootstrap-blend-execution-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T075303.382310+0000/result.json; no retry.
