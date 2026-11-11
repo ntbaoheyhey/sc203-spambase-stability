@@ -7399,3 +7399,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:29:51.463630+00:00 — PRE-STEP v22/D-0 CPU launch-ready continuation: authority=v22 D-0,2,5b,5e; duplicate check=latest complete reconciliation table, original terminal collections, committed CPU binding and recipient proof; account=none/GPU=0. Preserve existing science and single authorization; reconcile only the unfinished CPU recovery submissions.
 
 2026-11-11T18:29:51.719642+00:00 — RESULT v22/D-0 CPU launch boundary reconciled; evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T182951.463274+0000/receipt.json
+
+2026-11-11T18:30:26.845504+00:00 — PRE-STEP v22/original CPU owner status: authority=v22 5b/5e; duplicate check=committed original identities, terminal owners skipped; account=lquangnhtt/GPU=0. Serialized read-only polls, no resubmission, metrics or model calls.
+
+2026-11-11T18:30:28.776150+00:00 — RESULT v22/original CPU owner status: [["blend-dev-source-03-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cpu-active-observations/2026-11-11T183026.845185+0000/receipt.json
