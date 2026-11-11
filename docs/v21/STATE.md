@@ -1,22 +1,23 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T09:43:32.165674+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v22 bind private binary evidence CPU verifier
-Exact next action: Submit the unique transport-only CPU verifier once; prepare the smallest complete F0 train-cache owner while it verifies exact bytes.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `5969c132473c9de4ae1f502e6249fc30cce1ed26`.
+Updated UTC: 2026-11-11T09:44:11.533952+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R submit bootstrap-binary-evidence-v22-r1
+Exact next action: Collect only the binary verifier summaries after completion; prepare source-complete F0 train cache partition 21 while it runs.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `9e34398354c5a1273fd0e49a5138f40b784cedf5`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T094332.165674+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.816 GB (105816281088 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T094411.533952+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.815 GB (105814700032 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 103 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 104 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-binary-evidence-v22-r1-20261110 / UNASSIGNED | 2026-11-11T09:44:10.363013+00:00 | SUBMISSION_UNRESOLVED / 2026-11-11T09:44:10.363013+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T09:36:33.185776+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T09:36:30.073093+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862; complete commands and elapsed times are preserved in the evidence file.
-Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
+Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: Operation requires diagnosis; never resubmit
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 8 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710 (additional-account amendments).
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.

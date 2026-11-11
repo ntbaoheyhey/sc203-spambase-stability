@@ -5801,3 +5801,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T09:43:32.029542+00:00 — PRE-STEP v22/bind binary evidence CPU verifier: authority=v22 5c infrastructure recovery and 5e; duplicate check=cancelled original verifier and distinct absent recovery owner/intent; account=lquangnhtt/CPU only/GPU=0. Recovery 1 changes only transport: four non-expanding files and standard-library verification, eliminating tens of thousands of input mount files and dependency installation. Original cancellation root cause remains unknown; no scientific work is repeated.
 
 2026-11-11T09:43:32.123051+00:00 — RESULT v22/binary evidence CPU recovery prepared; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-verifier-preparation-v1/receipt.json
+
+2026-11-11T09:44:08.161894+00:00 — PRE-STEP R/submit bootstrap-binary-evidence-v22-r1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-binary-evidence-v22-r1/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T09:44:11.491630+00:00 — RESULT R/submit bootstrap-binary-evidence-v22-r1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T094408.162229+0000/result.json; no retry.
