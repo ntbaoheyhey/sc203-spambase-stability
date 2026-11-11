@@ -14,11 +14,22 @@ from quota_sdk import fetch_quota
 
 def collection_relative_path(path, owner_folder, receipt):
     """Map either original collection format to the unchanged remote filename."""
-    root_name = 'collected-summary' if Path(receipt).name == 'summary-collection.json' else 'collected'
-    relative = Path(path).relative_to(Path(owner_folder) / root_name)
-    if relative.is_absolute() or '..' in relative.parts or not relative.parts:
-        raise ValueError('Collected evidence must stay inside its original owner root')
-    return str(relative)
+    owner, receipt = Path(owner_folder), Path(receipt)
+    if receipt.parent != owner or receipt.name not in (
+            'summary-collection.json', 'metadata-collection.json', 'collection.json'):
+        raise ValueError('Original owner collection receipt required')
+    # The original summary collector wrote into collected; the later bounded
+    # collector used collected-summary. Receipt hashes and owner roots are fixed.
+    roots = ('collected-summary', 'collected') if receipt.name == 'summary-collection.json' else ('collected',)
+    for root_name in roots:
+        try:
+            relative = Path(path).relative_to(owner / root_name)
+        except ValueError:
+            continue
+        if relative.is_absolute() or '..' in relative.parts or not relative.parts:
+            raise ValueError('Collected evidence must stay inside its original owner root')
+        return str(relative)
+    raise ValueError('Collected evidence must stay inside its original owner root')
 
 
 def main(plan_path, account):

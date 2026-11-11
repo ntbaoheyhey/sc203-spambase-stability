@@ -7269,3 +7269,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T17:41:55.225187+00:00 — RESULT v22/F0 test-package recovery: 98 isolated packaged tests PASS, original numerical hashes unchanged; recovery not yet submitted; evidence=outputs/v16_20261108T162135Z/v22/f0-evaluation-runtime-recovery-v1/receipt.json
 
 2026-11-11T17:43:12.816689+00:00 — STATE HEAD mismatch: prior checkpoint 9a104a1b5c222050571f32a28d8c31d43f012468, live 6bda8eb6322648da520d11806cd65331fa3496bb; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T174312.816689+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-11T17:43:45.230422+00:00 — PRE-STEP v22/private-input legacy summary path repair: authority=fix-1 and v22 5b/5e; duplicate check=original failed readback and immutable 2026-11-10 summary receipt, no third-owner submission; account=none/GPU=0. The old summary receipt uses collected, while newer summaries use collected-summary. Resolve only these two original owner roots; retain every hash and receipt.
+
+2026-11-11T17:43:45.281292+00:00 — RESULT v22/private-input path repair: 11 path contracts and all three original ViSQOL pins PASS; original evidence unchanged; evidence=outputs/v16_20261108T162135Z/v22/legacy-summary-path-repair-v1/receipt.json
+
+2026-11-11T17:43:46.513378+00:00 — PRE-STEP R/submit f0-eval-check-r1-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-eval-check-r1-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T17:43:52.506135+00:00 — RESULT R/submit f0-eval-check-r1-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T174346.513539+0000/result.json; no retry.
