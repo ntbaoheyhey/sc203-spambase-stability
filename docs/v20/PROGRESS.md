@@ -6605,3 +6605,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:12:57.894841+00:00 — PRE-STEP R/bounded collect-json train-audio-p17-mono-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T13:13:19.521158+00:00 — RESULT R/bounded collect-json train-ec-p15-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T131224.736856+0000/result.json; original remote job retained.
+
+2026-11-11T13:13:36.543289+00:00 — PRE-STEP v22/native-mono clean EC owners: authority=v22 F0, fix-1 and section 5e; duplicate check=original COMPLETE collections and no existing EC owner for partitions 4/11/17; accounts=original audio owners/CPU/GPU=0. Preserve the frozen encoder and all audio/model pins, extend only the already-verified native-mono adapter and its contracts. Encode each source once; no download or metric.
+
+2026-11-11T13:13:37.435565+00:00 — PRE-STEP v22/active cache status batch: authority=v22 section 5/5b/5e; duplicate check=original submitted identities, status-only, no metric or new job; accounts=aajayagh,lquangnhtt,mnhcutephoomaique,tietietie; GPU=0. Serialized per account, preserving all running owners and collectors.
+
+2026-11-11T13:13:41.953580+00:00 — RESULT v22/remaining original EC owners prepared: 1; evidence=outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T131336.543001+0000/receipt.json
