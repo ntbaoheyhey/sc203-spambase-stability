@@ -2857,3 +2857,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:01:21.164547+00:00 — PRE-STEP R/bounded poll ablation-metadata-export-1-4: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T00:01:24.131137+00:00 — RESULT R/bounded poll ablation-metadata-export-1-4: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T000121.164264+0000/result.json; original remote job retained.
+
+2026-11-11T00:01:30.376661+00:00 — PRE-STEP R/bounded poll baseline-score-dev3-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:01:32.538752+00:00 — RESULT R/bounded poll baseline-score-dev3-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T000130.376373+0000/result.json; original remote job retained.
