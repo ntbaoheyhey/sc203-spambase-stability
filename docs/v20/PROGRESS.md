@@ -6577,3 +6577,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:08:34.589885+00:00 — PRE-STEP R/bounded collect-json train-ec-p14-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-11T13:08:38.554139+00:00 — PRE-STEP v22/owner-local native-mono EC binding train-ec-p04-v22: authority=v22 F0, amendment-2 and original private-input reuse; duplicate check=absent intent/ref, committed COMPLETE original audio collection/private submission and pinned bootstrap; account=lquangnhtt CPU/GPU=0. First EC owner only, 15 channel/encoder contracts precede remote model load. Reuse owner-private readback and identical successfully mounted model/evidence datasets; no new permission or repeated collection.
+
+2026-11-11T13:09:10.978576+00:00 — PRE-STEP R/submit train-ec-p04-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-ec-p04-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T13:09:16.799972+00:00 — RESULT R/submit train-ec-p04-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T130910.978750+0000/result.json; no retry.
+
+2026-11-11T13:09:28.817706+00:00 — RESULT R/bounded collect-json train-ec-p10-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T130832.251641+0000/result.json; original remote job retained.
+
+2026-11-11T13:09:31.490468+00:00 — RESULT R/bounded collect-json train-ec-p14-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T130834.589466+0000/result.json; original remote job retained.
+
+2026-11-11T13:09:32.259734+00:00 — RESULT R/bounded collect-json train-ec-p09-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T130833.404704+0000/result.json; original remote job retained.
