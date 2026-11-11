@@ -3485,3 +3485,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:06:45.845364+00:00 — PRE-STEP R/submit extension-codec-1: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-codec-1/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T01:06:51.396382+00:00 — RESULT R/submit extension-codec-1: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T010645.845551+0000/result.json; no retry.
+
+2026-11-11T01:07:10.824996+00:00 — PRE-STEP R/extension render owner 3: authority=AUTHORIZATION.md registered extension and fix-3; duplicate check=unique new train sources, original complete audio hash receipt, absent render owner folders; account=sirvesta128, GPU=0 preparation only. GPU launch still requires fresh quota, exact recipient access and private model verification.
+
+2026-11-11T01:07:10.854302+00:00 — RESULT R/extension render owners prepared: part 3 on sirvesta128, CPU/GPU owners fixed to original audio and unchanged scientific source hashes; no submission or metric call. Evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-render-v1/part-3/plan.json
+
+2026-11-11T01:07:11.899616+00:00 — RESULT R/bounded collect-json extension-audio-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010544.693211+0000/result.json; original remote job retained.
+
+2026-11-11T01:07:17.659313+00:00 — RESULT R/bounded collect-json extension-audio-4: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010545.777170+0000/result.json; original remote job retained.
