@@ -7235,3 +7235,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T17:31:05.958207+00:00 — PRE-STEP R/submit f0-eval-check-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-eval-check-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T17:31:12.701243+00:00 — RESULT R/submit f0-eval-check-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T173105.958390+0000/result.json; no retry.
+
+2026-11-11T17:32:36.525527+00:00 — PRE-STEP v22/next serial Pareto binding: authority=v22 V change 2 and 5b/5e; duplicate check=first uncollected registered owner, no existing folder or registry identity, all earlier owners collected; account=lquangnhtt/CPU/GPU=0. Preserve every source and scientific scorer; extend only sparse original-seal transport to the complete predecessor chain.
+
+2026-11-11T17:33:01.957215+00:00 — RESULT v22/next serial Pareto bound: 20 packaged tests PASS, all prior seals retained; evidence=outputs/v16_20261108T162135Z/v22/blend-dev-source-03-v22-binding-v1/receipt.json
+
+2026-11-11T17:33:34.047935+00:00 — PRE-STEP R/poll f0-eval-check-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-eval-check-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T17:33:39.118446+00:00 — RESULT R/poll f0-eval-check-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T173334.048127+0000/result.json; no retry.
+
+2026-11-11T17:34:30.023219+00:00 — PRE-STEP v22/local checkpoint repair: authority=fix-1 and 5b/5e; duplicate check=completed third-owner 20-test preparation and original CPU poll receipts, no third-owner submit; account=none/GPU=0. Three byte-identical upstream snapshots retain whitespace. Preserve every staged blob and original bundle; apply the established path-specific snapshot whitespace attributes, without replaying work.
+
+2026-11-11T17:34:31.338915+00:00 — RESULT v22/checkpoint repair: original preparation, CPU poll, source hashes and staged patch retained; evidence=outputs/v16_20261108T162135Z/v22/third-owner-checkpoint-reconciliation/2026-11-11T173430.022893+0000/receipt.json
