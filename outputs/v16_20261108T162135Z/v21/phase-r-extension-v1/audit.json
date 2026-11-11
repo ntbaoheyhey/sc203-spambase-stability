@@ -1,0 +1,111 @@
+{
+  "utc": "2026-11-11T00:45:11.993775+00:00",
+  "status": "FROZEN_EXTENSION_METADATA_AND_EXISTING_CACHE_PINS",
+  "initial_sources": 40,
+  "additional_sources": 60,
+  "total_sources": 100,
+  "total_samples": 700,
+  "initial_bytes_preserved": true,
+  "candidate_sources": 650,
+  "excluded_sources": 2459,
+  "metadata_files_verified": 1894,
+  "catalog": {
+    "rows": 175000,
+    "sources": 25000,
+    "official_row_counts": {
+      "train": 164500,
+      "val": 3500,
+      "test": 7000
+    },
+    "official_source_counts": {
+      "train": 23500,
+      "val": 500,
+      "test": 1000
+    },
+    "groups": {
+      "EQ": 43142,
+      "Stereo": 7434,
+      "Reverb": 24160,
+      "Reverb+Stereo": 2352,
+      "EQ+Reverb": 14991,
+      "Amplitude+EQ+Reverb": 6351,
+      "Amplitude": 11937,
+      "Dynamics": 13327,
+      "Dynamics+EQ": 7891,
+      "Amplitude+EQ": 7889,
+      "Dynamics+EQ+Reverb": 6239,
+      "EQ+Stereo": 4947,
+      "EQ+Reverb+Stereo": 3448,
+      "Amplitude+Dynamics": 1945,
+      "Amplitude+Reverb": 3691,
+      "Amplitude+Reverb+Stereo": 638,
+      "Dynamics+EQ+Stereo": 1683,
+      "Amplitude+Dynamics+Reverb": 1131,
+      "Amplitude+EQ+Stereo": 1629,
+      "Dynamics+Stereo": 1294,
+      "Amplitude+Stereo": 1290,
+      "Amplitude+Dynamics+EQ": 2915,
+      "Dynamics+Reverb": 3710,
+      "Dynamics+Reverb+Stereo": 644,
+      "Amplitude+Dynamics+Stereo": 322
+    },
+    "cross_split_sources": 0
+  },
+  "seed": 20261110,
+  "stratum_quotas": {
+    "airy": 9,
+    "vocal": 9,
+    "dark": 3,
+    "mud": 9,
+    "boom": 11,
+    "warm": 7,
+    "bright": 4,
+    "small": 1,
+    "clarity": 4,
+    "big": 1,
+    "mic": 1,
+    "volume": 1
+  },
+  "source_coverage": {
+    "clarity": 16,
+    "boom": 11,
+    "airy": 13,
+    "bright": 14,
+    "dark": 15,
+    "mud": 19,
+    "warm": 17,
+    "vocal": 12,
+    "mic": 24,
+    "xband": 42,
+    "comp": 47,
+    "punch": 22,
+    "small": 22,
+    "big": 26,
+    "mix": 34,
+    "real": 42,
+    "volume": 18,
+    "stereo": 29,
+    "clip": 51
+  },
+  "cached_shards_available": 64,
+  "required_shards": 40,
+  "cached_bytes": 10666758201,
+  "fgd_overlap": 0,
+  "prior_source_overlap": 0,
+  "validation_or_test_sources": 0,
+  "metric_calls": 0,
+  "new_jobs": 0,
+  "gpu_hours": 0,
+  "triggers": {
+    "H1": {
+      "mean": -0.10848606838016979,
+      "threshold": -0.1
+    },
+    "H4": {
+      "mean": -0.014051178596848613,
+      "threshold": -0.02
+    }
+  },
+  "limitations": "Extension is conditioned on availability of existing pure-train shard caches; report this sampling restriction. It never reuses FGD train/dev/select sources or initial score requests.",
+  "next": "Verify recipient cache access; prepare bounded source-disjoint materialization/generation/scoring owners under unchanged Phase R design; retain all original forty-source scores and aggregate once after complete audit."
+}

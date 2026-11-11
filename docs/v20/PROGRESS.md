@@ -3303,3 +3303,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:44:13.196384+00:00 — PRE-STEP R/bounded collect-json bootstrap-fgd-train-cache: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T00:44:19.978914+00:00 — RESULT R/bounded collect-json bootstrap-fgd-train-cache: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T004413.196054+0000/result.json; original remote job retained.
+
+2026-11-11T00:45:09.217674+00:00 — PRE-STEP R/registered one-time extension manifest: authority=AUTHORIZATION.md v20c item 4, CAUSAL_ABLATION.md:24 and fix-3; duplicate check=original forty-source result/manifest immutable, no extension directory or submission, all FGD/prior sources excluded; account=none/GPU=0. Select sixty additional official-train sources by metadata only from already hash-verified cached shards. No audio transfer, metric call or FGD training.
+
+2026-11-11T00:45:11.994262+00:00 — RESULT R/registered extension frozen: original 40 preserved + 60 disjoint train sources; cached shards only, no new HF/Mac audio, no metric/model/GPU calls. Evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-v1/audit.json
