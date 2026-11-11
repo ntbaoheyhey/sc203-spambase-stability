@@ -7973,3 +7973,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:51:16.234500+00:00 — PRE-STEP R/submit dft-f0-score-01-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-score-01-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T21:51:23.365788+00:00 — RESULT R/submit dft-f0-score-01-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T215116.234776+0000/result.json; no retry.
+
+2026-11-11T21:51:51.448999+00:00 — PRE-STEP R/submit dft-f0-render-07-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=cementtttt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-render-07-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T21:51:56.878613+00:00 — RESULT R/submit dft-f0-render-07-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T215151.449159+0000/result.json; no retry.
+
+2026-11-11T21:52:18.729382+00:00 — PRE-STEP v23/F0 seal-audit preparation: authority=W.6/section 2/5b; duplicate check=existing scorer and render identities, no prior remote seal-audit certificate; account=none, GPU=0. Prepare JSON/hash-only audit code and Kaggle-only corruption tests; no local metric, model, audio or statistical work.
