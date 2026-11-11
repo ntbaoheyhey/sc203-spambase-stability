@@ -7425,3 +7425,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:39:03.793482+00:00 — PRE-STEP v22/D-0 CPU evaluation continuation: authority=v22 D-0,2,5b,5e; duplicate check=latest full reconciliation table, original submitted CPU identities, committed runtime preparation and terminal evidence; account=none/GPU=0. Preserve original work; reconcile only evaluator certification and ongoing owners.
 
 2026-11-11T18:39:04.191017+00:00 — RESULT v22/D-0 CPU evaluation continuation: original jobs preserved; evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T183903.793014+0000/receipt.json
+
+2026-11-11T18:40:05.798229+00:00 — PRE-STEP R/submit f0-eval-cpu-check-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-eval-cpu-check-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T18:40:10.956989+00:00 — RESULT R/submit f0-eval-cpu-check-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T184005.798420+0000/result.json; no retry.
