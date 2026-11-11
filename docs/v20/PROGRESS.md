@@ -6225,3 +6225,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:00:00.797765+00:00 — RESULT R/bounded collect-json train-audio-p13-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T115504.927550+0000/result.json; original remote job retained.
 
 2026-11-11T12:00:25.926161+00:00 — RESULT R/bounded collect-json train-audio-p20-v22: PARKED_OBSERVER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T115940.634675+0000/result.json; original remote job retained.
+
+2026-11-11T12:00:35.063869+00:00 — RESULT R/bounded collect-json train-audio-p15-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T115606.000730+0000/result.json; original remote job retained.
