@@ -3997,3 +3997,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:26:59.599544+00:00 — RESULT R/bounded collect-json extension-codec-4-capacity-r1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T022657.863345+0000/result.json; original remote job retained.
 
 2026-11-11T02:27:02.252780+00:00 — RESULT R/extension dataset verify sirvesta128: RECIPIENT_PRIVATE_EXTENSION_DATASETS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T022655.356235+0000/result.json
+
+2026-11-11T02:27:59.377294+00:00 — PRE-STEP v22/R unique extension score ownership: authority=AUTHORIZATION.md single v22 entry and registered extension; duplicate check=sixty committed new sources, all original render plans and no extension score submission; account=none/GPU=0. Planning only; no metrics or outcomes read.
+
+2026-11-11T02:27:59.916467+00:00 — RESULT v22/R ownership locked: 12 complete-source owners, no overlap with original forty sources; evidence=outputs/v16_20261108T162135Z/v22/extension-scoring-v1/ownership.json
+
+2026-11-11T02:28:00.572640+00:00 — PRE-STEP R/bounded collect-json extension-render-1-capacity-r1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
