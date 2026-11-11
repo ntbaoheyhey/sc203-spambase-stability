@@ -8297,3 +8297,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T23:06:31.586622+00:00 — PRE-STEP v23/F0 gate owner routing: authority=section 2/W.6/5b/fix-1; duplicate check=original gate preparation is unsubmitted, recovered first score owners have unique committed identities; account=none/GPU=0. Fix only exact owner paths; unchanged full-support audit, statistical code and thresholds. No local test/statistic/metric or new job.
 
 2026-11-11T23:06:31.671226+00:00 — RESULT v23/F0 recovered owner paths prepared; original gate preserved; evidence=outputs/v16_20261108T162135Z/v23/f0-gate-owner-routing-v1/receipt.json
+
+2026-11-11T23:07:08.169138+00:00 — PRE-STEP R/poll encoder-x-cost-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=cementtttt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/encoder-x-cost-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T23:07:10.979586+00:00 — RESULT R/poll encoder-x-cost-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T230708.169354+0000/result.json; no retry.
