@@ -6675,3 +6675,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:47:08.900904+00:00 — PRE-STEP v22/context continuation: authority=AUTHORIZATION.md:57-67, fix-1/fix-3 and v22; duplicate check=original committed identities, complete collection hashes and live local collectors; account=none/GPU=0. Reconcile successful I/O recovery, full-cache preparation and original native-mono results. No remote replay, metric, training or amendment.
 
 2026-11-11T13:47:15.893636+00:00 — RESULT v22/context continuation: original evidence rehashed; collected sources={"audio": 570, "ec": 486}; no new job or scientific result; evidence=outputs/v16_20261108T162135Z/v22/context-continuation/2026-11-11T134708.900635+0000/receipt.json
+
+2026-11-11T13:47:50.749738+00:00 — PRE-STEP v22/active cache status batch: authority=v22 section 5/5b/5e; duplicate check=original submitted identities, status-only, no metric or new job; accounts=lquangnhtt; GPU=0. Serialized per account, preserving all running owners and collectors.
+
+2026-11-11T13:47:58.540752+00:00 — RESULT v22/active cache status batch: [["train-ec-p04-v22", "COMPLETE"], ["train-ec-p11-v22", "RUNNING"], ["train-ec-p17-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cache-status/2026-11-11T134750.729863+0000/receipt.json
