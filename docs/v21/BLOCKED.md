@@ -201,3 +201,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one failed transport, one successful read-only inventory diagnosis; no scientific metric rerun.
 - Next alternative: one immutable private CPU transport recovery accepts only the observed mount-added `__output__.json`, records its hash separately, and preserves the full original inventory and every original metric seal. Eleven integrity tests pass.
 - User decision: none for this authorized transport recovery; no missing/changed original file is accepted.
+
+## 2026-11-11T00:14:56.701670+00:00 — original codec metadata transport cancelled
+
+- Item: codec-metadata-export-v2 was observed as CANCEL_ACKNOWLEDGED; no task cancellation call was sent.
+- Evidence: `outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/cancel-diagnosis/receipt.json` and original redacted log/listing; all original scored owners are preserved.
+- Attempts: original inventory-mismatch transport, successful inventory diagnosis, then one diagnosed transport recovery.
+- Next alternative: inspect the retained log and reconcile completed original archive manifests first; use smaller metadata-only transports or original serialized collection for unmatched owners only. Continue ablation/baseline work.
+- User decision: none for authorized metadata transport; no integrity waiver or rescore.
