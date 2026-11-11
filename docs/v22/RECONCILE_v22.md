@@ -1753,3 +1753,10 @@ Evidence: `outputs/v16_20261108T162135Z/v22/context-continuation/2026-11-11T1347
 | Native-mono p04/p11/p17 | IN PROGRESS | Audio COMPLETE; preserve original p17 collector checkpoint; finish sole EC owners |
 | Blend frontier | IN PROGRESS | Original first owner COMPLETE; reconcile original partial collection before further transport |
 | F0 quality gates / F1 / F2 | NOT STARTED | Complete cache, actual I/O feasibility and immutable matched budgets precede training |
+
+## 2026-11-11T13:53:09.703475+00:00 — original-cache F0 entry prepared
+
+| Item | State | Evidence / remaining |
+|---|---|---|
+| Paired F0 original-cache entry | DONE locally | `outputs/v16_20261108T162135Z/v22/paired-f0-entry-preparation-v1/receipt.json`; 8 synthetic ownership/integrity tests; same certified training worker |
+| F0 FGD/DFT quality | NOT STARTED | Wait for full-cache audit, measured paired session bounds and fresh quota; entry tests repeat before any training |
