@@ -1,17 +1,17 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T00:01:14.894761+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 bounded poll baseline-score-dev2-part1
+Updated UTC: 2026-11-11T00:01:24.168393+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 bounded poll ablation-metadata-export-1-4
 Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4c5817fcfb38f5c73915a8b9baf800f450c26815`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `69c5a4d6fe5f81ce7f22b1e0762ec4ccbf9757ff`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T000114.894761+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 148.730 GB (148729786368 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T000124.168393+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 148.729 GB (148729450496 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 57 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| vientaifjs | vientaifjs/sc203-v20-ablation-metadata-export-1-4-20261110 / 144288648 | 2026-11-10T23:54:00.526143+00:00 | RUNNING / 2026-11-10T23:55:08.677726+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| vientaifjs | vientaifjs/sc203-v20-ablation-metadata-export-1-4-20261110 / 144288648 | 2026-11-10T23:54:00.526143+00:00 | COMPLETE / 2026-11-11T00:01:24.093354+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-ablation-score-1-1-20261110 / 144264142 | 2026-11-10T20:20:31.122776+00:00 | RUNNING / 2026-11-11T00:00:27.788143+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-ablation-score-1-2-20261110 / 144264176 | 2026-11-10T20:20:46.813020+00:00 | RUNNING / 2026-11-10T23:55:47.053861+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-ablation-score-1-3-20261110 / 144264908 | 2026-11-10T20:25:31.342325+00:00 | RUNNING / 2026-11-11T00:01:06.828124+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -32,7 +32,7 @@ All 57 tracked job identities and receipt hashes are in the evidence file; termi
 | aajayagh | aajayagh/sc203-v20-codec-score-run1400-4part-4-20261110 / 144257474 | 2026-11-10T19:21:49.590285+00:00 | COMPLETE / 2026-11-10T22:19:12.173407+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 18736, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
+Process PIDs: 18797, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); six profiles at :33.
