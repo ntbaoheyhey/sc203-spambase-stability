@@ -7581,3 +7581,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:17:43.750408+00:00 — PRE-STEP v23/W.3 original certificate closure and W.2 cache consumer: authority=W.3/W.2/W.6 and 5b; duplicate check=original encoder collection, existing preparation hashes and absent unique cache-check identity; account=mnhcutephoomaique prospective CPU, quota=0 GPU. Mac verifies small receipts and serializes code only; all tests run on Kaggle.
 
 2026-11-11T20:17:43.829124+00:00 — RESULT v23/W.3 original 13/13 contracts verified; W.2 cache consumer prepared for remote tests; evidence=outputs/v16_20261108T162135Z/v23/cache-consumer-preparation-v1/receipt.json
+
+2026-11-11T20:18:51.223149+00:00 — PRE-STEP R/submit f0-cache-check-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-cache-check-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T20:18:55.461199+00:00 — RESULT R/submit f0-cache-check-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T201851.223386+0000/result.json; no retry.
