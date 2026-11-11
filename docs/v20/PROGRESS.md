@@ -6981,3 +6981,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T15:08:29.957113+00:00 — RESULT R/bounded poll full-cache-r1-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T150827.619651+0000/result.json; original remote job retained.
 
 2026-11-11T15:08:53.431749+00:00 — PRE-STEP v22/second serial blend owner preparation: authority=v22 V change 2 and 5b/5e; duplicate check=committed 64-owner serial plan, collected first owner and passing sparse certificate, second owner has no bundle/intent; account=lquangnhtt CPU/GPU=0. Preserve original scientific scorer, use certified sparse seal import and pinned original baseline. No new metric until private access and immutable submission guards pass.
+
+2026-11-11T15:10:35.881284+00:00 — RESULT v22/second serial blend owner bound: 19 isolated tests PASS, inherited 10864 seals unchanged; private access precedes first submission; evidence=outputs/v16_20261108T162135Z/v22/blend-second-owner-binding-v1/receipt.json
+
+2026-11-11T15:11:36.746324+00:00 — PRE-STEP v22/full-cache original progress observation: authority=sections 5b/5e; duplicate check=single original running full-cache-r1-v22 identity; account=lquangnhtt/GPU=0. Bounded read-only live logs, no retry or job mutation.
+
+2026-11-11T15:11:54.451682+00:00 — RESULT v22/full-cache original log observation saved; evidence=outputs/v16_20261108T162135Z/v22/full-cache-live-observations/2026-11-11T151154.449879+0000/receipt.json
+
+2026-11-11T15:15:52.786015+00:00 — PRE-STEP v22/second-owner checkpoint reconciliation: authority=fix-1 and v22 5b/5e; duplicate check=original preparation and completed log observation receipts, no submission intent; account=none/GPU=0. Preserve staged blobs and pinned source bytes; finish local whitespace-rejected checkpoint without repeating preparation, tests, logs, metrics or remote jobs.
+
+2026-11-11T15:16:13.274351+00:00 — RESULT v22/local checkpoint reconciled: all 19-test preparation evidence, original live log and pinned bundle bytes retained; evidence=outputs/v16_20261108T162135Z/v22/second-owner-checkpoint-reconciliation/2026-11-11T151552.785566+0000/receipt.json
