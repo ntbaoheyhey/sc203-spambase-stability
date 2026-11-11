@@ -4381,3 +4381,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T04:11:43.061843+00:00 — RESULT R/bounded collect-json baseline-score-dev4-part1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T035739.818443+0000/result.json; original remote job retained.
 
 2026-11-11T04:16:33.311738+00:00 — STATE HEAD mismatch: prior checkpoint 34e88be254ad29e4672082538ddcf2a6371183f8, live e1cd1097674aedd544151fced3f39868f001fcd0; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T041633.311738+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-11T04:16:55.568609+00:00 — PRE-STEP v22/resume after user interruption: authority=AUTHORIZATION.md single v22 entry and latest identical v22 prompt; duplicate check=original submissions, collection hashes and live collectors; account=none, quota=0 GPU. Preserve all remote jobs and original collectors; no repeated amendment.
+
+2026-11-11T04:16:59.644061+00:00 — RESULT v22/continuation after interruption: original collections verified, collector retained, repeated prompt identical; evidence=outputs/v16_20261108T162135Z/v22/resume/2026-11-11T041655.567757+0000/receipt.json
