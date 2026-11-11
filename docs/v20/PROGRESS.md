@@ -7831,3 +7831,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:26:35.031534+00:00 — RESULT R/bounded collect-json bootstrap-f0-tnpham-v23: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T212630.724800+0000/result.json; original remote job retained.
 
 2026-11-11T21:26:58.218192+00:00 — RESULT v23/F0 original continuation: [["dft-f0-render-01-v23", "RUNNING"], ["fgd-f0-render-01-v23", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v23/f0-continuation-observations/2026-11-11T212633.244082+0000/receipt.json
+
+2026-11-11T21:28:18.405640+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/shared-f0-inputs-v1/access-plan.json and original source identities/receipts; account=tietietie, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T21:28:20.119953+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/blend-dev-source-04-v22-binding-v1/access-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T21:28:24.656271+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T212818.405848+0000/result.json
+
+2026-11-11T21:28:33.859443+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T212820.120108+0000/result.json
