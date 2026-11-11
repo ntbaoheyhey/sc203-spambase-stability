@@ -7985,3 +7985,17 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:53:08.364763+00:00 — RESULT R/submit fgd-f0-render-08-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T215301.376365+0000/result.json; no retry.
 
 2026-11-11T21:53:09.950700+00:00 — RESULT v23/F0 seal-audit preparation: seven corruption/read-only tests prepared for Kaggle, no local execution; evidence=outputs/v16_20261108T162135Z/v23/f0-score-audit-preparation-v1/receipt.json
+
+2026-11-11T21:54:12.076450+00:00 — PRE-STEP v23/F0 original continuation: authority=D-0, W.1/W.6 and 5b/5e; duplicate check=original committed spec/submission and existing result collections; account=lquangnhtt read-only/quota=0 GPU. Poll and read small logs only; retain original training/rendering, prepared datasets and all sealed metrics.
+
+2026-11-11T21:54:13.247116+00:00 — PRE-STEP R/submit dft-f0-render-08-dist-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tnpham1710, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-render-08-dist-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T21:54:14.395083+00:00 — PRE-STEP v23/F0 distributed first request after local lock: authority=W.6/fix-1; duplicate check=no HTTP, identity, intent or registered job; original failed dispatch retained; account=sirvesta128/CPU/GPU=0; recipient pins match committed distribution. No remote retry.
+
+2026-11-11T21:54:14.491232+00:00 — RESULT v23/F0 distributed first request: BLOCKED_RECONCILE_NO_RESUBMIT; evidence=outputs/v16_20261108T162135Z/v23/local-dispatch-recovery/2026-11-11T215414.490796+0000/receipt.json
+
+2026-11-11T21:54:19.668367+00:00 — RESULT R/submit dft-f0-render-08-dist-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T215413.247393+0000/result.json; no retry.
+
+2026-11-11T21:54:48.976278+00:00 — RESULT v23/F0 original continuation: [["dft-f0-score-01-v23", "RUNNING"], ["fgd-f0-render-01-v23", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v23/f0-continuation-observations/2026-11-11T215412.076099+0000/receipt.json
+
+2026-11-11T21:55:43.486098+00:00 — RESULT v23/local code-format checkpoint repair: never-submitted audit bundle trailing blank line corrected; original indexed bytes preserved in outputs/v16_20261108T162135Z/v23/f0-score-audit-preparation-v1/local-format-remedy.json; no remote action or scientific change.
