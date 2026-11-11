@@ -5749,3 +5749,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T09:14:52.085839+00:00 — RESULT v22/combined Phase R analyze: COMPLETE; evidence=outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json; original forty-source result unchanged; metric_calls=0/GPU=0.
 
 2026-11-11T09:19:45.463516+00:00 — PRE-STEP v22/combined state continuation: authority=v22 D-0, R.3 and fix-1; duplicate check=committed combined analysis/audit and absent report intent; account=none/GPU=0. Repair local reporting preparation binding (v2 receipt not yet created) and stale state selector; no statistical replay or metric.
+
+2026-11-11T09:20:37.028242+00:00 — PRE-STEP v22/collect original mounted-metadata certification: authority=v22 V change 2 and 5e; duplicate check=original private CPU submission, absent collection/live collector; account=lquangnhtt/GPU=0. Fetch only four verifier summaries; preserve all 33,096 original local metadata files and avoid their repeat transfer. No new scoring or job.
+
+2026-11-11T09:20:41.061274+00:00 — RESULT v22/original metadata certification: PARKED_SUMMARY_OBSERVER_DIAGNOSE; evidence=outputs/v16_20261108T162135Z/v22/expanded-metadata-collections/2026-11-11T092037.027358+0000/result.json
