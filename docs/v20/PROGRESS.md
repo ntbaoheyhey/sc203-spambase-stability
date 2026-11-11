@@ -7697,3 +7697,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:04:50.139738+00:00 — PRE-STEP v23/F0 original continuation: authority=D-0, W.1/W.6 and 5b/5e; duplicate check=original committed spec/submission and existing result collections; account=lquangnhtt read-only/quota=0 GPU. Poll and read small logs only; retain original training/rendering, prepared datasets and all sealed metrics.
 
 2026-11-11T21:05:12.950483+00:00 — RESULT v23/F0 original continuation: [["fgd-f0-cpu-r1-v22", "COMPLETE"], ["dft-f0-render-01-v23", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v23/f0-continuation-observations/2026-11-11T210450.139460+0000/receipt.json
+
+2026-11-11T21:05:52.862504+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=mnhcutephoomaique/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:05:53.989564+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=vientaifjs/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:05:55.198410+00:00 — PRE-STEP v23/F0 recipient probe: authority=W.6 eight-profile distribution and 5b; duplicate check=read-only dependency access, no original jobs changed; account=aajayagh/quota=0 GPU. Verify private metadata/source versions before any new recipient bundle; no download, publication, model, metric, or training.
+
+2026-11-11T21:06:03.463791+00:00 — PRE-STEP v23/selected original reports fgd-f0-cpu-r1-v22: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=225000000, projected free=86441059776. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-11T21:06:03.542851+00:00 — RESULT v23/selected reports fgd-f0-cpu-r1-v22: PARKED_SELECTED_OBSERVER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-11T210603.463428+0000/receipt.json
