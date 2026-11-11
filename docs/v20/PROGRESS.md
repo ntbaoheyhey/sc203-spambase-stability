@@ -3589,3 +3589,27 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:15:27.787378+00:00 — PRE-STEP R/submit extension-codec-5: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/extension-codec-5/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T01:15:33.630317+00:00 — RESULT R/submit extension-codec-5: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T011527.787549+0000/result.json; no retry.
+
+2026-11-11T01:16:04.533315+00:00 — PRE-STEP R/extension render owner 6: authority=AUTHORIZATION.md registered extension and fix-3; duplicate check=unique new train sources, original complete audio hash receipt, absent render owner folders; account=tietietie, GPU=0 preparation only. GPU launch still requires fresh quota, exact recipient access and private model verification.
+
+2026-11-11T01:16:04.565055+00:00 — RESULT R/extension render owners prepared: part 6 on tietietie, CPU/GPU owners fixed to original audio and unchanged scientific source hashes; no submission or metric call. Evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-render-v1/part-6/plan.json
+
+2026-11-11T01:16:05.701110+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev2-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:16:06.795770+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev1-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:16:07.494737+00:00 — RESULT R/bounded collect-json baseline-score-dev2-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011605.700765+0000/result.json; original remote job retained.
+
+2026-11-11T01:16:07.914091+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev1-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:16:09.124079+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev2-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:16:09.797883+00:00 — RESULT R/bounded collect-json baseline-score-dev1-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011606.795441+0000/result.json; original remote job retained.
+
+2026-11-11T01:16:10.240097+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev3-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:16:11.186412+00:00 — RESULT R/bounded collect-json baseline-score-dev2-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011609.123739+0000/result.json; original remote job retained.
+
+2026-11-11T01:16:11.350604+00:00 — PRE-STEP R/bounded collect-json baseline-score-dev4-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:16:14.420397+00:00 — RESULT R/bounded collect-json baseline-score-dev4-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011611.350310+0000/result.json; original remote job retained.
