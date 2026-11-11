@@ -595,3 +595,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one bounded operation; zero metrics/jobs.
 - Next alternative: inspect transport, retain verified owner-local route, continue independent work.
 - User decision: none for existing private six-account scope.
+
+## 2026-11-11T18:01:08.689742+00:00 — both original CUDA F0 pilots parked
+
+- Item: CUDA illegal memory access in both original arms; root cause unknown. FGD completed 8 steps, DFT 26; each required 77. No final checkpoint or F0 quality result.
+- Evidence: `outputs/v16_20261108T162135Z/v22/f0-cuda-diagnosis-cpu-profile-v1/receipt.json`.
+- Attempts: one original scientific pilot per arm, zero recoveries; all logs, losses and full reservations retained.
+- Next alternative: matched CPU profile under section 5e, then only a feasible, certified immutable CPU recovery. No unchanged CUDA retry or evaluation of incomplete weights.
+- User decision: none for the explicitly permitted CPU alternative; no gate or integrity waiver.

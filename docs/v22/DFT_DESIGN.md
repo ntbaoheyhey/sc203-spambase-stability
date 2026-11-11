@@ -75,3 +75,7 @@ The arithmetic-only planner passes nine synthetic tests, including cumulative pe
 ## 2026-11-11T17:24:33.240526+00:00 — final-only evaluation transport and whole-source plan
 
 The original full-length CPU profile is COMPLETE and collected. Its synthetic timings are reused to partition all 64 train-dev sources into 19 whole-source groups per arm, preserving original baseline ownership. The inherited checkpoint transport rejects partial/wrong-arm/wrong-step checkpoints, changed hashes, foreign owners and unsafe paths. Existing Cv scores stay at their original sealed owners. Original numerical renderers and gates are unchanged. Local packaged integration tests PASS; remote contracts, real mounted setup, final pilot receipts and private asset access still precede scientific evaluation. No quality result is inferred. Evidence: `outputs/v16_20261108T162135Z/v22/f0-evaluation-transport-preparation-v1/receipt.json`.
+
+## 2026-11-11T18:01:08.689742+00:00 — original CUDA attempts preserved
+
+Both original pilots ended in CUDA illegal memory access before their fixed final step. They have no F0 quality result. Evidence `outputs/v16_20261108T162135Z/v22/f0-cuda-diagnosis-cpu-profile-v1/receipt.json`. A synthetic CPU training profile is prepared for both unchanged models and loss functions. Only device execution and diagnostic accounting differ; CPU feasibility, guards and actual recovery remain pending.
