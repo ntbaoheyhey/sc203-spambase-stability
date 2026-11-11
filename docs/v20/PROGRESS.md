@@ -5947,3 +5947,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:57:12.179524+00:00 — RESULT v22/binary evidence private verify: VERIFIED_PRIVATE_ACCESS; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/private-access/verify-tietietie-2026-11-11T105710.119344+0000/result.json
 
 2026-11-11T10:57:14.040289+00:00 — RESULT v22/binary evidence private verify: VERIFIED_PRIVATE_ACCESS; evidence=outputs/v16_20261108T162135Z/v22/binary-evidence-transport-v1/private-access/verify-mnhcutephoomaique-2026-11-11T105711.343720+0000/result.json
+
+2026-11-11T10:59:31.453771+00:00 — PRE-STEP R/bounded poll train-audio-p04-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T10:59:32.861436+00:00 — PRE-STEP v22/deduplicate original-source access checks: authority=AUTHORIZATION.md private SC203 input verification and v22 section 5e; duplicate check=committed eighteen unique owners, same original source identities retained, existing binary grant only; accounts=five prepared cache accounts/CPU/GPU=0. Prepare one union per account so shared original kernels are read once, then bind each job to its verified subset.
+
+2026-11-11T10:59:32.864104+00:00 — RESULT v22/five account union plans prepared; no permission or network operation; evidence=outputs/v16_20261108T162135Z/v22/train-cache-access-union-v1/receipt.json
+
+2026-11-11T10:59:33.882623+00:00 — RESULT R/bounded poll train-audio-p04-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T105931.453365+0000/result.json; original remote job retained.
