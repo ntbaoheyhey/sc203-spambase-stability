@@ -3885,3 +3885,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:00:27.078027+00:00 — RESULT R/bounded poll extension-render-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T020024.717961+0000/result.json; original remote job retained.
 
 2026-11-11T02:00:39.790951+00:00 — RESULT R/bounded collect-json baseline-score-dev3-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T013826.661225+0000/result.json; original remote job retained.
+
+2026-11-11T02:00:48.048898+00:00 — PRE-STEP group/share: authority=AUTHORIZATION.md additional-accounts/group amendment and user exact group URL; duplicate check=existing owner inventory/IAM before change; account=aajayagh, GPU=0; target=aajayagh/sonicmaster-private-vae-f21265c1. No notebook submission or metric call.
+
+2026-11-11T02:00:55.103151+00:00 — RESULT group/share: SC203_GROUP_IAM_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/v2-share-aajayagh-2026-11-11T020048.048363+0000/result.json
