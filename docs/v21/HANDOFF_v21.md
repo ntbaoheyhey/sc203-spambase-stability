@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T01:20:03.693150+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T01:20:23.323307+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R submit extension-codec-6
-Exact next action: Monitor original extension GPU/CPU and baseline owners; no FGD training until the registered extension and prerequisites pass.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `a717764625fe937f99fb9f542527a8d890d46ec6`.
+Phase/step: v21 extension private dataset verify lquangnhtt
+Exact next action: Continue independent extension owners; launch only with exact private input/model verification and fresh quota, preserving active original collectors.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `010ea50d84212d7410018d124f1a32b0c030f45b`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T012003.693150+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 147.342 GB (147341688832 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T012023.323307+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 147.332 GB (147331719168 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 77 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -26,7 +26,7 @@ All 77 tracked job identities and receipt hashes are in the evidence file; termi
 | mnhcutephoomaique |  / 0 | 2026-11-11T01:12:54.921116+00:00 | NOT_YET_POLLED / 2026-11-11T01:12:54.921116+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-codec-5-20261110 / 144301164 | 2026-11-11T01:15:29.133823+00:00 | RUNNING / 2026-11-11T01:19:15.101519+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-extension-codec-6-20261110 / 144301619 | 2026-11-11T01:19:46.523570+00:00 | NOT_YET_POLLED / 2026-11-11T01:19:46.523570+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
-| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-extension-render-4-20261110 / 144300631 | 2026-11-11T01:11:58.961382+00:00 | RUNNING / 2026-11-11T01:14:52.387910+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-extension-render-4-20261110 / 144300631 | 2026-11-11T01:11:58.961382+00:00 | RUNNING / 2026-11-11T01:20:26.813296+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-render-5-20261110 / 144301044 | 2026-11-11T01:15:04.344532+00:00 | RUNNING / 2026-11-11T01:19:13.964602+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-extension-render-6-20261110 / 144301576 | 2026-11-11T01:19:20.053515+00:00 | NOT_YET_POLLED / 2026-11-11T01:19:20.053515+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
