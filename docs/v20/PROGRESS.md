@@ -7999,3 +7999,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:54:48.976278+00:00 — RESULT v23/F0 original continuation: [["dft-f0-score-01-v23", "RUNNING"], ["fgd-f0-render-01-v23", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v23/f0-continuation-observations/2026-11-11T215412.076099+0000/receipt.json
 
 2026-11-11T21:55:43.486098+00:00 — RESULT v23/local code-format checkpoint repair: never-submitted audit bundle trailing blank line corrected; original indexed bytes preserved in outputs/v16_20261108T162135Z/v23/f0-score-audit-preparation-v1/local-format-remedy.json; no remote action or scientific change.
+
+2026-11-11T21:56:17.721713+00:00 — PRE-STEP R/submit fgd-f0-render-09-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-render-09-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T21:56:18.853487+00:00 — PRE-STEP R/submit f0-score-audit-check-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-score-audit-check-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T21:56:18.984970+00:00 — RESULT R/submit f0-score-audit-check-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T215618.853722+0000/result.json; no retry.
+
+2026-11-11T21:56:23.996569+00:00 — RESULT R/submit fgd-f0-render-09-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T215617.721943+0000/result.json; no retry.
