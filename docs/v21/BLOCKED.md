@@ -435,3 +435,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: original upload preserved; new read-only paginated inventory, no repeated GetDataset, upload, grant or scientific call.
 - Next alternative: verify exact expanded member hashes inside the owner or a verified recipient CPU session; keep original two-file assumption and failed readbacks as evidence.
 - User decision: none for this transport-only alternative; integrity and private visibility remain required.
+
+## 2026-11-11T08:30:03.198260+00:00 — expanded metadata pagination rate limit
+
+- Item: original dataset private owner/version verified, complete API inventory unavailable after HTTP 429.
+- Evidence: `outputs/v16_20261108T162135Z/v22/blend-metadata-transport-v1/operations/verify-expanded-2026-11-11T082727.184463+0000/result.json`; final HTTP receipt retained.
+- Attempts: original metadata readback, diagnosed expanded listing, one interrupted pagination; zero automatic retries and no scientific calls.
+- Next alternative: preserve pagination as incomplete; after cooldown run a single owner-local CPU mounted-byte verifier against every committed member hash. Do not repeat the upload or weaken integrity checks.
+- User decision: none for this allowed transport-only alternative.

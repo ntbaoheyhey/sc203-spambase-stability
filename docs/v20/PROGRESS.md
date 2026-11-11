@@ -5621,3 +5621,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:28:12.613972+00:00 — PRE-STEP R/bounded live observation extension-score-3-2: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=sirvesta128, GPU=0. Timeout detaches observer only.
 
 2026-11-11T08:28:30.038852+00:00 — RESULT R/bounded live observation extension-score-3-2: {"elapsed_seconds": 9058.82574509, "completed_records": 189, "row": "R7-1986938_deg6"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T082812.614556+0000/result.json
+
+2026-11-11T08:30:03.197937+00:00 — PRE-STEP v22/reconcile metadata observer 429: authority=fix-1/5e; duplicate check=original observer exited, retained HTTP receipts, no retry or job; account=none/GPU=0. The remote guard inherits BaseException, so original observer exited before writing its summary; preserve that failure and park pagination.
+
+2026-11-11T08:30:03.203886+00:00 — RESULT v22/metadata 429 preserved and pagination parked; evidence=outputs/v16_20261108T162135Z/v22/blend-metadata-transport-v1/operations/verify-expanded-2026-11-11T082727.184463+0000/result.json
