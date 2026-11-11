@@ -7327,3 +7327,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T18:05:53.805994+00:00 — PRE-STEP v22/D-0 CPU continuation: authority=v22 D-0 and 5b/5e; duplicate check=committed original identities, latest reconciliation table, diagnosis and private-input receipts; account=none/GPU=0. Preserve both terminal CUDA pilots, original Pareto owner and all seals; continue the already-prepared CPU profile without repeating authorization or science.
 
 2026-11-11T18:05:54.128463+00:00 — RESULT v22/D-0 CPU continuation: evidence=outputs/v16_20261108T162135Z/v22/session-reentry/2026-11-11T180553.806222+0000/receipt.json; no replay.
+
+2026-11-11T18:06:27.370756+00:00 — PRE-STEP R/submit f0-train-cpu-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-train-cpu-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T18:06:35.402870+00:00 — RESULT R/submit f0-train-cpu-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T180627.370955+0000/result.json; no retry.
