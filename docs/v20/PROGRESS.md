@@ -6245,3 +6245,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:02:13.823018+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T120207.316291+0000/result.json
 
 2026-11-11T12:02:13.982395+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T120206.183729+0000/result.json
+
+2026-11-11T12:03:59.142461+00:00 — RESULT R/bounded collect-json train-audio-p18-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T115908.236320+0000/result.json; original remote job retained.
