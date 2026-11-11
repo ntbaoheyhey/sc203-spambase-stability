@@ -5741,3 +5741,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T09:13:05.169506+00:00 — PRE-STEP v22/terminal GPU accounting: authority=v22 V.4 and section 5e; duplicate check=read original ledger and terminal receipt hashes only, no quota reservation or new session; account=none/GPU=0. Include all eight authorized profile names and distinguish billed usage from retained reservations.
 
 2026-11-11T09:14:23.309942+00:00 — PRE-STEP v22/combined Phase R analyze: authority=v22 R.2 and committed extension scope; duplicate check=all twenty original collections/seals, complete common support and absent exclusive stage intent; account=none/quota=0 GPU. Stored-score audit or single unchanged registered analysis; no new metric calls.
+
+2026-11-11T09:14:48.736674+00:00 — PRE-STEP v22/reconcile original terminal GPU sessions: authority=v22 V.4 and section 5b; duplicate check=existing reservation IDs and absence of terminal receipts, all original jobs retained; account=original ledger owners, new GPU=0. Diagnose prior local snapshot failure: rejected reservation and terminal sessions not yet accounted are distinct. Read original logs only; append each missing terminal once through the existing accounting helper.
+
+2026-11-11T09:14:49.144959+00:00 — RESULT v22/terminal accounting: 7 original sessions appended once; 1 rejected no-session reservation preserved; issues=0; evidence=outputs/v16_20261108T162135Z/v22/terminal-accounting-reconcile/2026-11-11T091448.737257+0000/receipt.json
+
+2026-11-11T09:14:52.085839+00:00 — RESULT v22/combined Phase R analyze: COMPLETE; evidence=outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json; original forty-source result unchanged; metric_calls=0/GPU=0.
