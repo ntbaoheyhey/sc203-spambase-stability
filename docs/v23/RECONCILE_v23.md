@@ -300,3 +300,7 @@ Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T225956.7
 The unsubmitted DFT partitions 18/19 are routed to already verified tietietie/tnpham1710 recipients. Their former dist preparations remain preserved and must never be submitted. All scientific fields and source bytes remain unchanged; the original rejected-no-job partition 17 has a distinct prepared recovery. Both trained arms remain matched at 77 CPU steps. Full-dev quality and F1/F2 remain pending.
 
 Evidence: `outputs/v16_20261108T162135Z/v23/f0-remaining-render-balance-v1/receipt.json`.
+
+## 2026-11-11T23:06:31.670961+00:00 — exact recovered scorer routing
+
+Full-support gate preparation now names the committed FGD temporary-parent owner and DFT first recovery for partition 1. Other partitions retain their original names. This changes two path expressions only; numerical modules, all nineteen-partition checks, seal verification and thresholds are unchanged. Gates remain NOT STARTED. Evidence: `outputs/v16_20261108T162135Z/v23/f0-gate-owner-routing-v1/receipt.json`.
