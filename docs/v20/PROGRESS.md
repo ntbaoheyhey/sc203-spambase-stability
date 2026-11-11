@@ -3561,3 +3561,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:12:54.496666+00:00 — RESULT R/bounded poll baseline-score-dev1-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011252.087570+0000/result.json; original remote job retained.
 
 2026-11-11T01:12:57.012937+00:00 — RESULT R/submit extension-codec-4: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T011253.248140+0000/result.json; no retry.
+
+2026-11-11T01:13:31.719782+00:00 — PRE-STEP R/bounded poll baseline-score-dev1-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:13:33.954472+00:00 — PRE-STEP R/extension render owner 5: authority=AUTHORIZATION.md registered extension and fix-3; duplicate check=unique new train sources, original complete audio hash receipt, absent render owner folders; account=vientaifjs, GPU=0 preparation only. GPU launch still requires fresh quota, exact recipient access and private model verification.
+
+2026-11-11T01:13:33.985284+00:00 — RESULT R/extension render owners prepared: part 5 on vientaifjs, CPU/GPU owners fixed to original audio and unchanged scientific source hashes; no submission or metric call. Evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-render-v1/part-5/plan.json
+
+2026-11-11T01:13:35.583378+00:00 — RESULT R/bounded poll baseline-score-dev1-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T011331.719459+0000/result.json; original remote job retained.
