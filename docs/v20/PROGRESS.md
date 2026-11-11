@@ -6129,3 +6129,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T11:41:13.283506+00:00 — RESULT R/bounded collect-json f0-profile-v22: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T114002.367770+0000/result.json; original remote job retained.
 
 2026-11-11T11:41:17.897108+00:00 — RESULT R/submit train-audio-p07-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T114112.468892+0000/result.json; no retry.
+
+2026-11-11T11:42:25.692813+00:00 — PRE-STEP v22/reconcile original terminal GPU sessions: authority=v22 V.4 and section 5b; duplicate check=existing reservation IDs and absence of terminal receipts, all original jobs retained; account=original ledger owners, new GPU=0. Diagnose prior local snapshot failure: rejected reservation and terminal sessions not yet accounted are distinct. Read original logs only; append each missing terminal once through the existing accounting helper.
+
+2026-11-11T11:42:25.731121+00:00 — RESULT v22/terminal accounting: 1 original sessions appended once; 1 rejected no-session reservation preserved; issues=0; evidence=outputs/v16_20261108T162135Z/v22/terminal-accounting-reconcile/2026-11-11T114225.693022+0000/receipt.json
+
+2026-11-11T11:42:26.841725+00:00 — PRE-STEP R/bounded collect-json train-ec-p21-r1-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T11:42:27.938875+00:00 — PRE-STEP R/submit train-audio-p18-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p18-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T11:42:33.553522+00:00 — RESULT R/submit train-audio-p18-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T114227.939079+0000/result.json; no retry.
