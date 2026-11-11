@@ -7693,3 +7693,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T21:01:27.746789+00:00 — PRE-STEP v22/next serial Pareto binding: authority=v22 V change 2 and 5b/5e; duplicate check=first uncollected registered owner, no existing folder or registry identity, all earlier owners collected; account=lquangnhtt/CPU/GPU=0. Preserve every source and scientific scorer; extend only sparse original-seal transport to the complete predecessor chain.
 
 2026-11-11T21:01:38.697467+00:00 — RESULT v23/next serial Pareto bound: 20 contracts scheduled on Kaggle before scoring; Mac serialized original code/JSON only, all prior seals retained; evidence=outputs/v16_20261108T162135Z/v22/blend-dev-source-04-v22-binding-v1/receipt.json
+
+2026-11-11T21:04:50.139738+00:00 — PRE-STEP v23/F0 original continuation: authority=D-0, W.1/W.6 and 5b/5e; duplicate check=original committed spec/submission and existing result collections; account=lquangnhtt read-only/quota=0 GPU. Poll and read small logs only; retain original training/rendering, prepared datasets and all sealed metrics.
+
+2026-11-11T21:05:12.950483+00:00 — RESULT v23/F0 original continuation: [["fgd-f0-cpu-r1-v22", "COMPLETE"], ["dft-f0-render-01-v23", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v23/f0-continuation-observations/2026-11-11T210450.139460+0000/receipt.json
