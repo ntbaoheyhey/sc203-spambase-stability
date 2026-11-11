@@ -3703,3 +3703,27 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:43:16.438942+00:00 — PRE-STEP user steering/SC203 group read: authority=AUTHORIZATION.md additional-accounts/group amendment; duplicate check=read-only inventory and existing owner identities; account=aajayagh/GPU=0. No grants, submissions, downloads or visibility changes.
 
 2026-11-11T01:43:18.138377+00:00 — RESULT user steering/SC203 group: PARKED_READ_DIAGNOSIS; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/read-group-aajayagh-2026-11-11T014316.438546+0000/result.json
+
+2026-11-11T01:44:18.953935+00:00 — PRE-STEP R/bounded poll baseline-score-dev1-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:44:20.102731+00:00 — PRE-STEP R/bounded poll extension-codec-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:44:21.106762+00:00 — RESULT R/bounded poll baseline-score-dev1-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T014418.953587+0000/result.json; original remote job retained.
+
+2026-11-11T01:44:21.284449+00:00 — PRE-STEP R/bounded poll extension-codec-5: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:44:22.424639+00:00 — PRE-STEP R/bounded poll baseline-score-dev2-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:44:22.923906+00:00 — RESULT R/bounded poll extension-codec-5: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T014421.284071+0000/result.json; original remote job retained.
+
+2026-11-11T01:44:23.022635+00:00 — RESULT R/bounded poll extension-codec-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T014420.102369+0000/result.json; original remote job retained.
+
+2026-11-11T01:44:23.531535+00:00 — PRE-STEP R/bounded poll baseline-score-dev4-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:44:24.803870+00:00 — RESULT R/bounded poll baseline-score-dev2-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T014422.424349+0000/result.json; original remote job retained.
+
+2026-11-11T01:44:25.125452+00:00 — PRE-STEP user steering/SC203 inventory read: authority=AUTHORIZATION.md additional-accounts/group amendment; duplicate check=read-only inventory and existing owner identities; account=cementtttt/GPU=0. No grants, submissions, downloads or visibility changes.
+
+2026-11-11T01:44:25.293036+00:00 — RESULT R/bounded poll baseline-score-dev4-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T014423.531210+0000/result.json; original remote job retained.
+
+2026-11-11T01:44:29.028481+00:00 — RESULT user steering/SC203 inventory: SC203_OWNED_RESOURCE_INVENTORY; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/read-inventory-cementtttt-2026-11-11T014425.125069+0000/result.json
