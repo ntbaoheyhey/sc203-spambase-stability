@@ -8197,3 +8197,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T22:40:10.807012+00:00 — PRE-STEP v23/local publication closeout: authority=5b/fix-1; duplicate check=preserved successful original submission and local staged paths; account=none/GPU=0. Archive the extra-newline preparation snapshot as byte-exact JSON and finish only local Git checkpoints. No remote retry, test or scientific call.
 
 2026-11-11T22:40:11.491678+00:00 — RESULT v23/local publication closeout: original FGD partition 18 is submitted once; byte-exact preparation snapshot preserved; evidence=outputs/v16_20261108T162135Z/v23/capacity-publication-repair/2026-11-11T224010.806662+0000/receipt.json
+
+2026-11-11T22:40:46.720318+00:00 — PRE-STEP v23/selected original reports dft-f0-score-01-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=375000000, projected free=85367411776. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-11T22:41:11.061173+00:00 — RESULT v23/selected reports dft-f0-score-01-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-11T224046.719923+0000/receipt.json
