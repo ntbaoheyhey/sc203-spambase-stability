@@ -59,3 +59,7 @@ The original CPU owner passed all 64 DFT/FGD regression contracts in the pinned 
 ## 2026-11-11T09:40:08.941471+00:00 — shared F0 sigma calibrated
 
 Original 40-source / 280-variant stored float32 EC/R7 arrays reproduce every sealed latent distance. The unchanged RMS estimator gives sigma 0.633526322727. The final 100-source codec gate is bound separately; calibration support remains the prepared forty sources. Evidence: `outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/sigma.json`, SHA256 `310d72108147e727d8630c641bb13df3566356331ea0f1d5403dd3c5b6d6bee0`. No new audio, inference or metric call; both arms must bind this same value. Real train cache and measured GPU/session feasibility remain required.
+
+## 2026-11-11T12:39:34.684773+00:00 — complete train-cache assembly prepared
+
+The assembly guard requires all 21 original partitions, 570 train sources and 3,990 variants, with unique source/latent ownership and unchanged manifest/model/causal pins. It calls the already-tested mounted-byte resolver without encoding or scoring again. Eight synthetic integrity tests passed. Evidence: `outputs/v16_20261108T162135Z/v22/full-train-cache-preparation-v1/receipt.json`. Full real-cache audit and pinned remote certification remain required; no F0 quality result is implied.
