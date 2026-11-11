@@ -4457,3 +4457,23 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T04:25:40.060592+00:00 — PRE-STEP v22/render3 private byte transfer download: authority=AUTHORIZATION.md v22 pre-metric alternatives, private SC203 provisioning and amendment-1 existing-cache train audio; duplicate check=original failed render has zero completed clips, original audio COMPLETE with verified hashes, distinct transfer intents; account=sirvesta128, GPU=0. No original job rerun, new HF audio, test data, model or metric.
 
 2026-11-11T04:25:41.131914+00:00 — PRE-STEP v22/research-v22-required-full-texts: authority=AUTHORIZATION.md single v22 entry V.5 and section 5e; duplicate check=existing immutable receipts and unstarted preparation inspected; account=none/quota=0 GPU. Local preparation only; no model, metric, audio download, remote submission or GPU spend.
+
+2026-11-11T04:26:05.686008+00:00 — PRE-STEP R/bounded poll extension-score-5-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:26:06.775410+00:00 — PRE-STEP R/bounded poll extension-score-2-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:26:07.186516+00:00 — RESULT R/bounded poll extension-score-5-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T042605.685572+0000/result.json; original remote job retained.
+
+2026-11-11T04:26:07.826294+00:00 — PRE-STEP R/bounded poll extension-score-1-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:26:08.225646+00:00 — RESULT R/bounded poll extension-score-2-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T042606.775101+0000/result.json; original remote job retained.
+
+2026-11-11T04:26:09.055156+00:00 — PRE-STEP R/bounded poll extension-score-6-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:26:09.330335+00:00 — RESULT R/bounded poll extension-score-1-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T042607.825939+0000/result.json; original remote job retained.
+
+2026-11-11T04:26:10.215746+00:00 — PRE-STEP R/bounded poll extension-score-4-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T04:26:12.936816+00:00 — RESULT R/bounded poll extension-score-4-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T042610.215484+0000/result.json; original remote job retained.
+
+2026-11-11T04:26:13.197708+00:00 — RESULT R/bounded poll extension-score-6-2: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T042609.054710+0000/result.json; original remote job retained.
