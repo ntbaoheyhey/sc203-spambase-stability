@@ -121,6 +121,10 @@ def main():
     phase_r_summary = 'No Phase R group verdict yet; F0/F1/F2 remain gated. No partial group statistics.'
     analysis_path = base.parent/'v21/phase-r-final-v1/analysis.json'
     audit_path = base.parent/'v21/phase-r-final-v1/audit.json'
+    combined_root = base.parent/'v22/phase-r-combined-v1'
+    if (combined_root/'analysis.json').exists():
+        analysis_path = combined_root/'analysis.json'
+        audit_path = combined_root/'audit.json'
     if analysis_path.exists() and audit_path.exists():
         try:
             analysis, analysis_audit = read(analysis_path), read(audit_path)
