@@ -1,24 +1,24 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T16:49:13.251367+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T16:52:48.120416+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R submit f0-eval-cpu-v22
-Exact next action: Monitor both original F0 pilots and the original blend owner; collect the CPU evaluation profile once COMPLETE, then bind full-source evaluation sessions using its measured timings.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4d6bbd9044042c17094817794e3ab624f57d521b`.
+Phase/step: v21 bounded poll fgd-f0-oracle-v22
+Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `02c6e323f24a5872acfe2d9dd151c2498e20a6ff`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T164913.251367+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 90.275 GB (90274963456 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T165248.120416+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 90.220 GB (90220019712 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 160 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-02-v22-20261110 / 144430688 | 2026-11-11T15:59:28.361963+00:00 | RUNNING / 2026-11-11T16:43:07.047026+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T16:41:05.847143+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T16:41:03.452391+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-oracle-v22-20261110 / 144438697 | 2026-11-11T16:48:09.185643+00:00 | NOT_YET_POLLED / 2026-11-11T16:48:09.185643+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-02-v22-20261110 / 144430688 | 2026-11-11T15:59:28.361963+00:00 | RUNNING / 2026-11-11T16:51:20.799117+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T16:51:18.544525+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T16:51:16.856041+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-dft-f0-oracle-v22-20261110 / 144438697 | 2026-11-11T16:48:09.185643+00:00 | RUNNING / 2026-11-11T16:51:26.661726+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-oracle-v22-20261110 / 144438495 | 2026-11-11T16:46:51.826402+00:00 | NOT_YET_POLLED / 2026-11-11T16:46:51.826402+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-oracle-v22-20261110 / 144438495 | 2026-11-11T16:46:51.826402+00:00 | QUEUED / 2026-11-11T16:52:48.022461+00:00 | unknown / 12300s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862; complete commands and elapsed times are preserved in the evidence file.
@@ -28,7 +28,7 @@ Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry)
 v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.
 Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.
 Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.
-Phase R: CODEC_G2_ALLOWED; sources=100; measurement diagnosis=False; extension=False. F0 original arms: dft-f0-oracle-v22=NOT_YET_POLLED, fgd-f0-oracle-v22=NOT_YET_POLLED; F1/F2 remain gated pending independent scientific results; a codec result alone does not satisfy F0 prerequisites. Evidence: outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json
+Phase R: CODEC_G2_ALLOWED; sources=100; measurement diagnosis=False; extension=False. F0 original arms: dft-f0-oracle-v22=RUNNING, fgd-f0-oracle-v22=QUEUED; F1/F2 remain gated pending independent scientific results; a codec result alone does not satisfy F0 prerequisites. Evidence: outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json
 Provenance: Phase R uses existing outputs/caches. New train audio requires committed pinned HF revision/LFS path-size-hash, verification and decoded-clip reuse receipts; unverifiable assets are parked.
 v21c fix-3 / section 5e — user 2026-11-10 19:08Z: overnight never-idle. Soft blockers => PARK + MOVE ON; scientific gates stay branch-local; preserve all hard boundaries.
 Queue: Phase R > research 5d > FGD design/code/tests > train/LFS manifests > gated F0 bundle > train M1/B1-0 > report/figures > paper/related work.
