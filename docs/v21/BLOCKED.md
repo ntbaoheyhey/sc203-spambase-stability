@@ -377,3 +377,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: one diagnosed owner grant; no recovery job submitted; all original evidence preserved.
 - Next alternative: a bounded synthetic driver/runtime probe on original owner sirvesta128. Only a passing probe permits preparing the unchanged scientific recovery there; otherwise park and continue independent owners/research.
 - User decision: none for this permitted diagnostic; no public access, data transfer or integrity waiver.
+
+## 2026-11-11T03:13:51.180408+00:00 — private plan access parked
+
+- Item: BLOCKED_DIAGNOSE.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T031340.917339+0000/result.json`.
+- Attempts: one bounded operation; zero metrics/jobs.
+- Next alternative: inspect transport, retain verified owner-local route, continue independent work.
+- User decision: none for existing private six-account scope.
