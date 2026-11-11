@@ -6373,3 +6373,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:28:08.253755+00:00 — PRE-STEP v22/cache-I/O owner binding: authority=v22 F0 and private original-cache reuse; duplicate check=absent intent/ref and committed original p21 receipts; account=lquangnhtt CPU/GPU=0. Both private kernels belong to this account, have complete original collections and passing pinned bootstrap. Reuse the identical successfully mounted datasets/model/evidence pins; no permission change or transfer.
 
 2026-11-11T12:28:11.237255+00:00 — RESULT R/submit train-ec-p15-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T122806.156921+0000/result.json; no retry.
+
+2026-11-11T12:29:09.942572+00:00 — PRE-STEP R/submit f0-cache-io-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/f0-cache-io-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T12:29:14.484052+00:00 — RESULT R/submit f0-cache-io-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T122909.942758+0000/result.json; no retry.
