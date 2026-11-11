@@ -5909,3 +5909,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T10:53:21.551275+00:00 — PRE-STEP v22/bind remaining no-reuse train partitions: authority=v22 section 2, amendment-2 and section 5e; duplicate check=frozen 21-part layout, original partition-21 result, absent partition-03/04 owners, disjoint complete source/shard ownership; account=lquangnhtt CPU/GPU=0. Reuse the exact remotely passing 24-test worker and private datasets; new pure-train shard transfers remain inside Kaggle, none to Mac.
 
 2026-11-11T10:53:21.736050+00:00 — RESULT v22/two unique no-reuse train owners prepared with unchanged certified worker; expected Kaggle-only transfer=11240505919 bytes; evidence=outputs/v16_20261108T162135Z/v22/train-audio-no-reuse-preparation-v1/receipt.json
+
+2026-11-11T10:54:24.434465+00:00 — PRE-STEP v22/prepare original train-shard reuse worker: authority=v22 section 2, amendment-2, section 5e; duplicate check=original layout fixes one owner per source/shard and existing no-reuse jobs retained; account=none/GPU=0. Add only pinned original-mount resolution, preserving the certified download/extraction functions and non-replay contracts; verify mount errors with synthetic tests before binding jobs.
+
+2026-11-11T10:54:40.968353+00:00 — PRE-STEP R/submit train-audio-p03-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-audio-p03-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T10:54:45.096653+00:00 — RESULT R/submit train-audio-p03-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T105440.968554+0000/result.json; no retry.
