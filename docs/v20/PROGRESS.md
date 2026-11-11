@@ -4271,3 +4271,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T03:50:46.407584+00:00 — PRE-STEP R/bounded poll extension-score-5-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=vientaifjs, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
 
 2026-11-11T03:50:51.197174+00:00 — RESULT R/bounded poll extension-score-5-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T035046.407289+0000/result.json; original remote job retained.
+
+2026-11-11T03:51:55.678819+00:00 — PRE-STEP R/bounded collect-json bootstrap-extension-cuda-sir: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T03:51:56.773087+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/extension-scoring-v1/extension-score-4-1/distribution.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T03:52:00.825187+00:00 — RESULT R/bounded collect-json bootstrap-extension-cuda-sir: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T035155.678460+0000/result.json; original remote job retained.
+
+2026-11-11T03:52:03.873847+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T035156.773331+0000/result.json
