@@ -185,3 +185,7 @@ This supersedes earlier pending wording; all original v22/v23 rows and evidence 
 | F2 freeze/prereg/final report | NOT STARTED | F1 remains gated; fresh-test scoring forbidden. |
 
 Receipt: `outputs/v16_20261108T162135Z/v23/mount-and-dft-reconciliation/2026-11-11T204719.624242+0000/receipt.json`. No duplicate authorization, job, model call, sealed metric or statistical analysis.
+
+## 2026-11-11T20:51:57.373213+00:00 — DFT final evaluation bound
+
+DFT F0 rendering IN PROGRESS (19 partitions prepared, not submitted). Fixed final CPU checkpoint, original whole-source plan and certified numerical code are bound without local audio/checkpoint/model work. Runtime compatibility receipts reference the original passing 112-test certificate; no new test run is claimed. Existing Cv seals remain unchanged. Quality, F1 and F2 remain pending. Evidence: `outputs/v16_20261108T162135Z/v23/dft-final-render-binding-v1/receipt.json`.

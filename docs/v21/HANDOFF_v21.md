@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T20:47:19.801906+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T20:51:57.405885+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 close W2 mount and verify original DFT final metadata
-Exact next action: Bind final-only DFT F0 rendering to the original CPU checkpoint and whole-source plan; collect original FGD final metadata when COMPLETE; resume only missing Pareto seals. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `3c40d5f289a8d14f14555e745d96fa0cac8531d2`.
+Phase/step: v23 bind final DFT CPU checkpoint to dev rendering
+Exact next action: First-submit unique DFT render partitions under available CPU capacity; retain original FGD training and Pareto collector. Collect final FGD metadata when terminal. No quality gate has passed.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `6743fe1bb05cf1901d0c42c5d0b39cf5c86ee3b4`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T204719.801906+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 87.039 GB (87039004672 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T205157.405885+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 86.921 GB (86921424896 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 176 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -18,7 +18,7 @@ All 176 tracked job identities and receipt hashes are in the evidence file; term
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T20:45:35.912344+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-cpu-r1-v22-20261110 / 144455467 | 2026-11-11T18:31:15.768667+00:00 | RUNNING / 2026-11-11T20:45:40.299934+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-cpu-r1-v22-20261110 / 144455467 | 2026-11-11T18:31:15.768667+00:00 | RUNNING / 2026-11-11T20:51:57.162708+00:00 | unknown / 21360s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 37809; complete commands and elapsed times are preserved in the evidence file.
