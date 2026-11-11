@@ -3891,3 +3891,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:00:55.103151+00:00 — RESULT group/share: SC203_GROUP_IAM_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/v2-share-aajayagh-2026-11-11T020048.048363+0000/result.json
 
 2026-11-11T02:01:15.179511+00:00 — PRE-STEP group/verify batch: authority=AUTHORIZATION.md additional-accounts/group amendment; exact user group=sc203-sonicmaster; duplicate check=committed inventory plus previous IAM/readback receipts; owner=vientaifjs, account=cementtttt, GPU=0; items=10.
+
+2026-11-11T02:01:35.310103+00:00 — PRE-STEP group/share batch: authority=AUTHORIZATION.md additional-accounts/group amendment; exact user group=sc203-sonicmaster; duplicate check=committed inventory plus previous IAM/readback receipts; owner=aajayagh, account=aajayagh, GPU=0; items=13.
+
+2026-11-11T02:01:35.696755+00:00 — RESULT group/verify batch: 10 resources processed; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/batch-verify-vientaifjs-2026-11-11T020115.179173+0000/summary.json
+
+2026-11-11T02:01:36.545873+00:00 — PRE-STEP group/inventory: authority=AUTHORIZATION.md additional-accounts/group amendment and user exact group URL; duplicate check=existing owner inventory/IAM before change; account=sirvesta128, GPU=0; target=sc203-sonicmaster. No notebook submission or metric call.
+
+2026-11-11T02:01:39.445122+00:00 — RESULT group/inventory: SC203_OWNED_INVENTORY_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/v2-inventory-sirvesta128-2026-11-11T020136.545566+0000/result.json
