@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/bounded_observation_v22.py", line 121, in <module>
+    main()
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/bounded_observation_v22.py", line 67, in main
+    remote_once(args.action, folder)
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/bounded_observation_v22.py", line 52, in remote_once
+    kaggle_job.poll(folder, spec, action == 'collect-json', metadata_only=True)
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v20/kaggle_job.py", line 87, in poll
+    assert spec['ref'].startswith(spec['account']+'/')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
