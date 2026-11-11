@@ -6741,3 +6741,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T13:57:46.619000+00:00 — RESULT v22/active cache status batch: [["train-ec-p11-v22", "RUNNING"], ["train-ec-p17-v22", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v22/cache-status/2026-11-11T135743.193568+0000/receipt.json
 
 2026-11-11T13:57:49.009597+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T135742.089862+0000/result.json
+
+2026-11-11T13:58:55.385356+00:00 — PRE-STEP R/bounded collect-json train-ec-p04-v22: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T13:58:56.605917+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/full-cache-access-v1/access-plan.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T13:59:02.283248+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T135856.606403+0000/result.json
