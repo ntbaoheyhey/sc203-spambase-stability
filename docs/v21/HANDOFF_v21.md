@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T08:25:00.854318+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T08:25:41.397207+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 bounded poll extension-score-3-1
+Phase/step: v21 bounded poll extension-score-3-2
 Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `294737a0bbf1e3af16f704fb64ff4b1b9ac6b718`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `78525613c411d0bc20924e899bdfdf2d0a768fd4`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T082500.854318+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 106.705 GB (106704711680 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T082541.397207+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 106.700 GB (106700095488 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 102 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -15,7 +15,7 @@ All 102 tracked job identities and receipt hashes are in the evidence file; term
 |---|---|---|---|---|---|
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T08:25:07.686464+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-extension-score-3-1-20261110 / 144337035 | 2026-11-11T05:54:53.311916+00:00 | RUNNING / 2026-11-11T08:25:09.523073+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-extension-score-3-2-20261110 / 144337167 | 2026-11-11T05:55:59.885451+00:00 | RUNNING / 2026-11-11T08:25:12.820477+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-extension-score-3-2-20261110 / 144337167 | 2026-11-11T05:55:59.885451+00:00 | RUNNING / 2026-11-11T08:25:41.300308+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 50520; complete commands and elapsed times are preserved in the evidence file.
