@@ -5447,3 +5447,17 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T07:33:36.151551+00:00 — PRE-STEP R/submit bootstrap-dft-execution-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/bootstrap-dft-execution-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-11T07:33:42.018899+00:00 — RESULT R/submit bootstrap-dft-execution-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T073336.151876+0000/result.json; no retry.
+
+2026-11-11T07:34:25.389336+00:00 — PRE-STEP v22 prepare combined Phase R report and copy-X comparator: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
+
+2026-11-11T07:35:33.550891+00:00 — PRE-STEP v22/combined Phase R report preparation: authority=v22 R.3 and section 5e; duplicate check=no combined report or receipt, original forty-source reports retained; account=none/quota=0 GPU. Prepare a stored-result renderer only; no partial-support summary or metric.
+
+2026-11-11T07:35:33.557108+00:00 — RESULT v22/combined report entry point prepared; compile verified, actual rendering waits for the complete committed audit/analysis.
+
+2026-11-11T07:36:49.527164+00:00 — PRE-STEP R/bounded poll extension-score-3-1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=sirvesta128, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-11T07:36:52.447666+00:00 — RESULT R/bounded poll extension-score-3-1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T073649.526564+0000/result.json; original remote job retained.
+
+2026-11-11T07:38:08.285164+00:00 — PRE-STEP v22/recover report publication: authority=fix-1 local-tooling repair and v22 5b; duplicate check=original checkpoint/observer processes finished, staged task paths retained; account=none/quota=0 GPU. Original report-preparation receipt contains an absolute local helper path. Preserve raw bytes, stage a separate redacted copy, and reconcile the completed original poll without replay.
+
+2026-11-11T07:38:08.757624+00:00 — RESULT v22/local report checkpoint repaired: original evidence preserved, separate redacted copy and observed original poll reconciled; evidence=outputs/v16_20261108T162135Z/v22/report-checkpoint-recovery/2026-11-11T073808.246929+0000/receipt.json. No remote resubmission, analysis or metric repeated.
