@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T13:51:13.029361+00:00; overwritten after each step (maximum 60 lines).
+Updated UTC: 2026-11-11T13:51:52.304057+00:00; overwritten after each step (maximum 60 lines).
 Phase/step: v21 private plan input grant aajayagh
 Exact next action: Continue original Phase R jobs; finish private cache/bootstrap and unique train-dev baseline bindings without opening FGD gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8f8a6b6e6ebdb944bc0805b2721526b59bbf8ca2`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ddbdd070ccb26f2f3252d4b9681b747eefdbebda`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T135113.029361+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 99.230 GB (99229749248 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T135152.304057+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 99.227 GB (99226509312 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 153 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
