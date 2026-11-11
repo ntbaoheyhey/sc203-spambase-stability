@@ -3493,3 +3493,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:07:11.899616+00:00 — RESULT R/bounded collect-json extension-audio-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010544.693211+0000/result.json; original remote job retained.
 
 2026-11-11T01:07:17.659313+00:00 — RESULT R/bounded collect-json extension-audio-4: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010545.777170+0000/result.json; original remote job retained.
+
+2026-11-11T01:07:47.716531+00:00 — PRE-STEP 5e/local observer repair: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=diagnosed rejected-no-job receipt and original submission preserved; account=none/GPU=0. Skip only proven nonexistent identities during status/collection; retain all running jobs and sealed bytes.
+
+2026-11-11T01:07:47.800598+00:00 — RESULT 5e/local observer repair: proven rejected identity omitted from remote polling and collection-peer refresh; receipt-backed state labels UNASSIGNED. Zero remote calls verified; evidence=outputs/v16_20261108T162135Z/v21/rejected-owner-observer-repair/2026-11-11T010747.716772+0000/receipt.json
