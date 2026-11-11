@@ -7679,3 +7679,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T20:56:59.522689+00:00 — PRE-STEP v23/F0 original continuation: authority=D-0, W.1/W.6 and 5b/5e; duplicate check=original committed spec/submission and existing result collections; account=lquangnhtt read-only/quota=0 GPU. Poll and read small logs only; retain original training/rendering, prepared datasets and all sealed metrics.
 
 2026-11-11T20:57:37.340089+00:00 — RESULT v23/F0 original continuation: [["fgd-f0-cpu-r1-v22", "RUNNING"], ["dft-f0-render-01-v23", "RUNNING"]]; evidence=outputs/v16_20261108T162135Z/v23/f0-continuation-observations/2026-11-11T205659.522343+0000/receipt.json
+
+2026-11-11T20:58:43.040753+00:00 — PRE-STEP v23/selected original reports dft-f0-render-01-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=525000000, projected free=86257169088. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-11T20:58:44.501963+00:00 — RESULT v23/selected reports dft-f0-render-01-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-11T205843.040388+0000/receipt.json
