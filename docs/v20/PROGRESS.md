@@ -2985,3 +2985,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:10:49.088180+00:00 — PRE-STEP 5e/F0 mounted train-shard reuse preparation: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
 
 2026-11-11T00:12:52.882022+00:00 — RESULT 5e/F0 original train-shard reuse: 11 synthetic integrity tests PASS; all 21 frozen layout partitions validated using metadata only. No real audio/model/metric/GPU. Evidence=outputs/v16_20261108T162135Z/v21/fgd-train-shard-reuse-preparation-v1/receipt.json
+
+2026-11-11T00:13:36.216687+00:00 — PRE-STEP R/bounded poll ablation-score-1-3: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=tietietie, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:13:37.358432+00:00 — PRE-STEP R/bounded collect-json codec-metadata-export-v2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=aajayagh, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:13:37.903127+00:00 — RESULT R/bounded poll ablation-score-1-3: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T001336.216391+0000/result.json; original remote job retained.
+
+2026-11-11T00:13:40.161728+00:00 — RESULT R/bounded collect-json codec-metadata-export-v2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T001337.358110+0000/result.json; original remote job retained.
