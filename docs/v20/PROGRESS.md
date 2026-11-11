@@ -7521,3 +7521,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:44:17.227047+00:00 — PRE-STEP v23/W.2 private prepared dataset: authority=W.2/W.6 and 5b; duplicate check=original sampler COMPLETE, no dataset worker identity and unique canonical dataset; account=lquangnhtt CPU/quota=0 GPU. All original-byte hashing, packaging, tests and upload execute in Kaggle. Native scoped session credential must introspect as the same SC203 owner; never use fallback credentials, print tokens or put credentials in Git. Worker requires exact W.1 PASS before any dataset write.
 
 2026-11-11T19:44:17.231776+00:00 — RESULT v23/W.2 worker prepared; evidence=outputs/v16_20261108T162135Z/v23/prepared-dataset-preparation-v1/receipt.json; no remote action yet
+
+2026-11-11T19:45:39.166011+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/native-dev-io-preparation-v1/access-plan.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T19:45:46.117814+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-11T194539.166392+0000/result.json
