@@ -3783,3 +3783,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:50:58.452407+00:00 — PRE-STEP R/extension GPU submit extension-render-1-capacity-r1: authority=AUTHORIZATION.md v20c registered one-time extension and fix-3; duplicate check=original committed disjoint plan, absent submission/accounting, verified exact input and model receipts; account=lquangnhtt; quota=fresh real quota and conservative reservation checked inside submit_gpu before sole SaveKernel. No FGD training, new audio or metric call.
 
 2026-11-11T01:51:24.511563+00:00 — RESULT R/extension GPU submit extension-render-1-capacity-r1: COMPLETE_OPERATION; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-submit-2026-11-11T015058.452590+0000/result.json
+
+2026-11-11T01:51:44.902589+00:00 — PRE-STEP 5e/continuation reconciliation: authority=AUTHORIZATION.md fix-1/fix-3; duplicate check=exact-once amendments, original collector receipt, current HEAD and processes; account=none/GPU=0. No restart, submission, download or metric.
+
+2026-11-11T01:51:45.994686+00:00 — PRE-STEP R/extension private dataset verify: authority=AUTHORIZATION.md private six-account scope and registered extension/fix-3; duplicate check=committed unsubmitted owner plan, existing private datasets, no replaced evidence; account=lquangnhtt, GPU=0. No dataset version or visibility change; no download, job or metric.
+
+2026-11-11T01:51:46.052876+00:00 — RESULT 5e/continuation reconciliation: requested amendments remain exact-once, original collector receipt verified, existing watcher and two active baseline collectors preserved; evidence=outputs/v16_20261108T162135Z/v21/resume-checks/2026-11-11T015144.902826+0000/receipt.json
+
+2026-11-11T01:51:54.830421+00:00 — RESULT R/extension dataset verify lquangnhtt: RECIPIENT_PRIVATE_EXTENSION_DATASETS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/extension-assets-verify-2026-11-11T015145.994870+0000/result.json
