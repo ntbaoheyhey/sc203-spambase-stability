@@ -2969,3 +2969,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:09:09.808499+00:00 — RESULT R/prepare ablation-metadata-export-1-2: committed original source pins and unchanged seal transport; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/preparations/ablation-metadata-export-1-2/receipt.json
 
 2026-11-11T00:09:11.479622+00:00 — RESULT R/bounded poll codec-metadata-export-v2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T000908.628857+0000/result.json; original remote job retained.
+
+2026-11-11T00:09:33.830126+00:00 — PRE-STEP R/submit ablation-metadata-export-1-2: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/ablation-metadata-export-1-2/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T00:09:40.596854+00:00 — RESULT R/submit ablation-metadata-export-1-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T000933.830323+0000/result.json; no retry.
