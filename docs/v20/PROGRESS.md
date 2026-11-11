@@ -4885,3 +4885,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T05:33:34.886103+00:00 — PRE-STEP v22/additional primary-source reading: authority=v22 V.5; duplicate check=existing full texts retained and only absent public texts fetched; account=none/quota=0 GPU; no audio/model/metric or credential access.
 
 2026-11-11T05:34:16.325514+00:00 — RESULT R/bounded collect-json extension-render-3-private-r1: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T052939.100100+0000/result.json; original remote job retained.
+
+2026-11-11T05:37:55.202366+00:00 — PRE-STEP v22/resume after user interruption: authority=AUTHORIZATION.md single v22 entry and latest identical v22 prompt; duplicate check=original submissions, collection hashes and live collectors; account=none, quota=0 GPU. Preserve all remote jobs and original collectors; no repeated amendment.
+
+2026-11-11T05:38:00.265650+00:00 — RESULT v22/continuation after interruption: original collections verified, collector retained, repeated prompt identical; evidence=outputs/v16_20261108T162135Z/v22/resume/2026-11-11T053755.201848+0000/receipt.json
