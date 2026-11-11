@@ -5773,3 +5773,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T09:31:00.370506+00:00 — PRE-STEP v22/diagnose cancelled original metadata verifier: authority=v22 5c/5e; duplicate check=original submission and retained HTTP400 from output-list endpoint, no recovery or new collector; account=lquangnhtt/GPU=0. Read the original log once through the separate bounded streaming endpoint before deciding any remedy.
 
 2026-11-11T09:31:02.381380+00:00 — RESULT v22/original cancelled verifier logs: ORIGINAL_CANCEL_LOGS_OBSERVED; evidence=outputs/v16_20261108T162135Z/v22/metadata-verifier-cancel-diagnosis-v1/receipt.json; diagnosis remains pending log inspection, original preserved.
+
+2026-11-11T09:31:34.175634+00:00 — PRE-STEP v22/F0 original latent retrieval: authority=v22 section 2 and amendment-2; duplicate check=original owner and exclusive collection receipt; account=aajayagh/GPU=0. Retrieve only missing EC/R7 arrays and require original SHA256, with bounded network and >=50 GB local disk; no audio or model/metric request.
+
+2026-11-11T09:31:54.217394+00:00 — PRE-STEP v22/F0 original latent retrieval: authority=v22 section 2 and amendment-2; duplicate check=original owner and exclusive collection receipt; account=lquangnhtt/GPU=0. Retrieve only missing EC/R7 arrays and require original SHA256, with bounded network and >=50 GB local disk; no audio or model/metric request.
+
+2026-11-11T09:34:44.137169+00:00 — RESULT v22/F0 original latent retrieval ablation-generate-1: VERIFIED_ORIGINAL_LATENTS; evidence=outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/collect-ablation-generate-1-2026-11-11T093134.175340+0000/result.json
+
+2026-11-11T09:35:06.009034+00:00 — RESULT v22/F0 original latent retrieval ablation-generate-2: VERIFIED_ORIGINAL_LATENTS; evidence=outputs/v16_20261108T162135Z/v22/f0-sigma-original40-v1/collect-ablation-generate-2-2026-11-11T093154.217093+0000/result.json
