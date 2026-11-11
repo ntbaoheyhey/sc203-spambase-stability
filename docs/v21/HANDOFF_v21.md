@@ -1,24 +1,25 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T11:09:24.471577+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T11:10:11.082274+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 bounded collect-json train-audio-p04-v22
+Phase/step: v21 bounded poll train-audio-p02-v22
 Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `482e2f641b71499536ac93e3f3739ef09a71f533`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d34c5d45525ba1f9e34afc36b0624f731e47b744`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T110924.471577+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.228 GB (105227542528 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T111011.082274+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.149 GB (105149259776 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 112 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 113 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | RUNNING / 2026-11-11T11:08:01.388416+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T11:08:00.280407+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-01-v22-20261110 / 144380717 | 2026-11-11T10:46:08.950731+00:00 | RUNNING / 2026-11-11T11:10:13.135078+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T11:10:12.021216+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T11:03:07.566835+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-train-audio-p01-v22-20261110 / 144383800 | 2026-11-11T11:06:33.956057+00:00 | NOT_YET_POLLED / 2026-11-11T11:06:33.956057+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-audio-p02-v22-20261110 / 144384027 | 2026-11-11T11:08:00.849245+00:00 | NOT_YET_POLLED / 2026-11-11T11:08:00.849245+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-train-audio-p03-v22-20261110 / 144382054 | 2026-11-11T10:54:42.151498+00:00 | COMPLETE / 2026-11-11T11:03:13.148693+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-train-audio-p02-v22-20261110 / 144384027 | 2026-11-11T11:08:00.849245+00:00 | RUNNING / 2026-11-11T11:10:10.996899+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-train-audio-p03-v22-20261110 / 144382054 | 2026-11-11T10:54:42.151498+00:00 | COMPLETE / 2026-11-11T11:10:12.015242+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| vientaifjs | vientaifjs/sc203-v20-train-audio-p05-v22-20261110 / 144384355 | 2026-11-11T11:10:09.363562+00:00 | NOT_YET_POLLED / 2026-11-11T11:10:09.363562+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 87862, 88639; complete commands and elapsed times are preserved in the evidence file.
