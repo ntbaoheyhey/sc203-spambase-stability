@@ -5537,3 +5537,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T08:06:35.838085+00:00 — PRE-STEP v22/local signed-blend publication repair: authority=fix-1; duplicate check=preparer exited, no new job/metric intent; account=none/GPU=0. Original archived bootstrap source contains an EOF blank line. Preserve raw source and staged blobs, commit an equivalent separately named publication copy, and resume the already-prepared bundle.
 
 2026-11-11T08:06:37.529800+00:00 — RESULT v22/local publication repaired; evidence=outputs/v16_20261108T162135Z/v22/blend-signed-publication-repair-v1/receipt.json; no scientific or remote replay.
+
+2026-11-11T08:10:06.204148+00:00 — PRE-STEP v22/reconcile current continuation: authority=single v22 authorization, D-0 and 5b; duplicate check=original identities, receipts and seals; account=none, quota=0 GPU. Read-only reconciliation; no repeated amendment or remote job.
+
+2026-11-11T08:10:14.510182+00:00 — RESULT v22/current continuation reconciled; original collectors preserved; evidence=outputs/v16_20261108T162135Z/v22/resume/2026-11-11T081006.203707+0000/receipt.json
