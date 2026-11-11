@@ -611,3 +611,12 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one submitted CPU worker; zero recoveries.
 - Next alternative: preserve the active original collectors, retrieve the small original log/failure receipt under the account lock, then repair only the diagnosed cause.
 - User decision: none for authorized diagnosis/recovery; no integrity or gate waiver.
+
+## 2026-11-11T20:26:45.395711+00:00 — W.2 mounted path diagnosis
+
+- Item: original dataset worker fails before creation; replay and manifest bindings match.
+- Cause: shallow glob does not match the canonical notebooks/owner/slug mount layout used by the existing resolver.
+- Evidence: `outputs/v16_20261108T162135Z/v23/mount-diagnosis/2026-11-11T202645.343585+0000/receipt.json`. Dataset absence is recorded independently.
+- Attempts: one original pre-metric failure; no recovery submitted.
+- Next: one distinct CPU recovery using explicit original owner/result hash and bounded, stage-specific diagnostics.
+- User decision: none for this infrastructure remedy; scientific gates unchanged.

@@ -1,0 +1,79 @@
+{
+  "utc": "2026-11-11T20:26:45.395711+00:00",
+  "documents": {
+    "docs/v21/STATE.md": "9e287eba722b9d92b57d4e16b3e0c9f554dc339b7051cda68419bce7f6e303a8",
+    "docs/v20/AUTHORIZATION.md": "bedb21a2ccaff8cb003436d704fa6f3cd7799b1e5c75b4c3a2f2459b9220389b",
+    "docs/v21/HANDOFF_v21.md": "29a44f680bae8a8412e36b1397dcdc79bbce1fe532e42a2c975c038c63e30878",
+    "docs/v20/PROGRESS.md": "7e84f602836deee69328f51a0dce8ffc296e2f6a12c7b3daaa35ba95c2c03c4c"
+  },
+  "original_pins": {
+    "outputs/v16_20261108T162135Z/v20b/f0-dataset-v2-v23/inputs.json": "cf984c66540c2b915b1bf2bb0057fc2512074e074106c2ceb32a059a94ca77bf",
+    "outputs/v16_20261108T162135Z/v20b/f0-dataset-v2-v23/spec.json": "d60ef11a491b723ea9e72bb9baf084f4d9976ccb0eb311ff2403734c1b36515e",
+    "outputs/v16_20261108T162135Z/v20b/f0-dataset-v2-v23/diagnostic-collection.json": "17b5a457b4d8535fcd03bf04a1a061bacfd8435e64aa0f08a1be3a32aef7b7e9",
+    "outputs/v16_20261108T162135Z/v20b/f0-sampler-v23/summary-collection.json": "dff01e9dc77380f5e542625d675424ab771e3dbc3337d697369e22a968491e9c",
+    "outputs/v16_20261108T162135Z/v20b/f0-sampler-v23/inputs.json": "fb305c646898b5005915b8080c66707d10d997573e9f0f64b897b05dff1195f6",
+    "outputs/v16_20261108T162135Z/v20b/f0-sampler-v23/submission.json": "6dacc1728d39e767910b9d2f6cfba742f530ba2f011ec5c6fd2bbcb66880a8c6",
+    "outputs/v16_20261108T162135Z/v20b/f0-sampler-v23/collected-summary/f0-sampler-replay/result.json": "724f0d58f7267d6a0866b2fe00bb93b9af0cf3dcb8117c83531a19a67b237852",
+    "outputs/v16_20261108T162135Z/v20b/f0-sampler-v23/collected-summary/prepared-f0-v23/manifest.json": "ae001e705f04354272ec0eb9f2bf3515bd4333de0623ac199664641a0e4b27ab"
+  },
+  "metadata_bindings_match": true,
+  "worker_source_pins_match": true,
+  "cause": "One-level */f0-sampler-replay/result.json glob misses canonical notebooks/owner/slug mounted output",
+  "resolver": {
+    "path": ".qa/v21/scripts/owner_mounted_pin_v22.py",
+    "sha256": "2a49f2e003c42e15674d4ad80019764fe0ea979d96cc3ca09b4e7b0c143d49f2"
+  },
+  "remedy": "Use explicit original owner path and collected result SHA256, then verify all unchanged original bindings",
+  "original_failure_stage": "verify_original_replay",
+  "original_creation_intent_present": false,
+  "new_jobs": 0,
+  "metric_calls": 0,
+  "gpu_hours": 0,
+  "dataset_mutations": 0,
+  "owner_listing": {
+    "complete": true,
+    "refs": [
+      "lquangnhtt/sc203-development-20261106",
+      "lquangnhtt/sc203-frozen-assets-20261106",
+      "lquangnhtt/sc203-v5-carry-sweep-a5-20261106",
+      "lquangnhtt/sc203-v5-offline-assets-20261106",
+      "lquangnhtt/sc203-v22-evidence-binary-20261111",
+      "lquangnhtt/sc203-v22-original-dev-metadata-20261111",
+      "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110",
+      "lquangnhtt/sc203-v20-same-preserved-2-20261110",
+      "lquangnhtt/sonicmaster-7000-auto-s14-inputs",
+      "lquangnhtt/sonicmaster-7000-recover-s07-inputs",
+      "lquangnhtt/sonicmaster-7000-auto-s09-inputs",
+      "lquangnhtt/sonicmaster-7000-auto-s04-inputs",
+      "lquangnhtt/sc203-v15-inputs-s2-20261108"
+    ]
+  },
+  "dataset": {
+    "ref": "lquangnhtt/sc203-v23-prepared-f0-20261111",
+    "absence_confirmed": true,
+    "absence_basis": "Complete authenticated owner ListDatasets inventory; earlier GetDataset 403 proves nothing"
+  },
+  "original_progress": [
+    {
+      "job": "fgd-f0-cpu-r1-v22",
+      "returncode": 0,
+      "paths": [
+        "outputs/v16_20261108T162135Z/v20b/fgd-f0-cpu-r1-v22/polls/stream-2026-11-11T202648.088320+0000"
+      ]
+    },
+    {
+      "job": "dft-f0-cpu-r1-v22",
+      "returncode": 0,
+      "paths": [
+        "outputs/v16_20261108T162135Z/v20b/dft-f0-cpu-r1-v22/polls/stream-2026-11-11T202704.705914+0000"
+      ]
+    },
+    {
+      "job": "f0-dev-io-v23",
+      "returncode": 0,
+      "paths": [
+        "outputs/v16_20261108T162135Z/v20b/f0-dev-io-v23/polls/stream-2026-11-11T202721.981800+0000"
+      ]
+    }
+  ]
+}
