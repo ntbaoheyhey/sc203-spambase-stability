@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-11T02:07:05.556045+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-11T02:07:29.387312+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 group share batch mnhcutephoomaique
-Exact next action: Continue remaining private SC203 group grants and recipient verification; preserve existing collectors and Phase R gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `38e9c0282f58fe6c7742dc514656ac8d53d1c59a`.
+Phase/step: v21 bounded poll baseline-score-dev4-part2
+Exact next action: Reconcile original metadata collections and complete-support reports; monitor original Phase R/baseline jobs and keep FGD scientific gates closed until verified.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f98533f75bc80286400eedcc32ccc0547d4a3648`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T020705.556045+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 146.438 GB (146437701632 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T020729.387312+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 146.431 GB (146431410176 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 81 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -17,21 +17,21 @@ All 81 tracked job identities and receipt hashes are in the evidence file; termi
 | tietietie | tietietie/sc203-v20-baseline-score-dev2-part1-20261110 / 144279414 | 2026-11-10T22:30:47.655960+00:00 | COMPLETE / 2026-11-11T01:44:24.778307+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev2-part2-20261110 / 144279495 | 2026-11-10T22:31:41.985441+00:00 | COMPLETE / 2026-11-11T01:49:12.679747+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-baseline-score-dev4-part1-20261110 / 144284402 | 2026-11-10T23:14:04.981712+00:00 | RUNNING / 2026-11-11T02:07:07.495441+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev4-part2-20261110 / 144284519 | 2026-11-10T23:15:17.813457+00:00 | RUNNING / 2026-11-11T02:07:09.742691+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-baseline-score-dev4-part2-20261110 / 144284519 | 2026-11-10T23:15:17.813457+00:00 | RUNNING / 2026-11-11T02:07:29.315142+00:00 | unknown / 32400s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-11T02:07:11.957903+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-extension-codec-1-20261110 / 144299942 | 2026-11-11T01:06:47.595832+00:00 | COMPLETE / 2026-11-11T01:56:39.561267+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-extension-codec-2-20261110 / 144301969 | 2026-11-11T01:22:48.412137+00:00 | RUNNING / 2026-11-11T02:07:19.839616+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-extension-codec-4-capacity-r1-20261110 / 144305384 | 2026-11-11T01:53:22.708016+00:00 | RUNNING / 2026-11-11T02:03:42.246220+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-extension-codec-4-capacity-r1-20261110 / 144305384 | 2026-11-11T01:53:22.708016+00:00 | RUNNING / 2026-11-11T02:07:24.861234+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-codec-5-20261110 / 144301164 | 2026-11-11T01:15:29.133823+00:00 | COMPLETE / 2026-11-11T02:07:13.607299+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-extension-codec-6-20261110 / 144301619 | 2026-11-11T01:19:46.523570+00:00 | RUNNING / 2026-11-11T02:07:17.360604+00:00 | unknown / 6666s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-extension-render-1-capacity-r1-20261110 / 144305207 | 2026-11-11T01:51:13.743652+00:00 | RUNNING / 2026-11-11T02:05:18.285261+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-extension-render-1-capacity-r1-20261110 / 144305207 | 2026-11-11T01:51:13.743652+00:00 | RUNNING / 2026-11-11T02:07:22.698744+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-extension-render-2-20261110 / 144301929 | 2026-11-11T01:22:26.915475+00:00 | COMPLETE / 2026-11-11T02:00:27.019653+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-extension-render-4-20261110 / 144300631 | 2026-11-11T01:11:58.961382+00:00 | COMPLETE / 2026-11-11T01:46:27.054035+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-extension-render-5-20261110 / 144301044 | 2026-11-11T01:15:04.344532+00:00 | COMPLETE / 2026-11-11T01:46:29.329164+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-extension-render-6-20261110 / 144301576 | 2026-11-11T01:19:20.053515+00:00 | COMPLETE / 2026-11-11T01:53:27.942291+00:00 | unknown / 6388s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 59515, 59550, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
+Process PIDs: 59515, 87862, 88111; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: AUTHORIZATION.md:46–49 (remote data), :57–67 (state/re-entry); 8 profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710 (additional-account amendments).

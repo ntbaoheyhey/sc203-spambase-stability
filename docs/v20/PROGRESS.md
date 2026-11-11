@@ -3951,3 +3951,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T02:06:43.332964+00:00 — RESULT R/bounded poll extension-codec-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T020641.122951+0000/result.json; original remote job retained.
 
 2026-11-11T02:06:56.546038+00:00 — RESULT group/share batch: 4 resources processed; evidence=outputs/v16_20261108T162135Z/v21/sc203-group/batch-share-mnhcutephoomaique-2026-11-11T020640.029969+0000/summary.json
+
+2026-11-11T02:07:26.581779+00:00 — PRE-STEP R/bounded poll baseline-score-dev4-part2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T02:07:27.770773+00:00 — PRE-STEP group/share batch: authority=AUTHORIZATION.md additional-accounts/group amendment; exact user group=sc203-sonicmaster; duplicate check=committed inventory plus previous IAM/readback receipts; owner=tietietie, account=tietietie, GPU=0; items=4.
+
+2026-11-11T02:07:29.345297+00:00 — RESULT R/bounded poll baseline-score-dev4-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T020726.581472+0000/result.json; original remote job retained.
