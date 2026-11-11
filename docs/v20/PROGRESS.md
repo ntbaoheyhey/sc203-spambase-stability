@@ -3437,3 +3437,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T01:00:48.919499+00:00 — RESULT R/submit extension-audio-2: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T010042.648199+0000/result.json; no retry.
 
 2026-11-11T01:01:42.420632+00:00 — RESULT R/bounded collect-json extension-audio-1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010007.250404+0000/result.json; original remote job retained.
+
+2026-11-11T01:02:01.367380+00:00 — PRE-STEP R/extension render owner 1: authority=AUTHORIZATION.md registered extension and fix-3; duplicate check=unique new train sources, original complete audio hash receipt, absent render owner folders; account=aajayagh, GPU=0 preparation only. GPU launch still requires fresh quota, exact recipient access and private model verification.
+
+2026-11-11T01:02:01.400919+00:00 — RESULT R/extension render owners prepared: part 1 on aajayagh, CPU/GPU owners fixed to original audio and unchanged scientific source hashes; no submission or metric call. Evidence=outputs/v16_20261108T162135Z/v21/phase-r-extension-render-v1/part-1/plan.json
+
+2026-11-11T01:02:02.524136+00:00 — PRE-STEP R/bounded poll extension-audio-2: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T01:02:05.009783+00:00 — RESULT R/bounded poll extension-audio-2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T010202.523843+0000/result.json; original remote job retained.
