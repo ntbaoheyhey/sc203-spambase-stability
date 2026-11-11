@@ -209,3 +209,11 @@ Append-only decisions under section 5e. A parked item does not stop independent 
 - Attempts: original inventory-mismatch transport, successful inventory diagnosis, then one diagnosed transport recovery.
 - Next alternative: inspect the retained log and reconcile completed original archive manifests first; use smaller metadata-only transports or original serialized collection for unmatched owners only. Continue ablation/baseline work.
 - User decision: none for authorized metadata transport; no integrity waiver or rescore.
+
+## 2026-11-11T00:16:23.489950+00:00 — cancelled codec transport reconciliation
+
+- Item: COMPLETE_ORIGINAL_PART1_METADATA_IMPORTED.
+- Evidence: `outputs/v16_20261108T162135Z/v21/codec-metadata-archive-v2/completed-cancel-archive-import/receipt.json`; original log is empty (`[]`), listing has a complete part-1 manifest/archive and an unsealed partial part-3 archive.
+- Attempts: one original metadata-only transport recovery; its 1800-second configured session bound and observed cancellation are consistent with timeout, but the empty log does not prove the cancellation cause.
+- Next alternative: retain all original output; prepare single-owner CPU metadata transports for unmatched parts 3/4 with a larger bounded session, after confirming the original cancellation. No part-1 export or scoring duplication.
+- User decision: none for this metadata-only continuation; no scientific or integrity gate waived.
