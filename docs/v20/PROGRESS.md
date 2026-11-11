@@ -6359,3 +6359,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T12:25:52.186938+00:00 — RESULT v22/cache I/O profile prepared: 28 synthetic tests PASS; shared original-byte loader and source-level latent owner verified; evidence=outputs/v16_20261108T162135Z/v22/cache-io-preparation-v2/receipt.json
 
 2026-11-11T12:25:55.628458+00:00 — RESULT R/submit train-ec-p10-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T122546.931507+0000/result.json; no retry.
+
+2026-11-11T12:26:54.355839+00:00 — PRE-STEP 5e/private plan input verify: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v22/train-ec-distribution/2026-11-11T120716.971787+0000/mnhcutephoomaique-access.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-11T12:26:55.538991+00:00 — PRE-STEP R/submit train-ec-p13-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/train-ec-p13-v22/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-11T12:27:00.140084+00:00 — RESULT R/submit train-ec-p13-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-11T122655.539184+0000/result.json; no retry.
+
+2026-11-11T12:27:08.630741+00:00 — RESULT 5e/private plan input verify: RECIPIENT_METADATA_LISTINGS_AND_LOCAL_PINS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-verify-2026-11-11T122654.356123+0000/result.json
