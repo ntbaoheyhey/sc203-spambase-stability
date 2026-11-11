@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-11T21:32:22.724225+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 inspect private F0 recipient sirvesta128
+Updated UTC: 2026-11-11T21:32:56.125294+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 inspect private F0 recipient vientaifjs
 Exact next action: Use verified private recipient assets to distribute only unsubmitted dev partitions. Keep original first DFT render and FGD CPU training; complete gate scoring on Kaggle only.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `89bec33a26dbf786a8e08bbc1fa0dc77131543f6`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `97d236cf409e7c5a8033544eb002d5e92ac8bac4`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T213222.724225+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 86.017 GB (86016724992 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-11T213256.125294+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 85.918 GB (85917769728 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 180 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
