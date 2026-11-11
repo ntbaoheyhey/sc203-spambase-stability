@@ -3103,3 +3103,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:22:25.970699+00:00 — RESULT R/original metadata import ablation-score-1-2: 6274 exact file hashes PASS; original metric identity retained; evidence=outputs/v16_20261108T162135Z/v20b/ablation-score-1-2/metadata-collection.json
 
 2026-11-11T00:22:40.370066+00:00 — RESULT R/metadata archive operation: EXACT_ORIGINAL_METADATA_IMPORTED; evidence=outputs/v16_20261108T162135Z/v21/ablation-metadata-archive-v1/imports/2026-11-11T002217.063871+0000/result.json
+
+2026-11-11T00:24:12.478093+00:00 — PRE-STEP R/bounded live observation baseline-score-dev1-part1: authority=AUTHORIZATION.md monitoring and fix-3; duplicate check=read-only original kernel logs, no new scorer or collector; account=mnhcutephoomaique, GPU=0. Timeout detaches observer only.
+
+2026-11-11T00:24:29.169441+00:00 — RESULT R/bounded live observation baseline-score-dev1-part1: {"elapsed_seconds": 6481.981506349, "completed": 33, "expected": 56, "phase": "FIXED_TRAIN_DEV_BASELINES"}; evidence=outputs/v16_20261108T162135Z/v21/operations/live-observation-2026-11-11T002412.478614+0000/result.json
