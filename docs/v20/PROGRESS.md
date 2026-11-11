@@ -3267,3 +3267,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T00:38:14.014057+00:00 — RESULT R/bounded poll baseline-score-dev4-part2: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003811.349788+0000/result.json; original remote job retained.
 
 2026-11-11T00:38:14.149723+00:00 — RESULT 5e/train-cache runtime preparation: 28 local synthetic tests PASS; exact new immutable CPU bundle prepared; evidence=outputs/v16_20261108T162135Z/v21/fgd-train-cache-bootstrap-preparation-v1/receipt.json
+
+2026-11-11T00:38:40.130244+00:00 — PRE-STEP R/bounded poll baseline-score-dev1-part1: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Wait up to 45 seconds on the existing local account mutex before authentication; no remote retry, submission, metric or model call.
+
+2026-11-11T00:38:42.165936+00:00 — PRE-STEP R/final reports: authority=HANDOFF_v20 steps 5-6 and AUTHORIZATION.md fix-3; duplicate check=complete original owner receipts/hash seals and absent stage intent; account=none/GPU=0. Stored-score operations only; no partial group statistics or new metrics.
+
+2026-11-11T00:38:42.520759+00:00 — RESULT R/bounded poll baseline-score-dev1-part1: COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-11T003840.129959+0000/result.json; original remote job retained.
