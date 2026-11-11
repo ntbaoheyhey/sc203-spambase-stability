@@ -76,3 +76,7 @@ No quality gate or direction-switch pass is inferred. All future compute and tes
 ## 2026-11-11T19:11:07.027170+00:00 — original-schedule diagnostic prepared
 
 W.1 is IN PROGRESS: one model-free CPU bundle reuses the exact original sampler and loader for both 77-step arms (308 windows each), with explicit hop-2048 bounds and paired byte traces. Existing loader already rejects invalid offset/length and latent/audio shape mismatches; no indexing bug or CUDA cause is inferred. Nine new boundary tests run only on Kaggle. The same job prepares W.2 windows and copies original full EC/sigma bytes remotely; private dataset creation and mounted-hash verification remain pending. Original CPU pilots and the active third-Pareto collector are preserved. Evidence: `outputs/v16_20261108T162135Z/v23/sampler-replay-preparation-v1/receipt.json`.
+
+## 2026-11-11T19:16:06.790993+00:00 — resumed original dispatch after summary
+
+Original W.1 preparation and its single waiting dispatcher are retained; no second submit is started. The original Pareto collector serializes account reads and refreshes running peers during collection. CPU pilots retain their identities. Rechecked committed Phase R, sigma and preparation bytes. This is a metadata-only reconciliation, not a new scientific analysis. Evidence: `outputs/v16_20261108T162135Z/v23/session-reentry/2026-11-11T191606.716450+0000/receipt.json`.

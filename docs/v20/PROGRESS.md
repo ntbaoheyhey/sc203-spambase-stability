@@ -7467,3 +7467,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T19:11:06.794346+00:00 — PRE-STEP v23/W.1 exact sampler and W.2 prepared-window export: authority=AUTHORIZATION.md v23 W.1/W.2/W.6; duplicate check=original failed GPU IDs, running CPU IDs and unique new diagnostic name; account=lquangnhtt CPU/GPU=0. Mac edits/serializes code and JSON only; all replay, tests, audio/window processing and EC packaging execute on Kaggle. No new encoder, metric or training call.
 
 2026-11-11T19:11:07.028527+00:00 — RESULT v23/W.1 immutable CPU diagnostic prepared; evidence=outputs/v16_20261108T162135Z/v23/sampler-replay-preparation-v1/receipt.json; original science unchanged, no local tests/audio/analysis, no new job yet.
+
+2026-11-11T19:12:03.433462+00:00 — PRE-STEP v23/W.1 first-submit waits for original account collector: authority=AUTHORIZATION.md v23 W.1/W.6; duplicate check=unique committed f0-sampler-v23 has no intent or identity; account=lquangnhtt CPU/GPU=0. Wait locally on the existing account mutex; no remote retry and no collector interruption.
+
+2026-11-11T19:16:06.716144+00:00 — PRE-STEP v23/D-0 continuation after summary: authority=v23 D-0, W.1-W.6 and 5b; duplicate check=original committed sampler preparation and live first-submit process, original CPU identities and active Pareto collector; account=none/quota=0 GPU. Preserve every live process; inspect metadata only and do not repeat the W authorization.
+
+2026-11-11T19:16:06.798571+00:00 — RESULT v23/D-0 continuation: original first-submit dispatcher and Pareto collector preserved; evidence=outputs/v16_20261108T162135Z/v23/session-reentry/2026-11-11T191606.716450+0000/receipt.json; continue W.3 research while account serialization completes.
