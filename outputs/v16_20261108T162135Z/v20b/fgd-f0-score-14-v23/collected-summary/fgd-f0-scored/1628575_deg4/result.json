@@ -1,0 +1,69 @@
+{
+  "sample_id": "1628575_deg4",
+  "source_id": "1628575",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "clip"
+  ],
+  "prompt": "Can you remove the loud hissing in this song?",
+  "clean_sha256": "b35aa64024b3189300800646d3571c09f6b4110c86790a627a0a57b5904136a8",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5273136590647838,
+      "visqol": 3.66385706
+    },
+    "clean_condition": {
+      "ssim": 0.527293240881935,
+      "visqol": 3.663799903333333
+    },
+    "noise_condition": {
+      "ssim": 0.5272838197974252,
+      "visqol": 3.6658326599999995
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1628575_deg4",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "94702671f8103ca0b50bda118a245cd28048fb934f86b91319b3baef262bcacd",
+    "shared_perturbed_latent_sha256": "d1390fc1eddeec9f4727893580a120f3cc1b41717d80c3d834a3e0bb96b3cec2",
+    "latent_noise_sha256": "f26973a658f612de4ce2521e2ae02bdcf5298d0366e3537d6ec84dde4657ca5e",
+    "input_sha256": "6f7d10beb43e2ccfb87e371e23837464d3fa75d0396caed2ccb9d255e81b93c2",
+    "clean_condition_sha256": "9da595a3ac44e1f1cfdd1fa8fd603a5ba8e83b0eec3b22415b707622dfbfc6c8",
+    "noise_condition_sha256": "1e330f4f06b3ab64c8fd73546c4eac7f4bb280774e6794d98ec9b12f2592d198",
+    "input_rms": 0.6585135822299725,
+    "noise_condition_rms": 0.6585136009013882,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "1ab919504a0b30781588211b32b0dacf489fbf3c8cdf9350d4a48c52a02fe833",
+    "prompt": "Can you remove the loud hissing in this song?",
+    "rendered_hashes": {
+      "oracle": "0e36692aa2ebd4e6a54e23bb2a3c3cca486b6b7fb1ecb91f8d10a6584b98debe",
+      "clean_condition": "fa5d60a06053bf161115ace61bc7cd3e73cdf12af9c0f0149f00332a37f4c74d",
+      "noise_condition": "c86dcf3559cb08a9848351c994f76ae3887a6becc39e94c8e372227752e06172"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

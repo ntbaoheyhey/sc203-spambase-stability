@@ -1,0 +1,71 @@
+{
+  "sample_id": "1426901_deg7",
+  "source_id": "1426901",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "stereo",
+    "big",
+    "bright"
+  ],
+  "prompt": "Enhance the presence of the upper frequencies. Reduce the roominess or echo. Bring a sense of space and dimension in the mix.",
+  "clean_sha256": "19c8f7b4152d7a939a9555d2d399159b924b6124738c4dd2c084147c064da4e5",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5135244356735009,
+      "visqol": 3.5398961300000003
+    },
+    "clean_condition": {
+      "ssim": 0.5135242875256399,
+      "visqol": 3.5427322500000002
+    },
+    "noise_condition": {
+      "ssim": 0.5135179514439828,
+      "visqol": 3.5399079200000005
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1426901_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "40eda60aa8f416a2bbf9304d8a4eae047f6291360f1eb4b362ddb3e679e2ae5c",
+    "shared_perturbed_latent_sha256": "94b9e0b92ca6d07ed75b06667fd724f656e162885e402ace07a77f89d0a38266",
+    "latent_noise_sha256": "edc366525e78a42cec6d089af05582fb288b7ed4101d4ae220dc53bd611bd6a7",
+    "input_sha256": "b52d342b5de0a9ab7e8a8e3fa71d426b322b1dfefaeadeb6e7ed201b489721f7",
+    "clean_condition_sha256": "fd55b1fe747236d6e201cac18e19eb69eaed54006ce867f9cd00c112411e7f18",
+    "noise_condition_sha256": "b64cae1405620dc47e148c2aea9bd5c36c5a2237e992c789953fb51aee220834",
+    "input_rms": 0.3453553973369487,
+    "noise_condition_rms": 0.34535538606944227,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "58d69c131358fff027f13b86c7afece75a20b44f1a2482b4ae5ca46bb0c5be51",
+    "prompt": "Enhance the presence of the upper frequencies. Reduce the roominess or echo. Bring a sense of space and dimension in the mix.",
+    "rendered_hashes": {
+      "oracle": "da888efae75e38ae18265733b92275739fd6484ee895b356481ecd944aa5259b",
+      "clean_condition": "2adc8442bdfe2c18424c4ae0f559672522a19400d93476da877e28ecfab35331",
+      "noise_condition": "0f45a3c85b2fd247cb9051f1599b868057e0196343ebe94c4855e7147d139b9f"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

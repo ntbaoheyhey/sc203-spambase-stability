@@ -1,0 +1,71 @@
+{
+  "sample_id": "1628575_deg7",
+  "source_id": "1628575",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "mix",
+    "stereo",
+    "clip"
+  ],
+  "prompt": "Can you remove the loud hissing in this song? Remove the church effect, please, lol. Make it sound spacious!",
+  "clean_sha256": "b35aa64024b3189300800646d3571c09f6b4110c86790a627a0a57b5904136a8",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5331930153419452,
+      "visqol": 3.6528683633333334
+    },
+    "clean_condition": {
+      "ssim": 0.5331958730805657,
+      "visqol": 3.6528591299999995
+    },
+    "noise_condition": {
+      "ssim": 0.5331842136642785,
+      "visqol": 3.6533177266666663
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1628575_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "94702671f8103ca0b50bda118a245cd28048fb934f86b91319b3baef262bcacd",
+    "shared_perturbed_latent_sha256": "770b956f66c3d85ac1cea341ed08d437b18c8301847abfd08fc93578165f33fc",
+    "latent_noise_sha256": "a007e42bcb7610b921b0fdd57e49a48b23ad714c4118042e920f4d1bb7cf4df3",
+    "input_sha256": "3e9d2152a3d8548d26822e313de694c1eda4c1ad5ff4e5140802c4e398ffebe1",
+    "clean_condition_sha256": "9da595a3ac44e1f1cfdd1fa8fd603a5ba8e83b0eec3b22415b707622dfbfc6c8",
+    "noise_condition_sha256": "bc785a4c1e51efbf5ecbac9ff037bc4b4b1f165c2e341a9a3456bc23942cede2",
+    "input_rms": 0.30194158730381343,
+    "noise_condition_rms": 0.30194157966910523,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "1cc9d485b7362f2f8a9aa5e182596b361d8a77ab847fd0bd4174e4e790b9038e",
+    "prompt": "Can you remove the loud hissing in this song? Remove the church effect, please, lol. Make it sound spacious!",
+    "rendered_hashes": {
+      "oracle": "c119933ca5f7302f130893b96ef53cfa313bdc9694e328151f336f78ebcdb435",
+      "clean_condition": "cc39b8d11ef3daf71006c6ab4e44a0165cdcde8b48f0659da8444ccb9f7f41b2",
+      "noise_condition": "b75dd3bd4bd009fbabc037ff8736cc1e5ff35e73b3286aea4a3bd29e4e625844"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

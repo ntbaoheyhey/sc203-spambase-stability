@@ -1,0 +1,70 @@
+{
+  "sample_id": "1426901_deg5",
+  "source_id": "1426901",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "mic",
+    "big"
+  ],
+  "prompt": "This song has too much of reverb present, can you please reduce it? Remove the harshness or boxiness from the mic coloration.",
+  "clean_sha256": "19c8f7b4152d7a939a9555d2d399159b924b6124738c4dd2c084147c064da4e5",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5160041898033747,
+      "visqol": 3.524328113333333
+    },
+    "clean_condition": {
+      "ssim": 0.5160125099811973,
+      "visqol": 3.524340796666667
+    },
+    "noise_condition": {
+      "ssim": 0.5160038631413995,
+      "visqol": 3.524325706666667
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1426901_deg5",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "40eda60aa8f416a2bbf9304d8a4eae047f6291360f1eb4b362ddb3e679e2ae5c",
+    "shared_perturbed_latent_sha256": "70663b4594fe9891d004b58185b0d5ecace06f4ac5482d39348a6621acad9f49",
+    "latent_noise_sha256": "b60902a634cc02d6161a61f102f26a5020189b427baf7744045d997810bd37df",
+    "input_sha256": "7cd01e3f5371fe7b2b83b8e5492338dff50ce50dee1546dca65adf5eab4b07fd",
+    "clean_condition_sha256": "fd55b1fe747236d6e201cac18e19eb69eaed54006ce867f9cd00c112411e7f18",
+    "noise_condition_sha256": "8d2c830899d0b80edc30d4611691ef8c64bd3d65c29a0b1cc506819421400af3",
+    "input_rms": 0.0913045434505258,
+    "noise_condition_rms": 0.09130454063255254,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "14b0086cbe7bec7443c8bee2c03b54e112a63de2f078b908156c3f307dbe553a",
+    "prompt": "This song has too much of reverb present, can you please reduce it? Remove the harshness or boxiness from the mic coloration.",
+    "rendered_hashes": {
+      "oracle": "dec2122528344113b8bff60526109787942e426b1b0d3014c57b33883faaa7b5",
+      "clean_condition": "408674b7d1d0b9310f443646da2c3dc8a1a734c00476fcd00b028039084016a7",
+      "noise_condition": "c40d25b34d405d948db5321f0827535dadea3de62e1e616cfafa054e1715419c"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

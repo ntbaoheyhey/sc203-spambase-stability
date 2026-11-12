@@ -1,0 +1,69 @@
+{
+  "sample_id": "1904601_deg4",
+  "source_id": "1904601",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "warm"
+  ],
+  "prompt": "Increase the warmth, please.",
+  "clean_sha256": "310a7f65d3a105373267b3e14541d8d9fa30de90141202e9d4124a2568aaf6b6",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5506790267028503,
+      "visqol": 3.5190335766666667
+    },
+    "clean_condition": {
+      "ssim": 0.5506893785392667,
+      "visqol": 3.51908521
+    },
+    "noise_condition": {
+      "ssim": 0.5506694428598982,
+      "visqol": 3.5191434800000003
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1904601_deg4",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "115574c714cf132d2d61cebad8d9f4ea5c1694bf7c3268848bac4dc3e678b959",
+    "shared_perturbed_latent_sha256": "9517880a476e510cd02c841d9fa9905addc17ec0254e12bd5ca3c876a71dfa9d",
+    "latent_noise_sha256": "b212b504350aeeec2560a08993432e3083662f2f0e3df7a8fed96f14509d0d49",
+    "input_sha256": "83c62efa86d29de2e8d8b9fb39870c316923d25d20101939d85528a7e1d46075",
+    "clean_condition_sha256": "5a4c2278ca03d1e5a40a9a2b769698a48059315383c33742e761597bdbfbc1e1",
+    "noise_condition_sha256": "4a2d3518f7603387c8d8aba60a10a816839e15031edab5680bffdd3cd12715ec",
+    "input_rms": 0.09352593136260869,
+    "noise_condition_rms": 0.09352593377808444,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "57b32ac244e56746a0d87726e6428cc69daf8e174ccb8f74f79b00c0f7dc7cad",
+    "prompt": "Increase the warmth, please.",
+    "rendered_hashes": {
+      "oracle": "d39775f09cf40db0b9f0ad679af19ae5384c3af7f8770b7bfabf329e535d246e",
+      "clean_condition": "344eca2a62e418a38447b6d8cd5e62e06db22d45445b80141268fb2b86857b6f",
+      "noise_condition": "10b617a42150b82886a496cf0769ab4ec445e91a5ef82c77438b1b8ad50bfdd0"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

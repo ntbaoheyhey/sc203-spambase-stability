@@ -1,0 +1,69 @@
+{
+  "sample_id": "1628575_deg3",
+  "source_id": "1628575",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "boom"
+  ],
+  "prompt": "Make this song sound more boomy by amplifying the low end bass frequencies.",
+  "clean_sha256": "b35aa64024b3189300800646d3571c09f6b4110c86790a627a0a57b5904136a8",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5371787658883506,
+      "visqol": 3.6955892066666665
+    },
+    "clean_condition": {
+      "ssim": 0.5371823181183615,
+      "visqol": 3.695561233333333
+    },
+    "noise_condition": {
+      "ssim": 0.537167775056224,
+      "visqol": 3.69568943
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1628575_deg3",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "94702671f8103ca0b50bda118a245cd28048fb934f86b91319b3baef262bcacd",
+    "shared_perturbed_latent_sha256": "ed2a9ddfd216b979f7d3e3ade7f121b6b8b5605a20b9810a94d0d4f72c1e92db",
+    "latent_noise_sha256": "4de1f536adc955f013530247510a2e5f2323aa95dd30dd440faffa7e2c96ca51",
+    "input_sha256": "595a958fcaa6dd4f246d13d51b30a7a0d590f25540341ca21f97a0eaa82538a6",
+    "clean_condition_sha256": "9da595a3ac44e1f1cfdd1fa8fd603a5ba8e83b0eec3b22415b707622dfbfc6c8",
+    "noise_condition_sha256": "caead3d511aab91399513d663d5e02f0ab924c2f87ff799337a27fb719def00b",
+    "input_rms": 0.15016627231370147,
+    "noise_condition_rms": 0.15016627840478736,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "0b3c3882bff9ae00e0eb8040fe5ca5b8feee69a28a4e03c04088ebea096b8131",
+    "prompt": "Make this song sound more boomy by amplifying the low end bass frequencies.",
+    "rendered_hashes": {
+      "oracle": "1606082fc30f7d4b5cd96858cf333d7bd48ca49da5cc785fdf7e7cf7abf9e7ff",
+      "clean_condition": "8fc03ada1011a1ccc90ae2e5a82380b5f37d81ab55a214364de7ee8296dcb294",
+      "noise_condition": "6d72eb0ccd0b884d768e306aafb1693b5a52677f4ae0f7e62a5156463480a8a4"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}
