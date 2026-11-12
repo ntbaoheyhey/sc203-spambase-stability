@@ -11603,3 +11603,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T11:47:59.648347+00:00 — PRE-STEP v23/exact Pareto owner binding: authority=V change 2/W.6/5e; duplicate check=original terminal pre-metric failure or no submission, frozen owner retained, no recovery intent; account=aajayagh/CPU/GPU=0. Use the passing 40-test exact transport and owned-directory fix. Reuse the already mounted combined model/wheel dataset, with original manifest size/hash pins; scope unchanged model/ViSQOL discovery. The inherited missing-model diagnosis is corrected by the original combined-cache manifest. No numerical recipe or request key changes.
 
 2026-11-12T11:47:59.728109+00:00 — RESULT v23/exact Pareto owner prepared; private-access check and one submission remain; evidence=outputs/v16_20261108T162135Z/v23/certified-pareto-owner-bindings/blend-score-pq-owner-02-certified-r1-v23/receipt.json
+
+2026-11-12T11:48:08.221431+00:00 — PRE-STEP v23/local collector schema repair: authority=W.6/5c fix-1; duplicate check=original COMPLETE p01 result and hashes already collected; account=none/GPU=0. PQ execution certificate binds execution sources; unlike blend certificate it has no original_source_hashes field. Preserve all original bytes; repair only local metadata validation, with no score or test rerun.
+
+2026-11-12T11:48:08.228904+00:00 — RESULT v23/local collector schema corrected; evidence=outputs/v16_20261108T162135Z/v23/resumed-collector-schema-fix-v1/receipt.json
+
+2026-11-12T11:48:09.872480+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=mnhcutephoomaique/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
