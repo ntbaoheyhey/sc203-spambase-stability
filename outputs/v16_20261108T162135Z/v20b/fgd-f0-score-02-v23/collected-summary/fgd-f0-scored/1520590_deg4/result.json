@@ -1,0 +1,69 @@
+{
+  "sample_id": "1520590_deg4",
+  "source_id": "1520590",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "real"
+  ],
+  "prompt": "Remove the church effect, please, lol.",
+  "clean_sha256": "937701e44820a13efb2b865182f4a6d377667fab47843b7ae06f41da871449dc",
+  "scores": {
+    "oracle": {
+      "ssim": 0.542301011007421,
+      "visqol": 3.0737706
+    },
+    "clean_condition": {
+      "ssim": 0.5423104656549058,
+      "visqol": 3.0740251933333336
+    },
+    "noise_condition": {
+      "ssim": 0.5422993058987371,
+      "visqol": 3.07375587
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1520590_deg4",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "605f90bc852bfa8f04258747edfeca7790b59b0312b3de5f00896e4686cbf2c8",
+    "shared_perturbed_latent_sha256": "13eebb291803e7043b87174a7ea3fc1c1f3b25b30592d5c133b4bdd4168d4b71",
+    "latent_noise_sha256": "2b64476cabcd18445b93098a1d90a49e8d1df4c2efa4e00f81d111294fe8a93c",
+    "input_sha256": "b635a0de20e0842f450b9706e9812ee10ba648450b578327b50769c826448c4e",
+    "clean_condition_sha256": "62d915821daa2cc9ce6c5fe1547e9480a2023fb5e73e060b64b22f7b55509698",
+    "noise_condition_sha256": "768ae1e972cd9be762dc12bafe927034fb5f5b630c0167428abbe08702f735f8",
+    "input_rms": 0.08528569084821094,
+    "noise_condition_rms": 0.08528569090539433,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "b4c782d4df071c5fea7d92316c5109643402646c0176ca9636407cd8fe572a73",
+    "prompt": "Remove the church effect, please, lol.",
+    "rendered_hashes": {
+      "oracle": "48f27ec4455edbf438f3772350758c12f47b67c29d22a7bcfc9b8130b255ef66",
+      "clean_condition": "45f7a6bbd902680d798d2c906945c8c7307bd474421788ebf53c1287108295c4",
+      "noise_condition": "765752d3218970cdf2e09ab8a91b710b121dfc1095a26996dc21da7f7a9af8e7"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

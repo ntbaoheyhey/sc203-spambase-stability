@@ -10091,3 +10091,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:37:52.165690+00:00 — PRE-STEP v23/Pareto first render submission: authority=V change 2/W.6/5b/5e; duplicate check=no intent, identity, result, registry ref or sibling reservation attempt; passing pinned Kaggle contracts and exact private inputs; account=lquangnhtt/CPU/GPU=0, active owners=['blend-render-14-v23', 'blend-render-15-v23']. One SaveKernel only; no metric or endpoint request.
 
 2026-11-12T06:37:59.478651+00:00 — RESULT v23/Pareto original render submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/parallel-first-submissions/2026-11-12T063752.165415+0000/receipt.json
+
+2026-11-12T06:39:13.778898+00:00 — RESULT v23/selected reports fgd-f0-score-02-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T063743.918867+0000/receipt.json
