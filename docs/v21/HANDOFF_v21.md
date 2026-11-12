@@ -1,16 +1,16 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T08:17:20.782046+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T08:17:34.798823+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 verify private inputs blend-score-owner-08-v23
-Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `35e2452e5a665e43fd5551cb7c70182d619b57ce`.
+Phase/step: v23 submit unique Pareto contract or plan
+Exact next action: Collect original F0 gates and Pareto contracts; freeze complete request ownership on Kaggle before new PQ or blend scoring. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `5a3a37aa054f0dca344c84f82d3286dfb4766956`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T081720.782046+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 103.722 GB (103721639936 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T081734.798823+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 103.721 GB (103720722432 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 299 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 300 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-score-owner-01-v23-20261110 / 144554973 | 2026-11-12T08:09:34.842949+00:00 | RUNNING / 2026-11-12T08:14:02.443232+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -20,6 +20,7 @@ All 299 tracked job identities and receipt hashes are in the evidence file; term
 | tietietie | tietietie/sc203-v20-blend-score-owner-05-v23-20261110 / 144556019 | 2026-11-12T08:16:02.271918+00:00 | NOT_YET_POLLED / 2026-11-12T08:16:02.271918+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | cementtttt | cementtttt/sc203-v20-blend-score-owner-06-v23-20261110 / 144556090 | 2026-11-12T08:16:32.116928+00:00 | NOT_YET_POLLED / 2026-11-12T08:16:32.116928+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tnpham1710 | tnpham1710/sc203-v20-blend-score-owner-07-v23-20261110 / 144556225 | 2026-11-12T08:17:01.473129+00:00 | NOT_YET_POLLED / 2026-11-12T08:17:01.473129+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-blend-score-owner-08-v23-20261110 / 144556350 | 2026-11-12T08:17:29.102279+00:00 | NOT_YET_POLLED / 2026-11-12T08:17:29.102279+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-score-pq-owner-01-v23-20261110 / 144555660 | 2026-11-12T08:13:27.995082+00:00 | RUNNING / 2026-11-12T08:14:05.482125+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T08:08:12.004464+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T08:08:10.123603+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
