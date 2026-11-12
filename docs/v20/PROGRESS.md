@@ -13321,3 +13321,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:41:32.491934+00:00 — PRE-STEP v23/final-report private access plan: authority=V change2/W.6/5b and existing SC203 private sharing; duplicate check=completed immutable exports, original recipient denials, no prior plan or grant for these new sources; account=none/GPU=0. Prepare minimum recipient Viewer plan only; preserve original identities, privacy and evidence.
 
 2026-11-12T15:41:32.493487+00:00 — RESULT v23/final-report private access plan retained; evidence=outputs/v16_20261108T162135Z/v23/final-report-private-access-v1/receipt.json
+
+2026-11-12T15:41:41.279839+00:00 — RESULT v23/finite original Pareto collections retained; evidence=outputs/v16_20261108T162135Z/v23/complete-pareto-collections/2026-11-12T154047.775993+0000/receipt.json
