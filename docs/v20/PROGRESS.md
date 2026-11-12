@@ -12861,3 +12861,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:13:07.334790+00:00 — RESULT v23/selected final report blend-plan-f0-seals-03-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T141301.693561+0000/receipt.json
 
 2026-11-12T14:13:08.354914+00:00 — RESULT v23/selected final report blend-plan-f0-seals-01-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T141303.256175+0000/receipt.json
+
+2026-11-12T14:13:10.917670+00:00 — RESULT v23/selected final report blend-plan-f0-seals-04-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T141304.821362+0000/receipt.json
+
+2026-11-12T14:13:15.795159+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=cementtttt/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
