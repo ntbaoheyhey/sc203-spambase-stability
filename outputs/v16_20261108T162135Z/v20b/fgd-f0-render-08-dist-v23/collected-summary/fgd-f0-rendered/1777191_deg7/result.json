@@ -1,0 +1,82 @@
+{
+  "sample_id": "1777191_deg7",
+  "source_id": "1777191",
+  "role": "fgd-dev",
+  "official_split": "train",
+  "attributes": [
+    "big",
+    "xband",
+    "comp"
+  ],
+  "prompt": "Remove the church effect, please, lol. Can you please correct the equalization? Let the audio breathe more and improve the dynamics.",
+  "pairing": {
+    "sample_id": "1777191_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "e092782d0f47a6197411a8b4ac45285a830d237dac975c862b22da44a37b8799",
+    "shared_perturbed_latent_sha256": "74f69c4d28fef98d491154f5da32982eacbdb86d71d184bb60fa9386b5b8cdc6",
+    "latent_noise_sha256": "1881099312eba19119ad0c07bd7a5d6862c41bb54f76091b1a8fac7aab16cf64",
+    "input_sha256": "b1546d9aac0858e2ebdcbcec8f26b720c6c9426164e594a4657c4cc0559bd3f5",
+    "clean_condition_sha256": "7a61f7e70e6fb7cd82212d369f93cd1ee9eee327cad1a6f899893361ad987c58",
+    "noise_condition_sha256": "44136e6d6db82a76d0bb01965b2145fa857f893561cb14d3394435706e331317",
+    "input_rms": 0.08115012887725499,
+    "noise_condition_rms": 0.08115012548731278,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "9814eabf6155a57af726f9361534be3f43e0fc3181c4fc3eb462b97d148d4dbd",
+    "prompt": "Remove the church effect, please, lol. Can you please correct the equalization? Let the audio breathe more and improve the dynamics.",
+    "rendered_hashes": {
+      "oracle": "d47893cc9f7e3d8f3cc9bdd251fa8c6b8b2eb4ba5b97799574040e0fa4b30339",
+      "clean_condition": "d0ec58e28223cc7a2999cd587937c2587ee6975086ce30ab84024b4529eb5897",
+      "noise_condition": "4eb1c7fdcb1c8cbfba69e3a724b6ea0d44cb481edc516b424753d8e6aae0728d"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  },
+  "waves": {
+    "oracle": {
+      "path": "1777191_deg7/oracle.wav",
+      "sha256": "a85163819be21cf5a509f3b462a57693810f633c6f45b54505a8a10d64381d75",
+      "pre_export_array_sha256": "d47893cc9f7e3d8f3cc9bdd251fa8c6b8b2eb4ba5b97799574040e0fa4b30339",
+      "clipped_samples": 1627,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "clean_condition": {
+      "path": "1777191_deg7/clean_condition.wav",
+      "sha256": "de470876797c7d92452d65f31fb111d9034d820379d838da36064eb82f0e7438",
+      "pre_export_array_sha256": "d0ec58e28223cc7a2999cd587937c2587ee6975086ce30ab84024b4529eb5897",
+      "clipped_samples": 1628,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "noise_condition": {
+      "path": "1777191_deg7/noise_condition.wav",
+      "sha256": "37a2a1e5b4d6cebf3c890f1786f2411adf4b1a3baa62ac739c80e16a653754ba",
+      "pre_export_array_sha256": "4eb1c7fdcb1c8cbfba69e3a724b6ea0d44cb481edc516b424753d8e6aae0728d",
+      "clipped_samples": 1626,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    }
+  },
+  "clean_sha256": "b8e622594e0b9b1d14bb471411ca504b442aada355c4ed802eef53f92c8ffbb2",
+  "clean_path": "1777191_deg7/C.wav",
+  "metric_calls": 0,
+  "clean_latents_regenerated": 0,
+  "clean_codec_generation_calls": 0
+}

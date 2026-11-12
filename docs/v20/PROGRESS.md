@@ -8967,3 +8967,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:34:27.430607+00:00 — RESULT v23/selected reports fgd-f0-render-08-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043351.048534+0000/receipt.json
 
 2026-11-12T04:34:27.943593+00:00 — RESULT v23/selected reports fgd-f0-render-06-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043353.717845+0000/receipt.json
+
+2026-11-12T04:34:29.787822+00:00 — RESULT v23/selected reports fgd-f0-render-04-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043352.429078+0000/receipt.json
