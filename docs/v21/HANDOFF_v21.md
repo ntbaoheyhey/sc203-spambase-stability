@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T05:14:57.427085+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T05:15:04.099988+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 observe active final F0 and Pareto owners
-Exact next action: Collect only terminal original reports, repair local-only dispatch failures without resubmitting remote jobs, continue unique F0 scorers and paired rendering; F1/F2 stay gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0578abbef44e775a2444dbed025f3f2ff0b77783`.
+Phase/step: v21 private plan input grant tietietie
+Exact next action: Finish original F0 score collections and exact private gate inputs. After 19 complete partitions per arm, run its unchanged Kaggle CPU seal audit and gate; continue original blend owners. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ba1550b1341e780cc00a57b57da71f0aeed8bdc2`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T051457.427085+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 128.915 GB (128915439616 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T051504.099988+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 128.923 GB (128923402240 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 261 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
