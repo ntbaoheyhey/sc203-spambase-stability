@@ -12711,3 +12711,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:56:06.506535+00:00 — PRE-STEP v23/F0 exact seal export binding: authority=V change2/W.6/5e; duplicate check=38 original COMPLETE scores and corrected PCM16 certificate, v1 templates never submitted, no new exporter intent, F0 gate jobs untouched; accounts=original score owners/CPU/GPU=0. Source packaging and receipt checks only; actual raw-seal checks run on Kaggle.
 
 2026-11-12T13:56:06.658021+00:00 — RESULT v23/F0 original-seal exporters prepared; evidence=outputs/v16_20261108T162135Z/v23/f0-original-seal-export-bindings-v2-pcm16/receipt.json
+
+2026-11-12T13:56:55.930481+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T13:56:58.543481+00:00 — PRE-STEP v23/certified PCM16 export distribution: authority=W.6/5e; duplicate check=committed v2 bindings, original v1 templates unsubmitted, absent intents or preserve original submitted exporter; accounts=eight approved profiles/CPU/GPU=0. First-submit only with verified private input and current spare CPU slot; each worker reads original seals only, zero score/statistic/audio calls.
+
+2026-11-12T13:57:01.224544+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=cementtttt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T13:57:04.530010+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=aajayagh/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T13:57:08.447862+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T13:57:12.117829+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T135655.930173+0000/receipt.json
