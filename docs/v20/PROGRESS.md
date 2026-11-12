@@ -8311,3 +8311,27 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-11T23:58:52.753667+00:00 — PRE-STEP v23/D-0 resume final F0: authority=D-0/W.1-W.6/5b/5e; duplicate check=committed distribution, original submissions, final receipts and global registry; account=none/quota=0 GPU. Read metadata only, preserve every original owner and sealed metric; do not repeat authorization or training.
 
 2026-11-11T23:58:52.821099+00:00 — RESULT v23/D-0 final F0 re-entry: original final checkpoints and unique distribution verified; evidence=outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T235852.753888+0000/receipt.json
+
+2026-11-11T23:59:28.697457+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-11T23:59:48.832178+00:00 — PRE-STEP v23/selected original reports dft-f0-score-01-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=375000000, projected free=84546618432. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:01:13.552111+00:00 — PRE-STEP v23/selected original reports dft-f0-render-02-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=83479914560. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:01:13.859229+00:00 — RESULT v23/selected reports dft-f0-render-02-dist-v23: PARKED_SELECTED_OBSERVER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T000113.551629+0000/receipt.json
+
+2026-11-12T00:01:15.160492+00:00 — PRE-STEP v23/selected original reports dft-f0-render-15-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=525000000, projected free=84530483904. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:01:16.929147+00:00 — PRE-STEP v23/selected original reports dft-f0-render-03-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=83479119936. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:01:18.510688+00:00 — PRE-STEP v23/selected original reports dft-f0-render-05-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=1225000000, projected free=83826850752. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:01:26.182344+00:00 — RESULT v23/selected reports dft-f0-score-01-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-11T235948.831718+0000/receipt.json
+
+2026-11-12T00:01:28.303172+00:00 — RESULT v23/F0 wave observation: 26 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-11T235928.697129+0000/receipt.json
+
+2026-11-12T00:01:30.793955+00:00 — RESULT v23/selected reports dft-f0-render-15-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T000115.159610+0000/receipt.json
+
+2026-11-12T00:01:51.310990+00:00 — RESULT v23/selected reports dft-f0-render-05-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T000118.510314+0000/receipt.json
+
+2026-11-12T00:01:55.630187+00:00 — RESULT v23/selected reports dft-f0-render-03-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T000116.928807+0000/receipt.json
