@@ -9873,3 +9873,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:12:26.243927+00:00 — RESULT v23/D-0 continuation: collections={'FGD': 10, 'DFT': 19}, submitted renders=6; evidence=outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T061225.922242+0000/receipt.json
 
 2026-11-12T06:12:28.015811+00:00 — PRE-STEP v23/selected original reports blend-render-04-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=1500000000, projected free=125617324288. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:12:37.673776+00:00 — PRE-STEP v23/selected original reports dft-f0-gate-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=1075000000, projected free=126039629120. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:12:40.811302+00:00 — RESULT v23/selected reports dft-f0-gate-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T061237.673160+0000/receipt.json
