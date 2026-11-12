@@ -8749,3 +8749,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:49:34.324808+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=sirvesta128/GPU=0. No new metric, job, audio download or permission write.
 
 2026-11-12T00:49:41.882802+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T004934.324476+0000/receipt.json
+
+2026-11-12T00:49:49.762714+00:00 — PRE-STEP R/submit dft-f0-score-04-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-score-04-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T00:49:56.395186+00:00 — RESULT R/submit dft-f0-score-04-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T004949.762957+0000/result.json; no retry.
