@@ -25,3 +25,7 @@ The report adapter used pre-export array hashes, while the original scorers and 
 ## 2026-11-12T13:56:06.657428+00:00 — exact original F0 seal exports bound
 
 The corrected PCM16 transport certificate passed 20/20 Kaggle tests. Eight owner-local CPU exports are prepared for the 38 completed original F0 score partitions. They read only oracle cheap/ViSQOL request/result/complete bytes through certified validators; no gate, score, bootstrap, model or audio operation is included. Each needs private input readback and a free CPU slot before first submission. Existing gate jobs continue. Evidence: `outputs/v16_20261108T162135Z/v23/f0-original-seal-export-bindings-v2-pcm16/receipt.json`.
+
+## 2026-11-12T14:23:50.472894+00:00 — complete metadata and final assembly preparation
+
+Original PCM16 metadata audit PASS: 64 sources, 448 variants, 6,720 cells. All eight original F0 seal exports are collected; the first complete-account Pareto export is also collected. The final assembly now checks exact partition/owner coverage, raw seals, runtime and full source support before delegating once to the unchanged registered bootstrap. Seven targeted contracts are prepared for Kaggle; no local test or statistical result is claimed. Original F0 gates and active scorers remain intact. Evidence: `outputs/v16_20261108T162135Z/v23/final-pareto-contracts-v1/receipt.json`.
