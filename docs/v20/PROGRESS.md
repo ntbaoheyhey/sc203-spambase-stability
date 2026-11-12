@@ -11839,3 +11839,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:01:37.194503+00:00 — RESULT v23/D-0 certified-owner continuation: inherited dispatcher and original gates preserved; evidence=outputs/v16_20261108T162135Z/v23/certified-active-reentry/2026-11-12T120136.564077+0000/receipt.json
 
 2026-11-12T12:01:37.867496+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=cementtttt/CPU/GPU=0, active CPU owners=['blend-score-owner-06-certified-r1-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T12:01:43.022580+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T120137.867320+0000/receipt.json
