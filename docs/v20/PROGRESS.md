@@ -10927,3 +10927,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:57:25.889187+00:00 — RESULT v23/read-only Pareto mount probe prepared; original failures retained; evidence=outputs/v16_20261108T162135Z/v23/pareto-mount-diagnosis-v1/receipt.json
 
 2026-11-12T08:57:41.749843+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T085613.613219+0000/receipt.json
+
+2026-11-12T08:57:51.044443+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T08:57:57.313149+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T085751.043986+0000/receipt.json
