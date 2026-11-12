@@ -12675,3 +12675,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:51:32.903520+00:00 — PRE-STEP v23/PCM16 remote regression binding: authority=W.6/5e; duplicate check=new 20-test certificate absent; original scores, plans, gates and numerical modules preserved; account=mnhcutephoomaique/CPU/GPU=0. Tests run on Kaggle only; local syntax compilation is the sole code check.
 
 2026-11-12T13:51:32.925257+00:00 — RESULT v23/PCM16 binding repair prepared; evidence=outputs/v16_20261108T162135Z/v23/pcm16-report-contracts-v1/receipt.json
+
+2026-11-12T13:52:00.532466+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=mnhcutephoomaique/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T13:52:07.204184+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T135200.532025+0000/receipt.json
