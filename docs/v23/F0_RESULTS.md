@@ -29,7 +29,7 @@ F0.1 requires Mel-SSIM gain >=0.05, lower confidence bound >0, and nonnegative V
 
 ## Remaining evidence
 
-Collect each original score partition once, audit its seals on Kaggle, and run each unchanged full-support gate once on sirvesta128 after incoming private-input verification. Preserve ongoing jobs and the existing blend chain. F1/G-F1 and F2 remain unopened until their prerequisites pass. Independent reporting and comparisons continue under section 5e if an arm fails.
+All 38 original score partitions have been collected. The two unchanged full-support gate jobs are already submitted on sirvesta128; collect their original terminal reports after their Kaggle seal audits. Their identities and current timestamped status are in STATE.md. Preserve ongoing jobs and the existing blend chain. F1/G-F1 and F2 remain unopened until their prerequisites pass. Independent reporting and comparisons continue under section 5e if an arm fails.
 
 ## Verified paired identities
 

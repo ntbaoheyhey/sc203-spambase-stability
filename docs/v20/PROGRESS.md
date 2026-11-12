@@ -11003,3 +11003,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:12:28.388385+00:00 — RESULT v23/selected reports blend-score-owner-04-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T091222.671253+0000/receipt.json
 
 2026-11-12T09:12:30.943123+00:00 — RESULT v23/selected reports blend-score-owner-02-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T091224.714223+0000/receipt.json
+
+2026-11-12T09:14:37.684865+00:00 — PRE-STEP v23/recovery report collection preparation: authority=W.6/5b and pre-metric recovery scope; duplicate check=original collector retained, no recovery submitted, frozen request ownership unchanged; account=none/GPU=0. Add original-owner verification for distinct recovery reports and record the collected nine-test certificate. No local tests, scoring, analysis or audio processing.
+
+2026-11-12T09:14:37.707160+00:00 — RESULT v23/recovery collection prepared and report certificate recorded; evidence=outputs/v16_20261108T162135Z/v23/recovery-collector-preparation-v1/receipt.json

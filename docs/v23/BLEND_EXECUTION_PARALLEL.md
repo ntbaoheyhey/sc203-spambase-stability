@@ -60,3 +60,7 @@ Nine Kaggle-only contracts cover raw seal bytes, reused aliases, missing or unkn
 ## 2026-11-12T08:42:10.022741+00:00 — unsubmitted report bootstrap identity corrected
 
 Static review found that the original nine-test report bundle changed target_account, but the pinned bootstrap reads account. The unsubmitted v1 remains intact; v2 binds both to the existing mnhcutephoomaique owner. All report, numerical and test sources are byte-identical. No tests or scientific calls ran on the Mac, and no remote recovery was used. Evidence: `outputs/v16_20261108T162135Z/v23/pareto-report-contract-account-v2/receipt.json`.
+
+## 2026-11-12T09:14:37.705653+00:00 — report contracts certified; recovery collection prepared
+
+The original Kaggle report certificate passes 9/9 tests with no failures or errors. Distinct pre-metric scorer recoveries retain their original frozen request owner, complete key inventory and numerical inputs. The metadata collector now checks that mapping explicitly; it cannot assign new requests or repeat scores. The original collector and source bytes are archived. Recovery submission still waits for the original mount/hash probe. Evidence: `outputs/v16_20261108T162135Z/v23/recovery-collector-preparation-v1/receipt.json`.
