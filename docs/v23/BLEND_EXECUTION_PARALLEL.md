@@ -52,3 +52,7 @@ The inherited launcher requests only PQ keys assigned by the frozen joint plan. 
 ## 2026-11-12T07:41:03.657350+00:00 — original joint freeze and launcher certificate verified
 
 The original Kaggle planner and all collected plan hashes match the committed freeze. It excludes 15,393 existing requests, assigns 10,962 new blend requests and 896 new F0 PQ requests, and records no pending collision. The original 14/7/5-test certificates pass and match current sources. No metric was called in this closure. Bind and submit each unique owner once after session feasibility and private access checks. Evidence: `outputs/v16_20261108T162135Z/v23/joint-freeze-closure-v1/receipt.json`.
+
+## 2026-11-12T08:34:42.742825+00:00 — final seal/report integration prepared
+
+Nine Kaggle-only contracts cover raw seal bytes, reused aliases, missing or unknown requests, partial/unsafe inputs, complete source clusters, refusal before statistics on incomplete support, duplicate cells, changed waveform/runtime/metadata, and exact new-owner audits. The existing bootstrap and adjacent-alpha comparison remain unchanged. No local test, statistic, audio or score ran. Actual full-report input binding and the Kaggle certificate remain required. Evidence: `outputs/v16_20261108T162135Z/v23/pareto-report-contract-preparation-v1/receipt.json`.
