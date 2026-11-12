@@ -741,3 +741,7 @@ The first planner and its LZMA recovery were rejected before any kernel identity
 - Each has one original attempt and zero recoveries; immutable failures/logs and original jobs are retained. These are distinct infrastructure failures, not F0 or Pareto scientific verdicts.
 - Next: one read-only Kaggle mount probe with five synthetic metadata contracts. It checks canonical owner paths, metadata echoes, and the exact wheel hash without pip/model/audio/scoring. Only a passing probe can bind a recovery. Keep all active scorers untouched; hold unused scorer templates with the global-search problem.
 - User decision: none under the existing pre-metric recovery authority; all gates, pins and unique request owners stay fixed. Evidence: `outputs/v16_20261108T162135Z/v23/pareto-mount-diagnosis-v1/receipt.json`.
+
+## 2026-11-12T09:38:43.133764+00:00 — original Pareto mount probe terminated
+
+Original probe is CANCEL_ACKNOWLEDGED; retained output contains five passing synthetic tests but no real-mount certificate. Termination cause is not proven. Recovery 1 uses only the two original render roots and exact wheel dataset, removes global traversal/planner/evidence mounts, and writes incremental receipts. Original test evidence is reused, not rerun. No scorer recovery is authorized by this preparation alone. Evidence: `outputs/v16_20261108T162135Z/v23/pareto-direct-mount-recovery-v1/receipt.json`. No user decision required under existing pre-metric recovery scope.

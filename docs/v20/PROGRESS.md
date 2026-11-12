@@ -11115,3 +11115,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:37:34.959603+00:00 — PRE-STEP v23/selected original reports blend-plan-mount-check-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=50000000, projected free=102312046464. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T09:37:40.903663+00:00 — RESULT v23/selected reports blend-plan-mount-check-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T093734.959072+0000/receipt.json
+
+2026-11-12T09:38:43.129287+00:00 — PRE-STEP v23/direct original mount recovery: authority=W.6/5e pre-metric recovery 1; duplicate check=original CANCEL_ACKNOWLEDGED with five completed tests and no final certificate, no replacement identity; account=lquangnhtt/CPU/GPU=0. Remove global recursive search and unrelated planner/evidence mounts; reuse original five-test log, inspect only two original render notebooks and pinned wheels. No scorer, new metric or local scientific execution.
+
+2026-11-12T09:38:43.134678+00:00 — RESULT v23/direct mount recovery prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-direct-mount-recovery-v1/receipt.json
+
+2026-11-12T09:38:45.738885+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
