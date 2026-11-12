@@ -9409,3 +9409,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:01:31.239496+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T050124.037886+0000/result.json
 
 2026-11-12T05:02:55.542804+00:00 — RESULT v23/selected reports dft-f0-score-08-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T050122.792800+0000/receipt.json
+
+2026-11-12T05:03:04.129273+00:00 — PRE-STEP v23/selected original reports dft-f0-score-16-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=128465864448. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T05:03:48.847596+00:00 — PRE-STEP v23/D-0 score closure reconciliation: authority=D-0/W.1-W.6/5b/5e; duplicate check=original 38 scorer identities, committed final checkpoints and active inherited collector; account=none/quota=0 GPU. Metadata only; preserve running jobs, original results, grants and amendments.
+
+2026-11-12T05:03:50.391040+00:00 — RESULT v23/D-0 score closure: all 38 original scorers submitted; preserve inherited controller and pending owners; evidence=outputs/v16_20261108T162135Z/v23/score-closure-reentry/2026-11-12T050348.847054+0000/receipt.json

@@ -382,3 +382,17 @@ Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-12T044746.3
 | F1, G-F1, V.6 switch, F2 freeze | NOT STARTED | Await independent F0 quality/sanity results. |
 
 This corrects the inherited next-action text, which still mentioned submitting renders and collecting training although both were complete. No authorization is re-recorded. Evidence: `outputs/v16_20261108T162135Z/v23/score-closure-reentry/2026-11-12T045550.312183+0000/receipt.json`.
+
+## 2026-11-12T05:03:50.389731+00:00 — score closure handoff reconciled
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| D-0, Phase R, W.1 sampler, W.2 mounted dataset | DONE | Original committed hashes reverified in the receipt below. |
+| Matched F0 CPU training and all 38 renders | DONE | Original step-77 checkpoints retained; each submitted scorer binds its original render. |
+| FGD/DFT scorer submission | DONE | 19 original version-1 identities per arm; each covers 64 train-dev sources / 448 variants without duplicate ownership. |
+| Original scorer collection and independent F0 gates | IN PROGRESS | Preserve inherited collector; collect only missing terminal reports, then audit seals and run unchanged gates on Kaggle. |
+| W.3 literature/contracts/cost, validity, fixed baselines | DONE | Prior completed evidence retained; no repeated research, tests or scoring. |
+| Blend frontier and operations | IN PROGRESS | Preserve serial original blend owner and watcher. |
+| F1, G-F1, V.6 switch, F2 freeze | NOT STARTED | Await independent F0 quality/sanity results. |
+
+This corrects the inherited next-action text, which still mentioned submitting renders and collecting training although both were complete. No authorization is re-recorded. Evidence: `outputs/v16_20261108T162135Z/v23/score-closure-reentry/2026-11-12T050348.847054+0000/receipt.json`.
