@@ -8693,3 +8693,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:47:03.311247+00:00 — PRE-STEP R/poll dft-f0-score-07-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=cementtttt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-score-07-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T00:47:04.952426+00:00 — RESULT R/poll dft-f0-score-07-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T004703.311540+0000/result.json; no retry.
+
+2026-11-12T00:47:12.463643+00:00 — PRE-STEP v23/final F0 gate metadata collector: authority=section 2/W.6/5b; duplicate check=existing original scorer collectors and absent final-gate transport; account=none/GPU=0. Preserve original collector and scientific modules; prepare small JSON transport only.
+
+2026-11-12T00:47:14.164654+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=cementtttt/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T00:47:14.347186+00:00 — RESULT v23/F0 score binding: fgd-f0-score-15-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-15-v23-binding-v2/receipt.json
