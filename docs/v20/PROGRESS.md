@@ -12907,3 +12907,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:23:50.385583+00:00 — PRE-STEP v23/final Pareto assembly runtime binding: authority=V change2/W.6/5b; duplicate check=absent unique final assembly certificate and original 20-test proof preserved; account=cementtttt/CPU/GPU=0. Seven targeted synthetic tests run on Kaggle only; original numerical modules unchanged.
 
 2026-11-12T14:23:50.473738+00:00 — RESULT v23/final assembly contracts prepared; evidence=outputs/v16_20261108T162135Z/v23/final-pareto-contracts-v1/receipt.json
+
+2026-11-12T14:24:01.830530+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T14:24:33.028048+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=cementtttt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T14:24:35.993631+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T142433.027157+0000/receipt.json
