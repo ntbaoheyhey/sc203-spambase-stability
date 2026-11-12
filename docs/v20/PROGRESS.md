@@ -11007,3 +11007,25 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:14:37.684865+00:00 — PRE-STEP v23/recovery report collection preparation: authority=W.6/5b and pre-metric recovery scope; duplicate check=original collector retained, no recovery submitted, frozen request ownership unchanged; account=none/GPU=0. Add original-owner verification for distinct recovery reports and record the collected nine-test certificate. No local tests, scoring, analysis or audio processing.
 
 2026-11-12T09:14:37.707160+00:00 — RESULT v23/recovery collection prepared and report certificate recorded; evidence=outputs/v16_20261108T162135Z/v23/recovery-collector-preparation-v1/receipt.json
+
+2026-11-12T09:15:12.983581+00:00 — PRE-STEP v23/selected original reports blend-score-owner-05-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=103267892864. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:15:14.369270+00:00 — PRE-STEP v23/selected original reports blend-score-owner-16-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=103267909248. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:15:15.756071+00:00 — PRE-STEP v23/selected original reports blend-score-owner-14-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=103267843712. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:15:17.264337+00:00 — PRE-STEP v23/selected original reports blend-score-owner-10-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=103267933824. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:15:18.691566+00:00 — PRE-STEP v23/selected original reports blend-score-owner-08-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=103267839616. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:15:19.807471+00:00 — RESULT v23/selected reports blend-score-owner-16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T091514.368755+0000/receipt.json
+
+2026-11-12T09:15:19.923694+00:00 — RESULT v23/selected reports blend-score-owner-05-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T091512.983073+0000/receipt.json
+
+2026-11-12T09:15:19.955454+00:00 — RESULT v23/selected reports blend-score-owner-14-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T091515.754980+0000/receipt.json
+
+2026-11-12T09:15:20.127989+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-03-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=103267520128. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:15:21.634241+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-05-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=103267737216. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:15:22.031952+00:00 — RESULT v23/selected reports blend-score-owner-10-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T091517.263347+0000/receipt.json
