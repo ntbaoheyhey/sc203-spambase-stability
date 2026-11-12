@@ -1,20 +1,21 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T14:59:01.656616+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T14:59:15.410892+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 verify private inputs blend-plan-pareto-seals-tnpham1710-v23
-Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `86d4a553ad2615cb86f2b4910b8cda0c6ea63482`.
+Phase/step: v23 submit unique Pareto contract or plan
+Exact next action: Collect original F0 gates and Pareto contracts; freeze complete request ownership on Kaggle before new PQ or blend scoring. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `775ca29346a638d082a00253e74dfaf6b276e6a2`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T145901.656616+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 79.597 GB (79597236224 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T145915.410892+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 79.594 GB (79593746432 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 413 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 414 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v23-pareto-original-seals / 144614450 | 2026-11-12T14:52:01.422275+00:00 | RUNNING / 2026-11-12T14:56:18.220954+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v23-pareto-original-seals / 144615270 | 2026-11-12T14:58:29.909388+00:00 | NOT_YET_POLLED / 2026-11-12T14:58:29.909388+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
+| tnpham1710 | tnpham1710/sc203-v23-pareto-original-seals / 144615366 | 2026-11-12T14:59:11.655563+00:00 | NOT_YET_POLLED / 2026-11-12T14:59:11.655563+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-report-metadata-r1 / 144599164 | 2026-11-12T13:14:45.762126+00:00 | ERROR / 2026-11-12T13:36:56.904905+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v23-fixed-o02-r1 / 144587287 | 2026-11-12T11:50:08.434381+00:00 | RUNNING / 2026-11-12T14:56:05.114949+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v23-fixed-o04-r1 / 144587352 | 2026-11-12T11:50:35.290112+00:00 | RUNNING / 2026-11-12T14:56:07.363454+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
