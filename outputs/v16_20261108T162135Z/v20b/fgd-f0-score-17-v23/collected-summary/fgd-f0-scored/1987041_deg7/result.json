@@ -1,0 +1,71 @@
+{
+  "sample_id": "1987041_deg7",
+  "source_id": "1987041",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "small",
+    "xband",
+    "clip"
+  ],
+  "prompt": "Make this sound balanced, please. Make the audio sound more dry and direct. This audio is clipping, can you please remove it?",
+  "clean_sha256": "683ac46bc40824f8d5f413937342921f47a399ac64497026c51219540ed9fa06",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5494275459517165,
+      "visqol": 3.7404046199999996
+    },
+    "clean_condition": {
+      "ssim": 0.5494027885182737,
+      "visqol": 3.7405696366666668
+    },
+    "noise_condition": {
+      "ssim": 0.5494072299802383,
+      "visqol": 3.7415078833333335
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1987041_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "10120cd82360fdb80c258329c2ba71f5bb3807066d8506bad3792c8b36c4f0fb",
+    "shared_perturbed_latent_sha256": "0e85f649ccc75fc53175000884cbb28080d5f7455a77f2dfa380545dbcfe358a",
+    "latent_noise_sha256": "7ff0ea8dc46fc42ee02e0baa1d3a6baa613f77eb55f08aa2e4a27bc49483379e",
+    "input_sha256": "bac64271a6b588b2b217c75e4a4a1ae13a3174e7b91b11c072aa85173ba73cf1",
+    "clean_condition_sha256": "99db24a31dcbc0f1e9562d5c44f2f7ebda647aa6faa53762bdedd01edfcc391f",
+    "noise_condition_sha256": "3a6e0b46d16ff8bf6784e072418a6c4bd624dbb8c821de7a171e92185cceb9da",
+    "input_rms": 0.5755451785999393,
+    "noise_condition_rms": 0.5755451546500234,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "ab871a75ff628b813e07bfcf0aedeb0037e6e234120252c1d6706c19d8842a11",
+    "prompt": "Make this sound balanced, please. Make the audio sound more dry and direct. This audio is clipping, can you please remove it?",
+    "rendered_hashes": {
+      "oracle": "d532c38c8f0e619a165cbc340a22e9f4a6a2168e32f0f59949710b8c5de914ed",
+      "clean_condition": "e93f3fa8195d1023aeac602766735313cbac33cf95ce4237e73a6c6d9eadce0b",
+      "noise_condition": "443ec702e87a990731713480859d88332d85fe0a43efca86f843805d8b4942f2"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

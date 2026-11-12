@@ -1,0 +1,70 @@
+{
+  "sample_id": "2180447_deg6",
+  "source_id": "2180447",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "airy",
+    "comp"
+  ],
+  "prompt": "Lift the top end for a more open character. Let the audio breathe more and improve the dynamics.",
+  "clean_sha256": "170cd7c9914e17fd411cb70e9cb0ec43f74402d1acb8fc21ab00b5c407d172e8",
+  "scores": {
+    "oracle": {
+      "ssim": 0.55476591894254,
+      "visqol": 3.6334595766666666
+    },
+    "clean_condition": {
+      "ssim": 0.5547909449693013,
+      "visqol": 3.63343619
+    },
+    "noise_condition": {
+      "ssim": 0.5547647709080651,
+      "visqol": 3.63342522
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "2180447_deg6",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "29feb27210e02a280a2a96593c8096666f3e780fed9dce41ba0eb7e892ee158b",
+    "shared_perturbed_latent_sha256": "91a9811e0db0290a6cc1cb91a7ecc62deca28f3b9abe1148e3d986ea007e9c98",
+    "latent_noise_sha256": "d9259c9f0bc962e4dc6667ef84c5ceeb827427091307b7b785f1fef656306d2f",
+    "input_sha256": "339dedbf74a323c9098d52a401caf540892536ef25168f2e63bf3bc41b554cfc",
+    "clean_condition_sha256": "40e34e09790cc1c3e04561bda4b4a58f840f3f05830471b82d84da12093653ec",
+    "noise_condition_sha256": "29ffc89d55d91e2d1adbb030cc58333cdb9f42cc252760971f5436ab915e6fc6",
+    "input_rms": 0.01838667854362636,
+    "noise_condition_rms": 0.018386679113116745,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "eecd4126a4e6a66359836b2f0db888022251628aa57a13b8eb25e624c0dab075",
+    "prompt": "Lift the top end for a more open character. Let the audio breathe more and improve the dynamics.",
+    "rendered_hashes": {
+      "oracle": "e36ffd0db9cd22b44be43d1358a3c8a3d3df66b47a6bdc181f08ecb4704fbf87",
+      "clean_condition": "78cc896a6c5271ff669f64b4c68e5e7beae4d5fea14cbd4c210381de05918f85",
+      "noise_condition": "a57910b3657dc9c6bd57d5a4e77d9e149a3f14ffbe946b0ca687c3a0e9f2d3eb"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

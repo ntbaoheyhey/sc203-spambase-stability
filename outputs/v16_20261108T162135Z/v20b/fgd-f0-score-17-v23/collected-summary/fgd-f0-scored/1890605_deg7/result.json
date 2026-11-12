@@ -1,0 +1,71 @@
+{
+  "sample_id": "1890605_deg7",
+  "source_id": "1890605",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "stereo",
+    "clip",
+    "punch"
+  ],
+  "prompt": "Make the audio more punchy and energetic. Make the audio feel more spacious and open. Clean up the noisiness in the audio.",
+  "clean_sha256": "fe316412c799bf109e120a872f56e31d0ec246e3d8c1c925197cadcd36bb5e03",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5508037180147471,
+      "visqol": 3.738487473333333
+    },
+    "clean_condition": {
+      "ssim": 0.5507708188089422,
+      "visqol": 3.73839576
+    },
+    "noise_condition": {
+      "ssim": 0.5507488031649854,
+      "visqol": 3.739589296666667
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1890605_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "308c85f8157d7408c06aa26cb9c4de7cf8ed4775bd848ba7a7dc364577c082f1",
+    "shared_perturbed_latent_sha256": "ff7d81a9e623578d479f2cdcd64070eb9e69614eadca36695fadbe23492576f5",
+    "latent_noise_sha256": "11b1d3e1ebcca2cb9e950dd9b623fb81e1daca02119b29289826ccaf29557f7c",
+    "input_sha256": "f5cddba6e37bf8d7368566edf14c44b85c406c1b3d36d06aa2688e9445be79e3",
+    "clean_condition_sha256": "a75e20223c2f6010d9b5ef052d9f3026bcd0afac0ad8f58db4961ad57e908e5c",
+    "noise_condition_sha256": "4f29d50d6b36e1847b71e8e691fba380211e80b1a129c31e6efa06d47c679f47",
+    "input_rms": 0.6471669515415603,
+    "noise_condition_rms": 0.6471669305385366,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "d8ca18e4ab01ae72c37e2e81e7fb9e43e36d7b8e3627b2611c5268539957d304",
+    "prompt": "Make the audio more punchy and energetic. Make the audio feel more spacious and open. Clean up the noisiness in the audio.",
+    "rendered_hashes": {
+      "oracle": "eb34ddd6dbe7d87f6e232dbd6adf123c578fbe6a0c3724d7c692d1d5329995b3",
+      "clean_condition": "a1fdb52cfa4221a3b8511f5f4f105b3310066e69062a2563007c7357922a10e7",
+      "noise_condition": "739f49cc2f4c6f0a488a25a0f53e0cf4f15fb69422db5d7d2f4b197ad20313e4"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}
