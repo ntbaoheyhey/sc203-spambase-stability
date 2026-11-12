@@ -809,3 +809,11 @@ Original blend-score-pq-owner-01-dataset-exact-r1-v23 completed one request, the
 - Attempts: two distinct resource grant attempts; zero scorer submissions, metric calls or successful grants claimed.
 - Next alternative: preserve all five prepared capacity variants unsubmitted; prepare certified original-owner jobs and submit only when sirvesta128 CPU slots free. Continue report infrastructure on other approved accounts.
 - User decision: none needed for the owner-local continuation; do not make any resource public or interrupt running jobs.
+
+## 2026-11-12T13:13:08.159992+00:00 — Pareto metadata launcher pre-analysis failure
+
+- Item: original metadata job ERROR, missing base64 import after verifying the original payload; the worker and statistical routines were never entered.
+- Evidence: `outputs/v16_20261108T162135Z/v23/pareto-metadata-launcher-recovery-v1/receipt.json` binds the original terminal status, diagnostic log and three retained fragment receipts.
+- Attempts: one original remote infrastructure failure, first distinct recovery prepared.
+- Remedy: import base64 and use the exact original-owner fragment mount paths, preserving payload and every hash/size check. No metric or bootstrap is repeated.
+- User decision: none; recovery is within W.6/5e authorization.

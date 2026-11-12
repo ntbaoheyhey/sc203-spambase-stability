@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T13:12:21.352305+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 observe original active gate and Pareto jobs
-Exact next action: Collect terminal original gate/Pareto reports; first-submit only verified unique unsubmitted owners within free CPU slots. Preserve sealed scores and independent F0/F1/F2 gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `eb844723410ea0beb2e73d996d1835530510b8c2`.
+Updated UTC: 2026-11-12T13:13:08.205722+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 repair pre-analysis metadata launcher without changing payload
+Exact next action: Verify the metadata recovery private inputs, then submit once within available lquangnhtt CPU capacity. Prepare owner-local deferred Pareto scorers; preserve active F0 gates and all sealed results.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ca2e6cc03649c1379cbd1c6e43e6280fad515057`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T131221.352305+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 90.227 GB (90227429376 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T131308.205722+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 89.420 GB (89420091392 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 393 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

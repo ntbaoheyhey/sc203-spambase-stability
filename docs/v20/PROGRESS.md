@@ -12561,3 +12561,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:11:24.065201+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T13:12:21.293749+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T131124.064752+0000/receipt.json
+
+2026-11-12T13:13:08.158642+00:00 — PRE-STEP v23/Pareto metadata launcher recovery: authority=W.6/5e pre-metric infrastructure remedy; duplicate check=original ERROR with preserved NameError before worker import, no recovery identity, original numerical payload unchanged; account=lquangnhtt/CPU/GPU=0. Add missing base64 import and replace broad fragment scan with exact original-owner paths, retaining every size/hash/receipt check. No metric, statistics or local tests.
+
+2026-11-12T13:13:08.160501+00:00 — RESULT v23/Pareto metadata launcher recovery prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-metadata-launcher-recovery-v1/receipt.json
