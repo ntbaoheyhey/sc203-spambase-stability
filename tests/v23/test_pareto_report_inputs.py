@@ -25,6 +25,27 @@ def row():
                 attributes=['clip'], clean_sha256=H('clean'))
 
 
+def f0_fixture(arm):
+    label = 'oracle' if arm == 'FGD' else 'dft'
+    r = row()
+    pairing = ({'rendered_hashes': {'oracle': H('FGD array')}} if arm == 'FGD'
+               else {'rendered_sha256': H('DFT array')})
+    r.update(training_target='C', checkpoint_selected_on_dev=False,
+             scores={label: dict(ssim=0.6, visqol=4.0)}, render_pairing=pairing)
+    pins = {key: H(key) for key in ('manifest_sha256', 'checkpoint_sha256',
+            'evaluation_spec_sha256', 'sigma_receipt_sha256', 'phase_r_analysis_sha256')}
+    status = 'COMPLETE_F0_ORACLE_DEV' if arm == 'FGD' else 'COMPLETE_DFT_F0_ORACLE_DEV'
+    report = dict(status=status, metric_binding=RUNTIME, selection=False,
+                  fresh_test_accessed=False, rows=[r], **pins)
+    rendered = dict(row(), pairing=copy.deepcopy(pairing), waves={label: dict(
+        sha256=H(arm + ' PCM16'), pre_export_array_sha256=H(arm + ' array'),
+        subtype='PCM_16', sample_rate=44100, clipped_samples=3)})
+    render = dict(status=status.replace('_DEV', '_RENDER_PENDING_SCORE'),
+                  metric_binding=RUNTIME, selection=False, fresh_test_accessed=False,
+                  official_split='train', role='fgd-dev', rows=[rendered], **pins)
+    return report, render
+
+
 class Contracts(unittest.TestCase):
     def test_exact_file_hash_and_scope(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -83,21 +104,59 @@ class Contracts(unittest.TestCase):
 
     def test_f0_arm_specific_schema(self):
         for arm in ['FGD', 'DFT']:
-            label = 'oracle' if arm == 'FGD' else 'dft'
-            r = row()
-            r.update(training_target='C', checkpoint_selected_on_dev=False,
-                     scores={label: dict(ssim=0.6, visqol=4.0)},
-                     render_pairing=({'rendered_hashes': {'oracle': H('FGD')}} if arm == 'FGD'
-                                     else {'rendered_sha256': H('DFT')}))
-            status = 'COMPLETE_F0_ORACLE_DEV' if arm == 'FGD' else 'COMPLETE_DFT_F0_ORACLE_DEV'
-            p = dict(status=status, metric_binding=RUNTIME, selection=False,
-                     fresh_test_accessed=False, rows=[r])
-            cells = f0_cells(p, manifest(), RUNTIME, VISQOL, arm)
-            self.assertEqual(cells[0]['audio_sha256'], H(arm))
+            p, render = f0_fixture(arm)
+            cells = f0_cells(p, manifest(), RUNTIME, VISQOL, arm, render)
+            self.assertEqual(cells[0]['audio_sha256'], H(arm + ' PCM16'))
+            self.assertNotEqual(cells[0]['audio_sha256'], H(arm + ' array'))
             self.assertEqual(cells[0]['system'], arm)
-            r['checkpoint_selected_on_dev'] = True
+            p['rows'][0]['checkpoint_selected_on_dev'] = True
             with self.assertRaises(ValueError):
-                f0_cells(p, manifest(), RUNTIME, VISQOL, arm)
+                f0_cells(p, manifest(), RUNTIME, VISQOL, arm, render)
+
+    def test_f0_export_keys_match_pcm16_and_preserve_scores(self):
+        for arm in ('FGD', 'DFT'):
+            p, render = f0_fixture(arm)
+            before = copy.deepcopy((p, render))
+            actual, = f0_cells(p, manifest(), RUNTIME, VISQOL, arm, render)
+            expected = cell(manifest()['rows'][0], arm, H(arm + ' PCM16'),
+                            H('clean'), RUNTIME, VISQOL)
+            self.assertEqual(actual['requests'], expected['requests'])
+            self.assertEqual((p, render), before)
+            self.assertEqual(actual['reported'], {'ssim': 0.6, 'visqol': 4.0})
+
+    def test_f0_changed_provenance_reference_or_pairing_rejected(self):
+        for arm in ('FGD', 'DFT'):
+            for changed in ('checkpoint_sha256', 'clean_sha256', 'pairing'):
+                p, render = f0_fixture(arm)
+                if changed == 'checkpoint_sha256':
+                    render[changed] = H('different')
+                else:
+                    render['rows'][0][changed] = H('different')
+                with self.subTest(arm=arm, field=changed), self.assertRaises(ValueError):
+                    f0_cells(p, manifest(), RUNTIME, VISQOL, arm, render)
+
+    def test_f0_missing_extra_or_duplicate_render_support_rejected(self):
+        for arm in ('FGD', 'DFT'):
+            for changed in ('missing', 'extra', 'duplicate'):
+                p, render = f0_fixture(arm)
+                if changed == 'missing':
+                    render['rows'] = []
+                else:
+                    render['rows'].append(copy.deepcopy(render['rows'][0]))
+                    if changed == 'extra':
+                        render['rows'][-1]['sample_id'] = '0_1'
+                with self.subTest(arm=arm, field=changed), self.assertRaises(ValueError):
+                    f0_cells(p, manifest(), RUNTIME, VISQOL, arm, render)
+
+    def test_f0_wrong_export_format_or_array_binding_rejected(self):
+        for arm in ('FGD', 'DFT'):
+            for key, value in [('subtype', 'FLOAT'), ('sample_rate', 48000),
+                               ('pre_export_array_sha256', H('changed')), ('sha256', 'invalid')]:
+                p, render = f0_fixture(arm)
+                label = 'oracle' if arm == 'FGD' else 'dft'
+                render['rows'][0]['waves'][label][key] = value
+                with self.subTest(arm=arm, field=key), self.assertRaises(ValueError):
+                    f0_cells(p, manifest(), RUNTIME, VISQOL, arm, render)
 
     def plan(self):
         requests = []

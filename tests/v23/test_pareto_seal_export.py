@@ -48,7 +48,41 @@ class CompactSealContracts(unittest.TestCase):
     def export_f0(self, group=None):
         with patch('sonic_panel.pareto_seal_export.f0_cells', return_value=self.cells):
             return export_f0(self.owner, group or self.group, {}, 'runtime', {},
-                             self.hashes, self.requests)
+                             self.hashes, self.requests, {})
+
+    def test_real_adapter_exports_pcm16_seals_without_array_hash_alias(self):
+        from test_pareto_report_inputs import f0_fixture, manifest, RUNTIME, VISQOL
+        from sonic_panel.pareto_report_inputs import f0_cells
+        for arm in ('FGD', 'DFT'):
+            report, render = f0_fixture(arm)
+            own = self.root / arm
+            own.mkdir()
+            candidate, = f0_cells(report, manifest(), RUNTIME, VISQOL, arm, render)
+            hashes, requests, expected = {}, {}, []
+            for family in ('cheap', 'visqol'):
+                binding = candidate['requests'][family]
+                key, request = binding['key'], binding['request']
+                target = own / key
+                target.mkdir(parents=True)
+                raw = (json.dumps(dict(request=request, value={'family': family}), indent=4) + '\n').encode()
+                hashes[key], requests[key] = sha_bytes(raw), request
+                (target / 'intent.json').write_text(json.dumps(request))
+                (target / 'result.json').write_bytes(raw)
+                (target / 'complete.json').write_text(json.dumps(dict(result_sha256=hashes[key])))
+                expected.append(read_seal(own, key, hashes[key], request))
+            audit = dict(status='PASS', pending_intents=0, changed_imported_results=0,
+                         new_request_results=hashes)
+            audit_raw = json.dumps(audit).encode()
+            report['metric_audit_sha256'] = sha_bytes(audit_raw)
+            raw = json.dumps(report).encode()
+            target = own / (arm.lower() + '-f0-scored')
+            target.mkdir()
+            (target / 'result.json').write_bytes(raw)
+            (target / 'metric-audit.json').write_bytes(audit_raw)
+            group = dict(arm=arm, keys=list(hashes), checkpoint_sha256=report['checkpoint_sha256'],
+                         result={'sha256': sha_bytes(raw)}, metric_audit={'sha256': sha_bytes(audit_raw)})
+            exported = export_f0(own, group, manifest(), RUNTIME, VISQOL, hashes, requests, render)
+            self.assertEqual(exported['records'], expected)
 
     def test_exact_owner_path_rejects_foreign_traversal_and_symlinks(self):
         self.assertEqual(original_root(self.root, 'approved/original'), self.owner)

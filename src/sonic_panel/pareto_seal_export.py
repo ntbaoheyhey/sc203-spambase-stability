@@ -11,7 +11,7 @@ from sonic_panel.blend_request_plan import require
 from sonic_panel.pareto_report_inputs import exact_json, f0_cells
 from sonic_panel.pareto_seal_report import read_seal, sha_bytes, verify_records
 
-CONTRACT = 'SC203_V23_COMPACT_ORIGINAL_SEALS_V1'
+CONTRACT = 'SC203_V23_COMPACT_ORIGINAL_SEALS_V2_PCM16'
 
 
 def original_root(mounts, ref):
@@ -26,7 +26,7 @@ def original_root(mounts, ref):
     return root
 
 
-def export_f0(root, group, manifest, runtime, visqol, expected_hashes, requests):
+def export_f0(root, group, manifest, runtime, visqol, expected_hashes, requests, render):
     """Read only oracle cheap/ViSQOL requests required by the frozen report.
 
     The final report metadata audit supplies the exact selected key set. An
@@ -43,7 +43,7 @@ def export_f0(root, group, manifest, runtime, visqol, expected_hashes, requests)
             and audit['status'] == 'PASS'
             and audit['pending_intents'] == audit['changed_imported_results'] == 0,
             'Incomplete original F0 audit')
-    cells = f0_cells(report, manifest, runtime, visqol, arm)
+    cells = f0_cells(report, manifest, runtime, visqol, arm, render)
     candidates = {}
     for cell in cells:
         for family in ('cheap', 'visqol'):

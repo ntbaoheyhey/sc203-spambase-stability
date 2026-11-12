@@ -10,7 +10,7 @@ import re
 
 from sonic_panel.blend_request_plan import require, requests_for
 
-CONTRACT = 'SC203_V23_PARETO_REPORT_INPUTS_V1'
+CONTRACT = 'SC203_V23_PARETO_REPORT_INPUTS_V2_PCM16'
 ARMS = ('FGD', 'DFT', 'M1', 'B1-0')
 
 
@@ -109,12 +109,30 @@ def serial_cells(report, manifest, runtime, visqol):
     return cells
 
 
-def f0_cells(report, manifest, runtime, visqol, arm):
+def f0_cells(report, manifest, runtime, visqol, arm, render):
+    """Bind scores to the pinned PCM16 export, never the pre-export array.
+
+    Both reports must have been hash-verified by the caller. Their pairing,
+    provenance and complete partition support must agree before making keys.
+    """
     require(arm in ('FGD', 'DFT'), 'Unknown F0 arm')
     status = 'COMPLETE_F0_ORACLE_DEV' if arm == 'FGD' else 'COMPLETE_DFT_F0_ORACLE_DEV'
     require(report['status'] == status and report['metric_binding'] == runtime
             and report['selection'] is report['fresh_test_accessed'] is False,
             'Original fixed F0 report required')
+    render_status = ('COMPLETE_F0_ORACLE_RENDER_PENDING_SCORE' if arm == 'FGD'
+                     else 'COMPLETE_DFT_F0_ORACLE_RENDER_PENDING_SCORE')
+    require(render['status'] == render_status and render['metric_binding'] == runtime
+            and render['selection'] is render['fresh_test_accessed'] is False
+            and render['official_split'] == 'train' and render['role'] == 'fgd-dev',
+            'Original fixed F0 render required')
+    for field in ('manifest_sha256', 'checkpoint_sha256', 'evaluation_spec_sha256',
+                  'sigma_receipt_sha256', 'phase_r_analysis_sha256'):
+        require(report[field] == render[field], 'Changed F0 render provenance: ' + field)
+    rendered = {r['sample_id']: r for r in render['rows']}
+    require(len(rendered) == len(render['rows'])
+            and set(rendered) == {r['sample_id'] for r in report['rows']},
+            'Changed F0 render support')
     rows, cells, seen = metadata(manifest), [], set()
     label = 'oracle' if arm == 'FGD' else 'dft'
     for row in report['rows']:
@@ -123,9 +141,19 @@ def f0_cells(report, manifest, runtime, visqol, arm):
         seen.add(meta['id'])
         require(row['training_target'] == 'C' and row['checkpoint_selected_on_dev'] is False,
                 'Changed target or dev-selected checkpoint')
-        audio = (row['render_pairing']['rendered_hashes'][label] if arm == 'FGD'
-                 else row['render_pairing']['rendered_sha256'])
-        cells.append(cell(meta, arm, audio, row['clean_sha256'], runtime, visqol,
+        original = rendered[meta['id']]
+        require(check_row(original, rows) == meta
+                and original['clean_sha256'] == row['clean_sha256']
+                and original['pairing'] == row['render_pairing'],
+                'Changed F0 export reference or pairing')
+        wave = original['waves'][label]
+        array_hash = (row['render_pairing']['rendered_hashes'][label] if arm == 'FGD'
+                      else row['render_pairing']['rendered_sha256'])
+        require(wave['pre_export_array_sha256'] == array_hash
+                and wave['subtype'] == 'PCM_16' and wave['sample_rate'] == 44100
+                and re.fullmatch(r'[0-9a-f]{64}', wave['sha256']) is not None,
+                'Changed F0 PCM16 export binding')
+        cells.append(cell(meta, arm, wave['sha256'], row['clean_sha256'], runtime, visqol,
                           reported=row['scores'][label]))
     return cells
 

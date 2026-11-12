@@ -12671,3 +12671,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:50:08.553044+00:00 — PRE-STEP v23/PCM16 report binding repair: authority=W.6/5e; duplicate check=original metadata recovery ERROR before statistics, 38 sealed scores and frozen plans retained, no corrected certificate intent; account=none/GPU=0. Require pinned render receipts and verify export-versus-array identity; prepare discriminating Kaggle-only tests. No scientific values or gates changed.
 
 2026-11-12T13:50:15.895601+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T134910.637487+0000/receipt.json
+
+2026-11-12T13:51:32.903520+00:00 — PRE-STEP v23/PCM16 remote regression binding: authority=W.6/5e; duplicate check=new 20-test certificate absent; original scores, plans, gates and numerical modules preserved; account=mnhcutephoomaique/CPU/GPU=0. Tests run on Kaggle only; local syntax compilation is the sole code check.
+
+2026-11-12T13:51:32.925257+00:00 — RESULT v23/PCM16 binding repair prepared; evidence=outputs/v16_20261108T162135Z/v23/pcm16-report-contracts-v1/receipt.json
