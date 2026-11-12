@@ -11509,3 +11509,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T11:32:04.421884+00:00 — RESULT v23/missing-only Pareto continuation prepared; evidence=outputs/v16_20261108T162135Z/v23/postmetric-pareto-bindings/blend-score-p01-post-r1-v23/receipt.json
 
 2026-11-12T11:32:05.498881+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T11:32:11.905423+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T113205.498546+0000/receipt.json
