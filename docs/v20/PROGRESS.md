@@ -9703,3 +9703,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:46:53.037344+00:00 — PRE-STEP v23/original F0 scorer logs: authority=5b/5e/W.6; duplicate check=committed original scorer identities and read-only stream, no metric/submit; accounts=explicit named SC203 scorer owners/CPU/GPU=0. Bounded log reads only; preserve every remote job and score.
 
 2026-11-12T05:47:12.158405+00:00 — RESULT v23/original scorer logs retained; evidence=outputs/v16_20261108T162135Z/v23/score-live-observations/2026-11-12T054653.036966+0000/receipt.json
+
+2026-11-12T05:47:19.851193+00:00 — PRE-STEP R/poll blend-parallel-check-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-parallel-check-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T05:47:23.040582+00:00 — RESULT R/poll blend-parallel-check-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T054719.851431+0000/result.json; no retry.
