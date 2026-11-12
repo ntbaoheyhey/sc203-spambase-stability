@@ -11731,3 +11731,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T11:55:14.643470+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=tnpham1710/CPU/GPU=0, active CPU owners=['blend-score-owner-07-certified-r1-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T11:55:17.728771+00:00 — RESULT v23/original gate output-stage observation preserved; evidence=outputs/v16_20261108T162135Z/v23/gate-output-observation/2026-11-12T115513.301488+0000/receipt.json
+
+2026-11-12T11:55:20.380733+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T115514.643027+0000/receipt.json
