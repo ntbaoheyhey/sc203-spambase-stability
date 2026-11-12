@@ -9173,3 +9173,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:44:52.540899+00:00 — RESULT R/poll fgd-f0-score-16-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T044449.983260+0000/result.json; no retry.
 
 2026-11-12T04:44:56.439378+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T044441.257373+0000/receipt.json
+
+2026-11-12T04:45:17.044912+00:00 — PRE-STEP v23/selected original reports dft-f0-score-10-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=129562097408. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:45:18.339669+00:00 — PRE-STEP v23/selected original reports dft-f0-render-14-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=128885786688. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:45:19.551242+00:00 — PRE-STEP v23/selected original reports dft-f0-render-19-balance-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=128885733440. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:45:20.723883+00:00 — PRE-STEP v23/serialized first F0 request: authority=section 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=aajayagh/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T04:45:27.875579+00:00 — RESULT v23/serialized first F0 request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T044520.723564+0000/receipt.json
