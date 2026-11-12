@@ -12447,3 +12447,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:47:27.414013+00:00 — PRE-STEP v23/original gate progress: authority=5b/5e/W.6; duplicate check=original submitted gates, read-only logs; account=sirvesta128/GPU=0. Serial bounded reads; no scientific execution or interruption.
 
 2026-11-12T12:47:27.873717+00:00 — RESULT v23/original gate progress observed; evidence=outputs/v16_20261108T162135Z/v23/gate-live-observations/2026-11-12T124727.413103+0000/receipt.json
+
+2026-11-12T12:47:43.511038+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T124657.598041+0000/receipt.json
