@@ -1,0 +1,70 @@
+{
+  "sample_id": "1128528_deg6",
+  "source_id": "1128528",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "real",
+    "xband"
+  ],
+  "prompt": "Please, reduce the strong echo in this song. Correct the unnatural frequency emphasis.",
+  "clean_sha256": "6f7f71987e661e6bf2c55faf1576055a5530282830866390830067f9353e361a",
+  "scores": {
+    "oracle": {
+      "ssim": 0.4459866745558486,
+      "visqol": 3.4005349099999997
+    },
+    "clean_condition": {
+      "ssim": 0.4460038683570536,
+      "visqol": 3.4005531633333335
+    },
+    "noise_condition": {
+      "ssim": 0.44598782030977313,
+      "visqol": 3.40052983
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1128528_deg6",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "6fe0e76a33558241016dd848ad2ab5ecf714b70ce8d0f2c9e6371a6f1887a6db",
+    "shared_perturbed_latent_sha256": "3f895d93212abd4145c13a0f3b49876e4708af14c3bf153def1d177e32bdd98d",
+    "latent_noise_sha256": "f94fa369d2878ae3f669e1cae3d160e4f8dec2ab53dc72eb1772ff964003bed7",
+    "input_sha256": "f46dcf1397c116fbb4128e079afef3d4e7aad37f4d85c27b9eb3bd98001da74c",
+    "clean_condition_sha256": "4a428aecfc40909fce961f1fb3ea4f86afe04f1d8053ab4684791d083eda0a8e",
+    "noise_condition_sha256": "4e8bb1d53b5492b26c91e38ad2489f508e5856d98013f77bc68df67a6f6313d8",
+    "input_rms": 0.1542786718154248,
+    "noise_condition_rms": 0.15427866686136452,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "4fcde016d9c0a158899db50a6dfb311a38775fdc3f0eb1671e153af3b7d2fe1e",
+    "prompt": "Please, reduce the strong echo in this song. Correct the unnatural frequency emphasis.",
+    "rendered_hashes": {
+      "oracle": "fb991db021d4d0065c60a35d3bb3e9a254051a96b56c0b8aff74c7cea09e9b32",
+      "clean_condition": "86929398bbd00289d804f9c7a3f9a35a1257482c9dc660afdeeb4318e74b2b5e",
+      "noise_condition": "2e903e43edd61862acc8266a7693ef5c2f0b13a4751772c425441bc6fb6543ab"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}
