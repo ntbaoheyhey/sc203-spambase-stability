@@ -10429,3 +10429,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:39:52.750541+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-12T07:39:56.705278+00:00 — RESULT v23/F0 wave observation: 3 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T073952.750148+0000/receipt.json
+
+2026-11-12T07:41:03.319860+00:00 — PRE-STEP v23/D-0 joint freeze closure: authority=D-0/V change 2/W.6/5b; duplicate check=original collected planner and contract identities, no scientific blend/PQ launch; account=none/GPU=0. Verify committed metadata and source hashes only; no metrics, tests, audio or statistics on Mac.
+
+2026-11-12T07:41:03.658818+00:00 — RESULT v23/joint freeze closure: committed original ownership and certificates verified; evidence=outputs/v16_20261108T162135Z/v23/joint-freeze-closure-v1/receipt.json

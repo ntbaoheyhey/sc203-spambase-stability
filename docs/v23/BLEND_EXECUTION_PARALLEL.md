@@ -48,3 +48,7 @@ The first planner and its LZMA recovery were rejected before any kernel identity
 ## 2026-11-12T07:32:18.029333+00:00 — supplemental PQ launcher prepared
 
 The inherited launcher requests only PQ keys assigned by the frozen joint plan. Existing Mel-SSIM, KL and ViSQOL seals remain unchanged. Five new Kaggle contracts check both original render schemas, reused-key exclusion, arm/runtime/source identity, waveform and request tampering, and refusal of existing outputs or GPU scoring. No local test or scientific score ran. Evidence: `outputs/v16_20261108T162135Z/v23/pq-launch-contract-preparation-v1/receipt.json`.
+
+## 2026-11-12T07:41:03.657350+00:00 — original joint freeze and launcher certificate verified
+
+The original Kaggle planner and all collected plan hashes match the committed freeze. It excludes 15,393 existing requests, assigns 10,962 new blend requests and 896 new F0 PQ requests, and records no pending collision. The original 14/7/5-test certificates pass and match current sources. No metric was called in this closure. Bind and submit each unique owner once after session feasibility and private access checks. Evidence: `outputs/v16_20261108T162135Z/v23/joint-freeze-closure-v1/receipt.json`.

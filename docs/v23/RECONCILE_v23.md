@@ -633,3 +633,20 @@ Evidence: `outputs/v16_20261108T162135Z/v23/joint-split-transport-closure-v1/rec
 | F1/G-F1, V.6 switch, F2 | NOT STARTED | Independent unchanged F0 gates still apply. |
 
 No authorization entry repeated. Evidence: `outputs/v16_20261108T162135Z/v23/pq-launch-contract-preparation-v1/receipt.json`.
+
+## 2026-11-12T07:41:03.657350+00:00 — original joint ownership and certificates closed
+
+| Item | State | Evidence / continuation |
+|---|---|---|
+| Phase R final / W.1 replay / W.2 private cache | DONE | Committed result hashes verified in closure receipt. |
+| W.3 research, encoder-X contracts and profile | DONE | Existing RESEARCH_v23 and original profile retained. F1 integration remains gated. |
+| Matched F0 training, 38 renders and score collections | DONE | Original 77-step CPU pair; paired identity receipt reverified. |
+| Independent F0 full-support gates | IN PROGRESS | Original gate identities and latest read-only observations retained. |
+| Six serial blend owners and 17 reserved renders | DONE | Original immutable planner binds their completed receipts. |
+| Joint request ownership freeze | DONE | Original Kaggle plan: 10962 new blend and 896 supplemental PQ requests, zero pending collisions. |
+| Unique blend / PQ ownership / PQ launcher contracts | DONE | Original Kaggle certificates: 14 / 7 / 5 tests, zero failures. |
+| Remaining blend and F0 PQ scoring | NOT STARTED | Bind unique original owners to the committed freeze and verify private inputs. |
+| Pareto report / G-F1 / two-seed robustness / F2 | NOT STARTED | Full-support evidence and unchanged branch gates remain required. |
+| W.4-W.6 operations and GPU ledger | IN PROGRESS | Kaggle-only compute; current disk and existing receipts retained. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/joint-freeze-closure-v1/receipt.json`. No amendment, scientific request or original job repeated.
