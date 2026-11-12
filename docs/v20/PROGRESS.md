@@ -13169,3 +13169,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:11:43.024150+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T15:12:05.600055+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T151143.023221+0000/receipt.json
+
+2026-11-12T15:12:22.093210+00:00 — PRE-STEP v23/finite original Pareto collections: authority=V change2/W.6/5b; duplicate check=terminal COMPLETE, absent summary collection, immutable original identities and exact-transport owner; accounts=aajayagh,vientaifjs/GPU=0. Serialize each account; preserve all metric seals and download selected small reports only. No automatic retry or scientific computation.
+
+2026-11-12T15:12:23.601252+00:00 — PRE-STEP v23/selected original reports blend-score-owner-04-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=79360081536. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T15:12:25.114405+00:00 — PRE-STEP v23/selected original reports blend-score-owner-02-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=79360470656. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T15:12:32.382581+00:00 — PRE-STEP v23/selected final report blend-plan-pareto-seals-tnpham1710-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=tnpham1710/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=79434274624. No audio, score, gate or bootstrap computation.
+
+2026-11-12T15:12:41.972442+00:00 — RESULT v23/selected final report blend-plan-pareto-seals-tnpham1710-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T151232.381688+0000/receipt.json
