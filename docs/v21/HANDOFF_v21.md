@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T08:42:10.755542+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T08:42:17.475357+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 correct unsubmitted report bootstrap account
-Exact next action: Verify private inputs and submit only blend-plan-report-check-v2-v23 when mnhcutephoomaique has a free CPU slot; original v1 is superseded and must remain unsubmitted. Preserve active frozen scorer dispatcher and F0 gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `1eeed8b95ef489844d1bd887005c833c480fddd8`.
+Phase/step: v23 verify private inputs blend-score-pq-owner-18-v23
+Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b4f90c002cd8fa488b4fd1fe95f5445425fed940`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T084210.755542+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.276 GB (105276010496 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T084217.475357+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.274 GB (105274474496 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 320 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
