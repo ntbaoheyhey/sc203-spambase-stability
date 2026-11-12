@@ -8531,3 +8531,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:30:40.470643+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T003032.853458+0000/receipt.json
 
 2026-11-12T00:30:42.010306+00:00 — RESULT v23/finite original F0 scoring wave: evidence=outputs/v16_20261108T162135Z/v23/finite-score-waves/2026-11-12T002358.424810+0000/receipt.json; inspect each failed observation independently, never retry a metric or job automatically.
+
+2026-11-12T00:31:35.770537+00:00 — PRE-STEP v23/local finite-wave closeout: authority=5b/fix-1/W.6; duplicate check=finished finite controller events, original collection and all absent submission intents; account=none/GPU=0. Commit completed metadata and local failure evidence only; do not rerun any collector or remote job.
+
+2026-11-12T00:31:47.684274+00:00 — PRE-STEP v23/finite original F0 scoring wave: authority=section 2/W.6/5b; duplicate check=original registry, submission intent, complete summary receipts and immutable source ownership; accounts=eight approved SC203 profiles/CPU/GPU=0. Sequential local operations dispatch independent remote partitions; no scientific retry or aggregate analysis.
+
+2026-11-12T00:31:51.844679+00:00 — PRE-STEP R/submit dft-f0-score-02-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-score-02-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T00:31:59.527579+00:00 — RESULT R/submit dft-f0-score-02-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T003151.844899+0000/result.json; no retry.
