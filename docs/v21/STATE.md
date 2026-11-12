@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T10:00:09.030677+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 R collect-json blend-plan-exact-contract-v23
-Exact next action: Verify exact-path software certificate; bind original pinned render reports without directory traversal. Preserve original active F0 gates and direct probe.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `bd87e6ad74621ff9016e74d4dfe253cf8a12c3e1`.
+Updated UTC: 2026-11-12T10:02:49.476027+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 inspect original final scorer progress
+Exact next action: Continue original score collection and exact private input access; audit 19 complete partitions per arm and run unchanged gates on Kaggle. Keep F1/F2 gated and preserve the active blend chain.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b09ca01c1af98e5810e605f783de0ad592220006`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T100009.030677+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 101.008 GB (101008363520 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T100249.476027+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 100.178 GB (100178399232 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 334 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
