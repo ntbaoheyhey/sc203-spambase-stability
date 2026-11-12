@@ -12823,3 +12823,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:04:58.303615+00:00 — RESULT v23/selected final report blend-plan-f0-seals-06-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T140449.635005+0000/receipt.json
 
 2026-11-12T14:04:58.730254+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T140451.230871+0000/receipt.json
+
+2026-11-12T14:05:20.278484+00:00 — RESULT v23/PCM16 export distribution retained; evidence=outputs/v16_20261108T162135Z/v23/pcm16-export-dispatch/2026-11-12T140337.953792+0000/receipt.json
