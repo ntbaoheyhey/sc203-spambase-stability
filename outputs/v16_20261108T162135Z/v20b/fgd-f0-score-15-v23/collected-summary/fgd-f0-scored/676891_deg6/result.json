@@ -1,0 +1,70 @@
+{
+  "sample_id": "676891_deg6",
+  "source_id": "676891",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "comp",
+    "clarity"
+  ],
+  "prompt": "Reduce the over-compression for a more natural feel. Tighten the articulation in the sound.",
+  "clean_sha256": "777d6a9025bcb211822367d30c6af66bb24511abcde3c19243a7d32357ee9596",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5514484551610906,
+      "visqol": 2.9355160033333334
+    },
+    "clean_condition": {
+      "ssim": 0.5514488278686319,
+      "visqol": 2.93570268
+    },
+    "noise_condition": {
+      "ssim": 0.5514347457839349,
+      "visqol": 2.9352158166666666
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "676891_deg6",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "81cbc59d828e7dc5124d1261fd676923b78dab5a22a8e9fd17e1a6b169b033da",
+    "shared_perturbed_latent_sha256": "022471c3fc5a3ff03c30dfa285d961ba8b5b966c6c426dacc8b9eeb16167d029",
+    "latent_noise_sha256": "c00fbdd54ddd202b17c6371e0b9f6b39fc5eda0495a60cffe8e215f0eddaafcc",
+    "input_sha256": "085615ce879491936ddf998a318ca3fa5e73de0ed2ae1509385c5944459c72e2",
+    "clean_condition_sha256": "9a20a3b5f94a003ff67a87da797cf9569ff6e008253601067e9c0c1ba795724d",
+    "noise_condition_sha256": "bbfc66bca109f409f7ce58304e43cc92763a42384e970e3b9dc4a8db4f3da05c",
+    "input_rms": 0.12771537179589232,
+    "noise_condition_rms": 0.1277153773199252,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "bf8b56250ee6b1d2c0b11f241ae3470e06b4142cf9e8bf9e3358c674544af4b4",
+    "prompt": "Reduce the over-compression for a more natural feel. Tighten the articulation in the sound.",
+    "rendered_hashes": {
+      "oracle": "134c0389a1fdbdaaea4a3cf98f84f4efdd8491777b4f1c89daf1d62d3a935202",
+      "clean_condition": "df90b7e8f6e6929cb448c23079e694445711e513fb358369c4ba8763f06fd38a",
+      "noise_condition": "cffb225e4bf90f16540fe6533d1903bf45b84861fdc3606fb5339ca135b4e119"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

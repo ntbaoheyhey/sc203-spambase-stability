@@ -1,0 +1,71 @@
+{
+  "sample_id": "676891_deg7",
+  "source_id": "676891",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "stereo",
+    "dark",
+    "small"
+  ],
+  "prompt": "Make the audio darker by suppressing the higher frequencies. Make it sound spacious! Clean this off any echoes!",
+  "clean_sha256": "777d6a9025bcb211822367d30c6af66bb24511abcde3c19243a7d32357ee9596",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5462564983400793,
+      "visqol": 2.8497907799999997
+    },
+    "clean_condition": {
+      "ssim": 0.5462514134924402,
+      "visqol": 2.84955546
+    },
+    "noise_condition": {
+      "ssim": 0.5462196351300377,
+      "visqol": 2.8485817766666663
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "676891_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "81cbc59d828e7dc5124d1261fd676923b78dab5a22a8e9fd17e1a6b169b033da",
+    "shared_perturbed_latent_sha256": "7c446ae283467e3e72a935ab628c8180b5cb875a9926ddc0dd9b6a802ea44df3",
+    "latent_noise_sha256": "82d29f2748901de49f10aa773bb494d69e64ba224f36b464419a534ec09a763c",
+    "input_sha256": "b3386d58e899db740e2dee4d1d5c4875e7e78ccbbfef0be0ff98b863ee84575b",
+    "clean_condition_sha256": "9a20a3b5f94a003ff67a87da797cf9569ff6e008253601067e9c0c1ba795724d",
+    "noise_condition_sha256": "b33d420a4a17b74a7ec3f4b5cd97f51bb454b3fd1413a6422dcd24fd3a618459",
+    "input_rms": 0.16331676429323744,
+    "noise_condition_rms": 0.16331675825338687,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "5e9c799aadfb40e6fbdbc1e177aea9a50cc6946af6f0ab7bb96c080683c3ef41",
+    "prompt": "Make the audio darker by suppressing the higher frequencies. Make it sound spacious! Clean this off any echoes!",
+    "rendered_hashes": {
+      "oracle": "e40da747496f3fb4b88f73540ed3e94bfce16ffb6e41f6c86f3eabd7b52257ff",
+      "clean_condition": "6b8f638744494705da57f600d810139e637a6d3b9e0d9330af7645aaadabee0a",
+      "noise_condition": "382b25382699b2c9ab539d7d4290cba56ccc39922341d7649cc217accbe6f5b2"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}
