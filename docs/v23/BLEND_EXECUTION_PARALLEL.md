@@ -44,3 +44,7 @@ The fixed F0 cheap/ViSQOL scores are retained. Supplemental PQ uses only the ori
 ## 2026-11-12T07:17:19.959185+00:00 — verified Kaggle one-megabyte code limit
 
 The first planner and its LZMA recovery were rejected before any kernel identity. The recovery response explicitly says the source must be less than 1 megabyte. Complete authenticated owner inventories and positive controls confirm absence. Recovery 2 stages three small private CPU metadata fragments, verifies each SHA256, and reconstructs the identical original decoded payload on Kaggle. All scientific modules, original seals, input JSON, runtime and gates remain unchanged. Each source is below the verified limit. No fragment contains audio or credentials; no metric is computed. Evidence: `outputs/v16_20261108T162135Z/v23/joint-split-transport-v1/receipt.json`.
+
+## 2026-11-12T07:32:18.029333+00:00 — supplemental PQ launcher prepared
+
+The inherited launcher requests only PQ keys assigned by the frozen joint plan. Existing Mel-SSIM, KL and ViSQOL seals remain unchanged. Five new Kaggle contracts check both original render schemas, reused-key exclusion, arm/runtime/source identity, waveform and request tampering, and refusal of existing outputs or GPU scoring. No local test or scientific score ran. Evidence: `outputs/v16_20261108T162135Z/v23/pq-launch-contract-preparation-v1/receipt.json`.

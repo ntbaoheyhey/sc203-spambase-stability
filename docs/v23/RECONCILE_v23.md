@@ -618,3 +618,18 @@ No repeated amendment, sealed result or running job. Evidence: `outputs/v16_2026
 | F1/G-F1 and F2 | NOT STARTED | Independent F0 gates still apply. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/joint-split-transport-closure-v1/receipt.json`. The source-size limit is an infrastructure issue; no numerical code, input JSON, gate, runtime or existing metric was changed.
+
+## 2026-11-12T07:32:18.029333+00:00 — continuation after inherited summary
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R, W.1 replay, W.2 cache, W.3 research/contracts/profile | DONE | Original evidence retained; no rerun. |
+| Matched F0 training and 38 score collections | DONE | Original 77-step CPU pair and 19 partitions per arm. |
+| F0 independent gate analysis | IN PROGRESS | Original sirvesta128 jobs retained; read-only observation at 07:30Z. |
+| Six serial blend owners, 17 renders, three JSON fragments | DONE | Prior collections and hashes retained. |
+| Joint request ownership | IN PROGRESS | Original r2 owner observed RUNNING at 07:31Z; no resubmit. |
+| Supplemental PQ execution certificate | IN PROGRESS | Five-test bundle prepared; existing seven-test ownership certificate reused. |
+| Remaining blend/PQ scoring and Pareto | NOT STARTED | Requires joint freeze and passing execution certificate. |
+| F1/G-F1, V.6 switch, F2 | NOT STARTED | Independent unchanged F0 gates still apply. |
+
+No authorization entry repeated. Evidence: `outputs/v16_20261108T162135Z/v23/pq-launch-contract-preparation-v1/receipt.json`.
