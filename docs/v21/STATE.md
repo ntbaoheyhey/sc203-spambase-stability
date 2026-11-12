@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T15:42:20.842662+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 reconcile final Pareto dependencies and certificate
-Exact next action: Collect original terminal scorers; first-submit only deferred unique owners as sirvesta128 capacity opens. Prepare each remaining account seal export after its original owners are collected. Keep polling original F0 gates; bind final Pareto report only on complete certified exports.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `c58d18a5af30f78d7e521cf8c9b18b43a0724aeb`.
+Updated UTC: 2026-11-12T15:42:42.853570+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 prepare minimum private final report access
+Exact next action: Apply and read back the exact new lquangnhtt metadata Viewer grant to sirvesta128 once, preserving the denied outward sirvesta128 grant. Verify remaining report sources before final binding. Continue original F0 and Pareto jobs.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `12c7309e8326eb88dd858db4d9db54ec8a69162b`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T154220.842662+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 78.631 GB (78631477248 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T154242.853570+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 78.629 GB (78629240832 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 418 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
