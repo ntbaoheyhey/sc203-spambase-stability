@@ -97,20 +97,65 @@ def audit_new_owner(root, report_directory, kind, owner, plan, plan_pin, result_
                                          'training_steps', 'gpu_hours')), 'Unexpected scorer work')
     zero_fields = ('endpoint_metric_calls',) if kind == 'blend' else ('cheap_metric_calls', 'visqol_metric_calls')
     require(all(result[k] == 0 for k in zero_fields), 'Unexpected repeated metric family')
+    imported = {}
+    resume = result.get('postmetric_resume')
+    if resume is not None:
+        require(resume['recovery_number'] == 1, 'Only one post-metric recovery')
+        pin = resume['manifest']
+        relative = Path(pin['path'])
+        require(not relative.is_absolute() and '..' not in relative.parts, 'Unsafe original resume manifest')
+        proof_file = root / relative
+        require(proof_file.is_file() and not proof_file.is_symlink()
+                and root.resolve() in proof_file.resolve().parents, 'Original resume manifest missing')
+        raw_proof = proof_file.read_bytes()
+        require(sha_bytes(raw_proof) == pin['sha256'], 'Original resume manifest changed')
+        proof = json.loads(raw_proof)
+        require(proof['status'] == 'PASS_PARTIAL_PARETO_SEALS_PRESERVED'
+                and proof['full_metric_inventory_verified'] is True
+                and proof['original_ref'] == resume['original_ref'] and proof['original_version'] == 1
+                and proof['render_owner'] == owner and proof['scorer_kind'] == kind
+                and proof['request_freeze'] == lock['request_freeze']
+                and proof['render_result'] == lock['render_result'] == result['render_result'],
+                'Original partial owner binding differs')
+        for record in proof['records']:
+            key = record['key']
+            require(key in expected and key not in imported and record['request'] == expected[key]['request'],
+                    'Unowned or repeated original partial request')
+            imported[key] = record['result_sha256']
+        require(len(imported) == proof['completed_requests'] == result['resumed_requests'] and imported,
+                'Original partial request count differs')
+        expected_files = {key + '/' + leaf for key in imported
+                          for leaf in ('intent.json', 'result.json', 'complete.json')}
+        require(len(proof['files']) == len(expected_files)
+                and {p['relative_path'] for p in proof['files']} == expected_files,
+                'Original partial seal inventory incomplete')
+        for pin in proof['files']:
+            relative = Path(pin['path'])
+            require(not relative.is_absolute() and '..' not in relative.parts, 'Unsafe original partial seal')
+            path = root / relative
+            require(path.is_file() and not path.is_symlink() and root.resolve() in path.resolve().parents
+                    and path.stat().st_size == pin['bytes'] and sha_bytes(path.read_bytes()) == pin['sha256'],
+                    'Original partial seal bytes changed')
+    else:
+        require(result.get('resumed_requests', 0) == 0, 'Uncertified imported request')
+    require(not set(imported).intersection(audit['new_request_results']), 'Resumed request was scored again')
+    all_hashes = dict(imported, **audit['new_request_results'])
     require(result['metric_audit_sha256'] == sha_bytes(audit_bytes)
             and audit['status'] == 'PASS'
-            and audit['pending_intents'] == audit['changed_imported_results'] == audit['imported_requests'] == 0,
+            and audit['pending_intents'] == audit['changed_imported_results'] == 0
+            and audit['imported_requests'] == len(imported),
             'Unfinished or changed original metric audit')
     require(len(lock['expected_keys']) == len(set(lock['expected_keys']))
-            and set(lock['expected_keys']) == set(audit['new_request_results']) == set(expected)
-            and audit['new_requests'] == audit['sealed_requests'] == len(expected),
+            and set(lock['expected_keys']) == set(all_hashes) == set(expected)
+            and audit['new_requests'] == len(audit['new_request_results'])
+            and audit['new_requests'] + len(imported) == audit['sealed_requests'] == len(expected),
             'Original new owner inventory differs')
     listed = {r['key']: r for r in result['records']}
     require(len(listed) == len(result['records']) and set(listed) == set(expected),
             'Incomplete or duplicate original result records')
     records = []
     for key, entry in sorted(expected.items()):
-        wanted = audit['new_request_results'][key]
+        wanted = all_hashes[key]
         record = read_seal(root, key, wanted, entry['request'])
         value = json.loads(record['result_text'])['value']
         require(listed[key] == dict(key=key, result_sha256=wanted, value=value),

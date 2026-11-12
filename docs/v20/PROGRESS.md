@@ -11467,3 +11467,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:47:01.734403+00:00 — RESULT R/collect-json blend-plan-resume-check-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T104658.514040+0000/result.json; no retry.
 
 2026-11-12T10:48:27.051218+00:00 — STATE HEAD mismatch: prior checkpoint 012745adcbdb067cdbf01c674a505f2d4c0a2972, live 93b5022e37862085899ca35cc9ac9b197ed25673; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T104827.051218+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-12T10:48:34.301279+00:00 — PRE-STEP v23/resumed Pareto report audit certification: authority=V change2/5c/W.6; duplicate check=original report cert retained and new changed audit certificate absent; account=lquangnhtt/CPU/GPU=0 planned. Eleven synthetic tests cover original seals, complete support, resumed inventory and forbidden overlap; no real score or local tests.
+
+2026-11-12T10:48:34.419409+00:00 — RESULT v23/resumed report audit prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-resume-report-contracts-v1/receipt.json
+
+2026-11-12T10:48:36.285836+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
