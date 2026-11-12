@@ -13349,3 +13349,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:43:46.592778+00:00 — PRE-STEP v23/selected final report blend-plan-pareto-seals-lquangnhtt-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=lquangnhtt/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=78554408768. No audio, score, gate or bootstrap computation.
 
 2026-11-12T15:43:50.086421+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T154345.186491+0000/result.json
+
+2026-11-12T15:43:53.532394+00:00 — RESULT v23/selected final report blend-plan-pareto-seals-lquangnhtt-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T154346.591631+0000/receipt.json
