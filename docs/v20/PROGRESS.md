@@ -12033,3 +12033,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:13:05.757230+00:00 — PRE-STEP v23/exact Pareto owner binding: authority=V change 2/W.6/5e; duplicate check=original terminal pre-metric failure or no submission, frozen owner retained, no recovery intent; account=aajayagh/CPU/GPU=0. Use the passing 40-test exact transport and owned-directory fix. Reuse the already mounted combined model/wheel dataset, with original manifest size/hash pins; scope unchanged model/ViSQOL discovery. The inherited missing-model diagnosis is corrected by the original combined-cache manifest. No numerical recipe or request key changes.
 
 2026-11-12T12:13:05.852817+00:00 — RESULT v23/exact Pareto owner prepared; private-access check and one submission remain; evidence=outputs/v16_20261108T162135Z/v23/certified-pareto-owner-bindings/blend-score-pq-owner-21-certified-v23/receipt.json
+
+2026-11-12T12:13:14.416635+00:00 — PRE-STEP v23/D-0 certified-owner continuation: authority=D-0/W.6/5b; duplicate check=original frozen ownership, submitted descendants, immutable receipts and active finite dispatcher; account=none/GPU=0. Metadata only; preserve existing submissions, collections and seals.
+
+2026-11-12T12:13:15.117764+00:00 — RESULT v23/D-0 certified-owner continuation: inherited dispatcher and original gates preserved; evidence=outputs/v16_20261108T162135Z/v23/certified-active-reentry/2026-11-12T121314.413704+0000/receipt.json
+
+2026-11-12T12:13:15.850088+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=aajayagh/GPU=0. No metric, job, audio download or permission write.
