@@ -12633,3 +12633,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:25:07.784273+00:00 — PRE-STEP v23/selected original reports blend-score-owner-06-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=69384928896. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T13:25:08.990159+00:00 — RESULT R/bounded collect-json blend-plan-seal-export-check-v23: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-12T132504.040756+0000/result.json; original remote job retained.
+
+2026-11-12T13:25:18.116081+00:00 — RESULT v23/selected reports blend-score-owner-06-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T132507.783796+0000/receipt.json
+
+2026-11-12T13:25:19.324987+00:00 — RESULT v23/selected reports blend-score-owner-17-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T132506.576846+0000/receipt.json
