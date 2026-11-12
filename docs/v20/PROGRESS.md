@@ -9419,3 +9419,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:04:02.058044+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-12T05:04:40.966686+00:00 — RESULT v23/selected reports dft-f0-score-16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T050304.128860+0000/receipt.json
+
+2026-11-12T05:04:50.593417+00:00 — PRE-STEP v23/selected original reports dft-f0-score-06-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=128444155648. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T05:04:53.550782+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/f0-gate-private-plan-v1/access-plan.json and original source identities/receipts; account=sirvesta128, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-12T05:04:57.618468+00:00 — RESULT 5e/private plan input grant: RECONCILE_BEFORE_FURTHER_WRITES; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T050453.551054+0000/result.json
