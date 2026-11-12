@@ -1,0 +1,71 @@
+{
+  "sample_id": "2234671_deg7",
+  "source_id": "2234671",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "small",
+    "xband",
+    "clip"
+  ],
+  "prompt": "Make the audio smoother and less distorted. Balance the tonal spectrum of the audio. Bring the sound closer and more focused.",
+  "clean_sha256": "c00dbe37b0e2ebaf2f5f2e21651c3c07719bc7e967d6245f793260ce72a5dd6d",
+  "scores": {
+    "oracle": {
+      "ssim": 0.527351930249488,
+      "visqol": 3.26343222
+    },
+    "clean_condition": {
+      "ssim": 0.5273266052351724,
+      "visqol": 3.26316991
+    },
+    "noise_condition": {
+      "ssim": 0.5273421192152844,
+      "visqol": 3.267753423333333
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "2234671_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "8cc194e7ff81d532bc68703b8477de3579b3e7577a9aa70fa7231023d6fe79e1",
+    "shared_perturbed_latent_sha256": "3c6fa91ee2b00c74981f14a5e768b2f954ac191caf24932b975b9f66a6c5d2ea",
+    "latent_noise_sha256": "eb30b3df7aeccffd6efdd018ef3a9a6181f4f5c5d0f02c09ef4ae52b10d0e843",
+    "input_sha256": "9c92dc42055003330d10233e9113ab0f181007da349b4506c9346b60930d6200",
+    "clean_condition_sha256": "60ffe176db1dc3e8f23129504233e4fcded5b8a5a6aefe2297e43af29ce47b19",
+    "noise_condition_sha256": "347ecb27993b4b16773bc9ab77c6c0e0def345112e37cf37309f5f0f6dcb6164",
+    "input_rms": 0.6981999377086893,
+    "noise_condition_rms": 0.6981999477691255,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "8ac194e94c94c8a53f27e47cbbf6c7c098b3baed879a490f1417b746178be6bb",
+    "prompt": "Make the audio smoother and less distorted. Balance the tonal spectrum of the audio. Bring the sound closer and more focused.",
+    "rendered_hashes": {
+      "oracle": "99e96589203f5170260c62ba5788b8ebf8130988fade6c7b3d7ac930398bf510",
+      "clean_condition": "d1feec374aa16c290a9306a7fbef25894fbcda25649548c19c8b3bb728e9a1c5",
+      "noise_condition": "8d0c8fb2ef1f153cbb09053ebc08b30df05d1a26d7657bce94dfb3b5587a6e6f"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}
