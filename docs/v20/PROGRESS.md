@@ -12795,3 +12795,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:03:06.088669+00:00 — PRE-STEP v23/selected original reports blend-score-owner-11-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=82087427712. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T14:03:22.331072+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T140112.198661+0000/receipt.json
+
+2026-11-12T14:03:25.180395+00:00 — PRE-STEP v23/compact report collection tooling: authority=W.6/5b; duplicate check=existing original PCM16 transports, corrected metadata owner and original F0 gates only; account=none/GPU=0. Prepare a selected-small-JSON collector with immutable identity/hash checks, bounded transport and no metric/statistical calls. Local syntax compilation only.
+
+2026-11-12T14:03:37.954946+00:00 — PRE-STEP v23/certified PCM16 export distribution: authority=W.6/5e; duplicate check=committed v2 bindings, original v1 templates unsubmitted, absent intents or preserve original submitted exporter; accounts=eight approved profiles/CPU/GPU=0. First-submit only with verified private input and current spare CPU slot; each worker reads original seals only, zero score/statistic/audio calls.
+
+2026-11-12T14:03:40.712322+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=sirvesta128/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T14:03:57.920819+00:00 — RESULT v23/selected reports blend-score-owner-11-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T140306.088145+0000/receipt.json
