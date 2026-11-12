@@ -10179,3 +10179,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:48:30.579676+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=sirvesta128/GPU=0. No new metric, job, audio download or permission write.
 
 2026-11-12T06:48:54.891317+00:00 — RESULT v23/F0 gate private input readback: PRIVATE_GATE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-gate-access/2026-11-12T064830.579301+0000/receipt.json
+
+2026-11-12T06:49:15.329409+00:00 — PRE-STEP v23/serialized first F0 request: authority=section 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=sirvesta128/CPU/GPU=0, active CPU owners=['dft-f0-gate-v23', 'blend-render-13-owner-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T06:49:22.727776+00:00 — RESULT v23/serialized first F0 request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T064915.329209+0000/receipt.json
