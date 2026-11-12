@@ -11239,3 +11239,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:55:23.973594+00:00 — PRE-STEP R/poll blend-plan-exact-contract-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=cementtttt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-plan-exact-contract-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T09:55:26.321334+00:00 — RESULT R/poll blend-plan-exact-contract-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T095523.974016+0000/result.json; no retry.
+
+2026-11-12T09:59:32.932888+00:00 — PRE-STEP v23/mount continuation reconciliation: authority=D-0/W.6/5b; duplicate check=original immutable receipts, submission identities and active process inventory; account=none/GPU=0. Verify small committed evidence, preserve all jobs and sealed requests; no scientific execution or download.
+
+2026-11-12T09:59:33.654535+00:00 — RESULT v23/mount continuation reconciliation saved; evidence=outputs/v16_20261108T162135Z/v23/mount-continuation-reentry/2026-11-12T095932.931428+0000/receipt.json
