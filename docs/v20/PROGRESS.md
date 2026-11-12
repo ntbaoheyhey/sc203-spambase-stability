@@ -11413,3 +11413,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:35:52.765704+00:00 — PRE-STEP v23/exact owner live log: authority=5b/5e/W.6; duplicate check=original committed submission identity, bounded read only; account=lquangnhtt/CPU/GPU=0. Preserve active job and all metrics.
 
 2026-11-12T10:36:09.542937+00:00 — RESULT v23/exact owner live log retained; evidence=outputs/v16_20261108T162135Z/v23/exact-owner-live/2026-11-12T103552.766024+0000/receipt.json
+
+2026-11-12T10:36:17.654882+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=aajayagh/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T10:36:20.393206+00:00 — RESULT v23/Pareto private input readback: PARKED_PARALLEL_INPUT_ACCESS; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T103617.654533+0000/receipt.json
