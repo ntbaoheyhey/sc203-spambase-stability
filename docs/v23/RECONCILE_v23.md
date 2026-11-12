@@ -316,3 +316,9 @@ Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-11T235852.7
 Rehashed the original Phase R analysis/audit, W.1 exact sampler, W.2 mounted dataset, both final CPU training results and the committed recipient distribution. The preceding DONE / IN PROGRESS / NOT STARTED table remains applicable. Both fixed 77-step training runs are retained; quality and sanity are pending. Remaining unique render ownership and submission evidence were reconciled without new compute. No authorization, sealed score, training or completed preparation was repeated.
 
 Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-12T001030.737595+0000/receipt.json`.
+
+## 2026-11-12T00:28:11.697449+00:00 — final F0 continuation re-entry
+
+Rehashed the original Phase R analysis/audit, W.1 exact sampler, W.2 mounted dataset, both final CPU training results and the committed recipient distribution. The preceding DONE / IN PROGRESS / NOT STARTED table remains applicable. Both fixed 77-step training runs are retained; quality and sanity are pending. Remaining unique render ownership and submission evidence were reconciled without new compute. No authorization, sealed score, training or completed preparation was repeated.
+
+Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-12T002811.622486+0000/receipt.json`.

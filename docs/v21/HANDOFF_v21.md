@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T00:27:34.236561+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T00:28:11.743563+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 collect selected dft-f0-render-12-dist-v23 reports
-Exact next action: Bind scoring to complete original rendered partitions and inherited Cv seals; submit unique remaining renders after the first setup succeeds. Collect final FGD training when terminal. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `02e038b8baa60eebecfd6fdcfc4cca221d1bf5a6`.
+Phase/step: v23 reconcile final F0 distribution after handoff
+Exact next action: Poll and collect the original first FGD render, submit eligible unique distributed CPU renders, then bind and certify the original F0 scorers. Preserve Cv seals; F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d95565bca53a42ff4746ee8fc21d5107b511c93a`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T002734.236561+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 82.067 GB (82066538496 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T002811.743563+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 82.030 GB (82029694976 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 225 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -17,7 +17,7 @@ All 225 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T00:22:54.986652+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T00:22:51.970831+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-dft-f0-render-14-dist-v23-20261110 / 144482777 | 2026-11-11T22:32:30.614806+00:00 | RUNNING / 2026-11-12T00:23:27.403673+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| tnpham1710 | tnpham1710/sc203-v20-dft-f0-render-16-dist-v23-20261110 / 144481435 | 2026-11-11T22:18:49.233946+00:00 | COMPLETE / 2026-11-12T00:12:26.751601+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| tnpham1710 | tnpham1710/sc203-v20-dft-f0-render-16-dist-v23-20261110 / 144481435 | 2026-11-11T22:18:49.233946+00:00 | COMPLETE / 2026-11-12T00:27:44.160927+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-dft-f0-render-17-r1-v23-20261110 / 144485998 | 2026-11-11T23:05:45.942280+00:00 | RUNNING / 2026-11-12T00:23:41.844374+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-dft-f0-render-18-balance-v23-20261110 / 144485767 | 2026-11-11T23:03:40.091838+00:00 | RUNNING / 2026-11-12T00:23:32.687537+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tnpham1710 | tnpham1710/sc203-v20-dft-f0-render-19-balance-v23-20261110 / 144485839 | 2026-11-11T23:04:20.156056+00:00 | RUNNING / 2026-11-12T00:23:35.498399+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
