@@ -33,3 +33,7 @@ Original PCM16 metadata audit PASS: 64 sources, 448 variants, 6,720 cells. All e
 ## 2026-11-12T14:33:36.294490+00:00 — final assembly certified; owner inventory
 
 Original Kaggle final assembly certificate PASS: 7 tests, zero failures/errors. The certificate binds the unchanged numerical report modules. Saved original-owner receipt counts: {"DONE": 39, "NOT_SUBMITTED": 4, "RUNNING": 12}. These are ownership counts, not partial quality results or a fresh remote poll. F0 gates remain independent; final Pareto statistics wait for all original seal exports. Evidence: `outputs/v16_20261108T162135Z/v23/final-dependency-reconcile/2026-11-12T143336.135570+0000/receipt.json`.
+
+## 2026-11-12T14:42:02.237511+00:00 — final assembly certified; owner inventory
+
+Original Kaggle final assembly certificate PASS: 7 tests, zero failures/errors. The certificate binds the unchanged numerical report modules. Saved original-owner receipt counts: {"DONE": 41, "NOT_SUBMITTED": 3, "RUNNING": 11}. These are ownership counts, not partial quality results or a fresh remote poll. F0 gates remain independent; final Pareto statistics wait for all original seal exports. Evidence: `outputs/v16_20261108T162135Z/v23/final-dependency-reconcile/2026-11-12T144202.113907+0000/receipt.json`.
