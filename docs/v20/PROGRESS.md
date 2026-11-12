@@ -11567,3 +11567,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T11:46:21.021314+00:00 — PRE-STEP v23/compact plan private readers: authority=V change2/W.6/private SC203 sharing; duplicate check=original compact notebook and frozen 55-owner binding; account=lquangnhtt/GPU=0. Prepare only existing private notebook Viewer grants for approved scorer recipients; no job, metric, publication or invitation.
 
 2026-11-12T11:46:21.022694+00:00 — RESULT v23/compact private reader plan prepared; source=lquangnhtt/sc203-v20-blend-plan-compact-v23-20261110; evidence=outputs/v16_20261108T162135Z/v23/compact-plan-private-readers-v1/grant-plan.json
+
+2026-11-12T11:46:32.782636+00:00 — PRE-STEP v23/selected original reports blend-score-p01-post-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=98394996352. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T11:46:32.877246+00:00 — RESULT v23/selected reports blend-score-p01-post-r1-v23: PARKED_SELECTED_OBSERVER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T114632.782169+0000/receipt.json
