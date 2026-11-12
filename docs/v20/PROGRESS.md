@@ -13297,3 +13297,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:34:13.640887+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T15:34:34.694835+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T153413.639807+0000/receipt.json
+
+2026-11-12T15:35:02.230275+00:00 — PRE-STEP v23/final report recipient route: authority=V change2/W.6/5b; duplicate check=completed immutable original seal exports, no final report submitted; accounts=cementtttt then owner-local sirvesta128 only if needed/GPU=0. Read-only private source/version verification; no permission write, job or metric.
+
+2026-11-12T15:35:46.416373+00:00 — PRE-STEP v23/final report recipient route: authority=V change2/W.6/5b; duplicate check=completed immutable original seal exports, no final report submitted; accounts=cementtttt then owner-local sirvesta128 only if needed/GPU=0. Read-only private source/version verification; no permission write, job or metric.
+
+2026-11-12T15:35:48.850103+00:00 — RESULT v23/final report recipient route retained; evidence=outputs/v16_20261108T162135Z/v23/final-report-route-probe/2026-11-12T153546.415159+0000/receipt.json
