@@ -13411,3 +13411,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:50:35.006962+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T15:50:44.602205+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T155035.006256+0000/receipt.json
+
+2026-11-12T15:52:46.631291+00:00 — PRE-STEP v23/bounded F0 transport certificate: authority=W.6/5e/5b; duplicate check=original F0 gates retained and unique certificate absent; account=cementtttt/CPU/GPU=0. Prepare eight synthetic contracts and original metadata hash checks on Kaggle; no gate recovery, scoring or statistics.
+
+2026-11-12T15:52:46.637391+00:00 — RESULT v23/bounded F0 transport prepared; evidence=outputs/v16_20261108T162135Z/v23/f0-bound-mount-contracts-v1/receipt.json
