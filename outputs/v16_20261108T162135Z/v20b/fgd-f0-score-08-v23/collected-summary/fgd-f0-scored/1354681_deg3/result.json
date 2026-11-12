@@ -1,0 +1,69 @@
+{
+  "sample_id": "1354681_deg3",
+  "source_id": "1354681",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "vocal"
+  ],
+  "prompt": "Increase the vocal presence by enhancing the midrange.",
+  "clean_sha256": "5e33f650152abffe0ce962b09c9e013cf70add1ffaf5b5a702c7ab6648447e1d",
+  "scores": {
+    "oracle": {
+      "ssim": 0.48801276997196547,
+      "visqol": 3.3384427066666666
+    },
+    "clean_condition": {
+      "ssim": 0.4880233915680814,
+      "visqol": 3.33844014
+    },
+    "noise_condition": {
+      "ssim": 0.48801262847752647,
+      "visqol": 3.338536643333333
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1354681_deg3",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "334b0ac789167ac3b30d5d20676d2b25c118465683045ef2ac94296680b8a71f",
+    "shared_perturbed_latent_sha256": "57bdfa19667e02248295ba0e3ec6d620e80e0f9abc47d1e504e2ed7b2087d076",
+    "latent_noise_sha256": "b2073b043a498c92f26ba35534de8bc64dd73fa63925b7724a29143065f90fd5",
+    "input_sha256": "309f53e6d43ab9a6c007e0493d057a6c051939609f5def023e9c6f8dea512b51",
+    "clean_condition_sha256": "f013bccd6c8dbb8c519c6592554bac65ab55473937470f26db7ed1ed926ccb08",
+    "noise_condition_sha256": "b05ceb4c4d7344cb559807cd0019653a4b8d60c6916f0808e8d3998004e80e08",
+    "input_rms": 0.15037993676217098,
+    "noise_condition_rms": 0.15037994328545665,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "2045ca7a7fafb465b952b40f6b51f25aa714fbbe8ea779efbdf2baec182b8bf0",
+    "prompt": "Increase the vocal presence by enhancing the midrange.",
+    "rendered_hashes": {
+      "oracle": "4af915ee9d6d9085a3d1e44075e756f02a79949e95b48d17e2ad332a967422a1",
+      "clean_condition": "b981ffe54f4ee32ae4ac2c452f8c2a64140f19b6ffc683d31610509429948efe",
+      "noise_condition": "54f87fb1ed1c60b3e8cacfc7b8719a5ee90cf18cbbff274564c2e6cf62318e09"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

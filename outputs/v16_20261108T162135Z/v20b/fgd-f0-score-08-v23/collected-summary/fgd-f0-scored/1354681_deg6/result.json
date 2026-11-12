@@ -1,0 +1,70 @@
+{
+  "sample_id": "1354681_deg6",
+  "source_id": "1354681",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "big",
+    "stereo"
+  ],
+  "prompt": "Enhance the stereo field for a more immersive sound. Reduce the roominess or echo.",
+  "clean_sha256": "5e33f650152abffe0ce962b09c9e013cf70add1ffaf5b5a702c7ab6648447e1d",
+  "scores": {
+    "oracle": {
+      "ssim": 0.47943877251573047,
+      "visqol": 3.35461787
+    },
+    "clean_condition": {
+      "ssim": 0.47944580145318133,
+      "visqol": 3.3546384566666667
+    },
+    "noise_condition": {
+      "ssim": 0.4794306153750931,
+      "visqol": 3.3549117133333333
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1354681_deg6",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "334b0ac789167ac3b30d5d20676d2b25c118465683045ef2ac94296680b8a71f",
+    "shared_perturbed_latent_sha256": "9d02f7e09d5210b88193dc6e9ebba649ae068a9cccb4139776cf7ec794992caf",
+    "latent_noise_sha256": "599198b4726484d34baf17649fa0d8982dbb6e1e8f468eef9788492ff5be7c74",
+    "input_sha256": "d6c3e912185ea4dae3ad3ff983d8e787343e9f1cb20e8f309c23d02fbc14df1f",
+    "clean_condition_sha256": "f013bccd6c8dbb8c519c6592554bac65ab55473937470f26db7ed1ed926ccb08",
+    "noise_condition_sha256": "d5b25a4d30ce6d2e8c0618560c6416e4014ec5de5231d2347b71737cb94ab8c7",
+    "input_rms": 0.3553669837357952,
+    "noise_condition_rms": 0.3553669717929491,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "6aff15515a07bc4e16aa8bfadc5fe3765e53cd8b6671c4d45726adc2792d625a",
+    "prompt": "Enhance the stereo field for a more immersive sound. Reduce the roominess or echo.",
+    "rendered_hashes": {
+      "oracle": "3da54c7b709738e00d1e40e3a316265bc96e56995c9dc985da651d3115d84dbc",
+      "clean_condition": "2a770e24594c5643bad8ede3d23e2158c4b8070dc97a8792fd0ee32470a9710a",
+      "noise_condition": "dfc4ec3902023588874cccaf3040596d1add964e6c45fa2253174285783ec660"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}
