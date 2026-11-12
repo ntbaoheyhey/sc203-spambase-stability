@@ -8841,3 +8841,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:55:37.159795+00:00 — PRE-STEP R/poll fgd-f0-score-09-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-09-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T00:55:39.141685+00:00 — RESULT R/poll fgd-f0-score-09-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T005537.160019+0000/result.json; no retry.
+
+2026-11-12T00:55:45.940734+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T00:57:00.190182+00:00 — RESULT v23/F0 wave observation: 30 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T005545.940400+0000/receipt.json
