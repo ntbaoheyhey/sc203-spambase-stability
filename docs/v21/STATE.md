@@ -1,16 +1,17 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T13:58:12.189911+00:00; overwritten after each step (maximum 60 lines).
+Updated UTC: 2026-11-12T13:58:21.316356+00:00; overwritten after each step (maximum 60 lines).
 Phase/step: v23 submit unique Pareto contract or plan
 Exact next action: Collect original F0 gates and Pareto contracts; freeze complete request ownership on Kaggle before new PQ or blend scoring. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `eabc058e934697f8de47c8f48c9116e319fb1d86`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `73e0a1b2644ae80d0258ada2dc68d39c4d9524b6`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T135812.189911+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 81.184 GB (81184497664 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T135821.316356+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 81.186 GB (81186066432 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 399 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 400 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
+| aajayagh | aajayagh/sc203-v23-original-f0-seals-01 / 144606048 | 2026-11-12T13:58:14.451012+00:00 | NOT_YET_POLLED / 2026-11-12T13:58:14.451012+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | cementtttt | cementtttt/sc203-v23-original-f0-seals-02 / 144605958 | 2026-11-12T13:57:35.941715+00:00 | NOT_YET_POLLED / 2026-11-12T13:57:35.941715+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-original-f0-seals-03 / 144606026 | 2026-11-12T13:58:06.779345+00:00 | NOT_YET_POLLED / 2026-11-12T13:58:06.779345+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-pcm16-original-report-metadata / 144605939 | 2026-11-12T13:57:26.694238+00:00 | NOT_YET_POLLED / 2026-11-12T13:57:26.694238+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
