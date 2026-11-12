@@ -9799,3 +9799,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:00:51.106456+00:00 — PRE-STEP v23/full-support DFT gate binding: authority=section 2/W.6; duplicate check=all nineteen original score collections and no gate owner; account=lquangnhtt/CPU/GPU=0. Prepare original seal audit and unchanged source-bootstrap on Kaggle only. No local statistical or metric execution.
 
 2026-11-12T06:00:51.345158+00:00 — RESULT v23/full-support gate prepared: DFT; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-gate-v23-preparation-v1/receipt.json
+
+2026-11-12T06:01:01.328870+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=sirvesta128/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T06:01:15.186397+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T06:01:26.048135+00:00 — RESULT v23/F0 gate private input readback: PRIVATE_GATE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-gate-access/2026-11-12T060101.328248+0000/receipt.json
