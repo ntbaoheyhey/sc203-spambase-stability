@@ -13293,3 +13293,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:33:17.889768+00:00 — PRE-STEP v23/original active output-page diagnosis: authority=5b/5e/W.6; duplicate check=immutable original gate/scorer identities; account=sirvesta128/CPU/GPU=0. One read-only output page per original owner to distinguish unavailable live-stream logs from observed worker progress. No audio, score, job, statistics or interruption.
 
 2026-11-12T15:33:26.210090+00:00 — RESULT v23/original output-page observations retained; evidence=outputs/v16_20261108T162135Z/v23/active-output-page-observations/2026-11-12T153317.888680+0000/receipt.json
+
+2026-11-12T15:34:13.640887+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T15:34:34.694835+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T153413.639807+0000/receipt.json
