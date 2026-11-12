@@ -8427,3 +8427,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:14:03.735966+00:00 — RESULT v23/selected reports dft-f0-render-13-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T001338.399061+0000/receipt.json
 
 2026-11-12T00:14:06.965155+00:00 — RESULT v23/selected reports dft-f0-render-09-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T001332.050961+0000/receipt.json
+
+2026-11-12T00:14:11.806913+00:00 — RESULT v23/selected reports dft-f0-render-04-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T001330.883261+0000/receipt.json
