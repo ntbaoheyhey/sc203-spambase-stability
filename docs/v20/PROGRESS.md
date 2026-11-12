@@ -8371,3 +8371,21 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:08:43.180121+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=vientaifjs/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
 
 2026-11-12T00:08:43.355768+00:00 — RESULT v23/F0 score binding: dft-f0-score-05-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-05-v23-binding-v2/receipt.json
+
+2026-11-12T00:10:29.508894+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-13-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=875000000, projected free=83107823424. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:10:30.737348+00:00 — PRE-STEP v23/D-0 resume final F0: authority=D-0/W.1-W.6/5b/5e; duplicate check=committed distribution, original submissions, final receipts and global registry; account=none/quota=0 GPU. Read metadata only, preserve every original owner and sealed metric; do not repeat authorization or training.
+
+2026-11-12T00:10:30.807319+00:00 — RESULT v23/D-0 final F0 re-entry: original final checkpoints and unique distribution verified; evidence=outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-12T001030.737595+0000/receipt.json
+
+2026-11-12T00:10:32.048718+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-15-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=525000000, projected free=83454591680. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:10:33.244238+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T00:10:34.705825+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=vientaifjs/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T00:10:50.060672+00:00 — RESULT v23/selected reports fgd-f0-render-15-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T001032.048308+0000/receipt.json
+
+2026-11-12T00:10:53.887656+00:00 — RESULT v23/selected reports fgd-f0-render-13-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T001029.508457+0000/receipt.json
+
+2026-11-12T00:11:00.956358+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T001034.705542+0000/receipt.json
