@@ -12069,3 +12069,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:13:44.993005+00:00 — RESULT v23/selected reports blend-score-pq-owner-08-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T121337.590922+0000/receipt.json
 
 2026-11-12T12:13:46.654618+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T121339.360452+0000/receipt.json
+
+2026-11-12T12:14:32.669506+00:00 — PRE-STEP v23/original F0 scorer logs: authority=5b/5e/W.6; duplicate check=committed original scorer identities and read-only stream, no metric/submit; accounts=explicit named SC203 scorer owners/CPU/GPU=0. Bounded log reads only; preserve every remote job and score.
+
+2026-11-12T12:14:34.370965+00:00 — PRE-STEP v23/exact Pareto owner binding: authority=V change 2/W.6/5e; duplicate check=original terminal pre-metric failure or no submission, frozen owner retained, no recovery intent; account=mnhcutephoomaique/CPU/GPU=0. Use the passing 40-test exact transport and owned-directory fix. Reuse the already mounted combined model/wheel dataset, with original manifest size/hash pins; scope unchanged model/ViSQOL discovery. The inherited missing-model diagnosis is corrected by the original combined-cache manifest. No numerical recipe or request key changes.
+
+2026-11-12T12:14:34.480318+00:00 — RESULT v23/exact Pareto owner prepared; private-access check and one submission remain; evidence=outputs/v16_20261108T162135Z/v23/certified-pareto-owner-bindings/blend-score-pq-owner-22-certified-v23/receipt.json
