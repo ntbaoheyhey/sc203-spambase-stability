@@ -11337,3 +11337,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:23:42.828402+00:00 — PRE-STEP v23/original gate progress: authority=5b/5e/W.6; duplicate check=original submitted gates, read-only logs; account=sirvesta128/GPU=0. Serial bounded reads; no scientific execution or interruption.
 
 2026-11-12T10:24:15.295127+00:00 — RESULT v23/original gate progress observed; evidence=outputs/v16_20261108T162135Z/v23/gate-live-observations/2026-11-12T102342.827663+0000/receipt.json
+
+2026-11-12T10:25:02.124458+00:00 — PRE-STEP v23/existing combined-cache route: authority=W.6/5e; duplicate check=original combined dataset metadata and remote runtime certificates, no recovery intent or scientific replay; account=none/GPU=0. Correct inherited missing-model diagnosis: the already attached pinned-metric-wheels dataset contains both original metric models. Prepare only a scoped dataset-root route; preserve denied export grant and unsubmitted export bundle.
+
+2026-11-12T10:25:02.128083+00:00 — RESULT v23/existing combined-cache route prepared; no remote job, download or test; evidence=outputs/v16_20261108T162135Z/v23/exact-dataset-cache-route-v1/receipt.json

@@ -64,3 +64,7 @@ Static review found that the original nine-test report bundle changed target_acc
 ## 2026-11-12T09:14:37.705653+00:00 — report contracts certified; recovery collection prepared
 
 The original Kaggle report certificate passes 9/9 tests with no failures or errors. Distinct pre-metric scorer recoveries retain their original frozen request owner, complete key inventory and numerical inputs. The metadata collector now checks that mapping explicitly; it cannot assign new requests or repeat scores. The original collector and source bytes are archived. Recovery submission still waits for the original mount/hash probe. Evidence: `outputs/v16_20261108T162135Z/v23/recovery-collector-preparation-v1/receipt.json`.
+
+## 2026-11-12T10:25:02.126681+00:00 — reuse existing model dataset
+
+The original combined-cache manifest proves that the mounted pinned-metric-wheels dataset already includes both model files, with the same sizes and SHA256 as metric-cache-export. The earlier missing-model diagnosis was incorrect. The attempted private export grant returned HTTP403 and is parked without a second write. The unsubmitted export-bound recovery remains preserved. A separately named binding uses the existing dataset root and the unchanged stage-cache size/hash checks; the 34-test exact render transport and frozen request ownership are retained. This does not claim a new test run or new quality result. Evidence: `outputs/v16_20261108T162135Z/v23/exact-dataset-cache-route-v1/receipt.json`.
