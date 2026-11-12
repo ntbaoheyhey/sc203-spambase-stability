@@ -9161,3 +9161,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:44:40.049397+00:00 — PRE-STEP v23/selected original reports dft-f0-score-09-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=725000000, projected free=129736995008. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T04:44:41.257650+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=aajayagh/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T04:44:48.357062+00:00 — PRE-STEP R/poll fgd-f0-score-14-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-14-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T04:44:49.983046+00:00 — PRE-STEP R/poll fgd-f0-score-16-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tnpham1710, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-16-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T04:44:50.352729+00:00 — RESULT v23/selected reports dft-f0-score-02-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044320.133538+0000/receipt.json
