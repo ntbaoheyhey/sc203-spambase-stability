@@ -10425,3 +10425,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:35:14.368332+00:00 — RESULT v23/selected reports blend-score-pq-launch-check-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T073507.615142+0000/receipt.json
 
 2026-11-12T07:39:46.297954+00:00 — STATE HEAD mismatch: prior checkpoint 8f89a007c662e4e0e8eca36ea08773a3345877d6, live e76775b3903c754cbc3e90eb29eda058ab930794; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T073946.297954+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-12T07:39:52.750541+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T07:39:56.705278+00:00 — RESULT v23/F0 wave observation: 3 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T073952.750148+0000/receipt.json
