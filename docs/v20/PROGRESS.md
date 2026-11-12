@@ -12639,3 +12639,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:25:19.324987+00:00 — RESULT v23/selected reports blend-score-owner-17-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T132506.576846+0000/receipt.json
 
 2026-11-12T13:25:32.658577+00:00 — RESULT v23/finite original Pareto collections retained; evidence=outputs/v16_20261108T162135Z/v23/complete-pareto-collections/2026-11-12T132505.198901+0000/receipt.json
+
+2026-11-12T13:26:27.116419+00:00 — PRE-STEP v23/exact owner live log: authority=5b/5e/W.6; duplicate check=original committed submission identity, bounded read only; account=lquangnhtt/CPU/GPU=0. Preserve active job and all metrics.
+
+2026-11-12T13:26:28.310436+00:00 — PRE-STEP v23/original gate output-stage observation: authority=5b/5e/W.6; duplicate check=original immutable gate identities and no scientific requests; account=sirvesta128/GPU=0. Empty live streams do not establish a stall; read one metadata output page per original gate, without fetching any output URL or changing jobs.
+
+2026-11-12T13:26:31.157655+00:00 — RESULT v23/exact owner live log retained; evidence=outputs/v16_20261108T162135Z/v23/exact-owner-live/2026-11-12T132627.120517+0000/receipt.json
