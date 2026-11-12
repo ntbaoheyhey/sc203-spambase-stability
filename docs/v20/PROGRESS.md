@@ -10025,3 +10025,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:31:23.741069+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=sirvesta128/GPU=0. No metric, job, audio download or permission write.
 
 2026-11-12T06:31:26.832984+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T063123.739012+0000/receipt.json
+
+2026-11-12T06:31:35.720262+00:00 — PRE-STEP v23/Pareto first render submission: authority=V change 2/W.6/5b/5e; duplicate check=no intent, identity, result, registry ref or sibling reservation attempt; passing pinned Kaggle contracts and exact private inputs; account=sirvesta128/CPU/GPU=0, active owners=['dft-f0-gate-v23', 'blend-render-09-owner-v23', 'blend-render-10-owner-v23', 'blend-render-11-owner-v23']. One SaveKernel only; no metric or endpoint request.
+
+2026-11-12T06:31:36.237670+00:00 — RESULT v23/selected reports blend-render-07-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T063059.555836+0000/receipt.json
