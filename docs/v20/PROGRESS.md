@@ -12939,3 +12939,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:32:02.908351+00:00 — PRE-STEP v23/selected final report blend-plan-final-assembly-check-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=cementtttt/CPU/GPU=0. Selected JSON only; maximum transfer bytes=100000000, projected free=80147566336. No audio, score, gate or bootstrap computation.
 
 2026-11-12T14:32:09.975040+00:00 — RESULT v23/selected final report blend-plan-final-assembly-check-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T143202.907729+0000/receipt.json
+
+2026-11-12T14:32:21.528824+00:00 — PRE-STEP v23/finite original Pareto collections: authority=V change2/W.6/5b; duplicate check=terminal COMPLETE, absent summary collection, immutable original identities and exact-transport owner; accounts=lquangnhtt/GPU=0. Serialize each account; preserve all metric seals and download selected small reports only. No automatic retry or scientific computation.
+
+2026-11-12T14:32:23.440592+00:00 — PRE-STEP v23/selected original reports blend-score-o01-post-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=80095424128. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T14:32:54.280052+00:00 — RESULT v23/selected reports blend-score-o01-post-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T143223.439141+0000/receipt.json
