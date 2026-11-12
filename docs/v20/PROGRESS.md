@@ -10231,3 +10231,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:00:51.083053+00:00 — PRE-STEP v23/D-0 verified continuation: authority=D-0/W.6/5b/5e; duplicate check=original scorer, render and reservation identities, persisted gate folders and active original controller; account=none/GPU=0. Metadata only; preserve completed work and all original owners.
 
 2026-11-12T07:00:51.385309+00:00 — RESULT v23/D-0 continuation: collections={'FGD': 19, 'DFT': 19}, submitted renders=17; evidence=outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T070051.082133+0000/receipt.json
+
+2026-11-12T07:01:25.644473+00:00 — RESULT v23/selected reports blend-render-14-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T070049.576668+0000/receipt.json
