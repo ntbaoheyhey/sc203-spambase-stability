@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T14:24:36.094336+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T14:24:43.129423+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 verify private inputs blend-plan-final-assembly-check-v23
-Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `3869ebfee7bc4a268f6d36dd9247a9fb8d576f21`.
+Phase/step: v23 observe original active gate and Pareto jobs
+Exact next action: Collect terminal original gate/Pareto reports; first-submit only verified unique unsubmitted owners within free CPU slots. Preserve sealed scores and independent F0/F1/F2 gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `fca03f57076f131c11a4309cba20e27d8e4bcd58`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T142436.094336+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 81.572 GB (81572179968 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T142443.129423+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 81.569 GB (81569116160 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 407 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -22,8 +22,8 @@ All 407 tracked job identities and receipt hashes are in the evidence file; term
 | tnpham1710 | tnpham1710/sc203-v23-fixed-o07-r1 / 144587590 | 2026-11-12T11:51:56.657979+00:00 | RUNNING / 2026-11-12T14:24:23.980929+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-fixed-o08-r1 / 144594195 | 2026-11-12T12:41:13.048206+00:00 | RUNNING / 2026-11-12T14:24:35.993100+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v23-fixed-o10-r1 / 144587852 | 2026-11-12T11:53:49.613717+00:00 | RUNNING / 2026-11-12T14:24:25.588415+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v23-fixed-o12 / 144595321 | 2026-11-12T12:50:19.374601+00:00 | RUNNING / 2026-11-12T14:22:27.384766+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v23-fixed-o13 / 144609414 | 2026-11-12T14:18:53.675653+00:00 | RUNNING / 2026-11-12T14:22:29.190795+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v23-fixed-o12 / 144595321 | 2026-11-12T12:50:19.374601+00:00 | RUNNING / 2026-11-12T14:24:38.350696+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v23-fixed-o13 / 144609414 | 2026-11-12T14:18:53.675653+00:00 | RUNNING / 2026-11-12T14:24:41.456184+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tnpham1710 | tnpham1710/sc203-v23-fixed-o14-r1 / 144588048 | 2026-11-12T11:55:15.900343+00:00 | RUNNING / 2026-11-12T14:24:27.455848+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-fixed-o15-r1 / 144588295 | 2026-11-12T11:56:45.974565+00:00 | RUNNING / 2026-11-12T14:24:30.264936+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v23-fixed-o16-r1 / 144588426 | 2026-11-12T11:57:26.393329+00:00 | RUNNING / 2026-11-12T14:24:33.264215+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
