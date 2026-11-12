@@ -8629,3 +8629,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:42:03.477453+00:00 — PRE-STEP v23/selected original reports dft-f0-render-17-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=79032342592. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T00:42:46.634199+00:00 — RESULT v23/selected reports dft-f0-render-17-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T004203.477035+0000/receipt.json
+
+2026-11-12T00:42:54.229535+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=vientaifjs/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T00:43:00.600924+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T004254.229238+0000/receipt.json

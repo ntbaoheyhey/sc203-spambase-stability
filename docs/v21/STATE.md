@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T00:42:46.698172+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 collect selected dft-f0-render-17-r1-v23 reports
-Exact next action: Bind scoring to complete original rendered partitions and inherited Cv seals; submit unique remaining renders after the first setup succeeds. Collect final FGD training when terminal. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `487872ed3abbbbebac3ea9c71e2f0f25daee9f4d`.
+Updated UTC: 2026-11-12T00:43:00.646688+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 verify private inputs fgd-f0-score-05-v23
+Exact next action: Submit this unique scorer once only if private input verification passed; preserve sealed Cv and all original owners. Continue distributed F0 rendering and Pareto; no F1/F2 before independent gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `71e7e84423786167355f03b798e12fccf2f22116`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T004246.698172+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 80.533 GB (80533139456 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T004300.646688+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 80.508 GB (80508067840 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 230 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
