@@ -11397,3 +11397,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:34:05.649714+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=lquangnhtt/CPU/GPU=0, active CPU owners=['blend-score-o01-r2-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T10:34:16.179190+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T103405.649529+0000/receipt.json
+
+2026-11-12T10:34:43.370668+00:00 — PRE-STEP v23/exact scorer collection binding: authority=W.6/5b/fix-1; duplicate check=original immutable submissions and frozen request owners; account=none/GPU=0. Prepare metadata-only collection for certified path recovery and Kaggle-returned slug; preserve every original spec, output and numerical source.
+
+2026-11-12T10:34:43.406766+00:00 — RESULT v23/exact scorer collection binding prepared; no remote result or metric repeated; evidence=outputs/v16_20261108T162135Z/v23/exact-result-collector-v1/receipt.json
