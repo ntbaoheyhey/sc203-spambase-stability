@@ -11957,3 +11957,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:08:06.923938+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T120801.537015+0000/receipt.json
 
 2026-11-12T12:08:07.989705+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-05-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97936682624. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:08:10.992538+00:00 — RESULT v23/selected reports blend-score-pq-owner-02-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T120803.970548+0000/receipt.json
+
+2026-11-12T12:08:13.080834+00:00 — RESULT v23/selected reports blend-score-pq-owner-07-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T120805.256713+0000/receipt.json
+
+2026-11-12T12:08:13.832150+00:00 — RESULT v23/selected reports blend-score-pq-owner-09-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T120806.669991+0000/receipt.json
+
+2026-11-12T12:08:14.246218+00:00 — RESULT v23/selected reports blend-score-pq-owner-05-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T120807.988035+0000/receipt.json
