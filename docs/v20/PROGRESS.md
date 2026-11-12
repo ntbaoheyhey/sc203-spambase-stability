@@ -10007,3 +10007,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:30:40.934517+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=sirvesta128/GPU=0. No metric, job, audio download or permission write.
 
 2026-11-12T06:30:45.875700+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T063040.933786+0000/receipt.json
+
+2026-11-12T06:30:54.374415+00:00 — PRE-STEP v23/Pareto first render submission: authority=V change 2/W.6/5b/5e; duplicate check=no intent, identity, result, registry ref or sibling reservation attempt; passing pinned Kaggle contracts and exact private inputs; account=sirvesta128/CPU/GPU=0, active owners=['dft-f0-gate-v23', 'blend-render-09-owner-v23', 'blend-render-10-owner-v23']. One SaveKernel only; no metric or endpoint request.
+
+2026-11-12T06:30:59.556783+00:00 — PRE-STEP v23/selected original reports blend-render-07-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=1500000000, projected free=124944941312. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:31:00.903207+00:00 — PRE-STEP v22/original serial blend collection: authority=v22 V change 2 and 5b/5e; duplicate check=original committed identity, absent collection and active collector, complete ordered predecessor receipts; account=lquangnhtt/GPU=0. Download only summaries and new seals; retain all inherited seals at their original owners. No metric, audio or job execution.
+
+2026-11-12T06:31:02.870781+00:00 — RESULT v23/Pareto original render submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/parallel-first-submissions/2026-11-12T063054.373757+0000/receipt.json
