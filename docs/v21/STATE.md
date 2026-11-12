@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T06:49:22.790446+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 submit original F0 gate with serialized controller
-Exact next action: Finish unique F0 scoring and collect original complete reports; audit all 19 partitions per arm on Kaggle before unchanged F0 gates. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `a0999a493fa1975928f429e47f3bc6abe608e449`.
+Updated UTC: 2026-11-12T06:50:37.568759+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 observe active final F0 and Pareto owners
+Exact next action: Collect only terminal original reports, repair local-only dispatch failures without resubmitting remote jobs, continue unique F0 scorers and paired rendering; F1/F2 stay gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `467ad7b725bf571883da42879a5b2302f29104dc`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T064922.790446+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 125.277 GB (125277224960 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T065037.568759+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 125.251 GB (125251416064 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 283 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -13,7 +13,7 @@ All 283 tracked job identities and receipt hashes are in the evidence file; term
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-06-v22-20261110 / 144526741 | 2026-11-12T04:51:07.639399+00:00 | COMPLETE / 2026-11-12T06:08:41.695874+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-08-v23-20261110 / 144537261 | 2026-11-12T06:11:31.239277+00:00 | COMPLETE / 2026-11-12T06:25:12.295227+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-blend-render-13-owner-v23-20261110 / 144541582 | 2026-11-12T06:42:36.797384+00:00 | RUNNING / 2026-11-12T06:46:16.396749+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-blend-render-13-owner-v23-20261110 / 144541582 | 2026-11-12T06:42:36.797384+00:00 | RUNNING / 2026-11-12T06:50:37.480899+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-14-v23-20261110 / 144540081 | 2026-11-12T06:32:26.568731+00:00 | COMPLETE / 2026-11-12T06:46:06.996111+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-15-v23-20261110 / 144540173 | 2026-11-12T06:33:06.860056+00:00 | RUNNING / 2026-11-12T06:46:09.740498+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-16-v23-20261110 / 144540839 | 2026-11-12T06:37:54.446005+00:00 | RUNNING / 2026-11-12T06:46:11.678817+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
