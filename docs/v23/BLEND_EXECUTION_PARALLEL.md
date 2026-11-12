@@ -20,3 +20,7 @@ Retain submitted serial owners blend-dev-source-01-v22, blend-dev-source-02-v22,
 ## 2026-11-12T05:46:51.783164+00:00 — input grouping before first render
 
 The same untouched suffix now uses 17 render jobs grouped by their original baseline owner, with at most four whole sources each. This supersedes only the unsubmitted shard layout; v1 evidence is preserved. The contract job and numerical code are unchanged. Active reservation: `outputs/v16_20261108T162135Z/v23/blend-parallel-render-plan-v2/reservation.json`.
+
+## 2026-11-12T05:52:36.535896+00:00 — Kaggle contracts passed; reserved renders bound
+
+The original Kaggle certificate passes all ten contracts with zero metric/model calls. All 17 render bundles cover exactly the 58 reserved sources (406 variants), retain the six submitted serial sources and original numerical code, and cap each output below 2 GB. Each launch still requires private recipient access and a free CPU slot. There is no parallel scoring permission until the complete request/seal ownership plan is frozen. Evidence: `outputs/v16_20261108T162135Z/v23/blend-reserved-render-binding-v1/receipt.json`.
