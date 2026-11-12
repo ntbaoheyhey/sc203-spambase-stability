@@ -903,3 +903,17 @@ Evidence: `outputs/v16_20261108T162135Z/v23/certified-active-reentry/2026-11-12T
 | W.4-W.6 state, monitoring and accounting | IN PROGRESS | Kaggle-only compute; Mac metadata/orchestration, zero new GPU in this step. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/certified-active-reentry/2026-11-12T121314.413704+0000/receipt.json`. Earlier item-by-item tables remain historical; current evidence supersedes stale RUNNING or preparation descriptions. No amendment or sealed analysis repeated.
+
+## 2026-11-12T12:23:39.651553+00:00 — certified dispatcher continuation reconciled
+
+| Item | State | Evidence / continuation |
+|---|---|---|
+| Phase R and v22 research/validity/baselines; W.1 replay, W.2 cache, W.3 review/contracts/profile | DONE | Original committed receipts retained; key hashes verified below. |
+| Matched CPU F0 training, rendering and 38 scorer collections | DONE | Original paired-identity receipt verified; no training or scoring repeated. |
+| Independent F0.1/F0.2 gate reports | IN PROGRESS | Original sirvesta128 jobs retained; saved timestamps and identities in receipt. |
+| Frozen Pareto ownership, exact transport and missing-only recovery contracts | DONE | Existing freeze and original certificates retained. |
+| Full blend/PQ scoring | IN PROGRESS | Sole inherited finite dispatcher retained. Every original and submitted descendant inventoried; no second dispatcher. |
+| G-F1, ablations, two-seed robustness, F2 freeze | NOT STARTED / GATED | Full support and unchanged independent stage gates required. |
+| W.4-W.6 state, monitoring and accounting | IN PROGRESS | Kaggle-only compute; Mac metadata/orchestration, zero new GPU in this step. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/certified-active-reentry/2026-11-12T122339.219381+0000/receipt.json`. Earlier item-by-item tables remain historical; current evidence supersedes stale RUNNING or preparation descriptions. No amendment or sealed analysis repeated.
