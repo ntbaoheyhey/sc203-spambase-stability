@@ -9947,3 +9947,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:21:19.957166+00:00 — PRE-STEP v23/selected original reports blend-render-06-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=800000000, projected free=126123173888. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T06:21:42.200224+00:00 — RESULT v23/selected reports blend-render-06-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T062119.956303+0000/receipt.json
+
+2026-11-12T06:22:03.160767+00:00 — PRE-STEP v23/reached owner observation: authority=5b/5e/W.6; duplicate check=original registry and terminal receipts; approved SC203 accounts, read-only/GPU=0. Include gates and reserved renders; no submit, download or scientific call.
+
+2026-11-12T06:22:36.242868+00:00 — RESULT v23/reached owner observation: 14 original owners; evidence=outputs/v16_20261108T162135Z/v23/reached-owner-polls/2026-11-12T062203.160151+0000/receipt.json
