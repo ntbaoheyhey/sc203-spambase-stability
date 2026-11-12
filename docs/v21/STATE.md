@@ -1,18 +1,17 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T14:04:30.414394+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 verify private inputs blend-plan-f0-seals-05-pcm16-v23
-Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `478fc3eb5dee3a816976ba9b09d4cefa5e7c230e`.
+Updated UTC: 2026-11-12T14:04:39.090592+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 collect original final report blend-plan-f0-seals-02-pcm16-v23
+Exact next action: Complete original seal exports and metadata audit; preserve active F0 gates and Pareto scorers. Bind complete raw-seal union and report on Kaggle only after all owners finish.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ff85ff490384cf891133a8611e1046c57a4fa318`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T140430.414394+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 82.226 GB (82225991680 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T140439.090592+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 82.222 GB (82222456832 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 404 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | aajayagh | aajayagh/sc203-v23-original-f0-seals-01 / 144606048 | 2026-11-12T13:58:14.451012+00:00 | RUNNING / 2026-11-12T14:02:57.260464+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
-| cementtttt | cementtttt/sc203-v23-original-f0-seals-02 / 144605958 | 2026-11-12T13:57:35.941715+00:00 | COMPLETE / 2026-11-12T14:04:25.147316+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-original-f0-seals-03 / 144606026 | 2026-11-12T13:58:06.779345+00:00 | RUNNING / 2026-11-12T14:02:51.574142+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v23-original-f0-seals-04 / 144606150 | 2026-11-12T13:58:55.419324+00:00 | RUNNING / 2026-11-12T14:03:03.219830+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v23-original-f0-seals-06 / 144606171 | 2026-11-12T13:59:06.211257+00:00 | COMPLETE / 2026-11-12T14:03:10.602484+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |

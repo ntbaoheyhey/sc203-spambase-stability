@@ -12809,3 +12809,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:04:21.560270+00:00 — PRE-STEP v23/selected final report blend-plan-f0-seals-02-pcm16-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=cementtttt/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=82151249728. No audio, score, gate or bootstrap computation.
 
 2026-11-12T14:04:30.334615+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T140340.711263+0000/receipt.json
+
+2026-11-12T14:04:32.192421+00:00 — RESULT v23/selected final report blend-plan-f0-seals-02-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T140421.559058+0000/receipt.json
