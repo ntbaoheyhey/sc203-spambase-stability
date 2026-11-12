@@ -45,3 +45,7 @@ Original Kaggle final assembly certificate PASS: 7 tests, zero failures/errors. 
 ## 2026-11-12T15:06:48.279823+00:00 — final assembly certified; owner inventory
 
 Original Kaggle final assembly certificate PASS: 7 tests, zero failures/errors. The certificate binds the unchanged numerical report modules. Saved original-owner receipt counts: {"DONE": 49, "RUNNING": 6}. These are ownership counts, not partial quality results or a fresh remote poll. F0 gates remain independent; final Pareto statistics wait for all original seal exports. Evidence: `outputs/v16_20261108T162135Z/v23/final-dependency-reconcile/2026-11-12T150648.144242+0000/receipt.json`.
+
+## 2026-11-12T15:31:50.376192+00:00 — final assembly certified; owner inventory
+
+Original Kaggle final assembly certificate PASS: 7 tests, zero failures/errors. The certificate binds the unchanged numerical report modules. Saved original-owner receipt counts: {"DONE": 53, "RUNNING": 2}. These are ownership counts, not partial quality results or a fresh remote poll. F0 gates remain independent; final Pareto statistics wait for all original seal exports. Evidence: `outputs/v16_20261108T162135Z/v23/final-dependency-reconcile/2026-11-12T153150.243360+0000/receipt.json`.
