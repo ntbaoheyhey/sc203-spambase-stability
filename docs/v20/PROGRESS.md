@@ -9207,3 +9207,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:46:36.011990+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T044630.139512+0000/receipt.json
 
 2026-11-12T04:46:38.157254+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T044631.362394+0000/receipt.json
+
+2026-11-12T04:46:48.569977+00:00 — RESULT v23/selected reports dft-f0-score-10-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044517.044353+0000/receipt.json
+
+2026-11-12T04:46:49.774212+00:00 — PRE-STEP v23/serialized first F0 request: authority=section 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=tnpham1710/CPU/GPU=0, active CPU owners=['fgd-f0-score-08-v23', 'fgd-f0-score-16-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T04:46:51.071884+00:00 — PRE-STEP v23/serialized first F0 request: authority=section 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=tietietie/CPU/GPU=0, active CPU owners=['fgd-f0-score-06-v23', 'fgd-f0-score-14-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
