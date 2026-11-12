@@ -11547,3 +11547,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T11:41:44.075438+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T11:41:54.711661+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T114144.074814+0000/receipt.json
+
+2026-11-12T11:43:40.242894+00:00 — PRE-STEP v23/resumed Pareto metadata collector: authority=V change2/W.6/5b; duplicate check=original collectors and sealed inputs retained, original 11-test report certificate collected; account=none/GPU=0. Extend only summary validation to imported plus new requests; scientific raw-seal audit remains on Kaggle. No local tests, scores or statistics.
+
+2026-11-12T11:43:40.250160+00:00 — RESULT v23/resumed collector prepared; original 11/11 report certificate verified; evidence=outputs/v16_20261108T162135Z/v23/resumed-pareto-collector-v1/receipt.json

@@ -835,3 +835,15 @@ The aajayagh owner-02 access check was PARKED, so no submission is authorized by
 | W.4-W.6 operations | IN PROGRESS | Kaggle-only compute; Mac metadata/orchestration only. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/resume-reconciliation/2026-11-12T113556.312056+0000/receipt.json`. No amendment re-recorded; no scientific results recalculated.
+
+## 2026-11-12T11:43:40.249566+00:00 — original resume certificate and collector
+
+| Item | State | Evidence / next step |
+|---|---|---|
+| Resumed Pareto report contracts | DONE | Original Kaggle result: 11/11, zero failures/errors; hash-bound below. |
+| Two missing-only continuations | IN PROGRESS | Original o01/p01 post-r1 jobs submitted; latest poll RUNNING. Preserve the one imported request each. |
+| Compatible small-report collector | DONE | Metadata-only validator distinguishes imported and new keys; raw seal audit stays on Kaggle. |
+| Independent F0 gates | IN PROGRESS | Both original jobs RUNNING; no duplicate analysis or verdict inferred. |
+| Remaining Pareto owners, full report, G-F1 and F2 | NOT STARTED / GATED | Prepare only unsubmitted unique owners; independent stage gates unchanged. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/resumed-pareto-collector-v1/receipt.json`. Original certificate SHA256 `c8d5422c7fea4d7378d45b2849412455a597474ec1b65b01a49a88a0ea6be954`. No authorization repeated.
