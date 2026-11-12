@@ -11247,3 +11247,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:59:44.853120+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T09:59:52.717560+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T095944.851816+0000/receipt.json
+
+2026-11-12T10:00:03.684331+00:00 — PRE-STEP R/collect-json blend-plan-exact-contract-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=cementtttt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-plan-exact-contract-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T10:00:08.934614+00:00 — RESULT R/collect-json blend-plan-exact-contract-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T100003.684674+0000/result.json; no retry.
