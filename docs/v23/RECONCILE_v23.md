@@ -344,3 +344,9 @@ All earlier DONE rows and original F0 training, render and score owners are reta
 | F1 training/ablation/G-F1, V.6 switch, F2 freeze | NOT STARTED | Full F0 quality/sanity gates remain pending. |
 
 All earlier completed preparations, authorizations, metric-validity, baselines and research remain retained. No authorization re-recorded. Local Git contention is not a remote failure. Evidence: `outputs/v16_20261108T162135Z/v23/resume-local-checkpoint-0035-v1/receipt.json`.
+
+## 2026-11-12T00:46:49.108768+00:00 — final F0 continuation re-entry
+
+Rehashed the original Phase R analysis/audit, W.1 exact sampler, W.2 mounted dataset, both final CPU training results and the committed recipient distribution. The preceding DONE / IN PROGRESS / NOT STARTED table remains applicable. Both fixed 77-step training runs are retained; quality and sanity are pending. Remaining unique render ownership and submission evidence were reconciled without new compute. No authorization, sealed score, training or completed preparation was repeated.
+
+Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-12T004649.017950+0000/receipt.json`.
