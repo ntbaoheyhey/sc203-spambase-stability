@@ -10141,3 +10141,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:42:35.566953+00:00 — PRE-STEP v23/Pareto first render submission: authority=V change 2/W.6/5b/5e; duplicate check=no intent, identity, result, registry ref or sibling reservation attempt; passing pinned Kaggle contracts and exact private inputs; account=sirvesta128/CPU/GPU=0, active owners=['dft-f0-gate-v23']. One SaveKernel only; no metric or endpoint request.
 
 2026-11-12T06:42:42.526021+00:00 — RESULT v23/Pareto original render submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/parallel-first-submissions/2026-11-12T064235.566454+0000/receipt.json
+
+2026-11-12T06:42:50.846621+00:00 — PRE-STEP v23/selected original reports blend-render-09-owner-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=450000000, projected free=125054520192. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:42:52.172248+00:00 — PRE-STEP R/submit blend-score-contract-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-score-contract-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T06:42:58.428115+00:00 — RESULT R/submit blend-score-contract-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T064252.172533+0000/result.json; no retry.
