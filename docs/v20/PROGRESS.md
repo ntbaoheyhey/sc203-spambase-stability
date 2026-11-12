@@ -11275,3 +11275,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:10:21.060621+00:00 — PRE-STEP v23/mount continuation reconciliation: authority=D-0/W.6/5b; duplicate check=original immutable receipts, submission identities and active process inventory; account=none/GPU=0. Verify small committed evidence, preserve all jobs and sealed requests; no scientific execution or download.
 
 2026-11-12T10:10:21.405477+00:00 — RESULT v23/mount continuation reconciliation saved; evidence=outputs/v16_20261108T162135Z/v23/mount-continuation-reentry/2026-11-12T101021.060002+0000/receipt.json
+
+2026-11-12T10:10:29.689288+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T10:10:36.289046+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T101029.688852+0000/receipt.json
