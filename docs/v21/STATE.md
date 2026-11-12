@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T09:42:37.445117+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 verify private inputs blend-plan-compact-v23
-Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `69cd34ba70beeb80980c66c09487ebda28b77397`.
+Updated UTC: 2026-11-12T09:46:06.657997+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 reconcile inherited mount diagnosis
+Exact next action: Collect original mount probe and terminal gate/Pareto reports; bind one distinct recovery only after path/hash certification. Hold unused global-search templates. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `df79cd1afce522dfb0c0672f7f9c7dee4b892eed`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T094237.445117+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 102.282 GB (102282399744 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T094606.657997+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 102.187 GB (102187229184 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 332 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -20,7 +20,7 @@ All 332 tracked job identities and receipt hashes are in the evidence file; term
 | sirvesta128 | sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110 / 144542686 | 2026-11-12T06:49:16.996946+00:00 | RUNNING / 2026-11-12T09:38:53.481595+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 4639, 4640; complete commands and elapsed times are preserved in the evidence file.
+Process PIDs: 4639; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: latest v23 W.1-W.6; active profiles are aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710. Earlier extra-account records remain historical; no new use outside the latest eight-profile scope.
