@@ -12875,3 +12875,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:14:08.296830+00:00 — RESULT v23/selected final report blend-plan-f0-seals-05-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T141402.911163+0000/receipt.json
 
 2026-11-12T14:14:09.436218+00:00 — RESULT v23/selected final report blend-plan-f0-seals-07-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T141404.390788+0000/receipt.json
+
+2026-11-12T14:14:25.230876+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=sirvesta128/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T14:14:31.630496+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T141425.230020+0000/receipt.json
