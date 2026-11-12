@@ -11131,3 +11131,25 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:39:21.510340+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=lquangnhtt/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T09:39:27.567610+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T093921.510005+0000/receipt.json
+
+2026-11-12T09:39:41.692887+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-25-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=102191242880. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:39:44.558138+00:00 — PRE-STEP v23/selected original reports blend-score-owner-15-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=102191083136. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:39:48.376569+00:00 — PRE-STEP v23/selected original reports blend-score-owner-17-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=102190427776. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:39:52.726194+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-32-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=102188527232. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:39:54.459958+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-27-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=102187478656. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:39:55.658170+00:00 — RESULT v23/selected reports blend-score-pq-owner-25-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T093941.692380+0000/receipt.json
+
+2026-11-12T09:39:56.156055+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-34-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=102187200128. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:39:56.304224+00:00 — RESULT v23/selected reports blend-score-owner-15-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T093944.557491+0000/receipt.json
+
+2026-11-12T09:39:58.011422+00:00 — PRE-STEP v23/direct probe continuation tools: authority=W.6/5b/fix-1; duplicate check=distinct direct probe identity, no scorer recovery submitted; account=none/GPU=0. Preserve original tools and change only the pinned diagnostic job identity; recovery still requires its COMPLETE passing certificate and original ERROR before metric entry.
+
+2026-11-12T09:39:58.013562+00:00 — RESULT v23/direct probe continuation tools prepared; no remote call or scientific execution; evidence=outputs/v16_20261108T162135Z/v23/direct-probe-tools-v1
+
+2026-11-12T09:39:58.462551+00:00 — RESULT v23/selected reports blend-score-owner-17-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T093948.375842+0000/receipt.json
