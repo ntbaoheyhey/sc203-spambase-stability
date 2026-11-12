@@ -11279,3 +11279,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:10:29.689288+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T10:10:36.289046+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T101029.688852+0000/receipt.json
+
+2026-11-12T10:10:54.617757+00:00 — PRE-STEP v23/exact-launch rejected request reconciliation: authority=W.6/5e/fix-1; duplicate check=original HTTP400, no returned identity, complete account inventory required before new preparation; account=lquangnhtt/read-only/GPU=0. Preserve failed request and two local preflight refusals; no resend. The 1 MB script limit is a hypothesis until server evidence; shrink unused historical payload only after proving absence.
+
+2026-11-12T10:10:58.162035+00:00 — RESULT v23/rejected exact-launch reconciled; new small certificate prepared, not submitted; evidence=outputs/v16_20261108T162135Z/v23/exact-launch-compact-v1/receipt.json
+
+2026-11-12T10:11:39.962978+00:00 — PRE-STEP v23/exact-launch checkpoint repair: authority=5b/fix-1/W.6; duplicate check=existing complete owner-list receipt and prepared small bundle, no remote calls; account=none/GPU=0. Extend state observation to accept proved HTTP400 absence without a submission.json; retain every original receipt. This fixes local reporting only.
+
+2026-11-12T10:11:39.964552+00:00 — RESULT v23/exact-launch preparation publication resumed; no inventory, packing, tests or metric repeated; evidence=outputs/v16_20261108T162135Z/v23/exact-launch-compact-v1/receipt.json
+
+2026-11-12T10:12:37.817666+00:00 — RESULT v23/local publication repair: preserved original unsubmitted script in exact-launch-compact-v1/formatting-repair.json and removed only a trailing blank line. No remote or scientific work repeated; original rejection evidence unchanged.

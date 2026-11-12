@@ -745,3 +745,7 @@ The first planner and its LZMA recovery were rejected before any kernel identity
 ## 2026-11-12T09:38:43.133764+00:00 — original Pareto mount probe terminated
 
 Original probe is CANCEL_ACKNOWLEDGED; retained output contains five passing synthetic tests but no real-mount certificate. Termination cause is not proven. Recovery 1 uses only the two original render roots and exact wheel dataset, removes global traversal/planner/evidence mounts, and writes incremental receipts. Original test evidence is reused, not rerun. No scorer recovery is authorized by this preparation alone. Evidence: `outputs/v16_20261108T162135Z/v23/pareto-direct-mount-recovery-v1/receipt.json`. No user decision required under existing pre-metric recovery scope.
+
+## 2026-11-12T10:10:58.025624+00:00 — exact-launch submission transport
+
+Original HTTP400 created no kernel in the complete owner listing. Its request remains unchanged. A separate code-only certificate removes unused historical JSON from its payload; every test and runtime source is unchanged. Two local preflights refused before submission (uncommitted verification receipt; then existing intent), with zero remote calls. Evidence: `outputs/v16_20261108T162135Z/v23/exact-launch-compact-v1/receipt.json`. No scientific or gate change; no user decision needed.

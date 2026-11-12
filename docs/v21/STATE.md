@@ -1,17 +1,16 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T10:10:36.381132+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 observe original active gate and Pareto jobs
-Exact next action: Collect terminal original gate/Pareto reports; first-submit only verified unique unsubmitted owners within free CPU slots. Preserve sealed scores and independent F0/F1/F2 gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `073a0a4474e39a4d4bd78da1cc836be9354505ae`.
+Updated UTC: 2026-11-12T10:11:40.041930+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 reconcile rejected exact launcher and compact payload
+Exact next action: Verify private inputs and submit the compact exact-launch certificate once; collect the original direct probe and preserve active F0 gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `e7768a850d8ee5bc18279d640465237b319f97ae`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T101036.381132+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 100.053 GB (100053000192 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T101140.041930+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 100.032 GB (100031815680 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 335 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-plan-exact-launch-v23-20261110 / UNASSIGNED | 2026-11-12T10:05:16.270168+00:00 | SUBMISSION_UNRESOLVED / 2026-11-12T10:05:16.270168+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-plan-mount-direct-r1-v23-20261110 / 144568048 | 2026-11-12T09:39:23.343344+00:00 | COMPLETE / 2026-11-12T10:05:23.453294+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T10:07:02.531912+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T10:06:59.702196+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
