@@ -10963,3 +10963,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:01:58.638267+00:00 — PRE-STEP v23/selected original reports blend-plan-mount-check-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=50000000, projected free=104035504000. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T09:02:01.339874+00:00 — RESULT v23/selected reports blend-plan-mount-check-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T090158.637585+0000/receipt.json
+
+2026-11-12T09:04:29.391658+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T09:05:14.546449+00:00 — PRE-STEP v23/original gate output-stage observation: authority=5b/5e/W.6; duplicate check=original immutable gate identities and no scientific requests; account=sirvesta128/GPU=0. Empty live streams do not establish a stall; read one metadata output page per original gate, without fetching any output URL or changing jobs.
+
+2026-11-12T09:05:19.091869+00:00 — RESULT v23/original gate output-stage observation preserved; evidence=outputs/v16_20261108T162135Z/v23/gate-output-observation/2026-11-12T090514.545751+0000/receipt.json
