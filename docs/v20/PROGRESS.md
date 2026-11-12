@@ -11345,3 +11345,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:25:13.600255+00:00 — PRE-STEP v23/exact Pareto owner binding: authority=V change 2/W.6/5e; duplicate check=original terminal pre-metric failure or no submission, frozen owner retained, no recovery intent; account=lquangnhtt/CPU/GPU=0. Use the passing 34-test exact transport. Reuse the already mounted combined model/wheel dataset, with original manifest size/hash pins; scope unchanged model/ViSQOL discovery. The inherited missing-model diagnosis is corrected by the original combined-cache manifest. No numerical recipe or request key changes.
 
 2026-11-12T10:25:13.718507+00:00 — RESULT v23/exact Pareto owner prepared; private-access check and one submission remain; evidence=outputs/v16_20261108T162135Z/v23/exact-pareto-owner-bindings/blend-score-owner-01-dataset-exact-r1-v23/receipt.json
+
+2026-11-12T10:25:26.886330+00:00 — PRE-STEP v23/original gate output-stage observation: authority=5b/5e/W.6; duplicate check=original immutable gate identities and no scientific requests; account=sirvesta128/GPU=0. Empty live streams do not establish a stall; read one metadata output page per original gate, without fetching any output URL or changing jobs.
+
+2026-11-12T10:25:30.652171+00:00 — RESULT v23/original gate output-stage observation preserved; evidence=outputs/v16_20261108T162135Z/v23/gate-output-observation/2026-11-12T102526.886003+0000/receipt.json
