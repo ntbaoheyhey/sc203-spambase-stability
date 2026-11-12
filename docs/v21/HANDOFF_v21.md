@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T08:47:25.686897+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T08:47:34.337141+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 verify private inputs blend-score-pq-owner-34-v23
-Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d51b7660fe9f7c9c7faa86dc2c82725d3a80d3a8`.
+Phase/step: v23 reconcile active Pareto continuation
+Exact next action: Preserve the active blend dispatcher; inspect original F0 gate progress and collect terminal reports. Dispatch only unsubmitted frozen PQ owners into verified free CPU slots. Prepare full Pareto seal-union/report on Kaggle; F1/F2 remain independently gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `48f29f9ec9e7aeff2a40f8066cb2dd7ddbb4cdd3`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T084725.686897+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 105.368 GB (105368170496 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T084734.337141+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 105.376 GB (105376104448 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 328 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

@@ -10893,3 +10893,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:47:20.273245+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=cementtttt/GPU=0. No metric, job, audio download or permission write.
 
 2026-11-12T08:47:25.634676+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T084720.272893+0000/receipt.json
+
+2026-11-12T08:47:33.105412+00:00 — PRE-STEP v23/inherited Pareto continuation: authority=D-0/W.6/5b; duplicate check=original frozen ownership, submission identities, seals and active dispatcher; account=none/GPU=0. Verify small committed receipts and preserve the sole active blend dispatcher. No new job, metric or audio download.
+
+2026-11-12T08:47:33.280416+00:00 — RESULT v23/inherited Pareto continuation: original dispatcher and gates preserved; frozen owner counts={"blend": {"bound": 17, "submitted": 15}, "pq": {"bound": 38, "submitted": 22}}; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-reentry/2026-11-12T084733.104766+0000/receipt.json
+
+2026-11-12T08:47:34.340481+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=cementtttt/CPU/GPU=0, active CPU owners=['blend-score-owner-06-v23', 'blend-score-pq-owner-07-v23', 'blend-score-pq-owner-15-v23', 'blend-score-pq-owner-26-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
