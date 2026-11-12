@@ -1,0 +1,18 @@
+# Prospective parallel execution of the unchanged blend frontier
+
+This is infrastructure preparation, not a new method, scientific result or gate. Retain every submitted serial owner and all original numerical code, alpha values, waveforms and metric seals. The original serial plan remains preserved. A new request-ownership plan may replace only its never-submitted suffix, after metadata readback proves which owners were submitted.
+
+The serial implementation prevents duplicate requests by inheriting every predecessor. A parallel implementation must prove equivalent uniqueness before making any metric request. Distinct source IDs do not prove distinct metric requests: PQ ignores the clean reference and attributes, and quantization can make two blends identical. Therefore source partitioning alone is insufficient.
+
+Proposed execution, all on Kaggle:
+
+1. Verify the original baseline/reference waveforms and receipts. Render only still-unrendered interior points using the unchanged float64 blend and PCM16 export. Keep whole sources together, keep original references, and save every new waveform hash. Do not render endpoints or score anything in this stage. Bound each output shard before launch.
+2. Verify the completed retained serial owners and the complete existing seal inventory, including any intersecting F0 requests. Bind every new render receipt, the original manifest and numerical source hashes. Construct the exact cheap/PQ/ViSQOL request identities. Reuse existing keys and assign each unseen key to exactly one owner, retaining all other uses as aliases. Freeze this plan before any parallel scorer launch.
+3. Each scorer verifies the plan and all input bytes, executes only its assigned unseen keys, and exports the original request/result/complete seals. No scorer executes a request owned elsewhere. A partial job keeps its evidence and cannot replay a completed or pending intent.
+4. On Kaggle, verify the union of original and new seals, require complete 64-source support, resolve aliases, and run the unchanged registered frontier report once. No partial-support aggregate or change to F0/G-F1/V.6 follows from this transport change.
+
+The new planning module and synthetic collision tests are preparation only until their unique Kaggle contract job passes. Real render/ownership bindings, mounted-input checks, output storage/session bounds, scorer integration and runtime certification are still required. Existing F0 jobs and the active serial blend owner continue. Do not submit the next serial owner in a suffix that has already been reserved by a committed parallel plan.
+
+## 2026-11-12T05:44:48.391394+00:00 — suffix reserved; contracts pending
+
+Retain submitted serial owners blend-dev-source-01-v22, blend-dev-source-02-v22, blend-dev-source-03-v22, blend-dev-source-04-v22, blend-dev-source-05-v22, blend-dev-source-06-v22. The remaining 58 sources are reserved for 54 render-only jobs, each at most four sources and below 2 GB output. Do not dispatch another serial owner in this suffix. Rendering reuses the unchanged original waveform/export functions and baseline seal checks. No parallel scoring is authorized by this preparation until full request identity ownership and existing-seal reuse are verified and committed. Ten synthetic contracts will run only on Kaggle. Evidence: `outputs/v16_20261108T162135Z/v23/blend-parallel-preparation-v1/receipt.json`.
