@@ -11317,3 +11317,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:18:31.877849+00:00 — PRE-STEP v23/exact Pareto owner binding: authority=V change 2/W.6/5e; duplicate check=original terminal pre-metric failure or no submission, frozen owner retained, no recovery intent; account=lquangnhtt/CPU/GPU=0. Use the passing 34-test exact transport. Static review also found missing metric-model input; attach the original byte-verified cache export and scope unchanged model/ViSQOL discovery. No numerical recipe or request key changes.
 
 2026-11-12T10:18:32.048630+00:00 — RESULT v23/exact Pareto owner prepared; private-access check and one submission remain; evidence=outputs/v16_20261108T162135Z/v23/exact-pareto-owner-bindings/blend-score-owner-01-exact-r1-v23/receipt.json
+
+2026-11-12T10:19:01.605706+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T10:19:07.902006+00:00 — RESULT v23/Pareto private input readback: PARKED_PARALLEL_INPUT_ACCESS; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T101901.604982+0000/receipt.json
