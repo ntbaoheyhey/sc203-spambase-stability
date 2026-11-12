@@ -677,3 +677,17 @@ Evidence: `outputs/v16_20261108T162135Z/v23/continued-private-pareto-inputs/2026
 | W.4-W.6 monitoring, small reports and accounting | IN PROGRESS | Kaggle-only compute; no new GPU or bulky download. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/active-pareto-reentry/2026-11-12T081959.137242+0000/receipt.json`. No amendment or sealed scientific result repeated.
+
+## 2026-11-12T08:38:45.177508+00:00 — active original Pareto dispatcher preserved
+
+| Item | State | Evidence / continuation |
+|---|---|---|
+| Phase R, W.1 replay, W.2 cache, W.3 research/contracts/profile | DONE | Original committed receipts retained; key hashes verified. |
+| Matched CPU F0 training, renders and all 38 score collections | DONE | Original 77-step pair and existing complete-support identity receipt. |
+| Independent F0 full-support gates | IN PROGRESS | Original sirvesta128 identities retained; collect only when terminal. |
+| Joint request freeze and unique scorer bindings | DONE | Immutable request ownership and original 14/7/5 certificates retained. |
+| Blend/PQ scoring | IN PROGRESS | Blend submitted 15/17; PQ submitted 9/38. Preserve active dispatcher and never duplicate intents. |
+| Full Pareto report, G-F1, two-seed robustness, F2 | NOT STARTED | Full-support seals and unchanged independent gates still required. |
+| W.4-W.6 monitoring, small reports and accounting | IN PROGRESS | Kaggle-only compute; no new GPU or bulky download. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/active-pareto-reentry/2026-11-12T083845.023358+0000/receipt.json`. No amendment or sealed scientific result repeated.
