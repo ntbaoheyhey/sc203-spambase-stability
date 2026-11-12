@@ -13423,3 +13423,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:53:13.006273+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=cementtttt/GPU=0. No metric, job, audio download or permission write.
 
 2026-11-12T15:53:16.891997+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T155313.005989+0000/receipt.json
+
+2026-11-12T15:53:33.148993+00:00 — PRE-STEP R/submit blend-plan-f0-bound-mount-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=cementtttt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-plan-f0-bound-mount-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T15:53:38.185025+00:00 — RESULT R/submit blend-plan-f0-bound-mount-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T155333.149308+0000/result.json; no retry.
