@@ -11437,3 +11437,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:42:42.979763+00:00 — PRE-STEP v23/partial Pareto seal preservation: authority=5c one post-metric recovery/W.4/W.6; duplicate check=original ERROR owner, one completed request, no seal collection or recovery; account=lquangnhtt/CPU/GPU=0. Collect at most 5 MB original JSON with original request/seal validation; no audio or metric replay.
 
 2026-11-12T10:42:50.528910+00:00 — RESULT v23/partial Pareto preservation: PASS_PARTIAL_PARETO_SEALS_PRESERVED; evidence=outputs/v16_20261108T162135Z/v23/partial-pareto-seals/blend-score-o01-r2-v23/receipt.json
+
+2026-11-12T10:43:27.250772+00:00 — PRE-STEP v23/Pareto missing-directory and sealed-resume repair: authority=5c post-metric recovery/W.6; duplicate check=two original ERROR identities and collected one-request failure receipts, no recovery submission; account=none/GPU=0. Edit orchestration and prepare Kaggle-only contracts. Numerical metric code and frozen request plans stay byte-identical.
+
+2026-11-12T10:43:40.399533+00:00 — PRE-STEP v23/partial Pareto seal preservation: authority=5c one post-metric recovery/W.4/W.6; duplicate check=original ERROR owner, one completed request, no seal collection or recovery; account=lquangnhtt/CPU/GPU=0. Collect at most 5 MB original JSON with original request/seal validation; no audio or metric replay.
+
+2026-11-12T10:43:48.216440+00:00 — RESULT v23/partial Pareto preservation: PASS_PARTIAL_PARETO_SEALS_PRESERVED; evidence=outputs/v16_20261108T162135Z/v23/partial-pareto-seals/blend-score-pq-owner-01-dataset-exact-r1-v23/receipt.json
