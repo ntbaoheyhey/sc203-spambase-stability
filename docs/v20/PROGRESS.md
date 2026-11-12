@@ -9111,3 +9111,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:42:38.679592+00:00 — RESULT v23/selected reports fgd-f0-render-14-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044159.595258+0000/receipt.json
 
 2026-11-12T04:42:39.681542+00:00 — RESULT v23/F0 wave observation: 6 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T044150.353601+0000/receipt.json
+
+2026-11-12T04:42:47.270878+00:00 — RESULT v23/F0 wave observation: 6 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T044237.673453+0000/receipt.json
