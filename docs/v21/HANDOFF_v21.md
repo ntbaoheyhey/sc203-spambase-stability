@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T04:47:21.755913+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T04:47:46.459297+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R poll dft-f0-score-14-v23
-Exact next action: Continue remaining original F0 score partitions; collect sealed JSON and run full-support gates on Kaggle only.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `bae027e2c8e50108344ce073114019033c71d734`.
+Phase/step: v23 reconcile final F0 distribution after handoff
+Exact next action: Poll and collect the original first FGD render, submit eligible unique distributed CPU renders, then bind and certify the original F0 scorers. Preserve Cv seals; F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `66e9267e9e12b1a597a3cf74c6550d7c67ec6071`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T044721.755913+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 130.501 GB (130500681728 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T044746.459297+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 130.497 GB (130497019904 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 258 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -15,7 +15,7 @@ All 258 tracked job identities and receipt hashes are in the evidence file; term
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T04:28:54.409026+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T04:39:07.236918+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| tietietie | tietietie/sc203-v20-dft-f0-render-18-balance-v23-20261110 / 144485767 | 2026-11-11T23:03:40.091838+00:00 | COMPLETE / 2026-11-12T01:19:44.456133+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| tietietie | tietietie/sc203-v20-dft-f0-render-18-balance-v23-20261110 / 144485767 | 2026-11-11T23:03:40.091838+00:00 | COMPLETE / 2026-11-12T04:47:32.366184+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-dft-f0-score-03-v23-20261110 / 144496353 | 2026-11-12T00:33:11.316191+00:00 | COMPLETE / 2026-11-12T01:32:13.732015+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-dft-f0-score-04-v23-20261110 / 144498416 | 2026-11-12T00:49:51.630485+00:00 | COMPLETE / 2026-11-12T02:20:40.262932+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-dft-f0-score-06-v23-20261110 / 144498935 | 2026-11-12T00:54:32.645924+00:00 | COMPLETE / 2026-11-12T02:20:50.830571+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
