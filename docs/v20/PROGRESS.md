@@ -11357,3 +11357,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:25:51.869953+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=lquangnhtt/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T10:25:54.506119+00:00 — RESULT v23/serialized first Pareto request: BLOCKED_RECONCILE_NO_RESUBMIT; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T102551.869632+0000/receipt.json
+
+2026-11-12T10:27:06.530826+00:00 — PRE-STEP v23/rejected exact owner identity: authority=W.6/5e; duplicate check=HTTP400 without returned kernel ID, complete authenticated owner inventory before correction; account=lquangnhtt/read-only/GPU=0. Preserve failed request, verify absence, then shorten metadata only. Source is below one megabyte; excessive title/slug length is a likely cause, not a retained server explanation.
+
+2026-11-12T10:27:11.304965+00:00 — RESULT v23/rejected exact owner reconciled; short identity prepared with identical script/input bytes; evidence=outputs/v16_20261108T162135Z/v23/exact-owner-short-identity-v1/receipt.json
+
+2026-11-12T10:31:08.755055+00:00 — PRE-STEP v23/inherited short-owner checkpoint: authority=D-0/5b/fix-1/W.6; duplicate check=existing complete owner inventory and preserved short bundle, no new remote calls; account=none/GPU=0. Repair only local rejected-receipt schema compatibility and finish the interrupted checkpoint; no inventory, metric or job replay.
+
+2026-11-12T10:31:08.789031+00:00 — RESULT v23/inherited short-owner checkpoint repaired; preserved original absence evidence and short identity; evidence=outputs/v16_20261108T162135Z/v23/short-owner-checkpoint-repair/2026-11-12T103108.755318+0000/receipt.json

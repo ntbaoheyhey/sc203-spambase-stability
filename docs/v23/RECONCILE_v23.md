@@ -802,3 +802,7 @@ Evidence: `outputs/v16_20261108T162135Z/v23/mount-continuation-reentry/2026-11-1
 | W.4-W.6 operations | IN PROGRESS | Kaggle-only computation; Mac orchestration and small metadata only. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/exact-cache-access-v1/receipt.json`. The inherited STATE instruction to submit was conditional and its input-verification receipt was PARKED, so it did not authorize launch. No amendment, metric or running job repeated.
+
+## 2026-11-12T10:31:08.788901+00:00 — short Pareto identity continuation
+
+Phase R, W.1 replay, W.2 cache, W.3 review/contracts, matched CPU F0 training and all 38 scorer collections remain DONE. Independent F0 gates and full Pareto scoring are IN PROGRESS; G-F1 and F2 remain NOT STARTED. Original HTTP400 absence is verified by the complete authenticated owner inventory in `outputs/v16_20261108T162135Z/v23/exact-owner-short-identity-v1/receipt.json` (SHA256 `8b370cc188d6b0f241cb385e115d11efc2762ec471ee34b4892b6a462b0955c1`). The short recovery keeps identical script/input bytes and is prepared, not submitted. Local state schema compatibility was repaired without repeating remote work. No authorization entry or sealed result was repeated.

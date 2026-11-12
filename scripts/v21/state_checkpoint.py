@@ -88,13 +88,13 @@ def main():
                 status = dict(status='REJECTED_NO_JOB', utc=rejected['utc'])
         if (folder/'rejected-no-job.json').exists():
             rejected=read(folder/'rejected-no-job.json')
-            if rejected['status'] == 'REJECTED_REQUEST_NO_CREATED_KERNEL_IN_COMPLETE_OWNER_LIST':
+            if rejected['status'] in {'REJECTED_REQUEST_NO_CREATED_KERNEL_IN_COMPLETE_OWNER_LIST', 'REJECTED_NO_JOB_VERIFIED_COMPLETE_OWNER_LIST'}:
                 # HTTP rejection can return no submission record at all.
                 # Keep its original complete-inventory evidence unchanged.
                 assert not files['submission.json'].exists()
                 assert rejected['original_folder'] == str(folder)
                 assert rejected['original_ref'] == spec['ref']
-                assert rejected['pages'] > 0 and rejected['owner_count'] > 0
+                assert rejected.get('pages', rejected.get('listing_pages', 0)) > 0 and rejected['owner_count'] > 0
                 assert rejected['sc203_kernels']
                 assert all(row['ref'].removeprefix('/code/') != spec['ref']
                            for row in rejected['sc203_kernels'])
