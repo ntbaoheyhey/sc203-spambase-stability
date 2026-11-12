@@ -9273,3 +9273,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:49:25.818231+00:00 — RESULT v23/F0 wave observation: 13 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T044856.069582+0000/receipt.json
 
 2026-11-12T04:49:26.195396+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T044921.471989+0000/receipt.json
+
+2026-11-12T04:49:40.024820+00:00 — PRE-STEP v23/selected original reports dft-f0-score-03-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=129549346560. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:49:41.272069+00:00 — PRE-STEP v23/serialized first F0 request: authority=section 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=aajayagh/CPU/GPU=0, active CPU owners=['fgd-f0-score-02-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T04:49:46.866351+00:00 — RESULT v23/serialized first F0 request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T044941.271791+0000/receipt.json
