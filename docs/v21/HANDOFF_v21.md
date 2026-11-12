@@ -1,22 +1,23 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T06:10:41.769903+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T06:10:59.002478+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 verify private inputs blend-render-07-v23
-Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4c3a88d7a46ce7decff11208e4e58ad6a1e834b4`.
+Phase/step: v23 submit certified reserved Pareto render blend-render-07-v23
+Exact next action: Poll and collect original reserved render reports; retain the six serial blend sources and original F0 collector. Freeze exact global request ownership before parallel scoring.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `c3fa734eb2863ba67945aad4f04beba72a921734`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T061041.769903+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 127.154 GB (127154266112 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T061059.002478+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 127.160 GB (127160016896 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 267 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 268 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-06-v22-20261110 / 144526741 | 2026-11-12T04:51:07.639399+00:00 | COMPLETE / 2026-11-12T06:08:41.695874+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-04-v23-20261110 / 144535033 | 2026-11-12T05:54:52.207555+00:00 | COMPLETE / 2026-11-12T06:10:00.993364+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-05-v23-20261110 / 144535116 | 2026-11-12T05:55:30.932926+00:00 | COMPLETE / 2026-11-12T06:10:02.848846+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-06-v23-20261110 / 144535211 | 2026-11-12T05:56:16.928318+00:00 | COMPLETE / 2026-11-12T06:10:05.850080+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-blend-render-07-v23-20261110 / 144537159 | 2026-11-12T06:10:54.045145+00:00 | NOT_YET_POLLED / 2026-11-12T06:10:54.045145+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T06:03:39.067875+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T06:03:35.998885+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-dft-f0-gate-v23-20261110 / 144535925 | 2026-11-12T06:02:05.460240+00:00 | RUNNING / 2026-11-12T06:10:07.525780+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
