@@ -10465,3 +10465,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:08:15.981502+00:00 — PRE-STEP v23/D-0 continuation: authority=D-0/V change 2/W.6/5b; duplicate check=original binding, joint freeze, submission registry and latest gate polls; account=none/GPU=0. Reconcile prepared original scorers, preserve all existing jobs and receipts.
 
 2026-11-12T08:08:15.987672+00:00 — RESULT v23/D-0 continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/continued-private-pareto-inputs/2026-11-12T080815.973663+0000/receipt.json
+
+2026-11-12T08:08:35.147067+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/pareto-binding-publication-repair-v1/grant-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-12T08:08:40.128871+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T080835.147462+0000/result.json
