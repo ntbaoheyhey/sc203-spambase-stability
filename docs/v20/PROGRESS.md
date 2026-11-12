@@ -9027,3 +9027,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:36:32.245895+00:00 — PRE-STEP R/poll fgd-f0-score-03-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-03-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T04:36:34.333907+00:00 — RESULT R/poll fgd-f0-score-03-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T043632.246123+0000/result.json; no retry.
+
+2026-11-12T04:36:41.840779+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-19-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=133530155072. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:37:18.331895+00:00 — RESULT v23/selected reports dft-f0-score-07-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043549.501925+0000/receipt.json
