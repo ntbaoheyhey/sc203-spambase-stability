@@ -9007,3 +9007,17 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:35:42.019818+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T043536.012388+0000/receipt.json
 
 2026-11-12T04:35:49.502333+00:00 — PRE-STEP v23/selected original reports dft-f0-score-07-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=134311823104. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:36:02.388547+00:00 — PRE-STEP R/submit fgd-f0-score-03-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-03-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T04:36:03.665601+00:00 — PRE-STEP R/submit fgd-f0-score-08-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tnpham1710, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-08-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T04:36:03.834946+00:00 — RESULT R/submit fgd-f0-score-08-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T043603.665838+0000/result.json; no retry.
+
+2026-11-12T04:36:04.973209+00:00 — PRE-STEP R/submit fgd-f0-score-06-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tietietie, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-06-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T04:36:05.150549+00:00 — RESULT R/submit fgd-f0-score-06-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T043604.973519+0000/result.json; no retry.
+
+2026-11-12T04:36:06.250681+00:00 — PRE-STEP R/submit fgd-f0-score-04-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=sirvesta128, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-04-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T04:36:06.457672+00:00 — RESULT R/submit fgd-f0-score-04-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T043606.250892+0000/result.json; no retry.
