@@ -1,0 +1,82 @@
+{
+  "sample_id": "1580452_deg7",
+  "source_id": "1580452",
+  "role": "fgd-dev",
+  "official_split": "train",
+  "attributes": [
+    "mix",
+    "comp",
+    "vocal"
+  ],
+  "prompt": "Make the sound less squashed and more open. This song has too much of reverb present, can you please reduce it? Can you amplify the vocals, please?",
+  "pairing": {
+    "sample_id": "1580452_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "6e562ce30a8d78f4deeb0789087d8dd8056ff819e91df26eeff0d1332672b892",
+    "shared_perturbed_latent_sha256": "6db3ebb8381a094993ad9a63874ccd3e148f6b59a29614fe3fbad080bbb8d969",
+    "latent_noise_sha256": "ba5d8a7889989bde7f52ecc3e1a2df4fab45c29eb9b6100da460b9ec03dd8f0d",
+    "input_sha256": "9e33b70a5e436c429cf34ec1dbcf0f46c65814f92f50b4ddfc0e0bd5d3eda66c",
+    "clean_condition_sha256": "fac4292af406473f02435ba8501ba9ee439cad3ab7b70b7dafa09f55d0875c8f",
+    "noise_condition_sha256": "ac44d1fd8f4b1f4692b2ba488f96c4b5fabac2e15677c6c36b379ef7dabd74ad",
+    "input_rms": 0.0639852305662014,
+    "noise_condition_rms": 0.06398523154836726,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "5cf44b51080d470a1a434c0991f5a546dc8216c9c1108caf1480b7bc1e4c8812",
+    "prompt": "Make the sound less squashed and more open. This song has too much of reverb present, can you please reduce it? Can you amplify the vocals, please?",
+    "rendered_hashes": {
+      "oracle": "0917242939c9eb7189a850626a31892c6e098615da63bb6c6882aa4048454c3e",
+      "clean_condition": "c807060d6f71d8b3b32e200eedcde83387565fa660bab56c505a5fb6b3d50936",
+      "noise_condition": "948eb0ce7bd3fe139f3c46d37c4eb7c03b0e738b99e5ddaabbd0d7e1c1d27086"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  },
+  "waves": {
+    "oracle": {
+      "path": "1580452_deg7/oracle.wav",
+      "sha256": "0690c758949e5dda8c5ffbff04adf203bd58b9d97594f5c5604ba835c685bdd7",
+      "pre_export_array_sha256": "0917242939c9eb7189a850626a31892c6e098615da63bb6c6882aa4048454c3e",
+      "clipped_samples": 1322,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "clean_condition": {
+      "path": "1580452_deg7/clean_condition.wav",
+      "sha256": "00ffbccba261f922a8a355328cc929cc70eff70e67436fd7b21f37af45444771",
+      "pre_export_array_sha256": "c807060d6f71d8b3b32e200eedcde83387565fa660bab56c505a5fb6b3d50936",
+      "clipped_samples": 1324,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "noise_condition": {
+      "path": "1580452_deg7/noise_condition.wav",
+      "sha256": "5c40231cf8fb51b6fa8a6c3f423afcc1aae35ea000579a3a47a2f43ee069f50a",
+      "pre_export_array_sha256": "948eb0ce7bd3fe139f3c46d37c4eb7c03b0e738b99e5ddaabbd0d7e1c1d27086",
+      "clipped_samples": 1322,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    }
+  },
+  "clean_sha256": "39ace411beaf8b56ed06874b43ac7e73d57ca878e54345f8d9b463d5657839a1",
+  "clean_path": "1580452_deg7/C.wav",
+  "metric_calls": 0,
+  "clean_latents_regenerated": 0,
+  "clean_codec_generation_calls": 0
+}

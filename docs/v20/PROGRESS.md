@@ -9087,3 +9087,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:41:32.576105+00:00 — PRE-STEP v23/serialized first F0 request: authority=section 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=tnpham1710/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T04:41:38.957943+00:00 — RESULT v23/serialized first F0 request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T044132.575525+0000/receipt.json
+
+2026-11-12T04:41:48.841585+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-18-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=131855661120. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:41:50.354072+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T04:41:59.597313+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-14-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=131803355200. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:42:01.354074+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-16-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=131783284800. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:42:27.156670+00:00 — RESULT v23/selected reports fgd-f0-render-18-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044148.841065+0000/receipt.json
