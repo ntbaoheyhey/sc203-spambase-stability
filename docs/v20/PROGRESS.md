@@ -11611,3 +11611,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T11:48:09.872480+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=mnhcutephoomaique/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T11:48:16.820644+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T114809.872110+0000/receipt.json
+
+2026-11-12T11:48:24.555949+00:00 — PRE-STEP v23/selected original reports blend-score-p01-post-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=98347056768. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T11:48:28.659636+00:00 — RESULT v23/selected reports blend-score-p01-post-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T114824.555534+0000/receipt.json
