@@ -10305,3 +10305,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:15:30.390527+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=lquangnhtt/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T07:15:33.630061+00:00 — RESULT v23/serialized first Pareto request: BLOCKED_RECONCILE_NO_RESUBMIT; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T071530.390045+0000/receipt.json
+
+2026-11-12T07:17:16.076866+00:00 — PRE-STEP v23/joint planner size-bound transport: authority=W.6/5b/5e pre-metric recovery; duplicate check=original r1 HTTP400 with exact size-limit response and no identity, require complete owner inventory/positive control; account=lquangnhtt/CPU/GPU=0. Recover via bounded private JSON transport fragments; decode and assemble only on Kaggle; zero scientific changes.
+
+2026-11-12T07:17:17.352654+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T07:17:19.959671+00:00 — RESULT v23/joint metadata split transport prepared; evidence=outputs/v16_20261108T162135Z/v23/joint-split-transport-v1/receipt.json

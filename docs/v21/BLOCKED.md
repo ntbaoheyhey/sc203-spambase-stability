@@ -730,3 +730,7 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original rejected request; no remote planning or scoring executed.
 - Next alternative: distinct byte-identical LZMA code transport only after absence is proven; original seals and all scientific code stay unchanged. Capture the sanitized error on any recovery rejection.
 - User decision: none within pre-metric infrastructure recovery scope.
+
+## 2026-11-12T07:17:19.959185+00:00 — verified Kaggle one-megabyte code limit
+
+The first planner and its LZMA recovery were rejected before any kernel identity. The recovery response explicitly says the source must be less than 1 megabyte. Complete authenticated owner inventories and positive controls confirm absence. Recovery 2 stages three small private CPU metadata fragments, verifies each SHA256, and reconstructs the identical original decoded payload on Kaggle. All scientific modules, original seals, input JSON, runtime and gates remain unchanged. Each source is below the verified limit. No fragment contains audio or credentials; no metric is computed. Evidence: `outputs/v16_20261108T162135Z/v23/joint-split-transport-v1/receipt.json`.

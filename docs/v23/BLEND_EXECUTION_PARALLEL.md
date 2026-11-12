@@ -40,3 +40,7 @@ Prepare fourteen Kaggle-only contracts covering exact request identity, single o
 ## 2026-11-12T06:54:21.501686+00:00 — supplemental F0 PQ ownership prepared
 
 The fixed F0 cheap/ViSQOL scores are retained. Supplemental PQ uses only the original final FGD oracle and DFT waveform bytes. Its shared plan reuses existing seals and planned blend PQ keys; repeated F0 waveforms receive a single new owner. Seven Kaggle-only contracts cover these collisions, complete train-dev support, immutable runtime/waveforms, incomplete-intent refusal and produced seals. No scientific score or gate changes occur here. Evidence: `outputs/v16_20261108T162135Z/v23/f0-pq-contract-preparation-v1/receipt.json`.
+
+## 2026-11-12T07:17:19.959185+00:00 — verified Kaggle one-megabyte code limit
+
+The first planner and its LZMA recovery were rejected before any kernel identity. The recovery response explicitly says the source must be less than 1 megabyte. Complete authenticated owner inventories and positive controls confirm absence. Recovery 2 stages three small private CPU metadata fragments, verifies each SHA256, and reconstructs the identical original decoded payload on Kaggle. All scientific modules, original seals, input JSON, runtime and gates remain unchanged. Each source is below the verified limit. No fragment contains audio or credentials; no metric is computed. Evidence: `outputs/v16_20261108T162135Z/v23/joint-split-transport-v1/receipt.json`.
