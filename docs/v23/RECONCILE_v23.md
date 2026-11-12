@@ -806,3 +806,16 @@ Evidence: `outputs/v16_20261108T162135Z/v23/exact-cache-access-v1/receipt.json`.
 ## 2026-11-12T10:31:08.788901+00:00 — short Pareto identity continuation
 
 Phase R, W.1 replay, W.2 cache, W.3 review/contracts, matched CPU F0 training and all 38 scorer collections remain DONE. Independent F0 gates and full Pareto scoring are IN PROGRESS; G-F1 and F2 remain NOT STARTED. Original HTTP400 absence is verified by the complete authenticated owner inventory in `outputs/v16_20261108T162135Z/v23/exact-owner-short-identity-v1/receipt.json` (SHA256 `8b370cc188d6b0f241cb385e115d11efc2762ec471ee34b4892b6a462b0955c1`). The short recovery keeps identical script/input bytes and is prepared, not submitted. Local state schema compatibility was repaired without repeating remote work. No authorization entry or sealed result was repeated.
+
+## 2026-11-12T10:45:04.577305+00:00 — post-metric Pareto continuation
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R, W.1 replay, W.2 private cache, W.3 research/contracts | DONE | Retain original committed receipts. |
+| Matched 77-step CPU F0 pair and all 38 score collections | DONE | No metric repeated. |
+| Independent F0 gate analyses | IN PROGRESS | Preserve original active jobs. |
+| Pareto scoring | IN PROGRESS | Both latest exact scorers completed one request, then failed on missing owned/ report directory; original seals are preserved. |
+| Directory fix and missing-only recovery | IN PROGRESS | `outputs/v16_20261108T162135Z/v23/pareto-resume-contracts-v1/receipt.json`; 40 Kaggle contracts prepared. One post-metric recovery per failed owner, never replay its completed request. |
+| G-F1, robustness, F2 | NOT STARTED | Original independent stage gates remain binding. |
+
+The aajayagh owner-02 access check was PARKED, so no submission is authorized by that stale STATE next-action line. No amendment is re-recorded. All compute/tests stay on Kaggle.

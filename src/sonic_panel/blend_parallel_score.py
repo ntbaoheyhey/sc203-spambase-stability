@@ -11,6 +11,7 @@ from sonic_panel.blend_request_plan import assigned_requests, require, requests_
 from sonic_panel.fgd_contracts import pinned_json, sha256_file
 from sonic_panel.fgd_f0_assets import contained
 from sonic_panel.fgd_f0_scoring import write
+from sonic_panel.pareto_resume import record_owned, restore_owned
 
 
 def validate_assignment(plan, batch, owner):
@@ -99,7 +100,8 @@ def main(spec, session_started, input_root='/kaggle/input', output='blend-parall
             + bounds['finalization_seconds_bound'] <= bounds['session_limit_seconds'],
             'Complete request owner cannot fit its session')
     from audit_metric_cache import snapshot, closeout
-    require(snapshot() == {}, 'Scorer starts with no prior request directory')
+    restored = restore_owned(spec, entries)
+    imported = snapshot()
     from stage_metric_cache import main as stage_models
     stage_models(spec)
     Path('/kaggle/temp').mkdir(exist_ok=True)
@@ -120,18 +122,19 @@ def main(spec, session_started, input_root='/kaggle/input', output='blend-parall
             require(time.monotonic() - session_started + bounds['request_seconds_bound']
                     + bounds['finalization_seconds_bound'] <= bounds['session_limit_seconds'],
                     'Next complete request cannot fit session')
-            record = execute_one(entry, rows[entry['locator']['sample_id']], render_root, engine, extra)
+            record = record_owned(entry, restored,
+                lambda: execute_one(entry, rows[entry['locator']['sample_id']], render_root, engine, extra), out)
             completed.append(record)
-            write(out / 'owned' / (entry['key'].replace('/', '-') + '.json'), record)
             print(json.dumps(dict(phase='DISJOINT_BLEND_REQUEST', complete=len(completed),
                                   expected=len(entries))), flush=True)
-        audit = closeout({})
-        require(set(audit['new_request_results']) == {e['key'] for e in entries},
+        audit = closeout(imported)
+        require(set(audit['new_request_results']) | set(imported) == {e['key'] for e in entries},
                 'Produced request inventory differs from unique assignment')
         write(out / 'metric-audit.json', audit)
         result = dict(status='COMPLETE_DISJOINT_BLEND_REQUESTS', owner=spec['render_owner'],
                       request_plan=spec['request_plan'], render_result=spec['render_result'],
                       records=completed, metric_audit_sha256=sha256_file(out / 'metric-audit.json'),
+                      resumed_requests=len(imported), postmetric_resume=spec.get('postmetric_resume'),
                       endpoint_metric_calls=0, reused_metric_calls=0, model_generation_calls=0,
                       training_steps=0, gpu_hours=0, official_split='train', role='fgd-dev',
                       selection=False, fresh_test_accessed=False,

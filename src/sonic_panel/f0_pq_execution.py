@@ -7,6 +7,7 @@ from sonic_panel.blend_request_plan import require
 from sonic_panel.f0_pq_ownership import CONTRACT, execute_pq, pq_request
 from sonic_panel.fgd_contracts import pinned_json, sha256_file
 from sonic_panel.fgd_f0_scoring import write
+from sonic_panel.pareto_resume import record_owned, restore_owned
 
 
 def validate_assignment(plan, batch, owner, arm):
@@ -79,7 +80,8 @@ def main(spec, session_started, input_root='/kaggle/input', output='f0-supplemen
             + bounds['finalization_seconds_bound'] <= bounds['session_limit_seconds'],
             'Original request owner cannot fit session')
     from audit_metric_cache import snapshot, closeout
-    require(snapshot() == {}, 'Never replay an existing metric intent or seal')
+    restored = restore_owned(spec, entries)
+    imported = snapshot()
     from stage_metric_cache import main as stage_models
     stage_models(spec)
     Path('/kaggle/temp').mkdir(exist_ok=True)
@@ -98,17 +100,18 @@ def main(spec, session_started, input_root='/kaggle/input', output='f0-supplemen
             require(time.monotonic() - session_started + bounds['request_seconds_bound']
                     + bounds['finalization_seconds_bound'] <= bounds['session_limit_seconds'],
                     'Next complete request cannot fit session')
-            record = execute_pq(entry, spec['render_owner'], matches[0].parent, engine)
+            record = record_owned(entry, restored,
+                lambda: execute_pq(entry, spec['render_owner'], matches[0].parent, engine), out)
             records.append(record)
-            write(out / 'owned' / (entry['key'].replace('/', '-') + '.json'), record)
             print(json.dumps(dict(phase='F0_SUPPLEMENTAL_PQ', completed=len(records),
                                   expected=len(entries))), flush=True)
-        audit = closeout({})
-        require(set(audit['new_request_results']) == {r['key'] for r in entries},
+        audit = closeout(imported)
+        require(set(audit['new_request_results']) | set(imported) == {r['key'] for r in entries},
                 'Produced PQ inventory differs from frozen owner')
         write(out / 'metric-audit.json', audit)
         result = dict(status='COMPLETE_F0_SUPPLEMENTAL_PQ', owner=spec['render_owner'], arm=spec['arm'],
                       pq_plan=spec['pq_plan'], render_result=spec['render_result'], records=records,
+                      resumed_requests=len(imported), postmetric_resume=spec.get('postmetric_resume'),
                       metric_audit_sha256=sha256_file(out / 'metric-audit.json'),
                       cheap_metric_calls=0, visqol_metric_calls=0, reused_metric_calls=0,
                       training_steps=0, model_generation_calls=0, gpu_hours=0,
