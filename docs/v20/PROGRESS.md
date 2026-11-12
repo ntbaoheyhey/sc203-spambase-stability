@@ -10293,3 +10293,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:13:48.518259+00:00 — PRE-STEP v23/original F0 scorer logs: authority=5b/5e/W.6; duplicate check=committed original scorer identities and read-only stream, no metric/submit; accounts=explicit named SC203 scorer owners/CPU/GPU=0. Bounded log reads only; preserve every remote job and score.
 
 2026-11-12T07:14:21.573849+00:00 — RESULT v23/original scorer logs retained; evidence=outputs/v16_20261108T162135Z/v23/score-live-observations/2026-11-12T071348.517460+0000/receipt.json
+
+2026-11-12T07:14:29.574792+00:00 — PRE-STEP v23/joint planner HTTP400 reconciliation: authority=D-0/5b/5e/W.6; duplicate check=original rejected intent with no returned identity. Prior exact read returned nondiagnostic 403; use complete unfiltered authenticated inventory plus known-owner status control, following the existing full-cache identity procedure; account=lquangnhtt/CPU/GPU=0. Only code and JSON transport, no local scientific computation.
+
+2026-11-12T07:14:39.121055+00:00 — RESULT v23/joint planner reconciliation: REJECTED_NO_REMOTE_IDENTITY_RECOVERY_PREPARED; evidence=outputs/v16_20261108T162135Z/v23/joint-plan-transport-reconciliation/2026-11-12T071429.574398+0000/receipt.json

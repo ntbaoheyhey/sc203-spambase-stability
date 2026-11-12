@@ -722,3 +722,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original rejected request; no remote planning or scoring executed.
 - Next alternative: distinct byte-identical LZMA code transport only after absence is proven; original seals and all scientific code stay unchanged. Capture the sanitized error on any recovery rejection.
 - User decision: none within pre-metric infrastructure recovery scope.
+
+## 2026-11-12T07:14:39.120068+00:00 — joint request planner HTTP400
+
+- Item: REJECTED_NO_REMOTE_IDENTITY_RECOVERY_PREPARED.
+- Evidence: `outputs/v16_20261108T162135Z/v23/joint-plan-transport-reconciliation/2026-11-12T071429.574398+0000/receipt.json`.
+- Attempts: one original rejected request; no remote planning or scoring executed.
+- Next alternative: distinct byte-identical LZMA code transport only after absence is proven; original seals and all scientific code stay unchanged. Capture the sanitized error on any recovery rejection.
+- User decision: none within pre-metric infrastructure recovery scope.

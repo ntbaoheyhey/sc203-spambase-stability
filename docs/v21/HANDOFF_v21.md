@@ -1,19 +1,18 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T07:14:21.631285+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T07:14:39.248844+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 inspect original final scorer progress
-Exact next action: Continue original score collection and exact private input access; audit 19 complete partitions per arm and run unchanged gates on Kaggle. Keep F1/F2 gated and preserve the active blend chain.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `6bdbc2c3390e8fbf1c8919e71f6b8a89736891b5`.
+Phase/step: v23 reconcile rejected joint planner and retain original F0 gates
+Exact next action: Verify the distinct byte-identical LZMA planner inputs and submit once after proven absence; inspect original F0 gates without duplication. Freeze request ownership before new blend or PQ scores.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ce77c19dc59703cc19c5d9231e2c4a127914000c`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T071421.631285+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 126.419 GB (126419218432 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T071439.248844+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 126.399 GB (126398652416 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 285 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-plan-joint-v23-20261110 / UNASSIGNED | 2026-11-12T07:07:34.094824+00:00 | SUBMISSION_UNRESOLVED / 2026-11-12T07:07:34.094824+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T07:06:39.158758+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T07:06:35.815405+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-dft-f0-gate-v23-20261110 / 144535925 | 2026-11-12T06:02:05.460240+00:00 | RUNNING / 2026-11-12T07:11:41.128778+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
