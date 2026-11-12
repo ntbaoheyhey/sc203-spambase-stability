@@ -1,0 +1,76 @@
+{
+  "utc": "2026-11-12T08:19:59.247040+00:00",
+  "status": "RECONCILED_ACTIVE_ORIGINAL_PARETO",
+  "documents": {
+    "docs/v21/STATE.md": "c5661a3b55fe99d5603c91579eadd6309d78678b9e8ec1971aaf43300be066bb",
+    "docs/v20/AUTHORIZATION.md": "bedb21a2ccaff8cb003436d704fa6f3cd7799b1e5c75b4c3a2f2459b9220389b",
+    "docs/v21/HANDOFF_v21.md": "9dab515fa816ffa0eab35fbc2f06d07c31d7da0bf9600c74be39a6a95043973e",
+    "docs/v20/PROGRESS.md": "20bdf071d36f2e0ef5acf9160d5e640c6c40ee0a0ec860a2e039bbb26f3c1017"
+  },
+  "pins": {
+    "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json": "70148c141a425093bab76c82455b2621a625767047aac293b59f439a57b30bac",
+    "outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/audit.json": "882f597f645c27ec9da39e43d9553d7e561139152da2aa2812e9c8006bd2a583",
+    "outputs/v16_20261108T162135Z/v20b/f0-sampler-v23/collected-summary/f0-sampler-replay/result.json": "724f0d58f7267d6a0866b2fe00bb93b9af0cf3dcb8117c83531a19a67b237852",
+    "outputs/v16_20261108T162135Z/v20b/f0-real-mount-v23/collected-summary/prepared-mount-verification/result.json": "d2c70e95180773199768e3bfe8bc5fd61962b881627074b56bf2d874b30a6b47",
+    "outputs/v16_20261108T162135Z/v23/f0-paired-identity-v1/receipt.json": "38f298d6331bd11d55831e19b05e78c1508b1603ea7397d8f136aabd8f9a3a0f",
+    "outputs/v16_20261108T162135Z/v23/joint-freeze-closure-v1/receipt.json": "8ce563eef6d96c4d8b41134a8430848b095c64ad9a3eb1e221c3e6fef473fe43",
+    "outputs/v16_20261108T162135Z/v23/frozen-pareto-score-binding-v1/receipt.json": "e0614a71fcd5c962d15d5b7242675e482f882d4b9b5af83b6c699c4ce5146bce"
+  },
+  "frozen_owners": {
+    "blend": {
+      "bound": 17,
+      "submitted": 10
+    },
+    "pq": {
+      "bound": 38,
+      "submitted": 1
+    }
+  },
+  "original_gates": [
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/dft-f0-gate-v23",
+      "submission": {
+        "ref": "/code/sirvesta128/sc203-v20-dft-f0-gate-v23-20261110",
+        "version": 1,
+        "kernel_id": 144535925,
+        "error": "",
+        "invalid_kernels": [],
+        "invalid_datasets": []
+      },
+      "saved_status": {
+        "utc": "2026-11-12T08:18:25.121872+00:00",
+        "ref": "sirvesta128/sc203-v20-dft-f0-gate-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    },
+    {
+      "folder": "outputs/v16_20261108T162135Z/v20b/fgd-f0-gate-v23",
+      "submission": {
+        "ref": "/code/sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110",
+        "version": 1,
+        "kernel_id": 144542686,
+        "error": "",
+        "invalid_kernels": [],
+        "invalid_datasets": []
+      },
+      "saved_status": {
+        "utc": "2026-11-12T08:18:26.574577+00:00",
+        "ref": "sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110",
+        "status": "RUNNING"
+      },
+      "collected": false
+    }
+  ],
+  "preserved_processes": [
+    "4639     1 03:51:10 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python tools/v16_watch.py",
+    "4640  4639 03:51:10 /usr/bin/caffeinate -dimsu .qa/v16-metrics311/bin/python tools/v16_watch.py"
+  ],
+  "free_bytes": 103884861440,
+  "metric_calls": 0,
+  "statistical_calls": 0,
+  "new_jobs": 0,
+  "gpu_hours": 0,
+  "audio_bytes_downloaded": 0,
+  "pull_remedy": "Implicit git pull ff-only reported multiple branches; explicit origin research-v5-panel ff-only succeeded without history change."
+}
