@@ -1,16 +1,17 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T09:39:09.251653+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 verify private inputs blend-plan-mount-direct-r1-v23
-Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f6c032cf4414a06d42d23757d789e88f4e2bbc8f`.
+Updated UTC: 2026-11-12T09:39:27.618082+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 submit unique Pareto contract or plan
+Exact next action: Collect original F0 gates and Pareto contracts; freeze complete request ownership on Kaggle before new PQ or blend scoring. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `94b756a6254478861fce6dc6a8a21bdb18ecc231`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T093909.251653+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 102.347 GB (102346588160 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T093927.618082+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 102.343 GB (102342856704 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 331 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 332 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
+| lquangnhtt | lquangnhtt/sc203-v20-blend-plan-mount-direct-r1-v23-20261110 / 144568048 | 2026-11-12T09:39:23.343344+00:00 | NOT_YET_POLLED / 2026-11-12T09:39:23.343344+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-score-owner-15-v23-20261110 / 144558187 | 2026-11-12T08:29:24.348918+00:00 | ERROR / 2026-11-12T09:35:56.015702+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-blend-score-owner-17-v23-20261110 / 144558310 | 2026-11-12T08:30:18.636450+00:00 | ERROR / 2026-11-12T09:38:55.614383+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-blend-score-pq-owner-25-v23-20261110 / 144560271 | 2026-11-12T08:43:55.699922+00:00 | ERROR / 2026-11-12T09:35:57.813367+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
