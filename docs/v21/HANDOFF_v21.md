@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T05:14:00.006019+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T05:14:16.916976+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
 Phase/step: v21 private plan input grant mnhcutephoomaique
 Exact next action: Finish original F0 score collections and exact private gate inputs. After 19 complete partitions per arm, run its unchanged Kaggle CPU seal audit and gate; continue original blend owners. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `3a8b420af81fcf05da6ef1de97d17b31040c475b`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `a499c4bf95b056ed6b7bfcc8e54ce024e7174cd3`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T051400.006019+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 129.039 GB (129038995456 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T051416.916976+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 129.038 GB (129038053376 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 261 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -22,7 +22,7 @@ All 261 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-fgd-f0-score-02-v23-20261110 / 144525960 | 2026-11-12T04:45:22.856811+00:00 | RUNNING / 2026-11-12T05:10:42.156322+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-f0-score-03-v23-20261110 / 144524705 | 2026-11-12T04:36:03.987685+00:00 | RUNNING / 2026-11-12T05:10:27.159006+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-f0-score-03-v23-20261110 / 144524705 | 2026-11-12T04:36:03.987685+00:00 | RUNNING / 2026-11-12T05:14:09.767265+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-fgd-f0-score-04-v23-20261110 / 144525264 | 2026-11-12T04:40:21.715895+00:00 | RUNNING / 2026-11-12T05:10:30.489168+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-fgd-f0-score-06-v23-20261110 / 144525375 | 2026-11-12T04:41:15.844555+00:00 | RUNNING / 2026-11-12T05:10:33.589824+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | cementtttt | cementtttt/sc203-v20-fgd-f0-score-07-v23-20261110 / 144525722 | 2026-11-12T04:43:40.871717+00:00 | RUNNING / 2026-11-12T05:10:36.516968+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
