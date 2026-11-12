@@ -322,3 +322,12 @@ Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-12T001030.7
 Rehashed the original Phase R analysis/audit, W.1 exact sampler, W.2 mounted dataset, both final CPU training results and the committed recipient distribution. The preceding DONE / IN PROGRESS / NOT STARTED table remains applicable. Both fixed 77-step training runs are retained; quality and sanity are pending. Remaining unique render ownership and submission evidence were reconciled without new compute. No authorization, sealed score, training or completed preparation was repeated.
 
 Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-12T002811.622486+0000/receipt.json`.
+
+## 2026-11-12T00:30:33.230741+00:00 — W.3 pinned-weight CPU cost closure
+
+| Item | State | Evidence |
+|---|---|---|
+| W.3 encoder-X pinned-weight synthetic CPU cost | DONE | `outputs/v16_20261108T162135Z/v20b/encoder-x-cost-v23/collected-summary/encoder-x-cost/result.json`; `ad46df60358934692797afe592d7cac1709c6ada8df53a31943ff38e93529c77` |
+| W.3 actual F1 data integration / GPU profile | NOT STARTED | F0 quality gates remain pending |
+
+All earlier DONE rows and original F0 training, render and score owners are retained. Local collection/checkpoint errors caused no repeated remote operation. Closure receipt: `outputs/v16_20261108T162135Z/v23/encoder-x-cost-closure-v1/receipt.json`.

@@ -8489,3 +8489,45 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:28:30.106329+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-12T00:29:17.316739+00:00 — RESULT v23/F0 wave observation: 20 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T002830.106038+0000/receipt.json
+
+2026-11-12T00:29:25.453412+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-09-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=1225000000, projected free=80615582656. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:29:31.722716+00:00 — PRE-STEP v23/selected original reports encoder-x-cost-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=200000000, projected free=81633148416. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:29:39.632426+00:00 — RESULT v23/selected reports encoder-x-cost-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T002931.722263+0000/receipt.json
+
+2026-11-12T00:29:57.805876+00:00 — RESULT v23/selected reports fgd-f0-render-09-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T002925.452922+0000/receipt.json
+
+2026-11-12T00:29:59.934567+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=vientaifjs/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T00:30:00.125298+00:00 — RESULT v23/F0 score binding: fgd-f0-score-05-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-05-v23-binding-v2/receipt.json
+
+2026-11-12T00:30:02.716878+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=cementtttt/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T00:30:02.890294+00:00 — RESULT v23/F0 score binding: dft-f0-score-07-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-07-v23-binding-v2/receipt.json
+
+2026-11-12T00:30:04.298485+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=aajayagh/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T00:30:11.389624+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T003004.298151+0000/receipt.json
+
+2026-11-12T00:30:12.926141+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=mnhcutephoomaique/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T00:30:19.770224+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T003012.925803+0000/receipt.json
+
+2026-11-12T00:30:21.791527+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=sirvesta128/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T00:30:21.949981+00:00 — RESULT v23/F0 score binding: dft-f0-score-04-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-04-v23-binding-v2/receipt.json
+
+2026-11-12T00:30:23.403351+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=tnpham1710/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T00:30:31.188271+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T003023.403009+0000/receipt.json
+
+2026-11-12T00:30:31.473469+00:00 — PRE-STEP v23/W.3 completed encoder-X profile closure: authority=W.3/W.6/5b/fix-1; duplicate check=original COMPLETE summary collection and saved hashes, no new remote call; account=none/GPU=0. Repair ignored local helper staging only, preserving every downloaded report and original collection receipt.
+
+2026-11-12T00:30:32.853892+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=tietietie/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T00:30:33.231816+00:00 — RESULT v23/W.3 cost closure: original CPU profile verified; no scientific gate opened; evidence=outputs/v16_20261108T162135Z/v23/encoder-x-cost-closure-v1/receipt.json
+
+2026-11-12T00:30:40.470643+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T003032.853458+0000/receipt.json
+
+2026-11-12T00:30:42.010306+00:00 — RESULT v23/finite original F0 scoring wave: evidence=outputs/v16_20261108T162135Z/v23/finite-score-waves/2026-11-12T002358.424810+0000/receipt.json; inspect each failed observation independently, never retry a metric or job automatically.

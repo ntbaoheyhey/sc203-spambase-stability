@@ -1,0 +1,35 @@
+{
+  "arm": "FGD_ENCODER_X",
+  "shape": "training_window",
+  "batch": 4,
+  "latent_frames": 64,
+  "forward_seconds": 35.039205175000006,
+  "load_seconds": 1.6655121109999982,
+  "features": {
+    "extract_seconds": 0.587795443999994,
+    "feature_bytes": 268435456,
+    "receipt": {
+      "schema": 1,
+      "input_role": "X",
+      "x_sha256": "81f4eb2d69214f221d3365df5cdfb65fcc4d2e25f4fc05adfb535cdd1eb84e00",
+      "encoder_sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b",
+      "tap": "oobleck.encoder.conv1.output",
+      "context": "first-convolution-on-padded-window-with-zero-outside-window",
+      "start_sample": 0,
+      "source_samples": 131072,
+      "hop": 2048,
+      "dtype": "float32",
+      "shape": [
+        4,
+        128,
+        131072
+      ],
+      "feature_sha256": "e5940c91b583995b05df7d272ef6c62e408e58eb6938b95b3064201ec81ced48"
+    }
+  },
+  "forward_finite": true,
+  "forward_backward_seconds": 83.01478931299994,
+  "frozen_parameters_unchanged_by_optimizer": true,
+  "zero_init_bit_exact": true,
+  "peak_process_rss_kib": 16683100
+}
