@@ -30,3 +30,9 @@ F0.1 requires Mel-SSIM gain >=0.05, lower confidence bound >0, and nonnegative V
 ## Remaining evidence
 
 Collect each original score partition once, audit its seals on Kaggle, and run each unchanged full-support gate once on sirvesta128 after incoming private-input verification. Preserve ongoing jobs and the existing blend chain. F1/G-F1 and F2 remain unopened until their prerequisites pass. Independent reporting and comparisons continue under section 5e if an arm fails.
+
+## Verified paired identities
+
+All 448 original dev render receipts agree across FGD/DFT on clean-latent, Gaussian-noise, perturbed-latent hashes, clean reference, sigma and noise recipe. The metric binding matches, and both final CPU checkpoints are step 77 with the same training schedule, train cache and sigma. This checks recorded identities only; it does not infer quality or replace the original remote gate/seal audit. Evidence: `outputs/v16_20261108T162135Z/v23/f0-paired-identity-v1/receipt.json`.
+
+Cross-job base off-path reference hashes differ for 56 samples, despite matching input-latent hashes. The cause and numerical magnitude are unmeasured; hardware or floating-point drift is only a hypothesis. The locked F0.2 rule compares off/base within each original render, not bit equality between independent jobs. Preserve these differences as a reproducibility limitation; no rerender or gate change follows.

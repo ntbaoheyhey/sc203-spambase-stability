@@ -9643,3 +9643,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:25:26.184976+00:00 — PRE-STEP v23/original F0 scorer logs: authority=5b/5e/W.6; duplicate check=committed original scorer identities and read-only stream, no metric/submit; accounts=explicit named SC203 scorer owners/CPU/GPU=0. Bounded log reads only; preserve every remote job and score.
 
 2026-11-12T05:25:59.419277+00:00 — RESULT v23/original scorer logs retained; evidence=outputs/v16_20261108T162135Z/v23/score-live-observations/2026-11-12T052526.184602+0000/receipt.json
+
+2026-11-12T05:27:19.692085+00:00 — PRE-STEP v23/F0 paired identity receipt check: authority=W.1 pairing rule/W.6/5b; duplicate check=no prior paired-identity receipt, all 38 original renders retained; account=none/GPU=0. Compare small JSON identity fields only; no audio, statistical analysis, metric request or new job.
+
+2026-11-12T05:28:15.102104+00:00 — PRE-STEP v23/F0 paired identity receipt check: authority=W.1 pairing rule/W.6/5b; duplicate check=no prior paired-identity receipt, all 38 original renders retained; account=none/GPU=0. Compare small JSON identity fields only; no audio, statistical analysis, metric request or new job.
+
+2026-11-12T05:28:16.046421+00:00 — RESULT v23/F0 paired identity: PASS, 448 paired original render receipts; evidence=outputs/v16_20261108T162135Z/v23/f0-paired-identity-v1/receipt.json
