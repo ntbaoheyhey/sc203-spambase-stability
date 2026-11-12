@@ -12965,3 +12965,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:40:02.749241+00:00 — PRE-STEP v23/D-0 report continuation: authority=D-0/5b/W.6; duplicate check=original gate identities, frozen 55-owner binding, all descendant intents and retained collections; account=none/GPU=0. Metadata reconciliation only; no scientific computation, submission or repeated amendment.
 
 2026-11-12T14:40:03.203734+00:00 — RESULT v23/report continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T144002.748322+0000/receipt.json
+
+2026-11-12T14:40:14.494071+00:00 — PRE-STEP v23/finite original Pareto collections: authority=V change2/W.6/5b; duplicate check=terminal COMPLETE, absent summary collection, immutable original identities and exact-transport owner; accounts=sirvesta128,tnpham1710/GPU=0. Serialize each account; preserve all metric seals and download selected small reports only. No automatic retry or scientific computation.
+
+2026-11-12T14:40:16.494892+00:00 — PRE-STEP v23/selected original reports blend-score-owner-07-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=79548866176. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T14:40:18.742787+00:00 — PRE-STEP v23/selected original reports blend-score-owner-10-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=79552769664. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T14:40:33.108411+00:00 — RESULT v23/selected reports blend-score-owner-10-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T144018.742148+0000/receipt.json
