@@ -13205,3 +13205,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:14:42.925224+00:00 — PRE-STEP v23 prepare prose renderer for the original final Pareto report: authority=AUTHORIZATION.md fix-3 section 5e; duplicate check=original identities/receipts and existing implementation checked, no resubmission or metric request; account=none/GPU=0. Local preparation only.
 
 2026-11-12T15:15:30.259107+00:00 — PRE-STEP v23/Pareto prose preparation: authority=V change2/5b/W.6; duplicate check=absent formatter preparation, no report/statistical call; account=none/GPU=0. Prepare formatting only; no test, audio or science on Mac.
+
+2026-11-12T15:15:40.842159+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=aajayagh/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T15:15:46.335769+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T151540.841275+0000/receipt.json
