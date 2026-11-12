@@ -917,3 +917,18 @@ Evidence: `outputs/v16_20261108T162135Z/v23/certified-active-reentry/2026-11-12T
 | W.4-W.6 state, monitoring and accounting | IN PROGRESS | Kaggle-only compute; Mac metadata/orchestration, zero new GPU in this step. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/certified-active-reentry/2026-11-12T122339.219381+0000/receipt.json`. Earlier item-by-item tables remain historical; current evidence supersedes stale RUNNING or preparation descriptions. No amendment or sealed analysis repeated.
+
+## 2026-11-12T12:31:16.302979+00:00 — finite dispatcher completed; original results next
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R; W.1 sampler; W.2 private cache; W.3 novelty/contracts | DONE | Original evidence preserved; no analysis or training repeated. |
+| Matched CPU F0 pair, rendering and 38 score collections | DONE | Original paired identity and sealed results retained. |
+| F0 gate reports | IN PROGRESS | Original jobs preserved; poll and collect once terminal. |
+| Finite Pareto distribution | DONE | Dispatcher finished at its receipt timestamp; no dispatcher remains active. |
+| Remaining Pareto owners and complete report | IN PROGRESS | Collect terminal reports; resolve only recorded capacity/access deferrals. |
+| Report input contracts | IN PROGRESS | Original eight-test job COMPLETE in saved observation; original certificate not yet collected. |
+| F1, robustness, ablations and F2 | NOT STARTED / GATED | Independent F0 evidence remains required. |
+| W.4-W.6 operations | IN PROGRESS | Kaggle compute only; Mac metadata/orchestration. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/dispatch-complete-reentry/2026-11-12T123116.064249+0000/receipt.json`. This supersedes the stale statement that the finite dispatcher is active. No amendment repeated.
