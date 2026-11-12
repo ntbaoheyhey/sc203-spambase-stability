@@ -9459,3 +9459,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:08:30.410819+00:00 — RESULT v23/F0 original-owner route prepared: evidence=outputs/v16_20261108T162135Z/v23/f0-gate-owner-local-plan-v2/receipt.json; private recipient verification still required before either gate.
 
 2026-11-12T05:08:31.453635+00:00 — RESULT v23/original scorer logs retained; evidence=outputs/v16_20261108T162135Z/v23/score-live-observations/2026-11-12T050758.216146+0000/receipt.json
+
+2026-11-12T05:09:18.060039+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/f0-gate-owner-local-plan-v2/access-plan.json and original source identities/receipts; account=aajayagh, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-12T05:09:24.676840+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T050918.060296+0000/result.json
