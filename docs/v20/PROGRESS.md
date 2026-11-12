@@ -9739,3 +9739,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:54:04.495149+00:00 — PRE-STEP R/poll blend-render-03-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-render-03-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T05:54:07.628775+00:00 — RESULT R/poll blend-render-03-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T055404.495380+0000/result.json; no retry.
+
+2026-11-12T05:54:20.923941+00:00 — PRE-STEP v23/selected original reports dft-f0-score-14-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=126445266688. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T05:54:38.986124+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T05:54:43.052015+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T055438.985779+0000/receipt.json
