@@ -10277,3 +10277,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:07:47.061844+00:00 — PRE-STEP v23/original F0 scorer logs: authority=5b/5e/W.6; duplicate check=committed original scorer identities and read-only stream, no metric/submit; accounts=explicit named SC203 scorer owners/CPU/GPU=0. Bounded log reads only; preserve every remote job and score.
 
 2026-11-12T07:08:20.206017+00:00 — RESULT v23/original scorer logs retained; evidence=outputs/v16_20261108T162135Z/v23/score-live-observations/2026-11-12T070747.061212+0000/receipt.json
+
+2026-11-12T07:11:38.500448+00:00 — PRE-STEP v23/selected original reports dft-f0-gate-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=1075000000, projected free=123298168128. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T07:11:41.129776+00:00 — RESULT v23/selected reports dft-f0-gate-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T071138.499814+0000/receipt.json
