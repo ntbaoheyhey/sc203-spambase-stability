@@ -11519,3 +11519,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T11:35:56.312518+00:00 — PRE-STEP v23/handoff reconciliation: authority=D-0/W.6/5b; duplicate check=original committed receipts, frozen requests and active identities; account=none/quota=0 GPU. Only small metadata checks and documentation; preserve all sealed science and existing jobs.
 
 2026-11-12T11:35:56.461194+00:00 — RESULT v23/handoff reconciled; evidence=outputs/v16_20261108T162135Z/v23/resume-reconciliation/2026-11-12T113556.312056+0000/receipt.json
+
+2026-11-12T11:36:10.771934+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=lquangnhtt/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T11:36:17.188231+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T113610.771571+0000/receipt.json
