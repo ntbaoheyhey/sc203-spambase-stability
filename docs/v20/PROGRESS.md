@@ -11851,3 +11851,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:02:04.770401+00:00 — PRE-STEP v23/original gate progress: authority=5b/5e/W.6; duplicate check=original submitted gates, read-only logs; account=sirvesta128/GPU=0. Serial bounded reads; no scientific execution or interruption.
 
 2026-11-12T12:02:06.091680+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T120159.919405+0000/receipt.json
+
+2026-11-12T12:02:14.164518+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=tnpham1710/CPU/GPU=0, active CPU owners=['blend-score-owner-07-certified-r1-v23', 'blend-score-owner-14-certified-r1-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T12:02:19.508413+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T120214.164322+0000/receipt.json
