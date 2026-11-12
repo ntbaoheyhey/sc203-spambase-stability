@@ -10453,3 +10453,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:01:41.510120+00:00 — RESULT v23/local publication repair: 55 source payloads unchanged except terminal whitespace; all original bytes preserved. Manual gate polls have an observed gap from 07:39:54Z to 08:00:15Z during continuation; no uninterrupted manual-monitoring claim. Existing status-only watcher was preserved. Evidence=outputs/v16_20261108T162135Z/v23/pareto-binding-publication-repair-v1/receipt.json
 
 2026-11-12T08:02:36.586857+00:00 — PRE-STEP v23/finish interrupted original metadata checkpoint: authority=fix-1/5b; duplicate check=task-only paths retained in local repair receipt, zero submitted owners; account=none/GPU=0. Publish original pending STATE evidence first so the next state snapshot can verify its committed predecessor.
+
+2026-11-12T08:07:14.264266+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T08:07:19.373770+00:00 — RESULT v23/F0 wave observation: 3 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T080714.263874+0000/receipt.json
