@@ -9187,3 +9187,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:45:53.575274+00:00 — RESULT v23/selected reports dft-f0-render-19-balance-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044519.550639+0000/receipt.json
 
 2026-11-12T04:45:55.830545+00:00 — RESULT v23/selected reports dft-f0-render-14-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044518.339171+0000/receipt.json
+
+2026-11-12T04:46:06.158298+00:00 — RESULT v23/selected reports dft-f0-score-09-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044440.048759+0000/receipt.json
+
+2026-11-12T04:46:07.362680+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=tnpham1710/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T04:46:07.543135+00:00 — RESULT v23/F0 score binding: dft-f0-score-19-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-19-v23-binding-v2/receipt.json
+
+2026-11-12T04:46:08.522661+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=tietietie/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T04:46:08.715647+00:00 — RESULT v23/F0 score binding: dft-f0-score-14-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-14-v23-binding-v2/receipt.json
