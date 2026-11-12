@@ -13403,3 +13403,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:47:03.504183+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T154657.519473+0000/result.json
 
 2026-11-12T15:50:12.961576+00:00 — STATE HEAD mismatch: prior checkpoint 1da0dafa1e602aa11ff875c031eccd3f8bb60b8b, live 789e959966a43e13daa0f38d5f8a7f65107caeed; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T155012.961576+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-12T15:50:19.293528+00:00 — PRE-STEP v23/D-0 report continuation: authority=D-0/5b/W.6; duplicate check=original gate identities, frozen 55-owner binding, all descendant intents and retained collections; account=none/GPU=0. Metadata reconciliation only; no scientific computation, submission or repeated amendment.
+
+2026-11-12T15:50:19.673856+00:00 — RESULT v23/report continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T155019.290750+0000/receipt.json
