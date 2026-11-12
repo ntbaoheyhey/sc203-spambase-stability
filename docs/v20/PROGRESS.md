@@ -10111,3 +10111,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:40:00.531611+00:00 — PRE-STEP v23/disjoint score execution contracts: authority=V change 2/W.6/5b/5e; duplicate check=no contract owner or registry identity, all original scores/renders preserved; account=lquangnhtt/CPU/GPU=0. Prepare fourteen synthetic Kaggle tests for exact assigned requests, existing seals, partial intents, aliases and tampering. No local tests, audio or metrics.
 
 2026-11-12T06:40:01.707706+00:00 — RESULT v23/disjoint score contracts prepared; evidence=outputs/v16_20261108T162135Z/v23/blend-score-contract-preparation-v1/receipt.json
+
+2026-11-12T06:40:39.467944+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=sirvesta128/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T06:40:40.840626+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T06:40:42.714102+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T064039.467331+0000/receipt.json
+
+2026-11-12T06:40:43.390547+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T064040.840090+0000/receipt.json

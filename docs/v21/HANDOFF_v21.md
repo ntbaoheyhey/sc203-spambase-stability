@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T06:40:01.789152+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T06:40:42.781247+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 prepare unique blend request execution contracts
-Exact next action: Verify and submit the one synthetic Kaggle contract owner; continue original F0 collection and reserved renders. Freeze full existing-seal inventory and exact request ownership before scientific scoring.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b91198ff12e1642ead2de8fc0a8da5d496297aa2`.
+Phase/step: v23 verify private inputs blend-render-13-owner-v23
+Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `34bf7aa3b7db2ebb4caad8a4b10229f0052fb2e9`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T064001.789152+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 125.811 GB (125811052544 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T064042.781247+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 125.503 GB (125502881792 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 279 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
