@@ -12565,3 +12565,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:13:08.158642+00:00 — PRE-STEP v23/Pareto metadata launcher recovery: authority=W.6/5e pre-metric infrastructure remedy; duplicate check=original ERROR with preserved NameError before worker import, no recovery identity, original numerical payload unchanged; account=lquangnhtt/CPU/GPU=0. Add missing base64 import and replace broad fragment scan with exact original-owner paths, retaining every size/hash/receipt check. No metric, statistics or local tests.
 
 2026-11-12T13:13:08.160501+00:00 — RESULT v23/Pareto metadata launcher recovery prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-metadata-launcher-recovery-v1/receipt.json
+
+2026-11-12T13:13:39.880508+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T13:13:40.028405+00:00 — RESULT v23/Pareto private input readback: PARKED_PARALLEL_INPUT_ACCESS; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T131339.880211+0000/receipt.json
