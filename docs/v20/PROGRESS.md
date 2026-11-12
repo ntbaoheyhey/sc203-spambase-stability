@@ -10261,3 +10261,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:05:09.329578+00:00 — RESULT v23/selected reports fgd-f0-gate-v23: PARKED_SELECTED_OBSERVER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T070509.019857+0000/receipt.json
 
 2026-11-12T07:05:10.026432+00:00 — RESULT v23/selected reports dft-f0-gate-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T070507.533658+0000/receipt.json
+
+2026-11-12T07:06:25.072027+00:00 — PRE-STEP v23/joint Pareto request binding: authority=V change 2/W.6/5b; duplicate check=all 17 original blend renders, 38 original F0 score/render owners and six retained serial owners; no joint plan submission; account=lquangnhtt/CPU/GPU=0. Bind original metadata only; all request planning and seal audit runs on Kaggle, never local metrics or analysis.
+
+2026-11-12T07:06:35.113474+00:00 — RESULT v23/joint Pareto plan prepared; evidence=outputs/v16_20261108T162135Z/v23/joint-request-plan-preparation-v1/receipt.json
