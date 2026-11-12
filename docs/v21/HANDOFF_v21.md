@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T05:44:48.435869+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T05:45:39.609657+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 reserve untouched Pareto suffix and prepare collision contracts
-Exact next action: Submit the unique Kaggle parallel contract check after private-input verification. Preserve six submitted blend owners and all F0 collectors. Only render the reserved suffix after contracts pass; freeze exact request ownership before parallel scoring.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `53eac54d142eff0174331d4053191afeec531146`.
+Phase/step: v23 verify private inputs blend-parallel-check-v23
+Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `053bfe825fe9774af2d7250a51fa0bc2b87938a6`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T054448.435869+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 127.797 GB (127797248000 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T054539.609657+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 127.676 GB (127675781120 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 261 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -18,19 +18,19 @@ All 261 tracked job identities and receipt hashes are in the evidence file; term
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T05:42:21.945409+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-dft-f0-score-14-v23-20261110 / 144526162 | 2026-11-12T04:46:58.432350+00:00 | RUNNING / 2026-11-12T05:42:45.998749+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-dft-f0-score-18-v23-20261110 / 144526391 | 2026-11-12T04:48:49.448968+00:00 | RUNNING / 2026-11-12T05:42:48.611472+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| tnpham1710 | tnpham1710/sc203-v20-dft-f0-score-19-v23-20261110 / 144526148 | 2026-11-12T04:46:50.750148+00:00 | RUNNING / 2026-11-12T05:42:43.878368+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| tnpham1710 | tnpham1710/sc203-v20-dft-f0-score-19-v23-20261110 / 144526148 | 2026-11-12T04:46:50.750148+00:00 | RUNNING / 2026-11-12T05:45:39.068151+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-fgd-f0-score-02-v23-20261110 / 144525960 | 2026-11-12T04:45:22.856811+00:00 | RUNNING / 2026-11-12T05:42:41.812441+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-f0-score-03-v23-20261110 / 144524705 | 2026-11-12T04:36:03.987685+00:00 | RUNNING / 2026-11-12T05:42:25.812406+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-fgd-f0-score-04-v23-20261110 / 144525264 | 2026-11-12T04:40:21.715895+00:00 | RUNNING / 2026-11-12T05:42:30.329960+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| tietietie | tietietie/sc203-v20-fgd-f0-score-06-v23-20261110 / 144525375 | 2026-11-12T04:41:15.844555+00:00 | RUNNING / 2026-11-12T05:42:32.601570+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| cementtttt | cementtttt/sc203-v20-fgd-f0-score-07-v23-20261110 / 144525722 | 2026-11-12T04:43:40.871717+00:00 | RUNNING / 2026-11-12T05:42:36.037878+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| tnpham1710 | tnpham1710/sc203-v20-fgd-f0-score-08-v23-20261110 / 144525408 | 2026-11-12T04:41:34.255806+00:00 | RUNNING / 2026-11-12T05:42:34.618167+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| tietietie | tietietie/sc203-v20-fgd-f0-score-14-v23-20261110 / 144525816 | 2026-11-12T04:44:17.897963+00:00 | RUNNING / 2026-11-12T05:42:37.445176+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| tnpham1710 | tnpham1710/sc203-v20-fgd-f0-score-16-v23-20261110 / 144525842 | 2026-11-12T04:44:27.208291+00:00 | RUNNING / 2026-11-12T05:42:40.390369+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-fgd-f0-score-02-v23-20261110 / 144525960 | 2026-11-12T04:45:22.856811+00:00 | RUNNING / 2026-11-12T05:45:36.954584+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-f0-score-03-v23-20261110 / 144524705 | 2026-11-12T04:36:03.987685+00:00 | RUNNING / 2026-11-12T05:45:19.774533+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-fgd-f0-score-04-v23-20261110 / 144525264 | 2026-11-12T04:40:21.715895+00:00 | RUNNING / 2026-11-12T05:45:23.968870+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| tietietie | tietietie/sc203-v20-fgd-f0-score-06-v23-20261110 / 144525375 | 2026-11-12T04:41:15.844555+00:00 | RUNNING / 2026-11-12T05:45:26.674770+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| cementtttt | cementtttt/sc203-v20-fgd-f0-score-07-v23-20261110 / 144525722 | 2026-11-12T04:43:40.871717+00:00 | RUNNING / 2026-11-12T05:45:30.784011+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| tnpham1710 | tnpham1710/sc203-v20-fgd-f0-score-08-v23-20261110 / 144525408 | 2026-11-12T04:41:34.255806+00:00 | RUNNING / 2026-11-12T05:45:28.702655+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| tietietie | tietietie/sc203-v20-fgd-f0-score-14-v23-20261110 / 144525816 | 2026-11-12T04:44:17.897963+00:00 | RUNNING / 2026-11-12T05:45:32.220963+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| tnpham1710 | tnpham1710/sc203-v20-fgd-f0-score-16-v23-20261110 / 144525842 | 2026-11-12T04:44:27.208291+00:00 | RUNNING / 2026-11-12T05:45:34.281318+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-fgd-f0-score-18-v23-20261110 / 144526516 | 2026-11-12T04:49:42.176809+00:00 | RUNNING / 2026-11-12T05:42:50.725301+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-f0-score-19-v23-20261110 / 144524964 | 2026-11-12T04:38:05.521637+00:00 | RUNNING / 2026-11-12T05:42:28.001790+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-f0-score-19-v23-20261110 / 144524964 | 2026-11-12T04:38:05.521637+00:00 | RUNNING / 2026-11-12T05:45:21.763179+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 4639, 4640; complete commands and elapsed times are preserved in the evidence file.

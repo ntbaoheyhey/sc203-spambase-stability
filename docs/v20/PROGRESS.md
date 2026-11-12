@@ -9683,3 +9683,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:44:47.806229+00:00 — PRE-STEP v23/parallel Pareto transport: authority=V change 2/W.6/5b/5e; duplicate check=complete original serial prefix identities and untouched suffix folders/registry; account=lquangnhtt/CPU/GPU=0. Reserve only never-submitted sources, prepare ten synthetic contracts, preserve original numerical code. No local tests, rendering, metrics or statistics.
 
 2026-11-12T05:44:48.395674+00:00 — RESULT v23/parallel transport prepared: retained=6, reserved sources=58; evidence=outputs/v16_20261108T162135Z/v23/blend-parallel-preparation-v1/receipt.json
+
+2026-11-12T05:45:16.565451+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T05:45:36.264591+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T05:45:39.562839+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T054536.264208+0000/receipt.json
