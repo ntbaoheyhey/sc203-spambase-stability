@@ -9907,3 +9907,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:15:10.406373+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
 
 2026-11-12T06:15:14.277021+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T061510.405779+0000/receipt.json
+
+2026-11-12T06:15:22.385398+00:00 — PRE-STEP v23/Pareto first render submission: authority=V change 2/W.6/5b/5e; duplicate check=no intent, identity, result or registry ref; passing ten-contract certificate and exact private inputs; account=lquangnhtt/CPU/GPU=0, active owners=['blend-render-07-v23', 'blend-render-08-v23', 'blend-render-01-v23']. One SaveKernel only; no metric or endpoint request.
+
+2026-11-12T06:15:29.073611+00:00 — RESULT v23/Pareto original render submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/parallel-first-submissions/2026-11-12T061522.385062+0000/receipt.json
