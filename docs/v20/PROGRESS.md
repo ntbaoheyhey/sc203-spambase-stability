@@ -10265,3 +10265,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:06:25.072027+00:00 — PRE-STEP v23/joint Pareto request binding: authority=V change 2/W.6/5b; duplicate check=all 17 original blend renders, 38 original F0 score/render owners and six retained serial owners; no joint plan submission; account=lquangnhtt/CPU/GPU=0. Bind original metadata only; all request planning and seal audit runs on Kaggle, never local metrics or analysis.
 
 2026-11-12T07:06:35.113474+00:00 — RESULT v23/joint Pareto plan prepared; evidence=outputs/v16_20261108T162135Z/v23/joint-request-plan-preparation-v1/receipt.json
+
+2026-11-12T07:07:01.274001+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T07:07:03.996961+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T070701.273107+0000/receipt.json
