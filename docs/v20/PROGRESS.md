@@ -12369,3 +12369,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:33:36.713217+00:00 — RESULT v23/selected reports blend-score-pq-owner-29-certified-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T123329.281957+0000/receipt.json
 
 2026-11-12T12:33:38.473173+00:00 — RESULT v23/selected reports blend-score-pq-owner-30-certified-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T123330.735974+0000/receipt.json
+
+2026-11-12T12:34:02.055017+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-25-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97072164480. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:34:03.411818+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-27-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97056521856. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:34:04.884336+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-24-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97071640192. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:34:09.950397+00:00 — RESULT v23/selected reports blend-score-pq-owner-27-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T123403.410962+0000/receipt.json
+
+2026-11-12T12:34:10.351298+00:00 — RESULT v23/selected reports blend-score-pq-owner-25-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T123402.054548+0000/receipt.json
