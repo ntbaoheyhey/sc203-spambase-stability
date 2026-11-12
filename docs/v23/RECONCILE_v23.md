@@ -732,3 +732,17 @@ Evidence: `outputs/v16_20261108T162135Z/v23/pareto-mount-diagnosis-v1/receipt.js
 | W.4-W.6 operations | IN PROGRESS | Kaggle-only compute, status-only watcher; small JSON/log collection only. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/mount-continuation-reentry/2026-11-12T091137.732373+0000/receipt.json`. Current process inventory supersedes older statements about an active dispatcher. No amendment, sealed metric or running job repeated.
+
+## 2026-11-12T09:19:11.198326+00:00 — inherited mount diagnosis reconciled
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R; W.1 replay; W.2 prepared dataset; W.3 research, contracts and profile | DONE | Original committed receipt hashes verified. |
+| Matched CPU F0 training, renders and 38 score collections | DONE | Original paired-identity receipt retained; no rescore. |
+| Independent F0 gates | IN PROGRESS | Preserve original identities; collect terminal reports only. |
+| Joint request freeze and unique scorer binding | DONE | Frozen ownership/hash receipt verified. |
+| Pareto scoring and mount recovery | IN PROGRESS | Collect original mount probe before any recovery. Hold unused global-search templates. |
+| G-F1, two-seed robustness, F2 | NOT STARTED | Independent stage gates remain binding. |
+| W.4-W.6 operations | IN PROGRESS | Kaggle-only compute, status-only watcher; small JSON/log collection only. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/mount-continuation-reentry/2026-11-12T091911.054020+0000/receipt.json`. Current process inventory supersedes older statements about an active dispatcher. No amendment, sealed metric or running job repeated.
