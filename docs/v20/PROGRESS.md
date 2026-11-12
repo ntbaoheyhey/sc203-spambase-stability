@@ -9609,3 +9609,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:17:11.825202+00:00 — RESULT v23/F0 reporting scope fixed before full gates; evidence=outputs/v16_20261108T162135Z/v23/f0-report-preparation-v1/receipt.json
 
 2026-11-12T05:17:13.102718+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/f0-gate-owner-local-plan-v2/access-plan.json and original source identities/receipts; account=vientaifjs, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-12T05:17:20.430281+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T051713.103028+0000/result.json
