@@ -12603,3 +12603,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:18:14.988146+00:00 — PRE-STEP v23/seal-export certificate binding: authority=V change2/W.6/5e; duplicate check=new unique seven-test transport owner absent, original 11-test seal reader retained, active F0 gates and all scorers preserved; account=mnhcutephoomaique/CPU/GPU=0. No local test, metric, audio or statistics; immutable prior numerical modules are reused.
 
 2026-11-12T13:18:14.998946+00:00 — RESULT v23/compact original-seal contracts prepared; evidence=outputs/v16_20261108T162135Z/v23/compact-seal-export-contracts-v1/receipt.json
+
+2026-11-12T13:18:30.352328+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T13:19:18.599352+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T131830.352006+0000/receipt.json
