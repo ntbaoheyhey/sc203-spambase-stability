@@ -9929,3 +9929,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:19:46.931524+00:00 — PRE-STEP v23/Pareto private-owner routing contracts: authority=W.6/V change 2/5b/5e; duplicate check=unsubmitted reserved suffix, original 403 readback and absent new contract identity; account=lquangnhtt/CPU/GPU=0. Certify inherited metadata-certificate routing change only; preserve every original reservation and numerical source. Tests execute on Kaggle only.
 
 2026-11-12T06:19:48.108751+00:00 — RESULT v23/Pareto owner routing contracts prepared; evidence=outputs/v16_20261108T162135Z/v23/blend-owner-routing-contracts-v1/receipt.json
+
+2026-11-12T06:20:11.215859+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T06:20:13.951614+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T062011.215479+0000/receipt.json
