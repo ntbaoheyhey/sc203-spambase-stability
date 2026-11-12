@@ -8547,3 +8547,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:32:17.861192+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=aajayagh/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
 
 2026-11-12T00:32:18.046235+00:00 — RESULT v23/F0 score binding: dft-f0-score-10-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-10-v23-binding-v2/receipt.json
+
+2026-11-12T00:32:25.306062+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=aajayagh/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T00:32:28.527185+00:00 — PRE-STEP v23/local finite-wave closeout: authority=5b/fix-1/W.6; duplicate check=finished finite controller events, original collection and all absent submission intents; account=none/GPU=0. Commit completed metadata and local failure evidence only; do not rerun any collector or remote job.
+
+2026-11-12T00:32:28.544981+00:00 — RESULT v23/local finite-wave closeout: 9 local guard failures retained, completed FGD09 and access receipts preserved; evidence=outputs/v16_20261108T162135Z/v23/local-wave-closeout-0031-v1/receipt.json

@@ -1,0 +1,28 @@
+From https://github.com/ntbaoheyhey/sc203-spambase-stability
+ * branch                  research-v5-panel -> FETCH_HEAD
+Already up to date.
+fatal: path 'outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T002939.684366+0000/evidence.json' exists on disk, but not in 'HEAD'
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v21/state_checkpoint.py", line 284, in <module>
+    main()
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v21/state_checkpoint.py", line 62, in main
+    assert subprocess.check_output(['git', 'show', 'HEAD:' + str(previous_evidence)]) == previous_bytes
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 424, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'HEAD:outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T002939.684366+0000/evidence.json']' returned non-zero exit status 128.
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/prepare_final_score_with_temp_v23.py", line 35, in <module>
+    binding.main()
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/prepare_final_score_v23.py", line 143, in main
+    checkpoint('v23 bind original final ' + arm + ' score partition ' + str(spec['partition_index']),
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v21/phase_r_step.py", line 43, in checkpoint
+    return _checkpoint(step, next_action, paths, blockers)
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v21/phase_r_step.py", line 51, in _checkpoint
+    state = json.loads(subprocess.check_output(command, text=True))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 424, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', 'scripts/v21/state_checkpoint.py', '--step', 'v23 bind original final DFT score partition 7', '--next', 'Verify private scoring inputs and submit this unique CPU scorer once; distribute remaining renders. Preserve original seals; F0 quality and dependent F1/F2 remain gated.', '--handoff']' returned non-zero exit status 1.
