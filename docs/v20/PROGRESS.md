@@ -13049,3 +13049,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:50:32.542702+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=sirvesta128/CPU/GPU=0, active CPU owners=['dft-f0-gate-v23', 'fgd-f0-gate-v23', 'blend-score-owner-12-certified-v23', 'blend-score-owner-13-certified-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T14:50:39.105630+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T145032.542489+0000/receipt.json
+
+2026-11-12T14:50:46.376546+00:00 — RESULT v23/selected reports blend-score-owner-05-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T145029.661162+0000/receipt.json
+
+2026-11-12T14:50:47.370865+00:00 — RESULT v23/selected reports blend-score-owner-14-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T145031.055300+0000/receipt.json
