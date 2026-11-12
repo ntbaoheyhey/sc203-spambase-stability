@@ -11503,3 +11503,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T11:31:49.606951+00:00 — PRE-STEP v23/missing-only Pareto continuation binding: authority=5c one diagnosed post-metric recovery/V change2/W.6; duplicate check=original ERROR identity, complete one-request seal inventory and no recovery intent; account=lquangnhtt/CPU/GPU=0. Require original 40/40 Kaggle certificate; import exact original sealed request without calling its metric. All remaining frozen requests retain their original owner and recipe.
 
 2026-11-12T11:31:49.720532+00:00 — RESULT v23/missing-only Pareto continuation prepared; evidence=outputs/v16_20261108T162135Z/v23/postmetric-pareto-bindings/blend-score-o01-post-r1-v23/receipt.json
+
+2026-11-12T11:32:04.309167+00:00 — PRE-STEP v23/missing-only Pareto continuation binding: authority=5c one diagnosed post-metric recovery/V change2/W.6; duplicate check=original ERROR identity, complete one-request seal inventory and no recovery intent; account=lquangnhtt/CPU/GPU=0. Require original 40/40 Kaggle certificate; import exact original sealed request without calling its metric. All remaining frozen requests retain their original owner and recipe.
+
+2026-11-12T11:32:04.421884+00:00 — RESULT v23/missing-only Pareto continuation prepared; evidence=outputs/v16_20261108T162135Z/v23/postmetric-pareto-bindings/blend-score-p01-post-r1-v23/receipt.json
+
+2026-11-12T11:32:05.498881+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
