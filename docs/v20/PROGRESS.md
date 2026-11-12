@@ -13183,3 +13183,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:12:44.273216+00:00 — RESULT v23/selected reports blend-score-owner-02-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T151225.113394+0000/receipt.json
 
 2026-11-12T15:12:44.999386+00:00 — RESULT v23/selected reports blend-score-owner-04-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T151223.600843+0000/receipt.json
+
+2026-11-12T15:13:01.388615+00:00 — RESULT v23/finite original Pareto collections retained; evidence=outputs/v16_20261108T162135Z/v23/complete-pareto-collections/2026-11-12T151222.086106+0000/receipt.json
