@@ -1,17 +1,16 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T07:01:55.158840+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 collect selected blend-score-f0-pq-contract-v23 reports
+Updated UTC: 2026-11-12T07:02:11.908866+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 collect selected blend-render-15-v23 reports
 Exact next action: Collect only missing terminal reports for the 38 original F0 scorers. After 19 complete partitions per arm, bind its unique Kaggle CPU gate to original checkpoints and Cv seals. Preserve six serial blend owners; only render the reserved suffix after contracts pass. Freeze exact request ownership before parallel scoring. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4711e36ed6d219f540d933f8aebbe29c66b69270`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `82feb5626640c995b71b34272cbaf72c8dc7831c`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T070155.158840+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 124.721 GB (124720910336 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T070211.908866+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 124.708 GB (124707823616 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 284 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-render-15-v23-20261110 / 144540173 | 2026-11-12T06:33:06.860056+00:00 | COMPLETE / 2026-11-12T07:01:37.901920+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-16-v23-20261110 / 144540839 | 2026-11-12T06:37:54.446005+00:00 | COMPLETE / 2026-11-12T06:58:08.902411+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-17-v23-20261110 / 144541551 | 2026-11-12T06:42:21.144877+00:00 | COMPLETE / 2026-11-12T06:58:11.136639+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T06:46:03.455386+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
