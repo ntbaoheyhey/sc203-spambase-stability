@@ -12547,3 +12547,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:06:19.847318+00:00 — PRE-STEP v23/denied capacity grant readback: authority=private SC203 distribution/5e/W.6; duplicate check=two original HTTP403 SetIamPolicy receipts, no scorer submission; account=sirvesta128/GPU=0. Read policy only, preserve denied attempts and all bindings; no retry, permission change or scientific request.
 
 2026-11-12T13:06:24.890042+00:00 — RESULT v23/denied capacity grants reconciled; evidence=outputs/v16_20261108T162135Z/v23/capacity-access-readback/2026-11-12T130619.846988+0000/receipt.json
+
+2026-11-12T13:06:42.249465+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T130543.676091+0000/receipt.json
