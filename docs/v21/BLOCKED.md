@@ -785,3 +785,11 @@ Original blend-score-pq-owner-01-dataset-exact-r1-v23 completed one request, the
 - Attempts: one metadata readback, zero remote scientific attempts for these five owners.
 - Next: preserve owners, versions and all existing bindings; grant exact approved private readers, then verify recipient access before the single submission.
 - User decision: none; private SC203 input sharing and CPU distribution are already authorized.
+
+## 2026-11-12T13:03:45.961358+00:00 — private plan access parked
+
+- Item: RECONCILE_BEFORE_FURTHER_WRITES.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T130339.812162+0000/result.json`.
+- Attempts: one bounded operation; zero metrics/jobs.
+- Next alternative: inspect transport, retain verified owner-local route, continue independent work.
+- User decision: none for existing private six-account scope.
