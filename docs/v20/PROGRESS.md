@@ -10071,3 +10071,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:36:44.258707+00:00 — PRE-STEP v23/D-0 verified continuation: authority=D-0/W.6/5b/5e; duplicate check=original scorer, render and reservation identities, persisted gate folders and active original controller; account=none/GPU=0. Metadata only; preserve completed work and all original owners.
 
 2026-11-12T06:36:44.532872+00:00 — RESULT v23/D-0 continuation: collections={'FGD': 12, 'DFT': 19}, submitted renders=14; evidence=outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T063644.258234+0000/receipt.json
+
+2026-11-12T06:36:54.682781+00:00 — PRE-STEP v23/Pareto resume transport: maximum missing metadata transfer 100 MB; projected free bytes=126196809472. Adopt original interrupted JSON only after pinned owner/script and full seal/summary verification. No inherited metric downloads.
+
+2026-11-12T06:36:59.246400+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T06:37:16.094717+00:00 — RESULT v23/F0 wave observation: 9 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T063659.245441+0000/receipt.json
