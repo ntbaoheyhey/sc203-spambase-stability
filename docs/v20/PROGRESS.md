@@ -9819,3 +9819,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:03:30.554345+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
 
 2026-11-12T06:03:35.139061+00:00 — RESULT v23/Pareto private input readback: PARKED_PARALLEL_INPUT_ACCESS; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T060330.553674+0000/receipt.json
+
+2026-11-12T06:03:52.013930+00:00 — PRE-STEP v23/selected original reports blend-render-03-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=1500000000, projected free=125803593984. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:04:25.191717+00:00 — RESULT v23/selected reports blend-render-03-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T060352.013251+0000/receipt.json
