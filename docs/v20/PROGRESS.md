@@ -12459,3 +12459,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:49:09.086816+00:00 — PRE-STEP v23/exact Pareto owner binding: authority=V change 2/W.6/5e; duplicate check=original terminal pre-metric failure or no submission, frozen owner retained, no recovery intent; account=sirvesta128/CPU/GPU=0. Use the passing 40-test exact transport and owned-directory fix. Reuse the already mounted combined model/wheel dataset, with original manifest size/hash pins; scope unchanged model/ViSQOL discovery. The inherited missing-model diagnosis is corrected by the original combined-cache manifest. No numerical recipe or request key changes.
 
 2026-11-12T12:49:09.199508+00:00 — RESULT v23/exact Pareto owner prepared; private-access check and one submission remain; evidence=outputs/v16_20261108T162135Z/v23/certified-pareto-owner-bindings/blend-score-owner-12-certified-v23/receipt.json
+
+2026-11-12T12:49:39.667719+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=sirvesta128/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T12:49:40.950275+00:00 — PRE-STEP v23/finite original Pareto collections: authority=V change2/W.6/5b; duplicate check=terminal COMPLETE, absent summary collection, immutable original identities and exact-transport owner; accounts=sirvesta128/GPU=0. Serialize each account; preserve all metric seals and download selected small reports only. No automatic retry or scientific computation.
+
+2026-11-12T12:49:42.689514+00:00 — PRE-STEP v23/selected original reports blend-score-owner-09-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=96991387264. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:49:46.526933+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T124939.666875+0000/receipt.json
