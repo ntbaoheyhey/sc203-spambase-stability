@@ -535,3 +535,17 @@ No repeated amendment, sealed result or running job. Evidence: `outputs/v16_2026
 | F1/G-F1, V.6 switch and F2 | NOT STARTED | Independent F0 quality gates still required. |
 
 No repeated amendment, sealed result or running job. Evidence: `outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T063644.258234+0000/receipt.json`.
+
+## 2026-11-12T06:48:07.803752+00:00 — verified continuation after summary
+
+| Item | State | Evidence / continuation |
+|---|---|---|
+| Phase R; W.1 sampler; W.2 cache; W.3 research/contracts | DONE | Original committed evidence retained and key hashes reverified. |
+| Matched CPU F0 training, 38 renders and scorer submissions | DONE | Original 77-step pair; retain every original scorer. |
+| F0 collection and independent gates | IN PROGRESS | Collected {'FGD': 19, 'DFT': 19}; preserve original controller. |
+| Parallel blend contracts and 58-source reservation | DONE | Original Kaggle 10/10 certificate; 17 bound render bundles. |
+| Parallel blend rendering | IN PROGRESS | Submitted 17/17; only first-submit remaining owners into verified free slots. |
+| Blend request ownership, scoring and report | NOT STARTED | Freeze exact existing-seal reuse and unique request ownership on Kaggle before scoring. |
+| F1/G-F1, V.6 switch and F2 | NOT STARTED | Independent F0 quality gates still required. |
+
+No repeated amendment, sealed result or running job. Evidence: `outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T064807.620249+0000/receipt.json`.

@@ -10167,3 +10167,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:45:04.098714+00:00 — RESULT v23/full-support gate prepared: FGD; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-gate-v23-preparation-v1/receipt.json
 
 2026-11-12T06:45:14.738065+00:00 — RESULT v23/selected reports blend-render-12-owner-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T064440.746020+0000/receipt.json
+
+2026-11-12T06:46:12.256252+00:00 — PRE-STEP v23/Pareto resume transport: maximum missing metadata transfer 100 MB; projected free bytes=125218582272. Adopt original interrupted JSON only after pinned owner/script and full seal/summary verification. No inherited metric downloads.
+
+2026-11-12T06:48:07.620894+00:00 — PRE-STEP v23/D-0 verified continuation: authority=D-0/W.6/5b/5e; duplicate check=original scorer, render and reservation identities, persisted gate folders and active original controller; account=none/GPU=0. Metadata only; preserve completed work and all original owners.
+
+2026-11-12T06:48:07.805175+00:00 — RESULT v23/D-0 continuation: collections={'FGD': 19, 'DFT': 19}, submitted renders=17; evidence=outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T064807.620249+0000/receipt.json
