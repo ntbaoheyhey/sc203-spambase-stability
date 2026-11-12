@@ -13093,3 +13093,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:57:26.441668+00:00 — PRE-STEP v23/finished original Pareto seal exports: authority=V change2/W.6/5b; duplicate check=frozen owner map, exactly one COMPLETE collected descendant per owner, absent export; account=tietietie/CPU/GPU=0. Bind certified audit/transport only, no new metrics or statistics.
 
 2026-11-12T14:57:26.454772+00:00 — RESULT v23/complete-account Pareto seal export prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-original-seal-exports-v1/tietietie/receipt.json
+
+2026-11-12T14:57:30.201186+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T145724.621614+0000/receipt.json
