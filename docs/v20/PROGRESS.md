@@ -10437,3 +10437,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:42:10.051020+00:00 — PRE-STEP v23/original F0 scorer logs: authority=5b/5e/W.6; duplicate check=committed original scorer identities and read-only stream, no metric/submit; accounts=explicit named SC203 scorer owners/CPU/GPU=0. Bounded log reads only; preserve every remote job and score.
 
 2026-11-12T07:42:42.535908+00:00 — RESULT v23/original scorer logs retained; evidence=outputs/v16_20261108T162135Z/v23/score-live-observations/2026-11-12T074210.050040+0000/receipt.json
+
+2026-11-12T07:44:30.410687+00:00 — PRE-STEP v23/unique Pareto scorer binding: authority=V change 2/W.6/5b; duplicate check=committed joint ownership freeze and no scorer identities/folders, preserve six serial owners and all F0 cheap/ViSQOL seals; accounts=eight approved SC203 profiles/CPU/GPU=0. Serialize existing numerical code and JSON only; bounds use retained original runtime receipts. No local tests or scientific analysis.
+
+2026-11-12T08:00:11.193525+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T08:00:13.032471+00:00 — PRE-STEP v23/unique Pareto scorer binding: authority=V change 2/W.6/5b; duplicate check=committed joint ownership freeze and no scorer identities/folders, preserve six serial owners and all F0 cheap/ViSQOL seals; accounts=eight approved SC203 profiles/CPU/GPU=0. Serialize existing numerical code and JSON only; bounds use retained original runtime receipts. No local tests or scientific analysis.
+
+2026-11-12T08:00:16.922696+00:00 — RESULT v23/F0 wave observation: 3 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T080011.192500+0000/receipt.json
