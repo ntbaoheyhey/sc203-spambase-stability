@@ -11465,3 +11465,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:46:59.784645+00:00 — PRE-STEP v23/Pareto report recovery audit: authority=V change2/W.6; duplicate check=original report functions and frozen owner assignments retained, no scientific analysis; account=none/GPU=0. Extend metadata audit to distinguish copied original seals from newly scored requests, preserving all raw hash and ownership checks. Tests run on Kaggle only.
 
 2026-11-12T10:47:01.734403+00:00 — RESULT R/collect-json blend-plan-resume-check-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T104658.514040+0000/result.json; no retry.
+
+2026-11-12T10:48:27.051218+00:00 — STATE HEAD mismatch: prior checkpoint 012745adcbdb067cdbf01c674a505f2d4c0a2972, live 93b5022e37862085899ca35cc9ac9b197ed25673; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T104827.051218+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
