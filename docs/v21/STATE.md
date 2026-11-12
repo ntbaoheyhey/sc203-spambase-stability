@@ -1,18 +1,17 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T05:50:42.377503+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 reconcile original F0 and unfinished parallel frontier
-Exact next action: Preserve the active F0 collector; run each original full-support gate on Kaggle after 19 collections. Finish disjoint request ownership certification before any parallel Pareto scoring; retain the submitted serial prefix. F1/F2 stay gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `5b978e41232f59ca15e7ae1c51542d91a1c143c2`.
+Updated UTC: 2026-11-12T05:51:08.196785+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 collect selected blend-parallel-check-v23 reports
+Exact next action: Collect only missing terminal reports for the 38 original F0 scorers. After 19 complete partitions per arm, bind its unique Kaggle CPU gate to original checkpoints and Cv seals. Preserve six serial blend owners; only render the reserved suffix after contracts pass. Freeze exact request ownership before parallel scoring. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `3820717c85006d1b405aee547e3cb4117ec0c360`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T055042.377503+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 127.452 GB (127452487680 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T055108.196785+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 127.442 GB (127442227200 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 262 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-06-v22-20261110 / 144526741 | 2026-11-12T04:51:07.639399+00:00 | RUNNING / 2026-11-12T05:49:56.515376+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-blend-parallel-check-v23-20261110 / 144534004 | 2026-11-12T05:46:03.437499+00:00 | RUNNING / 2026-11-12T05:47:23.005237+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T05:42:24.151776+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T05:42:21.945409+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-dft-f0-score-14-v23-20261110 / 144526162 | 2026-11-12T04:46:58.432350+00:00 | RUNNING / 2026-11-12T05:49:49.951168+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |

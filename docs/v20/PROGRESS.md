@@ -9715,3 +9715,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:50:41.220743+00:00 — PRE-STEP v23/D-0 and unfinished Pareto transport: authority=D-0/W.6/5b/5e; duplicate check=original scorer identities, gate folders, serial blend submissions and active collector; account=none/GPU=0. Metadata only; preserve all completed work, running jobs and uncommitted preparation.
 
 2026-11-12T05:50:42.338482+00:00 — RESULT v23/D-0: original collectors preserved; collections={'FGD': 9, 'DFT': 16}; evidence=outputs/v16_20261108T162135Z/v23/parallel-reentry/2026-11-12T055041.220306+0000/receipt.json
+
+2026-11-12T05:51:01.860332+00:00 — PRE-STEP v23/selected original reports blend-parallel-check-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=75000000, projected free=127368443712. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T05:51:08.143875+00:00 — RESULT v23/selected reports blend-parallel-check-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T055101.859716+0000/receipt.json
