@@ -11401,3 +11401,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:34:43.370668+00:00 — PRE-STEP v23/exact scorer collection binding: authority=W.6/5b/fix-1; duplicate check=original immutable submissions and frozen request owners; account=none/GPU=0. Prepare metadata-only collection for certified path recovery and Kaggle-returned slug; preserve every original spec, output and numerical source.
 
 2026-11-12T10:34:43.406766+00:00 — RESULT v23/exact scorer collection binding prepared; no remote result or metric repeated; evidence=outputs/v16_20261108T162135Z/v23/exact-result-collector-v1/receipt.json
+
+2026-11-12T10:35:24.418835+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T10:35:31.660105+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T103524.418457+0000/receipt.json
