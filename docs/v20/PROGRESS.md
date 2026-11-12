@@ -8971,3 +8971,19 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:34:29.787822+00:00 — RESULT v23/selected reports fgd-f0-render-04-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043352.429078+0000/receipt.json
 
 2026-11-12T04:34:47.463398+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-07-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=133679962176. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:34:55.823707+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=mnhcutephoomaique/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T04:34:55.987759+00:00 — RESULT v23/F0 score binding: fgd-f0-score-03-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-03-v23-binding-v2/receipt.json
+
+2026-11-12T04:34:57.091646+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=tnpham1710/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T04:34:57.260799+00:00 — RESULT v23/F0 score binding: fgd-f0-score-08-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-08-v23-binding-v2/receipt.json
+
+2026-11-12T04:34:58.462743+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=tietietie/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T04:34:58.620001+00:00 — RESULT v23/F0 score binding: fgd-f0-score-06-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-06-v23-binding-v2/receipt.json
+
+2026-11-12T04:34:59.615388+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=sirvesta128/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T04:34:59.788900+00:00 — RESULT v23/F0 score binding: fgd-f0-score-04-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-04-v23-binding-v2/receipt.json
