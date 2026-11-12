@@ -10917,3 +10917,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:50:11.300377+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-09-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=104894152320. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T08:50:17.533582+00:00 — RESULT v23/selected reports blend-score-pq-owner-09-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T085011.299715+0000/receipt.json
+
+2026-11-12T08:52:26.432046+00:00 — PRE-STEP v23/Pareto mount diagnosis preparation: authority=AUTHORIZATION.md v23 W.6 and section 5e; duplicate check=original terminal failure receipts and no new diagnostic identity; account=lquangnhtt/CPU/GPU=0. Preserve all scorers, add owner-scoped metadata lookup and a single read-only Kaggle mount probe; no local tests, metric, audio processing or recovery submission.
+
+2026-11-12T08:56:13.614339+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T08:57:25.882801+00:00 — PRE-STEP v23/original Pareto mount probe binding: authority=W.6/5e; duplicate check=two terminal original failures before metric entry and no probe identity; account=lquangnhtt/CPU/GPU=0. Bind one standard-library-only remote probe of original metadata and wheel bytes; no local test, scoring or recovery.
+
+2026-11-12T08:57:25.889187+00:00 — RESULT v23/read-only Pareto mount probe prepared; original failures retained; evidence=outputs/v16_20261108T162135Z/v23/pareto-mount-diagnosis-v1/receipt.json

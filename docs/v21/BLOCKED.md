@@ -734,3 +734,10 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 ## 2026-11-12T07:17:19.959185+00:00 — verified Kaggle one-megabyte code limit
 
 The first planner and its LZMA recovery were rejected before any kernel identity. The recovery response explicitly says the source must be less than 1 megabyte. Complete authenticated owner inventories and positive controls confirm absence. Recovery 2 stages three small private CPU metadata fragments, verifies each SHA256, and reconstructs the identical original decoded payload on Kaggle. All scientific modules, original seals, input JSON, runtime and gates remain unchanged. Each source is below the verified limit. No fragment contains audio or credentials; no metric is computed. Evidence: `outputs/v16_20261108T162135Z/v23/joint-split-transport-v1/receipt.json`.
+
+## 2026-11-12T08:57:25.888557+00:00 — Pareto pre-metric mount failures
+
+- Original blend owner 01 fails at global rendered-report discovery before model staging or any metric; original supplemental PQ owner 09 fails while reading the pinned wheel archive before bootstrap completes.
+- Each has one original attempt and zero recoveries; immutable failures/logs and original jobs are retained. These are distinct infrastructure failures, not F0 or Pareto scientific verdicts.
+- Next: one read-only Kaggle mount probe with five synthetic metadata contracts. It checks canonical owner paths, metadata echoes, and the exact wheel hash without pip/model/audio/scoring. Only a passing probe can bind a recovery. Keep all active scorers untouched; hold unused scorer templates with the global-search problem.
+- User decision: none under the existing pre-metric recovery authority; all gates, pins and unique request owners stay fixed. Evidence: `outputs/v16_20261108T162135Z/v23/pareto-mount-diagnosis-v1/receipt.json`.

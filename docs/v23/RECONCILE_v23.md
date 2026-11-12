@@ -705,3 +705,16 @@ Evidence: `outputs/v16_20261108T162135Z/v23/active-pareto-reentry/2026-11-12T083
 | W.4-W.6 monitoring, small reports and accounting | IN PROGRESS | Kaggle-only compute; no new GPU or bulky download. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/active-pareto-reentry/2026-11-12T084733.104766+0000/receipt.json`. No amendment or sealed scientific result repeated.
+
+## 2026-11-12T08:57:25.888557+00:00 — resumed original mount diagnosis
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R, W.1 replay, W.2 cache, W.3 research/contracts/profile | DONE | Prior immutable receipts retained. |
+| Matched CPU F0 training and all 38 score collections | DONE | Original 77-step pair retained. |
+| Independent F0 gate analyses | IN PROGRESS | Original identities preserved; current poll receipts in STATE. |
+| Blend/PQ scoring | IN PROGRESS | Two original pre-metric mount failures diagnosed; active jobs preserved. |
+| Read-only mount probe | IN PROGRESS | Prepared once; no scorer recovery before verified diagnosis. |
+| Full Pareto, G-F1, two-seed robustness, F2 | NOT STARTED | Full-support evidence and unchanged gates required. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/pareto-mount-diagnosis-v1/receipt.json`. Existing v23 authorization retained once. The inherited helper had a literal newline escape in a Python statement; repaired before py_compile/execution, with no remote effect.
