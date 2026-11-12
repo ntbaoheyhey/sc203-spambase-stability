@@ -9075,3 +9075,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:40:54.979356+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-02-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=132108085312. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T04:41:04.449026+00:00 — RESULT v22/serial blend collection: PASS_SERIAL_OWNED_SEALS_AND_ORIGINAL_INPUT_REUSE; evidence=outputs/v16_20261108T162135Z/v22/serial-blend-collections/2026-11-12T043234.756782+0000/receipt.json
+
+2026-11-12T04:41:14.175526+00:00 — PRE-STEP v23/serialized first F0 request: authority=section 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=tietietie/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T04:41:17.745271+00:00 — RESULT v23 serialize original first submissions inside the actual controller; exact paths checkpointed, no new job/metric/GPU spend.
