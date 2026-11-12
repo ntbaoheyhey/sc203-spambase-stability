@@ -11943,3 +11943,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:07:43.482333+00:00 — PRE-STEP v23/original gate output-stage observation: authority=5b/5e/W.6; duplicate check=original immutable gate identities and no scientific requests; account=sirvesta128/GPU=0. Empty live streams do not establish a stall; read one metadata output page per original gate, without fetching any output URL or changing jobs.
 
 2026-11-12T12:07:47.611481+00:00 — RESULT v23/original gate output-stage observation preserved; evidence=outputs/v16_20261108T162135Z/v23/gate-output-observation/2026-11-12T120743.481790+0000/receipt.json
+
+2026-11-12T12:07:50.224723+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T120652.630174+0000/receipt.json
