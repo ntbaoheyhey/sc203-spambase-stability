@@ -8605,3 +8605,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:37:46.154865+00:00 — PRE-STEP v23/D-0 continuation and local checkpoint closure: authority=D-0/5b/fix-1/W.6; duplicate check=original successful DFT11 submission, finite-wave events and committed final-training/sampler/mount receipts; account=none/GPU=0. Preserve all remote identities, repair local Git-index contention only, and continue unique unsubmitted scores.
 
 2026-11-12T00:37:46.278845+00:00 — RESULT v23/D-0 and local checkpoint closure: original DFT11 accepted; local-only contention remedy preserves receipts and seals; evidence=outputs/v16_20261108T162135Z/v23/resume-local-checkpoint-0035-v1/receipt.json
+
+2026-11-12T00:38:26.066335+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T00:39:19.213367+00:00 — RESULT v23/F0 wave observation: 22 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T003826.065866+0000/receipt.json
