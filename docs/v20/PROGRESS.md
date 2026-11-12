@@ -10065,3 +10065,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:33:33.170637+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
 
 2026-11-12T06:33:37.265079+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T063333.170118+0000/receipt.json
+
+2026-11-12T06:36:36.821477+00:00 — STATE HEAD mismatch: prior checkpoint 66a999a516a574a908febc6294219c6046dab4d9, live 06226cd394e5c449be108a1e0f6e4663b554f995; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T063636.821477+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
