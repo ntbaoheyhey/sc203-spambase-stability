@@ -1,0 +1,82 @@
+{
+  "sample_id": "1749514_deg7",
+  "source_id": "1749514",
+  "role": "fgd-dev",
+  "official_split": "train",
+  "attributes": [
+    "clip",
+    "vocal",
+    "big"
+  ],
+  "prompt": "This audio is clipping, can you please remove it? Bring the vocals forward in the mix. Clean this off any echoes!",
+  "pairing": {
+    "sample_id": "1749514_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "0c80b8760dafc336d4ef04caacdbe0698ef6bb67d54bda1ba32d27f507f86e5b",
+    "shared_perturbed_latent_sha256": "be4b43b9e0dc43912da4f831c6382b6b708faa5b0c1a2d385804a68fe06a3d45",
+    "latent_noise_sha256": "1f0ead9afddcdaed8770074206068c71f4a962a133887e52cf24159f41365510",
+    "input_sha256": "65a91f3966f8cb18a7a27859fc7899321662f9e313d3b0265e3c84b744240e23",
+    "clean_condition_sha256": "23729ebba89525fae5064d9a845f239be7824416bd0f8ba2fe073c9ae642b94b",
+    "noise_condition_sha256": "2741ab07f7042ac40707fe804ad70a6cd73f91fa009619c4a9a951da33ee6b56",
+    "input_rms": 0.4562139612811744,
+    "noise_condition_rms": 0.45621396824054383,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "b1696ac06d9716138e59fec9a06e8ade29ee7df4d9c1a1247176bedf1b06930d",
+    "prompt": "This audio is clipping, can you please remove it? Bring the vocals forward in the mix. Clean this off any echoes!",
+    "rendered_hashes": {
+      "oracle": "95607c05c57f38930c3d7461a2a3da709468b0017453a823270e94fbeafe87b6",
+      "clean_condition": "43a5ada5a77d12e4e086ebdd39312227fd01c117ba8c43e9b373327bf5ac5b24",
+      "noise_condition": "7fc2b9e8f6dabef80761013f1d5e6113a1ecce9512479023eb788b284e583a4b"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  },
+  "waves": {
+    "oracle": {
+      "path": "1749514_deg7/oracle.wav",
+      "sha256": "1abff55448e3e525925a64b51f84956c075b0940279b93f3f1e5223324040f12",
+      "pre_export_array_sha256": "95607c05c57f38930c3d7461a2a3da709468b0017453a823270e94fbeafe87b6",
+      "clipped_samples": 0,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "clean_condition": {
+      "path": "1749514_deg7/clean_condition.wav",
+      "sha256": "76c0ef83814b2d9186578f64975fb58b7e65730c0a26006c8428f873ede5d886",
+      "pre_export_array_sha256": "43a5ada5a77d12e4e086ebdd39312227fd01c117ba8c43e9b373327bf5ac5b24",
+      "clipped_samples": 0,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "noise_condition": {
+      "path": "1749514_deg7/noise_condition.wav",
+      "sha256": "c875dc75f70424882ed9561f051db9d9b0d15b049d4f281b04f736db396ebec7",
+      "pre_export_array_sha256": "7fc2b9e8f6dabef80761013f1d5e6113a1ecce9512479023eb788b284e583a4b",
+      "clipped_samples": 0,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    }
+  },
+  "clean_sha256": "55b0ff547e162f95ee7961d481ab8b7e15e5eed2810cd611606b52319177183e",
+  "clean_path": "1749514_deg7/C.wav",
+  "metric_calls": 0,
+  "clean_latents_regenerated": 0,
+  "clean_codec_generation_calls": 0
+}
