@@ -12661,3 +12661,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:45:01.764500+00:00 — PRE-STEP v23/Pareto F0 PCM16 binding diagnosis: authority=W.6/5e pre-statistic metadata repair; duplicate check=metadata recovery failure before gate/statistics, all original scores unchanged, eight seal-export v1 templates never submitted; account=none/GPU=0. Source inspection proves f0_cells used pre-export array hashes instead of scored PCM16 file hashes. Preserve templates and prepare corrected pinned-render bindings with discriminating remote tests.
 
 2026-11-12T13:46:00.332709+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T134450.343052+0000/receipt.json
+
+2026-11-12T13:48:47.766719+00:00 — PRE-STEP v23/D-0 report continuation: authority=D-0/5b/W.6; duplicate check=original gate identities, frozen 55-owner binding, all descendant intents and retained collections; account=none/GPU=0. Metadata reconciliation only; no scientific computation, submission or repeated amendment.
+
+2026-11-12T13:48:48.140296+00:00 — RESULT v23/report continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T134847.766294+0000/receipt.json
