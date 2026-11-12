@@ -10127,3 +10127,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:41:31.383088+00:00 — RESULT v23/selected reports fgd-f0-score-14-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T063959.048143+0000/receipt.json
 
 2026-11-12T06:41:32.455892+00:00 — RESULT v23/F0 wave observation: 9 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T064113.427956+0000/receipt.json
+
+2026-11-12T06:41:57.059901+00:00 — PRE-STEP v23/source-06 collector local SDK repair: authority=fix-1/W.6; duplicate check=original COMPLETE owner, absent metadata receipt and no active collector; account=lquangnhtt/GPU=0. Previous ModuleNotFoundError was before remote access. Use existing Python 3.11 metadata libraries and installed SC203 Kaggle SDK, preserve partial files, collect missing JSON/seals only.
+
+2026-11-12T06:41:58.781312+00:00 — PRE-STEP v22/original serial blend collection: authority=v22 V change 2 and 5b/5e; duplicate check=original committed identity, absent collection and active collector, complete ordered predecessor receipts; account=lquangnhtt/GPU=0. Download only summaries and new seals; retain all inherited seals at their original owners. No metric, audio or job execution.
+
+2026-11-12T06:42:18.516081+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-18-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=124612376320. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:42:20.048804+00:00 — PRE-STEP v23/Pareto first render submission: authority=V change 2/W.6/5b/5e; duplicate check=no intent, identity, result, registry ref or sibling reservation attempt; passing pinned Kaggle contracts and exact private inputs; account=lquangnhtt/CPU/GPU=0, active owners=['blend-render-14-v23', 'blend-render-15-v23', 'blend-render-16-v23']. One SaveKernel only; no metric or endpoint request.
+
+2026-11-12T06:42:26.835181+00:00 — RESULT v23/Pareto original render submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/parallel-first-submissions/2026-11-12T064220.048427+0000/receipt.json
