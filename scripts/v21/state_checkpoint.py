@@ -47,6 +47,24 @@ def main():
     head = git('rev-parse', 'HEAD')
     previous = git('log', '-1', '--format=%H', '--', str(state))
     mismatch = bool(previous and head != previous)
+    # STATE is an administrative snapshot. Preserve the previous committed
+    # member-audit evidence for unchanged collection receipts. Consumers still
+    # rehash all bytes they use; status snapshots do not repeat scientific audits.
+    import re
+    prior_collections = {}
+    prior_state_pin = None
+    prior_state_utc = None
+    match = re.search(r'^Evidence: `([^`]+)`', state.read_text(), re.MULTILINE) if state.exists() else None
+    if match:
+        previous_evidence = Path(match.group(1))
+        assert previous_evidence.is_relative_to(base.parent / 'v21/state-checkpoints')
+        previous_bytes = previous_evidence.read_bytes()
+        assert subprocess.check_output(['git', 'show', 'HEAD:' + str(previous_evidence)]) == previous_bytes
+        previous_value = json.loads(previous_bytes)
+        prior_state_pin = dict(path=str(previous_evidence), sha256=sha(previous_evidence))
+        prior_state_utc = previous_value['utc']
+        prior_collections = {j['collection']['path']: j['collection']
+                             for j in previous_value['jobs'] if j.get('collection')}
     # These folders are the original pending jobs named in HANDOFF_v20.md.
     names = ['codec-generate-1'] + ['ablation-score-2-' + str(i) for i in range(1, 5)]
     for p in sorted(base.glob('*/submission-intent.json')):
@@ -81,11 +99,22 @@ def main():
         collection = None
         if receipt.exists():
             value = read(receipt)
-            failures = [r['path'] for r in value['files']
-                        if not Path(r['path']).is_file() or sha(r['path']) != r['sha256']]
-            assert not failures, failures
-            collection = dict(path=str(receipt), sha256=sha(receipt),
-                              files_verified=len(value['files']), utc=value['utc'])
+            receipt_hash = sha(receipt)
+            previous_collection = prior_collections.get(str(receipt))
+            reuse = bool(previous_collection and previous_collection['sha256'] == receipt_hash
+                         and previous_collection['files_verified'] == len(value['files']))
+            if reuse:
+                member_verification = previous_collection.get('member_hash_verification',
+                    dict(utc=prior_state_utc, evidence=prior_state_pin))
+            else:
+                failures = [r['path'] for r in value['files']
+                            if not Path(r['path']).is_file() or sha(r['path']) != r['sha256']]
+                assert not failures, failures
+                member_verification = dict(utc=utc, evidence=dict(path=str(receipt), sha256=receipt_hash))
+            collection = dict(path=str(receipt), sha256=receipt_hash,
+                              files_verified=len(value['files']), utc=value['utc'],
+                              member_hash_verification=member_verification,
+                              member_hashes_rechecked_this_snapshot=not reuse)
         jobs.append(dict(name=name, account=spec['account'],
             ref=saved['ref'].removeprefix('/code/'), kernel_id=saved['kernel_id'],
             submitted_utc=intent['utc'], status=status['status'], status_utc=status['utc'],
@@ -164,7 +193,7 @@ def main():
     display_jobs = jobs if len(jobs) <= 18 else pending
     for j in display_jobs:
         c = j['collection']
-        label = f"{c['files_verified']} file hashes PASS" if c else 'INCOMPLETE / no receipt'
+        label = f"{c['files_verified']} original member hashes verified (time in evidence)" if c else 'INCOMPLETE / no receipt'
         lines.append(f"| {j['account']} | {j['ref']} / {j['kernel_id']} | {j['submitted_utc']} | {j['status']} / {j['status_utc']} | unknown / {j['session_timeout_s']}s from start | {label} |")
     lines += [f'Job sources: `{base}/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.',
               'Observed local processes (from `ps`, full sanitized commands in evidence):']
@@ -231,7 +260,7 @@ def main():
                 columns[2].append(job['submitted_utc'])
                 columns[3].append(f"{job['status']} / {job['status_utc']}")
                 columns[4].append(f"unknown / {job['session_timeout_s']}s from start")
-                columns[5].append(f"{collected['files_verified']} file hashes PASS" if collected else 'INCOMPLETE / no receipt')
+                columns[5].append(f"{collected['files_verified']} original member hashes verified (time in evidence)" if collected else 'INCOMPLETE / no receipt')
             compact.append('| ' + ' | '.join('<br>'.join(column) for column in columns) + ' |')
         lines[table_start + 2:table_end] = compact
     assert len(lines) <= 60, len(lines)

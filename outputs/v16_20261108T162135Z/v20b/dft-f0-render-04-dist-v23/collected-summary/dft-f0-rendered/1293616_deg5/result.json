@@ -1,0 +1,52 @@
+{
+  "sample_id": "1293616_deg5",
+  "source_id": "1293616",
+  "role": "fgd-dev",
+  "official_split": "train",
+  "attributes": [
+    "mix",
+    "clip"
+  ],
+  "pairing": {
+    "sample_id": "1293616_deg5",
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "1e73096ea5dfc25557a738d4462574a1d2adf0215225d09768e68be5eebaf790",
+    "latent_noise_sha256": "8622807e9e2b7d270163d6178b7a0dccceea1304574bb325b7eea758fb06268d",
+    "shared_perturbed_latent_sha256": "0f74b376d8d25f514f4fb8f5c728f6a7d1a718b00f6ca384bbbbbf96efed29cb",
+    "model_inputs": [
+      "z"
+    ],
+    "w0_bit_exact": true,
+    "arm": "DFT",
+    "rendered_sha256": "f4bd679434e5649db632447e6589b883afde6c20ba190c5b62cb90601607e760",
+    "w0_reference_sha256": "1b94af4f6ac3bf846f721a7e8297e44cff1d21e4822bb8e3ec81e83e309957f3",
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 3,
+    "metric_calls": 0,
+    "clean_codec_generation_calls": 0
+  },
+  "clean_sha256": "ca35644b3d4d6810c3db893f6b6c0c52dd1773dc47a4e6a9b7d548287bbe4b04",
+  "clean_path": "1293616_deg5/C.wav",
+  "waves": {
+    "dft": {
+      "path": "1293616_deg5/dft.wav",
+      "sha256": "eae68a74fc5db9c257af90ab29a4e0c70252eaa2806eafff79d00003ea78bfd8",
+      "pre_export_array_sha256": "f4bd679434e5649db632447e6589b883afde6c20ba190c5b62cb90601607e760",
+      "subtype": "PCM_16",
+      "sample_rate": 44100,
+      "clipped_samples": 0
+    }
+  }
+}
