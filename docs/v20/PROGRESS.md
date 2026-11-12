@@ -11313,3 +11313,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:16:29.363610+00:00 — PRE-STEP R/collect-json blend-plan-exact-small-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-plan-exact-small-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T10:16:36.482295+00:00 — RESULT R/collect-json blend-plan-exact-small-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T101629.364550+0000/result.json; no retry.
+
+2026-11-12T10:18:31.877849+00:00 — PRE-STEP v23/exact Pareto owner binding: authority=V change 2/W.6/5e; duplicate check=original terminal pre-metric failure or no submission, frozen owner retained, no recovery intent; account=lquangnhtt/CPU/GPU=0. Use the passing 34-test exact transport. Static review also found missing metric-model input; attach the original byte-verified cache export and scope unchanged model/ViSQOL discovery. No numerical recipe or request key changes.
+
+2026-11-12T10:18:32.048630+00:00 — RESULT v23/exact Pareto owner prepared; private-access check and one submission remain; evidence=outputs/v16_20261108T162135Z/v23/exact-pareto-owner-bindings/blend-score-owner-01-exact-r1-v23/receipt.json
