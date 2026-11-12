@@ -396,3 +396,7 @@ This corrects the inherited next-action text, which still mentioned submitting r
 | F1, G-F1, V.6 switch, F2 freeze | NOT STARTED | Await independent F0 quality/sanity results. |
 
 This corrects the inherited next-action text, which still mentioned submitting renders and collecting training although both were complete. No authorization is re-recorded. Evidence: `outputs/v16_20261108T162135Z/v23/score-closure-reentry/2026-11-12T050348.847054+0000/receipt.json`.
+
+## 2026-11-12T05:08:30.409965+00:00 — F0 analysis destination correction
+
+All 38 scorers and the matched CPU checkpoints are retained. The unsubmitted F0 seal audits/gates will use sirvesta128 after a verified outward IAM denial. Only the destination account and corresponding bootstrap identity change; original numerical source hashes, seals, support and gates do not. Evidence: `outputs/v16_20261108T162135Z/v23/f0-gate-owner-local-plan-v2/receipt.json`.

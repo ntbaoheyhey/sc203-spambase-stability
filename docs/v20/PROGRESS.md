@@ -9453,3 +9453,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:08:00.296433+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/f0-gate-private-plan-v1/access-plan.json and original source identities/receipts; account=tietietie, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-12T05:08:01.015302+00:00 — RESULT 5e/private plan input grant: RECONCILE_BEFORE_FURTHER_WRITES; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T050800.296935+0000/result.json
+
+2026-11-12T05:08:30.340848+00:00 — PRE-STEP v23/F0 original-owner analysis routing: authority=5e/W.6; duplicate check=no gate folder/intent or sealed verdict and original 38 scorers unchanged; account=sirvesta128/CPU/GPU=0. Outward grant rejection and recipient 403 are proven. Move only the never-submitted analysis destination; no training, rendering, metrics or statistics on Mac.
+
+2026-11-12T05:08:30.410819+00:00 — RESULT v23/F0 original-owner route prepared: evidence=outputs/v16_20261108T162135Z/v23/f0-gate-owner-local-plan-v2/receipt.json; private recipient verification still required before either gate.
+
+2026-11-12T05:08:31.453635+00:00 — RESULT v23/original scorer logs retained; evidence=outputs/v16_20261108T162135Z/v23/score-live-observations/2026-11-12T050758.216146+0000/receipt.json

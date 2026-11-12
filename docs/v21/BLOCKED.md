@@ -706,3 +706,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one bounded operation; zero metrics/jobs.
 - Next alternative: inspect transport, retain verified owner-local route, continue independent work.
 - User decision: none for existing private six-account scope.
+
+## 2026-11-12T05:08:30.409965+00:00 — original-owner F0 analysis route
+
+- Item: sirvesta128 outward notebook Viewer grant denied (403); owner read succeeds, lquangnhtt recipient read denied, and policy remains unchanged.
+- Evidence: `outputs/v16_20261108T162135Z/v23/gate-permission-readback/2026-11-12T050635.641951+0000/receipt.json`; routing `outputs/v16_20261108T162135Z/v23/f0-gate-owner-local-plan-v2/receipt.json`.
+- Attempts: one denied write, followed by read-only reconciliation; no repeated denied write.
+- Next: run both never-submitted gates on sirvesta128 after verifying private incoming access and all 19 completed original partitions per arm. CPU training pair, seals and numerical gates stay fixed.
+- User decision: none within the approved original-account CPU alternative; no permission or integrity waiver.
