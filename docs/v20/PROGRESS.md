@@ -12891,3 +12891,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:18:50.591522+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=sirvesta128/CPU/GPU=0, active CPU owners=['dft-f0-gate-v23', 'fgd-f0-gate-v23', 'blend-score-owner-10-certified-r1-v23', 'blend-score-owner-12-certified-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T14:18:57.408279+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T141850.591324+0000/receipt.json
+
+2026-11-12T14:19:10.278624+00:00 — PRE-STEP v23/selected final report blend-plan-report-metadata-pcm16-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=lquangnhtt/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=81276294976. No audio, score, gate or bootstrap computation.
+
+2026-11-12T14:19:44.146865+00:00 — PRE-STEP v23/compact Pareto seal collection adapter: authority=V change2/W.6/5b; duplicate check=COMPLETE original cementtttt export and absent summary receipt; account=cementtttt/CPU/GPU=0. Extend existing bounded metadata collector for original Pareto seal exports; no scoring, statistics, tests or audio on Mac.
+
+2026-11-12T14:20:00.256290+00:00 — PRE-STEP v23/selected final report blend-plan-pareto-seals-cementtttt-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=cementtttt/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=81501632320. No audio, score, gate or bootstrap computation.
+
+2026-11-12T14:20:05.965537+00:00 — RESULT v23/selected final report blend-plan-pareto-seals-cementtttt-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T142000.255790+0000/receipt.json
