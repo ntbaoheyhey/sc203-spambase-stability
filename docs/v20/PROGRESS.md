@@ -11405,3 +11405,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:35:24.418835+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T10:35:31.660105+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T103524.418457+0000/receipt.json
+
+2026-11-12T10:35:51.554751+00:00 — PRE-STEP v23/exact Pareto owner binding: authority=V change 2/W.6/5e; duplicate check=original terminal pre-metric failure or no submission, frozen owner retained, no recovery intent; account=aajayagh/CPU/GPU=0. Use the passing 34-test exact transport. Reuse the already mounted combined model/wheel dataset, with original manifest size/hash pins; scope unchanged model/ViSQOL discovery. The inherited missing-model diagnosis is corrected by the original combined-cache manifest. No numerical recipe or request key changes.
+
+2026-11-12T10:35:51.654988+00:00 — RESULT v23/exact Pareto owner prepared; private-access check and one submission remain; evidence=outputs/v16_20261108T162135Z/v23/exact-pareto-owner-bindings/blend-score-owner-02-dataset-exact-r1-v23/receipt.json
+
+2026-11-12T10:35:52.765704+00:00 — PRE-STEP v23/exact owner live log: authority=5b/5e/W.6; duplicate check=original committed submission identity, bounded read only; account=lquangnhtt/CPU/GPU=0. Preserve active job and all metrics.
