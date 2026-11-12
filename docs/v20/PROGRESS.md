@@ -12707,3 +12707,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:55:53.543084+00:00 — PRE-STEP v23/PCM16 metadata recovery binding: authority=W.6/5e; duplicate check=original r1 ERROR before statistics, new identity absent and all original scores/plans unchanged; account=lquangnhtt/CPU/GPU=0. Correct the diagnosed array-versus-file hash binding using the passing 20-test certificate and pinned render receipts. No numerical or scientific changes.
 
 2026-11-12T13:55:53.554657+00:00 — RESULT v23/PCM16 metadata recovery prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-metadata-pcm16-recovery-v1/receipt.json
+
+2026-11-12T13:56:06.506535+00:00 — PRE-STEP v23/F0 exact seal export binding: authority=V change2/W.6/5e; duplicate check=38 original COMPLETE scores and corrected PCM16 certificate, v1 templates never submitted, no new exporter intent, F0 gate jobs untouched; accounts=original score owners/CPU/GPU=0. Source packaging and receipt checks only; actual raw-seal checks run on Kaggle.
+
+2026-11-12T13:56:06.658021+00:00 — RESULT v23/F0 original-seal exporters prepared; evidence=outputs/v16_20261108T162135Z/v23/f0-original-seal-export-bindings-v2-pcm16/receipt.json

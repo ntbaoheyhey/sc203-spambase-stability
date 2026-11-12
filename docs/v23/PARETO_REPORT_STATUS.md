@@ -21,3 +21,7 @@ The original compact transport certificate passed 7/7 Kaggle tests. Eight owner-
 ## 2026-11-12T13:51:32.924610+00:00 — PCM16 identity repair
 
 The report adapter used pre-export array hashes, while the original scorers and frozen request plans use PCM16 file hashes. The metadata guard rejected the mismatch before statistics. Corrected adapters require the pinned render report, match the complete partition, checkpoint, provenance, clean reference and pairing, then read waves[label].sha256. Twenty Kaggle regressions are prepared, including distinct array/file hashes and an unmocked raw-seal round trip for both arms. Existing clipping counts and scores remain unchanged. The original eight export templates are retained unsubmitted. Evidence: `outputs/v16_20261108T162135Z/v23/pcm16-report-contracts-v1/receipt.json`.
+
+## 2026-11-12T13:56:06.657428+00:00 — exact original F0 seal exports bound
+
+The corrected PCM16 transport certificate passed 20/20 Kaggle tests. Eight owner-local CPU exports are prepared for the 38 completed original F0 score partitions. They read only oracle cheap/ViSQOL request/result/complete bytes through certified validators; no gate, score, bootstrap, model or audio operation is included. Each needs private input readback and a free CPU slot before first submission. Existing gate jobs continue. Evidence: `outputs/v16_20261108T162135Z/v23/f0-original-seal-export-bindings-v2-pcm16/receipt.json`.
