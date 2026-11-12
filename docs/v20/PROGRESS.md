@@ -12779,3 +12779,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:00:16.449078+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T140007.229177+0000/receipt.json
 
 2026-11-12T14:00:24.463782+00:00 — RESULT v23/PCM16 export distribution retained; evidence=outputs/v16_20261108T162135Z/v23/pcm16-export-dispatch/2026-11-12T135658.542928+0000/receipt.json
+
+2026-11-12T14:01:02.328897+00:00 — PRE-STEP v23/D-0 report continuation: authority=D-0/5b/W.6; duplicate check=original gate identities, frozen 55-owner binding, all descendant intents and retained collections; account=none/GPU=0. Metadata reconciliation only; no scientific computation, submission or repeated amendment.
+
+2026-11-12T14:01:02.509866+00:00 — RESULT v23/report continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T140102.328623+0000/receipt.json
