@@ -13095,3 +13095,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:57:26.454772+00:00 — RESULT v23/complete-account Pareto seal export prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-original-seal-exports-v1/tietietie/receipt.json
 
 2026-11-12T14:57:30.201186+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T145724.621614+0000/receipt.json
+
+2026-11-12T14:57:42.391570+00:00 — PRE-STEP v23/original gate output-stage observation: authority=5b/5e/W.6; duplicate check=original immutable gate identities and no scientific requests; account=sirvesta128/GPU=0. Empty live streams do not establish a stall; read one metadata output page per original gate, without fetching any output URL or changing jobs.
+
+2026-11-12T14:57:47.365759+00:00 — RESULT v23/original gate output-stage observation preserved; evidence=outputs/v16_20261108T162135Z/v23/gate-output-observation/2026-11-12T145742.391234+0000/receipt.json
