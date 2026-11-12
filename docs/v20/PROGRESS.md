@@ -9167,3 +9167,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:44:49.983046+00:00 — PRE-STEP R/poll fgd-f0-score-16-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tnpham1710, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-16-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T04:44:50.352729+00:00 — RESULT v23/selected reports dft-f0-score-02-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044320.133538+0000/receipt.json
+
+2026-11-12T04:44:51.356265+00:00 — RESULT R/poll fgd-f0-score-14-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T044448.357309+0000/result.json; no retry.
+
+2026-11-12T04:44:52.540899+00:00 — RESULT R/poll fgd-f0-score-16-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T044449.983260+0000/result.json; no retry.
+
+2026-11-12T04:44:56.439378+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T044441.257373+0000/receipt.json
