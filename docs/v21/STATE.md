@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T06:42:58.512798+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 R submit blend-score-contract-v23
-Exact next action: Collect the unique synthetic scoring certificate and original reserved render JSON. Freeze complete original request ownership on Kaggle before scientific scoring; preserve independent F0 gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ba5cd33f304841af1bf9ca61cc6dd1981f1b4996`.
+Updated UTC: 2026-11-12T06:43:05.111184+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 collect selected blend-render-09-owner-v23 reports
+Exact next action: Collect only missing terminal reports for the 38 original F0 scorers. After 19 complete partitions per arm, bind its unique Kaggle CPU gate to original checkpoints and Cv seals. Preserve six serial blend owners; only render the reserved suffix after contracts pass. Freeze exact request ownership before parallel scoring. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `18f858519fc6b2b34f1ceba0d78dbd285017de0b`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T064258.512798+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 125.503 GB (125503254528 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T064305.111184+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 125.501 GB (125501493248 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 282 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -13,7 +13,6 @@ All 282 tracked job identities and receipt hashes are in the evidence file; term
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-06-v22-20261110 / 144526741 | 2026-11-12T04:51:07.639399+00:00 | COMPLETE / 2026-11-12T06:08:41.695874+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-08-v23-20261110 / 144537261 | 2026-11-12T06:11:31.239277+00:00 | COMPLETE / 2026-11-12T06:25:12.295227+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-blend-render-09-owner-v23-20261110 / 144539669 | 2026-11-12T06:29:20.423799+00:00 | COMPLETE / 2026-11-12T06:42:52.485239+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-blend-render-10-owner-v23-20261110 / 144539777 | 2026-11-12T06:30:08.913521+00:00 | COMPLETE / 2026-11-12T06:41:22.064033+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-blend-render-11-owner-v23-20261110 / 144539895 | 2026-11-12T06:30:56.369980+00:00 | COMPLETE / 2026-11-12T06:41:23.620432+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-blend-render-12-owner-v23-20261110 / 144539972 | 2026-11-12T06:31:37.009634+00:00 | COMPLETE / 2026-11-12T06:41:25.295748+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
