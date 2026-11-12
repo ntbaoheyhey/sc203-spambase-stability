@@ -12221,3 +12221,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:23:39.219748+00:00 — PRE-STEP v23/D-0 certified-owner continuation: authority=D-0/W.6/5b; duplicate check=original frozen ownership, submitted descendants, immutable receipts and active finite dispatcher; account=none/GPU=0. Metadata only; preserve existing submissions, collections and seals.
 
 2026-11-12T12:23:39.687060+00:00 — RESULT v23/D-0 certified-owner continuation: inherited dispatcher and original gates preserved; evidence=outputs/v16_20261108T162135Z/v23/certified-active-reentry/2026-11-12T122339.219381+0000/receipt.json
+
+2026-11-12T12:23:52.855393+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T122252.862827+0000/receipt.json
