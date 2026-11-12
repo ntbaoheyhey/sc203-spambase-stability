@@ -9157,3 +9157,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:44:25.462003+00:00 — PRE-STEP v23/serialized first F0 request: authority=section 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=tnpham1710/CPU/GPU=0, active CPU owners=['fgd-f0-score-08-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T04:44:32.538089+00:00 — RESULT v23/serialized first F0 request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T044425.461785+0000/receipt.json
+
+2026-11-12T04:44:40.049397+00:00 — PRE-STEP v23/selected original reports dft-f0-score-09-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=725000000, projected free=129736995008. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:44:41.257650+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=aajayagh/GPU=0. No new metric, job, audio download or permission write.
