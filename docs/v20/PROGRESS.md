@@ -12811,3 +12811,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:04:30.334615+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T140340.711263+0000/receipt.json
 
 2026-11-12T14:04:32.192421+00:00 — RESULT v23/selected final report blend-plan-f0-seals-02-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T140421.559058+0000/receipt.json
+
+2026-11-12T14:04:48.201877+00:00 — PRE-STEP v23/selected final report blend-plan-f0-seals-08-pcm16-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=vientaifjs/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=82146154304. No audio, score, gate or bootstrap computation.
+
+2026-11-12T14:04:49.635677+00:00 — PRE-STEP v23/selected final report blend-plan-f0-seals-06-pcm16-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=tietietie/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=82146068288. No audio, score, gate or bootstrap computation.
+
+2026-11-12T14:04:51.231075+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=sirvesta128/CPU/GPU=0, active CPU owners=['dft-f0-gate-v23', 'fgd-f0-gate-v23', 'blend-score-owner-10-certified-r1-v23', 'blend-score-owner-12-certified-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T14:04:57.210245+00:00 — RESULT v23/selected final report blend-plan-f0-seals-08-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T140448.201160+0000/receipt.json
+
+2026-11-12T14:04:58.303615+00:00 — RESULT v23/selected final report blend-plan-f0-seals-06-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T140449.635005+0000/receipt.json
