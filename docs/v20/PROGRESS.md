@@ -11227,3 +11227,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:54:04.763432+00:00 — PRE-STEP v23/exact mount contracts: authority=W.6/5e/fix-1; duplicate check=new bounded metadata implementation, original direct probe and gate jobs preserved; account=cementtttt/CPU/GPU=0 planned, no submission. Static evidence: the inherited scoped resolver still recursively scans the original notebook. This is a potential latency source, not a proven remote hang. Prepare no-traversal path/hash contracts with synthetic metadata only; no scientific execution on Mac.
 
 2026-11-12T09:54:04.771777+00:00 — RESULT v23/exact mount contracts prepared; evidence=outputs/v16_20261108T162135Z/v23/exact-mount-contract-preparation-v1/receipt.json
+
+2026-11-12T09:54:20.221748+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=cementtttt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T09:54:22.629246+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T095420.220888+0000/receipt.json
