@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T00:32:28.578456+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T00:32:36.924221+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 close local checkpoint chain without repeating remote work
-Exact next action: Run one finite continuation of unique unsubmitted F0 scorers; retain completed render/access receipts and every active remote owner. Full-support F0 gates stay pending.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `14464f876cf446827b445193346440165492a8de`.
+Phase/step: v23 verify private inputs dft-f0-score-10-v23
+Exact next action: Submit this unique scorer once only if private input verification passed; preserve sealed Cv and all original owners. Continue distributed F0 rendering and Pareto; no F1/F2 before independent gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `eb910d1fc77dbc1873a3b357fd5adce2b695daa3`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T003228.578456+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 80.943 GB (80943226880 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T003236.924221+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 80.942 GB (80941555712 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 226 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

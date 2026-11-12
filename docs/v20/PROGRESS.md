@@ -8553,3 +8553,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:32:28.527185+00:00 — PRE-STEP v23/local finite-wave closeout: authority=5b/fix-1/W.6; duplicate check=finished finite controller events, original collection and all absent submission intents; account=none/GPU=0. Commit completed metadata and local failure evidence only; do not rerun any collector or remote job.
 
 2026-11-12T00:32:28.544981+00:00 — RESULT v23/local finite-wave closeout: 9 local guard failures retained, completed FGD09 and access receipts preserved; evidence=outputs/v16_20261108T162135Z/v23/local-wave-closeout-0031-v1/receipt.json
+
+2026-11-12T00:32:32.511490+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T003225.305753+0000/receipt.json
