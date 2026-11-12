@@ -16,3 +16,7 @@ The new planning module and synthetic collision tests are preparation only until
 ## 2026-11-12T05:44:48.391394+00:00 — suffix reserved; contracts pending
 
 Retain submitted serial owners blend-dev-source-01-v22, blend-dev-source-02-v22, blend-dev-source-03-v22, blend-dev-source-04-v22, blend-dev-source-05-v22, blend-dev-source-06-v22. The remaining 58 sources are reserved for 54 render-only jobs, each at most four sources and below 2 GB output. Do not dispatch another serial owner in this suffix. Rendering reuses the unchanged original waveform/export functions and baseline seal checks. No parallel scoring is authorized by this preparation until full request identity ownership and existing-seal reuse are verified and committed. Ten synthetic contracts will run only on Kaggle. Evidence: `outputs/v16_20261108T162135Z/v23/blend-parallel-preparation-v1/receipt.json`.
+
+## 2026-11-12T05:46:51.783164+00:00 — input grouping before first render
+
+The same untouched suffix now uses 17 render jobs grouped by their original baseline owner, with at most four whole sources each. This supersedes only the unsubmitted shard layout; v1 evidence is preserved. The contract job and numerical code are unchanged. Active reservation: `outputs/v16_20261108T162135Z/v23/blend-parallel-render-plan-v2/reservation.json`.

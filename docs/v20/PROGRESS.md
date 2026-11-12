@@ -9695,3 +9695,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:46:00.691562+00:00 — PRE-STEP R/submit blend-parallel-check-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-parallel-check-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T05:46:08.938006+00:00 — RESULT R/submit blend-parallel-check-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T054600.691792+0000/result.json; no retry.
+
+2026-11-12T05:46:51.738704+00:00 — PRE-STEP v23/Pareto bounded collection and shard grouping: authority=V change 2/W.6/5b; duplicate check=no reserved render folder or submission, original prefix and contract job preserved; account=none/GPU=0. Group only metadata by original input owner to reduce setup; preserve v1 reservation and numerical code.
+
+2026-11-12T05:46:51.784039+00:00 — RESULT v23/render grouping: jobs=17, unchanged sources=58; evidence=outputs/v16_20261108T162135Z/v23/blend-parallel-render-plan-v2/receipt.json
+
+2026-11-12T05:46:53.037344+00:00 — PRE-STEP v23/original F0 scorer logs: authority=5b/5e/W.6; duplicate check=committed original scorer identities and read-only stream, no metric/submit; accounts=explicit named SC203 scorer owners/CPU/GPU=0. Bounded log reads only; preserve every remote job and score.
