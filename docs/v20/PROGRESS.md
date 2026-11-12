@@ -10959,3 +10959,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:00:05.191154+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=mnhcutephoomaique/CPU/GPU=0, active CPU owners=['blend-score-owner-17-v23', 'blend-score-pq-owner-03-v23', 'blend-score-pq-owner-11-v23', 'blend-score-pq-owner-19-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T09:00:12.663812+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T090005.190522+0000/receipt.json
+
+2026-11-12T09:01:58.638267+00:00 — PRE-STEP v23/selected original reports blend-plan-mount-check-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=50000000, projected free=104035504000. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:02:01.339874+00:00 — RESULT v23/selected reports blend-plan-mount-check-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T090158.637585+0000/receipt.json
