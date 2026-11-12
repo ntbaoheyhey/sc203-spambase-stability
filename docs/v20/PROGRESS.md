@@ -9437,3 +9437,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:06:34.684869+00:00 — RESULT v23/F0 wave observation: 15 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T050402.057466+0000/receipt.json
 
 2026-11-12T05:06:35.642460+00:00 — PRE-STEP v23/private gate grant readback: authority=5e/W.6 and existing private sharing; duplicate check=one rejected SetIamPolicy receipt, no new write; accounts=sirvesta128 then lquangnhtt, read-only/GPU=0. Verify original owner/version/source and effective recipient access before choosing an allowed transport remedy.
+
+2026-11-12T05:06:39.970370+00:00 — RESULT v23/private gate grant readback: original denied write not repeated; evidence=outputs/v16_20261108T162135Z/v23/gate-permission-readback/2026-11-12T050635.641951+0000/receipt.json
