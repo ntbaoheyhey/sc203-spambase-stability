@@ -777,3 +777,11 @@ Original blend-score-o01-r2-v23 completed one request, then its report write fai
 ## 2026-11-12T10:43:48.216577+00:00 — Pareto report directory after first metric
 
 Original blend-score-pq-owner-01-dataset-exact-r1-v23 completed one request, then its report write failed because owned/ was absent. Evidence: `outputs/v16_20261108T162135Z/v23/partial-pareto-seals/blend-score-pq-owner-01-dataset-exact-r1-v23/receipt.json`. Preserve the original request and use only one diagnosed post-metric recovery after Kaggle tests. Never repeat the completed request. Other unsubmitted scorers require the same output-directory fix before launch. No gate changes or user decision required.
+
+## 2026-11-12T13:03:17.203428+00:00 — capacity owner private render access
+
+- Item: tnpham1710 cannot yet read the original private sirvesta128 render for Pareto owner 13; the earlier STATE next action claiming verified access was stale. No scorer was submitted.
+- Evidence: `outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T125802.699104+0000/receipt.json` (HTTP403 after verified datasets and compact plan); exact five-owner access plan: `outputs/v16_20261108T162135Z/v23/capacity-pareto-access-v1/grant-plan.json`.
+- Attempts: one metadata readback, zero remote scientific attempts for these five owners.
+- Next: preserve owners, versions and all existing bindings; grant exact approved private readers, then verify recipient access before the single submission.
+- User decision: none; private SC203 input sharing and CPU distribution are already authorized.
