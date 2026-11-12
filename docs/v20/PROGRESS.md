@@ -8947,3 +8947,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:32:50.423776+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-12T04:32:50.621389+00:00 — RESULT v23/F0 wave observation: 1 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T043250.423403+0000/receipt.json
+
+2026-11-12T04:32:59.162999+00:00 — PRE-STEP v23/selected original reports dft-f0-score-13-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=550000000, projected free=134409075328. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:33:37.789473+00:00 — PRE-STEP v23/metadata pagination remedy: authority=fix-1/W.6; duplicate check=two explicit page_size=1000 listing rejections, no downloaded report or score submit; accounts=tietietie/tnpham1710 read-only/GPU=0. Park the larger-page transport. Reuse original working default-pagination collector; preserve both failed requests and every COMPLETE remote owner.

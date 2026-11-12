@@ -675,3 +675,10 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one recipient metadata probe, zero metric calls.
 - Next: preserve owner/version and merge only approved SC203 Viewer grants, then verify recipients.
 - User decision: none within existing private sharing authority.
+
+## 2026-11-12T04:33:37.789674+00:00 — larger metadata pages parked
+
+- Item: page_size=1000 returned HTTP400 on two read-only output listings. No report bytes or remote compute were repeated.
+- Evidence: `outputs/v16_20261108T162135Z/v23/pagination-rejection-v1/receipt.json`.
+- Next alternative: retain the proven original default pagination and collect only missing JSON; no further page-size probes.
+- User decision: none for this transport remedy.

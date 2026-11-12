@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T04:32:50.678144+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T04:33:37.839672+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 observe active final F0 and Pareto owners
-Exact next action: Collect only terminal original reports, repair local-only dispatch failures without resubmitting remote jobs, continue unique F0 scorers and paired rendering; F1/F2 stay gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0df0ca767d3be094ed4c82ff989d1b2b5b522cc2`.
+Phase/step: v23 preserve rejected pagination and use original transport
+Exact next action: Continue active original F0 collectors. Collect outstanding renders using the proven default and first-submit only absent score owners; preserve the active Pareto source-05 collector.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `75e742e99a64a4eff2d70ccfdb7d5827f110bda5`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T043250.678144+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 134.988 GB (134988013568 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T043337.839672+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 135.167 GB (135167442944 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 247 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -20,7 +20,7 @@ All 247 tracked job identities and receipt hashes are in the evidence file; term
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-dft-f0-score-03-v23-20261110 / 144496353<br>mnhcutephoomaique/sc203-v20-dft-f0-score-11-v23-20261110 / 144496687<br>mnhcutephoomaique/sc203-v20-fgd-f0-render-03-dist-v23-20261110 / 144478107<br>mnhcutephoomaique/sc203-v20-fgd-f0-render-19-dist-v23-20261110 / 144485928<br>mnhcutephoomaique/sc203-v20-fgd-f0-score-11-v23-20261110 / 144496567 | 2026-11-12T00:33:11.316191+00:00<br>2026-11-12T00:34:44.773915+00:00<br>2026-11-11T21:42:45.785801+00:00<br>2026-11-11T23:05:04.430749+00:00<br>2026-11-12T00:33:59.001642+00:00 | COMPLETE / 2026-11-12T01:32:13.732015+00:00<br>COMPLETE / 2026-11-12T01:43:40.406329+00:00<br>COMPLETE / 2026-11-12T00:50:19.809422+00:00<br>COMPLETE / 2026-11-12T02:41:26.996888+00:00<br>COMPLETE / 2026-11-12T02:20:22.445910+00:00 | unknown / 43200s from start<br>unknown / 43200s from start<br>unknown / 43200s from start<br>unknown / 43200s from start<br>unknown / 43200s from start | INCOMPLETE / no receipt<br>INCOMPLETE / no receipt<br>INCOMPLETE / no receipt<br>INCOMPLETE / no receipt<br>INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-dft-f0-score-04-v23-20261110 / 144498416<br>sirvesta128/sc203-v20-dft-f0-score-12-v23-20261110 / 144498722<br>sirvesta128/sc203-v20-fgd-f0-render-04-dist-v23-20261110 / 144479804<br>sirvesta128/sc203-v20-fgd-f0-score-12-v23-20261110 / 144498636 | 2026-11-12T00:49:51.630485+00:00<br>2026-11-12T00:52:49.159012+00:00<br>2026-11-11T22:00:55.486217+00:00<br>2026-11-12T00:52:01.251172+00:00 | COMPLETE / 2026-11-12T02:20:40.262932+00:00<br>COMPLETE / 2026-11-12T02:20:43.315584+00:00<br>COMPLETE / 2026-11-12T01:19:27.247804+00:00<br>COMPLETE / 2026-11-12T02:31:12.421720+00:00 | unknown / 43200s from start<br>unknown / 43200s from start<br>unknown / 43200s from start<br>unknown / 43200s from start | INCOMPLETE / no receipt<br>INCOMPLETE / no receipt<br>INCOMPLETE / no receipt<br>INCOMPLETE / no receipt |
 | cementtttt | cementtttt/sc203-v20-dft-f0-score-07-v23-20261110 / 144498090<br>cementtttt/sc203-v20-dft-f0-score-15-v23-20261110 / 144498290<br>cementtttt/sc203-v20-fgd-f0-render-07-dist-v23-20261110 / 144478858<br>cementtttt/sc203-v20-fgd-f0-score-15-v23-20261110 / 144498201 | 2026-11-12T00:46:43.650130+00:00<br>2026-11-12T00:48:23.997231+00:00<br>2026-11-11T21:50:09.115521+00:00<br>2026-11-12T00:47:38.750275+00:00 | COMPLETE / 2026-11-12T02:20:31.860430+00:00<br>COMPLETE / 2026-11-12T01:43:58.148052+00:00<br>COMPLETE / 2026-11-12T00:50:22.064592+00:00<br>COMPLETE / 2026-11-12T02:20:35.644590+00:00 | unknown / 43200s from start<br>unknown / 43200s from start<br>unknown / 43200s from start<br>unknown / 43200s from start | INCOMPLETE / no receipt<br>INCOMPLETE / no receipt<br>INCOMPLETE / no receipt<br>INCOMPLETE / no receipt |
-| vientaifjs | vientaifjs/sc203-v20-dft-f0-score-13-v23-20261110 / 144497911 | 2026-11-12T00:45:59.462408+00:00 | COMPLETE / 2026-11-12T01:43:48.361944+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| vientaifjs | vientaifjs/sc203-v20-dft-f0-score-13-v23-20261110 / 144497911 | 2026-11-12T00:45:59.462408+00:00 | COMPLETE / 2026-11-12T04:33:00.639366+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 4639, 4640; complete commands and elapsed times are preserved in the evidence file.
