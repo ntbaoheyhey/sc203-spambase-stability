@@ -13247,3 +13247,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:23:15.127098+00:00 — PRE-STEP v23/finished original Pareto seal exports: authority=V change2/W.6/5b; duplicate check=frozen owner map, exactly one COMPLETE collected descendant per owner, absent export; account=lquangnhtt/CPU/GPU=0. Bind certified audit/transport only, no new metrics or statistics.
 
 2026-11-12T15:23:15.142657+00:00 — RESULT v23/complete-account Pareto seal export prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-original-seal-exports-v1/lquangnhtt/receipt.json
+
+2026-11-12T15:23:28.651329+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T15:23:40.666591+00:00 — RESULT v23/original gate progress observed; evidence=outputs/v16_20261108T162135Z/v23/gate-live-observations/2026-11-12T152303.115192+0000/receipt.json
