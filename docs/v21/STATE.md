@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T15:25:20.495301+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 observe original active gate and Pareto jobs
-Exact next action: Collect terminal original gate/Pareto reports; first-submit only verified unique unsubmitted owners within free CPU slots. Preserve sealed scores and independent F0/F1/F2 gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `bd4f7b619e4b402509e26c18db016ec2a5bccc47`.
+Updated UTC: 2026-11-12T15:25:47.326115+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 collect original final report blend-plan-pareto-seals-vientaifjs-v23
+Exact next action: Complete original seal exports and metadata audit; preserve active F0 gates and Pareto scorers. Bind complete raw-seal union and report on Kaggle only after all owners finish.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `352be210c7eebb0048c477efef4008ff9cdceee0`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T152520.495301+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 79.315 GB (79314956288 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T152547.326115+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 79.312 GB (79312437248 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 418 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -13,7 +13,6 @@ All 418 tracked job identities and receipt hashes are in the evidence file; term
 |---|---|---|---|---|---|
 | aajayagh | aajayagh/sc203-v23-pareto-original-seals / 144617627 | 2026-11-12T15:15:42.691841+00:00 | RUNNING / 2026-11-12T15:25:16.282867+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-pareto-original-seals / 144618909 | 2026-11-12T15:23:59.475516+00:00 | RUNNING / 2026-11-12T15:25:20.387226+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
-| vientaifjs | vientaifjs/sc203-v23-pareto-original-seals / 144617663 | 2026-11-12T15:15:57.293044+00:00 | COMPLETE / 2026-11-12T15:25:18.857727+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-report-metadata-r1 / 144599164 | 2026-11-12T13:14:45.762126+00:00 | ERROR / 2026-11-12T13:36:56.904905+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v23-fixed-o12 / 144595321 | 2026-11-12T12:50:19.374601+00:00 | RUNNING / 2026-11-12T15:25:10.299463+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v23-fixed-o13 / 144609414 | 2026-11-12T14:18:53.675653+00:00 | RUNNING / 2026-11-12T15:25:13.424255+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
