@@ -9097,3 +9097,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:42:01.354074+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-16-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=131783284800. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T04:42:27.156670+00:00 — RESULT v23/selected reports fgd-f0-render-18-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044148.841065+0000/receipt.json
+
+2026-11-12T04:42:35.860472+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=cementtttt/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T04:42:36.071561+00:00 — RESULT v23/F0 score binding: fgd-f0-score-07-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-07-v23-binding-v2/receipt.json
+
+2026-11-12T04:42:36.527946+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-09-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=725000000, projected free=132438868160. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:42:37.673829+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T04:42:37.683431+00:00 — RESULT v23/selected reports fgd-f0-render-16-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044201.352503+0000/receipt.json
