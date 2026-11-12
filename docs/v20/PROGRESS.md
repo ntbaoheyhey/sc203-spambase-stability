@@ -10699,3 +10699,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:34:42.744433+00:00 — RESULT v23/Pareto report contracts prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-report-contract-preparation-v1/receipt.json. Local dispatcher repair: accepted new identities are conservatively counted active before their first poll; missing latest-status and a corrected local indentation error occurred before any PQ submit. All original identities, intents and scientific recipes preserved.
 
 2026-11-12T08:34:55.128057+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T083356.294716+0000/receipt.json
+
+2026-11-12T08:35:03.250172+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=aajayagh/CPU/GPU=0, active CPU owners=['blend-score-owner-02-v23', 'blend-score-owner-16-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T08:35:09.768198+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T083503.249977+0000/receipt.json
