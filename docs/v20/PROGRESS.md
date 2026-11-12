@@ -10423,3 +10423,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:35:07.615603+00:00 — PRE-STEP v23/selected original reports blend-score-pq-launch-check-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=75000000, projected free=129097402176. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T07:35:14.368332+00:00 — RESULT v23/selected reports blend-score-pq-launch-check-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T073507.615142+0000/receipt.json
+
+2026-11-12T07:39:46.297954+00:00 — STATE HEAD mismatch: prior checkpoint 8f89a007c662e4e0e8eca36ea08773a3345877d6, live e76775b3903c754cbc3e90eb29eda058ab930794; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T073946.297954+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
