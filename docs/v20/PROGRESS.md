@@ -9701,3 +9701,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:46:51.784039+00:00 — RESULT v23/render grouping: jobs=17, unchanged sources=58; evidence=outputs/v16_20261108T162135Z/v23/blend-parallel-render-plan-v2/receipt.json
 
 2026-11-12T05:46:53.037344+00:00 — PRE-STEP v23/original F0 scorer logs: authority=5b/5e/W.6; duplicate check=committed original scorer identities and read-only stream, no metric/submit; accounts=explicit named SC203 scorer owners/CPU/GPU=0. Bounded log reads only; preserve every remote job and score.
+
+2026-11-12T05:47:12.158405+00:00 — RESULT v23/original scorer logs retained; evidence=outputs/v16_20261108T162135Z/v23/score-live-observations/2026-11-12T054653.036966+0000/receipt.json
