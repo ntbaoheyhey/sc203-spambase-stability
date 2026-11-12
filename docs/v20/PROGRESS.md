@@ -9783,3 +9783,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:56:31.860724+00:00 — RESULT R/poll blend-render-06-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T055629.614896+0000/result.json; no retry.
 
 2026-11-12T05:57:39.320670+00:00 — RESULT v23/selected reports dft-f0-score-18-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T055604.816217+0000/receipt.json
+
+2026-11-12T05:57:49.932671+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T05:58:16.766764+00:00 — RESULT v23/F0 wave observation: 13 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T055749.931472+0000/receipt.json
