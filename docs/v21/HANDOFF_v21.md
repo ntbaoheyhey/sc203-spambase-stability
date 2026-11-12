@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T04:43:20.119600+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T04:43:25.756414+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 verify private inputs fgd-f0-score-07-v23
-Exact next action: Submit this unique scorer once only if private input verification passed; preserve sealed Cv and all original owners. Continue distributed F0 rendering and Pareto; no F1/F2 before independent gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7f78019b2f4ac2038105b8f99fca7be480bae5bf`.
+Phase/step: v23 bind original final FGD score partition 16
+Exact next action: Verify private scoring inputs and submit this unique CPU scorer once; distribute remaining renders. Preserve original seals; F0 quality and dependent F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b1fd66c6985bef016060a63ee4de9d0dfdb5f041`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T044320.119600+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 132.893 GB (132892889088 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T044325.756414+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 132.872 GB (132871852032 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 252 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -18,7 +18,7 @@ All 252 tracked job identities and receipt hashes are in the evidence file; term
 | tietietie | tietietie/sc203-v20-dft-f0-render-14-dist-v23-20261110 / 144482777 | 2026-11-11T22:32:30.614806+00:00 | COMPLETE / 2026-11-12T00:50:34.764410+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-dft-f0-render-18-balance-v23-20261110 / 144485767 | 2026-11-11T23:03:40.091838+00:00 | COMPLETE / 2026-11-12T01:19:44.456133+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tnpham1710 | tnpham1710/sc203-v20-dft-f0-render-19-balance-v23-20261110 / 144485839 | 2026-11-11T23:04:20.156056+00:00 | COMPLETE / 2026-11-12T01:19:48.331438+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-dft-f0-score-02-v23-20261110 / 144496233 | 2026-11-12T00:31:53.907936+00:00 | COMPLETE / 2026-11-12T01:43:32.949607+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-dft-f0-score-02-v23-20261110 / 144496233 | 2026-11-12T00:31:53.907936+00:00 | COMPLETE / 2026-11-12T04:43:22.969063+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-dft-f0-score-03-v23-20261110 / 144496353 | 2026-11-12T00:33:11.316191+00:00 | COMPLETE / 2026-11-12T01:32:13.732015+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-dft-f0-score-04-v23-20261110 / 144498416 | 2026-11-12T00:49:51.630485+00:00 | COMPLETE / 2026-11-12T02:20:40.262932+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-dft-f0-score-06-v23-20261110 / 144498935 | 2026-11-12T00:54:32.645924+00:00 | COMPLETE / 2026-11-12T02:20:50.830571+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
