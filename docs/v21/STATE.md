@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T12:04:42.248360+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 bind exact Pareto owner blend-score-pq-owner-11-v23
-Exact next action: Verify the exact private inputs including original metric cache; submit this unique owner once only after access and fresh CPU capacity pass. Preserve active F0 gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `bec0390e8f1e49687a0085b8bd152438c69098fb`.
+Updated UTC: 2026-11-12T12:04:55.020380+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 verify private inputs blend-score-pq-owner-11-certified-r1-v23
+Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ab51b83b77e7793d83522493b97d4f869fa174d9`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T120442.248360+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 98.021 GB (98020790272 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T120455.020380+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 98.019 GB (98018664448 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 364 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
