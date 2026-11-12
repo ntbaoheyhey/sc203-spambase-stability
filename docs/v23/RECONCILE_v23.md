@@ -819,3 +819,19 @@ Phase R, W.1 replay, W.2 cache, W.3 review/contracts, matched CPU F0 training an
 | G-F1, robustness, F2 | NOT STARTED | Original independent stage gates remain binding. |
 
 The aajayagh owner-02 access check was PARKED, so no submission is authorized by that stale STATE next-action line. No amendment is re-recorded. All compute/tests stay on Kaggle.
+
+## 2026-11-12T11:35:56.378463+00:00 — supplied continuation reconciled
+
+| Item | State | Evidence / continuation |
+|---|---|---|
+| Phase R; W.1 replay; W.2 private cache; W.3 research/contracts/profile | DONE | Existing committed receipts retained; Phase R analysis/audit hashes verified. |
+| Matched CPU F0 training, renders and 38 score collections | DONE | Original paired-identity receipt verified; no metric repeated. |
+| Independent F0 gates | IN PROGRESS | Both original jobs RUNNING in the 11:35Z read-only poll. |
+| Frozen Pareto request ownership | DONE | Original joint freeze verified. |
+| Missing-only continuation contracts | DONE | Original Kaggle certificate: 40 tests, zero failures/errors/metric calls. |
+| Two post-metric continuations | IN PROGRESS | Both prepared, not submitted at this reconciliation; exactly one preserved request per parent. |
+| Resumed report audit contracts | IN PROGRESS | Original job COMPLETE; collect its original result next. |
+| Complete Pareto report; G-F1; robustness; F2 | NOT STARTED | Complete support and unchanged independent gates remain required. |
+| W.4-W.6 operations | IN PROGRESS | Kaggle-only compute; Mac metadata/orchestration only. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/resume-reconciliation/2026-11-12T113556.312056+0000/receipt.json`. No amendment re-recorded; no scientific results recalculated.
