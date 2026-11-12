@@ -932,3 +932,17 @@ Evidence: `outputs/v16_20261108T162135Z/v23/certified-active-reentry/2026-11-12T
 | W.4-W.6 operations | IN PROGRESS | Kaggle compute only; Mac metadata/orchestration. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/dispatch-complete-reentry/2026-11-12T123116.064249+0000/receipt.json`. This supersedes the stale statement that the finite dispatcher is active. No amendment repeated.
+
+## 2026-11-12T12:40:30.560784+00:00 — collected certificates and report continuation
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R; W.1 replay; W.2 cache; W.3 review/contracts | DONE | Original committed receipts retained. |
+| Matched CPU F0 training/rendering and 38 scores | DONE | Original pair and score seals retained. |
+| Original independent F0 gates | IN PROGRESS | Both original jobs remain active in latest serialized poll. |
+| Pareto input/seal report contracts | DONE | Original Kaggle certificates PASS 8/8 and 11/11, hashes in receipt. |
+| Complete Pareto metadata/raw-seal audit and report | IN PROGRESS | Unique metadata audit prepared; frozen owners retained. |
+| F1, ablations, robustness, F2 | NOT STARTED / GATED | Unchanged independent scientific prerequisites. |
+| W.4-W.6 operations | IN PROGRESS | Kaggle-only compute, Mac orchestration and small metadata. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/pareto-report-metadata-binding-v1/receipt.json`. No authorization or scientific result repeated.
