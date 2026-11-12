@@ -10521,3 +10521,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:12:04.857043+00:00 — PRE-STEP v23/local observer publication repair: authority=fix-1/5b/W.6; duplicate check=original active identities and retained successful private grant; account=none/GPU=0. Preserve original source bytes, normalize terminal whitespace, finish pending checkpoint, and use the existing first poll for CPU capacity.
 
 2026-11-12T08:12:31.188625+00:00 — PRE-STEP v23/local observer publication repair: authority=fix-1/5b/W.6; duplicate check=original active identities and retained successful private grant; account=none/GPU=0. Preserve original source bytes, normalize terminal whitespace, finish pending checkpoint, and use the existing first poll for CPU capacity.
+
+2026-11-12T08:12:54.985374+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/pareto-binding-publication-repair-v1/grant-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-12T08:13:14.525527+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T081254.985631+0000/result.json
+
+2026-11-12T08:13:16.351812+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/pareto-binding-publication-repair-v1/grant-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
