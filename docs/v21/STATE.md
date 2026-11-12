@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T09:37:01.458466+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 collect selected blend-score-pq-owner-24-v23 reports
+Updated UTC: 2026-11-12T09:37:11.432936+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 collect selected blend-score-pq-owner-26-v23 reports
 Exact next action: Collect terminal original gate/Pareto results; audit original raw seals on Kaggle before the full Pareto report. Preserve unique ownership and keep F1/F2 gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `9974fb450eda67b5e8475342898fe8a1a6fc081a`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `c8ede762e49b622ee1b6a1f09f2f7f9889dcc796`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T093701.458466+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 102.368 GB (102368063488 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T093711.432936+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 102.368 GB (102367858688 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 331 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -15,7 +15,6 @@ All 331 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v20-blend-score-owner-15-v23-20261110 / 144558187 | 2026-11-12T08:29:24.348918+00:00 | ERROR / 2026-11-12T09:35:56.015702+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-blend-score-owner-17-v23-20261110 / 144558310 | 2026-11-12T08:30:18.636450+00:00 | RUNNING / 2026-11-12T09:25:20.871461+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-blend-score-pq-owner-25-v23-20261110 / 144560271 | 2026-11-12T08:43:55.699922+00:00 | ERROR / 2026-11-12T09:35:57.813367+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| cementtttt | cementtttt/sc203-v20-blend-score-pq-owner-26-v23-20261110 / 144560338 | 2026-11-12T08:44:22.913353+00:00 | ERROR / 2026-11-12T09:25:30.501527+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tnpham1710 | tnpham1710/sc203-v20-blend-score-pq-owner-27-v23-20261110 / 144560413 | 2026-11-12T08:44:48.903614+00:00 | RUNNING / 2026-11-12T09:25:32.765002+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-blend-score-pq-owner-32-v23-20261110 / 144560699 | 2026-11-12T08:46:42.238406+00:00 | RUNNING / 2026-11-12T09:25:34.178765+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-blend-score-pq-owner-33-v23-20261110 / 144560779 | 2026-11-12T08:47:07.867272+00:00 | ERROR / 2026-11-12T09:25:36.320928+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
