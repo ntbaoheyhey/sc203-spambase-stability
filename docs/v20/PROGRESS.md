@@ -10077,3 +10077,17 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:36:59.246400+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-12T06:37:16.094717+00:00 — RESULT v23/F0 wave observation: 9 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T063659.245441+0000/receipt.json
+
+2026-11-12T06:37:42.443608+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-06-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=125382911744. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:37:43.919429+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-02-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=125382870784. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:37:45.183466+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-19-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=125382846208. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:37:46.860207+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-07-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=125382956800. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:37:48.260169+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-08-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=125381805824. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:37:52.165690+00:00 — PRE-STEP v23/Pareto first render submission: authority=V change 2/W.6/5b/5e; duplicate check=no intent, identity, result, registry ref or sibling reservation attempt; passing pinned Kaggle contracts and exact private inputs; account=lquangnhtt/CPU/GPU=0, active owners=['blend-render-14-v23', 'blend-render-15-v23']. One SaveKernel only; no metric or endpoint request.
+
+2026-11-12T06:37:59.478651+00:00 — RESULT v23/Pareto original render submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/parallel-first-submissions/2026-11-12T063752.165415+0000/receipt.json
