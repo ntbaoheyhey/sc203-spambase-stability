@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T00:41:07.668385+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 collect selected fgd-f0-render-12-dist-v23 reports
+Updated UTC: 2026-11-12T00:41:56.092499+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 collect selected fgd-f0-render-17-v23 reports
 Exact next action: Bind scoring to complete original rendered partitions and inherited Cv seals; submit unique remaining renders after the first setup succeeds. Collect final FGD training when terminal. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `1ca29cbcac2d68a3a742bda9ccea8401fef2bed3`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `dd47769502e6560c49b22ee049b43b75ab80a52f`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T004107.668385+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 80.693 GB (80693026816 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T004156.092499+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 80.625 GB (80625004544 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 230 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -33,7 +33,6 @@ All 230 tracked job identities and receipt hashes are in the evidence file; term
 | tnpham1710 | tnpham1710/sc203-v20-fgd-f0-render-08-dist-v23-20261110 / 144479100 | 2026-11-11T21:53:03.138384+00:00 | RUNNING / 2026-11-12T00:38:40.625263+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-fgd-f0-render-14-dist-v23-20261110 / 144481213 | 2026-11-11T22:16:30.786090+00:00 | RUNNING / 2026-11-12T00:38:45.868102+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tnpham1710 | tnpham1710/sc203-v20-fgd-f0-render-16-dist-v23-20261110 / 144481382 | 2026-11-11T22:18:08.974627+00:00 | RUNNING / 2026-11-12T00:38:48.755095+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-fgd-f0-render-17-v23-20261110 / 144481597 | 2026-11-11T22:20:41.807069+00:00 | COMPLETE / 2026-11-12T00:38:51.682185+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-fgd-f0-render-18-dist-v23-20261110 / 144483362 | 2026-11-11T22:39:04.141666+00:00 | RUNNING / 2026-11-12T00:38:57.349753+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-f0-render-19-dist-v23-20261110 / 144485928 | 2026-11-11T23:05:04.430749+00:00 | RUNNING / 2026-11-12T00:39:04.253984+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-f0-score-11-v23-20261110 / 144496567 | 2026-11-12T00:33:59.001642+00:00 | RUNNING / 2026-11-12T00:39:16.212335+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
