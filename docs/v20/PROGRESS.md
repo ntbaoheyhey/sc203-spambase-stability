@@ -9205,3 +9205,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:46:31.362724+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=tietietie/GPU=0. No new metric, job, audio download or permission write.
 
 2026-11-12T04:46:36.011990+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T044630.139512+0000/receipt.json
+
+2026-11-12T04:46:38.157254+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T044631.362394+0000/receipt.json
