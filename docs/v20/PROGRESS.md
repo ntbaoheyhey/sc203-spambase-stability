@@ -11833,3 +11833,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:01:23.396158+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=cementtttt/GPU=0. No metric, job, audio download or permission write.
 
 2026-11-12T12:01:28.888455+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T120123.395792+0000/receipt.json
+
+2026-11-12T12:01:36.564490+00:00 — PRE-STEP v23/D-0 certified-owner continuation: authority=D-0/W.6/5b; duplicate check=original frozen ownership, submitted descendants, immutable receipts and active finite dispatcher; account=none/GPU=0. Metadata only; preserve existing submissions, collections and seals.
+
+2026-11-12T12:01:37.194503+00:00 — RESULT v23/D-0 certified-owner continuation: inherited dispatcher and original gates preserved; evidence=outputs/v16_20261108T162135Z/v23/certified-active-reentry/2026-11-12T120136.564077+0000/receipt.json
+
+2026-11-12T12:01:37.867496+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=cementtttt/CPU/GPU=0, active CPU owners=['blend-score-owner-06-certified-r1-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
