@@ -12473,3 +12473,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:49:57.003693+00:00 — RESULT v23/original report log reads retained; evidence=outputs/v16_20261108T162135Z/v23/report-locked-observations/2026-11-12T124907.421632+0000/receipt.json
 
 2026-11-12T12:50:02.656851+00:00 — RESULT v23/finite original Pareto collections retained; evidence=outputs/v16_20261108T162135Z/v23/complete-pareto-collections/2026-11-12T124940.942094+0000/receipt.json
+
+2026-11-12T12:50:16.871399+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=sirvesta128/CPU/GPU=0, active CPU owners=['dft-f0-gate-v23', 'fgd-f0-gate-v23', 'blend-score-owner-10-certified-r1-v23', 'blend-score-owner-11-certified-r1-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T12:50:23.725378+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T125016.871226+0000/receipt.json
