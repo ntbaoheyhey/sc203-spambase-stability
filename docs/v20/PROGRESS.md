@@ -9545,3 +9545,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:13:52.672045+00:00 — PRE-STEP v23/D-0 score closure reconciliation: authority=D-0/W.1-W.6/5b/5e; duplicate check=original 38 scorer identities, committed final checkpoints and active inherited collector; account=none/quota=0 GPU. Metadata only; preserve running jobs, original results, grants and amendments.
 
 2026-11-12T05:13:54.002097+00:00 — RESULT v23/D-0 score closure: all 38 original scorers submitted; preserve inherited controller and pending owners; evidence=outputs/v16_20261108T162135Z/v23/score-closure-reentry/2026-11-12T051352.671533+0000/receipt.json
+
+2026-11-12T05:13:55.412887+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T051349.245185+0000/result.json
