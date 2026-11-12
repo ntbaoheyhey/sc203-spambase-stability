@@ -10925,3 +10925,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:57:25.882801+00:00 — PRE-STEP v23/original Pareto mount probe binding: authority=W.6/5e; duplicate check=two terminal original failures before metric entry and no probe identity; account=lquangnhtt/CPU/GPU=0. Bind one standard-library-only remote probe of original metadata and wheel bytes; no local test, scoring or recovery.
 
 2026-11-12T08:57:25.889187+00:00 — RESULT v23/read-only Pareto mount probe prepared; original failures retained; evidence=outputs/v16_20261108T162135Z/v23/pareto-mount-diagnosis-v1/receipt.json
+
+2026-11-12T08:57:41.749843+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T085613.613219+0000/receipt.json
