@@ -9307,3 +9307,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:53:05.309324+00:00 — PRE-STEP v23/selected original reports dft-f0-score-11-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=550000000, projected free=129874238080. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T04:54:28.419349+00:00 — RESULT v23/selected reports dft-f0-score-11-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T045305.308869+0000/receipt.json
+
+2026-11-12T04:54:36.718027+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T04:55:09.503122+00:00 — RESULT v23/F0 wave observation: 15 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T045436.717287+0000/receipt.json
