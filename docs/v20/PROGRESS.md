@@ -9919,3 +9919,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:17:41.645219+00:00 — PRE-STEP v23/reached owner observation: authority=5b/5e/W.6; duplicate check=original registry and terminal receipts; approved SC203 accounts, read-only/GPU=0. Include gates and reserved renders; no submit, download or scientific call.
 
 2026-11-12T06:18:10.556443+00:00 — RESULT v23/reached owner observation: 13 original owners; evidence=outputs/v16_20261108T162135Z/v23/reached-owner-polls/2026-11-12T061741.644567+0000/receipt.json
+
+2026-11-12T06:18:35.620984+00:00 — PRE-STEP v23/D-0 verified continuation: authority=D-0/W.6/5b/5e; duplicate check=original scorer, render and reservation identities, persisted gate folders and active original controller; account=none/GPU=0. Metadata only; preserve completed work and all original owners.
+
+2026-11-12T06:18:35.943412+00:00 — RESULT v23/D-0 continuation: collections={'FGD': 10, 'DFT': 19}, submitted renders=8; evidence=outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T061835.620481+0000/receipt.json
