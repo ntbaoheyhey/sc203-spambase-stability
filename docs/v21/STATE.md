@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T14:05:05.876594+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 collect original final report blend-plan-f0-seals-06-pcm16-v23
-Exact next action: Complete original seal exports and metadata audit; preserve active F0 gates and Pareto scorers. Bind complete raw-seal union and report on Kaggle only after all owners finish.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `37e1a4f2604e29e5fdd0824bc84dc58f4e10e628`.
+Updated UTC: 2026-11-12T14:05:13.115279+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 submit unique Pareto contract or plan
+Exact next action: Collect original F0 gates and Pareto contracts; freeze complete request ownership on Kaggle before new PQ or blend scoring. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `9be8e9d6c0a3a9377883f668cdcecdb2f964d211`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T140505.876594+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 82.219 GB (82218971136 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T140513.115279+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 82.217 GB (82216923136 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 405 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
