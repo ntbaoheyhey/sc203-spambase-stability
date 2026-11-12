@@ -11289,3 +11289,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:11:39.964552+00:00 — RESULT v23/exact-launch preparation publication resumed; no inventory, packing, tests or metric repeated; evidence=outputs/v16_20261108T162135Z/v23/exact-launch-compact-v1/receipt.json
 
 2026-11-12T10:12:37.817666+00:00 — RESULT v23/local publication repair: preserved original unsubmitted script in exact-launch-compact-v1/formatting-repair.json and removed only a trailing blank line. No remote or scientific work repeated; original rejection evidence unchanged.
+
+2026-11-12T10:13:17.090103+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T10:13:24.720464+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T101317.089586+0000/receipt.json
