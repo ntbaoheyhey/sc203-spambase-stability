@@ -8913,3 +8913,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:28:49.100157+00:00 — PRE-STEP v23/status-only monitor continuation: authority=section 5/5b/5e; duplicate check=prior PID absent, no live watcher, free singleton and no STOP; account=none/GPU=0. Restart unchanged monitor with scientific auto-launch disabled; manual polls remain <=9 minutes; no external process signalled.
 
 2026-11-12T04:28:52.106850+00:00 — RESULT v23/status-only monitor resumed; evidence=outputs/v16_20261108T162135Z/v23/status-monitor-resume/2026-11-12T042849.099659+0000/receipt.json
+
+2026-11-12T04:29:20.892434+00:00 — RESULT v23/selected reports dft-f0-score-05-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T042746.321544+0000/receipt.json
+
+2026-11-12T04:29:21.021666+00:00 — STATE HEAD mismatch: prior checkpoint 6888c890587cb17def8be24e0b8da411ed372d2c, live daa5166dc3c260895cb33cb7bf25ae556c42994b; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T042921.021666+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
