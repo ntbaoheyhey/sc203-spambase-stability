@@ -1,0 +1,2337 @@
+{
+  "status": "COMPLETE_F0_ORACLE_RENDER_PENDING_SCORE",
+  "rows": [
+    {
+      "sample_id": "1128528_deg1",
+      "source_id": "1128528",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "stereo"
+      ],
+      "prompt": "Widen the stereo image.",
+      "pairing": {
+        "sample_id": "1128528_deg1",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "6fe0e76a33558241016dd848ad2ab5ecf714b70ce8d0f2c9e6371a6f1887a6db",
+        "shared_perturbed_latent_sha256": "06e0c4fdf4fb6d4b2ae26fd4e7f84d60a85f0609f31c5c2b328c45a1a05e29aa",
+        "latent_noise_sha256": "78bf7941407f734bdecf07d85a3134a77a0623aeac30bfeda7862478ae9f508e",
+        "input_sha256": "b75c67ad5d53da3e1555e9203644c2c90c15526158d4151e0587d9404e098569",
+        "clean_condition_sha256": "4a428aecfc40909fce961f1fb3ea4f86afe04f1d8053ab4684791d083eda0a8e",
+        "noise_condition_sha256": "f67fb7030e1682e0efc47553d0bfdbbe2d199ee06c632a8a1b0b4c54b2049e02",
+        "input_rms": 0.22437163926343287,
+        "noise_condition_rms": 0.2243716391605095,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "463202f907e7aa5ecffca3d9420ce8d971b6766c262ce2013ff3eafabe715292",
+        "prompt": "Widen the stereo image.",
+        "rendered_hashes": {
+          "oracle": "03bbdae79d984feae650bdd1c8b8b8bf6b965e30bd2b5d74298ced9cfbd75819",
+          "clean_condition": "12beaa0825b1252a64c8d3d49fe8ea36076f966022c36f3301b520860399e637",
+          "noise_condition": "5c7bd169d79a1bb5d86aa3e8be0ae3eacb7ceb40af9dab1fd3eca920009bb1f7"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1128528_deg1/oracle.wav",
+          "sha256": "fcaddc71bbf69547d64d1ef251dff31b585aaf3787822d2f2b99351618cf98d2",
+          "pre_export_array_sha256": "03bbdae79d984feae650bdd1c8b8b8bf6b965e30bd2b5d74298ced9cfbd75819",
+          "clipped_samples": 162,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1128528_deg1/clean_condition.wav",
+          "sha256": "8ce3998086e6343e3aa1192c3093884747bbaa9bc4573235072ae5d81eac8681",
+          "pre_export_array_sha256": "12beaa0825b1252a64c8d3d49fe8ea36076f966022c36f3301b520860399e637",
+          "clipped_samples": 162,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1128528_deg1/noise_condition.wav",
+          "sha256": "1c02a5ce4930220c933ec6ac87bd34c587d613251f0674616acdaa11c3a73531",
+          "pre_export_array_sha256": "5c7bd169d79a1bb5d86aa3e8be0ae3eacb7ceb40af9dab1fd3eca920009bb1f7",
+          "clipped_samples": 162,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "6f7f71987e661e6bf2c55faf1576055a5530282830866390830067f9353e361a",
+      "clean_path": "1128528_deg1/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1128528_deg2",
+      "source_id": "1128528",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "xband"
+      ],
+      "prompt": "Even out the EQ.",
+      "pairing": {
+        "sample_id": "1128528_deg2",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "6fe0e76a33558241016dd848ad2ab5ecf714b70ce8d0f2c9e6371a6f1887a6db",
+        "shared_perturbed_latent_sha256": "37656d6dccd1deb2cd18f2c6961dc52e5cfb26eb7eef736157f50202de48d2f2",
+        "latent_noise_sha256": "df303fe4b85b73d189498c81f4eedf2029a81ac309874705d181fc7a2ed319c6",
+        "input_sha256": "c4f9f36e7769601d937979293e1f903e665d6c4adc120bb8f533bcc3b3fd0c79",
+        "clean_condition_sha256": "4a428aecfc40909fce961f1fb3ea4f86afe04f1d8053ab4684791d083eda0a8e",
+        "noise_condition_sha256": "425b9290ddc9e369367fd9ee3e80a213ae45a442de1284cfdb11fe35cba6cdda",
+        "input_rms": 0.1470311216021982,
+        "noise_condition_rms": 0.1470311220538256,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "4250cadd4c282eabb2149a9926b60a6ebd22e2446e1e20db823d33694e4d849c",
+        "prompt": "Even out the EQ.",
+        "rendered_hashes": {
+          "oracle": "6e9e23b275ed1bd2c795723bac26af1669c5ba786d7e030d198286f0e2343a80",
+          "clean_condition": "27e6de42366ef2dafe6f396054a2ec3a23d1bca00852cdb2bde885fd8fc44b57",
+          "noise_condition": "5ae11e273a86ae0c04d42796c6c7c53d652da14ec2a86d1761c8630c22b6d0d5"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1128528_deg2/oracle.wav",
+          "sha256": "6af3c3a016cebed2a50d9e4dd68a8521856165d8d70ed3e05070c9770eb50152",
+          "pre_export_array_sha256": "6e9e23b275ed1bd2c795723bac26af1669c5ba786d7e030d198286f0e2343a80",
+          "clipped_samples": 109,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1128528_deg2/clean_condition.wav",
+          "sha256": "db6171dcc03d0122d45d00b1fde2d31c108ef1cf84555d59449a87d4c02111db",
+          "pre_export_array_sha256": "27e6de42366ef2dafe6f396054a2ec3a23d1bca00852cdb2bde885fd8fc44b57",
+          "clipped_samples": 109,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1128528_deg2/noise_condition.wav",
+          "sha256": "0e27ea6f27ba5c9430c856834ed323f1b8c5952e2b554b02288a1635845be810",
+          "pre_export_array_sha256": "5ae11e273a86ae0c04d42796c6c7c53d652da14ec2a86d1761c8630c22b6d0d5",
+          "clipped_samples": 109,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "6f7f71987e661e6bf2c55faf1576055a5530282830866390830067f9353e361a",
+      "clean_path": "1128528_deg2/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1128528_deg3",
+      "source_id": "1128528",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "xband"
+      ],
+      "prompt": "Balance the tonal spectrum of the audio.",
+      "pairing": {
+        "sample_id": "1128528_deg3",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "6fe0e76a33558241016dd848ad2ab5ecf714b70ce8d0f2c9e6371a6f1887a6db",
+        "shared_perturbed_latent_sha256": "2b1cd65e80d825070b248ed347bf5e3968186b9b25ca033db7f461f03d0cbdcd",
+        "latent_noise_sha256": "b64eddaf5e2f8d0362e3846046313fcda2294550d6e9f93c4f7df23bab715c41",
+        "input_sha256": "4eb1bb8b3c06c3535aca26e8d2ccfa35cb4fc6b50949f87f4b7af446ad453c76",
+        "clean_condition_sha256": "4a428aecfc40909fce961f1fb3ea4f86afe04f1d8053ab4684791d083eda0a8e",
+        "noise_condition_sha256": "dc784950bbb97ff32c5825251298d50f377a1b648590b638975d7f5d0e860f63",
+        "input_rms": 0.07256477813595745,
+        "noise_condition_rms": 0.07256478074115502,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "399dd8c17585019baae26f9f5e38de5771c19799dd21904e86ee05c7ace1fc5a",
+        "prompt": "Balance the tonal spectrum of the audio.",
+        "rendered_hashes": {
+          "oracle": "b0093947e49f3811965bf48fc4bb4b7356d1b5c038417028f020189362587108",
+          "clean_condition": "80c0cc9be8b936a8e9a37d83f3a4ff68a271f67ee6e12441ca4571c1bed86a45",
+          "noise_condition": "0031bcd1c2c0dae33b595505a5e3fb0768a4b78f6cd63c7e8dac6c75dee9dba6"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1128528_deg3/oracle.wav",
+          "sha256": "f338b62d64d4cb4ed228dfc933dc427f68b7194ed4ee327e5faa3d2a42e749b6",
+          "pre_export_array_sha256": "b0093947e49f3811965bf48fc4bb4b7356d1b5c038417028f020189362587108",
+          "clipped_samples": 87,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1128528_deg3/clean_condition.wav",
+          "sha256": "dcbfff26a173796a79cf483e928e7eab098fded538fb98476346a1a69376a9c3",
+          "pre_export_array_sha256": "80c0cc9be8b936a8e9a37d83f3a4ff68a271f67ee6e12441ca4571c1bed86a45",
+          "clipped_samples": 87,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1128528_deg3/noise_condition.wav",
+          "sha256": "723bc715122786616184db54f0478fd35367aeb35fbb5a36d7f06a9753653544",
+          "pre_export_array_sha256": "0031bcd1c2c0dae33b595505a5e3fb0768a4b78f6cd63c7e8dac6c75dee9dba6",
+          "clipped_samples": 87,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "6f7f71987e661e6bf2c55faf1576055a5530282830866390830067f9353e361a",
+      "clean_path": "1128528_deg3/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1128528_deg4",
+      "source_id": "1128528",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "vocal"
+      ],
+      "prompt": "Emphasize the vocals by raising the level of the mid frequencies specific for vocals.",
+      "pairing": {
+        "sample_id": "1128528_deg4",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "6fe0e76a33558241016dd848ad2ab5ecf714b70ce8d0f2c9e6371a6f1887a6db",
+        "shared_perturbed_latent_sha256": "1bb0a20efaa2ff7670d64d7da030c1191f5da5eeeece26af1660ebbe5af9c348",
+        "latent_noise_sha256": "83134fa9ea61f88a1ae1fcce1e50175374f7ad702b2363094b08fe8d5ee930d0",
+        "input_sha256": "fd1a0c645121c7442209cfd0c2ac0f2fcaca2b71f5e6c2a5308a133e22d904f2",
+        "clean_condition_sha256": "4a428aecfc40909fce961f1fb3ea4f86afe04f1d8053ab4684791d083eda0a8e",
+        "noise_condition_sha256": "e1c50a04e798994150765bcbbbc9b94fbdc27db9022e4640cc5f745132db89b7",
+        "input_rms": 0.17934660587674686,
+        "noise_condition_rms": 0.17934660631782767,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "80ead5aa0485b555961c307ffd5924a898a1a09f527da5ac26dadcc759390b78",
+        "prompt": "Emphasize the vocals by raising the level of the mid frequencies specific for vocals.",
+        "rendered_hashes": {
+          "oracle": "aa9edb5670cb65e92b4d3d29727655f99c4be25e057a72a8d1d88f5713dddc1e",
+          "clean_condition": "230f4e3e24af3917b7010cc64cd02f072ccbfc84648cd41649dd914b42db1816",
+          "noise_condition": "699b8b78034da23fcf4a178d27779526b1ed0c41c0195b5e50ee25ef546d7988"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1128528_deg4/oracle.wav",
+          "sha256": "54183de7e9c6b5e54408bce0ece88262fcae0a342788cfa88d47aede86690088",
+          "pre_export_array_sha256": "aa9edb5670cb65e92b4d3d29727655f99c4be25e057a72a8d1d88f5713dddc1e",
+          "clipped_samples": 100,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1128528_deg4/clean_condition.wav",
+          "sha256": "55c5a9352d4d62dc49525e42359864a10eb28224c894cf009587938a42b2c190",
+          "pre_export_array_sha256": "230f4e3e24af3917b7010cc64cd02f072ccbfc84648cd41649dd914b42db1816",
+          "clipped_samples": 100,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1128528_deg4/noise_condition.wav",
+          "sha256": "bd5cebca4f51dcdefc730a22154cf3c81573f2a0733c300dcc3eec1e25d6997d",
+          "pre_export_array_sha256": "699b8b78034da23fcf4a178d27779526b1ed0c41c0195b5e50ee25ef546d7988",
+          "clipped_samples": 99,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "6f7f71987e661e6bf2c55faf1576055a5530282830866390830067f9353e361a",
+      "clean_path": "1128528_deg4/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1128528_deg5",
+      "source_id": "1128528",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "bright",
+        "clip"
+      ],
+      "prompt": "Give the mix more shine and sparkle. This audio is clipping, can you please remove it?",
+      "pairing": {
+        "sample_id": "1128528_deg5",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "6fe0e76a33558241016dd848ad2ab5ecf714b70ce8d0f2c9e6371a6f1887a6db",
+        "shared_perturbed_latent_sha256": "7f8b5385ac42cbf7ace0cc10d721714359aa72ec03fde7776462ef2542a1ff77",
+        "latent_noise_sha256": "94688ec9feee024bad784ccf170d7fdf2de8e007b2f1d0c5057094e2749b6828",
+        "input_sha256": "b004a18e7e6e9e1fddb46be68e00ad103625988cdb068b4f7b7a920454f6ab1b",
+        "clean_condition_sha256": "4a428aecfc40909fce961f1fb3ea4f86afe04f1d8053ab4684791d083eda0a8e",
+        "noise_condition_sha256": "c91370d19e79857c1867ad0ac91967a16fbe9f2aa0e74d532853a11a2827e405",
+        "input_rms": 0.7773047804184556,
+        "noise_condition_rms": 0.7773047560087736,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "a4f1b0346e2abb4fd2692fe33c9f3767f5dba9f96d722bf9cce0253852b5be43",
+        "prompt": "Give the mix more shine and sparkle. This audio is clipping, can you please remove it?",
+        "rendered_hashes": {
+          "oracle": "75ac3787132a32159c7b5b42b4fb2da4cc67dee11b9096ee231eabb9ce83c033",
+          "clean_condition": "84ad54dbc5d2635b97fe8e63d5e50bf2d05e0a17227ac745c7b04d7f495351ac",
+          "noise_condition": "2a36b173395b6fd9975058e0c902451917207363b06d54a1c6c2a9d4065012af"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1128528_deg5/oracle.wav",
+          "sha256": "206b9b6b785aea84b4a2b13fbbe760203017ef5f2cc139d14f7f1829af1444ee",
+          "pre_export_array_sha256": "75ac3787132a32159c7b5b42b4fb2da4cc67dee11b9096ee231eabb9ce83c033",
+          "clipped_samples": 67,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1128528_deg5/clean_condition.wav",
+          "sha256": "e6a64a8639bc1b3aa5b3dd84655c07be35b7cddb511bd8a22d4b99e1a6353484",
+          "pre_export_array_sha256": "84ad54dbc5d2635b97fe8e63d5e50bf2d05e0a17227ac745c7b04d7f495351ac",
+          "clipped_samples": 67,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1128528_deg5/noise_condition.wav",
+          "sha256": "59a63d8bfe21dc4050f43d274a31840a21673e65ebb572fff22a38b405c444a9",
+          "pre_export_array_sha256": "2a36b173395b6fd9975058e0c902451917207363b06d54a1c6c2a9d4065012af",
+          "clipped_samples": 66,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "6f7f71987e661e6bf2c55faf1576055a5530282830866390830067f9353e361a",
+      "clean_path": "1128528_deg5/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1128528_deg6",
+      "source_id": "1128528",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "real",
+        "xband"
+      ],
+      "prompt": "Please, reduce the strong echo in this song. Correct the unnatural frequency emphasis.",
+      "pairing": {
+        "sample_id": "1128528_deg6",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "6fe0e76a33558241016dd848ad2ab5ecf714b70ce8d0f2c9e6371a6f1887a6db",
+        "shared_perturbed_latent_sha256": "3f895d93212abd4145c13a0f3b49876e4708af14c3bf153def1d177e32bdd98d",
+        "latent_noise_sha256": "f94fa369d2878ae3f669e1cae3d160e4f8dec2ab53dc72eb1772ff964003bed7",
+        "input_sha256": "f46dcf1397c116fbb4128e079afef3d4e7aad37f4d85c27b9eb3bd98001da74c",
+        "clean_condition_sha256": "4a428aecfc40909fce961f1fb3ea4f86afe04f1d8053ab4684791d083eda0a8e",
+        "noise_condition_sha256": "4e8bb1d53b5492b26c91e38ad2489f508e5856d98013f77bc68df67a6f6313d8",
+        "input_rms": 0.1542786718154248,
+        "noise_condition_rms": 0.15427866686136452,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "4fcde016d9c0a158899db50a6dfb311a38775fdc3f0eb1671e153af3b7d2fe1e",
+        "prompt": "Please, reduce the strong echo in this song. Correct the unnatural frequency emphasis.",
+        "rendered_hashes": {
+          "oracle": "fb991db021d4d0065c60a35d3bb3e9a254051a96b56c0b8aff74c7cea09e9b32",
+          "clean_condition": "86929398bbd00289d804f9c7a3f9a35a1257482c9dc660afdeeb4318e74b2b5e",
+          "noise_condition": "2e903e43edd61862acc8266a7693ef5c2f0b13a4751772c425441bc6fb6543ab"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1128528_deg6/oracle.wav",
+          "sha256": "c35a974335a952e120245c5565163f54e69e603d593f5ee4fc7c43f240b98628",
+          "pre_export_array_sha256": "fb991db021d4d0065c60a35d3bb3e9a254051a96b56c0b8aff74c7cea09e9b32",
+          "clipped_samples": 110,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1128528_deg6/clean_condition.wav",
+          "sha256": "2545ed706198c7c36084648f4007aeff5796f9080da48a8ab3f88c14774cdec9",
+          "pre_export_array_sha256": "86929398bbd00289d804f9c7a3f9a35a1257482c9dc660afdeeb4318e74b2b5e",
+          "clipped_samples": 110,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1128528_deg6/noise_condition.wav",
+          "sha256": "4e06343897b87990f2a48637a4f795def50e34004dad7c393f7cd86739c154ab",
+          "pre_export_array_sha256": "2e903e43edd61862acc8266a7693ef5c2f0b13a4751772c425441bc6fb6543ab",
+          "clipped_samples": 110,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "6f7f71987e661e6bf2c55faf1576055a5530282830866390830067f9353e361a",
+      "clean_path": "1128528_deg6/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1128528_deg7",
+      "source_id": "1128528",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "real",
+        "dark",
+        "clip"
+      ],
+      "prompt": "Please, reduce the strong echo in this song. Reduce the clipping and reconstruct the lost audio, please. Soften the harshness with a warmer tone.",
+      "pairing": {
+        "sample_id": "1128528_deg7",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "6fe0e76a33558241016dd848ad2ab5ecf714b70ce8d0f2c9e6371a6f1887a6db",
+        "shared_perturbed_latent_sha256": "92153e06791436820d43e78524cb27b7f4ae4fd94fc81a28f31780f24e8c672a",
+        "latent_noise_sha256": "dd62a6f8d4b533696d6f6ce7d3c6858b142a273b30f3a6e8cf3c097c3d51f158",
+        "input_sha256": "bebe5bfa50e005ef39be8584b5fe4965c34e6cb4d3b69b6381539bbc34e88dc0",
+        "clean_condition_sha256": "4a428aecfc40909fce961f1fb3ea4f86afe04f1d8053ab4684791d083eda0a8e",
+        "noise_condition_sha256": "fe8658a1a9491634d1391fe25d37cf9518d10954138bce66abaf2990372ab043",
+        "input_rms": 0.5618169684067804,
+        "noise_condition_rms": 0.5618169896163789,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "0fa84f9b94261b26360bc9739cdf5c491ebfc82c109a9cde0ac9cc5bd76bab0f",
+        "prompt": "Please, reduce the strong echo in this song. Reduce the clipping and reconstruct the lost audio, please. Soften the harshness with a warmer tone.",
+        "rendered_hashes": {
+          "oracle": "78b54a498d6ac75a5647a82688af26339e5e4a2a3f9dc46d46af50e0a75fb0a8",
+          "clean_condition": "7e8a164e0e0304dbad9def2212f481f126a2f85f5adf799799c8d4fc64ddc795",
+          "noise_condition": "bfc7fd727c1e1379e680acbe038a5b72137e7f620d8d2c8b377d622aae75f4d5"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1128528_deg7/oracle.wav",
+          "sha256": "fd3d4522e1a9e6170b2ae064b5f64a838449dea53826209c74ea075f23305d60",
+          "pre_export_array_sha256": "78b54a498d6ac75a5647a82688af26339e5e4a2a3f9dc46d46af50e0a75fb0a8",
+          "clipped_samples": 161,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1128528_deg7/clean_condition.wav",
+          "sha256": "5aa3ba845595045fd2255fa2e8bd2db659c3ac52093cacf3f3b4a36c6c810adb",
+          "pre_export_array_sha256": "7e8a164e0e0304dbad9def2212f481f126a2f85f5adf799799c8d4fc64ddc795",
+          "clipped_samples": 161,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1128528_deg7/noise_condition.wav",
+          "sha256": "1be09a622346ea126c6a88fa16f0e7531e15cec4fe883d50872a99987c2c4243",
+          "pre_export_array_sha256": "bfc7fd727c1e1379e680acbe038a5b72137e7f620d8d2c8b377d622aae75f4d5",
+          "clipped_samples": 161,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "6f7f71987e661e6bf2c55faf1576055a5530282830866390830067f9353e361a",
+      "clean_path": "1128528_deg7/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1451397_deg1",
+      "source_id": "1451397",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "comp"
+      ],
+      "prompt": "Let the audio breathe more and improve the dynamics.",
+      "pairing": {
+        "sample_id": "1451397_deg1",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "b3096ce404ab5e58a74c7c516243b690aa35cf9fe4d49e7e4c9a0a101a7270c2",
+        "shared_perturbed_latent_sha256": "f299404f39e0226a5da24e899ddb120ab42e051780679ce1ee024bbaad49f9e3",
+        "latent_noise_sha256": "032eeae1a2b99c764569df4ef9c30c51eea4c1781efb0caad979b5f2def0dab9",
+        "input_sha256": "0948ea1aeb9327bd3e687ad4c2dedf920917896a0b9df9fd28c3daa5b408fb1c",
+        "clean_condition_sha256": "33249e77f1e9b53bcb0c4d0f5f254403c1327fb8315cd4f8bec2cb9174834f25",
+        "noise_condition_sha256": "f4da1fff25076a82bd6c9fe81dd112af40b62a6859b6a90e0f4df1bf906acded",
+        "input_rms": 0.03326372374309734,
+        "noise_condition_rms": 0.033263722638765994,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "2e215e12a274346f3d383caf254232bf1f91d4b89f12b1ba56a0d85a22e173db",
+        "prompt": "Let the audio breathe more and improve the dynamics.",
+        "rendered_hashes": {
+          "oracle": "3766e4e2325f78b95b9750b550d730374a51e523769adb0d6cc6a0e9492d83d3",
+          "clean_condition": "595444d88da29183656805038626e195ac93a2821c11635844aa44651a606b01",
+          "noise_condition": "23886c67fe89ff4011cfb505fcec455f7aa0505961b28ac4d4dcdcf83a9ae7fa"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1451397_deg1/oracle.wav",
+          "sha256": "ea505feac4d0bc61cb3163f87c52df616ca532c53714512db3f941b59a536290",
+          "pre_export_array_sha256": "3766e4e2325f78b95b9750b550d730374a51e523769adb0d6cc6a0e9492d83d3",
+          "clipped_samples": 162,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1451397_deg1/clean_condition.wav",
+          "sha256": "a77f7fcc624e2cd6e3f1eeb532cd69aa2d1ba753ab0f01d56b58fad1a22aa57f",
+          "pre_export_array_sha256": "595444d88da29183656805038626e195ac93a2821c11635844aa44651a606b01",
+          "clipped_samples": 163,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1451397_deg1/noise_condition.wav",
+          "sha256": "aa3c9b8bb93227937f53d69f2dda5e2879539486be71b5bd6740cc1c2587e2e1",
+          "pre_export_array_sha256": "23886c67fe89ff4011cfb505fcec455f7aa0505961b28ac4d4dcdcf83a9ae7fa",
+          "clipped_samples": 162,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "409b78af2b4008275e44c546044667b547d1c550205fade9d933c3702612f0da",
+      "clean_path": "1451397_deg1/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1451397_deg2",
+      "source_id": "1451397",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "stereo"
+      ],
+      "prompt": "Make it sound spacious!",
+      "pairing": {
+        "sample_id": "1451397_deg2",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "b3096ce404ab5e58a74c7c516243b690aa35cf9fe4d49e7e4c9a0a101a7270c2",
+        "shared_perturbed_latent_sha256": "fe6f6591f74b441f7a267a858134021fbb53db418805a7c9a473603b02e66c18",
+        "latent_noise_sha256": "eeb63c279e88af02ae46670690ccc5bfc9b87380753048264f72fd58aabe68a1",
+        "input_sha256": "6d68ea426f7a43b4edac0a0ae3fdab535c2723759aca39db73d1f17c3236aa1a",
+        "clean_condition_sha256": "33249e77f1e9b53bcb0c4d0f5f254403c1327fb8315cd4f8bec2cb9174834f25",
+        "noise_condition_sha256": "87c84daa43ef63ddd815a5890ac0d56d7dda632df53ab5ed76078bbd55c32aaa",
+        "input_rms": 0.19700598573137237,
+        "noise_condition_rms": 0.19700598685918225,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "a8bc1923ace359a5fbfa33d6bf5891d729cf667128465955eea88ddd6dba5be1",
+        "prompt": "Make it sound spacious!",
+        "rendered_hashes": {
+          "oracle": "7c49c75198c91d148054e5a7270e3b95bfc17fde419f24132c56f075a9463829",
+          "clean_condition": "1e872d21ad60f63f6336a3a8f7bc94ac80e449a6d7b4baa018f9bbc1d5b74e81",
+          "noise_condition": "7a16b35ce87003041d72184b65559742e92ab28c05a7e213fb8c2dc297026fb1"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1451397_deg2/oracle.wav",
+          "sha256": "faf19e019ced02dbcbebce45302a8a924f29ddcddba7a9b8b7a637438e9d450f",
+          "pre_export_array_sha256": "7c49c75198c91d148054e5a7270e3b95bfc17fde419f24132c56f075a9463829",
+          "clipped_samples": 170,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1451397_deg2/clean_condition.wav",
+          "sha256": "9e0993c79df2c2a24069ba509197070ff02930c1bf740c8066586f289b4998e7",
+          "pre_export_array_sha256": "1e872d21ad60f63f6336a3a8f7bc94ac80e449a6d7b4baa018f9bbc1d5b74e81",
+          "clipped_samples": 170,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1451397_deg2/noise_condition.wav",
+          "sha256": "064574b6958e10e8be20fdefdde3301be6b55558f874a4b14c60bcbbce6971aa",
+          "pre_export_array_sha256": "7a16b35ce87003041d72184b65559742e92ab28c05a7e213fb8c2dc297026fb1",
+          "clipped_samples": 170,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "409b78af2b4008275e44c546044667b547d1c550205fade9d933c3702612f0da",
+      "clean_path": "1451397_deg2/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1451397_deg3",
+      "source_id": "1451397",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "xband"
+      ],
+      "prompt": "Even out the EQ.",
+      "pairing": {
+        "sample_id": "1451397_deg3",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "b3096ce404ab5e58a74c7c516243b690aa35cf9fe4d49e7e4c9a0a101a7270c2",
+        "shared_perturbed_latent_sha256": "774148ea15adff19a1c33d507bb9c0e8a555b9f7634aa68443c977f38055cf4d",
+        "latent_noise_sha256": "c29205063c78d5ce9127e58e40cf71ca169a8dd1b3b9c6d95f11b325b46e8579",
+        "input_sha256": "3207a5edb391b1298a22e83b89388146246f415d0ada5b335c71a990ddc48b37",
+        "clean_condition_sha256": "33249e77f1e9b53bcb0c4d0f5f254403c1327fb8315cd4f8bec2cb9174834f25",
+        "noise_condition_sha256": "13d13404a166295367c4d692f1c3e0b5488a78fb2dd6203a6d7ca5714e74325b",
+        "input_rms": 0.13703496122414227,
+        "noise_condition_rms": 0.13703495961619347,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "19ac44e67ba71798270ff44d01dd2636fa7d6ca8459dc33ce06ccf7c01ca11ec",
+        "prompt": "Even out the EQ.",
+        "rendered_hashes": {
+          "oracle": "19738efa05f042efa52610be49f7fe8b23ffb9824272c5bdbe8382bff2bf9bc5",
+          "clean_condition": "8d4ab99d8d71086e22443300a602d4c5730a4772ed47ae3386acc23c0322c2b0",
+          "noise_condition": "2e5204c2f26b1fbf4abcea67d649cc50244ef942c1a4428980a26be870a5b165"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1451397_deg3/oracle.wav",
+          "sha256": "d994750761b12c8c9c1b1942cae008313d3af7cb805ee7bb48e4a090451f5290",
+          "pre_export_array_sha256": "19738efa05f042efa52610be49f7fe8b23ffb9824272c5bdbe8382bff2bf9bc5",
+          "clipped_samples": 242,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1451397_deg3/clean_condition.wav",
+          "sha256": "a51eda9e34132502a43c04cedfd4e64b726fc3d8a2d000a07fa7163439542302",
+          "pre_export_array_sha256": "8d4ab99d8d71086e22443300a602d4c5730a4772ed47ae3386acc23c0322c2b0",
+          "clipped_samples": 243,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1451397_deg3/noise_condition.wav",
+          "sha256": "889078d2b5eb1582eac0ad2576f9275ceb9a7ca3055cf6c24828c4341dd2f092",
+          "pre_export_array_sha256": "2e5204c2f26b1fbf4abcea67d649cc50244ef942c1a4428980a26be870a5b165",
+          "clipped_samples": 242,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "409b78af2b4008275e44c546044667b547d1c550205fade9d933c3702612f0da",
+      "clean_path": "1451397_deg3/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1451397_deg4",
+      "source_id": "1451397",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "real"
+      ],
+      "prompt": "Reduce the roominess or echo.",
+      "pairing": {
+        "sample_id": "1451397_deg4",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "b3096ce404ab5e58a74c7c516243b690aa35cf9fe4d49e7e4c9a0a101a7270c2",
+        "shared_perturbed_latent_sha256": "e7b8f056a66c1c8817ffba2e375282d8972f882ef167599a2b59387f19abee55",
+        "latent_noise_sha256": "ed6139457d46b0312d87530b2435a3e7bbe27eea8b8a35912e4771c53609453a",
+        "input_sha256": "dabf681ab1d6451eaa96e74aeb1dddb977e8f43ad6c2940a6ba3aea14320e667",
+        "clean_condition_sha256": "33249e77f1e9b53bcb0c4d0f5f254403c1327fb8315cd4f8bec2cb9174834f25",
+        "noise_condition_sha256": "be554750efed2ada663ea328bdac227d4021335cd09338725028969e41b65645",
+        "input_rms": 0.7033406512738668,
+        "noise_condition_rms": 0.7033406392048204,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "b7bdc35f736ec67efb571f254d473db9753c35ef13e9d90b22f3fd12a3996499",
+        "prompt": "Reduce the roominess or echo.",
+        "rendered_hashes": {
+          "oracle": "22383e32a2caa8e0f05bc93948e38ad77a748472dd28ca8f40ce88cd2f6d3922",
+          "clean_condition": "9f2be5a97b2b4ab29650e23d622fba793c6a3da6b7780711cb9ef4474ba58257",
+          "noise_condition": "ee21cbcfb874c7048305e53721d55d8c403054a0191dcd88b2d4ee9095d8ff04"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1451397_deg4/oracle.wav",
+          "sha256": "cda711f6940b10b1c472b32500b0446a2a11c1fb06152f95240bc8034c55f798",
+          "pre_export_array_sha256": "22383e32a2caa8e0f05bc93948e38ad77a748472dd28ca8f40ce88cd2f6d3922",
+          "clipped_samples": 276,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1451397_deg4/clean_condition.wav",
+          "sha256": "ae04e6304bf21a95e17d2692bbdfe4686af095f166e8f108b55db6e95ad1ea39",
+          "pre_export_array_sha256": "9f2be5a97b2b4ab29650e23d622fba793c6a3da6b7780711cb9ef4474ba58257",
+          "clipped_samples": 274,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1451397_deg4/noise_condition.wav",
+          "sha256": "3c7e1fa601c6592170f87a0f5709837ad2ec11d811c48691eb4b639e576e7904",
+          "pre_export_array_sha256": "ee21cbcfb874c7048305e53721d55d8c403054a0191dcd88b2d4ee9095d8ff04",
+          "clipped_samples": 274,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "409b78af2b4008275e44c546044667b547d1c550205fade9d933c3702612f0da",
+      "clean_path": "1451397_deg4/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1451397_deg5",
+      "source_id": "1451397",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "stereo",
+        "mic"
+      ],
+      "prompt": "This audio was recorded with a phone, can you fix that, please? Can you make this audio stereo, please?",
+      "pairing": {
+        "sample_id": "1451397_deg5",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "b3096ce404ab5e58a74c7c516243b690aa35cf9fe4d49e7e4c9a0a101a7270c2",
+        "shared_perturbed_latent_sha256": "9546e5f3f36cfda617f929fae59999458e0a037c5c9174445ce70e681c657b19",
+        "latent_noise_sha256": "46598d62b4e1d66ee4dd0674b4ec81e530031061240b8720624a859516cda006",
+        "input_sha256": "922062aa6858161a5eb379d2af64afc0af8724c9e90c6b48fd5114e628c40cc1",
+        "clean_condition_sha256": "33249e77f1e9b53bcb0c4d0f5f254403c1327fb8315cd4f8bec2cb9174834f25",
+        "noise_condition_sha256": "1e2742616eb78e136ec86824d671ee5faaa34a7530612c78e5b70a497bb75ec1",
+        "input_rms": 0.12401370295032543,
+        "noise_condition_rms": 0.12401370178283848,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "0746800e635e621147e11f624b470923b65fc7fb6356e79075c1f032e2d4a32a",
+        "prompt": "This audio was recorded with a phone, can you fix that, please? Can you make this audio stereo, please?",
+        "rendered_hashes": {
+          "oracle": "4816bb752418005e14c80ce572f9876d2bc09c3074f5520b214bd2effe91fe03",
+          "clean_condition": "cedbf2115cd26c75baa876c9f75c9cf369200c425fedf01e3a05d5bab2620242",
+          "noise_condition": "c7f7f1ceaa24fe79861771e7d8c994121c43ba6e1eae1541545b118500fa0617"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1451397_deg5/oracle.wav",
+          "sha256": "7d78e0de373357aef7f6c8916efc4c4627182ce482be6e595cd5b3f1a3dee1f3",
+          "pre_export_array_sha256": "4816bb752418005e14c80ce572f9876d2bc09c3074f5520b214bd2effe91fe03",
+          "clipped_samples": 236,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1451397_deg5/clean_condition.wav",
+          "sha256": "7c2c78e9d16c916b9824e32bd7a6a73110fde0f440f9bb774176ab88023ac26c",
+          "pre_export_array_sha256": "cedbf2115cd26c75baa876c9f75c9cf369200c425fedf01e3a05d5bab2620242",
+          "clipped_samples": 236,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1451397_deg5/noise_condition.wav",
+          "sha256": "73f07c52e2e325cd2f133aec839b8d98cb6655e4338f9378bb97fe664e563f58",
+          "pre_export_array_sha256": "c7f7f1ceaa24fe79861771e7d8c994121c43ba6e1eae1541545b118500fa0617",
+          "clipped_samples": 236,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "409b78af2b4008275e44c546044667b547d1c550205fade9d933c3702612f0da",
+      "clean_path": "1451397_deg5/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1451397_deg6",
+      "source_id": "1451397",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "mix",
+        "mic"
+      ],
+      "prompt": "Make the tone more neutral and balanced. Make the audio sound more dry and direct.",
+      "pairing": {
+        "sample_id": "1451397_deg6",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "b3096ce404ab5e58a74c7c516243b690aa35cf9fe4d49e7e4c9a0a101a7270c2",
+        "shared_perturbed_latent_sha256": "655b3ec7455651983e04c4f4573b129aeaa61322281f434650de85aac1b43db2",
+        "latent_noise_sha256": "5102fc0ed4b16ebafee6287cab551cebf132ca1f30993751c3ceaebd03362414",
+        "input_sha256": "eb0b1374935e7a67511039cfac1803d3d93da1e4be368e55c303e8a3c5a50a0a",
+        "clean_condition_sha256": "33249e77f1e9b53bcb0c4d0f5f254403c1327fb8315cd4f8bec2cb9174834f25",
+        "noise_condition_sha256": "d4965ca55a8beb0674655b7ec54ce56af5406ba8f0462d3dbe8fca6c2612bdff",
+        "input_rms": 0.14363407672694617,
+        "noise_condition_rms": 0.1436340798090116,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "0e980dab705cf86b6c6bf144c1b2de488801b60f0825dcaa04b91257ccff7d10",
+        "prompt": "Make the tone more neutral and balanced. Make the audio sound more dry and direct.",
+        "rendered_hashes": {
+          "oracle": "6eb68c93aafc24af5c7a7a70e5a2241ccfa7bbf4324d76b744a8c3f48f77b2ee",
+          "clean_condition": "33bee756f4334d9d4b76628b011c758b70af4ea5a6645b888b9759298da378ec",
+          "noise_condition": "02045504823d4f64347080a79a775f11a09b490a43a2f90f3228e6dc18b87805"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1451397_deg6/oracle.wav",
+          "sha256": "1e9021b7980f04dd34908437c34735d0a0bef6475f0d54af0b94f92cac9be762",
+          "pre_export_array_sha256": "6eb68c93aafc24af5c7a7a70e5a2241ccfa7bbf4324d76b744a8c3f48f77b2ee",
+          "clipped_samples": 146,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1451397_deg6/clean_condition.wav",
+          "sha256": "41ed64f7862d53c68b589b4c1620074e93a9425d82e7313883d49faf4689b50e",
+          "pre_export_array_sha256": "33bee756f4334d9d4b76628b011c758b70af4ea5a6645b888b9759298da378ec",
+          "clipped_samples": 146,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1451397_deg6/noise_condition.wav",
+          "sha256": "f55c77dd383f89ab2c4313b76c333458958595d6a4540bda08019ad6ba810d6f",
+          "pre_export_array_sha256": "02045504823d4f64347080a79a775f11a09b490a43a2f90f3228e6dc18b87805",
+          "clipped_samples": 146,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "409b78af2b4008275e44c546044667b547d1c550205fade9d933c3702612f0da",
+      "clean_path": "1451397_deg6/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1451397_deg7",
+      "source_id": "1451397",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "real",
+        "xband",
+        "comp"
+      ],
+      "prompt": "Remove excess reverb and make it sound cleaner. Can you please correct the equalization? Increase the dynamic range.",
+      "pairing": {
+        "sample_id": "1451397_deg7",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "b3096ce404ab5e58a74c7c516243b690aa35cf9fe4d49e7e4c9a0a101a7270c2",
+        "shared_perturbed_latent_sha256": "eb2803ebbbe51dfe0108a310df8d0d0c69b6a465dff12eadf50eb1426d4f290b",
+        "latent_noise_sha256": "931c50c40a4b5ad8b2a025cd4fc56e22822beac9eaf8b397f3f0d19df1ab23c3",
+        "input_sha256": "f0c1dda2ac89a3bf49cd08511ee4b3c3bc243f7d949b61600d11c4beadec242b",
+        "clean_condition_sha256": "33249e77f1e9b53bcb0c4d0f5f254403c1327fb8315cd4f8bec2cb9174834f25",
+        "noise_condition_sha256": "0407d3a64f16806ed00076cca3f62feaa8df6b1a821104404c42c58e1e8f3ad6",
+        "input_rms": 0.5432034874260994,
+        "noise_condition_rms": 0.5432034862972698,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "cc23b6c9716cbfe7187b0b56d9d07eafaf6253ab336aa9006a67890ccddff8f7",
+        "prompt": "Remove excess reverb and make it sound cleaner. Can you please correct the equalization? Increase the dynamic range.",
+        "rendered_hashes": {
+          "oracle": "52c3b25e8425ec9af5905295fcf281519b0e3c46a006b9930aec13747c3639ac",
+          "clean_condition": "98c74014cfba4c38959dd925f2cdc1689ca0c99ba0b0c9c463f07de178062848",
+          "noise_condition": "7332e05e59ba384e436acfaa0434c683c0e18b2c932173a5c49f86ad46d52ce4"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1451397_deg7/oracle.wav",
+          "sha256": "3bf4f1740a6d3d9517956965242398727e625a485f037c5bc859e007d63c7dc7",
+          "pre_export_array_sha256": "52c3b25e8425ec9af5905295fcf281519b0e3c46a006b9930aec13747c3639ac",
+          "clipped_samples": 203,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1451397_deg7/clean_condition.wav",
+          "sha256": "fdbe2a86b49003cf25dc64631b4202385e490035f83585233fc14fa91632e82c",
+          "pre_export_array_sha256": "98c74014cfba4c38959dd925f2cdc1689ca0c99ba0b0c9c463f07de178062848",
+          "clipped_samples": 202,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1451397_deg7/noise_condition.wav",
+          "sha256": "afd7f183a049a94d4c92519f8918448d020ecc6d1e28fb1e808aba5547e8fd81",
+          "pre_export_array_sha256": "7332e05e59ba384e436acfaa0434c683c0e18b2c932173a5c49f86ad46d52ce4",
+          "clipped_samples": 202,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "409b78af2b4008275e44c546044667b547d1c550205fade9d933c3702612f0da",
+      "clean_path": "1451397_deg7/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1685293_deg1",
+      "source_id": "1685293",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "big"
+      ],
+      "prompt": "Clean this off any echoes!",
+      "pairing": {
+        "sample_id": "1685293_deg1",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "9a82b1475d0fa31cd414a923aabadb1aa26c6ad81c4cb5b0a319381835ec040a",
+        "shared_perturbed_latent_sha256": "ec91c16c3fd4f3dbc2c3bc21696634a5c093e316be0fbdfa46df2988caadcbfc",
+        "latent_noise_sha256": "1ebeca12e977343988be3a3fcdaf4336b71b54f5f272adf8a0bde68855bd4229",
+        "input_sha256": "e46015d57ee018a90d03af28706d697acbd13a8161ed1b71d92de0a7dda7d74c",
+        "clean_condition_sha256": "eca3dc45ee04f7ad31764a24fc4fd5639a7920edac7d7e11e4f9419aeac03ad8",
+        "noise_condition_sha256": "54f94eb8c057c9937907bc82f1adcd1422cc4721a7558c89c953823cb70fb7d6",
+        "input_rms": 0.14086307555627267,
+        "noise_condition_rms": 0.14086307729576247,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "6973801b2e6966f421b40b1ac569a08098c5f1f990f1dec2fe5c81821051ce06",
+        "prompt": "Clean this off any echoes!",
+        "rendered_hashes": {
+          "oracle": "3619c2259749d3b6d3ba8318093dc948f23d546449b2932b5d9ad58edffe76ad",
+          "clean_condition": "e30886dbeac914ee8dcf5d22fb12798fbc43f3bf5f8dc8f689dc08c1eee4a84c",
+          "noise_condition": "fef11b9c2761d8d636dd22974341948a1f2afc6878cf8a7ffce5a12857f4e7f4"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1685293_deg1/oracle.wav",
+          "sha256": "8810413bdaebb5332ce89c78c10b6c61643755a1372027ca5d683148ffb10605",
+          "pre_export_array_sha256": "3619c2259749d3b6d3ba8318093dc948f23d546449b2932b5d9ad58edffe76ad",
+          "clipped_samples": 576,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1685293_deg1/clean_condition.wav",
+          "sha256": "28b3a75467ee11ba496f92a3d7061e53def7732e75ab1462d944dc70d84cbf55",
+          "pre_export_array_sha256": "e30886dbeac914ee8dcf5d22fb12798fbc43f3bf5f8dc8f689dc08c1eee4a84c",
+          "clipped_samples": 576,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1685293_deg1/noise_condition.wav",
+          "sha256": "68a29f27ebc3d529d844fc7508aab60989ed8cef12965421d8d0c1c02d6f20ec",
+          "pre_export_array_sha256": "fef11b9c2761d8d636dd22974341948a1f2afc6878cf8a7ffce5a12857f4e7f4",
+          "clipped_samples": 576,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "f471c22d54f20f952eaad7f5b986d32553f412475ce605ff6a029b47489a8163",
+      "clean_path": "1685293_deg1/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1685293_deg2",
+      "source_id": "1685293",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "warm"
+      ],
+      "prompt": "Give the audio a warm analog feel.",
+      "pairing": {
+        "sample_id": "1685293_deg2",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "9a82b1475d0fa31cd414a923aabadb1aa26c6ad81c4cb5b0a319381835ec040a",
+        "shared_perturbed_latent_sha256": "0bde5096796b3c589033854765e52bc799cfeadd23e48ed981024f86f757f6cb",
+        "latent_noise_sha256": "a6f82417d78ac3aa07de59e4c57ac299776758c61bca8479fc788b175b7a853a",
+        "input_sha256": "29a9ce16cedd4413e821fa6a3d81f80fec9892782c6873eb05f4e976baa4c6c0",
+        "clean_condition_sha256": "eca3dc45ee04f7ad31764a24fc4fd5639a7920edac7d7e11e4f9419aeac03ad8",
+        "noise_condition_sha256": "0bc01f8beabbb9f9e664a23f48a776a5d73cd45e2f06d70033bf039debe74836",
+        "input_rms": 0.11602769478598053,
+        "noise_condition_rms": 0.1160276938280896,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "0730555f2d2cafb8a1a8a673ef4619f7134da6fbec4a530fab4c22a77a47e82d",
+        "prompt": "Give the audio a warm analog feel.",
+        "rendered_hashes": {
+          "oracle": "150027e3ead1598a8dfc5f519827514448578cb62404426a6d780b26f1d2bd79",
+          "clean_condition": "8660dd9599a6e820a5963657a410218782909c5d8c34eef38e2a3c91ad13d4e6",
+          "noise_condition": "fbd0af4576db94019e3ccb6d9cb2e8e7e19860df8cc417ab662a3e3799795abc"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1685293_deg2/oracle.wav",
+          "sha256": "b9b989e211211d005efba345c7ecd9133fb6a27985861ed973b2f7e04d3d3e12",
+          "pre_export_array_sha256": "150027e3ead1598a8dfc5f519827514448578cb62404426a6d780b26f1d2bd79",
+          "clipped_samples": 657,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1685293_deg2/clean_condition.wav",
+          "sha256": "a3e7c191735d7fecaa5dee3fbba5e38718ab511de05a54f9149c9d41aad8da1a",
+          "pre_export_array_sha256": "8660dd9599a6e820a5963657a410218782909c5d8c34eef38e2a3c91ad13d4e6",
+          "clipped_samples": 658,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1685293_deg2/noise_condition.wav",
+          "sha256": "bbe6448695664b1743cf2c77f0f789cee633246853ff8e59a532faa4bcc8eab7",
+          "pre_export_array_sha256": "fbd0af4576db94019e3ccb6d9cb2e8e7e19860df8cc417ab662a3e3799795abc",
+          "clipped_samples": 657,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "f471c22d54f20f952eaad7f5b986d32553f412475ce605ff6a029b47489a8163",
+      "clean_path": "1685293_deg2/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1685293_deg3",
+      "source_id": "1685293",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "comp"
+      ],
+      "prompt": "Bring back the contrast in volume.",
+      "pairing": {
+        "sample_id": "1685293_deg3",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "9a82b1475d0fa31cd414a923aabadb1aa26c6ad81c4cb5b0a319381835ec040a",
+        "shared_perturbed_latent_sha256": "81fb065b85c074ad4c4a99c311d4f27dd8d452455ea53507714d0c66e9dd11cd",
+        "latent_noise_sha256": "f83967ce8b02ea2b1533876530c65efbbdd3b88600102895d8afe1edca3e5541",
+        "input_sha256": "056dc7c37040db0abb3587f78be9159cf8f2c3275a406659a2ba7a41b3c99fd5",
+        "clean_condition_sha256": "eca3dc45ee04f7ad31764a24fc4fd5639a7920edac7d7e11e4f9419aeac03ad8",
+        "noise_condition_sha256": "c742ae8fec21dc97e02180a876f7f5a271355a8d9282d8f06900628b49bc0b84",
+        "input_rms": 0.03094181859122992,
+        "noise_condition_rms": 0.03094181817876945,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "6a8c3a4cad8db5911a9af855635fa6de6d015f5173bbbf658e37c54d5f4ff0bb",
+        "prompt": "Bring back the contrast in volume.",
+        "rendered_hashes": {
+          "oracle": "58981650bd4482f687d345ca29e2ea57b21f59af5133ea6e59b5283f07714ef3",
+          "clean_condition": "c30d3aec323f3ab2488441ec30a690d59a3cb677c636280a3ccd7400f513912e",
+          "noise_condition": "479488bacf89fafb8c31491157d4a117e4ab9a4b6acbbf7006b0215fc3753904"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1685293_deg3/oracle.wav",
+          "sha256": "0d4ec3ba4702dc03d7e6e6ff32542ee880c1fc85fdcb398796c9233a47a35d2b",
+          "pre_export_array_sha256": "58981650bd4482f687d345ca29e2ea57b21f59af5133ea6e59b5283f07714ef3",
+          "clipped_samples": 546,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1685293_deg3/clean_condition.wav",
+          "sha256": "be657357260d5913dc74cfb87c8f8110952b43000fb243cd81e1af4232d2f608",
+          "pre_export_array_sha256": "c30d3aec323f3ab2488441ec30a690d59a3cb677c636280a3ccd7400f513912e",
+          "clipped_samples": 547,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1685293_deg3/noise_condition.wav",
+          "sha256": "938b0783c1aab1b6309ad835eff88e74aa35075e9b0c7a48e2d0c972625f44cf",
+          "pre_export_array_sha256": "479488bacf89fafb8c31491157d4a117e4ab9a4b6acbbf7006b0215fc3753904",
+          "clipped_samples": 546,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "f471c22d54f20f952eaad7f5b986d32553f412475ce605ff6a029b47489a8163",
+      "clean_path": "1685293_deg3/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1685293_deg4",
+      "source_id": "1685293",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "real"
+      ],
+      "prompt": "Clean this off any echoes!",
+      "pairing": {
+        "sample_id": "1685293_deg4",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "9a82b1475d0fa31cd414a923aabadb1aa26c6ad81c4cb5b0a319381835ec040a",
+        "shared_perturbed_latent_sha256": "763e6b581cf2fa023a73ea3f5b1e3f9717d783fe6693a48aaed99515ab0647cc",
+        "latent_noise_sha256": "793507a36abdfef51ef60c3fec3bea9a9b3124e6d44c97b3207d5d779d1daffd",
+        "input_sha256": "3e18ca7c9fef4e5310ad349b4bbc690588e97da2222cd2b9c7d2e9c2691b8faa",
+        "clean_condition_sha256": "eca3dc45ee04f7ad31764a24fc4fd5639a7920edac7d7e11e4f9419aeac03ad8",
+        "noise_condition_sha256": "dbbbce6d0fce900954ebef6257c7bc094f53db2c9073cf63736f6288e8898d50",
+        "input_rms": 0.14999884831268812,
+        "noise_condition_rms": 0.14999884350085813,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "561135f36fe36d69a492017199f12f7f12f165d0d3c2b5ff3bb028b804555cca",
+        "prompt": "Clean this off any echoes!",
+        "rendered_hashes": {
+          "oracle": "fa8abe08ab6cab12a17a0fc0fb5f3a11c8f81bb5c5c8490064d474d410a1136c",
+          "clean_condition": "4c37a1d964986223caeca7f00986d58228cf308b4d4a50ecd300d092ab436912",
+          "noise_condition": "fa7007bc9bb6d0006c86fa1a28b93e47b9c8537a487dc5c2705070c4e7da9cd4"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1685293_deg4/oracle.wav",
+          "sha256": "229be9b6ac79e4226a124560de119b59cca2c0a14d243db23592b4f272fe185d",
+          "pre_export_array_sha256": "fa8abe08ab6cab12a17a0fc0fb5f3a11c8f81bb5c5c8490064d474d410a1136c",
+          "clipped_samples": 449,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1685293_deg4/clean_condition.wav",
+          "sha256": "e86ea8f201e0a6b15a60f0e890d74a76264a4d2ee02ecbe422db4be1d6e6be69",
+          "pre_export_array_sha256": "4c37a1d964986223caeca7f00986d58228cf308b4d4a50ecd300d092ab436912",
+          "clipped_samples": 451,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1685293_deg4/noise_condition.wav",
+          "sha256": "cd47da3bc0444958453a7911dfa04224521ecf1774ab0f4eb33c4c10e76ae097",
+          "pre_export_array_sha256": "fa7007bc9bb6d0006c86fa1a28b93e47b9c8537a487dc5c2705070c4e7da9cd4",
+          "clipped_samples": 448,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "f471c22d54f20f952eaad7f5b986d32553f412475ce605ff6a029b47489a8163",
+      "clean_path": "1685293_deg4/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1685293_deg5",
+      "source_id": "1685293",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "xband",
+        "real"
+      ],
+      "prompt": "Improve the balance in the audio by fixing the chaotic equalizer, please. Please, reduce the strong echo in this song.",
+      "pairing": {
+        "sample_id": "1685293_deg5",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "9a82b1475d0fa31cd414a923aabadb1aa26c6ad81c4cb5b0a319381835ec040a",
+        "shared_perturbed_latent_sha256": "5c5e0b469260074ba8c8076ce3730069a786590a4292a7eb1d484ef7574a468a",
+        "latent_noise_sha256": "19571192e26a0c2325f852fc7a5810426f4bb7aefe6df45605fdd2b27d1c2195",
+        "input_sha256": "25552b615648aaf30a1b57e1fe889ad85ebc6e3245d9dd44000a45fc664d5c91",
+        "clean_condition_sha256": "eca3dc45ee04f7ad31764a24fc4fd5639a7920edac7d7e11e4f9419aeac03ad8",
+        "noise_condition_sha256": "6f6f8cec3ca0d41fde19d77a3147bd2b62a72b68004b56a856f4fa6506e51241",
+        "input_rms": 0.14800700639408812,
+        "noise_condition_rms": 0.14800701293570806,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "22d66b5e1f8507a9065b6197ea64457e75fdbd0110429a5ef8a43b050841a2de",
+        "prompt": "Improve the balance in the audio by fixing the chaotic equalizer, please. Please, reduce the strong echo in this song.",
+        "rendered_hashes": {
+          "oracle": "f8f40c26aa115e8c90d390cd0913dc0c44ebbff350830a1a9964383cd92155e1",
+          "clean_condition": "533148b12ced2d7ca5f827fa5e34417424cf411113c48742cbc43ceef7c80d9d",
+          "noise_condition": "1c555ef4ebfe4eadbf5e44a0ba079362952a703efef6bd83e337d3bf871fa80e"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1685293_deg5/oracle.wav",
+          "sha256": "3eed66911edfbb76fa535fd735e22c1b86c9a547ced057ab73cf897ce87c6923",
+          "pre_export_array_sha256": "f8f40c26aa115e8c90d390cd0913dc0c44ebbff350830a1a9964383cd92155e1",
+          "clipped_samples": 771,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1685293_deg5/clean_condition.wav",
+          "sha256": "0861126a4675128d2e1c6ec66dbd7df48fbe11a7fe1a8ded7dd531552cb58acc",
+          "pre_export_array_sha256": "533148b12ced2d7ca5f827fa5e34417424cf411113c48742cbc43ceef7c80d9d",
+          "clipped_samples": 775,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1685293_deg5/noise_condition.wav",
+          "sha256": "3f4176073dad979c36bd045f9a8740e3eb25094e830a80e9a5c6a526c0c3db9b",
+          "pre_export_array_sha256": "1c555ef4ebfe4eadbf5e44a0ba079362952a703efef6bd83e337d3bf871fa80e",
+          "clipped_samples": 770,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "f471c22d54f20f952eaad7f5b986d32553f412475ce605ff6a029b47489a8163",
+      "clean_path": "1685293_deg5/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1685293_deg6",
+      "source_id": "1685293",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "mud",
+        "real"
+      ],
+      "prompt": "Clean this off any echoes! Can you make this song sound less muddy, please?",
+      "pairing": {
+        "sample_id": "1685293_deg6",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "9a82b1475d0fa31cd414a923aabadb1aa26c6ad81c4cb5b0a319381835ec040a",
+        "shared_perturbed_latent_sha256": "aeb3056c90f9c7ae2f8c4fea063bddac14a870a333bcb037468c8a169175c874",
+        "latent_noise_sha256": "64fba31c8ade9c9bd8f2f448adf3252e029379b626bd48969c9e974c3e6ddb97",
+        "input_sha256": "f43ec8921da1d79ac1d94efec6e5c25cbb443ca9184a7829107925181b567097",
+        "clean_condition_sha256": "eca3dc45ee04f7ad31764a24fc4fd5639a7920edac7d7e11e4f9419aeac03ad8",
+        "noise_condition_sha256": "06f8934d3fd7ef397232f74097ecaaab8f872678b8a92c8de7c7a56360f7c4dd",
+        "input_rms": 0.6050545991832429,
+        "noise_condition_rms": 0.6050546197151649,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "7fad207dc735c771fcc2f1b840c36d6ac12d9e56c1fbe3d006d44ccbf1e395b4",
+        "prompt": "Clean this off any echoes! Can you make this song sound less muddy, please?",
+        "rendered_hashes": {
+          "oracle": "52c03e7727ff30060d8b86aaaf3c71aac625bcd05f2f2efa4f17dff421bc1aa0",
+          "clean_condition": "7f7cd3d2dd0b9072172d2bbbff1a4a13a1bdd29940f7c6824f654b311a1212d6",
+          "noise_condition": "9055c83dae85ea9d4acce2940847c6cd955a36f5c43a4f47a6a7260629c6f2fc"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1685293_deg6/oracle.wav",
+          "sha256": "d50a8b3a1f9789aa98f7b8406fd6e3b798f7963cfe1dac6a225c2a97edd200a4",
+          "pre_export_array_sha256": "52c03e7727ff30060d8b86aaaf3c71aac625bcd05f2f2efa4f17dff421bc1aa0",
+          "clipped_samples": 459,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1685293_deg6/clean_condition.wav",
+          "sha256": "09105cd50e241a624aca5ebce93ade50bc7d3d6b4d7399744ae82e036953d0be",
+          "pre_export_array_sha256": "7f7cd3d2dd0b9072172d2bbbff1a4a13a1bdd29940f7c6824f654b311a1212d6",
+          "clipped_samples": 459,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1685293_deg6/noise_condition.wav",
+          "sha256": "a43d2aef0b0f0e3f0b32228104f74c0997b520be151ed248b26f675efcfd40cd",
+          "pre_export_array_sha256": "9055c83dae85ea9d4acce2940847c6cd955a36f5c43a4f47a6a7260629c6f2fc",
+          "clipped_samples": 458,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "f471c22d54f20f952eaad7f5b986d32553f412475ce605ff6a029b47489a8163",
+      "clean_path": "1685293_deg6/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1685293_deg7",
+      "source_id": "1685293",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "clip",
+        "small",
+        "airy"
+      ],
+      "prompt": "Make the audio feel more spacious and extended. Can you remove the loud hissing in this song? Please, dereverb this audio.",
+      "pairing": {
+        "sample_id": "1685293_deg7",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "9a82b1475d0fa31cd414a923aabadb1aa26c6ad81c4cb5b0a319381835ec040a",
+        "shared_perturbed_latent_sha256": "455dde0713e9aa5d531091d8d32c9e468c380281f2b2b87cb814ed57aa690742",
+        "latent_noise_sha256": "f869de5e2f82b5e10b233135811ba3a2764c3c5c0a5d6b7c2df4b19163dcd978",
+        "input_sha256": "fd60defc1f912c81f3da79c3068e8557bd6aa757c6d0aa55f55b8007c8f6258d",
+        "clean_condition_sha256": "eca3dc45ee04f7ad31764a24fc4fd5639a7920edac7d7e11e4f9419aeac03ad8",
+        "noise_condition_sha256": "7548fec87d3f2dcf7036a0a5e334c1f3c6041f3f111e0486e661d491f2263f49",
+        "input_rms": 0.6285541982419104,
+        "noise_condition_rms": 0.6285542186016102,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "ec4d0677471628c43c38ccfa60d9b2c36c7a84e33c24b0fae2412842c011e808",
+        "prompt": "Make the audio feel more spacious and extended. Can you remove the loud hissing in this song? Please, dereverb this audio.",
+        "rendered_hashes": {
+          "oracle": "297ae0c43c249194ba0d30cbd8f5b9b4a79616a5e53ee9143dff25b2ae48a55b",
+          "clean_condition": "0aa95c19c70be7b5da86e0516dbd418c8c03299f0749d15d36251dd1d2fdd136",
+          "noise_condition": "9849c16d251d1a1e76ec2a6746ab5b15492fa4af52e6a5a7845566c44b94293c"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1685293_deg7/oracle.wav",
+          "sha256": "69562ac1d57ce0fac920976014b6c8f5497881b2c020c2faf9f6bfdfda882c44",
+          "pre_export_array_sha256": "297ae0c43c249194ba0d30cbd8f5b9b4a79616a5e53ee9143dff25b2ae48a55b",
+          "clipped_samples": 828,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1685293_deg7/clean_condition.wav",
+          "sha256": "e9ef9fc7e15c700f4737b1f297f4dc91ae17d7baf5314e226ffc18a7986b7cae",
+          "pre_export_array_sha256": "0aa95c19c70be7b5da86e0516dbd418c8c03299f0749d15d36251dd1d2fdd136",
+          "clipped_samples": 825,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1685293_deg7/noise_condition.wav",
+          "sha256": "2d7d548588e1597ebabad2c4677384b84dbd7f9821c63db668833568625be94b",
+          "pre_export_array_sha256": "9849c16d251d1a1e76ec2a6746ab5b15492fa4af52e6a5a7845566c44b94293c",
+          "clipped_samples": 826,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "f471c22d54f20f952eaad7f5b986d32553f412475ce605ff6a029b47489a8163",
+      "clean_path": "1685293_deg7/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1857957_deg1",
+      "source_id": "1857957",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "real"
+      ],
+      "prompt": "Remove the echo!",
+      "pairing": {
+        "sample_id": "1857957_deg1",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "bf3a33a5f2baa804df3eaba45ef058fc703437358d287d1908bcd56d8319a698",
+        "shared_perturbed_latent_sha256": "708275e4a37db0b4f4a96e422b6d990050bed2bedc6200d92f4cd719a2c09d92",
+        "latent_noise_sha256": "f5f840545898982a421b4934a6f557e1c50884f84786fa7c09f004bef699a601",
+        "input_sha256": "a3a664d18bab3b05b0c96297c2b7ac7cdbdd72275a82a69505cd8e522ee8fd2c",
+        "clean_condition_sha256": "9ffd077b98dbbbaacec5fbe37a8009436b62d132e19a5dc00773de102477ad17",
+        "noise_condition_sha256": "513c93b602f818b8ca9230429ea9e889fe66dbfb2e3ecc0664ab74f1ba18e854",
+        "input_rms": 0.6203708328303852,
+        "noise_condition_rms": 0.6203708051713789,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "10a812b53fdbd6aa83404f00afadcefa2ff47f56658d78443c979cc9e8e5c1c0",
+        "prompt": "Remove the echo!",
+        "rendered_hashes": {
+          "oracle": "a41cf5e6ec4910c3d226ce95ba8fe19f69ede1578b2515d1ed14b0dc367a01b5",
+          "clean_condition": "fbb93a315dba0c67e94bc07fd0164a6ae6e931d70d88004ba9f2a0dc7e5d9c06",
+          "noise_condition": "09e309fe9e5e8519a7f99e628c40c061cfc586a3a2dedb607025aafc9f490ad8"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1857957_deg1/oracle.wav",
+          "sha256": "11d6e1823b2900bc4f848639c857be1ed687224fd4a1a1178af79354e9f77920",
+          "pre_export_array_sha256": "a41cf5e6ec4910c3d226ce95ba8fe19f69ede1578b2515d1ed14b0dc367a01b5",
+          "clipped_samples": 2297,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1857957_deg1/clean_condition.wav",
+          "sha256": "9bdfa06b340d490a4845bcc0b0a2c618644382120e883f307fc7306fa32a0f40",
+          "pre_export_array_sha256": "fbb93a315dba0c67e94bc07fd0164a6ae6e931d70d88004ba9f2a0dc7e5d9c06",
+          "clipped_samples": 2297,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1857957_deg1/noise_condition.wav",
+          "sha256": "9fc0974901b07b68566dd02b9e20c6cde7d7a048fb1ce3b832b169d0540ed42e",
+          "pre_export_array_sha256": "09e309fe9e5e8519a7f99e628c40c061cfc586a3a2dedb607025aafc9f490ad8",
+          "clipped_samples": 2297,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "7c6f40c38b8614cfa3dc984a5f3982e1c03afac2cf94eed9556d03465f1b0b6c",
+      "clean_path": "1857957_deg1/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1857957_deg2",
+      "source_id": "1857957",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "dark"
+      ],
+      "prompt": "Make this sound darker!",
+      "pairing": {
+        "sample_id": "1857957_deg2",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "bf3a33a5f2baa804df3eaba45ef058fc703437358d287d1908bcd56d8319a698",
+        "shared_perturbed_latent_sha256": "03cadbe16cc015b761974cc586b856c8d7b0369e499e56b50526f0f57f106dae",
+        "latent_noise_sha256": "78d59fbcc202c8a027153e7d19eeb668d7f55fa5daf5de299d8848c9a454f04a",
+        "input_sha256": "5ca01c337e621e1db50371e6ac40a037a5f2bd3193bbc7a02e269b2a9a0f71ad",
+        "clean_condition_sha256": "9ffd077b98dbbbaacec5fbe37a8009436b62d132e19a5dc00773de102477ad17",
+        "noise_condition_sha256": "9f3ed79e2c7ec6b7ffe3dfd2f942c119a5b789d12ee21806286c13cdec28457f",
+        "input_rms": 0.18095551906747004,
+        "noise_condition_rms": 0.18095551581444624,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "c85766da0dd9ff6af279017e3bb22eec5aabf0ccea703adbb2906f7f07d9a984",
+        "prompt": "Make this sound darker!",
+        "rendered_hashes": {
+          "oracle": "2b754b64540fe5e612ffcce53e1afe0f1f650954ba53fc42fa63f6525b8a3334",
+          "clean_condition": "e65b32544b105f1b1627dbe13b075b91c392f18c235501e6762ebf44a066c9c4",
+          "noise_condition": "2231ce88465a3dca22c64f6e7ba767c7864d3dc183cbf306113641aaefacf118"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1857957_deg2/oracle.wav",
+          "sha256": "33ca5cf841764c25d1625330905b690aca22c28f14d338e271d31e2d2e6f5b96",
+          "pre_export_array_sha256": "2b754b64540fe5e612ffcce53e1afe0f1f650954ba53fc42fa63f6525b8a3334",
+          "clipped_samples": 2817,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1857957_deg2/clean_condition.wav",
+          "sha256": "d44d9be7e6b89d4b3ce57d4125d6e97d0cb227ed0a77a2890fee488ffe9d9430",
+          "pre_export_array_sha256": "e65b32544b105f1b1627dbe13b075b91c392f18c235501e6762ebf44a066c9c4",
+          "clipped_samples": 2820,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1857957_deg2/noise_condition.wav",
+          "sha256": "7412c2479aae5acf65c36ab21dab708cfc4a5a255661efab15cac95d3c86beb7",
+          "pre_export_array_sha256": "2231ce88465a3dca22c64f6e7ba767c7864d3dc183cbf306113641aaefacf118",
+          "clipped_samples": 2820,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "7c6f40c38b8614cfa3dc984a5f3982e1c03afac2cf94eed9556d03465f1b0b6c",
+      "clean_path": "1857957_deg2/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1857957_deg3",
+      "source_id": "1857957",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "real"
+      ],
+      "prompt": "Please, dereverb this audio.",
+      "pairing": {
+        "sample_id": "1857957_deg3",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "bf3a33a5f2baa804df3eaba45ef058fc703437358d287d1908bcd56d8319a698",
+        "shared_perturbed_latent_sha256": "f952772a9569064b4737ef2db3dfab1271ff76988af2d9e4b059b13bcdb9d279",
+        "latent_noise_sha256": "e659d3080ba3576d43ca137eba249917d2757f55333529f48342e682e106c0f1",
+        "input_sha256": "f8da0e609d189340478e35133f1581570183e434db609447240a547382987800",
+        "clean_condition_sha256": "9ffd077b98dbbbaacec5fbe37a8009436b62d132e19a5dc00773de102477ad17",
+        "noise_condition_sha256": "da2aed27ca0c9c93e0d03750dd3a6112b2b4b76eb532407e6e79a100b8ce1e78",
+        "input_rms": 0.13445099407348682,
+        "noise_condition_rms": 0.1344509952795102,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "6ea746ffb0278f99c13f808be138271708b5c68ad32ab667f9a1ef429b35d9fd",
+        "prompt": "Please, dereverb this audio.",
+        "rendered_hashes": {
+          "oracle": "3b979bf93ebd65ccf5e4c178e1d39642876bc13738b457e740a4cf44227719dc",
+          "clean_condition": "391cf1f0af5ddf942c2e983a76a1fd37ab6e2500ddaa90000a2372709fdd568e",
+          "noise_condition": "ff6a4af02718caaf99465cc680062cb247732ce69c881fe05606bff354cffbaa"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1857957_deg3/oracle.wav",
+          "sha256": "d261628fa8a74c2876ac840f7ea59202e025f449f9ab733ae2bb20e773a1edb1",
+          "pre_export_array_sha256": "3b979bf93ebd65ccf5e4c178e1d39642876bc13738b457e740a4cf44227719dc",
+          "clipped_samples": 2095,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1857957_deg3/clean_condition.wav",
+          "sha256": "a4a278aa39ee065404ef45a889330f1e3a0c43485ec03f6f53d399cdd1bb3b73",
+          "pre_export_array_sha256": "391cf1f0af5ddf942c2e983a76a1fd37ab6e2500ddaa90000a2372709fdd568e",
+          "clipped_samples": 2095,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1857957_deg3/noise_condition.wav",
+          "sha256": "038ae49ed551b494abaecb19a04b2d0dbfcba15ff85ba35598fc614258d0e4a9",
+          "pre_export_array_sha256": "ff6a4af02718caaf99465cc680062cb247732ce69c881fe05606bff354cffbaa",
+          "clipped_samples": 2095,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "7c6f40c38b8614cfa3dc984a5f3982e1c03afac2cf94eed9556d03465f1b0b6c",
+      "clean_path": "1857957_deg3/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1857957_deg4",
+      "source_id": "1857957",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "warm"
+      ],
+      "prompt": "Soften the tone with a bit more body.",
+      "pairing": {
+        "sample_id": "1857957_deg4",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "bf3a33a5f2baa804df3eaba45ef058fc703437358d287d1908bcd56d8319a698",
+        "shared_perturbed_latent_sha256": "7468dc15475dda05d04d4b267268eaa66f908e40a4e1bb5e8944961f0bf69fcb",
+        "latent_noise_sha256": "9db63ab0f1d6bd57707ba645a4340be78f3c920045c10e1252e608980727b553",
+        "input_sha256": "12dd8111a393aaf00f292e7f081390266de3ee85eba3bc9a63fa2a93cfdbd589",
+        "clean_condition_sha256": "9ffd077b98dbbbaacec5fbe37a8009436b62d132e19a5dc00773de102477ad17",
+        "noise_condition_sha256": "048c253c1f2bfd6a8500c722887e5707b37d7e70d85817a9218d93565cf74d32",
+        "input_rms": 0.1289788251025751,
+        "noise_condition_rms": 0.12897882335566274,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "3c467f95356e2c9f608846187a685ce277081f009680a8e4adb7a04f07db5eb2",
+        "prompt": "Soften the tone with a bit more body.",
+        "rendered_hashes": {
+          "oracle": "390f4c7a2947b531a5d4973532032e1b4f97220c593eb3ba95ca1728bbd1ff22",
+          "clean_condition": "63113e15da91f0dd0a22194fb8bc5050cf51b24d558ca7841e347be85513a28a",
+          "noise_condition": "c60c56ed3d894c70d7df4e496de430af3c4b1df4755ee36db8383609ecbfcadb"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1857957_deg4/oracle.wav",
+          "sha256": "b0a9b80f4b2462a01b691341700400f16f16517ad1f507fa4db4204b97d0701e",
+          "pre_export_array_sha256": "390f4c7a2947b531a5d4973532032e1b4f97220c593eb3ba95ca1728bbd1ff22",
+          "clipped_samples": 2335,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1857957_deg4/clean_condition.wav",
+          "sha256": "908a0f7db251719905c538f5b09961f252272db855a57dacea536d2806a937b6",
+          "pre_export_array_sha256": "63113e15da91f0dd0a22194fb8bc5050cf51b24d558ca7841e347be85513a28a",
+          "clipped_samples": 2337,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1857957_deg4/noise_condition.wav",
+          "sha256": "4bbf9cb3e1c6e15ab755333aee506728db07a02b1389061fc5f86068f653923d",
+          "pre_export_array_sha256": "c60c56ed3d894c70d7df4e496de430af3c4b1df4755ee36db8383609ecbfcadb",
+          "clipped_samples": 2335,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "7c6f40c38b8614cfa3dc984a5f3982e1c03afac2cf94eed9556d03465f1b0b6c",
+      "clean_path": "1857957_deg4/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1857957_deg5",
+      "source_id": "1857957",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "mix",
+        "clip"
+      ],
+      "prompt": "Bring the sound closer and more focused. Fix the digital distortion.",
+      "pairing": {
+        "sample_id": "1857957_deg5",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "bf3a33a5f2baa804df3eaba45ef058fc703437358d287d1908bcd56d8319a698",
+        "shared_perturbed_latent_sha256": "e130f5a43230ad238f32d89d5fec8d12c920806ce75f70d52d5d2ffa9ae9e9f5",
+        "latent_noise_sha256": "c554bc257fd7630966c9be6d8e8338300aec4f11ba8fc92bbe0beabeec644d05",
+        "input_sha256": "2cbc35c7220a88f487be7d8c6ea41772266a4482352ccc52037f3a85e8b2c22b",
+        "clean_condition_sha256": "9ffd077b98dbbbaacec5fbe37a8009436b62d132e19a5dc00773de102477ad17",
+        "noise_condition_sha256": "15aa30ef9927589e6a1274146572cf6b151832f7f4dc0a2817ec0e8c29788b32",
+        "input_rms": 0.6514849766532272,
+        "noise_condition_rms": 0.6514850024329628,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "26d2fc43a97caa1206b04f5088ce6efc6dde005393e9e3d9389338e8cd38f8a7",
+        "prompt": "Bring the sound closer and more focused. Fix the digital distortion.",
+        "rendered_hashes": {
+          "oracle": "cbda3f24ffe004d1ec3d7514ee1404abee231d0e4a054abfe905795c936d8a86",
+          "clean_condition": "ab58df30cb1542036c112da44d0a875b2913e3f1d25a1cc85edbb60996a506c4",
+          "noise_condition": "68ebdb152430f04e0de1a05c1551dcd35a5bd351d32a15ddf05249c51eaf8f1d"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1857957_deg5/oracle.wav",
+          "sha256": "4617fba30a85b8e8c11f56fa4143d8c87f0d409b1f58a0ec3ef977f6f5753d68",
+          "pre_export_array_sha256": "cbda3f24ffe004d1ec3d7514ee1404abee231d0e4a054abfe905795c936d8a86",
+          "clipped_samples": 2326,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1857957_deg5/clean_condition.wav",
+          "sha256": "f07f2811359d2e7690baa5bf1994b84139f2a121bebf1e46df4fe7e7ce218e7f",
+          "pre_export_array_sha256": "ab58df30cb1542036c112da44d0a875b2913e3f1d25a1cc85edbb60996a506c4",
+          "clipped_samples": 2326,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1857957_deg5/noise_condition.wav",
+          "sha256": "a9382df677e160c88cdfdc1232282c1901319bb1a2cdf0334ca06ce565d5510a",
+          "pre_export_array_sha256": "68ebdb152430f04e0de1a05c1551dcd35a5bd351d32a15ddf05249c51eaf8f1d",
+          "clipped_samples": 2325,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "7c6f40c38b8614cfa3dc984a5f3982e1c03afac2cf94eed9556d03465f1b0b6c",
+      "clean_path": "1857957_deg5/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1857957_deg6",
+      "source_id": "1857957",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "xband",
+        "clip"
+      ],
+      "prompt": "Remove the clipping. Adjust the tonal balance for a more pleasing sound.",
+      "pairing": {
+        "sample_id": "1857957_deg6",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "bf3a33a5f2baa804df3eaba45ef058fc703437358d287d1908bcd56d8319a698",
+        "shared_perturbed_latent_sha256": "57a269e39cb229d52fa3662c9ad79e8bd88a65a626f310199cf53c5a382f4dd1",
+        "latent_noise_sha256": "fda1228f1e4bdc6335778bbeb4f29ad339286f188dd6625ee6fc19f507a00e2e",
+        "input_sha256": "1ef04d6c743f40cf3b983242cd4b72c05ad1a78dc352ea99cccf277800e65dc6",
+        "clean_condition_sha256": "9ffd077b98dbbbaacec5fbe37a8009436b62d132e19a5dc00773de102477ad17",
+        "noise_condition_sha256": "0e5d1f09153f9cfe63c9ad0bda072a5ee40688ab21c4484656591b35e0d39b9e",
+        "input_rms": 0.462238600397467,
+        "noise_condition_rms": 0.4622386000305635,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "d33db77fe16c95dd648a159792419a66e4237da2789cfcd90ebba9a6b3cd2e5e",
+        "prompt": "Remove the clipping. Adjust the tonal balance for a more pleasing sound.",
+        "rendered_hashes": {
+          "oracle": "88714f2f6aa3200350aff65f883143da18fc542a375438c2426511f2b9533128",
+          "clean_condition": "6239ce60b6ec00840c14c119f9b822abd8a66b0405e31c8e4dea4047b8bc9e5e",
+          "noise_condition": "da0b72d0b2ff03f2a8011b3980e33129d0ab5190555e09d3ea19ee9289e3e86e"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1857957_deg6/oracle.wav",
+          "sha256": "e21273a34602accf691789d35a66b6e6393c61684825ec9eb802692554815a70",
+          "pre_export_array_sha256": "88714f2f6aa3200350aff65f883143da18fc542a375438c2426511f2b9533128",
+          "clipped_samples": 2722,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1857957_deg6/clean_condition.wav",
+          "sha256": "765918fad02051e7cf4005bbbba5bb78b345e8f5b26dd9353af6017dbb30c37b",
+          "pre_export_array_sha256": "6239ce60b6ec00840c14c119f9b822abd8a66b0405e31c8e4dea4047b8bc9e5e",
+          "clipped_samples": 2720,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1857957_deg6/noise_condition.wav",
+          "sha256": "f0fa852c70006a57f77eba51eee950f76ad4db6c583a0752596a07874fcba6fe",
+          "pre_export_array_sha256": "da0b72d0b2ff03f2a8011b3980e33129d0ab5190555e09d3ea19ee9289e3e86e",
+          "clipped_samples": 2722,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "7c6f40c38b8614cfa3dc984a5f3982e1c03afac2cf94eed9556d03465f1b0b6c",
+      "clean_path": "1857957_deg6/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    },
+    {
+      "sample_id": "1857957_deg7",
+      "source_id": "1857957",
+      "role": "fgd-dev",
+      "official_split": "train",
+      "attributes": [
+        "mix",
+        "clarity",
+        "comp"
+      ],
+      "prompt": "Increase the clarity of this song by emphasizing treble frequencies. Reduce the over-compression for a more natural feel. Can you remove the excess reverb in this audio, please?",
+      "pairing": {
+        "sample_id": "1857957_deg7",
+        "seed": 20261111,
+        "sigma": 0.6335263227273348,
+        "noise_recipe": {
+          "seed": 20261111,
+          "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+          "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+          "latent_domain": "F0-independent-dev-latent-noise-v1",
+          "condition_domain": "F0-independent-dev-condition-noise-v1",
+          "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+          "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+          "partition_independent": true,
+          "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+        },
+        "clean_latent_sha256": "bf3a33a5f2baa804df3eaba45ef058fc703437358d287d1908bcd56d8319a698",
+        "shared_perturbed_latent_sha256": "e2aed73c352d3bf004b47979989361c43c138827b2c982df9a87e6bb3dd8a53b",
+        "latent_noise_sha256": "651b68507d12653e3be634a0c8d92476118fbaeeddda9bb2fa4a6cbc33904691",
+        "input_sha256": "153b821555a8b7b4512ca76e022a65de3de9b045c7ba99b3c2dad444e91da33a",
+        "clean_condition_sha256": "9ffd077b98dbbbaacec5fbe37a8009436b62d132e19a5dc00773de102477ad17",
+        "noise_condition_sha256": "5b5a8047d760d107841038eccda26a3e0fcc294e9d4277eef16c6ce0870a3511",
+        "input_rms": 0.04684938431038742,
+        "noise_condition_rms": 0.04684938563860646,
+        "shared_perturbed_latent": true,
+        "noise_rms_matched_to_X": true,
+        "metric_calls": 0,
+        "w0_bit_exact": true,
+        "w0_reference_sha256": "068513174846de1f7785b86ec7f02e2f8a1fa9408ff7b4d8f0414a5944985644",
+        "prompt": "Increase the clarity of this song by emphasizing treble frequencies. Reduce the over-compression for a more natural feel. Can you remove the excess reverb in this audio, please?",
+        "rendered_hashes": {
+          "oracle": "1f2575d8a5b9b5a91936d57da9ef86ce21896579ccaae8c83c554a6db6de1d2c",
+          "clean_condition": "df60bcd7ed22a1f898b1338a9d6a757b1e1a6545d349582254e154b45e32ab91",
+          "noise_condition": "e8668a96f59d6ec443f24355db39bd610be8145b23b86922a23d157a350289ba"
+        },
+        "training_target": "C",
+        "checkpoint_selected_on_dev": false,
+        "model_calls": 5,
+        "clean_codec_generation_calls": 0
+      },
+      "waves": {
+        "oracle": {
+          "path": "1857957_deg7/oracle.wav",
+          "sha256": "38f5ef5b48c4def2b07f017c81bd24a8e23aeea47ab039c58d20100e39e9e1da",
+          "pre_export_array_sha256": "1f2575d8a5b9b5a91936d57da9ef86ce21896579ccaae8c83c554a6db6de1d2c",
+          "clipped_samples": 1617,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "clean_condition": {
+          "path": "1857957_deg7/clean_condition.wav",
+          "sha256": "79f3feabfda08da9e557315ed6f3929a967b3b3bc24b027f64c6ce2bc6c05659",
+          "pre_export_array_sha256": "df60bcd7ed22a1f898b1338a9d6a757b1e1a6545d349582254e154b45e32ab91",
+          "clipped_samples": 1618,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        },
+        "noise_condition": {
+          "path": "1857957_deg7/noise_condition.wav",
+          "sha256": "049433094f0f0337022e5b8d7a7fdda9e0f12a222c1f7578e2be626902282481",
+          "pre_export_array_sha256": "e8668a96f59d6ec443f24355db39bd610be8145b23b86922a23d157a350289ba",
+          "clipped_samples": 1617,
+          "subtype": "PCM_16",
+          "sample_rate": 44100
+        }
+      },
+      "clean_sha256": "7c6f40c38b8614cfa3dc984a5f3982e1c03afac2cf94eed9556d03465f1b0b6c",
+      "clean_path": "1857957_deg7/C.wav",
+      "metric_calls": 0,
+      "clean_latents_regenerated": 0,
+      "clean_codec_generation_calls": 0
+    }
+  ],
+  "samples": 28,
+  "sources": 4,
+  "clean_rows": [
+    {
+      "source_id": "1128528",
+      "official_split": "train",
+      "clean_sha256": "6f7f71987e661e6bf2c55faf1576055a5530282830866390830067f9353e361a",
+      "cv_sha256": "6ed6e613bb2c301f11cd13c9c469b6158c627e52ef6eaebe028ac38b2912a5a8",
+      "scores": {
+        "Cv": {
+          "ssim": 0.5637859554299329,
+          "visqol": 3.8241707166666665
+        }
+      },
+      "reused_sealed_reference": true,
+      "new_clean_metric_calls": 0
+    },
+    {
+      "source_id": "1451397",
+      "official_split": "train",
+      "clean_sha256": "409b78af2b4008275e44c546044667b547d1c550205fade9d933c3702612f0da",
+      "cv_sha256": "24b443db75b37e11b1c27fe8aafcb4da374a2781ef15fe095c23edb4ce034a25",
+      "scores": {
+        "Cv": {
+          "ssim": 0.5733174194128147,
+          "visqol": 3.995056156666667
+        }
+      },
+      "reused_sealed_reference": true,
+      "new_clean_metric_calls": 0
+    },
+    {
+      "source_id": "1685293",
+      "official_split": "train",
+      "clean_sha256": "f471c22d54f20f952eaad7f5b986d32553f412475ce605ff6a029b47489a8163",
+      "cv_sha256": "777342ffcbd17412f3d25dae9c015499c5b8bf823d8bc3474483b154194744bd",
+      "scores": {
+        "Cv": {
+          "ssim": 0.656986292159609,
+          "visqol": 3.8424509199999997
+        }
+      },
+      "reused_sealed_reference": true,
+      "new_clean_metric_calls": 0
+    },
+    {
+      "source_id": "1857957",
+      "official_split": "train",
+      "clean_sha256": "7c6f40c38b8614cfa3dc984a5f3982e1c03afac2cf94eed9556d03465f1b0b6c",
+      "cv_sha256": "2089db01d9c7ca6b2f1766800210379b7bb8e650cb424875ced318be3f28f676",
+      "scores": {
+        "Cv": {
+          "ssim": 0.5973739280100275,
+          "visqol": 3.8217127433333338
+        }
+      },
+      "reused_sealed_reference": true,
+      "new_clean_metric_calls": 0
+    }
+  ],
+  "manifest_sha256": "ac4b7cfc214bab1418bad011d4a5a958f9fecc09f9120dc8a8c1c8843227daf4",
+  "checkpoint_sha256": "e66cfbb84f8f6ab78e6ccf0343668e3d113ef46e6c667adc317adab13e68bbab",
+  "evaluation_spec_sha256": "03c1d2b81086d85f8d7bc991aef0584779450c6872bd049bbce0de31f13b5770",
+  "sigma_receipt_sha256": "310d72108147e727d8630c641bb13df3566356331ea0f1d5403dd3c5b6d6bee0",
+  "phase_r_analysis_sha256": "70148c141a425093bab76c82455b2621a625767047aac293b59f439a57b30bac",
+  "metric_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "selection": false,
+  "fresh_test_accessed": false,
+  "metric_calls": 0,
+  "training_steps": 0,
+  "gpu_hours": 0,
+  "model_calls": 140,
+  "clean_latents_regenerated": 0,
+  "clean_codec_generation_calls": 0
+}
