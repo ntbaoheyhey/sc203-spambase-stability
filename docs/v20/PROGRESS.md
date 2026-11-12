@@ -9033,3 +9033,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:37:18.331895+00:00 — RESULT v23/selected reports dft-f0-score-07-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043549.501925+0000/receipt.json
 
 2026-11-12T04:37:21.368337+00:00 — RESULT v23/selected reports fgd-f0-render-19-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043641.840399+0000/receipt.json
+
+2026-11-12T04:37:31.516177+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T04:37:33.342591+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=mnhcutephoomaique/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T04:37:33.530497+00:00 — RESULT v23/F0 score binding: fgd-f0-score-19-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-19-v23-binding-v2/receipt.json
