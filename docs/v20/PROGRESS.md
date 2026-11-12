@@ -12549,3 +12549,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:06:24.890042+00:00 — RESULT v23/denied capacity grants reconciled; evidence=outputs/v16_20261108T162135Z/v23/capacity-access-readback/2026-11-12T130619.846988+0000/receipt.json
 
 2026-11-12T13:06:42.249465+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T130543.676091+0000/receipt.json
+
+2026-11-12T13:07:03.772601+00:00 — PRE-STEP R/bounded collect-json blend-plan-report-metadata-v23: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-12T13:07:12.893407+00:00 — RESULT R/bounded collect-json blend-plan-report-metadata-v23: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-12T130703.772205+0000/result.json; original remote job retained.
