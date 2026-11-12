@@ -8937,3 +8937,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:31:57.768795+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-06-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=128894412864. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T04:32:00.178913+00:00 — RESULT v23/selected reports fgd-f0-render-08-dist-v23: PARKED_SELECTED_OBSERVER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043156.409160+0000/receipt.json
+
+2026-11-12T04:32:03.553934+00:00 — RESULT v23/selected reports fgd-f0-render-06-dist-v23: PARKED_SELECTED_OBSERVER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043157.768402+0000/receipt.json
