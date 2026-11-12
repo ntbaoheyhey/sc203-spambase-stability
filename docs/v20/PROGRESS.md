@@ -9539,3 +9539,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:13:36.177516+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/f0-gate-owner-local-plan-v2/access-plan.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-12T05:13:41.951369+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T051336.177768+0000/result.json
+
+2026-11-12T05:13:49.244966+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/f0-gate-owner-local-plan-v2/access-plan.json and original source identities/receipts; account=mnhcutephoomaique, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-12T05:13:52.672045+00:00 — PRE-STEP v23/D-0 score closure reconciliation: authority=D-0/W.1-W.6/5b/5e; duplicate check=original 38 scorer identities, committed final checkpoints and active inherited collector; account=none/quota=0 GPU. Metadata only; preserve running jobs, original results, grants and amendments.
+
+2026-11-12T05:13:54.002097+00:00 — RESULT v23/D-0 score closure: all 38 original scorers submitted; preserve inherited controller and pending owners; evidence=outputs/v16_20261108T162135Z/v23/score-closure-reentry/2026-11-12T051352.671533+0000/receipt.json

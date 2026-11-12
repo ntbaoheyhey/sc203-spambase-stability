@@ -400,3 +400,17 @@ This corrects the inherited next-action text, which still mentioned submitting r
 ## 2026-11-12T05:08:30.409965+00:00 — F0 analysis destination correction
 
 All 38 scorers and the matched CPU checkpoints are retained. The unsubmitted F0 seal audits/gates will use sirvesta128 after a verified outward IAM denial. Only the destination account and corresponding bootstrap identity change; original numerical source hashes, seals, support and gates do not. Evidence: `outputs/v16_20261108T162135Z/v23/f0-gate-owner-local-plan-v2/receipt.json`.
+
+## 2026-11-12T05:13:54.000959+00:00 — score closure handoff reconciled
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| D-0, Phase R, W.1 sampler, W.2 mounted dataset | DONE | Original committed hashes reverified in the receipt below. |
+| Matched F0 CPU training and all 38 renders | DONE | Original step-77 checkpoints retained; each submitted scorer binds its original render. |
+| FGD/DFT scorer submission | DONE | 19 original version-1 identities per arm; each covers 64 train-dev sources / 448 variants without duplicate ownership. |
+| Original scorer collection and independent F0 gates | IN PROGRESS | Preserve original identities; collect only missing terminal reports, then audit seals and run unchanged gates on Kaggle. |
+| W.3 literature/contracts/cost, validity, fixed baselines | DONE | Prior completed evidence retained; no repeated research, tests or scoring. |
+| Blend frontier and operations | IN PROGRESS | Preserve serial original blend owner and watcher. |
+| F1, G-F1, V.6 switch, F2 freeze | NOT STARTED | Await independent F0 quality/sanity results. |
+
+This corrects the inherited next-action text, which still mentioned submitting renders and collecting training although both were complete. No authorization is re-recorded. Evidence: `outputs/v16_20261108T162135Z/v23/score-closure-reentry/2026-11-12T051352.671533+0000/receipt.json`.
