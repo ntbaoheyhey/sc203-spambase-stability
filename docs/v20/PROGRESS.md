@@ -12623,3 +12623,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:24:52.399745+00:00 — PRE-STEP v23/D-0 report continuation: authority=D-0/5b/W.6; duplicate check=original gate identities, frozen 55-owner binding, all descendant intents and retained collections; account=none/GPU=0. Metadata reconciliation only; no scientific computation, submission or repeated amendment.
 
 2026-11-12T13:24:52.689620+00:00 — RESULT v23/report continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T132452.399326+0000/receipt.json
+
+2026-11-12T13:25:04.041103+00:00 — PRE-STEP R/bounded collect-json blend-plan-seal-export-check-v23: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
+
+2026-11-12T13:25:05.204541+00:00 — PRE-STEP v23/finite original Pareto collections: authority=V change2/W.6/5b; duplicate check=terminal COMPLETE, absent summary collection, immutable original identities and exact-transport owner; accounts=cementtttt,mnhcutephoomaique/GPU=0. Serialize each account; preserve all metric seals and download selected small reports only. No automatic retry or scientific computation.
+
+2026-11-12T13:25:06.577526+00:00 — PRE-STEP v23/selected original reports blend-score-owner-17-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=69487337088. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T13:25:07.784273+00:00 — PRE-STEP v23/selected original reports blend-score-owner-06-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=69384928896. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T13:25:08.990159+00:00 — RESULT R/bounded collect-json blend-plan-seal-export-check-v23: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-12T132504.040756+0000/result.json; original remote job retained.
