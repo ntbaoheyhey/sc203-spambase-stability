@@ -8563,3 +8563,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:32:58.900203+00:00 — PRE-STEP R/poll dft-f0-score-10-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=aajayagh, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-score-10-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T00:33:02.126404+00:00 — RESULT R/poll dft-f0-score-10-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T003258.900469+0000/result.json; no retry.
+
+2026-11-12T00:33:09.384975+00:00 — PRE-STEP R/submit dft-f0-score-03-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-score-03-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T00:33:16.846752+00:00 — RESULT R/submit dft-f0-score-03-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T003309.385179+0000/result.json; no retry.
