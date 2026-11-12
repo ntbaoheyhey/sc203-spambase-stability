@@ -13415,3 +13415,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:52:46.631291+00:00 — PRE-STEP v23/bounded F0 transport certificate: authority=W.6/5e/5b; duplicate check=original F0 gates retained and unique certificate absent; account=cementtttt/CPU/GPU=0. Prepare eight synthetic contracts and original metadata hash checks on Kaggle; no gate recovery, scoring or statistics.
 
 2026-11-12T15:52:46.637391+00:00 — RESULT v23/bounded F0 transport prepared; evidence=outputs/v16_20261108T162135Z/v23/f0-bound-mount-contracts-v1/receipt.json
+
+2026-11-12T15:52:59.971287+00:00 — PRE-STEP v23/original gate output-stage observation: authority=5b/5e/W.6; duplicate check=original immutable gate identities and no scientific requests; account=sirvesta128/GPU=0. Empty live streams do not establish a stall; read one metadata output page per original gate, without fetching any output URL or changing jobs.
+
+2026-11-12T15:53:04.497724+00:00 — RESULT v23/original gate output-stage observation preserved; evidence=outputs/v16_20261108T162135Z/v23/gate-output-observation/2026-11-12T155259.971013+0000/receipt.json
