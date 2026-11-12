@@ -1,19 +1,19 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T14:30:33.015828+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T14:31:18.577287+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 observe original active gate and Pareto jobs
-Exact next action: Collect terminal original gate/Pareto reports; first-submit only verified unique unsubmitted owners within free CPU slots. Preserve sealed scores and independent F0/F1/F2 gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7a91542e32e5704aa646eed8b9fb84d489d5eb45`.
+Phase/step: v23 collect original final report blend-plan-final-assembly-check-v23
+Exact next action: Complete original seal exports and metadata audit; preserve active F0 gates and Pareto scorers. Bind complete raw-seal union and report on Kaggle only after all owners finish.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4055dfbd3286ddfd79aea10037799bb58d1abd1b`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T143033.015828+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 80.196 GB (80195977216 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T143118.577287+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 80.256 GB (80255729664 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 408 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| cementtttt | cementtttt/sc203-final-pareto-assembly-checks / 144610315 | 2026-11-12T14:24:54.436230+00:00 | COMPLETE / 2026-11-12T14:30:32.840110+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| cementtttt | cementtttt/sc203-final-pareto-assembly-checks / 144610315 | 2026-11-12T14:24:54.436230+00:00 | COMPLETE / 2026-11-12T14:31:16.198735+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-report-metadata-r1 / 144599164 | 2026-11-12T13:14:45.762126+00:00 | ERROR / 2026-11-12T13:36:56.904905+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-o01-postmetric-recovery / 144585495 | 2026-11-12T11:36:13.113514+00:00 | COMPLETE / 2026-11-12T14:29:41.284808+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v23-fixed-o02-r1 / 144587287 | 2026-11-12T11:50:08.434381+00:00 | RUNNING / 2026-11-12T14:29:48.044842+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |

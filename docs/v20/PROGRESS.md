@@ -12927,3 +12927,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:29:31.430677+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T14:30:32.938529+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T142931.429979+0000/receipt.json
+
+2026-11-12T14:31:10.198130+00:00 — PRE-STEP v23/final report collector extension: authority=W.6/5b; duplicate check=original COMPLETE assembly certificate without summary receipt and existing bounded collector; account=none/GPU=0. Add exact certificate/final-report schema checks only; no tests, metrics, statistics or audio on Mac.
+
+2026-11-12T14:31:13.103545+00:00 — PRE-STEP v23/selected final report blend-plan-final-assembly-check-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=cementtttt/CPU/GPU=0. Selected JSON only; maximum transfer bytes=100000000, projected free=80163438336. No audio, score, gate or bootstrap computation.
+
+2026-11-12T14:31:18.470629+00:00 — RESULT v23/selected final report blend-plan-final-assembly-check-v23: PARKED_REPORT_OBSERVER; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T143113.102903+0000/receipt.json
