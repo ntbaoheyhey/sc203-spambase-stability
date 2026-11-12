@@ -10093,3 +10093,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:37:59.478651+00:00 — RESULT v23/Pareto original render submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/parallel-first-submissions/2026-11-12T063752.165415+0000/receipt.json
 
 2026-11-12T06:39:13.778898+00:00 — RESULT v23/selected reports fgd-f0-score-02-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T063743.918867+0000/receipt.json
+
+2026-11-12T06:39:16.792079+00:00 — RESULT v23/selected reports fgd-f0-score-07-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T063746.858877+0000/receipt.json
+
+2026-11-12T06:39:17.451517+00:00 — RESULT v23/selected reports fgd-f0-score-06-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T063742.442532+0000/receipt.json
+
+2026-11-12T06:39:17.874860+00:00 — RESULT v23/selected reports fgd-f0-score-19-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T063745.182530+0000/receipt.json
+
+2026-11-12T06:39:22.201756+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.

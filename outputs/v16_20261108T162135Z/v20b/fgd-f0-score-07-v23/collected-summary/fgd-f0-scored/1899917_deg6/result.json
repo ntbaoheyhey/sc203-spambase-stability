@@ -1,0 +1,70 @@
+{
+  "sample_id": "1899917_deg6",
+  "source_id": "1899917",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "xband",
+    "comp"
+  ],
+  "prompt": "Even out the EQ. Can you fix the strong compression effect in this audio by expanding the dynamic range?",
+  "clean_sha256": "f2f1deecd827c2ae0872d2c502e81b1aac4e1bd9cffeee5e9530b268e0935d25",
+  "scores": {
+    "oracle": {
+      "ssim": 0.4739041639655351,
+      "visqol": 3.16956294
+    },
+    "clean_condition": {
+      "ssim": 0.4739142112391478,
+      "visqol": 3.1695941666666663
+    },
+    "noise_condition": {
+      "ssim": 0.473900039201399,
+      "visqol": 3.16957719
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1899917_deg6",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "b504be7a5a3519f73c2595ee17f73d90adad1ef64dcaf6cc0eb7e722ad95cae9",
+    "shared_perturbed_latent_sha256": "7aea953bfce97969f163f1c073d680eabd891ffaed5ccc168c5af9c126b7bc24",
+    "latent_noise_sha256": "3c693c9d104507faf541bbd31ccb852a253fc820006eb4449bce16c7cd8ab6a0",
+    "input_sha256": "70c063843016cde2dde7dbbf32bbebb5b4e212d1cdbf63791c0578017913bc92",
+    "clean_condition_sha256": "1c9b6fff509e2b6ff436843b4704138fa2f2697e4319d3e391fb840882695820",
+    "noise_condition_sha256": "e9a9036d0d39d539e220e7512b2a9403f183c61c70c62ce88a7ade1a77236256",
+    "input_rms": 0.07091867860663821,
+    "noise_condition_rms": 0.07091867880975888,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "a3c89b9bff84004fec8f8d0429bc68b898c8e33e6d35d685970cd82679710580",
+    "prompt": "Even out the EQ. Can you fix the strong compression effect in this audio by expanding the dynamic range?",
+    "rendered_hashes": {
+      "oracle": "04ab2c1801367d5e08a590c4b6351d0e090fad214b18c98ca01326c2a42dd00e",
+      "clean_condition": "fea00d906393c6c2a361dcfc9536c750db7a12776b2f9094309edabc5ece86a6",
+      "noise_condition": "ea420db10bc8e1f1e1a55459730aeaf8157fbf144ea35b3825184433eb3958b6"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}
