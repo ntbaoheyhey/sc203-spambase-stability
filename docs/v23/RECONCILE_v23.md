@@ -650,3 +650,16 @@ No authorization entry repeated. Evidence: `outputs/v16_20261108T162135Z/v23/pq-
 | W.4-W.6 operations and GPU ledger | IN PROGRESS | Kaggle-only compute; current disk and existing receipts retained. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/joint-freeze-closure-v1/receipt.json`. No amendment, scientific request or original job repeated.
+
+## 2026-11-12T08:08:15.981638+00:00 — resumed frozen Pareto scorer inputs
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R, W.1/W.2/W.3 and matched 77-step CPU pair | DONE | Prior original receipts retained; no rerun. |
+| F0 full-support independent gates | IN PROGRESS | Original sirvesta128 jobs read RUNNING at 08:07Z; preserve identities. |
+| Joint request freeze and 14/7/5 software contracts | DONE | Committed closure receipt and immutable planner. |
+| Unique remaining scorer bindings | DONE | 17 blend and 38 PQ owners in frozen-pareto-score-binding-v1. |
+| Private input verification and first submission | IN PROGRESS | Resume exact grant plan; only verified, never-submitted owners within free CPU capacity. |
+| Pareto report, G-F1, two-seed robustness and F2 | NOT STARTED | Complete evidence and unchanged scientific gates required. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/continued-private-pareto-inputs/2026-11-12T080815.973663+0000/receipt.json`. No amendment or metric repeated.
