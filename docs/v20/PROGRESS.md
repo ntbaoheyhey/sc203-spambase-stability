@@ -9439,3 +9439,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:06:35.642460+00:00 — PRE-STEP v23/private gate grant readback: authority=5e/W.6 and existing private sharing; duplicate check=one rejected SetIamPolicy receipt, no new write; accounts=sirvesta128 then lquangnhtt, read-only/GPU=0. Verify original owner/version/source and effective recipient access before choosing an allowed transport remedy.
 
 2026-11-12T05:06:39.970370+00:00 — RESULT v23/private gate grant readback: original denied write not repeated; evidence=outputs/v16_20261108T162135Z/v23/gate-permission-readback/2026-11-12T050635.641951+0000/receipt.json
+
+2026-11-12T05:07:21.989071+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/f0-gate-private-plan-v1/access-plan.json and original source identities/receipts; account=tietietie, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-12T05:07:30.104412+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T050721.989716+0000/result.json
