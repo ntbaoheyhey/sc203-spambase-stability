@@ -12933,3 +12933,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:31:13.103545+00:00 — PRE-STEP v23/selected final report blend-plan-final-assembly-check-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=cementtttt/CPU/GPU=0. Selected JSON only; maximum transfer bytes=100000000, projected free=80163438336. No audio, score, gate or bootstrap computation.
 
 2026-11-12T14:31:18.470629+00:00 — RESULT v23/selected final report blend-plan-final-assembly-check-v23: PARKED_REPORT_OBSERVER; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T143113.102903+0000/receipt.json
+
+2026-11-12T14:32:01.129994+00:00 — PRE-STEP v23/local collection guard repair: authority=fix-1/W.6; original observer ended with NameError before any download, no summary receipt, no remote mutation. Correct validator placement, preserve failed receipt, and continue original certificate collection; account=cementtttt/CPU/GPU=0.
+
+2026-11-12T14:32:02.908351+00:00 — PRE-STEP v23/selected final report blend-plan-final-assembly-check-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=cementtttt/CPU/GPU=0. Selected JSON only; maximum transfer bytes=100000000, projected free=80147566336. No audio, score, gate or bootstrap computation.
+
+2026-11-12T14:32:09.975040+00:00 — RESULT v23/selected final report blend-plan-final-assembly-check-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T143202.907729+0000/receipt.json

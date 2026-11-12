@@ -1,17 +1,16 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T14:31:18.577287+00:00; overwritten after each step (maximum 60 lines).
+Updated UTC: 2026-11-12T14:32:10.111174+00:00; overwritten after each step (maximum 60 lines).
 Phase/step: v23 collect original final report blend-plan-final-assembly-check-v23
 Exact next action: Complete original seal exports and metadata audit; preserve active F0 gates and Pareto scorers. Bind complete raw-seal union and report on Kaggle only after all owners finish.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4055dfbd3286ddfd79aea10037799bb58d1abd1b`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b1c93bcef15bea2dcb18cc5d66e854e42cb0a6b4`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T143118.577287+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 80.256 GB (80255729664 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T143210.111174+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 80.247 GB (80247193600 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 408 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| cementtttt | cementtttt/sc203-final-pareto-assembly-checks / 144610315 | 2026-11-12T14:24:54.436230+00:00 | COMPLETE / 2026-11-12T14:31:16.198735+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-report-metadata-r1 / 144599164 | 2026-11-12T13:14:45.762126+00:00 | ERROR / 2026-11-12T13:36:56.904905+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-o01-postmetric-recovery / 144585495 | 2026-11-12T11:36:13.113514+00:00 | COMPLETE / 2026-11-12T14:29:41.284808+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v23-fixed-o02-r1 / 144587287 | 2026-11-12T11:50:08.434381+00:00 | RUNNING / 2026-11-12T14:29:48.044842+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
