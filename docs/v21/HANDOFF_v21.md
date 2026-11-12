@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T00:21:49.058231+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T00:22:10.425742+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 observe active final F0 and Pareto owners
-Exact next action: Collect only terminal original reports, repair local-only dispatch failures without resubmitting remote jobs, continue unique F0 scorers and paired rendering; F1/F2 stay gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `5bb1266f0196ea5baa6741981821f8cb6b8175ef`.
+Phase/step: v23 prepare exact private ViSQOL access for F0 scorers
+Exact next action: Apply and read back the existing ViSQOL notebook private viewers; verify each prepared scorer before one submission. Preserve running jobs and all sealed results.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `6f96e84876db3ade9bbe79dd735d54de59536d35`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T002149.058231+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 82.654 GB (82653663232 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T002210.425742+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 82.594 GB (82594316288 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 224 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

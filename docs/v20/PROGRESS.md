@@ -8445,3 +8445,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:20:55.025534+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-12T00:21:49.015512+00:00 — RESULT v23/F0 wave observation: 21 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T002055.024977+0000/receipt.json
+
+2026-11-12T00:22:10.356938+00:00 — PRE-STEP v23/F0 ViSQOL private-input diagnosis: authority=W.6/5b/5e and existing private SC203 sharing; duplicate check=403 occurred before submission, original transport retained; account=none/GPU=0. Prepare exact existing ViSQOL notebook viewers only, then verify recipients before any unique scorer submit.
+
+2026-11-12T00:22:10.389217+00:00 — RESULT v23/F0 ViSQOL access diagnosis: exact third dependency denied, two earlier mounts verified; evidence=outputs/v16_20261108T162135Z/v23/f0-visqol-private-access-v1/receipt.json

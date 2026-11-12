@@ -667,3 +667,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one original pre-metric failure; first diagnosed recovery prepared, not submitted.
 - Next: create only the missing temporary parent in the launch entry; verify inputs and capacity, then submit the distinct recovery once. Apply the same setup to the never-submitted FGD scorer.
 - User decision: none under existing pre-metric recovery authority; metric pins and gates remain unchanged.
+
+## 2026-11-12T00:22:10.389019+00:00 — F0 scorer ViSQOL private input
+
+- Item: cementtttt cannot read the original ViSQOL notebook (HTTP403); no score job submitted.
+- Evidence: `outputs/v16_20261108T162135Z/v23/f0-visqol-private-access-v1/receipt.json`.
+- Attempts: one recipient metadata probe, zero metric calls.
+- Next: preserve owner/version and merge only approved SC203 Viewer grants, then verify recipients.
+- User decision: none within existing private sharing authority.
