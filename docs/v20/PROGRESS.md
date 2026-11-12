@@ -9807,3 +9807,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:01:26.048135+00:00 — RESULT v23/F0 gate private input readback: PRIVATE_GATE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-gate-access/2026-11-12T060101.328248+0000/receipt.json
 
 2026-11-12T06:01:51.489358+00:00 — RESULT v23/F0 wave observation: 12 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T060115.185699+0000/receipt.json
+
+2026-11-12T06:02:02.815332+00:00 — PRE-STEP v23/serialized first F0 request: authority=section 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=sirvesta128/CPU/GPU=0, active CPU owners=['fgd-f0-score-04-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T06:02:11.500216+00:00 — RESULT v23/serialized first F0 request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T060202.814809+0000/receipt.json
