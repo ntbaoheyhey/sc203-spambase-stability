@@ -8895,3 +8895,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:59:33.133640+00:00 — RESULT R/poll dft-f0-score-17-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T005929.536742+0000/result.json; no retry.
 
 2026-11-12T00:59:39.254869+00:00 — RESULT v23/finite original F0 scoring wave: evidence=outputs/v16_20261108T162135Z/v23/finite-score-waves/2026-11-12T003933.762631+0000/receipt.json; inspect each failed observation independently, never retry a metric or job automatically.
+
+2026-11-12T04:22:44.506548+00:00 — STATE HEAD mismatch: prior checkpoint 3ff55e78ad9b3071470a1c638b14ad0786ea1706, live acf61d308b81cc22142ad6120c98143c48345289; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T042244.506548+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
