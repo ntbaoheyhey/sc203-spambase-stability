@@ -1,20 +1,19 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T14:13:30.289160+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T14:14:08.386752+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 submit unique Pareto contract or plan
-Exact next action: Collect original F0 gates and Pareto contracts; freeze complete request ownership on Kaggle before new PQ or blend scoring. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `472dc919d2eb00bb18085a6408efd595e4fd9753`.
+Phase/step: v23 collect original final report blend-plan-f0-seals-05-pcm16-v23
+Exact next action: Complete original seal exports and metadata audit; preserve active F0 gates and Pareto scorers. Bind complete raw-seal union and report on Kaggle only after all owners finish.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `c137bcfaaff40b81ae72fb5a028283f686da1845`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T141330.289160+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 81.823 GB (81822846976 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T141408.386752+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 81.758 GB (81758334976 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 406 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| sirvesta128 | sirvesta128/sc203-v23-original-f0-seals-05 / 144607030 | 2026-11-12T14:04:53.512776+00:00 | COMPLETE / 2026-11-12T14:11:37.379715+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
-| tnpham1710 | tnpham1710/sc203-v23-original-f0-seals-07 / 144606216 | 2026-11-12T13:59:26.320741+00:00 | COMPLETE / 2026-11-12T14:11:33.760267+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
+| tnpham1710 | tnpham1710/sc203-v23-original-f0-seals-07 / 144606216 | 2026-11-12T13:59:26.320741+00:00 | COMPLETE / 2026-11-12T14:14:06.682834+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | cementtttt | cementtttt/sc203-v23-pareto-original-seals / 144608546 | 2026-11-12T14:13:18.313855+00:00 | NOT_YET_POLLED / 2026-11-12T14:13:18.313855+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-pcm16-original-report-metadata / 144605939 | 2026-11-12T13:57:26.694238+00:00 | RUNNING / 2026-11-12T14:12:28.856422+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-report-metadata-r1 / 144599164 | 2026-11-12T13:14:45.762126+00:00 | ERROR / 2026-11-12T13:36:56.904905+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |

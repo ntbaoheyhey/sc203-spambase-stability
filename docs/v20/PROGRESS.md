@@ -12867,3 +12867,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:13:15.795159+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=cementtttt/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T14:13:21.205960+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T141315.794767+0000/receipt.json
+
+2026-11-12T14:14:02.911924+00:00 — PRE-STEP v23/selected final report blend-plan-f0-seals-05-pcm16-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=sirvesta128/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=81685911360. No audio, score, gate or bootstrap computation.
+
+2026-11-12T14:14:04.391899+00:00 — PRE-STEP v23/selected final report blend-plan-f0-seals-07-pcm16-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=tnpham1710/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=81685460800. No audio, score, gate or bootstrap computation.
+
+2026-11-12T14:14:08.296830+00:00 — RESULT v23/selected final report blend-plan-f0-seals-05-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T141402.911163+0000/receipt.json
+
+2026-11-12T14:14:09.436218+00:00 — RESULT v23/selected final report blend-plan-f0-seals-07-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T141404.390788+0000/receipt.json
