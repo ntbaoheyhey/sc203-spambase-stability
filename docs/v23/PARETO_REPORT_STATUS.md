@@ -9,3 +9,7 @@ Evidence: `outputs/v16_20261108T162135Z/v23/pareto-report-inputs-v1/receipt.json
 ## 2026-11-12T12:40:30.560784+00:00 — input contracts passed; exact metadata audit prepared
 
 The original Kaggle input certificate is PASS, eight tests and zero errors/failures. The original resumed seal-report certificate is PASS, eleven tests and zero errors/failures. A unique CPU metadata audit is prepared using the unchanged original payload and frozen plans. It must establish all 64 sources, 448 variants and 6,720 cells before the remaining original F0/new-owner raw seals can feed the registered Pareto report. No scientific verdict or statistic is produced by this preparation. Evidence: `outputs/v16_20261108T162135Z/v23/pareto-report-metadata-binding-v1/receipt.json`.
+
+## 2026-11-12T13:18:14.998507+00:00 — compact original seals prepared
+
+Seven synthetic Kaggle-only checks cover exact owner paths, wrong report/checkpoint pins, unowned or duplicated requests, changed raw result bytes, incomplete unions and preservation of partial evidence. The eleven-test seal reader and all numerical functions remain byte-identical. This prepares transport of sealed metadata for the Pareto report; it does not repeat either running F0 gate or any score. Remote certification, complete metadata audit and exact original-owner bindings remain required. Evidence: `outputs/v16_20261108T162135Z/v23/compact-seal-export-contracts-v1/receipt.json`.

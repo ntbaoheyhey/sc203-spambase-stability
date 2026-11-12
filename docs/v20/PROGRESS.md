@@ -12597,3 +12597,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:16:09.314310+00:00 — PRE-STEP v23/exact Pareto owner binding: authority=V change 2/W.6/5e; duplicate check=original terminal pre-metric failure or no submission, frozen owner retained, no recovery intent; account=sirvesta128/CPU/GPU=0. Use the passing 40-test exact transport and owned-directory fix. Reuse the already mounted combined model/wheel dataset, with original manifest size/hash pins; scope unchanged model/ViSQOL discovery. The inherited missing-model diagnosis is corrected by the original combined-cache manifest. No numerical recipe or request key changes.
 
 2026-11-12T13:16:09.400795+00:00 — RESULT v23/exact Pareto owner prepared; private-access check and one submission remain; evidence=outputs/v16_20261108T162135Z/v23/certified-pareto-owner-bindings/blend-score-pq-owner-31-certified-v23/receipt.json
+
+2026-11-12T13:16:23.330063+00:00 — PRE-STEP v23/compact original-seal export contracts: authority=V change2/W.6/5e; duplicate check=existing gate jobs and unchanged 11-test seal validator retained, no exporter or final report exists; account=none during source preparation/GPU=0. Prepare a metadata-only transport of exact original request/result/complete bytes on Kaggle for the final Pareto union; no scoring, gate statistics, local tests or audio.
+
+2026-11-12T13:18:14.988146+00:00 — PRE-STEP v23/seal-export certificate binding: authority=V change2/W.6/5e; duplicate check=new unique seven-test transport owner absent, original 11-test seal reader retained, active F0 gates and all scorers preserved; account=mnhcutephoomaique/CPU/GPU=0. No local test, metric, audio or statistics; immutable prior numerical modules are reused.
+
+2026-11-12T13:18:14.998946+00:00 — RESULT v23/compact original-seal contracts prepared; evidence=outputs/v16_20261108T162135Z/v23/compact-seal-export-contracts-v1/receipt.json
