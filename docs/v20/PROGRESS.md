@@ -13265,3 +13265,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:25:40.197874+00:00 — PRE-STEP v23/selected final report blend-plan-pareto-seals-vientaifjs-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=vientaifjs/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=79239436096. No audio, score, gate or bootstrap computation.
 
 2026-11-12T15:25:47.242504+00:00 — RESULT v23/selected final report blend-plan-pareto-seals-vientaifjs-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T152540.197382+0000/receipt.json
+
+2026-11-12T15:26:34.070631+00:00 — PRE-STEP v23/Pareto figures: authority=V change2/5e/W.6; duplicate check=existing final-report binding and prose renderer, no Pareto figure worker found; account=none/GPU=0. Prepare plotting of original final JSON only; rendering runs on Kaggle after complete report collection, without new metric or bootstrap.
+
+2026-11-12T15:26:35.782029+00:00 — PRE-STEP v23/figure source preparation: authority=V change2/5e/W.6; duplicate check=absent figure preparation, final statistical report still separate; account=none/GPU=0. Source edits only; no local plot, test or statistics.
