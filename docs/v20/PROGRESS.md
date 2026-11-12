@@ -9649,3 +9649,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:28:15.102104+00:00 — PRE-STEP v23/F0 paired identity receipt check: authority=W.1 pairing rule/W.6/5b; duplicate check=no prior paired-identity receipt, all 38 original renders retained; account=none/GPU=0. Compare small JSON identity fields only; no audio, statistical analysis, metric request or new job.
 
 2026-11-12T05:28:16.046421+00:00 — RESULT v23/F0 paired identity: PASS, 448 paired original render receipts; evidence=outputs/v16_20261108T162135Z/v23/f0-paired-identity-v1/receipt.json
+
+2026-11-12T05:28:24.201684+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T05:28:53.670062+00:00 — RESULT v23/F0 wave observation: 15 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T052824.201018+0000/receipt.json
