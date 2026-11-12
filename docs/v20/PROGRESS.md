@@ -10935,3 +10935,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:58:13.855394+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=lquangnhtt/CPU/GPU=0, active CPU owners=['blend-score-pq-owner-01-v23', 'blend-score-owner-08-v23', 'blend-score-owner-15-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T08:58:19.733058+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T085813.855153+0000/receipt.json
+
+2026-11-12T08:58:28.467413+00:00 — PRE-STEP v23/original gate progress: authority=5b/5e/W.6; duplicate check=original submitted gates, read-only logs; account=sirvesta128/GPU=0. Serial bounded reads; no scientific execution or interruption.
+
+2026-11-12T08:58:57.625191+00:00 — PRE-STEP v23/selected original reports blend-score-owner-06-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=104115936896. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T08:58:59.194197+00:00 — PRE-STEP v23/selected original reports blend-score-owner-03-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=104115445376. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T08:59:00.675471+00:00 — PRE-STEP v23/selected original reports blend-score-owner-07-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=104114822784. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T08:59:01.387353+00:00 — RESULT v23/original gate progress observed; evidence=outputs/v16_20261108T162135Z/v23/gate-live-observations/2026-11-12T085828.466986+0000/receipt.json
