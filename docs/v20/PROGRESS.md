@@ -9115,3 +9115,17 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:42:47.270878+00:00 — RESULT v23/F0 wave observation: 6 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T044237.673453+0000/receipt.json
 
 2026-11-12T04:43:08.620449+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=cementtttt/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T04:43:15.256670+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T044308.620092+0000/receipt.json
+
+2026-11-12T04:43:16.870373+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=tnpham1710/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T04:43:17.060146+00:00 — RESULT v23/F0 score binding: fgd-f0-score-16-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-16-v23-binding-v2/receipt.json
+
+2026-11-12T04:43:18.175738+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=tietietie/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T04:43:18.357819+00:00 — RESULT v23/F0 score binding: fgd-f0-score-14-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-14-v23-binding-v2/receipt.json
+
+2026-11-12T04:43:18.829692+00:00 — PRE-STEP v22/next serial Pareto binding: authority=v22 V change 2 and 5b/5e; duplicate check=first uncollected registered owner, no existing folder or registry identity, all earlier owners collected; account=lquangnhtt/CPU/GPU=0. Preserve every source and scientific scorer; extend only sparse original-seal transport to the complete predecessor chain.
+
+2026-11-12T04:43:20.134417+00:00 — PRE-STEP v23/selected original reports dft-f0-score-02-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=132009764608. No imported metric tree, audio, latent, model or archive download.
