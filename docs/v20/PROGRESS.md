@@ -8845,3 +8845,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:55:45.940734+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-12T00:57:00.190182+00:00 — RESULT v23/F0 wave observation: 30 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T005545.940400+0000/receipt.json
+
+2026-11-12T00:57:08.360087+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=lquangnhtt/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T00:57:08.524960+00:00 — RESULT v23/F0 score binding: dft-f0-score-09-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-09-v23-binding-v2/receipt.json
