@@ -11365,3 +11365,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:31:08.755055+00:00 — PRE-STEP v23/inherited short-owner checkpoint: authority=D-0/5b/fix-1/W.6; duplicate check=existing complete owner inventory and preserved short bundle, no new remote calls; account=none/GPU=0. Repair only local rejected-receipt schema compatibility and finish the interrupted checkpoint; no inventory, metric or job replay.
 
 2026-11-12T10:31:08.789031+00:00 — RESULT v23/inherited short-owner checkpoint repaired; preserved original absence evidence and short identity; evidence=outputs/v16_20261108T162135Z/v23/short-owner-checkpoint-repair/2026-11-12T103108.755318+0000/receipt.json
+
+2026-11-12T10:31:27.865635+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T10:31:32.686256+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T103127.865271+0000/receipt.json
