@@ -11301,3 +11301,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:13:54.421604+00:00 — PRE-STEP v23/selected original reports blend-plan-mount-direct-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=50000000, projected free=99836211072. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T10:14:27.913752+00:00 — RESULT v23/selected reports blend-plan-mount-direct-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T101354.421036+0000/receipt.json
+
+2026-11-12T10:15:05.192643+00:00 — PRE-STEP R/poll blend-plan-exact-small-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-plan-exact-small-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T10:15:08.618560+00:00 — RESULT R/poll blend-plan-exact-small-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T101505.193339+0000/result.json; no retry.

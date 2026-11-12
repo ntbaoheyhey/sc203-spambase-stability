@@ -1,17 +1,17 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T10:14:28.036779+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 collect selected blend-plan-mount-direct-r1-v23 reports
-Exact next action: Collect terminal original gate/Pareto results; audit original raw seals on Kaggle before the full Pareto report. Preserve unique ownership and keep F1/F2 gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `e1d2ceb45338cc67f6c009bfeca2c4f650f8f38e`.
+Updated UTC: 2026-11-12T10:15:08.692140+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 R poll blend-plan-exact-small-v23
+Exact next action: Collect exact-launch certificate if terminal, then bind only unscored unique Pareto owners; preserve active original F0 gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `09de3320096e83a34b6d8bd9ff7b7647c1c5a777`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T101428.036779+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 99.877 GB (99876839424 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T101508.692140+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 99.819 GB (99819102208 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 336 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v20-blend-plan-exact-small-v23-20261110 / 144572857 | 2026-11-12T10:13:36.286984+00:00 | NOT_YET_POLLED / 2026-11-12T10:13:36.286984+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-blend-plan-exact-small-v23-20261110 / 144572857 | 2026-11-12T10:13:36.286984+00:00 | RUNNING / 2026-11-12T10:15:08.544748+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T10:07:02.531912+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T10:06:59.702196+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-dft-f0-gate-v23-20261110 / 144535925 | 2026-11-12T06:02:05.460240+00:00 | RUNNING / 2026-11-12T10:10:33.633366+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
