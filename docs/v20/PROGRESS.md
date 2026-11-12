@@ -11111,3 +11111,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:37:19.698270+00:00 — PRE-STEP v23/terminal probe collector repair: authority=W.6/5e/fix-1; duplicate check=original mount probe identity and terminal CANCEL_ACKNOWLEDGED, no replacement submission; account=none/GPU=0. Preserve old collector; recognize the documented terminal status for small original JSON/log collection only.
 
 2026-11-12T09:37:19.699666+00:00 — RESULT v23/terminal probe collector prepared; no remote request or local scientific execution; evidence=outputs/v16_20261108T162135Z/v23/terminal-probe-collector-v1
+
+2026-11-12T09:37:34.959603+00:00 — PRE-STEP v23/selected original reports blend-plan-mount-check-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=50000000, projected free=102312046464. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:37:40.903663+00:00 — RESULT v23/selected reports blend-plan-mount-check-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T093734.959072+0000/receipt.json
