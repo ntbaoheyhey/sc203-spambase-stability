@@ -9867,3 +9867,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:12:00.858264+00:00 — RESULT v23/Pareto private input readback: PARKED_PARALLEL_INPUT_ACCESS; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T061157.573158+0000/receipt.json
 
 2026-11-12T06:12:08.170326+00:00 — RESULT v23/selected reports fgd-f0-score-03-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T061036.708850+0000/receipt.json
+
+2026-11-12T06:12:25.922689+00:00 — PRE-STEP v23/D-0 verified continuation: authority=D-0/W.6/5b/5e; duplicate check=original scorer, render and reservation identities, persisted gate folders and active original controller; account=none/GPU=0. Metadata only; preserve completed work and all original owners.
+
+2026-11-12T06:12:26.243927+00:00 — RESULT v23/D-0 continuation: collections={'FGD': 10, 'DFT': 19}, submitted renders=6; evidence=outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T061225.922242+0000/receipt.json
+
+2026-11-12T06:12:28.015811+00:00 — PRE-STEP v23/selected original reports blend-render-04-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=1500000000, projected free=125617324288. No imported metric tree, audio, latent, model or archive download.
