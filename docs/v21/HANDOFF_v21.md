@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T06:00:20.510150+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T06:00:51.427774+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 reconcile verified F0 and parallel render continuation
-Exact next action: Preserve original F0 collector; submit each unique full-support gate after its 19 collections. Poll original blend renders, collect only terminal JSON, and dispatch remaining reserved renders into verified free CPU slots. Freeze global request ownership before scoring; F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d60c0c3c5cb7d3349f35f98fee9e81e0a953a9f8`.
+Phase/step: v23 bind unchanged full-support DFT gate
+Exact next action: Verify all twenty original private mounts, then submit this unique CPU gate once. Preserve original scores and thresholds. No fresh-test scoring.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ebb898f30728b9dfed9f73fac7106866cb7e3ccf`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T060020.510150+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 127.375 GB (127374663680 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T060051.427774+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 127.365 GB (127364775936 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 266 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

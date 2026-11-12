@@ -9795,3 +9795,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:00:20.203073+00:00 — PRE-STEP v23/D-0 verified continuation: authority=D-0/W.6/5b/5e; duplicate check=original scorer, render and reservation identities, persisted gate folders and active original controller; account=none/GPU=0. Metadata only; preserve completed work and all original owners.
 
 2026-11-12T06:00:20.435145+00:00 — RESULT v23/D-0 continuation: collections={'FGD': 9, 'DFT': 19}, submitted renders=4; evidence=outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T060020.202177+0000/receipt.json
+
+2026-11-12T06:00:51.106456+00:00 — PRE-STEP v23/full-support DFT gate binding: authority=section 2/W.6; duplicate check=all nineteen original score collections and no gate owner; account=lquangnhtt/CPU/GPU=0. Prepare original seal audit and unchanged source-bootstrap on Kaggle only. No local statistical or metric execution.
+
+2026-11-12T06:00:51.345158+00:00 — RESULT v23/full-support gate prepared: DFT; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-gate-v23-preparation-v1/receipt.json
