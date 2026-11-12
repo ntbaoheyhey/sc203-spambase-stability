@@ -12379,3 +12379,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:34:09.950397+00:00 — RESULT v23/selected reports blend-score-pq-owner-27-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T123403.410962+0000/receipt.json
 
 2026-11-12T12:34:10.351298+00:00 — RESULT v23/selected reports blend-score-pq-owner-25-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T123402.054548+0000/receipt.json
+
+2026-11-12T12:34:12.177481+00:00 — RESULT v23/selected reports blend-score-pq-owner-24-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T123404.883357+0000/receipt.json
