@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T05:33:12.875143+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 observe active final F0 and Pareto owners
-Exact next action: Collect only terminal original reports, repair local-only dispatch failures without resubmitting remote jobs, continue unique F0 scorers and paired rendering; F1/F2 stay gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `77a295dd817befcaae778977febd9aaa741b8ac9`.
+Updated UTC: 2026-11-12T05:33:53.878600+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 reconcile inherited F0 closure and off-array limitation
+Exact next action: Preserve the existing closure controller; when one arm has all 19 collected original partitions, bind its unique gate with prepare_final_gate_owner_local_v23.py, verify private mounts, and submit once on sirvesta128. Continue original blend owner; F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `d6ae07fae668e9b6eeb5f77ac61ab21e2ecc4401`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T053312.875143+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 128.147 GB (128146677760 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T053353.878600+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 128.154 GB (128154120192 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 261 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

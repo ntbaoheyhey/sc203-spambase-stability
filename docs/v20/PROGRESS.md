@@ -9663,3 +9663,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:32:40.904742+00:00 — RESULT v23/F0 wave observation: 15 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T053208.028857+0000/receipt.json
 
 2026-11-12T05:33:12.821420+00:00 — RESULT v23/F0 wave observation: 15 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T053238.461540+0000/receipt.json
+
+2026-11-12T05:33:53.293870+00:00 — PRE-STEP v23/inherited F0 closure review: authority=D-0/W.1/W.6/5b; duplicate check=original scorer submission/collection identities, paired-identity receipt and active closure controller; account=none/GPU=0. Metadata and source-code inspection only; preserve running jobs, original arrays/seals and amendments.
+
+2026-11-12T05:33:53.838516+00:00 — RESULT v23/inherited F0 review: original closure controller preserved; no off-array magnitude can be inferred from stored hashes; evidence=outputs/v16_20261108T162135Z/v23/inherited-f0-review/2026-11-12T053353.293422+0000/receipt.json

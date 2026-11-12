@@ -428,3 +428,16 @@ This corrects the inherited next-action text, which still mentioned submitting r
 | F1, G-F1, V.6 switch, F2 freeze | NOT STARTED | Await independent F0 quality/sanity results. |
 
 This corrects the inherited next-action text, which still mentioned submitting renders and collecting training although both were complete. No authorization is re-recorded. Evidence: `outputs/v16_20261108T162135Z/v23/score-closure-reentry/2026-11-12T052452.072432+0000/receipt.json`.
+
+## 2026-11-12T05:33:53.780099+00:00 — inherited scorer closure and hash limitation
+
+| Item | State | Evidence / continuation |
+|---|---|---|
+| Phase R, W.1 sampler/bounds, W.2 private cache, W.3 preparation/research | DONE | Original evidence retained and key hashes reverified. |
+| F0 CPU training, 38 renders and 38 scorer submissions | DONE | Original step-77 checkpoint pair and 448 shared latent/reference identities retained. |
+| Full F0 score collection / independent gates | IN PROGRESS | Original closure controller retained; collected FGD 9/19, DFT 16/19. |
+| Cross-job off/base numerical magnitude | NOT MEASURED | Original arrays were not persisted; hashes alone cannot quantify differences. Within-job w=0 rule is unchanged. |
+| Blend frontier | IN PROGRESS | Preserve original serial owner and predecessor seals. |
+| F1/G-F1, V.6 switch, F2 freeze | NOT STARTED | Independent F0 gates pending. |
+
+No amendment, scientific request or completed preparation was repeated. Evidence: `outputs/v16_20261108T162135Z/v23/inherited-f0-review/2026-11-12T053353.293422+0000/receipt.json`.
