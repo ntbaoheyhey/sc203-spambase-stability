@@ -331,3 +331,16 @@ Evidence: `outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-12T002811.6
 | W.3 actual F1 data integration / GPU profile | NOT STARTED | F0 quality gates remain pending |
 
 All earlier DONE rows and original F0 training, render and score owners are retained. Local collection/checkpoint errors caused no repeated remote operation. Closure receipt: `outputs/v16_20261108T162135Z/v23/encoder-x-cost-closure-v1/receipt.json`.
+
+## 2026-11-12T00:37:46.270370+00:00 — inherited F0 continuation reconciled
+
+| Item | State | Evidence |
+|---|---|---|
+| D-0; Phase R; W.1 replay/bounds; W.2 private mounted cache | DONE | Original committed hashes reverified in receipt below; no repeated computation. |
+| W.3 literature, encoder-X contracts and pinned CPU cost | DONE | Original profile hash retained; on-demand exact-window feature policy retained. |
+| Matched F0 training | DONE | Both original final CPU checkpoint results retained, fixed 77 steps. |
+| F0 rendering, scoring and unchanged independent gates | IN PROGRESS | DFT11 was accepted before a local Git lock interrupted its checkpoint; preserve its original kernel identity. |
+| Blend frontier and operations | IN PROGRESS | Original serial Pareto owners and watcher retained. |
+| F1 training/ablation/G-F1, V.6 switch, F2 freeze | NOT STARTED | Full F0 quality/sanity gates remain pending. |
+
+All earlier completed preparations, authorizations, metric-validity, baselines and research remain retained. No authorization re-recorded. Local Git contention is not a remote failure. Evidence: `outputs/v16_20261108T162135Z/v23/resume-local-checkpoint-0035-v1/receipt.json`.

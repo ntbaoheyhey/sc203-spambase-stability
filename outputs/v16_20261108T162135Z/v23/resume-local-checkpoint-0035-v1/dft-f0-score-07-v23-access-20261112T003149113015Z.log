@@ -1,0 +1,19 @@
+From https://github.com/ntbaoheyhey/sc203-spambase-stability
+ * branch                  research-v5-panel -> FETCH_HEAD
+Already up to date.
+fatal: path 'outputs/v16_20261108T162135Z/v20b/dft-f0-score-07-v23/spec.json' exists on disk, but not in 'HEAD'
+Traceback (most recent call last):
+  File "<HOME>/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v21/scripts/run_sc203_locked_v23.py", line 47, in <module>
+    runpy.run_path(str(target), run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File ".qa/v21/scripts/verify_prepared_inputs_r2_v23.py", line 17, in <module>
+    assert subprocess.check_output(['git','show','HEAD:'+str(spec_path)]) == spec_path.read_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'HEAD:outputs/v16_20261108T162135Z/v20b/dft-f0-score-07-v23/spec.json']' returned non-zero exit status 128.

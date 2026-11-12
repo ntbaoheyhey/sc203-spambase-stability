@@ -8595,3 +8595,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:34:30.540119+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=mnhcutephoomaique/GPU=0. No new metric, job, audio download or permission write.
 
 2026-11-12T00:34:36.010044+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T003430.539767+0000/receipt.json
+
+2026-11-12T00:34:43.449412+00:00 — PRE-STEP R/submit dft-f0-score-11-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-score-11-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T00:34:50.571100+00:00 — RESULT R/submit dft-f0-score-11-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T003443.449669+0000/result.json; no retry.
+
+2026-11-12T00:34:57.054751+00:00 — RESULT v23/finite original F0 scoring wave: evidence=outputs/v16_20261108T162135Z/v23/finite-score-waves/2026-11-12T003147.683737+0000/receipt.json; inspect each failed observation independently, never retry a metric or job automatically.
+
+2026-11-12T00:37:46.154865+00:00 — PRE-STEP v23/D-0 continuation and local checkpoint closure: authority=D-0/5b/fix-1/W.6; duplicate check=original successful DFT11 submission, finite-wave events and committed final-training/sampler/mount receipts; account=none/GPU=0. Preserve all remote identities, repair local Git-index contention only, and continue unique unsubmitted scores.
+
+2026-11-12T00:37:46.278845+00:00 — RESULT v23/D-0 and local checkpoint closure: original DFT11 accepted; local-only contention remedy preserves receipts and seals; evidence=outputs/v16_20261108T162135Z/v23/resume-local-checkpoint-0035-v1/receipt.json
