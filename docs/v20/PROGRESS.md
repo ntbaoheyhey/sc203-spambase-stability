@@ -11575,3 +11575,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T11:46:45.240616+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/compact-plan-private-readers-v1/grant-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
 
 2026-11-12T11:46:49.962619+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T114645.240885+0000/result.json
+
+2026-11-12T11:46:57.343150+00:00 — PRE-STEP v23/selected original reports blend-score-p01-post-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=98394365568. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T11:47:07.701366+00:00 — RESULT v23/selected reports blend-score-p01-post-r1-v23: PARKED_SELECTED_OBSERVER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T114657.342714+0000/receipt.json
