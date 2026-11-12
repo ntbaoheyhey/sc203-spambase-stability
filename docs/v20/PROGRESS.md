@@ -9071,3 +9071,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:40:26.462277+00:00 — RESULT v23/serialized first F0 request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T044020.060011+0000/receipt.json
 
 2026-11-12T04:40:44.792980+00:00 — RESULT v23/selected reports dft-f0-score-15-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043923.759337+0000/receipt.json
+
+2026-11-12T04:40:54.979356+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-02-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=132108085312. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:41:04.449026+00:00 — RESULT v22/serial blend collection: PASS_SERIAL_OWNED_SEALS_AND_ORIGINAL_INPUT_REUSE; evidence=outputs/v16_20261108T162135Z/v22/serial-blend-collections/2026-11-12T043234.756782+0000/receipt.json
