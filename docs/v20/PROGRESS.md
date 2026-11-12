@@ -9955,3 +9955,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:23:14.304508+00:00 — PRE-STEP v23/selected original reports blend-plan-routing-check-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=75000000, projected free=126823339840. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T06:23:21.967279+00:00 — RESULT v23/selected reports blend-plan-routing-check-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T062314.303966+0000/receipt.json
+
+2026-11-12T06:26:55.528751+00:00 — PRE-STEP v23/D-0 verified continuation: authority=D-0/W.6/5b/5e; duplicate check=original scorer, render and reservation identities, persisted gate folders and active original controller; account=none/GPU=0. Metadata only; preserve completed work and all original owners.
+
+2026-11-12T06:26:55.745670+00:00 — RESULT v23/D-0 continuation: collections={'FGD': 11, 'DFT': 19}, submitted renders=8; evidence=outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T062655.528026+0000/receipt.json
