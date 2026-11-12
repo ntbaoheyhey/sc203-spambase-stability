@@ -8449,3 +8449,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:22:10.356938+00:00 — PRE-STEP v23/F0 ViSQOL private-input diagnosis: authority=W.6/5b/5e and existing private SC203 sharing; duplicate check=403 occurred before submission, original transport retained; account=none/GPU=0. Prepare exact existing ViSQOL notebook viewers only, then verify recipients before any unique scorer submit.
 
 2026-11-12T00:22:10.389217+00:00 — RESULT v23/F0 ViSQOL access diagnosis: exact third dependency denied, two earlier mounts verified; evidence=outputs/v16_20261108T162135Z/v23/f0-visqol-private-access-v1/receipt.json
+
+2026-11-12T00:22:27.236236+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/f0-visqol-private-access-v1/access-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-12T00:22:32.595615+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T002227.236538+0000/result.json
