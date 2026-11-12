@@ -8699,3 +8699,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:47:14.164654+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=cementtttt/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
 
 2026-11-12T00:47:14.347186+00:00 — RESULT v23/F0 score binding: fgd-f0-score-15-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-15-v23-binding-v2/receipt.json
+
+2026-11-12T00:47:22.098574+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=cementtttt/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T00:47:30.069980+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T004722.098203+0000/receipt.json
