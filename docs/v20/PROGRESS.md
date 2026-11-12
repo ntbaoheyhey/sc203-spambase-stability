@@ -8335,3 +8335,21 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:01:51.310990+00:00 — RESULT v23/selected reports dft-f0-render-05-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T000118.510314+0000/receipt.json
 
 2026-11-12T00:01:55.630187+00:00 — RESULT v23/selected reports dft-f0-render-03-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T000116.928807+0000/receipt.json
+
+2026-11-12T00:05:02.981072+00:00 — PRE-STEP v22/next serial Pareto binding: authority=v22 V change 2 and 5b/5e; duplicate check=first uncollected registered owner, no existing folder or registry identity, all earlier owners collected; account=lquangnhtt/CPU/GPU=0. Preserve every source and scientific scorer; extend only sparse original-seal transport to the complete predecessor chain.
+
+2026-11-12T00:05:04.246145+00:00 — PRE-STEP v23/local collection lock remedy: authority=5c fix-1/W.6; duplicate check=original failed before remote identity and no collected files; account=none/GPU=0. Add bounded waiting on existing local mutexes only, preserve original collectors and transport. No scientific or remote retry.
+
+2026-11-12T00:05:04.247739+00:00 — RESULT v23/local collection mutex repair: evidence=outputs/v16_20261108T162135Z/v23/local-observer-lock-remedy-v1/receipt.json; existing owners and all sealed results retained.
+
+2026-11-12T00:05:05.626811+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=cementtttt/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T00:05:05.790044+00:00 — RESULT v23/F0 score binding: dft-f0-score-15-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-15-v23-binding-v2/receipt.json
+
+2026-11-12T00:05:06.663429+00:00 — PRE-STEP v23/selected original reports dft-f0-render-02-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=82843859008. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:05:07.905931+00:00 — PRE-STEP v23/selected original reports dft-f0-render-06-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=82843809856. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:05:09.122888+00:00 — PRE-STEP v23/selected original reports dft-f0-render-08-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=82839541824. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:05:20.698729+00:00 — RESULT v23/next serial Pareto bound: 20 contracts scheduled on Kaggle before scoring; Mac serialized original code/JSON only, all prior seals retained; evidence=outputs/v16_20261108T162135Z/v22/blend-dev-source-05-v22-binding-v1/receipt.json
