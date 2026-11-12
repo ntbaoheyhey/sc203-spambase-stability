@@ -1,0 +1,70 @@
+{
+  "sample_id": "1969881_deg5",
+  "source_id": "1969881",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "stereo",
+    "vocal"
+  ],
+  "prompt": "Raise the level of the vocals, please. Disentangle the left and right channels to give this song a stereo feeling.",
+  "clean_sha256": "88cab3e07916a7a31a932aba3f0f3704fcaa8f43f2f3686853c41f1555c2e253",
+  "scores": {
+    "oracle": {
+      "ssim": 0.43923358350745306,
+      "visqol": 3.6489455233333334
+    },
+    "clean_condition": {
+      "ssim": 0.43924167207250564,
+      "visqol": 3.649126433333333
+    },
+    "noise_condition": {
+      "ssim": 0.4392302329410542,
+      "visqol": 3.649112636666667
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1969881_deg5",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "59aeeae278cb475e67b487f77bf44e3414a2a8a6f2bb6adb16e42ff5872527e5",
+    "shared_perturbed_latent_sha256": "b0b6eb4a32276981f3982c0f40ce3349361ec2fd54c44faa0e65b6c4a68f1312",
+    "latent_noise_sha256": "a79213d2d85effb6eaa5fee013b37b29684d73349461fa46c6fe24e3aa08003f",
+    "input_sha256": "7bd0ebb7c076da17e0476edf105c3362687985575d86e7d6f21f3c36528ef09a",
+    "clean_condition_sha256": "de4e15250eee9bc290c3513a8e711fc406ff51885780c8620a54c1105b62bd9f",
+    "noise_condition_sha256": "4c5c7064e5ed306ccb5ebe3438f576d3a15d839583f43af1a6612dd4b6a43317",
+    "input_rms": 0.21951506853271607,
+    "noise_condition_rms": 0.21951506748646438,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "e1937e044680289a69c2dbeda9a003c07e5039faa863783cc764e2ecbb16dc1b",
+    "prompt": "Raise the level of the vocals, please. Disentangle the left and right channels to give this song a stereo feeling.",
+    "rendered_hashes": {
+      "oracle": "789aab3b5da436e17c7908462b5e8af00239a235fb41f4fba38197a7819442a9",
+      "clean_condition": "0953d2345eb7869cd6a6d0e342278873f8a40f2d272d2c919cb1f75eb202b7f3",
+      "noise_condition": "0a1abda84ded0152dc28acf109f15250ec1076567387fb58375cadb31f88d09c"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

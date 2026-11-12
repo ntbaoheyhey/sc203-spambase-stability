@@ -1,0 +1,71 @@
+{
+  "sample_id": "2002165_deg7",
+  "source_id": "2002165",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "stereo",
+    "clip",
+    "clarity"
+  ],
+  "prompt": "Bring a sense of space and dimension in the mix. Make the sound more natural and less clipped. Increase the clarity!",
+  "clean_sha256": "afdfa572da3c2256b1fe0b2623c96d48caf99c86549db9dec1c232e193800295",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5020677871290599,
+      "visqol": 3.4796893966666667
+    },
+    "clean_condition": {
+      "ssim": 0.5020414386777898,
+      "visqol": 3.4797737533333333
+    },
+    "noise_condition": {
+      "ssim": 0.5020157494723806,
+      "visqol": 3.4753794866666667
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "2002165_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "18456f4dc6a7023a1ab9917d3f77a069376a77478fe66d53ab0c592691dfac98",
+    "shared_perturbed_latent_sha256": "2cb674f2113a0a3ca35d5db41bca5bcbbd4e505a195c313c3f2ef749a56b24c4",
+    "latent_noise_sha256": "d7139bb8b58eca1cc38a59ae4f7e9a9e13ece693e6e14ee25411eab9b9b195c5",
+    "input_sha256": "0ef8e5eeeac20e0f9d989b35fdb71ca65e4d64b6c1c6e4732d4455b1339a50ad",
+    "clean_condition_sha256": "ce5c6ad62ad3f538b93e37c1455d220572a6bc7a1f8c40e7f4bdbbca24d95e81",
+    "noise_condition_sha256": "b99410aa4257df04fb948c5d41438a0a239376ad09cc61ce94ac72267b3ecbb8",
+    "input_rms": 0.6987329176946392,
+    "noise_condition_rms": 0.6987329154667735,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "ccff602a632eccff9509cc46c64097161dee642329886e9d4fe413f55b167580",
+    "prompt": "Bring a sense of space and dimension in the mix. Make the sound more natural and less clipped. Increase the clarity!",
+    "rendered_hashes": {
+      "oracle": "8d6d2f274d083d912eca11954b8febbd9ee9f00a0c1e63e165afc004ac7e75e8",
+      "clean_condition": "79910f3c2b32a4fc633ea6c45058340929dcb2cd8be2138fe383c0370023af90",
+      "noise_condition": "40d027e75e333a57d8c312c10ecea4485596adc282accfc665e76e3932487bdf"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}
