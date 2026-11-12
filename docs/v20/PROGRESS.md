@@ -9831,3 +9831,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:08:16.902015+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-12T06:08:41.804408+00:00 — RESULT v23/F0 wave observation: 12 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T060816.901172+0000/receipt.json
+
+2026-11-12T06:09:36.844595+00:00 — PRE-STEP v23/reached owner observation: authority=5b/5e/W.6; duplicate check=original registry and terminal receipts; approved SC203 accounts, read-only/GPU=0. Include gates and reserved renders; no submit, download or scientific call.
+
+2026-11-12T06:10:07.654508+00:00 — RESULT v23/reached owner observation: 13 original owners; evidence=outputs/v16_20261108T162135Z/v23/reached-owner-polls/2026-11-12T060936.844135+0000/receipt.json
