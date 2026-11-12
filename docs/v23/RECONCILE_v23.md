@@ -603,3 +603,18 @@ No repeated amendment, sealed result or running job. Evidence: `outputs/v16_2026
 | F1/G-F1, V.6 switch and F2 | NOT STARTED | Independent F0 quality gates still required. |
 
 No repeated amendment, sealed result or running job. Evidence: `outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T072111.042685+0000/receipt.json`.
+
+## 2026-11-12T07:25:45.390934+00:00 — bounded JSON transport completed
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R, W.1 replay, W.2 cache, W.3 research/contracts/profile | DONE | Prior immutable receipts retained. |
+| Matched F0 CPU training and 38 scorer collections | DONE | Original 77-step pair; 64 train-dev sources per arm. |
+| F0 gate analysis | IN PROGRESS | Original sirvesta128 owners last read RUNNING; no duplicate. |
+| Six original serial blend owners and 17 render collections | DONE | Reuse original waveforms and seals. |
+| Joint JSON transport fragments | DONE | All three original private jobs COMPLETE and receipts verified. |
+| Joint request ownership plan | IN PROGRESS | r2 payload unchanged; verify private fragments, submit once. |
+| Remaining blend/PQ scoring and Pareto report | NOT STARTED | Requires committed joint freeze. |
+| F1/G-F1 and F2 | NOT STARTED | Independent F0 gates still apply. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/joint-split-transport-closure-v1/receipt.json`. The source-size limit is an infrastructure issue; no numerical code, input JSON, gate, runtime or existing metric was changed.
