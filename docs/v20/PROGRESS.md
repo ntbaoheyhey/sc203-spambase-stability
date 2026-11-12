@@ -10149,3 +10149,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:42:58.428115+00:00 — RESULT R/submit blend-score-contract-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T064252.172533+0000/result.json; no retry.
 
 2026-11-12T06:43:03.043781+00:00 — RESULT v23/selected reports blend-render-09-owner-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T064250.846002+0000/receipt.json
+
+2026-11-12T06:43:13.527061+00:00 — PRE-STEP v23/selected original reports blend-render-10-owner-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=1500000000, projected free=123995885824. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:43:47.336252+00:00 — RESULT v23/selected reports fgd-f0-score-18-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T064218.515032+0000/receipt.json

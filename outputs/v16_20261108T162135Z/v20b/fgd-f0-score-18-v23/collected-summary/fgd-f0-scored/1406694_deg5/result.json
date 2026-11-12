@@ -1,0 +1,70 @@
+{
+  "sample_id": "1406694_deg5",
+  "source_id": "1406694",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "warm",
+    "punch"
+  ],
+  "prompt": "Increase the percussive clarity and definition. Can you make this song sound warmer, please?",
+  "clean_sha256": "74fcc6a557d65a120d1f3662e9a833ea6e6e97fa4f76ac857e06cdb1bf23197b",
+  "scores": {
+    "oracle": {
+      "ssim": 0.4928136149048065,
+      "visqol": 3.1821941700000003
+    },
+    "clean_condition": {
+      "ssim": 0.49281518077382586,
+      "visqol": 3.182259203333333
+    },
+    "noise_condition": {
+      "ssim": 0.4928021305629048,
+      "visqol": 3.1823529366666663
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1406694_deg5",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "8b949530eb013b79c5182449b238d04b3a77c8e6d340aeb07308e8ad85c4e756",
+    "shared_perturbed_latent_sha256": "871e8e00c6432793c73466499f56863a9ecd16572e1761b1179e001da134825b",
+    "latent_noise_sha256": "dde5b31aacdeb7773aca5634aaa5617aaef7a4fcc8e191b3081325c06bd662e3",
+    "input_sha256": "93a0af294e6a1eddf5cfa46bb684d0bedc3c868728ec332756d4f7c583466308",
+    "clean_condition_sha256": "04a13853804f9defaca5f60479a0effa73eef8aa7b7fe1820cb9258d2baeabf6",
+    "noise_condition_sha256": "961ddf8dd26bb37bb7dd925c1a406a3da9ecba7472784df0b53a5e75eed35b17",
+    "input_rms": 0.13968074148985696,
+    "noise_condition_rms": 0.13968073719630944,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "b7f3b83e91c04c449422fbd5ba488dd1a30d7ed298e0fdc5de0b8a714e43704e",
+    "prompt": "Increase the percussive clarity and definition. Can you make this song sound warmer, please?",
+    "rendered_hashes": {
+      "oracle": "a51eeb017bb48f79ad31e668fe4ad1ceb3042d7184145f8045cfd68bfdd782b1",
+      "clean_condition": "07d56e36555529ac096a416d14540355498c0049e298db6587c6777290aff3eb",
+      "noise_condition": "d2f89316bfe86e683feaa51d74572c8ec9976e31cb5468ac912afb36b7608057"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}

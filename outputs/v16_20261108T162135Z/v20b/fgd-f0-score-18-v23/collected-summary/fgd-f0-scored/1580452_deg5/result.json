@@ -1,0 +1,70 @@
+{
+  "sample_id": "1580452_deg5",
+  "source_id": "1580452",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "punch",
+    "boom"
+  ],
+  "prompt": "Increase the punchiness of the song by emphasizing the transients. Make it boom!",
+  "clean_sha256": "39ace411beaf8b56ed06874b43ac7e73d57ca878e54345f8d9b463d5657839a1",
+  "scores": {
+    "oracle": {
+      "ssim": 0.540439583804837,
+      "visqol": 3.59227678
+    },
+    "clean_condition": {
+      "ssim": 0.5404439436514389,
+      "visqol": 3.5922897
+    },
+    "noise_condition": {
+      "ssim": 0.540433523275267,
+      "visqol": 3.59230245
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1580452_deg5",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "6e562ce30a8d78f4deeb0789087d8dd8056ff819e91df26eeff0d1332672b892",
+    "shared_perturbed_latent_sha256": "b962fd508dd46532e586d8d266803f950389487162d6742f2e5c4497a6ea8722",
+    "latent_noise_sha256": "1d06b71d3716dc1369fa65b8d463a4a09e4e439a84238faa5eaf3887cfb19273",
+    "input_sha256": "23c61b97e0bd6ce23c30be894e41e3f0fc91eb686be3c7581506d52ae9d34fc2",
+    "clean_condition_sha256": "fac4292af406473f02435ba8501ba9ee439cad3ab7b70b7dafa09f55d0875c8f",
+    "noise_condition_sha256": "b4d0ba6410e5c6dc534b6e03a0070c8b6deaabe3301849724895eae49dfc32d5",
+    "input_rms": 0.11821483354013954,
+    "noise_condition_rms": 0.11821483348609023,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "379563b1a52c6d1bccdfe691363badf71db51eab2f5370856fb5c4712926095d",
+    "prompt": "Increase the punchiness of the song by emphasizing the transients. Make it boom!",
+    "rendered_hashes": {
+      "oracle": "bc8a4612511664027c1699d056cae9f4eef4b6f4a816171cfe65cb75d82c8c4f",
+      "clean_condition": "7e9cf6d53b7229d76ac1b725d0e336260fda6acaa8da02df9d813ecbbf93f26c",
+      "noise_condition": "49a64686067da66ea2d09165cc5990aa9efa462c706c3fd00c0f27919cc78ad5"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}
