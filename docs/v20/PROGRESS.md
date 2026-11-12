@@ -11325,3 +11325,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:22:04.094192+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T10:22:07.832063+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T102204.093341+0000/receipt.json
+
+2026-11-12T10:22:51.503418+00:00 — PRE-STEP v23/exact-cache access reconciliation: authority=D-0/W.6/5b and existing private SC203 sharing; duplicate check=committed 34-test certificate, frozen request owners, original HTTP403 and no recovery intent; accounts=approved frozen Pareto recipients/GPU=0. Preserve original cache and all scores; prepare private readers only, without a remote write or job.
+
+2026-11-12T10:22:51.504926+00:00 — RESULT v23/exact-cache access reconciled; private reader plan prepared, not applied; evidence=outputs/v16_20261108T162135Z/v23/exact-cache-access-v1/receipt.json

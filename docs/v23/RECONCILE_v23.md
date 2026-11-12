@@ -788,3 +788,17 @@ Evidence: `outputs/v16_20261108T162135Z/v23/mount-continuation-reentry/2026-11-1
 | W.4-W.6 operations | IN PROGRESS | Kaggle-only compute, status-only watcher; small JSON/log collection only. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/mount-continuation-reentry/2026-11-12T101021.060002+0000/receipt.json`. Current process inventory supersedes older statements about an active dispatcher. No amendment, sealed metric or running job repeated.
+
+## 2026-11-12T10:22:51.503884+00:00 — exact Pareto continuation and cache access
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R; W.1 replay; W.2 prepared cache; W.3 research, contracts/profile | DONE | Retain original committed hashes and results. |
+| Matched CPU F0 training, renders and all 38 score collections | DONE | Preserve original 77-step CPU pair and metric seals. |
+| Independent F0 gate analyses | IN PROGRESS | Original jobs still RUNNING in the latest active-pareto-polls receipt; do not resubmit. |
+| Frozen Pareto ownership and exact transport | DONE | Original joint freeze plus 34/34 exact-transport tests; zero metric calls in certificate. |
+| Pareto unique scorer recovery | IN PROGRESS | Model-cache input added, but recipient readback returned 403; verify private access before first submission. |
+| Full Pareto report; G-F1; two-seed robustness; F2 | NOT STARTED | Full support and unchanged independent stage gates remain required. |
+| W.4-W.6 operations | IN PROGRESS | Kaggle-only computation; Mac orchestration and small metadata only. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/exact-cache-access-v1/receipt.json`. The inherited STATE instruction to submit was conditional and its input-verification receipt was PARKED, so it did not authorize launch. No amendment, metric or running job repeated.

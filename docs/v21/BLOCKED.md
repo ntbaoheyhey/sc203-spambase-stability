@@ -749,3 +749,11 @@ Original probe is CANCEL_ACKNOWLEDGED; retained output contains five passing syn
 ## 2026-11-12T10:10:58.025624+00:00 — exact-launch submission transport
 
 Original HTTP400 created no kernel in the complete owner listing. Its request remains unchanged. A separate code-only certificate removes unused historical JSON from its payload; every test and runtime source is unchanged. Two local preflights refused before submission (uncommitted verification receipt; then existing intent), with zero remote calls. Evidence: `outputs/v16_20261108T162135Z/v23/exact-launch-compact-v1/receipt.json`. No scientific or gate change; no user decision needed.
+
+## 2026-11-12T10:22:51.503884+00:00 — exact Pareto original cache access
+
+- Item: original metric-cache-export is hash-bound but the lquangnhtt recipient received HTTP403.
+- Evidence: `outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T101901.604982+0000/receipt.json` and `outputs/v16_20261108T162135Z/v23/exact-cache-access-v1/receipt.json`.
+- Attempts: one private readback, zero recovery submissions and zero new metric calls.
+- Next alternative: preserve owner/version/hash; add only approved frozen SC203 recipients as private readers and verify recipient access before launch.
+- User decision: none; private SC203 input sharing is already authorized.
