@@ -9319,3 +9319,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:55:51.556281+00:00 — RESULT v23/D-0 score closure: all 38 original scorers submitted; preserve inherited controller and pending owners; evidence=outputs/v16_20261108T162135Z/v23/score-closure-reentry/2026-11-12T045550.312183+0000/receipt.json
 
 2026-11-12T04:56:52.806501+00:00 — RESULT v23/selected reports dft-f0-score-04-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T045518.159790+0000/receipt.json
+
+2026-11-12T04:57:01.645422+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/f0-gate-private-plan-v1/access-plan.json and original source identities/receipts; account=aajayagh, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-12T04:57:03.050514+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-12-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=129413859072. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:57:08.405854+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T045701.645672+0000/result.json
