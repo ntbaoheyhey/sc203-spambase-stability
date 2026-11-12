@@ -29,3 +29,7 @@ The corrected PCM16 transport certificate passed 20/20 Kaggle tests. Eight owner
 ## 2026-11-12T14:23:50.472894+00:00 — complete metadata and final assembly preparation
 
 Original PCM16 metadata audit PASS: 64 sources, 448 variants, 6,720 cells. All eight original F0 seal exports are collected; the first complete-account Pareto export is also collected. The final assembly now checks exact partition/owner coverage, raw seals, runtime and full source support before delegating once to the unchanged registered bootstrap. Seven targeted contracts are prepared for Kaggle; no local test or statistical result is claimed. Original F0 gates and active scorers remain intact. Evidence: `outputs/v16_20261108T162135Z/v23/final-pareto-contracts-v1/receipt.json`.
+
+## 2026-11-12T14:33:36.294490+00:00 — final assembly certified; owner inventory
+
+Original Kaggle final assembly certificate PASS: 7 tests, zero failures/errors. The certificate binds the unchanged numerical report modules. Saved original-owner receipt counts: {"DONE": 39, "NOT_SUBMITTED": 4, "RUNNING": 12}. These are ownership counts, not partial quality results or a fresh remote poll. F0 gates remain independent; final Pareto statistics wait for all original seal exports. Evidence: `outputs/v16_20261108T162135Z/v23/final-dependency-reconcile/2026-11-12T143336.135570+0000/receipt.json`.
