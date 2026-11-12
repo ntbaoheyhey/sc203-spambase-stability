@@ -12041,3 +12041,23 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:13:15.850088+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=aajayagh/GPU=0. No metric, job, audio download or permission write.
 
 2026-11-12T12:13:20.533213+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T121315.849785+0000/receipt.json
+
+2026-11-12T12:13:30.522568+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-10-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97583251072. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:13:31.806491+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-15-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97581989504. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:13:33.186331+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-13-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97581956736. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:13:34.464080+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-11-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97581907584. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:13:35.842201+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-06-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97581801088. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:13:36.867788+00:00 — RESULT v23/selected reports blend-score-pq-owner-10-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T121330.521646+0000/receipt.json
+
+2026-11-12T12:13:37.591718+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-08-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97581604480. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:13:37.784620+00:00 — RESULT v23/selected reports blend-score-pq-owner-15-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T121331.805687+0000/receipt.json
+
+2026-11-12T12:13:39.360646+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=aajayagh/CPU/GPU=0, active CPU owners=['blend-score-owner-02-certified-r1-v23', 'blend-score-owner-16-certified-r1-v23', 'blend-score-pq-owner-18-certified-r1-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T12:13:40.605257+00:00 — RESULT v23/selected reports blend-score-pq-owner-13-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T121333.185707+0000/receipt.json
