@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T08:29:28.722443+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 submit unique Pareto contract or plan
-Exact next action: Collect original F0 gates and Pareto contracts; freeze complete request ownership on Kaggle before new PQ or blend scoring. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `a0e138a691f7fc3fddec773d588c8124acaf3a75`.
+Updated UTC: 2026-11-12T08:29:43.454001+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 verify private inputs blend-score-owner-16-v23
+Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8f7070ddd781c20054f04017c3272b470d423521`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T082928.722443+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 104.405 GB (104405131264 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T082943.454001+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 104.402 GB (104401547264 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 305 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -20,8 +20,8 @@ All 305 tracked job identities and receipt hashes are in the evidence file; term
 | tnpham1710 | tnpham1710/sc203-v20-blend-score-owner-07-v23-20261110 / 144556225 | 2026-11-12T08:17:01.473129+00:00 | RUNNING / 2026-11-12T08:29:20.588855+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-score-owner-08-v23-20261110 / 144556350 | 2026-11-12T08:17:29.102279+00:00 | RUNNING / 2026-11-12T08:29:22.885625+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-blend-score-owner-09-v23-20261110 / 144556421 | 2026-11-12T08:18:01.009736+00:00 | RUNNING / 2026-11-12T08:29:25.913269+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-blend-score-owner-10-v23-20261110 / 144556577 | 2026-11-12T08:18:58.772735+00:00 | RUNNING / 2026-11-12T08:28:24.370122+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-blend-score-owner-11-v23-20261110 / 144557064 | 2026-11-12T08:22:26.584858+00:00 | RUNNING / 2026-11-12T08:28:26.439694+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-blend-score-owner-10-v23-20261110 / 144556577 | 2026-11-12T08:18:58.772735+00:00 | RUNNING / 2026-11-12T08:29:29.558482+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-blend-score-owner-11-v23-20261110 / 144557064 | 2026-11-12T08:22:26.584858+00:00 | RUNNING / 2026-11-12T08:29:32.015096+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tnpham1710 | tnpham1710/sc203-v20-blend-score-owner-14-v23-20261110 / 144558122 | 2026-11-12T08:28:54.790461+00:00 | NOT_YET_POLLED / 2026-11-12T08:28:54.790461+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-score-owner-15-v23-20261110 / 144558187 | 2026-11-12T08:29:24.348918+00:00 | NOT_YET_POLLED / 2026-11-12T08:29:24.348918+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-score-pq-owner-01-v23-20261110 / 144555660 | 2026-11-12T08:13:27.995082+00:00 | RUNNING / 2026-11-12T08:29:04.346600+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -33,7 +33,7 @@ All 305 tracked job identities and receipt hashes are in the evidence file; term
 | sirvesta128 | sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110 / 144542686 | 2026-11-12T06:49:16.996946+00:00 | RUNNING / 2026-11-12T08:28:59.528283+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 4639, 4640, 8607; complete commands and elapsed times are preserved in the evidence file.
+Process PIDs: 4639, 4640; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: latest v23 W.1-W.6; active profiles are aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710. Earlier extra-account records remain historical; no new use outside the latest eight-profile scope.
