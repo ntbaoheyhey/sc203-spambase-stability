@@ -12783,3 +12783,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:01:02.328897+00:00 — PRE-STEP v23/D-0 report continuation: authority=D-0/5b/W.6; duplicate check=original gate identities, frozen 55-owner binding, all descendant intents and retained collections; account=none/GPU=0. Metadata reconciliation only; no scientific computation, submission or repeated amendment.
 
 2026-11-12T14:01:02.509866+00:00 — RESULT v23/report continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T140102.328623+0000/receipt.json
+
+2026-11-12T14:01:12.199143+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T14:01:35.970133+00:00 — PRE-STEP v23/original report logs with serialized account locks: authority=5b/5e/W.6/fix-1; duplicate check=committed original identities, read-only bounded stream; accounts=explicit eight-profile scope/GPU=0. Remedy for local observer lock contention only; no remote retry, metric or job interruption.
+
+2026-11-12T14:02:30.841303+00:00 — RESULT v23/original report log reads retained; evidence=outputs/v16_20261108T162135Z/v23/report-locked-observations/2026-11-12T140135.969168+0000/receipt.json
