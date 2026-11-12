@@ -10457,3 +10457,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:07:14.264266+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-12T08:07:19.373770+00:00 — RESULT v23/F0 wave observation: 3 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T080714.263874+0000/receipt.json
+
+2026-11-12T08:07:41.001630+00:00 — PRE-STEP v23/original gate progress: authority=5b/5e/W.6; duplicate check=original submitted gates, read-only logs; account=sirvesta128/GPU=0. Serial bounded reads; no scientific execution or interruption.
+
+2026-11-12T08:08:13.871290+00:00 — RESULT v23/original gate progress observed; evidence=outputs/v16_20261108T162135Z/v23/gate-live-observations/2026-11-12T080740.999457+0000/receipt.json
+
+2026-11-12T08:08:15.981502+00:00 — PRE-STEP v23/D-0 continuation: authority=D-0/V change 2/W.6/5b; duplicate check=original binding, joint freeze, submission registry and latest gate polls; account=none/GPU=0. Reconcile prepared original scorers, preserve all existing jobs and receipts.
+
+2026-11-12T08:08:15.987672+00:00 — RESULT v23/D-0 continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/continued-private-pareto-inputs/2026-11-12T080815.973663+0000/receipt.json
