@@ -12249,3 +12249,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:24:48.252124+00:00 — RESULT v23/original scorer logs retained; evidence=outputs/v16_20261108T162135Z/v23/score-live-observations/2026-11-12T122414.488965+0000/receipt.json
 
 2026-11-12T12:24:50.092930+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T122446.093371+0000/receipt.json
+
+2026-11-12T12:24:56.901950+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T122447.428334+0000/receipt.json
