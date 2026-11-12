@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T06:27:24.163938+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 observe original gates scores and reserved renders
-Exact next action: Collect terminal original F0 and Pareto reports; evaluate only full-support unchanged gates. Continue unique reserved rendering, then freeze global request ownership before scoring. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `696b865886eec51657500af63b765e95f47b1c55`.
+Updated UTC: 2026-11-12T06:28:46.700910+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 bind certified private source-owner render routes
+Exact next action: Verify private incoming assets and CPU capacity for owner routes 09-13; first-submit once per reservation. Continue unchanged renders 14-17 and original F0 collections/gates. No scoring before global request ownership is frozen.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0c61ca386df905541e73ea0dea8c1497841a5ff4`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T062724.163938+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 126.630 GB (126630338560 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T062846.700910+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 126.507 GB (126506950656 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 272 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -26,7 +26,7 @@ All 272 tracked job identities and receipt hashes are in the evidence file; term
 | cementtttt | cementtttt/sc203-v20-fgd-f0-score-07-v23-20261110 / 144525722 | 2026-11-12T04:43:40.871717+00:00 | RUNNING / 2026-11-12T06:27:13.655089+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tnpham1710 | tnpham1710/sc203-v20-fgd-f0-score-08-v23-20261110 / 144525408 | 2026-11-12T04:41:34.255806+00:00 | RUNNING / 2026-11-12T06:27:12.065169+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-fgd-f0-score-14-v23-20261110 / 144525816 | 2026-11-12T04:44:17.897963+00:00 | RUNNING / 2026-11-12T06:27:15.929315+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| tnpham1710 | tnpham1710/sc203-v20-fgd-f0-score-16-v23-20261110 / 144525842 | 2026-11-12T04:44:27.208291+00:00 | COMPLETE / 2026-11-12T06:27:18.686140+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| tnpham1710 | tnpham1710/sc203-v20-fgd-f0-score-16-v23-20261110 / 144525842 | 2026-11-12T04:44:27.208291+00:00 | COMPLETE / 2026-11-12T06:27:36.441249+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-fgd-f0-score-18-v23-20261110 / 144526516 | 2026-11-12T04:49:42.176809+00:00 | RUNNING / 2026-11-12T06:27:22.508266+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-fgd-f0-score-19-v23-20261110 / 144524964 | 2026-11-12T04:38:05.521637+00:00 | RUNNING / 2026-11-12T06:27:08.305025+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.

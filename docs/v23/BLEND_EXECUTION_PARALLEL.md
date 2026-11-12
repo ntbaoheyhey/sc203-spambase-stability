@@ -28,3 +28,7 @@ The original Kaggle certificate passes all ten contracts with zero metric/model 
 ## 2026-11-12T06:19:48.107418+00:00 — private source-owner route preparation
 
 The ninth reserved render cannot read its private original source under lquangnhtt (403). Preserve that unsubmitted bundle and every running render. The inherited routing fix separates the execution account from the original metadata certificate account, while keeping the dataset, version, hash and certificate status checks. Thirteen contracts must pass on Kaggle before creating distinct source-owner render routes. No numerical blend, reservation, metric recipe or gate changes. Evidence: `outputs/v16_20261108T162135Z/v23/blend-owner-routing-contracts-v1/receipt.json`.
+
+## 2026-11-12T06:28:46.615349+00:00 — source-owner routing certified and bound
+
+All thirteen original Kaggle routing contracts pass. Five never-submitted reservations (09–13) now have distinct sirvesta128 execution bundles, retaining their original reservation names, bytes, numerical source hashes and metadata certificate owner. The superseded lquangnhtt bundles remain unsubmitted and must never be launched. Private incoming readback and fresh CPU capacity still precede each submission. Evidence: `outputs/v16_20261108T162135Z/v23/blend-private-owner-binding-v1/receipt.json`.

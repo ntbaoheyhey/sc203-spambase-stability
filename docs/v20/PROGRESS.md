@@ -9963,3 +9963,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:27:05.527170+00:00 — PRE-STEP v23/reached owner observation: authority=5b/5e/W.6; duplicate check=original registry and terminal receipts; approved SC203 accounts, read-only/GPU=0. Include gates and reserved renders; no submit, download or scientific call.
 
 2026-11-12T06:27:24.105700+00:00 — RESULT v23/reached owner observation: 9 original owners; evidence=outputs/v16_20261108T162135Z/v23/reached-owner-polls/2026-11-12T062705.526363+0000/receipt.json
+
+2026-11-12T06:27:33.996129+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-16-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=125717464832. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:28:41.987405+00:00 — PRE-STEP v23/private source-owner render binding: authority=V change 2/W.6/5b/5e; duplicate check=reserved owners 09-13 have no intent/identity and no registered route; account=sirvesta128/CPU/GPU=0. Original thirteen-contract Kaggle certificate passes; preserve reservation, original numerical sources and all existing renders. No tests, audio or statistics on Mac.
+
+2026-11-12T06:28:46.617853+00:00 — RESULT v23/private source-owner render binding: five unique routes prepared; evidence=outputs/v16_20261108T162135Z/v23/blend-private-owner-binding-v1/receipt.json
