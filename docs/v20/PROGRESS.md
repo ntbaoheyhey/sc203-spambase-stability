@@ -11945,3 +11945,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:07:47.611481+00:00 — RESULT v23/original gate output-stage observation preserved; evidence=outputs/v16_20261108T162135Z/v23/gate-output-observation/2026-11-12T120743.481790+0000/receipt.json
 
 2026-11-12T12:07:50.224723+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T120652.630174+0000/receipt.json
+
+2026-11-12T12:08:01.537369+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=cementtttt/CPU/GPU=0, active CPU owners=['blend-score-owner-06-certified-r1-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T12:08:03.971304+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-02-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97937030784. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:08:05.257432+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-07-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97936928384. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:08:06.670843+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-09-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97936830080. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:08:06.923938+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T120801.537015+0000/receipt.json
+
+2026-11-12T12:08:07.989705+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-05-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97936682624. No imported metric tree, audio, latent, model or archive download.
