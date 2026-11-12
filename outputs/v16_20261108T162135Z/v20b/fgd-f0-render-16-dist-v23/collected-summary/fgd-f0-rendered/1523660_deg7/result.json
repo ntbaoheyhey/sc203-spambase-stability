@@ -1,0 +1,82 @@
+{
+  "sample_id": "1523660_deg7",
+  "source_id": "1523660",
+  "role": "fgd-dev",
+  "official_split": "train",
+  "attributes": [
+    "warm",
+    "small",
+    "volume"
+  ],
+  "prompt": "Increase the warmth, please. Reduce the roominess or echo. Enhance the loudness without distorting the signal.",
+  "pairing": {
+    "sample_id": "1523660_deg7",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "ef0a356418714d0a247e1e5d5580bd07c597e6d9b4ba262df41b69a630f656ea",
+    "shared_perturbed_latent_sha256": "14a8b89ff8e0ff0d919b60d77b8f301fc4391ee955281b70ffd8bcbd6c3b7c1d",
+    "latent_noise_sha256": "aa4681f05a35d7c1b14110260d7b9c4d1f013a98b93ab4117c91baed0f2f8c6d",
+    "input_sha256": "0cc3c8114c898fb89da16de4933a1ff7a638ee77a3c6a4717cbcbdfcdf0e4d2e",
+    "clean_condition_sha256": "23e38d493b26e90c1dfbb9bccdbc73292c8b700ef3b9dcf905ffb2b76baef44e",
+    "noise_condition_sha256": "3a456fdd6ca3a9734aa0eb0c3711bc951773c925dc57e1bbe23d6c63aa881900",
+    "input_rms": 0.005817947226731705,
+    "noise_condition_rms": 0.0058179472642227404,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "66820642dbd3b862132cda381f65a6f655e47618a710a75fb53d63334c96f953",
+    "prompt": "Increase the warmth, please. Reduce the roominess or echo. Enhance the loudness without distorting the signal.",
+    "rendered_hashes": {
+      "oracle": "67fcfaef5a6c1c0193b4d492a7abe82d1015ded74e1d40d538291aeb1655e05e",
+      "clean_condition": "8c7606c6f07bd455fe971e0291e5153fc174f05c3d4e321b841d79f2a0f62ffa",
+      "noise_condition": "30cb13256d7345e0ad99a48290cabb903a8b37a0718f34da4b266766d0112142"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  },
+  "waves": {
+    "oracle": {
+      "path": "1523660_deg7/oracle.wav",
+      "sha256": "44fce33130d25b673eeda56fea2cbc23b992f5cf6b691829735c41443232c44b",
+      "pre_export_array_sha256": "67fcfaef5a6c1c0193b4d492a7abe82d1015ded74e1d40d538291aeb1655e05e",
+      "clipped_samples": 0,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "clean_condition": {
+      "path": "1523660_deg7/clean_condition.wav",
+      "sha256": "3cf06e3beb032bfde838f1f3403f3e2ad0ff3366c0c14ac6a6a8a8a8c044dfdd",
+      "pre_export_array_sha256": "8c7606c6f07bd455fe971e0291e5153fc174f05c3d4e321b841d79f2a0f62ffa",
+      "clipped_samples": 0,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "noise_condition": {
+      "path": "1523660_deg7/noise_condition.wav",
+      "sha256": "27c0af8befca0bff508929e7fe323b002501051ed2aab91162b7ff37dcd029b2",
+      "pre_export_array_sha256": "30cb13256d7345e0ad99a48290cabb903a8b37a0718f34da4b266766d0112142",
+      "clipped_samples": 0,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    }
+  },
+  "clean_sha256": "02e30e4d6c76366b1a3d7a698af04eba67c470d1319fa3df461e4d5949f78781",
+  "clean_path": "1523660_deg7/C.wav",
+  "metric_calls": 0,
+  "clean_latents_regenerated": 0,
+  "clean_codec_generation_calls": 0
+}

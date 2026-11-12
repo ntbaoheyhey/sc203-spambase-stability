@@ -9107,3 +9107,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:42:37.673829+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-12T04:42:37.683431+00:00 — RESULT v23/selected reports fgd-f0-render-16-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044201.352503+0000/receipt.json
+
+2026-11-12T04:42:38.679592+00:00 — RESULT v23/selected reports fgd-f0-render-14-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044159.595258+0000/receipt.json
+
+2026-11-12T04:42:39.681542+00:00 — RESULT v23/F0 wave observation: 6 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T044150.353601+0000/receipt.json
