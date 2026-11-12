@@ -9141,3 +9141,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:43:48.434851+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T044342.336315+0000/receipt.json
 
 2026-11-12T04:43:48.468935+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T044340.863017+0000/receipt.json
+
+2026-11-12T04:43:57.602272+00:00 — RESULT v23/next serial Pareto bound: 20 contracts scheduled on Kaggle before scoring; Mac serialized original code/JSON only, all prior seals retained; evidence=outputs/v16_20261108T162135Z/v22/blend-dev-source-06-v22-binding-v1/receipt.json
