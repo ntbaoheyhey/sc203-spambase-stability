@@ -8459,3 +8459,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:23:06.494941+00:00 — RESULT R/submit blend-dev-source-05-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T002259.927363+0000/result.json; no retry.
 
 2026-11-12T00:23:53.099340+00:00 — STATE HEAD mismatch: prior checkpoint 21f307eb035f068ed9baaf53e14ac5de8d684d7c, live c4571ca1fb850b07887aeee535af75a0567fb72c; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T002353.099340+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-12T00:23:58.426200+00:00 — PRE-STEP v23/finite original F0 scoring wave: authority=section 2/W.6/5b; duplicate check=original registry, submission intent, complete summary receipts and immutable source ownership; accounts=eight approved SC203 profiles/CPU/GPU=0. Sequential local operations dispatch independent remote partitions; no scientific retry or aggregate analysis.
+
+2026-11-12T00:24:00.091722+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-01-temp-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=375000000, projected free=82004501568. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:25:31.610091+00:00 — RESULT v23/selected reports fgd-f0-score-01-temp-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T002400.091001+0000/receipt.json
