@@ -10955,3 +10955,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:59:51.969991+00:00 — PRE-STEP R/poll blend-plan-mount-check-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-plan-mount-check-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T08:59:55.181380+00:00 — RESULT R/poll blend-plan-mount-check-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T085951.970387+0000/result.json; no retry.
+
+2026-11-12T09:00:05.191154+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=mnhcutephoomaique/CPU/GPU=0, active CPU owners=['blend-score-owner-17-v23', 'blend-score-pq-owner-03-v23', 'blend-score-pq-owner-11-v23', 'blend-score-pq-owner-19-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T09:00:12.663812+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T090005.190522+0000/receipt.json
