@@ -8927,3 +8927,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:30:37.939092+00:00 — PRE-STEP v22/original serial blend collection: authority=v22 V change 2 and 5b/5e; duplicate check=original committed identity, absent collection and active collector, complete ordered predecessor receipts; account=lquangnhtt/GPU=0. Download only summaries and new seals; retain all inherited seals at their original owners. No metric, audio or job execution.
 
 2026-11-12T04:31:03.990753+00:00 — RESULT v23/selected reports fgd-f0-score-05-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T042932.965849+0000/receipt.json
+
+2026-11-12T04:31:11.839378+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-13-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=550000000, projected free=129962031744. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:31:32.290548+00:00 — PRE-STEP v23/original metadata pagination: authority=fix-1/W.4/W.6; duplicate check=existing collectors remain unchanged, new transport variant absent; account=none/GPU=0. Installed SDK exposes page_size; raise only listing page size for future original JSON collections, preserving all status/version/hash/seal checks and byte caps. No metric, model, test or remote call.
