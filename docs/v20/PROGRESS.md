@@ -12489,3 +12489,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:55:14.763645+00:00 — PRE-STEP v23/D-0 report continuation: authority=D-0/5b/W.6; duplicate check=original gate identities, frozen 55-owner binding, all descendant intents and retained collections; account=none/GPU=0. Metadata reconciliation only; no scientific computation, submission or repeated amendment.
 
 2026-11-12T12:55:15.049152+00:00 — RESULT v23/report continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T125514.762676+0000/receipt.json
+
+2026-11-12T12:57:41.244588+00:00 — PRE-STEP v23/exact Pareto owner binding: authority=V change 2/W.6/5e; duplicate check=original terminal pre-metric failure or no submission, frozen owner retained, no recovery intent; account=tnpham1710/CPU/GPU=0. Original sirvesta128 owner was never submitted; only its execution account changes to use an available slot. Use the passing 40-test exact transport and owned-directory fix. Reuse the already mounted combined model/wheel dataset, with original manifest size/hash pins; scope unchanged model/ViSQOL discovery. The inherited missing-model diagnosis is corrected by the original combined-cache manifest. No numerical recipe or request key changes.
+
+2026-11-12T12:57:41.338129+00:00 — RESULT v23/capacity Pareto owner prepared; private-access check and one submission remain; evidence=outputs/v16_20261108T162135Z/v23/capacity-pareto-owner-bindings/blend-score-owner-13-capacity-v23/receipt.json
