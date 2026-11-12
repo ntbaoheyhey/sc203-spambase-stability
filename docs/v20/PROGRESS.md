@@ -8587,3 +8587,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:34:11.043953+00:00 — PRE-STEP R/poll fgd-f0-score-11-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=mnhcutephoomaique, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-11-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T00:34:13.910417+00:00 — RESULT R/poll fgd-f0-score-11-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T003411.044292+0000/result.json; no retry.
+
+2026-11-12T00:34:21.644426+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=mnhcutephoomaique/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T00:34:21.824031+00:00 — RESULT v23/F0 score binding: dft-f0-score-11-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-11-v23-binding-v2/receipt.json
