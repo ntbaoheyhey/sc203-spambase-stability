@@ -13269,3 +13269,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:26:34.070631+00:00 — PRE-STEP v23/Pareto figures: authority=V change2/5e/W.6; duplicate check=existing final-report binding and prose renderer, no Pareto figure worker found; account=none/GPU=0. Prepare plotting of original final JSON only; rendering runs on Kaggle after complete report collection, without new metric or bootstrap.
 
 2026-11-12T15:26:35.782029+00:00 — PRE-STEP v23/figure source preparation: authority=V change2/5e/W.6; duplicate check=absent figure preparation, final statistical report still separate; account=none/GPU=0. Source edits only; no local plot, test or statistics.
+
+2026-11-12T15:26:51.356140+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T15:27:03.819334+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T152651.355067+0000/receipt.json
