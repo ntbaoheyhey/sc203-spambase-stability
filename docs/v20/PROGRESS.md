@@ -11535,3 +11535,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T11:37:10.150536+00:00 — PRE-STEP R/collect-json blend-plan-resume-audit-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-plan-resume-audit-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T11:37:25.912531+00:00 — RESULT R/collect-json blend-plan-resume-audit-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T113710.150840+0000/result.json; no retry.
+
+2026-11-12T11:37:43.028024+00:00 — PRE-STEP v23/original gate output-stage observation: authority=5b/5e/W.6; duplicate check=original immutable gate identities and no scientific requests; account=sirvesta128/GPU=0. Empty live streams do not establish a stall; read one metadata output page per original gate, without fetching any output URL or changing jobs.
+
+2026-11-12T11:37:46.392132+00:00 — RESULT v23/original gate output-stage observation preserved; evidence=outputs/v16_20261108T162135Z/v23/gate-output-observation/2026-11-12T113743.027663+0000/receipt.json
