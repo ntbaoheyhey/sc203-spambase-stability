@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T07:41:03.728000+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T07:42:42.604219+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 close original joint request freeze and PQ certificate
-Exact next action: Bind unique remaining blend and supplemental PQ scorers to the committed joint freeze; verify private mounted inputs and session bounds. Preserve both running original F0 gates; F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `2f936441e47a6abe90c3ec65d3e0c2cd2fdf2671`.
+Phase/step: v23 inspect original final scorer progress
+Exact next action: Continue original score collection and exact private input access; audit 19 complete partitions per arm and run unchanged gates on Kaggle. Keep F1/F2 gated and preserve the active blend chain.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f25583b804676f55b2d481c07ccc05296e893696`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T074103.728000+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 125.303 GB (125302796288 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T074242.604219+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 125.025 GB (125025148928 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 291 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
