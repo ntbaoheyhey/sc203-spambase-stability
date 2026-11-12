@@ -8849,3 +8849,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:57:08.360087+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=lquangnhtt/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
 
 2026-11-12T00:57:08.524960+00:00 — RESULT v23/F0 score binding: dft-f0-score-09-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-09-v23-binding-v2/receipt.json
+
+2026-11-12T00:57:18.153711+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=lquangnhtt/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T00:57:27.201095+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T005718.153359+0000/receipt.json
