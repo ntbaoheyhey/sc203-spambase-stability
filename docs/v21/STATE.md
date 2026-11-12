@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T15:46:01.667196+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 private plan input grant tietietie
+Updated UTC: 2026-11-12T15:46:18.530522+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 private plan input grant tnpham1710
 Exact next action: Finish original F0 score collections and exact private gate inputs. After 19 complete partitions per arm, run its unchanged Kaggle CPU seal audit and gate; continue original blend owners. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `5e82652e6796ff89a7717fa283a1474081685503`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `dc7c417c9b31bb64a79b87332841862ad5db4608`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T154601.667196+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 78.599 GB (78598676480 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T154618.530522+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 78.668 GB (78668111872 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 418 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
