@@ -12125,3 +12125,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:17:33.375334+00:00 — RESULT v23/selected reports blend-score-pq-owner-16-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T121726.037553+0000/receipt.json
 
 2026-11-12T12:17:34.276595+00:00 — RESULT v23/selected reports blend-score-pq-owner-20-certified-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T121727.542367+0000/receipt.json
+
+2026-11-12T12:17:34.597872+00:00 — RESULT v23/selected reports blend-score-pq-owner-18-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T121728.893674+0000/receipt.json
+
+2026-11-12T12:17:36.723753+00:00 — RESULT v23/selected reports blend-score-pq-owner-14-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T121730.231440+0000/receipt.json
+
+2026-11-12T12:17:37.960553+00:00 — RESULT v23/selected reports blend-score-pq-owner-19-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T121731.602648+0000/receipt.json
+
+2026-11-12T12:17:39.917330+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T121732.958557+0000/receipt.json
