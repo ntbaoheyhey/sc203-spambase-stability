@@ -10387,3 +10387,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:26:52.644629+00:00 — PRE-STEP v23/selected original reports blend-plan-joint-r2-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=200000000, projected free=123326754304. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T07:26:55.414103+00:00 — RESULT v23/selected reports blend-plan-joint-r2-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T072652.643871+0000/receipt.json
+
+2026-11-12T07:30:37.012468+00:00 — PRE-STEP v23/original gate progress: authority=5b/5e/W.6; duplicate check=original submitted gates, read-only logs; account=sirvesta128/GPU=0. Serial bounded reads; no scientific execution or interruption.
+
+2026-11-12T07:31:04.497164+00:00 — PRE-STEP v23/selected original reports blend-plan-joint-r2-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=200000000, projected free=130630196736. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T07:31:07.085342+00:00 — RESULT v23/selected reports blend-plan-joint-r2-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T073104.495434+0000/receipt.json
