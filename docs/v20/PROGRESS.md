@@ -10419,3 +10419,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:34:34.609454+00:00 — PRE-STEP v23/selected original reports fgd-f0-gate-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=1075000000, projected free=128260640064. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T07:34:36.087880+00:00 — RESULT v23/selected reports fgd-f0-gate-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T073434.608949+0000/receipt.json
+
+2026-11-12T07:35:07.615603+00:00 — PRE-STEP v23/selected original reports blend-score-pq-launch-check-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=75000000, projected free=129097402176. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T07:35:14.368332+00:00 — RESULT v23/selected reports blend-score-pq-launch-check-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T073507.615142+0000/receipt.json
