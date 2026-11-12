@@ -825,3 +825,11 @@ Original blend-score-pq-owner-01-dataset-exact-r1-v23 completed one request, the
 - Attempts: launcher import recovery followed by a distinct metadata identity failure; second pre-statistic recovery prepared.
 - Remedy: use pinned render PCM16 hashes with exact score/render provenance and support checks. Preserve r1, all scores and frozen requests.
 - User decision: none within W.6/5e; F1/F2 still require their independent gates.
+
+## 2026-11-12T15:42:09.119748+00:00 — private plan access parked
+
+- Item: RECONCILE_BEFORE_FURTHER_WRITES.
+- Evidence: `outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T154203.722713+0000/result.json`.
+- Attempts: one bounded operation; zero metrics/jobs.
+- Next alternative: inspect transport, retain verified owner-local route, continue independent work.
+- User decision: none for existing private six-account scope.
