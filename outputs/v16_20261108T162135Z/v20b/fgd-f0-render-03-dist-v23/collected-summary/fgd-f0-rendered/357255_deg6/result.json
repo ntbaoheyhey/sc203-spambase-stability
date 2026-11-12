@@ -1,0 +1,81 @@
+{
+  "sample_id": "357255_deg6",
+  "source_id": "357255",
+  "role": "fgd-dev",
+  "official_split": "train",
+  "attributes": [
+    "stereo",
+    "boom"
+  ],
+  "prompt": "Disentangle the left and right channels to give this song a stereo feeling. Give the audio more roar and low-end power.",
+  "pairing": {
+    "sample_id": "357255_deg6",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "f5d5bd1006dc58569b20ea9e4ac58a5d5f449ae535326c8adb7e7a1206531a17",
+    "shared_perturbed_latent_sha256": "bf4ebd11fc308a8aa27e57abbb581e6f46fbd8299db7cd65585442b59fbea907",
+    "latent_noise_sha256": "9ac28380b39fe71fbbdfb76558210ab0d64a4540a087e35cc4d80d3bea29db8a",
+    "input_sha256": "af056cc824290a0ea79892bf9c5d453afde35ea60bc49b1ea40186b8652d2903",
+    "clean_condition_sha256": "9900a9ede88135f6cb95a4400a5760d96087528c3c9f51247ec78e52c5f57812",
+    "noise_condition_sha256": "2159e6db872970d6fb1c06de56183f909e6271d3a474dd10b9ce7ad01bfb00ea",
+    "input_rms": 0.11849758411724762,
+    "noise_condition_rms": 0.1184975816545744,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "47db9391cc85114960b92f423b012f2a8332ce9bd6700b01f3e834028a0980bb",
+    "prompt": "Disentangle the left and right channels to give this song a stereo feeling. Give the audio more roar and low-end power.",
+    "rendered_hashes": {
+      "oracle": "3f88122cd5e486ed749c7a5dc169dbf5d8bb1eb4f007bd8079f0c49287a7bbba",
+      "clean_condition": "32cd888a3da741bcb52d94584db100b6fca4c51c2258717df92b0d7333be2ce5",
+      "noise_condition": "484c331b21744b156ac04ef7ae767066402b8d7f60f33e6ae0a0fc3552928c39"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  },
+  "waves": {
+    "oracle": {
+      "path": "357255_deg6/oracle.wav",
+      "sha256": "c30825b5a299c124251991da300bf1a68ae93bae1a4947b3e19855515446e8cd",
+      "pre_export_array_sha256": "3f88122cd5e486ed749c7a5dc169dbf5d8bb1eb4f007bd8079f0c49287a7bbba",
+      "clipped_samples": 7,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "clean_condition": {
+      "path": "357255_deg6/clean_condition.wav",
+      "sha256": "3867fc5a3a0af22bf671002eb633950861fc63245999b7b798c1d6b19019c1e9",
+      "pre_export_array_sha256": "32cd888a3da741bcb52d94584db100b6fca4c51c2258717df92b0d7333be2ce5",
+      "clipped_samples": 7,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    },
+    "noise_condition": {
+      "path": "357255_deg6/noise_condition.wav",
+      "sha256": "ded3f1bfb8caf54539deababc1043bd403273e593604ade116dbf80a76afbaae",
+      "pre_export_array_sha256": "484c331b21744b156ac04ef7ae767066402b8d7f60f33e6ae0a0fc3552928c39",
+      "clipped_samples": 7,
+      "subtype": "PCM_16",
+      "sample_rate": 44100
+    }
+  },
+  "clean_sha256": "039731a1915d01382f688abb700bdf1ab9249af607ebe3bcbc72a26e28ed7477",
+  "clean_path": "357255_deg6/C.wav",
+  "metric_calls": 0,
+  "clean_latents_regenerated": 0,
+  "clean_codec_generation_calls": 0
+}
