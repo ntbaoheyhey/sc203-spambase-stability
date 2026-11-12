@@ -9303,3 +9303,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:51:38.093680+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T045132.774672+0000/result.json
 
 2026-11-12T04:52:55.829317+00:00 — RESULT v23/selected reports fgd-f0-score-11-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T045128.550672+0000/receipt.json
+
+2026-11-12T04:53:05.309324+00:00 — PRE-STEP v23/selected original reports dft-f0-score-11-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=550000000, projected free=129874238080. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:54:28.419349+00:00 — RESULT v23/selected reports dft-f0-score-11-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T045305.308869+0000/receipt.json
