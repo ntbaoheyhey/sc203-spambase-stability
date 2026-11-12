@@ -11563,3 +11563,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T11:45:45.245673+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T11:45:53.507548+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T114545.245285+0000/receipt.json
+
+2026-11-12T11:46:21.021314+00:00 — PRE-STEP v23/compact plan private readers: authority=V change2/W.6/private SC203 sharing; duplicate check=original compact notebook and frozen 55-owner binding; account=lquangnhtt/GPU=0. Prepare only existing private notebook Viewer grants for approved scorer recipients; no job, metric, publication or invitation.
+
+2026-11-12T11:46:21.022694+00:00 — RESULT v23/compact private reader plan prepared; source=lquangnhtt/sc203-v20-blend-plan-compact-v23-20261110; evidence=outputs/v16_20261108T162135Z/v23/compact-plan-private-readers-v1/grant-plan.json
