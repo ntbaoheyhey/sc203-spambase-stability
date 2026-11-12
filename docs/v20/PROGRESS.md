@@ -9069,3 +9069,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:40:20.060465+00:00 — PRE-STEP v23/serialized first F0 request: authority=section 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=sirvesta128/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T04:40:26.462277+00:00 — RESULT v23/serialized first F0 request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T044020.060011+0000/receipt.json
+
+2026-11-12T04:40:44.792980+00:00 — RESULT v23/selected reports dft-f0-score-15-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043923.759337+0000/receipt.json
