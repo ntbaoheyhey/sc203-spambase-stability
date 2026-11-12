@@ -8987,3 +8987,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:34:59.615388+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=sirvesta128/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
 
 2026-11-12T04:34:59.788900+00:00 — RESULT v23/F0 score binding: fgd-f0-score-04-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-04-v23-binding-v2/receipt.json
+
+2026-11-12T04:35:21.955801+00:00 — RESULT v23/selected reports fgd-f0-render-07-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043447.462956+0000/receipt.json
+
+2026-11-12T04:35:25.801712+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=mnhcutephoomaique/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T04:35:27.086419+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=tnpham1710/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T04:35:28.312830+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=tietietie/GPU=0. No new metric, job, audio download or permission write.
