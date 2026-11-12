@@ -13289,3 +13289,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:31:50.243998+00:00 — PRE-STEP v23/final dependency inventory: authority=D-0/5b/W.6; duplicate check=frozen owner bindings and original submission/collection receipts; account=none/GPU=0. Light metadata only; no score, bootstrap, job or download.
 
 2026-11-12T15:31:50.383370+00:00 — RESULT v23/final dependencies reconciled; evidence=outputs/v16_20261108T162135Z/v23/final-dependency-reconcile/2026-11-12T153150.243360+0000/receipt.json
+
+2026-11-12T15:33:17.889768+00:00 — PRE-STEP v23/original active output-page diagnosis: authority=5b/5e/W.6; duplicate check=immutable original gate/scorer identities; account=sirvesta128/CPU/GPU=0. One read-only output page per original owner to distinguish unavailable live-stream logs from observed worker progress. No audio, score, job, statistics or interruption.
+
+2026-11-12T15:33:26.210090+00:00 — RESULT v23/original output-page observations retained; evidence=outputs/v16_20261108T162135Z/v23/active-output-page-observations/2026-11-12T153317.888680+0000/receipt.json
