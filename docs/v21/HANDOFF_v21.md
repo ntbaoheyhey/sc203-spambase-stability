@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T06:32:05.263097+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T06:32:16.348389+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 R poll blend-render-12-owner-v23
-Exact next action: Collect original reserved render reports; preserve F0 collectors and six serial sources. Freeze global request ownership before scoring.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4a72fa19107d01d32dd0666147cba35ece13d7e7`.
+Phase/step: v23 verify private inputs blend-render-14-v23
+Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `591f52a6b2b35d80ee47c3afe5a51a8202958f0b`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T063205.263097+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 126.409 GB (126408683520 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T063216.348389+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 126.407 GB (126407200768 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 276 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
