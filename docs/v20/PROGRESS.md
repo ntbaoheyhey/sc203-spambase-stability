@@ -9815,3 +9815,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:02:19.889927+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
 
 2026-11-12T06:02:57.185648+00:00 — RESULT v23/F0 wave observation: 17 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T060219.889163+0000/receipt.json
+
+2026-11-12T06:03:30.554345+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T06:03:35.139061+00:00 — RESULT v23/Pareto private input readback: PARKED_PARALLEL_INPUT_ACCESS; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T060330.553674+0000/receipt.json
