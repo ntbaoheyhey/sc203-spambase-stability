@@ -11159,3 +11159,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:40:04.098362+00:00 — RESULT v23/selected reports blend-score-pq-owner-34-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T093956.155564+0000/receipt.json
 
 2026-11-12T09:40:04.138397+00:00 — RESULT v23/selected reports blend-score-pq-owner-27-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T093954.459429+0000/receipt.json
+
+2026-11-12T09:41:02.709891+00:00 — PRE-STEP v23/original Pareto failure inventory: authority=D-0/W.6/5e; duplicate check=frozen original owner bindings and collected terminal JSON only; account=none/GPU=0. Classify pre-metric failures and preserve unsubmitted owners; no metric analysis, tests, submit, download or recovery.
+
+2026-11-12T09:41:03.376560+00:00 — RESULT v23/original Pareto failure inventory retained; evidence=outputs/v16_20261108T162135Z/v23/pareto-failure-inventory/2026-11-12T094102.709415+0000/receipt.json
