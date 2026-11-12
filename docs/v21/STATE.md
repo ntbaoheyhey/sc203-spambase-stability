@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T00:53:36.356178+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 R poll dft-f0-score-08-v23
-Exact next action: Continue unique F0 score ownership on full train-dev; collect original results and audit seals on Kaggle before unchanged gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `e60d025e2ff1ce4f9cfd95f3edc551f631f3e024`.
+Updated UTC: 2026-11-12T00:53:44.714264+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 bind original final DFT score partition 16
+Exact next action: Verify private scoring inputs and submit this unique CPU scorer once; distribute remaining renders. Preserve original seals; F0 quality and dependent F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `f1105bf97e1a41b847fdee16b6da7b93f502166a`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T005336.356178+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 70.715 GB (70715420672 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T005344.714264+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 70.659 GB (70658736128 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 241 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
