@@ -56,3 +56,7 @@ The original Kaggle planner and all collected plan hashes match the committed fr
 ## 2026-11-12T08:34:42.742825+00:00 — final seal/report integration prepared
 
 Nine Kaggle-only contracts cover raw seal bytes, reused aliases, missing or unknown requests, partial/unsafe inputs, complete source clusters, refusal before statistics on incomplete support, duplicate cells, changed waveform/runtime/metadata, and exact new-owner audits. The existing bootstrap and adjacent-alpha comparison remain unchanged. No local test, statistic, audio or score ran. Actual full-report input binding and the Kaggle certificate remain required. Evidence: `outputs/v16_20261108T162135Z/v23/pareto-report-contract-preparation-v1/receipt.json`.
+
+## 2026-11-12T08:42:10.022741+00:00 — unsubmitted report bootstrap identity corrected
+
+Static review found that the original nine-test report bundle changed target_account, but the pinned bootstrap reads account. The unsubmitted v1 remains intact; v2 binds both to the existing mnhcutephoomaique owner. All report, numerical and test sources are byte-identical. No tests or scientific calls ran on the Mac, and no remote recovery was used. Evidence: `outputs/v16_20261108T162135Z/v23/pareto-report-contract-account-v2/receipt.json`.

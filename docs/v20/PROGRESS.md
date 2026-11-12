@@ -10813,3 +10813,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:41:57.326750+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=tnpham1710/CPU/GPU=0, active CPU owners=['blend-score-owner-07-v23', 'blend-score-owner-14-v23', 'blend-score-pq-owner-08-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T08:42:01.733049+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T084157.326587+0000/receipt.json
+
+2026-11-12T08:42:09.514705+00:00 — PRE-STEP v23/report contract bootstrap account correction: authority=W.6/5b/fix-1; duplicate check=original contract bundle has no submission or intent; account=mnhcutephoomaique/CPU/GPU=0. Static review found the worker reads offline_bootstrap.account, while v1 changed only target_account. Preserve v1 and prepare a distinct corrected bundle; no local test or remote recovery.
+
+2026-11-12T08:42:10.023523+00:00 — RESULT v23/report account correction prepared, original unsubmitted v1 retained; evidence=outputs/v16_20261108T162135Z/v23/pareto-report-contract-account-v2/receipt.json
+
+2026-11-12T08:42:10.712647+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=aajayagh/GPU=0. No metric, job, audio download or permission write.
