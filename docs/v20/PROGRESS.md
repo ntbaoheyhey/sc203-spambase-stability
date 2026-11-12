@@ -8469,3 +8469,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:25:39.656060+00:00 — PRE-STEP v23/selected original reports dft-f0-render-10-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=80604141632. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T00:26:18.337265+00:00 — RESULT v23/selected reports dft-f0-render-10-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T002539.655604+0000/receipt.json
+
+2026-11-12T00:26:25.882984+00:00 — PRE-STEP v23/selected original reports dft-f0-render-11-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=875000000, projected free=81253719872. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:26:49.574393+00:00 — RESULT v23/selected reports dft-f0-render-11-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T002625.882598+0000/receipt.json
