@@ -10209,3 +10209,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:58:30.927190+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=aajayagh/GPU=0. No metric, job, audio download or permission write.
 
 2026-11-12T06:58:35.250610+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T065830.926432+0000/receipt.json
+
+2026-11-12T06:59:23.986673+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=aajayagh/CPU/GPU=0, active CPU owners=[]. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T06:59:25.568378+00:00 — PRE-STEP v23/selected original reports blend-render-13-owner-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=800000000, projected free=123947137024. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:59:31.083420+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T065923.986092+0000/receipt.json
