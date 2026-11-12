@@ -10899,3 +10899,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:47:33.280416+00:00 — RESULT v23/inherited Pareto continuation: original dispatcher and gates preserved; frozen owner counts={"blend": {"bound": 17, "submitted": 15}, "pq": {"bound": 38, "submitted": 22}}; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-reentry/2026-11-12T084733.104766+0000/receipt.json
 
 2026-11-12T08:47:34.340481+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=cementtttt/CPU/GPU=0, active CPU owners=['blend-score-owner-06-v23', 'blend-score-pq-owner-07-v23', 'blend-score-pq-owner-15-v23', 'blend-score-pq-owner-26-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T08:47:40.054799+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T084734.340306+0000/receipt.json
