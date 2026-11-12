@@ -9239,3 +9239,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:48:02.276471+00:00 — RESULT v23/selected reports fgd-f0-score-17-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044628.947386+0000/receipt.json
 
 2026-11-12T04:48:06.936734+00:00 — RESULT v23/selected reports dft-f0-render-18-balance-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044729.121718+0000/receipt.json
+
+2026-11-12T04:48:16.647726+00:00 — PRE-STEP v23/selected original reports dft-f0-score-17-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=129578886912. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:48:18.462413+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=tietietie/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T04:48:18.649585+00:00 — RESULT v23/F0 score binding: dft-f0-score-18-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-18-v23-binding-v2/receipt.json
