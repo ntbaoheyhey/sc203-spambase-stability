@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T14:43:34.198381+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T14:43:50.203884+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 verify private inputs blend-score-pq-owner-23-certified-v23
+Phase/step: v23 verify private inputs blend-score-pq-owner-31-certified-v23
 Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `a04a85687e8343eaa4a5cf0f53a1cef981419402`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `41cbdb6dfe23a9d0379b7acd802918db528981d8`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T144334.198381+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 79.655 GB (79654719488 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T144350.203884+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 79.592 GB (79592366080 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 409 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -15,7 +15,7 @@ All 409 tracked job identities and receipt hashes are in the evidence file; term
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v23-report-metadata-r1 / 144599164 | 2026-11-12T13:14:45.762126+00:00 | ERROR / 2026-11-12T13:36:56.904905+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v23-fixed-o02-r1 / 144587287 | 2026-11-12T11:50:08.434381+00:00 | RUNNING / 2026-11-12T14:39:08.693791+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| mnhcutephoomaique | mnhcutephoomaique/sc203-v23-fixed-o03-r1 / 144587050 | 2026-11-12T11:48:12.351699+00:00 | RUNNING / 2026-11-12T14:39:05.397664+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v23-fixed-o03-r1 / 144587050 | 2026-11-12T11:48:12.351699+00:00 | RUNNING / 2026-11-12T14:43:48.577736+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v23-fixed-o04-r1 / 144587352 | 2026-11-12T11:50:35.290112+00:00 | RUNNING / 2026-11-12T14:39:11.232429+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v23-fixed-o05-r1 / 144587428 | 2026-11-12T11:51:02.994295+00:00 | RUNNING / 2026-11-12T14:39:13.853049+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-fixed-o08-r1 / 144594195 | 2026-11-12T12:41:13.048206+00:00 | RUNNING / 2026-11-12T14:39:29.071452+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -25,15 +25,15 @@ All 409 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v23-fixed-o15-r1 / 144588295 | 2026-11-12T11:56:45.974565+00:00 | RUNNING / 2026-11-12T14:39:23.055698+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v23-fixed-o16-r1 / 144588426 | 2026-11-12T11:57:26.393329+00:00 | RUNNING / 2026-11-12T14:39:26.569246+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v23-fixed-p04 / 144612806 | 2026-11-12T14:41:32.252100+00:00 | NOT_YET_POLLED / 2026-11-12T14:41:32.252100+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T14:21:48.040615+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T14:32:39.369680+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-dft-f0-gate-v23-20261110 / 144535925 | 2026-11-12T06:02:05.460240+00:00 | RUNNING / 2026-11-12T14:38:59.310144+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T14:43:38.873266+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T14:43:36.034241+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-dft-f0-gate-v23-20261110 / 144535925 | 2026-11-12T06:02:05.460240+00:00 | RUNNING / 2026-11-12T14:43:43.355488+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110 / 144542686 | 2026-11-12T06:49:16.996946+00:00 | RUNNING / 2026-11-12T14:39:02.861349+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 4639, 65083; complete commands and elapsed times are preserved in the evidence file.
+Process PIDs: 4639, 65217; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: latest v23 W.1-W.6; active profiles are aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710. Earlier extra-account records remain historical; no new use outside the latest eight-profile scope.
