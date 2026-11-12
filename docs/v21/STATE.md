@@ -1,16 +1,17 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T10:13:24.809449+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 verify private inputs blend-plan-exact-small-v23
-Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0af0ffdb1cd0aa767c21cdb5d2e5ac3ac0dc2f8c`.
+Updated UTC: 2026-11-12T10:13:40.544355+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 submit unique Pareto contract or plan
+Exact next action: Collect original F0 gates and Pareto contracts; freeze complete request ownership on Kaggle before new PQ or blend scoring. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4d5067806236541a436a01248e6f9ff5b6288bbe`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T101324.809449+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 100.011 GB (100010594304 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T101340.544355+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 100.002 GB (100002127872 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 335 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 336 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
+| lquangnhtt | lquangnhtt/sc203-v20-blend-plan-exact-small-v23-20261110 / 144572857 | 2026-11-12T10:13:36.286984+00:00 | NOT_YET_POLLED / 2026-11-12T10:13:36.286984+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-plan-mount-direct-r1-v23-20261110 / 144568048 | 2026-11-12T09:39:23.343344+00:00 | COMPLETE / 2026-11-12T10:05:23.453294+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T10:07:02.531912+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T10:06:59.702196+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
