@@ -8637,3 +8637,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:43:08.208800+00:00 — PRE-STEP R/submit fgd-f0-score-05-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-05-v23/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T00:43:16.143524+00:00 — RESULT R/submit fgd-f0-score-05-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T004308.209841+0000/result.json; no retry.
+
+2026-11-12T00:43:23.974712+00:00 — PRE-STEP R/poll fgd-f0-score-05-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/fgd-f0-score-05-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T00:43:27.555671+00:00 — RESULT R/poll fgd-f0-score-05-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T004323.974951+0000/result.json; no retry.
