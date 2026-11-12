@@ -11425,3 +11425,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:40:05.557316+00:00 — PRE-STEP v23/selected original reports blend-score-o01-r2-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=98045877888. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T10:40:12.653793+00:00 — RESULT v23/selected reports blend-score-o01-r2-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T104005.556679+0000/receipt.json
+
+2026-11-12T10:40:33.354511+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-01-dataset-exact-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=98040254080. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T10:40:38.957117+00:00 — RESULT v23/selected reports blend-score-pq-owner-01-dataset-exact-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T104033.354041+0000/receipt.json

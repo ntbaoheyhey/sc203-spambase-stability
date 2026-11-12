@@ -1,0 +1,81 @@
+{
+  "utc": "2026-11-12T10:40:33.501478+00:00",
+  "documents": {
+    "docs/v21/STATE.md": "dc81a84e40ce71867f817b066e4f6121f279a3f9a84cb17aea58738cf4dc25ef",
+    "docs/v20/AUTHORIZATION.md": "bedb21a2ccaff8cb003436d704fa6f3cd7799b1e5c75b4c3a2f2459b9220389b",
+    "docs/v21/HANDOFF_v21.md": "da9a27671d7828974e455c691fc9a250cf502eb5328114995200bae71b3231fc",
+    "docs/v20/PROGRESS.md": "c7939eeac8496671c242c96df0e44a8ddbc13388521654e71af28a5bc07c701b"
+  },
+  "kind": "supplemental-pq",
+  "original": {
+    "ref": "/code/lquangnhtt/sc203-v23-score-p01-r1",
+    "version": 1,
+    "kernel_id": 144575752,
+    "error": "",
+    "invalid_kernels": [],
+    "invalid_datasets": []
+  },
+  "requested": [
+    "f0-supplemental-pq/failure.json",
+    "f0-supplemental-pq/metric-audit.json",
+    "f0-supplemental-pq/result.json",
+    "f0-supplemental-pq/run-lock.json",
+    "offline-bootstrap/result.json",
+    "pareto-launch-failure.json"
+  ],
+  "local_mac_audio_bytes": 0,
+  "model_calls": 0,
+  "metric_calls": 0,
+  "new_jobs": 0,
+  "disk_free_before": 98190254080,
+  "maximum_transfer_bytes": 150000000,
+  "files": [
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-01-dataset-exact-r1-v23/collected-summary/f0-supplemental-pq/failure.json",
+      "sha256": "da5feccdca90b6d4ebf8c36b51abc74163efee6a97a147e31f956e43b92c20eb",
+      "bytes": 116
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-01-dataset-exact-r1-v23/collected-summary/f0-supplemental-pq/run-lock.json",
+      "sha256": "d30fbfebccafedd55374ad7b6af55f6f08668d28e544257b8c40c09da0f6e149",
+      "bytes": 1427
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-01-dataset-exact-r1-v23/collected-summary/offline-bootstrap/result.json",
+      "sha256": "fa8673ec808277208708c9cca90a04eb4282092fe9b21770e1ad037e18b7cd5e",
+      "bytes": 1253
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-01-dataset-exact-r1-v23/collected-summary/pareto-launch-failure.json",
+      "sha256": "b3937cb5483172e28ec8a133ee2c3c5997eb6fb090fb0e9731a2e9645f570864",
+      "bytes": 265
+    }
+  ],
+  "remote_status": "ERROR",
+  "preserved_failures": [
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-01-dataset-exact-r1-v23/collected-summary/pareto-launch-failure.json",
+      "sha256": "b3937cb5483172e28ec8a133ee2c3c5997eb6fb090fb0e9731a2e9645f570864",
+      "report": {
+        "status": "PRESERVED_PARETO_LAUNCH_FAILURE",
+        "stage": "certified-scoring",
+        "error_type": "FileNotFoundError",
+        "guard": "[Errno 2] No such file or directory: 'f0-supplemental-pq/owned/metrics-0355ac054ab5c8ec62f3f855e33dafcde688e75a39221376bbeefd79e824dc1b.json'"
+      }
+    },
+    {
+      "path": "outputs/v16_20261108T162135Z/v20b/blend-score-pq-owner-01-dataset-exact-r1-v23/collected-summary/f0-supplemental-pq/failure.json",
+      "sha256": "da5feccdca90b6d4ebf8c36b51abc74163efee6a97a147e31f956e43b92c20eb",
+      "report": {
+        "status": "PARTIAL_F0_PQ_PRESERVED_NO_REPLAY",
+        "error_type": "FileNotFoundError",
+        "completed_requests": 1
+      }
+    }
+  ],
+  "missing_optional": [
+    "f0-supplemental-pq/metric-audit.json",
+    "f0-supplemental-pq/result.json"
+  ],
+  "status": "COLLECTED_SELECTED_ORIGINAL_REPORTS"
+}
