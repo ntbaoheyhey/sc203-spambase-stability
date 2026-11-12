@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T00:09:18.900132+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T00:09:54.100930+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 collect selected dft-f0-render-07-dist-v23 reports
-Exact next action: Bind scoring to complete original rendered partitions and inherited Cv seals; submit unique remaining renders after the first setup succeeds. Collect final FGD training when terminal. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `eebd76a8d270f26f8506f2cb6db56966db45fa7d`.
+Phase/step: v23 bind original final DFT score partition 5
+Exact next action: Verify private scoring inputs and submit this unique CPU scorer once; distribute remaining renders. Preserve original seals; F0 quality and dependent F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `df9ed929a3238d57ef5329c5eae9be65c972227f`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T000918.900132+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 84.016 GB (84015730688 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T000954.100930+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 83.997 GB (83997347840 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 223 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
