@@ -11163,3 +11163,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:41:02.709891+00:00 — PRE-STEP v23/original Pareto failure inventory: authority=D-0/W.6/5e; duplicate check=frozen original owner bindings and collected terminal JSON only; account=none/GPU=0. Classify pre-metric failures and preserve unsubmitted owners; no metric analysis, tests, submit, download or recovery.
 
 2026-11-12T09:41:03.376560+00:00 — RESULT v23/original Pareto failure inventory retained; evidence=outputs/v16_20261108T162135Z/v23/pareto-failure-inventory/2026-11-12T094102.709415+0000/receipt.json
+
+2026-11-12T09:41:29.150942+00:00 — PRE-STEP v23/selected original reports blend-plan-mount-direct-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=50000000, projected free=102244773760. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T09:41:31.065480+00:00 — RESULT v23/selected reports blend-plan-mount-direct-r1-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T094129.150384+0000/receipt.json
