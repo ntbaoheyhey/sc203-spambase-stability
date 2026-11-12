@@ -1,19 +1,18 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T15:31:10.308205+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T15:31:40.637737+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 observe original active gate and Pareto jobs
-Exact next action: Collect terminal original gate/Pareto reports; first-submit only verified unique unsubmitted owners within free CPU slots. Preserve sealed scores and independent F0/F1/F2 gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `730d90de4e6c4f9328daaea99a0c5d6ee2f96ba5`.
+Phase/step: v23 collect original final report blend-plan-pareto-seals-aajayagh-v23
+Exact next action: Complete original seal exports and metadata audit; preserve active F0 gates and Pareto scorers. Bind complete raw-seal union and report on Kaggle only after all owners finish.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `bbee652a71d2c862e52dc0080b3dbc60e7e8949e`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T153110.308205+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 79.326 GB (79326253056 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T153140.637737+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 79.327 GB (79327240192 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 418 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| aajayagh | aajayagh/sc203-v23-pareto-original-seals / 144617627 | 2026-11-12T15:15:42.691841+00:00 | COMPLETE / 2026-11-12T15:26:33.152904+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-pareto-original-seals / 144618909 | 2026-11-12T15:23:59.475516+00:00 | RUNNING / 2026-11-12T15:31:10.195335+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-report-metadata-r1 / 144599164 | 2026-11-12T13:14:45.762126+00:00 | ERROR / 2026-11-12T13:36:56.904905+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v23-fixed-o12 / 144595321 | 2026-11-12T12:50:19.374601+00:00 | RUNNING / 2026-11-12T15:31:04.892235+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |

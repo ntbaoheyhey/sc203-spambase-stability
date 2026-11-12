@@ -13281,3 +13281,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:30:54.632701+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T15:31:10.239351+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T153054.631691+0000/receipt.json
+
+2026-11-12T15:31:34.566665+00:00 — PRE-STEP v23/selected final report blend-plan-pareto-seals-aajayagh-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=aajayagh/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=79247894336. No audio, score, gate or bootstrap computation.
+
+2026-11-12T15:31:40.557314+00:00 — RESULT v23/selected final report blend-plan-pareto-seals-aajayagh-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T153134.565446+0000/receipt.json
