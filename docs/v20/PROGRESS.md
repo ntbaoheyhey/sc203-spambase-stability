@@ -12879,3 +12879,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:14:25.230876+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=sirvesta128/GPU=0. No metric, job, audio download or permission write.
 
 2026-11-12T14:14:31.630496+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T141425.230020+0000/receipt.json
+
+2026-11-12T14:17:37.361111+00:00 — PRE-STEP v23/D-0 report continuation: authority=D-0/5b/W.6; duplicate check=original gate identities, frozen 55-owner binding, all descendant intents and retained collections; account=none/GPU=0. Metadata reconciliation only; no scientific computation, submission or repeated amendment.
+
+2026-11-12T14:17:37.731381+00:00 — RESULT v23/report continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T141737.360654+0000/receipt.json
