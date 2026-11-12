@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T06:13:08.098732+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 collect selected blend-render-04-v23 reports
-Exact next action: Collect only missing terminal reports for the 38 original F0 scorers. After 19 complete partitions per arm, bind its unique Kaggle CPU gate to original checkpoints and Cv seals. Preserve six serial blend owners; only render the reserved suffix after contracts pass. Freeze exact request ownership before parallel scoring. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `1aee88b0ec35e0ef3fc05f1a9cdbacb6b8136e98`.
+Updated UTC: 2026-11-12T06:13:16.376567+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 private plan input grant aajayagh
+Exact next action: Finish original F0 score collections and exact private gate inputs. After 19 complete partitions per arm, run its unchanged Kaggle CPU seal audit and gate; continue original blend owners. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7aa6a01f372f33126fe0df94f868c6664f9f1fb9`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T061308.098732+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 127.106 GB (127105548288 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T061316.376567+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 127.107 GB (127107317760 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 269 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
