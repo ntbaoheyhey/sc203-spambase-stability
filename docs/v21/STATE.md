@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T05:24:53.299057+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 reconcile full F0 score closure after handoff
-Exact next action: Preserve active original-score controller 36273 and status watcher. Incoming private gate route verified. Once 19 complete collections exist for an arm, bind and submit its unique Kaggle CPU gate, preserving original checkpoint/Cv seals. Continue original blend chain. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `bcdf9d933e066ed7f555b2891e482855599519d5`.
+Updated UTC: 2026-11-12T05:25:59.465316+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 inspect original final scorer progress
+Exact next action: Continue original score collection and exact private input access; audit 19 complete partitions per arm and run unchanged gates on Kaggle. Keep F1/F2 gated and preserve the active blend chain.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `34f80b68c1fba10e52637242ca652e5ddaa65bd5`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T052453.299057+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 128.544 GB (128543535104 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T052559.465316+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 128.543 GB (128542707712 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 261 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
