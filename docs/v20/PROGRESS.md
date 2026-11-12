@@ -12453,3 +12453,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:48:53.494007+00:00 — PRE-STEP v23/D-0 report continuation: authority=D-0/5b/W.6; duplicate check=original gate identities, frozen 55-owner binding, all descendant intents and retained collections; account=none/GPU=0. Metadata reconciliation only; no scientific computation, submission or repeated amendment.
 
 2026-11-12T12:48:53.821185+00:00 — RESULT v23/report continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T124853.492900+0000/receipt.json
+
+2026-11-12T12:49:07.422609+00:00 — PRE-STEP v23/original report logs with serialized account locks: authority=5b/5e/W.6/fix-1; duplicate check=committed original identities, read-only bounded stream; accounts=explicit eight-profile scope/GPU=0. Remedy for local observer lock contention only; no remote retry, metric or job interruption.
+
+2026-11-12T12:49:09.086816+00:00 — PRE-STEP v23/exact Pareto owner binding: authority=V change 2/W.6/5e; duplicate check=original terminal pre-metric failure or no submission, frozen owner retained, no recovery intent; account=sirvesta128/CPU/GPU=0. Use the passing 40-test exact transport and owned-directory fix. Reuse the already mounted combined model/wheel dataset, with original manifest size/hash pins; scope unchanged model/ViSQOL discovery. The inherited missing-model diagnosis is corrected by the original combined-cache manifest. No numerical recipe or request key changes.
+
+2026-11-12T12:49:09.199508+00:00 — RESULT v23/exact Pareto owner prepared; private-access check and one submission remain; evidence=outputs/v16_20261108T162135Z/v23/certified-pareto-owner-bindings/blend-score-owner-12-certified-v23/receipt.json
