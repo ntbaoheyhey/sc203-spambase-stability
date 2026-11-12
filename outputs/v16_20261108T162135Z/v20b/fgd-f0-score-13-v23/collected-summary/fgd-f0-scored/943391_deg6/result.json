@@ -1,0 +1,70 @@
+{
+  "sample_id": "943391_deg6",
+  "source_id": "943391",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "mud",
+    "clip"
+  ],
+  "prompt": "Make the audio smoother and less distorted. Clean up the muddiness in the low-mids.",
+  "clean_sha256": "f202234cc6870ae08145c46a4bbdeb81ccebd12323c68e62b08d697b27e566ad",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5575596827652577,
+      "visqol": 2.858578516666667
+    },
+    "clean_condition": {
+      "ssim": 0.5575481811712639,
+      "visqol": 2.858195643333333
+    },
+    "noise_condition": {
+      "ssim": 0.557563095126129,
+      "visqol": 2.863890083333333
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "943391_deg6",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "6cb72b0ccf18068dde9cd227925593c1e2a36e327f63a35713d4ef0060718cf9",
+    "shared_perturbed_latent_sha256": "4e24a9e9adf920ce76e1df25905b4cb4a021fc9d41bab5b7687fed4d7a1ef7e3",
+    "latent_noise_sha256": "3dc6c4df1eee41188d5efc2700d3b502f834ca179b724a79c2dc6e6357ac6747",
+    "input_sha256": "d34820e7c9f2b50e1124429e6d4fa677b2c10e8c51885f5df7f88f19541ccef9",
+    "clean_condition_sha256": "963aa41e3f3182a03b9f3c88df2150a9e881ec57653978d2d841d31d85df001b",
+    "noise_condition_sha256": "23ebdeb54254e06ea3fcee83168bb189c975e4e68253df79dedfa61f37c610f7",
+    "input_rms": 0.5014421438800386,
+    "noise_condition_rms": 0.5014421568016775,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "8f35f14bf303fbe3cc9ddb4a65fc6f44f09d3f653e856d24f607f3e86410469a",
+    "prompt": "Make the audio smoother and less distorted. Clean up the muddiness in the low-mids.",
+    "rendered_hashes": {
+      "oracle": "88ff83c4a679ca678d37627b1fced8653b85ceb867d53870935b73271a4deeaf",
+      "clean_condition": "ca3f8fd367ee6632bc9b8dba76fa586cc7431aefc9c42852f65a0a59ec02fed9",
+      "noise_condition": "ae96a97bc3e53bfaeb611e43a6583124f870d7cd2937b8b220fa6eaa25dba21a"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}
