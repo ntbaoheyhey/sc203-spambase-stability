@@ -9431,3 +9431,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:05:25.726616+00:00 — RESULT 5e/private plan input grant: RECONCILE_BEFORE_FURTHER_WRITES; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T050525.002267+0000/result.json
 
 2026-11-12T05:06:24.734549+00:00 — RESULT v23/selected reports dft-f0-score-06-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T050450.592825+0000/receipt.json
+
+2026-11-12T05:06:34.047854+00:00 — RESULT v23/finite original F0 scoring wave: evidence=outputs/v16_20261108T162135Z/v23/finite-score-waves/2026-11-12T042744.409984+0000/receipt.json; inspect each failed observation independently, never retry a metric or job automatically.
+
+2026-11-12T05:06:34.684869+00:00 — RESULT v23/F0 wave observation: 15 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T050402.057466+0000/receipt.json
+
+2026-11-12T05:06:35.642460+00:00 — PRE-STEP v23/private gate grant readback: authority=5e/W.6 and existing private sharing; duplicate check=one rejected SetIamPolicy receipt, no new write; accounts=sirvesta128 then lquangnhtt, read-only/GPU=0. Verify original owner/version/source and effective recipient access before choosing an allowed transport remedy.
