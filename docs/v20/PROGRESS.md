@@ -13153,3 +13153,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:06:13.441213+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=sirvesta128/CPU/GPU=0, active CPU owners=['dft-f0-gate-v23', 'fgd-f0-gate-v23', 'blend-score-owner-12-certified-v23', 'blend-score-owner-13-certified-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
 
 2026-11-12T15:06:19.941852+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T150613.441029+0000/receipt.json
+
+2026-11-12T15:06:48.144576+00:00 — PRE-STEP v23/final dependency inventory: authority=D-0/5b/W.6; duplicate check=frozen owner bindings and original submission/collection receipts; account=none/GPU=0. Light metadata only; no score, bootstrap, job or download.
+
+2026-11-12T15:06:48.286870+00:00 — RESULT v23/final dependencies reconciled; evidence=outputs/v16_20261108T162135Z/v23/final-dependency-reconcile/2026-11-12T150648.144242+0000/receipt.json
