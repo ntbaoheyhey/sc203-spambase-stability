@@ -9149,3 +9149,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:44:09.560543+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=aajayagh/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
 
 2026-11-12T04:44:09.753284+00:00 — RESULT v23/F0 score binding: fgd-f0-score-02-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-02-v23-binding-v2/receipt.json
+
+2026-11-12T04:44:16.798375+00:00 — PRE-STEP v23/serialized first F0 request: authority=section 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=tietietie/CPU/GPU=0, active CPU owners=['fgd-f0-score-06-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
