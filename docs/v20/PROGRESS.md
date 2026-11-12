@@ -10317,3 +10317,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:21:11.043017+00:00 — PRE-STEP v23/D-0 verified continuation: authority=D-0/W.6/5b/5e; duplicate check=original scorer, render and reservation identities, persisted gate folders and active original controller; account=none/GPU=0. Metadata only; preserve completed work and all original owners.
 
 2026-11-12T07:21:11.217909+00:00 — RESULT v23/D-0 continuation: collections={'FGD': 19, 'DFT': 19}, submitted renders=17; evidence=outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T072111.042685+0000/receipt.json
+
+2026-11-12T07:21:19.175613+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T07:21:24.237534+00:00 — RESULT v23/F0 wave observation: 3 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T072119.175270+0000/receipt.json
