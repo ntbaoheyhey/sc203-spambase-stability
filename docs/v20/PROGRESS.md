@@ -13011,3 +13011,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:44:05.518120+00:00 — RESULT v23/F0 prose renderer prepared; evidence=outputs/v16_20261108T162135Z/v23/f0-report-renderer-preparation-v1/receipt.json
 
 2026-11-12T14:44:29.842193+00:00 — STATE HEAD mismatch: prior checkpoint 442e77b1c5eb74f487ad2debb39b912c50f970a3, live 9e766292d3946dea197bb569bf959a7d48c6f0a0; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T144429.842193+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-12T14:44:36.207134+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T14:45:13.942049+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T144436.206220+0000/receipt.json
