@@ -54,3 +54,8 @@ Verified local evidence: `outputs/v16_20261108T162135Z/v21/phase-r-final-v1/anal
 The abstract may now report the completed initial train cohort descriptively: X=0.761023, V=0.532584, S=0.609379, Cv=0.652537; clean-codec ViSQOL change -0.710025. Mark these as the initial 40-source study and the registered extension as ongoing. Report the H1 supported / H2-H4 effect-threshold distinctions and retain the original 40-source record in a separate table after the extension. Do not describe the pending 100-source decision or any F0/F1 outcome as complete.
 
 Figures from the sealed original analysis are in `outputs/v16_20261108T162135Z/v21/sealed40-research-update-v1/figures`. They reuse the existing 95% source-bootstrap intervals and preserve the distinction between descriptive reconstruction comparisons and downstream latent compatibility. They require visual QA before inclusion in a final manuscript.
+
+
+## 2026-11-12 primary-literature update
+
+The full-text follow-up in `docs/v23/RESEARCH_v23.md` adds LOUDAR as prior work on codec-limited restoration and objective/listening disagreement, and NPU-ASLP as a distinct spectral restoration comparison. Neither is an identical FGD method. Keep the component-share claim specific to the registered SonicMaster intervention and preserve the matched decoder, copying and listening controls. No new experiment or switch follows.

@@ -13157,3 +13157,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:06:48.144576+00:00 — PRE-STEP v23/final dependency inventory: authority=D-0/5b/W.6; duplicate check=frozen owner bindings and original submission/collection receipts; account=none/GPU=0. Light metadata only; no score, bootstrap, job or download.
 
 2026-11-12T15:06:48.286870+00:00 — RESULT v23/final dependencies reconciled; evidence=outputs/v16_20261108T162135Z/v23/final-dependency-reconcile/2026-11-12T150648.144242+0000/receipt.json
+
+2026-11-12T15:08:36.771668+00:00 — PRE-STEP v23/remaining full-text research closeout: authority=V.5/5d/W.3/W.6; duplicate check=two prior abstract-only entries and absent follow-up; account=none/GPU=0. Main text, methods, results and limitations opened through primary arXiv HTML; documentation only, no metric, pilot or direction switch.
+
+2026-11-12T15:08:36.772867+00:00 — RESULT v23/LOUDAR and NPU-ASLP full-text follow-up recorded; evidence=outputs/v16_20261108T162135Z/v23/research-full-text-followup-v1/receipt.json
