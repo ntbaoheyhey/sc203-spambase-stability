@@ -1,0 +1,40 @@
+{
+  "utc": "2026-11-12T09:42:25.285572+00:00",
+  "documents": {
+    "docs/v21/STATE.md": "e77f900e52d4d69d578417ca7be363da08318a3479367660e117511eef29f675",
+    "docs/v20/AUTHORIZATION.md": "bedb21a2ccaff8cb003436d704fa6f3cd7799b1e5c75b4c3a2f2459b9220389b",
+    "docs/v21/HANDOFF_v21.md": "62eb953fb7b5e3646bc523a63d953b6199276ac442abb7c2ae32a46f78f9841f",
+    "docs/v20/PROGRESS.md": "58a07bee7cf5a0861d5d12a24b6f431e93563c39800df49f87a7fd981842a19d"
+  },
+  "status": "PREPARED_COMPACT_FROZEN_PLAN_TRANSPORT",
+  "folder": "outputs/v16_20261108T162135Z/v20b/blend-plan-compact-v23",
+  "original_identity": {
+    "ref": "/code/lquangnhtt/sc203-v20-blend-plan-joint-r2-v23-20261110",
+    "version": 1,
+    "kernel_id": 144548031,
+    "error": "",
+    "invalid_kernels": [],
+    "invalid_datasets": []
+  },
+  "pins": [
+    {
+      "name": "freeze.json",
+      "sha256": "15b7d1911c31ee115fd8e155b97c6a0c61d8f6368ea32658524f1b6161b73795",
+      "bytes": 520
+    },
+    {
+      "name": "request-plan.json",
+      "sha256": "911d434e11ece32f6a7833d2b9c2f4e05711eb45af29b1d6f64ba56dbf559138",
+      "bytes": 11205733
+    },
+    {
+      "name": "f0-pq-plan.json",
+      "sha256": "d41297a71d2f05bcf79df71cd7d294a4a322eb29d914b0daf17d3686774a0f27",
+      "bytes": 961837
+    }
+  ],
+  "byte_count": 12168090,
+  "local_scientific_calls": 0,
+  "gpu_hours": 0,
+  "reason": "Global rglob in original scorer traverses planner metadata echoes before scoring; transport retains only exact required JSON and all pinned hashes."
+}
