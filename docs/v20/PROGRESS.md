@@ -10785,3 +10785,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:39:55.044994+00:00 — PRE-STEP v23/original active session metadata diagnosis: authority=5b/5e/W.6; duplicate check=committed original identities and read-only metadata/index only; accounts=explicit approved owners/CPU/GPU=0. Investigate empty stream observations without interrupting jobs, downloading audio, submitting or analyzing.
 
 2026-11-12T08:40:13.909301+00:00 — RESULT v23/original session metadata and output index observed; evidence=outputs/v16_20261108T162135Z/v23/active-session-metadata/2026-11-12T083955.044518+0000/receipt.json
+
+2026-11-12T08:40:41.180443+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T083929.303440+0000/receipt.json
+
+2026-11-12T08:40:41.251090+00:00 — STATE HEAD mismatch: prior checkpoint eab5c091e2ef326ce249c190bac6ce347221be7d, live 61428cd949e4133a1ca7b751f74e2c07b576b594; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T084041.251090+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
