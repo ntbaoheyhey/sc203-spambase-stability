@@ -10201,3 +10201,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:54:21.502376+00:00 — RESULT v23/F0 supplemental PQ contracts prepared; evidence=outputs/v16_20261108T162135Z/v23/f0-pq-contract-preparation-v1/receipt.json
 
 2026-11-12T06:57:12.875607+00:00 — RESULT v22/serial blend collection: PASS_SERIAL_OWNED_SEALS_AND_ORIGINAL_INPUT_REUSE; evidence=outputs/v16_20261108T162135Z/v22/serial-blend-collections/2026-11-12T064612.256424+0000/receipt.json
+
+2026-11-12T06:58:03.164152+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T06:58:14.041657+00:00 — RESULT v23/F0 wave observation: 6 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T065803.163724+0000/receipt.json
