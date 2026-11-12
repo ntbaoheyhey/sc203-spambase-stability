@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T15:42:09.205861+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T15:42:20.842662+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v21 private plan input grant sirvesta128
-Exact next action: Finish original F0 score collections and exact private gate inputs. After 19 complete partitions per arm, run its unchanged Kaggle CPU seal audit and gate; continue original blend owners. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `520fe4db24cae2b8ebdf31c1246a0115bbf02d7d`.
+Phase/step: v23 reconcile final Pareto dependencies and certificate
+Exact next action: Collect original terminal scorers; first-submit only deferred unique owners as sirvesta128 capacity opens. Prepare each remaining account seal export after its original owners are collected. Keep polling original F0 gates; bind final Pareto report only on complete certified exports.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `c58d18a5af30f78d7e521cf8c9b18b43a0724aeb`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T154209.205861+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 78.634 GB (78633537536 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T154220.842662+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 78.631 GB (78631477248 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 418 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
