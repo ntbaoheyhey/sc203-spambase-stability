@@ -12653,3 +12653,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:28:21.393186+00:00 — PRE-STEP v23/F0 exact seal export binding: authority=V change2/W.6/5e; duplicate check=38 original COMPLETE scores and original certificate, no exporter intent, F0 gate jobs untouched; accounts=original score owners/CPU/GPU=0. Source packaging and receipt checks only; actual raw-seal checks run on Kaggle.
 
 2026-11-12T13:28:21.638104+00:00 — RESULT v23/F0 original-seal exporters prepared; evidence=outputs/v16_20261108T162135Z/v23/f0-original-seal-export-bindings-v1/receipt.json
+
+2026-11-12T13:44:33.160987+00:00 — STATE HEAD mismatch: prior checkpoint 96b611203dbe018b3a7d6e269556af67812456fa, live a000fa94635d49555452f3e3736086d952203707; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T134433.160987+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
