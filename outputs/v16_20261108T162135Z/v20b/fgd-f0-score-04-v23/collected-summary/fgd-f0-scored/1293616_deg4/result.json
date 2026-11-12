@@ -1,0 +1,69 @@
+{
+  "sample_id": "1293616_deg4",
+  "source_id": "1293616",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "mic"
+  ],
+  "prompt": "This audio was recorded with a phone, can you fix that, please?",
+  "clean_sha256": "ca35644b3d4d6810c3db893f6b6c0c52dd1773dc47a4e6a9b7d548287bbe4b04",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5003444858348547,
+      "visqol": 3.3856528966666666
+    },
+    "clean_condition": {
+      "ssim": 0.5003412587111371,
+      "visqol": 3.3856488566666667
+    },
+    "noise_condition": {
+      "ssim": 0.5003295974380191,
+      "visqol": 3.3859333633333333
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1293616_deg4",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "1e73096ea5dfc25557a738d4462574a1d2adf0215225d09768e68be5eebaf790",
+    "shared_perturbed_latent_sha256": "23d47c37c4a3e96808d8d9d6a876911e78be1f152e25f7bded0a59cd253c1673",
+    "latent_noise_sha256": "e4a70d62afe3e10330a7d29e5f8e86cb9f4a522734daca39d83ae8f93fb3b8b8",
+    "input_sha256": "b54c09fdab5524c2468a6c977b4c610a07359d7128ff270e209b99964e446920",
+    "clean_condition_sha256": "d3343ed7dc9b70e44138566da6f0b5561752d4b92dad9f3a0425bf3cd7a77a3e",
+    "noise_condition_sha256": "715acf20a70f472884000d08140ee9ab25e453a44fe591dda021386e0f94bb48",
+    "input_rms": 0.10473065740379493,
+    "noise_condition_rms": 0.10473066093581147,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "5829208f56a713db3bf2ae22545dfdf9b6c1131e438194c77e5e4b5724b11b58",
+    "prompt": "This audio was recorded with a phone, can you fix that, please?",
+    "rendered_hashes": {
+      "oracle": "67b5e790e85a37325d03691d670c01a274b33c48f5a5b45fea684c9a8ed1e56d",
+      "clean_condition": "e03e7e932138ff985a48582cfdd3628f636e6b0a806eced9445d2ae73e5bf829",
+      "noise_condition": "0c819e924c45fbb5f9bef6c313fd1e83e926bb655e63e1c1b9e738c4a6084882"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}
