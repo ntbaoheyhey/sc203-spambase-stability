@@ -11259,3 +11259,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:04:09.553310+00:00 — PRE-STEP v23/exact Pareto launcher validation: authority=W.6/5e/fix-1; duplicate check=original F0 gates and direct probe retained, no exact-launch identity or scorer recovery; account=lquangnhtt/CPU/GPU=0 planned. The eight pure metadata tests passed. Prepare full pinned-runtime regression and actual exact-report/wheel checks without traversing notebook trees. Numerical functions and frozen request identities remain unchanged; no local tests, metrics or audio.
 
 2026-11-12T10:04:10.696230+00:00 — RESULT v23/exact Pareto launcher validation prepared; evidence=outputs/v16_20261108T162135Z/v23/exact-pareto-launch-preparation-v1/receipt.json
+
+2026-11-12T10:04:33.363525+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T10:04:52.751345+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T100433.363094+0000/receipt.json
