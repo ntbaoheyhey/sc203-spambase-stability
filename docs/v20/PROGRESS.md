@@ -9723,3 +9723,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:52:32.519451+00:00 — PRE-STEP v23/reserved Pareto render binding: authority=V change 2/W.6/5b/5e; duplicate check=committed six-source prefix, full untouched suffix and absent render identities; account=lquangnhtt/CPU/GPU=0. Original Kaggle ten-contract certificate passes. Package source and metadata only on Mac; all real audio rendering stays on Kaggle, with no metrics or endpoint rendering.
 
 2026-11-12T05:52:36.537220+00:00 — RESULT v23/reserved render binding: 17 unsubmitted CPU render bundles, no scoring; evidence=outputs/v16_20261108T162135Z/v23/blend-reserved-render-binding-v1/receipt.json
+
+2026-11-12T05:53:00.429626+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=lquangnhtt/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T05:53:03.746357+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T055300.429244+0000/receipt.json
