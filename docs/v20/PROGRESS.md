@@ -10511,3 +10511,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:11:01.868925+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T081053.888650+0000/result.json
 
 2026-11-12T08:11:03.052481+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T08:11:12.771610+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/pareto-binding-publication-repair-v1/grant-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-12T08:11:13.380111+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T081103.051605+0000/receipt.json
+
+2026-11-12T08:11:20.229235+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T081112.772069+0000/result.json
+
+2026-11-12T08:12:04.857043+00:00 — PRE-STEP v23/local observer publication repair: authority=fix-1/5b/W.6; duplicate check=original active identities and retained successful private grant; account=none/GPU=0. Preserve original source bytes, normalize terminal whitespace, finish pending checkpoint, and use the existing first poll for CPU capacity.
+
+2026-11-12T08:12:31.188625+00:00 — PRE-STEP v23/local observer publication repair: authority=fix-1/5b/W.6; duplicate check=original active identities and retained successful private grant; account=none/GPU=0. Preserve original source bytes, normalize terminal whitespace, finish pending checkpoint, and use the existing first poll for CPU capacity.
