@@ -12293,3 +12293,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:27:11.873085+00:00 — PRE-STEP v23/full-report real metadata adapter: authority=V change2/W.6/5e; duplicate check=existing eight-test certificate submitted once and no full-support manifest job; account=lquangnhtt/CPU/GPU=0 planned. Prepare a Kaggle-only metadata and original-seal audit using exact owner paths and existing payload fragments; no local analysis, new metric or F0 gate duplication.
 
 2026-11-12T12:28:03.609962+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T122659.905331+0000/receipt.json
+
+2026-11-12T12:28:13.987401+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=lquangnhtt/CPU/GPU=0, active CPU owners=['blend-score-o01-post-r1-v23', 'blend-score-owner-15-certified-r1-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T12:28:20.098611+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T122813.986778+0000/receipt.json
