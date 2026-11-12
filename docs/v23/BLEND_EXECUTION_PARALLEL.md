@@ -24,3 +24,7 @@ The same untouched suffix now uses 17 render jobs grouped by their original base
 ## 2026-11-12T05:52:36.535896+00:00 — Kaggle contracts passed; reserved renders bound
 
 The original Kaggle certificate passes all ten contracts with zero metric/model calls. All 17 render bundles cover exactly the 58 reserved sources (406 variants), retain the six submitted serial sources and original numerical code, and cap each output below 2 GB. Each launch still requires private recipient access and a free CPU slot. There is no parallel scoring permission until the complete request/seal ownership plan is frozen. Evidence: `outputs/v16_20261108T162135Z/v23/blend-reserved-render-binding-v1/receipt.json`.
+
+## 2026-11-12T06:19:48.107418+00:00 — private source-owner route preparation
+
+The ninth reserved render cannot read its private original source under lquangnhtt (403). Preserve that unsubmitted bundle and every running render. The inherited routing fix separates the execution account from the original metadata certificate account, while keeping the dataset, version, hash and certificate status checks. Thirteen contracts must pass on Kaggle before creating distinct source-owner render routes. No numerical blend, reservation, metric recipe or gate changes. Evidence: `outputs/v16_20261108T162135Z/v23/blend-owner-routing-contracts-v1/receipt.json`.

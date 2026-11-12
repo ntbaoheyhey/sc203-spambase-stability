@@ -21,12 +21,18 @@ def verify_partition(spec, manifest_rows):
     require(selected == {r['id']: r for r in spec['rows']}, 'Render subset differs from reservation')
 
 
+def verify_metadata_certificate(spec, proof):
+    """Retain the certificate's original owner when routing exact bytes privately."""
+    require(proof['status'] == 'PASS_PINNED_BINARY_EVIDENCE'
+            and proof['account'] == spec.get('metadata_certificate_account', spec['account'])
+            and proof['version'] == 1
+            and proof['dataset'] == spec['metadata_dataset'], 'Original metadata certificate differs')
+
+
 def stage_metadata(spec, input_root):
     from stage_original_metadata_v22 import restore, sha
     proof = pinned_json(spec['metadata_certification'])
-    require(proof['status'] == 'PASS_PINNED_BINARY_EVIDENCE'
-            and proof['account'] == spec['account'] and proof['version'] == 1
-            and proof['dataset'] == spec['metadata_dataset'], 'Original metadata certificate differs')
+    verify_metadata_certificate(spec, proof)
     pins = {p['name']: p for p in proof['files']}
     ap, lp = pins['baseline-original-metadata.bin'], pins['baseline-members.json']
     require(lp['sha256'] == spec['members_pin']['sha256'], 'Metadata inventory changed')

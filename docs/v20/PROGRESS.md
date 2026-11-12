@@ -9923,3 +9923,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:18:35.620984+00:00 — PRE-STEP v23/D-0 verified continuation: authority=D-0/W.6/5b/5e; duplicate check=original scorer, render and reservation identities, persisted gate folders and active original controller; account=none/GPU=0. Metadata only; preserve completed work and all original owners.
 
 2026-11-12T06:18:35.943412+00:00 — RESULT v23/D-0 continuation: collections={'FGD': 10, 'DFT': 19}, submitted renders=8; evidence=outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T061835.620481+0000/receipt.json
+
+2026-11-12T06:18:45.875497+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-04-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=126098122496. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:19:46.931524+00:00 — PRE-STEP v23/Pareto private-owner routing contracts: authority=W.6/V change 2/5b/5e; duplicate check=unsubmitted reserved suffix, original 403 readback and absent new contract identity; account=lquangnhtt/CPU/GPU=0. Certify inherited metadata-certificate routing change only; preserve every original reservation and numerical source. Tests execute on Kaggle only.
+
+2026-11-12T06:19:48.108751+00:00 — RESULT v23/Pareto owner routing contracts prepared; evidence=outputs/v16_20261108T162135Z/v23/blend-owner-routing-contracts-v1/receipt.json

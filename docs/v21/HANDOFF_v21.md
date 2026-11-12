@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T06:18:36.050243+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T06:19:48.174471+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 reconcile verified F0 and parallel render continuation
-Exact next action: Preserve original F0 collector; submit each unique full-support gate after its 19 collections. Poll original blend renders, collect only terminal JSON, and dispatch remaining reserved renders into verified free CPU slots. Freeze global request ownership before scoring; F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `579f99d6fbc52de6e7b70404bdff98af602a8d59`.
+Phase/step: v23 prepare private source-owner routing contracts
+Exact next action: Verify and first-submit blend-plan-routing-check-v23 on Kaggle; collect original F0 and blend reports. Route only never-submitted render reservations after the new contracts pass. Freeze unique request ownership before scoring.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `67e4a4838b8f34cedbe9c8d0b494405962fef869`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T061836.050243+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 127.010 GB (127009886208 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T061948.174471+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 126.961 GB (126960807936 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 271 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -26,7 +26,7 @@ All 271 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-fgd-f0-score-02-v23-20261110 / 144525960 | 2026-11-12T04:45:22.856811+00:00 | RUNNING / 2026-11-12T06:17:56.226434+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-fgd-f0-score-04-v23-20261110 / 144525264 | 2026-11-12T04:40:21.715895+00:00 | COMPLETE / 2026-11-12T06:09:42.513862+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-fgd-f0-score-04-v23-20261110 / 144525264 | 2026-11-12T04:40:21.715895+00:00 | COMPLETE / 2026-11-12T06:18:47.825256+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-fgd-f0-score-06-v23-20261110 / 144525375 | 2026-11-12T04:41:15.844555+00:00 | RUNNING / 2026-11-12T06:17:46.432360+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | cementtttt | cementtttt/sc203-v20-fgd-f0-score-07-v23-20261110 / 144525722 | 2026-11-12T04:43:40.871717+00:00 | RUNNING / 2026-11-12T06:17:50.059719+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tnpham1710 | tnpham1710/sc203-v20-fgd-f0-score-08-v23-20261110 / 144525408 | 2026-11-12T04:41:34.255806+00:00 | RUNNING / 2026-11-12T06:17:47.964387+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |

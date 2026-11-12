@@ -4,10 +4,38 @@ import unittest
 from unittest.mock import patch
 
 from test_blend_request_plan import fixture, h
-from sonic_panel.blend_parallel_render import verify_partition
+from sonic_panel.blend_parallel_render import verify_partition, verify_metadata_certificate
 
 
 class RenderBoundary(unittest.TestCase):
+    def certificate(self):
+        return dict(status='PASS_PINNED_BINARY_EVIDENCE', account='lquangnhtt',
+                    version=1, dataset='lquangnhtt/original-private-metadata')
+
+    def test_original_metadata_owner_still_required_by_default(self):
+        spec = dict(account='lquangnhtt', metadata_dataset=self.certificate()['dataset'])
+        verify_metadata_certificate(spec, self.certificate())
+        spec['account'] = 'sirvesta128'
+        with self.assertRaises(ValueError):
+            verify_metadata_certificate(spec, self.certificate())
+
+    def test_explicit_private_route_preserves_certificate_identity(self):
+        spec = dict(account='sirvesta128', metadata_certificate_account='lquangnhtt',
+                    metadata_dataset=self.certificate()['dataset'])
+        before = copy.deepcopy(spec)
+        verify_metadata_certificate(spec, self.certificate())
+        self.assertEqual(spec, before)
+
+    def test_route_never_waives_dataset_version_or_certificate(self):
+        spec = dict(account='sirvesta128', metadata_certificate_account='lquangnhtt',
+                    metadata_dataset=self.certificate()['dataset'])
+        for key, value in [('account', 'wrong'), ('dataset', 'wrong/private'),
+                           ('version', 2), ('status', 'PENDING')]:
+            proof = self.certificate()
+            proof[key] = value
+            with self.assertRaises(ValueError):
+                verify_metadata_certificate(spec, proof)
+
     def make(self):
         args = fixture()
         reservation = dict(status='RESERVED_UNSUBMITTED_BLEND_SUFFIX', retained_owners=args[2],
