@@ -1,17 +1,17 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T15:43:12.238558+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v21 private plan input grant lquangnhtt
-Exact next action: Finish original F0 score collections and exact private gate inputs. After 19 complete partitions per arm, run its unchanged Kaggle CPU seal audit and gate; continue original blend owners. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `c50f200266c8bb7a9bf81d3112a96416b3df8658`.
+Updated UTC: 2026-11-12T15:43:18.995278+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 observe original active gate and Pareto jobs
+Exact next action: Collect terminal original gate/Pareto reports; first-submit only verified unique unsubmitted owners within free CPU slots. Preserve sealed scores and independent F0/F1/F2 gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `887768f32ad2a909b93104ed836ea826d9288821`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T154312.238558+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 78.636 GB (78635544576 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T154318.995278+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 78.633 GB (78632656896 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 418 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
-| lquangnhtt | lquangnhtt/sc203-v23-pareto-original-seals / 144618909 | 2026-11-12T15:23:59.475516+00:00 | RUNNING / 2026-11-12T15:39:59.161144+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
+| lquangnhtt | lquangnhtt/sc203-v23-pareto-original-seals / 144618909 | 2026-11-12T15:23:59.475516+00:00 | COMPLETE / 2026-11-12T15:43:14.381921+00:00 | unknown / 3600s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v23-report-metadata-r1 / 144599164 | 2026-11-12T13:14:45.762126+00:00 | ERROR / 2026-11-12T13:36:56.904905+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v23-fixed-o13 / 144609414 | 2026-11-12T14:18:53.675653+00:00 | RUNNING / 2026-11-12T15:43:07.672121+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T15:36:45.680729+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
