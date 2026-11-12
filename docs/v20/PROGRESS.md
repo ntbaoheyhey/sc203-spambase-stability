@@ -10841,3 +10841,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:43:11.040965+00:00 — PRE-STEP v23/terminal Pareto report collection preparation: authority=V change 2/W.6/5b; duplicate check=original bounded collector retained and no new collector version; account=none/GPU=0. Extend metadata-only allowlist and original-owner checks; no download, scientific analysis or local test.
 
 2026-11-12T08:43:11.047800+00:00 — RESULT v23/Pareto selected collector prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-result-collector-preparation-v1/receipt.json
+
+2026-11-12T08:43:25.737565+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=vientaifjs/CPU/GPU=0, active CPU owners=['blend-score-owner-04-v23', 'blend-score-pq-owner-05-v23', 'blend-score-pq-owner-13-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T08:43:32.169139+00:00 — RESULT v23/serialized first Pareto request: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/serialized-first-submission/2026-11-12T084325.737397+0000/receipt.json
