@@ -8897,3 +8897,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:59:39.254869+00:00 — RESULT v23/finite original F0 scoring wave: evidence=outputs/v16_20261108T162135Z/v23/finite-score-waves/2026-11-12T003933.762631+0000/receipt.json; inspect each failed observation independently, never retry a metric or job automatically.
 
 2026-11-12T04:22:44.506548+00:00 — STATE HEAD mismatch: prior checkpoint 3ff55e78ad9b3071470a1c638b14ad0786ea1706, live acf61d308b81cc22142ad6120c98143c48345289; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T042244.506548+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
+
+2026-11-12T04:22:51.717263+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T04:22:52.146190+00:00 — RESULT v23/F0 wave observation: 1 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T042251.716540+0000/receipt.json
