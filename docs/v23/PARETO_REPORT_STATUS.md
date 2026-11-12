@@ -13,3 +13,7 @@ The original Kaggle input certificate is PASS, eight tests and zero errors/failu
 ## 2026-11-12T13:18:14.998507+00:00 — compact original seals prepared
 
 Seven synthetic Kaggle-only checks cover exact owner paths, wrong report/checkpoint pins, unowned or duplicated requests, changed raw result bytes, incomplete unions and preservation of partial evidence. The eleven-test seal reader and all numerical functions remain byte-identical. This prepares transport of sealed metadata for the Pareto report; it does not repeat either running F0 gate or any score. Remote certification, complete metadata audit and exact original-owner bindings remain required. Evidence: `outputs/v16_20261108T162135Z/v23/compact-seal-export-contracts-v1/receipt.json`.
+
+## 2026-11-12T13:28:21.629420+00:00 — exact original F0 seal exports bound
+
+The original compact transport certificate passed 7/7 Kaggle tests. Eight owner-local CPU exports are prepared for the 38 completed original F0 score partitions. They read only oracle cheap/ViSQOL request/result/complete bytes through certified validators; no gate, score, bootstrap, model or audio operation is included. Each needs private input readback and a free CPU slot before first submission. Existing gate jobs continue. Evidence: `outputs/v16_20261108T162135Z/v23/f0-original-seal-export-bindings-v1/receipt.json`.

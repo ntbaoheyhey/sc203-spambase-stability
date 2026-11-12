@@ -12647,3 +12647,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:26:31.157655+00:00 — RESULT v23/exact owner live log retained; evidence=outputs/v16_20261108T162135Z/v23/exact-owner-live/2026-11-12T132627.120517+0000/receipt.json
 
 2026-11-12T13:26:32.380277+00:00 — RESULT v23/original gate output-stage observation preserved; evidence=outputs/v16_20261108T162135Z/v23/gate-output-observation/2026-11-12T132628.310162+0000/receipt.json
+
+2026-11-12T13:28:16.184452+00:00 — PRE-STEP v23/owner-local F0 original seal transport: authority=V change2/W.6/5e; duplicate check=original 38 score owners complete, existing 7-test transport certificate and active F0 gates preserved, no F0 export job exists; accounts=eight approved owners/CPU/GPU=0. Prepare source-only launchers for exact owned request/result/complete bytes; no local metric, audio, statistics or test.
+
+2026-11-12T13:28:21.393186+00:00 — PRE-STEP v23/F0 exact seal export binding: authority=V change2/W.6/5e; duplicate check=38 original COMPLETE scores and original certificate, no exporter intent, F0 gate jobs untouched; accounts=original score owners/CPU/GPU=0. Source packaging and receipt checks only; actual raw-seal checks run on Kaggle.
+
+2026-11-12T13:28:21.638104+00:00 — RESULT v23/F0 original-seal exporters prepared; evidence=outputs/v16_20261108T162135Z/v23/f0-original-seal-export-bindings-v1/receipt.json
