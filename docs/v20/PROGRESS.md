@@ -10173,3 +10173,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:48:07.620894+00:00 — PRE-STEP v23/D-0 verified continuation: authority=D-0/W.6/5b/5e; duplicate check=original scorer, render and reservation identities, persisted gate folders and active original controller; account=none/GPU=0. Metadata only; preserve completed work and all original owners.
 
 2026-11-12T06:48:07.805175+00:00 — RESULT v23/D-0 continuation: collections={'FGD': 19, 'DFT': 19}, submitted renders=17; evidence=outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T064807.620249+0000/receipt.json
+
+2026-11-12T06:48:16.768008+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T06:48:30.579676+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=sirvesta128/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T06:48:54.891317+00:00 — RESULT v23/F0 gate private input readback: PRIVATE_GATE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-gate-access/2026-11-12T064830.579301+0000/receipt.json
