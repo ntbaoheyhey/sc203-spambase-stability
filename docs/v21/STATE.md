@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T09:35:56.196386+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 collect selected blend-score-pq-owner-07-v23 reports
+Updated UTC: 2026-11-12T09:36:03.179127+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 collect selected blend-score-pq-owner-06-v23 reports
 Exact next action: Collect terminal original gate/Pareto results; audit original raw seals on Kaggle before the full Pareto report. Preserve unique ownership and keep F1/F2 gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `28de75a09a61e16914045f36a1dbd420402cb553`.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `05b41d20fe05810f025c7a3a6e640aef54460263`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T093556.196386+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 102.394 GB (102394191872 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T093603.179127+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 102.395 GB (102395379712 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 331 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -14,20 +14,17 @@ All 331 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v20-blend-plan-mount-check-v23-20261110 / 144562546 | 2026-11-12T08:58:16.407359+00:00 | RUNNING / 2026-11-12T09:25:40.118572+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-score-owner-15-v23-20261110 / 144558187 | 2026-11-12T08:29:24.348918+00:00 | ERROR / 2026-11-12T09:35:56.015702+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | mnhcutephoomaique | mnhcutephoomaique/sc203-v20-blend-score-owner-17-v23-20261110 / 144558310 | 2026-11-12T08:30:18.636450+00:00 | RUNNING / 2026-11-12T09:25:20.871461+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-blend-score-pq-owner-02-v23-20261110 / 144558958 | 2026-11-12T08:35:05.060560+00:00 | ERROR / 2026-11-12T09:35:53.442763+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| vientaifjs | vientaifjs/sc203-v20-blend-score-pq-owner-13-v23-20261110 / 144559521 | 2026-11-12T08:39:18.350837+00:00 | ERROR / 2026-11-12T09:19:50.771744+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| vientaifjs | vientaifjs/sc203-v20-blend-score-pq-owner-13-v23-20261110 / 144559521 | 2026-11-12T08:39:18.350837+00:00 | ERROR / 2026-11-12T09:35:58.336919+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-blend-score-pq-owner-14-v23-20261110 / 144559800 | 2026-11-12T08:41:04.535875+00:00 | ERROR / 2026-11-12T09:19:54.082717+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | cementtttt | cementtttt/sc203-v20-blend-score-pq-owner-15-v23-20261110 / 144559911 | 2026-11-12T08:41:30.760386+00:00 | ERROR / 2026-11-12T09:25:24.756576+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| tnpham1710 | tnpham1710/sc203-v20-blend-score-pq-owner-16-v23-20261110 / 144559999 | 2026-11-12T08:41:58.342880+00:00 | ERROR / 2026-11-12T09:35:55.163782+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-blend-score-pq-owner-18-v23-20261110 / 144560065 | 2026-11-12T08:42:26.878728+00:00 | ERROR / 2026-11-12T09:25:26.827148+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-blend-score-pq-owner-19-v23-20261110 / 144560136 | 2026-11-12T08:42:54.167970+00:00 | ERROR / 2026-11-12T09:20:03.362504+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-blend-score-pq-owner-24-v23-20261110 / 144560207 | 2026-11-12T08:43:27.743162+00:00 | ERROR / 2026-11-12T09:20:05.607259+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| tietietie | tietietie/sc203-v20-blend-score-pq-owner-25-v23-20261110 / 144560271 | 2026-11-12T08:43:55.699922+00:00 | RUNNING / 2026-11-12T09:25:28.387621+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| tietietie | tietietie/sc203-v20-blend-score-pq-owner-25-v23-20261110 / 144560271 | 2026-11-12T08:43:55.699922+00:00 | ERROR / 2026-11-12T09:35:57.813367+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | cementtttt | cementtttt/sc203-v20-blend-score-pq-owner-26-v23-20261110 / 144560338 | 2026-11-12T08:44:22.913353+00:00 | ERROR / 2026-11-12T09:25:30.501527+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tnpham1710 | tnpham1710/sc203-v20-blend-score-pq-owner-27-v23-20261110 / 144560413 | 2026-11-12T08:44:48.903614+00:00 | RUNNING / 2026-11-12T09:25:32.765002+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | vientaifjs | vientaifjs/sc203-v20-blend-score-pq-owner-32-v23-20261110 / 144560699 | 2026-11-12T08:46:42.238406+00:00 | RUNNING / 2026-11-12T09:25:34.178765+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-blend-score-pq-owner-33-v23-20261110 / 144560779 | 2026-11-12T08:47:07.867272+00:00 | ERROR / 2026-11-12T09:25:36.320928+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| cementtttt | cementtttt/sc203-v20-blend-score-pq-owner-34-v23-20261110 / 144560876 | 2026-11-12T08:47:35.405091+00:00 | RUNNING / 2026-11-12T09:25:38.009028+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| cementtttt | cementtttt/sc203-v20-blend-score-pq-owner-34-v23-20261110 / 144560876 | 2026-11-12T08:47:35.405091+00:00 | ERROR / 2026-11-12T09:36:00.902836+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T09:35:48.842144+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T09:35:46.344741+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-dft-f0-gate-v23-20261110 / 144535925 | 2026-11-12T06:02:05.460240+00:00 | RUNNING / 2026-11-12T09:35:52.004835+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -36,7 +33,7 @@ All 331 tracked job identities and receipt hashes are in the evidence file; term
 | sirvesta128 | sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110 / 144542686 | 2026-11-12T06:49:16.996946+00:00 | RUNNING / 2026-11-12T09:35:54.079783+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 4639, 4640, 36456; complete commands and elapsed times are preserved in the evidence file.
+Process PIDs: 4639, 4640, 36492; complete commands and elapsed times are preserved in the evidence file.
 Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
 Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
 Authorization: latest v23 W.1-W.6; active profiles are aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710. Earlier extra-account records remain historical; no new use outside the latest eight-profile scope.
