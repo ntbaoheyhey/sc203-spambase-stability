@@ -10527,3 +10527,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:13:14.525527+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T081254.985631+0000/result.json
 
 2026-11-12T08:13:16.351812+00:00 — PRE-STEP 5e/private plan input grant: authority=AUTHORIZATION.md private-sharing interpretation and fix-3; duplicate check=committed plan outputs/v16_20261108T162135Z/v23/pareto-binding-publication-repair-v1/grant-plan.json and original source identities/receipts; account=lquangnhtt, GPU=0. Preserve private visibility and existing IAM bindings; no metric, job or audio transfer.
+
+2026-11-12T08:13:19.687734+00:00 — RESULT 5e/private plan input grant: PRIVATE_VIEWERS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v21/operations/plan-access-grant-2026-11-12T081316.352183+0000/result.json
+
+2026-11-12T08:13:26.446053+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=lquangnhtt/CPU/GPU=0, active CPU owners=['blend-score-owner-01-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T08:13:27.985737+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
