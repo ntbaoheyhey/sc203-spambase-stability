@@ -11433,3 +11433,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T10:42:00.425855+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T10:42:14.105737+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T104200.425421+0000/receipt.json
+
+2026-11-12T10:42:42.979763+00:00 — PRE-STEP v23/partial Pareto seal preservation: authority=5c one post-metric recovery/W.4/W.6; duplicate check=original ERROR owner, one completed request, no seal collection or recovery; account=lquangnhtt/CPU/GPU=0. Collect at most 5 MB original JSON with original request/seal validation; no audio or metric replay.
+
+2026-11-12T10:42:50.528910+00:00 — RESULT v23/partial Pareto preservation: PASS_PARTIAL_PARETO_SEALS_PRESERVED; evidence=outputs/v16_20261108T162135Z/v23/partial-pareto-seals/blend-score-o01-r2-v23/receipt.json

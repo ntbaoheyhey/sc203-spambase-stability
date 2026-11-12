@@ -769,3 +769,7 @@ Original HTTP400 created no kernel in the complete owner listing. Its request re
 ## 2026-11-12T10:27:11.298414+00:00 — exact Pareto recovery name
 
 The dataset-bound recovery request returned HTTP400 and no created job exists in the complete authenticated owner inventory. Script size is below one megabyte; its title and slug exceed 50 characters. Length is a likely cause, not a retained server explanation. A separate short identity preserves the script and input bytes exactly. This is the second recovery submission attempt for original owner 01, with no created recovery or metric so far. Evidence: `outputs/v16_20261108T162135Z/v23/exact-owner-short-identity-v1/receipt.json`. No user decision is needed within the pre-metric recovery allowance.
+
+## 2026-11-12T10:42:50.529022+00:00 — Pareto report directory after first metric
+
+Original blend-score-o01-r2-v23 completed one request, then its report write failed because owned/ was absent. Evidence: `outputs/v16_20261108T162135Z/v23/partial-pareto-seals/blend-score-o01-r2-v23/receipt.json`. Preserve the original request and use only one diagnosed post-metric recovery after Kaggle tests. Never repeat the completed request. Other unsubmitted scorers require the same output-directory fix before launch. No gate changes or user decision required.
