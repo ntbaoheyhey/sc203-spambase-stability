@@ -9143,3 +9143,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:43:48.468935+00:00 — RESULT v23/F0 scorer private input readback: PRIVATE_SCORE_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/final-score-access/2026-11-12T044340.863017+0000/receipt.json
 
 2026-11-12T04:43:57.602272+00:00 — RESULT v23/next serial Pareto bound: 20 contracts scheduled on Kaggle before scoring; Mac serialized original code/JSON only, all prior seals retained; evidence=outputs/v16_20261108T162135Z/v22/blend-dev-source-06-v22-binding-v1/receipt.json
+
+2026-11-12T04:44:04.682656+00:00 — RESULT v23/selected reports fgd-f0-score-09-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T044236.527556+0000/receipt.json
+
+2026-11-12T04:44:09.560543+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=aajayagh/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T04:44:09.753284+00:00 — RESULT v23/F0 score binding: fgd-f0-score-02-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-02-v23-binding-v2/receipt.json
