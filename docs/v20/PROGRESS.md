@@ -12161,3 +12161,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:19:27.586034+00:00 — PRE-STEP v23/Pareto report-input certificate: authority=V change2/W.6/5e; duplicate check=new eight-test adapter certificate absent, existing 11-test seal verifier reused unchanged; account=lquangnhtt/CPU/GPU=0 planned. Prepare only pinned code and synthetic tests, with direct wheel lookup; no local test, metric or scientific calculation.
 
 2026-11-12T12:19:27.596270+00:00 — RESULT v23/report-input adapter and eight Kaggle contracts prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-report-inputs-v1/receipt.json
+
+2026-11-12T12:20:08.967645+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T121916.441693+0000/receipt.json
