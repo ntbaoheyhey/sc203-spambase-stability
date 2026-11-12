@@ -13145,3 +13145,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:05:45.283110+00:00 — RESULT v23/selected final report blend-plan-pareto-seals-tietietie-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T150539.748060+0000/receipt.json
 
 2026-11-12T15:05:47.279307+00:00 — RESULT v23/selected final report blend-plan-pareto-seals-mnhcutephoomaique-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T150541.272062+0000/receipt.json
+
+2026-11-12T15:05:53.198498+00:00 — RESULT v23/selected reports blend-score-pq-owner-23-certified-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T150544.297097+0000/receipt.json
