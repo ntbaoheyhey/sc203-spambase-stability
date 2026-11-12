@@ -8457,3 +8457,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:22:59.927082+00:00 — PRE-STEP R/submit blend-dev-source-05-v22: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-dev-source-05-v22/spec.json; re-entry document digests recorded in operation receipt.
 
 2026-11-12T00:23:06.494941+00:00 — RESULT R/submit blend-dev-source-05-v22: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T002259.927363+0000/result.json; no retry.
+
+2026-11-12T00:23:53.099340+00:00 — STATE HEAD mismatch: prior checkpoint 21f307eb035f068ed9baaf53e14ac5de8d684d7c, live c4571ca1fb850b07887aeee535af75a0567fb72c; reconciled from saved submission/status/collection receipts in outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T002353.099340+0000/evidence.json; collection hashes verified, no inference from branch labels and no resubmission.
