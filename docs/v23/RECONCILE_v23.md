@@ -563,3 +563,16 @@ No repeated amendment, sealed result or running job. Evidence: `outputs/v16_2026
 | F1/G-F1, V.6 switch and F2 | NOT STARTED | Independent F0 quality gates still required. |
 
 No repeated amendment, sealed result or running job. Evidence: `outputs/v16_20261108T162135Z/v23/verified-parallel-reentry/2026-11-12T070051.082133+0000/receipt.json`.
+
+## 2026-11-12T07:13:38.958906+00:00 — original F0 gates and joint plan reconciled
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R, W.1 replay, W.2 cache, W.3 contracts/research | DONE | Prior immutable receipts retained; no rerun. |
+| F0 matched training and all 38 score collections | DONE | Original 77-step CPU pair; 19 original partitions per arm. |
+| F0 independent full-support gate analysis | IN PROGRESS | Original sirvesta128 gate owners observed RUNNING; never resubmit. |
+| Six serial blend owners and 17 parallel render collections | DONE | Original metadata collections retained; no regeneration or rescoring. |
+| Request ownership contracts | DONE | 14 blend plus 7 F0 PQ contracts passed on Kaggle. |
+| Joint request plan | IN PROGRESS | PARKED_AMBIGUOUS_SUBMISSION_NO_RECOVERY; `outputs/v16_20261108T162135Z/v23/joint-plan-transport-reconciliation/2026-11-12T071333.303904+0000/receipt.json`. |
+| Remaining blend/F0 PQ scores and Pareto report | NOT STARTED | Require committed joint ownership freeze. |
+| F1/G-F1, V.6 switch, F2 freeze | NOT STARTED | Independent F0 gates remain required. |

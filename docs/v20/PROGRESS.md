@@ -10285,3 +10285,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T07:11:49.230623+00:00 — PRE-STEP v23/selected original reports fgd-f0-gate-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=1075000000, projected free=123301150016. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T07:11:51.434750+00:00 — RESULT v23/selected reports fgd-f0-gate-v23: PRESERVE_ORIGINAL_ACTIVE_OWNER; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T071149.230128+0000/receipt.json
+
+2026-11-12T07:13:33.304737+00:00 — PRE-STEP v23/joint planner HTTP400 reconciliation: authority=D-0/5b/5e/W.6; duplicate check=original rejected intent with no returned identity, require exact 404 and complete SC203 owner listing before a distinct recovery; account=lquangnhtt/CPU/GPU=0. Only code and JSON transport, no local scientific computation.
+
+2026-11-12T07:13:38.959195+00:00 — RESULT v23/joint planner reconciliation: PARKED_AMBIGUOUS_SUBMISSION_NO_RECOVERY; evidence=outputs/v16_20261108T162135Z/v23/joint-plan-transport-reconciliation/2026-11-12T071333.303904+0000/receipt.json

@@ -714,3 +714,11 @@ The two original baseline dev4 collectors disconnected at signed storage GET. Co
 - Attempts: one denied write, followed by read-only reconciliation; no repeated denied write.
 - Next: run both never-submitted gates on sirvesta128 after verifying private incoming access and all 19 completed original partitions per arm. CPU training pair, seals and numerical gates stay fixed.
 - User decision: none within the approved original-account CPU alternative; no permission or integrity waiver.
+
+## 2026-11-12T07:13:38.958601+00:00 — joint request planner HTTP400
+
+- Item: PARKED_AMBIGUOUS_SUBMISSION_NO_RECOVERY.
+- Evidence: `outputs/v16_20261108T162135Z/v23/joint-plan-transport-reconciliation/2026-11-12T071333.303904+0000/receipt.json`.
+- Attempts: one original rejected request; no remote planning or scoring executed.
+- Next alternative: distinct byte-identical LZMA code transport only after absence is proven; original seals and all scientific code stay unchanged. Capture the sanitized error on any recovery rejection.
+- User decision: none within pre-metric infrastructure recovery scope.

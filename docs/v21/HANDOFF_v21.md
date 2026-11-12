@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T07:11:51.505403+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T07:13:39.029548+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 collect selected fgd-f0-gate-v23 reports
-Exact next action: Bind scoring to complete original rendered partitions and inherited Cv seals; submit unique remaining renders after the first setup succeeds. Collect final FGD training when terminal. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `ae5a46bf0e2a7387b67bfa4328661823a41be038`.
+Phase/step: v23 reconcile rejected joint planner and retain original F0 gates
+Exact next action: Verify the distinct byte-identical LZMA planner inputs and submit once after proven absence; inspect original F0 gates without duplication. Freeze request ownership before new blend or PQ scores.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `5088f1225ab365c387b2a89926b2a30f96b856f7`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T071151.505403+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 124.373 GB (124373450752 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T071339.029548+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 126.468 GB (126468030464 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 285 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
