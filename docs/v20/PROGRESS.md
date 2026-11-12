@@ -12557,3 +12557,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:11:12.458981+00:00 — PRE-STEP v23/D-0 report continuation: authority=D-0/5b/W.6; duplicate check=original gate identities, frozen 55-owner binding, all descendant intents and retained collections; account=none/GPU=0. Metadata reconciliation only; no scientific computation, submission or repeated amendment.
 
 2026-11-12T13:11:12.696693+00:00 — RESULT v23/report continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T131112.458710+0000/receipt.json
+
+2026-11-12T13:11:24.065201+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T13:12:21.293749+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T131124.064752+0000/receipt.json
