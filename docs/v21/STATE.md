@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T06:45:04.154457+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 bind unchanged full-support FGD gate
-Exact next action: Verify all twenty original private mounts, then submit this unique CPU gate once. Preserve original scores and thresholds. No fresh-test scoring.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b8e0ef30fc7cdfa0a6b8fcfb01db2cf89c73f0c6`.
+Updated UTC: 2026-11-12T06:45:14.822264+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 collect selected blend-render-12-owner-v23 reports
+Exact next action: Collect only missing terminal reports for the 38 original F0 scorers. After 19 complete partitions per arm, bind its unique Kaggle CPU gate to original checkpoints and Cv seals. Preserve six serial blend owners; only render the reserved suffix after contracts pass. Freeze exact request ownership before parallel scoring. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `6e907898a65f920c3443f4a6f9d62c7e0b6217b1`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T064504.154457+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 125.333 GB (125333000192 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T064514.822264+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 125.317 GB (125317042176 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 282 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
@@ -13,7 +13,6 @@ All 282 tracked job identities and receipt hashes are in the evidence file; term
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-dev-source-06-v22-20261110 / 144526741 | 2026-11-12T04:51:07.639399+00:00 | COMPLETE / 2026-11-12T06:08:41.695874+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-08-v23-20261110 / 144537261 | 2026-11-12T06:11:31.239277+00:00 | COMPLETE / 2026-11-12T06:25:12.295227+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-blend-render-12-owner-v23-20261110 / 144539972 | 2026-11-12T06:31:37.009634+00:00 | COMPLETE / 2026-11-12T06:44:43.603336+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-blend-render-13-owner-v23-20261110 / 144541582 | 2026-11-12T06:42:36.797384+00:00 | NOT_YET_POLLED / 2026-11-12T06:42:36.797384+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-14-v23-20261110 / 144540081 | 2026-11-12T06:32:26.568731+00:00 | RUNNING / 2026-11-12T06:41:28.163337+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-render-15-v23-20261110 / 144540173 | 2026-11-12T06:33:06.860056+00:00 | RUNNING / 2026-11-12T06:41:30.270779+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
