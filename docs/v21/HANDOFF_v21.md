@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T09:50:33.762060+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T09:50:41.475354+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 prepare scoped compact recovery binding
-Exact next action: Collect original mount and compact certificates; then bind one original pre-metric failed scorer, verify private access, and submit only after the original identities and frozen keys are checked.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `cfd2c06d5bb1fc1d35c17ffe26248b734abc22bc`.
+Phase/step: v23 inspect original final scorer progress
+Exact next action: Continue original score collection and exact private input access; audit 19 complete partitions per arm and run unchanged gates on Kaggle. Keep F1/F2 gated and preserve the active blend chain.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `fb6a27c0af5393101c1817e547895e9946b019e3`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T095033.762060+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 101.868 GB (101867552768 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T095041.475354+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 101.843 GB (101842804736 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 333 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.

@@ -11209,3 +11209,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:50:33.658062+00:00 — PRE-STEP v23/compact recovery binder: authority=W.6/5e/fix-1; duplicate check=original failed owners preserved, no recovery identity or metric request; account=none/GPU=0. Prepare an exact-path compact-plan transport adapter. Execution requires original ERROR before metrics and both original passing mount and compact-copy certificates. All numerical files and request ownership are preserved.
 
 2026-11-12T09:50:33.659813+00:00 — RESULT v23/compact recovery binder prepared, no remote execution; evidence=outputs/v16_20261108T162135Z/v23/compact-recovery-binder-preparation-v1
+
+2026-11-12T09:50:37.607109+00:00 — RESULT v23/original scorer logs retained; evidence=outputs/v16_20261108T162135Z/v23/score-live-observations/2026-11-12T095018.209635+0000/receipt.json
