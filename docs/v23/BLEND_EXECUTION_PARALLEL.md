@@ -36,3 +36,7 @@ All thirteen original Kaggle routing contracts pass. Five never-submitted reserv
 ## 2026-11-12T06:40:01.705718+00:00 — unique request execution contracts prepared
 
 Prepare fourteen Kaggle-only contracts covering exact request identity, single ownership across waveform aliases, original-seal exclusion, partial-intent refusal, waveform/reference tampering and produced-seal verification. Original metric implementations and fixed alpha grid remain unchanged. This does not dispatch scientific scores; the full frozen request inventory remains required. Evidence: `outputs/v16_20261108T162135Z/v23/blend-score-contract-preparation-v1/receipt.json`.
+
+## 2026-11-12T06:54:21.501686+00:00 — supplemental F0 PQ ownership prepared
+
+The fixed F0 cheap/ViSQOL scores are retained. Supplemental PQ uses only the original final FGD oracle and DFT waveform bytes. Its shared plan reuses existing seals and planned blend PQ keys; repeated F0 waveforms receive a single new owner. Seven Kaggle-only contracts cover these collisions, complete train-dev support, immutable runtime/waveforms, incomplete-intent refusal and produced seals. No scientific score or gate changes occur here. Evidence: `outputs/v16_20261108T162135Z/v23/f0-pq-contract-preparation-v1/receipt.json`.

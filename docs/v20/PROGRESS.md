@@ -10195,3 +10195,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:53:24.342576+00:00 — PRE-STEP v23/original gate progress: authority=5b/5e/W.6; duplicate check=original submitted gates, read-only logs; account=sirvesta128/GPU=0. Serial bounded reads; no scientific execution or interruption.
 
 2026-11-12T06:53:56.845706+00:00 — RESULT v23/original gate progress observed; evidence=outputs/v16_20261108T162135Z/v23/gate-live-observations/2026-11-12T065324.341984+0000/receipt.json
+
+2026-11-12T06:54:20.425450+00:00 — PRE-STEP v23/F0 supplemental PQ contract binding: authority=V change 2/W.6/5b; duplicate check=unique new contract name, no submission/registry identity; account=aajayagh/CPU/GPU=0. Seven synthetic tests only; no local test execution, no scientific score or gate change.
+
+2026-11-12T06:54:21.502376+00:00 — RESULT v23/F0 supplemental PQ contracts prepared; evidence=outputs/v16_20261108T162135Z/v23/f0-pq-contract-preparation-v1/receipt.json
