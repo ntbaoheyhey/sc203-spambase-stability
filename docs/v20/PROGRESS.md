@@ -8689,3 +8689,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:46:49.017632+00:00 — PRE-STEP v23/D-0 resume final F0: authority=D-0/W.1-W.6/5b/5e; duplicate check=committed distribution, original submissions, final receipts and global registry; account=none/quota=0 GPU. Read metadata only, preserve every original owner and sealed metric; do not repeat authorization or training.
 
 2026-11-12T00:46:49.117837+00:00 — RESULT v23/D-0 final F0 re-entry: original final checkpoints and unique distribution verified; evidence=outputs/v16_20261108T162135Z/v23/final-f0-reentry/2026-11-12T004649.017950+0000/receipt.json
+
+2026-11-12T00:47:03.311247+00:00 — PRE-STEP R/poll dft-f0-score-07-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=cementtttt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-score-07-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T00:47:04.952426+00:00 — RESULT R/poll dft-f0-score-07-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T004703.311540+0000/result.json; no retry.
