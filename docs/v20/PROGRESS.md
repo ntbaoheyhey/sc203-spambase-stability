@@ -9221,3 +9221,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:47:04.169829+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-10-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=129619195648. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T04:47:05.378684+00:00 — PRE-STEP R/poll dft-f0-score-19-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=tnpham1710, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-score-19-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T04:47:08.904343+00:00 — RESULT R/poll dft-f0-score-19-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T044705.378864+0000/result.json; no retry.
