@@ -10625,3 +10625,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:19:59.137785+00:00 — PRE-STEP v23/inherited Pareto continuation: authority=D-0/W.6/5b; duplicate check=original frozen ownership, submission identities, seals and active dispatcher; account=none/GPU=0. Verify small committed receipts and preserve the sole active blend dispatcher. No new job, metric or audio download.
 
 2026-11-12T08:19:59.315625+00:00 — RESULT v23/inherited Pareto continuation: original dispatcher and gates preserved; frozen owner counts={"blend": {"bound": 17, "submitted": 10}, "pq": {"bound": 38, "submitted": 1}}; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-reentry/2026-11-12T081959.137242+0000/receipt.json
+
+2026-11-12T08:20:19.404757+00:00 — PRE-STEP v23/original F0 scorer logs: authority=5b/5e/W.6; duplicate check=committed original scorer identities and read-only stream, no metric/submit; accounts=explicit named SC203 scorer owners/CPU/GPU=0. Bounded log reads only; preserve every remote job and score.
+
+2026-11-12T08:20:53.423744+00:00 — RESULT v23/original scorer logs retained; evidence=outputs/v16_20261108T162135Z/v23/score-live-observations/2026-11-12T082019.404078+0000/receipt.json
