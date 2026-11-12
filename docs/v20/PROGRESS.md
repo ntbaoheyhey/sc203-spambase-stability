@@ -11203,3 +11203,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T09:49:50.872430+00:00 — PRE-STEP v23/selected original reports blend-plan-compact-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=100000000, projected free=101798510336. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T09:50:03.107663+00:00 — RESULT v23/selected reports blend-plan-compact-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T094950.871451+0000/receipt.json
+
+2026-11-12T09:50:18.210410+00:00 — PRE-STEP v23/original Pareto transport logs: authority=5b/5e/W.6; duplicate check=committed original scorer identities and read-only stream, no metric/submit; accounts=explicit named SC203 scorer owners/CPU/GPU=0. Bounded log reads only; preserve every remote job and score.
+
+2026-11-12T09:50:33.658062+00:00 — PRE-STEP v23/compact recovery binder: authority=W.6/5e/fix-1; duplicate check=original failed owners preserved, no recovery identity or metric request; account=none/GPU=0. Prepare an exact-path compact-plan transport adapter. Execution requires original ERROR before metrics and both original passing mount and compact-copy certificates. All numerical files and request ownership are preserved.
+
+2026-11-12T09:50:33.659813+00:00 — RESULT v23/compact recovery binder prepared, no remote execution; evidence=outputs/v16_20261108T162135Z/v23/compact-recovery-binder-preparation-v1
