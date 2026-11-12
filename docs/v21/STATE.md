@@ -1,14 +1,14 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T08:22:13.649251+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 verify private inputs blend-score-owner-11-v23
-Exact next action: Submit only this verified unique Pareto transport job. Preserve all six serial owners and F0 scorers; no parallel metric call before frozen request ownership.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `1270d6c7f3d39d30ec76916d86227d7035b60ba9`.
+Updated UTC: 2026-11-12T08:22:30.295880+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 submit unique Pareto contract or plan
+Exact next action: Collect original F0 gates and Pareto contracts; freeze complete request ownership on Kaggle before new PQ or blend scoring. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `845baa3a133a7a569025ef891e1c07599f2ccc5d`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T082213.649251+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 104.864 GB (104863944704 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T082230.295880+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 104.893 GB (104893091840 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
-All 302 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+All 303 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-score-owner-01-v23-20261110 / 144554973 | 2026-11-12T08:09:34.842949+00:00 | RUNNING / 2026-11-12T08:21:31.121568+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
@@ -21,6 +21,7 @@ All 302 tracked job identities and receipt hashes are in the evidence file; term
 | lquangnhtt | lquangnhtt/sc203-v20-blend-score-owner-08-v23-20261110 / 144556350 | 2026-11-12T08:17:29.102279+00:00 | RUNNING / 2026-11-12T08:21:51.689968+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-blend-score-owner-09-v23-20261110 / 144556421 | 2026-11-12T08:18:01.009736+00:00 | RUNNING / 2026-11-12T08:21:54.872809+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-blend-score-owner-10-v23-20261110 / 144556577 | 2026-11-12T08:18:58.772735+00:00 | RUNNING / 2026-11-12T08:21:58.171599+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-blend-score-owner-11-v23-20261110 / 144557064 | 2026-11-12T08:22:26.584858+00:00 | NOT_YET_POLLED / 2026-11-12T08:22:26.584858+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-blend-score-pq-owner-01-v23-20261110 / 144555660 | 2026-11-12T08:13:27.995082+00:00 | RUNNING / 2026-11-12T08:21:33.347302+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T08:18:22.916466+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T08:18:20.801889+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
