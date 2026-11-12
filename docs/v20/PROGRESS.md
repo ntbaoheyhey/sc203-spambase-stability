@@ -8951,3 +8951,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:32:59.162999+00:00 — PRE-STEP v23/selected original reports dft-f0-score-13-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=550000000, projected free=134409075328. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T04:33:37.789473+00:00 — PRE-STEP v23/metadata pagination remedy: authority=fix-1/W.6; duplicate check=two explicit page_size=1000 listing rejections, no downloaded report or score submit; accounts=tietietie/tnpham1710 read-only/GPU=0. Park the larger-page transport. Reuse original working default-pagination collector; preserve both failed requests and every COMPLETE remote owner.
+
+2026-11-12T04:33:49.849762+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-03-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=133599524928. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:33:51.048912+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-08-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tnpham1710/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=133597124672. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:33:52.429466+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-04-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=133592234048. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:33:53.718283+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-06-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=133754931264. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T04:34:21.646641+00:00 — RESULT v23/selected reports dft-f0-score-13-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043259.160811+0000/receipt.json
