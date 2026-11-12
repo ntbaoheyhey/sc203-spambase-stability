@@ -12687,3 +12687,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:53:09.451056+00:00 — PRE-STEP R/bounded poll blend-plan-pcm16-check-v23: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-12T13:53:13.335282+00:00 — RESULT R/bounded poll blend-plan-pcm16-check-v23: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-12T135309.450309+0000/result.json; original remote job retained.
+
+2026-11-12T13:54:05.477798+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T13:54:14.013891+00:00 — PRE-STEP v23/original report logs with serialized account locks: authority=5b/5e/W.6/fix-1; duplicate check=committed original identities, read-only bounded stream; accounts=explicit eight-profile scope/GPU=0. Remedy for local observer lock contention only; no remote retry, metric or job interruption.
+
+2026-11-12T13:54:16.850332+00:00 — RESULT v23/original report log reads retained; evidence=outputs/v16_20261108T162135Z/v23/report-locked-observations/2026-11-12T135414.013356+0000/receipt.json
