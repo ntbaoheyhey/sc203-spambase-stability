@@ -1,30 +1,30 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T09:38:45.790154+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T09:39:02.244389+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 prepare direct original mount recovery
-Exact next action: Verify private inputs and CPU capacity, submit the distinct direct mount probe once; retain all running F0 gates/scorers and await passing mount certificate before scorer recovery.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `0900d97698faaa58680d0c3f4fd47804a78d7e85`.
+Phase/step: v23 observe original active gate and Pareto jobs
+Exact next action: Collect terminal original gate/Pareto reports; first-submit only verified unique unsubmitted owners within free CPU slots. Preserve sealed scores and independent F0/F1/F2 gates.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `7f4545442d438d70432f5037e9595ef24801e775`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T093845.790154+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 102.346 GB (102346006528 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T093902.244389+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 102.347 GB (102347309056 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 331 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | lquangnhtt | lquangnhtt/sc203-v20-blend-score-owner-15-v23-20261110 / 144558187 | 2026-11-12T08:29:24.348918+00:00 | ERROR / 2026-11-12T09:35:56.015702+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-blend-score-owner-17-v23-20261110 / 144558310 | 2026-11-12T08:30:18.636450+00:00 | RUNNING / 2026-11-12T09:25:20.871461+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| mnhcutephoomaique | mnhcutephoomaique/sc203-v20-blend-score-owner-17-v23-20261110 / 144558310 | 2026-11-12T08:30:18.636450+00:00 | ERROR / 2026-11-12T09:38:55.614383+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | tietietie | tietietie/sc203-v20-blend-score-pq-owner-25-v23-20261110 / 144560271 | 2026-11-12T08:43:55.699922+00:00 | ERROR / 2026-11-12T09:35:57.813367+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| tnpham1710 | tnpham1710/sc203-v20-blend-score-pq-owner-27-v23-20261110 / 144560413 | 2026-11-12T08:44:48.903614+00:00 | RUNNING / 2026-11-12T09:25:32.765002+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| vientaifjs | vientaifjs/sc203-v20-blend-score-pq-owner-32-v23-20261110 / 144560699 | 2026-11-12T08:46:42.238406+00:00 | RUNNING / 2026-11-12T09:25:34.178765+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| tnpham1710 | tnpham1710/sc203-v20-blend-score-pq-owner-27-v23-20261110 / 144560413 | 2026-11-12T08:44:48.903614+00:00 | ERROR / 2026-11-12T09:39:00.095078+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| vientaifjs | vientaifjs/sc203-v20-blend-score-pq-owner-32-v23-20261110 / 144560699 | 2026-11-12T08:46:42.238406+00:00 | ERROR / 2026-11-12T09:39:02.133428+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | cementtttt | cementtttt/sc203-v20-blend-score-pq-owner-34-v23-20261110 / 144560876 | 2026-11-12T08:47:35.405091+00:00 | ERROR / 2026-11-12T09:36:00.902836+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T09:35:48.842144+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T09:35:46.344741+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-dft-f0-gate-v23-20261110 / 144535925 | 2026-11-12T06:02:05.460240+00:00 | RUNNING / 2026-11-12T09:35:52.004835+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-dft-f0-gate-v23-20261110 / 144535925 | 2026-11-12T06:02:05.460240+00:00 | RUNNING / 2026-11-12T09:38:50.314729+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
-| sirvesta128 | sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110 / 144542686 | 2026-11-12T06:49:16.996946+00:00 | RUNNING / 2026-11-12T09:35:54.079783+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
+| sirvesta128 | sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110 / 144542686 | 2026-11-12T06:49:16.996946+00:00 | RUNNING / 2026-11-12T09:38:53.481595+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
 Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
 Observed local processes (from `ps`, full sanitized commands in evidence):
 Process PIDs: 4639, 4640; complete commands and elapsed times are preserved in the evidence file.
