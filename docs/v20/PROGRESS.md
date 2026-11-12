@@ -8943,3 +8943,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:32:34.756690+00:00 — PRE-STEP v23/Pareto resume transport: maximum missing metadata transfer 100 MB; projected free bytes=135061589760. Adopt original interrupted JSON only after pinned owner/script and full seal/summary verification. No inherited metric downloads.
 
 2026-11-12T04:32:41.509837+00:00 — RESULT v23/selected reports fgd-f0-score-13-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T043111.838792+0000/receipt.json
+
+2026-11-12T04:32:50.423776+00:00 — PRE-STEP v23/F0 wave observation: authority=5b/5e/W.6; duplicate check=original registered identities and terminal status receipts; accounts=explicit approved SC203 owners, read-only/GPU=0. Serialize account reads and preserve all running/completed jobs; no submit, download or scientific call.
+
+2026-11-12T04:32:50.621389+00:00 — RESULT v23/F0 wave observation: 1 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T043250.423403+0000/receipt.json
