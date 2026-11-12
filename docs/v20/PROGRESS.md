@@ -12541,3 +12541,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:05:28.257762+00:00 — PRE-STEP R/bounded poll blend-plan-report-metadata-v23: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=lquangnhtt, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-12T13:05:30.814419+00:00 — RESULT R/bounded poll blend-plan-report-metadata-v23: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-12T130528.257416+0000/result.json; original remote job retained.
+
+2026-11-12T13:05:43.676432+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T13:06:19.847318+00:00 — PRE-STEP v23/denied capacity grant readback: authority=private SC203 distribution/5e/W.6; duplicate check=two original HTTP403 SetIamPolicy receipts, no scorer submission; account=sirvesta128/GPU=0. Read policy only, preserve denied attempts and all bindings; no retry, permission change or scientific request.
+
+2026-11-12T13:06:24.890042+00:00 — RESULT v23/denied capacity grants reconciled; evidence=outputs/v16_20261108T162135Z/v23/capacity-access-readback/2026-11-12T130619.846988+0000/receipt.json

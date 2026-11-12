@@ -801,3 +801,11 @@ Original blend-score-pq-owner-01-dataset-exact-r1-v23 completed one request, the
 - Attempts: one bounded operation; zero metrics/jobs.
 - Next alternative: inspect transport, retain verified owner-local route, continue independent work.
 - User decision: none for existing private six-account scope.
+
+## 2026-11-12T13:06:24.886222+00:00 — cross-account Pareto capacity route parked
+
+- Item: original owner sirvesta128 received HTTP403 from SetIamPolicy on both tested original render kernels. Do not repeat unchanged permission writes or submit inaccessible capacity variants.
+- Evidence: `outputs/v16_20261108T162135Z/v23/capacity-access-readback/2026-11-12T130619.846988+0000/receipt.json` binds both denied intents and read-only policy reconciliation.
+- Attempts: two distinct resource grant attempts; zero scorer submissions, metric calls or successful grants claimed.
+- Next alternative: preserve all five prepared capacity variants unsubmitted; prepare certified original-owner jobs and submit only when sirvesta128 CPU slots free. Continue report infrastructure on other approved accounts.
+- User decision: none needed for the owner-local continuation; do not make any resource public or interrupt running jobs.
