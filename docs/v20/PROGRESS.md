@@ -12703,3 +12703,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T13:55:26.115115+00:00 — PRE-STEP R/bounded collect-json blend-plan-pcm16-check-v23: authority=AUTHORIZATION.md fix-1/fix-3 and original Phase R collection; duplicate check=committed original identity, absent receipt/live collector when collecting; account=mnhcutephoomaique, GPU=0. Resume missing metadata only after diagnosed storage disconnect; cap underlying HTTPAdapter timeout at 20/45 seconds, preserving complete files and interrupted partials. Wait up to 45 seconds on the existing local account mutex; no remote retry, submission, metric or model call.
 
 2026-11-12T13:55:41.050638+00:00 — RESULT R/bounded collect-json blend-plan-pcm16-check-v23: OBSERVATION_COMPLETE; evidence=outputs/v16_20261108T162135Z/v21/operations/bounded-observation-2026-11-12T135526.114757+0000/result.json; original remote job retained.
+
+2026-11-12T13:55:53.543084+00:00 — PRE-STEP v23/PCM16 metadata recovery binding: authority=W.6/5e; duplicate check=original r1 ERROR before statistics, new identity absent and all original scores/plans unchanged; account=lquangnhtt/CPU/GPU=0. Correct the diagnosed array-versus-file hash binding using the passing 20-test certificate and pinned render receipts. No numerical or scientific changes.
+
+2026-11-12T13:55:53.554657+00:00 — RESULT v23/PCM16 metadata recovery prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-metadata-pcm16-recovery-v1/receipt.json

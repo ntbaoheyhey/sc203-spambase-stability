@@ -817,3 +817,11 @@ Original blend-score-pq-owner-01-dataset-exact-r1-v23 completed one request, the
 - Attempts: one original remote infrastructure failure, first distinct recovery prepared.
 - Remedy: import base64 and use the exact original-owner fragment mount paths, preserving payload and every hash/size check. No metric or bootstrap is repeated.
 - User decision: none; recovery is within W.6/5e authorization.
+
+## 2026-11-12T13:55:53.543944+00:00 — report PCM16 identity mismatch
+
+- Item: metadata r1 rejected original-f0-metadata before statistics; no score changed.
+- Evidence: `outputs/v16_20261108T162135Z/v23/pareto-metadata-pcm16-recovery-v1/receipt.json` pins original failure and corrected 20-test certificate.
+- Attempts: launcher import recovery followed by a distinct metadata identity failure; second pre-statistic recovery prepared.
+- Remedy: use pinned render PCM16 hashes with exact score/render provenance and support checks. Preserve r1, all scores and frozen requests.
+- User decision: none within W.6/5e; F1/F2 still require their independent gates.
