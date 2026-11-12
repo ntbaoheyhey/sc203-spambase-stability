@@ -12467,3 +12467,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:49:42.689514+00:00 — PRE-STEP v23/selected original reports blend-score-owner-09-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=96991387264. No imported metric tree, audio, latent, model or archive download.
 
 2026-11-12T12:49:46.526933+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T124939.666875+0000/receipt.json
+
+2026-11-12T12:49:56.298709+00:00 — RESULT v23/selected reports blend-score-owner-09-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T124942.688620+0000/receipt.json
+
+2026-11-12T12:49:57.003693+00:00 — RESULT v23/original report log reads retained; evidence=outputs/v16_20261108T162135Z/v23/report-locked-observations/2026-11-12T124907.421632+0000/receipt.json
