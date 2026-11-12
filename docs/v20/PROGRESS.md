@@ -10629,3 +10629,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T08:20:19.404757+00:00 — PRE-STEP v23/original F0 scorer logs: authority=5b/5e/W.6; duplicate check=committed original scorer identities and read-only stream, no metric/submit; accounts=explicit named SC203 scorer owners/CPU/GPU=0. Bounded log reads only; preserve every remote job and score.
 
 2026-11-12T08:20:53.423744+00:00 — RESULT v23/original scorer logs retained; evidence=outputs/v16_20261108T162135Z/v23/score-live-observations/2026-11-12T082019.404078+0000/receipt.json
+
+2026-11-12T08:21:24.220951+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
+
+2026-11-12T08:21:58.213391+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T082124.220260+0000/receipt.json
