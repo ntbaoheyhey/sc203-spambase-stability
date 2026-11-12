@@ -9975,3 +9975,11 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:29:01.962235+00:00 — RESULT v23/selected reports fgd-f0-score-16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T062733.995371+0000/receipt.json
 
 2026-11-12T06:29:04.564926+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T062859.664538+0000/receipt.json
+
+2026-11-12T06:29:17.757973+00:00 — PRE-STEP v23/selected original reports blend-render-01-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=1500000000, projected free=124993245440. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:29:19.234359+00:00 — PRE-STEP v23/Pareto first render submission: authority=V change 2/W.6/5b/5e; duplicate check=no intent, identity, result, registry ref or sibling reservation attempt; passing pinned Kaggle contracts and exact private inputs; account=sirvesta128/CPU/GPU=0, active owners=['dft-f0-gate-v23']. One SaveKernel only; no metric or endpoint request.
+
+2026-11-12T06:29:27.120523+00:00 — PRE-STEP v23/selected original reports blend-render-02-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=1500000000, projected free=124979921152. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:29:29.924560+00:00 — RESULT v23/Pareto original render submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/parallel-first-submissions/2026-11-12T062919.234092+0000/receipt.json
