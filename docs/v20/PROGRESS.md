@@ -9039,3 +9039,5 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T04:37:33.342591+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=mnhcutephoomaique/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
 
 2026-11-12T04:37:33.530497+00:00 — RESULT v23/F0 score binding: fgd-f0-score-19-v23; evidence=outputs/v16_20261108T162135Z/v23/fgd-f0-score-19-v23-binding-v2/receipt.json
+
+2026-11-12T04:37:34.612545+00:00 — RESULT v23/F0 wave observation: 2 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T043731.515705+0000/receipt.json
