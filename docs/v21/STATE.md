@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T06:04:25.296529+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 collect selected blend-render-03-v23 reports
-Exact next action: Collect only missing terminal reports for the 38 original F0 scorers. After 19 complete partitions per arm, bind its unique Kaggle CPU gate to original checkpoints and Cv seals. Preserve six serial blend owners; only render the reserved suffix after contracts pass. Freeze exact request ownership before parallel scoring. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `fe892e0dddfc80375885982606d576784d8bd3f9`.
+Updated UTC: 2026-11-12T06:05:02.368824+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v21 private plan input grant mnhcutephoomaique
+Exact next action: Finish original F0 score collections and exact private gate inputs. After 19 complete partitions per arm, run its unchanged Kaggle CPU seal audit and gate; continue original blend owners. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `2f8bbbe7ba0902e7209e7dfc402a03197e3c4a04`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T060425.296529+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 127.297 GB (127296741376 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T060502.368824+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 127.289 GB (127288512512 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 267 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
