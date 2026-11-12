@@ -12335,3 +12335,15 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:32:02.331808+00:00 — RESULT v23/selected reports blend-plan-report-inputs-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T123156.222754+0000/receipt.json
 
 2026-11-12T12:32:25.057761+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T123137.673302+0000/receipt.json
+
+2026-11-12T12:32:49.004149+00:00 — PRE-STEP v23/finite original Pareto collections: authority=V change2/W.6/5b; duplicate check=terminal COMPLETE, absent summary collection, immutable original identities and exact-transport owner; accounts=aajayagh,cementtttt,lquangnhtt,mnhcutephoomaique,tietietie,tnpham1710,vientaifjs/GPU=0. Serialize each account; preserve all metric seals and download selected small reports only. No automatic retry or scientific computation.
+
+2026-11-12T12:32:50.513267+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-26-certified-r1-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=cementtttt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97069915776. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:32:51.959499+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-17-certified-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97069883008. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:32:53.346388+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-22-certified-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97069805184. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:32:54.943807+00:00 — PRE-STEP v23/selected original reports blend-score-pq-owner-21-certified-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=aajayagh/quota=0 GPU. Only selected JSON/logs, maximum bytes=150000000, projected free=97068674688. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T12:32:57.583324+00:00 — RESULT v23/selected reports blend-score-pq-owner-26-certified-r1-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T123250.512433+0000/receipt.json
