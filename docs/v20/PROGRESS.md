@@ -13087,3 +13087,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:56:58.340526+00:00 — PRE-STEP v23/final dependency inventory: authority=D-0/5b/W.6; duplicate check=frozen owner bindings and original submission/collection receipts; account=none/GPU=0. Light metadata only; no score, bootstrap, job or download.
 
 2026-11-12T14:56:58.450578+00:00 — RESULT v23/final dependencies reconciled; evidence=outputs/v16_20261108T162135Z/v23/final-dependency-reconcile/2026-11-12T145658.340153+0000/receipt.json
+
+2026-11-12T14:57:24.621760+00:00 — PRE-STEP v23/serialized first Pareto request: authority=V change 2/W.6/fix-1; duplicate check=no intent, identity, HTTP or registered ref; all previous receipts prove local mutex failure; account=sirvesta128/CPU/GPU=0, active CPU owners=['dft-f0-gate-v23', 'fgd-f0-gate-v23', 'blend-score-owner-12-certified-v23', 'blend-score-owner-13-certified-v23']. Preserve every prior receipt, wait inside the actual submit process, call SaveKernel once only.
+
+2026-11-12T14:57:26.441668+00:00 — PRE-STEP v23/finished original Pareto seal exports: authority=V change2/W.6/5b; duplicate check=frozen owner map, exactly one COMPLETE collected descendant per owner, absent export; account=tietietie/CPU/GPU=0. Bind certified audit/transport only, no new metrics or statistics.
+
+2026-11-12T14:57:26.454772+00:00 — RESULT v23/complete-account Pareto seal export prepared; evidence=outputs/v16_20261108T162135Z/v23/pareto-original-seal-exports-v1/tietietie/receipt.json
