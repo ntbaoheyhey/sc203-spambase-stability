@@ -1,13 +1,13 @@
 # SC203 v21 handoff — overnight section-5e continuation
 
-Updated 2026-11-12T12:55:06.581843+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
+Updated 2026-11-12T12:55:15.115573+00:00. Current authority and actions are in STATE.md; older narrative below is archived and superseded where it conflicts.
 
-Phase/step: v23 observe original active gate and Pareto jobs
-Exact next action: Collect terminal original gate/Pareto reports; first-submit only verified unique unsubmitted owners within free CPU slots. Preserve sealed scores and independent F0/F1/F2 gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `4124c4f04fdceb1f6606878bd0d294b17b50b860`.
+Phase/step: v23 reconcile retained F0 and Pareto report continuation
+Exact next action: Collect terminal original Pareto owner 09 and inspect original gate progress with serialized in-process locks; submit only previously deferred unique owners when current CPU capacity permits. Preserve all gates and seals.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `8a316546738fa599d80a834a4825983fc7dcf80c`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T125506.581843+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 97.076 GB (97076178944 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T125515.115573+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 97.090 GB (97090273280 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 393 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
