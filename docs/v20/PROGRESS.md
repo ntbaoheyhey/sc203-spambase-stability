@@ -12851,3 +12851,13 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T14:12:38.423654+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=cementtttt/GPU=0. No metric, job, audio download or permission write.
 
 2026-11-12T14:12:47.815585+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T141238.422897+0000/receipt.json
+
+2026-11-12T14:13:01.694088+00:00 — PRE-STEP v23/selected final report blend-plan-f0-seals-03-pcm16-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=lquangnhtt/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=81767929664. No audio, score, gate or bootstrap computation.
+
+2026-11-12T14:13:03.256692+00:00 — PRE-STEP v23/selected final report blend-plan-f0-seals-01-pcm16-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=aajayagh/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=81767061312. No audio, score, gate or bootstrap computation.
+
+2026-11-12T14:13:04.821851+00:00 — PRE-STEP v23/selected final report blend-plan-f0-seals-04-pcm16-v23: authority=W.6/5b; duplicate check=immutable original identity, no prior summary or active collector; account=mnhcutephoomaique/CPU/GPU=0. Selected JSON only; maximum transfer bytes=75000000, projected free=81766238016. No audio, score, gate or bootstrap computation.
+
+2026-11-12T14:13:07.334790+00:00 — RESULT v23/selected final report blend-plan-f0-seals-03-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T141301.693561+0000/receipt.json
+
+2026-11-12T14:13:08.354914+00:00 — RESULT v23/selected final report blend-plan-f0-seals-01-pcm16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/final-report-collections/2026-11-12T141303.256175+0000/receipt.json
