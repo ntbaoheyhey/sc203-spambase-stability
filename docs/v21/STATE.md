@@ -1,41 +1,37 @@
-# SC203 v21 live state
-Updated UTC: 2026-11-12T15:56:20.322872+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 observe original active gate and Pareto jobs
-Exact next action: Collect terminal original gate/Pareto reports; first-submit only verified unique unsubmitted owners within free CPU slots. Preserve sealed scores and independent F0/F1/F2 gates.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `02085dbd7ba74b11142f4c316c7b4cb16953bc3b`.
-Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T155620.322872+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 78.154 GB (78153637888 bytes); minimum 50 GB (AUTHORIZATION.md:63).
-STOP files present: [].
-Jobs below retain original identities; terminal status does not mean collection is complete.
-All 419 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
+# SC203 v23 live state — PAUSED_BY_USER
+Updated UTC: 2026-11-12T16:00:41.802810+00:00.
+Latest user instruction: "lưu handoff và dừng"; this overrides overnight never-idle/polling until explicitly resumed.
+Phase/step: user-requested pause during F0 gate / final Pareto reporting; research is incomplete.
+Exact next action now: none; stop local orchestration and wait for the user's explicit resume instruction.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `b6ec45acab4fb4327e86db91132472bc18d30e77`.
+Resolve pause checkpoint: `git log -1 --format=%H -- docs/v21/STATE.md`; verify clean STATE bytes after pull.
+Pause evidence: `outputs/v16_20261108T162135Z/v23/user-pauses/20261112T160041Z/receipt.json`; previous STATE is preserved beside it.
+Full prior job identities/hashes: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T155620.322872+0000/evidence.json`.
+Root STOP and watch/STOP_WATCHER are present; archive these pause markers only after explicit resume authority.
+Local watcher PID 4639: EXIT_VERIFIED; no process signal sent; external caffeinate 68504 untouched.
+Disk free at pause: 78195224576 bytes (78.195 GB); no downloads performed.
+Saved remote statuses below were read on 2026-11-12 around 15:56Z, not refreshed during this pause.
+Remote jobs were not cancelled; preserve original identities and collect their original outputs after resume.
 | Account | Kernel ref / ID | Submitted UTC | Saved status / read UTC | Expected end / session limit | Metadata collection |
 |---|---|---|---|---|---|
 | cementtttt | cementtttt/sc203-f0-bound-mount-checks / 144622992 | 2026-11-12T15:53:34.870114+00:00 | COMPLETE / 2026-11-12T15:56:20.209582+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v23-report-metadata-r1 / 144599164 | 2026-11-12T13:14:45.762126+00:00 | ERROR / 2026-11-12T13:36:56.904905+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v23-fixed-o13 / 144609414 | 2026-11-12T14:18:53.675653+00:00 | RUNNING / 2026-11-12T15:56:17.754553+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-bootstrap-expanded-metadata-v22-20261110 / 144361227 | 2026-11-11T08:39:49.939229+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T15:47:09.613464+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| aajayagh | aajayagh/sc203-v20-codec-metadata-export-v2-20261110 / 144287346 | 2026-11-10T23:41:40.878602+00:00 | CANCEL_ACKNOWLEDGED / 2026-11-12T15:47:06.413377+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-dft-f0-gate-v23-20261110 / 144535925 | 2026-11-12T06:02:05.460240+00:00 | RUNNING / 2026-11-12T15:56:11.968627+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-f0-cache-io-v22-20261110 / 144396648 | 2026-11-11T12:29:11.066821+00:00 | ERROR / 2026-11-11T12:34:38.298127+00:00 | unknown / 1800s from start | INCOMPLETE / no receipt |
-| lquangnhtt | lquangnhtt/sc203-v20-f0-dataset-v2-v23-20261110 / 144466529 | 2026-11-11T19:51:33.870813+00:00 | ERROR / 2026-11-11T19:54:26.165414+00:00 | unknown / 7200s from start | INCOMPLETE / no receipt |
 | sirvesta128 | sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110 / 144542686 | 2026-11-12T06:49:16.996946+00:00 | RUNNING / 2026-11-12T15:56:15.165200+00:00 | unknown / 43200s from start | INCOMPLETE / no receipt |
-Job sources: `outputs/v16_20261108T162135Z/v20b/<job>/spec.json`, `submission.json`, `submission-intent.json`, `latest-status.json`, `metadata-collection.json` when present; exact hashes in evidence.
-Observed local processes (from `ps`, full sanitized commands in evidence):
-Process PIDs: 4639; complete commands and elapsed times are preserved in the evidence file.
-Parked items: docs/v21/BLOCKED.md; blockers gate their action/branch only. Current operation notes: none
-Quota sources: `outputs/v16_20261108T162135Z/v21/accounts/<account>/inventory.json`; historical only, refresh before GPU spend.
-Authorization: latest v23 W.1-W.6; active profiles are aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710. Earlier extra-account records remain historical; no new use outside the latest eight-profile scope.
-v23 execution: ALL training, scoring, analysis, audio/window processing, tests and dataset packaging on Kaggle. Mac: git, code/docs, orchestration and small JSON/log checks only. No bulky audio downloads; <60 GB parks downloads, <50 GB hard stop.
-v21c fix-1 — user 2026-11-10 17:54Z: continue; local tooling errors are repairable, not stop reasons. Save multiline helpers under .qa/v21/scripts/, py_compile before execution. Only use the worktree in ONBOARDING_CHECK; preserve collector 13589; one diagnosed dev-1 part 2 recovery permitted.
-Forbidden: fresh-test scoring; resubmission; rescoring sealed results; other Kaggle profiles; merge/publication; <50 GB free; killing caffeinate 68504.
-Also forbidden: new test audio, test-driven choices, unrelated-project changes; browser/computer control remains stopped by user.
-Phase R: CODEC_G2_ALLOWED; sources=100; measurement diagnosis=False; extension=False. F0 original arms: dft-f0-cpu-r1-v22=COMPLETE, dft-f0-gate-v23=RUNNING, dft-f0-oracle-v22=ERROR, dft-f0-render-01-v23=COMPLETE, dft-f0-render-02-dist-v23=COMPLETE, dft-f0-render-03-dist-v23=COMPLETE, dft-f0-render-04-dist-v23=COMPLETE, dft-f0-render-05-dist-v23=COMPLETE, dft-f0-render-06-dist-v23=COMPLETE, dft-f0-render-07-dist-v23=COMPLETE, dft-f0-render-08-dist-v23=COMPLETE, dft-f0-render-09-v23=COMPLETE, dft-f0-render-10-dist-v23=COMPLETE, dft-f0-render-11-dist-v23=COMPLETE, dft-f0-render-12-dist-v23=COMPLETE, dft-f0-render-13-dist-v23=COMPLETE, dft-f0-render-14-dist-v23=COMPLETE, dft-f0-render-15-dist-v23=COMPLETE, dft-f0-render-16-dist-v23=COMPLETE, dft-f0-render-17-r1-v23=COMPLETE, dft-f0-render-17-v23=REJECTED_NO_JOB, dft-f0-render-18-balance-v23=COMPLETE, dft-f0-render-19-balance-v23=COMPLETE, dft-f0-score-01-r1-v23=COMPLETE, dft-f0-score-01-v23=ERROR, dft-f0-score-02-v23=COMPLETE, dft-f0-score-03-v23=COMPLETE, dft-f0-score-04-v23=COMPLETE, dft-f0-score-05-v23=COMPLETE, dft-f0-score-06-v23=COMPLETE, dft-f0-score-07-v23=COMPLETE, dft-f0-score-08-v23=COMPLETE, dft-f0-score-09-v23=COMPLETE, dft-f0-score-10-v23=COMPLETE, dft-f0-score-11-v23=COMPLETE, dft-f0-score-12-v23=COMPLETE, dft-f0-score-13-v23=COMPLETE, dft-f0-score-14-v23=COMPLETE, dft-f0-score-15-v23=COMPLETE, dft-f0-score-16-v23=COMPLETE, dft-f0-score-17-v23=COMPLETE, dft-f0-score-18-v23=COMPLETE, dft-f0-score-19-v23=COMPLETE, fgd-f0-cpu-r1-v22=COMPLETE, fgd-f0-gate-v23=RUNNING, fgd-f0-oracle-v22=ERROR, fgd-f0-render-01-v23=COMPLETE, fgd-f0-render-02-dist-v23=COMPLETE, fgd-f0-render-03-dist-v23=COMPLETE, fgd-f0-render-04-dist-v23=COMPLETE, fgd-f0-render-05-dist-v23=COMPLETE, fgd-f0-render-06-dist-v23=COMPLETE, fgd-f0-render-07-dist-v23=COMPLETE, fgd-f0-render-08-dist-v23=COMPLETE, fgd-f0-render-09-v23=COMPLETE, fgd-f0-render-10-dist-v23=COMPLETE, fgd-f0-render-11-dist-v23=COMPLETE, fgd-f0-render-12-dist-v23=COMPLETE, fgd-f0-render-13-dist-v23=COMPLETE, fgd-f0-render-14-dist-v23=COMPLETE, fgd-f0-render-15-dist-v23=COMPLETE, fgd-f0-render-16-dist-v23=COMPLETE, fgd-f0-render-17-v23=COMPLETE, fgd-f0-render-18-dist-v23=COMPLETE, fgd-f0-render-19-dist-v23=COMPLETE, fgd-f0-score-01-temp-v23=COMPLETE, fgd-f0-score-02-v23=COMPLETE, fgd-f0-score-03-v23=COMPLETE, fgd-f0-score-04-v23=COMPLETE, fgd-f0-score-05-v23=COMPLETE, fgd-f0-score-06-v23=COMPLETE, fgd-f0-score-07-v23=COMPLETE, fgd-f0-score-08-v23=COMPLETE, fgd-f0-score-09-v23=COMPLETE, fgd-f0-score-10-v23=COMPLETE, fgd-f0-score-11-v23=COMPLETE, fgd-f0-score-12-v23=COMPLETE, fgd-f0-score-13-v23=COMPLETE, fgd-f0-score-14-v23=COMPLETE, fgd-f0-score-15-v23=COMPLETE, fgd-f0-score-16-v23=COMPLETE, fgd-f0-score-17-v23=COMPLETE, fgd-f0-score-18-v23=COMPLETE, fgd-f0-score-19-v23=COMPLETE; F1/F2 remain gated pending independent scientific results; a codec result alone does not satisfy F0 prerequisites. Evidence: outputs/v16_20261108T162135Z/v22/phase-r-combined-v1/analysis.json
-Provenance: Phase R uses existing outputs/caches. New train audio requires committed pinned HF revision/LFS path-size-hash, verification and decoded-clip reuse receipts; unverifiable assets are parked.
-v21c fix-3 / section 5e — user 2026-11-10 19:08Z: overnight never-idle. Soft blockers => PARK + MOVE ON; scientific gates stay branch-local; preserve all hard boundaries.
-Queue: Phase R > research 5d > FGD design/code/tests > train/LFS manifests > gated F0 bundle > train M1/B1-0 > report/figures > paper/related work.
-Running jobs, phase transitions and diagnosable errors do not end the turn. While waiting: serialized read-only polls <=9 min plus novelty/design, adapter tests after novelty, train metadata audits or next bundles; scientific gates remain closed until met.
-If nothing runnable: poll <=9 min, update STATE and hourly PROGRESS/HANDOFF; do not end merely for infrastructure, quota, permission or scientific-gate blockers.
-Before each step: append PROGRESS with phase/step, authorization line, duplicate check and account/quota; after it update STATE and commit/push exact task paths.
-After compaction/gap >15 min, before submit/download/GPU spend, or uncertainty: read STATE → AUTHORIZATION → HANDOFF_v21 → PROGRESS tail; pull ff-only; reconcile HEAD/receipts before action.
-Resume: Read STATE -> AUTHORIZATION -> HANDOFF -> PROGRESS, pull/reconcile receipts/HEAD, choose the highest-value unblocked section-5e item; park failures and continue.
+Phase R is DONE / CODEC_G2_ALLOWED: `docs/v22/PHASE_R_FINAL.md`; never rerun.
+Matched CPU F0 training/rendering and 38 score collections are DONE per `docs/v23/RECONCILE_v23.md`.
+Independent F0 pass/fail is still unknown; F1/F2 remain gated. No gate verdict may be inferred from RUNNING or empty logs.
+Pareto frozen requests/report contracts exist; final common support, raw-seal audit and report remain incomplete.
+Blockers: `docs/v21/BLOCKED.md`; preserve all failed attempts and seals. Latest gate log API returned no usable logs.
+After explicit resume: read STATE -> AUTHORIZATION -> HANDOFF -> PROGRESS tail; pull ff-only and reconcile receipts/HEAD.
+Then poll original gate/Pareto owners, collect completed `blend-plan-f0-bound-mount-v23` certificate, and collect remaining Pareto owners without duplication.
+Verify full frozen support and raw seals before the single Kaggle synthesis; never rescore a sealed request or repeat an existing analysis.
+Authorization on resume: latest v23 W.1-W.6, independent F0/F1 gates and V.6 switch criteria unchanged; no switch made.
+Allowed profiles: aajayagh, lquangnhtt, sirvesta128, mnhcutephoomaique, vientaifjs, tietietie, cementtttt, tnpham1710.
+All compute/tests/analysis/audio/packaging on Kaggle; Mac only git, code/docs, orchestration and small metadata/log checks.
+Provenance: existing caches; selected official-train audio only with pinned HF revision/LFS hashes and decoded reuse receipts.
+Budgets: <=8 logged T4-hours per F0 arm including attempts; about 60 total F1 T4-hours; refresh actual quota before GPU spend.
+Forbidden: fresh-test scoring or test-driven choice; resubmission; sealed rescoring; other profiles/projects; tokens; deleting evidence; merge/publication.
+Keep >=50 GB free; park Mac downloads below 60 GB; no bulky audio downloads; never kill caffeinate 68504; browser/computer control remains stopped.
+No scheduled polling or new job dispatch while PAUSED_BY_USER. Preserve unrelated dirty files.
+Resume: Only on explicit user resume, reconcile the saved original jobs and seals, collect pending outputs, then continue the gated v23 workflow.

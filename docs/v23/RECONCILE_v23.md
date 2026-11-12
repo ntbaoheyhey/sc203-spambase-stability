@@ -1212,3 +1212,8 @@ Evidence: `outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-
 | W.4–W.6 operations | IN PROGRESS | Kaggle compute only; Mac metadata/orchestration. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T155019.290750+0000/receipt.json`. Current observed identities supersede stale preparation and dispatcher descriptions. No amendment repeated.
+
+
+## 2026-11-12T16:00:41.802810+00:00 — explicit user pause
+
+PAUSED_BY_USER by "lưu handoff và dừng". Earlier DONE/IN PROGRESS/NOT STARTED scientific dispositions remain unchanged; nothing was rerun. The bound-mount certificate is saved COMPLETE but uncollected; both F0 gates and Pareto o13 were last saved RUNNING at about 15:56Z. Current statuses were not refreshed during pause. STATE/HANDOFF now identify original kernels and exact conditional resume steps. Local watcher=EXIT_VERIFIED; remote jobs retained. Evidence: `outputs/v16_20261108T162135Z/v23/user-pauses/20261112T160041Z/receipt.json`.

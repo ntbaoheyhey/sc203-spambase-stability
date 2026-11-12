@@ -13431,3 +13431,8 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T15:56:09.086708+00:00 — PRE-STEP v23/active original gate and Pareto observation: authority=5b/5e/W.6; duplicate check=registered immutable identities and previous terminal receipts; accounts=eight approved SC203 profiles/CPU/GPU=0. Read-only serialized per-account polls; no jobs, downloads or scientific calls.
 
 2026-11-12T15:56:20.256276+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T155609.086343+0000/receipt.json
+
+
+2026-11-12T16:00:41.802810+00:00 — PRE-STEP user pause/handoff: authority=latest explicit user message "lưu handoff và dừng"; duplicate check=existing STATE and original receipts read, no remote request; account=none/GPU=0. Save resumable metadata, stop local watcher cooperatively, preserve all remote jobs and evidence; no submit, collect or analysis.
+
+2026-11-12T16:00:43.819587+00:00 — RESULT user pause/handoff: PAUSED_BY_USER; local watcher=EXIT_VERIFIED, PID=4639; STOP and STOP_WATCHER present; existing remote jobs left intact, no remote calls or new GPU spend. Saved state/handoff and exact resume steps; evidence=`outputs/v16_20261108T162135Z/v23/user-pauses/20261112T160041Z/receipt.json`. F0 verdict/Pareto report remain pending; F1/F2 gated. Resume only after explicit user instruction.
