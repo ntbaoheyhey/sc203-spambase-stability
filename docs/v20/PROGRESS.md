@@ -9761,3 +9761,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T05:55:28.988375+00:00 — PRE-STEP v23/Pareto first render submission: authority=V change 2/W.6/5b/5e; duplicate check=no intent, identity, result or registry ref; passing ten-contract certificate and exact private inputs; account=lquangnhtt/CPU/GPU=0, active owners=['blend-dev-source-06-v22', 'blend-render-03-v23', 'blend-render-04-v23']. One SaveKernel only; no metric or endpoint request.
 
 2026-11-12T05:55:36.363593+00:00 — RESULT v23/Pareto original render submission: SUBMITTED_VERIFIED_PRIVATE_CPU; evidence=outputs/v16_20261108T162135Z/v23/parallel-first-submissions/2026-11-12T055528.988172+0000/receipt.json
+
+2026-11-12T05:55:44.886819+00:00 — PRE-STEP R/poll blend-render-05-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=lquangnhtt, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/blend-render-05-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T05:55:48.333993+00:00 — RESULT R/poll blend-render-05-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T055544.887107+0000/result.json; no retry.
+
+2026-11-12T05:55:48.773786+00:00 — RESULT v23/selected reports dft-f0-score-14-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T055420.923542+0000/receipt.json
