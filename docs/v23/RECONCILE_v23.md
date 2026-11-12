@@ -946,3 +946,17 @@ Evidence: `outputs/v16_20261108T162135Z/v23/dispatch-complete-reentry/2026-11-12
 | W.4-W.6 operations | IN PROGRESS | Kaggle-only compute, Mac orchestration and small metadata. |
 
 Evidence: `outputs/v16_20261108T162135Z/v23/pareto-report-metadata-binding-v1/receipt.json`. No authorization or scientific result repeated.
+
+## 2026-11-12T12:48:53.705549+00:00 — original reporting continuation
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R; research/validity/baselines; W.1 replay; W.2 private cache; W.3 contracts | DONE | Retain preceding verified closure receipts; no rerun. |
+| Matched CPU F0 training, rendering, 38 score collections | DONE | Original paired identity and score seals retained. |
+| Independent F0 gates | IN PROGRESS | Original submitted gates remain active; collect terminal reports only. |
+| Pareto frozen requests and report contracts | DONE | Original 55-owner freeze and passing 8/8, 11/11 report certificates retained. |
+| Full Pareto support, raw-seal audit and report | IN PROGRESS | Metadata audit submitted; preserve active owners and resolve only capacity-deferred owners. |
+| F1, ablations, two seeds, F2 freeze | NOT STARTED / GATED | Await independent unchanged F0 prerequisites. |
+| W.4–W.6 operations | IN PROGRESS | Kaggle compute only; Mac metadata/orchestration. |
+
+Evidence: `outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T124853.492900+0000/receipt.json`. Current observed identities supersede stale preparation and dispatcher descriptions. No amendment repeated.

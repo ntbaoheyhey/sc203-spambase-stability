@@ -12449,3 +12449,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T12:47:27.873717+00:00 — RESULT v23/original gate progress observed; evidence=outputs/v16_20261108T162135Z/v23/gate-live-observations/2026-11-12T124727.413103+0000/receipt.json
 
 2026-11-12T12:47:43.511038+00:00 — RESULT v23/original gate and Pareto observations saved; evidence=outputs/v16_20261108T162135Z/v23/active-pareto-polls/2026-11-12T124657.598041+0000/receipt.json
+
+2026-11-12T12:48:53.494007+00:00 — PRE-STEP v23/D-0 report continuation: authority=D-0/5b/W.6; duplicate check=original gate identities, frozen 55-owner binding, all descendant intents and retained collections; account=none/GPU=0. Metadata reconciliation only; no scientific computation, submission or repeated amendment.
+
+2026-11-12T12:48:53.821185+00:00 — RESULT v23/report continuation reconciled; evidence=outputs/v16_20261108T162135Z/v23/report-continuation-reentry/2026-11-12T124853.492900+0000/receipt.json
