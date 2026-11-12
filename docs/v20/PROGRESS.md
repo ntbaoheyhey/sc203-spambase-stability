@@ -9969,3 +9969,7 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:28:41.987405+00:00 — PRE-STEP v23/private source-owner render binding: authority=V change 2/W.6/5b/5e; duplicate check=reserved owners 09-13 have no intent/identity and no registered route; account=sirvesta128/CPU/GPU=0. Original thirteen-contract Kaggle certificate passes; preserve reservation, original numerical sources and all existing renders. No tests, audio or statistics on Mac.
 
 2026-11-12T06:28:46.617853+00:00 — RESULT v23/private source-owner render binding: five unique routes prepared; evidence=outputs/v16_20261108T162135Z/v23/blend-private-owner-binding-v1/receipt.json
+
+2026-11-12T06:28:59.665017+00:00 — PRE-STEP v23/Pareto private input readback: authority=V change 2/W.6/5b; duplicate check=committed never-submitted unique transport owner and original immutable inputs; account=sirvesta128/GPU=0. No metric, job, audio download or permission write.
+
+2026-11-12T06:29:01.962235+00:00 — RESULT v23/selected reports fgd-f0-score-16-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T062733.995371+0000/receipt.json

@@ -1,0 +1,70 @@
+{
+  "sample_id": "1523660_deg5",
+  "source_id": "1523660",
+  "official_split": "train",
+  "role": "fgd-dev",
+  "attributes": [
+    "mix",
+    "boom"
+  ],
+  "prompt": "Add weight and depth to the bottom end. Make the audio sound more dry and direct.",
+  "clean_sha256": "02e30e4d6c76366b1a3d7a698af04eba67c470d1319fa3df461e4d5949f78781",
+  "scores": {
+    "oracle": {
+      "ssim": 0.5071888376799002,
+      "visqol": 3.298270093333333
+    },
+    "clean_condition": {
+      "ssim": 0.5072040904494646,
+      "visqol": 3.2978947733333333
+    },
+    "noise_condition": {
+      "ssim": 0.507190471296087,
+      "visqol": 3.297978743333333
+    }
+  },
+  "training_target": "C",
+  "checkpoint_selected_on_dev": false,
+  "shared_perturbed_latent": true,
+  "noise_rms_matched_to_X": true,
+  "w0_bit_exact": true,
+  "render_pairing": {
+    "sample_id": "1523660_deg5",
+    "seed": 20261111,
+    "sigma": 0.6335263227273348,
+    "noise_recipe": {
+      "seed": 20261111,
+      "rng": "numpy Generator PCG64, normal draws cast to little-endian float32",
+      "sample_seed": "first 128 bits of SHA256 of compact JSON [seed, sample_id, domain]",
+      "latent_domain": "F0-independent-dev-latent-noise-v1",
+      "condition_domain": "F0-independent-dev-condition-noise-v1",
+      "noise_rms": "one stereo RMS per sample, float64 accumulation, no mean subtraction",
+      "latent_pairing": "one EC perturbation shared unchanged by all three arms",
+      "partition_independent": true,
+      "cv_reference": "reuse original fixed-baseline clean-codec scores and seals only"
+    },
+    "clean_latent_sha256": "ef0a356418714d0a247e1e5d5580bd07c597e6d9b4ba262df41b69a630f656ea",
+    "shared_perturbed_latent_sha256": "e7122aef1454d4ee0a74ada099bd38c9bc6e62acf3193d3b689b97f57219e92b",
+    "latent_noise_sha256": "e5ff458f2541f8adce38e872bc734e9585ddaca7d36da43b4b0bf08adcc3eaea",
+    "input_sha256": "0cf40eb82afba381251443981b9028c88e1f8c7bf45ee8f09a00fc473978ba65",
+    "clean_condition_sha256": "23e38d493b26e90c1dfbb9bccdbc73292c8b700ef3b9dcf905ffb2b76baef44e",
+    "noise_condition_sha256": "fdbcf4960db5e5055474e9d0d32c86852a6712e7cc2593eb963bfa5850eb4abf",
+    "input_rms": 0.0783954360961576,
+    "noise_condition_rms": 0.07839543788927725,
+    "shared_perturbed_latent": true,
+    "noise_rms_matched_to_X": true,
+    "metric_calls": 0,
+    "w0_bit_exact": true,
+    "w0_reference_sha256": "2a706bb38c7c189a14f3b83db0497a63b9c028d26e35663339b923cd8a4e08e3",
+    "prompt": "Add weight and depth to the bottom end. Make the audio sound more dry and direct.",
+    "rendered_hashes": {
+      "oracle": "484d16b9212a9ecfbe1560e7f3ebe2eb08e6df2b3bed223d72f0b6d3a22d267a",
+      "clean_condition": "f99337d771ea5cc11f3af859dabfb137ed8ecf9564cdb14d7c919abed59911da",
+      "noise_condition": "4893502b44b70f8ff37bc6db09ce5e0e650ee0aeda512e623f1a2e962f087027"
+    },
+    "training_target": "C",
+    "checkpoint_selected_on_dev": false,
+    "model_calls": 5,
+    "clean_codec_generation_calls": 0
+  }
+}
