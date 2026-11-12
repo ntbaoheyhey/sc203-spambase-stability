@@ -32,3 +32,7 @@ The ninth reserved render cannot read its private original source under lquangnh
 ## 2026-11-12T06:28:46.615349+00:00 — source-owner routing certified and bound
 
 All thirteen original Kaggle routing contracts pass. Five never-submitted reservations (09–13) now have distinct sirvesta128 execution bundles, retaining their original reservation names, bytes, numerical source hashes and metadata certificate owner. The superseded lquangnhtt bundles remain unsubmitted and must never be launched. Private incoming readback and fresh CPU capacity still precede each submission. Evidence: `outputs/v16_20261108T162135Z/v23/blend-private-owner-binding-v1/receipt.json`.
+
+## 2026-11-12T06:40:01.705718+00:00 — unique request execution contracts prepared
+
+Prepare fourteen Kaggle-only contracts covering exact request identity, single ownership across waveform aliases, original-seal exclusion, partial-intent refusal, waveform/reference tampering and produced-seal verification. Original metric implementations and fixed alpha grid remain unchanged. This does not dispatch scientific scores; the full frozen request inventory remains required. Evidence: `outputs/v16_20261108T162135Z/v23/blend-score-contract-preparation-v1/receipt.json`.

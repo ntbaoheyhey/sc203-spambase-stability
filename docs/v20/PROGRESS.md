@@ -10105,3 +10105,9 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T06:39:23.742740+00:00 — RESULT v23/selected reports fgd-f0-score-08-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T063748.259490+0000/receipt.json
 
 2026-11-12T06:39:26.309808+00:00 — RESULT v23/Pareto private input readback: PRIVATE_PARALLEL_INPUTS_VERIFIED; evidence=outputs/v16_20261108T162135Z/v23/parallel-input-access/2026-11-12T063922.201102+0000/receipt.json
+
+2026-11-12T06:39:59.048935+00:00 — PRE-STEP v23/selected original reports fgd-f0-score-14-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=tietietie/quota=0 GPU. Only selected JSON/logs, maximum bytes=900000000, projected free=125136758528. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T06:40:00.531611+00:00 — PRE-STEP v23/disjoint score execution contracts: authority=V change 2/W.6/5b/5e; duplicate check=no contract owner or registry identity, all original scores/renders preserved; account=lquangnhtt/CPU/GPU=0. Prepare fourteen synthetic Kaggle tests for exact assigned requests, existing seals, partial intents, aliases and tampering. No local tests, audio or metrics.
+
+2026-11-12T06:40:01.707706+00:00 — RESULT v23/disjoint score contracts prepared; evidence=outputs/v16_20261108T162135Z/v23/blend-score-contract-preparation-v1/receipt.json
