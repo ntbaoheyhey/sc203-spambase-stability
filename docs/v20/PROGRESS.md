@@ -8393,3 +8393,37 @@ RESULT stop-closeout: watcher STOPPED_CLEANLY at 2026-11-10T17:51:26.123913+00:0
 2026-11-12T00:11:39.340750+00:00 — RESULT v23/F0 wave observation: 23 original owners observed; evidence=outputs/v16_20261108T162135Z/v23/final-f0-polls/2026-11-12T001033.243914+0000/receipt.json
 
 2026-11-12T00:12:50.799981+00:00 — PRE-STEP v23/F0 private scorer input readback: authority=section 2/W.6/5b; duplicate check=committed never-submitted score owner and immutable render/checkpoint/ViSQOL inputs; account=cementtttt/GPU=0. No new metric, job, audio download or permission write.
+
+2026-11-12T00:13:29.476949+00:00 — PRE-STEP v23/selected original reports fgd-f0-render-11-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=mnhcutephoomaique/quota=0 GPU. Only selected JSON/logs, maximum bytes=875000000, projected free=82899771200. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:13:30.883682+00:00 — PRE-STEP v23/selected original reports dft-f0-render-04-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=sirvesta128/quota=0 GPU. Only selected JSON/logs, maximum bytes=1575000000, projected free=82192570432. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:13:32.051360+00:00 — PRE-STEP v23/selected original reports dft-f0-render-09-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=lquangnhtt/quota=0 GPU. Only selected JSON/logs, maximum bytes=1225000000, projected free=82541140928. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:13:33.718736+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=aajayagh/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T00:13:33.885488+00:00 — RESULT v23/F0 score binding: dft-f0-score-02-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-02-v23-binding-v2/receipt.json
+
+2026-11-12T00:13:34.919609+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=tietietie/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T00:13:35.083525+00:00 — RESULT v23/F0 score binding: dft-f0-score-06-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-06-v23-binding-v2/receipt.json
+
+2026-11-12T00:13:36.058025+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=mnhcutephoomaique/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T00:13:36.218796+00:00 — RESULT v23/F0 score binding: dft-f0-score-03-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-03-v23-binding-v2/receipt.json
+
+2026-11-12T00:13:37.265464+00:00 — PRE-STEP v23/F0 original final scoring binding: authority=section 2/W.6/5b; duplicate check=original complete render, fixed final checkpoint, absent unique score owner and global job registry; account=tnpham1710/CPU/GPU=0. Reuse sealed Cv and unchanged certified scorer/metric bytes; no Mac metric, audio or model call.
+
+2026-11-12T00:13:37.426748+00:00 — RESULT v23/F0 score binding: dft-f0-score-08-v23; evidence=outputs/v16_20261108T162135Z/v23/dft-f0-score-08-v23-binding-v2/receipt.json
+
+2026-11-12T00:13:38.399468+00:00 — PRE-STEP v23/selected original reports dft-f0-render-13-dist-v23: authority=W.2/W.4/W.6 and 5b; duplicate check=original immutable identity, no summary receipt/live collector; account=vientaifjs/quota=0 GPU. Only selected JSON/logs, maximum bytes=875000000, projected free=82860048192. No imported metric tree, audio, latent, model or archive download.
+
+2026-11-12T00:13:39.560117+00:00 — PRE-STEP R/submit dft-f0-score-05-v23: authority=AUTHORIZATION.md:36,57–67,82,99; duplicate check=committed spec/source, original submission identity or absent intent, kaggle-runs registry and recipient receipts; account=vientaifjs, CPU only/GPU=0; quota=GPU not required. Source=outputs/v16_20261108T162135Z/v20b/dft-f0-score-05-v23/spec.json; re-entry document digests recorded in operation receipt.
+
+2026-11-12T00:13:45.882095+00:00 — RESULT R/submit dft-f0-score-05-v23: returncode=0; evidence=outputs/v16_20261108T162135Z/v21/operations/2026-11-12T001339.560304+0000/result.json; no retry.
+
+2026-11-12T00:13:52.734515+00:00 — RESULT v23/selected reports fgd-f0-render-11-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T001329.476538+0000/receipt.json
+
+2026-11-12T00:14:03.735966+00:00 — RESULT v23/selected reports dft-f0-render-13-dist-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T001338.399061+0000/receipt.json
+
+2026-11-12T00:14:06.965155+00:00 — RESULT v23/selected reports dft-f0-render-09-v23: COLLECTED_SELECTED_ORIGINAL_REPORTS; evidence=outputs/v16_20261108T162135Z/v23/selected-collections/2026-11-12T001332.050961+0000/receipt.json
