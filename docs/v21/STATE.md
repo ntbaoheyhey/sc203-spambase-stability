@@ -1,11 +1,11 @@
 # SC203 v21 live state
-Updated UTC: 2026-11-12T07:03:41.369918+00:00; overwritten after each step (maximum 60 lines).
-Phase/step: v23 collect selected blend-render-17-v23 reports
-Exact next action: Collect only missing terminal reports for the 38 original F0 scorers. After 19 complete partitions per arm, bind its unique Kaggle CPU gate to original checkpoints and Cv seals. Preserve six serial blend owners; only render the reserved suffix after contracts pass. Freeze exact request ownership before parallel scoring. F1/F2 remain gated.
-Branch: research-v5-panel; last verified pre-checkpoint HEAD: `aaafddb0cf2fa262e2be264bf666e437ff24d59b`.
+Updated UTC: 2026-11-12T07:05:09.428667+00:00; overwritten after each step (maximum 60 lines).
+Phase/step: v23 collect selected fgd-f0-gate-v23 reports
+Exact next action: Bind scoring to complete original rendered partitions and inherited Cv seals; submit unique remaining renders after the first setup succeeds. Collect final FGD training when terminal. F1/F2 remain gated.
+Branch: research-v5-panel; last verified pre-checkpoint HEAD: `041dc48aae028fe04380b9a58fd1d210137045f0`.
 Checkpoint HEAD: `git log -1 --format=%H -- docs/v21/STATE.md`; compare live HEAD to this resolved hash and verify clean STATE bytes (AUTHORIZATION.md:67).
-Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T070341.369918+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
-Disk free: 124.666 GB (124666146816 bytes); minimum 50 GB (AUTHORIZATION.md:63).
+Evidence: `outputs/v16_20261108T162135Z/v21/state-checkpoints/2026-11-12T070509.428667+0000/evidence.json`; status is copied from timestamped receipts, not a new remote poll.
+Disk free: 124.560 GB (124559949824 bytes); minimum 50 GB (AUTHORIZATION.md:63).
 STOP files present: [].
 Jobs below retain original identities; terminal status does not mean collection is complete.
 All 284 tracked job identities and receipt hashes are in the evidence file; terminal rows may be compacted here.
