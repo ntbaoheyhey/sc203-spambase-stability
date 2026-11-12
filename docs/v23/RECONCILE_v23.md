@@ -453,3 +453,15 @@ No amendment, scientific request or completed preparation was repeated. Evidence
 | F1 / G-F1 / V.6 switch / F2 | NOT STARTED | Independent F0 gates remain required. |
 
 No amendment or scientific request repeated. Receipt: `outputs/v16_20261108T162135Z/v23/parallel-reentry/2026-11-12T054210.494899+0000/receipt.json`.
+
+## 2026-11-12T05:50:42.337423+00:00 — resumed original collectors and unfinished parallel planning
+
+| Item | State | Evidence / next action |
+|---|---|---|
+| Phase R, W.1 sampler, W.2 cache, W.3 research/contracts | DONE | Original committed receipts verified. |
+| F0 CPU pair, dev rendering, 38 unique scorer submissions | DONE | Original step-77 checkpoints and submitted owners retained. |
+| F0 original score collection and independent gates | IN PROGRESS | Collected {'FGD': 9, 'DFT': 16}; active original collector preserved. |
+| Pareto serial prefix / parallel suffix preparation | IN PROGRESS | Retain all submitted owners; inherited request planner is untested preparation. No parallel score dispatch. |
+| F1 / G-F1 / V.6 switch / F2 | NOT STARTED | Independent F0 gates remain required. |
+
+No amendment or scientific request repeated. Receipt: `outputs/v16_20261108T162135Z/v23/parallel-reentry/2026-11-12T055041.220306+0000/receipt.json`.
