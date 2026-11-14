@@ -48,3 +48,28 @@ NEVER: mọi dự án ngoài SC203, token, `~/.kaggle`, `~/.config/sc203`, cache
 B1 local-only (~188 GB cho fixed và selected) phải giữ vì chưa xác minh backup; không đồng nhất chúng với download.
 Dung lượng download kế thừa chưa chứng minh <60 GB; khoá download audio/model mới, tiếp tục đối chiếu các gói Kaggle đã tải. Chỉ đọc metadata nhỏ để hoàn tất kiểm tra.
 Nhật ký xoá sẽ ghi path, bytes, bản sao, SHA256 và UTC sau mỗi thao tác đã xác minh.
+
+## Phiên 2026-11-14T05:26:30.652040+00:00
+
+Đã kiểm `df -h /`: 254 GiB trống lúc bắt đầu; 272523268096 bytes trống lúc ghi. Không có STOP tại root worktree, watch/STOP_WATCHER hoặc root SC203.
+
+| Đường dẫn | Bytes theo du | Phân loại |
+|---|---:|---|
+| `/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel` | 51,390,230,528 | KEEP code/docs; BACKUP-THEN-DELETE dữ liệu lớn có bản sao xác minh |
+| `worktree/outputs` | 48,669,466,624 | KEEP kết quả nhỏ; BACKUP-THEN-DELETE audio/model/download |
+| `worktree/.git` | 4,096 | KEEP |
+| `worktree/.qa` | 2,629,898,240 | BACKUP-THEN-DELETE nếu xác minh backup |
+| `/Users/bao/Documents/ChatGPT/sc203/.git` | 4,199,460,864 | KEEP |
+| `/Users/bao/Documents/ChatGPT/sc203/v2/repository/.git (git common dir)` | 621,391,872 | KEEP |
+| `/Users/bao/sc203-spambase-stability` | 163,553,280 | BACKUP-THEN-DELETE sau xác minh |
+| `/Users/bao/Downloads/run1400_handoff_light` | 26,816,512 | BACKUP-THEN-DELETE sau xác minh |
+| `/Users/bao/Downloads/run1400_handoff_light.zip` | 14,589,952 | BACKUP-THEN-DELETE sau xác minh |
+| `/tmp/sc203-v24-disk-audit.json` | 20,480 | KEEP metadata |
+| `/tmp/sc203-v24-empty-kaggle-config` | 0 | NEVER: không đọc thông tin xác thực |
+
+Các mục .qa/outputs/.git trong worktree đã nằm trong tổng worktree, không cộng hai lần. Tổng block của worktree + obsolete clone + bản run1400 trong Downloads = 51,595,190,272 bytes (<60 GB, kể cả code và dữ liệu tự sinh). APFS có thể chia sẻ block; không coi chênh lệch với phiên trước là dữ liệu do phiên này đã xoá.
+Không thấy thư mục `~/.cache/sc203*` hay cache HF `*amaai-lab*` tại vị trí mặc định. Không kiểm/xoá cache dùng chung.
+NEVER: mọi dự án ngoài SC203, token, ~/.kaggle, ~/.config/sc203.
+Phiên này xoá 0 tệp: chưa có đối chiếu backup + SHA256 mới. Các kết quả nhỏ và thay đổi chưa commit tiếp tục KEEP. Không sparse-checkout. Bảng đếm untracked/ignored được ghi riêng ở `outputs/v24/disk_audit_20261114.json` khi hoàn tất.
+
+Đếm tệp phiên này: untracked 96,769 tệp / 1,327,239,334 bytes (KEEP); ignored 390,654 tệp / 38,843,804,980 bytes (phân loại từng mục, không tự coi ignored là download).

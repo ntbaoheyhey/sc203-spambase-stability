@@ -1,17 +1,18 @@
 # Trạng thái SonicMaster v24
-Cập nhật UTC: 2026-11-13T02:20:38.774337+00:00
+Cập nhật UTC: 2026-11-14T05:27:09.922148+00:00
 Trạng thái: IN_PROGRESS
-WP hiện tại: WP0 khởi động; WP1 thu kết quả cũ, WP2 chuẩn bị vocal labels.
-Đã kiểm: pause 2026-11-12 được archive trong commit 711ee3037d; pull --ff-only đã xong.
-Đã kiểm: disk audit ban đầu 100718477312 bytes trống; chưa xoá file nào.
-Download audio/model mới: tạm khoá vì chưa chứng minh download kế thừa <60 GB.
-Tiếp theo: poll 4 job cũ đúng một lần; kiểm quota và asset để chạy HTDemucs trên Kaggle.
+WP hiện tại: WP0 DONE; WP1 thu kết quả cũ; WP2 chuẩn bị HTDemucs.
+Đã kiểm: không có STOP; pause 2026-11-12 đã archive commit 711ee3037d.
+Đã kiểm: git pull --ff-only origin research-v5-panel báo up-to-date 14/11.
+Đã kiểm: disk ban đầu 272516022272 bytes trống; worktree + obsolete + Downloads ~51.6 GB.
+Download mới: chỉ metadata trên Mac; audio/weights và compute trên Kaggle.
+Tiếp theo: poll 4 job cũ một lần; kiểm asset/quota, khóa rule WP2 trước nhãn nghe.
 Job v24 đang chạy: chưa có.
-Job cũ cần poll: cementtttt/sc203-f0-bound-mount-checks.
-Job cũ cần poll: sirvesta128/sc203-v23-fixed-o13.
-Job cũ cần poll: sirvesta128/sc203-v20-dft-f0-gate-v23-20261110.
-Job cũ cần poll: sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110.
-Số khoa học mới v24: chưa có; không suy từ kết quả Phase R sang nhãn nghe.
-FGD/DFT/F0/F1: FROZEN; chỉ thu output đã gửi.
-Nhãn người nghe: fallback R1/R2/R3; thư mục /Users/bao/Documents/ChatGPT/sc203/labels_v24/.
+Job cũ: cementtttt/sc203-f0-bound-mount-checks.
+Job cũ: sirvesta128/sc203-v23-fixed-o13.
+Job cũ: sirvesta128/sc203-v20-dft-f0-gate-v23-20261110.
+Job cũ: sirvesta128/sc203-v20-fgd-f0-gate-v23-20261110.
+Số khoa học mới v24: chưa có; không suy Phase R thành nhãn nghe.
+FGD/DFT/F0/F1 FROZEN: chỉ thu output đã gửi, không recover.
+Nhãn người nghe: R1/R2/R3; /Users/bao/Documents/ChatGPT/sc203/labels_v24/.
 Bằng chứng: docs/v24/RECONCILE.md, DISK_AUDIT.md, BLOCKED.md.

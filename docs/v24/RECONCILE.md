@@ -2,8 +2,8 @@
 
 | WP | Trạng thái | Bằng chứng / điều kiện còn thiếu |
 |---|---|---|
-| WP0 | IN PROGRESS | Pause đã archive, pull xong; DISK_AUDIT.md đã ghi. Còn push scaffold và đối chiếu download kế thừa. |
-| WP1 | NOT STARTED | 4 refs trong STATE.md; chưa poll trong phiên v24. |
+| WP0 | DONE | Pause archive commit 711ee3037d; pull --ff-only 14/11 up-to-date; audit mới + STATE/RECONCILE/BLOCKED; commit/push cùng bước này. |
+| WP1 | IN PROGRESS | Có output metadata từ phiên trước; sẽ poll 4 refs đúng một lần trong phiên 14/11, chỉ thu log/kết quả nhỏ. |
 | WP2 | NOT STARTED | Chưa có vocal_labels.csv; rule cố định trong prompt. |
 | WP3 | NOT STARTED | Phụ thuộc WP2; chưa lấy mẫu, chưa nghe. |
 | WP4 | NOT STARTED | Phụ thuộc sample và 5 phiên bản audio. |
