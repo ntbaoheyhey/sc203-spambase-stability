@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T11:44:42.539453+00:00
+Cập nhật UTC: 2026-11-15T11:55:15.763263+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 T0 DONE: parity 32/32 PASS, throughput 200/mode; pinned precision64 COMPLETE; EXACT vẫn mặc định.
@@ -30,4 +30,4 @@ K0:5600header/hash+scorerinputs đã nối;20/20CPU staged;mnh5 COMPLETE corrEXA
 Train staging r3 COMPLETE:198eligible/200;T6 COMPLETE và nhập198registryrows;không fallback.
 T5: pilot7/7PASS; khóa40vocaltrain độc lậpK1; Cv/stems FP32 đã đóng gói; assetsr1 ERROR bootstrapexecv/mkdir;r2 sửa;5/5featurefixtures PASS; AUC chưa chạy.
 T8 parity50 QUEUED/private, cap1800s; pinned vẫn mặc định.
-A:learn/H-A1–7/cohort64 khóa(32vocal/32no_vocal); CPU staging chuẩn bị; sweep chưa gửi, trần4T4-h.
+A:learn/H-A1–7/cohort64 khóa(32vocal/32no_vocal); CPU staging RUNNING/private; 22OFAT+40joint đã khóa; CPU cost/FAD check PREPARED; sweep chưa gửi,trần4T4-h.
