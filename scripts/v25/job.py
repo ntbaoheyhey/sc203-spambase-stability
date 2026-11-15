@@ -38,6 +38,23 @@ def main():
         assert committed == source.encode(), 'Commit the exact script before GPU'
         committed_manifest = subprocess.check_output(['git','show','HEAD:'+str(path)])
         assert committed_manifest == path.read_bytes(), 'Commit the exact manifest before submission'
+        if manifest.get('phase_a_contract'):
+            contract=manifest['phase_a_contract'];budget_path=Path(contract['path'])
+            assert hashlib.sha256(budget_path.read_bytes()).hexdigest()==contract['sha256']
+            budget=json.loads(budget_path.read_text());index=contract['job_index']
+            assignment=next(j for j in budget['jobs'] if j['index']==index)
+            assert assignment['account']==account and assignment['timeout_s']==manifest['timeout_s']
+            assert budget['quality_numbers_read']==0 and budget['total_cap_quota_hours']<=32
+            # Count every packaged reservation, including prior attempts. A retry
+            # needs a reconciled plan; it cannot silently spend another full cap.
+            reservations=[];indices=[]
+            for other in (root/'outputs/v25/jobs').glob('*/manifest.json'):
+                row=json.loads(other.read_text());binding=row.get('phase_a_contract',{})
+                if binding.get('sha256')==contract['sha256']:
+                    reservations.append(row['timeout_s']/3600);indices.append(binding['job_index'])
+            assert len(indices)==len(set(indices)), 'Duplicate Phase A allocation; reconcile retry cost before launch'
+            assert set(indices)=={j['index'] for j in budget['jobs']}, 'Package the complete budget plan first'
+            assert budget['pilot_charge_quota_hours']+sum(reservations)<=32+1e-9
         manifest['submission_commit'] = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
         metadata = json.loads((folder/'kernel-metadata.json').read_text())
         assert metadata['is_private'] is True and metadata['id'].startswith(account+'/sc203-')
