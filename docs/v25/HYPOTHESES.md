@@ -86,3 +86,7 @@ H-MLstats (trước job): bộ gate phải cho AUC1 với score phân tách,0 kh
 
 ## H-W3-repeat — kiểm dụng cụ W3 trước full192
 Observation: W1 lưu16repeats trùngwaveform, nhưng copy score không kiểm determinism. Mechanism: pinnedCPUFP32, fixedsupport/preprocessing và independentforward phải tái lập số. Prediction: mọi whole/5s/1s metric vàCLAP của original/repeat giốngexact sau bỏidentity/runtime. Falsifier: bất kỳ numeric/NA khác ởpilot source đầu. Test:4source SHA-rank2vocal/2no_vocal×5arms+5repeatforwards,CPUcap7200s,0GPU. Status: LOCKED_BEFORE_FIRST_W3_SCORE; result pending. Đây là kiểm dụng cụ, không dùngTEST chọn method/hyperparameters hoặc thresholds.
+
+## H-Aeval — kiểm đường chấm trước full Phase A
+
+Đăng ký16/11VN trước `a-score-pilot-r1`: pinned singleton CPU FP32, cùng support1.320.960frames vàFLOAT, identity theoSHA. Chấm4nguồn TRAIN của một configpilot, independent repeat itemđầu cho scalar/PQ/CLAP/ViSQOL. Falsifier: primarynonfinite, identity/binding mismatch hoặc repeatdifference>1e−6 (PQ>1e−4); khiđó khôngscale scoring. Không dùng outcomeđểđổi configs hoặc subset; không E1label khi chưa validated. Cap3600s CPU,0GPU quota; exact packagecommit trướcsubmit. Trạng tháiPREPARED, chưatest trênKaggle.
