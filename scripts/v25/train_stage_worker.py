@@ -38,7 +38,7 @@ def main(spec):
             assert sha(src)==prior['C_sha256'] and sha(src.with_suffix('.flac'))==prior['flac_sha256']
             shutil.copyfile(src,folder/'C.wav');shutil.copyfile(src.with_suffix('.flac'),folder/'C.flac')
             info=sf.info(folder/'C.wav');assert (info.frames,info.samplerate,info.channels)==(1323000,44100,2)
-            row=dict(prior,reused_from=spec['reuse_ref']);rows.append(row);reused+=1
+            row=dict(prior,reused_from=spec['reuse_ref'],eligible_for_cohort=True);rows.append(row);reused+=1
             with (out/'per_item.jsonl').open('a') as stream:stream.write(json.dumps(row)+'\n')
             print('REUSED_C',item['id'],len(rows),flush=True)
             continue
@@ -60,17 +60,34 @@ def main(spec):
                 used+=len(block)
                 assert used<=spec['max_transfer_bytes'],'Byte budget exhausted'
                 stream.write(block)
-        info=sf.info(flac);assert (info.frames,info.samplerate,info.channels)==(1323000,44100,2)
+        info=sf.info(flac)
+        header=(info.frames,info.samplerate,info.channels)
+        if header!=(1323000,44100,2):
+            # Keep the exact candidate pool and raw evidence. A candidate that
+            # fails the pre-existing header gate cannot enter K1/A cohorts.
+            row=dict(item,revision=revision,flac_file=str(flac.relative_to(out)),
+                flac_sha256=sha(flac),flac_bytes=flac.stat().st_size,
+                frames=info.frames,sample_rate=info.samplerate,channels=info.channels,
+                original_subtype=info.subtype,eligible_for_cohort=False,
+                rejection_reason='header_mismatch_expected_1323000_44100_2')
+            rows.append(row)
+            with (out/'per_item.jsonl').open('a') as stream:stream.write(json.dumps(row)+'\n')
+            print('INELIGIBLE_HEADER',item['id'],header,len(rows),flush=True)
+            continue
         wave,rate=sf.read(flac,dtype='float32',always_2d=True)
         assert np.isfinite(wave).all();wav=folder/'C.wav';sf.write(wav,wave,rate,subtype='FLOAT')
         row=dict(item,revision=revision,C_file=str(wav.relative_to(out)),C_sha256=sha(wav),
                  C_bytes=wav.stat().st_size,flac_sha256=sha(flac),flac_bytes=flac.stat().st_size,
                  frames=info.frames,sample_rate=info.samplerate,channels=info.channels,
-                 original_subtype=info.subtype,export_subtype='FLOAT')
+                 original_subtype=info.subtype,export_subtype='FLOAT',eligible_for_cohort=True)
         rows.append(row)
         with (out/'per_item.jsonl').open('a') as stream:stream.write(json.dumps(row)+'\n')
         print('STAGED_C',item['id'],len(rows),flush=True)
-    result=dict(status='COMPLETE_VERIFIED_TRAIN_C',rows=rows,n_sources=len(rows),
+    eligible=sum(r['eligible_for_cohort'] for r in rows)
+    assert len(rows)==len(spec['items']) and len({r['source_id'] for r in rows})==len(rows)
+    result=dict(status='COMPLETE_VERIFIED_TRAIN_C' if eligible==len(rows) else 'COMPLETE_AUDITED_TRAIN_C',
+        rows=rows,n_sources=len(rows),n_eligible=eligible,n_ineligible=len(rows)-eligible,
+        cohort_header_gate=dict(frames=1323000,sample_rate=44100,channels=2),
         pool_sha256=spec['pool_sha256'],dataset_revision=revision,transfer_bytes=used,
         reused_sources=reused,downloaded_sources=len(rows)-reused,
         wall_s=time.perf_counter()-started,gpu_h=0,metric_calls=0,model_calls=0)
