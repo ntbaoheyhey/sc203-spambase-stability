@@ -6,6 +6,31 @@ import shutil
 import time
 from urllib.parse import urlencode,urlparse
 import urllib.request
+from urllib.error import HTTPError, URLError
+
+
+class RetrievalFailed(RuntimeError):
+    def __init__(self,record):
+        super().__init__('Bounded retrieval failed; see network-events.jsonl')
+        self.record=record
+
+
+def retrieve(operation,out,item_id,phase):
+    """Retry transient transport only; never retry metadata/hash assertions."""
+    for attempt in range(1,4):
+        try:
+            return operation(attempt)
+        except (URLError,TimeoutError,ConnectionError) as exc:
+            status=getattr(exc,'code',None)
+            if isinstance(exc,HTTPError) and status not in [408,429,500,502,503,504]:
+                raise
+            record=dict(item_id=item_id,phase=phase,request_attempt=attempt,
+                        error_type=type(exc).__name__,http_status=status)
+            with (out/'network-events.jsonl').open('a') as stream:
+                stream.write(json.dumps(record)+'\n')
+            print('TRANSIENT_RETRIEVAL',json.dumps(record),flush=True)
+            if attempt==3:raise RetrievalFailed(record) from None
+            time.sleep(2**attempt)
 
 
 def sha(path):
@@ -44,8 +69,17 @@ def main(spec):
             continue
         query=urlencode(dict(dataset=dataset,config='default',split='train',
                              offset=item['global_index'],length=1))
-        with urllib.request.urlopen('https://datasets-server.huggingface.co/rows?'+query,timeout=60) as response:
-            data=json.load(response)
+        def metadata_request(_attempt):
+            with urllib.request.urlopen('https://datasets-server.huggingface.co/rows?'+query,timeout=60) as response:
+                return json.load(response)
+        try:
+            data=retrieve(metadata_request,out,item['id'],'metadata')
+        except RetrievalFailed as exc:
+            row=dict(item,revision=revision,eligible_for_cohort=False,
+                rejection_reason='retrieval_failed',retrieval_error=exc.record)
+            rows.append(row)
+            with (out/'per_item.jsonl').open('a') as stream:stream.write(json.dumps(row)+'\n')
+            continue
         wrapped=data['rows'][0];raw=wrapped['row'];meta=raw['meta']
         meta=json.loads(meta) if isinstance(meta,str) else meta
         assert wrapped['row_idx']==item['global_index'] and str(raw['id'])==item['id']
@@ -55,11 +89,23 @@ def main(spec):
         prefix=f'/cached-assets/{dataset}/--/{revision}/--/default/train/{item["global_index"]}/gt_flac/'
         assert parts.scheme=='https' and parts.netloc=='datasets-server.huggingface.co' and parts.path.startswith(prefix), 'Unpinned cached audio; no fallback'
         folder=out/item['id'];folder.mkdir();flac=folder/'C.flac'
-        with urllib.request.urlopen(url,timeout=120) as response,flac.open('wb') as stream:
-            for block in iter(lambda:response.read(131072),b''):
-                used+=len(block)
-                assert used<=spec['max_transfer_bytes'],'Byte budget exhausted'
-                stream.write(block)
+        def audio_request(attempt):
+            nonlocal used
+            temporary=folder/f'C-download-{attempt}.flac'
+            with urllib.request.urlopen(url,timeout=120) as response,temporary.open('wb') as stream:
+                for block in iter(lambda:response.read(131072),b''):
+                    used+=len(block)
+                    assert used<=spec['max_transfer_bytes'],'Byte budget exhausted'
+                    stream.write(block)
+            shutil.copyfile(temporary,flac)
+        try:
+            retrieve(audio_request,out,item['id'],'audio')
+        except RetrievalFailed as exc:
+            row=dict(item,revision=revision,eligible_for_cohort=False,
+                rejection_reason='retrieval_failed',retrieval_error=exc.record)
+            rows.append(row)
+            with (out/'per_item.jsonl').open('a') as stream:stream.write(json.dumps(row)+'\n')
+            continue
         info=sf.info(flac)
         header=(info.frames,info.samplerate,info.channels)
         if header!=(1323000,44100,2):
