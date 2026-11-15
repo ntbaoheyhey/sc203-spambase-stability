@@ -16,13 +16,13 @@ K1 long proxy PREPARED:3degradation cùng30s; loại splice30/60s; chưa gửi.
 A stage gốc64/128PCM identities DONE;62configs giữ khóa.
 A pilot4×29 EXACT QUEUED; chưa runtime/projection/quality; không submit lại.
 A budget32Kaggle quota-hours gồm pilot; GPU-hours bổ sung; quota trước/sau.
-A ownerr3:7platform ERROR; checkpointaaj31 đã relay private, chưa r4.
+A ownerr3:7platform ERROR; checkpointaaj31 private; r4 hoàn tất gói,4relay khác đang chạy.
 A còn exponential backoff/checkpoint reuse/offline wheels; retryfixed1/owner rồi drop nếu fail.
 W1 sample192sources/12cells×16+16repeats DONE; sampleSHAfb708e2b….
 W1 audioaajraghr2 RUNNING; EXACT S,V/CvFP32; chưa collect.
 T5 wheelbuild COMPLETE10wheels/19.288sCPU; archive798720bytes SHA8ff10161….
 T5 ownerlocal wheels PRIVATE_VERIFIED; assetsr2 SUBMITTED offline, quotaavailable19.178h.
-Machine listening learn18nguồn/protocol khóa512tokens/14keys; CPU modelassets hoàn tất gói, chưa gửi.
+Machine listening learn18nguồn/protocol khóa512tokens/14keys; CPU modelassets SUBMITTED.
 T5 expanded battery/W2 chưa chạy; cần4sourcepilot,fullTRAINgate vàindependentagreement.
 T8 48/50CPUrows; boundedfix≤1h; pinned evaluator mặc định.
 Ưu tiên T5assets/K1long→machine-listener pilot/validation→Atransport/sweep→K1report.

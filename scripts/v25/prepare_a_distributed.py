@@ -12,7 +12,7 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['stage','pilot']);parser.add_argument('account',choices=ACCOUNTS)
-    parser.add_argument('--attempt',type=int,default=1,choices=[1,2,3])
+    parser.add_argument('--attempt',type=int,default=1,choices=[1,2,3,4])
     parser.add_argument('--stage-job');parser.add_argument('--runtime-job');parser.add_argument('--reuse-runtime-job')
     args=parser.parse_args();account=args.account
     cohort=Path('outputs/v25/cohorts/a_train64.json');matrix=Path('outputs/v25/cohorts/a_configs_requested.json')
@@ -41,7 +41,21 @@ def main():
             rows=canonical['rows'],revision=json.loads(cohort.read_text())['dataset_revision'],parent_stage_sha256=sha(parent),
             identity_result_sha256=sha(identity))
         files.update({n:Path('scripts/v25',n).read_text() for n in ['a_stage_worker.py','train_stage_worker.py']})
+        files['test_transport_resume.py']=Path('tests/v25/test_transport_resume.py').read_text()
         metadata['dataset_sources']=['lquangnhtt/sc203-frozen-assets-20261106']
+        wheel_receipt=Path('outputs/v25/provenance')/('wheels_'+account+'.json')
+        wheel_pin=json.loads(wheel_receipt.read_text())
+        assert wheel_pin['owner']==account and wheel_pin['ref'].startswith(account+'/') and wheel_pin['private_verified'] and not wheel_pin['error']
+        metadata['dataset_sources'].append(wheel_pin['ref']);spec['offline_wheel_archive']=wheel_pin
+        inputs.append(dict(ref=str(wheel_receipt),sha256=sha(wheel_receipt)))
+        checkpoint_receipt=Path('outputs/v25/provenance')/('a_checkpoint_'+account+'.json')
+        if checkpoint_receipt.exists():
+            pin=json.loads(checkpoint_receipt.read_text())
+            assert pin['owner']==account and pin['private_verified'] and not pin['error']
+            checkpoint_file=next(f for f in pin['files'] if f['filename']=='checkpoint.json')
+            spec['checkpoint']=dict(sha256=checkpoint_file['sha256'],source_ref=account+'/sc203-v25-a-stage-'+account+'-r3',
+                source_checkpoint_sha256=pin['source_checkpoint_sha256'],n_items=pin['n_items'])
+            metadata['dataset_sources'].append(pin['ref']);inputs.append(dict(ref=str(checkpoint_receipt),sha256=sha(checkpoint_receipt)))
         if args.attempt>1:
             prior=Path('outputs/v25/jobs')/f'a-stage-{account}-r{args.attempt-1}'
             pm=json.loads((prior/'manifest.json').read_text())
@@ -54,7 +68,11 @@ def main():
             assert json.loads(runtime.read_text())['status']=='COMPLETE_K0_STAGING'
             metadata['kernel_sources']=[rm['kernel_ref']]
             spec['reuse_runtime_sha256']=sha(runtime)
-        action="from a_stage_worker import main; main(b['spec'])"
+        action="""import subprocess
+with Path('transport-tests.log').open('w') as log:
+    subprocess.run([sys.executable,'test_transport_resume.py'],stdout=log,stderr=subprocess.STDOUT,check=True)
+from a_stage_worker import main
+main(b['spec'])"""
         output='a-stage';roots=['a-stage','k0-stage'];timeout=3600
     else:
         stage_folder=Path('outputs/v25/jobs')/(args.stage_job or f'a-stage-{account}-r2')
@@ -116,8 +134,10 @@ __ACTION__
         outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,
         timeout_s=timeout,attempt=args.attempt,created_utc=datetime.now(timezone.utc).isoformat(),result_path=output+'/result.json',collect_roots=roots)
     if args.phase=='stage':
-        manifest['collect_paths']=['a-stage/result.json','a-stage/per_item.jsonl','a-stage/network-events.jsonl','k0-stage/result.json']
+        manifest['collect_paths']=['a-stage/result.json','a-stage/per_item.jsonl','a-stage/network-events.jsonl','k0-stage/result.json','transport-tests.log']
+        manifest['collect_roots'].append('transport-tests.log')
         if args.attempt>1:manifest['retry_of']=pm['kernel_ref']
+        if args.attempt==4:manifest.update(retry_class='one_fixed_platform_retry_v25g',on_failure='drop_owner_from_Phase_A',identity_gates_unchanged=True)
     for name,value in [('kernel-metadata.json',metadata),('manifest.json',manifest)]:(folder/name).write_text(json.dumps(value,indent=2)+'\n')
     print(json.dumps(dict(job=job,phase=args.phase,n_sources=64,configs=len(spec.get('configs',[])))))
 

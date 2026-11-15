@@ -31,6 +31,7 @@ class HashingReader:
 def main():
     p=argparse.ArgumentParser(); p.add_argument('account', choices=sorted(ALLOWED)); a=p.parse_args()
     account=a.account; job='a-stage-'+account+'-r3'; folder=Path('outputs/v25/jobs')/job
+    assert not Path('outputs/v25/provenance',f'a_checkpoint_{account}.json').exists(), 'Inspect existing checkpoint receipt; do not duplicate'
     checkpoint=folder/'collected/a-stage/per_item.jsonl'
     if not checkpoint.exists():
         print(account, 'NO_VERIFIED_CHECKPOINT'); return

@@ -17,7 +17,7 @@ class RetrievalFailed(RuntimeError):
 
 def retrieve(operation,out,item_id,phase):
     """Retry transient transport only; never retry metadata/hash assertions."""
-    for attempt in range(1,4):
+    for attempt in range(1,6):
         try:
             return operation(attempt)
         except (URLError,TimeoutError,ConnectionError) as exc:
@@ -29,8 +29,8 @@ def retrieve(operation,out,item_id,phase):
             with (out/'network-events.jsonl').open('a') as stream:
                 stream.write(json.dumps(record)+'\n')
             print('TRANSIENT_RETRIEVAL',json.dumps(record),flush=True)
-            if attempt==3:raise RetrievalFailed(record) from None
-            time.sleep(2**attempt)
+            if attempt==5:raise RetrievalFailed(record) from None
+            time.sleep(min(160,10*2**(attempt-1)))
 
 
 def sha(path):

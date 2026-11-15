@@ -25,7 +25,7 @@ def fetch(url,path,expected,size):
     import requests
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     if path.exists() and path.stat().st_size==size and sha(path)==expected:return
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             with requests.get(url,stream=True,timeout=(30,120)) as response:
                 response.raise_for_status()
@@ -34,9 +34,11 @@ def fetch(url,path,expected,size):
             tmp=path.with_suffix('.part')
             assert tmp.stat().st_size==size and sha(tmp)==expected,'Downloaded asset hash mismatch'
             tmp.replace(path);return
-        except Exception:
-            if attempt==2:raise
-            time.sleep(2*(attempt+1))
+        except requests.RequestException as error:
+            status=getattr(getattr(error,'response',None),'status_code',None)
+            if status is not None and status not in [408,429,500,502,503,504]:raise
+            if attempt==4:raise
+            time.sleep(min(160,10*2**attempt))
 
 
 def stage(spec):
@@ -60,9 +62,13 @@ def stage(spec):
     for wheel in spec['wheels']['files']:
         dest=out/'wheels'/wheel['filename']
         matches=[p for p in index.get(wheel['size'],[]) if sha(p)==wheel['sha256']]
+        if spec.get('offline_wheel_root'):
+            matches.extend(p for p in Path(spec['offline_wheel_root']).rglob(wheel['filename']) if p.stat().st_size==wheel['size'] and sha(p)==wheel['sha256'])
         if matches:
             dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(matches[0],dest)
-        else:fetch(wheel['url'],dest,wheel['sha256'],wheel['size'])
+        else:
+            assert not spec.get('require_offline_wheels'), 'Owner-local pinned wheel missing; network wheel fallback forbidden'
+            fetch(wheel['url'],dest,wheel['sha256'],wheel['size'])
     rows=[]
     for item in spec['items']:
         pin=spec['provenance'][item['kernel_ref']]
