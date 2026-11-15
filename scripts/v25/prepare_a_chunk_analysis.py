@@ -1,0 +1,95 @@
+"""Package hash-bound score tables; local work is metadata and AST checks only."""
+import argparse
+import ast
+import base64
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import zlib
+from prepare_t0 import unpack
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def verified(job, relative):
+    folder = Path('outputs/v25/jobs') / job; path = folder / 'collected' / relative
+    manifest = json.loads((folder / 'manifest.json').read_text())
+    assert manifest['status'] == 'COMPLETE'
+    assert any(o['path'] == str(path) and o['sha256'] == sha(path) for o in manifest['outputs'])
+    return path, manifest, json.loads(path.read_text()) if path.suffix == '.json' else None
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--label', required=True)
+    parser.add_argument('--score-job', action='append', required=True)
+    args = parser.parse_args()
+    assert re.fullmatch('[a-z0-9-]+', args.label)
+    assert not Path('STOP').exists() and not Path('../../STOP').exists()
+    proof, test_manifest, tested = verified('a-stats-tests-r1', 'a-stats-tests/result.json')
+    assert tested['all_pass'] and tested['tests'] == 6
+    assert test_manifest['source_hashes']['a_chunk_stats.py'] == sha('scripts/v25/a_chunk_stats.py')
+    old = unpack(Path('outputs/v25/jobs/a-stats-tests-r1/run.py'))
+    files = {n: old['files'][n] for n in ['a_chunk_stats.py', 'pinned_fad.py', 'method_v25i_stats.py', 'runlog.py']}
+    files['a_chunk_analysis_worker.py'] = Path('scripts/v25/a_chunk_analysis_worker.py').read_text()
+    for name, source in files.items():
+        ast.parse(source, filename=name)
+    owners = set(); pins = []; refs = []; inputs = [dict(ref=str(proof), sha256=sha(proof))]
+    entries = set()
+    for job in args.score_job:
+        result, manifest, data = verified(job, 'a-score/result.json')
+        table, _, _ = verified(job, 'a-score/per_item.jsonl')
+        bundle = unpack(result.parents[2] / 'run.py')
+        owners.add(manifest['account']); refs.append(manifest['kernel_ref'])
+        assert data['per_item_sha256'] == sha(table)
+        for row in bundle['spec']['entries']:
+            key = (row['config_id'], row['item_id'])
+            assert key not in entries, 'Do not package duplicate scored outputs'
+            entries.add(key)
+        pins.append(dict(result_sha256=sha(result), table_sha256=sha(table), entries=bundle['spec']['entries']))
+        inputs.extend(dict(ref=str(p), sha256=sha(p)) for p in [result, table])
+    assert len(owners) == 1, 'Cross-owner analysis needs explicit private transport; do not assume access'
+    account = owners.pop(); assert account in ['aajayagh', 'lquangnhtt']
+    cohort = Path('outputs/v25/cohorts/a_train64.json'); matrix = Path('outputs/v25/cohorts/a_configs_requested.json')
+    inputs.extend(dict(ref=str(p), sha256=sha(p)) for p in [cohort, matrix])
+    job = 'a-analysis-' + args.label + '-r1'; ref = account + '/sc203-v25-' + job
+    spec = dict(job=job, account=account, kernel_ref=ref,
+        code_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+        cohort=json.loads(cohort.read_text()), matrix=json.loads(matrix.read_text()),
+        cohort_sha256=sha(cohort), matrix_sha256=sha(matrix), score_pins=pins,
+        binding='5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690',
+        source_hashes={n: hashlib.sha256(s.encode()).hexdigest() for n, s in files.items()})
+    blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files, spec=spec)).encode(), 9)).decode()
+    code = '''import base64,json,sys,zlib
+from pathlib import Path
+BLOB="__BLOB__"
+if __name__=='__main__':
+    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))
+    for n,s in b['files'].items():Path(n).write_text(s)
+    sys.path.insert(0,str(Path.cwd()))
+    from a_chunk_analysis_worker import main
+    main(b['spec'])
+'''.replace('__BLOB__', blob)
+    ast.parse(code); assert len(code.encode()) < 1_000_000
+    folder = Path('outputs/v25/jobs') / job; folder.mkdir(exist_ok=False)
+    (folder / 'run.py').write_text(code)
+    meta = dict(id=ref, title='SC203 v25 ' + job, code_file='run.py', language='python',
+        kernel_type='script', is_private=True, enable_gpu=False, enable_internet=False,
+        dataset_sources=[], kernel_sources=refs)
+    manifest = dict(account=account, kernel_ref=ref, code_commit=spec['code_commit'],
+        inputs=inputs, source_hashes=spec['source_hashes'], script_sha256=sha(folder / 'run.py'),
+        outputs=[], start_utc=None, end_utc=None, gpu_hours=0, cpu_hours=0, status='PREPARED',
+        failure_cause=None, timeout_s=3600, attempt=1, created_utc=datetime.now(timezone.utc).isoformat(),
+        result_path='a-analysis/result.json', collect_roots=['a-analysis'])
+    for name, value in [('manifest.json', manifest), ('kernel-metadata.json', meta)]:
+        (folder / name).write_text(json.dumps(value, indent=2) + '\n')
+    print(job, len(entries), 'scored outputs; no local scientific calls')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,5 +1,7 @@
 # Mười hai ứng viên và quyết định pilot — v25i
 
+**Kết quả hiện tại:** top3 M02/M03/M05 đều COMPLETE và KILL theo full frontier/FAD; chưa có WIN. Xếp hạng dưới đây là quyết định trước pilot, không phải ranking hiệu quả sau thử. Xem PILOTS.md; không scale các phiên bản bị KILL.
+
 Khóa trước kết quả phương pháp, 16/11/2026 VN. Learn note: `learn/METHOD_PILOTS.md`; log truy vấn: `outputs/v25/provenance/method_search_record.json` (12×3 truy vấn arXiv, sáu lỗi transport lần đầu đã retry thành công; kết quả không liên quan được loại). Đây là tìm kiếm có giới hạn, không chứng minh không tồn tại prior art. Không dùng official test/W3 để chọn. A mới RUNNING, chưa có kết luận hyperparameter; ứng viên phụ thuộc A còn có điều kiện.
 
 **Đã kiểm/kế thừa:** Phase R cho97,9% mất Mel-SSIM do codec, chỉ ở metric đó. B1/M1 cho thấy fidelity và quality có thể đi ngược chiều. K0 xác nhận baseline đã skip chunk dư; K1 không tạo gain mới so S. **Giả định:** phần mất do codec có thể phục hồi mà không tái đưa degradation; ba pilot chính kiểm chính giả định này.

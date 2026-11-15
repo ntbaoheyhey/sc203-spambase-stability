@@ -22,7 +22,7 @@
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
 | T8 | CLOSED — NOT ADOPTED | T8_EVALUATOR_CHECK.md: CPU50/50, KL×1000 fail gate; giữ pinned evaluator; không retry |
 | K0 | DONE | K0_PROVENANCE.md: 20/20items,40/40regions EXACT>.999; 5600headers/scorer hashes; Table1/listened set UNRESOLVED theo closure v25d |
-| K1 | COMPLETE SYNTHESIS; LONG INFERENCE COMPLETE | K1_SKIPCHUNK.md;12sources/24clips/1200regions;3/3fixtures; H-aPASS,H-cmeanPASS nhưng không equivalence; E9 chưavalid nên H-b/dINCONCLUSIVE |
+| K1 | COMPLETE SYNTHESIS + LONG PROXY SCORE | K1_SKIPCHUNK.md;12sources/24clips/1200regions;3/3fixtures; H-aPASS,H-cmeanPASS nhưng không equivalence; E9 chưavalid nên H-b/dINCONCLUSIVE |
 | A | IN PROGRESS | pilotCOMPLETE116; projectionCOMPLETE4/4PASS;62×64/13packages cap26,95292quota-h;p03COMPLETE128; p00/p01QUEUED; p02-r1ERROR, repair16/16+budget8/8PASS; retry và 9 rebound packages sẵn sàng; A-scorepilotCOMPLETE/repeatPASS;64inputs chỉaaj/lquang |
 | W1 | DONE | sample192sources/12cells×16+16repeats COMPLETE, SHA fb708e2b…; audio EXACT job aajayagh r2 COMPLETE:192 bundles/576 registry rows; repeats scoring pending |
 | Machine listening | IN PROGRESS | learn18nguồn/protocol khóa;8calibrationfixturesPASS trênKaggle; chưa ear TRAIN validation, chưa W2 |
@@ -40,3 +40,5 @@ DONE được kế thừa; trạng thái hiện hành theo STATE và manifest. C
 RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SCALE_UP_PLAN bản đầu đãpush. METHOD PILOTS là scope mới được cho phép; bảng v25g ởtrên không cấm đào tạo nhỏ. Đã cóM03KILL vàsweep bắtđầu dưới boundeddispatcher;4/13shards đãsubmit,9PREPARED;dispatcher dừng do p02codefailure. Chưađượcnói toàn13job đãsubmit. Fullfrontier/FAD COMPLETE:3KILL;remainingA pending; forecasttiming đãCOMPLETE vàtrìnhbàytrongSCALE_UP_PLAN. Trạng thái thực theo manifest; tài liệu mô tả thiết kế không thay kết quả.
 
 2026-11-15T18:16:08.093413+00:00: smoke FP16 16/16 và budget 8/8 PASS; p03 COMPLETE128; registry5863. Retry p02-r2 và9 chưa submit giữ nguyên allocation, cap tổng29,20291862361111. Ba gói CPU score p03 (48/48/32 outputs) sẽ submit sau commit; status runtime xem manifest.
+
+2026-11-15T18:24:35.495978+00:00: 5/13 A allocations đã submit; p03 COMPLETE, p02-r2 RUNNING, p00/p01/p05 QUEUED;8PREPARED. Dispatcher78586 tiếp tục theo2slots/account. P03 score3parts vàE1pilot RUNNING. Method diagnostic COMPLETE24,6hashes và24registryrows; A-stats6/6PASS thêm1row; registry5888. PR#4 đã mở, không tạo PR trùng/không merge.

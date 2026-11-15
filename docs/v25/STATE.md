@@ -1,15 +1,15 @@
-# SC203 v25i — IN_PROGRESS, 2026-11-15T18:16:08.093413+00:00
-Chỉ worktree/branch research-v5-panel; không subagents; không STOP; disk >50GB; legacy 5 hashes nguyên.
-Mac chỉ edit/package/AST/metadata; compute/tests trên Kaggle; EXACT FP32 + pinned CPU; T8 NOT ADOPTED.
-K1 short/long proxy COMPLETE; long 4 sources lag span≈8160 samples; không phải natural 90s.
-M02/M03/M05 full aggregate COMPLETE/KILL; chưa WIN; không scale các phiên bản này.
-M02 ΔViSQOL +.0009305 nhưng ΔFAD +.04438 CI95 [.02550,.06687]; posthoc diagnostic COMPLETE, M02 can thiệp RMS nhỏ hơn M03.
-A khóa 62×64; p03 COMPLETE128; p00/p01 QUEUED; p02-r1 ERROR code attempt1, không có audio partial.
-FP16 smoke COMPLETE16/16 parity PASS; budget fixtures COMPLETE8/8 PASS; core SHA15dca85c….
-Đã rebind9 unsubmitted và tạo p02-r2; tổng cap mọi attempt+pilot+smoke29.20291862361111 quota-h.
-Exact packages đã push61ae28a403; dispatcher78586 đang chạy; không tự retry p01 nếu lỗi, phải kiểm evidence/budget.
-A-score pilot COMPLETE/repeat PASS; p03 score3parts đã SUBMITTED (48/48/32), CPU cap3h mỗi job cùng owner.
-E9 focused COMPLETE40/1520pairs/AUC1/selfFA0/swap1; Cv harmlessFA29.5%; chưa independent agreement/adoption.
-E1 pilot4 RUNNING; registry5887; official test/reserve chưa dùng cho lựa chọn; full taxonomy chưa có.
-Research notebook/anatomy/candidates/scale plan đã push; báo mentor21–22/11 còn rủi ro.
-Tiếp tục launch/collect/scoring A và đọc diagnostic; commit/push≤30 phút; không pause.
+# SC203 v25i — IN_PROGRESS, 2026-11-15T18:24:35.495978+00:00
+Chỉ worktree/branch research-v5-panel; không subagents; STOP vắng; disk>50GB;5legacy hashes nguyên.
+Mac chỉ edit/package/AST/metadata; compute/tests Kaggle; EXACT FP32+pinned CPU; T8 NOT ADOPTED.
+K1 short/long proxy COMPLETE;4long sources lagspan≈8160samples; không natural90s, H-b/fullH-d chưa đủ.
+M02/M03/M05 full aggregate COMPLETE/KILL; chưa WIN; không scale hoặc tune lại24dev/10reserve.
+M02 ΔViSQOL+.0009305 CI99.1667[.0002766,.0018009]; ΔFAD+.04438 CI95[.02550,.06687].
+Diagnostic COMPLETE24: RMSdelta M02=.01026,M03=.05213; pairedCI95 âm; post-hoc, không đổi verdict.
+A khóa62×64;5/13allocations đãsubmit: p03COMPLETE128,p02-r2RUNNING,p00/p01/p05QUEUED;8PREPARED.
+Dispatcher78586 đang watch12h từ18:17UTC;≤2queued/runningGPU/account; freshquota trước từnglaunch.
+FP16repair16/16,budget8/8PASS; cap tất cảattempt+pilot+smoke29.20291862361111quota-h; p02-r1ERROR giữ nguyên.
+Nếu p01lỗi: collect/inventory/ classify trước prepare_a_repair; không duplicate hoặc vượt32; tối đa3codeattempts.
+P03 scorep0/p1/p2 RUNNING; khiCOMPLETE collect+registry rồi prepare_a_chunk_analysis.py --label p03 --score-job mỗi job.
+A-stats6/6PASS; chunkworker/packager AST-valid chưaqualityrun; fANOVA cần đủ40joint; chưa H-A1–7verdict.
+E9focused40COMPLETE nhưng chưaadopt; CvharmlessFA29.5%,thiếuagreement; E1pilot4RUNNING; taxonomy chưa đủ.
+Registry5888; research/anatomy/candidates/scale plan đãpush; mentor21–22/11 có rủi ro; PR#4 đãmở.

@@ -115,3 +115,5 @@ H-Abudget-retry: guard phải cộng đủ timeout mọiattempt vàsmoke, đồn
 Dụng cụ phải giữ pairing theo64 source IDs; từ chối duplicate config/source, test rows, parameter/binding/support mismatch và thiếu source. Constant-shift synthetic contrast phải có CI đúng shift; FAD low-rank phải bằng pinned trong1e−6. Cap300s CPU fixtures; fail bất kỳ điều kiện chặn aggregate. Phân tích partial chỉ mô tả config đủ64, không chọn config khi sweep thiếu; so S cần O00. Không thay H-A1–7 hoặc methods gates.
 
 2026-11-15T18:20:58.097194+00:00: H-Afp16-init PASS16/16 và H-Abudget-retry PASS8/8 trênKaggle; đã cho phép rollout đúngrepair. H-Mdiag được hỗ trợ về pairedrelativeRMS (−0,0418719521;CI95[−0,0515659650;−0,0320185968]); post-hoc, không verdict phươngpháp mới.
+
+2026-11-15T18:24:35.495978+00:00: H-Astats PASS6/6 trênKaggle, giữ bootstrap/source/FAD gates. Chưa có quality analysis A hoặc H-A1–7 verdict.
