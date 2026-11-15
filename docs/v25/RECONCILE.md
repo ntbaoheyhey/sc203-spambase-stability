@@ -8,7 +8,7 @@
 | Inventory 0b.a | DONE | INVENTORY.md; eight refreshed inventories, owned/shared, quota |
 | L0.1 | DONE | PIPELINE_MAP.md; K0 source slot to extend when found |
 | L0.2 | IN PROGRESS | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| L0.3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| L0.3 | DONE | RESEARCH_PLAYBOOK.md; R3 còn ba ví dụ phụ thuộc kết quả thật |
 | L0.4 | IN PROGRESS | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | L0.5 | DONE | L0_QUIZ.md: 12 questions, code/paper evidence |
 | L0.6 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
