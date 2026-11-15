@@ -9,7 +9,9 @@ import subprocess
 import zlib
 
 job='t7-registry-r1';account='sirvesta128';ref=account+'/sc203-v25-'+job
-folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=False)
+folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=True)
+if (folder/'manifest.json').exists():
+    assert json.loads((folder/'manifest.json').read_text())['status']=='PREPARED'
 files={name:Path(path).read_text() for name,path in {
     'registry.py':'src/v25/toolkit/registry.py','runlog.py':'src/v25/engine/runlog.py',
     'test_registry.py':'tests/v25/test_registry.py'}.items()}
