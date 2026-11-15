@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T07:22:24.796277+00:00
+Cập nhật UTC: 2026-11-15T07:25:29.652795+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 Resume người dùng 2026-11-15; quy tắc scope đã làm rõ trong REQUEST.md §3.
@@ -15,7 +15,7 @@ Download audio/model trên Mac tiếp tục khóa; tổng download cũ toàn d�
 Đã tìm hai notebook SpeedUp tại Downloads/SonicMaster_SkipChunk_Study; worker src/v25/engine/upstream_boost.py.
 Đã đọc quota tám tài khoản; provenance/*_inventory.json. Quota phải đọc lại trước GPU.
 Job v25 đã gửi: 1 (T0). Chưa thu kết quả; không tuyên bố parity/throughput PASS.
-L0: PIPELINE_MAP written; remaining five files pending; K0 provenance slot explicitly unknown.
+L0: PIPELINE_MAP + L0_QUIZ written; four files pending; no listening/quality claim.
 T0: ENGINE_CHECK.md + learn/T0.md + H-T0a-c; acceptance pending.
 K0: inventory có; chưa gắn bộ run7000 nào với Table 1 hoặc ~100 clip nghe.
 Ưu tiên: inventory 8 tài khoản → T0 GPU trong giờ đầu → viết L0 khi job chạy → K0 → T6 → T1–T3 → K1.

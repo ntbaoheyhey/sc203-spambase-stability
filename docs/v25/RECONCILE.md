@@ -10,7 +10,7 @@
 | L0.2 | IN PROGRESS | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | L0.3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | L0.4 | IN PROGRESS | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| L0.5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| L0.5 | DONE | L0_QUIZ.md: 12 questions, code/paper evidence |
 | L0.6 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T0 | IN PROGRESS | src/v25/engine/upstream_boost.py; provenance/speedup_local.json; chưa chạy kiểm định |
 | T1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
