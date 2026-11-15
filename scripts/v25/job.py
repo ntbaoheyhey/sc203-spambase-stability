@@ -114,7 +114,7 @@ def main():
             session = requests.Session()
             session.mount('https://', HTTPAdapter(max_retries=Retry(total=3, connect=3, read=3,
                 backoff_factor=1, status_forcelist=[408,429,500,502,503,504], allowed_methods=['GET'])))
-            outputs, logs = [], []
+            outputs, logs, remote_only = [], [], []
             for page in output_pages(api,manifest['kernel_ref']):
                 logs.append(page.log or '')
                 for entry in page.files:
@@ -131,18 +131,32 @@ def main():
                     if not (allowed_suffix or allowed_extra) or rel.parts[0] not in manifest.get('collect_roots',['t0','offline-bootstrap','runtime-lock.json','t0-unit-tests.log']):
                         continue
                     try:
-                        response = session.get(entry.url,timeout=60); response.raise_for_status()
+                        # Keep only small metadata on the Mac. Larger diagnostic
+                        # tables remain on Kaggle; stream their transport hash
+                        # with bounded memory instead of aborting the collection.
+                        digest = hashlib.sha256(); size = 0; payload = bytearray()
+                        with session.get(entry.url,timeout=60,stream=True) as response:
+                            response.raise_for_status()
+                            for chunk in response.iter_content(chunk_size=262144):
+                                digest.update(chunk); size += len(chunk)
+                                if size < 5_000_000:
+                                    payload.extend(chunk)
+                                else:
+                                    payload.clear()
                     except requests.RequestException as error:
                         raise RuntimeError('Metadata collection failed for '+str(rel)+': '+type(error).__name__) from None
-                    assert len(response.content) < 5_000_000
-                    dest = folder/'collected'/rel; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(response.content)
-                    outputs.append(dict(path=str(dest),bytes=len(response.content),sha256=hashlib.sha256(response.content).hexdigest()))
+                    if size >= 5_000_000:
+                        remote_only.append(dict(path=rel.as_posix(),kernel_ref=manifest['kernel_ref'],
+                            bytes=size,sha256=digest.hexdigest(),reason='metadata_at_or_above_5MB_kept_on_Kaggle'))
+                        continue
+                    dest = folder/'collected'/rel; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(payload)
+                    outputs.append(dict(path=str(dest),bytes=size,sha256=digest.hexdigest()))
             # Kernel logs do not contain credentials; keep only worker output, no signed URLs.
             log = '\n'.join(logs)
             import re
             log = re.sub(r'https?://\S+', '[URL]', log)
             (folder/'kernel.log').write_text(log)
-            manifest['outputs'] = outputs; manifest['end_utc'] = now()
+            manifest['outputs'] = outputs; manifest['remote_only_outputs'] = remote_only; manifest['end_utc'] = now()
             result_path = folder/'collected'/manifest.get('result_path','t0/result.json')
             if result_path.exists():
                 result = json.loads(result_path.read_text())

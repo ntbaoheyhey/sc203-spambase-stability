@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật: 2026-11-15T15:32:03.018547+00:00; REQUEST v25g nguyên byte; IN_PROGRESS.
+Cập nhật: 2026-11-15T15:41:52.270331+00:00; REQUEST v25g nguyên byte; IN_PROGRESS.
 Branch research-v5-panel; pull --ff-only up-to-date; không root STOP.
 Disk >50 GB; SC203 101312704 KiB; 5 legacy files giữ nguyên, đã backup SHA.
 Mac chỉ orchestration/metadata; không tải audio/model; tổng download cũ <60GB chưa xác minh.
@@ -10,7 +10,7 @@ APPROX−EXACT ViSQOL−.049[−.107,−.005]; baseline EXACT; V/Cv FP32.
 T6 DONE test1000=530/317/153; train198=119/57/22 vocal/no_vocal/ambiguous.
 K0 DONE20/20items,40/40regions EXACT; mincorr.9999999781;5600 làS_on.
 Scorer→Table1/F7 UNRESOLVED; search closed; không Reproductionv2.
-K1 inference COMPLETE24clips/4arms; CPU p0 COMPLETE (collect metadata đang sửa giới hạn size), p1 RUNNING.
+K1 inference COMPLETE24clips/4arms; CPU p0 COMPLETE12clips/600regions đã thu/import; p1 RUNNING.
 K1 long lquang rejected2GPU limit trước compute; mirror aaj PRIVATE_VERIFIED,12inputs; job900s SUBMITTED/private verified.
 Long proxy nối3degradation cùng30s; loại splice30/60s khỏi seam interpretation.
 A stage gốc64/128PCM identities DONE; giữ62configs và budget32Kaggle quota-hours gồm pilot.
@@ -23,11 +23,11 @@ W1 metadata7files SHA verified; audio ởKaggle;16repeats sẽ rerun scoring đ�
 T5 wheels10 COMPLETE/private; assetsr2 QUEUED offline, không submit lại.
 Machine assets COMPLETE24files/3wheels; owner machine-wheels PRIVATE_VERIFIED.
 Machine listening protocol locked; calibration fixtures8/8PASS trênKaggle; chưa ear validated.
-Machine pilot chờT5assets; duplicate wheels xử lýtheoSHA; registry2593rows.
+Machine pilot chờT5assets; duplicate wheels xử lýtheoSHA; registry3193rows.
 Expanded battery/W2 chưa chạy; cần machine pilot/fullTRAIN gates và independent agreement.
 T8 CLOSED NOT ADOPTED: CPU50/50, KL×1000 diff1.485e−4>1e−6; pinned evaluator giữ nguyên.
 T8 batch1110.329s/worker1217.177s CPU;50rows nhập; GPU UNVALIDATED/NOT ADOPTED.
 W3 CPU pilot4sources×5arms+5independent repeats SUBMITTED/private verified; chưa có score.
-Tiếp: T5assets/machine pilot→Aprojection/sweep→K1report; W3CPU chạyđộc lập.
-Sau đó battery/W2–W5/R1–R3; không train/tune restoration; DONE chỉ khi R1–R3 pushed.
+K1 short synthesis code/3fixtures AST-only; chờp1 để đóng gói. R2 venue artifact4A* đã kiểm; chưa ranking methods.
+Tiếp T5/machine→Aprojection/sweep→K1report; W3/W4/R2 chạyđộc lập; không train/tune; DONE chỉ khi R1–R3 pushed.
 run.py+manifest commit trước submit; collect commit≤30phút; path-specific git add.
