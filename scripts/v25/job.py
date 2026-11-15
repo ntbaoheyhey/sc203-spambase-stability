@@ -86,6 +86,9 @@ def main():
                     rel = Path(entry.file_name)
                     assert not rel.is_absolute() and '..' not in rel.parts
                     # Audio remains private on Kaggle; small science tables/logs only.
+                    # Per-stem cache records stay remote; per_source.jsonl has their hashes.
+                    if 'stems' in rel.parts:
+                        continue
                     if rel.suffix not in ['.json','.jsonl','.csv','.txt','.log'] or rel.parts[0] not in manifest.get('collect_roots',['t0','offline-bootstrap','runtime-lock.json','t0-unit-tests.log']):
                         continue
                     response = requests.get(entry.url,timeout=60); response.raise_for_status()

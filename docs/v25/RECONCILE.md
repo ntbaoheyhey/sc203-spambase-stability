@@ -13,13 +13,13 @@
 | L0.5 | DONE | L0_QUIZ.md: 12 questions, code/paper evidence |
 | L0.6 | DONE | IDEA_BANK.md; 12 rows, no method run or novelty claim |
 | T0 | IN PROGRESS | ENGINE_CHECK.md: parity 32/32 PASS; 200 items/mode throughput; precision scoring pending |
-| T1 | IN PROGRESS | learn/T1.md; code + tests có, chờ Kaggle synthetic validation |
-| T2 | IN PROGRESS | learn/T2.md; code + tests có, chờ Kaggle synthetic validation |
-| T3 | IN PROGRESS | learn/T3.md; code + tests có, chờ Kaggle synthetic validation |
+| T1 | DONE | learn/T1.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
+| T2 | DONE | learn/T2.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
+| T3 | DONE | learn/T3.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T4 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| T6 | IN PROGRESS | learn/T6.md; stems CLI + 5 job SUBMITTED/private verified, 1000 sources; tests chạy trên Kaggle |
-| T7 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| T6 | IN PROGRESS | T6_VOCAL_LABELS.md; 800/1000 test sources collected; one job queued; train pending |
+| T7 | IN PROGRESS | learn/T7.md; registry helper + CLI; 800 rows imported; fixture Kaggle PREPARED |
 | T8 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | K0 | IN PROGRESS | K0_PROVENANCE.md; tách ba bộ đã biết, chưa có waveform fingerprint/Table 1 link |
 | K1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
