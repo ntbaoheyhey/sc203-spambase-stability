@@ -12,7 +12,7 @@
 | L0.4 | DONE | CASE_STUDIES.md; six opened papers, explicit limits and ten patterns |
 | L0.5 | DONE | L0_QUIZ.md: 12 questions, code/paper evidence |
 | L0.6 | DONE | IDEA_BANK.md; 12 rows, no method run or novelty claim |
-| T0 | IN PROGRESS | ENGINE_CHECK.md; lquangnhtt/sc203-v25-t0-acceptance-r1 RUNNING; chưa thu số đo |
+| T0 | IN PROGRESS | ENGINE_CHECK.md: parity 32/32 PASS; 200 items/mode throughput; precision scoring pending |
 | T1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T2 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
