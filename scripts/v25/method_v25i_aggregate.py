@@ -45,6 +45,13 @@ def main(spec):
     start=time.monotonic();out=Path('method-aggregate');out.mkdir()
     def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
     for n,h in spec['source_hashes'].items():assert sha(n)==h
+    # Mount the exact completed tables rather than placing megabytes of
+    # embeddings in the API source field. Statistics and bytes stay identical.
+    for name,pin in spec.get('mounted_files',{}).items():
+        hits=[p for p in Path('/kaggle/input').rglob(pin['pattern']) if sha(p)==pin['sha256']]
+        assert len(hits)==1
+        Path(name).write_bytes(hits[0].read_bytes())
+        assert sha(name)==pin['sha256']
     expected={r['source_id']:r['id'] for r in spec['dev']};assert len(expected)==24
     combined={};coverage={};bindings=set();splits=set()
     for inp in spec['inputs']:

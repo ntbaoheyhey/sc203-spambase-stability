@@ -115,3 +115,10 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 - **Nguồn:** `method-m05-r1/collected/method-pilot/{fit.json,necessary_gate.json,result.json}`; 8 hash đã kiểm.
 - **Đã kiểm:** ΔViSQOL −0,0132005528, CI99,1667% [−0,0186671904; −0,0077994541]; PQ +0,0024159352 nhưng CI chứa 0.
 - **Quyết định:** KILL M05 đã khóa; không tune dev. Cả hai blends COMPLETE nên launch full gate và diagnostic đã đăng ký. A-p02 ERROR do deepcopy weight-normalized VAE; dispatcher dừng đúng thiết kế, sửa infrastructure trước retry.
+
+## 2026-11-15T18:08:22.172067+00:00 — Regression theo thứ tự precision và proxy drift
+
+- **Học:** weight_norm có cached tensor nonleaf; test chỉ FP32→FP16 có thể bỏ sót FP16-first. Reload checkpoint local giữ object FP32 tách biệt.
+- **Nguồn:** `learn/A_FP16_REPAIR.md` (PyTorch/Diffusers/source đã mở); `a-sweep-p02-aajayagh-r1/kernel.log`; `k1-long-score-aajayagh-r1/collected/k1-long-score/result.json`.
+- **Đã kiểm:** K1 proxy S_off/S_fix lagspan xcorr8159–8161samples, GCC8160 ở cả4sources, khôngboundhit; phù hợp drift hình học4×2040. Không gán nhãn E9 hoặc gain full-song.
+- **Quyết định:** launch bounded repair smoke trước retryA; aggregate r2 dùngmount thayinline embeddings sauHTTP400/404r1. M05KILL giữ nguyên; method diagnostic đãSUBMITTED/privateverified, không córescore/tuning.

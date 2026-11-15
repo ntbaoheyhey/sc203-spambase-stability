@@ -104,3 +104,7 @@ Quan sát: assets40 đã COMPLETE, nhưng worker AUC cũ thiếuharmless/self/sw
 Đã thấy M02 ΔViSQOL+0,0009305 vớiCIloại0, M03+0,0105261 nhưngCIchứa0. Giảthuyếtgiảithích: M02 canthiệpgầnidentity hơnsodo coherence/edit-veto, nên giữbaseline nhưnggainnhỏ. Đooutputđãcó Y−S, rawR=X−V, E=S−V vàgate/veto đúngcode; dựđoán meanrelativeRMS M02<M03 (paired-source95%CI âm). Bácbỏ nếuCIkhôngâm; khôngsuygate lànguyênnhân chỉtừassociation. Cap1800sCPU;24devcũ,0fresh test/reserve,khôngnewaudio/qualityscore/tuning. Đây làpost-hoc exploratory, khôngthayprimaryWIN/KILL.
 
 H-Aeval đã kiểm 2026-11-15T18:00:13.497958+00:00: PASS trên Kaggle, 4 nguồn và independent repeat; năm sai khác đều 0. Đây là acceptance của evaluator, không kết luận H-A1–7. H-T5focus: E9 RUNNING; E1 pilot đã SUBMITTED/private-verified, chưa có kết quả hay adoption.
+
+## H-Afp16-init — trước repair smoke
+
+A-p02 lỗi trước item đầu ở deepcopy VAE. Dự đoán: reload cùng checkpoint local thành object riêng cho FP16 bỏ phụ thuộc thứ tự mà không đổi FP32 hoặc kết quả half sau warmup. Bốn nguồn TRAIN chọn SHA; parity16 source×precision comparisons, maxabs≤1e−4 vàcorr≥0,99999; FP32 state hash bất biến, half state đúng cast. Bất kỳ fail chặn retry; structural tests chạy Kaggle. Cap900s session (0,25quota-h) cộng Phase A, không quality scoring. Xem learn/A_FP16_REPAIR.md; chưa có kết quả.

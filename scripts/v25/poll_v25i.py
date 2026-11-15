@@ -10,6 +10,8 @@ assert not Path('STOP').exists() and not Path('../../STOP').exists()
 jobs=['a-pilot-lquangnhtt-r1','t5-assets-r2','k1-long-infer-aajayagh-r1','method-m02-r1','method-m03-r1','method-m05-r1','method-blend-p0-r1','method-blend-p1-r1','a-projection-r1','method-aggregate-r1','scale-forecast-r1']
 folders=[Path('outputs/v25/jobs')/j for j in jobs if (Path('outputs/v25/jobs')/j/'manifest.json').exists()]
 folders+=sorted(p.parent for p in Path('outputs/v25/jobs').glob('a-*-p*-r1/manifest.json'))
+folders+=sorted(p.parent for p in Path('outputs/v25/jobs').glob('method-*/manifest.json'))
+folders=list(dict.fromkeys(folders))
 if args.methods_only:folders=[f for f in folders if f.name.startswith(('method-','scale-forecast-'))]
 for folder in folders:
     path=folder/'manifest.json';m=json.loads(path.read_text())

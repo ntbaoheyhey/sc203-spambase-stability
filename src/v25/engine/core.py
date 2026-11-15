@@ -6,7 +6,6 @@ canonical v25 export; raw decoded lengths are retained beside padded exports.
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from contextlib import nullcontext
-import copy
 import json
 import time
 import numpy as np
@@ -170,8 +169,17 @@ class Engine:
         load_before = self.load_seconds
         self.load()
         if config.vae_fp16 and self.vae16 is None:
-            # Preserve original FP32 weights; half()->float() would corrupt EXACT.
-            self.vae16 = copy.deepcopy(self.vae32).half()
+            # A freshly loaded weight-normalized VAE can contain nonleaf cached
+            # weights, so deepcopy fails when FP16 is the first configuration.
+            # Reload the same pinned local checkpoint into a separate object;
+            # never round the FP32 baseline through half()->float().
+            from diffusers import AutoencoderOobleck
+            begin = time.perf_counter()
+            self.vae16 = AutoencoderOobleck.from_pretrained(
+                str(self.runtime/'vae/vae'), local_files_only=True
+            ).to('cuda').eval().requires_grad_(False).half()
+            torch.cuda.synchronize()
+            self.load_seconds += time.perf_counter()-begin
         vae = self.vae16 if config.vae_fp16 else self.vae32
         dtype = torch.float16 if config.vae_fp16 else torch.float32
         assert audio.ndim == 2 and audio.shape[0] == 2

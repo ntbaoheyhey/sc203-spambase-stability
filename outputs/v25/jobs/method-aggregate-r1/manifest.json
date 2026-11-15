@@ -77,12 +77,12 @@
   },
   "script_sha256": "94baed29f1db0ab259a8395f1930cc33bd57fd594658a1b37da619ece3fbb8b5",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-15T18:04:38.221317+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "SUBMISSION_REJECTED",
+  "failure_cause": "HTTP400 SaveKernel before acceptance; status lookup HTTP404. 3642342-byte source suspected transport-size issue; exact limit not established.",
   "timeout_s": 3600,
   "attempt": 1,
   "created_utc": "2026-11-15T18:03:36.834299+00:00",
@@ -93,5 +93,9 @@
   "session_budget_wall_cap_hours": 16,
   "collect_extra_paths": [
     "method-aggregate/method_effects_vs_S.png"
-  ]
+  ],
+  "submission_commit": "1ba7cb2fada79e1d424b9a5951bf63196bf498e7",
+  "failure_class": "PLATFORM_SUBMISSION",
+  "remote_kernel_absence_verified": true,
+  "code_attempts_used": 0
 }
