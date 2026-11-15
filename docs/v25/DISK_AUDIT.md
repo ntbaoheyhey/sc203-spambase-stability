@@ -96,3 +96,6 @@ Không root STOP; pull --ff-only up-to-date tại62741cbaf0. df:131285652KiB ava
 
 ## Tiếp tục v25g — 20261115T141052Z
 Đã kiểm: 130416807936 bytes trống (>50 GB); sao lưu nguyên vẹn 5 legacy files tại .qa/legacy_uncommitted_20261115T141052Z/SHA256.json, SHA256 khớp; không commit/revert file gốc. KEEP source/docs/evidence; BACKUP-THEN-DELETE chỉ sau kiểm remote size+hash; NEVER token, dự án khác, bằng chứng duy nhất. Không xóa hoặc tải audio/model. Tổng download cũ chưa xác minh <60 GB, tiếp tục khóa download lớn. Listing tên AGENTS thấy tên ngoài SC203: loại ngay, không mở. REQUEST thay nguyên byte bằng v25g.
+
+## Tiếp tục sau handoff — 2026-11-15T14:29:31.437595+00:00
+Đã kiểm: 130198958080bytes trống; SC203101299408KiB. Không STOP; pull --ff-only up-to-date. KEEP source/docs/evidence và5legacy files đã có backupSHA; BACKUP-THEN-DELETE chỉ sau remotehash+size; NEVER credentials/dự án khác/bản duy nhất. Không xóa; không tải audio/model xuốngMac. Tổngdownload cũ chưa xác minh<60GB, tiếp tục khóa tải lớn.

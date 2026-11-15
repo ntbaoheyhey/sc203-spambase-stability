@@ -47,6 +47,16 @@ def main():
     spec=dict(job=job,account='lquangnhtt',kernel_ref=ref,code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         items=items,cohort_sha256=sha(cohort_path),clean_stage_sha256=sha(stage),labels_sha256=sha(labels),
         runtime_sha256=sha('outputs/v25/jobs/k0-stage-lquangnhtt-r1/collected/k0-stage/result.json'),wheels=json.loads(old['files']['wheels-expected.json']))
+    wheel_result=Path('outputs/v25/jobs/analysis-wheels-r1/collected/analysis-wheels/result.json')
+    wheel_manifest=json.loads(wheel_result.parents[2].joinpath('manifest.json').read_text())
+    assert wheel_manifest['status']=='COMPLETE' and any(o['path']==str(wheel_result) and o['sha256']==sha(wheel_result) for o in wheel_manifest['outputs'])
+    receipt=json.loads(Path('outputs/v25/provenance/analysis_wheels_lquangnhtt.json').read_text())
+    assert not receipt['error'] and receipt['private_verified']
+    spec['analysis_wheels']=json.loads(wheel_result.read_text())
+    per_source=labels.with_name('per_source.jsonl')
+    pins=[json.loads(line)['checkpoints'] for line in per_source.read_text().splitlines() if line]
+    assert pins and all(p==pins[0] for p in pins)
+    spec['demucs_checkpoints']=pins[0]
     blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
     code='''import base64,json,sys,zlib
 from pathlib import Path
@@ -60,7 +70,7 @@ if __name__=='__main__':
 '''.replace('__BLOB__',blob)
     ast.parse(code);(folder/'run.py').write_text(code)
     metadata=dict(id=ref,title='SC203 v25 '+job,code_file='run.py',language='python',kernel_type='script',is_private=True,
-        enable_gpu=True,enable_internet=True,dataset_sources=[],kernel_sources=['lquangnhtt/sc203-v25-train-c-batch-r3',
+        enable_gpu=True,enable_internet=False,dataset_sources=[receipt['ref']],kernel_sources=['lquangnhtt/sc203-v25-train-c-batch-r3',
         'lquangnhtt/sc203-v25-t6-vocals-train198-r1','lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1'])
     manifest=dict(account='lquangnhtt',kernel_ref=ref,code_commit=spec['code_commit'],inputs=[dict(ref=str(cohort_path),sha256=spec['cohort_sha256'])],
         source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()},script_sha256=sha(folder/'run.py'),outputs=[],

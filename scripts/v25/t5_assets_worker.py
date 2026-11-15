@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import time
 
 
@@ -25,8 +26,19 @@ def main(spec):
     configure()
     # configure() may execv this script; create outputs only after that boundary.
     out = Path('t5-assets'); out.mkdir()
-    env = {k:v for k,v in os.environ.items() if k not in ['PIP_NO_INDEX','PIP_FIND_LINKS']}
-    subprocess.run([sys.executable,'-m','pip','install','-q','demucs==4.0.1'],env=env,check=True)
+    archives=[p for p in Path('/kaggle/input').rglob('analysis-wheels.bin') if sha(p)==spec['analysis_wheels']['archive_sha256']]
+    assert len(archives)==1 and archives[0].stat().st_size==spec['analysis_wheels']['archive_bytes']
+    analysis_wheels=out/'wheels';analysis_wheels.mkdir()
+    with tarfile.open(archives[0]) as tar:
+        for member in tar.getmembers():
+            assert member.isfile() and Path(member.name).name==member.name
+        tar.extractall(analysis_wheels,filter='data')
+    wheel_paths=[]
+    for pin in spec['analysis_wheels']['files']:
+        path=analysis_wheels/pin['filename']
+        assert path.stat().st_size==pin['bytes'] and sha(path)==pin['sha256']
+        wheel_paths.append(str(path))
+    subprocess.run([sys.executable,'-m','pip','install','-q','--no-index','--no-deps',*wheel_paths],check=True)
     import numpy as np
     import soundfile as sf
     import torch
@@ -41,6 +53,11 @@ def main(spec):
     torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True
     vae = AutoencoderOobleck.from_pretrained(str(runtime/'runtime/vae/vae'),local_files_only=True).to('cuda:0').eval().requires_grad_(False)
     os.environ['TORCH_HOME'] = '/kaggle/working/demucs-cache'
+    checkpoint_dir=Path(os.environ['TORCH_HOME'])/'hub/checkpoints';checkpoint_dir.mkdir(parents=True)
+    for pin in spec['demucs_checkpoints']:
+        candidates=[p for p in Path('/kaggle/input').rglob(pin['file']) if sha(p)==pin['sha256']]
+        assert candidates, 'Pinned HTDemucs checkpoint missing from the owner-local input'
+        shutil.copyfile(candidates[0],checkpoint_dir/pin['file'])
     separator = StemCache(out/'stems',device='cuda:1')
     rows = []
     for item in spec['items']:
