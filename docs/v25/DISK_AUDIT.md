@@ -122,3 +122,6 @@ Không root STOP; pull --ff-only up-to-date tại62741cbaf0. df:131285652KiB ava
 
 ## Tiếp tục v25i — 2026-11-15T18:00:13.497958+00:00
 Đã kiểm 115401252 KiB available (>50 GB), không STOP root/worktree. Năm legacy SHA khớp backup161236Z, giữ nguyên. FETCH_HEAD=HEAD ef33b3a569, push xác nhận up-to-date; origin tracking ref cũ không phản ánh remote fetch thực. Không xóa, tải audio/model hoặc dùng subagents. Giữ KEEP/BACKUP-THEN-DELETE/NEVER và khóa tải lớn vì tổng lịch sử chưa xác minh.
+
+### Tiếp tục v25i — 2026-11-15T18:16:08.093413+00:00
+Đã kiểm STOP ở repo/worktree không có; df còn 115.312.616 KiB; SC203-only du 101.365.088 KiB. Năm legacy hashes khớp backup 20261115T161236Z. Không xóa/tải audio/model; tổng downloads lịch sử chưa phân loại nên giữ khóa large-download. Pull --ff-only đã up-to-date ở 511d72f27a.

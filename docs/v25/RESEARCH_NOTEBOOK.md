@@ -129,3 +129,9 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 - **Nguồn:** `method-aggregate-r2/collected/method-aggregate/{result.json,M02.json,M03.json,M05.json}`; actualcohort FADparity vànecessarygate reproduction assertions PASS.
 - **Đã kiểm:** cả3KILL. M02 ΔFAD+0,0443778678, CI95%[+0,0254991173;+0,0668661880], vượtmargin+0,02; khôngPQ/ViSQOLendpoint thắngmọicomparator.
 - **Quyết định:** khôngscale ba phiênbản, khôngnớigate. M02chỉbestnecessarysignal đểthiếtkế hypothesis mới trênnguồnmới. E9syntheticPASS chưaadoption; thêmCvfalsealarm29,5% vào limitations. SửaA chỉinfrastructure, khôngđổimatrix hoặcchọnbằngquality.
+
+### 2026-11-15T18:16:08.093413+00:00 — Phân biệt sửa lỗi thực thi và thay giả thuyết
+- Học được: thứ tự khởi tạo có thể làm một precision factor không chạy dù đường warmup đã qua. Reload cùng checkpoint giữ được output parity ở 16 comparisons đã khóa; đây không phải bằng chứng FP16 bằng FP32 về chất lượng.
+- Nguồn: `learn/A_FP16_REPAIR.md`; smoke/result.json và budget-tests/result.json; `scripts/v25/a_budget.py`.
+- Hàm ý: giữ nguyên 62×64 và các precision contrasts; tính cả attempt thất bại, không trừ chi phí chưa rõ.
+- Quyết định: retry p02 sau hai PASS, rebind 9 shard chưa submit; tiếp tục chấm p03 trên pinned CPU với same-owner inputs. Không thay margins hoặc cứu ba method đã KILL.
