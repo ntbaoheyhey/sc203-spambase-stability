@@ -3,6 +3,7 @@ import csv
 import hashlib
 import importlib.metadata
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -26,9 +27,18 @@ def main(spec):
             rel=Path(name);assert not rel.is_absolute() and '..' not in rel.parts
             assert 'private-key' not in name
         archive.extractall(public)
+    # The metric bootstrap sets offline pip globally. Its wheel archive does
+    # not contain Playwright. Scope online installation to this subprocess;
+    # keep the validated metric environment and browser test itself offline.
+    browser_env=os.environ.copy()
+    for key in ['PIP_NO_INDEX','PIP_FIND_LINKS']:
+        browser_env.pop(key,None)
     with (out/'install.log').open('w') as log:
-        subprocess.run([sys.executable,'-m','pip','install','playwright==1.55.0'],stdout=log,stderr=log,check=True)
-        subprocess.run([sys.executable,'-m','playwright','install','--with-deps','chromium'],stdout=log,stderr=log,check=True)
+        subprocess.run([sys.executable,'-m','pip','install','--index-url',
+            'https://pypi.org/simple','playwright==1.55.0'],env=browser_env,
+            stdout=log,stderr=log,check=True)
+        subprocess.run([sys.executable,'-m','playwright','install','--with-deps','chromium'],
+            env=browser_env,stdout=log,stderr=log,check=True)
     print('BROWSER_INSTALLED',flush=True)
     from playwright.sync_api import sync_playwright
     errors=[];requests=[];checks=[]

@@ -32,3 +32,9 @@ User: dừng nhé mình cần đi ra ngoài
 ```
 
 Đã gỡ STOP PAUSED_BY_USER; tiếp tục v25b §0b, không làm lại mục DONE.
+
+## T4 browser — giới hạn ba lần gửi, 15/11/2026
+
+R1 ERROR DNS ở pip; r2 SUBMISSION_REJECTED vì cross-owner wheels; r3 mount owner mirror thành công, fixture2/2 PASS nhưng pip kế thừa PIP_NO_INDEX/PIP_FIND_LINKS từ offline bootstrap. Log `outputs/v25/jobs/t4-browser-r3/collected/kit-browser/install.log` xác nhận không có Playwright trong wheel archive; chưa mở browser, chưa có CSV download/screenshot. Source `scripts/v25/kit_browser_worker.py` đã sửa phạm vi môi trường cài browser; chưa chạy sửa.
+
+REQUEST §3.4 quy định “max 3 attempts per job”. Vì đã gửi3 lần (kể cả lần bị từ chối trước compute), không tự gửi lần4. Cần ngoại lệ rõ ràng từ người dùng nếu muốn thêm một lần cho sửa đã xác định. T4 chưa DONE, chưa phát kit thật. Đây là blocker cục bộ; staging train/T5/K0 còn làm được nên toàn v25 giữ IN_PROGRESS.
