@@ -59,3 +59,5 @@ Bốn job `k0-headers-*-r1` ERROR trước đọc audio vì module giải nén �
 ## Liên kết scorer đã đủ5.600 và staging20/20
 
 5.586 production hashes nối per-item scorer;14 benchmark nối baseline receipt SHA81e25e50 và scorer source. `scorer_hash_link.json` ghi covered5600/expected5600, remaining=[]; sanitized stored SHA tách khỏi original SHA. Chưa nối được scorer→bản báo cáo Week02/Table1 cụ thể. Bốn CPU staging COMPLETE,20original/X hash-verified; GPU regeneration chưa có kết quả.
+
+Bổ sung tìm report15/11: Drive query `"SonicMaster"` chỉ trả report.md (08/11), đã đọc và xác định báo cáo cleanup SC203, không phải Week02/Table1. Không theo các tên ngoài dự án trong báo cáo này. Các truy vấn Week02/SC2037000 trước đó rỗng; kết thúc tìm kiếm có giới hạn ở đây, giữ linkage báo cáo UNRESOLVED.

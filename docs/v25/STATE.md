@@ -24,9 +24,9 @@ CSV sau này: /Users/bao/Documents/ChatGPT/sc203/labels_v24/v25/.
 Inventory: 8 PROFILE/MY + explicit shared attempts; COLLABORATION HTTP500, shared dataset owner counts 0.
 T1/T2/T3: DONE synthetic acceptance 15/15 tests; lag sai số 0; pinned identical Mel-SSIM=1; TOOLKIT.md.
 T7: helper nhập manifest đã dùng cho 1000 run; fixture CPU t7-registry-r1 PASS; T7 DONE.
-K1: cohort12train/24clips đã khóa SHA416abaa9;6vocal/6no_vocal; stageCPU đã đóng gói.
+K1: cohort12train/24clips đã khóa SHA416abaa9;6vocal/6no_vocal; stageCPU COMPLETE/hash; inference4arms đã đóng gói, chưa gửi.
 T4 r4 ERROR ở locator form sau offline/audio checks; private ZIP+checklist LISTENING_KIT.md, chờ R1~5phút; không r5.
-K0:5600header/hash+scorerinputs đã nối;20/20CPU staged;3GPU regen pending,owner4 đã đóng gói; Table1 UNRESOLVED.
+K0:5600header/hash+scorerinputs đã nối;20/20CPU staged;mnh5 COMPLETE corrEXACTmin.999999996;lq4 COMPLETE;2owner QUEUED; Table1 UNRESOLVED.
 Train staging r3 COMPLETE:198eligible/200;T6 COMPLETE và nhập198registryrows;không fallback.
 T5: pilot7/7PASS; khóa40vocaltrain độc lậpK1; Cv/stems FP32 đã đóng gói; full AUC chưa chạy.
 T8 parity50 SUBMITTED/private, cap1800s; pinned vẫn mặc định.
