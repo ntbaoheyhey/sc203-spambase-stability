@@ -1,6 +1,6 @@
 # Pilot phương pháp v25i
 
-Thiết kế trước kết quả; khóa bằng commit launch và SHA của split/spec. Năm job đã submit/private-verified; M03 COMPLETE/KILL ở necessary gate so S, M02/M05 và blends còn RUNNING tại17:47UTC. Chưa có WIN. Mọi thay đổi sau khi xem dev tạo nghiên cứu mới với nguồn đánh giá mới; không cứu phiên bản này bằng tuning dev.
+Thiết kế trước kết quả; khóa bằng commit launch và SHA của split/spec. Năm job đã submit/private-verified; M03 COMPLETE/KILL; M02 COMPLETE/PENDING_FULL_COMPARATORS; M05 và blends cònRUNNING tại17:53UTC. Chưa có WIN. Mọi thay đổi sau khi xem dev tạo nghiên cứu mới với nguồn đánh giá mới; không cứu phiên bản này bằng tuning dev.
 
 ## Câu hỏi và phân chia
 
@@ -50,3 +50,18 @@ Thiết kế được khóa bởi commit chứa exact package/spec/split trướ
 | KL×1000 |+0,0202603796|[−0,0082812089; +0,0605402783]|[−0,0159689756; +0,0751711335]|
 
 **KILL phiên bản M03:** cảPQ/ViSQOL CI family còn chứa0 nên không qua gain gate; scalar NI95% soS qua cácmarginđãkhóa. Mel gain không cứu được endpointchính. Đây là thiếu bằng chứng theo tiêu chí, không proof of no effect hoặc phủ định mọi projection method. Không đổialpha/projection/endpoint trên24dev. Fullaggregate khi blends/M02/M05 xong vẫn báofrontier/FAD nhưđãđăngký; không thể đảo earlyKILL thànhWIN bằng tuning. Nguồn `collected/method-pilot/necessary_gate.json`; bootstrappairedsource10000draws, seed20261115.
+
+## M02 — qua gate cần thiết, chưa WIN (16/11 VN)
+
+Đã kiểm `method-m02-r1` COMPLETE24TRAINsources,1678,434338816sCPU worker,0GPU;7hashverified,fixturesPASS;24registryrows nhập(tổng4025 gồmforecast).
+
+| ΔM02−S | Mean | CI95% | CI99,1667% Bonferroni6 |
+|---|---:|---|---|
+| PQ |+0,0006761154|[−0,0005615314; +0,0018918157]|[−0,0010281508; +0,0024061782]|
+| ViSQOL |+0,0009305232|[+0,0004270839; +0,0015386204]|[+0,0002766259; +0,0018009096]|
+| Mel-SSIM |+0,0001896666|[+0,0000977382; +0,0002928378]|[+0,0000699650; +0,0003329299]|
+| KL×1000 |−0,0022691178|[−0,0060619457; +0,0006855078]|[−0,0075183463; +0,0014569200]|
+
+Necessary gain (ViSQOL) vàscalarNI soS PASS; hiệuứng rất nhỏ, khôngngưỡngperceptualđãvalidated. Verdictkhóa **PENDING_FULL_COMPARATORS**: khôngđượcWIN khi chưaM1/X/blendfrontier/FAD; khôngđổiendpointhoặctolerances. M02làbest-so-far theo necessarygate đãquan sát, chưađánhbại simplestbaselines hoặcchứngminhA/A*novelty.
+
+Forecast timing-only COMPLETE trênKaggle cócap5phútCPU riêng, bổsung16hcap method/comparator/aggregate; khôngtiêuGPUquota. M03/M02 chưa córetry. Fullaggregate giữthứtựsource của devsplit để táilập đúng bootstrapsoS; assertion đối chiếuCI với necessarygate đãhashbound vàgiữearlyKILL.

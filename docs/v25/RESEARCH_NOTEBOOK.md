@@ -87,3 +87,17 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 - **Nguồn:** `method-m03-r1/collected/method-pilot/{fixtures.json,result.json,necessary_gate.json}`;7hashverified,24TRAINsources,10000sourcebootstrapdraws.
 - **Đã kiểm:** ΔPQ+0,0007245, CI99,1667%[−0,0131362;+0,0141416]; ΔViSQOL+0,0105261[−0,0136136;+0,0408772]. ΔMel+0,0118453, CI95%[+0,0073762;+0,0165960]; scalar NI soS PASS.
 - **Quyết định:** KILL M03 phiên bảnkhóa vì gain gatefail; khôngtune rescue. Chờ M02/M05 để phân biệt gate vs calibration; fullfrontier/FAD cònchờblends. Dùng1541,610228774s worker/24source làm prior timing forecast, khônggọiđây là correction-only latency.
+
+## 16/11 VN — Score là một phần lớn của scale-up
+
+- **Học:** full23,5k×7 khôngchỉ làinference; rate pinnedCPU cóthểlàm lịch dài hơnGPU. Workerwall khôngđồngnghĩaend-to-endturnaround.
+- **Nguồn:** `scale-forecast-r1/collected/scale-forecast/result.json`, chạyKaggle từtimingT0/M03 và5generationreceipts.
+- **Hàm ý:** córeserve20%,198×7 dựtoánS/V/Cv4,77023quota-h và29,676CPUwall-h;23,5k×7 là566,16373quota-h và3522,15115CPUwall-h. Đây làscenario, chưalaunch; loại trừoutersetup/queue/staging/ablations.
+- **Quyết định:** reusebaseline, chỉreplicate saugate, khôngscoremọiTRAINvariant mặcđịnh. Giữ split vàheldoutprotocol riêng; khôngđổi officialtest thànhnguồn tuning.
+
+## 16/11 VN — M02 qua necessary gate với hiệu ứng rất nhỏ
+
+- **Học:** CIloại0 chỉ trảlời độchínhxác theo môhìnhbootstrap; khôngxácnhận ýnghĩacảmnhận hoặcdominancefrontier.
+- **Nguồn:** `method-m02-r1/collected/method-pilot/necessary_gate.json`, fixtures/result;7hashverified.
+- **Hàm ý:** ΔViSQOL+0,0009305232, CI99,1667%[+0,0002766259;+0,0018009096], PQCIchứa0; scalarNIsoSPASS. M03 cófidelitygain lớnhơn nhưnggainendpointkhôngđủCI.
+- **Quyết định:** M02PENDING_FULL_COMPARATORS, khôngWIN; đợiM1/blends/FAD trướcscale-up. KhôngchọnM02 chỉvìp-value hoặcMel; giữnguyêntấtcảgate vàconstants.

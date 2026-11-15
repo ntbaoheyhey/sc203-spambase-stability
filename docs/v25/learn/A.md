@@ -62,3 +62,5 @@ H-Aeval: đường chấmA phải cho cùng kết quả với pinned singleton t
 Routing correction17:29UTC: metadata read của aaj cho private A-pilot lquang trảHTTPError, KHÔNG chứng minh readable. Gói dựkiếnchuyểnowner đãđược sửa lại lquang trước mọi submit; giữ4sources/config/support/scoring/criteria. Không có remoteattempt hoặc sharingchange. Không retryđọc rộng; đợiCPUslot lquang hoặc xác minhquyền saubackoff. Lỗi chuẩn bịrouting không phải scientificfailure.
 
 17:46UTC: aaj đọc metadata privateViSQOLkernel thànhcông, nhưng A-pilotlquang trảHTTP403 (receipt aaj_a_score_input_access.json); khôngchuyểnpilot sangownerkhác. M03COMPLETE giải phóngmộtslotCPU lquang; submitgốc A-scorepilot trênlquang, giữexactpackage/gates.
+
+16/11VN trướcqualityA: đã mở lại docs/API/source fANOVA vàPED-ANOVA Optuna4.5.0 (FanovaImportanceEvaluator, PedAnovaImportanceEvaluator, _fanova/_evaluator). fANOVA cần kiểmpredictive performance theo config; PEDtop25% đo câu hỏi khác và dùng directionmax/min đúng. Chưa tínhimportance hoặc cài thưviện; không coi64sources/config là40×64trialsđộc lập. Các link version4.5.0 ởghi chú nguồn phía trên.

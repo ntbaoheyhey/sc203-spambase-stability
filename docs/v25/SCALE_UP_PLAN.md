@@ -1,6 +1,6 @@
 # Từ pilot đến paper — bản đầu v25i
 
-M03 đã KILL ở necessary gate soS; chưa có phương pháp WIN. M02 là hướng thiết kế chưa có kết quả, đang ưu tiên để kiểm: phục hồi residual codec có gate bảo toàn restoration. Đây là kế hoạch có điều kiện, không phải claim gain hay quyết định scale-up đã được chứng minh. Kết quả pilot sẽ cập nhật tên/claim; nếu cả3 KILL, chỉ giữ cơ chế có bằng chứng tốt nhất cho vòng hypothesis mới trên nguồn khác.
+M03 đã KILL ở necessary gate soS; chưa có phương pháp WIN. M02 đã qua necessary gain/scalarNI soS nhưng cònchờ fullcomparators/FAD, đang ưu tiên để kiểm: phục hồi residual codec có gate bảo toàn restoration. Đây là kế hoạch có điều kiện, không phải claim gain hay quyết định scale-up đã được chứng minh. Kết quả pilot sẽ cập nhật tên/claim; nếu cả3 KILL, chỉ giữ cơ chế có bằng chứng tốt nhất cho vòng hypothesis mới trên nguồn khác.
 
 ## Phương pháp và câu hỏi
 
@@ -57,4 +57,19 @@ Figure1: pipeline/attribution và residual gate. Figure2: PQ–ViSQOL–fidelity
 
 ## Cập nhật từ pilot M03 — 16/11 VN
 
-M03 COMPLETE24sources,1541,610228774sCPUworker; scalar gain gate KILL vì PQ/ViSQOL CI99,1667% chứa0 (bảngPILOTS). ScalarNI95% soS qua, chưafullFAD/frontier. Khôngscale M03 hoặcchọnconstants mới từdev. M02/M05 đangRUNNING; “M02 ưu tiên” ởđầu là thứtựthiếtkế, chưa xếphạngtheoquality. Forecastpackage dùng timingM03 vàT0/legacygenerationreceipts; chỉ dựtoán, chưalaunch23,5k.
+M03 COMPLETE24sources,1541,610228774sCPUworker; scalar gain gate KILL vì PQ/ViSQOL CI99,1667% chứa0 (bảngPILOTS). ScalarNI95% soS qua, chưafullFAD/frontier. Khôngscale M03 hoặcchọnconstants mới từdev. M02COMPLETE có ΔViSQOL+0,0009305232, CI99,1667%[+0,0002766259;+0,0018009096], scalarNIsoS PASS; M05cònRUNNING. M02chỉ làbest-so-far theo necessarygate, chưaWIN. Forecastpackage dùng timingM03 vàT0/legacygenerationreceipts; chỉ dựtoán, chưalaunch23,5k.
+
+## Forecast đã chạy trên Kaggle — 16/11 VN
+
+`scale-forecast-r1` COMPLETE,2hashverified,1registryrow (tổng4001); inputtimingM03/24nguồn vàT0/legacygeneration, không đọcqualitytest. Cácsố dưới là **dựtoán**, chưađãdùng/chưalaunch; gồm reserve20% đãkhóa.
+
+| Kịch bản | S-only quota-h | S/V/Cv alternative quota-h | Method+pinned metrics CPU wall-h |
+|---|---:|---:|---:|
+|198TRAIN×7variants|1,27284|4,77023|29,67600|
+|23.500TRAIN×1variant|21,58140|80,88053|503,16445|
+|23.500TRAIN×7variants|151,06981|566,16373|3.522,15115|
+|1.000test×7variants, cuối cùng|6,42850|24,09207|149,87877|
+
+Hai cột GPU là cácpipeline **thay thế**, không cộng. T0 đãđo2,75507244444s/item cho cảsessionhaiGPU. RateM03+metrics64,23375953225s/item gồmsetup bêntrongworker vàmetrics, khôngphảicorrection-only latency; khônggồmouterbootstrap, mount/staging, queue, storage/network. LegacyS/V/Cv10,32517434786s/item amortizeCv/7variants; kịch bản1variant cầnđolạitừđầu. Chia8accounts chỉlàgiảđịnh cóinput+quota+slot, hiệnchỉ2ownersđủAassets; khônghứa lịch9,17ngày CPU từgiảđịnh16sessions liên tục nhưthờigian thực tế.
+
+Quyết định: khôngtựđộng generate/score toàn23,5k×7. Saukhi cómethodđủgate, bắtđầureplication198 vớibaselineđãhash-verified cóthểreuse; scoreheld-out theo protocol, training cầnmanifest/rate riêng. Bước198×7 ởprior đangnằmtrong24GPUquota-h và48CPUwall-h đãthiếtkế, nhưngchi phíthựctế cầnfreshpilotvàaccess. ForecastCPUcap5phút bổsung riêng vào16h method/comparator/aggregate; đây khôngphải chi phíGPU. M03KILL khôngđượcscale chỉ vìforecastrẻ.

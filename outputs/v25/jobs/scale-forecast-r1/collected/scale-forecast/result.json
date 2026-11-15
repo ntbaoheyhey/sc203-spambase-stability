@@ -1,0 +1,96 @@
+{
+  "status": "COMPLETE_SCALE_FORECAST",
+  "wall_s": 0.0017610389999731524,
+  "gpu_h": 0,
+  "rates": {
+    "exact_session_seconds_per_item": 2.7550724444399997,
+    "method_and_pinned_metrics_cpu_seconds_per_item": 64.23375953224999,
+    "legacy_S_V_Cv_generation_session_seconds_per_item": 10.325174347857143
+  },
+  "timing_method": "M03",
+  "scenarios": [
+    {
+      "name": "replication_198_one_variant",
+      "n_items": 198,
+      "inference_quota_hours_prior": 0.15152898444419996,
+      "inference_quota_hours_20pct_reserve": 0.18183478133303996,
+      "gpu_hours_20pct_reserve": 0.3636695626660799,
+      "per_account_quota_hours_equal8": 0.022729347666629995,
+      "method_score_cpu_wall_hours_prior": 3.5328567742737493,
+      "alternative_S_V_Cv_pipeline_quota_hours_prior": 0.5678845891321429,
+      "alternative_pipeline_quota_hours_20pct_reserve": 0.6814615069585714,
+      "alternative_pipeline_per_account_equal8": 0.08518268836982143,
+      "method_score_cpu_wall_hours_20pct_reserve": 4.239428129128499,
+      "cpu_elapsed_days_assuming8accounts_2sessions_each": 0.011040177419605467
+    },
+    {
+      "name": "replication_198_all7",
+      "n_items": 1386,
+      "inference_quota_hours_prior": 1.0607028911093999,
+      "inference_quota_hours_20pct_reserve": 1.2728434693312798,
+      "gpu_hours_20pct_reserve": 2.5456869386625596,
+      "per_account_quota_hours_equal8": 0.15910543366640997,
+      "method_score_cpu_wall_hours_prior": 24.729997419916245,
+      "alternative_S_V_Cv_pipeline_quota_hours_prior": 3.9751921239250003,
+      "alternative_pipeline_quota_hours_20pct_reserve": 4.77023054871,
+      "alternative_pipeline_per_account_equal8": 0.59627881858875,
+      "method_score_cpu_wall_hours_20pct_reserve": 29.67599690389949,
+      "cpu_elapsed_days_assuming8accounts_2sessions_each": 0.07728124193723826
+    },
+    {
+      "name": "full_train_one_variant",
+      "n_items": 23500,
+      "inference_quota_hours_prior": 17.98450067898333,
+      "inference_quota_hours_20pct_reserve": 21.581400814779997,
+      "gpu_hours_20pct_reserve": 43.16280162955999,
+      "per_account_quota_hours_equal8": 2.6976751018474996,
+      "method_score_cpu_wall_hours_prior": 419.303708057743,
+      "alternative_S_V_Cv_pipeline_quota_hours_prior": 67.40044365962301,
+      "alternative_pipeline_quota_hours_20pct_reserve": 80.8805323915476,
+      "alternative_pipeline_per_account_equal8": 10.11006654894345,
+      "method_score_cpu_wall_hours_20pct_reserve": 503.16444966929157,
+      "cpu_elapsed_days_assuming8accounts_2sessions_each": 1.3103240876804467
+    },
+    {
+      "name": "full_train_all7",
+      "n_items": 164500,
+      "inference_quota_hours_prior": 125.89150475288332,
+      "inference_quota_hours_20pct_reserve": 151.06980570346,
+      "gpu_hours_20pct_reserve": 302.13961140692,
+      "per_account_quota_hours_equal8": 18.8837257129325,
+      "method_score_cpu_wall_hours_prior": 2935.1259564042007,
+      "alternative_S_V_Cv_pipeline_quota_hours_prior": 471.8031056173611,
+      "alternative_pipeline_quota_hours_20pct_reserve": 566.1637267408333,
+      "alternative_pipeline_per_account_equal8": 70.77046584260417,
+      "method_score_cpu_wall_hours_20pct_reserve": 3522.1511476850405,
+      "cpu_elapsed_days_assuming8accounts_2sessions_each": 9.172268613763126
+    },
+    {
+      "name": "final_test_all7",
+      "n_items": 7000,
+      "inference_quota_hours_prior": 5.357085308633333,
+      "inference_quota_hours_20pct_reserve": 6.4285023703599995,
+      "gpu_hours_20pct_reserve": 12.857004740719999,
+      "per_account_quota_hours_equal8": 0.8035627962949999,
+      "method_score_cpu_wall_hours_prior": 124.89897686826387,
+      "alternative_S_V_Cv_pipeline_quota_hours_prior": 20.07672789861111,
+      "alternative_pipeline_quota_hours_20pct_reserve": 24.092073478333333,
+      "alternative_pipeline_per_account_equal8": 3.0115091847916666,
+      "method_score_cpu_wall_hours_20pct_reserve": 149.87877224191664,
+      "cpu_elapsed_days_assuming8accounts_2sessions_each": 0.3903093027133246
+    }
+  ],
+  "official_test_numbers_read": 0,
+  "assumptions": [
+    "Timing-only prior, not a throughput guarantee or launch",
+    "T0 two-GPU session throughput includes per-item inference but not all staging/startup costs",
+    "Pilot wall per item includes setup and metrics; conservative repeated setup approximation",
+    "No cost for reusing verified outputs; do not regenerate all TRAIN automatically",
+    "S_V_Cv pipeline is an alternative to S-only estimate, not an additive cost; old worker used one device despite allocation",
+    "Legacy generation amortizes one Cv per7variants; one-variant scenarios need fresh calibration",
+    "Model transfer, ablations, asset staging, storage and network excluded until timing",
+    "Equal8 requires input staging/access and quota/slots; currently only2 PhaseA owners staged",
+    "CPU scenario assumes2sessions/account for planning, not a documented limit",
+    "20pct reserve is a design choice; CPU times are not GPU quota hours"
+  ]
+}
