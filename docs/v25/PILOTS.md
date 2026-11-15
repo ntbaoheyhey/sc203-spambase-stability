@@ -51,7 +51,7 @@ Thiết kế được khóa bởi commit chứa exact package/spec/split trướ
 
 **KILL phiên bản M03:** cảPQ/ViSQOL CI family còn chứa0 nên không qua gain gate; scalar NI95% soS qua cácmarginđãkhóa. Mel gain không cứu được endpointchính. Đây là thiếu bằng chứng theo tiêu chí, không proof of no effect hoặc phủ định mọi projection method. Không đổialpha/projection/endpoint trên24dev. Fullaggregate khi blends/M02/M05 xong vẫn báofrontier/FAD nhưđãđăngký; không thể đảo earlyKILL thànhWIN bằng tuning. Nguồn `collected/method-pilot/necessary_gate.json`; bootstrappairedsource10000draws, seed20261115.
 
-## M02 — qua gate cần thiết, chưa WIN (16/11 VN)
+## Lịch sử M02 — gate cần thiết trước full aggregate (đã bị thay bằng KILL)
 
 Đã kiểm `method-m02-r1` COMPLETE24TRAINsources,1678,434338816sCPU worker,0GPU;7hashverified,fixturesPASS;24registryrows nhập(tổng4025 gồmforecast).
 
@@ -77,7 +77,7 @@ Forecast timing-only COMPLETE trênKaggle cócap5phútCPU riêng, bổsung16hcap
 
 KILL vì PQ không loại 0 và ViSQOL giảm; scalar NI so S vẫn qua margins. Không chỉnh correction bằng dev. Mel-SSIM Δ−0,0013203708, CI95% [−0,0022936612; −0,0000821566]; KL×1000 Δ+0,0237442559, CI95% [−0,0017140064; +0,0497044183]. Full aggregate/frontier/FAD đã đủ input hashes và được package theo tiêu chí khóa.
 
-Diagnostic M02/M03 riêng là post-hoc, dùng output đã lưu, không rerender/rescore/tune; cap thêm 0,5 CPU wall-h. Tổng worst-case method/comparator/aggregate + forecast + diagnostic = 16,5833333333 CPU wall-h, dưới 30; chia shared caps vẫn dưới 10/method. Chưa có diagnostic result.
+Diagnostic M02/M03 riêng là post-hoc, dùng output đã lưu, không rerender/rescore/tune; cap thêm 0,5 CPU wall-h. Tổng worst-case method/comparator/aggregate + forecast + diagnostic = 16,5833333333 CPU wall-h, dưới 30; chia shared caps vẫn dưới 10/method. Diagnostic đã COMPLETE; kết quả và giới hạn ở cuối tài liệu.
 
 ## Full frontier và FAD — verdict cuối của ba phiên bản
 
@@ -92,3 +92,14 @@ Diagnostic M02/M03 riêng là post-hoc, dùng output đã lưu, không rerender/
 M02 vẫn là ứng viên cónecessary signal tốt nhất trongba phiên bản đãthử, nhưng khôngđượcscale nhưwinner: soM1 ΔViSQOL−0,0575919074, CI99,1667%[−0,2907644393;+0,2167260179]; so blend0,1 ΔViSQOL−0,0046054279 [−0,0247862600;+0,0206043880]. Không endpointPQ/ViSQOL nào thắng cùngendpoint trêncả7comparators cho bất kỳmethod. NI trênmọicomparator rấtchặt vàMel đốiX/M1 thấtbại; riêngFADsoS đãđủ làmM02khôngWIN. Không đổi quy tắc saukếtquả.
 
 Hình đãtạo trênKaggle: `outputs/v25/jobs/method-aggregate-r2/collected/method-aggregate/method_effects_vs_S.png`. Hình chỉ soS; verdict dùng đầyđủfrontier. FADn24 cóbias/phươngsai; KILL là quyếtđịnhphiênbản theo protocol, không proof mọi residualmethod vôích. Posthoc mechanism diagnostic chỉgiảithích, khôngđảo verdict.
+
+## Diagnostic sau pilot — 2026-11-15T18:20:58.097194+00:00
+Đã kiểm `method-diagnostic-r1` COMPLETE trên24nguồn TRAIN: worker341,215163893sCPU,0GPU,0newaudio/qualityscore; 6 metadata hashes đúng,24registry rows nhập (tổng5887). Fixtures RMS/paired bootstrap PASS.
+
+| RMS(Y−S)/RMS(S) | Mean | CI95% theo nguồn |
+|---|---:|---|
+| M02 |0,0102577146|[0,0061981938;0,0149276386]|
+| M03 |0,0521296666|[0,0390850554;0,0650281074]|
+| M02−M03 |−0,0418719521|[−0,0515659650;−0,0320185968]|
+
+Giả thuyết mô tả M02 can thiệp ít hơn M03 được hỗ trợ; không chứng minh gate là nguyên nhân hoặc can thiệp nhỏ là tốt. Quantization/clamp nằm trong delta output đã lưu. Đây là phân tích post-hoc exploratory trên dev cũ; không thay primary verdict, không mở reserve và không tune lại gate. Ba phiên bản vẫn KILL.

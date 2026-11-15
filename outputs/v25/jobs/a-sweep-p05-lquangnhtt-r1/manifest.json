@@ -36,11 +36,11 @@
   },
   "script_sha256": "da596f40de00ba42a35d1eaffa8e354a19d259f6d12fca991fd0ef0b9c76ce97",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-15T18:17:08.103435+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "QUEUED",
   "failure_cause": null,
   "timeout_s": 6960,
   "attempt": 1,
@@ -66,5 +66,30 @@
     "sha256": "1418c73ec0844e5e561ae84ce3f4860c2997903d3dd72025dfbddaaabe0b77ae",
     "budget_tests_path": "outputs/v25/jobs/a-budget-tests-r1/collected/a-budget-tests/result.json",
     "budget_tests_sha256": "2155a532b5fbb3d05302f10293f54a63bd3c0a28132708cdc5a8de646f2ed112"
-  }
+  },
+  "phase_a_total_reservation_quota_hours": 29.20291862361111,
+  "submission_commit": "61ae28a4034ad0f4974b95375eb688b1931877a4",
+  "capacity_before": {
+    "observed_utc": "2026-11-15T18:17:07.064109+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-a-sweep-p00-lquangnhtt-r1",
+        "status": "QUEUED"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-15T18:17:08.103382+00:00",
+    "used_hours": 15.155174408055556,
+    "reserved_hours": 0.0,
+    "available_hours": 14.844825591944444
+  },
+  "quota_hours_cap": 1.9333333333333333,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145243184,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T18:20:25.318610+00:00"
 }

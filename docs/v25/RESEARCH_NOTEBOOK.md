@@ -135,3 +135,9 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 - Nguồn: `learn/A_FP16_REPAIR.md`; smoke/result.json và budget-tests/result.json; `scripts/v25/a_budget.py`.
 - Hàm ý: giữ nguyên 62×64 và các precision contrasts; tính cả attempt thất bại, không trừ chi phí chưa rõ.
 - Quyết định: retry p02 sau hai PASS, rebind 9 shard chưa submit; tiếp tục chấm p03 trên pinned CPU với same-owner inputs. Không thay margins hoặc cứu ba method đã KILL.
+
+### 2026-11-15T18:20:58.097194+00:00 — Can thiệp nhỏ không đủ để thắng
+- Học được: M02 thay đổi RMS khoảng1,026%S; M03 khoảng5,213%S. CI95% paired difference [−5,157%;−3,202%] hỗ trợ mức can thiệp nhỏ hơn; chưa xác định nguyên nhân của quality delta.
+- Nguồn: `method-diagnostic-r1/collected/method-diagnostic/result.json`, output hashes, `learn/METHOD_DIAGNOSTIC.md`; full gate trong PILOTS.
+- Hàm ý: không tăng alpha bằng24dev để tìm gain. Cùng metric protocol/baselines và source-disjoint evaluation vẫn bắt buộc nếu có phiên bản mới.
+- Quyết định: giữ3KILL; chờ PhaseA để ưu tiên câu hỏi inference-time. Không scale M02 chỉ vì một CI nhỏ loại0.

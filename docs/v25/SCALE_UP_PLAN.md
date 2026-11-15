@@ -77,3 +77,5 @@ Quyết định: khôngtựđộng generate/score toàn23,5k×7. Saukhi cómetho
 ### Quyết định sau full aggregate
 
 Không launch replication198 hoặc23,5k cho ba phiên bản hiện tại. Giữ outline cóđiềukiện; paper chưa cómethodclaim. Bước quyếtđịnh kếtiếp: kết thúc PhaseA để tìm inferencefactor cóevidence; đọc posthoc residual-energy diagnostic để phânbiệt gate gầnidentity với residual lớn; sauđó viết hypothesis vàpilot mới source-disjoint nếu cònngânsách. Khôngtune24dev vàkhôngmở10reserve trongphiên. E9 chỉqua syntheticgate, chưaadopt; harmlessCvFA29,5% vàthiếuindependentagreement vẫn làmmentor taxonomy21–22/11 córủiro.
+
+2026-11-15T18:20:58.097194+00:00: diagnostic đã hoàn tất; mean intervention RMS M02=1,026%S, M03=5,213%S, paired95%CI âm. Điều này hỗ trợ mô tả can thiệp nhỏ hơn, không giải thích nhân quả hoặc mở scale-up. Ưu tiên tiếp vẫn là đọc PhaseA và so best fixed inference với policy mới trên nguồn khác nếu có bằng chứng; chưa launch phương pháp thứ tư.
