@@ -47,3 +47,7 @@ Bốn job `k0-headers-*-r1` ERROR trước đọc audio vì module giải nén �
 ### Khóa mẫu regeneration20
 
 Đã khóa20 items/20 sources bằng SHA256 rank seed20261115 từ bảng5600 header đã kiểm: aajayagh4, lquangnhtt4, mnhcutephoomaique5, tietietie7. `outputs/v25/cohorts/k0_regeneration20.json` giữ output hash/path và source/config của13 kernels. H-K0r được ghi trước inference; chưa regenerate, chưa có correlation và chưa liên kết Table1. Pool không được chọn lại theo metric.
+
+### Metadata đầu vào của20 mục đã khóa
+
+Đã đọc lại13kernel bằng đúng owner: source SHA256 khớp cohort, private=true. `outputs/v25/provenance/k0/regeneration_inputs.json` nối20cases/prompt với selected input assets (PCM16 hashes), stage/cases hashes và dataset sources gốc. Metadata production đã đối chiếu revision/shard/case-hash; waveform còn remote, chưa đọc hoặc tái sinh trên Mac. Job regeneration phải kiểm stage_manifest/input/output hashes thực trên Kaggle trước infer. Đây là bước hoàn tất discovery, chưa là correlation hoặc bằng chứng Table1.
