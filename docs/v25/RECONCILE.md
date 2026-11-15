@@ -18,10 +18,10 @@
 | T3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T4 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| T6 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| T6 | IN PROGRESS | learn/T6.md; stems CLI + 5 job PREPARED, 1000 sources; tests chạy trên Kaggle |
 | T7 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T8 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| K0 | IN PROGRESS | outputs/v24/run7000_discovery; cần tìm output và script của Thảo Anh |
+| K0 | IN PROGRESS | K0_PROVENANCE.md; tách ba bộ đã biết, chưa có waveform fingerprint/Table 1 link |
 | K1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | A | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | W1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |

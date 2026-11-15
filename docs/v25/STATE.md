@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T08:55:53.513859+00:00
+Cập nhật UTC: 2026-11-15T09:03:45.983122+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 T0: acceptance COMPLETE; scorer r2 đã gửi 08:18Z, đang kiểm trạng thái thật (không gửi lại).
@@ -11,7 +11,7 @@ Nhánh: research-v5-panel; S1 supersede v24 commit 2264b01fb2; S1–S3/WP2/sourc
 Disk: 121010696192 bytes free; S2 ghi DISK_AUDIT.md; không xóa dữ liệu.
 Download audio/model trên Mac tiếp tục khóa; tổng download cũ toàn dự án chưa xác minh <60 GB.
 Đã kế thừa metadata 1000 clean/7000 items và rule vocal docs/v24/VOCAL_LABELS.md.
-5 job vocal v24: PREPARED theo manifest, chưa gửi.
+T6: năm job v25 PREPARED kế thừa 1.000 source, learn/T6.md; chưa có nhãn.
 Đã tìm hai notebook SpeedUp tại Downloads/SonicMaster_SkipChunk_Study; worker src/v25/engine/upstream_boost.py.
 Đã đọc quota tám tài khoản; provenance/*_inventory.json. Quota phải đọc lại trước GPU.
 Job v25: 1 COMPLETE; registry 468 rows; audio only on private Kaggle.
