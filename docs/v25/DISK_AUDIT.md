@@ -114,3 +114,5 @@ Không root STOP; pull --ff-only up-to-date tại62741cbaf0. df:131285652KiB ava
 
 ## Tiếp tục v25i — 2026-11-15T17:16:51.334869+00:00
 Đã kiểm 112914192 KiB available (>50 GB), không STOP root/worktree; pull --ff-only up-to-date tại96c8162d4a, remote HEAD khớp. Năm legacy hashes khớp `.qa/legacy_uncommitted_20261115T161236Z/SHA256.json`, giữ nguyên. KEEP source/docs/evidence; BACKUP-THEN-DELETE chỉ sau verified backup; NEVER credentials/non-SC203/bản duy nhất. Không xóa hoặc tải audio/model; tổng download lịch sử<60GB chưa xác minh nên giữ khóa tải lớn. Không dùng subagents. Đo lại riêng dung lượng SC203 đang chạy.
+
+Đo riêng SC203 hoàn tất:101329268KiB; không đo/mở dự án khác.

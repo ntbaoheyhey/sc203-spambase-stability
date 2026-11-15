@@ -14,3 +14,5 @@ Snapshot16:56UTC: A RUNNING, T5/K1long QUEUED, output/log vẫn0. Lquang còn16,
 Orchestrator thêm guard metadata trước GPU submit: refresh mọi v25 SC203 job cùng account đang queued/running/submitted/cancel-requested, đếmqueued vào limit2 rồi đọc quota. Chỉ xét notebooks đã biết trong scope; server vẫn quyết định quota/slot cho session khác. Guard này không thay scientific code hoặc parameters đã khóa.
 
 17:12UTC: audit hết3trang aaj/118SC203 refs chỉ thấy K1long QUEUED; đây là latestversions, không phải mọi historicalsession. Audit lquang gặpHTTP429 khi đọc status; dừng audit rộng, không retry flood. Lưu failure riêng, không coi là scientific/code attempt. Chỉ poll8jobs đãbiết sau backoff; nguyên nhân queue vẫn chưa được xác minh.
+
+17:18UTC: a-projection-r1 bịserver reject `Maximum batch CPU session count of 5 reached.` trênlquang trướccompute. Năm method/comparator CPU đangRUNNING. Giữ rejection trongmanifest; chỉ đổiaccount/ref của projection inputless sangaajayagh vàcommit exactrun.py trướcsubmit. Khôngcancel/migrate job đangchạy;0scientificattempt. Giới hạnCPU5 là server-observed, không áp choGPU.

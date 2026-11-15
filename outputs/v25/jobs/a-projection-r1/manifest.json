@@ -1,6 +1,6 @@
 {
-  "account": "lquangnhtt",
-  "kernel_ref": "lquangnhtt/sc203-v25-a-projection-r1",
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v25-a-projection-r1",
   "code_commit": "96c8162d4a7da8bf3db16b07d73f1c6da4ee08ce",
   "inputs": [
     {
@@ -22,7 +22,7 @@
     "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
     "projection-fixture.json": "83f8dbe4615237561efbcae025712095f0462973b201e3ccb3d3bbbfc8bd3e03"
   },
-  "script_sha256": "9256b8da76fa793d729d8d7051838f2023ec4b7b3bcd04ea37001af1b7dd556a",
+  "script_sha256": "d25007c1966081c32e2c30823c95724c0def47326737f8405e4c47cdbfb32262",
   "outputs": [],
   "start_utc": null,
   "end_utc": null,
@@ -38,5 +38,23 @@
     "a-projection",
     "projection-tests.log"
   ],
-  "quality_numbers_read": 0
+  "quality_numbers_read": 0,
+  "submission_rejections": [
+    {
+      "account": "lquangnhtt",
+      "kernel_ref": "lquangnhtt/sc203-v25-a-projection-r1",
+      "script_sha256": "9256b8da76fa793d729d8d7051838f2023ec4b7b3bcd04ea37001af1b7dd556a",
+      "submission_commit": "151c4a712be472ac1ec0459c8a1cff80e8e8e237",
+      "start_utc": "2026-11-15T17:17:18.872298+00:00",
+      "failure_cause": {
+        "error": "Maximum batch CPU session count of 5 reached.",
+        "invalid_kernels": [],
+        "invalid_datasets": []
+      },
+      "version": 0,
+      "kernel_id": 0,
+      "classification": "platform_capacity_rejection_before_compute",
+      "scientific_attempts": 0
+    }
+  ]
 }

@@ -6,7 +6,7 @@ EXACT FP32; pinned CPU FP32; T8 NOT ADOPTED; official test description-only.
 K1 COMPLETE12sources/24clips/1200regions;3/3fixtures; H-aPASS,H-cmeanPASS khôngequivalence,H-b/dINCONCLUSIVE.
 K1 tail S_off−S_on PQ−.293108[−.468914,−.140247],ViSQOL−.165989[−.226885,−.112715].
 A pilot COMPLETE116; wall2208,000600901s; metadataSHAverified; registry3935rows.
-Handoff≤15dòng: a-projection-r1 PREPARED timing-only; commit exactpackage rồi submitCPU.
+Handoff≤15dòng: a-projection-r1 PREPARED trênaaj; lquangCPU5capacity rejection trướccompute đãlog; commit rồi submit.
 Projection COMPLETE→collect/import→prepare_a_sweep→commit toàn allocation→launch tuần tự với freshquota/≤2GPUactive/account.
 A62configs/budget32quota-h gồm pilot; chỉaaj/lquang đủ64inputs;6owner drop sau fixedretry, khôngretry.
 T5assets/K1long QUEUED; broadlquangauditHTTP429 đãdừng; chỉboundedknown-job polls.
