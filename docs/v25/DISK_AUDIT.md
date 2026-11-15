@@ -1,0 +1,32 @@
+# Kiểm kê dung lượng SC203
+
+## Phiên 2026-11-15T04:22:00.350133+00:00
+
+Đã kiểm `df -h /`: 96 GiB trống; 102948573184 bytes tại lúc ghi (>50 GB).
+`du -sk /Users/bao/Documents/ChatGPT/sc203`: 101142540 KiB = 103569960960 bytes. Đây là tổng root, không đồng nghĩa download; APFS có thể chia sẻ block.
+Phân rã worktree/outputs/.qa và SC203 Downloads đang được đo, bổ sung ngay khi xong. Không tải audio/model mới trên Mac.
+
+| Vùng | Phân loại | Quyết định |
+|---|---|---|
+| Code/docs/metadata nhỏ và git trong SC203 | KEEP | Giữ mọi thay đổi cũ, không stage cả cây. |
+| Audio/model/archive trong SC203 outputs và Downloads của SonicMaster | BACKUP-THEN-DELETE | Chỉ xóa khi remote size + SHA256 khớp. Chưa có đối chiếu mới. |
+| Dự án khác; ~/.kaggle; ~/.config/sc203; cache dùng chung; bằng chứng duy nhất | NEVER | Không đọc nội dung/xóa. |
+
+Số file xóa: **0**. Trần download 60 GB chưa xác minh lại; chặn download lớn đến khi phân loại xong. Chỉ nhận source/metadata nhỏ phục vụ orchestration.
+
+### Phân rã đã hoàn tất
+
+| Đường dẫn SC203 | KiB theo du | Phân loại |
+|---|---:|---|
+| worktree research-v5-panel | 50,205,180 | KEEP code, metadata; phân loại dữ liệu lớn trước xóa |
+| worktree outputs (nằm trong tổng trên) | 47,548,124 | BACKUP-THEN-DELETE khi đối chiếu remote hash |
+| worktree .qa (nằm trong tổng trên) | 2,568,260 | KEEP runtime orchestration; không dùng chạy model |
+| worktree sonicmaster-kaggle | 36,769,092 | KEEP bằng chứng chưa phân loại; cần tách download/generated |
+| worktree research-v4-rescope | 104,848 | KEEP |
+| root cleanup | 3,808,744 | KEEP hồ sơ/bằng chứng dọn cũ |
+| root v2 | 891,492 | KEEP, chứa git common dir |
+| Downloads/SonicMaster_SkipChunk_Study | 49,720 | KEEP nguồn F6 và 4 cặp audio có sẵn |
+| Downloads/run1400_handoff_light | 26,188 | KEEP nguồn tham chiếu |
+| Downloads/run1400_handoff_light.zip | 14,248 | BACKUP-THEN-DELETE sau hash remote |
+
+Tổng worktree đang làm + 3 mục Downloads trên = 51,502,424,064 bytes, dưới 60 GB ngay cả khi tính cả code. Tổng SC203 còn gồm worktree cũ 37.65 GB: chưa chứng minh tổng *download* toàn dự án <60 GB; vẫn khóa mọi download audio/model mới. Không suy root 103.57 GB là download. Tiếp tục phân loại ngoài đường găng nghiên cứu; 0 file bị xóa.
