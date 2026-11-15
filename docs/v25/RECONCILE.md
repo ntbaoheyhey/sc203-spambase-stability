@@ -16,11 +16,11 @@
 | T1 | DONE | learn/T1.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T2 | DONE | learn/T2.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T3 | DONE | learn/T3.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
-| T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; browser r3 ERROR offline pip; v25c cho phép một r4, fallback manual nếu r4 thất bại |
+| T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; r4 ERROR locator sau offline/audio checks; LISTENING_KIT.md + private dryrun ZIP; chờ R1 manual |
 | T5 | IN PROGRESS | DETECTOR_SYNTHETIC.md; r2 COMPLETE7/7unit+CLI PASS,1 registry row; full40C/40Cv và E1–E8 pending |
 | T6 | IN PROGRESS | T6_VOCAL_LABELS.md; 1000/1000 test sources hash-verified; 530/317/153 vocal/no_vocal/ambiguous; train pending |
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
-| T8 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| T8 | IN PROGRESS | learn/T8.md; H-T8; parity50 đóng gói, chưa đo |
 | K0 | IN PROGRESS | K0_PROVENANCE.md; 5600 headers/hash verified; 20 regeneration và Table1/~100-listening linkage còn thiếu |
 | K1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | A | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |

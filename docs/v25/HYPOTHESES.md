@@ -32,3 +32,7 @@ Quan sát đã đo: r1 6/7 tests PASS; drift slope5.485714 thay vì7.992008, nê
 
 ## H-K0r — fingerprint waveform của bộ5600 đã tìm thấy
 Quan sát:5600 header/hash đúng receipts, đều1320960frames PCM16; source code single-pass FP32. Dự đoán:20 item khóa độc lập metric ở `cohorts/k0_regeneration20.json`, EXACT tái tạo với settings/input PCM16/model revisions gốc có correlation>0.999 tại cả0–20 và20–30s từng item; OFFICIAL báo song song để phân biệt tail. Bác bỏ nếu EXACT không đạt một vùng/item; khi đó kiểm runtime/precision/input provenance, không tự gán là S_off. Cùng common raw support, không dùng pad làm metric; báo cả hai correlation chứ không chỉ winner. GPU tổng≤1h; chưa gửi regeneration. Kết quả chỉ áp dụng bộ5600 phát hiện, không chứng minh linkage với Thảo Anh/Table1/~100clip nghe.
+
+## H-T8 — evaluator batching (v25c, trước job)
+
+Quan sát: pinned scorer chạy từng item/crop trên CPU; preprocessing đã khóa. Cơ chế dự đoán: batching chỉ đổi thứ tự số học, không đổi định nghĩa. Trên50train T0 EXACT đầu, dự đoán max|ΔMel| và max|ΔKL×1000|≤1e-6, max|ΔPQ|≤1e-4, mincos(CLAP)≥.9999; ViSQOL cùng binary sai số≤1e-6. Bác bỏ nếu bất kỳ item vượt; không đổi threshold sau xem kết quả. Test: singleton pinned CPU đối chiếu batched CPU/GPU, timing riêng. Cost cap1T4-h; trạng thái PREREGISTERED, chưa có kết quả.
