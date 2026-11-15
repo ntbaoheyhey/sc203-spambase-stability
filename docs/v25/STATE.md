@@ -1,7 +1,7 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T04:25:13.578953+00:00
-Trạng thái: HARD_STOP_SCOPE
-Dừng theo REQUEST.md §3: inventory đã giữ nhầm metadata dự án ngoài SC203; xem BLOCKED.md.
+Cập nhật UTC: 2026-11-15T05:21:19.128214+00:00
+Trạng thái: IN_PROGRESS
+Resume người dùng 2026-11-15; quy tắc scope đã làm rõ trong REQUEST.md §3.
 Không mở nội dung dataset ngoài SC203; không truy cập thư mục ZAIC; không dùng tài khoản ngoài tám tên.
 Bộ lọc đã siết, inventory đã loại mục ngoài phạm vi; chưa chạy lại truy vấn.
 Nhánh: research-v5-panel; S1 supersede v24 commit 2264b01fb2; S1–S3/WP2/source push cb2168611c.
@@ -16,7 +16,7 @@ Job v25 đã gửi: 0. Inference/scoring/test số v25 đã chạy: 0.
 L0: đọc một phần source/paper; sáu tài liệu chưa viết xong. Không DONE.
 T0: source có, EXACT/OFFICIAL/APPROX chưa kiểm định.
 K0: inventory có; chưa gắn bộ run7000 nào với Table 1 hoặc ~100 clip nghe.
-Chờ lệnh tiếp tục sau hard stop; bước tiếp L0 + T0 + K0, không làm lại phần DONE.
+Ưu tiên: inventory 8 tài khoản → T0 GPU trong giờ đầu → viết L0 khi job chạy → K0 → T6 → T1–T3 → K1.
 Tái dùng Phase R, fgd-dev, run1400; không train/tune restoration; FGD/DFT/F0/F1 FROZEN.
 R1/R2/R3; giả định 30 phút/người/ngày; kit chưa phát, chưa cần nhãn.
 CSV sau này: /Users/bao/Documents/ChatGPT/sc203/labels_v24/v25/.

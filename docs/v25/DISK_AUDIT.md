@@ -30,3 +30,7 @@ Số file xóa: **0**. Trần download 60 GB chưa xác minh lại; chặn downl
 | Downloads/run1400_handoff_light.zip | 14,248 | BACKUP-THEN-DELETE sau hash remote |
 
 Tổng worktree đang làm + 3 mục Downloads trên = 51,502,424,064 bytes, dưới 60 GB ngay cả khi tính cả code. Tổng SC203 còn gồm worktree cũ 37.65 GB: chưa chứng minh tổng *download* toàn dự án <60 GB; vẫn khóa mọi download audio/model mới. Không suy root 103.57 GB là download. Tiếp tục phân loại ngoài đường găng nghiên cứu; 0 file bị xóa.
+
+## Resume 2026-11-15T05:21:19.128214+00:00
+
+`df -h /`: 115 GiB trống; 123303874560 bytes. Đang đo lại đúng các vùng SC203; kế thừa phân loại KEEP / BACKUP-THEN-DELETE / NEVER ở trên. Không xóa file; không tải audio/model mới trên Mac.

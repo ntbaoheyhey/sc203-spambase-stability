@@ -96,7 +96,9 @@ Reading: flags 1 and 2 change nothing numerically (A0 = A1); flag 5 is the big c
 9. Humans listen; you never claim anything "sounds" better or worse. You may say a detector fires, a metric changes, or listeners reported X.
 
 ### Hard stops (end the session and report)
-Any new STOP file; free disk < 50 GB after cleanup; any non-SC203 account/project; anything that would publish data/results, make a dataset public, open an issue/PR on any repo other than ours, merge a PR, or send messages outside the repo (this includes reporting the SkipChunk bug upstream: that is Bảo's decision); deleting evidence without verified backup.
+Any new STOP file; free disk < 50 GB after cleanup; USING a non-SC203 account, or opening/downloading/modifying/running anything belonging to another project; anything that would publish data/results, make a dataset public, open an issue/PR on any repo other than ours, merge a PR, or send messages outside the repo (this includes reporting the SkipChunk bug upstream: that is Bảo's decision); deleting evidence without verified backup.
+
+**Scope clarification — user resume 2026-11-15:** Seeing a non-SC203 name while listing the 8 group accounts is NOT a hard stop. Drop the record, never open it, log one line, and continue. Never delete or touch those foreign resources on Kaggle. Hard stop applies to USING a non-SC203 account or opening/downloading/modifying/running another project’s resources.
 
 ### Forbidden in v25
 Training or tuning any restoration method; new FGD/DFT/F0/F1 work; choosing anything from official-test numbers; printing/committing tokens.

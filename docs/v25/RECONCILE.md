@@ -34,4 +34,4 @@
 
 Các mốc 14–22/11 trong REQUEST.md §6 ánh xạ đầy đủ vào bảng này. DONE của v24 WP0/WP1 và kết quả cũ được kế thừa, không tính lại.
 
-Phiên dừng HARD_STOP_SCOPE; BLOCKED.md. L0 đã đọc một phần nhưng chưa có tài liệu hoàn chỉnh; T0/K0 chưa có phép đo. 0 job v25 gửi.
+HARD_STOP_SCOPE đã resolved by user resume 2026-11-15; BLOCKED.md. L0 đã đọc một phần nhưng chưa có tài liệu hoàn chỉnh; T0/K0 chưa có phép đo. 0 job v25 gửi.
