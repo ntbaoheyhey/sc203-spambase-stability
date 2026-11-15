@@ -27,3 +27,7 @@ UNRESOLVED: chưa có danh sách item/version/hash hoặc log phát nghe nối t
 Chưa xác định code/output đầu vào Table 1. Các giá trị v1 trong REQUEST là kết quả kế thừa, không tính lại. Điều kiện regenerate 5.600 chưa kích hoạt: cần xác nhận S_off và đo 200 cặp bằng pinned evaluator trước. Chưa tuyên bố pipeline nào gần số paper hơn.
 
 Bước tiếp: lấy metadata/version của các run7000 còn lại và scorer/report inputs; scan headers trên Kaggle; khóa 20 random items trước so. Trong lúc chờ T0 scoring, tiếp tục T6 đã chuẩn bị để mở đường cohort train và taxonomy. K0 chưa DONE.
+
+## Kiểm bổ sung 15/11
+
+Đã đọc code của 16 production shards trên 4 owners, tổng 5.586 item (3 owner×1.400 + tietietie 1.386). Tất cả source hiện tại đều một inference_flow FP32, expected frames 1.320.960. Bốn CPU header/hash scan riêng tư đã gửi; chưa dùng số expected làm kết quả header. Còn 14 benchmark items để đối chiếu 5.600. Source rút gọn chỉ bỏ literal cases trùng, giữ hash source đầy đủ + config trong provenance/k0/production. Chưa nối scorer/report Table 1. Drive search SonicMaster/SC203 chỉ tìm audit cleanup/course, không phải báo cáo; listing ngoài phạm vi bị bỏ, không mở.
