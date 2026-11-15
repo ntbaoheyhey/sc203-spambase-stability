@@ -17,7 +17,7 @@ Download audio/model trên Mac tiếp tục khóa; tổng download cũ toàn d�
 Job v25: 1 COMPLETE; registry 468 rows; audio only on private Kaggle.
 L0: DONE, six files pushed; 21 literature sources, six case studies, 12 initial ideas; R3 examples pending.
 T0: EXACT 2.755072 s/item; APPROX 0.926122 s/item, 200/mode on 2xT4; not full T0 DONE.
-K0: inventory có; chưa gắn bộ run7000 nào với Table 1 hoặc ~100 clip nghe.
+K0: K0_PROVENANCE.md có source/settings của ba bộ; chưa nối tới Table 1/~100 clip nghe.
 Ưu tiên: inventory 8 tài khoản → T0 GPU trong giờ đầu → viết L0 khi job chạy → K0 → T6 → T1–T3 → K1.
 Tái dùng Phase R, fgd-dev, run1400; không train/tune restoration; FGD/DFT/F0/F1 FROZEN.
 R1/R2/R3; giả định 30 phút/người/ngày; kit chưa phát, chưa cần nhãn.

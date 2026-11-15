@@ -1,0 +1,29 @@
+# K0 — truy nguyên các bộ output
+
+Trạng thái 15/11/2026: **IN PROGRESS, chưa gán được bộ của Thảo Anh với Table 1**. Learn note: `learn/K0.md`. Không dùng kết quả test để chọn phương pháp.
+
+## 1. Những đường chạy đã xác định
+
+| Bộ có bằng chứng | Code/settings thực tế | Phạm vi | Điều chưa chứng minh |
+|---|---|---|---|
+| `aajayagh/sonicmaster-7000-auto-s15` | `auto_s15.py:85–91`: một `inference_flow`, Euler 10, seed 0, CFG 1, FP32, latent mode, prompt của case, clamp PCM16; expected output 1.320.960 frames | shard 15 của bộ run7000 có plan hash trong `production_lock` | Không suy đây chính là 5.600 file Thảo Anh dùng chỉ vì tên 7000. Cần liên kết scorer/report. |
+| `lquangnhtt/sonicboost-v2` | source `sonicboost-v2.py:13–24`, `run_config.json`: persistent, hai GPU, skip=False, VAE FP16 + AMP/T5 FP32, trim=True; Euler 10/CFG1/seed0 | 64/64 manifest là train; 64/64 log có 2 chunks; 64 file saved | Đây là benchmark 64, không phải run7000. |
+| `lquangnhtt/sonic-boost-speed` | source + logs: 1 chunk; manifest mixed splits, SAVE_EVERY=25 | 3.264 items gồm 3.068 train, 63 val, 133 test | Không được gọi đây là 7.000 test. Chỉ một phần audio được save. |
+| `tietietie/evaluation-boost` | `sonic_safe_eval/evaluation_config.json`: 64 rows, SR22050/FFT2048/H512/M128; FAD_results=0 | scorer đọc `tietietie/boost-v4`; cảnh báo FAD_VGGish khác CLAP | Không phải pinned evaluator/Table 1, không so số trực tiếp. |
+| `tietietie/boost-v4` | current source giống custom two-chunk half/AMP/trim | output listing hiện 0 | Không suy chưa từng chạy; cần phiên bản được scorer tham chiếu. |
+
+Nguồn lưu: `outputs/v24/run7000_discovery/auto_s15.{py,json}`; `outputs/v25/provenance/k0/<account>/*`; bản đếm và hash: `source_summary.json`. Các source đã loại notebook output và che credential trước lưu. Không download waveform về Mac.
+
+## 2. Fingerprint waveform
+
+Chưa thực hiện scan frame counts toàn 5.600 hoặc regenerate 20 cặp K0. Chỉ đọc assertion `expected_output_frames=1320960` trong source không thay cho kiểm header. 1.323.000 frames không phân biệt padded single với trimmed two-chunk; phải so correlation riêng 0–20/20–30 s theo learn note.
+
+## 3. Khoảng 100 clip từng nghe
+
+UNRESOLVED: chưa có danh sách item/version/hash hoặc log phát nghe nối tới một bộ output. Không quy lời người nghe cho S_off/S_on chỉ từ sự tồn tại của notebook. Thông tin người dùng báo vẫn là provenance cần xác nhận, không bị thay bằng suy đoán mới.
+
+## 4. Table 1 và Reproduction v2
+
+Chưa xác định code/output đầu vào Table 1. Các giá trị v1 trong REQUEST là kết quả kế thừa, không tính lại. Điều kiện regenerate 5.600 chưa kích hoạt: cần xác nhận S_off và đo 200 cặp bằng pinned evaluator trước. Chưa tuyên bố pipeline nào gần số paper hơn.
+
+Bước tiếp: lấy metadata/version của các run7000 còn lại và scorer/report inputs; scan headers trên Kaggle; khóa 20 random items trước so. Trong lúc chờ T0 scoring, tiếp tục T6 đã chuẩn bị để mở đường cohort train và taxonomy. K0 chưa DONE.
