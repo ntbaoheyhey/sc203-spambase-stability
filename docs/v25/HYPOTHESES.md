@@ -67,3 +67,6 @@ H-T8FAD r2:PASS16/16, maxabsdiff0; chỉ recipe CPU, không thay verdict parity5
 H-K1long(proxy): ghép3variant cùngsource làm input90s tạo5chunks; stitch official có seam drift hình học tăng2040samples mỗi phép nối, còn position-correct OLA giữ start20s. Falsifier: độ lệch lag so S_fix không tăng theo seam hoặc không có peak ở mức dự đoán; giữ mọi peak và không diễn giải splice30/60s.4nguồn2vocal/2no_vocal khóa metadata trước chạy; không phải audio90s tự nhiên; budget≤0.5T4-h.
 
 H-Aidentity: FLOAT WAV được xuất lại có PEAK timestamp khác nhưng sample PCM y hệt. Probe4 roundtrips từ stage gốc +128canonical hashes trên CPU. Bác bỏ nếu bất kỳ PCM khác hoặc header không giải thích khác biệt file; không bỏ check input chỉ để chạy tiếp.0GPU.
+
+Kết quả H-K0r (15/11): PASS20/20items,40/40regions EXACT>.999; OFFICIAL20/40 chỉ vùng đầu. Minimum EXACT0.9999999781076836. Bằng chứng bốn k0-regenerate-*-r1 COMPLETE; linkage report/listened set vẫn UNRESOLVED.
+H-Aidentity r1: code failure trước roundtrip vì /kaggle/temp không tồn tại; chưa có verdict. R2 giữ nguyên fixture/threshold, dùng thư mục output đã tạo.

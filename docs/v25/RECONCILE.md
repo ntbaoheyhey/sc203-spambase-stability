@@ -21,7 +21,7 @@
 | T6 | DONE | T6_VOCAL_LABELS.md; 1000test +198train hash-verified; train119/57/22vocal/no_vocal/ambiguous; K1 cohort12 và A64 đã khóa |
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
 | T8 | IN PROGRESS | learn/T8.md; H-T8; parity50 QUEUED; chưa kết quả, pinned vẫn mặc định |
-| K0 | IN PROGRESS | K0_PROVENANCE.md; 5600 headers/hash verified; 9/20 regeneration COMPLETE,EXACT18/18regions>.999;11items QUEUED;Table1/~100-listening UNRESOLVED |
+| K0 | DONE | K0_PROVENANCE.md: 20/20items,40/40regions EXACT>.999; 5600headers/scorer hashes; Table1/listened set UNRESOLVED theo closure v25d |
 | K1 | IN PROGRESS | learn/K1.md + H-K1a–d; k1_train12.json khóa12nguồn/24items; stage COMPLETE/hash;inference4arms QUEUED;scoring/kit code đã viết;metadata23500train xác nhận0source có90s |
 | A | IN PROGRESS | learn/A.md;H-A1–7;cohort64 khóa32/32 cân bằng5groups;CPU stage64 COMPLETE/hash;owner-local staging để chia8accounts;pilot4×29 chưa chạy;sweep chưa chạy |
 | W1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |

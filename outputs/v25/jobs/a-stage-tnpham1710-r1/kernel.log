@@ -1,0 +1,27 @@
+[{"stream_name":"stdout","time":36.62093838,"data":"STAGED_MODEL sonicmaster model.safetensors\n"}
+,{"stream_name":"stdout","time":36.653510182,"data":"STAGED_MODEL text config.json\n"}
+,{"stream_name":"stdout","time":67.805504324,"data":"STAGED_MODEL text model.safetensors\n"}
+,{"stream_name":"stdout","time":67.833807094,"data":"STAGED_MODEL text special_tokens_map.json\n"}
+,{"stream_name":"stdout","time":67.879672721,"data":"STAGED_MODEL text spiece.model\n"}
+,{"stream_name":"stdout","time":67.950199613,"data":"STAGED_MODEL text tokenizer.json\n"}
+,{"stream_name":"stdout","time":67.978795127,"data":"STAGED_MODEL text tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":68.01079395,"data":"STAGED_MODEL vae vae/config.json\n"}
+,{"stream_name":"stdout","time":74.275757976,"data":"STAGED_MODEL vae vae/diffusion_pytorch_model.safetensors\n"}
+,{"stream_name":"stdout","time":77.410744014,"data":"{\"status\": \"COMPLETE_K0_STAGING\", \"n_items\": 0, \"cohort_sha256\": \"951fc4b1f05f3fa224c81d2ce1d1dfb31852ac7a59c9ae86c7eb46374da39ac0\", \"wall_s\": 75.571766158, \"gpu_h\": 0}\n"}
+,{"stream_name":"stdout","time":82.546352252,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1568151_deg2\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stdout","time":84.642731473,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1568151_deg2\", \"phase\": \"metadata\", \"request_attempt\": 2, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stderr","time":106.620380457,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":106.621059427,"data":"  File \"/kaggle/src/script.py\", line 9, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":106.621079593,"data":"    from a_stage_worker import main; main(b['spec'])\n"}
+,{"stream_name":"stderr","time":106.621086543,"data":"                                     ~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":106.621092399,"data":"  File \"/kaggle/working/a_stage_worker.py\", line 46, in main\n"}
+,{"stream_name":"stderr","time":106.621098907,"data":"    assert sha(path)==item[role+'_sha256'],'Owner-local waveform differs from locked source'\n"}
+,{"stream_name":"stderr","time":106.621104278,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":106.62110937,"data":"AssertionError: Owner-local waveform differs from locked source\n"}
+,{"stream_name":"stderr","time":109.566247487,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":109.566343068,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":110.048454424,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":110.048482369,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":112.542680684,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":113.978187132,"data":"[NbConvertApp] Writing 308895 bytes to __results__.html\n"}
+]

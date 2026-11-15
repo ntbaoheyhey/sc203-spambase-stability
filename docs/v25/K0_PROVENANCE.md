@@ -1,6 +1,6 @@
 # K0 — truy nguyên các bộ output
 
-Trạng thái 15/11/2026: **IN PROGRESS, chưa gán được bộ của Thảo Anh với Table 1**. Learn note: `learn/K0.md`. Không dùng kết quả test để chọn phương pháp.
+Trạng thái 15/11/2026: **DONE theo quy tắc đóng v25d; scorer→Table 1 và bộ khoảng 100 clip từng nghe vẫn UNRESOLVED**. Learn note: `learn/K0.md`. Không dùng kết quả test để chọn phương pháp.
 
 ## 1. Những đường chạy đã xác định
 
@@ -67,3 +67,20 @@ Bổ sung tìm report15/11: Drive query `"SonicMaster"` chỉ trả report.md (0
 CPU k0-table-link-r1 đã hoàn tất,0.035374s,0GPU, không gọi metric mới. S: Mel-SSIM0.608606915 trên5586items (làm tròn.609), KL×1000=0.894339459/5586, PQ7.707865925/5600. Clip attribute0.187645008/928; đây không phải mặc nhiên clip-only mean của báo cáo. PQ có1duplicate lệch9.536743e−7 ở1336712_deg7 giữa shard03 và pilot; đã giữ cả hai provenance, pooled không được coi là exact report aggregate. Không có FAD aggregate/full embeddings trong52bảng nhỏ, không lấy mean FAD theo shard.
 
 Scorer→Table1: **UNRESOLVED**, đóng nhánh tìm kiếm theo timebox đã dùng qua các phiên. Đã thử Drive Week02/SonicMaster/SC2037000, tên report ở SC203, đọc52source và bảng nhỏ, so số Table1; chưa có report ID/version/hash nối aggregate. Các số7000 có thể bao gồm1400đầu và14benchmark; trùng SSIM làm tròn không đủ chứng minh. Bằng chứng: outputs/v25/jobs/k0-table-link-r1/collected/table-link/result.json. Regeneration K0 vẫn9/20, còn11QUEUED; chưa chốt kết luận20/20.
+
+## Kết luận sau regeneration20 — 15/11/2026
+
+Đã thu và kiểm SHA256 kết quả của cả bốn owner; mẫu khóa trước test giữ nguyên. Các summary được tính trên Kaggle; Mac chỉ đọc bảng và kiểm hash. Mục này supersede trạng thái chờ ở các đoạn lịch sử phía trên.
+
+| Owner | Items | EXACT regions > .999 | EXACT min correlation | OFFICIAL regions > .999 | OFFICIAL min correlation |
+|---|---:|---:|---:|---:|---:|
+| aajayagh | 4 | 8/8 | 0.9999999982071616 | 4/8 | 0.432895541828232 |
+| lquangnhtt | 4 | 8/8 | 0.9999999781076836 | 4/8 | 0.4308915004809715 |
+| mnhcutephoomaique | 5 | 10/10 | 0.9999999959790162 | 5/10 | 0.5744836512931414 |
+| tietietie | 7 | 14/14 | 0.9999999963680712 | 7/14 | 0.4445291138871907 |
+
+Mỗi item có hai vùng 0–20 s và 20–30 s. EXACT khớp cả hai ở 20/20 items; OFFICIAL chỉ khớp vùng đầu. Kết hợp source single-pass, 5.600 header/hash và liên kết scorer, H-K0r PASS cho bộ 5.600 đã truy nguyên.
+
+Kết luận theo quy tắc v25d: “the 5,600 run7000 outputs are single-pass S_on; Table 1 is not affected by the redundant chunk; Reproduction v2 not needed”. Phạm vi chứng minh của câu về Table 1 là bộ 5.600 đầu vào scorer đã nhận diện, cùng run1400 S_on kế thừa. Bản báo cáo Table 1 cụ thể vẫn chưa có ID/version/hash nối tới aggregate; không coi liên kết này đã xác minh. Không kích hoạt tái sinh 5.600 hay scoring200 vì điều kiện bộ gốc S_off không xảy ra. Không suy pipeline của khoảng 100 clip từng nghe từ kết quả này.
+
+Bằng chứng: outputs/v25/jobs/k0-regenerate-<owner>-r1/collected/k0-regeneration/ và manifest tương ứng; correlations.csv giữ từng vùng. Registry đã nhập thêm22 rows của hai job cuối, tổng1867. Không chạy lại mục DONE; không gửi bug upstream.

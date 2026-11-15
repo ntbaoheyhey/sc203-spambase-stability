@@ -34,7 +34,7 @@ def main(spec):
             pcm=hashlib.sha256(np.asarray(wave,dtype='<f4').tobytes(order='C')).hexdigest()
             row[role+'_pcm_sha256']=pcm
             if len(rows)<2:
-                with tempfile.TemporaryDirectory(dir='/kaggle/temp') as d:
+                with tempfile.TemporaryDirectory(dir=out) as d:
                     target=Path(d)/'roundtrip.wav';sf.write(target,wave,sr,subtype='FLOAT')
                     decoded,_=sf.read(target,dtype='float32',always_2d=True)
                     result=dict(item_id=item['id'],role=role,original_sha256=sha(path),roundtrip_sha256=sha(target),

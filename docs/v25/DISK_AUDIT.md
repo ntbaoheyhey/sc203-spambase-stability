@@ -84,3 +84,6 @@ Số đo resume: research-v5-panel 50,211,296 KiB; sonicmaster-kaggle 36,769,092
 ## Tiếp tục v25d — 2026-11-15T12:09:29.590059+00:00
 
 Đã kiểm: 142466338816bytes trống; SC203 root101239528KiB, SonicMaster_SkipChunk_Study49720KiB. KEEP code/docs/metadata; BACKUP-THEN-DELETE audio/model chỉ sau remote size+hash; NEVER token/dự án khác/bằng chứng duy nhất. Không xóa, không tải audio/model; download lớn vẫn khóa vì tổng download cũ chưa chứng minh<60GB. 29 log/snapshot cũ chuyển nguyên vẹn có SHA sang .qa/v25_unreviewed_20261115T120814Z;5file legacy science giữ nguyên. Không root STOP; pull --ff-only up-to-date.
+
+## Tiếp tục sau bàn giao 15/11/2026
+Không root STOP; pull --ff-only up-to-date tại62741cbaf0. df:131285652KiB available; SC203101251340KiB. KEEP evidence/source và năm legacy science changes; chưa có backup đủ để xóa.0file xóa,0audio/model tải về Mac; các download lớn vẫn khóa vì chưa chứng minh tổng cũ<60GB. Không truy cập dự án ngoài SC203.

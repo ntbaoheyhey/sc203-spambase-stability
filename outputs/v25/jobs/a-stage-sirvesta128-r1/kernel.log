@@ -1,0 +1,100 @@
+[{"stream_name":"stdout","time":33.463697086,"data":"STAGED_MODEL sonicmaster model.safetensors\n"}
+,{"stream_name":"stdout","time":33.563026668,"data":"STAGED_MODEL text config.json\n"}
+,{"stream_name":"stdout","time":61.697964899,"data":"STAGED_MODEL text model.safetensors\n"}
+,{"stream_name":"stdout","time":61.773935773,"data":"STAGED_MODEL text special_tokens_map.json\n"}
+,{"stream_name":"stdout","time":61.859669839,"data":"STAGED_MODEL text spiece.model\n"}
+,{"stream_name":"stdout","time":61.958841196,"data":"STAGED_MODEL text tokenizer.json\n"}
+,{"stream_name":"stdout","time":62.017508478,"data":"STAGED_MODEL text tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":62.141855635,"data":"STAGED_MODEL vae vae/config.json\n"}
+,{"stream_name":"stdout","time":67.99858171,"data":"STAGED_MODEL vae vae/diffusion_pytorch_model.safetensors\n"}
+,{"stream_name":"stderr","time":170.491560587,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":170.49358043,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/connection.py\", line 239, in _new_conn\n"}
+,{"stream_name":"stderr","time":170.493610771,"data":"    sock = connection.create_connection(\n"}
+,{"stream_name":"stderr","time":170.493616502,"data":"        (self._dns_host, self.port),\n"}
+,{"stream_name":"stderr","time":170.493620949,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":170.493626117,"data":"        socket_options=self.socket_options,\n"}
+,{"stream_name":"stderr","time":170.493630728,"data":"    )\n"}
+,{"stream_name":"stderr","time":170.493635073,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/util/connection.py\", line 60, in create_connection\n"}
+,{"stream_name":"stderr","time":170.493639944,"data":"    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):\n"}
+,{"stream_name":"stderr","time":170.493644886,"data":"               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":170.493649701,"data":"  File \"/usr/lib/python3.13/socket.py\", line 983, in getaddrinfo\n"}
+,{"stream_name":"stderr","time":170.493654928,"data":"    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\n"}
+,{"stream_name":"stderr","time":170.493659665,"data":"               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":170.493664632,"data":"socket.gaierror: [Errno -3] Temporary failure in name resolution\n"}
+,{"stream_name":"stderr","time":170.493715703,"data":"\n"}
+,{"stream_name":"stderr","time":170.493722005,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":170.493726846,"data":"\n"}
+,{"stream_name":"stderr","time":170.49373147,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":170.494820223,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py\", line 793, in urlopen\n"}
+,{"stream_name":"stderr","time":170.494844297,"data":"    response = self._make_request(\n"}
+,{"stream_name":"stderr","time":170.49484979,"data":"        conn,\n"}
+,{"stream_name":"stderr","time":170.494854274,"data":"    ...\u003c10 lines\u003e...\n"}
+,{"stream_name":"stderr","time":170.494859443,"data":"        **response_kw,\n"}
+,{"stream_name":"stderr","time":170.494864166,"data":"    )\n"}
+,{"stream_name":"stderr","time":170.494868858,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py\", line 494, in _make_request\n"}
+,{"stream_name":"stderr","time":170.494874263,"data":"    raise new_e\n"}
+,{"stream_name":"stderr","time":170.494878931,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py\", line 470, in _make_request\n"}
+,{"stream_name":"stderr","time":170.494904,"data":"    self._validate_conn(conn)\n"}
+,{"stream_name":"stderr","time":170.494908276,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stderr","time":170.494912036,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py\", line 1125, in _validate_conn\n"}
+,{"stream_name":"stderr","time":170.494916165,"data":"    conn.connect()\n"}
+,{"stream_name":"stderr","time":170.494919683,"data":"    ~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":170.494923332,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/connection.py\", line 827, in connect\n"}
+,{"stream_name":"stderr","time":170.494927318,"data":"    self.sock = sock = self._new_conn()\n"}
+,{"stream_name":"stderr","time":170.49493102,"data":"                       ~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":170.49493478,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/connection.py\", line 246, in _new_conn\n"}
+,{"stream_name":"stderr","time":170.494938458,"data":"    raise NameResolutionError(self.host, self, e) from e\n"}
+,{"stream_name":"stderr","time":170.494942298,"data":"urllib3.exceptions.NameResolutionError: HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno -3] Temporary failure in name resolution)\n"}
+,{"stream_name":"stderr","time":170.494948004,"data":"\n"}
+,{"stream_name":"stderr","time":170.494951442,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":170.494955896,"data":"\n"}
+,{"stream_name":"stderr","time":170.494959434,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":170.495532388,"data":"  File \"/usr/local/lib/python3.13/dist-packages/requests/adapters.py\", line 696, in send\n"}
+,{"stream_name":"stderr","time":170.495551208,"data":"    resp = conn.urlopen(\n"}
+,{"stream_name":"stderr","time":170.495555798,"data":"        method=request.method,\n"}
+,{"stream_name":"stderr","time":170.495559368,"data":"    ...\u003c9 lines\u003e...\n"}
+,{"stream_name":"stderr","time":170.49556351,"data":"        chunked=chunked,\n"}
+,{"stream_name":"stderr","time":170.495567161,"data":"    )\n"}
+,{"stream_name":"stderr","time":170.49557068,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/connectionpool.py\", line 847, in urlopen\n"}
+,{"stream_name":"stderr","time":170.495574752,"data":"    retries = retries.increment(\n"}
+,{"stream_name":"stderr","time":170.495578503,"data":"        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]\n"}
+,{"stream_name":"stderr","time":170.495582345,"data":"    )\n"}
+,{"stream_name":"stderr","time":170.495585881,"data":"  File \"/usr/local/lib/python3.13/dist-packages/urllib3/util/retry.py\", line 555, in increment\n"}
+,{"stream_name":"stderr","time":170.495589773,"data":"    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]\n"}
+,{"stream_name":"stderr","time":170.495593637,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":170.49559839,"data":"urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='files.pythonhosted.org', port=443): Max retries exceeded with url: /packages/71/d3/c16c3b3cf7655a67db1144da94b021c200ac1303f82428f2beef6c2e72bb/transformers-4.57.1-py3-none-any.whl (Caused by NameResolutionError(\"HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno -3] Temporary failure in name resolution)\"))\n"}
+,{"stream_name":"stderr","time":170.495604162,"data":"\n"}
+,{"stream_name":"stderr","time":170.495617749,"data":"During handling of the above exception, another exception occurred:\n"}
+,{"stream_name":"stderr","time":170.495622099,"data":"\n"}
+,{"stream_name":"stderr","time":170.495625575,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":170.496943408,"data":"  File \"/kaggle/src/script.py\", line 9, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":170.496962473,"data":"    from a_stage_worker import main; main(b['spec'])\n"}
+,{"stream_name":"stderr","time":170.496967017,"data":"                                     ~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":170.496970947,"data":"  File \"/kaggle/working/a_stage_worker.py\", line 16, in main\n"}
+,{"stream_name":"stderr","time":170.496975222,"data":"    stage(dict(spec['runtime'],items=[],provenance={},cohort_sha256=spec['cohort_sha256']))\n"}
+,{"stream_name":"stderr","time":170.496979325,"data":"    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":170.496982971,"data":"  File \"/kaggle/working/k0_regeneration_worker.py\", line 61, in stage\n"}
+,{"stream_name":"stderr","time":170.49698635,"data":"    fetch(wheel['url'],out/'wheels'/wheel['filename'],wheel['sha256'],wheel['size'])\n"}
+,{"stream_name":"stderr","time":170.496990044,"data":"    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":170.496994322,"data":"  File \"/kaggle/working/k0_regeneration_worker.py\", line 30, in fetch\n"}
+,{"stream_name":"stderr","time":170.496998137,"data":"    with requests.get(url,stream=True,timeout=(30,120)) as response:\n"}
+,{"stream_name":"stderr","time":170.497002012,"data":"         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":170.497005923,"data":"  File \"/usr/local/lib/python3.13/dist-packages/requests/api.py\", line 87, in get\n"}
+,{"stream_name":"stderr","time":170.497010237,"data":"    return request(\"get\", url, params=params, **kwargs)\n"}
+,{"stream_name":"stderr","time":170.49701472,"data":"  File \"/usr/local/lib/python3.13/dist-packages/requests/api.py\", line 71, in request\n"}
+,{"stream_name":"stderr","time":170.497019078,"data":"    return session.request(method=method, url=url, **kwargs)\n"}
+,{"stream_name":"stderr","time":170.497023076,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":170.497026705,"data":"  File \"/usr/local/lib/python3.13/dist-packages/requests/sessions.py\", line 651, in request\n"}
+,{"stream_name":"stderr","time":170.497030831,"data":"    resp = self.send(prep, **send_kwargs)\n"}
+,{"stream_name":"stderr","time":170.497034322,"data":"  File \"/usr/local/lib/python3.13/dist-packages/requests/sessions.py\", line 784, in send\n"}
+,{"stream_name":"stderr","time":170.497038414,"data":"    r = adapter.send(request, **kwargs)\n"}
+,{"stream_name":"stderr","time":170.497042136,"data":"  File \"/usr/local/lib/python3.13/dist-packages/requests/adapters.py\", line 729, in send\n"}
+,{"stream_name":"stderr","time":170.497046295,"data":"    raise ConnectionError(e, request=request)\n"}
+,{"stream_name":"stderr","time":170.497050144,"data":"requests.exceptions.ConnectionError: HTTPSConnectionPool(host='files.pythonhosted.org', port=443): Max retries exceeded with url: /packages/71/d3/c16c3b3cf7655a67db1144da94b021c200ac1303f82428f2beef6c2e72bb/transformers-4.57.1-py3-none-any.whl (Caused by NameResolutionError(\"HTTPSConnection(host='files.pythonhosted.org', port=443): Failed to resolve 'files.pythonhosted.org' ([Errno -3] Temporary failure in name resolution)\"))\n"}
+,{"stream_name":"stderr","time":173.82750304,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":173.827560989,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":174.382810463,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":174.382840124,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":176.923551738,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":178.388924228,"data":"[NbConvertApp] Writing 308895 bytes to __results__.html\n"}
+]
