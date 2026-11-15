@@ -15,17 +15,17 @@ K1 long proxy SUBMISSION_REJECTED: lquang đạt2GPU sessions; chưa compute; ch
 Long proxy nối3degradation cùng30s; loại splice30/60s khỏi seam interpretation.
 A stage gốc64/128PCM identities DONE; giữ62configs và budget32Kaggle quota-hours gồm pilot.
 A pilot4×29 EXACT QUEUED; chưa runtime/projection/quality; không submit lại.
-A r4 aaj/sir/tiet RUNNING; mnh ERROR HF502 sau5requests→DROP owner, không retry.
-A tnpham20/vienta31/cement31 checkpoints PRIVATE_VERIFIED; ba r4 packages hoàn tất, chờ submit.
+A r4 aaj/tiet RUNNING; sir ERROR đang đọc log; mnh HF502→DROP owner, không retry.
+A tnpham20/vienta31/cement31 checkpoints PRIVATE_VERIFIED; ba r4 SUBMITTED/private verified.
 W1 sample192sources/12cells×16+16repeats DONE; sampleSHAfb708e2b….
 W1 audio COMPLETE192 C/X/V/Cv/S; S EXACT; V/CvFP32;1473.768s;576registry rows imported.
 W1 metadata7files SHA verified; audio ởKaggle;16repeats sẽ rerun scoring độc lập.
 T5 wheels10 COMPLETE/private; assetsr2 QUEUED offline, không submit lại.
 Machine assets COMPLETE24files/3wheels; owner machine-wheels PRIVATE_VERIFIED.
-Machine listening learn18sources/protocol locked; pilot implementation draft; chưa ear validated.
-Fix duplicate identical wheel mounts trước pilot; T5assets là dependency.
+Machine listening learn/protocol locked; ear/calibration code và8fixtures hoàn chỉnh, chưa chạy; chưa ear validated.
+Đã sửa duplicate wheel mounts theoSHA; machine pilot chờT5assets; calibrationCPU fixture job ready.
 Expanded battery/W2 chưa chạy; cần machine pilot/fullTRAIN gates và independent agreement.
-T8 CPUreference COMPLETE50=48reuse+2new,169.686sCPU;2rows imported; batchCPU cap7200s package complete.
+T8 CPUreference COMPLETE50=48reuse+2new,169.686sCPU;2rows imported; batchCPU cap7200s SUBMITTED.
 T8 effort≤1h từ~14:41Z; pinned evaluator mặc định; GPU parity NOT ADOPTED.
 Tiếp: commit W1→r4 còn lại→T5assets/machine pilot→Aprojection/sweep→K1report.
 Sau đó battery/W2–W5/R1–R3; không train/tune restoration; DONE chỉ khi R1–R3 pushed.
