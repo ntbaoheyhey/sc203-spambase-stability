@@ -1,8 +1,8 @@
 # Ngân hàng ý tưởng từ quan sát
 
-Khởi tạo L0 ngày 15/11/2026; cập nhật sau mỗi kết quả bất ngờ. Learn note: `learn/L0.md`. **Không ý tưởng nào đã được chạy, huấn luyện, xếp hạng hay xác nhận mới lạ.** Nguồn “kế thừa” là số cũ trong REQUEST; “đọc mã” là suy luận tĩnh; “paper” là ngoại suy phải kiểm. R2 chỉ nâng hạng khi có bằng chứng định vị trên train và prior-art search.
+Khởi tạo L0 ngày15/11/2026; cập nhật16/11 theo v25i. Learn note: `learn/L0.md`, `learn/METHOD_PILOTS.md`. **Mười hai ứng viên đã xếp hạng trong METHOD_CANDIDATES; chưa có gain hoặc novelty được xác nhận.** Nguồn “kế thừa” là số cũ trong REQUEST; “đọc mã” là suy luận tĩnh; “paper” là ngoại suy phải kiểm. TRAIN/dev method pilots và small training được v25i cho phép.
 
-| ID | Quan sát / bằng chứng | Cơ chế khả dĩ | Ý tưởng giải pháp cần đánh giá sau v25 | Phép thử quyết định rẻ nhất | Prior art hiện tại |
+| ID | Quan sát / bằng chứng | Cơ chế khả dĩ | Ý tưởng giải pháp | Phép thử quyết định rẻ nhất | Prior art hiện tại |
 |---|---|---|---|---|---|
 | I01 | Đọc mã: decode thiếu 2.040 mẫu, stitch dùng đuôi decoded | Hai clock lệch nhau | Đặt chunk theo input clock, normalize overlap trên support thật | K1 S_fix/S_off, E9 và lag kép | Overlap-add đã biết; không nhận novelty |
 | I02 | Kế thừa teammate: cải thiện tập trung tail | Padding/carry làm chunk 2 drift | Dừng khi support đã phủ đủ; long-form cần rule context riêng | Chunk-2-alone và S_fix so S_on | SkipChunk của teammate; không nhận novelty |
@@ -18,3 +18,5 @@ Khởi tạo L0 ngày 15/11/2026; cập nhật sau mỗi kết quả bất ngờ
 | I12 | Thiết kế: E1 có thể do tracker/separator | Pseudo-artifact của dụng cụ | Agreement giữa các feature family và abstention; vùng thiếu bằng chứng giữ NA | Injection C/Cv, independent-ear agreement và self/swap controls | Kỹ thuật đo, không nhận là restoration method; không có người nghe trong v25 |
 
 Quy tắc thêm hàng: ghi clip/source/timestamp hoặc file:dòng; ghi observation mới hay kế thừa; cơ chế cạnh tranh; kết quả nào sẽ bỏ ý tưởng. Không dùng official-test numbers để chọn ứng viên. Hàng chưa có evidence không được tính đủ điểm “localized mechanism” tại R2. “Ý tưởng riêng” chỉ nghĩa được đề xuất ở đây, không là tuyên bố khoa học về novelty.
+
+I05→M02/M03: codec residual chỉ chèn khi coherence/edit veto hoặc trực giao edit; hai cơ chế khác nhau cần gate riêng. I04→M05: calibrate response C/Cv trên fit rồi transfer S trên dev; không fit C dev. M07/M12 là ý tưởng riêng bổ sung nhưng evidence thấp hơn. Prior art OA/OPD/NoLACE giới hạn claim; không gọi projection hoặc postfilter là phát minh. K1 mean PASS nhưng CI vượt margin dạy rằng tiêu chí WIN phải dùng CI và nhiều metric; PILOTS.md đã áp dụng.

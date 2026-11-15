@@ -24,4 +24,7 @@
 9. Tìm phần paper thất bại hoặc không có bằng chứng; giữ giới hạn đó trong kết luận.
 10. Sinh can thiệp nhỏ nhất từ cơ chế đã định vị, rồi mới đánh giá novelty/prior art.
 
-Áp dụng tại v25: K1 phân biệt content drift với placement; A phân biệt codec với inference knobs; W kiểm attribution bằng Cv/V/S và nhãn tự động từ protocol đã qua TRAIN validation. Không có người nghe trong v25. K1/A/W chưa có kết luận tổng hợp; trạng thái mới nhất ở STATE.md.
+Áp dụng tại v25: K1 phân biệt content drift với placement; A phân biệt codec với inference knobs; W kiểm attribution bằng Cv/V/S và nhãn tự động chỉ sau TRAIN validation. Không có người nghe. K1 đã synthesis: mean trong margin không chứng minh equivalence; CI và clip-level violations phải được báo. A/W attribution chưa kết luận; STATE.md là trạng thái mới nhất.
+
+## Bài học16/11 từ chọn method
+OA/OPD và NoLACE (links trong METHOD_CANDIDATES) khiến nhóm thu hẹp claim: điều mới cần kiểm là bảo toàn hướng edit restoration khi phục hồi codec residual, không phải residual/projection/postfilter nói chung. Cheap pilot phải có X/S frontier và M1. M05 kiểm giả định transfer C/Cv→S bằng split source; reconstruction gain đơn lẻ không đủ. v25i cho phép method pilots và small training trên TRAIN/dev trong budget, thay quy tắc cũ chỉ chẩn đoán.

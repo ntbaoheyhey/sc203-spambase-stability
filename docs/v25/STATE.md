@@ -1,34 +1,31 @@
-# Trạng thái SonicMaster v25
-Cập nhật: 2026-11-15T16:24:53.393258+00:00; REQUEST v25g + REQUEST_SESSION_v25i; IN_PROGRESS.
-Branch research-v5-panel; pull --ff-only up-to-date; không root STOP.
-Disk >50 GB; SC203 101312704 KiB; 5 legacy files giữ nguyên, đã backup SHA.
-Mac chỉ orchestration/metadata; không tải audio/model; tổng download cũ <60GB chưa xác minh.
-Không human listening; T4/kits/rater/manual gates CANCELLED_BY_USER; nhãn tự động.
-S1–S3/inventory/L0 DONE; T1/T2/T3/T7 DONE; không làm lại.
-T0 DONE parity32/32; EXACT2.755s/item; APPROX0.926s/item.
-APPROX−EXACT ViSQOL−.049[−.107,−.005]; baseline EXACT; V/Cv FP32.
-T6 DONE test1000=530/317/153; train198=119/57/22 vocal/no_vocal/ambiguous.
-K0 DONE20/20items,40/40regions EXACT; mincorr.9999999781;5600 làS_on.
-Scorer→Table1/F7 UNRESOLVED; search closed; không Reproductionv2.
-K1 inference COMPLETE24clips/4arms; CPU p0/p1 COMPLETE24clips/1200regions; synthesis COMPLETE3/3fixtures, đã thu/import.
-K1 long lquang rejected2GPU limit trước compute; mirror aaj PRIVATE_VERIFIED,12inputs; job900s SUBMITTED/private verified.
-Long proxy nối3degradation cùng30s; loại splice30/60s khỏi seam interpretation.
-A stage gốc64/128PCM identities DONE; giữ62configs và budget32Kaggle quota-hours gồm pilot.
-A pilot4×29 EXACT QUEUED; chưa runtime/quality; projection fixtures4/4 PASS; chưa có projection thật hoặc quyết định subset.
-A staging CLOSED: aaj r4 COMPLETE64; sáuowner còn lại platform fail→DROP saufixedretry.
-A sweep sẽ dùngaaj+lquang đủ64inputs; giữmọicheckpoint/logs; không retryowner đãdrop.
-W1 sample192sources/12cells×16+16repeats DONE; sampleSHAfb708e2b….
-W1 audio COMPLETE192 C/X/V/Cv/S; S EXACT; V/CvFP32;1473.768s;576registry rows imported.
-W1 metadata7files SHA verified; audio ởKaggle;16repeats sẽ rerun scoring độc lập.
-T5 wheels10 COMPLETE/private; assetsr2 QUEUED offline, không submit lại.
-Machine assets COMPLETE24files/3wheels; owner machine-wheels PRIVATE_VERIFIED.
-Machine listening protocol locked; calibration fixtures8/8PASS trênKaggle; chưa ear validated.
-Machine pilot chờT5assets; duplicate wheels xử lýtheoSHA; registry3819rows.
-Expanded battery/W2 chưa chạy; cần machine pilot/fullTRAIN gates và independent agreement.
-T8 CLOSED NOT ADOPTED: CPU50/50, KL×1000 diff1.485e−4>1e−6; pinned evaluator giữ nguyên.
-T8 batch1110.329s/worker1217.177s CPU;50rows nhập; GPU UNVALIDATED/NOT ADOPTED.
-W3 CPU pilot COMPLETE25whole/150segments; 5/5 repeats identical; chỉ mô tả test, không dùng chọn method.
-K1: H-a PASS; H-c chỉ point-mean PASS, chưa equivalence; H-b/d INCONCLUSIVE vì E9 chưa validated.
-v25i: research notebook/anatomy→12candidates/top3pilots≤30h→scale-up; training nhỏ được phép trênTRAIN/dev.
-run.py+manifest commit trước submit; collect commit≤30phút; path-specific git add.
-Handoff: tiếp tục queue→khóa top3/split/criteria→launch method pilots; chưa có method WIN/KILL.
+# Trạng thái SonicMaster v25i
+Cập nhật 2026-11-15T17:02:28.995004+00:00; IN_PROGRESS; REQUEST_SESSION_v25i thay phần v25g xung đột.
+Worktree research-v5-panel, branch cùng tên; K1 checkpoint1559cdb893 đã push.
+Không STOP; free116GB; 5legacy hashes khớp backup; không xóa/audio/model download.
+Mac chỉ edit/package/AST/metadata; mọi compute/tests trênKaggle; không subagents.
+EXACT FP32 baseline; pinned CPU FP32 evaluator; T8 NOT ADOPTED.
+K0 DONE: run7000 làS_on, không Reproductionv2; scorer→F7 unresolved/search closed.
+K1 COMPLETE24clips/12sources/1200regions; synthesis3/3fixtures,10000source draws.
+H-a PASS; H-c point-mean PASS không equivalence; H-b/d INCONCLUSIVE vìE9.
+Tail S_off−S_on PQ−.293108[−.468914,−.140247]; ViSQOL−.165989[−.226885,−.112715].
+K1 long aaj vẫn queue/run theo manifest; synthetic proxy, loại splice30/60s.
+A pilot snapshot16:56UTC RUNNING; T5 assets/K1long QUEUED; chưa timing/result.
+A64inputs chỉaaj/lquang; 6owner staging fail sau fixedretry đãdrop, không retry.
+A62configs khóa; full sweep chờ timing-only projection, budget32quota-h gồm pilot.
+W1 COMPLETE192sources+repeat assets; W3 COMPLETE25whole/150segments,5/5repeat identical.
+Official test chỉ mô tả, không chọn method; không human listening/nhãn E1 khi chưavalidated.
+Machine calibration8/8fixtures; chưa ear validated; taxonomy3groups chưa hoàn tất.
+RESEARCH_NOTEBOOK/PAPER_ANATOMY/K1_SKIPCHUNK đã có;12candidates và ranking hoàn tất.
+Top3 M02/M03=15/20, M05=14/20; hypothesis/CI/margins ởPILOTS; chưa có WIN/KILL.
+Split availability-only50eligibleTRAIN:16fit/24dev/10reserve; exploratory fgd-dev.
+5CPU packages method-m02/m03/m05/blend-p0/blend-p1-r1 metadata/hash/AST verified.
+Packages PREPARED trước commit này; chỉ manifest phản ánh submission/compute thật.
+Method caps3h/job×5+1haggregate=16wall-h; mỗi method≤5.34h phân bổ; GPU quota0.
+No method fixtures/fit/score executed locally; full_gate code khóa trước kết quả.
+Registry3819rows; import mỗi scientific run sau collect COMPLETE/hash verify.
+SCALE_UP_PLAN bản đầu; compute forecast cần timing; mentor21–22/11 còn rủi ro validation.
+Handoff≤15dòng: push launch commit→submit CPU tuần tự→poll A/T5/K1/methods.
+A COMPLETE→collect/import→prepare_a_projection→commit/submit→collect→prepare_a_sweep.
+Giữ≤2queued/runningGPU/account, freshquota, không duplicate; launch sweep theo slot.
+Method COMPLETE→collect/import→necessary KILL hoặc aggregate frontier/FAD, không tune dev.
+Cập nhật notebook/scale-up/STATE và push; không kết thúc trước ≥1verdict và sweep launched.

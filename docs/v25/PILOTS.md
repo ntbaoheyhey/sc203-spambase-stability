@@ -1,0 +1,35 @@
+# Pilot phương pháp v25i
+
+Thiết kế trước kết quả; khóa bằng commit launch và SHA của split/spec. Chưa chạy phương pháp, chưa có WIN. Mọi thay đổi sau khi xem dev tạo nghiên cứu mới với nguồn đánh giá mới; không cứu phiên bản này bằng tuning dev.
+
+## Câu hỏi và phân chia
+
+Codec là cơ chế ưu tiên từ Phase R; tỷ lệ97,9% chỉ thuộc Mel-SSIM, không phải mọi sai số cảm nhận. fgd-dev đã có baseline aggregate nên đây là pilot exploratory. Không đọc official test để chọn hoặc fit. Hash metadata với prefix `20261115:v25i-method` để chia50 nguồn có baseline đọc được thành16 fit,24 dev,10 reserve; một variant/nguồn chọn bằng hash, không bằng score. File split ghi đầy đủ source/sample IDs, official_split và SHA manifest; commit trước launch. Fit không giao với dev/reserve. Reserve không được dùng trong phiên này.
+
+M02 đưa một phần X−V vào S, chỉ khi tương quan phổ đủ cao và S−V không chỉ ra restoration edit lớn. H-M02: ràng buộc này tránh đưa degradation trở lại tốt hơn blend tuyến tính. Falsifier: không có gain quality đủ CI, hoặc vi phạm noninferiority.
+
+M03 trừ thành phần residual X−V cùng hướng với S−V trước khi chèn có giới hạn. H-M03: loại bỏ hướng edit bảo toàn restoration và phục hồi phần codec residual còn lại. Falsifier giống H-M02; nếu chỉ tăng Mel-SSIM mà PQ/KL xấu thì KILL.
+
+M05 fit correction phổ phức bảo thủ từ C/Cv trên16 fit sources, freeze coefficients và hash trước apply S dev. H-M05: sai lệch decoder đủ ổn định để transfer mà không hoàn tác restoration. Falsifier: reconstruction fit không transfer thành gain dev hoặc vi phạm margin. Inference M02/M03 chỉ nhận X,V,S; M05 apply chỉ nhận S và hệ số đã freeze. C dev chỉ vào evaluator.
+
+Các công thức, constants, cửa sổ STFT và clamp chính xác xuất hiện trong spec và source hash của package. Không chọn constants bằng dev. Top3 là M02/M03/M05 theo METHOD_CANDIDATES; đây là thiết kế, không phải bằng chứng mới.
+
+## Comparator và tiêu chí khóa trước score
+
+Reuse S/X/M1/C với audio hash, clean hash, attributes và metric binding ghim `5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690`. M1 giữ40steps, loudness/envelope weights0,1. Chấm thêm blends `(1−α)S+αX`, α={0,10;0,25;0,50;0,75}; endpoints S/X reuse. Đây là frontier rời rạc cố định, không tuyên bố trội hơn mọi α liên tục. Để tránh chọn comparator thuận lợi sau kết quả, quy tắc WIN mạnh hơn yêu cầu Pareto: cùng endpoint phải trội S, M1 và từng blend/endpoints.
+
+Primary endpoints: PQ hoặc ViSQOL. Bootstrap paired theo source,10.000 draws; family3methods×2endpoints, CI hai phía99,1667% (Bonferroni6) và lower bound>0 trên mọi comparator cho cùng endpoint. Không dùng E1 chưa validated để thắng hoặc gán tên artifact. So sánh giao các comparator theo intersection-union; không đổi endpoint giữa comparator.
+
+Mọi WIN còn cần CI95% source-bootstrap qua các noninferiority margins sau trên mọi comparator: ΔPQ≥−0,10; ΔMel-SSIM≥−0,01; ΔKL×1000≤+0,10; ΔFAD≤+0,02. ViSQOL thêm guard Δ≥−0,05. Các margin là quyết định thiết kế bảo thủ, không phải ngưỡng khác biệt cảm nhận đã validated; báo mọi effect/CI thô. Lower CI cho metrics tăng-tốt, upper CI cho giảm-tốt. Không kết luận noninferiority từ point estimate.
+
+FAD là set-level, không trung bình per-item FAD. Bootstrap2.000 draws source paired; giữ clean embedding cùng source resample. Low-rank covariance formula phải parity trên Kaggle với pinned formula trước dùng, tolerance tuyệt đối1e−6; small-n24 có bias/phương sai lớn, không xem FAD pilot như full-test. Không có FAD/identity/binding hợp lệ => INCONCLUSIVE, không WIN. Đủ dữ liệu mà không qua mọi success gate => KILL phiên bản; ghi rõ thiếu precision hay hướng hiệu ứng thất bại, không gọi là proof of no effect.
+
+## Chi phí và trình tự
+
+Kaggle CPU singleton FP32, PCM16/44,1kHz stereo/1.320.960frames; không T8, không scientific compute trên Mac. Hai comparator shards12 nguồn, cap3h/shard; M02/M03/M05 cap3h/method; aggregate cap1h. Worst-case wall cap16h, gồm comparator dùng chung; chia đều chi phí comparator vào3methods thì mỗi pilot≤5,34h, tổng≤16h trước retry. CPU GPU quota=0 nhưng vẫn ghi CPU wall hours, không lách budget. Retry phải cộng chi phí đã dùng và vẫn≤10h/method,≤30h total; tối đa3 lỗi mã/job.
+
+Fixtures chạy Kaggle trước audio: source disjointness/TRAIN-only; identity/zero residual; finite stereo/support; clean-free method interfaces; M05 freeze; FAD parity; bootstrap determinism. Exact run.py+manifest+hypotheses/split commit trước submit. Một manifest/job, ghi mọi fit/render/score/aggregate vào registry; imported baselines ghi reuse provenance, không giả báo compute mới.
+
+## Trạng thái
+
+Thiết kế được khóa bởi commit chứa exact package/spec/split trước submit. Chưa có kết quả; manifest mỗi job là nguồn trạng thái chạy. Mọi thay đổi implementation trước submit có bản sao .qa/v25i_prepared_backups; không tính là scientific attempt. Full aggregate dùng method_v25i_stats.full_gate đã khóa cùng launch; chỉ package sau khi có result hashes, không đổi tiêu chí theo kết quả.

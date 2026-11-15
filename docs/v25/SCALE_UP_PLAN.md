@@ -1,0 +1,56 @@
+# Từ pilot đến paper — bản đầu v25i
+
+Chưa có phương pháp WIN. M02 là hướng thiết kế đang ưu tiên để kiểm: phục hồi residual codec có gate bảo toàn restoration. Đây là kế hoạch có điều kiện, không phải claim gain hay quyết định scale-up đã được chứng minh. Kết quả pilot sẽ cập nhật tên/claim; nếu cả3 KILL, chỉ giữ cơ chế có bằng chứng tốt nhất cho vòng hypothesis mới trên nguồn khác.
+
+## Phương pháp và câu hỏi
+
+Cho input X, codec reconstruction V và SonicMaster EXACT S, tạo residual R=X−V. Trong STFT, gate dựa coherence X/V và mức edit S−V; chặn phần residual có nguy cơ đưa degradation đã sửa trở lại, giới hạn năng lượng rồi cộng vào S. M03 kiểm ablation quan trọng bằng phép chiếu loại hướng edit; M05 kiểm giả thuyết thay thế về sai lệch decoder ổn định bằng correction fit từ C/Cv rồi freeze. Full implementation/version và parameters thuộc PILOTS/spec, không bổ sung module sau kết quả mà vẫn gọi cùng phương pháp.
+
+Claim dự kiến cần chứng minh: có phần reconstruction residual dùng lại được, và gate theo restoration edit tách nó khỏi degradation tốt hơn fixed blending hoặc DSP. Không đồng nhất projection với độc lập nhân quả; cần paired ablations, corruption injection và mô hình/codec thứ hai. Không claim giảm robotic voice trước detector validation và human study tương lai.
+
+## Data và stage gates
+
+1. Phiên này:16fit/24dev nguồn TRAIN từ fgd-dev,10reserve chưa mở. Đây là exploratory vì aggregate baseline đã được xem. Một WIN chỉ mở replication, chưa mở test.
+2. Replication: khóa trước source-disjoint split từ198 TRAIN mới, kiểm trùng source với fgd-dev/PhaseR/A bằng IDs. Giữ mọi variant của một source cùng split. Chọn sizes sau inventory; không dùng lại24dev để xác nhận. Giữ vocal/no-vocal và degradation group strata từ metadata. Hai seed replicate cho phương pháp có randomness; deterministic method chỉ cần độc lập trên nguồn mới.
+3. Full TRAIN23,5k sources: tạo manifest source-disjoint fit/validation/locked-holdout trước metrics. Gợi ý allocation80/10/10 là thiết kế chưa áp dụng; loại toàn bộ nguồn exploratory khỏi holdout. M02/M03 không có training lớn; dùng fit sources để calibration gate nếu pilot chứng minh cơ chế, validation chọn một phiên bản, holdout xác nhận một lần. Nếu cần learned adapter, một decoder nhỏ là nhánh riêng, không tự tăng capacity để cứu kết quả.
+4. Official test1.000sources×7variants: một evaluation cuối sau khi code/config/weights/baselines/metric protocol đã freeze. Những số test cũ chỉ description/reproduction; không dùng để chọn. Report cả source bootstrap và groups đã khóa, không chọn subgroup đẹp sau test.
+
+## Compute và lịch dự kiến
+
+Chỉ Kaggle8accounts đã cho phép. Pilot CPU có cap16wall-hours trong PILOTS; PhaseA riêng32quota-hours. Đây là caps, không phải thời gian đã dùng. GPU quota-hours là session duration, GPU-hours báo riêng theo số GPU.
+
+Scale-up cần timing job≤2quota-hours trước phê duyệt phân bổ nội bộ: đo EXACT infer, codec roundtrip, correction và pinned CPU score trên cùng sample distribution. Mốc lịch sử T0 2,755s/item chỉ làm prior; không ngoại suy thành lời hứa throughput. Formula remote: `ceil(N/batch_effective)*measured_batch_wall_s/3600 + startup/retry reserve`; đánh giá toàn bộ23,5k×7 cần điền N tương ứng và rate thực. Bảng phân bổ từng account phải dùng fresh quota, không chia đều nếu thiếu asset/slot. CPU scoring báo độc lập, reuse mọi baseline đủ hash/binding.
+
+Thiết kế trần cho bước replication tiếp theo:≤24GPU quota-hours tổng,≤3/account nếu có đủ quota và input; CPU score≤48wall-hours tổng. Chỉ chạy bước này sau pilot gate và timing; đây chưa phải launch authorization cho full23,5k. Full scale cần bảng dự báo từ timing job, số configs/epochs cụ thể và retry reserve20%; không điền giờ train giả định như số đo.
+
+Lịch có điều kiện:16–17/11 kết thúc pilot/PhaseA và khóa replication;18–20/11 replication cùng detector validation;21–22/11 báo mentor những gì đủ bằng chứng. Cuối11 đến12/2026 ablations/OOD/model thứ hai; đầu01/2027 khóa manuscript và evaluation. Queue hiện tại có thể làm trễ. Chưa thể xác nhận mentor report đúng hạn vì E1/E9 và taxonomy3groups chưa có validation đầy đủ.
+
+## Đối chứng và ablations
+
+Đối chứng: S EXACT FP32 Euler10/guidance1; VAE-only V/Cv; X; fixed M1 DSP; fixed X/S blend frontier; DisCoder và AudioGAR nếu code/weights/license và protocol tương thích được kiểm; codec swaps DAC/EnCodec với adapter ngân sách bằng nhau. Codec reconstruction tốt hơn không chứng minh restoration tốt hơn. Đối chứng inference-time tốt nhất từ PhaseA được chọn trên TRAIN, kèm matched compute.
+
+Ablations: no gate; coherence-only; edit-veto-only; no energy cap; no orthogonal projection; shuffled residual source negative control; phase-only vs magnitude-only; global vs source-conditioned correction; weak/strong corruption; codec/model transfer. Giữ budget và data support bằng nhau; chỉ chạy biến thể có lý do cơ chế. Timing và memory phải báo cùng chất lượng; một decoder capacity lớn không thay thế insight.
+
+## Evaluation và rủi ro
+
+Pinned CPU FP32 cho FAD,KL×1000,Mel-SSIM,PQ; thêm ViSQOL và detector chỉ sau TRAIN injection gate. Report CIs/source clustering, effect sizes và error bars; raw metric values cùng failure counts. FAD small-n pilot không đủ chứng minh distribution-level improvement; full holdout/test tăng số nguồn và báo bootstrap sensitivity. Không gộp variant thành độc lập khi bootstrap.
+
+Human listening là kế hoạch tương lai do người thực hiện: randomized/blinded paired preference hoặc MUSHRA, reference/anchor rõ, participant screening và consent theo quy trình nhóm; power/sample size dựa pilot người, chưa tuyển/chạy. Không ghi đã nghe hoặc gán perceived improvement từ PQ.
+
+Kill sớm: residual đưa noise/reverb trở lại→fail comparator/margins; correction chỉ lợi reconstruction→kill nếu không transfer S; E1 không đạt AUC/order consistency→loại ear; gain biến mất ngoài synthetic TRAIN→thu hẹp/kill claim; prior art đã có cùng cơ chế→đổi claim và đối chứng; CPU scorer/binding mismatch→INCONCLUSIVE, sửa measurement trước claim; ngân sách/queue không đủ→giảm số cấu hình theo timing đã khóa, không giảm theo quality.
+
+## Venue đã kiểm
+
+| Venue | Rank và deadline | Điều kiện fit |
+|---|---|---|
+| ICML2027 | [A*](https://portal.core.edu.au/conf-ranks/1121/), [abstract14/01/full22/01/2027 AoE](https://icml.cc/Conferences/2027/Dates) | Cần cơ chế/insight tổng quát, transfer model và strong baselines; K1+heuristic riêng lẻ chưa đủ. |
+| Interspeech2027 | [A](https://portal.core.edu.au/conf-ranks/494/), [paper09/02/update16/02/2027](https://interspeech2027.org/calls/call_for_papers/) | Chỉ cân nhắc nếu vocal/intelligibility là đóng góp chính có validation; nhóm người phải kiểm, phát triển và chịu trách nhiệm manuscript theo CFP. |
+| ACM MM2027 | [A*](https://portal.core.edu.au/conf-ranks/37/), [Hong Kong; dates chưa công bố](https://www.acmmm.org/) | Dự phòng với câu hỏi audio generation/quality rộng; chưa có deadline để cam kết. |
+
+## Outline một trang
+
+Tên tạm: *Preserving Restoration Edits while Recovering Neural Codec Residuals*.
+
+Abstract: cơ chế codec bottleneck; khó khăn residual làm undo restoration; gate/projection có falsifiable prediction; kết quả chỉ điền sau replication. Introduction đặt vấn đề restoration-vs-reconstruction tradeoff, không mở bằng bug. Related work so trực tiếp DisCoder/AudioGAR, postfilter và controllable feature wrapping. Method nêu residual decomposition, assumptions, bounds và inference cost. Experiments tách exploratory/confirmatory/test, matched baselines và nguồn đã thấy. Analysis kiểm khi nào gate đúng/sai và transfer. Limitations có synthetic data, proxy metrics, small-n và human study tương lai.
+
+Figure1: pipeline/attribution và residual gate. Figure2: PQ–ViSQOL–fidelity Pareto với CI. Figure3: ablation theo edit magnitude và degradation. Table1: full held-out quality/cost; Table2: model/codec/OOD transfer; Table3: ablation + detector validity. K1 là appendix engineering side finding, không claim cải thiện baseline S_on. Appendix gồm registry/reproducibility, prereg gates, negative pilots và future listening protocol.

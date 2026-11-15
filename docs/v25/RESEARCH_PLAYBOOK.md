@@ -1,6 +1,6 @@
 # Playbook nghiên cứu lỗi âm thanh
 
-Phiên bản v25g, 15/11/2026. Quy trình tái dùng; ba ví dụ cuối chỉ hoàn tất tại R3 sau số đo và nhãn tự động đã validated. Learn note: `learn/L0.md`. Không huấn luyện phương pháp và không có người nghe trong v25.
+Phiên bản v25i,16/11/2026. Quy trình tái dùng; W cần nhãn tự động đã validated. Learn note: `learn/L0.md` và `learn/METHOD_PILOTS.md`. v25i cho phép pilot phương pháp và small training trên TRAIN/dev trong budget; không có người nghe.
 
 ## Checklist trước khi đề xuất giải pháp
 
@@ -15,7 +15,7 @@ Phiên bản v25g, 15/11/2026. Quy trình tái dùng; ba ví dụ cuối chỉ h
 9. Tính paired effect và CI bootstrap theo source; báo noise floor, số nguồn, tolerance, runtime. FAD là thống kê tập và nhạy cỡ mẫu/embedding/reference.
 10. Protocol machine-listening khóa trước validation: neutral blinded A/B, swapped forwards, identical/harmless controls, ba strengths trên TRAIN C/Cv. Chỉ dùng code/ear qua AUC≥0,85, swap≥0,90, self false alarms≤10%; cần agreement khác family trên192. Repeat phải chấm lại độc lập. Không chờ rater hoặc manual labels.
 11. Kết luận trong giới hạn đối chứng: tương quan không tự chứng minh nguyên nhân; một metric tăng không đủ. Ghi cả kết quả bác bỏ và trường hợp chưa phân biệt được.
-12. Chỉ sau định vị mới sinh ứng viên: cơ chế → can thiệp tối thiểu → dự đoán metric/detector → prior art → pilot quyết định. v25 dừng ở danh sách ứng viên.
+12. Sau định vị sinh ứng viên: cơ chế → can thiệp tối thiểu → dự đoán metric/detector → prior art → pilot quyết định. v25i phải có pilot WIN/KILL; mọi kết luận exploratory cần replication nguồn mới trước paper claim.
 
 ## Ví dụ đã có: SkipChunk
 
@@ -31,8 +31,8 @@ Phiên bản v25g, 15/11/2026. Quy trình tái dùng; ba ví dụ cuối chỉ h
 
 | Ví dụ | Bằng chứng bắt buộc trước kết luận | Tình trạng |
 |---|---|---|
-| K1: alignment hay content drift? | Chunks + S_fix + E9/E10 + ViSQOL/PQ, gồm kết quả bác bỏ | Inference24clips hoàn tất; scoring đang chạy |
-| A: precision/steps hay codec tạo E1? | Cv/V/S, seed floor, OFAT và detector hợp lệ | Pilot QUEUED; chưa có kết luận |
+| K1: alignment hay content drift? | Chunks + S_fix + E9/E10 + ViSQOL/PQ, gồm kết quả bác bỏ | Synthesis COMPLETE; H-a PASS, H-c chưa equivalence, H-b/d inconclusive vì E9 |
+| A: precision/steps hay codec tạo E1? | Cv/V/S, seed floor, OFAT và detector hợp lệ | Pilot RUNNING16:56UTC; chưa có kết luận |
 | W: một lỗi thuộc stage nào? | Nhãn tự động, independent-family agreement, timestamp và train replication | W1 audio hoàn tất; chưa có nhãn W2 |
 
 Nguồn phương pháp đã mở: [SonicMaster A.9–A.10](https://arxiv.org/html/2508.03448v5), [FAD cho nhạc, §3.3–4](https://arxiv.org/html/2311.01616v2), [webMUSHRA: randomize, loop, hidden reference](https://github.com/audiolabs/webMUSHRA/blob/master/doc/experimenter.md). Chỉ tái dùng cách kiểm; không suy phương pháp trong paper phù hợp SonicMaster khi chưa định vị.

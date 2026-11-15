@@ -24,3 +24,17 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 - **Nguồn đã đọc:** `outputs/v25/jobs/k1-short-synthesis-r1/collected/k1-synthesis/{hypotheses.json,result.json,contrasts.csv}`; `outputs/v25/provenance/upstream/infer_single.py:127`; `src/v25/engine/core.py:65`. Synthesis chạy Kaggle, 12 sources/24 clips/1.200 regions, 10.000 source-bootstrap draws, 3/3 fixtures PASS. CI95% mô tả chưa hiệu chỉnh.
 - **Hàm ý:** H-K1a PASS; H-K1b và toàn H-K1d INCONCLUSIVE do E9 chưa validated. Alignment có thể giải thích một phần tổn thất nhưng không loại content drift ở các clip riêng. K0 xác nhận baseline đã là S_on, nên sửa chunk dư không tạo gain mới so baseline hoặc thay Table 1.
 - **Quyết định:** giữ K1 làm side contribution engineering, chỉ lưu patch nội bộ áp dụng được vào bản upstream ghim; dành pilot tiếp theo cho codec/output residual với comparator frontier. Long proxy và E9 vẫn pending; không trì hoãn method chỉ để hoàn thành toàn bộ taxonomy.
+
+## 16/11/2026 — Chọn cheap falsifiers trước decoder adaptation
+
+- **Học:** projection/observation adding và codec postfilter đều có tiền lệ; generic residual hoặc adaptive blending không đủ novelty. Reconstruction calibration không bảo đảm generation gain. Một scalar gain không đủ nếu PQ/KL/FAD xấu.
+- **Nguồn:** OPD/OA2022/2024, NoLACE, AudioGAR, Code Drift (links trong METHOD_CANDIDATES); `scripts/v25/method_v25i_worker.py`; pinned `src/sonic_panel/metrics.py:57`; source/hash audit `method_mount_access.json`.
+- **Hàm ý:**50eligible nguồn do quyền mount,16fit/24dev/10reserve; availability-only selection, exploratory fgd-dev. C dev chỉ evaluator; M05 coefficients frozen từ fit. Không E1 endpoint khi chưa validated. FAD parity phải so mã pinned thật, không chỉ hai bản approximation giống nhau.
+- **Quyết định:** M02/M03 (15/20), M05 (14/20). M04/M06/M08 mất vì adapter/bridge cost và novelty sát prior art; M01 chưa có A; M07 thêm roundtrip chưa biết ý nghĩa; M09 thiếu attribution phase; M10 separator confound; M11 thiếu calibrated diversity; M12 gain evidence yếu. Khóa CI Bonferroni6, NI margins và frontier trước launch, không tune rescue trên dev. Tối đa16wall-h cho method+comparators+aggregate, mỗi pilot phân bổ≤5,34h, gồm fit; CPU không tiêu GPU quota nhưng vẫn tính wall cap.
+
+## 16/11/2026 — Queue tiến triển nhưng chưa có timing
+
+- **Học:** trạng thái QUEUED không chứng minh đã hết quota; session ID để cancel khác kernel ID/version. Official GPU docs khuyên quản lý active sessions và tránh batch trùng.
+- **Nguồn:** `learn/QUEUE_A.md`, `outputs/v25/provenance/queue_a_audit_20261115.json`.
+- **Hàm ý:**16:56UTC A RUNNING, T5/K1long QUEUED; chưa output, không projection từ số đo giả.
+- **Quyết định:** giữ jobs, không migrate A đang chạy; launch CPU methods độc lập. Khi A terminal, collect/hash/import rồi timing-only projection trước full62-config sweep.
