@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T09:08:09.224861+00:00
+Cập nhật UTC: 2026-11-15T09:21:59.437558+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 T0: acceptance COMPLETE; scorer r2 đã gửi 08:18Z, đang kiểm trạng thái thật (không gửi lại).
@@ -7,10 +7,10 @@ Inventory rerun có kết quả trong provenance; COLLABORATION API HTTP 500, PR
 Không mở nội dung dataset ngoài SC203; không truy cập thư mục ZAIC; không dùng tài khoản ngoài tám tên.
 Nhánh: research-v5-panel; S1 supersede v24 commit 2264b01fb2; S1–S3/WP2/source push cb2168611c.
 Đã kiểm repo private, pull --ff-only up-to-date, không STOP ở root SC203/worktree.
-Disk: 127850979328 bytes free; S2 ghi DISK_AUDIT.md; không xóa dữ liệu.
+Disk: 148157087744 bytes free; S2 ghi DISK_AUDIT.md; không xóa dữ liệu.
 Download audio/model trên Mac tiếp tục khóa; tổng download cũ toàn dự án chưa xác minh <60 GB.
 Đã kế thừa metadata 1000 clean/7000 items và rule vocal docs/v24/VOCAL_LABELS.md.
-T6: năm job v25 SUBMITTED/private verified, 1.000 source trên 4 owners; chưa có nhãn.
+T6: 4/5 job COMPLETE đang collect; mnhcutephoomaique QUEUED; chưa tổng hợp nhãn.
 Đã tìm hai notebook SpeedUp tại Downloads/SonicMaster_SkipChunk_Study; worker src/v25/engine/upstream_boost.py.
 Đã đọc quota tám tài khoản; provenance/*_inventory.json. Quota phải đọc lại trước GPU.
 Job v25: 1 COMPLETE; registry 468 rows; audio only on private Kaggle.
@@ -22,4 +22,4 @@ Tái dùng Phase R, fgd-dev, run1400; không train/tune restoration; FGD/DFT/F0/
 R1/R2/R3; giả định 30 phút/người/ngày; kit chưa phát, chưa cần nhãn.
 CSV sau này: /Users/bao/Documents/ChatGPT/sc203/labels_v24/v25/.
 Inventory: 8 PROFILE/MY + explicit shared attempts; COLLABORATION HTTP500, shared dataset owner counts 0.
-T1/T2/T3: learn notes + CLI/tests đã viết, chưa chạy numerical tests; toolkit-synthetic-r1 PREPARED trên sirvesta128, CPU; chưa có kết quả.
+T1/T2/T3: learn notes + CLI/tests đã viết, chưa chạy numerical tests; toolkit-synthetic-r1 SUBMITTED/private verified trên sirvesta128, CPU; đang đợi kết quả.

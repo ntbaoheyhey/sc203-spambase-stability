@@ -52,3 +52,7 @@ Số đo resume: research-v5-panel 50,211,296 KiB; sonicmaster-kaggle 36,769,092
 ## Phiên tiếp tục v25b — 2026-11-15T08:55:53.513859+00:00
 
 `df -h /`: 144 GiB; 154573844480 bytes trống (>50 GB). `du -sk`: research-v5-panel 50.225.880 KiB; sonicmaster-kaggle 36.769.092 KiB; SpeedUp Downloads 49.720 KiB; run1400 folder 26.188 KiB, zip 14.248 KiB. Phân loại KEEP / BACKUP-THEN-DELETE / NEVER kế thừa ở trên; 0 file xóa; không tải audio/model về Mac. Trần tổng download cũ chưa chứng minh <60 GB. Listing tên file ban đầu thấy một đường dẫn ngoài SC203: đã loại, không mở nội dung. `git pull --ff-only` up-to-date; REQUEST trùng nguyên byte với prompt người dùng; không STOP ở root/worktree.
+
+## Tiếp tục v25b — 2026-11-15T09:21:59.437558+00:00
+
+Đã kiểm `df -h /`: 132 GiB; 148157087744 bytes trống lúc ghi (>50 GB). `du -sh`: SC203 root 96 GiB; Downloads/SonicMaster_SkipChunk_Study 49 MiB. Giữ phân loại KEEP / BACKUP-THEN-DELETE / NEVER ở trên; 0 file xóa; không tải audio/model về Mac. Trần tổng download cũ chưa chứng minh <60 GB, tiếp tục khóa download lớn. Tìm tên AGENTS lúc đầu thấy đường dẫn ngoài SC203: loại ngay, không mở nội dung. REQUEST trùng nguyên byte; pull --ff-only up-to-date; root/worktree không STOP. CLI hệ thống dùng Kaggle cũ không hỗ trợ access token; không có request/job nào từ các lệnh thất bại đó. Orchestration dùng `.qa/v15-remote/bin/python` (Kaggle 1.8.3).
