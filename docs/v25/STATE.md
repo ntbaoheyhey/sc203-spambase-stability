@@ -19,7 +19,7 @@ A owner-stage r3:7ERROR; cần retry transport/checkpoint/offline wheels; không
 A budget32 Kaggle quota-hours gồm pilot; GPU-hours bổ sung; quota trước/sau.
 W1 sample DONE192nguồn/12cells×16+16repeats; SHA fb708e2b…; audio package đã commit.
 W1 audio r1 rejected trước compute vì loại mount; r2 sửa kernel refs/wheels offline, sẵn sàng gửi.
-T5:unit/features PASS;40train vocal cohort khóa; assetsr2 PREPARED; chưa có AUC.
+T5:40train vocal khóa; assetsr2 chờ bổ sung demucs wheels offline; CPU wheel job hoàn tất gói.
 MACHINE_LISTENING: chưa có learn note/protocol/validation; bắt buộc trước battery/W2.
 T8:48/50CPU reference đã thu; bounded fix≤1h; pinned evaluator mặc định.
 Ưu tiên: lưu launches→W1/T5→machine-listening learn/protocol/validation→stage repair/A.
