@@ -1,29 +1,28 @@
 # Trạng thái SonicMaster v25
-Cập nhật: 2026-11-15, tiếp tục prompt v25e.
-Trạng thái: IN_PROGRESS; nhánh research-v5-panel; REQUEST đã thay nguyên văn v25e.
-Không root STOP; pull --ff-only up-to-date; disk >50 GB; 5 legacy files đã backup SHA, giữ nguyên.
-Mac chỉ orchestration; không tải audio/model; Kaggle dùng .qa/v15-remote/bin/python.
-S1–S3 và inventory DONE; chỉ 8 tài khoản SC203; không đổi sharing, không public data.
-L0 DONE: 6 tài liệu; không làm lại. T1/T2/T3/T7 DONE.
-T0 DONE: parity 32/32; EXACT 2,755 s/item, APPROX 0,926 s/item.
-APPROX−EXACT ViSQOL −0,049 [−0,107;−0,005]; EXACT mặc định cho số báo cáo và kit.
+Cập nhật: 15/11/2026 21:12 VN; REQUEST v25g nguyên byte.
+Trạng thái: IN_PROGRESS; branch research-v5-panel; không root STOP; pull up-to-date.
+Disk >130 GB; 5 legacy files backup SHA tại .qa/legacy_uncommitted_20261115T141052Z; giữ nguyên.
+Mac chỉ orchestration; Kaggle dùng .qa/v15-remote/bin/python; chỉ 8 account SC203.
+Không người nghe; T4 và kit/rater/manual-check bị hủy; không WAITING_FOR_LABELS.
+S1–S3/inventory/L0 DONE; không làm lại. T1/T2/T3/T7 DONE.
+T0 DONE: parity32/32; EXACT2,755s/item, APPROX0,926s/item.
+APPROX−EXACT ViSQOL−0,049[−0,107;−0,005]; EXACT mặc định cho mọi kết quả.
 T6 DONE: test1000 530/317/153; train198 119/57/22 vocal/no_vocal/ambiguous.
-K0 DONE:20/20 item,40/40 vùng EXACT>.999; min0,9999999781; bộ5600 là S_on.
-Không Reproduction v2; scorer→Table1 và F7 UNRESOLVED, tìm kiếm đã đóng.
-K1 inference COMPLETE:24clip/4arms, decoded chunks lưu remote; kết quả đã thu.
-K1 CPU score p0/p1 và kit RUNNING; long proxy inference chưa gửi.
-Long-form là proxy deg1→deg2→deg3 cùng30s; loại vùng splice30/60s khỏi seam interpretation.
-A:64clip/62configs khóa; stage gốc và PCM identity DONE; pilot4×29 SUBMITTED, còn QUEUED lúc kiểm gần nhất.
-A owner staging r3:7/7 ERROR; phải đọc7logs, retry HF/checkpoint và offline wheels owner-local.
-A budget32 Kaggle quota-hours; đọc quota trước/sau; GPU-hours ghi bổ sung.
-W1 sample DONE:192 nguồn,12cells×16;16repeats; sample SHA fb708e2b…; audio chưa tạo.
-W1 audio192 EXACT/V/Cv FP32 package hoàn tất trên aajayagh; W2 light240units/3batches.
-T4: dry-run offline/audio checks qua, browser r4 lỗi locator; không r5, cần manual5phút.
-T5:unit/feature fixtures PASS;40vocal cohort khóa;assetsr2 chưa gửi; AUC chưa có.
-T8:cancelled sau48/50CPU reference; một bounded fix, ≤1h effort; pinned evaluator mặc định.
-Ưu tiên:commit kết quả/gói→K1score+kit/A pilot/W1audio/T5assets→stage repair→A sweep→W/R.
-W3/W4/W5 và R1/R2/R3 chưa hoàn tất; nhãn người nghe chưa có.
-CSV người nghe: /Users/bao/Documents/ChatGPT/sc203/labels_v24/v25/.
-F5 giả định45phút/người/ngày17–20/11; mục tiêu K1+Wbatch1 tối16/11.
-Mỗi gói run.py+manifest commit trước submit; kết quả commit trong30phút; chỉ add path cụ thể.
-Mỗi mục có learn note trước output; hypothesis trước test; không train/tune restoration.
+K0 DONE:20/20item,40/40vùng khớp EXACT; min correlation0,9999999781;5600 là S_on.
+Không Reproduction v2; scorer→Table1/F7 UNRESOLVED, tìm kiếm đã đóng.
+K1 inference COMPLETE24clip/4arms; chunks remote; kết quả đã commit.
+K1 score p0/p1 RUNNING lúc14:11Z; không submit lại.
+K1 kits đã gửi ở phiên v25e; nay CANCELLED_BY_USER, không dùng/không gửi lại.
+K1 long proxy chưa submit:deg1→deg2→deg3 cùng30s, loại splice30/60s.
+A:64clip/62configs khóa; stage gốc/128PCM identity DONE; pilot4×29 QUEUED14:11Z.
+A owner-stage r3:7ERROR; cần retry transport/checkpoint/offline wheels; không nới identity.
+A budget32 Kaggle quota-hours gồm pilot; GPU-hours bổ sung; quota trước/sau.
+W1 sample DONE192nguồn/12cells×16+16repeats; SHA fb708e2b…; audio package đã commit.
+W1 audio chưa submit; S EXACT, V/Cv FP32; repeats dùng cùng audio.
+T5:unit/features PASS;40train vocal cohort khóa; assetsr2 PREPARED; chưa có AUC.
+MACHINE_LISTENING: chưa có learn note/protocol/validation; bắt buộc trước battery/W2.
+T8:48/50CPU reference đã thu; bounded fix≤1h; pinned evaluator mặc định.
+Ưu tiên: lưu launches→W1/T5→machine-listening learn/protocol/validation→stage repair/A.
+Sau đó K1long/report→full battery/W2–W5→R1–R3; không train/tune restoration.
+Mỗi run.py+manifest commit trước submit; kết quả commit trong30phút; chỉ add path cụ thể.
+Learn note trước output; hypothesis trước test; mọi nhãn tự động, chưa nhãn W2.

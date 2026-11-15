@@ -16,16 +16,17 @@
 | T1 | DONE | learn/T1.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T2 | DONE | learn/T2.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T3 | DONE | learn/T3.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
-| T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; r4 ERROR locator sau offline/audio checks; LISTENING_KIT.md + private dryrun ZIP; chờ R1 manual |
+| T4 | CANCELLED_BY_USER | v25g: giữ code; không manual check/kit/rater |
 | T5 | IN PROGRESS | unit7/7 và feature5/5 PASS;40vocal cohort khóa; assetsr2 sẵn sàng sau slot rejection; AUC pending |
 | T6 | DONE | T6_VOCAL_LABELS.md; 1000test +198train hash-verified; train119/57/22vocal/no_vocal/ambiguous; K1 cohort12 và A64 đã khóa |
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
 | T8 | IN PROGRESS | r1 cancel do cap1800s,48/50CPU rows đã thu; một bounded fix≤1h; pinned evaluator mặc định |
 | K0 | DONE | K0_PROVENANCE.md: 20/20items,40/40regions EXACT>.999; 5600headers/scorer hashes; Table1/listened set UNRESOLVED theo closure v25d |
-| K1 | IN PROGRESS | inference COMPLETE24clip/4arms; results/hash/96registry rows; CPU score p0/p1, kits và long proxy packages đã hoàn tất, chưa submit |
-| A | IN PROGRESS | cohort64/config62/identity128 DONE; owner-stage r3 7platform failures; pilot4×29 package hoàn tất, chưa submit |
+| K1 | IN PROGRESS | inference COMPLETE24clip/4arms; results/hash/96registry rows; CPU score p0/p1 RUNNING; kit CANCELLED_BY_USER; long proxy chưa submit |
+| A | IN PROGRESS | cohort64/config62/identity128 DONE; owner-stage r3 7platform failures; pilot4×29 QUEUED lúc14:11Z; chưa có runtime |
 | W1 | IN PROGRESS | sample192sources/12cells×16+16repeats COMPLETE, SHA fb708e2b…; audio chưa tạo |
-| W2 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| Machine listening | NOT STARTED | learn ≥12 nguồn, protocol khóa, TRAIN validation trước W2 |
+| W2 | NOT STARTED | Nhãn tự động; phụ thuộc machine-listener/T5 validation và independent agreement |
 | W3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | W4 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | W5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
