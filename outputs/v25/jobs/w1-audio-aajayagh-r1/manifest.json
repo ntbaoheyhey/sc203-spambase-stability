@@ -30,12 +30,22 @@
   },
   "script_sha256": "479081cec5be436f740490221260af2057b908d56764de8ac09c8f29f135e1bc",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-15T14:12:01.747485+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "SUBMISSION_REJECTED",
+  "failure_cause": {
+    "error": "",
+    "invalid_kernels": [],
+    "invalid_datasets": [
+      "aajayagh/sonicmaster-1400-stage-1",
+      "aajayagh/sonicmaster-1400-stage-2",
+      "aajayagh/sonicmaster-1400-stage-3",
+      "aajayagh/sonicmaster-1400-stage-4",
+      "aajayagh/sc203-v25-offline-wheels-20261115"
+    ]
+  },
   "timeout_s": 3600,
   "attempt": 1,
   "created_utc": "2026-11-15T13:54:13.045497+00:00",
@@ -44,5 +54,18 @@
     "w1-audio",
     "runtime-lock.json",
     "offline-bootstrap"
-  ]
+  ],
+  "submission_commit": "881c3a95468706b5b39f17b045f9b838842b4199",
+  "quota_before": {
+    "observed_utc": "2026-11-15T14:12:01.747285+00:00",
+    "used_hours": 0.4232358333333333,
+    "reserved_hours": 0.0,
+    "available_hours": 29.576764166666667
+  },
+  "quota_hours_cap": 1.0,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145208374,
+  "failure_class": "PLATFORM_INPUT_REJECTION_BEFORE_CODE",
+  "counts_toward_code_attempts": false
 }
