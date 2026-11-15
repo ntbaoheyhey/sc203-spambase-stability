@@ -43,3 +43,7 @@ Bốn job `k0-headers-*-r1` ERROR trước đọc audio vì module giải nén �
 ### Checkpoint header đã thu
 
 5 job scan đã COMPLETE và thu đủ metadata; không còn chờ scan. Production: 1.400 + 1.400 + 1.400 + 1.386; benchmark: 14. Đây là bằng chứng container/hash thực, bổ sung source single-pass, chưa là bằng chứng waveform regeneration hoặc report linkage. Không kích hoạt Reproduction v2 khi điều kiện S_off chưa được xác minh. Tìm đúng tên REVIEW_bao_cao_reproduce_7000/Week02 trong SC203 không thấy file. Drive query SC203 Week 02 tìm thấy Bao_cao_SC203_MSR.docx (cập nhật 01/11), đã đọc: đây là pilot SC203/MSR với X-LANCE/U-Former và 8 test clips, không có SonicMaster/Table 1; loại khỏi chuỗi provenance K0.
+
+### Khóa mẫu regeneration20
+
+Đã khóa20 items/20 sources bằng SHA256 rank seed20261115 từ bảng5600 header đã kiểm: aajayagh4, lquangnhtt4, mnhcutephoomaique5, tietietie7. `outputs/v25/cohorts/k0_regeneration20.json` giữ output hash/path và source/config của13 kernels. H-K0r được ghi trước inference; chưa regenerate, chưa có correlation và chưa liên kết Table1. Pool không được chọn lại theo metric.
