@@ -12,7 +12,7 @@ from prepare_t0 import unpack
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--attempt',type=int,choices=[1,2,3],default=1)
+    parser=argparse.ArgumentParser();parser.add_argument('--attempt',type=int,choices=[1,2,3,4],default=1)
     args=parser.parse_args();account='sirvesta128' if args.attempt==1 else 'lquangnhtt'
     job=f't4-browser-r{args.attempt}';ref=account+'/sc203-v25-'+job
     result=json.loads(Path('outputs/v25/jobs/t4-kit-r1/collected/kit-tests/result.json').read_text())

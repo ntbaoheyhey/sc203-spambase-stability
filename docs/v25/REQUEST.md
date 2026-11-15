@@ -1,6 +1,6 @@
-# CODEX PROMPT v25b (SINGLE PROMPT): learn before do, then error taxonomy (run until DONE; paste this same text to resume)
+# CODEX PROMPT v25c (SINGLE PROMPT): continue v25 from 8487cf5, learn before do (run until DONE; paste this same text to resume)
 
-Written 2026-11-14, merged 2026-11-15 by Claude (project director/reviewer). You (Codex) execute. This ONE prompt is complete and self-contained and REPLACES v24, v25 and the separate v25 resume note (it already contains the resume instructions after the 2026-11-15 scope stop and the learn-before-do rule). Copy it into `docs/v25/REQUEST.md` (overwrite) on your first session with it. If your session is cut, the user pastes THIS SAME TEXT again; you resume from `docs/v25/STATE.md` without redoing finished work. Do not ask for a new prompt; do not wait for chat instructions except where a HUMAN FIELD says so.
+Written 2026-11-14, updated 2026-11-15 18:00 VN by Claude (project director/reviewer). You (Codex) execute. This ONE prompt is complete and self-contained and REPLACES v24, v25, v25b and the v25 resume note. Copy it into `docs/v25/REQUEST.md` (overwrite) on your first session with it. **§0b is the current state and the user's explicit instruction to continue.** If your session is cut, the user pastes THIS SAME TEXT again; you resume from `docs/v25/STATE.md` without redoing finished work. Do not ask for a new prompt; do not wait for chat instructions except where a HUMAN FIELD says so.
 
 Language: docs/reports for the team in Vietnamese (figure/table labels may be English). Chat updates to the user: short Vietnamese, "đã kiểm" vs "giả định" separated, never claim something ran if it did not.
 
@@ -17,18 +17,34 @@ Language: docs/reports for the team in Vietnamese (figure/table labels may be En
 
 ---
 
-## 0b. Where v25 stands and what to do first (read every session; skip items already DONE in RECONCILE)
+## 0b. Current state (checkpoint `8487cf5d04`, STATE 2026-11-15 10:26Z) and what to do now
 
-- Checkpoint `2f1cdae6f4` (2026-11-15 04:25Z): S1–S3 DONE (v24 superseded at `2264b01fb2`; WP2 carried over at `cb2168611c`); metadata of 1,000 test sources / 7,000 items inherited; vocal rule `docs/v24/VOCAL_LABELS.md` inherited; 5 vocal-label jobs PREPARED, not submitted; two SpeedUp notebooks found at `~/Downloads/SonicMaster_SkipChunk_Study`, worker extracted to `src/v25/engine/upstream_boost.py` (not yet tested); quota of the 8 accounts read once (re-read before GPU). L0 partially read, no deliverable written. 0 v25 jobs, 0 measurements.
-- That session ended in `HARD_STOP_SCOPE`: the inventory filter (`infer|batch`) caught 4 dataset names of another project (ZAIC) under group accounts. You did not open/download/use them; Claude checked the committed `outputs/v25/provenance/*_inventory.json` at `2f1cdae6f4`: 0 matches for "zaic". **This prompt is the user's explicit resume instruction.** If `docs/v25/STATE.md` says `HARD_STOP_SCOPE` from 2026-11-15T04:25Z: set it to `IN_PROGRESS`, add "resolved by user resume 2026-11-15 (v25b)" to BLOCKED.md, commit. Do not delete or touch the foreign datasets; keep them out of every inventory. (The rule that caused the stop is clarified in §3 Hard stops.)
-- **Priority order now (each step ends with a file pushed, not "in progress"):**
-  a. Re-run the tightened inventory filter (`scripts/v25/inventory.py`) over the 8 accounts, owned + shared resources.
-  b. **T0 acceptance** → `docs/v25/ENGINE_CHECK.md` (section 5, T0). This is the first GPU job of v25: have it running on Kaggle within your first hour (read quota first; spread across accounts).
-  c. While T0 runs: write the L0 deliverables in this order: PIPELINE_MAP, L0_QUIZ, RESEARCH_PLAYBOOK, CASE_STUDIES, LIT_DIAGNOSIS, IDEA_BANK (started). Partial reading does not count; a written file does.
-  d. **K0** → `docs/v25/K0_PROVENANCE.md`.
-  e. Then the 5 prepared vocal-label jobs (T6), then T1–T3, then K1, then the rest of section 5 in order.
-- Every one of a–e (except a, which is bookkeeping) needs its learn note first (§3 rule 9).
-- Chat: one short Vietnamese message when T0 + K0 are pushed (numbers; "đã kiểm" vs "giả định").
+Claude reviewed the pushed repo at `8487cf5d04`. Do NOT redo anything listed as DONE here or in `docs/v25/RECONCILE.md`.
+
+**DONE (verified by Claude in the repo):**
+- S1–S3; scope stop and user pause both resolved (BLOCKED.md). No STOP at that commit.
+- L0: all 6 deliverables (PIPELINE_MAP, L0_QUIZ, RESEARCH_PLAYBOOK, CASE_STUDIES, LIT_DIAGNOSIS with 21 sources, IDEA_BANK with 12 ideas). Learn notes exist for L0, T0, T0_score, T1–T7, K0, K1, train_staging.
+- T0 (`docs/v25/ENGINE_CHECK.md`): EXACT = val64 logic and OFFICIAL = infer_single logic, max abs 0 on 16 train clips; output-length rule set (decode 1,320,960; export 1,323,000 right-padded; score on common support); throughput 2×T4: EXACT 2.755 s/item, APPROX 0.926 s/item; APPROX−EXACT on 64 train sources (pinned evaluator): Mel-SSIM −0.0045 [−0.0110, 0.0001], ViSQOL −0.049 [−0.107, −0.005], PQ −0.014 [−0.042, 0.001], KL×1000 +0.099 [0.006, 0.230]. → **EXACT stays the default; APPROX may NOT be used for anything reported or listened to.** APPROX may be used only for Phase A screening, and any screening result is re-run in EXACT.
+- T1, T2, T3, T7: synthetic acceptance passed (TOOLKIT.md). T6 test side: 1,000/1,000 sources labelled (530 vocal, 317 no_vocal, 153 ambiguous).
+
+**IN PROGRESS (finish, do not restart):**
+- K0: 5,600/5,600 run7000 files found (16 production shards on aajayagh, lquangnhtt, mnhcutephoomaique, tietietie + 14 benchmark items on tietietie) are all 1,320,960 frames, and every shard's source calls `inference_flow` once in FP32. This is strong evidence that these 5,600 are **S_on**, which contradicts the earlier presumption that they came from the two-chunk original pipeline. Still open: (1) run the locked 20-item regeneration (`outputs/v25/cohorts/k0_regeneration20.json`) in EXACT and OFFICIAL and report per-region correlation 0–20 s / 20–30 s; (2) link this set to the Table 1 numbers (find the scorer job/report that produced Table 1: search the 8 accounts for scoring kernels over these shards; compare their per-item CSV hashes or counts); (3) the ~100 listened clips: use HUMAN FIELD F7; if blank, mark UNRESOLVED and move on (do not block). Also record that the only two-chunk runs found are `lquangnhtt/sonicboost-v2` (64 train) and `tietietie/boost-v4`, and that `lquangnhtt/sonic-boost-speed` (3,264 items: 3,068 train, 63 val, 133 test) is single-chunk. If (1) confirms S_on, Reproduction v2 is NOT needed; write that conclusion.
+- Train staging r3 (new train sources for K1/A): collect it. **If it fails**, do not stop K1: use as fallback the train items already staged on Kaggle by `lquangnhtt/sonic-boost-speed` (3,068 train items), excluding the teammate's 10 study sources and all sources used in fgd-dev, Phase R, the FGD pools and the T0 cohort. Record the fallback.
+- T5: unit tests passed (E9 finds the 2,040-sample peak). Still to do: the 40 C / 40 Cv synthetic-injection AUC table for E1–E10 (`DETECTOR_SYNTHETIC.md`).
+- T4: Python checks 2/2 passed; browser acceptance failed 3 times (DNS, cross-owner wheels rejected before compute, pip inheriting PIP_NO_INDEX/PIP_FIND_LINKS so no Playwright). **User exception granted by pasting this prompt: ONE more attempt `t4-browser-r4` with the identified pip-environment fix.** If r4 fails, do not try again: do a manual check instead. Build the dry-run kit, put it in the private Kaggle output, and write in `docs/v25/LISTENING_KIT.md` a 5-step Vietnamese checklist for R1 to open it offline in Chrome/Safari and export a CSV. T4 is then DONE when R1 reports OK. Until then, continue with other work.
+
+**NOT STARTED, in this order after the items above:** T8 (fast evaluator parity), T6 train labels for the K1/A cohorts, K1 (hypotheses H-K1a..d are already written; run the arms, write K1_SKIPCHUNK.md, build the K1 ABX kit), Phase A, W1–W5, R1–R3 (R3 = the 3 extra playbook examples).
+
+**Priority for the next session:** (1) K0 items 1–2 → K0 DONE; (2) T4 r4; (3) collect train staging, apply the fallback if needed; (4) T5 synthetic AUC; (5) K1 jobs, then K1 report and kit, with the target that the team can listen to K1 on Mon 16/11; (6) T8; (7) Phase A. Run (4) and (6) while GPU jobs run.
+
+**Anti-ceremony correction (the last session made 25 commits in about one hour):**
+- Commit when a work item, or a meaningful part of one, produces a number or an artifact, or at least every 30 minutes while jobs run. Do not make separate commits for "package", "preregister", "retain evidence" or "handle retry": fold them into the commit that carries the result. A hypothesis may be committed alone ONLY when it must be timestamped before a job is launched, and it should be batched with the job's launch commit.
+- STATE.md stays ≤ 40 lines. Replace stale lines; never append history (history goes in git).
+- **Attempt counting (clarifies §3 rule 4):** Kaggle platform failures (HTTP 5xx, DNS, quota/API errors, submission rejected before any of our code runs) do NOT count toward the 3 attempts. Only runs where our code executed and failed count. Log every attempt anyway.
+
+**Learn before do remains mandatory (§3 rule 9).** Every non-bookkeeping item (K0 regeneration, T4 r4, T5 AUC, T8, K1, A, W, R) needs its `docs/v25/learn/<item>.md` before its first output. The note must use papers, official docs, internet sources, real code, and a pilot where useful. K1 already has one; extend it if you change the design.
+
+Chat: one short Vietnamese message when K0 is DONE and one when K1 is ready for listening (numbers; "đã kiểm" vs "giả định"; what humans must do and how long it takes).
 
 ---
 
@@ -88,7 +104,7 @@ Reading: flags 1 and 2 change nothing numerically (A0 = A1); flag 5 is the big c
 
 ## 2. Session-start protocol (EVERY session, in order)
 
-**S1. STOP / supersede / resume.** Any root `STOP` file = hard stop: report and end. Apply §0b resume handling if STATE shows the 2026-11-15 `HARD_STOP_SCOPE`. On the FIRST v25 session only: finish the current atomic v24 step if one is mid-flight (do not abandon a submitted job; record its ref), set `docs/v24/STATE.md` status to `SUPERSEDED_BY_V25` with the commit hash, commit. Carry v24 WP2 work into v25 T6/W2 (do not redo the dataset search or the locked vocal rule if already written).
+**S1. STOP / supersede / resume.** Any root `STOP` file = hard stop: report and end. The 2026-11-15 scope stop and pause are already resolved; follow §0b. On the FIRST v25 session only: finish the current atomic v24 step if one is mid-flight (do not abandon a submitted job; record its ref), set `docs/v24/STATE.md` status to `SUPERSEDED_BY_V25` with the commit hash, commit. Carry v24 WP2 work into v25 T6/W2 (do not redo the dataset search or the locked vocal rule if already written).
 
 **S2. Mac disk audit (mandatory every session; Mac runs 4 projects).** Same procedure as v24 §2 S2, logged in `docs/v25/DISK_AUDIT.md` (append a dated section): `df -h /`; measure only SC203 locations; classify KEEP / BACKUP-THEN-DELETE / NEVER; delete BACKUP-THEN-DELETE only after verifying the remote copy (size + SHA256 or remote list + hash); pre-approved by the user (F3). Floor 50 GB free; keep SC203 local downloads < 60 GB. Never delete non-SC203 files, tokens, `~/.kaggle`, `~/.config/sc203`, or the only copy of evidence.
 
@@ -131,6 +147,7 @@ Training or tuning any restoration method; new FGD/DFT/F0/F1 work; choosing anyt
 - **F3 — delete backed-up SC203 files on the Mac at session start:** `YES` (user 2026-11-12).
 - **F4 — label drop folder:** `/Users/bao/Documents/ChatGPT/sc203/labels_v24/` (reuse; v25 files go in subfolder `v25/`).
 - **F5 — listening time the team can give per day (minutes per person):** `__________` Fallback: 30 min/person/day; plan kits to fit.
+- **F7 — list of the ~100 clips Thảo Anh listened to (IDs or file paths, and which run they came from):** `__________` Fallback: K0 marks it UNRESOLVED; the taxonomy (W) uses its own 192 items, so nothing blocks.
 - **F6 — location of the SpeedUp material (notebooks `SonicMaster_Boost_Source.ipynb`, `Audio_Triplet_Chunk_Benchmark.ipynb`, `sonic_batch.py`, the two `SonicMaster_Audio_Benchmark*.zip`, `scripts/run_analysis.py`, `scripts/compare_runtime.py`):** `__________` Fallback: search the Kaggle kernels/datasets of ALL 8 group accounts (owned or shared with them) whose names contain `boost`, `speed`, `benchmark`, `triplet`, `chunk`, `sonic_batch`; then `~/Downloads`; read-only. If not found within 60 minutes, write the exact request into BLOCKED.md, ask the user once in chat, and rebuild the 5 flags yourself in T0 from this prompt's description (they are simple).
 
 ---

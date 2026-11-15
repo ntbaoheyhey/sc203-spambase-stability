@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T10:26:46.943587+00:00
+Cập nhật UTC: 2026-11-15T10:58:17.261604+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 T0 DONE: parity 32/32 PASS, throughput 200/mode; pinned precision64 COMPLETE; EXACT vẫn mặc định.
@@ -17,7 +17,7 @@ Registry 1597 rows (thêm1 CLI T5 đã kiểm hash); audio/stems private Kaggle.
 L0: DONE, six files pushed; 21 literature sources, six case studies, 12 initial ideas; R3 examples pending.
 T0: EXACT 2.755072 s/item; APPROX 0.926122 s/item; ΔViSQOL −0.049055 [−0.106971,−0.005363].
 K0: K0_PROVENANCE.md có source/settings của ba bộ; chưa nối tới Table 1/~100 clip nghe.
-Ưu tiên: inventory 8 tài khoản → T0 GPU trong giờ đầu → viết L0 khi job chạy → K0 → T6 → T1–T3 → K1.
+Ưu tiên v25c: K0 regeneration20/Table1 → T4r4 → train staging/T6 → T5 → K1 → T8 → A.
 Tái dùng Phase R, fgd-dev, run1400; không train/tune restoration; FGD/DFT/F0/F1 FROZEN.
 R1/R2/R3; giả định 30 phút/người/ngày; kit chưa phát, chưa cần nhãn.
 CSV sau này: /Users/bao/Documents/ChatGPT/sc203/labels_v24/v25/.
@@ -25,7 +25,7 @@ Inventory: 8 PROFILE/MY + explicit shared attempts; COLLABORATION HTTP500, share
 T1/T2/T3: DONE synthetic acceptance 15/15 tests; lag sai số 0; pinned identical Mel-SSIM=1; TOOLKIT.md.
 T7: helper nhập manifest đã dùng cho 1000 run; fixture CPU t7-registry-r1 PASS; T7 DONE.
 K1: learn + H-K1a–d; candidate pool 200 train mới đã khóa, excluded 2943; chưa có vocal cohort cuối.
-T4: Python2/2 PASS; browser r3 ERROR offline pip không có Playwright; source sửa, hết3 attempts; BLOCKED.md.
+T4: Python2/2 PASS; v25c cho phép r4 với pip-env fix; nếu thất bại chỉ manual R1, không r5.
 K0: 5600/5600 headers/hash PASS, đều 1320960 frames PCM16; khóa20 items/20 sources + H-K0r, nối13kernel/input metadata, chưa regen; Table1/~100 nghe chưa nối.
-Train staging: r1 ERROR header sau49; r2 ERROR HTTP500 sau20; r3 RUNNING/private (lần cuối), bounded retries/audit exclusions.
+Train staging r3 COMPLETE:200 kiểm,198 eligible/2 loại header; T6 train198 và T4r4 đã đóng gói, chưa gửi.
 T5: r2 COMPLETE7/7unit PASS; Hann slope8.0samples/s; E9 CLI peak2040; full40C/40Cv và E1–E8 pending.
