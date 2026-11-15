@@ -13,7 +13,7 @@ Download audio/model trên Mac tiếp tục khóa; tổng download cũ toàn d�
 T6: test1000 DONE; train198 đã thu/hash-checked:119vocal/57no_vocal/22ambiguous; đủ K1/A.
 Đã tìm hai notebook SpeedUp tại Downloads/SonicMaster_SkipChunk_Study; worker src/v25/engine/upstream_boost.py.
 Đã đọc quota tám tài khoản; provenance/*_inventory.json. Quota phải đọc lại trước GPU.
-Registry1805rows; thêm198T6 train+10K0; tất cả stems/audio private Kaggle.
+Registry1813rows; thêm198T6 train+10K0; tất cả stems/audio private Kaggle.
 L0: DONE, six files pushed; 21 literature sources, six case studies, 12 initial ideas; R3 examples pending.
 T0: EXACT 2.755072 s/item; APPROX 0.926122 s/item; ΔViSQOL −0.049055 [−0.106971,−0.005363].
 K0: K0_PROVENANCE.md có source/settings của ba bộ; chưa nối tới Table 1/~100 clip nghe.
@@ -28,5 +28,5 @@ K1: cohort12train/24clips đã khóa SHA416abaa9;6vocal/6no_vocal; stageCPU COMP
 T4 r4 ERROR ở locator form sau offline/audio checks; private ZIP+checklist LISTENING_KIT.md, chờ R1~5phút; không r5.
 K0:5600header/hash+scorerinputs đã nối;20/20CPU staged;mnh5 COMPLETE corrEXACTmin.999999996;lq4 COMPLETE;2owner QUEUED; Table1 UNRESOLVED.
 Train staging r3 COMPLETE:198eligible/200;T6 COMPLETE và nhập198registryrows;không fallback.
-T5: pilot7/7PASS; khóa40vocaltrain độc lậpK1; Cv/stems FP32 đã đóng gói; full AUC chưa chạy.
+T5: pilot7/7PASS; khóa40vocaltrain độc lậpK1; Cv/stems FP32 đã đóng gói; assetsGPU RUNNING;5featurefixturesCPU đóng gói; full AUC chưa chạy.
 T8 parity50 SUBMITTED/private, cap1800s; pinned vẫn mặc định.

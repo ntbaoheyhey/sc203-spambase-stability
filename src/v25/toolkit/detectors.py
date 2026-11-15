@@ -111,13 +111,33 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('candidate');parser.add_argument('reference')
     parser.add_argument('--codes',default='E9,E10')
+    parser.add_argument('--candidate-stems');parser.add_argument('--reference-stems')
     parser.add_argument('--valid-frames',type=int);parser.add_argument('--output',required=True)
     args=parser.parse_args();assert Path('/kaggle/input').exists(),'Kaggle-only analysis'
     x,sr=sf.read(args.candidate,always_2d=True);y,rr=sf.read(args.reference,always_2d=True)
     if sr!=rr:raise ValueError('Sample-rate mismatch')
     functions={'E9':comb_features,'E10':drift_features};codes=args.codes.split(',')
-    if not codes or set(codes)-functions.keys():raise ValueError('Only E9/E10 implemented so far')
-    result={c:functions[c](x,y,sr,valid_frames=args.valid_frames) for c in codes}
+    if not codes or set(codes)-{f'E{i}' for i in range(1,11)}:raise ValueError('Expected E1–E10')
+    result={c:functions[c](x,y,sr,valid_frames=args.valid_frames) for c in codes if c in functions}
+    try:
+        from artifact_features import basic_compare,pitch_profile,pitch_compare
+    except ImportError:
+        from src.v25.toolkit.artifact_features import basic_compare,pitch_profile,pitch_compare
+    xx,yy,_=common_support(x,y,args.valid_frames)
+    basic=set(codes)&{f'E{i}' for i in range(3,9)}
+    if basic:result.update(basic_compare(xx,yy,sr,basic))
+    stems=set(codes)&{'E1','E2'}
+    if stems:
+        if not args.candidate_stems or not args.reference_stems:
+            result.update({c:dict(available=False,score=None,reason='required_stems_missing') for c in stems})
+        else:
+            with np.load(args.candidate_stems,allow_pickle=False) as a,np.load(args.reference_stems,allow_pickle=False) as b:
+                if 'E1' in stems:
+                    u,v,_=common_support(a['vocals'].T,b['vocals'].T,args.valid_frames)
+                    result['E1']=pitch_compare(pitch_profile(u,sr),pitch_profile(v,sr))
+                if 'E2' in stems:
+                    u,v,_=common_support(a['drums'].T,b['drums'].T,args.valid_frames)
+                    result.update(basic_compare(u,v,sr,['E2']))
     Path(args.output).write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
 
 

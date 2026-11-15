@@ -18,11 +18,11 @@
   },
   "script_sha256": "f0b1e2522c2778faf549065dd0c647b935030471c1691c2f8916c24f9ce1650d",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-15T11:26:59.920744+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 1200,
   "attempt": 1,
@@ -31,5 +31,30 @@
   "collect_roots": [
     "t5-assets",
     "runtime-lock.json"
-  ]
+  ],
+  "quota_before": {
+    "observed_utc": "2026-11-15T11:26:59.920684+00:00",
+    "used_hours": 9.031647684166666,
+    "reserved_hours": 0.0,
+    "available_hours": 20.968352315833336
+  },
+  "version": 1,
+  "kernel_id": 145182813,
+  "submission_history": [
+    {
+      "start_utc": "2026-11-15T11:23:49.379830+00:00",
+      "end_utc": null,
+      "status": "SUBMISSION_REJECTED",
+      "failure_cause": {
+        "error": "Maximum batch GPU session count of 2 reached.",
+        "invalid_kernels": [],
+        "invalid_datasets": []
+      },
+      "kernel_ref": "lquangnhtt/sc203-v25-t5-assets-r1",
+      "version": 0,
+      "kernel_id": 0
+    }
+  ],
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T11:29:28.096909+00:00"
 }

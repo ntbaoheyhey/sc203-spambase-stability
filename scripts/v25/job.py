@@ -79,6 +79,11 @@ def main():
         if args.action == 'collect':
             assert status in ['COMPLETE','ERROR','CANCELLED'], 'Collect only terminal output'
             import requests
+            from requests.adapters import HTTPAdapter
+            from urllib3.util.retry import Retry
+            session = requests.Session()
+            session.mount('https://', HTTPAdapter(max_retries=Retry(total=3, connect=3, read=3,
+                backoff_factor=1, status_forcelist=[408,429,500,502,503,504], allowed_methods=['GET'])))
             outputs, logs = [], []
             for page in output_pages(api,manifest['kernel_ref']):
                 logs.append(page.log or '')
@@ -95,7 +100,10 @@ def main():
                     allowed_extra=rel.as_posix() in manifest.get('collect_extra_paths',[]) and rel.suffix=='.png'
                     if not (allowed_suffix or allowed_extra) or rel.parts[0] not in manifest.get('collect_roots',['t0','offline-bootstrap','runtime-lock.json','t0-unit-tests.log']):
                         continue
-                    response = requests.get(entry.url,timeout=60); response.raise_for_status()
+                    try:
+                        response = session.get(entry.url,timeout=60); response.raise_for_status()
+                    except requests.RequestException as error:
+                        raise RuntimeError('Metadata collection failed for '+str(rel)+': '+type(error).__name__) from None
                     assert len(response.content) < 5_000_000
                     dest = folder/'collected'/rel; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(response.content)
                     outputs.append(dict(path=str(dest),bytes=len(response.content),sha256=hashlib.sha256(response.content).hexdigest()))

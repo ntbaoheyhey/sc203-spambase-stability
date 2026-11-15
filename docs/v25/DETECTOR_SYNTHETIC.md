@@ -21,3 +21,22 @@ Bằng chứng: `outputs/v25/jobs/t5-seam-pilot-r2/collected/t5-seam/{result.jso
 ## Phần còn thiếu trước DONE
 
 Khóa40 nguồn train, tạo C/Cv FP32 và injections3strengths; triển khai E1–E8, sham/control và coverage; báo AUC theo detector×strength×C/Cv với bootstrap nguồn. Medium AUC≥.85 mới chuyển sang kiểm người nghe; human AUC≥.75 là cổng riêng. Không suy AUC hoặc hiệu lực perceptual từ7unit tests.
+
+## Thiết kế khóa trước full validation (15/11)
+
+40 nguồn vocal train mới, không trùng K1, SHA cohort387dac02; C và Cv cùng nguồn. Điều kiện E1/E2 đo trên vocal/drum estimates có hash; validation dùng stem đã biết của injection, còn ảnh hưởng tách nguồn trên nhạc lỗi thật sẽ cần human validation. Không ngoại suy AUC sang no-vocal. Primary score luôn so C, kể cả Cv; giữ baseline Cv−C, không trừ để che codec deficit. ROC có40 source pairs/substrate/strength nếu đủ coverage, bootstrap theo source (seed20261115,2000 draws). Không thay nguồn/đổi dấu score sau kết quả. Medium gate≥.85 trên cả C/Cv; báo số missing thật. Cross-artifact audit giữ scores E3–E10 ở medium; E1/E2 cần đúng stem nên không giả định đầy đủ ma trận10×10.
+
+| Detector | Score chính tăng theo artifact | Low / medium / high injection |
+|---|---|---|
+| E1 | 1−ratio SD F0 increments; kèm vibrato/HNR/LPC | WORLD blend F0→median510ms+grid1semitone: .25/.65/1; negative=original-F0 WORLD sham |
+| E2 | 1−ratio onset-strength p95 trên drum | envelope smoothing60ms, wet .25/.6/.9; kèm attack10–90% |
+| E3 | mean(1−correlation) của8 envelopes >2kHz | smooth high-band envelope200ms, wet .2/.5/.85 |
+| E4 | Δlate/early energy dB quanh peaks C | IR T60=.6s, wet .1/.3/.6; early0–50ms/late50–250ms |
+| E5 | Δderivative>8RMS counts/s +100ΔHF-flatness quiet |4 clicks/s, amplitudes4/12/24×RMS; soft-clipping không được suy là đã validate |
+| E6 | RMS gain-centered 1/3-octave difference | high-shelf2kHz,+2/+6/+12dB |
+| E7 | abs Δside/mid dB | side gain .8/.5/.1 |
+| E8 | abs ΔRMSdB +abs Δshort-term LUFS std | gain .8/.5/.25; dynamics compression chưa validate |
+| E9 | median excess cepstrum at2040±44samples | delayed-copy wet .15/.35/.5; .5 là maximum equal-mix comb |
+| E10 | abs slope lag/time ms/s | resample10001/10000,10005/10000,10010/10000; SR tag giữ nguyên |
+
+Negatives E2–E10: cùng substrate qua −0.1dB +PCM16 roundtrip, không chỉ so identical. Controls thêm pure gain−3dB; E8 phải phản ứng, E3/E6/E7/E9/E10 dự kiến không. Không xem5 fixture unit tests mới là validation80 clips; hiện chưa chạy. Full validation sẽ giữ cả lỗi/null thay vì ép score0.
