@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T10:12:07.296045+00:00
+Cập nhật UTC: 2026-11-15T10:12:34.344215+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 T0 DONE: parity 32/32 PASS, throughput 200/mode; pinned precision64 COMPLETE; EXACT vẫn mặc định.
@@ -28,4 +28,4 @@ K1: learn + H-K1a–d; candidate pool 200 train mới đã khóa, excluded 2943;
 T4: Python2/2 PASS; browser r3 ERROR offline pip không có Playwright; source sửa, hết3 attempts; BLOCKED.md.
 K0: 5600/5600 headers/hash PASS, đều 1320960 frames PCM16; chưa nối Table1/~100 nghe hoặc regen20.
 Train staging: pilot4 PASS; batch r1 ERROR sau49; r2 RUNNING/private verified, ghi đủ header/ineligible, pool hash giữ nguyên; chưa T6 train. Pool không có90s liên tục.
-T5: learn + H-T5p9/p10, source E9/E10 và7 fixtures đã viết; chưa chạy, còn E1–E8 và40C/40Cv.
+T5: learn + H-T5p9/p10, pilot E9/E10 +7 fixtures PREPARED trên sirvesta128 CPU; chưa chạy, còn E1–E8 và40C/40Cv.
