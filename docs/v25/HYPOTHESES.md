@@ -20,3 +20,9 @@ Quan sát: teammate nêu chunk2 thiếu context, Claude nêu lệch vị trí; c
 
 ## H-K1d — khác biệt tail được người nghe phân biệt
 Quan sát: chưa có nghe mù của SkipChunk. Cơ chế: nếu tail artifact có độ lớn perceptual đủ, người nghe nhận ra phiên bản. Dự đoán: ABX pooled≥75%, one-sided binomial p<.05. Bác bỏ nếu không đạt đồng thời; không suy tương đương từ test thiếu power. Test: 24 ABX S_on/S_off chỉ 20–30s, 2–3 listeners, loudness match, key riêng; 12 MUSHRA-lite với hidden C và X anchor. Chi phí người nghe khoảng20 phút/người; không GPU bổ sung sau kit. Trạng thái REGISTERED; chưa có kit/nhãn.
+
+## H-T5p9 — dụng cụ comb định vị được delay đã biết
+Quan sát: K1 dự đoán seam2040samples; nhạc tự có periodicity. Cơ chế: trộn delayed copy tạo log-spectral modulation, peak real cepstrum tại delay. Dự đoán pilot: với noise stereo seed20261115, delay46ms, α={.15,.5,.8}, mọi cửa sổ1s định vị±1sample; excess tại46ms tăng theo α và medium>.1; gain-only .2× cho |peak excess|<1e-10, opposite-channel không mất peak, silence unavailable. Bác bỏ nếu bất kỳ điều kiện không đạt. Test Kaggle CPU,7 unit tests cùng H-T5p10 + CLI; cost≤20minCPU. REGISTERED, chưa chạy. Pilot không chứng minh AUC40C/40Cv hay human validity.
+
+## H-T5p10 — dụng cụ drift tách offset khỏi biến đổi timebase
+Quan sát: T3 đã recover lag cố định; K1 long-form cần slope. Cơ chế: resample1001/1000 nhưng giữ SR tag tạo lag tăng theo thời gian. Dự đoán:6s band-limited noise8kHz cho slope8000/1001 samples/s ±.6 ở cả xcorr/GCC; constant80sample delay cho offset80±1e-6 và |slope|<1e-8ms/s. Silence hoặc<3 cửa sổ hợp lệ trả unavailable; support chung và trim được ghi. Bác bỏ khi fail điều kiện; cùng pilot/cost H-T5p9. REGISTERED, chưa chạy. Bound hits/residual được giữ, không âm thầm loại cửa sổ khó.

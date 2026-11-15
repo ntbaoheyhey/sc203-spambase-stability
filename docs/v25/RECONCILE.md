@@ -17,7 +17,7 @@
 | T2 | DONE | learn/T2.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T3 | DONE | learn/T3.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; browser r3 ERROR offline pip; hết3 attempts; source sửa chưa chạy, BLOCKED.md |
-| T5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| T5 | IN PROGRESS | learn/T5.md; H-T5p9/p10; E9/E10 source +7 unit fixtures chưa chạy; full40C/40Cv và E1–E8 pending |
 | T6 | IN PROGRESS | T6_VOCAL_LABELS.md; 1000/1000 test sources hash-verified; 530/317/153 vocal/no_vocal/ambiguous; train pending |
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
 | T8 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
