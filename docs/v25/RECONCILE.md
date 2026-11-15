@@ -17,7 +17,7 @@
 | T2 | DONE | learn/T2.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T3 | DONE | learn/T3.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; browser r3 ERROR offline pip; hết3 attempts; source sửa chưa chạy, BLOCKED.md |
-| T5 | IN PROGRESS | learn/T5.md; H-T5p9/p10; E9/E10 source +7 unit fixtures chưa chạy; full40C/40Cv và E1–E8 pending |
+| T5 | IN PROGRESS | DETECTOR_SYNTHETIC.md; r2 COMPLETE7/7unit+CLI PASS,1 registry row; full40C/40Cv và E1–E8 pending |
 | T6 | IN PROGRESS | T6_VOCAL_LABELS.md; 1000/1000 test sources hash-verified; 530/317/153 vocal/no_vocal/ambiguous; train pending |
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
 | T8 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
@@ -44,3 +44,5 @@ Resume: resolved by user 2026-11-15 14:05. STOP đã lưu và gỡ; không thay 
 Tiếp tục 2026-11-15T08:16:37.754770+00:00: người dùng yêu cầu tiếp tục sau handoff; không STOP, pull up-to-date. T0 scorer r1 SUBMISSION_REJECTED do private input chưa được mount; chưa job v25 nào đang chạy theo manifest. Không suy từ trạng thái PREPARED cũ rằng scoring đã chạy.
 
 Tiếp tục goal sau bàn giao 15/11: T0 scorer r2 COMPLETE và nhập128 rows (registry1596); train-c-batch-r1 xác nhận ERROR sau49 records, assertion header item50 chưa in giá trị. T4 r2 bị từ chối mount trước compute; r3 chưa gửi. Không suy từ header r1 rằng dataset hỏng hoặc tự thay cohort.
+
+Tiếp tục goal 2026-11-15T10:24:35.089728+00:00: lượt trước chỉ bàn giao (no progress); đã kiểm lại job, T5r2 COMPLETE và7hash PASS, registry1597. Train staging r3 RUNNING; metadata K0 s14 chỉ ra dataset input thuộc owner. T4r4 vẫn chưa có ngoại lệ được chấp thuận.

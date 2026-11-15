@@ -85,3 +85,16 @@ Kiểm ngày 15/11: job `sirvesta128/sc203-v25-toolkit-synthetic-r1` COMPLETE, 1
 10. Job `t7-registry-r1` kiểm retry/conflict/tamper trên Kaggle; chưa backfill giá trị chưa biết.
 
 T7: `t7-registry-r1` COMPLETE, retry/conflict/tamper fixture PASS (0.264674 s), registry nhập 800 rows T6. Không tính đây là inference/scoring run.
+
+## T5 — detectors (E9/E10 unit PASS; nhạc/humans chưa kiểm)
+
+1. Chạy trên Kaggle: `python detectors.py S.wav C.wav --output features.json`.
+2. `--codes E9,E10` chọn hai detector hiện có; E1–E8 chưa hỗ trợ.
+3. `--valid-frames 1320960` loại phần pad đã biết; mọi cặp dùng support chung.
+4. Hai WAV phải cùng sample rate/channels; JSON ghi số mẫu trim.
+5. E9 dùng real cepstrum theo channel rồi lấy trung bình, không mono downmix.
+6. Cửa sổ1s; tìm excess candidate−reference trong5–60ms.
+7. Giữ peak toàn dải và score quanh2040/44100s±1ms, chưa đặt threshold fire.
+8. E10 báo lag/time slope, offset, residual và bound hits của xcorr/GCC-PHAT.
+9. Hann dùng cho estimate chính; untapered từng cửa sổ vẫn giữ để kiểm sai lệch.
+10. `python -m unittest test_detectors -v`: r2 PASS7/7; DETECTOR_SYNTHETIC.md ghi giới hạn.

@@ -64,3 +64,7 @@ Số đo resume: research-v5-panel 50,211,296 KiB; sonicmaster-kaggle 36,769,092
 ## Tiếp tục goal sau bàn giao — 2026-11-15T10:03:16.511574+00:00
 
 Đã kiểm `df -h /`: 122 GiB trống; 131033387008 bytes (>50 GB). `du -sk`: research-v5-panel 50.238.960 KiB; sonicmaster-kaggle 36.769.092 KiB; SonicMaster Downloads 49.720 KiB. Giữ KEEP / BACKUP-THEN-DELETE / NEVER; 0 file xóa; không tải audio/model. Tổng download cũ chưa chứng minh <60 GB, tiếp tục khóa download lớn. Không root STOP; `git pull --ff-only` up-to-date. Lượt trước chỉ xác nhận bàn giao (no progress), lượt này đã kiểm trạng thái job thật và nhập128 rows T0.
+
+## Tiếp tục theo goal — 2026-11-15T10:24:35.089728+00:00
+
+Đã kiểm df: 142706675712bytes trống (>50GB); du−sk research-v5-panel50.239.548KiB, sonicmaster-kaggle36.769.092KiB, SonicMaster Downloads49.720KiB. Giữ KEEP/BACKUP-THEN-DELETE/NEVER;0 file xóa, không tải audio/model. Download lớn vẫn khóa vì tổng cũ chưa chứng minh<60GB. Không root STOP, pull --ff-only up-to-date; giữ dirty legacy. Lượt trước no progress do chỉ bàn giao; đã tái kiểm trạng thái thật và thu T5r2.
