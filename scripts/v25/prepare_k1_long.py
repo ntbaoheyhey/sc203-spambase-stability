@@ -10,6 +10,7 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['stage','infer'])
+    parser.add_argument('--account',default='lquangnhtt',choices=['lquangnhtt','aajayagh'])
     parser.add_argument('--stage-job',default='k1-long-stage-r2')
     parser.add_argument('--attempt',type=int,default=1,choices=[1,2,3]);args=parser.parse_args()
     base=Path('outputs/v25/cohorts/k1_train12.json');k1=json.loads(base.read_text())
@@ -30,9 +31,11 @@ def main():
             construction='deg1 then deg2 then deg3 of each source; three distinct degraded clips of the SAME original 30-second interval',
             natural_contiguous_90s=False,limitation='The pinned dataset cannot provide three consecutive original-time intervals. This is a synthetic 90-second seam/length proxy, not natural full-song evidence.')
         cp.write_text(json.dumps(proxy,indent=2)+'\n')
-    cohort=json.loads(cp.read_text());job='k1-long-'+args.phase+'-r'+str(args.attempt);ref='lquangnhtt/sc203-v25-'+job
+    account=args.account
+    assert args.phase=='infer' or account=='lquangnhtt'
+    cohort=json.loads(cp.read_text());job='k1-long-'+args.phase+('-'+account if account!='lquangnhtt' else '')+'-r'+str(args.attempt);ref=account+'/sc203-v25-'+job
     folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=False)
-    spec=dict(job=job,account='lquangnhtt',kernel_ref=ref,code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+    spec=dict(job=job,account=account,kernel_ref=ref,code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         cohort=cohort,cohort_sha256=sha(cp))
     metadata=dict(id=ref,title='SC203 v25 '+job,code_file='run.py',language='python',kernel_type='script',
         is_private=True,enable_gpu=args.phase=='infer',enable_internet=args.phase=='stage',dataset_sources=[],kernel_sources=[])
@@ -50,8 +53,18 @@ def main():
         files.update({n:Path('src/v25/engine',n).read_text() for n in ['core.py','runlog.py']})
         files.update({n:Path('scripts/v25',n).read_text() for n in ['k0_regeneration_worker.py','k1_long_worker.py']})
         files.update({n:Path('src/v25/toolkit',n).read_text() for n in ['align.py','detectors.py']})
-        spec.update(stage_sha256=sha(sp),runtime_sha256=sha('outputs/v25/jobs/k0-stage-lquangnhtt-r1/collected/k0-stage/result.json'),wheels=json.loads(old['files']['wheels-expected.json']))
-        metadata['kernel_sources']=[m['kernel_ref'],'lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1']
+        runtime_job='k0-stage-'+account+'-r1'
+        rp=Path('outputs/v25/jobs')/runtime_job/'collected/k0-stage/result.json'
+        rm=json.loads(rp.parents[2].joinpath('manifest.json').read_text())
+        assert rm['status']=='COMPLETE' and rm['account']==account
+        assert any(o['path']==str(rp) and o['sha256']==sha(rp) for o in rm['outputs'])
+        spec.update(stage_sha256=sha(sp),runtime_sha256=sha(rp),wheels=json.loads(old['files']['wheels-expected.json']))
+        metadata['kernel_sources']=[m['kernel_ref'],rm['kernel_ref']]
+        if account!='lquangnhtt':
+            receipt=Path('outputs/v25/provenance/k1_long_inputs_'+account+'.json');pin=json.loads(receipt.read_text())
+            assert pin['private_verified'] and pin['owner']==account and not pin['error'] and pin['source_result_sha256']==sha(sp)
+            spec.update(stage_sha256=pin['stage_result_sha256'],stage_result_name=pin['stage_result_name'])
+            metadata['dataset_sources']=[pin['ref']];metadata['kernel_sources']=[rm['kernel_ref']]
         action="""from k0_regeneration_worker import sha
 roots=[p.parent for p in Path('/kaggle/input').rglob('k0-stage/result.json') if sha(p)==b['spec']['runtime_sha256']]
 assert len(roots)==1
@@ -75,7 +88,11 @@ if __name__=='__main__':
 __ACTION__
 '''.replace('__BLOB__',blob).replace('__ACTION__','\n'.join('    '+line for line in action.splitlines()))
     ast.parse(code);(folder/'run.py').write_text(code)
-    manifest=dict(account='lquangnhtt',kernel_ref=ref,code_commit=spec['code_commit'],inputs=[dict(ref=str(cp),sha256=sha(cp))],
+    inputs=[dict(ref=str(cp),sha256=sha(cp))]
+    if args.phase=='infer':
+        inputs.extend([dict(ref=str(sp),sha256=sha(sp)),dict(ref=str(rp),sha256=sha(rp))])
+        if account!='lquangnhtt':inputs.append(dict(ref=str(receipt),sha256=sha(receipt)))
+    manifest=dict(account=account,kernel_ref=ref,code_commit=spec['code_commit'],inputs=inputs,
         source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()},script_sha256=sha(folder/'run.py'),
         outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,timeout_s=timeout,
         attempt=args.attempt,created_utc=datetime.now(timezone.utc).isoformat(),result_path=output+'/result.json',collect_roots=[output,'runtime-lock.json'])

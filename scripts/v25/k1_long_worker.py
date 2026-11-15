@@ -46,7 +46,7 @@ def worker(rank,spec,stage_root,runtime_root,rows):
 
 def main(spec):
     assert Path('/kaggle/input').exists();start=time.perf_counter();out=Path('k1-long');out.mkdir()
-    stages=[p for p in Path('/kaggle/input').rglob('k1-long-stage/result.json') if sha(p)==spec['stage_sha256']]
+    stages=[p for p in Path('/kaggle/input').rglob(spec.get('stage_result_name','k1-long-stage/result.json')) if sha(p)==spec['stage_sha256']]
     runtimes=[p for p in Path('/kaggle/input').rglob('k0-stage/result.json') if sha(p)==spec['runtime_sha256']]
     assert len(stages)==len(runtimes)==1
     stage=json.loads(stages[0].read_text());assert stage['cohort_sha256']==spec['cohort_sha256']

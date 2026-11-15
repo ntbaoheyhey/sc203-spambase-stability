@@ -22,12 +22,16 @@
   },
   "script_sha256": "8f51733838a4893cced5e8bbccc000161b9b18bc4d5c52c38712f0ea6b9bb6f6",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-15T14:46:41.186431+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "SUBMISSION_REJECTED",
+  "failure_cause": {
+    "error": "Maximum batch GPU session count of 2 reached.",
+    "invalid_kernels": [],
+    "invalid_datasets": []
+  },
   "timeout_s": 900,
   "attempt": 1,
   "created_utc": "2026-11-15T13:36:05.480636+00:00",
@@ -35,5 +39,16 @@
   "collect_roots": [
     "k1-long",
     "runtime-lock.json"
-  ]
+  ],
+  "submission_commit": "724e7120e587a2b0f053b185b81a7e9153322b84",
+  "quota_before": {
+    "observed_utc": "2026-11-15T14:46:41.186375+00:00",
+    "used_hours": 11.074275453611111,
+    "reserved_hours": 0.0,
+    "available_hours": 18.92572454638889
+  },
+  "quota_hours_cap": 0.25,
+  "gpu_count": 2,
+  "version": 0,
+  "kernel_id": 0
 }

@@ -1,0 +1,44 @@
+--- a/infer_single.py
++++ b/infer_single.py
+@@ -169,18 +169,29 @@
+         last = wav[:, :, -overlap:].to(device)
+         prev_cond = vae.encode(last).latent_dist.mode().transpose(1, 2)  # [1, T', C]
+ 
+-    # --------- Crossfade stitch ----------
+-    final = decoded_chunks[0]  # [1, 2, T]
+-    for i in range(1, len(decoded_chunks)):
+-        prev = final[:, :, -overlap:]
+-        curr = decoded_chunks[i][:, :, :overlap]
+-        alpha = torch.linspace(1.0, 0.0, steps=overlap).view(1, 1, -1)
+-        beta = 1.0 - alpha
+-        blended = prev * alpha + curr * beta
+-        final = torch.cat(
+-            [final[:, :, :-overlap], blended, decoded_chunks[i][:, :, overlap:]],
+-            dim=2,
+-        )
++    # Place decoded chunks at their true input starts, not decoded tail offsets.
++    final = torch.zeros((1, 2, T), dtype=decoded_chunks[0].dtype)
++    weight_sum = torch.zeros(T, dtype=decoded_chunks[0].dtype)
++    starts = [i * stride for i in range(len(decoded_chunks))]
++    for i, (wav, start) in enumerate(zip(decoded_chunks, starts)):
++        stop = min(start + wav.shape[-1], T)
++        if stop <= start:
++            continue
++        weight = torch.ones(stop - start, dtype=wav.dtype)
++        if i:
++            overlap_end = min(starts[i - 1] + decoded_chunks[i - 1].shape[-1], stop)
++            size = max(0, overlap_end - start)
++            if size:
++                weight[:size] *= torch.linspace(0.0, 1.0, size)
++        if i + 1 < len(decoded_chunks):
++            overlap_start = max(starts[i + 1], start)
++            size = max(0, stop - overlap_start)
++            if size:
++                weight[-size:] *= torch.linspace(1.0, 0.0, size)
++        final[..., start:stop] += wav[..., :stop-start] * weight
++        weight_sum[start:stop] += weight
++    covered = weight_sum > 0
++    final[..., covered] /= weight_sum[covered]
+ 
+     # --------- Save (honor extension) ----------
+     out_path = Path(args.output)

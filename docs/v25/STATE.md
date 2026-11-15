@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật: 2026-11-15T15:04:43.308588+00:00; REQUEST v25g nguyên byte; IN_PROGRESS.
+Cập nhật: 2026-11-15T15:08:52.441590+00:00; REQUEST v25g nguyên byte; IN_PROGRESS.
 Branch research-v5-panel; pull --ff-only up-to-date; không root STOP.
 Disk >50 GB; SC203 101304916 KiB; 5 legacy files giữ nguyên, đã backup SHA.
 Mac chỉ orchestration/metadata; không tải audio/model; tổng download cũ <60GB chưa xác minh.
@@ -11,7 +11,7 @@ T6 DONE test1000=530/317/153; train198=119/57/22 vocal/no_vocal/ambiguous.
 K0 DONE20/20items,40/40regions EXACT; mincorr.9999999781;5600 làS_on.
 Scorer→Table1/F7 UNRESOLVED; search closed; không Reproductionv2.
 K1 inference COMPLETE24clips/4arms; CPU scorep0/p1 RUNNING; không submit lại.
-K1 long lquang rejected2GPU limit, chưa compute; đang relay12inputs sangprivateaaj để dùng slot trống.
+K1 long lquang rejected2GPU limit trước compute; mirror aaj PRIVATE_VERIFIED,12inputs; job900s đã đóng gói.
 Long proxy nối3degradation cùng30s; loại splice30/60s khỏi seam interpretation.
 A stage gốc64/128PCM identities DONE; giữ62configs và budget32Kaggle quota-hours gồm pilot.
 A pilot4×29 EXACT QUEUED; chưa runtime/projection/quality; không submit lại.
