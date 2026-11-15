@@ -32,7 +32,7 @@ Phiên bản v25i,16/11/2026. Quy trình tái dùng; W cần nhãn tự động 
 | Ví dụ | Bằng chứng bắt buộc trước kết luận | Tình trạng |
 |---|---|---|
 | K1: alignment hay content drift? | Chunks + S_fix + E9/E10 + ViSQOL/PQ, gồm kết quả bác bỏ | Synthesis COMPLETE; H-a PASS, H-c chưa equivalence, H-b/d inconclusive vì E9 |
-| A: precision/steps hay codec tạo E1? | Cv/V/S, seed floor, OFAT và detector hợp lệ | Pilot RUNNING16:56UTC; chưa có kết luận |
+| A: precision/steps hay codec tạo E1? | Cv/V/S, seed floor, OFAT và detector hợp lệ | Pilot COMPLETE116; projection4/4PASS; full62×64 sweep khởi chạy, chưa quality/importance |
 | W: một lỗi thuộc stage nào? | Nhãn tự động, independent-family agreement, timestamp và train replication | W1 audio hoàn tất; chưa có nhãn W2 |
 
 Nguồn phương pháp đã mở: [SonicMaster A.9–A.10](https://arxiv.org/html/2508.03448v5), [FAD cho nhạc, §3.3–4](https://arxiv.org/html/2311.01616v2), [webMUSHRA: randomize, loop, hidden reference](https://github.com/audiolabs/webMUSHRA/blob/master/doc/experimenter.md). Chỉ tái dùng cách kiểm; không suy phương pháp trong paper phù hợp SonicMaster khi chưa định vị.

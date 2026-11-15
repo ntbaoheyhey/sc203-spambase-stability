@@ -37,7 +37,7 @@ Pinned CPU FP32 cho FAD,KL×1000,Mel-SSIM,PQ; thêm ViSQOL và detector chỉ sa
 
 Human listening là kế hoạch tương lai do người thực hiện: randomized/blinded paired preference hoặc MUSHRA, reference/anchor rõ, participant screening và consent theo quy trình nhóm; power/sample size dựa pilot người, chưa tuyển/chạy. Không ghi đã nghe hoặc gán perceived improvement từ PQ.
 
-Kill sớm: residual đưa noise/reverb trở lại→fail comparator/margins; correction chỉ lợi reconstruction→kill nếu không transfer S; E1 không đạt AUC/order consistency→loại ear; gain biến mất ngoài synthetic TRAIN→thu hẹp/kill claim; prior art đã có cùng cơ chế→đổi claim và đối chứng; CPU scorer/binding mismatch→INCONCLUSIVE, sửa measurement trước claim; ngân sách/queue không đủ→giảm số cấu hình theo timing đã khóa, không giảm theo quality.
+Kill sớm: residual đưa noise/reverb trở lại→fail comparator/margins; correction chỉ lợi reconstruction→kill nếu không transfer S; E1 không đạt AUC/order consistency→loại ear; gain biến mất ngoài synthetic TRAIN→thu hẹp/kill claim; prior art đã có cùng cơ chế→đổi claim và đối chứng; CPU scorer/binding mismatch→INCONCLUSIVE, sửa measurement trước claim; ngân sách/queue không đủ→chỉ giảm balanced subset cho100step/rk4 theo timing đãkhóa nếu cần, khôngbỏconfigs hoặc giảmtheoquality.
 
 ## Venue đã kiểm
 
