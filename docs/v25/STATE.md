@@ -26,7 +26,7 @@ T1/T2/T3: DONE synthetic acceptance 15/15 tests; lag sai số 0; pinned identica
 T7: helper nhập manifest đã dùng cho 1000 run; fixture CPU t7-registry-r1 PASS; T7 DONE.
 K1: learn + H-K1a–d; candidate pool 200 train mới đã khóa, excluded 2943; chưa có vocal cohort cuối.
 T4 r4 ERROR ở locator form sau offline/audio checks; private ZIP+checklist LISTENING_KIT.md, chờ R1~5phút; không r5.
-K0:5600 header/hash PASS;20item khóa;4CPU staging RUNNING/private; scorer discovery đang nối run7000; chưa regen/Table1.
+K0:5600 header/hash PASS;20item khóa;CPU staging16/20đã thu;4 còn chạy,3GPU regen đã đóng gói; scorer discovery đang nối run7000; chưa regen/Table1.
 Train staging r3 COMPLETE:198/200 eligible; T6 train198 RUNNING/private; không cần fallback.
 T5: r2 COMPLETE7/7unit PASS; Hann slope8.0samples/s; E9 CLI peak2040; full40C/40Cv và E1–E8 pending.
-T8: learn/H-T8 + evaluator batch và parity50 đã đóng gói; chưa gửi, pinned vẫn mặc định.
+T8 parity50 SUBMITTED/private, cap1800s; pinned vẫn mặc định.

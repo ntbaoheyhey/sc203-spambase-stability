@@ -51,3 +51,7 @@ Bốn job `k0-headers-*-r1` ERROR trước đọc audio vì module giải nén �
 ### Metadata đầu vào của20 mục đã khóa
 
 Đã đọc lại13kernel bằng đúng owner: source SHA256 khớp cohort, private=true. `outputs/v25/provenance/k0/regeneration_inputs.json` nối20cases/prompt với selected input assets (PCM16 hashes), stage/cases hashes và dataset sources gốc. Metadata production đã đối chiếu revision/shard/case-hash; waveform còn remote, chưa đọc hoặc tái sinh trên Mac. Job regeneration phải kiểm stage_manifest/input/output hashes thực trên Kaggle trước infer. Đây là bước hoàn tất discovery, chưa là correlation hoặc bằng chứng Table1.
+
+### v25c — liên kết scorer đã tìm
+
+Đã đọc52 scoring kernels trên8account (12/12/13/15 trên4owner production,4owner còn lại không có scorer7000 trong inventory). 5.586/5.586 production waveform hashes khớp per-item scorer records; `scorer_hash_link.json` giữ hash từng bảng. Đây là liên kết input→scorer có bằng chứng, chưa phải liên kết scorer→Table1. Còn14benchmark để nối riêng. CPU staging đã kiểm16/20input+originaloutput cho3owner;4còn lại đang chạy. Không tính metric mới trên Mac.
