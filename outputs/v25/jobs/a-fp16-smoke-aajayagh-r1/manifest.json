@@ -31,11 +31,11 @@
   },
   "script_sha256": "368c2db9c25aebbd597fce525c409bf65b28ca6857817b576ed19e33d994aed6",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-15T18:08:36.901288+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 900,
   "attempt": 1,
@@ -50,5 +50,29 @@
     "projection_sha256": "435bb070ad0e9f3dc602c5e0c1b358375ec422c15798c692951e3feb0fa3605b",
     "purpose": "FP16 initialization regression",
     "cap_quota_hours": 0.25
-  }
+  },
+  "submission_commit": "c67d2d10f7493543cbf8e4627192cc76973be565",
+  "capacity_before": {
+    "observed_utc": "2026-11-15T18:08:35.921351+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p01-aajayagh-r1",
+        "status": "QUEUED"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-15T18:08:36.900906+00:00",
+    "used_hours": 0.953495,
+    "reserved_hours": 0.0,
+    "available_hours": 29.046505
+  },
+  "quota_hours_cap": 0.25,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145241965,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T18:11:06.810248+00:00"
 }

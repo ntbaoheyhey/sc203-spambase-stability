@@ -17,7 +17,7 @@
 | T2 | DONE | learn/T2.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T3 | DONE | learn/T3.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T4 | CANCELLED_BY_USER | v25g: giữ code; không manual check/kit/rater |
-| T5 | IN PROGRESS | unit7/7 và feature5/5 PASS;40vocal cohort khóa; wheelbuild10 COMPLETE; private owner wheel dataset; assetsr2 COMPLETE40C/Cv/stems; E9focused validation SUBMITTED, E1pilot SUBMITTED; AUC pending |
+| T5 | IN PROGRESS | unit7/7 và feature5/5 PASS;40vocal cohort khóa; wheelbuild10 COMPLETE; private owner wheel dataset; assetsr2 COMPLETE40C/Cv/stems; E9focused validation SUBMITTED, E1pilot SUBMITTED; E9syntheticPASS/chưaadopt;E1pending |
 | T6 | DONE | T6_VOCAL_LABELS.md; 1000test +198train hash-verified; train119/57/22vocal/no_vocal/ambiguous; K1 cohort12 và A64 đã khóa |
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
 | T8 | CLOSED — NOT ADOPTED | T8_EVALUATOR_CHECK.md: CPU50/50, KL×1000 fail gate; giữ pinned evaluator; không retry |
@@ -31,10 +31,10 @@
 | W4 | IN PROGRESS | learn/W4.md đã mở nguồn; chưa analysis hoặc nhãn |
 | W5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | R1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| R2 | v25i CANDIDATES DONE; PILOT RESULTS PARTIAL | METHOD_CANDIDATES:12candidates/≥4ý tưởng riêng/36queries/ranking; M03COMPLETE/KILL; M02COMPLETE/PENDING_FULL_COMPARATORS; M05COMPLETE/KILL;blendsCOMPLETE; chưaWIN |
+| R2 | v25i CANDIDATES DONE; PILOT RESULTS PARTIAL | METHOD_CANDIDATES:12candidates/≥4ý tưởng riêng/36queries/ranking; M03COMPLETE/KILL; M02COMPLETE/KILL(fullfrontier+FAD); M05COMPLETE/KILL;blendsCOMPLETE; chưaWIN |
 | R3 | IN PROGRESS | RESEARCH_PLAYBOOK có K1/W3 và lessons; PhaseA causal/importance interpretation chờ results |
 
 DONE được kế thừa; trạng thái hiện hành theo STATE và manifest. Các pause/scope stop cũ đã resolved; BLOCKED giữ lịch sử.
 
 ## Phiên v25i, 16/11 VN
-RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SCALE_UP_PLAN bản đầu đãpush. METHOD PILOTS là scope mới được cho phép; bảng v25g ởtrên không cấm đào tạo nhỏ. Đã cóM03KILL vàsweep bắtđầu dưới boundeddispatcher;4/13shards đãsubmit,9PREPARED;dispatcher dừng do p02codefailure. Chưađượcnói toàn13job đãsubmit. Fullfrontier/FAD vàremainingA pending; forecasttiming đãCOMPLETE vàtrìnhbàytrongSCALE_UP_PLAN. Trạng thái thực theo manifest; tài liệu mô tả thiết kế không thay kết quả.
+RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SCALE_UP_PLAN bản đầu đãpush. METHOD PILOTS là scope mới được cho phép; bảng v25g ởtrên không cấm đào tạo nhỏ. Đã cóM03KILL vàsweep bắtđầu dưới boundeddispatcher;4/13shards đãsubmit,9PREPARED;dispatcher dừng do p02codefailure. Chưađượcnói toàn13job đãsubmit. Fullfrontier/FAD COMPLETE:3KILL;remainingA pending; forecasttiming đãCOMPLETE vàtrìnhbàytrongSCALE_UP_PLAN. Trạng thái thực theo manifest; tài liệu mô tả thiết kế không thay kết quả.

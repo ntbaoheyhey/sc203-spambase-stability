@@ -47,14 +47,16 @@ def main():
             assert budget['quality_numbers_read']==0 and budget['total_cap_quota_hours']<=32
             # Count every packaged reservation, including prior attempts. A retry
             # needs a reconciled plan; it cannot silently spend another full cap.
-            reservations=[];indices=[]
-            for other in (root/'outputs/v25/jobs').glob('*/manifest.json'):
-                row=json.loads(other.read_text());binding=row.get('phase_a_contract',{})
-                if binding.get('sha256')==contract['sha256']:
-                    reservations.append(row['timeout_s']/3600);indices.append(binding['job_index'])
-            assert len(indices)==len(set(indices)), 'Duplicate Phase A allocation; reconcile retry cost before launch'
-            assert set(indices)=={j['index'] for j in budget['jobs']}, 'Package the complete budget plan first'
-            assert budget['pilot_charge_quota_hours']+sum(reservations)<=32+1e-9
+            from a_budget import load as phase_a_budget
+            reservation=phase_a_budget(root)
+            assert folder.name in reservation['current_jobs'], 'Superseded attempt cannot launch'
+            if manifest.get('phase_a_repair'):
+                repair=manifest['phase_a_repair'];proof=root/repair['result_path']
+                assert hashlib.sha256(proof.read_bytes()).hexdigest()==repair['sha256']
+                smoke=json.loads(proof.read_text())
+                assert smoke['status']=='COMPLETE_A_FP16_REPAIR_SMOKE' and smoke['all_pass']
+                assert smoke['core_sha256']==manifest['source_hashes']['core.py']
+            manifest['phase_a_total_reservation_quota_hours']=reservation['total_cap_quota_hours']
         manifest['submission_commit'] = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
         metadata = json.loads((folder/'kernel-metadata.json').read_text())
         assert metadata['is_private'] is True and metadata['id'].startswith(account+'/sc203-')

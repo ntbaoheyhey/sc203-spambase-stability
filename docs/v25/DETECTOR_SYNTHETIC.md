@@ -46,3 +46,9 @@ Kết quả fixture mới: `sirvesta128/sc203-v25-t5-features-pilot-r1` COMPLETE
 ## Assets đã kiểm 16/11 VN
 
 `t5-assets-r2` COMPLETE:40TRAIN sources C/Cv/stems, common valid1320960frames, worker386,430532445s, GPU-hours0,21468362913611114. Năm metadata hashes hợp lệ;40registry rows nhập. Đây chưa là AUC hoặc adoption. Worker validation cũ thiếu đủ controls v25g; không launch bản đó để gán nhãn. E9 dùng đủ harmless/self/swap gate; E1 bắt đầu bằng4-source feasibility/coverage pilot.
+
+## E9 focused validation — 16/11 VN
+
+Đã kiểm `t5-focus-e9-validation-r1` COMPLETE:40TRAIN vocal sources×C/Cv,1.520 ordered pairs;worker720,046126255sCPU,0GPU;6metadata hashes đúng,1.520registry rows nhập. Cả3strengths ởC/Cv đềuAUC1,0,CI95%[1,0;1,0],hit@train10%FPR1,0; selfFA0/40 mỗi substrate; canonical swap consistency1,0. Medium gate PASS trênC vàCv.
+
+Ngưỡng hiện diện khóa từ200harmlessC controls là2,0630723950559598e−6; harmlessFA C=5%, **Cv=29,5%**. Đây là giới hạn specificity/transport quan trọng; AUC perfect trênechoinjection không chứng minh detector đặc hiệu cho lỗi comb trong output thực. Không thay ngưỡng sau kếtquả. `adopted_ears=[]`: còn thiếu agreement với featurefamily độc lập trên192, chưa hợp lệ để gán taxonomy hoặc dùngE9 làmendpoint method. Swap ởđây kiểm routing/repeatability của reference-metric, không hai ears độc lập. No-vocal và phảnứng với artifacts khác chưavalidated.

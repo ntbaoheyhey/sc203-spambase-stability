@@ -122,3 +122,10 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 - **Nguồn:** `learn/A_FP16_REPAIR.md` (PyTorch/Diffusers/source đã mở); `a-sweep-p02-aajayagh-r1/kernel.log`; `k1-long-score-aajayagh-r1/collected/k1-long-score/result.json`.
 - **Đã kiểm:** K1 proxy S_off/S_fix lagspan xcorr8159–8161samples, GCC8160 ở cả4sources, khôngboundhit; phù hợp drift hình học4×2040. Không gán nhãn E9 hoặc gain full-song.
 - **Quyết định:** launch bounded repair smoke trước retryA; aggregate r2 dùngmount thayinline embeddings sauHTTP400/404r1. M05KILL giữ nguyên; method diagnostic đãSUBMITTED/privateverified, không córescore/tuning.
+
+## 2026-11-15T18:12:11.410201+00:00 — Không có winner sau full frontier
+
+- **Học:** gain nhỏ của một scalar soS không đủ đối đầu tradeoff củasimplebaselines; FADcohort còn cóthểđi hướngkhác.
+- **Nguồn:** `method-aggregate-r2/collected/method-aggregate/{result.json,M02.json,M03.json,M05.json}`; actualcohort FADparity vànecessarygate reproduction assertions PASS.
+- **Đã kiểm:** cả3KILL. M02 ΔFAD+0,0443778678, CI95%[+0,0254991173;+0,0668661880], vượtmargin+0,02; khôngPQ/ViSQOLendpoint thắngmọicomparator.
+- **Quyết định:** khôngscale ba phiênbản, khôngnớigate. M02chỉbestnecessarysignal đểthiếtkế hypothesis mới trênnguồnmới. E9syntheticPASS chưaadoption; thêmCvfalsealarm29,5% vào limitations. SửaA chỉinfrastructure, khôngđổimatrix hoặcchọnbằngquality.

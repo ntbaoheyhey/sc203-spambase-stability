@@ -1,6 +1,6 @@
 # Từ pilot đến paper — bản đầu v25i
 
-M03 và M05 đã KILL ở necessary gate so S; chưa có phương pháp WIN. M02 đã qua necessary gain/scalarNI soS nhưng cònchờ fullcomparators/FAD, đang ưu tiên để kiểm: phục hồi residual codec có gate bảo toàn restoration. Đây là kế hoạch có điều kiện, không phải claim gain hay quyết định scale-up đã được chứng minh. Kết quả pilot sẽ cập nhật tên/claim; nếu cả3 KILL, chỉ giữ cơ chế có bằng chứng tốt nhất cho vòng hypothesis mới trên nguồn khác.
+Cả M02/M03/M05 đã **KILL trong full aggregate; chưa có WIN**. M02 có tín hiệu ViSQOL cần thiết tốt nhất so S (+0,0009305232; CI99,1667% [+0,0002766259;+0,0018009096]), nhưng thất bại full frontier và FAD noninferiority. Bản kế hoạch giữ M02 như giả thuyết codec residual có gate để thiết kế vòng mới trên nguồn mới; không mở replication/scale-up cho phiên bản bị KILL. Phase A và diagnostic dùng để chọn câu hỏi tiếp, không cứu dev cũ.
 
 ## Phương pháp và câu hỏi
 
@@ -73,3 +73,7 @@ M03 COMPLETE24sources,1541,610228774sCPUworker; scalar gain gate KILL vì PQ/ViS
 Hai cột GPU là cácpipeline **thay thế**, không cộng. T0 đãđo2,75507244444s/item cho cảsessionhaiGPU. RateM03+metrics64,23375953225s/item gồmsetup bêntrongworker vàmetrics, khôngphảicorrection-only latency; khônggồmouterbootstrap, mount/staging, queue, storage/network. LegacyS/V/Cv10,32517434786s/item amortizeCv/7variants; kịch bản1variant cầnđolạitừđầu. Chia8accounts chỉlàgiảđịnh cóinput+quota+slot, hiệnchỉ2ownersđủAassets; khônghứa lịch9,17ngày CPU từgiảđịnh16sessions liên tục nhưthờigian thực tế.
 
 Quyết định: khôngtựđộng generate/score toàn23,5k×7. Saukhi cómethodđủgate, bắtđầureplication198 vớibaselineđãhash-verified cóthểreuse; scoreheld-out theo protocol, training cầnmanifest/rate riêng. Bước198×7 ởprior đangnằmtrong24GPUquota-h và48CPUwall-h đãthiếtkế, nhưngchi phíthựctế cầnfreshpilotvàaccess. ForecastCPUcap5phút bổsung riêng vào16h method/comparator/aggregate; đây khôngphải chi phíGPU. M03KILL khôngđượcscale chỉ vìforecastrẻ.
+
+### Quyết định sau full aggregate
+
+Không launch replication198 hoặc23,5k cho ba phiên bản hiện tại. Giữ outline cóđiềukiện; paper chưa cómethodclaim. Bước quyếtđịnh kếtiếp: kết thúc PhaseA để tìm inferencefactor cóevidence; đọc posthoc residual-energy diagnostic để phânbiệt gate gầnidentity với residual lớn; sauđó viết hypothesis vàpilot mới source-disjoint nếu cònngânsách. Khôngtune24dev vàkhôngmở10reserve trongphiên. E9 chỉqua syntheticgate, chưaadopt; harmlessCvFA29,5% vàthiếuindependentagreement vẫn làmmentor taxonomy21–22/11 córủiro.

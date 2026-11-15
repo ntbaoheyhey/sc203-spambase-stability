@@ -1,6 +1,6 @@
 # Pilot phương pháp v25i
 
-Thiết kế trước kết quả; khóa bằng commit launch và SHA của split/spec. Năm job đã COMPLETE/private-verified; M03 và M05 KILL ở necessary gate; M02 PENDING_FULL_COMPARATORS. Hai blend shards đã thu đủ. Chưa có WIN. Mọi thay đổi sau khi xem dev tạo nghiên cứu mới với nguồn đánh giá mới; không cứu phiên bản này bằng tuning dev.
+Thiết kế và split khóa trước kết quả. Cả năm method/comparator jobs và full aggregate đã COMPLETE: **M02, M03, M05 đều KILL; không có WIN.** Mọi thay đổi sau khi xem dev tạo nghiên cứu mới với nguồn đánh giá mới; không cứu phiên bản này bằng tuning dev.
 
 ## Câu hỏi và phân chia
 
@@ -78,3 +78,17 @@ Forecast timing-only COMPLETE trênKaggle cócap5phútCPU riêng, bổsung16hcap
 KILL vì PQ không loại 0 và ViSQOL giảm; scalar NI so S vẫn qua margins. Không chỉnh correction bằng dev. Mel-SSIM Δ−0,0013203708, CI95% [−0,0022936612; −0,0000821566]; KL×1000 Δ+0,0237442559, CI95% [−0,0017140064; +0,0497044183]. Full aggregate/frontier/FAD đã đủ input hashes và được package theo tiêu chí khóa.
 
 Diagnostic M02/M03 riêng là post-hoc, dùng output đã lưu, không rerender/rescore/tune; cap thêm 0,5 CPU wall-h. Tổng worst-case method/comparator/aggregate + forecast + diagnostic = 16,5833333333 CPU wall-h, dưới 30; chia shared caps vẫn dưới 10/method. Chưa có diagnostic result.
+
+## Full frontier và FAD — verdict cuối của ba phiên bản
+
+`method-aggregate-r2` COMPLETE trên Kaggle, worker46,5548506sCPU;6metadata/figure hashes đúng;3registry rows nhập. Parity FAD với công thức pinned trêncohort thực qua1e−6; bảng soS scalar tái lập necessarygate trong1e−12. Giữ nguyên bootstrap10.000scalar/2.000FAD vàtấtcảmargin.
+
+| Method | Full verdict | ΔFAD so S, CI95% | Lý do |
+|---|---|---|---|
+| M02 | KILL | +0,0443778678 [0,0254991173;0,0668661880] | ViSQOLgain soS rất nhỏ không trội mọi comparator; FADsoS vượtmargin+0,02 |
+| M03 | KILL | +0,0389791714 [0,0153425250;0,0685237387] | Necessarygainfail; fullfrontier/NI cũngfail |
+| M05 | KILL | +0,0511277997 [0,0324940678;0,0728014770] | ViSQOLgiảm; fullfrontier/NI fail |
+
+M02 vẫn là ứng viên cónecessary signal tốt nhất trongba phiên bản đãthử, nhưng khôngđượcscale nhưwinner: soM1 ΔViSQOL−0,0575919074, CI99,1667%[−0,2907644393;+0,2167260179]; so blend0,1 ΔViSQOL−0,0046054279 [−0,0247862600;+0,0206043880]. Không endpointPQ/ViSQOL nào thắng cùngendpoint trêncả7comparators cho bất kỳmethod. NI trênmọicomparator rấtchặt vàMel đốiX/M1 thấtbại; riêngFADsoS đãđủ làmM02khôngWIN. Không đổi quy tắc saukếtquả.
+
+Hình đãtạo trênKaggle: `outputs/v25/jobs/method-aggregate-r2/collected/method-aggregate/method_effects_vs_S.png`. Hình chỉ soS; verdict dùng đầyđủfrontier. FADn24 cóbias/phươngsai; KILL là quyếtđịnhphiênbản theo protocol, không proof mọi residualmethod vôích. Posthoc mechanism diagnostic chỉgiảithích, khôngđảo verdict.

@@ -13,6 +13,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'v24'))
 from kaggle_access import authenticate
+from a_budget import load as phase_a_budget
 
 ACTIVE = {'QUEUED', 'RUNNING', 'SUBMITTED', 'SUBMITTING', 'CANCEL_REQUESTED'}
 TERMINAL = {'COMPLETE', 'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'}
@@ -43,14 +44,8 @@ def cycle():
     plan = json.loads(plan_path.read_text())
     assert plan['status'] == 'COMPLETE_A_TIMING_PROJECTION' and plan['total_cap_quota_hours'] <= 32
     assert plan['n_configs'] == 62 and plan['quality_numbers_read'] == 0
-    paths = []
-    for path in sorted(root.glob('*/manifest.json')):
-        row = json.loads(path.read_text())
-        if row.get('phase_a_contract', {}).get('sha256') == digest:
-            paths.append(path)
-    indices = [json.loads(p.read_text())['phase_a_contract']['job_index'] for p in paths]
-    assert len(indices) == len(set(indices)) == len(plan['jobs'])
-    assert set(indices) == {j['index'] for j in plan['jobs']}
+    reservation=phase_a_budget()
+    paths=reservation['paths']
     # Refresh only known SC203 GPU sessions. Queued sessions count toward two.
     counts = Counter()
     for path in sorted(root.glob('*/manifest.json')):
@@ -87,7 +82,7 @@ def cycle():
         print(json.dumps(dict(event='SUBMITTED', job=path.parent.name, account=row['account'])), flush=True)
     states = Counter(json.loads(p.read_text())['status'] for p in paths)
     print(json.dumps(dict(event='A_PLAN_STATUS', utc=datetime.now(timezone.utc).isoformat(),
-                          states=dict(states), gpu_active=dict(counts), total_cap_quota_hours=plan['total_cap_quota_hours'])), flush=True)
+                          states=dict(states), gpu_active=dict(counts), total_cap_quota_hours=reservation['total_cap_quota_hours'])), flush=True)
     return states['COMPLETE'] == len(paths)
 
 

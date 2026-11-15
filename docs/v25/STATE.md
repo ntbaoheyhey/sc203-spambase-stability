@@ -1,15 +1,15 @@
-# SC203 v25i — IN_PROGRESS, 2026-11-15T18:08:22.172067+00:00
-Chỉ worktree/branch research-v5-panel; không subagents; không STOP; disk>50GB; legacy5 SHA nguyên.
-Mac edit/package/AST/metadata; compute/tests Kaggle; EXACT FP32+pinnedCPU; T8 NOT ADOPTED.
-K1 short đãpush; longproxy scorer COMPLETE4/12comparisons, lagspan≈8160 samples;8hash/12registryrows;khôngnatural90s.
-A full62×64 khóa; cap26,9529186236quota-h trước retries; 4/13submitted,9PREPARED.
-Handoff: dispatcher exec26177 đã STOP/exit1 do A-p02 ERROR deepcopy nonleaf VAE; không restart bản cũ.
-A-p02 codeattempt1; coreFP16 init đãsửa; smoke4sources cap900s PREPARED,commit/push trướclaunch; retrybudget chưa khóa.
-A-p00lquang/p01aaj QUEUED,p03lquang RUNNING; chưa migrate/cancel/duplicate; poll known jobs.
-M03/M05 COMPLETE/KILL; M02 COMPLETE/PENDING_FULL_COMPARATORS, ΔViSQOL+.0009305232; chưa WIN.
-Hai blends COMPLETE; aggregate-r1 HTTP400+lookup404,0compute; r2mount cùnghash PREPARED; diagnostic SUBMITTED/privateverified.
-M02/M03 posthoc diagnostic package cap1800s; tổng method+forecast+diagnostic cap16,5833333333CPUh; không rescue.
-A-score pilot COMPLETE4/repeatPASS diff0; full scoring sau shard COMPLETE, cùngowner vìcross403.
-T5E9validation+E1pilot4 RUNNING; chưaadoption. Registry4179rows; K1long diagnostic đãcollect/import.
-Registry4167rows; 5methodjobs đủ; fullgate cầnFAD/frontier trướcclaim; reserve10/test không dùng.
-Tiếp tục sửaA vàcollectmethods; commit/push≤30phút; STATE≤15lines nếucontext dài.
+# SC203 v25i — IN_PROGRESS, 2026-11-15T18:12:11.410201+00:00
+Chỉworktree/branch research-v5-panel; khôngsubagents; khôngSTOP; disk>50GB; legacy5hash nguyên.
+Macedit/package/AST/metadata; compute/testsKaggle; EXACTFP32+pinnedCPU; T8NOTADOPTED.
+K1short/longproxy COMPLETE; long4sources lagspan≈8160samples; khôngnatural90s; E9firecriteria chưađủ.
+M02/M03/M05 fullaggregate-r2 COMPLETE/KILL; chưaWIN; M02ΔVQ+.0009305 nhưngΔFAD+.04438 CI95[.02550,.06687].
+Hai blends COMPLETE; aggregate6hash/3registryrows; methoddiagnostic-r1 RUNNING, khôngrescue/tunedev.
+A62×64 khóa; originalcap26,9529186236quota-h; 4/13submitted,9PREPARED; dispatcher26177 STOPexit1.
+A-p02ERROR codeattempt1 deepcopyVAE; inventory17files/0audio/0partial; khôngretryđếnrepairPASS.
+A-p00/p01QUEUED,p03RUNNING; FP16smoke-aaj-r1 RUNNING cap900s; corefix đãpushc67d2d10f7.
+Retryguard tínhđủtimeoutmọiattempt+smoke; a-budget-tests-r1 PREPARED8fixtures CPUcap300s; commit/push rồi submit.
+Sau2gatesPASS: repackage9unsubmitted+newp02r2 cùngconfigs/account; fullreservation≤32; restart1dispatcher.
+A-scorepilotCOMPLETE4/repeatPASS; scoringcùngowner khiinferenceshardCOMPLETE; crossowner403.
+E9focusedCOMPLETE40/1520pairs/AUC1/selfFA0/swap1; CvharmlessFA29,5%; chưaindependentagreement/adoption.
+E1pilot4RUNNING; registry5702rows; test/reserve untouched; forecast/scaleplan cậpnhật3KILL.
+Tiếp tụccollectsmoke/methoddiag vàsửaA; khôngpause; commit/push≤30phút,STATE≤15lines.
