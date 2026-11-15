@@ -40,6 +40,14 @@ def main(spec):
     (out/'fad_recipe.json').write_text(json.dumps(dict(status='COMPLETE_FAD_RECIPE_FIXTURES',rows=fad,
         pass_parity=all(r['pass_parity'] for r in fad),atol=1e-6,rtol=1e-8,numpy=np.__version__,
         candidate_sha256=sha('evaluate.py'),pinned_sha256=sha('paired_metrics.py')),indent=2)+'\n')
+    if spec.get('fad_only'):
+        with (out/'RUN_REGISTRY.csv').open() as f:registry=list(csv.DictReader(f))
+        for row in registry:row['gpu_h']='0';row['metrics_ref']=spec['kernel_ref']+'/design-checks/fad_recipe.json'
+        with (out/'RUN_REGISTRY.csv').open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=FIELDS);w.writeheader();w.writerows(registry)
+        result=dict(status='COMPLETE_FAD_RECIPE_RECHECK',fad_pass=all(r['pass_parity'] for r in fad),
+            fad_max_absdiff=max(r['absdiff'] for r in fad),wall_s=time.perf_counter()-start,gpu_h=0,
+            files={n:sha(out/n) for n in ['fad_recipe.json','RUN_REGISTRY.csv']},a_budget_recomputed=False)
+        (out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result),flush=True);return
     roots=[p.parent for p in Path('/kaggle/input').rglob('t0/result.json') if sha(p)==spec['t0_sha256']]
     assert len(roots)==1
     t0=json.loads((roots[0]/'result.json').read_text());pins={r['path']:r['sha256'] for r in t0['outputs']}

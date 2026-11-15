@@ -1,0 +1,1103 @@
+{
+  "status": "COMPLETE_A_BUDGET_EXTRAPOLATION_NOT_RUNTIME_MEASUREMENT",
+  "n_configs": 62,
+  "n_items": 64,
+  "inference_count": 3968,
+  "timings_measured_T0": {
+    "EXACT": {
+      "vae_encode_s": 1.644872158499993,
+      "vae_decode_s": 2.018018853000001,
+      "inference_s": 1.7628303745000835,
+      "stitch_s": 0.001488595500120482,
+      "residual_s": 0.008413794499972482
+    },
+    "APPROX": {
+      "vae_encode_s": 0.5455862255000739,
+      "vae_decode_s": 0.579695839499891,
+      "inference_s": 0.6711374100000285,
+      "stitch_s": 0.001563079500101594,
+      "residual_s": 0.008153545999903145
+    }
+  },
+  "rows": [
+    {
+      "config_id": "O00",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 5.43413518050005,
+      "estimated_T4_h_64": 0.09660684765333422
+    },
+    {
+      "config_id": "O01",
+      "family": "OFAT",
+      "params": {
+        "steps": 5,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 4.552719993250008,
+      "estimated_T4_h_64": 0.08093724432444459
+    },
+    {
+      "config_id": "O02",
+      "family": "OFAT",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 8.078380742250175,
+      "estimated_T4_h_64": 0.1436156576400031
+    },
+    {
+      "config_id": "O03",
+      "family": "OFAT",
+      "params": {
+        "steps": 50,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 12.485456678500384,
+      "estimated_T4_h_64": 0.22196367428445127
+    },
+    {
+      "config_id": "O04",
+      "family": "OFAT",
+      "params": {
+        "steps": 100,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 21.2996085510008,
+      "estimated_T4_h_64": 0.3786597075733476
+    },
+    {
+      "config_id": "O05",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 10.7226263040003,
+      "estimated_T4_h_64": 0.190624467626672
+    },
+    {
+      "config_id": "O06",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 2,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 7.1969655550001335,
+      "estimated_T4_h_64": 0.12794605431111347
+    },
+    {
+      "config_id": "O07",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 7.1969655550001335,
+      "estimated_T4_h_64": 0.12794605431111347
+    },
+    {
+      "config_id": "O08",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 7.1969655550001335,
+      "estimated_T4_h_64": 0.12794605431111347
+    },
+    {
+      "config_id": "O09",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 1,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 5.43413518050005,
+      "estimated_T4_h_64": 0.09660684765333422
+    },
+    {
+      "config_id": "O10",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 2,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 5.43413518050005,
+      "estimated_T4_h_64": 0.09660684765333422
+    },
+    {
+      "config_id": "O11",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 3,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 5.43413518050005,
+      "estimated_T4_h_64": 0.09660684765333422
+    },
+    {
+      "config_id": "O12",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 4,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 5.43413518050005,
+      "estimated_T4_h_64": 0.09660684765333422
+    },
+    {
+      "config_id": "O13",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "vae_fp16",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 2.896526234000021,
+      "estimated_T4_h_64": 0.05149379971555593
+    },
+    {
+      "config_id": "O14",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "amp",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 4.342442215999995,
+      "estimated_T4_h_64": 0.0771989727288888
+    },
+    {
+      "config_id": "O15",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "both",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 1.8048332694999658,
+      "estimated_T4_h_64": 0.032085924791110505
+    },
+    {
+      "config_id": "O16",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 5.43413518050005,
+      "estimated_T4_h_64": 0.09660684765333422
+    },
+    {
+      "config_id": "O17",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "empty",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 5.43413518050005,
+      "estimated_T4_h_64": 0.09660684765333422
+    },
+    {
+      "config_id": "O18",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 5.43413518050005,
+      "estimated_T4_h_64": 0.09660684765333422
+    },
+    {
+      "config_id": "O19",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 11.416561080500097,
+      "estimated_T4_h_64": 0.20296108587555728
+    },
+    {
+      "config_id": "O20",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "peak_minus1"
+      },
+      "estimated_single_GPU_s_per_item": 5.43413518050005,
+      "estimated_T4_h_64": 0.09660684765333422
+    },
+    {
+      "config_id": "O21",
+      "family": "OFAT",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 5.43413518050005,
+      "estimated_T4_h_64": 0.09660684765333422
+    },
+    {
+      "config_id": "J00",
+      "family": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 4,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 20.0775575391674,
+      "estimated_T4_h_64": 0.3569343562518649
+    },
+    {
+      "config_id": "J01",
+      "family": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 1,
+        "precision": "vae_fp16",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 5.974914543166733,
+      "estimated_T4_h_64": 0.10622070298963081
+    },
+    {
+      "config_id": "J02",
+      "family": "joint",
+      "params": {
+        "steps": 100,
+        "solver": "rk4",
+        "guidance": 3,
+        "seed": 1,
+        "precision": "amp",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 57.362297606002244,
+      "estimated_T4_h_64": 1.0197741796622621
+    },
+    {
+      "config_id": "J03",
+      "family": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 2,
+        "precision": "amp",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "peak_minus1"
+      },
+      "estimated_single_GPU_s_per_item": 10.575449971500044,
+      "estimated_T4_h_64": 0.1880079994933341
+    },
+    {
+      "config_id": "J04",
+      "family": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 0,
+        "precision": "both",
+        "prompt_mode": "empty",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 3.1203912041665944,
+      "estimated_T4_h_64": 0.05547362140740612
+    },
+    {
+      "config_id": "J05",
+      "family": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 1,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 78.40411531150328,
+      "estimated_T4_h_64": 1.3938509388711693
+    },
+    {
+      "config_id": "J06",
+      "family": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 2,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 5.540771795750146,
+      "estimated_T4_h_64": 0.09850260970222482
+    },
+    {
+      "config_id": "J07",
+      "family": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "rk4",
+        "guidance": 2,
+        "seed": 4,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 15.236338855500605,
+      "estimated_T4_h_64": 0.2708682463200108
+    },
+    {
+      "config_id": "J08",
+      "family": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "rk4",
+        "guidance": 3,
+        "seed": 4,
+        "precision": "fp32",
+        "prompt_mode": "empty",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 74.1845197860033,
+      "estimated_T4_h_64": 1.3188359073067255
+    },
+    {
+      "config_id": "J09",
+      "family": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "rk4",
+        "guidance": 2,
+        "seed": 1,
+        "precision": "vae_fp16",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 143.47568375417325,
+      "estimated_T4_h_64": 2.550678822296413
+    },
+    {
+      "config_id": "J10",
+      "family": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 1,
+        "precision": "both",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 7.845069959500222,
+      "estimated_T4_h_64": 0.13946791039111506
+    },
+    {
+      "config_id": "J11",
+      "family": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 2,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "peak_minus1"
+      },
+      "estimated_single_GPU_s_per_item": 5.974914543166733,
+      "estimated_T4_h_64": 0.10622070298963081
+    },
+    {
+      "config_id": "J12",
+      "family": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 4,
+        "precision": "both",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 1.8048332694999658,
+      "estimated_T4_h_64": 0.032085924791110505
+    },
+    {
+      "config_id": "J13",
+      "family": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 2,
+        "precision": "vae_fp16",
+        "prompt_mode": "empty",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 5.974914543166733,
+      "estimated_T4_h_64": 0.10622070298963081
+    },
+    {
+      "config_id": "J14",
+      "family": "joint",
+      "params": {
+        "steps": 100,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 2,
+        "precision": "fp32",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "peak_minus1"
+      },
+      "estimated_single_GPU_s_per_item": 38.92791229600164,
+      "estimated_T4_h_64": 0.6920517741511402
+    },
+    {
+      "config_id": "J15",
+      "family": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 1,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 11.263405666666984,
+      "estimated_T4_h_64": 0.2002383229629686
+    },
+    {
+      "config_id": "J16",
+      "family": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "rk4",
+        "guidance": 2,
+        "seed": 1,
+        "precision": "fp32",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 78.40411531150328,
+      "estimated_T4_h_64": 1.3938509388711693
+    },
+    {
+      "config_id": "J17",
+      "family": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 0,
+        "precision": "both",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 7.845069959500222,
+      "estimated_T4_h_64": 0.13946791039111506
+    },
+    {
+      "config_id": "J18",
+      "family": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "rk4",
+        "guidance": 4.5,
+        "seed": 4,
+        "precision": "amp",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 18.629098891500387,
+      "estimated_T4_h_64": 0.33118398029334023
+    },
+    {
+      "config_id": "J19",
+      "family": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 3,
+        "precision": "amp",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 5.013579626000023,
+      "estimated_T4_h_64": 0.08913030446222264
+    },
+    {
+      "config_id": "J20",
+      "family": "joint",
+      "params": {
+        "steps": 100,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 3,
+        "precision": "amp",
+        "prompt_mode": "empty",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 61.581893131502206,
+      "estimated_T4_h_64": 1.094789211226706
+    },
+    {
+      "config_id": "J21",
+      "family": "joint",
+      "params": {
+        "steps": 100,
+        "solver": "Euler",
+        "guidance": 1,
+        "seed": 3,
+        "precision": "amp",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 10.382678906000251,
+      "estimated_T4_h_64": 0.18458095832889335
+    },
+    {
+      "config_id": "J22",
+      "family": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 2,
+        "seed": 1,
+        "precision": "amp",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 7.026991856000109,
+      "estimated_T4_h_64": 0.12492429966222415
+    },
+    {
+      "config_id": "J23",
+      "family": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 1,
+        "precision": "amp",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 17.094053006000536,
+      "estimated_T4_h_64": 0.30389427566223176
+    },
+    {
+      "config_id": "J24",
+      "family": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "rk4",
+        "guidance": 4.5,
+        "seed": 1,
+        "precision": "amp",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 17.094053006000536,
+      "estimated_T4_h_64": 0.30389427566223176
+    },
+    {
+      "config_id": "J25",
+      "family": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 2,
+        "seed": 1,
+        "precision": "both",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 9.16062789416685,
+      "estimated_T4_h_64": 0.16285560700741067
+    },
+    {
+      "config_id": "J26",
+      "family": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 2,
+        "precision": "fp32",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "peak_minus1"
+      },
+      "estimated_single_GPU_s_per_item": 14.942221829500264,
+      "estimated_T4_h_64": 0.2656394991911158
+    },
+    {
+      "config_id": "J27",
+      "family": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 0,
+        "precision": "vae_fp16",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 9.5005752921669,
+      "estimated_T4_h_64": 0.16889911630518933
+    },
+    {
+      "config_id": "J28",
+      "family": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 4,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 18.761999604500772,
+      "estimated_T4_h_64": 0.3335466596355693
+    },
+    {
+      "config_id": "J29",
+      "family": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 4.5,
+        "seed": 2,
+        "precision": "fp32",
+        "prompt_mode": "empty",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 12.485456678500384,
+      "estimated_T4_h_64": 0.22196367428445127
+    },
+    {
+      "config_id": "J30",
+      "family": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "rk4",
+        "guidance": 1,
+        "seed": 1,
+        "precision": "vae_fp16",
+        "prompt_mode": "alt_prompt",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "peak_minus1"
+      },
+      "estimated_single_GPU_s_per_item": 4.659356608500104,
+      "estimated_T4_h_64": 0.08283300637333518
+    },
+    {
+      "config_id": "J31",
+      "family": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "rk4",
+        "guidance": 2,
+        "seed": 3,
+        "precision": "fp32",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "peak_minus1"
+      },
+      "estimated_single_GPU_s_per_item": 17.773947802000635,
+      "estimated_T4_h_64": 0.31598129425778904
+    },
+    {
+      "config_id": "J32",
+      "family": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 4,
+        "precision": "both",
+        "prompt_mode": "empty",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 3.791528614166623,
+      "estimated_T4_h_64": 0.06740495314073996
+    },
+    {
+      "config_id": "J33",
+      "family": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "rk4",
+        "guidance": 4.5,
+        "seed": 1,
+        "precision": "vae_fp16",
+        "prompt_mode": "empty",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 71.64691083950328,
+      "estimated_T4_h_64": 1.2737228593689471
+    },
+    {
+      "config_id": "J34",
+      "family": "joint",
+      "params": {
+        "steps": 100,
+        "solver": "rk4",
+        "guidance": 4.5,
+        "seed": 0,
+        "precision": "vae_fp16",
+        "prompt_mode": "empty",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 142.16012581950662,
+      "estimated_T4_h_64": 2.527291125680118
+    },
+    {
+      "config_id": "J35",
+      "family": "joint",
+      "params": {
+        "steps": 10,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 3,
+        "precision": "vae_fp16",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 9.5005752921669,
+      "estimated_T4_h_64": 0.16889911630518933
+    },
+    {
+      "config_id": "J36",
+      "family": "joint",
+      "params": {
+        "steps": 25,
+        "solver": "Euler",
+        "guidance": 2,
+        "seed": 0,
+        "precision": "vae_fp16",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_off",
+        "input_gain": "none"
+      },
+      "estimated_single_GPU_s_per_item": 20.0775575391674,
+      "estimated_T4_h_64": 0.3569343562518649
+    },
+    {
+      "config_id": "J37",
+      "family": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "Euler",
+        "guidance": 3,
+        "seed": 2,
+        "precision": "fp32",
+        "prompt_mode": "empty",
+        "vae_mode": "sample",
+        "chunk": "S_off",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 11.416561080500097,
+      "estimated_T4_h_64": 0.20296108587555728
+    },
+    {
+      "config_id": "J38",
+      "family": "joint",
+      "params": {
+        "steps": 5,
+        "solver": "rk4",
+        "guidance": 3,
+        "seed": 4,
+        "precision": "both",
+        "prompt_mode": "given",
+        "vae_mode": "sample",
+        "chunk": "S_on",
+        "input_gain": "lufs_minus14"
+      },
+      "estimated_single_GPU_s_per_item": 3.818245499500051,
+      "estimated_T4_h_64": 0.06787991999111202
+    },
+    {
+      "config_id": "J39",
+      "family": "joint",
+      "params": {
+        "steps": 50,
+        "solver": "rk4",
+        "guidance": 2,
+        "seed": 4,
+        "precision": "both",
+        "prompt_mode": "given",
+        "vae_mode": "mode",
+        "chunk": "S_on",
+        "input_gain": "peak_minus1"
+      },
+      "estimated_single_GPU_s_per_item": 27.979192259501076,
+      "estimated_T4_h_64": 0.4974078623911302
+    }
+  ],
+  "estimated_T4_h_by_family": {
+    "OFAT": 2.729447174026714,
+    "joint": 19.315369013196293
+  },
+  "estimated_T4_h": 22.044816187223006,
+  "estimated_with_30percent_reserve_T4_h": 28.65826104338991,
+  "cap_T4_h": 4,
+  "fits_estimated_cap": false,
+  "assumptions": [
+    "T0 component medians transfer to A",
+    "Partial precision costs compose from EXACT/APPROX components",
+    "rk4 is4 model evaluations per step",
+    "CFG>1 doubles transformer cost",
+    "Two chunks approximately double codec/flow with extra10s carry encode",
+    "No inference caching or batching beyond verified T0 engine",
+    "30percent reserve is a planning allowance, not a proven upper bound"
+  ],
+  "excludes": [
+    "CPU metric/importance time",
+    "additional Cv/V and HTDemucs GPU work",
+    "exact reruns for selected precision screening contrasts"
+  ],
+  "matrix_sha256": "ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb",
+  "t0_result_sha256": "c4a71be0e8e16425f873f77d4d6cb42c110be59d2c9859f6cc074d12a6e1a35c",
+  "science_runs_A": 0
+}

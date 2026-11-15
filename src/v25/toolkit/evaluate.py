@@ -1,5 +1,8 @@
 """Batched evaluator adapter. Use only after the recorded T8 parity gate passes."""
 import argparse
+import ast
+from functools import lru_cache
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 import inspect
 import json
@@ -67,15 +70,21 @@ class BatchEvaluator:
         return out,time.perf_counter()-start
 
 
+@lru_cache(maxsize=1)
+def _pinned_fad():
+    path=Path(__file__).with_name('paired_metrics.py')
+    source=path.read_bytes()
+    assert hashlib.sha256(source).hexdigest()=='b556aa48a11dabac658579956b2f0e086a9a4f2514d7ae4eeb4873a87d2137e4'
+    nodes=[n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name in ['psd_sqrt','frechet_distance']]
+    assert len(nodes)==2
+    namespace={'np':np}
+    exec(compile(ast.Module(body=nodes,type_ignores=[]),'pinned-FAD-recipe','exec'),namespace)
+    return namespace['frechet_distance']
+
+
 def frechet(embeddings,reference):
-    """Set-level Gaussian FAD, PSD eigensolver; never a per-item score."""
-    a,b=np.asarray(embeddings,dtype=np.float64),np.asarray(reference,dtype=np.float64)
-    assert a.ndim==b.ndim==2 and a.shape[1]==b.shape[1] and len(a)>1 and len(b)>1
-    ca,cb=np.cov(a,rowvar=False),np.cov(b,rowvar=False)
-    ev,q=np.linalg.eigh(ca);root=(q*np.sqrt(np.maximum(ev,0)))@q.T
-    inner=root@cb@root;inner=(inner+inner.T)/2
-    value=float(np.sum((a.mean(0)-b.mean(0))**2)+np.trace(ca)+np.trace(cb)-2*np.sqrt(np.maximum(np.linalg.eigvalsh(inner),0)).sum())
-    return max(0.,value)
+    """Use the exact pinned set-level recipe, including its roundoff policy."""
+    return _pinned_fad()(embeddings,reference)
 
 
 def main():
