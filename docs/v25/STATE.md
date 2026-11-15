@@ -3,7 +3,7 @@ Cập nhật UTC: 2026-11-15T07:08:17.845028+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 Resume người dùng 2026-11-15; quy tắc scope đã làm rõ trong REQUEST.md §3.
-T0: src/v25/engine/core.py là NHÁP chưa kiểm cú pháp/test/model; chưa submit GPU.
+T0: engine/2 control paths + acceptance 16/64/200 PREPARED; AST pass, numeric tests pending Kaggle.
 Inventory rerun có kết quả trong provenance; COLLABORATION API HTTP 500, PROFILE/MY fallback có đếm owner/shared.
 Không mở nội dung dataset ngoài SC203; không truy cập thư mục ZAIC; không dùng tài khoản ngoài tám tên.
 Nhánh: research-v5-panel; S1 supersede v24 commit 2264b01fb2; S1–S3/WP2/source push cb2168611c.
@@ -16,7 +16,7 @@ Download audio/model trên Mac tiếp tục khóa; tổng download cũ toàn d�
 Đã đọc quota tám tài khoản; provenance/*_inventory.json. Quota phải đọc lại trước GPU.
 Job v25 đã gửi: 0. Inference/scoring/test số v25 đã chạy: 0.
 L0: đọc một phần source/paper; sáu tài liệu chưa viết xong. Không DONE.
-T0: source có, EXACT/OFFICIAL/APPROX chưa kiểm định.
+T0: ENGINE_CHECK.md + learn/T0.md + H-T0a-c; acceptance pending.
 K0: inventory có; chưa gắn bộ run7000 nào với Table 1 hoặc ~100 clip nghe.
 Ưu tiên: inventory 8 tài khoản → T0 GPU trong giờ đầu → viết L0 khi job chạy → K0 → T6 → T1–T3 → K1.
 Tái dùng Phase R, fgd-dev, run1400; không train/tune restoration; FGD/DFT/F0/F1 FROZEN.

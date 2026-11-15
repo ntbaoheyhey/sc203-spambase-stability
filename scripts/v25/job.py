@@ -1,0 +1,105 @@
+"""Private SC203 Kaggle submit/status/metadata collection; one mutable manifest."""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'v24'))
+from kaggle_access import authenticate, quota, output_pages
+
+IMAGE = 'gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01'
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def write(path, value):
+    path.write_text(json.dumps(value,indent=2)+'\n')
+
+
+def main():
+    parser = argparse.ArgumentParser(); parser.add_argument('action', choices=['submit','status','collect'])
+    parser.add_argument('folder'); args = parser.parse_args()
+    root = Path.cwd(); folder = Path(args.folder); path = folder/'manifest.json'
+    manifest = json.loads(path.read_text()); account = manifest['account']
+    assert not (root/'STOP').exists() and not (root.parents[1]/'STOP').exists()
+    assert shutil.disk_usage(root).free >= 50_000_000_000
+    api = authenticate(account)
+    if args.action == 'submit':
+        print((root/'docs/v25/STATE.md').read_text(), flush=True)
+        assert manifest['status'] == 'PREPARED'
+        source = (folder/'run.py').read_text()
+        assert hashlib.sha256(source.encode()).hexdigest() == manifest['script_sha256']
+        committed = subprocess.check_output(['git','show','HEAD:'+str(folder/'run.py')])
+        assert committed == source.encode(), 'Commit the exact script before GPU'
+        metadata = json.loads((folder/'kernel-metadata.json').read_text())
+        assert metadata['is_private'] is True and metadata['id'].startswith(account+'/sc203-')
+        fresh = quota(api); manifest['quota_before'] = dict(observed_utc=now(), **fresh)
+        assert fresh['available_hours'] >= manifest['timeout_s']*2/3600
+        from kagglesdk.kernels.types.kernels_api_service import ApiSaveKernelRequest, ApiGetKernelRequest
+        request = ApiSaveKernelRequest(); request.slug = metadata['id']; request.new_title = metadata['title']
+        request.text = source; request.language = 'python'; request.kernel_type = 'script'
+        request.is_private = True; request.enable_gpu = True; request.enable_tpu = False
+        request.enable_internet = metadata['enable_internet']; request.machine_shape = 'NvidiaTeslaT4'
+        request.docker_image = IMAGE; request.docker_image_pinning_type = 'original'
+        request.session_timeout_seconds = manifest['timeout_s']
+        request.dataset_data_sources = metadata['dataset_sources']; request.kernel_data_sources = metadata['kernel_sources']
+        request.competition_data_sources = []
+        manifest['status'] = 'SUBMITTING'; manifest['start_utc'] = now(); write(path, manifest)
+        with api.build_kaggle_client() as client:
+            saved = client.kernels.kernels_api_client.save_kernel(request)
+        manifest['kernel_ref'] = (saved.ref or metadata['id']).removeprefix('/code/')
+        manifest['version'] = saved.version_number; manifest['kernel_id'] = saved.kernel_id
+        if saved.error or saved.invalid_kernel_sources or saved.invalid_dataset_sources:
+            manifest['status'] = 'SUBMISSION_REJECTED'
+            manifest['failure_cause'] = dict(error=saved.error,
+                invalid_kernels=list(saved.invalid_kernel_sources), invalid_datasets=list(saved.invalid_dataset_sources))
+            write(path,manifest); print(json.dumps(manifest['failure_cause'])); return
+        manifest['status'] = 'SUBMITTED'; write(path,manifest)
+        get = ApiGetKernelRequest(); get.user_name,get.kernel_slug = manifest['kernel_ref'].split('/')
+        with api.build_kaggle_client() as client:
+            remote = client.kernels.kernels_api_client.get_kernel(get)
+        assert remote.metadata.is_private and remote.metadata.enable_gpu
+        assert remote.metadata.machine_shape == 'NvidiaTeslaT4' and remote.metadata.docker_image == IMAGE
+        assert hashlib.sha256(remote.blob.source.encode()).hexdigest() == manifest['script_sha256']
+        manifest['private_verified'] = True; write(path,manifest)
+    else:
+        status = api.kernels_status(manifest['kernel_ref']).status.name
+        manifest['status'] = status; manifest['last_checked_utc'] = now()
+        if args.action == 'collect':
+            assert status in ['COMPLETE','ERROR','CANCELLED'], 'Collect only terminal output'
+            import requests
+            outputs, logs = [], []
+            for page in output_pages(api,manifest['kernel_ref']):
+                logs.append(page.log or '')
+                for entry in page.files:
+                    rel = Path(entry.file_name)
+                    assert not rel.is_absolute() and '..' not in rel.parts
+                    # Audio remains private on Kaggle; small science tables/logs only.
+                    if rel.suffix not in ['.json','.jsonl','.csv','.txt'] or rel.parts[0] not in ['t0','offline-bootstrap','runtime-lock.json']:
+                        continue
+                    response = requests.get(entry.url,timeout=60); response.raise_for_status()
+                    assert len(response.content) < 5_000_000
+                    dest = folder/'collected'/rel; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(response.content)
+                    outputs.append(dict(path=str(dest),bytes=len(response.content),sha256=hashlib.sha256(response.content).hexdigest()))
+            # Kernel logs do not contain credentials; keep only worker output, no signed URLs.
+            log = '\n'.join(logs)
+            import re
+            log = re.sub(r'https?://\S+', '[URL]', log)
+            (folder/'kernel.log').write_text(log)
+            manifest['outputs'] = outputs; manifest['end_utc'] = now()
+            result_path = folder/'collected/t0/result.json'
+            if result_path.exists():
+                result = json.loads(result_path.read_text())
+                manifest['gpu_hours'] = result['wall_s']*2/3600
+                manifest['failure_cause'] = None if result['status'] == 'COMPLETE_PARITY_THROUGHPUT' else 'See worker JSON and kernel.log'
+        write(path,manifest)
+    print(json.dumps({k:manifest.get(k) for k in ['kernel_ref','status','private_verified','quota_before','failure_cause']}),flush=True)
+
+
+if __name__ == '__main__':
+    main()

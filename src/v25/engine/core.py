@@ -12,6 +12,7 @@ import time
 import numpy as np
 import soundfile as sf
 import torch
+from runlog import append_run
 
 SR = 44100
 CHUNK = 30 * SR
@@ -94,7 +95,8 @@ def stitch_chunks(chunks, starts, length, method='official'):
         if stop <= start:
             continue
         weight = torch.ones(stop-start, dtype=wave.dtype)
-        if i:\n            overlap_end = min(starts[i-1] + chunks[i-1].shape[-1], stop)
+        if i:
+            overlap_end = min(starts[i-1] + chunks[i-1].shape[-1], stop)
             size = max(0, overlap_end-start)
             if size:
                 weight[:size] *= torch.linspace(0., 1., size)
@@ -119,12 +121,14 @@ def tensor_stats(value):
 
 
 class Engine:
-    def __init__(self, runtime, model_config):
+    def __init__(self, runtime, model_config, registry_path='RUN_REGISTRY.csv', context=None):
         assert torch.cuda.is_available(), 'All model computation must run on Kaggle CUDA'
         self.runtime = Path(runtime)
         self.model_config = model_config
         self.model = self.vae32 = self.vae16 = None
         self.load_seconds = 0.
+        self.registry_path = registry_path
+        self.context = context or {}
 
     def load(self):
         if self.model is not None:
@@ -162,6 +166,8 @@ class Engine:
     @torch.inference_mode()
     def infer(self, audio, item, config, chunk_directory=None):
         config.validate()
+        wall_begin = time.perf_counter()
+        load_before = self.load_seconds
         self.load()
         if config.vae_fp16 and self.vae16 is None:
             # Preserve original FP32 weights; half()->float() would corrupt EXACT.
@@ -172,7 +178,7 @@ class Engine:
         assert torch.isfinite(audio).all()
         torch.manual_seed(config.seed)
         torch.cuda.manual_seed_all(config.seed)
-        timings, trace = {}, []
+        timings, trace = {'load_s': self.load_seconds-load_before, 'io_s': 0.}, []
         def stamp(name, begin):
             torch.cuda.synchronize()
             timings[name] = timings.get(name, 0.) + time.perf_counter()-begin
@@ -217,9 +223,11 @@ class Engine:
             decoded.append(wave)
             stamp('vae_decode_s', begin)
             if config.save_chunks:
+                io_begin = time.perf_counter()
                 assert chunk_directory is not None
                 p = Path(chunk_directory);p.mkdir(parents=True, exist_ok=True)
                 sf.write(p/f'chunk_{i}.wav', wave[0].T.numpy(), SR, subtype='FLOAT')
+                timings['io_s'] += time.perf_counter()-io_begin
             if i < len(latent)-1:
                 begin = time.perf_counter()
                 dist = vae.encode(wave[..., -OVERLAP:].to('cuda', dtype=dtype)).latent_dist
@@ -236,4 +244,7 @@ class Engine:
                       output_length_rule='right_pad_zero_or_trim_to_input; score_common_valid_support')
         if not config.persistent:
             self.unload()
+        record['wall_s'] = time.perf_counter()-wall_begin
+        record['run_id'] = append_run(self.registry_path, self.context, config, item,
+            record['wall_s'], dict(n_chunks=len(decoded), output_frames=final.shape[-1]))
         return final, record
