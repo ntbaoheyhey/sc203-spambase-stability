@@ -12,7 +12,6 @@ def main(spec):
     assert Path('/kaggle/input').exists()
     from k0_regeneration_worker import sha
     started = time.perf_counter()
-    out = Path('t5-assets'); out.mkdir()
     roots = [p.parent for p in Path('/kaggle/input').rglob('k0-stage/result.json') if sha(p) == spec['runtime_sha256']]
     assert len(roots) == 1
     runtime = roots[0]
@@ -24,6 +23,8 @@ def main(spec):
     os.environ['PIP_NO_INDEX'] = '1'; os.environ['PIP_FIND_LINKS'] = str(runtime/'wheels')
     from kaggle_runtime import configure
     configure()
+    # configure() may execv this script; create outputs only after that boundary.
+    out = Path('t5-assets'); out.mkdir()
     env = {k:v for k,v in os.environ.items() if k not in ['PIP_NO_INDEX','PIP_FIND_LINKS']}
     subprocess.run([sys.executable,'-m','pip','install','-q','demucs==4.0.1'],env=env,check=True)
     import numpy as np

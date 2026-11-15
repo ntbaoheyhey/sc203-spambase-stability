@@ -1,5 +1,6 @@
 """Lock independent vocal train sources and package C/Cv validation assets."""
 import ast
+import argparse
 import base64
 import csv
 from datetime import datetime,timezone
@@ -15,6 +16,7 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--attempt',type=int,choices=[1,2,3],default=1);args=parser.parse_args()
     cohort_path=Path('outputs/v25/cohorts/t5_train40.json')
     stage=Path('outputs/v25/jobs/train-c-batch-r3/collected/train-stage/result.json')
     labels=Path('outputs/v25/jobs/t6-vocals-train198-r1/collected/v25-vocals/vocal_labels.csv')
@@ -34,7 +36,7 @@ def main():
         scope='40 vocal sources chosen for E1 coverage; no no-vocal external-validity claim')
     if cohort_path.exists():assert json.loads(cohort_path.read_text())==cohort
     else:cohort_path.write_text(json.dumps(cohort,indent=2)+'\n')
-    job='t5-assets-r1';ref='lquangnhtt/sc203-v25-'+job
+    job=f't5-assets-r{args.attempt}';ref='lquangnhtt/sc203-v25-'+job
     folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=True)
     if (folder/'manifest.json').exists():assert json.loads((folder/'manifest.json').read_text())['status']=='PREPARED'
     old=unpack(Path('outputs/v25/jobs/t0-acceptance-r1/run.py'))
@@ -62,7 +64,7 @@ if __name__=='__main__':
         'lquangnhtt/sc203-v25-t6-vocals-train198-r1','lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1'])
     manifest=dict(account='lquangnhtt',kernel_ref=ref,code_commit=spec['code_commit'],inputs=[dict(ref=str(cohort_path),sha256=spec['cohort_sha256'])],
         source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()},script_sha256=sha(folder/'run.py'),outputs=[],
-        start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,timeout_s=1200,attempt=1,
+        start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,timeout_s=1200,attempt=args.attempt,
         created_utc=datetime.now(timezone.utc).isoformat(),result_path='t5-assets/result.json',collect_roots=['t5-assets','runtime-lock.json'])
     for n,d in [('manifest.json',manifest),('kernel-metadata.json',metadata)]:(folder/n).write_text(json.dumps(d,indent=2)+'\n')
     print(json.dumps(dict(job=job,sources=len(items),cohort_sha256=spec['cohort_sha256'])))
