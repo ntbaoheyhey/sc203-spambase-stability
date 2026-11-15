@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T09:42:12.096245+00:00
+Cập nhật UTC: 2026-11-15T09:42:49.717986+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 T0: acceptance COMPLETE; scorer r2 đã gửi 08:18Z, đang kiểm trạng thái thật (không gửi lại).
@@ -25,6 +25,6 @@ Inventory: 8 PROFILE/MY + explicit shared attempts; COLLABORATION HTTP500, share
 T1/T2/T3: DONE synthetic acceptance 15/15 tests; lag sai số 0; pinned identical Mel-SSIM=1; TOOLKIT.md.
 T7: helper nhập manifest đã dùng cho 800 run; fixture CPU t7-registry-r1 PASS; T7 DONE.
 K1: learn + H-K1a–d; candidate pool 200 train mới đã khóa, excluded 2943; chưa có vocal cohort cuối.
-T4: fixture t4-kit-r1 COMPLETE, 2/2 Python tests; 3 synthetic items; browser/export còn chờ.
-K0: 4 header r1 ERROR vì bootstrap import path; r2 đã bắt đầu submit; cần xác minh kết quả; 14 benchmark items cần truy nguồn.
-Train staging: pilot 4 C source đã bắt đầu submit; cần xác minh kết quả. Pool không có 90s liên tục; không giả long-form.
+T4: fixture t4-kit-r1 COMPLETE, 2/2 Python tests; 3 synthetic items; t4-browser-r1 PREPARED.
+K0: 4 header r1 ERROR vì bootstrap import path; r2 SUBMITTED/private verified; 14 benchmark items cần truy nguồn.
+Train staging: pilot 4 C source SUBMITTED/private verified. Pool không có 90s liên tục; không giả long-form.
