@@ -20,3 +20,5 @@ Bằng chứng số: `outputs/v25/jobs/t0-acceptance-r1/collected/t0/result.json
 Cohort khóa seed 20261115, tái dùng fgd-dev train: 64 nguồn × một clip precision; thêm 136 clip throughput; 16 đầu parity. Hai control paths trong `reference.py` độc lập chunk/encode/decode/stitch với candidate; cùng trọng số và input PCM16 để tránh trộn input-rounding vào kiểm engine.
 
 Không suy bit-exact trên GPU/library khác; chưa nhận APPROX tương đương hoặc thấp hơn seed noise. Quy tắc toàn v25: FLOAT WAV đúng input frames; metadata giữ raw support; evaluator cắt tất cả về support chung, báo trim.
+
+Scorer kế tiếp PREPARED: `sirvesta128/sc203-v25-t0-score-r1`, CPU, 64 cặp; learn/T0_score.md. Pinned function/binary giữ nguyên; chỉ thay cache-seal bookkeeping bằng scratch để tuân thủ v25. Chưa có kết quả scoring.
