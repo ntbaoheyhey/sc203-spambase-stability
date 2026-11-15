@@ -23,10 +23,11 @@ def main():
               pool_sha256=hashlib.sha256(pool_path.read_bytes()).hexdigest(),max_transfer_bytes=100_000_000)
     worker=Path('scripts/v25/train_stage_worker.py').read_text();ast.parse(worker)
     blob=base64.b64encode(zlib.compress(json.dumps(dict(spec=spec,worker=worker)).encode(),9)).decode()
-    code='''import base64,json,zlib
+    code='''import base64,json,sys,zlib
 from pathlib import Path
 BLOB="__BLOB__"
 if __name__=='__main__':
+    sys.path.insert(0,str(Path.cwd()))
     b=json.loads(zlib.decompress(base64.b64decode(BLOB)))
     Path('train_stage_worker.py').write_text(b['worker'])
     from train_stage_worker import main

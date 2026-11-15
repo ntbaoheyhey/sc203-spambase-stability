@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T09:35:14.349522+00:00
+Cập nhật UTC: 2026-11-15T09:40:12.633317+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 T0: acceptance COMPLETE; scorer r2 đã gửi 08:18Z, đang kiểm trạng thái thật (không gửi lại).
@@ -7,13 +7,13 @@ Inventory rerun có kết quả trong provenance; COLLABORATION API HTTP 500, PR
 Không mở nội dung dataset ngoài SC203; không truy cập thư mục ZAIC; không dùng tài khoản ngoài tám tên.
 Nhánh: research-v5-panel; S1 supersede v24 commit 2264b01fb2; S1–S3/WP2/source push cb2168611c.
 Đã kiểm repo private, pull --ff-only up-to-date, không STOP ở root SC203/worktree.
-Disk: 148157087744 bytes free; S2 ghi DISK_AUDIT.md; không xóa dữ liệu.
+Disk: 129878138880 bytes free; S2 ghi DISK_AUDIT.md; không xóa dữ liệu.
 Download audio/model trên Mac tiếp tục khóa; tổng download cũ toàn dự án chưa xác minh <60 GB.
 Đã kế thừa metadata 1000 clean/7000 items và rule vocal docs/v24/VOCAL_LABELS.md.
-T6: 4/5 job đã collect: 800/1000 nguồn test; 417 vocal, 261 no_vocal, 122 ambiguous; shard cuối QUEUED.
+T6: 4/5 job đã collect: 800/1000 nguồn test; 417 vocal, 261 no_vocal, 122 ambiguous; shard cuối RUNNING.
 Đã tìm hai notebook SpeedUp tại Downloads/SonicMaster_SkipChunk_Study; worker src/v25/engine/upstream_boost.py.
 Đã đọc quota tám tài khoản; provenance/*_inventory.json. Quota phải đọc lại trước GPU.
-Job v25: 6 COMPLETE đã collect; registry 1268 rows; audio/stems private Kaggle.
+Job v25: 7 COMPLETE đã collect; registry 1268 rows; audio/stems private Kaggle.
 L0: DONE, six files pushed; 21 literature sources, six case studies, 12 initial ideas; R3 examples pending.
 T0: EXACT 2.755072 s/item; APPROX 0.926122 s/item, 200/mode on 2xT4; not full T0 DONE.
 K0: K0_PROVENANCE.md có source/settings của ba bộ; chưa nối tới Table 1/~100 clip nghe.
@@ -25,6 +25,6 @@ Inventory: 8 PROFILE/MY + explicit shared attempts; COLLABORATION HTTP500, share
 T1/T2/T3: DONE synthetic acceptance 15/15 tests; lag sai số 0; pinned identical Mel-SSIM=1; TOOLKIT.md.
 T7: helper nhập manifest đã dùng cho 800 run; fixture CPU t7-registry-r1 PASS; T7 DONE.
 K1: learn + H-K1a–d; candidate pool 200 train mới đã khóa, excluded 2943; chưa có vocal cohort cuối.
-T4: fixture CPU t4-kit-r1 SUBMITTED; chưa kiểm browser, chưa phát kit thật.
-K0: 4 header scan jobs SUBMITTED cho 5586 production items; 14 benchmark items còn cần truy nguồn.
+T4: fixture t4-kit-r1 COMPLETE, 2/2 Python tests; 3 synthetic items; browser/export còn chờ.
+K0: 4 header r1 ERROR vì bootstrap import path; đã sửa source, chưa gửi r2; 14 benchmark items cần truy nguồn.
 Train staging: pilot 4 C source đã viết; chưa gửi. Pool không có 90s liên tục; không giả long-form.

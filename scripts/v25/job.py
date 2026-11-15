@@ -108,6 +108,8 @@ def main():
                 if not json.loads((folder/'kernel-metadata.json').read_text())['enable_gpu']:
                     manifest['cpu_hours'] = result['wall_s']/3600
                 manifest['failure_cause'] = None if result['status'].startswith('COMPLETE') else 'See worker JSON and kernel.log'
+            elif status in ['ERROR','CANCELLED']:
+                manifest['failure_cause'] = 'No worker result; inspect kernel.log before retry'
         write(path,manifest)
     print(json.dumps({k:manifest.get(k) for k in ['kernel_ref','status','private_verified','quota_before','failure_cause']}),flush=True)
 

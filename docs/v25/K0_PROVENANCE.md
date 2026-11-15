@@ -31,3 +31,7 @@ Bước tiếp: lấy metadata/version của các run7000 còn lại và scorer/
 ## Kiểm bổ sung 15/11
 
 Đã đọc code của 16 production shards trên 4 owners, tổng 5.586 item (3 owner×1.400 + tietietie 1.386). Tất cả source hiện tại đều một inference_flow FP32, expected frames 1.320.960. Bốn CPU header/hash scan riêng tư đã gửi; chưa dùng số expected làm kết quả header. Còn 14 benchmark items để đối chiếu 5.600. Source rút gọn chỉ bỏ literal cases trùng, giữ hash source đầy đủ + config trong provenance/k0/production. Chưa nối scorer/report Table 1. Drive search SonicMaster/SC203 chỉ tìm audit cleanup/course, không phải báo cáo; listing ngoài phạm vi bị bỏ, không mở.
+
+### Kiểm header: lỗi triển khai đã xác định
+
+Bốn job `k0-headers-*-r1` ERROR trước đọc audio vì module giải nén ở working directory chưa nằm trong `sys.path` của script `/kaggle/src`. Log riêng từng job được giữ; chưa có số đo frame mới. Sửa bootstrap thêm working directory vào import path, chuẩn bị r2 dùng lại sources/hash đã kiểm; không chạy lại inference.

@@ -20,13 +20,19 @@ REFS={
  'tietietie':['sonicmaster-7000-auto-s01','sonicmaster-7000-auto-s06','sonicmaster-7000-auto-s11','sonicmaster-7000-auto-s16']}
 
 
-def main(account):
+def main(account,attempt=1):
     from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
     api=authenticate(account);sources=[]
-    folder=Path('outputs/v25/jobs')/('k0-headers-'+account+'-r1');folder.mkdir(exist_ok=True)
+    folder=Path('outputs/v25/jobs')/(f'k0-headers-{account}-r{attempt}');folder.mkdir(exist_ok=True)
     if (folder/'manifest.json').exists():assert json.loads((folder/'manifest.json').read_text())['status']=='PREPARED'
     inspected=Path('outputs/v25/provenance/k0/production')/account;inspected.mkdir(parents=True,exist_ok=True)
-    for slug in REFS[account]:
+    if attempt>1:
+        sources=json.loads((inspected/'sources.json').read_text())
+        assert {s['ref'] for s in sources}=={account+'/'+slug for slug in REFS[account]}
+        for s in sources:
+            path=inspected/(s['ref'].split('/')[1]+'.py')
+            assert hashlib.sha256(path.read_bytes()).hexdigest()==s['inspected_code_sha256']
+    for slug in (REFS[account] if attempt==1 else []):
         request=ApiGetKernelRequest();request.user_name=account;request.kernel_slug=slug
         with api.build_kaggle_client() as client:remote=client.kernels.kernels_api_client.get_kernel(request)
         source=remote.blob.source;tree=ast.parse(source)
@@ -49,29 +55,32 @@ def main(account):
     worker=Path('scripts/v25/k0_headers_worker.py').read_text();ast.parse(worker)
     spec=dict(account=account,sources=sources)
     blob=base64.b64encode(zlib.compress(json.dumps(dict(worker=worker,spec=spec)).encode())).decode()
-    code='''import base64,json,zlib
+    code='''import base64,json,sys,zlib
 from pathlib import Path
 BLOB="__BLOB__"
 if __name__=='__main__':
+    sys.path.insert(0,str(Path.cwd()))
     bundle=json.loads(zlib.decompress(base64.b64decode(BLOB)))
     Path('k0_headers_worker.py').write_text(bundle['worker'])
     from k0_headers_worker import main
     main(bundle['spec'])
 '''.replace('__BLOB__',blob)
     (folder/'run.py').write_text(code)
-    ref=account+'/sc203-v25-k0-headers-'+account+'-r1'
-    metadata=dict(id=ref,title='SC203 v25 K0 headers '+account+' r1',code_file='run.py',language='python',kernel_type='script',
+    ref=f'{account}/sc203-v25-k0-headers-{account}-r{attempt}'
+    metadata=dict(id=ref,title=f'SC203 v25 K0 headers {account} r{attempt}',code_file='run.py',language='python',kernel_type='script',
                   is_private=True,enable_gpu=False,enable_internet=False,dataset_sources=[],kernel_sources=[s['ref'] for s in sources])
     (folder/'kernel-metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
     manifest=dict(account=account,kernel_ref=ref,code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         inputs=[dict(ref=s['ref'],sha256=s['source_sha256']) for s in sources],
         source_hashes={'k0_headers_worker.py':hashlib.sha256(worker.encode()).hexdigest()},
         script_sha256=hashlib.sha256(code.encode()).hexdigest(),outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,
-        status='PREPARED',failure_cause=None,timeout_s=3600,attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),
+        status='PREPARED',failure_cause=None,timeout_s=3600,attempt=attempt,created_utc=datetime.now(timezone.utc).isoformat(),
         result_path='k0-headers/result.json',collect_roots=['k0-headers'])
     (folder/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(json.dumps(dict(account=account,n_items=sum(len(s['item_ids']) for s in sources),n_kernels=len(sources))),flush=True)
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('account',choices=list(REFS));args=parser.parse_args();main(args.account)
+    parser=argparse.ArgumentParser();parser.add_argument('account',choices=list(REFS))
+    parser.add_argument('--attempt',type=int,choices=[1,2,3],default=1)
+    args=parser.parse_args();main(args.account,args.attempt)
