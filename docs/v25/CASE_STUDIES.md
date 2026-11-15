@@ -24,4 +24,4 @@
 9. Tìm phần paper thất bại hoặc không có bằng chứng; giữ giới hạn đó trong kết luận.
 10. Sinh can thiệp nhỏ nhất từ cơ chế đã định vị, rồi mới đánh giá novelty/prior art.
 
-Áp dụng tại v25: K1 phân biệt content drift với placement; A phân biệt codec với inference knobs; W kiểm attribution bằng Cv/V/S và người nghe. Chưa có kết quả ba phép áp dụng này.
+Áp dụng tại v25: K1 phân biệt content drift với placement; A phân biệt codec với inference knobs; W kiểm attribution bằng Cv/V/S và nhãn tự động từ protocol đã qua TRAIN validation. Không có người nghe trong v25. K1/A/W chưa có kết luận tổng hợp; trạng thái mới nhất ở STATE.md.

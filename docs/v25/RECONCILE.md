@@ -20,10 +20,10 @@
 | T5 | IN PROGRESS | unit7/7 và feature5/5 PASS;40vocal cohort khóa; wheelbuild10 COMPLETE; private owner wheel dataset; assetsr2 offline QUEUED; AUC pending |
 | T6 | DONE | T6_VOCAL_LABELS.md; 1000test +198train hash-verified; train119/57/22vocal/no_vocal/ambiguous; K1 cohort12 và A64 đã khóa |
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
-| T8 | IN PROGRESS | r1 cancel do cap1800s,48/50CPU rows đã thu; một bounded fix≤1h; pinned evaluator mặc định |
+| T8 | CLOSED — NOT ADOPTED | T8_EVALUATOR_CHECK.md: CPU50/50, KL×1000 fail gate; giữ pinned evaluator; không retry |
 | K0 | DONE | K0_PROVENANCE.md: 20/20items,40/40regions EXACT>.999; 5600headers/scorer hashes; Table1/listened set UNRESOLVED theo closure v25d |
-| K1 | IN PROGRESS | inference COMPLETE24clip/4arms; results/hash/96registry rows; CPU score p0/p1 RUNNING; kit CANCELLED_BY_USER; long proxy lquang platform rejected trước compute; mirror aaj PRIVATE_VERIFIED và gói aaj900s sẵn sàng |
-| A | IN PROGRESS | cohort64/config62/identity128 DONE; aaj r4 COMPLETE64/reuse31,3transport fixtures PASS; sáuowner khácdrop sau fixed retry; A chỉaaj+lquang; pilot4×29 QUEUED/chưa runtime |
+| K1 | IN PROGRESS | inference COMPLETE24clip/4arms; results/hash/96registry rows; CPU p0 COMPLETE/collection đang sửa size, p1 RUNNING; kit CANCELLED_BY_USER; long proxy lquang platform rejected trước compute; mirror aaj PRIVATE_VERIFIED và gói aaj900s sẵn sàng |
+| A | IN PROGRESS | cohort64/config62/identity128 DONE; aaj r4 COMPLETE64/reuse31,3transport fixtures PASS; sáuowner khácdrop sau fixed retry; A chỉaaj+lquang; pilot4×29 QUEUED/chưa runtime; projection fixtures4/4PASS |
 | W1 | DONE | sample192sources/12cells×16+16repeats COMPLETE, SHA fb708e2b…; audio EXACT job aajayagh r2 COMPLETE:192 bundles/576 registry rows; repeats scoring pending |
 | Machine listening | IN PROGRESS | learn18nguồn/protocol khóa;8calibrationfixturesPASS trênKaggle; chưa ear TRAIN validation, chưa W2 |
 | W2 | NOT STARTED | Nhãn tự động; phụ thuộc machine-listener/T5 validation và independent agreement |

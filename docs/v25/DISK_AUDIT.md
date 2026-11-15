@@ -105,3 +105,6 @@ Không root STOP; pull --ff-only up-to-date tại62741cbaf0. df:131285652KiB ava
 
 ## Tiếp tục sau handoff — 2026-11-15T15:08:52.441590+00:00
 Đã kiểm 117439561728 bytes trống (>50GB); không root/worktree STOP; pull --ff-only up-to-date tại ad8733ff20. Giữ phân loại KEEP/BACKUP-THEN-DELETE/NEVER và5legacy files đãbackupSHA. Không xóa hoặc tải audio/model vềMac; tổng download cũ chưa xác minh<60GB. Relay K1 chỉ stream quaRAM, dataset private đã kiểm,0fileaudio local. Chỉ kiểm AGENTS trongSC203.
+
+## Tiếp tục v25g — 2026-11-15T15:32:03.019638+00:00
+Đã kiểm 116967936000 bytes trống (>50GB); SC203101312704KiB; không STOP; pull --ff-only up-to-date tại8c69da05ab (push đã xác nhận). Giữ KEEP source/docs/evidence, BACKUP-THEN-DELETE chỉ sau remote size+SHA, NEVER credentials/dự án khác/bản duy nhất. Năm legacy files đã backup được giữ nguyên. Không xóa hoặc tải audio/model. Tổng download cũ chưa xác minh<60GB nên tiếp tục khóa tải lớn.
