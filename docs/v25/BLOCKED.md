@@ -18,3 +18,17 @@ resolved by user resume 2026-11-15. Thấy tên ngoài SC203 trong listing: lo�
 ## 2026-11-15T05:27:43.717827+00:00 — PAUSED_BY_USER
 
 Người dùng: “dừng nhé mình cần đi ra ngoài”. Đã tạo root STOP; không có GPU job v25 đã gửi. T0 core mới viết là bản nháp chưa kiểm, không được đánh dấu acceptance. Chỉ lưu checkpoint; đợi lệnh tiếp tục rõ ràng.
+
+## 2026-11-15 14:05 — RESOLVED PAUSE
+
+resolved by user 2026-11-15 14:05
+
+Nguyên văn STOP được lưu trước khi xóa theo xác nhận trực tiếp của người dùng:
+
+```text
+PAUSED_BY_USER
+2026-11-15T05:27:43.717827+00:00
+User: dừng nhé mình cần đi ra ngoài
+```
+
+Đã gỡ STOP PAUSED_BY_USER; tiếp tục v25b §0b, không làm lại mục DONE.

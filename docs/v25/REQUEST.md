@@ -1,6 +1,6 @@
-# CODEX PROMPT v25: learn how to research this problem first, then error taxonomy (run until DONE; paste this same text to resume)
+# CODEX PROMPT v25b (SINGLE PROMPT): learn before do, then error taxonomy (run until DONE; paste this same text to resume)
 
-Written 2026-11-14 by Claude (project director/reviewer). You (Codex) execute. This prompt is complete and self-contained and REPLACES v24. If your session is cut, the user pastes THIS SAME TEXT again; you resume from `docs/v25/STATE.md` without redoing finished work. Do not ask for a new prompt; do not wait for chat instructions except where a HUMAN FIELD says so.
+Written 2026-11-14, merged 2026-11-15 by Claude (project director/reviewer). You (Codex) execute. This ONE prompt is complete and self-contained and REPLACES v24, v25 and the separate v25 resume note (it already contains the resume instructions after the 2026-11-15 scope stop and the learn-before-do rule). Copy it into `docs/v25/REQUEST.md` (overwrite) on your first session with it. If your session is cut, the user pastes THIS SAME TEXT again; you resume from `docs/v25/STATE.md` without redoing finished work. Do not ask for a new prompt; do not wait for chat instructions except where a HUMAN FIELD says so.
 
 Language: docs/reports for the team in Vietnamese (figure/table labels may be English). Chat updates to the user: short Vietnamese, "đã kiểm" vs "giả định" separated, never claim something ran if it did not.
 
@@ -14,6 +14,21 @@ Language: docs/reports for the team in Vietnamese (figure/table labels may be En
 3. **The research skill to learn is: map the pipeline → localize the error (time / frequency band / stem / pipeline stage / degradation type) → write a falsifiable hypothesis → cheapest differential test (change ONE thing) → humans listen blind → only then design a fix.** v25 trains exactly this skill, builds the toolkit for it, then runs the mentor's error taxonomy with it.
 
 **The single goal of v25:** by Fri 2026-11-20 (report to mentor 21–22/11) deliver (a) a validated diagnosis toolkit, (b) a verified-or-refuted SkipChunk/crossfade finding, (c) an inference-hyperparameter importance study (TA request), (d) the 3-error-group taxonomy with attribution and 4 metrics per group (mentor request), and (e) a ranked list of method candidates, each tied to a localized mechanism. **No restoration method is trained or tuned in v25.**
+
+---
+
+## 0b. Where v25 stands and what to do first (read every session; skip items already DONE in RECONCILE)
+
+- Checkpoint `2f1cdae6f4` (2026-11-15 04:25Z): S1–S3 DONE (v24 superseded at `2264b01fb2`; WP2 carried over at `cb2168611c`); metadata of 1,000 test sources / 7,000 items inherited; vocal rule `docs/v24/VOCAL_LABELS.md` inherited; 5 vocal-label jobs PREPARED, not submitted; two SpeedUp notebooks found at `~/Downloads/SonicMaster_SkipChunk_Study`, worker extracted to `src/v25/engine/upstream_boost.py` (not yet tested); quota of the 8 accounts read once (re-read before GPU). L0 partially read, no deliverable written. 0 v25 jobs, 0 measurements.
+- That session ended in `HARD_STOP_SCOPE`: the inventory filter (`infer|batch`) caught 4 dataset names of another project (ZAIC) under group accounts. You did not open/download/use them; Claude checked the committed `outputs/v25/provenance/*_inventory.json` at `2f1cdae6f4`: 0 matches for "zaic". **This prompt is the user's explicit resume instruction.** If `docs/v25/STATE.md` says `HARD_STOP_SCOPE` from 2026-11-15T04:25Z: set it to `IN_PROGRESS`, add "resolved by user resume 2026-11-15 (v25b)" to BLOCKED.md, commit. Do not delete or touch the foreign datasets; keep them out of every inventory. (The rule that caused the stop is clarified in §3 Hard stops.)
+- **Priority order now (each step ends with a file pushed, not "in progress"):**
+  a. Re-run the tightened inventory filter (`scripts/v25/inventory.py`) over the 8 accounts, owned + shared resources.
+  b. **T0 acceptance** → `docs/v25/ENGINE_CHECK.md` (section 5, T0). This is the first GPU job of v25: have it running on Kaggle within your first hour (read quota first; spread across accounts).
+  c. While T0 runs: write the L0 deliverables in this order: PIPELINE_MAP, L0_QUIZ, RESEARCH_PLAYBOOK, CASE_STUDIES, LIT_DIAGNOSIS, IDEA_BANK (started). Partial reading does not count; a written file does.
+  d. **K0** → `docs/v25/K0_PROVENANCE.md`.
+  e. Then the 5 prepared vocal-label jobs (T6), then T1–T3, then K1, then the rest of section 5 in order.
+- Every one of a–e (except a, which is bookkeeping) needs its learn note first (§3 rule 9).
+- Chat: one short Vietnamese message when T0 + K0 are pushed (numbers; "đã kiểm" vs "giả định").
 
 ---
 
@@ -73,7 +88,7 @@ Reading: flags 1 and 2 change nothing numerically (A0 = A1); flag 5 is the big c
 
 ## 2. Session-start protocol (EVERY session, in order)
 
-**S1. STOP / supersede.** Any root `STOP` file = hard stop: report and end. On the FIRST v25 session only: finish the current atomic v24 step if one is mid-flight (do not abandon a submitted job; record its ref), set `docs/v24/STATE.md` status to `SUPERSEDED_BY_V25` with the commit hash, commit. Carry v24 WP2 work into v25 T6/W2 (do not redo the dataset search or the locked vocal rule if already written).
+**S1. STOP / supersede / resume.** Any root `STOP` file = hard stop: report and end. Apply §0b resume handling if STATE shows the 2026-11-15 `HARD_STOP_SCOPE`. On the FIRST v25 session only: finish the current atomic v24 step if one is mid-flight (do not abandon a submitted job; record its ref), set `docs/v24/STATE.md` status to `SUPERSEDED_BY_V25` with the commit hash, commit. Carry v24 WP2 work into v25 T6/W2 (do not redo the dataset search or the locked vocal rule if already written).
 
 **S2. Mac disk audit (mandatory every session; Mac runs 4 projects).** Same procedure as v24 §2 S2, logged in `docs/v25/DISK_AUDIT.md` (append a dated section): `df -h /`; measure only SC203 locations; classify KEEP / BACKUP-THEN-DELETE / NEVER; delete BACKUP-THEN-DELETE only after verifying the remote copy (size + SHA256 or remote list + hash); pre-approved by the user (F3). Floor 50 GB free; keep SC203 local downloads < 60 GB. Never delete non-SC203 files, tokens, `~/.kaggle`, `~/.config/sc203`, or the only copy of evidence.
 
@@ -93,12 +108,16 @@ Reading: flags 1 and 2 change nothing numerically (A0 = A1); flag 5 is the big c
 6. **Every hypothesis is written BEFORE its test** in `docs/v25/HYPOTHESES.md` with: id, observation that triggered it, mechanism, prediction, *falsifying outcome*, test, cost, status, result. Tests whose prediction was not written first count as exploratory and must be labelled so.
 7. Commit + push after each step that produces something. Update STATE after every step.
 8. **You may NOT switch the main direction.** If evidence points elsewhere, write `docs/v25/DIRECTION_NOTE.md` and continue.
-9. Humans listen; you never claim anything "sounds" better or worse. You may say a detector fires, a metric changes, or listeners reported X.
+9. **LEARN BEFORE DO (standing rule, user 2026-11-15, applies to EVERY work item, not only L0).** Before you start any item (T0–T8, K0, K1, Phase A, W1–W5, R1–R3, and any new sub-task you invent), first learn how it is normally done, from all kinds of sources: papers, official docs, reputable internet tutorials/blog posts, open-source repos, and your own cheap pilot experiment. Write `docs/v25/learn/<item>.md` (≤ 1 page) and commit it together with the item's first output:
+   - Question: what am I about to do, and what would a competent researcher do first?
+   - Sources actually opened: ≥ 3, including at least one paper or official documentation and at least one real implementation (repo/library code). One line each: what it teaches.
+   - Pilot (if useful): the smallest experiment that checks the approach works on our data (e.g. 4 clips, synthetic signal), with its result.
+   - Adopted / rejected: which practice you copy, which you reject and why; known pitfalls to avoid.
+   Proportional and time-boxed: about 10% of the item's expected effort (15 min for a small tool, up to 60 min for K1 or Phase A). It is a learning note, not an approval gate and not a new bookkeeping layer: no seals, no extra manifests. Exempt: pure bookkeeping (git, STATE, disk audit, collecting job outputs). If you skip it for a non-exempt item, the item does not count as DONE.
+10. Humans listen; you never claim anything "sounds" better or worse. You may say a detector fires, a metric changes, or listeners reported X.
 
 ### Hard stops (end the session and report)
-Any new STOP file; free disk < 50 GB after cleanup; USING a non-SC203 account, or opening/downloading/modifying/running anything belonging to another project; anything that would publish data/results, make a dataset public, open an issue/PR on any repo other than ours, merge a PR, or send messages outside the repo (this includes reporting the SkipChunk bug upstream: that is Bảo's decision); deleting evidence without verified backup.
-
-**Scope clarification — user resume 2026-11-15:** Seeing a non-SC203 name while listing the 8 group accounts is NOT a hard stop. Drop the record, never open it, log one line, and continue. Never delete or touch those foreign resources on Kaggle. Hard stop applies to USING a non-SC203 account or opening/downloading/modifying/running another project’s resources.
+Any new STOP file; free disk < 50 GB after cleanup; USING a non-SC203 account, or OPENING/downloading/modifying/running anything of a non-SC203 project (clarified 2026-11-15: merely seeing a non-SC203 name in a listing of the 8 group accounts is NOT a hard stop: drop the record from your inventory, never open it, note one line in DISK_AUDIT or the inventory log, and continue); anything that would publish data/results, make a dataset public, open an issue/PR on any repo other than ours, merge a PR, or send messages outside the repo (this includes reporting the SkipChunk bug upstream: that is Bảo's decision); deleting evidence without verified backup.
 
 ### Forbidden in v25
 Training or tuning any restoration method; new FGD/DFT/F0/F1 work; choosing anything from official-test numbers; printing/committing tokens.

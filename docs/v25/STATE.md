@@ -1,7 +1,7 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T05:27:43.717827+00:00
-Trạng thái: PAUSED_BY_USER
-Người dùng yêu cầu dừng để đi ra ngoài; root STOP đã tạo. Không tự tiếp tục.
+Cập nhật UTC: 2026-11-15T07:03:41.700267+00:00
+Trạng thái: IN_PROGRESS
+STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 Resume người dùng 2026-11-15; quy tắc scope đã làm rõ trong REQUEST.md §3.
 T0: src/v25/engine/core.py là NHÁP chưa kiểm cú pháp/test/model; chưa submit GPU.
 Inventory rerun có kết quả trong provenance; COLLABORATION API HTTP 500, PROFILE/MY fallback có đếm owner/shared.

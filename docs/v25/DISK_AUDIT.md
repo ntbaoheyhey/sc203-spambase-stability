@@ -36,3 +36,7 @@ Tổng worktree đang làm + 3 mục Downloads trên = 51,502,424,064 bytes, dư
 `df -h /`: 115 GiB trống; 123303874560 bytes. Đang đo lại đúng các vùng SC203; kế thừa phân loại KEEP / BACKUP-THEN-DELETE / NEVER ở trên. Không xóa file; không tải audio/model mới trên Mac.
 
 Số đo resume: research-v5-panel 50,211,296 KiB; sonicmaster-kaggle 36,769,092 KiB; SpeedUp Downloads 49,720 KiB; run1400 folder 26,188 KiB, zip 14,248 KiB. Giữ phân loại cũ; 0 file xóa. Free tại pause: 122721124352 bytes.
+
+## Resume xác nhận 14:05 — 2026-11-15T07:05:05.264791+00:00
+
+`df -h /`: 114 GiB; 122569469952 bytes trống (>50 GB). `du -sk`: research-v5-panel 50,211,312 KiB; sonicmaster-kaggle 36,769,092 KiB; SpeedUp Downloads 49,720 KiB; run1400 folder 26,188 KiB; zip 14,248 KiB. Giữ phân loại KEEP / BACKUP-THEN-DELETE / NEVER nêu trên; xóa dữ liệu: 0. STOP là cờ điều khiển đã được người dùng cho phép gỡ, nguyên văn lưu trong BLOCKED.md. Chưa chứng minh tổng download cũ <60 GB: tiếp tục không tải audio/model về Mac.
