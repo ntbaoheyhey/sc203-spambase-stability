@@ -80,12 +80,12 @@ if __name__ == '__main__':
     (folder/'run.py').write_text(code)
     (folder/'items.json').write_text(json.dumps(items,indent=2)+'\n')
     kernels = [json.loads((ROOT/n/'spec.json').read_text())['kernels'][0] for n in names]
-    # Reuse the already verified private bootstrap output, including offline-wheels.bin.
-    kernels.append('sirvesta128/sc203-v20-bootstrap-sir-offline-20261110')
+    # Same verified wheel archive as sirvesta bootstrap, already mirrored for lquangnhtt.
     metadata = dict(id='lquangnhtt/sc203-v25-t0-acceptance-r1',
         title='SC203 v25 T0 acceptance r1', code_file='run.py', language='python',
         kernel_type='script', is_private=True, enable_gpu=True, enable_internet=False,
-        dataset_sources=['lquangnhtt/sc203-frozen-assets-20261106'], kernel_sources=kernels)
+        dataset_sources=['lquangnhtt/sc203-frozen-assets-20261106',
+            'lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'], kernel_sources=kernels)
     (folder/'kernel-metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
     manifest = dict(account='lquangnhtt', kernel_ref=metadata['id'], code_commit=commit,
         inputs=[dict(ref=str(ROOT/n/'run.py'),sha256=hashlib.sha256((ROOT/n/'run.py').read_bytes()).hexdigest()) for n in names],

@@ -80,7 +80,7 @@ def main():
                     rel = Path(entry.file_name)
                     assert not rel.is_absolute() and '..' not in rel.parts
                     # Audio remains private on Kaggle; small science tables/logs only.
-                    if rel.suffix not in ['.json','.jsonl','.csv','.txt'] or rel.parts[0] not in ['t0','offline-bootstrap','runtime-lock.json']:
+                    if rel.suffix not in ['.json','.jsonl','.csv','.txt','.log'] or rel.parts[0] not in ['t0','offline-bootstrap','runtime-lock.json','t0-unit-tests.log']:
                         continue
                     response = requests.get(entry.url,timeout=60); response.raise_for_status()
                     assert len(response.content) < 5_000_000
