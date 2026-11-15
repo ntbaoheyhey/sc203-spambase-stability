@@ -60,3 +60,5 @@ H-A2 cần V/Cv của chính64 nguồn A. Đã đọc nhánh VAE-only trong W1 w
 H-Aeval: đường chấmA phải cho cùng kết quả với pinned singleton trên chínhwaveform sautrim. Firstitemrepeat độc lập cảscalar/PQ/CLAP/ViSQOL, tolerance1e−6 (PQ1e−4); thiếu/nonfinite primary→FAIL, khôngimportquality. Detectorchưavalid→khônglabel. Stage first4rows timing-only pilot, trướcfullscoring; toàncompute/fixtures trênKaggle. Macchỉ viếtcode/package vàAST.
 
 Routing correction17:29UTC: metadata read của aaj cho private A-pilot lquang trảHTTPError, KHÔNG chứng minh readable. Gói dựkiếnchuyểnowner đãđược sửa lại lquang trước mọi submit; giữ4sources/config/support/scoring/criteria. Không có remoteattempt hoặc sharingchange. Không retryđọc rộng; đợiCPUslot lquang hoặc xác minhquyền saubackoff. Lỗi chuẩn bịrouting không phải scientificfailure.
+
+17:46UTC: aaj đọc metadata privateViSQOLkernel thànhcông, nhưng A-pilotlquang trảHTTP403 (receipt aaj_a_score_input_access.json); khôngchuyểnpilot sangownerkhác. M03COMPLETE giải phóngmộtslotCPU lquang; submitgốc A-scorepilot trênlquang, giữexactpackage/gates.

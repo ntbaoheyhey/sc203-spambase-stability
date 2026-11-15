@@ -1,6 +1,6 @@
 # Từ pilot đến paper — bản đầu v25i
 
-Chưa có phương pháp WIN. M02 là hướng thiết kế đang ưu tiên để kiểm: phục hồi residual codec có gate bảo toàn restoration. Đây là kế hoạch có điều kiện, không phải claim gain hay quyết định scale-up đã được chứng minh. Kết quả pilot sẽ cập nhật tên/claim; nếu cả3 KILL, chỉ giữ cơ chế có bằng chứng tốt nhất cho vòng hypothesis mới trên nguồn khác.
+M03 đã KILL ở necessary gate soS; chưa có phương pháp WIN. M02 là hướng thiết kế chưa có kết quả, đang ưu tiên để kiểm: phục hồi residual codec có gate bảo toàn restoration. Đây là kế hoạch có điều kiện, không phải claim gain hay quyết định scale-up đã được chứng minh. Kết quả pilot sẽ cập nhật tên/claim; nếu cả3 KILL, chỉ giữ cơ chế có bằng chứng tốt nhất cho vòng hypothesis mới trên nguồn khác.
 
 ## Phương pháp và câu hỏi
 
@@ -54,3 +54,7 @@ Tên tạm: *Preserving Restoration Edits while Recovering Neural Codec Residual
 Abstract: cơ chế codec bottleneck; khó khăn residual làm undo restoration; gate/projection có falsifiable prediction; kết quả chỉ điền sau replication. Introduction đặt vấn đề restoration-vs-reconstruction tradeoff, không mở bằng bug. Related work so trực tiếp DisCoder/AudioGAR, postfilter và controllable feature wrapping. Method nêu residual decomposition, assumptions, bounds và inference cost. Experiments tách exploratory/confirmatory/test, matched baselines và nguồn đã thấy. Analysis kiểm khi nào gate đúng/sai và transfer. Limitations có synthetic data, proxy metrics, small-n và human study tương lai.
 
 Figure1: pipeline/attribution và residual gate. Figure2: PQ–ViSQOL–fidelity Pareto với CI. Figure3: ablation theo edit magnitude và degradation. Table1: full held-out quality/cost; Table2: model/codec/OOD transfer; Table3: ablation + detector validity. K1 là appendix engineering side finding, không claim cải thiện baseline S_on. Appendix gồm registry/reproducibility, prereg gates, negative pilots và future listening protocol.
+
+## Cập nhật từ pilot M03 — 16/11 VN
+
+M03 COMPLETE24sources,1541,610228774sCPUworker; scalar gain gate KILL vì PQ/ViSQOL CI99,1667% chứa0 (bảngPILOTS). ScalarNI95% soS qua, chưafullFAD/frontier. Khôngscale M03 hoặcchọnconstants mới từdev. M02/M05 đangRUNNING; “M02 ưu tiên” ởđầu là thứtựthiếtkế, chưa xếphạngtheoquality. Forecastpackage dùng timingM03 vàT0/legacygenerationreceipts; chỉ dựtoán, chưalaunch23,5k.

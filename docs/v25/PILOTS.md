@@ -1,6 +1,6 @@
 # Pilot phương pháp v25i
 
-Thiết kế trước kết quả; khóa bằng commit launch và SHA của split/spec. Năm job đã submit/private-verified; chưa có kết quả hoặc WIN. Mọi thay đổi sau khi xem dev tạo nghiên cứu mới với nguồn đánh giá mới; không cứu phiên bản này bằng tuning dev.
+Thiết kế trước kết quả; khóa bằng commit launch và SHA của split/spec. Năm job đã submit/private-verified; M03 COMPLETE/KILL ở necessary gate so S, M02/M05 và blends còn RUNNING tại17:47UTC. Chưa có WIN. Mọi thay đổi sau khi xem dev tạo nghiên cứu mới với nguồn đánh giá mới; không cứu phiên bản này bằng tuning dev.
 
 ## Câu hỏi và phân chia
 
@@ -32,8 +32,21 @@ Fixtures chạy Kaggle trước audio: source disjointness/TRAIN-only; identity/
 
 ## Trạng thái
 
-Thiết kế được khóa bởi commit chứa exact package/spec/split trước submit. Chưa có kết quả; manifest mỗi job là nguồn trạng thái chạy. Mọi thay đổi implementation trước submit có bản sao .qa/v25i_prepared_backups; không tính là scientific attempt. Full aggregate dùng method_v25i_stats.full_gate đã khóa cùng launch; chỉ package sau khi có result hashes, không đổi tiêu chí theo kết quả.
+Thiết kế được khóa bởi commit chứa exact package/spec/split trước submit. Kết quả M03 ở dưới; manifest mỗi job là nguồn trạng thái chạy. Mọi thay đổi implementation trước submit có bản sao .qa/v25i_prepared_backups; không tính là scientific attempt. Full aggregate dùng method_v25i_stats.full_gate đã khóa cùng launch; chỉ package sau khi có result hashes, không đổi tiêu chí theo kết quả.
 
 ## Sơ đồ giải thích thiết kế đã khóa
 
 `outputs/v25/figures/method_design.mmd` mô tả các đường dữ liệu của exact launch packages. C dev chỉ đi vào evaluator; M05 dùng C/Cv của16fit sources rồi freezeH trước dev. Sơ đồ không thêm module, đổi constants hoặc thay tiêu chí đã đăng ký. Đây là artifact thiết kế, không phải kết quả pilot.
+
+## M03 — kết quả cần thiết so S, 16/11 VN
+
+Đã kiểm job `method-m03-r1` COMPLETE:24nguồn TRAIN,1541,610228774s CPU worker,0GPU;7collected hashes đúng;24registryrows nhập(tổng4000). Fixtures identity/zero residual/finite stereo/energy cap/bootstrap determinism PASS; FAD synthetic parity max4,163336342344337e−17. Chưa có FAD trêncohort vàfullfrontier.
+
+| ΔM03−S | Mean | CI95% | CI99,1667% Bonferroni6 |
+|---|---:|---|---|
+| PQ |+0,0007245342|[−0,0093889584; +0,0107986098]|[−0,0131362339; +0,0141415897]|
+| ViSQOL |+0,0105260818|[−0,0082130824; +0,0322193318]|[−0,0136135878; +0,0408772471]|
+| Mel-SSIM |+0,0118453214|[+0,0073762126; +0,0165959864]|[+0,0061576193; +0,0181756302]|
+| KL×1000 |+0,0202603796|[−0,0082812089; +0,0605402783]|[−0,0159689756; +0,0751711335]|
+
+**KILL phiên bản M03:** cảPQ/ViSQOL CI family còn chứa0 nên không qua gain gate; scalar NI95% soS qua cácmarginđãkhóa. Mel gain không cứu được endpointchính. Đây là thiếu bằng chứng theo tiêu chí, không proof of no effect hoặc phủ định mọi projection method. Không đổialpha/projection/endpoint trên24dev. Fullaggregate khi blends/M02/M05 xong vẫn báofrontier/FAD nhưđãđăngký; không thể đảo earlyKILL thànhWIN bằng tuning. Nguồn `collected/method-pilot/necessary_gate.json`; bootstrappairedsource10000draws, seed20261115.

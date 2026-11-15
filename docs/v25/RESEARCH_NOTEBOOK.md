@@ -80,3 +80,10 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 - **Nguồn:** `outputs/v25/jobs/a-projection-r1/collected/a-projection/result.json`, `projection-tests.log` (4/4PASS).
 - **Hàm ý:** giữ power/cohort đều acrossconfigs; cap26,95291862361111h đãgồm pilotcharge bảo thủ vàV/Cv controls. Quota snapshot không đảm bảo slot.
 - **Quyết định:** khóa13packages rồi launch theo slot;62configs,64sources,0qualitynumbers dùng choallocation. Chưa có importance/quality verdict.
+
+## 16/11 VN — M03 tăng fidelity nhưng chưa qua quality gate
+
+- **Học:** phép chiếu surrogate có thể phục hồi một phần fidelity mà chưa chứng minh gain PQ/ViSQOL; orthogonality không tự bảo đảm quality.
+- **Nguồn:** `method-m03-r1/collected/method-pilot/{fixtures.json,result.json,necessary_gate.json}`;7hashverified,24TRAINsources,10000sourcebootstrapdraws.
+- **Đã kiểm:** ΔPQ+0,0007245, CI99,1667%[−0,0131362;+0,0141416]; ΔViSQOL+0,0105261[−0,0136136;+0,0408772]. ΔMel+0,0118453, CI95%[+0,0073762;+0,0165960]; scalar NI soS PASS.
+- **Quyết định:** KILL M03 phiên bảnkhóa vì gain gatefail; khôngtune rescue. Chờ M02/M05 để phân biệt gate vs calibration; fullfrontier/FAD cònchờblends. Dùng1541,610228774s worker/24source làm prior timing forecast, khônggọiđây là correction-only latency.
