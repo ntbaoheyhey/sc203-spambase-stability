@@ -56,6 +56,21 @@ Kiểm ngày 15/11: job `sirvesta128/sc203-v25-toolkit-synthetic-r1` COMPLETE, 1
 9. `--gain-match` scale S least-squares trên support giao nhau.
 10. Export aligned copies FLOAT; raw metric vẫn phải báo song song.
 
+## T4 — kit nghe offline (Python PASS, browser chưa đạt)
+
+1. Chạy trên Kaggle: `python kit.py spec.json --output public --key private/key.json`.
+2. Spec có kit_id, listener R1/R2/R3, seed, items; fixture dùng DRY_RUN và dry_run=true.
+3. Mỗi item có id, mode, versions (tên→WAV), region [start,stop], prompt, degradation.
+4. AB/ABX cần pair gồm hai arm; MUSHRA-lite cần reference và anchor; taxonomy cần reference.
+5. Input FLOAT stereo44.1kHz, mọi version cùng frames; không tự cắt khác nhau trong kit.
+6. Match −23LUFS và giảm gain chung nếu vượt −0.1dBFS; log gain trong key riêng.
+7. Key phải ngoài public; chỉ ZIP public để giao riêng, không giao đáp án/mapping/seed.
+8. Mở index.html hoặc item-NNN.html offline; chọn đoạn lặp, đổi version, dừng, xem spectrogram khi cần.
+9. Lưu từng mục; khi đánh dấu lỗi phải ghi worst_time_s hợp lệ; tải CSV bằng nút xuất.
+10. CSV thật giao vào labels_v24/v25; loại mọi dry_run=1 khỏi phân tích. Chưa phát kit thật.
+
+`t4-kit-r1`: 2/2 unit tests PASS, 3 synthetic items. Browser r1 ERROR DNS, r2 bị từ chối mount trước compute; r3 dùng owner mirror đã được T0 kiểm. T4 chưa DONE cho tới khi offline browser và CSV download thực PASS.
+
 ## T7 — registry (PASS)
 
 1. CLI: `PYTHONPATH=src/v25/engine:src/v25/toolkit python src/v25/toolkit/registry.py <manifest.json>`.

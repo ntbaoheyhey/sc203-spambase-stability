@@ -48,7 +48,7 @@ if __name__=='__main__':
     metadata=dict(id=ref,title='SC203 v25 '+job,code_file='run.py',language='python',kernel_type='script',
         is_private=True,enable_gpu=False,enable_internet=True,dataset_sources=[],
         kernel_sources=['sirvesta128/sc203-v25-t4-kit-r1'] if args.attempt==1 else [])
-    if args.attempt>1:metadata['dataset_sources']=['sirvesta128/sc203-v21-offline-wheels-20261110']
+    if args.attempt>1:metadata['dataset_sources']=['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110']
     (folder/'kernel-metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
     manifest=dict(account=account,kernel_ref=ref,code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         inputs=([dict(ref=metadata['kernel_sources'][0]+'/kit-tests/dryrun-kit.zip',sha256=spec['archive_sha256'])]
