@@ -1,8 +1,8 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T08:18:01.029613+00:00
+Cập nhật UTC: 2026-11-15T08:55:53.513859+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
-Resume người dùng 2026-11-15; quy tắc scope đã làm rõ trong REQUEST.md §3.
+T0: acceptance COMPLETE; scorer r2 đã gửi 08:18Z, đang kiểm trạng thái thật (không gửi lại).
 T0: r1 COMPLETE, parity 16/16 each mode maxabs=0; r1 SUBMISSION_REJECTED; CPU scorer r2 lquangnhtt PREPARED.
 Inventory rerun có kết quả trong provenance; COLLABORATION API HTTP 500, PROFILE/MY fallback có đếm owner/shared.
 Không mở nội dung dataset ngoài SC203; không truy cập thư mục ZAIC; không dùng tài khoản ngoài tám tên.
