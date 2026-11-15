@@ -50,3 +50,5 @@ Các output pilot có params khớp nguyên cấu hình và item nằm trong sub
 H-A2 cần V/Cv của chính64 nguồn A. Đã đọc nhánh VAE-only trong W1 worker đã chạy thành công: encode posterior mode/decode FP32, clamp và pad cùng luật. Dành riêng cap1.800 s (=0,5 quota-hour, gồm trong32 giờ) cho128 controls V/Cv; đây là giả định cap trước chạy, không phải thời gian đã đo. Full sweep giữ các waveform pilot trùng params để tránh inference lại. Mọi cap của job còn dự kiến lẫn đã gửi được kiểm trước mỗi submission; không cho retry lặng lẽ vượt ngân sách.
 
 Đã kiểm a-projection-tests-r1 trên Kaggle:4/4fixtures PASS,0failures/errors,0,116672317s CPU,0model/audio calls và0quality numbers read. Đây chỉ là kiểm allocation/budget logic, không có real-pilot projection hoặc quyết định subset. Ba metadata hashes đã kiểm; một registry row nhập.
+
+16/11 VN: A pilot COMPLETE116inferences, worker wall2208,000600901s, GPU-hours1,2266670005. Bảy metadata files SHA verified;116registry rows nhập. Account quota delta3,8362519569444444h là cận bảo thủ, không phải thời gian riêng của pilot. Đóng gói a-projection-r1 từ timing và quota mới; không đọc quality.

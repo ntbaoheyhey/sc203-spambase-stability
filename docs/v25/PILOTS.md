@@ -1,6 +1,6 @@
 # Pilot phương pháp v25i
 
-Thiết kế trước kết quả; khóa bằng commit launch và SHA của split/spec. Chưa chạy phương pháp, chưa có WIN. Mọi thay đổi sau khi xem dev tạo nghiên cứu mới với nguồn đánh giá mới; không cứu phiên bản này bằng tuning dev.
+Thiết kế trước kết quả; khóa bằng commit launch và SHA của split/spec. Năm job đã submit/private-verified; chưa có kết quả hoặc WIN. Mọi thay đổi sau khi xem dev tạo nghiên cứu mới với nguồn đánh giá mới; không cứu phiên bản này bằng tuning dev.
 
 ## Câu hỏi và phân chia
 

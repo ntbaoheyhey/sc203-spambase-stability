@@ -45,3 +45,17 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 - **Nguồn:** `scripts/v25/t0_worker.py:169–174`; `outputs/v25/jobs/t0-acceptance-r1/collected/t0/result.json`; five method manifests.
 - **Hàm ý:** forecast23,5k cần công thức đúng và nêu cost chưa đo cho V/Cv/staging. Method-result wall/sources chỉ là prior đã bao gồm setup trên sample nhỏ, không cam kết tuyến tính.
 - **Quyết định:** commit6631af7729 đã push; five CPU method/comparator jobs private verified và RUNNING. Full aggregate dùng thống kê đã khóa; timing forecast chạy Kaggle sau first method COMPLETE. Không launch full23,5k trong phiên này.
+
+## 16/11/2026 — Baseline đơn giản kiểm claim mạnh đến đâu
+
+- **Học:** OA2024 báo tradeoff giữa noise/distortion/artifact metrics; ASR gain không tự chứng minh toàn bộ chất lượng tăng. NoLACE dùng cả đánh giá người và WER, có resynthesis tốt ở một khía cạnh nhưng WER xấu hơn.
+- **Nguồn:** [OA2024 §VII-A](https://arxiv.org/html/2404.14860), [NoLACE §4](https://arxiv.org/html/2309.14521).
+- **Hàm ý:** X/S blend là prior-art-style comparator quan trọng, không chỉ sanity check; ViSQOL/PQ không thay listening hoặc intelligibility measurement. Gain Mel-SSIM không là mục tiêu đủ.
+- **Quyết định:** giữ frontier discrete đã khóa và NI; không gọi scalar improvements là perceived benefit hoặc giảm E1. Nếu necessary gate KILL chỉ nói phiên bản chưa đạt criteria, không chứng minh cơ chế không bao giờ hiệu quả. Replica/model transfer quyết định khả năng paper, không nới claim sau pilot.
+
+## 2026-11-15T17:16:51.334869+00:00 — Pilot A đã hoàn tất, chưa là kết quả quality
+
+- **Học:** worker wall và account quota delta khác phạm vi; queue/status không thay cho đo throughput.
+- **Nguồn:** `outputs/v25/jobs/a-pilot-lquangnhtt-r1/collected/a-inference/result.json` và manifest; `a_projection_worker.py`.
+- **Hàm ý:** dùng timing116inferences và quota mới cho kế hoạch; giữ delta3,8362519569444444h như cận bảo thủ thay vì gán riêng cho A.
+- **Quyết định:** commit kết quả/hash/116registry rows cùng package projection CPU; chưa launch sweep khi projection chưa COMPLETE. Methods/comparators vẫn RUNNING; chưa verdict.

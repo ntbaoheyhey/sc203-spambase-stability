@@ -111,3 +111,6 @@ Không root STOP; pull --ff-only up-to-date tại62741cbaf0. df:131285652KiB ava
 
 ## Phiên v25i — 20261115T161236Z
 Đã kiểm 116623163392 bytes trống; không STOP root/worktree. Backup 5 legacy files SHA256 khớp tại `.qa/legacy_uncommitted_20261115T161236Z/SHA256.json`; giữ nguyên. KEEP source/docs/evidence; BACKUP-THEN-DELETE chỉ sau verified backup; NEVER credentials/non-SC203/bằng chứng duy nhất. Không xóa hoặc tải audio/model. Tổng download cũ <60GB chưa xác minh: tiếp tục khóa tải lớn. Listing ban đầu thấy tên dự án ngoài SC203, loại ngay, không mở. Pull ff-only up-to-date; 8dbe892811 đã push.
+
+## Tiếp tục v25i — 2026-11-15T17:16:51.334869+00:00
+Đã kiểm 112914192 KiB available (>50 GB), không STOP root/worktree; pull --ff-only up-to-date tại96c8162d4a, remote HEAD khớp. Năm legacy hashes khớp `.qa/legacy_uncommitted_20261115T161236Z/SHA256.json`, giữ nguyên. KEEP source/docs/evidence; BACKUP-THEN-DELETE chỉ sau verified backup; NEVER credentials/non-SC203/bản duy nhất. Không xóa hoặc tải audio/model; tổng download lịch sử<60GB chưa xác minh nên giữ khóa tải lớn. Không dùng subagents. Đo lại riêng dung lượng SC203 đang chạy.

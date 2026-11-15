@@ -12,3 +12,5 @@
 Snapshot16:56UTC: A RUNNING, T5/K1long QUEUED, output/log vẫn0. Lquang còn16,6569h, aaj29,1436h; phải đọc lại trước GPU launch. Không migrate A đang chạy. Nguyên nhân queue ban đầu chưa xác định; không ghi thiếu tài nguyên như fact. CPU cũng submit tuần tự; nếu API từ chối capacity thì giữ package và chờ slot, không tạo bản sao.
 
 Orchestrator thêm guard metadata trước GPU submit: refresh mọi v25 SC203 job cùng account đang queued/running/submitted/cancel-requested, đếmqueued vào limit2 rồi đọc quota. Chỉ xét notebooks đã biết trong scope; server vẫn quyết định quota/slot cho session khác. Guard này không thay scientific code hoặc parameters đã khóa.
+
+17:12UTC: audit hết3trang aaj/118SC203 refs chỉ thấy K1long QUEUED; đây là latestversions, không phải mọi historicalsession. Audit lquang gặpHTTP429 khi đọc status; dừng audit rộng, không retry flood. Lưu failure riêng, không coi là scientific/code attempt. Chỉ poll8jobs đãbiết sau backoff; nguyên nhân queue vẫn chưa được xác minh.

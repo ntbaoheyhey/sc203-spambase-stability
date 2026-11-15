@@ -1,31 +1,17 @@
 # Trạng thái SonicMaster v25i
-Cập nhật 2026-11-15T17:02:28.995004+00:00; IN_PROGRESS; REQUEST_SESSION_v25i thay phần v25g xung đột.
-Worktree research-v5-panel, branch cùng tên; K1 checkpoint1559cdb893 đã push.
-Không STOP; free116GB; 5legacy hashes khớp backup; không xóa/audio/model download.
-Mac chỉ edit/package/AST/metadata; mọi compute/tests trênKaggle; không subagents.
-EXACT FP32 baseline; pinned CPU FP32 evaluator; T8 NOT ADOPTED.
-K0 DONE: run7000 làS_on, không Reproductionv2; scorer→F7 unresolved/search closed.
-K1 COMPLETE24clips/12sources/1200regions; synthesis3/3fixtures,10000source draws.
-H-a PASS; H-c point-mean PASS không equivalence; H-b/d INCONCLUSIVE vìE9.
-Tail S_off−S_on PQ−.293108[−.468914,−.140247]; ViSQOL−.165989[−.226885,−.112715].
-K1 long aaj vẫn queue/run theo manifest; synthetic proxy, loại splice30/60s.
-A pilot snapshot16:56UTC RUNNING; T5 assets/K1long QUEUED; chưa timing/result.
-A64inputs chỉaaj/lquang; 6owner staging fail sau fixedretry đãdrop, không retry.
-A62configs khóa; full sweep chờ timing-only projection, budget32quota-h gồm pilot.
-W1 COMPLETE192sources+repeat assets; W3 COMPLETE25whole/150segments,5/5repeat identical.
-Official test chỉ mô tả, không chọn method; không human listening/nhãn E1 khi chưavalidated.
-Machine calibration8/8fixtures; chưa ear validated; taxonomy3groups chưa hoàn tất.
-RESEARCH_NOTEBOOK/PAPER_ANATOMY/K1_SKIPCHUNK đã có;12candidates và ranking hoàn tất.
-Top3 M02/M03=15/20, M05=14/20; hypothesis/CI/margins ởPILOTS; chưa có WIN/KILL.
-Split availability-only50eligibleTRAIN:16fit/24dev/10reserve; exploratory fgd-dev.
-5CPU packages method-m02/m03/m05/blend-p0/blend-p1-r1 metadata/hash/AST verified.
-Commit6631af7729 đãpush;5method/comparator CPU jobs private verified, RUNNING17:04UTC.
-Method caps3h/job×5+1haggregate=16wall-h; mỗi method≤5.34h phân bổ; GPU quota0.
-No method fixtures/fit/score executed locally; full_gate code khóa trước kết quả.
-Registry3819rows; import mỗi scientific run sau collect COMPLETE/hash verify.
-SCALE_UP_PLAN bản đầu; aggregate/forecast scripts AST-only đãviết, chờ result hashes.
-Handoff≤15dòng: poll A/T5/K1/methods; chưa scientific result từmethod.
-A COMPLETE→collect/import→prepare_a_projection→commit/submit→collect→prepare_a_sweep.
-Giữ≤2queued/runningGPU/account, freshquota, không duplicate; launch sweep theo slot.
-Method COMPLETE→collect/import→necessary KILL hoặc aggregate frontier/FAD, không tune dev.
-Cập nhật notebook/scale-up/STATE và push; không kết thúc trước ≥1verdict và sweep launched.
+Cập nhật 2026-11-15T17:16:51.334869+00:00; IN_PROGRESS; đúngworktree/branch research-v5-panel, không subagents.
+Không STOP; free112914192KiB;5legacy hashes nguyên; Mac chỉ metadata/edit/package, Kaggle compute.
+K1/docs đãpush1559cdb893; pilot packages6631af7729; checkpoint96c8162d4a remote đãkiểm.
+EXACT FP32; pinned CPU FP32; T8 NOT ADOPTED; official test description-only.
+K1 COMPLETE12sources/24clips/1200regions;3/3fixtures; H-aPASS,H-cmeanPASS khôngequivalence,H-b/dINCONCLUSIVE.
+K1 tail S_off−S_on PQ−.293108[−.468914,−.140247],ViSQOL−.165989[−.226885,−.112715].
+A pilot COMPLETE116; wall2208,000600901s; metadataSHAverified; registry3935rows.
+Handoff≤15dòng: a-projection-r1 PREPARED timing-only; commit exactpackage rồi submitCPU.
+Projection COMPLETE→collect/import→prepare_a_sweep→commit toàn allocation→launch tuần tự với freshquota/≤2GPUactive/account.
+A62configs/budget32quota-h gồm pilot; chỉaaj/lquang đủ64inputs;6owner drop sau fixedretry, khôngretry.
+T5assets/K1long QUEUED; broadlquangauditHTTP429 đãdừng; chỉboundedknown-job polls.
+M02/M03/M05 vàblendp0/p1 RUNNING;16fit/24dev/10reserve TRAIN đãkhóa; chưaWIN/KILL/fixture result.
+Firstmethod COMPLETE→collect/hash/import→necessarygate,forecast; tấtcả5COMPLETE→frozen aggregate/FAD/frontier.
+Methodcaps≤10h/method,≤30h total; hiện5×3h+1haggregate=16CPUwall-h; không tune theo dev.
+E1/E9 chưavalidated; taxonomy chưa xong, mentor21–22/11 có rủi ro; paperplan bảnđầu đãpush.
+Tiếp tục đếnsweeplaunched và≥1WIN/KILL; update notebook/PILOTS/scale-up, push kết quả≤30phút.
