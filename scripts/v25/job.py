@@ -85,6 +85,8 @@ def main():
                 for entry in page.files:
                     rel = Path(entry.file_name)
                     assert not rel.is_absolute() and '..' not in rel.parts
+                    if manifest.get('collect_paths') and rel.as_posix() not in manifest['collect_paths']:
+                        continue
                     # Audio remains private on Kaggle; small science tables/logs only.
                     # Per-stem cache records stay remote; per_source.jsonl has their hashes.
                     if 'stems' in rel.parts:

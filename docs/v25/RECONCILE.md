@@ -18,11 +18,11 @@
 | T3 | DONE | learn/T3.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; r4 ERROR locator sau offline/audio checks; LISTENING_KIT.md + private dryrun ZIP; chờ R1 manual |
 | T5 | IN PROGRESS | DETECTOR_SYNTHETIC.md; r2 COMPLETE7/7unit+CLI PASS,1 registry row; full40C/40Cv và E1–E8 pending |
-| T6 | IN PROGRESS | T6_VOCAL_LABELS.md; 1000/1000 test sources hash-verified; 530/317/153 vocal/no_vocal/ambiguous; train pending |
+| T6 | IN PROGRESS | T6_VOCAL_LABELS.md; 1000test +198train hash-verified; train119/57/22vocal/no_vocal/ambiguous; K1 cohort12 khóa, A chưa khóa |
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
 | T8 | IN PROGRESS | learn/T8.md; H-T8; parity50 đóng gói, chưa đo |
 | K0 | IN PROGRESS | K0_PROVENANCE.md; 5600 headers/hash verified; 20 regeneration và Table1/~100-listening linkage còn thiếu |
-| K1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| K1 | IN PROGRESS | learn/K1.md + H-K1a–d; k1_train12.json khóa12nguồn/24items; stage CPU đóng gói, chưa inference |
 | A | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | W1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | W2 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |

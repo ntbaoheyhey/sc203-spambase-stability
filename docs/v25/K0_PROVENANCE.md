@@ -55,3 +55,7 @@ Bốn job `k0-headers-*-r1` ERROR trước đọc audio vì module giải nén �
 ### v25c — liên kết scorer đã tìm
 
 Đã đọc52 scoring kernels trên8account (12/12/13/15 trên4owner production,4owner còn lại không có scorer7000 trong inventory). 5.586/5.586 production waveform hashes khớp per-item scorer records; `scorer_hash_link.json` giữ hash từng bảng. Đây là liên kết input→scorer có bằng chứng, chưa phải liên kết scorer→Table1. Còn14benchmark để nối riêng. CPU staging đã kiểm16/20input+originaloutput cho3owner;4còn lại đang chạy. Không tính metric mới trên Mac.
+
+## Liên kết scorer đã đủ5.600 và staging20/20
+
+5.586 production hashes nối per-item scorer;14 benchmark nối baseline receipt SHA81e25e50 và scorer source. `scorer_hash_link.json` ghi covered5600/expected5600, remaining=[]; sanitized stored SHA tách khỏi original SHA. Chưa nối được scorer→bản báo cáo Week02/Table1 cụ thể. Bốn CPU staging COMPLETE,20original/X hash-verified; GPU regeneration chưa có kết quả.

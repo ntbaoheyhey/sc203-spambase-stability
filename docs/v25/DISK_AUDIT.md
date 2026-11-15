@@ -72,3 +72,7 @@ Số đo resume: research-v5-panel 50,211,296 KiB; sonicmaster-kaggle 36,769,092
 ## Tiếp tục v25c — 2026-11-15T10:58:17.261604+00:00
 
 Đã kiểm df: khoảng 135 GiB; 145162543104 bytes trống (>50 GB). du−sk SC203 root 101.186.688 KiB; SonicMaster Downloads 49.720 KiB. KEEP code/docs/metadata; BACKUP-THEN-DELETE audio/model chỉ khi remote hash+size đã kiểm; NEVER token, dự án khác, bằng chứng duy nhất. 0 file xóa; không tải audio/model. Tổng download cũ chưa chứng minh <60 GB: tiếp tục khóa download lớn. Listing tên AGENTS ban đầu thấy tên ngoài SC203: loại ngay, không mở. Pull --ff-only up-to-date tại 8487cf5d04; giữ dirty legacy.
+
+## Tiếp tục v25c sau bàn giao — 2026-11-15T11:19:47.308764+00:00
+
+Đã kiểm df:107 GiB tại đầu phiên; 116412055552bytes lúc ghi (>50GB). du−sk SC203 root101.225.260KiB; run1400_handoff_light26.188KiB; SonicMaster_SkipChunk_Study49.720KiB. Giữ KEEP code/docs/metadata, BACKUP-THEN-DELETE audio/model chỉ sau remote hash+size, NEVER token/dự án khác/bằng chứng duy nhất. Không xóa, không tải audio/model. Tổng download cũ chưa xác minh<60GB; khóa download lớn. Không STOP; pull --ff-only up-to-date tại383e194772.

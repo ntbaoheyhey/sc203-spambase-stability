@@ -1,0 +1,104 @@
+{
+  "status": "COMPLETE_K0_STAGING",
+  "items": [
+    {
+      "id": "1513714_deg5",
+      "source_id": "1513714",
+      "official_split": "test",
+      "prompt": "Increase the punchiness of the song by emphasizing the transients. Reduce the clipping and reconstruct the lost audio, please.",
+      "alt_prompt": "Bring back the snap and attack of transients. Reduce the gritty or crushed character.",
+      "kernel_ref": "lquangnhtt/sonicmaster-7000-auto-s09",
+      "X_file": "audio/1513714_deg5/X.wav",
+      "X_sha256": "4900aad199df512749ee3aeed49cdc7234591be31596149d49f40916f2c2b139",
+      "original_file": "audio/1513714_deg5/original.wav",
+      "original_sha256": "68afa6ca6e05290048aef9f841f1331bf341db156c9e12737fda7b24c9e0a5f4"
+    },
+    {
+      "id": "1029127_deg5",
+      "source_id": "1029127",
+      "official_split": "test",
+      "prompt": "This audio is clipping, can you please remove it? Reduce the roominess or echo.",
+      "alt_prompt": "Reduce the clipping and reconstruct the lost audio, please. Make the audio sound more dry and direct.",
+      "kernel_ref": "lquangnhtt/sonicmaster-7000-recover-s07",
+      "X_file": "audio/1029127_deg5/X.wav",
+      "X_sha256": "04a30732fb56f2c5736b537272568bcdc250333a07a958f362c8f3eba7d70716",
+      "original_file": "audio/1029127_deg5/original.wav",
+      "original_sha256": "746c0ccc38711f6ed5eabb389587b84ae727db3b981ba6575edd1e0629ee3729"
+    },
+    {
+      "id": "2042691_deg3",
+      "source_id": "2042691",
+      "official_split": "test",
+      "prompt": "Balance the EQ, please.",
+      "alt_prompt": "Improve the balance in the audio by fixing the chaotic equalizer, please.",
+      "kernel_ref": "lquangnhtt/sonicmaster-7000-auto-s14",
+      "X_file": "audio/2042691_deg3/X.wav",
+      "X_sha256": "e19df2d2882ab69b48cac45d9bf8f2deac30d0edd7749875ecc1017a1e37f944",
+      "original_file": "audio/2042691_deg3/original.wav",
+      "original_sha256": "1ef9251fe1973a3f3dd6dca75a4156e0895c7480d673290ba74febc995386ba7"
+    },
+    {
+      "id": "1910909_deg3",
+      "source_id": "1910909",
+      "official_split": "test",
+      "prompt": "Make it boom!",
+      "alt_prompt": "Reinforce the low frequencies for more energy.",
+      "kernel_ref": "lquangnhtt/sonicmaster-7000-auto-s14",
+      "X_file": "audio/1910909_deg3/X.wav",
+      "X_sha256": "553a6964bf40e7526a1165e4774d232791aaa792416955d6046b4ce24172eb0e",
+      "original_file": "audio/1910909_deg3/original.wav",
+      "original_sha256": "84749a1cb0a01b894c2aef8a6d8a19a94997b5edce2ad9ca32934331108630ed"
+    }
+  ],
+  "assets": [
+    {
+      "path": "runtime/sonicmaster/model.safetensors",
+      "sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+      "bytes": 3452039648
+    },
+    {
+      "path": "runtime/text/config.json",
+      "sha256": "bfa5beeb5a4630a97f043f071b9b5d858c842604cff5db874680f33b56090c8c",
+      "bytes": 662
+    },
+    {
+      "path": "runtime/text/model.safetensors",
+      "sha256": "a9dd06ce490f139af36e9eb77dd3758b4fd07a08a73d5a1abe5ff2591e2d388e",
+      "bytes": 3132668804
+    },
+    {
+      "path": "runtime/text/special_tokens_map.json",
+      "sha256": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+      "bytes": 2201
+    },
+    {
+      "path": "runtime/text/spiece.model",
+      "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "bytes": 791656
+    },
+    {
+      "path": "runtime/text/tokenizer.json",
+      "sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a",
+      "bytes": 2424064
+    },
+    {
+      "path": "runtime/text/tokenizer_config.json",
+      "sha256": "5d19985330a9123285cc583fc60616d083aa9df7435812b5d8bb3e749f435d56",
+      "bytes": 2539
+    },
+    {
+      "path": "runtime/vae/vae/config.json",
+      "sha256": "858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9",
+      "bytes": 350
+    },
+    {
+      "path": "runtime/vae/vae/diffusion_pytorch_model.safetensors",
+      "sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b",
+      "bytes": 624490240
+    }
+  ],
+  "n_items": 4,
+  "cohort_sha256": "4dce942484c6b332fd972fb550163640101c8d9bbedfc1b26504bf91c0416024",
+  "wall_s": 41.107038837999994,
+  "gpu_h": 0
+}
