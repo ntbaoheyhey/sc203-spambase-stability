@@ -101,3 +101,10 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 - **Nguồn:** `method-m02-r1/collected/method-pilot/necessary_gate.json`, fixtures/result;7hashverified.
 - **Hàm ý:** ΔViSQOL+0,0009305232, CI99,1667%[+0,0002766259;+0,0018009096], PQCIchứa0; scalarNIsoSPASS. M03 cófidelitygain lớnhơn nhưnggainendpointkhôngđủCI.
 - **Quyết định:** M02PENDING_FULL_COMPARATORS, khôngWIN; đợiM1/blends/FAD trướcscale-up. KhôngchọnM02 chỉvìp-value hoặcMel; giữnguyêntấtcảgate vàconstants.
+
+## 2026-11-15T18:00:13.497958+00:00 — Hai kiểm tra dụng cụ hoàn tất
+
+- **Học:** independent forward mới kiểm determinism; copy điểm không đủ. Proxy ghép variants chỉ kiểm hình học wrapper, không chứng minh chất lượng full-song.
+- **Nguồn:** `a-score-pilot-r1/collected/a-score/repeat_fixture.json`; `k1-long-infer-aajayagh-r1/collected/k1-long/result.json`; `runlog.py`.
+- **Đã kiểm:** A-score 4 nguồn, repeat sai khác 0 ở cả năm đầu ra; K1-long inference 4 nguồn hoàn tất và 9 hash đúng. Blend p0 COMPLETE, 48 registry rows nhập; M05/blend p1 chưa có kết quả.
+- **Quyết định:** mở đường full A scoring theo shard COMPLETE; gửi E1 pilot 4 nguồn và K1-long CPU diagnostics cap 30 phút. Giữ E9 unvalidated và mọi method gate; sửa riêng CPU registry accounting trước launch K1 scorer.

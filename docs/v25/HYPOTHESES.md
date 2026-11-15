@@ -98,3 +98,9 @@ Các dòng K1 REGISTERED phía trên giữ lịch sử thiết kế. Kết quả
 ## H-T5focus — đủ controls cho E9/E1, trước launch
 
 Quan sát: assets40 đã COMPLETE, nhưng worker AUC cũ thiếuharmless/self/swap. Cơ chế: cepstrum target2040samples phản ứng echo; pYIN microvariation phản ứng WORLD F0 quantization/vibrato removal so original-F0 sham. Giữ score/injection đã khóa. Dự đoán/falsifier: E9 đủ40C/Cv, medium AUC≥0,85, selfFA≤10%, swapped canonical score consistency≥0,90 và đủ TRAIN harmless controls; bất kỳ gate thiếu/fail thì không adopt. E1 pilot4 SHA-ranked chỉ kiểm finite/coverage/runtime; không đủ40 nên bắt buộc không adopt kể cả AUC cao. Full E1 chỉ package sau đo timing, không thay sources/thresholds để cứu. E9 CPUcap3600s; E1pilot CPUcap7200s; không GPU/model/audio tải vềMac, khônghumanlistening. Chưalaunch/chưaresult.
+
+## H-Mdiag — exploratory sau M02/M03, trước diagnostic compute
+
+Đã thấy M02 ΔViSQOL+0,0009305 vớiCIloại0, M03+0,0105261 nhưngCIchứa0. Giảthuyếtgiảithích: M02 canthiệpgầnidentity hơnsodo coherence/edit-veto, nên giữbaseline nhưnggainnhỏ. Đooutputđãcó Y−S, rawR=X−V, E=S−V vàgate/veto đúngcode; dựđoán meanrelativeRMS M02<M03 (paired-source95%CI âm). Bácbỏ nếuCIkhôngâm; khôngsuygate lànguyênnhân chỉtừassociation. Cap1800sCPU;24devcũ,0fresh test/reserve,khôngnewaudio/qualityscore/tuning. Đây làpost-hoc exploratory, khôngthayprimaryWIN/KILL.
+
+H-Aeval đã kiểm 2026-11-15T18:00:13.497958+00:00: PASS trên Kaggle, 4 nguồn và independent repeat; năm sai khác đều 0. Đây là acceptance của evaluator, không kết luận H-A1–7. H-T5focus: E9 RUNNING; E1 pilot đã SUBMITTED/private-verified, chưa có kết quả hay adoption.

@@ -1,15 +1,15 @@
-# SC203 v25i — IN_PROGRESS, 2026-11-15T17:53:56.517581+00:00
-Chỉ worktree/branch research-v5-panel; không subagents; không STOP; 5legacy SHA giữ nguyên; disk>50GB.
-Mac chỉ edit/package/AST/metadata; compute/tests Kaggle; EXACT FP32+pinnedCPU evaluator; T8 NOT ADOPTED.
-K1 synthesis đãpush:12nguồn/24clips; H-aPASS,H-cmeanPASS khôngequivalence,H-b/dINCONCLUSIVE vìE9.
-A pilot COMPLETE116; projection COMPLETE4/4tests; full62×64/13packages, cap26,95291862361111quota-h gồm pilot/controls.
-Handoff: dispatcher scripts/v25/dispatch_a_sweep.py --watch còn sống (exec26177); không chạy bản thứhai.
-A p00lquang/p01aaj QUEUED,p03lquang RUNNING;10PREPARED tựsubmit theo slot≤2GPU/account+freshquota.
-Dispatcher collect/import A; K1long cònQUEUED, collect sidejob riêng khi terminal. T5assets-r2 COMPLETE40C/Cv/stems.
-T5assets5hashverified/40registryrows nhập; registry4025rows. Chưa có detectorAUC/adoption.
-M03 COMPLETE/KILL; M02COMPLETE/PENDING_FULL_COMPARATORS(ΔVQ+.0009305); M05+blends RUNNING17:53UTC; poll_v25i.py --collect --methods-only tránh ghiGPUmanifests.
-Method split16fit/24dev/10reserve TRAIN; M03fixturesPASS;chưaWIN; cap16CPUwall-h,trướcretry≤10/method≤30total.
-M03đãcollect/hash/import; scale-forecast-r1 COMPLETE từtimingM03,2hashverified; đủ5→frozenaggregate/frontier/FAD; khôngtunedev.
-A-score-pilot-r1 RUNNING/privateverified trênlquang sauM03COMPLETE; khôngsubmitduplicate. Cross-owner chưa verified, không chuyểnowner hoặcsharing.
-T5focusE9full40 SUBMITTED/privateverified; E1pilot4 PREPARED; đủ controls v25g, offlineWORLD, CPUcaps1h/2h; sauA-score theo slot.
-Chưa kếtphiên: đãcó1methodKILL; cầncheckpointkếtquả/forecast vàtiếptụcsweep; cậpnhậtPILOTS/notebook/scale-up từsốthật,commit/push≤30phút.
+# SC203 v25i — IN_PROGRESS, 2026-11-15T18:00:13.497958+00:00
+Chỉ worktree/branch research-v5-panel; không subagents; không STOP; disk>50GB; 5 legacy SHA giữ nguyên.
+Mac chỉ edit/package/AST/metadata; compute/tests Kaggle; EXACT FP32+pinned CPU; T8 NOT ADOPTED.
+K1 short synthesis đã push:12 nguồn/24 clips; H-a PASS,H-c mean PASS không equivalence,H-b/d INCONCLUSIVE.
+K1-long inference COMPLETE4 synthetic proxies,9hash/8registryrows; long CPU scorer package cap1800s, chưa submit.
+A pilot COMPLETE116; projection COMPLETE4/4PASS; full62×64/13packages cap26,95291862361111 quota-h.
+Handoff: dispatcher exec26177 còn sống; không chạy bản thứhai; 4shards submitted,9PREPARED theo slot≤2GPU/account.
+Dispatcher collect/import A; poll_v25i.py --collect --methods-only cho methods, tránh ghiGPU manifests.
+M03 COMPLETE/KILL; M02 COMPLETE/PENDING_FULL_COMPARATORS ΔViSQOL+.0009305232; chưa WIN.
+Blend p0 COMPLETE/hashverified/48registryrows; M05+blend p1 RUNNING; đủ5→package aggregate,commit/push rồi submit.
+Method split16fit/24dev/10reserve TRAIN; cap16CPUwall-h +forecast5phút; khôngtunedev/reserve/test.
+A-score pilot COMPLETE4,repeat PASS mọi diff0,6hashverified/13registryrows; scoring giữ cùngowner vì cross-owner403.
+T5assets COMPLETE40; E9validation RUNNING; E1pilot4 SUBMITTED/privateverified; chưa detectoradoption.
+Registry 4094 rows; forecast COMPLETE; các kếtquả mới cần commit/push; H-Mdiag làposthoc chưacompute.
+Chưa kếtphiên: tiếp tục fullsweep/frontier/FAD; theo dõi E9/E1; cậpnhật docs≤30phút; không xin permission.

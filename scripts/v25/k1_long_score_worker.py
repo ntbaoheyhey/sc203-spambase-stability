@@ -1,6 +1,6 @@
 """K1 synthetic-proxy E9/E10 diagnostics with splice exclusion, no human claims."""
 from dataclasses import dataclass
-import hashlib,json,time
+import csv,hashlib,json,time
 from pathlib import Path
 
 
@@ -12,7 +12,7 @@ def main(spec):
     import numpy as np
     import soundfile as sf
     from detectors import comb_features,drift_features
-    from runlog import append_run
+    from runlog import append_run,FIELDS
     start=time.perf_counter();out=Path('k1-long-score');out.mkdir();(out/'sources').mkdir()
     matches=[p for p in Path('/kaggle/input').rglob('k1-long/result.json') if sha(p)==spec['inference_sha256']]
     assert len(matches)==1
@@ -60,6 +60,14 @@ def main(spec):
                      max_lag_s=.30,exclude_splice_intervals_s=[[29,31],[59,61]],scoring_gpu_h=0))
         (out/'sources'/(sid+'.json')).write_text(json.dumps(details,indent=2,allow_nan=False)+'\n')
         print('K1_LONG_SCORED',sid,flush=True)
+    with (out/'RUN_REGISTRY.csv').open() as stream:
+        registry=list(csv.DictReader(stream))
+    for row in registry:
+        row['gpu_h']='0'
+        row['metrics_ref']=spec['kernel_ref']+'/k1-long-score/result.json'
+    with (out/'RUN_REGISTRY.csv').open('w',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=FIELDS)
+        writer.writeheader();writer.writerows(registry)
     result=dict(status='COMPLETE_K1_LONG_PROXY_DIAGNOSTICS',n_sources=4,n_comparisons=len(records),
         rows=records,wall_s=time.perf_counter()-start,gpu_h=0,training_steps=0,
         natural_contiguous_90s=False,labels_produced=0,inference_sha256=spec['inference_sha256'],
