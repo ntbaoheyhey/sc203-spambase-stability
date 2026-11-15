@@ -56,3 +56,5 @@ Pilot bắt buộc: bốn source từ cohort T5 khóa, chọn bằng SHA-rank `2
 
 ### Hạ tầng đã khóa trước pilot
 Đã mở thêm TransformersQwen2Audio docs và README chính thức ngày15/11; runtime hiện hữu dùngtransformers4.57.1, hỗ trợ multiple audio qua processor, không remote code. HF API metadata revision cốđịnh: Qwen/Qwen2-Audio-7B-Instruct@0a095220c30b7b31434169c3086508ef3ea5bf0a (13files,16806491804bytes); whisper-small@973afd24965f72e36ca33b3055d56a652f456b4d (11files,971367937bytes). Mac chỉ đọc metadata; CPU Kaggle sẽ kiểm LFS SHA256 hoặcGitblobSHA1 từngfile, build pyworld0.3.5 với --no-index --no-deps --no-build-isolation; torchcrepe0.0.24 vàonnxruntime1.23.2 từwheel cóSHA. Chưa staged/tried inference. Max_new_tokens512 thay192 trước mọivalidation để14keys không bị giới hạn tùy tiện; schema failures vẫnNA. Không đổi acceptance hay đòi taiLLM phảiPASS.
+
+Đã kiểm assetstage r1 COMPLETE:24model files+3wheels,189.953951395sCPU,0model/metric calls. Result manifest liên kết mỗi file với pinned revision+SHA, archivewheel90675200bytesSHA4bf30b9a…; model/audio không tải vềMac. Đây là transport thành công, không phảiQwen/Whisper inference hoặc earvalidation.
