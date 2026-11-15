@@ -25,7 +25,7 @@
 | K1 | IN PROGRESS | inference COMPLETE24clip/4arms; results/hash/96registry rows; CPU score p0/p1 RUNNING; kit CANCELLED_BY_USER; long proxy lquang platform rejected trước compute; mirror aaj PRIVATE_VERIFIED và gói aaj900s sẵn sàng |
 | A | IN PROGRESS | cohort64/config62/identity128 DONE; aaj r4 COMPLETE64/reuse31,3transport fixtures PASS; mnh/sir/tiet drop sau fixed retry;3owner r4 RUNNING; pilot4×29 QUEUED/chưa runtime |
 | W1 | DONE | sample192sources/12cells×16+16repeats COMPLETE, SHA fb708e2b…; audio EXACT job aajayagh r2 COMPLETE:192 bundles/576 registry rows; repeats scoring pending |
-| Machine listening | IN PROGRESS | learn18nguồn/protocol khóa; chưa TRAIN validation, chưa W2 |
+| Machine listening | IN PROGRESS | learn18nguồn/protocol khóa;8calibrationfixturesPASS trênKaggle; chưa ear TRAIN validation, chưa W2 |
 | W2 | NOT STARTED | Nhãn tự động; phụ thuộc machine-listener/T5 validation và independent agreement |
 | W3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | W4 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
