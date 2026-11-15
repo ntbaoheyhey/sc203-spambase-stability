@@ -31,13 +31,34 @@
     "test_transport_resume.py": "607287163ddf446d9537f21ebf9bd6f4280d2f6293ec9a7b2b2eecb56ca46c77"
   },
   "script_sha256": "b8b2f7fba4fe5e2808c79158c884d4edf8ce0dd24b11019428d42be82fa46a98",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-tnpham1710-r4/collected/a-stage/network-events.jsonl",
+      "bytes": 1531,
+      "sha256": "20af22d9e7b2745b8eea9e1e57616646ef8cce93c29b725c83495ddc5a691c4f"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-tnpham1710-r4/collected/a-stage/per_item.jsonl",
+      "bytes": 52461,
+      "sha256": "641a4e97f611dc88bad868a2f0806d2b50a3b684ac1c36f372eb60d22167529f"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-tnpham1710-r4/collected/k0-stage/result.json",
+      "bytes": 1740,
+      "sha256": "885917f33c1333609094a4c24642c23cbc6a7b41b13bddb9fd4d19acefadb569"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-tnpham1710-r4/collected/transport-tests.log",
+      "bytes": 633,
+      "sha256": "c19722807bfce73d654e37fb499d7f130e3a31a274ba1f4b69e63ab78c498e25"
+    }
+  ],
   "start_utc": "2026-11-15T14:53:44.646069+00:00",
-  "end_utc": null,
+  "end_utc": "2026-11-15T15:11:13.591002+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "RUNNING",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "HF metadata HTTP502/503 after five bounded attempts for 1832475_deg1",
   "timeout_s": 3600,
   "attempt": 4,
   "created_utc": "2026-11-15T14:46:34.568029+00:00",
@@ -62,5 +83,9 @@
   "version": 1,
   "kernel_id": 145214401,
   "private_verified": true,
-  "last_checked_utc": "2026-11-15T15:01:08.842413+00:00"
+  "last_checked_utc": "2026-11-15T15:11:10.157373+00:00",
+  "failure_class": "PLATFORM_HF_TRANSIENT_EXHAUSTED",
+  "code_failure_attempts": 0,
+  "phase_a_disposition": "DROP_OWNER_AFTER_FIXED_RETRY",
+  "verified_partial_items": 41
 }

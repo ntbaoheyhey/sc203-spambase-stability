@@ -31,13 +31,34 @@
     "test_transport_resume.py": "607287163ddf446d9537f21ebf9bd6f4280d2f6293ec9a7b2b2eecb56ca46c77"
   },
   "script_sha256": "e84f194d4269837edea7eb430fa32f06e3f887a118ead045cf1b271e26482dd3",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-vientaifjs-r4/collected/a-stage/network-events.jsonl",
+      "bytes": 1656,
+      "sha256": "815bb6fbd9af3089ce3d9cc02681e689e67961b556bf0d8e4d49cb3eba31e1f0"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-vientaifjs-r4/collected/a-stage/per_item.jsonl",
+      "bytes": 48151,
+      "sha256": "dba6622d0bafd1d40255a030eea2dd5b3e8899b26f512907b11bfc3ded11c9d5"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-vientaifjs-r4/collected/k0-stage/result.json",
+      "bytes": 1745,
+      "sha256": "e249b3981aaebd6e7d3521a0951f0e8ab2a6d013b949258b34c61a2e938ab2b2"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-vientaifjs-r4/collected/transport-tests.log",
+      "bytes": 633,
+      "sha256": "c96b3e6c11202464e523eeee73e8dedae5fc9cbae6f26700528e443f142799da"
+    }
+  ],
   "start_utc": "2026-11-15T14:53:44.632817+00:00",
-  "end_utc": null,
+  "end_utc": "2026-11-15T15:08:24.702925+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "RUNNING",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "HF metadata HTTP502/503 after five bounded attempts for 2068845_deg2",
   "timeout_s": 3600,
   "attempt": 4,
   "created_utc": "2026-11-15T14:52:37.454141+00:00",
@@ -62,5 +83,10 @@
   "version": 1,
   "kernel_id": 145214400,
   "private_verified": true,
-  "last_checked_utc": "2026-11-15T15:01:07.521194+00:00"
+  "last_checked_utc": "2026-11-15T15:08:22.160790+00:00",
+  "failure_class": "PLATFORM_HF_TRANSIENT_EXHAUSTED",
+  "code_failure_attempts": 0,
+  "phase_a_disposition": "DROP_OWNER_AFTER_FIXED_RETRY",
+  "verified_partial_items": 37,
+  "reviewed_utc": "2026-11-15T15:09:44.616160+00:00"
 }

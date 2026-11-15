@@ -15,8 +15,8 @@ K1 long lquang rejected2GPU limit trước compute; mirror aaj PRIVATE_VERIFIED,
 Long proxy nối3degradation cùng30s; loại splice30/60s khỏi seam interpretation.
 A stage gốc64/128PCM identities DONE; giữ62configs và budget32Kaggle quota-hours gồm pilot.
 A pilot4×29 EXACT QUEUED; chưa runtime/projection/quality; không submit lại.
-A aaj r4 COMPLETE64 (reuse31+download33),580.257sCPU; mnh/sir/tiet transport fail→DROP.
-A tnpham20/vienta31/cement31 checkpoints PRIVATE_VERIFIED; ba r4 SUBMITTED/private verified.
+A staging CLOSED: aaj r4 COMPLETE64; sáuowner còn lại platform fail→DROP saufixedretry.
+A sweep sẽ dùngaaj+lquang đủ64inputs; giữmọicheckpoint/logs; không retryowner đãdrop.
 W1 sample192sources/12cells×16+16repeats DONE; sampleSHAfb708e2b….
 W1 audio COMPLETE192 C/X/V/Cv/S; S EXACT; V/CvFP32;1473.768s;576registry rows imported.
 W1 metadata7files SHA verified; audio ởKaggle;16repeats sẽ rerun scoring độc lập.
