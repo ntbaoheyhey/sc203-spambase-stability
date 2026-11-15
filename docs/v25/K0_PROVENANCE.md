@@ -35,3 +35,7 @@ Bước tiếp: lấy metadata/version của các run7000 còn lại và scorer/
 ### Kiểm header: lỗi triển khai đã xác định
 
 Bốn job `k0-headers-*-r1` ERROR trước đọc audio vì module giải nén ở working directory chưa nằm trong `sys.path` của script `/kaggle/src`. Log riêng từng job được giữ; chưa có số đo frame mới. Sửa bootstrap thêm working directory vào import path, chuẩn bị r2 dùng lại sources/hash đã kiểm; không chạy lại inference.
+
+### 14 item benchmark được tìm thấy
+
+`tietietie/sonicmaster-7000-runtime-benchmark`: 14 baseline receipts, hai source `1075608` và `1419792` ×7 variants; không trùng production, union đúng 5.600 item. Source lines 115–146 dùng một inference_flow FP32/Euler10/CFG1/seed0/VAE mode, clamp PCM16, TF32 bật; có thêm cache/inference_mode contrasts nhưng baseline_audio là đường baseline. Metadata/hash và coverage.json đã lưu. Chưa coi 14 headers là đã kiểm, chưa nối Table 1; CPU scan đang được đóng gói. Sanitizer source đã sửa để giữ tên public function hf_hub_download, vẫn che token literals.

@@ -1,0 +1,48 @@
+{
+  "phases": {
+    "baseline": {
+      "n": 14,
+      "mean_forward_and_read_seconds": 6.956856460785722,
+      "median_forward_and_read_seconds": 6.946714965000012,
+      "peak_allocated_bytes": 8191737856,
+      "raw_and_pcm_exact": null
+    },
+    "cache_cold": {
+      "n": 14,
+      "mean_forward_and_read_seconds": 7.4988011660714085,
+      "median_forward_and_read_seconds": 7.484635123500027,
+      "peak_allocated_bytes": 8191515648,
+      "raw_and_pcm_exact": true
+    },
+    "cache_warm": {
+      "n": 14,
+      "mean_forward_and_read_seconds": 7.454270250571442,
+      "median_forward_and_read_seconds": 7.45042215549995,
+      "peak_allocated_bytes": 8190921728,
+      "raw_and_pcm_exact": true
+    },
+    "inference_mode": {
+      "n": 14,
+      "mean_forward_and_read_seconds": 7.4786614332856844,
+      "median_forward_and_read_seconds": 7.4742733639999415,
+      "peak_allocated_bytes": 8192205824,
+      "raw_and_pcm_exact": true
+    },
+    "baseline_repeat": {
+      "n": 2,
+      "mean_forward_and_read_seconds": 7.491075580999905,
+      "median_forward_and_read_seconds": 7.491075580999905,
+      "peak_allocated_bytes": 8190071808,
+      "raw_and_pcm_exact": true
+    }
+  },
+  "baseline_repeat_stable": true,
+  "cache_cpu_bytes": 856273,
+  "cache_entry_count": 14,
+  "warmup_seconds": 11.601162818000034,
+  "setup_seconds": 575.7743117809296,
+  "script_seconds": 1021.1990933418274,
+  "optimization_adopted": false,
+  "automatic_full_run_submitted": false,
+  "interpretation": "Warm-cache timing excludes first cache creation; cold-cache timing includes it. Adoption requires review of both, full equivalence and actual remaining prompt reuse. No claim of perceptual quality."
+}
