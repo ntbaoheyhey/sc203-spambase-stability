@@ -8,3 +8,15 @@ Quan sát: SpeedUp chép chunk/carry/crossfade. Cơ chế: hai chunk với carry
 
 ## H-T0c — precision là biến đo
 Quan sát: teammate báo Mel-SSIM A5 thấp hơn A4 khoảng 0.004. Cơ chế: FP16/AMP có thể đổi latent/waveform. Dự đoán: chênh lệch nhỏ nhưng không mặc định tương đương; CI khác 0 bác bỏ giả thuyết không đổi. Phase A mới so với seed noise. Test: 64 train clips paired APPROX–EXACT, Mel-SSIM/ViSQOL/PQ/SI-SDR, bootstrap source. Chi phí dự kiến <1 T4-h gồm scoring, theo dõi thực tế. Trạng thái: REGISTERED; kết quả: chưa có.
+
+## H-K1a — vùng đầu là negative control
+Quan sát: teammate báo 0–20 s gần như không đổi. Cơ chế: hai đường dùng cùng chunk đầu, chỉ blend phần tail. Dự đoán: |ΔSI-SDR S_off−S_on| <0.05 dB tại 0–19.9 s. Bác bỏ nếu ≥0.05 dB trên bất kỳ clip; đồng thời báo CI source. Test: 24 clips từ 12 nguồn train mới, FP32/reference settings, cùng input và common support. Chi phí K1 tổng ≤1.5 T4-h, cập nhật theo throughput thật. Trạng thái REGISTERED; chưa chạy.
+
+## H-K1b — hai thời điểm bị trộn
+Quan sát: decoded chunk thiếu 2040 mẫu, official lấy last10s theo decoded length. Cơ chế: hai render lệch 46.26 ms bị crossfade gây comb/flam. Dự đoán: E9 tăng riêng 21–29 s của S_off; correlation S_off với S_on có peaks 0 và khoảng −2040. Bác bỏ nếu không có peak 46ms trên đối chứng đã xác nhận detector nhạy synthetic injection. Test: chunks giữ nguyên, E9/T3 từng giây, so S_on/S_off/S_fix. Chi phí trong K1. Trạng thái REGISTERED; chưa chạy; absence khi detector chưa valid là INCONCLUSIVE.
+
+## H-K1c — chỉnh vị trí có đủ không?
+Quan sát: teammate nêu chunk2 thiếu context, Claude nêu lệch vị trí; cả hai có thể đúng. Cơ chế: position-correct OLA bỏ lỗi trộn lệch nhưng giữ content chunk2. Dự đoán: S_fix≈S_on trong 20–30 s: |ΔSI-SDR|≤1dB, |ΔMel-SSIM|≤.01. Bác bỏ khi vượt một ngưỡng; chunk2-alone giúp quy phần dư cho padding/conditioning, không tự chứng minh một nguyên nhân duy nhất. Test: restitch chính chunks S_off trên input timeline; raw + aligned, trim về support chung. Chi phí trong K1. Trạng thái REGISTERED; chưa chạy.
+
+## H-K1d — khác biệt tail được người nghe phân biệt
+Quan sát: chưa có nghe mù của SkipChunk. Cơ chế: nếu tail artifact có độ lớn perceptual đủ, người nghe nhận ra phiên bản. Dự đoán: ABX pooled≥75%, one-sided binomial p<.05. Bác bỏ nếu không đạt đồng thời; không suy tương đương từ test thiếu power. Test: 24 ABX S_on/S_off chỉ 20–30s, 2–3 listeners, loudness match, key riêng; 12 MUSHRA-lite với hidden C và X anchor. Chi phí người nghe khoảng20 phút/người; không GPU bổ sung sau kit. Trạng thái REGISTERED; chưa có kit/nhãn.
