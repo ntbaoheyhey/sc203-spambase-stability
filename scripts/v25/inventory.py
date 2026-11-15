@@ -3,7 +3,7 @@ import json,re,sys
 from datetime import datetime,timezone
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'v24'))
-from kaggle_access import ALLOWED,authenticate
+from kaggle_access import ALLOWED,authenticate,quota
 account=sys.argv[1];assert account in ALLOWED
 api=authenticate(account)
 from kagglesdk.kernels.types.kernels_api_service import ApiListKernelsRequest,KernelsListViewType
@@ -12,7 +12,7 @@ pattern=re.compile(r'sc203|sonicmaster|sonicboost|sonic[- ]boost',re.I)
 aliases={'lquangnhtt/boost-speed-evaluation','lquangnhtt/audio-triplet-chunk','tietietie/triplet-chunk','tietietie/evaluation-boost','tietietie/boost-v4'}
 target=Path('outputs/v25/provenance')/(account+'_inventory.json')
 previous=json.loads(target.read_text()) if target.exists() else {}
-result={'account':account,'observed_utc':datetime.now(timezone.utc).isoformat(),'quota':previous.get('quota'),'quota_reused_from_utc':previous.get('observed_utc'),'kernels':[],'datasets':[],'views':[],'new_submissions':0}
+result={'account':account,'observed_utc':datetime.now(timezone.utc).isoformat(),'quota':quota(api),'quota_reused_from_utc':None,'kernels':[],'datasets':[],'views':[],'new_submissions':0}
 for kind,groups in [('kernels',[KernelsListViewType.PROFILE]),('datasets',[DatasetSelectionGroup.DATASET_SELECTION_GROUP_MY])]:
  seen=set()
  for group in groups:

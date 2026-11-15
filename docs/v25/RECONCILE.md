@@ -5,6 +5,7 @@
 | S1 | DONE | commit 2264b01fb2; docs/v24/STATE.md |
 | S2 | DONE | DISK_AUDIT.md; chưa xóa file |
 | S3 | DONE | STATE.md; pull up-to-date |
+| Inventory 0b.a | DONE | INVENTORY.md; eight refreshed inventories, owned/shared, quota |
 | L0.1 | IN PROGRESS | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | L0.2 | IN PROGRESS | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | L0.3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |

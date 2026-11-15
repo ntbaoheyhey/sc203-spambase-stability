@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T07:03:41.700267+00:00
+Cập nhật UTC: 2026-11-15T07:08:17.845028+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 Resume người dùng 2026-11-15; quy tắc scope đã làm rõ trong REQUEST.md §3.
@@ -22,3 +22,4 @@ K0: inventory có; chưa gắn bộ run7000 nào với Table 1 hoặc ~100 clip 
 Tái dùng Phase R, fgd-dev, run1400; không train/tune restoration; FGD/DFT/F0/F1 FROZEN.
 R1/R2/R3; giả định 30 phút/người/ngày; kit chưa phát, chưa cần nhãn.
 CSV sau này: /Users/bao/Documents/ChatGPT/sc203/labels_v24/v25/.
+Inventory refreshed: docs/v25/INVENTORY.md; all 8 accounts, owned/shared and fresh quota.
