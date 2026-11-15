@@ -28,11 +28,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--inference-job', default='a-pilot-lquangnhtt-r1')
     parser.add_argument('--pilot', action='store_true')
+    parser.add_argument('--account', choices=['aajayagh', 'lquangnhtt'])
     parser.add_argument('--part', type=int, default=0)
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     source, parent, result = verified(args.inference_job, 'a-inference/result.json')
-    account = parent['account']; assert account in {'lquangnhtt', 'aajayagh'}
+    account = args.account or parent['account']; assert account in {'lquangnhtt', 'aajayagh'}
     stage_job = 'a-stage-r1' if account == 'lquangnhtt' else 'a-stage-aajayagh-r4'
     stage_path, stage_manifest, stage = verified(stage_job, 'a-stage/result.json')
     assert stage['cohort_sha256'] == result['cohort_sha256'] and stage['n_items'] == 64
