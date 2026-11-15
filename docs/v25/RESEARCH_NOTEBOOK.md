@@ -108,3 +108,10 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 - **Nguồn:** `a-score-pilot-r1/collected/a-score/repeat_fixture.json`; `k1-long-infer-aajayagh-r1/collected/k1-long/result.json`; `runlog.py`.
 - **Đã kiểm:** A-score 4 nguồn, repeat sai khác 0 ở cả năm đầu ra; K1-long inference 4 nguồn hoàn tất và 9 hash đúng. Blend p0 COMPLETE, 48 registry rows nhập; M05/blend p1 chưa có kết quả.
 - **Quyết định:** mở đường full A scoring theo shard COMPLETE; gửi E1 pilot 4 nguồn và K1-long CPU diagnostics cap 30 phút. Giữ E9 unvalidated và mọi method gate; sửa riêng CPU registry accounting trước launch K1 scorer.
+
+## 2026-11-15T18:04:29.005737+00:00 — Calibration không transfer thành quality gain
+
+- **Học:** correction C/Cv fit riêng không đảm bảo cải thiện S, vì distribution tại decoder có thể khác.
+- **Nguồn:** `method-m05-r1/collected/method-pilot/{fit.json,necessary_gate.json,result.json}`; 8 hash đã kiểm.
+- **Đã kiểm:** ΔViSQOL −0,0132005528, CI99,1667% [−0,0186671904; −0,0077994541]; PQ +0,0024159352 nhưng CI chứa 0.
+- **Quyết định:** KILL M05 đã khóa; không tune dev. Cả hai blends COMPLETE nên launch full gate và diagnostic đã đăng ký. A-p02 ERROR do deepcopy weight-normalized VAE; dispatcher dừng đúng thiết kế, sửa infrastructure trước retry.

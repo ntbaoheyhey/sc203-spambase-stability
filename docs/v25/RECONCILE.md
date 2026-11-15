@@ -23,7 +23,7 @@
 | T8 | CLOSED — NOT ADOPTED | T8_EVALUATOR_CHECK.md: CPU50/50, KL×1000 fail gate; giữ pinned evaluator; không retry |
 | K0 | DONE | K0_PROVENANCE.md: 20/20items,40/40regions EXACT>.999; 5600headers/scorer hashes; Table1/listened set UNRESOLVED theo closure v25d |
 | K1 | COMPLETE SYNTHESIS; LONG INFERENCE COMPLETE | K1_SKIPCHUNK.md;12sources/24clips/1200regions;3/3fixtures; H-aPASS,H-cmeanPASS nhưng không equivalence; E9 chưavalid nên H-b/dINCONCLUSIVE |
-| A | IN PROGRESS | pilotCOMPLETE116; projectionCOMPLETE4/4PASS;62×64/13packages cap26,95292quota-h;4shards submitted/9PREPARED dưới dispatcher; A-scorepilotCOMPLETE/repeatPASS;64inputs chỉaaj/lquang |
+| A | IN PROGRESS | pilotCOMPLETE116; projectionCOMPLETE4/4PASS;62×64/13packages cap26,95292quota-h;4shards submitted/9PREPARED;dispatcherSTOP do p02codefailure; A-scorepilotCOMPLETE/repeatPASS;64inputs chỉaaj/lquang |
 | W1 | DONE | sample192sources/12cells×16+16repeats COMPLETE, SHA fb708e2b…; audio EXACT job aajayagh r2 COMPLETE:192 bundles/576 registry rows; repeats scoring pending |
 | Machine listening | IN PROGRESS | learn18nguồn/protocol khóa;8calibrationfixturesPASS trênKaggle; chưa ear TRAIN validation, chưa W2 |
 | W2 | NOT STARTED | Nhãn tự động; phụ thuộc machine-listener/T5 validation và independent agreement |
@@ -31,10 +31,10 @@
 | W4 | IN PROGRESS | learn/W4.md đã mở nguồn; chưa analysis hoặc nhãn |
 | W5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | R1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| R2 | v25i CANDIDATES DONE; PILOT RESULTS PARTIAL | METHOD_CANDIDATES:12candidates/≥4ý tưởng riêng/36queries/ranking; M03COMPLETE/KILL; M02COMPLETE/PENDING_FULL_COMPARATORS; M05+blendp1RUNNING;blendp0COMPLETE; chưaWIN |
+| R2 | v25i CANDIDATES DONE; PILOT RESULTS PARTIAL | METHOD_CANDIDATES:12candidates/≥4ý tưởng riêng/36queries/ranking; M03COMPLETE/KILL; M02COMPLETE/PENDING_FULL_COMPARATORS; M05COMPLETE/KILL;blendsCOMPLETE; chưaWIN |
 | R3 | IN PROGRESS | RESEARCH_PLAYBOOK có K1/W3 và lessons; PhaseA causal/importance interpretation chờ results |
 
 DONE được kế thừa; trạng thái hiện hành theo STATE và manifest. Các pause/scope stop cũ đã resolved; BLOCKED giữ lịch sử.
 
 ## Phiên v25i, 16/11 VN
-RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SCALE_UP_PLAN bản đầu đãpush. METHOD PILOTS là scope mới được cho phép; bảng v25g ởtrên không cấm đào tạo nhỏ. Đã cóM03KILL vàsweep bắtđầu dưới boundeddispatcher;4/13shards đãsubmit,9chờslot. Chưađượcnói toàn13job đãsubmit. Fullfrontier/FAD vàremainingA pending; forecasttiming đãCOMPLETE vàtrìnhbàytrongSCALE_UP_PLAN. Trạng thái thực theo manifest; tài liệu mô tả thiết kế không thay kết quả.
+RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SCALE_UP_PLAN bản đầu đãpush. METHOD PILOTS là scope mới được cho phép; bảng v25g ởtrên không cấm đào tạo nhỏ. Đã cóM03KILL vàsweep bắtđầu dưới boundeddispatcher;4/13shards đãsubmit,9PREPARED;dispatcher dừng do p02codefailure. Chưađượcnói toàn13job đãsubmit. Fullfrontier/FAD vàremainingA pending; forecasttiming đãCOMPLETE vàtrìnhbàytrongSCALE_UP_PLAN. Trạng thái thực theo manifest; tài liệu mô tả thiết kế không thay kết quả.

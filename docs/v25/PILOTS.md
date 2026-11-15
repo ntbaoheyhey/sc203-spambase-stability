@@ -1,6 +1,6 @@
 # Pilot phương pháp v25i
 
-Thiết kế trước kết quả; khóa bằng commit launch và SHA của split/spec. Năm job đã submit/private-verified; M03 COMPLETE/KILL; M02 COMPLETE/PENDING_FULL_COMPARATORS; M05 và blends cònRUNNING tại17:53UTC. Chưa có WIN. Mọi thay đổi sau khi xem dev tạo nghiên cứu mới với nguồn đánh giá mới; không cứu phiên bản này bằng tuning dev.
+Thiết kế trước kết quả; khóa bằng commit launch và SHA của split/spec. Năm job đã COMPLETE/private-verified; M03 và M05 KILL ở necessary gate; M02 PENDING_FULL_COMPARATORS. Hai blend shards đã thu đủ. Chưa có WIN. Mọi thay đổi sau khi xem dev tạo nghiên cứu mới với nguồn đánh giá mới; không cứu phiên bản này bằng tuning dev.
 
 ## Câu hỏi và phân chia
 
@@ -65,3 +65,16 @@ Thiết kế được khóa bởi commit chứa exact package/spec/split trướ
 Necessary gain (ViSQOL) vàscalarNI soS PASS; hiệuứng rất nhỏ, khôngngưỡngperceptualđãvalidated. Verdictkhóa **PENDING_FULL_COMPARATORS**: khôngđượcWIN khi chưaM1/X/blendfrontier/FAD; khôngđổiendpointhoặctolerances. M02làbest-so-far theo necessarygate đãquan sát, chưađánhbại simplestbaselines hoặcchứngminhA/A*novelty.
 
 Forecast timing-only COMPLETE trênKaggle cócap5phútCPU riêng, bổsung16hcap method/comparator/aggregate; khôngtiêuGPUquota. M03/M02 chưa córetry. Fullaggregate giữthứtựsource của devsplit để táilập đúng bootstrapsoS; assertion đối chiếuCI với necessarygate đãhashbound vàgiữearlyKILL.
+
+## M05 — KILL ở necessary gate, 2026-11-15T18:04:29.005737+00:00
+
+Đã kiểm 24 nguồn dev sau fit trên 16 nguồn TRAIN, freeze coefficient SHA `9d40975fad71f58b8747604bcc9751a4b75aea9947e0ef6ef6cba94394dc9a68`; worker 2.370,51799074 s CPU. Tám metadata hashes đúng; 25 registry rows gồm fit đã nhập.
+
+| ΔM05−S | Mean | CI99,1667% |
+|---|---:|---|
+| PQ | +0,0024159352 | [−0,0013427950; +0,0057422511] |
+| ViSQOL | −0,0132005528 | [−0,0186671904; −0,0077994541] |
+
+KILL vì PQ không loại 0 và ViSQOL giảm; scalar NI so S vẫn qua margins. Không chỉnh correction bằng dev. Mel-SSIM Δ−0,0013203708, CI95% [−0,0022936612; −0,0000821566]; KL×1000 Δ+0,0237442559, CI95% [−0,0017140064; +0,0497044183]. Full aggregate/frontier/FAD đã đủ input hashes và được package theo tiêu chí khóa.
+
+Diagnostic M02/M03 riêng là post-hoc, dùng output đã lưu, không rerender/rescore/tune; cap thêm 0,5 CPU wall-h. Tổng worst-case method/comparator/aggregate + forecast + diagnostic = 16,5833333333 CPU wall-h, dưới 30; chia shared caps vẫn dưới 10/method. Chưa có diagnostic result.

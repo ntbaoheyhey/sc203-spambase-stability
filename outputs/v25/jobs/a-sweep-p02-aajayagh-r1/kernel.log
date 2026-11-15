@@ -1,0 +1,143 @@
+[{"stream_name":"stderr","time":117.751637108,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":117.751703019,"data":"I0000 00:00:1794765539.567224      39 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":117.751709569,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":117.751713465,"data":"I0000 00:00:1794765539.567272      38 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":132.550994563,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.\n"}
+,{"stream_name":"stderr","time":132.551036661,"data":"  WeightNorm.apply(module, name, dim)\n"}
+,{"stream_name":"stderr","time":132.552473466,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.\n"}
+,{"stream_name":"stderr","time":132.552494209,"data":"  WeightNorm.apply(module, name, dim)\n"}
+,{"stream_name":"stderr","time":132.995770726,"data":"Process SpawnProcess-2:\n"}
+,{"stream_name":"stderr","time":132.995801849,"data":"Process SpawnProcess-1:\n"}
+,{"stream_name":"stderr","time":132.998833632,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":132.998856585,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":133.001095979,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313, in _bootstrap\n"}
+,{"stream_name":"stderr","time":133.001112329,"data":"    self.run()\n"}
+,{"stream_name":"stderr","time":133.001116554,"data":"    ~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":133.001119807,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108, in run\n"}
+,{"stream_name":"stderr","time":133.001123283,"data":"    self._target(*self._args, **self._kwargs)\n"}
+,{"stream_name":"stderr","time":133.001126569,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001129982,"data":"  File \"/kaggle/working/a_inference_worker.py\", line 33, in worker\n"}
+,{"stream_name":"stderr","time":133.001133824,"data":"    wave,record=engine.infer(torch.from_numpy(x.T.copy()),entry,config)\n"}
+,{"stream_name":"stderr","time":133.001137366,"data":"                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.00114049,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n"}
+,{"stream_name":"stderr","time":133.001144004,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":133.001147191,"data":"  File \"/kaggle/working/core.py\", line 174, in infer\n"}
+,{"stream_name":"stderr","time":133.001150697,"data":"    self.vae16 = copy.deepcopy(self.vae32).half()\n"}
+,{"stream_name":"stderr","time":133.001153947,"data":"                 ~~~~~~~~~~~~~^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001157896,"data":"  File \"/usr/lib/python3.13/copy.py\", line 163, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001161494,"data":"    y = _reconstruct(x, memo, *rv)\n"}
+,{"stream_name":"stderr","time":133.001164789,"data":"  File \"/usr/lib/python3.13/copy.py\", line 260, in _reconstruct\n"}
+,{"stream_name":"stderr","time":133.00116874,"data":"    state = deepcopy(state, memo)\n"}
+,{"stream_name":"stderr","time":133.001171895,"data":"  File \"/usr/lib/python3.13/copy.py\", line 137, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001187029,"data":"    y = copier(x, memo)\n"}
+,{"stream_name":"stderr","time":133.001190843,"data":"  File \"/usr/lib/python3.13/copy.py\", line 222, in _deepcopy_dict\n"}
+,{"stream_name":"stderr","time":133.001194179,"data":"    y[deepcopy(key, memo)] = deepcopy(value, memo)\n"}
+,{"stream_name":"stderr","time":133.001197622,"data":"                             ~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001200789,"data":"  File \"/usr/lib/python3.13/copy.py\", line 137, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001204207,"data":"    y = copier(x, memo)\n"}
+,{"stream_name":"stderr","time":133.001207376,"data":"  File \"/usr/lib/python3.13/copy.py\", line 222, in _deepcopy_dict\n"}
+,{"stream_name":"stderr","time":133.001210736,"data":"    y[deepcopy(key, memo)] = deepcopy(value, memo)\n"}
+,{"stream_name":"stderr","time":133.00121412,"data":"                             ~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001217391,"data":"  File \"/usr/lib/python3.13/copy.py\", line 163, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001220864,"data":"    y = _reconstruct(x, memo, *rv)\n"}
+,{"stream_name":"stderr","time":133.001224592,"data":"  File \"/usr/lib/python3.13/copy.py\", line 260, in _reconstruct\n"}
+,{"stream_name":"stderr","time":133.001228049,"data":"    state = deepcopy(state, memo)\n"}
+,{"stream_name":"stderr","time":133.001244441,"data":"  File \"/usr/lib/python3.13/copy.py\", line 137, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001247976,"data":"    y = copier(x, memo)\n"}
+,{"stream_name":"stderr","time":133.001251222,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313, in _bootstrap\n"}
+,{"stream_name":"stderr","time":133.001254919,"data":"    self.run()\n"}
+,{"stream_name":"stderr","time":133.001258405,"data":"    ~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":133.001261609,"data":"  File \"/usr/lib/python3.13/copy.py\", line 222, in _deepcopy_dict\n"}
+,{"stream_name":"stderr","time":133.001265142,"data":"    y[deepcopy(key, memo)] = deepcopy(value, memo)\n"}
+,{"stream_name":"stderr","time":133.001268557,"data":"                             ~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001272761,"data":"  File \"/usr/lib/python3.13/copy.py\", line 137, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001276559,"data":"    y = copier(x, memo)\n"}
+,{"stream_name":"stderr","time":133.001279537,"data":"  File \"/usr/lib/python3.13/copy.py\", line 222, in _deepcopy_dict\n"}
+,{"stream_name":"stderr","time":133.001282914,"data":"    y[deepcopy(key, memo)] = deepcopy(value, memo)\n"}
+,{"stream_name":"stderr","time":133.001285973,"data":"                             ~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001289529,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108, in run\n"}
+,{"stream_name":"stderr","time":133.001293394,"data":"    self._target(*self._args, **self._kwargs)\n"}
+,{"stream_name":"stderr","time":133.001296686,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.00129988,"data":"  File \"/usr/lib/python3.13/copy.py\", line 163, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001303156,"data":"    y = _reconstruct(x, memo, *rv)\n"}
+,{"stream_name":"stderr","time":133.001306273,"data":"  File \"/usr/lib/python3.13/copy.py\", line 260, in _reconstruct\n"}
+,{"stream_name":"stderr","time":133.001309577,"data":"    state = deepcopy(state, memo)\n"}
+,{"stream_name":"stderr","time":133.001312787,"data":"  File \"/usr/lib/python3.13/copy.py\", line 137, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001320701,"data":"    y = copier(x, memo)\n"}
+,{"stream_name":"stderr","time":133.001324089,"data":"  File \"/kaggle/working/a_inference_worker.py\", line 33, in worker\n"}
+,{"stream_name":"stderr","time":133.001327546,"data":"    wave,record=engine.infer(torch.from_numpy(x.T.copy()),entry,config)\n"}
+,{"stream_name":"stderr","time":133.001331024,"data":"                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001334076,"data":"  File \"/usr/lib/python3.13/copy.py\", line 222, in _deepcopy_dict\n"}
+,{"stream_name":"stderr","time":133.001337477,"data":"    y[deepcopy(key, memo)] = deepcopy(value, memo)\n"}
+,{"stream_name":"stderr","time":133.001340811,"data":"                             ~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001368709,"data":"  File \"/usr/lib/python3.13/copy.py\", line 144, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001373232,"data":"    y = copier(memo)\n"}
+,{"stream_name":"stderr","time":133.00137713,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n"}
+,{"stream_name":"stderr","time":133.001381419,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":133.001384881,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/_tensor.py\", line 146, in __deepcopy__\n"}
+,{"stream_name":"stderr","time":133.001388454,"data":"    raise RuntimeError(\n"}
+,{"stream_name":"stderr","time":133.001391465,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":133.00139522,"data":"    )\n"}
+,{"stream_name":"stderr","time":133.001398479,"data":"  File \"/kaggle/working/core.py\", line 174, in infer\n"}
+,{"stream_name":"stderr","time":133.001401568,"data":"    self.vae16 = copy.deepcopy(self.vae32).half()\n"}
+,{"stream_name":"stderr","time":133.001404696,"data":"                 ~~~~~~~~~~~~~^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001408202,"data":"  File \"/usr/lib/python3.13/copy.py\", line 163, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001411627,"data":"    y = _reconstruct(x, memo, *rv)\n"}
+,{"stream_name":"stderr","time":133.001416188,"data":"RuntimeError: Only Tensors created explicitly by the user (graph leaves) support the deepcopy protocol at the moment.  If you were attempting to deepcopy a module, this may be because of a torch.nn.utils.weight_norm usage, see [URL]
+,{"stream_name":"stderr","time":133.001420934,"data":"  File \"/usr/lib/python3.13/copy.py\", line 260, in _reconstruct\n"}
+,{"stream_name":"stderr","time":133.001424233,"data":"    state = deepcopy(state, memo)\n"}
+,{"stream_name":"stderr","time":133.001428237,"data":"  File \"/usr/lib/python3.13/copy.py\", line 137, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001435078,"data":"    y = copier(x, memo)\n"}
+,{"stream_name":"stderr","time":133.001438377,"data":"  File \"/usr/lib/python3.13/copy.py\", line 222, in _deepcopy_dict\n"}
+,{"stream_name":"stderr","time":133.001441772,"data":"    y[deepcopy(key, memo)] = deepcopy(value, memo)\n"}
+,{"stream_name":"stderr","time":133.001445356,"data":"                             ~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001448758,"data":"  File \"/usr/lib/python3.13/copy.py\", line 137, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001452151,"data":"    y = copier(x, memo)\n"}
+,{"stream_name":"stderr","time":133.001455343,"data":"  File \"/usr/lib/python3.13/copy.py\", line 222, in _deepcopy_dict\n"}
+,{"stream_name":"stderr","time":133.00145922,"data":"    y[deepcopy(key, memo)] = deepcopy(value, memo)\n"}
+,{"stream_name":"stderr","time":133.001466643,"data":"                             ~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001470166,"data":"  File \"/usr/lib/python3.13/copy.py\", line 163, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001473614,"data":"    y = _reconstruct(x, memo, *rv)\n"}
+,{"stream_name":"stderr","time":133.001477162,"data":"  File \"/usr/lib/python3.13/copy.py\", line 260, in _reconstruct\n"}
+,{"stream_name":"stderr","time":133.001481606,"data":"    state = deepcopy(state, memo)\n"}
+,{"stream_name":"stderr","time":133.001484796,"data":"  File \"/usr/lib/python3.13/copy.py\", line 137, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001488356,"data":"    y = copier(x, memo)\n"}
+,{"stream_name":"stderr","time":133.001491769,"data":"  File \"/usr/lib/python3.13/copy.py\", line 222, in _deepcopy_dict\n"}
+,{"stream_name":"stderr","time":133.001495047,"data":"    y[deepcopy(key, memo)] = deepcopy(value, memo)\n"}
+,{"stream_name":"stderr","time":133.001498427,"data":"                             ~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001502022,"data":"  File \"/usr/lib/python3.13/copy.py\", line 137, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001505694,"data":"    y = copier(x, memo)\n"}
+,{"stream_name":"stderr","time":133.001508914,"data":"  File \"/usr/lib/python3.13/copy.py\", line 222, in _deepcopy_dict\n"}
+,{"stream_name":"stderr","time":133.001512466,"data":"    y[deepcopy(key, memo)] = deepcopy(value, memo)\n"}
+,{"stream_name":"stderr","time":133.001515649,"data":"                             ~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001519056,"data":"  File \"/usr/lib/python3.13/copy.py\", line 163, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001522495,"data":"    y = _reconstruct(x, memo, *rv)\n"}
+,{"stream_name":"stderr","time":133.001525721,"data":"  File \"/usr/lib/python3.13/copy.py\", line 260, in _reconstruct\n"}
+,{"stream_name":"stderr","time":133.001529072,"data":"    state = deepcopy(state, memo)\n"}
+,{"stream_name":"stderr","time":133.001533354,"data":"  File \"/usr/lib/python3.13/copy.py\", line 137, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.00153688,"data":"    y = copier(x, memo)\n"}
+,{"stream_name":"stderr","time":133.00154014,"data":"  File \"/usr/lib/python3.13/copy.py\", line 222, in _deepcopy_dict\n"}
+,{"stream_name":"stderr","time":133.00154357,"data":"    y[deepcopy(key, memo)] = deepcopy(value, memo)\n"}
+,{"stream_name":"stderr","time":133.001547254,"data":"                             ~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":133.001551036,"data":"  File \"/usr/lib/python3.13/copy.py\", line 144, in deepcopy\n"}
+,{"stream_name":"stderr","time":133.001554484,"data":"    y = copier(memo)\n"}
+,{"stream_name":"stderr","time":133.001636361,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/_tensor.py\", line 146, in __deepcopy__\n"}
+,{"stream_name":"stderr","time":133.001648919,"data":"    raise RuntimeError(\n"}
+,{"stream_name":"stderr","time":133.001652634,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":133.001656429,"data":"    )\n"}
+,{"stream_name":"stderr","time":133.001659964,"data":"RuntimeError: Only Tensors created explicitly by the user (graph leaves) support the deepcopy protocol at the moment.  If you were attempting to deepcopy a module, this may be because of a torch.nn.utils.weight_norm usage, see [URL]
+,{"stream_name":"stderr","time":137.206333078,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":137.206815888,"data":"  File \"/kaggle/src/script.py\", line 17, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":137.20684097,"data":"    main(b['spec'])\n"}
+,{"stream_name":"stderr","time":137.206845585,"data":"    ~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":137.206901645,"data":"  File \"/kaggle/working/a_inference_worker.py\", line 60, in main\n"}
+,{"stream_name":"stderr","time":137.20691926,"data":"    assert all(process.exitcode==0 for process in processes),'Retain partial outputs before any retry'\n"}
+,{"stream_name":"stderr","time":137.206923732,"data":"           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":137.207097141,"data":"AssertionError: Retain partial outputs before any retry\n"}
+,{"stream_name":"stderr","time":139.866666456,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":139.866693513,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":140.056611263,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":140.056636945,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":140.806416164,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":141.271051946,"data":"[NbConvertApp] Writing 305206 bytes to __results__.html\n"}
+]

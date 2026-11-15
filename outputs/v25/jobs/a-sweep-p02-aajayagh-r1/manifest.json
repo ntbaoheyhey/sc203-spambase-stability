@@ -31,13 +31,19 @@
     "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1"
   },
   "script_sha256": "8601f3948d46a135f60712cf6d3fab37942d2c253f7fe69f600788a643755bce",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
-  "gpu_hours": 0,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-sweep-p02-aajayagh-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-15T17:55:07.775730+00:00",
+  "end_utc": "2026-11-15T18:00:35.856538+00:00",
+  "gpu_hours": null,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "CODE: deepcopy of Oobleck weight-normalized nonleaf tensor before first item; kernel.log retained",
   "timeout_s": 7200,
   "attempt": 1,
   "created_utc": "2026-11-15T17:19:10.694049+00:00",
@@ -56,5 +62,40 @@
   "config_ids": [
     "J01",
     "J34"
-  ]
+  ],
+  "submission_commit": "ef33b3a569df322fa65d81fd6f2d2d6dc6509611",
+  "capacity_before": {
+    "observed_utc": "2026-11-15T17:55:07.403118+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p01-aajayagh-r1",
+        "status": "QUEUED"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-15T17:55:07.775494+00:00",
+    "used_hours": 0.9140966666666667,
+    "reserved_hours": 0.0,
+    "available_hours": 29.08590333333333
+  },
+  "quota_hours_cap": 2.0,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145240286,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T18:00:34.364440+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-15T18:00:34.365293+00:00",
+    "used_hours": 0.953495,
+    "reserved_hours": 0.0,
+    "available_hours": 29.046505
+  },
+  "account_quota_used_delta_hours": 0.03939833333333331,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_only_outputs": [],
+  "failure_class": "CODE",
+  "counted_code_attempts": 1
 }

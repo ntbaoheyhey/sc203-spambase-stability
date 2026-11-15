@@ -1,15 +1,15 @@
-# SC203 v25i — IN_PROGRESS, 2026-11-15T18:00:13.497958+00:00
-Chỉ worktree/branch research-v5-panel; không subagents; không STOP; disk>50GB; 5 legacy SHA giữ nguyên.
-Mac chỉ edit/package/AST/metadata; compute/tests Kaggle; EXACT FP32+pinned CPU; T8 NOT ADOPTED.
-K1 short synthesis đã push:12 nguồn/24 clips; H-a PASS,H-c mean PASS không equivalence,H-b/d INCONCLUSIVE.
-K1-long inference COMPLETE4 synthetic proxies,9hash/8registryrows; long CPU scorer package cap1800s, chưa submit.
-A pilot COMPLETE116; projection COMPLETE4/4PASS; full62×64/13packages cap26,95291862361111 quota-h.
-Handoff: dispatcher exec26177 còn sống; không chạy bản thứhai; 4shards submitted,9PREPARED theo slot≤2GPU/account.
-Dispatcher collect/import A; poll_v25i.py --collect --methods-only cho methods, tránh ghiGPU manifests.
-M03 COMPLETE/KILL; M02 COMPLETE/PENDING_FULL_COMPARATORS ΔViSQOL+.0009305232; chưa WIN.
-Blend p0 COMPLETE/hashverified/48registryrows; M05+blend p1 RUNNING; đủ5→package aggregate,commit/push rồi submit.
-Method split16fit/24dev/10reserve TRAIN; cap16CPUwall-h +forecast5phút; khôngtunedev/reserve/test.
-A-score pilot COMPLETE4,repeat PASS mọi diff0,6hashverified/13registryrows; scoring giữ cùngowner vì cross-owner403.
-T5assets COMPLETE40; E9validation RUNNING; E1pilot4 SUBMITTED/privateverified; chưa detectoradoption.
-Registry 4094 rows; forecast COMPLETE; các kếtquả mới cần commit/push; H-Mdiag làposthoc chưacompute.
-Chưa kếtphiên: tiếp tục fullsweep/frontier/FAD; theo dõi E9/E1; cậpnhật docs≤30phút; không xin permission.
+# SC203 v25i — IN_PROGRESS, 2026-11-15T18:04:29.005737+00:00
+Chỉ worktree/branch research-v5-panel; không subagents; không STOP; disk>50GB; legacy5 SHA nguyên.
+Mac edit/package/AST/metadata; compute/tests Kaggle; EXACT FP32+pinnedCPU; T8 NOT ADOPTED.
+K1 short đã push; long inference COMPLETE4proxy; long scorer SUBMITTED/privateverified aaj, không gọi natural90s.
+A full62×64 khóa; cap26,9529186236quota-h trước retries; 4/13submitted,9PREPARED.
+Handoff: dispatcher exec26177 đã STOP/exit1 do A-p02 ERROR deepcopy nonleaf VAE; không restart bản cũ.
+A-p02 counted code attempt1,0outputrows; giữ evidence; cần FP16 init repair+Kaggle parity+budget retry reconciliation.
+A-p00lquang/p01aaj QUEUED,p03lquang RUNNING; chưa migrate/cancel/duplicate; poll known jobs.
+M03/M05 COMPLETE/KILL; M02 COMPLETE/PENDING_FULL_COMPARATORS, ΔViSQOL+.0009305232; chưa WIN.
+Hai blends COMPLETE/hashverified/import; aggregate exact package đã tạo, commit/push trước submit.
+M02/M03 posthoc diagnostic package cap1800s; tổng method+forecast+diagnostic cap16,5833333333CPUh; không rescue.
+A-score pilot COMPLETE4/repeatPASS diff0; full scoring sau shard COMPLETE, cùngowner vìcross403.
+T5E9validation+E1pilot4 RUNNING; chưa adoption; K1long scorer RUNNING; poll/collect riêng.
+Registry4167rows; 5methodjobs đủ; fullgate cầnFAD/frontier trướcclaim; reserve10/test không dùng.
+Tiếp tục sửaA vàcollectmethods; commit/push≤30phút; STATE≤15lines nếucontext dài.

@@ -1,6 +1,6 @@
 # Từ pilot đến paper — bản đầu v25i
 
-M03 đã KILL ở necessary gate soS; chưa có phương pháp WIN. M02 đã qua necessary gain/scalarNI soS nhưng cònchờ fullcomparators/FAD, đang ưu tiên để kiểm: phục hồi residual codec có gate bảo toàn restoration. Đây là kế hoạch có điều kiện, không phải claim gain hay quyết định scale-up đã được chứng minh. Kết quả pilot sẽ cập nhật tên/claim; nếu cả3 KILL, chỉ giữ cơ chế có bằng chứng tốt nhất cho vòng hypothesis mới trên nguồn khác.
+M03 và M05 đã KILL ở necessary gate so S; chưa có phương pháp WIN. M02 đã qua necessary gain/scalarNI soS nhưng cònchờ fullcomparators/FAD, đang ưu tiên để kiểm: phục hồi residual codec có gate bảo toàn restoration. Đây là kế hoạch có điều kiện, không phải claim gain hay quyết định scale-up đã được chứng minh. Kết quả pilot sẽ cập nhật tên/claim; nếu cả3 KILL, chỉ giữ cơ chế có bằng chứng tốt nhất cho vòng hypothesis mới trên nguồn khác.
 
 ## Phương pháp và câu hỏi
 
@@ -57,7 +57,7 @@ Figure1: pipeline/attribution và residual gate. Figure2: PQ–ViSQOL–fidelity
 
 ## Cập nhật từ pilot M03 — 16/11 VN
 
-M03 COMPLETE24sources,1541,610228774sCPUworker; scalar gain gate KILL vì PQ/ViSQOL CI99,1667% chứa0 (bảngPILOTS). ScalarNI95% soS qua, chưafullFAD/frontier. Khôngscale M03 hoặcchọnconstants mới từdev. M02COMPLETE có ΔViSQOL+0,0009305232, CI99,1667%[+0,0002766259;+0,0018009096], scalarNIsoS PASS; M05cònRUNNING. M02chỉ làbest-so-far theo necessarygate, chưaWIN. Forecastpackage dùng timingM03 vàT0/legacygenerationreceipts; chỉ dựtoán, chưalaunch23,5k.
+M03 COMPLETE24sources,1541,610228774sCPUworker; scalar gain gate KILL vì PQ/ViSQOL CI99,1667% chứa0 (bảngPILOTS). ScalarNI95% soS qua, chưafullFAD/frontier. Khôngscale M03 hoặcchọnconstants mới từdev. M02COMPLETE có ΔViSQOL+0,0009305232, CI99,1667%[+0,0002766259;+0,0018009096], scalarNIsoS PASS; M05 đã COMPLETE/KILL (ViSQOL giảm, PQ CI chứa 0). M02chỉ làbest-so-far theo necessarygate, chưaWIN. Forecastpackage dùng timingM03 vàT0/legacygenerationreceipts; chỉ dựtoán, chưalaunch23,5k.
 
 ## Forecast đã chạy trên Kaggle — 16/11 VN
 
