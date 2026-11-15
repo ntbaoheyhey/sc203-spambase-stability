@@ -1,0 +1,19 @@
+# Sổ tay nghiên cứu SonicMaster — phiên v25i
+
+Mọi số mới phải dẫn artifact; tách **đã kiểm**, **kế thừa**, **giả định**. Điều kiện phiên theo `REQUEST_SESSION_v25i.md`; `REQUEST.md` vẫn là rulebook ở phần không bị thay thế. Chưa có WIN phương pháp.
+
+## 15/11/2026 — Khởi đầu: học phải làm thay đổi quyết định
+
+| Điều học được | Nguồn đã đọc | Hàm ý cho SC203 | Quyết định / ý tưởng |
+|---|---|---|---|
+| DAC dùng ablation nhỏ hơn run cuối, nhưng không nói đó là thí nghiệm đầu tiên | [DAC §4.3–4.5](https://arxiv.org/html/2306.06546) | Không bịa lịch sử hình thành paper; cần pilot riêng theo ngân sách ta có | Trong PAPER_ANATOMY, ghi rõ “pilot đầu tiên không được báo cáo”; tách đối chứng nhỏ có thể tái dùng |
+| Vocos biểu diễn phase trên vòng tròn; periodic activation không phải thuốc chung | [Vocos §3.2, §4.1.1](https://arxiv.org/html/2306.00814) | Artifact pitch có nhiều cơ chế; thay activation theo tên paper chưa đủ | Ưu tiên kiểm residual codec và confidence trước thay cả decoder |
+| BigVGAN so capacity và OOD, không chỉ thắng in-domain | [BigVGAN §4.2–4.7](https://arxiv.org/html/2206.04658v2) | Một fix riêng SonicMaster chưa đủ cho claim tổng quát A/A* | Scale-up phải có codec/model thứ hai và degradation ngoài phân bố |
+| Allocation dựa timing có thể khóa trước quality | `scripts/v25/prepare_a_projection.py`; `scripts/v25/prepare_a_sweep.py` | Không chọn subset 100-step/rk4 vì điểm số | Chờ runtime pilot thật; giữ 62 configs và trần 32 quota-hours |
+| API đã từng từ chối GPU session thứ ba của một owner | `outputs/v25/jobs/k1-long-infer-r1/manifest.json` | Quota còn giờ không đồng nghĩa có slot | Tối đa 2 batch GPU sessions kể cả queued; kiểm quota và slot trước launch, không submit duplicate để thử vận may |
+
+## 15/11/2026 — Đối soát đầu phiên (đã kiểm)
+
+`8dbe892811` đã push. K1 p1 COMPLETE: 12 clips/6 sources/600 regions, CPU 6.855,606 s; cùng p0 đủ 24 clips/12 sources. W3 pilot COMPLETE: 25 whole/150 segment rows; 5/5 repeat scores giống hệt, 2.021,179 s CPU. Đây là kiểm scorer trên test mô tả, không được dùng chọn phương pháp; không đọc chất lượng W3 để xếp hạng. Registry đã có đủ 625 hàng mới. A pilot, T5 assets và K1 long còn QUEUED tại snapshot đầu phiên, chưa có kết quả mới.
+
+Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-score-pilot-r1`; không đọc waveform trên Mac. Hàm ý: có thể tổng hợp K1 ngay trên Kaggle CPU trong lúc giải quyết queue; taxonomy chưa có nhãn hợp lệ. Quyết định: launch K1 synthesis đã có code/fixtures, không dùng K1 như đích nghiên cứu chính.
