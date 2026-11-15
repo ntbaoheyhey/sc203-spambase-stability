@@ -87,3 +87,9 @@ Số đo resume: research-v5-panel 50,211,296 KiB; sonicmaster-kaggle 36,769,092
 
 ## Tiếp tục sau bàn giao 15/11/2026
 Không root STOP; pull --ff-only up-to-date tại62741cbaf0. df:131285652KiB available; SC203101251340KiB. KEEP evidence/source và năm legacy science changes; chưa có backup đủ để xóa.0file xóa,0audio/model tải về Mac; các download lớn vẫn khóa vì chưa chứng minh tổng cũ<60GB. Không truy cập dự án ngoài SC203.
+
+## Tiếp tục 2026-11-15T13:34:57.245996+00:00
+Đã kiểm df127831096KiB available; root/worktree không STOP; pullup-to-date. Không xóa, không audio/model download; giữ5legacy science changes. Tổng download cũ chưa xác minh dưới60GB nên cấm tải lớn vẫn giữ. Đang đo lại riêng SC203.
+
+## Tiếp tục v25e — 20261115T134619Z
+Đã sao lưu nguyên vẹn 5 file legacy chưa commit vào `.qa/legacy_uncommitted_20261115T134619Z/`, kiểm SHA256 trong `SHA256.json`; giữ nguyên file gốc, không commit/revert. Disk trống 130919747584 bytes (>50 GB); KEEP source/docs/evidence; BACKUP-THEN-DELETE chỉ sau remote hash+size; NEVER token/dự án khác/bản duy nhất. Không xóa hay tải audio/model. Tổng download cũ chưa xác minh <60 GB; giữ khóa download lớn. Listing tên AGENTS thấy tên ngoài SC203, đã loại ngay và không mở. Pull --ff-only up-to-date.

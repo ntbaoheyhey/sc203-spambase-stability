@@ -1,6 +1,16 @@
 # K0 — truy nguyên các bộ output
 
+> **Kết luận cuối — K0 DONE, 15/11/2026.**
+> 20/20 item khớp EXACT ở 40/40 vùng; correlation thấp nhất 0,9999999781; OFFICIAL chỉ khớp 20/40 vùng đầu.
+> Bộ 5.600 run7000 đã nhận diện là S_on; redundant chunk không ảnh hưởng bộ này; không cần Reproduction v2.
+> Audit 52 scorer: Mel-SSIM 0,6086 và KL×1000 0,8943 (5.586 item), PQ 7,7079 (5.600 item).
+> Scorer→report và khoảng 100 clip từng nghe vẫn UNRESOLVED; tìm kiếm đã đóng. Các đoạn chờ phía dưới chỉ là lịch sử.
+
 Trạng thái 15/11/2026: **DONE theo quy tắc đóng v25d; scorer→Table 1 và bộ khoảng 100 clip từng nghe vẫn UNRESOLVED**. Learn note: `learn/K0.md`. Không dùng kết quả test để chọn phương pháp.
+
+## Lịch sử điều tra trước kết luận cuối
+
+Các trạng thái chưa DONE/chờ regeneration dưới đây mô tả thời điểm ghi, không phải trạng thái hiện tại. Kết luận đầu và bảng regeneration cuối là trạng thái hiện hành.
 
 ## 1. Những đường chạy đã xác định
 
