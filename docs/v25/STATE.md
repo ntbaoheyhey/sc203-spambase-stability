@@ -22,4 +22,4 @@ Tái dùng Phase R, fgd-dev, run1400; không train/tune restoration; FGD/DFT/F0/
 R1/R2/R3; giả định 30 phút/người/ngày; kit chưa phát, chưa cần nhãn.
 CSV sau này: /Users/bao/Documents/ChatGPT/sc203/labels_v24/v25/.
 Inventory: 8 PROFILE/MY + explicit shared attempts; COLLABORATION HTTP500, shared dataset owner counts 0.
-T1/T2/T3: learn notes + CLI/tests đã viết, chưa chạy numerical tests; đang đóng gói CPU Kaggle; chưa có kết quả.
+T1/T2/T3: learn notes + CLI/tests đã viết, chưa chạy numerical tests; toolkit-synthetic-r1 PREPARED trên sirvesta128, CPU; chưa có kết quả.
