@@ -16,7 +16,7 @@ Long proxy nối3degradation cùng30s; loại splice30/60s khỏi seam interpret
 A stage gốc64/128PCM identities DONE; giữ62configs và budget32Kaggle quota-hours gồm pilot.
 A pilot4×29 EXACT QUEUED; chưa runtime/projection/quality; không submit lại.
 A r4 aaj/sir/tiet RUNNING; mnh ERROR HF502 sau5requests→DROP owner, không retry.
-A tnpham20checkpoint PRIVATE_VERIFIED/r4 PREPARED; vienta31/cement31 relay xong, chờ privacy check/package.
+A tnpham20/vienta31/cement31 checkpoints PRIVATE_VERIFIED; ba r4 packages hoàn tất, chờ submit.
 W1 sample192sources/12cells×16+16repeats DONE; sampleSHAfb708e2b….
 W1 audio COMPLETE192 C/X/V/Cv/S; S EXACT; V/CvFP32;1473.768s;576registry rows imported.
 W1 metadata7files SHA verified; audio ởKaggle;16repeats sẽ rerun scoring độc lập.
@@ -25,7 +25,7 @@ Machine assets COMPLETE24files/3wheels; owner machine-wheels PRIVATE_VERIFIED.
 Machine listening learn18sources/protocol locked; pilot implementation draft; chưa ear validated.
 Fix duplicate identical wheel mounts trước pilot; T5assets là dependency.
 Expanded battery/W2 chưa chạy; cần machine pilot/fullTRAIN gates và independent agreement.
-T8 CPUreference repair RUNNING reuse48+compute2; batchCPU cap7200s sau success.
+T8 CPUreference COMPLETE50=48reuse+2new; đang collect; batchCPU cap7200s tiếp theo.
 T8 effort≤1h từ~14:41Z; pinned evaluator mặc định; GPU parity NOT ADOPTED.
 Tiếp: commit W1→r4 còn lại→T5assets/machine pilot→Aprojection/sweep→K1report.
 Sau đó battery/W2–W5/R1–R3; không train/tune restoration; DONE chỉ khi R1–R3 pushed.
