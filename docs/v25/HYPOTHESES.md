@@ -70,3 +70,5 @@ H-Aidentity: FLOAT WAV được xuất lại có PEAK timestamp khác nhưng sam
 
 Kết quả H-K0r (15/11): PASS20/20items,40/40regions EXACT>.999; OFFICIAL20/40 chỉ vùng đầu. Minimum EXACT0.9999999781076836. Bằng chứng bốn k0-regenerate-*-r1 COMPLETE; linkage report/listened set vẫn UNRESOLVED.
 H-Aidentity r1: code failure trước roundtrip vì /kaggle/temp không tồn tại; chưa có verdict. R2 giữ nguyên fixture/threshold, dùng thư mục output đã tạo.
+
+H-Aidentity r2: PASS4/4roundtrips PCM exact,0/4WAVbyte exact; chỉ PEAK timestamp đổi;128canonical PCM hashes được khóa cho64nguồn. Chưa suy mọi owner copy khớp: từng file vẫn phải qua PCM exact gate ở stage r2.

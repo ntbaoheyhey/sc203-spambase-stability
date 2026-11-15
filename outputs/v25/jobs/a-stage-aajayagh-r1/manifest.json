@@ -35,7 +35,7 @@
   "gpu_hours": 0,
   "cpu_hours": 0,
   "status": "ERROR",
-  "failure_cause": "No worker result; inspect kernel.log before retry",
+  "failure_cause": "HF metadata HTTP503/502 after bounded retries",
   "timeout_s": 3600,
   "attempt": 1,
   "created_utc": "2026-11-15T12:17:09.613224+00:00",
@@ -52,5 +52,6 @@
     "a-stage/result.json",
     "a-stage/network-events.jsonl",
     "k0-stage/result.json"
-  ]
+  ],
+  "failure_class": "platform"
 }

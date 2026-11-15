@@ -58,7 +58,11 @@ def stage(spec):
         assets.append(dict(path=str(dest.relative_to(out)),sha256=sha(dest),bytes=dest.stat().st_size))
         print('STAGED_MODEL',pin['role'],pin['path'],flush=True)
     for wheel in spec['wheels']['files']:
-        fetch(wheel['url'],out/'wheels'/wheel['filename'],wheel['sha256'],wheel['size'])
+        dest=out/'wheels'/wheel['filename']
+        matches=[p for p in index.get(wheel['size'],[]) if sha(p)==wheel['sha256']]
+        if matches:
+            dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(matches[0],dest)
+        else:fetch(wheel['url'],dest,wheel['sha256'],wheel['size'])
     rows=[]
     for item in spec['items']:
         pin=spec['provenance'][item['kernel_ref']]

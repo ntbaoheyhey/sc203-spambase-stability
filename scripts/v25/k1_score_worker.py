@@ -65,7 +65,7 @@ def main(spec):
                         region=name,aligned=aligned,support=support,base_trim_frames=2040,start_s=left,end_s=stop/sr,
                         **local_pair(aa,bb),mel_ssim=float(scalar['ssim']),kl_x1000=float(scalar['kl_x1000']),
                         lag_xcorr=lag['lag_samples'],lag_gcc=gcc['lag_samples'])
-                    with tempfile.TemporaryDirectory(prefix='v25-k1-score-',dir='/kaggle/temp') as d:
+                    with tempfile.TemporaryDirectory(prefix='v25-k1-score-',dir=out) as d:
                         path=Path(d)/'candidate.wav';sf.write(path,aa,sr,subtype='FLOAT')
                         record['pq']=float(evaluator.pq.forward([dict(path=str(path))])[0]['PQ'])
                         record['visqol']=visqol(aa,bb,sr) if len(aa)>=3*sr else None

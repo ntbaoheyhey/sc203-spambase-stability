@@ -1,5 +1,5 @@
 """Owner-local copies of locked Phase A inputs and pinned runtime on Kaggle."""
-import json
+import hashlib,json,shutil
 from pathlib import Path
 import time
 from urllib.parse import urlencode,urlparse
@@ -13,10 +13,21 @@ def main(spec):
     from k0_regeneration_worker import stage,sha
     from train_stage_worker import retrieve
     start=time.perf_counter()
-    stage(dict(spec['runtime'],items=[],provenance={},cohort_sha256=spec['cohort_sha256']))
+    if spec.get('reuse_runtime_sha256'):
+        matches=[p for p in Path('/kaggle/input').rglob('k0-stage/result.json') if sha(p)==spec['reuse_runtime_sha256']]
+        assert len(matches)==1
+        root=matches[0].parent
+        for pin in json.loads(matches[0].read_text())['assets']:
+            assert sha(root/pin['path'])==pin['sha256']
+        for pin in spec['runtime']['wheels']['files']:
+            assert sha(root/'wheels'/pin['filename'])==pin['sha256']
+        shutil.copytree(root,'k0-stage')
+    else:
+        stage(dict(spec['runtime'],items=[],provenance={},cohort_sha256=spec['cohort_sha256']))
     out=Path('a-stage');out.mkdir();rows=[];transferred=0
     dataset='amaai-lab/SonicMasterDataset';revision=spec['revision']
     for item in spec['rows']:
+        row=dict(item)
         query=urlencode(dict(dataset=dataset,config='default',split='train',offset=item['global_index'],length=1))
         def metadata(_attempt):
             with urllib.request.urlopen('https://datasets-server.huggingface.co/rows?'+query,timeout=60) as response:
@@ -42,12 +53,24 @@ def main(spec):
             flac=retrieve(download,out,item['id'],role)
             wave,sr=sf.read(flac,always_2d=True,dtype='float32')
             assert sr==44100 and wave.shape==(1323000,2) and np.isfinite(wave).all()
+            pcm=hashlib.sha256(np.asarray(wave,dtype='<f4').tobytes(order='C')).hexdigest()
+            assert pcm==item[role+'_pcm_sha256'],'Canonical PCM differs from locked source'
+            if role=='X':
+                assert sha(flac)==item['X_flac_sha256'],'Pinned compressed X differs from locked source'
             path=folder/(role+'.wav');sf.write(path,wave,sr,subtype='FLOAT')
-            assert sha(path)==item[role+'_sha256'],'Owner-local waveform differs from locked source'
-        rows.append(item)
+            decoded,rate=sf.read(path,always_2d=True,dtype='float32')
+            assert rate==sr and np.array_equal(wave,decoded)
+            row[role+'_parent_file_sha256']=item[role+'_sha256']
+            row[role+'_sha256']=sha(path)
+            row[role+'_file']=str(path.relative_to(out))
+            row[role+'_flac_sha256']=sha(flac)
+        rows.append(row)
+        with (out/'per_item.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
         print('A_OWNER_STAGE',item['id'],len(rows),flush=True)
     result=dict(status='COMPLETE_A_OWNER_STAGE',rows=rows,n_items=len(rows),
         cohort_sha256=spec['cohort_sha256'],parent_stage_sha256=spec['parent_stage_sha256'],
+        identity_result_sha256=spec['identity_result_sha256'],
+        canonical_pcm='interleaved stereo little-endian float32 C order; 1323000 frames, 44100 Hz',
         runtime_sha256=sha('k0-stage/result.json'),transfer_bytes=transferred,
         wall_s=time.perf_counter()-start,gpu_h=0,metric_calls=0,model_calls=0)
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
