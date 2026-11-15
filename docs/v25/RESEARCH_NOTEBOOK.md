@@ -38,3 +38,10 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 - **Nguồn:** `learn/QUEUE_A.md`, `outputs/v25/provenance/queue_a_audit_20261115.json`.
 - **Hàm ý:**16:56UTC A RUNNING, T5/K1long QUEUED; chưa output, không projection từ số đo giả.
 - **Quyết định:** giữ jobs, không migrate A đang chạy; launch CPU methods độc lập. Khi A terminal, collect/hash/import rồi timing-only projection trước full62-config sweep.
+
+## 16/11/2026 — Launch và đối chiếu throughput
+
+- **Học:** số2,755s/item T0 đã là throughput của session haiGPU; chia2 lần nữa sẽ dự báo sai. Thời gian score CPU phải báo riêng với quotaGPU.
+- **Nguồn:** `scripts/v25/t0_worker.py:169–174`; `outputs/v25/jobs/t0-acceptance-r1/collected/t0/result.json`; five method manifests.
+- **Hàm ý:** forecast23,5k cần công thức đúng và nêu cost chưa đo cho V/Cv/staging. Method-result wall/sources chỉ là prior đã bao gồm setup trên sample nhỏ, không cam kết tuyến tính.
+- **Quyết định:** commit6631af7729 đã push; five CPU method/comparator jobs private verified và RUNNING. Full aggregate dùng thống kê đã khóa; timing forecast chạy Kaggle sau first method COMPLETE. Không launch full23,5k trong phiên này.

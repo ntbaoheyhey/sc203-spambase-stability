@@ -10,3 +10,5 @@
 Đã mở thành công bản Markdown chính thức [notebooks](https://www.kaggle.com/docs/notebooks.md), [GPU usage](https://www.kaggle.com/docs/efficient-gpu-usage.md), [MCP](https://www.kaggle.com/docs/mcp.md). GPU usage nói quota thay đổi theo demand/resources và cùng notebook có thể tạo nhiều batch sessions; MCP cancel yêu cầu session ID. Không suy weekly quota thành concurrent capacity. Giới hạn2batchGPU đang áp dụng có bằng chứng server rejection riêng của dự án, không gán con số đó cho đoạn docs không nêu.
 
 Snapshot16:56UTC: A RUNNING, T5/K1long QUEUED, output/log vẫn0. Lquang còn16,6569h, aaj29,1436h; phải đọc lại trước GPU launch. Không migrate A đang chạy. Nguyên nhân queue ban đầu chưa xác định; không ghi thiếu tài nguyên như fact. CPU cũng submit tuần tự; nếu API từ chối capacity thì giữ package và chờ slot, không tạo bản sao.
+
+Orchestrator thêm guard metadata trước GPU submit: refresh mọi v25 SC203 job cùng account đang queued/running/submitted/cancel-requested, đếmqueued vào limit2 rồi đọc quota. Chỉ xét notebooks đã biết trong scope; server vẫn quyết định quota/slot cho session khác. Guard này không thay scientific code hoặc parameters đã khóa.

@@ -60,6 +60,23 @@ def main():
         assert metadata['is_private'] is True and metadata['id'].startswith(account+'/sc203-')
         gpu = metadata['enable_gpu']
         if gpu:
+            # Refresh known SC203 batch sessions; queued jobs also occupy the
+            # observed two-session allowance. Submission is always sequential.
+            active=[]
+            for other in sorted((root/'outputs/v25/jobs').glob('*/manifest.json')):
+                if other.resolve()==path.resolve():continue
+                row=json.loads(other.read_text())
+                if row.get('account')!=account or row.get('status') not in ['QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED']:continue
+                other_meta=json.loads(other.with_name('kernel-metadata.json').read_text())
+                if not other_meta['enable_gpu']:continue
+                assert row['kernel_ref'].startswith(account+'/sc203-')
+                state=api.kernels_status(row['kernel_ref']).status.name
+                row['status']=state;row['last_checked_utc']=now();write(other,row)
+                if state not in ['COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
+                    active.append(dict(kernel_ref=row['kernel_ref'],status=state))
+            assert len(active)<2, 'Known SC203 GPU capacity full, including queued sessions; do not duplicate or migrate'
+            manifest['capacity_before']=dict(observed_utc=now(),known_active=active,limit=2,
+                scope='v25 SC203 manifests refreshed; server remains authoritative for other sessions')
             fresh = quota(api); manifest['quota_before'] = dict(observed_utc=now(), **fresh)
             # Kaggle quota is session time; a dual-T4 session uses two GPU-hours
             # per quota-hour. Keep the two units explicit.

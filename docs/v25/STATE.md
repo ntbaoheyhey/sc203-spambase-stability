@@ -19,12 +19,12 @@ RESEARCH_NOTEBOOK/PAPER_ANATOMY/K1_SKIPCHUNK đã có;12candidates và ranking h
 Top3 M02/M03=15/20, M05=14/20; hypothesis/CI/margins ởPILOTS; chưa có WIN/KILL.
 Split availability-only50eligibleTRAIN:16fit/24dev/10reserve; exploratory fgd-dev.
 5CPU packages method-m02/m03/m05/blend-p0/blend-p1-r1 metadata/hash/AST verified.
-Packages PREPARED trước commit này; chỉ manifest phản ánh submission/compute thật.
+Commit6631af7729 đãpush;5method/comparator CPU jobs private verified, RUNNING17:04UTC.
 Method caps3h/job×5+1haggregate=16wall-h; mỗi method≤5.34h phân bổ; GPU quota0.
 No method fixtures/fit/score executed locally; full_gate code khóa trước kết quả.
 Registry3819rows; import mỗi scientific run sau collect COMPLETE/hash verify.
-SCALE_UP_PLAN bản đầu; compute forecast cần timing; mentor21–22/11 còn rủi ro validation.
-Handoff≤15dòng: push launch commit→submit CPU tuần tự→poll A/T5/K1/methods.
+SCALE_UP_PLAN bản đầu; aggregate/forecast scripts AST-only đãviết, chờ result hashes.
+Handoff≤15dòng: poll A/T5/K1/methods; chưa scientific result từmethod.
 A COMPLETE→collect/import→prepare_a_projection→commit/submit→collect→prepare_a_sweep.
 Giữ≤2queued/runningGPU/account, freshquota, không duplicate; launch sweep theo slot.
 Method COMPLETE→collect/import→necessary KILL hoặc aggregate frontier/FAD, không tune dev.
