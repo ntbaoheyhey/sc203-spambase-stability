@@ -5,10 +5,10 @@
 | S1 | DONE | commit 2264b01fb2; docs/v24/STATE.md |
 | S2 | DONE | DISK_AUDIT.md; chưa xóa file |
 | S3 | DONE | STATE.md; pull up-to-date |
-| L0.1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| L0.2 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| L0.1 | IN PROGRESS | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| L0.2 | IN PROGRESS | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | L0.3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| L0.4 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| L0.4 | IN PROGRESS | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | L0.5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | L0.6 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T0 | IN PROGRESS | src/v25/engine/upstream_boost.py; provenance/speedup_local.json; chưa chạy kiểm định |
@@ -33,3 +33,5 @@
 | R3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 
 Các mốc 14–22/11 trong REQUEST.md §6 ánh xạ đầy đủ vào bảng này. DONE của v24 WP0/WP1 và kết quả cũ được kế thừa, không tính lại.
+
+Phiên dừng HARD_STOP_SCOPE; BLOCKED.md. L0 đã đọc một phần nhưng chưa có tài liệu hoàn chỉnh; T0/K0 chưa có phép đo. 0 job v25 gửi.
