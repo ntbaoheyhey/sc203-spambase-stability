@@ -1,0 +1,12 @@
+--- a/outputs/v25/provenance/upstream/infer_single.py
++++ b/outputs/v25/provenance/upstream/infer_single.py
+@@ -121,6 +121,9 @@
+         if ch.shape[1] < chunk_size:
+             ch = torch.nn.functional.pad(ch, (0, chunk_size - ch.shape[1]))
+         chunks.append(ch)
++        # Do not decode another chunk once the real input is fully covered.
++        if end == T:
++            break
+         start += stride
+ 
+     if not chunks:

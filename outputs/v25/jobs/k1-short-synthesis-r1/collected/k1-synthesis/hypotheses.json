@@ -1,0 +1,112 @@
+{
+  "H-K1a": {
+    "verdict": "PASS",
+    "statistic": {
+      "candidate": "S_off",
+      "reference": "S_on",
+      "region": "0_19.9",
+      "aligned": false,
+      "metric": "si_sdr_local",
+      "mean": 8.70897957361283e-07,
+      "ci_low": 1.534188328222025e-07,
+      "ci_high": 1.7129375608201933e-06,
+      "n_sources": 12,
+      "n_items": 24,
+      "missing_items": 0,
+      "min": -1.516742234919377e-06,
+      "max": 7.300766771578537e-06
+    },
+    "violations": [],
+    "margin_db": 0.05,
+    "rule": "every_clip_raw"
+  },
+  "H-K1b": {
+    "verdict": "INCONCLUSIVE",
+    "reason": "E9 audio validation/threshold not available; peaks descriptive"
+  },
+  "H-K1c": {
+    "verdict": "PASS",
+    "rule": "raw source-paired mean",
+    "metrics": {
+      "si_sdr_local": {
+        "candidate": "S_fix",
+        "reference": "S_on",
+        "region": "20_30",
+        "aligned": false,
+        "metric": "si_sdr_local",
+        "mean": -0.292844219320154,
+        "ci_low": -1.0672476514503255,
+        "ci_high": 0.42116405356262426,
+        "n_sources": 12,
+        "n_items": 24,
+        "missing_items": 0,
+        "min": -5.923743262638823,
+        "max": 1.9498987414716749
+      },
+      "mel_ssim": {
+        "candidate": "S_fix",
+        "reference": "S_on",
+        "region": "20_30",
+        "aligned": false,
+        "metric": "mel_ssim",
+        "mean": -0.009898763949439221,
+        "ci_low": -0.019611446927234457,
+        "ci_high": -0.0016124016994195757,
+        "n_sources": 12,
+        "n_items": 24,
+        "missing_items": 0,
+        "min": -0.08467166163144269,
+        "max": 0.010865979202883236
+      }
+    },
+    "margins": {
+      "si_sdr_local": 1.0,
+      "mel_ssim": 0.01
+    },
+    "item_violations": {
+      "si_sdr_local": 12,
+      "mel_ssim": 8
+    }
+  },
+  "H-K1d": {
+    "verdict": "INCONCLUSIVE",
+    "reason": "E9 validated fire rates unavailable",
+    "metric_criteria": {
+      "pq": "PASS",
+      "visqol": "PASS"
+    },
+    "metrics": {
+      "pq": {
+        "candidate": "S_off",
+        "reference": "S_on",
+        "region": "20_30",
+        "aligned": false,
+        "metric": "pq",
+        "mean": -0.2931080460548401,
+        "ci_low": -0.4689140722155571,
+        "ci_high": -0.1402467931310336,
+        "n_sources": 12,
+        "n_items": 24,
+        "missing_items": 0,
+        "min": -1.1503238677978516,
+        "max": 0.062293052673339844
+      },
+      "visqol": {
+        "candidate": "S_off",
+        "reference": "S_on",
+        "region": "20_30",
+        "aligned": false,
+        "metric": "visqol",
+        "mean": -0.16598897208333338,
+        "ci_low": -0.22688501330208344,
+        "ci_high": -0.11271472743750008,
+        "n_sources": 12,
+        "n_items": 24,
+        "missing_items": 0,
+        "min": -0.5071497700000003,
+        "max": 0.018327229999999695
+      }
+    },
+    "E9_fire_rates": null
+  }
+}
