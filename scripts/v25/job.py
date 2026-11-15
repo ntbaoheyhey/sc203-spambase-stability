@@ -36,12 +36,19 @@ def main():
         assert hashlib.sha256(source.encode()).hexdigest() == manifest['script_sha256']
         committed = subprocess.check_output(['git','show','HEAD:'+str(folder/'run.py')])
         assert committed == source.encode(), 'Commit the exact script before GPU'
+        committed_manifest = subprocess.check_output(['git','show','HEAD:'+str(path)])
+        assert committed_manifest == path.read_bytes(), 'Commit the exact manifest before submission'
+        manifest['submission_commit'] = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
         metadata = json.loads((folder/'kernel-metadata.json').read_text())
         assert metadata['is_private'] is True and metadata['id'].startswith(account+'/sc203-')
         gpu = metadata['enable_gpu']
         if gpu:
             fresh = quota(api); manifest['quota_before'] = dict(observed_utc=now(), **fresh)
-            assert fresh['available_hours'] >= manifest['timeout_s']*2/3600
+            # Kaggle quota is session time; a dual-T4 session uses two GPU-hours
+            # per quota-hour. Keep the two units explicit.
+            manifest['quota_hours_cap'] = manifest['timeout_s']/3600
+            manifest['gpu_count'] = 2
+            assert fresh['available_hours'] >= manifest['quota_hours_cap']
         from kagglesdk.kernels.types.kernels_api_service import ApiSaveKernelRequest, ApiGetKernelRequest
         request = ApiSaveKernelRequest(); request.slug = metadata['id']; request.new_title = metadata['title']
         request.text = source; request.language = 'python'; request.kernel_type = 'script'
@@ -78,6 +85,12 @@ def main():
         manifest['status'] = status; manifest['last_checked_utc'] = now()
         if args.action == 'collect':
             assert status in ['COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED'], 'Collect only terminal output'
+            if json.loads((folder/'kernel-metadata.json').read_text())['enable_gpu']:
+                manifest['quota_after'] = dict(observed_utc=now(), **quota(api))
+                if manifest.get('quota_before'):
+                    manifest['account_quota_used_delta_hours'] = (
+                        manifest['quota_after']['used_hours'] - manifest['quota_before']['used_hours'])
+                    manifest['quota_delta_scope'] = 'account; may include concurrent jobs, not attributable to this job alone'
             import requests
             from requests.adapters import HTTPAdapter
             from urllib3.util.retry import Retry
@@ -119,6 +132,7 @@ def main():
                 manifest['gpu_hours'] = result.get('gpu_h', result['wall_s']*2/3600)
                 if not json.loads((folder/'kernel-metadata.json').read_text())['enable_gpu']:
                     manifest['cpu_hours'] = result['wall_s']/3600
+                    manifest['gpu_hours'] = 0
                 manifest['failure_cause'] = None if result['status'].startswith('COMPLETE') else 'See worker JSON and kernel.log'
             elif status in ['ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
                 manifest['failure_cause'] = 'No worker result; inspect kernel.log before retry'
