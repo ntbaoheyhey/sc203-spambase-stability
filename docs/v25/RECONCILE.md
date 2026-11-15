@@ -35,8 +35,10 @@
 
 Các mốc 14–22/11 trong REQUEST.md §6 ánh xạ đầy đủ vào bảng này. DONE của v24 WP0/WP1 và kết quả cũ được kế thừa, không tính lại.
 
-HARD_STOP_SCOPE đã resolved by user resume 2026-11-15; BLOCKED.md. L0 đã đọc một phần nhưng chưa có tài liệu hoàn chỉnh; T0/K0 chưa có phép đo được thu; 1 job T0 đã gửi và RUNNING.
+HARD_STOP_SCOPE đã resolved by user resume 2026-11-15; BLOCKED.md. Đây là lịch sử lúc dừng; đã được supersede: L0 DONE, T0 acceptance COMPLETE và precision scorer r1 bị từ chối trước compute (15/11).
 
 Pause 2026-11-15T05:27:43.717827+00:00: PAUSED_BY_USER; T0 core nháp, chưa acceptance; không đổi mục nào thành DONE.
 
 Resume: resolved by user 2026-11-15 14:05. STOP đã lưu và gỡ; không thay trạng thái khoa học nào thành DONE. S2/S3 là kiểm tra bắt buộc mỗi phiên, đã kiểm lại disk/pull.
+
+Tiếp tục 2026-11-15T08:16:37.754770+00:00: người dùng yêu cầu tiếp tục sau handoff; không STOP, pull up-to-date. T0 scorer r1 SUBMISSION_REJECTED do private input chưa được mount; chưa job v25 nào đang chạy theo manifest. Không suy từ trạng thái PREPARED cũ rằng scoring đã chạy.

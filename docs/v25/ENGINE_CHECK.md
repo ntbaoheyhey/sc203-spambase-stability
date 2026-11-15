@@ -21,4 +21,6 @@ Cohort khóa seed 20261115, tái dùng fgd-dev train: 64 nguồn × một clip p
 
 Không suy bit-exact trên GPU/library khác; chưa nhận APPROX tương đương hoặc thấp hơn seed noise. Quy tắc toàn v25: FLOAT WAV đúng input frames; metadata giữ raw support; evaluator cắt tất cả về support chung, báo trim.
 
-Scorer kế tiếp PREPARED: `sirvesta128/sc203-v25-t0-score-r1`, CPU, 64 cặp; learn/T0_score.md. Pinned function/binary giữ nguyên; chỉ thay cache-seal bookkeeping bằng scratch để tuân thủ v25. Chưa có kết quả scoring.
+Scorer CPU r1 **SUBMISSION_REJECTED**: Kaggle báo `invalid_kernels=[lquangnhtt/sc203-v25-t0-acceptance-r1]`; chưa chạy scoring, không phát sinh số precision. Lần gửi 1/3 được giữ trong manifest `t0-score-r1`; ref Kaggle trả về `sirvesta128/sc203-v25-t0-pinned-precision-score-r1`. Đang kiểm quyền mount từ owner output. Pinned function/binary giữ nguyên; learn/T0_score.md; chỉ thay bookkeeping bằng scratch.
+
+R2 PREPARED trên owner `lquangnhtt`: direct dataset metadata xác nhận private mirror gồm Audiobox, CLAP và wheel archive cùng tên/kích thước đã ghim. Worker sẽ kiểm SHA256 trên Kaggle trước phép chấm; chưa coi tên/kích thước là hash verification. Ref `lquangnhtt/sc203-v25-t0-score-r2`, CPU; không thay metric functions.

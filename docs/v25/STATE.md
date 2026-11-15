@@ -1,14 +1,14 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T07:48:36.374668+00:00
+Cập nhật UTC: 2026-11-15T08:18:01.029613+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 Resume người dùng 2026-11-15; quy tắc scope đã làm rõ trong REQUEST.md §3.
-T0: r1 COMPLETE, parity 16/16 each mode maxabs=0; precision scorer CPU sirvesta128 PREPARED.
+T0: r1 COMPLETE, parity 16/16 each mode maxabs=0; r1 SUBMISSION_REJECTED; CPU scorer r2 lquangnhtt PREPARED.
 Inventory rerun có kết quả trong provenance; COLLABORATION API HTTP 500, PROFILE/MY fallback có đếm owner/shared.
 Không mở nội dung dataset ngoài SC203; không truy cập thư mục ZAIC; không dùng tài khoản ngoài tám tên.
 Nhánh: research-v5-panel; S1 supersede v24 commit 2264b01fb2; S1–S3/WP2/source push cb2168611c.
 Đã kiểm repo private, pull --ff-only up-to-date, không STOP ở root SC203/worktree.
-Disk: 113 GiB free; S2 rechecked in DISK_AUDIT.md; no data files deleted.
+Disk: 121010696192 bytes free; S2 ghi DISK_AUDIT.md; không xóa dữ liệu.
 Download audio/model trên Mac tiếp tục khóa; tổng download cũ toàn dự án chưa xác minh <60 GB.
 Đã kế thừa metadata 1000 clean/7000 items và rule vocal docs/v24/VOCAL_LABELS.md.
 5 job vocal v24: PREPARED theo manifest, chưa gửi.

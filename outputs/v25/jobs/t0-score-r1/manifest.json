@@ -1,6 +1,6 @@
 {
   "account": "sirvesta128",
-  "kernel_ref": "sirvesta128/sc203-v25-t0-score-r1",
+  "kernel_ref": "sirvesta128/sc203-v25-t0-pinned-precision-score-r1",
   "code_commit": "91369a688b487d8c99b94a1d86460ff167d21024",
   "inputs": [
     {
@@ -27,13 +27,19 @@
   },
   "script_sha256": "a39700bb33069d1ba64988077fbe4afbfd2a96cc3b9e7dadb2fe74bf932a57d8",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-15T07:48:43.001282+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
   "created_utc": "2026-11-15T07:47:55.661557+00:00",
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "SUBMISSION_REJECTED",
+  "failure_cause": {
+    "error": "",
+    "invalid_kernels": [
+      "lquangnhtt/sc203-v25-t0-acceptance-r1"
+    ],
+    "invalid_datasets": []
+  },
   "timeout_s": 10800,
   "attempt": 1,
   "result_path": "t0-score/result.json",
@@ -41,5 +47,7 @@
     "t0-score",
     "offline-bootstrap",
     "runtime-lock.json"
-  ]
+  ],
+  "version": 1,
+  "kernel_id": 145152891
 }

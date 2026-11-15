@@ -13,3 +13,5 @@ Nguồn đã mở 15/11/2026:
 Loại bỏ: lọc clip theo kết quả; coi CI chứa 0 là equivalence; so average của hai cohort khác nhau; đo seed floor từ precision difference; tải audio về Mac. Chỉ bỏ lớp bookkeeping seal của scorer bằng scratch directory, không thay phép tính hay binary.
 
 Pilot: parity T0 đã PASS 16/16 mỗi mode. Trước scoring, kiểm hash/support 64 cặp và bootstrap hằng số có CI đúng hằng số trên Kaggle. Chưa có số precision; không đánh dấu H-T0c hoàn tất.
+
+Sửa vận hành 15/11: r1 bị từ chối private mount, chưa compute. Dùng mirror đã có trên owner output cho r2; giữ model/source/wheel hash và kiểm trực tiếp trên Kaggle. Không đổi quyền hay tạo dataset mới.
