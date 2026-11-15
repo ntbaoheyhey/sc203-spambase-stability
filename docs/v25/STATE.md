@@ -21,8 +21,8 @@ A còn exponential backoff/checkpoint reuse/offline wheels; retryfixed1/owner r�
 W1 sample192sources/12cells×16+16repeats DONE; sampleSHAfb708e2b….
 W1 audioaajraghr2 RUNNING; EXACT S,V/CvFP32; chưa collect.
 T5 wheelbuild COMPLETE10wheels/19.288sCPU; archive798720bytes SHA8ff10161….
-T5 ownerlocal wheel dataset đã tạo; assetsr2 đang sửa offline; chưa submit.
-Machine listening learn18nguồn/protocol đã viết; 512tokens/14JSONkeys; chưa validated.
+T5 ownerlocal wheels PRIVATE_VERIFIED; assetsr2 SUBMITTED offline, quotaavailable19.178h.
+Machine listening learn18nguồn/protocol khóa512tokens/14keys; CPU modelassets hoàn tất gói, chưa gửi.
 T5 expanded battery/W2 chưa chạy; cần4sourcepilot,fullTRAINgate vàindependentagreement.
 T8 48/50CPUrows; boundedfix≤1h; pinned evaluator mặc định.
 Ưu tiên T5assets/K1long→machine-listener pilot/validation→Atransport/sweep→K1report.
