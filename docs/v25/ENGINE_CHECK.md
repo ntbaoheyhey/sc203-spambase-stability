@@ -1,6 +1,6 @@
 # T0 — kiểm định engine
 
-Trạng thái 15/11/2026: **PREPARED, chưa có số đo; không PASS**. Learn note: `learn/T0.md`; giả thuyết H-T0a–c đã ghi trước chạy.
+Trạng thái 15/11/2026: **SUBMITTED, chưa thu số đo; không PASS**. Learn note: `learn/T0.md`; giả thuyết H-T0a–c đã ghi trước chạy.
 
 Engine giữ model riêng mỗi GPU, năm cờ SpeedUp, `stitch=official|fix`, `save_chunks`, steps/solver/guidance/seed/prompt/vae_mode/input_gain/clamp. Mỗi inference ghi RUN_REGISTRY; JSONL tách load/inference/VAE/I/O theo GPU. Không đổi NaN thành số 0.
 
@@ -17,3 +17,5 @@ Tập dùng lại fgd-dev (64 nguồn × 7), không chọn theo metric; seed l�
 Đường reference giữ FP32 với TF32 như mã đội; không hứa bit-exact ngoài runtime/GPU đã ghi. Source upstream model kế thừa bản đã dùng cho baseline (offline text path, không tạo reference model không dùng); hai control path tự thực hiện encode/inference/decode/stitch, không gọi helper chunk của candidate.
 
 Đã kiểm trên Mac: AST Python; chưa chạy unit test số hay model. Hai test synthetic được đóng gói để chạy trên Kaggle trước model. Sau job: cập nhật bảng bằng số đo thật, không đánh dấu T0 DONE trước khi đủ năm tiêu chí.
+
+Job private: `lquangnhtt/sc203-v25-t0-acceptance-r1`, submitted 2026-11-15T07:18Z; quota fresh 24.283 h.
