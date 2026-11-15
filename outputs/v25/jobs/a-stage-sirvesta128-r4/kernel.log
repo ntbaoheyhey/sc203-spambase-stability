@@ -1,0 +1,33 @@
+[{"stream_name":"stdout","time":34.960732125,"data":"STAGED_MODEL sonicmaster model.safetensors\n"}
+,{"stream_name":"stdout","time":34.999749924,"data":"STAGED_MODEL text config.json\n"}
+,{"stream_name":"stdout","time":63.74922073,"data":"STAGED_MODEL text model.safetensors\n"}
+,{"stream_name":"stdout","time":63.786742697,"data":"STAGED_MODEL text special_tokens_map.json\n"}
+,{"stream_name":"stdout","time":63.834895721,"data":"STAGED_MODEL text spiece.model\n"}
+,{"stream_name":"stdout","time":63.894114861,"data":"STAGED_MODEL text tokenizer.json\n"}
+,{"stream_name":"stdout","time":63.922037959,"data":"STAGED_MODEL text tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":63.945415711,"data":"STAGED_MODEL vae vae/config.json\n"}
+,{"stream_name":"stdout","time":69.817803462,"data":"STAGED_MODEL vae vae/diffusion_pytorch_model.safetensors\n"}
+,{"stream_name":"stdout","time":69.924486027,"data":"{\"status\": \"COMPLETE_K0_STAGING\", \"n_items\": 0, \"cohort_sha256\": \"951fc4b1f05f3fa224c81d2ce1d1dfb31852ac7a59c9ae86c7eb46374da39ac0\", \"wall_s\": 67.03523562800001, \"gpu_h\": 0}\n"}
+,{"stream_name":"stdout","time":102.045593115,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1568151_deg2\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"URLError\", \"http_status\": null}\n"}
+,{"stream_name":"stdout","time":144.059255024,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1568151_deg2\", \"phase\": \"metadata\", \"request_attempt\": 2, \"error_type\": \"URLError\", \"http_status\": null}\n"}
+,{"stream_name":"stdout","time":196.070980218,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1568151_deg2\", \"phase\": \"metadata\", \"request_attempt\": 3, \"error_type\": \"URLError\", \"http_status\": null}\n"}
+,{"stream_name":"stdout","time":268.086358304,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1568151_deg2\", \"phase\": \"metadata\", \"request_attempt\": 4, \"error_type\": \"URLError\", \"http_status\": null}\n"}
+,{"stream_name":"stdout","time":380.105205286,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1568151_deg2\", \"phase\": \"metadata\", \"request_attempt\": 5, \"error_type\": \"URLError\", \"http_status\": null}\n"}
+,{"stream_name":"stderr","time":380.114323085,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":380.116354395,"data":"  File \"/kaggle/src/script.py\", line 13, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":380.116390785,"data":"    main(b['spec'])\n"}
+,{"stream_name":"stderr","time":380.116396424,"data":"    ~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":380.116401672,"data":"  File \"/kaggle/working/a_stage_worker.py\", line 73, in main\n"}
+,{"stream_name":"stderr","time":380.116406367,"data":"    wrapped=retrieve(metadata,out,item['id'],'metadata')['rows'][0]\n"}
+,{"stream_name":"stderr","time":380.116411369,"data":"            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":380.116416364,"data":"  File \"/kaggle/working/train_stage_worker.py\", line 32, in retrieve\n"}
+,{"stream_name":"stderr","time":380.116421412,"data":"    if attempt==5:raise RetrievalFailed(record) from None\n"}
+,{"stream_name":"stderr","time":380.11642575,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":380.116430839,"data":"train_stage_worker.RetrievalFailed: Bounded retrieval failed; see network-events.jsonl\n"}
+,{"stream_name":"stderr","time":383.32942307,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":383.329468744,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":383.833792712,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":383.83383959,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":386.33526669,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":387.852374832,"data":"[NbConvertApp] Writing 319685 bytes to __results__.html\n"}
+]

@@ -23,7 +23,7 @@
 | T8 | IN PROGRESS | r1 cancel do cap1800s,48/50CPU rows đã thu; một bounded fix≤1h; pinned evaluator mặc định |
 | K0 | DONE | K0_PROVENANCE.md: 20/20items,40/40regions EXACT>.999; 5600headers/scorer hashes; Table1/listened set UNRESOLVED theo closure v25d |
 | K1 | IN PROGRESS | inference COMPLETE24clip/4arms; results/hash/96registry rows; CPU score p0/p1 RUNNING; kit CANCELLED_BY_USER; long proxy platform rejected: two GPU session limit |
-| A | IN PROGRESS | cohort64/config62/identity128 DONE; owner-stage r3 7platform failures; pilot4×29 QUEUED lúc14:11Z; chưa có runtime |
+| A | IN PROGRESS | cohort64/config62/identity128 DONE; aaj r4 COMPLETE64/reuse31,3transport fixtures PASS; mnh/sir/tiet drop sau fixed retry;3owner r4 RUNNING; pilot4×29 QUEUED/chưa runtime |
 | W1 | DONE | sample192sources/12cells×16+16repeats COMPLETE, SHA fb708e2b…; audio EXACT job aajayagh r2 COMPLETE:192 bundles/576 registry rows; repeats scoring pending |
 | Machine listening | IN PROGRESS | learn18nguồn/protocol khóa; chưa TRAIN validation, chưa W2 |
 | W2 | NOT STARTED | Nhãn tự động; phụ thuộc machine-listener/T5 validation và independent agreement |

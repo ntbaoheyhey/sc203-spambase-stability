@@ -27,13 +27,29 @@
     "test_transport_resume.py": "607287163ddf446d9537f21ebf9bd6f4280d2f6293ec9a7b2b2eecb56ca46c77"
   },
   "script_sha256": "63ae808cf5f5f91157afa46df1b72abc47bbc9e94e8056c5d00dc014b5661822",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-sirvesta128-r4/collected/a-stage/network-events.jsonl",
+      "bytes": 590,
+      "sha256": "fcbf91090f330e4c2f8ed08f3cc942e3301d3846febc22fb27cab085efbd064a"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-sirvesta128-r4/collected/k0-stage/result.json",
+      "bytes": 1745,
+      "sha256": "0d9860087d2675f8bff025d7aecd66b236376be76be711388536691486097d3d"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-sirvesta128-r4/collected/transport-tests.log",
+      "bytes": 633,
+      "sha256": "8a1a1ee078dd3a8608a530eca7b18751041d50491b091b86727d2482d5ddd431"
+    }
+  ],
   "start_utc": "2026-11-15T14:40:41.260800+00:00",
-  "end_utc": null,
+  "end_utc": "2026-11-15T14:59:29.566589+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "SUBMITTED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "HF metadata URLError exhausted five attempts; item 1568151_deg2",
   "timeout_s": 3600,
   "attempt": 4,
   "created_utc": "2026-11-15T14:39:31.557171+00:00",
@@ -57,5 +73,9 @@
   "submission_commit": "90e13d5a9d15df1b890102aad88cb81a44d04a97",
   "version": 1,
   "kernel_id": 145212603,
-  "private_verified": true
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T14:59:27.673801+00:00",
+  "failure_class": "PLATFORM_URL_ERROR",
+  "phase_a_disposition": "DROP_OWNER_AFTER_FIXED_RETRY",
+  "code_failure_attempts": 0
 }

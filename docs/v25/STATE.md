@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật: 2026-11-15T14:51:29.282180+00:00; REQUEST v25g nguyên byte; IN_PROGRESS.
+Cập nhật: 2026-11-15T15:04:43.308588+00:00; REQUEST v25g nguyên byte; IN_PROGRESS.
 Branch research-v5-panel; pull --ff-only up-to-date; không root STOP.
 Disk >50 GB; SC203 101304916 KiB; 5 legacy files giữ nguyên, đã backup SHA.
 Mac chỉ orchestration/metadata; không tải audio/model; tổng download cũ <60GB chưa xác minh.
@@ -11,11 +11,11 @@ T6 DONE test1000=530/317/153; train198=119/57/22 vocal/no_vocal/ambiguous.
 K0 DONE20/20items,40/40regions EXACT; mincorr.9999999781;5600 làS_on.
 Scorer→Table1/F7 UNRESOLVED; search closed; không Reproductionv2.
 K1 inference COMPLETE24clips/4arms; CPU scorep0/p1 RUNNING; không submit lại.
-K1 long proxy SUBMISSION_REJECTED: lquang đạt2GPU sessions; chưa compute; chờ slot.
+K1 long lquang rejected2GPU limit, chưa compute; đang relay12inputs sangprivateaaj để dùng slot trống.
 Long proxy nối3degradation cùng30s; loại splice30/60s khỏi seam interpretation.
 A stage gốc64/128PCM identities DONE; giữ62configs và budget32Kaggle quota-hours gồm pilot.
 A pilot4×29 EXACT QUEUED; chưa runtime/projection/quality; không submit lại.
-A r4 aaj/tiet RUNNING; sir ERROR đang đọc log; mnh HF502→DROP owner, không retry.
+A aaj r4 COMPLETE64 (reuse31+download33),580.257sCPU; mnh/sir/tiet transport fail→DROP.
 A tnpham20/vienta31/cement31 checkpoints PRIVATE_VERIFIED; ba r4 SUBMITTED/private verified.
 W1 sample192sources/12cells×16+16repeats DONE; sampleSHAfb708e2b….
 W1 audio COMPLETE192 C/X/V/Cv/S; S EXACT; V/CvFP32;1473.768s;576registry rows imported.
@@ -23,7 +23,7 @@ W1 metadata7files SHA verified; audio ởKaggle;16repeats sẽ rerun scoring đ�
 T5 wheels10 COMPLETE/private; assetsr2 QUEUED offline, không submit lại.
 Machine assets COMPLETE24files/3wheels; owner machine-wheels PRIVATE_VERIFIED.
 Machine listening learn/protocol locked; ear/calibration code và8fixtures hoàn chỉnh, chưa chạy; chưa ear validated.
-Đã sửa duplicate wheel mounts theoSHA; machine pilot chờT5assets; calibrationCPU fixture job ready.
+Đã sửa duplicate wheel mounts theoSHA; machine pilot chờT5assets; calibrationCPU fixture job SUBMITTED.
 Expanded battery/W2 chưa chạy; cần machine pilot/fullTRAIN gates và independent agreement.
 T8 CPUreference COMPLETE50=48reuse+2new,169.686sCPU;2rows imported; batchCPU cap7200s SUBMITTED.
 T8 effort≤1h từ~14:41Z; pinned evaluator mặc định; GPU parity NOT ADOPTED.

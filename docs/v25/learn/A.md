@@ -35,3 +35,5 @@ R4 thực thi5attempts transport, backoff bắt đầu10s và tăng2× (10/20/40
 
 ### Transport v25g: kết quả retry đã quan sát
 15/11: Kaggle `a-stage-mnhcutephoomaique-r4` chạy 3 transport fixtures PASS (0,013 s); request metadata của 1568151_deg2 vẫn HTTP502 sau 5 attempts. Đây là lỗi platform, không tính code-failure attempt. Theo một fixed retry/owner, loại mnhcutephoomaique khỏi Phase A; giữ nguyên cohort64/config62/identity gates. Năm checkpoint owner-local giữ tổng124 item đã kiểm từ r3 (aaj31/vienta31/cement31/tiet11/tnpham20); source/wav/PCM checks vẫn chạy lại trên Kaggle trước reuse. Ba owner cuối đã private-verified và có gói r4 hoàn chỉnh; chưa coi staging thành công chỉ từ việc relay.
+
+Đã kiểm aajayagh r4 COMPLETE64items: reuse31/download33,580,257076721sCPU,0model/metric calls;5metadata files SHA verified. Sir r4 vẫn URLError sau5requests (fixture3/3PASS); tiet r4 HF502/503/500 sau5requests. Drop sir/tiet cùngmnh theo fixedretry rule, không nới gate hoặc retry. Còn aaj và lquang có đủ64inputs; vienta/cement/tnpham đang chạy.
