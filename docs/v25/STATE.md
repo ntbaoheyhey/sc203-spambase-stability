@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T09:54:46.624363+00:00
+Cập nhật UTC: 2026-11-15T09:55:39.458594+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 T0: acceptance COMPLETE; scorer r2 đã gửi 08:18Z, đang kiểm trạng thái thật (không gửi lại).
@@ -25,6 +25,6 @@ Inventory: 8 PROFILE/MY + explicit shared attempts; COLLABORATION HTTP500, share
 T1/T2/T3: DONE synthetic acceptance 15/15 tests; lag sai số 0; pinned identical Mel-SSIM=1; TOOLKIT.md.
 T7: helper nhập manifest đã dùng cho 1000 run; fixture CPU t7-registry-r1 PASS; T7 DONE.
 K1: learn + H-K1a–d; candidate pool 200 train mới đã khóa, excluded 2943; chưa có vocal cohort cuối.
-T4: fixture t4-kit-r1 COMPLETE, 2/2 Python tests; 3 synthetic items; browser r1 ERROR DNS; r2 source đã viết, chưa gửi.
+T4: fixture t4-kit-r1 COMPLETE, 2/2 Python tests; 3 synthetic items; browser r1 ERROR DNS; r2 PREPARED trên lquangnhtt.
 K0: 5600/5600 headers/hash PASS, đều 1320960 frames PCM16; chưa nối Table1/~100 nghe hoặc regen20.
 Train staging: pilot 4/4 PASS, 13.254.289 bytes/72,67s; batch200 SUBMITTED/private verified, tái dùng4. Pool không có 90s liên tục; không giả long-form.
