@@ -18,12 +18,12 @@
 | T3 | DONE | learn/T3.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; r4 ERROR locator sau offline/audio checks; LISTENING_KIT.md + private dryrun ZIP; chờ R1 manual |
 | T5 | IN PROGRESS | DETECTOR_SYNTHETIC.md; r2 COMPLETE7/7unit+CLI PASS,1 registry row; 5/5featurefixtures PASS;40vocal cohort khóa;assetsr1 ERROR/bootstrap,r2 PREPARED;full AUC pending |
-| T6 | IN PROGRESS | T6_VOCAL_LABELS.md; 1000test +198train hash-verified; train119/57/22vocal/no_vocal/ambiguous; K1 cohort12 khóa, A chưa khóa |
+| T6 | DONE | T6_VOCAL_LABELS.md; 1000test +198train hash-verified; train119/57/22vocal/no_vocal/ambiguous; K1 cohort12 và A64 đã khóa |
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
 | T8 | IN PROGRESS | learn/T8.md; H-T8; parity50 QUEUED; chưa kết quả, pinned vẫn mặc định |
 | K0 | IN PROGRESS | K0_PROVENANCE.md; 5600 headers/hash verified; 9/20 regeneration COMPLETE,EXACT18/18regions>.999;11items QUEUED;Table1/~100-listening UNRESOLVED |
 | K1 | IN PROGRESS | learn/K1.md + H-K1a–d; k1_train12.json khóa12nguồn/24items; stage COMPLETE/hash;inference4arms QUEUED;scoring/kit code đã viết;metadata23500train xác nhận0source có90s |
-| A | IN PROGRESS | learn/A.md;H-A1–7;cohort64 khóa32/32 cân bằng5groups;CPU stage PREPARED;sweep chưa chạy |
+| A | IN PROGRESS | learn/A.md;H-A1–7;cohort64 khóa32/32 cân bằng5groups;CPU stage64 COMPLETE/hash;owner-local staging để chia8accounts;pilot4×29 chưa chạy;sweep chưa chạy |
 | W1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | W2 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | W3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |

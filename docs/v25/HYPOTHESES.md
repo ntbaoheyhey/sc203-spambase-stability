@@ -61,3 +61,5 @@ H-Acost: số bước đơn thuần đánh giá thấp chi phí rk4/CFG/two-chun
 H-T8FAD: từ source, khác xử lý eigenvalue roundoff có thể đổi FAD trên covariance rank-deficient. Test16fixture CPU theo learn/T8.md; dự đoán adapter giữ pinned trong absdiff≤1e−6+1e−8×abs(pinned). Bác bỏ nếu bất kỳ fixture vượt; không đổi tolerance. Chi phí≤15phútCPU,0GPU; trước launch. Không coi field `pinned_fad` trong r1 là bằng chứng độc lập vì nó gọi cùng hàm mới.
 
 Kết quả H-T8FAD r1:FAIL6/16, maxabsdiff5.080985244632075e−5. R2 sửa adapter gọi đúng AST pinned, cùng16fixtures/seed/tolerances; dự đoán diff0, bác bỏ nếu bất kỳ fixture vượt ngưỡng cũ. T8GPUr1 không sửa/resubmit. Người dùng15/11 đã nâng riêng trần Phase A lên32T4-h, giữ ma trận và yêu cầu pilot trước sweep; thay giới hạn4h nêu trước đó.
+
+H-T8FAD r2:PASS16/16, maxabsdiff0; chỉ recipe CPU, không thay verdict parity50. H-Acost theo v25d: pilot4×29 EXACT; trần32T4-h gồm pilot và sweep, giữ tất cả62configs; chỉ giảm clips100step/rk4 theo projection trước đọc quality.

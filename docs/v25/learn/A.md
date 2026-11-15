@@ -1,6 +1,6 @@
 # A — độ nhạy inference và độ tin cậy của importance
 
-Câu hỏi: nút inference nào ảnh hưởng detector/metric hơn biến thiên seed, và ma trận nào thực sự nằm trong4 T4-h? Học và khóa thiết kế trước đo, không tối ưu restoration.
+Câu hỏi: nút inference nào ảnh hưởng detector/metric hơn biến thiên seed, và ma trận nào thực sự nằm trong32 T4-h? Học và khóa thiết kế trước đo, không tối ưu restoration.
 
 Nguồn thực sự mở15/11/2026:
 - [Hutter et al.2014, paper/PDF](https://proceedings.mlr.press/v32/hutter14.pdf): fANOVA phân rã phương sai của surrogate; cần phân biệt main effect với tương tác và phụ thuộc miền tham số.
@@ -15,4 +15,6 @@ Pilot dự kiến: đo thời gian reference và các thay đổi steps/solver/C
 
 Phân tích dự kiến: OFAT quanh reference, cùng seed/input, source-bootstrap95%CI; seed0..4 cho noise floor. fANOVA trên40joint configs, báo validation predictive error, bootstrap source và độ ổn định rank; importance là mô tả miền được thử, không causal proof. FAD set-level/biased finite-n; không coi thiếu detector coverage là zero. E1 chỉ vocal và chỉ đưa verdict khi T5 valid; E2 cần stems; flags precision tự là contrast, không cho phép APPROX cho kit.
 
-Loại bỏ: dùng test chọn knob; gộp OFAT dày ở reference với random joint như uniform coverage; coi CI chứa0 là equivalence; lật dấu detector sau score; thay64 thành24 khi điều kiện throughput của REQUEST chưa cho phép. Cần bảng chi phí trước sweep; không vượt4 T4-h hoặc âm thầm cắt ma trận.
+Loại bỏ: dùng test chọn knob; gộp OFAT dày ở reference với random joint như uniform coverage; coi CI chứa0 là equivalence; lật dấu detector sau score; thay64 thành24 khi điều kiện throughput của REQUEST chưa cho phép. Cần bảng chi phí trước sweep; không vượt32 T4-h hoặc âm thầm cắt ma trận.
+
+Cập nhật v25d15/11: trần32T4-h đã cấp, không xin lại. Pilot khóa4nguồn (2vocal/2no_vocal, SHA-rank20261115:A-pilot) ×29 bộ(steps,solver,guidance) phân biệt=116inferences EXACT. Giữ62configs; chỉ giảm subset cân bằng cho100step/rk4 nếu projection thật vượt32, trước xem quality. Stage64nguồn đã COMPLETE; các bản owner-local phải khớp SHA C/X của stage này. SDK Kaggle metadata xác nhận frozen assets vẫn private, có READER group sc203-sonicmaster; đã đọc được bằng ba account còn lại, không đổi quyền. Code thực được mở: a_stage_worker.py, a_inference_worker.py, core.py và KaggleApi.dataset_metadata; không đưa token/URL ký vào kernel.
