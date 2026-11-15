@@ -61,3 +61,9 @@ Bốn job `k0-headers-*-r1` ERROR trước đọc audio vì module giải nén �
 5.586 production hashes nối per-item scorer;14 benchmark nối baseline receipt SHA81e25e50 và scorer source. `scorer_hash_link.json` ghi covered5600/expected5600, remaining=[]; sanitized stored SHA tách khỏi original SHA. Chưa nối được scorer→bản báo cáo Week02/Table1 cụ thể. Bốn CPU staging COMPLETE,20original/X hash-verified; GPU regeneration chưa có kết quả.
 
 Bổ sung tìm report15/11: Drive query `"SonicMaster"` chỉ trả report.md (08/11), đã đọc và xác định báo cáo cleanup SC203, không phải Week02/Table1. Không theo các tên ngoài dự án trong báo cáo này. Các truy vấn Week02/SC2037000 trước đó rỗng; kết thúc tìm kiếm có giới hạn ở đây, giữ linkage báo cáo UNRESOLVED.
+
+## Đối chiếu số Table1 bằng52scorers (v25d)
+
+CPU k0-table-link-r1 đã hoàn tất,0.035374s,0GPU, không gọi metric mới. S: Mel-SSIM0.608606915 trên5586items (làm tròn.609), KL×1000=0.894339459/5586, PQ7.707865925/5600. Clip attribute0.187645008/928; đây không phải mặc nhiên clip-only mean của báo cáo. PQ có1duplicate lệch9.536743e−7 ở1336712_deg7 giữa shard03 và pilot; đã giữ cả hai provenance, pooled không được coi là exact report aggregate. Không có FAD aggregate/full embeddings trong52bảng nhỏ, không lấy mean FAD theo shard.
+
+Scorer→Table1: **UNRESOLVED**, đóng nhánh tìm kiếm theo timebox đã dùng qua các phiên. Đã thử Drive Week02/SonicMaster/SC2037000, tên report ở SC203, đọc52source và bảng nhỏ, so số Table1; chưa có report ID/version/hash nối aggregate. Các số7000 có thể bao gồm1400đầu và14benchmark; trùng SSIM làm tròn không đủ chứng minh. Bằng chứng: outputs/v25/jobs/k0-table-link-r1/collected/table-link/result.json. Regeneration K0 vẫn9/20, còn11QUEUED; chưa chốt kết luận20/20.

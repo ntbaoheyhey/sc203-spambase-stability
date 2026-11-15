@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T12:17:09.907692+00:00
+Cập nhật UTC: 2026-11-15T12:25:00.546857+00:00
 Trạng thái: IN_PROGRESS
 ## Tiếp tục v25d 20261115T120814Z
 1. Đã rà47 tracked changes;29 log/snapshot cũ chuyển nguyên vẹn tới .qa/v25_unreviewed_20261115T120814Z/; legacy science giữ nguyên.
@@ -30,10 +30,10 @@ CSV sau này: /Users/bao/Documents/ChatGPT/sc203/labels_v24/v25/.
 Inventory: 8 PROFILE/MY + explicit shared attempts; COLLABORATION HTTP500, shared dataset owner counts 0.
 T1/T2/T3: DONE synthetic acceptance 15/15 tests; lag sai số 0; pinned identical Mel-SSIM=1; TOOLKIT.md.
 T7: helper nhập manifest đã dùng cho 1000 run; fixture CPU t7-registry-r1 PASS; T7 DONE.
-K1: cohort12train/24clips đã khóa SHA416abaa9;6vocal/6no_vocal; stageCPU COMPLETE/hash; inference4arms QUEUED/private; scoringCPU đã viết.
+K1:24clips4arms QUEUED;long proxy4source ghépdeg1–3 khóa,không90s tự nhiên;CPUstage PREPARED;kit chờ inference.
 T4 r4 ERROR ở locator form sau offline/audio checks; private ZIP+checklist LISTENING_KIT.md, chờ R1~5phút; không r5.
-K0:5600header/hash+scorerinputs đã nối;20/20CPU staged;mnh5 COMPLETE corrEXACTmin.999999996;lq4 COMPLETE;2owner QUEUED; Table1 UNRESOLVED.
+K0:5600headers/hash/scorerinputs đã nối;9/20regeneration;11QUEUED; Table1 link CPU audit UNRESOLVED, số đã lưu.
 Train staging r3 COMPLETE:198eligible/200;T6 COMPLETE và nhập198registryrows;không fallback.
 T5:40vocal cohort khóa;assetsr2 SUBMISSION_REJECTED vì max2GPUbatch,0compute; giữ codefix và thử khi có slot.
 T8 parity50 QUEUED/private, cap1800s; pinned vẫn mặc định.
-A:stage64 COMPLETE/hash;62configs giữ;32T4-h đã cấp; CPU owner-local stage7accounts PREPARED; pilot4×29 EXACT chưa chạy.
+A:stage64COMPLETE;7owner stages đã submit; r1mnhHF503/502,r1tietietieSHAfail; PCMidentity CPUprobe PREPARED;pilot4×29 chưa chạy.

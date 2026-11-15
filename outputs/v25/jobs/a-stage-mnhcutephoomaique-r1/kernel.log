@@ -1,0 +1,31 @@
+[{"stream_name":"stdout","time":38.755176806,"data":"STAGED_MODEL sonicmaster model.safetensors\n"}
+,{"stream_name":"stdout","time":38.795765859,"data":"STAGED_MODEL text config.json\n"}
+,{"stream_name":"stdout","time":72.509602356,"data":"STAGED_MODEL text model.safetensors\n"}
+,{"stream_name":"stdout","time":72.58598846,"data":"STAGED_MODEL text special_tokens_map.json\n"}
+,{"stream_name":"stdout","time":72.661824014,"data":"STAGED_MODEL text spiece.model\n"}
+,{"stream_name":"stdout","time":72.742694015,"data":"STAGED_MODEL text tokenizer.json\n"}
+,{"stream_name":"stdout","time":72.81078811,"data":"STAGED_MODEL text tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":72.874846514,"data":"STAGED_MODEL vae vae/config.json\n"}
+,{"stream_name":"stdout","time":79.936915781,"data":"STAGED_MODEL vae vae/diffusion_pytorch_model.safetensors\n"}
+,{"stream_name":"stdout","time":83.996413105,"data":"{\"status\": \"COMPLETE_K0_STAGING\", \"n_items\": 0, \"cohort_sha256\": \"951fc4b1f05f3fa224c81d2ce1d1dfb31852ac7a59c9ae86c7eb46374da39ac0\", \"wall_s\": 81.821798449, \"gpu_h\": 0}\n"}
+,{"stream_name":"stdout","time":84.167851284,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1568151_deg2\", \"phase\": \"metadata\", \"request_attempt\": 1, \"error_type\": \"HTTPError\", \"http_status\": 503}\n"}
+,{"stream_name":"stdout","time":86.273459545,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1568151_deg2\", \"phase\": \"metadata\", \"request_attempt\": 2, \"error_type\": \"HTTPError\", \"http_status\": 503}\n"}
+,{"stream_name":"stdout","time":106.405626155,"data":"TRANSIENT_RETRIEVAL {\"item_id\": \"1568151_deg2\", \"phase\": \"metadata\", \"request_attempt\": 3, \"error_type\": \"HTTPError\", \"http_status\": 502}\n"}
+,{"stream_name":"stderr","time":106.4066146,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":106.407512692,"data":"  File \"/kaggle/src/script.py\", line 9, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":106.40755023,"data":"    from a_stage_worker import main; main(b['spec'])\n"}
+,{"stream_name":"stderr","time":106.407560439,"data":"                                     ~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":106.407567438,"data":"  File \"/kaggle/working/a_stage_worker.py\", line 24, in main\n"}
+,{"stream_name":"stderr","time":106.407573116,"data":"    wrapped=retrieve(metadata,out,item['id'],'metadata')['rows'][0]\n"}
+,{"stream_name":"stderr","time":106.407578255,"data":"            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":106.407583294,"data":"  File \"/kaggle/working/train_stage_worker.py\", line 32, in retrieve\n"}
+,{"stream_name":"stderr","time":106.407588342,"data":"    if attempt==3:raise RetrievalFailed(record) from None\n"}
+,{"stream_name":"stderr","time":106.407593393,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":106.407600616,"data":"train_stage_worker.RetrievalFailed: Bounded retrieval failed; see network-events.jsonl\n"}
+,{"stream_name":"stderr","time":109.947600728,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":109.94763893,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":110.604999021,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":110.605034352,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":113.968318918,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":116.092299094,"data":"[NbConvertApp] Writing 308907 bytes to __results__.html\n"}
+]

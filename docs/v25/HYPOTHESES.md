@@ -63,3 +63,7 @@ H-T8FAD: từ source, khác xử lý eigenvalue roundoff có thể đổi FAD tr
 Kết quả H-T8FAD r1:FAIL6/16, maxabsdiff5.080985244632075e−5. R2 sửa adapter gọi đúng AST pinned, cùng16fixtures/seed/tolerances; dự đoán diff0, bác bỏ nếu bất kỳ fixture vượt ngưỡng cũ. T8GPUr1 không sửa/resubmit. Người dùng15/11 đã nâng riêng trần Phase A lên32T4-h, giữ ma trận và yêu cầu pilot trước sweep; thay giới hạn4h nêu trước đó.
 
 H-T8FAD r2:PASS16/16, maxabsdiff0; chỉ recipe CPU, không thay verdict parity50. H-Acost theo v25d: pilot4×29 EXACT; trần32T4-h gồm pilot và sweep, giữ tất cả62configs; chỉ giảm clips100step/rk4 theo projection trước đọc quality.
+
+H-K1long(proxy): ghép3variant cùngsource làm input90s tạo5chunks; stitch official có seam drift hình học tăng2040samples mỗi phép nối, còn position-correct OLA giữ start20s. Falsifier: độ lệch lag so S_fix không tăng theo seam hoặc không có peak ở mức dự đoán; giữ mọi peak và không diễn giải splice30/60s.4nguồn2vocal/2no_vocal khóa metadata trước chạy; không phải audio90s tự nhiên; budget≤0.5T4-h.
+
+H-Aidentity: FLOAT WAV được xuất lại có PEAK timestamp khác nhưng sample PCM y hệt. Probe4 roundtrips từ stage gốc +128canonical hashes trên CPU. Bác bỏ nếu bất kỳ PCM khác hoặc header không giải thích khác biệt file; không bỏ check input chỉ để chạy tiếp.0GPU.
