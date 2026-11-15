@@ -16,7 +16,7 @@
 | T1 | DONE | learn/T1.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T2 | DONE | learn/T2.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T3 | DONE | learn/T3.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
-| T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; browser r1 ERROR DNS, r2 SUBMISSION_REJECTED (dataset mount); r3 chưa gửi |
+| T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; browser r3 ERROR offline pip; hết3 attempts; source sửa chưa chạy, BLOCKED.md |
 | T5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T6 | IN PROGRESS | T6_VOCAL_LABELS.md; 1000/1000 test sources hash-verified; 530/317/153 vocal/no_vocal/ambiguous; train pending |
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
