@@ -14,3 +14,7 @@ Khi có lệnh tiếp tục: đọc STATE, kiểm STOP/disk, pull --ff-only; dù
 ## 2026-11-15T05:21:19.128214+00:00 — RESOLVED
 
 resolved by user resume 2026-11-15. Thấy tên ngoài SC203 trong listing: loại bản ghi, không mở, log một dòng rồi tiếp tục. Không còn chờ người dùng tại HARD_STOP_SCOPE.
+
+## 2026-11-15T05:27:43.717827+00:00 — PAUSED_BY_USER
+
+Người dùng: “dừng nhé mình cần đi ra ngoài”. Đã tạo root STOP; không có GPU job v25 đã gửi. T0 core mới viết là bản nháp chưa kiểm, không được đánh dấu acceptance. Chỉ lưu checkpoint; đợi lệnh tiếp tục rõ ràng.

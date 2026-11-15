@@ -34,3 +34,5 @@ Tổng worktree đang làm + 3 mục Downloads trên = 51,502,424,064 bytes, dư
 ## Resume 2026-11-15T05:21:19.128214+00:00
 
 `df -h /`: 115 GiB trống; 123303874560 bytes. Đang đo lại đúng các vùng SC203; kế thừa phân loại KEEP / BACKUP-THEN-DELETE / NEVER ở trên. Không xóa file; không tải audio/model mới trên Mac.
+
+Số đo resume: research-v5-panel 50,211,296 KiB; sonicmaster-kaggle 36,769,092 KiB; SpeedUp Downloads 49,720 KiB; run1400 folder 26,188 KiB, zip 14,248 KiB. Giữ phân loại cũ; 0 file xóa. Free tại pause: 122721124352 bytes.

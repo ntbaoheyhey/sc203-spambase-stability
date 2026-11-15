@@ -1,9 +1,11 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T05:21:19.128214+00:00
-Trạng thái: IN_PROGRESS
+Cập nhật UTC: 2026-11-15T05:27:43.717827+00:00
+Trạng thái: PAUSED_BY_USER
+Người dùng yêu cầu dừng để đi ra ngoài; root STOP đã tạo. Không tự tiếp tục.
 Resume người dùng 2026-11-15; quy tắc scope đã làm rõ trong REQUEST.md §3.
+T0: src/v25/engine/core.py là NHÁP chưa kiểm cú pháp/test/model; chưa submit GPU.
+Inventory rerun có kết quả trong provenance; COLLABORATION API HTTP 500, PROFILE/MY fallback có đếm owner/shared.
 Không mở nội dung dataset ngoài SC203; không truy cập thư mục ZAIC; không dùng tài khoản ngoài tám tên.
-Bộ lọc đã siết, inventory đã loại mục ngoài phạm vi; chưa chạy lại truy vấn.
 Nhánh: research-v5-panel; S1 supersede v24 commit 2264b01fb2; S1–S3/WP2/source push cb2168611c.
 Đã kiểm repo private, pull --ff-only up-to-date, không STOP ở root SC203/worktree.
 Disk: 102952779776 bytes trống; 0 file dữ liệu SC203 bị xóa.

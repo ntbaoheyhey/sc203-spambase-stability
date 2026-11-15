@@ -35,3 +35,5 @@
 Các mốc 14–22/11 trong REQUEST.md §6 ánh xạ đầy đủ vào bảng này. DONE của v24 WP0/WP1 và kết quả cũ được kế thừa, không tính lại.
 
 HARD_STOP_SCOPE đã resolved by user resume 2026-11-15; BLOCKED.md. L0 đã đọc một phần nhưng chưa có tài liệu hoàn chỉnh; T0/K0 chưa có phép đo. 0 job v25 gửi.
+
+Pause 2026-11-15T05:27:43.717827+00:00: PAUSED_BY_USER; T0 core nháp, chưa acceptance; không đổi mục nào thành DONE.

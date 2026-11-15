@@ -1,11 +1,12 @@
 {
   "account": "cementtttt",
-  "observed_utc": "2026-11-15T04:23:06.048633+00:00",
+  "observed_utc": "2026-11-15T05:25:26.849092+00:00",
   "quota": {
     "used_hours": 14.0812643175,
     "reserved_hours": 0.0,
     "available_hours": 15.9187356825
   },
+  "quota_reused_from_utc": "2026-11-15T04:23:06.048633+00:00",
   "kernels": [
     {
       "ref": "cementtttt/sc203-f0-bound-mount-checks",
@@ -159,13 +160,31 @@
     }
   ],
   "datasets": [],
-  "new_submissions": 0,
-  "scope_filter_correction": {
-    "utc": "2026-11-15T04:25:13.578953+00:00",
-    "excluded_counts": {
-      "datasets": 1,
-      "kernels": 0
+  "views": [
+    {
+      "kind": "kernels",
+      "group": "PROFILE",
+      "pages": 2,
+      "kept": 25,
+      "dropped_out_of_scope": 22
     },
-    "reason": "Chỉ giữ tên SC203/SonicMaster hoặc alias SpeedUp đã nhận diện; không mở nội dung mục ngoài phạm vi."
+    {
+      "kind": "datasets",
+      "group": "DATASET_SELECTION_GROUP_MY",
+      "pages": 2,
+      "kept": 0,
+      "dropped_out_of_scope": 16
+    }
+  ],
+  "new_submissions": 0,
+  "status": "COMPLETE_PROFILE_AND_MY_LISTINGS",
+  "shared_view_note": "COLLABORATION endpoint trả HTTP 500; PROFILE/MY được phân trang hết và giữ cả owner khác trong tám tài khoản (shared). Không mở resource ngoài SC203.",
+  "kernels_coverage": {
+    "owned": 25,
+    "shared_group_owner": 0
+  },
+  "datasets_coverage": {
+    "owned": 0,
+    "shared_group_owner": 0
   }
 }

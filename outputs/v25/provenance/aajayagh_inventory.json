@@ -1,11 +1,12 @@
 {
   "account": "aajayagh",
-  "observed_utc": "2026-11-15T04:23:05.421089+00:00",
+  "observed_utc": "2026-11-15T05:25:26.832797+00:00",
   "quota": {
     "used_hours": 0.0,
     "reserved_hours": 0.0,
     "available_hours": 30.0
   },
+  "quota_reused_from_utc": "2026-11-15T04:23:05.421089+00:00",
   "kernels": [
     {
       "ref": "aajayagh/sc203-v20-visqol-setup-1-localefix-20261110",
@@ -1048,13 +1049,31 @@
       "version": 1
     }
   ],
-  "new_submissions": 0,
-  "scope_filter_correction": {
-    "utc": "2026-11-15T04:25:13.578953+00:00",
-    "excluded_counts": {
-      "datasets": 0,
-      "kernels": 0
+  "views": [
+    {
+      "kind": "kernels",
+      "group": "PROFILE",
+      "pages": 3,
+      "kept": 159,
+      "dropped_out_of_scope": 4
     },
-    "reason": "Chỉ giữ tên SC203/SonicMaster hoặc alias SpeedUp đã nhận diện; không mở nội dung mục ngoài phạm vi."
+    {
+      "kind": "datasets",
+      "group": "DATASET_SELECTION_GROUP_MY",
+      "pages": 2,
+      "kept": 14,
+      "dropped_out_of_scope": 0
+    }
+  ],
+  "new_submissions": 0,
+  "status": "COMPLETE_PROFILE_AND_MY_LISTINGS",
+  "shared_view_note": "COLLABORATION endpoint trả HTTP 500; PROFILE/MY được phân trang hết và giữ cả owner khác trong tám tài khoản (shared). Không mở resource ngoài SC203.",
+  "kernels_coverage": {
+    "owned": 159,
+    "shared_group_owner": 0
+  },
+  "datasets_coverage": {
+    "owned": 14,
+    "shared_group_owner": 0
   }
 }

@@ -1,11 +1,12 @@
 {
   "account": "tietietie",
-  "observed_utc": "2026-11-15T04:23:06.059093+00:00",
+  "observed_utc": "2026-11-15T05:25:26.838671+00:00",
   "quota": {
     "used_hours": 12.360171154444444,
     "reserved_hours": 0.0,
     "available_hours": 17.639828845555556
   },
+  "quota_reused_from_utc": "2026-11-15T04:23:06.059093+00:00",
   "kernels": [
     {
       "ref": "tietietie/triplet-chunk",
@@ -430,13 +431,31 @@
       "version": 1
     }
   ],
-  "new_submissions": 0,
-  "scope_filter_correction": {
-    "utc": "2026-11-15T04:25:13.578953+00:00",
-    "excluded_counts": {
-      "datasets": 0,
-      "kernels": 0
+  "views": [
+    {
+      "kind": "kernels",
+      "group": "PROFILE",
+      "pages": 2,
+      "kept": 66,
+      "dropped_out_of_scope": 8
     },
-    "reason": "Chỉ giữ tên SC203/SonicMaster hoặc alias SpeedUp đã nhận diện; không mở nội dung mục ngoài phạm vi."
+    {
+      "kind": "datasets",
+      "group": "DATASET_SELECTION_GROUP_MY",
+      "pages": 2,
+      "kept": 4,
+      "dropped_out_of_scope": 5
+    }
+  ],
+  "new_submissions": 0,
+  "status": "COMPLETE_PROFILE_AND_MY_LISTINGS",
+  "shared_view_note": "COLLABORATION endpoint trả HTTP 500; PROFILE/MY được phân trang hết và giữ cả owner khác trong tám tài khoản (shared). Không mở resource ngoài SC203.",
+  "kernels_coverage": {
+    "owned": 66,
+    "shared_group_owner": 0
+  },
+  "datasets_coverage": {
+    "owned": 4,
+    "shared_group_owner": 0
   }
 }
