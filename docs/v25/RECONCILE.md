@@ -13,12 +13,12 @@
 | L0.5 | DONE | L0_QUIZ.md: 12 questions, code/paper evidence |
 | L0.6 | DONE | IDEA_BANK.md; 12 rows, no method run or novelty claim |
 | T0 | IN PROGRESS | ENGINE_CHECK.md: parity 32/32 PASS; 200 items/mode throughput; precision scoring pending |
-| T1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| T2 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| T3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| T1 | IN PROGRESS | learn/T1.md; code + tests có, chờ Kaggle synthetic validation |
+| T2 | IN PROGRESS | learn/T2.md; code + tests có, chờ Kaggle synthetic validation |
+| T3 | IN PROGRESS | learn/T3.md; code + tests có, chờ Kaggle synthetic validation |
 | T4 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| T6 | IN PROGRESS | learn/T6.md; stems CLI + 5 job PREPARED, 1000 sources; tests chạy trên Kaggle |
+| T6 | IN PROGRESS | learn/T6.md; stems CLI + 5 job SUBMITTED/private verified, 1000 sources; tests chạy trên Kaggle |
 | T7 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T8 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | K0 | IN PROGRESS | K0_PROVENANCE.md; tách ba bộ đã biết, chưa có waveform fingerprint/Table 1 link |
