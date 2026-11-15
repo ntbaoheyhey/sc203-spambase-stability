@@ -25,7 +25,7 @@ Machine assets COMPLETE24files/3wheels; owner machine-wheels PRIVATE_VERIFIED.
 Machine listening learn18sources/protocol locked; pilot implementation draft; chưa ear validated.
 Fix duplicate identical wheel mounts trước pilot; T5assets là dependency.
 Expanded battery/W2 chưa chạy; cần machine pilot/fullTRAIN gates và independent agreement.
-T8 CPUreference COMPLETE50=48reuse+2new; đang collect; batchCPU cap7200s tiếp theo.
+T8 CPUreference COMPLETE50=48reuse+2new,169.686sCPU;2rows imported; batchCPU cap7200s package complete.
 T8 effort≤1h từ~14:41Z; pinned evaluator mặc định; GPU parity NOT ADOPTED.
 Tiếp: commit W1→r4 còn lại→T5assets/machine pilot→Aprojection/sweep→K1report.
 Sau đó battery/W2–W5/R1–R3; không train/tune restoration; DONE chỉ khi R1–R3 pushed.
