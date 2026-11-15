@@ -40,3 +40,7 @@ Số đo resume: research-v5-panel 50,211,296 KiB; sonicmaster-kaggle 36,769,092
 ## Resume xác nhận 14:05 — 2026-11-15T07:05:05.264791+00:00
 
 `df -h /`: 114 GiB; 122569469952 bytes trống (>50 GB). `du -sk`: research-v5-panel 50,211,312 KiB; sonicmaster-kaggle 36,769,092 KiB; SpeedUp Downloads 49,720 KiB; run1400 folder 26,188 KiB; zip 14,248 KiB. Giữ phân loại KEEP / BACKUP-THEN-DELETE / NEVER nêu trên; xóa dữ liệu: 0. STOP là cờ điều khiển đã được người dùng cho phép gỡ, nguyên văn lưu trong BLOCKED.md. Chưa chứng minh tổng download cũ <60 GB: tiếp tục không tải audio/model về Mac.
+
+## Tiếp tục v25b — 2026-11-15T07:34:02.808017+00:00
+
+Đã kiểm `df -h /`: 113 GiB trống; 121217437696 bytes lúc ghi (>50 GB). `du -sh`: SC203 root 96 GiB; Downloads/SonicMaster_SkipChunk_Study 49 MiB. Giữ phân loại KEEP / BACKUP-THEN-DELETE / NEVER ở trên. Không xóa dữ liệu, không tải audio/model về Mac; tổng download cũ chưa chứng minh <60 GB. `git pull --ff-only`: Already up to date. Không STOP tại root/worktree. Inventory DONE được kế thừa; không chạy lại. Tìm file chỉ lấy tên đã thấy một đường dẫn ngoài SC203; không mở, loại khỏi phạm vi.

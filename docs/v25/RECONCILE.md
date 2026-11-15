@@ -12,7 +12,7 @@
 | L0.4 | IN PROGRESS | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | L0.5 | DONE | L0_QUIZ.md: 12 questions, code/paper evidence |
 | L0.6 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| T0 | IN PROGRESS | src/v25/engine/upstream_boost.py; provenance/speedup_local.json; chưa chạy kiểm định |
+| T0 | IN PROGRESS | ENGINE_CHECK.md; lquangnhtt/sc203-v25-t0-acceptance-r1 RUNNING; chưa thu số đo |
 | T1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T2 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
@@ -35,7 +35,7 @@
 
 Các mốc 14–22/11 trong REQUEST.md §6 ánh xạ đầy đủ vào bảng này. DONE của v24 WP0/WP1 và kết quả cũ được kế thừa, không tính lại.
 
-HARD_STOP_SCOPE đã resolved by user resume 2026-11-15; BLOCKED.md. L0 đã đọc một phần nhưng chưa có tài liệu hoàn chỉnh; T0/K0 chưa có phép đo. 0 job v25 gửi.
+HARD_STOP_SCOPE đã resolved by user resume 2026-11-15; BLOCKED.md. L0 đã đọc một phần nhưng chưa có tài liệu hoàn chỉnh; T0/K0 chưa có phép đo được thu; 1 job T0 đã gửi và RUNNING.
 
 Pause 2026-11-15T05:27:43.717827+00:00: PAUSED_BY_USER; T0 core nháp, chưa acceptance; không đổi mục nào thành DONE.
 
