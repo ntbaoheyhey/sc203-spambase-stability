@@ -27,6 +27,7 @@ Machine pilot chờT5assets; duplicate wheels xử lýtheoSHA; registry2542rows.
 Expanded battery/W2 chưa chạy; cần machine pilot/fullTRAIN gates và independent agreement.
 T8 CPUreference COMPLETE50=48reuse+2new,169.686sCPU;2rows imported; batchCPU cap7200s SUBMITTED.
 T8 effort≤1h từ~14:41Z; pinned evaluator mặc định; GPU parity NOT ADOPTED.
-Tiếp: commit W1→r4 còn lại→T5assets/machine pilot→Aprojection/sweep→K1report.
+W3 learn/code hoàn chỉnh: pilot4sources×5arms+5independent repeats; chưa score; không nhãn.
+Tiếp: T5assets/machine pilot→Aprojection/sweep→K1report; W3CPU chạyđộc lập.
 Sau đó battery/W2–W5/R1–R3; không train/tune restoration; DONE chỉ khi R1–R3 pushed.
 run.py+manifest commit trước submit; collect commit≤30phút; path-specific git add.

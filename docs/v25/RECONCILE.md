@@ -27,7 +27,7 @@
 | W1 | DONE | sample192sources/12cells×16+16repeats COMPLETE, SHA fb708e2b…; audio EXACT job aajayagh r2 COMPLETE:192 bundles/576 registry rows; repeats scoring pending |
 | Machine listening | IN PROGRESS | learn18nguồn/protocol khóa;8calibrationfixturesPASS trênKaggle; chưa ear TRAIN validation, chưa W2 |
 | W2 | NOT STARTED | Nhãn tự động; phụ thuộc machine-listener/T5 validation và independent agreement |
-| W3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| W3 | IN PROGRESS | learn/W3.md; pinnedCPU pilot4sources×5arms+5independent repeats đã viết, chưa score |
 | W4 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | W5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | R1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
