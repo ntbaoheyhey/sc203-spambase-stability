@@ -13,7 +13,7 @@ def main(spec):
     import numpy as np
     import soundfile as sf
     started = time.perf_counter()
-    out = Path('k1-stage'); out.mkdir()
+    out = Path(spec.get('output_root','k1-stage')); out.mkdir()
     matches = [p for p in Path('/kaggle/input').rglob('train-stage/result.json')
                if sha(p) == spec['cohort']['clean_stage_sha256']]
     assert len(matches) == 1
@@ -60,8 +60,8 @@ def main(spec):
                    C_file=str((folder/'C.wav').relative_to(out)))
         rows.append(row)
         with (out/'per_item.jsonl').open('a') as f: f.write(json.dumps(row)+'\n')
-        print('K1_STAGED', item['id'], len(rows), flush=True)
-    result = dict(status='COMPLETE_K1_TRAIN_STAGING', rows=rows, n_items=len(rows),
+        print('TRAIN_INPUT_STAGED', item['id'], len(rows), flush=True)
+    result = dict(status=spec.get('result_status','COMPLETE_K1_TRAIN_STAGING'), rows=rows, n_items=len(rows),
         cohort_sha256=spec['cohort_sha256'], wall_s=time.perf_counter()-started, gpu_h=0,
         transferred_bytes=transferred, metric_calls=0, model_calls=0)
     (out/'result.json').write_text(json.dumps(result, indent=2)+'\n')

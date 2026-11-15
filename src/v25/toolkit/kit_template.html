@@ -75,8 +75,10 @@ DATA.items.forEach(function(item,index){
    const comment=field("Ghi chú","textarea",box);
    forms.push({slot:version.slot,rating:rating,errors:values,when:when,confidence:confidence,comment:comment});
   }
-  const details=node("details",undefined,box);node("summary","Spectrogram — xem sau đánh giá nghe",details);
-  const img=node("img",undefined,details);img.src=version.plot;img.alt="Mel-spectrogram "+version.slot;img.loading="lazy";
+  if(DATA.show_spectrograms){
+   const details=node("details",undefined,box);node("summary","Spectrogram — bản thử giao diện",details);
+   const img=node("img",undefined,details);img.src=version.plot;img.alt="Mel-spectrogram "+version.slot;img.loading="lazy";
+  }
  });
  const saved=answers[item.id];
  if(saved){

@@ -62,7 +62,8 @@ def build(spec,out,key_path):
     rng=random.Random(spec['seed'])
     out.mkdir(parents=True);(out/'audio').mkdir();(out/'plots').mkdir()
     public=dict(kit_id=spec['kit_id'],listener=spec['listener'],
-                dry_run=bool(spec.get('dry_run')),items=[])
+                dry_run=bool(spec.get('dry_run')),
+                show_spectrograms=bool(spec.get('dry_run')),items=[])
     private=dict(kit_id=spec['kit_id'],listener=spec['listener'],seed=spec['seed'],items=[])
     ids=[item['id'] for item in spec['items']]
     if len(ids)!=len(set(ids)):raise ValueError('Duplicate item IDs')
