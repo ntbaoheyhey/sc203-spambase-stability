@@ -2,6 +2,20 @@
 
 Mọi số mới phải dẫn artifact; tách **đã kiểm**, **kế thừa**, **giả định**. Điều kiện phiên theo `REQUEST_SESSION_v25i.md`; `REQUEST.md` vẫn là rulebook ở phần không bị thay thế. Chưa có WIN phương pháp.
 
+## 16/11 VN — Không chuyển bảo đảm của prior art sang surrogate chưa kiểm
+
+- **Học:** OPD phân rã theo các không gian con tạo bởi target/interference/noise có reference; M03 chỉ bỏ hướng edit S−V trong từng ô STFT. NoLACE đánh giá listening và ASR riêng, không coi một endpoint thay thế endpoint kia.
+- **Nguồn đã mở lại:** [OA2024 §III-B](https://arxiv.org/html/2404.14860), [NoLACE §4](https://arxiv.org/html/2309.14521); `scripts/v25/method_v25i_worker.py:28`.
+- **Hàm ý:** M03 không thừa hưởng bảo đảm loại artifact của OPD; trực giao với edit không có nghĩa giữ mọi thành phần clean hoặc giảm degradation. PQ/ViSQOL không chứng minh intelligibility/human preference.
+- **Quyết định:** giữ pilot/gates đã khóa; chỉ diễn giải projection như surrogate cần falsification. Chưa thêm module, thay constants hay đổi endpoint. Scale-up phải có corruption/transfer ablations trên nguồn mới.
+
+## 16/11 VN — Assets T5 hoàn tất; dụng cụ vẫn phải qua đủ controls
+
+- **Học:** đủ waveform và stems chỉ giải quyết provenance; AUC riêng không đủ adoption khi thiếu harmless/self/swap và independent agreement.
+- **Nguồn:** `outputs/v25/jobs/t5-assets-r2/collected/t5-assets/result.json`; `src/v25/toolkit/ear_validation.py`; `scripts/v25/t5_validation_worker.py`.
+- **Đã kiểm:**40 TRAIN sources C/Cv/stems,386,430532445s worker,0,21468362913611114 GPU-hours;5 collected hashes hợp lệ,40 registry rows mới (tổng3976). Không tải waveform/model về Mac.
+- **Quyết định:** dùng đầy đủ gate v25g cho E9, pilot4 cho E1, offline WORLD wheel có SHA. Không launch validation12h cho cả battery trước khi biết cost của phần ưu tiên; không gọi assets COMPLETE là detector PASS.
+
 ## 15/11/2026 — Khởi đầu: học phải làm thay đổi quyết định
 
 | Điều học được | Nguồn đã đọc | Hàm ý cho SC203 | Quyết định / ý tưởng |

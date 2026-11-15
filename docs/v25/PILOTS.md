@@ -33,3 +33,7 @@ Fixtures chạy Kaggle trước audio: source disjointness/TRAIN-only; identity/
 ## Trạng thái
 
 Thiết kế được khóa bởi commit chứa exact package/spec/split trước submit. Chưa có kết quả; manifest mỗi job là nguồn trạng thái chạy. Mọi thay đổi implementation trước submit có bản sao .qa/v25i_prepared_backups; không tính là scientific attempt. Full aggregate dùng method_v25i_stats.full_gate đã khóa cùng launch; chỉ package sau khi có result hashes, không đổi tiêu chí theo kết quả.
+
+## Sơ đồ giải thích thiết kế đã khóa
+
+`outputs/v25/figures/method_design.mmd` mô tả các đường dữ liệu của exact launch packages. C dev chỉ đi vào evaluator; M05 dùng C/Cv của16fit sources rồi freezeH trước dev. Sơ đồ không thêm module, đổi constants hoặc thay tiêu chí đã đăng ký. Đây là artifact thiết kế, không phải kết quả pilot.

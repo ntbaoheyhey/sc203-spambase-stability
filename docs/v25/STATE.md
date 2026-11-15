@@ -1,15 +1,15 @@
-# SC203 v25i — IN_PROGRESS, 2026-11-15T17:32:16.241884+00:00
-Chỉ worktree/branch research-v5-panel; không subagents; không STOP; trống113078980KiB;5legacy SHA nguyên.
-Mac chỉ edit/package/AST/metadata; compute/tests trênKaggle; EXACT FP32 và pinned CPU evaluator; T8 NOT ADOPTED.
-K1 synthesis đãpush:12nguồn/24clips/1200regions; H-aPASS,H-cmeanPASS khôngequivalence,H-b/dINCONCLUSIVE vìE9.
-A pilot COMPLETE116,wall2208,000600901s; projection COMPLETE/4testsPASS; registry3936rows.
-A full62×64 giữ nguyên;13gói commit536670af47; cap26,95291862361111quota-h gồm pilot/controls, dưới32.
-Handoff: dispatcher `scripts/v25/dispatch_a_sweep.py --watch` đang sống, exec session26177; đừng chạy bản thứhai (flock).
-A p00lquang/p01aaj QUEUED;11góiPREPARED tựsubmit khi slot<2/account; freshquota và exactcommit kiểm từnglaunch.
-T5assets/K1long cònQUEUED; dispatcher refresh status nhưng chỉcollect A: nếu sidejob terminal thì collect/import riêng.
-M02/M03/M05+blendp0/p1 RUNNING lúc17:31UTC; poll `poll_v25i.py --collect --methods-only` tránh ghiđè GPUmanifests.
-Method split16fit/24dev/10reserve TRAIN; chưa có fixture/result/WIN/KILL; cap16CPUwall-h trướcretry,≤10/method≤30total.
-Firstmethod COMPLETE→collect/hash/import→necessarygate+forecast; đủ5COMPLETE→frozenaggregate/frontier/FAD; khôngtunedev.
-A-score-pilot-r1 PREPARED trênlquang, chưasubmit; cross-ownerread chưaverified, routing sai đãsửa trướccompute tạifc0f433e36.
-E1/E9 chưavalidated; taxonomy/report21–22/11 córủiro; notebook/anatomy/12candidates/scale-up bảnđầu đãpush.
-Chưa kếtphiên: cần≥1methodWIN/KILL; khi có kếtquả cậpnhậtPILOTS/notebook/scale-up,commit/push≤30phút; tiếp tục ngay.
+# SC203 v25i — IN_PROGRESS, 2026-11-15T17:44:22.935979+00:00
+Chỉ worktree/branch research-v5-panel; không subagents; không STOP; 5legacy SHA giữ nguyên; disk>50GB.
+Mac chỉ edit/package/AST/metadata; compute/tests Kaggle; EXACT FP32+pinnedCPU evaluator; T8 NOT ADOPTED.
+K1 synthesis đãpush:12nguồn/24clips; H-aPASS,H-cmeanPASS khôngequivalence,H-b/dINCONCLUSIVE vìE9.
+A pilot COMPLETE116; projection COMPLETE4/4tests; full62×64/13packages, cap26,95291862361111quota-h gồm pilot/controls.
+Handoff: dispatcher scripts/v25/dispatch_a_sweep.py --watch còn sống (exec26177); không chạy bản thứhai.
+A p00lquang/p01aaj QUEUED,p03lquang RUNNING;10PREPARED tựsubmit theo slot≤2GPU/account+freshquota.
+Dispatcher collect/import A; K1long cònQUEUED, collect sidejob riêng khi terminal. T5assets-r2 COMPLETE40C/Cv/stems.
+T5assets5hashverified/40registryrows nhập; registry3976rows. Chưa có detectorAUC/adoption.
+M02/M03/M05+blendp0/p1 RUNNING17:44UTC; poll_v25i.py --collect --methods-only tránh ghiGPUmanifests.
+Method split16fit/24dev/10reserve TRAIN; chưa fixture/result/WIN/KILL; cap16CPUwall-h,trướcretry≤10/method≤30total.
+Firstmethod COMPLETE→collect/hash/import→necessarygate+forecast; đủ5→frozenaggregate/frontier/FAD; khôngtunedev.
+A-score-pilot-r1 PREPAREDlquang; ưu tiênCPUslotđầu. Cross-owner chưa verified, không chuyểnowner hoặcsharing.
+T5focusE9full40/E1pilot4 PREPARED, chưa chạy; đủ controls v25g, offlineWORLD, CPUcaps1h/2h; sauA-score theo slot.
+Chưa kếtphiên: cần≥1methodWIN/KILL và sweep launch; cậpnhậtPILOTS/notebook/scale-up từsốthật,commit/push≤30phút.

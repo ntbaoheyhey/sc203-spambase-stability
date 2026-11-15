@@ -90,3 +90,11 @@ Observation: W1 lưu16repeats trùngwaveform, nhưng copy score không kiểm de
 ## H-Aeval — kiểm đường chấm trước full Phase A
 
 Đăng ký16/11VN trước `a-score-pilot-r1`: pinned singleton CPU FP32, cùng support1.320.960frames vàFLOAT, identity theoSHA. Chấm4nguồn TRAIN của một configpilot, independent repeat itemđầu cho scalar/PQ/CLAP/ViSQOL. Falsifier: primarynonfinite, identity/binding mismatch hoặc repeatdifference>1e−6 (PQ>1e−4); khiđó khôngscale scoring. Không dùng outcomeđểđổi configs hoặc subset; không E1label khi chưa validated. Cap3600s CPU,0GPU quota; exact packagecommit trướcsubmit. Trạng tháiPREPARED, chưatest trênKaggle.
+
+## Đồng bộ trạng thái K1 và liên kết method — 16/11 VN
+
+Các dòng K1 REGISTERED phía trên giữ lịch sử thiết kế. Kết quả hiện tại: H-K1a PASS; H-K1c point-mean PASS nhưng CI không chứng minh equivalence; H-K1b/full H-K1d INCONCLUSIVE vì E9 chưa validated. Artifact `k1-short-synthesis-r1/collected/k1-synthesis` và `K1_SKIPCHUNK.md`. H-M02/H-M03/H-M05 đã khóa trước launch trong `PILOTS.md` và exact packages commit6631af7729; đây là liên kết bổ sung sau launch, không đăng ký hồi tố hay đổi tiêu chí.
+
+## H-T5focus — đủ controls cho E9/E1, trước launch
+
+Quan sát: assets40 đã COMPLETE, nhưng worker AUC cũ thiếuharmless/self/swap. Cơ chế: cepstrum target2040samples phản ứng echo; pYIN microvariation phản ứng WORLD F0 quantization/vibrato removal so original-F0 sham. Giữ score/injection đã khóa. Dự đoán/falsifier: E9 đủ40C/Cv, medium AUC≥0,85, selfFA≤10%, swapped canonical score consistency≥0,90 và đủ TRAIN harmless controls; bất kỳ gate thiếu/fail thì không adopt. E1 pilot4 SHA-ranked chỉ kiểm finite/coverage/runtime; không đủ40 nên bắt buộc không adopt kể cả AUC cao. Full E1 chỉ package sau đo timing, không thay sources/thresholds để cứu. E9 CPUcap3600s; E1pilot CPUcap7200s; không GPU/model/audio tải vềMac, khônghumanlistening. Chưalaunch/chưaresult.

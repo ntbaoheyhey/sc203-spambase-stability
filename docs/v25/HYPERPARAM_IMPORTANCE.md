@@ -1,6 +1,6 @@
 # Phase A — sweep đã khởi chạy, chưa có kết luận chất lượng
 
-Cập nhật16/11/2026 VN. Đã kiểm: pilot116 EXACT inferences COMPLETE; projection timing-only COMPLETE và4/4testsPASS trênKaggle. Giữ đủ62cấu hình×64nguồn. Hai shard đầu đãsubmit/private-verified vàQUEUED;11gói còn lại được dispatcher gửi tuần tự khi cóslot. Chưa có metric/importance hoặc verdict H-A1–7. Không dùng timing như bằng chứng chất lượng.
+Cập nhật16/11/2026 VN. Đã kiểm: pilot116 EXACT inferences COMPLETE; projection timing-only COMPLETE và4/4testsPASS trênKaggle. Giữ đủ62cấu hình×64nguồn. Ba shard đã submit/private-verified: p00lquang/p01aaj QUEUED, p03lquang RUNNING lúc17:44UTC;10gói còn lại được dispatcher gửi tuần tự khi cóslot. Chưa có metric/importance hoặc verdict H-A1–7. Không dùng timing như bằng chứng chất lượng.
 
 ## Dữ liệu và cấu hình đã khóa
 

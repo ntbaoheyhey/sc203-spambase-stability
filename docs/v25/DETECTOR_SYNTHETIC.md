@@ -42,3 +42,7 @@ Khóa40 nguồn train, tạo C/Cv FP32 và injections3strengths; triển khai E1
 Negatives E2–E10: cùng substrate qua −0.1dB +PCM16 roundtrip, không chỉ so identical. Controls thêm pure gain−3dB; E8 phải phản ứng, E3/E6/E7/E9/E10 dự kiến không. Không xem5 fixture unit tests mới là validation80 clips; hiện chưa chạy. Full validation sẽ giữ cả lỗi/null thay vì ép score0.
 
 Kết quả fixture mới: `sirvesta128/sc203-v25-t5-features-pilot-r1` COMPLETE,5/5 PASS,32.721564s workerCPU; half-amplitude/half-side6.0205999dB, identity/gain invariance, silence unavailable, vibrato-removal direction đều qua assertions. Kèm log/hash trong manifest. Music AUC vẫn chưa có. Assets-r1 fail trước model do bootstrap execv→mkdir lặp; R2 sửa đúng vị trí khởi tạo, cùng cohort40 và FP32.
+
+## Assets đã kiểm 16/11 VN
+
+`t5-assets-r2` COMPLETE:40TRAIN sources C/Cv/stems, common valid1320960frames, worker386,430532445s, GPU-hours0,21468362913611114. Năm metadata hashes hợp lệ;40registry rows nhập. Đây chưa là AUC hoặc adoption. Worker validation cũ thiếu đủ controls v25g; không launch bản đó để gán nhãn. E9 dùng đủ harmless/self/swap gate; E1 bắt đầu bằng4-source feasibility/coverage pilot.
