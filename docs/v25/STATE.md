@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T09:29:35.249202+00:00
+Cập nhật UTC: 2026-11-15T09:32:19.293024+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 T0: acceptance COMPLETE; scorer r2 đã gửi 08:18Z, đang kiểm trạng thái thật (không gửi lại).
@@ -23,5 +23,6 @@ R1/R2/R3; giả định 30 phút/người/ngày; kit chưa phát, chưa cần nh
 CSV sau này: /Users/bao/Documents/ChatGPT/sc203/labels_v24/v25/.
 Inventory: 8 PROFILE/MY + explicit shared attempts; COLLABORATION HTTP500, shared dataset owner counts 0.
 T1/T2/T3: DONE synthetic acceptance 15/15 tests; lag sai số 0; pinned identical Mel-SSIM=1; TOOLKIT.md.
-T7: helper nhập manifest đã dùng cho 800 run; fixture CPU t7-registry-r1 COMPLETE, đang collect.
+T7: helper nhập manifest đã dùng cho 800 run; fixture CPU t7-registry-r1 PASS; T7 DONE.
 K1: learn note + H-K1a–d đã viết trước test; chưa chọn cohort/chưa inference K1.
+T4: learn note + code/test/CLI đã viết; chưa chạy fixture, chưa phát kit thật.

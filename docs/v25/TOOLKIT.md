@@ -56,7 +56,7 @@ Kiểm ngày 15/11: job `sirvesta128/sc203-v25-toolkit-synthetic-r1` COMPLETE, 1
 9. `--gain-match` scale S least-squares trên support giao nhau.
 10. Export aligned copies FLOAT; raw metric vẫn phải báo song song.
 
-## T7 — registry (đang kiểm fixture Kaggle)
+## T7 — registry (PASS)
 
 1. CLI: `PYTHONPATH=src/v25/engine:src/v25/toolkit python src/v25/toolkit/registry.py <manifest.json>`.
 2. `--registry outputs/v25/RUN_REGISTRY.csv` chọn file duy nhất toàn v25.
@@ -68,3 +68,5 @@ Kiểm ngày 15/11: job `sirvesta128/sc203-v25-toolkit-synthetic-r1` COMPLETE, 1
 8. ID trùng nội dung giữ nguyên; ID trùng khác nội dung báo lỗi trước ghi.
 9. CSV parser giữ JSON/dấu phẩy/newline, lock + fsync bảo vệ append.
 10. Job `t7-registry-r1` kiểm retry/conflict/tamper trên Kaggle; chưa backfill giá trị chưa biết.
+
+T7: `t7-registry-r1` COMPLETE, retry/conflict/tamper fixture PASS (0.264674 s), registry nhập 800 rows T6. Không tính đây là inference/scoring run.

@@ -16,10 +16,10 @@
 | T1 | DONE | learn/T1.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T2 | DONE | learn/T2.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T3 | DONE | learn/T3.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
-| T4 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| T4 | IN PROGRESS | learn/T4.md; offline kit generator + tests written; Kaggle/browser validation pending |
 | T5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T6 | IN PROGRESS | T6_VOCAL_LABELS.md; 800/1000 test sources collected; one job queued; train pending |
-| T7 | IN PROGRESS | learn/T7.md; registry helper + CLI; 800 rows imported; fixture Kaggle PREPARED |
+| T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
 | T8 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | K0 | IN PROGRESS | K0_PROVENANCE.md; tách ba bộ đã biết, chưa có waveform fingerprint/Table 1 link |
 | K1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
