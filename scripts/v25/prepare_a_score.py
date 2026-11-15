@@ -34,6 +34,8 @@ def main():
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     source, parent, result = verified(args.inference_job, 'a-inference/result.json')
     account = args.account or parent['account']; assert account in {'lquangnhtt', 'aajayagh'}
+    if account != parent['account']:
+        raise ValueError('Cross-owner scoring requires a verified access receipt before packaging')
     stage_job = 'a-stage-r1' if account == 'lquangnhtt' else 'a-stage-aajayagh-r4'
     stage_path, stage_manifest, stage = verified(stage_job, 'a-stage/result.json')
     assert stage['cohort_sha256'] == result['cohort_sha256'] and stage['n_items'] == 64
