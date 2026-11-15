@@ -1,13 +1,14 @@
 # Trạng thái SonicMaster v24
 Cập nhật UTC: 2026-11-14T05:32:29.110381+00:00
-Trạng thái: IN_PROGRESS
-WP hiện tại: WP0/WP1 DONE; WP2 chuẩn bị HTDemucs.
+Trạng thái: SUPERSEDED_BY_V25
+Chuyển tiếp ngày 15/11/2026 từ commit 1ba560736d sang docs/v25/STATE.md.
+WP hiện tại: WP0/WP1 DONE; WP2 chuyển sang v25 T6/W2, không làm lại tìm dataset/rule.
 Đã kiểm: không có STOP; pause 2026-11-12 đã archive commit 711ee3037d.
 Đã kiểm: git pull --ff-only origin research-v5-panel báo up-to-date 14/11.
 Đã kiểm: disk ban đầu 272516022272 bytes trống; worktree + obsolete + Downloads ~51.6 GB.
 Download mới: chỉ metadata trên Mac; audio/weights và compute trên Kaggle.
-Tiếp theo: gom metadata 1000 clean nguồn test; khóa rule WP2, đọc quota rồi gửi HTDemucs.
-Job v24 đang chạy: chưa có.
+Đã chuẩn bị: metadata 1000 clean/7000 items; rule docs/v24/VOCAL_LABELS.md đã khóa.
+5 manifest vocals-* đều PREPARED, start_utc=null, attempts=[]; không có job v24 đã gửi được ghi nhận.
 Job cũ: cementtttt/sc203-f0-bound-mount-checks.
 Job cũ: sirvesta128/sc203-v23-fixed-o13.
 Job cũ: sirvesta128/sc203-v20-dft-f0-gate-v23-20261110.
