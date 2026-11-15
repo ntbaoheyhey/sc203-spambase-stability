@@ -89,7 +89,9 @@ def main():
                     # Per-stem cache records stay remote; per_source.jsonl has their hashes.
                     if 'stems' in rel.parts:
                         continue
-                    if rel.suffix not in ['.json','.jsonl','.csv','.txt','.log'] or rel.parts[0] not in manifest.get('collect_roots',['t0','offline-bootstrap','runtime-lock.json','t0-unit-tests.log']):
+                    allowed_suffix=rel.suffix in ['.json','.jsonl','.csv','.txt','.log']
+                    allowed_extra=rel.as_posix() in manifest.get('collect_extra_paths',[]) and rel.suffix=='.png'
+                    if not (allowed_suffix or allowed_extra) or rel.parts[0] not in manifest.get('collect_roots',['t0','offline-bootstrap','runtime-lock.json','t0-unit-tests.log']):
                         continue
                     response = requests.get(entry.url,timeout=60); response.raise_for_status()
                     assert len(response.content) < 5_000_000
