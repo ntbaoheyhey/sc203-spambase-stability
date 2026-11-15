@@ -72,3 +72,5 @@ Kết quả H-K0r (15/11): PASS20/20items,40/40regions EXACT>.999; OFFICIAL20/40
 H-Aidentity r1: code failure trước roundtrip vì /kaggle/temp không tồn tại; chưa có verdict. R2 giữ nguyên fixture/threshold, dùng thư mục output đã tạo.
 
 H-Aidentity r2: PASS4/4roundtrips PCM exact,0/4WAVbyte exact; chỉ PEAK timestamp đổi;128canonical PCM hashes được khóa cho64nguồn. Chưa suy mọi owner copy khớp: từng file vẫn phải qua PCM exact gate ở stage r2.
+
+H-W1sample (trước CPU job): metadata test/T6 đủ để khóa192sources,12cells×16, không ambiguous và1variant/source;16repeats=8vocal+8no_vocal. Bác bỏ điều kiện cân bằng nếu matching còn slot thiếu; áp dụng đúng fallback đã định và ghi target/actual cell, không chọn theo output. CPU-only selection,0audio/metric/model calls; không phải kết luận chất lượng.

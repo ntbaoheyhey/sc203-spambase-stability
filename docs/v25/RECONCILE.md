@@ -24,7 +24,7 @@
 | K0 | DONE | K0_PROVENANCE.md: 20/20items,40/40regions EXACT>.999; 5600headers/scorer hashes; Table1/listened set UNRESOLVED theo closure v25d |
 | K1 | IN PROGRESS | learn/K1.md + H-K1a–d; k1_train12.json khóa12nguồn/24items; stage COMPLETE/hash;inference4arms QUEUED;scoring/kit code đã viết;metadata23500train xác nhận0source có90s |
 | A | IN PROGRESS | learn/A.md;H-A1–7;cohort64 khóa32/32 cân bằng5groups;CPU stage64 COMPLETE/hash;owner-local staging để chia8accounts;pilot4×29 chưa chạy;sweep chưa chạy |
-| W1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
+| W1 | IN PROGRESS | learn/W1.md; H-W1sample; CPU sample job chuẩn bị; chưa có sample192 hay audio mới |
 | W2 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | W3 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | W4 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |

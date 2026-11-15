@@ -23,12 +23,18 @@
   },
   "script_sha256": "b919f573cb9911d33341b49fd3869a1a1bd89d1a980a88d51f7b7b27ba195468",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-15T12:36:01.933186+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "SUBMISSION_REJECTED",
+  "failure_cause": {
+    "error": "",
+    "invalid_kernels": [
+      "vientaifjs/sc203-v25-a-stage-vientaifjs-r1"
+    ],
+    "invalid_datasets": []
+  },
   "timeout_s": 3600,
   "attempt": 2,
   "created_utc": "2026-11-15T12:35:15.170369+00:00",
@@ -43,5 +49,9 @@
     "a-stage/network-events.jsonl",
     "k0-stage/result.json"
   ],
-  "retry_of": "vientaifjs/sc203-v25-a-stage-vientaifjs-r1"
+  "retry_of": "vientaifjs/sc203-v25-a-stage-vientaifjs-r1",
+  "version": 1,
+  "kernel_id": 145193714,
+  "failure_class": "platform",
+  "failure_detail": "Kaggle does not accept failed r1 kernel as input; no code executed."
 }

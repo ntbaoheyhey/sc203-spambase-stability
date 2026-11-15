@@ -13,7 +13,7 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['stage','pilot']);parser.add_argument('account',choices=ACCOUNTS)
     parser.add_argument('--attempt',type=int,default=1,choices=[1,2,3])
-    parser.add_argument('--stage-job');parser.add_argument('--runtime-job')
+    parser.add_argument('--stage-job');parser.add_argument('--runtime-job');parser.add_argument('--reuse-runtime-job')
     args=parser.parse_args();account=args.account
     cohort=Path('outputs/v25/cohorts/a_train64.json');matrix=Path('outputs/v25/cohorts/a_configs_requested.json')
     parent=Path('outputs/v25/jobs/a-stage-r1/collected/a-stage/result.json');staged=json.loads(parent.read_text())
@@ -45,13 +45,15 @@ def main():
         if args.attempt>1:
             prior=Path('outputs/v25/jobs')/f'a-stage-{account}-r{args.attempt-1}'
             pm=json.loads((prior/'manifest.json').read_text())
-            assert pm['status'] in ['ERROR','CANCELLED']
-            metadata['kernel_sources']=[pm['kernel_ref']]
-            runtime=prior/'collected/k0-stage/result.json'
-            if runtime.exists():
-                assert any(x['path']==str(runtime) and x['sha256']==sha(runtime) for x in pm['outputs'])
-                assert json.loads(runtime.read_text())['status']=='COMPLETE_K0_STAGING'
-                spec['reuse_runtime_sha256']=sha(runtime)
+            assert pm['status'] in ['ERROR','CANCELLED','SUBMISSION_REJECTED']
+        if args.reuse_runtime_job:
+            runtime=Path('outputs/v25/jobs')/args.reuse_runtime_job/'collected/k0-stage/result.json'
+            rm=json.loads(runtime.parents[2].joinpath('manifest.json').read_text())
+            assert rm['status']=='COMPLETE' and rm['account']==account
+            assert any(x['path']==str(runtime) and x['sha256']==sha(runtime) for x in rm['outputs'])
+            assert json.loads(runtime.read_text())['status']=='COMPLETE_K0_STAGING'
+            metadata['kernel_sources']=[rm['kernel_ref']]
+            spec['reuse_runtime_sha256']=sha(runtime)
         action="from a_stage_worker import main; main(b['spec'])"
         output='a-stage';roots=['a-stage','k0-stage'];timeout=3600
     else:

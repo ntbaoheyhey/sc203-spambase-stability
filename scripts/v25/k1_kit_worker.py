@@ -17,7 +17,7 @@ def main(spec):
     assert len(gen)==len(stage)==1
     generated=json.loads(gen[0].read_text());staged=json.loads(stage[0].read_text())
     exports={r['item_id']:r for r in generated['rows']};items=[];hashes=[]
-    scratch=Path('/kaggle/temp/k1-kit-audio');scratch.mkdir()
+    scratch=out/'scratch-audio';scratch.mkdir()
     for item in staged['rows']:
         files={}
         for arm in ['C','X','S_on','S_off','S_fix']:

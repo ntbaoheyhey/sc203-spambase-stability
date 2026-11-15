@@ -23,12 +23,18 @@
   },
   "script_sha256": "8d9ee53bb1241f5f50b510ce7d4d71eab67d24af9e1c8db1ab7de707695ffc3e",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-15T12:36:01.040722+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "SUBMISSION_REJECTED",
+  "failure_cause": {
+    "error": "",
+    "invalid_kernels": [
+      "mnhcutephoomaique/sc203-v25-a-stage-mnhcutephoomaique-r1"
+    ],
+    "invalid_datasets": []
+  },
   "timeout_s": 3600,
   "attempt": 2,
   "created_utc": "2026-11-15T12:35:15.115238+00:00",
@@ -43,5 +49,9 @@
     "a-stage/network-events.jsonl",
     "k0-stage/result.json"
   ],
-  "retry_of": "mnhcutephoomaique/sc203-v25-a-stage-mnhcutephoomaique-r1"
+  "retry_of": "mnhcutephoomaique/sc203-v25-a-stage-mnhcutephoomaique-r1",
+  "version": 1,
+  "kernel_id": 145193713,
+  "failure_class": "platform",
+  "failure_detail": "Kaggle does not accept failed r1 kernel as input; no code executed."
 }
