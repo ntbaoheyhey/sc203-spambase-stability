@@ -26,6 +26,6 @@ T1/T2/T3: DONE synthetic acceptance 15/15 tests; lag sai số 0; pinned identica
 T7: helper nhập manifest đã dùng cho 1000 run; fixture CPU t7-registry-r1 PASS; T7 DONE.
 K1: learn + H-K1a–d; candidate pool 200 train mới đã khóa, excluded 2943; chưa có vocal cohort cuối.
 T4: Python2/2 PASS; v25c cho phép r4 với pip-env fix; nếu thất bại chỉ manual R1, không r5.
-K0: 5600/5600 headers/hash PASS, đều 1320960 frames PCM16; khóa20 items/20 sources + H-K0r, nối13kernel/input metadata, chưa regen; Table1/~100 nghe chưa nối.
-Train staging r3 COMPLETE:200 kiểm,198 eligible/2 loại header; T6 train198 và T4r4 đã đóng gói, chưa gửi.
+K0:5600 header/hash PASS;20item khóa;4CPU staging đóng gói; scorer discovery đang nối run7000; chưa regen/Table1.
+Train staging r3 COMPLETE:198/200 eligible; T6 train198 và T4r4 RUNNING/private; không cần fallback.
 T5: r2 COMPLETE7/7unit PASS; Hann slope8.0samples/s; E9 CLI peak2040; full40C/40Cv và E1–E8 pending.
