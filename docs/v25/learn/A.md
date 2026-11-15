@@ -52,3 +52,5 @@ H-A2 cần V/Cv của chính64 nguồn A. Đã đọc nhánh VAE-only trong W1 w
 Đã kiểm a-projection-tests-r1 trên Kaggle:4/4fixtures PASS,0failures/errors,0,116672317s CPU,0model/audio calls và0quality numbers read. Đây chỉ là kiểm allocation/budget logic, không có real-pilot projection hoặc quyết định subset. Ba metadata hashes đã kiểm; một registry row nhập.
 
 16/11 VN: A pilot COMPLETE116inferences, worker wall2208,000600901s, GPU-hours1,2266670005. Bảy metadata files SHA verified;116registry rows nhập. Account quota delta3,8362519569444444h là cận bảo thủ, không phải thời gian riêng của pilot. Đóng gói a-projection-r1 từ timing và quota mới; không đọc quality.
+
+2026-11-15T17:19:29.501788+00:00: projectionCPU COMPLETE trênaaj,4/4testsPASS; giữ62configs×64sources, không giảm subset. Tổngcap26,95291862361111quota-h gồm pilotcharge3,8362519569444444h vàsweep/controls23,116666666666667h; aaj15,233333333333333h,lquang7,883333333333334h. Đónggói12sweep shards+1codeccontrol, runtime/inputs pinhash; toàn bộprojection0qualitynumbers. Launch theo≤2queued/runningGPU/account; không tạo duplicate khi slotđầy.

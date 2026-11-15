@@ -5,9 +5,9 @@ K1/docs đãpush1559cdb893; pilot packages6631af7729; checkpoint96c8162d4a remot
 EXACT FP32; pinned CPU FP32; T8 NOT ADOPTED; official test description-only.
 K1 COMPLETE12sources/24clips/1200regions;3/3fixtures; H-aPASS,H-cmeanPASS khôngequivalence,H-b/dINCONCLUSIVE.
 K1 tail S_off−S_on PQ−.293108[−.468914,−.140247],ViSQOL−.165989[−.226885,−.112715].
-A pilot COMPLETE116; wall2208,000600901s; metadataSHAverified; registry3935rows.
-Handoff≤15dòng: a-projection-r1 PREPARED trênaaj; lquangCPU5capacity rejection trướccompute đãlog; commit rồi submit.
-Projection COMPLETE→collect/import→prepare_a_sweep→commit toàn allocation→launch tuần tự với freshquota/≤2GPUactive/account.
+A pilot COMPLETE116; wall2208,000600901s; metadataSHAverified; projection timing-only0quality reads.
+Handoff≤15dòng: a-projection-r1 COMPLETE/4testsPASS;13sweep/control packagesPREPARED; commit rồi launch theo slot.
+62×64 không giảm; totalcap26,95291862361111quota-h gồm pilot, aaj15,2333/lquang7,8833sweep; registry3936rows.
 A62configs/budget32quota-h gồm pilot; chỉaaj/lquang đủ64inputs;6owner drop sau fixedretry, khôngretry.
 T5assets/K1long QUEUED; broadlquangauditHTTP429 đãdừng; chỉboundedknown-job polls.
 M02/M03/M05 vàblendp0/p1 RUNNING;16fit/24dev/10reserve TRAIN đãkhóa; chưaWIN/KILL/fixture result.

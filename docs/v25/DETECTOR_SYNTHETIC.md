@@ -1,6 +1,6 @@
 # T5 — kiểm định detector bằng artifact đã biết
 
-Trạng thái: **IN PROGRESS**. E9/E10 qua unit pilot; chưa detector nào được chấp nhận cho human validation. Chưa có ROC-AUC40C+40Cv, chưa có threshold fire. E1–E8 chưa triển khai.
+Trạng thái: **IN PROGRESS**. E9/E10 qua unit pilot; chưa detector nào được chấp nhận để gán nhãn. Chưa có ROC-AUC40C+40Cv hoặc threshold fire. E1–E8 đã có implementation/fixtures; chưa validation trên nhạc.
 
 ## Pilot E9/E10 trên Kaggle CPU
 
@@ -20,11 +20,11 @@ Bằng chứng: `outputs/v25/jobs/t5-seam-pilot-r2/collected/t5-seam/{result.jso
 
 ## Phần còn thiếu trước DONE
 
-Khóa40 nguồn train, tạo C/Cv FP32 và injections3strengths; triển khai E1–E8, sham/control và coverage; báo AUC theo detector×strength×C/Cv với bootstrap nguồn. Medium AUC≥.85 mới chuyển sang kiểm người nghe; human AUC≥.75 là cổng riêng. Không suy AUC hoặc hiệu lực perceptual từ7unit tests.
+Khóa40 nguồn train, tạo C/Cv FP32 và injections3strengths; triển khai E1–E8, sham/control và coverage; báo AUC theo detector×strength×C/Cv với bootstrap nguồn. Theo v25i/v25g: medium AUC≥.85 mới chuyển sang independent-detector agreement; không có human listening trong phiên. Không suy AUC hoặc hiệu lực perceptual từ7unit tests.
 
 ## Thiết kế khóa trước full validation (15/11)
 
-40 nguồn vocal train mới, không trùng K1, SHA cohort387dac02; C và Cv cùng nguồn. Điều kiện E1/E2 đo trên vocal/drum estimates có hash; validation dùng stem đã biết của injection, còn ảnh hưởng tách nguồn trên nhạc lỗi thật sẽ cần human validation. Không ngoại suy AUC sang no-vocal. Primary score luôn so C, kể cả Cv; giữ baseline Cv−C, không trừ để che codec deficit. ROC có40 source pairs/substrate/strength nếu đủ coverage, bootstrap theo source (seed20261115,2000 draws). Không thay nguồn/đổi dấu score sau kết quả. Medium gate≥.85 trên cả C/Cv; báo số missing thật. Cross-artifact audit giữ scores E3–E10 ở medium; E1/E2 cần đúng stem nên không giả định đầy đủ ma trận10×10.
+40 nguồn vocal train mới, không trùng K1, SHA cohort387dac02; C và Cv cùng nguồn. Điều kiện E1/E2 đo trên vocal/drum estimates có hash; validation dùng stem đã biết của injection, còn ảnh hưởng tách nguồn trên nhạc lỗi thật cần independent validation; human study chỉ là future work. Không ngoại suy AUC sang no-vocal. Primary score luôn so C, kể cả Cv; giữ baseline Cv−C, không trừ để che codec deficit. ROC có40 source pairs/substrate/strength nếu đủ coverage, bootstrap theo source (seed20261115,2000 draws). Không thay nguồn/đổi dấu score sau kết quả. Medium gate≥.85 trên cả C/Cv; báo số missing thật. Cross-artifact audit giữ scores E3–E10 ở medium; E1/E2 cần đúng stem nên không giả định đầy đủ ma trận10×10.
 
 | Detector | Score chính tăng theo artifact | Low / medium / high injection |
 |---|---|---|

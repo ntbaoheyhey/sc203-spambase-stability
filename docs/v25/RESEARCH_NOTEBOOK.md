@@ -59,3 +59,10 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 - **Nguồn:** `outputs/v25/jobs/a-pilot-lquangnhtt-r1/collected/a-inference/result.json` và manifest; `a_projection_worker.py`.
 - **Hàm ý:** dùng timing116inferences và quota mới cho kế hoạch; giữ delta3,8362519569444444h như cận bảo thủ thay vì gán riêng cho A.
 - **Quyết định:** commit kết quả/hash/116registry rows cùng package projection CPU; chưa launch sweep khi projection chưa COMPLETE. Methods/comparators vẫn RUNNING; chưa verdict.
+
+## 2026-11-15T17:19:29.501788+00:00 — Quyết định sweep từ timing
+
+- **Học:** full62×64 vừa ngân sách khi chia nhỏ job theo timing thật; không cần giảm mẫu.
+- **Nguồn:** `outputs/v25/jobs/a-projection-r1/collected/a-projection/result.json`, `projection-tests.log` (4/4PASS).
+- **Hàm ý:** giữ power/cohort đều acrossconfigs; cap26,95291862361111h đãgồm pilotcharge bảo thủ vàV/Cv controls. Quota snapshot không đảm bảo slot.
+- **Quyết định:** khóa13packages rồi launch theo slot;62configs,64sources,0qualitynumbers dùng choallocation. Chưa có importance/quality verdict.
