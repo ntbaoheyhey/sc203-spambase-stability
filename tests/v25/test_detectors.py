@@ -55,7 +55,7 @@ class DetectorFixtures(unittest.TestCase):
         y=signal.resample_poly(x,1001,1000,axis=0)
         r=drift_features(y,x,self.sr)
         for m in ['xcorr','gcc_phat']:
-            self.assertAlmostEqual(r['summary'][m]['slope_samples_per_s'],self.sr/1001,delta=.6)
+            self.assertAlmostEqual(r['summary'][m]['slope_samples_per_s'],self.sr/1001,delta=.6,msg=m)
             self.assertEqual(r['summary'][m]['bound_hits'],0)
 
     def test_valid_support_and_invalid_inputs(self):

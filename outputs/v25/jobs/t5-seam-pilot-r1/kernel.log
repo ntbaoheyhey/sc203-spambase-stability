@@ -1,0 +1,37 @@
+[{"stream_name":"stdout","time":68.653954065,"data":"{\"status\": \"PASS_OFFLINE_PINNED_BOOTSTRAP\", \"metric_calls\": 0, \"model_calls\": 0}\n"}
+,{"stream_name":"stdout","time":68.654010703,"data":"test_constant_delay_not_drift (test_detectors.DetectorFixtures.test_constant_delay_not_drift) ... ok\n"}
+,{"stream_name":"stdout","time":68.65401823,"data":"test_echo_localizes_46ms_at_three_strengths (test_detectors.DetectorFixtures.test_echo_localizes_46ms_at_three_strengths) ... ok\n"}
+,{"stream_name":"stdout","time":68.654022547,"data":"test_gain_only_is_not_comb (test_detectors.DetectorFixtures.test_gain_only_is_not_comb) ... ok\n"}
+,{"stream_name":"stdout","time":68.654026503,"data":"test_opposite_stereo_channels_do_not_cancel (test_detectors.DetectorFixtures.test_opposite_stereo_channels_do_not_cancel) ... ok\n"}
+,{"stream_name":"stdout","time":68.654030544,"data":"test_resample_drift_has_known_slope (test_detectors.DetectorFixtures.test_resample_drift_has_known_slope) ... FAIL\n"}
+,{"stream_name":"stdout","time":68.654034508,"data":"test_silence_is_unavailable (test_detectors.DetectorFixtures.test_silence_is_unavailable) ... ok\n"}
+,{"stream_name":"stdout","time":68.654038403,"data":"test_valid_support_and_invalid_inputs (test_detectors.DetectorFixtures.test_valid_support_and_invalid_inputs) ... ok\n"}
+,{"stream_name":"stdout","time":68.654042291,"data":"\n"}
+,{"stream_name":"stdout","time":68.654044692,"data":"======================================================================\n"}
+,{"stream_name":"stdout","time":68.654047102,"data":"FAIL: test_resample_drift_has_known_slope (test_detectors.DetectorFixtures.test_resample_drift_has_known_slope)\n"}
+,{"stream_name":"stdout","time":68.654049581,"data":"----------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":68.654052022,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":68.654054507,"data":"  File \"/kaggle/working/test_detectors.py\", line 58, in test_resample_drift_has_known_slope\n"}
+,{"stream_name":"stdout","time":68.65405708,"data":"    self.assertAlmostEqual(r['summary'][m]['slope_samples_per_s'],self.sr/1001,delta=.6)\n"}
+,{"stream_name":"stdout","time":68.654059543,"data":"    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":68.654062238,"data":"AssertionError: 5.485714285714286 != 7.992007992007992 within 0.6 delta (2.5062937062937065 difference)\n"}
+,{"stream_name":"stdout","time":68.654064993,"data":"\n"}
+,{"stream_name":"stdout","time":68.654067241,"data":"----------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":68.6540697,"data":"Ran 7 tests in 0.284s\n"}
+,{"stream_name":"stdout","time":68.654072065,"data":"\n"}
+,{"stream_name":"stdout","time":68.654074292,"data":"FAILED (failures=1)\n"}
+,{"stream_name":"stdout","time":68.654076866,"data":"\n"}
+,{"stream_name":"stderr","time":68.65460836,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":68.655022971,"data":"  File \"/kaggle/src/script.py\", line 11, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":68.655044189,"data":"    main(b['spec'])\n"}
+,{"stream_name":"stderr","time":68.655048924,"data":"    ~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":68.655052721,"data":"  File \"/kaggle/working/detector_pilot_worker.py\", line 25, in main\n"}
+,{"stream_name":"stderr","time":68.655056949,"data":"    raise RuntimeError('Detector unit fixture failed')\n"}
+,{"stream_name":"stderr","time":68.655060893,"data":"RuntimeError: Detector unit fixture failed\n"}
+,{"stream_name":"stderr","time":75.660418982,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":75.660480203,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":76.004043129,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":76.004077552,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":77.046108045,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":78.386153764,"data":"[NbConvertApp] Writing 289789 bytes to __results__.html\n"}
+]

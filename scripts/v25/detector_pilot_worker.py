@@ -16,6 +16,13 @@ def main(spec):
     started=time.perf_counter();out=Path('t5-seam');out.mkdir()
     for name,digest in spec['source_hashes'].items():
         assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==digest
+    import numpy as np
+    from scipy import signal
+    from detectors import drift_features
+    fixture=np.random.default_rng(20261115).normal(0,.05,(8000*6,2))
+    fixture=signal.sosfilt(signal.butter(4,1500,fs=8000,output='sos'),fixture,axis=0)
+    diagnostic=drift_features(signal.resample_poly(fixture,1001,1000,axis=0),fixture,8000)
+    (out/'drift-diagnostic.json').write_text(json.dumps(diagnostic,indent=2)+'\n')
     with (out/'unit-tests.log').open('w') as log:
         done=subprocess.run([sys.executable,'-m','unittest','test_detectors','-v'],stdout=log,stderr=log)
     print((out/'unit-tests.log').read_text(),flush=True)
@@ -23,7 +30,6 @@ def main(spec):
         (out/'result.json').write_text(json.dumps(dict(status='ERROR_DETECTOR_UNIT_TESTS',
             wall_s=time.perf_counter()-started,gpu_h=0))+'\n')
         raise RuntimeError('Detector unit fixture failed')
-    import numpy as np
     import soundfile as sf
     from runlog import FIELDS
     rng=np.random.default_rng(20261115);sr=44100
@@ -49,7 +55,7 @@ def main(spec):
         wall_s=elapsed,s_per_item=elapsed,gpu_h=0,backfilled=0)
     with (out/'RUN_REGISTRY.csv').open('w',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=FIELDS);writer.writeheader();writer.writerow(row)
-    result=dict(status='COMPLETE_DETECTOR_SEAM_UNIT_PILOT',unit_tests=7,
+    result=dict(status='COMPLETE_DETECTOR_SEAM_UNIT_PILOT',unit_tests=7,drift_summary=diagnostic['summary'],
         cli_echo_delay_samples=[r['peak_delay_samples'] for r in measured['E9']['windows']],
         cli_echo_target_excess=measured['E9']['summary']['target_excess'],
         source_hashes=spec['source_hashes'],packages={n:importlib.metadata.version(n)

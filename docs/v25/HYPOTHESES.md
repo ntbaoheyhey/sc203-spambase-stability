@@ -26,3 +26,6 @@ Quan sát: K1 dự đoán seam2040samples; nhạc tự có periodicity. Cơ ch�
 
 ## H-T5p10 — dụng cụ drift tách offset khỏi biến đổi timebase
 Quan sát: T3 đã recover lag cố định; K1 long-form cần slope. Cơ chế: resample1001/1000 nhưng giữ SR tag tạo lag tăng theo thời gian. Dự đoán:6s band-limited noise8kHz cho slope8000/1001 samples/s ±.6 ở cả xcorr/GCC; constant80sample delay cho offset80±1e-6 và |slope|<1e-8ms/s. Silence hoặc<3 cửa sổ hợp lệ trả unavailable; support chung và trim được ghi. Bác bỏ khi fail điều kiện; cùng pilot/cost H-T5p9. REGISTERED, chưa chạy. Bound hits/residual được giữ, không âm thầm loại cửa sổ khó.
+
+## H-T5p10-r2 — taper khắc phục sai lệch drift trên fixture gốc
+Quan sát đã đo: r1 6/7 tests PASS; drift slope5.485714 thay vì7.992008, nên H-T5p10 r1 FAIL (log chưa chỉ rõ method). Cơ chế đề xuất, chưa chứng minh: correlation/whitening bị biên cắt chi phối khi delay biến thiên trong1s. Dự đoán r2: Hann trên hai cửa sổ khôi phục cùng tolerance±.6sample/s ở cả xcorr/GCC, giữ constant-delay/control và H-T5p9. Bác bỏ nếu vẫn fail bất kỳ điều kiện. Giữ nguyên signal/seed, báo cả raw untapered và Hann/window trước assertions; không đổi ngưỡng. Kaggle CPU≤20min, REGISTERED trước r2. Đây là hiệu chỉnh dụng cụ, không validation nhạc/humans.

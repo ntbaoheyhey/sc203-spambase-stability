@@ -5,9 +5,9 @@ from pathlib import Path
 import numpy as np
 from scipy.fft import rfft, irfft
 try:
-    from align import stereo, window_lags
+    from align import stereo, window_lags, estimate_lag
 except ImportError:
-    from src.v25.toolkit.align import stereo, window_lags
+    from src.v25.toolkit.align import stereo, window_lags, estimate_lag
 
 
 def common_support(candidate, reference, valid_frames=None):
@@ -76,6 +76,14 @@ def drift_features(candidate, reference, sr=44100, window_s=1., hop_s=1.,
         raise ValueError('Positive sample rate/lag bound required')
     limit = round(max_lag_s*sr)
     records = window_lags(x, y, sr, window_s, hop_s, limit)
+    # Time-warped segments are not an exact fixed-delay pair. Retain raw T3
+    # estimates, and taper both boundaries before the reported estimate.
+    for row in records:
+        start,stop=round(row['start_s']*sr),round(row['end_s']*sr)
+        window=np.hanning(stop-start)[:,None]
+        row['untapered']={m:row[m] for m in ['xcorr','gcc_phat']}
+        for method in ['xcorr','gcc_phat']:
+            row[method]=estimate_lag(x[start:stop]*window,y[start:stop]*window,limit,method,sr)
     summary = {}
     for method in ['xcorr', 'gcc_phat']:
         valid = [r for r in records if r[method]['lag_samples'] is not None]
@@ -94,7 +102,8 @@ def drift_features(candidate, reference, sr=44100, window_s=1., hop_s=1.,
             residual_rms_samples=float(np.sqrt(np.mean((lags-(offset+slope*t))**2))))
     return dict(code='E10', convention='positive=candidate_delayed', windows=records,
         summary=summary,support=support,settings=dict(sr=sr,window_s=window_s,
-        hop_s=hop_s,max_lag_s=max_lag_s),validation_status='UNVALIDATED_ON_MUSIC_AND_HUMANS')
+        hop_s=hop_s,max_lag_s=max_lag_s,lag_taper='hann',untapered_retained=True),
+        validation_status='UNVALIDATED_ON_MUSIC_AND_HUMANS')
 
 
 def main():
