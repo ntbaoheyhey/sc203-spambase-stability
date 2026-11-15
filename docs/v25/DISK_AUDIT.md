@@ -99,3 +99,6 @@ Không root STOP; pull --ff-only up-to-date tại62741cbaf0. df:131285652KiB ava
 
 ## Tiếp tục sau handoff — 2026-11-15T14:29:31.437595+00:00
 Đã kiểm: 130198958080bytes trống; SC203101299408KiB. Không STOP; pull --ff-only up-to-date. KEEP source/docs/evidence và5legacy files đã có backupSHA; BACKUP-THEN-DELETE chỉ sau remotehash+size; NEVER credentials/dự án khác/bản duy nhất. Không xóa; không tải audio/model xuốngMac. Tổngdownload cũ chưa xác minh<60GB, tiếp tục khóa tải lớn.
+
+## Tiếp tục sau handoff — 2026-11-15T14:51:29.282180+00:00
+Đã kiểm: 118033666048 bytes trống (>50 GB); SC203 101304916 KiB. Không STOP; pull --ff-only up-to-date. KEEP source/docs/evidence và 5 legacy files đã backup SHA; BACKUP-THEN-DELETE chỉ sau remote size+hash; NEVER credentials/dự án khác/bản duy nhất. Không xóa; không tải audio/model xuống Mac. Tổng download cũ <60GB chưa xác minh, giữ khóa tải lớn. Tìm tên AGENTS quá rộng trả một tên ngoài SC203: loại ngay, không mở nội dung; sau đó chỉ kiểm đúng ancestor paths.
