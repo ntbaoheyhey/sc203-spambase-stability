@@ -74,3 +74,5 @@ H-Aidentity r1: code failure trước roundtrip vì /kaggle/temp không tồn t�
 H-Aidentity r2: PASS4/4roundtrips PCM exact,0/4WAVbyte exact; chỉ PEAK timestamp đổi;128canonical PCM hashes được khóa cho64nguồn. Chưa suy mọi owner copy khớp: từng file vẫn phải qua PCM exact gate ở stage r2.
 
 H-W1sample (trước CPU job): metadata test/T6 đủ để khóa192sources,12cells×16, không ambiguous và1variant/source;16repeats=8vocal+8no_vocal. Bác bỏ điều kiện cân bằng nếu matching còn slot thiếu; áp dụng đúng fallback đã định và ghi target/actual cell, không chọn theo output. CPU-only selection,0audio/metric/model calls; không phải kết luận chất lượng.
+
+H-W1audio (trước generation):192 locked C/X hashes và header44100Hz/stereo/1323000 là điều kiện bắt buộc; S=EXACT Euler10/CFG1/seed0, V/Cv=mode FP32. Dự đoán192 bộ đủ5arms với common valid support1320960; bác bỏ acceptance nếu thiếu/hỏng/hash lệch/nonfinite hoặc sai chiều dài.16repeats tái dùng đúng audio, không thêm independent source. K0 oldS_off không có: ghi unavailable. Đây là asset acceptance cho mô tả test, không hypothesis chọn method.

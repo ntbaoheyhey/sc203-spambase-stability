@@ -11,13 +11,13 @@ T6 DONE: test1000 530/317/153; train198 119/57/22 vocal/no_vocal/ambiguous.
 K0 DONE:20/20 item,40/40 vùng EXACT>.999; min0,9999999781; bộ5600 là S_on.
 Không Reproduction v2; scorer→Table1 và F7 UNRESOLVED, tìm kiếm đã đóng.
 K1 inference COMPLETE:24clip/4arms, decoded chunks lưu remote; kết quả đã thu.
-K1 CPU score p0/p1, kit và long inference đã có gói, chưa gửi.
+K1 CPU score p0/p1 và kit RUNNING; long proxy inference chưa gửi.
 Long-form là proxy deg1→deg2→deg3 cùng30s; loại vùng splice30/60s khỏi seam interpretation.
-A:64clip/62configs khóa; stage gốc và PCM identity DONE; pilot4×29 chưa chạy.
+A:64clip/62configs khóa; stage gốc và PCM identity DONE; pilot4×29 SUBMITTED, còn QUEUED lúc kiểm gần nhất.
 A owner staging r3:7/7 ERROR; phải đọc7logs, retry HF/checkpoint và offline wheels owner-local.
 A budget32 Kaggle quota-hours; đọc quota trước/sau; GPU-hours ghi bổ sung.
 W1 sample DONE:192 nguồn,12cells×16;16repeats; sample SHA fb708e2b…; audio chưa tạo.
-W1 S=EXACT,V/Cv FP32; W2 light protocol 240units/3batches; chưa phát kit.
+W1 audio192 EXACT/V/Cv FP32 package hoàn tất trên aajayagh; W2 light240units/3batches.
 T4: dry-run offline/audio checks qua, browser r4 lỗi locator; không r5, cần manual5phút.
 T5:unit/feature fixtures PASS;40vocal cohort khóa;assetsr2 chưa gửi; AUC chưa có.
 T8:cancelled sau48/50CPU reference; một bounded fix, ≤1h effort; pinned evaluator mặc định.
