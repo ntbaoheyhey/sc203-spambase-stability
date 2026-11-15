@@ -1,0 +1,103 @@
+{
+  "status": "COMPLETE_PINNED_PRECISION_SCORE",
+  "n_sources": 64,
+  "n_pairs": 64,
+  "support_frames": 1320960,
+  "summary": {
+    "mel_ssim": {
+      "exact_mean": 0.6031121034723613,
+      "approx_mean": 0.5985798871427408,
+      "approx_minus_exact": {
+        "mean": -0.004532216329620549,
+        "ci95": [
+          -0.011044768538864628,
+          0.00012469391379716675
+        ]
+      }
+    },
+    "kl_x1000": {
+      "exact_mean": 0.7263206723146141,
+      "approx_mean": 0.8252000601496547,
+      "approx_minus_exact": {
+        "mean": 0.09887938783504069,
+        "ci95": [
+          0.006343920307699593,
+          0.230213068210287
+        ]
+      }
+    },
+    "pq": {
+      "exact_mean": 7.744710445404053,
+      "approx_mean": 7.730483204126358,
+      "approx_minus_exact": {
+        "mean": -0.014227241277694702,
+        "ci95": [
+          -0.041525183804333204,
+          0.0013510365039110179
+        ]
+      }
+    },
+    "visqol": {
+      "exact_mean": 3.787361740625,
+      "approx_mean": 3.7383067129166667,
+      "approx_minus_exact": {
+        "mean": -0.04905502770833333,
+        "ci95": [
+          -0.1069705528528646,
+          -0.005362793949218805
+        ]
+      }
+    },
+    "si_sdr_local": {
+      "exact_mean": -1.94166417038283,
+      "approx_mean": -1.9607640319536164,
+      "approx_minus_exact": {
+        "mean": -0.019099861570786348,
+        "ci95": [
+          -0.043963859807184744,
+          0.004840236576314867
+        ]
+      }
+    },
+    "lsd_local": {
+      "exact_mean": 15.212351666659217,
+      "approx_mean": 15.828665193754663,
+      "approx_minus_exact": {
+        "mean": 0.6163135270954443,
+        "ci95": [
+          0.27596127569152595,
+          1.016178632352122
+        ]
+      }
+    }
+  },
+  "bootstrap": {
+    "unit": "source",
+    "paired": true,
+    "seed": 20261115,
+    "n": 10000
+  },
+  "evaluator": "unchanged pinned CPU FP32 functions; original ViSQOL binary/transport",
+  "metric_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+  "wall_s": 5070.900354902,
+  "gpu_h": 0,
+  "training_steps": 0,
+  "method_runs": 0,
+  "source_hashes": {
+    "metric_runtime.py": "a2b8f742c4bfc83622ac9a90cfda6c2fb79e51a19c419507319cf33a97dc3ea3",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "evaluate_control_multiple_degs_mass.py": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083",
+    "extract_kl_ssim_mass.py": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85",
+    "upstream_runtime.py": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126",
+    "paired_metrics.py": "b556aa48a11dabac658579956b2f0e086a9a4f2514d7ae4eeb4873a87d2137e4",
+    "refine_metrics.py": "9f59aabdb163be26bb67fe107abaa82c5818884c65d9c5af4d7dcfb1492406c7",
+    "ablation_metrics.py": "b3f33b8a29e0988cb20b24f23599a47ad0cae81ad7720a49986a4e7a33dcf371",
+    "codec_worker.py": "c9bf2fda217d4d7b34a859613517fac95dc98b7830929a83ac8f50bd25d81445",
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "stage_metric_cache.py": "40c6682824bae457c9feabea1ba5022532497125262944bad9f4dbfe13a9bb80",
+    "metric-cache-manifest.json": "d3adbd7bcb97f4e399c93d1dcccafa6af3b5a7dd75fdcafa5e99783343f180fd",
+    "t0_score_worker.py": "cb7242a96fcfd73ad51112ede1547508e45a901f91e9ec2df214951920f55c75",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
+  }
+}

@@ -12,11 +12,11 @@
 | L0.4 | DONE | CASE_STUDIES.md; six opened papers, explicit limits and ten patterns |
 | L0.5 | DONE | L0_QUIZ.md: 12 questions, code/paper evidence |
 | L0.6 | DONE | IDEA_BANK.md; 12 rows, no method run or novelty claim |
-| T0 | IN PROGRESS | ENGINE_CHECK.md: parity 32/32 PASS; 200 items/mode throughput; precision scoring pending |
+| T0 | DONE | ENGINE_CHECK.md: parity 32/32 PASS; 200 items/mode throughput; pinned precision 64 nguồn COMPLETE, CI source-bootstrap; EXACT mặc định |
 | T1 | DONE | learn/T1.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T2 | DONE | learn/T2.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T3 | DONE | learn/T3.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
-| T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; browser r1 ERROR DNS; r2 planned |
+| T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; browser r1 ERROR DNS, r2 SUBMISSION_REJECTED (dataset mount); r3 chưa gửi |
 | T5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T6 | IN PROGRESS | T6_VOCAL_LABELS.md; 1000/1000 test sources hash-verified; 530/317/153 vocal/no_vocal/ambiguous; train pending |
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
@@ -42,3 +42,5 @@ Pause 2026-11-15T05:27:43.717827+00:00: PAUSED_BY_USER; T0 core nháp, chưa acc
 Resume: resolved by user 2026-11-15 14:05. STOP đã lưu và gỡ; không thay trạng thái khoa học nào thành DONE. S2/S3 là kiểm tra bắt buộc mỗi phiên, đã kiểm lại disk/pull.
 
 Tiếp tục 2026-11-15T08:16:37.754770+00:00: người dùng yêu cầu tiếp tục sau handoff; không STOP, pull up-to-date. T0 scorer r1 SUBMISSION_REJECTED do private input chưa được mount; chưa job v25 nào đang chạy theo manifest. Không suy từ trạng thái PREPARED cũ rằng scoring đã chạy.
+
+Tiếp tục goal sau bàn giao 15/11: T0 scorer r2 COMPLETE và nhập128 rows (registry1596); train-c-batch-r1 xác nhận ERROR sau49 records, assertion header item50 chưa in giá trị. T4 r2 bị từ chối mount trước compute; r3 chưa gửi. Không suy từ header r1 rằng dataset hỏng hoặc tự thay cohort.

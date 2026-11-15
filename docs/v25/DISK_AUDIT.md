@@ -60,3 +60,7 @@ Số đo resume: research-v5-panel 50,211,296 KiB; sonicmaster-kaggle 36,769,092
 ## Tiếp tục theo goal — 2026-11-15T09:40:12.633317+00:00
 
 Đã kiểm `df -h /`: 127 GiB trống; 129878138880 bytes lúc ghi (>50 GB). `du -sk`: research-v5-panel 50.234.344 KiB; sonicmaster-kaggle 36.769.092 KiB; SpeedUp Downloads 49.720 KiB; run1400 folder 26.188 KiB, zip 14.248 KiB. Giữ KEEP / BACKUP-THEN-DELETE / NEVER; 0 file xóa, không tải audio/model về Mac. Download lớn vẫn khóa vì tổng cũ chưa chứng minh <60 GB. Không STOP; `git pull --ff-only` up-to-date. Phiên trước chỉ bàn giao, không có tiến triển khoa học; phiên này đã xác minh push 1a85ac1c59 và lấy trạng thái/log thật trước hành động tiếp.
+
+## Tiếp tục goal sau bàn giao — 2026-11-15T10:03:16.511574+00:00
+
+Đã kiểm `df -h /`: 122 GiB trống; 131033387008 bytes (>50 GB). `du -sk`: research-v5-panel 50.238.960 KiB; sonicmaster-kaggle 36.769.092 KiB; SonicMaster Downloads 49.720 KiB. Giữ KEEP / BACKUP-THEN-DELETE / NEVER; 0 file xóa; không tải audio/model. Tổng download cũ chưa chứng minh <60 GB, tiếp tục khóa download lớn. Không root STOP; `git pull --ff-only` up-to-date. Lượt trước chỉ xác nhận bàn giao (no progress), lượt này đã kiểm trạng thái job thật và nhập128 rows T0.
