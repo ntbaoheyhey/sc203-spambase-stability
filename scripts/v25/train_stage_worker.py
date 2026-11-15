@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import time
 from urllib.parse import urlencode,urlparse
 import urllib.request
@@ -18,10 +19,29 @@ def main(spec):
     assert Path('/kaggle/input').exists()
     import numpy as np
     import soundfile as sf
-    started=time.perf_counter();out=Path('train-stage');out.mkdir();rows=[];used=0
+    started=time.perf_counter();out=Path('train-stage');out.mkdir();rows=[];used=0;reused=0
     dataset='amaai-lab/SonicMasterDataset';revision=spec['dataset_revision']
+    reusable={};reuse_base=None
+    if spec.get('reuse_result_sha256'):
+        matches=[p for p in Path('/kaggle/input').rglob('train-stage/result.json') if sha(p)==spec['reuse_result_sha256']]
+        assert len(matches)==1
+        previous=json.loads(matches[0].read_text());reuse_base=matches[0].parent
+        assert previous['status']=='COMPLETE_VERIFIED_TRAIN_C' and previous['n_sources']==4
+        assert previous['pool_sha256']==spec['pool_sha256'] and previous['dataset_revision']==revision
+        reusable={r['source_id']:r for r in previous['rows']}
     for item in spec['items']:
         assert item['official_split']=='train'
+        if item['source_id'] in reusable:
+            prior=reusable[item['source_id']]
+            assert all(prior[k]==v for k,v in item.items())
+            folder=out/item['id'];folder.mkdir();src=reuse_base/prior['C_file']
+            assert sha(src)==prior['C_sha256'] and sha(src.with_suffix('.flac'))==prior['flac_sha256']
+            shutil.copyfile(src,folder/'C.wav');shutil.copyfile(src.with_suffix('.flac'),folder/'C.flac')
+            info=sf.info(folder/'C.wav');assert (info.frames,info.samplerate,info.channels)==(1323000,44100,2)
+            row=dict(prior,reused_from=spec['reuse_ref']);rows.append(row);reused+=1
+            with (out/'per_item.jsonl').open('a') as stream:stream.write(json.dumps(row)+'\n')
+            print('REUSED_C',item['id'],len(rows),flush=True)
+            continue
         query=urlencode(dict(dataset=dataset,config='default',split='train',
                              offset=item['global_index'],length=1))
         with urllib.request.urlopen('https://datasets-server.huggingface.co/rows?'+query,timeout=60) as response:
@@ -52,6 +72,7 @@ def main(spec):
         print('STAGED_C',item['id'],len(rows),flush=True)
     result=dict(status='COMPLETE_VERIFIED_TRAIN_C',rows=rows,n_sources=len(rows),
         pool_sha256=spec['pool_sha256'],dataset_revision=revision,transfer_bytes=used,
+        reused_sources=reused,downloaded_sources=len(rows)-reused,
         wall_s=time.perf_counter()-started,gpu_h=0,metric_calls=0,model_calls=0)
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='rows'}),flush=True)

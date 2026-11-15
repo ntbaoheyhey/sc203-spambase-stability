@@ -13,4 +13,6 @@ Nguồn đã mở 15/11/2026:
 
 Loại bỏ: chọn mẫu từ test metric, ghép ba bản sao một clip thành long-form, coi duration track metadata là có full audio. Nếu mỗi source chỉ có một interval thì ghi long-form unavailable, không bịa liên tục.
 
-Pilot: chưa chạy; đề xuất 4 C thuộc candidate pool đã khóa. Tiêu chí: 4/4 đúng id/split/revision, stereo44100Hz/1323000frames, xuất hash FLAC/FLOAT; không metric/model. Các stage không thay câu hỏi nghiên cứu.
+Pilot: `train-c-pilot-r1` COMPLETE, 4/4 nguồn đúng metadata/revision/header/hash; 13.254.289 bytes audio truyền trên Kaggle, 72,6715s. Tiêu chí: 4/4 đúng id/split/revision, stereo44100Hz/1323000frames, xuất hash FLAC/FLOAT; không metric/model. Các stage không thay câu hỏi nghiên cứu.
+
+Batch 200 giữ nguyên pool đã khóa, mount và kiểm hash 4 C của pilot để tái dùng; chỉ tải 196 còn lại trên Kaggle, cap 3 GB, CPU timeout 2h. Không phân tích audio trên Mac; chưa chạy T6 train hay chốt cohort K1/A.

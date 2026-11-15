@@ -1,5 +1,5 @@
 # Trạng thái SonicMaster v25
-Cập nhật UTC: 2026-11-15T09:46:25.116952+00:00
+Cập nhật UTC: 2026-11-15T09:47:34.668533+00:00
 Trạng thái: IN_PROGRESS
 STOP đã lưu tại BLOCKED.md và gỡ: resolved by user 2026-11-15 14:05.
 T0: acceptance COMPLETE; scorer r2 đã gửi 08:18Z, đang kiểm trạng thái thật (không gửi lại).
@@ -13,7 +13,7 @@ Download audio/model trên Mac tiếp tục khóa; tổng download cũ toàn d�
 T6: test 1000/1000 đã kiểm hash; 530 vocal, 317 no_vocal, 153 ambiguous; train chưa làm.
 Đã tìm hai notebook SpeedUp tại Downloads/SonicMaster_SkipChunk_Study; worker src/v25/engine/upstream_boost.py.
 Đã đọc quota tám tài khoản; provenance/*_inventory.json. Quota phải đọc lại trước GPU.
-Job v25: 8 COMPLETE đã collect; registry 1468 rows; audio/stems private Kaggle.
+Job v25: 9 COMPLETE đã collect; registry 1468 rows; audio/stems private Kaggle.
 L0: DONE, six files pushed; 21 literature sources, six case studies, 12 initial ideas; R3 examples pending.
 T0: EXACT 2.755072 s/item; APPROX 0.926122 s/item, 200/mode on 2xT4; not full T0 DONE.
 K0: K0_PROVENANCE.md có source/settings của ba bộ; chưa nối tới Table 1/~100 clip nghe.
@@ -27,4 +27,4 @@ T7: helper nhập manifest đã dùng cho 1000 run; fixture CPU t7-registry-r1 P
 K1: learn + H-K1a–d; candidate pool 200 train mới đã khóa, excluded 2943; chưa có vocal cohort cuối.
 T4: fixture t4-kit-r1 COMPLETE, 2/2 Python tests; 3 synthetic items; t4-browser-r1 SUBMITTED/private verified.
 K0: 4 header r1 ERROR vì bootstrap import path; r2 SUBMITTED/private verified; 14 benchmark items đã truy nguồn, CPU scan PREPARED; chưa nối Table 1.
-Train staging: pilot 4 C source COMPLETE; đang thu kết quả trước mở batch. Pool không có 90s liên tục; không giả long-form.
+Train staging: pilot 4/4 PASS, 13.254.289 bytes/72,67s; source batch200 đã viết, tái dùng4. Pool không có 90s liên tục; không giả long-form.
