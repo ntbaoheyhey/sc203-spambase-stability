@@ -42,6 +42,7 @@ def main(spec):
         for item in spec['sources']:
             start = time.perf_counter()
             candidates = [p for p in index.get(Path(item['file']).name, [])
+                if (not item.get('path_suffix') or p.as_posix().endswith('/'+item['path_suffix']))
                 if p.stat().st_size == item['bytes'] and sha(p) == item['sha256']]
             assert candidates, 'Missing pinned clean: '+item['source_id']
             info = engine.separate(candidates[0], item['sha256'])

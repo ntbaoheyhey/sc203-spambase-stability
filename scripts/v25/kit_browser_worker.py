@@ -17,7 +17,8 @@ def sha(path):
 def main(spec):
     assert Path('/kaggle/input').exists()
     started=time.perf_counter();out=Path('kit-browser');out.mkdir()
-    archives=[p for p in Path('/kaggle/input').rglob('dryrun-kit.zip') if sha(p)==spec['archive_sha256']]
+    candidates=[Path(spec['local_archive'])] if spec.get('local_archive') else Path('/kaggle/input').rglob('dryrun-kit.zip')
+    archives=[p for p in candidates if sha(p)==spec['archive_sha256']]
     assert len(archives)==1,'Expected exactly one verified T4 archive'
     public=out/'public';public.mkdir()
     with zipfile.ZipFile(archives[0]) as archive:

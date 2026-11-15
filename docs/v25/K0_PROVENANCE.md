@@ -16,7 +16,7 @@ Nguồn lưu: `outputs/v24/run7000_discovery/auto_s15.{py,json}`; `outputs/v25/p
 
 ## 2. Fingerprint waveform
 
-Chưa thực hiện scan frame counts toàn 5.600 hoặc regenerate 20 cặp K0. Chỉ đọc assertion `expected_output_frames=1320960` trong source không thay cho kiểm header. 1.323.000 frames không phân biệt padded single với trimmed two-chunk; phải so correlation riêng 0–20/20–30 s theo learn note.
+Đã scan header/SHA256 đủ **5.600/5.600 file** thuộc bộ vừa tìm thấy (800 nguồn, PCM16): **5.600 file đều 1.320.960 frames**, stereo 44,1 kHz; hash và config/receipts đều khớp. Bốn production jobs r2 + benchmark r1 COMPLETE; bảng hợp `outputs/v25/provenance/k0/headers_5600.csv`, hash và số đếm trong `headers_summary.json`. Chưa regenerate 20 cặp K0; chưa chứng minh bộ này là đầu vào Table 1 hay bộ của Thảo Anh. 1.323.000 frames không phân biệt padded single với trimmed two-chunk; phải so correlation riêng 0–20/20–30 s theo learn note.
 
 ## 3. Khoảng 100 clip từng nghe
 
@@ -39,3 +39,7 @@ Bốn job `k0-headers-*-r1` ERROR trước đọc audio vì module giải nén �
 ### 14 item benchmark được tìm thấy
 
 `tietietie/sonicmaster-7000-runtime-benchmark`: 14 baseline receipts, hai source `1075608` và `1419792` ×7 variants; không trùng production, union đúng 5.600 item. Source lines 115–146 dùng một inference_flow FP32/Euler10/CFG1/seed0/VAE mode, clamp PCM16, TF32 bật; có thêm cache/inference_mode contrasts nhưng baseline_audio là đường baseline. Metadata/hash và coverage.json đã lưu. Chưa coi 14 headers là đã kiểm, chưa nối Table 1; CPU scan đang được đóng gói. Sanitizer source đã sửa để giữ tên public function hf_hub_download, vẫn che token literals.
+
+### Checkpoint header đã thu
+
+5 job scan đã COMPLETE và thu đủ metadata; không còn chờ scan. Production: 1.400 + 1.400 + 1.400 + 1.386; benchmark: 14. Đây là bằng chứng container/hash thực, bổ sung source single-pass, chưa là bằng chứng waveform regeneration hoặc report linkage. Không kích hoạt Reproduction v2 khi điều kiện S_off chưa được xác minh. Tìm đúng tên REVIEW_bao_cao_reproduce_7000/Week02 trong SC203 không thấy file. Drive query SC203 Week 02 vừa tìm thấy Bao_cao_SC203_MSR.docx (cập nhật 01/11); đang đọc, chưa suy đây là báo cáo cần tìm.

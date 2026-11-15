@@ -16,12 +16,12 @@
 | T1 | DONE | learn/T1.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T2 | DONE | learn/T2.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
 | T3 | DONE | learn/T3.md; CLI + synthetic tests PASS trên Kaggle; TOOLKIT.md; limitations ghi rõ |
-| T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; offline browser job submitted |
+| T4 | IN PROGRESS | learn/T4.md; 2/2 Python tests PASS; 3 synthetic items; browser r1 ERROR DNS; r2 planned |
 | T5 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | T6 | IN PROGRESS | T6_VOCAL_LABELS.md; 1000/1000 test sources hash-verified; 530/317/153 vocal/no_vocal/ambiguous; train pending |
 | T7 | DONE | learn/T7.md; CLI; retry/conflict/hash fixture PASS trên Kaggle t7-registry-r1 |
 | T8 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
-| K0 | IN PROGRESS | K0_PROVENANCE.md; tách ba bộ đã biết, chưa có waveform fingerprint/Table 1 link |
+| K0 | IN PROGRESS | K0_PROVENANCE.md; 5600 headers/hash verified; 20 regeneration và Table1/~100-listening linkage còn thiếu |
 | K1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | A | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |
 | W1 | NOT STARTED | Chưa có kết quả; phụ thuộc theo REQUEST.md §5 |

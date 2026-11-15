@@ -53,3 +53,5 @@
 | Metric nhạy lag | Phase R sensitivity: shift 20 ms giảm Mel-SSIM 0.362352, aligned không đổi | T3; báo raw/aligned song song, không dùng alignment che artifact |
 
 Số cũ cuối bảng lấy `docs/v22/METRIC_VALIDITY_FINDINGS.md:41–47`; không suy timing giải thích codec loss. Oobleck là latent liên tục: chưa có bằng chứng một bộ lượng tử hóa pitch/semitone trong pipeline. E1 phải kiểm bằng signal, stems và nghe mù, không suy từ chữ “codec”.
+
+K0 bổ sung: 16 production kernels + 14 benchmark outputs, tổng 5.600/800 nguồn, đều S_on theo source FP32/Euler10/seed0/CFG1; headers/hashes trên Kaggle xác nhận 1.320.960 frames PCM16 cho toàn bộ. `K0_PROVENANCE.md` và `outputs/v25/provenance/k0/headers_summary.json`. Chưa nối bộ này với Table 1 hoặc ~100 clip đã nghe; không gán pipeline Thảo Anh từ tên kernel.
