@@ -22,13 +22,29 @@
     "train_stage_worker.py": "355004f2e82156a30fde8aadc931c1410b75d5b5f2ea458407b25f52d9009ad8"
   },
   "script_sha256": "fa77086f8b4618c580c9f7ee5151ca17f86f239b3e76efb6eaf079e2fd5bf989",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-tnpham1710-r3/collected/a-stage/network-events.jsonl",
+      "bytes": 704,
+      "sha256": "1dd6dd58314f063dab712e76b8e29cfc8a8284aa7c5a5a5b756f9bbcf933fd84"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-tnpham1710-r3/collected/a-stage/per_item.jsonl",
+      "bytes": 24936,
+      "sha256": "77f55301db1cce431d93b6786ee217db5de88e07db3c28fdff0621e434bcfe07"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-tnpham1710-r3/collected/k0-stage/result.json",
+      "bytes": 1745,
+      "sha256": "ddb1ebe0fb85e24556c25d6062182c1385aa6986fe20136455522aa48f102e28"
+    }
+  ],
+  "start_utc": "2026-11-15T12:38:41.157017+00:00",
+  "end_utc": "2026-11-15T13:34:41.543058+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "HF metadata HTTP 502/503 exhausted 3 transport requests",
   "timeout_s": 3600,
   "attempt": 3,
   "created_utc": "2026-11-15T12:36:54.352802+00:00",
@@ -43,5 +59,12 @@
     "a-stage/network-events.jsonl",
     "k0-stage/result.json"
   ],
-  "retry_of": "tnpham1710/sc203-v25-a-stage-tnpham1710-r2"
+  "retry_of": "tnpham1710/sc203-v25-a-stage-tnpham1710-r2",
+  "version": 1,
+  "kernel_id": 145194087,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T13:34:38.703767+00:00",
+  "failure_class": "platform",
+  "verified_items_checkpoint": 20,
+  "counts_toward_code_attempt_limit": false
 }

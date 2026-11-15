@@ -22,13 +22,29 @@
     "train_stage_worker.py": "355004f2e82156a30fde8aadc931c1410b75d5b5f2ea458407b25f52d9009ad8"
   },
   "script_sha256": "43f4ee840a99b87671e0cb873eb27198bafb678f3e5ae4d1f0e7f7f4df6e55b6",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-tietietie-r3/collected/a-stage/network-events.jsonl",
+      "bytes": 708,
+      "sha256": "d4e751ea2d5bda619f272bc12eafcd894f4a2c89880ed3cc77501d23fe2a9e1e"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-tietietie-r3/collected/a-stage/per_item.jsonl",
+      "bytes": 13803,
+      "sha256": "5801b116d29a2d539786ca56487db2586db04f032b8bceecde64e3a620d772ca"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-tietietie-r3/collected/k0-stage/result.json",
+      "bytes": 6115,
+      "sha256": "1ccf8f384c197dfb2d88d219b558f71501e12fb2191c34b33e0c46ecfbebc295"
+    }
+  ],
+  "start_utc": "2026-11-15T12:38:39.609848+00:00",
+  "end_utc": "2026-11-15T13:34:41.964147+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "HF metadata HTTP 502/503 exhausted 3 transport requests",
   "timeout_s": 3600,
   "attempt": 3,
   "created_utc": "2026-11-15T12:36:54.243488+00:00",
@@ -43,5 +59,12 @@
     "a-stage/network-events.jsonl",
     "k0-stage/result.json"
   ],
-  "retry_of": "tietietie/sc203-v25-a-stage-tietietie-r2"
+  "retry_of": "tietietie/sc203-v25-a-stage-tietietie-r2",
+  "version": 1,
+  "kernel_id": 145194083,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T13:34:39.217374+00:00",
+  "failure_class": "platform",
+  "verified_items_checkpoint": 11,
+  "counts_toward_code_attempt_limit": false
 }

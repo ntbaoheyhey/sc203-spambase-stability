@@ -22,13 +22,29 @@
     "train_stage_worker.py": "355004f2e82156a30fde8aadc931c1410b75d5b5f2ea458407b25f52d9009ad8"
   },
   "script_sha256": "b8793d40587947b65803e8cfecf3d4212e109f767771569926d617b04160bb0a",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-cementtttt-r3/collected/a-stage/network-events.jsonl",
+      "bytes": 472,
+      "sha256": "cb9bad49bb02be0d0c19526a8634d4ae2ba3a9d98ea3fbc60449347cbc4167ca"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-cementtttt-r3/collected/a-stage/per_item.jsonl",
+      "bytes": 38762,
+      "sha256": "d5f0144cc3add60c9c16a8751f4a2aefd1e353230743e3b02ef6862a60aec9ce"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-cementtttt-r3/collected/k0-stage/result.json",
+      "bytes": 1740,
+      "sha256": "6031a637f77b146f0c17236c18fa7529e570f00993e8eaa81af3fadb5ae76f65"
+    }
+  ],
+  "start_utc": "2026-11-15T12:38:40.655482+00:00",
+  "end_utc": "2026-11-15T13:34:40.276858+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "HF metadata HTTP 502/503 exhausted 3 transport requests",
   "timeout_s": 3600,
   "attempt": 3,
   "created_utc": "2026-11-15T12:36:54.298686+00:00",
@@ -43,5 +59,12 @@
     "a-stage/network-events.jsonl",
     "k0-stage/result.json"
   ],
-  "retry_of": "cementtttt/sc203-v25-a-stage-cementtttt-r2"
+  "retry_of": "cementtttt/sc203-v25-a-stage-cementtttt-r2",
+  "version": 1,
+  "kernel_id": 145194085,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T13:34:38.061517+00:00",
+  "failure_class": "platform",
+  "verified_items_checkpoint": 31,
+  "counts_toward_code_attempt_limit": false
 }

@@ -22,13 +22,24 @@
     "train_stage_worker.py": "355004f2e82156a30fde8aadc931c1410b75d5b5f2ea458407b25f52d9009ad8"
   },
   "script_sha256": "d56d1ca0eb5601794cc8207da7e0e20df86b569f32f1f77a98cad3914c57f6b0",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-mnhcutephoomaique-r3/collected/a-stage/network-events.jsonl",
+      "bytes": 354,
+      "sha256": "314f69f38c51a70d161d6e7cadf4153c45ef642c51d81aa1a4eb189c50d94fb5"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-mnhcutephoomaique-r3/collected/k0-stage/result.json",
+      "bytes": 4572,
+      "sha256": "a0eebf6fbad1188a99dce61a3e7bde1df9b403c4b0695caa2cf797136b15a9ef"
+    }
+  ],
+  "start_utc": "2026-11-15T12:38:37.150184+00:00",
+  "end_utc": "2026-11-15T13:34:39.948290+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "HF metadata HTTP 502/503 exhausted 3 transport requests",
   "timeout_s": 3600,
   "attempt": 3,
   "created_utc": "2026-11-15T12:36:54.128720+00:00",
@@ -43,5 +54,12 @@
     "a-stage/network-events.jsonl",
     "k0-stage/result.json"
   ],
-  "retry_of": "mnhcutephoomaique/sc203-v25-a-stage-mnhcutephoomaique-r2"
+  "retry_of": "mnhcutephoomaique/sc203-v25-a-stage-mnhcutephoomaique-r2",
+  "version": 1,
+  "kernel_id": 145194075,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T13:34:37.928247+00:00",
+  "failure_class": "platform",
+  "verified_items_checkpoint": 0,
+  "counts_toward_code_attempt_limit": false
 }

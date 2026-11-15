@@ -22,13 +22,29 @@
     "train_stage_worker.py": "355004f2e82156a30fde8aadc931c1410b75d5b5f2ea458407b25f52d9009ad8"
   },
   "script_sha256": "6cecf22b39e95f9d609120e486f1675e4bd42b3d3c87d346a461dc91caba4567",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-stage-vientaifjs-r3/collected/a-stage/network-events.jsonl",
+      "bytes": 708,
+      "sha256": "2ea410c762cb969628dc536fb381b7b05dd0842ecac4af24f8df101d765d154f"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-vientaifjs-r3/collected/a-stage/per_item.jsonl",
+      "bytes": 38762,
+      "sha256": "be29a4d336547d7fefd4e15f598675be3c140caf4ddc7c212fc8c8e6f9da628e"
+    },
+    {
+      "path": "outputs/v25/jobs/a-stage-vientaifjs-r3/collected/k0-stage/result.json",
+      "bytes": 1739,
+      "sha256": "c0c0bfb3a68a08d9e6e4287a5699c2b1aa8aea3ce325a69a112b75c84a13a3b5"
+    }
+  ],
+  "start_utc": "2026-11-15T12:38:37.677734+00:00",
+  "end_utc": "2026-11-15T13:34:40.847643+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "HF metadata HTTP 502/503 exhausted 3 transport requests",
   "timeout_s": 3600,
   "attempt": 3,
   "created_utc": "2026-11-15T12:36:54.187660+00:00",
@@ -43,5 +59,12 @@
     "a-stage/network-events.jsonl",
     "k0-stage/result.json"
   ],
-  "retry_of": "vientaifjs/sc203-v25-a-stage-vientaifjs-r2"
+  "retry_of": "vientaifjs/sc203-v25-a-stage-vientaifjs-r2",
+  "version": 1,
+  "kernel_id": 145194078,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-15T13:34:37.928233+00:00",
+  "failure_class": "platform",
+  "verified_items_checkpoint": 31,
+  "counts_toward_code_attempt_limit": false
 }
