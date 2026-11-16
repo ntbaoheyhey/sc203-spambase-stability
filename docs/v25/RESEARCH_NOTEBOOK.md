@@ -186,3 +186,6 @@ Nguồn/học: Kaggle dataset API dùng upload token và directory tree, không 
 
 ## 2026-11-16T03:14:17.520528+00:00 — tạm dừng theo người dùng
 Dừng hai dispatcher và W3 transport preparer đang ký metadata; không hủy Kaggle jobs. OFAT8/8PASS đã collect/hash/import. W4worker mới viết/py_compile, chưa package hoặc chạy. ASRdescriptor create bị reject vìtitle55>50; repair chưa tạo lại do local APIguard mine+user; privateintent vẫn giữ. W3 descriptor intent cần kiểm trước resume.
+
+## 2026-11-16 04:49 UTC — resumed pilot và lỗi EOS
+Đã kiểm resume ASR200unique/121unchanged+79new, W2stems960identities khớpW1; p06inference192outputs đãimport. Hai dispatcher đãresume đúngmộtprocess; W3p0–4collected,p5–7submitted. ASRvalidation báo0valid do `eos_token_id not in ids`, nhưng pinnedTransformers4.57.1 `generate_with_fallback` bỏEOS trước trả tensor. Nguồn: learn/INTELLIGIBILITY.md và upstream SHA f6cbc359…; quyếtđịnh làm correctiveanalysisCPU từtranscriptđãcó, khôngthêm inference. Tokenlist256 vẫnNA; full40 chưa được phép qua feasibility khi chưa kiểm coverage. E2m checkpoint113records/1completedsource, cap3600s khôngđủ; nguyênnhânAPI chưa xácđịnh, khôngretrymù.

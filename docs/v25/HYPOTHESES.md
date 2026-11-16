@@ -159,3 +159,5 @@ Prediction: r2 tái dùng đúng121measurements của r1 và đo79thiếu, final
 H-REGISTRY-PARTIAL16/11: prediction explicitASRcheckpoint import đủrowsđãhash, statuscancelednguyên, dedupe vàmismatchatomic; default vẫnrejectpartial. Bấtkỳfixturefail chặnpartialimport. Đây làbookkeepingacceptance, khôngscientificgate.
 
 H-A-OFAT-integration16/11: trước aggregate, known-answer fixtures phải giữ seed0–4 mapping từ params, paired64source, FAD set-level floor khôngperitem, contrastCI/tolerance có ba trạng thái, RMS zero→NA khôngepsilon và subsetclip chỉmetadata. Bất kỳ fixture fail chặn OFAT aggregate; không đổi H-A1–7 hoặc ma trận62×64. Các kết luận thiếu ear phải INCONCLUSIVE.
+
+H-ASR-CAP-READBACK16/11 04:49UTC: trước correctedanalysis, pinnedTransformers tensoroutput bỏEOS; helper phải phân biệt naturalstop<256 vàcap256, giữtext/token/quality/identity nguyên. Falsifier bấtkỳ fixturefail, hash/version/outputcontract sai hoặc mutation của200rawrecords. Chỉ reanalysisCPU Kaggle,0audio/modelcalls; không phỏng đoán correctedquality và không thay gate40nguồn. Nếu cócapped/shortsource trongpilot, full40 recipe này chưa khảthi và khônglaunch để cứu kếtquả.

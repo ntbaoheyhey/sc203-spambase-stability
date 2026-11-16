@@ -1,14 +1,14 @@
-# SC203 v25j — IN_PROGRESS 2026-11-16T04:48:12.926016+00:00
+# SC203 v25j — IN_PROGRESS 2026-11-16T04:51:20.141898+00:00
 M1→M2→M3 rồi paper; tiếp tục làm, không bàn giao; PR #4 draft, không merge.
 SC203-only; không STOP; disk≥50GB; 5 legacy SHA nguyên; Mac chỉ metadata/AST.
 Checkpoint 6cba41fb10 đã xác minh push/session36633; không dispatcher trùng.
 K0/K1/T0–T3/T6/T7 kế thừa; EXACT+pinned CPU; T8 NOT ADOPTED; K1 H-b/d chưa đủ E9.
 M02/M03/M05 KILL; không tune24dev;10reserve đóng; chưa G1/G2/G3/FREEZE.
-A62×64 {'COMPLETE': 8, 'RUNNING': 1, 'SUBMITTED': 1, 'PREPARED': 3}; reservation31.186251956944446≤32; GPU dispatcher ['69921'].
+A62×64 {'COMPLETE': 8, 'RUNNING': 2, 'PREPARED': 3}; reservation31.186251956944446≤32; GPU dispatcher ['69921'].
 CPU dispatcher ['69760'], limit5/account; ưu tiên ears→W3→A-analysis→A-score.
 Ears full40 v2 {'RUNNING': 9}; TRAIN pairs {'vocal': [], 'no_vocal': []}; E1pilot4 chỉ feasibility.
 Qwen schemaFAIL0/80; ASRr3 COMPLETE: 200keys/4sources; retained121+new79; pilot không adoption; no-vocalassets COMPLETE; W2stems COMPLETE.
-W3 full192+16 repeats {'COMPLETE': 5, 'PREPARED': 2, 'SUBMITTED': 1}; W2/W4 chờ adopted pairs/agreements.
+W3 full192+16 repeats {'COMPLETE': 5, 'RUNNING': 3}; W2/W4 chờ adopted pairs/agreements.
 A-analysis 5/40joint; pilot4=O00 verified; OFAT8/8PASS, full chưa chạy; chưa fANOVA.
 Registry 10355 hàng/2 CSV; importance7/7PASS trênKaggle, chưa full40jointimportance.
 M1 17/11; M2 19/11; Acutoff19/11 18h; R1hard20/11 23:59VN; R1draftPDF10p/figurespending, chưaM3.
