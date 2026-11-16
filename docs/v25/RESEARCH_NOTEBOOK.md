@@ -264,3 +264,6 @@ Kaggle13/13PASS với synthetic waveforms và metadata, 2.679125523s CPU; không
 
 ## 2026-11-16T07:56:21.337697+00:00 — FOCUS và W3 đủ shard
 Đã kiểm W3 8/8 shard COMPLETE; shard cuối 24 nguồn, 135 whole records, repeats identical. Tổng hợp trên Kaggle đang được đóng gói từ metadata đủ SHA; không suy COMPLETE shard thành bảng FAD/CI. W5 cluster fixture cũ PASS 11/11 và đã nhập registry; đóng nhánh launch W5 tới sau R1. Người dùng bỏ trần quota dự án, nhưng quota thật, 2 GPU và 5 CPU/account vẫn giữ. Chỉ 3 ưu tiên: tai máy, panel/attribution, Phase A. Chưa có pair adopted; không thêm ear family/version.
+
+## 2026-11-16T08:07:42.542464+00:00 — R1 sáu trang chính; W3 parity bị chặn
+Bản PDF mới có 6 trang chính và 7 trang phụ lục, không replacement character; đã xem trang đầu, bảng và dấu tiếng Việt rõ. Cảnh báo synthetic-only có trong tóm tắt và caption taxonomy. W3 full r1 ERROR sau khi 16 nguồn/80 arm repeats và 2.960 comparisons đều identical; chưa có aggregate quality. Probe pinned-reference FAD/timing đã khóa trước chạy; không nới gate. Hàng đợi OFAT được xếp theo config IDs, không đọc quality. W5 và phương án mới vẫn đóng tới sau R1.

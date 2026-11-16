@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import fcntl
+from functools import lru_cache
 import json
 from pathlib import Path
 import shutil
@@ -12,6 +13,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'v24'))
 from dispatch_io import read_json,write_json,read_status
 from kaggle_access import authenticate
+from prepare_t0 import unpack
 
 ACTIVE = {'QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED'}
 TERMINAL = {'COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED'}
@@ -29,6 +31,11 @@ def command(*args):
         raise RuntimeError('Metadata command failed: '+args[0]+'; inspect manifest/log')
 
 
+@lru_cache(maxsize=256)
+def score_configs(script_path, modified_ns):
+    return {r['config_id'] for r in unpack(Path(script_path))['spec']['entries']}
+
+
 def rank(path):
     name=path.parent.name
     codes=['e1','intelligibility','e2m','e2','e4','e5','e3','e9','e6','e8','e7']
@@ -44,6 +51,13 @@ def rank(path):
     if name in ['a-sweep-p10-aajayagh-score-p9-r1','a-sweep-p10-aajayagh-score-p10-r1'] or name.startswith('a-reused-pilot-score-'):
         # O00 and locked pilot reuse unlock paired analysis; no quality-based scheduling.
         return (2,1,name)
+    if name.startswith('a-sweep-') and '-score-' in name:
+        script=path.with_name('run.py')
+        configs=score_configs(str(script),script.stat().st_mtime_ns)
+        if 'O00' in configs:
+            return (2,1,name)
+        if any(cid.startswith('O') for cid in configs):
+            return (2,2,name)
     if name.startswith('transport-mentor-'):
         return (0,-1,name)
     return (3,0,name)

@@ -34,3 +34,5 @@ Rà source dispatcher cho thấy CPU chưa nhận w4/OFAT/importance và GPU men
 
 
 16/11/2026 — chỉ đạo FOCUS của người dùng có hiệu lực: bỏ trần quota dự án 32 giờ và trần theo pilot/session; vẫn đọc quota thật trước GPU, tối đa 2 GPU và 5 CPU/account. Giữ nguyên thống kê thời gian, giới hạn nền tảng và run.py của các job đã chạy; không chạy lại kết quả DONE. Hàng đợi vẫn collect job cũ nhưng không launch W5, transport mới hoặc redesign ASR. W2/W4 đợi receipt m1_freeze.json; các nhánh ngoài ba ưu tiên đợi r1_delivery.json. Đây là điều chỉnh orchestration bắt buộc để thi hành yêu cầu mới, dựa trên các nguồn SDK và implementation đã đọc ở trên. Không sửa gate khoa học.
+
+FOCUS thực thi tiếp: sort Phase A score theo config IDs đã khóa trong bundle, O00 → OFAT → joint, không đọc quality để ưu tiên. Mọi session mới dùng giới hạn nền tảng 43.200 giây (GPU còn bị chặn bởi quota thật); timeout_s trong manifest cũ giữ làm lịch sử/forecast, không còn là trần quota dự án. Không sửa hoặc hủy phiên đã được server chấp nhận.

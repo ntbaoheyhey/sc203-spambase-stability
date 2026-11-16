@@ -69,3 +69,6 @@ Người dùng cho phép đúng một t4-browser-r4 với pip-environment fix; n
 
 ## 2026-11-16T07:47:47.465256+00:00 — live-log stream không khả dụng
 Read-only SDK get_kernel_session_logs_stream trả404 ở ba known SC203 refs (E1, W3p5, E2mp0); không có log bytes hoặc progress marker. Không suy job stalled từ việc không đọc được stream. Dùng status API hiện hành và terminal outputs; không cancel/resubmit hoặc retry stream khi chưa có remedy. Receipt: outputs/v25/provenance/live_kernel_markers.json.
+
+## 2026-11-16T08:05:43.386876+00:00 — W3 aggregate r1: FAD parity
+Đã collect ERROR và hash evidence: repeats đã kiểm, chưa có summary. Assertion Actual-cohort FAD parity failed trong w3_aggregate_stats.summarize; không coi 8 shard COMPLETE là aggregate PASS. Remedy: probe pinned-reference FAD/timing trên Kaggle, rồi chỉ chạy implementation giữ nguyên evaluator; không nới 1e-6. Các job tai máy và Phase A CPU tiếp tục.

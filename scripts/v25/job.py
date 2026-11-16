@@ -46,8 +46,8 @@ def main():
             assignment=next(j for j in budget['jobs'] if j['index']==index)
             assert assignment['account']==account and assignment['timeout_s']==manifest['timeout_s']
             assert budget['quality_numbers_read']==0
-            # Count every packaged reservation, including prior attempts. A retry
-            # needs a reconciled plan; it cannot silently spend another full cap.
+            # Retain the full historical reservation ledger, including attempts.
+            # FOCUS removed the project cap; retry provenance remains required.
             from a_budget import load as phase_a_budget
             reservation=phase_a_budget(root)
             assert folder.name in reservation['current_jobs'], 'Superseded attempt cannot launch'
@@ -101,9 +101,9 @@ def main():
             fresh = quota(api); manifest['quota_before'] = dict(observed_utc=now(), **fresh)
             # Kaggle quota is session time; a dual-T4 session uses two GPU-hours
             # per quota-hour. Keep the two units explicit.
-            manifest['quota_hours_cap'] = manifest['timeout_s']/3600
+            manifest['forecast_quota_hours'] = manifest['timeout_s']/3600
             manifest['gpu_count'] = 2
-            assert fresh['available_hours'] >= manifest['quota_hours_cap']
+            assert fresh['available_hours'] > 0, 'No actual Kaggle quota available'
         from kagglesdk.kernels.types.kernels_api_service import ApiSaveKernelRequest, ApiGetKernelRequest
         request = ApiSaveKernelRequest(); request.slug = metadata['id']; request.new_title = metadata['title']
         request.text = source; request.language = 'python'; request.kernel_type = 'script'
@@ -112,7 +112,17 @@ def main():
         if gpu:
             request.machine_shape = 'NvidiaTeslaT4'
         request.docker_image = IMAGE; request.docker_image_pinning_type = 'original'
-        request.session_timeout_seconds = manifest['timeout_s']
+        if (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
+            # Existing timeout_s remains historical forecast metadata. New
+            # sessions use only the platform ceiling and actual available quota.
+            runtime_limit=min(43200,int(fresh['available_hours']*3600)) if gpu else 43200
+            assert runtime_limit>0
+            manifest['requested_session_timeout_s']=runtime_limit
+            manifest['session_limit_basis']='Kaggle platform ceiling / actual quota; no project cap'
+            manifest['project_quota_cap']=None
+        else:
+            runtime_limit=manifest['timeout_s']
+        request.session_timeout_seconds = runtime_limit
         request.dataset_data_sources = metadata['dataset_sources']; request.kernel_data_sources = metadata['kernel_sources']
         request.competition_data_sources = []
         manifest['status'] = 'SUBMITTING'; manifest['start_utc'] = now(); write(path, manifest)

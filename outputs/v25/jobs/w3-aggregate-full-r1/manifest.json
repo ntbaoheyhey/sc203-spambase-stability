@@ -153,18 +153,43 @@
     "test_w3_aggregate.py": "98bbd3ecc76da1f721b2c4d2b208913d7bfdae611e0ab968979962b0f984928c"
   },
   "script_sha256": "f079e9f149c3b238f8820c0ab87c421d7c197a0a14fc26678f4cdeb5e9ed5924",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/w3-aggregate-full-r1/collected/w3-aggregate/repeat_verification.json",
+      "bytes": 179,
+      "sha256": "61f4487a5e00c6acac613491a2d2ac035b9dc822010ad4fc6a304cb2ef48a88a"
+    }
+  ],
+  "start_utc": "2026-11-16T07:58:06.849487+00:00",
+  "end_utc": "2026-11-16T07:59:34.829297+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "Actual-cohort FAD parity assertion: accelerated thin-SVD differs from pinned eigenvalue-threshold implementation; no summary produced",
   "timeout_s": 14400,
   "attempt": 1,
   "created_utc": "2026-11-16T07:56:54.783380+00:00",
   "result_path": "w3-aggregate/result.json",
   "collect_roots": [
     "w3-aggregate"
-  ]
+  ],
+  "submission_commit": "ece06be47a7c965d46aee7225c465b1aa4484d22",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T07:58:06.849332+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145353527,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T07:59:32.735175+00:00",
+  "remote_log": {
+    "kernel_ref": "tietietie/sc203-v25-w3-aggregate-full-r1",
+    "bytes": 1987,
+    "sha256": "6658907283b9edb54138e56b5605e048ee90d947fe6e93766e4cfbbe0a5524f4",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "failure_class": "CODE"
 }
