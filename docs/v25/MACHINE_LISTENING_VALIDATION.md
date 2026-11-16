@@ -1,6 +1,6 @@
 # Validation machine-listening — bảng hiện hành
 
-Cập nhật 2026-11-16T06:41:43.853787+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
+Cập nhật 2026-11-16T07:19:47.171542+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
 
 | Domain | Code | Ear / version | Substrate | n paired | AUC medium [CI95] | Swap | Self FA | Harmless FA | Verdict / thiếu |
 |---|---|---|---|---:|---|---:|---:|---:|---|
@@ -91,6 +91,8 @@ Cập nhật 2026-11-16T06:41:43.853787+00:00. Đã kiểm từ manifest/hash; k
 **Cặp đủ điều kiện chuyển W2 trên vocal-source domain:** chưa có.
 **Cặp đủ điều kiện chuyển W2 trên no-vocal:** chưa có.
 Không suy cohort vocal sang no-vocal. E1 không áp dụng cho no-vocal; E7 không ghép mono ViSQOL thành pair spatial.
+
+E2m full: giữ280pilot records;36nguồn còn lại theo6shards. Trạng thái hiện hành: {'QUEUED': 1, 'SUBMITTED': 3}. Chỉ aggregate40 đã COMPLETE và hash-verified mới xét adoption; không gộp AUC/threshold theo shard.
 
 Qwen pilot COMPLETE80calls/4sources,0validJSON: schemaFAIL; không full/retry prompt. Evidence: `machine-listener-pilot-r1/collected/machine-listener/`.
 ASR pilot200keys đã hoàn tất; correctedEOS analysis riêng có4/4fixturesPASS,164/200CERvalid và36capped. Recipe hiện hành chưa đủfeasibility/full40, khôngtăngcap/thaynguồn đểcứu. Originalrecords/validation giữnguyên; bảng dùng correctedanalysis đãhash.

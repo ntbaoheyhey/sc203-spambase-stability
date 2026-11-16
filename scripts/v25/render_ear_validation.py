@@ -1,5 +1,6 @@
 """Render verified Kaggle verdicts; no local statistical calculations."""
 from datetime import datetime,timezone
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -33,6 +34,9 @@ def main():
     asr_job='ear-pair-intelligibility-cap-analysis-r1' if corrected.exists() else 'ear-pair-intelligibility-pilot-r3'
     asr_root='asr-cap-analysis' if corrected.exists() else 'intelligibility'
     muted_job='ear-pair-e2m-pilot-r2' if Path('outputs/v25/jobs/ear-pair-e2m-pilot-r2/manifest.json').exists() else 'ear-pair-e2m-pilot-r1'
+    muted_full=Path('outputs/v25/jobs/ear-pair-e2m-full-aggregate-r1/manifest.json')
+    if muted_full.exists() and json.loads(muted_full.read_text())['status']=='COMPLETE':
+        muted_job=muted_full.parent.name
     entries += [('vocal','EINT',asr_job,asr_root,['Whisper_CER','ViSQOL_shared_headroom']),
         ('vocal','E2m',muted_job,'ear-pair',['primary_DSP','ViSQOL_shared_headroom'])]
     for domain,code,job,root,names in entries:
@@ -48,7 +52,11 @@ def main():
                 pairs_by_domain[domain].append(code)
             for ear,v in validation.items():
                 accepted=code in v['accepted_codes'] and v['phase']=='validation'
-                verdict='ADOPTED' if accepted else 'FAILED' if v['phase']=='validation' else 'UNVALIDATED'
+                medium=[r for r in v['rows'] if r['level']==1]
+                complete=(v['phase']=='validation' and len(medium)==2 and
+                    v['calibration'][code]['complete'] and
+                    all(r['n_pairs']==r['n_self_valid']==40 for r in medium))
+                verdict='ADOPTED' if accepted else 'FAILED' if complete else 'UNVALIDATED'
                 if accepted:adopted_by_domain[domain].setdefault(code,[]).append(ear)
                 for row in v['rows']:
                     if row['level']!=1:continue
@@ -68,10 +76,14 @@ def main():
     for substrate in ['C','Cv']:
         lines.append(f'| not validated | E10 | drift family | {substrate} | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |')
     adopted=adopted_by_domain['vocal'];pairs=sorted(pairs_by_domain['vocal'])
+    muted_states=Counter(json.loads(p.read_text())['status'] for p in
+        Path('outputs/v25/jobs').glob('ear-pair-e2m-full-p[0-5]-r1/manifest.json'))
     lines += ['', '**Tai qua TRAIN gate:** '+(json.dumps(adopted,ensure_ascii=False) if adopted else 'chưa có.'),
         '**Cặp đủ điều kiện chuyển W2 trên vocal-source domain:** '+(', '.join(pairs) or 'chưa có.'),
         '**Cặp đủ điều kiện chuyển W2 trên no-vocal:** '+(', '.join(sorted(pairs_by_domain['no_vocal'])) or 'chưa có.'),
         'Không suy cohort vocal sang no-vocal. E1 không áp dụng cho no-vocal; E7 không ghép mono ViSQOL thành pair spatial.', '',
+        'E2m full: giữ280pilot records;36nguồn còn lại theo6shards. Trạng thái hiện hành: '+str(dict(muted_states))+
+        '. Chỉ aggregate40 đã COMPLETE và hash-verified mới xét adoption; không gộp AUC/threshold theo shard.', '',
         'Qwen pilot COMPLETE80calls/4sources,0validJSON: schemaFAIL; không full/retry prompt. Evidence: `machine-listener-pilot-r1/collected/machine-listener/`.',
         'ASR pilot200keys đã hoàn tất; correctedEOS analysis riêng có4/4fixturesPASS,164/200CERvalid và36capped. Recipe hiện hành chưa đủfeasibility/full40, khôngtăngcap/thaynguồn đểcứu. Originalrecords/validation giữnguyên; bảng dùng correctedanalysis đãhash.',
         'Gate giữ nguyên AUCmedium≥.85,swap≥.90,selfFA≤.10,≥40paired cảC/Cv và đủcontrols. Pilot không adopted. Hit@10%FPR/confusion giữ đầy đủ trong JSON bảng chi tiết.',
