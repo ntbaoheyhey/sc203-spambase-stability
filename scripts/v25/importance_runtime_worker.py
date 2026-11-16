@@ -10,6 +10,7 @@ import tarfile
 import time
 from types import SimpleNamespace
 import urllib.request
+import urllib.error
 
 
 def sha(path):
@@ -22,9 +23,19 @@ def main(spec):
     from runlog import append_run,FIELDS
     start=time.monotonic();out=Path('importance-runtime');out.mkdir()
     wheels=out/'wheels';wheels.mkdir()
+    # A previous session had temporary DNS failure despite internet=true.
+    # Keep transport retries separate from package/version compatibility.
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen('https://pypi.org/pypi/optuna/4.5.0/json',timeout=30) as response:
+                assert json.load(response)['info']['version']=='4.5.0'
+            break
+        except (urllib.error.URLError,TimeoutError):
+            if attempt==2:raise
+            time.sleep(20*(attempt+1))
     with (out/'download.log').open('w') as log:
         subprocess.run([sys.executable,'-m','pip','download','--only-binary=:all:','--disable-pip-version-check',
-                        '--dest',str(wheels),*spec['requirements']],stdout=log,stderr=log,check=True,timeout=600)
+                        '--timeout','30','--retries','3','--dest',str(wheels),*spec['requirements']],stdout=log,stderr=log,check=True,timeout=600)
     pins=[]
     for path in sorted(wheels.glob('*.whl')):
         name,version,_,_=parse_wheel_filename(path.name)

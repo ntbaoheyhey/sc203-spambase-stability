@@ -39,8 +39,8 @@
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "SUPERSEDED_PRE_SUBMIT",
+  "failure_cause": "Metadata label error before execution: scored pilot is O00, not O01; old run.py retained unchanged",
   "timeout_s": 10800,
   "attempt": 1,
   "created_utc": "2026-11-16T01:54:38.387600+00:00",
@@ -49,5 +49,7 @@
     "a-score",
     "runtime-lock.json",
     "offline-bootstrap"
-  ]
+  ],
+  "hold_reason": "Verify pilot O00/O01 against locked projection and waveform SHA before submission",
+  "superseded_by": "a-reused-pilot-score-r2"
 }

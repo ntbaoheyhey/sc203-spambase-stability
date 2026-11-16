@@ -1,5 +1,6 @@
 """Complete metadata package for the importance runtime, no local install."""
 import ast
+import argparse
 import base64
 from datetime import datetime,timezone
 import hashlib
@@ -10,8 +11,10 @@ import zlib
 
 
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--revision',type=int,choices=[1,2,3],default=1)
+    args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
-    job='a-importance-runtime-r1';owner='sirvesta128';ref=owner+'/sc203-v25-'+job
+    job=f'a-importance-runtime-r{args.revision}';owner='sirvesta128';ref=owner+'/sc203-v25-'+job
     versions=dict(optuna='4.5.0',sklearn='1.7.2',numpy='2.2.6',scipy='1.15.3',joblib='1.5.2',threadpoolctl='3.6.0')
     requirements=[('scikit-learn' if k=='sklearn' else k)+'=='+v for k,v in versions.items()]
     files={'importance_runtime_worker.py':Path('scripts/v25/importance_runtime_worker.py').read_text(),
@@ -43,6 +46,9 @@ if __name__=='__main__':
                   collect_paths=['importance-runtime/result.json','importance-runtime/RUN_REGISTRY.csv',
                                  'importance-runtime/download.log','importance-runtime/install.log'],
                   collect_roots=['importance-runtime'],versions=versions)
+    if args.revision>1:
+        manifest.update(platform_attempt=args.revision,previous_job=f'a-importance-runtime-r{args.revision-1}',
+            remedy='Fresh private CPU session plus bounded PyPI DNS/connectivity preflight and explicit pip transport timeout/retries')
     for name,data in [('manifest.json',manifest),('kernel-metadata.json',metadata)]:
         (folder/name).write_text(json.dumps(data,indent=2)+'\n')
     print(job,'PREPARED; no scientific values read')

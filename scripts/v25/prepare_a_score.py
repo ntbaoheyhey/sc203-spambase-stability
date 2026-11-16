@@ -29,6 +29,7 @@ def main():
     parser.add_argument('--inference-job', default='a-pilot-lquangnhtt-r1')
     parser.add_argument('--pilot', action='store_true')
     parser.add_argument('--reuse-pilot', action='store_true')
+    parser.add_argument('--revision', type=int, default=1)
     parser.add_argument('--account', choices=['aajayagh', 'lquangnhtt'])
     parser.add_argument('--part', type=int, default=0)
     args = parser.parse_args()
@@ -45,20 +46,27 @@ def main():
         assert not args.pilot and args.inference_job=='a-pilot-lquangnhtt-r1' and args.part==0
         plan_path, _, plan=verified('a-projection-r1','a-projection/result.json')
         pilot_table, _, _=verified('a-score-pilot-r1','a-score/result.json')
-        # O01's four waveform scores already exist in the evaluator pilot.
-        # Keep that immutable table and alias its identity at aggregation time.
+        from a_score_identity import projection_aliases
+        pilot_bundle=unpack(Path('outputs/v25/jobs/a-score-pilot-r1/run.py'))
+        aliases=projection_aliases(pilot_bundle['spec']['entries'],plan)
+        scored={(r['to_config_id'],r['item_id']) for r in aliases}
+        # Derive reuse identity from committed parameters and waveform hashes.
         assert plan['matrix_sha256']==result['matrix_sha256'] and plan['cohort_sha256']==result['cohort_sha256']
         selected=[]
         for config in plan['configs']:
-            if config['id']=='O01':
-                continue
             for item_id,pin in config['reused'].items():
+                if (config['id'],item_id) in scored:
+                    continue
                 matches=[r for r in rows if r['item_id']==item_id and r['params']==config['params'] and r['sha256']==pin['sha256'] and r['file']==pin['file']]
                 assert len(matches)==1
                 row=dict(matches[0],inference_config_id=matches[0]['config_id'],config_id=config['id'])
                 selected.append(row)
         assert len(selected)==32 and len({(r['config_id'],r['item_id']) for r in selected})==32
-        job='a-reused-pilot-score-r1';timeout=10800
+        expected={(c['id'],item) for c in plan['configs'] for item in c['reused']}
+        pending={(r['config_id'],r['item_id']) for r in selected}
+        assert not pending & scored and pending | scored == expected and len(expected)==36
+        assert args.revision>=1
+        job=f'a-reused-pilot-score-r{args.revision}';timeout=10800
     elif args.pilot:
         assert args.inference_job == 'a-pilot-lquangnhtt-r1' and args.part == 0
         config = rows[0]['config_id']
@@ -127,6 +135,12 @@ if __name__=='__main__':
         start_utc=None, end_utc=None, gpu_hours=0, cpu_hours=0, status='PREPARED', failure_cause=None,
         timeout_s=timeout, attempt=1, created_utc=datetime.now(timezone.utc).isoformat(),
         result_path='a-score/result.json', collect_roots=['a-score', 'runtime-lock.json', 'offline-bootstrap'])
+    if args.reuse_pilot:
+        manifest['reuse_identity'] = dict(already_scored_aliases=aliases,
+            pending_outputs=len(selected),total_projection_reused=len(expected),
+            projection_sha256=sha(plan_path),pilot_run_sha256=sha('outputs/v25/jobs/a-score-pilot-r1/run.py'))
+        manifest['inputs'].extend(dict(ref=str(p),sha256=sha(p)) for p in
+            [plan_path,pilot_table,Path('scripts/v25/a_score_identity.py')])
     for name, value in [('manifest.json', manifest), ('kernel-metadata.json', metadata)]:
         (folder / name).write_text(json.dumps(value, indent=2) + '\n')
     print(json.dumps(dict(job=job, n_outputs=len(selected), status='PREPARED', local_scientific_calls=0)))

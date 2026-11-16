@@ -1,6 +1,8 @@
 """Kaggle-only provenance fixtures for combining Phase A score tables."""
 from copy import deepcopy
 import unittest
+import json
+from pathlib import Path
 from a_score_identity import verified_rows, projection_aliases
 
 
@@ -53,6 +55,26 @@ class IdentityTests(unittest.TestCase):
             aliases=deepcopy(self.aliases);aliases[0][key]=value
             with self.assertRaises(AssertionError):
                 verified_rows(self.rows,self.entries,self.expected,aliases)
+
+    def test_ambiguous_projection_rejected(self):
+        projection=deepcopy(self.projection)
+        duplicate=deepcopy(projection['configs'][0]);duplicate['id']='O00'
+        projection['configs'].append(duplicate)
+        with self.assertRaises(AssertionError):
+            projection_aliases(self.entries,projection)
+
+    def test_actual_pilot_is_O00_and_complement_is_disjoint(self):
+        fixture=json.loads(Path('real_identity_fixture.json').read_text())
+        aliases=projection_aliases(fixture['entries'],fixture['projection'])
+        self.assertEqual({r['to_config_id'] for r in aliases},{'O00'})
+        self.assertEqual({r['params']['steps'] for r in aliases},{10})
+        scored={(r['to_config_id'],r['item_id']) for r in aliases}
+        all_reused={(c['id'],item) for c in fixture['projection']['configs'] for item in c['reused']}
+        remaining=all_reused-scored
+        self.assertEqual(len(remaining),32)
+        self.assertEqual({c for c,_ in remaining},{f'O{i:02d}' for i in range(1,9)})
+        self.assertEqual(len(all_reused),36)
+        self.assertFalse(scored & remaining)
 
 
 if __name__=='__main__':

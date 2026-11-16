@@ -167,3 +167,6 @@ Orchestration: ưu tiên gói mentor E2m/no-vocal đã commit trước allocatio
 
 ## 2026-11-16T02:17:28.557058+00:00 — W2/W4 acceptance và runtime A
 Đã kiểm w2-w4-tests-r1:10/10PASS,0errors/failures,1,493802638sCPU,hash/registry đãthu. Code W2score/aggregate và preparers đãAST-check, chưa package audiojob vìchưa adoptedear. No-vocalpreparer giữcùngmeasurementhash và chỉmởsaupairvocalPASS+assets40. ĐãmởSonicMasterv5A.4 đểkhóamappinginputcode bảo thủ; chưađọcpanelquality. ĐãmởlạiOptuna4.5.0API/implementation vàsklearn1.7.2, khóa môi trườngimportance riêng; runtimepackage sẵn, chưacoiimportprobePASS. Learn/A_FINAL.md ghiLOOCVtheoconfig vàPEDtop25%; khôngđổipinnedaudioevaluator.
+
+## 2026-11-16T02:23:07.405555+00:00 — sửa provenance pilot trước submit
+Đã kiểm params và cả4waveformSHA: pilot-s10-Euler-g1 làO00, khôngO01. Entry trước vềO01 bị đính chính; synthetic6/6PASS không chứng minh tênconfig thật. R1reuse chưa chạy, giữ nguyênbundle và supersede; r2giữ32outputsO01–O08, union36khôngtrùng. Fixture8cases mới dùng metadata thật trênKaggle; khôngrescore4O00, khônginference lại. Importance-runtime r1 lỗiPyPI DNS; r2 bổ sung preflight transport, khôngđổi pins/evaluator.

@@ -142,3 +142,5 @@ Prediction hạ tầng: ngưỡng TRAIN giữ nguyên, single-family/domain chư
 
 ## H-A-runtime-v1 — trước runtime job
 Acceptance: mọi wheel khớp PyPI filename/size/SHA, isolated import đúng sáu version đãpin, khôngreadquality/audio/model. Falsifier: bất kỳ hash/version/import fail thì không dùng runtime choimportance. Runtime riêng cho statisticalanalysis, khôngsửa authoritative audio evaluator. Fullimportance vẫn cần40jointcomplete vàfixtures trước data.
+# H-A-identity-r2 — 2026-11-16 02:22 UTC, trước Kaggle fixtures
+Prediction: metadata thật của a-score-pilot ánh xạ duy nhất sang O00 bằng toàn bộ params và waveform SHA; 32 outputs mới hợp với 4 đã chấm phủ đúng 36 reused identities O00–O08, không trùng. Falsifier: không có hoặc có nhiều match, thiếu/trùng identity, hoặc thay đổi một score/control. Fixtures synthetic cũ không chứng minh nhãn O01 đúng; r2 dùng metadata thật, không đọc thêm outcome và không fit từ TEST.

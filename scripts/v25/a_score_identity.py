@@ -32,15 +32,22 @@ def verified_rows(current, entries, expected, aliases=()):
     return result
 
 
-def projection_aliases(entries, projection, destination='O01'):
+def projection_aliases(entries, projection):
     """The four already-scored pilot rows may map only to an exact locked reuse."""
-    config = next(r for r in projection['configs'] if r['id'] == destination)
+    assert len(entries) == len({r['item_id'] for r in entries}) == 4
+    matches = [config for config in projection['configs']
+               if len(config['reused']) == len(entries) and all(
+                   entry['params'] == config['params'] and
+                   config['reused'].get(entry['item_id'], {}).get('sha256') == entry['sha256']
+                   for entry in entries)]
+    assert len(matches) == 1, 'Pilot must match one projection config by params and waveform SHA'
+    config = matches[0]
     aliases = []
     for entry in entries:
         reused = config['reused'].get(entry['item_id'])
         assert reused and reused['sha256'] == entry['sha256']
         assert entry['params'] == config['params']
         aliases.append(dict(from_config_id=entry['config_id'], item_id=entry['item_id'],
-                            to_config_id=destination, sha256=entry['sha256'], params=entry['params']))
+                            to_config_id=config['id'], sha256=entry['sha256'], params=entry['params']))
     assert len(aliases) == len(config['reused']) == 4
     return aliases

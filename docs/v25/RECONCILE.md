@@ -1,12 +1,12 @@
 # Đối chiếu D-0 — v25
 
-## Hiện hành v25j — 2026-11-16T02:17:28.591821+00:00
+## Hiện hành v25j — 2026-11-16T02:23:50.176070+00:00
 | Mục | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|
-| S1–S3 | DONE | Không STOP; 128822812672 bytes free; legacy5 SHA nguyên; session36633/push đã kiểm |
-| A reconcile | IN PROGRESS | {'COMPLETE': 4, 'RUNNING': 3, 'PREPARED': 6}; reservation31.186251956944446/32; dispatcher['43843'] |
+| S1–S3 | DONE | Không STOP; 127859970048 bytes free; legacy5 SHA nguyên; session36633/push đã kiểm |
+| A reconcile | IN PROGRESS | {'COMPLETE': 5, 'RUNNING': 2, 'PREPARED': 6}; reservation31.186251956944446/32; dispatcher['43843'] |
 | A scoring | IN PROGRESS | J02/J11 analysis có; O00 chờp10+4pilot reuse; p00 làJ20; chưaOFAT/fANOVA |
-| M1 | IN PROGRESS | full40 {'PREPARED': 7, 'RUNNING': 1, 'SUBMITTED': 1}; Qwen schemaFAIL0/80; ASR RUNNING; chưa adopted pair |
+| M1 | IN PROGRESS | full40 {'PREPARED': 7, 'RUNNING': 2}; Qwen schemaFAIL0/80; ASR RUNNING; chưa adopted pair |
 | W3 | IN PROGRESS | {'RUNNING': 5, 'PREPARED': 3}; full aggregate chưa chạy; không fit từ TEST |
 | M2/M3 | IN PROGRESS | W2/taxonomy chờ M1; R1draft Markdown+PDF10p, figures/candidatesv2 còn thiếu |
 | P/Q/S/T/D | NOT STARTED | Chờ M3; F8 trống cấm Phase T |
@@ -97,3 +97,9 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 
 ## Tiếp tục 2026-11-16T02:17:28.591821+00:00
 Đã kiểm session36633/push6cba41fb10, STOP vắng, legacy5SHA nguyên. GPU dispatcher['43843'], CPU dispatcher['46129']; mỗi loại tối đa1. A {'COMPLETE': 4, 'RUNNING': 3, 'PREPARED': 6}; W3 {'RUNNING': 5, 'PREPARED': 3}; ears {'PREPARED': 7, 'RUNNING': 1, 'SUBMITTED': 1}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.
+
+## Tiếp tục 2026-11-16T02:23:19.202247+00:00
+Đã kiểm session36633/push6cba41fb10, STOP vắng, legacy5SHA nguyên. GPU dispatcher['43843'], CPU dispatcher['46129']; mỗi loại tối đa1. A {'COMPLETE': 4, 'RUNNING': 3, 'PREPARED': 6}; W3 {'RUNNING': 5, 'PREPARED': 3}; ears {'PREPARED': 7, 'RUNNING': 2}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.
+
+## Tiếp tục 2026-11-16T02:23:50.176070+00:00
+Đã kiểm session36633/push6cba41fb10, STOP vắng, legacy5SHA nguyên. GPU dispatcher['43843'], CPU dispatcher['46129']; mỗi loại tối đa1. A {'COMPLETE': 5, 'RUNNING': 2, 'PREPARED': 6}; W3 {'RUNNING': 5, 'PREPARED': 3}; ears {'PREPARED': 7, 'RUNNING': 2}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.

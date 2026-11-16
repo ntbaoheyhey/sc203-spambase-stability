@@ -39,8 +39,8 @@ def main():
     files = {n: old['files'][n] for n in ['a_chunk_stats.py', 'pinned_fad.py', 'method_v25i_stats.py', 'runlog.py']}
     files['a_chunk_analysis_worker.py'] = Path('scripts/v25/a_chunk_analysis_worker.py').read_text()
     files['a_score_identity.py'] = Path('scripts/v25/a_score_identity.py').read_text()
-    identity_proof, identity_manifest, identity_tested = verified('a-identity-tests-r1','a-identity-tests/result.json')
-    assert identity_tested['all_pass'] and identity_tested['tests']==6
+    identity_proof, identity_manifest, identity_tested = verified('a-identity-tests-r2','a-identity-tests/result.json')
+    assert identity_tested['all_pass'] and identity_tested['tests']==8
     assert identity_manifest['source_hashes']['a_score_identity.py']==sha('scripts/v25/a_score_identity.py')
     for name, source in files.items():
         ast.parse(source, filename=name)
