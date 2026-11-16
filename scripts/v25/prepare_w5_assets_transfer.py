@@ -12,10 +12,11 @@ from dispatch_io import read_status
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('action',choices=['prepare','recover','finalize'])
-    p.add_argument('--account',choices=sorted(ALLOWED),required=True);a=p.parse_args()
+    p.add_argument('--account',choices=sorted(ALLOWED),required=True)
+    p.add_argument('--attempt',type=int,choices=[1,2,3],default=1);a=p.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     assert shutil.disk_usage('.').free>=50_000_000_000
-    owner=a.account;job='transport-mentor-w5-assets-'+owner+'-r1'
+    owner=a.account;job='transport-mentor-w5-assets-'+owner+'-r'+str(a.attempt)
     folder=Path('outputs/v25/jobs')/job;label='w5-assets-'+owner+'-r1'
     private=Path('.qa/v25j/private')/(label+'.json')
     receipt=Path('outputs/v25/provenance')/(label+'.json')
@@ -53,7 +54,8 @@ def main():
     def package_ready(state):
         assert not folder.exists() and state['routing_sha256']==sha(route_path)
         api=authenticate(owner);metadata(api,state['descriptor_ref'])
-        package(owner,job,folder,state['pins'],state['descriptor_sha256'],state['descriptor_ref'],route_path)
+        package(owner,job,folder,state['pins'],state['descriptor_sha256'],state['descriptor_ref'],route_path,
+            kernel_slug='sc203-w5-assets-transfer-r'+str(a.attempt),title='SC203 W5 asset transfer r'+str(a.attempt))
         manifest=json.loads((folder/'manifest.json').read_text())
         manifest['inputs'].extend(dict(ref=str(q),sha256=sha(q)) for q in [proof,Path('docs/v25/learn/W5_TRANSPORT.md')])
         manifest['routing_sha256']=sha(route_path)

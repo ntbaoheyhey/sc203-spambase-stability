@@ -52,8 +52,10 @@ def file_sizes(api,ref):
         token=page.next_page_token
 
 
-def package(owner,job,folder,pins,descriptor_sha,descriptor_ref,assets):
-    spec=dict(job=job,account=owner,kernel_ref=owner+'/sc203-v25-'+job,pins=pins,descriptor_sha256=descriptor_sha,
+def package(owner,job,folder,pins,descriptor_sha,descriptor_ref,assets,*,kernel_slug=None,title=None):
+    if kernel_slug is not None:assert kernel_slug.startswith('sc203-') and len(kernel_slug)<=50
+    if title is not None:assert 6<=len(title)<=50
+    spec=dict(job=job,account=owner,kernel_ref=owner+'/'+(kernel_slug or 'sc203-v25-'+job),pins=pins,descriptor_sha256=descriptor_sha,
               code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
     worker=Path('scripts/v25/mentor_transport_worker.py').read_text();ast.parse(worker)
     spec['worker_sha256']=hashlib.sha256(worker.encode()).hexdigest()
@@ -76,7 +78,7 @@ if __name__=='__main__':
         raise SystemExit(1) from None
 '''.replace('__BLOB__',blob)
     ast.parse(source);folder.mkdir();(folder/'run.py').write_text(source)
-    meta=dict(id=spec['kernel_ref'],title='SC203 v25 '+job,code_file='run.py',language='python',kernel_type='script',
+    meta=dict(id=spec['kernel_ref'],title=title or 'SC203 v25 '+job,code_file='run.py',language='python',kernel_type='script',
               is_private=True,enable_gpu=False,enable_internet=True,dataset_sources=[descriptor_ref],kernel_sources=[])
     manifest=dict(account=owner,kernel_ref=spec['kernel_ref'],code_commit=spec['code_commit'],
         inputs=[dict(ref=str(assets),sha256=sha(assets)),dict(ref='docs/v25/learn/MENTOR_TRANSPORT.md',sha256=sha('docs/v25/learn/MENTOR_TRANSPORT.md'))],

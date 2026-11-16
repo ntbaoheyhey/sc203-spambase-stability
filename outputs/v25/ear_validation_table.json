@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-16T05:11:26.052388+00:00",
+  "updated_utc": "2026-11-16T06:41:43.853787+00:00",
   "adopted_ears": {},
   "pair_eligible_vocal_sources": [],
   "adopted_ears_by_domain": {
@@ -130,9 +130,479 @@
       ],
       "job": "ear-pair-intelligibility-cap-analysis-r1",
       "domain": "vocal"
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E2m",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 4,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 4,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 68,
+      "n_swap_valid": 68,
+      "pass_medium": false,
+      "gate_reasons": [
+        "pilot_is_not_full_validation",
+        "incomplete_TRAIN_harmless_calibration",
+        "incomplete_source_pairs",
+        "incomplete_identical_pairs"
+      ],
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal"
+    },
+    {
+      "ear": "primary_DSP",
+      "code": "E2m",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 4,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 4,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 72,
+      "n_swap_valid": 72,
+      "pass_medium": false,
+      "gate_reasons": [
+        "pilot_is_not_full_validation",
+        "incomplete_TRAIN_harmless_calibration",
+        "incomplete_source_pairs",
+        "incomplete_identical_pairs"
+      ],
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal"
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E2m",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 4,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 4,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 68,
+      "n_swap_valid": 68,
+      "pass_medium": false,
+      "gate_reasons": [
+        "pilot_is_not_full_validation",
+        "incomplete_TRAIN_harmless_calibration",
+        "incomplete_source_pairs",
+        "incomplete_identical_pairs"
+      ],
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal"
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "E2m",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 4,
+      "auc": 0.625,
+      "ci95": [
+        0.25,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 4,
+      "harmless_false_alarm_rate": 0.15,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 72,
+      "n_swap_valid": 72,
+      "pass_medium": false,
+      "gate_reasons": [
+        "pilot_is_not_full_validation",
+        "incomplete_TRAIN_harmless_calibration",
+        "incomplete_source_pairs",
+        "AUC_below_0.85_or_missing",
+        "incomplete_identical_pairs"
+      ],
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal"
     }
   ],
-  "cross_artifact_confusion": [],
+  "cross_artifact_confusion": [
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 0.25
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 0.25
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 0.75
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 0.75
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 0.75
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 0.75
+    },
+    {
+      "ear": "primary_DSP",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 0.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 0.25
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "C",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E2",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E3",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E4",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E5",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E6",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E7",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E8",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "target_code": "E2m",
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "substrate": "Cv",
+      "injection": "E9",
+      "level": 1,
+      "n_valid": 4,
+      "firing_rate": 1.0
+    }
+  ],
   "evidence": [
     {
       "job": "ear-pair-intelligibility-cap-analysis-r1",
@@ -140,6 +610,13 @@
       "validation_path": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/validation.json",
       "result_path": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/result.json",
       "manifest": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/manifest.json"
+    },
+    {
+      "job": "ear-pair-e2m-pilot-r2",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-e2m-pilot-r2/collected/ear-pair/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-e2m-pilot-r2/collected/ear-pair/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-e2m-pilot-r2/manifest.json"
     }
   ],
   "labels_produced": 0
