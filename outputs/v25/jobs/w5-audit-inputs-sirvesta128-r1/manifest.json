@@ -1,6 +1,6 @@
 {
   "account": "sirvesta128",
-  "kernel_ref": "sirvesta128/sc203-v25-w5-audit-inputs-sirvesta128-r1",
+  "kernel_ref": "sirvesta128/sc203-w5-audit-inputs-sirvesta128-r1",
   "code_commit": "adddbc2509a247c20028c37ea9d5afd12532f4a8",
   "inputs": [
     {
@@ -25,12 +25,28 @@
     "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
   },
   "script_sha256": "41d209827199c06fcb4dc4635637f6adcfb7126023951002eab3166f36a35cda",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/w5-audit-inputs-sirvesta128-r1/collected/w5-input-audit/RUN_REGISTRY.csv",
+      "bytes": 70038,
+      "sha256": "2456f0ffff4ae3c938a48f1768c2019b3552f7e1601c39d43fac8d1efc4c4210"
+    },
+    {
+      "path": "outputs/v25/jobs/w5-audit-inputs-sirvesta128-r1/collected/w5-input-audit/files.jsonl",
+      "bytes": 41724,
+      "sha256": "f0e5a5030bce81ccf843558b54c74c27c242c56c9b1ba8e6b212823f15db9b24"
+    },
+    {
+      "path": "outputs/v25/jobs/w5-audit-inputs-sirvesta128-r1/collected/w5-input-audit/result.json",
+      "bytes": 753,
+      "sha256": "a9db2f1165351dd9fbe5226c2188398f39970da20a4fc33c644b098f65f94b01"
+    }
+  ],
+  "start_utc": "2026-11-16T06:19:52.219032+00:00",
+  "end_utc": "2026-11-16T06:21:22.178926+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.0045544785655555605,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 3600,
   "attempt": 1,
@@ -43,5 +59,23 @@
   "threshold_fitting": false,
   "method_selection": false,
   "reserve_accessed": false,
-  "budget_scope": "mentor provenance only; no inference or scoring"
+  "budget_scope": "mentor provenance only; no inference or scoring",
+  "submission_commit": "5d854c2c020e41e1a0f041522961c03a53b039e0",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T06:19:52.218941+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145338819,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T06:21:19.723545+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-w5-audit-inputs-sirvesta128-r1",
+    "bytes": 1627,
+    "sha256": "699f809b9831d9830b082398b79598caa3b7adee4037890647145beba1920cbf",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

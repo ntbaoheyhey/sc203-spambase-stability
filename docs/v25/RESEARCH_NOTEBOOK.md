@@ -232,3 +232,10 @@ Cả ba domain jobs fgd-dev COMPLETE, 54/54 nguồn ngoài reserve đã hash-ver
 Đã kiểm runtime snapshot1: 2.904 timing rows, 45/62 configs đủ64 nguồn, bao gồm p11. Handoff nói chưa có p11 là sai; dùng manifest và sessions trong kết quả làm chuẩn. Baseline O00 còn thiếu coverage; không suy fastest config, speedup nhân quả hoặc importance. Tám fixtures xác nhận đúng các source hashes trước aggregate.
 
 W5 audit triển khai theo learn/W5.md và H-W5-INPUT-AUDIT: sáu owner-local CPU packages kiểm3.388 files/4.312 bindings X/V/Cv/S bằng SHA và header, không tải audio về Mac. Bài học từ listing: tên/path tồn tại chưa chứng minh bytes; header cũng không chứng minh finite samples. C tiếp tục dùng canonical T6 receipt; chưa có adopted pair nên chưa detector scoring. Dispatcher chỉ thêm prefix/rank cho audit, giữ cap5CPU/account và commit-before-submit; không gán fixture PASS của runtime cho thay đổi này.
+
+## 16/11/2026 06:40 UTC — W5 audit và routing thực thi
+Đã kiểm5owner audits COMPLETE:2.563files/3.241bindings; lquang825files còn chờslot. Aggregate metadata kiểm exact pinset, hashes/header/receipts; C canonical đủ154, chưa finite-sample proof hoặc detector replication. SoundFile0.14.0/libsndfile1.2.2 từ job sirvesta, không suy môi trường owner khác trước receipt.
+
+Đọc lại Kaggle datasets/API implementation, Google signedURL và hashlib (learn/W5_TRANSPORT). S của mỗi source có đủ7variants trên một owner; routing giữsource group và canonicalC/Cv chỉ khi SHA trùng. Cần310files: lquang98, aaj112, mnh100; tiet/vienta đãowner-local đủarms. Mnh100files/529.041.200bytes đónggói bằng transferworker đãPASS164files, khôngaudio/model vềMac. HaiownerđầyCPU chưa cấpdescriptor để tránhURL hết hạn trongqueue. Chưa có transferreceipt hoặc W5earscore.
+
+P12codec COMPLETE128V/Cv controls thuộc64TRAINsources, config_ids trống. Sửa runtime builder để ghi rõ exclusion này; không tìm a-inference/result.json trongcodecjob, không đổi worker/stats hoặc proof8fixtures. Snapshot mới đợi p10, chưa chạy lại cùngtimingrows.

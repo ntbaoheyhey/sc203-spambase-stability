@@ -48,8 +48,20 @@ def main():
         sources=cohort['source_ids'];assert len(sources)==len(set(sources))==64
         items={r['id']:r for r in cohort['rows']}
         rows=[];sessions=[]
-        jobs=[('a-pilot-lquangnhtt-r1','pilot')]+[(p.parent.name,'sweep') for p in budget['paths']
-            if json.loads(p.read_text())['status']=='COMPLETE']
+        jobs=[('a-pilot-lquangnhtt-r1','pilot')]
+        excluded=[]
+        for allocation in budget['paths']:
+            am=json.loads(allocation.read_text())
+            if am['status']!='COMPLETE':continue
+            if am['result_path']=='a-inference/result.json':
+                assert am['config_ids']
+                jobs.append((allocation.parent.name,'sweep'))
+            else:
+                assert am['result_path']=='a-codec/result.json' and am['config_ids']==[]
+                cp,_,cr=verified(allocation.parent.name,'a-codec/result.json')
+                assert cr['status']=='COMPLETE_A_CODEC_CONTROLS'
+                excluded.append(dict(job=allocation.parent.name,result_sha256=sha(cp),
+                    reason='V/Cv controls are not one of the 62 inference configurations'))
         for source_job,origin in jobs:
             path,manifest,result=verified(source_job,'a-inference/result.json')
             assert result['cohort_sha256']==sha(cohort_path) and result['matrix_sha256']==sha(matrix_path)
@@ -98,6 +110,7 @@ def main():
         source_hashes=spec['source_hashes'],script_sha256=sha(folder/'run.py'),outputs=[],start_utc=None,end_utc=None,
         gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,timeout_s=1200,attempt=1,
         created_utc=datetime.now(timezone.utc).isoformat(),result_path='a-runtime/result.json',collect_roots=['a-runtime'])
+    if not args.tests:manifest['excluded_non_config_jobs']=excluded
     for name,value in [('manifest.json',manifest),('kernel-metadata.json',metadata)]:
         (folder/name).write_text(json.dumps(value,indent=2)+'\n')
     print(job,'PREPARED',len(spec.get('rows',[])),'timing rows; no local statistics')

@@ -1,6 +1,6 @@
 {
   "account": "aajayagh",
-  "kernel_ref": "aajayagh/sc203-v25-w5-audit-inputs-aajayagh-r1",
+  "kernel_ref": "aajayagh/sc203-w5-audit-inputs-aajayagh-r1",
   "code_commit": "adddbc2509a247c20028c37ea9d5afd12532f4a8",
   "inputs": [
     {
@@ -25,12 +25,28 @@
     "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
   },
   "script_sha256": "353c513e8a9ae8859b0a89e28c53ddb0154ba9a1db0dc0b4a11bc87392c3de73",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/w5-audit-inputs-aajayagh-r1/collected/w5-input-audit/RUN_REGISTRY.csv",
+      "bytes": 624869,
+      "sha256": "677556fa8729328019d3dadce11e2bfb3bffa80d9410fbe28317ac22d0abfd48"
+    },
+    {
+      "path": "outputs/v25/jobs/w5-audit-inputs-aajayagh-r1/collected/w5-input-audit/files.jsonl",
+      "bytes": 354673,
+      "sha256": "f408c41c42c958b46da7c5a149a8f7cd758201979d58e20099a4395acf025da3"
+    },
+    {
+      "path": "outputs/v25/jobs/w5-audit-inputs-aajayagh-r1/collected/w5-input-audit/result.json",
+      "bytes": 751,
+      "sha256": "06791cf20c7570641fe22d53c9a2fb50656c13a98c0a3c9eb4c888763e0423ea"
+    }
+  ],
+  "start_utc": "2026-11-16T06:27:05.530750+00:00",
+  "end_utc": "2026-11-16T06:39:53.476562+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.20348797878055558,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 3600,
   "attempt": 1,
@@ -43,5 +59,40 @@
   "threshold_fitting": false,
   "method_selection": false,
   "reserve_accessed": false,
-  "budget_scope": "mentor provenance only; no inference or scoring"
+  "budget_scope": "mentor provenance only; no inference or scoring",
+  "submission_commit": "5d854c2c020e41e1a0f041522961c03a53b039e0",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T06:27:05.530692+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p01-aajayagh-r2-score-p2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-w3-score-p5-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-w3-score-p6-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-w3-score-p7-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145339902,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T06:39:48.055614+00:00",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-w5-audit-inputs-aajayagh-r1",
+    "bytes": 2217,
+    "sha256": "5199e14938a0baf2a39e0760d4a344b39673be9888b8c0f1875b75e013429646",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

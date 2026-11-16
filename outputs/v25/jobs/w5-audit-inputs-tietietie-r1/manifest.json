@@ -1,6 +1,6 @@
 {
   "account": "tietietie",
-  "kernel_ref": "tietietie/sc203-v25-w5-audit-inputs-tietietie-r1",
+  "kernel_ref": "tietietie/sc203-w5-audit-inputs-tietietie-r1",
   "code_commit": "adddbc2509a247c20028c37ea9d5afd12532f4a8",
   "inputs": [
     {
@@ -25,12 +25,28 @@
     "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
   },
   "script_sha256": "46d60f76207f2d7d9ede84409a19f8a8f981955e72e21c3cd0ebfd0bbe7200e0",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/w5-audit-inputs-tietietie-r1/collected/w5-input-audit/RUN_REGISTRY.csv",
+      "bytes": 398743,
+      "sha256": "7e9b6de4fb6da867dd339dd6ceaa2216383610a361b56c9d982ec9b308c51e91"
+    },
+    {
+      "path": "outputs/v25/jobs/w5-audit-inputs-tietietie-r1/collected/w5-input-audit/files.jsonl",
+      "bytes": 222022,
+      "sha256": "729eeb084ea3324f47b542e8ba6fc7316bc78b414c28426b6a187e7855193876"
+    },
+    {
+      "path": "outputs/v25/jobs/w5-audit-inputs-tietietie-r1/collected/w5-input-audit/result.json",
+      "bytes": 752,
+      "sha256": "b08dc8a9ef8a23911291ee1171babf01c8015925da2093985180ea19e8fc0986"
+    }
+  ],
+  "start_utc": "2026-11-16T06:19:55.554601+00:00",
+  "end_utc": "2026-11-16T06:25:24.860571+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.07538284292722225,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 3600,
   "attempt": 1,
@@ -43,5 +59,23 @@
   "threshold_fitting": false,
   "method_selection": false,
   "reserve_accessed": false,
-  "budget_scope": "mentor provenance only; no inference or scoring"
+  "budget_scope": "mentor provenance only; no inference or scoring",
+  "submission_commit": "5d854c2c020e41e1a0f041522961c03a53b039e0",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T06:19:55.554476+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145338826,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T06:25:20.815591+00:00",
+  "remote_log": {
+    "kernel_ref": "tietietie/sc203-w5-audit-inputs-tietietie-r1",
+    "bytes": 1968,
+    "sha256": "cc4558df9e7faffa36c4bbfca63928a405e8056c6982f6f8ad53c160ba183d7e",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }
