@@ -10,7 +10,7 @@ from registry import FIELDS, import_manifest, read_registry, registry_paths
 class RegistryTests(unittest.TestCase):
     def test_spill_preserves_rows_and_conflict_is_atomic(self):
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);source=root/'source.csv';target=root/'merged.csv';manifest=root/'manifest.json'
+            root=Path(directory);source=root/'RUN_REGISTRY.csv';target=root/'merged.csv';manifest=root/'manifest.json'
             rows=[]
             for index in range(12):
                 row=dict.fromkeys(FIELDS,'')

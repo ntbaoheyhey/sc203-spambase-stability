@@ -1,5 +1,7 @@
 # Validation machine-listening — chưa có adopted pair
 
+16/11/2026: Qwen pilot COMPLETE80calls/4sources,0/80validJSON; memory feasible nhưng schema FAIL, không chạy full và không adopted. Evidence: machine-listener-pilot-r1/collected/machine-listener/result.json, raw verdicts và manifest hashes. Các rows v2 phía dưới vẫn chờ slot CPU.
+
 Cập nhật 2026-11-16T01:16:40.389261+00:00. Đã kiểm các kết quả dưới đây; full v2 chưa chạy. Không có human listening.
 
 | Code | Ear / version | Substrate | n paired | AUC medium [CI95] | Swap | Self FA | Harmless FA | Verdict / thiếu |

@@ -1,0 +1,18 @@
+test_retry_conflict_and_hash (test_registry.RegistryTests.test_retry_conflict_and_hash) ... ok
+test_spill_preserves_rows_and_conflict_is_atomic (test_registry.RegistryTests.test_spill_preserves_rows_and_conflict_is_atomic) ... ERROR
+
+======================================================================
+ERROR: test_spill_preserves_rows_and_conflict_is_atomic (test_registry.RegistryTests.test_spill_preserves_rows_and_conflict_is_atomic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/kaggle/working/test_registry.py", line 26, in test_spill_preserves_rows_and_conflict_is_atomic
+    self.assertEqual(import_manifest(manifest,target,max_bytes=900)['total'],12)
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/registry.py", line 66, in import_manifest
+    raise ValueError('No verified per-run CSV in manifest')
+ValueError: No verified per-run CSV in manifest
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.049s
+
+FAILED (errors=1)
