@@ -56,14 +56,17 @@ def encode_rows(rows, header=False):
     return stream.getvalue().encode('utf-8')
 
 
-def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000, allow_asr_checkpoint=False, allow_e2m_checkpoint=False):
+def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000, allow_asr_checkpoint=False, allow_e2m_checkpoint=False, allow_full40_checkpoint=False):
     manifest_path, target, root = Path(manifest_path), Path(target), Path(root)
     manifest = json.loads(manifest_path.read_text())
     checkpoint_items=None
     e2m_partial = manifest['status'] != 'COMPLETE' and allow_e2m_checkpoint
-    if allow_asr_checkpoint and allow_e2m_checkpoint:
+    full40_partial = manifest['status'] != 'COMPLETE' and allow_full40_checkpoint
+    if sum([allow_asr_checkpoint, allow_e2m_checkpoint, allow_full40_checkpoint]) > 1:
         raise ValueError('Select one checkpoint type')
-    if manifest['status'] != 'COMPLETE' and not e2m_partial:
+    if allow_full40_checkpoint and not full40_partial:
+        raise ValueError('Full40 checkpoint import requires a terminal partial origin')
+    if manifest['status'] != 'COMPLETE' and not e2m_partial and not full40_partial:
         if not allow_asr_checkpoint:
             raise ValueError('Import only COMPLETE jobs; retain failures in manifest')
         if (manifest['status']!='CANCEL_ACKNOWLEDGED' or manifest.get('code')!='EINT'
@@ -105,6 +108,12 @@ def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000, allow_
         except ImportError:
             from src.v25.toolkit.e2m_checkpoint import normalize_checkpoint
         incoming = normalize_checkpoint(manifest, incoming, root)
+    if full40_partial:
+        try:
+            from full40_checkpoint import normalize_manifest
+        except ImportError:
+            from src.v25.toolkit.full40_checkpoint import normalize_manifest
+        incoming = normalize_manifest(manifest, incoming, root, manifest_path)
     if checkpoint_items is not None:
         actual=[json.loads(row['other_params_json'])['item_id'] for row in incoming.values()]
         if len(actual)!=len(set(actual)) or set(actual)!=checkpoint_items:
@@ -156,7 +165,7 @@ def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000, allow_
         os.replace(temporary,receipt)
     return dict(imported=len(new), already_present=len(incoming)-len(new),
                 total=len(existing)+len(new), manifest=str(manifest_path),
-                partial_checkpoint=checkpoint_items is not None or e2m_partial,job_status=manifest['status'])
+                partial_checkpoint=checkpoint_items is not None or e2m_partial or full40_partial,job_status=manifest['status'])
 
 
 def main():
@@ -166,10 +175,11 @@ def main():
     parser.add_argument('--root', default='.')
     parser.add_argument('--allow-asr-checkpoint',action='store_true')
     parser.add_argument('--allow-e2m-checkpoint',action='store_true')
+    parser.add_argument('--allow-full40-checkpoint',action='store_true')
     args = parser.parse_args()
     for path in args.manifest:
         print(json.dumps(import_manifest(path, args.registry, args.root,allow_asr_checkpoint=args.allow_asr_checkpoint,
-            allow_e2m_checkpoint=args.allow_e2m_checkpoint)))
+            allow_e2m_checkpoint=args.allow_e2m_checkpoint,allow_full40_checkpoint=args.allow_full40_checkpoint)))
 
 
 if __name__ == '__main__':

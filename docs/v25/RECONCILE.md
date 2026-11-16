@@ -1,15 +1,17 @@
 # Đối chiếu D-0 — v25
 
-## Hiện hành v25k — 2026-11-16T10:33:55.462155+00:00
+## Hiện hành v25k — 2026-11-16T13:40:06.591274+00:00
+Dữ liệu từ manifest hiện hành; audit live gần nhất: `outputs/v25/provenance/live_v25k_20261116T133934Z.json`.
+
 | Mục | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|
-| S1–S3 | DONE | Không STOP; hơn 125 GB trống; 5 SHA legacy nguyên; phiên 82339 exit 0; commit 621ef2e6cf đã push |
-| A reconcile | DONE | 13/13 allocations COMPLETE; 62 × 64 đầu ra; một CPU dispatcher 78497 đúng worktree, không GPU dispatcher |
-| A scoring | IN PROGRESS | 8/40 joint đã phân tích; O00 đã chấm 64/64 nguồn; đã phân tích; OFAT/seed/fANOVA chưa đủ |
-| M1 | IN PROGRESS | 9 full40 và 6 E2m full36 RUNNING; chưa có pair vocal/no-vocal; output listing trống không chứng minh chưa có checkpoint |
-| W3 | DONE | Aggregate r2 COMPLETE: 192 nguồn, 16 repeats, 2.960 giá trị lặp giống hệt; FAD pinned reference |
-| M2/M3 | IN PROGRESS | W2/taxonomy chờ freeze; PDF nháp 6 trang chính/13 tổng đã kiểm; 20/20 fixture guard PASS; registry 18.218 hàng |
-| P/Q/S/T/D | NOT STARTED | Chờ M3; F8 trống cấm Phase T |
+| S1–S3 | DONE | STOP vắng; 87.3 GB trống; năm SHA legacy đã kiểm trong receipt phiên; 82339 không còn trong runtime, giữ exit 0 gốc |
+| A reconcile | DONE | 13/13 allocations, 62 × 64 đầu ra; CPU dispatcher [78497]; không GPU dispatcher |
+| A scoring | IN PROGRESS | {'PREPARED': 55, 'COMPLETE': 28, 'RUNNING': 5}; 8/40 joint + O00 đã phân tích; seed floor/OFAT/fANOVA còn thiếu |
+| M1 | IN PROGRESS | Full40 {'CANCEL_ACKNOWLEDGED': 1, 'RUNNING': 8}; E2m aggregate COMPLETE; cặp theo miền {"vocal": [], "no_vocal": []}; live listing trống không chứng minh thiếu checkpoint |
+| W3 | DONE | Aggregate r2: 192 nguồn, 16 repeats, 2.960 giá trị lặp giống hệt; FAD pinned reference |
+| M2/M3 | IN PROGRESS | W2/taxonomy chờ freeze; PDF nháp 6/13 trang; guard r3 30/30 PASS; registry 21641 hàng |
+| P/Q/S/T/D | NOT STARTED | Chờ M3; F8 trống, không Phase T |
 
 Các bảng dưới là lịch sử v25g/v25i; trạng thái mới ưu tiên bảng hiện hành và manifest.
 
@@ -294,3 +296,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 - 16/11/2026 19:47 VN — phiên tiếp tục: 44040 exit 0, index p22 đã kiểm hash output/registry/PDF; trang PDF 6 đọc được, 13 trang tổng. 82339 không còn truy vấn được, giữ receipt cũ. STOP vắng, 92,79 GB trống, năm SHA legacy nguyên; commit batch đã stage rồi đọc live dispatcher, không tạo lần chạy trùng.
 
 - 16/11/2026 20:24 VN — phiên tiếp tục v25k: session 82339 không còn trong runtime; giữ bằng chứng exit 0 gốc. PDF/source đúng SHA, 13/6 trang; năm SHA legacy nguyên. Live audit 20:24: 14 RUNNING, không lỗi API hoặc submit; CPU dispatcher 78497 duy nhất, cwd đúng, giữ nguyên. Gộp kiểm routing continuation đã có với receipt 20:07/20:24; chưa có kết quả khoa học mới, chưa launch continuation. Receipt: outputs/v25/provenance/resume_v25k_20261116T1324.json.
+
+2026-11-16T13:58:08.746019+00:00: phiên tiếp tục v25k; dispatcher 78497 duy nhất. E1 CANCEL_ACKNOWLEDGED, 733 records giữ nguyên; p20/p21 COMPLETE, registry 21931 hàng. Seed batch và acceptance continuation PREPARED, chưa chạy. Không resubmit ref cũ; 82339 không còn, PDF đúng SHA.

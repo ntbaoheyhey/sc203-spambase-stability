@@ -47,11 +47,11 @@
   },
   "script_sha256": "6146cd2ed864d01f17ec64729a97e2e8eb92991f9fb10dba86d52b9d4df271bf",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-16T13:40:09.058771+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 10800,
   "attempt": 1,
@@ -137,5 +137,50 @@
     "total_projection_reused": 36,
     "projection_sha256": "435bb070ad0e9f3dc602c5e0c1b358375ec422c15798c692951e3feb0fa3605b",
     "pilot_run_sha256": "bd72140ed55257239ff16bb2eaca3d145a773f3948f4877f769105cf108ecee0"
-  }
+  },
+  "submission_commit": "c1edb671b716936d05210e1ae25fbcc1e1f02af0",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T13:39:58.483536+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-e2-v2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-e3-v2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-e4-v2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-e5-v2-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-16T13:40:09.058763+00:00",
+    "kernel_ref": "lquangnhtt/sc203-v25-a-reused-pilot-score-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "lquangnhtt",
+      "pages": 4,
+      "scoped_refs": 210,
+      "dropped_out_of_scope": 15,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145406565,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T13:57:24.383627+00:00"
 }
