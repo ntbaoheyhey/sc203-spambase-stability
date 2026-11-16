@@ -1,6 +1,6 @@
 # Phase A — tiến độ và số mô tả đã kiểm
 
-Cập nhật 2026-11-16T18:15:20.697726+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 28 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 8/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
+Cập nhật 2026-11-16T18:21:13.222886+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 28 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 8/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
 
 ## Hợp đồng giữ nguyên
 62 cấu hình × 64 nguồn official TRAIN, tách biệt theo nguồn; 22 cấu hình OFAT gồm O00 và 40 cấu hình joint. Matrix SHA `ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb`. EXACT FP32 là reference; pinned CPU FP32 evaluator, T8 NOT ADOPTED. Audio suy luận và chấm điểm chỉ ở hai tài khoản đã có dữ liệu Phase A. Metadata phân tích được chép riêng tư sang tài khoản còn chỗ chạy CPU; không thử lại staging audio trên sáu tài khoản đã loại.
@@ -71,6 +71,8 @@ Mức dao động gần 0 không tự làm hiệu ứng có ý nghĩa thực t�
 
 ## Giả thuyết — verdict đã tính trong từng batch
 Chép trực tiếp verdict từ Kaggle. Mỗi batch chỉ dùng các cấu hình nó chứa; INCONCLUSIVE ở batch thiếu cấu hình không phủ định bằng chứng FALSIFIED của batch khác. H-A5 là claim precision không đáng kể: chỉ một contrast vượt tolerance đã khóa cũng đủ bác bỏ. Các nhánh cần tai hợp lệ tiếp tục INCONCLUSIVE.
+
+Các nhánh cần tai trong batch mới nhất: H-A1 = INCONCLUSIVE; H-A2 = INCONCLUSIVE; H-A3 = INCONCLUSIVE; H-A4 = INCONCLUSIVE; H-A6 = INCONCLUSIVE. Bằng chứng: `outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/hypotheses.json`; thiếu phép đo từ tai được chấp nhận, không thay bằng metric chất lượng tổng quát.
 
 | Batch / giả thuyết | Verdict | Phạm vi và bằng chứng |
 |---|---|---|

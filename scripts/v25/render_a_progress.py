@@ -94,9 +94,13 @@ def main():
         lines+=['','Mức dao động gần 0 không tự làm hiệu ứng có ý nghĩa thực tế. Không chia hiệu ứng cho mức 0; vẫn báo CI và giới hạn thiết kế. '+
             'Thiếu cấu hình hoặc detector không xóa một điều kiện bác bỏ đã đo được. Bằng chứng: `'+origin+'`.']
     if hypothesis_snapshots:
+        _,latest_origin,latest_hypotheses=max(hypothesis_snapshots,key=lambda r:r[0])
         lines+=['','## Giả thuyết — verdict đã tính trong từng batch',
             'Chép trực tiếp verdict từ Kaggle. Mỗi batch chỉ dùng các cấu hình nó chứa; INCONCLUSIVE ở batch thiếu cấu hình không phủ định bằng chứng FALSIFIED của batch khác. '
             'H-A5 là claim precision không đáng kể: chỉ một contrast vượt tolerance đã khóa cũng đủ bác bỏ. Các nhánh cần tai hợp lệ tiếp tục INCONCLUSIVE.',
+            '', 'Các nhánh cần tai trong batch mới nhất: '+
+            '; '.join(hid+' = '+latest_hypotheses[hid]['verdict'] for hid in ['H-A1','H-A2','H-A3','H-A4','H-A6'])+
+            '. Bằng chứng: `'+latest_origin+'`; thiếu phép đo từ tai được chấp nhận, không thay bằng metric chất lượng tổng quát.',
             '', '| Batch / giả thuyết | Verdict | Phạm vi và bằng chứng |','|---|---|---|']
         for _,origin,hypotheses in sorted(hypothesis_snapshots):
             for hid in ['H-A5','H-A7']:
