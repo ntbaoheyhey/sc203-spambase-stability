@@ -23,7 +23,7 @@ colorlinks: true
 | Bốn metric theo từng nhóm lỗi | Chờ nhóm hợp lệ | W3 full đang chạy; FAD phải tính ở mức tập |
 | SonicMaster so với VAE-only | Đủ audio, chưa đủ bảng | W1 có C/X/V/Cv/S; đối chiếu S−V chờ W3 |
 | Đọc SonicMaster/OpenReview, hạn chế giọng robot | Một phần | A.10 đã đọc; OpenReview còn browser challenge |
-| TA: log mọi run và tham số | Có registry và manifest | [16.475 hàng tại checkpoint](../../outputs/v25/RUN_REGISTRY.index.json); T7 có hai hàng backfilled rõ nguồn |
+| TA: log mọi run và tham số | Có registry và manifest | [16.737 hàng tại checkpoint](../../outputs/v25/RUN_REGISTRY.index.json); T7 có hai hàng backfilled rõ nguồn |
 | TA: hyperparameter importance | Đang thực hiện | [Phase A](HYPERPARAM_IMPORTANCE.md), chưa đủ OFAT/seed/fANOVA |
 | TA: venue CORE A/A* và deadline | Đã kiểm lịch/rank | [ICML 2027 A*](VENUE_CHECK.md); fit khoa học chưa xác nhận |
 
@@ -63,7 +63,7 @@ Scorer có thẩm quyền là pinned CPU FP32; T8 không được adopted. Commo
 | Qwen2-Audio pilot | 80 calls, 0 JSON hợp lệ | Schema FAIL; đóng nhánh full, không sửa prompt để cứu |
 | Full DSP + ViSQOL v2 | E1–E9 đang chạy trên 40 nguồn; chưa collect verdict | Chưa có verdict full hoặc adopted pair |
 | ASR intelligibility | Corrected pilot164/200CERvalid;36capped;4/4fixturesPASS | Chưa đủ feasibility full40; pseudo-reference, không phải human intelligibility |
-| E2m instrument attenuation | Pilot r2 COMPLETE280keys/4 nguồn, giữ113+167mới | Chưa adopted; full40 chia6shards, giữ gates |
+| E2m instrument attenuation | Pilot r2 COMPLETE280keys/4 nguồn, giữ113+167mới | Chưa adopted; sáu shard cho36nguồn còn lại đang chạy, giữ280pilot records |
 
 Chi tiết AUC CI, n valid và controls ở [bảng validation](MACHINE_LISTENING_VALIDATION.md); không lấy số pilot để điền full gate. ViSQOL thuộc quality family và có thể thiếu đặc hiệu; pYIN/CREPE cùng pitch family không tạo pair độc lập. E7 không ghép ViSQOL mono làm tai spatial thứ hai.
 
@@ -115,7 +115,7 @@ H-A1–H-A7 chưa có verdict cuối. Giả thuyết cần E1/E5/E6 chưa đư�
 
 # 6. W2/W3/W4 — taxonomy và đối chiếu S với V
 
-**Đã kiểm:** W3 pilot có 25 whole records, 150 segments, năm independent arm repeats identical. Full192+16 đang chấm, chưa có full aggregate. Năm shard W3 đã collect, ba shard còn lại đang chạy. Bộ tổng hợp đã qua **6/6 fixtures trên Kaggle**: coverage, duplicate, missing arm, repeat drift, NA denominator và pairing. W4 binding đã PASS14/14fixtures; test logic PASS không phải kết quả metric full panel.
+**Đã kiểm:** W3 pilot có 25 whole records, 150 segments, năm independent arm repeats identical. Full192+16 đang chấm, chưa có full aggregate. Bảy shard W3 đã collect và hash-verify, p5 còn chạy; tổng hợp full vẫn chờ đủ tám shard. Bộ tổng hợp đã qua **6/6 fixtures trên Kaggle**: coverage, duplicate, missing arm, repeat drift, NA denominator và pairing. W4 binding đã PASS14/14fixtures; test logic PASS không phải kết quả metric full panel.
 
 | Sản phẩm cần cho mentor | Hiện có | Điều kiện hoàn thiện |
 |---|---|---|
@@ -130,7 +130,7 @@ Attribution dự kiến: pre-existing / not-fixed / codec / codec×degradation /
 
 Ba nhóm được chọn theo luật đã khóa: E1 và hai code có S-prevalence cao nhất ≥15% sau validation+agreement, ít nhất một code ≥15% trên no-vocal. Nếu thiếu xét 10% với cờ relaxed; vẫn thiếu thì báo ít hơn ba, không lấy code chưa validated. Nếu E1 fail, ghi “not confirmed by machine ears”.
 
-W5 đã phân loại domain 100/100 Phase R và toàn bộ subset fgd54, cùng T6 checkpoint/settings và bốn fixtures. Chưa chạy detector replication; fgd-dev thiếu 10 reserve còn khóa nên không báo đủ64. [Inventory](W5_REPLICATION.md).
+W5 đã phân loại domain 100/100 Phase R và toàn bộ subset fgd54, cùng T6 checkpoint/settings và bốn fixtures. Input acceptance mới đạt13/13fixtures trên Kaggle; chưa phải detector scoring. Chưa chạy detector replication; fgd-dev thiếu 10 reserve còn khóa nên không báo đủ64. [Inventory](W5_REPLICATION.md).
 
 M2 freeze **19/11 23:59 VN**. FAD là set-level, báo sample size và bias hữu hạn n; bootstrap CI không bỏ bias. W3 metric dùng để mô tả panel cân bằng, không đại diện mặc nhiên phân bố tự nhiên toàn TEST và không chọn phương pháp.
 

@@ -178,3 +178,6 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 
 ## Resume 2026-11-16T07:26:13.365163+00:00
 Đã kiểm: 119815286784 bytes free; STOP vắng, legacy 5 SHA nguyên, HEAD = remote. Không xóa hoặc tải audio/model.
+
+## 2026-11-16T07:42:01.326458+00:00 — working outputs
+Đã đo riêng W: outputs/v25 281M; .qa/v25j 2.9M. Giữ evidence, không xóa; không tải audio/model về Mac.

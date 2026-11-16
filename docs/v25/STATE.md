@@ -1,4 +1,4 @@
-# SC203 v25j — IN_PROGRESS 2026-11-16T07:40:30.819949+00:00
+# SC203 v25j — IN_PROGRESS 2026-11-16T07:43:32.405987+00:00
 M1→M2→M3 rồi paper; tiếp tục làm, không bàn giao; PR #4 draft, không merge.
 SC203-only; không STOP; disk≥50GB; 5 legacy SHA nguyên; Mac chỉ metadata/AST.
 Session36633/push đã kiểm; W5 domains {'COMPLETE': 9, 'ERROR': 1}, 154 nguồn đã collect; chưa W5 ears.
