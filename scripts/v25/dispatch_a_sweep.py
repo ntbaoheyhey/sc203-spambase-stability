@@ -70,7 +70,7 @@ def cycle():
         if row['status'] in {'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED', 'SUBMISSION_REJECTED'}:
             raise RuntimeError('Review required; no automatic retry: ' + path.parent.name)
     # Mentor work has a separate budget and precedes new Phase A allocations.
-    for name in ['ear-pair-intelligibility-pilot-r1','ear-pair-e2m-pilot-r1','t5-novocal-assets-r1','w2-stems-r1']:
+    for name in ['ear-pair-intelligibility-pilot-r1','ear-pair-intelligibility-pilot-r2','ear-pair-e2m-pilot-r1','t5-novocal-assets-r1','w2-stems-r1']:
         path = root / name / 'manifest.json'
         if not path.exists():
             continue
@@ -99,7 +99,7 @@ def cycle():
         # v25j grants mentor validation first access to the next owner-local slot.
         # Do not cancel running jobs or count a prepared package as a live session.
         mentor_waiting = []
-        for name in ['ear-pair-e2m-pilot-r1', 't5-novocal-assets-r1','w2-stems-r1']:
+        for name in ['ear-pair-intelligibility-pilot-r2','ear-pair-e2m-pilot-r1', 't5-novocal-assets-r1','w2-stems-r1']:
             pending = root / name / 'manifest.json'
             if pending.exists():
                 item = json.loads(pending.read_text())

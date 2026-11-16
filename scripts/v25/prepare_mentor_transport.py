@@ -1,0 +1,200 @@
+"""Metadata-only signing, packaging and private dataset finalization."""
+import argparse
+import ast
+import base64
+from datetime import datetime,timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import zlib
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'v24'))
+from kaggle_access import ALLOWED,authenticate,output_pages
+from prepare_ear_pair import sha,verified
+from prepare_t0 import unpack
+
+
+def write(path,row,private=False):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    if private:
+        fd=os.open(path,os.O_CREAT|os.O_TRUNC|os.O_WRONLY,0o600)
+        with os.fdopen(fd,'w') as stream:json.dump(row,stream,indent=2)
+    else:path.write_text(json.dumps(row,indent=2)+'\n')
+
+
+def metadata(api,ref):
+    from kagglesdk.datasets.types.dataset_api_service import ApiGetDatasetMetadataRequest
+    req=ApiGetDatasetMetadataRequest();req.owner_slug,req.dataset_slug=ref.split('/')
+    with api.build_kaggle_client() as client:r=client.datasets.dataset_api_client.get_dataset_metadata(req)
+    assert not r.error_message and r.info.is_private
+    return r
+
+
+def new_dataset(api,owner,slug,files,directories=()):
+    from kagglesdk.datasets.types.dataset_api_service import ApiCreateDatasetRequest
+    req=ApiCreateDatasetRequest();req.owner_slug=owner;req.slug=slug;req.is_private=True
+    req.title='SC203 mentor '+slug.removeprefix('sc203-v25-');req.license_name='other'
+    req.description='Private SC203 mentor inputs; exact source SHA256; no sharing changes.'
+    req.files=files;req.directories=list(directories)
+    with api.build_kaggle_client() as client:r=client.datasets.dataset_api_client.create_dataset(req)
+    assert not r.error
+
+
+def file_sizes(api,ref):
+    result={};token=None
+    while True:
+        page=api.kernels_list_files(ref,page_token=token,page_size=200)
+        result.update({row.name:row.size for row in page.files})
+        if not page.next_page_token:return result
+        token=page.next_page_token
+
+
+def package(owner,job,folder,pins,descriptor_sha,descriptor_ref,assets):
+    spec=dict(job=job,account=owner,kernel_ref=owner+'/sc203-v25-'+job,pins=pins,descriptor_sha256=descriptor_sha,
+              code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
+    worker=Path('scripts/v25/mentor_transport_worker.py').read_text();ast.parse(worker)
+    spec['worker_sha256']=hashlib.sha256(worker.encode()).hexdigest()
+    blob=base64.b64encode(zlib.compress(json.dumps(dict(spec=spec,files={'mentor_transport_worker.py':worker})).encode(),9)).decode()
+    source='''import base64,hashlib,json,sys,zlib
+from pathlib import Path
+BLOB="__BLOB__"
+if __name__=='__main__':
+    try:
+        b=json.loads(zlib.decompress(base64.b64decode(BLOB)))
+        for n,s in b['files'].items():Path(n).write_text(s)
+        sys.path.insert(0,str(Path.cwd()))
+        from mentor_transport_worker import main
+        main(b['spec'])
+    except Exception as error:
+        print('MENTOR_TRANSPORT_FAILED',type(error).__name__,flush=True)
+        raise SystemExit(1) from None
+'''.replace('__BLOB__',blob)
+    ast.parse(source);folder.mkdir();(folder/'run.py').write_text(source)
+    meta=dict(id=spec['kernel_ref'],title='SC203 v25 '+job,code_file='run.py',language='python',kernel_type='script',
+              is_private=True,enable_gpu=False,enable_internet=True,dataset_sources=[descriptor_ref],kernel_sources=[])
+    manifest=dict(account=owner,kernel_ref=spec['kernel_ref'],code_commit=spec['code_commit'],
+        inputs=[dict(ref=str(assets),sha256=sha(assets)),dict(ref='docs/v25/learn/MENTOR_TRANSPORT.md',sha256=sha('docs/v25/learn/MENTOR_TRANSPORT.md'))],
+        source_hashes={'mentor_transport_worker.py':spec['worker_sha256']},script_sha256=sha(folder/'run.py'),
+        outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,
+        timeout_s=7200,attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),result_path='mentor-transport/result.json',
+        collect_roots=['mentor-transport'],collect_paths=['mentor-transport/result.json','mentor-transport/files.jsonl'],
+        transport_scope='mentor only; not Phase A staging',n_files=len(pins),total_bytes=sum(p['bytes'] for p in pins))
+    write(folder/'kernel-metadata.json',meta);write(folder/'manifest.json',manifest)
+    print(job,'PREPARED',len(pins),manifest['total_bytes'])
+
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('action',choices=['prepare','recover','finalize'])
+    parser.add_argument('--account',choices=sorted(ALLOWED-{'aajayagh','lquangnhtt'}),required=True)
+    parser.add_argument('--kind',choices=['basic','asr'],default='basic');args=parser.parse_args()
+    assert not Path('STOP').exists() and not Path('../../STOP').exists()
+    owner=args.account;label='mentor-'+args.kind+'-'+owner+'-r1'
+    job='transport-'+label;folder=Path('outputs/v25/jobs')/job
+    private=Path('.qa/v25j/private')/(label+'.json')
+    receipt=Path('outputs/v25/provenance')/(label+'.json')
+    from kagglesdk.blobs.types.blob_api_service import ApiStartBlobUploadRequest,ApiBlobType
+    from kagglesdk.datasets.types.dataset_api_service import ApiDatasetNewFile,ApiUploadDirectoryInfo
+    import requests
+    if args.action=='recover':
+        import contextlib,io
+        state=json.loads(private.read_text());api=authenticate(owner);metadata(api,state['descriptor_ref'])
+        assert not folder.exists()
+        target=private.parent/(label+'-descriptor');target.mkdir(exist_ok=True,mode=0o700)
+        with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+            api.dataset_download_file(state['descriptor_ref'],'transport-descriptor.json',path=str(target),quiet=True)
+        path=target/'transport-descriptor.json';path.chmod(0o600)
+        assert path.stat().st_size<1_000_000 and sha(path)==state['descriptor_sha256']
+        descriptor=json.loads(path.read_text());assert descriptor['owner']==owner
+        assets,_,_=verified('t5-assets-r2','t5-assets/result.json')
+        package(owner,job,folder,descriptor['pins'],state['descriptor_sha256'],state['descriptor_ref'],assets)
+        return
+    if args.action=='finalize':
+        proof,manifest,result=verified(job,'mentor-transport/result.json')
+        state=json.loads(private.read_text());spec=unpack(folder/'run.py')['spec']
+        assert result['n_files']==len(spec['pins']) and result['descriptor_sha256']==spec['descriptor_sha256']
+        assert result['files']==[dict(**p,uploaded=True) for p in spec['pins']]
+        api=authenticate(owner);ref=owner+'/'+state['target_slug']
+        if not receipt.exists():
+            tree={'files':[],'directories':{}}
+            for pin,token in zip(spec['pins'],state['tokens'],strict=True):
+                node=tree
+                for part in Path(pin['path']).parts[:-1]:node=node['directories'].setdefault(part,{'files':[],'directories':{}})
+                file=ApiDatasetNewFile();file.token=token;node['files'].append(file)
+            def dirs(node):
+                result=[]
+                for name,child in node['directories'].items():
+                    d=ApiUploadDirectoryInfo();d.name=name;d.files=child['files'];d.directories=dirs(child);result.append(d)
+                return result
+            record=dict(ref=ref,owner=owner,kind=args.kind,state='CREATE_INTENT',private_verified=False,
+                        transport_job=job,transport_result_sha256=sha(proof),pins=spec['pins'],
+                        observed_utc=datetime.now(timezone.utc).isoformat(),sharing_changes=False,mac_audio_bytes=0,mac_model_bytes=0)
+            write(receipt,record)
+            new_dataset(api,owner,state['target_slug'],tree['files'],dirs(tree))
+        record=json.loads(receipt.read_text());metadata(api,ref)
+        record.update(private_verified=True,state='PRIVATE_VERIFIED');write(receipt,record)
+        print(ref,'PRIVATE_VERIFIED',len(spec['pins']));return
+    assert not folder.exists() and not private.exists(), 'Inspect existing intent; do not duplicate transport'
+    assets,parent,data=verified('t5-assets-r2','t5-assets/result.json')
+    bundle=unpack(Path('outputs/v25/jobs/ear-pair-e3-v2-r1/run.py'))
+    pinmap={str(Path('t5-assets')/r[role+'_file']):r[role+'_sha256']
+            for r in data['rows'] for role in (['C','Cv'] if args.kind=='basic' else ['C_stems','Cv_stems'])}
+    pinmap['t5-assets/result.json']=sha(assets)
+    # Read all source lists before authenticating target; Kaggle API is a singleton.
+    api=authenticate(parent['account']);sources=[]
+    for ref,mapping in [(parent['kernel_ref'],pinmap),
+        ('lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110',
+         {'visqol-build/visqol':bundle['spec']['visqol']['binary_sha256'],
+          'visqol-build/libsvm_nu_svr_model.txt':bundle['spec']['visqol']['model_sha256'],
+          'visqol-build/result.json':None})]:
+        entries={e.file_name:e.url for page in output_pages(api,ref) for e in page.files}
+        for path,digest in mapping.items():
+            assert path in entries
+            if digest is None:
+                response=requests.get(entries[path],timeout=30);response.raise_for_status()
+                assert len(response.content)<100000 and json.loads(response.content)['status']=='PASS'
+                digest=hashlib.sha256(response.content).hexdigest()
+            sources.append(dict(source_ref=ref,path=path,sha256=digest,get=entries[path]))
+    if args.kind=='asr':
+        models,mm,model=verified('machine-assets-r1','machine-assets/result.json')
+        assert mm['account']==parent['account']
+        entries={e.file_name:e.url for page in output_pages(api,mm['kernel_ref']) for e in page.files}
+        mapping={'machine-assets/'+r['path']:r['sha256'] for r in model['files'] if r['role']=='whisper'}
+        mapping['machine-assets/result.json']=sha(models)
+        for path,digest in mapping.items():sources.append(dict(source_ref=mm['kernel_ref'],path=path,sha256=digest,get=entries[path]))
+    # Signed GET URLs reject HEAD; request headers and close without reading a body.
+    # kernels_list_files flattens paths and reports rounded sizes, so it is insufficient.
+    for row in sources:
+        with requests.get(row['get'],stream=True,timeout=(30,30)) as response:
+            assert response.status_code==200,'Header HTTP '+str(response.status_code)
+            row['bytes']=int(response.headers['Content-Length'])
+        assert 0<row['bytes']<2_000_000_000
+    pins=[{k:v for k,v in row.items() if k!='get'} for row in sources]
+    api=authenticate(owner);urls=[];tokens=[]
+    target_slug='sc203-v25-mentor-'+args.kind+'-assets-r1'
+    for row in sources:
+        req=ApiStartBlobUploadRequest();req.type=ApiBlobType.DATASET;req.name=Path(row['path']).name;req.content_length=row['bytes']
+        with api.build_kaggle_client() as client:target=client.blobs.blob_api_client.start_blob_upload(req)
+        urls.append(dict(get=row['get'],put=target.create_url));tokens.append(target.token)
+    descriptor=dict(owner=owner,pins=pins,urls=urls);body=json.dumps(descriptor,sort_keys=True).encode()
+    descriptor_sha=hashlib.sha256(body).hexdigest();descriptor_slug='sc203-v25-'+label+'-descriptor'
+    write(private,dict(owner=owner,target_slug=target_slug,tokens=tokens,descriptor_sha256=descriptor_sha,
+                      descriptor_ref=owner+'/'+descriptor_slug,state='DESCRIPTOR_CREATE_INTENT'),private=True)
+    req=ApiStartBlobUploadRequest();req.type=ApiBlobType.DATASET;req.name='transport-descriptor.json';req.content_length=len(body)
+    with api.build_kaggle_client() as client:target=client.blobs.blob_api_client.start_blob_upload(req)
+    response=requests.put(target.create_url,data=body,headers={'Content-Length':str(len(body))},timeout=60)
+    assert response.status_code in [200,201]
+    file=ApiDatasetNewFile();file.token=target.token
+    new_dataset(api,owner,descriptor_slug,[file]);metadata(api,owner+'/'+descriptor_slug)
+    package(owner,job,folder,pins,descriptor_sha,owner+'/'+descriptor_slug,assets)
+
+
+if __name__=='__main__':
+    try:main()
+    except Exception as error:
+        import traceback
+        print('MENTOR_TRANSPORT_ORCHESTRATION_FAILED',type(error).__name__,
+              'HTTP',getattr(getattr(error,'response',None),'status_code',None),
+              'frames',[(Path(f.filename).name,f.lineno,f.name) for f in traceback.extract_tb(error.__traceback__)],flush=True)
+        raise SystemExit(1) from None

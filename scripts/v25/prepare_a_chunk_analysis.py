@@ -87,7 +87,9 @@ def main():
     else:
         assert len(owners) == 1, 'Cross-owner analysis needs explicit private transport; do not assume access'
         account = owners.pop()
-    assert account in ['aajayagh', 'lquangnhtt']
+    assert account in ['aajayagh','lquangnhtt','sirvesta128','mnhcutephoomaique','vientaifjs','tietietie','cementtttt','tnpham1710']
+    if account not in ['aajayagh','lquangnhtt']:
+        assert metadata and metadata['audio_files']==metadata['model_files']==0
     cohort = Path('outputs/v25/cohorts/a_train64.json'); matrix = Path('outputs/v25/cohorts/a_configs_requested.json')
     inputs.extend(dict(ref=str(p), sha256=sha(p)) for p in [cohort, matrix])
     job = 'a-analysis-' + args.label + '-r1'; ref = account + '/sc203-v25-' + job

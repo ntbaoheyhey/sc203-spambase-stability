@@ -80,7 +80,7 @@
   "gpu_hours": 0,
   "cpu_hours": 0,
   "status": "CANCEL_ACKNOWLEDGED",
-  "failure_cause": "No worker result; inspect kernel.log before retry",
+  "failure_cause": "SESSION_CAP_3600S: 2 complete sources and 21 records of third; preserve 121 rows for exact resume",
   "timeout_s": 3600,
   "attempt": 1,
   "created_utc": "2026-11-16T01:32:02.543001+00:00",
@@ -138,5 +138,7 @@
     "sha256": "7716b3dd361cb5acb362da2b5a598d6dbcada01fc061d27d0363dc3a2a2aa2ce",
     "normalization": "URLs redacted; output-page logs joined by newline"
   },
-  "remote_only_outputs": []
+  "remote_only_outputs": [],
+  "failure_class": "runtime_forecast",
+  "code_failure_attempts": 1
 }

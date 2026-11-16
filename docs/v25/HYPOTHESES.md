@@ -150,3 +150,8 @@ Prediction kỹ thuật: đủ 192 items ×5 arms, hash waveform giữ W1, stem 
 
 ## H-A-importance-fixtures — trước full importance
 Prediction: chỉ nhận đúng40joint×64TRAIN; one-hot từ categorical space khóa; held-out config không nằm trong39training configs; constant outcome không có importance để diễn giải; known seed-shifts0..4 cho floor3.55; pure categorical target đứng đầu và deterministic với seed20261116. Bất kỳ fixture fail chặn full importance. RF64trees/depth64 không tune. Runtime và fixtures tách audio evaluator; chưa có verdict H-A1–7.
+# H-MENTOR-TRANSPORT — khóa 16/11/2026 trước job
+Prediction: direct Kaggle transfer giữ byte count/SHA/path của toàn bộ T5 C/Cv và ViSQOL; dataset target private, không đổi sharing, không audio/model trên Mac. Falsifier: bất kỳ thiếu/mismatch/privacy/readback nào; không submit validation từ dataset đó. Chỉ job PREPARED được chuyển, không inference hoặc retry Phase A staging; scientific bundle giữ nguyên. Learn: `learn/MENTOR_TRANSPORT.md`.
+
+# H-ASR-resume — khóa 16/11/2026 trước r2
+Prediction: r2 tái dùng đúng121measurements của r1 và đo79thiếu, final200keys/source4; scientificcontract (assets/model/device/protocol/measurementcode) nguyên. Falsifier: row/identityhash sai, duplicate, thiếukeys hoặc vượt cap7200s; không suy pilot thành adoption. Thời gian pilot thực1430–1440s/source nên full40 cần sharding trướclaunch.

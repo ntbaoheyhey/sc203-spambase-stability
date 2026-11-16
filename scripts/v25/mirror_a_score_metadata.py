@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'v24'))
-from kaggle_access import authenticate
+from kaggle_access import ALLOWED,authenticate
 from mirror_stage_checkpoint import HashingReader
 from prepare_a_chunk_analysis import verified
 
@@ -18,7 +18,7 @@ def sha(path):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--account',choices=['aajayagh','lquangnhtt'],required=True)
+    p.add_argument('--account',choices=sorted(ALLOWED),required=True)
     p.add_argument('--label',required=True)
     p.add_argument('--score-job',action='append',required=True)
     args=p.parse_args()

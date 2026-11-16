@@ -18,6 +18,7 @@ def main(spec):
     from ear_transport import HeadroomVisqol, pcm16_control, transport_fixtures
     from ear_validation import validate_ear
     from runlog import append_run,FIELDS
+    from asr_resume import key as measurement_key,reference_key,load_resume
     began=time.perf_counter();out=Path('intelligibility');out.mkdir()
     assets=[p for p in Path('/kaggle/input').rglob('t5-assets/result.json') if sha(p)==spec['assets_sha256']]
     models=[p for p in Path('/kaggle/input').rglob('machine-assets/result.json') if sha(p)==spec['models_sha256']]
@@ -33,18 +34,28 @@ def main(spec):
     cfg=SimpleNamespace(mode='ASR_FP32_'+spec['device'],persistent=True,two_gpu=False,
         vae_fp16=False,amp=False,skip_redundant=True,steps=0,solver='none',guidance=1.,seed=20261115,
         vae_mode='none',prompt_mode='transcribe_no_prompt',input_gain='none',clamp=False,stitch='none')
-    records=[];timings=[];references={};language=None
+    records,reused,timings,saved_references,languages=load_resume(spec,out)
+    references={};language=None;new_pairs=0
     def save(name,row):
         with (out/name).open('a') as f:f.write(json.dumps(row,allow_nan=False)+'\n')
     def pair(sid,substrate,case,candidate,reference,injection_code=None,level=None,construction=None):
+        nonlocal new_pairs
         key=f'{sid}:{substrate}:{case}:{injection_code}:{level}'
         order=['A','B']
         if int(hashlib.sha256(('20261115:ASR:'+key).encode()).hexdigest(),16)%2:order.reverse()
         for swapped,slot in enumerate(order):
             start=time.perf_counter();n=min(len(candidate),len(reference))
+            identity=dict(source_id=sid,substrate=substrate,case=case,injection_code=injection_code,
+                level=level,view='whole',swapped=bool(swapped),common_frames=n)
+            old=reused.get(measurement_key(identity))
+            if old is not None:
+                assert old['candidate_slot']==slot and old['common_frames']==n and old['construction']==construction
+                continue
             a,b=candidate[:n],reference[:n]
             refkey=(swapped,hashlib.sha256(np.ascontiguousarray(b).tobytes()).hexdigest())
-            if refkey not in references:references[refkey]=ear.transcribe(b,language)
+            if refkey not in references:
+                previous=saved_references.get(reference_key(identity))
+                references[refkey]=previous if previous is not None else ear.transcribe(b,language)
             ref=references[refkey];hyp=ear.transcribe(a,language)
             scores=transcript_scores(ref['text'],hyp['text'])
             if ref['truncated'] or hyp['truncated']:
@@ -55,20 +66,23 @@ def main(spec):
                 scores=dict(cer=scores['cer'],quality=q['score']),asr=scores,
                 reference=ref,candidate=hyp,quality=q,construction=construction,common_frames=n,
                 wall_s=time.perf_counter()-start)
-            records.append(row);save('records.jsonl',row)
+            records.append(row);save('records.jsonl',row);new_pairs+=1
             append_run(out/'RUN_REGISTRY.csv',spec,cfg,dict(id=key+':'+str(swapped),source_id=sid,official_split='train'),
                 row['wall_s'],dict(operation='ASR_quality_validation',substrate=substrate,case=case,
                     injection=injection_code,level=level,swapped=bool(swapped),language=language,
                     model_revision=spec['model_revision'],protocol_sha256=spec['protocol_sha256']))
     items=[r for r in source['rows'] if r['source_id'] in spec['source_ids']]
     assert len(items)==len(spec['source_ids'])
+    completed={row['source_id'] for row in timings}
     for item in items:
+        if item['source_id'] in completed:continue
         references.clear();start=time.perf_counter();sid=item['source_id'];waves={}
         for substrate in ['C','Cv']:
             path=assets[0].parent/item[substrate+'_stems_file'];assert sha(path)==item[substrate+'_stems_sha256']
             with np.load(path,allow_pickle=False) as data:waves[substrate]=data['vocals'].T[:1320960].astype(np.float64)
             assert waves[substrate].shape==(1320960,2) and np.isfinite(waves[substrate]).all()
-        language=ear.language(waves['C'])
+        language=languages.get(sid)
+        if language is None:language=ear.language(waves['C'])
         for substrate,base in waves.items():
             clean=waves['C'];pair(sid,substrate,'identical',base,base)
             if substrate=='Cv':pair(sid,substrate,'baseline',base,clean)
@@ -85,6 +99,7 @@ def main(spec):
         (out/'checkpoint.json').write_text(json.dumps(dict(n_sources=len(timings),n_records=len(records),
             source_timing=timings,wall_s=time.perf_counter()-began),indent=2)+'\n')
         print('ASR_SOURCE',sid,len(timings),len(items),flush=True)
+    assert len(records)==len(items)*50 and len({measurement_key(r) for r in records})==len(records)
     validation={}
     for name,key in [('Whisper_CER','cer'),('ViSQOL_shared_headroom','quality')]:
         v=validate_ear(records,{'EINT':key},name,expected_sources=40,phase=spec['phase'])
@@ -102,7 +117,7 @@ def main(spec):
     with registry.open() as f:rows=list(csv.DictReader(f))
     for row in rows:
         row['metrics_ref']=spec['kernel_ref']+'/intelligibility/validation.json'
-        if spec['device']=='cpu':row['gpu_h']='0'
+        row['gpu_h']='0' if spec['device']=='cpu' else str(2*float(row['wall_s'])/3600)
     with registry.open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=FIELDS);writer.writeheader();writer.writerows(rows)
     wall=time.perf_counter()-began
@@ -111,6 +126,8 @@ def main(spec):
         source_timing=timings,cohort_sha256=spec['cohort_sha256'],model_revision=spec['model_revision'],
         protocol_sha256=spec['protocol_sha256'],records_sha256=sha(out/'records.jsonl'),
         validation_sha256=sha(out/'validation.json'),adopted_ears=[],fresh_test_accessed=False,
+        retained_pairs=len(reused),new_pairs=new_pairs,
+        resume_origin=spec.get('resume',{}).get('origin_job'),
         limitations=['ASR transcript instability is not human intelligibility','C pseudo-reference can hallucinate',
             'short C transcript and generation cap are NA','known vocal stems; generated-stem coverage unvalidated'])
     (out/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
