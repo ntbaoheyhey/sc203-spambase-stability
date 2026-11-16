@@ -1,14 +1,16 @@
 # Phase A — tiến độ và số mô tả đã kiểm
 
-Cập nhật 2026-11-16T07:10:02.285417+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 6 cấu hình đủ64TRAINsources; joint=6/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
+Cập nhật 2026-11-16T08:28:10.544371+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 6 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 6/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
 
 ## Hợp đồng giữ nguyên
-62configs×64official-TRAIN nguồn source-disjoint;22OFAT gồm O00 và40joint. Matrix SHA `ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb`. EXACT FP32 là reference; pinned CPU FP32 evaluator, T8 NOT ADOPTED. Inference chỉ haiowner đã cóAinputs; metadata analysis được chép private sang ownerCPU trống, không retry audio staging sáuowner.
+62 cấu hình × 64 nguồn official TRAIN, tách biệt theo nguồn; 22 cấu hình OFAT gồm O00 và 40 cấu hình joint. Matrix SHA `ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb`. EXACT FP32 là reference; pinned CPU FP32 evaluator, T8 NOT ADOPTED. Audio suy luận và chấm điểm chỉ ở hai tài khoản đã có dữ liệu Phase A. Metadata phân tích được chép riêng tư sang tài khoản còn chỗ chạy CPU; không thử lại staging audio trên sáu tài khoản đã loại.
 
-Reservation bảo thủ hiện **31.186251956944446/32Kaggle quota-hours**, gồm pilot/failures/smoke/repair; không phải actual spend. Manifest giữfreshquota trước/sau vàphạmvi accountdelta. Pilot4đãchấm khớp duy nhấtO00 bằngparams/item/waveformSHA; O01là5steps. Reuse-score-r1 SUPERSEDED_PRE_SUBMIT; r2 chấm32O01–08cònthiếu, không inference hoặc chấm lại4O00.
+Reservation lịch sử bảo thủ là **31.186251956944446 Kaggle quota-hours**, gồm pilot, thất bại và các phép kiểm sửa lỗi; không phải thời gian thực đã dùng. Theo REQUEST_v25j_FOCUS.md, trần 32 giờ và các trần quota dự án theo pilot/session đã được bỏ. Mỗi lần mở GPU vẫn phải đọc quota thật, giữ tối đa 2 GPU và 5 CPU đang chờ hoặc đang chạy trên mỗi tài khoản. Manifest giữ quota trước/sau và phạm vi chênh lệch toàn tài khoản.
+
+Bốn đầu ra pilot đã chấm khớp duy nhất với O00 theo tham số, item và SHA waveform; O01 dùng 5 bước. Reuse-score-r1 đã bị thay thế trước khi gửi; r2 chấm 32 đầu ra O01–O08 còn thiếu, không suy luận hoặc chấm lại bốn đầu ra O00.
 
 ## Số mô tả đã tính trên Kaggle
-CI95% paired-sourcebootstrap10.000scalar/2.000FAD; chưa điều chỉnh multiplicity, không phải WIN gate. FAD set-level hữu hạn n; bootstrap không loại bias. Mỗi hàng gồm64TRAINsources.
+CI 95% dùng bootstrap theo cặp nguồn: 10.000 lần cho scalar và 2.000 lần cho FAD; chưa điều chỉnh multiplicity, không phải WIN gate. FAD đo trên tập hữu hạn; bootstrap không loại sai lệch do cỡ mẫu. Mỗi hàng gồm 64 nguồn TRAIN.
 
 | Config | PQ [CI95] | ViSQOL [CI95] | FAD [CI95] | Bằng chứng |
 |---|---|---|---|---|
@@ -20,22 +22,22 @@ CI95% paired-sourcebootstrap10.000scalar/2.000FAD; chưa điều chỉnh multipl
 | J39 | 7.664775 [7.501776; 7.815513] | 3.692312 [3.586943; 3.786586] | 0.468383 [0.457810; 0.547664] | `outputs/v25/jobs/a-analysis-p00-p05-r1/collected/a-analysis/J39.json` |
 
 ## Cổng phân tích còn thiếu
-- O00 đủ64 tronganalysis: chưa có; chưa OFAT vsO00 vàseed0–4noise floor đầy đủ.
-- fANOVA/PED-ANOVA pending, n joint=6/40. Không fit importance từpartialjoint.
-- Runtime từngconfig làoutcome; coverage và bảng measurementwall đã kiểm nằm ở mục runtime bên dưới; không suy sessionthroughput từ latency.
-- H-A1–H-A7 chưa đủevidence; nhánh cần detector ghi INCONCLUSIVE khi tai chưavalidated. Không dùng TEST/192đểfit.
+- O00 đủ 64 nguồn trong phân tích: chưa có; chưa đủ OFAT so với O00 và mức dao động giữa seed 0–4.
+- fANOVA/PED-ANOVA đang chờ, n joint = 6/40. Không fit importance từ phần joint chưa đủ.
+- Runtime từng cấu hình là một outcome; coverage và bảng thời gian đã kiểm nằm bên dưới. Không suy thông lượng phiên từ độ trễ từng item.
+- H-A1–H-A7 chưa đủ bằng chứng; nhánh cần detector ghi INCONCLUSIVE khi tai chưa qua kiểm chứng. Không dùng TEST hoặc panel 192 để fit.
 
 ## Dụng cụ đã kiểm và bước tiếp
-A-stats6/6PASS; identity8/8PASS gồm ambiguous-match rejection; importance7/7PASS trênKaggle (9.483965825s, Optuna4.5.0/sklearn1.7.2/numpy2.2.6/scipy1.15.3). Fixture PASS kiểm dụng cụ, không phải importance thực. Sourcehash nằm trongmanifest tươngứng.
+A-stats 6/6 PASS; identity 8/8 PASS, gồm từ chối match không duy nhất; importance 7/7 PASS trên Kaggle (9,483965825 giây, Optuna 4.5.0 / sklearn 1.7.2 / numpy 2.2.6 / scipy 1.15.3). Fixture PASS kiểm dụng cụ, không phải importance thực. Hash mã nguồn nằm trong manifest tương ứng.
 
-Khóa fullimportance: categorical levels nguyênmatrix;40configs là40trials; RF64/depth64/seed20261116; LOOCV theo config, baseline mean39; chỉ diễn giải nếu MSE vàMAE đều tốt hơnbaseline, khôngtune. PED top25% gồm ties, globalspace vàdirection đúngoutcome; lưu raw/normalized riêng. Seedfloor=95thpercentile của10absolute paired-source mean differences giữa5seeds. Effect dướiseedfloor ghi chưa phát hiện vượtseednoise, khôngequivalence.
+Khóa full importance: giữ các mức categorical trong matrix; 40 cấu hình là 40 trials; RF 64 cây / depth 64 / seed 20261116. LOOCV theo cấu hình, baseline là trung bình 39 cấu hình còn lại; chỉ diễn giải nếu MSE và MAE đều tốt hơn baseline, không tune. PED xét top 25%, gồm ties, trên global space và đúng chiều outcome; lưu raw và normalized riêng. Seed floor là percentile 95 của 10 chênh lệch trung bình tuyệt đối theo cặp nguồn giữa 5 seeds. Hiệu ứng dưới seed floor được ghi chưa phát hiện vượt dao động giữa seed, không kết luận tương đương.
 
-R1cutoff:19/11/2026 18:00VN. Kết quả saucutoff làaddendum cóngày; khôngsửaim lặng. Phương pháp vànguồn: `docs/v25/learn/{A,A_FINAL}.md`; hypotheses:`docs/v25/HYPOTHESES.md`. Giả định chưa kiểm: surrogate đủ predictive vàcácknob tạoeffect vượtseednoise.
+Mốc chốt R1: 19/11/2026 lúc 18:00 VN. Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 joint trước mốc này. Kết quả đến muộn thuộc phụ lục bổ sung có ngày; không sửa âm thầm bản đã chốt. Phương pháp và nguồn: `docs/v25/learn/{A,A_FINAL}.md`; giả thuyết: `docs/v25/HYPOTHESES.md`. Giả định chưa kiểm: surrogate dự đoán đủ tốt và các yếu tố tạo hiệu ứng vượt dao động giữa seed.
 
 ## Runtime inference — mô tả từ metadata đã khóa
 Primary là raw `record.wall_s`, gồm lazy VAE load nếu có; preload ngoài loop, đọc input, export và queue không nằm trong primary. Mean/median và CI source-bootstrap có điều kiện trên các phiên đã chạy, không đo biến thiên giữa nhiều phiên hoặc chứng minh speedup nhân quả. Không bỏ cold rows, không gọi latency là session throughput. Learn: `docs/v25/learn/A_RUNTIME.md`.
 
-Đã kiểm 62/62 configs đủ64TRAIN, 3968 timing rows. Bằng chứng `outputs/v25/jobs/a-analysis-runtime-snapshot2-r1/collected/a-runtime/result.json`; baseline runtime COMPLETE. Config thiếu nguồn chỉ ghi coverage; không điền CI hoặc extrapolate. Session wall và cumulative model-load riêng trong JSON; overhead chưa đo là NA.
+Đã kiểm 62/62 cấu hình đủ 64 nguồn TRAIN, 3968 dòng thời gian. Bằng chứng `outputs/v25/jobs/a-analysis-runtime-snapshot2-r1/collected/a-runtime/result.json`; baseline runtime COMPLETE. Config thiếu nguồn chỉ ghi coverage; không điền CI hoặc extrapolate. Session wall và cumulative model-load riêng trong JSON; overhead chưa đo là NA.
 
 | Config | n/64 | Raw wall s: mean [CI95] | Median s | Load mean s | Export mean s |
 |---|---|---|---|---|---|

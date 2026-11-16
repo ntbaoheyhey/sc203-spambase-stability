@@ -1,4 +1,4 @@
-# SC203 v25j — IN_PROGRESS 2026-11-16T08:22:44.080684+00:00
+# SC203 v25j — IN_PROGRESS 2026-11-16T08:53:59.379062+00:00
 Ưu tiên: tai máy → panel 192 và attribution → Phase A → R1; sau R1 mới paper.
 Chỉ đạo hiện hành: REQUEST_v25j_FOCUS.md; bỏ trần quota dự án, giữ quota thật và tối đa 2 GPU/account.
 Đã kiểm: STOP vắng; disk ≥ 50 GB; 5 SHA legacy nguyên; Mac chỉ metadata/AST và đóng gói tài liệu.
@@ -10,6 +10,6 @@ Chốt tai máy 17/11 23:59 VN; không thêm family/version; W2/W4 đợi receip
 W3 panel 192 và 16 repeats: {'COMPLETE': 8}; aggregate w3-aggregate-full-r2: RUNNING; dùng FAD pinned reference.
 Phase A: 62 × 64 inference {'COMPLETE': 13}; quality analysis 6/40 joint; runtime đủ 62/62.
 Ưu tiên O00, OFAT và seed 0–4; fANOVA chỉ khi đủ 40/40 joint trước 19/11 18:00 VN.
-W5 chỉ collect job đã chạy; K1 đóng; candidates và pilot mới đợi R1. Registry: 16911 hàng/3 CSV.
+W5 chỉ collect job đã chạy; K1 đóng; candidates và pilot mới đợi R1. Registry: 17201 hàng/3 CSV.
 R1 hạn cứng 20/11 23:59 VN; PDF nháp 6 trang chính/13 trang tổng; chưa giao R1.
 Không nghe bằng người; TEST chỉ mô tả. F8 trống: không Phase T. M1/M2 còn AT RISK.

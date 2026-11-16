@@ -35,11 +35,11 @@
   },
   "script_sha256": "adf53e5ee22ad6a3b0987fe4dc713e386983a0157c7d67ca20c3393fa3d94e46",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-16T08:36:20.587333+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 10800,
   "attempt": 1,
@@ -49,5 +49,36 @@
     "a-score",
     "runtime-lock.json",
     "offline-bootstrap"
-  ]
+  ],
+  "submission_commit": "59b3b294a38403a6de3f0c73ada8438cabda75a4",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T08:36:20.587259+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p02-aajayagh-r2-score-p2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p08-aajayagh-score-p8-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p10-aajayagh-score-p10-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p10-aajayagh-score-p9-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "version": 1,
+  "kernel_id": 145359259,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T08:53:13.895445+00:00"
 }

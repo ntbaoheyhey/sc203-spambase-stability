@@ -72,3 +72,6 @@ Read-only SDK get_kernel_session_logs_stream trả404 ở ba known SC203 refs (E
 
 ## 2026-11-16T08:05:43.386876+00:00 — W3 aggregate r1: FAD parity
 Đã collect ERROR và hash evidence: repeats đã kiểm, chưa có summary. Assertion Actual-cohort FAD parity failed trong w3_aggregate_stats.summarize; không coi 8 shard COMPLETE là aggregate PASS. Remedy: probe pinned-reference FAD/timing trên Kaggle, rồi chỉ chạy implementation giữ nguyên evaluator; không nới 1e-6. Các job tai máy và Phase A CPU tiếp tục.
+
+## 2026-11-16T08:33:15.983882+00:00 — OpenReview: xác nhận bằng trình duyệt thông thường
+Mở đúng forum SonicMaster bằng trình duyệt tích hợp; trang vẫn chuyển sang “Verifying your browser”. Không tương tác bước xác minh hoặc đăng nhập. Không đọc được reviews, nên R1 giữ thông tin phản biện bàn giao với nhãn chưa xác minh trực tiếp. Không đổi mạng, không thử né challenge; tiếp tục thu tai máy, W3 và Phase A. Evidence: outputs/v25/provenance/openreview_browser_check.json.
