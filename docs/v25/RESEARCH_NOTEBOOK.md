@@ -158,3 +158,6 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 Đã mở lại SonicMaster v5 §6/A.10: tác giả nêu latent bottleneck, robotic voice/intelligibility và chaining volume, không chứng minh mechanism của bộ192. OpenReview lần16/11 vẫn browser challenge; không tính như review mới đã đọc. ICML2027 rank/date/page limit kiểm qua official pages; chưa quyết định phương pháp từ TEST.
 
 Orchestration: ưu tiên gói mentor E2m/no-vocal đã commit trước allocationA mới trên cùng owner; không hủy GPU jobs. Freshquota,≤2slots/account và capA31,186/32 giữ nguyên; collect/register mentor terminal nhưng không tự retry failure. Chỉ restart dispatcher sau commit, kiểm đúng một PID.
+
+## 2026-11-16T02:05:50.937396+00:00 — nối đúng identity Phase A
+Đã kiểm session28221: eb6f1d3ed4 đã push, HEAD=remote; noSTOP, legacy5SHA nguyên, CPU dispatcher reload44377→46129, không hủy job. Bài học: allocationp00 làJ20; O00 cần60p10+4reuse. Hoàn thiện hash-bound transport metadata và alias bốnO01 không sửa score, không inference thêm. Sáu acceptance fixtures đã đóng gói trên sirvesta128, chưa coi PASS trước kết quả Kaggle; current full ears/W3 tiếp tục. Nguồn/decision trong learn/A.md và H-A-identity-v1.

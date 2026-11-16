@@ -134,3 +134,5 @@ NVassets:40T6no_vocalTRAIN SHA-rank seed20261116:T5novocal, loạiK1/T5vocal; đ
 # H-W3-aggregate-v1 — khóa 16/11/2026 trước full aggregation
 
 Hạ tầng đo lường: đủ192 nguồn ×5arms và16repeats ×5arms; repeated whole/5s/local1s phải identical; thin-SVD FAD trên từng cohort khớp pinned recipe <1e−6. Falsifier: thiếu/duplicate, drift, hash/binding sai hoặc parity fail → không phát bảng full-panel. Fixtures paired source và NA phải PASS trên Kaggle trước full job. Không giả thuyết method gain và không dùng TEST cho lựa chọn; metric intervals là mô tả.
+# H-A-identity-v1 — 16/11/2026, trước execution
+Prediction: ghép score metadata từ hai owner và alias bốn output pilot sang O01 bảo toàn tuyệt đối score payload, waveform SHA và params; chỉ identity khớp projection/cohort mới được nhận. Falsifier: bất kỳ một trong sáu fixture về alias/identity/projection/provenance/coverage/immutability fail. Đây là acceptance kỹ thuật, không dự đoán quality; statistical gates/FAD parity64sources vẫn giữ. Job `a-identity-tests-r1` CPU trên Kaggle, không compute trên Mac.

@@ -28,6 +28,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--label', required=True)
     parser.add_argument('--score-job', action='append', required=True)
+    parser.add_argument('--metadata-receipt')
     args = parser.parse_args()
     assert re.fullmatch('[a-z0-9-]+', args.label)
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
@@ -37,9 +38,23 @@ def main():
     old = unpack(Path('outputs/v25/jobs/a-stats-tests-r1/run.py'))
     files = {n: old['files'][n] for n in ['a_chunk_stats.py', 'pinned_fad.py', 'method_v25i_stats.py', 'runlog.py']}
     files['a_chunk_analysis_worker.py'] = Path('scripts/v25/a_chunk_analysis_worker.py').read_text()
+    files['a_score_identity.py'] = Path('scripts/v25/a_score_identity.py').read_text()
+    identity_proof, identity_manifest, identity_tested = verified('a-identity-tests-r1','a-identity-tests/result.json')
+    assert identity_tested['all_pass'] and identity_tested['tests']==6
+    assert identity_manifest['source_hashes']['a_score_identity.py']==sha('scripts/v25/a_score_identity.py')
     for name, source in files.items():
         ast.parse(source, filename=name)
     owners = set(); pins = []; refs = []; inputs = [dict(ref=str(proof), sha256=sha(proof))]
+    inputs.append(dict(ref=str(identity_proof),sha256=sha(identity_proof)))
+    from a_score_identity import projection_aliases
+    metadata = json.loads(Path(args.metadata_receipt).read_text()) if args.metadata_receipt else None
+    datasets=[]
+    if metadata:
+        assert metadata['private_verified'] and not metadata['sharing_changes']
+        assert metadata['audio_files']==metadata['model_files']==0
+        assert metadata['jobs']==sorted(args.score_job)
+        datasets=[metadata['ref']]
+        inputs.append(dict(ref=args.metadata_receipt,sha256=sha(args.metadata_receipt)))
     entries = set()
     for job in args.score_job:
         result, manifest, data = verified(job, 'a-score/result.json')
@@ -47,14 +62,32 @@ def main():
         bundle = unpack(result.parents[2] / 'run.py')
         owners.add(manifest['account']); refs.append(manifest['kernel_ref'])
         assert data['per_item_sha256'] == sha(table)
+        aliases=[]
+        if job=='a-score-pilot-r1':
+            projection_path,_,projection=verified('a-projection-r1','a-projection/result.json')
+            aliases=projection_aliases(bundle['spec']['entries'],projection)
+            inputs.append(dict(ref=str(projection_path),sha256=sha(projection_path)))
+        alias_map={(r['from_config_id'],r['item_id']):r['to_config_id'] for r in aliases}
         for row in bundle['spec']['entries']:
-            key = (row['config_id'], row['item_id'])
+            key = (alias_map.get((row['config_id'],row['item_id']),row['config_id']), row['item_id'])
             assert key not in entries, 'Do not package duplicate scored outputs'
             entries.add(key)
-        pins.append(dict(result_sha256=sha(result), table_sha256=sha(table), entries=bundle['spec']['entries']))
+        pin=dict(result_sha256=sha(result), table_sha256=sha(table), entries=bundle['spec']['entries'],aliases=aliases)
+        if metadata:
+            transported=next(p for p in metadata['pins'] if p['job']==job)
+            assert transported['source_account']==manifest['account'] and transported['source_ref']==manifest['kernel_ref']
+            for key,suffix,digest in [('result_filename','result.json',sha(result)),('table_filename','per_item.jsonl',sha(table))]:
+                file=next(f for f in transported['files'] if f['filename']==job+'--'+suffix)
+                assert file['sha256']==digest
+                pin[key]=file['filename']
+        pins.append(pin)
         inputs.extend(dict(ref=str(p), sha256=sha(p)) for p in [result, table])
-    assert len(owners) == 1, 'Cross-owner analysis needs explicit private transport; do not assume access'
-    account = owners.pop(); assert account in ['aajayagh', 'lquangnhtt']
+    if metadata:
+        account=metadata['owner'];refs=[]
+    else:
+        assert len(owners) == 1, 'Cross-owner analysis needs explicit private transport; do not assume access'
+        account = owners.pop()
+    assert account in ['aajayagh', 'lquangnhtt']
     cohort = Path('outputs/v25/cohorts/a_train64.json'); matrix = Path('outputs/v25/cohorts/a_configs_requested.json')
     inputs.extend(dict(ref=str(p), sha256=sha(p)) for p in [cohort, matrix])
     job = 'a-analysis-' + args.label + '-r1'; ref = account + '/sc203-v25-' + job
@@ -80,7 +113,7 @@ if __name__=='__main__':
     (folder / 'run.py').write_text(code)
     meta = dict(id=ref, title='SC203 v25 ' + job, code_file='run.py', language='python',
         kernel_type='script', is_private=True, enable_gpu=False, enable_internet=False,
-        dataset_sources=[], kernel_sources=refs)
+        dataset_sources=datasets, kernel_sources=refs)
     manifest = dict(account=account, kernel_ref=ref, code_commit=spec['code_commit'],
         inputs=inputs, source_hashes=spec['source_hashes'], script_sha256=sha(folder / 'run.py'),
         outputs=[], start_utc=None, end_utc=None, gpu_hours=0, cpu_hours=0, status='PREPARED',

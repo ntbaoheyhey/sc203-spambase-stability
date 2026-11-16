@@ -14,6 +14,7 @@ def sha(path):
 def main(spec):
     assert Path('/kaggle/input').exists(), 'Kaggle-only statistics'
     from a_chunk_stats import validate_rows, summarize
+    from a_score_identity import verified_rows
     from runlog import append_run, FIELDS
     from threadpoolctl import threadpool_limits
     start = time.monotonic(); out = Path('a-analysis'); out.mkdir()
@@ -23,9 +24,9 @@ def main(spec):
     expected = {r['id']: r for r in cohort['rows']}
     assert len(expected) == 64 and all(r['official_split'] == 'train' for r in expected.values())
     for pin in spec['score_pins']:
-        hits = [p for p in Path('/kaggle/input').rglob('a-score/result.json') if sha(p) == pin['result_sha256']]
+        hits = [p for p in Path('/kaggle/input').rglob(pin.get('result_filename','a-score/result.json')) if sha(p) == pin['result_sha256']]
         assert len(hits) == 1
-        path = hits[0]; result = json.loads(path.read_text()); table = path.parent / 'per_item.jsonl'
+        path = hits[0]; result = json.loads(path.read_text()); table = path.parent / pin.get('table_filename','per_item.jsonl')
         assert result['status'] == 'COMPLETE_A_SCORE' and result['official_split'] == 'train'
         assert not result['fresh_test_accessed']
         assert result['cohort_sha256'] == spec['cohort_sha256']
@@ -34,15 +35,7 @@ def main(spec):
         assert sha(table) == result['per_item_sha256'] == pin['table_sha256']
         current = [json.loads(line) for line in table.read_text().splitlines()]
         assert len(current) == result['n_rows'] == len(pin['entries'])
-        entries = {(r['config_id'], r['item_id']): r for r in pin['entries']}
-        assert len(entries) == len(current)
-        for row in current:
-            item = expected[row['item_id']]; entry = entries[(row['config_id'], row['item_id'])]
-            assert row['source_id'] == item['source_id']
-            assert row['audio_sha256'] == entry['sha256'] and row['params'] == entry['params']
-            assert row['attributes'] == item['specifics']
-            assert row['group'] == item['group'] and row['vocal_class'] == item['vocal_class']
-        rows.extend(current)
+        rows.extend(verified_rows(current,pin['entries'],expected,pin.get('aliases',[])))
     complete, incomplete = validate_rows(rows, matrix, cohort['source_ids'], spec['binding'])
     config_map = {r['id']: r for r in matrix['configs']}
     cfg = SimpleNamespace(mode='A_DESCRIPTIVE_ANALYSIS', persistent=False, two_gpu=False,
@@ -70,6 +63,8 @@ def main(spec):
         gpu_h=0, metric_binding=spec['binding'], cohort_sha256=spec['cohort_sha256'],
         matrix_sha256=spec['matrix_sha256'], official_split='train', fresh_test_accessed=False,
         hypothesis_verdicts='PENDING_FULL_COVERAGE_AND_VALIDATED_DETECTORS', selection=False,
+        score_inputs=[dict(result_sha256=p['result_sha256'],table_sha256=p['table_sha256'],
+                           aliases=p.get('aliases',[])) for p in spec['score_pins']],
         fanova_status='NOT_COMPUTED; separate full-40-joint analysis required',
         evidence={p.name: sha(p) for p in out.iterdir() if p.is_file()})
     (out / 'result.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
