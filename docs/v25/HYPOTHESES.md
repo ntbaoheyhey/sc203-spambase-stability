@@ -213,3 +213,6 @@ H-W3-PINNED-FIXTURES kết quả 2026-11-16T08:12:30.432730+00:00: PASS 8/8 Kagg
 ## Kết quả H-E2m — 16/11/2026 18:48 VN
 
 H-E2m-full-shards: PASS kỹ thuật trên Kaggle, union đủ 40 nguồn và 2.800 cặp; giữ nguyên 280 pilot records, sáu shard disjoint, cùng measurement contract. H-E2m-v1: không đạt điều kiện cặp. DSP đạt gate trên cả C/Cv; ViSQOL có AUC medium Cv 0,6181 [0,5725; 0,6787] < 0,85. Giữ kết quả một họ, không tạo presence hoặc chọn nhóm lỗi bằng E2m, không đổi injection/strength/threshold để cứu giả thuyết. Bằng chứng: `ear-pair-e2m-full-aggregate-r1/collected/ear-pair/{result,validation}.json`, manifest hash và review ở `outputs/v25/ear_validation_table.json`. Không có dữ liệu TEST trong phép kiểm này.
+
+## H-QUEUE-OWNER-HOLD — 16/11/2026 23:37 VN
+Dự đoán: cô lập cementtttt giữ nguyên save E4 chưa xác định, không gửi thêm trên owner đó, nhưng collect/submit owner khác vẫn đi qua mọi guard cũ. Bác bỏ nếu fixture tạo bất kỳ submission trên held owner, ghi đè manifest uncertain, hoặc chặn owner khác không lý do. Kiểm bằng hai fixture CPU Kaggle, không audio/model; chưa chạy.

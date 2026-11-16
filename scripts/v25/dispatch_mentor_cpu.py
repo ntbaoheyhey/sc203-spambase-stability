@@ -86,15 +86,18 @@ def launch_allowed(path):
     return True
 
 
-def cycle():
+def cycle(held_accounts=()):
     check()
+    held_accounts=set(held_accounts)
     root=Path('outputs/v25/jobs'); counts=Counter(); targets=[]
     for path in sorted(root.glob('*/manifest.json')):
         row=read_json(path)
         if read_json(path.with_name('kernel-metadata.json'))['enable_gpu']:
             continue
         assert row['kernel_ref'].startswith(row['account']+'/sc203-')
-        if row['status'] in ACTIVE:
+        # An uncertain save stays intact while its owner is explicitly held.
+        # Other live jobs on that owner may still be polled and collected.
+        if row['status'] in ACTIVE and not (row['account'] in held_accounts and row['status']=='SUBMITTING'):
             row['status']=read_status(row['account'],row['kernel_ref'])
             row['last_checked_utc']=datetime.now(timezone.utc).isoformat()
             write_json(path,row)
@@ -110,7 +113,7 @@ def cycle():
                 print(json.dumps(dict(event='CPU_COLLECTED',job=path.parent.name,status=row['status'])),flush=True)
     for path in sorted(targets,key=rank):
         row=read_json(path)
-        if row['status']!='PREPARED' or counts[row['account']]>=5 or not launch_allowed(path):
+        if row['status']!='PREPARED' or row['account'] in held_accounts or counts[row['account']]>=5 or not launch_allowed(path):
             continue
         # A newly edited/uncommitted package waits for its exact manifest commit.
         committed=subprocess.run(['git','show','HEAD:'+str(path)],capture_output=True)
@@ -136,12 +139,15 @@ def cycle():
             raise RuntimeError('Uncertain submission state: '+path.parent.name)
     states=Counter(read_json(p)['status'] for p in targets)
     print(json.dumps(dict(event='CPU_QUEUE',utc=datetime.now(timezone.utc).isoformat(),
-        states=dict(states),known_active=dict(counts))),flush=True)
+        states=dict(states),known_active=dict(counts),held_accounts=sorted(held_accounts))),flush=True)
     return not any(s in states for s in ['PREPARED',*ACTIVE])
 
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--watch',action='store_true')
+    parser.add_argument('--hold-account',action='append',default=[],choices=[
+        'aajayagh','lquangnhtt','sirvesta128','mnhcutephoomaique',
+        'vientaifjs','tietietie','cementtttt','tnpham1710'])
     parser.add_argument('--max-hours',type=float,default=72);args=parser.parse_args()
     assert 0<args.max_hours<=72
     Path('.qa/v25j').mkdir(parents=True,exist_ok=True)
@@ -150,7 +156,7 @@ def main():
         deadline=time.monotonic()+args.max_hours*3600
         while True:
             try:
-                done=cycle()
+                done=cycle(args.hold_account)
             except Exception as error:
                 print(json.dumps(dict(event='CPU_DISPATCH_STOP',error_type=type(error).__name__,
                     reason=str(error) if isinstance(error,(AssertionError,RuntimeError)) else 'Platform API; inspect before resume')),flush=True)

@@ -147,8 +147,19 @@ def main():
                 kernel_ref=manifest['kernel_ref'], status=existing)), flush=True)
             return
         manifest['status'] = 'SUBMITTING'; manifest['start_utc'] = now(); write(path, manifest)
-        with api.build_kaggle_client() as client:
-            saved = client.kernels.kernels_api_client.save_kernel(request)
+        try:
+            with api.build_kaggle_client() as client:
+                saved = client.kernels.kernels_api_client.save_kernel(request)
+        except Exception as error:
+            # Retain the intent and safe diagnostics; acceptance is unknown.
+            # Never retry a save automatically or expose request URLs/headers.
+            response = getattr(error, 'response', None)
+            manifest['submission_error'] = dict(observed_utc=now(),
+                exception_type=type(error).__name__,
+                http_status=getattr(response, 'status_code', None),
+                acceptance='UNKNOWN',automatic_retry=False)
+            write(path, manifest)
+            raise RuntimeError('Save acceptance unknown; inspect manifest.submission_error') from None
         manifest['kernel_ref'] = (saved.ref or metadata['id']).removeprefix('/code/')
         manifest['version'] = saved.version_number; manifest['kernel_id'] = saved.kernel_id
         if saved.error or saved.invalid_kernel_sources or saved.invalid_dataset_sources:

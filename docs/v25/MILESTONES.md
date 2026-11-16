@@ -1,10 +1,10 @@
 # Mốc v25j — giờ Việt Nam (UTC+7)
 
-Cập nhật 16/11/2026 23:19 VN. Trạng thái tiến độ không thay thế cổng khoa học.
+Cập nhật 16/11/2026 23:37 VN. Trạng thái tiến độ không thay thế cổng khoa học.
 | Mốc / gate | Hạn VN | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|---|
 | 4.0 đối chiếu | 16/11 | DONE | v25k: 118 refs đối chiếu; PREPARED vắng trong profile đã phân trang; 15 checkpoint code đã kiểm; receipt reconcile_v25k.json |
-| M1 ears | 17/11 23:59 | AT RISK | E1–E9 origin terminal; checkpoint đã audit E1: 9/40; E2: 18/40; E3: 14/40; E4: 20/40; E5: 15/40; E6: 18/40; E7: 19/40; E8: 19/40; E9: 19/40; E1/E2 có continuation, routing COMPLETE |
+| M1 ears | 17/11 23:59 | AT RISK | E1–E9 origin terminal; checkpoint đã audit E1: 9/40; E2: 18/40; E3: 14/40; E4: 20/40; E5: 15/40; E6: 18/40; E7: 19/40; E8: 19/40; E9: 19/40; E1 RUNNING×5; routing COMPLETE, E4 p0 save chưa rõ; đang kiểm hold-owner |
 | W3 full192 +16 repeats | 19/11 23:59 | DONE | aggregate r2 COMPLETE, 192 nguồn, 80 arm repeats / 2.960 values identical; pinned-reference FAD, hash và registry đã kiểm |
 | W2 presence + attribution | 19/11 23:59 | AT RISK | Chờ adopted pairs và ngưỡng TRAIN; không dùng test để fit |
 | M2 taxonomy | 19/11 23:59 | AT RISK | Chưa nhóm xác nhận; fallback ít hơn 3 nếu không đủ gate |
@@ -21,4 +21,4 @@ Cập nhật 16/11/2026 23:19 VN. Trạng thái tiến độ không thay thế c
 Fallback M1/M2 giữ nguyên gate AUC/swap/FA; single-family hiện diện=NA. M3 giao đúng hạn với gaps.
 
 
-Giả định dự báo CPU tại 16/11/2026 23:19 VN: aajayagh: 17/11 12:29 VN; lquangnhtt: 18/11 04:50 VN. Bao gồm E1/E2; E3–E9 ở các owner khác. Chưa cộng độ trễ API tương lai.
+Giả định dự báo cũ, chưa cập nhật downtime dispatcher sau 23:22: aajayagh: 17/11 12:29 VN; lquangnhtt: 18/11 04:50 VN. Bao gồm E1/E2; E3–E9 ở các owner khác. Chưa cộng độ trễ API tương lai.

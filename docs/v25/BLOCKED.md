@@ -105,3 +105,6 @@ Người dùng yêu cầu “tiếp tục”; STOP PAUSED_BY_USER đã được 
 ## 16/11/2026 23:07 VN — phục hồi metadata HTTP không có timeout
 
 SDK Kaggle hiện hành gọi Session.send không đặt timeout; collector E9 và upload metadata next3 đứng hơn 15 phút, trong khi audit status 22:55 trả lời không lỗi. Chỉ dừng PID cục bộ 4180/4122; dispatcher 3469 đã thoát. Restart duy nhất 10628 với timeout mặc định 20 s connect/60 s read trong env riêng, giữ timeout tường minh. Không hủy hoặc resubmit Kaggle; giữ nguyên evidence và ref next3. Đây là phục hồi platform lần 1, không tính code attempt. Receipt: outputs/v25/provenance/mentor_cpu_network_recovery_20261116T160737Z.json.
+
+## 16/11/2026 23:37 VN — E4 save chưa xác định; cô lập để tiếp tục
+Dispatcher 10628 đã vắng. E4 p0 ở cementtttt giữ SUBMITTING, không có version/readback; lỗi gốc chưa xác định do stderr bị dispatcher cũ bỏ. Owner listings 23:27 và 23:34 không tìm thấy hai slug; không reset PREPARED hoặc gửi lại. Chọn hold toàn bộ submission mới trên cementtttt, kiểm fixture Kaggle rồi chạy đúng một dispatcher cho các owner khác. Mười job E1/Phase A đang RUNNING lúc 23:35. Push 46958 lỗi curl56; retry 40329 thành công cho 5bfaa8bd7d.
