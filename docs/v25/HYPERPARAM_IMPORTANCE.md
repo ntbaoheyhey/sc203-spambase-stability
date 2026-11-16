@@ -1,6 +1,6 @@
 # Phase A — tiến độ và số mô tả đã kiểm
 
-Cập nhật 2026-11-16T06:17:46.552961+00:00. Đã kiểm allocation: {'COMPLETE': 12, 'RUNNING': 1}. Đã phân tích 5 cấu hình đủ64TRAINsources; joint=5/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
+Cập nhật 2026-11-16T06:49:57.419375+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 6 cấu hình đủ64TRAINsources; joint=6/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
 
 ## Hợp đồng giữ nguyên
 62configs×64official-TRAIN nguồn source-disjoint;22OFAT gồm O00 và40joint. Matrix SHA `ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb`. EXACT FP32 là reference; pinned CPU FP32 evaluator, T8 NOT ADOPTED. Inference chỉ haiowner đã cóAinputs; metadata analysis được chép private sang ownerCPU trống, không retry audio staging sáuowner.
@@ -13,6 +13,7 @@ CI95% paired-sourcebootstrap10.000scalar/2.000FAD; chưa điều chỉnh multipl
 | Config | PQ [CI95] | ViSQOL [CI95] | FAD [CI95] | Bằng chứng |
 |---|---|---|---|---|
 | J02 | 7.319499 [7.127248; 7.497056] | 3.341838 [3.178941; 3.495433] | 0.497209 [0.488492; 0.606592] | `outputs/v25/jobs/a-analysis-p03-r1/collected/a-analysis/J02.json` |
+| J09 | 7.642003 [7.481648; 7.786124] | 3.699097 [3.621915; 3.770573] | 0.458272 [0.443518; 0.533821] | `outputs/v25/jobs/a-analysis-j09-r1/collected/a-analysis/J09.json` |
 | J11 | 7.742543 [7.598825; 7.870500] | 3.818108 [3.759295; 3.874654] | 0.455572 [0.437244; 0.526083] | `outputs/v25/jobs/a-analysis-p03-r1/collected/a-analysis/J11.json` |
 | J16 | 7.668086 [7.505165; 7.812609] | 3.724094 [3.647005; 3.793922] | 0.341769 [0.337327; 0.401130] | `outputs/v25/jobs/a-analysis-p00-p05-r1/collected/a-analysis/J16.json` |
 | J20 | 7.803550 [7.661156; 7.925816] | 3.823313 [3.769787; 3.874666] | 0.322546 [0.314338; 0.379132] | `outputs/v25/jobs/a-analysis-p00-p05-r1/collected/a-analysis/J20.json` |
@@ -20,7 +21,7 @@ CI95% paired-sourcebootstrap10.000scalar/2.000FAD; chưa điều chỉnh multipl
 
 ## Cổng phân tích còn thiếu
 - O00 đủ64 tronganalysis: chưa có; chưa OFAT vsO00 vàseed0–4noise floor đầy đủ.
-- fANOVA/PED-ANOVA pending, n joint=5/40. Không fit importance từpartialjoint.
+- fANOVA/PED-ANOVA pending, n joint=6/40. Không fit importance từpartialjoint.
 - Runtime từngconfig làoutcome; coverage và bảng measurementwall đã kiểm nằm ở mục runtime bên dưới; không suy sessionthroughput từ latency.
 - H-A1–H-A7 chưa đủevidence; nhánh cần detector ghi INCONCLUSIVE khi tai chưavalidated. Không dùng TEST/192đểfit.
 

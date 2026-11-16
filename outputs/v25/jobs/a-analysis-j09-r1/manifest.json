@@ -49,12 +49,28 @@
     "a_score_identity.py": "955119d2db3e6e304c76d415d0ce623c9ef6477029eb90c72dbe39cce5d8a79e"
   },
   "script_sha256": "123d7b9bbd9d14c43753b091542e5aeec46a6bc217f017c205f471d11727b49b",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-analysis-j09-r1/collected/a-analysis/J09.json",
+      "bytes": 3008,
+      "sha256": "763ade9e0dc5e62cd6fed6b151175c4b8b3a4b5a264fb5edabee28b58788d546"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-j09-r1/collected/a-analysis/RUN_REGISTRY.csv",
+      "bytes": 1255,
+      "sha256": "5aa82b9fef35bd7d70fc124471488cbcb3c8b0b04a44d1043a4708e5ce3ee876"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-j09-r1/collected/a-analysis/result.json",
+      "bytes": 2047,
+      "sha256": "e484cc8928f0ae9ca71ccadbea0e7e5f8cfbb8d54bd9ad9c18f0b5da2f91033c"
+    }
+  ],
+  "start_utc": "2026-11-16T06:46:25.202955+00:00",
+  "end_utc": "2026-11-16T06:47:35.483225+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.0012677849150000023,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 3600,
   "attempt": 1,
@@ -62,5 +78,23 @@
   "result_path": "a-analysis/result.json",
   "collect_roots": [
     "a-analysis"
-  ]
+  ],
+  "submission_commit": "190ad05b640ef8b28ba7fffe602b031be6d271d2",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T06:46:25.202803+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145342755,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T06:47:32.748970+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-v25-a-analysis-j09-r1",
+    "bytes": 871,
+    "sha256": "c369ffaeb2b74bcf8589eb0378eb5f8f1b2eca7f851286a70eae940510775097",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

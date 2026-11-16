@@ -1,5 +1,5 @@
 {
-  "utc": "2026-11-16T04:55:00.531070+00:00",
+  "utc": "2026-11-16T06:46:05.300440+00:00",
   "known_active": {
     "aajayagh": 5,
     "lquangnhtt": 5,
@@ -7,12 +7,12 @@
   },
   "jobs": [
     {
-      "job": "a-sweep-p01-aajayagh-r2-score-p0-r1",
+      "job": "a-sweep-p01-aajayagh-r2-score-p2-r1",
       "prior": "RUNNING",
       "actual": "RUNNING"
     },
     {
-      "job": "a-sweep-p01-aajayagh-r2-score-p1-r1",
+      "job": "a-sweep-p02-aajayagh-r2-score-p0-r1",
       "prior": "RUNNING",
       "actual": "RUNNING"
     },
@@ -62,11 +62,6 @@
       "actual": "RUNNING"
     },
     {
-      "job": "ear-pair-intelligibility-cap-analysis-r1",
-      "prior": "SUBMITTED",
-      "actual": "COMPLETE"
-    },
-    {
       "job": "w3-score-p5-r1",
       "prior": "RUNNING",
       "actual": "RUNNING"
@@ -82,6 +77,8 @@
       "actual": "RUNNING"
     }
   ],
-  "reason": "CPU dispatcher exited on ConnectionError; fresh status readback before restarting",
-  "cancelled_jobs": 0
+  "reason": "CPU dispatcher exited on RuntimeError from job.py during W5 assets r1 submission; fresh status readback before restarting. Root cause remains unconfirmed.",
+  "cancelled_jobs": 0,
+  "original_reason_incorrect": "CPU dispatcher exited on ConnectionError; fresh status readback before restarting",
+  "reason_corrected_utc": "2026-11-16T06:49:57.335715+00:00"
 }
