@@ -244,3 +244,7 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 ## 17/11/2026 00:11 VN — tiếp tục v25k, kiểm bản dựng đính chính
 
 Đã kiểm STOP vắng ở worktree và root SC203; đĩa trống 147520167936 bytes, trên 50 GB; năm file legacy khớp SHA/kích thước baseline. Chỉ đo SC203 (KiB): 405556	outputs/v25; 7628	docs/v25; 22796	.qa/v25j. Không xóa bằng chứng hoặc tải audio/model. Session 73542 hoàn tất; PDF 6/13 trang, hash 1171556faaf0bc3c5bb3f0c7a8142a0338cc401913f89be1823631eff04d9a02; đã xem bản render mới trang 1/7/8. Receipt: outputs/v25/provenance/mentor_report_visual_prompt_correction_20261116T171152Z.json.
+
+## 17/11/2026 00:38 VN — tiếp tục từ checkpoint
+
+Đã kiểm STOP vắng ở worktree và root SC203; đĩa trống 146336444416 bytes, trên sàn 50 GB. Năm file legacy đúng SHA/kích thước baseline; PDF/source đúng SHA, không dựng lại bản đã kiểm. Chỉ đo SC203 (KiB): outputs/v25 406032; docs/v25 7632; .qa/v25j 22864; paper 852. Giữ toàn bộ bằng chứng; không xóa hoặc tải audio/model.

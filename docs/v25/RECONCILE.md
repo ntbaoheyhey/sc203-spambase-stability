@@ -318,3 +318,7 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 - 17/11/2026 00:11 VN: phiên tiếp tục theo lệnh người dùng; session 73542 hoàn tất, đính chính H-A4 đã kiểm trên PDF mới 6/13 trang; raw next2 không đổi, legacy đúng SHA. Dispatcher 28295 duy nhất và đúng worktree qua ps/lsof; chưa gửi hoặc hủy job từ phiên này. Visual receipt: outputs/v25/provenance/mentor_report_visual_prompt_correction_20261116T171152Z.json.
 
 - 17/11/2026 00:23 VN: thay đổi thật — E4 continuation p2/p3 COMPLETE, đã thu và kiểm hash; registry 33.654 hàng/7 CSV. Dispatcher 28295 gửi E3 p2 và E8 p3 từ gói đã commit, readback riêng tư và version đã lưu; vẫn tối đa 5 CPU/owner. Chưa có full40 union hoặc adoption mới. Receipt: outputs/v25/provenance/active_checkpoint_20261116T172314Z.json.
+
+- 17/11/2026 00:39 VN: phiên tiếp tục; API xác nhận 35 RUNNING, không lỗi hoặc lệch manifest; dispatcher 28295 duy nhất, đúng worktree. Pull ff-only đã cập nhật; PDF/source, registry 33.654 hàng và năm legacy hashes hợp lệ. Chưa có kết quả mới chưa commit hoặc full40 đủ shard. Receipt: outputs/v25/provenance/live_v25k_20261116T173902Z.json.
+
+- 17/11/2026 00:46 VN: thay đổi thật — p04 score p0/p1 và p11 score p8 COMPLETE, đã thu/hash/register; J05 đủ 64 nguồn, J33 có 32 và O18 có 48 nguồn, chưa phân tích thêm. Dispatcher gửi p04 score p2 và p06 score p0/p1, readback riêng tư đã lưu; tối đa 5 CPU/owner. Registry 34.089 hàng/7 CSV; J05 chờ batch joint, O17/O18/O20 chờ score để gom OFAT cùng O21. Receipt: outputs/v25/provenance/active_checkpoint_20261116T174634Z.json.
