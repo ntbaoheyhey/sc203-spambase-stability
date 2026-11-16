@@ -316,3 +316,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 - 16/11/2026 23:56 VN: phiên tiếp tục v25k; ls-remote xác nhận 03cb1b27cdd06a3630e2c56963b99116ad1bb70f, pull --ff-only không có thay đổi; dispatcher 20380 còn sống, giữ cementtttt; next2 đã COMPLETE/thu/hash/register, không gửi lại; registry 33520 hàng.
 
 - 17/11/2026 00:11 VN: phiên tiếp tục theo lệnh người dùng; session 73542 hoàn tất, đính chính H-A4 đã kiểm trên PDF mới 6/13 trang; raw next2 không đổi, legacy đúng SHA. Dispatcher 28295 duy nhất và đúng worktree qua ps/lsof; chưa gửi hoặc hủy job từ phiên này. Visual receipt: outputs/v25/provenance/mentor_report_visual_prompt_correction_20261116T171152Z.json.
+
+- 17/11/2026 00:23 VN: thay đổi thật — E4 continuation p2/p3 COMPLETE, đã thu và kiểm hash; registry 33.654 hàng/7 CSV. Dispatcher 28295 gửi E3 p2 và E8 p3 từ gói đã commit, readback riêng tư và version đã lưu; vẫn tối đa 5 CPU/owner. Chưa có full40 union hoặc adoption mới. Receipt: outputs/v25/provenance/active_checkpoint_20261116T172314Z.json.

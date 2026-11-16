@@ -1,6 +1,6 @@
 {
   "account": "tietietie",
-  "kernel_ref": "tietietie/sc203-v25-ear-pair-e8-full40-cont-p3-r1",
+  "kernel_ref": "tietietie/sc203-ear-pair-e8-full40-cont-p3-r1",
   "code_commit": "4f100761377dc684fde30d90caa69518541659ec",
   "inputs": [
     {
@@ -102,11 +102,11 @@
   },
   "script_sha256": "12561dd539c6e942c4c5d7c608f8f5ba0e2b3b4fd2f50c5fb84d02ecdb4fab72",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-16T17:19:07.592155+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -126,5 +126,50 @@
   "resume_origin": "ear-pair-e8-v2-tnpham1710-r1",
   "contract_sha256": "243b1705082e217ac9e8997793317b557bca78d01a3f1540725053c2dda3ed99",
   "frozen_worker_sha256": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1",
-  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate"
+  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate",
+  "submission_commit": "8b0d78ae7bc431fe570ed99fce0f02f74bd1dd29",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T17:19:04.367702+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "tietietie/sc203-ear-pair-e3-full40-cont-p3-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "tietietie/sc203-ear-pair-e5-full40-cont-p3-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "tietietie/sc203-ear-pair-e6-full40-cont-p3-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "tietietie/sc203-ear-pair-e9-full40-cont-p3-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-16T17:19:07.592145+00:00",
+    "kernel_ref": "tietietie/sc203-v25-ear-pair-e8-full40-cont-p3-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "tietietie",
+      "pages": 2,
+      "scoped_refs": 68,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145442388,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T17:23:01.867762+00:00"
 }
