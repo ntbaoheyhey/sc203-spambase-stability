@@ -337,3 +337,7 @@ Audit trực tiếp thu thêm p0/p2 COMPLETE, không có lỗi hoặc submit. To
 Phase A vừa thu p16/p17/p19; O09/O10 (seed 1/2) đủ 64 nguồn, O00 đã có phân tích. Hai seed còn lại chưa đủ, nên chưa tính noise floor hoặc diễn giải OFAT vượt noise. Đây là kiểm coverage từ metadata, không phải kết quả thống kê mới; tiếp tục batch seed 0–4 rồi OFAT theo thứ tự đã khóa.
 
 Đã kiểm union metadata lúc 20:14 VN: năm bản muted phủ 36 nguồn không trùng. Bốn nguồn chưa có trong các bản này là 1491226, 112198, 363853, 272577; không phải bốn nguồn đầu theo thứ tự T5. Khi resume phải nối theo source ID, không suy từ vị trí.
+
+## 16/11/2026 21:05 VN — checkpoint và năm seed
+
+Đã kiểm: continuation acceptance 18/18 PASS trên Kaggle; giữ 733 measurements E1 và nhập 734 canonical ledger rows, không sửa raw hoặc run IDs. Gói union full40 sẽ dùng đúng block validation từ frozen worker, không trung bình AUC shard; 10 acceptance tests mới PREPARED, chưa chạy. Năm seed đủ 64 nguồn: PQ floor95 1,4901161193847656e-8; FAD 1,7039403221730254e-9; SSIM/KL/ViSQOL bằng 0. Đây là kết quả cấu hình đã khóa, không chứng minh bất biến toàn hệ thống; hiệu ứng vượt floor gần 0 vẫn cần CI và ý nghĩa thực tế. Nguồn: a-ofat-seed-full5-r1/collected/a-ofat/seed_floors.json, a_ofat_stats.py, engine/core.py. Quyết định: tiếp tục batch OFAT, không chọn cấu hình từ seed hoặc TEST.

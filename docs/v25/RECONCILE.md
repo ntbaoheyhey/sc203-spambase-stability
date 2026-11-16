@@ -1,17 +1,15 @@
 # Đối chiếu D-0 — v25
 
-## Hiện hành v25k — 2026-11-16T13:40:06.591274+00:00
-Dữ liệu từ manifest hiện hành; audit live gần nhất: `outputs/v25/provenance/live_v25k_20261116T133934Z.json`.
+## Hiện hành v25k — 2026-11-16T14:04:47.845550+00:00
 
 | Mục | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|
-| S1–S3 | DONE | STOP vắng; 87.3 GB trống; năm SHA legacy đã kiểm trong receipt phiên; 82339 không còn trong runtime, giữ exit 0 gốc |
-| A reconcile | DONE | 13/13 allocations, 62 × 64 đầu ra; CPU dispatcher [78497]; không GPU dispatcher |
-| A scoring | IN PROGRESS | {'PREPARED': 55, 'COMPLETE': 28, 'RUNNING': 5}; 8/40 joint + O00 đã phân tích; seed floor/OFAT/fANOVA còn thiếu |
-| M1 | IN PROGRESS | Full40 {'CANCEL_ACKNOWLEDGED': 1, 'RUNNING': 8}; E2m aggregate COMPLETE; cặp theo miền {"vocal": [], "no_vocal": []}; live listing trống không chứng minh thiếu checkpoint |
-| W3 | DONE | Aggregate r2: 192 nguồn, 16 repeats, 2.960 giá trị lặp giống hệt; FAD pinned reference |
-| M2/M3 | IN PROGRESS | W2/taxonomy chờ freeze; PDF nháp 6/13 trang; guard r3 30/30 PASS; registry 21641 hàng |
-| P/Q/S/T/D | NOT STARTED | Chờ M3; F8 trống, không Phase T |
+| S1–S3 | DONE | STOP vắng; 5 SHA legacy nguyên; 82339 không còn, giữ exit 0; PDF đã build lại |
+| M1 | IN PROGRESS | E1 giữ 733 records, 734 ledger rows; 18/18 acceptance PASS; 5 missing-only shards PREPARED; union tests chờ |
+| A | IN PROGRESS | Seed 0–4 COMPLETE;13 cấu hình đã phân tích,8 joint;score {'PREPARED': 50, 'COMPLETE': 32, 'RUNNING': 6} |
+| W3 | DONE | 192 nguồn/16 repeats;2.960 giá trị lặp giống hệt; FAD pinned reference |
+| M2/M3 | IN PROGRESS | Chưa pair, present=NA; PDF draft 6/13 trang; registry 22961 hàng |
+| P/Q/S/T/D | NOT STARTED | Chờ R1; F8 trống |
 
 Các bảng dưới là lịch sử v25g/v25i; trạng thái mới ưu tiên bảng hiện hành và manifest.
 

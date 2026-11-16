@@ -1,6 +1,6 @@
 # Phase A — tiến độ và số mô tả đã kiểm
 
-Cập nhật 2026-11-16T09:05:10.896886+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 9 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 8/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
+Cập nhật 2026-11-16T14:02:52.801753+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 13 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 8/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
 
 ## Hợp đồng giữ nguyên
 62 cấu hình × 64 nguồn official TRAIN, tách biệt theo nguồn; 22 cấu hình OFAT gồm O00 và 40 cấu hình joint. Matrix SHA `ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb`. EXACT FP32 là reference; pinned CPU FP32 evaluator, T8 NOT ADOPTED. Audio suy luận và chấm điểm chỉ ở hai tài khoản đã có dữ liệu Phase A. Metadata phân tích được chép riêng tư sang tài khoản còn chỗ chạy CPU; không thử lại staging audio trên sáu tài khoản đã loại.
@@ -22,10 +22,14 @@ CI 95% dùng bootstrap theo cặp nguồn: 10.000 lần cho scalar và 2.000 l�
 | J20 | 7.803550 [7.661156; 7.925816] | 3.823313 [3.769787; 3.874666] | 0.322546 [0.314338; 0.379132] | `outputs/v25/jobs/a-analysis-p00-p05-r1/collected/a-analysis/J20.json` |
 | J34 | 7.823059 [7.683580; 7.945847] | 3.817310 [3.755316; 3.877267] | 0.476407 [0.461466; 0.551254] | `outputs/v25/jobs/a-analysis-o00-j34-r1/collected/a-analysis/J34.json` |
 | J39 | 7.664775 [7.501776; 7.815513] | 3.692312 [3.586943; 3.786586] | 0.468383 [0.457810; 0.547664] | `outputs/v25/jobs/a-analysis-p00-p05-r1/collected/a-analysis/J39.json` |
-| O00 | 7.869249 [7.733935; 7.985246] | 3.916908 [3.857624; 3.971755] | 0.320883 [0.312799; 0.375524] | `outputs/v25/jobs/a-analysis-o00-j34-r1/collected/a-analysis/O00.json` |
+| O00 | 7.869249 [7.733935; 7.985246] | 3.916908 [3.857624; 3.971755] | 0.320883 [0.312799; 0.375524] | `outputs/v25/jobs/a-ofat-seed-full5-r1/collected/a-ofat/O00.json` |
+| O09 | 7.869249 [7.733935; 7.985246] | 3.916908 [3.857624; 3.971755] | 0.320883 [0.312799; 0.375524] | `outputs/v25/jobs/a-ofat-seed-full5-r1/collected/a-ofat/O09.json` |
+| O10 | 7.869249 [7.733935; 7.985246] | 3.916908 [3.857624; 3.971755] | 0.320883 [0.312799; 0.375524] | `outputs/v25/jobs/a-ofat-seed-full5-r1/collected/a-ofat/O10.json` |
+| O11 | 7.869249 [7.733935; 7.985246] | 3.916908 [3.857624; 3.971755] | 0.320883 [0.312799; 0.375524] | `outputs/v25/jobs/a-ofat-seed-full5-r1/collected/a-ofat/O11.json` |
+| O12 | 7.869249 [7.733935; 7.985246] | 3.916908 [3.857624; 3.971755] | 0.320883 [0.312799; 0.375524] | `outputs/v25/jobs/a-ofat-seed-full5-r1/collected/a-ofat/O12.json` |
 
 ## Cổng phân tích còn thiếu
-- O00 đủ 64 nguồn trong phân tích: có; chưa đủ OFAT so với O00 và mức dao động giữa seed 0–4.
+- O00 đủ 64 nguồn trong phân tích: có; OFAT còn thiếu. Seed 0–4: đủ 5 × 64 nguồn, đã phân tích.
 - fANOVA/PED-ANOVA đang chờ, n joint = 8/40. Không fit importance từ phần joint chưa đủ.
 - Runtime từng cấu hình là một outcome; coverage và bảng thời gian đã kiểm nằm bên dưới. Không suy thông lượng phiên từ độ trễ từng item.
 - H-A1–H-A7 chưa đủ bằng chứng; nhánh cần detector ghi INCONCLUSIVE khi tai chưa qua kiểm chứng. Không dùng TEST hoặc panel 192 để fit.
@@ -37,7 +41,18 @@ Khóa full importance: giữ các mức categorical trong matrix; 40 cấu hình
 
 Mốc chốt R1: 19/11/2026 lúc 18:00 VN. Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 joint trước mốc này. Kết quả đến muộn thuộc phụ lục bổ sung có ngày; không sửa âm thầm bản đã chốt. Phương pháp và nguồn: `docs/v25/learn/{A,A_FINAL}.md`; giả thuyết: `docs/v25/HYPOTHESES.md`. Giả định chưa kiểm: surrogate dự đoán đủ tốt và các yếu tố tạo hiệu ứng vượt dao động giữa seed.
 
-Đã kiểm guard cutoff trên Kaggle: dispatch-io-tests-r3 PASS 30/30, gồm 10 fixtures mới về thời hạn/coverage; 0 audio calls và 0 model calls, 1,548988415 giây toàn job. Gói importance yêu cầu 2.560 định danh đã chấm và thu/hash trước cutoff, kèm timestamp có múi giờ và hash result/table. Thời điểm analysis không thay thế bằng chứng scoring. Đây là kiểm điều kiện chạy, chưa phải kết quả fANOVA/PED-ANOVA.
+## Mức dao động giữa năm seed — đã kiểm trên Kaggle
+Năm seed 0–4 trên cùng 64 nguồn; 10 cặp seed. Đây là mức dao động của cấu hình đã khóa, không phải chứng minh bất biến với mọi seed hoặc mọi cấu hình.
+
+| Outcome | Percentile 95 của chênh lệch tuyệt đối | Đơn vị |
+|---|---:|---|
+| ssim | 0 | chênh lệch trung bình theo cặp nguồn |
+| kl_x1000 | 0 | chênh lệch trung bình theo cặp nguồn |
+| pq | 1.49011611938e-08 | chênh lệch trung bình theo cặp nguồn |
+| visqol | 0 | chênh lệch trung bình theo cặp nguồn |
+| fad | 1.70394032217e-09 | FAD của cùng tập 64 nguồn |
+
+Mức dao động gần 0 không tự làm hiệu ứng có ý nghĩa thực tế. Không chia hiệu ứng cho mức 0; vẫn báo CI và giới hạn thiết kế. H-A1–H-A7 vẫn INCONCLUSIVE khi thiếu cấu hình hoặc detector. Bằng chứng: `outputs/v25/jobs/a-ofat-seed-full5-r1/collected/a-ofat/seed_floors.json`.
 
 ## Runtime inference — mô tả từ metadata đã khóa
 Primary là raw `record.wall_s`, gồm lazy VAE load nếu có; preload ngoài loop, đọc input, export và queue không nằm trong primary. Mean/median và CI source-bootstrap có điều kiện trên các phiên đã chạy, không đo biến thiên giữa nhiều phiên hoặc chứng minh speedup nhân quả. Không bỏ cold rows, không gọi latency là session throughput. Learn: `docs/v25/learn/A_RUNTIME.md`.

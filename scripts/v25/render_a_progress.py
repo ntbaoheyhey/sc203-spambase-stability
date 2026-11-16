@@ -18,8 +18,11 @@ def main():
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     budget=load();states=Counter(json.loads(p.read_text())['status'] for p in budget['paths'])
     summaries={};origins={}
-    for path in sorted(Path('outputs/v25/jobs').glob('a-analysis-*/manifest.json')):
-        manifest=json.loads(path.read_text());result=path.parent/'collected/a-analysis/result.json'
+    analysis_paths=list(Path('outputs/v25/jobs').glob('a-analysis-*/manifest.json'))+list(Path('outputs/v25/jobs').glob('a-ofat-*/manifest.json'))
+    seed_snapshots=[]
+    for path in sorted(analysis_paths):
+        manifest=json.loads(path.read_text());root='a-ofat' if path.parent.name.startswith('a-ofat-') else 'a-analysis'
+        result=path.parent/'collected'/root/'result.json'
         if manifest['status']!='COMPLETE' or not result.exists():continue
         data=verified(result,manifest)
         assert data['official_split']=='train' and not data['fresh_test_accessed'] and not data['selection']
@@ -28,6 +31,10 @@ def main():
             assert summary['n_sources']==64
             if cid in summaries:assert summaries[cid]['absolute']==summary['absolute']
             summaries[cid]=summary;origins[cid]=str(p)
+        floor=result.parent/'seed_floors.json'
+        if floor.exists():
+            noise=verified(floor,manifest)
+            if noise['status']=='COMPLETE_SEED_FLOORS':seed_snapshots.append((manifest['end_utc'],str(floor),noise))
     joint=sum(cid.startswith('J') for cid in summaries)
     lines=['# Phase A — tiến độ và số mô tả đã kiểm',
         '',f'Cập nhật {datetime.now(timezone.utc).isoformat()}. Đã kiểm allocation: {dict(states)}. '
@@ -56,7 +63,7 @@ def main():
         v=summary['absolute']['output']
         lines.append(f'| {cid} | {interval(v["pq"])} | {interval(v["visqol"])} | {interval(v["fad"])} | `{origins[cid]}` |')
     lines+=['','## Cổng phân tích còn thiếu',
-        f'- O00 đủ 64 nguồn trong phân tích: {"có" if "O00" in summaries else "chưa có"}; chưa đủ OFAT so với O00 và mức dao động giữa seed 0–4.',
+        f'- O00 đủ 64 nguồn trong phân tích: {"có" if "O00" in summaries else "chưa có"}; OFAT còn thiếu. Seed 0–4: '+('đủ 5 × 64 nguồn, đã phân tích.' if seed_snapshots else 'chưa đủ.'),
         f'- fANOVA/PED-ANOVA đang chờ, n joint = {joint}/40. Không fit importance từ phần joint chưa đủ.',
         '- Runtime từng cấu hình là một outcome; coverage và bảng thời gian đã kiểm nằm bên dưới. Không suy thông lượng phiên từ độ trễ từng item.',
         '- H-A1–H-A7 chưa đủ bằng chứng; nhánh cần detector ghi INCONCLUSIVE khi tai chưa qua kiểm chứng. Không dùng TEST hoặc panel 192 để fit.',
@@ -73,6 +80,16 @@ def main():
         'Kết quả đến muộn thuộc phụ lục bổ sung có ngày; không sửa âm thầm bản đã chốt. '
         'Phương pháp và nguồn: `docs/v25/learn/{A,A_FINAL}.md`; giả thuyết: `docs/v25/HYPOTHESES.md`. '
         'Giả định chưa kiểm: surrogate dự đoán đủ tốt và các yếu tố tạo hiệu ứng vượt dao động giữa seed.']
+    if seed_snapshots:
+        _,origin,noise=max(seed_snapshots,key=lambda r:r[0])
+        assert noise['n_sources']==64 and noise['config_ids']==['O00','O09','O10','O11','O12']
+        lines+=['','## Mức dao động giữa năm seed — đã kiểm trên Kaggle',
+            'Năm seed 0–4 trên cùng 64 nguồn; 10 cặp seed. Đây là mức dao động của cấu hình đã khóa, không phải chứng minh bất biến với mọi seed hoặc mọi cấu hình.',
+            '', '| Outcome | Percentile 95 của chênh lệch tuyệt đối | Đơn vị |','|---|---:|---|']
+        for name,value in noise['outcomes'].items():
+            lines.append(f'| {name} | {value["floor95"]:.12g} | '+('FAD của cùng tập 64 nguồn' if name=='fad' else 'chênh lệch trung bình theo cặp nguồn')+' |')
+        lines+=['','Mức dao động gần 0 không tự làm hiệu ứng có ý nghĩa thực tế. Không chia hiệu ứng cho mức 0; vẫn báo CI và giới hạn thiết kế. '+
+            'H-A1–H-A7 vẫn INCONCLUSIVE khi thiếu cấu hình hoặc detector. Bằng chứng: `'+origin+'`.']
     runtime_snapshots=[]
     for path in Path('outputs/v25/jobs').glob('a-analysis-runtime-*/manifest.json'):
         manifest=json.loads(path.read_text());result=path.parent/'collected/a-runtime/result.json'

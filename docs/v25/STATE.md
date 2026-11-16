@@ -1,19 +1,19 @@
-# SC203 v25k — IN_PROGRESS, 16/11/2026 20:58 VN
-Ưu tiên: tai máy → panel 192 và attribution → Phase A → R1; sau R1 mới paper.
-Chỉ đạo: REQUEST_v25k_RESUME.md + v25j/FOCUS; không trần quota dự án, giữ quota thật và giới hạn phiên.
-Đã kiểm: STOP vắng; đĩa 87.3 GB trống; 5 SHA legacy nguyên; Mac chỉ orchestration/tài liệu.
-Git: research-v5-panel, PR #4 draft; không merge/publish, không làm lại DONE.
-CPU dispatcher: [78497]; tối đa 5 CPU/account. Đang chạy duy nhất.
-Tai máy full40: {'CANCEL_ACKNOWLEDGED': 1, 'RUNNING': 8}; E2m aggregate: COMPLETE; Cặp đủ điều kiện: {"vocal": [], "no_vocal": []}. Tai đơn đạt gate: {"vocal": {"E2m": ["primary_DSP"]}, "no_vocal": {}}.
-E1 terminal: 733 records/734 raw ledger rows; 9 nguồn xong + 67 records nguồn dở dang; raw giữ nguyên, ledger chưa import.
-Chốt tai máy 17/11 23:59 VN; chỉ nhận cặp độc lập đạt AUC/swap/identical và harmless FA trên C/Cv.
-W3 COMPLETE: 192 nguồn, 16 repeats; 2.960 giá trị lặp giống hệt; FAD pinned reference, không dùng bản tăng tốc.
-Phase A: 62 × 64 inference, runtime 62/62; O00 + 8 joint phân tích. Seed 0–4 đủ điểm; batch full5 PREPARED.
-Phase A scoring: p20/p21 đã collect; 3 shard kế tiếp đã chạy. Dispatcher tiếp tục giữ tối đa 5 CPU/account.
-Giả định forecast cũ chưa tính continuation E1; cần tính lại từ số slot-giờ giữ cho tai máy trước khi dùng GPU-session lever.
-Giữ queue đã ưu tiên OFAT; phân tích theo batch; fANOVA chỉ khi đủ 40/40 trước 19/11 18:00 VN.
-Registry: 21931 hàng/4 CSV; đã kiểm hash. W5 chỉ collect; K1 đóng.
-R1 hạn 20/11 23:59 VN; nháp chưa giao. W2/W4 đợi m1_freeze.json; present = NA nếu thiếu cặp.
-Không nghe bằng người; TEST chỉ mô tả; F8 trống, không Phase T.
-Bước kế: commit acceptance 18 tests + seed batch; Kaggle PASS rồi canonical ledger E1 và continuation thiếu-only; tổng hợp full40 còn thiếu.
-E2m full40: DSP đạt gate, ViSQOL Cv AUC 0,6181 không đạt; không có pair. Nếu tai khác timeout, giữ raw và chỉ đo phần thiếu.
+# SC203 v25k — IN_PROGRESS, 16/11/2026 21:04 VN
+Ưu tiên: M1 tai máy → M2 panel/attribution → Phase A → M3 R1 → paper; v25j/FOCUS/v25k còn hiệu lực.
+Đã kiểm STOP vắng, năm SHA legacy nguyên; đĩa 86.3 GB; Mac chỉ metadata/tài liệu.
+Git research-v5-panel, PR #4 draft; không merge/publish/gửi ngoài repo; F8 trống, không Phase T.
+CPU dispatcher PID 78497 duy nhất, đúng worktree; không GPU dispatcher; ≤5 CPU và ≤2 GPU/account.
+Tai gốc: {'CANCEL_ACKNOWLEDGED': 1, 'RUNNING': 8}; E2m full40 COMPLETE, chỉ DSP đạt; chưa có cặp ở vocal/no-vocal.
+E1 raw: 733 records, 9 nguồn xong + 67 records nguồn dở dang; CANCEL_ACKNOWLEDGED giữ nguyên, nguyên nhân phiên chỉ suy luận.
+Acceptance continuation Kaggle 18/18 PASS; canonical ledger nhập 734 hàng, raw không đổi; 5 shard/31 nguồn PREPARED.
+Union full40: mã tổng hợp dùng nguyên block validation gốc; gói 10 tests PREPARED, chưa chạy. Resolver aggregate còn thiếu.
+Freeze M1 17/11 23:59 VN; AUC medium ≥0,85, swap ≥0,90, identical/harmless FA ≤10%, đủ 40 nguồn C/Cv; không đổi gate.
+W3 DONE: 192 nguồn, 16 repeats loại khỏi thống kê; 2.960 giá trị lặp giống hệt; FAD pinned reference. W2/W4 chờ freeze.
+Phase A: 62×64 inference/runtime xong; O00+8 joint+4 seed đã phân tích. Seed 0–4/64 nguồn COMPLETE; OFAT khác/importance chờ.
+Seed floor PQ=1,490116e-8; FAD=1,703940e-9; SSIM/KL/ViSQOL=0, chỉ cấu hình này; không suy ý nghĩa thực tế.
+Scoring: {'PREPARED': 50, 'COMPLETE': 32, 'RUNNING': 6}. Forecast có E1 continuation: aajayagh: 17/11 12:47 VN; lquangnhtt: 17/11 15:24 VN.
+Giả định:1,9 h/score shard,12 h/continuation shard,5 CPU/account; tai khác terminal có thể đổi forecast. Chưa cần GPU lever.
+Registry 22961 hàng/4 CSV. R1 draft 6/13 trang; chưa giao.
+Bước kế: commit kết quả + 5 shard E1 + union tests; theo dõi Kaggle, kiểm union rồi resolver; không launch trùng.
+W5 chỉ collect, K1 đóng, không method/candidate trước R1; official TEST chỉ mô tả, không fit/chọn/tune.
+Đọc live 20–30 phút; collect/commit kết quả ≤30 phút; tiếp tục sau compaction, không dừng bằng handoff.

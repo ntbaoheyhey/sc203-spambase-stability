@@ -13,11 +13,11 @@ colorlinks: true
 
 # 1. Giọng robot và hai nhóm lỗi bổ sung
 
-**Trả lời hiện tại:** chưa đủ bằng chứng để xác nhận giọng robot hoặc chọn hai nhóm lỗi phổ biến khác. Kiểm suy giảm nhạc cụ đã hoàn tất trên 40 nguồn huấn luyện nhưng thiếu bộ phát hiện thứ hai đạt chuẩn; chín lượt kiểm khác đang chạy. Ô chưa xác định không có nghĩa là “không có lỗi”.
+**Trả lời hiện tại:** chưa đủ bằng chứng để xác nhận giọng robot hoặc hai nhóm lỗi khác. Kiểm suy giảm nhạc cụ đủ 40 nguồn nhưng thiếu bộ phát hiện thứ hai đạt chuẩn. Một lượt kiểm dừng; tám lượt khác đang chạy. Chưa xác định không có nghĩa là “không có lỗi”.
 
 **Tóm tắt giới hạn bắt buộc:** Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.
 
-Câu trên mô tả phạm vi kiểm chứng của nhãn tự động được phép dùng trong báo cáo cuối. Ở bản nháp này, **chưa có cặp bộ phát hiện nào được chấp nhận**. Nghiên cứu không thực hiện nghe bằng người.
+Ở bản nháp này, **chưa có cặp bộ phát hiện nào được chấp nhận**. Nghiên cứu không thực hiện nghe bằng người.
 
 | Checklist yêu cầu mentor / trợ giảng | Đã kiểm và bằng chứng | Còn thiếu |
 |---|---|---|
@@ -138,14 +138,14 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 # 6. Yêu cầu của trợ giảng và việc còn lại
 
-**Trả lời:** nhật ký chạy và thời gian suy luận đã có; cấu hình gốc đã phân tích đủ 64 nguồn. Kết luận về mức ảnh hưởng siêu tham số còn chờ các phép đổi một yếu tố và độ dao động do seed.
+**Trả lời:** đã có nhật ký, thời gian suy luận và phân tích năm seed trên cùng 64 nguồn. Độ dao động giữa seed gần bằng không trong cấu hình này; kết luận về siêu tham số còn chờ các phép đổi một yếu tố.
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 21.641 hàng trong 4 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
+| Nhật ký từng lượt chạy | 22.961 hàng trong 4 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thời gian theo cấu hình | [Đủ 62/62 cấu hình, 3.968 bản ghi](HYPERPARAM_IMPORTANCE.md) | Không suy thời gian phiên từ độ trễ từng mẫu |
-| Thay đổi một yếu tố | 22 cấu hình, kể cả cấu hình gốc, đã khóa | Đủ điểm chất lượng và đối chiếu với seed 0–4 |
+| Thay đổi một yếu tố | 22 cấu hình đã khóa; năm seed đủ 64 nguồn mỗi seed | Đủ điểm các yếu tố còn lại và đối chiếu với seed |
 | Tương tác nhiều yếu tố | 8/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
 | Hội nghị đích | ICML 2027, hạng A*, lịch đã đối soát | Chưa kết luận đóng góp hiện tại đủ tính mới |
 
@@ -153,7 +153,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 **Thời gian cấu hình gốc:** trung bình 5,775 giây/mẫu [5,723; 5,827], CI95 theo nguồn. Số này đo thời gian engine trong các phiên đã chạy; không gồm toàn bộ đọc/ghi dữ liệu, xếp hàng hoặc thời gian của cả phiên. Bảng 62 cấu hình và định nghĩa đầy đủ ở bằng chứng liên kết trên.
 
-**Giới hạn diễn giải:** đủ thời gian suy luận không có nghĩa là đủ kết quả chất lượng. Hiện chưa xếp hạng siêu tham số. Hiệu ứng phải được so với mức dao động giữa seed; kết quả đổi nhiều yếu tố chưa đủ chỉ được báo mô tả.
+**Độ dao động do seed:** percentile 95 của chênh lệch giữa 10 cặp seed: PQ khoảng 0,0000000149; FAD khoảng 0,00000000170; ba metric còn lại bằng 0. Đây là phép đo trên cùng 64 nguồn và cấu hình đã khóa, không chứng minh hệ thống bất biến với mọi seed. Hiện chưa xếp hạng siêu tham số; hiệu ứng cần khoảng tin cậy và không tự có ý nghĩa thực tế chỉ vì vượt mức dao động gần 0.
 
 **Mốc chốt:** điểm siêu tham số lúc **19/11, 18:00**; phân nhóm lỗi lúc **19/11, 23:59**; báo cáo cuối chậm nhất **20/11, 23:59**, đều giờ Việt Nam. Phần đến muộn được ghi trong phụ lục bổ sung có ngày, không sửa âm thầm bản đã chốt.
 
@@ -165,7 +165,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 # Phụ lục A. Kiểm chứng bộ phát hiện và thuật ngữ
 
-**Trạng thái:** chưa có cặp tai được chấp nhận. Aggregate E2m đã COMPLETE trên Kaggle: 40 nguồn TRAIN có giọng hát, 2.800 cặp; giữ nguyên 280 records pilot và hợp nhất sáu shard theo hash/identity/contract. Không trung bình AUC giữa các shard. DSP đạt gate: AUC C/Cv = 1,0000/0,9487; harmless FA = 5,0%/9,5%. ViSQOL không đạt: AUC Cv = 0,6181 [0,5725; 0,6787]. Đây là single-family; present = NA, không mở nhánh no-vocal hoặc chấm panel bằng E2m. Chín lượt kiểm DSP/ViSQOL khác còn chạy.
+**Trạng thái:** chưa có cặp tai được chấp nhận. Aggregate E2m đã COMPLETE: 40 nguồn TRAIN vocal, 2.800 cặp; 280 records pilot và sáu shard được kiểm hash/identity/contract. DSP đạt gate: AUC C/Cv = 1,0000/0,9487; harmless FA = 5,0%/9,5%. ViSQOL không đạt: AUC Cv = 0,6181 [0,5725; 0,6787]. Vì thiếu pair, present = NA. E1 dừng với CANCEL_ACKNOWLEDGED: giữ 733 records, 9 nguồn xong và 67 records nguồn dở dang. Giới hạn phiên 12 giờ là nguyên nhân suy luận, chưa được API xác nhận. Acceptance continuation đạt 18/18 trên Kaggle; 31 nguồn còn thiếu được chia thành năm shard chưa launch. Tám lượt kiểm gốc khác còn chạy.
 
 Gate v25k: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90; identical và harmless false alarms ≤ 10%, trên cả C và Cv. Ngưỡng học từ TRAIN; miền vocal không tự suy sang no-vocal. Raw worker verdict được giữ; review adoption kiểm đầy đủ gate trước khi nhận. Sau freeze, chỉ pair đã chấp nhận mới tạo presence; single-family hoặc miền chưa kiểm có present = NA.
 

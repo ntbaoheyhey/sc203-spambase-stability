@@ -27,3 +27,5 @@ Giả định chưa kiểm: generic ViSQOL đủ nhạy/đặc hiệu cho từng
 ## 16/11/2026 20:58 VN — continuation từ checkpoint E1
 
 E1 đã terminal CANCEL_ACKNOWLEDGED; 733 measurement records, 734 raw registry rows, 9 nguồn hoàn tất và 67 records của nguồn dở dang. Không có traceback; thời gian phù hợp giới hạn phiên 12 giờ nhưng nguyên nhân chỉ là suy luận platform_session_limit_inferred. Gói acceptance giữ nguyên worker gốc, đối chiếu AST hàm measure, thử bỏ qua exact key, hash/contract, nguồn thiếu/trùng và normalization registry idempotent. Sửa lỗi ký tự cộng trong TEST_RUNNER; AST packaging đã qua, 18 tests CHƯA chạy và không chạy trên Mac. Chỉ mở continuation sau kết quả Kaggle đạt; không sửa raw, không coi shard là pair đạt gate.
+
+Acceptance continuation đạt 18/18 trên Kaggle lúc 21:00 VN; năm shard missing-only cho 31 nguồn đã đóng gói. Union được viết để kiểm nguồn rời nhau, đầy đủ exact keys, unchanged retained bytes và WORLD evidence; numerical validation trích đúng assignment/loop của worker frozen. Gói 10 bài kiểm tra union chưa chạy. Adoption tiếp tục chờ full40 aggregate và review đủ gate, raw job không đổi thành COMPLETE.
