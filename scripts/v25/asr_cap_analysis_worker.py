@@ -51,7 +51,8 @@ def main(spec):
                 reasons=dict(Counter(r['asr']['reason'] for r in selected))))
     with (out/'RUN_REGISTRY.csv').open() as f:registry=list(csv.DictReader(f))
     for r in registry:r['gpu_h']='0';r['metrics_ref']=spec['kernel_ref']+'/asr-cap-analysis/validation.json'
-    with (out/'RUN_REGISTRY.csv').open('w',newline='') as f:\n+        writer=csv.DictWriter(f,fieldnames=FIELDS);writer.writeheader();writer.writerows(registry)
+    with (out/'RUN_REGISTRY.csv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=FIELDS);writer.writeheader();writer.writerows(registry)
     result=dict(status='COMPLETE_ASR_CAP_ANALYSIS',tests=tests.testsRun,all_pass=tests.wasSuccessful(),
         n_sources=4,n_records=200,coverage=coverage,source_ids=spec['source_ids'],
         total_valid_cer=sum(r['scores']['cer'] is not None for r in corrected),
