@@ -63,3 +63,6 @@ Người dùng cho phép đúng một t4-browser-r4 với pip-environment fix; n
 
 ## 16/11 04:56 UTC — ASR corrected pilot chưa đủ feasibility
 Đã kiểm Kaggle cap-analysis-r1:4/4fixturesPASS,164/200CERvalid,36records còn cap thật;0audio/modelcalls. Không đủ fullcontrols/40sourcegate theo recipe hiện hành. Giữ nguyên raw200records và ngưỡng/model/tokenlimit; không launch full40 hoặc transportASR. Descriptor private đã tạo, transferjob chưasubmit và BLOCKED_FEASIBILITY; không xóa evidence. Tiếp tục9fullDSPears/E2m; EINT chưaadopted. Evidence: outputs/v25/provenance/asr_feasibility_decision.json.
+
+## 16/11 06:06 UTC — no-vocal transport RESOLVED trên cementtttt
+`transport-mentor-novocal-cementtttt-r1` COMPLETE, đủ164 files/2.399.810.707 bytes và SHA/upload receipts. Dataset `cementtttt/sc203-v25-mentor-novocal-assets-r1` PRIVATE_VERIFIED. Readback đầu sau create trả403; lần sau chỉ đọc lại cùngref từ CREATE_INTENT và thành công, không duplicate create. Hai attempts sirvesta vẫn giữ ERROR/DNS evidence. Owner-local wheels đã verified; full no-vocal từngcode vẫn chờ vocal independent-pair gate, không suy transport thành adoption. Không tải audio/model về Mac.

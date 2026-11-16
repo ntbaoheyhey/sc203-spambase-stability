@@ -23,7 +23,7 @@ colorlinks: true
 | Bốn metric theo từng nhóm lỗi | Chờ nhóm hợp lệ | W3 full đang chạy; FAD phải tính ở mức tập |
 | SonicMaster so với VAE-only | Đủ audio, chưa đủ bảng | W1 có C/X/V/Cv/S; đối chiếu S−V chờ W3 |
 | Đọc SonicMaster/OpenReview, hạn chế giọng robot | Một phần | A.10 đã đọc; OpenReview còn browser challenge |
-| TA: log mọi run và tham số | Có registry và manifest | [11.557 hàng tại checkpoint](../../outputs/v25/RUN_REGISTRY.index.json); T7 có hai hàng backfilled rõ nguồn |
+| TA: log mọi run và tham số | Có registry và manifest | [11.567 hàng tại checkpoint](../../outputs/v25/RUN_REGISTRY.index.json); T7 có hai hàng backfilled rõ nguồn |
 | TA: hyperparameter importance | Đang thực hiện | [Phase A](HYPERPARAM_IMPORTANCE.md), chưa đủ OFAT/seed/fANOVA |
 | TA: venue CORE A/A* và deadline | Đã kiểm lịch/rank | [ICML 2027 A*](VENUE_CHECK.md); fit khoa học chưa xác nhận |
 
@@ -122,13 +122,13 @@ H-A1–H-A7 chưa có verdict cuối. Giả thuyết cần E1/E5/E6 chưa đư�
 | Prevalence + Wilson CI | Chưa có | 192 originals; repeats loại khỏi mẫu số |
 | Hai tai agreement | Chưa có | Cohen κ≥0,40 hoặc Spearman≥0,50; báo n/CI |
 | Metrics per group + S−V | Chưa có | W3 đủ và nhóm được xác nhận |
-| TRAIN replication W5 | Domain labels: Phase R 60/100, fgd 54/54 đã kiểm | Chưa chạy ears; 10 reserve còn khóa, subset fgd không phải full64 |
+| TRAIN replication W5 | Domain labels: Phase R 70/100, fgd 54/54 đã kiểm | Chưa chạy ears; 10 reserve còn khóa, subset fgd không phải full64 |
 
 Attribution dự kiến: pre-existing / not-fixed / codec / codec×degradation / generator. **Wrapper=NA** trên panel vì không có S_off đúng items. Đây là quy tắc, chưa phải tỷ lệ đã đo.
 
 Ba nhóm được chọn theo luật đã khóa: E1 và hai code có S-prevalence cao nhất ≥15% sau validation+agreement, ít nhất một code ≥15% trên no-vocal. Nếu thiếu xét 10% với cờ relaxed; vẫn thiếu thì báo ít hơn ba, không lấy code chưa validated. Nếu E1 fail, ghi “not confirmed by machine ears”.
 
-W5 đã phân loại domain 60/100 Phase R và toàn bộ subset fgd54, cùng T6 checkpoint/settings và bốn fixtures. Chưa chạy detector replication; fgd-dev thiếu 10 reserve còn khóa nên không báo đủ64. [Inventory](W5_REPLICATION.md).
+W5 đã phân loại domain 70/100 Phase R và toàn bộ subset fgd54, cùng T6 checkpoint/settings và bốn fixtures. Chưa chạy detector replication; fgd-dev thiếu 10 reserve còn khóa nên không báo đủ64. [Inventory](W5_REPLICATION.md).
 
 M2 freeze **19/11 23:59 VN**. FAD là set-level, báo sample size và bias hữu hạn n; bootstrap CI không bỏ bias. W3 metric dùng để mô tả panel cân bằng, không đại diện mặc nhiên phân bố tự nhiên toàn TEST và không chọn phương pháp.
 

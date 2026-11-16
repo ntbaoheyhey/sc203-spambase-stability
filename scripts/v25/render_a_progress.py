@@ -68,6 +68,35 @@ def main():
         '', 'R1cutoff:19/11/2026 18:00VN. Kết quả saucutoff làaddendum cóngày; khôngsửaim lặng. '
         'Phương pháp vànguồn: `docs/v25/learn/{A,A_FINAL}.md`; hypotheses:`docs/v25/HYPOTHESES.md`. '
         'Giả định chưa kiểm: surrogate đủ predictive vàcácknob tạoeffect vượtseednoise.']
+    runtime_snapshots=[]
+    for path in Path('outputs/v25/jobs').glob('a-analysis-runtime-*/manifest.json'):
+        manifest=json.loads(path.read_text());result=path.parent/'collected/a-runtime/result.json'
+        if manifest['status']!='COMPLETE' or not result.exists():continue
+        data=verified(result,manifest)
+        if data['status']=='COMPLETE_A_RUNTIME_SNAPSHOT':
+            assert data['official_split']=='train' and not data['selection'] and not data['primary_timing_changed']
+            runtime_snapshots.append((manifest['created_utc'],str(result),data))
+    lines+=['','## Runtime inference — mô tả từ metadata đã khóa',
+        'Primary là raw `record.wall_s`, gồm lazy VAE load nếu có; preload ngoài loop, đọc input, export và queue không nằm trong primary. '
+        'Mean/median và CI source-bootstrap có điều kiện trên các phiên đã chạy, không đo biến thiên giữa nhiều phiên hoặc chứng minh speedup nhân quả. '
+        'Không bỏ cold rows, không gọi latency là session throughput. Learn: `docs/v25/learn/A_RUNTIME.md`.']
+    if runtime_snapshots:
+        _,origin,data=max(runtime_snapshots,key=lambda r:r[0])
+        lines+=['',f'Đã kiểm {len(data["complete_configs"])}/62 configs đủ64TRAIN, {data["n_rows"]} timing rows. '
+            f'Bằng chứng `{origin}`; baseline runtime {data["baseline_status"]}. '
+            'Config thiếu nguồn chỉ ghi coverage; không điền CI hoặc extrapolate. Session wall và cumulative model-load riêng trong JSON; overhead chưa đo là NA.',
+            '', '| Config | n/64 | Raw wall s: mean [CI95] | Median s | Load mean s | Export mean s |',
+            '|---|---|---|---|---|---|']
+        for cid,summary in sorted(data['configs'].items()):
+            if summary['status']=='COMPLETE':
+                wall=summary['engine_wall_s']
+                lines.append(f'| {cid} | 64 | {interval(wall)} | {wall["median"]:.6f} | '
+                    f'{summary["load_s"]["mean"]:.6f} | {summary["export_s"]["mean"]:.6f} |')
+            else:
+                lines.append(f'| {cid} | {summary["n_sources"]} | pending | NA | NA | NA |')
+    else:
+        lines+=['','Chưa có aggregate runtime được collect; acceptance CPU Kaggle phải PASS trước bảng thật. '
+            'Gói `a-analysis-runtime-tests-r1` kiểm8fixtures, không phải runtime outcome hoặc importance.']
     Path('docs/v25/HYPERPARAM_IMPORTANCE.md').write_text('\n'.join(lines)+'\n')
     print('A_PROGRESS_RENDERED',len(summaries),joint)
 

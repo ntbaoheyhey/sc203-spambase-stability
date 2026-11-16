@@ -1,6 +1,6 @@
 # W5 — replication TRAIN, chưa chạy detector
 
-Đã kiểm ngày 16/11/2026: phân loại domain Phase R đã collect/hash/register 60/100 nguồn từ lquangnhtt (30), mnhcutephoomaique (10), tietietie (10), vientaifjs (10). Từng job đạt bốn fixtures, đúng source identities, C waveform SHA, T6 checkpoint và settings. Receipt: `outputs/v25/provenance/w5_domain_collection.json`. Đây là chuẩn bị domain; chưa có prevalence hoặc attribution bằng ears.
+Đã kiểm ngày 16/11/2026: phân loại domain Phase R đã collect/hash/register 70/100 nguồn từ lquangnhtt (30), mnhcutephoomaique (10), tietietie (10), vientaifjs (10) và recovery cementtttt (10). Từng job đạt bốn fixtures, đúng source identities, C waveform SHA, T6 checkpoint và settings. Metadata ghép đã kiểm: `outputs/v25/provenance/w5_domains.json`, trạng thái PARTIAL_DOMAIN_METADATA; còn thiếu đúng30 aajayagh. Đây là chuẩn bị domain; chưa có prevalence hoặc attribution bằng ears.
 
 Job 10 nguồn trên sirvesta128 ERROR trước phép đo đầu tiên: `pypi.org` DNS failure khi cài Demucs. Log được giữ, phân loại platform failure. Không retry mù trên owner này; hướng phục hồi là chuyển đúng C bằng transport private đã kiểm sang owner khác rồi chạy nguyên T6 recipe. Job 30 nguồn trên aajayagh còn chờ GPU slot. Không hủy Phase A đang chạy.
 
@@ -14,4 +14,4 @@ fgd-dev gốc có 64 nguồn/448 variants nhưng chứa 10 reserve v25i còn đ�
 
 W5 ears chỉ bắt đầu sau adopted independent pair trên từng domain. Thresholds, severity, controls và measurement helper SHA giữ nguyên M1/W2; ambiguous/missing phải báo rõ. Mỗi source giữ đủ variants khi source-bootstrap, không coi các variants là nguồn độc lập. Không fit trên panel192 TEST. Mọi nguồn W5 được loại khỏi fresh Phase P.
 
-Transport phục hồi đã đóng gói: `transport-mentor-w5-clean-cementtttt-r1`, đúng 10 C/52.920.440 bytes, dùng nguyên transfer worker; COMPLETE và dataset PRIVATE_VERIFIED; package phục hồi trên cementtttt giữ nguyên 10 nguồn và toàn bộ T6 code/settings/model SHA, chờ commit/submit.
+Transport phục hồi `transport-mentor-w5-clean-cementtttt-r1`: đúng 10 C/52.920.440 bytes, dùng nguyên transfer worker; COMPLETE và dataset PRIVATE_VERIFIED. Job `w5-domains-phase-r-cementtttt-r1` đã COMPLETE, collect/hash/register đủ10 nguồn, giữ toàn bộ T6 code/settings/model SHA. Original sirvesta128 ERROR được giữ, không tính hai lần identities. GPU dispatcher ưu tiên aajayagh30 khi có slot; không hủy job đang chạy.

@@ -1,6 +1,6 @@
 # Phase A — tiến độ và số mô tả đã kiểm
 
-Cập nhật 2026-11-16T02:52:59.119387+00:00. Đã kiểm allocation: {'COMPLETE': 7, 'RUNNING': 1, 'PREPARED': 5}. Đã phân tích 5 cấu hình đủ64TRAINsources; joint=5/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
+Cập nhật 2026-11-16T06:04:22.893391+00:00. Đã kiểm allocation: {'COMPLETE': 10, 'RUNNING': 2, 'PREPARED': 1}. Đã phân tích 5 cấu hình đủ64TRAINsources; joint=5/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
 
 ## Hợp đồng giữ nguyên
 62configs×64official-TRAIN nguồn source-disjoint;22OFAT gồm O00 và40joint. Matrix SHA `ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb`. EXACT FP32 là reference; pinned CPU FP32 evaluator, T8 NOT ADOPTED. Inference chỉ haiowner đã cóAinputs; metadata analysis được chép private sang ownerCPU trống, không retry audio staging sáuowner.
@@ -30,3 +30,8 @@ A-stats6/6PASS; identity8/8PASS gồm ambiguous-match rejection; importance7/7PA
 Khóa fullimportance: categorical levels nguyênmatrix;40configs là40trials; RF64/depth64/seed20261116; LOOCV theo config, baseline mean39; chỉ diễn giải nếu MSE vàMAE đều tốt hơnbaseline, khôngtune. PED top25% gồm ties, globalspace vàdirection đúngoutcome; lưu raw/normalized riêng. Seedfloor=95thpercentile của10absolute paired-source mean differences giữa5seeds. Effect dướiseedfloor ghi chưa phát hiện vượtseednoise, khôngequivalence.
 
 R1cutoff:19/11/2026 18:00VN. Kết quả saucutoff làaddendum cóngày; khôngsửaim lặng. Phương pháp vànguồn: `docs/v25/learn/{A,A_FINAL}.md`; hypotheses:`docs/v25/HYPOTHESES.md`. Giả định chưa kiểm: surrogate đủ predictive vàcácknob tạoeffect vượtseednoise.
+
+## Runtime inference — mô tả từ metadata đã khóa
+Primary là raw `record.wall_s`, gồm lazy VAE load nếu có; preload ngoài loop, đọc input, export và queue không nằm trong primary. Mean/median và CI source-bootstrap có điều kiện trên các phiên đã chạy, không đo biến thiên giữa nhiều phiên hoặc chứng minh speedup nhân quả. Không bỏ cold rows, không gọi latency là session throughput. Learn: `docs/v25/learn/A_RUNTIME.md`.
+
+Chưa có aggregate runtime được collect; acceptance CPU Kaggle phải PASS trước bảng thật. Gói `a-analysis-runtime-tests-r1` kiểm8fixtures, không phải runtime outcome hoặc importance.
