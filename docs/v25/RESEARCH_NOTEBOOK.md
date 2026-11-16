@@ -319,3 +319,9 @@ Audit trực tiếp thu thêm p0/p2 COMPLETE, không có lỗi hoặc submit. To
 ## 16/11/2026 19:02 VN — W3: mô tả đầy đủ strata đã khóa
 
 Đã đưa hai miền (96 nguồn mỗi miền) và sáu nhóm suy giảm đầu vào (32 nguồn mỗi nhóm) từ `whole_summary.json` vào `W3_METRICS.md`; không tính lại thống kê. Trong nhóm stereo, SonicMaster trừ VAE-only có ViSQOL −0,1489 [−0,1719; −0,1290], KL × 1.000 +0,1454 [0,1171; 0,1747] và Mel-SSIM −0,0470 [−0,0507; −0,0435]; CI95 của PQ và FAD chứa 0. Kết quả toàn panel không mô tả đồng nhất mọi nhóm. Không suy nhãn lỗi, cơ chế nhân quả hoặc đề xuất/chọn phương pháp từ những nguồn TEST này; tiếp tục quy tắc cần kiểm chứng trên TRAIN. Nguồn: W3 aggregate r2 đã commit; PDF phần metric đã thêm giới hạn và vẫn 6/13 trang.
+
+## 16/11/2026 19:30 VN — bảo toàn checkpoint và tiến độ seed
+
+Đọc worker tai máy và logger cho thấy JSONL, CSV và checkpoint không được ghi trong một giao dịch; trường GPU của CSV chỉ được chuẩn hóa về 0 ở cuối job CPU. Nếu timeout, phải đối chiếu từng measurement identity, giữ raw, ghi rõ mọi normalization/backfill và không đo lại pair đã có. Chưa có timeout full40 trong lần đối soát này, chưa sửa phép đo hoặc gửi continuation. Chi tiết và nguồn mã trong `learn/EARS_V2.md`.
+
+Phase A vừa thu p16/p17/p19; O09/O10 (seed 1/2) đủ 64 nguồn, O00 đã có phân tích. Hai seed còn lại chưa đủ, nên chưa tính noise floor hoặc diễn giải OFAT vượt noise. Đây là kiểm coverage từ metadata, không phải kết quả thống kê mới; tiếp tục batch seed 0–4 rồi OFAT theo thứ tự đã khóa.
