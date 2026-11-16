@@ -18,8 +18,49 @@
 | PQ ↑ | 0,657 [0,538; 0,783] |
 | ViSQOL ↑ | 0,286 [0,229; 0,348] |
 
+## Mô tả theo miền có/không có giọng hát
+
+Các miền là strata đã khóa bằng metadata; mỗi miền gồm 96 nguồn. Bảng chép trực tiếp kết quả Kaggle, không tính lại metric hoặc CI. Không coi các miền này là nhóm lỗi đã được detector xác nhận.
+
+### Có giọng hát — 96 nguồn
+
+| Metric | SonicMaster [CI95] | VAE-only [CI95] | SonicMaster trừ VAE-only [CI95] |
+|---|---|---|---|
+| FAD ↓ | 0,362 [0,353; 0,418] | 0,476 [0,466; 0,563] | -0,114 [-0,167; -0,096] |
+| KL × 1.000 ↓ | 0,673 [0,563; 0,799] | 3,848 [2,925; 4,861] | -3,174 [-4,156; -2,289] |
+| Mel-SSIM ↑ | 0,609 [0,598; 0,621] | 0,569 [0,551; 0,587] | 0,040 [0,030; 0,051] |
+| PQ ↑ | 7,610 [7,501; 7,712] | 6,777 [6,531; 7,014] | 0,833 [0,648; 1,038] |
+| ViSQOL ↑ | 3,941 [3,904; 3,977] | 3,689 [3,588; 3,785] | 0,252 [0,175; 0,338] |
+
+### Không có giọng hát — 96 nguồn
+
+| Metric | SonicMaster [CI95] | VAE-only [CI95] | SonicMaster trừ VAE-only [CI95] |
+|---|---|---|---|
+| FAD ↓ | 0,302 [0,298; 0,347] | 0,394 [0,393; 0,469] | -0,092 [-0,140; -0,076] |
+| KL × 1.000 ↓ | 0,758 [0,621; 0,912] | 2,917 [2,041; 3,941] | -2,159 [-3,114; -1,348] |
+| Mel-SSIM ↑ | 0,651 [0,638; 0,665] | 0,602 [0,578; 0,624] | 0,049 [0,034; 0,065] |
+| PQ ↑ | 8,004 [7,934; 8,068] | 7,522 [7,347; 7,684] | 0,482 [0,343; 0,634] |
+| ViSQOL ↑ | 3,877 [3,807; 3,944] | 3,557 [3,433; 3,675] | 0,321 [0,237; 0,407] |
+
+## Mô tả theo nhóm suy giảm đầu vào
+
+Mỗi nhóm gồm 32 nguồn (16 có giọng hát, 16 không có giọng hát). Mọi ô dưới đây là SonicMaster trừ VAE-only [CI95]. Chiều tốt hơn: FAD và KL giảm; Mel-SSIM, PQ và ViSQOL tăng.
+
+| Nhóm đầu vào | FAD ↓ | KL × 1.000 ↓ | Mel-SSIM ↑ | PQ ↑ | ViSQOL ↑ |
+|---|---|---|---|---|---|
+| Biên độ | -0,256 [-0,369; -0,181] | -1,104 [-1,767; -0,529] | 0,075 [0,051; 0,104] | 1,005 [0,685; 1,379] | 0,578 [0,413; 0,766] |
+| Dải động | -0,129 [-0,190; -0,092] | -2,073 [-3,384; -0,948] | 0,041 [0,029; 0,055] | 0,268 [0,158; 0,393] | 0,083 [0,034; 0,141] |
+| Cân bằng tần số | -0,080 [-0,138; -0,050] | -5,209 [-7,357; -3,342] | 0,043 [0,031; 0,056] | 0,262 [0,117; 0,427] | 0,404 [0,264; 0,560] |
+| Nhiều suy giảm kết hợp | -0,218 [-0,313; -0,179] | -5,723 [-8,150; -3,587] | 0,072 [0,050; 0,097] | 1,154 [0,778; 1,564] | 0,418 [0,304; 0,545] |
+| Âm vang | -0,248 [-0,323; -0,215] | -2,038 [-3,045; -1,185] | 0,084 [0,067; 0,102] | 1,229 [0,956; 1,497] | 0,382 [0,264; 0,506] |
+| Không gian stereo | -0,006 [-0,036; 0,030] | 0,145 [0,117; 0,175] | -0,047 [-0,051; -0,043] | 0,026 [-0,010; 0,056] | -0,149 [-0,172; -0,129] |
+
+Lợi thế trung bình toàn panel không đồng đều theo nhóm đầu vào. Trong nhóm stereo, các chênh lệch KL, Mel-SSIM và ViSQOL đi theo chiều xấu hơn, còn CI95 của PQ và FAD chứa 0. Đây là mô tả của nhóm đã khóa; không xác nhận một artifact, không chọn hoặc chỉnh phương pháp từ TEST. Không so trực tiếp các trị FAD của những tập khác nhau hoặc lấy trung bình FAD nhóm để suy FAD toàn panel.
+
+Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.
+
 Các CI đã được tính trên Kaggle: bootstrap theo cặp nguồn, 10.000 lần scalar và 2.000 lần FAD; CI95 mô tả chưa hiệu chỉnh đa so sánh. Không gọi đây là method WIN.
 FAD dùng trực tiếp pinned reference; bản tăng tốc vẫn lệch vượt 1e-6 và không được dùng. Không nới parity. FAD có sai lệch ở cỡ mẫu hữu hạn; bootstrap không khử bias, nên khoảng percentile có thể không chứa point estimate.
-Bảng theo nhóm suy giảm đầu vào và vocal/no-vocal có trong whole_summary.json; đây không phải nhóm lỗi đầu ra đã xác nhận. Chưa có prevalence/attribution khi chưa có cặp detector đủ chuẩn.
+Các bảng theo nhóm suy giảm đầu vào và vocal/no-vocal ở trên lấy từ whole_summary.json; chưa có prevalence/attribution khi chưa có cặp detector đủ chuẩn.
 
 Bằng chứng: [outputs/v25/jobs/w3-aggregate-full-r2/collected/w3-aggregate/result.json](../../outputs/v25/jobs/w3-aggregate-full-r2/collected/w3-aggregate/result.json), [outputs/v25/jobs/w3-aggregate-full-r2/collected/w3-aggregate/whole_summary.json](../../outputs/v25/jobs/w3-aggregate-full-r2/collected/w3-aggregate/whole_summary.json). SHA trong manifest và RUN_REGISTRY.

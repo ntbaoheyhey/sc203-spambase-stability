@@ -209,3 +209,7 @@ H-W3-PINNED-FIXTURES kết quả 2026-11-16T08:12:30.432730+00:00: PASS 8/8 Kagg
 ## H-V25K-GUARDS — khóa 16/11/2026 17:18 VN trước fixture r2
 - Exact-ref guard: QUEUED/RUNNING/COMPLETE/ERROR hiện hữu không tạo version mới; HTTP 403/404 đơn lẻ không chứng minh vắng. Chỉ profile SC203 của owner đã xác thực, phân trang đủ và thiếu đúng ref mới cho tạo. Lỗi listing/platform hoặc ref hiện hữu không đọc được status phải chặn. Falsifier: bất kỳ fixture nào cho qua một trường hợp không đủ bằng chứng.
 - Adoption review: giữ nguyên số TRAIN từ worker và chỉ nhận khi cả C/Cv đạt AUC ≥ 0,85, swap ≥ 0,90, identical và harmless FA ≤ 0,10, ít nhất 40 nguồn hợp lệ, calibration đủ và worker gate PASS. Biên 0,10 được nhận; 0,10001, missing/NaN, pilot, thiếu miền hoặc thiếu nguồn bị loại. Falsifier: một fixture nhận sai hoặc sửa raw metadata. Đây là kiểm thực thi chỉ đạo v25k, không phải hypothesis về hiệu quả detector.
+
+## Kết quả H-E2m — 16/11/2026 18:48 VN
+
+H-E2m-full-shards: PASS kỹ thuật trên Kaggle, union đủ 40 nguồn và 2.800 cặp; giữ nguyên 280 pilot records, sáu shard disjoint, cùng measurement contract. H-E2m-v1: không đạt điều kiện cặp. DSP đạt gate trên cả C/Cv; ViSQOL có AUC medium Cv 0,6181 [0,5725; 0,6787] < 0,85. Giữ kết quả một họ, không tạo presence hoặc chọn nhóm lỗi bằng E2m, không đổi injection/strength/threshold để cứu giả thuyết. Bằng chứng: `ear-pair-e2m-full-aggregate-r1/collected/ear-pair/{result,validation}.json`, manifest hash và review ở `outputs/v25/ear_validation_table.json`. Không có dữ liệu TEST trong phép kiểm này.

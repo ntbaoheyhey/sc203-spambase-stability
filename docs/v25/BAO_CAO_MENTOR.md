@@ -104,6 +104,8 @@ Không có đầu ra tương ứng của chương trình chạy chính thức ch
 
 **Giới hạn:** khoảng tin cậy 95% dùng bootstrap theo nguồn, mô tả và chưa hiệu chỉnh đa so sánh. FAD có sai lệch ở cỡ mẫu hữu hạn; bootstrap không loại bias và khoảng percentile có thể không chứa ước lượng điểm. Kết quả panel không được dùng chọn hoặc chỉnh phương pháp.
 
+**Khác biệt giữa các nhóm đầu vào:** lợi thế trung bình không đồng đều. Trong 32 nguồn có suy giảm stereo, SonicMaster trừ bản chỉ mã hóa–giải mã có ViSQOL -0,149 [-0,172; -0,129]; khoảng của PQ và FAD chứa 0. Đây là nhóm đầu vào đã khóa, chưa phải một nhóm lỗi đầu ra được xác nhận. Bảng đầy đủ cho sáu nhóm và hai miền có/không có giọng hát nằm trong liên kết dưới.
+
 **Kiểm thực thi:** 16 mẫu lặp tạo 80 phép đối chiếu theo phiên bản; 2.960 giá trị giống hệt. Bản tổng hợp dùng trực tiếp công thức FAD đã khóa; không dùng công thức tăng tốc không đạt parity. [Bảng đầy đủ và bằng chứng](W3_METRICS.md).
 
 Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi có bộ phát hiện đủ chuẩn; nếu thiếu, giữ “chưa xác định”.
@@ -140,7 +142,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 21.036 hàng trong 4 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
+| Nhật ký từng lượt chạy | 21.181 hàng trong 4 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thời gian theo cấu hình | [Đủ 62/62 cấu hình, 3.968 bản ghi](HYPERPARAM_IMPORTANCE.md) | Không suy thời gian phiên từ độ trễ từng mẫu |
 | Thay đổi một yếu tố | 22 cấu hình, kể cả cấu hình gốc, đã khóa | Đủ điểm chất lượng và đối chiếu với seed 0–4 |
