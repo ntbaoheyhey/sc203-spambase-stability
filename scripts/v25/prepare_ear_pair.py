@@ -54,7 +54,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('code', choices=[f'E{i}' for i in range(1,10)])
     parser.add_argument('--cohort-kind',choices=['vocal','no_vocal'],default='vocal')
-    parser.add_argument('--account',choices=['lquangnhtt','sirvesta128'],default='lquangnhtt')
+    parser.add_argument('--account',choices=['lquangnhtt','sirvesta128','cementtttt'],default='lquangnhtt')
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     assets_job='t5-assets-r2' if args.cohort_kind=='vocal' else 't5-novocal-assets-r1'

@@ -1,5 +1,8 @@
 # Điểm dừng v25
 
+## 16/11 05:52 UTC — W5 DNS remedy đã có transport PASS
+Sirvesta domain job ERROR khi pip resolve pypi.org, trước science. Transport đúng 10 C sang cementtttt đã COMPLETE, 52.920.440 bytes và SHA khớp; dataset PRIVATE_VERIFIED sau readback tạm lỗi HTTP, không tạo lại. Package T6 recovery giữ nguyên scientific code và source IDs. No-vocal thử cùng owner cementtttt với đúng 164 pins; chỉ dùng sau receipt/private verification, fallback lquang giữ nguyên. Không retry DNS mù ở sirvesta hoặc staging Phase A trên sáu owner đã loại.
+
 ## 16/11 05:36UTC — No-vocal transport DNS, fallback owner-local
 
 R2ERROR trướcfile0;3vòngretry đều ConnectionError→MaxRetryError→NameResolutionError→gaierror cho www.kaggleusercontent.com. APIget_kernel xácnhậnprivate=true,internet=true; descriptorcũcủabasic-tnphamr2 đãthànhcôngcũngdùnghostnày, nênkhôngkếtluậnhostbịchặnchung. Mac header-only vẫn200. Khôngcóuploadedfiles/datasetfinalize. Dừngnhánhoptimizationtransport sau2platformfailures; khôngblindretryr3 khi chưacóremedyDNS. No-vocalvalidation dùngassetgốc trênlquangnhtt ngaykhivocalfull40 pairgate/CPUslot mở. Khônghạgate, khôngchuyểnjobđangchạy, khôngdừngM1.

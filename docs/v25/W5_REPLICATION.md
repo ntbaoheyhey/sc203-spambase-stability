@@ -4,7 +4,7 @@
 
 Job 10 nguồn trên sirvesta128 ERROR trước phép đo đầu tiên: `pypi.org` DNS failure khi cài Demucs. Log được giữ, phân loại platform failure. Không retry mù trên owner này; hướng phục hồi là chuyển đúng C bằng transport private đã kiểm sang owner khác rồi chạy nguyên T6 recipe. Job 30 nguồn trên aajayagh còn chờ GPU slot. Không hủy Phase A đang chạy.
 
-Ba package domain fgd-dev đã hoàn chỉnh cho 54 nguồn ngoài reserve: mnhcutephoomaique 28, tietietie 11, vientaifjs 15. Đã submit và private-verified cả ba job lúc 05:47 UTC; quota và capacity receipts nằm trong manifests. Cùng T6 settings/checkpoint và bốn fixtures; cap 1.800 s/job, mentor budget riêng, đọc quota/capacity trước launch. Source IDs khớp `outputs/v25/cohorts/w5_inventory.json`, không giao 80 calibration hoặc 10 reserve.
+Ba package domain fgd-dev đã hoàn chỉnh cho 54 nguồn ngoài reserve: mnhcutephoomaique 28, tietietie 11, vientaifjs 15. Đã COMPLETE/collect/hash/register cả ba job, đủ 54 source identities và bốn fixtures mỗi job; quota/capacity và kết quả nằm trong manifests. Cùng T6 settings/checkpoint và bốn fixtures; cap 1.800 s/job, mentor budget riêng, đọc quota/capacity trước launch. Source IDs khớp `outputs/v25/cohorts/w5_inventory.json`, không giao 80 calibration hoặc 10 reserve.
 
 Bindings hiện hành: `w5_asset_bindings_v2.json`; live listing `w5_remote_listing_v2.json` PASS với 4.466 unique paths thuộc 35 private kernel refs. Metadata đủ C/X/V/Cv/S cho Phase R 100 nguồn/700 variants và fgd-dev 54 nguồn/378 variants, tổng 5.390 arm bindings. Hai cohort không giao nhau. V1 dùng nhầm `C.wav`/`X.wav` cho fgd; exact worker ghi `C-pcm16.wav`/`X-pcm16.wav`. V1 và listing failure được giữ làm evidence; chỉ V2 dùng cho launch.
 
@@ -14,4 +14,4 @@ fgd-dev gốc có 64 nguồn/448 variants nhưng chứa 10 reserve v25i còn đ�
 
 W5 ears chỉ bắt đầu sau adopted independent pair trên từng domain. Thresholds, severity, controls và measurement helper SHA giữ nguyên M1/W2; ambiguous/missing phải báo rõ. Mỗi source giữ đủ variants khi source-bootstrap, không coi các variants là nguồn độc lập. Không fit trên panel192 TEST. Mọi nguồn W5 được loại khỏi fresh Phase P.
 
-Transport phục hồi đã đóng gói: `transport-mentor-w5-clean-cementtttt-r1`, đúng 10 C/52.920.440 bytes, dùng nguyên transfer worker; chưa domain rerun trước khi đủ upload receipts và PRIVATE_VERIFIED.
+Transport phục hồi đã đóng gói: `transport-mentor-w5-clean-cementtttt-r1`, đúng 10 C/52.920.440 bytes, dùng nguyên transfer worker; COMPLETE và dataset PRIVATE_VERIFIED; package phục hồi trên cementtttt giữ nguyên 10 nguồn và toàn bộ T6 code/settings/model SHA, chờ commit/submit.
