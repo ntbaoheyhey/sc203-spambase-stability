@@ -1,12 +1,12 @@
 # Đối chiếu D-0 — v25
 
-## Hiện hành v25j — 2026-11-16T03:03:25.732938+00:00
+## Hiện hành v25j — 2026-11-16T03:07:28.148119+00:00
 | Mục | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|
-| S1–S3 | DONE | Không STOP; 127806115840 bytes free; legacy5 SHA nguyên; session36633/push đã kiểm |
-| A reconcile | IN PROGRESS | {'COMPLETE': 7, 'RUNNING': 1, 'PREPARED': 5}; reservation31.186251956944446/32; dispatcher['56605'] |
+| S1–S3 | DONE | Không STOP; 127777796096 bytes free; legacy5 SHA nguyên; session36633/push đã kiểm |
+| A reconcile | IN PROGRESS | {'COMPLETE': 7, 'RUNNING': 1, 'PREPARED': 5}; reservation31.186251956944446/32; dispatcher['61017'] |
 | A scoring | IN PROGRESS | 5/40joint analyzed; O00 chờp10+4pilot reuse; p00 làJ20; chưaOFAT/fANOVA |
-| M1 | IN PROGRESS | full40 {'RUNNING': 5, 'PREPARED': 4}; Qwen schemaFAIL0/80; ASR CANCEL_ACKNOWLEDGED; chưa adopted pair |
+| M1 | IN PROGRESS | full40 {'RUNNING': 9}; Qwen schemaFAIL0/80; ASR CANCEL_ACKNOWLEDGED; chưa adopted pair |
 | W3 | IN PROGRESS | {'RUNNING': 5, 'PREPARED': 3}; full aggregate chưa chạy; không fit từ TEST |
 | M2/M3 | IN PROGRESS | W2/taxonomy chờ M1; R1draft Markdown+PDF10p, figures/candidatesv2 còn thiếu |
 | P/Q/S/T/D | NOT STARTED | Chờ M3; F8 trống cấm Phase T |
@@ -130,3 +130,6 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 
 ## Tiếp tục 2026-11-16T03:03:25.732938+00:00
 Đã kiểm session36633/push6cba41fb10, STOP vắng, legacy5SHA nguyên. GPU dispatcher['56605'], CPU dispatcher[]; mỗi loại tối đa1. A {'COMPLETE': 7, 'RUNNING': 1, 'PREPARED': 5}; W3 {'RUNNING': 5, 'PREPARED': 3}; ears {'RUNNING': 5, 'PREPARED': 4}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.
+
+## Tiếp tục 2026-11-16T03:07:28.148119+00:00
+Đã kiểm session36633/push6cba41fb10, STOP vắng, legacy5SHA nguyên. GPU dispatcher['61017'], CPU dispatcher['61010']; mỗi loại tối đa1. A {'COMPLETE': 7, 'RUNNING': 1, 'PREPARED': 5}; W3 {'RUNNING': 5, 'PREPARED': 3}; ears {'RUNNING': 9}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.

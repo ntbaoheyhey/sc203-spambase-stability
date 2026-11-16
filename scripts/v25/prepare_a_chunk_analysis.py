@@ -29,6 +29,7 @@ def main():
     parser.add_argument('--label', required=True)
     parser.add_argument('--score-job', action='append', required=True)
     parser.add_argument('--metadata-receipt')
+    parser.add_argument('--ofat',action='store_true')
     args = parser.parse_args()
     assert re.fullmatch('[a-z0-9-]+', args.label)
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
@@ -39,6 +40,14 @@ def main():
     files = {n: old['files'][n] for n in ['a_chunk_stats.py', 'pinned_fad.py', 'method_v25i_stats.py', 'runlog.py']}
     files['a_chunk_analysis_worker.py'] = Path('scripts/v25/a_chunk_analysis_worker.py').read_text()
     files['a_score_identity.py'] = Path('scripts/v25/a_score_identity.py').read_text()
+    ofat_proof=None
+    if args.ofat:
+        ofat_proof,ofat_manifest,ofat_tests=verified('a-ofat-tests-r1','a-ofat-tests/result.json')
+        assert ofat_tests['all_pass'] and ofat_tests['tests']==8
+        for name in ['a_ofat_stats.py','a_importance_stats.py']:
+            files[name]=Path('scripts/v25',name).read_text()
+            assert hashlib.sha256(files[name].encode()).hexdigest()==ofat_manifest['source_hashes'][name]
+        files['a_ofat_worker.py']=Path('scripts/v25/a_ofat_worker.py').read_text()
     identity_proof, identity_manifest, identity_tested = verified('a-identity-tests-r2','a-identity-tests/result.json')
     assert identity_tested['all_pass'] and identity_tested['tests']==8
     assert identity_manifest['source_hashes']['a_score_identity.py']==sha('scripts/v25/a_score_identity.py')
@@ -46,6 +55,7 @@ def main():
         ast.parse(source, filename=name)
     owners = set(); pins = []; refs = []; inputs = [dict(ref=str(proof), sha256=sha(proof))]
     inputs.append(dict(ref=str(identity_proof),sha256=sha(identity_proof)))
+    if ofat_proof:inputs.append(dict(ref=str(ofat_proof),sha256=sha(ofat_proof)))
     from a_score_identity import projection_aliases
     metadata = json.loads(Path(args.metadata_receipt).read_text()) if args.metadata_receipt else None
     datasets=[]
@@ -92,7 +102,10 @@ def main():
         assert metadata and metadata['audio_files']==metadata['model_files']==0
     cohort = Path('outputs/v25/cohorts/a_train64.json'); matrix = Path('outputs/v25/cohorts/a_configs_requested.json')
     inputs.extend(dict(ref=str(p), sha256=sha(p)) for p in [cohort, matrix])
-    job = 'a-analysis-' + args.label + '-r1'; ref = account + '/sc203-v25-' + job
+    if args.ofat:
+        reference_items={item for cid,item in entries if cid=='O00'}
+        assert reference_items=={r['id'] for r in json.loads(cohort.read_text())['rows']},'OFAT needs64 O00 reference items'
+    job = ('a-ofat-' if args.ofat else 'a-analysis-') + args.label + '-r1'; ref = account + '/sc203-v25-' + job
     spec = dict(job=job, account=account, kernel_ref=ref,
         code_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
         cohort=json.loads(cohort.read_text()), matrix=json.loads(matrix.read_text()),
@@ -110,6 +123,7 @@ if __name__=='__main__':
     from a_chunk_analysis_worker import main
     main(b['spec'])
 '''.replace('__BLOB__', blob)
+    if args.ofat:code=code.replace('from a_chunk_analysis_worker import main','from a_ofat_worker import main')
     ast.parse(code); assert len(code.encode()) < 1_000_000
     folder = Path('outputs/v25/jobs') / job; folder.mkdir(exist_ok=False)
     (folder / 'run.py').write_text(code)
@@ -120,7 +134,7 @@ if __name__=='__main__':
         inputs=inputs, source_hashes=spec['source_hashes'], script_sha256=sha(folder / 'run.py'),
         outputs=[], start_utc=None, end_utc=None, gpu_hours=0, cpu_hours=0, status='PREPARED',
         failure_cause=None, timeout_s=3600, attempt=1, created_utc=datetime.now(timezone.utc).isoformat(),
-        result_path='a-analysis/result.json', collect_roots=['a-analysis'])
+        result_path=('a-ofat' if args.ofat else 'a-analysis')+'/result.json', collect_roots=['a-ofat' if args.ofat else 'a-analysis'])
     for name, value in [('manifest.json', manifest), ('kernel-metadata.json', meta)]:
         (folder / name).write_text(json.dumps(value, indent=2) + '\n')
     print(job, len(entries), 'scored outputs; no local scientific calls')

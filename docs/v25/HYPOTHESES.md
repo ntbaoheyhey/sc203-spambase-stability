@@ -157,3 +157,5 @@ Prediction: direct Kaggle transfer giữ byte count/SHA/path của toàn bộ T5
 Prediction: r2 tái dùng đúng121measurements của r1 và đo79thiếu, final200keys/source4; scientificcontract (assets/model/device/protocol/measurementcode) nguyên. Falsifier: row/identityhash sai, duplicate, thiếukeys hoặc vượt cap7200s; không suy pilot thành adoption. Thời gian pilot thực1430–1440s/source nên full40 cần sharding trướclaunch.
 
 H-REGISTRY-PARTIAL16/11: prediction explicitASRcheckpoint import đủrowsđãhash, statuscancelednguyên, dedupe vàmismatchatomic; default vẫnrejectpartial. Bấtkỳfixturefail chặnpartialimport. Đây làbookkeepingacceptance, khôngscientificgate.
+
+H-A-OFAT-integration16/11: trước aggregate, known-answer fixtures phải giữ seed0–4 mapping từ params, paired64source, FAD set-level floor khôngperitem, contrastCI/tolerance có ba trạng thái, RMS zero→NA khôngepsilon và subsetclip chỉmetadata. Bất kỳ fixture fail chặn OFAT aggregate; không đổi H-A1–7 hoặc ma trận62×64. Các kết luận thiếu ear phải INCONCLUSIVE.

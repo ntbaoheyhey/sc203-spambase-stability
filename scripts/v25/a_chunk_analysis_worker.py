@@ -11,13 +11,10 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def main(spec):
-    assert Path('/kaggle/input').exists(), 'Kaggle-only statistics'
-    from a_chunk_stats import validate_rows, summarize
+def load_complete(spec):
+    assert Path('/kaggle/input').exists(), 'Kaggle-only score metadata loading'
+    from a_chunk_stats import validate_rows
     from a_score_identity import verified_rows
-    from runlog import append_run, FIELDS
-    from threadpoolctl import threadpool_limits
-    start = time.monotonic(); out = Path('a-analysis'); out.mkdir()
     for name, digest in spec['source_hashes'].items():
         assert sha(name) == digest
     cohort = spec['cohort']; matrix = spec['matrix']; rows = []
@@ -37,6 +34,17 @@ def main(spec):
         assert len(current) == result['n_rows'] == len(pin['entries'])
         rows.extend(verified_rows(current,pin['entries'],expected,pin.get('aliases',[])))
     complete, incomplete = validate_rows(rows, matrix, cohort['source_ids'], spec['binding'])
+    return complete, incomplete
+
+
+def main(spec):
+    assert Path('/kaggle/input').exists(), 'Kaggle-only statistics'
+    from a_chunk_stats import summarize
+    from runlog import append_run, FIELDS
+    from threadpoolctl import threadpool_limits
+    start = time.monotonic(); out = Path('a-analysis'); out.mkdir()
+    complete, incomplete = load_complete(spec)
+    matrix = spec['matrix']
     config_map = {r['id']: r for r in matrix['configs']}
     cfg = SimpleNamespace(mode='A_DESCRIPTIVE_ANALYSIS', persistent=False, two_gpu=False,
         vae_fp16=False, amp=False, skip_redundant=True, steps=0, solver='none', guidance=1.,
