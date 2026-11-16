@@ -35,11 +35,11 @@
   },
   "script_sha256": "9f29d0b3ef1091afc22859ba15edaea302af26c5d06ff01f73bdeaa4cb32e5db",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-16T10:44:07.160734+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 10800,
   "attempt": 1,
@@ -49,5 +49,50 @@
     "a-score",
     "runtime-lock.json",
     "offline-bootstrap"
-  ]
+  ],
+  "submission_commit": "621ef2e6cfa2e90310048a415f678e063a29134c",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T10:44:01.642313+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p10-aajayagh-score-p15-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p10-aajayagh-score-p16-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p10-aajayagh-score-p17-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p10-aajayagh-score-p18-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-16T10:44:07.160726+00:00",
+    "kernel_ref": "aajayagh/sc203-v25-a-sweep-p10-aajayagh-score-p19-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 3,
+      "scoped_refs": 165,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145380030,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T10:45:17.694823+00:00"
 }

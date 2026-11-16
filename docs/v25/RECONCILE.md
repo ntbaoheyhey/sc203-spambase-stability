@@ -1,14 +1,14 @@
 # Đối chiếu D-0 — v25
 
-## Hiện hành v25j — 2026-11-16T09:14:53.883372+00:00
+## Hiện hành v25k — 2026-11-16T10:33:55.462155+00:00
 | Mục | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|
-| S1–S3 | DONE | Không STOP; 125890465792 bytes free; legacy5 SHA nguyên; session36633/push đã kiểm |
-| A reconcile | IN PROGRESS | {'COMPLETE': 13}; bỏ trần quota dự án theo FOCUS; thời lượng bảo thủ đã ghi 31.186251956944446 giờ; dispatcher [] |
+| S1–S3 | DONE | Không STOP; hơn 125 GB trống; 5 SHA legacy nguyên; phiên 82339 exit 0; commit 621ef2e6cf đã push |
+| A reconcile | DONE | 13/13 allocations COMPLETE; 62 × 64 đầu ra; một CPU dispatcher 78497 đúng worktree, không GPU dispatcher |
 | A scoring | IN PROGRESS | 8/40 joint đã phân tích; O00 đã chấm 64/64 nguồn; đã phân tích; OFAT/seed/fANOVA chưa đủ |
-| M1 | IN PROGRESS | full40 {'RUNNING': 9}; Qwen schemaFAIL0/80; ASRr3 COMPLETE; TRAIN pairs {'vocal': [], 'no_vocal': []} |
-| W3 | IN PROGRESS | {'COMPLETE': 8}; w3-aggregate-full-r2: RUNNING; không fit từ TEST |
-| M2/M3 | IN PROGRESS | W2/taxonomy chờ freeze tai máy; R1 nháp 13 trang, phần chính mới phải ≤ 8 trang; candidates đợi R1 |
+| M1 | IN PROGRESS | 9 full40 và 6 E2m full36 RUNNING; chưa có pair vocal/no-vocal; output listing trống không chứng minh chưa có checkpoint |
+| W3 | DONE | Aggregate r2 COMPLETE: 192 nguồn, 16 repeats, 2.960 giá trị lặp giống hệt; FAD pinned reference |
+| M2/M3 | IN PROGRESS | W2/taxonomy chờ freeze; PDF nháp 6 trang chính/13 tổng đã kiểm; 20/20 fixture guard PASS; registry 18.218 hàng |
 | P/Q/S/T/D | NOT STARTED | Chờ M3; F8 trống cấm Phase T |
 
 Các bảng dưới là lịch sử v25g/v25i; trạng thái mới ưu tiên bảng hiện hành và manifest.
@@ -270,3 +270,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 Đã kiểm session 36633 và push 6cba41fb10 trước đây; STOP vắng, 5 SHA legacy nguyên. GPU dispatcher [], CPU dispatcher ['42642']; mỗi loại tối đa 1. A {'COMPLETE': 13}; W3 {'COMPLETE': 8}; ears {'RUNNING': 9}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.
 
 - 16/11/2026 17:18 VN — phiên v25k: 118 refs đã đối chiếu; 66 PREPARED không có trong profile SC203 của đúng owner (status endpoint trả 403); 19 RUNNING, 31 COMPLETE, 2 ERROR lịch sử. Dispatcher 42642 đúng worktree lúc đầu; sau đó guard dừng an toàn, chưa save trùng; 3/3 live checks PASS; đã restart duy nhất PID 78497, gửi p15 version 1. W3 COMPLETE đã thu/hash/registry. Receipt: outputs/v25/provenance/reconcile_v25k.json.
+
+- 16/11/2026 17:34 VN — tiếp tục theo yêu cầu người dùng: phiên 82339 exit 0; PDF/hash/legacy đã kiểm và kết quả đang chờ đã push trong 621ef2e6cf. Live 21 refs hiện hành: 20 RUNNING, W3 COMPLETE; không gửi job trong lần poll. Bốn ref E6–E9 cũ đã SUPERSEDED_PRE_SUBMIT trả HTTPError khi bộ lọc chọn nhầm; giữ lỗi gốc trong receipt và loại khỏi tập job hiện hành, không retry/save. Dispatcher 78497 duy nhất, đã tự thu p11–p13 và gửi p16–p18 version 1. Receipt: outputs/v25/provenance/live_v25k_20261116T1030.json.

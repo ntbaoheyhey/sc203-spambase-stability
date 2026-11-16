@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import zlib
 from prepare_t0 import unpack
+from ear_adoption import review_ear
 
 
 def sha(path):
@@ -86,7 +87,14 @@ def main():
         assert args.code!='E1','Vocal-only code cannot be transported to no-vocal'
         vp,vm,vr=verified('ear-pair-'+args.code.lower()+'-v2-r1','ear-pair/result.json')
         assert vr['n_sources']==40 and vr['pair_eligible']
-        extra_inputs.append(vp)
+        validation,_,ears=verified('ear-pair-'+args.code.lower()+'-v2-r1','ear-pair/validation.json')
+        guard,gm,gr=verified('dispatch-io-tests-r2','dispatch-io-tests/result.json')
+        assert gr['all_pass'] and gm['source_hashes']['ear_adoption.py']==sha('scripts/v25/ear_adoption.py')
+        assert vr['official_split']=='train' and not vr['fresh_test_accessed']
+        assert vr.get('cohort_kind','vocal')=='vocal'
+        assert all(review_ear(ears[n],args.code)['accepted'] for n in ['primary_DSP','ViSQOL_shared_headroom']), \
+            'No-vocal validation requires both vocal ears to pass all v25k gates'
+        extra_inputs.extend([vp,validation,guard])
         assert all(vm['source_hashes'][n]==hashlib.sha256(files[n].encode()).hexdigest()
                    for n in ['artifact_features.py','detectors.py','ear_transport.py','ear_validation.py','injections.py'])
     job = 'ear-pair-'+args.code.lower()+('-novocal' if args.cohort_kind=='no_vocal' else '')+'-v2-r1'

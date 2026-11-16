@@ -140,7 +140,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 18.218 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
+| Nhật ký từng lượt chạy | 18.363 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thời gian theo cấu hình | [Đủ 62/62 cấu hình, 3.968 bản ghi](HYPERPARAM_IMPORTANCE.md) | Không suy thời gian phiên từ độ trễ từng mẫu |
 | Thay đổi một yếu tố | 22 cấu hình, kể cả cấu hình gốc, đã khóa | Đủ điểm chất lượng và đối chiếu với seed 0–4 |
@@ -256,7 +256,7 @@ Script: `scripts/v25/r1_examples_worker.py`; Hann2048/hop512, power trung bình 
 |---|---|
 | Kiểm tai máy | Chốt 17/11 23:59 VN, giữ nguyên gates; không thêm family/version |
 | Nhãn, sheet và taxonomy | Chỉ dùng ears adopted tại freeze; thiếu điều kiện giữ present = NA |
-| Metric 192 nguồn | Aggregate đủ tám shard, kiểm repeats và hash; chỉ mô tả |
+| Metric 192 nguồn | Đã hoàn tất: 192 nguồn, 16 repeats; bảng toàn panel ở phần 4, bảng theo nhóm lỗi chờ nhãn hợp lệ |
 | OFAT và seed floor | Đủ paired source, seed 0–4; báo hiệu ứng so với floor |
 | fANOVA/PED-ANOVA | Chỉ chạy nếu đủ 40/40 joint trước 19/11 18:00 VN |
 | Báo cáo cuối | Phần chính ≤ 8 trang; mọi gap có lý do và lịch; hạn cứng 20/11 23:59 VN |
