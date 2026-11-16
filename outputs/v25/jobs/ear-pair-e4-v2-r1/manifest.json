@@ -43,13 +43,44 @@
     "test_ear_validation.py": "9669987b6a41d2c991dcc4cd368f89496d5ddb597a18c264d38596d0a0f5602b"
   },
   "script_sha256": "b09ae39d03e801ea0986e843104ba4dd8d8422809b9c829049feb7eb7e4b3d06",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-e4-v2-r1/collected/ear-gate-tests.log",
+      "bytes": 103,
+      "sha256": "8bf37b46ff7ed52361c554a7d4a332c4061a965c14eab213d0beb4f92af07787"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e4-v2-r1/collected/ear-pair/RUN_REGISTRY.csv",
+      "bytes": 1150845,
+      "sha256": "496420214f485dbffbf40da1168db19facd14af85f7bb1539e5f7db460c6a447"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e4-v2-r1/collected/ear-pair/checkpoint.json",
+      "bytes": 391,
+      "sha256": "243d41c0a8f437fe1c9858def52a006d18d6f970e6de8e84a18ef1a7028d3c2c"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e4-v2-r1/collected/ear-pair/records.jsonl",
+      "bytes": 967283,
+      "sha256": "fcf1d653275be0f0fee9fda8e5efc7890bdfe02d647e4d733bb0d7c67b1d3b12"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e4-v2-r1/collected/ear-pair/transport-fixtures.json",
+      "bytes": 723,
+      "sha256": "5d5ade37923ba8ff7866c894553e657091ba71f01963b31165a3110f03907614"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e4-v2-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
   "start_utc": "2026-11-16T02:39:33.246257+00:00",
-  "end_utc": null,
+  "end_utc": "2026-11-16T15:45:29.232844+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "RUNNING",
-  "failure_cause": null,
+  "status": "CANCEL_ACKNOWLEDGED",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
   "timeout_s": 43200,
   "attempt": 1,
   "created_utc": "2026-11-16T01:10:23.058508+00:00",
@@ -132,5 +163,12 @@
   "version": 1,
   "kernel_id": 145307573,
   "private_verified": true,
-  "last_checked_utc": "2026-11-16T14:24:34.476837+00:00"
+  "last_checked_utc": "2026-11-16T15:45:22.246648+00:00",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-e4-v2-r1",
+    "bytes": 1887,
+    "sha256": "c76fb6518a1d6edb806e49adece1cc7ccf80369da0ec2ae365c0e0f7a2306a27",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

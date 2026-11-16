@@ -97,3 +97,7 @@ Upload đầu gặp SSLError trước CREATE_INTENT. Lần kết nối mới t�
 ## 16/11/2026 21:27 VN — PAUSED_BY_USER
 
 Người dùng yêu cầu: “lưu handoff và dừng nhé”. Root worktree STOP đã đặt; dispatcher CPU 78497 tự dừng qua guard STOP, PID đã vắng. Không hủy Kaggle, không thêm job sau STOP. Lệnh pause này thay thế “never pause” cho đến khi người dùng yêu cầu resume. Handoff: HANDOFF_v25k_20261116T1426Z.md. Đây là tạm dừng theo người dùng, không phải lỗi account hoặc scientific gate.
+
+## 16/11/2026 22:44 VN — RESOLVED USER PAUSE
+
+Người dùng yêu cầu “tiếp tục”; STOP PAUSED_BY_USER đã được lưu và gỡ. Không còn chờ resume. Đối chiếu live rồi khởi động đúng một dispatcher cùng queue, không hủy hoặc resubmit job có version.

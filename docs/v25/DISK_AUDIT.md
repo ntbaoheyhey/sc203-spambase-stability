@@ -227,3 +227,9 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 ## 16/11/2026 21:17 VN — tiếp tục v25k
 
 Đã kiểm 86277013504 bytes trống, trên sàn 50 GB; STOP vắng và năm SHA legacy nguyên. SC203: outputs/v25 348096 KiB, docs/v25 7596 KiB, .qa/v25j 18300 KiB. Không xóa hoặc tải audio/model. PDF 6/13 trang đúng SHA, kế thừa review hình đã lưu.
+
+## 16/11/2026 22:44 VN — resume theo người dùng
+
+Đã kiểm 146091692032 bytes trống, trên 50 GB; năm legacy SHA/bytes nguyên, PDF/source đúng SHA. Chỉ đo SC203: outputs/v25 353272 KiB; docs/v25 7612 KiB; .qa/v25j 18772 KiB. Không xóa bằng chứng/audio/model. STOP pause đã lưu nguyên văn trong receipt trước khi gỡ theo lệnh “tiếp tục”.
+
+Đối chiếu sau compaction 16/11/2026 22:52 VN: 148575997952 bytes trống, không xóa hoặc tải audio/model; năm SHA legacy nguyên. Tên ngoài SC203 xuất hiện trong listing tìm hướng dẫn đã bỏ qua, không mở hoặc chạy nội dung. Từ đây chỉ tìm trong worktree và tổ tiên trực tiếp.
