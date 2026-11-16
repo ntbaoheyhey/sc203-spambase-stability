@@ -1,6 +1,6 @@
 # Phase A — tiến độ và số mô tả đã kiểm
 
-Cập nhật 2026-11-16T16:46:11.515146+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 23 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 8/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
+Cập nhật 2026-11-16T16:56:24.744349+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 25 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 8/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
 
 ## Hợp đồng giữ nguyên
 62 cấu hình × 64 nguồn official TRAIN, tách biệt theo nguồn; 22 cấu hình OFAT gồm O00 và 40 cấu hình joint. Matrix SHA `ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb`. EXACT FP32 là reference; pinned CPU FP32 evaluator, T8 NOT ADOPTED. Audio suy luận và chấm điểm chỉ ở hai tài khoản đã có dữ liệu Phase A. Metadata phân tích được chép riêng tư sang tài khoản còn chỗ chạy CPU; không thử lại staging audio trên sáu tài khoản đã loại.
@@ -36,6 +36,8 @@ CI 95% dùng bootstrap theo cặp nguồn: 10.000 lần cho scalar và 2.000 l�
 | O12 | 7.869249 [7.733935; 7.985246] | 3.916908 [3.857624; 3.971755] | 0.320883 [0.312799; 0.375524] | `outputs/v25/jobs/a-ofat-seed-full5-r1/collected/a-ofat/O12.json` |
 | O13 | 7.867154 [7.731860; 7.982603] | 3.917948 [3.859738; 3.971795] | 0.466985 [0.441752; 0.538973] | `outputs/v25/jobs/a-ofat-ofat-next3-r1/collected/a-ofat/O13.json` |
 | O14 | 7.869293 [7.733620; 7.985342] | 3.916970 [3.857809; 3.971858] | 0.318872 [0.310614; 0.372926] | `outputs/v25/jobs/a-ofat-ofat-next3-r1/collected/a-ofat/O14.json` |
+| O15 | 7.866621 [7.730703; 7.982370] | 3.917917 [3.859713; 3.971779] | 0.467037 [0.441780; 0.537439] | `outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/O15.json` |
+| O16 | 7.867788 [7.731770; 7.984506] | 3.915486 [3.856017; 3.970366] | 0.319950 [0.311637; 0.374723] | `outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/O16.json` |
 | O21 | 7.806747 [7.669950; 7.927935] | 3.849669 [3.780285; 3.913024] | 0.358080 [0.353290; 0.419906] | `outputs/v25/jobs/a-ofat-ofat-next3-r1/collected/a-ofat/O21.json` |
 
 ## Cổng phân tích còn thiếu
@@ -62,7 +64,7 @@ Năm seed 0–4 trên cùng 64 nguồn; 10 cặp seed. Đây là mức dao độ
 | visqol | 0 | chênh lệch trung bình theo cặp nguồn |
 | fad | 1.70394032217e-09 | FAD của cùng tập 64 nguồn |
 
-Mức dao động gần 0 không tự làm hiệu ứng có ý nghĩa thực tế. Không chia hiệu ứng cho mức 0; vẫn báo CI và giới hạn thiết kế. Thiếu cấu hình hoặc detector không xóa một điều kiện bác bỏ đã đo được. Bằng chứng: `outputs/v25/jobs/a-ofat-ofat-next3-r1/collected/a-ofat/seed_floors.json`.
+Mức dao động gần 0 không tự làm hiệu ứng có ý nghĩa thực tế. Không chia hiệu ứng cho mức 0; vẫn báo CI và giới hạn thiết kế. Thiếu cấu hình hoặc detector không xóa một điều kiện bác bỏ đã đo được. Bằng chứng: `outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/seed_floors.json`.
 
 ## Giả thuyết — verdict đã tính trong từng batch
 Chép trực tiếp verdict từ Kaggle. Mỗi batch chỉ dùng các cấu hình nó chứa; INCONCLUSIVE ở batch thiếu cấu hình không phủ định bằng chứng FALSIFIED của batch khác. H-A5 là claim precision không đáng kể: chỉ một contrast vượt tolerance đã khóa cũng đủ bác bỏ. Các nhánh cần tai hợp lệ tiếp tục INCONCLUSIVE.
@@ -75,6 +77,8 @@ Chép trực tiếp verdict từ Kaggle. Mỗi batch chỉ dùng các cấu hìn
 | a-ofat-ofat-first7-r1 / H-A7 | INCONCLUSIVE | Missing configs or fewer than two metadata-eligible sources; `outputs/v25/jobs/a-ofat-ofat-first7-r1/collected/a-ofat/hypotheses.json` |
 | a-ofat-ofat-next3-r1 / H-A5 | FALSIFIED | Measured quality contrast exceeds locked tolerance; `outputs/v25/jobs/a-ofat-ofat-next3-r1/collected/a-ofat/hypotheses.json` |
 | a-ofat-ofat-next3-r1 / H-A7 | INCONCLUSIVE | Missing configs or fewer than two metadata-eligible sources; `outputs/v25/jobs/a-ofat-ofat-next3-r1/collected/a-ofat/hypotheses.json` |
+| a-ofat-ofat-next2-r1 / H-A5 | FALSIFIED | Measured quality contrast exceeds locked tolerance; `outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/hypotheses.json` |
+| a-ofat-ofat-next2-r1 / H-A7 | INCONCLUSIVE | Missing configs or fewer than two metadata-eligible sources; `outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/hypotheses.json` |
 
 ## Hiệu ứng đổi một yếu tố so với O00
 Chỉ chép paired contrasts và diễn giải đã tính trên Kaggle; không tính lại thống kê trên Mac. CI95 chưa điều chỉnh multiplicity. Dấu dương tốt hơn cho PQ/ViSQOL/SSIM; dấu âm tốt hơn cho KL/FAD. Vượt seed floor gần 0 không tự chứng minh ý nghĩa thực tế hoặc thứ hạng importance.
@@ -90,6 +94,8 @@ Chỉ chép paired contrasts và diễn giải đã tính trên Kaggle; không t
 | O08: guidance=4.5 | -0.633589 [-0.830018; -0.453620] | -0.695936 [-0.852707; -0.549127] | 0.173346 [0.139025; 0.266071] |
 | O13: precision=vae_fp16 | -0.002095 [-0.009033; 0.003436] | 0.001040 [-0.005516; 0.005754] | 0.146102 [0.111804; 0.183736] |
 | O14: precision=amp | 0.000045 [-0.000456; 0.000423] | 0.000062 [-0.000018; 0.000156] | -0.002011 [-0.004298; 0.000408] |
+| O15: precision=both | -0.002628 [-0.009481; 0.002854] | 0.001009 [-0.005544; 0.005754] | 0.146154 [0.112045; 0.183778] |
+| O16: prompt_mode=alt_prompt | -0.001461 [-0.002874; -0.000146] | -0.001422 [-0.003040; -0.000026] | -0.000932 [-0.003558; 0.001334] |
 | O21: input_gain=lufs_minus14 | -0.062502 [-0.097527; -0.034665] | -0.067238 [-0.114307; -0.029398] | 0.037197 [0.024418; 0.062679] |
 
 | Config | ΔSSIM [CI95] | ΔKL×1000 [CI95] | Diễn giải so với seed floor |
@@ -103,6 +109,8 @@ Chỉ chép paired contrasts và diễn giải đã tính trên Kaggle; không t
 | O08 | -0.113599 [-0.138551; -0.090584] | 5.637383 [3.842997; 7.946675] | ssim: DETECTED_ABOVE_SEED_NOISE; kl_x1000: DETECTED_ABOVE_SEED_NOISE; pq: DETECTED_ABOVE_SEED_NOISE; visqol: DETECTED_ABOVE_SEED_NOISE; fad: DETECTED_ABOVE_SEED_NOISE |
 | O13 | -0.000202 [-0.000906; 0.000368] | 0.004586 [-0.001220; 0.012369] | ssim: INCONCLUSIVE_CI_INCLUDES_ZERO; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: INCONCLUSIVE_CI_INCLUDES_ZERO; visqol: INCONCLUSIVE_CI_INCLUDES_ZERO; fad: DETECTED_ABOVE_SEED_NOISE |
 | O14 | 0.000005 [-0.000001; 0.000012] | -0.000079 [-0.000202; 0.000048] | ssim: INCONCLUSIVE_CI_INCLUDES_ZERO; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: INCONCLUSIVE_CI_INCLUDES_ZERO; visqol: INCONCLUSIVE_CI_INCLUDES_ZERO; fad: INCONCLUSIVE_CI_INCLUDES_ZERO |
+| O15 | -0.000194 [-0.000900; 0.000377] | 0.004546 [-0.001294; 0.012389] | ssim: INCONCLUSIVE_CI_INCLUDES_ZERO; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: INCONCLUSIVE_CI_INCLUDES_ZERO; visqol: INCONCLUSIVE_CI_INCLUDES_ZERO; fad: DETECTED_ABOVE_SEED_NOISE |
+| O16 | -0.000162 [-0.000301; -0.000039] | 0.001486 [-0.001022; 0.004128] | ssim: DETECTED_ABOVE_SEED_NOISE; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: DETECTED_ABOVE_SEED_NOISE; visqol: DETECTED_ABOVE_SEED_NOISE; fad: INCONCLUSIVE_CI_INCLUDES_ZERO |
 | O21 | -0.008719 [-0.015334; -0.003617] | 0.143687 [0.056740; 0.249356] | ssim: DETECTED_ABOVE_SEED_NOISE; kl_x1000: DETECTED_ABOVE_SEED_NOISE; pq: DETECTED_ABOVE_SEED_NOISE; visqol: DETECTED_ABOVE_SEED_NOISE; fad: DETECTED_ABOVE_SEED_NOISE |
 
 ## Runtime inference — mô tả từ metadata đã khóa

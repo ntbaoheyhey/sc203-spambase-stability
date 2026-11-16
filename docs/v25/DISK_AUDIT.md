@@ -237,3 +237,6 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 ## 16/11/2026 23:37 VN — resume v25k
 
 Đĩa trống 147.8 GB; năm SHA legacy nguyên; không xóa hoặc tải audio/model. Một số tên ngoài SC203 xuất hiện trong listing ban đầu đã bị bỏ qua, không mở nội dung. Receipt: outputs/v25/provenance/resume_isolation_checkpoint_20261116T163739Z.json.
+
+## 16/11/2026 23:56 VN — v25k tiếp tục từ checkpoint đã push
+Đã kiểm STOP vắng ở root SC203 và worktree; dung lượng trống 147.6 GB, trên ngưỡng 50 GB. Chỉ kiểm SC203, không xóa dữ liệu. Năm file legacy khớp baseline SHA/bytes; PDF trước cập nhật khớp SHA bffd6b153624acb0fbaeaeef135dd01070a3c6b390333a74bd0e0f4dc17fc4c8.

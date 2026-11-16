@@ -102,11 +102,11 @@
   },
   "script_sha256": "e1fe50ecb04267a59c18d4c93e31077c395e6a9a79ab20a007cbd75d1eba4e06",
   "outputs": [],
-  "start_utc": "2026-11-16T16:22:22.763102+00:00",
+  "start_utc": null,
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "SUBMITTING",
+  "status": "PREPARED",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -151,5 +151,17 @@
       "fully_paginated": true
     },
     "read_only": true
-  }
+  },
+  "submission_recovery": {
+    "intent_path": "outputs/v25/provenance/e4_absent_save_recovery_intent_20261116T165811Z.json",
+    "intent_sha256": "de3a13389ad576fb6cdfad6fa0afd3e52a89b56268dca8ac1fa5bd418a829c15",
+    "previous_outcome": "SUBMISSION_ABSENT_AUTHENTICATED_READBACK",
+    "prior_start_utc": "2026-11-16T16:22:22.763102+00:00",
+    "automatic_retry": false,
+    "prior_save_calls": 1,
+    "planned_save_call": 2,
+    "source_unchanged": true,
+    "original_acceptance": "UNKNOWN"
+  },
+  "recovery_waits_for_fresh_two_ref_readback": true
 }
