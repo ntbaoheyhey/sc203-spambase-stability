@@ -47,3 +47,6 @@ Người dùng cho phép đúng một t4-browser-r4 với pip-environment fix; n
 - E1pilot:4PCM16controls overload trênstemFLOAT; protocolv2 đãkhóaheadroom/inversegain trướcfull, giữpilot/gates/40IDs. Chưađủ40validation/second-ear/labels.
 - Direct web tool route404; dùng connected search_service web tool đọc primarysources. OpenReview hiệnchallenge; giữbằngchứngL0 cũ, khôngnói đãđọc lại nội dungreview mới.
 - Bốn inferencekernel.log >5MB chưacommit; bằngchứng đầyđủ ởprivateKaggle vàlocal, khôngxóa. Collector mới chỉgiữref+hash+excerpt khi log>5MB.
+
+## 16/11 04:56 UTC — ASR corrected pilot chưa đủ feasibility
+Đã kiểm Kaggle cap-analysis-r1:4/4fixturesPASS,164/200CERvalid,36records còn cap thật;0audio/modelcalls. Không đủ fullcontrols/40sourcegate theo recipe hiện hành. Giữ nguyên raw200records và ngưỡng/model/tokenlimit; không launch full40 hoặc transportASR. Descriptor private đã tạo, transferjob chưasubmit và BLOCKED_FEASIBILITY; không xóa evidence. Tiếp tục9fullDSPears/E2m; EINT chưaadopted. Evidence: outputs/v25/provenance/asr_feasibility_decision.json.

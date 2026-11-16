@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-16T03:03:25.692127+00:00",
+  "updated_utc": "2026-11-16T04:56:35.285762+00:00",
   "adopted_ears": {},
   "pair_eligible_vocal_sources": [],
   "adopted_ears_by_domain": {
@@ -11,8 +11,136 @@
     "no_vocal": []
   },
   "no_vocal_transport_validated": false,
-  "medium_rows": [],
+  "medium_rows": [
+    {
+      "ear": "Whisper_CER",
+      "code": "EINT",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 4,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 0.5,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 4,
+      "harmless_false_alarm_rate": 0.0,
+      "order_swap_consistency": 0.9791666666666666,
+      "n_swap_expected": 48,
+      "n_swap_valid": 47,
+      "pass_medium": false,
+      "gate_reasons": [
+        "pilot_is_not_full_validation",
+        "incomplete_TRAIN_harmless_calibration",
+        "incomplete_source_pairs",
+        "incomplete_identical_pairs"
+      ],
+      "job": "ear-pair-intelligibility-cap-analysis-r1",
+      "domain": "vocal"
+    },
+    {
+      "ear": "Whisper_CER",
+      "code": "EINT",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 2,
+      "auc": 0.5,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 3,
+      "harmless_false_alarm_rate": 0.2,
+      "order_swap_consistency": 0.6730769230769231,
+      "n_swap_expected": 52,
+      "n_swap_valid": 35,
+      "pass_medium": false,
+      "gate_reasons": [
+        "pilot_is_not_full_validation",
+        "incomplete_TRAIN_harmless_calibration",
+        "incomplete_source_pairs",
+        "AUC_below_0.85_or_missing",
+        "incomplete_identical_pairs",
+        "swap_below_0.90_or_missing"
+      ],
+      "job": "ear-pair-intelligibility-cap-analysis-r1",
+      "domain": "vocal"
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "EINT",
+      "substrate": "C",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 4,
+      "auc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 4,
+      "harmless_false_alarm_rate": 0.05,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 48,
+      "n_swap_valid": 48,
+      "pass_medium": false,
+      "gate_reasons": [
+        "pilot_is_not_full_validation",
+        "incomplete_TRAIN_harmless_calibration",
+        "incomplete_source_pairs",
+        "incomplete_identical_pairs"
+      ],
+      "job": "ear-pair-intelligibility-cap-analysis-r1",
+      "domain": "vocal"
+    },
+    {
+      "ear": "ViSQOL_shared_headroom",
+      "code": "EINT",
+      "substrate": "Cv",
+      "level": 1,
+      "n_expected": 40,
+      "n_pairs": 4,
+      "auc": 0.6875,
+      "ci95": [
+        0.6875,
+        1.0
+      ],
+      "hit_rate_at_train_control_10pct_fpr": 1.0,
+      "identical_false_alarm_rate": 0.0,
+      "n_self_valid": 4,
+      "harmless_false_alarm_rate": 0.1,
+      "order_swap_consistency": 1.0,
+      "n_swap_expected": 52,
+      "n_swap_valid": 52,
+      "pass_medium": false,
+      "gate_reasons": [
+        "pilot_is_not_full_validation",
+        "incomplete_TRAIN_harmless_calibration",
+        "incomplete_source_pairs",
+        "AUC_below_0.85_or_missing",
+        "incomplete_identical_pairs"
+      ],
+      "job": "ear-pair-intelligibility-cap-analysis-r1",
+      "domain": "vocal"
+    }
+  ],
   "cross_artifact_confusion": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "job": "ear-pair-intelligibility-cap-analysis-r1",
+      "domain": "vocal",
+      "validation_path": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/validation.json",
+      "result_path": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/result.json",
+      "manifest": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/manifest.json"
+    }
+  ],
   "labels_produced": 0
 }

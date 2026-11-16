@@ -23,7 +23,7 @@ colorlinks: true
 | Bốn metric theo từng nhóm lỗi | Chờ nhóm hợp lệ | W3 full đang chạy; FAD phải tính ở mức tập |
 | SonicMaster so với VAE-only | Đủ audio, chưa đủ bảng | W1 có C/X/V/Cv/S; đối chiếu S−V chờ W3 |
 | Đọc SonicMaster/OpenReview, hạn chế giọng robot | Một phần | A.10 đã đọc; OpenReview còn browser challenge |
-| TA: log mọi run và tham số | Có registry và manifest | [6.889 hàng tại checkpoint](../../outputs/v25/RUN_REGISTRY.index.json); T7 có hai hàng backfilled rõ nguồn |
+| TA: log mọi run và tham số | Có registry và manifest | [10.561 hàng tại checkpoint](../../outputs/v25/RUN_REGISTRY.index.json); T7 có hai hàng backfilled rõ nguồn |
 | TA: hyperparameter importance | Đang thực hiện | [Phase A](HYPERPARAM_IMPORTANCE.md), chưa đủ OFAT/seed/fANOVA |
 | TA: venue CORE A/A* và deadline | Đã kiểm lịch/rank | [ICML 2027 A*](VENUE_CHECK.md); fit khoa học chưa xác nhận |
 
@@ -61,9 +61,9 @@ Scorer có thẩm quyền là pinned CPU FP32; T8 không được adopted. Commo
 | E1 pitch, pilot 4 nguồn | AUC C 0,875; Cv 0,8125; WORLD đủ 8/8 substrates | Feasibility; chưa validation 40 |
 | E9 cepstrum, 40 nguồn | AUC medium 1,0 trên C/Cv; swap 1,0; self FA 0 | Harmless FA C 5%, Cv 29,5%; chưa có pair độc lập |
 | Qwen2-Audio pilot | 80 calls, 0 JSON hợp lệ | Schema FAIL; đóng nhánh full, không sửa prompt để cứu |
-| Full DSP + ViSQOL v2 | E1 đã khởi chạy; các code còn chờ CPU | Chưa có verdict full hoặc adopted pair |
-| ASR intelligibility | Whisper-small pilot đang chạy | Pseudo-reference từ C; không phải human intelligibility |
-| E2m instrument attenuation | Package đã khóa | Chèn vào mixture rồi re-separate; chưa có kết quả |
+| Full DSP + ViSQOL v2 | E1–E9 đang chạy trên 40 nguồn; chưa collect verdict | Chưa có verdict full hoặc adopted pair |
+| ASR intelligibility | Corrected pilot164/200CERvalid;36capped;4/4fixturesPASS | Chưa đủ feasibility full40; pseudo-reference, không phải human intelligibility |
+| E2m instrument attenuation | Checkpoint113keys đã collect | R1 canceled; acceptance resume trước khi đo167keys thiếu |
 
 Chi tiết AUC CI, n valid và controls ở [bảng validation](MACHINE_LISTENING_VALIDATION.md); không lấy số pilot để điền full gate. ViSQOL thuộc quality family và có thể thiếu đặc hiệu; pYIN/CREPE cùng pitch family không tạo pair độc lập. E7 không ghép ViSQOL mono làm tai spatial thứ hai.
 
@@ -96,7 +96,7 @@ H-K1a PASS; H-K1c chỉ PASS theo point mean đã khóa. H-K1b/full H-K1d còn I
 
 **Đã kiểm:** khóa **62 configs × 64 TRAIN sources** (22 OFAT kể cả reference, 40 joint), cùng projection SHA. Reservation hiện **31,186251956944446/32 quota-hours**, gồm thất bại và repair/retry; đây là cận cap bảo thủ, không phải thời gian thực đã dùng. [Manifests và phân tích](HYPERPARAM_IMPORTANCE.md).
 
-J02/J11 đã có analysis đủ 64 nguồn mỗi config: **2/40 joint**. Chưa đủ O00, seed noise floor hoặc OFAT; không xếp hạng knob hay chọn method từ hai joint configs. **fANOVA pending, n joint=2/40.**
+J02/J11/J16/J20/J39 đã có analysis đủ 64 nguồn mỗi config: **5/40 joint**. Chưa đủ O00, seed noise floor hoặc OFAT; không xếp hạng knob hay chọn method từ các joint configs chưa đầy đủ. **fANOVA pending, n joint=5/40.**
 
 | Config | PQ [CI95%] | ViSQOL [CI95%] |
 |---|---|---|
@@ -113,7 +113,7 @@ H-A1–H-A7 chưa có verdict cuối. Giả thuyết cần E1/E5/E6 chưa đư�
 
 # 6. W2/W3/W4 — taxonomy và đối chiếu S với V
 
-**Đã kiểm:** W3 pilot có 25 whole records, 150 segments, năm independent arm repeats identical. Full192+16 đang chấm, chưa có full aggregate. Bộ tổng hợp đã qua **6/6 fixtures trên Kaggle**: coverage, duplicate, missing arm, repeat drift, NA denominator và pairing. Test logic PASS không phải kết quả metric full panel.
+**Đã kiểm:** W3 pilot có 25 whole records, 150 segments, năm independent arm repeats identical. Full192+16 đang chấm, chưa có full aggregate. Năm shard W3 đã collect, ba shard còn lại đang chạy. Bộ tổng hợp đã qua **6/6 fixtures trên Kaggle**: coverage, duplicate, missing arm, repeat drift, NA denominator và pairing. Test logic PASS không phải kết quả metric full panel.
 
 | Sản phẩm cần cho mentor | Hiện có | Điều kiện hoàn thiện |
 |---|---|---|
@@ -163,9 +163,35 @@ Sáu ví dụ được khóa bằng metadata trước W2, một từ mỗi input
 | 1907222_deg4 | Reverb-single | vocal | như trên |
 | 1990977_deg3 | Stereo-single | no_vocal | như trên |
 
-**PENDING:** job hình spectrogram đã đóng gói, chưa có hình để đưa vào PDF. Mỗi hình sẽ gồm C/X/V/Cv/S, cùng thang và common support. Hình không tự là detector; không gán robotic/reverb/muted chỉ bằng quan sát phổ. Nhận xét lỗi và localization chỉ thêm khi các tai hợp lệ cho kết quả.
+**Đã kiểm:** sáu spectrogram đã chạy trên Kaggle, collect/hash/register; đủ C/X/V/Cv/S với cùng thang và common support. Hình không tự là detector; không gán robotic/reverb/muted bằng quan sát phổ. Bản PDF dùng JPEG để giới hạn dung lượng; PNG gốc và SHA nằm trong manifest r1-examples-r1. Nhận xét lỗi và localization chỉ thêm khi tai hợp lệ cho kết quả.
 
 Script: `scripts/v25/r1_examples_worker.py`; Hann2048/hop512, power trung bình hai kênh, fixed color range −100..0dB re1.0, 0..16kHz. Các mốc thời gian là vùng xem trước đã khóa, chưa phải thời điểm lỗi được xác nhận. Audio giữ private trên Kaggle; không có lượt nghe của nghiên cứu này.
+
+\newpage
+
+## Spectrogram examples 1–2
+
+![1202963_deg3 · Amplitude-single · vocal; descriptive, no artifact label.](figures/r1_examples/1202963_deg3.jpg){width=100%}
+
+![1487888_deg1 · Dynamics-single · no_vocal; descriptive, no artifact label.](figures/r1_examples/1487888_deg1.jpg){width=100%}
+
+
+\newpage
+
+## Spectrogram examples 3–4
+
+![110188_deg2 · EQ-single · vocal; descriptive, no artifact label.](figures/r1_examples/110188_deg2.jpg){width=100%}
+
+![2011212_deg6 · Multi · no_vocal; descriptive, no artifact label.](figures/r1_examples/2011212_deg6.jpg){width=100%}
+
+
+\newpage
+
+## Spectrogram examples 5–6
+
+![1907222_deg4 · Reverb-single · vocal; descriptive, no artifact label.](figures/r1_examples/1907222_deg4.jpg){width=100%}
+
+![1990977_deg3 · Stereo-single · no_vocal; descriptive, no artifact label.](figures/r1_examples/1990977_deg3.jpg){width=100%}
 
 \newpage
 
@@ -200,7 +226,7 @@ Nguồn cách báo cáo: [SAMPL](https://equator-network.org/reporting-guideline
 | Full M1, independent pairs, no-vocal transport | 17/11 23:59; freeze ADOPTED/FAILED/UNVALIDATED |
 | W2 sheet, W3 full, W4 taxonomy | 19/11 23:59; báo ít hơn ba nhóm nếu gate không đủ |
 | A OFAT/seed/importance và H-A verdicts | cutoff19/11 18:00; shard muộn vào addendum |
-| Sáu hình, PDF kiểm trang/font, candidates v2 | R1hard20/11 23:59; gaps phải có ngày và lý do |
+| Sáu hình đã có; PDF build kiểm trang/font; candidates v2 còn thiếu | R1hard20/11 23:59; gaps phải có ngày và lý do |
 | W5 nếu chưa kịp | Việc đầu sau R1, trước method selection |
 | Human listening | Kế hoạch future/camera-ready cho team; không thực hiện ở đây |
 

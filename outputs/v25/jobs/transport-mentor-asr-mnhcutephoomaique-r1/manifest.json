@@ -21,7 +21,7 @@
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "BLOCKED_FEASIBILITY",
   "failure_cause": null,
   "timeout_s": 7200,
   "attempt": 1,
@@ -36,5 +36,11 @@
   ],
   "transport_scope": "mentor only; not Phase A staging",
   "n_files": 96,
-  "total_bytes": 2543879318
+  "total_bytes": 2543879318,
+  "blocked_reason": "ASR pilot fails complete coverage after EOS correction; no full40 launch under frozen recipe",
+  "feasibility_evidence": {
+    "path": "outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/result.json",
+    "sha256": "2d95b0a810905e759c4d70a0771c3580cc9caf7432ee6d00aea2018fbd0ab424"
+  },
+  "scientific_jobs_submitted": 0
 }

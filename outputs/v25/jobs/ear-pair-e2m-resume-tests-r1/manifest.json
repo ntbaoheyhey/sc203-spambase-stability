@@ -1,6 +1,6 @@
 {
   "account": "cementtttt",
-  "kernel_ref": "cementtttt/sc203-v25-ear-pair-e2m-resume-tests-r1",
+  "kernel_ref": "cementtttt/sc203-ear-pair-e2m-resume-tests-r1",
   "code_commit": "3dba3db2c43efcf0ee2f3c3ffe3ff4f1e7dff6ea",
   "inputs": [
     {
@@ -33,12 +33,28 @@
     "test_ear_pair_resume.py": "6d7a4e416225518884340c966bae2bacfa9a374d6e1548fa2267354cda43137e"
   },
   "script_sha256": "c03044ac43b3ce556adfeee8b6248624e594165802f5d47a5462a60d2da46ece",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-resume-tests-r1/collected/ear-resume-tests/RUN_REGISTRY.csv",
+      "bytes": 959,
+      "sha256": "4306e0e610bc33da0d2bcc463bfa22857d2a23e7848e13be39dfedb84d2a09f9"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-resume-tests-r1/collected/ear-resume-tests/result.json",
+      "bytes": 166,
+      "sha256": "c2f7a953f5ac3f40c07d46bc8c2d06e966614157376e53aa2ffe7e0d4853d23a"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-resume-tests-r1/collected/ear-resume-tests/tests.log",
+      "bytes": 557,
+      "sha256": "6d8c6989004e6c80b6f7acb06182960dea970dbdbf04ee605cd76250c835efb2"
+    }
+  ],
+  "start_utc": "2026-11-16T04:55:26.735999+00:00",
+  "end_utc": "2026-11-16T04:56:39.050792+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 8.847674166661238e-06,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 600,
   "attempt": 1,
@@ -59,5 +75,23 @@
   "expected_new_pairs": 167,
   "resume_origin": "ear-pair-e2m-pilot-r1",
   "budget_scope": "mentor diagnosis; separate from Phase A",
-  "measurement_contract_sha256": "ad58c5b19e8b3b740b3444c43df1c6ac4efa7425ac36b38fbc395d042d106e6a"
+  "measurement_contract_sha256": "ad58c5b19e8b3b740b3444c43df1c6ac4efa7425ac36b38fbc395d042d106e6a",
+  "submission_commit": "94c27dbbe817686c9e2e1fdf39eaadc801938e28",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T04:55:26.735879+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145326338,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T04:56:37.034512+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-ear-pair-e2m-resume-tests-r1",
+    "bytes": 798,
+    "sha256": "92b963afc1e86b84958a5f1b99ac3ca7e5cca094b9a892857ac5858095943289",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

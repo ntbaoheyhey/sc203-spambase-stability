@@ -189,3 +189,6 @@ Dừng hai dispatcher và W3 transport preparer đang ký metadata; không hủy
 
 ## 2026-11-16 04:49 UTC — resumed pilot và lỗi EOS
 Đã kiểm resume ASR200unique/121unchanged+79new, W2stems960identities khớpW1; p06inference192outputs đãimport. Hai dispatcher đãresume đúngmộtprocess; W3p0–4collected,p5–7submitted. ASRvalidation báo0valid do `eos_token_id not in ids`, nhưng pinnedTransformers4.57.1 `generate_with_fallback` bỏEOS trước trả tensor. Nguồn: learn/INTELLIGIBILITY.md và upstream SHA f6cbc359…; quyếtđịnh làm correctiveanalysisCPU từtranscriptđãcó, khôngthêm inference. Tokenlist256 vẫnNA; full40 chưa được phép qua feasibility khi chưa kiểm coverage. E2m checkpoint113records/1completedsource, cap3600s khôngđủ; nguyênnhânAPI chưa xácđịnh, khôngretrymù.
+
+## 16/11 04:56 UTC — ASR corrected pilot chưa đủ feasibility
+Đã kiểm Kaggle cap-analysis-r1:4/4fixturesPASS,164/200CERvalid,36records còn cap thật;0audio/modelcalls. Không đủ fullcontrols/40sourcegate theo recipe hiện hành. Giữ nguyên raw200records và ngưỡng/model/tokenlimit; không launch full40 hoặc transportASR. Descriptor private đã tạo, transferjob chưasubmit và BLOCKED_FEASIBILITY; không xóa evidence. Tiếp tục9fullDSPears/E2m; EINT chưaadopted. Evidence: outputs/v25/provenance/asr_feasibility_decision.json.

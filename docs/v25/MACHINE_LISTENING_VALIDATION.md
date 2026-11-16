@@ -1,6 +1,6 @@
 # Validation machine-listening — bảng hiện hành
 
-Cập nhật 2026-11-16T03:03:25.692127+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
+Cập nhật 2026-11-16T04:56:35.285762+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
 
 | Domain | Code | Ear / version | Substrate | n paired | AUC medium [CI95] | Swap | Self FA | Harmless FA | Verdict / thiếu |
 |---|---|---|---|---:|---|---:|---:|---:|---|
@@ -28,22 +28,22 @@ Cập nhật 2026-11-16T03:03:25.692127+00:00. Đã kiểm từ manifest/hash; k
 | vocal | E5 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
 | vocal | E5 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
 | vocal | E5 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| vocal | E6 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E6 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E6 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E6 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E7 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E7 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E7 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E7 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E8 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E8 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E8 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E8 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E9 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E9 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E9 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| vocal | E9 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E6 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E6 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E6 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E6 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E7 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E7 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E7 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E7 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E8 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E8 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E8 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E8 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E9 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E9 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E9 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E9 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
 | no_vocal | E2 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
 | no_vocal | E2 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
 | no_vocal | E2 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
@@ -76,14 +76,14 @@ Cập nhật 2026-11-16T03:03:25.692127+00:00. Đã kiểm từ manifest/hash; k
 | no_vocal | E9 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
 | no_vocal | E9 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
 | no_vocal | E9 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
-| vocal | EINT | Whisper_CER v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | EINT | Whisper_CER v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | EINT | ViSQOL_shared_headroom v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | EINT | ViSQOL_shared_headroom v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E2m | primary_DSP v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| vocal | E2m | primary_DSP v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| vocal | E2m | ViSQOL_shared_headroom v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| vocal | E2m | ViSQOL_shared_headroom v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | EINT | Whisper_CER v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 0.9792 | 0.0000 | 0.0000 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; incomplete_identical_pairs |
+| vocal | EINT | Whisper_CER v2 | Cv | 2 | 0.5000 [0.0000, 1.0000] | 0.6731 | 0.0000 | 0.2000 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; AUC_below_0.85_or_missing; incomplete_identical_pairs; swap_below_0.90_or_missing |
+| vocal | EINT | ViSQOL_shared_headroom v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; incomplete_identical_pairs |
+| vocal | EINT | ViSQOL_shared_headroom v2 | Cv | 4 | 0.6875 [0.6875, 1.0000] | 1.0000 | 0.0000 | 0.1000 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; AUC_below_0.85_or_missing; incomplete_identical_pairs |
+| vocal | E2m | primary_DSP v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
+| vocal | E2m | primary_DSP v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
+| vocal | E2m | ViSQOL_shared_headroom v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
+| vocal | E2m | ViSQOL_shared_headroom v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
 | not validated | E10 | drift family | C | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
 | not validated | E10 | drift family | Cv | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
 
@@ -93,6 +93,7 @@ Cập nhật 2026-11-16T03:03:25.692127+00:00. Đã kiểm từ manifest/hash; k
 Không suy cohort vocal sang no-vocal. E1 không áp dụng cho no-vocal; E7 không ghép mono ViSQOL thành pair spatial.
 
 Qwen pilot COMPLETE80calls/4sources,0validJSON: schemaFAIL; không full/retry prompt. Evidence: `machine-listener-pilot-r1/collected/machine-listener/`.
+ASR pilot200keys đã hoàn tất; correctedEOS analysis riêng có4/4fixturesPASS,164/200CERvalid và36capped. Recipe hiện hành chưa đủfeasibility/full40, khôngtăngcap/thaynguồn đểcứu. Originalrecords/validation giữnguyên; bảng dùng correctedanalysis đãhash.
 Gate giữ nguyên AUCmedium≥.85,swap≥.90,selfFA≤.10,≥40paired cảC/Cv và đủcontrols. Pilot không adopted. Hit@10%FPR/confusion giữ đầy đủ trong JSON bảng chi tiết.
 W2 áp ngưỡng C-harmless95% đã khóa; agreement khác family κ≥.40 hoặcSpearman≥.50. Cv-only presence chỉgáncodec khi hai adoptedears cùngđồngý; còn lạiNA.
 Nguồn: `MACHINE_LISTENING_PROTOCOL_v2.md`, `learn/EARS_V2.md`; per-job hashes trong manifest. Bảng chi tiết: `outputs/v25/ear_validation_table.json`.

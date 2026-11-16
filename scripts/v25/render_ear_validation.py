@@ -29,8 +29,12 @@ def main():
     pairs_by_domain={'vocal':[],'no_vocal':[]}
     entries=[('vocal',f'E{i}',f'ear-pair-e{i}-v2-r1','ear-pair',['primary_DSP','ViSQOL_shared_headroom']) for i in range(1,10)]
     entries += [('no_vocal',f'E{i}',f'ear-pair-e{i}-novocal-v2-r1','ear-pair',['primary_DSP','ViSQOL_shared_headroom']) for i in range(2,10)]
-    entries += [('vocal','EINT','ear-pair-intelligibility-pilot-r1','intelligibility',['Whisper_CER','ViSQOL_shared_headroom']),
-        ('vocal','E2m','ear-pair-e2m-pilot-r1','ear-pair',['primary_DSP','ViSQOL_shared_headroom'])]
+    corrected=Path('outputs/v25/jobs/ear-pair-intelligibility-cap-analysis-r1/collected/asr-cap-analysis/result.json')
+    asr_job='ear-pair-intelligibility-cap-analysis-r1' if corrected.exists() else 'ear-pair-intelligibility-pilot-r3'
+    asr_root='asr-cap-analysis' if corrected.exists() else 'intelligibility'
+    muted_job='ear-pair-e2m-pilot-r2' if Path('outputs/v25/jobs/ear-pair-e2m-pilot-r2/manifest.json').exists() else 'ear-pair-e2m-pilot-r1'
+    entries += [('vocal','EINT',asr_job,asr_root,['Whisper_CER','ViSQOL_shared_headroom']),
+        ('vocal','E2m',muted_job,'ear-pair',['primary_DSP','ViSQOL_shared_headroom'])]
     for domain,code,job,root,names in entries:
         job=resolve_job(job)
         folder=Path('outputs/v25/jobs')/job
@@ -59,7 +63,7 @@ def main():
         else:
             for ear in names:
                 for substrate in ['C','Cv']:
-                    planned=4 if 'pilot' in job else 40
+                    planned=4 if code in ['EINT','E2m'] else 40
                     lines.append(f'| {domain} | {code} | {ear} v2 | {substrate} | 0 observed /{planned} planned | pending | pending | pending | pending | UNVALIDATED — {m["status"]} |')
     for substrate in ['C','Cv']:
         lines.append(f'| not validated | E10 | drift family | {substrate} | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |')
@@ -69,6 +73,7 @@ def main():
         '**Cặp đủ điều kiện chuyển W2 trên no-vocal:** '+(', '.join(sorted(pairs_by_domain['no_vocal'])) or 'chưa có.'),
         'Không suy cohort vocal sang no-vocal. E1 không áp dụng cho no-vocal; E7 không ghép mono ViSQOL thành pair spatial.', '',
         'Qwen pilot COMPLETE80calls/4sources,0validJSON: schemaFAIL; không full/retry prompt. Evidence: `machine-listener-pilot-r1/collected/machine-listener/`.',
+        'ASR pilot200keys đã hoàn tất; correctedEOS analysis riêng có4/4fixturesPASS,164/200CERvalid và36capped. Recipe hiện hành chưa đủfeasibility/full40, khôngtăngcap/thaynguồn đểcứu. Originalrecords/validation giữnguyên; bảng dùng correctedanalysis đãhash.',
         'Gate giữ nguyên AUCmedium≥.85,swap≥.90,selfFA≤.10,≥40paired cảC/Cv và đủcontrols. Pilot không adopted. Hit@10%FPR/confusion giữ đầy đủ trong JSON bảng chi tiết.',
         'W2 áp ngưỡng C-harmless95% đã khóa; agreement khác family κ≥.40 hoặcSpearman≥.50. Cv-only presence chỉgáncodec khi hai adoptedears cùngđồngý; còn lạiNA.',
         'Nguồn: `MACHINE_LISTENING_PROTOCOL_v2.md`, `learn/EARS_V2.md`; per-job hashes trong manifest. Bảng chi tiết: `outputs/v25/ear_validation_table.json`.', '']
