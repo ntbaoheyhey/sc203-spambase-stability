@@ -1,5 +1,6 @@
 """Package the stdlib registry acceptance test; no scientific compute on Mac."""
 import ast
+import argparse
 import base64
 from datetime import datetime, timezone
 import hashlib
@@ -8,7 +9,9 @@ from pathlib import Path
 import subprocess
 import zlib
 
-job='t7-registry-r1';account='sirvesta128';ref=account+'/sc203-v25-'+job
+parser=argparse.ArgumentParser();parser.add_argument('--job',default='t7-registry-r1')
+args=parser.parse_args()
+job=args.job;account='sirvesta128';ref=account+'/sc203-v25-'+job
 folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=True)
 if (folder/'manifest.json').exists():
     assert json.loads((folder/'manifest.json').read_text())['status']=='PREPARED'

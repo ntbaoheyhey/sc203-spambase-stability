@@ -3,6 +3,7 @@ import argparse
 import csv
 import fcntl
 import hashlib
+import io
 import json
 import math
 import os
@@ -32,7 +33,30 @@ def read_rows(stream):
     return rows
 
 
-def import_manifest(manifest_path, target, root='.'):
+def registry_paths(target):
+    target = Path(target)
+    return ([target] if target.exists() else []) + sorted(target.with_suffix('.parts').glob('part-*.csv'))
+
+
+def read_registry(target):
+    rows = []
+    for path in registry_paths(target):
+        if path.stat().st_size:
+            with path.open(newline='', encoding='utf-8') as stream:
+                rows.extend(read_rows(stream))
+    return rows
+
+
+def encode_rows(rows, header=False):
+    stream = io.StringIO(newline='')
+    writer = csv.DictWriter(stream, fieldnames=FIELDS)
+    if header:
+        writer.writeheader()
+    writer.writerows(rows)
+    return stream.getvalue().encode('utf-8')
+
+
+def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000):
     manifest_path, target, root = Path(manifest_path), Path(target), Path(root)
     manifest = json.loads(manifest_path.read_text())
     if manifest['status'] != 'COMPLETE':
@@ -57,7 +81,7 @@ def import_manifest(manifest_path, target, root='.'):
     with target.open('a+', newline='') as stream:
         fcntl.flock(stream, fcntl.LOCK_EX)
         stream.seek(0)
-        existing = read_rows(stream) if target.stat().st_size else []
+        existing = read_registry(target)
         index = {r['run_id']: r for r in existing}
         if len(index) != len(existing):
             raise ValueError('Existing registry already contains duplicate run_id')
@@ -65,13 +89,39 @@ def import_manifest(manifest_path, target, root='.'):
             if key in index and index[key] != row:
                 raise ValueError('Conflicting existing run_id: '+key)
         new = [row for key, row in incoming.items() if key not in index]
-        stream.seek(0, os.SEEK_END)
-        writer = csv.DictWriter(stream, fieldnames=FIELDS)
-        if stream.tell() == 0:
-            writer.writeheader()
-        writer.writerows(new)
-        stream.flush()
-        os.fsync(stream.fileno())
+        header = encode_rows([], header=True)
+        encoded = [encode_rows([row]) for row in new]
+        if any(len(header)+len(row)>max_bytes for row in encoded):
+            raise ValueError('A single registry row exceeds the file budget')
+        paths = registry_paths(target)
+        destination = paths[-1]
+        part = len(paths)-1
+        # The base remains the shared lock anchor even when the next row spills.
+        for row in encoded:
+            size = destination.stat().st_size if destination.exists() else 0
+            if size + (0 if size else len(header)) + len(row) > max_bytes:
+                part += 1
+                destination = target.with_suffix('.parts')/f'part-{part:05d}.csv'
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                assert not destination.exists(), 'Unexpected registry part collision'
+                size = 0
+            with destination.open('ab') as output:
+                if not size:
+                    output.write(header)
+                output.write(row)
+                output.flush()
+                os.fsync(output.fileno())
+        receipts = []
+        for path in registry_paths(target):
+            with path.open(newline='', encoding='utf-8') as source:
+                count = len(read_rows(source)) if path.stat().st_size else 0
+            receipts.append(dict(path=str(path),rows=count,bytes=path.stat().st_size,
+                sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+        receipt = target.with_suffix('.index.json')
+        temporary = receipt.with_suffix('.tmp')
+        temporary.write_text(json.dumps(dict(schema=FIELDS,files=receipts,
+            total_rows=len(existing)+len(new),max_file_bytes=max_bytes),indent=2)+'\n')
+        os.replace(temporary,receipt)
     return dict(imported=len(new), already_present=len(incoming)-len(new),
                 total=len(existing)+len(new), manifest=str(manifest_path))
 

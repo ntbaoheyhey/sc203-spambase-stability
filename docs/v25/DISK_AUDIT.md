@@ -128,3 +128,6 @@ Không root STOP; pull --ff-only up-to-date tại62741cbaf0. df:131285652KiB ava
 
 ## Phiên v25j — 2026-11-16T01:01:37.456644+00:00
 Đã kiểm: 103335993344 bytes trống (>50 GB); không STOP root/worktree; pull --ff-only up-to-date tại 7b762cc535. Đo riêng outputs/v25=123884 KiB, .qa=2621704 KiB, docs/v25=552 KiB. Năm legacy files và backup 20261115T161236Z khớp size+SHA256, giữ nguyên. KEEP source/docs/evidence; BACKUP-THEN-DELETE chỉ sau xác minh backup; NEVER credentials/dự án khác/bản duy nhất. Không xóa hoặc tải audio/model; tổng download lịch sử chưa chứng minh <60 GB nên giữ khóa tải lớn. REQUEST_v25j sao chép nguyên byte từ attachment.
+
+## Tiếp tục v25j — 2026-11-16T01:23:21.677366+00:00
+Đã kiểm: không STOP root/worktree; 104197722112 bytes trống; 5 legacy originals khớp SHA đã lưu; không xóa file hoặc tải audio/model. Pull --ff-only up-to-date, HEAD/remote 6cba41fb10f18eb4a3a3bd5a13f16bfd7ca6d1a7. Session36633 commit/push hoàn tất.

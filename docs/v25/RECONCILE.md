@@ -55,3 +55,6 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 2026-11-15T18:16:08.093413+00:00: smoke FP16 16/16 và budget 8/8 PASS; p03 COMPLETE128; registry5863. Retry p02-r2 và9 chưa submit giữ nguyên allocation, cap tổng29,20291862361111. Ba gói CPU score p03 (48/48/32 outputs) sẽ submit sau commit; status runtime xem manifest.
 
 2026-11-15T18:24:35.495978+00:00: 5/13 A allocations đã submit; p03 COMPLETE, p02-r2 RUNNING, p00/p01/p05 QUEUED;8PREPARED. Dispatcher78586 tiếp tục theo2slots/account. P03 score3parts vàE1pilot RUNNING. Method diagnostic COMPLETE24,6hashes và24registryrows; A-stats6/6PASS thêm1row; registry5888. PR#4 đã mở, không tạo PR trùng/không merge.
+
+## Tiếp tục 2026-11-16T01:25:21.804896+00:00
+Đã kiểm session36633/push6cba41fb10, STOP vắng, legacy5SHA nguyên. GPU dispatcher['29880'], CPU dispatcher['34073']; mỗi loại tối đa1. A {'PREPARED': 5, 'COMPLETE': 4, 'RUNNING': 3}; W3 {'RUNNING': 5, 'PREPARED': 3}; ears {'PREPARED': 9}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.
