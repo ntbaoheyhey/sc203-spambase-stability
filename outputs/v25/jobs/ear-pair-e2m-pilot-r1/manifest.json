@@ -34,13 +34,49 @@
     "test_ear_validation.py": "9669987b6a41d2c991dcc4cd368f89496d5ddb597a18c264d38596d0a0f5602b"
   },
   "script_sha256": "ea3e369796f90b6e4fce905bb43408fc515c10f39196ebf17ebcca0091c37c67",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-pilot-r1/collected/ear-gate-tests.log",
+      "bytes": 923,
+      "sha256": "6459877751173aa01889f28d04a694791425bf5df7c805225e635a4b59696f0d"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-pilot-r1/collected/ear-pair/RUN_REGISTRY.csv",
+      "bytes": 98645,
+      "sha256": "546e359b8e8d01ccf2debcf57ff41119e9e679977349fe04b133a375f5df16d5"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-pilot-r1/collected/ear-pair/checkpoint.json",
+      "bytes": 115,
+      "sha256": "cfab6392f7eefe791b468bc9f3bf4282e46cb1d7c4c3d01047cb7175711f8e95"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-pilot-r1/collected/ear-pair/ear-visqol-ipf3mscu/pairs.csv",
+      "bytes": 389,
+      "sha256": "55cfaa66091e996359ae60a70afe8778830155c3e31cb28245e453ff02ef6e84"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-pilot-r1/collected/ear-pair/records.jsonl",
+      "bytes": 175678,
+      "sha256": "830175a0e56b9a3be0c93f5d18caa820e8f086309323e1aaf01eef89eb3123df"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-pilot-r1/collected/ear-pair/transport-fixtures.json",
+      "bytes": 723,
+      "sha256": "5d5ade37923ba8ff7866c894553e657091ba71f01963b31165a3110f03907614"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-pilot-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
   "start_utc": "2026-11-16T02:25:13.746808+00:00",
-  "end_utc": null,
+  "end_utc": "2026-11-16T04:46:07.151520+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "RUNNING",
-  "failure_cause": null,
+  "status": "CANCEL_ACKNOWLEDGED",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
   "timeout_s": 3600,
   "attempt": 1,
   "created_utc": "2026-11-16T01:43:15.811959+00:00",
@@ -91,5 +127,20 @@
   "version": 1,
   "kernel_id": 145305736,
   "private_verified": true,
-  "last_checked_utc": "2026-11-16T03:13:22.623852+00:00"
+  "last_checked_utc": "2026-11-16T04:45:58.348926+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-16T04:45:58.349508+00:00",
+    "used_hours": 25.367932445833333,
+    "reserved_hours": 0.0,
+    "available_hours": 4.6320675541666665
+  },
+  "account_quota_used_delta_hours": 1.944041085277778,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-e2m-pilot-r1",
+    "bytes": 235,
+    "sha256": "4b13141e6258fb3b9d82d6ccbe47c34fe3394adcae16b1ade29033cc7fa157dc",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }
