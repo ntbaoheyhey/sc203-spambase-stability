@@ -90,6 +90,26 @@ def main():
             lines.append(f'| {name} | {value["floor95"]:.12g} | '+('FAD của cùng tập 64 nguồn' if name=='fad' else 'chênh lệch trung bình theo cặp nguồn')+' |')
         lines+=['','Mức dao động gần 0 không tự làm hiệu ứng có ý nghĩa thực tế. Không chia hiệu ứng cho mức 0; vẫn báo CI và giới hạn thiết kế. '+
             'H-A1–H-A7 vẫn INCONCLUSIVE khi thiếu cấu hình hoặc detector. Bằng chứng: `'+origin+'`.']
+    ofat = {cid:summary for cid,summary in summaries.items()
+            if summary.get('config',{}).get('family')=='OFAT'
+            and summary['config'].get('factor')!='seed' and cid!='O00'}
+    if ofat:
+        lines+=['','## Hiệu ứng đổi một yếu tố so với O00',
+            'Chỉ chép paired contrasts và diễn giải đã tính trên Kaggle; không tính lại thống kê trên Mac. '
+            'CI95 chưa điều chỉnh multiplicity. Dấu dương tốt hơn cho PQ/ViSQOL/SSIM; dấu âm tốt hơn cho KL/FAD. '
+            'Vượt seed floor gần 0 không tự chứng minh ý nghĩa thực tế hoặc thứ hạng importance.',
+            '', '| Config / yếu tố | ΔPQ [CI95] | ΔViSQOL [CI95] | ΔFAD [CI95] |',
+            '|---|---|---|---|']
+        for cid,summary in sorted(ofat.items()):
+            delta=summary['contrasts']['S_O00'];cfg=summary['config'];factor=cfg['factor']
+            value=cfg['params'].get(factor,factor)
+            lines.append(f'| {cid}: {factor}={value} | {interval(delta["pq"])} | {interval(delta["visqol"])} | {interval(delta["fad"])} |')
+        lines+=['', '| Config | ΔSSIM [CI95] | ΔKL×1000 [CI95] | Diễn giải so với seed floor |',
+            '|---|---|---|---|']
+        for cid,summary in sorted(ofat.items()):
+            delta=summary['contrasts']['S_O00']
+            labels='; '.join(k+': '+v for k,v in summary.get('seed_interpretation',{}).items())
+            lines.append(f'| {cid} | {interval(delta["ssim"])} | {interval(delta["kl_x1000"])} | {labels} |')
     runtime_snapshots=[]
     for path in Path('outputs/v25/jobs').glob('a-analysis-runtime-*/manifest.json'):
         manifest=json.loads(path.read_text());result=path.parent/'collected/a-runtime/result.json'

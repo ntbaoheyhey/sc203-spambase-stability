@@ -300,3 +300,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 16/11/2026 21:10 VN: full40 union acceptance COMPLETE, 10/10 PASS; không có audio/model call. Resolver acceptance 9 tests PREPARED; 5 continuation E1 vẫn chờ slot lquangnhtt. Nguyên trạng terminal và raw của E1 giữ nguyên.
 
 16/11/2026 21:17 VN: phiên tiếp tục; 82339 không còn, giữ receipt exit 0; 80840 exit 0 và OFAT first7 PRIVATE_VERIFIED/PREPARED. Resolver 9/9 PASS; E1 continuation {'PREPARED': 4, 'RUNNING': 1}; registry 23149 hàng. PDF đúng SHA; dispatcher 78497 duy nhất. Tên ngoài SC203 xuất hiện trong listing tìm AGENTS đã loại, không mở.
+
+16/11/2026 21:24 VN: thay đổi thật — E2 terminal đã thu/hash, 1.204 records/1.205 ledger rows; năm shard PREPARED. OFAT first7 COMPLETE, registry 24366; gói routing/provenance 13 tests PREPARED. PDF bổ sung paired CI, không đổi gates hoặc chọn cấu hình.

@@ -138,14 +138,14 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 # 6. Yêu cầu của trợ giảng và việc còn lại
 
-**Trả lời:** đã có nhật ký, thời gian suy luận và phân tích năm seed trên cùng 64 nguồn. Độ dao động giữa seed gần bằng không trong cấu hình này; kết luận về siêu tham số còn chờ các phép đổi một yếu tố.
+**Trả lời:** đã phân tích năm seed và bảy phép đổi một yếu tố trên cùng 64 nguồn. Guidance 2/3/4,5 làm các metric xấu hơn cấu hình gốc; thay số bước có hiệu ứng nhỏ hơn. Đây là mô tả có điều kiện trên thiết kế này, chưa phải xếp hạng importance.
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 22.961 hàng trong 4 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
+| Nhật ký từng lượt chạy | 24.366 hàng trong 4 CSV; có manifest, tham số và hash | Snapshot 16/11 lúc 21:24 VN |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thời gian theo cấu hình | [Đủ 62/62 cấu hình, 3.968 bản ghi](HYPERPARAM_IMPORTANCE.md) | Không suy thời gian phiên từ độ trễ từng mẫu |
-| Thay đổi một yếu tố | 22 cấu hình đã khóa; năm seed đủ 64 nguồn mỗi seed | Đủ điểm các yếu tố còn lại và đối chiếu với seed |
+| Thay đổi một yếu tố | Gốc + 4 seed + 7 phép đổi bước/guidance đã phân tích | Mười cấu hình còn thiếu phân tích |
 | Tương tác nhiều yếu tố | 8/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
 | Hội nghị đích | ICML 2027, hạng A*, lịch đã đối soát | Chưa kết luận đóng góp hiện tại đủ tính mới |
 
@@ -153,7 +153,9 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 **Thời gian cấu hình gốc:** trung bình 5,775 giây/mẫu [5,723; 5,827], CI95 theo nguồn. Số này đo thời gian engine trong các phiên đã chạy; không gồm toàn bộ đọc/ghi dữ liệu, xếp hàng hoặc thời gian của cả phiên. Bảng 62 cấu hình và định nghĩa đầy đủ ở bằng chứng liên kết trên.
 
-**Độ dao động do seed:** percentile 95 của chênh lệch giữa 10 cặp seed: PQ khoảng 0,0000000149; FAD khoảng 0,00000000170; ba metric còn lại bằng 0. Đây là phép đo trên cùng 64 nguồn và cấu hình đã khóa, không chứng minh hệ thống bất biến với mọi seed. Hiện chưa xếp hạng siêu tham số; hiệu ứng cần khoảng tin cậy và không tự có ý nghĩa thực tế chỉ vì vượt mức dao động gần 0.
+**Hiệu ứng so với gốc:** guidance 2 có ΔPQ −0,120 [−0,221; −0,045] và ΔViSQOL −0,104 [−0,177; −0,048]. Năm bước có ΔViSQOL +0,00301 [+0,00052; +0,00569]; 50/100 bước giảm FAD khoảng 0,00286/0,00366. CI95 chưa điều chỉnh multiplicity; không chọn cấu hình từ các số này. [Đủ contrasts và CI](HYPERPARAM_IMPORTANCE.md).
+
+**Độ dao động do seed:** percentile 95 của 10 chênh lệch cặp seed: PQ khoảng 0,0000000149; FAD khoảng 0,00000000170; ba metric còn lại bằng 0. Chỉ áp dụng cấu hình/cohort này; vượt floor gần 0 không tự có ý nghĩa thực tế.
 
 **Mốc chốt:** điểm siêu tham số lúc **19/11, 18:00**; phân nhóm lỗi lúc **19/11, 23:59**; báo cáo cuối chậm nhất **20/11, 23:59**, đều giờ Việt Nam. Phần đến muộn được ghi trong phụ lục bổ sung có ngày, không sửa âm thầm bản đã chốt.
 
@@ -165,7 +167,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 # Phụ lục A. Kiểm chứng bộ phát hiện và thuật ngữ
 
-**Trạng thái:** chưa có cặp tai được chấp nhận. Aggregate E2m đã COMPLETE: 40 nguồn TRAIN vocal, 2.800 cặp; 280 records pilot và sáu shard được kiểm hash/identity/contract. DSP đạt gate: AUC C/Cv = 1,0000/0,9487; harmless FA = 5,0%/9,5%. ViSQOL không đạt: AUC Cv = 0,6181 [0,5725; 0,6787]. Vì thiếu pair, present = NA. E1 dừng với CANCEL_ACKNOWLEDGED: giữ 733 records, 9 nguồn xong và 67 records nguồn dở dang. Giới hạn phiên 12 giờ là nguyên nhân suy luận, chưa được API xác nhận. Acceptance continuation đạt 18/18 trên Kaggle; 31 nguồn còn thiếu được chia thành năm shard chưa launch. Tám lượt kiểm gốc khác còn chạy.
+**Trạng thái:** chưa có cặp tai được chấp nhận. Aggregate E2m COMPLETE: 40 nguồn TRAIN vocal, 2.800 cặp; raw được kiểm hash/identity/contract. DSP đạt gate: AUC C/Cv = 1,0000/0,9487; harmless FA = 5,0%/9,5%. ViSQOL không đạt: AUC Cv = 0,6181 [0,5725; 0,6787]; present = NA. E1/E2 terminal CANCEL_ACKNOWLEDGED giữ 733/1.204 records, lần lượt 9/18 nguồn xong. Giới hạn phiên 12 giờ chỉ là suy luận. E1 có hai continuation shard đang chạy, ba chờ; E2 có năm shard chuẩn bị. Acceptance resume/union/resolver đạt 18/18, 10/10, 9/9 trên Kaggle; chưa có full40 aggregate của E1/E2. Bảy lượt kiểm gốc khác còn chạy.
 
 Gate v25k: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90; identical và harmless false alarms ≤ 10%, trên cả C và Cv. Ngưỡng học từ TRAIN; miền vocal không tự suy sang no-vocal. Raw worker verdict được giữ; review adoption kiểm đầy đủ gate trước khi nhận. Sau freeze, chỉ pair đã chấp nhận mới tạo presence; single-family hoặc miền chưa kiểm có present = NA.
 

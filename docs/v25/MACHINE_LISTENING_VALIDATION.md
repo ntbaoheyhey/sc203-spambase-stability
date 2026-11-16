@@ -1,6 +1,6 @@
 # Validation machine-listening — bảng hiện hành
 
-Cập nhật 2026-11-16T14:12:59.238373+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
+Cập nhật 2026-11-16T14:21:45.586720+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
 
 | Domain | Code | Ear / version | Substrate | n paired | AUC medium [CI95] | Swap | Self FA | Harmless FA | Verdict / thiếu |
 |---|---|---|---|---:|---|---:|---:|---:|---|
@@ -12,10 +12,10 @@ Cập nhật 2026-11-16T14:12:59.238373+00:00. Đã kiểm từ manifest/hash; k
 | vocal | E1 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
 | vocal | E1 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
 | vocal | E1 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E2 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| vocal | E2 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| vocal | E2 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| vocal | E2 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E2 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
+| vocal | E2 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
+| vocal | E2 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
+| vocal | E2 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
 | vocal | E3 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
 | vocal | E3 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
 | vocal | E3 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
