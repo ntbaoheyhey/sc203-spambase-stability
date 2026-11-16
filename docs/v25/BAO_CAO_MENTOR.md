@@ -19,12 +19,16 @@ colorlinks: true
 
 Câu trên mô tả phạm vi kiểm chứng của nhãn tự động được phép dùng trong báo cáo cuối. Ở bản nháp này, **chưa có cặp bộ phát hiện nào được chấp nhận**. Nghiên cứu không thực hiện nghe bằng người.
 
-| Câu hỏi của mentor | Đã kiểm | Còn thiếu |
+| Checklist yêu cầu mentor / trợ giảng | Đã kiểm và bằng chứng | Còn thiếu |
 |---|---|---|
-| Giọng robot / biến dạng cao độ có phổ biến không? | Chưa xác nhận | Kết quả kiểm đủ 40 nguồn và sự đồng thuận của hai bộ phát hiện |
-| Hai nhóm lỗi phổ biến khác là gì? | Chưa chọn | Tỷ lệ hiện diện từ các bộ phát hiện đạt điều kiện |
-| Có lỗi trên nhạc không lời không? | Chưa có tỷ lệ hợp lệ | Kiểm chứng riêng cho miền không có giọng hát |
-| Có thể báo ít hơn ba nhóm không? | Có, theo quy tắc đã khóa | Giải thích rõ lỗi nào chưa đo được |
+| Giọng robot + hai lỗi phổ biến, gồm nhạc không lời | [Chưa xác nhận nhóm](MACHINE_LISTENING_VALIDATION.md) | Hai bộ phát hiện đạt chuẩn trên đúng miền |
+| 150–200 mẫu cân bằng | [x] [192 nguồn, 12 ô × 16](W1_AUDIO.md) | Không thiếu thiết kế mẫu |
+| Bảng lỗi đầu vào và đầu ra | [Đã khóa quy tắc](MACHINE_LISTENING_PROTOCOL_v2.md) | Nhãn và nguồn gây lỗi |
+| Bốn metric theo nhóm lỗi | [x] [Metric toàn bộ 192 nguồn](W3_METRICS.md) | Các nhóm lỗi được xác nhận |
+| SonicMaster so với chỉ mã hóa–giải mã | [x] [So sánh toàn bộ panel](W3_METRICS.md) | So sánh theo nhóm lỗi |
+| Hạn chế bài gốc / OpenReview | [Đã đọc phụ lục A.10](https://arxiv.org/html/2508.03448v5#A10) | Phản biện chưa xác minh lại trực tiếp |
+| Nhật ký, siêu tham số và thời gian | [x] [Nhật ký](../../outputs/v25/RUN_REGISTRY.index.json), [thời gian 62/62 cấu hình](HYPERPARAM_IMPORTANCE.md) | Hiệu ứng so với độ dao động do seed |
+| Hội nghị A/A* | [x] [ICML 2027, A*](VENUE_CHECK.md) | Chưa có kết quả phương pháp đủ để nộp |
 
 *Bảng phân nhóm tạm thời; không phải bảng tỷ lệ lỗi. Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.*
 
@@ -112,13 +116,17 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 | Nội dung | Điều đã biết | Giới hạn đối với báo cáo này |
 |---|---|---|
-| Giọng robot và khả năng hiểu lời | Bài gốc nêu hạn chế của biểu diễn tiềm ẩn | Chưa có tỷ lệ lỗi được xác nhận trên bộ mẫu |
-| Suy giảm chi tiết nhạc cụ | Là hướng chẩn đoán đang kiểm | Chưa có kết luận từ bộ kiểm đầy đủ |
-| Phạm vi dữ liệu | Chỉ một dataset; đầu vào có suy giảm tổng hợp | Chưa suy rộng sang bản thu tự nhiên hoặc dataset khác |
-| Phản biện về phạm vi, dữ liệu tổng hợp và tính mới | Thông tin do reviewer của nhóm bàn giao | Chưa xác minh trực tiếp toàn bộ nội dung OpenReview |
+| Biểu diễn tiềm ẩn | Tác giả nghi là nút thắt gây giọng robot và giảm khả năng hiểu lời | Chưa chứng minh cơ chế trên panel này |
+| Chia và ghép đoạn | Bài gốc nêu âm lượng thiếu nhất quán theo thời gian | Không quy mọi lỗi cho phần ghép đoạn |
+| Dữ liệu và văn hóa | Thiên về nhạc phương Tây; suy giảm mô phỏng chưa bao quát thực tế | Chưa suy rộng ra ngoài dữ liệu hiện tại |
+| Ngôn ngữ và chức năng | Từ vựng điều khiển và 19 loại suy giảm còn hạn chế | Chưa kiểm mọi cách mô tả hoặc loại lỗi |
+| Phạm vi mastering | Tập trung từng bản nhạc; chưa giải quyết nhất quán cả album | Không đại diện toàn bộ quy trình chuyên nghiệp |
+| Phản biện về phạm vi, dữ liệu tổng hợp và tính mới | Tóm tắt do reviewer của nhóm bàn giao | **Chưa xác minh lại trực tiếp** OpenReview |
 | Đánh giá bằng người nghe | Chưa thực hiện | Là công việc tương lai của nhóm, không phải bằng chứng hiện tại |
 
 **Nguồn đã đọc:** [SonicMaster, bản v5, phần hạn chế và phụ lục A.10](https://arxiv.org/html/2508.03448v5#A10). [Trang thảo luận OpenReview](https://openreview.net/forum?id=T0HjpdCPxU) còn yêu cầu xác minh khi đối soát ngày 16/11. Các điểm số và kết luận phản biện được bàn giao không được dùng như trích dẫn đã kiểm mới. Phụ lục A.10 xem nút thắt ở biểu diễn tiềm ẩn là giả thuyết cần kiểm thêm; không coi đó là kết luận của panel này.
+
+**Tóm tắt OpenReview — chưa xác minh lại trực tiếp:** bản bàn giao ghi quyết định accept, các điểm 3, 3, 4; các điểm yếu là phạm vi/thuật ngữ, dữ liệu tổng hợp và thiếu tính mới kiến trúc. Đây là thông tin được bàn giao, chưa được dùng làm trích dẫn nguyên văn hoặc bằng chứng đã đối chiếu độc lập. [Nguồn bàn giao và phạm vi xác minh](REQUEST_v25j.md).
 
 **Các con số liên quan:** ba phương án hậu xử lý đã thử trước đây đều bị loại theo tiêu chí khóa trước. Một phương án chỉ tăng ViSQOL khoảng 0,00093 nhưng làm FAD xấu đi khoảng 0,0444; không đủ để gọi là cải tiến.
 
@@ -132,13 +140,16 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 17.782 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
+| Nhật ký từng lượt chạy | 18.218 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
+| Thời gian theo cấu hình | [Đủ 62/62 cấu hình, 3.968 bản ghi](HYPERPARAM_IMPORTANCE.md) | Không suy thời gian phiên từ độ trễ từng mẫu |
 | Thay đổi một yếu tố | 22 cấu hình, kể cả cấu hình gốc, đã khóa | Đủ điểm chất lượng và đối chiếu với seed 0–4 |
 | Tương tác nhiều yếu tố | 8/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
 | Hội nghị đích | ICML 2027, hạng A*, lịch đã đối soát | Chưa kết luận đóng góp hiện tại đủ tính mới |
 
 **Cấu hình gốc trên 64 nguồn huấn luyện:** PQ 7,869 [7,734; 7,985], ViSQOL 3,917 [3,858; 3,972], FAD 0,321 [0,313; 0,376]; ngoặc vuông là khoảng tin cậy 95%. Đây không phải kết quả của bộ 192 mẫu.
+
+**Thời gian cấu hình gốc:** trung bình 5,775 giây/mẫu [5,723; 5,827], CI95 theo nguồn. Số này đo thời gian engine trong các phiên đã chạy; không gồm toàn bộ đọc/ghi dữ liệu, xếp hàng hoặc thời gian của cả phiên. Bảng 62 cấu hình và định nghĩa đầy đủ ở bằng chứng liên kết trên.
 
 **Giới hạn diễn giải:** đủ thời gian suy luận không có nghĩa là đủ kết quả chất lượng. Hiện chưa xếp hạng siêu tham số. Hiệu ứng phải được so với mức dao động giữa seed; kết quả đổi nhiều yếu tố chưa đủ chỉ được báo mô tả.
 
@@ -154,7 +165,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 **Trạng thái:** chưa có cặp tai được chấp nhận. DSP/ViSQOL trên 40 nguồn và E2m trên 36 nguồn bổ sung đang chạy; kết quả pilot chỉ dùng đánh giá khả thi. Giữ 280 records của bốn nguồn pilot E2m, ghép raw records với sáu shard rồi mới kiểm trên đủ 40 nguồn; không trung bình AUC giữa các shard.
 
-Gate giữ nguyên: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90; identical false alarm ≤ 10%, trên cả C và Cv. Ngưỡng học từ TRAIN; miền vocal không tự suy sang no-vocal. Sau freeze, chỉ pair đã chấp nhận mới tạo presence; single-family hoặc miền chưa kiểm có present = NA.
+Gate v25k: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90; identical và harmless false alarms ≤ 10%, trên cả C và Cv. Ngưỡng học từ TRAIN; miền vocal không tự suy sang no-vocal. Raw worker verdict được giữ; review adoption kiểm đầy đủ gate trước khi nhận. Sau freeze, chỉ pair đã chấp nhận mới tạo presence; single-family hoặc miền chưa kiểm có present = NA.
 
 | Ký hiệu trong tài liệu kỹ thuật | Ý nghĩa |
 |---|---|

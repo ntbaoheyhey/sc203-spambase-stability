@@ -1,6 +1,6 @@
 # Validation machine-listening — bảng hiện hành
 
-Cập nhật 2026-11-16T07:19:47.171542+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
+Cập nhật 2026-11-16T10:21:20.785871+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
 
 | Domain | Code | Ear / version | Substrate | n paired | AUC medium [CI95] | Swap | Self FA | Harmless FA | Verdict / thiếu |
 |---|---|---|---|---:|---|---:|---:|---:|---|
@@ -76,14 +76,14 @@ Cập nhật 2026-11-16T07:19:47.171542+00:00. Đã kiểm từ manifest/hash; k
 | no_vocal | E9 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
 | no_vocal | E9 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
 | no_vocal | E9 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
-| vocal | EINT | Whisper_CER v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 0.9792 | 0.0000 | 0.0000 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; incomplete_identical_pairs |
-| vocal | EINT | Whisper_CER v2 | Cv | 2 | 0.5000 [0.0000, 1.0000] | 0.6731 | 0.0000 | 0.2000 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; AUC_below_0.85_or_missing; incomplete_identical_pairs; swap_below_0.90_or_missing |
-| vocal | EINT | ViSQOL_shared_headroom v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; incomplete_identical_pairs |
-| vocal | EINT | ViSQOL_shared_headroom v2 | Cv | 4 | 0.6875 [0.6875, 1.0000] | 1.0000 | 0.0000 | 0.1000 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; AUC_below_0.85_or_missing; incomplete_identical_pairs |
-| vocal | E2m | primary_DSP v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; incomplete_identical_pairs |
-| vocal | E2m | primary_DSP v2 | Cv | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; incomplete_identical_pairs |
-| vocal | E2m | ViSQOL_shared_headroom v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; incomplete_identical_pairs |
-| vocal | E2m | ViSQOL_shared_headroom v2 | Cv | 4 | 0.6250 [0.2500, 1.0000] | 1.0000 | 0.0000 | 0.1500 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; AUC_below_0.85_or_missing; incomplete_identical_pairs |
+| vocal | EINT | Whisper_CER v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 0.9792 | 0.0000 | 0.0000 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources; Cv:auc_outside_locked_gate; Cv:order_swap_consistency_outside_locked_gate; Cv:harmless_false_alarm_rate_outside_locked_gate |
+| vocal | EINT | Whisper_CER v2 | Cv | 2 | 0.5000 [0.0000, 1.0000] | 0.6731 | 0.0000 | 0.2000 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources; Cv:auc_outside_locked_gate; Cv:order_swap_consistency_outside_locked_gate; Cv:harmless_false_alarm_rate_outside_locked_gate |
+| vocal | EINT | ViSQOL_shared_headroom v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources; Cv:auc_outside_locked_gate |
+| vocal | EINT | ViSQOL_shared_headroom v2 | Cv | 4 | 0.6875 [0.6875, 1.0000] | 1.0000 | 0.0000 | 0.1000 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources; Cv:auc_outside_locked_gate |
+| vocal | E2m | primary_DSP v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources |
+| vocal | E2m | primary_DSP v2 | Cv | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources |
+| vocal | E2m | ViSQOL_shared_headroom v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources; Cv:auc_outside_locked_gate; Cv:harmless_false_alarm_rate_outside_locked_gate |
+| vocal | E2m | ViSQOL_shared_headroom v2 | Cv | 4 | 0.6250 [0.2500, 1.0000] | 1.0000 | 0.0000 | 0.1500 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources; Cv:auc_outside_locked_gate; Cv:harmless_false_alarm_rate_outside_locked_gate |
 | not validated | E10 | drift family | C | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
 | not validated | E10 | drift family | Cv | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
 
@@ -92,10 +92,10 @@ Cập nhật 2026-11-16T07:19:47.171542+00:00. Đã kiểm từ manifest/hash; k
 **Cặp đủ điều kiện chuyển W2 trên no-vocal:** chưa có.
 Không suy cohort vocal sang no-vocal. E1 không áp dụng cho no-vocal; E7 không ghép mono ViSQOL thành pair spatial.
 
-E2m full: giữ280pilot records;36nguồn còn lại theo6shards. Trạng thái hiện hành: {'QUEUED': 1, 'SUBMITTED': 3}. Chỉ aggregate40 đã COMPLETE và hash-verified mới xét adoption; không gộp AUC/threshold theo shard.
+E2m full: giữ 280 pilot records; 36 nguồn còn lại theo 6 shards. Trạng thái hiện hành: {'RUNNING': 6}. Chỉ aggregate đủ 40 nguồn đã COMPLETE và kiểm hash mới xét adoption; không gộp AUC/ngưỡng theo shard.
 
-Qwen pilot COMPLETE80calls/4sources,0validJSON: schemaFAIL; không full/retry prompt. Evidence: `machine-listener-pilot-r1/collected/machine-listener/`.
-ASR pilot200keys đã hoàn tất; correctedEOS analysis riêng có4/4fixturesPASS,164/200CERvalid và36capped. Recipe hiện hành chưa đủfeasibility/full40, khôngtăngcap/thaynguồn đểcứu. Originalrecords/validation giữnguyên; bảng dùng correctedanalysis đãhash.
-Gate giữ nguyên AUCmedium≥.85,swap≥.90,selfFA≤.10,≥40paired cảC/Cv và đủcontrols. Pilot không adopted. Hit@10%FPR/confusion giữ đầy đủ trong JSON bảng chi tiết.
-W2 áp ngưỡng C-harmless95% đã khóa; agreement khác family κ≥.40 hoặcSpearman≥.50. Cv-only presence chỉgáncodec khi hai adoptedears cùngđồngý; còn lạiNA.
+Qwen pilot COMPLETE: 80 calls/4 sources, 0 JSON hợp lệ; không chạy full hoặc sửa prompt. Evidence: `machine-listener-pilot-r1/collected/machine-listener/`.
+ASR pilot có 200 keys; corrected EOS analysis có 4/4 fixtures PASS, 164/200 CER hợp lệ và 36 capped. Chưa đủ feasibility/full40; không tăng cap hoặc thay nguồn. Giữ raw records/validation.
+Gate v25k: AUC medium ≥ 0,85; swap ≥ 0,90; identical và harmless FA ≤ 10%, ít nhất 40 paired sources trên cả C/Cv và đủ controls. Worker verdict gốc được giữ; review adoption kiểm thêm điều kiện harmless đã nêu trong v25k. Không đổi ngưỡng hoặc phép đo.
+W2 dùng ngưỡng percentile 95 của C harmless đã khóa; agreement khác family κ ≥ 0,40 hoặc Spearman ≥ 0,50. Cv-only presence chỉ gán codec khi hai tai adopted cùng đồng ý; còn lại NA.
 Nguồn: `MACHINE_LISTENING_PROTOCOL_v2.md`, `learn/EARS_V2.md`; per-job hashes trong manifest. Bảng chi tiết: `outputs/v25/ear_validation_table.json`.

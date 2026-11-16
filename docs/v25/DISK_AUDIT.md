@@ -193,3 +193,6 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 
 ## Tiếp tục v25k — 2026-11-16T10:11:04.194851+00:00
 Đã kiểm: 125037150208 bytes trống; STOP vắng; 5 SHA legacy nguyên. Chỉ đo thư mục SC203; outputs/v25 302.932 KiB, .qa/v25j 6.044 KiB tại đầu phiên. Không xóa dữ liệu hoặc tải audio/model.
+
+## Tiếp tục v25k — 2026-11-16T10:31:38.829567+00:00
+Đã kiểm: 125051183104 bytes trống; STOP vắng ở worktree và root SC203; 5 SHA legacy nguyên. Không xóa bằng chứng hoặc tải audio/model. Receipt: outputs/v25/provenance/resume_v25k_20261116T1030.json.
