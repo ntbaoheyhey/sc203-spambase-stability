@@ -36,6 +36,8 @@ def rank(path):
         return (0,codes.index(code) if code in codes else 99,name)
     if name.startswith('w3-score-p'):
         return (1,0,name)
+    if name.startswith(('w3-aggregate-','r1-examples-')):
+        return (1,1,name)
     if name.startswith('a-analysis-'):
         return (2,0,name)
     return (3,0,name)
@@ -43,7 +45,7 @@ def rank(path):
 
 def candidate(path):
     name=path.parent.name
-    return (name.startswith(('ear-pair-','w3-score-p','a-analysis-')) or
+    return (name.startswith(('ear-pair-','w3-score-p','w3-aggregate-','r1-examples-','a-analysis-')) or
             (name.startswith('a-sweep-') and '-score-' in name))
 
 
