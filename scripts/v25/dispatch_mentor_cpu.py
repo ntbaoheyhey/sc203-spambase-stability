@@ -127,6 +127,11 @@ def cycle():
             # Preserve rejection evidence; never retry uncertain acceptance.
             counts[row['account']]=5
             print(json.dumps(dict(event='CPU_REJECTED',job=path.parent.name)),flush=True)
+        elif row.get('submission_skipped_existing_ref') and row['status'] in ACTIVE|TERMINAL:
+            if row['status'] in ACTIVE:
+                counts[row['account']]+=1
+            print(json.dumps(dict(event='CPU_EXISTING_REF_RECONCILED',
+                job=path.parent.name,status=row['status'])),flush=True)
         else:
             raise RuntimeError('Uncertain submission state: '+path.parent.name)
     states=Counter(read_json(p)['status'] for p in targets)

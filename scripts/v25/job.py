@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'v24'))
-from dispatch_io import read_json,write_json,read_status
+from dispatch_io import read_json,write_json,read_status,exact_ref_before_submit
 from kaggle_access import authenticate, quota, output_pages
 
 IMAGE = 'gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01'
@@ -125,6 +125,27 @@ def main():
         request.session_timeout_seconds = runtime_limit
         request.dataset_data_sources = metadata['dataset_sources']; request.kernel_data_sources = metadata['kernel_sources']
         request.competition_data_sources = []
+        # Reconcile the exact ref immediately before every save. A PREPARED
+        # local manifest is never evidence that Kaggle has no existing version.
+        existing, absence_proof = exact_ref_before_submit(account, manifest['kernel_ref'])
+        manifest['exact_ref_pre_submit'] = dict(observed_utc=now(),
+            kernel_ref=manifest['kernel_ref'], **absence_proof,
+            read_only=True)
+        if existing is not None:
+            get = ApiGetKernelRequest()
+            get.user_name, get.kernel_slug = manifest['kernel_ref'].split('/')
+            with api.build_kaggle_client() as client:
+                remote = client.kernels.kernels_api_client.get_kernel(get)
+            assert remote.metadata.is_private, 'Existing kernel must remain private'
+            assert hashlib.sha256(remote.blob.source.encode()).hexdigest() == manifest['script_sha256'], 'Existing ref has different code; no submission'
+            manifest['status'] = existing
+            manifest['last_checked_utc'] = now()
+            manifest['private_verified'] = True
+            manifest['submission_skipped_existing_ref'] = True
+            write(path, manifest)
+            print(json.dumps(dict(event='EXISTING_KERNEL_RECONCILED',
+                kernel_ref=manifest['kernel_ref'], status=existing)), flush=True)
+            return
         manifest['status'] = 'SUBMITTING'; manifest['start_utc'] = now(); write(path, manifest)
         with api.build_kaggle_client() as client:
             saved = client.kernels.kernels_api_client.save_kernel(request)

@@ -1,5 +1,14 @@
 # Điểm dừng v25
 
+## 16/11/2026 17:14 VN — status 403 cho ref chưa tạo; remedy đã kiểm
+Status API trả HTTP 403 cho 66 gói PREPARED. Không coi 403 đơn lẻ là vắng mặt: đã phân trang hết profile SC203 của đúng owner và kiểm ref không có. Guard mới đọc status trước mọi save; chỉ cho tạo khi có bằng chứng vắng trong profile đã xác thực, còn ref hiện hữu thì poll/collect, không gửi version mới. Kiểm trực tiếp một RUNNING, một COMPLETE và một ref vắng: 3/3 PASS, không submit. Dispatcher 42642 dừng an toàn ở guard cũ trước save; khởi động lại duy nhất sau commit. Không hủy job, không thay evaluator hoặc package khoa học.
+
+## 16/11/2026 17:14 VN — W3 aggregate RESOLVED
+R2 COMPLETE trên 192 nguồn; thu và kiểm SHA, registry đã nhập. Pinned-reference FAD được dùng trực tiếp; công thức tăng tốc vẫn lệch hơn 1e-6 và không được dùng. Tất cả 2.960 giá trị của 80 arm repeats trên 16 nguồn giống hệt. Kết quả chỉ mô tả; chưa có taxonomy hoặc attribution.
+
+## 16/11/2026 17:14 VN — kiểm rủi ro timeout tai máy
+Mã đã đóng gói của cả 15 job đang chạy có records.jsonl và RUN_REGISTRY ghi sau từng pair, checkpoint.json sau từng nguồn. API output listing của các phiên đang chạy chưa lộ file/log, nên chưa xác nhận tiến độ thực hoặc số pair đã lưu trên máy remote. Khi terminal: thu partial, giữ SHA và raw records; chỉ tiếp tục phần thiếu với cùng phép đo. Không suy listing trống thành job stalled hoặc không có checkpoint.
+
 ## 16/11 05:52 UTC — W5 DNS remedy đã có transport PASS
 Sirvesta domain job ERROR khi pip resolve pypi.org, trước science. Transport đúng 10 C sang cementtttt đã COMPLETE, 52.920.440 bytes và SHA khớp; dataset PRIVATE_VERIFIED sau readback tạm lỗi HTTP, không tạo lại. Package T6 recovery giữ nguyên scientific code và source IDs. No-vocal thử cùng owner cementtttt với đúng 164 pins; chỉ dùng sau receipt/private verification, fallback lquang giữ nguyên. Không retry DNS mù ở sirvesta hoặc staging Phase A trên sáu owner đã loại.
 
@@ -78,3 +87,6 @@ Mở đúng forum SonicMaster bằng trình duyệt tích hợp; trang vẫn chu
 
 ## 2026-11-16T09:02:30.875459+00:00 — metadata O00/J34: RESOLVED
 Upload đầu gặp SSLError trước CREATE_INTENT. Lần kết nối mới tạo dataset; readback đầu HTTPError, chỉ đọc lại ref cementtttt/sc203-v25-a-score-meta-o00-j34 và đã PRIVATE_VERIFIED. Không tạo lại dataset, không đổi sharing. Tiếp tục phân tích CPU từ cùng file/hash.
+
+## 2026-11-16T09:31:29.833375+00:00 — E2m chưa có adapter W2, phụ thuộc adoption
+Đã đọc prepare_w2_score.py, w2_score_worker.py và prepare_w2_aggregate.py: chỉ hỗ trợ E1–E9; E2m chưa có đường áp dụng lên panel. Đây chưa phải kết quả validation hoặc lý do bỏ một tai đã đạt chuẩn. Nếu aggregate full40 xác nhận E2m đủ pair và được nhận tại freeze, cần nối đúng MutedEar, weights, settings và source hashes đã kiểm; không thay detector, ngưỡng hoặc thêm version. Nếu không đạt gate, giữ present = NA và không mở nhánh chấm E2m trên panel. Chưa viết hoặc chạy adapter; không dùng TEST để quyết định công thức.

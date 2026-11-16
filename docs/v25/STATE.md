@@ -1,15 +1,17 @@
-# SC203 v25j — IN_PROGRESS 2026-11-16T09:14:53.883372+00:00
+# SC203 v25k — IN_PROGRESS, 16/11/2026 17:14 VN
 Ưu tiên: tai máy → panel 192 và attribution → Phase A → R1; sau R1 mới paper.
-Chỉ đạo hiện hành: REQUEST_v25j_FOCUS.md; bỏ trần quota dự án, giữ quota thật và tối đa 2 GPU/account.
-Đã kiểm: STOP vắng; disk ≥ 50 GB; 5 SHA legacy nguyên; Mac chỉ metadata/AST và đóng gói tài liệu.
-Git: worktree research-v5-panel, PR #4 draft; không merge, publish hoặc chạy lại DONE.
-CPU dispatcher ['42642']; tối đa 5 CPU/account; GPU dispatcher []; không tạo bản chạy trùng.
-Tai máy full 40: {'RUNNING': 9}; cặp đủ điều kiện theo domain: {'vocal': [], 'no_vocal': []}.
-E2m: pilot 280 records/4 nguồn được giữ; full 36 nguồn {'RUNNING': 6}; chờ union raw rồi validation.
-Chốt tai máy 17/11 23:59 VN; không thêm family/version; W2/W4 đợi receipt m1_freeze.json.
-W3 panel 192 và 16 repeats: {'COMPLETE': 8}; aggregate w3-aggregate-full-r2: RUNNING; dùng FAD pinned reference.
-Phase A: suy luận đủ 62 × 64; phân tích 8/40 joint; runtime 62/62; O00 đã chấm 64/64 nguồn; đã phân tích.
-Ưu tiên O00, OFAT và seed 0–4; fANOVA chỉ khi đủ 40/40 joint trước 19/11 18:00 VN.
-W5 chỉ collect job đã chạy; K1 đóng; candidates và pilot mới đợi R1. Registry: 17628 hàng/3 CSV.
-R1 hạn cứng 20/11 23:59 VN; PDF nháp 6 trang chính/13 trang tổng; chưa giao R1.
-Không nghe bằng người; TEST chỉ mô tả. F8 trống: không Phase T. M1/M2 còn AT RISK.
+Chỉ đạo: REQUEST_v25k_RESUME.md + v25j/FOCUS; không trần quota dự án, giữ quota thật và giới hạn phiên.
+Đã kiểm: STOP vắng; đĩa 125.0 GB trống; 5 SHA legacy nguyên; Mac chỉ orchestration/tài liệu.
+Git: research-v5-panel, PR #4 draft; không merge/publish, không làm lại DONE.
+CPU dispatcher: []; tối đa 5 CPU/account. Đã dừng an toàn ở status 403; guard đã kiểm 3/3, khởi động lại sau commit.
+Tai máy full40: {'RUNNING': 9}; E2m full36: {'RUNNING': 6}; chưa có cặp adopted cho vocal/no-vocal.
+Đã kiểm mã 15 job tai: ghi records/registry theo pair, checkpoint theo nguồn; live listing chưa cho thấy partial.
+Chốt tai máy 17/11 23:59 VN; chỉ nhận cặp độc lập đạt AUC/swap/identical và harmless FA trên C/Cv.
+W3 COMPLETE: 192 nguồn, 16 repeats; 2.960 giá trị lặp giống hệt; FAD pinned reference, không dùng bản tăng tốc.
+Phase A: suy luận 62 × 64 COMPLETE; runtime 62/62; O00 + 8 joint đã phân tích; chưa seed floor/OFAT/fANOVA.
+Phase A scoring: {'PREPARED': 66, 'COMPLETE': 18, 'RUNNING': 4}; có 1 gói reuse ngoài 65 shard trong prompt.
+Giả định forecast: aajayagh: 55 shard, 5 slots sau 16/11 17:14, dự kiến xong 17/11 14:08 VN; lquangnhtt: 15 shard, 5 slots sau 16/11 21:42, dự kiến xong 17/11 03:24 VN.
+Giữ queue đã ưu tiên OFAT; phân tích theo batch; fANOVA chỉ khi đủ 40/40 trước 19/11 18:00 VN.
+Registry: 17782 hàng/3 CSV; đã kiểm hash. W5 chỉ collect; K1 đóng.
+R1 hạn 20/11 23:59 VN; nháp chưa giao. W2/W4 đợi m1_freeze.json; present = NA nếu thiếu cặp.
+Không nghe bằng người; TEST chỉ mô tả; F8 trống, không Phase T.

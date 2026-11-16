@@ -84,24 +84,25 @@ Không có đầu ra tương ứng của chương trình chạy chính thức ch
 
 # 4. Bốn metric và SonicMaster so với chỉ mã hóa–giải mã
 
-**Trả lời:** đã chấm điểm xong cả tám phần của bộ mẫu. Lần tổng hợp đầu dừng vì phép tính FAD tăng tốc không khớp bộ đánh giá đã khóa. Bản tổng hợp dùng trực tiếp công thức gốc đang chạy; chưa có bảng kết quả đầy đủ. Bảng theo nhóm lỗi còn cần các nhóm được xác nhận sau kiểm chứng.
+**Trả lời:** đã hoàn tất chấm và tổng hợp trên 192 nguồn. SonicMaster có điểm tốt hơn bản chỉ mã hóa–giải mã ở cả bốn metric và ViSQOL trong phép so sánh mô tả toàn bộ panel. Chưa có bảng theo nhóm lỗi vì các nhóm chưa được xác nhận.
 
-| Metric | Ý nghĩa và chiều tốt hơn | SonicMaster | Chỉ mã hóa–giải mã |
-|---|---|---|---|
-| FAD | Khoảng cách phân bố đặc trưng; thấp hơn | Chờ tổng hợp | Chờ tổng hợp |
-| KL × 1.000 | Sai khác phân bố; thấp hơn | Chờ tổng hợp | Chờ tổng hợp |
-| Mel-SSIM | Độ tương đồng phổ mel; cao hơn | Chờ tổng hợp | Chờ tổng hợp |
-| PQ | Điểm chất lượng từ mô hình đánh giá; cao hơn | Chờ tổng hợp | Chờ tổng hợp |
+| Metric và chiều tốt hơn | SonicMaster [CI95] | Chỉ mã hóa–giải mã [CI95] |
+|---|---|---|
+| FAD ↓ | 0,305 [0,304; 0,344] | 0,393 [0,395; 0,451] |
+| KL × 1.000 ↓ | 0,716 [0,628; 0,813] | 3,382 [2,728; 4,084] |
+| Mel-SSIM ↑ | 0,630 [0,621; 0,640] | 0,586 [0,571; 0,600] |
+| PQ ↑ | 7,807 [7,738; 7,874] | 7,150 [6,991; 7,305] |
+| ViSQOL ↑ | 3,909 [3,870; 3,947] | 3,623 [3,542; 3,700] |
 
-*Đây là bảng metric cho toàn bộ 192 mẫu đang chờ số; chưa phải bảng metric của nhóm lỗi.*
+*Bảng mô tả toàn bộ 192 nguồn, chưa phân nhóm lỗi. Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.*
 
-**Đã kiểm:** cả hai phía dùng cùng bộ đánh giá CPU, số học FP32 và cùng đoạn audio hợp lệ. Bước tổng hợp đã kiểm 16 nguồn lặp, với 2.960 phép đối chiếu cho kết quả giống nhau. Không cộng các lần lặp vào 192 nguồn.
+**Chênh lệch đã kiểm:** SonicMaster trừ bản chỉ mã hóa–giải mã: PQ 0,657 [0,538; 0,783]; ViSQOL 0,286 [0,229; 0,348]; FAD -0,088 [-0,122; -0,078].
 
-Bản cuối sẽ báo số nguồn hợp lệ, ước lượng và khoảng tin cậy 95%; chênh lệch SonicMaster trừ bản chỉ mã hóa–giải mã được tính theo cặp cùng nguồn. ViSQOL là phép đo bổ sung trong phụ lục, không thay thế một bộ phát hiện lỗi đặc hiệu.
+**Giới hạn:** khoảng tin cậy 95% dùng bootstrap theo nguồn, mô tả và chưa hiệu chỉnh đa so sánh. FAD có sai lệch ở cỡ mẫu hữu hạn; bootstrap không loại bias và khoảng percentile có thể không chứa ước lượng điểm. Kết quả panel không được dùng chọn hoặc chỉnh phương pháp.
 
-**Giới hạn:** FAD là điểm của một tập, không có “FAD từng clip”. Cỡ mẫu nhỏ vẫn gây sai lệch dù đã có khoảng tin cậy bootstrap. Điểm mô hình không chứng minh sở thích của người nghe. Không được suy rằng metric tăng nghĩa là mọi loại lỗi đều giảm.
+**Kiểm thực thi:** 16 mẫu lặp tạo 80 phép đối chiếu theo phiên bản; 2.960 giá trị giống hệt. Bản tổng hợp dùng trực tiếp công thức FAD đã khóa; không dùng công thức tăng tốc không đạt parity. [Bảng đầy đủ và bằng chứng](W3_METRICS.md).
 
-[Bằng chứng tám phần chấm và quy tắc đo](learn/W3.md). Khi có nhóm lỗi hợp lệ, mỗi bảng theo nhóm sẽ ghi rõ giới hạn kiểm chứng nhãn tự động.
+Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi có bộ phát hiện đủ chuẩn; nếu thiếu, giữ “chưa xác định”.
 
 \newpage
 
@@ -131,7 +132,7 @@ Bản cuối sẽ báo số nguồn hợp lệ, ước lượng và khoảng tin
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 17.628 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
+| Nhật ký từng lượt chạy | 17.782 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thay đổi một yếu tố | 22 cấu hình, kể cả cấu hình gốc, đã khóa | Đủ điểm chất lượng và đối chiếu với seed 0–4 |
 | Tương tác nhiều yếu tố | 8/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |

@@ -268,3 +268,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 
 ## Tiếp tục 2026-11-16T09:14:53.883372+00:00
 Đã kiểm session 36633 và push 6cba41fb10 trước đây; STOP vắng, 5 SHA legacy nguyên. GPU dispatcher [], CPU dispatcher ['42642']; mỗi loại tối đa 1. A {'COMPLETE': 13}; W3 {'COMPLETE': 8}; ears {'RUNNING': 9}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.
+
+- 16/11/2026 17:14 VN — phiên v25k: 118 refs đã đối chiếu; 66 PREPARED không có trong profile SC203 của đúng owner (status endpoint trả 403); 19 RUNNING, 31 COMPLETE, 2 ERROR lịch sử. Dispatcher 42642 đúng worktree lúc đầu; sau đó guard dừng an toàn, chưa save trùng; 3/3 live checks PASS. W3 COMPLETE đã thu/hash/registry. Receipt: outputs/v25/provenance/reconcile_v25k.json.

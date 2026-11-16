@@ -190,3 +190,6 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 
 ## Focus resume 2026-11-16T09:00:46.895727+00:00
 Đã kiểm: 126048546816 bytes free; STOP vắng; 5 SHA legacy nguyên; HEAD = remote. Không xóa dữ liệu, không tải audio/model.
+
+## Tiếp tục v25k — 2026-11-16T10:11:04.194851+00:00
+Đã kiểm: 125037150208 bytes trống; STOP vắng; 5 SHA legacy nguyên. Chỉ đo thư mục SC203; outputs/v25 302.932 KiB, .qa/v25j 6.044 KiB tại đầu phiên. Không xóa dữ liệu hoặc tải audio/model.
