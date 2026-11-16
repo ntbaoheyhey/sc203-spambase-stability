@@ -191,12 +191,33 @@
     "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
   },
   "script_sha256": "15fa0720829b1bcbaa0aadecf8fac0cbc940449d998c4601fb921698a5123175",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-analysis-runtime-snapshot2-r1/collected/a-runtime/RUN_REGISTRY.csv",
+      "bytes": 1345,
+      "sha256": "73908030103a17d2017ac313c1209fb179c9acd4bc3ecebdc4163ed3ee7c71da"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-runtime-snapshot2-r1/collected/a-runtime/bound_rows.jsonl",
+      "bytes": 3121828,
+      "sha256": "e31d75d9c13c50eb2501b6c51ea9a9f7afe94ecb8e308f1961086f738aaa8384"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-runtime-snapshot2-r1/collected/a-runtime/result.json",
+      "bytes": 74027,
+      "sha256": "a03e398f622039f3ea2b265bc5e38b3d605e182ae41ac3e36eebe655c9ecaf7f"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-runtime-snapshot2-r1/collected/a-runtime/runtime.csv",
+      "bytes": 7288,
+      "sha256": "2387c0f43541d254cc00519414efef9b699735405fca655385886f7d342a50cb"
+    }
+  ],
+  "start_utc": "2026-11-16T06:50:15.709296+00:00",
+  "end_utc": "2026-11-16T06:53:07.276209+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.0002224358113888848,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 1200,
   "attempt": 1,
@@ -211,5 +232,23 @@
       "result_sha256": "39aab657677d7c9e46cc7cb7d9b8a42c798b561f9b252242f7e220982b41ec3b",
       "reason": "V/Cv controls are not one of the 62 inference configurations"
     }
-  ]
+  ],
+  "submission_commit": "9d583789b2dcdc43dbaa4c9f7a9e9cbc41844192",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T06:50:15.709206+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145343342,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T06:52:43.909034+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-v25-a-analysis-runtime-snapshot2-r1",
+    "bytes": 12641,
+    "sha256": "e08a503454a8526f061d8c73757d84ac76e1755ed595a9e84135aa28fc2fc1e0",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

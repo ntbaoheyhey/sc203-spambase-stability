@@ -147,6 +147,8 @@ NVassets:40T6no_vocalTRAIN SHA-rank seed20261116:T5novocal, loạiK1/T5vocal; đ
 
 Hạ tầng đo lường: đủ192 nguồn ×5arms và16repeats ×5arms; repeated whole/5s/local1s phải identical; thin-SVD FAD trên từng cohort khớp pinned recipe <1e−6. Falsifier: thiếu/duplicate, drift, hash/binding sai hoặc parity fail → không phát bảng full-panel. Fixtures paired source và NA phải PASS trên Kaggle trước full job. Không giả thuyết method gain và không dùng TEST cho lựa chọn; metric intervals là mô tả.
 # H-A-identity-v1 — 16/11/2026, trước execution
+H-E2m-full-shards16/11: dự đoán kỹ thuật là union nguyên280pilotkeys và sáu shard disjoint của36nguồn giữ cùng measurement contract, đủ40source và không duplicate; chỉ aggregate40 mới được xét H-E2m-v1. Falsifier: changed hash/contract/source set, trùng key hoặc thiếu mandatory controls chặn aggregate. Nguồn không có target hợp lệ vẫn giữNA, không thay cohort. AcceptanceCPU phảiPASS trướcGPU full; cap18.000s/shard và freshquota, không sửa AUC/swap/selfFA gates.
+
 Prediction: ghép score metadata từ hai owner và alias bốn output pilot sang O01 bảo toàn tuyệt đối score payload, waveform SHA và params; chỉ identity khớp projection/cohort mới được nhận. Falsifier: bất kỳ một trong sáu fixture về alias/identity/projection/provenance/coverage/immutability fail. Đây là acceptance kỹ thuật, không dự đoán quality; statistical gates/FAD parity64sources vẫn giữ. Job `a-identity-tests-r1` CPU trên Kaggle, không compute trên Mac.
 
 ## H-W2-W4-v1 — trước fixture và panel scoring

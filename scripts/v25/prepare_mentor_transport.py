@@ -94,13 +94,29 @@ if __name__=='__main__':
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('action',choices=['prepare','recover','finalize'])
     parser.add_argument('--account',choices=sorted(ALLOWED-{'aajayagh','lquangnhtt'}),required=True)
-    parser.add_argument('--kind',choices=['basic','asr','w3','novocal'],default='basic')
+    parser.add_argument('--kind',choices=['basic','asr','w3','novocal','muted'],default='basic')
     parser.add_argument('--attempt',type=int,choices=[1,2,3],default=1);args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     owner=args.account;label='mentor-'+args.kind+'-'+owner+'-r1'
     job='transport-'+label.removesuffix('r1')+'r'+str(args.attempt);folder=Path('outputs/v25/jobs')/job
     private=Path('.qa/v25j/private')/(label+'.json')
     receipt=Path('outputs/v25/provenance')/(label+'.json')
+    extra = {}
+    if args.kind=='muted':
+        plan_path=Path('outputs/v25/cohorts/e2m_full_plan.json')
+        plan=json.loads(plan_path.read_text())
+        assert plan['status']=='LOCKED_BEFORE_FULL' and not plan['selection_by_quality']
+        selected_sources={sid for shard in plan['shards'] if shard['account']==owner for sid in shard['source_ids']}
+        assert selected_sources and not selected_sources.intersection(plan['pilot_source_ids'])
+        extra=dict(kernel_slug='sc203-e2m-transfer-r'+str(args.attempt),title='SC203 E2m asset transfer r'+str(args.attempt))
+    def package_selected(pins,descriptor_sha,descriptor_ref,assets):
+        package(owner,job,folder,pins,descriptor_sha,descriptor_ref,assets,**extra)
+        if args.kind=='muted':
+            manifest=json.loads((folder/'manifest.json').read_text())
+            manifest['inputs'].extend(dict(ref=str(p),sha256=sha(p)) for p in
+                [plan_path,Path('docs/v25/learn/MUTED_INSTRUMENT.md')])
+            manifest['e2m_plan_sha256']=sha(plan_path)
+            write(folder/'manifest.json',manifest)
     from kagglesdk.blobs.types.blob_api_service import ApiStartBlobUploadRequest,ApiBlobType
     from kagglesdk.datasets.types.dataset_api_service import ApiDatasetNewFile,ApiUploadDirectoryInfo
     import requests
@@ -116,7 +132,7 @@ def main():
         descriptor=json.loads(path.read_text());assert descriptor['owner']==owner
         asset_job='t5-novocal-assets-r1' if args.kind=='novocal' else 't5-assets-r2'
         assets,_,_=verified('w1-audio-aajayagh-r2','w1-audio/result.json') if args.kind=='w3' else verified(asset_job,'t5-assets/result.json')
-        package(owner,job,folder,descriptor['pins'],state['descriptor_sha256'],state['descriptor_ref'],assets)
+        package_selected(descriptor['pins'],state['descriptor_sha256'],state['descriptor_ref'],assets)
         return
     if args.action=='finalize':
         proof,manifest,result=verified(job,'mentor-transport/result.json')
@@ -160,13 +176,13 @@ def main():
     else:
         assets,parent,data=verified('t5-novocal-assets-r1' if args.kind=='novocal' else 't5-assets-r2','t5-assets/result.json')
         bundle=unpack(Path('outputs/v25/jobs/ear-pair-e3-v2-r1/run.py'))
-        roles=['C','Cv'] if args.kind=='basic' else ['C_stems','Cv_stems']
+        roles=['C','Cv'] if args.kind in ['basic','muted'] else ['C_stems','Cv_stems']
         if args.kind=='novocal':
             cohort=Path('outputs/v25/cohorts/t5_no_vocal40.json')
             assert data['cohort_sha256']==sha(cohort) and data['n_sources']==40
             roles=['C','Cv','C_stems','Cv_stems']
         pinmap={str(Path('t5-assets')/r[role+'_file']):r[role+'_sha256']
-                for r in data['rows'] for role in roles}
+                for r in data['rows'] if args.kind!='muted' or r['source_id'] in selected_sources for role in roles}
         pinmap['t5-assets/result.json']=sha(assets)
     # Read all source lists before authenticating target; Kaggle API is a singleton.
     api=authenticate(parent['account']);sources=[]
@@ -183,6 +199,21 @@ def main():
                 assert len(response.content)<100000 and json.loads(response.content)['status']=='PASS'
                 digest=hashlib.sha256(response.content).hexdigest()
             sources.append(dict(source_ref=ref,path=path,sha256=digest,get=entries[path]))
+    if args.kind=='muted':
+        muted=unpack(Path('outputs/v25/jobs/ear-pair-e2m-pilot-r2/run.py'))['spec']
+        assert plan['assets_sha256']==sha(assets)
+        models,mm,_=verified('t6-vocals-train198-r1','v25-vocals/environment.json')
+        entries={e.file_name:e.url for page in output_pages(api,mm['kernel_ref']) for e in page.files}
+        for pin in muted['demucs_checkpoints']:
+            paths=[path for path in entries if Path(path).name==pin['file']]
+            assert len(paths)==1
+            path=paths[0]
+            sources.append(dict(source_ref=mm['kernel_ref'],path=path,sha256=pin['sha256'],get=entries[path]))
+        wp,wm,wheels=verified('analysis-wheels-r1','analysis-wheels/result.json')
+        assert wheels==muted['analysis_wheels']
+        entries={e.file_name:e.url for page in output_pages(api,wm['kernel_ref']) for e in page.files}
+        path='analysis-wheels/analysis-wheels.bin'
+        sources.append(dict(source_ref=wm['kernel_ref'],path=path,sha256=wheels['archive_sha256'],get=entries[path]))
     if args.kind=='asr':
         models,mm,model=verified('machine-assets-r1','machine-assets/result.json')
         assert mm['account']==parent['account']
@@ -219,7 +250,7 @@ def main():
     assert response.status_code in [200,201]
     file=ApiDatasetNewFile();file.token=target.token
     new_dataset(api,owner,descriptor_slug,[file]);metadata(api,owner+'/'+descriptor_slug)
-    package(owner,job,folder,pins,descriptor_sha,owner+'/'+descriptor_slug,assets)
+    package_selected(pins,descriptor_sha,owner+'/'+descriptor_slug,assets)
 
 
 if __name__=='__main__':
