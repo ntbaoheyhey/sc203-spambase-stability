@@ -1,0 +1,65 @@
+{
+  "status": "COMPLETE_EAR_PAIR_SHARD",
+  "code": "E2m",
+  "n_sources": 6,
+  "n_pairs": 420,
+  "synthetic_gate_pass": [],
+  "pair_eligible": false,
+  "adopted_for_W2": false,
+  "domain": "mixture",
+  "source_timing": [
+    {
+      "source_id": "1295558",
+      "wall_s": 2190.5475715519997
+    },
+    {
+      "source_id": "1484357",
+      "wall_s": 2196.7376787489998
+    },
+    {
+      "source_id": "1484412",
+      "wall_s": 2179.780869129
+    },
+    {
+      "source_id": "1130358",
+      "wall_s": 2183.00325274
+    },
+    {
+      "source_id": "1665873",
+      "wall_s": 2195.385806469001
+    },
+    {
+      "source_id": "1305632",
+      "wall_s": 2183.084703026001
+    }
+  ],
+  "wall_s": 13139.292203981,
+  "gpu_h": 7.299606780828333,
+  "cohort_sha256": "387dac02be352008d1779ae29e9484f0027abfd259e14b5c6dade6ed56fe6468",
+  "protocol_sha256": "7e18fbb33740fdd1889406a621eacf77c144049f06978bd538c96e20b9f71b18",
+  "cohort_kind": "vocal",
+  "records_sha256": "4507affcb12a99af3bf5f12101b6913e035f3acba7a1a71977b092a778c90e56",
+  "validation_sha256": "59ad79ca0359edb2f7b855dd9b5c469062d65c9d2adb646e407762fc4d027ce8",
+  "retained_pairs": 0,
+  "new_pairs": 420,
+  "resume_origin": null,
+  "resume_coverage_complete": null,
+  "official_split": "train",
+  "fresh_test_accessed": false,
+  "training_steps": 0,
+  "precision_policy": {
+    "separator": "HTDemucs FP32, TF32 allowed as pinned T6",
+    "active_device": "cuda:0",
+    "allocated_gpus": 2,
+    "evaluator": "ViSQOL pinned CPU",
+    "quota_unit": "session-hour",
+    "gpu_hour_unit": "allocated GPU-hour"
+  },
+  "limitations": [
+    "no human listening",
+    "calibration domain: vocal; other domains require separate validation",
+    "known injection stems; separator behavior on generated audio remains a coverage limitation",
+    "quality-model sensitivity is not artifact specificity",
+    "E7 cannot pair with mono ViSQOL"
+  ]
+}

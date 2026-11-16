@@ -140,7 +140,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 19.206 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
+| Nhật ký từng lượt chạy | 20.048 hàng trong 4 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thời gian theo cấu hình | [Đủ 62/62 cấu hình, 3.968 bản ghi](HYPERPARAM_IMPORTANCE.md) | Không suy thời gian phiên từ độ trễ từng mẫu |
 | Thay đổi một yếu tố | 22 cấu hình, kể cả cấu hình gốc, đã khóa | Đủ điểm chất lượng và đối chiếu với seed 0–4 |

@@ -201,3 +201,6 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 Đã kiểm: 153,69 GB trống; STOP vắng ở worktree và root SC203; năm SHA legacy nguyên. Đo riêng SC203: outputs/v25 315.020 KiB, .qa/v25j 7.312 KiB. PDF khớp receipt: 13 trang tổng, 6 trang chính; source và PDF cùng đúng SHA đã lưu. Session 82339 không còn trong công cụ; kết quả exit 0 kế thừa từ receipt trước, không chạy lại build cũ. Không xóa hoặc tải audio/model.
 
 Đo lại 18:15 VN: 96,98 GB trống, vẫn trên 50 GB. Worktree SC203 50.593.144 KiB; common Git SC203 4.110.856 KiB. Không suy nguyên nhân biến động dung lượng, không xem thư mục dự án khác; chưa xóa gì. Năm SHA legacy vẫn nguyên ở lần kiểm 18:15.
+
+## Tiếp tục v25k — 16/11/2026 18:23 VN
+Đã kiểm: 97,579,950,080 bytes trống; STOP vắng; năm SHA legacy nguyên. Đo riêng SC203: outputs/v25 318.776 KiB; .qa/v25j 7.944 KiB. Không xóa dữ liệu hoặc tải audio/model. Đã nhận exit 0 từ session 94888; session 82339 không còn truy vấn được, giữ biên nhận cũ. PDF mới 6 trang chính/13 trang tổng; đã xem trang 1 và 6. Receipt: outputs/v25/provenance/resume_v25k_20261116T1123.json.
