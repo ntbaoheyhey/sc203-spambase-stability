@@ -1,7 +1,7 @@
 ---
 title: "SonicMaster — lỗi còn lại và nguồn gây lỗi"
 subtitle: "Bản nháp báo cáo mentor — chưa giao bản cuối"
-date: "16/11/2026 · giờ Việt Nam"
+date: "17/11/2026 · giờ Việt Nam"
 lang: vi
 fontsize: 11pt
 geometry: margin=19mm
@@ -167,7 +167,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 # Phụ lục A. Kiểm chứng bộ phát hiện và thuật ngữ
 
-**Trạng thái:** chưa có cặp tai được chấp nhận. Aggregate E2m COMPLETE: 40 nguồn TRAIN vocal, 2.800 cặp; raw được kiểm hash/identity/contract. DSP đạt gate: AUC C/Cv = 1,0000/0,9487; harmless FA = 5,0%/9,5%. ViSQOL không đạt: AUC Cv = 0,6181 [0,5725; 0,6787]; present = NA. E1–E9 gốc đều terminal CANCEL_ACKNOWLEDGED; giới hạn phiên 12 giờ chỉ là suy luận. Checkpoint đã kiểm: số nguồn hoàn tất E1–E9 lần lượt 9/18/14/20/15/18/19/19/19 trên 40. Raw và run IDs giữ nguyên; chỉ chuẩn hóa ledger CPU. Năm shard E1 đang chạy, năm shard E2 chờ lịch; E3–E9 có 49 shard cho 156 nguồn còn thiếu, đang gửi theo sức chứa tài khoản. Một lượt gửi E4 chưa xác định được giữ riêng để tránh trùng. Acceptance resume/union/resolver/routing đạt 18/18, 10/10, 9/9, 13/13 trên Kaggle. Chưa có full40 aggregate E1–E9; không dùng kết quả shard để adoption.
+**Trạng thái:** chưa có cặp tai được chấp nhận. Aggregate E2m COMPLETE: 40 nguồn TRAIN vocal, 2.800 cặp; raw được kiểm hash/identity/contract. DSP đạt gate: AUC C/Cv = 1,0000/0,9487; harmless FA = 5,0%/9,5%. ViSQOL không đạt: AUC Cv = 0,6181 [0,5725; 0,6787]; present = NA. E1–E9 gốc đều terminal CANCEL_ACKNOWLEDGED; giới hạn phiên 12 giờ chỉ là suy luận. Checkpoint đã kiểm: số nguồn hoàn tất E1–E9 lần lượt 9/18/14/20/15/18/19/19/19 trên 40. Raw và run IDs giữ nguyên; chỉ chuẩn hóa ledger CPU. Năm shard E1 đang chạy, năm shard E2 chờ lịch; E3–E9 có 49 shard cho 156 nguồn còn thiếu, đang gửi theo sức chứa tài khoản. Lượt E4 từng chưa xác định đã phục hồi: version 1 riêng tư, source SHA đúng; cùng gói đo tiếp tục chạy. Acceptance resume/union/resolver/routing đạt 18/18, 10/10, 9/9, 13/13 trên Kaggle. Chưa có full40 aggregate E1–E9; không dùng kết quả shard để adoption.
 
 Gate v25k: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90; identical và harmless false alarms ≤ 10%, trên cả C và Cv. Ngưỡng học từ TRAIN; miền vocal không tự suy sang no-vocal. Raw worker verdict được giữ; review adoption kiểm đầy đủ gate trước khi nhận. Sau freeze, chỉ pair đã chấp nhận mới tạo presence; single-family hoặc miền chưa kiểm có present = NA.
 
@@ -199,7 +199,7 @@ Rule taxonomy khóa trước: ưu tiên giọng robot nếu được xác nhận
 
 **Phase A:** đủ 3.968 timing rows, 62 cấu hình × 64 nguồn. Thời gian giữ cả lazy VAE load, export/load báo riêng. Chưa kết luận speedup nhân quả từ các phiên này. O00 là reference; allocation p00 là J20. Bốn waveform timing-pilot được reuse theo source/parameter/hash, không inference lại. Joint đã phân tích gồm J01/J02/J09/J11/J16/J20/J34/J39. O00 đã phân tích đủ 64 nguồn trên CPU; fANOVA pending. [Số và khoảng tin cậy cấu hình gốc](../../outputs/v25/jobs/a-analysis-o00-j34-r1/collected/a-analysis/O00.json).
 
-**OFAT bổ sung:** O15 giảm precision ở cả hai mô-đun: ΔFAD +0,146154 [0,112045; 0,183778], bác bỏ H-A5 theo tolerance FAD 0,002; bốn CI metric còn lại chứa 0. O16 thay prompt: ΔPQ −0,001461 [−0,002874; −0,000146], ΔViSQOL −0,001422 [−0,003040; −0,000026]. Đây là chênh lệch nhỏ, CI95 mô tả/chưa chỉnh multiplicity; H-A6 vẫn INCONCLUSIVE vì thiếu tai hợp lệ. Không suy thứ hạng importance hoặc chọn cấu hình. [Batch đã kiểm hash](../../outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/result.json).
+**OFAT bổ sung:** O15 giảm precision ở cả hai mô-đun: ΔFAD +0,146154 [0,112045; 0,183778], bác bỏ H-A5 theo tolerance FAD 0,002; bốn CI metric còn lại chứa 0. O16 thay prompt: ΔPQ −0,001461 [−0,002874; −0,000146], ΔViSQOL −0,001422 [−0,003040; −0,000026]. Đây là chênh lệch nhỏ, CI95 mô tả/chưa chỉnh multiplicity; H-A4 về prompt vẫn INCONCLUSIVE vì thiếu tai hợp lệ. Không suy thứ hạng importance hoặc chọn cấu hình. [Batch đã kiểm hash](../../outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/result.json).
 
 **Compute:** người dùng đã bỏ trần quota dự án và trần theo pilot/session. Số 31,186251956944446 giờ là reservation lịch sử bảo thủ của Phase A, không còn là trần và không phải thời gian thực đã dùng. Vẫn đọc quota thật trước GPU, tối đa 2 GPU và 5 CPU/account; audio/model không tải về Mac.
 

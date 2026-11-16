@@ -314,3 +314,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 - 16/11/2026 23:37 VN: phiên resume hiện tại kiểm 10 RUNNING, dispatcher vắng, cô lập E4 save chưa xác định; PDF/hash/registry/legacy đã kiểm; next3 PRIVATE_VERIFIED/PREPARED, chờ commit để gửi; outputs/v25/provenance/resume_isolation_checkpoint_20261116T163739Z.json.
 
 - 16/11/2026 23:56 VN: phiên tiếp tục v25k; ls-remote xác nhận 03cb1b27cdd06a3630e2c56963b99116ad1bb70f, pull --ff-only không có thay đổi; dispatcher 20380 còn sống, giữ cementtttt; next2 đã COMPLETE/thu/hash/register, không gửi lại; registry 33520 hàng.
+
+- 17/11/2026 00:11 VN: phiên tiếp tục theo lệnh người dùng; session 73542 hoàn tất, đính chính H-A4 đã kiểm trên PDF mới 6/13 trang; raw next2 không đổi, legacy đúng SHA. Dispatcher 28295 duy nhất và đúng worktree qua ps/lsof; chưa gửi hoặc hủy job từ phiên này. Visual receipt: outputs/v25/provenance/mentor_report_visual_prompt_correction_20261116T171152Z.json.
