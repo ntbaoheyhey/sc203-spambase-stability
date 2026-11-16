@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'v24'))
+from dispatch_io import read_json,write_json,read_status
 from kaggle_access import authenticate, quota, output_pages
 
 IMAGE = 'gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01'
@@ -18,14 +19,14 @@ def now():
 
 
 def write(path, value):
-    path.write_text(json.dumps(value,indent=2)+'\n')
+    write_json(path,value)
 
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('action', choices=['submit','status','collect'])
     parser.add_argument('folder'); args = parser.parse_args()
     root = Path.cwd(); folder = Path(args.folder); path = folder/'manifest.json'
-    manifest = json.loads(path.read_text()); account = manifest['account']
+    manifest = read_json(path); account = manifest['account']
     assert not (root/'STOP').exists() and not (root.parents[1]/'STOP').exists()
     assert shutil.disk_usage(root).free >= 50_000_000_000
     api = authenticate(account)
@@ -41,7 +42,7 @@ def main():
         if manifest.get('phase_a_contract'):
             contract=manifest['phase_a_contract'];budget_path=Path(contract['path'])
             assert hashlib.sha256(budget_path.read_bytes()).hexdigest()==contract['sha256']
-            budget=json.loads(budget_path.read_text());index=contract['job_index']
+            budget=read_json(budget_path);index=contract['job_index']
             assignment=next(j for j in budget['jobs'] if j['index']==index)
             assert assignment['account']==account and assignment['timeout_s']==manifest['timeout_s']
             assert budget['quality_numbers_read']==0 and budget['total_cap_quota_hours']<=32
@@ -53,12 +54,12 @@ def main():
             if manifest.get('phase_a_repair'):
                 repair=manifest['phase_a_repair'];proof=root/repair['result_path']
                 assert hashlib.sha256(proof.read_bytes()).hexdigest()==repair['sha256']
-                smoke=json.loads(proof.read_text())
+                smoke=read_json(proof)
                 assert smoke['status']=='COMPLETE_A_FP16_REPAIR_SMOKE' and smoke['all_pass']
                 assert smoke['core_sha256']==manifest['source_hashes']['core.py']
             manifest['phase_a_total_reservation_quota_hours']=reservation['total_cap_quota_hours']
         manifest['submission_commit'] = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
-        metadata = json.loads((folder/'kernel-metadata.json').read_text())
+        metadata = read_json(folder/'kernel-metadata.json')
         assert metadata['is_private'] is True and metadata['id'].startswith(account+'/sc203-')
         gpu = metadata['enable_gpu']
         if not gpu:
@@ -66,13 +67,13 @@ def main():
             for other in sorted((root/'outputs/v25/jobs').glob('*/manifest.json')):
                 if other.resolve() == path.resolve():
                     continue
-                row = json.loads(other.read_text())
+                row = read_json(other)
                 if row.get('account') != account or row.get('status') not in ['QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED']:
                     continue
-                if json.loads(other.with_name('kernel-metadata.json').read_text())['enable_gpu']:
+                if read_json(other.with_name('kernel-metadata.json'))['enable_gpu']:
                     continue
                 assert row['kernel_ref'].startswith(account+'/sc203-')
-                row['status'] = api.kernels_status(row['kernel_ref']).status.name
+                row['status'] = read_status(account,row['kernel_ref'])
                 row['last_checked_utc'] = now(); write(other,row)
                 if row['status'] not in ['COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
                     active.append(dict(kernel_ref=row['kernel_ref'],status=row['status']))
@@ -85,12 +86,12 @@ def main():
             active=[]
             for other in sorted((root/'outputs/v25/jobs').glob('*/manifest.json')):
                 if other.resolve()==path.resolve():continue
-                row=json.loads(other.read_text())
+                row=read_json(other)
                 if row.get('account')!=account or row.get('status') not in ['QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED']:continue
-                other_meta=json.loads(other.with_name('kernel-metadata.json').read_text())
+                other_meta=read_json(other.with_name('kernel-metadata.json'))
                 if not other_meta['enable_gpu']:continue
                 assert row['kernel_ref'].startswith(account+'/sc203-')
-                state=api.kernels_status(row['kernel_ref']).status.name
+                state=read_status(account,row['kernel_ref'])
                 row['status']=state;row['last_checked_utc']=now();write(other,row)
                 if state not in ['COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
                     active.append(dict(kernel_ref=row['kernel_ref'],status=state))
@@ -135,11 +136,11 @@ def main():
         assert hashlib.sha256(remote.blob.source.encode()).hexdigest() == manifest['script_sha256']
         manifest['private_verified'] = True; write(path,manifest)
     else:
-        status = api.kernels_status(manifest['kernel_ref']).status.name
+        status = read_status(account,manifest['kernel_ref'])
         manifest['status'] = status; manifest['last_checked_utc'] = now()
         if args.action == 'collect':
             assert status in ['COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED'], 'Collect only terminal output'
-            if json.loads((folder/'kernel-metadata.json').read_text())['enable_gpu']:
+            if read_json(folder/'kernel-metadata.json')['enable_gpu']:
                 manifest['quota_after'] = dict(observed_utc=now(), **quota(api))
                 if manifest.get('quota_before'):
                     manifest['account_quota_used_delta_hours'] = (
@@ -204,9 +205,9 @@ def main():
             manifest['outputs'] = outputs; manifest['remote_only_outputs'] = remote_only; manifest['end_utc'] = now()
             result_path = folder/'collected'/manifest.get('result_path','t0/result.json')
             if result_path.exists():
-                result = json.loads(result_path.read_text())
+                result = read_json(result_path)
                 manifest['gpu_hours'] = result.get('gpu_h', result['wall_s']*2/3600)
-                if not json.loads((folder/'kernel-metadata.json').read_text())['enable_gpu']:
+                if not read_json(folder/'kernel-metadata.json')['enable_gpu']:
                     manifest['cpu_hours'] = result['wall_s']/3600
                     manifest['gpu_hours'] = 0
                 manifest['failure_cause'] = None if result['status'].startswith('COMPLETE') else 'See worker JSON and kernel.log'

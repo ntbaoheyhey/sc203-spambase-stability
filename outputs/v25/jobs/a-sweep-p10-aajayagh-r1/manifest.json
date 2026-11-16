@@ -32,11 +32,11 @@
   },
   "script_sha256": "fe34a10f62ea3cd52c5a1ecb72498ace49c3703aaba25ced8d8b5ad805fec055",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-16T05:29:30.544528+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 7200,
   "attempt": 1,
@@ -77,5 +77,30 @@
     "sha256": "1418c73ec0844e5e561ae84ce3f4860c2997903d3dd72025dfbddaaabe0b77ae",
     "budget_tests_path": "outputs/v25/jobs/a-budget-tests-r1/collected/a-budget-tests/result.json",
     "budget_tests_sha256": "2155a532b5fbb3d05302f10293f54a63bd3c0a28132708cdc5a8de646f2ed112"
-  }
+  },
+  "phase_a_total_reservation_quota_hours": 31.186251956944446,
+  "submission_commit": "5a29331a567064058ce06541d2b0a58abbabff78",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T05:29:29.887274+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p08-aajayagh-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-16T05:29:30.544424+00:00",
+    "used_hours": 8.593006236666668,
+    "reserved_hours": 0.0,
+    "available_hours": 21.406993763333336
+  },
+  "quota_hours_cap": 2.0,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145331365,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T05:33:50.122691+00:00"
 }

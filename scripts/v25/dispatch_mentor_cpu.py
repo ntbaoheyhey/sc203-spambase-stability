@@ -10,6 +10,7 @@ import subprocess
 import sys
 import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'v24'))
+from dispatch_io import read_json,write_json,read_status
 from kaggle_access import authenticate
 
 ACTIVE = {'QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED'}
@@ -56,26 +57,26 @@ def cycle():
     check()
     root=Path('outputs/v25/jobs'); counts=Counter(); targets=[]
     for path in sorted(root.glob('*/manifest.json')):
-        row=json.loads(path.read_text())
-        if json.loads(path.with_name('kernel-metadata.json').read_text())['enable_gpu']:
+        row=read_json(path)
+        if read_json(path.with_name('kernel-metadata.json'))['enable_gpu']:
             continue
         assert row['kernel_ref'].startswith(row['account']+'/sc203-')
         if row['status'] in ACTIVE:
-            row['status']=authenticate(row['account']).kernels_status(row['kernel_ref']).status.name
+            row['status']=read_status(row['account'],row['kernel_ref'])
             row['last_checked_utc']=datetime.now(timezone.utc).isoformat()
-            path.write_text(json.dumps(row,indent=2)+'\n')
+            write_json(path,row)
         if row['status'] in ACTIVE:
             counts[row['account']]+=1
         if candidate(path):
             targets.append(path)
             if row['status'] in TERMINAL and not row.get('end_utc'):
                 command('scripts/v25/job.py','collect',str(path.parent))
-                row=json.loads(path.read_text())
+                row=read_json(path)
                 if row['status']=='COMPLETE' and any(Path(o['path']).name=='RUN_REGISTRY.csv' for o in row.get('outputs',[])):
                     command('-m','src.v25.toolkit.registry',str(path))
                 print(json.dumps(dict(event='CPU_COLLECTED',job=path.parent.name,status=row['status'])),flush=True)
     for path in sorted(targets,key=rank):
-        row=json.loads(path.read_text())
+        row=read_json(path)
         if row['status']!='PREPARED' or counts[row['account']]>=5:
             continue
         # A newly edited/uncommitted package waits for its exact manifest commit.
@@ -84,7 +85,7 @@ def cycle():
             continue
         check()
         command('scripts/v25/job.py','submit',str(path.parent))
-        row=json.loads(path.read_text())
+        row=read_json(path)
         if row['status']=='SUBMITTED':
             assert row['private_verified']
             counts[row['account']]+=1
@@ -95,7 +96,7 @@ def cycle():
             print(json.dumps(dict(event='CPU_REJECTED',job=path.parent.name)),flush=True)
         else:
             raise RuntimeError('Uncertain submission state: '+path.parent.name)
-    states=Counter(json.loads(p.read_text())['status'] for p in targets)
+    states=Counter(read_json(p)['status'] for p in targets)
     print(json.dumps(dict(event='CPU_QUEUE',utc=datetime.now(timezone.utc).isoformat(),
         states=dict(states),known_active=dict(counts))),flush=True)
     return not any(s in states for s in ['PREPARED',*ACTIVE])

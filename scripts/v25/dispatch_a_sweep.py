@@ -12,6 +12,7 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'v24'))
+from dispatch_io import read_json,write_json,read_status
 from kaggle_access import authenticate
 from a_budget import load as phase_a_budget
 
@@ -20,7 +21,7 @@ TERMINAL = {'COMPLETE', 'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'}
 
 
 def write(path, row):
-    path.write_text(json.dumps(row, indent=2) + '\n')
+    write_json(path,row)
 
 
 def check_local():
@@ -41,7 +42,7 @@ def cycle():
     root = Path('outputs/v25/jobs')
     plan_path = root / 'a-projection-r1/collected/a-projection/result.json'
     digest = hashlib.sha256(plan_path.read_bytes()).hexdigest()
-    plan = json.loads(plan_path.read_text())
+    plan = read_json(plan_path)
     assert plan['status'] == 'COMPLETE_A_TIMING_PROJECTION' and plan['total_cap_quota_hours'] <= 32
     assert plan['n_configs'] == 62 and plan['quality_numbers_read'] == 0
     reservation=phase_a_budget()
@@ -49,22 +50,22 @@ def cycle():
     # Refresh only known SC203 GPU sessions. Queued sessions count toward two.
     counts = Counter()
     for path in sorted(root.glob('*/manifest.json')):
-        row = json.loads(path.read_text())
+        row = read_json(path)
         if row.get('account') not in {'aajayagh', 'lquangnhtt'} or row['status'] not in ACTIVE:
             continue
-        if not json.loads(path.with_name('kernel-metadata.json').read_text())['enable_gpu']:
+        if not read_json(path.with_name('kernel-metadata.json'))['enable_gpu']:
             continue
         assert row['kernel_ref'].startswith(row['account'] + '/sc203-')
-        row['status'] = authenticate(row['account']).kernels_status(row['kernel_ref']).status.name
+        row['status'] = read_status(row['account'],row['kernel_ref'])
         row['last_checked_utc'] = datetime.now(timezone.utc).isoformat()
         write(path, row)
         if row['status'] not in TERMINAL:
             counts[row['account']] += 1
     for path in paths:
-        row = json.loads(path.read_text())
+        row = read_json(path)
         if row['status'] in TERMINAL and not row.get('end_utc'):
             command('scripts/v25/job.py', 'collect', str(path.parent))
-            row = json.loads(path.read_text())
+            row = read_json(path)
             if row['status'] == 'COMPLETE':
                 command('-m', 'src.v25.toolkit.registry', str(path))
         if row['status'] in {'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED', 'SUBMISSION_REJECTED'}:
@@ -74,10 +75,10 @@ def cycle():
         path = root / name / 'manifest.json'
         if not path.exists():
             continue
-        row = json.loads(path.read_text())
+        row = read_json(path)
         if row['status'] in TERMINAL and not row.get('end_utc'):
             command('scripts/v25/job.py','collect',str(path.parent))
-            row = json.loads(path.read_text())
+            row = read_json(path)
             if row['status'] == 'COMPLETE' and any(Path(o['path']).name == 'RUN_REGISTRY.csv' for o in row.get('outputs',[])):
                 command('-m','src.v25.toolkit.registry',str(path))
             print(json.dumps(dict(event='MENTOR_COLLECTED',job=name,status=row['status'])),flush=True)
@@ -88,12 +89,12 @@ def cycle():
             continue
         check_local()
         command('scripts/v25/job.py','submit',str(path.parent))
-        row = json.loads(path.read_text())
+        row = read_json(path)
         assert row['status'] == 'SUBMITTED' and row['private_verified'], 'Uncertain mentor submission; do not duplicate'
         counts[row['account']] += 1
         print(json.dumps(dict(event='MENTOR_SUBMITTED',job=name,account=row['account'])),flush=True)
-    for path in sorted(paths, key=lambda p: json.loads(p.read_text())['phase_a_contract']['job_index']):
-        row = json.loads(path.read_text())
+    for path in sorted(paths, key=lambda p: read_json(p)['phase_a_contract']['job_index']):
+        row = read_json(path)
         if row['status'] != 'PREPARED' or counts[row['account']] >= 2:
             continue
         # v25j grants mentor validation first access to the next owner-local slot.
@@ -102,7 +103,7 @@ def cycle():
         for name in ['ear-pair-intelligibility-pilot-r3','ear-pair-e2m-pilot-r1','ear-pair-e2m-pilot-r2','t5-novocal-assets-r1','w2-stems-r1']:
             pending = root / name / 'manifest.json'
             if pending.exists():
-                item = json.loads(pending.read_text())
+                item = read_json(pending)
                 if item['account'] == row['account'] and item['status'] == 'PREPARED':
                     mentor_waiting.append(name)
         if mentor_waiting:
@@ -110,11 +111,11 @@ def cycle():
         check_local()
         # job.py rechecks exact committed package, complete budget, slots and fresh quota.
         command('scripts/v25/job.py', 'submit', str(path.parent))
-        row = json.loads(path.read_text())
+        row = read_json(path)
         assert row['status'] == 'SUBMITTED' and row['private_verified'], 'Submission rejected; do not duplicate'
         counts[row['account']] += 1
         print(json.dumps(dict(event='SUBMITTED', job=path.parent.name, account=row['account'])), flush=True)
-    states = Counter(json.loads(p.read_text())['status'] for p in paths)
+    states = Counter(read_json(p)['status'] for p in paths)
     print(json.dumps(dict(event='A_PLAN_STATUS', utc=datetime.now(timezone.utc).isoformat(),
                           states=dict(states), gpu_active=dict(counts), total_cap_quota_hours=reservation['total_cap_quota_hours'])), flush=True)
     return states['COMPLETE'] == len(paths)

@@ -1,5 +1,11 @@
 # Sổ tay nghiên cứu SonicMaster — phiên v25i
 
+## 16/11 05:33UTC — Phục hồi controller có bằng chứng và thêm p07
+
+- DispatcherIO fixtures chạyKaggle8/8PASS,1.350445084s,0audio/modelcalls. Hashhelper khớppackage; boundedretry chỉđọctrạngthái vàatomicJSON đượcáp vàoCPU/GPU/job.py, khôngretry mutation hoặc nới slot/budget. Receipt trongdispatch-io-tests-r1.
+- A p07 COMPLETE320outputs củaJ00/J18/J21/J24/J25, đãcollect/import320rows; đónggói7CPUscoreparts giữ48outputs/part (partcuối32), cùngpinnedbinding. A hiện9/13complete, p08/p10running, reservation31.186251956944446/32.
+- W5lấyđủ5390armbindings từsealedmetadata; liveaudit phát hiện namingfgd cầnpcm16suffix, khôngphảimấtwaveform. V2giữnguyêncohort/hashes. Chưa có154domainlabels: giaoT6train198=0, khôngsuyvocal từmetadata.
+
 ## 16/11 05:25UTC — Khôi phục vận chuyển no-vocal và tiếp tục M1
 
 - Đã kiểm trực tiếp: HEAD=remote, STOP vắng, disk trên50GB, legacy5SHA nguyên, GPU83851/CPU83827 mỗi loại1, active refs không trùng và trong caps. Receipt: outputs/v25/provenance/resume_sixth.json.
