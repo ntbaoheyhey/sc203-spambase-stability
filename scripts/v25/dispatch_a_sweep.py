@@ -91,7 +91,7 @@ def main():
     parser.add_argument('--watch', action='store_true')
     parser.add_argument('--max-hours', type=float, default=36)
     args = parser.parse_args()
-    assert 0 < args.max_hours <= 36
+    assert 0 < args.max_hours <= 72
     Path('.qa').mkdir(exist_ok=True)
     with Path('.qa/v25i_a_dispatch.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

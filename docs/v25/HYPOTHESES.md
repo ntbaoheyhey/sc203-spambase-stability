@@ -111,6 +111,12 @@ A-p02 lỗi trước item đầu ở deepcopy VAE. Dự đoán: reload cùng che
 
 H-Abudget-retry: guard phải cộng đủ timeout mọiattempt vàsmoke, đồng thời chặn duplicate/currentRUNNING/partialoutput/thiếuphầnbổ/đổiconfig/attempt4/tổng>32. Tám known-answer fixtures trênCPU Kaggle, cap300s; fail bất kỳfixture chặn dispatcher mới. Không scientificaudio/model calls.
 
+## v25j — 16/11 08:06 VN, trước các launch tiếp theo
+H-W3-repeat pilot PASS đã ghi trong W1_AUDIO; áp dụng nguyên pinned evaluator/support cho full192+16repeats, không chọn protocol từ quality numbers. Dự đoán repeats độc lập identical; bất kỳ sai khác chặn kết luận determinism và cần ghi nguyên kết quả.
+H-Afp16-init smoke16/16 PASS và budget8/8 PASS vẫn áp dụng p01-r2, cùng coreSHA; p01-r1 remote không audio. Retry giữ config/cohort/projection; cap toàn bộ attempts31,186251956944446 quota-h.
+H-ML1 được launch dưới80calls/3600s, prompt v1 giữ nguyên. Tạm ưu tiên một GPU slot ownerlquangnhtt cho mentor trước restart A dispatcher; không cancel job. Pilot chỉ feasibility, không adopt code từ4sources.
+P03 chunk analysis và các score p00/p02/p05 là thực thi H-A1–7 đã đăng ký, không dùng số mới để đổi matrix; fANOVA chờ đủ40joint. Không dùng ears chưaadopt để kết luận detector hypotheses.
+
 ## H-Astats — 2026-11-15T18:19:54.596434+00:00, trước phân tích quality A
 Dụng cụ phải giữ pairing theo64 source IDs; từ chối duplicate config/source, test rows, parameter/binding/support mismatch và thiếu source. Constant-shift synthetic contrast phải có CI đúng shift; FAD low-rank phải bằng pinned trong1e−6. Cap300s CPU fixtures; fail bất kỳ điều kiện chặn aggregate. Phân tích partial chỉ mô tả config đủ64, không chọn config khi sweep thiếu; so S cần O00. Không thay H-A1–7 hoặc methods gates.
 

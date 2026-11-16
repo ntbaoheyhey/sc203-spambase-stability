@@ -125,3 +125,6 @@ Không root STOP; pull --ff-only up-to-date tại62741cbaf0. df:131285652KiB ava
 
 ### Tiếp tục v25i — 2026-11-15T18:16:08.093413+00:00
 Đã kiểm STOP ở repo/worktree không có; df còn 115.312.616 KiB; SC203-only du 101.365.088 KiB. Năm legacy hashes khớp backup 20261115T161236Z. Không xóa/tải audio/model; tổng downloads lịch sử chưa phân loại nên giữ khóa large-download. Pull --ff-only đã up-to-date ở 511d72f27a.
+
+## Phiên v25j — 2026-11-16T01:01:37.456644+00:00
+Đã kiểm: 103335993344 bytes trống (>50 GB); không STOP root/worktree; pull --ff-only up-to-date tại 7b762cc535. Đo riêng outputs/v25=123884 KiB, .qa=2621704 KiB, docs/v25=552 KiB. Năm legacy files và backup 20261115T161236Z khớp size+SHA256, giữ nguyên. KEEP source/docs/evidence; BACKUP-THEN-DELETE chỉ sau xác minh backup; NEVER credentials/dự án khác/bản duy nhất. Không xóa hoặc tải audio/model; tổng download lịch sử chưa chứng minh <60 GB nên giữ khóa tải lớn. REQUEST_v25j sao chép nguyên byte từ attachment.

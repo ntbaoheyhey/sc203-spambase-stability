@@ -1,5 +1,18 @@
 # Đối chiếu D-0 — v25
 
+## Hiện hành v25j — 16/11/2026 08:05 VN
+| Mục | Trạng thái | Bằng chứng / còn thiếu |
+|---|---|---|
+| S1–S3 | DONE | Không STOP; 103335993344 bytes free; legacy+backup5 SHA khớp; pull up-to-date |
+| A reconcile | IN PROGRESS | p00/p02-r2/p03/p05 COMPLETE; p01-r1 CODE ERROR, remote17files/0audio; p01-r2 cap tổng31.186251956944446 |
+| A scoring | IN PROGRESS | p03 ba parts COMPLETE, đã hash+registry; cần score các shards mới |
+| M1 | IN PROGRESS | E1pilot4 COMPLETE160pairs; WORLD8/8 coverage; chưa40/full/second-ear; E9 chưaadopt |
+| W3 | IN PROGRESS | Full8CPU packages đủ192+16repeats, chuẩn bị submit sau commit |
+| M2/M3 | NOT STARTED | MILESTONES.md; taxonomy/R1 chưa có; deadline19/20-11 |
+| P/Q/S/T/D | NOT STARTED | Chờ M3; M02/M03/M05 KILL không redo; F8 trống cấm T |
+
+Các bảng dưới là lịch sử v25g/v25i; trạng thái mới ưu tiên bảng hiện hành và manifest.
+
 | Mục | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|
 | S1 | DONE | commit 2264b01fb2; docs/v24/STATE.md |

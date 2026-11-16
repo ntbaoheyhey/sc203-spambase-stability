@@ -12,3 +12,5 @@ Retry: giữ các run lỗi và partial evidence; một manifest mới/attempt. 
 
 ### Kết quả 2026-11-15T18:16:08.093413+00:00
 Kaggle smoke COMPLETE: 4 nguồn, 16/16 comparisons PASS; max abs 0 ở mọi hàng, correlation ≥0,9999999999999998; FP32 state giữ nguyên và half weights bằng FP32 cast. Worker 147,534150434 s; charge vẫn full cap 0,25 quota-h. Kiểm retry-budget 8/8 PASS trên Kaggle. Hash của 8 smoke files và 3 budget-test files đã kiểm; thêm 33 registry rows. Đã backup và hash-verify 9 package PREPARED trước thay core, giữ cấu hình/account/cap; p02-r2 mới chỉ được submit sau commit. Reservation gồm toàn bộ cap p02-r1 lẫn r2 là 29,20291862361111 quota-h. p03-r1 COMPLETE 128 outputs trên code cũ warm-first, không rerender.
+# Đối chiếu v25j 16/11/2026
+P01-r1 cùng lỗi deepcopy trước item đầu như p02-r1; đã đọc log, API xác nhận ERROR và remote inventory 17 files, 0 audio/partial records. Áp dụng đúng core đã qua16/16smoke, không đổi config/cohort/projection; tính lại toàn bộ cap p01 thêm1,983333333quota-h, tổng31,186251956944446≤32. Dispatcher chỉ tăng watch tối đa72h theo v25j, không đổi budget/session gate.
