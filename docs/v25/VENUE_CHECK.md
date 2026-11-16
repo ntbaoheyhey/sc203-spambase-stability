@@ -12,3 +12,5 @@
 Tham khảo miền âm nhạc: [ISMIR2027](https://ismir2027.ismir.net/) ghi abstract09/03 và full16/03/2027, **tentative**, hội nghị06–10/09 ởLondon. Lần tra này chưa xác minh được rank trênCORE portal, nên không dùng ISMIR để đáp ứng điều kiện A/A*. Không gán một ranking Google Scholar thành CORE.
 
 Đây là artifact kiểm venue; chưa là quyết định chọn venue hoặc điểm venue-fit của một phương pháp. R2 phải hoàn tất prior-art search và nối bằng chứng TRAIN vào từng candidate trước khi xếp hạng. Không nộp bài, liên hệ ban tổ chức hoặc gửi thông điệp ngoài repo.
+
+Đối soát 16/11/2026 cho R1: mở lại ICML2027 Dates, CFP và CORE record1121. Rank ICORE2026 A*, abstract14/01/2027 và full22/01/2027 AoE giữ nguyên. [CFP2027](https://icml.cc/Conferences/2027/CallForPapers) ghi8trang nội dung, references/impact/appendices không giới hạn, bản accepted thêm1trang. Đây là venue khả thi về lịch trong fallback F9, không phải xác nhận contribution đã đủ chuẩn; không nộp hoặc tạo tài khoản/communication.

@@ -151,3 +151,10 @@ Nguồn: manifests và `collected/*/result.json` của `k1-score-p1-r1`, `w3-sco
 
 ## 2026-11-16T01:43:41.528329+00:00 — đối soát logging trước nhánh M1 tiếp theo
 Đã kiểm: T7 sharding r1 ERROR và r2 PASS được thêm hai hàng backfilled=1 từ result/hash; không đổi verdict r1. Attempt r2 sửa 1→2, giữ lý do trong manifest. E2m chưa submit: khai báo đúng GPU mode, allocated2/active1 và TF32 separator theo T6; ViSQOL vẫn CPU pinned. Không thay score/gate theo kết quả.
+# 16/11/2026 — W3 aggregation và báo cáo có thể kiểm lại
+
+Đã kiểm W3 aggregate fixtures6/6 PASS trên Kaggle (0,389650813s worker; không model/audio calls). Tests bắt thiếu arm, duplicate source và drift independent repeat; NA giữ mẫu số; paired delta không trộn nguồn. Full aggregation vẫn chưa chạy vì W3 shards chưa đủ. R1 learn đã mở SAMPL PDF, FAD, Pandoc manual/implementation; không suy testPASS thành kết quả khoa học.
+
+Đã mở lại SonicMaster v5 §6/A.10: tác giả nêu latent bottleneck, robotic voice/intelligibility và chaining volume, không chứng minh mechanism của bộ192. OpenReview lần16/11 vẫn browser challenge; không tính như review mới đã đọc. ICML2027 rank/date/page limit kiểm qua official pages; chưa quyết định phương pháp từ TEST.
+
+Orchestration: ưu tiên gói mentor E2m/no-vocal đã commit trước allocationA mới trên cùng owner; không hủy GPU jobs. Freshquota,≤2slots/account và capA31,186/32 giữ nguyên; collect/register mentor terminal nhưng không tự retry failure. Chỉ restart dispatcher sau commit, kiểm đúng một PID.

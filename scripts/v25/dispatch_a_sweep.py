@@ -69,9 +69,43 @@ def cycle():
                 command('-m', 'src.v25.toolkit.registry', str(path))
         if row['status'] in {'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED', 'SUBMISSION_REJECTED'}:
             raise RuntimeError('Review required; no automatic retry: ' + path.parent.name)
+    # Mentor work has a separate budget and precedes new Phase A allocations.
+    for name in ['ear-pair-intelligibility-pilot-r1','ear-pair-e2m-pilot-r1','t5-novocal-assets-r1']:
+        path = root / name / 'manifest.json'
+        if not path.exists():
+            continue
+        row = json.loads(path.read_text())
+        if row['status'] in TERMINAL and not row.get('end_utc'):
+            command('scripts/v25/job.py','collect',str(path.parent))
+            row = json.loads(path.read_text())
+            if row['status'] == 'COMPLETE' and any(Path(o['path']).name == 'RUN_REGISTRY.csv' for o in row.get('outputs',[])):
+                command('-m','src.v25.toolkit.registry',str(path))
+            print(json.dumps(dict(event='MENTOR_COLLECTED',job=name,status=row['status'])),flush=True)
+        if row['status'] != 'PREPARED' or counts[row['account']] >= 2:
+            continue
+        committed = subprocess.run(['git','show','HEAD:'+str(path)],capture_output=True)
+        if committed.returncode or committed.stdout != path.read_bytes():
+            continue
+        check_local()
+        command('scripts/v25/job.py','submit',str(path.parent))
+        row = json.loads(path.read_text())
+        assert row['status'] == 'SUBMITTED' and row['private_verified'], 'Uncertain mentor submission; do not duplicate'
+        counts[row['account']] += 1
+        print(json.dumps(dict(event='MENTOR_SUBMITTED',job=name,account=row['account'])),flush=True)
     for path in sorted(paths, key=lambda p: json.loads(p.read_text())['phase_a_contract']['job_index']):
         row = json.loads(path.read_text())
         if row['status'] != 'PREPARED' or counts[row['account']] >= 2:
+            continue
+        # v25j grants mentor validation first access to the next owner-local slot.
+        # Do not cancel running jobs or count a prepared package as a live session.
+        mentor_waiting = []
+        for name in ['ear-pair-e2m-pilot-r1', 't5-novocal-assets-r1']:
+            pending = root / name / 'manifest.json'
+            if pending.exists():
+                item = json.loads(pending.read_text())
+                if item['account'] == row['account'] and item['status'] == 'PREPARED':
+                    mentor_waiting.append(name)
+        if mentor_waiting:
             continue
         check_local()
         # job.py rechecks exact committed package, complete budget, slots and fresh quota.
