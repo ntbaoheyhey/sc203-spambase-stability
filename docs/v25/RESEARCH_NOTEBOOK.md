@@ -250,3 +250,8 @@ P12codec COMPLETE128V/Cv controls thuộc64TRAINsources, config_ids trống. S�
 Đã kiểm ear-pair-e2m-full-tests-r1 COMPLETE,7/7PASS trênKaggle,0,537379632s,0audio/modelcalls; sourcehash pinned trongmanifest. Transportcement COMPLETE18files/218.383.256bytes cho6nguồn+manifest/ViSQOL/Demucs/analysiswheels. Không suyfixturePASSthànhearadoption. CácshardGPU chỉlaunchsauprivate-finalize/commit/freshquota.
 # 16/11 — ưu tiên dependency của A scoring, không chọn theo quality
 P10 parts9/10 chứa60O00; bốnO00 pilot đãchấm. Đưa hai gói này và32pilot-reuse outputs lên trước các A-score khác, vẫn sau M1/W3/W2 và analysis. Chỉ đổi queue order theo identity đãkhóa, không đổi nguồn/measurement/injection hoặc32quota-h budget. Reloaddispatcher chỉ lúc đãquan sát giữa chu kỳ, không hủyKagglejobs; sourcehash/commit vàPID ghi receipt.
+
+
+## 2026-11-16T07:36:06.447147+00:00 — W5 measurement adapter và sửa trích dẫn
+Đã đọc lại frozen ear/W2 worker và SoundFile/ViSQOL implementation; W5 legacy arms dài 1320960 frames, C/X 1323000. Giữ common support và whole mixture helpers của M1, không padding/re-fit. Chuẩn bị adapter E3/E4/E5/E6/E8/E9 với strict source blocks và remote fixtures; score vẫn chờ adopted pair theo domain. E1/E2/E2m chưa được hỗ trợ trong adapter mixture.
+Đã kiểm link ViSQOL từ repository Google: arXiv 2004.09584. Link 2004.09567 ở learn/W5 là lỗi bibliographic, đã sửa; không đổi artifact hoặc SHA measurement. Nguồn và quyết định trong learn/W5_SCORING.md.
