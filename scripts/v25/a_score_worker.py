@@ -78,7 +78,7 @@ def main(spec):
     clean_cache = {}; input_cache = {}; output_rows = []
     for pos, entry in enumerate(spec['entries']):
         begin = time.monotonic()
-        row = records[(entry['config_id'], entry['item_id'])]; item = indexed[row['item_id']]
+        row = records[(entry.get('inference_config_id',entry['config_id']), entry['item_id'])]; item = indexed[row['item_id']]
         assert row['source_id'] == item['source_id'] and row['sha256'] == entry['sha256']
         assert row['params'] == entry['params']
         c = read(stages[0].parent / item['C_file'], item['C_sha256'])
@@ -114,7 +114,7 @@ def main(spec):
                 append_run(out / 'RUN_REGISTRY.csv', spec, Config(), dict(id='X:' + item['id'],
                     source_id=sid, official_split='train'), time.monotonic() - tick,
                     dict(operation='A_X_control', metric_binding=evaluator.binding))
-        result = dict(config_id=row['config_id'], params=row['params'], item_id=item['id'], source_id=sid,
+        result = dict(config_id=entry['config_id'], inference_config_id=row['config_id'], params=row['params'], item_id=item['id'], source_id=sid,
             vocal_class=item['vocal_class'], group=item['group'], attributes=item['specifics'],
             scores=value, clean=clean_cache[sid], input=input_cache[sid], audio_sha256=row['sha256'],
             clean_sha256=item['C_sha256'], input_sha256=item['X_sha256'], common_frames=FRAMES,
@@ -123,7 +123,7 @@ def main(spec):
         output_rows.append(result)
         with (out / 'per_item.jsonl').open('a') as f:
             f.write(json.dumps(result, allow_nan=False) + '\n')
-        append_run(out / 'RUN_REGISTRY.csv', spec, Config(), dict(id=row['config_id'] + ':' + item['id'],
+        append_run(out / 'RUN_REGISTRY.csv', spec, Config(), dict(id=entry['config_id'] + ':' + item['id'],
             source_id=sid, official_split='train'), primary_wall,
             dict(operation='A_pinned_CPU_metrics', params=row['params'], audio_sha256=row['sha256'],
                  common_frames=FRAMES, metric_binding=evaluator.binding, scoring_gpu_h=0))

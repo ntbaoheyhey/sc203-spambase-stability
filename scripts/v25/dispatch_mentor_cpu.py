@@ -46,7 +46,7 @@ def rank(path):
 def candidate(path):
     name=path.parent.name
     return (name.startswith(('ear-pair-','w3-score-p','w3-aggregate-','r1-examples-','a-analysis-')) or
-            (name.startswith('a-sweep-') and '-score-' in name))
+            (name.startswith('a-sweep-') and '-score-' in name) or name=='a-reused-pilot-score-r1')
 
 
 def cycle():

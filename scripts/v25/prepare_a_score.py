@@ -28,6 +28,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--inference-job', default='a-pilot-lquangnhtt-r1')
     parser.add_argument('--pilot', action='store_true')
+    parser.add_argument('--reuse-pilot', action='store_true')
     parser.add_argument('--account', choices=['aajayagh', 'lquangnhtt'])
     parser.add_argument('--part', type=int, default=0)
     args = parser.parse_args()
@@ -40,7 +41,25 @@ def main():
     stage_path, stage_manifest, stage = verified(stage_job, 'a-stage/result.json')
     assert stage['cohort_sha256'] == result['cohort_sha256'] and stage['n_items'] == 64
     rows = sorted(result['rows'], key=lambda r: (r['config_id'], r['item_id']))
-    if args.pilot:
+    if args.reuse_pilot:
+        assert not args.pilot and args.inference_job=='a-pilot-lquangnhtt-r1' and args.part==0
+        plan_path, _, plan=verified('a-projection-r1','a-projection/result.json')
+        pilot_table, _, _=verified('a-score-pilot-r1','a-score/result.json')
+        # O01's four waveform scores already exist in the evaluator pilot.
+        # Keep that immutable table and alias its identity at aggregation time.
+        assert plan['matrix_sha256']==result['matrix_sha256'] and plan['cohort_sha256']==result['cohort_sha256']
+        selected=[]
+        for config in plan['configs']:
+            if config['id']=='O01':
+                continue
+            for item_id,pin in config['reused'].items():
+                matches=[r for r in rows if r['item_id']==item_id and r['params']==config['params'] and r['sha256']==pin['sha256'] and r['file']==pin['file']]
+                assert len(matches)==1
+                row=dict(matches[0],inference_config_id=matches[0]['config_id'],config_id=config['id'])
+                selected.append(row)
+        assert len(selected)==32 and len({(r['config_id'],r['item_id']) for r in selected})==32
+        job='a-reused-pilot-score-r1';timeout=10800
+    elif args.pilot:
         assert args.inference_job == 'a-pilot-lquangnhtt-r1' and args.part == 0
         config = rows[0]['config_id']
         selected = [r for r in rows if r['config_id'] == config]
@@ -76,7 +95,7 @@ def main():
         stage_sha256=sha(stage_path), inference_sha256=sha(source),
         cohort_sha256=result['cohort_sha256'], matrix_sha256=result['matrix_sha256'],
         binding='5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690',
-        entries=[{k: r[k] for k in ['config_id', 'item_id', 'sha256', 'params']} for r in selected],
+        entries=[{k: r[k] for k in ['config_id', 'item_id', 'sha256', 'params', 'inference_config_id'] if k in r} for r in selected],
         source_hashes={n: hashlib.sha256(s.encode()).hexdigest() for n, s in files.items()})
     blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files, spec=spec)).encode(), 9)).decode()
     code = '''import base64,json,zlib,sys
