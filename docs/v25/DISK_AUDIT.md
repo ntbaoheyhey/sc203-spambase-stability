@@ -211,3 +211,7 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 ## 16/11/2026 19:14 VN — tiếp tục v25k
 
 Đã kiểm: 95.176.208.384 bytes trống, trên sàn 50 GB; STOP vắng ở worktree và root SC203; năm file legacy đúng SHA và kích thước backup. Chỉ đo thư mục trong SC203: `outputs/v25` 326.140 KiB, `.qa/v25j` 14.720 KiB, `docs/v25` 7.580 KiB. Không xóa bằng chứng hoặc tải audio/model. PDF đúng SHA trong receipt build, 6 trang chính/13 trang tổng; lần này kiểm metadata/hash, không ghi là đã xem lại mọi trang. Session 82339 không còn trong runtime; giữ receipt exit 0 gốc, không chạy lại thao tác đã xong.
+
+## 16/11/2026 19:47 VN — tiếp tục v25k
+
+Đã kiểm: khoảng 92,79 GB trống, trên sàn 50 GB; STOP vắng ở worktree và root SC203; năm file legacy đúng SHA và kích thước backup. Chỉ đo SC203: `outputs/v25` 332.444 KiB, `.qa/v25j` 15.864 KiB, `docs/v25` 7.588 KiB. Không xóa hoặc tải audio/model. Session 44040 trả exit 0, staging p22 đã xong; session 82339 không còn trong runtime, giữ receipt gốc. PDF 3.469.602 bytes đúng SHA `acaabd71e6bd9b9acb1e363a799583ba4d02320391dbe821397dfb4d9d6a56cd`, 13 trang; trang 6 đã xem lại và đọc được. Hash các output đã stage và bốn phần registry đúng; legacy không nằm trong index.
