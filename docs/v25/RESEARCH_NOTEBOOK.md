@@ -161,3 +161,6 @@ Orchestration: ưu tiên gói mentor E2m/no-vocal đã commit trước allocatio
 
 ## 2026-11-16T02:05:50.937396+00:00 — nối đúng identity Phase A
 Đã kiểm session28221: eb6f1d3ed4 đã push, HEAD=remote; noSTOP, legacy5SHA nguyên, CPU dispatcher reload44377→46129, không hủy job. Bài học: allocationp00 làJ20; O00 cần60p10+4reuse. Hoàn thiện hash-bound transport metadata và alias bốnO01 không sửa score, không inference thêm. Sáu acceptance fixtures đã đóng gói trên sirvesta128, chưa coi PASS trước kết quả Kaggle; current full ears/W3 tiếp tục. Nguồn/decision trong learn/A.md và H-A-identity-v1.
+
+## 2026-11-16T02:10:59.703551+00:00 — kiểm identity và chuẩn bị W2/W4
+Đã kiểm a-identity-tests-r1:6/6PASS,0errors/failures,0,010776061999990816sCPU,hash/registry đãthu. Registry6889hàngbase+1hàngpart-00001; khônggộpfile>5MB. W2/W4 implementation giữτTRAIN, hai tai độc lập trướcfusion; disagreement/thiếudomain→NA. Attributionv24 đượcdiễnđạt bằng machinepresence, khôngnhậnđịnhnghe. Mười fixtures đãpackage, chưacoiPASS; W2audio chưa chạy, chờ TRAINvalidation. Nguồn/decision:learn/W4.md.
