@@ -35,11 +35,11 @@
   },
   "script_sha256": "41cb75c7c08ef64bdc6eee73b1bc5ae562aa65d7749409c4efc0150155255d53",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-16T16:10:55.261951+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 10800,
   "attempt": 1,
@@ -49,5 +49,42 @@
     "a-score",
     "runtime-lock.json",
     "offline-bootstrap"
-  ]
+  ],
+  "submission_commit": "4f100761377dc684fde30d90caa69518541659ec",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T16:10:44.858030+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p11-aajayagh-score-p7-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p11-aajayagh-score-p8-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-16T16:10:55.261942+00:00",
+    "kernel_ref": "aajayagh/sc203-v25-a-sweep-p11-aajayagh-score-p9-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 3,
+      "scoped_refs": 179,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145431845,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T16:18:25.856134+00:00"
 }

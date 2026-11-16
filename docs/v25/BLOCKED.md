@@ -101,3 +101,7 @@ Người dùng yêu cầu: “lưu handoff và dừng nhé”. Root worktree STO
 ## 16/11/2026 22:44 VN — RESOLVED USER PAUSE
 
 Người dùng yêu cầu “tiếp tục”; STOP PAUSED_BY_USER đã được lưu và gỡ. Không còn chờ resume. Đối chiếu live rồi khởi động đúng một dispatcher cùng queue, không hủy hoặc resubmit job có version.
+
+## 16/11/2026 23:07 VN — phục hồi metadata HTTP không có timeout
+
+SDK Kaggle hiện hành gọi Session.send không đặt timeout; collector E9 và upload metadata next3 đứng hơn 15 phút, trong khi audit status 22:55 trả lời không lỗi. Chỉ dừng PID cục bộ 4180/4122; dispatcher 3469 đã thoát. Restart duy nhất 10628 với timeout mặc định 20 s connect/60 s read trong env riêng, giữ timeout tường minh. Không hủy hoặc resubmit Kaggle; giữ nguyên evidence và ref next3. Đây là phục hồi platform lần 1, không tính code attempt. Receipt: outputs/v25/provenance/mentor_cpu_network_recovery_20261116T160737Z.json.

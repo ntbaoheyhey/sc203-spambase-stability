@@ -345,3 +345,9 @@ Phase A vừa thu p16/p17/p19; O09/O10 (seed 1/2) đủ 64 nguồn, O00 đã có
 ## 16/11/2026 21:24 VN — E2 checkpoint và OFAT đầu tiên
 
 E2 đã giữ 1.204 records, 18 nguồn hoàn tất; chuẩn hóa 1.205 ledger rows về CPU, giữ run IDs và raw. Năm shard chỉ xử lý 22 nguồn còn thiếu. Các mirror basic/muted đã đọc lại private trên đúng owner; routing chưa được dùng trước acceptance Kaggle. OFAT first7 COMPLETE: guidance 2/3/4,5 làm cả năm metric xấu hơn baseline trong cohort này; guidance 2 có ΔPQ −0,1202 [−0,2210; −0,0453], ΔViSQOL −0,1040 [−0,1773; −0,0485]. Năm bước có ΔViSQOL +0,00301 [+0,00052; +0,00569]; 50/100 bước giảm FAD nhẹ. Các CI95 chưa điều chỉnh multiplicity; không chọn cấu hình hoặc tuyên bố WIN. Nguồn: a-ofat-ofat-first7-r1/collected/a-ofat, a_ofat_stats.py; tiếp tục các batch còn thiếu, H-A1–H-A7 INCONCLUSIVE theo file kết quả.
+
+## 16/11/2026 23:19 VN — thu toàn bộ origin và khóa routing phần thiếu
+
+Đã kiểm checkpoint E3–E9: số nguồn hoàn tất lần lượt 14/20/15/18/19/19/19 trên 40; không có orphan identity hoặc JSONL tail bị cắt. Giữ raw records, run IDs và trạng thái terminal của origin; ledger CPU được chuẩn hóa theo acceptance đã chạy, không đo lại các cặp có record. E9 riêng có 1.284 records và 1.285 ledger rows. Đây là kiểm toàn vẹn, chưa phải kết quả validation đủ 40 nguồn.
+
+Kaggle routing/provenance acceptance đạt 13/13, bao gồm coverage owner-local và detector hashes lấy từ frozen origin. Từ readback private lúc 22:44 VN, chuẩn bị 49 shard cho 156 nguồn thiếu của E3–E9, đúng một campaign mỗi origin, tối đa sáu nguồn/shard. Các shard source-disjoint trong từng code, giữ nguyên worker, evaluator, runtime, injection và controls. Nguồn: full40-routing-tests/result.json, e3_e9_continuation_campaigns_20261116T161539Z.json và learn/EARS_V2.md. Quyết định: chỉ aggregate union đủ 40 nguồn trên Kaggle bằng validation gốc; không trung bình AUC shard, không coi technical PASS là adoption, không thêm detector version.

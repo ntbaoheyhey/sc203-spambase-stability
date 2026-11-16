@@ -308,3 +308,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 16/11/2026 22:44 VN: phiên tiếp tục theo lệnh mới; STOP đã lưu/gỡ, legacy/PDF đúng SHA; git pull --ff-only không có thay đổi. API active refs: {'COMPLETE': 3, 'RUNNING': 4, 'CANCEL_ACKNOWLEDGED': 7}; chưa submit từ audit. Receipt outputs/v25/provenance/resume_user_20261116T154410Z.json.
 
 16/11/2026 22:52 VN: thay đổi thật sau resume — audit checkpoint E1: 9/40; E2: 18/40; E3: 14/40; E4: 20/40; E5: 15/40; E6: 18/40; E7: 19/40; E8: 19/40; registry 31928 hàng, routing PREPARED. Ba score shards p2/p3/p5 đã thu; dispatcher duy nhất 3469. PDF/legacy đúng SHA; receipt outputs/v25/provenance/resume_checkpoint_20261116T155254Z.json.
+
+16/11/2026 23:19 VN: thay đổi thật sau resume — audit checkpoint E1: 9/40; E2: 18/40; E3: 14/40; E4: 20/40; E5: 15/40; E6: 18/40; E7: 19/40; E8: 19/40; E9: 19/40; registry 33504 hàng, routing COMPLETE. Ba score shards p2/p3/p5 đã thu; dispatcher duy nhất 10628. PDF/legacy đúng SHA; receipt outputs/v25/provenance/resume_checkpoint_20261116T161912Z.json.

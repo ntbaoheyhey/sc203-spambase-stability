@@ -1,18 +1,18 @@
 {
-  "utc": "2026-11-16T15:52:54.947232+00:00",
+  "utc": "2026-11-16T16:19:12.292660+00:00",
   "forecast": true,
   "accounts": [
     {
       "account": "aajayagh",
       "score_states": {
-        "RUNNING": 2,
-        "PREPARED": 35,
-        "COMPLETE": 28
+        "COMPLETE": 30,
+        "PREPARED": 30,
+        "RUNNING": 5
       },
       "continuation_states": {},
       "reserved_prepared_continuation_cpu_hours": 0,
-      "expected_finish_utc": "2026-11-17T05:27:23.497531+00:00",
-      "expected_finish_vn": "17/11 12:27 VN"
+      "expected_finish_utc": "2026-11-17T05:29:54.933811+00:00",
+      "expected_finish_vn": "17/11 12:29 VN"
     },
     {
       "account": "lquangnhtt",
@@ -21,15 +21,15 @@
         "COMPLETE": 9
       },
       "continuation_states": {
-        "PREPARED": 8,
-        "RUNNING": 2
+        "PREPARED": 5,
+        "RUNNING": 5
       },
-      "reserved_prepared_continuation_cpu_hours": 96,
-      "expected_finish_utc": "2026-11-17T21:34:54.947232+00:00",
-      "expected_finish_vn": "18/11 04:34 VN"
+      "reserved_prepared_continuation_cpu_hours": 60,
+      "expected_finish_utc": "2026-11-17T21:50:38.322269+00:00",
+      "expected_finish_vn": "18/11 04:50 VN"
     }
   ],
   "gpu_lever_needed": false,
   "assumptions": "5 CPU/account, 1.9 h/score shard, 12 h/continuation shard; active jobs reserve remaining time",
-  "unresolved": "E3–E9 routing awaits 13/13 acceptance; forecast excludes packages not yet prepared and API recovery delays."
+  "unresolved": "E3–E9 use other owners and do not consume these Phase A slots; forecast excludes future API recovery delays."
 }

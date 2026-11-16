@@ -13,7 +13,7 @@ colorlinks: true
 
 # 1. Giọng robot và hai nhóm lỗi bổ sung
 
-**Trả lời hiện tại:** chưa đủ bằng chứng để xác nhận giọng robot hoặc hai nhóm lỗi khác. Kiểm suy giảm nhạc cụ đủ 40 nguồn nhưng thiếu bộ phát hiện thứ hai đạt chuẩn. Một lượt kiểm dừng; tám lượt khác đang chạy. Chưa xác định không có nghĩa là “không có lỗi”.
+**Trả lời hiện tại:** chưa đủ bằng chứng để xác nhận giọng robot hoặc hai nhóm lỗi khác. Kiểm suy giảm nhạc cụ đủ 40 nguồn nhưng thiếu bộ phát hiện thứ hai đạt chuẩn. Chín lượt kiểm khác dừng sớm, đang phục hồi checkpoint. Chưa xác định không có nghĩa là “không có lỗi”.
 
 **Tóm tắt giới hạn bắt buộc:** Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.
 
@@ -142,7 +142,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 24.366 hàng trong 4 CSV; có manifest, tham số và hash | Snapshot 16/11 lúc 21:24 VN |
+| Nhật ký từng lượt chạy | 31.928 hàng trong 6 CSV; có manifest, tham số và hash | Snapshot 16/11 lúc 22:52 VN |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thời gian theo cấu hình | [Đủ 62/62 cấu hình, 3.968 bản ghi](HYPERPARAM_IMPORTANCE.md) | Không suy thời gian phiên từ độ trễ từng mẫu |
 | Thay đổi một yếu tố | Gốc + 4 seed + 7 phép đổi bước/guidance đã phân tích | Mười cấu hình còn thiếu phân tích |
@@ -167,7 +167,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 # Phụ lục A. Kiểm chứng bộ phát hiện và thuật ngữ
 
-**Trạng thái:** chưa có cặp tai được chấp nhận. Aggregate E2m COMPLETE: 40 nguồn TRAIN vocal, 2.800 cặp; raw được kiểm hash/identity/contract. DSP đạt gate: AUC C/Cv = 1,0000/0,9487; harmless FA = 5,0%/9,5%. ViSQOL không đạt: AUC Cv = 0,6181 [0,5725; 0,6787]; present = NA. E1/E2 terminal CANCEL_ACKNOWLEDGED giữ 733/1.204 records, lần lượt 9/18 nguồn xong. Giới hạn phiên 12 giờ chỉ là suy luận. E1 có hai continuation shard đang chạy, ba chờ; E2 có năm shard chuẩn bị. Acceptance resume/union/resolver đạt 18/18, 10/10, 9/9 trên Kaggle; chưa có full40 aggregate của E1/E2. Bảy lượt kiểm gốc khác còn chạy.
+**Trạng thái:** chưa có cặp tai được chấp nhận. Aggregate E2m COMPLETE: 40 nguồn TRAIN vocal, 2.800 cặp; raw được kiểm hash/identity/contract. DSP đạt gate: AUC C/Cv = 1,0000/0,9487; harmless FA = 5,0%/9,5%. ViSQOL không đạt: AUC Cv = 0,6181 [0,5725; 0,6787]; present = NA. E1–E9 gốc đều terminal CANCEL_ACKNOWLEDGED; giới hạn phiên 12 giờ chỉ là suy luận. Checkpoint E1/E2 giữ 733/1.204 records, lần lượt 9/18 nguồn xong. E3–E8 đã audit/hash, số nguồn xong lần lượt 14/20/15/18/19/19; E9 đang thu. Raw và run IDs giữ nguyên, chỉ chuẩn hóa ledger CPU. E1 có hai continuation shard đang chạy, ba chờ; E2 có năm shard chuẩn bị. Acceptance resume/union/resolver đạt 18/18, 10/10, 9/9 trên Kaggle; routing 13 tests còn chờ. Chưa có full40 aggregate E1–E9; không dùng kết quả shard để adoption.
 
 Gate v25k: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90; identical và harmless false alarms ≤ 10%, trên cả C và Cv. Ngưỡng học từ TRAIN; miền vocal không tự suy sang no-vocal. Raw worker verdict được giữ; review adoption kiểm đầy đủ gate trước khi nhận. Sau freeze, chỉ pair đã chấp nhận mới tạo presence; single-family hoặc miền chưa kiểm có present = NA.
 

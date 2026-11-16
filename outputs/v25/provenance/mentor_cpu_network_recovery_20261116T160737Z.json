@@ -1,0 +1,34 @@
+{
+  "utc": "2026-11-16T16:07:37.771595+00:00",
+  "old_pid": 3469,
+  "old_dispatcher_dead_verified": true,
+  "stopped_local_metadata_pids": [
+    4180,
+    4122
+  ],
+  "new_pid": 10628,
+  "watch_hours": 48,
+  "command": [
+    ".qa/v15-remote/bin/python",
+    "-u",
+    "scripts/v25/dispatch_mentor_cpu.py",
+    "--watch",
+    "--max-hours",
+    "48"
+  ],
+  "working_directory": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel",
+  "reason": "Metadata collect/upload stalled over 15 minutes; installed SDK omits HTTP timeout, independent status read succeeded",
+  "wrapper_path": ".qa/v25j/bounded_network/sitecustomize.py",
+  "wrapper_source": "\"\"\"SC203 orchestration subprocesses only: bound omitted Requests timeouts.\"\"\"\nimport os\nfrom pathlib import Path\n\nif os.environ.get('SC203_METADATA_HTTP_DEADLINE') == '1':\n    assert Path.cwd() == Path('/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel')\n    import requests.sessions\n    _sc203_send = requests.sessions.Session.send\n\n    def _sc203_send_with_deadline(self, request, **kwargs):\n        if kwargs.get('timeout') is None:\n            kwargs['timeout'] = (20, 60)\n        return _sc203_send(self, request, **kwargs)\n\n    requests.sessions.Session.send = _sc203_send_with_deadline\n",
+  "wrapper_sha256": "f0c13f3929ce7d7956910759182b37340ce1eabca27cf7c59b47ffa350bdc696",
+  "omitted_timeout_default_connect_s": 20,
+  "omitted_timeout_default_read_s": 60,
+  "existing_explicit_timeouts_preserved": true,
+  "process_local_environment_only": true,
+  "scientific_packages_changed": false,
+  "kaggle_jobs_cancelled": 0,
+  "phase_a_metadata_create_intent_present": false,
+  "recovery_attempt": 1,
+  "classification": "platform_transport",
+  "old_command_session": 33946
+}
