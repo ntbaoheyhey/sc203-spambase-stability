@@ -66,3 +66,6 @@ Người dùng cho phép đúng một t4-browser-r4 với pip-environment fix; n
 
 ## 16/11 06:06 UTC — no-vocal transport RESOLVED trên cementtttt
 `transport-mentor-novocal-cementtttt-r1` COMPLETE, đủ164 files/2.399.810.707 bytes và SHA/upload receipts. Dataset `cementtttt/sc203-v25-mentor-novocal-assets-r1` PRIVATE_VERIFIED. Readback đầu sau create trả403; lần sau chỉ đọc lại cùngref từ CREATE_INTENT và thành công, không duplicate create. Hai attempts sirvesta vẫn giữ ERROR/DNS evidence. Owner-local wheels đã verified; full no-vocal từngcode vẫn chờ vocal independent-pair gate, không suy transport thành adoption. Không tải audio/model về Mac.
+
+## 2026-11-16T07:47:47.465256+00:00 — live-log stream không khả dụng
+Read-only SDK get_kernel_session_logs_stream trả404 ở ba known SC203 refs (E1, W3p5, E2mp0); không có log bytes hoặc progress marker. Không suy job stalled từ việc không đọc được stream. Dùng status API hiện hành và terminal outputs; không cancel/resubmit hoặc retry stream khi chưa có remedy. Receipt: outputs/v25/provenance/live_kernel_markers.json.

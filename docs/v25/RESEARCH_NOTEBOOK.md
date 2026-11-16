@@ -258,3 +258,6 @@ P10 parts9/10 chứa60O00; bốnO00 pilot đãchấm. Đưa hai gói này và32p
 
 ## 2026-11-16T07:40:30.695565+00:00 — W5 fixture acceptance
 Kaggle13/13PASS với synthetic waveforms và metadata, 2.679125523s CPU; không model hoặc dataset audio. Giữ helper measurement nguyên full40; chỉ runtime adapter chưa có W5 science output. Builder chặn pair/domain chưa đạt và giữ bảy variants/source. Sáu E2mfull đềuRUNNING ở poll mới; không suy thành pass.
+
+## 2026-11-16T07:47:47.465256+00:00 — W5 source-cluster summaries trước outcomes
+Đọc SciPy bootstrap/implementation và NumPy RNG docs; tránh coi variants trong một source là mẫu độc lập. Khóa conditional known-variant/source prevalence, matched-support S−V và attribution shares giữ NA trong denominator trước W5 score. Learn/W5_AGGREGATE.md ghi estimand và giới hạn missingness; tests chỉ Kaggle synthetic metadata.
