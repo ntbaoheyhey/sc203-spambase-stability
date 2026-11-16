@@ -24,6 +24,7 @@ def main():
     stamp=datetime.now(timezone.utc).isoformat()
     lines=['# Validation machine-listening — bảng hiện hành', '',
         f'Cập nhật {stamp}. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.', '',
+        'Ô “chưa có tổng hợp” nghĩa là chưa có thống kê validation đầy đủ đã kiểm hash; không phải số lượng raw records hoặc checkpoint đã thu. Kết quả continuation từng phần chưa đủ để xét adoption.', '',
         '| Domain | Code | Ear / version | Substrate | n paired | AUC medium [CI95] | Swap | Self FA | Harmless FA | Verdict / thiếu |',
         '|---|---|---|---|---:|---|---:|---:|---:|---|',
         *[line if line.startswith('| vocal | ') else line.replace('| ','| vocal | ',1) for line in legacy]]
@@ -74,7 +75,7 @@ def main():
             for ear in names:
                 for substrate in ['C','Cv']:
                     planned=4 if code in ['EINT','E2m'] else 40
-                    lines.append(f'| {domain} | {code} | {ear} v2 | {substrate} | 0 observed /{planned} planned | pending | pending | pending | pending | UNVALIDATED — {m["status"]} |')
+                    lines.append(f'| {domain} | {code} | {ear} v2 | {substrate} | chưa có tổng hợp /{planned} dự kiến | pending | pending | pending | pending | UNVALIDATED — {m["status"]} |')
     for substrate in ['C','Cv']:
         lines.append(f'| not validated | E10 | drift family | {substrate} | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |')
     adopted=adopted_by_domain['vocal'];pairs=sorted(pairs_by_domain['vocal'])
