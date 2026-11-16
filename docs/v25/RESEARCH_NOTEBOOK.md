@@ -216,3 +216,6 @@ Dừng hai dispatcher và W3 transport preparer đang ký metadata; không hủy
 
 ## 16/11 05:16 UTC — ledger và replication inventory
 Đã kiểm Kaggle E2m-ledger-tests-r1:10/10PASS,1.439685577s,0audio/modelcalls. Import114rows (113measurements+1fixture), rawCSV/records/manifest status giữnguyên; canonical GPU-hour quyđổi2device vàlưu rawfield/hash. Registry10678rows; khônggán checkpoint làvalidationCOMPLETE. W5metadata: PhaseR100/700 vàfgd64/448 độc lậpvới80calibration; fgd10reserve cònđóng nên nhánh dựkiến54/378 cógap10/64. R1draft13trang,3453139bytes, chưaM3. No-vocal transport đangchuẩnbị trênCPU sirvesta, chưavalidation.
+
+## 2026-11-16T05:45:39.807769+00:00 — W5 domain preparation và A p08
+Đã kiểm từ receipts: 60/100 Phase R nguồn có domain labels đúng C/model/settings SHA và bốn fixtures; registry giữ kết quả gốc. Sirvesta lỗi DNS pypi.org trước science, khác bốn owner đã COMPLETE: không suy lỗi model hay host bị chặn chung. Quyết định giữ failed evidence, không blind retry; chuẩn bị private transport đúng 10 C để phục hồi trên owner khác. Fgd54 được đối chiếu sealed inventory, không giao calibration/reserve; giữ gap10/64. A p08 COMPLETE444outputs, đã nhập registry; mười phần score dùng pinned CPU evaluator. Chưa adopted pairs, chưa W5 scoring hoặc paper track.

@@ -1,5 +1,5 @@
 """Package exact T6 domain classification on existing Phase R TRAIN cleans."""
-import ast,base64,hashlib,json,subprocess,sys,zlib
+import argparse,ast,base64,hashlib,json,subprocess,sys,zlib
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
@@ -11,16 +11,25 @@ from prepare_ear_pair import verified,sha
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--cohort',choices=['phase_r','fgd_dev'],default='phase_r')
+    args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     bindings=Path('outputs/v25/provenance/w5_asset_bindings_v2.json')
     listing=Path('outputs/v25/provenance/w5_remote_listing_v2.json')
     b=json.loads(bindings.read_text());live=json.loads(listing.read_text())
     assert live['status']=='PRIVATE_LISTINGS_COMPLETE' and live['bindings_sha256']==sha(bindings)
     by_source={}
-    for item,row in sorted(b['cohorts']['phase_r'].items()):
+    for item,row in sorted(b['cohorts'][args.cohort].items()):
         assert row['official_split']=='train'
         by_source.setdefault(row['source_id'],dict(source_id=row['source_id'],**row['arms']['C']))
-    assert len(by_source)==100
+    expected=100 if args.cohort=='phase_r' else 54
+    assert len(by_source)==expected
+    inventory_path=Path('outputs/v25/cohorts/w5_inventory.json')
+    inventory=json.loads(inventory_path.read_text())
+    assert set(by_source)==set(inventory['cohorts'][args.cohort]['eligible_sources'])
+    assert not set(by_source)&set(inventory['calibration_sources'])
+    assert not set(by_source)&set(inventory['protected_reserve_sources'])
     old=unpack(Path('outputs/v25/jobs/t6-vocals-train198-r1/run.py'))
     proof,pm,pr=verified('t6-vocals-train198-r1','v25-vocals/result.json')
     env,_,environment=verified('t6-vocals-train198-r1','v25-vocals/environment.json')
@@ -50,7 +59,7 @@ def main():
             return dict(source_id=row['source_id'],ref=row['kernel_ref']+'/'+row['path'],
                 file=Path(row['path']).name,path_suffix=row['path'],sha256=row['sha256'],bytes=size)
         with ThreadPoolExecutor(max_workers=4) as pool:sources=list(pool.map(headers,rows))
-        job='w5-domains-phase-r-'+owner+'-r1';folder=Path('outputs/v25/jobs')/job
+        job='w5-domains-'+args.cohort.replace('_','-')+'-'+owner+'-r1';folder=Path('outputs/v25/jobs')/job
         assert not folder.exists(), 'Existing package must be inspected; never duplicate'
         ref=owner+'/sc203-v25-'+job
         spec=dict(job=job,account=owner,kernel_ref=ref,code_commit=commit,split='train',
@@ -65,7 +74,7 @@ def main():
         metadata=dict(id=ref,title='SC203 v25 '+job,code_file='run.py',language='python',kernel_type='script',
             is_private=True,enable_gpu=True,enable_internet=True,dataset_sources=[],kernel_sources=refs)
         manifest=dict(account=owner,kernel_ref=ref,code_commit=commit,inputs=[
-            dict(ref=str(p),sha256=sha(p)) for p in [bindings,listing,proof,env,Path('docs/v25/learn/W5.md')]],
+            dict(ref=str(p),sha256=sha(p)) for p in [bindings,listing,inventory_path,proof,env,Path('docs/v25/learn/W5.md')]],
             source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()},
             script_sha256=sha(folder/'run.py'),outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,
             status='PREPARED',failure_cause=None,timeout_s=1800,attempt=1,
@@ -77,9 +86,10 @@ def main():
             (folder/n).write_text(json.dumps(v,indent=2)+'\n')
         receipts.append(dict(job=job,owner=owner,n_sources=len(sources),sources=sources))
         print(json.dumps(dict(job=job,n_sources=len(sources),status='PREPARED',mac_audio_bytes=0)),flush=True)
-    output=Path('outputs/v25/provenance/w5_domain_packages.json');assert not output.exists()
+    output=Path('outputs/v25/provenance')/('w5_domain_packages.json' if args.cohort=='phase_r' else 'w5_fgd_domain_packages.json')
+    assert not output.exists()
     output.write_text(json.dumps(dict(jobs=receipts,bindings_sha256=sha(bindings),
-        source_count=100,header_only=True,mac_audio_bytes=0,threshold_fitting=False),indent=2)+'\n')
+        cohort=args.cohort,source_count=expected,header_only=True,mac_audio_bytes=0,threshold_fitting=False),indent=2)+'\n')
 
 
 if __name__=='__main__':

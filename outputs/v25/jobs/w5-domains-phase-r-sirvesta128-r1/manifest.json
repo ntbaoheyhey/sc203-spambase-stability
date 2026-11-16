@@ -32,12 +32,12 @@
   },
   "script_sha256": "511078ef91204276fcd28654b4c4673e2b07102e9c3495892c4ce7276235d1af",
   "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "start_utc": "2026-11-16T05:38:54.928987+00:00",
+  "end_utc": "2026-11-16T05:43:54.801261+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
   "timeout_s": 1800,
   "attempt": 1,
   "created_utc": "2026-11-16T05:37:37.549637+00:00",
@@ -62,5 +62,42 @@
   "method_selection": false,
   "reserve_accessed": false,
   "active_gpus": 1,
-  "allocated_gpus": 2
+  "allocated_gpus": 2,
+  "submission_commit": "495dc71b368bcb56b76caea66447fba8bfab086e",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T05:38:54.521887+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-16T05:38:54.928930+00:00",
+    "used_hours": 0.0,
+    "reserved_hours": 0.0,
+    "available_hours": 30.0
+  },
+  "quota_hours_cap": 0.5,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145332707,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T05:43:52.844020+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-16T05:43:52.844324+00:00",
+    "used_hours": 0.0,
+    "reserved_hours": 0.0,
+    "available_hours": 30.0
+  },
+  "account_quota_used_delta_hours": 0.0,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v25-w5-domains-phase-r-sirvesta128-r1",
+    "bytes": 4319,
+    "sha256": "c83701d76e2754bef659b4f317d19cdf89e327155a48d3a9b0b87ad42348163f",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "failure_class": "platform_dns_before_worker_science",
+  "failure_evidence": "kernel.log: pypi.org NameResolutionError before demucs import, zero sources measured",
+  "recovery_decision": "No blind retry; retain source identities and use verified private owner-local transport if a different mentor owner can read them"
 }

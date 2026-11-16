@@ -31,12 +31,43 @@
     "test_stems.py": "dfa567451a9230a8a09c53a0ca544e3907a070db0cb57a8137f1b5bb6597791b"
   },
   "script_sha256": "df9b41f4b55036a77fd23e55452a8911a53f97f41226179141db8e968c5d5e4c",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
-  "gpu_hours": 0,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/w5-domains-phase-r-vientaifjs-r1/collected/v25-vocals/RUN_REGISTRY.csv",
+      "bytes": 9566,
+      "sha256": "795a135629f9a52c8ee184668f0e6b79418ed00a785b38776d932f2198ed06e0"
+    },
+    {
+      "path": "outputs/v25/jobs/w5-domains-phase-r-vientaifjs-r1/collected/v25-vocals/environment.json",
+      "bytes": 707,
+      "sha256": "23d26f5cd237e58145c71d20dbf663fdd66acbbe75f9508d03ed2e6df84044b9"
+    },
+    {
+      "path": "outputs/v25/jobs/w5-domains-phase-r-vientaifjs-r1/collected/v25-vocals/per_source.jsonl",
+      "bytes": 9629,
+      "sha256": "5a61e923c967a637caf469581645812223d11c98c849edb0a4a9d0259b2beefe"
+    },
+    {
+      "path": "outputs/v25/jobs/w5-domains-phase-r-vientaifjs-r1/collected/v25-vocals/result.json",
+      "bytes": 366,
+      "sha256": "9c0c2872ba46d6784c26526ea00bca46d6d265e013a7c0f270c903ce012aa456"
+    },
+    {
+      "path": "outputs/v25/jobs/w5-domains-phase-r-vientaifjs-r1/collected/v25-vocals/unit-tests.log",
+      "bytes": 424,
+      "sha256": "5ccc5224700c793302ebf3b82f2307ad3583bae8856e047ebed8e0660de8cd26"
+    },
+    {
+      "path": "outputs/v25/jobs/w5-domains-phase-r-vientaifjs-r1/collected/v25-vocals/vocal_labels.csv",
+      "bytes": 3784,
+      "sha256": "4088c91f8cfb5d68c6cf5264e803e76e86d5ed085e45b92d89b706d8bdcdfe45"
+    }
+  ],
+  "start_utc": "2026-11-16T05:39:11.511547+00:00",
+  "end_utc": "2026-11-16T05:44:13.365722+00:00",
+  "gpu_hours": 0.029623327111666667,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 1800,
   "attempt": 1,
@@ -62,5 +93,39 @@
   "method_selection": false,
   "reserve_accessed": false,
   "active_gpus": 1,
-  "allocated_gpus": 2
+  "allocated_gpus": 2,
+  "submission_commit": "495dc71b368bcb56b76caea66447fba8bfab086e",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T05:39:10.917452+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-16T05:39:11.511421+00:00",
+    "used_hours": 21.156781666666667,
+    "reserved_hours": 0.0,
+    "available_hours": 8.843218333333333
+  },
+  "quota_hours_cap": 0.5,
+  "gpu_count": 2,
+  "version": 1,
+  "kernel_id": 145332764,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T05:44:09.514390+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-16T05:44:09.514561+00:00",
+    "used_hours": 21.174355277777778,
+    "reserved_hours": 0.0,
+    "available_hours": 8.825644722222222
+  },
+  "account_quota_used_delta_hours": 0.017573611111110665,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "vientaifjs/sc203-v25-w5-domains-phase-r-vientaifjs-r1",
+    "bytes": 2609,
+    "sha256": "21849c291e5408913fb4fc5ed30358fe72d74189ea8607b3460e17de3416abca",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

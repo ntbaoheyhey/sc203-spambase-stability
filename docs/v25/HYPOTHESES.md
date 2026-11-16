@@ -1,5 +1,8 @@
 # Giả thuyết v25 — ghi trước kiểm tra
 
+## H-W5-FGD-DOMAIN — 16/11, trước phân loại 54 nguồn fgd-dev
+Acceptance: đúng 54 nguồn TRAIN ngoài 10 reserve trong bindings v2; cùng C SHA, T6 checkpoint/settings và bốn fixtures như Phase R. Sai identity, hash, model, thiếu nguồn hoặc fixture FAIL bác bỏ acceptance; không thay nguồn, ép nhãn hoặc đọc reserve. Đây chỉ là phân loại domain, chưa chạy ears và không fitting. Ba owner giữ C: mnhcutephoomaique 28, tietietie 11, vientaifjs 15; cap 1.800 s/job, mentor budget riêng. Không báo 54 là full 64.
+
 ## H-W5-DOMAIN — 16/11 trước phân loại Phase R C
 Acceptance: đúng100nguồnTRAIN PhaseR đãkhóa,khônggiao80calibration/10reserve; đúngCwaveformSHA/header1323000×2/44100Hz, cùngT6settings/checkpointSHA, đủ4fixtures. Falsifier: thiếuidentity, hash/header/modelmismatch, sourcebịthay, hoặcfixturesFAIL→khôngdùngdomainlabels. Phânloạivocal/no_vocal/ambiguous bằngruleT6giữnguyên, khôngépnhãn vàkhôngdùngoutputS đểchọn. Chi phícap1800s/owner,100nguồnchia6ownerđanggiữC; ưu tiên4owneridle, aajchờslot. Khônggiảthuyếtprevalence/codec trướcadoptedpairs.
 
