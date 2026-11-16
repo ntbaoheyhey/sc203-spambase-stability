@@ -108,3 +108,5 @@ SDK Kaggle hiện hành gọi Session.send không đặt timeout; collector E9 v
 
 ## 16/11/2026 23:37 VN — E4 save chưa xác định; cô lập để tiếp tục
 Dispatcher 10628 đã vắng. E4 p0 ở cementtttt giữ SUBMITTING, không có version/readback; lỗi gốc chưa xác định do stderr bị dispatcher cũ bỏ. Owner listings 23:27 và 23:34 không tìm thấy hai slug; không reset PREPARED hoặc gửi lại. Chọn hold toàn bộ submission mới trên cementtttt, kiểm fixture Kaggle rồi chạy đúng một dispatcher cho các owner khác. Mười job E1/Phase A đang RUNNING lúc 23:35. Push 46958 lỗi curl56; retry 40329 thành công cho 5bfaa8bd7d.
+
+16/11 23:47 VN: hold-owner fixtures 2/2 PASS; dispatcher 20380 duy nhất đã gửi 20 continuation trên bốn owner khác. Readback thứ ba 23:39 vẫn vắng E4 p0, hai status/get-metadata trả 403; positive control private COMPLETE và SHA đúng. Hold cementtttt tiếp tục, không suy 403 thành quyền gửi lại. Next2 metadata đã CREATED nhưng readback đầu HTTPError; đọc lại cùng dataset ref thành công PRIVATE_VERIFIED. Không upload/create lần hai, không chia sẻ hoặc chuyển audio.

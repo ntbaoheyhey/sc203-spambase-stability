@@ -1,6 +1,6 @@
 {
   "account": "vientaifjs",
-  "kernel_ref": "vientaifjs/sc203-v25-ear-pair-e6-full40-cont-p5-r1",
+  "kernel_ref": "vientaifjs/sc203-ear-pair-e6-full40-cont-p5-r1",
   "code_commit": "4f100761377dc684fde30d90caa69518541659ec",
   "inputs": [
     {
@@ -102,11 +102,11 @@
   },
   "script_sha256": "064525f213b2c22964cc5ebdb6c90d3977d9825e9ddefab30f9f838705366e66",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-16T16:43:19.575900+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -128,5 +128,50 @@
   "resume_origin": "ear-pair-e6-v2-tnpham1710-r1",
   "contract_sha256": "efa91aa0d577ec54d0e74e92fca70b1bba72fc993eb8b99d4e04efc1601599e1",
   "frozen_worker_sha256": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1",
-  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate"
+  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate",
+  "submission_commit": "1400b577257462a2ba5e8395bc141804ab1043b7",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T16:43:16.772085+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vientaifjs/sc203-ear-pair-e3-full40-cont-p5-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vientaifjs/sc203-ear-pair-e4-full40-cont-p5-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vientaifjs/sc203-ear-pair-e5-full40-cont-p5-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vientaifjs/sc203-ear-pair-e9-full40-cont-p5-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-16T16:43:19.575889+00:00",
+    "kernel_ref": "vientaifjs/sc203-v25-ear-pair-e6-full40-cont-p5-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vientaifjs",
+      "pages": 2,
+      "scoped_refs": 52,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145437116,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T16:46:53.501107+00:00"
 }

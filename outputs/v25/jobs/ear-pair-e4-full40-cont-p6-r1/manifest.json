@@ -1,6 +1,6 @@
 {
   "account": "tnpham1710",
-  "kernel_ref": "tnpham1710/sc203-v25-ear-pair-e4-full40-cont-p6-r1",
+  "kernel_ref": "tnpham1710/sc203-ear-pair-e4-full40-cont-p6-r1",
   "code_commit": "4f100761377dc684fde30d90caa69518541659ec",
   "inputs": [
     {
@@ -102,11 +102,11 @@
   },
   "script_sha256": "412a492c1734dbb90dfba87517774098740954506617ee716116f22d162dceaa",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-16T16:40:43.342250+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -127,5 +127,38 @@
   "resume_origin": "ear-pair-e4-v2-r1",
   "contract_sha256": "f4b8453b4fc5c924aafdbafeb6a948e47b3fb32312a038ea35171cc3c41a0db1",
   "frozen_worker_sha256": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1",
-  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate"
+  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate",
+  "submission_commit": "1400b577257462a2ba5e8395bc141804ab1043b7",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T16:40:40.906755+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "tnpham1710/sc203-ear-pair-e4-full40-cont-p4-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-16T16:40:43.342242+00:00",
+    "kernel_ref": "tnpham1710/sc203-v25-ear-pair-e4-full40-cont-p6-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "tnpham1710",
+      "pages": 2,
+      "scoped_refs": 38,
+      "dropped_out_of_scope": 2,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145436715,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T16:46:42.657444+00:00"
 }

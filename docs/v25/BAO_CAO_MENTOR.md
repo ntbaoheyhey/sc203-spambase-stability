@@ -27,7 +27,7 @@ colorlinks: true
 | Bốn metric theo nhóm lỗi | [x] [Metric toàn bộ 192 nguồn](W3_METRICS.md) | Các nhóm lỗi được xác nhận |
 | SonicMaster so với chỉ mã hóa–giải mã | [x] [So sánh toàn bộ panel](W3_METRICS.md) | So sánh theo nhóm lỗi |
 | Hạn chế bài gốc / OpenReview | [Đã đọc phụ lục A.10](https://arxiv.org/html/2508.03448v5#A10) | Phản biện chưa xác minh lại trực tiếp |
-| Nhật ký, siêu tham số và thời gian | [x] [Nhật ký](../../outputs/v25/RUN_REGISTRY.index.json), [thời gian 62/62 cấu hình](HYPERPARAM_IMPORTANCE.md) | Hiệu ứng so với độ dao động do seed |
+| Nhật ký, siêu tham số và thời gian | [x] [Nhật ký](../../outputs/v25/RUN_REGISTRY.index.json), [thời gian 62/62 cấu hình](HYPERPARAM_IMPORTANCE.md) | Hoàn tất các phép đổi một yếu tố và tương tác |
 | Hội nghị A/A* | [x] [ICML 2027, A*](VENUE_CHECK.md) | Chưa có kết quả phương pháp đủ để nộp |
 
 *Bảng phân nhóm tạm thời; không phải bảng tỷ lệ lỗi. Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.*
@@ -138,14 +138,14 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 # 6. Yêu cầu của trợ giảng và việc còn lại
 
-**Trả lời:** đã phân tích năm seed và bảy phép đổi một yếu tố trên cùng 64 nguồn. Guidance 2/3/4,5 làm các metric xấu hơn cấu hình gốc; thay số bước có hiệu ứng nhỏ hơn. Đây là mô tả có điều kiện trên thiết kế này, chưa phải xếp hạng importance.
+**Trả lời:** đã phân tích năm seed và mười phép đổi một yếu tố trên cùng 64 nguồn. Guidance 2/3/4,5 và chuẩn hóa đầu vào về −14 LUFS làm cả năm metric xấu hơn cấu hình gốc. Dùng FP16 cho bộ mã hóa–giải mã làm FAD tăng đáng kể theo tiêu chí đã khóa. Chưa đủ dữ liệu để xếp hạng importance.
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 31.928 hàng trong 6 CSV; có manifest, tham số và hash | Snapshot 16/11 lúc 22:52 VN |
+| Nhật ký từng lượt chạy | 33.513 hàng trong 7 CSV; có manifest, tham số và hash | Snapshot 16/11 lúc 23:44 VN |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thời gian theo cấu hình | [Đủ 62/62 cấu hình, 3.968 bản ghi](HYPERPARAM_IMPORTANCE.md) | Không suy thời gian phiên từ độ trễ từng mẫu |
-| Thay đổi một yếu tố | Gốc + 4 seed + 7 phép đổi bước/guidance đã phân tích | Mười cấu hình còn thiếu phân tích |
+| Thay đổi một yếu tố | Gốc + 4 seed + 10 phép đổi một yếu tố đã phân tích | Bảy cấu hình còn thiếu phân tích |
 | Tương tác nhiều yếu tố | 8/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
 | Hội nghị đích | ICML 2027, hạng A*, lịch đã đối soát | Chưa kết luận đóng góp hiện tại đủ tính mới |
 
@@ -153,7 +153,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 **Thời gian cấu hình gốc:** trung bình 5,775 giây/mẫu [5,723; 5,827], CI95 theo nguồn. Số này đo thời gian engine trong các phiên đã chạy; không gồm toàn bộ đọc/ghi dữ liệu, xếp hàng hoặc thời gian của cả phiên. Bảng 62 cấu hình và định nghĩa đầy đủ ở bằng chứng liên kết trên.
 
-**Hiệu ứng so với gốc:** guidance 2 có ΔPQ −0,120 [−0,221; −0,045] và ΔViSQOL −0,104 [−0,177; −0,048]. Năm bước có ΔViSQOL +0,00301 [+0,00052; +0,00569]; 50/100 bước giảm FAD khoảng 0,00286/0,00366. CI95 chưa điều chỉnh multiplicity; không chọn cấu hình từ các số này. [Đủ contrasts và CI](HYPERPARAM_IMPORTANCE.md).
+**Hiệu ứng so với gốc:** guidance 2 có ΔPQ −0,120 [−0,221; −0,045]. FP16 cho bộ mã hóa–giải mã có ΔFAD +0,146 [0,112; 0,184], vượt tolerance 0,002 đã khóa. Chuẩn hóa −14 LUFS có ΔPQ −0,0625 [−0,0975; −0,0347], ΔViSQOL −0,0672 [−0,1143; −0,0294]. Các CI của mixed precision ở transformer chứa 0; chưa chứng minh tương đương. CI95 chưa điều chỉnh multiplicity; không chọn cấu hình từ các số này. [Đủ contrasts và CI](HYPERPARAM_IMPORTANCE.md).
 
 **Độ dao động do seed:** percentile 95 của 10 chênh lệch cặp seed: PQ khoảng 0,0000000149; FAD khoảng 0,00000000170; ba metric còn lại bằng 0. Chỉ áp dụng cấu hình/cohort này; vượt floor gần 0 không tự có ý nghĩa thực tế.
 
@@ -167,7 +167,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 # Phụ lục A. Kiểm chứng bộ phát hiện và thuật ngữ
 
-**Trạng thái:** chưa có cặp tai được chấp nhận. Aggregate E2m COMPLETE: 40 nguồn TRAIN vocal, 2.800 cặp; raw được kiểm hash/identity/contract. DSP đạt gate: AUC C/Cv = 1,0000/0,9487; harmless FA = 5,0%/9,5%. ViSQOL không đạt: AUC Cv = 0,6181 [0,5725; 0,6787]; present = NA. E1–E9 gốc đều terminal CANCEL_ACKNOWLEDGED; giới hạn phiên 12 giờ chỉ là suy luận. Checkpoint E1/E2 giữ 733/1.204 records, lần lượt 9/18 nguồn xong. E3–E8 đã audit/hash, số nguồn xong lần lượt 14/20/15/18/19/19; E9 đang thu. Raw và run IDs giữ nguyên, chỉ chuẩn hóa ledger CPU. E1 có hai continuation shard đang chạy, ba chờ; E2 có năm shard chuẩn bị. Acceptance resume/union/resolver đạt 18/18, 10/10, 9/9 trên Kaggle; routing 13 tests còn chờ. Chưa có full40 aggregate E1–E9; không dùng kết quả shard để adoption.
+**Trạng thái:** chưa có cặp tai được chấp nhận. Aggregate E2m COMPLETE: 40 nguồn TRAIN vocal, 2.800 cặp; raw được kiểm hash/identity/contract. DSP đạt gate: AUC C/Cv = 1,0000/0,9487; harmless FA = 5,0%/9,5%. ViSQOL không đạt: AUC Cv = 0,6181 [0,5725; 0,6787]; present = NA. E1–E9 gốc đều terminal CANCEL_ACKNOWLEDGED; giới hạn phiên 12 giờ chỉ là suy luận. Checkpoint đã kiểm: số nguồn hoàn tất E1–E9 lần lượt 9/18/14/20/15/18/19/19/19 trên 40. Raw và run IDs giữ nguyên; chỉ chuẩn hóa ledger CPU. Năm shard E1 đang chạy, năm shard E2 chờ lịch; E3–E9 có 49 shard cho 156 nguồn còn thiếu, đang gửi theo sức chứa tài khoản. Một lượt gửi E4 chưa xác định được giữ riêng để tránh trùng. Acceptance resume/union/resolver/routing đạt 18/18, 10/10, 9/9, 13/13 trên Kaggle. Chưa có full40 aggregate E1–E9; không dùng kết quả shard để adoption.
 
 Gate v25k: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90; identical và harmless false alarms ≤ 10%, trên cả C và Cv. Ngưỡng học từ TRAIN; miền vocal không tự suy sang no-vocal. Raw worker verdict được giữ; review adoption kiểm đầy đủ gate trước khi nhận. Sau freeze, chỉ pair đã chấp nhận mới tạo presence; single-family hoặc miền chưa kiểm có present = NA.
 

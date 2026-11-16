@@ -1,6 +1,6 @@
 {
   "account": "vientaifjs",
-  "kernel_ref": "vientaifjs/sc203-v25-ear-pair-e9-full40-cont-p5-r1",
+  "kernel_ref": "vientaifjs/sc203-ear-pair-e9-full40-cont-p5-r1",
   "code_commit": "4f100761377dc684fde30d90caa69518541659ec",
   "inputs": [
     {
@@ -102,11 +102,11 @@
   },
   "script_sha256": "0cf066d85de793175833a8b6e25e83992028bc332de1cc2bae444748777fc21e",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-16T16:42:54.038775+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -127,5 +127,46 @@
   "resume_origin": "ear-pair-e9-v2-tnpham1710-r1",
   "contract_sha256": "44ad56ae68c4ec43029807884a35ac9d0ea2c0f59e4a44c828614cd00482770e",
   "frozen_worker_sha256": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1",
-  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate"
+  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate",
+  "submission_commit": "1400b577257462a2ba5e8395bc141804ab1043b7",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T16:42:51.283046+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vientaifjs/sc203-ear-pair-e3-full40-cont-p5-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vientaifjs/sc203-ear-pair-e4-full40-cont-p5-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vientaifjs/sc203-ear-pair-e5-full40-cont-p5-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-16T16:42:54.038763+00:00",
+    "kernel_ref": "vientaifjs/sc203-v25-ear-pair-e9-full40-cont-p5-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vientaifjs",
+      "pages": 2,
+      "scoped_refs": 51,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145437021,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T16:46:56.241611+00:00"
 }

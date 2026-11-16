@@ -19,7 +19,7 @@ def main():
     budget=load();states=Counter(json.loads(p.read_text())['status'] for p in budget['paths'])
     summaries={};origins={}
     analysis_paths=list(Path('outputs/v25/jobs').glob('a-analysis-*/manifest.json'))+list(Path('outputs/v25/jobs').glob('a-ofat-*/manifest.json'))
-    seed_snapshots=[]
+    seed_snapshots=[];hypothesis_snapshots=[]
     for path in sorted(analysis_paths):
         manifest=json.loads(path.read_text());root='a-ofat' if path.parent.name.startswith('a-ofat-') else 'a-analysis'
         result=path.parent/'collected'/root/'result.json'
@@ -35,6 +35,9 @@ def main():
         if floor.exists():
             noise=verified(floor,manifest)
             if noise['status']=='COMPLETE_SEED_FLOORS':seed_snapshots.append((manifest['end_utc'],str(floor),noise))
+        hypothesis=result.parent/'hypotheses.json'
+        if hypothesis.exists():
+            hypothesis_snapshots.append((manifest['end_utc'],str(hypothesis),verified(hypothesis,manifest)))
     joint=sum(cid.startswith('J') for cid in summaries)
     lines=['# Phase A — tiến độ và số mô tả đã kiểm',
         '',f'Cập nhật {datetime.now(timezone.utc).isoformat()}. Đã kiểm allocation: {dict(states)}. '
@@ -66,7 +69,7 @@ def main():
         f'- O00 đủ 64 nguồn trong phân tích: {"có" if "O00" in summaries else "chưa có"}; OFAT còn thiếu. Seed 0–4: '+('đủ 5 × 64 nguồn, đã phân tích.' if seed_snapshots else 'chưa đủ.'),
         f'- fANOVA/PED-ANOVA đang chờ, n joint = {joint}/40. Không fit importance từ phần joint chưa đủ.',
         '- Runtime từng cấu hình là một outcome; coverage và bảng thời gian đã kiểm nằm bên dưới. Không suy thông lượng phiên từ độ trễ từng item.',
-        '- H-A1–H-A7 chưa đủ bằng chứng; nhánh cần detector ghi INCONCLUSIVE khi tai chưa qua kiểm chứng. Không dùng TEST hoặc panel 192 để fit.',
+        '- Các nhánh cần detector giữ INCONCLUSIVE khi tai chưa qua kiểm chứng. Verdict đã có từ các batch nằm bên dưới; không dùng TEST hoặc panel 192 để fit.',
         '', '## Dụng cụ đã kiểm và bước tiếp',
         'A-stats 6/6 PASS; identity 8/8 PASS, gồm từ chối match không duy nhất; importance 7/7 PASS trên Kaggle '
         '(9,483965825 giây, Optuna 4.5.0 / sklearn 1.7.2 / numpy 2.2.6 / scipy 1.15.3). '
@@ -89,7 +92,17 @@ def main():
         for name,value in noise['outcomes'].items():
             lines.append(f'| {name} | {value["floor95"]:.12g} | '+('FAD của cùng tập 64 nguồn' if name=='fad' else 'chênh lệch trung bình theo cặp nguồn')+' |')
         lines+=['','Mức dao động gần 0 không tự làm hiệu ứng có ý nghĩa thực tế. Không chia hiệu ứng cho mức 0; vẫn báo CI và giới hạn thiết kế. '+
-            'H-A1–H-A7 vẫn INCONCLUSIVE khi thiếu cấu hình hoặc detector. Bằng chứng: `'+origin+'`.']
+            'Thiếu cấu hình hoặc detector không xóa một điều kiện bác bỏ đã đo được. Bằng chứng: `'+origin+'`.']
+    if hypothesis_snapshots:
+        lines+=['','## Giả thuyết — verdict đã tính trong từng batch',
+            'Chép trực tiếp verdict từ Kaggle. Mỗi batch chỉ dùng các cấu hình nó chứa; INCONCLUSIVE ở batch thiếu cấu hình không phủ định bằng chứng FALSIFIED của batch khác. '
+            'H-A5 là claim precision không đáng kể: chỉ một contrast vượt tolerance đã khóa cũng đủ bác bỏ. Các nhánh cần tai hợp lệ tiếp tục INCONCLUSIVE.',
+            '', '| Batch / giả thuyết | Verdict | Phạm vi và bằng chứng |','|---|---|---|']
+        for _,origin,hypotheses in sorted(hypothesis_snapshots):
+            for hid in ['H-A5','H-A7']:
+                if hid in hypotheses:
+                    row=hypotheses[hid]
+                    lines.append(f'| {Path(origin).parts[-4]} / {hid} | {row["verdict"]} | {row["reason"]}; `{origin}` |')
     ofat = {cid:summary for cid,summary in summaries.items()
             if summary.get('config',{}).get('family')=='OFAT'
             and summary['config'].get('factor')!='seed' and cid!='O00'}

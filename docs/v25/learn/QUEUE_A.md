@@ -42,3 +42,5 @@ Fixture bổ sung: giữ nguyên trạng thái ref hiện hữu, không coi 403 
 
 ## 16/11/2026 23:37 VN — cô lập owner có save chưa xác định
 Đã đọc dispatcher, job.py và dispatch_io hiện hành. Save E4 không lưu exception; hai owner listings phân trang đầy đủ lúc 23:27/23:34 không có cả slug gốc và title-normalized. Không suy absence thành quyền resubmit. Thêm hold owner tường minh: giữ SUBMITTING nguyên byte, không gửi job khác trên owner đó; vẫn poll/collect job đã xác định và tiếp tục owner khác. Save lỗi lưu exception type/HTTP status, không lưu URL/header/token, không retry. Hai fixtures Kaggle kiểm luồng đầy đủ: owner bị hold không gửi, owner khác collect/submit được; không hold vẫn fail closed. Nguồn chính thức Python/Requests và implementation đã đọc ở trên vẫn áp dụng. Không đổi scientific package, gate hoặc quota.
+
+16/11/2026 23:39 VN: fixture cô lập owner COMPLETE 2/2 PASS trên Kaggle; giữ nguyên uncertain manifest, owner khác collect/submit; không hold vẫn fail closed. Restart duy nhất 20380 với hold cementtttt.
