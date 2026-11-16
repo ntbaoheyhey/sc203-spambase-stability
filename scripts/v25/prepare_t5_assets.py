@@ -16,15 +16,18 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--attempt',type=int,choices=[1,2,3],default=1);args=parser.parse_args()
-    cohort_path=Path('outputs/v25/cohorts/t5_train40.json')
+    parser=argparse.ArgumentParser();parser.add_argument('--attempt',type=int,choices=[1,2,3],default=1)
+    parser.add_argument('--cohort-kind',choices=['vocal','no_vocal'],default='vocal')
+    args=parser.parse_args()
+    cohort_path=Path('outputs/v25/cohorts/t5_train40.json' if args.cohort_kind=='vocal' else 'outputs/v25/cohorts/t5_no_vocal40.json')
     stage=Path('outputs/v25/jobs/train-c-batch-r3/collected/train-stage/result.json')
     labels=Path('outputs/v25/jobs/t6-vocals-train198-r1/collected/v25-vocals/vocal_labels.csv')
     assert sha(labels)==json.loads(labels.with_name('result.json').read_text())['labels_sha256']
     k1=json.loads(Path('outputs/v25/cohorts/k1_train12.json').read_text())
     clean={r['source_id']:r for r in json.loads(stage.read_text())['rows'] if r['eligible_for_cohort']}
-    rank=lambda r:hashlib.sha256(('20261115:T5:'+r['source_id']).encode()).hexdigest()
-    candidates=[r for r in csv.DictReader(labels.open()) if r['vocal_class']=='vocal' and r['source_id'] not in k1['source_ids']]
+    prefix='20261115:T5:' if args.cohort_kind=='vocal' else '20261116:T5novocal:'
+    rank=lambda r:hashlib.sha256((prefix+r['source_id']).encode()).hexdigest()
+    candidates=[r for r in csv.DictReader(labels.open()) if r['vocal_class']==args.cohort_kind and r['source_id'] not in k1['source_ids']]
     selected=sorted(candidates,key=rank)[:40]
     assert len(selected)==40
     items=[]
@@ -34,9 +37,16 @@ def main():
     cohort=dict(status='LOCKED_T5_TRAIN40',seed=20261115,selection='SHA256 rank; vocal T6; excludes K1; no S metrics',
         clean_stage_sha256=sha(stage),labels_sha256=sha(labels),items=items,
         scope='40 vocal sources chosen for E1 coverage; no no-vocal external-validity claim')
+    if args.cohort_kind=='no_vocal':
+        vocal=json.loads(Path('outputs/v25/cohorts/t5_train40.json').read_text())
+        assert not {r['source_id'] for r in items}&{r['source_id'] for r in vocal['items']}
+        cohort.update(status='LOCKED_T5_NO_VOCAL40',seed=20261116,
+            selection='SHA256 rank 20261116:T5novocal; no_vocal T6; excludes K1/T5vocal; no S metrics',
+            scope='40 no-vocal TRAIN sources; separate calibration-domain validation')
     if cohort_path.exists():assert json.loads(cohort_path.read_text())==cohort
     else:cohort_path.write_text(json.dumps(cohort,indent=2)+'\n')
-    job=f't5-assets-r{args.attempt}';ref='lquangnhtt/sc203-v25-'+job
+    job=f't5-assets-r{args.attempt}' if args.cohort_kind=='vocal' else f't5-novocal-assets-r{args.attempt}'
+    ref='lquangnhtt/sc203-v25-'+job
     folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=True)
     if (folder/'manifest.json').exists():assert json.loads((folder/'manifest.json').read_text())['status']=='PREPARED'
     old=unpack(Path('outputs/v25/jobs/t0-acceptance-r1/run.py'))
@@ -47,6 +57,7 @@ def main():
     spec=dict(job=job,account='lquangnhtt',kernel_ref=ref,code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         items=items,cohort_sha256=sha(cohort_path),clean_stage_sha256=sha(stage),labels_sha256=sha(labels),
         runtime_sha256=sha('outputs/v25/jobs/k0-stage-lquangnhtt-r1/collected/k0-stage/result.json'),wheels=json.loads(old['files']['wheels-expected.json']))
+    spec['vocal_class']=args.cohort_kind
     wheel_result=Path('outputs/v25/jobs/analysis-wheels-r1/collected/analysis-wheels/result.json')
     wheel_manifest=json.loads(wheel_result.parents[2].joinpath('manifest.json').read_text())
     assert wheel_manifest['status']=='COMPLETE' and any(o['path']==str(wheel_result) and o['sha256']==sha(wheel_result) for o in wheel_manifest['outputs'])

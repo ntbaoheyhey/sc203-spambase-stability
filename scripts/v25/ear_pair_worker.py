@@ -32,10 +32,14 @@ def main(spec):
     source = json.loads(roots[0].read_text())
     assert source['n_sources'] == 40 and source['cohort_sha256'] == spec['cohort_sha256']
     items = [r for r in source['rows'] if r['source_id'] in spec['source_ids']]
-    assert len(items) == len(spec['source_ids']) == 40
+    assert len(items) == len(spec['source_ids']) and 0<len(items)<=40
     code = spec['code']
-    assert code in [f'E{i}' for i in range(1, 10)]
+    assert code in [f'E{i}' for i in range(1, 10)]+['E2m']
     quality = HeadroomVisqol(spec['visqol'], out)
+    muter=None
+    if code=='E2m':
+        from muted_stems import MutedEar
+        muter=MutedEar(spec['demucs_checkpoints'],out)
     cfg = SimpleNamespace(mode='EAR_PAIR_CPU_V2', persistent=True, two_gpu=False,
         vae_fp16=False, amp=False, skip_redundant=True, steps=0, solver='none', guidance=1.,
         seed=20261115, vae_mode='none', prompt_mode='none', input_gain='none', clamp=False, stitch='none')
@@ -56,6 +60,8 @@ def main(spec):
             if key not in reference_profiles:
                 reference_profiles[key] = pitch_profile(b)
             dsp = pitch_compare(pitch_profile(a), reference_profiles[key])
+        elif code == 'E2m':
+            dsp=muter.compare(a,b,order)
         elif code == 'E9':
             value = comb_features(a, b)
             dsp = dict(available=bool(value['valid_windows']), score=value['summary']['target_excess'],
@@ -104,6 +110,7 @@ def main(spec):
                 with np.load(p, allow_pickle=False) as stems:
                     wave = stems['vocals' if code == 'E1' else 'drums'].T.astype(np.float64)
             waves[substrate] = wave[:1320960]
+        if muter is not None:muter.begin_source(waves['C'])
         for substrate in ['C', 'Cv']:
             base, clean = waves[substrate], waves['C']
             pair(sid, substrate, 'identical', base, base)
@@ -120,6 +127,10 @@ def main(spec):
                 pair(sid, substrate, 'sham', sham, clean, injection_code=code)
                 if not variants:
                     write('missing.jsonl', dict(source_id=sid, substrate=substrate, code=code, reason='WORLD_voicing_coverage'))
+            elif code=='E2m':
+                variants=[muter.inject(base,level) for level in range(3)] if muter.target is not None else []
+                if not variants:
+                    write('missing.jsonl',dict(source_id=sid,substrate=substrate,code=code,reason='no_active_nonvocal_C_stem'))
             else:
                 variants = [inject(base, code, level, seed=20261115+int(sid)%100000) for level in range(3)]
             for level, wave in enumerate(variants):
@@ -133,7 +144,7 @@ def main(spec):
         print('EAR_SOURCE', code, sid, len(timings), len(items), flush=True)
     ears = {}
     for ear, key in [('primary_DSP', 'dsp'), ('ViSQOL_shared_headroom', 'quality')]:
-        v = validate_ear(records, {code:key}, ear, expected_sources=40, phase='validation')
+        v = validate_ear(records, {code:key}, ear, expected_sources=40, phase=spec.get('phase','validation'))
         threshold = v['calibration'][code]['threshold']
         confusion = []
         for substrate in ['C', 'Cv']:
@@ -148,14 +159,15 @@ def main(spec):
     with (out/'RUN_REGISTRY.csv').open() as stream:
         registry = list(csv.DictReader(stream))
     for row in registry:
-        row['gpu_h'] = '0'; row['metrics_ref'] = spec['kernel_ref']+'/ear-pair/validation.json'
+        if code!='E2m':row['gpu_h'] = '0'
+        row['metrics_ref'] = spec['kernel_ref']+'/ear-pair/validation.json'
     with (out/'RUN_REGISTRY.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS); writer.writeheader(); writer.writerows(registry)
     passed = [name for name, v in ears.items() if code in v['accepted_codes']]
-    result = dict(status='COMPLETE_EAR_PAIR_VALIDATION', code=code, n_sources=len(items), n_pairs=len(records),
+    result = dict(status='COMPLETE_EAR_PAIR_'+spec.get('phase','validation').upper(), code=code, n_sources=len(items), n_pairs=len(records),
         synthetic_gate_pass=passed, pair_eligible=(len(passed)==2 and code!='E7'), adopted_for_W2=False,
         domain='vocal_stem' if code=='E1' else 'drums_stem' if code=='E2' else 'mixture',
-        source_timing=timings, wall_s=time.perf_counter()-start, gpu_h=0,
+        source_timing=timings, wall_s=time.perf_counter()-start, gpu_h=2*(time.perf_counter()-start)/3600 if code=='E2m' else 0,
         cohort_sha256=spec['cohort_sha256'], protocol_sha256=spec['protocol_sha256'],
         records_sha256=sha(out/'records.jsonl'), validation_sha256=sha(out/'validation.json'),
         official_split='train', fresh_test_accessed=False, training_steps=0,

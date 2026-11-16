@@ -75,7 +75,7 @@ def main(spec):
         shutil.copyfile(c,folder/'C.wav'); shutil.copyfile(cs,folder/'C-stems.npz')
         sf.write(folder/'Cv.wav',fit_length(decoded,1323000)[0].T.numpy(),sr,subtype='FLOAT')
         cv_stems = separator.separate(folder/'Cv.wav')
-        row = dict(source_id=item['source_id'],valid_frames=1320960,split='train',vocal_class='vocal',
+        row = dict(source_id=item['source_id'],valid_frames=1320960,split='train',vocal_class=spec.get('vocal_class','vocal'),
             C_file=str((folder/'C.wav').relative_to(out)),C_sha256=sha(folder/'C.wav'),
             Cv_file=str((folder/'Cv.wav').relative_to(out)),Cv_sha256=sha(folder/'Cv.wav'),
             C_stems_file=str((folder/'C-stems.npz').relative_to(out)),C_stems_sha256=sha(folder/'C-stems.npz'),
