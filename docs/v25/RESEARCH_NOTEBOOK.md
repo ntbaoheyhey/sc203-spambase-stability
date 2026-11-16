@@ -255,3 +255,6 @@ P10 parts9/10 chứa60O00; bốnO00 pilot đãchấm. Đưa hai gói này và32p
 ## 2026-11-16T07:36:06.447147+00:00 — W5 measurement adapter và sửa trích dẫn
 Đã đọc lại frozen ear/W2 worker và SoundFile/ViSQOL implementation; W5 legacy arms dài 1320960 frames, C/X 1323000. Giữ common support và whole mixture helpers của M1, không padding/re-fit. Chuẩn bị adapter E3/E4/E5/E6/E8/E9 với strict source blocks và remote fixtures; score vẫn chờ adopted pair theo domain. E1/E2/E2m chưa được hỗ trợ trong adapter mixture.
 Đã kiểm link ViSQOL từ repository Google: arXiv 2004.09584. Link 2004.09567 ở learn/W5 là lỗi bibliographic, đã sửa; không đổi artifact hoặc SHA measurement. Nguồn và quyết định trong learn/W5_SCORING.md.
+
+## 2026-11-16T07:40:30.695565+00:00 — W5 fixture acceptance
+Kaggle13/13PASS với synthetic waveforms và metadata, 2.679125523s CPU; không model hoặc dataset audio. Giữ helper measurement nguyên full40; chỉ runtime adapter chưa có W5 science output. Builder chặn pair/domain chưa đạt và giữ bảy variants/source. Sáu E2mfull đềuRUNNING ở poll mới; không suy thành pass.

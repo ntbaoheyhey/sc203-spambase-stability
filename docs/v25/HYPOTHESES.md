@@ -189,3 +189,5 @@ H-W5-TRANSPORT16/11 trước launch: mapping154sources/1078variants/5390arms gi�
 
 
 H-W5-SCORING-INPUTS — 2026-11-16T07:36:06.447147+00:00: trước Kaggle fixtures. Prediction kỹ thuật: chỉ nhận đủ bảy variants/source TRAIN, năm arms, đúng domain/C SHA và pair full40 với nguyên measurement helper hashes; thiếu/trùng/reserve, sai header/hash/finite support, provisional calibration hoặc single-family đều bị từ chối. 13 fixtures tổng hợp phải PASS trước mọi W5 mixture score. Không dùng outcome TEST hoặc dữ liệu ngoài SonicMaster; test không chứng minh detector validity hay replication. Falsifier: bất kỳ fixture fail → chặn score, giữ bằng chứng, sửa nguyên nhân cụ thể.
+
+H-W5-SCORING-INPUTS kết quả 2026-11-16T07:40:30.695565+00:00: PASS13/13 Kaggle fixtures; hash-bound result trong outputs/v25/jobs/w5-score-tests-r1/collected/w5-score-tests/result.json. Chỉ input acceptance; W5 measurements chưa chạy.
