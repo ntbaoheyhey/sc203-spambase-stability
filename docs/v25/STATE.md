@@ -1,4 +1,4 @@
-# SC203 v25j — IN_PROGRESS 2026-11-16T02:53:19.996998+00:00
+# SC203 v25j — IN_PROGRESS 2026-11-16T02:57:04.343125+00:00
 M1→M2→M3 rồi paper; tiếp tục làm, không bàn giao; PR #4 draft, không merge.
 SC203-only; không STOP; disk≥50GB; 5 legacy SHA nguyên; Mac chỉ metadata/AST.
 Checkpoint 6cba41fb10 đã xác minh push/session36633; không dispatcher trùng.
@@ -7,7 +7,7 @@ M02/M03/M05 KILL; không tune24dev;10reserve đóng; chưa G1/G2/G3/FREEZE.
 A62×64 {'COMPLETE': 7, 'RUNNING': 1, 'PREPARED': 5}; reservation31.186251956944446≤32; GPU dispatcher ['56605'].
 CPU dispatcher ['51061'], limit5/account; ưu tiên ears→W3→A-analysis→A-score.
 Ears full40 v2 {'PREPARED': 4, 'RUNNING': 5}; chưa adopted pair; E1pilot4 chỉ feasibility.
-Qwen schemaFAIL0/80; ASRr1 timeout121rows, r2 RUNNING; no-vocal40assets COMPLETE; W2stems RUNNING.
+Qwen schemaFAIL0/80; ASRr1 timeout121rows, r2 ERROR; no-vocal40assets COMPLETE; W2stems RUNNING.
 W3 full192+16 repeats {'RUNNING': 5, 'PREPARED': 3}; W2/W4 chờ adopted pairs/agreements.
 A-analysis 5/40joint; pilot4=O00 verified; reuse r1 superseded trước submit, r2 đủ32O01–08; chưa fANOVA.
 Registry 8357 hàng/2 CSV; importance7/7PASS trênKaggle, chưa full40jointimportance.

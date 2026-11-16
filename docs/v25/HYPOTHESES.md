@@ -155,3 +155,5 @@ Prediction: direct Kaggle transfer giữ byte count/SHA/path của toàn bộ T5
 
 # H-ASR-resume — khóa 16/11/2026 trước r2
 Prediction: r2 tái dùng đúng121measurements của r1 và đo79thiếu, final200keys/source4; scientificcontract (assets/model/device/protocol/measurementcode) nguyên. Falsifier: row/identityhash sai, duplicate, thiếukeys hoặc vượt cap7200s; không suy pilot thành adoption. Thời gian pilot thực1430–1440s/source nên full40 cần sharding trướclaunch.
+
+H-REGISTRY-PARTIAL16/11: prediction explicitASRcheckpoint import đủrowsđãhash, statuscancelednguyên, dedupe vàmismatchatomic; default vẫnrejectpartial. Bấtkỳfixturefail chặnpartialimport. Đây làbookkeepingacceptance, khôngscientificgate.

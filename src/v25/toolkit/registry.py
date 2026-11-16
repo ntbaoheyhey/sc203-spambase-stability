@@ -56,11 +56,30 @@ def encode_rows(rows, header=False):
     return stream.getvalue().encode('utf-8')
 
 
-def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000):
+def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000, allow_asr_checkpoint=False):
     manifest_path, target, root = Path(manifest_path), Path(target), Path(root)
     manifest = json.loads(manifest_path.read_text())
+    checkpoint_items=None
     if manifest['status'] != 'COMPLETE':
-        raise ValueError('Import only COMPLETE jobs; retain failures in manifest')
+        if not allow_asr_checkpoint:
+            raise ValueError('Import only COMPLETE jobs; retain failures in manifest')
+        if (manifest['status']!='CANCEL_ACKNOWLEDGED' or manifest.get('code')!='EINT'
+                or manifest.get('failure_class')!='runtime_forecast'):
+            raise ValueError('ASR checkpoint requires an acknowledged runtime cap')
+        evidence=[e for e in manifest['outputs'] if e['path'].endswith('/intelligibility/records.jsonl')]
+        if len(evidence)!=1:raise ValueError('ASR checkpoint records missing')
+        path=root/evidence[0]['path']
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=evidence[0]['sha256']:
+            raise ValueError('ASR checkpoint hash mismatch')
+        records=[json.loads(line) for line in path.read_text().splitlines()]
+        checkpoint_items=set()
+        for row in records:
+            if row['source_id'] not in manifest['source_ids'] or row['substrate'] not in ['C','Cv'] or row['view']!='whole':
+                raise ValueError('ASR checkpoint identity mismatch')
+            identity=f"{row['source_id']}:{row['substrate']}:{row['case']}:{row['injection_code']}:{row['level']}:{int(row['swapped'])}"
+            if identity in checkpoint_items:raise ValueError('Duplicate ASR checkpoint measurement')
+            checkpoint_items.add(identity)
+        if not checkpoint_items:raise ValueError('Empty ASR checkpoint')
     entries = [e for e in manifest['outputs'] if Path(e['path']).name == 'RUN_REGISTRY.csv']
     if not entries:
         raise ValueError('No verified per-run CSV in manifest')
@@ -77,6 +96,10 @@ def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000):
                 if previous is not None and previous != row:
                     raise ValueError('Conflicting run_id in job output')
                 incoming[row['run_id']] = row
+    if checkpoint_items is not None:
+        actual=[json.loads(row['other_params_json'])['item_id'] for row in incoming.values()]
+        if len(actual)!=len(set(actual)) or set(actual)!=checkpoint_items:
+            raise ValueError('ASR checkpoint registry coverage mismatch')
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open('a+', newline='') as stream:
         fcntl.flock(stream, fcntl.LOCK_EX)
@@ -123,7 +146,8 @@ def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000):
             total_rows=len(existing)+len(new),max_file_bytes=max_bytes),indent=2)+'\n')
         os.replace(temporary,receipt)
     return dict(imported=len(new), already_present=len(incoming)-len(new),
-                total=len(existing)+len(new), manifest=str(manifest_path))
+                total=len(existing)+len(new), manifest=str(manifest_path),
+                partial_checkpoint=checkpoint_items is not None,job_status=manifest['status'])
 
 
 def main():
@@ -131,9 +155,10 @@ def main():
     parser.add_argument('manifest', nargs='+')
     parser.add_argument('--registry', default='outputs/v25/RUN_REGISTRY.csv')
     parser.add_argument('--root', default='.')
+    parser.add_argument('--allow-asr-checkpoint',action='store_true')
     args = parser.parse_args()
     for path in args.manifest:
-        print(json.dumps(import_manifest(path, args.registry, args.root)))
+        print(json.dumps(import_manifest(path, args.registry, args.root,allow_asr_checkpoint=args.allow_asr_checkpoint)))
 
 
 if __name__ == '__main__':

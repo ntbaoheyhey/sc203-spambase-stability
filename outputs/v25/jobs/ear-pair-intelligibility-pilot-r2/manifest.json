@@ -36,13 +36,24 @@
     "asr-resume-fixture.json": "2d95266c164b0d3e92e12858ed3180f1c1ae71b7b9063429ea6e390180ec7d1e"
   },
   "script_sha256": "c3569bd5f231f73e17a3ab2186c2f43ae99c58f827621f6761429a4e93610213",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r2/collected/asr-tests.log",
+      "bytes": 1496,
+      "sha256": "3d62563d96b3cc8b51055e29aaf0d90771c5311b49cbd9e3f7c6b491378dbc31"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r2/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
   "start_utc": "2026-11-16T02:50:32.118562+00:00",
-  "end_utc": null,
+  "end_utc": "2026-11-16T02:55:53.184280+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "RUNNING",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "CHECKPOINT_ENCODING: read_text normalized CSV CRLF before hashing; six preflight tests ran, five passed; no ASR model calls",
   "timeout_s": 7200,
   "attempt": 2,
   "created_utc": "2026-11-16T02:45:44.021304+00:00",
@@ -89,5 +100,22 @@
   "version": 1,
   "kernel_id": 145308884,
   "private_verified": true,
-  "last_checked_utc": "2026-11-16T02:52:43.475903+00:00"
+  "last_checked_utc": "2026-11-16T02:55:50.832981+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-16T02:55:50.833424+00:00",
+    "used_hours": 24.211143268055555,
+    "reserved_hours": 0.0,
+    "available_hours": 5.788856731944445
+  },
+  "account_quota_used_delta_hours": 0.11045409722222033,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-intelligibility-pilot-r2",
+    "bytes": 2106,
+    "sha256": "49440d834362f57972d13740c5c023d98b2b68e2367681b96bf2bd5812405afa",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "failure_class": "code",
+  "code_failure_attempts": 2
 }
