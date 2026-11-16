@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 from prepare_ear_pair import resolve_job
+from ear_adoption import review_ear
 
 
 def verified(folder,relative):
@@ -47,11 +48,12 @@ def main():
             validation,vpath=verified(folder,root+'/validation.json');result,rpath=verified(folder,root+'/result.json')
             assert result.get('cohort_kind','vocal')==domain
             evidence.append(dict(job=job,domain=domain,validation_path=str(vpath),result_path=str(rpath),manifest=str(folder/'manifest.json')))
-            if result.get('pair_eligible') and 'pilot' not in job:
+            reviewed={ear:review_ear(v,code) for ear,v in validation.items()}
+            if result.get('pair_eligible') and 'pilot' not in job and all(reviewed[n]['accepted'] for n in names):
                 assert result['n_sources']==40 and result['official_split']=='train' and code!='E7'
                 pairs_by_domain[domain].append(code)
             for ear,v in validation.items():
-                accepted=code in v['accepted_codes'] and v['phase']=='validation'
+                accepted=reviewed[ear]['accepted']
                 medium=[r for r in v['rows'] if r['level']==1]
                 complete=(v['phase']=='validation' and len(medium)==2 and
                     v['calibration'][code]['complete'] and
@@ -61,12 +63,12 @@ def main():
                 for row in v['rows']:
                     if row['level']!=1:continue
                     ci=row['ci95'];auc=number(row['auc'])+(' ['+', '.join(number(x) for x in ci)+']' if ci else '')
-                    suffix='; '.join(row.get('gate_reasons',[])) or 'TRAIN gate PASS; chưa W2 agreement'
+                    suffix='; '.join(reviewed[ear]['reasons']) or 'TRAIN gate PASS; chưa W2 agreement'
                     lines.append('| '+' | '.join([domain,code,ear+' v2',row['substrate'],str(row['n_pairs']),auc,
                         number(row['order_swap_consistency']),number(row['identical_false_alarm_rate']),
                         number(row['harmless_false_alarm_rate']),verdict+' — '+suffix])+' |')
                     assert row['code']==code and row['ear']==ear
-                    details.append(dict(row,job=job,domain=domain))
+                    details.append(dict(row,job=job,domain=domain,v25k_review=reviewed[ear]))
                 confusion.extend(dict(ear=ear,target_code=code,job=job,domain=domain,**r) for r in v.get('cross_artifact_confusion',[]))
         else:
             for ear in names:
@@ -82,12 +84,12 @@ def main():
         '**Cặp đủ điều kiện chuyển W2 trên vocal-source domain:** '+(', '.join(pairs) or 'chưa có.'),
         '**Cặp đủ điều kiện chuyển W2 trên no-vocal:** '+(', '.join(sorted(pairs_by_domain['no_vocal'])) or 'chưa có.'),
         'Không suy cohort vocal sang no-vocal. E1 không áp dụng cho no-vocal; E7 không ghép mono ViSQOL thành pair spatial.', '',
-        'E2m full: giữ280pilot records;36nguồn còn lại theo6shards. Trạng thái hiện hành: '+str(dict(muted_states))+
-        '. Chỉ aggregate40 đã COMPLETE và hash-verified mới xét adoption; không gộp AUC/threshold theo shard.', '',
-        'Qwen pilot COMPLETE80calls/4sources,0validJSON: schemaFAIL; không full/retry prompt. Evidence: `machine-listener-pilot-r1/collected/machine-listener/`.',
-        'ASR pilot200keys đã hoàn tất; correctedEOS analysis riêng có4/4fixturesPASS,164/200CERvalid và36capped. Recipe hiện hành chưa đủfeasibility/full40, khôngtăngcap/thaynguồn đểcứu. Originalrecords/validation giữnguyên; bảng dùng correctedanalysis đãhash.',
-        'Gate giữ nguyên AUCmedium≥.85,swap≥.90,selfFA≤.10,≥40paired cảC/Cv và đủcontrols. Pilot không adopted. Hit@10%FPR/confusion giữ đầy đủ trong JSON bảng chi tiết.',
-        'W2 áp ngưỡng C-harmless95% đã khóa; agreement khác family κ≥.40 hoặcSpearman≥.50. Cv-only presence chỉgáncodec khi hai adoptedears cùngđồngý; còn lạiNA.',
+        'E2m full: giữ 280 pilot records; 36 nguồn còn lại theo 6 shards. Trạng thái hiện hành: '+str(dict(muted_states))+
+        '. Chỉ aggregate đủ 40 nguồn đã COMPLETE và kiểm hash mới xét adoption; không gộp AUC/ngưỡng theo shard.', '',
+        'Qwen pilot COMPLETE: 80 calls/4 sources, 0 JSON hợp lệ; không chạy full hoặc sửa prompt. Evidence: `machine-listener-pilot-r1/collected/machine-listener/`.',
+        'ASR pilot có 200 keys; corrected EOS analysis có 4/4 fixtures PASS, 164/200 CER hợp lệ và 36 capped. Chưa đủ feasibility/full40; không tăng cap hoặc thay nguồn. Giữ raw records/validation.',
+        'Gate v25k: AUC medium ≥ 0,85; swap ≥ 0,90; identical và harmless FA ≤ 10%, ít nhất 40 paired sources trên cả C/Cv và đủ controls. Worker verdict gốc được giữ; review adoption kiểm thêm điều kiện harmless đã nêu trong v25k. Không đổi ngưỡng hoặc phép đo.',
+        'W2 dùng ngưỡng percentile 95 của C harmless đã khóa; agreement khác family κ ≥ 0,40 hoặc Spearman ≥ 0,50. Cv-only presence chỉ gán codec khi hai tai adopted cùng đồng ý; còn lại NA.',
         'Nguồn: `MACHINE_LISTENING_PROTOCOL_v2.md`, `learn/EARS_V2.md`; per-job hashes trong manifest. Bảng chi tiết: `outputs/v25/ear_validation_table.json`.', '']
     path.write_text('\n'.join(lines))
     Path('outputs/v25/ear_validation_table.json').write_text(json.dumps(dict(updated_utc=stamp,

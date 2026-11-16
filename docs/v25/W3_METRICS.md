@@ -1,6 +1,6 @@
 # Metric trên panel 192 — kết quả đã kiểm
 
-Đã thu aggregate r2 ngày 16/11/2026 17:14 VN. 192 nguồn TEST dùng mô tả; không fit ngưỡng, chọn cấu hình hoặc phương pháp. 16 repeats bị loại khỏi thống kê; 80 arm repeats và 2.960 giá trị so sánh đều giống hệt.
+Đã thu aggregate r2 ngày 16/11/2026 17:18 VN. 192 nguồn TEST dùng mô tả; không fit ngưỡng, chọn cấu hình hoặc phương pháp. 16 repeats bị loại khỏi thống kê; 80 arm repeats và 2.960 giá trị so sánh đều giống hệt.
 
 | Metric | Đầu vào | VAE-only | Clean qua VAE | SonicMaster |
 |---|---|---|---|---|

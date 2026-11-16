@@ -11,6 +11,7 @@ import subprocess
 import zlib
 from prepare_t0 import unpack
 from prepare_ear_pair import verified,sha
+from ear_adoption import review_ear
 
 
 def main():
@@ -30,7 +31,12 @@ def main():
     validation,_,ears=verified(parent_name,'ear-pair/validation.json')
     assert vr['n_sources']==40 and vr['official_split']=='train' and not vr['fresh_test_accessed']
     assert vr.get('cohort_kind','vocal')==args.domain
-    assert any(args.code in e['accepted_codes'] and e['phase']=='validation' for e in ears.values())
+    freeze_path=Path('outputs/v25/provenance/m1_freeze.json')
+    freeze=json.loads(freeze_path.read_text())
+    assert freeze['milestone']=='M1' and freeze['frozen'] is True
+    assert args.code in freeze['adopted_pairs_by_domain'][args.domain]
+    assert vr['pair_eligible'] and args.code!='E7'
+    assert all(review_ear(ears[n],args.code)['accepted'] for n in ['primary_DSP','ViSQOL_shared_headroom'])
     prior=unpack(Path('outputs/v25/jobs/t0-score-r2/run.py'))
     scorer=unpack(Path('outputs/v25/jobs/w3-score-p0-r1/run.py'))
     files={n:prior['files'][n] for n in ['offline_bootstrap_worker.py','kaggle_runtime.py','wheels-expected.json']}
@@ -56,7 +62,7 @@ def main():
     entries=[dict(item_id=r['sample_id']) for r in selected]
     entries.extend(dict(item_id=r['sample_id'],repeat_id=r['repeat_id']) for r in repeats if r['sample_id'] in ids)
     owner='aajayagh';job=f'w2-score-{args.code.lower()}-{args.domain.replace("_","")}-p{args.part}-r1'
-    ref=owner+'/sc203-v25-'+job;inputs=[test,result,validation,w1,sample_path,repeat_path]
+    ref=owner+'/sc203-v25-'+job;inputs=[test,result,validation,w1,sample_path,repeat_path,freeze_path]
     spec=dict(job=job,account=owner,kernel_ref=ref,code=args.code,
               code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
               entries=entries,sample=sample,w1_sha256=sha(w1),sample_sha256=sha(sample_path),repeats_sha256=sha(repeat_path),

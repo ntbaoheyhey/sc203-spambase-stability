@@ -1,5 +1,8 @@
 # Điểm dừng v25
 
+## 16/11/2026 17:18 VN — CPU dispatcher đã phục hồi
+PID 78497 chạy đúng worktree, watch 48 giờ, không có dispatcher thứ hai. Đã gửi a-sweep-p10-aajayagh-score-p15-r1 sau exact-ref status + profile absence, version 1, private verified; không hủy job. Receipt: outputs/v25/provenance/mentor_cpu_dispatch_restart_v25k.json. Queue giữ thứ tự OFAT hiện hành; không thêm cách sắp xếp.
+
 ## 16/11/2026 17:14 VN — status 403 cho ref chưa tạo; remedy đã kiểm
 Status API trả HTTP 403 cho 66 gói PREPARED. Không coi 403 đơn lẻ là vắng mặt: đã phân trang hết profile SC203 của đúng owner và kiểm ref không có. Guard mới đọc status trước mọi save; chỉ cho tạo khi có bằng chứng vắng trong profile đã xác thực, còn ref hiện hữu thì poll/collect, không gửi version mới. Kiểm trực tiếp một RUNNING, một COMPLETE và một ref vắng: 3/3 PASS, không submit. Dispatcher 42642 dừng an toàn ở guard cũ trước save; khởi động lại duy nhất sau commit. Không hủy job, không thay evaluator hoặc package khoa học.
 

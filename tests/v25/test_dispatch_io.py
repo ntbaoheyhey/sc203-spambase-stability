@@ -4,10 +4,41 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 from requests.exceptions import ConnectionError,Timeout,HTTPError
-from dispatch_io import read_json,read_status,write_json
+from dispatch_io import read_json,read_status,write_json,exact_ref_before_submit
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_existing_exact_ref_never_treated_as_absent(self):
+        for state in ['QUEUED','RUNNING','COMPLETE','ERROR']:
+            with patch('dispatch_io.read_status',return_value=state),patch('dispatch_io.owned_sc203_refs') as listing:
+                self.assertEqual(exact_ref_before_submit('aajayagh','aajayagh/sc203-fixture')[0],state)
+                listing.assert_not_called()
+
+    def test_403_alone_is_not_absence(self):
+        error=HTTPError(response=SimpleNamespace(status_code=403))
+        with patch('dispatch_io.read_status',side_effect=error),patch('dispatch_io.owned_sc203_refs',side_effect=RuntimeError('listing denied')):
+            with self.assertRaises(RuntimeError):exact_ref_before_submit('aajayagh','aajayagh/sc203-fixture')
+
+    def test_absence_requires_authenticated_profile(self):
+        for code in [403,404]:
+            error=HTTPError(response=SimpleNamespace(status_code=code))
+            with patch('dispatch_io.read_status',side_effect=error),patch('dispatch_io.owned_sc203_refs',return_value=({'aajayagh/sc203-existing'},{'fully_paginated':True})):
+                state,proof=exact_ref_before_submit('aajayagh','aajayagh/sc203-fixture')
+                self.assertIsNone(state)
+                self.assertEqual(proof['status_http'],code)
+                self.assertTrue(proof['profile']['fully_paginated'])
+
+    def test_existing_ref_with_denied_status_is_blocked(self):
+        error=HTTPError(response=SimpleNamespace(status_code=403))
+        with patch('dispatch_io.read_status',side_effect=error),patch('dispatch_io.owned_sc203_refs',return_value=({'aajayagh/sc203-fixture'},{})):
+            with self.assertRaises(RuntimeError):exact_ref_before_submit('aajayagh','aajayagh/sc203-fixture')
+
+    def test_platform_error_does_not_fall_through_to_absence(self):
+        error=HTTPError(response=SimpleNamespace(status_code=500))
+        with patch('dispatch_io.read_status',side_effect=error),patch('dispatch_io.owned_sc203_refs') as listing:
+            with self.assertRaises(RuntimeError):exact_ref_before_submit('aajayagh','aajayagh/sc203-fixture')
+            listing.assert_not_called()
+
     def call(self,sequence):
         calls=[];delays=[];seq=iter(sequence)
         class API:
