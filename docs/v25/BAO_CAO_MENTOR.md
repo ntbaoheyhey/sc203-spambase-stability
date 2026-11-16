@@ -169,6 +169,8 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 Gate v25k: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90; identical và harmless false alarms ≤ 10%, trên cả C và Cv. Ngưỡng học từ TRAIN; miền vocal không tự suy sang no-vocal. Raw worker verdict được giữ; review adoption kiểm đầy đủ gate trước khi nhận. Sau freeze, chỉ pair đã chấp nhận mới tạo presence; single-family hoặc miền chưa kiểm có present = NA.
 
+**Giới hạn của phép đối chiếu metric:** nếu ViSQOL được chấp nhận làm tai thứ hai, nó đồng thời tham gia định nghĩa nhãn và bảng metric theo nhóm. Khi đó, liên hệ giữa nhãn với ViSQOL không phải bằng chứng độc lập về tính đúng của nhãn; các metric còn lại cũng chỉ được báo mô tả.
+
 | Ký hiệu trong tài liệu kỹ thuật | Ý nghĩa |
 |---|---|
 | C / X | Bản sạch tham chiếu / đầu vào suy giảm |

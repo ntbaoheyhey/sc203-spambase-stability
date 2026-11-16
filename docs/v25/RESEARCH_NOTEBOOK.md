@@ -1,5 +1,11 @@
 # Sổ tay nghiên cứu SonicMaster — phiên v25i
 
+## 16/11/2026 19:53 VN — seed batch và giới hạn metric theo nhãn
+
+Đã kiểm metadata: seed 0–4 tương ứng O00/O09/O10/O11/O12, tổng 320 định danh trên cùng 64 nguồn, từ 10 shard không trùng. Tám shard COMPLETE; p20/p21 còn RUNNING. Gói seed sẽ dùng private score metadata từ hai owner; không chuyển audio hoặc chấm lại. Chưa tính seed floor.
+
+Đọc `scripts/v25/w4_worker.py` và `w2_w4_stats.py`: nếu ViSQOL là một tai tạo nhãn, bảng ViSQOL theo nhóm có chung phép đo với định nghĩa nhóm. Quyết định: ghi rõ giới hạn phụ thuộc này trong R1 trước khi có nhãn; không gọi liên hệ đó là bằng chứng độc lập. Đây là giới hạn của thiết kế đã khóa, không đổi tai, ngưỡng hoặc rule chọn nhóm.
+
 ## 16/11 05:36UTC — DNS transport và W5 domain preparation
 
 - Đãkiểmno-vocalr2ERROR: NameResolutionError/gaierror trướcfile0 trong3retries, rawlogđãhash/collect. Internet/private=true; cùnghosttừngthànhcôngởbasic-tnphamr2. ChưabiếtnguyênnhânhạtầngDNS, khôngghiKagglechặnhost nhưfact. Fallbackvalidationtrênlquangassetgốc khiCPUslotvàpairgateđủ.
