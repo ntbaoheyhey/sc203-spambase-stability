@@ -1,11 +1,11 @@
 # Đối chiếu D-0 — v25
 
-## Hiện hành v25k — 17/11/2026 01:16 VN
+## Hiện hành v25k — 17/11/2026 01:18 VN
 
 | Mục | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|
 | S1–S3 | DONE | STOP vắng; năm SHA legacy nguyên; pull ff-only đã cập nhật; PDF/source đúng SHA, 6/13 trang; dispatcher 28295 duy nhất |
-| M1 | IN PROGRESS | E1–E9 origin terminal đã thu; continuation {'PREPARED': 26, 'RUNNING': 28, 'COMPLETE': 5}; chưa union đủ. E2m full40 thiếu cặp độc lập; acceptance resume/union/resolver/routing 18/18, 10/10, 9/9, 13/13 PASS |
+| M1 | IN PROGRESS | E1–E9 origin terminal đã thu; continuation {'PREPARED': 25, 'RUNNING': 29, 'COMPLETE': 5}; chưa union đủ. E2m full40 thiếu cặp độc lập; acceptance resume/union/resolver/routing 18/18, 10/10, 9/9, 13/13 PASS |
 | A | IN PROGRESS | Inference/runtime 62 × 64 COMPLETE; 28 cấu hình đã phân tích, gồm 8 joint; seed 0–4 đủ. Score {'COMPLETE': 44, 'PREPARED': 39, 'RUNNING': 5}; đủ score/chưa phân tích: J05 |
 | W3 | DONE | 192 nguồn / 16 repeats; 2.960 giá trị lặp giống hệt; FAD pinned reference |
 | M2/M3 | IN PROGRESS | Chưa pair hoặc M1 freeze; present = NA; PDF nháp 6/13 trang, đã xem trang 6/8; registry 34,757 hàng / 7 CSV |

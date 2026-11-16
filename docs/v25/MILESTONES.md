@@ -1,10 +1,10 @@
 # Mốc v25j — giờ Việt Nam (UTC+7)
 
-Cập nhật 17/11/2026 01:16 VN. Trạng thái tiến độ không thay thế cổng khoa học.
+Cập nhật 17/11/2026 01:18 VN. Trạng thái tiến độ không thay thế cổng khoa học.
 | Mốc / gate | Hạn VN | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|---|
 | 4.0 đối chiếu | 16/11 | DONE | v25k: 118 refs đối chiếu; PREPARED vắng trong profile đã phân trang; 15 checkpoint code đã kiểm; receipt reconcile_v25k.json |
-| M1 ears | 17/11 23:59 | AT RISK | Origins E1–E9 terminal, continuation {'PREPARED': 26, 'RUNNING': 28, 'COMPLETE': 5}; E4 p0 đã phục hồi version 1 riêng tư, chưa full40 aggregate |
+| M1 ears | 17/11 23:59 | AT RISK | Origins E1–E9 terminal, continuation {'PREPARED': 25, 'RUNNING': 29, 'COMPLETE': 5}; E4 p0 đã phục hồi version 1 riêng tư, chưa full40 aggregate |
 | W3 full192 +16 repeats | 19/11 23:59 | DONE | aggregate r2 COMPLETE, 192 nguồn, 80 arm repeats / 2.960 values identical; pinned-reference FAD, hash và registry đã kiểm |
 | W2 presence + attribution | 19/11 23:59 | AT RISK | Chờ adopted pairs và ngưỡng TRAIN; không dùng test để fit |
 | M2 taxonomy | 19/11 23:59 | AT RISK | Chưa nhóm xác nhận; fallback ít hơn 3 nếu không đủ gate |
@@ -21,4 +21,4 @@ Cập nhật 17/11/2026 01:16 VN. Trạng thái tiến độ không thay thế c
 Fallback M1/M2 giữ nguyên gate AUC/swap/FA; single-family hiện diện=NA. M3 giao đúng hạn với gaps.
 
 
-Giả định dự báo CPU tại 17/11/2026 01:16 VN: aajayagh: 17/11 12:30 VN; lquangnhtt: 18/11 04:50 VN. Bao gồm E1/E2 12 giờ/shard và scores 1,9 giờ/shard; chưa cộng độ trễ API tương lai.
+Giả định dự báo CPU tại 17/11/2026 01:18 VN: aajayagh: 17/11 12:30 VN; lquangnhtt: 18/11 04:50 VN. Bao gồm E1/E2 12 giờ/shard và scores 1,9 giờ/shard; chưa cộng độ trễ API tương lai.
