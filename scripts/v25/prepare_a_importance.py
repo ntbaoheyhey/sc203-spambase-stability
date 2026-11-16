@@ -68,8 +68,11 @@ def main():
         assert r['official_split']=='train' and r['cohort_sha256']==sha(cohort_path) and r['matrix_sha256']==sha(matrix_path)
         assert sha(path.parent/'run.py')==m['script_sha256']
         analysis_pins=unpack(path.parent/'run.py')['spec']['score_pins']
-        assert {(p['result_sha256'],p['table_sha256']) for p in analysis_pins}=={
-            (p['result_sha256'],p['table_sha256']) for p in r['score_inputs']}
+        # Earlier completed analysis did not repeat the pins in result.json;
+        # its hash-verified original package remains the input binding.
+        if 'score_inputs' in r:
+            assert {(p['result_sha256'],p['table_sha256']) for p in analysis_pins}=={
+                (p['result_sha256'],p['table_sha256']) for p in r['score_inputs']}
         for cid in set(r['complete_configs'])&expected:
             contributing=[p for p in analysis_pins if any(e['config_id']==cid for e in p['entries'])]
             assert contributing and all((p['result_sha256'],p['table_sha256']) in score_hashes

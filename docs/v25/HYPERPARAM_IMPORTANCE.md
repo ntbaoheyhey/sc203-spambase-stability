@@ -37,6 +37,8 @@ Khóa full importance: giữ các mức categorical trong matrix; 40 cấu hình
 
 Mốc chốt R1: 19/11/2026 lúc 18:00 VN. Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 joint trước mốc này. Kết quả đến muộn thuộc phụ lục bổ sung có ngày; không sửa âm thầm bản đã chốt. Phương pháp và nguồn: `docs/v25/learn/{A,A_FINAL}.md`; giả thuyết: `docs/v25/HYPOTHESES.md`. Giả định chưa kiểm: surrogate dự đoán đủ tốt và các yếu tố tạo hiệu ứng vượt dao động giữa seed.
 
+Đã kiểm guard cutoff trên Kaggle: dispatch-io-tests-r3 PASS 30/30, gồm 10 fixtures mới về thời hạn/coverage; 0 audio calls và 0 model calls, 1,548988415 giây toàn job. Gói importance yêu cầu 2.560 định danh đã chấm và thu/hash trước cutoff, kèm timestamp có múi giờ và hash result/table. Thời điểm analysis không thay thế bằng chứng scoring. Đây là kiểm điều kiện chạy, chưa phải kết quả fANOVA/PED-ANOVA.
+
 ## Runtime inference — mô tả từ metadata đã khóa
 Primary là raw `record.wall_s`, gồm lazy VAE load nếu có; preload ngoài loop, đọc input, export và queue không nằm trong primary. Mean/median và CI source-bootstrap có điều kiện trên các phiên đã chạy, không đo biến thiên giữa nhiều phiên hoặc chứng minh speedup nhân quả. Không bỏ cold rows, không gọi latency là session throughput. Learn: `docs/v25/learn/A_RUNTIME.md`.
 

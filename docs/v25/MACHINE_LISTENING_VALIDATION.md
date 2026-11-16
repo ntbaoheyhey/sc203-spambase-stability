@@ -1,6 +1,6 @@
 # Validation machine-listening — bảng hiện hành
 
-Cập nhật 2026-11-16T11:01:07.308766+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
+Cập nhật 2026-11-16T11:13:31.533588+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
 
 | Domain | Code | Ear / version | Substrate | n paired | AUC medium [CI95] | Swap | Self FA | Harmless FA | Verdict / thiếu |
 |---|---|---|---|---:|---|---:|---:|---:|---|
@@ -92,7 +92,7 @@ Cập nhật 2026-11-16T11:01:07.308766+00:00. Đã kiểm từ manifest/hash; k
 **Cặp đủ điều kiện chuyển W2 trên no-vocal:** chưa có.
 Không suy cohort vocal sang no-vocal. E1 không áp dụng cho no-vocal; E7 không ghép mono ViSQOL thành pair spatial.
 
-E2m full: giữ 280 pilot records; 36 nguồn còn lại theo 6 shards. Trạng thái hiện hành: {'RUNNING': 5, 'COMPLETE': 1}. Chỉ aggregate đủ 40 nguồn đã COMPLETE và kiểm hash mới xét adoption; không gộp AUC/ngưỡng theo shard.
+E2m full: giữ 280 pilot records; 36 nguồn còn lại theo 6 shards. Trạng thái hiện hành: {'RUNNING': 4, 'COMPLETE': 2}. Chỉ aggregate đủ 40 nguồn đã COMPLETE và kiểm hash mới xét adoption; không gộp AUC/ngưỡng theo shard.
 
 Qwen pilot COMPLETE: 80 calls/4 sources, 0 JSON hợp lệ; không chạy full hoặc sửa prompt. Evidence: `machine-listener-pilot-r1/collected/machine-listener/`.
 ASR pilot có 200 keys; corrected EOS analysis có 4/4 fixtures PASS, 164/200 CER hợp lệ và 36 capped. Chưa đủ feasibility/full40; không tăng cap hoặc thay nguồn. Giữ raw records/validation.

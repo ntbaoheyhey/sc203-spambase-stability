@@ -1,10 +1,10 @@
 # Mốc v25j — giờ Việt Nam (UTC+7)
 
-Cập nhật 16/11/2026 18:00 VN. Trạng thái tiến độ không thay thế cổng khoa học.
+Cập nhật 16/11/2026 18:14 VN. Trạng thái tiến độ không thay thế cổng khoa học.
 | Mốc / gate | Hạn VN | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|---|
 | 4.0 đối chiếu | 16/11 | DONE | v25k: 118 refs đối chiếu; PREPARED vắng trong profile đã phân trang; 15 checkpoint code đã kiểm; receipt reconcile_v25k.json |
-| M1 ears | 17/11 23:59 | AT RISK | full40 {'RUNNING': 9}; ASRr3 COMPLETE; E2m pilot COMPLETE; no-vocal assets COMPLETE |
+| M1 ears | 17/11 23:59 | AT RISK | full40 {'RUNNING': 9}; E2m shards {'RUNNING': 4, 'COMPLETE': 2}; chưa có cặp qua đầy đủ gate |
 | W3 full192 +16 repeats | 19/11 23:59 | DONE | aggregate r2 COMPLETE, 192 nguồn, 80 arm repeats / 2.960 values identical; pinned-reference FAD, hash và registry đã kiểm |
 | W2 presence + attribution | 19/11 23:59 | AT RISK | Chờ adopted pairs và ngưỡng TRAIN; không dùng test để fit |
 | M2 taxonomy | 19/11 23:59 | AT RISK | Chưa nhóm xác nhận; fallback ít hơn 3 nếu không đủ gate |
@@ -20,11 +20,5 @@ Cập nhật 16/11/2026 18:00 VN. Trạng thái tiến độ không thay thế c
 
 Fallback M1/M2 giữ nguyên gate AUC/swap/FA; single-family hiện diện=NA. M3 giao đúng hạn với gaps.
 
-
-
-
-
-
-
-Giả định dự báo CPU tại 16/11/2026 18:00 VN: aajayagh: 51 shard, 5 slots sau 16/11 18:00, dự kiến xong 17/11 14:54 VN; lquangnhtt: 15 shard, 5 slots sau 16/11 21:42, dự kiến xong 17/11 03:24 VN. 1,9 giờ/wave; chưa cần GPU-session lever.
+Giả định dự báo CPU tại 16/11/2026 18:14 VN: aajayagh: 51 shard, 5 slots sau 16/11 18:14, dự kiến xong 17/11 15:08 VN; lquangnhtt: 15 shard, 5 slots sau 16/11 21:42, dự kiến xong 17/11 03:24 VN. 1,9 giờ/wave; chưa cần GPU-session lever.
 Dispatcher v25k: 78497 đang chạy duy nhất.
