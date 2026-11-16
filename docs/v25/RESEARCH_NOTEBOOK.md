@@ -270,3 +270,9 @@ Bản PDF mới có 6 trang chính và 7 trang phụ lục, không replacement c
 
 ## 2026-11-16T08:10:31.705317+00:00 — vì sao không nới tolerance FAD
 Probe trên Kaggle xác nhận sai lệch thin-SVD/reference ở toàn panel và một strata có giọng hát; max 4,6972e-6 vượt gate. Đây là khác biệt giữa cách xử lý eigenvalues gần không, không phải chất lượng audio. Pinned reference nguyên SHA mất khoảng 2,33 giờ cho FAD full theo forecast, 3,50 giờ gồm 50% reserve. Chọn dùng trực tiếp evaluator đã khóa cho mọi point/bootstrap; không sửa cutoff, không dùng outcome TEST để chọn method. Bộ guard quota mới PASS 8/8 và vẫn chặn duplicate/partial rerender.
+
+## 2026-11-16T08:15:26.536490+00:00 — đối chiếu nguồn cho phần hạn chế R1
+Mở lại [SonicMaster v5 §6/A.10](https://arxiv.org/html/2508.03448v5#A10): tác giả xem latent bottleneck là giả thuyết cần kiểm thêm, nêu giọng robot, mất độ rõ lời và nhạc cụ; không chuyển nhận định đó thành tỷ lệ lỗi của panel. Tìm nguồn OpenReview công khai được lập chỉ mục theo forum ID không có kết quả; giữ mục đọc review là chưa hoàn tất, không vượt bước xác minh. Không mở candidate hoặc pilot mới.
+
+## 2026-11-16T08:30:00+00:00 — tiếp tục FOCUS và sửa ranh giới phụ lục
+Đã kiểm HEAD khớp remote, không STOP, đĩa còn trên 50 GB, năm SHA legacy giữ nguyên; chỉ có một dispatcher CPU, không có ref hoạt động trùng. Chín phép kiểm tai máy, sáu shard E2m và tổng hợp W3 bằng FAD gốc vẫn RUNNING. Coverage Phase A chưa có cấu hình mới đủ 64 nguồn; không suy tiến độ thành kết quả. Sửa lỗi đóng gói PDF: chỉ nguyên dòng tiêu đề phụ lục mở ranh giới, nên câu trích phụ lục A.10 của bài gốc không làm bộ đếm thất bại. Bản mới 6 trang chính + 7 trang phụ lục, không ký tự thay thế; đã xem trang 5–7, bảng và dấu tiếng Việt rõ. Receipt gắn SHA `96621147d6019e0e1d1b523093a1cd1a8a9ae1b6a27b6434b2074abca5ad2cc2`. Đây vẫn là bản nháp, chưa giao R1.

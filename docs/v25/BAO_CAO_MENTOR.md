@@ -84,7 +84,7 @@ Không có phiên bản wrapper chính thức tương ứng cho toàn bộ panel
 
 # 4. Bốn metric và SonicMaster so với chỉ mã hóa–giải mã
 
-**Trả lời:** chấm điểm đã hoàn tất ở cả tám shard; lần tổng hợp đầu dừng vì phép tính FAD tăng tốc không khớp evaluator đã khóa. Đang kiểm cách chạy trực tiếp evaluator gốc; chưa có bảng tổng hợp đầy đủ để điền số. Bảng theo nhóm lỗi còn cần các nhóm được xác nhận sau kiểm chứng.
+**Trả lời:** đã chấm điểm xong cả tám phần của bộ mẫu. Lần tổng hợp đầu dừng vì phép tính FAD tăng tốc không khớp bộ đánh giá đã khóa. Bản tổng hợp dùng trực tiếp công thức gốc đang chạy; chưa có bảng kết quả đầy đủ. Bảng theo nhóm lỗi còn cần các nhóm được xác nhận sau kiểm chứng.
 
 | Metric | Ý nghĩa và chiều tốt hơn | SonicMaster | Chỉ mã hóa–giải mã |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Không có phiên bản wrapper chính thức tương ứng cho toàn bộ panel
 
 *Đây là bảng metric toàn panel đang chờ số; chưa phải bảng metric của nhóm lỗi.*
 
-**Đã kiểm:** cả hai phía dùng cùng bộ đánh giá CPU, số học FP32 và cùng đoạn audio hợp lệ. Các shard xác nhận điểm chấm lặp giống nhau; bước tổng hợp còn phải kiểm lại toàn bộ 16 nguồn lặp. Không cộng các lần lặp vào 192 nguồn.
+**Đã kiểm:** cả hai phía dùng cùng bộ đánh giá CPU, số học FP32 và cùng đoạn audio hợp lệ. Bước tổng hợp đã kiểm 16 nguồn lặp, với 2.960 phép đối chiếu cho kết quả giống nhau. Không cộng các lần lặp vào 192 nguồn.
 
 Bản cuối sẽ báo số nguồn hợp lệ, ước lượng và khoảng tin cậy 95%; chênh lệch SonicMaster trừ bản chỉ mã hóa–giải mã được tính theo cặp cùng nguồn. ViSQOL là phép đo bổ sung trong phụ lục, không thay thế một bộ phát hiện lỗi đặc hiệu.
 
@@ -117,7 +117,7 @@ Bản cuối sẽ báo số nguồn hợp lệ, ước lượng và khoảng tin
 | Phản biện về phạm vi, dữ liệu tổng hợp và tính mới | Thông tin do reviewer của nhóm bàn giao | Chưa xác minh trực tiếp toàn bộ nội dung OpenReview |
 | Đánh giá bằng người nghe | Chưa thực hiện | Là công việc tương lai của nhóm, không phải bằng chứng hiện tại |
 
-**Nguồn đã đọc:** [SonicMaster, bản v5, phần hạn chế và phụ lục A.10](https://arxiv.org/html/2508.03448v5#A10). [Trang thảo luận OpenReview](https://openreview.net/forum?id=T0HjpdCPxU) còn yêu cầu xác minh khi đối soát ngày 16/11. Các điểm số và kết luận phản biện được bàn giao không được dùng như trích dẫn đã kiểm mới.
+**Nguồn đã đọc:** [SonicMaster, bản v5, phần hạn chế và phụ lục A.10](https://arxiv.org/html/2508.03448v5#A10). [Trang thảo luận OpenReview](https://openreview.net/forum?id=T0HjpdCPxU) còn yêu cầu xác minh khi đối soát ngày 16/11. Các điểm số và kết luận phản biện được bàn giao không được dùng như trích dẫn đã kiểm mới. Phụ lục A.10 xem nút thắt ở biểu diễn tiềm ẩn là giả thuyết cần kiểm thêm; không coi đó là kết luận của panel này.
 
 **Các con số liên quan:** ba phương án hậu xử lý đã thử trước đây đều bị loại theo tiêu chí khóa trước. Một phương án chỉ tăng ViSQOL khoảng 0,00093 nhưng làm FAD xấu đi khoảng 0,0444; không đủ để gọi là cải tiến.
 
@@ -131,10 +131,10 @@ Bản cuối sẽ báo số nguồn hợp lệ, ước lượng và khoảng tin
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 16.873 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
+| Nhật ký từng lượt chạy | 16.911 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thay đổi một yếu tố | 22 cấu hình, kể cả cấu hình gốc, đã khóa | Đủ điểm chất lượng và đối chiếu với seed 0–4 |
-| Tương tác nhiều yếu tố | 6/40 cấu hình joint đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
+| Tương tác nhiều yếu tố | 6/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
 | Hội nghị đích | ICML 2027, hạng A*, lịch đã đối soát | Chưa kết luận đóng góp hiện tại đủ tính mới |
 
 **Giới hạn diễn giải:** đủ thời gian suy luận không có nghĩa là đủ kết quả chất lượng. Hiện chưa xếp hạng siêu tham số. Hiệu ứng phải được so với mức dao động giữa seed; kết quả joint chưa đủ chỉ được báo mô tả.
@@ -149,7 +149,7 @@ Bản cuối sẽ báo số nguồn hợp lệ, ước lượng và khoảng tin
 
 # Phụ lục A. Kiểm chứng bộ phát hiện và thuật ngữ
 
-**Trạng thái:** chưa có cặp tai được chấp nhận. Full40 DSP/ViSQOL và full36 E2m đang chạy; kết quả pilot chỉ dùng đánh giá khả thi. Giữ 280 records của bốn nguồn pilot E2m, ghép raw records với sáu shard rồi mới kiểm trên đủ 40 nguồn; không trung bình AUC giữa các shard.
+**Trạng thái:** chưa có cặp tai được chấp nhận. DSP/ViSQOL trên 40 nguồn và E2m trên 36 nguồn bổ sung đang chạy; kết quả pilot chỉ dùng đánh giá khả thi. Giữ 280 records của bốn nguồn pilot E2m, ghép raw records với sáu shard rồi mới kiểm trên đủ 40 nguồn; không trung bình AUC giữa các shard.
 
 Gate giữ nguyên: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90; identical false alarm ≤ 10%, trên cả C và Cv. Ngưỡng học từ TRAIN; miền vocal không tự suy sang no-vocal. Sau freeze, chỉ pair đã chấp nhận mới tạo presence; single-family hoặc miền chưa kiểm có present = NA.
 
@@ -165,7 +165,7 @@ Gate giữ nguyên: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90;
 | O00 / OFAT / joint | Cấu hình gốc / đổi một yếu tố / đổi nhiều yếu tố |
 | F8 | Chấp thuận của nhóm cho một lần đánh giá phương pháp đã khóa trên TEST |
 
-Qwen thử nhỏ có 0/80 JSON hợp lệ. ASR có 164/200 bản ghi CER hợp lệ và 36 bản bị giới hạn; không đủ điều kiện mở full40. Hai nhánh này đóng, không thiết kế lại trước báo cáo. E9 v1 có AUC 1,0 nhưng false alarm trên harmless Cv là 29,5%; chưa đủ independent-family agreement. Không coi các số này là adoption.
+Qwen thử nhỏ có 0/80 JSON hợp lệ. ASR có 164/200 bản ghi CER hợp lệ và 36 bản bị giới hạn; không đủ điều kiện chạy đủ 40 nguồn. Hai nhánh này đóng, không thiết kế lại trước báo cáo. E9 v1 có AUC 1,0 nhưng false alarm trên harmless Cv là 29,5%; chưa đủ independent-family agreement. Không coi các số này là adoption.
 
 Rule taxonomy khóa trước: ưu tiên giọng robot nếu được xác nhận, thêm tối đa hai nhóm có prevalence ≥ 15%; ít nhất một nhóm đạt trên no-vocal. Chỉ dùng mức 10% theo fallback đã đăng ký và gắn cờ relaxed; không đủ thì báo ít hơn ba nhóm. Không dùng TEST để sửa rule hoặc chọn phương pháp.
 

@@ -20,7 +20,9 @@ def main():
     pages=int(re.search(r'^Pages:\s+(\d+)',info,re.M).group(1));assert 1<=pages<=14
     text=subprocess.check_output(['pdftotext','-layout',str(target),'-'],text=True)
     assert '\ufffd' not in text, 'Replacement character in rendered Vietnamese'
-    appendix=[i for i,page in enumerate(text.split('\f')) if 'Phụ lục A.' in page]
+    appendix_heading=r'^\s*Phụ lục A\. Kiểm chứng bộ phát hiện và thuật ngữ\s*$'
+    appendix=[i for i,page in enumerate(text.split('\f'))
+        if re.search(appendix_heading,page,re.M)]
     assert len(appendix)==1, 'Identify exactly one appendix start page'
     main_pages=appendix[0]
     assert 1<=main_pages<=8, 'FOCUS: main report must be at most eight pages'
