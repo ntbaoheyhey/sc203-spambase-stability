@@ -10,9 +10,9 @@ def sha(path):
 
 
 def read_json(pin,root=Path('/kaggle/input')):
-    hits=[p for p in root.rglob(pin['filename']) if sha(p)==pin['sha256']]
-    assert len(hits)==1
-    return json.loads(hits[0].read_text()),hits[0]
+    from w4_inputs import resolve
+    path=resolve(pin,root=None if pin.get('embedded') else root)
+    return json.loads(path.read_text()),path
 
 
 def main(spec):
@@ -21,6 +21,7 @@ def main(spec):
     from w3_aggregate_stats import validate_tables,summarize
     from threadpoolctl import threadpool_limits
     from runlog import append_run,FIELDS
+    from w4_inputs import presence_tables
     start=time.monotonic();out=Path('w4');out.mkdir()
     for name,digest in spec['source_hashes'].items():assert sha(name)==digest
     sample={r['sample_id']:r for r in spec['sample']}
@@ -42,15 +43,7 @@ def main(spec):
         assert result['sample_sha256']==spec['sample_sha256'] and result['repeats_sha256']==spec['repeats_sha256']
         assert not result['threshold_fitting'] and not result['method_selection'] and result['repeats_identical']
         prevalence,pp=read_json(pin['prevalence'])
-        with Path(pin['presence_local']).open() as f:presence=list(csv.DictReader(f))
-        with Path(pin['sheet_local']).open() as f:sheet=list(csv.DictReader(f))
-        assert sha(pin['presence_local'])==pin['presence_sha256'] and sha(pin['sheet_local'])==pin['sheet_sha256']
-        assert len(presence)==192*4*2 and len(sheet)==192
-        assert {r['item_id'] for r in sheet}==set(sample) and all(r['code']==code for r in sheet)
-        assert all(r['source_id']==sample[r['item_id']]['source_id'] for r in sheet)
-        for item in sample:
-            pair=[r for r in presence if r['item_id']==item and r['version']=='S']
-            assert len(pair)==2 and pair[0]['present']==pair[1]['present']
+        presence,sheet=presence_tables(pin,sample,code)
         codes[code]=dict(train_pair=any(r['pair_validated']=='1' for r in presence),
             agreement_pass=result['agreement']['passed'],agreement=result['agreement'],
             overall=prevalence['overall']['S'],no_vocal=prevalence['vocal_class=no_vocal']['S'],

@@ -1,4 +1,4 @@
-# SC203 v25j — IN_PROGRESS 2026-11-16T04:58:04.260550+00:00
+# SC203 v25j — IN_PROGRESS 2026-11-16T05:01:12.426721+00:00
 M1→M2→M3 rồi paper; tiếp tục làm, không bàn giao; PR #4 draft, không merge.
 SC203-only; không STOP; disk≥50GB; 5 legacy SHA nguyên; Mac chỉ metadata/AST.
 Checkpoint 6cba41fb10 đã xác minh push/session36633; không dispatcher trùng.
