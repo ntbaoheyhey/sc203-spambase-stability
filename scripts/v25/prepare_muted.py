@@ -32,6 +32,8 @@ def main():
     spec=dict(job=job,account=account,kernel_ref=ref,code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         source_ids=ids,cohort_sha256=data['cohort_sha256'],assets_sha256=sha(assets),protocol_sha256=sha(protocol),
         code='E2m',phase='pilot',demucs_checkpoints=t5['spec']['demucs_checkpoints'],analysis_wheels=t5['spec']['analysis_wheels'],
+        precision_policy=dict(separator='HTDemucs FP32, TF32 allowed as pinned T6', active_device='cuda:0',
+            allocated_gpus=2, evaluator='ViSQOL pinned CPU', quota_unit='session-hour', gpu_hour_unit='allocated GPU-hour'),
         visqol=scoring['spec']['visqol'],bootstrap=prior['spec']['offline_bootstrap'],
         source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})
     blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
@@ -63,7 +65,11 @@ if __name__=='__main__':
     from ear_pair_worker import main
     main(bundle['spec'])
 '''.replace('__BLOB__',blob)
-    ast.parse(source);folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=False);(folder/'run.py').write_text(source)
+    ast.parse(source);folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=True)
+    if (folder/'manifest.json').exists():
+        previous=json.loads((folder/'manifest.json').read_text())
+        assert previous['status']=='PREPARED' and previous['start_utc'] is None, 'Never rebind a submitted package'
+    (folder/'run.py').write_text(source)
     metadata=dict(id=ref,title='SC203 v25 '+job,code_file='run.py',language='python',kernel_type='script',
         is_private=True,enable_gpu=True,enable_internet=False,
         dataset_sources=['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110','lquangnhtt/sc203-v25-analysis-wheels'],
@@ -75,7 +81,7 @@ if __name__=='__main__':
         gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,timeout_s=3600,attempt=1,
         created_utc=datetime.now(timezone.utc).isoformat(),result_path='ear-pair/result.json',
         collect_roots=['ear-pair','ear-gate-tests.log','runtime-lock.json'],source_ids=ids,
-        phase='pilot',code='E2m',budget_scope='mentor diagnosis; separate from Phase A',
+        phase='pilot',code='E2m',precision_policy=spec['precision_policy'],budget_scope='mentor diagnosis; separate from Phase A',
         scientific_claim='feasibility only; re-separated mixture candidates; no adopted ear')
     for name,row in [('manifest.json',manifest),('kernel-metadata.json',metadata)]:
         (folder/name).write_text(json.dumps(row,indent=2)+'\n')

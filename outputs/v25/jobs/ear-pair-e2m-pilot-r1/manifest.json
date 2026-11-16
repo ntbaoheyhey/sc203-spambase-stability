@@ -1,7 +1,7 @@
 {
   "account": "lquangnhtt",
   "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-e2m-pilot-r1",
-  "code_commit": "dd27816f4f96d0a3551f47fe1039b2be689c6617",
+  "code_commit": "efbb6c009a11acaee88c7e4bb28a6b41af5a0046",
   "inputs": [
     {
       "ref": "outputs/v25/jobs/t5-assets-r2/collected/t5-assets/result.json",
@@ -9,7 +9,7 @@
     },
     {
       "ref": "docs/v25/learn/MUTED_INSTRUMENT.md",
-      "sha256": "ee48ffe6d2466d134358628986f60406d8e966f52a9e39520799f4a24d35194e"
+      "sha256": "7e18fbb33740fdd1889406a621eacf77c144049f06978bd538c96e20b9f71b18"
     },
     {
       "ref": "outputs/v25/jobs/t5-assets-r2/run.py",
@@ -20,7 +20,7 @@
     "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
     "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
     "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
-    "ear_pair_worker.py": "c222588c242cdc809dd1eb93de590cf84afc64643eb2723138693bb82e1b0911",
+    "ear_pair_worker.py": "f9410797de61d1aa4ef000469f895258c5615876803a96b12fb9205b10b9952a",
     "ear_transport.py": "1588263a9896bfb372d89eed45ac4dcd8c73c2ae76624d4e0dbaef7d648ae472",
     "artifact_features.py": "e7764ca3a8fbda6074a0dab952f613869c3cf0945bfa4ee206241d270ba3deb8",
     "detectors.py": "125988d3c598777f290285c8924df2d2988c164d4403e9ddcda3139f7c700494",
@@ -33,7 +33,7 @@
     "test_muted_stems.py": "cabca23e793b5e3e698ed3e0e0374d056a23dd419debba93fd93dc31c22d2bdc",
     "test_ear_validation.py": "9669987b6a41d2c991dcc4cd368f89496d5ddb597a18c264d38596d0a0f5602b"
   },
-  "script_sha256": "c779b217f57ea7fc0d8074e21118f4fdd7cb17ad0de26bf556c3dffeb153ac75",
+  "script_sha256": "ea3e369796f90b6e4fce905bb43408fc515c10f39196ebf17ebcca0091c37c67",
   "outputs": [],
   "start_utc": null,
   "end_utc": null,
@@ -43,7 +43,7 @@
   "failure_cause": null,
   "timeout_s": 3600,
   "attempt": 1,
-  "created_utc": "2026-11-16T01:34:56.107541+00:00",
+  "created_utc": "2026-11-16T01:43:15.811959+00:00",
   "result_path": "ear-pair/result.json",
   "collect_roots": [
     "ear-pair",
@@ -58,6 +58,14 @@
   ],
   "phase": "pilot",
   "code": "E2m",
+  "precision_policy": {
+    "separator": "HTDemucs FP32, TF32 allowed as pinned T6",
+    "active_device": "cuda:0",
+    "allocated_gpus": 2,
+    "evaluator": "ViSQOL pinned CPU",
+    "quota_unit": "session-hour",
+    "gpu_hour_unit": "allocated GPU-hour"
+  },
   "budget_scope": "mentor diagnosis; separate from Phase A",
   "scientific_claim": "feasibility only; re-separated mixture candidates; no adopted ear"
 }

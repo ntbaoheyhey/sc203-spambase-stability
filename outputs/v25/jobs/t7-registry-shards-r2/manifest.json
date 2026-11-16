@@ -36,7 +36,7 @@
   "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 600,
-  "attempt": 1,
+  "attempt": 2,
   "created_utc": "2026-11-16T01:29:29.480935+00:00",
   "result_path": "registry-tests/result.json",
   "collect_roots": [
@@ -59,5 +59,11 @@
     "sha256": "1b97b07c7e6483cb1dd328ff8041bfde72ede27e4221062f59d6bcae6ce469c9",
     "normalization": "URLs redacted; output-page logs joined by newline"
   },
-  "remote_only_outputs": []
+  "remote_only_outputs": [],
+  "attempt_reconciliation": {
+    "previous_value": 1,
+    "corrected_value": 2,
+    "utc": "2026-11-16T01:43:41.528329+00:00",
+    "reason": "prepare_t7 hardcoded attempt=1; second code execution is r2; r1 retained unchanged"
+  }
 }

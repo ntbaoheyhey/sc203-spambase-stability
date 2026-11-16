@@ -40,7 +40,7 @@ def main(spec):
     if code=='E2m':
         from muted_stems import MutedEar
         muter=MutedEar(spec['demucs_checkpoints'],out)
-    cfg = SimpleNamespace(mode='EAR_PAIR_CPU_V2', persistent=True, two_gpu=False,
+    cfg = SimpleNamespace(mode='EAR_PAIR_GPU_E2M_V1' if code=='E2m' else 'EAR_PAIR_CPU_V2', persistent=True, two_gpu=False,
         vae_fp16=False, amp=False, skip_redundant=True, steps=0, solver='none', guidance=1.,
         seed=20261115, vae_mode='none', prompt_mode='none', input_gain='none', clamp=False, stitch='none')
     records, timings = [], []
@@ -159,7 +159,7 @@ def main(spec):
     with (out/'RUN_REGISTRY.csv').open() as stream:
         registry = list(csv.DictReader(stream))
     for row in registry:
-        if code!='E2m':row['gpu_h'] = '0'
+        row['gpu_h'] = str(2*float(row['wall_s'])/3600) if code=='E2m' else '0'
         row['metrics_ref'] = spec['kernel_ref']+'/ear-pair/validation.json'
     with (out/'RUN_REGISTRY.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS); writer.writeheader(); writer.writerows(registry)
@@ -171,6 +171,7 @@ def main(spec):
         cohort_sha256=spec['cohort_sha256'], protocol_sha256=spec['protocol_sha256'],
         records_sha256=sha(out/'records.jsonl'), validation_sha256=sha(out/'validation.json'),
         official_split='train', fresh_test_accessed=False, training_steps=0,
+        precision_policy=spec.get('precision_policy', 'CPU pinned evaluator'),
         limitations=['no human listening', 'vocal-source cohort; no-vocal transport not established',
             'known injection stems; separator behavior on generated audio remains a coverage limitation',
             'quality-model sensitivity is not artifact specificity', 'E7 cannot pair with mono ViSQOL'])
