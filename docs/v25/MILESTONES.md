@@ -1,9 +1,9 @@
 # Mốc v25j — giờ Việt Nam (UTC+7)
 
-Cập nhật 2026-11-16T05:17:58.333159+00:00. Trạng thái là tiến độ, không thay thế cổng khoa học.
+Cập nhật 2026-11-16T05:25:26.003467+00:00. Trạng thái là tiến độ, không thay thế cổng khoa học.
 | Mốc / gate | Hạn VN | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|---|
-| 4.0 đối chiếu | 16/11 08:40 | DONE | session36633 ancestor; HEADremote verified; GPU['69921']/CPU['73693'] mỗi loại1; cap31.186251956944446/32 |
+| 4.0 đối chiếu | 16/11 08:40 | DONE | session36633 ancestor; HEADremote verified; GPU['83851']/CPU['83827'] mỗi loại1; cap31.186251956944446/32 |
 | M1 ears | 17/11 23:59 | AT RISK | full40 {'RUNNING': 9}; ASRr3 COMPLETE; E2m pilot RUNNING; no-vocal assets COMPLETE |
 | W3 full192 +16 repeats | 19/11 23:59 | ON TRACK | {'COMPLETE': 5, 'RUNNING': 3}; aggregate chờ8shards |
 | W2 presence + attribution | 19/11 23:59 | AT RISK | Chờ adopted pairs và ngưỡng TRAIN; không dùng test để fit |

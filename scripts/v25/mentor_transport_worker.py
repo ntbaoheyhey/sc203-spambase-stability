@@ -26,13 +26,32 @@ def main(spec):
             parsed=urlparse(url)
             assert parsed.scheme=='https' and parsed.hostname in {
                 'storage.googleapis.com','www.kaggleusercontent.com','www.googleapis.com'},'Unexpected transport host'
-        file=out/f'payload-{i:04d}.bin';digest=hashlib.sha256();size=0
-        with session.get(urls['get'],stream=True,timeout=(30,120)) as response:
-            assert response.status_code==200, 'Source HTTP '+str(response.status_code)
-            with file.open('wb') as stream:
-                for chunk in response.iter_content(1048576):
-                    size+=len(chunk);assert size<=pin['bytes']
-                    digest.update(chunk);stream.write(chunk)
+        file=out/f'payload-{i:04d}.bin'
+        # A streamed body is outside urllib3's connection retry boundary.
+        # Restart a failed transfer from zero; never concatenate partial bytes.
+        for transfer_attempt in range(3):
+            digest=hashlib.sha256();size=0
+            try:
+                with session.get(urls['get'],stream=True,timeout=(30,120)) as response:
+                    assert response.status_code==200, 'Source HTTP '+str(response.status_code)
+                    with file.open('wb') as stream:
+                        for chunk in response.iter_content(1048576):
+                            size+=len(chunk);assert size<=pin['bytes']
+                            digest.update(chunk);stream.write(chunk)
+                break
+            except requests.RequestException as error:
+                # Never print exception messages: signed URLs are capabilities.
+                chain=[];cause=error
+                while cause is not None and len(chain)<6:
+                    chain.append(type(cause).__name__)
+                    cause=cause.__cause__ or cause.__context__
+                print('MENTOR_TRANSPORT_RETRY',i,transfer_attempt+1,
+                      urlparse(urls['get']).hostname,chain,flush=True)
+                if transfer_attempt==2:raise
+                session.close();session=requests.Session()
+                session.mount('https://',HTTPAdapter(max_retries=Retry(total=3,connect=3,read=3,
+                    backoff_factor=1,status_forcelist=[408,429,500,502,503,504],allowed_methods=['GET','PUT'])))
+                time.sleep(10*(transfer_attempt+1))
         assert size==pin['bytes'] and digest.hexdigest()==pin['sha256']
         with file.open('rb') as stream:
             response=session.put(urls['put'],data=stream,headers={'Content-Length':str(size)},timeout=(30,180))

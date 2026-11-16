@@ -1,5 +1,11 @@
 # Sổ tay nghiên cứu SonicMaster — phiên v25i
 
+## 16/11 05:25UTC — Khôi phục vận chuyển no-vocal và tiếp tục M1
+
+- Đã kiểm trực tiếp: HEAD=remote, STOP vắng, disk trên50GB, legacy5SHA nguyên, GPU83851/CPU83827 mỗi loại1, active refs không trùng và trong caps. Receipt: outputs/v25/provenance/resume_sixth.json.
+- No-vocal transport r1 lỗi ConnectionError trước file đầu; nguyên nhân mạng sâu hơn chưa xác định. Header-only checks0/1/160/163 trả200 và đúng kích thước; Mac không đọc body. R2 giữ descriptor/pins/tokens, thêm bounded reconnect/stream restart; không tạo dataset trùng. Nguồn kỹ thuật: Requests streaming và worker/learn MENTOR_TRANSPORT đã mở.
+- W5 sealed generation metadata đủPhaseR100/700 vàfgd54/378 ngoài10reserve; đây chưa phải live mount/audio verification. Tiếp tục C/X bindings và domain provenance trong khi chờ ears. Chưa mở paper track hoặc Phase T.
+
 Mọi số mới phải dẫn artifact; tách **đã kiểm**, **kế thừa**, **giả định**. Điều kiện phiên theo `REQUEST_SESSION_v25i.md`; `REQUEST.md` vẫn là rulebook ở phần không bị thay thế. Chưa có WIN phương pháp.
 
 ## 16/11 VN — Không chuyển bảo đảm của prior art sang surrogate chưa kiểm

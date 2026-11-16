@@ -54,6 +54,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('code', choices=[f'E{i}' for i in range(1,10)])
     parser.add_argument('--cohort-kind',choices=['vocal','no_vocal'],default='vocal')
+    parser.add_argument('--account',choices=['lquangnhtt','sirvesta128'],default='lquangnhtt')
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     assets_job='t5-assets-r2' if args.cohort_kind=='vocal' else 't5-novocal-assets-r1'
@@ -89,7 +90,26 @@ def main():
         assert all(vm['source_hashes'][n]==hashlib.sha256(files[n].encode()).hexdigest()
                    for n in ['artifact_features.py','detectors.py','ear_transport.py','ear_validation.py','injections.py'])
     job = 'ear-pair-'+args.code.lower()+('-novocal' if args.cohort_kind=='no_vocal' else '')+'-v2-r1'
-    account = 'lquangnhtt'; ref = account+'/sc203-v25-'+job
+    account = args.account; ref = account+'/sc203-v25-'+job
+    owner_inputs=None
+    if account!='lquangnhtt':
+        assert args.cohort_kind=='no_vocal','Existing vocal packages remain at their original owners'
+        transport_path=Path('outputs/v25/provenance')/f'mentor-novocal-{account}-r1.json'
+        transport=json.loads(transport_path.read_text())
+        assert transport['owner']==account and transport['kind']=='novocal'
+        assert transport['state']=='PRIVATE_VERIFIED' and transport['private_verified'] and not transport['sharing_changes']
+        assert transport['mac_audio_bytes']==transport['mac_model_bytes']==0
+        pinmap={p['path']:p['sha256'] for p in transport['pins']}
+        assert pinmap['t5-assets/result.json']==sha(assets)
+        for row in result['rows']:
+            for role in ['C','Cv','C_stems','Cv_stems']:
+                assert pinmap['t5-assets/'+row[role+'_file']]==row[role+'_sha256']
+        wheels_path=Path('outputs/v25/provenance')/f'wheels_{account}.json'
+        local_wheels=json.loads(wheels_path.read_text())
+        assert local_wheels['owner']==account and local_wheels['private_verified'] and not local_wheels['sharing_changes']
+        assert all(r.startswith(account+'/sc203-') for r in [local_wheels['ref'],transport['ref']])
+        owner_inputs=[local_wheels['ref'],transport['ref']]
+        extra_inputs.extend([transport_path,wheels_path])
     spec = dict(job=job, account=account, kernel_ref=ref, code=args.code,
         code_commit=subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip(),
         source_ids=[r['source_id'] for r in result['rows']], cohort_sha256=sha(cohort),cohort_kind=args.cohort_kind,
@@ -133,6 +153,8 @@ if __name__=='__main__':
         is_private=True, enable_gpu=False, enable_internet=False,
         dataset_sources=['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110']+([receipt['ref']] if args.code=='E1' else []),
         kernel_sources=[parent['kernel_ref'],'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'])
+    if owner_inputs:
+        meta.update(dataset_sources=owner_inputs,kernel_sources=[])
     manifest = dict(account=account, kernel_ref=ref, code_commit=spec['code_commit'],
         inputs=[dict(ref=str(p),sha256=sha(p)) for p in [assets,models,pilot,cohort,protocol,note,*extra_inputs]],
         source_hashes=spec['source_hashes'], script_sha256=sha(folder/'run.py'), outputs=[],

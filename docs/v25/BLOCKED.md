@@ -1,5 +1,9 @@
 # Điểm dừng v25
 
+## 16/11 05:25UTC — No-vocal transport r1: lỗi mạng, nhánh vẫn tiếp tục
+
+R1 ERROR ởGET đầu với ConnectionError; chưa có result/upload receipt, chưafinalize dataset. Bốn source-header checks trả200 vàđúngbytes, khôngđọcbody. R2 giữnguyên164pins/descriptor/targettokens, bổsung bounded reconnect vàretrytoànstream; đây làplatform recovery, khôngscientificattempt vàkhôngPhaseAstaging. Ninefull40ears/W3/A vẫnchạy, khôngcancel/resubmit. Nguyênnhânmạngsâuhơnchưaxácđịnh; logrecovery chỉsafeexceptionclasses.
+
 ## 2026-11-15T04:25:13.578953+00:00 — HARD_STOP_SCOPE
 
 Yêu cầu v25 §3 quy định: “Hard stops (end the session and report) … any non-SC203 account/project”.
