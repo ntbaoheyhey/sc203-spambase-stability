@@ -1,35 +1,35 @@
 {
-  "utc": "2026-11-16T14:04:47.845550+00:00",
+  "utc": "2026-11-16T14:17:38.815701+00:00",
   "forecast": true,
   "accounts": [
     {
       "account": "aajayagh",
       "score_states": {
-        "PREPARED": 36,
-        "COMPLETE": 24,
-        "RUNNING": 5
+        "RUNNING": 5,
+        "PREPARED": 35,
+        "COMPLETE": 25
       },
       "continuation_states": {},
       "reserved_prepared_continuation_cpu_hours": 0,
-      "expected_finish_utc": "2026-11-17T05:47:44.549245+00:00",
-      "expected_finish_vn": "17/11 12:47 VN"
+      "expected_finish_utc": "2026-11-17T05:27:23.497531+00:00",
+      "expected_finish_vn": "17/11 12:27 VN"
     },
     {
       "account": "lquangnhtt",
       "score_states": {
         "PREPARED": 14,
-        "COMPLETE": 8,
-        "RUNNING": 1
+        "COMPLETE": 9
       },
       "continuation_states": {
-        "PREPARED": 5
+        "PREPARED": 4,
+        "RUNNING": 1
       },
-      "reserved_prepared_continuation_cpu_hours": 60,
-      "expected_finish_utc": "2026-11-17T08:24:17.964129+00:00",
-      "expected_finish_vn": "17/11 15:24 VN"
+      "reserved_prepared_continuation_cpu_hours": 48,
+      "expected_finish_utc": "2026-11-17T08:22:57.231740+00:00",
+      "expected_finish_vn": "17/11 15:22 VN"
     }
   ],
   "gpu_lever_needed": false,
   "assumptions": "5 CPU/account; 1.9 h/score shard; 12 h/continuation shard; active jobs reserve remaining time; dispatcher remains live",
-  "unresolved": "Other original ears may require continuations; reforecast immediately after their terminal checkpoints. No extra campaigns assumed complete."
+  "unresolved": "Other original ears may require continuation campaigns; refresh upon terminal status."
 }

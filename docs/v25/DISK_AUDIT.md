@@ -223,3 +223,7 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 ## 16/11/2026 20:58 VN — tiếp tục v25k
 
 Đã kiểm: 86647463936 bytes trống; STOP vắng tại worktree và root SC203; năm file legacy đúng SHA và kích thước backup. Dispatcher 78497 duy nhất, đúng worktree. PDF 13 trang tổng/6 trang chính, hash đúng receipt build; kiểm metadata, kế thừa review hình. Session 82339 không còn, giữ exit 0 gốc. Không xóa evidence, không tải audio/model.
+
+## 16/11/2026 21:17 VN — tiếp tục v25k
+
+Đã kiểm 86277013504 bytes trống, trên sàn 50 GB; STOP vắng và năm SHA legacy nguyên. SC203: outputs/v25 348096 KiB, docs/v25 7596 KiB, .qa/v25j 18300 KiB. Không xóa hoặc tải audio/model. PDF 6/13 trang đúng SHA, kế thừa review hình đã lưu.

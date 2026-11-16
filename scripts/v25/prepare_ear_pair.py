@@ -60,6 +60,21 @@ def resolve_job(job):
         job = target
 
 
+def measurement_hashes(result_path, manifest):
+    """An aggregate validates retained scores; its origin owns measurement code."""
+    if manifest.get('phase')!='full40_aggregate':
+        return manifest['source_hashes']
+    origin_job=manifest['resume_origin']
+    assert resolve_job(origin_job)==Path(result_path).parents[2].name
+    folder=Path('outputs/v25/jobs')/origin_job
+    original=json.loads((folder/'manifest.json').read_text())
+    assert sha(folder/'run.py')==original['script_sha256']
+    bundle=unpack(folder/'run.py')
+    for name,source in bundle['files'].items():
+        assert hashlib.sha256(source.encode()).hexdigest()==original['source_hashes'][name]
+    return original['source_hashes']
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('code', choices=[f'E{i}' for i in range(1,10)])
@@ -104,7 +119,7 @@ def main():
         assert all(review_ear(ears[n],args.code)['accepted'] for n in ['primary_DSP','ViSQOL_shared_headroom']), \
             'No-vocal validation requires both vocal ears to pass all v25k gates'
         extra_inputs.extend([vp,validation,guard])
-        assert all(vm['source_hashes'][n]==hashlib.sha256(files[n].encode()).hexdigest()
+        assert all(measurement_hashes(vp,vm)[n]==hashlib.sha256(files[n].encode()).hexdigest()
                    for n in ['artifact_features.py','detectors.py','ear_transport.py','ear_validation.py','injections.py'])
     job = 'ear-pair-'+args.code.lower()+('-novocal' if args.cohort_kind=='no_vocal' else '')+'-v2-r1'
     account = args.account; ref = account+'/sc203-v25-'+job

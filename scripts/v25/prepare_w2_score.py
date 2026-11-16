@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 import zlib
 from prepare_t0 import unpack
-from prepare_ear_pair import verified,sha
+from prepare_ear_pair import verified,sha,measurement_hashes
 from ear_adoption import review_ear
 
 
@@ -45,8 +45,9 @@ def main():
                    'ear_transport.py':'src/v25/toolkit/ear_transport.py','align.py':'src/v25/toolkit/align.py',
                    'runlog.py':'src/v25/engine/runlog.py'}.items():
         files[n]=Path(path).read_text()
+    detector_hashes=measurement_hashes(result,vm)
     for n in ['artifact_features.py','detectors.py','ear_transport.py']:
-        assert hashlib.sha256(files[n].encode()).hexdigest()==vm['source_hashes'][n],'No measurement drift after TRAIN'
+        assert hashlib.sha256(files[n].encode()).hexdigest()==detector_hashes[n],'No measurement drift after TRAIN'
     for name,source in files.items():
         if name.endswith('.py'):
             ast.parse(source,filename=name)
