@@ -1,5 +1,7 @@
 # E2m — instrument attenuation qua re-separation, khóa trước pilot
 
+16/11/2026 18:33 VN — các cap 3.600/9.600/18.000 giây và reservation 30 quota-hours dưới đây là lịch sử thiết kế/launch, không phải trần dự án hiện hành. FOCUS bổ sung và v25k đã bỏ trần theo dự án/pilot; mọi launch mới vẫn đọc quota thật và giữ tối đa 2 GPU/account. Không kéo dài, hủy hoặc gửi lại phiên đang chạy. Hai shard p0/p2 hiện có timeout 18.000 giây trong manifest; bốn shard còn lại đã COMPLETE. Chỉ hợp nhất raw records khi đủ sáu shard, không suy adoption từ tiến độ.
+
 ## Full40 theo source shards — khóa 16/11 sau pilot, trước full
 Giữ nguyên 280 records pilot4 đã hash-verify; full chỉ đo36 nguồn còn lại của cùng cohort40. Phân nguồn bằng SHA-rank đã dùng ở pilot, không theo AUC hoặc target. Sáu shard×6 nguồn: cement/tiet/vienta/tnpham mỗi shard, mnh hai shard; mỗi session cap18.000s. Forecast dùng nguồn hoàn chỉnh chậm nhất pilot (2.223,144922s), nhân6 và1,20 rồi cộng600s bootstrap:16.606,643436s/shard; không dùng thời gian partial source như fullsource. Cap tổng30 quota-hours là mentor budget riêng, không cộng vào A; mỗi launch đọc quota mới và≤2 queued/running GPU/account. Thay phân bổ chỉ khi quota/transport không đủ, ghi trước launch, không thay nguồn.
 
