@@ -13,7 +13,7 @@ colorlinks: true
 
 # 1. Giọng robot và hai nhóm lỗi bổ sung
 
-**Trả lời hiện tại:** chưa đủ bằng chứng để xác nhận giọng robot hoặc chọn hai nhóm lỗi phổ biến khác. Các phép kiểm trên 40 nguồn huấn luyện đang chạy. Chúng tôi giữ các ô chưa xác định; không thay kết quả thiếu bằng kết luận “không có lỗi”.
+**Trả lời hiện tại:** chưa đủ bằng chứng để xác nhận giọng robot hoặc chọn hai nhóm lỗi phổ biến khác. Kiểm suy giảm nhạc cụ đã hoàn tất trên 40 nguồn huấn luyện nhưng thiếu bộ phát hiện thứ hai đạt chuẩn; chín lượt kiểm khác đang chạy. Ô chưa xác định không có nghĩa là “không có lỗi”.
 
 **Tóm tắt giới hạn bắt buộc:** Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.
 
@@ -32,7 +32,7 @@ Câu trên mô tả phạm vi kiểm chứng của nhãn tự động được p
 
 *Bảng phân nhóm tạm thời; không phải bảng tỷ lệ lỗi. Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.*
 
-**Các con số đã kiểm:** chín lượt kiểm DSP/ViSQOL trên bộ 40 nguồn và sáu phần kiểm suy giảm nhạc cụ đã khởi chạy; chưa có kết quả đủ 40 nguồn để điền tỷ lệ lỗi. Kết quả thử nhỏ không thay thế kiểm chứng đầy đủ.
+**Các con số đã kiểm:** kiểm suy giảm nhạc cụ đủ 40 nguồn và 2.800 cặp. Bộ phát hiện theo mức năng lượng đạt chuẩn; bộ ViSQOL có AUC 0,6181 trên nền qua codec, dưới ngưỡng 0,85. Chưa đủ cặp độc lập để điền tỷ lệ lỗi.
 
 **Mốc chốt:** 17/11 lúc 23:59 giờ Việt Nam. Sau mốc này chỉ các bộ phát hiện được chấp nhận mới tạo nhãn hiện diện. Nếu không đủ điều kiện, báo cáo ghi “chưa được xác nhận”, giữ nguyên tiêu chí. [Bằng chứng kiểm chứng](MACHINE_LISTENING_VALIDATION.md).
 
@@ -140,7 +140,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 20.890 hàng trong 4 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
+| Nhật ký từng lượt chạy | 21.036 hàng trong 4 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thời gian theo cấu hình | [Đủ 62/62 cấu hình, 3.968 bản ghi](HYPERPARAM_IMPORTANCE.md) | Không suy thời gian phiên từ độ trễ từng mẫu |
 | Thay đổi một yếu tố | 22 cấu hình, kể cả cấu hình gốc, đã khóa | Đủ điểm chất lượng và đối chiếu với seed 0–4 |
@@ -163,7 +163,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 # Phụ lục A. Kiểm chứng bộ phát hiện và thuật ngữ
 
-**Trạng thái:** chưa có cặp tai được chấp nhận. Đã khởi chạy DSP/ViSQOL trên 40 nguồn và E2m trên 36 nguồn bổ sung; kết quả pilot chỉ dùng đánh giá khả thi. Giữ 280 records của bốn nguồn pilot E2m, ghép raw records với sáu shard rồi mới kiểm trên đủ 40 nguồn; không trung bình AUC giữa các shard.
+**Trạng thái:** chưa có cặp tai được chấp nhận. Aggregate E2m đã COMPLETE trên Kaggle: 40 nguồn TRAIN có giọng hát, 2.800 cặp; giữ nguyên 280 records pilot và hợp nhất sáu shard theo hash/identity/contract. Không trung bình AUC giữa các shard. DSP đạt gate: AUC C/Cv = 1,0000/0,9487; harmless FA = 5,0%/9,5%. ViSQOL không đạt: AUC Cv = 0,6181 [0,5725; 0,6787]. Đây là single-family; present = NA, không mở nhánh no-vocal hoặc chấm panel bằng E2m. Chín lượt kiểm DSP/ViSQOL khác còn chạy.
 
 Gate v25k: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90; identical và harmless false alarms ≤ 10%, trên cả C và Cv. Ngưỡng học từ TRAIN; miền vocal không tự suy sang no-vocal. Raw worker verdict được giữ; review adoption kiểm đầy đủ gate trước khi nhận. Sau freeze, chỉ pair đã chấp nhận mới tạo presence; single-family hoặc miền chưa kiểm có present = NA.
 

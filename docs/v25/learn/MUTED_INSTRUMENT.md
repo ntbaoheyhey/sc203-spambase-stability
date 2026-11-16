@@ -1,5 +1,8 @@
 # E2m — instrument attenuation qua re-separation, khóa trước pilot
 
+## Kết quả full40 — 16/11/2026 18:48 VN
+Đã kiểm aggregate `ear-pair-e2m-full-aggregate-r1`: 40 nguồn, 2.800 cặp; 280 pilot records giữ nguyên, sáu shard đủ identity và measurement contract. DSP đạt gate trên C/Cv: AUC 1,0000/0,9487; CI95 trên Cv [0,8850; 0,9944], swap 1,0000, self FA 0 và harmless FA 0,0500/0,0950. ViSQOL đạt AUC 1,0000 trên C nhưng chỉ 0,6181 [0,5725; 0,6787] trên Cv; không đạt ngưỡng 0,85. Kết luận: chỉ một họ đạt chuẩn, chưa có cặp cho W2; present = NA. Không sửa injection, detector, ngưỡng hoặc chạy no-vocal/adapter panel để cứu nhánh này. Đây là kết quả synthetic TRAIN, chưa chứng minh khả năng nhận lỗi tự nhiên hoặc nghe bởi con người. Bằng chứng: result/validation cùng manifest của aggregate; bảng hiện hành ở MACHINE_LISTENING_VALIDATION.md.
+
 16/11/2026 18:33 VN — các cap 3.600/9.600/18.000 giây và reservation 30 quota-hours dưới đây là lịch sử thiết kế/launch, không phải trần dự án hiện hành. FOCUS bổ sung và v25k đã bỏ trần theo dự án/pilot; mọi launch mới vẫn đọc quota thật và giữ tối đa 2 GPU/account. Không kéo dài, hủy hoặc gửi lại phiên đang chạy. Hai shard p0/p2 hiện có timeout 18.000 giây trong manifest; bốn shard còn lại đã COMPLETE. Chỉ hợp nhất raw records khi đủ sáu shard, không suy adoption từ tiến độ.
 
 ## Full40 theo source shards — khóa 16/11 sau pilot, trước full

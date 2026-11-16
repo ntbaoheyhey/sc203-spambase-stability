@@ -1,6 +1,6 @@
 # Validation machine-listening — bảng hiện hành
 
-Cập nhật 2026-11-16T11:45:15.774381+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
+Cập nhật 2026-11-16T11:51:33.910049+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
 
 | Domain | Code | Ear / version | Substrate | n paired | AUC medium [CI95] | Swap | Self FA | Harmless FA | Verdict / thiếu |
 |---|---|---|---|---:|---|---:|---:|---:|---|
@@ -80,14 +80,14 @@ Cập nhật 2026-11-16T11:45:15.774381+00:00. Đã kiểm từ manifest/hash; k
 | vocal | EINT | Whisper_CER v2 | Cv | 2 | 0.5000 [0.0000, 1.0000] | 0.6731 | 0.0000 | 0.2000 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources; Cv:auc_outside_locked_gate; Cv:order_swap_consistency_outside_locked_gate; Cv:harmless_false_alarm_rate_outside_locked_gate |
 | vocal | EINT | ViSQOL_shared_headroom v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources; Cv:auc_outside_locked_gate |
 | vocal | EINT | ViSQOL_shared_headroom v2 | Cv | 4 | 0.6875 [0.6875, 1.0000] | 1.0000 | 0.0000 | 0.1000 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources; Cv:auc_outside_locked_gate |
-| vocal | E2m | primary_DSP v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources |
-| vocal | E2m | primary_DSP v2 | Cv | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources |
-| vocal | E2m | ViSQOL_shared_headroom v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources; Cv:auc_outside_locked_gate; Cv:harmless_false_alarm_rate_outside_locked_gate |
-| vocal | E2m | ViSQOL_shared_headroom v2 | Cv | 4 | 0.6250 [0.2500, 1.0000] | 1.0000 | 0.0000 | 0.1500 | UNVALIDATED — pilot_is_not_full_validation; worker_TRAIN_gate_not_passed; incomplete_TRAIN_harmless_calibration; C:fewer_than_40_valid_sources; Cv:fewer_than_40_valid_sources; Cv:auc_outside_locked_gate; Cv:harmless_false_alarm_rate_outside_locked_gate |
+| vocal | E2m | primary_DSP v2 | C | 40 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | ADOPTED — TRAIN gate PASS; chưa W2 agreement |
+| vocal | E2m | primary_DSP v2 | Cv | 40 | 0.9487 [0.8850, 0.9944] | 1.0000 | 0.0000 | 0.0950 | ADOPTED — TRAIN gate PASS; chưa W2 agreement |
+| vocal | E2m | ViSQOL_shared_headroom v2 | C | 40 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | FAILED — worker_TRAIN_gate_not_passed; Cv:auc_outside_locked_gate |
+| vocal | E2m | ViSQOL_shared_headroom v2 | Cv | 40 | 0.6181 [0.5725, 0.6787] | 1.0000 | 0.0000 | 0.0800 | FAILED — worker_TRAIN_gate_not_passed; Cv:auc_outside_locked_gate |
 | not validated | E10 | drift family | C | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
 | not validated | E10 | drift family | Cv | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
 
-**Tai qua TRAIN gate:** chưa có.
+**Tai qua TRAIN gate:** {"E2m": ["primary_DSP"]}
 **Cặp đủ điều kiện chuyển W2 trên vocal-source domain:** chưa có.
 **Cặp đủ điều kiện chuyển W2 trên no-vocal:** chưa có.
 Không suy cohort vocal sang no-vocal. E1 không áp dụng cho no-vocal; E7 không ghép mono ViSQOL thành pair spatial.

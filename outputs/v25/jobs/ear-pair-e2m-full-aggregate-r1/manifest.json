@@ -84,12 +84,28 @@
     "ear_validation.py": "e31d1709b8dcaeab55c77487d86722ab6f515cbfa86edd831a59cabd1e079292"
   },
   "script_sha256": "8d040b88d1e6aa80eba41edc79dc345fe051531ab13dc4267c10961637968651",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-full-aggregate-r1/collected/ear-pair/RUN_REGISTRY.csv",
+      "bytes": 942,
+      "sha256": "e136a4ab6652454942c10121732aa0d6688d0dbc1890fe1d5667b09140e5c96b"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-full-aggregate-r1/collected/ear-pair/result.json",
+      "bytes": 5113,
+      "sha256": "db2c1222d8691bef6c7d908ee31795d22e22e56bddc99ad1cf896e7735808c20"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-full-aggregate-r1/collected/ear-pair/validation.json",
+      "bytes": 13146,
+      "sha256": "80450e7819c91ff1c2b7d1427739c64e5d66fe8d5ee3d3a25d83b5457792ba9b"
+    }
+  ],
+  "start_utc": "2026-11-16T11:47:22.611672+00:00",
+  "end_utc": "2026-11-16T11:48:37.430408+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.00029858913027775694,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 1200,
   "attempt": 1,
@@ -146,5 +162,40 @@
   "phase": "aggregate",
   "e2m_plan_sha256": "e2ca6bff1c16b1616414a2a4f84e59db7cda70a790b29274d44e7ba48d808ea3",
   "measurement_contract_sha256": "c0c73b53977f274f5893aca6ddebfe8f7ac6ecf6c1a1c26f175304490640820f",
-  "budget_scope": "mentor; separate from Phase A"
+  "budget_scope": "mentor; separate from Phase A",
+  "submission_commit": "ac43d9c20eb193673762915f408f6306b012b76b",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T11:47:19.607339+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-16T11:47:22.611662+00:00",
+    "kernel_ref": "cementtttt/sc203-e2m-full-aggregate-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "cementtttt",
+      "pages": 2,
+      "scoped_refs": 54,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145389496,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T11:48:34.776789+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-e2m-full-aggregate-r1",
+    "bytes": 798,
+    "sha256": "3783f369f74f658c2afa10ca83b82ad6a326edcb7bae3ccb7f3eb88dfbe8df36",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

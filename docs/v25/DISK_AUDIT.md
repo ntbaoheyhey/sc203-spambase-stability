@@ -204,3 +204,6 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 
 ## Tiếp tục v25k — 16/11/2026 18:23 VN
 Đã kiểm: 97,579,950,080 bytes trống; STOP vắng; năm SHA legacy nguyên. Đo riêng SC203: outputs/v25 318.776 KiB; .qa/v25j 7.944 KiB. Không xóa dữ liệu hoặc tải audio/model. Đã nhận exit 0 từ session 94888; session 82339 không còn truy vấn được, giữ biên nhận cũ. PDF mới 6 trang chính/13 trang tổng; đã xem trang 1 và 6. Receipt: outputs/v25/provenance/resume_v25k_20261116T1123.json.
+# 16/11/2026 18:52 VN — phiên tiếp tục v25k
+
+Đã kiểm STOP vắng, đĩa còn khoảng 96,7 GB (90 GiB theo df); không dọn hoặc xóa file. Chỉ đo các thư mục SC203 trong worktree: `.qa` 2.634.000 KiB, `outputs` 47.872.160 KiB, `docs` 24.900 KiB; giữ nguyên evidence và backup legacy. Hash năm file legacy sẽ được kiểm trong receipt phiên. Một tên dự án ngoài SC203 xuất hiện khi liệt kê đường dẫn hướng dẫn; đã bỏ qua, không mở hoặc chạy nội dung dự án đó. Từ đây chỉ tìm trong worktree và các đường dẫn hướng dẫn tổ tiên trực tiếp.
