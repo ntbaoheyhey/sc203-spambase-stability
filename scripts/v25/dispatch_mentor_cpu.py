@@ -1,0 +1,120 @@
+"""Dispatch committed SC203 CPU packages at the observed five-session limit."""
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import fcntl
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'v24'))
+from kaggle_access import authenticate
+
+ACTIVE = {'QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED'}
+TERMINAL = {'COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED'}
+
+
+def check():
+    assert not Path('STOP').exists() and not Path('../../STOP').exists()
+    assert shutil.disk_usage('.').free >= 50_000_000_000
+    assert subprocess.check_output(['git','branch','--show-current'],text=True).strip() == 'research-v5-panel'
+
+
+def command(*args):
+    result = subprocess.run([sys.executable,*args],capture_output=True,text=True)
+    if result.returncode:
+        raise RuntimeError('Metadata command failed: '+args[0]+'; inspect manifest/log')
+
+
+def rank(path):
+    name=path.parent.name
+    codes=['e1','intelligibility','e2m','e2','e4','e5','e3','e9','e6','e8','e7']
+    if name.startswith('ear-pair-'):
+        code=name.split('-')[2]
+        return (0,codes.index(code) if code in codes else 99,name)
+    if name.startswith('w3-score-p'):
+        return (1,0,name)
+    if name.startswith('a-analysis-'):
+        return (2,0,name)
+    return (3,0,name)
+
+
+def candidate(path):
+    name=path.parent.name
+    return (name.startswith(('ear-pair-','w3-score-p','a-analysis-')) or
+            (name.startswith('a-sweep-') and '-score-' in name))
+
+
+def cycle():
+    check()
+    root=Path('outputs/v25/jobs'); counts=Counter(); targets=[]
+    for path in sorted(root.glob('*/manifest.json')):
+        row=json.loads(path.read_text())
+        if json.loads(path.with_name('kernel-metadata.json').read_text())['enable_gpu']:
+            continue
+        assert row['kernel_ref'].startswith(row['account']+'/sc203-')
+        if row['status'] in ACTIVE:
+            row['status']=authenticate(row['account']).kernels_status(row['kernel_ref']).status.name
+            row['last_checked_utc']=datetime.now(timezone.utc).isoformat()
+            path.write_text(json.dumps(row,indent=2)+'\n')
+        if row['status'] in ACTIVE:
+            counts[row['account']]+=1
+        if candidate(path):
+            targets.append(path)
+            if row['status'] in TERMINAL and not row.get('end_utc'):
+                command('scripts/v25/job.py','collect',str(path.parent))
+                row=json.loads(path.read_text())
+                if row['status']=='COMPLETE' and any(Path(o['path']).name=='RUN_REGISTRY.csv' for o in row.get('outputs',[])):
+                    command('-m','src.v25.toolkit.registry',str(path))
+                print(json.dumps(dict(event='CPU_COLLECTED',job=path.parent.name,status=row['status'])),flush=True)
+    for path in sorted(targets,key=rank):
+        row=json.loads(path.read_text())
+        if row['status']!='PREPARED' or counts[row['account']]>=5:
+            continue
+        # A newly edited/uncommitted package waits for its exact manifest commit.
+        committed=subprocess.run(['git','show','HEAD:'+str(path)],capture_output=True)
+        if committed.returncode or committed.stdout!=path.read_bytes():
+            continue
+        check()
+        command('scripts/v25/job.py','submit',str(path.parent))
+        row=json.loads(path.read_text())
+        if row['status']=='SUBMITTED':
+            assert row['private_verified']
+            counts[row['account']]+=1
+            print(json.dumps(dict(event='CPU_SUBMITTED',job=path.parent.name,account=row['account'])),flush=True)
+        elif row['status']=='SUBMISSION_REJECTED':
+            # Preserve rejection evidence; never retry uncertain acceptance.
+            counts[row['account']]=5
+            print(json.dumps(dict(event='CPU_REJECTED',job=path.parent.name)),flush=True)
+        else:
+            raise RuntimeError('Uncertain submission state: '+path.parent.name)
+    states=Counter(json.loads(p.read_text())['status'] for p in targets)
+    print(json.dumps(dict(event='CPU_QUEUE',utc=datetime.now(timezone.utc).isoformat(),
+        states=dict(states),known_active=dict(counts))),flush=True)
+    return not any(s in states for s in ['PREPARED',*ACTIVE])
+
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--watch',action='store_true')
+    parser.add_argument('--max-hours',type=float,default=72);args=parser.parse_args()
+    assert 0<args.max_hours<=72
+    Path('.qa/v25j').mkdir(parents=True,exist_ok=True)
+    with Path('.qa/v25j/cpu_dispatch.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        deadline=time.monotonic()+args.max_hours*3600
+        while True:
+            try:
+                done=cycle()
+            except Exception as error:
+                print(json.dumps(dict(event='CPU_DISPATCH_STOP',error_type=type(error).__name__,
+                    reason=str(error) if isinstance(error,(AssertionError,RuntimeError)) else 'Platform API; inspect before resume')),flush=True)
+                raise SystemExit(1) from None
+            if done or not args.watch or time.monotonic()>=deadline:
+                return
+            time.sleep(60)
+
+
+if __name__=='__main__':
+    main()

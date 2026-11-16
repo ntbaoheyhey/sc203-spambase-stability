@@ -1,13 +1,13 @@
 # Đối chiếu D-0 — v25
 
-## Hiện hành v25j — 16/11/2026 08:05 VN
+## Hiện hành v25j — 16/11/2026 08:15 VN
 | Mục | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|
 | S1–S3 | DONE | Không STOP; 103335993344 bytes free; legacy+backup5 SHA khớp; pull up-to-date |
-| A reconcile | IN PROGRESS | p00/p02-r2/p03/p05 COMPLETE; p01-r1 CODE ERROR, remote17files/0audio; p01-r2 cap tổng31.186251956944446 |
-| A scoring | IN PROGRESS | p03 ba parts COMPLETE, đã hash+registry; cần score các shards mới |
-| M1 | IN PROGRESS | E1pilot4 COMPLETE160pairs; WORLD8/8 coverage; chưa40/full/second-ear; E9 chưaadopt |
-| W3 | IN PROGRESS | Full8CPU packages đủ192+16repeats, chuẩn bị submit sau commit |
+| A reconcile | DONE | p00/p02-r2/p03/p05 COMPLETE; p01-r1 CODEERROR0audio; p01-r2/p04/p09 RUNNING; dispatcher29880 watch72h, cap31.186251956944446 |
+| A scoring | IN PROGRESS | J02/J11 analysisCOMPLETE;2/40joint; p00/p05scoreSUBMITTED; p02scorelocalqueueCPU5limit |
+| M1 | IN PROGRESS | E1pilot4 COMPLETE160pairs; QwenRUNNING;9full40DSP+ViSQOL packages; noadoptedpair |
+| W3 | IN PROGRESS | 5/8shards SUBMITTED;3capacityrejections đãgiữevidence vàlocalqueue; đủ192+16repeats trongpackages |
 | M2/M3 | NOT STARTED | MILESTONES.md; taxonomy/R1 chưa có; deadline19/20-11 |
 | P/Q/S/T/D | NOT STARTED | Chờ M3; M02/M03/M05 KILL không redo; F8 trống cấm T |
 

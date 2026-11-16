@@ -1,15 +1,15 @@
 # Mốc v25j — giờ Việt Nam (UTC+7)
 
-Cập nhật 16/11/2026 08:02 VN. Trạng thái là tiến độ, không thay thế cổng khoa học.
+Cập nhật 16/11/2026 08:15 VN. Trạng thái là tiến độ, không thay thế cổng khoa học.
 | Mốc / gate | Hạn VN | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|---|
-| 4.0 đối chiếu | 16/11 08:40 | ON TRACK | DISK_AUDIT; pull up-to-date; đang poll 8 jobs; dispatcher 78586 đã kết thúc |
-| M1 ears | 17/11 23:59 | AT RISK | MACHINE_LISTENING_VALIDATION; chưa ear adopted; cần E1/full battery/second ears/Qwen |
-| W3 full192 +16 repeats | 19/11 23:59 | ON TRACK | Pilot COMPLETE; full CPU scoring cần launch 16/11 |
+| 4.0 đối chiếu | 16/11 08:40 | DONE | Poll8/8; thu/hash/registry; p01 sửa cóinventory; dispatcher29880 watch72h, cap31,186/32 |
+| M1 ears | 17/11 23:59 | AT RISK | E1pilot4COMPLETE; QwenRUNNING; 9full40DSP+ViSQOL packages sẵn; ASR/muted còn thiếu |
+| W3 full192 +16 repeats | 19/11 23:59 | ON TRACK | 5/8shards SUBMITTED;3localqueue sauCPUcapacity reject, không tăngcodeattempt |
 | W2 presence + attribution | 19/11 23:59 | AT RISK | Chờ adopted pairs và ngưỡng TRAIN; không dùng test để fit |
 | M2 taxonomy | 19/11 23:59 | AT RISK | Chưa nhóm xác nhận; fallback ít hơn 3 nếu không đủ gate |
 | W5 TRAIN replication | 19/11 hoặc ngay sau R1 | AT RISK | Chờ adopted pairs; Phase R/fgd-dev là cohort replication |
-| A cutoff cho R1 | 19/11 18:00 | AT RISK | HYPERPARAM_IMPORTANCE; phải phân loại p01 ERROR, collect/score shards |
+| A cutoff cho R1 | 19/11 18:00 | AT RISK | J02/J11analysisCOMPLETE;2/40joint; O00scoring; chưaOFAT/fANOVA/H-A1–7 |
 | M3 R1 Markdown + PDF | 20/11 23:59 (hard) | ON TRACK | Chưa viết; giao có gaps nếu thiếu results, số liệu từ file committed |
 | Candidates v2 | Cùng M3 | ON TRACK | ≥12 candidates, ≥4 mới, ≥3 families; phụ thuộc M2/M3 TRAIN evidence |
 | G1 pilot WIN | 30/11 | ON TRACK | Chưa bắt đầu P; M02/M03/M05 KILL kế thừa; cần fresh TRAIN |

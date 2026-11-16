@@ -1,18 +1,51 @@
-# Validation machine-listening — chưa đủ điều kiện sử dụng
+# Validation machine-listening — chưa có adopted pair
 
-Ngày 15/11/2026. **Chưa có ear nào được adopted; chưa có nhãn W2.** Không có human listening.
+Cập nhật 2026-11-16T01:16:40.389261+00:00. Đã kiểm các kết quả dưới đây; full v2 chưa chạy. Không có human listening.
 
-| Lớp kiểm | Kết quả đã quan sát trên Kaggle | Giới hạn |
-|---|---|---|
-| Schema, canonical direction, swapped slots | 3/3 fixtures PASS | Không có waveform/model calls |
-| AUC tie/source-bootstrap, đủ40C/Cv, negative controls, swap thiếu/sai, self false alarms | 5/5 fixtures PASS | Chỉ kiểm logic; không chứng minh ear nhận diện artifact |
-| Qwen pilot4source | Chưa chạy; chờ T5 assets | Không được adopt từ pilot |
-| E9 cepstrum2040,3strengths,40C+40Cv | Synthetic gate PASS; AUC1,0; swap1,0; selfFA0 | Cv harmlessFA29,5%; chưa independent agreement/adoption |
-| E1/audioLLM/quality/combined | E1pilot4 RUNNING; các ears khác chưa đủ validation | Không suy từE9 sangcode khác |
-| Agreement khác feature family trên192 | Chưa chạy | Không công bố presence hoặc3nhóm lỗi |
+| Code | Ear / version | Substrate | n paired | AUC medium [CI95] | Swap | Self FA | Harmless FA | Verdict / thiếu |
+|---|---|---|---:|---|---:|---:|---:|---|
+| E1 | pYIN_microvariation v1 | C | 4 | 0.8750 [0.75, 1.0] | 1.0000 | 0.0000 | 0.0556 | UNVALIDATED — pilot4/controls thiếu |
+| E1 | pYIN_microvariation v1 | Cv | 4 | 0.8125 [0.75, 1.0] | 1.0000 | 0.0000 | 0.0556 | UNVALIDATED — pilot4/controls thiếu |
+| E9 | cepstrum_2040 v1 | C | 40 | 1.0000 [1.0, 1.0] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — synthetic gate PASS; chưa independent pair/confusion |
+| E9 | cepstrum_2040 v1 | Cv | 40 | 1.0000 [1.0, 1.0] | 1.0000 | 0.0000 | 0.2950 | UNVALIDATED — synthetic gate PASS; chưa independent pair/confusion |
+| E1 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E1 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E1 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E1 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E2 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E2 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E2 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E2 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E3 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E3 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E3 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E3 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E4 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E4 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E4 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E4 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E5 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E5 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E5 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E5 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E6 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E6 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E6 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E6 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E7 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E7 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E7 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E7 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E8 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E8 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E8 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E8 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E9 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E9 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E9 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
+| E9 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — package PREPARED |
 
-Bằng chứng: `outputs/v25/jobs/machine-calibration-tests-r1/collected/machine-calibration/{result.json,tests.log}`; private job `lquangnhtt/sc203-v25-machine-calibration-tests-r1`. Python3.13.16, numpy2.1.3; 8tests,0failures,0errors; worker0,476310554sCPU,0GPU,0modelcalls,0audiocalls. Ba metadata files khớp SHA trong manifest. Một registry row đã nhập, total2542.
-
-Gate chưa thay đổi: per code/ear AUCmedium≥0,85, swap≥0,90, identical falsealarms≤10%; đủ40paired sources trêncảC/Cv và đủTRAINharmlesscontrols. Combined phải tựvalidate. Agreementκ≥0,40 hoặcSpearman≥0,50 giữa hai families độclập, không coi haiF0trackers là độclập. Bảngaudio-validation sẽ ghi từngcode/strength/substrate, nvalid, CI, hit@10%FPR, confusion, failure/drop; không thayNA bằng0.
-
-E9 evidence: `t5-focus-e9-validation-r1/collected/focused-detector/validation.json`; xem `DETECTOR_SYNTHETIC.md` cho threshold vàlimitation. Không có nhãnW2 mới.
+**Adopted ears/pairs: chưa có.** E7 không ghép ViSQOL mono thành pair spatial. Intelligibility, muted-instrument subcode, E10 music validation còn thiếu; không suy E5click sang buzz/clipping.
+E1v1 evidence: outputs/v25/jobs/t5-focus-e1-pilot-r1/collected/focused-detector; E9v1 evidence: t5-focus-e9-validation-r1. Fixtures8PASS chỉ kiểm logic, không xác nhận tai.
+Protocolv2: MACHINE_LISTENING_PROTOCOL_v2.md; learn/EARS_V2.md. Gate giữ nguyên AUC≥.85,swap≥.90,selfFA≤.10 và≥40validpaired sources cảC/Cv; threshold C-harmless95%. Full table phải báo hit@10%FPR/confusion vànvalid trướcadoption.
+SauTRAIN, W2 còn cầnagreement khácfamily κ≥.40 hoặcSpearman≥.50; noadoptedpair→presentNA. Cv-only firing chỉgáncodec khihaiadoptedears đồngý; không thayτ từCv hoặcTEST.

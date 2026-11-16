@@ -1,0 +1,79 @@
+[
+  {
+    "observed_utc": "2026-11-16T01:11:40.193402+00:00",
+    "manifest": {
+      "account": "aajayagh",
+      "kernel_ref": "aajayagh/sc203-v25-w3-score-p5-r1",
+      "code_commit": "7b762cc5350bd6d1d61c1d2d7963076e76deb14a",
+      "inputs": [
+        {
+          "ref": "outputs/v25/jobs/w1-audio-aajayagh-r2/collected/w1-audio/result.json",
+          "sha256": "159f454bcc7c3720a203f9c8f6e3f338f0b3893c0a13c7bf020353a596de24a3"
+        },
+        {
+          "ref": "outputs/v25/sample_192.csv",
+          "sha256": "fb708e2b8999a9ea98650743f9b3e03be188e8d03d7f84b463a6d474b9cfcbd2"
+        },
+        {
+          "ref": "outputs/v25/repeats_16.csv",
+          "sha256": "041d1f6899ca9f91557cef91ea1e7dd02b3097f4e3ed265db80bddad2696316f"
+        },
+        {
+          "ref": "outputs/v25/provenance/w3_metric_inputs_aajayagh.json",
+          "sha256": "4935d94f927821e361685656deef8244f4f71fcd27dd41c2fe6e2bcb8ad3782a"
+        },
+        {
+          "ref": "docs/v25/learn/W3.md",
+          "sha256": "9e0c21946cbd9294516f12dce5ad2fb9c83517421d5eeb8dd909f14f9e7a7d5f"
+        }
+      ],
+      "source_hashes": {
+        "metric_runtime.py": "a2b8f742c4bfc83622ac9a90cfda6c2fb79e51a19c419507319cf33a97dc3ea3",
+        "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+        "evaluate_control_multiple_degs_mass.py": "f60e71564599784563fb41daba7c1396ea4e46f240b22040da15589658462083",
+        "extract_kl_ssim_mass.py": "88b80b3f31ecff2cfde17d4ba9da0e8e377e21eef6bdf1ae476f6447895b5d85",
+        "upstream_runtime.py": "1c44f2866629eb976c8bcf750779d6bfc5c73252b144061229d290c91977d126",
+        "paired_metrics.py": "b556aa48a11dabac658579956b2f0e086a9a4f2514d7ae4eeb4873a87d2137e4",
+        "refine_metrics.py": "9f59aabdb163be26bb67fe107abaa82c5818884c65d9c5af4d7dcfb1492406c7",
+        "ablation_metrics.py": "b3f33b8a29e0988cb20b24f23599a47ad0cae81ad7720a49986a4e7a33dcf371",
+        "codec_worker.py": "c9bf2fda217d4d7b34a859613517fac95dc98b7830929a83ac8f50bd25d81445",
+        "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+        "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+        "stage_metric_cache.py": "40c6682824bae457c9feabea1ba5022532497125262944bad9f4dbfe13a9bb80",
+        "metric-cache-manifest.json": "d3adbd7bcb97f4e399c93d1dcccafa6af3b5a7dd75fdcafa5e99783343f180fd",
+        "w3_score_worker.py": "38867be8a456287de38fd906e1c0503c246603234ddaa7e7ac78806ff09f7a29",
+        "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+        "segments.py": "897c6ca52b0faa196c33ddb21d40d3411e1efea6dbe751d11f708ea6f6fe2a03"
+      },
+      "script_sha256": "8bc419515215899d11e34a177a404e233f98a50aecb9bcce6a2c1c2b57f214e5",
+      "outputs": [],
+      "start_utc": "2026-11-16T01:05:43.054871+00:00",
+      "end_utc": null,
+      "gpu_hours": 0,
+      "cpu_hours": 0,
+      "status": "SUBMISSION_REJECTED",
+      "failure_cause": {
+        "error": "Maximum batch CPU session count of 5 reached.",
+        "invalid_kernels": [],
+        "invalid_datasets": []
+      },
+      "timeout_s": 36000,
+      "attempt": 1,
+      "created_utc": "2026-11-16T01:02:20.952747+00:00",
+      "result_path": "w3-score/result.json",
+      "collect_roots": [
+        "w3-score",
+        "runtime-lock.json",
+        "offline-bootstrap"
+      ],
+      "independent_repeat_scoring": true,
+      "labels_produced": 0,
+      "phase": "part",
+      "submission_commit": "4bcb471d2d5e3abe01e1d0524433fec76d0b61c1",
+      "version": 0,
+      "kernel_id": 0
+    },
+    "classification": "PLATFORM_CPU_CAPACITY_REJECTED_BEFORE_CODE",
+    "code_attempt_charged": false
+  }
+]

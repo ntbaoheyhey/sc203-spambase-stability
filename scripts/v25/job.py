@@ -61,6 +61,24 @@ def main():
         metadata = json.loads((folder/'kernel-metadata.json').read_text())
         assert metadata['is_private'] is True and metadata['id'].startswith(account+'/sc203-')
         gpu = metadata['enable_gpu']
+        if not gpu:
+            active = []
+            for other in sorted((root/'outputs/v25/jobs').glob('*/manifest.json')):
+                if other.resolve() == path.resolve():
+                    continue
+                row = json.loads(other.read_text())
+                if row.get('account') != account or row.get('status') not in ['QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED']:
+                    continue
+                if json.loads(other.with_name('kernel-metadata.json').read_text())['enable_gpu']:
+                    continue
+                assert row['kernel_ref'].startswith(account+'/sc203-')
+                row['status'] = api.kernels_status(row['kernel_ref']).status.name
+                row['last_checked_utc'] = now(); write(other,row)
+                if row['status'] not in ['COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
+                    active.append(dict(kernel_ref=row['kernel_ref'],status=row['status']))
+            assert len(active)<5, 'Known SC203 CPU capacity full; retain package for next free slot'
+            manifest['capacity_before'] = dict(observed_utc=now(),known_active=active,limit=5,
+                scope='known v25 CPU sessions; server remains authoritative')
         if gpu:
             # Refresh known SC203 batch sessions; queued jobs also occupy the
             # observed two-session allowance. Submission is always sequential.
@@ -174,7 +192,15 @@ def main():
             log = '\n'.join(logs)
             import re
             log = re.sub(r'https?://\S+', '[URL]', log)
-            (folder/'kernel.log').write_text(log)
+            encoded_log = log.encode()
+            manifest['remote_log'] = dict(kernel_ref=manifest['kernel_ref'],bytes=len(encoded_log),
+                sha256=hashlib.sha256(encoded_log).hexdigest(),normalization='URLs redacted; output-page logs joined by newline')
+            if len(encoded_log) < 5_000_000:
+                (folder/'kernel.log').write_text(log)
+            else:
+                # Full evidence stays in the private kernel; preserve its hash
+                # and a bounded diagnostic excerpt, never commit a huge log.
+                (folder/'kernel-excerpt.log').write_text(log[:20000]+'\n[... full private log: see manifest.remote_log ...]\n'+log[-20000:])
             manifest['outputs'] = outputs; manifest['remote_only_outputs'] = remote_only; manifest['end_utc'] = now()
             result_path = folder/'collected'/manifest.get('result_path','t0/result.json')
             if result_path.exists():

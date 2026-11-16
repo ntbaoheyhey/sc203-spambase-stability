@@ -117,6 +117,9 @@ H-Afp16-init smoke16/16 PASS và budget8/8 PASS vẫn áp dụng p01-r2, cùng c
 H-ML1 được launch dưới80calls/3600s, prompt v1 giữ nguyên. Tạm ưu tiên một GPU slot ownerlquangnhtt cho mentor trước restart A dispatcher; không cancel job. Pilot chỉ feasibility, không adopt code từ4sources.
 P03 chunk analysis và các score p00/p02/p05 là thực thi H-A1–7 đã đăng ký, không dùng số mới để đổi matrix; fANOVA chờ đủ40joint. Không dùng ears chưaadopt để kết luận detector hypotheses.
 
+## H-EARS-v2 — trước full40, 16/11/2026
+TRAIN E1pilot cho thấy PCM16overload, không thiếuWORLD/pYINcoverage. Dựđoán transportheadroom+inversegain có error≤g/32768 mà không clipping; fixturefail chặnfull. Giữ40IDs/injections/primaryscores. H-E1full giữpYINmicrovariation; H-E2/E3/E4/E5/E6/E7/E8/E9 dùngscores hiệnhữu và3strengths đãkhóa. Dựđoán mỗi taiDSP và ViSQOL_shared_headroom có mediumAUC≥.85,swap≥.90,selfFA≤.10 ởcả40C/40Cv; bất kỳfail/thiếun chặnadoption riêngear/code. TaiViSQOL dựkiếnkhôngđủ choE7 do mono, không coiDSP+mono làpairspatial. Crossartifactmedium,harmlessFA vàmatchedCv đượcreport, khôngthaythresholdC95 saukếtquả. CPUcap≤43200s/job; GPU0; khôngTEST/phươngpháprestoration/listening.
+
 ## H-Astats — 2026-11-15T18:19:54.596434+00:00, trước phân tích quality A
 Dụng cụ phải giữ pairing theo64 source IDs; từ chối duplicate config/source, test rows, parameter/binding/support mismatch và thiếu source. Constant-shift synthetic contrast phải có CI đúng shift; FAD low-rank phải bằng pinned trong1e−6. Cap300s CPU fixtures; fail bất kỳ điều kiện chặn aggregate. Phân tích partial chỉ mô tả config đủ64, không chọn config khi sweep thiếu; so S cần O00. Không thay H-A1–7 hoặc methods gates.
 

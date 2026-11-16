@@ -1,17 +1,15 @@
-# SC203 v25j — IN_PROGRESS, 2026-11-16 08:02 VN
-REQUEST_v25j ưu tiên: mentor M1→M2→M3, sau đó paper P/Q/S/T/D; không redo DONE.
-Chỉ worktree/branch research-v5-panel; STOP vắng; disk103335993344bytes;5legacy vàbackup hashes nguyên.
-Mac chỉ edit/package/AST/metadata; compute/tests Kaggle; EXACT FP32+pinned CPU; T8 NOT ADOPTED.
-K1 short/long proxy COMPLETE;4long sources lagspan≈8160samples; không natural90s, H-b/fullH-d chưa đủ.
-M02/M03/M05 full aggregate COMPLETE/KILL; chưa WIN; không scale hoặc tune lại24dev/10reserve.
-M02 ΔViSQOL+.0009305 CI99.1667[.0002766,.0018009]; ΔFAD+.04438 CI95[.02550,.06687].
-Diagnostic COMPLETE24: RMSdelta M02=.01026,M03=.05213; pairedCI95 âm; post-hoc, không đổi verdict.
-A khóa62×64; p00/p02-r2/p03/p05 COMPLETE (64/128/128/128 outputs); p01-r1 ERROR trước audio.
-Poll8jobs hoàn tất; p03score3parts COMPLETE, E1pilot4 COMPLETE. Dispatcher78586 đã kết thúc vì p01.
-FP16repair16/16,budget8/8PASS; p01-r2 cùng sửa đã qua smoke, remote inventory0audio; cap mới31.186251956944446≤32.
-Nếu p01lỗi: collect/inventory/ classify trước prepare_a_repair; không duplicate hoặc vượt32; tối đa3codeattempts.
-P03 scorep0/p1/p2 đã collect+registry; cần chunk analysis. W3 full8CPU packages và Qwen80calls đã đóng gói trước submit.
-A-stats6/6PASS; chunkworker/packager AST-valid chưaqualityrun; fANOVA cần đủ40joint; chưa H-A1–7verdict.
-E9focused40COMPLETE/chưaadopt; CvharmlessFA29.5%. E1pilot4 feasible nhưng PCM16 bịoverload ở4controls; full chưa chạy.
-Registry6755 đã kiểm; chưa ear adopted hoặc taxonomy. MILESTONES chứa deadline17/19/20-11.
-F8 trống: không PhaseT; W1/W3 test192 chỉ mô tả, không tune/chọn method. PR#4 giữdraft, khôngmerge.
+# SC203 v25j — IN_PROGRESS 2026-11-16T01:16:40.389261+00:00
+REQUEST_v25j ưu tiên: M1→M2→M3 rồi P/Q/S/T/D; không redo DONE; PR#4 draft, khôngmerge.
+SC203-only/worktree research-v5-panel; STOPvắng; disk>50GB;5legacy hashes nguyên; Mac metadata/AST.
+K0/K1/T0–T3/T6/T7 DONE kếthừa; EXACT+pinnedCPU, T8 NOTADOPTED; K1 H-b/d chưađủE9.
+M02/M03/M05 KILL; không tune24dev,10reserveđóng; chưaG1/G2/G3/FREEZE.
+A62×64:4allocations COMPLETE(p00/p02-r2/p03/p05),3RUNNING(p01-r2/p04/p09),6PREPARED.
+DispatcherGPU29880 watch72h, .qa/v25j/a_dispatch.log; cap31.186251956944446≤32,2slots/account,freshquota.
+P01-r1 lỗi deepcopy trướcaudio; inventory17files/0audio; r2 dùngcore16/16smoke, budget8/8PASS.
+P03score+analysis COMPLETE J02/J11;2/40joint; O00scorepending nênchưaOFAT/fANOVA/H-A1–7verdict.
+W3:5/8shardsSUBMITTED;3localqueue cóplatformCPU5limit evidence; pinnedCPU/192+16repeats/chỉmôtả.
+E1pilot4 COMPLETE160pairs; mediumAUC C.875/Cv.8125; PCM16overload4controls; khôngadopt.
+Qwen80calls/3600s RUNNING, promptv1; 9ear-pair-v2 full40 packages đónggói, chưaRUNNING.
+Protocolv2/newcontrols/DSP+ViSQOL đượckhóa; CPUdispatcher ưu tiênears,limit5; ASR/mutedsubcode cầnlàm.
+Registry6757; M1deadline17/11, M2=19/11, Acutoff19/11 18h, R1hard20/11 23:59VN.
+F8trống: khôngofficialtestPhaseT; taxonomy/noears chưaDONE. Tiếp: queueears, ASR/muted, W3aggregate/R1.

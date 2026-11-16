@@ -42,3 +42,8 @@ REQUEST §3.4 quy định “max 3 attempts per job”. Vì đã gửi3 lần (k
 ## v25c — ngoại lệ T4 đã được cấp
 
 Người dùng cho phép đúng một t4-browser-r4 với pip-environment fix; nếu r4 thất bại, không retry: phát dry-run kit riêng tư, checklist 5 bước cho R1 rồi tiếp tục các mục khác. Không còn chờ xác nhận để gửi r4. Platform failure trước code không tính vào giới hạn 3 lần theo §0b.
+# 16/11/2026 08:15 VN — soft blockers v25j
+- W3p5–7 vàp02scorep0–2: server CPUlimit5 trướccode. Giữ platform-rejections.json; cùngpackage vào queue, ưu tiênmentor; khôngtăngcodeattempt, khôngcancel/migrate.
+- E1pilot:4PCM16controls overload trênstemFLOAT; protocolv2 đãkhóaheadroom/inversegain trướcfull, giữpilot/gates/40IDs. Chưađủ40validation/second-ear/labels.
+- Direct web tool route404; dùng connected search_service web tool đọc primarysources. OpenReview hiệnchallenge; giữbằngchứngL0 cũ, khôngnói đãđọc lại nội dungreview mới.
+- Bốn inferencekernel.log >5MB chưacommit; bằngchứng đầyđủ ởprivateKaggle vàlocal, khôngxóa. Collector mới chỉgiữref+hash+excerpt khi log>5MB.
