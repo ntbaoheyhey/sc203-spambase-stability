@@ -33,13 +33,54 @@
     "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
   },
   "script_sha256": "2bb80604ad8a5fc68d70c4cf8bc3c544258155ace21c986dbef9199889b51cf2",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/asr-tests.log",
+      "bytes": 322,
+      "sha256": "f94f331897d4f445905d13525fb906bb1a1a2fdd7f5be2e1ed8ea6b677b3b6c4"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/RUN_REGISTRY.csv",
+      "bytes": 98747,
+      "sha256": "319b2a07247899efc5980c0c1bcca3c9dd21059a8a810049b427c85abe14f9f9"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/checkpoint.json",
+      "bytes": 297,
+      "sha256": "a64875ffd49482436a711142cbfc45b6fa3e86daced9f69b91115e9472374ef5"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/ear-visqol-23in3fpj/pairs.csv",
+      "bytes": 431,
+      "sha256": "1e7d447de0749450dfe3795a3f532193802f76386680570a08f810d544e593f4"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/ear-visqol-23in3fpj/scores.csv",
+      "bytes": 4730,
+      "sha256": "1e0285cdb0c30108705bb1d9502a9498164de085f16a79a3a7784e327eccf7b5"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/records.jsonl",
+      "bytes": 363339,
+      "sha256": "fab50c778c2e1eed3e620c7a63e1a2ea5f55b23fba0563c0e6013aa63f296a4e"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/intelligibility/transport-fixtures.json",
+      "bytes": 723,
+      "sha256": "5d5ade37923ba8ff7866c894553e657091ba71f01963b31165a3110f03907614"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-pilot-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
   "start_utc": "2026-11-16T01:32:24.804713+00:00",
-  "end_utc": null,
+  "end_utc": "2026-11-16T02:32:57.865634+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "RUNNING",
-  "failure_cause": null,
+  "status": "CANCEL_ACKNOWLEDGED",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
   "timeout_s": 3600,
   "attempt": 1,
   "created_utc": "2026-11-16T01:32:02.543001+00:00",
@@ -82,5 +123,20 @@
   "version": 1,
   "kernel_id": 145298772,
   "private_verified": true,
-  "last_checked_utc": "2026-11-16T02:28:31.079517+00:00"
+  "last_checked_utc": "2026-11-16T02:32:51.528128+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-16T02:32:51.528217+00:00",
+    "used_hours": 23.67404616138889,
+    "reserved_hours": 0.0,
+    "available_hours": 6.325953838611111
+  },
+  "account_quota_used_delta_hours": 1.9862576819444442,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-intelligibility-pilot-r1",
+    "bytes": 744,
+    "sha256": "7716b3dd361cb5acb362da2b5a598d6dbcada01fc061d27d0363dc3a2a2aa2ce",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

@@ -147,3 +147,6 @@ Prediction: metadata thật của a-score-pilot ánh xạ duy nhất sang O00 b�
 
 ## H-W2-stems — trước asset execution 16/11
 Prediction kỹ thuật: đủ 192 items ×5 arms, hash waveform giữ W1, stem stereo/44100Hz/1323000frames hữu hạn và settings/checkpoint khớp T5. Bác bỏ nếu thiếu một pair, hash/shape sai hoặc cache provenance sai. Reuse78 C stems owner-local; 114 C phải tách lại vì cache cross-owner không đọc được, không tạo lại labels T6. Không fit threshold, không chọn phương pháp hoặc thêm TEST source. Budget mentor cap7200s trên2T4; toàn bộ audio/model ởKaggle.
+
+## H-A-importance-fixtures — trước full importance
+Prediction: chỉ nhận đúng40joint×64TRAIN; one-hot từ categorical space khóa; held-out config không nằm trong39training configs; constant outcome không có importance để diễn giải; known seed-shifts0..4 cho floor3.55; pure categorical target đứng đầu và deterministic với seed20261116. Bất kỳ fixture fail chặn full importance. RF64trees/depth64 không tune. Runtime và fixtures tách audio evaluator; chưa có verdict H-A1–7.

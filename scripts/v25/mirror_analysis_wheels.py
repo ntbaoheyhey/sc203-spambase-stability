@@ -24,12 +24,24 @@ def main():
     assert manifest['status']=='COMPLETE' and manifest['account']=='lquangnhtt'
     assert any(o['path']==str(path) and o['sha256']==digest for o in manifest['outputs'])
     receipt=Path('outputs/v25/provenance')/('analysis_wheels_'+args.account+'.json')
-    assert not receipt.exists(), 'Inspect existing receipt rather than duplicate dataset'
-    source_api=authenticate(manifest['account']);api=authenticate(args.account)
+    if receipt.exists():
+        record=json.loads(receipt.read_text())
+        assert record['ref']==args.account+'/sc203-v25-analysis-wheels'
+        assert record['archive_sha256']==result['archive_sha256'] and not record['sharing_changes']
+        api=authenticate(args.account)
+        get=ApiGetDatasetMetadataRequest();get.owner_slug,get.dataset_slug=record['ref'].split('/')
+        with api.build_kaggle_client() as client:checked=client.datasets.dataset_api_client.get_dataset_metadata(get)
+        assert not checked.error_message and checked.info.is_private
+        record['private_verified']=True;receipt.write_text(json.dumps(record,indent=2)+'\n')
+        print(record['ref'],'PRIVATE_VERIFIED; no duplicate create',flush=True)
+        return
+    source_api=authenticate(manifest['account'])
     entries={e.file_name:e for p in output_pages(source_api,manifest['kernel_ref']) for e in p.files}
     response=requests.get(entries['analysis-wheels/analysis-wheels.bin'].url,timeout=120)
     assert response.status_code==200 and len(response.content)==result['archive_bytes']<5_000_000
     assert hashlib.sha256(response.content).hexdigest()==result['archive_sha256']
+    # authenticate changes process-scoped credentials; finish the source read first.
+    api=authenticate(args.account)
     files=[]
     for name,body in [('analysis-wheels.bin',response.content),('result.json',path.read_bytes())]:
         req=ApiStartBlobUploadRequest();req.type=ApiBlobType.DATASET;req.name=name;req.content_length=len(body)
