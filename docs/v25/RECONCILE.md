@@ -1,15 +1,15 @@
 # Đối chiếu D-0 — v25
 
-## Hiện hành v25j — 16/11/2026 08:15 VN
+## Hiện hành v25j — 2026-11-16T01:48:07.128293+00:00
 | Mục | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|
-| S1–S3 | DONE | Không STOP; 103335993344 bytes free; legacy+backup5 SHA khớp; pull up-to-date |
-| A reconcile | DONE | p00/p02-r2/p03/p05 COMPLETE; p01-r1 CODEERROR0audio; p01-r2/p04/p09 RUNNING; dispatcher29880 watch72h, cap31.186251956944446 |
-| A scoring | IN PROGRESS | J02/J11 analysisCOMPLETE;2/40joint; p00/p05scoreSUBMITTED; p02scorelocalqueueCPU5limit |
-| M1 | IN PROGRESS | E1pilot4 COMPLETE160pairs; QwenRUNNING;9full40DSP+ViSQOL packages; noadoptedpair |
-| W3 | IN PROGRESS | 5/8shards SUBMITTED;3capacityrejections đãgiữevidence vàlocalqueue; đủ192+16repeats trongpackages |
-| M2/M3 | NOT STARTED | MILESTONES.md; taxonomy/R1 chưa có; deadline19/20-11 |
-| P/Q/S/T/D | NOT STARTED | Chờ M3; M02/M03/M05 KILL không redo; F8 trống cấm T |
+| S1–S3 | DONE | Không STOP; 104134447104 bytes free; legacy5 SHA nguyên; session36633/push đã kiểm |
+| A reconcile | IN PROGRESS | {'COMPLETE': 4, 'RUNNING': 3, 'PREPARED': 6}; reservation31.186251956944446/32; dispatcher['29880'] |
+| A scoring | IN PROGRESS | J02/J11 analysis có; O00 đang scoring; chưa OFAT/fANOVA |
+| M1 | IN PROGRESS | full40 {'PREPARED': 8, 'RUNNING': 1}; Qwen schemaFAIL0/80; ASR RUNNING; chưa adopted pair |
+| W3 | IN PROGRESS | {'RUNNING': 5, 'PREPARED': 3}; full aggregate chưa chạy; không fit từ TEST |
+| M2/M3 | IN PROGRESS | W2/taxonomy chờ M1; R1 learn đã viết; chưa PDF |
+| P/Q/S/T/D | NOT STARTED | Chờ M3; F8 trống cấm Phase T |
 
 Các bảng dưới là lịch sử v25g/v25i; trạng thái mới ưu tiên bảng hiện hành và manifest.
 
@@ -69,4 +69,10 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 Đã kiểm session36633/push6cba41fb10, STOP vắng, legacy5SHA nguyên. GPU dispatcher['29880'], CPU dispatcher['34073']; mỗi loại tối đa1. A {'COMPLETE': 4, 'RUNNING': 3, 'PREPARED': 6}; W3 {'RUNNING': 5, 'PREPARED': 3}; ears {'PREPARED': 9}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.
 
 ## Tiếp tục 2026-11-16T01:43:43.248597+00:00
+Đã kiểm session36633/push6cba41fb10, STOP vắng, legacy5SHA nguyên. GPU dispatcher['29880'], CPU dispatcher['34073']; mỗi loại tối đa1. A {'COMPLETE': 4, 'RUNNING': 3, 'PREPARED': 6}; W3 {'RUNNING': 5, 'PREPARED': 3}; ears {'PREPARED': 8, 'RUNNING': 1}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.
+
+## Tiếp tục 2026-11-16T01:47:38.810807+00:00
+Đã kiểm session36633/push6cba41fb10, STOP vắng, legacy5SHA nguyên. GPU dispatcher['29880'], CPU dispatcher['34073']; mỗi loại tối đa1. A {'COMPLETE': 4, 'RUNNING': 3, 'PREPARED': 6}; W3 {'RUNNING': 5, 'PREPARED': 3}; ears {'PREPARED': 8, 'RUNNING': 1}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.
+
+## Tiếp tục 2026-11-16T01:48:07.128293+00:00
 Đã kiểm session36633/push6cba41fb10, STOP vắng, legacy5SHA nguyên. GPU dispatcher['29880'], CPU dispatcher['34073']; mỗi loại tối đa1. A {'COMPLETE': 4, 'RUNNING': 3, 'PREPARED': 6}; W3 {'RUNNING': 5, 'PREPARED': 3}; ears {'PREPARED': 8, 'RUNNING': 1}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.

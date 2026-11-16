@@ -131,3 +131,6 @@ Whisper-small pinned CER so C pseudo-reference và ViSQOL làhai họ độc l�
 ## H-E2m-v1 và H-NVassets — trước launch
 E2m: attenuate một estimatednonvocalstem mạnh nhất trongC ở3/6/12dB, chènfullmix rồire-separate từngcandidate/order; maxstemdrop trừglobalmedian làlevel family, ViSQOL làquality family. GatesAUCmedium≥.85,swap≥.90,selfFA≤.10,40validC/Cv/fullcontrols; thiếu/failbấtkỳgate→khôngadopt. Absolute drop≥3dB làđiềukiệnpresencebổsung. Pilot4khôngadopt. Recipe,confusion vàcoverage khóa learn/MUTED_INSTRUMENT.md.
 NVassets:40T6no_vocalTRAIN SHA-rank seed20261116:T5novocal, loạiK1/T5vocal; đủC/CvFP32mode/stems/hash/length làassetgate, thiếu1nguồnkhôngbù. Đây làdomaincalibration đểkiểmno-vocaltransport, khôngmethodselection/testtuning. Learn/NONVOCAL_VALIDATION.md khóa trướclaunch.
+# H-W3-aggregate-v1 — khóa 16/11/2026 trước full aggregation
+
+Hạ tầng đo lường: đủ192 nguồn ×5arms và16repeats ×5arms; repeated whole/5s/local1s phải identical; thin-SVD FAD trên từng cohort khớp pinned recipe <1e−6. Falsifier: thiếu/duplicate, drift, hash/binding sai hoặc parity fail → không phát bảng full-panel. Fixtures paired source và NA phải PASS trên Kaggle trước full job. Không giả thuyết method gain và không dùng TEST cho lựa chọn; metric intervals là mô tả.
