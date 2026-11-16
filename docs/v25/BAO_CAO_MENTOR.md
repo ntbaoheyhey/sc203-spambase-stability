@@ -60,9 +60,9 @@ Các mẫu này thuộc tập kiểm tra chính thức và **chỉ dùng mô t�
 
 # 3. Lỗi đầu vào, lỗi đầu ra và nguồn gây lỗi
 
-**Trả lời:** đã có đủ các phiên bản audio để đối chiếu, nhưng sheet phân loại lỗi còn chờ các bộ phát hiện được chấp nhận tại mốc chốt. Hiện chưa có tỷ lệ có thể quy cho đầu vào, bộ mã hóa–giải mã hoặc bộ sinh.
+**Trả lời:** đã có đủ các phiên bản audio để đối chiếu, nhưng bảng lỗi theo từng mẫu còn chờ các bộ phát hiện được chấp nhận tại mốc chốt. Hiện chưa có tỷ lệ có thể quy cho đầu vào, bộ mã hóa–giải mã hoặc bộ sinh.
 
-| Kết luận cần trong sheet | So sánh dùng để xác định | Tình trạng |
+| Kết luận cần trong bảng | So sánh dùng để xác định | Tình trạng |
 |---|---|---|
 | Lỗi đã có ở đầu vào | Đầu vào suy giảm so với bản sạch | Chưa xác định |
 | Lỗi có sẵn và chưa được sửa | Cùng lỗi ở đầu vào và đầu ra SonicMaster | Chưa xác định |
@@ -72,13 +72,13 @@ Các mẫu này thuộc tập kiểm tra chính thức và **chỉ dùng mô t�
 
 *Bảng quy tắc phân loại, chưa có tỷ lệ đo. Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.*
 
-**Các con số đã kiểm:** 192 nguồn × 5 phiên bản; bộ stems hỗ trợ đã đủ 960 định danh và khớp nguồn. Chưa có nhãn hiện diện được xác nhận. Các phiên bản của cùng nguồn luôn đi cùng nhau trong phép so sánh.
+**Các con số đã kiểm:** 192 nguồn × 5 phiên bản; các phần giọng hát và nhạc cụ đã tách đủ 960 định danh, khớp đúng nguồn. Chưa có nhãn hiện diện được xác nhận. Các phiên bản của cùng nguồn luôn đi cùng nhau trong phép so sánh.
 
 **Giới hạn:** hai bộ phát hiện phải độc lập về họ phương pháp, đạt kiểm chứng trên đúng miền dữ liệu và đủ đồng thuận. Một bộ phát hiện đơn lẻ chỉ cung cấp mô tả; không tự tạo nhãn khẳng định. Bất đồng, thiếu miền kiểm chứng hoặc thiếu phép đo phải để “chưa xác định”.
 
-Không có phiên bản wrapper chính thức tương ứng cho toàn bộ panel này; vì vậy không quy lỗi wrapper từ các đối chứng hiện có. Kết quả riêng về wrapper đã được lưu trong phụ lục, không mở thêm thử nghiệm cho báo cáo này.
+Không có đầu ra tương ứng của chương trình chạy chính thức cho toàn bộ bộ mẫu này; vì vậy chưa thể quy lỗi cho cách chia và ghép đoạn audio của chương trình đó. Kết quả chẩn đoán riêng đã được lưu trong phụ lục.
 
-[Quy tắc nhãn và attribution](MACHINE_LISTENING_PROTOCOL_v2.md). Sheet cuối sẽ giữ định danh nguồn, miền, nhãn, lý do thiếu và nguồn bằng chứng.
+[Quy tắc nhãn và nguồn gây lỗi](MACHINE_LISTENING_PROTOCOL_v2.md). Bảng cuối sẽ giữ định danh nguồn, miền, nhãn, lý do thiếu và nguồn bằng chứng.
 
 \newpage
 
@@ -93,7 +93,7 @@ Không có phiên bản wrapper chính thức tương ứng cho toàn bộ panel
 | Mel-SSIM | Độ tương đồng phổ mel; cao hơn | Chờ tổng hợp | Chờ tổng hợp |
 | PQ | Điểm chất lượng từ mô hình đánh giá; cao hơn | Chờ tổng hợp | Chờ tổng hợp |
 
-*Đây là bảng metric toàn panel đang chờ số; chưa phải bảng metric của nhóm lỗi.*
+*Đây là bảng metric cho toàn bộ 192 mẫu đang chờ số; chưa phải bảng metric của nhóm lỗi.*
 
 **Đã kiểm:** cả hai phía dùng cùng bộ đánh giá CPU, số học FP32 và cùng đoạn audio hợp lệ. Bước tổng hợp đã kiểm 16 nguồn lặp, với 2.960 phép đối chiếu cho kết quả giống nhau. Không cộng các lần lặp vào 192 nguồn.
 
@@ -101,7 +101,7 @@ Bản cuối sẽ báo số nguồn hợp lệ, ước lượng và khoảng tin
 
 **Giới hạn:** FAD là điểm của một tập, không có “FAD từng clip”. Cỡ mẫu nhỏ vẫn gây sai lệch dù đã có khoảng tin cậy bootstrap. Điểm mô hình không chứng minh sở thích của người nghe. Không được suy rằng metric tăng nghĩa là mọi loại lỗi đều giảm.
 
-[Bằng chứng tám shard và hợp đồng đo](learn/W3.md). Khi có nhóm lỗi hợp lệ, mỗi bảng theo nhóm sẽ ghi rõ giới hạn kiểm chứng nhãn tự động.
+[Bằng chứng tám phần chấm và quy tắc đo](learn/W3.md). Khi có nhóm lỗi hợp lệ, mỗi bảng theo nhóm sẽ ghi rõ giới hạn kiểm chứng nhãn tự động.
 
 \newpage
 
@@ -111,7 +111,7 @@ Bản cuối sẽ báo số nguồn hợp lệ, ước lượng và khoảng tin
 
 | Nội dung | Điều đã biết | Giới hạn đối với báo cáo này |
 |---|---|---|
-| Giọng robot và khả năng hiểu lời | Bài gốc nêu hạn chế của biểu diễn tiềm ẩn | Chưa có tỷ lệ lỗi được xác nhận trên panel |
+| Giọng robot và khả năng hiểu lời | Bài gốc nêu hạn chế của biểu diễn tiềm ẩn | Chưa có tỷ lệ lỗi được xác nhận trên bộ mẫu |
 | Suy giảm chi tiết nhạc cụ | Là hướng chẩn đoán đang kiểm | Chưa có kết luận từ bộ kiểm đầy đủ |
 | Phạm vi dữ liệu | Chỉ một dataset; đầu vào có suy giảm tổng hợp | Chưa suy rộng sang bản thu tự nhiên hoặc dataset khác |
 | Phản biện về phạm vi, dữ liệu tổng hợp và tính mới | Thông tin do reviewer của nhóm bàn giao | Chưa xác minh trực tiếp toàn bộ nội dung OpenReview |
@@ -127,15 +127,17 @@ Bản cuối sẽ báo số nguồn hợp lệ, ước lượng và khoảng tin
 
 # 6. Yêu cầu của trợ giảng và việc còn lại
 
-**Trả lời:** nhật ký chạy và thời gian suy luận đã có; cấu hình gốc đã đủ điểm cho 64 nguồn. Kết luận về mức ảnh hưởng siêu tham số còn chờ phân tích đối chiếu, các phép đổi một yếu tố và độ dao động do seed.
+**Trả lời:** nhật ký chạy và thời gian suy luận đã có; cấu hình gốc đã phân tích đủ 64 nguồn. Kết luận về mức ảnh hưởng siêu tham số còn chờ các phép đổi một yếu tố và độ dao động do seed.
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 17.589 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
+| Nhật ký từng lượt chạy | 17.628 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thay đổi một yếu tố | 22 cấu hình, kể cả cấu hình gốc, đã khóa | Đủ điểm chất lượng và đối chiếu với seed 0–4 |
-| Tương tác nhiều yếu tố | 7/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
+| Tương tác nhiều yếu tố | 8/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
 | Hội nghị đích | ICML 2027, hạng A*, lịch đã đối soát | Chưa kết luận đóng góp hiện tại đủ tính mới |
+
+**Cấu hình gốc trên 64 nguồn huấn luyện:** PQ 7,869 [7,734; 7,985], ViSQOL 3,917 [3,858; 3,972], FAD 0,321 [0,313; 0,376]; ngoặc vuông là khoảng tin cậy 95%. Đây không phải kết quả của bộ 192 mẫu.
 
 **Giới hạn diễn giải:** đủ thời gian suy luận không có nghĩa là đủ kết quả chất lượng. Hiện chưa xếp hạng siêu tham số. Hiệu ứng phải được so với mức dao động giữa seed; kết quả đổi nhiều yếu tố chưa đủ chỉ được báo mô tả.
 
@@ -177,7 +179,7 @@ Rule taxonomy khóa trước: ưu tiên giọng robot nếu được xác nhận
 
 **Evaluator:** pinned CPU FP32, common support 1.320.960 frames; loại 2.040 frames padding đuôi. Giữ nguyên preprocessing và model hashes. Scalar bootstrap 10.000, FAD bootstrap 2.000, seed 20261116; CI95% mô tả theo nguồn, không tự là kiểm định chọn method.
 
-**Phase A:** đủ 3.968 timing rows, 62 cấu hình × 64 nguồn. Thời gian giữ cả lazy VAE load, export/load báo riêng. Chưa kết luận speedup nhân quả từ các phiên này. O00 là reference; allocation p00 là J20. Bốn waveform timing-pilot được reuse theo source/parameter/hash, không inference lại. Joint đã phân tích gồm J01/J02/J09/J11/J16/J20/J39. O00 và J34 đã đủ điểm của 64 nguồn, đang chuẩn bị phân tích trên CPU; fANOVA pending.
+**Phase A:** đủ 3.968 timing rows, 62 cấu hình × 64 nguồn. Thời gian giữ cả lazy VAE load, export/load báo riêng. Chưa kết luận speedup nhân quả từ các phiên này. O00 là reference; allocation p00 là J20. Bốn waveform timing-pilot được reuse theo source/parameter/hash, không inference lại. Joint đã phân tích gồm J01/J02/J09/J11/J16/J20/J34/J39. O00 đã phân tích đủ 64 nguồn trên CPU; fANOVA pending. [Số và khoảng tin cậy cấu hình gốc](../../outputs/v25/jobs/a-analysis-o00-j34-r1/collected/a-analysis/O00.json).
 
 **Compute:** người dùng đã bỏ trần quota dự án và trần theo pilot/session. Số 31,186251956944446 giờ là reservation lịch sử bảo thủ của Phase A, không còn là trần và không phải thời gian thực đã dùng. Vẫn đọc quota thật trước GPU, tối đa 2 GPU và 5 CPU/account; audio/model không tải về Mac.
 

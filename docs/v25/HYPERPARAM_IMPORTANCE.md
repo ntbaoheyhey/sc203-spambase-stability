@@ -1,6 +1,6 @@
 # Phase A — tiến độ và số mô tả đã kiểm
 
-Cập nhật 2026-11-16T09:01:37.022102+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 7 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 7/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
+Cập nhật 2026-11-16T09:05:10.896886+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 9 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 8/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
 
 ## Hợp đồng giữ nguyên
 62 cấu hình × 64 nguồn official TRAIN, tách biệt theo nguồn; 22 cấu hình OFAT gồm O00 và 40 cấu hình joint. Matrix SHA `ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb`. EXACT FP32 là reference; pinned CPU FP32 evaluator, T8 NOT ADOPTED. Audio suy luận và chấm điểm chỉ ở hai tài khoản đã có dữ liệu Phase A. Metadata phân tích được chép riêng tư sang tài khoản còn chỗ chạy CPU; không thử lại staging audio trên sáu tài khoản đã loại.
@@ -20,11 +20,13 @@ CI 95% dùng bootstrap theo cặp nguồn: 10.000 lần cho scalar và 2.000 l�
 | J11 | 7.742543 [7.598825; 7.870500] | 3.818108 [3.759295; 3.874654] | 0.455572 [0.437244; 0.526083] | `outputs/v25/jobs/a-analysis-p03-r1/collected/a-analysis/J11.json` |
 | J16 | 7.668086 [7.505165; 7.812609] | 3.724094 [3.647005; 3.793922] | 0.341769 [0.337327; 0.401130] | `outputs/v25/jobs/a-analysis-p00-p05-r1/collected/a-analysis/J16.json` |
 | J20 | 7.803550 [7.661156; 7.925816] | 3.823313 [3.769787; 3.874666] | 0.322546 [0.314338; 0.379132] | `outputs/v25/jobs/a-analysis-p00-p05-r1/collected/a-analysis/J20.json` |
+| J34 | 7.823059 [7.683580; 7.945847] | 3.817310 [3.755316; 3.877267] | 0.476407 [0.461466; 0.551254] | `outputs/v25/jobs/a-analysis-o00-j34-r1/collected/a-analysis/J34.json` |
 | J39 | 7.664775 [7.501776; 7.815513] | 3.692312 [3.586943; 3.786586] | 0.468383 [0.457810; 0.547664] | `outputs/v25/jobs/a-analysis-p00-p05-r1/collected/a-analysis/J39.json` |
+| O00 | 7.869249 [7.733935; 7.985246] | 3.916908 [3.857624; 3.971755] | 0.320883 [0.312799; 0.375524] | `outputs/v25/jobs/a-analysis-o00-j34-r1/collected/a-analysis/O00.json` |
 
 ## Cổng phân tích còn thiếu
-- O00 đủ 64 nguồn trong phân tích: chưa có; chưa đủ OFAT so với O00 và mức dao động giữa seed 0–4.
-- fANOVA/PED-ANOVA đang chờ, n joint = 7/40. Không fit importance từ phần joint chưa đủ.
+- O00 đủ 64 nguồn trong phân tích: có; chưa đủ OFAT so với O00 và mức dao động giữa seed 0–4.
+- fANOVA/PED-ANOVA đang chờ, n joint = 8/40. Không fit importance từ phần joint chưa đủ.
 - Runtime từng cấu hình là một outcome; coverage và bảng thời gian đã kiểm nằm bên dưới. Không suy thông lượng phiên từ độ trễ từng item.
 - H-A1–H-A7 chưa đủ bằng chứng; nhánh cần detector ghi INCONCLUSIVE khi tai chưa qua kiểm chứng. Không dùng TEST hoặc panel 192 để fit.
 
