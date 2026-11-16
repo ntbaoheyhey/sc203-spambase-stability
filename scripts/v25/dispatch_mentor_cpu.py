@@ -36,16 +36,19 @@ def rank(path):
         return (0,codes.index(code) if code in codes else 99,name)
     if name.startswith('w3-score-p'):
         return (1,0,name)
-    if name.startswith(('w2-score-','w2-aggregate-','w3-aggregate-','r1-examples-')):
+    if name.startswith(('w2-score-','w2-aggregate-','w3-aggregate-','w4-','r1-examples-')):
         return (1,1,name)
-    if name.startswith('a-analysis-'):
+    if name.startswith(('a-analysis-','a-ofat-','a-importance-')):
         return (2,0,name)
+    if name.startswith('transport-mentor-'):
+        return (0,-1,name)
     return (3,0,name)
 
 
 def candidate(path):
     name=path.parent.name
-    return (name.startswith(('ear-pair-','w2-score-','w2-aggregate-','w3-score-p','w3-aggregate-','r1-examples-','a-analysis-')) or
+    return (name.startswith(('ear-pair-','w2-score-','w2-aggregate-','w3-score-p','w3-aggregate-','w4-',
+                            'r1-examples-','a-analysis-','a-ofat-','a-importance-','transport-mentor-')) or
             (name.startswith('a-sweep-') and '-score-' in name) or name.startswith('a-reused-pilot-score-'))
 
 

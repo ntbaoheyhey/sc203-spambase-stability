@@ -23,7 +23,7 @@ colorlinks: true
 | Bốn metric theo từng nhóm lỗi | Chờ nhóm hợp lệ | W3 full đang chạy; FAD phải tính ở mức tập |
 | SonicMaster so với VAE-only | Đủ audio, chưa đủ bảng | W1 có C/X/V/Cv/S; đối chiếu S−V chờ W3 |
 | Đọc SonicMaster/OpenReview, hạn chế giọng robot | Một phần | A.10 đã đọc; OpenReview còn browser challenge |
-| TA: log mọi run và tham số | Có registry và manifest | [10.561 hàng tại checkpoint](../../outputs/v25/RUN_REGISTRY.index.json); T7 có hai hàng backfilled rõ nguồn |
+| TA: log mọi run và tham số | Có registry và manifest | [10.678 hàng tại checkpoint](../../outputs/v25/RUN_REGISTRY.index.json); T7 có hai hàng backfilled rõ nguồn |
 | TA: hyperparameter importance | Đang thực hiện | [Phase A](HYPERPARAM_IMPORTANCE.md), chưa đủ OFAT/seed/fANOVA |
 | TA: venue CORE A/A* và deadline | Đã kiểm lịch/rank | [ICML 2027 A*](VENUE_CHECK.md); fit khoa học chưa xác nhận |
 
@@ -63,7 +63,7 @@ Scorer có thẩm quyền là pinned CPU FP32; T8 không được adopted. Commo
 | Qwen2-Audio pilot | 80 calls, 0 JSON hợp lệ | Schema FAIL; đóng nhánh full, không sửa prompt để cứu |
 | Full DSP + ViSQOL v2 | E1–E9 đang chạy trên 40 nguồn; chưa collect verdict | Chưa có verdict full hoặc adopted pair |
 | ASR intelligibility | Corrected pilot164/200CERvalid;36capped;4/4fixturesPASS | Chưa đủ feasibility full40; pseudo-reference, không phải human intelligibility |
-| E2m instrument attenuation | Checkpoint113keys đã collect | R1 canceled; acceptance resume trước khi đo167keys thiếu |
+| E2m instrument attenuation | Checkpoint113keys; ledger10/10fixturesPASS | R1 canceled; r2 đang đo167keys thiếu, chưa full40 |
 
 Chi tiết AUC CI, n valid và controls ở [bảng validation](MACHINE_LISTENING_VALIDATION.md); không lấy số pilot để điền full gate. ViSQOL thuộc quality family và có thể thiếu đặc hiệu; pYIN/CREPE cùng pitch family không tạo pair độc lập. E7 không ghép ViSQOL mono làm tai spatial thứ hai.
 
@@ -113,7 +113,7 @@ H-A1–H-A7 chưa có verdict cuối. Giả thuyết cần E1/E5/E6 chưa đư�
 
 # 6. W2/W3/W4 — taxonomy và đối chiếu S với V
 
-**Đã kiểm:** W3 pilot có 25 whole records, 150 segments, năm independent arm repeats identical. Full192+16 đang chấm, chưa có full aggregate. Năm shard W3 đã collect, ba shard còn lại đang chạy. Bộ tổng hợp đã qua **6/6 fixtures trên Kaggle**: coverage, duplicate, missing arm, repeat drift, NA denominator và pairing. Test logic PASS không phải kết quả metric full panel.
+**Đã kiểm:** W3 pilot có 25 whole records, 150 segments, năm independent arm repeats identical. Full192+16 đang chấm, chưa có full aggregate. Năm shard W3 đã collect, ba shard còn lại đang chạy. Bộ tổng hợp đã qua **6/6 fixtures trên Kaggle**: coverage, duplicate, missing arm, repeat drift, NA denominator và pairing. W4 binding đã PASS14/14fixtures; test logic PASS không phải kết quả metric full panel.
 
 | Sản phẩm cần cho mentor | Hiện có | Điều kiện hoàn thiện |
 |---|---|---|
@@ -122,11 +122,13 @@ H-A1–H-A7 chưa có verdict cuối. Giả thuyết cần E1/E5/E6 chưa đư�
 | Prevalence + Wilson CI | Chưa có | 192 originals; repeats loại khỏi mẫu số |
 | Hai tai agreement | Chưa có | Cohen κ≥0,40 hoặc Spearman≥0,50; báo n/CI |
 | Metrics per group + S−V | Chưa có | W3 đủ và nhóm được xác nhận |
-| TRAIN replication W5 | Chưa bắt đầu | Phase R/fgd-dev không dùng calibration |
+| TRAIN replication W5 | Metadata đã đối soát; chưa chạy | Phase R100 độc lập; fgd54 ngoài10reserve còn khóa |
 
 Attribution dự kiến: pre-existing / not-fixed / codec / codec×degradation / generator. **Wrapper=NA** trên panel vì không có S_off đúng items. Đây là quy tắc, chưa phải tỷ lệ đã đo.
 
 Ba nhóm được chọn theo luật đã khóa: E1 và hai code có S-prevalence cao nhất ≥15% sau validation+agreement, ít nhất một code ≥15% trên no-vocal. Nếu thiếu xét 10% với cờ relaxed; vẫn thiếu thì báo ít hơn ba, không lấy code chưa validated. Nếu E1 fail, ghi “not confirmed by machine ears”.
+
+W5 ưu tiên Phase R100; fgd-dev chứa10reserve còn khóa nên chỉ lập kế hoạch54/64nguồn, không báo đủ64. [Inventory](W5_REPLICATION.md).
 
 M2 freeze **19/11 23:59 VN**. FAD là set-level, báo sample size và bias hữu hạn n; bootstrap CI không bỏ bias. W3 metric dùng để mô tả panel cân bằng, không đại diện mặc nhiên phân bố tự nhiên toàn TEST và không chọn phương pháp.
 
@@ -217,7 +219,7 @@ Venue fallback theo lịch đã kiểm: **ICML2027, A***; abstract14/01, full22/
 
 **Đã kiểm:** một dataset, degradation tổng hợp, panel cân bằng, chưa có human listening. Injected artifacts không bao trùm mọi biểu hiện tự nhiên; separator có leakage; ASR pseudo-reference có thể sai; generic quality ear có thể thiếu đặc hiệu. Metric không chứng minh human preference. FAD hữu hạn n có bias. K1 long proxy không phải full-song liên tục. Clip-metric gap kế thừa vẫn chưa giải quyết.
 
-**Đã đọc:** [SonicMaster v5 §6 và A.10](https://arxiv.org/html/2508.03448v5#A10) nêu hạn chế latent space, robotic voice/intelligibility và chaining. [OpenReview T0HjpdCPxU](https://openreview.net/forum?id=T0HjpdCPxU) vẫn browser challenge ngày16/11; điểm3/3/4, accept và các weakness trong REQUEST là **thông tin kế thừa từ reviewer**, chưa được xác minh mới ở lần này. Không ghi yêu cầu đọc review là hoàn tất.
+**Đã đọc:** [SonicMaster v5 §6 và A.10](https://arxiv.org/html/2508.03448v5#A10) nêu hạn chế latent space, robotic voice/intelligibility và chaining. [OpenReview T0HjpdCPxU](https://openreview.net/forum?id=T0HjpdCPxU) forum và API2 vẫn yêu cầu browser verification ngày16/11 (API403); điểm3/3/4, accept và các weakness trong REQUEST là **thông tin kế thừa từ reviewer**, chưa được xác minh mới ở lần này. Không ghi yêu cầu đọc review là hoàn tất.
 
 Nguồn cách báo cáo: [SAMPL](https://equator-network.org/reporting-guidelines/sampl/SAMPL-Guidelines-6-27-13.pdf); [FAD và sample-size bias](https://arxiv.org/abs/2311.01616). Learn notes và implementation links nằm trong [R1](learn/R1.md), [W3](learn/W3.md), [W4](learn/W4.md), [A](learn/A.md). Mọi compute/test khoa học chạy Kaggle; Mac chỉ chỉnh sửa, packaging và orchestration.
 

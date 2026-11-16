@@ -92,7 +92,7 @@ if __name__=='__main__':
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('action',choices=['prepare','recover','finalize'])
     parser.add_argument('--account',choices=sorted(ALLOWED-{'aajayagh','lquangnhtt'}),required=True)
-    parser.add_argument('--kind',choices=['basic','asr','w3'],default='basic')
+    parser.add_argument('--kind',choices=['basic','asr','w3','novocal'],default='basic')
     parser.add_argument('--attempt',type=int,choices=[1,2,3],default=1);args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     owner=args.account;label='mentor-'+args.kind+'-'+owner+'-r1'
@@ -112,7 +112,8 @@ def main():
         path=target/'transport-descriptor.json';path.chmod(0o600)
         assert path.stat().st_size<1_000_000 and sha(path)==state['descriptor_sha256']
         descriptor=json.loads(path.read_text());assert descriptor['owner']==owner
-        assets,_,_=verified('w1-audio-aajayagh-r2','w1-audio/result.json') if args.kind=='w3' else verified('t5-assets-r2','t5-assets/result.json')
+        asset_job='t5-novocal-assets-r1' if args.kind=='novocal' else 't5-assets-r2'
+        assets,_,_=verified('w1-audio-aajayagh-r2','w1-audio/result.json') if args.kind=='w3' else verified(asset_job,'t5-assets/result.json')
         package(owner,job,folder,descriptor['pins'],state['descriptor_sha256'],state['descriptor_ref'],assets)
         return
     if args.action=='finalize':
@@ -155,10 +156,15 @@ def main():
         assert len(pinmap)==360
         pinmap['w1-audio/result.json']=sha(assets)
     else:
-        assets,parent,data=verified('t5-assets-r2','t5-assets/result.json')
+        assets,parent,data=verified('t5-novocal-assets-r1' if args.kind=='novocal' else 't5-assets-r2','t5-assets/result.json')
         bundle=unpack(Path('outputs/v25/jobs/ear-pair-e3-v2-r1/run.py'))
+        roles=['C','Cv'] if args.kind=='basic' else ['C_stems','Cv_stems']
+        if args.kind=='novocal':
+            cohort=Path('outputs/v25/cohorts/t5_no_vocal40.json')
+            assert data['cohort_sha256']==sha(cohort) and data['n_sources']==40
+            roles=['C','Cv','C_stems','Cv_stems']
         pinmap={str(Path('t5-assets')/r[role+'_file']):r[role+'_sha256']
-                for r in data['rows'] for role in (['C','Cv'] if args.kind=='basic' else ['C_stems','Cv_stems'])}
+                for r in data['rows'] for role in roles}
         pinmap['t5-assets/result.json']=sha(assets)
     # Read all source lists before authenticating target; Kaggle API is a singleton.
     api=authenticate(parent['account']);sources=[]

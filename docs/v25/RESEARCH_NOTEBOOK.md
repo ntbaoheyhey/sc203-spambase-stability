@@ -195,3 +195,6 @@ Dừng hai dispatcher và W3 transport preparer đang ký metadata; không hủy
 
 ## 16/11 — W4 acceptance và E2m ledger
 Đã kiểm W4-tests-r1 COMPLETE/private,14/14fixtures PASS,1.834589017s; đã collect/hash/import1row. E2m r2 RUNNING, chưa kết luận coverage. Đọc runlog/ear_pair_worker cho thấy raw checkpoint chưa chạy finalization: gpu_h tạm là wall/3600 và metrics_ref trống. Quyết định thêm import có opt-in với bằng chứng hash và coverage, lưu raw nguyên trạng; kiểm trên Kaggle trước sử dụng. Alias tên logical→actual được kiểm bằng get_kernel/source SHA, không resubmit job chỉ vì tên khác.
+
+## 16/11 05:16 UTC — ledger và replication inventory
+Đã kiểm Kaggle E2m-ledger-tests-r1:10/10PASS,1.439685577s,0audio/modelcalls. Import114rows (113measurements+1fixture), rawCSV/records/manifest status giữnguyên; canonical GPU-hour quyđổi2device vàlưu rawfield/hash. Registry10678rows; khônggán checkpoint làvalidationCOMPLETE. W5metadata: PhaseR100/700 vàfgd64/448 độc lậpvới80calibration; fgd10reserve cònđóng nên nhánh dựkiến54/378 cógap10/64. R1draft13trang,3453139bytes, chưaM3. No-vocal transport đangchuẩnbị trênCPU sirvesta, chưavalidation.

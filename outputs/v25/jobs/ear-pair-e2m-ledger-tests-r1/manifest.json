@@ -25,12 +25,28 @@
     "e2m-ledger-fixture.json": "018a3c7527a292a3a5775633ef050aa0df62cbb8ca5df377eecb116e00c34f1a"
   },
   "script_sha256": "cbae79d5cf511c15caa15c4290ffc94e0b404a52cca2299a64c29f19bd730359",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-ledger-tests-r1/collected/e2m-ledger-tests/RUN_REGISTRY.csv",
+      "bytes": 955,
+      "sha256": "7d42e6268b43b659e56a3f0e489d710dc330a21a2a09e733c6dd2174dc4d3cd6"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-ledger-tests-r1/collected/e2m-ledger-tests/result.json",
+      "bytes": 165,
+      "sha256": "088e5081346cbf02044e65c185731aecb84fa0822aeb641309f37d3dc7c8767f"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e2m-ledger-tests-r1/collected/e2m-ledger-tests/tests.log",
+      "bytes": 1413,
+      "sha256": "e2e2ce275294e2d5df9f75ecea5cc3dcec352032431be6a7e18add55cd507ea5"
+    }
+  ],
+  "start_utc": "2026-11-16T05:09:08.156342+00:00",
+  "end_utc": "2026-11-16T05:10:21.658481+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.0003999126602777873,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 600,
   "attempt": 1,
@@ -38,5 +54,23 @@
   "result_path": "e2m-ledger-tests/result.json",
   "collect_roots": [
     "e2m-ledger-tests"
-  ]
+  ],
+  "submission_commit": "2bcc3f9bf8db45d4a581dc65d8feba2556749d4c",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T05:09:08.156259+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145328304,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T05:10:19.517835+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-v25-ear-pair-e2m-ledger-tests-r1",
+    "bytes": 806,
+    "sha256": "e5b3767ce6d5b902522a47ecf4571084e2051d8172c4583c560fb43cee7d9ef9",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

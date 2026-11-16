@@ -46,6 +46,8 @@ Người dùng cho phép đúng một t4-browser-r4 với pip-environment fix; n
 - W3p5–7 vàp02scorep0–2: server CPUlimit5 trướccode. Giữ platform-rejections.json; cùngpackage vào queue, ưu tiênmentor; khôngtăngcodeattempt, khôngcancel/migrate.
 - E1pilot:4PCM16controls overload trênstemFLOAT; protocolv2 đãkhóaheadroom/inversegain trướcfull, giữpilot/gates/40IDs. Chưađủ40validation/second-ear/labels.
 - Direct web tool route404; dùng connected search_service web tool đọc primarysources. OpenReview hiệnchallenge; giữbằngchứngL0 cũ, khôngnói đãđọc lại nội dungreview mới.
+- 16/11 05:10UTC: cả forum và API2 notes OpenReview trả browser challenge/HTTP403 ChallengeRequiredError; không bypass và không đánh dấu đã đọc reviews. Giữ citation/ratings kế thừa có nhãn, tiếp tục mentor evidence độc lập.
+- W5 inventory16/11: fgd-dev64 chứa10reserve còn đóng; ưu tiên Phase R100, chỉ lập kế hoạch fgd-dev54 ngoài reserve và báo thiếu10/64. Không mở reserve để hoàn thiện taxonomy; chưa chạy khi chưa adopted pair.
 - Bốn inferencekernel.log >5MB chưacommit; bằngchứng đầyđủ ởprivateKaggle vàlocal, khôngxóa. Collector mới chỉgiữref+hash+excerpt khi log>5MB.
 
 ## 16/11 04:56 UTC — ASR corrected pilot chưa đủ feasibility

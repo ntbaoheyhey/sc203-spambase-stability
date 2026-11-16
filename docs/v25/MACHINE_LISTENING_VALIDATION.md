@@ -1,6 +1,6 @@
 # Validation machine-listening — bảng hiện hành
 
-Cập nhật 2026-11-16T04:56:35.285762+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
+Cập nhật 2026-11-16T05:11:26.052388+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
 
 | Domain | Code | Ear / version | Substrate | n paired | AUC medium [CI95] | Swap | Self FA | Harmless FA | Verdict / thiếu |
 |---|---|---|---|---:|---|---:|---:|---:|---|
@@ -80,10 +80,10 @@ Cập nhật 2026-11-16T04:56:35.285762+00:00. Đã kiểm từ manifest/hash; k
 | vocal | EINT | Whisper_CER v2 | Cv | 2 | 0.5000 [0.0000, 1.0000] | 0.6731 | 0.0000 | 0.2000 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; AUC_below_0.85_or_missing; incomplete_identical_pairs; swap_below_0.90_or_missing |
 | vocal | EINT | ViSQOL_shared_headroom v2 | C | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; incomplete_identical_pairs |
 | vocal | EINT | ViSQOL_shared_headroom v2 | Cv | 4 | 0.6875 [0.6875, 1.0000] | 1.0000 | 0.0000 | 0.1000 | UNVALIDATED — pilot_is_not_full_validation; incomplete_TRAIN_harmless_calibration; incomplete_source_pairs; AUC_below_0.85_or_missing; incomplete_identical_pairs |
-| vocal | E2m | primary_DSP v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E2m | primary_DSP v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E2m | ViSQOL_shared_headroom v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E2m | ViSQOL_shared_headroom v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
+| vocal | E2m | primary_DSP v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E2m | primary_DSP v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E2m | ViSQOL_shared_headroom v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E2m | ViSQOL_shared_headroom v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
 | not validated | E10 | drift family | C | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
 | not validated | E10 | drift family | Cv | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
 
