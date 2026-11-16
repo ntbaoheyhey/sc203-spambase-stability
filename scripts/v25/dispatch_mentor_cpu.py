@@ -41,6 +41,9 @@ def rank(path):
         return (1,1,name)
     if name.startswith(('a-analysis-','a-ofat-','a-importance-')):
         return (2,0,name)
+    if name in ['a-sweep-p10-aajayagh-score-p9-r1','a-sweep-p10-aajayagh-score-p10-r1'] or name.startswith('a-reused-pilot-score-'):
+        # O00 and locked pilot reuse unlock paired analysis; no quality-based scheduling.
+        return (2,1,name)
     if name.startswith('transport-mentor-'):
         return (0,-1,name)
     return (3,0,name)

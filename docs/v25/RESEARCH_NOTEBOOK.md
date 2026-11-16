@@ -248,3 +248,5 @@ P12codec COMPLETE128V/Cv controls thuộc64TRAINsources, config_ids trống. S�
 
 ## 2026-11-16T07:13:35.922695+00:00 — E2m union acceptance
 Đã kiểm ear-pair-e2m-full-tests-r1 COMPLETE,7/7PASS trênKaggle,0,537379632s,0audio/modelcalls; sourcehash pinned trongmanifest. Transportcement COMPLETE18files/218.383.256bytes cho6nguồn+manifest/ViSQOL/Demucs/analysiswheels. Không suyfixturePASSthànhearadoption. CácshardGPU chỉlaunchsauprivate-finalize/commit/freshquota.
+# 16/11 — ưu tiên dependency của A scoring, không chọn theo quality
+P10 parts9/10 chứa60O00; bốnO00 pilot đãchấm. Đưa hai gói này và32pilot-reuse outputs lên trước các A-score khác, vẫn sau M1/W3/W2 và analysis. Chỉ đổi queue order theo identity đãkhóa, không đổi nguồn/measurement/injection hoặc32quota-h budget. Reloaddispatcher chỉ lúc đãquan sát giữa chu kỳ, không hủyKagglejobs; sourcehash/commit vàPID ghi receipt.
