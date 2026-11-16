@@ -187,3 +187,6 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 
 ## Resume 2026-11-16T08:21:24.269150+00:00
 Đã kiểm: 125081284608 bytes free; STOP vắng, legacy 5 SHA nguyên, HEAD = remote. Không xóa hoặc tải audio/model.
+
+## Focus resume 2026-11-16T09:00:46.895727+00:00
+Đã kiểm: 126048546816 bytes free; STOP vắng; 5 SHA legacy nguyên; HEAD = remote. Không xóa dữ liệu, không tải audio/model.

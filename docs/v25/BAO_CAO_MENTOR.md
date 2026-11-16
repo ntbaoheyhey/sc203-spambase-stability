@@ -28,7 +28,7 @@ Câu trên mô tả phạm vi kiểm chứng của nhãn tự động được p
 
 *Bảng phân nhóm tạm thời; không phải bảng tỷ lệ lỗi. Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.*
 
-**Các con số đã kiểm:** chín job kiểm DSP/ViSQOL trên bộ 40 nguồn và sáu shard kiểm suy giảm nhạc cụ đang chạy; chưa có kết quả đầy đủ để điền tỷ lệ lỗi. Kết quả thử nhỏ không thay thế kiểm chứng đầy đủ.
+**Các con số đã kiểm:** chín lượt kiểm DSP/ViSQOL trên bộ 40 nguồn và sáu phần kiểm suy giảm nhạc cụ đang chạy; chưa có kết quả đầy đủ để điền tỷ lệ lỗi. Kết quả thử nhỏ không thay thế kiểm chứng đầy đủ.
 
 **Mốc chốt:** 17/11 lúc 23:59 giờ Việt Nam. Sau mốc này chỉ các bộ phát hiện được chấp nhận mới tạo nhãn hiện diện. Nếu không đủ điều kiện, báo cáo ghi “chưa được xác nhận”, giữ nguyên tiêu chí. [Bằng chứng kiểm chứng](MACHINE_LISTENING_VALIDATION.md).
 
@@ -48,7 +48,7 @@ Câu trên mô tả phạm vi kiểm chứng của nhãn tự động được p
 | Không gian stereo | 16 | 16 | 32 |
 | **Tổng** | **96** | **96** | **192** |
 
-**Đã kiểm:** danh sách mẫu được khóa trước khi đo. Mỗi nguồn có bản sạch tham chiếu, đầu vào suy giảm, bản chỉ qua bộ mã hóa–giải mã, bản sạch qua bộ mã hóa–giải mã và đầu ra SonicMaster. Tám shard chấm điểm đã hoàn tất và được kiểm hash.
+**Đã kiểm:** danh sách mẫu được khóa trước khi đo. Mỗi nguồn có bản sạch tham chiếu, đầu vào suy giảm, bản chỉ qua bộ mã hóa–giải mã, bản sạch qua bộ mã hóa–giải mã và đầu ra SonicMaster. Tám phần chấm điểm đã hoàn tất và được kiểm hash.
 
 **Giới hạn:** đây là mẫu cân bằng để mô tả lỗi, không mặc nhiên đại diện cho tỷ lệ lỗi tự nhiên trong toàn bộ dữ liệu. Nhãn có/không có giọng hát là nhãn máy đã có; không phải đánh giá của người nghe.
 
@@ -127,17 +127,17 @@ Bản cuối sẽ báo số nguồn hợp lệ, ước lượng và khoảng tin
 
 # 6. Yêu cầu của trợ giảng và việc còn lại
 
-**Trả lời:** nhật ký chạy và thời gian suy luận đã có; kết luận về mức ảnh hưởng siêu tham số còn chờ điểm chất lượng của cấu hình gốc, các phép đổi một yếu tố và độ dao động do seed.
+**Trả lời:** nhật ký chạy và thời gian suy luận đã có; cấu hình gốc đã đủ điểm cho 64 nguồn. Kết luận về mức ảnh hưởng siêu tham số còn chờ phân tích đối chiếu, các phép đổi một yếu tố và độ dao động do seed.
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 16.911 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
+| Nhật ký từng lượt chạy | 17.589 hàng trong 3 CSV; có manifest, tham số và hash | Cập nhật khi thu thêm kết quả |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thay đổi một yếu tố | 22 cấu hình, kể cả cấu hình gốc, đã khóa | Đủ điểm chất lượng và đối chiếu với seed 0–4 |
-| Tương tác nhiều yếu tố | 6/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
+| Tương tác nhiều yếu tố | 7/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
 | Hội nghị đích | ICML 2027, hạng A*, lịch đã đối soát | Chưa kết luận đóng góp hiện tại đủ tính mới |
 
-**Giới hạn diễn giải:** đủ thời gian suy luận không có nghĩa là đủ kết quả chất lượng. Hiện chưa xếp hạng siêu tham số. Hiệu ứng phải được so với mức dao động giữa seed; kết quả joint chưa đủ chỉ được báo mô tả.
+**Giới hạn diễn giải:** đủ thời gian suy luận không có nghĩa là đủ kết quả chất lượng. Hiện chưa xếp hạng siêu tham số. Hiệu ứng phải được so với mức dao động giữa seed; kết quả đổi nhiều yếu tố chưa đủ chỉ được báo mô tả.
 
 **Mốc chốt:** điểm siêu tham số lúc **19/11, 18:00**; phân nhóm lỗi lúc **19/11, 23:59**; báo cáo cuối chậm nhất **20/11, 23:59**, đều giờ Việt Nam. Phần đến muộn được ghi trong phụ lục bổ sung có ngày, không sửa âm thầm bản đã chốt.
 
@@ -177,7 +177,7 @@ Rule taxonomy khóa trước: ưu tiên giọng robot nếu được xác nhận
 
 **Evaluator:** pinned CPU FP32, common support 1.320.960 frames; loại 2.040 frames padding đuôi. Giữ nguyên preprocessing và model hashes. Scalar bootstrap 10.000, FAD bootstrap 2.000, seed 20261116; CI95% mô tả theo nguồn, không tự là kiểm định chọn method.
 
-**Phase A:** đủ 3.968 timing rows, 62 cấu hình × 64 nguồn. Thời gian giữ cả lazy VAE load, export/load báo riêng. Chưa kết luận speedup nhân quả từ các phiên này. O00 là reference; allocation p00 là J20. Bốn waveform timing-pilot được reuse theo source/parameter/hash, không inference lại. Joint hoàn tất gồm J02/J09/J11/J16/J20/J39; fANOVA pending.
+**Phase A:** đủ 3.968 timing rows, 62 cấu hình × 64 nguồn. Thời gian giữ cả lazy VAE load, export/load báo riêng. Chưa kết luận speedup nhân quả từ các phiên này. O00 là reference; allocation p00 là J20. Bốn waveform timing-pilot được reuse theo source/parameter/hash, không inference lại. Joint đã phân tích gồm J01/J02/J09/J11/J16/J20/J39. O00 và J34 đã đủ điểm của 64 nguồn, đang chuẩn bị phân tích trên CPU; fANOVA pending.
 
 **Compute:** người dùng đã bỏ trần quota dự án và trần theo pilot/session. Số 31,186251956944446 giờ là reservation lịch sử bảo thủ của Phase A, không còn là trần và không phải thời gian thực đã dùng. Vẫn đọc quota thật trước GPU, tối đa 2 GPU và 5 CPU/account; audio/model không tải về Mac.
 

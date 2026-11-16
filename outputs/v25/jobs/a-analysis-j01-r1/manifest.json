@@ -49,12 +49,28 @@
     "a_score_identity.py": "955119d2db3e6e304c76d415d0ce623c9ef6477029eb90c72dbe39cce5d8a79e"
   },
   "script_sha256": "45ed5e9df0339768b29bc3d4cf390e341ad47493648ba0ca69daa9ccf61260c5",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-analysis-j01-r1/collected/a-analysis/J01.json",
+      "bytes": 2997,
+      "sha256": "25731f4efe772394ca77c6b292e77ad1671ab8d20da7f0319396d742f396cbae"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-j01-r1/collected/a-analysis/RUN_REGISTRY.csv",
+      "bytes": 1257,
+      "sha256": "6a1cc34aef070c5811ae0690ce3d52e6f180628619bc6173d9d4df75bf93adac"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-j01-r1/collected/a-analysis/result.json",
+      "bytes": 2047,
+      "sha256": "294f697a1e5f12bc074cd065d864a4ff5241a2c2ac17991822dd7055a8267619"
+    }
+  ],
+  "start_utc": "2026-11-16T08:54:42.894863+00:00",
+  "end_utc": "2026-11-16T08:55:51.304810+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.0012543506058333284,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 3600,
   "attempt": 1,
@@ -62,5 +78,26 @@
   "result_path": "a-analysis/result.json",
   "collect_roots": [
     "a-analysis"
-  ]
+  ],
+  "submission_commit": "f5f5d97fe70a17d383eb376a904004b15bb1ea5c",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T08:54:42.894715+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "version": 1,
+  "kernel_id": 145362039,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T08:55:49.381078+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-v25-a-analysis-j01-r1",
+    "bytes": 869,
+    "sha256": "27a5c1acf3b12e709ee3f6303564d601cf531d85c104d29fb3c607acfac6f9d9",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

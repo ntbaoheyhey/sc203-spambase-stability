@@ -75,3 +75,6 @@ Read-only SDK get_kernel_session_logs_stream trả404 ở ba known SC203 refs (E
 
 ## 2026-11-16T08:33:15.983882+00:00 — OpenReview: xác nhận bằng trình duyệt thông thường
 Mở đúng forum SonicMaster bằng trình duyệt tích hợp; trang vẫn chuyển sang “Verifying your browser”. Không tương tác bước xác minh hoặc đăng nhập. Không đọc được reviews, nên R1 giữ thông tin phản biện bàn giao với nhãn chưa xác minh trực tiếp. Không đổi mạng, không thử né challenge; tiếp tục thu tai máy, W3 và Phase A. Evidence: outputs/v25/provenance/openreview_browser_check.json.
+
+## 2026-11-16T09:02:30.875459+00:00 — metadata O00/J34: RESOLVED
+Upload đầu gặp SSLError trước CREATE_INTENT. Lần kết nối mới tạo dataset; readback đầu HTTPError, chỉ đọc lại ref cementtttt/sc203-v25-a-score-meta-o00-j34 và đã PRIVATE_VERIFIED. Không tạo lại dataset, không đổi sharing. Tiếp tục phân tích CPU từ cùng file/hash.
