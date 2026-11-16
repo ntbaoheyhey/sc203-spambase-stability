@@ -1,5 +1,8 @@
 # Giả thuyết v25 — ghi trước kiểm tra
 
+## H-W5-CLEAN-TRANSPORT — 16/11, trước CPU transport
+Đúng 10 C Phase R từ failed domain job sirvesta128 phải giữ nguyên source identity, path, bytes và SHA khi chuyển tới private dataset cementtttt. Worker transfer đã kiểm được tái dùng nguyên source SHA; không có scientific calls. Thiếu file/hash mismatch/network/private-readback failure bác bỏ acceptance và chặn domain rerun; không đổi sharing, không thay nguồn. No-vocal vẫn dùng fallback đã ghi riêng, không tự retry job lỗi DNS.
+
 ## H-W5-FGD-DOMAIN — 16/11, trước phân loại 54 nguồn fgd-dev
 Acceptance: đúng 54 nguồn TRAIN ngoài 10 reserve trong bindings v2; cùng C SHA, T6 checkpoint/settings và bốn fixtures như Phase R. Sai identity, hash, model, thiếu nguồn hoặc fixture FAIL bác bỏ acceptance; không thay nguồn, ép nhãn hoặc đọc reserve. Đây chỉ là phân loại domain, chưa chạy ears và không fitting. Ba owner giữ C: mnhcutephoomaique 28, tietietie 11, vientaifjs 15; cap 1.800 s/job, mentor budget riêng. Không báo 54 là full 64.
 

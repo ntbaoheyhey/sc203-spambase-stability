@@ -1,7 +1,7 @@
-# SC203 v25j — IN_PROGRESS 2026-11-16T05:45:39.872605+00:00
+# SC203 v25j — IN_PROGRESS 2026-11-16T05:48:29.062596+00:00
 M1→M2→M3 rồi paper; tiếp tục làm, không bàn giao; PR #4 draft, không merge.
 SC203-only; không STOP; disk≥50GB; 5 legacy SHA nguyên; Mac chỉ metadata/AST.
-Session36633/push đã kiểm; W5 domains {'COMPLETE': 4, 'ERROR': 1, 'PREPARED': 4}, 60 nguồn đã collect; chưa W5 ears.
+Session36633/push đã kiểm; W5 domains {'COMPLETE': 4, 'ERROR': 1, 'SUBMITTED': 3, 'PREPARED': 1}, 60 nguồn đã collect; chưa W5 ears.
 K0/K1/T0–T3/T6/T7 kế thừa; EXACT+pinned CPU; T8 NOT ADOPTED; K1 H-b/d chưa đủ E9.
 M02/M03/M05 KILL; không tune24dev;10reserve đóng; chưa G1/G2/G3/FREEZE.
 A62×64 {'COMPLETE': 10, 'RUNNING': 2, 'PREPARED': 1}; reservation31.186251956944446≤32; GPU dispatcher ['89931'].
