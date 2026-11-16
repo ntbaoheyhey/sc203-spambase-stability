@@ -71,7 +71,9 @@ def scalar_summary(rows,draws=10000):
     return dict(absolute=absolute,contrasts_S_minus=contrasts,scalar_draws=draws)
 
 
-def summarize(originals,ids,scalar_draws=10000,fad_draws=2000):
+def summarize(originals,ids,scalar_draws=10000,fad_draws=2000,fad_engine='pinned_reference'):
+    assert fad_engine in ['pinned_reference','thin_svd']
+    evaluate=reference_fad if fad_engine=='pinned_reference' else fad
     rows=[{a:flatten(originals[s][a]) for a in ARMS} for s in ids]
     result=scalar_summary(rows,scalar_draws)
     clean=np.asarray([originals[s]['C']['values']['clap'] for s in ids],dtype=np.float64)
@@ -81,14 +83,18 @@ def summarize(originals,ids,scalar_draws=10000,fad_draws=2000):
     for a in ('X','V','Cv','S'):
         values=np.asarray([originals[s][a]['values']['clap'] for s in ids],dtype=np.float64)
         assert values.shape==clean.shape and np.isfinite(values).all()
-        points[a]=fad(values,clean);parity[a]=abs(points[a]-reference_fad(values,clean))
-        assert parity[a]<1e-6, 'Actual-cohort FAD parity failed'
-        boot[a]=np.array([fad(values[ix],clean[ix]) for ix in indices])
+        pinned=reference_fad(values,clean);accelerated=fad(values,clean)
+        points[a]=pinned if fad_engine=='pinned_reference' else accelerated
+        parity[a]=abs(accelerated-pinned)
+        if fad_engine=='thin_svd':
+            assert parity[a]<1e-6, 'Actual-cohort FAD parity failed'
+        boot[a]=np.array([evaluate(values[ix],clean[ix]) for ix in indices])
         result['absolute'][a]['fad']=dict(mean=points[a],ci95=np.quantile(boot[a],[.025,.975]).tolist(),n_valid=len(ids))
     for a in ['V','X','Cv']:
         result['contrasts_S_minus'][a]['fad']=dict(mean=points['S']-points[a],
             ci95=np.quantile(boot['S']-boot[a],[.025,.975]).tolist(),n_valid=len(ids))
-    result.update(n_sources=len(ids),fad_draws=fad_draws,fad_parity=parity,seed=SEED,
+    result.update(n_sources=len(ids),fad_draws=fad_draws,accelerated_fad_parity=parity,
+        fad_engine=fad_engine,accelerated_fad_used=fad_engine=='thin_svd',seed=SEED,
         bootstrap_unit='source',ci_scope='descriptive unadjusted 95%; no method selection',
         fad_limitation='finite-sample bias remains; set-level only; bootstrap does not debias')
     return result

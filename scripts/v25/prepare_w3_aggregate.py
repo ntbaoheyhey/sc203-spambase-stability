@@ -19,6 +19,7 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
     p=argparse.ArgumentParser();p.add_argument('phase',choices=['tests','full'])
     p.add_argument('--attempt',type=int,choices=[1,2,3],default=1)
+    p.add_argument('--tests-job',default='w3-aggregate-tests-r2')
     p.add_argument('--metadata-receipt');a=p.parse_args()
     old=unpack(Path('outputs/v25/jobs/a-stats-tests-r1/run.py'))
     files={n:old['files'][n] for n in ['pinned_fad.py','method_v25i_stats.py','runlog.py']}
@@ -38,11 +39,18 @@ def main():
         code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})
     if a.phase=='full':
-        proof=Path('outputs/v25/jobs/w3-aggregate-tests-r1/collected/w3-aggregate-tests/result.json')
+        proof=Path('outputs/v25/jobs')/a.tests_job/'collected/w3-aggregate-tests/result.json'
         pm=json.loads(proof.parents[2].joinpath('manifest.json').read_text());data=json.loads(proof.read_text())
-        assert pm['status']=='COMPLETE' and data['all_pass'] and data['tests']==6
+        assert pm['status']=='COMPLETE' and data['all_pass'] and data['tests']==8
         assert any(o['path']==str(proof) and o['sha256']==sha(proof) for o in pm['outputs'])
         assert pm['source_hashes']['w3_aggregate_stats.py']==spec['source_hashes']['w3_aggregate_stats.py']
+        probe=Path('outputs/v25/jobs/w3-aggregate-fad-probe-r1/collected/w3-fad-probe/result.json')
+        probe_manifest=json.loads(probe.parents[2].joinpath('manifest.json').read_text())
+        timing=json.loads(probe.read_text())
+        assert probe_manifest['status']=='COMPLETE' and timing['fits_platform_12h'] and timing['known_answer_pass']
+        assert any(o['path']==str(probe) and o['sha256']==sha(probe) for o in probe_manifest['outputs'])
+        assert timing['pinned_fad_sha256']==spec['source_hashes']['pinned_fad.py']
+        inputs.extend(dict(ref=str(q),sha256=sha(q)) for q in [proof,probe])
         spec['pins']=[]
         jobs=[resolve_job(f'w3-score-p{i}-r1') for i in range(8)]
         if transported:

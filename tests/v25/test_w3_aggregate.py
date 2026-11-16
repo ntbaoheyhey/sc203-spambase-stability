@@ -2,7 +2,7 @@
 import copy
 import unittest
 import numpy as np
-from w3_aggregate_stats import ARMS,validate_tables,interval,scalar_summary
+from w3_aggregate_stats import ARMS,validate_tables,interval,scalar_summary,summarize
 
 
 def tables():
@@ -23,6 +23,9 @@ def tables():
 
 
 class Aggregation(unittest.TestCase):
+    def originals(self,vectors):
+        return {str(i):{a:dict(values=dict(mel_ssim=1.,kl_x1000=0.,PQ=1.,PC=1.,CE=1.,CU=1.,
+            visqol=4.,attributes={},clap=v.tolist())) for a in ARMS} for i,v in enumerate(vectors)}
     def test_coverage_and_repeat_exclusion(self):
         data,sample,repeats=tables();originals,n=validate_tables(*data,sample,repeats)
         self.assertEqual(len(originals),3);self.assertEqual(n,185)
@@ -43,6 +46,22 @@ class Aggregation(unittest.TestCase):
         rows=[{a:{'score':float(i*100+(3 if a=='S' else 0))} for a in ARMS} for i in range(12)]
         result=scalar_summary(rows,200)
         self.assertEqual(result['contrasts_S_minus']['V']['score']['ci95'],[3,3])
+    def test_pinned_rank_cutoff_is_preserved(self):
+        vectors=np.zeros((3,512));vectors[:,0]=[-.001,0.,.001]
+        data=self.originals(vectors)
+        result=summarize(data,list(data),scalar_draws=20,fad_draws=4)
+        self.assertAlmostEqual(result['absolute']['S']['fad']['mean'],2e-6,places=12)
+        self.assertFalse(result['accelerated_fad_used'])
+        self.assertEqual(result['contrasts_S_minus']['V']['fad']['ci95'],[0.,0.])
+        self.assertGreater(result['accelerated_fad_parity']['S'],1e-6)
+        with self.assertRaisesRegex(AssertionError,'FAD parity'):
+            summarize(data,list(data),scalar_draws=20,fad_draws=4,fad_engine='thin_svd')
+    def test_pinned_mean_shift_known_answer(self):
+        data=self.originals(np.zeros((3,2)))
+        for row in data.values():row['S']['values']['clap']=[1.,2.]
+        result=summarize(data,list(data),scalar_draws=20,fad_draws=4)
+        self.assertEqual(result['absolute']['S']['fad']['mean'],5.)
+        self.assertEqual(result['absolute']['S']['fad']['ci95'],[5.,5.])
 
 
 if __name__=='__main__':unittest.main()

@@ -10,6 +10,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('phase',choices=['tests','full'])
     p.add_argument('--w2-job',action='append',default=[]);p.add_argument('--metadata-receipt')
     p.add_argument('--frozen-gap');p.add_argument('--attempt',type=int,choices=[1,2,3],default=1)
+    p.add_argument('--w3-tests-job',default='w3-aggregate-tests-r2')
     a=p.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     old=unpack(Path('outputs/v25/jobs/a-stats-tests-r1/run.py'))
@@ -33,8 +34,8 @@ def main():
         assert tr['all_pass'] and tr['tests']==14
         for n in ['w4_inputs.py','w4_worker.py','w2_w4_stats.py']:
             assert tm['source_hashes'][n]==hashlib.sha256(files[n].encode()).hexdigest()
-        wp,wm,wr=verified('w3-aggregate-tests-r1','w3-aggregate-tests/result.json')
-        assert wr['all_pass'] and wr['tests']==6
+        wp,wm,wr=verified(a.w3_tests_job,'w3-aggregate-tests/result.json')
+        assert wr['all_pass'] and wr['tests']==8
         assert wm['source_hashes']['w3_aggregate_stats.py']==hashlib.sha256(files['w3_aggregate_stats.py'].encode()).hexdigest()
         inputs.extend(dict(ref=str(q),sha256=sha(q)) for q in [proof,wp])
         assert a.w2_job or a.frozen_gap,'Require W2 evidence or frozen M1 gap'
