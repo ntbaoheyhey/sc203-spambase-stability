@@ -11,6 +11,8 @@ import zlib
 from prepare_ear_pair import verified,sha
 from prepare_t0 import unpack
 from a_budget import load
+from a_cutoff import require_joint_cutoff
+from a_score_identity import verified_rows,projection_aliases
 
 
 def main():
@@ -24,12 +26,54 @@ def main():
     matrix_path=Path('outputs/v25/cohorts/a_configs_requested.json');matrix=json.loads(matrix_path.read_text())
     cohort_path=Path('outputs/v25/cohorts/a_train64.json');cohort=json.loads(cohort_path.read_text())
     expected={f'J{i:02d}' for i in range(40)}
+    # The R1 cutoff concerns completed scoring, not the later analysis date.
+    cutoff_proof,cm,ct=verified('dispatch-io-tests-r3','dispatch-io-tests/result.json')
+    assert ct['all_pass'] and ct['tests']==30
+    for name,path in [('a_cutoff.py','scripts/v25/a_cutoff.py'),
+                      ('test_a_cutoff.py','tests/v25/test_a_cutoff.py')]:
+        assert cm['source_hashes'][name]==sha(path)
+    inputs.append(dict(ref=str(cutoff_proof),sha256=sha(cutoff_proof)))
+    score_rows=[];score_hashes=set();cohort_items={r['id']:r for r in cohort['rows']}
+    for path in sorted(Path('outputs/v25/jobs').glob('*/manifest.json')):
+        m=json.loads(path.read_text());result=path.parent/'collected/a-score/result.json'
+        if m['status']!='COMPLETE' or not result.exists():continue
+        result,m,r=verified(path.parent.name,'a-score/result.json')
+        assert r['status']=='COMPLETE_A_SCORE' and r['official_split']=='train' and not r['fresh_test_accessed']
+        assert r['cohort_sha256']==sha(cohort_path) and r['matrix_sha256']==sha(matrix_path)
+        table,_,_=verified(path.parent.name,'a-score/per_item.jsonl')
+        assert sha(table)==r['per_item_sha256']
+        assert sha(path.parent/'run.py')==m['script_sha256']
+        entries=unpack(path.parent/'run.py')['spec']['entries']
+        aliases=[]
+        if path.parent.name=='a-score-pilot-r1':
+            _,_,projection=verified('a-projection-r1','a-projection/result.json')
+            aliases=projection_aliases(entries,projection)
+        raw=[json.loads(line) for line in table.read_text().splitlines()]
+        assert len(raw)==r['n_rows']
+        identity=verified_rows(raw,entries,cohort_items,aliases)
+        relevant=[row for row in identity if row['config_id'] in expected]
+        if not relevant:continue
+        result_hash,table_hash=sha(result),sha(table)
+        score_hashes.add((result_hash,table_hash))
+        for row in relevant:
+            score_rows.append(dict(config_id=row['config_id'],source_id=row['source_id'],
+                score_job=path.parent.name,official_split='train',collected_utc=m['end_utc'],
+                result_sha256=result_hash,table_sha256=table_hash))
+        inputs.extend(dict(ref=str(q),sha256=sha(q)) for q in [result,table,path])
+    cutoff=require_joint_cutoff(score_rows,cohort['source_ids'])
     for path in sorted(Path('outputs/v25/jobs').glob('a-analysis-*/manifest.json')):
         m=json.loads(path.read_text());result=path.parent/'collected/a-analysis/result.json'
         if m['status']!='COMPLETE' or not result.exists():continue
         result,m,r=verified(path.parent.name,'a-analysis/result.json')
         assert r['official_split']=='train' and r['cohort_sha256']==sha(cohort_path) and r['matrix_sha256']==sha(matrix_path)
+        assert sha(path.parent/'run.py')==m['script_sha256']
+        analysis_pins=unpack(path.parent/'run.py')['spec']['score_pins']
+        assert {(p['result_sha256'],p['table_sha256']) for p in analysis_pins}=={
+            (p['result_sha256'],p['table_sha256']) for p in r['score_inputs']}
         for cid in set(r['complete_configs'])&expected:
+            contributing=[p for p in analysis_pins if any(e['config_id']==cid for e in p['entries'])]
+            assert contributing and all((p['result_sha256'],p['table_sha256']) in score_hashes
+                                        for p in contributing)
             p,_,s=verified(path.parent.name,'a-analysis/'+cid+'.json')
             if cid in summaries:assert summaries[cid]['absolute']==s['absolute']
             summaries[cid]=s;inputs.append(dict(ref=str(p),sha256=sha(p)))
@@ -55,6 +99,7 @@ def main():
     spec=dict(job=job,account=owner,kernel_ref=ref,code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         runtime=base['spec']['runtime'],summaries=summaries,timings=timings,matrix=matrix,source_ids=cohort['source_ids'],
         cohort_sha256=sha(cohort_path),matrix_sha256=sha(matrix_path),
+        scoring_cutoff_evidence=cutoff,
         source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})
     source=Path('outputs/v25/jobs/a-importance-tests-r1/run.py').read_text()
     begin=source.index('BLOB="')+6;end=source.index('"',begin)
@@ -70,6 +115,7 @@ def main():
         source_hashes=spec['source_hashes'],script_sha256=sha(folder/'run.py'),outputs=[],start_utc=None,end_utc=None,
         gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,timeout_s=7200,attempt=1,
         created_utc=datetime.now(timezone.utc).isoformat(),result_path='a-importance/result.json',collect_roots=['a-importance'])
+    manifest['scoring_cutoff_evidence']=cutoff
     for name,row in [('manifest.json',manifest),('kernel-metadata.json',metadata)]:
         (folder/name).write_text(json.dumps(row,indent=2)+'\n')
     print(job,'PREPARED; 40 joint x64TRAIN; no local statistics')
