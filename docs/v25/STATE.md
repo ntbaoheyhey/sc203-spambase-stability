@@ -1,4 +1,4 @@
-# SC203 v25j — IN_PROGRESS 2026-11-16T08:09:31.076934+00:00
+# SC203 v25j — IN_PROGRESS 2026-11-16T08:12:30.527683+00:00
 Ưu tiên: tai máy → panel 192 và attribution → Phase A → R1; sau R1 mới paper.
 Chỉ đạo hiện hành: REQUEST_v25j_FOCUS.md; bỏ trần quota dự án, giữ quota thật và tối đa 2 GPU/account.
 Đã kiểm: STOP vắng; disk ≥ 50 GB; 5 SHA legacy nguyên; Mac chỉ metadata/AST và đóng gói tài liệu.
@@ -7,9 +7,9 @@ CPU dispatcher ['42642']; tối đa 5 CPU/account; GPU dispatcher []; không t�
 Tai máy full 40: {'RUNNING': 9}; cặp đủ điều kiện theo domain: {'vocal': [], 'no_vocal': []}.
 E2m: pilot 280 records/4 nguồn được giữ; full 36 nguồn {'RUNNING': 6}; chờ union raw rồi validation.
 Chốt tai máy 17/11 23:59 VN; không thêm family/version; W2/W4 đợi receipt m1_freeze.json.
-W3 panel 192 và 16 repeats: {'COMPLETE': 8}; aggregate: ERROR.
+W3 panel 192 và 16 repeats: {'COMPLETE': 8}; aggregate w3-aggregate-full-r2: PREPARED; dùng FAD pinned reference.
 Phase A: 62 × 64 inference {'COMPLETE': 13}; quality analysis 6/40 joint; runtime đủ 62/62.
 Ưu tiên O00, OFAT và seed 0–4; fANOVA chỉ khi đủ 40/40 joint trước 19/11 18:00 VN.
-W5 chỉ collect job đã chạy; K1 đóng; candidates và pilot mới đợi R1. Registry: 16873 hàng/3 CSV.
-R1 hạn cứng 20/11 23:59 VN; phần chính ≤ 8 trang, chi tiết phụ lục; PDF hiện 13 trang, chưa giao R1.
+W5 chỉ collect job đã chạy; K1 đóng; candidates và pilot mới đợi R1. Registry: 16911 hàng/3 CSV.
+R1 hạn cứng 20/11 23:59 VN; PDF nháp 6 trang chính/13 trang tổng; chưa giao R1.
 Không nghe bằng người; TEST chỉ mô tả. F8 trống: không Phase T. M1/M2 còn AT RISK.

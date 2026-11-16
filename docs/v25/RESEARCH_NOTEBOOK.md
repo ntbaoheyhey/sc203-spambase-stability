@@ -267,3 +267,6 @@ Kaggle13/13PASS với synthetic waveforms và metadata, 2.679125523s CPU; không
 
 ## 2026-11-16T08:07:42.542464+00:00 — R1 sáu trang chính; W3 parity bị chặn
 Bản PDF mới có 6 trang chính và 7 trang phụ lục, không replacement character; đã xem trang đầu, bảng và dấu tiếng Việt rõ. Cảnh báo synthetic-only có trong tóm tắt và caption taxonomy. W3 full r1 ERROR sau khi 16 nguồn/80 arm repeats và 2.960 comparisons đều identical; chưa có aggregate quality. Probe pinned-reference FAD/timing đã khóa trước chạy; không nới gate. Hàng đợi OFAT được xếp theo config IDs, không đọc quality. W5 và phương án mới vẫn đóng tới sau R1.
+
+## 2026-11-16T08:10:31.705317+00:00 — vì sao không nới tolerance FAD
+Probe trên Kaggle xác nhận sai lệch thin-SVD/reference ở toàn panel và một strata có giọng hát; max 4,6972e-6 vượt gate. Đây là khác biệt giữa cách xử lý eigenvalues gần không, không phải chất lượng audio. Pinned reference nguyên SHA mất khoảng 2,33 giờ cho FAD full theo forecast, 3,50 giờ gồm 50% reserve. Chọn dùng trực tiếp evaluator đã khóa cho mọi point/bootstrap; không sửa cutoff, không dùng outcome TEST để chọn method. Bộ guard quota mới PASS 8/8 và vẫn chặn duplicate/partial rerender.
