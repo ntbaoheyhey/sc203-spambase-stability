@@ -66,6 +66,13 @@ def main():
         "if __name__=='__main__':",'    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))',
         "    for n,s in b['files'].items():Path(n).write_text(s)","    sys.path.insert(0,str(Path.cwd()))",
         '    from full40_aggregate_worker import main',"    main(b['spec'])",''])
+    if not args.tests:
+        runtime=folder/'collected/runtime-lock.json'
+        assert any(e['path']==str(runtime) and e['sha256']==sha(runtime) for e in resume['origin']['outputs'])
+        expected=json.loads(runtime.read_text())['packages']['numpy']
+        guard='    import numpy as np\n    assert np.__version__=='+repr(expected)+', "Frozen NumPy runtime required"\n'
+        source=source.replace('    from full40_aggregate_worker import main\n',guard+'    from full40_aggregate_worker import main\n')
+        inputs.append(dict(ref=str(runtime),sha256=sha(runtime)))
     ast.parse(source);assert len(source.encode())<1_000_000
     target=Path('outputs/v25/jobs')/job;target.mkdir(exist_ok=False);(target/'run.py').write_text(source)
     meta=dict(id=spec['kernel_ref'],title='SC203 '+job,code_file='run.py',language='python',kernel_type='script',

@@ -296,3 +296,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 - 16/11/2026 20:24 VN — phiên tiếp tục v25k: session 82339 không còn trong runtime; giữ bằng chứng exit 0 gốc. PDF/source đúng SHA, 13/6 trang; năm SHA legacy nguyên. Live audit 20:24: 14 RUNNING, không lỗi API hoặc submit; CPU dispatcher 78497 duy nhất, cwd đúng, giữ nguyên. Gộp kiểm routing continuation đã có với receipt 20:07/20:24; chưa có kết quả khoa học mới, chưa launch continuation. Receipt: outputs/v25/provenance/resume_v25k_20261116T1324.json.
 
 2026-11-16T13:58:08.746019+00:00: phiên tiếp tục v25k; dispatcher 78497 duy nhất. E1 CANCEL_ACKNOWLEDGED, 733 records giữ nguyên; p20/p21 COMPLETE, registry 21931 hàng. Seed batch và acceptance continuation PREPARED, chưa chạy. Không resubmit ref cũ; 82339 không còn, PDF đúng SHA.
+
+16/11/2026 21:10 VN: full40 union acceptance COMPLETE, 10/10 PASS; không có audio/model call. Resolver acceptance 9 tests PREPARED; 5 continuation E1 vẫn chờ slot lquangnhtt. Nguyên trạng terminal và raw của E1 giữ nguyên.

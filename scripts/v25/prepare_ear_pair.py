@@ -38,6 +38,15 @@ def resolve_job(job):
         row = json.loads(path.read_text())
         target = row.get('superseded_by')
         if not target:
+            if row['status'] in ['ERROR','CANCELLED','CANCEL_ACKNOWLEDGED'] and row.get('phase')=='validation':
+                from full40_result import resolve_full40_result, verified_json
+                proof_folder=Path('outputs/v25/jobs/ear-pair-full40-result-tests-r1')
+                proof_manifest=proof_folder/'manifest.json'
+                if proof_manifest.exists() and json.loads(proof_manifest.read_text())['status']=='COMPLETE':
+                    proof,pm=verified_json(proof_folder,'full40-result-tests/result.json')
+                    assert proof['all_pass'] and proof['tests']==9
+                    assert pm['source_hashes']['full40_result.py']==sha('scripts/v25/full40_result.py')
+                    return resolve_full40_result(job)
             return job
         assert row['status'] == 'SUPERSEDED_PRE_SUBMIT' and not row.get('start_utc')
         other = json.loads((path.parent.parent/target/'manifest.json').read_text())
