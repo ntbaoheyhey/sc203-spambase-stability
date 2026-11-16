@@ -36,12 +36,28 @@
     "asr-resume-fixture.json": "ff9430fec08e3f4ff0a9e731b036dbf04d263fd040f2b2f4c5f19fc9eb48194f"
   },
   "script_sha256": "6f747420acdb6f02db68cc4409201fafb8160a0ddaf7302093aa6e1c03ef3a51",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-resume-tests-r1/collected/asr-resume-tests/result.json",
+      "bytes": 1403,
+      "sha256": "6f908054d54481dab43f2a22ccd925f957bc7f8b82c2c19e5185f91460673dc8"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-resume-tests-r1/collected/asr-resume-tests/tests.log",
+      "bytes": 718,
+      "sha256": "fad8cda31dccd25df32ea1be7659be3fc135a784d4fe09a9e88d8c085094b1fa"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-intelligibility-resume-tests-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-16T02:57:26.950128+00:00",
+  "end_utc": "2026-11-16T02:59:49.920240+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 3.295463888887993e-05,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 1200,
   "attempt": 1,
@@ -64,5 +80,28 @@
   "retained_pairs": 121,
   "expected_new_pairs": 79,
   "measurement_contract_sha256": "cbcf15fd5fe35ebe9179c0a2c35eb5f0b1f22967a80b7b8bf777275ccce7c031",
-  "scientific_claim": "feasibility only; preserve pseudo-reference caveat"
+  "scientific_claim": "feasibility only; preserve pseudo-reference caveat",
+  "submission_commit": "9c7d4a1bd8db619646e4d1d311c3976b17096ce7",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T02:57:26.950078+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "cementtttt/sc203-v25-t7-registry-checkpoint-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145309692,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T02:59:47.892016+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-v25-ear-pair-intelligibility-resume-tests-r1",
+    "bytes": 949,
+    "sha256": "f24bf269294f301aa9d23719a6f1f23ba76a7e9576e1297cadbff3fa0b867185",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

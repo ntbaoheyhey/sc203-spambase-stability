@@ -180,3 +180,6 @@ Nguồn/học: Kaggle dataset API dùng upload token và directory tree, không 
 
 ## 16/11/2026 09:54 VN — 5 joint configs và ASR resume
 Đã kiểm: a-analysis-p00-p05 COMPLETE J16/J20/J39 đủ64TRAINnguồn, hash/registrycollected; cùngJ02/J11 hiện5/40joint. fANOVA vẫn pending. ASRr2 SUBMITTED/privateverified02:50:32UTC,freshquota5.899310829h trướclaunch; chỉ79measurements thiếu sau121retained. TransportCPU r1 guardthiếuhost chínhthức, dừngtrướcfileđầu; r2 bổsung observedhosts, giữ84pins853160609bytes vàdescriptorprivatecũ, khôngcreate trùng. HYPERPARAM_IMPORTANCE hiện render từJSONKaggle verified, không localstats.
+
+## 16/11/2026 — resume checkpoint và metadata transport
+Đã kiểm: CPU ASR6/6 PASS, registry checkpoint4/4 PASS; partial import121 rows chỉ dùng opt-in đối chiếu records SHA, unique IDs và CSV coverage, vẫn giữ CANCEL_ACKNOWLEDGED. Attempt3 chỉ79missing. Transport84files COMPLETE; finalize CREATE_INTENT đã có, readback tạm403 nên chỉ đọc lại. T7 privacy/source đã readback lại vì dispatcher cập nhật metadata đúng lúc submit; không chạy thêm kernel.

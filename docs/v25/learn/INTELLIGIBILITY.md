@@ -16,3 +16,5 @@ Hai owner đang đủ5CPU sessions và Qwen đã kết thúc. Pilot dùng Whispe
 Falsifier H-ASR-resume: final200keys duy nhất,121records nguyênhash,79new,scientificcontract nguyên; bất kỳ mismatch không accept. Cũ vẫn CANCEL_ACKNOWLEDGED; không đổi COMPLETE để importpartialCSV. Thời gian r2 và chi phí capr1 ghi riêng.
 
 R2 dừngtại fixtures trướcmodel:5/6testsPASS, checkpointCSV bịread_text chuẩnCRLF thànhLF nênSHAkhác. Sửađúngbằngread_bytes().decode UTF8; khôngđổihashđểépPASS. CPUacceptancer1 chạy6fixtures trênKaggle trướcGPUr3; hashhelper/worker/fixturephảikhớp proof6/6. R3làcodeattempt3, giữ121rows, khôngASRcomputeđãlàm bịlặp.
+# Resume acceptance — 16/11/2026
+Đã kiểm CPU Kaggle `ear-pair-intelligibility-resume-tests-r1`: 6/6 PASS, 0 audio/model calls; chứng minh checkpoint CSV giữ raw CRLF bytes và SHA. Attempt 3 giữ nguyên 121 phép đo, chỉ đo 79 key còn thiếu, pin source_hashes giống acceptance. Không thay model/precision/injection/gate; pilot không đủ adoption. R1 runtime forecast và r2 CSV normalization vẫn là hai code failures trong evidence.

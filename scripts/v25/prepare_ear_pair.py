@@ -16,12 +16,34 @@ def sha(path):
 
 
 def verified(job, relative):
+    job = resolve_job(job)
     folder = Path('outputs/v25/jobs')/job
     path = folder/'collected'/relative
     m = json.loads((folder/'manifest.json').read_text())
     assert m['status'] == 'COMPLETE'
     assert any(o['path'] == str(path) and o['sha256'] == sha(path) for o in m['outputs'])
     return path, m, json.loads(path.read_text())
+
+
+def resolve_job(job):
+    """Follow only explicit, identity-preserving pre-submission migrations."""
+    seen = set()
+    while True:
+        assert job not in seen, 'Cyclic job migration'
+        seen.add(job)
+        path = Path('outputs/v25/jobs')/job/'manifest.json'
+        if not path.exists():
+            return job
+        row = json.loads(path.read_text())
+        target = row.get('superseded_by')
+        if not target:
+            return job
+        assert row['status'] == 'SUPERSEDED_PRE_SUBMIT' and not row.get('start_utc')
+        other = json.loads((path.parent.parent/target/'manifest.json').read_text())
+        assert other['migration']['origin_job'] == job
+        assert other['source_hashes'] == row['source_hashes']
+        assert other['source_ids'] == row['source_ids']
+        job = target
 
 
 def main():

@@ -3,6 +3,7 @@ from datetime import datetime,timezone
 import hashlib
 import json
 from pathlib import Path
+from prepare_ear_pair import resolve_job
 
 
 def verified(folder,relative):
@@ -31,6 +32,7 @@ def main():
     entries += [('vocal','EINT','ear-pair-intelligibility-pilot-r1','intelligibility',['Whisper_CER','ViSQOL_shared_headroom']),
         ('vocal','E2m','ear-pair-e2m-pilot-r1','ear-pair',['primary_DSP','ViSQOL_shared_headroom'])]
     for domain,code,job,root,names in entries:
+        job=resolve_job(job)
         folder=Path('outputs/v25/jobs')/job
         m=json.loads((folder/'manifest.json').read_text()) if (folder/'manifest.json').exists() else {'status':'NOT_PACKAGED'}
         if m['status']=='COMPLETE' and (folder/'collected'/root/'validation.json').exists():
