@@ -43,7 +43,7 @@ def cycle():
     plan_path = root / 'a-projection-r1/collected/a-projection/result.json'
     digest = hashlib.sha256(plan_path.read_bytes()).hexdigest()
     plan = read_json(plan_path)
-    assert plan['status'] == 'COMPLETE_A_TIMING_PROJECTION' and plan['total_cap_quota_hours'] <= 32
+    assert plan['status'] == 'COMPLETE_A_TIMING_PROJECTION'
     assert plan['n_configs'] == 62 and plan['quality_numbers_read'] == 0
     reservation=phase_a_budget()
     paths=reservation['paths']

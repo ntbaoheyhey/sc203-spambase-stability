@@ -56,6 +56,22 @@ def candidate(path):
             (name.startswith('a-sweep-') and '-score-' in name) or name.startswith('a-reused-pilot-score-'))
 
 
+def launch_allowed(path):
+    # The focus request changes launches, not collection of existing jobs.
+    if not Path('docs/v25/REQUEST_v25j_FOCUS.md').exists():
+        return True
+    delivery=Path('outputs/v25/provenance/r1_delivery.json')
+    if delivery.exists() and read_json(delivery).get('delivered') is True:
+        return True
+    name=path.parent.name
+    if name.startswith(('w5-','transport-mentor-','ear-pair-intelligibility-')):
+        return False
+    if name.startswith(('w2-score-','w2-aggregate-','w4-')):
+        freeze=Path('outputs/v25/provenance/m1_freeze.json')
+        return freeze.exists() and read_json(freeze).get('frozen') is True
+    return True
+
+
 def cycle():
     check()
     root=Path('outputs/v25/jobs'); counts=Counter(); targets=[]
@@ -80,7 +96,7 @@ def cycle():
                 print(json.dumps(dict(event='CPU_COLLECTED',job=path.parent.name,status=row['status'])),flush=True)
     for path in sorted(targets,key=rank):
         row=read_json(path)
-        if row['status']!='PREPARED' or counts[row['account']]>=5:
+        if row['status']!='PREPARED' or counts[row['account']]>=5 or not launch_allowed(path):
             continue
         # A newly edited/uncommitted package waits for its exact manifest commit.
         committed=subprocess.run(['git','show','HEAD:'+str(path)],capture_output=True)

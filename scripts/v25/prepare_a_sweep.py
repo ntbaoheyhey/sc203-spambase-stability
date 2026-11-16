@@ -16,7 +16,7 @@ def verified(path):
 
 def main():
     plan_path=Path('outputs/v25/jobs/a-projection-r1/collected/a-projection/result.json');plan,pm=verified(plan_path)
-    assert plan['status']=='COMPLETE_A_TIMING_PROJECTION' and plan['total_cap_quota_hours']<=32 and plan['n_configs']==62
+    assert plan['status']=='COMPLETE_A_TIMING_PROJECTION' and plan['n_configs']==62
     matrix=Path('outputs/v25/cohorts/a_configs_requested.json');cohort=Path('outputs/v25/cohorts/a_train64.json')
     assert sha(matrix)==plan['matrix_sha256'] and sha(cohort)==plan['cohort_sha256']
     old=unpack(Path('outputs/v25/jobs/t0-acceptance-r1/run.py'))
@@ -72,7 +72,7 @@ if __name__=='__main__':
             outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,
             timeout_s=assignment['timeout_s'],attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),
             result_path=output+'/result.json',collect_roots=[output,'runtime-lock.json'],
-            phase_a_contract=dict(path=str(plan_path),sha256=sha(plan_path),job_index=index,budget_quota_hours=32),
+            phase_a_contract=dict(path=str(plan_path),sha256=sha(plan_path),job_index=index,budget_quota_hours=None),
             phase=phase,config_ids=[c['id'] for c in assignment['configs']])
         for n,v in [('manifest.json',manifest),('kernel-metadata.json',metadata)]:(folder/n).write_text(json.dumps(v,indent=2)+'\n')
         prepared.append(dict(job=job,account=owner,phase=phase,timeout_s=assignment['timeout_s']))

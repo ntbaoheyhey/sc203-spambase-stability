@@ -24,9 +24,11 @@ class BudgetTest(unittest.TestCase):
     def test_partial_output_rejected(self):
         row=copy.deepcopy(self.retry);row['phase_a_retry']['no_completed_audio']=False
         with self.assertRaises(AssertionError):validate(self.plan,[('old',self.first),('new',row)],[])
-    def test_overbudget_rejected(self):
+    def test_project_cap_removed_accounting_retained(self):
         plan=dict(self.plan,pilot_charge_quota_hours=29)
-        with self.assertRaises(AssertionError):validate(plan,[('old',self.first),('new',self.retry)],[])
+        result=validate(plan,[('old',self.first),('new',self.retry)],[])
+        self.assertEqual(result['total_cap_quota_hours'],33)
+        self.assertIsNone(result['project_quota_cap'])
     def test_missing_allocation_rejected(self):
         with self.assertRaises(AssertionError):validate(self.plan,[],[])
     def test_changed_config_rejected(self):

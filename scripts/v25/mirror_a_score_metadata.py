@@ -21,7 +21,7 @@ def main():
     p.add_argument('--account',choices=sorted(ALLOWED),required=True)
     p.add_argument('--label',required=True)
     p.add_argument('--score-job',action='append',required=True)
-    p.add_argument('--kind',choices=['a','w3'],default='a')
+    p.add_argument('--kind',choices=['a','w3','w5'],default='a')
     args=p.parse_args()
     assert re.fullmatch('[a-z0-9-]{1,35}',args.label)
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
@@ -42,14 +42,18 @@ def main():
         for job in sorted(args.score_job):
             root=args.kind+'-score'
             result,m,data=verified(job,root+'/result.json')
-            table,_,_=verified(job,root+'/per_item.jsonl')
-            assert data['per_item_sha256']==sha(table)
+            table_name='per_ear.jsonl' if args.kind=='w5' else 'per_item.jsonl'
+            table,_,_=verified(job,root+'/'+table_name)
+            assert data['per_ear_sha256' if args.kind=='w5' else 'per_item_sha256']==sha(table)
             if args.kind=='a':
                 assert data['official_split']=='train' and not data['fresh_test_accessed']
-            else:
+            elif args.kind=='w3':
                 assert data['status']=='COMPLETE_W3_PART' and data['repeats_identical'] and data['labels_produced']==0
+            else:
+                assert data['status']=='COMPLETE_W5_RAW_SCORES' and data['official_split']=='train'
+                assert not data['reserve_accessed'] and not data['threshold_fitting'] and not data['method_selection']
             files=[]
-            items=[('result.json',result),('per_item.jsonl',table)]
+            items=[('result.json',result),(table_name,table)]
             if args.kind=='w3':
                 for suffix in ['per_5s.jsonl','local_1s.jsonl']:
                     path,_,_=verified(job,root+'/'+suffix)

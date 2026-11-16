@@ -10,6 +10,7 @@ from w5_score_inputs import CODES,HELPERS,validate_entries
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('code',choices=CODES)
     parser.add_argument('--account',required=True,choices=['aajayagh','lquangnhtt','mnhcutephoomaique','tietietie','vientaifjs'])
+    parser.add_argument('--domain',required=True,choices=['vocal','no_vocal'])
     parser.add_argument('--part',type=int,required=True);args=parser.parse_args()
     assert args.part>=0 and not Path('STOP').exists() and not Path('../../STOP').exists()
     assert shutil.disk_usage('.').free>=50_000_000_000
@@ -23,6 +24,7 @@ def main():
     owner=args.account;code=args.code;inputs=[proof,gate,Path('docs/v25/learn/W5_SCORING.md')]
     domains={};frozen=None
     for domain,suffix in [('vocal',''),('no_vocal','-novocal')]:
+        if domain!=args.domain:continue
         name='ear-pair-'+code.lower()+suffix+'-v2-r1'
         from prepare_ear_pair import resolve_job
         folder=Path('outputs/v25/jobs')/resolve_job(name)
@@ -52,7 +54,8 @@ def main():
     routes=data['routing'];route=routes['owners'][owner]
     assert not routes['reserve_accessed'] and not routes['sharing_changes']
     for p in routes['inputs']:assert sha(p['ref'])==p['sha256']
-    ids=sorted(route['sources'],key=lambda s:hashlib.sha256(('W5-20261116:'+s).encode()).hexdigest())
+    eligible_ids=[sid for sid in route['sources'] if data['domains']['cohorts'][routes['source_owner'][sid]['cohort']]['sources'][sid]['domain']==args.domain]
+    ids=sorted(eligible_ids,key=lambda s:hashlib.sha256(('W5-20261116:'+s).encode()).hexdigest())
     ids=ids[args.part*6:(args.part+1)*6];assert ids,'No source block at this part'
     forbidden=data['inventory']['protected_reserve_sources']+data['inventory']['calibration_sources']
     entries=[];refs=set();datasets=set();transfer_pins={}
@@ -117,7 +120,7 @@ def main():
     for n in ['w5_score_inputs.py','w5_score_worker.py','w2_w4_stats.py']:files[n]=Path('scripts/v25',n).read_text()
     for n,s in files.items():
         if n.endswith('.py'):ast.parse(s,filename=n)
-    job=f'w5-score-{code.lower()}-{owner}-p{args.part}-r1'
+    job=f'w5-score-{code.lower()}-{args.domain.replace("_","")}-{owner}-p{args.part}-r1'
     ref=owner+'/sc203-'+job;folder=Path('outputs/v25/jobs')/job
     spec=dict(job=job,account=owner,kernel_ref=ref,code=code,
         code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
@@ -140,7 +143,7 @@ def main():
         script_sha256=sha(folder/'run.py'),outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,
         status='PREPARED',failure_cause=None,timeout_s=43200,attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),
         result_path='w5-score/result.json',collect_roots=['w5-score','runtime-lock.json'],
-        code=code,source_ids=ids,n_items=len(entries),reserve_accessed=False,threshold_fitting=False,method_selection=False)
+        code=code,domain=args.domain,source_ids=ids,n_items=len(entries),reserve_accessed=False,threshold_fitting=False,method_selection=False)
     for n,v in [('manifest.json',manifest),('kernel-metadata.json',meta)]:(folder/n).write_text(json.dumps(v,indent=2)+'\n')
     print(job,'PREPARED',len(ids),'sources',len(entries),'variants')
 

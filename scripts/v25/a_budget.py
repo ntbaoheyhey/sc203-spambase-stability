@@ -30,8 +30,8 @@ def validate(plan, attempts, extras):
     for row in extras:
         assert row['timeout_s']/3600==row['phase_a_extra']['cap_quota_hours']
         total+=row['phase_a_extra']['cap_quota_hours']
-    assert total<=32+1e-9,'Phase A reservations including failed attempts exceed 32 quota-hours'
     return dict(current_jobs=current,total_cap_quota_hours=total,attempt_count=len(attempts),extra_jobs=len(extras),
+                project_quota_cap=None,compute_policy='REQUEST_v25j_FOCUS.md: actual quota and concurrent slots only',
                 charge_rule='every attempt full timeout cap, plus pilot conservative charge and extra GPU fixtures')
 
 

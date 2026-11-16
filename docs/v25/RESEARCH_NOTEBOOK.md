@@ -261,3 +261,6 @@ Kaggle13/13PASS với synthetic waveforms và metadata, 2.679125523s CPU; không
 
 ## 2026-11-16T07:47:47.465256+00:00 — W5 source-cluster summaries trước outcomes
 Đọc SciPy bootstrap/implementation và NumPy RNG docs; tránh coi variants trong một source là mẫu độc lập. Khóa conditional known-variant/source prevalence, matched-support S−V và attribution shares giữ NA trong denominator trước W5 score. Learn/W5_AGGREGATE.md ghi estimand và giới hạn missingness; tests chỉ Kaggle synthetic metadata.
+
+## 2026-11-16T07:56:21.337697+00:00 — FOCUS và W3 đủ shard
+Đã kiểm W3 8/8 shard COMPLETE; shard cuối 24 nguồn, 135 whole records, repeats identical. Tổng hợp trên Kaggle đang được đóng gói từ metadata đủ SHA; không suy COMPLETE shard thành bảng FAD/CI. W5 cluster fixture cũ PASS 11/11 và đã nhập registry; đóng nhánh launch W5 tới sau R1. Người dùng bỏ trần quota dự án, nhưng quota thật, 2 GPU và 5 CPU/account vẫn giữ. Chỉ 3 ưu tiên: tai máy, panel/attribution, Phase A. Chưa có pair adopted; không thêm ear family/version.

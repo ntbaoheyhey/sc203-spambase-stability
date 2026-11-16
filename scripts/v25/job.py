@@ -45,7 +45,7 @@ def main():
             budget=read_json(budget_path);index=contract['job_index']
             assignment=next(j for j in budget['jobs'] if j['index']==index)
             assert assignment['account']==account and assignment['timeout_s']==manifest['timeout_s']
-            assert budget['quality_numbers_read']==0 and budget['total_cap_quota_hours']<=32
+            assert budget['quality_numbers_read']==0
             # Count every packaged reservation, including prior attempts. A retry
             # needs a reconciled plan; it cannot silently spend another full cap.
             from a_budget import load as phase_a_budget

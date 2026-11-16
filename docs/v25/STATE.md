@@ -1,15 +1,15 @@
-# SC203 v25j — IN_PROGRESS 2026-11-16T07:47:47.664554+00:00
-M1→M2→M3 rồi paper; tiếp tục làm, không bàn giao; PR #4 draft, không merge.
-SC203-only; không STOP; disk≥50GB; 5 legacy SHA nguyên; Mac chỉ metadata/AST.
-Session36633/push đã kiểm; W5 domains {'COMPLETE': 9, 'ERROR': 1}, 154 nguồn đã collect; chưa W5 ears.
-K0/K1/T0–T3/T6/T7 kế thừa; EXACT+pinned CPU; T8 NOT ADOPTED; K1 H-b/d chưa đủ E9.
-M02/M03/M05 KILL; không tune24dev;10reserve đóng; chưa G1/G2/G3/FREEZE.
-A62×64 {'COMPLETE': 13}; reservation31.186251956944446≤32; GPU dispatcher [].
-CPU dispatcher ['25798'], limit5/account; ưu tiên ears→W3→A-analysis→A-score.
-Ears full40 v2 {'RUNNING': 9}; TRAIN pairs {'vocal': [], 'no_vocal': []}; no-vocal cement transport PRIVATE_VERIFIED.
-Qwen schemaFAIL0/80; ASRr3 COMPLETE: 200keys/4sources; retained121+new79; pilot không adoption; corrected164/200valid, full40 feasibilityFAIL; no-vocalassets COMPLETE; W2stems COMPLETE.
-W3 full192+16 repeats {'COMPLETE': 7, 'RUNNING': 1}; W4fixtures14/14PASS; W2/W4full chờ adopted pairs/agreements.
-A-analysis 6/40joint; pilot4=O00; OFAT8/8PASS, full chưa chạy; runtime 62/62, tests COMPLETE; chưa fANOVA.
-Registry 16737 hàng/3 CSV; E2m pilot280keys/4sources; full36 {'RUNNING': 6}, union tests COMPLETE.
-M1 17/11; M2 19/11; Acutoff19/11 18h; R1hard20/11 23:59VN; R1draftPDF13p/figuresCOMPLETE, chưaM3.
-F8 trống: không Phase T; tiếp tục full validation, collect/score/analysis và R1.
+# SC203 v25j — IN_PROGRESS 2026-11-16T07:56:54.845414+00:00
+Ưu tiên: tai máy → panel 192 và attribution → Phase A → R1; sau R1 mới paper.
+Chỉ đạo hiện hành: REQUEST_v25j_FOCUS.md; bỏ trần quota dự án, giữ quota thật và tối đa 2 GPU/account.
+Đã kiểm: STOP vắng; disk ≥ 50 GB; 5 SHA legacy nguyên; Mac chỉ metadata/AST và đóng gói tài liệu.
+Git: worktree research-v5-panel, PR #4 draft; không merge, publish hoặc chạy lại DONE.
+CPU dispatcher ['25798']; tối đa 5 CPU/account; GPU dispatcher []; không tạo bản chạy trùng.
+Tai máy full 40: {'RUNNING': 9}; cặp đủ điều kiện theo domain: {'vocal': [], 'no_vocal': []}.
+E2m: pilot 280 records/4 nguồn được giữ; full 36 nguồn {'RUNNING': 6}; chờ union raw rồi validation.
+Chốt tai máy 17/11 23:59 VN; không thêm family/version; W2/W4 đợi receipt m1_freeze.json.
+W3 panel 192 và 16 repeats: {'COMPLETE': 8}; aggregate: PREPARED.
+Phase A: 62 × 64 inference {'COMPLETE': 13}; quality analysis 6/40 joint; runtime đủ 62/62.
+Ưu tiên O00, OFAT và seed 0–4; fANOVA chỉ khi đủ 40/40 joint trước 19/11 18:00 VN.
+W5 chỉ collect job đã chạy; K1 đóng; candidates và pilot mới đợi R1. Registry: 16873 hàng/3 CSV.
+R1 hạn cứng 20/11 23:59 VN; phần chính ≤ 8 trang, chi tiết phụ lục; PDF hiện 13 trang, chưa giao R1.
+Không nghe bằng người; TEST chỉ mô tả. F8 trống: không Phase T. M1/M2 còn AT RISK.

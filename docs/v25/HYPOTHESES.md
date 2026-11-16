@@ -193,3 +193,5 @@ H-W5-SCORING-INPUTS — 2026-11-16T07:36:06.447147+00:00: trước Kaggle fixtur
 H-W5-SCORING-INPUTS kết quả 2026-11-16T07:40:30.695565+00:00: PASS13/13 Kaggle fixtures; hash-bound result trong outputs/v25/jobs/w5-score-tests-r1/collected/w5-score-tests/result.json. Chỉ input acceptance; W5 measurements chưa chạy.
 
 H-W5-CLUSTER-ACCEPTANCE — 2026-11-16T07:47:47.465256+00:00: trước fixtures Kaggle, prediction kỹ thuật là 11 known-answer checks giữ equal-source/equal-valid-variant weights, paired support, missing/ineligible NA, unknown attribution denominator và source-bootstrap deterministic. Duplicate, lệch paired identities hoặc invalid label bị từ chối; nhân bản variants không tăng n_sources hoặc làm CI hẹp lại. Falsifier: bất kỳ fixture fail chặn W5 aggregate. Đây là thống kê mô tả, không đăng ký hồi tố hypothesis chất lượng/replication.
+
+H-W5-CLUSTER-ACCEPTANCE kết quả 2026-11-16T07:56:21.337697+00:00: PASS 11/11 fixtures Kaggle, 0,480519776 giây CPU, 0 audio/model calls; đã kiểm result, tests.log và SHA manifest. Theo FOCUS, chỉ thu job đã chạy; không mở W5 aggregate/scoring trước R1.
