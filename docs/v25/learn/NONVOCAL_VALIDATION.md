@@ -1,5 +1,7 @@
 # M1 — kiểm phạm vi no-vocal trước taxonomy
 
+16/11 05:36UTC: transport-sirvesta r1/r2 lỗiDNS trướcfile0, internet=true/private=true đãđọclại. Chưafinalize/PRIVATE_VERIFIEDreceipt nênaccountoverride vẫnkhóa. Fallbackhiệnhành: dùnglquangassetgốc vàCPUslot dofullvocalvalidation giảiphóng; khôngcầntransport đểmởno-vocalgate. Khôngblindretryr3 hoặcđổiinput/gate doinfra.
+
 16/11/2026. Tái dùng ba nguồn đã mở trong MUTED_INSTRUMENT: HTDemucs paper, Demucs apply.py, pyloudnorm meter.py; EARS_V2 có ViSQOL paper/implementation và controls. Cohort40 hiện tại toàn vocal nên không suy sensitivity/specificity no-vocal từ nó. Không chọn code/pair vì prevalence192TEST.
 
 Khóa40 nguồn TRAIN no_vocal theo T6 rule đãpin, từ198nguồn đãstage, loại12K1 và40T5vocal; SHA-rank seed20261116:T5novocal trước score, không thay missing sources saulaunch. Đây là bổ sung calibrationdomain, không methodfit/dev. Source exclusion được truyền sang các methodpilot tươnglai. C đã cóhash; tạo Cv FP32mode cùngrecipeT5assets, giữ1320960validframes, padđến1323000; lấydrums/vocals bằngHTDemucs đểcoverageE2; không inferenceS.

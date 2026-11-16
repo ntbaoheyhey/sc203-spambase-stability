@@ -1,5 +1,11 @@
 # Sổ tay nghiên cứu SonicMaster — phiên v25i
 
+## 16/11 05:36UTC — DNS transport và W5 domain preparation
+
+- Đãkiểmno-vocalr2ERROR: NameResolutionError/gaierror trướcfile0 trong3retries, rawlogđãhash/collect. Internet/private=true; cùnghosttừngthànhcôngởbasic-tnphamr2. ChưabiếtnguyênnhânhạtầngDNS, khôngghiKagglechặnhost nhưfact. Fallbackvalidationtrênlquangassetgốc khiCPUslotvàpairgateđủ.
+- CPU/GPU đãreloadđúngidlecycle, PID89894/89931, khônghủyKagglejob. Mãstatus-retryđãqua8fixtures;caps/quotagiữnguyên.
+- W5domainprep chỉCPhaseR100theo6ownerhiệnhữu; cùngT6settings/checkpointSHA/4fixtures. ChưachạyW5detectors, chưađọc10reserve. Metadataheaders/packagingtrênMac; model/audiohashverification trênKaggle.
+
 ## 16/11 05:33UTC — Phục hồi controller có bằng chứng và thêm p07
 
 - DispatcherIO fixtures chạyKaggle8/8PASS,1.350445084s,0audio/modelcalls. Hashhelper khớppackage; boundedretry chỉđọctrạngthái vàatomicJSON đượcáp vàoCPU/GPU/job.py, khôngretry mutation hoặc nới slot/budget. Receipt trongdispatch-io-tests-r1.

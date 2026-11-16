@@ -27,6 +27,9 @@ def main(spec):
     from stems import StemCache, SETTINGS, sha
     from runlog import FIELDS
     engine = StemCache(out/'stems')
+    if spec.get('expected_checkpoints') is not None:
+        assert engine.checkpoints == spec['expected_checkpoints'], 'Pinned separator checkpoint mismatch'
+        assert SETTINGS == spec['expected_settings'], 'Pinned separator settings mismatch'
     environment = dict(settings=SETTINGS, checkpoints=engine.checkpoints,
         packages={p: importlib.metadata.version(p) for p in
             ['demucs', 'torch', 'torchaudio', 'soundfile', 'numpy']},

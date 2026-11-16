@@ -1,5 +1,8 @@
 # Giả thuyết v25 — ghi trước kiểm tra
 
+## H-W5-DOMAIN — 16/11 trước phân loại Phase R C
+Acceptance: đúng100nguồnTRAIN PhaseR đãkhóa,khônggiao80calibration/10reserve; đúngCwaveformSHA/header1323000×2/44100Hz, cùngT6settings/checkpointSHA, đủ4fixtures. Falsifier: thiếuidentity, hash/header/modelmismatch, sourcebịthay, hoặcfixturesFAIL→khôngdùngdomainlabels. Phânloạivocal/no_vocal/ambiguous bằngruleT6giữnguyên, khôngépnhãn vàkhôngdùngoutputS đểchọn. Chi phícap1800s/owner,100nguồnchia6ownerđanggiữC; ưu tiên4owneridle, aajchờslot. Khônggiảthuyếtprevalence/codec trướcadoptedpairs.
+
 ## H-QUEUE-RECOVERY — 16/11 05:30UTC, trước fixtures Kaggle
 Quan sát: CPU status-read ConnectionError làm watcher dừng; resume auditor gặpJSON trống trong lúc writertruncate. Dự đoán: retrychỉstatus-read tốiđa3lần trả đúng RUNNING/QUEUED sau lỗi mạng tạm;403,guardfailure,lỗi dai dẳng vẫnraise; khônggọi mutation. Atomicreplace giữconcurrentreaders thấy JSON hoànchỉnh vànhấtquán. Bác bỏ nếu mộttrong8fixtures sai, retryvượtcap hoặc cósave_kernel. TestinputlessCPU cementtttt≤300s, khôngaudio/model/statistics; Mac chỉAST/đónggói. PASS: dispatch-io-tests-r1,8/8,1.350445084s; sourceSHA kiểm trướcactivation. Chưa suyfixture thành đảm bảo mọi lỗi platform.
 

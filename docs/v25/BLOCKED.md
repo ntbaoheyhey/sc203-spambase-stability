@@ -1,5 +1,9 @@
 # Điểm dừng v25
 
+## 16/11 05:36UTC — No-vocal transport DNS, fallback owner-local
+
+R2ERROR trướcfile0;3vòngretry đều ConnectionError→MaxRetryError→NameResolutionError→gaierror cho www.kaggleusercontent.com. APIget_kernel xácnhậnprivate=true,internet=true; descriptorcũcủabasic-tnphamr2 đãthànhcôngcũngdùnghostnày, nênkhôngkếtluậnhostbịchặnchung. Mac header-only vẫn200. Khôngcóuploadedfiles/datasetfinalize. Dừngnhánhoptimizationtransport sau2platformfailures; khôngblindretryr3 khi chưacóremedyDNS. No-vocalvalidation dùngassetgốc trênlquangnhtt ngaykhivocalfull40 pairgate/CPUslot mở. Khônghạgate, khôngchuyểnjobđangchạy, khôngdừngM1.
+
 ## 16/11 05:25UTC — No-vocal transport r1: lỗi mạng, nhánh vẫn tiếp tục
 
 R1 ERROR ởGET đầu với ConnectionError; chưa có result/upload receipt, chưafinalize dataset. Bốn source-header checks trả200 vàđúngbytes, khôngđọcbody. R2 giữnguyên164pins/descriptor/targettokens, bổsung bounded reconnect vàretrytoànstream; đây làplatform recovery, khôngscientificattempt vàkhôngPhaseAstaging. Ninefull40ears/W3/A vẫnchạy, khôngcancel/resubmit. Nguyênnhânmạngsâuhơnchưaxácđịnh; logrecovery chỉsafeexceptionclasses.
