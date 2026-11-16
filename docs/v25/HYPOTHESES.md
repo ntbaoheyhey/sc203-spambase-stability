@@ -126,3 +126,5 @@ Dụng cụ phải giữ pairing theo64 source IDs; từ chối duplicate config
 2026-11-15T18:20:58.097194+00:00: H-Afp16-init PASS16/16 và H-Abudget-retry PASS8/8 trênKaggle; đã cho phép rollout đúngrepair. H-Mdiag được hỗ trợ về pairedrelativeRMS (−0,0418719521;CI95[−0,0515659650;−0,0320185968]); post-hoc, không verdict phươngpháp mới.
 
 2026-11-15T18:24:35.495978+00:00: H-Astats PASS6/6 trênKaggle, giữ bootstrap/source/FAD gates. Chưa có quality analysis A hoặc H-A1–7 verdict.
+## H-ASR-v1 — đăng ký trước pilot 16/11/2026
+Whisper-small pinned CER so C pseudo-reference và ViSQOL làhai họ độc lập, cùngvocalstem. Noise250ms, coverage5/15/30% khóa learn/INTELLIGIBILITY.md. Dự đoán mỗi ear mediumAUC≥.85,swap≥.90,selfFA≤.10 và40validsourcesC/Cv/fullcontrols; bất kỳfail/missing thìkhôngadopt. Pilot4 chỉtechnicalfeasibility, không gate40. CER không chứngminh humanintelligibility; không thay nguồn thiếu transcript. PilotFP32cuda:0/eager,cap3600s,2T4reserved; full recipe giữ nguyên sau timing, không thresholdfit trênTEST.
