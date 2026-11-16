@@ -44,6 +44,10 @@ def main(spec):
         vae_fp16=False, amp=False, skip_redundant=True, steps=0, solver='none', guidance=1.,
         seed=20261115, vae_mode='none', prompt_mode='none', input_gain='none', clamp=False, stitch='none')
     records, timings = [], []
+    reused, completed = {}, set()
+    if spec.get('resume'):
+        from ear_pair_resume import key as measurement_key,load_resume,retained_matches
+        records,reused,completed,timings=load_resume(spec,out)
     reference_profiles = {}
 
     def write(name, row):
@@ -81,6 +85,13 @@ def main(spec):
             orders.reverse()
         for swapped, (a, b, slot) in enumerate(orders):
             began = time.perf_counter()
+            if reused:
+                identity=dict(source_id=sid,substrate=substrate,case=case,injection_code=injection_code,
+                              level=level,view='whole',swapped=bool(swapped))
+                old=reused.get(measurement_key(identity))
+                if old is not None:
+                    retained_matches(old,slot,min(len(a),len(b)),transport)
+                    continue
             scores, features = measure(a, b, swapped) if slot == 'A' else measure(b, a, swapped)
             row = dict(source_id=sid, substrate=substrate, case=case, injection_code=injection_code,
                 level=level, view='whole', swapped=bool(swapped), candidate_slot=slot,
@@ -97,6 +108,7 @@ def main(spec):
         dict(id='transport-fixtures', source_id='fixtures', official_split='synthetic'), time.perf_counter()-start,
         dict(operation='transport_known_answer_fixtures', tests=fixture['tests']))
     for item in items:
+        if item['source_id'] in completed:continue
         reference_profiles.clear()
         began = time.perf_counter(); sid = item['source_id']; waves = {}
         for substrate in ['C', 'Cv']:
@@ -142,6 +154,10 @@ def main(spec):
         (out/'checkpoint.json').write_text(json.dumps(dict(completed_sources=[r['source_id'] for r in timings],
             n_records=len(records), code=code, wall_s=time.perf_counter()-start), indent=2)+'\n')
         print('EAR_SOURCE', code, sid, len(timings), len(items), flush=True)
+    if spec.get('resume'):
+        assert len({measurement_key(r) for r in records})==len(records)
+        current={measurement_key(r):r for r in records}
+        assert all(current[k]==row for k,row in reused.items())
     ears = {}
     for ear, key in [('primary_DSP', 'dsp'), ('ViSQOL_shared_headroom', 'quality')]:
         v = validate_ear(records, {code:key}, ear, expected_sources=40, phase=spec.get('phase','validation'))
@@ -171,6 +187,8 @@ def main(spec):
         cohort_sha256=spec['cohort_sha256'], protocol_sha256=spec['protocol_sha256'],
         cohort_kind=spec.get('cohort_kind','vocal'),
         records_sha256=sha(out/'records.jsonl'), validation_sha256=sha(out/'validation.json'),
+        retained_pairs=len(reused),new_pairs=len(records)-len(reused),resume_origin=spec.get('resume',{}).get('origin_job'),
+        resume_coverage_complete=(len(records)==280 and len(records)-len(reused)==167) if spec.get('resume') else None,
         official_split='train', fresh_test_accessed=False, training_steps=0,
         precision_policy=spec.get('precision_policy', 'CPU pinned evaluator'),
         limitations=['no human listening', 'calibration domain: '+spec.get('cohort_kind','vocal')+'; other domains require separate validation',
