@@ -1,6 +1,6 @@
 # Playbook nghiên cứu lỗi âm thanh
 
-Phiên bản v25i,16/11/2026. Quy trình tái dùng; W cần nhãn tự động đã validated. Learn note: `learn/L0.md` và `learn/METHOD_PILOTS.md`. v25i cho phép pilot phương pháp và small training trên TRAIN/dev trong budget; không có người nghe.
+Phiên bản v25k, 17/11/2026. Hướng dẫn diễn giải bằng chứng cho báo cáo mentor; xem [learn/L0](learn/L0.md) và [learn/R1](learn/R1.md). Giữ thứ tự kiểm bộ phát hiện → phân nhóm lỗi → Phase A và báo cáo. Chỉ mở công việc phương pháp sau khi giao báo cáo; không có nghe bằng người.
 
 ## Checklist trước khi đề xuất giải pháp
 
@@ -8,14 +8,14 @@ Phiên bản v25i,16/11/2026. Quy trình tái dùng; W cần nhãn tự động 
 2. Khóa dữ liệu và vai trò: test đã thấy chỉ mô tả/tái hiện; train mới dùng kiểm cơ chế và sinh ý tưởng. Chia theo source, không coi các variant cùng nguồn là độc lập.
 3. Vẽ đường chạy thật từ loader đến export. Ghi sample clock, shape, dtype, pad/crop, gain/clamp và mọi nguồn ngẫu nhiên; đọc cả caller lẫn model.
 4. Định vị: thời gian → band → stem → stage. So C, X, Cv, V, S_on, S_off; dùng cùng support và ghi số mẫu bị cắt. Báo raw/aligned song song.
-5. Kiểm dụng cụ trước: tín hiệu có đáp án biết trước, injection ba mức, đối chứng C/Cv; detector không đạt ngưỡng phải sửa hoặc bỏ. Artifact do tracker/separator không là lỗi model.
+5. Kiểm dụng cụ trước: injection ba mức, đối chứng C/Cv và perturbation vô hại. Bộ phát hiện không đạt giữ FAILED hoặc UNVALIDATED; không đổi họ, phiên bản hoặc ngưỡng trước báo cáo để tìm một kết quả đạt. Artifact do tracker/separator không tự là lỗi model.
 6. Ghi giả thuyết **trước chạy**: quan sát, cơ chế, dự đoán định lượng, kết quả bác bỏ, control, chi phí. Liệt kê ít nhất một cơ chế cạnh tranh.
 7. Chọn phép thử rẻ nhất đổi một yếu tố; giữ input/seed/runtime/precision. Tái sử dụng bằng chứng DONE; không thay reference để làm đẹp kết quả.
 8. Ghi mỗi run vào registry và lưu chunk/stage cần đối chiếu. Thất bại kỹ thuật đọc log rồi sửa, tối đa ba lần; không gọi job hoàn tất là giả thuyết PASS.
 9. Tính paired effect và CI bootstrap theo source; báo noise floor, số nguồn, tolerance, runtime. FAD là thống kê tập và nhạy cỡ mẫu/embedding/reference.
-10. Protocol machine-listening khóa trước validation: neutral blinded A/B, swapped forwards, identical/harmless controls, ba strengths trên TRAIN C/Cv. Chỉ dùng code/ear qua AUC≥0,85, swap≥0,90, self false alarms≤10%; cần agreement khác family trên192. Repeat phải chấm lại độc lập. Không chờ rater hoặc manual labels.
+10. Khóa protocol trước validation: ba strengths và identical/harmless controls trên TRAIN C/Cv. Mỗi tai cần ≥ 40 nguồn hợp lệ, AUC medium ≥ 0,85, swap ≥ 0,90, identical và harmless false alarms ≤ 10% trên cả hai nền. Nhãn xác nhận cần hai họ độc lập, đúng miền vocal/no-vocal, rồi đạt agreement trên panel. Repeat chấm lại độc lập; không có manual labels.
 11. Kết luận trong giới hạn đối chứng: tương quan không tự chứng minh nguyên nhân; một metric tăng không đủ. Ghi cả kết quả bác bỏ và trường hợp chưa phân biệt được.
-12. Sau định vị sinh ứng viên: cơ chế → can thiệp tối thiểu → dự đoán metric/detector → prior art → pilot quyết định. v25i phải có pilot WIN/KILL; mọi kết luận exploratory cần replication nguồn mới trước paper claim.
+12. Sau báo cáo mới sinh ứng viên: cơ chế trên TRAIN → can thiệp → dự đoán → prior art → pilot WIN/KILL. Khóa split và tiêu chí trước chạy; kết quả exploratory cần replication trên nguồn mới. Không dùng panel TEST để chọn phương pháp.
 
 ## Ví dụ đã có: SkipChunk
 
@@ -27,12 +27,12 @@ Phiên bản v25i,16/11/2026. Quy trình tái dùng; W cần nhãn tự động 
 
 **Ý tưởng sau kiểm chứng:** chỉ ghi sửa placement hoặc bỏ pass dư như ứng viên tương ứng với cơ chế được hỗ trợ; chưa khẳng định là đóng góp phương pháp mới.
 
-## Ba ví dụ cần điền tại R3
+## Ví dụ diễn giải từ bằng chứng đã có
 
-| Ví dụ | Bằng chứng bắt buộc trước kết luận | Tình trạng |
-|---|---|---|
-| K1: alignment hay content drift? | Chunks + S_fix + E9/E10 + ViSQOL/PQ, gồm kết quả bác bỏ | Synthesis COMPLETE; H-a PASS, H-c chưa equivalence, H-b/d inconclusive vì E9 |
-| A: precision/steps hay codec tạo E1? | Cv/V/S, seed floor, OFAT và detector hợp lệ | Pilot COMPLETE116; projection4/4PASS; full62×64 sweep khởi chạy, chưa quality/importance |
-| W: một lỗi thuộc stage nào? | Nhãn tự động, independent-family agreement, timestamp và train replication | W1 audio hoàn tất; chưa có nhãn W2 |
+**Alignment và nội dung chunk.** Trên TRAIN, tail S_off trừ S_on có ΔPQ −0,2931 [−0,4689; −0,1402] và ΔViSQOL −0,1660 [−0,2269; −0,1127]. Mean S_fix gần S_on chưa đủ kết luận tương đương: CI vượt margin đã khóa. E9 chưa được nhận nên H-K1b/d vẫn INCONCLUSIVE. Bài học: tách phần giả thuyết đã đo khỏi phần thiếu dụng cụ; không gọi toàn bộ giả thuyết PASS. [K1 và artifacts](K1_SKIPCHUNK.md).
 
-Nguồn phương pháp đã mở: [SonicMaster A.9–A.10](https://arxiv.org/html/2508.03448v5), [FAD cho nhạc, §3.3–4](https://arxiv.org/html/2311.01616v2), [webMUSHRA: randomize, loop, hidden reference](https://github.com/audiolabs/webMUSHRA/blob/master/doc/experimenter.md). Chỉ tái dùng cách kiểm; không suy phương pháp trong paper phù hợp SonicMaster khi chưa định vị.
+**Precision và seed floor.** Đã phân tích năm seed và 12 phép đổi một yếu tố, mỗi cấu hình đủ 64 nguồn. Với precision kết hợp O15, ΔFAD +0,146154 [0,112045; 0,183778] vượt tolerance 0,002: đủ bác bỏ H-A5 “không metric nào vượt tolerance”. Bốn CI metric còn lại chứa 0 không chứng minh tương đương. H-A4 về prompt vẫn thiếu tai hợp lệ; H-A6 là clamp/click, không phải prompt. Chưa có importance từ đủ 40 joint. [Batch next2](../../outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/result.json), [giả thuyết](HYPOTHESES.md).
+
+**Cổng trước khi quy lỗi cho một stage.** Kiểm suy giảm nhạc cụ E2m đủ 40 nguồn: DSP đạt, nhưng ViSQOL trên Cv có AUC 0,6181, dưới 0,85. Do đó chưa có pair để gán codec/generator hoặc tính prevalence; present = NA không có nghĩa là vắng lỗi. W3 đã đủ metric cho 192 nguồn vẫn không thay thế được nhãn hợp lệ. Ví dụ attribution thực đo còn chờ M1 → W2/W4; chưa hoàn tất phần này của R3. [Validation](MACHINE_LISTENING_VALIDATION.md), [metric panel](W3_METRICS.md).
+
+Nguồn phương pháp đã mở trong L0: [SonicMaster A.9–A.10](https://arxiv.org/html/2508.03448v5), [FAD cho nhạc, §3.3–4](https://arxiv.org/html/2311.01616v2), [webMUSHRA: randomize, loop, hidden reference](https://github.com/audiolabs/webMUSHRA/blob/master/doc/experimenter.md). Chỉ kế thừa nguyên tắc đối chứng; không triển khai thử nghe.

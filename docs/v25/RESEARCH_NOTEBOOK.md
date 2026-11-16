@@ -365,3 +365,6 @@ Ba lần readback trên cementtttt không có E4 p0 ở cả hai slug; known-pri
 
 ## 17/11/2026 00:08 VN — đính chính nhãn giả thuyết trong diễn giải next2
 Đối chiếu bảng đăng ký trước inference: prompt thuộc H-A4, còn H-A6 là clamp/click và metric_clip. Ghi chú next2 trước đó gắn nhầm H-A6 cho contrast prompt O16; đã sửa phần diễn giải thành H-A4. Raw hypotheses.json đã ghi cả hai INCONCLUSIVE và không bị sửa; mọi số, CI, prediction, endpoint và gate giữ nguyên. Nguồn: bảng Phase A trong HYPOTHESES.md và next2/collected/a-ofat/hypotheses.json. Đây là sửa nhãn tài liệu, không phải phân tích hoặc phép thử mới.
+
+## 17/11/2026 00:17 VN — diễn giải bằng chứng cho báo cáo
+Đã cập nhật RESEARCH_PLAYBOOK từ trạng thái v25i cũ sang phạm vi FOCUS/v25k: giữ harmless gate trên cả C/Cv, không mở phương pháp trước R1, không có nghe bằng người. Ba ví dụ phân biệt rõ metric ở tail với giả thuyết comb còn thiếu tai; một contrast FAD đủ bác bỏ H-A5 nhưng không xác nhận các cơ chế còn lại; DSP đạt đơn lẻ không đủ tạo nhãn E2m. Nguồn là K1_SKIPCHUNK.md, batch OFAT next2, bảng validation và W3 đã commit, không phân tích lại. Ví dụ attribution thực đo vẫn pending, không đánh dấu R3 hoàn tất. Kiểm đóng gói hướng dẫn: 2 trang; 41 liên kết nội bộ trong hướng dẫn và báo cáo tồn tại. Raw số liệu, gate và job không đổi.
