@@ -59,7 +59,8 @@ if __name__=='__main__':
     append_run(out/'RUN_REGISTRY.csv',b['spec'],cfg,dict(id='E2m-resume-acceptance',official_split='synthetic'),wall,dict(operation='E2m_resume_tests',audio_calls=0,model_calls=0))
     with (out/'RUN_REGISTRY.csv').open() as f:rows=list(csv.DictReader(f))
     for r in rows:r['gpu_h']='0';r['metrics_ref']=b['spec']['kernel_ref']+'/ear-resume-tests/result.json'
-    with (out/'RUN_REGISTRY.csv').open('w',newline='') as f:\n+        writer=csv.DictWriter(f,fieldnames=FIELDS);writer.writeheader();writer.writerows(rows)
+    with (out/'RUN_REGISTRY.csv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=FIELDS);writer.writeheader();writer.writerows(rows)
     (out/'result.json').write_text(json.dumps(dict(status='COMPLETE_EAR_RESUME_TESTS' if tests.wasSuccessful() else 'ERROR_EAR_RESUME_TESTS',all_pass=tests.wasSuccessful(),tests=tests.testsRun,wall_s=wall,gpu_h=0,audio_calls=0,model_calls=0),indent=2)+'\\n')
     assert tests.wasSuccessful()
 '''.replace('__BLOB__',blob)

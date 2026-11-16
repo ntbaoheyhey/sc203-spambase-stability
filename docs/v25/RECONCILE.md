@@ -1,9 +1,9 @@
 # Đối chiếu D-0 — v25
 
-## Hiện hành v25j — 2026-11-16T04:54:08.172592+00:00
+## Hiện hành v25j — 2026-11-16T04:54:20.638088+00:00
 | Mục | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|
-| S1–S3 | DONE | Không STOP; 95501725696 bytes free; legacy5 SHA nguyên; session36633/push đã kiểm |
+| S1–S3 | DONE | Không STOP; 94429159424 bytes free; legacy5 SHA nguyên; session36633/push đã kiểm |
 | A reconcile | IN PROGRESS | {'COMPLETE': 8, 'RUNNING': 2, 'PREPARED': 3}; reservation31.186251956944446/32; dispatcher['69921'] |
 | A scoring | IN PROGRESS | 5/40joint analyzed; O00 chờp10+4pilot reuse; p00 làJ20; OFAT8/8PASS, full chưa chạy; chưa fANOVA |
 | M1 | IN PROGRESS | full40 {'RUNNING': 9}; Qwen schemaFAIL0/80; ASRr3 COMPLETE; TRAIN pairs {'vocal': [], 'no_vocal': []} |
@@ -148,3 +148,6 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 
 ## Tiếp tục 2026-11-16T04:54:08.172592+00:00
 Đã kiểm session36633/push6cba41fb10, STOP vắng, legacy5SHA nguyên. GPU dispatcher['69921'], CPU dispatcher['69760']; mỗi loại tối đa1. A {'COMPLETE': 8, 'RUNNING': 2, 'PREPARED': 3}; W3 {'COMPLETE': 5, 'RUNNING': 3}; ears {'RUNNING': 9}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.
+
+## Tiếp tục 2026-11-16T04:54:20.638088+00:00
+Đã kiểm session36633/push6cba41fb10, STOP vắng, legacy5SHA nguyên. GPU dispatcher['69921'], CPU dispatcher[]; mỗi loại tối đa1. A {'COMPLETE': 8, 'RUNNING': 2, 'PREPARED': 3}; W3 {'COMPLETE': 5, 'RUNNING': 3}; ears {'RUNNING': 9}. Số mới ưu tiên manifest hiện hành; không suy RUNNING thành COMPLETE.
