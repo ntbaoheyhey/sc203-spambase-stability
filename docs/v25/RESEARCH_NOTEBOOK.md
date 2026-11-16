@@ -177,3 +177,6 @@ Orchestration: ưu tiên gói mentor E2m/no-vocal đã commit trước allocatio
 # 16/11/2026 09:45 VN — tiếp tục và chuyển mentor inputs
 Đã kiểm HEAD=remote46185177d9, commit36633 là ancestor, mộtCPU/mộtGPU dispatcher; không STOP;127931293696bytes free, legacy5SHA nguyên. Bộ importance fixtures trênKaggle PASS7/7,9.483965825s; chưa full40jointimportance. Registry import kết quả đã hash. E4/E5 đã được dispatcher submit khi CPU giải phóng; không chuyển hoặc chạy trùng chúng.
 Nguồn/học: Kaggle dataset API dùng upload token và directory tree, không kernel-source create field; signedURLs là quyền tạm thời nên chỉ giữ private, không Git/log. Quyết định vận chuyển T5/ViSQOL bằng CPU Kaggle target; Mac chỉ metadata/HEAD/signing. Tiếp tục ASR từ121rows, không rerun completed measurements; không hạgate hoặc suy adoption từpilot.
+
+## 16/11/2026 09:54 VN — 5 joint configs và ASR resume
+Đã kiểm: a-analysis-p00-p05 COMPLETE J16/J20/J39 đủ64TRAINnguồn, hash/registrycollected; cùngJ02/J11 hiện5/40joint. fANOVA vẫn pending. ASRr2 SUBMITTED/privateverified02:50:32UTC,freshquota5.899310829h trướclaunch; chỉ79measurements thiếu sau121retained. TransportCPU r1 guardthiếuhost chínhthức, dừngtrướcfileđầu; r2 bổsung observedhosts, giữ84pins853160609bytes vàdescriptorprivatecũ, khôngcreate trùng. HYPERPARAM_IMPORTANCE hiện render từJSONKaggle verified, không localstats.

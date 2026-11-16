@@ -68,7 +68,10 @@ if __name__=='__main__':
         from mentor_transport_worker import main
         main(b['spec'])
     except Exception as error:
-        print('MENTOR_TRANSPORT_FAILED',type(error).__name__,flush=True)
+        import traceback
+        print('MENTOR_TRANSPORT_FAILED',type(error).__name__,
+            str(error) if isinstance(error,AssertionError) else '',
+            [(Path(f.filename).name,f.lineno) for f in traceback.extract_tb(error.__traceback__)],flush=True)
         raise SystemExit(1) from None
 '''.replace('__BLOB__',blob)
     ast.parse(source);folder.mkdir();(folder/'run.py').write_text(source)
@@ -78,7 +81,7 @@ if __name__=='__main__':
         inputs=[dict(ref=str(assets),sha256=sha(assets)),dict(ref='docs/v25/learn/MENTOR_TRANSPORT.md',sha256=sha('docs/v25/learn/MENTOR_TRANSPORT.md'))],
         source_hashes={'mentor_transport_worker.py':spec['worker_sha256']},script_sha256=sha(folder/'run.py'),
         outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,
-        timeout_s=7200,attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),result_path='mentor-transport/result.json',
+        timeout_s=7200,attempt=int(job.rsplit('-r',1)[1]),created_utc=datetime.now(timezone.utc).isoformat(),result_path='mentor-transport/result.json',
         collect_roots=['mentor-transport'],collect_paths=['mentor-transport/result.json','mentor-transport/files.jsonl'],
         transport_scope='mentor only; not Phase A staging',n_files=len(pins),total_bytes=sum(p['bytes'] for p in pins))
     write(folder/'kernel-metadata.json',meta);write(folder/'manifest.json',manifest)
@@ -88,10 +91,11 @@ if __name__=='__main__':
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('action',choices=['prepare','recover','finalize'])
     parser.add_argument('--account',choices=sorted(ALLOWED-{'aajayagh','lquangnhtt'}),required=True)
-    parser.add_argument('--kind',choices=['basic','asr'],default='basic');args=parser.parse_args()
+    parser.add_argument('--kind',choices=['basic','asr'],default='basic')
+    parser.add_argument('--attempt',type=int,choices=[1,2,3],default=1);args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     owner=args.account;label='mentor-'+args.kind+'-'+owner+'-r1'
-    job='transport-'+label;folder=Path('outputs/v25/jobs')/job
+    job='transport-'+label.removesuffix('r1')+'r'+str(args.attempt);folder=Path('outputs/v25/jobs')/job
     private=Path('.qa/v25j/private')/(label+'.json')
     receipt=Path('outputs/v25/provenance')/(label+'.json')
     from kagglesdk.blobs.types.blob_api_service import ApiStartBlobUploadRequest,ApiBlobType

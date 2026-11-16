@@ -24,7 +24,8 @@ def main(spec):
     for i,(pin,urls) in enumerate(zip(spec['pins'],descriptor['urls'],strict=True)):
         for url in urls.values():
             parsed=urlparse(url)
-            assert parsed.scheme=='https' and (parsed.hostname=='storage.googleapis.com' or parsed.hostname.endswith('.googleusercontent.com'))
+            assert parsed.scheme=='https' and parsed.hostname in {
+                'storage.googleapis.com','www.kaggleusercontent.com','www.googleapis.com'},'Unexpected transport host'
         file=out/f'payload-{i:04d}.bin';digest=hashlib.sha256();size=0
         with session.get(urls['get'],stream=True,timeout=(30,120)) as response:
             assert response.status_code==200, 'Source HTTP '+str(response.status_code)
