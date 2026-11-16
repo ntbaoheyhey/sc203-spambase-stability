@@ -23,7 +23,7 @@ colorlinks: true
 | Bốn metric theo từng nhóm lỗi | Chờ nhóm hợp lệ | W3 full đang chạy; FAD phải tính ở mức tập |
 | SonicMaster so với VAE-only | Đủ audio, chưa đủ bảng | W1 có C/X/V/Cv/S; đối chiếu S−V chờ W3 |
 | Đọc SonicMaster/OpenReview, hạn chế giọng robot | Một phần | A.10 đã đọc; OpenReview còn browser challenge |
-| TA: log mọi run và tham số | Có registry và manifest | [12.448 hàng tại checkpoint](../../outputs/v25/RUN_REGISTRY.index.json); T7 có hai hàng backfilled rõ nguồn |
+| TA: log mọi run và tham số | Có registry và manifest | [16.475 hàng tại checkpoint](../../outputs/v25/RUN_REGISTRY.index.json); T7 có hai hàng backfilled rõ nguồn |
 | TA: hyperparameter importance | Đang thực hiện | [Phase A](HYPERPARAM_IMPORTANCE.md), chưa đủ OFAT/seed/fANOVA |
 | TA: venue CORE A/A* và deadline | Đã kiểm lịch/rank | [ICML 2027 A*](VENUE_CHECK.md); fit khoa học chưa xác nhận |
 
@@ -63,7 +63,7 @@ Scorer có thẩm quyền là pinned CPU FP32; T8 không được adopted. Commo
 | Qwen2-Audio pilot | 80 calls, 0 JSON hợp lệ | Schema FAIL; đóng nhánh full, không sửa prompt để cứu |
 | Full DSP + ViSQOL v2 | E1–E9 đang chạy trên 40 nguồn; chưa collect verdict | Chưa có verdict full hoặc adopted pair |
 | ASR intelligibility | Corrected pilot164/200CERvalid;36capped;4/4fixturesPASS | Chưa đủ feasibility full40; pseudo-reference, không phải human intelligibility |
-| E2m instrument attenuation | Checkpoint113keys; ledger10/10fixturesPASS | R1 canceled; r2 đang đo167keys thiếu, chưa full40 |
+| E2m instrument attenuation | Pilot r2 COMPLETE280keys/4 nguồn, giữ113+167mới | Chưa adopted; full40 chia6shards, giữ gates |
 
 Chi tiết AUC CI, n valid và controls ở [bảng validation](MACHINE_LISTENING_VALIDATION.md); không lấy số pilot để điền full gate. ViSQOL thuộc quality family và có thể thiếu đặc hiệu; pYIN/CREPE cùng pitch family không tạo pair độc lập. E7 không ghép ViSQOL mono làm tai spatial thứ hai.
 
@@ -96,9 +96,9 @@ H-K1a PASS; H-K1c chỉ PASS theo point mean đã khóa. H-K1b/full H-K1d còn I
 
 **Đã kiểm:** khóa **62 configs × 64 TRAIN sources** (22 OFAT kể cả reference, 40 joint), cùng projection SHA. Reservation hiện **31,186251956944446/32 quota-hours**, gồm thất bại và repair/retry; đây là cận cap bảo thủ, không phải thời gian thực đã dùng. [Manifests và phân tích](HYPERPARAM_IMPORTANCE.md).
 
-J02/J11/J16/J20/J39 đã có analysis đủ 64 nguồn mỗi config: **5/40 joint**. Chưa đủ O00, seed noise floor hoặc OFAT; không xếp hạng knob hay chọn method từ các joint configs chưa đầy đủ. **fANOVA pending, n joint=5/40.**
+J02/J09/J11/J16/J20/J39 đã có analysis đủ 64 nguồn mỗi config: **6/40 joint**. Chưa đủ O00, seed noise floor hoặc OFAT; không xếp hạng knob hay chọn method từ các joint configs chưa đầy đủ. **fANOVA pending, n joint=6/40.**
 
-Runtime snapshot1 đã kiểm **2.904 timing rows, 45/62 configs đủ64 nguồn**, bao gồm p11; bảng62 configs và CI nằm trong HYPERPARAM_IMPORTANCE. Raw inference wall giữ cả lazy VAE load; export/load báo riêng. O00 chưa đủ timing coverage, nên chưa có paired baseline delta; không kết luận speedup nhân quả hoặc chọn fastest config.
+Runtime snapshot2 đã kiểm **3.968 timing rows, 62/62 configs đủ64 nguồn**, gồm O00; bảng62 configs và CI nằm trong HYPERPARAM_IMPORTANCE, paired runtime contrasts trong result.json. Raw inference wall giữ cả lazy VAE load; export/load báo riêng. CI có điều kiện trên các phiên đã chạy; không kết luận speedup nhân quả hoặc chọn fastest config. Scoring quality và seed noise floor vẫn chưa đủ.
 
 | Config | PQ [CI95%] | ViSQOL [CI95%] |
 |---|---|---|

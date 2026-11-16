@@ -120,6 +120,11 @@ def main():
     from kagglesdk.blobs.types.blob_api_service import ApiStartBlobUploadRequest,ApiBlobType
     from kagglesdk.datasets.types.dataset_api_service import ApiDatasetNewFile,ApiUploadDirectoryInfo
     import requests
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
+    header_session=requests.Session()
+    header_session.mount('https://',HTTPAdapter(max_retries=Retry(total=3,connect=3,read=3,
+        backoff_factor=1,status_forcelist=[408,429,500,502,503,504],allowed_methods=['GET'])))
     if args.action=='recover':
         import contextlib,io
         state=json.loads(private.read_text());api=authenticate(owner);metadata(api,state['descriptor_ref'])
@@ -224,7 +229,7 @@ def main():
     # Signed GET URLs reject HEAD; request headers and close without reading a body.
     # kernels_list_files flattens paths and reports rounded sizes, so it is insufficient.
     for row in sources:
-        with requests.get(row['get'],stream=True,timeout=(30,30)) as response:
+        with header_session.get(row['get'],stream=True,timeout=(30,30)) as response:
             assert response.status_code==200,'Header HTTP '+str(response.status_code)
             row['bytes']=int(response.headers['Content-Length'])
         assert 0<row['bytes']<2_000_000_000
