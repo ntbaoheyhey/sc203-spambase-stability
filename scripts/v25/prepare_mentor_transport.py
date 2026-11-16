@@ -35,11 +35,12 @@ def metadata(api,ref):
 def new_dataset(api,owner,slug,files,directories=()):
     from kagglesdk.datasets.types.dataset_api_service import ApiCreateDatasetRequest
     req=ApiCreateDatasetRequest();req.owner_slug=owner;req.slug=slug;req.is_private=True
-    req.title='SC203 mentor '+slug.removeprefix('sc203-v25-');req.license_name='other'
+    req.title=('SC203 '+slug.removeprefix('sc203-v25-'))[:50];req.license_name='other'
+    assert 6<=len(req.title)<=50
     req.description='Private SC203 mentor inputs; exact source SHA256; no sharing changes.'
     req.files=files;req.directories=list(directories)
     with api.build_kaggle_client() as client:r=client.datasets.dataset_api_client.create_dataset(req)
-    assert not r.error
+    assert not r.error, 'Dataset creation rejected: '+str(r.error)[:300]
 
 
 def file_sizes(api,ref):
@@ -91,7 +92,7 @@ if __name__=='__main__':
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('action',choices=['prepare','recover','finalize'])
     parser.add_argument('--account',choices=sorted(ALLOWED-{'aajayagh','lquangnhtt'}),required=True)
-    parser.add_argument('--kind',choices=['basic','asr'],default='basic')
+    parser.add_argument('--kind',choices=['basic','asr','w3'],default='basic')
     parser.add_argument('--attempt',type=int,choices=[1,2,3],default=1);args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     owner=args.account;label='mentor-'+args.kind+'-'+owner+'-r1'
@@ -111,7 +112,7 @@ def main():
         path=target/'transport-descriptor.json';path.chmod(0o600)
         assert path.stat().st_size<1_000_000 and sha(path)==state['descriptor_sha256']
         descriptor=json.loads(path.read_text());assert descriptor['owner']==owner
-        assets,_,_=verified('t5-assets-r2','t5-assets/result.json')
+        assets,_,_=verified('w1-audio-aajayagh-r2','w1-audio/result.json') if args.kind=='w3' else verified('t5-assets-r2','t5-assets/result.json')
         package(owner,job,folder,descriptor['pins'],state['descriptor_sha256'],state['descriptor_ref'],assets)
         return
     if args.action=='finalize':
@@ -140,11 +141,25 @@ def main():
         record.update(private_verified=True,state='PRIVATE_VERIFIED');write(receipt,record)
         print(ref,'PRIVATE_VERIFIED',len(spec['pins']));return
     assert not folder.exists() and not private.exists(), 'Inspect existing intent; do not duplicate transport'
-    assets,parent,data=verified('t5-assets-r2','t5-assets/result.json')
-    bundle=unpack(Path('outputs/v25/jobs/ear-pair-e3-v2-r1/run.py'))
-    pinmap={str(Path('t5-assets')/r[role+'_file']):r[role+'_sha256']
-            for r in data['rows'] for role in (['C','Cv'] if args.kind=='basic' else ['C_stems','Cv_stems'])}
-    pinmap['t5-assets/result.json']=sha(assets)
+    if args.kind=='w3':
+        assets,parent,data=verified('w1-audio-aajayagh-r2','w1-audio/result.json')
+        bundle=unpack(Path('outputs/v25/jobs/w3-score-p5-r1/run.py'))
+        selected=set()
+        for part in [5,6,7]:
+            original=Path('outputs/v25/jobs')/('w3-score-p'+str(part)+'-r1')
+            assert json.loads((original/'manifest.json').read_text())['status']=='PREPARED'
+            selected.update(r['item_id'] for r in unpack(original/'run.py')['spec']['entries'])
+        assert len(selected)==72
+        pinmap={str(Path('w1-audio')/pin['file']):pin['sha256'] for r in data['rows']
+            if r['item_id'] in selected for pin in r['arms'].values()}
+        assert len(pinmap)==360
+        pinmap['w1-audio/result.json']=sha(assets)
+    else:
+        assets,parent,data=verified('t5-assets-r2','t5-assets/result.json')
+        bundle=unpack(Path('outputs/v25/jobs/ear-pair-e3-v2-r1/run.py'))
+        pinmap={str(Path('t5-assets')/r[role+'_file']):r[role+'_sha256']
+                for r in data['rows'] for role in (['C','Cv'] if args.kind=='basic' else ['C_stems','Cv_stems'])}
+        pinmap['t5-assets/result.json']=sha(assets)
     # Read all source lists before authenticating target; Kaggle API is a singleton.
     api=authenticate(parent['account']);sources=[]
     for ref,mapping in [(parent['kernel_ref'],pinmap),
@@ -183,6 +198,11 @@ def main():
         urls.append(dict(get=row['get'],put=target.create_url));tokens.append(target.token)
     descriptor=dict(owner=owner,pins=pins,urls=urls);body=json.dumps(descriptor,sort_keys=True).encode()
     descriptor_sha=hashlib.sha256(body).hexdigest();descriptor_slug='sc203-v25-'+label+'-descriptor'
+    private_body=private.parent/(label+'-descriptor')/'transport-descriptor.json'
+    private_body.parent.mkdir(exist_ok=True,mode=0o700)
+    fd=os.open(private_body,os.O_CREAT|os.O_TRUNC|os.O_WRONLY,0o600)
+    with os.fdopen(fd,'wb') as stream:stream.write(body)
+    assert sha(private_body)==descriptor_sha
     write(private,dict(owner=owner,target_slug=target_slug,tokens=tokens,descriptor_sha256=descriptor_sha,
                       descriptor_ref=owner+'/'+descriptor_slug,state='DESCRIPTOR_CREATE_INTENT'),private=True)
     req=ApiStartBlobUploadRequest();req.type=ApiBlobType.DATASET;req.name='transport-descriptor.json';req.content_length=len(body)
@@ -199,6 +219,7 @@ if __name__=='__main__':
     except Exception as error:
         import traceback
         print('MENTOR_TRANSPORT_ORCHESTRATION_FAILED',type(error).__name__,
+              str(error) if isinstance(error,AssertionError) else '',
               'HTTP',getattr(getattr(error,'response',None),'status_code',None),
               'frames',[(Path(f.filename).name,f.lineno,f.name) for f in traceback.extract_tb(error.__traceback__)],flush=True)
         raise SystemExit(1) from None

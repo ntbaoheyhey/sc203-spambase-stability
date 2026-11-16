@@ -21,12 +21,13 @@ def main():
     p.add_argument('--account',choices=sorted(ALLOWED),required=True)
     p.add_argument('--label',required=True)
     p.add_argument('--score-job',action='append',required=True)
+    p.add_argument('--kind',choices=['a','w3'],default='a')
     args=p.parse_args()
     assert re.fullmatch('[a-z0-9-]{1,35}',args.label)
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     assert len(set(args.score_job))==len(args.score_job)
-    receipt=Path('outputs/v25/provenance')/('a_score_metadata_'+args.label+'.json')
-    slug='sc203-v25-a-score-meta-'+args.label
+    receipt=Path('outputs/v25/provenance')/(args.kind+'_score_metadata_'+args.label+'.json')
+    slug='sc203-v25-'+args.kind+'-score-meta-'+args.label
     api=authenticate(args.account)
     from kagglesdk.blobs.types.blob_api_service import ApiStartBlobUploadRequest,ApiBlobType
     from kagglesdk.datasets.types.dataset_api_service import ApiCreateDatasetRequest,ApiDatasetNewFile,ApiGetDatasetMetadataRequest
@@ -39,12 +40,21 @@ def main():
     else:
         local=[]; pins=[]
         for job in sorted(args.score_job):
-            result,m,data=verified(job,'a-score/result.json')
-            table,_,_=verified(job,'a-score/per_item.jsonl')
+            root=args.kind+'-score'
+            result,m,data=verified(job,root+'/result.json')
+            table,_,_=verified(job,root+'/per_item.jsonl')
             assert data['per_item_sha256']==sha(table)
-            assert data['official_split']=='train' and not data['fresh_test_accessed']
+            if args.kind=='a':
+                assert data['official_split']=='train' and not data['fresh_test_accessed']
+            else:
+                assert data['status']=='COMPLETE_W3_PART' and data['repeats_identical'] and data['labels_produced']==0
             files=[]
-            for suffix,path in [('result.json',result),('per_item.jsonl',table)]:
+            items=[('result.json',result),('per_item.jsonl',table)]
+            if args.kind=='w3':
+                for suffix in ['per_5s.jsonl','local_1s.jsonl']:
+                    path,_,_=verified(job,root+'/'+suffix)
+                    items.append((suffix,path))
+            for suffix,path in items:
                 assert path.stat().st_size<5_000_000
                 name=job+'--'+suffix
                 files.append(dict(filename=name,sha256=sha(path),bytes=path.stat().st_size,source_path=str(path)))
@@ -67,7 +77,7 @@ def main():
         record['state']='CREATE_INTENT'
         receipt.write_text(json.dumps(record,indent=2)+'\n')
         req=ApiCreateDatasetRequest();req.owner_slug=args.account;req.slug=slug
-        req.title='SC203 Phase A score metadata '+args.label
+        req.title='SC203 '+args.kind.upper()+' score metadata '+args.label
         req.is_private=True;req.license_name='other';req.files=uploads
         req.description='Private verified score metadata only. Original source hashes retained; no audio, models or sharing changes.'
         with api.build_kaggle_client() as client:

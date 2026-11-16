@@ -1,6 +1,6 @@
 # Mốc v25j — giờ Việt Nam (UTC+7)
 
-Cập nhật 2026-11-16T03:07:28.148119+00:00. Trạng thái là tiến độ, không thay thế cổng khoa học.
+Cập nhật 2026-11-16T03:07:28.148119+00:00. PAUSED theo yêu cầu người dùng 2026-11-16T03:14:17.520528+00:00; dispatcher đã dừng, remote jobs giữ nguyên. Trạng thái là tiến độ, không thay thế cổng khoa học.
 | Mốc / gate | Hạn VN | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|---|
 | 4.0 đối chiếu | 16/11 08:40 | DONE | session36633 ancestor; HEADremote verified; GPU['61017']/CPU['61010'] mỗi loại1; cap31.186251956944446/32 |

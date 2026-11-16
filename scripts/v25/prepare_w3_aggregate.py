@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 import zlib
 from prepare_t0 import unpack
+from prepare_ear_pair import resolve_job
 
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -17,7 +18,8 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('phase',choices=['tests','full'])
-    p.add_argument('--attempt',type=int,choices=[1,2,3],default=1);a=p.parse_args()
+    p.add_argument('--attempt',type=int,choices=[1,2,3],default=1)
+    p.add_argument('--metadata-receipt');a=p.parse_args()
     old=unpack(Path('outputs/v25/jobs/a-stats-tests-r1/run.py'))
     files={n:old['files'][n] for n in ['pinned_fad.py','method_v25i_stats.py','runlog.py']}
     files.update({n:Path(path).read_text() for n,path in {
@@ -26,6 +28,11 @@ def main():
         'test_w3_aggregate.py':'tests/v25/test_w3_aggregate.py'}.items()})
     for n,s in files.items():ast.parse(s,filename=n)
     job=f'w3-aggregate-{a.phase}-r{a.attempt}';owner='sirvesta128' if a.phase=='tests' else 'aajayagh'
+    transported=json.loads(Path(a.metadata_receipt).read_text()) if a.metadata_receipt else None
+    if transported:
+        assert a.phase=='full' and transported['private_verified'] and not transported['sharing_changes']
+        assert transported['audio_files']==transported['model_files']==0
+        owner=transported['owner']
     ref=owner+'/sc203-v25-'+job;refs=[];inputs=[]
     spec=dict(job=job,account=owner,kernel_ref=ref,phase=a.phase,
         code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
@@ -37,14 +44,29 @@ def main():
         assert any(o['path']==str(proof) and o['sha256']==sha(proof) for o in pm['outputs'])
         assert pm['source_hashes']['w3_aggregate_stats.py']==spec['source_hashes']['w3_aggregate_stats.py']
         spec['pins']=[]
+        jobs=[resolve_job(f'w3-score-p{i}-r1') for i in range(8)]
+        if transported:
+            assert transported['jobs']==sorted(jobs)
+            inputs.append(dict(ref=a.metadata_receipt,sha256=sha(a.metadata_receipt)))
         for i in range(8):
-            folder=Path(f'outputs/v25/jobs/w3-score-p{i}-r1');m=json.loads((folder/'manifest.json').read_text())
-            assert m['status']=='COMPLETE' and m['account']==owner
-            refs.append(m['kernel_ref']);pin={}
+            folder=Path('outputs/v25/jobs')/jobs[i];m=json.loads((folder/'manifest.json').read_text())
+            assert m['status']=='COMPLETE'
+            if not transported:
+                assert m['account']==owner
+                refs.append(m['kernel_ref'])
+            pin={}
             for name in ['result.json','per_item.jsonl','per_5s.jsonl','local_1s.jsonl']:
                 candidates=[o for o in m['outputs']+m.get('remote_only_outputs',[]) if o['path'].endswith('/w3-score/'+name) or o['path']=='w3-score/'+name]
                 assert len(candidates)==1;pin[name]=candidates[0]['sha256']
                 inputs.append(dict(ref=m['kernel_ref']+'/w3-score/'+name,sha256=pin[name]))
+            if transported:
+                record=next(r for r in transported['pins'] if r['job']==jobs[i])
+                assert record['source_ref']==m['kernel_ref'] and record['source_account']==m['account']
+                pin['filenames']={}
+                for name in ['result.json','per_item.jsonl','per_5s.jsonl','local_1s.jsonl']:
+                    file=next(f for f in record['files'] if f['filename']==jobs[i]+'--'+name)
+                    assert file['sha256']==pin[name]
+                    pin['filenames'][name]=file['filename']
             spec['pins'].append(pin)
         for key,name in [('sample','sample_192.csv'),('repeats','repeats_16.csv')]:
             path=Path('outputs/v25')/name
@@ -82,7 +104,8 @@ if __name__=='__main__':
 '''.replace('__BLOB__',blob)
     ast.parse(code);folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=False);(folder/'run.py').write_text(code)
     metadata=dict(id=ref,title='SC203 v25 '+job,code_file='run.py',language='python',kernel_type='script',
-        is_private=True,enable_gpu=False,enable_internet=False,dataset_sources=[],kernel_sources=refs)
+        is_private=True,enable_gpu=False,enable_internet=False,
+        dataset_sources=[transported['ref']] if transported else [],kernel_sources=refs)
     result_root='w3-aggregate-tests' if a.phase=='tests' else 'w3-aggregate'
     manifest=dict(account=owner,kernel_ref=ref,code_commit=spec['code_commit'],inputs=inputs,
         source_hashes=spec['source_hashes'],script_sha256=sha(folder/'run.py'),outputs=[],start_utc=None,end_utc=None,

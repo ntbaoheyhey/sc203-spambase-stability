@@ -19,14 +19,14 @@ def main(spec):
     for name,digest in spec['source_hashes'].items():assert sha(name)==digest
     tables={name:[] for name in ['per_item.jsonl','per_5s.jsonl','local_1s.jsonl']}
     for pin in spec['pins']:
-        hits=[p for p in Path('/kaggle/input').rglob('w3-score/result.json') if sha(p)==pin['result.json']]
+        hits=[p for p in Path('/kaggle/input').rglob(pin.get('filenames',{}).get('result.json','w3-score/result.json')) if sha(p)==pin['result.json']]
         assert len(hits)==1
         result=json.loads(hits[0].read_text());root=hits[0].parent
         assert result['status']=='COMPLETE_W3_PART' and result['metric_binding']==spec['binding']
         assert result['sample_sha256']==spec['sample_sha256'] and result['repeat_manifest_sha256']==spec['repeats_sha256']
         assert result['repeats_identical']
         for name in tables:
-            path=root/name;assert sha(path)==pin[name]
+            path=root/pin.get('filenames',{}).get(name,name);assert sha(path)==pin[name]
             tables[name].extend(json.loads(line) for line in path.read_text().splitlines())
     assert len(spec['sample'])==192 and len(spec['repeats'])==16 and len(spec['pins'])==8
     originals,n_checks=validate_tables(tables['per_item.jsonl'],tables['per_5s.jsonl'],tables['local_1s.jsonl'],spec['sample'],spec['repeats'])

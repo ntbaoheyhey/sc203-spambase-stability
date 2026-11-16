@@ -42,7 +42,11 @@ def resolve_job(job):
         other = json.loads((path.parent.parent/target/'manifest.json').read_text())
         assert other['migration']['origin_job'] == job
         assert other['source_hashes'] == row['source_hashes']
-        assert other['source_ids'] == row['source_ids']
+        assert other.get('source_ids') == row.get('source_ids')
+        if row.get('phase')=='part':
+            before=unpack(path.parent/'run.py')['spec'];after=unpack(path.parent.parent/target/'run.py')['spec']
+            for key in ['entries','w1_sha256','sample_sha256','repeats_sha256','metric_pins','metric_sources','visqol','metric_cache_manifest_sha256']:
+                assert before[key]==after[key]
         job = target
 
 

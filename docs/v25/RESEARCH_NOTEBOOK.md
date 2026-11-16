@@ -183,3 +183,6 @@ Nguồn/học: Kaggle dataset API dùng upload token và directory tree, không 
 
 ## 16/11/2026 — resume checkpoint và metadata transport
 Đã kiểm: CPU ASR6/6 PASS, registry checkpoint4/4 PASS; partial import121 rows chỉ dùng opt-in đối chiếu records SHA, unique IDs và CSV coverage, vẫn giữ CANCEL_ACKNOWLEDGED. Attempt3 chỉ79missing. Transport84files COMPLETE; finalize CREATE_INTENT đã có, readback tạm403 nên chỉ đọc lại. T7 privacy/source đã readback lại vì dispatcher cập nhật metadata đúng lúc submit; không chạy thêm kernel.
+
+## 2026-11-16T03:14:17.520528+00:00 — tạm dừng theo người dùng
+Dừng hai dispatcher và W3 transport preparer đang ký metadata; không hủy Kaggle jobs. OFAT8/8PASS đã collect/hash/import. W4worker mới viết/py_compile, chưa package hoặc chạy. ASRdescriptor create bị reject vìtitle55>50; repair chưa tạo lại do local APIguard mine+user; privateintent vẫn giữ. W3 descriptor intent cần kiểm trước resume.
