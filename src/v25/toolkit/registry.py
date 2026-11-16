@@ -56,11 +56,14 @@ def encode_rows(rows, header=False):
     return stream.getvalue().encode('utf-8')
 
 
-def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000, allow_asr_checkpoint=False):
+def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000, allow_asr_checkpoint=False, allow_e2m_checkpoint=False):
     manifest_path, target, root = Path(manifest_path), Path(target), Path(root)
     manifest = json.loads(manifest_path.read_text())
     checkpoint_items=None
-    if manifest['status'] != 'COMPLETE':
+    e2m_partial = manifest['status'] != 'COMPLETE' and allow_e2m_checkpoint
+    if allow_asr_checkpoint and allow_e2m_checkpoint:
+        raise ValueError('Select one checkpoint type')
+    if manifest['status'] != 'COMPLETE' and not e2m_partial:
         if not allow_asr_checkpoint:
             raise ValueError('Import only COMPLETE jobs; retain failures in manifest')
         if (manifest['status']!='CANCEL_ACKNOWLEDGED' or manifest.get('code')!='EINT'
@@ -96,6 +99,12 @@ def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000, allow_
                 if previous is not None and previous != row:
                     raise ValueError('Conflicting run_id in job output')
                 incoming[row['run_id']] = row
+    if e2m_partial:
+        try:
+            from e2m_checkpoint import normalize_checkpoint
+        except ImportError:
+            from src.v25.toolkit.e2m_checkpoint import normalize_checkpoint
+        incoming = normalize_checkpoint(manifest, incoming, root)
     if checkpoint_items is not None:
         actual=[json.loads(row['other_params_json'])['item_id'] for row in incoming.values()]
         if len(actual)!=len(set(actual)) or set(actual)!=checkpoint_items:
@@ -147,7 +156,7 @@ def import_manifest(manifest_path, target, root='.', max_bytes=4_900_000, allow_
         os.replace(temporary,receipt)
     return dict(imported=len(new), already_present=len(incoming)-len(new),
                 total=len(existing)+len(new), manifest=str(manifest_path),
-                partial_checkpoint=checkpoint_items is not None,job_status=manifest['status'])
+                partial_checkpoint=checkpoint_items is not None or e2m_partial,job_status=manifest['status'])
 
 
 def main():
@@ -156,9 +165,11 @@ def main():
     parser.add_argument('--registry', default='outputs/v25/RUN_REGISTRY.csv')
     parser.add_argument('--root', default='.')
     parser.add_argument('--allow-asr-checkpoint',action='store_true')
+    parser.add_argument('--allow-e2m-checkpoint',action='store_true')
     args = parser.parse_args()
     for path in args.manifest:
-        print(json.dumps(import_manifest(path, args.registry, args.root,allow_asr_checkpoint=args.allow_asr_checkpoint)))
+        print(json.dumps(import_manifest(path, args.registry, args.root,allow_asr_checkpoint=args.allow_asr_checkpoint,
+            allow_e2m_checkpoint=args.allow_e2m_checkpoint)))
 
 
 if __name__ == '__main__':

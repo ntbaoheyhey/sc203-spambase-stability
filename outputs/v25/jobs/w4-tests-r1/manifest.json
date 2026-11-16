@@ -15,12 +15,28 @@
     "test_w2_w4_stats.py": "064fcb119f990a4c25b13947180c0d59af37426ebdc92f66ee1a0e4b043510e3"
   },
   "script_sha256": "944c0eac2b19850632cb4334402579c3ef78c0b1b880d294e60ba1aebef8f552",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/w4-tests-r1/collected/w4-tests/RUN_REGISTRY.csv",
+      "bytes": 905,
+      "sha256": "14ae37d4bf788ba3f738cd87a4ae29911428906161c5ba6b028a96d828654d76"
+    },
+    {
+      "path": "outputs/v25/jobs/w4-tests-r1/collected/w4-tests/result.json",
+      "bytes": 117,
+      "sha256": "e68f9b552d18c1d350faa73adc224d67d57e1c1a5ac7c142d92201327bdac51c"
+    },
+    {
+      "path": "outputs/v25/jobs/w4-tests-r1/collected/w4-tests/tests.log",
+      "bytes": 1811,
+      "sha256": "a0355878834fea5f2c4281fe12bff3ed02f699efb59a360648618a3e8fcc9608"
+    }
+  ],
+  "start_utc": "2026-11-16T05:01:46.224296+00:00",
+  "end_utc": "2026-11-16T05:05:02.356207+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.0005096080602778051,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 600,
   "attempt": 1,
@@ -30,5 +46,23 @@
     "w4-tests"
   ],
   "threshold_fitting": false,
-  "method_selection": false
+  "method_selection": false,
+  "submission_commit": "640165d1907ecd45af8128834a1c411785bc0d0a",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T05:01:46.224093+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145327314,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T05:05:00.370996+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v25-w4-tests-r1",
+    "bytes": 812,
+    "sha256": "f1806bb8ef2059311668c7605a0d5740f0595b76c5220f266e91302ee030d199",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

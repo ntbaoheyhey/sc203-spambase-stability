@@ -1,4 +1,4 @@
-# SC203 v25j — IN_PROGRESS 2026-11-16T05:01:12.426721+00:00
+# SC203 v25j — IN_PROGRESS 2026-11-16T05:08:48.987645+00:00
 M1→M2→M3 rồi paper; tiếp tục làm, không bàn giao; PR #4 draft, không merge.
 SC203-only; không STOP; disk≥50GB; 5 legacy SHA nguyên; Mac chỉ metadata/AST.
 Checkpoint 6cba41fb10 đã xác minh push/session36633; không dispatcher trùng.
@@ -8,8 +8,8 @@ A62×64 {'COMPLETE': 8, 'RUNNING': 2, 'PREPARED': 3}; reservation31.186251956944
 CPU dispatcher ['73693'], limit5/account; ưu tiên ears→W3→A-analysis→A-score.
 Ears full40 v2 {'RUNNING': 9}; TRAIN pairs {'vocal': [], 'no_vocal': []}; E1pilot4 chỉ feasibility.
 Qwen schemaFAIL0/80; ASRr3 COMPLETE: 200keys/4sources; retained121+new79; pilot không adoption; corrected164/200valid, full40 feasibilityFAIL; no-vocalassets COMPLETE; W2stems COMPLETE.
-W3 full192+16 repeats {'COMPLETE': 5, 'RUNNING': 3}; W2/W4 chờ adopted pairs/agreements.
+W3 full192+16 repeats {'COMPLETE': 5, 'RUNNING': 3}; W4fixtures14/14PASS; W2/W4full chờ adopted pairs/agreements.
 A-analysis 5/40joint; pilot4=O00 verified; OFAT8/8PASS, full chưa chạy; chưa fANOVA.
-Registry 10562 hàng/2 CSV; importance7/7PASS trênKaggle, chưa full40jointimportance.
+Registry 10563 hàng/2 CSV; importance7/7PASS trênKaggle, chưa full40jointimportance.
 M1 17/11; M2 19/11; Acutoff19/11 18h; R1hard20/11 23:59VN; R1draftPDF13p/figuresCOMPLETE, chưaM3.
 F8 trống: không Phase T; tiếp tục full validation, collect/score/analysis và R1.

@@ -192,3 +192,6 @@ Dừng hai dispatcher và W3 transport preparer đang ký metadata; không hủy
 
 ## 16/11 04:56 UTC — ASR corrected pilot chưa đủ feasibility
 Đã kiểm Kaggle cap-analysis-r1:4/4fixturesPASS,164/200CERvalid,36records còn cap thật;0audio/modelcalls. Không đủ fullcontrols/40sourcegate theo recipe hiện hành. Giữ nguyên raw200records và ngưỡng/model/tokenlimit; không launch full40 hoặc transportASR. Descriptor private đã tạo, transferjob chưasubmit và BLOCKED_FEASIBILITY; không xóa evidence. Tiếp tục9fullDSPears/E2m; EINT chưaadopted. Evidence: outputs/v25/provenance/asr_feasibility_decision.json.
+
+## 16/11 — W4 acceptance và E2m ledger
+Đã kiểm W4-tests-r1 COMPLETE/private,14/14fixtures PASS,1.834589017s; đã collect/hash/import1row. E2m r2 RUNNING, chưa kết luận coverage. Đọc runlog/ear_pair_worker cho thấy raw checkpoint chưa chạy finalization: gpu_h tạm là wall/3600 và metrics_ref trống. Quyết định thêm import có opt-in với bằng chứng hash và coverage, lưu raw nguyên trạng; kiểm trên Kaggle trước sử dụng. Alias tên logical→actual được kiểm bằng get_kernel/source SHA, không resubmit job chỉ vì tên khác.
