@@ -116,3 +116,7 @@ Bốn owner listings có bộ lọc và một inventory không dùng search đ�
 
 ## 17/11/2026 00:00 VN — RESOLVED E4 save; đã gỡ hold owner
 Preflight mới kiểm cả hai ref, metadata và inventory không dùng search trước đúng một save có kiểm soát. Kaggle trả version 1; private, source SHA và trạng thái RUNNING đã đọc lại. Không sửa worker/inputs/gates. Đã dừng đúng dispatcher 20380 khi không có child, xác nhận lock được nhả rồi khởi chạy đúng một dispatcher 28295 cùng queue và network hook, bỏ hold cementtttt để tiếp tục dùng các slot trống. Không hủy remote. Receipt: outputs/v25/provenance/mentor_cpu_e4_hold_release_20261116T170057Z.json.
+
+## 17/11/2026 01:09 VN — OFAT next4 metadata: RESOLVED
+
+Lần tạo dataset đã tới CREATED, nhưng readback đầu trả HTTPError. Đọc lại đúng ref sirvesta128/sc203-v25-a-score-meta-ofat-next4 xác nhận PRIVATE_VERIFIED; không create lại, không đổi sharing. Gói a-ofat-ofat-next4-r1 dùng 16 score jobs đã thu/hash-verify, 684 score identities; chỉ metadata, không audio/model. Receipt: outputs/v25/provenance/ofat_next4_transport_recovery.json. Đây là lỗi API/readback, không phải code failure của phép đo.

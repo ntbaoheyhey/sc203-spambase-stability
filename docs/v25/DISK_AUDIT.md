@@ -248,3 +248,7 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 ## 17/11/2026 00:38 VN — tiếp tục từ checkpoint
 
 Đã kiểm STOP vắng ở worktree và root SC203; đĩa trống 146336444416 bytes, trên sàn 50 GB. Năm file legacy đúng SHA/kích thước baseline; PDF/source đúng SHA, không dựng lại bản đã kiểm. Chỉ đo SC203 (KiB): outputs/v25 406032; docs/v25 7632; .qa/v25j 22864; paper 852. Giữ toàn bộ bằng chứng; không xóa hoặc tải audio/model.
+
+## Phiên v25k — 2026-11-16T18:08:09.297151+00:00
+
+STOP vắng ở root SC203 và worktree; 143.4 GB trống trên volume chứa SC203. Năm file legacy khớp baseline SHA256; không xóa tệp. Chỉ kiểm vị trí SC203. PDF/source giữ nguyên hash, 6 trang chính và 13 trang tổng; session 82339 đã được đối soát bằng receipt trước đây.
