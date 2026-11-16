@@ -103,6 +103,23 @@ def main():
                 if hid in hypotheses:
                     row=hypotheses[hid]
                     lines.append(f'| {Path(origin).parts[-4]} / {hid} | {row["verdict"]} | {row["reason"]}; `{origin}` |')
+        for _,origin,hypotheses in sorted(hypothesis_snapshots):
+            row=hypotheses.get('H-A7',{})
+            if not row.get('contrasts'):
+                continue
+            lines+=['','## Chuẩn hóa đầu vào và độ lệch RMS — H-A7',
+                'Endpoint đã khóa là |20 log10(RMS đầu ra / RMS bản sạch)| trên các nguồn Amplitude/clip, '
+                'không phải điểm chất lượng hoặc độ lệch có dấu. Chênh lệch dưới đây là cấu hình chuẩn hóa trừ O00; '
+                'số dương nghĩa là độ lệch tuyệt đối lớn hơn.',
+                '',f'Đã kiểm {row["n_valid"]}/{row["n_eligible"]} nguồn đủ RMS dương hữu hạn; '
+                f'seed floor trên đúng tập con = {row["seed_floor"]["floor95"]:.12g} dB. '
+                'Nguồn được khóa bằng metadata, không chọn lại từ kết quả.',
+                '', '| Config | Δ độ lệch tuyệt đối [CI95], dB | Đạt dự đoán giảm |',
+                '|---|---|---|']
+            for cid,value in sorted(row['contrasts'].items()):
+                lines.append(f'| {cid} | {interval(value)} | '+('có' if value['supports_reduction'] else 'không')+' |')
+            lines+=['',f'Verdict Kaggle: **{row["verdict"]}**. CI95 mô tả theo nguồn, chưa điều chỉnh multiplicity; '
+                'không phải method WIN hoặc suy rộng ngoài tám nguồn này. Bằng chứng: `'+origin+'`.']
     ofat = {cid:summary for cid,summary in summaries.items()
             if summary.get('config',{}).get('family')=='OFAT'
             and summary['config'].get('factor')!='seed' and cid!='O00'}

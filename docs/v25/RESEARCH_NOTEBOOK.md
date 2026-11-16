@@ -368,3 +368,11 @@ Ba lần readback trên cementtttt không có E4 p0 ở cả hai slug; known-pri
 
 ## 17/11/2026 00:17 VN — diễn giải bằng chứng cho báo cáo
 Đã cập nhật RESEARCH_PLAYBOOK từ trạng thái v25i cũ sang phạm vi FOCUS/v25k: giữ harmless gate trên cả C/Cv, không mở phương pháp trước R1, không có nghe bằng người. Ba ví dụ phân biệt rõ metric ở tail với giả thuyết comb còn thiếu tai; một contrast FAD đủ bác bỏ H-A5 nhưng không xác nhận các cơ chế còn lại; DSP đạt đơn lẻ không đủ tạo nhãn E2m. Nguồn là K1_SKIPCHUNK.md, batch OFAT next2, bảng validation và W3 đã commit, không phân tích lại. Ví dụ attribution thực đo vẫn pending, không đánh dấu R3 hoàn tất. Kiểm đóng gói hướng dẫn: 2 trang; 41 liên kết nội bộ trong hướng dẫn và báo cáo tồn tại. Raw số liệu, gate và job không đổi.
+
+## 17/11/2026 01:14 VN — OFAT next4 và endpoint RMS đã khóa
+
+Đã kiểm batch Kaggle next4 COMPLETE, 9 cấu hình trong batch, 58,787 giây CPU; hợp nhất tài liệu có 28 cấu hình đã phân tích, gồm 15 OFAT ngoài gốc/seed và 8 joint. O17 prompt rỗng tăng PQ +0,024539 [0,006482; 0,045388] nhưng giảm ViSQOL −0,028741 [−0,054006; −0,007200]; không suy một metric tốt hơn thành cải tiến toàn diện.
+
+H-A7 NOT_CONFIRMED trên đủ 8/8 nguồn Amplitude/clip đã khóa. Endpoint là độ lệch tuyệt đối |20 log10(RMS S / RMS C)|: O20 trừ O00 +7,457330 [6,694919; 8,304347] dB; O21 +15,358861 [9,965111; 20,646840] dB, seed floor đúng tập con bằng 0. Đây là chênh lệch của độ lệch tuyệt đối, không cho biết dấu S lớn/nhỏ hơn C. CI95 mô tả và chưa chỉnh multiplicity; không chọn phương pháp hoặc đổi cohort.
+
+Nguồn: outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/{result,hypotheses,O17,O18,O20}.json, hash trong manifest; thiết kế trước chạy ở learn/A_FINAL.md và HYPOTHESES.md. Bài học: kiểm đúng endpoint đã đăng ký; quality contrasts không thay phép đo RMS. H-A5 vẫn FALSIFIED từ O13/O15 dù next4 thiếu precision configs. Quyết định: giữ nguyên tiêu chí, gom joint khi thêm cấu hình đủ score; tiếp tục M1 và hai OFAT còn thiếu. Không có compute/tests trên Mac.

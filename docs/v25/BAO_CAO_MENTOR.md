@@ -138,14 +138,14 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 # 6. Yêu cầu của trợ giảng và việc còn lại
 
-**Trả lời:** đã phân tích năm seed và mười hai phép đổi một yếu tố trên cùng 64 nguồn. Guidance 2/3/4,5 và chuẩn hóa đầu vào về −14 LUFS làm cả năm metric xấu hơn cấu hình gốc. Dùng FP16 cho bộ mã hóa–giải mã làm FAD tăng đáng kể theo tiêu chí đã khóa. Chưa đủ dữ liệu để xếp hạng importance.
+**Trả lời:** đã phân tích năm seed và mười lăm phép đổi một yếu tố trên cùng 64 nguồn. Dùng FP16 cho bộ mã hóa–giải mã làm FAD tăng vượt ngưỡng đã khóa. Chuẩn hóa đầu vào không giảm độ lệch RMS trên tám nguồn clip được chỉ định trước. Chưa đủ dữ liệu để xếp hạng importance.
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 33.520 hàng trong 7 CSV; có manifest, tham số và hash | Snapshot 16/11/2026 23:56 VN |
+| Nhật ký từng lượt chạy | 34.624 hàng trong 7 CSV; có manifest, tham số và hash | Snapshot 17/11/2026 01:13 VN |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thời gian theo cấu hình | [Đủ 62/62 cấu hình, 3.968 bản ghi](HYPERPARAM_IMPORTANCE.md) | Không suy thời gian phiên từ độ trễ từng mẫu |
-| Thay đổi một yếu tố | Gốc + 4 seed + 12 phép đổi một yếu tố đã phân tích | Năm cấu hình còn thiếu phân tích |
+| Thay đổi một yếu tố | Gốc + 4 seed + 15 phép đổi một yếu tố đã phân tích | Hai cấu hình còn thiếu phân tích |
 | Tương tác nhiều yếu tố | 8/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
 | Hội nghị đích | ICML 2027, hạng A*, lịch đã đối soát | Chưa kết luận đóng góp hiện tại đủ tính mới |
 
@@ -153,7 +153,9 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 **Thời gian cấu hình gốc:** trung bình 5,775 giây/mẫu [5,723; 5,827], CI95 theo nguồn. Số này đo thời gian engine trong các phiên đã chạy; không gồm toàn bộ đọc/ghi dữ liệu, xếp hàng hoặc thời gian của cả phiên. Bảng 62 cấu hình và định nghĩa đầy đủ ở bằng chứng liên kết trên.
 
-**Hiệu ứng so với gốc:** guidance 2 có ΔPQ −0,120 [−0,221; −0,045]. FP16 cho bộ mã hóa–giải mã, riêng hoặc kèm transformer, có ΔFAD +0,146 [0,112; 0,184], vượt tolerance 0,002 đã khóa. Chuẩn hóa −14 LUFS có ΔPQ −0,0625 [−0,0975; −0,0347], ΔViSQOL −0,0672 [−0,1143; −0,0294]. Các CI của mixed precision ở transformer chứa 0; chưa chứng minh tương đương. CI95 chưa điều chỉnh multiplicity; không chọn cấu hình từ các số này. [Đủ contrasts và CI](HYPERPARAM_IMPORTANCE.md).
+**Hiệu ứng so với gốc:** guidance 2 có ΔPQ −0,120 [−0,221; −0,045]. FP16 cho bộ mã hóa–giải mã, riêng hoặc kèm transformer, có ΔFAD +0,146 [0,112; 0,184], vượt tolerance 0,002. Prompt rỗng tăng PQ 0,0245 [0,0065; 0,0454] nhưng giảm ViSQOL 0,0287 [0,0072; 0,0540]. Các metric không đồng thuận; không chọn cấu hình từ các số này. [Đủ contrasts và CI](HYPERPARAM_IMPORTANCE.md).
+
+**Chuẩn hóa biên độ:** trên đủ 8/8 nguồn clip, độ lệch tuyệt đối RMS so với bản sạch tăng thêm 7,46 dB [6,69; 8,30] khi chuẩn hóa đỉnh −1 dBFS và 15,36 dB [9,97; 20,65] khi chuẩn hóa −14 LUFS. Không đạt dự đoán giảm độ lệch. CI95 mô tả, chưa chỉnh đa so sánh; không suy rộng ngoài tám nguồn này.
 
 **Độ dao động do seed:** percentile 95 của 10 chênh lệch cặp seed: PQ khoảng 0,0000000149; FAD khoảng 0,00000000170; ba metric còn lại bằng 0. Chỉ áp dụng cấu hình/cohort này; vượt floor gần 0 không tự có ý nghĩa thực tế.
 
@@ -200,6 +202,8 @@ Rule taxonomy khóa trước: ưu tiên giọng robot nếu được xác nhận
 **Phase A:** đủ 3.968 timing rows, 62 cấu hình × 64 nguồn. Thời gian giữ cả lazy VAE load, export/load báo riêng. Chưa kết luận speedup nhân quả từ các phiên này. O00 là reference; allocation p00 là J20. Bốn waveform timing-pilot được reuse theo source/parameter/hash, không inference lại. Joint đã phân tích gồm J01/J02/J09/J11/J16/J20/J34/J39. O00 đã phân tích đủ 64 nguồn trên CPU; fANOVA pending. [Số và khoảng tin cậy cấu hình gốc](../../outputs/v25/jobs/a-analysis-o00-j34-r1/collected/a-analysis/O00.json).
 
 **OFAT bổ sung:** O15 giảm precision ở cả hai mô-đun: ΔFAD +0,146154 [0,112045; 0,183778], bác bỏ H-A5 theo tolerance FAD 0,002; bốn CI metric còn lại chứa 0. O16 thay prompt: ΔPQ −0,001461 [−0,002874; −0,000146], ΔViSQOL −0,001422 [−0,003040; −0,000026]. Đây là chênh lệch nhỏ, CI95 mô tả/chưa chỉnh multiplicity; H-A4 về prompt vẫn INCONCLUSIVE vì thiếu tai hợp lệ. Không suy thứ hạng importance hoặc chọn cấu hình. [Batch đã kiểm hash](../../outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/result.json).
+
+**Batch tiếp theo:** O17/O18/O20 đã đủ 64 nguồn; tổng 28 cấu hình đã phân tích. H-A7 NOT_CONFIRMED trên 8/8 nguồn: endpoint |20 log10(RMS S / RMS C)|, contrast chuẩn hóa trừ O00, seed floor đúng tập con bằng 0. O20/O21 đều tăng độ lệch, không phải bằng chứng giảm âm lượng có dấu. H-A5 giữ FALSIFIED từ batch trước. [Endpoint và CI đã kiểm](../../outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/hypotheses.json).
 
 **Compute:** người dùng đã bỏ trần quota dự án và trần theo pilot/session. Số 31,186251956944446 giờ là reservation lịch sử bảo thủ của Phase A, không còn là trần và không phải thời gian thực đã dùng. Vẫn đọc quota thật trước GPU, tối đa 2 GPU và 5 CPU/account; audio/model không tải về Mac.
 

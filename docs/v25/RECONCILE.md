@@ -1,14 +1,14 @@
 # Đối chiếu D-0 — v25
 
-## Hiện hành v25k — 17/11/2026 01:09 VN
+## Hiện hành v25k — 17/11/2026 01:16 VN
 
 | Mục | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|
 | S1–S3 | DONE | STOP vắng; năm SHA legacy nguyên; pull ff-only đã cập nhật; PDF/source đúng SHA, 6/13 trang; dispatcher 28295 duy nhất |
-| M1 | IN PROGRESS | E1–E9 origin terminal đã thu; continuation {'PREPARED': 26, 'RUNNING': 29, 'COMPLETE': 4}; chưa union đủ. E2m full40 thiếu cặp độc lập; acceptance resume/union/resolver/routing 18/18, 10/10, 9/9, 13/13 PASS |
-| A | IN PROGRESS | Inference/runtime 62 × 64 COMPLETE; 25 cấu hình đã phân tích, gồm 8 joint; seed 0–4 đủ. Score {'COMPLETE': 44, 'PREPARED': 39, 'RUNNING': 5}; đủ score/chưa phân tích: J05, O17, O18, O20 |
+| M1 | IN PROGRESS | E1–E9 origin terminal đã thu; continuation {'PREPARED': 26, 'RUNNING': 28, 'COMPLETE': 5}; chưa union đủ. E2m full40 thiếu cặp độc lập; acceptance resume/union/resolver/routing 18/18, 10/10, 9/9, 13/13 PASS |
+| A | IN PROGRESS | Inference/runtime 62 × 64 COMPLETE; 28 cấu hình đã phân tích, gồm 8 joint; seed 0–4 đủ. Score {'COMPLETE': 44, 'PREPARED': 39, 'RUNNING': 5}; đủ score/chưa phân tích: J05 |
 | W3 | DONE | 192 nguồn / 16 repeats; 2.960 giá trị lặp giống hệt; FAD pinned reference |
-| M2/M3 | IN PROGRESS | Chưa pair hoặc M1 freeze; present = NA; PDF nháp 6/13 trang, đã xem trang 1/7/8; registry 34,615 hàng / 7 CSV |
+| M2/M3 | IN PROGRESS | Chưa pair hoặc M1 freeze; present = NA; PDF nháp 6/13 trang, đã xem trang 6/8; registry 34,757 hàng / 7 CSV |
 | P/Q/S/T/D | NOT STARTED | Chờ R1; F8 trống, chưa mở Phase T |
 
 Các bảng dưới là lịch sử v25g/v25i; trạng thái mới ưu tiên bảng hiện hành và manifest.
@@ -326,3 +326,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 - 17/11/2026 01:01 VN: thay đổi thật — E9 p3 và E6 p3 COMPLETE, mỗi shard hai nguồn, lần lượt 102/132 cặp mới; hash, frozen worker và NumPy 2.1.3 đã kiểm. P11 score p7 COMPLETE giúp O17 đủ 64 nguồn; J05/O17 chờ batch. Dispatcher đã gửi E7 p3 và p06 score p2 từ gói khóa; 34 RUNNING theo API lúc 00:58, không lỗi. Registry 34.470 hàng/7 CSV. Bảng validation đổi nhãn ô chưa có full40 để không nhầm với số checkpoint, giữ nguyên mọi số và gate. Receipt: outputs/v25/provenance/active_checkpoint_20261116T180122Z.json.
 
 - Phiên 2026-11-16T18:08:09.297151+00:00: pull ff-only đã cập nhật; dispatcher 28295 duy nhất và đúng worktree. Audit API 18:06:46Z: 33 RUNNING, không lỗi/khác biệt; sau đó dispatcher ghi nhận shard p06 score p3 đã gửi, tổng 34 slot CPU. p11 score p9 COMPLETE, 48 hàng đã thu/hash-verify; O17/O18/O20 đủ 64 nguồn. Batch OFAT next4 đang chuyển metadata riêng tư; không gửi kernel trước commit.
+
+- 17/11/2026 01:14 VN: OFAT next4 COMPLETE đã thu/hash-verify, nâng phân tích lên 28 cấu hình (15 OFAT ngoài gốc/seed, 8 joint); H-A7 NOT_CONFIRMED trên 8/8 nguồn, H-A5 FALSIFIED giữ nguyên. Registry 34.624 hàng/7 CSV; PDF đang cập nhật từ cùng kết quả.
