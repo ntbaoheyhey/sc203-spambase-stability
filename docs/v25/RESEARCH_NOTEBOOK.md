@@ -6,6 +6,10 @@
 
 Đọc `scripts/v25/w4_worker.py` và `w2_w4_stats.py`: nếu ViSQOL là một tai tạo nhãn, bảng ViSQOL theo nhóm có chung phép đo với định nghĩa nhóm. Quyết định: ghi rõ giới hạn phụ thuộc này trong R1 trước khi có nhãn; không gọi liên hệ đó là bằng chứng độc lập. Đây là giới hạn của thiết kế đã khóa, không đổi tai, ngưỡng hoặc rule chọn nhóm.
 
+## 16/11/2026 20:08 VN — assets cho continuation có điều kiện
+
+Đối chiếu receipt `mentor-basic-tnpham1710-r1` và năm receipt `mentor-muted-*` với SHA từng role trong T5: bản basic có 40 C/Cv; các bản muted chỉ có 6/6/6/6/12 C/Cv theo owner, không có stems. Mã worker frozen của E1/E2 đọc cả mix và stems. Vì vậy không được suy account đã chạy E2m là đủ input cho mọi tai full40. Nếu timeout, chọn owner/subset theo đúng phần thiếu và đúng role; E1/E2 cần stems hợp lệ. Đây là kiểm metadata, chưa tạo transport, continuation hay phép đo mới; chưa coi receipt cũ là readback remote mới.
+
 ## 16/11 05:36UTC — DNS transport và W5 domain preparation
 
 - Đãkiểmno-vocalr2ERROR: NameResolutionError/gaierror trướcfile0 trong3retries, rawlogđãhash/collect. Internet/private=true; cùnghosttừngthànhcôngởbasic-tnphamr2. ChưabiếtnguyênnhânhạtầngDNS, khôngghiKagglechặnhost nhưfact. Fallbackvalidationtrênlquangassetgốc khiCPUslotvàpairgateđủ.
@@ -331,3 +335,5 @@ Audit trực tiếp thu thêm p0/p2 COMPLETE, không có lỗi hoặc submit. To
 Đọc worker tai máy và logger cho thấy JSONL, CSV và checkpoint không được ghi trong một giao dịch; trường GPU của CSV chỉ được chuẩn hóa về 0 ở cuối job CPU. Nếu timeout, phải đối chiếu từng measurement identity, giữ raw, ghi rõ mọi normalization/backfill và không đo lại pair đã có. Chưa có timeout full40 trong lần đối soát này, chưa sửa phép đo hoặc gửi continuation. Chi tiết và nguồn mã trong `learn/EARS_V2.md`.
 
 Phase A vừa thu p16/p17/p19; O09/O10 (seed 1/2) đủ 64 nguồn, O00 đã có phân tích. Hai seed còn lại chưa đủ, nên chưa tính noise floor hoặc diễn giải OFAT vượt noise. Đây là kiểm coverage từ metadata, không phải kết quả thống kê mới; tiếp tục batch seed 0–4 rồi OFAT theo thứ tự đã khóa.
+
+Đã kiểm union metadata lúc 20:14 VN: năm bản muted phủ 36 nguồn không trùng. Bốn nguồn chưa có trong các bản này là 1491226, 112198, 363853, 272577; không phải bốn nguồn đầu theo thứ tự T5. Khi resume phải nối theo source ID, không suy từ vị trí.

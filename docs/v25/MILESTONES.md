@@ -1,6 +1,6 @@
 # Mốc v25j — giờ Việt Nam (UTC+7)
 
-Cập nhật 16/11/2026 20:00 VN. Trạng thái tiến độ không thay thế cổng khoa học.
+Cập nhật 16/11/2026 20:24 VN. Trạng thái tiến độ không thay thế cổng khoa học.
 | Mốc / gate | Hạn VN | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|---|
 | 4.0 đối chiếu | 16/11 | DONE | v25k: 118 refs đối chiếu; PREPARED vắng trong profile đã phân trang; 15 checkpoint code đã kiểm; receipt reconcile_v25k.json |
@@ -20,5 +20,5 @@ Cập nhật 16/11/2026 20:00 VN. Trạng thái tiến độ không thay thế c
 
 Fallback M1/M2 giữ nguyên gate AUC/swap/FA; single-family hiện diện=NA. M3 giao đúng hạn với gaps.
 
-Giả định dự báo CPU tại 16/11/2026 20:00 VN: aajayagh: 45 shard, 5 slots sau 16/11 20:00, dự kiến xong 17/11 13:06 VN; lquangnhtt: 15 shard, 5 slots sau 16/11 21:42, dự kiến xong 17/11 03:24 VN. 1,9 giờ/wave; chưa cần GPU-session lever.
+Giả định dự báo CPU tại 16/11/2026 20:24 VN: aajayagh: 45 shard, 5 slots sau 16/11 20:24, dự kiến xong 17/11 13:30 VN; lquangnhtt: 15 shard, 5 slots sau 16/11 21:42, dự kiến xong 17/11 03:24 VN. 1,9 giờ/wave; chưa cần GPU-session lever.
 Dispatcher v25k: 78497 đang chạy duy nhất.
