@@ -139,3 +139,6 @@ Prediction: ghép score metadata từ hai owner và alias bốn output pilot san
 
 ## H-W2-W4-v1 — trước fixture và panel scoring
 Prediction hạ tầng: ngưỡng TRAIN giữ nguyên, single-family/domain chưa validate/disagreement→NA; repeats không vào prevalence/agreement, source không trùng; Wilson/missing denominators và selection15%→10% không lấy codefailed. Mười acceptance fixtures phảiPASS trênKaggle trướcW2/W4; bấtkỳfail→chặnphân tích, không nới gate. KhôngđọcTEST quality để thiết kế. W2 chỉ descriptive; PhaseT vẫn cấm khiF8trống.
+
+## H-A-runtime-v1 — trước runtime job
+Acceptance: mọi wheel khớp PyPI filename/size/SHA, isolated import đúng sáu version đãpin, khôngreadquality/audio/model. Falsifier: bất kỳ hash/version/import fail thì không dùng runtime choimportance. Runtime riêng cho statisticalanalysis, khôngsửa authoritative audio evaluator. Fullimportance vẫn cần40jointcomplete vàfixtures trước data.

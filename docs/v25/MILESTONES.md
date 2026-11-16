@@ -1,10 +1,10 @@
 # Mốc v25j — giờ Việt Nam (UTC+7)
 
-Cập nhật 2026-11-16T02:10:59.744626+00:00. Trạng thái là tiến độ, không thay thế cổng khoa học.
+Cập nhật 2026-11-16T02:17:28.591821+00:00. Trạng thái là tiến độ, không thay thế cổng khoa học.
 | Mốc / gate | Hạn VN | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|---|
 | 4.0 đối chiếu | 16/11 08:40 | DONE | Poll8/8; thu/hash/registry; p01 sửa cóinventory; dispatcher43843 watch72h, cap31,186/32 |
-| M1 ears | 17/11 23:59 | AT RISK | E1pilot4 COMPLETE; Qwen schemaFAIL0/80; full40 ears {'PREPARED': 8, 'RUNNING': 1}; ASR pilot package; muted còn thiếu |
+| M1 ears | 17/11 23:59 | AT RISK | E1pilot4 COMPLETE; Qwen schemaFAIL0/80; full40 ears {'PREPARED': 7, 'RUNNING': 1, 'SUBMITTED': 1}; ASR pilot package; muted còn thiếu |
 | W3 full192 +16 repeats | 19/11 23:59 | ON TRACK | 5/8shards SUBMITTED;3localqueue sauCPUcapacity reject, không tăngcodeattempt |
 | W2 presence + attribution | 19/11 23:59 | AT RISK | Chờ adopted pairs và ngưỡng TRAIN; không dùng test để fit |
 | M2 taxonomy | 19/11 23:59 | AT RISK | Chưa nhóm xác nhận; fallback ít hơn 3 nếu không đủ gate |

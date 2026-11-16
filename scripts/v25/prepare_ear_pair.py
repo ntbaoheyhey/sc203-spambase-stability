@@ -27,13 +27,15 @@ def verified(job, relative):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('code', choices=[f'E{i}' for i in range(1,10)])
+    parser.add_argument('--cohort-kind',choices=['vocal','no_vocal'],default='vocal')
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
-    assets, parent, result = verified('t5-assets-r2', 't5-assets/result.json')
+    assets_job='t5-assets-r2' if args.cohort_kind=='vocal' else 't5-novocal-assets-r1'
+    assets, parent, result = verified(assets_job, 't5-assets/result.json')
     models, _, wheels = verified('machine-assets-r1', 'machine-assets/result.json')
     pilot, _, tested = verified('t5-focus-e1-pilot-r1', 'focused-detector/result.json')
     assert tested['n_sources'] == 4
-    cohort = Path('outputs/v25/cohorts/t5_train40.json')
+    cohort = Path('outputs/v25/cohorts/t5_train40.json' if args.cohort_kind=='vocal' else 'outputs/v25/cohorts/t5_no_vocal40.json')
     protocol = Path('docs/v25/MACHINE_LISTENING_PROTOCOL_v2.md')
     note = Path('docs/v25/learn/EARS_V2.md')
     assert result['cohort_sha256'] == sha(cohort)
@@ -52,11 +54,19 @@ def main():
     for name, value in files.items():
         if name.endswith('.py'):
             ast.parse(value, filename=name)
-    job = 'ear-pair-'+args.code.lower()+'-v2-r1'
+    extra_inputs=[]
+    if args.cohort_kind=='no_vocal':
+        assert args.code!='E1','Vocal-only code cannot be transported to no-vocal'
+        vp,vm,vr=verified('ear-pair-'+args.code.lower()+'-v2-r1','ear-pair/result.json')
+        assert vr['n_sources']==40 and vr['pair_eligible']
+        extra_inputs.append(vp)
+        assert all(vm['source_hashes'][n]==hashlib.sha256(files[n].encode()).hexdigest()
+                   for n in ['artifact_features.py','detectors.py','ear_transport.py','ear_validation.py','injections.py'])
+    job = 'ear-pair-'+args.code.lower()+('-novocal' if args.cohort_kind=='no_vocal' else '')+'-v2-r1'
     account = 'lquangnhtt'; ref = account+'/sc203-v25-'+job
     spec = dict(job=job, account=account, kernel_ref=ref, code=args.code,
         code_commit=subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip(),
-        source_ids=[r['source_id'] for r in result['rows']], cohort_sha256=sha(cohort),
+        source_ids=[r['source_id'] for r in result['rows']], cohort_sha256=sha(cohort),cohort_kind=args.cohort_kind,
         assets_sha256=sha(assets), protocol_sha256=sha(protocol),
         bootstrap=prior['spec']['offline_bootstrap'], machine_wheels=wheels, visqol=scoring['spec']['visqol'],
         source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})
@@ -98,7 +108,7 @@ if __name__=='__main__':
         dataset_sources=['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110']+([receipt['ref']] if args.code=='E1' else []),
         kernel_sources=[parent['kernel_ref'],'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'])
     manifest = dict(account=account, kernel_ref=ref, code_commit=spec['code_commit'],
-        inputs=[dict(ref=str(p),sha256=sha(p)) for p in [assets,models,pilot,cohort,protocol,note]],
+        inputs=[dict(ref=str(p),sha256=sha(p)) for p in [assets,models,pilot,cohort,protocol,note,*extra_inputs]],
         source_hashes=spec['source_hashes'], script_sha256=sha(folder/'run.py'), outputs=[],
         start_utc=None, end_utc=None, gpu_hours=0, cpu_hours=0, status='PREPARED', failure_cause=None,
         timeout_s=43200, attempt=1, created_utc=datetime.now(timezone.utc).isoformat(),

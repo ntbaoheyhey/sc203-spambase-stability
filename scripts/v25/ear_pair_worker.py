@@ -169,10 +169,11 @@ def main(spec):
         domain='vocal_stem' if code=='E1' else 'drums_stem' if code=='E2' else 'mixture',
         source_timing=timings, wall_s=time.perf_counter()-start, gpu_h=2*(time.perf_counter()-start)/3600 if code=='E2m' else 0,
         cohort_sha256=spec['cohort_sha256'], protocol_sha256=spec['protocol_sha256'],
+        cohort_kind=spec.get('cohort_kind','vocal'),
         records_sha256=sha(out/'records.jsonl'), validation_sha256=sha(out/'validation.json'),
         official_split='train', fresh_test_accessed=False, training_steps=0,
         precision_policy=spec.get('precision_policy', 'CPU pinned evaluator'),
-        limitations=['no human listening', 'vocal-source cohort; no-vocal transport not established',
+        limitations=['no human listening', 'calibration domain: '+spec.get('cohort_kind','vocal')+'; other domains require separate validation',
             'known injection stems; separator behavior on generated audio remains a coverage limitation',
             'quality-model sensitivity is not artifact specificity', 'E7 cannot pair with mono ViSQOL'])
     (out/'result.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')

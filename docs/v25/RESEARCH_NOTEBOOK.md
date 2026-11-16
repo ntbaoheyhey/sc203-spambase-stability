@@ -164,3 +164,6 @@ Orchestration: ưu tiên gói mentor E2m/no-vocal đã commit trước allocatio
 
 ## 2026-11-16T02:10:59.703551+00:00 — kiểm identity và chuẩn bị W2/W4
 Đã kiểm a-identity-tests-r1:6/6PASS,0errors/failures,0,010776061999990816sCPU,hash/registry đãthu. Registry6889hàngbase+1hàngpart-00001; khônggộpfile>5MB. W2/W4 implementation giữτTRAIN, hai tai độc lập trướcfusion; disagreement/thiếudomain→NA. Attributionv24 đượcdiễnđạt bằng machinepresence, khôngnhậnđịnhnghe. Mười fixtures đãpackage, chưacoiPASS; W2audio chưa chạy, chờ TRAINvalidation. Nguồn/decision:learn/W4.md.
+
+## 2026-11-16T02:17:28.557058+00:00 — W2/W4 acceptance và runtime A
+Đã kiểm w2-w4-tests-r1:10/10PASS,0errors/failures,1,493802638sCPU,hash/registry đãthu. Code W2score/aggregate và preparers đãAST-check, chưa package audiojob vìchưa adoptedear. No-vocalpreparer giữcùngmeasurementhash và chỉmởsaupairvocalPASS+assets40. ĐãmởSonicMasterv5A.4 đểkhóamappinginputcode bảo thủ; chưađọcpanelquality. ĐãmởlạiOptuna4.5.0API/implementation vàsklearn1.7.2, khóa môi trườngimportance riêng; runtimepackage sẵn, chưacoiimportprobePASS. Learn/A_FINAL.md ghiLOOCVtheoconfig vàPEDtop25%; khôngđổipinnedaudioevaluator.

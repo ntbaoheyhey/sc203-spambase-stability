@@ -44,11 +44,11 @@
   },
   "script_sha256": "3f248d498755f9cb75663f44f47611b3a75d38b85a5cbefbf2f52b119a0b936c",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-16T02:17:03.544326+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "SUBMITTED",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -104,5 +104,32 @@
   "code": "E2",
   "phase": "validation",
   "protocol_version": 2,
-  "scientific_claim": "synthetic sensitivity; W2 agreement remains required"
+  "scientific_claim": "synthetic sensitivity; W2 agreement remains required",
+  "submission_commit": "974cc8aa62459017b06e139f1c6d102046e7d850",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T02:17:03.544240+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-a-sweep-p00-lquangnhtt-score-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-a-sweep-p05-lquangnhtt-score-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-a-sweep-p05-lquangnhtt-score-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-e1-v2-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145304696,
+  "private_verified": true
 }
