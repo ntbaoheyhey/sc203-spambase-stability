@@ -54,7 +54,7 @@ def main():
     lines+=['','## Cổng phân tích còn thiếu',
         f'- O00 đủ64 tronganalysis: {"có" if "O00" in summaries else "chưa có"}; chưa OFAT vsO00 vàseed0–4noise floor đầy đủ.',
         f'- fANOVA/PED-ANOVA pending, n joint={joint}/40. Không fit importance từpartialjoint.',
-        '- Runtime từngconfig làoutcome; cần tổng hợp measurementwall từinference, tách startup/sessionthroughput.',
+        '- Runtime từngconfig làoutcome; coverage và bảng measurementwall đã kiểm nằm ở mục runtime bên dưới; không suy sessionthroughput từ latency.',
         '- H-A1–H-A7 chưa đủevidence; nhánh cần detector ghi INCONCLUSIVE khi tai chưavalidated. Không dùng TEST/192đểfit.',
         '', '## Dụng cụ đã kiểm và bước tiếp',
         'A-stats6/6PASS; identity8/8PASS gồm ambiguous-match rejection; importance7/7PASS trênKaggle '

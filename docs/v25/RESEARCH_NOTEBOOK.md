@@ -227,3 +227,8 @@ Cả ba domain jobs fgd-dev COMPLETE, 54/54 nguồn ngoài reserve đã hash-ver
 
 ## 16/11/2026 06:06 UTC — owner-local no-vocal đã sẵn sàng
 Đã kiểm transfer164files/2.399.810.707bytes COMPLETE và dataset cementtttt PRIVATE_VERIFIED. Metadata readback đầu403, lần sau cùngref thành công; CREATE_INTENT chặn tạo dataset trùng. Bài học: phân biệt upload receipts, create acceptance và private readback, không gộp cả ba thành một trạng thái. Chỉ launch no-vocal code sau vocal pair gate; chưa có pair, không hạ cổng. R1 draft cập nhật PhaseR70 và registry11.567, vẫn13trang; runtime acceptance đã submit trênCPUcementtttt, chưa gọi PASS trước collect.
+
+## 16/11/2026 06:19 UTC — runtime snapshot và W5 provenance
+Đã kiểm runtime snapshot1: 2.904 timing rows, 45/62 configs đủ64 nguồn, bao gồm p11. Handoff nói chưa có p11 là sai; dùng manifest và sessions trong kết quả làm chuẩn. Baseline O00 còn thiếu coverage; không suy fastest config, speedup nhân quả hoặc importance. Tám fixtures xác nhận đúng các source hashes trước aggregate.
+
+W5 audit triển khai theo learn/W5.md và H-W5-INPUT-AUDIT: sáu owner-local CPU packages kiểm3.388 files/4.312 bindings X/V/Cv/S bằng SHA và header, không tải audio về Mac. Bài học từ listing: tên/path tồn tại chưa chứng minh bytes; header cũng không chứng minh finite samples. C tiếp tục dùng canonical T6 receipt; chưa có adopted pair nên chưa detector scoring. Dispatcher chỉ thêm prefix/rank cho audit, giữ cap5CPU/account và commit-before-submit; không gán fixture PASS của runtime cho thay đổi này.

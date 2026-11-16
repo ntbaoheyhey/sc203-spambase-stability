@@ -179,12 +179,33 @@
     "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
   },
   "script_sha256": "9d0e785910a17f63a5a2334d8e86a5e49ab1e037283c599304a7127313cfdb16",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-analysis-runtime-snapshot1-r1/collected/a-runtime/RUN_REGISTRY.csv",
+      "bytes": 1347,
+      "sha256": "e8b90c85a66cdd4ee84685235f76ec90158fb52024ac4ba43ab8a994dc5b6349"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-runtime-snapshot1-r1/collected/a-runtime/bound_rows.jsonl",
+      "bytes": 2288904,
+      "sha256": "2819c3d50b205775c7a0711eea71c9a1da1ea5f0793cf5c577bcaffc232ed7bc"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-runtime-snapshot1-r1/collected/a-runtime/result.json",
+      "bytes": 69545,
+      "sha256": "08cfba87d116b4cab020e7662a0f99ccfef017c3a49a2fedf90c1814a8a76d38"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-runtime-snapshot1-r1/collected/a-runtime/runtime.csv",
+      "bytes": 5848,
+      "sha256": "ea4769c5773c69cf81b2ae5c74341b38771afd550d64101357b5965690854ef0"
+    }
+  ],
+  "start_utc": "2026-11-16T06:09:49.801586+00:00",
+  "end_utc": "2026-11-16T06:14:03.698841+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.0001421778866666696,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 1200,
   "attempt": 1,
@@ -192,5 +213,23 @@
   "result_path": "a-runtime/result.json",
   "collect_roots": [
     "a-runtime"
-  ]
+  ],
+  "submission_commit": "adddbc2509a247c20028c37ea9d5afd12532f4a8",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T06:09:49.801456+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145337165,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T06:13:35.542185+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-v25-a-analysis-runtime-snapshot1-r1",
+    "bytes": 12641,
+    "sha256": "e63238661b54a1705f68d01eb21795be6576cc851e491cd4b605474880893f75",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

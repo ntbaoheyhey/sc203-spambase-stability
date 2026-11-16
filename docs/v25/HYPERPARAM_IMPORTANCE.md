@@ -1,6 +1,6 @@
 # Phase A — tiến độ và số mô tả đã kiểm
 
-Cập nhật 2026-11-16T06:04:22.893391+00:00. Đã kiểm allocation: {'COMPLETE': 10, 'RUNNING': 2, 'PREPARED': 1}. Đã phân tích 5 cấu hình đủ64TRAINsources; joint=5/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
+Cập nhật 2026-11-16T06:17:46.552961+00:00. Đã kiểm allocation: {'COMPLETE': 12, 'RUNNING': 1}. Đã phân tích 5 cấu hình đủ64TRAINsources; joint=5/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
 
 ## Hợp đồng giữ nguyên
 62configs×64official-TRAIN nguồn source-disjoint;22OFAT gồm O00 và40joint. Matrix SHA `ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb`. EXACT FP32 là reference; pinned CPU FP32 evaluator, T8 NOT ADOPTED. Inference chỉ haiowner đã cóAinputs; metadata analysis được chép private sang ownerCPU trống, không retry audio staging sáuowner.
@@ -21,7 +21,7 @@ CI95% paired-sourcebootstrap10.000scalar/2.000FAD; chưa điều chỉnh multipl
 ## Cổng phân tích còn thiếu
 - O00 đủ64 tronganalysis: chưa có; chưa OFAT vsO00 vàseed0–4noise floor đầy đủ.
 - fANOVA/PED-ANOVA pending, n joint=5/40. Không fit importance từpartialjoint.
-- Runtime từngconfig làoutcome; cần tổng hợp measurementwall từinference, tách startup/sessionthroughput.
+- Runtime từngconfig làoutcome; coverage và bảng measurementwall đã kiểm nằm ở mục runtime bên dưới; không suy sessionthroughput từ latency.
 - H-A1–H-A7 chưa đủevidence; nhánh cần detector ghi INCONCLUSIVE khi tai chưavalidated. Không dùng TEST/192đểfit.
 
 ## Dụng cụ đã kiểm và bước tiếp
@@ -34,4 +34,69 @@ R1cutoff:19/11/2026 18:00VN. Kết quả saucutoff làaddendum cóngày; khôngs
 ## Runtime inference — mô tả từ metadata đã khóa
 Primary là raw `record.wall_s`, gồm lazy VAE load nếu có; preload ngoài loop, đọc input, export và queue không nằm trong primary. Mean/median và CI source-bootstrap có điều kiện trên các phiên đã chạy, không đo biến thiên giữa nhiều phiên hoặc chứng minh speedup nhân quả. Không bỏ cold rows, không gọi latency là session throughput. Learn: `docs/v25/learn/A_RUNTIME.md`.
 
-Chưa có aggregate runtime được collect; acceptance CPU Kaggle phải PASS trước bảng thật. Gói `a-analysis-runtime-tests-r1` kiểm8fixtures, không phải runtime outcome hoặc importance.
+Đã kiểm 45/62 configs đủ64TRAIN, 2904 timing rows. Bằng chứng `outputs/v25/jobs/a-analysis-runtime-snapshot1-r1/collected/a-runtime/result.json`; baseline runtime PENDING_COVERAGE. Config thiếu nguồn chỉ ghi coverage; không điền CI hoặc extrapolate. Session wall và cumulative model-load riêng trong JSON; overhead chưa đo là NA.
+
+| Config | n/64 | Raw wall s: mean [CI95] | Median s | Load mean s | Export mean s |
+|---|---|---|---|---|---|
+| J00 | 64 | 20.091536 [19.819743; 20.345360] | 20.105585 | 0.013044 | 0.082752 |
+| J01 | 64 | 6.935510 [6.750671; 7.155614] | 6.987766 | 0.012246 | 0.081242 |
+| J02 | 64 | 50.621232 [50.236204; 51.015526] | 50.635220 | 0.000000 | 0.079592 |
+| J03 | 64 | 11.364289 [11.151292; 11.608999] | 11.141986 | 0.000000 | 0.080659 |
+| J04 | 64 | 3.457844 [3.272462; 3.726872] | 3.283519 | 0.012262 | 0.179753 |
+| J05 | 64 | 87.205410 [85.821993; 88.609933] | 83.230026 | 0.000000 | 0.083450 |
+| J06 | 0 | pending | NA | NA | NA |
+| J07 | 64 | 17.618338 [17.400031; 17.841212] | 17.873237 | 0.014776 | 0.082300 |
+| J08 | 64 | 76.958681 [76.340746; 77.431656] | 77.562189 | 0.000000 | 0.081608 |
+| J09 | 64 | 133.830355 [133.351991; 134.310536] | 133.473978 | 0.012401 | 0.082875 |
+| J10 | 64 | 6.999934 [6.986822; 7.013482] | 6.992329 | 0.000000 | 0.107249 |
+| J11 | 64 | 6.968469 [6.886066; 7.056316] | 7.095150 | 0.000000 | 0.080206 |
+| J12 | 64 | 1.824078 [1.658430; 2.070013] | 1.661345 | 0.012217 | 0.094730 |
+| J13 | 0 | pending | NA | NA | NA |
+| J14 | 64 | 40.989718 [40.923638; 41.055754] | 41.070508 | 0.000000 | 0.082368 |
+| J15 | 64 | 11.827088 [11.795774; 11.859215] | 11.829190 | 0.000000 | 0.109269 |
+| J16 | 64 | 75.893079 [75.044502; 76.738454] | 73.378892 | 0.000000 | 0.082154 |
+| J17 | 64 | 7.003457 [6.996913; 7.010138] | 7.004506 | 0.000000 | 0.112068 |
+| J18 | 64 | 17.019294 [17.007523; 17.032423] | 17.013213 | 0.000000 | 0.082191 |
+| J19 | 0 | pending | NA | NA | NA |
+| J20 | 64 | 58.325042 [58.200089; 58.436976] | 58.408345 | 0.000000 | 0.080518 |
+| J21 | 64 | 10.299678 [10.293761; 10.305725] | 10.297274 | 0.000000 | 0.082305 |
+| J22 | 64 | 7.169710 [7.095999; 7.244601] | 7.166397 | 0.000000 | 0.081431 |
+| J23 | 64 | 17.222882 [17.182689; 17.264483] | 17.289971 | 0.000000 | 0.081834 |
+| J24 | 64 | 15.049982 [15.038266; 15.062127] | 15.047577 | 0.000000 | 0.080783 |
+| J25 | 64 | 8.431358 [8.423145; 8.439859] | 8.427405 | 0.000000 | 0.081951 |
+| J26 | 64 | 17.117252 [16.929907; 17.307702] | 17.102171 | 0.000000 | 0.080918 |
+| J27 | 64 | 11.018636 [10.885763; 11.152540] | 10.994769 | 0.000000 | 0.079911 |
+| J28 | 64 | 18.464920 [18.416078; 18.515141] | 18.454727 | 0.000000 | 0.109468 |
+| J29 | 64 | 14.174575 [14.008432; 14.342540] | 14.187771 | 0.000000 | 0.079660 |
+| J30 | 0 | pending | NA | NA | NA |
+| J31 | 64 | 20.161912 [19.930847; 20.398071] | 20.113468 | 0.000000 | 0.080084 |
+| J32 | 0 | pending | NA | NA | NA |
+| J33 | 64 | 76.269074 [75.066125; 77.484043] | 76.508889 | 0.014750 | 0.085211 |
+| J34 | 64 | 156.808545 [156.490673; 157.128359] | 156.781012 | 0.000000 | 0.083917 |
+| J35 | 64 | 11.045496 [10.930127; 11.163769] | 11.023888 | 0.000000 | 0.081909 |
+| J36 | 64 | 19.892173 [19.846355; 19.938970] | 19.949859 | 0.000000 | 0.114533 |
+| J37 | 0 | pending | NA | NA | NA |
+| J38 | 0 | pending | NA | NA | NA |
+| J39 | 64 | 23.496760 [23.369664; 23.620935] | 23.719541 | 0.014583 | 0.080379 |
+| O00 | 4 | pending | NA | NA | NA |
+| O01 | 64 | 4.681852 [4.509574; 4.934061] | 4.523963 | 0.000000 | 0.081869 |
+| O02 | 4 | pending | NA | NA | NA |
+| O03 | 4 | pending | NA | NA | NA |
+| O04 | 64 | 22.107185 [22.015703; 22.220490] | 22.051417 | 0.000000 | 0.110687 |
+| O05 | 64 | 12.446252 [12.307473; 12.587400] | 12.070136 | 0.000000 | 0.083676 |
+| O06 | 4 | pending | NA | NA | NA |
+| O07 | 4 | pending | NA | NA | NA |
+| O08 | 4 | pending | NA | NA | NA |
+| O09 | 0 | pending | NA | NA | NA |
+| O10 | 0 | pending | NA | NA | NA |
+| O11 | 0 | pending | NA | NA | NA |
+| O12 | 0 | pending | NA | NA | NA |
+| O13 | 64 | 2.993349 [2.964796; 3.022097] | 2.992825 | 0.000000 | 0.082259 |
+| O14 | 64 | 4.431389 [4.423706; 4.439222] | 4.430979 | 0.000000 | 0.081806 |
+| O15 | 64 | 1.855573 [1.848452; 1.862982] | 1.857288 | 0.000000 | 0.080292 |
+| O16 | 64 | 5.606476 [5.581960; 5.631364] | 5.595758 | 0.000000 | 0.081376 |
+| O17 | 64 | 5.585948 [5.560507; 5.611972] | 5.588361 | 0.000000 | 0.081260 |
+| O18 | 64 | 5.606873 [5.581836; 5.632115] | 5.606352 | 0.000000 | 0.082013 |
+| O19 | 64 | 12.875599 [12.737837; 13.015302] | 12.893193 | 0.000000 | 0.086696 |
+| O20 | 64 | 5.613262 [5.588219; 5.638451] | 5.609273 | 0.000000 | 0.081998 |
+| O21 | 64 | 5.700118 [5.672297; 5.729424] | 5.756573 | 0.000000 | 0.086194 |
