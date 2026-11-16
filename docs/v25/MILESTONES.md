@@ -20,6 +20,6 @@ Cập nhật 16/11/2026 21:24 VN. Trạng thái tiến độ không thay thế c
 
 Fallback M1/M2 giữ nguyên gate AUC/swap/FA; single-family hiện diện=NA. M3 giao đúng hạn với gaps.
 
-Dispatcher v25k: 78497 đang chạy duy nhất.
+Tạm dừng theo người dùng 16/11/2026 21:27 VN: STOP đã đặt; dispatcher 78497 đã dừng. Job Kaggle giữ nguyên.
 
-Giả định dự báo CPU tại 16/11/2026 21:24 VN: aajayagh: 17/11 12:27 VN; lquangnhtt: 18/11 03:22 VN. Gồm continuation E1/E2; E3–E9 còn phải tính khi terminal.
+Dự báo lịch sử trước pause, không còn hiện hành; đã tính tại 16/11/2026 21:24 VN: aajayagh: 17/11 12:27 VN; lquangnhtt: 18/11 03:22 VN. Gồm continuation E1/E2; E3–E9 còn phải tính khi terminal.

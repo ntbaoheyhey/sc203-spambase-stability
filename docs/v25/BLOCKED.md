@@ -93,3 +93,7 @@ Upload đầu gặp SSLError trước CREATE_INTENT. Lần kết nối mới t�
 
 ## 2026-11-16T09:31:29.833375+00:00 — E2m chưa có adapter W2, phụ thuộc adoption
 Đã đọc prepare_w2_score.py, w2_score_worker.py và prepare_w2_aggregate.py: chỉ hỗ trợ E1–E9; E2m chưa có đường áp dụng lên panel. Đây chưa phải kết quả validation hoặc lý do bỏ một tai đã đạt chuẩn. Nếu aggregate full40 xác nhận E2m đủ pair và được nhận tại freeze, cần nối đúng MutedEar, weights, settings và source hashes đã kiểm; không thay detector, ngưỡng hoặc thêm version. Nếu không đạt gate, giữ present = NA và không mở nhánh chấm E2m trên panel. Chưa viết hoặc chạy adapter; không dùng TEST để quyết định công thức.
+
+## 16/11/2026 21:27 VN — PAUSED_BY_USER
+
+Người dùng yêu cầu: “lưu handoff và dừng nhé”. Root worktree STOP đã đặt; dispatcher CPU 78497 tự dừng qua guard STOP, PID đã vắng. Không hủy Kaggle, không thêm job sau STOP. Lệnh pause này thay thế “never pause” cho đến khi người dùng yêu cầu resume. Handoff: HANDOFF_v25k_20261116T1426Z.md. Đây là tạm dừng theo người dùng, không phải lỗi account hoặc scientific gate.
