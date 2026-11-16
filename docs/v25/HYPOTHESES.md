@@ -1,5 +1,8 @@
 # Giả thuyết v25 — ghi trước kiểm tra
 
+## H-QUEUE-RECOVERY — 16/11 05:30UTC, trước fixtures Kaggle
+Quan sát: CPU status-read ConnectionError làm watcher dừng; resume auditor gặpJSON trống trong lúc writertruncate. Dự đoán: retrychỉstatus-read tốiđa3lần trả đúng RUNNING/QUEUED sau lỗi mạng tạm;403,guardfailure,lỗi dai dẳng vẫnraise; khônggọi mutation. Atomicreplace giữconcurrentreaders thấy JSON hoànchỉnh vànhấtquán. Bác bỏ nếu mộttrong8fixtures sai, retryvượtcap hoặc cósave_kernel. TestinputlessCPU cementtttt≤300s, khôngaudio/model/statistics; Mac chỉAST/đónggói. Chưaactivatehelper trongdispatchers trướcPASS.
+
 ## H-T0a — persistent single pass giữ reference
 Quan sát: SpeedUp báo A0=A1; source giữ model qua mẫu. Cơ chế: cache trọng số không đổi phép tính. Dự đoán: 16 train clips EXACT so reference S_on, maxabs ≤1e-4 và correlation ≥0.99999 từng clip. Bác bỏ: bất kỳ clip vượt ngưỡng. Test: cùng waveform, seed 0, Euler 10, guidance 1, FP32/TF32 như reference, hai đường gọi độc lập. Chi phí dự kiến <0.5 T4-h. Trạng thái: PASS T0 r1; 16/16 clips, maxabs=0, min correlation=0.9999999999999998; ENGINE_CHECK.md.
 
