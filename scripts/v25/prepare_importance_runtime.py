@@ -12,9 +12,10 @@ import zlib
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--revision',type=int,choices=[1,2,3],default=1)
+    parser.add_argument('--account',choices=['sirvesta128','cementtttt'],default='sirvesta128')
     args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
-    job=f'a-importance-runtime-r{args.revision}';owner='sirvesta128';ref=owner+'/sc203-v25-'+job
+    job=f'a-importance-runtime-r{args.revision}';owner=args.account;ref=owner+'/sc203-v25-'+job
     versions=dict(optuna='4.5.0',sklearn='1.7.2',numpy='2.2.6',scipy='1.15.3',joblib='1.5.2',threadpoolctl='3.6.0')
     requirements=[('scikit-learn' if k=='sklearn' else k)+'=='+v for k,v in versions.items()]
     files={'importance_runtime_worker.py':Path('scripts/v25/importance_runtime_worker.py').read_text(),

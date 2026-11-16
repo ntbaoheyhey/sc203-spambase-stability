@@ -1,63 +1,96 @@
 # Validation machine-listening — bảng hiện hành
 
-Cập nhật 2026-11-16T01:58:21.510819+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
+Cập nhật 2026-11-16T02:24:56.098201+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
 
-| Code | Ear / version | Substrate | n paired | AUC medium [CI95] | Swap | Self FA | Harmless FA | Verdict / thiếu |
-|---|---|---|---:|---|---:|---:|---:|---|
-| E1 | pYIN_microvariation v1 | C | 4 | 0.8750 [0.75, 1.0] | 1.0000 | 0.0000 | 0.0556 | UNVALIDATED — pilot4/controls thiếu |
-| E1 | pYIN_microvariation v1 | Cv | 4 | 0.8125 [0.75, 1.0] | 1.0000 | 0.0000 | 0.0556 | UNVALIDATED — pilot4/controls thiếu |
-| E9 | cepstrum_2040 v1 | C | 40 | 1.0000 [1.0, 1.0] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — synthetic gate PASS; chưa independent pair/confusion |
-| E9 | cepstrum_2040 v1 | Cv | 40 | 1.0000 [1.0, 1.0] | 1.0000 | 0.0000 | 0.2950 | UNVALIDATED — synthetic gate PASS; chưa independent pair/confusion |
-| E1 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| E1 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| E1 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| E1 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| E2 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E2 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E2 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E2 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E3 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E3 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E3 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E3 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E4 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E4 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E4 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E4 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E5 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E5 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E5 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E5 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E6 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E6 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E6 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E6 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E7 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E7 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E7 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E7 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E8 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E8 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E8 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E8 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E9 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E9 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E9 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E9 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| EINT | Whisper_CER v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| EINT | Whisper_CER v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| EINT | ViSQOL_shared_headroom v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| EINT | ViSQOL_shared_headroom v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
-| E2m | primary_DSP v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E2m | primary_DSP v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E2m | ViSQOL_shared_headroom v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E2m | ViSQOL_shared_headroom v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
-| E10 | drift family | C | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
-| E10 | drift family | Cv | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
+| Domain | Code | Ear / version | Substrate | n paired | AUC medium [CI95] | Swap | Self FA | Harmless FA | Verdict / thiếu |
+|---|---|---|---|---:|---|---:|---:|---:|---|
+| vocal | E1 | pYIN_microvariation v1 | C | 4 | 0.8750 [0.75, 1.0] | 1.0000 | 0.0000 | 0.0556 | UNVALIDATED — pilot4/controls thiếu |
+| vocal | E1 | pYIN_microvariation v1 | Cv | 4 | 0.8125 [0.75, 1.0] | 1.0000 | 0.0000 | 0.0556 | UNVALIDATED — pilot4/controls thiếu |
+| vocal | E9 | cepstrum_2040 v1 | C | 40 | 1.0000 [1.0, 1.0] | 1.0000 | 0.0000 | 0.0500 | UNVALIDATED — synthetic gate PASS; chưa independent pair/confusion |
+| vocal | E9 | cepstrum_2040 v1 | Cv | 40 | 1.0000 [1.0, 1.0] | 1.0000 | 0.0000 | 0.2950 | UNVALIDATED — synthetic gate PASS; chưa independent pair/confusion |
+| vocal | E1 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E1 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E1 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E1 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E2 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E2 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E2 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E2 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E3 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E3 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E3 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E3 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E4 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E4 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E4 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E4 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E5 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E5 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E5 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E5 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E6 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E6 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E6 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E6 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E7 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E7 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E7 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E7 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E8 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E8 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E8 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E8 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E9 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E9 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E9 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E9 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| no_vocal | E2 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E2 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E2 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E2 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E3 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E3 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E3 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E3 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E4 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E4 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E4 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E4 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E5 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E5 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E5 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E5 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E6 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E6 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E6 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E6 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E7 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E7 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E7 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E7 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E8 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E8 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E8 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E8 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E9 | primary_DSP v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E9 | primary_DSP v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E9 | ViSQOL_shared_headroom v2 | C | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| no_vocal | E9 | ViSQOL_shared_headroom v2 | Cv | 0 observed /40 planned | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
+| vocal | EINT | Whisper_CER v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | EINT | Whisper_CER v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | EINT | ViSQOL_shared_headroom v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | EINT | ViSQOL_shared_headroom v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — RUNNING |
+| vocal | E2m | primary_DSP v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E2m | primary_DSP v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E2m | ViSQOL_shared_headroom v2 | C | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| vocal | E2m | ViSQOL_shared_headroom v2 | Cv | 0 observed /4 planned | pending | pending | pending | pending | UNVALIDATED — PREPARED |
+| not validated | E10 | drift family | C | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
+| not validated | E10 | drift family | Cv | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
 
 **Tai qua TRAIN gate:** chưa có.
 **Cặp đủ điều kiện chuyển W2 trên vocal-source domain:** chưa có.
-Chưa có no-vocal transport validation; không suy cohort vocal sang no-vocal. E7 không ghép mono ViSQOL thành pair spatial.
+**Cặp đủ điều kiện chuyển W2 trên no-vocal:** chưa có.
+Không suy cohort vocal sang no-vocal. E1 không áp dụng cho no-vocal; E7 không ghép mono ViSQOL thành pair spatial.
 
 Qwen pilot COMPLETE80calls/4sources,0validJSON: schemaFAIL; không full/retry prompt. Evidence: `machine-listener-pilot-r1/collected/machine-listener/`.
 Gate giữ nguyên AUCmedium≥.85,swap≥.90,selfFA≤.10,≥40paired cảC/Cv và đủcontrols. Pilot không adopted. Hit@10%FPR/confusion giữ đầy đủ trong JSON bảng chi tiết.

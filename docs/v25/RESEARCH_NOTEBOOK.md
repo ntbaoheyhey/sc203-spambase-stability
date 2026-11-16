@@ -170,3 +170,5 @@ Orchestration: ưu tiên gói mentor E2m/no-vocal đã commit trước allocatio
 
 ## 2026-11-16T02:23:07.405555+00:00 — sửa provenance pilot trước submit
 Đã kiểm params và cả4waveformSHA: pilot-s10-Euler-g1 làO00, khôngO01. Entry trước vềO01 bị đính chính; synthetic6/6PASS không chứng minh tênconfig thật. R1reuse chưa chạy, giữ nguyênbundle và supersede; r2giữ32outputsO01–O08, union36khôngtrùng. Fixture8cases mới dùng metadata thật trênKaggle; khôngrescore4O00, khônginference lại. Importance-runtime r1 lỗiPyPI DNS; r2 bổ sung preflight transport, khôngđổi pins/evaluator.
+
+16/11: a-identity-tests-r2 PASS8/8, worker0.01477347699997722s, hash/registry đã thu; O00 repair được xác nhận trên Kaggle. P01-r2 COMPLETE124 và p09 COMPLETE636; gói CPU scoring48outputs/part giữ coverage. R2importance DNS failure dù internet=true, chuyển boundedr3 sang cementtttt, không đổi pins hoặc A audio. W2 metadata: 78/192 C-stem caches đọc được trênaaj;114 cần asset reconstruction do cross-owner access, labelsT6giữ nguyên.

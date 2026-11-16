@@ -14,12 +14,12 @@
   },
   "script_sha256": "cc5d74d045f0daae69cbab24e6c2915338febff831db6bc67c70f09cecfb0707",
   "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "start_utc": "2026-11-16T02:24:04.497271+00:00",
+  "end_utc": "2026-11-16T02:28:06.641944+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "PLATFORM_DNS: repeated pypi.org NameResolutionError; remote internet=true verified",
   "timeout_s": 1200,
   "attempt": 1,
   "created_utc": "2026-11-16T02:23:07.454929+00:00",
@@ -43,5 +43,31 @@
   },
   "platform_attempt": 2,
   "previous_job": "a-importance-runtime-r1",
-  "remedy": "Fresh private CPU session plus bounded PyPI DNS/connectivity preflight and explicit pip transport timeout/retries"
+  "remedy": "Fresh private CPU session plus bounded PyPI DNS/connectivity preflight and explicit pip transport timeout/retries",
+  "submission_commit": "a9809544974cc47bfe51def89e49772b8644e041",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T02:24:04.497214+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "sirvesta128/sc203-v25-a-identity-tests-r2",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "version": 1,
+  "kernel_id": 145305580,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T02:28:05.442367+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v25-a-importance-runtime-r2",
+    "bytes": 8006,
+    "sha256": "5c790dd03b840b5c602e579a172af8f5db99acd675fc31c08161b51ad7ee5364",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "failure_class": "platform",
+  "code_failure_attempts": 0,
+  "retry_job": "a-importance-runtime-r3"
 }
