@@ -1,19 +1,17 @@
-2026-11-17 16:01:10 VN — HEAD 23f39c96bb89e55672ef99eedd2be035b0c16b7f
+2026-11-17 19:26:50 VN — HEAD accb6b91ea; resume v27.
 Mục tiêu: cải thiện SonicMaster bằng audit inference TRAIN/paired arms/source CI, tiến tới bài báo.
-Milestone: Phase A 62 summaries/40 joint + full40 importance COMPLETE; 9 hashes và 6 CV gates PASS.
-K hiện tại: K4/K1+/K6 chấm pilot; K5 GPU QUEUED; K7 waveform8/score9/aggregate4 fixtures PASS.
-Dispatcher: đúng một PID23904 watch48h; không restart; không resubmit ref tồn tại.
-RUNNING: aajayagh/sc203-v26-k1plus-score-pilot-p0-r1; aajayagh/sc203-v26-k1plus-score-pilot-p1-r1
-RUNNING: aajayagh/sc203-v26-k1plus-score-pilot-p2-r1; aajayagh/sc203-v26-k1plus-score-pilot-p3-r1
-RUNNING: aajayagh/sc203-v26-k6-score-oracle-pilot-p0-r1
-RUNNING: lquangnhtt/sc203-v26-k4-p0-r1; lquangnhtt/sc203-v26-k4-p1-r1
-RUNNING: lquangnhtt/sc203-v26-k4-p2-r1; lquangnhtt/sc203-v26-k4-p3-r1
-QUEUED: lquangnhtt/sc203-v26-k5-inference-pilot-r1, private version1; quota trước launch2,45277h, activeGPU0.
-K5 cohort 64 khóa SHA3ab53eb5…; TRAIN extension đã duyệt, không tuyển lại batch2.
-K2/K3/K5/K6 scale executor/scorer/scalar56/FAD/merge code AST PASS;8 plan fixtures RUNNING;20 stat fixtures PREPARED.
-R2 draft 4 trang đã xem trang3/4 và cập nhật hash; chưa final delivery. M1 chỉ sau17/11 23:59 VN.
-An toàn: STOP absent; disk234GB+; legacy5 SHA PASS; F8 trống; Mac chỉ metadata/code/render.
+Hiện tại: thu pilot đã COMPLETE để chốt verdict; Phase A DONE, không chạy lại.
+Auto-wake: SC203 v27 tự thức, mỗi 15 phút, ACTIVE; tạo 17/11 19:24:52 VN.
+Dispatcher PID23904 đã chết; không watchdog SC203; khởi động đúng một sau reconcile.
+Đã poll: aajayagh/sc203-v26-k1plus-score-pilot-p0-r1, p1-r1, p2-r1, p3-r1 đều COMPLETE.
+Đã poll: lquangnhtt/sc203-v26-k4-p0-r1, p1-r1, p2-r1, p3-r1 đều COMPLETE.
+Đã poll: aajayagh/sc203-v26-k6-score-oracle-pilot-p0-r1 COMPLETE; p1–p3 PREPARED.
+Đã poll: lquangnhtt/sc203-v26-k5-inference-pilot-r1 COMPLETE.
+Đã poll: sirvesta128/sc203-v26-heldout-stat-tests-r1 COMPLETE, đã submit lúc09:01UTC; không submit lại.
+K2/K3 scorers PREPARED; K1+ long scorer PREPARED. Chưa có verdict mới.
+M1 chưa đến gate17/11 23:59 VN; F8 trống, official test khóa.
+An toàn: STOP absent; disk233,82GB; 5 legacy files đã lưu SHA, không stage.
 NEXT_ACTIONS:
-1. Commit/push thống kê56; job.py submit outputs/v25/jobs/v26-heldout-stat-tests-r1 (manual, prefix ngoài dispatcher).
-2. Thu K5 terminal/hash/identity; PASS mới prepare_paired_score.py k5; thu8/20 fixtures khi terminal.
-3. K4/K1+/K6 đủ16 scores mới aggregate; K7 cohort chỉ sau K1+ pilot/long; M1 sau16:59UTC.
+1. `.qa/v15-remote/bin/python scripts/v25/job.py collect outputs/v25/jobs/v26-k1plus-score-pilot-p0-r1` và terminal còn lại.
+2. `git add <từng path kết quả v26 và request/state v27>; git commit; git pull --ff-only`.
+3. `.qa/v15-remote/bin/python scripts/v26/prepare_pilot_aggregate.py k1plus`; chuẩn bị K4 aggregate và bật một CPU dispatcher.
