@@ -21,12 +21,23 @@
     "train_stage_worker.py": "920c9671b4a24d90969cd75a26371f00511585ab492d4d2155603f28bfc1f8e3"
   },
   "script_sha256": "205feb86e3fa26deda213832cfcec89656b4ee33f3f6dbed5c8c39937cbe6978",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v28-v0-stage-diagnostic-r1/collected/v-stage/per_item.jsonl",
+      "bytes": 15836,
+      "sha256": "0afa96848b1d7d83abfb67fa42e409ab3e43337211acd234ac1b23172c86e465"
+    },
+    {
+      "path": "outputs/v25/jobs/v28-v0-stage-diagnostic-r1/collected/v-stage/result.json",
+      "bytes": 21780,
+      "sha256": "cd969425a062a2ffbf79a70d1c7c94229c2a0390ebdc394441b8d82c625c04b9"
+    }
+  ],
+  "start_utc": "2026-11-17T15:12:23.724920+00:00",
+  "end_utc": "2026-11-17T15:14:47.360120+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.010107757513055557,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 3600,
   "attempt": 1,
@@ -45,5 +56,87 @@
     "1257015",
     "1161537"
   ],
-  "phase": "diagnostic"
+  "phase": "diagnostic",
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "440c104cd516a185d3c438bd501dc09e96bf72be12a07ed8ae91c1c46a1c62be"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28.md",
+      "sha256": "b3f4295ee54e7d46174c365c013edd0fe7e26ef47943de587e84a129ac4c16dd"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v27/LEARNING_v27.md",
+      "sha256": "86c30c343d17632e94fd97a5d008ab682423588470bd6b741819c43d1c7e3162"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/LEARNING_v28.md",
+      "sha256": "d62ad3354a51293534ee7ce843812a012bee39a151f786dd48b7fe2be3a7c3e9"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "de11e088ee9688d07e325fdc3d765291a735172232055ebb1f5173265a17ed13"
+    }
+  ],
+  "submission_commit": "3e7ca3efac26aa5e51527412f027dde65532d504",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T15:12:16.932668+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "lquangnhtt/sc203-v26-k5-score-pilot-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v26-k5-score-pilot-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v26-k5-score-pilot-p2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v26-k5-score-pilot-p3-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T15:12:23.724903+00:00",
+    "kernel_ref": "lquangnhtt/sc203-v28-v0-stage-diagnostic-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "lquangnhtt",
+      "pages": 4,
+      "scoped_refs": 252,
+      "dropped_out_of_scope": 15,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145621153,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T15:14:45.253196+00:00",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v28-v0-stage-diagnostic-r1",
+    "bytes": 1539,
+    "sha256": "a23ed244c9f36fd0a76e35916e9830e945941a75584574edf0f501eb40234342",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

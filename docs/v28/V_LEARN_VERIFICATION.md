@@ -32,6 +32,6 @@
 ## Kiểm các bản sửa của A
 
 - D1: hai claim licence code PASS. Claim phải kiểm weights được củng cố bằng maintainer Demucs; nhận phần đã kiểm, không nhận ranking/compute chưa có.
-- D2: gán authorship Zang cho repo theMoro/CPJKU FAIL; README nêu Karystinaios và Morocutti. Gán tác giả C. Zhang cho MSNet qua NMLAB8/Mamba-S-Net không được README hỗ trợ: FAIL_UNSUPPORTED. Claim GAN chỉ nhận hẹp cho module CPJKU đã đọc, không nhận gán nhầm paper. Đã hết một vòng sửa; bỏ phần còn sai.
+- D2: không gộp hai repo. [CPJKU/music-source-restoration](https://github.com/CPJKU/music-source-restoration) README nêu Karystinaios và Morocutti, module GAN/diffusion. [theMoro/music_source_restoration](https://github.com/theMoro/music_source_restoration) README mô tả ba model mixture Apollo → BS-RoFormer → Apollo từng stem. Không gán hai repo này cho Zang chỉ vì cùng tên Music Source Restoration. Gán tác giả C. Zhang cho MSNet qua NMLAB8/Mamba-S-Net không được README hỗ trợ: FAIL_UNSUPPORTED. Đã hết một vòng sửa D2; bỏ phần còn sai.
 - AGR16: ba claim nhân quả/vocal-vs-mix đều FAIL_UNSUPPORTED bởi các phần nguồn được trích. Không biến thiếu bằng chứng thành chứng minh các giả thuyết sai. Chỉ cho phép một vòng sửa nếu có nguồn đối chứng trực tiếp.
 - D3: đã mở SCImago TISMIR; phải ghi năm và category, không dùng Q1 chung cho mọi category. CORE portal chưa truy cập được tại lần mở; claim ranking conference chưa được xác nhận trong phiên này. Qualis không thay thế CORE của mục tiêu người dùng.
