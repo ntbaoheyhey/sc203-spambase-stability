@@ -26,6 +26,10 @@
     {
       "ref": "docs/v28/prereg/V0_INFERENCE_IMPLEMENTATION.md",
       "sha256": "303559f2369a29ceb3882916b63ffc9c52bb268aa1397ad19e716376f9ac0f87"
+    },
+    {
+      "ref": "outputs/v28/provenance/score_session_route.json",
+      "sha256": "108a85643d4baaaedc972bc51074fccea62ffce449a904306fe4a090284dee1c"
     }
   ],
   "source_hashes": {
@@ -69,5 +73,11 @@
     "2016778",
     "1257015"
   ],
-  "phase": "diagnostic"
+  "phase": "diagnostic",
+  "execution_route": {
+    "admission": "GPU session; worker remains CPU",
+    "route_receipt": "outputs/v28/provenance/score_session_route.json",
+    "route_receipt_sha256": "108a85643d4baaaedc972bc51074fccea62ffce449a904306fe4a090284dee1c",
+    "unchanged_scientific_script_sha256": "f248b4276d686c3f3d3873d578705328f1ff68db4dca322738f803bb3e68c0ae"
+  }
 }

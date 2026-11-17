@@ -1,6 +1,6 @@
 ---
 title: "SonicMaster — kiểm toán và sửa pipeline suy luận"
-subtitle: "R2 đang soạn · K1+ pilot cho phép scale64 · K4 khám phá hoàn tất"
+subtitle: "R2 đang soạn · K1+ inference đủ 64 nguồn · V0 diagnostic đang chấm"
 date: "17/11/2026 · giờ Việt Nam"
 lang: vi
 fontsize: 11pt
@@ -17,15 +17,15 @@ Hướng nghiên cứu hiện tại là tìm sai khác giữa pipeline suy luậ
 
 **Đã kiểm:** pipeline chính thức tiếp tục chia chunk khi chunk đầu đã phủ đủ clip 30 s. Chunk thứ hai chỉ có 10 s dữ liệu thật và 20 s zero padding. Trong phép thử TRAIN 12 nguồn trước đây, chênh lệch official loop trừ single pass ở vùng đuôi là PQ−0,2931, CI95[−0,4689;−0,1402], và ViSQOL−0,1660, CI95[−0,2269;−0,1127]. Đây là kết quả kế thừa, không phải replication v26 và không phải cải thiện mới trên baseline nghiên cứu vốn đã dùng single pass. [Bằng chứng K1](../v25/K1_SKIPCHUNK.md).
 
-**Đã kiểm mới:** pilot K1+ trên 16 nguồn mới lặp lại lợi ích ở đuôi và qua gate tiếp tục lên 64 nguồn; chưa là WIN xác nhận. K4 hoàn tất phép đo khám phá archived TRAIN16. **Đang kiểm:** kết quả scale64, long proxy, pooled audio reference và clamp/decode/timestep. Các mục chưa có metric giữ trạng thái chưa kết luận.
+**Đã kiểm mới:** pilot K1+ trên 16 nguồn mới lặp lại lợi ích ở đuôi và qua gate tiếp tục lên 64 nguồn; chưa là WIN xác nhận. Inference của toàn bộ 64 nguồn đã hoàn tất và kiểm hash; scoring ở scale chưa đủ. K4 hoàn tất phép đo khám phá archived TRAIN16. **Đang kiểm:** chất lượng ở scale, long proxy, pooled audio reference và clamp/decode/timestep. V0 đã hoàn tất inference diagnostic trên 8 nguồn TRAIN vocal để kiểm đề nghị tách giọng hát của thầy Triết; chưa có verdict chất lượng. Các mục chưa có metric giữ trạng thái chưa kết luận.
 
 # 2. SkipChunk ở quy mô lớn và long-form
 
 Cohort mới được tuyển từ official TRAIN cùng revision ghim. Pool 200 cũ không còn đủ nguồn mới có nhãn cân bằng; người dùng đã duyệt bổ sung sampling frame 512 nguồn, chọn bằng SHA256 với seed 20261117. Nhãn vocal/no-vocal dùng quy tắc T6 cố định trên Kaggle trước khi khóa cohort và trước metric phục hồi. K1+ và pooled-reference dùng nguồn riêng. Batch2 đã có510 nhãn T6; K5 khóa64 nguồn mới32/32 vocal/no-vocal, pilot16 cân bằng8/8; không chọn bằng metric phục hồi. [Phương án đã duyệt](prereg/TRAIN_POOL_EXTENSION.md).
 
-Replication so single pass, official loop, ghép lại cùng chunks theo input start thật và chunk thứ hai riêng. Vùng đích là 20 s đến hết common support. Báo raw và lag-aligned song song, runtime và tất cả whole-clip non-inferiority gates. **Kết quả 64 nguồn: chưa có.**
+Replication so single pass, official loop, ghép lại cùng chunks theo input start thật và chunk thứ hai riêng. Vùng đích là 20 s đến hết common support. Báo raw và lag-aligned song song, runtime và tất cả whole-clip non-inferiority gates. **Inference đủ 64 nguồn; kết quả chất lượng ở scale chưa có.** Receipt [K1+ inference64](../../outputs/v28/provenance/k1plus_inference64_complete.json) ghim bốn kết quả inference đã kiểm SHA256, gồm pilot giữ nguyên và ba block mới. Hoàn tất inference không thay cho scale verdict.
 
-Pilot16, single pass trừ official loop ở tail: raw ΔPQ +0,2662, CI95 [0,1816; 0,3529]; raw ΔViSQOL +0,2252 [0,1628; 0,2918]. Aligned tương ứng +0,2632 [0,1781; 0,3498] và +0,2249 [0,1627; 0,2909]. Bootstrap ghép cặp theo nguồn, 10.000 draws, seed 20261117. Quyết định prereg là **CONTINUE / SCALE_TO_64**; còn thiếu scale và CI FAD whole-clip trước WIN. Ba package stage ×16 cho đúng 48 nguồn còn lại đã chuẩn bị. [Verdict và bằng chứng](../v27/K1PLUS_PILOT_VERDICT.md).
+Pilot16, single pass trừ official loop ở tail: raw ΔPQ +0,2662, CI95 [0,1816; 0,3529]; raw ΔViSQOL +0,2252 [0,1628; 0,2918]. Aligned tương ứng +0,2632 [0,1781; 0,3498] và +0,2249 [0,1627; 0,2909]. Bootstrap ghép cặp theo nguồn, 10.000 draws, seed 20261117. Quyết định prereg là **CONTINUE / SCALE_TO_64**; còn thiếu scale và CI FAD whole-clip trước WIN. Cả 48 nguồn ngoài pilot đã qua staging/inference; các scorer giữ nguyên evaluator của pilot. [Verdict và bằng chứng](../v27/K1PLUS_PILOT_VERDICT.md).
 
 Runtime pipeline pilot giảm 5,2469 s/source, CI95 [4,1707; 6,0185]; relative delta −45,58% [−51,95%; −36,26%]. S_on trung bình 6,1485 s/source, S_off 11,3953; model setup tách riêng, first-call warmup vẫn được giữ. True-start restitch của cùng chunks cũng tăng raw tail PQ +0,2394 [0,1586; 0,3220] và ViSQOL +0,1618 [0,1086; 0,2147], nhưng là contrast cơ chế, không chọn lại fix sau dữ liệu.
 
@@ -38,10 +38,10 @@ Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s.
 | Mục | Câu hỏi | Trạng thái đã kiểm |
 |---|---|---|
 | Microscope vị trí | Lỗi tập trung ở biên clip hoặc chu kỳ2048 samples? | Archived TRAIN16 aggregate COMPLETE; INCONCLUSIVE khám phá; heatmaps và CI đã có |
-| SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Pilot16 qua gate SCALE_TO_64; 48 nguồn còn lại đã chuẩn bị stage; proxy16 inference COMPLETE, chưa scored |
+| SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Pilot16 qua gate SCALE_TO_64; inference đủ 64 nguồn, hash PASS; chưa scale verdict. Proxy16 inference COMPLETE, chưa scored |
 | Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle pilot 16/64 arms COMPLETE, 87 hashes và hai identity checks PASS; gate fixtures 8/8 PASS; đang chấm, chưa input/self-ref |
 | Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | Cohorts riêng 64 đã khóa; fixtures 7/7 PASS; K2/K3 inference COMPLETE 16; identity PASS, K3 shape 646 PASS; chưa verdict |
-| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 pilot16 inference COMPLETE, 72 hashes PASS, uniform identity trên hai GPU maxdiff0; bốn scorer RUNNING. K7 fixtures PASS; còn chờ long-proxy diagnostics K1+ theo prereg |
+| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 pilot16 inference COMPLETE, 72 hashes PASS, uniform identity trên hai GPU maxdiff0; scoring chưa đủ bốn parts. K7 fixtures PASS; còn chờ long-proxy diagnostics K1+ theo prereg |
 
 K4 whole raw S−Cv: ViSQOL −0,1426 [−0,2366; −0,0595], PQ −0,0367 [−0,1022; 0,0152]. Contrast phase2048 định trước, boundary64−middle64 của MSE(S−Cv), là −0,000469 [−0,001981; 0,000618] raw và +0,000178 [−0,000508; 0,000735] aligned. Cả hai CI phase cắt 0; chưa có bằng chứng xác nhận cơ chế tuần hoàn này. Có 1.086 candidate rows pointwise trong 13.940 interaction rows, không phải 1.086 phát hiện độc lập. [K4 report và heatmaps](../v27/K4_POSITION_REPORT.md). Aggregate 227,326 s CPU, không inference mới.
 
@@ -67,6 +67,16 @@ Trong surrogate fANOVA, PQ có normalized importance prompt0,4946/guidance0,2853
 
 Cấu hình gốc dùng VAE mode là tất định: seed floor bằng 0 không phải ước lượng noise. Độ bất định cần báo là source-bootstrap CI, không thay bằng phương sai giữa seeds. Các so sánh nhiều cấu hình có phạm vi mô tả; không chọn phương pháp bằng official test hoặc panel192.
 
+# 6. Thiết kế kiểm đề nghị tách giọng hát — V0 chưa có verdict
+
+Theo thông tin người dùng cung cấp, thầy Triết đề nghị tách giọng hát và thu hẹp loại suy giảm. V-track khóa hai nhóm nominal EQ/Reverb từ metadata TRAIN trước outcome; không chọn bằng panel192, official test hoặc gain mới. Nhãn Reverb có thể kèm hidden clipping theo script degradation. Cohort 72 nguồn vocal gồm diagnostic 8, pilot 16 và scale 48 không giao nhau; các phase sau chưa được mở. [Scope và lý do](../v28/V_SCOPE.md), [prereg V0](../v28/prereg/V0_DIAGNOSTIC.md).
+
+V0 dùng HTDemucs và Oobleck đã ghim, không diffusion hoặc huấn luyện. Trên cả clean C và degraded X, so codec cả mix với codec từng stem rồi cộng lại. Sáu arms gồm identity, separation-only, codec-only, codec-after-resum, split-native và candidate chính split-residual. Separation-only đo lỗi cộng lại các stem native; residual decomposition cộng lại đúng đầu vào theo thiết kế nhưng không chứng minh stem đã sạch. Candidate và các controls giữ nguyên trước scoring.
+
+Inference diagnostic đã COMPLETE trên Kaggle, 8 nguồn, common support 1.320.960 samples; wall time 330,684 s, chưa phải chi phí pipeline gồm scoring. [Kết quả inference](../../outputs/v25/jobs/v28-v0-inference-diagnostic-r1/collected/v0-inference/result.json). Mix được so với C thật; vocal dùng pseudo-reference cố định Sep(C).vocals và cùng extractor trên mọi arm. Source-bootstrap đo biến thiên giữa nguồn, không loại bias của separator. Không có true-stem validation, không nghe bằng người và không dùng E1 như nhãn robotic đã validated.
+
+Gate V0 chỉ screen bằng raw whole points: clean pseudo-vocal cần headroom ít nhất +0,05 ViSQOL hoặc +0,10 PQ; degraded pseudo-vocal phải dương trên ít nhất một primary và trong hai loss margins; mix C/X đều trong margins −0,02 ViSQOL và −0,05 PQ. CI raw/aligned vẫn phải báo. Đủ dữ liệu nhưng không qua gate thì KILL_V0_TESTED_ROUTE; missingness thì INCONCLUSIVE_TECHNICAL. GO mới cho phép viết và chạy pilot nguồn mới có official SonicMaster baseline; GO không là WIN. Kết quả này chỉ kết luận cho tuyến separator/codec/scope đã khóa.
+
 \newpage
 
 # Phụ lục A. Taxonomy đóng gọn và giới hạn nhãn
@@ -79,4 +89,4 @@ Bảng taxonomy cuối chưa xuất; caption sẽ giữ nguyên câu cảnh báo
 
 # Phụ lục B. Phần còn thiếu trước giao R2
 
-K1+ 64 và proxy; K6 oracle rồi deployable arms nếu có headroom; K2/K3/K5 verdict; K7 sau đủ diagnostics; M1 freeze/W4 appendix; related work đã kiểm; PDF kiểm giới hạn 8 trang chính/14 tổng. K4 và Phase A đã hoàn tất trong phạm vi đã khóa. Bản R2 hiện tại được cập nhật từ kết quả đã thu, chưa phải dấu hoàn thành toàn bộ chương trình nghiên cứu.
+K1+ scoring/analysis 64 nguồn và proxy; K6 oracle rồi deployable arms nếu có headroom; K2/K3/K5 verdict; K7 sau đủ diagnostics; V0 verdict rồi pilot chỉ khi GO; M1 freeze/W4 appendix; quyết định K, V hay K+V với giới hạn novelty và venue; PDF kiểm giới hạn 8 trang chính/14 tổng. K4 và Phase A đã hoàn tất trong phạm vi đã khóa. Bản R2 hiện tại được cập nhật từ kết quả đã thu, chưa phải dấu hoàn thành toàn bộ chương trình nghiên cứu.

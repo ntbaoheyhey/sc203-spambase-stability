@@ -16,3 +16,7 @@ Stage V0 chỉ tải 8 diagnostic sources; pilot16 và scale48 được khóa me
 
 ## Queue V0 cùng dispatcher
 Chỉ thêm prefix v28-v0 vào dispatcher CPU hiện có. Không thay giới hạn5 CPU/account, commit gate hoặc exact-ref guard. K GPU do Codex điều phối như trước. Kích hoạt bản sửa bằng reload một lần ở cửa sổ giữa cycles đã quan sát, kiểm process cũ thoát và lock được giải phóng trước khi khởi chạy qua caffeinate; không thêm watchdog. Receipt PID mới chỉ viết sau quan sát thực.
+
+## Đưa scorer CPU vào GPU session còn trống
+Đã kiểm metric_runtime trong bundle: PQ và CLAP dùng CPU FP32 tường minh; long-proxy chỉ dùng NumPy/SciPy. Đổi admission enable_gpu cho ba package PREPARED chưa từng submit, giữ exact ref, run.py, source_hashes, cohort, evaluator và private mounts. Đây là cách đã dùng cho stage v28; không migrate owner hoặc đổi sharing. Quota GPU session vẫn bị tính dù worker dùng CPU; đọc quota thật trước từng submit. Receipt `outputs/v28/provenance/score_session_route.json`.
+CPU dispatcher bỏ qua ba package enable_gpu; Codex phải poll/collect thủ công, tối đa hai GPU sessions và năm CPU sessions mỗi account. Không tự resubmit nếu ref đã tồn tại. Khả năng lấy thêm slot được kiểm khi launch; không đổi code khoa học để sử dụng GPU.
