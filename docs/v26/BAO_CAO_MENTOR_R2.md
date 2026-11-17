@@ -21,7 +21,7 @@ Hướng nghiên cứu hiện tại là tìm sai khác giữa pipeline suy luậ
 
 # 2. SkipChunk ở quy mô lớn và long-form
 
-Cohort mới được tuyển từ official TRAIN cùng revision ghim. Pool 200 cũ không còn đủ nguồn mới có nhãn cân bằng; người dùng đã duyệt bổ sung sampling frame 512 nguồn, chọn bằng SHA256 với seed 20261117. Nhãn vocal/no-vocal dùng quy tắc T6 cố định trên Kaggle trước khi khóa cohort và trước metric phục hồi. K1+ và pooled-reference dùng nguồn riêng. Batch 2 tiếp theo dùng cùng rank/revision đã duyệt để tuyển K5; chưa chọn theo metric phục hồi. [Phương án đã duyệt](prereg/TRAIN_POOL_EXTENSION.md).
+Cohort mới được tuyển từ official TRAIN cùng revision ghim. Pool 200 cũ không còn đủ nguồn mới có nhãn cân bằng; người dùng đã duyệt bổ sung sampling frame 512 nguồn, chọn bằng SHA256 với seed 20261117. Nhãn vocal/no-vocal dùng quy tắc T6 cố định trên Kaggle trước khi khóa cohort và trước metric phục hồi. K1+ và pooled-reference dùng nguồn riêng. Batch2 đã có510 nhãn T6; K5 khóa64 nguồn mới32/32 vocal/no-vocal, pilot16 cân bằng8/8; không chọn bằng metric phục hồi. [Phương án đã duyệt](prereg/TRAIN_POOL_EXTENSION.md).
 
 Replication so single pass, official loop, ghép lại cùng chunks theo input start thật và chunk thứ hai riêng. Vùng đích là 20 s đến hết common support. Báo raw và lag-aligned song song, runtime và tất cả whole-clip non-inferiority gates. **Kết quả 64 nguồn: chưa có.**
 
@@ -53,7 +53,7 @@ Antigravity đã gửi literature map và draft cùng các bản sửa; mỗi fi
 
 # 5. Phase A cho trợ giảng
 
-Đã hoàn tất phân tích 62 cấu hình, trong đó đủ40 joint. Năm cấu hình cuối J26/J27/J29/J31/J35 COMPLETE; bảy file kết quả đã kiểm hash. Guard importance đã xác minh đúng2.560 identities (40 cấu hình×64 nguồn), tất cả scoring collected trước cutoff19/11 lúc18:00; lần collection cuối17/11 07:16:13 UTC. Gói fANOVA/PED-ANOVA full40 đã chuẩn bị trên cementtttt; chưa có kết quả importance. Không chạy lại scoring hoặc summaries đã DONE.
+Đã hoàn tất phân tích 62 cấu hình, trong đó đủ40 joint. Năm cấu hình cuối J26/J27/J29/J31/J35 COMPLETE; bảy file kết quả đã kiểm hash. Guard importance đã xác minh đúng2.560 identities (40 cấu hình×64 nguồn), tất cả scoring collected trước cutoff19/11 lúc18:00; lần collection cuối17/11 07:16:13 UTC. Gói fANOVA/PED-ANOVA full40 đã submit private version1 trên cementtttt; chưa có kết quả importance. Không chạy lại scoring hoặc summaries đã DONE.
 
 Inference này là tất định: seed floor bằng 0 không phải ước lượng noise. Độ bất định cần báo là source-bootstrap CI, không thay bằng phương sai giữa seeds. Các so sánh nhiều cấu hình có phạm vi mô tả; không chọn phương pháp bằng official test hoặc panel192.
 

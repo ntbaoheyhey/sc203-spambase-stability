@@ -101,3 +101,18 @@ Import nguyên byte `ag_import/20261117/AGR10_CITATION_CHECKS.md`, SHA và mẫu
 | Kiểm thêm shortfall vs clock | `U/infer_single.py:163–183`, trace K1/K3. | PASS phân biệt thiếu output và origin ghép sớm; đoạn code đánh số trong AGR10 vẫn sai từ blended (thật179) và cat (180–183). Không coi thiếu2040 là intrinsic phase delay. |
 
 Có FAIL nên file chỉ dùng từng claim đã tự kiểm, không xác nhận cả18 nguồn hoặc phạm vi AG tự khai đã đọc. Giữ nguyên bản import để audit.
+
+## 17/11/2026 15:32 VN — AGR11
+
+Import nguyên byte SHA `5f12afc24914010115b02d4c7a5d826688f31dcf77d3c1ae665511a47f9bdd73`. Mẫu18 rows, chọn SHA256(seed20261117:index) trước mở URL: hàng6/8/2; receipt `outputs/v26/provenance/ag11_import.json`. Đây là kiểm ba mẫu và các sửa trọng tâm, không xác nhận toàn bộ18 nguồn.
+
+| Claim | Bằng chứng tự mở | Kết luận |
+|---|---|---|
+| CFG, Ho/Salimans và workshop | [arXiv abstract/comments](https://arxiv.org/abs/2207.12598); `U/infer_single.py:43,153`, `U/official_model.py:389` | PASS authors,2022 arXiv/short2021 workshop, kết hợp conditional/unconditional; CLI default1 nhưng có tham số thay đổi, không nói code không hỗ trợ CFG. |
+| DPM-Solver metadata/cơ chế | [arXiv v3](https://arxiv.org/abs/2206.00927), abstract/comments | PASS title/authors/NeurIPS2022 và giải tích phần tuyến tính của diffusion ODE. Abstract báo10–20 evaluations; FAIL số10–15 gắn cho abstract. Không dùng câu không tương thích mọi flow như định lý; cần mapping solver riêng trước áp dụng. |
+| MultiDiffusion | [PMLR](https://proceedings.mlr.press/v202/bar-tal23a.html), [PDF](https://proceedings.mlr.press/v202/bar-tal23a/bar-tal23a.pdf), §3 pp.3–4 | PASS authors/ICML2023, các bước diffusion được hòa giải bằng least-squares/shared constraints trên ảnh. Không suy bảo đảm pha audio. |
+| SyncDiffusion sửa metadata | [arXiv v3](https://arxiv.org/abs/2306.05178v3), title/authors/abstract/comments | PASS tên dùng “via”, Lee/Kim/Kim/Sung,NeurIPS2023 và gradient perceptual trên denoised images. Chưa xác minh các khẳng định chi phí VRAM/FLOPs cho audio. |
+| AYS venue và phạm vi | [trang tác giả NVIDIA](https://research.nvidia.com/labs/toronto-ai/AlignYourSteps/), header/Paper/method; [arXiv v1](https://arxiv.org/abs/2404.14507v1), abstract | FAIL CVPR2024: trang tác giả ghi ICML2024. PASS tối ưu schedule riêng solver/model/dataset và thí nghiệm image/video/toy; không tự suy yêu cầu covariance phổ audio như điều kiện bắt buộc. |
+| Stitch code sửa dòng | `U/infer_single.py:172–183` đối chiếu `nl -ba` | PASS blended179/cat180–183. Claim comb filtering cho mọi tín hiệu không phải kết quả đã đo; chỉ dùng cơ chế origin sớm và số trace đã có. |
+
+File có FAIL nên vẫn chỉ dùng từng claim tự kiểm. Không đổi bản import. Các suy đoán phase/harmonic/audio-compute không trở thành facts trong R2 hoặc prereg.
