@@ -120,3 +120,6 @@ Preflight mới kiểm cả hai ref, metadata và inventory không dùng search 
 ## 17/11/2026 01:09 VN — OFAT next4 metadata: RESOLVED
 
 Lần tạo dataset đã tới CREATED, nhưng readback đầu trả HTTPError. Đọc lại đúng ref sirvesta128/sc203-v25-a-score-meta-ofat-next4 xác nhận PRIVATE_VERIFIED; không create lại, không đổi sharing. Gói a-ofat-ofat-next4-r1 dùng 16 score jobs đã thu/hash-verify, 684 score identities; chỉ metadata, không audio/model. Receipt: outputs/v25/provenance/ofat_next4_transport_recovery.json. Đây là lỗi API/readback, không phải code failure của phép đo.
+
+## 17/11/2026 08:09 VN — M1 aggregate vượt kích thước gói, đã xử lý
+Gói E6 vượt giới hạn nguồn 1 MB trước khi gửi. Chỉ bỏ bản nhúng lặp của registry/statistics từng shard khỏi payload; toàn bộ tệp gốc vẫn giữ, kiểm SHA và nằm trong inputs. Giữ records, checkpoint, retained bytes, WORLD/missing và transport fixtures. Không đổi worker, runtime NumPy, tiêu chí hoặc phép tính; không mở transport mới. Bảy gói E1/E3/E4/E5/E6/E8/E9 đã chuẩn bị; chưa gọi là RUNNING.

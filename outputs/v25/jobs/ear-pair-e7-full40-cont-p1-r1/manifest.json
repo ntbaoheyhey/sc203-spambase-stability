@@ -1,6 +1,6 @@
 {
   "account": "mnhcutephoomaique",
-  "kernel_ref": "mnhcutephoomaique/sc203-v25-ear-pair-e7-full40-cont-p1-r1",
+  "kernel_ref": "mnhcutephoomaique/sc203-ear-pair-e7-full40-cont-p1-r1",
   "code_commit": "4f100761377dc684fde30d90caa69518541659ec",
   "inputs": [
     {
@@ -102,11 +102,11 @@
   },
   "script_sha256": "325cfafada9c03fd96bc03dfb40ed3e0390930456a9949b2d44558dbf985ce7b",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-16T21:10:05.860543+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -130,5 +130,50 @@
   "resume_origin": "ear-pair-e7-v2-tnpham1710-r1",
   "contract_sha256": "10b9f5bd6e5386637681d74201e44b36bbed0f716f52a539af896d13ee56c7cc",
   "frozen_worker_sha256": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1",
-  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate"
+  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate",
+  "submission_commit": "d21078804a0ce57215ea34dddb16bb6a813c6f75",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T21:10:02.716473+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "mnhcutephoomaique/sc203-ear-pair-e6-full40-cont-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "mnhcutephoomaique/sc203-ear-pair-e8-full40-cont-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "mnhcutephoomaique/sc203-ear-pair-e8-full40-cont-p2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "mnhcutephoomaique/sc203-ear-pair-e9-full40-cont-p1-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-16T21:10:05.860531+00:00",
+    "kernel_ref": "mnhcutephoomaique/sc203-v25-ear-pair-e7-full40-cont-p1-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "mnhcutephoomaique",
+      "pages": 2,
+      "scoped_refs": 87,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145474167,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T01:08:28.027355+00:00"
 }

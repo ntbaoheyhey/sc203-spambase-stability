@@ -1,6 +1,6 @@
 {
   "account": "lquangnhtt",
-  "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-e2-full40-cont-p4-r1",
+  "kernel_ref": "lquangnhtt/sc203-ear-pair-e2-full40-cont-p4-r1",
   "code_commit": "1075e9614e1e165a5cb641723b06af0a2b73b73f",
   "inputs": [
     {
@@ -46,11 +46,11 @@
   },
   "script_sha256": "3edf69787f1b1b004ecd1c04883d07d7e88bebdeaaad8c588b37791c3906d1f2",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-16T23:20:36.335212+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -72,5 +72,50 @@
   "resume_origin": "ear-pair-e2-v2-r1",
   "contract_sha256": "aca92341df13a85f473fa8066c7a72b84ed2ee040a19962ab1f3b596729586c9",
   "frozen_worker_sha256": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1",
-  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate"
+  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate",
+  "submission_commit": "d21078804a0ce57215ea34dddb16bb6a813c6f75",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T23:20:30.224401+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "lquangnhtt/sc203-ear-pair-e2-full40-cont-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-ear-pair-e2-full40-cont-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-ear-pair-e2-full40-cont-p2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-ear-pair-e2-full40-cont-p3-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-16T23:20:36.335197+00:00",
+    "kernel_ref": "lquangnhtt/sc203-v25-ear-pair-e2-full40-cont-p4-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "lquangnhtt",
+      "pages": 4,
+      "scoped_refs": 213,
+      "dropped_out_of_scope": 15,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145493208,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T01:08:26.287297+00:00"
 }

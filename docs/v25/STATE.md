@@ -1,15 +1,17 @@
-# SC203 v25k — IN_PROGRESS, 17/11/2026 01:29 VN
-Lệnh “tiếp tục” đã hủy pause; STOP vắng. Private branch research-v5-panel, draft PR #4; không merge/publish/gửi ngoài repo.
-CPU dispatcher 28295 duy nhất, đúng worktree, watch 48 giờ; hold []; không GPU dispatcher, không hủy remote.
-Đã kiểm năm SHA legacy nguyên; đĩa 342.9 GB; PDF 6/13 trang đúng SHA, chưa giao R1. Registry 34,956 hàng/7 CSV; raw và run IDs giữ nguyên, canonical CPU GPU-hours=0.
-E1–E9 origin terminal CANCEL_ACKNOWLEDGED; session limit là suy luận. Nguồn xong: 9/18/14/20/15/18/19/19/19 trên 40. E4 p0 RUNNING; đối chiếu recovery receipt và version trước hành động, không gửi trùng.
-E1 continuation: {'RUNNING': 5}; E2: {'PREPARED': 5}. Không chuẩn bị lại. E3–E9: 49 shard/156 nguồn, {'PREPARED': 19, 'RUNNING': 24, 'COMPLETE': 6}. Chưa full40 aggregate; không cộng AUC các shard.
-Kaggle acceptance resume 18/18, union 10/10, resolver 9/9, routing 13/13, hold-owner 2/2 PASS.
-E2m full40 COMPLETE: DSP đạt, ViSQOL Cv AUC .6181 thất bại; chưa pair vocal/no-vocal. W2/W4 chờ freeze, present=NA.
-W3 DONE: 192 nguồn, 96/96 miền, 6 nhóm×32; 16 repeats loại, 2.960 values giống hệt.
-Phase A inference/runtime 62×64 xong; 28 configs đã phân tích, 15 OFAT ngoài gốc/seed, 8/40 joint. OFAT next2/next3 COMPLETE; next4 COMPLETE; metadata riêng tư đã kiểm; không tạo lại dataset/package đã có.
-Scoring {'COMPLETE': 44, 'PREPARED': 39, 'RUNNING': 5}. Giả định forecast aajayagh: 17/11 12:30 VN; lquangnhtt: 18/11 04:50 VN.
-H-A7 NOT_CONFIRMED đủ 8/8; H-A5 FALSIFIED giữ nguyên. CI95 mô tả/chưa chỉnh multiplicity; seed floor theo cohort, chưa chọn cấu hình/WIN. Importance chờ 40 joint trước cutoff.
-Đủ score/chưa phân tích: J05. Gom batch OFAT/joint; continuation đủ union 40 → M1 → W2/W4 → R1 → paper.
-Hạn VN: M1 17/11 23:59; A 19/11 18:00; M2 19/11 23:59; R1 20/11 23:59. W5 collect-only, K1 đóng, F8 trống.
-Receipt: outputs/v25/provenance/active_checkpoint_20261116T182955Z.json. Không khoa học/tests trên Mac; giữ nguyên năm legacy files.
+# SC203 v25l — IN_PROGRESS, 17/11/2026 08:08 VN
+Đã kiểm STOP vắng; research-v5-panel tại d21078804a trước reconcile; draft PR #4 duy nhất.
+Đã kiểm dispatcher CPU 28295 duy nhất, đúng worktree, watch 48 giờ; không khởi động thêm, không hủy remote.
+Đã kiểm 71 exact refs qua API; kết quả terminal đã thu, kiểm SHA/kích thước; năm tệp legacy nguyên; đĩa 320.2 GB.
+Registry 49,928 hàng / 10 CSV; run IDs không trùng.
+Coverage từ checkpoint, CHƯA phải validation: E1: 40/40; E2: 32/40; E3: 40/40; E4: 40/40; E5: 40/40; E6: 40/40; E7: 34/40; E8: 40/40; E9: 40/40.
+Đã đóng gói aggregate full40, chờ commit để dispatcher gửi: E1, E3, E4, E5, E6, E8, E9. Không cộng AUC các shard.
+E2 đã được dispatcher gửi khi E1 nhả slot; không cần tuyến GPU ở bước 3.1(a).
+E2m full40: DSP đạt; ViSQOL Cv AUC 0.6181 thất bại; chưa adopted pair; W2 hiện diện = NA.
+W3 DONE: 192 nguồn, 96/96 miền, 6 nhóm × 32; 16 repeats, 2.960 values giống hệt.
+Phase A inference/runtime 62 × 64 xong; 28 cấu hình phân tích, 8/40 joint; cần gom OFAT/joint mới.
+Scoring {'COMPLETE': 64, 'PREPARED': 16, 'RUNNING': 8}. Giả định forecast aajayagh: 17/11 11:33 VN; lquangnhtt: 17/11 18:20 VN.
+Seed floor làm tròn bằng 0; mã nguồn bỏ random latent. Raw PQ/FAD còn sai khác cỡ 1e-8/1e-9; cần phân biệt WAV-file SHA và sample identity, không coi floor là noise estimate.
+R1 nháp 6/13 trang, chưa giao; bổ sung stereo và generator gap từ bằng chứng W3, giữ thứ tự mentor.
+M1 17/11 23:59; slip chỉ union còn chạy, hard cut 18/11 11:59; A 19/11 18:00; M2 19/11 23:59; R1 20/11 23:59 VN.
+Tiếp: aggregate các code đủ 40 → M1 freeze → W2/W4 → Phase A → R1 → paper. W5 collect-only; K1 đóng; F8 trống.
+Receipt: outputs/v25/provenance/reconcile_v25l_20261117.json. Không scientific compute/tests trên Mac.

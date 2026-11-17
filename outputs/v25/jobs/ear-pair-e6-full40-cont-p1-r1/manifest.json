@@ -1,6 +1,6 @@
 {
   "account": "mnhcutephoomaique",
-  "kernel_ref": "mnhcutephoomaique/sc203-v25-ear-pair-e6-full40-cont-p1-r1",
+  "kernel_ref": "mnhcutephoomaique/sc203-ear-pair-e6-full40-cont-p1-r1",
   "code_commit": "4f100761377dc684fde30d90caa69518541659ec",
   "inputs": [
     {
@@ -101,12 +101,63 @@
     "full40_checkpoint.py": "1983332e7267fb970d5b12a6f78e0d6e6d4e559c278ad5036b48f10eafd829e8"
   },
   "script_sha256": "996c4cb4a616844042f1616f31cb451402b4464449e6e898b7cc386381238044",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-cont-p1-r1/collected/ear-gate-tests.log",
+      "bytes": 103,
+      "sha256": "aba0d0555c3f634a2c9b6cb66f295d46c9aa7c558fae2c8e44bfb5163e288c30"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-cont-p1-r1/collected/ear-pair/RUN_REGISTRY.csv",
+      "bytes": 372643,
+      "sha256": "cb7b60481c7d5c5f3404e1398bbdb62eea7211329bbc893cb325a4a6522bf2eb"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-cont-p1-r1/collected/ear-pair/checkpoint.json",
+      "bytes": 186,
+      "sha256": "2dd49e13b3e4111ce4fd08524d3d56a8e733751f7a91f5c3a41bcbb2afd99a43"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-cont-p1-r1/collected/ear-pair/records.jsonl",
+      "bytes": 644443,
+      "sha256": "8a617e4125910f8cde1ba091b90bff78f27c1a44e1c91b2865f1a30f1cf5c33a"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-cont-p1-r1/collected/ear-pair/result.json",
+      "bytes": 1899,
+      "sha256": "8ffafdd0bd8ce5738cd064f3841179030699bc0928e56dae62caea9d206c0818"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-cont-p1-r1/collected/ear-pair/resume-audit.json",
+      "bytes": 1019,
+      "sha256": "c7993bb7b122f65f8ac596b1a697ae0f975f5df57af369dfdf32d454fd835fe7"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-cont-p1-r1/collected/ear-pair/retained-records.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-cont-p1-r1/collected/ear-pair/transport-fixtures.json",
+      "bytes": 723,
+      "sha256": "5d5ade37923ba8ff7866c894553e657091ba71f01963b31165a3110f03907614"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-cont-p1-r1/collected/ear-pair/validation.json",
+      "bytes": 13365,
+      "sha256": "4d7619309c8c1974203e38f89510c6dcc58201e77f016ac54e86d28db894e755"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-cont-p1-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-16T20:03:12.305699+00:00",
+  "end_utc": "2026-11-16T23:37:58.307963+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 3.5369486634391665,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -130,5 +181,57 @@
   "resume_origin": "ear-pair-e6-v2-tnpham1710-r1",
   "contract_sha256": "efa91aa0d577ec54d0e74e92fca70b1bba72fc993eb8b99d4e04efc1601599e1",
   "frozen_worker_sha256": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1",
-  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate"
+  "scientific_claim": "Continuation only; no adoption until a verified full40 aggregate",
+  "submission_commit": "d21078804a0ce57215ea34dddb16bb6a813c6f75",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T20:03:09.272533+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "mnhcutephoomaique/sc203-ear-pair-e3-full40-cont-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "mnhcutephoomaique/sc203-ear-pair-e4-full40-cont-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "mnhcutephoomaique/sc203-ear-pair-e9-full40-cont-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "mnhcutephoomaique/sc203-ear-pair-e9-full40-cont-p2-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-16T20:03:12.305688+00:00",
+    "kernel_ref": "mnhcutephoomaique/sc203-v25-ear-pair-e6-full40-cont-p1-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "mnhcutephoomaique",
+      "pages": 2,
+      "scoped_refs": 83,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145464850,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T23:37:50.239756+00:00",
+  "remote_log": {
+    "kernel_ref": "mnhcutephoomaique/sc203-ear-pair-e6-full40-cont-p1-r1",
+    "bytes": 2946,
+    "sha256": "9ed09c4db9fd30b83a17acff541332f2da1db839143b306ef04341706b3f9dc0",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

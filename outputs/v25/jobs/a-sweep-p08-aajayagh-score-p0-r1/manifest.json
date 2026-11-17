@@ -34,12 +34,43 @@
     "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
   },
   "script_sha256": "33d54c5890ee7abd672d29fac3a4ba97ebd937ec89659d70139adc4cc3f9b2cc",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-sweep-p08-aajayagh-score-p0-r1/collected/a-score/RUN_REGISTRY.csv",
+      "bytes": 107583,
+      "sha256": "61e879fb4228dca74d2225fe0b1ade4338f4015a0f926e15219befd1f240dfec"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p08-aajayagh-score-p0-r1/collected/a-score/per_item.jsonl",
+      "bytes": 1789101,
+      "sha256": "d9c36b7b92350eae1c88f52946d8164c8a378133bde67ddfa20cc1ebc189d522"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p08-aajayagh-score-p0-r1/collected/a-score/repeat_fixture.json",
+      "bytes": 290,
+      "sha256": "c0c99b6c7a27bf48f6419cc38bb190269f79e92e84c1ed7f89c00b1db698329d"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p08-aajayagh-score-p0-r1/collected/a-score/result.json",
+      "bytes": 552,
+      "sha256": "3bb9299d72766b86b01f0abb97bb0d387627aece9d00d11a7b9258963614b90e"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p08-aajayagh-score-p0-r1/collected/offline-bootstrap/result.json",
+      "bytes": 1251,
+      "sha256": "056fa6284e944378bb25bf829fa2ee82b306f9ae33b99f324da01b0bd52c0980"
+    },
+    {
+      "path": "outputs/v25/jobs/a-sweep-p08-aajayagh-score-p0-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-16T21:01:26.749557+00:00",
+  "end_utc": "2026-11-16T22:36:19.290288+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 1.525886810001389,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 10800,
   "attempt": 1,
@@ -49,5 +80,57 @@
     "a-score",
     "runtime-lock.json",
     "offline-bootstrap"
-  ]
+  ],
+  "submission_commit": "d21078804a0ce57215ea34dddb16bb6a813c6f75",
+  "capacity_before": {
+    "observed_utc": "2026-11-16T21:01:22.947244+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p07-aajayagh-score-p3-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p07-aajayagh-score-p4-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p07-aajayagh-score-p5-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v25-a-sweep-p07-aajayagh-score-p6-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-16T21:01:26.749544+00:00",
+    "kernel_ref": "aajayagh/sc203-v25-a-sweep-p08-aajayagh-score-p0-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 3,
+      "scoped_refs": 192,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145472573,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-16T22:36:13.723514+00:00",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v25-a-sweep-p08-aajayagh-score-p0-r1",
+    "bytes": 6421,
+    "sha256": "99509e77104fb5bbde9c87f3fefa7bcb65fb9b8d1e76da8c0e127281dd5136ab",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

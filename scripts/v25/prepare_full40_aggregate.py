@@ -51,7 +51,13 @@ def main():
                 if name!='ear_pair_worker.py':assert m['source_hashes'][name]==value
             from full40_resume_package import rewrite_worker
             assert part_bundle['files']['ear_pair_worker.py']==rewrite_worker(bundle['files']['ear_pair_worker.py'])
-            parts.append(dict(job=assignment['job'],source_ids=assignment['source_ids'],files=part_files,file_hashes=pins,
+            # Only these raw files are read by the frozen union. The complete
+            # output inventory remains hash-verified above and pinned below;
+            # duplicate shard registries/statistics need not be embedded again.
+            union_names={'records.jsonl','checkpoint.json','retained-records.jsonl',
+                         'world.jsonl','missing.jsonl','transport-fixtures.json'}
+            union_files={name:body for name,body in part_files.items() if name in union_names}
+            parts.append(dict(job=assignment['job'],source_ids=assignment['source_ids'],files=union_files,file_hashes=pins,
                 origin_job=args.origin,**{k:r[k] for k in ['contract_sha256','frozen_worker_sha256','official_split','status','n_pairs','retained_pairs','new_pairs']}))
             inputs.extend(dict(ref=str(part_folder/'collected/ear-pair'/name),sha256=value) for name,value in pins.items())
             inputs.append(dict(ref=str(part_folder/'run.py'),sha256=m['script_sha256']))
