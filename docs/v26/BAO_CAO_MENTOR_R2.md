@@ -49,13 +49,15 @@ Metric ngắn phải phản ánh giới hạn thật: ViSQOL dưới 3 s là NA;
 
 [MusicGen](https://arxiv.org/pdf/2306.05284v3) nêu khó khăn mô hình hóa chuỗi nhạc dài; [Noise2Music](https://arxiv.org/abs/2302.03917v2) mô tả sinh clips 30 s. [SyncDiffusion](https://proceedings.neurips.cc/paper_files/paper/2023/hash/9ee3a664ccfeabc0da16ac6f1f1cfe59-Abstract-Conference.html) xử lý panorama ảnh; chuyển ý tưởng đồng bộ vùng chồng lấn sang âm thanh là giả thuyết, chưa có bảo đảm về harmonic continuity. [Sculley et al.](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf), §5, cung cấp bối cảnh về rủi ro bảo trì của glue code và pipeline; không chứng minh novelty hoặc tỷ lệ lỗi của SC203.
 
-Antigravity đã gửi literature map và draft cùng các bản sửa; mỗi file nhập có ít nhất ba claim được kiểm độc lập. AGR09 đã được kiểm thêm chín claims; AGR10 đã sửa caller và phân biệt shortfall/clock, nhưng bibliography SyncDiffusion vẫn sai title/authors. Ba nguồn mẫu AGR10 đã tự mở; không coi bản sửa là xác nhận toàn bộ bibliography. Chỉ các facts đã tự kiểm được dùng. [Log kiểm chứng](AG_VERIFY_LOG.md) ghi rõ phạm vi abstract/trang/code đã mở; không nhận tuyên bố đã đọc 27 paper hoặc đã xác nhận toàn bộ draft.
+Antigravity đã gửi literature map và draft cùng các bản sửa; mỗi file nhập có ít nhất ba claim được kiểm độc lập. AGR09 đã được kiểm thêm chín claims; AGR10 đã sửa caller và phân biệt shortfall/clock, nhưng bibliography SyncDiffusion vẫn sai title/authors. AGR11 đã sửa SyncDiffusion và dòng stitch; ba nguồn mẫu đã kiểm, nhưng venue AYS vẫn sai (đúng ICML2024 theo trang tác giả). Không coi bản sửa là xác nhận toàn bộ bibliography. Chỉ các facts đã tự kiểm được dùng. [Log kiểm chứng](AG_VERIFY_LOG.md) ghi rõ phạm vi abstract/trang/code đã mở; không nhận tuyên bố đã đọc 27 paper hoặc đã xác nhận toàn bộ draft.
 
 # 5. Phase A cho trợ giảng
 
-Đã hoàn tất phân tích 62 cấu hình, trong đó đủ40 joint. Năm cấu hình cuối J26/J27/J29/J31/J35 COMPLETE; bảy file kết quả đã kiểm hash. Guard importance đã xác minh đúng2.560 identities (40 cấu hình×64 nguồn), tất cả scoring collected trước cutoff19/11 lúc18:00; lần collection cuối17/11 07:16:13 UTC. Gói fANOVA/PED-ANOVA full40 đã submit private version1 trên cementtttt; chưa có kết quả importance. Không chạy lại scoring hoặc summaries đã DONE.
+Đã hoàn tất phân tích 62 cấu hình, trong đó đủ40 joint. Năm cấu hình cuối J26/J27/J29/J31/J35 COMPLETE; bảy file kết quả đã kiểm hash. Guard importance đã xác minh đúng2.560 identities (40 cấu hình×64 nguồn), tất cả scoring collected trước cutoff19/11 lúc18:00; lần collection cuối17/11 07:16:13 UTC. Gói fANOVA/PED-ANOVA full40 đã COMPLETE trên cementtttt, chín file kiểm hash; cả sáu outcome vượt baseline mean39 theo MAE/MSE LOOCV đã khóa. Worker thống kê22,961s CPU. Không chạy lại scoring hoặc summaries đã DONE.
 
-Inference này là tất định: seed floor bằng 0 không phải ước lượng noise. Độ bất định cần báo là source-bootstrap CI, không thay bằng phương sai giữa seeds. Các so sánh nhiều cấu hình có phạm vi mô tả; không chọn phương pháp bằng official test hoặc panel192.
+Trong surrogate fANOVA, PQ có normalized importance prompt0,4946/guidance0,2853; ViSQOL prompt0,4121/guidance0,3932. Runtime nổi bật solver0,3206/steps0,2957 nhưng LOOCV R² chỉ0,2947. PED-ANOVA top25% cho thứ hạng khác; giữ cả hai, không suy nhân quả hoặc chọn cấu hình từ importance. [Bảng đủ và giới hạn](PHASE_A_IMPORTANCE.md).
+
+Cấu hình gốc dùng VAE mode là tất định: seed floor bằng 0 không phải ước lượng noise. Độ bất định cần báo là source-bootstrap CI, không thay bằng phương sai giữa seeds. Các so sánh nhiều cấu hình có phạm vi mô tả; không chọn phương pháp bằng official test hoặc panel192.
 
 \newpage
 
