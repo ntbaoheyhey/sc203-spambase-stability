@@ -191,3 +191,6 @@ Ngoài mẫu, V0 inference result thực có 8 source IDs và toàn bộ 14 coll
 
 ## AGR22 — kiểm trước khi dùng (2026-11-17T16:23:45.976638+00:00)
 Đã nhập SHA tại `outputs/v28/provenance/agr22_import.json`; chỉ có ba claims, chọn cả ba theo thứ tự seed 20261117: 1,3,2. Claim1 FAIL: không URL/log query nên không xác minh được “không tìm thấy”. Claim2 FAIL: không nguồn cho genomics, không liên quan quyết định. Claim3 PARTIAL: A2SB có thật; tự đọc paper v2 §3.6 và code commit02ddff01 cho thấy MultiDiffusion mỗi step, gần hơn các prior art ảnh. Không nhận khẳng định phân biệt cơ chế từ SELF_CHECK. AGR23 là vòng sửa duy nhất, không chặn thí nghiệm. Evidence tự kiểm: `outputs/v28/provenance/a2sb_prior_art.json`.
+
+## AGR23 — đóng sau vòng sửa 1/1
+Đã nhập `docs/v26/ag_import/20261117_v28_k7/AGR22_AUDIO_LATENT_CONSENSUS_CORRECTED.md`, SHA256 `f8feecdc2e8b7bc79261f91fbdb3080ef93c832092f50328d68e8a343b68d60c`. Mẫu SHA-rank seed20261117: 3, 4, 1. Cả ba FAIL về evidence: chỉ có tên GitHub/Stability-AI, ISCA Archive hoặc ArXiv chung, không URL, commit/version hay section để mở. Không nhận SELF_CHECK3/3 hoặc UNVERIFIED=N/A; không suy không tồn tại paper từ search không có log. Không nhận claim nào, không yêu cầu sửa tiếp. Facts A²SB Codex đã kiểm độc lập ở `learn/K7_PRIOR_ART_UPDATE.md` vẫn giữ nguyên. Receipt `outputs/v28/provenance/agr23_import_checked.json`.

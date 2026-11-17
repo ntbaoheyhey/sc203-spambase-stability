@@ -85,7 +85,7 @@ Gate V0 chỉ screen bằng raw whole points: clean pseudo-vocal cần headroom 
 
 # Phụ lục A. Taxonomy đóng gọn và giới hạn nhãn
 
-Đã kiểm: hiện có 0 cặp tai được adopted. M1 chưa frozen tại thời điểm bản nháp; helper chỉ được chạy sau 17/11 lúc 23:59 giờ Việt Nam. Sau freeze, W4 full chạy một lần, xuất bảng và appendix mô tả rồi dừng hướng taxonomy. Khi không có detector adopted, present=NA; NA không có nghĩa là không có lỗi.
+Đã kiểm: M1 đã chốt DONE WITH GAPS lúc 17/11/2026 23:59:22 giờ Việt Nam, không gia hạn. Không có cặp tai adopted ở vocal hoặc no-vocal; E1–E9/E2m đã có aggregate đầy đủ TRAIN40 nhưng không đạt điều kiện ghép hai tai. EINT chỉ pilot4, E10 chỉ fixtures và no-vocal chưa validate. [Receipt freeze bất biến](../../outputs/v25/provenance/m1_freeze.json). W4 full đã PREPARED để xuất phần mô tả cuối; khi chưa có detector adopted, present=NA, không có nghĩa là không có lỗi. Sau W4/export đóng hướng taxonomy, không thêm detector hoặc ngưỡng.
 
 **Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.** Nghiên cứu không thực hiện nghe bằng người.
 
@@ -93,4 +93,4 @@ Bảng taxonomy cuối chưa xuất; caption sẽ giữ nguyên câu cảnh báo
 
 # Phụ lục B. Phần còn thiếu trước giao R2
 
-K1+ scoring/analysis 64 nguồn và proxy; K6 oracle rồi deployable arms nếu có headroom; K2/K3/K5 verdict; K7 sau đủ diagnostics; V0 verdict rồi pilot chỉ khi GO; M1 freeze/W4 appendix; quyết định K, V hay K+V với giới hạn novelty và venue; PDF kiểm giới hạn 8 trang chính/14 tổng. K4 và Phase A đã hoàn tất trong phạm vi đã khóa. Bản R2 hiện tại được cập nhật từ kết quả đã thu, chưa phải dấu hoàn thành toàn bộ chương trình nghiên cứu.
+K1+ scoring/analysis 64 nguồn và proxy; K6 oracle rồi deployable arms nếu có headroom; K2/K3/K5 verdict; K7 sau đủ diagnostics; V0 verdict rồi pilot chỉ khi GO; W4/export appendix sau M1 đã chốt; quyết định K, V hay K+V với giới hạn novelty và venue; PDF kiểm giới hạn 8 trang chính/14 tổng. K4 và Phase A đã hoàn tất trong phạm vi đã khóa. Bản R2 hiện tại được cập nhật từ kết quả đã thu, chưa phải dấu hoàn thành toàn bộ chương trình nghiên cứu.

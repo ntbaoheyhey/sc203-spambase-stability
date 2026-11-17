@@ -1,3 +1,11 @@
+## 2026-11-17T17:01:01.517868+00:00 — M1 đã chốt DONE WITH GAPS
+Đã kiểm: frozen_utc=2026-11-17T16:59:22.404940+00:00; không gia hạn, không có adopted pair ở vocal/no-vocal.
+Nguồn: `outputs/v25/provenance/m1_freeze.json`; helper ghim chạy nguyên byte, không scientific computation.
+Đã kiểm: E1–E9/E2m aggregate TRAIN40 đầy đủ; EINT pilot4, E10 fixtures và no-vocal UNVALIDATED.
+Presence thiếu điều kiện giữ NA, không phải absent; không dùng E1 để gán robotic.
+W4 full đã PREPARED: `tietietie/sc203-v25-w4-full-r1`; commit trước dispatcher, rồi export/bổ sung appendix mô tả và đóng taxonomy.
+Giả định còn mở: K/V verdict chưa đủ; M1 chốt không chứng minh hoặc bác bỏ cơ chế K/V.
+
 ## 2026-11-17T16:34:56.768627+00:00 — tiếp tục v28, R2 khớp prior art mới
 Đã kiểm: live13 refs, hai K1+ GPU admission QUEUED và 11 RUNNING; không submit trùng.
 Đã kiểm: R2 PDF rebuilt, bốn trang chính/một phụ lục; source/PDF hashes ở r2_a2sb_build_verified.json.

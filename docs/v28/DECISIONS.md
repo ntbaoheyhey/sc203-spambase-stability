@@ -37,3 +37,5 @@ K7.md yêu cầu latent-overlap arm nhưng chưa có implementation. L_grid/W_gr
 
 ## 17/11 — Truyền whole embedding chính xác
 Đã kiểm metadata pilot: các giá trị không round-trip float32; ngay cả nén float64 toàn cohort dự kiến vượt giới hạn source 1MB. Chọn hai shard raw/aligned private cho từng owner để FAD vẫn tính paired cả hai alignment trong cùng draw. Không thay estimator/bootstrap/CI hoặc nội dung scorer. Fixture mới chỉ kiểm transport và hai entrypoint trên Kaggle; chưa chạy lúc ghi. Xem `docs/v26/prereg/EMBEDDING_TRANSPORT.md`.
+
+Đã kiểm tiếp: fixture Kaggle `sirvesta128/sc203-v26-k1plus-embedding-tests-r1` COMPLETE,6/6 PASS; ba output hashes PASS. Receipt `outputs/v28/provenance/embedding_transport_tests_verified.json`. Đây là kiểm transport, không FAD science; chưa tạo shard transport thật do scale scores còn thiếu.

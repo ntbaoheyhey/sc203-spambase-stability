@@ -1,5 +1,14 @@
 # Validation machine-listening — bảng hiện hành
 
+## M1 — đã chốt: DONE WITH GAPS
+Đã chốt lúc 17/11/2026 23:59:22 VN; không dùng gia hạn. E1–E9/E2m đều có aggregate 40/40 nguồn TRAIN có giọng hát.
+Không có cặp bộ phát hiện được nhận ở vocal hoặc no-vocal. E5 có tai ViSQOL đạt nhưng primary báo sai 18,5%; E7/E8/E9/E2m có primary đạt nhưng thiếu tai thứ hai đạt chuẩn.
+EINT chỉ pilot 4 nguồn, E10 chỉ fixtures, no-vocal chưa validate. Mọi presence thiếu điều kiện giữ NA, không phải absent; không cộng hoặc trung bình AUC theo shard.
+Các dòng ADOPTED trong bảng chi tiết bên dưới chỉ ghi tai riêng lẻ qua TRAIN gate; chúng không cho phép tạo nhãn khi chưa có cặp độc lập. Raw worker verdict và bảng JSON được giữ nguyên.
+Tiếp W4 mô tả theo quy tắc đã khóa, với không nhóm lỗi được xác nhận. Không thêm family/version/threshold hoặc thử tai mới.
+Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.
+Receipt bất biến: `outputs/v25/provenance/m1_freeze.json`.
+
 Cập nhật 2026-11-17T02:21:35.624041+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
 
 Ô “chưa có tổng hợp” nghĩa là chưa có thống kê validation đầy đủ đã kiểm hash; không phải số lượng raw records hoặc checkpoint đã thu. Kết quả continuation từng phần chưa đủ để xét adoption.

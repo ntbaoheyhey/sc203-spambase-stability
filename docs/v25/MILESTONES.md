@@ -4,9 +4,9 @@ Cập nhật 17/11/2026 10:06 VN — PAUSED_BY_USER. STOP đã đặt; dispatche
 | Mốc / gate | Hạn VN | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|---|
 | 4.0 đối chiếu | 17/11 | DONE | 79 exact refs; không API error, terminal đã thu; dispatcher 28295 duy nhất/đúng worktree; E2 COMPLETE |
-| M1 ears | 17/11 23:59 | ON TRACK | E1–E9/E2m full40 đủ; review sẵn sàng, chưa freeze; không pair và không cần gia hạn |
+| M1 ears | 17/11 23:59 | DONE WITH GAPS | Đã chốt 17/11/2026 23:59:22 VN; E1–E9/E2m 40/40, không adopted pair; không gia hạn; m1_freeze.json |
 | W3 full192 +16 repeats | 19/11 23:59 | DONE | aggregate r2 COMPLETE, 192 nguồn, 80 arm repeats / 2.960 values identical; pinned-reference FAD, hash và registry đã kiểm |
-| W2 presence + attribution | 19/11 23:59 | AT RISK | Chờ adopted pairs và ngưỡng TRAIN; không dùng test để fit |
+| W2 presence + attribution | 19/11 23:59 | ON TRACK | Gap đã chốt: không adopted pair, không đo presence; chờ W4/export ghi NA và lý do cho từng dòng |
 | M2 taxonomy | 19/11 23:59 | ON TRACK | Bản nháp mô tả sẵn; sau freeze W4/export NA; không có nhóm xác nhận nếu pair rỗng |
 | W5 TRAIN replication | Sau R1 | AT RISK | FOCUS: chỉ collect job đã chạy, không mở gói mới; 154/154 nguồn có domain |
 | A cutoff cho R1 | 19/11 18:00 | AT RISK | 32 configs/11 joint; acceptance 9/9 + J15 probe PASS; recovery16 logical attempt 3 đã đóng gói, dự báo 4,68 giờ |

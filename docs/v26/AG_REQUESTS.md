@@ -97,3 +97,5 @@ Output chính xác: `AGR22_AUDIO_LATENT_CONSENSUS_CORRECTED.md`; tối đa 3 cla
 ## AGR24 (P2) — ứng viên generality sau K WIN
 Câu hỏi duy nhất: trong Apollo, AudioSR và một model restoration mở tương đương, ứng viên nào có code/checkpoint được phép nghiên cứu và quy trình inference chunked có thể tái lập trên Kaggle T4?
 Output chính xác: `AGR24_GENERALITY_CANDIDATES.md`; tối đa 6 claims, mỗi claim có URL canonical, commit/model revision, licence code và weights tách riêng, phần thực mở, sample rate/context và bằng chứng compute nếu có. Đọc lại facts đã kiểm ở `docs/v27/LEARNING_v27.md` C4/C8; không crawl lại D1–D3. Đây là tìm nguồn và phạm vi, không kết luận có lỗi, không audit code quyết định hoặc chạy model. Codex tự đọc code và chỉ mở thí nghiệm sau ít nhất một K WIN; không cần đề xuất benchmark mới hoặc nghe audio. Nếu thiếu licence/measurement thì ghi UNVERIFIED. Một vòng sửa tối đa.
+
+AGR23 đã đóng sau vòng sửa duy nhất: ba claim lấy mẫu không có URL/version/section, không nhận claim nào; xem AG_VERIFY_LOG và receipt agr23_import_checked.json. Không sửa AGR22/23 thêm. AGR24 vẫn là request đang mở.
