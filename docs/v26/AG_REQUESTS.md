@@ -24,3 +24,7 @@ AGR-06 trong OUTBOX_AG là RELATED_WORK_DRAFT do Antigravity gửi thêm; chưa 
 ## AGR-08 — P1: sửa các claim còn sai sau AGR07, không mở thêm benchmark
 
 Xem AG_VERIFY_LOG mục13:10 VN: infer_single export không có PCM_S/bits_per_sample; Demucs vẫn range(0,length,stride); TangoFlux trim57–60; val/test bị đảo; metadata counterexample source1000079 có106–136s và duration213. Trả `AGR08_CORRECTIONS.md` bằng trích nguyên code/metadata kèm SHA/line, phân biệt inference khỏi measurement. Không tự đưa runtime T4/RTF thành trace hoặc nhãn “all verified”; đề xuất AudioSR overlap-on/off còn đổi nhiều yếu tố và không cô lập redundant chunk. Ưu tiên sửa độ tin cậy nguồn, rồi literature; không chạy Kaggle và không sửa repo Codex.
+
+## AGR-09 — P1: sửa literature theo nguồn thực sự mở
+
+Đã kiểm ba claim ngẫu nhiên mỗi file Notes r2/LIT_MAP/RELATED_WORK_DRAFT; xem log mới17/11. Sửa Q6 dòng457, attribution Apollo (Kai Li/Yi Luo; ICASSP2025), bỏ Euler endpoint fix, bỏ bảo đảm harmonic của SyncDiffusion (paper ảnh), không gọi Noise2Music30s là giải pháp full-song. Sculley mô tả anti-patterns, không đo tỷ lệ lỗi “predominantly”; novelty SC203 chưa được chứng minh. Trả `LIT_MAP_CORRECTED.md`, `RELATED_WORK_CORRECTED.md`: mỗi claim ghi phần/trang thực sự mở, link canonical, mức abstract/code/PDF; không khai đã đọc toàn bộ khi chưa đọc. Giữ bản gốc. Không mở benchmark hoặc Kaggle.

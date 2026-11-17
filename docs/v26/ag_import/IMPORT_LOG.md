@@ -14,3 +14,9 @@
 - 2026-11-17T06:03:34.846223+00:00 /Users/bao/Documents/ChatGPT/sc203-ag-v26/DATASET_FACTS_CORRECTED.md → docs/v26/ag_import/20261117/DATASET_FACTS_CORRECTED.md; SHA256 0f5801f95e7b7ab10c9673a2bd4f83b2fcc7850563ab26055e40372ecf944ced; byte-identical; verification pending.
 
 - 17/11/2026 AGR08: `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR08_CORRECTIONS.md` → `docs/v26/ag_import/20261117/AGR08_CORRECTIONS.md`, SHA256 `db93c0853c76280849f8dfbd14a6bd4fa8d2b4b4c9ae849db12e004a8ce74f84`; nguyên byte; verify trong `AG_VERIFY_LOG.md`.
+
+- 2026-11-17T07:04:26.661896+00:00 /Users/bao/Documents/ChatGPT/sc203-ag-v26/AG_LEARNING_NOTES_r2.md → docs/v26/ag_import/20261117/AG_LEARNING_NOTES_r2.md; SHA256 6a358a5fcc43ffc52321afdb172213a9879e1c648b56e3330232794afa841978; nguyên byte, verification pending.
+
+- 2026-11-17T07:04:26.662624+00:00 /Users/bao/Documents/ChatGPT/sc203-ag-v26/LIT_MAP.md → docs/v26/ag_import/20261117/LIT_MAP.md; SHA256 2ddbb114b2943246c202c4bb3cadea0b5e78e789df943b9fc060579584efdcfe; nguyên byte, verification pending.
+
+- 2026-11-17T07:04:26.662997+00:00 /Users/bao/Documents/ChatGPT/sc203-ag-v26/RELATED_WORK_DRAFT.md → docs/v26/ag_import/20261117/RELATED_WORK_DRAFT.md; SHA256 c567baf0f24fba3c030afc99e961e4103503d370ed04560a47ac417235bc754b; nguyên byte, verification pending.

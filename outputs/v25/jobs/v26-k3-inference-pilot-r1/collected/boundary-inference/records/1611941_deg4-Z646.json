@@ -1,0 +1,97 @@
+{
+  "config": {
+    "mode": "EXACT",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": true,
+    "stitch": "fix",
+    "save_chunks": false,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 1
+  },
+  "input_frames": 1323000,
+  "decoded_frames": [
+    1323008
+  ],
+  "stitched_frames": 1323000,
+  "output_frames": 1323000,
+  "common_frames": 1323000,
+  "starts": [
+    0
+  ],
+  "n_chunks": 1,
+  "gain_db": 0.0,
+  "timings": {
+    "load_s": 0.0,
+    "io_s": 0.0,
+    "vae_encode_s": 1.552985829000022,
+    "inference_s": 1.638194439999893,
+    "vae_decode_s": 1.9481312179999577,
+    "stitch_s": 0.05162516299992603
+  },
+  "trace": [
+    {
+      "stage": "encoded",
+      "shape": [
+        1,
+        64,
+        646
+      ],
+      "dtype": "torch.float32",
+      "samples": 646,
+      "rms": 1.117841362953186,
+      "peak": 5.089186668395996,
+      "clamp_hits": 15419,
+      "over_range": 15419,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1323008
+      ],
+      "dtype": "torch.float32",
+      "samples": 1323008,
+      "rms": 0.22107623517513275,
+      "peak": 1.1532392501831055,
+      "clamp_hits": 63,
+      "over_range": 63,
+      "nonfinite": 0
+    }
+  ],
+  "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+  "wall_s": 5.199603868000054,
+  "run_id": "20b45ab32e834b1cb5812a0b632eb74f",
+  "pad_trace": [
+    {
+      "input_frames": 1323008,
+      "latent_shape": [
+        1,
+        64,
+        646
+      ],
+      "padding": "zero"
+    }
+  ],
+  "padding": "zero",
+  "audio_ids_length": 646,
+  "original_audio_ids_restored": true,
+  "export_s": 0.050178242000015416,
+  "arm": "Z646",
+  "source_id": "1611941",
+  "selection_half": false,
+  "pipeline_s_including_export": 5.249782110000069
+}

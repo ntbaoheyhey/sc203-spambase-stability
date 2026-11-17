@@ -51,3 +51,21 @@ Cả ba bản vẫn có FAIL, chỉ dùng claims tự kiểm. Hai paired-test pr
 ## 17/11/2026 13:25 VN — AGR08 corrections
 
 Copy nguyên byte; receipt `outputs/v26/provenance/ag08_verified.json` chọn ba claim ngẫu nhiên bằng SHA trước khi lưu kết luận; đã đối chiếu thêm cả sáu mục. Export bỏ subtype (Item1) và TangoFlux trim57–60 (Item3) PASS. Counts/counterexample (Items4–5) khớp receipt đã tự kiểm; nhưng SHA c3fbba90 là receipt nguồn, không phải SHA tệp `ag_dataset_claim_check.json`. Demucs (Item2) vẫn FAIL: source thật cấp out theo length tại258, chia `sum_weight` tại299 và return tại301; không có hai dòng trim/return304–305 được trích. Không suy OLA bảo đảm không clicks. Item6 chỉ giới hạn phương pháp, chưa là kết quả runtime. File FAIL; chỉ dùng các code/metadata facts tự kiểm, không dùng nguyên văn hay tuyên bố hết sai.
+
+## 17/11/2026 — AGR05 r2, AGR04 literature và AGR06 draft
+
+Ba bản import nguyên byte, SHA/ba claim ngẫu nhiên đã khóa trong `outputs/v26/provenance/ag_literature_import.json` trước kiểm. Nguồn/code SHA, commit và phạm vi trang đã mở ở `ag_literature_checks.json`. Không nhận tuyên bố đã đọc27 paper hoặc “all verified” trong OUTBOX.
+
+| File / claim | Kiểm độc lập | Verdict / giới hạn sử dụng |
+|---|---|---|
+| Notes r2 / Q5 | `U/infer_single.py:163–170`; `U/inference_fullsong.py:255–280`: đúng clamp trước carry ở entrypoint đầu; entrypoint sau không clamp tường minh. | PASS code; FAIL phần suy “distort latents” như kết quả đã đo. Chất lượng và over-range thuộc K2, chưa scored. |
+| Notes r2 / Q6 | `U/official_model.py:452–453` comment Gaussian; :457 là txt_ids, :467 là `latents.to(device)`; input latents là tham số :356. | FAIL dòng457/đoạn code gán deg_audio bị tạo sai. Chỉ dùng các dòng thật và seed-floor receipt đã có. |
+| Notes r2 / Q2 | Stable Audio config :13/24 có strides; :34 ratio2048; SonicMaster config :29/30 có645/30. Config copy khớp Git object. | PASS config. Output length thực dựa trace K1/K1+, không coi phép chia floor đơn thuần là kiểm runtime của mọi convolution. |
+| LIT_MAP / Apollo | [arXiv v2](https://arxiv.org/abs/2409.08514v2): Kai Li và Yi Luo, ICASSP2025; code ghim `Apollo/inference.py:118–124` dừng khi đã phủ tín hiệu. | FAIL “Lee et al.2024” như attribution venue; PASS cơ chế code đã tự kiểm. Comment padding không thay thực nghiệm paper. |
+| LIT_MAP / Resemble Enhance | Source ghim `ResembleEnhance/resemble_enhance/inference.py:35–74,94–99`: FFT correlation trên log1p mel rồi dịch vị trí ghép theo offset. | PASS cơ chế lag; không gọi đây là waveform phase alignment chính xác hoặc bảo đảm hết artifact. |
+| LIT_MAP / MUSHRA | [ITU BS.1534-3](https://www.itu.int/rec/R-REC-BS.1534-3-201510-I/en), PDF §5.1/5.3: phiên bản2015, reference/anchors ẩn, double blind. | PASS. Chỉ bối cảnh tài liệu; SC203 không thực hiện human listening. |
+| Related draft / claim8 | [MusicGen](https://arxiv.org/pdf/2306.05284v3) p1 nói khó khăn modeling long-range; [Noise2Music](https://arxiv.org/abs/2302.03917v2) abstract nói clips30s. | FAIL độ rộng câu chung về restoration vượt training length. Chỉ dùng các phát biểu hẹp của từng nguồn. |
+| Related draft / claim32 | [Sculley et al.](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf) §5 pp4–5 mô tả glue code/pipeline jungles và chi phí bảo trì. | PASS hai anti-patterns; FAIL “predominantly” như thống kê tỷ lệ lỗi. Không suy loss/core model hiếm khi có lỗi. |
+| Related draft / claim35 | Hai citations SonicMaster/Sculley không cung cấp khảo sát đủ để chứng minh giao điểm “crucial, underexplored”. | FAIL novelty claim; giữ như câu hỏi nghiên cứu, bỏ kết luận novelty khỏi R2. |
+
+Kiểm bổ sung: [SyncDiffusion](https://proceedings.neurips.cc/paper_files/paper/2023/hash/9ee3a664ccfeabc0da16ac6f1f1cfe59-Abstract-Conference.html) nghiên cứu panorama ảnh; câu “guaranteeing coherent harmonic continuity” FAIL về modality và bảo đảm. LIT_MAP vẫn đề xuất sửa endpoint Euler đã bị bác trong log trước: N updates với dt=1/N đi hết khoảng, không cần thêm update tại0. Cả ba file có FAIL nên chỉ các facts tự kiểm được đưa vào related work; không chép nguyên draft.

@@ -33,10 +33,10 @@ Metadata ghim có23500 nguồn TRAIN, mỗi nguồn chỉ một interval30s. Vì
 
 | Mục | Câu hỏi | Trạng thái đã kiểm |
 |---|---|---|
-| Microscope vị trí | Lỗi tập trung ở biên clip hoặc chu kỳ2048 samples? | Đã khóa TRAIN16; fixtures Kaggle6/6 PASS; scorer chưa chạy |
-| SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Learn/prereg đã viết; chờ T6 và cohort |
-| Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Code train/infer đã kiểm; chưa chạy oracle |
-| Clamp và decode length | Over-range/carry và shortfall2040 samples có ảnh hưởng đo được? | Có cơ chế code; chưa có paired verdict mới |
+| Microscope vị trí | Lỗi tập trung ở biên clip hoặc chu kỳ2048 samples? | TRAIN16; fixtures Kaggle6/6 PASS; bốn scorer đang chạy |
+| SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Cohort64 khóa; inference pilot16 và proxy16 COMPLETE,53/21 metadata hashes PASS; đang chấm |
+| Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle pilot16/64 arms COMPLETE,87 hashes và hai identity checks PASS; đang chấm, chưa input/self-ref |
+| Clamp và decode length | Over-range/carry và shortfall2040 samples có ảnh hưởng đo được? | Cohorts riêng64 đã khóa; fixtures7/7 PASS; K2/K3 inference COMPLETE16; identity PASS, K3 shape646 PASS; chưa verdict |
 | Mismatches khác/stitching | Prompt, schedules, padding, carry có fix rẻ nào? | Chỉ tiếp nhận claims AG đã tự kiểm; chưa mở test từ comment Euler sai |
 
 Metric ngắn phải phản ánh giới hạn thật: ViSQOL dưới3s là NA; block2048 samples không đủ7 time bins cho Mel-SSIM ghim. PQ/CLAP trên đoạn1s là exploratory với padding/masking của evaluator; điểm dùng context10s không được gọi là điểm native1s. CI theo vị trí chưa hiệu chỉnh đa kiểm định, chỉ tạo ứng viên cho cohort xác nhận độc lập.
@@ -45,11 +45,15 @@ Metric ngắn phải phản ánh giới hạn thật: ViSQOL dưới3s là NA; b
 
 [Stable Audio Open](https://arxiv.org/abs/2407.14358) cung cấp bối cảnh mô hình mở cho stereo44,1kHz; hiện mới xác minh abstract, không nhận câu trích kiến trúc chưa tự kiểm. [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598) giải thích việc phối hợp nhánh conditional/unconditional; điều đó không chứng minh guidance cao hơn sẽ cải thiện restoration. [MultiDiffusion](https://arxiv.org/abs/2302.08113) đề xuất gắn nhiều quá trình diffusion bằng ràng buộc chung cho ảnh; áp dụng sang audio mới là giả thuyết K7.
 
-Antigravity đã gửi literature map, nhưng số lượng paper tự nhận đã đọc chưa được nhận là bằng chứng của R2. Mỗi tài liệu chỉ được sử dụng sau import/hash và kiểm ít nhất ba claims; file có FAIL chỉ được dùng ở phần đã kiểm độc lập. Related work cuối sẽ mở rộng phần này bằng nguồn đã xác minh, không chép nguyên draft chưa kiểm.
+[Apollo](https://arxiv.org/abs/2409.08514v2), của Kai Li và Yi Luo (ICASSP2025), nghiên cứu phục hồi audio; implementation ghim dừng chia chunk khi đã phủ tín hiệu. Đây là đối chiếu logic hữu ích, chưa phải replication thực nghiệm SC203 trên Apollo. [Resemble Enhance](https://github.com/resemble-ai/resemble-enhance/blob/8e978149bfe8abab3eb77d965d579a111afdb0ff/resemble_enhance/inference.py#L39) ước lượng offset bằng correlation trên log-mel và dịch vị trí ghép. Cơ chế này khác phép đo lag waveform dùng trong SC203; chưa có kết quả so sánh hai cách.
+
+[MusicGen](https://arxiv.org/pdf/2306.05284v3) nêu khó khăn mô hình hóa chuỗi nhạc dài; [Noise2Music](https://arxiv.org/abs/2302.03917v2) mô tả sinh clips30s. [SyncDiffusion](https://proceedings.neurips.cc/paper_files/paper/2023/hash/9ee3a664ccfeabc0da16ac6f1f1cfe59-Abstract-Conference.html) xử lý panorama ảnh; chuyển ý tưởng đồng bộ vùng chồng lấn sang âm thanh là giả thuyết, chưa có bảo đảm về harmonic continuity. [Sculley et al.](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf), §5, cung cấp bối cảnh về rủi ro bảo trì của glue code và pipeline; không chứng minh novelty hoặc tỷ lệ lỗi của SC203.
+
+Antigravity đã gửi literature map và draft; chín claim ngẫu nhiên trên ba file đã được kiểm độc lập. Cả ba file còn FAIL nên chỉ các facts đã tự kiểm được dùng. [Log kiểm chứng](AG_VERIFY_LOG.md) ghi rõ phạm vi abstract/trang/code đã mở; không nhận tuyên bố đã đọc27 paper.
 
 # 5. Phase A cho trợ giảng
 
-Đã hoàn tất phân tích48 cấu hình, trong đó27 cấu hình joint; recovery16 đã đủ16/16 cấu hình yêu cầu với18 metadata hashes đúng. Batch9 tiếp theo đang chạy. Chưa đủ40/40 joint nên chưa đưa ra importance cuối. Chỉ chạy fANOVA/PED-ANOVA nếu đủ40 joint scoring trước19/11 lúc18:00; nếu không, báo mô tả và “importance pending”.
+Đã hoàn tất phân tích57 cấu hình, trong đó35 cấu hình joint; recovery16 đã đủ16/16 và batch9 đã đủ chín cấu hình yêu cầu,11 metadata hashes PASS. 40/40 joint đã score đủ trước cutoff; gói phân tích J26/J27/J29/J31/J35 đã chuẩn bị. Chưa đủ40/40 joint nên chưa đưa ra importance cuối. Chỉ chạy fANOVA/PED-ANOVA nếu đủ40 joint scoring trước19/11 lúc18:00; nếu không, báo mô tả và “importance pending”.
 
 Inference này là tất định: seed floor bằng0 không phải ước lượng noise. Độ bất định cần báo là source-bootstrap CI, không thay bằng phương sai giữa seeds. Các so sánh nhiều cấu hình có phạm vi mô tả; không chọn phương pháp bằng official test hoặc panel192.
 
