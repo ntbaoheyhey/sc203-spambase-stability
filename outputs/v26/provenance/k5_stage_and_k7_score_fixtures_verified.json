@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-17T08:43:01.965425+00:00",
+  "proof": [
+    {
+      "job": "v26-k5-stage-pilot-r1",
+      "kernel_ref": "lquangnhtt/sc203-v26-k5-stage-pilot-r1",
+      "hashes_pass": 3,
+      "result_sha256": "e02ede05d822f17179ec8e23b48d368e127f0b6efa45a27389c468729f8ce5a1",
+      "result": {
+        "status": "COMPLETE_FRESH_TRAIN_STAGING",
+        "item": "k5",
+        "phase": "pilot",
+        "n_items": 16,
+        "n_sources": 16,
+        "cohort_sha256": "3ab53eb5acc7db2cec15fc58981c0a1376e9b8a9626bf95293c0a9bb05128de4",
+        "wall_s": 77.97884730100003,
+        "gpu_h": 0,
+        "transferred_bytes": 40302175,
+        "metric_calls": 0,
+        "model_calls": 0
+      }
+    },
+    {
+      "job": "v26-k7-score-tests-r1",
+      "kernel_ref": "sirvesta128/sc203-v26-k7-score-tests-r1",
+      "hashes_pass": 3,
+      "result_sha256": "dbdd7ba58841c68183a3a3b7be41ba8caefc16224d20e54679c94a8acd01904d",
+      "result": {
+        "status": "COMPLETE_K7_SCORE_FIXTURES",
+        "all_pass": true,
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "wall_s": 0.21999676800004409,
+        "gpu_h": 0
+      }
+    }
+  ]
+}

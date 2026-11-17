@@ -1,0 +1,76 @@
+{
+  "account": "lquangnhtt",
+  "kernel_ref": "lquangnhtt/sc203-v26-k5-inference-pilot-r1",
+  "code_commit": "ab040f381bd27a37f295c079b779041fccd6284f",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k5_train64.json",
+      "sha256": "3ab53eb5acc7db2cec15fc58981c0a1376e9b8a9626bf95293c0a9bb05128de4"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-stage-pilot-r1/collected/fresh-stage/result.json",
+      "sha256": "e02ede05d822f17179ec8e23b48d368e127f0b6efa45a27389c468729f8ce5a1"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k5-tests-r1/collected/schedule-tests/result.json",
+      "sha256": "c008cf1f16f98aa9d3183bc434ba539b5e155af206ca41b2e84edda4add4c1e8"
+    },
+    {
+      "ref": "outputs/v25/jobs/k0-stage-lquangnhtt-r1/collected/k0-stage/result.json",
+      "sha256": "3e1c83a243629376639aa814aca6f0e896cd0855a9c02ec48cf60520b3bb4edb"
+    },
+    {
+      "ref": "docs/v26/prereg/K5.md",
+      "sha256": "af80910a464be233ec04c1ef5b2cdee337df34687b770f04c84f7c4a791ef709"
+    }
+  ],
+  "source_hashes": {
+    "model.py": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "utils.py": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac",
+    "configs/tangoflux_config.yaml": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "scheduled_flow_source.txt": "89b27b72fabadad57a695824d733393ea1b4de478e060831d860f7dd1045d792",
+    "scheduled_flow.diff": "39fdd2cd9e0f481f022e4d87560f46646a3c1c83daf94c8e82175b671c592af3",
+    "core.py": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1",
+    "schedule_adapter.py": "5bb9e59a9e9a15278467a9727fa4b30ffc78d26f6ff4c5baba483284035b2834",
+    "schedule_inference_worker.py": "c54a486d821758ca70e7a16e04e4d53b6886d5025122bb5996ea541544cf360d"
+  },
+  "script_sha256": "8dafc06cd47e03aa988232f738d38eb3e887ce75a024da5a65cc9005d00943de",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "PREPARED",
+  "failure_cause": null,
+  "timeout_s": 3600,
+  "attempt": 1,
+  "created_utc": "2026-11-17T08:37:24.871072+00:00",
+  "result_path": "schedule-inference/result.json",
+  "collect_roots": [
+    "schedule-inference",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "1890544",
+    "1300045",
+    "1572390",
+    "1487805",
+    "1179374",
+    "1559026",
+    "1536609",
+    "1781523",
+    "1243465",
+    "662221",
+    "1318399",
+    "1417325",
+    "1463898",
+    "1893024",
+    "1327553",
+    "1726400"
+  ],
+  "phase": "pilot",
+  "runtime_assets_only": true
+}
