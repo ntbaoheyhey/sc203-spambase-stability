@@ -1,6 +1,6 @@
 # Phase A — tiến độ và số mô tả đã kiểm
 
-Cập nhật 2026-11-17T02:23:31.177157+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 28 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 8/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
+Cập nhật 2026-11-17T02:38:23.929741+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 32 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 11/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
 
 ## Hợp đồng giữ nguyên
 62 cấu hình × 64 nguồn official TRAIN, tách biệt theo nguồn; 22 cấu hình OFAT gồm O00 và 40 cấu hình joint. Matrix SHA `ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb`. EXACT FP32 là reference; pinned CPU FP32 evaluator, T8 NOT ADOPTED. Audio suy luận và chấm điểm chỉ ở hai tài khoản đã có dữ liệu Phase A. Metadata phân tích được chép riêng tư sang tài khoản còn chỗ chạy CPU; không thử lại staging audio trên sáu tài khoản đã loại.
@@ -16,9 +16,12 @@ CI 95% dùng bootstrap theo cặp nguồn: 10.000 lần cho scalar và 2.000 l�
 |---|---|---|---|---|
 | J01 | 7.782967 [7.639159; 7.908107] | 3.855577 [3.802520; 3.906078] | 0.459680 [0.436750; 0.531253] | `outputs/v25/jobs/a-analysis-j01-r1/collected/a-analysis/J01.json` |
 | J02 | 7.319499 [7.127248; 7.497056] | 3.341838 [3.178941; 3.495433] | 0.497209 [0.488492; 0.606592] | `outputs/v25/jobs/a-analysis-p03-r1/collected/a-analysis/J02.json` |
+| J06 | 7.804675 [7.670529; 7.924993] | 3.844165 [3.773325; 3.908574] | 0.464004 [0.450157; 0.542278] | `outputs/v25/jobs/a-analysis-mixed-next4-r1/collected/a-analysis/J06.json` |
 | J09 | 7.642003 [7.481648; 7.786124] | 3.699097 [3.621915; 3.770573] | 0.458272 [0.443518; 0.533821] | `outputs/v25/jobs/a-analysis-j09-r1/collected/a-analysis/J09.json` |
 | J11 | 7.742543 [7.598825; 7.870500] | 3.818108 [3.759295; 3.874654] | 0.455572 [0.437244; 0.526083] | `outputs/v25/jobs/a-analysis-p03-r1/collected/a-analysis/J11.json` |
+| J13 | 7.796591 [7.655491; 7.918580] | 3.818252 [3.762164; 3.871514] | 0.470690 [0.448612; 0.543809] | `outputs/v25/jobs/a-analysis-mixed-next4-r1/collected/a-analysis/J13.json` |
 | J16 | 7.668086 [7.505165; 7.812609] | 3.724094 [3.647005; 3.793922] | 0.341769 [0.337327; 0.401130] | `outputs/v25/jobs/a-analysis-p00-p05-r1/collected/a-analysis/J16.json` |
+| J19 | 7.595108 [7.395231; 7.771929] | 3.590233 [3.451822; 3.712480] | 0.378148 [0.372785; 0.450860] | `outputs/v25/jobs/a-analysis-mixed-next4-r1/collected/a-analysis/J19.json` |
 | J20 | 7.803550 [7.661156; 7.925816] | 3.823313 [3.769787; 3.874666] | 0.322546 [0.314338; 0.379132] | `outputs/v25/jobs/a-analysis-p00-p05-r1/collected/a-analysis/J20.json` |
 | J34 | 7.823059 [7.683580; 7.945847] | 3.817310 [3.755316; 3.877267] | 0.476407 [0.461466; 0.551254] | `outputs/v25/jobs/a-analysis-o00-j34-r1/collected/a-analysis/J34.json` |
 | J39 | 7.664775 [7.501776; 7.815513] | 3.692312 [3.586943; 3.786586] | 0.468383 [0.457810; 0.547664] | `outputs/v25/jobs/a-analysis-p00-p05-r1/collected/a-analysis/J39.json` |
@@ -27,6 +30,7 @@ CI 95% dùng bootstrap theo cặp nguồn: 10.000 lần cho scalar và 2.000 l�
 | O02 | 7.866441 [7.728659; 7.984215] | 3.918314 [3.858783; 3.973377] | 0.318737 [0.310358; 0.372933] | `outputs/v25/jobs/a-ofat-ofat-first7-r1/collected/a-ofat/O02.json` |
 | O03 | 7.865366 [7.726964; 7.984088] | 3.919034 [3.859637; 3.974040] | 0.318024 [0.309759; 0.371253] | `outputs/v25/jobs/a-ofat-ofat-first7-r1/collected/a-ofat/O03.json` |
 | O04 | 7.864620 [7.725235; 7.984009] | 3.918138 [3.858639; 3.973115] | 0.317225 [0.308775; 0.370858] | `outputs/v25/jobs/a-ofat-ofat-first7-r1/collected/a-ofat/O04.json` |
+| O05 | 7.864171 [7.724173; 7.983586] | 3.919027 [3.859761; 3.973974] | 0.315897 [0.307621; 0.369088] | `outputs/v25/jobs/a-analysis-mixed-next4-r1/collected/a-analysis/O05.json` |
 | O06 | 7.749032 [7.579427; 7.898988] | 3.812861 [3.715719; 3.897558] | 0.331870 [0.326149; 0.390638] | `outputs/v25/jobs/a-ofat-ofat-first7-r1/collected/a-ofat/O06.json` |
 | O07 | 7.595207 [7.394711; 7.772926] | 3.613208 [3.486815; 3.724951] | 0.374759 [0.370153; 0.445121] | `outputs/v25/jobs/a-ofat-ofat-first7-r1/collected/a-ofat/O07.json` |
 | O08 | 7.235660 [6.997540; 7.459196] | 3.220972 [3.054084; 3.376817] | 0.494229 [0.483357; 0.606968] | `outputs/v25/jobs/a-ofat-ofat-first7-r1/collected/a-ofat/O08.json` |
@@ -44,8 +48,8 @@ CI 95% dùng bootstrap theo cặp nguồn: 10.000 lần cho scalar và 2.000 l�
 | O21 | 7.806747 [7.669950; 7.927935] | 3.849669 [3.780285; 3.913024] | 0.358080 [0.353290; 0.419906] | `outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/O21.json` |
 
 ## Cổng phân tích còn thiếu
-- O00 đủ 64 nguồn trong phân tích: có; OFAT còn thiếu. Seed 0–4: đủ 5 × 64 nguồn, đã phân tích.
-- fANOVA/PED-ANOVA đang chờ, n joint = 8/40. Không fit importance từ phần joint chưa đủ.
+- O00 đủ 64 nguồn trong phân tích: có; OFAT còn thiếu: O19. Seed 0–4: đủ 5 × 64 nguồn, đã phân tích.
+- fANOVA/PED-ANOVA đang chờ, n joint = 11/40. Không fit importance từ phần joint chưa đủ.
 - Runtime từng cấu hình là một outcome; coverage và bảng thời gian đã kiểm nằm bên dưới. Không suy thông lượng phiên từ độ trễ từng item.
 - Các nhánh cần detector giữ INCONCLUSIVE khi tai chưa qua kiểm chứng. Verdict đã có từ các batch nằm bên dưới; không dùng TEST hoặc panel 192 để fit.
 
@@ -113,6 +117,7 @@ Chỉ chép paired contrasts và diễn giải đã tính trên Kaggle; không t
 | O02: steps=25 | -0.002808 [-0.009587; 0.002248] | 0.001406 [-0.000656; 0.003603] | -0.002145 [-0.005181; 0.000315] |
 | O03: steps=50 | -0.003882 [-0.013000; 0.002943] | 0.002126 [-0.000431; 0.004843] | -0.002859 [-0.006569; -0.000203] |
 | O04: steps=100 | -0.004628 [-0.014830; 0.002901] | 0.001231 [-0.001651; 0.004263] | -0.003658 [-0.007628; -0.000681] |
+| O05: solver=rk4 | -0.005077 [-0.015918; 0.002753] | 0.002119 [-0.001364; 0.005868] | -0.004986 [-0.009860; -0.000949] |
 | O06: guidance=2 | -0.120217 [-0.221041; -0.045267] | -0.104046 [-0.177314; -0.048480] | 0.010987 [0.001148; 0.030722] |
 | O07: guidance=3 | -0.274042 [-0.423145; -0.159758] | -0.303700 [-0.413113; -0.209339] | 0.053876 [0.033477; 0.098688] |
 | O08: guidance=4.5 | -0.633589 [-0.830018; -0.453620] | -0.695936 [-0.852707; -0.549127] | 0.173346 [0.139025; 0.266071] |
@@ -131,6 +136,7 @@ Chỉ chép paired contrasts và diễn giải đã tính trên Kaggle; không t
 | O02 | 0.000220 [-0.000082; 0.000556] | -0.003296 [-0.009861; 0.003583] | ssim: CI chứa 0; kl_x1000: CI chứa 0; pq: CI chứa 0; visqol: CI chứa 0; fad: CI chứa 0 |
 | O03 | 0.000214 [-0.000176; 0.000640] | -0.004152 [-0.013000; 0.005354] | ssim: CI chứa 0; kl_x1000: CI chứa 0; pq: CI chứa 0; visqol: CI chứa 0; fad: CI không chứa 0; không suy seed noise |
 | O04 | 0.000118 [-0.000329; 0.000597] | -0.002878 [-0.013280; 0.008840] | ssim: CI chứa 0; kl_x1000: CI chứa 0; pq: CI chứa 0; visqol: CI chứa 0; fad: CI không chứa 0; không suy seed noise |
+| O05 | 0.000189 [-0.000322; 0.000747] | -0.003799 [-0.015194; 0.009006] |  |
 | O06 | -0.016557 [-0.027133; -0.008902] | 0.312883 [0.158779; 0.544228] | ssim: CI không chứa 0; không suy seed noise; kl_x1000: CI không chứa 0; không suy seed noise; pq: CI không chứa 0; không suy seed noise; visqol: CI không chứa 0; không suy seed noise; fad: CI không chứa 0; không suy seed noise |
 | O07 | -0.046955 [-0.064335; -0.032706] | 1.449232 [0.892531; 2.145408] | ssim: CI không chứa 0; không suy seed noise; kl_x1000: CI không chứa 0; không suy seed noise; pq: CI không chứa 0; không suy seed noise; visqol: CI không chứa 0; không suy seed noise; fad: CI không chứa 0; không suy seed noise |
 | O08 | -0.113599 [-0.138551; -0.090584] | 5.637383 [3.842997; 7.946675] | ssim: CI không chứa 0; không suy seed noise; kl_x1000: CI không chứa 0; không suy seed noise; pq: CI không chứa 0; không suy seed noise; visqol: CI không chứa 0; không suy seed noise; fad: CI không chứa 0; không suy seed noise |

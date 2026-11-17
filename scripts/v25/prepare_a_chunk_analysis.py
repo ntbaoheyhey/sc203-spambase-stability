@@ -30,13 +30,21 @@ def main():
     parser.add_argument('--score-job', action='append', required=True)
     parser.add_argument('--metadata-receipt')
     parser.add_argument('--ofat',action='store_true')
+    parser.add_argument('--stats-tests-job',default='a-stats-tests-r1')
+    parser.add_argument('--fad-engine',choices=['thin_svd','pinned_reference'],default='thin_svd')
+    parser.add_argument('--config',action='append')
+    parser.add_argument('--timeout-s',type=int,default=3600)
     args = parser.parse_args()
     assert re.fullmatch('[a-z0-9-]+', args.label)
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
-    proof, test_manifest, tested = verified('a-stats-tests-r1', 'a-stats-tests/result.json')
-    assert tested['all_pass'] and tested['tests'] == 6
+    assert 0<args.timeout_s<=43200
+    assert not args.ofat or (args.fad_engine=='thin_svd' and args.config is None)
+    proof, test_manifest, tested = verified(args.stats_tests_job, 'a-stats-tests/result.json')
+    assert tested['all_pass'] and tested['tests'] >= 6
+    if args.fad_engine=='pinned_reference':
+        assert tested['tests']>=9 and tested['actual_train_reference_probe']['passed']
     assert test_manifest['source_hashes']['a_chunk_stats.py'] == sha('scripts/v25/a_chunk_stats.py')
-    old = unpack(Path('outputs/v25/jobs/a-stats-tests-r1/run.py'))
+    old = unpack(Path('outputs/v25/jobs')/args.stats_tests_job/'run.py')
     files = {n: old['files'][n] for n in ['a_chunk_stats.py', 'pinned_fad.py', 'method_v25i_stats.py', 'runlog.py']}
     files['a_chunk_analysis_worker.py'] = Path('scripts/v25/a_chunk_analysis_worker.py').read_text()
     files['a_score_identity.py'] = Path('scripts/v25/a_score_identity.py').read_text()
@@ -112,6 +120,13 @@ def main():
         cohort_sha256=sha(cohort), matrix_sha256=sha(matrix), score_pins=pins,
         binding='5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690',
         source_hashes={n: hashlib.sha256(s.encode()).hexdigest() for n, s in files.items()})
+    spec['fad_engine']=args.fad_engine
+    if args.config:
+        assert len(args.config)==len(set(args.config))
+        expected={r['id'] for r in spec['cohort']['rows']}
+        for cid in args.config:
+            assert {item for config,item in entries if config==cid}==expected
+        spec['analysis_configs']=sorted(args.config)
     blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files, spec=spec)).encode(), 9)).decode()
     code = '''import base64,json,sys,zlib
 from pathlib import Path
@@ -133,8 +148,10 @@ if __name__=='__main__':
     manifest = dict(account=account, kernel_ref=ref, code_commit=spec['code_commit'],
         inputs=inputs, source_hashes=spec['source_hashes'], script_sha256=sha(folder / 'run.py'),
         outputs=[], start_utc=None, end_utc=None, gpu_hours=0, cpu_hours=0, status='PREPARED',
-        failure_cause=None, timeout_s=3600, attempt=1, created_utc=datetime.now(timezone.utc).isoformat(),
+        failure_cause=None, timeout_s=args.timeout_s, attempt=1, created_utc=datetime.now(timezone.utc).isoformat(),
         result_path=('a-ofat' if args.ofat else 'a-analysis')+'/result.json', collect_roots=['a-ofat' if args.ofat else 'a-analysis'])
+    manifest['fad_engine']=args.fad_engine
+    if args.config:manifest['required_configs']=sorted(args.config)
     for name, value in [('manifest.json', manifest), ('kernel-metadata.json', meta)]:
         (folder / name).write_text(json.dumps(value, indent=2) + '\n')
     print(job, len(entries), 'scored outputs; no local scientific calls')

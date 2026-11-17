@@ -336,3 +336,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 - 17/11/2026 09:13 VN — phiên tiếp tục v25l: 75 exact refs trực tiếp, không lỗi API/terminal chờ thu; dispatcher 28295 duy nhất; toàn bộ E1–E9 coverage 40/40. E2 đã thông; gói aggregate E2/E7 và bốn retry giữ nguyên gate. Receipt resume_v25l_live_20261117T0210Z.json.
 
 - 17/11/2026 09:33 VN — thay đổi thực: chín aggregate E1–E9 full40 và hai audit report COMPLETE; không pair; m1_review_complete.json chưa frozen. Seed bytes/stereo đã kiểm; sửa route joint và mở batch O05/3 joint, không inference/scoring audio lại.
+
+- 17/11/2026 09:47 VN — mixed-next4 COMPLETE, đúng O05/J06/J13/J19; 32 configs/11 joint. Joint-next16 ERROR parity sau sáu summary, giữ evidence; acceptance pinned reference đóng gói trước logical attempt 3.

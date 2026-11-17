@@ -44,20 +44,26 @@ def main(spec):
     from threadpoolctl import threadpool_limits
     start = time.monotonic(); out = Path('a-analysis'); out.mkdir()
     complete, incomplete = load_complete(spec)
+    requested=spec.get('analysis_configs',sorted(complete))
+    assert requested and len(requested)==len(set(requested))
+    assert set(requested)<=set(complete), 'Requested analysis configuration lacks complete source coverage'
+    fad_engine=spec.get('fad_engine','thin_svd')
     matrix = spec['matrix']
     config_map = {r['id']: r for r in matrix['configs']}
     cfg = SimpleNamespace(mode='A_DESCRIPTIVE_ANALYSIS', persistent=False, two_gpu=False,
         vae_fp16=False, amp=False, skip_redundant=True, steps=0, solver='none', guidance=1.,
         seed=20261118, vae_mode='none', prompt_mode='none', input_gain='none', clamp=False, stitch='none')
     with threadpool_limits(limits=2):
-        for cid, records in sorted(complete.items()):
+        for cid in sorted(requested):
+            records=complete[cid]
             tick = time.monotonic()
-            summary = summarize(records, complete.get('O00'))
+            summary = summarize(records, complete.get('O00'), fad_engine=fad_engine)
             summary['config'] = config_map[cid]
             (out / (cid + '.json')).write_text(json.dumps(summary, indent=2, allow_nan=False) + '\n')
             append_run(out / 'RUN_REGISTRY.csv', spec, cfg, dict(id=cid, official_split='train'),
                 time.monotonic() - tick, dict(operation='A_descriptive_chunk_analysis', params=config_map[cid]['params'],
-                    n_sources=64, scalar_draws=10000, fad_draws=2000, selection=False, metric_binding=spec['binding']))
+                    n_sources=64, scalar_draws=10000, fad_draws=2000, fad_engine=fad_engine,
+                    selection=False, metric_binding=spec['binding']))
             print('A_ANALYZED', cid, flush=True)
     with (out / 'RUN_REGISTRY.csv').open() as f:
         records = list(csv.DictReader(f))
@@ -65,9 +71,11 @@ def main(spec):
         row['gpu_h'] = '0'; row['metrics_ref'] = spec['kernel_ref'] + '/a-analysis/'
     with (out / 'RUN_REGISTRY.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS); writer.writeheader(); writer.writerows(records)
-    result = dict(status='COMPLETE_A_CHUNK_ANALYSIS', complete_configs=sorted(complete),
+    result = dict(status='COMPLETE_A_CHUNK_ANALYSIS', complete_configs=sorted(requested),
+        fad_engine=fad_engine, accelerated_fad_used=fad_engine=='thin_svd',
         incomplete_configs=incomplete, reference_available='O00' in complete,
-        missing_configs=sorted(set(config_map) - set(complete)), wall_s=time.monotonic() - start,
+        missing_configs=sorted(set(config_map) - set(requested)), available_configs=sorted(complete),
+        wall_s=time.monotonic() - start,
         gpu_h=0, metric_binding=spec['binding'], cohort_sha256=spec['cohort_sha256'],
         matrix_sha256=spec['matrix_sha256'], official_split='train', fresh_test_accessed=False,
         hypothesis_verdicts='PENDING_FULL_COVERAGE_AND_VALIDATED_DETECTORS', selection=False,

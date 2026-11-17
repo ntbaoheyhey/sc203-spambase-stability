@@ -1,8 +1,9 @@
 """Run on Kaggle, never as a local scientific test."""
 import copy
 import unittest
+from unittest.mock import patch
 import numpy as np
-from a_chunk_stats import interval, validate_rows
+from a_chunk_stats import interval, validate_rows, summarize
 from method_v25i_stats import fad, reference_fad
 
 
@@ -47,6 +48,25 @@ class ChunkStatisticsTests(unittest.TestCase):
         for n, d in [(8, 12), (64, 512)]:
             a = rng.normal(0, .01, (n, d)); b = rng.normal(0, .01, (n, d))
             self.assertLess(abs(fad(a, b) - reference_fad(a, b)), 1e-6)
+
+    def test_thin_svd_still_rejects_parity_failure(self):
+        with patch('a_chunk_stats.fad', return_value=1.), patch('a_chunk_stats.reference_fad', return_value=0.):
+            with self.assertRaisesRegex(AssertionError, 'Actual-cohort FAD parity failed'):
+                summarize(self.rows, self.rows)
+
+    def test_reference_engine_keeps_points_and_bootstrap_on_reference(self):
+        with patch('a_chunk_stats.fad', return_value=1.), patch('a_chunk_stats.reference_fad', return_value=0.):
+            result=summarize(self.rows, self.rows, fad_engine='pinned_reference')
+        self.assertFalse(result['accelerated_fad_used'])
+        self.assertEqual(result['fad_parity'], {'output':1., 'input':1., 'S_O00':1.})
+        for arm in ['output','input','S_O00']:
+            self.assertEqual(result['absolute'][arm]['fad'], dict(mean=0.,ci95=[0.,0.]))
+        for arm in ['input','S_O00']:
+            self.assertEqual(result['contrasts'][arm]['fad'], dict(mean=0.,ci95=[0.,0.]))
+
+    def test_unknown_fad_engine_rejected(self):
+        with self.assertRaises(AssertionError):
+            summarize(self.rows, fad_engine='unlocked')
 
 
 if __name__ == '__main__':

@@ -14,6 +14,64 @@ def verified(path,manifest):
     return json.loads(path.read_text())
 
 
+def importance_section():
+    snapshots=[]
+    for path in sorted(Path('outputs/v25/jobs').glob('a-importance-*/manifest.json')):
+        manifest=json.loads(path.read_text());result=path.parent/'collected/a-importance/result.json'
+        if manifest['status']!='COMPLETE' or not result.exists():continue
+        data=verified(result,manifest)
+        assert data['status']=='COMPLETE_A_IMPORTANCE_FULL40'
+        assert data['n_configs']==40 and data['n_sources']==64 and data['official_split']=='train'
+        assert not data['fresh_test_accessed'] and not data['selection'] and not data['causal_claim']
+        cutoff=manifest['scoring_cutoff_evidence']
+        assert cutoff['eligible'] and cutoff['score_identities']==2560
+        assert cutoff['n_configs']==40 and cutoff['n_sources_per_config']==64
+        snapshots.append((manifest['end_utc'],result,manifest,data,cutoff))
+    if not snapshots:return []
+    _,result,manifest,data,cutoff=max(snapshots,key=lambda row:row[0])
+    lines=['','## Importance đủ 40 joint — kết quả đã tính trên Kaggle',
+        f"Đủ 40 cấu hình × 64 nguồn TRAIN; 2.560 định danh scoring được thu trước cutoff {cutoff['cutoff_utc']}. "
+        f"Lần thu muộn nhất: {cutoff['latest_collection_utc']}. Bằng chứng: `{result}` và manifest cùng job.",
+        'Bảng chỉ chép kết quả đã kiểm hash. LOOCV giữ riêng từng cấu hình; chỉ diễn giải importance khi cả MSE và MAE của forest tốt hơn baseline mean39. '
+        'Không tune surrogate, không chọn phương pháp từ TEST, không kết luận nhân quả. Importance là độ phụ thuộc trong không gian và ma trận đã khóa.',
+        '', '| Outcome | R² forest | MSE forest / baseline | MAE forest / baseline | Đủ điều kiện diễn giải |',
+        '|---|---:|---|---|---|']
+    details=[]
+    for name in ['ssim','kl_x1000','pq','visqol','fad','engine_wall_s']:
+        path=result.with_name(name+'.json');outcome=verified(path,manifest)
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==data['evidence'][path.name]
+        assert outcome['outcome']==name and outcome['n_configs']==40
+        assert outcome['status']==data['outcomes'][name]['status']
+        reliable=outcome['reliable_for_interpretation']
+        assert reliable==data['outcomes'][name]['reliable_for_interpretation']
+        cv=outcome['cross_validation']
+        if cv is None:
+            assert outcome['status']=='NA_CONSTANT_OUTCOME' and not reliable
+            lines.append(f'| {name} | NA | NA | NA | Không: outcome hằng |')
+        else:
+            assert cv['n_folds']==40 and not cv['tuned'] and cv['unit']=='config'
+            assert reliable==cv['reliable_for_interpretation']
+            forest=cv['forest'];base=cv['baseline_mean39']
+            lines.append(f'| {name} | {forest["r2"]:.6g} | {forest["mse"]:.6g} / {base["mse"]:.6g} | '
+                f'{forest["mae"]:.6g} / {base["mae"]:.6g} | '+('Có' if reliable else 'Không: không qua gate dự đoán')+' |')
+        details+=['',f'### {name}',f'Artifact gốc, gồm raw/normalized và từng fold: `{path}`.']
+        if not reliable:
+            details+=['Không trình bày thứ hạng yếu tố vì chưa qua điều kiện diễn giải; các số gốc vẫn giữ nguyên trong artifact.']
+            continue
+        details+=[f"Chiều outcome: {outcome['direction']}; PED top 25% gồm {outcome['ped_anova']['n_top_including_ties']} cấu hình khi có ties. "
+            'fANOVA là phần phương sai theo từng yếu tố của surrogate; PED có định nghĩa riêng, không cộng hoặc so trực tiếp raw giữa hai phương pháp.',
+            '', '| Yếu tố (thứ tự tên) | fANOVA raw | fANOVA normalized | PED raw | PED normalized |',
+            '|---|---:|---:|---:|---:|']
+        for factor in outcome['factor_order']:
+            values=[]
+            for method in ['fanova','ped_anova']:
+                for field in ['raw','normalized']:
+                    mapping=outcome[method][field]
+                    values.append('NA' if mapping is None else f'{mapping[factor]:.6g}')
+            details.append('| '+' | '.join([factor,*values])+' |')
+    return lines+details
+
+
 def main():
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     budget=load();states=Counter(json.loads(p.read_text())['status'] for p in budget['paths'])
@@ -39,6 +97,8 @@ def main():
         if hypothesis.exists():
             hypothesis_snapshots.append((manifest['end_utc'],str(hypothesis),verified(hypothesis,manifest)))
     joint=sum(cid.startswith('J') for cid in summaries)
+    importance_lines=importance_section()
+    missing_ofat=sorted({f'O{i:02d}' for i in range(22)}-set(summaries))
     lines=['# Phase A — tiến độ và số mô tả đã kiểm',
         '',f'Cập nhật {datetime.now(timezone.utc).isoformat()}. Đã kiểm allocation: {dict(states)}. '
         f'Đã phân tích {len(summaries)} cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = {joint}/40. '
@@ -66,8 +126,9 @@ def main():
         v=summary['absolute']['output']
         lines.append(f'| {cid} | {interval(v["pq"])} | {interval(v["visqol"])} | {interval(v["fad"])} | `{origins[cid]}` |')
     lines+=['','## Cổng phân tích còn thiếu',
-        f'- O00 đủ 64 nguồn trong phân tích: {"có" if "O00" in summaries else "chưa có"}; OFAT còn thiếu. Seed 0–4: '+('đủ 5 × 64 nguồn, đã phân tích.' if seed_snapshots else 'chưa đủ.'),
-        f'- fANOVA/PED-ANOVA đang chờ, n joint = {joint}/40. Không fit importance từ phần joint chưa đủ.',
+        f'- O00 đủ 64 nguồn trong phân tích: {"có" if "O00" in summaries else "chưa có"}; OFAT còn thiếu: '+(', '.join(missing_ofat) or 'không')+'. Seed 0–4: '+('đủ 5 × 64 nguồn, đã phân tích.' if seed_snapshots else 'chưa đủ.'),
+        ('- fANOVA/PED-ANOVA đủ 40/40 đã thu và kiểm hash; gate dự đoán từng outcome nằm bên dưới.' if importance_lines else
+            f'- fANOVA/PED-ANOVA đang chờ, n joint = {joint}/40. Không fit importance từ phần joint chưa đủ.'),
         '- Runtime từng cấu hình là một outcome; coverage và bảng thời gian đã kiểm nằm bên dưới. Không suy thông lượng phiên từ độ trễ từng item.',
         '- Các nhánh cần detector giữ INCONCLUSIVE khi tai chưa qua kiểm chứng. Verdict đã có từ các batch nằm bên dưới; không dùng TEST hoặc panel 192 để fit.',
         '', '## Dụng cụ đã kiểm và bước tiếp',
@@ -162,6 +223,7 @@ def main():
             labels='; '.join(k+': '+({'DETECTED_ABOVE_SEED_NOISE':'CI không chứa 0; không suy seed noise',
                 'INCONCLUSIVE_CI_INCLUDES_ZERO':'CI chứa 0'}.get(v,v)) for k,v in summary.get('seed_interpretation',{}).items())
             lines.append(f'| {cid} | {interval(delta["ssim"])} | {interval(delta["kl_x1000"])} | {labels} |')
+    lines+=importance_lines
     runtime_snapshots=[]
     for path in Path('outputs/v25/jobs').glob('a-analysis-runtime-*/manifest.json'):
         manifest=json.loads(path.read_text());result=path.parent/'collected/a-runtime/result.json'

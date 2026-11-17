@@ -1,5 +1,8 @@
 # Điểm dừng v25
 
+## 17/11/2026 09:40 VN — batch joint dừng ở parity FAD
+`a-analysis-joint-next16-r1` ERROR sau J00/J04/J05/J08/J10/J14; assertion tại J15: actual-cohort FAD parity phải <1e-6. Đây là logical code attempt 2 sau lỗi route OFAT; giữ sáu summary, raw registry và log, chưa tính batch là hoàn tất. Remedy dùng trực tiếp pinned_reference cho point/bootstrap như W3, không nới tolerance hoặc đổi evaluator. Chín fixtures và probe J15 chạy Kaggle trước attempt 3; những batch COMPLETE không chạy lại. Scoring tiếp tục, M1 không bị ảnh hưởng.
+
 ## 16/11/2026 17:18 VN — CPU dispatcher đã phục hồi
 PID 78497 chạy đúng worktree, watch 48 giờ, không có dispatcher thứ hai. Đã gửi a-sweep-p10-aajayagh-score-p15-r1 sau exact-ref status + profile absence, version 1, private verified; không hủy job. Receipt: outputs/v25/provenance/mentor_cpu_dispatch_restart_v25k.json. Queue giữ thứ tự OFAT hiện hành; không thêm cách sắp xếp.
 

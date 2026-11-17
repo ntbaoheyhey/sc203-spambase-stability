@@ -13,7 +13,7 @@ colorlinks: true
 
 # 1. Giọng robot và hai nhóm lỗi bổ sung
 
-**Trả lời hiện tại:** chưa xác nhận được ba nhóm lỗi, gồm giọng robot. Các phép kiểm đã tổng hợp đủ 40 nguồn cho mỗi mã nhưng không mã nào có hai bộ phát hiện độc lập cùng đạt chuẩn. Chưa xác nhận không có nghĩa là “không có lỗi”.
+**Trả lời hiện tại:** chưa xác nhận được ba nhóm lỗi, gồm giọng robot. Mười phép kiểm đã tổng hợp đủ 40 nguồn có giọng hát, nhưng chưa có hai bộ phát hiện độc lập cùng đạt chuẩn cho một loại lỗi. Kiểm chứng riêng trên nhạc không lời còn thiếu. Chưa xác nhận không có nghĩa là “không có lỗi”.
 
 **Tóm tắt giới hạn bắt buộc:** Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.
 
@@ -143,15 +143,15 @@ Các mẫu này thuộc tập kiểm tra chính thức và **chỉ dùng mô t�
 
 # 6. Yêu cầu của trợ giảng và việc còn lại
 
-**Trả lời:** đã phân tích năm seed và mười lăm phép đổi một yếu tố trên cùng 64 nguồn. Dùng FP16 cho bộ mã hóa–giải mã làm FAD tăng vượt ngưỡng đã khóa. Chuẩn hóa đầu vào không giảm độ lệch RMS trên tám nguồn clip được chỉ định trước. Chưa đủ dữ liệu để xếp hạng importance.
+**Trả lời:** đã phân tích năm seed và mười sáu phép đổi một yếu tố trên cùng 64 nguồn. Dùng FP16 cho bộ mã hóa–giải mã làm FAD tăng vượt ngưỡng đã khóa. Chuẩn hóa đầu vào không giảm độ lệch RMS trên tám nguồn clip được chỉ định trước. Chưa đủ dữ liệu để xếp hạng importance.
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 51,330 hàng trong 10 CSV; có manifest, tham số và hash | Snapshot 17/11/2026 09:13 VN |
+| Nhật ký từng lượt chạy | 52,136 hàng trong 10 CSV; có manifest, tham số và hash | Snapshot 17/11/2026 09:45 VN |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thời gian theo cấu hình | [Đủ 62/62 cấu hình, 3.968 bản ghi](HYPERPARAM_IMPORTANCE.md) | Không suy thời gian phiên từ độ trễ từng mẫu |
-| Thay đổi một yếu tố | Gốc + 4 seed + 15 phép đổi một yếu tố đã phân tích | Hai cấu hình còn thiếu phân tích |
-| Tương tác nhiều yếu tố | 8/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
+| Thay đổi một yếu tố | Gốc + 4 seed + 16 phép đổi một yếu tố đã phân tích | Một cấu hình còn thiếu phân tích |
+| Tương tác nhiều yếu tố | 11/40 cấu hình thay đổi đồng thời nhiều yếu tố đã phân tích đủ nguồn | Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 trước hạn |
 | Hội nghị đích | ICML 2027, hạng A*, lịch đã đối soát | Chưa kết luận đóng góp hiện tại đủ tính mới |
 
 **Cấu hình gốc trên 64 nguồn huấn luyện:** PQ 7,869 [7,734; 7,985], ViSQOL 3,917 [3,858; 3,972], FAD 0,321 [0,313; 0,376]; ngoặc vuông là khoảng tin cậy 95%. Đây không phải kết quả của bộ 192 mẫu.
@@ -204,7 +204,7 @@ Rule taxonomy khóa trước: ưu tiên giọng robot nếu được xác nhận
 
 **Evaluator:** pinned CPU FP32, common support 1.320.960 frames; loại 2.040 frames padding đuôi. Giữ nguyên preprocessing và model hashes. Scalar bootstrap 10.000, FAD bootstrap 2.000, seed 20261116; CI95% mô tả theo nguồn, không tự là kiểm định chọn method.
 
-**Phase A:** đủ 3.968 timing rows, 62 cấu hình × 64 nguồn. Thời gian giữ cả lazy VAE load, export/load báo riêng. Chưa kết luận speedup nhân quả từ các phiên này. O00 là reference; allocation p00 là J20. Bốn waveform timing-pilot được reuse theo source/parameter/hash, không inference lại. Joint đã phân tích gồm J01/J02/J09/J11/J16/J20/J34/J39. O00 đã phân tích đủ 64 nguồn trên CPU; fANOVA pending. [Số và khoảng tin cậy cấu hình gốc](../../outputs/v25/jobs/a-analysis-o00-j34-r1/collected/a-analysis/O00.json).
+**Phase A:** đủ 3.968 timing rows, 62 cấu hình × 64 nguồn. Thời gian giữ cả lazy VAE load, export/load báo riêng. Chưa kết luận speedup nhân quả từ các phiên này. O00 là reference; allocation p00 là J20. Bốn waveform timing-pilot được reuse theo source/parameter/hash, không inference lại. Đã phân tích 11/40 joint; batch O05/J06/J13/J19 đã hoàn tất, đưa tổng lên 32 cấu hình. Batch 16 joint dừng ở kiểm tra parity FAD sau sáu summary; chưa tính batch ERROR là kết quả cuối. O00 đã phân tích đủ 64 nguồn trên CPU; fANOVA pending. [Số và khoảng tin cậy cấu hình gốc](../../outputs/v25/jobs/a-analysis-o00-j34-r1/collected/a-analysis/O00.json).
 
 **OFAT bổ sung:** O15 giảm precision ở cả hai mô-đun: ΔFAD +0,146154 [0,112045; 0,183778], bác bỏ H-A5 theo tolerance FAD 0,002; bốn CI metric còn lại chứa 0. O16 thay prompt: ΔPQ −0,001461 [−0,002874; −0,000146], ΔViSQOL −0,001422 [−0,003040; −0,000026]. Đây là chênh lệch nhỏ, CI95 mô tả/chưa chỉnh multiplicity; H-A4 về prompt vẫn INCONCLUSIVE vì thiếu tai hợp lệ. Không suy thứ hạng importance hoặc chọn cấu hình. [Batch đã kiểm hash](../../outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/result.json).
 

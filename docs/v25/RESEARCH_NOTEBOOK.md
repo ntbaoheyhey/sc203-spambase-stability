@@ -385,3 +385,6 @@ Nguồn: outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/{result,hypothes
 
 ## 17/11/2026 09:23 VN — aggregate đủ, chưa có pair; audit seed/stereo hoàn tất
 E1–E9 đều đủ 40 nguồn trong aggregate; E5 second ear đạt nhưng primary fail harmless Cv 18,5%, nên không thể nói mọi second ear đều fail. E7/E8/E9/E2m có primary đạt nhưng thiếu tai độc lập; không có pair ở vocal/no-vocal. M1 review sẵn sàng, freeze đúng mốc. Audit seed xác nhận bytes mẫu đồng nhất trong phạm vi 60 nguồn năm seed và 64 nguồn bốn seed, PEAK giải thích khác container. Stereo giảm sai số 32/32, mỗi miền 16/16; ba metric mono nêu trong request giảm đồng thời. Đã phát hiện và sửa route batch joint; chưa coi 16 joint là đã phân tích.
+
+## 17/11/2026 — 32 cấu hình đã phân tích; parity FAD chặn batch joint
+Mixed-next4 COMPLETE, required_configs đã kiểm: O05/J06/J13/J19, tổng 32 cấu hình và 11/40 joint. Batch joint sửa route dừng ở J15 sau sáu summary; raw evidence được giữ, chưa tính tiến độ. Nguồn học: pinned_fad.psd_sqrt và W3 probe đã có; cùng một metric cần cùng công thức tính khi nhánh tăng tốc không đạt tolerance. Chọn gọi trực tiếp pinned_reference, không nới 1e-6; acceptance chín fixtures và probe actual TRAIN phải qua trước lần sửa thứ ba. Không chạy lại job COMPLETE. Renderer importance chỉ diễn giải outcome qua cả MSE/MAE gate, không tạo số cục bộ.

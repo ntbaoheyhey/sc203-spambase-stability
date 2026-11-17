@@ -117,12 +117,48 @@
     "a_score_identity.py": "955119d2db3e6e304c76d415d0ce623c9ef6477029eb90c72dbe39cce5d8a79e"
   },
   "script_sha256": "8d7270e4e84943fef740eaf2c5d67d4f6fcf09281c1391c2930f9e293eac3dd7",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-analysis-mixed-next4-r1/collected/a-analysis/J06.json",
+      "bytes": 4612,
+      "sha256": "0fff963ca723995c49a7d78a6547de38fa7cf53cef0ce7ff4c3f9d6069317c9f"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-mixed-next4-r1/collected/a-analysis/J13.json",
+      "bytes": 4587,
+      "sha256": "dedf7a1aae4c6340562e312c06d95648ae8a1c9ce13c120b7698e52d95aadab3"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-mixed-next4-r1/collected/a-analysis/J19.json",
+      "bytes": 4583,
+      "sha256": "7be7e5efbe1385d2d703b115f6e4ce397b827cef06e23f06d942c54e8f2c2cc5"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-mixed-next4-r1/collected/a-analysis/O00.json",
+      "bytes": 4336,
+      "sha256": "af933a2c757656e387ff932a9671c0bc66a82b267fb6c8d43294f52be22ff470"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-mixed-next4-r1/collected/a-analysis/O05.json",
+      "bytes": 4600,
+      "sha256": "fa1f6f1e6fc0c227fd3c4b8d6901d94dd735d86c9f6a71746a6cc03e2dd76596"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-mixed-next4-r1/collected/a-analysis/RUN_REGISTRY.csv",
+      "bytes": 4929,
+      "sha256": "7dc62bfea55532cb9224457d852fc926cf91e23373df69b2afc728049955f05c"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-mixed-next4-r1/collected/a-analysis/result.json",
+      "bytes": 6357,
+      "sha256": "fdc7dfc61a52a49d94e8d146d066d3cb4864f99103455998d517bec1b34a6577"
+    }
+  ],
+  "start_utc": "2026-11-17T02:34:47.544902+00:00",
+  "end_utc": "2026-11-17T02:36:00.123423+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.00866751731805555,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 3600,
   "attempt": 1,
@@ -137,5 +173,45 @@
     "J13",
     "J19"
   ],
-  "interpretation": "OFAT O05 vs O00 and three joint configs; existing seed floor remains applicable; no new hypothesis verdict requiring detectors"
+  "interpretation": "OFAT O05 vs O00 and three joint configs; existing seed floor remains applicable; no new hypothesis verdict requiring detectors",
+  "submission_commit": "72c018205b3d663fe7072f6a14a9fcb562588801",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T02:34:45.625732+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "sirvesta128/sc203-v25-a-analysis-joint-next16-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T02:34:47.544893+00:00",
+    "kernel_ref": "sirvesta128/sc203-v25-a-analysis-mixed-next4-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 2,
+      "scoped_refs": 80,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145517592,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T02:35:55.926850+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v25-a-analysis-mixed-next4-r1",
+    "bytes": 1162,
+    "sha256": "5b50810b896a266a8f1185fc9cf83c96a6108d993ddf60d2cef8ee062bd397cb",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

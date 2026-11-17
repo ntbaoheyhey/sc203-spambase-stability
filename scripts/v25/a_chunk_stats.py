@@ -46,7 +46,9 @@ def validate_rows(rows, matrix, source_ids, binding):
     return complete, incomplete
 
 
-def summarize(rows, reference=None):
+def summarize(rows, reference=None, fad_engine='thin_svd'):
+    assert fad_engine in ['thin_svd', 'pinned_reference']
+    evaluate = reference_fad if fad_engine == 'pinned_reference' else fad
     assert len(rows) == 64 and len({r['source_id'] for r in rows}) == 64
     if reference is not None:
         assert [r['source_id'] for r in rows] == [r['source_id'] for r in reference]
@@ -74,16 +76,20 @@ def summarize(rows, reference=None):
     embeddings = {name: np.array([r['clap'] for r in scores], dtype=np.float64) for name, scores in arms.items()}
     point, draws, parity = {}, {}, {}
     for name, values in embeddings.items():
-        point[name] = fad(values, clean)
-        parity[name] = abs(point[name] - reference_fad(values, clean))
-        assert parity[name] < 1e-6, 'Actual-cohort FAD parity failed'
-        draws[name] = np.array([fad(values[ix], clean[ix]) for ix in fad_indices])
+        accelerated = fad(values, clean)
+        pinned = reference_fad(values, clean)
+        parity[name] = abs(accelerated - pinned)
+        if fad_engine == 'thin_svd':
+            assert parity[name] < 1e-6, 'Actual-cohort FAD parity failed'
+        point[name] = pinned if fad_engine == 'pinned_reference' else accelerated
+        draws[name] = np.array([evaluate(values[ix], clean[ix]) for ix in fad_indices])
         absolute[name]['fad'] = dict(mean=point[name], ci95=np.quantile(draws[name], [.025, .975]).tolist())
     for name in embeddings:
         if name != 'output':
             contrasts[name]['fad'] = dict(mean=point['output'] - point[name],
                 ci95=np.quantile(draws['output'] - draws[name], [.025, .975]).tolist())
     return dict(absolute=absolute, contrasts=contrasts, fad_parity=parity,
+                fad_engine=fad_engine, accelerated_fad_used=fad_engine=='thin_svd',
                 n_sources=64, scalar_draws=10000, fad_draws=2000, seed=SEED,
                 unit='source', ci_scope='descriptive, unadjusted; no WIN decision',
                 fad_limitation='finite-n set-level estimate; bootstrap does not remove bias')

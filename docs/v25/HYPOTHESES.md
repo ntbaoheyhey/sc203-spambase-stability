@@ -1,5 +1,8 @@
 # Giả thuyết v25 — ghi trước kiểm tra
 
+## H-A-REFERENCE-ACCEPTANCE — 17/11/2026, trước chạy sửa parity
+Dự đoán kỹ thuật: chín fixture vẫn bắt nguồn trùng/sai provenance/không hữu hạn; nhánh thin-SVD phải dừng khi lệch reference ≥1e-6; nhánh pinned_reference phải dùng cùng công thức tham chiếu cho cả điểm và mọi bootstrap. Probe trên đúng J15/64 nguồn TRAIN đã chấm phải giữ hash/binding, cho FAD hữu hạn không âm và đo thời gian tám bootstrap để dự báo 16 cấu hình với dự phòng 50%. Fail bất kỳ fixture chặn logical attempt 3. Không đổi threshold, metric, cohort, draw count/seed, không inference/scoring audio lại. Chưa có kết quả của kiểm tra này.
+
 ## H-W5-CLEAN-TRANSPORT — 16/11, trước CPU transport
 Đúng 10 C Phase R từ failed domain job sirvesta128 phải giữ nguyên source identity, path, bytes và SHA khi chuyển tới private dataset cementtttt. Worker transfer đã kiểm được tái dùng nguyên source SHA; không có scientific calls. Thiếu file/hash mismatch/network/private-readback failure bác bỏ acceptance và chặn domain rerun; không đổi sharing, không thay nguồn. No-vocal vẫn dùng fallback đã ghi riêng, không tự retry job lỗi DNS.
 
