@@ -1,0 +1,14 @@
+{
+  "verified_utc": "2026-11-17T19:33:41.351308+00:00",
+  "id": "sc203-v28-phi-n-m-i-t-th-c",
+  "kind": "heartbeat",
+  "name": "SC203 v28 phiên mới tự thức",
+  "status": "ACTIVE",
+  "target_thread_id": "01a1e9cb-72c0-7210-83fb-9039f0a67028",
+  "interval_minutes": 15,
+  "prompt": "Tiếp tục v28/v28a theo trạng thái mới nhất: đọc docs/v28/REQUEST_v28.md, docs/v28/REQUEST_v28a.md, docs/v27/LEARNING_v27.md, docs/v28/LEARNING_v28.md và docs/v26/STATE.md. Kiểm STOP hiện tại, dung lượng đĩa và đúng một dispatcher trước khi làm tiếp. Bỏ qua các mục đã DONE; K6 oracle và V0 đã KILL, không mở deployable/V1. K5 inference đủ 64 nguồn đã thu, chưa có verdict scale.\n\nƯu tiên thu kết quả mới từ exact refs đang chạy theo STATE. K1+ aajayagh/sc203-v26-k1plus-score-scale-p0-p0-r1 là phiên GPU do Codex kiểm và thu khi terminal. Các scorer CPU K1+ p0-p1 và K2 p0/p1 do dispatcher thu; kiểm evidence sau collection, không đua dispatcher và không submit trùng.\n\nGiữ 16 scorer PREPARED bị khóa bởi exact parity FAIL; không nới tolerance, dùng profile position để lách hoặc thêm remedy. K5 scoring cũng cần parity PASS thật; aggregate FAD ưu tiên cùng owner và không tự mở transport. K7 chỉ tiếp tục sau long-proxy và verdict scale K1+; generality chỉ sau K WIN.\n\nĐọc OUTBOX_AG.md trong thư mục Antigravity và đối chiếu AG_REQUESTS.md/AG_VERIFY_LOG.md. Chỉ import output được yêu cầu nhưng chưa xử lý; lưu SHA256, tự kiểm ba claims và đóng sau tối đa một vòng sửa. Không kiểm lại file đã đóng hoặc tự mở correction mới. Giữ F8, TRAIN-only, không nghe audio và không ghi vào thư mục A. Khi có thay đổi thực, cập nhật STATE, evidence, R2/audit/outbox và commit các đường dẫn liên quan; giữ nguyên năm legacy dirty files.",
+  "prompt_sha256": "1501920cca308a03f7b4ec2d03e09b5225b7308f49405dab83301fff9576b2a3",
+  "reason": "A correction reviews closed; skip already processed files",
+  "new_automation_created": false,
+  "new_job_submissions": 0
+}

@@ -216,3 +216,17 @@ Hai fact licence code được giữ trong phạm vi trên; SELF_CHECK 3/3 khôn
 Đã nhập nguyên bytes/SHA và kiểm cả ba claims mỗi file. AGR27: KILL V0 được decision gốc xác nhận; phần controls A chỉ trỏ header, Codex đã độc lập so24dòng; gate-before-run được xác nhận bằng bytes prereg tại hai submission commits, không chỉ line41. AGR29: hai verdict đúng theo decision JSON; claim A đã kiểm31hash chưa có evidence trực tiếp, Codex đã kiểm độc lập. Cả hai file thiếu SHA/thời điểm đọc; footer01:50VN nằm sau thời điểm import thực nên không dùng làm provenance. AGR30/31 yêu cầu đúng vòng sửa1/1, không thay verdict.
 
 AGR28 là vòng sửa cuối của AGR26. Claim1 thiếu nguồn ceiling: DROP. Đã mở lại [Analog Bits v2](https://arxiv.org/html/2208.04202v2), phần Self-Conditioning/Algorithms1–2: thay training và dùng dự đoán trước khi sampling; chỉ giữ fact hẹp, không nhận audio-prior-art/headroom claim. Claim3 đúng về thiết kế inference K6 theo k6_reference.py, không chứng minh novelty. Đóng AGR26/28, không sửa nữa. Receipt `outputs/v28/provenance/agr27_28_29_checks.json`.
+
+## 2026-11-17T19:32:36.550024+00:00 — đóng AGR27/30 và AGR29/31 sau vòng sửa 1/1
+Đã nhập nguyên văn với SHA256; kiểm toàn bộ ba claims mỗi file. Source hashes và kiểm từng claim: `outputs/v28/provenance/agr30_31_checks.json`.
+
+| File / claim | Kiểm độc lập | Kết luận |
+|---|---|---|
+| AGR30 / 1 | V_TRACK:7 khớp decision.next_action; SHA A ghi là bản cũ | Giữ KILL; không nhận current readback của A |
+| AGR30 / 2 | Line30 chỉ là header; receipt controls Codex vẫn khớp report/source | Loại attestation của A; giữ controls Codex đã kiểm |
+| AGR30 / 3 | Path A dẫn không tồn tại; prereg thực khớp bytes tại hai submission commits | Citation FAIL; chronology giữ theo kiểm Codex |
+| AGR31 / 1 | K6 decision và report:5 cùng KILL | Giữ verdict; không nhận attestation hash của A |
+| AGR31 / 2 | K5 decision và report:5 cùng INCONCLUSIVE_PILOT/SCALE_TO_64, R10 | Giữ verdict; chưa scale WIN |
+| AGR31 / 3 | Report:3 thuật lại kiểm Codex; A không cung cấp manifest digest/readback | Loại attestation; Codex tự kiểm lại 31 hashes mỗi aggregate |
+
+Không có metric/bootstrap/test số mới; không đổi verdict, gate, R2 hoặc paper decision. Đóng cả hai sau vòng sửa duy nhất; không gửi correction nữa. SELF_CHECK 3/3 PASS không là provenance.

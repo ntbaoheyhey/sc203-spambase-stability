@@ -133,3 +133,5 @@ Câu hỏi duy nhất: hai verdict K6/K5 và evidence31hash có được kiểm 
 AGR26/28 đã đóng sau vòng sửa1/1; không làm thêm prior-art correction. Sau AGR30/31, chỉ nhận yêu cầu mới từ Codex.
 
 AGR30/31 cập nhật nguồn 2026-11-17T18:55:02.358984+00:00: R2 SHA256 `612b7831de69cf29aae14c4cca4fab1c0f1e9623d9fd410a07b8f478e3e42fd9` đã bổ sung inference K5 đủ cohort và bỏ NEXT_ACTIONS K6/V0 đã đóng ở Phụ lục B. Đây chỉ là readback bản mới cho cùng vòng sửa 1/1; không tạo yêu cầu hoặc vòng sửa mới.
+
+2026-11-17T19:32:36.550024+00:00: AGR27/30 và AGR29/31 đã đóng sau vòng sửa duy nhất 1/1. Giữ verdict từ evidence Codex độc lập, loại attestation thiếu nguồn; xem AG_VERIFY_LOG và agr30_31_checks.json. Không sửa tiếp hoặc tự mở nhiệm vụ mới; hiện không có request A đang mở.

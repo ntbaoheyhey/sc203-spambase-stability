@@ -90,3 +90,8 @@
 - 2026-11-17T18:46:20.984973+00:00 | /Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR26_AUDIO_REFERENCE_PRIOR_ART_CORRECTED.md → docs/v26/ag_import/20261117_v28a/AGR26_AUDIO_REFERENCE_PRIOR_ART_CORRECTED.md | SHA256 `ed0432eae42a84efd2ad29bc6e8f636ddda9388f2be4d60491a84194bebd750b` | kiểm cả3claim tại agr27_28_29_checks.json.
 
 - 2026-11-17T18:46:20.984973+00:00 | /Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR29_K6_K5_VERDICT_CONSISTENCY.md → docs/v26/ag_import/20261117_v28a/AGR29_K6_K5_VERDICT_CONSISTENCY.md | SHA256 `7ed179fbc6a53c62d0e8b51095d666d0c5dc696f8ea1c07123e6b4ea7a619ae8` | kiểm cả3claim tại agr27_28_29_checks.json.
+
+## 2026-11-17T19:32:36.550024+00:00 — AGR30/31, vòng sửa duy nhất
+- `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR27_V0_VERDICT_CONSISTENCY_CORRECTED.md` → `docs/v26/ag_import/20261117_v28a/AGR27_V0_VERDICT_CONSISTENCY_CORRECTED.md`; SHA256 `3e82f66b13f260489c49d687b895cc6940c0dc754032e61950174644f8827b60`.
+- `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR29_K6_K5_VERDICT_CONSISTENCY_CORRECTED.md` → `docs/v26/ag_import/20261117_v28a/AGR29_K6_K5_VERDICT_CONSISTENCY_CORRECTED.md`; SHA256 `1d80edd51f6fff052da7c237e93ebd7a654f66cd264ca2f9d245710231b68f58`.
+Đã kiểm cả ba claims mỗi file; chỉ giữ facts Codex tự kiểm. Receipt `outputs/v28/provenance/agr30_31_checks.json`.

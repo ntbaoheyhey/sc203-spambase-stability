@@ -1,0 +1,105 @@
+{
+  "observed_utc": "2026-11-17T19:32:36.550024+00:00",
+  "import_receipt_sha256": "a5d8aba89d20e267c813c40e709806bb53fba7e9e8e7c3f6522eac1d77ecf11f",
+  "sampling": "All three claims in each file",
+  "checks": {
+    "AGR30": [
+      {
+        "claim": 1,
+        "status": "PASS_VERDICT_STALE_READBACK",
+        "finding": "V_TRACK:7 matches decision.next_action KILL_V0_TESTED_ROUTE; A reported an older report SHA, not current readback."
+      },
+      {
+        "claim": 2,
+        "status": "DROP_A_VERIFICATION_ATTESTATION",
+        "finding": "V_TRACK:30 is a table header. No numeric comparison or exact manifest evidence from A. Prior Codex controls receipt still matches report/source bytes and 24 rows checked."
+      },
+      {
+        "claim": 3,
+        "status": "FAIL_CITATION_PASS_FACT_INDEPENDENTLY",
+        "finding": "docs/v28/V0_DIAGNOSTIC.md does not exist. Actual prereg is under prereg/ and matches committed bytes at both launches; A gives no launch commit or prereg digest."
+      }
+    ],
+    "AGR31": [
+      {
+        "claim": 1,
+        "status": "PASS_VERDICT_ONLY",
+        "finding": "K6 report:5 and decision verdict/next_action are KILL. A hash attestation lacks provenance; Codex independently reverified outputs."
+      },
+      {
+        "claim": 2,
+        "status": "PASS_VERDICT_ONLY",
+        "finding": "K5 report:5 and decision match INCONCLUSIVE_PILOT, SCALE_TO_64, R10. No scale WIN; A hash attestation lacks provenance."
+      },
+      {
+        "claim": 3,
+        "status": "DROP_A_HASH_ATTESTATION",
+        "finding": "K6 report:3 describes an earlier Codex check, not proof A performed one. Codex independently reverified 31 outputs each for K6/K5."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "docs/v28/V_TRACK.md",
+      "sha256": "13cfee1124099b66eb5af69510015f41c6189108f43e899de9c1293fee272d28"
+    },
+    {
+      "path": "docs/v28/prereg/V0_DIAGNOSTIC.md",
+      "sha256": "62419d1cc98117966e4519b2cc6d1b40c8b3781954334343f10ffa1f16b21c2f"
+    },
+    {
+      "path": "docs/v28/K6_PILOT_VERDICT.md",
+      "sha256": "37a1e8a18d81cafe6c2312fff2d2ff31bfa94b9f90ccef7c8bbcc9c0c6038877"
+    },
+    {
+      "path": "docs/v28/K5_PILOT_VERDICT.md",
+      "sha256": "55be55d9b65d595190607e14c8abe293eef8085d3716fffacd03ad9f9bb11213"
+    },
+    {
+      "path": "outputs/v28/provenance/v0_controls_text_verified.json",
+      "sha256": "ed80359af97eda25d38ddb6ada7bc3763baea76135d0cb2dd4501b345aaed5b9"
+    }
+  ],
+  "aggregates_reverified": [
+    {
+      "manifest": "outputs/v25/jobs/v28-v0-aggregate-diagnostic-r1/manifest.json",
+      "manifest_sha256": "df686c8f777be93aae2bfe4bc903997176e36c169f103602f3fff76ceaf88631",
+      "outputs_verified": 8,
+      "decision_path": "outputs/v25/jobs/v28-v0-aggregate-diagnostic-r1/collected/v0-aggregate/decision.json",
+      "decision_sha256": "86e189cab81d7c834acb9b534ac0831dfb432cfa71e29c471990aedd4fa87f9a"
+    },
+    {
+      "manifest": "outputs/v25/jobs/v26-k6-aggregate-oracle-pilot-r1/manifest.json",
+      "manifest_sha256": "0b197bde11b2d3d7cfd650d9a074da2748e53225bfb901ce749c26b50b11dd88",
+      "outputs_verified": 31,
+      "decision_path": "outputs/v25/jobs/v26-k6-aggregate-oracle-pilot-r1/collected/pilot-aggregate/pilot-decision.json",
+      "decision_sha256": "d95a478170dcd6b225802cd0cdb6b4c0753475abe5befb46bd720e5e48ce593e"
+    },
+    {
+      "manifest": "outputs/v25/jobs/v26-k5-aggregate-pilot-r1/manifest.json",
+      "manifest_sha256": "9c75e5768f56e11d8ca842e5ff98a060fcc3e1792a77d29a44008d1040217ef5",
+      "outputs_verified": 31,
+      "decision_path": "outputs/v25/jobs/v26-k5-aggregate-pilot-r1/collected/pilot-aggregate/pilot-decision.json",
+      "decision_sha256": "49b3fb80ed805572d6c0b1286f37fed31a73320d594161dc21ba4a45841300e3"
+    }
+  ],
+  "v0_prereg_launch_bindings": [
+    {
+      "job": "v28-v0-inference-diagnostic-r1",
+      "submission_commit": "ecf9d82872d33aa724e589109dba95fa06250bdf",
+      "start_utc": "2026-11-17T15:18:23.883511+00:00",
+      "prereg_sha256": "62419d1cc98117966e4519b2cc6d1b40c8b3781954334343f10ffa1f16b21c2f"
+    },
+    {
+      "job": "v28-v0-score-diagnostic-p0-r1",
+      "submission_commit": "6a9b1ff79190135b1afcfd25ae9fedfeef3a8d92",
+      "start_utc": "2026-11-17T15:28:57.803517+00:00",
+      "prereg_sha256": "62419d1cc98117966e4519b2cc6d1b40c8b3781954334343f10ffa1f16b21c2f"
+    }
+  ],
+  "correction_round": 1,
+  "max_correction_rounds": 1,
+  "disposition": "AGR27/30 and AGR29/31 closed; unsupported A provenance dropped, no second correction",
+  "new_scientific_claims_adopted": 0,
+  "numerical_execution": false
+}
