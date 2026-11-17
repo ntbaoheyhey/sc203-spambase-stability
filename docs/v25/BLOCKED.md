@@ -135,3 +135,6 @@ E1/E3/E4/E5 attempt 1 bị guard SHA chặn trước tính thống kê: read_tex
 
 ## 17/11/2026 09:57 VN — parity FAD: remedy đã qua acceptance
 9/9 fixtures và probe J15 PASS trên Kaggle. Đã khóa gói a-analysis-joint-reference16-r1, logical attempt 3; cùng 16 configs, nguồn FAD ghim và score metadata, point/bootstrap dùng reference. Chưa coi batch phục hồi COMPLETE; không đổi ngưỡng hoặc tính sáu partial là DONE. Dự báo 4,68 giờ gồm dự phòng, scoring vẫn tiếp tục.
+
+## 17/11/2026 10:06 VN — PAUSED_BY_USER
+Người dùng yêu cầu “lưu handoff và dừng”. Root worktree STOP đã đặt, dispatcher 28295 tự dừng và PID vắng; không hủy Kaggle. Lệnh này thay thế yêu cầu never-pause trước đó; chỉ tiếp theo lệnh resume mới. M1 chưa freeze và không có tiến trình hẹn freeze. Handoff: HANDOFF_v25l_20261117T0305Z.md.

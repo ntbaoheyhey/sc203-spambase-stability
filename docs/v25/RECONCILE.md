@@ -342,3 +342,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 - 17/11/2026 09:53 VN — đã kiểm 79 exact refs, không lỗi API hoặc terminal chờ thu; CPU 28295 duy nhất/đúng worktree. Checkpoint 0b1cb6ddb7 đã push; acceptance 9/9 và probe J15 PASS, không gửi trùng; E2 đã COMPLETE.
 
 - 17/11/2026 09:57 VN — recovery16 logical attempt 3 đóng gói từ acceptance 9/9 và probe J15; cùng metadata, đúng 16 joint. Commit trước dispatcher, không gửi lại ref cũ. PDF 6/13, visual trang 4/8 đạt.
+
+- 17/11/2026 10:06 VN — PAUSED_BY_USER: STOP, CPU 28295 đã dừng; không đọc API/hủy Kaggle sau STOP. Lưu recovery3 RUNNING snapshot và score p6 đã thu; registry 52282 hàng đã kiểm. Handoff/receipt và freeze helper chưa chạy đã bảo toàn.

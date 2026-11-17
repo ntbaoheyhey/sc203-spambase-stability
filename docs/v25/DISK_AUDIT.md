@@ -260,3 +260,5 @@ STOP vắng ở root SC203 và worktree; 143.4 GB trống trên volume chứa SC
 - 17/11/2026 09:33 VN — SC203 worktree: 270.7 GB trống; STOP vắng; năm hash legacy giữ nguyên; không xóa dữ liệu.
 
 - 17/11/2026 09:53 VN — SC203 worktree: còn 252.0 GB; STOP vắng; 5 legacy SHA nguyên, không xóa dữ liệu.
+
+- 17/11/2026 10:06 VN — checkpoint pause SC203: còn 236.9 GB; năm legacy SHA nguyên, không xóa evidence.

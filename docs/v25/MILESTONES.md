@@ -1,6 +1,6 @@
 # Mốc v25j — giờ Việt Nam (UTC+7)
 
-Cập nhật 17/11/2026 09:57 VN. Trạng thái tiến độ không thay thế cổng khoa học.
+Cập nhật 17/11/2026 10:06 VN — PAUSED_BY_USER. STOP đã đặt; dispatcher 28295 đã dừng, remote jobs giữ nguyên; không tự freeze.
 | Mốc / gate | Hạn VN | Trạng thái | Bằng chứng / còn thiếu |
 |---|---|---|---|
 | 4.0 đối chiếu | 17/11 | DONE | 79 exact refs; không API error, terminal đã thu; dispatcher 28295 duy nhất/đúng worktree; E2 COMPLETE |
@@ -21,4 +21,4 @@ Cập nhật 17/11/2026 09:57 VN. Trạng thái tiến độ không thay thế c
 Fallback M1/M2 giữ nguyên gate AUC/swap/FA; single-family hiện diện=NA. M3 giao đúng hạn với gaps.
 
 
-Giả định dự báo CPU tại 17/11/2026 09:57 VN: aajayagh: 17/11 11:15 VN; lquangnhtt: 17/11 13:17 VN. 1,9 giờ/shard, 5 CPU/account; chưa cộng API hoặc analysis.
+Dự báo lịch sử trước pause, không còn hiện hành: Giả định dự báo CPU tại 17/11/2026 09:57 VN: aajayagh: 17/11 11:15 VN; lquangnhtt: 17/11 13:17 VN. 1,9 giờ/shard, 5 CPU/account; chưa cộng API hoặc analysis.
