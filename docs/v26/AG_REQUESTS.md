@@ -68,3 +68,7 @@ Output chính xác: `D1_SEPARATORS_CORRECTED.md`. Tối đa 8 claims; thay link 
 ## AGR-18 — P1: sửa thiếu nguồn D2, vòng 1/1
 Câu hỏi: hệ thống nào trong D2 thực sự thực hiện separate → process/restore stems → remix và nguồn nào chứng minh điều đó?
 Output chính xác: `D2_SEPARATE_THEN_PROCESS_CORRECTED.md`. Tối đa 8 claims, URL canonical + version/section và đúng tên tác giả/hệ thống; kiểm MSR/MSNet, bỏ claim không có nguồn. Phân biệt separation thuần với restoration sau separation, ghi cách resumming và giới hạn leakage/phase/level nếu nguồn thực sự bàn tới. Đây là vòng sửa duy nhất của D2; không tự thêm hướng khác.
+
+## AGR-19 — P2: sửa ranking D3, vòng 1/1
+Câu hỏi: những venue trong D3 đáp ứng chính xác A*/A CORE hoặc Q1/Q2 SCImago ở năm/category nào, với scope phù hợp kết quả audit audio?
+Output chính xác: `D3_VENUES_CORRECTED.md`. Tối đa 8 claims; URL record trực tiếp CORE/ICORE hoặc SCImago, edition/year/category, scope từ trang venue, không lấy quartile từ IEEE homepage, CiteScore hoặc “high impact”. Đã kiểm ICLR A* ICORE2026 và TISMIR best-Q1 2025; category riêng còn phải ghi. Không cần deadlines hoặc review-time đoán. Đây là sửa D3, không crawl lại danh sách.
