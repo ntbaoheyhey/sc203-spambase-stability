@@ -39,14 +39,18 @@ def main():
         assert committed == source.encode(), 'Commit the exact script before GPU'
         committed_manifest = subprocess.check_output(['git','show','HEAD:'+str(path)])
         assert committed_manifest == path.read_bytes(), 'Commit the exact manifest before submission'
-        if folder.name.startswith('v26-'):
+        if folder.name.startswith(('v26-', 'v28-')):
             # v26 jobs share the established queue/capacity/exact-ref guard.
             # Bind current instructions and require committed prereg bytes.
             reading=[root/'docs/v26'/n for n in ['REQUEST_v26.md','LEARNING_NOTES.md','STATE.md']]
+            if (root/'docs/v28/REQUEST_v28.md').exists():
+                reading.extend(root/p for p in [
+                    'docs/v28/REQUEST_v28.md', 'docs/v27/LEARNING_v27.md',
+                    'docs/v28/LEARNING_v28.md'])
             reading.append(Path.home()/'Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md')
             manifest['v26_pre_submit_readback']=[dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in reading]
             for pin in manifest['inputs']:
-                if pin['ref'].startswith('docs/v26/prereg/'):
+                if pin['ref'].startswith(('docs/v26/prereg/', 'docs/v28/prereg/')):
                     prereg=Path(pin['ref']);raw=prereg.read_bytes()
                     assert hashlib.sha256(raw).hexdigest()==pin['sha256']
                     assert subprocess.check_output(['git','show','HEAD:'+str(prereg)])==raw

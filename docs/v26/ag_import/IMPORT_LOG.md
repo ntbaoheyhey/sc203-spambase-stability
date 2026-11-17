@@ -34,3 +34,33 @@
 - 2026-11-17T13:03:37.740368+00:00 — A1/AGR12 candidate `/Users/bao/Documents/ChatGPT/sc203-ag-v26/COMMUNITY_FINDINGS.md` → `docs/v26/ag_import/20261117/COMMUNITY_FINDINGS_v27.md`; SHA256 `d61999d7f528d941099aa610c88a8e2c5557cb44414004781268bc535a16c502`; nguyên byte; mẫu claim 6/3/2 bằng SHA256 rank seed20261117, bổ sung kiểm URL4/5 quyết định C4. Chưa dùng claim trước xác minh.
 
 - 2026-11-17T13:24:22.287115+00:00 — A4 `/Users/bao/Documents/ChatGPT/sc203-ag-v26/CONSISTENCY_PIPELINE_AUDIT.md` → `docs/v26/ag_import/20261117/CONSISTENCY_PIPELINE_AUDIT_v27.md`; SHA256 `bcb73cac64e0a21fb726b83a904d321bf12df68c056c64f557275fab7556a261`; nguyên byte, kiểm cả ba claim trong AG_VERIFY_LOG; không nhận self-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/CODE_AUDIT.md` → `docs/v26/ag_import/20261117_v28/CODE_AUDIT.md`; SHA256 `1bec9317c160f411f59cc5d5e5d1882410e08298d79c3da9d43153143d091f85`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/PAPER_BAR.md` → `docs/v26/ag_import/20261117_v28/PAPER_BAR.md`; SHA256 `a423000cc357ca46da7dce41ab347e55686c12ff5266c21a2625f84641f59cdd`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/NEXT_IDEAS_AG.md` → `docs/v26/ag_import/20261117_v28/NEXT_IDEAS_AG.md`; SHA256 `e39d4dbb19d3387b82f08a51a4fd867d024fd4301031122394f0f8bf5f890f94`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR12_COMMUNITY_AUDIO_EDGES.md` → `docs/v26/ag_import/20261117_v28/AGR12_COMMUNITY_AUDIO_EDGES.md`; SHA256 `ac0505eae34453c06219409687e0746b69d8d8a9713dbed5153aa5a5fa9f3240`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR14_COMMUNITY_CORRECTED.md` → `docs/v26/ag_import/20261117_v28/AGR14_COMMUNITY_CORRECTED.md`; SHA256 `d7df2336dab2b236ad905783f1c7002beba2b280ddc8032f3f27b44a5b1ead3c`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR15_CONSISTENCY_CORRECTED.md` → `docs/v26/ag_import/20261117_v28/AGR15_CONSISTENCY_CORRECTED.md`; SHA256 `7259a146f4057ae4522c2e98ea25f1d91356dc797c030a8fa2fedc652b16daba`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/ISSUE_PATTERNS.md` → `docs/v26/ag_import/20261117_v28/ISSUE_PATTERNS.md`; SHA256 `c0ed01c674996e4f7b6c2e68479071c32effd3801dcc61bde5e3bd92634f2a90`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/VAE_PADDING_AUDIT.md` → `docs/v26/ag_import/20261117_v28/VAE_PADDING_AUDIT.md`; SHA256 `1b93c1e2314610cc64f0c4a6e81d570c7e4c2f7e0c4a7ed00a464f7599928f03`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/BUFFER_ALIGNMENT_AUDIT.md` → `docs/v26/ag_import/20261117_v28/BUFFER_ALIGNMENT_AUDIT.md`; SHA256 `8117d2f39955ae06bf283b04e9145b76bc5ca6c4eaf6ea1fa6c2d1061ce39b99`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/NORMALIZATION_AUDIT.md` → `docs/v26/ag_import/20261117_v28/NORMALIZATION_AUDIT.md`; SHA256 `405dc71e80f96c5607de34397ab39f2c1b71fcf2cb382016f178315dd715895e`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/DT_TYPE_AUDIT.md` → `docs/v26/ag_import/20261117_v28/DT_TYPE_AUDIT.md`; SHA256 `d3d828be76cc2e3ef99e03c65f386126d03c27031c3ae6c54a4d57ed89d40610`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/STITCHING_AUDIT.md` → `docs/v26/ag_import/20261117_v28/STITCHING_AUDIT.md`; SHA256 `329168f18e685f2be79105ba5ba677e0aa365dcb6d1dbddb10fd8fe13bacd36b`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/D1_SEPARATORS.md` → `docs/v26/ag_import/20261117_v28/D1_SEPARATORS.md`; SHA256 `db08597f228ffdb9d50ed79ab07b8b5872bde78637cae35bc0687ec16af4cd4d`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/D2_SEPARATE_THEN_PROCESS.md` → `docs/v26/ag_import/20261117_v28/D2_SEPARATE_THEN_PROCESS.md`; SHA256 `c964c0da5ba2dc93cd7589103d2c2c7fd7efb37c73fa86ae1e71d0493cc335eb`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/D3_VENUES.md` → `docs/v26/ag_import/20261117_v28/D3_VENUES.md`; SHA256 `45ca498c6f9b0d029da49f6868deedc885eb4ace8851db26b15166e4ac9ba9de`; nguyên byte; chưa dùng claim trước spot-check.

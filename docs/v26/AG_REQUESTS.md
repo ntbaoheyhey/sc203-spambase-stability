@@ -53,3 +53,18 @@ Output `AGR13_REPORT_CONSISTENCY.md`, tối đa mười chênh lệch có file:l
 
 ## AGR-15 — P2: một vòng sửa duy nhất A4, đối chiếu đúng manifest
 Đọc mục A4 mới trong AG_VERIFY_LOG và các link manifest ở cuối PIPELINE_AUDIT. Trả `AGR15_CONSISTENCY_CORRECTED.md`, tối đa ba claim, mỗi claim có HEAD/thời điểm, câu báo cáo, đường dẫn đầy đủ và JSON key. K2/K4/K1+ dùng `outputs/v25/jobs/v26-.../manifest.json`, trường `outputs`, cùng receipt `outputs/v27/provenance/a4_consistency_verified_20261117.json`; JSON importance của Phase A không là nguồn đối chiếu K-track. Nếu không đọc được file thì ghi UNVERIFIED, không suy MISMATCH. Đây là vòng sửa 1/1 cho CONSISTENCY_PIPELINE_AUDIT; claim còn thiếu nguồn sau đó bị bỏ, không yêu cầu sửa tiếp. Không tính metric/CI và không sửa repo.
+
+## Điều phối v28 — chỉ nhận việc từ Codex
+Đọc `docs/v28/REQUEST_v28.md`; D1/D2 đã nhận, D3 là task mặc định còn thiếu ở lần kiểm. Không giao lại D1–D3; hoàn tất D3 rồi chỉ làm các request dưới. Mỗi file tối đa 10 claims, mỗi claim có URL thật, version/commit, phần thực sự đã mở; tiếng Việt có khoảng trắng. Không audit code mới hoặc tự mở bug hunts. Không gửi thông điệp, không dùng Kaggle/git, chỉ ghi thư mục A.
+
+## AGR-16 — P1: codec trên vocal đơn và mix (V-L3)
+Câu hỏi: bằng chứng công bố hoặc báo cáo gốc nào so codec/VAE trên solo vocal với dense mix và chỉ ra nguyên nhân của artifact được mô tả là robotic/metallic?
+Output chính xác: `AGR16_CODEC_VOCALS.md`. Tối đa 10 claims từ paper, code/model card và community gốc; phân biệt RVQ codec với continuous Oobleck VAE, phép đo với anecdote. Ghim version/commit và section đọc, ghi rõ khi không có paired comparison. Không dùng E1 làm nhãn đã validated; không nghe audio.
+
+## AGR-17 — P1: sửa thiếu nguồn D1, vòng 1/1
+Câu hỏi: những claim trong D1 về separator nào còn đứng vững khi ghim đúng repo, weights licence và bằng chứng compute?
+Output chính xác: `D1_SEPARATORS_CORRECTED.md`. Tối đa 8 claims; thay link BS-Roformer chưa được xác minh, bỏ “industry-leading/minimal” nếu không có benchmark rõ; tách licence code và weights, checkpoint/version, sample rate, memory/runtime có nguồn hay chỉ giả định. Đây là sửa D1 đã có, không crawl lại phạm vi. Không có T4 measurement thì ghi chưa đo.
+
+## AGR-18 — P1: sửa thiếu nguồn D2, vòng 1/1
+Câu hỏi: hệ thống nào trong D2 thực sự thực hiện separate → process/restore stems → remix và nguồn nào chứng minh điều đó?
+Output chính xác: `D2_SEPARATE_THEN_PROCESS_CORRECTED.md`. Tối đa 8 claims, URL canonical + version/section và đúng tên tác giả/hệ thống; kiểm MSR/MSNet, bỏ claim không có nguồn. Phân biệt separation thuần với restoration sau separation, ghi cách resumming và giới hạn leakage/phase/level nếu nguồn thực sự bàn tới. Đây là vòng sửa duy nhất của D2; không tự thêm hướng khác.
