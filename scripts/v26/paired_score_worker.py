@@ -106,6 +106,13 @@ def main(spec):
         write_line(out/'alignment.jsonl',dict(source_id=sid,item_id=item['item_id'],global_lags=lag_rows,aligned_common_limits=limits,base_trim_frames=1323000-N,support_id=support_id,audio=audio_pins))
         for arm in ARMS:
             begin=time.perf_counter();counts=0;cache={}
+            if spec['item']=='k2' and arm not in ['C','X']:
+                from artifact_features import basic_compare
+                features=basic_compare(waves[arm],clean,SR,codes=['E3','E5'])
+                write_line(out/'diagnostics'/'e3-e5.jsonl',dict(source_id=sid,arm=arm,
+                    support_id=support_id,support_frames=N,aligned=False,features=features,
+                    feature_code_sha256=spec['source_hashes']['artifact_features.py'],
+                    interpretation='Descriptive unvalidated continuous features; E3 envelope decorrelation, E5 derivative/flatness composite'))
             for aligned in [False,True]:
                 if aligned and limits is None:
                     write_line(out/'missing.jsonl',dict(source_id=sid,arm=arm,aligned=True,reason='one_or_more_undefined_global_lags'));continue

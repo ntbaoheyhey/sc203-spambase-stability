@@ -38,6 +38,12 @@ def main():
     arms=['C','X','S_on','S_off','S_fix'] if args.item=='k1plus' else ['C','X','zero_g1','zero_g2','oracle_g1','oracle_g2']
     pairs=[['S_on','S_off'],['S_fix','S_off'],['chunk2','S_off']] if args.item=='k1plus' else [['oracle_g1','zero_g1'],['oracle_g2','zero_g1'],['zero_g2','zero_g1'],['oracle_g2','zero_g2']]
     spec=dict(job=job,kernel_ref=ref,account='aajayagh',code_commit=commit,item=args.item,phase=phase,cohort=cohort,cohort_sha256=sha(cp),parts=parts,arms=arms,contrasts=pairs,primary_arm='S_on' if args.item=='k1plus' else 'oracle_g1',baseline_arm='S_off' if args.item=='k1plus' else 'zero_g1',offline_bootstrap=dict(old['spec']['offline_bootstrap'],account='aajayagh'))
+    inference_root='k1plus-inference' if args.item=='k1plus' else 'k6-oracle'
+    ip,im,ir=verified(f'v26-{args.item}-inference-{phase}-r1',inference_root+'/result.json')
+    assert ir['cohort_sha256']==sha(cp) and ir['n_sources']==16;inputs.append(ip)
+    runtime_arms=[a for a in arms if a not in ['C','X']]
+    spec['inference_runtime']=dict(arms=runtime_arms,model_load_s_by_worker=ir['model_load_s_by_worker'],worker_wall_s=ir['wall_s'],
+        rows=[dict(source_id=r['source_id'],arms={a:r['arms'][a]['record']['pipeline_s_including_export'] for a in runtime_arms}) for r in ir['rows']])
     blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
     code='import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="'+blob+'"\nif __name__=="__main__":\n    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n    for n,s in b["files"].items():Path(n).write_text(s)\n    sys.path.insert(0,str(Path.cwd()))\n    from offline_bootstrap_worker import main as bootstrap\n    bootstrap(b["spec"]["offline_bootstrap"])\n    from pilot_aggregate import main\n    main(b["spec"])\n'
     ast.parse(code);(folder/'run.py').write_text(code)

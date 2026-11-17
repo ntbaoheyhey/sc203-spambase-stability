@@ -70,7 +70,20 @@ def main():
     paths = {'paired_score_worker.py': 'scripts/v26/paired_score_worker.py',
              'k4_contract.py': 'scripts/v26/k4_contract.py', 'test_k4.py': 'tests/v26/test_k4.py',
              'segments.py': 'src/v25/toolkit/segments.py', 'align.py': 'src/v25/toolkit/align.py'}
-    if boundary:paths['boundary_score_worker.py']='scripts/v26/boundary_score_worker.py'
+    if boundary:
+        paths.update({'boundary_score_worker.py':'scripts/v26/boundary_score_worker.py',
+                      'boundary_contract.py':'scripts/v26/boundary_contract.py',
+                      'pilot_contract.py':'scripts/v26/pilot_contract.py',
+                      'test_boundary_score.py':'tests/v26/test_boundary_score.py'})
+    diagnostic_inputs=[]
+    if args.item=='k2':
+        paths['artifact_features.py']='src/v25/toolkit/artifact_features.py'
+        for code in ['e3','e5']:
+            old_manifest=Path('outputs/v25/jobs')/('ear-pair-'+code+'-full40-cont-p0-r1')/'manifest.json'
+            old_pin=json.loads(old_manifest.read_text())
+            assert old_pin['status']=='COMPLETE' and old_pin['source_hashes']['artifact_features.py']==sha(paths['artifact_features.py'])
+            diagnostic_inputs.append(old_manifest)
+        diagnostic_inputs.append(Path('docs/v26/prereg/K2_DIAGNOSTIC_FEATURES.md'))
     files.update({n: Path(p).read_text() for n, p in paths.items()})
     for n, source in files.items():
         if n.endswith('.py'):
@@ -108,7 +121,7 @@ def main():
                         kernel_sources=[im['kernel_ref'], sm['kernel_ref'],
                                         'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'])
         manifest = dict(account='aajayagh', kernel_ref=ref, code_commit=commit,
-                        inputs=[dict(ref=str(p), sha256=sha(p)) for p in [cp, ip, sp, prereg, fixture]],
+                        inputs=[dict(ref=str(p), sha256=sha(p)) for p in [cp, ip, sp, prereg, fixture]+diagnostic_inputs],
                         source_hashes=spec['source_hashes'], script_sha256=sha(folder/'run.py'),
                         outputs=[], start_utc=None, end_utc=None, gpu_hours=0, cpu_hours=0,
                         status='PREPARED', failure_cause=None, timeout_s=43200, attempt=1,

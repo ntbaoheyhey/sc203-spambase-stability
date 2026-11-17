@@ -8,6 +8,14 @@ from paired_score_worker import main as paired_main
 def main(spec):
     assert Path('/kaggle/input').exists() and spec['item'] in ['k2','k3']
     from metric_runtime import sha
+    import unittest
+    root=Path('boundary-score');root.mkdir()
+    suite=unittest.defaultTestLoader.loadTestsFromName('test_boundary_score')
+    assert suite.countTestCases()==7
+    with (root/'unit-tests.log').open('w') as log:
+        checked=unittest.TextTestRunner(stream=log,verbosity=2).run(suite)
+    (root/'fixtures.json').write_text(json.dumps(dict(tests=checked.testsRun,all_pass=checked.wasSuccessful()))+'\n')
+    assert checked.wasSuccessful() and checked.testsRun==7
     start=time.perf_counter()
     supports=[('common',1320960)]+([('full',1323000)] if spec['item']=='k3' else [])
     parts=[]

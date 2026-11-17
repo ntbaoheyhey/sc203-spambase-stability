@@ -26,12 +26,12 @@ def main(spec):
     assert interval([0.,0.,0.])['ci95']==[0.,0.]
     assert interval([1.,2.,3.])['mean']==2.
     assert interval([])['ci95'] is None
-    started=time.perf_counter();out=Path('pilot-aggregate');out.mkdir()
+    started=time.perf_counter();out=Path(spec.get('output_root','pilot-aggregate'));out.mkdir(parents=True)
     ids=spec['cohort']['pilot_source_ids'];assert len(ids)==len(set(ids))==16
     primary=spec['primary_arm'];baseline=spec['baseline_arm'];PAIRS=spec['contrasts']
     rows={};embeddings={};profiles={};seen=set();bindings=set();regions={}
     for pin in spec['parts']:
-        hits=[p for p in Path('/kaggle/input').rglob('paired-score/result.json') if sha(p)==pin['sha256']];assert len(hits)==1
+        hits=[p for p in Path('/kaggle/input').rglob(pin.get('result_path','paired-score/result.json')) if sha(p)==pin['sha256']];assert len(hits)==1
         base=hits[0].parent;r=json.loads(hits[0].read_text());assert r['status']=='COMPLETE_FRESH_PAIRED_SCORE_PART'
         assert r['cohort_sha256']==spec['cohort_sha256'] and r['n_sources']==4
         assert not seen.intersection(r['source_ids']);seen.update(r['source_ids']);bindings.add(r['evaluator_binding'])
@@ -123,8 +123,23 @@ def main(spec):
     # Preserve all candidates; no selection or multiplicity-adjusted claim.
     with (out/'position-candidates.jsonl').open('w') as f:
         for r in candidates:f.write(json.dumps(r,allow_nan=False)+'\n')
-    decision=pilot_decision(rows,ids,spec)
+    decision=spec.get('decision_override')
+    if decision is None:decision=pilot_decision(rows,ids,spec)
     dump(out/'pilot-decision.json',decision)
+    if spec.get('inference_runtime'):
+        runtime=spec['inference_runtime'];per_arm={};contrasts={}
+        for arm in runtime['arms']:
+            values=[r['arms'][arm] for r in runtime['rows'] if r['source_id'] in ids]
+            assert len(values)==16
+            per_arm[arm]=interval(values)
+        for left,right in PAIRS:
+            if left not in runtime['arms'] or right not in runtime['arms']:continue
+            rr=[r for r in runtime['rows'] if r['source_id'] in ids]
+            contrasts[left+'-'+right]=dict(seconds=interval([r['arms'][left]-r['arms'][right] for r in rr]),
+                relative_delta=interval([r['arms'][left]/r['arms'][right]-1 for r in rr]))
+        dump(out/'inference-runtime.json',dict(per_arm=per_arm,contrasts=contrasts,
+            model_load_s_by_worker=runtime['model_load_s_by_worker'],worker_wall_s=runtime['worker_wall_s'],
+            scope='Recorded inference pipeline including reference/policy and export; model setup listed separately; first-call warmup retained'))
     result=dict(status='COMPLETE_FRESH_PILOT_AGGREGATE',verdict='KILL' if decision['next_action']=='KILL' else 'INCONCLUSIVE',next_action=decision['next_action'],decision=decision,item=spec['item'],n_sources=16,bootstrap_draws=10000,seed=20261117,cohort_sha256=spec['cohort_sha256'],evaluator_binding=next(iter(bindings)),n_scalar_rows=len(summaries),n_interactions=len(interactions),candidate_count=len(candidates),wall_s=time.perf_counter()-started,gpu_h=0,files=[dict(path=p.name,sha256=sha(p),bytes=p.stat().st_size) for p in sorted(out.iterdir()) if p.is_file()],fad_ci='point estimate at pilot; mandatory at scale before WIN',official_split='train',fresh_test_accessed=False)
     dump(out/'result.json',result)
 
