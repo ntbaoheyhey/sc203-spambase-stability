@@ -21,8 +21,10 @@ def sha(path):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--reuse-scored-job')
+    parser.add_argument('--embed-collected-score', action='store_true')
     parser.add_argument('--attempt',type=int,choices=[1,2,3],default=1)
     args=parser.parse_args()
+    assert not args.embed_collected_score or args.reuse_scored_job
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     name = 'v26-k1plus-score-pilot-p0-r1'
     prior = Path('outputs/v25/jobs')/name
@@ -59,6 +61,24 @@ def main():
         assert {k:v for k,v in rr['source_hashes'].items() if k!='decision_profile_parity.py'}=={
             k:v for k,v in spec['source_hashes'].items() if k!='decision_profile_parity.py'}
         reuse_ref=rm['kernel_ref'];spec['parity_scored']=dict(ref=reuse_ref,sha256=sha(reuse_path))
+        if args.embed_collected_score:
+            rejected=Path('outputs/v25/jobs/v26-k1plus-decision-parity-r2/manifest.json')
+            rejected_manifest=json.loads(rejected.read_text())
+            assert rejected_manifest['status']=='SUBMISSION_REJECTED'
+            assert reuse_ref in rejected_manifest['failure_cause']['invalid_kernels']
+            # Reuse the same owner's already-collected metadata through the existing
+            # source bundle. No new upload service, dataset, or FAD transport route.
+            payload={}
+            available={o['path']:o['sha256'] for o in rm['outputs']}
+            for rel in ['result.json',*[pin['path'] for pin in rr['files']]]:
+                relative=Path(rel)
+                assert not relative.is_absolute() and '..' not in relative.parts
+                local=reuse_path.parent/relative
+                assert available[str(local)]==sha(local)
+                payload[rel]=local.read_bytes().decode('utf-8')
+                assert payload[rel].encode('utf-8')==local.read_bytes()
+            spec['parity_scored_payload']=payload
+            spec['parity_scored']['reuse_route']='hash_bound_same_owner_source_bundle'
     for n,s in files.items():
         if n.endswith('.py'): ast.parse(s, filename=n)
     blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
@@ -74,12 +94,15 @@ def main():
     metadata = json.loads((prior/'kernel-metadata.json').read_text())
     metadata.update(id=ref,title='SC203 '+job)
     metadata['kernel_sources'].append(m['kernel_ref'])
-    if reuse_ref:metadata['kernel_sources']=[m['kernel_ref'],reuse_ref]
+    if reuse_ref:metadata['kernel_sources']=[m['kernel_ref']]+([] if args.embed_collected_score else [reuse_ref])
     assert metadata['is_private'] and not metadata['enable_gpu']
     inputs = [p, prior/'run.py', Path('docs/v28/REQUEST_v28a.md'), Path('docs/v28/DECISIONS.md'),
               Path('docs/v26/prereg/K1plus.md'), Path('scripts/v26/paired_score_worker.py'),
               Path('scripts/v28/decision_profile_parity.py')]
     if reuse_path:inputs.append(reuse_path)
+    if args.embed_collected_score:
+        inputs.extend(reuse_path.parent/rel for rel in spec['parity_scored_payload'] if rel!='result.json')
+        inputs.append(rejected)
     manifest = dict(account='aajayagh',kernel_ref=ref,code_commit=spec['code_commit'],
                     inputs=[dict(ref=str(x),sha256=sha(x)) for x in inputs],
                     source_hashes=spec['source_hashes'],script_sha256=hashlib.sha256(code.encode()).hexdigest(),

@@ -55,3 +55,6 @@ Rà byte đã thấy pilot cũ thiếu nhãn metadata support_id, trong khi các
 
 ## 2026-11-17T17:33:32.727376+00:00 — parity r1 terminal, remedy dùng lại score
 Đã mở log r1: scorer hoàn tất một nguồn1430325, sau đó comparator dừng ở rows/C/raw/whole. Toàn bộ output đã kiểm SHA; danh sách field xác nhận pilot lịch sử thiếu support_id. Chưa kết luận số liệu parity PASS. Gói r2 dùng lại chính output r1 trên Kaggle, chỉ chuẩn hóa nhãn common đã mô tả; không inference/model/metric lại, không tăng nguồn hoặc nới dung sai số. Receipt `outputs/v28/provenance/decision_parity_r1_diagnosis.json`. Đây là remedy1 của cùng fixture, không mở fixture mới.
+
+## 2026-11-17T17:37:19.941245+00:00 — Kaggle từ chối mount kernel ERROR
+Manifest r2 có SUBMISSION_REJECTED, invalid_kernels chỉ ref r1; không có run parity thứ hai. Remedy tiếp theo dùng bản JSON đã thu/hash của chính nguồn1430325 trong source bundle hiện hữu trên cùng aajayagh, đối chiếu result/files SHA trên Kaggle trước so exact. Không dataset mới, không thay sharing, không chạy lại audio/model/metric và không dùng helper embedding transport/FAD. R3 vẫn cùng fixture một nguồn; gate của16 package còn khóa tới PASS thật. Giữ nguyên r1/r2 và bằng chứng lỗi.

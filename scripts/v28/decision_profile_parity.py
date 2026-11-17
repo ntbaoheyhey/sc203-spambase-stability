@@ -32,10 +32,20 @@ def main(spec):
     started = time.perf_counter()
     if spec.get('parity_scored'):
         reuse = spec['parity_scored']
-        matches = [p for p in Path('/kaggle/input').rglob('paired-score/result.json')
-                   if sha(p) == reuse['sha256']]
-        assert len(matches) == 1
-        actual_root = matches[0].parent
+        if spec.get('parity_scored_payload'):
+            assert reuse['reuse_route']=='hash_bound_same_owner_source_bundle'
+            actual_root=Path('parity-scored');actual_root.mkdir(exist_ok=False)
+            for name,content in spec['parity_scored_payload'].items():
+                rel=Path(name)
+                assert not rel.is_absolute() and '..' not in rel.parts
+                dest=actual_root/rel;dest.parent.mkdir(parents=True,exist_ok=True)
+                dest.write_bytes(content.encode('utf-8'))
+            assert sha(actual_root/'result.json')==reuse['sha256']
+        else:
+            matches = [p for p in Path('/kaggle/input').rglob('paired-score/result.json')
+                       if sha(p) == reuse['sha256']]
+            assert len(matches) == 1
+            actual_root = matches[0].parent
     else:
         from paired_score_worker import main as score
         score(spec)

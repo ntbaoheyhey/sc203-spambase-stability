@@ -4,7 +4,7 @@ K6 oracle ưu tiên đầu: aajayagh/sc203-v26-k6-score-oracle-pilot-p3-r1 RUNNI
 K5 aggregate COMPLETE đã thu; viết verdict sau K6. K2 aajayagh/sc203-v26-k2-score-pilot-p0-r1 và p1-r1 RUNNING.
 K1+ scale aajayagh/sc203-v26-k1plus-score-scale-p0-p0-r1 và p0-p1-r1 RUNNING; 10 shard giữ khóa.
 V0 p0/p1/p2 COMPLETE đã thu; lquangnhtt/sc203-v28-v0-score-diagnostic-p3-r1 RUNNING; gate không đổi.
-Parity r1 ERROR tại comparator sau score COMPLETE; r2 PREPARED tái kiểm cùng output, chưa PASS.
+Parity r1 score COMPLETE/comparator ERROR; r2 bị từ chối mount ERROR; r3 PREPARED tái dùng JSON/hash, chưa PASS.
 16 PREPARED K1+/K2/K3 giữ v28a_profile_pending; không hủy/submit lại active refs hoặc nới numeric tolerance.
 Dispatcher duy nhất10177, caffeinate10178; kiểm process+log đang tiến; không khởi tạo dispatcher mới.
 Auto-wake sc203-v28-phi-n-m-i-t-th-c ACTIVE/15 phút, đúng chat; v28a đã trong prompt; không tạo trùng.
@@ -16,5 +16,5 @@ DRIFT Current: K6 verdict và profile decision v28a; thuộc v28 §5 và v28a.
 DRIFT Action: thu terminal, remedy cùng fixture, aggregate; không đi trước K7.
 NEXT_ACTIONS:
 1. `.qa/v15-remote/bin/python scripts/v26/prepare_pilot_aggregate.py k6` sau p3 COMPLETE/thu/hash PASS.
-2. `.qa/v15-remote/bin/python scripts/v28/apply_decision_profile.py` chỉ sau r2 PASS/thu, rồi commit package trước dispatch.
+2. `.qa/v15-remote/bin/python scripts/v28/apply_decision_profile.py --parity-job v26-k1plus-decision-parity-r3` chỉ sau r3 PASS/thu, rồi commit package trước dispatch.
 3. `.qa/v15-remote/bin/python scripts/v28/prepare_v0_aggregate.py` sau đủ bốn scorer COMPLETE/thu/hash PASS.
