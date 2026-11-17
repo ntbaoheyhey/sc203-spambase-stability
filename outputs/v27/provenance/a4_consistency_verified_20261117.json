@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-17T13:24:31.341083+00:00",
+  "import_sha256": "bcb73cac64e0a21fb726b83a904d321bf12df68c056c64f557275fab7556a261",
+  "import_path": "docs/v26/ag_import/20261117/CONSISTENCY_PIPELINE_AUDIT_v27.md",
+  "claims_checked": "all three A4 claims; no sampling needed",
+  "checks": [
+    {
+      "manifest": "outputs/v25/jobs/v26-k2-inference-pilot-r1/manifest.json",
+      "manifest_sha256": "2741f36536fa4038bc03d210e71c3366e26b0491d443a2ae8b3631901bb7fab8",
+      "kernel_ref": "aajayagh/sc203-v26-k2-inference-pilot-r1",
+      "local_output_hashes_pass": 153,
+      "remote_only_outputs": 0
+    },
+    {
+      "manifest": "outputs/v25/jobs/v26-k4-aggregate-r1/manifest.json",
+      "manifest_sha256": "cbca94d1b7419f79f95903a5228fdabd546c41a8f795bd541d8b6ddc72df7390",
+      "kernel_ref": "lquangnhtt/sc203-v26-k4-aggregate-r1",
+      "local_output_hashes_pass": 29,
+      "remote_only_outputs": 0
+    },
+    {
+      "manifest": "outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/manifest.json",
+      "manifest_sha256": "4b65231f7e4e4ad87c331f116163d26759be59784b3ef7e4f082397a436614c5",
+      "kernel_ref": "aajayagh/sc203-v26-k1plus-aggregate-pilot-r1",
+      "local_output_hashes_pass": 30,
+      "remote_only_outputs": 1
+    }
+  ],
+  "local_scientific_compute": false,
+  "conclusion": "A4 compares K-track provenance against unrelated Phase A importance JSON; all three claimed discrepancies unsupported."
+}

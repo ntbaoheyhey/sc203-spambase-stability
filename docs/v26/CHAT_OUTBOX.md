@@ -1,3 +1,20 @@
+## 2026-11-17T13:26:35.089972+00:00 — kiểm A4 và hoàn thiện checkpoint R2/prior art
+
+Đã kiểm: cả ba claim A4 đối chiếu sai nguồn Phase A; 153 K2 + 29 K4 + 30 K1+ local hashes đều PASS. Đã thêm link manifest trong audit.
+Sửa câu cũ “replication v26 chưa chạy” ở hàng K1; pilot K1+ đã chạy và có verdict riêng, chưa WIN scale.
+R2 có prior art PR5; PDF 3 trang chính + 1 phụ lục, SHA dbb1ea27bb16608ee52bddb7b388bce509178cea965f9f9320f13c58be1ca5ef. C1–C9 có notes theo scope đã đọc.
+AGR14 cho COMMUNITY_FINDINGS và AGR15 cho A4 là tối đa một vòng sửa mỗi file; không chờ phản hồi để chạy job.
+Poll exact refs 13:24Z: chưa có terminal mới; dispatcher và automation hiện có tiếp tục. M1 chưa tới mốc freeze; F8 trống.
+Handoff: `docs/v27/HANDOFF_20261117T132635Z.md`. Không có kết quả chất lượng mới trong checkpoint này.
+
+## 2026-11-17T13:13:02.197242+00:00 — R2 bổ sung prior art; ghi chú C1–C9 đã có
+
+Đã kiểm: upstream SonicMaster PR5 mở24/08/2026 đã đề xuất VAE-native geometry/clock fix; còn open, chưa merged, head cdf43061f2474e54ec91bd0b4903eb3e5d15a229.
+Helper vẫn lặp start<total; chưa đồng nhất với chính sách bỏ chunk dư. R2 thêm attribution và giới hạn novelty; giữ nguyên arms/gates đang chạy.
+Đã kiểm ba claim mẫu COMMUNITY_FINDINGS; quote/diễn giải còn sai, hai URL tiếng Trung chưa xác minh. Chỉ giữ facts tự đọc; AGR14 là vòng sửa duy nhất.
+C1–C9 có note theo phạm vi thực đọc; Chinese seam report và các câu hỏi thực nghiệm vẫn mở. Không đổi việc học thành claim quality đã đo.
+Commit kết quả K1+/K4 và stage48 đã push:01f1f6dde9. Chưa có WIN scale hoặc kết quả full-song tự nhiên.
+
 ## 2026-11-17T13:00:33.608020+00:00 — K1+ tiếp tục scale64; K4 hoàn tất; R2 cập nhật
 
 Đã kiểm: K1+ pilot16 raw tail S_on−S_off: ΔPQ +0,2662 [0,1816;0,3529], ΔViSQOL +0,2252 [0,1628;0,2918]; quyết định SCALE_TO_64, chưa WIN.

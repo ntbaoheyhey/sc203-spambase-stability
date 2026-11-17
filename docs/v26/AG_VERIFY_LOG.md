@@ -116,3 +116,29 @@ Import nguyên byte SHA `5f12afc24914010115b02d4c7a5d826688f31dcf77d3c1ae665511a
 | Stitch code sửa dòng | `U/infer_single.py:172–183` đối chiếu `nl -ba` | PASS blended179/cat180–183. Claim comb filtering cho mọi tín hiệu không phải kết quả đã đo; chỉ dùng cơ chế origin sớm và số trace đã có. |
 
 File có FAIL nên vẫn chỉ dùng từng claim tự kiểm. Không đổi bản import. Các suy đoán phase/harmonic/audio-compute không trở thành facts trong R2 hoặc prereg.
+
+## 2026-11-17T13:11:21.170997+00:00 — COMMUNITY_FINDINGS_v27, một lượt kiểm mẫu
+
+Đã import nguyên byte SHA `d61999d7f528d941099aa610c88a8e2c5557cb44414004781268bc535a16c502`. Lấy mẫu claim6/3/2 bằng rank SHA256(`20261117:COMMUNITY_FINDINGS:<id>`), thêm4/5 vì là nguồn tiếng Trung được nhấn mạnh. Không nhận SELF_CHECK làm bằng chứng.
+
+| Claim | Kết quả | Phạm vi kiểm và xử lý |
+|---|---|---|
+| 6 — SonicMaster không có issue seam/click và mitigation theo general docs | FAIL về mức hỗ trợ | Mở repo/all issues (6 entries), issue1 và PR5. [Issue1](https://github.com/AMAAI-Lab/SonicMaster/issues/1) là báo cáo volume fluctuation, chưa causal fix; [PR5](https://github.com/AMAAI-Lab/SonicMaster/pull/5) đã có geometry/clock fix từ24/08. Link repo không chứng minh vắng báo cáo hoặc khuyến nghị tổng quát. Chỉ nhận các facts tự đọc, không nhận claim âm rộng. |
+| 3 — issue147 và WebDataset | FAIL quote/diễn giải fix | Đọc body và toàn bộ4 comments [issue147](https://github.com/Stability-AI/stable-audio-tools/issues/147). Có user report file cực dài làm loader lỗi; comment cuối báo lọc oversized files giúp chạy tiếp. WebDataset được người khác nói giảm một vấn đề memory leak, không phải fix cuối đã kiểm cho artifact âm thanh. Câu gắn nhãn Verbatim trong file không khớp nguyên văn. |
+| 2 — issue196/137, normalization−3dB | FAIL quote/khái quát | Đọc body và3 comments mỗi issue. [Comment196](https://github.com/Stability-AI/stable-audio-tools/issues/196#issuecomment-2889245204) có anecdote normalization khoảng−3dB; không chứng minh latent-space break hoặc causal fix. [137](https://github.com/Stability-AI/stable-audio-tools/issues/137) nghi chưa load VAE đúng. Không có câu Verbatim như file nêu. |
+| 4 — CSDN | UNVERIFIED, loại khỏi bằng chứng | Mở URL `your_tech_path/article/details/AI_Audio_Seams` thất bại; không có nội dung nguồn để đối chiếu. Không kết luận URL chắc chắn không tồn tại chỉ từ lỗi truy cập. |
+| 5 — Aliyun | UNVERIFIED, loại khỏi bằng chứng | Mở URL `/article/VAE_Artifacts` thất bại; không xác minh được tác giả/ngày/đoạn trích. |
+
+Quyết định: chỉ dùng facts tự kiểm (các báo cáo có giới hạn và PR5); không dùng câu quote hoặc nguồn4/5. AGR14 là vòng sửa duy nhất cho file này. Sau đó claim vẫn FAIL/UNVERIFIED bị bỏ, không thêm vòng sửa. Không nghe hoặc tải audio trong issues.
+
+## 2026-11-17 13:24 UTC — A4 CONSISTENCY_PIPELINE_AUDIT, kiểm cả ba claim
+
+Import nguyên byte SHA256 `bcb73cac64e0a21fb726b83a904d321bf12df68c056c64f557275fab7556a261`. File chỉ có ba claim nên kiểm toàn bộ, không cần lấy mẫu. Bằng chứng: `outputs/v27/provenance/a4_consistency_verified_20261117.json`; Mac chỉ đọc metadata và hash, không tính metric hoặc CI.
+
+| Claim của A4 | Kết quả | Đối chiếu đã thực hiện |
+|---|---|---|
+| K1 ở PIPELINE_AUDIT dòng 7 thiếu chunk metadata hashes trong importance-SonicMaster-fad_clap.json | FAIL: sai claim và sai nguồn | Dòng 7 là kết quả TRAIN12 kế thừa, không nêu count hash. K1+ ở dòng 9; manifest `v26-k1plus-aggregate-pilot-r1` có đúng 30 local outputs, kiểm SHA256/bytes đều PASS. JSON importance thuộc Phase A. |
+| K4 aggregate hashes không có trong importance-summary.json | FAIL: sai nguồn | Manifest `v26-k4-aggregate-r1` có đúng 29 outputs; mọi file tồn tại, bytes và SHA256 PASS. Không thể suy mismatch K4 từ summary của Phase A. |
+| K2 có 153 metadata hashes nhưng không thấy trong importance-inputs.json | FAIL: sai nguồn | Manifest `v26-k2-inference-pilot-r1` có 153 outputs; kiểm lại toàn bộ bytes/SHA256 PASS, khớp receipt `outputs/v26/provenance/k2_inference_verified.json`. |
+
+Không nhận kết luận của A4 rằng bằng chứng ở dataset chưa công bố hoặc archive khác. Đã thêm link trực tiếp đến ba manifest trong bảng audit để giảm nhầm nguồn. Tự phát hiện và sửa một câu cũ ở hàng K1: “replication v26 chưa chạy” không còn đúng sau pilot K1+; đây là lỗi trạng thái mô tả, không đổi số hoặc verdict. AGR15 là tối đa một vòng sửa của A4, không chặn job/verdict; claim vẫn không đủ nguồn sẽ bị bỏ.
