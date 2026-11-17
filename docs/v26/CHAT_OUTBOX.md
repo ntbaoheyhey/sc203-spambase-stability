@@ -1,3 +1,10 @@
+## 2026-11-17T22:06:34.212563+00:00 — K2 p0 COMPLETE, bằng chứng đã kiểm
+Đã kiểm: 132 output hashes, 24 source hashes, 8 input hashes; đủ 240 cells quyết định/80 whole embeddings, không thiếu metric quyết định.
+40 registry rows do dispatcher nhập khớp nguyên bản; nguồn `outputs/v28/provenance/k2_pilot_p0_verified.json`.
+K2 có điểm 4/16, gồm 2/8 selection và 2/8 confirmation; p1 RUNNING, p2/p3 giữ khóa. Không chọn arm hoặc viết pilot verdict từ subset.
+R2/audit/PAPER_DECISION cập nhật trạng thái thực; đánh giá paper chưa đủ bằng chứng không đổi.
+Giữ 16 holds, K7/generality/F8 và A queues đã đóng; không submit/hủy/thu trùng hoặc tính metric trên Mac.
+
 ## 2026-11-17T21:18:14.525034+00:00 — độ phủ K2 và giới hạn paper đã làm rõ
 Đã kiểm cohort/package: K2 chia shard đan xen; hai job p0/p1 hoàn tất chỉ cho 4/8 selection và 4/8 confirmation. Chưa chọn limiter hoặc viết verdict từ tập thiếu.
 Nguồn: `outputs/v28/provenance/k2_pilot_source_coverage_20261117T2115Z.json`; cả 16 holds còn nguyên.
