@@ -1,7 +1,9 @@
 # Tự thức v28
 
-Đã kiểm: cập nhật automation hiện có `sc203-v27-t-th-c`, tên `SC203 v27 tự thức`, ACTIVE mỗi 15 phút. Không tạo automation thứ hai. Khi reconcile, trạng thái thực tế là PAUSED; lệnh resume v28 cho phép bật lại. Giữ target chat hiện có.
+Phiên mới: người dùng trực tiếp yêu cầu tạo lịch riêng cho chat mới và hủy yêu cầu dừng cũ. Đã tạo `sc203-v28-phi-n-m-i-t-th-c`, tên `SC203 v28 phiên mới tự thức`, ACTIVE mỗi 15 phút, target `01a1e9cb-72c0-7210-83fb-9039f0a67028`. Đã PAUSE `sc203-v27-t-th-c` để chỉ có một lịch SC203 ACTIVE. Receipt `outputs/v28/provenance/resume_new_session.json` ghi trạng thái thực đọc lại từ cấu hình automation.
+
+Lịch sử phiên đầu: đã cập nhật và bật lại `sc203-v27-t-th-c` theo resume v28, giữ target chat cũ. Trạng thái ACTIVE trong receipt cũ là lịch sử, không phải trạng thái hiện hành. Việc pause lịch không tự hủy một lượt chat cũ đã bắt đầu chạy.
 
 Thông điệp: `Tiếp tục v28: đọc docs/v28/REQUEST_v28.md, docs/v27/LEARNING_v27.md, docs/v28/LEARNING_v28.md và docs/v26/STATE.md, làm tiếp ngay, không hỏi lại.`
 
-Receipt: `outputs/v28/provenance/resume_v28.json`. Scheduler tương lai chưa được coi là đã chạy.
+Receipt lịch sử: `outputs/v28/provenance/resume_v28.json`. Scheduler tương lai chưa được coi là đã chạy.
