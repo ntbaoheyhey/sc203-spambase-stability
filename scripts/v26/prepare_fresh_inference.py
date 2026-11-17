@@ -21,18 +21,28 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('item', choices=['k1plus', 'k6'])
-    parser.add_argument('--long-proxy', action='store_true')
+    phase_args=parser.add_mutually_exclusive_group()
+    phase_args.add_argument('--long-proxy', action='store_true')
+    phase_args.add_argument('--scale-part',type=int,choices=range(3))
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp = Path('outputs/v26/cohorts') / (args.item + '_train64.json')
     cohort = json.loads(cp.read_text())
     assert not args.long_proxy or args.item == 'k1plus'
-    stage_phase = 'long-proxy' if args.long_proxy else 'pilot'
+    gate=None
+    if args.scale_part is not None:
+        assert args.item=='k1plus','K6 requires its separate deployable-reference gate'
+        gate,_,gr=verified('v26-k1plus-aggregate-pilot-r1','pilot-aggregate/result.json')
+        assert gr['next_action']=='SCALE_TO_64' and gr['cohort_sha256']==sha(cp) and gr['n_sources']==16
+        source_ids=cohort['source_ids'][16+16*args.scale_part:32+16*args.scale_part]
+    else:source_ids=cohort['pilot_source_ids']
+    stage_phase = f'scale-p{args.scale_part}' if gate else ('long-proxy' if args.long_proxy else 'pilot')
     sp, sm, staged = verified(f'v26-{args.item}-stage-{stage_phase}-r1', 'fresh-stage/result.json')
     assert staged['status'] == 'COMPLETE_FRESH_TRAIN_STAGING' and staged['cohort_sha256'] == sha(cp)
     assert staged['n_sources'] == 16 and staged['n_items'] == (48 if args.long_proxy else 16)
-    assert staged['phase'] == ('long_proxy' if args.long_proxy else 'pilot')
-    assert {r['source_id'] for r in staged['rows']} == set(cohort['pilot_source_ids'])
+    assert staged['phase'] == ('scale' if gate else ('long_proxy' if args.long_proxy else 'pilot'))
+    assert {r['source_id'] for r in staged['rows']} == set(source_ids)
+    if gate:assert staged['scale_part']==args.scale_part and staged['pilot_gate_sha256']==sha(gate)
     runtime, rm, rr = verified('k0-stage-aajayagh-r1', 'k0-stage/result.json')
     assert rr['status'] == 'COMPLETE_K0_STAGING'
     old = unpack(Path('outputs/v25/jobs/t0-acceptance-r1/run.py'))
@@ -44,10 +54,17 @@ def main():
     if args.item == 'k6':
         paths['k6_reference.py'] = 'scripts/v26/k6_reference.py'
     files.update({n: Path(p).read_text() for n, p in paths.items()})
+    if gate:
+        pilot=unpack(Path('outputs/v25/jobs/v26-k1plus-inference-pilot-r1/run.py'))
+        for name,source in files.items():
+            if name!='k1plus_inference_worker.py':assert source==pilot['files'][name]
+        def worker_ast(source):
+            return ast.dump(next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='worker'),include_attributes=False)
+        assert worker_ast(files[worker])==worker_ast(pilot['files'][worker]),'Inference function must remain identical to pilot'
     for n, source in files.items():
         if n.endswith('.py'):
             ast.parse(source, filename=n)
-    phase = ('long-proxy' if args.long_proxy else 'pilot') if args.item == 'k1plus' else 'oracle-pilot'
+    phase = stage_phase if args.item == 'k1plus' else 'oracle-pilot'
     job = f'v26-{args.item}-inference-{phase}-r1'
     ref = 'aajayagh/sc203-' + job
     folder = Path('outputs/v25/jobs') / job
@@ -56,8 +73,9 @@ def main():
     spec = dict(job=job, account='aajayagh', kernel_ref=ref, code_commit=commit,
                 stage_sha256=sha(sp), cohort_sha256=sha(cp), runtime_sha256=sha(runtime),
                 wheels=json.loads(old['files']['wheels-expected.json']),
-                source_ids=cohort['pilot_source_ids'], runtime_assets_only=True,
+                source_ids=source_ids, runtime_assets_only=True,phase=staged['phase'],
                 stage_item=args.item, scientific_split='train')
+    if gate:spec.update(scale_part=args.scale_part,pilot_gate_sha256=sha(gate))
     if args.long_proxy:
         spec['cohort'] = cohort
     blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files, spec=spec)).encode(), 9)).decode()
@@ -82,13 +100,13 @@ def main():
                     kernel_type='script', is_private=True, enable_gpu=True, enable_internet=False,
                     dataset_sources=[], kernel_sources=[sm['kernel_ref'], rm['kernel_ref']])
     manifest = dict(account='aajayagh', kernel_ref=ref, code_commit=commit,
-                    inputs=[dict(ref=str(p), sha256=sha(p)) for p in [cp, sp, runtime, prereg]],
+                    inputs=[dict(ref=str(p), sha256=sha(p)) for p in [cp, sp, runtime, prereg]+([gate] if gate else [])],
                     source_hashes={n: hashlib.sha256(s.encode()).hexdigest() for n, s in files.items()},
                     script_sha256=sha(folder/'run.py'), outputs=[], start_utc=None, end_utc=None,
                     gpu_hours=0, cpu_hours=0, status='PREPARED', failure_cause=None,
                     timeout_s=7200, attempt=1, created_utc=datetime.now(timezone.utc).isoformat(),
                     result_path=out+'/result.json', collect_roots=[out, 'runtime-lock.json'],
-                    source_ids=cohort['pilot_source_ids'], phase=phase, runtime_assets_only=True)
+                    source_ids=source_ids, phase=phase, runtime_assets_only=True)
     for name, value in [('kernel-metadata.json', metadata), ('manifest.json', manifest)]:
         (folder/name).write_text(json.dumps(value, indent=2) + '\n')
     print(json.dumps(dict(job=job, sources=16, submitted=False, scientific_compute_local=False)))

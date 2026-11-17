@@ -27,7 +27,10 @@ def main(spec):
     assert interval([1.,2.,3.])['mean']==2.
     assert interval([])['ci95'] is None
     started=time.perf_counter();out=Path(spec.get('output_root','pilot-aggregate'));out.mkdir(parents=True)
-    ids=spec['cohort']['pilot_source_ids'];assert len(ids)==len(set(ids))==16
+    ids=spec.get('analysis_source_ids',spec['cohort']['pilot_source_ids'])
+    assert len(ids)==len(set(ids)) and len(ids) in [16,64]
+    scale=len(ids)==64
+    if scale:assert ids==spec['cohort']['source_ids'] and spec.get('decision_override') is not None
     primary=spec['primary_arm'];baseline=spec['baseline_arm'];PAIRS=spec['contrasts']
     rows={};embeddings={};profiles={};seen=set();bindings=set();regions={}
     for pin in spec['parts']:
@@ -85,7 +88,7 @@ def main(spec):
             clean=np.array([embeddings[s,'C',aligned,reg] for s in valid])
             for arm in [a for a in spec['arms'] if a!='C']:
                 value=frechet_distance(np.array([embeddings[s,arm,aligned,reg] for s in valid]),clean);point[arm]=value
-                fad.append(dict(**regions[reg],aligned=aligned,arm=arm,n_sources=len(valid),fad=value,ci95=None,reason='Pilot set point estimate; not a per-source score; scale CI still required'))
+                fad.append(dict(**regions[reg],aligned=aligned,arm=arm,n_sources=len(valid),fad=value,ci95=None,reason='Set-level point estimate; not a per-source score; separate scale CI required before WIN'))
             fad.append(dict(**regions[reg],aligned=aligned,arm=primary+'-'+baseline,n_sources=len(valid),fad=point[primary]-point[baseline],ci95=None,reason='Difference of cohort FAD to same clean set'))
     dump(out/'fad-points.json',fad)
     phase_summaries=[]
@@ -130,7 +133,7 @@ def main(spec):
         runtime=spec['inference_runtime'];per_arm={};contrasts={}
         for arm in runtime['arms']:
             values=[r['arms'][arm] for r in runtime['rows'] if r['source_id'] in ids]
-            assert len(values)==16
+            assert len(values)==len(ids)
             per_arm[arm]=interval(values)
         for left,right in PAIRS:
             if left not in runtime['arms'] or right not in runtime['arms']:continue
@@ -140,7 +143,7 @@ def main(spec):
         dump(out/'inference-runtime.json',dict(per_arm=per_arm,contrasts=contrasts,
             model_load_s_by_worker=runtime['model_load_s_by_worker'],worker_wall_s=runtime['worker_wall_s'],
             scope='Recorded inference pipeline including reference/policy and export; model setup listed separately; first-call warmup retained'))
-    result=dict(status='COMPLETE_FRESH_PILOT_AGGREGATE',verdict='KILL' if decision['next_action']=='KILL' else 'INCONCLUSIVE',next_action=decision['next_action'],decision=decision,item=spec['item'],n_sources=16,bootstrap_draws=10000,seed=20261117,cohort_sha256=spec['cohort_sha256'],evaluator_binding=next(iter(bindings)),n_scalar_rows=len(summaries),n_interactions=len(interactions),candidate_count=len(candidates),wall_s=time.perf_counter()-started,gpu_h=0,files=[dict(path=p.name,sha256=sha(p),bytes=p.stat().st_size) for p in sorted(out.iterdir()) if p.is_file()],fad_ci='point estimate at pilot; mandatory at scale before WIN',official_split='train',fresh_test_accessed=False)
+    result=dict(status='COMPLETE_FRESH_SCALE_DESCRIPTIVE' if scale else 'COMPLETE_FRESH_PILOT_AGGREGATE',verdict='KILL' if decision['next_action']=='KILL' else 'INCONCLUSIVE',next_action=decision['next_action'],decision=decision,item=spec['item'],n_sources=len(ids),source_ids=ids,bootstrap_draws=10000,seed=20261117,cohort_sha256=spec['cohort_sha256'],evaluator_binding=next(iter(bindings)),n_scalar_rows=len(summaries),n_interactions=len(interactions),candidate_count=len(candidates),wall_s=time.perf_counter()-started,gpu_h=0,files=[dict(path=p.name,sha256=sha(p),bytes=p.stat().st_size) for p in sorted(out.iterdir()) if p.is_file()],fad_ci='point estimate here; mandatory separate scale CI before WIN',official_split='train',fresh_test_accessed=False)
     dump(out/'result.json',result)
 
 if __name__=='__main__':raise SystemExit('Use committed Kaggle package')

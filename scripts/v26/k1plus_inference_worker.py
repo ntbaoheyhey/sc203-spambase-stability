@@ -68,6 +68,10 @@ def main(spec):
     assert len(stages)==len(runtime)==1
     staged=json.loads(stages[0].read_text());assert staged['cohort_sha256']==spec['cohort_sha256']
     assert staged['status']=='COMPLETE_FRESH_TRAIN_STAGING' and staged['item']=='k1plus'
+    phase=spec.get('phase','pilot');assert phase in ['pilot','scale'] and staged['phase']==phase
+    if phase=='scale':
+        assert staged['scale_part']==spec['scale_part']
+        assert staged['pilot_gate_sha256']==spec['pilot_gate_sha256']
     assert [r['source_id'] for r in staged['rows']]==spec['source_ids']
     for item in staged['rows']:
         assert item['official_split']=='train'
@@ -80,6 +84,6 @@ def main(spec):
     rows=[r for rank in range(2) for r in json.loads((out/f'worker{rank}.json').read_text())['rows']]
     assert len(rows)==16 and {r['source_id'] for r in rows}==set(spec['source_ids'])
     wall=time.perf_counter()-started
-    save(out/'result.json',dict(status='COMPLETE_K1PLUS_PILOT_INFERENCE',rows=rows,n_items=16,n_sources=16,
+    save(out/'result.json',dict(status='COMPLETE_K1PLUS_SCALE_PART_INFERENCE' if phase=='scale' else 'COMPLETE_K1PLUS_PILOT_INFERENCE',phase=phase,scale_part=spec.get('scale_part'),rows=rows,n_items=16,n_sources=16,
         model_load_s_by_worker=[json.loads((out/f'worker{rank}.json').read_text())['model_load_s'] for rank in range(2)],wall_s=wall,gpu_h=2*wall/3600,cohort_sha256=spec['cohort_sha256'],stage_sha256=spec['stage_sha256'],
         registry_sha256=sha(out/'RUN_REGISTRY.csv'),training_steps=0,longform_status='SEPARATE_PREREGISTERED_PROXY_NOT_RUN',source_ids=spec['source_ids']))

@@ -21,18 +21,31 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3', 'k5'])
+    parser.add_argument('--scale-part',type=int,choices=range(3))
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp = Path('outputs/v26/cohorts') / (args.item+'_train64.json')
     cohort = json.loads(cp.read_text())
     boundary = args.item in ['k2', 'k3']
     phase = 'oracle-pilot' if args.item == 'k6' else 'pilot'
+    gate=None
+    if args.scale_part is not None:
+        assert args.item=='k1plus'
+        gate,_,gr=verified('v26-k1plus-aggregate-pilot-r1','pilot-aggregate/result.json')
+        assert gr['next_action']=='SCALE_TO_64' and gr['cohort_sha256']==sha(cp) and gr['n_sources']==16
+        phase=f'scale-p{args.scale_part}'
+        source_ids=cohort['source_ids'][16+16*args.scale_part:32+16*args.scale_part]
+    else:source_ids=cohort['pilot_source_ids']
     output_root = 'schedule-inference' if args.item=='k5' else ('boundary-inference' if boundary else ('k1plus-inference' if args.item == 'k1plus' else 'k6-oracle'))
     ip, im, inference = verified(f'v26-{args.item}-inference-{phase}-r1', output_root+'/result.json')
-    sp, sm, stage = verified(f'v26-{args.item}-stage-pilot-r1', 'fresh-stage/result.json')
+    stage_phase=phase if gate else 'pilot'
+    sp, sm, stage = verified(f'v26-{args.item}-stage-{stage_phase}-r1', 'fresh-stage/result.json')
     assert inference['n_sources'] == stage['n_sources'] == 16
     assert inference['cohort_sha256'] == stage['cohort_sha256'] == sha(cp)
-    assert set(inference['source_ids']) == set(cohort['pilot_source_ids'])
+    assert set(inference['source_ids']) == set(source_ids)
+    if gate:
+        assert inference['status']=='COMPLETE_K1PLUS_SCALE_PART_INFERENCE' and inference['scale_part']==args.scale_part
+        assert stage['pilot_gate_sha256']==sha(gate) and stage['scale_part']==args.scale_part
     owner='lquangnhtt' if args.item=='k5' else 'aajayagh'
     assert im['account'] == sm['account'] == owner
     if args.item in ['k6','k5'] or boundary:
@@ -67,7 +80,7 @@ def main():
             entry['chunk2'] = dict(path=output_root+'/'+pin['file'], sha256=pin['sha256'],
                                    source_id=sid, frames=441000, source_ref=im['kernel_ref'])
         entries.append(entry)
-    assert [r['source_id'] for r in entries] == cohort['pilot_source_ids']
+    assert [r['source_id'] for r in entries] == source_ids
     old = unpack(Path('outputs/v25/jobs/t0-score-r2/run.py'))
     files = {k: v for k, v in old['files'].items() if k != 't0_score_worker.py'}
     paths = {'paired_score_worker.py': 'scripts/v26/paired_score_worker.py',
@@ -83,7 +96,7 @@ def main():
                       'schedule_contract.py':'scripts/v26/schedule_contract.py',
                       'pilot_contract.py':'scripts/v26/pilot_contract.py',
                       'test_schedule_decision.py':'tests/v26/test_schedule_decision.py'})
-    diagnostic_inputs=[]
+    diagnostic_inputs=[gate] if gate else []
     if args.item=='k2':
         paths['artifact_features.py']='src/v25/toolkit/artifact_features.py'
         for code in ['e3','e5']:
