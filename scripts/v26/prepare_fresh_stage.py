@@ -17,6 +17,7 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('item', choices=['k1plus', 'k6'])
+    parser.add_argument('--long-proxy', action='store_true')
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp = Path('outputs/v26/cohorts') / (args.item + '_train64.json')
@@ -24,8 +25,10 @@ def main():
     assert cohort['status'] == 'LOCKED_FRESH_TRAIN_PAIRED_COHORT'
     assert cohort['restoration_scores_read'] == cohort['metric_calls'] == 0
     assert subprocess.check_output(['git', 'show', 'HEAD:' + str(cp)]) == cp.read_bytes()
-    rows = cohort['rows'][:16]
-    assert [r['source_id'] for r in rows] == cohort['pilot_source_ids']
+    assert not args.long_proxy or args.item == 'k1plus'
+    phase = 'long_proxy' if args.long_proxy else 'pilot'
+    rows = cohort['long_proxy_rows'] if args.long_proxy else cohort['rows'][:16]
+    assert {r['source_id'] for r in rows} == set(cohort['pilot_source_ids'])
     assert len({r['source_id'] for r in rows}) == 16
     clean_stages = sorted({(r['clean_stage_ref'], r['clean_stage_sha256']) for r in rows})
     prereg = Path('docs/v26/prereg') / ('K1plus.md' if args.item == 'k1plus' else 'K6.md')
@@ -33,10 +36,10 @@ def main():
              'train_stage_worker.py': Path('scripts/v25/train_stage_worker.py').read_text()}
     for name, source in files.items():
         ast.parse(source, filename=name)
-    spec = dict(cohort=cohort, cohort_sha256=sha(cp), rows=rows,
+    spec = dict(cohort=cohort, cohort_sha256=sha(cp), rows=rows, phase=phase,
                 clean_stages=[dict(ref=ref, sha256=digest) for ref, digest in clean_stages],
                 max_transfer_bytes=1_000_000_000)
-    job = f'v26-{args.item}-stage-pilot-r1'
+    job = f'v26-{args.item}-stage-' + ('long-proxy' if args.long_proxy else 'pilot') + '-r1'
     ref = 'aajayagh/sc203-' + job
     folder = Path('outputs/v25/jobs') / job
     folder.mkdir(exist_ok=False)
@@ -64,7 +67,7 @@ def main():
                     source_ids=cohort['pilot_source_ids'])
     for name, value in [('kernel-metadata.json', metadata), ('manifest.json', manifest)]:
         (folder/name).write_text(json.dumps(value, indent=2) + '\n')
-    print(json.dumps(dict(job=job, sources=16, phase='pilot', submitted=False)))
+    print(json.dumps(dict(job=job, sources=16, phase=phase, submitted=False)))
 
 
 if __name__ == '__main__':

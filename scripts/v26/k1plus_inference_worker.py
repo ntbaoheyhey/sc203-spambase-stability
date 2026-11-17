@@ -27,7 +27,10 @@ def worker(rank,spec,stage_root,runtime,rows):
         for name,mode in [('S_on','EXACT'),('S_off','OFFICIAL')]:
             config=Config.preset(mode,save_chunks=True)
             wave,record=engine.infer(torch.from_numpy(x.T.copy()),item,config,folder/(name+'-chunks'))
+            export_begin=time.perf_counter()
             sf.write(folder/(name+'.wav'),wave[0].T.numpy(),sr,subtype='FLOAT')
+            record['export_s']=time.perf_counter()-export_begin
+            record['pipeline_s_including_export']=record['wall_s']+record['export_s']
             save(out/'records'/(item['id']+'-'+name+'.json'),record)
             arms[name]=dict(file=str((folder/(name+'.wav')).relative_to(out)),sha256=sha(folder/(name+'.wav')),record=record)
         begin=time.perf_counter()
@@ -42,8 +45,12 @@ def worker(rank,spec,stage_root,runtime,rows):
         for name in ['S_fix','chunk2']:
             path=folder/(name+'.wav');arms[name]=dict(file=str(path.relative_to(out)),sha256=sha(path))
             cfg=Config.preset('OFFICIAL',stitch='fix') if name=='S_fix' else Config.preset('OFFICIAL')
-            append_run(out/'RUN_REGISTRY.csv',spec,cfg,item,time.perf_counter()-begin,
+            elapsed=time.perf_counter()-begin
+            run_id=append_run(out/'RUN_REGISTRY.csv',spec,cfg,item,elapsed,
                 dict(operation='restitch_saved_chunks' if name=='S_fix' else 'export_saved_chunk2',extra_inference_calls=0,common_frames=1320960))
+            arms[name]['record']=dict(run_id=run_id,restitch_and_exports_s=elapsed,
+                pipeline_s_including_export=arms['S_off']['record']['pipeline_s_including_export']+elapsed,
+                runtime_scope='Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports')
         all_files=[dict(path=str(p.relative_to(out)),sha256=sha(p),bytes=p.stat().st_size) for p in sorted(folder.rglob('*.wav'))]
         row=dict(item_id=item['id'],source_id=item['source_id'],vocal_class=item['vocal_class'],arms=arms,
             common_frames=1320960,trim_frames=2040,files=all_files)

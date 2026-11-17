@@ -56,7 +56,10 @@ def worker(rank, spec, stage_root, runtime, rows, barrier):
                     reference if condition == 'oracle' else None, condition)
             assert record['decoded_frames'] == [1320960]
             path = folder/(arm+'.wav')
+            export_begin = time.perf_counter()
             sf.write(path, wave[0].T.numpy(), rate, subtype='FLOAT')
+            record['export_s'] = time.perf_counter()-export_begin
+            record['pipeline_s_including_export'] = record['pipeline_s_including_reference']+record['export_s']
             record['arm'] = arm
             record['source_id'] = item['source_id']
             record['clean_reference_access'] = condition == 'oracle'

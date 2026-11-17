@@ -21,19 +21,23 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('item', choices=['k1plus', 'k6'])
+    parser.add_argument('--long-proxy', action='store_true')
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp = Path('outputs/v26/cohorts') / (args.item + '_train64.json')
     cohort = json.loads(cp.read_text())
-    sp, sm, staged = verified(f'v26-{args.item}-stage-pilot-r1', 'fresh-stage/result.json')
+    assert not args.long_proxy or args.item == 'k1plus'
+    stage_phase = 'long-proxy' if args.long_proxy else 'pilot'
+    sp, sm, staged = verified(f'v26-{args.item}-stage-{stage_phase}-r1', 'fresh-stage/result.json')
     assert staged['status'] == 'COMPLETE_FRESH_TRAIN_STAGING' and staged['cohort_sha256'] == sha(cp)
-    assert staged['n_sources'] == staged['n_items'] == 16
-    assert [r['source_id'] for r in staged['rows']] == cohort['pilot_source_ids']
+    assert staged['n_sources'] == 16 and staged['n_items'] == (48 if args.long_proxy else 16)
+    assert staged['phase'] == ('long_proxy' if args.long_proxy else 'pilot')
+    assert {r['source_id'] for r in staged['rows']} == set(cohort['pilot_source_ids'])
     runtime, rm, rr = verified('k0-stage-aajayagh-r1', 'k0-stage/result.json')
     assert rr['status'] == 'COMPLETE_K0_STAGING'
     old = unpack(Path('outputs/v25/jobs/t0-acceptance-r1/run.py'))
     files = {n: old['files'][n] for n in ['model.py', 'utils.py', 'configs/tangoflux_config.yaml', 'kaggle_runtime.py']}
-    worker = 'k1plus_inference_worker.py' if args.item == 'k1plus' else 'k6_oracle_worker.py'
+    worker = ('k1plus_long_worker.py' if args.long_proxy else 'k1plus_inference_worker.py') if args.item == 'k1plus' else 'k6_oracle_worker.py'
     paths = {'core.py': 'src/v25/engine/core.py', 'runlog.py': 'src/v25/engine/runlog.py',
              'k0_regeneration_worker.py': 'scripts/v25/k0_regeneration_worker.py',
              worker: 'scripts/v26/' + worker}
@@ -43,7 +47,7 @@ def main():
     for n, source in files.items():
         if n.endswith('.py'):
             ast.parse(source, filename=n)
-    phase = 'pilot' if args.item == 'k1plus' else 'oracle-pilot'
+    phase = ('long-proxy' if args.long_proxy else 'pilot') if args.item == 'k1plus' else 'oracle-pilot'
     job = f'v26-{args.item}-inference-{phase}-r1'
     ref = 'aajayagh/sc203-' + job
     folder = Path('outputs/v25/jobs') / job
@@ -54,6 +58,8 @@ def main():
                 wheels=json.loads(old['files']['wheels-expected.json']),
                 source_ids=cohort['pilot_source_ids'], runtime_assets_only=True,
                 stage_item=args.item, scientific_split='train')
+    if args.long_proxy:
+        spec['cohort'] = cohort
     blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files, spec=spec)).encode(), 9)).decode()
     code = ('import base64,json,os,sys,zlib\nfrom pathlib import Path\nBLOB="' + blob + '"\n'
             'if __name__=="__main__":\n'
@@ -71,7 +77,7 @@ def main():
     ast.parse(code)
     (folder/'run.py').write_text(code)
     prereg = Path('docs/v26/prereg') / ('K1plus.md' if args.item == 'k1plus' else 'K6.md')
-    out = 'k1plus-inference' if args.item == 'k1plus' else 'k6-oracle'
+    out = ('k1plus-long' if args.long_proxy else 'k1plus-inference') if args.item == 'k1plus' else 'k6-oracle'
     metadata = dict(id=ref, title='SC203 ' + job, code_file='run.py', language='python',
                     kernel_type='script', is_private=True, enable_gpu=True, enable_internet=False,
                     dataset_sources=[], kernel_sources=[sm['kernel_ref'], rm['kernel_ref']])

@@ -17,8 +17,11 @@ def main(spec):
     out.mkdir()
     cohort = spec['cohort']
     selected = spec['rows']
-    assert len(selected) == 16
-    assert [r['source_id'] for r in selected] == cohort['pilot_source_ids']
+    phase = spec.get('phase', 'pilot')
+    assert phase in ['pilot', 'long_proxy']
+    expected = cohort['rows'][:16] if phase == 'pilot' else cohort['long_proxy_rows']
+    assert selected == expected and len(selected) == (16 if phase == 'pilot' else 48)
+    assert {r['source_id'] for r in selected} == set(cohort['pilot_source_ids'])
     assert all(r['official_split'] == 'train' for r in selected)
     clean_roots = {}
     for pin in spec['clean_stages']:
@@ -80,7 +83,7 @@ def main(spec):
             stream.write(json.dumps(row) + '\n')
         print('FRESH_TRAIN_INPUT_STAGED', item['id'], len(rows), flush=True)
     result = dict(status='COMPLETE_FRESH_TRAIN_STAGING', item=cohort['item'],
-                  phase='pilot', rows=rows, n_items=len(rows), n_sources=len(rows),
+                  phase=phase, rows=rows, n_items=len(rows), n_sources=len({r['source_id'] for r in rows}),
                   cohort_sha256=spec['cohort_sha256'], wall_s=time.perf_counter()-started,
                   gpu_h=0, transferred_bytes=transferred, metric_calls=0, model_calls=0)
     (out / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
