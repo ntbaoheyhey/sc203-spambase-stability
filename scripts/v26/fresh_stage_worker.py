@@ -18,7 +18,13 @@ def main(spec):
     cohort = spec['cohort']
     selected = spec['rows']
     phase = spec.get('phase', 'pilot')
-    assert phase in ['pilot', 'long_proxy', 'scale']
+    assert phase in ['pilot', 'long_proxy', 'scale', 'scale_proxy']
+    if phase == 'scale_proxy':
+        from k7_scale_plan import scale_plan
+        plan = scale_plan(cohort, spec['pilot_gate_result'], spec['scale_part'])
+        assert plan == spec['k7_scale_plan']
+        expected_ids = plan['source_ids']
+        expected = [r for r in cohort['long_proxy_rows'] if r['source_id'] in expected_ids]
     if phase=='scale':
         assert spec['scale_part'] in range(3)
         start=16+16*spec['scale_part'];expected=cohort['rows'][start:start+16]
@@ -27,11 +33,13 @@ def main(spec):
             from heldout_plan import scale_plan
             plan=scale_plan(cohort,spec['pilot_gate_result'],spec['scale_part'])
             assert plan==spec['heldout_plan'] and spec['pilot_gate']['next_action']==plan['next_action']
-    else:expected = cohort['rows'][:16] if phase == 'pilot' else [r for r in cohort['long_proxy_rows'] if r['source_id'] in cohort['pilot_source_ids']]
-    assert selected == expected and len(selected) == (48 if phase == 'long_proxy' else 16)
-    expected_ids=[r['source_id'] for r in expected] if phase=='scale' else cohort['pilot_source_ids']
+    elif phase != 'scale_proxy':
+        expected = cohort['rows'][:16] if phase == 'pilot' else [r for r in cohort['long_proxy_rows'] if r['source_id'] in cohort['pilot_source_ids']]
+    assert selected == expected and len(selected) == (48 if phase in ['long_proxy', 'scale_proxy'] else 16)
+    if phase != 'scale_proxy':
+        expected_ids=[r['source_id'] for r in expected] if phase=='scale' else cohort['pilot_source_ids']
     assert {r['source_id'] for r in selected} == set(expected_ids)
-    if phase=='scale':assert not set(expected_ids).intersection(cohort['pilot_source_ids'])
+    if phase in ['scale', 'scale_proxy']:assert not set(expected_ids).intersection(cohort['pilot_source_ids'])
     assert all(r['official_split'] == 'train' for r in selected)
     clean_roots = {}
     for pin in spec['clean_stages']:
@@ -96,6 +104,7 @@ def main(spec):
                   phase=phase, rows=rows, n_items=len(rows), n_sources=len({r['source_id'] for r in rows}),
                   cohort_sha256=spec['cohort_sha256'], wall_s=time.perf_counter()-started,
                   gpu_h=0, transferred_bytes=transferred, metric_calls=0, model_calls=0)
-    if phase=='scale':result.update(scale_part=spec['scale_part'],pilot_gate_sha256=spec['pilot_gate']['sha256'])
+    if phase in ['scale', 'scale_proxy']:
+        result.update(scale_part=spec['scale_part'],pilot_gate_sha256=spec['pilot_gate']['sha256'])
     (out / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
 

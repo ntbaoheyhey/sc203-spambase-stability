@@ -76,3 +76,5 @@
 - 2026-11-17T15:53:30.946327+00:00 — /Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR20_CODEC_VOCALS_CORRECTED.md → docs/v26/ag_import/20261117_v28_resume/AGR20_CODEC_VOCALS_CORRECTED.md; SHA256 `b65c678d423ab1d76d129c103235fd8e73b1aa6217dabde073f92ec2fbbd1651`; nguyên byte; mẫu [3, 1, 2].
 
 - 2026-11-17T15:53:30.946327+00:00 — /Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR21_V0_REPORT_CONSISTENCY.md → docs/v26/ag_import/20261117_v28_resume/AGR21_V0_REPORT_CONSISTENCY.md; SHA256 `98c609c7b501fbfadfce35933f966fe7e690bf6509eb0d8063e0e3cbeeac6b19`; nguyên byte; mẫu [4, 3, 1].
+
+- 2026-11-17T16:21:07.641848+00:00 — AGR22: `docs/v26/ag_import/20261117_v28_k7/AGR22_AUDIO_LATENT_CONSENSUS.md`, SHA256 `6c1385e9823f84caa3f143a98a4bc7aaf73faba1f7954eac26acebb19e8584c7`; nguồn `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR22_AUDIO_LATENT_CONSENSUS.md`; kiểm ba claims theo receipt `outputs/v28/provenance/agr22_import.json`.

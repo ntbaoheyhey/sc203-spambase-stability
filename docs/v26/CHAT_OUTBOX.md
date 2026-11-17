@@ -1,3 +1,17 @@
+## 2026-11-17T16:34:56.768627+00:00 — tiếp tục v28, R2 khớp prior art mới
+Đã kiểm: live13 refs, hai K1+ GPU admission QUEUED và 11 RUNNING; không submit trùng.
+Đã kiểm: R2 PDF rebuilt, bốn trang chính/một phụ lục; source/PDF hashes ở r2_a2sb_build_verified.json.
+K7 scale factories giữ gate pilot, source56 ngoài selection8, toàn bộ NI và pinned FAD; routing8/stat13 mới PREPARED, chưa PASS.
+Handoff: docs/v28/HANDOFF_20261117T1633Z.md; PAPER_DECISION vẫn chưa chọn K/V/K+V.
+
+## 2026-11-17T16:23:45.976638+00:00 — prior art K7 và decision fixtures
+Đã kiểm: K7 latent decision6/6 PASS trên Kaggle, ba collected hashes PASS; không phải quality WIN.
+Đã kiểm: A²SB v2 §3.6 và code02ddff01 có overlap averaging mỗi sampling step cho audio restoration.
+R2/PAPER_DECISION cập nhật phạm vi novelty; vẫn chưa chọn K, V hoặc K+V.
+AGR22 thiếu nguồn; đã nhập/hash, kiểm ba claims và yêu cầu đúng một vòng sửa AGR23.
+Giả định còn kiểm: K7b có gain trên SonicMaster; chưa cohort/inference hoặc metric K7.
+Nguồn: outputs/v28/provenance/a2sb_prior_art.json; outputs/v25/jobs/v26-k7-latent-decision-tests-r1/collected/latent-decision-tests/result.json.
+
 ## 2026-11-17T15:43:11.577302+00:00 — R2 bổ sung thiết kế V0, mở thêm slot scoring
 
 Đã kiểm: commit e3772a0224 đã push vào research-v5-panel/PR4; không mở PR khác.

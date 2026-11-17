@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-17T16:23:45.976638+00:00",
+  "paper": "https://arxiv.org/html/2501.11311v2",
+  "paper_sections": [
+    "3.6 Sampling / Algorithm 1 / Eq.20",
+    "4.7 Memory Usage"
+  ],
+  "commit": "02ddff01c4dbbe20839e13e09da1988db7dd4be9",
+  "files": [
+    {
+      "path": "diffusion.py",
+      "blob_sha": "0846f6cd7943193cba6784994b0f29a8585d7633",
+      "lines_read": "27\u201364,67\u201386",
+      "url": "https://github.com/NVIDIA/diffusion-audio-restoration/blob/02ddff01c4dbbe20839e13e09da1988db7dd4be9/diffusion.py#L27"
+    },
+    {
+      "path": "A2SB_lightning_module.py",
+      "blob_sha": "bc0f7a207a9c349ba409e2b3de33e33f35be846a",
+      "lines_read": "102\u2013146,183\u2013202",
+      "url": "https://github.com/NVIDIA/diffusion-audio-restoration/blob/02ddff01c4dbbe20839e13e09da1988db7dd4be9/A2SB_lightning_module.py#L102"
+    }
+  ],
+  "verified_facts": [
+    "A2SB uses time-window MultiDiffusion for music restoration",
+    "The code normalizes summed overlapping vector fields by their counts",
+    "ddpm_sample invokes this at every sampling step before its posterior update"
+  ],
+  "inference": "K7b is a controlled adaptation to SonicMaster latents, not the first use of per-step overlap fusion for audio restoration",
+  "model_executed": false,
+  "audio_listened": false
+}

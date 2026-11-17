@@ -19,7 +19,9 @@ def package(job,owner,files,spec,inputs,root,refs=(),extra=()):
         offline_bootstrap=dict(old['spec']['offline_bootstrap'],account=owner))
     blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
     module={'scale-descriptive':'pilot_aggregate','scale-fad':'scale_fad_worker','scale-finish':'scale_finish_worker',
-            'heldout-scalars':'heldout_scalar_worker','heldout-fad':'heldout_fad_worker','heldout-finish':'heldout_finish_worker'}[root]
+            'heldout-scalars':'heldout_scalar_worker','heldout-fad':'heldout_fad_worker','heldout-finish':'heldout_finish_worker',
+            'k7-scale-scalars':'k7_scale_scalar_worker','k7-scale-fad':'k7_scale_fad_worker',
+            'k7-scale-finish':'k7_scale_finish_worker','k7-scale-tests':'k7_scale_test_worker'}[root]
     code=('import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="'+blob+'"\n'
         'if __name__=="__main__":\n'
         '    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n'

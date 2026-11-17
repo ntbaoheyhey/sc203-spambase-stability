@@ -9,6 +9,8 @@
 - V0 đã chạy codec/separator diagnostic nhưng chưa có gate verdict. [V_TRACK.md](V_TRACK.md). Không mở pilot bằng giả định rằng tách stem sẽ giúp; không gọi pseudo-vocal gain là chữa robotic.
 - Clock geometry/shortfall đã có prior art upstream. [Đối chiếu PR5](../v27/UPSTREAM_PRIOR_ART.md). Contribution có thể nằm ở việc cô lập cơ chế, paired evidence và phạm vi tổng quát đã kiểm; không nhận phát hiện đầu tiên của clock fix.
 
+- A²SB đã có stepwise MultiDiffusion cho audio restoration; novelty K7b phải nằm ở evidence hoặc adaptation cụ thể đã chứng minh, không ở ý tưởng consensus chung. [Nguồn/code đã kiểm](../v26/learn/K7_PRIOR_ART_UPDATE.md).
+
 ## Quy tắc tổng hợp sau verdict
 
 | Tuyến | Bằng chứng cần có trước khi lựa chọn | Giới hạn phải giữ |

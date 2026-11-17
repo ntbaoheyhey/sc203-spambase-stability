@@ -296,3 +296,5 @@ STOP vắng ở root SC203 và worktree; 143.4 GB trống trên volume chứa SC
 - 2026-11-17T15:56:04.700503+00:00 — phiên v28 tiếp tục: SC203 worktree free 222471118848 bytes; >50 GB. Không tải audio/model, không xóa evidence; legacy SHA256 PASS tại outputs/v28/provenance/resume_live_20261117T1552Z.json.
 
 - 2026-11-17T16:14:56.743084+00:00 — v28 resume: free 207 GiB theo df; root/worktree STOP không tồn tại; năm legacy SHA PASS; không xóa evidence. Receipt outputs/v28/provenance/resume_live_20261117T161346Z.json.
+
+- 17/11/2026 16:28 UTC: tiếp tục v28; df tại SC203 báo 207 GiB khả dụng; không xóa dữ liệu, năm legacy hashes khớp backup. Receipt `outputs/v28/provenance/resume_live_20261117T1628Z.json`.

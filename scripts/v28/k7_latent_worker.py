@@ -85,6 +85,11 @@ def worker(rank, spec, stage_root, runtime, staged_rows, barrier):
 
 def main(spec):
     assert Path('/kaggle/input').exists() and spec['item'] == 'k7b'
+    scale = spec.get('phase') == 'scale'
+    if scale:
+        from k7_scale_plan import scale_plan
+        assert scale_plan(spec['cohort'], spec['pilot_gate'], spec['scale_part']) == spec['plan']
+        assert spec['source_ids'] == spec['plan']['source_ids']
     started = time.perf_counter(); out = Path('latent-inference'); out.mkdir()
     def find(relative, digest):
         hits = [p for p in Path('/kaggle/input').rglob(relative) if sha(p) == digest]
@@ -94,10 +99,11 @@ def main(spec):
     runtime = find('k0-stage/result.json', spec['runtime_sha256'])
     staged = json.loads(stage.read_text())
     assert staged['status'] == 'COMPLETE_FRESH_TRAIN_STAGING'
-    assert staged['item'] == 'k7' and staged['phase'] == 'long_proxy'
+    assert staged['item'] == 'k7' and staged['phase'] == ('scale_proxy' if scale else 'long_proxy')
+    if scale: assert staged['scale_part'] == spec['scale_part']
     assert staged['cohort_sha256'] == spec['cohort_sha256'] and staged['n_sources'] == 16
     assert {r['source_id'] for r in staged['rows']} == set(spec['source_ids'])
-    assert spec['source_ids'] == spec['cohort']['pilot_source_ids']
+    if not scale: assert spec['source_ids'] == spec['cohort']['pilot_source_ids']
     for row in json.loads(runtime.read_text())['assets']:
         assert sha(runtime.parent/row['path']) == row['sha256']
     ctx = mp.get_context('spawn'); barrier = ctx.Barrier(2)
@@ -118,10 +124,11 @@ def main(spec):
     assert len(registry) == len(expected_runs) == 34
     assert {r['run_id'] for r in registry} == expected_runs
     elapsed = time.perf_counter()-started
-    save(out/'result.json', dict(status='COMPLETE_K7_LATENT_PILOT_INFERENCE', item='k7b',
-        phase='pilot', source_ids=spec['source_ids'], n_sources=16, rows=rows,
+    save(out/'result.json', dict(status='COMPLETE_K7_LATENT_SCALE_PART_INFERENCE' if scale else 'COMPLETE_K7_LATENT_PILOT_INFERENCE', item='k7b',
+        phase='scale' if scale else 'pilot', source_ids=spec['source_ids'], n_sources=16, rows=rows,
         identity_checks=proofs, cohort_sha256=spec['cohort_sha256'], stage_sha256=spec['stage_sha256'],
         model_load_s_by_worker=[w['model_load_s'] for w in workers], wall_s=elapsed, gpu_h=2*elapsed/3600,
         prerequisite_results=spec['prerequisite_results'], registry_sha256=sha(out/'RUN_REGISTRY.csv'),
+        plan=spec.get('plan'), scale_part=spec.get('scale_part'), pilot_gate_sha256=spec.get('pilot_gate_sha256'),
         training_steps=0, official_split='train', quality_verdict='NOT_SCORED',
         natural_contiguous_90s=False, source_hashes=spec['source_hashes']))

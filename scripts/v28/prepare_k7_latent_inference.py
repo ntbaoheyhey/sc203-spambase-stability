@@ -1,4 +1,5 @@
 """Build K7b only after pinned prerequisites; no local waveform/model execution."""
+import argparse
 import ast
 import base64
 from datetime import datetime, timezone
@@ -19,11 +20,23 @@ def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 def main():
+    parser = argparse.ArgumentParser(); parser.add_argument('--scale-part', type=int, choices=range(3))
+    args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp = Path('outputs/v26/cohorts/k7_train64.json'); cohort = json.loads(cp.read_text())
     assert cohort['item'] == 'k7' and cohort['recruitment_owner'] == 'lquangnhtt'
     assert subprocess.check_output(['git', 'show', 'HEAD:'+str(cp)]) == cp.read_bytes()
     inputs = [cp, Path('docs/v26/prereg/K7.md'), Path('docs/v26/prereg/K7_LATENT_IMPLEMENTATION.md')]
+    plan = None; gate = None; ids = cohort['pilot_source_ids']
+    if args.scale_part is not None:
+        from k7_scale_plan import scale_plan
+        gate, gm, gr = verified('v26-k7-latent-aggregate-pilot-r1', 'latent-aggregate/result.json')
+        assert gr['cohort_sha256'] == sha(cp)
+        plan = scale_plan(cohort, gr, args.scale_part); ids = plan['source_ids']
+        sp, sm, sr = verified('v26-k7-scale-plan-tests-r1', 'scale-plan-tests/result.json')
+        assert sr['all_pass'] and sr['tests'] == 8
+        assert sha('scripts/v28/k7_scale_plan.py') == sm['source_hashes']['k7_scale_plan.py']
+        inputs.extend([gate, sp, Path('docs/v26/prereg/K7_SCALE_IMPLEMENTATION.md')])
     prerequisites = []
     for job, relative, status in [
         ('v26-k1plus-aggregate-pilot-r1', 'pilot-aggregate/result.json', 'COMPLETE_FRESH_PILOT_AGGREGATE'),
@@ -42,10 +55,13 @@ def main():
     assert not fr['project_audio_accessed'] and not fr['model_weights_loaded']
     assert sha('scripts/v28/k7_latent_adapter.py') == fm['source_hashes']['k7_latent_adapter.py']
     assert sha('tests/v28/test_k7_latent_adapter.py') == fm['source_hashes']['test_k7_latent_adapter.py']
-    stage, sm, sr = verified('v26-k7-stage-long-proxy-r1', 'fresh-stage/result.json')
-    assert sr['status'] == 'COMPLETE_FRESH_TRAIN_STAGING' and sr['phase'] == 'long_proxy'
+    stage_name = f'v26-k7-stage-scale-p{args.scale_part}-r1' if plan else 'v26-k7-stage-long-proxy-r1'
+    stage, sm, sr = verified(stage_name, 'fresh-stage/result.json')
+    assert sr['status'] == 'COMPLETE_FRESH_TRAIN_STAGING'
+    assert sr['phase'] == ('scale_proxy' if plan else 'long_proxy')
+    if plan: assert sr['scale_part'] == args.scale_part
     assert sr['item'] == 'k7' and sr['n_sources'] == 16 and sr['n_items'] == 48
-    assert sr['cohort_sha256'] == sha(cp) and {r['source_id'] for r in sr['rows']} == set(cohort['pilot_source_ids'])
+    assert sr['cohort_sha256'] == sha(cp) and {r['source_id'] for r in sr['rows']} == set(ids)
     runtime, rm, rr = verified('k0-stage-lquangnhtt-r1', 'k0-stage/result.json')
     assert rr['status'] == 'COMPLETE_K0_STAGING' and sm['account'] == rm['account'] == 'lquangnhtt'
     for pin in fm['outputs']+sm['outputs']: assert sha(pin['path']) == pin['sha256']
@@ -57,16 +73,21 @@ def main():
         Path('outputs/v25/provenance/upstream/official_model.py').read_text())
     for name in ['k7_latent_adapter.py', 'k7_latent_inference.py', 'k7_latent_worker.py']:
         files[name] = Path('scripts/v28', name).read_text()
+    if plan: files['k7_scale_plan.py'] = Path('scripts/v28/k7_scale_plan.py').read_text()
     for name, source in files.items():
         if name.endswith('.py'): ast.parse(source, filename=name)
-    owner = 'lquangnhtt'; job = 'v26-k7-latent-inference-pilot-r1'; ref = owner+'/sc203-'+job
+    owner = 'lquangnhtt'
+    job = f'v26-k7-latent-inference-scale-p{args.scale_part}-r1' if plan else 'v26-k7-latent-inference-pilot-r1'
+    ref = owner+'/sc203-'+job
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     hashes = {n: hashlib.sha256(s.encode()).hexdigest() for n, s in files.items()}
     spec = dict(job=job, kernel_ref=ref, account=owner, code_commit=commit, item='k7b',
-        cohort=cohort, source_ids=cohort['pilot_source_ids'], cohort_sha256=sha(cp),
+        cohort=cohort, source_ids=ids, cohort_sha256=sha(cp),
         stage_sha256=sha(stage), runtime_sha256=sha(runtime), wheels=prior['spec']['wheels'],
         fixture_sha256=sha(fp), prerequisite_results=prerequisites, runtime_assets_only=True,
         source_hashes=hashes)
+    if plan: spec.update(phase='scale', scale_part=args.scale_part, plan=plan,
+                         pilot_gate=gr, pilot_gate_sha256=sha(gate))
     blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files, spec=spec)).encode(), 9)).decode()
     code = re.sub(r'BLOB="[^"]+"', 'BLOB="'+blob+'"', origin.read_text()).replace(
         'from k1plus_inference_worker import main', 'from k7_latent_worker import main')
@@ -80,8 +101,8 @@ def main():
         script_sha256=hashlib.sha256(code.encode()).hexdigest(), outputs=[], start_utc=None, end_utc=None,
         gpu_hours=0, cpu_hours=0, status='PREPARED', failure_cause=None, timeout_s=7200, attempt=1,
         created_utc=datetime.now(timezone.utc).isoformat(), result_path='latent-inference/result.json',
-        collect_roots=['latent-inference', 'runtime-lock.json'], source_ids=cohort['pilot_source_ids'],
-        phase='pilot', runtime_assets_only=True)
+        collect_roots=['latent-inference', 'runtime-lock.json'], source_ids=ids,
+        phase='scale' if plan else 'pilot', runtime_assets_only=True)
     folder = Path('outputs/v25/jobs')/job; folder.mkdir(exist_ok=False); (folder/'run.py').write_text(code)
     for name, value in [('manifest.json', manifest), ('kernel-metadata.json', metadata)]:
         (folder/name).write_text(json.dumps(value, indent=2)+'\n')
