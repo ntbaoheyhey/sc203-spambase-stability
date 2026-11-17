@@ -36,3 +36,14 @@ AGR09 đã được kiểm thêm9 claims; xem log. Q6 `infer_single.py:141` là 
 ## AGR-11 — P1, sửa bibliography và phạm vi nguồn
 
 Đọc `AG_VERIFY_LOG.md` mục AGR10 và bản gốc arXiv2306.05178v3: sửa title/authors SyncDiffusion và line numbers infer_single blended179/cat180–183. Rà18 bibliography bằng trang canonical, phân biệt metadata chính thức với abstract/section thật sự mở; không tự nâng abstract thành đã đọc PDF. Ưu tiên nguồn trực tiếp cho K5/K7 (Flow Matching, Align Your Steps, MultiDiffusion, SyncDiffusion), ghi chính xác URL/version, mục/trang đã đọc, một claim và giới hạn áp dụng audio. Output `AGR11_BIBLIOGRAPHY_VERIFIED.md`; chỉ đọc, không Kaggle/git/repo write.
+
+## Quy tắc v27 áp dụng từ AGR-12
+Mỗi file tối đa một vòng sửa; claim vẫn FAIL bị loại. Không cần sửa lại AGR-00…11. Chỉ đọc, chỉ ghi trong thư mục Antigravity theo protocol; không Kaggle/git/repo write. Mỗi hàng là một claim có link, commit/version, phần thực sự mở, trích ngắn, giới hạn. Không gọi tất cả verified.
+
+## AGR-12 — P1: community và issue mining cho seam/biên audio
+Câu hỏi: có báo cáo gốc nào về seam, click, VAE chunk boundary, continuation của Stable Audio, TangoFlux, AudioSR/Apollo và cách xử lý thực tế? Tìm GitHub issues, Hugging Face discussions, Reddit, Zhihu/CSDN/Bilibili/Juejin/WeChat mirror. Mở nguồn gốc; không coi tutorial chép README là trải nghiệm người dùng. Tối đa mười claim mạnh; ghi cả truy vấn không tìm được, không bịa nguồn tiếng Trung.
+Đọc: `docs/v27/REQUEST_v27.md` C4/C5/C7; `docs/v26/prereg/K7.md`; các issue/code gốc tìm được. Output `AGR12_COMMUNITY_AUDIO_EDGES.md`: claim_id, loại chứng cứ, URL/version, tác giả báo cáo hay maintainer, phần đọc, fix có code/measurement hay chỉ suy đoán, tác động tới K7. Không suy âm thanh đã nghe; SC203 không nghe bằng người.
+
+## AGR-13 — P2: đối chiếu báo cáo với bằng chứng đã có
+Câu hỏi: số, chiều delta, n nguồn, native/context, thời điểm và verdict trong PIPELINE_AUDIT/R2 có khớp file JSON/CSV không? Đọc `docs/v26/PIPELINE_AUDIT.md`, `docs/v26/BAO_CAO_MENTOR_R2.md`, `docs/v26/STATE.md` và chỉ các output được dẫn. Ghi HEAD/thời điểm đọc vì Codex đang cập nhật.
+Output `AGR13_REPORT_CONSISTENCY.md`, tối đa mười chênh lệch có file:line + JSON key/CSV row; tách số cũ có nhãn lịch sử khỏi lỗi hiện tại. Đặc biệt không đổi INCONCLUSIVE pilot thành WIN, không biến context3s/10s thành native0,5s/1s, không coi CI pointwise là đã hiệu chỉnh. Nếu chưa có aggregate thì ghi pending, không tính lại hoặc suy số từ plot.

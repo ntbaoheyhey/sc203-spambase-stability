@@ -38,6 +38,14 @@ def score_configs(script_path, modified_ns):
 
 def rank(path):
     name=path.parent.name
+    # v27: finish pilot verdicts before the slower long-proxy diagnostics.
+    # This only reorders committed CPU jobs; scientific packages stay pinned.
+    if name.startswith(('v26-k1plus-aggregate-', 'v26-k6-aggregate-')):
+        return (0,-6,name)
+    if name.startswith('v26-k6-score-oracle-'):
+        return (0,-5,name)
+    if name.startswith('v26-k1plus-score-long-'):
+        return (0,3,name)
     if name.startswith(('v26-boundary-tests-','v26-k5-tests-')):
         return (-1,-1,name)
     if name.startswith('v26-k4-'):
