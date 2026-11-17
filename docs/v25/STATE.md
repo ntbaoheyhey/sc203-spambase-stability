@@ -1,17 +1,17 @@
-# SC203 v25l — IN_PROGRESS, 17/11/2026 09:13 VN
-Đã kiểm STOP vắng; branch research-v5-panel; năm tệp legacy nguyên; dispatcher CPU 28295 duy nhất, đúng worktree.
-Đã kiểm 75 exact refs trực tiếp; mọi terminal đã thu. E1–E9 đều coverage 40/40; coverage không phải validation.
-E2 hoàn tất cả 5 continuation; E7 hoàn tất cả 7. Đã đóng gói aggregate E2/E7; không cần tuyến GPU.
-E1/E3/E4/E5 aggregate attempt 1 lỗi đóng gói CRLF trước thống kê; bản gốc lưu hash đầy đủ; attempt 2 đã đóng gói, chờ commit.
-E6/E8/E9 aggregate COMPLETE; E6 primary fail harmless FA 11%; E8/E9 primary PASS; cả ba second ear fail Cv AUC.
-E2m primary PASS, second ear Cv AUC 0.6181 FAIL. Chưa adopted pair ở cả hai miền; present = NA.
-W3 DONE: 192 nguồn, 96/96 miền, 6 nhóm × 32; 16 repeats, 2.960 values giống hệt.
-Phase A inference/runtime 62 × 64 xong; 28 cấu hình phân tích, 8/40 joint; batch 16 joint đã đóng gói.
-Scoring {'COMPLETE': 68, 'PREPARED': 10, 'RUNNING': 10}. Giả định forecast aajayagh: 17/11 11:33 VN; lquangnhtt: 17/11 13:49 VN.
-Seed RIFF sample-identity và kiểm đếm stereo đã đóng gói từ dữ liệu sẵn có; chưa chạy, không inference/scoring mới.
-Registry đã kiểm SHA và run IDs: 51,330 hàng / 10 CSV; đĩa 271.8 GB.
-R1 đã bổ sung stereo, generator gap, seed floor; PDF 6/13 trang, build/hash khớp; đã xem trang 3/4/6/7, còn nháp.
-M1 17/11 23:59; slip chỉ union còn chạy, hard cut 18/11 11:59; A 19/11 18:00; M2 19/11 23:59; M3/R1 20/11 23:59 VN.
-Tiếp: commit các package → dispatcher gửi → collect/kiểm gate → M1 freeze đúng mốc → W2/W4 → A → R1 → paper.
-W5 collect-only; K1 đóng; F8 trống. Không scientific compute/tests trên Mac; không đổi family/threshold.
-Receipt: outputs/v25/provenance/resume_v25l_live_20261117T0210Z.json.
+# SC203 v25l — IN_PROGRESS, 17/11/2026 09:33 VN
+Đã kiểm STOP vắng, năm SHA legacy nguyên; dispatcher CPU 28295 duy nhất/đúng worktree; 82 exact refs, không lỗi API hoặc terminal chưa thu.
+E1–E9 và E2m aggregate full40 COMPLETE, đã thu/hash/register; không có adopted pair ở vocal hoặc no-vocal.
+Tai riêng lẻ: E5 ViSQOL; E7/E8/E9/E2m primary. E5 primary fail harmless Cv FA 18,5%; E6 primary fail 11%.
+M1 READY_FOR_DEADLINE_FREEZE, chưa frozen: 17/11 23:59 VN; tất cả union xong nên không cần gia hạn.
+Receipt review: outputs/v25/provenance/m1_review_complete.json; helper .qa/v25j/scripts/freeze_m1_v25l.py có guard thời gian.
+Sau freeze: prepare_w4.py full với --frozen-gap và w3_score_metadata_full192-r1.json; commit trước submit; W2/W4 present = NA.
+W3 DONE; audit stereo xác nhận 32/32 cải thiện, từng miền 16/16; Mel-SSIM/ViSQOL thấp hơn, KL cao hơn ở cùng 32 nguồn.
+Seed audit COMPLETE: 60/60 nguồn đủ năm seed, 64/64 đủ seed 1–4 có bytes mẫu giống hệt; container khác ở PEAK; 3 fixtures PASS.
+Phase A phân tích 28 cấu hình, 8/40 joint. Batch joint trước đi nhầm OFAT chỉ cho 5 seeds; code route attempt 1 đã ghi BLOCKED.
+Gói sửa a-analysis-joint-next16-r1 (logical attempt 2) và mixed-next4 (O05/J06/J13/J19) đúng worker, commit trong checkpoint này.
+Scoring {'COMPLETE': 73, 'RUNNING': 10, 'PREPARED': 5}. Giả định forecast aajayagh: 17/11 11:15 VN; lquangnhtt: 17/11 13:17 VN. Không cần tuyến GPU.
+Registry 52,131 hàng / 10 CSV, SHA và IDs đã kiểm; đĩa 270.7 GB.
+R1 nháp đã cập nhật full40, stereo 32/32, seed bytes; PDF 6/13 trang, hash/build khớp, xem lại trang 1/4/6/7/8.
+M2 19/11 23:59; Phase A cutoff 19/11 18:00; M3/R1 20/11 23:59 VN; tiếp tục paper sau R1.
+W5 collect-only, K1 đóng, F8 trống; không thêm family/version/threshold hoặc method pilot trước R1.
+Tiếp ngay: dispatcher gửi 2 gói phân tích → collect/kiểm required_configs → hết scoring/O19/joint → importance đủ 40/40 → freeze/M2/M3 đúng thứ tự.

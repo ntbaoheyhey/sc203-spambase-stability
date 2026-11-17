@@ -84,6 +84,20 @@ def main():
         'Kết quả đến muộn thuộc phụ lục bổ sung có ngày; không sửa âm thầm bản đã chốt. '
         'Phương pháp và nguồn: `docs/v25/learn/{A,A_FINAL}.md`; giả thuyết: `docs/v25/HYPOTHESES.md`. '
         'Giả định chưa kiểm: surrogate dự đoán đủ tốt; không dùng seed floor bằng 0 để suy ý nghĩa thực tế của hiệu ứng.']
+    audit_manifest=Path('outputs/v25/jobs/a-analysis-seed-bytes-r1/manifest.json')
+    if audit_manifest.exists():
+        audit_m=json.loads(audit_manifest.read_text())
+        audit_path=audit_manifest.parent/'collected/a-seed-bytes/result.json'
+        if audit_m['status']=='COMPLETE' and audit_path.exists():
+            audit=verified(audit_path,audit_m)
+            assert audit['status']=='COMPLETE_A_SEED_BYTES_AUDIT' and audit['inference_calls']==audit['metric_calls']==0
+            lines+=['','## Định danh dữ liệu mẫu giữa các seed — đã kiểm trên Kaggle',
+                f"Kiểm RIFF trên {audit['n_files']} WAV: {audit['all_five_identical_samples']}/{audit['all_five_sources']} nguồn đủ năm seed có cùng bytes định dạng và dữ liệu mẫu; "
+                f"{audit['all_available_seeds_identical_samples']}/{audit['n_sources']} nguồn giống nhau trên toàn bộ seed sẵn có (ít nhất seed 1–4). "
+                f"SHA toàn container không giống nhau ở nguồn nào; các chunk khác nhau: {', '.join(audit['differing_chunk_names'])}. "
+                'PEAK là metadata, có trường timestamp; khác SHA toàn file không chứng minh audio khác. '
+                'Bốn baseline pilot nằm ở owner khác, nên không khẳng định kiểm trực tiếp đủ năm seed cho bốn nguồn này. '
+                'Không inference hoặc chấm metric lại. Bằng chứng: `'+str(audit_path)+'`.']
     if seed_snapshots:
         _,origin,noise=max(seed_snapshots,key=lambda r:r[0])
         assert noise['n_sources']==64 and noise['config_ids']==['O00','O09','O10','O11','O12']

@@ -1,0 +1,524 @@
+{
+  "primary_DSP": {
+    "ear": "primary_DSP",
+    "phase": "validation",
+    "accepted_codes": [],
+    "calibration": {
+      "E3": {
+        "threshold": 5.840796686029642e-07,
+        "hit_rate_threshold": 5.317317143149756e-07,
+        "fit_split": "official_train_C_harmless_controls_only",
+        "n_valid": 200,
+        "expected": 200,
+        "complete_sources": 40,
+        "complete": true,
+        "provisional": false,
+        "severity_boundaries": null
+      }
+    },
+    "rows": [
+      {
+        "ear": "primary_DSP",
+        "code": "E3",
+        "substrate": "C",
+        "level": 0,
+        "n_expected": 40,
+        "n_pairs": 40,
+        "auc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "hit_rate_at_train_control_10pct_fpr": 1.0,
+        "identical_false_alarm_rate": 0.0,
+        "n_self_valid": 40,
+        "harmless_false_alarm_rate": 0.05,
+        "order_swap_consistency": 1.0,
+        "n_swap_expected": 640,
+        "n_swap_valid": 640,
+        "pass_medium": false
+      },
+      {
+        "ear": "primary_DSP",
+        "code": "E3",
+        "substrate": "C",
+        "level": 1,
+        "n_expected": 40,
+        "n_pairs": 40,
+        "auc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "hit_rate_at_train_control_10pct_fpr": 1.0,
+        "identical_false_alarm_rate": 0.0,
+        "n_self_valid": 40,
+        "harmless_false_alarm_rate": 0.05,
+        "order_swap_consistency": 1.0,
+        "n_swap_expected": 640,
+        "n_swap_valid": 640,
+        "pass_medium": true,
+        "gate_reasons": []
+      },
+      {
+        "ear": "primary_DSP",
+        "code": "E3",
+        "substrate": "C",
+        "level": 2,
+        "n_expected": 40,
+        "n_pairs": 40,
+        "auc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "hit_rate_at_train_control_10pct_fpr": 1.0,
+        "identical_false_alarm_rate": 0.0,
+        "n_self_valid": 40,
+        "harmless_false_alarm_rate": 0.05,
+        "order_swap_consistency": 1.0,
+        "n_swap_expected": 640,
+        "n_swap_valid": 640,
+        "pass_medium": false
+      },
+      {
+        "ear": "primary_DSP",
+        "code": "E3",
+        "substrate": "Cv",
+        "level": 0,
+        "n_expected": 40,
+        "n_pairs": 40,
+        "auc": 0.56375,
+        "ci95": [
+          0.5525,
+          0.603140625
+        ],
+        "hit_rate_at_train_control_10pct_fpr": 1.0,
+        "identical_false_alarm_rate": 0.0,
+        "n_self_valid": 40,
+        "harmless_false_alarm_rate": 0.09,
+        "order_swap_consistency": 1.0,
+        "n_swap_expected": 680,
+        "n_swap_valid": 680,
+        "pass_medium": false
+      },
+      {
+        "ear": "primary_DSP",
+        "code": "E3",
+        "substrate": "Cv",
+        "level": 1,
+        "n_expected": 40,
+        "n_pairs": 40,
+        "auc": 0.7725,
+        "ci95": [
+          0.71625,
+          0.84625
+        ],
+        "hit_rate_at_train_control_10pct_fpr": 1.0,
+        "identical_false_alarm_rate": 0.0,
+        "n_self_valid": 40,
+        "harmless_false_alarm_rate": 0.09,
+        "order_swap_consistency": 1.0,
+        "n_swap_expected": 680,
+        "n_swap_valid": 680,
+        "pass_medium": false,
+        "gate_reasons": [
+          "AUC_below_0.85_or_missing"
+        ]
+      },
+      {
+        "ear": "primary_DSP",
+        "code": "E3",
+        "substrate": "Cv",
+        "level": 2,
+        "n_expected": 40,
+        "n_pairs": 40,
+        "auc": 0.983125,
+        "ci95": [
+          0.959359375,
+          0.99875
+        ],
+        "hit_rate_at_train_control_10pct_fpr": 1.0,
+        "identical_false_alarm_rate": 0.0,
+        "n_self_valid": 40,
+        "harmless_false_alarm_rate": 0.09,
+        "order_swap_consistency": 1.0,
+        "n_swap_expected": 680,
+        "n_swap_valid": 680,
+        "pass_medium": false
+      }
+    ],
+    "order_rule": "first_randomized_presentation; independently reversed audit; missing swap counts inconsistent",
+    "bootstrap": {
+      "unit": "source",
+      "paired": true,
+      "n": 2000,
+      "seed": 20261115
+    },
+    "limitations": [
+      "TRAIN sensitivity is not agreement on TEST",
+      "no human listening"
+    ],
+    "cross_artifact_confusion": [
+      {
+        "substrate": "C",
+        "injection": "E2",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "C",
+        "injection": "E4",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "C",
+        "injection": "E5",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "C",
+        "injection": "E6",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "C",
+        "injection": "E7",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 0.975
+      },
+      {
+        "substrate": "C",
+        "injection": "E8",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 0.0
+      },
+      {
+        "substrate": "C",
+        "injection": "E9",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E2",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E4",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E5",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E6",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E7",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E8",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E9",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      }
+    ]
+  },
+  "ViSQOL_shared_headroom": {
+    "ear": "ViSQOL_shared_headroom",
+    "phase": "validation",
+    "accepted_codes": [],
+    "calibration": {
+      "E3": {
+        "threshold": 0.2679982795000001,
+        "hit_rate_threshold": 0.2679527020000002,
+        "fit_split": "official_train_C_harmless_controls_only",
+        "n_valid": 200,
+        "expected": 200,
+        "complete_sources": 40,
+        "complete": true,
+        "provisional": false,
+        "severity_boundaries": null
+      }
+    },
+    "rows": [
+      {
+        "ear": "ViSQOL_shared_headroom",
+        "code": "E3",
+        "substrate": "C",
+        "level": 0,
+        "n_expected": 40,
+        "n_pairs": 40,
+        "auc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "hit_rate_at_train_control_10pct_fpr": 1.0,
+        "identical_false_alarm_rate": 0.0,
+        "n_self_valid": 40,
+        "harmless_false_alarm_rate": 0.05,
+        "order_swap_consistency": 1.0,
+        "n_swap_expected": 640,
+        "n_swap_valid": 640,
+        "pass_medium": false
+      },
+      {
+        "ear": "ViSQOL_shared_headroom",
+        "code": "E3",
+        "substrate": "C",
+        "level": 1,
+        "n_expected": 40,
+        "n_pairs": 40,
+        "auc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "hit_rate_at_train_control_10pct_fpr": 1.0,
+        "identical_false_alarm_rate": 0.0,
+        "n_self_valid": 40,
+        "harmless_false_alarm_rate": 0.05,
+        "order_swap_consistency": 1.0,
+        "n_swap_expected": 640,
+        "n_swap_valid": 640,
+        "pass_medium": true,
+        "gate_reasons": []
+      },
+      {
+        "ear": "ViSQOL_shared_headroom",
+        "code": "E3",
+        "substrate": "C",
+        "level": 2,
+        "n_expected": 40,
+        "n_pairs": 40,
+        "auc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "hit_rate_at_train_control_10pct_fpr": 1.0,
+        "identical_false_alarm_rate": 0.0,
+        "n_self_valid": 40,
+        "harmless_false_alarm_rate": 0.05,
+        "order_swap_consistency": 1.0,
+        "n_swap_expected": 640,
+        "n_swap_valid": 640,
+        "pass_medium": false
+      },
+      {
+        "ear": "ViSQOL_shared_headroom",
+        "code": "E3",
+        "substrate": "Cv",
+        "level": 0,
+        "n_expected": 40,
+        "n_pairs": 40,
+        "auc": 0.52875,
+        "ci95": [
+          0.520625,
+          0.5562812499999998
+        ],
+        "hit_rate_at_train_control_10pct_fpr": 1.0,
+        "identical_false_alarm_rate": 0.0,
+        "n_self_valid": 40,
+        "harmless_false_alarm_rate": 0.08,
+        "order_swap_consistency": 1.0,
+        "n_swap_expected": 680,
+        "n_swap_valid": 680,
+        "pass_medium": false
+      },
+      {
+        "ear": "ViSQOL_shared_headroom",
+        "code": "E3",
+        "substrate": "Cv",
+        "level": 1,
+        "n_expected": 40,
+        "n_pairs": 40,
+        "auc": 0.653125,
+        "ci95": [
+          0.629375,
+          0.706265625
+        ],
+        "hit_rate_at_train_control_10pct_fpr": 1.0,
+        "identical_false_alarm_rate": 0.0,
+        "n_self_valid": 40,
+        "harmless_false_alarm_rate": 0.08,
+        "order_swap_consistency": 1.0,
+        "n_swap_expected": 680,
+        "n_swap_valid": 680,
+        "pass_medium": false,
+        "gate_reasons": [
+          "AUC_below_0.85_or_missing"
+        ]
+      },
+      {
+        "ear": "ViSQOL_shared_headroom",
+        "code": "E3",
+        "substrate": "Cv",
+        "level": 2,
+        "n_expected": 40,
+        "n_pairs": 40,
+        "auc": 0.843125,
+        "ci95": [
+          0.7875,
+          0.905015625
+        ],
+        "hit_rate_at_train_control_10pct_fpr": 1.0,
+        "identical_false_alarm_rate": 0.0,
+        "n_self_valid": 40,
+        "harmless_false_alarm_rate": 0.08,
+        "order_swap_consistency": 1.0,
+        "n_swap_expected": 680,
+        "n_swap_valid": 680,
+        "pass_medium": false
+      }
+    ],
+    "order_rule": "first_randomized_presentation; independently reversed audit; missing swap counts inconsistent",
+    "bootstrap": {
+      "unit": "source",
+      "paired": true,
+      "n": 2000,
+      "seed": 20261115
+    },
+    "limitations": [
+      "TRAIN sensitivity is not agreement on TEST",
+      "no human listening"
+    ],
+    "cross_artifact_confusion": [
+      {
+        "substrate": "C",
+        "injection": "E2",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "C",
+        "injection": "E4",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "C",
+        "injection": "E5",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "C",
+        "injection": "E6",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "C",
+        "injection": "E7",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 0.0
+      },
+      {
+        "substrate": "C",
+        "injection": "E8",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 0.275
+      },
+      {
+        "substrate": "C",
+        "injection": "E9",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E2",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E4",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E5",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E6",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E7",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E8",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      },
+      {
+        "substrate": "Cv",
+        "injection": "E9",
+        "level": 1,
+        "n_valid": 40,
+        "firing_rate": 1.0
+      }
+    ]
+  }
+}

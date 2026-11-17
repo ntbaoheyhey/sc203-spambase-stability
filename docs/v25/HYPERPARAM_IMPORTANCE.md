@@ -1,6 +1,6 @@
 # Phase A — tiến độ và số mô tả đã kiểm
 
-Cập nhật 2026-11-17T01:16:33.142502+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 28 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 8/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
+Cập nhật 2026-11-17T02:23:31.177157+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 28 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 8/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
 
 ## Hợp đồng giữ nguyên
 62 cấu hình × 64 nguồn official TRAIN, tách biệt theo nguồn; 22 cấu hình OFAT gồm O00 và 40 cấu hình joint. Matrix SHA `ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb`. EXACT FP32 là reference; pinned CPU FP32 evaluator, T8 NOT ADOPTED. Audio suy luận và chấm điểm chỉ ở hai tài khoản đã có dữ liệu Phase A. Metadata phân tích được chép riêng tư sang tài khoản còn chỗ chạy CPU; không thử lại staging audio trên sáu tài khoản đã loại.
@@ -56,6 +56,9 @@ Khóa full importance: giữ các mức categorical trong matrix; 40 cấu hình
 
 Mốc chốt R1: 19/11/2026 lúc 18:00 VN. Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 joint trước mốc này. Kết quả đến muộn thuộc phụ lục bổ sung có ngày; không sửa âm thầm bản đã chốt. Phương pháp và nguồn: `docs/v25/learn/{A,A_FINAL}.md`; giả thuyết: `docs/v25/HYPOTHESES.md`. Giả định chưa kiểm: surrogate dự đoán đủ tốt; không dùng seed floor bằng 0 để suy ý nghĩa thực tế của hiệu ứng.
 
+## Định danh dữ liệu mẫu giữa các seed — đã kiểm trên Kaggle
+Kiểm RIFF trên 316 WAV: 60/60 nguồn đủ năm seed có cùng bytes định dạng và dữ liệu mẫu; 64/64 nguồn giống nhau trên toàn bộ seed sẵn có (ít nhất seed 1–4). SHA toàn container không giống nhau ở nguồn nào; các chunk khác nhau: PEAK. PEAK là metadata, có trường timestamp; khác SHA toàn file không chứng minh audio khác. Bốn baseline pilot nằm ở owner khác, nên không khẳng định kiểm trực tiếp đủ năm seed cho bốn nguồn này. Không inference hoặc chấm metric lại. Bằng chứng: `outputs/v25/jobs/a-analysis-seed-bytes-r1/collected/a-seed-bytes/result.json`.
+
 ## Mức dao động giữa năm seed — đã kiểm trên Kaggle
 Năm seed 0–4 trên cùng 64 nguồn; 10 cặp seed. Pinned inference_flow giữ latent đầu vào, không khởi tạo random latent; với VAE mode, seed không tạo một lần lấy mẫu ngẫu nhiên mới. Seed floor là 0 ở độ chính xác báo cáo và không phải ước lượng nhiễu. Bảng dưới giữ raw float: PQ khoảng 1,49e-8, FAD khoảng 1,70e-9; ba metric còn lại bằng 0. CI bootstrap theo nguồn mới là độ bất định của hiệu ứng. Không suy kết luận này sang cấu hình VAE sample hoặc mô hình khác.
 
@@ -67,12 +70,12 @@ Năm seed 0–4 trên cùng 64 nguồn; 10 cặp seed. Pinned inference_flow gi�
 | visqol | 0 | chênh lệch trung bình theo cặp nguồn |
 | fad | 1.70394032217e-09 | FAD của cùng tập 64 nguồn |
 
-Mức dao động gần 0 không tự làm hiệu ứng có ý nghĩa thực tế. Không chia hiệu ứng cho mức 0; vẫn báo CI và giới hạn thiết kế. Thiếu cấu hình hoặc detector không xóa một điều kiện bác bỏ đã đo được. Bằng chứng: `outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/seed_floors.json`.
+Mức dao động gần 0 không tự làm hiệu ứng có ý nghĩa thực tế. Không chia hiệu ứng cho mức 0; vẫn báo CI và giới hạn thiết kế. Thiếu cấu hình hoặc detector không xóa một điều kiện bác bỏ đã đo được. Bằng chứng: `outputs/v25/jobs/a-ofat-joint-next16-r1/collected/a-ofat/seed_floors.json`.
 
 ## Giả thuyết — verdict đã tính trong từng batch
 Chép trực tiếp verdict từ Kaggle. Mỗi batch chỉ dùng các cấu hình nó chứa; INCONCLUSIVE ở batch thiếu cấu hình không phủ định bằng chứng FALSIFIED của batch khác. H-A5 là claim precision không đáng kể: chỉ một contrast vượt tolerance đã khóa cũng đủ bác bỏ. Các nhánh cần tai hợp lệ tiếp tục INCONCLUSIVE.
 
-Các nhánh cần tai trong batch mới nhất: H-A1 = INCONCLUSIVE; H-A2 = INCONCLUSIVE; H-A3 = INCONCLUSIVE; H-A4 = INCONCLUSIVE; H-A6 = INCONCLUSIVE. Bằng chứng: `outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/hypotheses.json`; thiếu phép đo từ tai được chấp nhận, không thay bằng metric chất lượng tổng quát.
+Các nhánh cần tai trong batch mới nhất: H-A1 = INCONCLUSIVE; H-A2 = INCONCLUSIVE; H-A3 = INCONCLUSIVE; H-A4 = INCONCLUSIVE; H-A6 = INCONCLUSIVE. Bằng chứng: `outputs/v25/jobs/a-ofat-joint-next16-r1/collected/a-ofat/hypotheses.json`; thiếu phép đo từ tai được chấp nhận, không thay bằng metric chất lượng tổng quát.
 
 | Batch / giả thuyết | Verdict | Phạm vi và bằng chứng |
 |---|---|---|
@@ -86,6 +89,8 @@ Các nhánh cần tai trong batch mới nhất: H-A1 = INCONCLUSIVE; H-A2 = INCO
 | a-ofat-ofat-next2-r1 / H-A7 | INCONCLUSIVE | Missing configs or fewer than two metadata-eligible sources; `outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/hypotheses.json` |
 | a-ofat-ofat-next4-r1 / H-A5 | INCONCLUSIVE | Cannot confirm without all precision contrasts and validated E1/E2/E5/E6/E9; `outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/hypotheses.json` |
 | a-ofat-ofat-next4-r1 / H-A7 | NOT_CONFIRMED | Neither locked gain satisfies the predicted reduction; `outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/hypotheses.json` |
+| a-ofat-joint-next16-r1 / H-A5 | INCONCLUSIVE | Cannot confirm without all precision contrasts and validated E1/E2/E5/E6/E9; `outputs/v25/jobs/a-ofat-joint-next16-r1/collected/a-ofat/hypotheses.json` |
+| a-ofat-joint-next16-r1 / H-A7 | INCONCLUSIVE | Missing configs or fewer than two metadata-eligible sources; `outputs/v25/jobs/a-ofat-joint-next16-r1/collected/a-ofat/hypotheses.json` |
 
 ## Chuẩn hóa đầu vào và độ lệch RMS — H-A7
 Endpoint đã khóa là |20 log10(RMS đầu ra / RMS bản sạch)| trên các nguồn Amplitude/clip, không phải điểm chất lượng hoặc độ lệch có dấu. Chênh lệch dưới đây là cấu hình chuẩn hóa trừ O00; số dương nghĩa là độ lệch tuyệt đối lớn hơn.

@@ -13,7 +13,7 @@ colorlinks: true
 
 # 1. Giọng robot và hai nhóm lỗi bổ sung
 
-**Trả lời hiện tại:** chưa xác nhận đủ ba nhóm lỗi, gồm giọng robot. Kiểm suy giảm nhạc cụ đủ 40 nguồn nhưng thiếu bộ phát hiện thứ hai đạt chuẩn; các lượt khác đang tổng hợp. Chưa xác nhận không có nghĩa là “không có lỗi”.
+**Trả lời hiện tại:** chưa xác nhận được ba nhóm lỗi, gồm giọng robot. Các phép kiểm đã tổng hợp đủ 40 nguồn cho mỗi mã nhưng không mã nào có hai bộ phát hiện độc lập cùng đạt chuẩn. Chưa xác nhận không có nghĩa là “không có lỗi”.
 
 **Tóm tắt giới hạn bắt buộc:** Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.
 
@@ -32,7 +32,7 @@ colorlinks: true
 
 *Bảng phân nhóm tạm thời; không phải bảng tỷ lệ lỗi. Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.*
 
-**Các con số đã kiểm:** kiểm suy giảm nhạc cụ đủ 40 nguồn và 2.800 cặp. Bộ phát hiện theo mức năng lượng đạt chuẩn; bộ ViSQOL có AUC 0,6181 trên nền qua codec, dưới ngưỡng 0,85. Chưa đủ cặp độc lập để điền tỷ lệ lỗi.
+**Các con số đã kiểm:** một số bộ phát hiện riêng lẻ đạt chuẩn nhưng thiếu xác nhận độc lập. Với méo xung/nhiễu, cả hai AUC trên nền qua codec đều bằng 1,0; tai chính vẫn bị loại vì báo sai 18,5% trên đối chứng vô hại, vượt giới hạn 10%. Không dùng AUC tốt để bỏ qua cổng báo sai.
 
 **Mốc chốt:** 17/11 23:59 giờ Việt Nam; chỉ lượt còn chạy được lùi đến 18/11 11:59. Thiếu kiểm chứng thì giữ “chưa xác nhận”, không hạ tiêu chí. [Bằng chứng kiểm chứng](MACHINE_LISTENING_VALIDATION.md).
 
@@ -107,7 +107,7 @@ Các mẫu này thuộc tập kiểm tra chính thức và **chỉ dùng mô t�
 
 **Nhóm stereo là ngoại lệ cần đọc bằng đúng metric.** SonicMaster tốt hơn bản chỉ mã hóa–giải mã về cả năm metric trên toàn panel và năm trong sáu nhóm đầu vào. Trong 32 nguồn stereo, chênh lệch Mel-SSIM là −0,047 [−0,051; −0,043], ViSQOL −0,149 [−0,172; −0,129] và KL × 1.000 0,145 [0,117; 0,175].
 
-**Metric chính để mô tả nhóm này là sai số stereo:** trị tuyệt đối của tỷ số năng lượng Side/Mid trừ tỷ số của bản sạch, dùng hàm chính thức của SonicMaster. Sai số trung bình ở đầu vào là 0,492, ở bản chỉ mã hóa–giải mã là 0,492, ở SonicMaster là 0,143 và ở bản sạch qua codec là 0,010. SonicMaster trừ bản chỉ mã hóa–giải mã: −0,348 [−0,402; −0,299]; sai số thấp hơn là tốt hơn.
+**Metric chính để mô tả nhóm này là sai số stereo:** trị tuyệt đối của tỷ số năng lượng Side/Mid trừ tỷ số của bản sạch, dùng hàm chính thức của SonicMaster. Sai số trung bình ở đầu vào là 0,492, ở bản chỉ mã hóa–giải mã là 0,492, ở SonicMaster là 0,143 và ở bản sạch qua codec là 0,010. SonicMaster trừ bản chỉ mã hóa–giải mã: −0,348 [−0,402; −0,299]; sai số thấp hơn là tốt hơn. Kiểm đếm trên Kaggle xác nhận giảm sai số ở 32/32 nguồn, gồm 16/16 có giọng hát và 16/16 không có giọng hát.
 
 **Vì sao metric thông thường cho chiều ngược lại?** Mel-SSIM và KL dùng tín hiệu mono trộn hai kênh; CLAP phía sau FAD cũng dùng mono. ViSQOL và PQ có cùng giới hạn trong dữ liệu: đầu vào hỏng stereo vẫn gần bản sạch (Mel-SSIM 1,000; KL 0,000; ViSQOL 4,732; FAD 0,025). Các metric này không đo được việc khôi phục không gian stereo. SonicMaster vẫn sửa thuộc tính stereo, đồng thời mang chi phí tái tạo của codec; phần chi phí này lộ rõ khi đầu vào đã gần hoàn hảo ở mono. ViSQOL của SonicMaster trừ bản sạch qua codec là 0,045 [0,023; 0,068], tức ở mức mốc codec trong nhóm này.
 
@@ -162,7 +162,7 @@ Các mẫu này thuộc tập kiểm tra chính thức và **chỉ dùng mô t�
 
 **Chuẩn hóa biên độ:** trên đủ 8/8 nguồn clip, độ lệch tuyệt đối RMS so với bản sạch tăng thêm 7,46 dB [6,69; 8,30] khi chuẩn hóa đỉnh −1 dBFS và 15,36 dB [9,97; 20,65] khi chuẩn hóa −14 LUFS. Không đạt dự đoán giảm độ lệch. CI95 mô tả, chưa chỉnh đa so sánh; không suy rộng ngoài tám nguồn này.
 
-**Seed không tạo nhiễu mới trong cách triển khai này.** Hàm suy luận bắt đầu Euler từ latent đã mã hóa; dòng khởi tạo latent ngẫu nhiên bị comment và cấu hình gốc dùng VAE mode. Seed 0–4 vì vậy không tạo một lần lấy mẫu ngẫu nhiên mới. Seed floor làm tròn bằng 0 ở cả năm metric, **không phải ước lượng nhiễu**; độ bất định cần diễn giải là **CI bootstrap theo nguồn**. Raw PQ/FAD vẫn giữ sai khác số rất nhỏ (khoảng 1,49e-8 và 1,70e-9); không gọi mọi hiệu ứng lớn hơn 0 là có ý nghĩa thực tế.
+**Seed không tạo nhiễu mới trong cách triển khai này.** Euler bắt đầu từ latent đã mã hóa (VAE mode), không lấy latent ngẫu nhiên. Kiểm bytes mẫu xác nhận audio giống hệt ở 60/60 nguồn đủ năm seed; 64/64 nguồn giống nhau với seed 1–4. Seed floor làm tròn bằng 0, **không phải ước lượng nhiễu**; độ bất định dùng **CI bootstrap theo nguồn**. Raw PQ/FAD vẫn giữ khoảng 1,49e-8/1,70e-9, không sửa thành đúng 0. Bốn baseline ở tài khoản khác chưa được kiểm trực tiếp đủ năm seed; xem phụ lục.
 
 **Mốc chốt:** điểm siêu tham số lúc **19/11, 18:00**; phân nhóm lỗi lúc **19/11, 23:59**; báo cáo cuối chậm nhất **20/11, 23:59**, đều giờ Việt Nam. Phần đến muộn được ghi trong phụ lục bổ sung có ngày, không sửa âm thầm bản đã chốt.
 
@@ -174,7 +174,7 @@ Các mẫu này thuộc tập kiểm tra chính thức và **chỉ dùng mô t�
 
 # Phụ lục A. Kiểm chứng bộ phát hiện và thuật ngữ
 
-**Trạng thái:** chưa có cặp tai được chấp nhận. E1–E9 đều đủ coverage 40/40 từ checkpoint và continuation, nhưng coverage chưa là validation. Aggregate E6/E8/E9 đã COMPLETE: E6 primary đạt AUC nhưng harmless FA 11% vượt gate; E8/E9 primary đạt, second ear ViSQOL có Cv AUC 0,4894/0,8163, dưới 0,85. E2m đủ 40 nguồn và 2.800 cặp, primary đạt, second ear Cv AUC 0,6181 thất bại. E1/E3/E4/E5 đang chờ retry đóng gói byte-preserving; aggregate E2/E7 đã chuẩn bị. Không đổi worker hoặc ngưỡng. Acceptance resume/union/resolver/routing đã đạt 18/18, 10/10, 9/9, 13/13 trên Kaggle. Chỉ aggregate đủ 40 nguồn và hai tai độc lập cùng đạt mới xét adoption.
+**Trạng thái:** E1–E9 đã có aggregate đủ 40 nguồn TRAIN; không có cặp adopted. E1–E4 không đạt AUC cần thiết; E5 primary có harmless Cv FA 18,5% nên fail dù ViSQOL đạt. E6 primary có harmless Cv FA 11% nên fail. E7/E8/E9 primary đạt, second-ear Cv AUC lần lượt 0,5000/0,4894/0,8163; riêng E7 còn không thể dùng mono ViSQOL làm xác nhận spatial. E2m đủ 40 nguồn, primary đạt, second-ear Cv AUC 0,6181 fail. Không có validation trên no-vocal; present = NA. Bốn lỗi đóng gói aggregate đã sửa bằng bảo toàn bytes, không đổi thống kê hoặc gate. Mốc freeze vẫn là 17/11 23:59 VN; không cần gia hạn union.
 
 Gate v25k: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90; identical và harmless false alarms ≤ 10%, trên cả C và Cv. Ngưỡng học từ TRAIN; miền vocal không tự suy sang no-vocal. Raw worker verdict được giữ; review adoption kiểm đầy đủ gate trước khi nhận. Sau freeze, chỉ pair đã chấp nhận mới tạo presence; single-family hoặc miền chưa kiểm có present = NA.
 
@@ -209,6 +209,8 @@ Rule taxonomy khóa trước: ưu tiên giọng robot nếu được xác nhận
 **OFAT bổ sung:** O15 giảm precision ở cả hai mô-đun: ΔFAD +0,146154 [0,112045; 0,183778], bác bỏ H-A5 theo tolerance FAD 0,002; bốn CI metric còn lại chứa 0. O16 thay prompt: ΔPQ −0,001461 [−0,002874; −0,000146], ΔViSQOL −0,001422 [−0,003040; −0,000026]. Đây là chênh lệch nhỏ, CI95 mô tả/chưa chỉnh multiplicity; H-A4 về prompt vẫn INCONCLUSIVE vì thiếu tai hợp lệ. Không suy thứ hạng importance hoặc chọn cấu hình. [Batch đã kiểm hash](../../outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/result.json).
 
 **Batch tiếp theo:** O17/O18/O20 đã đủ 64 nguồn; tổng 28 cấu hình đã phân tích. H-A7 NOT_CONFIRMED trên 8/8 nguồn: endpoint |20 log10(RMS S / RMS C)|, contrast chuẩn hóa trừ O00, seed floor đúng tập con bằng 0. O20/O21 đều tăng độ lệch, không phải bằng chứng giảm âm lượng có dấu. H-A5 giữ FALSIFIED từ batch trước. [Endpoint và CI đã kiểm](../../outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/hypotheses.json).
+
+**Kiểm bytes seed:** 316 WAV đã có được kiểm trên Kaggle; 60 nguồn đủ năm seed và 64 nguồn đủ seed 1–4 đều có bytes fmt/data giống hệt. SHA container khác ở cả 64 nguồn; chunk khác là PEAK, chứa metadata timestamp. Ba fixture RIFF đạt; không inference/chấm metric lại. Bốn O00 pilot ở owner khác ngoài phạm vi đối chiếu năm seed. [Kết quả hash mẫu](../../outputs/v25/jobs/a-analysis-seed-bytes-r1/collected/a-seed-bytes/result.json).
 
 **Compute:** người dùng đã bỏ trần quota dự án và trần theo pilot/session. Số 31,186251956944446 giờ là reservation lịch sử bảo thủ của Phase A, không còn là trần và không phải thời gian thực đã dùng. Vẫn đọc quota thật trước GPU, tối đa 2 GPU và 5 CPU/account; audio/model không tải về Mac.
 

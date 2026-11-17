@@ -126,3 +126,6 @@ Gói E6 vượt giới hạn nguồn 1 MB trước khi gửi. Chỉ bỏ bản n
 
 ## 17/11/2026 09:13 VN — bốn aggregate CRLF và PDF, đã có cách xử lý
 E1/E3/E4/E5 attempt 1 bị guard SHA chặn trước tính thống kê: read_text chuyển CRLF trong CSV. Bản sửa dùng read_bytes().decode(), chỉ nhúng phần union cần; worker validation và acceptance proof không đổi. Exact ref cũ ERROR; mọi manifest/run/metadata/log cũ đã lưu kèm SHA. Attempt 2 dùng ref r2 riêng, chưa submit trước commit. PDF đã về 13 trang nhưng extractor thấy glyph thay thế ở số mũ Unicode; thay bằng ký pháp e-8/e-9, giữ font 11pt và giá trị raw. Các audit mới chỉ xác minh bằng chứng hiện có trên Kaggle.
+
+## 17/11/2026 09:23 VN — batch joint đi nhầm nhánh OFAT, đã chuẩn bị đúng route
+`a-ofat-joint-next16-r1` đã COMPLETE nhưng result chỉ có O00/O09/O10/O11/O12: worker lọc family OFAT nên không phân tích 16 joint. Đây là lỗi chọn route (logical attempt 1), không phải kết quả joint. Giữ toàn bộ evidence; không hủy hoặc resubmit ref cũ. Gói `a-analysis-joint-next16-r1` dùng worker mô tả đã có, cùng 1.420 scored outputs và metadata private cũ; statistics không đổi, logical attempt 2, chờ commit. Các contrast joint vẫn cần O00 làm reference; không inference hoặc chấm audio lại. Receipt `joint_next16_route_recovery.json`.

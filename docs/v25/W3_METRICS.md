@@ -96,3 +96,6 @@ Giả thuyết chưa kiểm: ảnh stereo hẹp khiến VAE dành nhiều năng 
 Năm nhóm có S − Cv âm; stereo dương nhỏ. Đây là đối chứng mô tả cho nguồn gây lỗi, không phải prevalence hoặc kết luận riêng về một lỗi do generator.
 
 Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.
+
+## 17/11/2026 09:23 VN — kiểm đếm stereo từ các bảng đã chấm
+Đã kiểm hash audit Kaggle: 32/32 nguồn stereo có sai số stereo SonicMaster thấp hơn VAE-only, đồng thời Mel-SSIM/ViSQOL thấp hơn và KL cao hơn; đúng ở từng miền 16/16. Chỉ đếm metadata W3 hiện có; không chấm lại, fit ngưỡng hoặc chọn phương pháp. Evidence: `outputs/v25/jobs/w3-aggregate-description-r1/collected/w3-description/result.json`, SHA `096250cbe28f8d5e498c802649a7b7545dcdc33d584ea3706485b448d3286dfd`.

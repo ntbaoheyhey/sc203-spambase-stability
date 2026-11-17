@@ -382,3 +382,6 @@ Nguồn: outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/{result,hypothes
 
 ## 17/11/2026 09:13 VN — đủ coverage, còn cổng validation
 75 exact refs xác nhận mọi continuation E1–E9 COMPLETE, đủ 40/40 nguồn. E2 giải phóng slot cho Phase A; không dùng GPU. Aggregate E6 primary AUC Cv 0,889375 nhưng harmless FA 11% nên không nhận; E8/E9 primary đạt nhưng second ear Cv AUC 0,489375/0,81625 không đạt. Cùng family ViSQOL cũng fail E2m (0,618125); chưa có cặp độc lập. Chuẩn bị aggregate E2/E7 và sửa byte-preserving package cho bốn retry; không cộng AUC shard. Batch 16 joint và audit RIFF/stereo dùng metadata/audio sẵn có, giữ statistics/thresholds; chưa báo kết quả các job chưa chạy.
+
+## 17/11/2026 09:23 VN — aggregate đủ, chưa có pair; audit seed/stereo hoàn tất
+E1–E9 đều đủ 40 nguồn trong aggregate; E5 second ear đạt nhưng primary fail harmless Cv 18,5%, nên không thể nói mọi second ear đều fail. E7/E8/E9/E2m có primary đạt nhưng thiếu tai độc lập; không có pair ở vocal/no-vocal. M1 review sẵn sàng, freeze đúng mốc. Audit seed xác nhận bytes mẫu đồng nhất trong phạm vi 60 nguồn năm seed và 64 nguồn bốn seed, PEAK giải thích khác container. Stereo giảm sai số 32/32, mỗi miền 16/16; ba metric mono nêu trong request giảm đồng thời. Đã phát hiện và sửa route batch joint; chưa coi 16 joint là đã phân tích.

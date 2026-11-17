@@ -161,12 +161,28 @@
     "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
   },
   "script_sha256": "784b9e51b229300d9b3dbc2c63134bdf377716c147d895d5809ccdc5e158e3db",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/w3-aggregate-description-r1/collected/w3-description/RUN_REGISTRY.csv",
+      "bytes": 999,
+      "sha256": "b2663dfb9f61f5019096fa64ba370ad9547fc1d2f214bb7749a637dac95a2434"
+    },
+    {
+      "path": "outputs/v25/jobs/w3-aggregate-description-r1/collected/w3-description/per_source.jsonl",
+      "bytes": 5574,
+      "sha256": "2b39ef9e3b7ee461edfd9a8939754c238e03dc391b97993baabef2dd15c4105e"
+    },
+    {
+      "path": "outputs/v25/jobs/w3-aggregate-description-r1/collected/w3-description/result.json",
+      "bytes": 980,
+      "sha256": "096250cbe28f8d5e498c802649a7b7545dcdc33d584ea3706485b448d3286dfd"
+    }
+  ],
+  "start_utc": "2026-11-17T02:16:05.064224+00:00",
+  "end_utc": "2026-11-17T02:18:47.392808+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.0005256482552777836,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 1800,
   "attempt": 1,
@@ -177,5 +193,40 @@
   ],
   "session_type": "CPU",
   "method_selection": false,
-  "threshold_fitting": false
+  "threshold_fitting": false,
+  "submission_commit": "66b047dc8a87ecf1f10a6437abae72f0c0c0e869",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T02:16:01.320763+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T02:16:05.064214+00:00",
+    "kernel_ref": "tietietie/sc203-v25-w3-aggregate-description-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "tietietie",
+      "pages": 2,
+      "scoped_refs": 70,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145515225,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T02:18:45.558262+00:00",
+  "remote_log": {
+    "kernel_ref": "tietietie/sc203-v25-w3-aggregate-description-r1",
+    "bytes": 799,
+    "sha256": "270d8682a5196618c6274d3e882a3dd2baa282e38eed783f840795e6f32061af",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }
