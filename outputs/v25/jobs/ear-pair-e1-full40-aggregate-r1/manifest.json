@@ -1,7 +1,7 @@
 {
   "account": "cementtttt",
-  "kernel_ref": "cementtttt/sc203-v25-ear-pair-e1-full40-aggregate-r1",
-  "code_commit": "d21078804a0ce57215ea34dddb16bb6a813c6f75",
+  "kernel_ref": "cementtttt/sc203-ear-pair-e1-full40-aggregate-r2",
+  "code_commit": "8d286d65f1b8bc32f0b50d327e3dceb355ea2c4f",
   "inputs": [
     {
       "ref": "outputs/v25/jobs/ear-pair-e1-v2-r1/run.py",
@@ -256,6 +256,22 @@
       "sha256": "34c080d37dc405d6a4f0a4e2f8345ea7d24c49f8d0e15ef627d0fa22b3dee427"
     },
     {
+      "ref": "outputs/v25/provenance/failed_attempts/ear-pair-e1-full40-aggregate-r1-attempt-1/manifest.json",
+      "sha256": "7b09598e8074d416fcc4428c224ce3db813d6bc66d7c5348ea3dae03a907c245"
+    },
+    {
+      "ref": "outputs/v25/provenance/failed_attempts/ear-pair-e1-full40-aggregate-r1-attempt-1/run.py",
+      "sha256": "783446467eaa53454a415049678117eb3dd31331dc2de757cba66308f4ab6926"
+    },
+    {
+      "ref": "outputs/v25/provenance/failed_attempts/ear-pair-e1-full40-aggregate-r1-attempt-1/kernel-metadata.json",
+      "sha256": "185a5480acd200fbf63fa4f73cf3c58e01aaff937e167c18acccb1f14fb2990b"
+    },
+    {
+      "ref": "outputs/v25/provenance/failed_attempts/ear-pair-e1-full40-aggregate-r1-attempt-1/kernel.log",
+      "sha256": "fab9fb3de848920a350eaf29bcb063969bb4e17128c4a4f2478f2c08ef9e4143"
+    },
+    {
       "ref": "outputs/v25/jobs/ear-pair-e1-v2-r1/collected/runtime-lock.json",
       "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
     }
@@ -270,7 +286,7 @@
     "ear_validation.py": "e31d1709b8dcaeab55c77487d86722ab6f515cbfa86edd831a59cabd1e079292",
     "frozen-ear-worker.txt": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1"
   },
-  "script_sha256": "783446467eaa53454a415049678117eb3dd31331dc2de757cba66308f4ab6926",
+  "script_sha256": "4370f714390766054909b3594843ea2ee121b98abb90ad180e3232ebb8e5a7ac",
   "outputs": [],
   "start_utc": null,
   "end_utc": null,
@@ -279,8 +295,8 @@
   "status": "PREPARED",
   "failure_cause": null,
   "timeout_s": 1200,
-  "attempt": 1,
-  "created_utc": "2026-11-17T01:07:18.056904+00:00",
+  "attempt": 2,
+  "created_utc": "2026-11-17T01:14:06.659656+00:00",
   "result_path": "ear-pair/result.json",
   "collect_roots": [
     "ear-pair"
@@ -331,5 +347,37 @@
   ],
   "resume_origin": "ear-pair-e1-v2-r1",
   "contract_sha256": "482f0e1998e25303586531e316b6af47741262c629a0fdc7377fbd73285e3586",
-  "frozen_worker_sha256": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1"
+  "frozen_worker_sha256": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1",
+  "attempt_history": [
+    {
+      "attempt": 1,
+      "kernel_ref": "cementtttt/sc203-ear-pair-e1-full40-aggregate-r1",
+      "status": "ERROR",
+      "read_only_status_verified_utc": "2026-11-17T01:14:06.557060+00:00",
+      "evidence": [
+        {
+          "ref": "outputs/v25/provenance/failed_attempts/ear-pair-e1-full40-aggregate-r1-attempt-1/manifest.json",
+          "sha256": "7b09598e8074d416fcc4428c224ce3db813d6bc66d7c5348ea3dae03a907c245",
+          "bytes": 15796
+        },
+        {
+          "ref": "outputs/v25/provenance/failed_attempts/ear-pair-e1-full40-aggregate-r1-attempt-1/run.py",
+          "sha256": "783446467eaa53454a415049678117eb3dd31331dc2de757cba66308f4ab6926",
+          "bytes": 734191
+        },
+        {
+          "ref": "outputs/v25/provenance/failed_attempts/ear-pair-e1-full40-aggregate-r1-attempt-1/kernel-metadata.json",
+          "sha256": "185a5480acd200fbf63fa4f73cf3c58e01aaff937e167c18acccb1f14fb2990b",
+          "bytes": 317
+        },
+        {
+          "ref": "outputs/v25/provenance/failed_attempts/ear-pair-e1-full40-aggregate-r1-attempt-1/kernel.log",
+          "sha256": "fab9fb3de848920a350eaf29bcb063969bb4e17128c4a4f2478f2c08ef9e4143",
+          "bytes": 2035
+        }
+      ],
+      "failure": "CSV newline conversion in package; frozen byte guard rejected before numerical validation"
+    }
+  ],
+  "session_type": "CPU"
 }

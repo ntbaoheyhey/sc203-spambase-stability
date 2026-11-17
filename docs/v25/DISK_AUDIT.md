@@ -254,3 +254,5 @@ Tìm AGENTS đã thấy tên đường dẫn ngoài SC203 trong listing; đã b�
 STOP vắng ở root SC203 và worktree; 143.4 GB trống trên volume chứa SC203. Năm file legacy khớp baseline SHA256; không xóa tệp. Chỉ kiểm vị trí SC203. PDF/source giữ nguyên hash, 6 trang chính và 13 trang tổng; session 82339 đã được đối soát bằng receipt trước đây.
 
 - 17/11/2026 08:08 VN — phiên v25l: STOP vắng; 320,196,988,928 bytes trống; SC203 outputs/v25 490.696 KiB, docs/v25 7.668 KiB, .qa/v25j 23.608 KiB, paper 852 KiB; năm SHA legacy nguyên; không xóa bằng chứng.
+
+- 17/11/2026 09:13 VN — tiếp tục v25l theo lệnh người dùng hủy dừng: 271,806,541,824 bytes trống; STOP vắng; chỉ kiểm SC203; 5 SHA legacy nguyên; không xóa.

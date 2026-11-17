@@ -1,6 +1,6 @@
 # Validation machine-listening — bảng hiện hành
 
-Cập nhật 2026-11-16T17:53:54.560283+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
+Cập nhật 2026-11-17T01:14:38.896964+00:00. Đã kiểm từ manifest/hash; không có human listening. V1 dưới đây là lịch sử, không dùng làm ngưỡng W2 v2.
 
 Ô “chưa có tổng hợp” nghĩa là chưa có thống kê validation đầy đủ đã kiểm hash; không phải số lượng raw records hoặc checkpoint đã thu. Kết quả continuation từng phần chưa đủ để xét adoption.
 
@@ -30,22 +30,22 @@ Cập nhật 2026-11-16T17:53:54.560283+00:00. Đã kiểm từ manifest/hash; k
 | vocal | E5 | primary_DSP v2 | Cv | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
 | vocal | E5 | ViSQOL_shared_headroom v2 | C | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
 | vocal | E5 | ViSQOL_shared_headroom v2 | Cv | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E6 | primary_DSP v2 | C | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E6 | primary_DSP v2 | Cv | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E6 | ViSQOL_shared_headroom v2 | C | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E6 | ViSQOL_shared_headroom v2 | Cv | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
+| vocal | E6 | primary_DSP v2 | C | 40 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | FAILED — Cv:harmless_false_alarm_rate_outside_locked_gate |
+| vocal | E6 | primary_DSP v2 | Cv | 40 | 0.8894 [0.8313, 0.9531] | 1.0000 | 0.0000 | 0.1100 | FAILED — Cv:harmless_false_alarm_rate_outside_locked_gate |
+| vocal | E6 | ViSQOL_shared_headroom v2 | C | 40 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | FAILED — worker_TRAIN_gate_not_passed; Cv:auc_outside_locked_gate |
+| vocal | E6 | ViSQOL_shared_headroom v2 | Cv | 40 | 0.5825 [0.5400, 0.6375] | 1.0000 | 0.0000 | 0.0800 | FAILED — worker_TRAIN_gate_not_passed; Cv:auc_outside_locked_gate |
 | vocal | E7 | primary_DSP v2 | C | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
 | vocal | E7 | primary_DSP v2 | Cv | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
 | vocal | E7 | ViSQOL_shared_headroom v2 | C | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
 | vocal | E7 | ViSQOL_shared_headroom v2 | Cv | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E8 | primary_DSP v2 | C | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E8 | primary_DSP v2 | Cv | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E8 | ViSQOL_shared_headroom v2 | C | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E8 | ViSQOL_shared_headroom v2 | Cv | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E9 | primary_DSP v2 | C | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E9 | primary_DSP v2 | Cv | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E9 | ViSQOL_shared_headroom v2 | C | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
-| vocal | E9 | ViSQOL_shared_headroom v2 | Cv | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — CANCEL_ACKNOWLEDGED |
+| vocal | E8 | primary_DSP v2 | C | 40 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | ADOPTED — TRAIN gate PASS; chưa W2 agreement |
+| vocal | E8 | primary_DSP v2 | Cv | 40 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0900 | ADOPTED — TRAIN gate PASS; chưa W2 agreement |
+| vocal | E8 | ViSQOL_shared_headroom v2 | C | 40 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | FAILED — worker_TRAIN_gate_not_passed; Cv:auc_outside_locked_gate |
+| vocal | E8 | ViSQOL_shared_headroom v2 | Cv | 40 | 0.4894 [0.4713, 0.4875] | 1.0000 | 0.0000 | 0.0800 | FAILED — worker_TRAIN_gate_not_passed; Cv:auc_outside_locked_gate |
+| vocal | E9 | primary_DSP v2 | C | 40 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | ADOPTED — TRAIN gate PASS; chưa W2 agreement |
+| vocal | E9 | primary_DSP v2 | Cv | 40 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0650 | ADOPTED — TRAIN gate PASS; chưa W2 agreement |
+| vocal | E9 | ViSQOL_shared_headroom v2 | C | 40 | 1.0000 [1.0000, 1.0000] | 1.0000 | 0.0000 | 0.0500 | FAILED — worker_TRAIN_gate_not_passed; Cv:auc_outside_locked_gate |
+| vocal | E9 | ViSQOL_shared_headroom v2 | Cv | 40 | 0.8163 [0.7619, 0.8831] | 1.0000 | 0.0000 | 0.0800 | FAILED — worker_TRAIN_gate_not_passed; Cv:auc_outside_locked_gate |
 | no_vocal | E2 | primary_DSP v2 | C | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
 | no_vocal | E2 | primary_DSP v2 | Cv | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
 | no_vocal | E2 | ViSQOL_shared_headroom v2 | C | chưa có tổng hợp /40 dự kiến | pending | pending | pending | pending | UNVALIDATED — NOT_PACKAGED |
@@ -89,7 +89,7 @@ Cập nhật 2026-11-16T17:53:54.560283+00:00. Đã kiểm từ manifest/hash; k
 | not validated | E10 | drift family | C | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
 | not validated | E10 | drift family | Cv | 0/40 | pending | pending | pending | pending | UNVALIDATED — chỉ fixtures, chưa music validation |
 
-**Tai qua TRAIN gate:** {"E2m": ["primary_DSP"]}
+**Tai qua TRAIN gate:** {"E8": ["primary_DSP"], "E9": ["primary_DSP"], "E2m": ["primary_DSP"]}
 **Cặp đủ điều kiện chuyển W2 trên vocal-source domain:** chưa có.
 **Cặp đủ điều kiện chuyển W2 trên no-vocal:** chưa có.
 Không suy cohort vocal sang no-vocal. E1 không áp dụng cho no-vocal; E7 không ghép mono ViSQOL thành pair spatial.

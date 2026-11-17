@@ -78,16 +78,19 @@ def main():
         'LOOCV theo cấu hình, baseline là trung bình 39 cấu hình còn lại; chỉ diễn giải nếu MSE và MAE đều tốt hơn baseline, không tune. '
         'PED xét top 25%, gồm ties, trên global space và đúng chiều outcome; lưu raw và normalized riêng. '
         'Seed floor là percentile 95 của 10 chênh lệch trung bình tuyệt đối theo cặp nguồn giữa 5 seeds. '
-        'Hiệu ứng dưới seed floor được ghi chưa phát hiện vượt dao động giữa seed, không kết luận tương đương.',
+        'Seed floor làm tròn bằng 0 cho mọi metric ở cấu hình này. Engine dùng VAE mode và inference_flow bắt đầu Euler từ latent đã mã hóa; dòng khởi tạo latent ngẫu nhiên bị comment. '
+        'Vì vậy seed không cung cấp một noise estimate cho đường suy luận này; độ bất định cần diễn giải là CI bootstrap theo nguồn. Giữ nguyên các giá trị raw rất nhỏ của evaluator.',
         '', 'Mốc chốt R1: 19/11/2026 lúc 18:00 VN. Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 joint trước mốc này. '
         'Kết quả đến muộn thuộc phụ lục bổ sung có ngày; không sửa âm thầm bản đã chốt. '
         'Phương pháp và nguồn: `docs/v25/learn/{A,A_FINAL}.md`; giả thuyết: `docs/v25/HYPOTHESES.md`. '
-        'Giả định chưa kiểm: surrogate dự đoán đủ tốt và các yếu tố tạo hiệu ứng vượt dao động giữa seed.']
+        'Giả định chưa kiểm: surrogate dự đoán đủ tốt; không dùng seed floor bằng 0 để suy ý nghĩa thực tế của hiệu ứng.']
     if seed_snapshots:
         _,origin,noise=max(seed_snapshots,key=lambda r:r[0])
         assert noise['n_sources']==64 and noise['config_ids']==['O00','O09','O10','O11','O12']
         lines+=['','## Mức dao động giữa năm seed — đã kiểm trên Kaggle',
-            'Năm seed 0–4 trên cùng 64 nguồn; 10 cặp seed. Đây là mức dao động của cấu hình đã khóa, không phải chứng minh bất biến với mọi seed hoặc mọi cấu hình.',
+            'Năm seed 0–4 trên cùng 64 nguồn; 10 cặp seed. Pinned inference_flow giữ latent đầu vào, không khởi tạo random latent; với VAE mode, seed không tạo một lần lấy mẫu ngẫu nhiên mới. '
+            'Seed floor là 0 ở độ chính xác báo cáo và không phải ước lượng nhiễu. Bảng dưới giữ raw float: PQ khoảng 1,49e-8, FAD khoảng 1,70e-9; ba metric còn lại bằng 0. '
+            'CI bootstrap theo nguồn mới là độ bất định của hiệu ứng. Không suy kết luận này sang cấu hình VAE sample hoặc mô hình khác.',
             '', '| Outcome | Percentile 95 của chênh lệch tuyệt đối | Đơn vị |','|---|---:|---|']
         for name,value in noise['outcomes'].items():
             lines.append(f'| {name} | {value["floor95"]:.12g} | '+('FAD của cùng tập 64 nguồn' if name=='fad' else 'chênh lệch trung bình theo cặp nguồn')+' |')
@@ -131,18 +134,19 @@ def main():
         lines+=['','## Hiệu ứng đổi một yếu tố so với O00',
             'Chỉ chép paired contrasts và diễn giải đã tính trên Kaggle; không tính lại thống kê trên Mac. '
             'CI95 chưa điều chỉnh multiplicity. Dấu dương tốt hơn cho PQ/ViSQOL/SSIM; dấu âm tốt hơn cho KL/FAD. '
-            'Vượt seed floor gần 0 không tự chứng minh ý nghĩa thực tế hoặc thứ hạng importance.',
+            'Vì đường suy luận đã khóa không lấy random latent, seed floor bằng 0 không phải noise estimate; chỉ diễn giải CI theo nguồn và độ lớn hiệu ứng.',
             '', '| Config / yếu tố | ΔPQ [CI95] | ΔViSQOL [CI95] | ΔFAD [CI95] |',
             '|---|---|---|---|']
         for cid,summary in sorted(ofat.items()):
             delta=summary['contrasts']['S_O00'];cfg=summary['config'];factor=cfg['factor']
             value=cfg['params'].get(factor,factor)
             lines.append(f'| {cid}: {factor}={value} | {interval(delta["pq"])} | {interval(delta["visqol"])} | {interval(delta["fad"])} |')
-        lines+=['', '| Config | ΔSSIM [CI95] | ΔKL×1000 [CI95] | Diễn giải so với seed floor |',
+        lines+=['', '| Config | ΔSSIM [CI95] | ΔKL×1000 [CI95] | CI theo nguồn (nhãn raw giữ trong JSON) |',
             '|---|---|---|---|']
         for cid,summary in sorted(ofat.items()):
             delta=summary['contrasts']['S_O00']
-            labels='; '.join(k+': '+v for k,v in summary.get('seed_interpretation',{}).items())
+            labels='; '.join(k+': '+({'DETECTED_ABOVE_SEED_NOISE':'CI không chứa 0; không suy seed noise',
+                'INCONCLUSIVE_CI_INCLUDES_ZERO':'CI chứa 0'}.get(v,v)) for k,v in summary.get('seed_interpretation',{}).items())
             lines.append(f'| {cid} | {interval(delta["ssim"])} | {interval(delta["kl_x1000"])} | {labels} |')
     runtime_snapshots=[]
     for path in Path('outputs/v25/jobs').glob('a-analysis-runtime-*/manifest.json'):

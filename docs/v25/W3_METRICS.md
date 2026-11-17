@@ -64,3 +64,35 @@ FAD dùng trực tiếp pinned reference; bản tăng tốc vẫn lệch vượt
 Các bảng theo nhóm suy giảm đầu vào và vocal/no-vocal ở trên lấy từ whole_summary.json; chưa có prevalence/attribution khi chưa có cặp detector đủ chuẩn.
 
 Bằng chứng: [outputs/v25/jobs/w3-aggregate-full-r2/collected/w3-aggregate/result.json](../../outputs/v25/jobs/w3-aggregate-full-r2/collected/w3-aggregate/result.json), [outputs/v25/jobs/w3-aggregate-full-r2/collected/w3-aggregate/whole_summary.json](../../outputs/v25/jobs/w3-aggregate-full-r2/collected/w3-aggregate/whole_summary.json). SHA trong manifest và RUN_REGISTRY.
+
+## Giải thích nhóm stereo — endpoint mô tả chính
+
+Theo yêu cầu v25l, dùng sai số thuộc tính stereo chính thức làm endpoint mô tả chính trong nhóm Stereo-single. `stereo_energy_ratio` tại `vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py` lấy RMS Side/RMS Mid; error là trị tuyệt đối của chênh lệch so với C. Không fit, chọn phương pháp hoặc sửa nhãn từ TEST.
+
+| Phiên bản | Sai số stereo [CI95] |
+|---|---|
+| Đầu vào | 0,492 [0,432; 0,559] |
+| VAE-only | 0,492 [0,431; 0,559] |
+| Clean qua VAE | 0,010 [0,008; 0,012] |
+| SonicMaster | 0,143 [0,106; 0,184] |
+
+S − V trên sai số stereo: −0,348 [−0,402; −0,299]. S − Cv trên ViSQOL: 0,045 [0,023; 0,068]. Toàn bộ số/CI chép từ aggregate W3 đã kiểm hash, không tính lại trên Mac.
+
+Mel-SSIM/KL dùng `wave.mean(1)` trong `scripts/v16/upstream_runtime.py`; CLAP cũng downmix mono trong `scripts/v20/metric_runtime.py`. X stereo đạt Mel-SSIM 1,000, KL 0,000, ViSQOL 4,732 và FAD 0,025 dù sai số stereo 0,492. Không dùng những metric mono này để phủ định việc sửa stereo. Chi phí codec là cách diễn giải đối chứng mô tả; chưa khẳng định cơ chế nhân quả hoặc một cận trên toán học.
+
+Giả thuyết chưa kiểm: ảnh stereo hẹp khiến VAE dành nhiều năng lực cho Mid, giải thích V ViSQOL 4,165 cao hơn Cv 3,971. Chỉ kiểm signed Side/Mid trên TRAIN sau R1, không mở phép thử mới lúc này.
+
+## Khoảng cách ngoài codec — mô tả theo nhóm đầu vào
+
+| Nhóm đầu vào (32 nguồn/nhóm) | SonicMaster trừ bản sạch qua codec: ViSQOL [CI95] |
+|---|---|
+| Biên độ | −0,144 [−0,231; −0,077] |
+| Dải động | −0,060 [−0,098; −0,027] |
+| Cân bằng tần số | −0,087 [−0,143; −0,039] |
+| Nhiều suy giảm kết hợp | −0,290 [−0,407; −0,187] |
+| Âm vang | −0,261 [−0,307; −0,216] |
+| Không gian stereo | 0,045 [0,023; 0,068] |
+
+Năm nhóm có S − Cv âm; stereo dương nhỏ. Đây là đối chứng mô tả cho nguồn gây lỗi, không phải prevalence hoặc kết luận riêng về một lỗi do generator.
+
+Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.

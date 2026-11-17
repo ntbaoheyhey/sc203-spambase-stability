@@ -379,3 +379,6 @@ Nguồn: outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/{result,hypothes
 
 ## 17/11/2026 08:09 VN — đối soát v25l và mở tổng hợp full40
 Đã kiểm 71 exact refs bằng API, 81 thay đổi job với output hash; dispatcher 28295 đã đưa E2 vào slot E1 nhả. Coverage: bảy code đủ 40/40; E2 32/40, E7 34/40. Gửi bảy aggregate từ gói hiện có sau commit; không cộng AUC theo shard. Phase A 64/88 score shards COMPLETE, 16 joint mới đủ nguồn để gom batch. Floor raw PQ/FAD cỡ 1e-8/1e-9 khác cách diễn đạt làm tròn 0; mã inference_flow không khởi tạo random latent. Cần kiểm sample identity trên Kaggle trước khi diễn đạt bằng nhau từng byte audio; không biến SHA container thành bằng chứng sai khác waveform.
+
+## 17/11/2026 09:13 VN — đủ coverage, còn cổng validation
+75 exact refs xác nhận mọi continuation E1–E9 COMPLETE, đủ 40/40 nguồn. E2 giải phóng slot cho Phase A; không dùng GPU. Aggregate E6 primary AUC Cv 0,889375 nhưng harmless FA 11% nên không nhận; E8/E9 primary đạt nhưng second ear Cv AUC 0,489375/0,81625 không đạt. Cùng family ViSQOL cũng fail E2m (0,618125); chưa có cặp độc lập. Chuẩn bị aggregate E2/E7 và sửa byte-preserving package cho bốn retry; không cộng AUC shard. Batch 16 joint và audit RIFF/stereo dùng metadata/audio sẵn có, giữ statistics/thresholds; chưa báo kết quả các job chưa chạy.

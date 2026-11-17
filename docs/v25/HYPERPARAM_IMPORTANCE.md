@@ -1,6 +1,6 @@
 # Phase A — tiến độ và số mô tả đã kiểm
 
-Cập nhật 2026-11-16T18:21:13.222886+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 28 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 8/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
+Cập nhật 2026-11-17T01:16:33.142502+00:00. Đã kiểm allocation: {'COMPLETE': 13}. Đã phân tích 28 cấu hình, mỗi cấu hình đủ 64 nguồn TRAIN; joint = 8/40. Chưa chọn cấu hình tốt nhất; chưa có method WIN hoặc kết luận nhân quả.
 
 ## Hợp đồng giữ nguyên
 62 cấu hình × 64 nguồn official TRAIN, tách biệt theo nguồn; 22 cấu hình OFAT gồm O00 và 40 cấu hình joint. Matrix SHA `ab9b615d6fd2691b95ad6d7b53ae5415207a03074d463f2e5da421d74877f1fb`. EXACT FP32 là reference; pinned CPU FP32 evaluator, T8 NOT ADOPTED. Audio suy luận và chấm điểm chỉ ở hai tài khoản đã có dữ liệu Phase A. Metadata phân tích được chép riêng tư sang tài khoản còn chỗ chạy CPU; không thử lại staging audio trên sáu tài khoản đã loại.
@@ -52,12 +52,12 @@ CI 95% dùng bootstrap theo cặp nguồn: 10.000 lần cho scalar và 2.000 l�
 ## Dụng cụ đã kiểm và bước tiếp
 A-stats 6/6 PASS; identity 8/8 PASS, gồm từ chối match không duy nhất; importance 7/7 PASS trên Kaggle (9,483965825 giây, Optuna 4.5.0 / sklearn 1.7.2 / numpy 2.2.6 / scipy 1.15.3). Fixture PASS kiểm dụng cụ, không phải importance thực. Hash mã nguồn nằm trong manifest tương ứng.
 
-Khóa full importance: giữ các mức categorical trong matrix; 40 cấu hình là 40 trials; RF 64 cây / depth 64 / seed 20261116. LOOCV theo cấu hình, baseline là trung bình 39 cấu hình còn lại; chỉ diễn giải nếu MSE và MAE đều tốt hơn baseline, không tune. PED xét top 25%, gồm ties, trên global space và đúng chiều outcome; lưu raw và normalized riêng. Seed floor là percentile 95 của 10 chênh lệch trung bình tuyệt đối theo cặp nguồn giữa 5 seeds. Hiệu ứng dưới seed floor được ghi chưa phát hiện vượt dao động giữa seed, không kết luận tương đương.
+Khóa full importance: giữ các mức categorical trong matrix; 40 cấu hình là 40 trials; RF 64 cây / depth 64 / seed 20261116. LOOCV theo cấu hình, baseline là trung bình 39 cấu hình còn lại; chỉ diễn giải nếu MSE và MAE đều tốt hơn baseline, không tune. PED xét top 25%, gồm ties, trên global space và đúng chiều outcome; lưu raw và normalized riêng. Seed floor là percentile 95 của 10 chênh lệch trung bình tuyệt đối theo cặp nguồn giữa 5 seeds. Seed floor làm tròn bằng 0 cho mọi metric ở cấu hình này. Engine dùng VAE mode và inference_flow bắt đầu Euler từ latent đã mã hóa; dòng khởi tạo latent ngẫu nhiên bị comment. Vì vậy seed không cung cấp một noise estimate cho đường suy luận này; độ bất định cần diễn giải là CI bootstrap theo nguồn. Giữ nguyên các giá trị raw rất nhỏ của evaluator.
 
-Mốc chốt R1: 19/11/2026 lúc 18:00 VN. Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 joint trước mốc này. Kết quả đến muộn thuộc phụ lục bổ sung có ngày; không sửa âm thầm bản đã chốt. Phương pháp và nguồn: `docs/v25/learn/{A,A_FINAL}.md`; giả thuyết: `docs/v25/HYPOTHESES.md`. Giả định chưa kiểm: surrogate dự đoán đủ tốt và các yếu tố tạo hiệu ứng vượt dao động giữa seed.
+Mốc chốt R1: 19/11/2026 lúc 18:00 VN. Chỉ chạy fANOVA/PED-ANOVA nếu đủ 40/40 joint trước mốc này. Kết quả đến muộn thuộc phụ lục bổ sung có ngày; không sửa âm thầm bản đã chốt. Phương pháp và nguồn: `docs/v25/learn/{A,A_FINAL}.md`; giả thuyết: `docs/v25/HYPOTHESES.md`. Giả định chưa kiểm: surrogate dự đoán đủ tốt; không dùng seed floor bằng 0 để suy ý nghĩa thực tế của hiệu ứng.
 
 ## Mức dao động giữa năm seed — đã kiểm trên Kaggle
-Năm seed 0–4 trên cùng 64 nguồn; 10 cặp seed. Đây là mức dao động của cấu hình đã khóa, không phải chứng minh bất biến với mọi seed hoặc mọi cấu hình.
+Năm seed 0–4 trên cùng 64 nguồn; 10 cặp seed. Pinned inference_flow giữ latent đầu vào, không khởi tạo random latent; với VAE mode, seed không tạo một lần lấy mẫu ngẫu nhiên mới. Seed floor là 0 ở độ chính xác báo cáo và không phải ước lượng nhiễu. Bảng dưới giữ raw float: PQ khoảng 1,49e-8, FAD khoảng 1,70e-9; ba metric còn lại bằng 0. CI bootstrap theo nguồn mới là độ bất định của hiệu ứng. Không suy kết luận này sang cấu hình VAE sample hoặc mô hình khác.
 
 | Outcome | Percentile 95 của chênh lệch tuyệt đối | Đơn vị |
 |---|---:|---|
@@ -100,7 +100,7 @@ Endpoint đã khóa là |20 log10(RMS đầu ra / RMS bản sạch)| trên các 
 Verdict Kaggle: **NOT_CONFIRMED**. CI95 mô tả theo nguồn, chưa điều chỉnh multiplicity; không phải method WIN hoặc suy rộng ngoài tám nguồn này. Bằng chứng: `outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/hypotheses.json`.
 
 ## Hiệu ứng đổi một yếu tố so với O00
-Chỉ chép paired contrasts và diễn giải đã tính trên Kaggle; không tính lại thống kê trên Mac. CI95 chưa điều chỉnh multiplicity. Dấu dương tốt hơn cho PQ/ViSQOL/SSIM; dấu âm tốt hơn cho KL/FAD. Vượt seed floor gần 0 không tự chứng minh ý nghĩa thực tế hoặc thứ hạng importance.
+Chỉ chép paired contrasts và diễn giải đã tính trên Kaggle; không tính lại thống kê trên Mac. CI95 chưa điều chỉnh multiplicity. Dấu dương tốt hơn cho PQ/ViSQOL/SSIM; dấu âm tốt hơn cho KL/FAD. Vì đường suy luận đã khóa không lấy random latent, seed floor bằng 0 không phải noise estimate; chỉ diễn giải CI theo nguồn và độ lớn hiệu ứng.
 
 | Config / yếu tố | ΔPQ [CI95] | ΔViSQOL [CI95] | ΔFAD [CI95] |
 |---|---|---|---|
@@ -120,23 +120,23 @@ Chỉ chép paired contrasts và diễn giải đã tính trên Kaggle; không t
 | O20: input_gain=peak_minus1 | -0.025779 [-0.044440; -0.009659] | -0.030256 [-0.060311; -0.008153] | 0.023939 [0.012062; 0.041849] |
 | O21: input_gain=lufs_minus14 | -0.062502 [-0.097527; -0.034665] | -0.067238 [-0.114307; -0.029398] | 0.037197 [0.024418; 0.062679] |
 
-| Config | ΔSSIM [CI95] | ΔKL×1000 [CI95] | Diễn giải so với seed floor |
+| Config | ΔSSIM [CI95] | ΔKL×1000 [CI95] | CI theo nguồn (nhãn raw giữ trong JSON) |
 |---|---|---|---|
-| O01 | -0.000135 [-0.000498; 0.000184] | 0.005112 [-0.003940; 0.013151] | ssim: INCONCLUSIVE_CI_INCLUDES_ZERO; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: INCONCLUSIVE_CI_INCLUDES_ZERO; visqol: DETECTED_ABOVE_SEED_NOISE; fad: INCONCLUSIVE_CI_INCLUDES_ZERO |
-| O02 | 0.000220 [-0.000082; 0.000556] | -0.003296 [-0.009861; 0.003583] | ssim: INCONCLUSIVE_CI_INCLUDES_ZERO; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: INCONCLUSIVE_CI_INCLUDES_ZERO; visqol: INCONCLUSIVE_CI_INCLUDES_ZERO; fad: INCONCLUSIVE_CI_INCLUDES_ZERO |
-| O03 | 0.000214 [-0.000176; 0.000640] | -0.004152 [-0.013000; 0.005354] | ssim: INCONCLUSIVE_CI_INCLUDES_ZERO; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: INCONCLUSIVE_CI_INCLUDES_ZERO; visqol: INCONCLUSIVE_CI_INCLUDES_ZERO; fad: DETECTED_ABOVE_SEED_NOISE |
-| O04 | 0.000118 [-0.000329; 0.000597] | -0.002878 [-0.013280; 0.008840] | ssim: INCONCLUSIVE_CI_INCLUDES_ZERO; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: INCONCLUSIVE_CI_INCLUDES_ZERO; visqol: INCONCLUSIVE_CI_INCLUDES_ZERO; fad: DETECTED_ABOVE_SEED_NOISE |
-| O06 | -0.016557 [-0.027133; -0.008902] | 0.312883 [0.158779; 0.544228] | ssim: DETECTED_ABOVE_SEED_NOISE; kl_x1000: DETECTED_ABOVE_SEED_NOISE; pq: DETECTED_ABOVE_SEED_NOISE; visqol: DETECTED_ABOVE_SEED_NOISE; fad: DETECTED_ABOVE_SEED_NOISE |
-| O07 | -0.046955 [-0.064335; -0.032706] | 1.449232 [0.892531; 2.145408] | ssim: DETECTED_ABOVE_SEED_NOISE; kl_x1000: DETECTED_ABOVE_SEED_NOISE; pq: DETECTED_ABOVE_SEED_NOISE; visqol: DETECTED_ABOVE_SEED_NOISE; fad: DETECTED_ABOVE_SEED_NOISE |
-| O08 | -0.113599 [-0.138551; -0.090584] | 5.637383 [3.842997; 7.946675] | ssim: DETECTED_ABOVE_SEED_NOISE; kl_x1000: DETECTED_ABOVE_SEED_NOISE; pq: DETECTED_ABOVE_SEED_NOISE; visqol: DETECTED_ABOVE_SEED_NOISE; fad: DETECTED_ABOVE_SEED_NOISE |
-| O13 | -0.000202 [-0.000906; 0.000368] | 0.004586 [-0.001220; 0.012369] | ssim: INCONCLUSIVE_CI_INCLUDES_ZERO; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: INCONCLUSIVE_CI_INCLUDES_ZERO; visqol: INCONCLUSIVE_CI_INCLUDES_ZERO; fad: DETECTED_ABOVE_SEED_NOISE |
-| O14 | 0.000005 [-0.000001; 0.000012] | -0.000079 [-0.000202; 0.000048] | ssim: INCONCLUSIVE_CI_INCLUDES_ZERO; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: INCONCLUSIVE_CI_INCLUDES_ZERO; visqol: INCONCLUSIVE_CI_INCLUDES_ZERO; fad: INCONCLUSIVE_CI_INCLUDES_ZERO |
-| O15 | -0.000194 [-0.000900; 0.000377] | 0.004546 [-0.001294; 0.012389] | ssim: INCONCLUSIVE_CI_INCLUDES_ZERO; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: INCONCLUSIVE_CI_INCLUDES_ZERO; visqol: INCONCLUSIVE_CI_INCLUDES_ZERO; fad: DETECTED_ABOVE_SEED_NOISE |
-| O16 | -0.000162 [-0.000301; -0.000039] | 0.001486 [-0.001022; 0.004128] | ssim: DETECTED_ABOVE_SEED_NOISE; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: DETECTED_ABOVE_SEED_NOISE; visqol: DETECTED_ABOVE_SEED_NOISE; fad: INCONCLUSIVE_CI_INCLUDES_ZERO |
-| O17 | -0.000310 [-0.002842; 0.002200] | 0.143357 [0.089155; 0.205912] | ssim: INCONCLUSIVE_CI_INCLUDES_ZERO; kl_x1000: DETECTED_ABOVE_SEED_NOISE; pq: DETECTED_ABOVE_SEED_NOISE; visqol: DETECTED_ABOVE_SEED_NOISE; fad: INCONCLUSIVE_CI_INCLUDES_ZERO |
-| O18 | -0.001172 [-0.001588; -0.000798] | -0.000402 [-0.006765; 0.006091] | ssim: DETECTED_ABOVE_SEED_NOISE; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: DETECTED_ABOVE_SEED_NOISE; visqol: DETECTED_ABOVE_SEED_NOISE; fad: INCONCLUSIVE_CI_INCLUDES_ZERO |
-| O20 | -0.002824 [-0.006246; -0.000332] | 0.030086 [-0.006769; 0.077376] | ssim: DETECTED_ABOVE_SEED_NOISE; kl_x1000: INCONCLUSIVE_CI_INCLUDES_ZERO; pq: DETECTED_ABOVE_SEED_NOISE; visqol: DETECTED_ABOVE_SEED_NOISE; fad: DETECTED_ABOVE_SEED_NOISE |
-| O21 | -0.008719 [-0.015334; -0.003617] | 0.143687 [0.056740; 0.249356] | ssim: DETECTED_ABOVE_SEED_NOISE; kl_x1000: DETECTED_ABOVE_SEED_NOISE; pq: DETECTED_ABOVE_SEED_NOISE; visqol: DETECTED_ABOVE_SEED_NOISE; fad: DETECTED_ABOVE_SEED_NOISE |
+| O01 | -0.000135 [-0.000498; 0.000184] | 0.005112 [-0.003940; 0.013151] | ssim: CI chứa 0; kl_x1000: CI chứa 0; pq: CI chứa 0; visqol: CI không chứa 0; không suy seed noise; fad: CI chứa 0 |
+| O02 | 0.000220 [-0.000082; 0.000556] | -0.003296 [-0.009861; 0.003583] | ssim: CI chứa 0; kl_x1000: CI chứa 0; pq: CI chứa 0; visqol: CI chứa 0; fad: CI chứa 0 |
+| O03 | 0.000214 [-0.000176; 0.000640] | -0.004152 [-0.013000; 0.005354] | ssim: CI chứa 0; kl_x1000: CI chứa 0; pq: CI chứa 0; visqol: CI chứa 0; fad: CI không chứa 0; không suy seed noise |
+| O04 | 0.000118 [-0.000329; 0.000597] | -0.002878 [-0.013280; 0.008840] | ssim: CI chứa 0; kl_x1000: CI chứa 0; pq: CI chứa 0; visqol: CI chứa 0; fad: CI không chứa 0; không suy seed noise |
+| O06 | -0.016557 [-0.027133; -0.008902] | 0.312883 [0.158779; 0.544228] | ssim: CI không chứa 0; không suy seed noise; kl_x1000: CI không chứa 0; không suy seed noise; pq: CI không chứa 0; không suy seed noise; visqol: CI không chứa 0; không suy seed noise; fad: CI không chứa 0; không suy seed noise |
+| O07 | -0.046955 [-0.064335; -0.032706] | 1.449232 [0.892531; 2.145408] | ssim: CI không chứa 0; không suy seed noise; kl_x1000: CI không chứa 0; không suy seed noise; pq: CI không chứa 0; không suy seed noise; visqol: CI không chứa 0; không suy seed noise; fad: CI không chứa 0; không suy seed noise |
+| O08 | -0.113599 [-0.138551; -0.090584] | 5.637383 [3.842997; 7.946675] | ssim: CI không chứa 0; không suy seed noise; kl_x1000: CI không chứa 0; không suy seed noise; pq: CI không chứa 0; không suy seed noise; visqol: CI không chứa 0; không suy seed noise; fad: CI không chứa 0; không suy seed noise |
+| O13 | -0.000202 [-0.000906; 0.000368] | 0.004586 [-0.001220; 0.012369] | ssim: CI chứa 0; kl_x1000: CI chứa 0; pq: CI chứa 0; visqol: CI chứa 0; fad: CI không chứa 0; không suy seed noise |
+| O14 | 0.000005 [-0.000001; 0.000012] | -0.000079 [-0.000202; 0.000048] | ssim: CI chứa 0; kl_x1000: CI chứa 0; pq: CI chứa 0; visqol: CI chứa 0; fad: CI chứa 0 |
+| O15 | -0.000194 [-0.000900; 0.000377] | 0.004546 [-0.001294; 0.012389] | ssim: CI chứa 0; kl_x1000: CI chứa 0; pq: CI chứa 0; visqol: CI chứa 0; fad: CI không chứa 0; không suy seed noise |
+| O16 | -0.000162 [-0.000301; -0.000039] | 0.001486 [-0.001022; 0.004128] | ssim: CI không chứa 0; không suy seed noise; kl_x1000: CI chứa 0; pq: CI không chứa 0; không suy seed noise; visqol: CI không chứa 0; không suy seed noise; fad: CI chứa 0 |
+| O17 | -0.000310 [-0.002842; 0.002200] | 0.143357 [0.089155; 0.205912] | ssim: CI chứa 0; kl_x1000: CI không chứa 0; không suy seed noise; pq: CI không chứa 0; không suy seed noise; visqol: CI không chứa 0; không suy seed noise; fad: CI chứa 0 |
+| O18 | -0.001172 [-0.001588; -0.000798] | -0.000402 [-0.006765; 0.006091] | ssim: CI không chứa 0; không suy seed noise; kl_x1000: CI chứa 0; pq: CI không chứa 0; không suy seed noise; visqol: CI không chứa 0; không suy seed noise; fad: CI chứa 0 |
+| O20 | -0.002824 [-0.006246; -0.000332] | 0.030086 [-0.006769; 0.077376] | ssim: CI không chứa 0; không suy seed noise; kl_x1000: CI chứa 0; pq: CI không chứa 0; không suy seed noise; visqol: CI không chứa 0; không suy seed noise; fad: CI không chứa 0; không suy seed noise |
+| O21 | -0.008719 [-0.015334; -0.003617] | 0.143687 [0.056740; 0.249356] | ssim: CI không chứa 0; không suy seed noise; kl_x1000: CI không chứa 0; không suy seed noise; pq: CI không chứa 0; không suy seed noise; visqol: CI không chứa 0; không suy seed noise; fad: CI không chứa 0; không suy seed noise |
 
 ## Runtime inference — mô tả từ metadata đã khóa
 Primary là raw `record.wall_s`, gồm lazy VAE load nếu có; preload ngoài loop, đọc input, export và queue không nằm trong primary. Mean/median và CI source-bootstrap có điều kiện trên các phiên đã chạy, không đo biến thiên giữa nhiều phiên hoặc chứng minh speedup nhân quả. Không bỏ cold rows, không gọi latency là session throughput. Learn: `docs/v25/learn/A_RUNTIME.md`.

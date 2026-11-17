@@ -123,3 +123,6 @@ Lần tạo dataset đã tới CREATED, nhưng readback đầu trả HTTPError. 
 
 ## 17/11/2026 08:09 VN — M1 aggregate vượt kích thước gói, đã xử lý
 Gói E6 vượt giới hạn nguồn 1 MB trước khi gửi. Chỉ bỏ bản nhúng lặp của registry/statistics từng shard khỏi payload; toàn bộ tệp gốc vẫn giữ, kiểm SHA và nằm trong inputs. Giữ records, checkpoint, retained bytes, WORLD/missing và transport fixtures. Không đổi worker, runtime NumPy, tiêu chí hoặc phép tính; không mở transport mới. Bảy gói E1/E3/E4/E5/E6/E8/E9 đã chuẩn bị; chưa gọi là RUNNING.
+
+## 17/11/2026 09:13 VN — bốn aggregate CRLF và PDF, đã có cách xử lý
+E1/E3/E4/E5 attempt 1 bị guard SHA chặn trước tính thống kê: read_text chuyển CRLF trong CSV. Bản sửa dùng read_bytes().decode(), chỉ nhúng phần union cần; worker validation và acceptance proof không đổi. Exact ref cũ ERROR; mọi manifest/run/metadata/log cũ đã lưu kèm SHA. Attempt 2 dùng ref r2 riêng, chưa submit trước commit. PDF đã về 13 trang nhưng extractor thấy glyph thay thế ở số mũ Unicode; thay bằng ký pháp e-8/e-9, giữ font 11pt và giá trị raw. Các audit mới chỉ xác minh bằng chứng hiện có trên Kaggle.

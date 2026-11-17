@@ -332,3 +332,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 - 17/11/2026 01:28 VN: audit API không lỗi; E9 p5 COMPLETE đã thu/hash-verify, 3 nguồn/198 cặp mới, runtime NumPy 2.1.3 đúng pin. Dispatcher gửi E8 p5 riêng tư vào slot vừa giải phóng. Sáu continuation COMPLETE, chưa ear nào đủ toàn bộ shard để tổng hợp full40. Bảng Phase A đã ghi đủ bảy verdict từ next4; không thay tiêu chí.
 
 - 17/11/2026 08:08 VN — phiên v25l: dispatcher 28295 duy nhất/đúng worktree; 71 exact refs đọc API; 81 thay đổi job đã kiểm; registry 49,928 hàng; E1: 40/40; E2: 32/40; E3: 40/40; E4: 40/40; E5: 40/40; E6: 40/40; E7: 34/40; E8: 40/40; E9: 40/40 (coverage); E2 đã chạy từ slot E1; receipt outputs/v25/provenance/reconcile_v25l_20261117.json.
+
+- 17/11/2026 09:13 VN — phiên tiếp tục v25l: 75 exact refs trực tiếp, không lỗi API/terminal chờ thu; dispatcher 28295 duy nhất; toàn bộ E1–E9 coverage 40/40. E2 đã thông; gói aggregate E2/E7 và bốn retry giữ nguyên gate. Receipt resume_v25l_live_20261117T0210Z.json.

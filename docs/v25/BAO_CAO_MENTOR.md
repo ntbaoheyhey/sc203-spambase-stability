@@ -13,11 +13,11 @@ colorlinks: true
 
 # 1. Giọng robot và hai nhóm lỗi bổ sung
 
-**Trả lời hiện tại:** chưa đủ bằng chứng để xác nhận giọng robot hoặc hai nhóm lỗi khác. Kiểm suy giảm nhạc cụ đủ 40 nguồn nhưng thiếu bộ phát hiện thứ hai đạt chuẩn. Chín lượt kiểm khác dừng sớm, đang phục hồi checkpoint. Chưa xác định không có nghĩa là “không có lỗi”.
+**Trả lời hiện tại:** chưa xác nhận đủ ba nhóm lỗi, gồm giọng robot. Kiểm suy giảm nhạc cụ đủ 40 nguồn nhưng thiếu bộ phát hiện thứ hai đạt chuẩn; các lượt khác đang tổng hợp. Chưa xác nhận không có nghĩa là “không có lỗi”.
 
 **Tóm tắt giới hạn bắt buộc:** Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.
 
-Ở bản nháp này, **chưa có cặp bộ phát hiện nào được chấp nhận**. Nghiên cứu không thực hiện nghe bằng người.
+**Chưa có cặp bộ phát hiện được chấp nhận.** Nghiên cứu không thực hiện nghe bằng người.
 
 | Checklist yêu cầu mentor / trợ giảng | Đã kiểm và bằng chứng | Còn thiếu |
 |---|---|---|
@@ -34,7 +34,7 @@ colorlinks: true
 
 **Các con số đã kiểm:** kiểm suy giảm nhạc cụ đủ 40 nguồn và 2.800 cặp. Bộ phát hiện theo mức năng lượng đạt chuẩn; bộ ViSQOL có AUC 0,6181 trên nền qua codec, dưới ngưỡng 0,85. Chưa đủ cặp độc lập để điền tỷ lệ lỗi.
 
-**Mốc chốt:** 17/11 lúc 23:59 giờ Việt Nam. Sau mốc này chỉ các bộ phát hiện được chấp nhận mới tạo nhãn hiện diện. Nếu không đủ điều kiện, báo cáo ghi “chưa được xác nhận”, giữ nguyên tiêu chí. [Bằng chứng kiểm chứng](MACHINE_LISTENING_VALIDATION.md).
+**Mốc chốt:** 17/11 23:59 giờ Việt Nam; chỉ lượt còn chạy được lùi đến 18/11 11:59. Thiếu kiểm chứng thì giữ “chưa xác nhận”, không hạ tiêu chí. [Bằng chứng kiểm chứng](MACHINE_LISTENING_VALIDATION.md).
 
 \newpage
 
@@ -64,25 +64,26 @@ Các mẫu này thuộc tập kiểm tra chính thức và **chỉ dùng mô t�
 
 # 3. Lỗi đầu vào, lỗi đầu ra và nguồn gây lỗi
 
-**Trả lời:** đã có đủ các phiên bản audio để đối chiếu, nhưng bảng lỗi theo từng mẫu còn chờ các bộ phát hiện được chấp nhận tại mốc chốt. Hiện chưa có tỷ lệ có thể quy cho đầu vào, bộ mã hóa–giải mã hoặc bộ sinh.
+**Trả lời:** chưa có nhãn hiện diện đủ chuẩn để tính tỷ lệ từng lỗi. Tuy vậy, các đối chứng đã cho thấy phần chênh lệch còn lại ngoài bộ mã hóa–giải mã. SonicMaster thấp hơn bản sạch qua codec về ViSQOL ở năm trong sáu nhóm; khoảng cách lớn nhất ở nhiều suy giảm kết hợp và âm vang.
 
-| Kết luận cần trong bảng | So sánh dùng để xác định | Tình trạng |
-|---|---|---|
-| Lỗi đã có ở đầu vào | Đầu vào suy giảm so với bản sạch | Chưa xác định |
-| Lỗi có sẵn và chưa được sửa | Cùng lỗi ở đầu vào và đầu ra SonicMaster | Chưa xác định |
-| Lỗi xuất hiện từ bộ mã hóa–giải mã | Bản sạch qua bộ mã hóa–giải mã so với bản sạch | Chưa xác định |
-| Tương tác giữa mã hóa và suy giảm đầu vào | Đối chiếu thêm bản chỉ mã hóa–giải mã của đầu vào | Chưa xác định |
-| Lỗi xuất hiện sau bộ sinh | Đầu ra SonicMaster so với các đối chứng trên | Chưa xác định |
+| Nhóm đầu vào (32 nguồn/nhóm) | SonicMaster trừ bản sạch qua codec: ViSQOL [CI95] |
+|---|---|
+| Biên độ | −0,144 [−0,231; −0,077] |
+| Dải động | −0,060 [−0,098; −0,027] |
+| Cân bằng tần số | −0,087 [−0,143; −0,039] |
+| Nhiều suy giảm kết hợp | −0,290 [−0,407; −0,187] |
+| Âm vang | −0,261 [−0,307; −0,216] |
+| Không gian stereo | 0,045 [0,023; 0,068] |
 
-*Bảng quy tắc phân loại, chưa có tỷ lệ đo. Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.*
+*Bảng quy nguồn mô tả bằng các đối chứng, chưa phải tỷ lệ lỗi do bộ sinh. Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.*
 
-**Các con số đã kiểm:** 192 nguồn × 5 phiên bản; các phần giọng hát và nhạc cụ đã tách đủ 960 định danh, khớp đúng nguồn. Chưa có nhãn hiện diện được xác nhận. Các phiên bản của cùng nguồn luôn đi cùng nhau trong phép so sánh.
+**Cách đọc:** đầu vào suy giảm so với bản sạch mô tả lỗi đầu vào; bản sạch qua codec cho mốc tổn thất codec. Bản chỉ mã hóa–giải mã của đầu vào bổ sung tương tác giữa codec và suy giảm. SonicMaster trừ bản sạch qua codec mô tả khoảng cách sau bộ sinh. Đối chứng này không chứng minh riêng một cơ chế hoặc một nhãn lỗi.
 
-**Giới hạn:** hai bộ phát hiện phải độc lập về họ phương pháp, đạt kiểm chứng trên đúng miền dữ liệu và đủ đồng thuận. Một bộ phát hiện đơn lẻ chỉ cung cấp mô tả; không tự tạo nhãn khẳng định. Bất đồng, thiếu miền kiểm chứng hoặc thiếu phép đo phải để “chưa xác định”.
+**Đã kiểm:** mỗi nguồn có năm phiên bản audio; 960 định danh phần giọng hát/nhạc cụ khớp đúng nguồn. Nhóm stereo là trường hợp duy nhất SonicMaster đạt mức mốc codec theo metric mono; xem phần 4. “Mốc codec” ở đây là đối chứng thực nghiệm, không phải cận trên toán học.
 
-Không có đầu ra tương ứng của chương trình chạy chính thức cho toàn bộ bộ mẫu này; vì vậy chưa thể quy lỗi cho cách chia và ghép đoạn audio của chương trình đó. Kết quả chẩn đoán riêng đã được lưu trong phụ lục.
+**Giới hạn:** bảng theo từng mẫu sẽ giữ “chưa xác định” nếu không có cặp bộ phát hiện đạt chuẩn. Không có đầu ra của wrapper chính thức cho cả panel, nên phần quy lỗi cho cách chia/ghép đoạn cũng chưa xác định. CI95 mô tả theo nguồn, chưa chỉnh đa so sánh; bộ kiểm tra chỉ dùng mô tả, không chọn phương pháp.
 
-[Quy tắc nhãn và nguồn gây lỗi](MACHINE_LISTENING_PROTOCOL_v2.md). Bảng cuối sẽ giữ định danh nguồn, miền, nhãn, lý do thiếu và nguồn bằng chứng.
+[Quy tắc nhãn và nguồn gây lỗi](MACHINE_LISTENING_PROTOCOL_v2.md); [bảng đối chứng và artifact gốc](W3_METRICS.md).
 
 \newpage
 
@@ -104,11 +105,15 @@ Không có đầu ra tương ứng của chương trình chạy chính thức ch
 
 **Giới hạn:** khoảng tin cậy 95% dùng bootstrap theo nguồn, mô tả và chưa hiệu chỉnh đa so sánh. FAD có sai lệch ở cỡ mẫu hữu hạn; bootstrap không loại bias và khoảng percentile có thể không chứa ước lượng điểm. Kết quả panel không được dùng chọn hoặc chỉnh phương pháp.
 
-**Khác biệt giữa các nhóm đầu vào:** lợi thế trung bình không đồng đều. Trong 32 nguồn có suy giảm stereo, SonicMaster trừ bản chỉ mã hóa–giải mã có ViSQOL -0,149 [-0,172; -0,129]; khoảng của PQ và FAD chứa 0. Đây là nhóm đầu vào đã khóa, chưa phải một nhóm lỗi đầu ra được xác nhận. Bảng đầy đủ cho sáu nhóm và hai miền có/không có giọng hát nằm trong liên kết dưới.
+**Nhóm stereo là ngoại lệ cần đọc bằng đúng metric.** SonicMaster tốt hơn bản chỉ mã hóa–giải mã về cả năm metric trên toàn panel và năm trong sáu nhóm đầu vào. Trong 32 nguồn stereo, chênh lệch Mel-SSIM là −0,047 [−0,051; −0,043], ViSQOL −0,149 [−0,172; −0,129] và KL × 1.000 0,145 [0,117; 0,175].
 
-**Kiểm thực thi:** 16 mẫu lặp tạo 80 phép đối chiếu theo phiên bản; 2.960 giá trị giống hệt. Bản tổng hợp dùng trực tiếp công thức FAD đã khóa; không dùng công thức tăng tốc không đạt parity. [Bảng đầy đủ và bằng chứng](W3_METRICS.md).
+**Metric chính để mô tả nhóm này là sai số stereo:** trị tuyệt đối của tỷ số năng lượng Side/Mid trừ tỷ số của bản sạch, dùng hàm chính thức của SonicMaster. Sai số trung bình ở đầu vào là 0,492, ở bản chỉ mã hóa–giải mã là 0,492, ở SonicMaster là 0,143 và ở bản sạch qua codec là 0,010. SonicMaster trừ bản chỉ mã hóa–giải mã: −0,348 [−0,402; −0,299]; sai số thấp hơn là tốt hơn.
 
-Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi có bộ phát hiện đủ chuẩn; nếu thiếu, giữ “chưa xác định”.
+**Vì sao metric thông thường cho chiều ngược lại?** Mel-SSIM và KL dùng tín hiệu mono trộn hai kênh; CLAP phía sau FAD cũng dùng mono. ViSQOL và PQ có cùng giới hạn trong dữ liệu: đầu vào hỏng stereo vẫn gần bản sạch (Mel-SSIM 1,000; KL 0,000; ViSQOL 4,732; FAD 0,025). Các metric này không đo được việc khôi phục không gian stereo. SonicMaster vẫn sửa thuộc tính stereo, đồng thời mang chi phí tái tạo của codec; phần chi phí này lộ rõ khi đầu vào đã gần hoàn hảo ở mono. ViSQOL của SonicMaster trừ bản sạch qua codec là 0,045 [0,023; 0,068], tức ở mức mốc codec trong nhóm này.
+
+**Giả thuyết chưa kiểm:** đầu vào bị thu hẹp stereo có thể khiến codec dành nhiều năng lực cho Mid, nên bản chỉ mã hóa–giải mã đạt ViSQOL 4,165, cao hơn bản sạch qua codec 3,971. Cần kiểm tỷ số Side/Mid có dấu trên nguồn huấn luyện sau báo cáo; chưa dùng giả thuyết này để chọn cách sửa.
+
+Đây là mô tả của nhóm đầu vào đã khóa, không phải nhóm lỗi được xác nhận. [Số liệu, định nghĩa và nguồn mã](W3_METRICS.md). Kiểm thực thi: 16 repeats, 2.960 giá trị giống hệt; FAD dùng công thức tham chiếu đã khóa.
 
 \newpage
 
@@ -142,7 +147,7 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 | Yêu cầu | Đã kiểm | Bước còn lại |
 |---|---|---|
-| Nhật ký từng lượt chạy | 34.624 hàng trong 7 CSV; có manifest, tham số và hash | Snapshot 17/11/2026 01:13 VN |
+| Nhật ký từng lượt chạy | 51,330 hàng trong 10 CSV; có manifest, tham số và hash | Snapshot 17/11/2026 09:13 VN |
 | Suy luận cho khảo sát siêu tham số | Đủ 62 cấu hình × 64 nguồn huấn luyện | Chấm CPU cho các đầu ra còn lại |
 | Thời gian theo cấu hình | [Đủ 62/62 cấu hình, 3.968 bản ghi](HYPERPARAM_IMPORTANCE.md) | Không suy thời gian phiên từ độ trễ từng mẫu |
 | Thay đổi một yếu tố | Gốc + 4 seed + 15 phép đổi một yếu tố đã phân tích | Hai cấu hình còn thiếu phân tích |
@@ -151,25 +156,25 @@ Bảng theo nhóm lỗi và nguồn gây lỗi sẽ được điền chỉ khi c
 
 **Cấu hình gốc trên 64 nguồn huấn luyện:** PQ 7,869 [7,734; 7,985], ViSQOL 3,917 [3,858; 3,972], FAD 0,321 [0,313; 0,376]; ngoặc vuông là khoảng tin cậy 95%. Đây không phải kết quả của bộ 192 mẫu.
 
-**Thời gian cấu hình gốc:** trung bình 5,775 giây/mẫu [5,723; 5,827], CI95 theo nguồn. Số này đo thời gian engine trong các phiên đã chạy; không gồm toàn bộ đọc/ghi dữ liệu, xếp hàng hoặc thời gian của cả phiên. Bảng 62 cấu hình và định nghĩa đầy đủ ở bằng chứng liên kết trên.
+**Thời gian cấu hình gốc:** 5,775 giây/mẫu [5,723; 5,827], CI95 theo nguồn. Đây là thời gian engine, chưa gồm đọc/ghi và xếp hàng; không phải thông lượng cả phiên.
 
-**Hiệu ứng so với gốc:** guidance 2 có ΔPQ −0,120 [−0,221; −0,045]. FP16 cho bộ mã hóa–giải mã, riêng hoặc kèm transformer, có ΔFAD +0,146 [0,112; 0,184], vượt tolerance 0,002. Prompt rỗng tăng PQ 0,0245 [0,0065; 0,0454] nhưng giảm ViSQOL 0,0287 [0,0072; 0,0540]. Các metric không đồng thuận; không chọn cấu hình từ các số này. [Đủ contrasts và CI](HYPERPARAM_IMPORTANCE.md).
+**Hiệu ứng đã kiểm:** guidance là yếu tố có thay đổi lớn nhất trong các phép đổi một yếu tố hiện có: mức 4,5 làm PQ giảm 0,634 [0,454; 0,830] và ViSQOL giảm 0,696 [0,549; 0,853]. Số bước từ 5 đến 100 chỉ thay đổi rất nhỏ các metric. FP16 cho codec làm FAD tăng 0,146 [0,112; 0,184]; bốn metric còn lại chưa có chênh lệch rõ, không kết luận tương đương. Chuẩn hóa đầu vào làm xấu PQ, ViSQOL, Mel-SSIM và FAD. Đây là các contrast trên nguồn huấn luyện, chưa phải importance từ tương tác. [Đủ số và CI](HYPERPARAM_IMPORTANCE.md).
 
 **Chuẩn hóa biên độ:** trên đủ 8/8 nguồn clip, độ lệch tuyệt đối RMS so với bản sạch tăng thêm 7,46 dB [6,69; 8,30] khi chuẩn hóa đỉnh −1 dBFS và 15,36 dB [9,97; 20,65] khi chuẩn hóa −14 LUFS. Không đạt dự đoán giảm độ lệch. CI95 mô tả, chưa chỉnh đa so sánh; không suy rộng ngoài tám nguồn này.
 
-**Độ dao động do seed:** percentile 95 của 10 chênh lệch cặp seed: PQ khoảng 0,0000000149; FAD khoảng 0,00000000170; ba metric còn lại bằng 0. Chỉ áp dụng cấu hình/cohort này; vượt floor gần 0 không tự có ý nghĩa thực tế.
+**Seed không tạo nhiễu mới trong cách triển khai này.** Hàm suy luận bắt đầu Euler từ latent đã mã hóa; dòng khởi tạo latent ngẫu nhiên bị comment và cấu hình gốc dùng VAE mode. Seed 0–4 vì vậy không tạo một lần lấy mẫu ngẫu nhiên mới. Seed floor làm tròn bằng 0 ở cả năm metric, **không phải ước lượng nhiễu**; độ bất định cần diễn giải là **CI bootstrap theo nguồn**. Raw PQ/FAD vẫn giữ sai khác số rất nhỏ (khoảng 1,49e-8 và 1,70e-9); không gọi mọi hiệu ứng lớn hơn 0 là có ý nghĩa thực tế.
 
 **Mốc chốt:** điểm siêu tham số lúc **19/11, 18:00**; phân nhóm lỗi lúc **19/11, 23:59**; báo cáo cuối chậm nhất **20/11, 23:59**, đều giờ Việt Nam. Phần đến muộn được ghi trong phụ lục bổ sung có ngày, không sửa âm thầm bản đã chốt.
 
 **Kế hoạch nộp bài, chưa phải quyết định nộp:** lịch ICML đã đối soát ngày 16/11 là abstract 14/01/2027, bài đầy đủ 22/01/2027, hạn AoE; phần chính 8 trang. Cần có kết quả phương pháp và đối chứng đủ mạnh trước khi đánh giá mức phù hợp. [Bảng venue và nguồn chính thức](VENUE_CHECK.md).
 
-**Việc nhóm cần làm trước buổi mentor:** đọc bản cuối cùng các giới hạn đi kèm. Bản hiện tại vẫn là bản nháp; chưa xác nhận ba nhóm lỗi và chưa giao báo cáo cuối.
+**Việc nhóm cần làm:** đọc bản cuối và các giới hạn trước buổi mentor; bản này vẫn là nháp.
 
 \newpage
 
 # Phụ lục A. Kiểm chứng bộ phát hiện và thuật ngữ
 
-**Trạng thái:** chưa có cặp tai được chấp nhận. Aggregate E2m COMPLETE: 40 nguồn TRAIN vocal, 2.800 cặp; raw được kiểm hash/identity/contract. DSP đạt gate: AUC C/Cv = 1,0000/0,9487; harmless FA = 5,0%/9,5%. ViSQOL không đạt: AUC Cv = 0,6181 [0,5725; 0,6787]; present = NA. E1–E9 gốc đều terminal CANCEL_ACKNOWLEDGED; giới hạn phiên 12 giờ chỉ là suy luận. Checkpoint đã kiểm: số nguồn hoàn tất E1–E9 lần lượt 9/18/14/20/15/18/19/19/19 trên 40. Raw và run IDs giữ nguyên; chỉ chuẩn hóa ledger CPU. Năm shard E1 đang chạy, năm shard E2 chờ lịch; E3–E9 có 49 shard cho 156 nguồn còn thiếu, đang gửi theo sức chứa tài khoản. Lượt E4 từng chưa xác định đã phục hồi: version 1 riêng tư, source SHA đúng; cùng gói đo tiếp tục chạy. Acceptance resume/union/resolver/routing đạt 18/18, 10/10, 9/9, 13/13 trên Kaggle. Chưa có full40 aggregate E1–E9; không dùng kết quả shard để adoption.
+**Trạng thái:** chưa có cặp tai được chấp nhận. E1–E9 đều đủ coverage 40/40 từ checkpoint và continuation, nhưng coverage chưa là validation. Aggregate E6/E8/E9 đã COMPLETE: E6 primary đạt AUC nhưng harmless FA 11% vượt gate; E8/E9 primary đạt, second ear ViSQOL có Cv AUC 0,4894/0,8163, dưới 0,85. E2m đủ 40 nguồn và 2.800 cặp, primary đạt, second ear Cv AUC 0,6181 thất bại. E1/E3/E4/E5 đang chờ retry đóng gói byte-preserving; aggregate E2/E7 đã chuẩn bị. Không đổi worker hoặc ngưỡng. Acceptance resume/union/resolver/routing đã đạt 18/18, 10/10, 9/9, 13/13 trên Kaggle. Chỉ aggregate đủ 40 nguồn và hai tai độc lập cùng đạt mới xét adoption.
 
 Gate v25k: AUC ở mức injection trung bình ≥ 0,85; swap ≥ 0,90; identical và harmless false alarms ≤ 10%, trên cả C và Cv. Ngưỡng học từ TRAIN; miền vocal không tự suy sang no-vocal. Raw worker verdict được giữ; review adoption kiểm đầy đủ gate trước khi nhận. Sau freeze, chỉ pair đã chấp nhận mới tạo presence; single-family hoặc miền chưa kiểm có present = NA.
 

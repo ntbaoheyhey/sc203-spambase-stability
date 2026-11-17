@@ -61,10 +61,12 @@ def main():
                 result_sha256=result_hash,table_sha256=table_hash))
         inputs.extend(dict(ref=str(q),sha256=sha(q)) for q in [result,table,path])
     cutoff=require_joint_cutoff(score_rows,cohort['source_ids'])
-    for path in sorted(Path('outputs/v25/jobs').glob('a-analysis-*/manifest.json')):
-        m=json.loads(path.read_text());result=path.parent/'collected/a-analysis/result.json'
+    analysis_paths=list(Path('outputs/v25/jobs').glob('a-analysis-*/manifest.json'))+list(Path('outputs/v25/jobs').glob('a-ofat-*/manifest.json'))
+    for path in sorted(analysis_paths):
+        analysis_root='a-ofat' if path.parent.name.startswith('a-ofat-') else 'a-analysis'
+        m=json.loads(path.read_text());result=path.parent/'collected'/analysis_root/'result.json'
         if m['status']!='COMPLETE' or not result.exists():continue
-        result,m,r=verified(path.parent.name,'a-analysis/result.json')
+        result,m,r=verified(path.parent.name,analysis_root+'/result.json')
         assert r['official_split']=='train' and r['cohort_sha256']==sha(cohort_path) and r['matrix_sha256']==sha(matrix_path)
         assert sha(path.parent/'run.py')==m['script_sha256']
         analysis_pins=unpack(path.parent/'run.py')['spec']['score_pins']
@@ -77,7 +79,7 @@ def main():
             contributing=[p for p in analysis_pins if any(e['config_id']==cid for e in p['entries'])]
             assert contributing and all((p['result_sha256'],p['table_sha256']) in score_hashes
                                         for p in contributing)
-            p,_,s=verified(path.parent.name,'a-analysis/'+cid+'.json')
+            p,_,s=verified(path.parent.name,analysis_root+'/'+cid+'.json')
             if cid in summaries:assert summaries[cid]['absolute']==s['absolute']
             summaries[cid]=s;inputs.append(dict(ref=str(p),sha256=sha(p)))
     assert set(summaries)==expected,f'Full importance requires 40/40 joint configurations; available={len(summaries)}'

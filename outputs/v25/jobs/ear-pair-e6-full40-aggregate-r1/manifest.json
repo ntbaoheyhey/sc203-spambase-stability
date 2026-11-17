@@ -1,6 +1,6 @@
 {
   "account": "cementtttt",
-  "kernel_ref": "cementtttt/sc203-v25-ear-pair-e6-full40-aggregate-r1",
+  "kernel_ref": "cementtttt/sc203-ear-pair-e6-full40-aggregate-r1",
   "code_commit": "d21078804a0ce57215ea34dddb16bb6a813c6f75",
   "inputs": [
     {
@@ -299,12 +299,33 @@
     "frozen-ear-worker.txt": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1"
   },
   "script_sha256": "46dff134cc1a7fa657318f1db2f8e29088a44a4302c99660bb4ea92d9bae7024",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-aggregate-r1/collected/ear-pair/RUN_REGISTRY.csv",
+      "bytes": 1054,
+      "sha256": "6aa1ba67f53501ba9e5f32f5c2a2c5e92273c3fc9d357c7960d9054e20d9fccc"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-aggregate-r1/collected/ear-pair/coverage.json",
+      "bytes": 1996,
+      "sha256": "dc12acba48fd047775bf39672a9f77dfae09d29d9b4fecbbe03aa94d81f395f4"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-aggregate-r1/collected/ear-pair/result.json",
+      "bytes": 2877,
+      "sha256": "c1e5150ef2dc739b237244fd2a38b6fb7265f97c16b99271aa79ef2da7114adc"
+    },
+    {
+      "path": "outputs/v25/jobs/ear-pair-e6-full40-aggregate-r1/collected/ear-pair/validation.json",
+      "bytes": 12533,
+      "sha256": "be2eb02a97512b80a9507ee45c2d4352b2bd01c099648bbe928ce8262a315462"
+    }
+  ],
+  "start_utc": "2026-11-17T01:12:31.224086+00:00",
+  "end_utc": "2026-11-17T01:14:05.381025+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.00016320796166667152,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 1200,
   "attempt": 1,
@@ -359,5 +380,40 @@
   ],
   "resume_origin": "ear-pair-e6-v2-tnpham1710-r1",
   "contract_sha256": "efa91aa0d577ec54d0e74e92fca70b1bba72fc993eb8b99d4e04efc1601599e1",
-  "frozen_worker_sha256": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1"
+  "frozen_worker_sha256": "2ef722a03a7da794daff6ea7c2921086dc3da4b9ce841a97a6f397d5e1945fa1",
+  "submission_commit": "8d286d65f1b8bc32f0b50d327e3dceb355ea2c4f",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T01:12:28.751719+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T01:12:31.224065+00:00",
+    "kernel_ref": "cementtttt/sc203-v25-ear-pair-e6-full40-aggregate-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "cementtttt",
+      "pages": 2,
+      "scoped_refs": 71,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145507773,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T01:14:02.564584+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-ear-pair-e6-full40-aggregate-r1",
+    "bytes": 799,
+    "sha256": "5495a883dad4bdc375a8e11348bda09dc0642833408fad133ec5d992dabbfe23",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }
