@@ -55,7 +55,7 @@
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "SUPERSEDED_PRE_SUBMIT",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -71,5 +71,18 @@
     "2130887",
     "1681533"
   ],
-  "phase": "pilot"
+  "phase": "pilot",
+  "superseded_reason": "K3 p0 proved metric-setup.json write-once collision between common/full; retain package, prepare r2 after repair proof",
+  "superseded_utc": "2026-11-17T16:37:36.806121+00:00",
+  "absence_readback": {
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 4,
+      "scoped_refs": 251,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    }
+  }
 }

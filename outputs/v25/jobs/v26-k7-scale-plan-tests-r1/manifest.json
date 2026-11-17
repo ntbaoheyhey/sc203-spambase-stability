@@ -40,12 +40,28 @@
     "test_k7_scale_plan.py": "e7395f55bb11d6952e0224719b40fbcaaac0c64aed41e9bc882bdcc181efc33d"
   },
   "script_sha256": "bf3c06f581c2cd235dff851c2e564e0a2c7bd7b0009cf5ee8c72153df9c1e4ea",
-  "status": "PREPARED",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "status": "COMPLETE",
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k7-scale-plan-tests-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-scale-plan-tests-r1/collected/scale-plan-tests/result.json",
+      "bytes": 232,
+      "sha256": "da32bc6da6d783de9ed0d3a3e9e8039f39964130a8bfa9aa150609fa2b66d42c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-scale-plan-tests-r1/collected/scale-plan-tests/tests.log",
+      "bytes": 1090,
+      "sha256": "1399d6bdc48d95cc81165bd1fb68525b8d5d444410139721249c4173578fa825"
+    }
+  ],
+  "start_utc": "2026-11-17T16:36:08.800859+00:00",
+  "end_utc": "2026-11-17T16:38:43.150280+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
+  "cpu_hours": 2.54842638889209e-06,
   "failure_cause": null,
   "timeout_s": 1800,
   "attempt": 1,
@@ -54,5 +70,70 @@
   "collect_roots": [
     "scale-plan-tests",
     "runtime-lock.json"
-  ]
+  ],
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "e3a6171e122578da8b3a32123ee5f6f2cfd7b91192d63d66403c29bf6fdc70a9"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28.md",
+      "sha256": "b3f4295ee54e7d46174c365c013edd0fe7e26ef47943de587e84a129ac4c16dd"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v27/LEARNING_v27.md",
+      "sha256": "86c30c343d17632e94fd97a5d008ab682423588470bd6b741819c43d1c7e3162"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/LEARNING_v28.md",
+      "sha256": "d62ad3354a51293534ee7ce843812a012bee39a151f786dd48b7fe2be3a7c3e9"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "ce81706ba828665197966e10a79279d1357084cfffe4df5cb7797c9e0cab0a65"
+    }
+  ],
+  "submission_commit": "ff66127b7c9334d71b2b275a5dbe5c3dad857840",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T16:36:06.305774+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T16:36:08.800834+00:00",
+    "kernel_ref": "sirvesta128/sc203-v26-k7-scale-plan-tests-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 2,
+      "scoped_refs": 95,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145632413,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T16:38:41.085067+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v26-k7-scale-plan-tests-r1",
+    "bytes": 948,
+    "sha256": "a40ec045e3833fb090be52513fd4e38e344b45e59fb1c902a9ad261e192256f9",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

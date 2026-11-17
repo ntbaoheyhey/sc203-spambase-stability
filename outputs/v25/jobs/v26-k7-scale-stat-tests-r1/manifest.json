@@ -88,12 +88,28 @@
     "test_k7_scale_contract.py": "3550cd0376a90dd69d8dd630ac54fd216f1cd8c88b71c7a7ff775ae8547e25ea"
   },
   "script_sha256": "5bf3aafca5978a4f30dfaba6b9e0289912a92131de4c2921ad5f2be27ab9aea3",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k7-scale-stat-tests-r1/collected/k7-scale-tests/result.json",
+      "bytes": 231,
+      "sha256": "21787409febfd6951e2808748d0e4990000b877f3b1b6bde180a9a285dd06133"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-scale-stat-tests-r1/collected/k7-scale-tests/tests.log",
+      "bytes": 1708,
+      "sha256": "def6934c65ac27e6dc709f79ab21e98f2f24ba02c4578238d371dfd8723c7fa5"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-scale-stat-tests-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-17T16:36:17.487943+00:00",
+  "end_utc": "2026-11-17T16:38:46.593862+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.0008151389149999962,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -105,5 +121,75 @@
   ],
   "collect_extra_paths": [],
   "source_ids": null,
-  "phase": "scale"
+  "phase": "scale",
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "e3a6171e122578da8b3a32123ee5f6f2cfd7b91192d63d66403c29bf6fdc70a9"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28.md",
+      "sha256": "b3f4295ee54e7d46174c365c013edd0fe7e26ef47943de587e84a129ac4c16dd"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v27/LEARNING_v27.md",
+      "sha256": "86c30c343d17632e94fd97a5d008ab682423588470bd6b741819c43d1c7e3162"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/LEARNING_v28.md",
+      "sha256": "d62ad3354a51293534ee7ce843812a012bee39a151f786dd48b7fe2be3a7c3e9"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "ce81706ba828665197966e10a79279d1357084cfffe4df5cb7797c9e0cab0a65"
+    }
+  ],
+  "submission_commit": "ff66127b7c9334d71b2b275a5dbe5c3dad857840",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T16:36:14.657549+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "sirvesta128/sc203-v26-k7-scale-plan-tests-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T16:36:17.487913+00:00",
+    "kernel_ref": "sirvesta128/sc203-v26-k7-scale-stat-tests-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 2,
+      "scoped_refs": 96,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145632430,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T16:38:44.694954+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v26-k7-scale-stat-tests-r1",
+    "bytes": 950,
+    "sha256": "65416b6a2cfdf0939f5d1f44657bd23dd8ca3e2cefba84be7ebdb74b857201c5",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

@@ -9,17 +9,19 @@ from prepare_ear_pair import verified
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('item',choices=['k2','k3']);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('item',choices=['k2','k3'])
+    parser.add_argument('--score-attempt',type=int,choices=[1,2,3],default=1);args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp=Path('outputs/v26/cohorts')/(args.item+'_train64.json');cohort=json.loads(cp.read_text())
     inputs=[cp,Path('docs/v26/prereg')/(args.item.upper()+'.md')]
     parts={s:[] for s in (['common'] if args.item=='k2' else ['common','full'])};refs=[];seen=set()
     for i in range(4):
-        p,m,r=verified(f'v26-{args.item}-score-pilot-p{i}-r1','boundary-score/result.json')
+        job=f'v26-{args.item}-score-pilot-p{i}-r{args.score_attempt}'
+        p,m,r=verified(job,'boundary-score/result.json')
         assert r['status']=='COMPLETE_BOUNDARY_PILOT_SCORE_PART' and r['n_sources']==4
         assert r['cohort_sha256']==sha(cp) and not seen.intersection(r['source_ids']);seen.update(r['source_ids'])
         for pin in m['outputs']:assert sha(pin['path'])==pin['sha256']
-        fp,fm,fr=verified(f'v26-{args.item}-score-pilot-p{i}-r1','boundary-score/fixtures.json')
+        fp,fm,fr=verified(job,'boundary-score/fixtures.json')
         assert fr['tests']==7 and fr['all_pass']
         for name,path in [('test_boundary_score.py','tests/v26/test_boundary_score.py'),('boundary_contract.py','scripts/v26/boundary_contract.py')]:
             assert sha(path)==m['source_hashes'][name]

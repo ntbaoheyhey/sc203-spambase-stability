@@ -10,7 +10,8 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('item',choices=['k2','k3','k5','k6']);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('item',choices=['k2','k3','k5','k6'])
+    parser.add_argument('--pilot-score-attempt',type=int,choices=[1,2,3],default=1);args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     item=args.item;owner='lquangnhtt' if item=='k5' else 'aajayagh';boundary=item in ['k2','k3']
     cp=Path('outputs/v26/cohorts')/(item+'_train64.json');cohort=json.loads(cp.read_text());ids=cohort['source_ids']
@@ -45,7 +46,8 @@ def main():
             for row in oracle['rows']:records[row['source_id']]['zero_g1']=row['arms']['zero_g1']
         for sid,row in records.items():runtime_rows.append(dict(source_id=sid,arms={a:row[a]['record']['pipeline_s_including_export'] for a in [selected,baseline]}))
         for part in range(4):
-            job=f'v26-{item}-score-{phase}-p{part}-r1'
+            attempt=args.pilot_score_attempt if pilot else 1
+            job=f'v26-{item}-score-{phase}-p{part}-r{attempt}'
             p,m,r=verified(job,('boundary-score' if boundary else 'paired-score')+'/result.json')
             assert r['item']==item and r['cohort_sha256']==sha(cp) and r['n_sources']==4 and m['account']==owner
             assert r['source_ids']==expected_ids[part::4]

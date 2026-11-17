@@ -16,3 +16,5 @@
 Tất cả nhãn tự động; không human listening. F8 chưa được duyệt; official test/panel192 không dùng để chọn phương pháp. Các gate WIN/KILL xác nhận theo REQUEST §5.1 giữ nguyên.
 
 Đường dẫn kiểm hash: [K2: 153 metadata outputs](../../outputs/v25/jobs/v26-k2-inference-pilot-r1/manifest.json), [K4: 29 local outputs](../../outputs/v25/jobs/v26-k4-aggregate-r1/manifest.json), [K1+: 30 local outputs](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/manifest.json). Mỗi phần tử `outputs` có `path`, `bytes`, `sha256`; không đối chiếu các số này với JSON importance của Phase A. [Receipt kiểm lại 212 hashes ngày 17/11](../../outputs/v27/provenance/a4_consistency_verified_20261117.json). File K1+ position-candidates lớn giữ trên Kaggle, ghi riêng trong `remote_only_outputs`; không nằm trong 30 local outputs.
+
+K3 cập nhật kỹ thuật 17/11 16:40 UTC: p0 common support COMPLETE bốn nguồn/hash PASS nhưng wrapper ERROR ở setup của full; chưa có pilot verdict. Remedy1 và reuse byte nguyên ở [K3_SCORER_RECOVERY.md](prereg/K3_SCORER_RECOVERY.md), không đổi target full/NI. K7 routing8/8 và stat13/13 PASS trên Kaggle; chỉ xác nhận triển khai, không mở cohort hay quality WIN.
