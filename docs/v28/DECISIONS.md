@@ -31,3 +31,6 @@ K7.md yêu cầu latent-overlap arm nhưng chưa có implementation. L_grid/W_gr
 
 ## Rà K7b sau resume
 Đã kiểm adapter10/10 PASS trên Kaggle, cùng hashes của ba outputs. Sáu decision fixtures mới giữ confirmation8 độc lập với first8, thiếu/nonfinite primary không mở scale; package chưa chạy, chờ dispatcher sau commit. Source inference/scorer/aggregate đã đọc và AST-check, không execute model/metric trên Mac. GPU no-fusion identity vẫn bắt buộc; chưa khóa K7 hoặc tạo inference package trước long-proxy. Receipt `outputs/v28/provenance/k7_latent_review.json`.
+
+## 17/11 16:49Z — Khôi phục K3 và ưu tiên verdict
+Đã kiểm fixture workspace3/3, ba hashes output và bốn package r2. Commit trước khi dispatcher nhận; part0 tái dùng common đã COMPLETE, chỉ đo full còn thiếu. Đổi thứ tự queue: aggregate và scorer pilot K2/K3/K5 trước scale; không hủy, di chuyển hoặc submit lại exact ref đang hoạt động. Auto-wake v28 đã thuộc chat hiện tại, ACTIVE mỗi15 phút; không tạo bản trùng.
