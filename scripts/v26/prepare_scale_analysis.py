@@ -22,7 +22,9 @@ def package(job,owner,files,spec,inputs,root,refs=(),extra=()):
             'heldout-scalars':'heldout_scalar_worker','heldout-fad':'heldout_fad_worker','heldout-finish':'heldout_finish_worker',
             'k7-scale-scalars':'k7_scale_scalar_worker','k7-scale-fad':'k7_scale_fad_worker',
             'k7-scale-finish':'k7_scale_finish_worker','k7-scale-tests':'k7_scale_test_worker',
-            'boundary-workspace-tests':'boundary_workspace_test_worker'}[root]
+            'boundary-workspace-tests':'boundary_workspace_test_worker',
+            'embedding-transport':'embedding_transport_worker',
+            'embedding-transport-tests':'embedding_transport_test_worker'}[root]
     code=('import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="'+blob+'"\n'
         'if __name__=="__main__":\n'
         '    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n'
@@ -92,16 +94,15 @@ def main():
     for group in embedding.values():
         for rows in group.values():assert len(rows)==64 and all(len(v)==512 for v in rows)
     encoded=json.dumps(embedding,sort_keys=True,separators=(',',':'),allow_nan=False).encode();embedding_sha=hashlib.sha256(encoded).hexdigest()
-    # CLAP vectors are float32 values. Verify lossless metadata serialization, without computing a metric.
-    values=[v for key in ['raw','aligned'] for arm in ['C','S_on','S_off'] for row in embedding[key][arm] for v in row]
-    binary=struct.pack('<'+str(len(values))+'f',*values)
-    assert list(struct.unpack('<'+str(len(values))+'f',binary))==values,'No embedding rounding allowed'
-    embedding_payload=dict(encoding='float32-le-zlib-base64-lossless',shape=[2,3,64,512],
-        alignment_order=['raw','aligned'],arm_order=['C','S_on','S_off'],payload=base64.b64encode(zlib.compress(binary,9)).decode())
     old=unpack(Path('outputs/v25/jobs/t0-score-r2/run.py'));fad=unpack(Path('outputs/v25/jobs/a-analysis-joint-reference16-r1/run.py'))
     shared={n:old['files'][n] for n in ['offline_bootstrap_worker.py','kaggle_runtime.py','wheels-expected.json']}
     shared['pinned_fad.py']=fad['files']['pinned_fad.py']
     assert hashlib.sha256(shared['pinned_fad.py'].encode()).hexdigest()==fm['source_hashes']['pinned_fad.py']
+    from prepare_embedding_transport import ensure_transport, verified_transport_tests
+    inputs.append(verified_transport_tests())
+    owners=['sirvesta128','mnhcutephoomaique','vientaifjs','tietietie','cementtttt','tnpham1710']
+    transport=ensure_transport('v26-k1plus',owners,embedding,['C','S_on','S_off'],64,shared,inputs)
+    if transport is None:return
     files=dict(shared)
     for name,path in [('pilot_aggregate.py','scripts/v26/pilot_aggregate.py'),('pilot_contract.py','scripts/v26/pilot_contract.py'),('test_pilot_decision.py','tests/v26/test_pilot_decision.py')]:files[name]=Path(path).read_text()
     spec=dict(item='k1plus',phase='scale',cohort=cohort,cohort_sha256=sha(cp),parts=parts,
@@ -113,13 +114,13 @@ def main():
     # Summing recorded runtimes is metadata accounting, not a local statistical estimate.
     packages=[package('v26-k1plus-scale-descriptive-r1','aajayagh',files,spec,inputs,'scale-descriptive',refs,
         ['scale-descriptive/'+n+'.png' for n in ['native1s','context10s','block2048','phase2048']])]
-    files=dict(shared,**{n:Path(p).read_text() for n,p in [('scale_contract.py','scripts/v26/scale_contract.py'),('scale_fad_worker.py','scripts/v26/scale_fad_worker.py')]})
-    owners=['sirvesta128','mnhcutephoomaique','vientaifjs','tietietie','cementtttt','tnpham1710']
+    files=dict(shared,**{n:Path('scripts/v26',n).read_text() for n in ['scale_contract.py','scale_fad_worker.py','embedding_transport.py']})
     for part in range(10):
+        owner=owners[part%len(owners)];bound=transport[owner]
         spec=dict(item='k1plus',part=part,start=1000*part,stop=1000*(part+1),draws=10000,seed=20261117,
-            source_ids=ids,cohort_sha256=sha(cp),evaluator_binding=next(iter(bindings)),embedding_payload=embedding_payload,
+            source_ids=ids,cohort_sha256=sha(cp),evaluator_binding=next(iter(bindings)),embedding_payload=bound['payload'],
             embeddings_sha256=embedding_sha,pinned_fad_sha256=fm['source_hashes']['pinned_fad.py'],contract_sha256=sha('scripts/v26/scale_contract.py'))
-        packages.append(package(f'v26-k1plus-scale-fad-p{part}-r1',owners[part%len(owners)],files,spec,inputs,'scale-fad'))
+        packages.append(package(f'v26-k1plus-scale-fad-p{part}-r1',owner,files,spec,[*inputs,*bound['receipts']],'scale-fad',bound['refs']))
     assert all(not (Path('outputs/v25/jobs')/p['job']).exists() for p in packages),'Never overwrite prepared/submitted packages'
     for p in packages:
         folder=Path('outputs/v25/jobs')/p['job'];folder.mkdir()

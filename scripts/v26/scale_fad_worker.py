@@ -17,13 +17,11 @@ def main(spec):
     assert 0<=spec['part']<10 and spec['draws']==10000 and spec['seed']==20261117
     assert hashlib.sha256(Path('pinned_fad.py').read_bytes()).hexdigest()==spec['pinned_fad_sha256']
     assert hashlib.sha256(Path('scale_contract.py').read_bytes()).hexdigest()==spec['contract_sha256']
+    from embedding_transport import decode_embeddings
     packed=spec['embedding_payload']
-    assert packed['encoding']=='float32-le-zlib-base64-lossless' and packed['shape']==[2,3,64,512]
+    assert packed['shape']==[2,3,64,512]
     assert packed['alignment_order']==['raw','aligned'] and packed['arm_order']==['C','S_on','S_off']
-    values=np.frombuffer(zlib.decompress(base64.b64decode(packed['payload'])),dtype='<f4').reshape(packed['shape'])
-    embeddings={key:{arm:values[i,j].tolist() for j,arm in enumerate(packed['arm_order'])} for i,key in enumerate(packed['alignment_order'])}
-    encoded=json.dumps(embeddings,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
-    assert hashlib.sha256(encoded).hexdigest()==spec['embeddings_sha256']
+    embeddings=decode_embeddings(packed,spec['embeddings_sha256'])
     out=Path('scale-fad');out.mkdir();started=time.perf_counter()
     with threadpool_limits(limits=2):result=fad_shard(embeddings,spec['start'],spec['stop'])
     records=result.pop('records');path=out/'draws.jsonl'

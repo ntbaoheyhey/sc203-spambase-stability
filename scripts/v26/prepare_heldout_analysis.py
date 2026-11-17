@@ -80,14 +80,14 @@ def main():
     for group in embeddings.values():
         for vectors in group.values():assert len(vectors)==56 and all(len(v)==512 for v in vectors)
     encoded=json.dumps(embeddings,sort_keys=True,separators=(',',':'),allow_nan=False).encode();embedding_sha=hashlib.sha256(encoded).hexdigest()
-    values=[v for key in ['raw','aligned'] for arm in ['C','candidate','baseline'] for row in embeddings[key][arm] for v in row]
-    binary=struct.pack('<'+str(len(values))+'f',*values)
-    assert list(struct.unpack('<'+str(len(values))+'f',binary))==values,'No rounding permitted in embedding transport'
-    packed=dict(encoding='float32-le-zlib-base64-lossless',shape=[2,3,56,512],alignment_order=['raw','aligned'],
-        arm_order=['C','candidate','baseline'],payload=base64.b64encode(zlib.compress(binary,9)).decode())
     old=unpack(Path('outputs/v25/jobs/t0-score-r2/run.py'));fad=unpack(Path('outputs/v25/jobs/a-analysis-joint-reference16-r1/run.py'))
     shared={n:old['files'][n] for n in ['offline_bootstrap_worker.py','kaggle_runtime.py','wheels-expected.json']}
     shared['pinned_fad.py']=fad['files']['pinned_fad.py'];assert hashlib.sha256(shared['pinned_fad.py'].encode()).hexdigest()==fm['source_hashes']['pinned_fad.py']
+    from prepare_embedding_transport import ensure_transport, verified_transport_tests
+    inputs.append(verified_transport_tests())
+    owners=['sirvesta128','mnhcutephoomaique','vientaifjs','tietietie','cementtttt','tnpham1710']
+    transport=ensure_transport('v26-'+item,owners,embeddings,['C','candidate','baseline'],56,shared,inputs)
+    if transport is None:return
     files=dict(shared,**{n:Path('scripts/v26',n).read_text() for n in ['pilot_aggregate.py','pilot_contract.py','heldout_scalar_worker.py','heldout_plan.py']})
     files['test_pilot_decision.py']=Path('tests/v26/test_pilot_decision.py').read_text()
     spec=dict(item=item,phase='scale',cohort=cohort,cohort_sha256=sha(cp),pilot_gate=gr,pilot_gate_sha256=sha(gp),
@@ -95,14 +95,14 @@ def main():
         inference_runtime=dict(arms=[selected,baseline],rows=runtime_rows,model_load_s_by_worker=loads,worker_wall_s_by_job=walls,worker_wall_s=sum(walls)))
     extra=['heldout-scalars/'+support+'/all64/'+n+'.png' for support in parts for n in ['native1s','context10s','block2048','phase2048']]
     packages=[package(f'v26-{item}-heldout-scalars-r1',owner,files,spec,inputs,'heldout-scalars',refs,extra)]
-    files=dict(shared,**{n:Path('scripts/v26',n).read_text() for n in ['heldout_scale_contract.py','heldout_plan.py','heldout_fad_worker.py']})
-    owners=['sirvesta128','mnhcutephoomaique','vientaifjs','tietietie','cementtttt','tnpham1710']
+    files=dict(shared,**{n:Path('scripts/v26',n).read_text() for n in ['heldout_scale_contract.py','heldout_plan.py','heldout_fad_worker.py','embedding_transport.py']})
     for part in range(10):
+        fad_owner=owners[part%len(owners)];bound=transport[fad_owner]
         spec=dict(item=item,part=part,start=1000*part,stop=1000*(part+1),draws=10000,seed=20261117,
             source_ids=confirm,selection_source_ids=plan['selection_source_ids'],chosen=selected,baseline=baseline,pilot_gate_sha256=sha(gp),
-            cohort_sha256=sha(cp),evaluator_binding=next(iter(bindings)),embedding_payload=packed,embeddings_sha256=embedding_sha,
+            cohort_sha256=sha(cp),evaluator_binding=next(iter(bindings)),embedding_payload=bound['payload'],embeddings_sha256=embedding_sha,
             pinned_fad_sha256=fm['source_hashes']['pinned_fad.py'],contract_sha256=sha('scripts/v26/heldout_scale_contract.py'))
-        packages.append(package(f'v26-{item}-heldout-fad-p{part}-r1',owners[part%len(owners)],files,spec,inputs,'heldout-fad'))
+        packages.append(package(f'v26-{item}-heldout-fad-p{part}-r1',fad_owner,files,spec,[*inputs,*bound['receipts']],'heldout-fad',bound['refs']))
     assert all(not (Path('outputs/v25/jobs')/p['job']).exists() for p in packages)
     for p in packages:
         folder=Path('outputs/v25/jobs')/p['job'];folder.mkdir();(folder/'run.py').write_text(p['code'])

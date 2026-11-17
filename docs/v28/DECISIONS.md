@@ -34,3 +34,6 @@ K7.md yêu cầu latent-overlap arm nhưng chưa có implementation. L_grid/W_gr
 
 ## 17/11 16:49Z — Khôi phục K3 và ưu tiên verdict
 Đã kiểm fixture workspace3/3, ba hashes output và bốn package r2. Commit trước khi dispatcher nhận; part0 tái dùng common đã COMPLETE, chỉ đo full còn thiếu. Đổi thứ tự queue: aggregate và scorer pilot K2/K3/K5 trước scale; không hủy, di chuyển hoặc submit lại exact ref đang hoạt động. Auto-wake v28 đã thuộc chat hiện tại, ACTIVE mỗi15 phút; không tạo bản trùng.
+
+## 17/11 — Truyền whole embedding chính xác
+Đã kiểm metadata pilot: các giá trị không round-trip float32; ngay cả nén float64 toàn cohort dự kiến vượt giới hạn source 1MB. Chọn hai shard raw/aligned private cho từng owner để FAD vẫn tính paired cả hai alignment trong cùng draw. Không thay estimator/bootstrap/CI hoặc nội dung scorer. Fixture mới chỉ kiểm transport và hai entrypoint trên Kaggle; chưa chạy lúc ghi. Xem `docs/v26/prereg/EMBEDDING_TRANSPORT.md`.
