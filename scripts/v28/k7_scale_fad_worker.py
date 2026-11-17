@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 import time
-from k7_scale_contract import validate_contrast, decode_embeddings
+from k7_scale_contract import validate_contrast
 
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -22,6 +22,9 @@ def main(spec):
     assert spec['draws'] == 10000 and spec['seed'] == 20261117
     for path, key in [('pinned_fad.py', 'pinned_fad_sha256'), ('k7_scale_contract.py', 'contract_sha256'),
                       ('heldout_scale_contract.py', 'fad_helper_sha256')]: assert sha(path) == spec[key]
+    from embedding_transport import decode_embeddings
+    assert spec['embedding_payload']['shape'] == [2,3,56,512]
+    assert spec['embedding_payload']['arm_order'] == ['C','candidate','baseline']
     embeddings = decode_embeddings(spec['embedding_payload'], spec['embeddings_sha256'])
     begin = time.perf_counter(); out = Path('k7-scale-fad'); out.mkdir()
     with threadpool_limits(limits=2): result = heldout_fad_shard(embeddings, spec['start'], spec['stop'])

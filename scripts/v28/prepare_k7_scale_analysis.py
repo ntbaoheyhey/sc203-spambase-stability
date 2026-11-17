@@ -28,8 +28,13 @@ def checked_sources():
     paths.update({n: 'scripts/v28/'+n for n in ['k7_scale_contract.py', 'k7_scale_plan.py',
         'k7_scale_scalar_worker.py', 'k7_scale_fad_worker.py', 'k7_scale_finish_worker.py']})
     files.update({n: Path(path).read_text() for n, path in paths.items()})
+    tp, tm, tr = verified('v26-k7-embedding-tests-r1', 'k7-embedding-tests/result.json')
+    assert tr['all_pass'] and tr['tests'] == 1
     for n, content in files.items():
-        assert hashlib.sha256(content.encode()).hexdigest() == m['source_hashes'][n], 'Scale source changed since fixture: '+n
+        binding = tm if n == 'k7_scale_fad_worker.py' else m
+        assert hashlib.sha256(content.encode()).hexdigest() == binding['source_hashes'][n], 'Scale source changed since fixture: '+n
+    files['embedding_transport.py'] = Path('scripts/v26/embedding_transport.py').read_text()
+    assert hashlib.sha256(files['embedding_transport.py'].encode()).hexdigest() == tm['source_hashes']['embedding_transport.py']
     return p, m, files
 
 
@@ -109,12 +114,11 @@ def main():
     for group in embeddings.values():
         for vectors in group.values(): assert len(vectors) == 56 and all(len(v) == 512 for v in vectors)
     encoded = json.dumps(embeddings, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
-    values = [v for label in ['raw', 'aligned'] for a in ['C', 'candidate', 'baseline'] for row in embeddings[label][a] for v in row]
-    binary = struct.pack('<'+str(len(values))+'d', *values)
-    assert list(struct.unpack('<'+str(len(values))+'d', binary)) == values
-    packed = dict(encoding='float64-le-zlib-base64-lossless', shape=[2, 3, 56, 512],
-        alignment_order=['raw', 'aligned'], arm_order=['C', 'candidate', 'baseline'],
-        payload=base64.b64encode(zlib.compress(binary, 9)).decode())
+    from prepare_embedding_transport import ensure_transport, verified_transport_tests
+    inputs.extend([verified_transport_tests(), Path('outputs/v25/jobs/v26-k7-embedding-tests-r1/collected/k7-embedding-tests/result.json')])
+    owners = ['sirvesta128', 'mnhcutephoomaique', 'vientaifjs', 'tietietie', 'cementtttt', 'tnpham1710']
+    transport = ensure_transport(prefix, owners, embeddings, ['C','candidate','baseline'],56,shared,inputs)
+    if transport is None:return
     payload = json.dumps(dict(records=records, provenance=provenance, runtime=dict(rows=runtime,
         model_load_s_by_worker=loads, worker_wall_s_by_job=walls,
         scope='Full pipeline including export; E10 includes L10 plus restitch; latent shared initialization charged once per arm; setup separate')), allow_nan=False)
@@ -123,15 +127,15 @@ def main():
         pilot_gate_sha256=sha(gp), source_ids=confirm, evaluator_binding=next(iter(bindings)),
         payload_sha256=hashlib.sha256(payload.encode()).hexdigest())
     packages = [package(prefix+'-scale-scalars-r1', 'sirvesta128', files, spec, inputs, 'k7-scale-scalars')]
-    owners = ['sirvesta128', 'mnhcutephoomaique', 'vientaifjs', 'tietietie', 'cementtttt', 'tnpham1710']
     for part in range(10):
+        owner=owners[part % len(owners)];bound=transport[owner]
         spec = dict(item=plan['item'], chosen=selected, baseline=baseline, pilot_gate_sha256=sha(gp),
             source_ids=confirm, selection_source_ids=plan['selection_source_ids'], cohort_sha256=sha(cp),
             part=part, start=1000*part, stop=1000*(part+1), draws=10000, seed=20261117,
-            evaluator_binding=next(iter(bindings)), embedding_payload=packed, embeddings_sha256=hashlib.sha256(encoded).hexdigest(),
+            evaluator_binding=next(iter(bindings)), embedding_payload=bound['payload'], embeddings_sha256=hashlib.sha256(encoded).hexdigest(),
             pinned_fad_sha256=fm['source_hashes']['pinned_fad.py'], contract_sha256=sha('scripts/v28/k7_scale_contract.py'),
             fad_helper_sha256=sha('scripts/v26/heldout_scale_contract.py'))
-        packages.append(package(f'{prefix}-scale-fad-p{part}-r1', owners[part % len(owners)], shared, spec, inputs, 'k7-scale-fad'))
+        packages.append(package(f'{prefix}-scale-fad-p{part}-r1', owner, shared, spec, [*inputs,*bound['receipts']], 'k7-scale-fad',bound['refs']))
     write_packages(packages)
     print(json.dumps(dict(packages=len(packages), confirmatory_sources=56, all_sources=64, submitted=False, local_numerical_execution=False)))
 
