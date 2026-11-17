@@ -21,7 +21,7 @@ def sha(path):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--parity-job',default='v26-k1plus-decision-parity-r2');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--parity-job',required=True,help='Explicit hash-verified PASS receipt; no implicit rejected parity attempt');args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     proof, pm, pr = verified(args.parity_job, 'decision-parity/result.json')
     assert pr['status'] == 'COMPLETE_DECISION_PROFILE_PARITY' and pr['all_pass']

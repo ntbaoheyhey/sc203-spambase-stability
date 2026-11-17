@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-17T18:19:51.181672+00:00",
+  "import_receipt": "outputs/v28/provenance/agr26_import.json",
+  "claims": [
+    {
+      "id": 1,
+      "verdict": "UNVERIFIED",
+      "reason": "Generic oracle practice/theoretical ceiling has no identifiable cited source or audio comparison; not adopted."
+    },
+    {
+      "id": 2,
+      "verdict": "PARTIAL",
+      "url": "https://arxiv.org/html/2208.04202v2",
+      "read_sections": [
+        "Abstract",
+        "Section 2 Self-Conditioning",
+        "Algorithms 1 and 2"
+      ],
+      "reason": "Training is changed and sampling uses earlier estimates. Source is image generation/captioning; does not support audio temporal-coherence claim."
+    },
+    {
+      "id": 3,
+      "verdict": "PARTIAL",
+      "source": "docs/v26/prereg/K6.md",
+      "sha256": "34513feff8e7341cff153761ec2629d2f7e5a5cce3eca65b9f37fe64e7ec1f40",
+      "reason": "Frozen inference-only intervention is a local design fact; does not establish novelty against audio prior art. Input/self arms have not run and are now closed by oracle KILL."
+    }
+  ],
+  "correction_round": 1,
+  "adopted_audio_prior_art_claims": 0
+}

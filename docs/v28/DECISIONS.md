@@ -70,3 +70,9 @@ Manifest r2 có SUBMISSION_REJECTED, invalid_kernels chỉ ref r1; không có ru
 
 ## 2026-11-17T18:16:20.841171+00:00 — K6 KILL trước, rồi K5 SCALE_TO_64
 Đã kiểm 31 hashes mỗi aggregate. K6 cả hai guidance thiếu oracle headroom confirm8: giữ KILL, không triển khai input/self-ref hoặc đổi guidance. K5 first8 chọn R10, confirm8 ViSQOL point dương rất nhỏ/PQ âm; giữ SCALE_TO_64 theo gate đã khóa, không tự thay bằng KILL hoặc gọi WIN. Stage/inference K5 có thể chuẩn bị riêng; scorer không được lách profile hold hoặc source binding. Verdicts `K6_PILOT_VERDICT.md`, `K5_PILOT_VERDICT.md`. Paper tạm ưu tiên K; chưa đủ scale/generality cho mục tiêu venue.
+
+## 2026-11-17T18:19:51.181672+00:00 — bỏ default receipt r2 đã bị reject
+Ba preparer profile từng mặc định parity-r2 dù ref này SUBMISSION_REJECTED. Nay bắt buộc caller chỉ định parity receipt rõ; các assert COMPLETE/PASS/tolerance0/hash còn nguyên. Đây là kiểm đối số và AST trên Mac, không fixture mới, không metric run hoặc remedy parity thứ tư. Không tự chọn r4 FAIL, không mở16 holds và không sửa source-map của pilot/scale.
+
+## 2026-11-17T18:21:11.293607+00:00 — K5 scale chỉ đúng arms đã chọn
+Stage p0 COMPLETE và hai output hashes PASS; package inference p0 dùng U10/R10,16 nguồn mới cùng owner lquangnhtt và nguyên core/adapter pilot. Stage p1/p2 do dispatcher đang chạy, không trùng refs. Inference không giải phóng profile hoặc aggregate FAD transport. Commit package trước GPU; job.py đọc quota thật/cap/exact-ref từng lần.

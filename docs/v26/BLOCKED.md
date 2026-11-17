@@ -10,3 +10,6 @@
 
 ### 2026-11-17T17:54:05.096215+00:00 — audit parity cuối đã thu: không mở profile
 Đã kiểm hai output hashes của `aajayagh/sc203-v26-k1plus-decision-parity-r4`; result COMPLETE_DECISION_PROFILE_PARITY_AUDIT, all_pass=false, tolerance=0. Audit ghi 15.364 sai khác: bốn PQ (max |Δ| 4,76837158203125e−07) và 15.360 embedding components (max |Δ| 4,044255435750599e−08). Các giá trị lấy nguyên từ result, không tính lại trên Mac. Giữ decision_profile_release_allowed=false và 16 holds; không nới tolerance hoặc chạy remedy tiếp. Roundoff chỉ là giả định, chưa chứng minh. K6 oracle/V0 là nhánh độc lập; K5 đã thu, viết theo thứ tự K6 trước. Bằng chứng: `outputs/v28/provenance/decision_parity_r4_verified.json`.
+
+### 2026-11-17T18:21:11.293607+00:00 — nhánh sau verdict và các gate còn đóng
+K6 đã KILL oracle, V0 đã KILL tuyến thử; không mở deployable/V1. K5 qua point gate, bắt đầu staging/inference đúng R10/U10; scoring vẫn cần profile PASS, không dùng --profile position để lách v28a. `prepare_heldout_analysis.py` còn bắt source-map byte-identical giữa pilot/scale và tự gọi embedding transport; chưa dùng nó. Route FAD phải cùng owner lquangnhtt trước, transport chỉ sau bằng chứng không thể chạy cùng owner và tối đa một remedy. Profile r4 FAIL vẫn park; các preparer bỏ default r2, nay cần receipt PASS chỉ định tường minh; không đổi các assertions hoặc16 holds.

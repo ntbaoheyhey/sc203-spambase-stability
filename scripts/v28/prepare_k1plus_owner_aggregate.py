@@ -13,7 +13,7 @@ def sha(path):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--parity-job',default='v26-k1plus-decision-parity-r2');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--parity-job',required=True,help='Explicit hash-verified PASS receipt; no implicit rejected parity attempt');args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp = Path('outputs/v26/cohorts/k1plus_train64.json'); cohort = json.loads(cp.read_text()); ids = cohort['source_ids']
     assert len(ids) == len(set(ids)) == 64 and ids[:16] == cohort['pilot_source_ids']
