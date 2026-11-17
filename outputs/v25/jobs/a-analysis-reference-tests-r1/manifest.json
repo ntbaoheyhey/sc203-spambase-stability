@@ -299,12 +299,28 @@
     "test_a_chunk_stats.py": "009caed20f0c642b1650383ffdce5d704d534d4dfc813dd905e8874b1d7e475f"
   },
   "script_sha256": "139a7090e0854fd7d27785c2f26f22deae24543788bf739877d5bc141a8fcdd4",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/a-analysis-reference-tests-r1/collected/a-stats-tests/RUN_REGISTRY.csv",
+      "bytes": 1077,
+      "sha256": "a62e343157eb12595dc609ed17367770748744d79b5ca690d25ed203f6c967e3"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-reference-tests-r1/collected/a-stats-tests/result.json",
+      "bytes": 1728,
+      "sha256": "531286e69c3e5bcd1a0eae7d1c41af49a2838ccd4f0106039bddd3a90ce16b72"
+    },
+    {
+      "path": "outputs/v25/jobs/a-analysis-reference-tests-r1/collected/a-stats-tests/tests.log",
+      "bytes": 1171,
+      "sha256": "e92d833b7d67ca96d2b3a1ba112675f7d3eb185efb0d2a118e0a8863f4dcc04e"
+    }
+  ],
+  "start_utc": "2026-11-17T02:48:14.986458+00:00",
+  "end_utc": "2026-11-17T02:49:26.169719+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.003982264499166648,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 300,
   "attempt": 1,
@@ -313,5 +329,40 @@
   "collect_roots": [
     "a-stats-tests"
   ],
-  "interpretation": "Acceptance and actual TRAIN J15 reference timing before logical recovery attempt 3"
+  "interpretation": "Acceptance and actual TRAIN J15 reference timing before logical recovery attempt 3",
+  "submission_commit": "0b1cb6ddb7548b9f54065de07aeeeb69107f797e",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T02:48:11.383840+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T02:48:14.986449+00:00",
+    "kernel_ref": "sirvesta128/sc203-v25-a-analysis-reference-tests-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 2,
+      "scoped_refs": 81,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145519308,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T02:49:23.783731+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v25-a-analysis-reference-tests-r1",
+    "bytes": 904,
+    "sha256": "6618aadccac62de6dbf4360e010f1f1109b91fec18e62471858df1f2a178c8ee",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

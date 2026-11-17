@@ -388,3 +388,6 @@ E1–E9 đều đủ 40 nguồn trong aggregate; E5 second ear đạt nhưng pri
 
 ## 17/11/2026 — 32 cấu hình đã phân tích; parity FAD chặn batch joint
 Mixed-next4 COMPLETE, required_configs đã kiểm: O05/J06/J13/J19, tổng 32 cấu hình và 11/40 joint. Batch joint sửa route dừng ở J15 sau sáu summary; raw evidence được giữ, chưa tính tiến độ. Nguồn học: pinned_fad.psd_sqrt và W3 probe đã có; cùng một metric cần cùng công thức tính khi nhánh tăng tốc không đạt tolerance. Chọn gọi trực tiếp pinned_reference, không nới 1e-6; acceptance chín fixtures và probe actual TRAIN phải qua trước lần sửa thứ ba. Không chạy lại job COMPLETE. Renderer importance chỉ diễn giải outcome qua cả MSE/MAE gate, không tạo số cục bộ.
+
+## 17/11/2026 09:53 VN — acceptance reference FAD đã kiểm
+Kaggle chạy 9/9 fixtures PASS và probe J15/64 TRAIN. Thin-SVD ở output lệch 1,6952469e-6, còn input dưới ngưỡng; không nới 1e-6. Chuẩn ghim cho mọi point/bootstrap có dự báo 16 cấu hình là 16.837,54 giây gồm dự phòng 50%. Tiếp logical attempt 3 với cùng score metadata, 2.000 bootstrap và seed; không tính sáu partial của job ERROR là DONE.
