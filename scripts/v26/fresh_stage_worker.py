@@ -20,9 +20,13 @@ def main(spec):
     phase = spec.get('phase', 'pilot')
     assert phase in ['pilot', 'long_proxy', 'scale']
     if phase=='scale':
-        assert cohort['item']=='k1plus' and spec['scale_part'] in range(3)
+        assert spec['scale_part'] in range(3)
         start=16+16*spec['scale_part'];expected=cohort['rows'][start:start+16]
-        assert spec['pilot_gate']['next_action']=='SCALE_TO_64'
+        if cohort['item']=='k1plus':assert spec['pilot_gate']['next_action']=='SCALE_TO_64'
+        else:
+            from heldout_plan import scale_plan
+            plan=scale_plan(cohort,spec['pilot_gate_result'],spec['scale_part'])
+            assert plan==spec['heldout_plan'] and spec['pilot_gate']['next_action']==plan['next_action']
     else:expected = cohort['rows'][:16] if phase == 'pilot' else [r for r in cohort['long_proxy_rows'] if r['source_id'] in cohort['pilot_source_ids']]
     assert selected == expected and len(selected) == (48 if phase == 'long_proxy' else 16)
     expected_ids=[r['source_id'] for r in expected] if phase=='scale' else cohort['pilot_source_ids']

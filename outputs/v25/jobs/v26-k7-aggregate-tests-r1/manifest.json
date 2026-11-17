@@ -36,12 +36,28 @@
     "test_stitch_aggregate.py": "b3f1bcaaccbf03313a6cafd6ca2f3098dac31567c657342699e988eb614b4f38"
   },
   "script_sha256": "3c4c348614ca6a7985ab0af412df1bb9ce46959474e0e88333a38a6809890438",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k7-aggregate-tests-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-aggregate-tests-r1/collected/stitch-aggregate-tests/result.json",
+      "bytes": 162,
+      "sha256": "064046657eecd5402f04ee5c493b3091f1fae1dbc18ecd34483c3e39ae01a285"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k7-aggregate-tests-r1/collected/stitch-aggregate-tests/tests.log",
+      "bytes": 602,
+      "sha256": "02e5f041a05ed3b59a966f81631eed9cd5d020adabb7618b6c8f5e6c7e1529e1"
+    }
+  ],
+  "start_utc": "2026-11-17T08:48:07.174698+00:00",
+  "end_utc": "2026-11-17T08:52:13.882326+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 1.0299863055551997e-05,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 1800,
   "attempt": 1,
@@ -50,5 +66,58 @@
   "collect_roots": [
     "stitch-aggregate-tests",
     "runtime-lock.json"
-  ]
+  ],
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "684d2ae30b83d9287cefa01238465b193b391a05084243540845e92a49f507fb"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "b6206657486c6662b1483411a56b8b98c3d4111cf6520d88fe129a07cc31fe07"
+    }
+  ],
+  "submission_commit": "8ab00aceed5a1eed15c1538bb476f8f3fe0a62fd",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T08:48:05.322093+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T08:48:07.174678+00:00",
+    "kernel_ref": "sirvesta128/sc203-v26-k7-aggregate-tests-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 2,
+      "scoped_refs": 90,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145567905,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T08:52:11.979967+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-v26-k7-aggregate-tests-r1",
+    "bytes": 950,
+    "sha256": "1efe2dcc9030518610f4af02cb1f99a8a4320cd33b77fedcefac5ef4c2845e8c",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

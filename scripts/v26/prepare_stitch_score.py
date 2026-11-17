@@ -23,7 +23,7 @@ def main():
     assert sr['cohort_sha256']==sha(cp) and sr['n_items']==48 and sr['n_sources']==16
     assert ir['stage_sha256']==sha(sp)
     for pin in im['outputs']+sm['outputs']:assert sha(pin['path'])==pin['sha256']
-    inputs=[cp,ip,sp,Path('docs/v26/prereg/K7.md'),Path('docs/v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md')]
+    inputs=[cp,ip,sp,Path('docs/v26/prereg/K7.md'),Path('docs/v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md'),Path('docs/v26/prereg/K7_AGGREGATION_IMPLEMENTATION.md')]
     fp,fm,fr=verified('v26-k7-score-tests-r1','stitch-score-tests/result.json')
     assert fr['all_pass'] and fr['tests']==9;inputs.append(fp)
     for n,p in [('stitch_contract.py','scripts/v26/stitch_contract.py'),('k4_contract.py','scripts/v26/k4_contract.py'),

@@ -9,8 +9,9 @@ from pathlib import Path
 import subprocess
 import sys
 import zlib
-sys.path.insert(0,'scripts/v25')
+sys.path[:0]=['scripts/v25','scripts/v26']
 from prepare_ear_pair import verified
+from heldout_plan import scale_plan
 
 
 def sha(path):
@@ -33,12 +34,21 @@ def main():
     assert not args.long_proxy or args.item in ['k1plus','k7']
     assert args.item!='k7' or args.long_proxy, 'K7 initial staging uses the locked 90 s proxy'
     phase = 'scale' if args.scale_part is not None else ('long_proxy' if args.long_proxy else 'pilot')
-    gate=None
+    gate=None;fixture=None
+    heldout=None
     if phase=='scale':
-        assert args.item=='k1plus','Other items need their separate held-out/reference gate'
-        gate,_,gr=verified('v26-k1plus-aggregate-pilot-r1','pilot-aggregate/result.json')
-        assert gr['status']=='COMPLETE_FRESH_PILOT_AGGREGATE' and gr['cohort_sha256']==sha(cp)
-        assert gr['next_action']=='SCALE_TO_64' and gr['n_sources']==16
+        assert args.item!='k7', 'K7 scale needs its long-proxy executor'
+        phase_tag='deployable-pilot' if args.item=='k6' else 'pilot'
+        root='boundary-aggregate' if args.item in ['k2','k3'] else 'pilot-aggregate'
+        gate,_,gr=verified(f'v26-{args.item}-aggregate-{phase_tag}-r1',root+'/result.json')
+        assert gr['cohort_sha256']==sha(cp) and gr['n_sources']==16
+        if args.item=='k1plus':
+            assert gr['status']=='COMPLETE_FRESH_PILOT_AGGREGATE' and gr['next_action']=='SCALE_TO_64'
+        else:
+            heldout=scale_plan(cohort,gr,args.scale_part)
+            fixture,fm,fr=verified('v26-heldout-scale-tests-r1','heldout-tests/result.json')
+            assert fr['all_pass'] and fr['tests']==8
+            assert sha('scripts/v26/heldout_plan.py')==fm['source_hashes']['heldout_plan.py']
         start=16+16*args.scale_part;rows=cohort['rows'][start:start+16]
         assert not {r['source_id'] for r in rows}.intersection(cohort['pilot_source_ids'])
     else:
@@ -51,12 +61,14 @@ def main():
     prereg = Path('docs/v26/prereg') / ('K1plus.md' if args.item == 'k1plus' else args.item.upper()+'.md')
     files = {'fresh_stage_worker.py': Path('scripts/v26/fresh_stage_worker.py').read_text(),
              'train_stage_worker.py': Path('scripts/v25/train_stage_worker.py').read_text()}
+    if heldout:files['heldout_plan.py']=Path('scripts/v26/heldout_plan.py').read_text()
     for name, source in files.items():
         ast.parse(source, filename=name)
     spec = dict(cohort=cohort, cohort_sha256=sha(cp), rows=rows, phase=phase,
                 clean_stages=[dict(ref=ref, sha256=digest) for ref, digest in clean_stages],
                 max_transfer_bytes=1_000_000_000)
     if phase=='scale':spec.update(scale_part=args.scale_part,pilot_gate=dict(sha256=sha(gate),next_action=gr['next_action']))
+    if heldout:spec.update(heldout_plan=heldout,pilot_gate_result=gr)
     phase_tag=f'scale-p{args.scale_part}' if phase=='scale' else ('long-proxy' if args.long_proxy else 'pilot')
     job = f'v26-{args.item}-stage-' + phase_tag + '-r1'
     ref = owner+'/sc203-' + job
@@ -77,7 +89,8 @@ def main():
                     kernel_sources=[ref for ref, _ in clean_stages])
     manifest = dict(account=owner, kernel_ref=ref,
                     code_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
-                    inputs=[dict(ref=str(p), sha256=sha(p)) for p in [cp, prereg]+([gate] if gate else [])],
+                    inputs=[dict(ref=str(p), sha256=sha(p)) for p in [cp, prereg]+([gate] if gate else [])+
+                            ([fixture,Path('docs/v26/prereg/HELDOUT_SCALE_IMPLEMENTATION.md')] if fixture else [])],
                     source_hashes={n: hashlib.sha256(s.encode()).hexdigest() for n, s in files.items()},
                     script_sha256=sha(folder/'run.py'), outputs=[], start_utc=None, end_utc=None,
                     gpu_hours=0, cpu_hours=0, status='PREPARED', failure_cause=None,

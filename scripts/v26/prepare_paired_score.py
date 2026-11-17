@@ -9,9 +9,10 @@ from pathlib import Path
 import subprocess
 import sys
 import zlib
-sys.path.insert(0, 'scripts/v25')
+sys.path[:0]=['scripts/v25','scripts/v26']
 from prepare_t0 import unpack
 from prepare_ear_pair import verified
+from heldout_plan import scale_plan
 
 
 def sha(path):
@@ -32,16 +33,20 @@ def main():
     phase = 'oracle-pilot' if args.item == 'k6' else 'pilot'
     if args.deployable:
         assert args.item=='k6';phase='deployable-pilot'
-    gate=None
+    gate=None;heldout=None
     if args.scale_part is not None:
-        assert args.item=='k1plus'
-        gate,_,gr=verified('v26-k1plus-aggregate-pilot-r1','pilot-aggregate/result.json')
-        assert gr['next_action']=='SCALE_TO_64' and gr['cohort_sha256']==sha(cp) and gr['n_sources']==16
+        gate_phase='deployable-pilot' if args.item=='k6' else 'pilot'
+        gate_root='boundary-aggregate' if boundary else 'pilot-aggregate'
+        gate,_,gr=verified(f'v26-{args.item}-aggregate-{gate_phase}-r1',gate_root+'/result.json')
+        assert gr['cohort_sha256']==sha(cp) and gr['n_sources']==16
+        if args.item=='k1plus':assert gr['next_action']=='SCALE_TO_64'
+        else:heldout=scale_plan(cohort,gr,args.scale_part)
         phase=f'scale-p{args.scale_part}'
         source_ids=cohort['source_ids'][16+16*args.scale_part:32+16*args.scale_part]
     else:source_ids=cohort['pilot_source_ids']
     output_root = 'schedule-inference' if args.item=='k5' else ('boundary-inference' if boundary else ('k1plus-inference' if args.item == 'k1plus' else 'k6-oracle'))
     if args.deployable:output_root='k6-deployable'
+    if heldout:output_root='heldout-inference'
     ip, im, inference = verified(f'v26-{args.item}-inference-{phase}-r1', output_root+'/result.json')
     stage_phase=phase if gate else 'pilot'
     sp, sm, stage = verified(f'v26-{args.item}-stage-{stage_phase}-r1', 'fresh-stage/result.json')
@@ -49,14 +54,16 @@ def main():
     assert inference['cohort_sha256'] == stage['cohort_sha256'] == sha(cp)
     assert set(inference['source_ids']) == set(source_ids)
     if gate:
-        assert inference['status']=='COMPLETE_K1PLUS_SCALE_PART_INFERENCE' and inference['scale_part']==args.scale_part
+        assert inference['status']==('COMPLETE_HELDOUT_SCALE_PART_INFERENCE' if heldout else 'COMPLETE_K1PLUS_SCALE_PART_INFERENCE')
+        assert inference['scale_part']==args.scale_part
+        if heldout:assert inference['plan']==heldout and inference['pilot_gate_sha256']==sha(gate)
         assert stage['pilot_gate_sha256']==sha(gate) and stage['scale_part']==args.scale_part
     owner='lquangnhtt' if args.item=='k5' else 'aajayagh'
     assert im['account'] == sm['account'] == owner
     if args.item in ['k6','k5'] or boundary:
         assert len(inference['identity_checks'])==2
         assert all(r['all_pass'] for r in inference['identity_checks'])
-    if args.item == 'k3':
+    if args.item == 'k3' and not heldout:
         assert len(inference['shape_checks'])==2 and all(r['all_pass'] for r in inference['shape_checks'])
     fixture, fm, fr = verified('v26-k4-tests-r1', 'k4-tests/result.json')
     assert fr['all_pass'] and fr['tests'] == 6
@@ -74,6 +81,7 @@ def main():
     if args.item == 'k3':model_arms = ['B645','Z646','R646']
     if args.item == 'k5':model_arms = ['U10','T10','R10']
     if args.deployable:model_arms=['zero_g1','zero_g2','input_g1','input_g2','self_g1','self_g2']
+    if heldout:model_arms=heldout['arms']
     entries = []
     for row in stage['rows']:
         assert row['official_split'] == 'train'
@@ -110,6 +118,7 @@ def main():
                       'pilot_contract.py':'scripts/v26/pilot_contract.py',
                       'test_schedule_decision.py':'tests/v26/test_schedule_decision.py'})
     diagnostic_inputs=([gate] if gate else [])+prior_inputs
+    if heldout:diagnostic_inputs.append(Path('docs/v26/prereg/HELDOUT_SCALE_IMPLEMENTATION.md'))
     if args.item=='k2':
         paths['artifact_features.py']='src/v25/toolkit/artifact_features.py'
         for code in ['e3','e5']:

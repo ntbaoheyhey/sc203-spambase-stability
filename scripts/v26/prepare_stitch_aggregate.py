@@ -13,7 +13,7 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp=Path('outputs/v26/cohorts/k7_train64.json');cohort=json.loads(cp.read_text());ids=cohort['pilot_source_ids']
-    inputs=[cp,Path('docs/v26/prereg/K7.md'),Path('docs/v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md')]
+    inputs=[cp,Path('docs/v26/prereg/K7.md'),Path('docs/v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md'),Path('docs/v26/prereg/K7_AGGREGATION_IMPLEMENTATION.md')]
     parts=[];refs=[];seen=set();source_binding=None
     for part,sid in enumerate(ids):
         p,m,r=verified(f'v26-k7-score-pilot-p{part:02d}-r1','stitch-score/result.json')
