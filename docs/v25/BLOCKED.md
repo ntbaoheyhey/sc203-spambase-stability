@@ -132,3 +132,6 @@ E1/E3/E4/E5 attempt 1 bị guard SHA chặn trước tính thống kê: read_tex
 
 ## 17/11/2026 09:23 VN — batch joint đi nhầm nhánh OFAT, đã chuẩn bị đúng route
 `a-ofat-joint-next16-r1` đã COMPLETE nhưng result chỉ có O00/O09/O10/O11/O12: worker lọc family OFAT nên không phân tích 16 joint. Đây là lỗi chọn route (logical attempt 1), không phải kết quả joint. Giữ toàn bộ evidence; không hủy hoặc resubmit ref cũ. Gói `a-analysis-joint-next16-r1` dùng worker mô tả đã có, cùng 1.420 scored outputs và metadata private cũ; statistics không đổi, logical attempt 2, chờ commit. Các contrast joint vẫn cần O00 làm reference; không inference hoặc chấm audio lại. Receipt `joint_next16_route_recovery.json`.
+
+## 17/11/2026 09:57 VN — parity FAD: remedy đã qua acceptance
+9/9 fixtures và probe J15 PASS trên Kaggle. Đã khóa gói a-analysis-joint-reference16-r1, logical attempt 3; cùng 16 configs, nguồn FAD ghim và score metadata, point/bootstrap dùng reference. Chưa coi batch phục hồi COMPLETE; không đổi ngưỡng hoặc tính sáu partial là DONE. Dự báo 4,68 giờ gồm dự phòng, scoring vẫn tiếp tục.

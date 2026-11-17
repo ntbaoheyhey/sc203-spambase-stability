@@ -3,6 +3,8 @@
 ## H-A-REFERENCE-ACCEPTANCE — 17/11/2026, trước chạy sửa parity
 Dự đoán kỹ thuật: chín fixture vẫn bắt nguồn trùng/sai provenance/không hữu hạn; nhánh thin-SVD phải dừng khi lệch reference ≥1e-6; nhánh pinned_reference phải dùng cùng công thức tham chiếu cho cả điểm và mọi bootstrap. Probe trên đúng J15/64 nguồn TRAIN đã chấm phải giữ hash/binding, cho FAD hữu hạn không âm và đo thời gian tám bootstrap để dự báo 16 cấu hình với dự phòng 50%. Fail bất kỳ fixture chặn logical attempt 3. Không đổi threshold, metric, cohort, draw count/seed, không inference/scoring audio lại. Chưa có kết quả của kiểm tra này.
 
+Kết quả 17/11/2026 09:49 VN: **PASS kỹ thuật**, 9/9 fixtures và probe J15/64 TRAIN đạt trên Kaggle. Thin-SVD FAD của output lệch reference 1,6952469e-6 và bị cổng cũ từ chối; dùng reference cho mọi point/bootstrap, không nới ngưỡng 1e-6. Dự báo 16 cấu hình gồm dự phòng 50% là 16.837,54 giây; đây là dự báo, chưa phải runtime hoàn tất. Bằng chứng: `outputs/v25/jobs/a-analysis-reference-tests-r1/collected/a-stats-tests/result.json`. Logical attempt 3 dùng cùng metadata đã khóa; acceptance này không phải kết quả phân tích 16 cấu hình.
+
 ## H-W5-CLEAN-TRANSPORT — 16/11, trước CPU transport
 Đúng 10 C Phase R từ failed domain job sirvesta128 phải giữ nguyên source identity, path, bytes và SHA khi chuyển tới private dataset cementtttt. Worker transfer đã kiểm được tái dùng nguyên source SHA; không có scientific calls. Thiếu file/hash mismatch/network/private-readback failure bác bỏ acceptance và chặn domain rerun; không đổi sharing, không thay nguồn. No-vocal vẫn dùng fallback đã ghi riêng, không tự retry job lỗi DNS.
 

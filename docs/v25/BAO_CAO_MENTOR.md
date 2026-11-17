@@ -202,13 +202,13 @@ Rule taxonomy khóa trước: ưu tiên giọng robot nếu được xác nhận
 
 # Phụ lục B. Bằng chứng kỹ thuật và kết quả kế thừa
 
-**Evaluator:** pinned CPU FP32, common support 1.320.960 frames; loại 2.040 frames padding đuôi. Giữ nguyên preprocessing và model hashes. Scalar bootstrap 10.000, FAD bootstrap 2.000, seed 20261116; CI95% mô tả theo nguồn, không tự là kiểm định chọn method.
+**Evaluator:** pinned CPU FP32, common support 1.320.960 frames; loại 2.040 frames padding đuôi. Giữ nguyên preprocessing và model hashes. Scalar bootstrap 10.000, FAD bootstrap 2.000. Panel dùng seed scalar 20261116 và FAD 20261117; Phase A dùng lần lượt 20261118 và 20261119. CI95% mô tả theo nguồn, không tự là kiểm định chọn method.
 
 **Phase A:** đủ 3.968 timing rows, 62 cấu hình × 64 nguồn. Thời gian giữ cả lazy VAE load, export/load báo riêng. Chưa kết luận speedup nhân quả từ các phiên này. O00 là reference; allocation p00 là J20. Bốn waveform timing-pilot được reuse theo source/parameter/hash, không inference lại. Đã phân tích 11/40 joint; batch O05/J06/J13/J19 đã hoàn tất, đưa tổng lên 32 cấu hình. Batch 16 joint dừng ở kiểm tra parity FAD sau sáu summary; chưa tính batch ERROR là kết quả cuối. O00 đã phân tích đủ 64 nguồn trên CPU; fANOVA pending. [Số và khoảng tin cậy cấu hình gốc](../../outputs/v25/jobs/a-analysis-o00-j34-r1/collected/a-analysis/O00.json).
 
 **OFAT bổ sung:** O15 giảm precision ở cả hai mô-đun: ΔFAD +0,146154 [0,112045; 0,183778], bác bỏ H-A5 theo tolerance FAD 0,002; bốn CI metric còn lại chứa 0. O16 thay prompt: ΔPQ −0,001461 [−0,002874; −0,000146], ΔViSQOL −0,001422 [−0,003040; −0,000026]. Đây là chênh lệch nhỏ, CI95 mô tả/chưa chỉnh multiplicity; H-A4 về prompt vẫn INCONCLUSIVE vì thiếu tai hợp lệ. Không suy thứ hạng importance hoặc chọn cấu hình. [Batch đã kiểm hash](../../outputs/v25/jobs/a-ofat-ofat-next2-r1/collected/a-ofat/result.json).
 
-**Batch tiếp theo:** O17/O18/O20 đã đủ 64 nguồn; tổng 28 cấu hình đã phân tích. H-A7 NOT_CONFIRMED trên 8/8 nguồn: endpoint |20 log10(RMS S / RMS C)|, contrast chuẩn hóa trừ O00, seed floor đúng tập con bằng 0. O20/O21 đều tăng độ lệch, không phải bằng chứng giảm âm lượng có dấu. H-A5 giữ FALSIFIED từ batch trước. [Endpoint và CI đã kiểm](../../outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/hypotheses.json).
+**Chuẩn hóa đầu vào:** H-A7 NOT_CONFIRMED trên 8/8 nguồn: endpoint |20 log10(RMS S / RMS C)|, contrast chuẩn hóa trừ O00, seed floor đúng tập con bằng 0. O20/O21 đều tăng độ lệch, không phải bằng chứng giảm âm lượng có dấu. H-A5 giữ FALSIFIED; batch thiếu cấu hình không xóa verdict đã đo. [Endpoint và CI đã kiểm](../../outputs/v25/jobs/a-ofat-ofat-next4-r1/collected/a-ofat/hypotheses.json).
 
 **Kiểm bytes seed:** 316 WAV đã có được kiểm trên Kaggle; 60 nguồn đủ năm seed và 64 nguồn đủ seed 1–4 đều có bytes fmt/data giống hệt. SHA container khác ở cả 64 nguồn; chunk khác là PEAK, chứa metadata timestamp. Ba fixture RIFF đạt; không inference/chấm metric lại. Bốn O00 pilot ở owner khác ngoài phạm vi đối chiếu năm seed. [Kết quả hash mẫu](../../outputs/v25/jobs/a-analysis-seed-bytes-r1/collected/a-seed-bytes/result.json).
 
