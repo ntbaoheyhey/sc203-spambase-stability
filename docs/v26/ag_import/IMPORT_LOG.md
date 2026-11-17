@@ -80,3 +80,5 @@
 - 2026-11-17T16:21:07.641848+00:00 — AGR22: `docs/v26/ag_import/20261117_v28_k7/AGR22_AUDIO_LATENT_CONSENSUS.md`, SHA256 `6c1385e9823f84caa3f143a98a4bc7aaf73faba1f7954eac26acebb19e8584c7`; nguồn `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR22_AUDIO_LATENT_CONSENSUS.md`; kiểm ba claims theo receipt `outputs/v28/provenance/agr22_import.json`.
 
 - 2026-11-17T16:58:31.756561+00:00 — AGR23: `docs/v26/ag_import/20261117_v28_k7/AGR22_AUDIO_LATENT_CONSENSUS_CORRECTED.md`; SHA256 `f8feecdc2e8b7bc79261f91fbdb3080ef93c832092f50328d68e8a343b68d60c`; nguyên byte; ba claim được kiểm nguồn theo `outputs/v28/provenance/agr23_import_checked.json`.
+
+- 2026-11-17T17:54:05.096215+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR24_GENERALITY_CANDIDATES_CORRECTED.md` → `docs/v26/ag_import/20261117_v28a/AGR24_GENERALITY_CANDIDATES_CORRECTED.md`; nguyên bytes, SHA256 `18a66a0f837984a2943b74c7ed2b7052a1a0de695afd262e543174e2cbb2b631`; ba hàng đều được chọn kiểm, chưa nhận claims.

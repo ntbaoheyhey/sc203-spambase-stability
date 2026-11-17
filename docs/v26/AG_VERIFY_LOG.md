@@ -197,3 +197,14 @@ Ngoài mẫu, V0 inference result thực có 8 source IDs và toàn bộ 14 coll
 
 ## AGR24 — kiểm cả ba hàng ứng viên, v28a
 Đã import nguyên bytes/SHA256 theo `outputs/v28/provenance/agr24_checks.json`. Hai URL không truy cập được bằng GitHub connector; README MSR đã mở không hỗ trợ OLA50%/licence. Không nhận claim nào vào lựa chọn model. AGR25 yêu cầu một vòng sửa duy nhất; không lặp D1–D3.
+
+## AGR25 — đóng sau vòng sửa duy nhất, 17/11 17:55 UTC
+Đã nhập nguyên byte bản corrected, SHA256 `18a66a0f837984a2943b74c7ed2b7052a1a0de695afd262e543174e2cbb2b631`. Bảng có đúng ba hàng; kiểm cả ba, không còn hàng chưa lấy mẫu. Giữ riêng fact được kiểm và phần không có bằng chứng:
+
+| Hàng | Nguồn thực mở | Kết luận |
+|---|---|---|
+| Apollo | GitHub API repo `lucidrains/apollo` trả 404 tại lần kiểm | UNVERIFIED canonical URL/licence/chunking; không suy repo không bao giờ tồn tại. Không nhận hàng này. |
+| AudioSR | [LICENSE](https://github.com/haoheliu/versatile_audio_super_resolution/blob/main/LICENSE), blob `7f2b58612adb4f7ca2a0ec6a75ba0bc715260e29`; [README](https://github.com/haoheliu/versatile_audio_super_resolution/blob/main/README.md), blob `7fd6e788afb044f8bb0242228c1a3ec2aa41edef`, Commandline Usage | PASS licence code MIT; URL corrected có thật. Không có `--chunking` trong usage được mở; claim native flag UNVERIFIED. Không nhận licence weights hoặc T4 feasibility. |
+| MSR | [LICENSE](https://github.com/CPJKU/music-source-restoration/blob/main/LICENSE), blob `955ae3ff1d944ea3d62535468fae9baee7e6d995`; `inference.py` đúng URL được A dẫn trả 404 | PASS licence code MIT. Locator inference.py không kiểm được; không nhận native OLA, weights hoặc T4 feasibility. |
+
+Hai fact licence code được giữ trong phạm vi trên; SELF_CHECK 3/3 không được nhận. Không chọn model, không mở generality trước K WIN. AGR24/25 đóng, không yêu cầu sửa vòng nữa. Hạn chế licence weights/compute còn thiếu không được lấp bằng suy đoán.

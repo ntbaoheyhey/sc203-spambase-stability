@@ -1,20 +1,19 @@
-2026-11-17T17:46:32.199474+00:00 — v28a; HEAD4d51427687 đã push; STOP gốc không có; disk >50 GB.
-Mục tiêu: paper A*/A hoặc Q1/Q2 bằng paired TRAIN evidence; Phase A/C1–C9/M1/M2 DONE; chưa K WIN.
-K6 oracle ưu tiên đầu: aajayagh/sc203-v26-k6-score-oracle-pilot-p3-r1 RUNNING; p0–p2 COMPLETE/hash PASS.
-K5 aggregate COMPLETE đã thu; viết verdict sau K6. K2 aajayagh/sc203-v26-k2-score-pilot-p0-r1 và p1-r1 RUNNING.
-K1+ scale aajayagh/sc203-v26-k1plus-score-scale-p0-p0-r1 và p0-p1-r1 RUNNING; 10 shard giữ khóa.
-V0 p0/p1/p2 COMPLETE đã thu; lquangnhtt/sc203-v28-v0-score-diagnostic-p3-r1 RUNNING; gate không đổi.
-Parity r3 numeric FAIL (PQ S_on whole); r4 audit cuối PREPARED cùng dữ liệu, tolerance0; 16 holds giữ nguyên.
-16 PREPARED K1+/K2/K3 giữ v28a_profile_pending; không hủy/submit lại active refs hoặc nới numeric tolerance.
-Dispatcher duy nhất10177, caffeinate10178; kiểm process+log đang tiến; không khởi tạo dispatcher mới.
-Auto-wake sc203-v28-phi-n-m-i-t-th-c ACTIVE/15 phút, đúng chat; v28a đã trong prompt; không tạo trùng.
-K1+ long-proxy COMPLETE; K7 đóng tới cả long-proxy đã chấm và scale verdict; FAD CI ưu tiên cùng owner.
-M1 receipt đã push; M2 DONE_WITH_GAPS và R2 PDF5 trang có trong commit4fb0a0613c.
-A: AGR25 một vòng sửa AGR24, OUTBOX chưa có trả lời mới; không dùng claim chưa tự kiểm.
-DRIFT Goal: paper bằng cơ chế, source CI, NI/runtime và kết quả âm.
-DRIFT Current: K6 verdict và profile decision v28a; thuộc v28 §5 và v28a.
-DRIFT Action: thu terminal, remedy cùng fixture, aggregate; không đi trước K7.
+2026-11-17T17:54:05.096215+00:00 — v28a; HEAD 0ad29b1636 đã push; STOP hai gốc không có; disk >50 GB.
+Mục tiêu: paper A*/A hoặc Q1/Q2 bằng paired TRAIN; Phase A/C1–C9/M1/M2 DONE; chưa K WIN.
+K6 trước: aajayagh/sc203-v26-k6-score-oracle-pilot-p3-r1 RUNNING; p0/p1/p2 COMPLETE/đã thu.
+K5 aggregate COMPLETE/hash PASS; viết verdict sau K6; chưa chuẩn bị scale.
+K2 aajayagh/sc203-v26-k2-score-pilot-p0-r1 và p1-r1 RUNNING; p2/p3 giữ khóa.
+K1+ aajayagh/sc203-v26-k1plus-score-scale-p0-p0-r1 (GPU) và p0-p1-r1 (CPU) RUNNING.
+V0 lquangnhtt/sc203-v28-v0-score-diagnostic-p3-r1 RUNNING; p0/p1/p2 COMPLETE/đã thu.
+Parity r4 COMPLETE audit, FAIL exact; 15.364 sai khác; receipt decision_parity_r4_verified.json; park sau audit cuối.
+16 package PREPARED giữ v28a_profile_pending; không thêm remedy, nới tolerance hoặc phát hành profile.
+K3 p0-r2 còn mount ERROR ref p0-r1; chưa submit; common đã thu giữ nguyên.
+Dispatcher duy nhất PID10177/caffeinate10178; auto-wake hiện hữu ACTIVE/15 phút đúng chat, có v28a.
+K1+ long-proxy INCONCLUSIVE_FULLSONG_GENERALITY; K7 đóng tới scale verdict; FAD ưu tiên cùng owner.
+M1 receipt đã push; M2 DONE_WITH_GAPS; R2 PDF5 trang ở commit trước.
+A: AGR25 đã đóng vòng sửa, chỉ giữ hai licence code; AGR26 đang yêu cầu prior art audio reference.
+DRIFT Goal: cơ chế + paired CI/NI/runtime; Current: K6 verdict/V0, đóng blocker parity; thuộc v28 §5/v28a.
 NEXT_ACTIONS:
-1. `.qa/v15-remote/bin/python scripts/v26/prepare_pilot_aggregate.py k6` sau p3 COMPLETE/thu/hash PASS.
-2. `.qa/v15-remote/bin/python scripts/v25/job.py status outputs/v25/jobs/v26-k1plus-decision-parity-r4`; audit không mở hold.
-3. `.qa/v15-remote/bin/python scripts/v28/prepare_v0_aggregate.py` sau đủ bốn scorer COMPLETE/thu/hash PASS.
+1. `.qa/v15-remote/bin/python scripts/v26/prepare_pilot_aggregate.py k6` khi p3 COMPLETE/thu/hash PASS, rồi commit để dispatcher nhận.
+2. `cat /Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md` để nhập/kiểm AGR26; giữ khóa profile sau r4 FAIL.
+3. `.qa/v15-remote/bin/python scripts/v28/prepare_v0_aggregate.py` khi đủ bốn scorer đã thu/hash PASS; giữ gate V0.

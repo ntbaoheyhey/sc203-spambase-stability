@@ -127,12 +127,23 @@
     "decision_profile_parity.py": "abffdc6a3a72a581d208e5fd2d8cd5d39299a2292f858f567977f01da849b170"
   },
   "script_sha256": "d53313082fa1af952aa60cfa582ebc6546c376fb107563b076a2bc04477552b7",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-decision-parity-r4/collected/decision-parity/exact-differences.json",
+      "bytes": 4322731,
+      "sha256": "1bcd0876ed676a96563de7a6393ef21ab9b399d1f9359fd04f606b6e1c2de31d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-decision-parity-r4/collected/decision-parity/result.json",
+      "bytes": 13155,
+      "sha256": "2eb555e8595ff91669fdd2084bf16fd8d1274fb84504e10399a285964b142c33"
+    }
+  ],
+  "start_utc": "2026-11-17T17:47:38.373260+00:00",
+  "end_utc": "2026-11-17T17:48:48.239635+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.00011346243222222243,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 4,
@@ -151,5 +162,91 @@
   "platform_rejected_attempts": [
     2
   ],
-  "purpose": "Final exact-comparison audit of the same stored fixture; no tolerance change or metric recomputation"
+  "purpose": "Final exact-comparison audit of the same stored fixture; no tolerance change or metric recomputation",
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "ec67b51f9b9c0e2ac1ea410a5cce28c3c222a640ddd72c2d91298c5d92f703ff"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28.md",
+      "sha256": "b3f4295ee54e7d46174c365c013edd0fe7e26ef47943de587e84a129ac4c16dd"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28a.md",
+      "sha256": "a564db99539ad874843d06c269d7984e6ba7f7e036e4443dcb1a45863709cf22"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v27/LEARNING_v27.md",
+      "sha256": "86c30c343d17632e94fd97a5d008ab682423588470bd6b741819c43d1c7e3162"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/LEARNING_v28.md",
+      "sha256": "d62ad3354a51293534ee7ce843812a012bee39a151f786dd48b7fe2be3a7c3e9"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "60772e2393fe795f720b792cb491229601699dfc97818eb02b9ee354f4c4ffef"
+    }
+  ],
+  "submission_commit": "0ad29b1636a2ae77132d42edc2bbaeffaa12e35c",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T17:47:33.636665+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-scale-p0-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k2-score-pilot-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k2-score-pilot-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p3-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T17:47:38.373241+00:00",
+    "kernel_ref": "aajayagh/sc203-v26-k1plus-decision-parity-r4",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 4,
+      "scoped_refs": 258,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145642604,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T17:48:44.948255+00:00",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v26-k1plus-decision-parity-r4",
+    "bytes": 802,
+    "sha256": "082a64575219931500ad76fe69145d8e77858386224f8b9eccd942770e01d04c",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

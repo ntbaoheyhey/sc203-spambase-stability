@@ -103,3 +103,9 @@ AGR23 đã đóng sau vòng sửa duy nhất: ba claim lấy mẫu không có UR
 ## AGR25 (P2) — sửa AGR24, vòng duy nhất 1/1
 Câu hỏi: trong ba ứng viên đã liệt kê, nguồn canonical nào thực sự xác nhận licence code/weights, chunking và compute đã đo?
 Output: `AGR24_GENERALITY_CANDIDATES_CORRECTED.md`, tối đa 6 claims. Hai URL Apollo/AudioSR cung cấp trả 404 khi kiểm bằng GitHub connector; README MSR blob8de9c8661971bcaeb708dbcf5ac6d536075b9a24 không hỗ trợ claim 50% OLA hoặc Apache2.0. Không dùng số search-result làm citation. Mỗi claim cần URL canonical, revision, file/section thật đã đọc; licence weights tách code; thiếu T4 measurement ghi UNVERIFIED. Không tìm thêm ứng viên, không chạy code, không vào gate generality. Đây là vòng sửa cuối của AGR24; claim vẫn không kiểm được sẽ bị loại.
+
+AGR24/25 đã đóng sau vòng sửa 1/1 ngày 17/11 17:55 UTC. Codex chỉ giữ licence code MIT đã tự mở của AudioSR và MSR; chưa nhận chunking/weights/compute hoặc URL Apollo. Xem AG_VERIFY_LOG; không gửi thêm bản sửa.
+
+## AGR26 (P2) — prior art cho oracle và self-reference của K6
+Câu hỏi duy nhất: paper audio restoration/generation nào đã dùng clean reference làm upper bound rồi thay bằng degraded input hoặc output pass đầu ở inference, và phép so nào thực sự cô lập lợi ích reference?
+Output chính xác: `AGR26_AUDIO_REFERENCE_PRIOR_ART.md`, tối đa 5 claims. Mỗi claim cần URL canonical, version/commit, section hoặc dòng thực mở, các arms và giới hạn phép so; tách training self-conditioning khỏi inference-only self-reference. Đọc `docs/v26/prereg/K6.md` để biết phạm vi, không đổi gate hay suy oracle sẽ qua. Chỉ breadth reading cho related work; không code/compute/listening, không viết repo, không mở thí nghiệm hay tìm thêm K7. Nếu không tìm thấy so sánh phù hợp, ghi truy vấn/phạm vi thật; không lấp bằng paper chỉ trùng từ khóa. Tối đa một vòng sửa.

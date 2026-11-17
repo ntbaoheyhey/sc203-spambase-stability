@@ -9,3 +9,5 @@ Thông điệp: `Tiếp tục v28: đọc docs/v28/REQUEST_v28.md, docs/v27/LEAR
 Receipt lịch sử: `outputs/v28/provenance/resume_v28.json`. Scheduler tương lai chưa được coi là đã chạy.
 
 Bổ sung v28a 2026-11-17T17:16:33.469908+00:00: lịch hiện hữu đã cập nhật prompt đọc thêm `docs/v28/REQUEST_v28a.md`, ưu tiên K6/K5/K2, giữ hold decision và gate K7 mới.
+
+Đối chiếu 2026-11-17T17:56:20.123993+00:00: CODEX_THREAD_ID vẫn là `01a1e9cb-72c0-7210-83fb-9039f0a67028`; lịch `sc203-v28-phi-n-m-i-t-th-c` ACTIVE/15 phút và prompt có v28a; bốn lịch SC203 cũ PAUSED. Đã mở card bằng automation_update(mode=view). Không tạo lịch trùng; phiên này tiếp tục kiểm job ngay trong chat.

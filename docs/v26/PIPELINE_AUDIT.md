@@ -21,3 +21,6 @@ K3 cập nhật kỹ thuật 17/11 16:40 UTC: p0 common support COMPLETE bốn n
 
 ## M1 chốt; W4 chỉ mô tả
 Đã kiểm `outputs/v25/provenance/m1_freeze.json`: frozen=true, DONE_WITH_GAPS, frozen_utc=2026-11-17T16:59:22.404940+00:00, adopted_pairs rỗng. Không dùng E1 như detector robotic đã validated; present=NA không là absent. W4 full metadata-only đã COMPLETE trên tietietie, 192 nguồn và 0 nhóm được xác nhận; hai CSV đã xuất, M2 đóng DONE WITH GAPS; không có inference/scoring mới trên official test, F8 vẫn trống. K/V gates và cohort không đổi.
+
+## v28a — blocker profile decision
+Audit cuối r4 đã COMPLETE nhưng all_pass=false ở tolerance0; 16 scorer PREPARED vẫn giữ khóa. Đây là thất bại tương xứng của thay đổi scorer, không phải bằng chứng K1+/K2/K3 không hiệu quả. Scorer đã submit tiếp tục nguyên trạng, không hủy hoặc chạy lại. K6/V0 dùng thiết kế đang chạy; K7 vẫn đóng. [Bằng chứng audit](../../outputs/v28/provenance/decision_parity_r4_verified.json).

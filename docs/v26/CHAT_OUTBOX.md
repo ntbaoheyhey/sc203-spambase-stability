@@ -1,4 +1,11 @@
-## 18/11 — M2 đóng DONE WITH GAPS
+## 2026-11-17T17:56:20.123993+00:00 — parity đã park, tiếp tục K6/V0
+- Đã kiểm r4: COMPLETE audit, all_pass=false/tolerance0; hai output hashes PASS; 16 profile holds giữ nguyên.
+- Giả định roundoff chưa được chứng minh; không nới gate, không metric rerun hoặc remedy tiếp.
+- Exact refs cũ: K6 p1/p2 và K5 p3 COMPLETE/đã thu; K6 p3/K2 p0 còn RUNNING tại receipt resume_20261117T1754Z.json.
+- K5 aggregate đã được đọc theo handoff; chưa viết verdict trước K6, chưa mở scale.
+- AGR25 đóng vòng sửa; chỉ giữ hai licence code tự kiểm. AGR26 giao breadth prior art K6.
+- Auto-wake đã đúng chat, có v28a; một dispatcher; không submit trùng hoặc hủy job.
+- Nguồn audit: `outputs/v28/provenance/decision_parity_r4_verified.json`; R2 ghi rõ scorer đang bị khóa.
 
 ## 2026-11-17T17:39:51.130353+00:00 — long-proxy đã chấm, K7 vẫn khóa
 - Đã kiểm: 23 outputs/hash PASS; báo cáo `docs/v28/K1PLUS_LONG_PROXY_REPORT.md` lấy số trực tiếp từ Kaggle.
@@ -6,6 +13,8 @@
 - R2 và audit đã cập nhật; clock geometry có prior art upstream PR5, không nhận novelty đó.
 - K6 oracle vẫn ưu tiên verdict đầu; K5 aggregate đã thu, chưa đọc gate.
 - Parity r2 bị Kaggle từ chối mount kernel ERROR; r3 dùng JSON/hash cùng owner, không rerun metric; 16 shard vẫn giữ khóa.
+
+## 18/11 — M2 đóng DONE WITH GAPS
 
 Đã kiểm: W4 COMPLETE/hash PASS; 192 nguồn mô tả, 0 nhóm xác nhận và không mã measured.
 Hai CSV đã xuất: 16.896/2.112 hàng, giữ NA; 0 metric mới, không fit ngưỡng/chọn phương pháp.

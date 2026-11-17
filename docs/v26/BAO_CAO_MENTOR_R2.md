@@ -33,7 +33,7 @@ Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s.
 
 # 3. Bảng audit pipeline
 
-[Bảng audit đầy đủ](PIPELINE_AUDIT.md) giữ cả kết quả âm và thiếu bằng chứng. Hiện có quyết định pilot K1+ và verdict khám phá K4; chưa có WIN ở scale.
+[Bảng audit đầy đủ](PIPELINE_AUDIT.md) giữ cả kết quả âm và thiếu bằng chứng. Hiện có quyết định pilot K1+ và verdict khám phá K4; chưa có WIN ở scale. Profile scorer rút gọn v28a chưa đạt exact parity trên nguồn pilot; các shard chưa gửi vẫn khóa, còn job đã gửi tiếp tục chạy. Đây là blocker kỹ thuật, không phải kết quả âm của phương pháp. [Audit parity](../../outputs/v28/provenance/decision_parity_r4_verified.json).
 
 | Mục | Câu hỏi | Trạng thái đã kiểm |
 |---|---|---|
