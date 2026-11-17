@@ -1,0 +1,46 @@
+{
+  "utc": "2026-11-17T06:26:35.217560+00:00",
+  "cohorts": {
+    "k1plus": {
+      "path": "outputs/v26/cohorts/k1plus_train64.json",
+      "sha256": "9d3f103ecf3c5483a815f728be2b53c802c346d56dacec86cf2c4321991765fb",
+      "n_sources": 64,
+      "pilot": 16,
+      "groups": {
+        "Stereo": 10,
+        "EQ": 11,
+        "Amplitude": 11,
+        "Reverb": 11,
+        "Dynamics": 11,
+        "Combined": 10
+      },
+      "domains": {
+        "vocal": 32,
+        "no_vocal": 32
+      }
+    },
+    "k6": {
+      "path": "outputs/v26/cohorts/k6_train64.json",
+      "sha256": "ac49ee4ae800a778b8d859f8b2d13e06f12915eba35c8fb1981afaca5fbc4033",
+      "n_sources": 64,
+      "pilot": 16,
+      "groups": {
+        "EQ": 11,
+        "Dynamics": 11,
+        "Reverb": 11,
+        "Combined": 10,
+        "Amplitude": 11,
+        "Stereo": 10
+      },
+      "domains": {
+        "vocal": 32,
+        "no_vocal": 32
+      }
+    }
+  },
+  "disjoint": true,
+  "all_input_pins_pass": true,
+  "restoration_scores_read": 0,
+  "metric_calls": 0,
+  "allocator_remedy": "Replace exponential metadata DFS with augmenting-path feasibility; original first-feasible candidate ordering and source ranks unchanged; no cohort existed before remedy"
+}

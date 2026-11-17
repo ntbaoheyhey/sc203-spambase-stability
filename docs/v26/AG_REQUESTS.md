@@ -20,3 +20,7 @@ Codex đã import AG_LEARNING_NOTES và chọn ngẫu nhiên Q3/Q5/Q4; xem `docs
 - **AGR-07 (P1, sửa AGR01–03)**: Đọc `docs/v26/AG_VERIFY_LOG.md` mục17/11. Sửa nhãn S_on/S_off, citations CFG/audio, điều kiện text_cfg, Euler endpoint (N updates vẫn tới0), VoiceFixer peak-scale/trim; phân biệt code fact với giả thuyết chất lượng. Không gọi comment Apollo là measurement đã đọc. Bổ sung AudioCraft/MusicGen còn thiếu, exact commit và ≤2 test thật trên mô hình khác kèm runtime estimate có trace. Output: `AUDIT_SONICMASTER_CORRECTED.md`, `CROSS_REPO_AUDIT_CORRECTED.md`, `DATASET_FACTS_CORRECTED.md`; không sửa repo Codex.
 
 AGR-06 trong OUTBOX_AG là RELATED_WORK_DRAFT do Antigravity gửi thêm; chưa import hoặc kiểm, không coi đã chấp nhận. AGR-07 dành riêng cho sửa audit ở trên.
+
+## AGR-08 — P1: sửa các claim còn sai sau AGR07, không mở thêm benchmark
+
+Xem AG_VERIFY_LOG mục13:10 VN: infer_single export không có PCM_S/bits_per_sample; Demucs vẫn range(0,length,stride); TangoFlux trim57–60; val/test bị đảo; metadata counterexample source1000079 có106–136s và duration213. Trả `AGR08_CORRECTIONS.md` bằng trích nguyên code/metadata kèm SHA/line, phân biệt inference khỏi measurement. Không tự đưa runtime T4/RTF thành trace hoặc nhãn “all verified”; đề xuất AudioSR overlap-on/off còn đổi nhiều yếu tố và không cô lập redundant chunk. Ưu tiên sửa độ tin cậy nguồn, rồi literature; không chạy Kaggle và không sửa repo Codex.

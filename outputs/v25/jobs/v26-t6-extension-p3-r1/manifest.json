@@ -31,12 +31,43 @@
     "test_stems.py": "dfa567451a9230a8a09c53a0ca544e3907a070db0cb57a8137f1b5bb6597791b"
   },
   "script_sha256": "f8221f543a8be71ebd68d7c1d459938be28b8de0646338926def19133c439c43",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
-  "gpu_hours": 0,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-t6-extension-p3-r1/collected/v25-vocals/RUN_REGISTRY.csv",
+      "bytes": 112552,
+      "sha256": "073a67ed4ad8de70d887a2b9f43204c94d957d667a4bc433ab08d1a395cbd4d8"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-t6-extension-p3-r1/collected/v25-vocals/environment.json",
+      "bytes": 707,
+      "sha256": "23d26f5cd237e58145c71d20dbf663fdd66acbbe75f9508d03ed2e6df84044b9"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-t6-extension-p3-r1/collected/v25-vocals/per_source.jsonl",
+      "bytes": 121005,
+      "sha256": "b3f5c05b2763a9212c68c9b39521e4a33b702c39ef520a8aa2a4192e43d05d6c"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-t6-extension-p3-r1/collected/v25-vocals/result.json",
+      "bytes": 374,
+      "sha256": "14f2105176f2a17255b18148eac09454e7060e1aeb5b07f53d1ce7e5469b7c82"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-t6-extension-p3-r1/collected/v25-vocals/unit-tests.log",
+      "bytes": 424,
+      "sha256": "8c5dcf0251343fed5a99093f8bce5e48f8a77246f0452c14aa623e8fef993be7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-t6-extension-p3-r1/collected/v25-vocals/vocal_labels.csv",
+      "bytes": 44832,
+      "sha256": "0ae1b45a8a9d5b6f97dc74fa04e8efdd053041ada90624ed83e714105c73c6c9"
+    }
+  ],
+  "start_utc": "2026-11-17T06:13:18.878124+00:00",
+  "end_utc": "2026-11-17T06:23:43.848742+00:00",
+  "gpu_hours": 0.23772004860555554,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 7200,
   "attempt": 1,
@@ -178,5 +209,79 @@
   "excluded": [],
   "pool_sha256": "861b48a699a58790e964244383217b2e997d78f2b65edc9359e9104f6092afe8",
   "purpose": "Approved C-only frozen T6 domain recruitment; no restoration metrics",
-  "allocation_after_all_four_parts": true
+  "allocation_after_all_four_parts": true,
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "29b779d1737200dc79e03bb820905c5996c3d01b33cf608f986ed9f1f2381ce7"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "b3140c231448831c0f893cac88944e3bac26c04f24145e6ddb1829ef4d74107e"
+    }
+  ],
+  "submission_commit": "7c85f02540100b2f595931f7816195523ebacdd2",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T06:13:13.079998+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v26-t6-extension-p2-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-17T06:13:14.096399+00:00",
+    "used_hours": 10.669737851666667,
+    "reserved_hours": 0.0,
+    "available_hours": 19.330262148333333
+  },
+  "forecast_quota_hours": 2.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T06:13:18.878098+00:00",
+    "kernel_ref": "aajayagh/sc203-v26-t6-extension-p3-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 4,
+      "scoped_refs": 218,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145545898,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T06:23:38.220827+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-17T06:23:38.221085+00:00",
+    "used_hours": 10.880305,
+    "reserved_hours": 0.0,
+    "available_hours": 19.119695
+  },
+  "account_quota_used_delta_hours": 0.21056714833333245,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v26-t6-extension-p3-r1",
+    "bytes": 12950,
+    "sha256": "86e8b340ca21b943eee4cdc65cb111b5df9f664ea3bd5b465654f3484af4fc8f",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

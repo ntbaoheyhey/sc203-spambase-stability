@@ -23,16 +23,38 @@ def source_ids(value):
     return result
 
 def assign(ids,options,quotas):
-    def visit(i,remaining):
-        if i==len(ids):return [] if not any(remaining.values()) else None
-        candidates=sorted(options[ids[i]],key=lambda r:(-remaining[r['stratum']],rank(r['id'])))
+    # Metadata matching only. Preserve the original first-feasible row ordering,
+    # but prove suffix feasibility by augmenting paths instead of exponential DFS.
+    from functools import lru_cache
+    groups=tuple(quotas)
+    allowed=[{r['stratum'] for r in options[s]} for s in ids]
+    @lru_cache(maxsize=None)
+    def feasible(start,counts):
+        slots=[g for g,n in zip(groups,counts) for _ in range(n)]
+        if len(slots)!=len(ids)-start:return False
+        owners={}
+        def augment(i,seen):
+            for slot,g in enumerate(slots):
+                if slot in seen or g not in allowed[i]:continue
+                seen.add(slot)
+                if slot not in owners or augment(owners[slot],seen):
+                    owners[slot]=i
+                    return True
+            return False
+        return all(augment(i,set()) for i in range(start,len(ids)))
+    remaining=dict(quotas);result=[]
+    assert feasible(0,tuple(remaining[g] for g in groups)),'Metadata cannot meet preregistered quotas'
+    for i,sid in enumerate(ids):
+        candidates=sorted(options[sid],key=lambda r:(-remaining[r['stratum']],rank(r['id'])))
         for row in candidates:
             g=row['stratum']
             if remaining[g]==0:continue
-            rest=dict(remaining);rest[g]-=1;tail=visit(i+1,rest)
-            if tail is not None:return [row]+tail
-        return None
-    result=visit(0,quotas);assert result is not None,'Metadata cannot meet preregistered quotas'
+            rest=dict(remaining);rest[g]-=1
+            if feasible(i+1,tuple(rest[k] for k in groups)):
+                result.append(row);remaining=rest
+                break
+        else:raise AssertionError('Feasible metadata assignment lost')
+    assert not any(remaining.values()) and len(result)==len(ids)
     return result
 
 def main():

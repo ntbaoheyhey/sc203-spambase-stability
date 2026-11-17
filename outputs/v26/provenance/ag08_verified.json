@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-17T06:25:08.982677+00:00",
+  "source": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR08_CORRECTIONS.md",
+  "destination": "docs/v26/ag_import/20261117/AGR08_CORRECTIONS.md",
+  "sha256": "db93c0853c76280849f8dfbd14a6bd4fa8d2b4b4c9ae849db12e004a8ce74f84",
+  "random_first_three": [
+    6,
+    1,
+    5
+  ],
+  "claims_checked": [
+    {
+      "claim": 1,
+      "verdict": "PASS_CODE_ONLY",
+      "evidence": "outputs/v25/provenance/upstream/infer_single.py:186-197; subtype omitted; fullsong export:280"
+    },
+    {
+      "claim": 2,
+      "verdict": "FAIL_QUOTATION_AND_OVERCLAIM",
+      "evidence": "outputs/v26/provenance/ag_sources/demucs/demucs/apply.py:258-301; length allocated before overlap-add; out /= sum_weight at299, no cited trim at304 or return out / sum_weight at305. Normalization alone does not prove no clicks."
+    },
+    {
+      "claim": 3,
+      "verdict": "PASS",
+      "evidence": "outputs/v26/provenance/ag_sources/TangoFlux/tangoflux/__init__.py:57-60"
+    },
+    {
+      "claim": 4,
+      "verdict": "PARTIAL_COUNTS_PASS_RECEIPT_HASH_MISATTRIBUTED",
+      "evidence": "outputs/v26/provenance/ag_dataset_claim_check.json; c3fbba90 is input receipt hash, not hash of this derived file."
+    },
+    {
+      "claim": 5,
+      "verdict": "PASS_METADATA_ONLY",
+      "evidence": "ag_dataset_claim_check.json and longform_metadata_audit.json; no audio/test evaluation"
+    },
+    {
+      "claim": 6,
+      "verdict": "HYPOTHESIS_BOUNDARY_ONLY",
+      "evidence": "No Kaggle runtime receipt provided; no generality experiment authorized by these claims alone"
+    }
+  ],
+  "file_verdict": "FAIL_USE_ONLY_INDEPENDENTLY_VERIFIED_CLAIMS"
+}

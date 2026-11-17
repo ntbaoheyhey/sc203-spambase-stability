@@ -29,3 +29,25 @@ Ba file import nguyên byte, SHA trong IMPORT_LOG. Chọn3 claims/file bằng `r
 | AGR02 / AudioSR | `inference.py:76–90,118–139` đúng loop dư khi overlap>0, trim từng chunk, loudness normalize. | PASS giới hạn này; mảng cuối cấp theo số chunks:95, chưa suy trim toàn file. |
 
 Kiểm bổ sung AGR01 Item10: `U/official_model.py:444–446,470–497` thực hiệnN Euler updates với dt=1/N; không đánh giá derivative tại0 không đồng nghĩa không tích phân đến0. Comment sai không chứng minh bug endpoint. Không mở K5 thêm timestep0 từ kết luận này. AGR02 hai phép thử đề xuất vẫn trên SonicMaster, chưa đáp ứng replication mô hình khác; ngân sách0,05GPU-h chưa có trace. Cả ba file có FAIL/giới hạn: chỉ claims tự kiểm mới được sử dụng.
+
+## 17/11/2026 13:10 VN — AGR07, ba bản CORRECTED
+
+Đã import nguyên byte; SHA và lựa chọn ngẫu nhiên trước kiểm trong `outputs/v26/provenance/ag_corrected_import.json`. Cùng seed rule SHA như trên: SonicMaster15/7/6; cross-repo Demucs/AudioCraft/TangoFlux; dataset split_counts/metadata_fields/alt_prompt_training. Mở source ghim trực tiếp; ba nguồn mới đối chiếu Git object và lưu trong `ag_corrected_source_pins.json`. Các nhãn “None / all verified” trong OUTBOX không phải bằng chứng.
+
+| Claim | Bằng chứng độc lập | Verdict |
+|---|---|---|
+| SonicMaster15: explicit PCM_S/16 bit tại186; fullsong FLAC276 | `U/infer_single.py:186` chỉ tạo Path; :192/194/197 gọi soundfile không đặt subtype. Fullsong export ở280, không phải276. | FAIL code quotation/citations. Không suy bit depth hoặc integer wrapping khi chưa kiểm runtime. |
+| SonicMaster7: clean first-third, giữ25%, first chunk None | `U/official_model.py:421–426,524–531`; `infer_single.py:137–150`. | PASS cơ chế. Zero cũng là một điều kiện training; không suy defect chất lượng. |
+| SonicMaster6: carry10s encode mode | `U/infer_single.py:169–170`; `inference_fullsong.py:259–260`. | PASS thao tác carry; số215 là suy từ hop/config, không coi là trace mới. |
+| Demucs: normalized OLA và không có chunk dư | Git e976d93, `demucs/apply.py:257–299`: offsets=range(0,length,stride), out có length gốc, chia sum_weight. | PASS chuẩn hóa/length. FAIL nhãn “No redundant chunk”: range vẫn có start cuối dù chunk trước phủ đủ. Không suy không có artifact từ OLA. |
+| AudioCraft: nối token rồi decode | Git896ec7c, `audiocraft/models/genmodel.py:243–266` đúng while, cắt prompt tokens, torch.cat và decode. | PASS cơ chế/citation; không chứng minh mọi discontinuity biến mất. |
+| TangoFlux: trim theo duration | Git164420f, `tangoflux/__init__.py:57–60` có decode/trim. Phạm vi AG42–56 không chứa trim. | PASS cơ chế tự kiểm; FAIL citation. |
+| Dataset split_counts | Receipt metadata SHA c3fbba90…; kiểm danh tính/count trong `ag_dataset_claim_check.json`: TRAIN164500/23500; val3500/500; test7000/1000. | FAIL: bản sửa đảo val và test. Chỉ metadata, không đánh giá official test. |
+| Dataset metadata_fields: clip_start=0, clip_end=30, duration=30 | Cache `00001.json:1`, SHA a4412180…: source1000079 có start106/end136/duration213. Interval dài30 nhưng offset không phải0; duration không thể mặc định là clip duration. | FAIL. Không suy mọi interval bắt đầu0; kết luận mỗi source chỉ một interval30s vẫn dựa audit trước, không dựa bản AG. |
+| Dataset alt_prompt_training | Source ghim `train_ptload_inference.py:492–500` có guard args.text_cfg; xác suất0,4 alt_text khi guard bật. | PASS. |
+
+Cả ba bản vẫn có FAIL, chỉ dùng claims tự kiểm. Hai paired-test proposals chưa có trace hỗ trợ runtime3,5s/chunk hoặc RTF0,05; Demucs sửa bỏ normalization còn là đối chứng nhân tạo, chưa chứng minh defect thật để chọn làm generality. Chưa launch mô hình khác.
+
+## 17/11/2026 13:25 VN — AGR08 corrections
+
+Copy nguyên byte; receipt `outputs/v26/provenance/ag08_verified.json` chọn ba claim ngẫu nhiên bằng SHA trước khi lưu kết luận; đã đối chiếu thêm cả sáu mục. Export bỏ subtype (Item1) và TangoFlux trim57–60 (Item3) PASS. Counts/counterexample (Items4–5) khớp receipt đã tự kiểm; nhưng SHA c3fbba90 là receipt nguồn, không phải SHA tệp `ag_dataset_claim_check.json`. Demucs (Item2) vẫn FAIL: source thật cấp out theo length tại258, chia `sum_weight` tại299 và return tại301; không có hai dòng trim/return304–305 được trích. Không suy OLA bảo đảm không clicks. Item6 chỉ giới hạn phương pháp, chưa là kết quả runtime. File FAIL; chỉ dùng các code/metadata facts tự kiểm, không dùng nguyên văn hay tuyên bố hết sai.

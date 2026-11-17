@@ -1,0 +1,117 @@
+"""Four native-owner CPU parts for a completed fresh K1+/K6 pilot."""
+import argparse
+import ast
+import base64
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import zlib
+sys.path.insert(0, 'scripts/v25')
+from prepare_t0 import unpack
+from prepare_ear_pair import verified
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('item', choices=['k1plus', 'k6'])
+    args = parser.parse_args()
+    assert not Path('STOP').exists() and not Path('../../STOP').exists()
+    cp = Path('outputs/v26/cohorts') / (args.item+'_train64.json')
+    cohort = json.loads(cp.read_text())
+    phase = 'pilot' if args.item == 'k1plus' else 'oracle-pilot'
+    output_root = 'k1plus-inference' if args.item == 'k1plus' else 'k6-oracle'
+    ip, im, inference = verified(f'v26-{args.item}-inference-{phase}-r1', output_root+'/result.json')
+    sp, sm, stage = verified(f'v26-{args.item}-stage-pilot-r1', 'fresh-stage/result.json')
+    assert inference['n_sources'] == stage['n_sources'] == 16
+    assert inference['cohort_sha256'] == stage['cohort_sha256'] == sha(cp)
+    assert set(inference['source_ids']) == set(cohort['pilot_source_ids'])
+    assert im['account'] == sm['account'] == 'aajayagh'
+    if args.item == 'k6':
+        assert all(r['all_pass'] for r in inference['identity_checks'])
+    fixture, fm, fr = verified('v26-k4-tests-r1', 'k4-tests/result.json')
+    assert fr['all_pass'] and fr['tests'] == 6
+    for name, path in [('k4_contract.py', 'scripts/v26/k4_contract.py'), ('test_k4.py', 'tests/v26/test_k4.py')]:
+        assert sha(path) == fm['source_hashes'][name]
+    generated = {r['item_id']: r for r in inference['rows']}
+    model_arms = ['S_on', 'S_off', 'S_fix'] if args.item == 'k1plus' else ['zero_g1', 'zero_g2', 'oracle_g1', 'oracle_g2']
+    entries = []
+    for row in stage['rows']:
+        assert row['official_split'] == 'train'
+        sid = row['source_id']
+        entry = dict(item_id=row['id'], id=row['id'], source_id=sid, official_split='train',
+                     domain=row['vocal_class'], group=row['stratum'], input_group=row['group'], arms={})
+        for arm in ['C', 'X']:
+            entry['arms'][arm] = dict(path='fresh-stage/'+row[arm+'_file'], sha256=row[arm+'_sha256'],
+                source_id=sid, frames=1323000, source_ref=sm['kernel_ref'])
+        for arm in model_arms:
+            pin = generated[row['id']]['arms'][arm]
+            entry['arms'][arm] = dict(path=output_root+'/'+pin['file'], sha256=pin['sha256'],
+                source_id=sid, frames=1323000, source_ref=im['kernel_ref'])
+        if args.item == 'k1plus':
+            pin = generated[row['id']]['arms']['chunk2']
+            entry['chunk2'] = dict(path=output_root+'/'+pin['file'], sha256=pin['sha256'],
+                                   source_id=sid, frames=441000, source_ref=im['kernel_ref'])
+        entries.append(entry)
+    assert [r['source_id'] for r in entries] == cohort['pilot_source_ids']
+    old = unpack(Path('outputs/v25/jobs/t0-score-r2/run.py'))
+    files = {k: v for k, v in old['files'].items() if k != 't0_score_worker.py'}
+    paths = {'paired_score_worker.py': 'scripts/v26/paired_score_worker.py',
+             'k4_contract.py': 'scripts/v26/k4_contract.py', 'test_k4.py': 'tests/v26/test_k4.py',
+             'segments.py': 'src/v25/toolkit/segments.py', 'align.py': 'src/v25/toolkit/align.py'}
+    files.update({n: Path(p).read_text() for n, p in paths.items()})
+    for n, source in files.items():
+        if n.endswith('.py'):
+            ast.parse(source, filename=n)
+    prereg = Path('docs/v26/prereg') / ('K1plus.md' if args.item == 'k1plus' else 'K6.md')
+    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    for part in range(4):
+        selected = entries[part::4]
+        job = f'v26-{args.item}-score-{phase}-p{part}-r1'
+        ref = 'aajayagh/sc203-' + job
+        folder = Path('outputs/v25/jobs')/job
+        folder.mkdir(exist_ok=False)
+        spec = dict(old['spec'], job=job, account='aajayagh', kernel_ref=ref, code_commit=commit,
+                    part=part, item=args.item, phase=phase, entries=selected,
+                    source_ids=[r['source_id'] for r in selected], cohort_sha256=sha(cp),
+                    arms=['C', 'X']+model_arms,
+                    source_hashes={n: hashlib.sha256(s.encode()).hexdigest() for n, s in files.items()})
+        spec['offline_bootstrap'] = dict(spec['offline_bootstrap'], account='aajayagh')
+        blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files, spec=spec)).encode(), 9)).decode()
+        code = ('import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="' + blob + '"\n'
+                'if __name__=="__main__":\n'
+                '    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n'
+                '    for n,s in b["files"].items():\n'
+                '        p=Path(n);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s)\n'
+                '    sys.path.insert(0,str(Path.cwd()))\n'
+                '    from offline_bootstrap_worker import main as bootstrap\n    bootstrap(b["spec"]["offline_bootstrap"])\n'
+                '    from stage_metric_cache import main as stage\n    stage(b["spec"])\n'
+                '    from paired_score_worker import main\n    main(b["spec"])\n')
+        ast.parse(code)
+        (folder/'run.py').write_text(code)
+        metadata = dict(id=ref, title='SC203 '+job, code_file='run.py', language='python',
+                        kernel_type='script', is_private=True, enable_gpu=False, enable_internet=False,
+                        dataset_sources=['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'],
+                        kernel_sources=[im['kernel_ref'], sm['kernel_ref'],
+                                        'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'])
+        manifest = dict(account='aajayagh', kernel_ref=ref, code_commit=commit,
+                        inputs=[dict(ref=str(p), sha256=sha(p)) for p in [cp, ip, sp, prereg, fixture]],
+                        source_hashes=spec['source_hashes'], script_sha256=sha(folder/'run.py'),
+                        outputs=[], start_utc=None, end_utc=None, gpu_hours=0, cpu_hours=0,
+                        status='PREPARED', failure_cause=None, timeout_s=43200, attempt=1,
+                        created_utc=datetime.now(timezone.utc).isoformat(),
+                        result_path='paired-score/result.json', collect_roots=['paired-score', 'runtime-lock.json'],
+                        source_ids=spec['source_ids'], phase=phase)
+        for name, value in [('kernel-metadata.json', metadata), ('manifest.json', manifest)]:
+            (folder/name).write_text(json.dumps(value, indent=2)+'\n')
+    print(json.dumps(dict(item=args.item, parts=4, sources=16, submitted=False)))
+
+
+if __name__ == '__main__':
+    main()
