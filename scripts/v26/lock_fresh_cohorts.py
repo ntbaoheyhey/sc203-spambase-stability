@@ -1,0 +1,108 @@
+"""Allocate K1+/K6 from frozen Kaggle domain labels, never restoration scores."""
+import csv,hashlib,json,re
+from collections import Counter
+from datetime import datetime,timezone
+from pathlib import Path
+import sys
+sys.path.insert(0,'scripts/v25')
+from prepare_ear_pair import verified
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def rank(s):return hashlib.sha256(('20261117:'+s).encode()).hexdigest()
+
+def source_ids(value):
+    result=set()
+    if isinstance(value,dict):
+        for k,v in value.items():
+            if k in ['source_id','original_id'] and isinstance(v,(str,int)):result.add(str(v))
+            elif k in ['source_ids','excluded_source_ids','eligible_sources','calibration_sources','protected_reserve_sources'] and isinstance(v,list):result.update(str(x) for x in v if isinstance(x,(str,int)))
+            elif k in ['id','item_id'] and isinstance(v,str) and re.fullmatch(r'\d+_deg\d+',v):result.add(v.split('_deg')[0])
+            else:result.update(source_ids(v))
+    elif isinstance(value,list):
+        for v in value:result.update(source_ids(v))
+    return result
+
+def assign(ids,options,quotas):
+    def visit(i,remaining):
+        if i==len(ids):return [] if not any(remaining.values()) else None
+        candidates=sorted(options[ids[i]],key=lambda r:(-remaining[r['stratum']],rank(r['id'])))
+        for row in candidates:
+            g=row['stratum']
+            if remaining[g]==0:continue
+            rest=dict(remaining);rest[g]-=1;tail=visit(i+1,rest)
+            if tail is not None:return [row]+tail
+        return None
+    result=visit(0,quotas);assert result is not None,'Metadata cannot meet preregistered quotas'
+    return result
+
+def main():
+    assert not Path('STOP').exists() and not Path('../../STOP').exists()
+    targets={name:Path('outputs/v26/cohorts')/(name+'_train64.json') for name in ['k1plus','k6']}
+    assert not any(p.exists() for p in targets.values()),'Never overwrite a locked cohort'
+    cp=Path('outputs/v26/cohorts/train_pool_extension.json');frame=json.loads(cp.read_text())
+    excluded=set(frame['excluded_source_ids']);inputs=[dict(ref=str(cp),sha256=sha(cp))]
+    clean={};labels={};allowed_label_jobs={}
+    for i in range(4):
+        sp,sm,sr=verified(f'v26-train-c-p{i}-r1','train-stage/result.json')
+        lp,lm,lr=verified(f'v26-t6-extension-p{i}-r1','v25-vocals/result.json')
+        per=lp.with_name('per_source.jsonl');assert any(o['path']==str(per) and o['sha256']==sha(per) for o in lm['outputs'])
+        assert sr['pool_sha256']==sha(cp) and sr['dataset_revision']==frame['dataset_revision']
+        assert lr['status']=='COMPLETE_VOCAL_LABELS' and lr['n_sources']==sr['n_eligible']
+        eligible={r['source_id']:r for r in sr['rows'] if r['eligible_for_cohort']}
+        current={r['source_id']:r for r in map(json.loads,per.read_text().splitlines())}
+        assert set(current)==set(eligible) and not set(current).intersection(labels)
+        for sid,label in current.items():
+            assert label['split']=='train' and label['clean_sha256']==eligible[sid]['C_sha256']
+            assert label['vocal_class'] in ['vocal','no_vocal','ambiguous']
+            row=eligible[sid];clean[sid]=dict(C_file=row['C_file'],C_sha256=row['C_sha256'],clean_stage_ref=sm['kernel_ref'],clean_stage_sha256=sha(sp),label_ref=lm['kernel_ref'],label_result_sha256=sha(lp))
+        labels.update(current);allowed_label_jobs[lm['kernel_ref'].split('/sc203-')[1]]=current
+        inputs.extend(dict(ref=str(p),sha256=sha(p)) for p in [sp,lp,per])
+    assert set(labels).issubset(frame['source_ids'])
+    # Snapshot already excludes every prior cohort/registry identity. Refresh changes
+    # after recruitment; only exact verified extension stem-analysis rows are exempt.
+    before={r['path']:r['sha256'] for r in frame['input_pins']}
+    for p in sorted(Path('outputs').glob('v2*/cohorts/*.json')):
+        if p==cp:continue
+        h=sha(p)
+        if before.get(str(p))!=h:excluded.update(source_ids(json.loads(p.read_text())))
+        inputs.append(dict(ref=str(p),sha256=h))
+    registries=[Path('outputs/v25/RUN_REGISTRY.csv'),*sorted(Path('outputs/v25/RUN_REGISTRY.parts').glob('*.csv')),*sorted(Path('registry').glob('*.jsonl'))]
+    for p in registries:
+        h=sha(p);inputs.append(dict(ref=str(p),sha256=h))
+        if before.get(str(p))==h:continue
+        with p.open() as f:
+            rows=csv.DictReader(f) if p.suffix=='.csv' else (json.loads(l) for l in f if l.strip())
+            for row in rows:
+                params=json.loads(row['other_params_json']) if row.get('other_params_json') else {}
+                sid=str(params.get('source_id',''));job=row.get('job')
+                if job in allowed_label_jobs:
+                    assert params.get('operation')=='stem_analysis' and sid in allowed_label_jobs[job]
+                    assert params['waveform_sha256']==allowed_label_jobs[job][sid]['clean_sha256']
+                    continue
+                excluded.update(source_ids(row));excluded.update(source_ids(params))
+    available={s for s,l in labels.items() if l['vocal_class'] in ['vocal','no_vocal'] and s not in excluded}
+    counts=Counter(labels[s]['vocal_class'] for s in available)
+    if min(counts.get('vocal',0),counts.get('no_vocal',0))<64:
+        receipt=dict(status='NEEDS_NEXT_APPROVED_512_BATCH',counts=dict(counts),cohorts_written=False,restoration_scores_read=0,pool_sha256=sha(cp))
+        Path('outputs/v26/provenance/cohort_allocation_pending.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt));return
+    options={s:[] for s in available}
+    for row in frame['rows']:
+        sid=row['source_id']
+        if sid in available:options[sid].append(dict(row,**clean[sid],vocal_class=labels[sid]['vocal_class'],stratum='Combined' if '+' in row['group'] else row['group']))
+    quotas16=dict(Amplitude=3,Dynamics=3,EQ=3,Reverb=3,Stereo=2,Combined=2);quotas48={k:8 for k in quotas16}
+    payloads={}
+    for name in ['k1plus','k6']:
+        ranked={d:sorted([s for s in available if labels[s]['vocal_class']==d],key=rank) for d in ['vocal','no_vocal']}
+        pilot=sorted(ranked['vocal'][:8]+ranked['no_vocal'][:8],key=rank)
+        scale=sorted(ranked['vocal'][8:32]+ranked['no_vocal'][8:32],key=rank)
+        ids=pilot+scale;rows=assign(pilot,options,quotas16)+assign(scale,options,quotas48)
+        assert len(ids)==64 and len(set(ids))==64 and Counter(r['vocal_class'] for r in rows)==dict(vocal=32,no_vocal=32)
+        assert not set(ids).intersection(excluded);available.difference_update(ids)
+        note=Path('docs/v26/prereg')/('K1plus.md' if name=='k1plus' else 'K6.md')
+        payloads[name]=dict(status='LOCKED_FRESH_TRAIN_PAIRED_COHORT',item=name,utc=datetime.now(timezone.utc).isoformat(),dataset_revision=frame['dataset_revision'],seed=20261117,source_ids=ids,pilot_source_ids=pilot,rows=rows,selection='SHA256 rank within domain; balanced pilot16 prefix then48; K1+ allocated before disjoint K6',groups=dict(Counter(r['stratum'] for r in rows)),excluded_source_ids=sorted(excluded),input_pins=inputs+[dict(ref=str(note),sha256=sha(note))],sampling_frame_sha256=sha(cp),restoration_scores_read=0,metric_calls=0)
+        if name=='k1plus':payloads[name]['long_proxy_rows']=[dict(row,**clean[sid],vocal_class=labels[sid]['vocal_class']) for sid in pilot for row in sorted([r for r in frame['rows'] if r['source_id']==sid],key=lambda r:rank(r['id']))[:3]]
+    assert not set(payloads['k1plus']['source_ids']).intersection(payloads['k6']['source_ids'])
+    for name,payload in payloads.items():targets[name].write_text(json.dumps(payload,indent=2)+'\n')
+    print(json.dumps({name:dict(path=str(p),sha256=sha(p),sources=64,pilot=16) for name,p in targets.items()}))
+
+if __name__=='__main__':main()

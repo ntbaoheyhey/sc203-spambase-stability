@@ -56,6 +56,13 @@ def main(spec):
                 if aligned and limits is None:
                     write_line(out/'missing.jsonl',dict(source_id=sid,arm=arm,aligned=True,reason='one_or_more_undefined_global_lags'));continue
                 lag=lags[arm] if aligned else 0;lim=limits if aligned else (0,N)
+                # Preserve the reference clock when folding errors modulo the VAE hop.
+                aa,bb,ss=crop(waves[arm],clean,dict(start=0,stop=N),lag,lim)
+                phase=np.arange(ss['reference_start'],ss['reference_stop'])%2048
+                count=np.bincount(phase,minlength=2048)
+                mse=np.mean((aa-bb)**2,axis=1)
+                profile=np.bincount(phase,weights=mse,minlength=2048)/count
+                write_line(out/'phase'/f'{sid}-{arm}.jsonl',dict(source_id=sid,arm=arm,aligned=aligned,support=ss,phase_mse=profile.tolist(),phase_counts=count.tolist(),period_samples=2048))
                 for region in regions:
                     a,b,support=crop(waves[arm],clean,region,lag,lim)
                     identity=dict(source_id=sid,item_id=item['item_id'],domain=item['domain'],group=item['group'],input_group=item['input_group'],arm=arm,aligned=aligned,**region,support=support)

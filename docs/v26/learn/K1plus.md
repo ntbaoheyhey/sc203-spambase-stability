@@ -1,0 +1,11 @@
+# K1+ — học trước replication và long-form
+
+Đọc ngày 17/11/2026; chưa có kết quả K1+ mới. K1 cũ là bằng chứng cơ chế, không phải replication 64 nguồn.
+
+1. `outputs/v25/provenance/upstream/infer_single.py:113–124,163–183`: loop tiếp khi start<T, decoded support ngắn và overlap theo đuôi decoded. `src/v25/engine/core.py:64–111` đã có stop khi phủ đủ và stitch theo input start; tái dùng engine đã được T0/K0 kiểm, không viết wrapper khác cho arm chuẩn.
+2. `docs/v25/K1_SKIPCHUNK.md` và `docs/v25/learn/K1.md`: S_on là single pass; S_off là official loop; S_fix ghép lại chính chunks S_off theo true start. Arm chunk2 riêng tách tác động context khỏi vị trí. Tail20–30s là vùng chính; raw là decision, aligned chỉ sensitivity; 2040 samples ngoài common support phải ghi rõ. Không đảo tên arm theo bản AG.
+3. [Stable Audio Open, Evans et al. 2024](https://arxiv.org/abs/2407.14358): đã mở abstract, xác nhận mô hình mở cho stereo44,1kHz; chưa đọc toàn bài nên không lấy câu trích về hop2048 từ AG làm fact. Hop/length của SonicMaster dựa vào config/trace thực trong K1, không suy từ abstract.
+4. [SciPy bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html), đã đọc theo LEARNING_NOTES: paired source indices, 10000 percentile draws. Gộp biến thể trong source trước bootstrap; pilot16 chỉ quyết định đi tiếp, không gọi WIN từ point estimate.
+5. AGR03 đã tự kiểm metadata: `outputs/v25/provenance/longform_metadata_audit.json` có23500 TRAIN sources, mỗi nguồn đúng một interval30s. Không ghép được60–120s tự nhiên từ revision này. K1+ giữ proxy lặp interval và ghi hạn chế; không coi chỉ số source là bằng chứng các clip liên tiếp. Mã degradation public có paths IR ngoài repo (`ag_sources/SonicMaster/dataset_scripts/degrade_final_chunks.py:49–55`), chưa có dữ liệu/trace để nhận là pipeline tái tạo hoàn chỉnh.
+
+Thực hiện: chờ đủ T6 của frame đã duyệt, khóa64 nguồn mới32/32 với prefix pilot16 cân bằng, đủ6 strata; K6 dùng nguồn riêng. Prereg phải ghi S_on−S_off là hướng improvement, các gates whole-clip, runtime bao gồm model setup tách steady-state; paired cùng prompt/steps/seed/FP32. Long-form so official/fix/corrected loop, loại vùng splice±1s khỏi suy luận cơ chế và luôn báo timeline/raw support. Không tái chạy K1 đã DONE.
