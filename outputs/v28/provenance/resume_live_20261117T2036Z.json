@@ -1,0 +1,141 @@
+{
+  "observed_utc": "2026-11-17T20:37:50.834918+00:00",
+  "authorization": "Current user cancels historical stops and resumes v28/v28a; pasted handoff explicitly marked context only",
+  "head": "c722f8d24f844d11039c389ec824bd633f91aa50",
+  "branch": "research-v5-panel",
+  "root_stop_exists": false,
+  "worktree_stop_exists": false,
+  "free_bytes": 216578056192,
+  "legacy_hashes_pass": true,
+  "request_sha256": {
+    "docs/v28/REQUEST_v28.md": "b3f4295ee54e7d46174c365c013edd0fe7e26ef47943de587e84a129ac4c16dd",
+    "docs/v28/REQUEST_v28a.md": "a564db99539ad874843d06c269d7984e6ba7f7e036e4443dcb1a45863709cf22"
+  },
+  "dispatcher": [
+    "10177     1 03:23:58 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v25/dispatch_mentor_cpu.py --watch --max-hours 72"
+  ],
+  "automations": [
+    {
+      "id": "sc203-v28-phi-n-m-i-t-th-c",
+      "name": "SC203 v28 phiên mới tự thức",
+      "kind": "heartbeat",
+      "status": "ACTIVE",
+      "target_thread_id": "01a1e9cb-72c0-7210-83fb-9039f0a67028",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15",
+      "created_at": 1794926675872,
+      "updated_at": 1794943997496
+    },
+    {
+      "id": "sc203-v27-t-th-c",
+      "name": "SC203 v27 tự thức",
+      "kind": "heartbeat",
+      "status": "PAUSED",
+      "target_thread_id": "01a1e975-edce-77e3-b34e-71a4f47a6ba7",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15",
+      "created_at": 1794918292650,
+      "updated_at": 1794926659810
+    },
+    {
+      "id": "sc203-msr-l-u-handoff-m-i-30-ph-t",
+      "name": "SC203 MSR — lưu handoff mỗi 30 phút",
+      "kind": "heartbeat",
+      "status": "PAUSED",
+      "target_thread_id": "01a1957a-bab9-7ce2-a92b-0dfd06c34498",
+      "rrule": "FREQ=MINUTELY;INTERVAL=30",
+      "created_at": 1793580501958,
+      "updated_at": 1793596952005
+    },
+    {
+      "id": "sc203-v5-nh-c-ti-p-t-c-m-i-gi",
+      "name": "SC203 v5 — khôi phục công việc mỗi giờ",
+      "kind": "heartbeat",
+      "status": "PAUSED",
+      "target_thread_id": "01a1aec2-d280-7af0-b6a1-3c526bf6fa4d",
+      "rrule": "FREQ=HOURLY;INTERVAL=1",
+      "created_at": 1793936240849,
+      "updated_at": 1794008556094
+    },
+    {
+      "id": "sc203-kaggle-ch-y-v-theo-d-i-th-nghi-m",
+      "name": "SC203 Kaggle — chạy và theo dõi thí nghiệm",
+      "kind": "heartbeat",
+      "status": "PAUSED",
+      "target_thread_id": "01a1a229-d2a2-7621-a511-15266ab43f8c",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15",
+      "created_at": 1793780474015,
+      "updated_at": 1793889140564
+    }
+  ],
+  "automation_viewed_with_app_tool": true,
+  "automation_created": false,
+  "automation_v28a_prompt_verified": true,
+  "live_refs": {
+    "observed_utc": "2026-11-17T20:33:48.932553+00:00",
+    "read_only": true,
+    "no_submissions": true,
+    "refs": [
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p1-r1",
+        "status": "COMPLETE",
+        "local_status": "COMPLETE",
+        "collected": true,
+        "error_type": null
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p2-r1",
+        "status": "COMPLETE",
+        "local_status": "COMPLETE",
+        "collected": true,
+        "error_type": null
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p3-r1",
+        "status": "COMPLETE",
+        "local_status": "COMPLETE",
+        "collected": true,
+        "error_type": null
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v26-k5-score-pilot-p3-r1",
+        "status": "COMPLETE",
+        "local_status": "COMPLETE",
+        "collected": true,
+        "error_type": null
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-scale-p0-p0-r1",
+        "status": "COMPLETE",
+        "local_status": "COMPLETE",
+        "collected": true,
+        "error_type": null
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k2-score-pilot-p0-r1",
+        "status": "RUNNING",
+        "local_status": "RUNNING",
+        "collected": false,
+        "error_type": null
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k2-score-pilot-p1-r1",
+        "status": "RUNNING",
+        "local_status": "RUNNING",
+        "collected": false,
+        "error_type": null
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-scale-p0-p1-r1",
+        "status": "RUNNING",
+        "local_status": "RUNNING",
+        "collected": false,
+        "error_type": null
+      }
+    ]
+  },
+  "antigravity_outbox_sha256": "7ac08cea99e1dbb1e81afd460c91470471ca3124944c021e7c5ea75992b62d5b",
+  "antigravity_new_deliveries": false,
+  "no_submissions": true,
+  "no_cancellations": true,
+  "no_evidence_deleted": true,
+  "scientific_compute_on_mac": false
+}

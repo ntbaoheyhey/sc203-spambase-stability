@@ -1,3 +1,10 @@
+## 2026-11-17T20:38:50.458907+00:00 — K1+ thu shard scale đầu tiên
+Đã kiểm: p0-p0 COMPLETE, 73 output hashes PASS; bốn nguồn đúng cohort, đủ 120 cells vùng quyết định và 40 embedding whole cells.
+Registry nhập 20 hàng; nguồn `outputs/v28/provenance/k1plus_scale_p0_p0_verified.json`. Chưa đủ scale verdict/FAD CI. R2/PDF 4 trang chính + 1 phụ lục đã kiểm; receipt `r2_k1partial_build_verified.json`.
+K6/K5 exact refs v28a đều COMPLETE; K6 KILL và K5 SCALE_TO_64 đã viết, không chạy lại.
+Ba scorer CPU còn RUNNING do dispatcher duy nhất quản lý; giữ parity/K3/K7/F8 gates.
+Lịch v28 hiện hữu ACTIVE đúng chat, v28a đã có trong prompt; cập nhật bỏ việc thu lại p0-p0, không tạo trùng.
+
 ## 2026-11-17T18:55:02.358984+00:00 — K5 inference đủ cohort; R2 bỏ bước đã đóng
 Đã kiểm: K5 inference đủ 64 nguồn, U10/R10 cho 48 nguồn bổ sung; hashes và identity PASS; 102 registry rows scale đã nhập.
 Nguồn: `outputs/v28/provenance/k5_inference64_verified.json`; không có metric scale hoặc WIN mới.
