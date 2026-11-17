@@ -1,4 +1,12 @@
 ## 18/11 — M2 đóng DONE WITH GAPS
+
+## 2026-11-17T17:39:51.130353+00:00 — long-proxy đã chấm, K7 vẫn khóa
+- Đã kiểm: 23 outputs/hash PASS; báo cáo `docs/v28/K1PLUS_LONG_PROXY_REPORT.md` lấy số trực tiếp từ Kaggle.
+- Kết quả diagnostics: INCONCLUSIVE_FULLSONG_GENERALITY; proxy lặp đoạn, không phải nhạc liên tục thật.
+- R2 và audit đã cập nhật; clock geometry có prior art upstream PR5, không nhận novelty đó.
+- K6 oracle vẫn ưu tiên verdict đầu; K5 aggregate đã thu, chưa đọc gate.
+- Parity r2 bị Kaggle từ chối mount kernel ERROR; r3 dùng JSON/hash cùng owner, không rerun metric; 16 shard vẫn giữ khóa.
+
 Đã kiểm: W4 COMPLETE/hash PASS; 192 nguồn mô tả, 0 nhóm xác nhận và không mã measured.
 Hai CSV đã xuất: 16.896/2.112 hàng, giữ NA; 0 metric mới, không fit ngưỡng/chọn phương pháp.
 R2 và TAXONOMY đã cập nhật; freeze M1 bất biến đã push.

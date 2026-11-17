@@ -5,3 +5,5 @@
 - K4 validity: SSIM2048samples không đủ7 time bins, ViSQOL<3s NA; CLAP/PQ có preprocessing10s. Học/prereg sẽ ghi native/context/NA riêng, không sửa scorer để tạo điểm giả.
 
 - 17/11 15:28 VN — RESOLVED importance packaging: verified() chỉ đọc JSON đơn, đã thay bằng pin/hash rõ cho per_item.jsonl; bỏ codec-controls khỏi timing scan bằng config_ids disjoint với40 joint. Hai lỗi metadata cục bộ trước package, chưa submit/compute nên không phải Kaggle attempts. Full40 factory đã PASS coverage2.560 identities, summary40/40 và timing64/config; không thay statistics/fixture đã PASS.
+
+- 2026-11-17T17:46:32.199474+00:00 — v28a decision profile: r1/r3 exact parity FAIL, r2 platform từ chối ERROR-kernel mount. R4 audit cuối chỉ đọc lại JSON trên Kaggle, tolerance0;16 PREPARED giữ khóa. K6/V0 đang chạy là nhánh tiếp tục, K5 aggregate đã thu theo thứ tự K6 trước. K3 p0-r2 cũng tham chiếu ERROR-kernel p0-r1 cho common đã DONE; đây là cùng pattern mount bị từ chối, chưa submit K3-r2 nên chưa gọi là lỗi launch đã xảy ra. Không hủy/recompute common hoặc tự mở hold.

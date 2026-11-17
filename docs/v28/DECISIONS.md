@@ -58,3 +58,6 @@ Rà byte đã thấy pilot cũ thiếu nhãn metadata support_id, trong khi các
 
 ## 2026-11-17T17:37:19.941245+00:00 — Kaggle từ chối mount kernel ERROR
 Manifest r2 có SUBMISSION_REJECTED, invalid_kernels chỉ ref r1; không có run parity thứ hai. Remedy tiếp theo dùng bản JSON đã thu/hash của chính nguồn1430325 trong source bundle hiện hữu trên cùng aajayagh, đối chiếu result/files SHA trên Kaggle trước so exact. Không dataset mới, không thay sharing, không chạy lại audio/model/metric và không dùng helper embedding transport/FAD. R3 vẫn cùng fixture một nguồn; gate của16 package còn khóa tới PASS thật. Giữ nguyên r1/r2 và bằng chứng lỗi.
+
+## 2026-11-17T17:46:32.199474+00:00 — exact parity chưa đạt, audit cuối cùng cùng dữ liệu
+Đã đọc r3 log: FAIL tại rows/S_on/raw/whole. Hai hàng gốc cho PQ lịch sử7.865871429443359 và decision7.865871906280518; các giá trị khác trong hàng đã mở trùng nhau. Đây chưa chứng minh chỉ roundoff trên toàn fixture. Giữ tolerance0 và16 holds; không đổi metric, số hoặc gate để lấy PASS. R4 chỉ xuất đầy đủ sai khác từ cùng17 file đã hash, không rerun model/metric và không tự mở profile. Đây là execution thứ3 của cùng fixture; r2 bị platform từ chối trước run, đã ghi riêng. Sau audit này park exact-parity failure nếu còn; tiếp K6/K5/V0, không thêm remedy vòng lặp.

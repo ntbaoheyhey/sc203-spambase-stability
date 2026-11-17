@@ -9,6 +9,24 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def differences(expected, observed, path=''):
+    if expected == observed:
+        return []
+    if isinstance(expected, dict) and isinstance(observed, dict):
+        rows=[]
+        for key in sorted(set(expected)|set(observed)):
+            if key not in expected or key not in observed:
+                rows.append(dict(field=path+'/'+key,expected=expected.get(key),observed=observed.get(key),kind='metadata'))
+            else:rows.extend(differences(expected[key],observed[key],path+'/'+key))
+        return rows
+    if isinstance(expected,list) and isinstance(observed,list) and len(expected)==len(observed):
+        return [row for i,(a,b) in enumerate(zip(expected,observed)) for row in differences(a,b,path+'/'+str(i))]
+    row=dict(field=path,expected=expected,observed=observed,kind='non_numeric')
+    if isinstance(expected,(float,int)) and isinstance(observed,(float,int)) and not isinstance(expected,bool):
+        row.update(kind='numeric',absolute_difference=abs(expected-observed))
+    return [row]
+
+
 def main(spec):
     assert Path('/kaggle/input').exists()
     assert spec['decision_parity'] and spec['scoring_profile'] == 'decision'
@@ -58,6 +76,7 @@ def main(spec):
     assert actual['scoring_profile'] == 'decision'
     sid = spec['source_ids'][0]
     comparisons = []
+    mismatches = []
     for directory in ['rows', 'embeddings']:
         for arm in spec['arms']:
             name = sid+'-'+arm+'.jsonl'
@@ -73,14 +92,19 @@ def main(spec):
                 # Historical pilot predates the explicit common-support label.
                 # Every scalar, embedding and numeric support field still matches exactly.
                 if 'support_id' not in expected[key]:assert row.pop('support_id') == 'common'
-                assert row == expected[key], (directory, arm, key)
+                exact=row == expected[key]
+                if spec.get('parity_audit_only'):
+                    mismatches.extend(dict(directory=directory,arm=arm,aligned=key[0],region=key[1],**d)
+                                      for d in differences(expected[key],row))
+                else:assert exact, (directory, arm, key)
                 comparisons.append(dict(directory=directory, arm=arm, aligned=key[0],
-                                        region=key[1], exact_match=True))
+                                        region=key[1], exact_match=exact))
     assert not (actual_root/'phase').exists()
     assert json.loads((actual_root/'windows.json').read_text()) == [
         r for r in json.loads((base/'windows.json').read_text())
         if r['region'] in ['head', 'tail', 'whole']]
-    result = dict(status='COMPLETE_DECISION_PROFILE_PARITY', all_pass=True, tests=1,
+    result = dict(status='COMPLETE_DECISION_PROFILE_PARITY_AUDIT' if spec.get('parity_audit_only') else 'COMPLETE_DECISION_PROFILE_PARITY',
+                  all_pass=not mismatches, tests=1,
                   source_ids=spec['source_ids'], cohort_sha256=spec['cohort_sha256'],
                   historical_ref=pin['kernel_ref'], historical_result_sha256=pin['result_sha256'],
                   evaluator_binding=actual['evaluator_binding'],
@@ -89,5 +113,16 @@ def main(spec):
                   reused_score=spec.get('parity_scored'),metric_recomputed=not bool(spec.get('parity_scored')),
                   wall_s=time.perf_counter()-started, gpu_h=0,
                   fresh_test_accessed=False, new_inference_calls=0)
+    if spec.get('parity_audit_only'):
+        grouped={}
+        for row in mismatches:
+            key=row['directory']+':'+row['field'].split('/')[1]
+            group=grouped.setdefault(key,dict(count=0,max_absolute_difference=0))
+            group['count']+=1
+            if row['kind']=='numeric':group['max_absolute_difference']=max(group['max_absolute_difference'],row['absolute_difference'])
+        result.update(audit_only=True,mismatch_count=len(mismatches),mismatch_summary=grouped,
+                      decision_profile_release_allowed=False,metric_recomputed=False)
     out = Path('decision-parity'); out.mkdir()
+    if spec.get('parity_audit_only'):
+        (out/'exact-differences.json').write_text(json.dumps(mismatches,indent=2,allow_nan=False)+'\n')
     (out/'result.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')

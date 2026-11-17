@@ -17,7 +17,7 @@ Hướng nghiên cứu hiện tại là tìm sai khác giữa pipeline suy luậ
 
 **Đã kiểm:** pipeline chính thức tiếp tục chia chunk khi chunk đầu đã phủ đủ clip 30 s. Chunk thứ hai chỉ có 10 s dữ liệu thật và 20 s zero padding. Trong phép thử TRAIN 12 nguồn trước đây, chênh lệch official loop trừ single pass ở vùng đuôi là PQ−0,2931, CI95[−0,4689;−0,1402], và ViSQOL−0,1660, CI95[−0,2269;−0,1127]. Đây là kết quả kế thừa, không phải replication v26 và không phải cải thiện mới trên baseline nghiên cứu vốn đã dùng single pass. [Bằng chứng K1](../v25/K1_SKIPCHUNK.md).
 
-**Đã kiểm mới:** pilot K1+ trên 16 nguồn mới lặp lại lợi ích ở đuôi và qua gate tiếp tục lên 64 nguồn; chưa là WIN xác nhận. Inference của toàn bộ 64 nguồn đã hoàn tất và kiểm hash; scoring ở scale chưa đủ. K4 hoàn tất phép đo khám phá archived TRAIN16. **Đang kiểm:** chất lượng ở scale, long proxy, pooled audio reference và clamp/decode/timestep. V0 đã hoàn tất inference diagnostic trên 8 nguồn TRAIN vocal để kiểm đề nghị tách giọng hát của thầy Triết; chưa có verdict chất lượng. Các mục chưa có metric giữ trạng thái chưa kết luận.
+**Đã kiểm mới:** pilot K1+ trên 16 nguồn mới lặp lại lợi ích ở đuôi và qua gate tiếp tục lên 64 nguồn; chưa là WIN xác nhận. Inference của toàn bộ 64 nguồn đã hoàn tất và kiểm hash; scoring ở scale chưa đủ. K4 hoàn tất phép đo khám phá archived TRAIN16. Long-proxy đã chấm xong trong phạm vi chẩn đoán hình học. **Đang kiểm:** chất lượng ở scale, pooled audio reference và clamp/decode/timestep. V0 đã hoàn tất inference diagnostic trên 8 nguồn TRAIN vocal để kiểm đề nghị tách giọng hát của thầy Triết; chưa có verdict chất lượng. Các mục chưa có metric giữ trạng thái chưa kết luận.
 
 # 2. SkipChunk ở quy mô lớn và long-form
 
@@ -29,7 +29,7 @@ Pilot16, single pass trừ official loop ở tail: raw ΔPQ +0,2662, CI95 [0,181
 
 Runtime pipeline pilot giảm 5,2469 s/source, CI95 [4,1707; 6,0185]; relative delta −45,58% [−51,95%; −36,26%]. S_on trung bình 6,1485 s/source, S_off 11,3953; model setup tách riêng, first-call warmup vẫn được giữ. True-start restitch của cùng chunks cũng tăng raw tail PQ +0,2394 [0,1586; 0,3220] và ViSQOL +0,1618 [0,1086; 0,2147], nhưng là contrast cơ chế, không chọn lại fix sau dữ liệu.
 
-Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s. Vì vậy các đoạn sẵn có không ghép thành 60–120 s nhạc liên tục thật. Proxy cũ lặp cùng interval qua ba degradation; lag span xấp xỉ 8160 samples qua bốn seams phù hợp dự đoán hình học, nhưng không chứng minh cải thiện trên full-song tự nhiên. R2 sẽ giữ giới hạn này và tách clock drift của wrapper khỏi thay đổi nội dung mô hình. [Audit metadata](../../outputs/v25/provenance/longform_metadata_audit.json).
+Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s. Vì vậy các đoạn sẵn có không ghép thành 60–120 s nhạc liên tục thật. Proxy mới 16 nguồn đã chấm: lag span S_off−S_fix theo xcorr là 8160.0625 samples, CI95 [8159.6250; 8160.4375]; GCC-PHAT cho 8.160 samples. Hai estimator khác nhau ở contrast S_corrected−S_fix, nên giữ cả hai. Đây là hình học trên đoạn lặp, không phải quality full-song tự nhiên; worker ghi INCONCLUSIVE_FULLSONG_GENERALITY. K7 tiếp tục khóa tới verdict scale K1+. [Báo cáo proxy](../v28/K1PLUS_LONG_PROXY_REPORT.md). [Audit metadata](../../outputs/v25/provenance/longform_metadata_audit.json).
 
 # 3. Bảng audit pipeline
 
@@ -38,10 +38,10 @@ Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s.
 | Mục | Câu hỏi | Trạng thái đã kiểm |
 |---|---|---|
 | Microscope vị trí | Lỗi tập trung ở biên clip hoặc chu kỳ2048 samples? | Archived TRAIN16 aggregate COMPLETE; INCONCLUSIVE khám phá; heatmaps và CI đã có |
-| SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Pilot16 qua gate SCALE_TO_64; inference đủ 64 nguồn, hash PASS; chưa scale verdict. Proxy16 inference COMPLETE, chưa scored |
+| SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Pilot16 qua gate SCALE_TO_64; inference đủ 64 nguồn, hash PASS; chưa scale verdict. Proxy16 diagnostics COMPLETE; không chứng minh full-song tự nhiên |
 | Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle pilot 16/64 arms COMPLETE, 87 hashes và hai identity checks PASS; gate fixtures 8/8 PASS; đang chấm, chưa input/self-ref |
 | Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | Cohorts riêng 64 đã khóa; fixtures 7/7 PASS; K2/K3 inference COMPLETE 16; identity PASS, K3 shape 646 PASS; chưa verdict |
-| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 pilot16 inference COMPLETE, 72 hashes PASS, uniform identity trên hai GPU maxdiff0; scoring chưa đủ bốn parts. K7 fixtures PASS; còn chờ long-proxy diagnostics K1+ theo prereg |
+| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 pilot16 inference COMPLETE, 72 hashes PASS, uniform identity trên hai GPU maxdiff0; aggregate đã thu; verdict viết sau K6 theo v28a. K7 fixtures PASS; đóng tới verdict scale K1+ |
 
 K4 whole raw S−Cv: ViSQOL −0,1426 [−0,2366; −0,0595], PQ −0,0367 [−0,1022; 0,0152]. Contrast phase2048 định trước, boundary64−middle64 của MSE(S−Cv), là −0,000469 [−0,001981; 0,000618] raw và +0,000178 [−0,000508; 0,000735] aligned. Cả hai CI phase cắt 0; chưa có bằng chứng xác nhận cơ chế tuần hoàn này. Có 1.086 candidate rows pointwise trong 13.940 interaction rows, không phải 1.086 phát hiện độc lập. [K4 report và heatmaps](../v27/K4_POSITION_REPORT.md). Aggregate 227,326 s CPU, không inference mới.
 
@@ -93,4 +93,4 @@ Gate V0 chỉ screen bằng raw whole points: clean pseudo-vocal cần headroom 
 
 # Phụ lục B. Phần còn thiếu trước giao R2
 
-K1+ scoring/analysis 64 nguồn và proxy; K6 oracle rồi deployable arms nếu có headroom; K2/K3/K5 verdict; K7 chỉ sau long-proxy và verdict scale K1+; V0 verdict rồi pilot chỉ khi GO; quyết định K, V hay K+V với giới hạn novelty và venue; PDF kiểm giới hạn 8 trang chính/14 tổng. K4 và Phase A đã hoàn tất trong phạm vi đã khóa. Bản R2 hiện tại được cập nhật từ kết quả đã thu, chưa phải dấu hoàn thành toàn bộ chương trình nghiên cứu.
+K1+ scoring/analysis 64 nguồn; proxy đã đóng phần chẩn đoán; K6 oracle rồi deployable arms nếu có headroom; K2/K3/K5 verdict; K7 chỉ sau long-proxy và verdict scale K1+; V0 verdict rồi pilot chỉ khi GO; quyết định K, V hay K+V với giới hạn novelty và venue; PDF kiểm giới hạn 8 trang chính/14 tổng. K4 và Phase A đã hoàn tất trong phạm vi đã khóa. Bản R2 hiện tại được cập nhật từ kết quả đã thu, chưa phải dấu hoàn thành toàn bộ chương trình nghiên cứu.

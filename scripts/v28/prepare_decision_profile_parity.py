@@ -22,9 +22,15 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--reuse-scored-job')
     parser.add_argument('--embed-collected-score', action='store_true')
-    parser.add_argument('--attempt',type=int,choices=[1,2,3],default=1)
+    parser.add_argument('--audit-only', action='store_true')
+    parser.add_argument('--attempt',type=int,choices=[1,2,3,4],default=1)
     args=parser.parse_args()
     assert not args.embed_collected_score or args.reuse_scored_job
+    if args.attempt==4:
+        assert args.audit_only and args.embed_collected_score
+        rejected=json.loads(Path('outputs/v25/jobs/v26-k1plus-decision-parity-r2/manifest.json').read_text())
+        assert rejected['status']=='SUBMISSION_REJECTED'
+        assert all(json.loads(Path(f'outputs/v25/jobs/v26-k1plus-decision-parity-r{i}/manifest.json').read_text())['status']=='ERROR' for i in [1,3])
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     name = 'v26-k1plus-score-pilot-p0-r1'
     prior = Path('outputs/v25/jobs')/name
@@ -48,6 +54,7 @@ def main():
                 parity_baseline=dict(kernel_ref=m['kernel_ref'], result_sha256=sha(p),
                                      source_hashes=m['source_hashes']),
                 source_hashes={n: hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})
+    spec['parity_audit_only']=args.audit_only
     reuse_path=None;reuse_ref=None
     if args.reuse_scored_job:
         assert args.attempt>1
@@ -89,6 +96,8 @@ def main():
         'from paired_score_worker import main', 'from decision_profile_parity import main')
     if reuse_path:
         code=code.replace('    from stage_metric_cache import main as stage\n    stage(b["spec"])\n','')
+        if args.audit_only:
+            code=code.replace('    from offline_bootstrap_worker import main as bootstrap\n    bootstrap(b["spec"]["offline_bootstrap"])\n','')
     ast.parse(code)
     assert len(code.encode()) < 1_000_000
     metadata = json.loads((prior/'kernel-metadata.json').read_text())
@@ -112,6 +121,9 @@ def main():
                     result_path='decision-parity/result.json',
                     collect_roots=['decision-parity','paired-score','runtime-lock.json'],
                     source_ids=spec['source_ids'],phase='v28a_single_source_parity')
+    if args.attempt==4:
+        manifest.update(logical_execution_attempt=3,platform_rejected_attempts=[2],
+                        purpose='Final exact-comparison audit of the same stored fixture; no tolerance change or metric recomputation')
     folder = Path('outputs/v25/jobs')/job; folder.mkdir(exist_ok=False)
     (folder/'run.py').write_text(code)
     for n,value in [('manifest.json',manifest),('kernel-metadata.json',metadata)]:
