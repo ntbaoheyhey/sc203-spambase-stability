@@ -1,4 +1,4 @@
-2026-11-17 15:31:51 VN — HEAD dd5c83ac46bd0f20d3c8cc001dee012ba0d1c476
+2026-11-17 15:32:47 VN — HEAD d5c41094dfb7eec6fb0e426803b04090b5967b97
 Mục tiêu: cải thiện SonicMaster bằng audit inference TRAIN/paired arms/source CI, tiến tới bài báo.
 Milestone: Phase A40/40 summaries; importance full40 version1 SUBMITTED private trêncementtttt.
 K hiện tại: K4/K1+/K6 score; batch2 T6 đủ510 labels; K5 cohort64 đã khóa32/32, pilot16 cân bằng8/8.
@@ -14,6 +14,6 @@ K5 cohortSHA3ab53eb5…; K7 fixtures8/8 PASS/code chưa chạy; không mở coho
 AG11 import nguyên byte, mẫu3 đã kiểm; AYS venueFAIL nên chỉ dùng claims tự kiểm. M1 sau17/11 23:59 VN.
 An toàn: STOP absent; disk235GB+; legacy5 SHA PASS; F8 trống; Mac chỉ metadata/code/render.
 NEXT_ACTIONS:
-1. Commit cohortK5; prepare_fresh_stage.py k5; commit package để dispatcher gửi đúng ref một lần.
+1. K5 stage PREPARED: lquangnhtt/sc203-v26-k5-stage-pilot-r1; commit package để dispatcher gửi đúng ref một lần.
 2. StageK5 COMPLETE/hash mới prepare_schedule_inference.py; commit rồi quota/exact-ref submit/identity hai GPU.
 3. Aggregate K4/K1+/K6 khi đủ16 scores; collect importance; hoàn thiện scorerK7 theo prereg.
