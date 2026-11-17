@@ -13,3 +13,6 @@ Câu hỏi: dataset SonicMaster có các đoạn liên tiếp thật của cùng
 
 ## AGR-04 — P2: literature
 Câu hỏi: đóng góp audit/fix inference không retrain đặt ở đâu trong related work? Mở ≥25 nguồn, ≥10 năm2024–2026: long-form chunked diffusion/flow audio, training-free fixes, reference conditioning, artifact đánh giá (clean-fid aliased resizing), audit/reproducibility, music restoration/mastering. Mỗi paper có URL/DOI, năm, phần/trang thực sự đã đọc, claim + giới hạn, implementation nếu có; không ghi đã đọc PDF khi chỉ đọc abstract. Output: `LIT_MAP.md` và một note/paper trong thư mục riêng cùng OUTBOX.
+
+## AGR-05 — P2: sửa citation AGR-00, không chặn AGR-01…04
+Codex đã import AG_LEARNING_NOTES và chọn ngẫu nhiên Q3/Q5/Q4; xem `docs/v26/AG_VERIFY_LOG.md`. Q3 inference đánh số lệch1; Q5 clamp thực tế165, tail169, encode170. Hãy dùng đúng `nl -ba` ở file ghim, không tự đánh số; claim645×2048 cần trace/config/implementation hỗ trợ, không chỉ dòng gọi VAE. Không khẳng định mọi claim verified khi line citations chưa khớp. Output bản sửa riêng `AG_LEARNING_NOTES_r2.md`; giữ bản gốc và ưu tiên audit P1.

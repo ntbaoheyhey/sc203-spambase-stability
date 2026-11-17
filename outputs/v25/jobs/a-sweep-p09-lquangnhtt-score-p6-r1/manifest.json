@@ -35,11 +35,11 @@
   },
   "script_sha256": "5e2c2c45cb4121e05aec2c9459caa4ceffa209782ba78c7667f3cb088f8f6d8a",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-17T05:22:49.088341+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 10800,
   "attempt": 1,
@@ -49,5 +49,38 @@
     "a-score",
     "runtime-lock.json",
     "offline-bootstrap"
-  ]
+  ],
+  "submission_commit": "45af874906ec53a4e457f3e0d6521f952bf5bb7a",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T05:22:42.690514+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p5-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T05:22:49.088313+00:00",
+    "kernel_ref": "lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p6-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "lquangnhtt",
+      "pages": 4,
+      "scoped_refs": 231,
+      "dropped_out_of_scope": 15,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145539287,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T05:33:29.710769+00:00"
 }
