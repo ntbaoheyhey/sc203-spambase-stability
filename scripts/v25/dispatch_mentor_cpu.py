@@ -38,6 +38,10 @@ def score_configs(script_path, modified_ns):
 
 def rank(path):
     name=path.parent.name
+    if name.startswith('v26-k4-'):
+        return (-1,0,name)
+    if name.startswith('v26-train-c-'):
+        return (-1,1,name)
     codes=['e1','intelligibility','e2m','e2','e4','e5','e3','e9','e6','e8','e7']
     if name.startswith('ear-pair-'):
         code=name.split('-')[2]
@@ -65,12 +69,18 @@ def rank(path):
 
 def candidate(path):
     name=path.parent.name
+    if name.startswith(('v26-k4-','v26-train-c-')):
+        return True
     return (name.startswith(('ear-pair-','w2-score-','w2-aggregate-','w3-score-p','w3-aggregate-','w4-',
                             'r1-examples-','w5-audit-','a-analysis-','a-ofat-','a-importance-','transport-mentor-')) or
             (name.startswith('a-sweep-') and '-score-' in name) or name.startswith('a-reused-pilot-score-'))
 
 
 def launch_allowed(path):
+    if path.parent.name.startswith('v26-k4-p'):
+        proof=Path('outputs/v25/jobs/v26-k4-tests-r1/collected/k4-tests/result.json')
+        if not proof.exists() or not read_json(proof).get('all_pass'):
+            return False
     # The focus request changes launches, not collection of existing jobs.
     if not Path('docs/v25/REQUEST_v25j_FOCUS.md').exists():
         return True

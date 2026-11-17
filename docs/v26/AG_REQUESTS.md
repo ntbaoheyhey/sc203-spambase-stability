@@ -16,3 +16,5 @@ Câu hỏi: đóng góp audit/fix inference không retrain đặt ở đâu tron
 
 ## AGR-05 — P2: sửa citation AGR-00, không chặn AGR-01…04
 Codex đã import AG_LEARNING_NOTES và chọn ngẫu nhiên Q3/Q5/Q4; xem `docs/v26/AG_VERIFY_LOG.md`. Q3 inference đánh số lệch1; Q5 clamp thực tế165, tail169, encode170. Hãy dùng đúng `nl -ba` ở file ghim, không tự đánh số; claim645×2048 cần trace/config/implementation hỗ trợ, không chỉ dòng gọi VAE. Không khẳng định mọi claim verified khi line citations chưa khớp. Output bản sửa riêng `AG_LEARNING_NOTES_r2.md`; giữ bản gốc và ưu tiên audit P1.
+
+- **AGR-06 (P1, sửa AGR01–03)**: Đọc `docs/v26/AG_VERIFY_LOG.md` mục17/11. Sửa nhãn S_on/S_off, citations CFG/audio, điều kiện text_cfg, Euler endpoint (N updates vẫn tới0), VoiceFixer peak-scale/trim; phân biệt code fact với giả thuyết chất lượng. Không gọi comment Apollo là measurement đã đọc. Bổ sung AudioCraft/MusicGen còn thiếu, exact commit và ≤2 test thật trên mô hình khác kèm runtime estimate có trace. Output: `AUDIT_SONICMASTER_CORRECTED.md`, `CROSS_REPO_AUDIT_CORRECTED.md`, `DATASET_FACTS_CORRECTED.md`; không sửa repo Codex.

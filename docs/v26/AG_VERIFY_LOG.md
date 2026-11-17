@@ -11,3 +11,21 @@ Chọn ngẫu nhiên có thể tái hiện: `random.Random(int(sha256[:16],16)).
 | Q4: ptload_batch empty prompt/100 Euler | `U/inference_ptload_batch.py:277–293`: text rỗng277, steps100 tại284, Euler292. | PASS. |
 
 Quy tắc sử dụng: file có FAIL nên không tiếp nhận nhãn “all6 verified”; chỉ dùng claims đã tự kiểm ở bảng trên. Không kế thừa venue2027 hoặc kết luận “giảm nghiêm trọng”. Decode645×2048 cần trace/model config, không chỉ hai dòng gọi encode/decode. `U/` = `outputs/v25/provenance/upstream/`. Đã gửi yêu cầu sửa qua AG_REQUESTS (không ghi vào thư mục Antigravity).
+
+## 17/11/2026 — AGR01/02/03
+
+Ba file import nguyên byte, SHA trong IMPORT_LOG. Chọn3 claims/file bằng `random.Random(int(sha256[:16],16)).sample(claims,3)` trước khi mở nguồn. AGR03 dùng6 mục (metadata fields, TRAIN intervals, degradation functions, IR paths, split counts, alt prompt training); AGR01 dùng1…16; AGR02 dùng8 hàng repo. Source đã kiểm trùng Git object, lưu tại `outputs/v26/provenance/ag_sources/`; commit/SHA trong `ag_claim_source_pins.json`. Chưa xác minh HEAD remote.
+
+| File/claim chọn ngẫu nhiên | Kiểm độc lập | Verdict |
+|---|---|---|
+| AGR03 / IR paths | SonicMaster `dataset_scripts/degrade_final_chunks.py:49–55` đúng paths hard-coded và glob. Chưa kiểm Issue3/Drive links, không dùng chúng làm fact. | PASS paths. |
+| AGR03 / alt prompt training | `train_ptload_inference.py:492–500`: alt_text xác suất0,4 khi args.text_cfg bật. | FAIL vì thiếu điều kiện; chỉ dùng fact có điều kiện. |
+| AGR03 / TRAIN intervals | `outputs/v25/provenance/longform_metadata_audit.json`:23500 TRAIN sources, mỗi nguồn1 interval30s;0 contiguous90s. | PASS; không suy ra khả năng lấy track gốc ở nơi khác. |
+| AGR01 / Item1 | `U/infer_single.py:113–124` đúng loop/stride/pad. AG gọi một chunk là S_off sai quy ước SC203. | PASS cơ chế; FAIL tên arm. S_on=SkipChunk, S_off=official. |
+| AGR01 / Item7 | `U/official_model.py:524–531` đúng clean first-third/dropout75%; infer thực tế:421–426. | PASS cơ chế; FAIL citation infer lệch1 dòng. |
+| AGR01 / Item11 | Gate>1 ở `U/official_model.py:389`, default1 ở `U/infer_single.py:43`, không phải354/46. | FAIL citations; CFG tắt mặc định chưa chứng minh defect. |
+| AGR02 / Apollo | e84bcacc… `inference.py:118–124,174–183` đúng stop/comment. | PASS code; comment không phải bằng chứng thực nghiệm độc lập. |
+| AGR02 / VoiceFixer | `voicefixer/base.py:117–138` đúng stride30/concat; có peak-scale131–132 và trim135. | FAIL bảng “không normalize”; chỉ dùng loop/scale/trim đã kiểm. |
+| AGR02 / AudioSR | `inference.py:76–90,118–139` đúng loop dư khi overlap>0, trim từng chunk, loudness normalize. | PASS giới hạn này; mảng cuối cấp theo số chunks:95, chưa suy trim toàn file. |
+
+Kiểm bổ sung AGR01 Item10: `U/official_model.py:444–446,470–497` thực hiệnN Euler updates với dt=1/N; không đánh giá derivative tại0 không đồng nghĩa không tích phân đến0. Comment sai không chứng minh bug endpoint. Không mở K5 thêm timestep0 từ kết luận này. AGR02 hai phép thử đề xuất vẫn trên SonicMaster, chưa đáp ứng replication mô hình khác; ngân sách0,05GPU-h chưa có trace. Cả ba file có FAIL/giới hạn: chỉ claims tự kiểm mới được sử dụng.

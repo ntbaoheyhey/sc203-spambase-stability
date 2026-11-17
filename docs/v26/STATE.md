@@ -1,20 +1,19 @@
-2026-11-17 12:34:06 VN — HEAD 45af874906ec53a4e457f3e0d6521f952bf5bb7a
-Mục tiêu: cải thiện SonicMaster, viết bài báo bằng audit inference TRAIN; paired arms và source CI, không retrain.
-Milestone: học/reconcile/AGR trước17/11 18:00; tiếp tục K4 và đóng Phase A rẻ.
-K hiện tại: K4 archived TRAIN, đang khóa cohort và quy tắc cửa sổ native/context/NA.
-Dispatcher CPU PID9371 duy nhất; queue/rules48h giữ nguyên, không STOP; free244,8GB; 5 legacy SHA PASS.
-RUNNING 12:33VN: lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p5-r1
-RUNNING: lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p6-r1
-RUNNING: lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p7-r1
-RUNNING: lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p8-r1
-RUNNING: lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p9-r1
-Phase A reference16: kiểm collection dispatcher; ready9 đã đóng gói, commit để dispatcher submit.
-Pool200 chỉ còn2 unknown; mở rộng TRAIN đã duyệt;512/21319 nguồn đã khóa SHA861b48a6…, chưa tải C.
-Bốn staging128 nguồn aajayagh/sc203-v26-train-c-p0-r1 đến p3-r1: PREPARED; chưa submit.
-AGR00 có FAIL citations; AGR01/02/03 mới import SHA, chưa dùng trước kiểm ≥3 claims/file.
-M1 helper chỉ sau17/11 23:59VN; M2 W4 một lần sau freeze; Phase A cutoff19/11 18:00.
-Giả định họp23/11; R2 hạn22/11 23:59VN; F8 trống, không dùng official test/panel192 chọn phương pháp.
+2026-11-17 12:43:27 VN — HEAD 732e822005abdb3792df90d29702c42c47f13d17
+Mục tiêu: cải thiện SonicMaster và viết bài báo bằng audit inference TRAIN, paired arms và source CI.
+Milestone: học/reconcile/AGR đã xong; K4 report hạn 18/11, M1 chỉ freeze sau 17/11 23:59 VN.
+K hiện tại: K4 cohort 16 nguồn đã khóa SHA a761fc03…, 8/8 domain, đủ 6 strata; 4 scorer parts PREPARED.
+Dispatcher hiện PID 9371; chuẩn bị reload cùng capacity/guard để thêm hàng K4 và thu C staging; không hủy remote.
+RUNNING theo poll: aajayagh/sc203-v26-train-c-p0-r1; aajayagh/sc203-v26-train-c-p1-r1
+RUNNING: aajayagh/sc203-v26-train-c-p2-r1; aajayagh/sc203-v26-train-c-p3-r1
+RUNNING: lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p5-r1; lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p6-r1
+RUNNING: lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p7-r1; lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p8-r1
+RUNNING: lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p9-r1; sirvesta128/sc203-v25-a-analysis-remaining-ready9-v26-r1
+Phase A reference16 COMPLETE đúng 16/16 configs, 18 hashes PASS; tổng 48 configs / 27 joint analyzed.
+Pool mở rộng đã duyệt và khóa 512 nguồn; C đang stage; T6 chưa chạy, chưa khóa K1+/K6 cohort.
+AGR01/02/03 đã import SHA và kiểm ≥3 claims/file; có FAIL, chỉ dùng claims tự kiểm trong AG_VERIFY_LOG.
+K4 giới hạn ghi trước metric: native/context/NA; FAD vị trí point estimate, scalar CI10000; không gán WIN khám phá.
+F8 trống; official test/panel192 không chọn phương pháp; giả định họp 23/11, R2 hạn 22/11 23:59 VN.
 NEXT_ACTIONS:
-1. .qa/v15-remote/bin/python scripts/v25/job.py submit outputs/v25/jobs/v26-train-c-p0-r1 (sau commit; lần lượt p1,p2,p3)
-2. .qa/v15-remote/bin/python .qa/v25j/scripts/a_score_coverage.py
-3. Hoàn thiện docs/v26/prereg/K4.md và scripts/v26/prepare_k4.py, khóa cohort trước metric.
+1. Commit prereg/packages; reload đúng một scripts/v25/dispatch_mentor_cpu.py --watch --max-hours 48.
+2. .qa/v15-remote/bin/python scripts/v25/job.py status outputs/v25/jobs/v26-k4-tests-r1; chỉ scorer sau PASS và CPU trống.
+3. .qa/v15-remote/bin/python scripts/v26/prepare_extension_labels.py 0 (sau staging COMPLETE/thu SHA; lần lượt 1,2,3).

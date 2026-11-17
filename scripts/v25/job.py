@@ -39,6 +39,25 @@ def main():
         assert committed == source.encode(), 'Commit the exact script before GPU'
         committed_manifest = subprocess.check_output(['git','show','HEAD:'+str(path)])
         assert committed_manifest == path.read_bytes(), 'Commit the exact manifest before submission'
+        if folder.name.startswith('v26-'):
+            # v26 jobs share the established queue/capacity/exact-ref guard.
+            # Bind current instructions and require committed prereg bytes.
+            reading=[root/'docs/v26'/n for n in ['REQUEST_v26.md','LEARNING_NOTES.md','STATE.md']]
+            reading.append(Path.home()/'Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md')
+            manifest['v26_pre_submit_readback']=[dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in reading]
+            for pin in manifest['inputs']:
+                if pin['ref'].startswith('docs/v26/prereg/'):
+                    prereg=Path(pin['ref']);raw=prereg.read_bytes()
+                    assert hashlib.sha256(raw).hexdigest()==pin['sha256']
+                    assert subprocess.check_output(['git','show','HEAD:'+str(prereg)])==raw
+            if folder.name.startswith('v26-k4-p'):
+                test_folder=Path('outputs/v25/jobs/v26-k4-tests-r1')
+                test_manifest=read_json(test_folder/'manifest.json')
+                proof=test_folder/'collected/k4-tests/result.json'
+                assert test_manifest['status']=='COMPLETE'
+                assert any(o['path']==str(proof) and o['sha256']==hashlib.sha256(proof.read_bytes()).hexdigest() for o in test_manifest['outputs'])
+                tested=read_json(proof);assert tested['all_pass'] and tested['tests']==6
+                assert all(manifest['source_hashes'][n]==h for n,h in test_manifest['source_hashes'].items())
         if manifest.get('phase_a_contract'):
             contract=manifest['phase_a_contract'];budget_path=Path(contract['path'])
             assert hashlib.sha256(budget_path.read_bytes()).hexdigest()==contract['sha256']
