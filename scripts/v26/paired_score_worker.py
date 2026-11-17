@@ -60,11 +60,15 @@ def main(spec):
     from segments import WindowVisqol,local_pair
     from align import estimate_lag
     from k4_contract import N,SR,windows,crop,common_limits,native_status
+    N=int(spec.get('support_frames',N))
+    assert N in [1320960,1323000]
+    support_id=spec.get('support_id','common')
+    assert support_id==('full' if N==1323000 else 'common')
     ARMS=tuple(spec['arms'])
     from runlog import FIELDS
     import subprocess,sys,tempfile
     torch.set_num_threads(2)
-    started=time.perf_counter();out=Path('paired-score');out.mkdir(exist_ok=False)
+    started=time.perf_counter();out=Path(spec.get('output_root','paired-score'));out.mkdir(parents=True,exist_ok=False)
     assert len(spec['entries'])==4
     assert {r['source_id'] for r in spec['entries']}==set(spec['source_ids'])
     for r in spec['entries']:
@@ -78,7 +82,9 @@ def main(spec):
     pq_source=inspect.getsource(pq_module);assert md.version('audiobox-aesthetics')=='0.0.4'
     (out/'audiobox-infer-source.txt').write_text(pq_source)
     (out/'runtime.json').write_text(json.dumps(dict(binding=evaluator.binding,pq_version=md.version('audiobox-aesthetics'),pq_source_sha256=sha(out/'audiobox-infer-source.txt'),device='cpu',dtype='float32',source_hashes=spec['source_hashes']),indent=2)+'\n')
-    regions=windows()+[dict(region='first10',kind='target',start=0,stop=10*SR)];(out/'windows.json').write_text(json.dumps(regions,indent=2)+'\n')
+    regions=windows(N)+[dict(region='first10',kind='target',start=0,stop=10*SR)]
+    if spec['item']=='k3':regions.append(dict(region='last3',kind='target',start=27*SR,stop=N))
+    (out/'windows.json').write_text(json.dumps(regions,indent=2)+'\n')
     index={}
     for pin in [p for row in spec['entries'] for p in row['arms'].values()]:
         key=(pin['path'],pin['sha256'])
@@ -96,8 +102,8 @@ def main(spec):
         clean=waves['C'];lag_rows={}
         for arm in ARMS:
             lag_rows[arm]={m:estimate_lag(waves[arm],clean,4410,m,SR) for m in ['xcorr','gcc_phat']}
-        lags={a:r['xcorr']['lag_samples'] for a,r in lag_rows.items()};limits=common_limits(list(lags.values()))
-        write_line(out/'alignment.jsonl',dict(source_id=sid,item_id=item['item_id'],global_lags=lag_rows,aligned_common_limits=limits,base_trim_frames=2040,audio=audio_pins))
+        lags={a:r['xcorr']['lag_samples'] for a,r in lag_rows.items()};limits=common_limits(list(lags.values()),N)
+        write_line(out/'alignment.jsonl',dict(source_id=sid,item_id=item['item_id'],global_lags=lag_rows,aligned_common_limits=limits,base_trim_frames=1323000-N,support_id=support_id,audio=audio_pins))
         for arm in ARMS:
             begin=time.perf_counter();counts=0;cache={}
             for aligned in [False,True]:
@@ -113,7 +119,7 @@ def main(spec):
                 write_line(out/'phase'/f'{sid}-{arm}.jsonl',dict(source_id=sid,arm=arm,aligned=aligned,support=ss,phase_mse=profile.tolist(),phase_counts=count.tolist(),period_samples=2048))
                 for region in regions:
                     a,b,support=crop(waves[arm],clean,region,lag,lim)
-                    identity=dict(source_id=sid,item_id=item['item_id'],domain=item['domain'],group=item['group'],input_group=item['input_group'],arm=arm,aligned=aligned,**region,support=support)
+                    identity=dict(source_id=sid,item_id=item['item_id'],domain=item['domain'],group=item['group'],input_group=item['input_group'],arm=arm,aligned=aligned,**region,support=support,support_id=support_id)
                     if a is None:
                         write_line(out/'missing.jsonl',identity);continue
                     # All arms share reference support on aligned rows. No local gain or lag fitting.
@@ -155,7 +161,7 @@ def main(spec):
                         write_line(out/'embeddings'/f'{sid}-{arm}.jsonl',dict(identity,embedding=embed,metric_status=values['metric_status']['clap']))
                 print('K4_ARM_ALIGNMENT',sid,arm,aligned,counts,flush=True)
             seconds=time.perf_counter()-begin
-            row={k:'' for k in FIELDS};row.update(run_id=uuid.uuid4().hex,date_utc=datetime.now(timezone.utc).isoformat(),job=spec['job'],account=spec['account'],code_commit=spec['code_commit'],engine_mode='FRESH_TRAIN_PAIRED_SCORE',split='train',n_items=1,item_list_sha256=hashlib.sha256(item['item_id'].encode()).hexdigest(),seed=20261117,other_params_json=json.dumps(dict(operation='fresh_paired_position_scoring',source_id=sid,arm=arm,rows=counts,cohort_sha256=spec['cohort_sha256'],evaluator_binding=evaluator.binding)),outputs_ref=spec['kernel_ref']+'/paired-score/rows/'+sid+'-'+arm+'.jsonl',metrics_ref=spec['kernel_ref']+'/paired-score/rows/'+sid+'-'+arm+'.jsonl',wall_s=seconds,s_per_item=seconds,gpu_h=0,backfilled=0)
+            row={k:'' for k in FIELDS};row.update(run_id=uuid.uuid4().hex,date_utc=datetime.now(timezone.utc).isoformat(),job=spec['job'],account=spec['account'],code_commit=spec['code_commit'],engine_mode='FRESH_TRAIN_PAIRED_SCORE',split='train',n_items=1,item_list_sha256=hashlib.sha256(item['item_id'].encode()).hexdigest(),seed=20261117,other_params_json=json.dumps(dict(operation='fresh_paired_position_scoring',source_id=sid,arm=arm,rows=counts,cohort_sha256=spec['cohort_sha256'],evaluator_binding=evaluator.binding,support_id=support_id,support_frames=N)),outputs_ref=spec['kernel_ref']+'/'+str(out)+'/rows/'+sid+'-'+arm+'.jsonl',metrics_ref=spec['kernel_ref']+'/'+str(out)+'/rows/'+sid+'-'+arm+'.jsonl',wall_s=seconds,s_per_item=seconds,gpu_h=0,backfilled=0)
             registry.append(row);all_counts[sid+'-'+arm]=counts
         if item.get('chunk2'):
             chunk2_diagnostic(item['chunk2'],item,clean,out,evaluator,vis)
@@ -164,5 +170,6 @@ def main(spec):
         w=csv.DictWriter(f,fieldnames=FIELDS);w.writeheader();w.writerows(registry)
     pins=[dict(path=str(p.relative_to(out)),sha256=sha(p),bytes=p.stat().st_size) for p in sorted(out.rglob('*')) if p.is_file()]
     result=dict(status='COMPLETE_FRESH_PAIRED_SCORE_PART',part=spec['part'],source_ids=completed,n_sources=len(completed),counts=all_counts,cohort_sha256=spec['cohort_sha256'],evaluator_binding=evaluator.binding,wall_s=time.perf_counter()-started,gpu_h=0,official_split='train',fresh_test_accessed=False,new_inference_calls=0,item=spec['item'],arms=list(ARMS),files=pins,source_bootstrap='separate aggregate after16/16 collected',limitations=['Pilot only; no scale WIN verdict','Native1s PQ/CLAP exploratory; block PQ/ViSQOL/CLAP NA','Aligned uses intersection across all arms; raw retained'])
+    result.update(support_id=support_id,support_frames=N,baseline_decode_missing_frames=2040 if spec['item']=='k3' else None)
     (out/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k not in ['files','counts']}),flush=True)

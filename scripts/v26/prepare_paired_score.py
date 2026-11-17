@@ -20,27 +20,32 @@ def sha(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('item', choices=['k1plus', 'k6'])
+    parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3'])
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp = Path('outputs/v26/cohorts') / (args.item+'_train64.json')
     cohort = json.loads(cp.read_text())
-    phase = 'pilot' if args.item == 'k1plus' else 'oracle-pilot'
-    output_root = 'k1plus-inference' if args.item == 'k1plus' else 'k6-oracle'
+    boundary = args.item in ['k2', 'k3']
+    phase = 'oracle-pilot' if args.item == 'k6' else 'pilot'
+    output_root = 'boundary-inference' if boundary else ('k1plus-inference' if args.item == 'k1plus' else 'k6-oracle')
     ip, im, inference = verified(f'v26-{args.item}-inference-{phase}-r1', output_root+'/result.json')
     sp, sm, stage = verified(f'v26-{args.item}-stage-pilot-r1', 'fresh-stage/result.json')
     assert inference['n_sources'] == stage['n_sources'] == 16
     assert inference['cohort_sha256'] == stage['cohort_sha256'] == sha(cp)
     assert set(inference['source_ids']) == set(cohort['pilot_source_ids'])
     assert im['account'] == sm['account'] == 'aajayagh'
-    if args.item == 'k6':
+    if args.item == 'k6' or boundary:
         assert all(r['all_pass'] for r in inference['identity_checks'])
+    if args.item == 'k3':
+        assert len(inference['shape_checks'])==2 and all(r['all_pass'] for r in inference['shape_checks'])
     fixture, fm, fr = verified('v26-k4-tests-r1', 'k4-tests/result.json')
     assert fr['all_pass'] and fr['tests'] == 6
     for name, path in [('k4_contract.py', 'scripts/v26/k4_contract.py'), ('test_k4.py', 'tests/v26/test_k4.py')]:
         assert sha(path) == fm['source_hashes'][name]
     generated = {r['item_id']: r for r in inference['rows']}
     model_arms = ['S_on', 'S_off', 'S_fix'] if args.item == 'k1plus' else ['zero_g1', 'zero_g2', 'oracle_g1', 'oracle_g2']
+    if args.item == 'k2':model_arms = ['hard','peak','L1','L5','carry_hard','carry_peak','carry_L1','carry_L5']
+    if args.item == 'k3':model_arms = ['B645','Z646','R646']
     entries = []
     for row in stage['rows']:
         assert row['official_split'] == 'train'
@@ -65,11 +70,12 @@ def main():
     paths = {'paired_score_worker.py': 'scripts/v26/paired_score_worker.py',
              'k4_contract.py': 'scripts/v26/k4_contract.py', 'test_k4.py': 'tests/v26/test_k4.py',
              'segments.py': 'src/v25/toolkit/segments.py', 'align.py': 'src/v25/toolkit/align.py'}
+    if boundary:paths['boundary_score_worker.py']='scripts/v26/boundary_score_worker.py'
     files.update({n: Path(p).read_text() for n, p in paths.items()})
     for n, source in files.items():
         if n.endswith('.py'):
             ast.parse(source, filename=n)
-    prereg = Path('docs/v26/prereg') / ('K1plus.md' if args.item == 'k1plus' else 'K6.md')
+    prereg = Path('docs/v26/prereg') / ('K1plus.md' if args.item == 'k1plus' else args.item.upper()+'.md')
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     for part in range(4):
         selected = entries[part::4]
@@ -93,6 +99,7 @@ def main():
                 '    from offline_bootstrap_worker import main as bootstrap\n    bootstrap(b["spec"]["offline_bootstrap"])\n'
                 '    from stage_metric_cache import main as stage\n    stage(b["spec"])\n'
                 '    from paired_score_worker import main\n    main(b["spec"])\n')
+        if boundary:code=code.replace('from paired_score_worker import main','from boundary_score_worker import main')
         ast.parse(code)
         (folder/'run.py').write_text(code)
         metadata = dict(id=ref, title='SC203 '+job, code_file='run.py', language='python',
@@ -106,7 +113,7 @@ def main():
                         outputs=[], start_utc=None, end_utc=None, gpu_hours=0, cpu_hours=0,
                         status='PREPARED', failure_cause=None, timeout_s=43200, attempt=1,
                         created_utc=datetime.now(timezone.utc).isoformat(),
-                        result_path='paired-score/result.json', collect_roots=['paired-score', 'runtime-lock.json'],
+                        result_path=('boundary-score' if boundary else 'paired-score')+'/result.json', collect_roots=['boundary-score' if boundary else 'paired-score', 'runtime-lock.json'],
                         source_ids=spec['source_ids'], phase=phase)
         for name, value in [('kernel-metadata.json', metadata), ('manifest.json', manifest)]:
             (folder/name).write_text(json.dumps(value, indent=2)+'\n')
