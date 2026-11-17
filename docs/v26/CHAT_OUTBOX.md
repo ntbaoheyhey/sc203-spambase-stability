@@ -1,3 +1,11 @@
+## 2026-11-17T21:18:14.525034+00:00 — độ phủ K2 và giới hạn paper đã làm rõ
+Đã kiểm cohort/package: K2 chia shard đan xen; hai job p0/p1 hoàn tất chỉ cho 4/8 selection và 4/8 confirmation. Chưa chọn limiter hoặc viết verdict từ tập thiếu.
+Nguồn: `outputs/v28/provenance/k2_pilot_source_coverage_20261117T2115Z.json`; cả 16 holds còn nguyên.
+PAPER_DECISION nói rõ: hồ sơ hiện tại chưa đủ bằng chứng cho mục tiêu A*/A hoặc Q1/Q2; đây không phải KILL khoa học của các K chưa chấm đủ.
+R2/PDF đã cập nhật, giữ 4 trang chính + 1 phụ lục; receipt `r2_k2coverage_build_verified.json`. AGR32/33 đã đóng sau sửa1/1; facts kiểm độc lập, phần dẫn nguồn/diễn giải rộng không đạt bị loại.
+HEAD c754714f1d đã push và PR4 đã đọc lại đúng head/draft/private/base; receipt `k1second_push_verified.json`.
+Không submit/hủy job, đổi gate hoặc tính metric trên Mac.
+
 ## 2026-11-17T21:05:32.470468+00:00 — K1+ đã có điểm 24/64 nguồn; chưa verdict scale
 Đã kiểm: dispatcher thu p0-p1 COMPLETE, 72 output hashes PASS; bốn nguồn đúng shard, đủ vùng quyết định/embedding, 20 registry rows đã nhập.
 Hai shard scale thêm tám nguồn, không trùng pilot16; 40 nguồn còn lại trong mười shard giữ parity hold.

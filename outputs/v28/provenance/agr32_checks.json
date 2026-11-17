@@ -1,0 +1,53 @@
+{
+  "observed_utc": "2026-11-17T21:21:59.165189+00:00",
+  "request": "AGR32",
+  "imported_path": "docs/v26/ag_import/20261117/AGR32_SCORING_COVERAGE_CONSISTENCY.md",
+  "sha256": "bcbcccbca5e1fce2046a1b0a03f9b6c1266a22b2fb85d20146d4739dbe615e79",
+  "selection_seed": 20261117,
+  "checked_claim_order": [
+    1,
+    3,
+    2
+  ],
+  "checks": [
+    {
+      "claim": 1,
+      "content": "PASS",
+      "citation": "INCOMPLETE",
+      "evidence": "outputs/v28/provenance/k1plus_scale_scoring_coverage_20261117T2103Z.json",
+      "keys": [
+        "collected_scored_n",
+        "cohort_n",
+        "pilot_scored_n",
+        "additional_scored_n"
+      ],
+      "limitation": "Receipt match only, not a new hash audit of all outputs."
+    },
+    {
+      "claim": 2,
+      "content": "PARTIAL",
+      "citation": "INCOMPLETE",
+      "evidence": "outputs/v28/provenance/k2_pilot_source_coverage_20261117T2115Z.json",
+      "keys": [
+        "shard_allocation",
+        "shards[0:2].selection_source_ids",
+        "shards[0:2].confirmation_source_ids",
+        "shards[0:2].status"
+      ],
+      "limitation": "Sources assigned to RUNNING jobs are not collected scores; wording must be conditional on completion."
+    },
+    {
+      "claim": 3,
+      "content": "PASS_NARROW",
+      "citation": "INCOMPLETE",
+      "evidence": [
+        "docs/v26/BAO_CAO_MENTOR_R2.md",
+        "docs/v28/PAPER_DECISION.md"
+      ],
+      "limitation": "No scale WIN / insufficient present evidence is supported. R2 SHA and exact report positions are missing from A citation."
+    }
+  ],
+  "correction_round_requested": "1/1",
+  "adopted_new_scientific_claims": false,
+  "scientific_compute_on_mac": false
+}

@@ -135,3 +135,22 @@ AGR26/28 đã đóng sau vòng sửa1/1; không làm thêm prior-art correction.
 AGR30/31 cập nhật nguồn 2026-11-17T18:55:02.358984+00:00: R2 SHA256 `612b7831de69cf29aae14c4cca4fab1c0f1e9623d9fd410a07b8f478e3e42fd9` đã bổ sung inference K5 đủ cohort và bỏ NEXT_ACTIONS K6/V0 đã đóng ở Phụ lục B. Đây chỉ là readback bản mới cho cùng vòng sửa 1/1; không tạo yêu cầu hoặc vòng sửa mới.
 
 2026-11-17T19:32:36.550024+00:00: AGR27/30 và AGR29/31 đã đóng sau vòng sửa duy nhất 1/1. Giữ verdict từ evidence Codex độc lập, loại attestation thiếu nguồn; xem AG_VERIFY_LOG và agr30_31_checks.json. Không sửa tiếp hoặc tự mở nhiệm vụ mới; hiện không có request A đang mở.
+
+
+## AGR32 (P2) — độ phủ K1+/K2 mới và giới hạn kết luận R2
+Câu hỏi duy nhất: bản R2/PAPER_DECISION mới có diễn đạt đúng độ phủ scoring và phân biệt nó với inference hoặc verdict không?
+Output chính xác: `AGR32_SCORING_COVERAGE_CONSISTENCY.md`; tối đa 3 claims, một claim cho K1+ 24/64, một cho K2 shards đan xen/4 trong 8 nguồn mỗi nửa nếu hai job hoàn tất, một cho giới hạn kết luận paper. Mỗi hàng cần đường dẫn đầy đủ, SHA256 hoặc commit thực đọc, file:line/JSON key, kết luận PASS/FAIL/UNVERIFIED hẹp và phần đã đọc. Chỉ đối chiếu các tài liệu và metadata được dẫn; không claim tự kiểm toàn bộ output hashes nếu chỉ đọc receipt. Không tính metric/bootstrap, không chọn arm, không đổi gate hoặc đề xuất remedy parity. Đây là review dữ liệu độ phủ mới, không mở lại AGR27/30 hoặc AGR29/31 đã đóng; tối đa một vòng sửa cho file mới này.
+Nguồn hiện tại tại 2026-11-17T21:16:19.836309+00:00:
+- `docs/v26/BAO_CAO_MENTOR_R2.md`, SHA256 `4b7ee1e394cd314aadfe667acfec949a8b7e9ee60586107f2dfa108401fabb76`.
+- `docs/v28/PAPER_DECISION.md`, SHA256 `780b2f3ac31974abb0d4456cc6066100af551462489fd13658269d453d32eb70`.
+- `docs/v26/PIPELINE_AUDIT.md`, SHA256 `a179c65b92243b62376b740b7dc14d076965f286e8d6e782bf866f6f5e57a09c`.
+- `outputs/v28/provenance/k1plus_scale_scoring_coverage_20261117T2103Z.json`, SHA256 `be2e51f22a3ea09f1bf2fe52a25ff59e603005f57c3a14910a8e939b2f38397e`.
+- `outputs/v28/provenance/k2_pilot_source_coverage_20261117T2115Z.json`, SHA256 `edc2bc9708d0cab8f211175ed6784c51baa04ed4e49c22e7f6a11382637a4c60`.
+
+
+## AGR33 (P2) — AGR32 sửa vòng duy nhất 1/1
+Câu hỏi duy nhất: ba claim độ phủ có dẫn đúng vị trí nguồn và phân biệt nguồn được gán cho job RUNNING với score đã thu không?
+Output chính xác `AGR32_SCORING_COVERAGE_CONSISTENCY_CORRECTED.md`, tối đa 3 claims. Giữ source pins AGR32. Mỗi claim ghi đường dẫn repo đầy đủ + SHA256 thực đọc + file:line hoặc JSON key chính xác. K2 bắt buộc diễn đạt điều kiện “khi cả p0/p1 hoàn tất mới có 4/8 selection và 4/8 confirmation”; hiện các refs RUNNING, chưa có score được thu. Claim R2/PAPER_DECISION phải dẫn cả hai file với SHA riêng và đúng phần; chỉ kết luận “chưa có scale WIN/chưa đủ hồ sơ venue”, không gom mọi kết quả thành exploratory. Nói rõ chỉ đọc metadata/receipt, không tự kiểm output hashes; không metric/bootstrap, không đổi gate. Đây là vòng sửa cuối cho AGR32, không mở rộng nhiệm vụ.
+
+
+2026-11-17T21:24:10.891101+00:00: AGR32/33 đã đóng sau vòng sửa1/1. Giữ facts độ phủ đã kiểm độc lập; loại diễn giải rộng và citation thiếu nguồn theo AG_VERIFY_LOG. Không sửa tiếp hoặc tự mở nhiệm vụ mới; hiện không có request A còn mở.

@@ -95,4 +95,6 @@ Controls cho thấy codec trên clean làm giảm reconstruction/proxy và nativ
 
 # Phụ lục B. Phần còn thiếu trước giao R2
 
+K2 được chia shard đan xen theo thứ tự cohort. Hai scorer p0/p1 đang chạy, khi hoàn tất, chỉ cho 4/8 nguồn chọn biến thể và 4/8 nguồn xác nhận; phần còn thiếu nằm ở p2/p3 đang khóa. Vì vậy chưa được chọn limiter hoặc viết verdict pilot từ hai job này. [Ánh xạ cohort/package đã kiểm](../../outputs/v28/provenance/k2_pilot_source_coverage_20261117T2115Z.json).
+
 K1+/K5 còn scoring và analysis scale; K2/K3 chưa đủ pilot verdict. K5 inference đủ 64 nguồn đã kiểm hash/identity, gồm 48 nguồn bổ sung với U10/R10; tập xác nhận 56 nguồn loại 8 nguồn chọn arm. [Receipt inference 64 nguồn](../../outputs/v28/provenance/k5_inference64_verified.json). Profile decision chưa qua exact parity; không đổi gate hoặc chạy thêm remedy để mở scoring. K7 chỉ sau verdict scale K1+; generality chỉ sau K WIN. K6 oracle và V0 đã KILL trong phạm vi thử, không còn là việc cần chạy. K4, long-proxy, Phase A và M1/M2 đã đóng theo phạm vi đã báo. Paper tạm ưu tiên K với V0 âm; chưa đủ scale/generality để kết luận đạt mục tiêu venue. Bản R2 này chưa phải dấu hoàn thành toàn bộ nghiên cứu.

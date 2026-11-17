@@ -95,3 +95,7 @@
 - `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR27_V0_VERDICT_CONSISTENCY_CORRECTED.md` → `docs/v26/ag_import/20261117_v28a/AGR27_V0_VERDICT_CONSISTENCY_CORRECTED.md`; SHA256 `3e82f66b13f260489c49d687b895cc6940c0dc754032e61950174644f8827b60`.
 - `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR29_K6_K5_VERDICT_CONSISTENCY_CORRECTED.md` → `docs/v26/ag_import/20261117_v28a/AGR29_K6_K5_VERDICT_CONSISTENCY_CORRECTED.md`; SHA256 `1d80edd51f6fff052da7c237e93ebd7a654f66cd264ca2f9d245710231b68f58`.
 Đã kiểm cả ba claims mỗi file; chỉ giữ facts Codex tự kiểm. Receipt `outputs/v28/provenance/agr30_31_checks.json`.
+
+- 2026-11-17T21:21:59.165189+00:00: `docs/v26/ag_import/20261117/AGR32_SCORING_COVERAGE_CONSISTENCY.md`, SHA256 `bcbcccbca5e1fce2046a1b0a03f9b6c1266a22b2fb85d20146d4739dbe615e79`; nguồn read-only `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR32_SCORING_COVERAGE_CONSISTENCY.md`; AGR32, ba claims kiểm tại `outputs/v28/provenance/agr32_checks.json`.
+
+- 2026-11-17T21:24:10.891101+00:00: `docs/v26/ag_import/20261117/AGR32_SCORING_COVERAGE_CONSISTENCY_CORRECTED.md`, SHA256 `da06a7d04ea6d1b571d40c6d88b32260a0b944fe489605c26e96ea3583513e4c`; nguồn read-only `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR32_SCORING_COVERAGE_CONSISTENCY_CORRECTED.md`; AGR33 sửa1/1, đóng tại `outputs/v28/provenance/agr32_final_checks.json`.

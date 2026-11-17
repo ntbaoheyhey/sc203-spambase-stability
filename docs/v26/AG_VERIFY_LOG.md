@@ -230,3 +230,11 @@ AGR28 là vòng sửa cuối của AGR26. Claim1 thiếu nguồn ceiling: DROP. 
 | AGR31 / 3 | Report:3 thuật lại kiểm Codex; A không cung cấp manifest digest/readback | Loại attestation; Codex tự kiểm lại 31 hashes mỗi aggregate |
 
 Không có metric/bootstrap/test số mới; không đổi verdict, gate, R2 hoặc paper decision. Đóng cả hai sau vòng sửa duy nhất; không gửi correction nữa. SELF_CHECK 3/3 PASS không là provenance.
+
+
+## 2026-11-17T21:21:59.165189+00:00 — AGR32, ba claims; cần sửa một vòng
+Đã import SHA256 và tự kiểm cả ba claims (thứ tự ngẫu nhiên seed20261117: [1, 3, 2]). Claim K1+24/64 khớp receipt; claim K2 đúng phân bổ nguồn nhưng cần nói rõ chỉ có score sau khi hai job hoàn tất, không gọi RUNNING là đã phủ scoring. Claim chưa đủ scale WIN/venue khớp R2/PAPER_DECISION; A thiếu SHA R2 và tọa độ dẫn chứng. Không nhận SELF_CHECK thành kiểm toàn bộ hashes. Yêu cầu AGR33 là vòng sửa duy nhất1/1; receipt `outputs/v28/provenance/agr32_checks.json`. Không thay verdict/gate.
+
+
+## 2026-11-17T21:24:10.891101+00:00 — đóng AGR32/33 sau một vòng sửa
+Đã import bản sửa SHA256, đọc lại toàn bộ source pins và kiểm ba claims theo thứ tự1/3/2. K1+24/64 và điều kiện K2 sau completion khớp metadata Codex. SHA R2/PAPER_DECISION đúng, nhưng A vẫn thiếu đường dẫn đầy đủ/tọa độ nguồn và còn gom “mọi kết quả chỉ pilot/exploratory”: loại phần diễn giải rộng và citation attestation không đủ. Chỉ giữ facts đã có bằng chứng độc lập của Codex; không thêm kết luận khoa học hoặc tự nhận A đã kiểm output hashes. Đây là vòng1/1 cuối; không yêu cầu sửa tiếp. Receipt `outputs/v28/provenance/agr32_final_checks.json`.

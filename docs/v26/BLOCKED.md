@@ -19,3 +19,8 @@ K6 đã KILL oracle, V0 đã KILL tuyến thử; không mở deployable/V1. K5 q
 
 ### 2026-11-17T18:55:02.358984+00:00 — K5 inference đủ cohort, scoring vẫn khóa
 Đã thu p2, kiểm hashes và identity, nhập registry: K5 inference đủ 64 nguồn; receipt `outputs/v28/provenance/k5_inference64_verified.json`. Không có scorer scale được gửi. Profile exact parity vẫn FAIL; không dùng profile position, nới tolerance hoặc thêm remedy để lách giới hạn. K1+/K2 đã gửi vẫn chạy, K3 còn hold/mount ERROR chưa được giải quyết. Kaggle trả 503 một lần khi đọc output-list của K2 p1 đang chạy; không coi là job ERROR và không retry submit. Trạng thái tiếp theo do API/dispatcher xác nhận.
+
+### 2026-11-17T21:14:14.264659+00:00 — hai job K2 hiện chạy không đủ mở pilot gate
+Đã kiểm cohort/package IDs và source bindings của bốn shard K2: cách chia là `pilot_source_ids[part::4]`. P0/p1 mỗi shard có hai nguồn selection và hai nguồn confirmation; cả hai hoàn tất mới phủ 4/8 ở mỗi nửa. P2/p3 giữ bốn nguồn còn thiếu của mỗi nửa. Không được chọn arm trên selection4, đổi cohort hoặc dùng confirmation4 để tạo verdict thay cho prereg. Receipt `outputs/v28/provenance/k2_pilot_source_coverage_20261117T2115Z.json` cũng kiểm 16 holds còn nguyên.
+
+Đây không chỉ là việc đợi hai job đang chạy: không có job parity khác đang chạy để tự mở các holds khi chúng hoàn tất. Vẫn thu và kiểm evidence mới qua dispatcher duy nhất; K1+/K5 scale, K2/K3 pilot, K7 và generality chưa thể hoàn tất dưới các gate hiện hành. Không mở thêm remedy, tolerance, position fallback hoặc FAD transport để lách blocker.

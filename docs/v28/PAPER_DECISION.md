@@ -24,3 +24,7 @@ V0 đã KILL: đóng đúng tuyến đã thử và xem K với kết quả âm V
 ## Phần còn thiếu
 
 Ưu tiên verdict từ các package hiện có, scale uncertainty và non-inferiority, rồi kiểm generality được gate cho phép. M1/W4 chỉ đóng appendix mô tả. F8 vẫn trống: official test chưa được đánh giá; panel192 không được dùng để chọn tuyến. Khi bằng chứng đủ, thay khung này bằng quyết định cụ thể và cập nhật R2, audit, CHAT_OUTBOX và handoff cùng nguồn kết quả.
+
+Đối chiếu thực thi ngày 18/11 giờ Việt Nam: [K1+ có score 24/64 nguồn](../../outputs/v28/provenance/k1plus_scale_scoring_coverage_20261117T2103Z.json), không đủ scale verdict. [K2 chia shards đan xen](../../outputs/v28/provenance/k2_pilot_source_coverage_20261117T2115Z.json); hai job hiện chạy, dù hoàn tất, chỉ bổ sung đủ 4/8 nguồn selection và 4/8 nguồn confirmation. Chúng không tự mở gate chọn arm hoặc kết luận pilot. K5 đã đủ inference nhưng thiếu score scale; K3 còn thiếu primary full-support đã khóa. Exact parity FAIL đang chặn 16 package PREPARED, còn K5 scale chưa được tạo scorer.
+
+**Đánh giá hiện tại: chưa đủ bằng chứng cho bài can thiệp ở mức A*/A hoặc Q1/Q2.** Đây là đánh giá hồ sơ bằng chứng hiện có, không phải KILL khoa học cho các phương pháp chưa chấm đủ. Hoàn tất riêng hai scorer K2 đang chạy không giải quyết blocker chung hoặc mở K7/generality. Tiếp tục thu evidence từ các job đã gửi; không coi ACTIVE schedule, inference COMPLETE hoặc một phần score là tiến bộ qua gate khoa học.
