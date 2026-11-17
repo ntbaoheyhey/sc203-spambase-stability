@@ -1,0 +1,69 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v26-k1plus-inference-long-proxy-r1",
+  "code_commit": "c8e86e2a81e11ece26a29c40e4accae9ffa543ba",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k1plus_train64.json",
+      "sha256": "9d3f103ecf3c5483a815f728be2b53c802c346d56dacec86cf2c4321991765fb"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-stage-long-proxy-r1/collected/fresh-stage/result.json",
+      "sha256": "a34780657bf0518c7806dfc46727fe4995dc0941ddedd0907244e88697ceec39"
+    },
+    {
+      "ref": "outputs/v25/jobs/k0-stage-aajayagh-r1/collected/k0-stage/result.json",
+      "sha256": "471b783b1eb2bea86cdf2bfcef70c3789632e8794c2013a26c7250c749925c99"
+    },
+    {
+      "ref": "docs/v26/prereg/K1plus.md",
+      "sha256": "ea5a189a5f8abff677bd24eb2bef15b38adbda3b4a869c98bb8c7684f567a685"
+    }
+  ],
+  "source_hashes": {
+    "model.py": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "utils.py": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac",
+    "configs/tangoflux_config.yaml": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "core.py": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1",
+    "k1plus_long_worker.py": "598b7e688fd434d365fc8f9ad92d9702278a79a1217525d0cc5cf71a97ef9b38"
+  },
+  "script_sha256": "398bbacb244ba81dc19cbccb7538a503ea0a4c005d8d7628591daeb49eac3306",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "PREPARED",
+  "failure_cause": null,
+  "timeout_s": 7200,
+  "attempt": 1,
+  "created_utc": "2026-11-17T06:39:03.663661+00:00",
+  "result_path": "k1plus-long/result.json",
+  "collect_roots": [
+    "k1plus-long",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "1430325",
+    "1622914",
+    "890569",
+    "1718641",
+    "2063159",
+    "1342380",
+    "1341421",
+    "1238649",
+    "2036622",
+    "1470877",
+    "1919656",
+    "1885277",
+    "2026464",
+    "1355330",
+    "1808120",
+    "1307788"
+  ],
+  "phase": "long-proxy",
+  "runtime_assets_only": true
+}

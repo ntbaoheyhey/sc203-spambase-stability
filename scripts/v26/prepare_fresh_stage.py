@@ -16,7 +16,7 @@ def sha(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('item', choices=['k1plus', 'k6'])
+    parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3'])
     parser.add_argument('--long-proxy', action='store_true')
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
@@ -31,7 +31,7 @@ def main():
     assert {r['source_id'] for r in rows} == set(cohort['pilot_source_ids'])
     assert len({r['source_id'] for r in rows}) == 16
     clean_stages = sorted({(r['clean_stage_ref'], r['clean_stage_sha256']) for r in rows})
-    prereg = Path('docs/v26/prereg') / ('K1plus.md' if args.item == 'k1plus' else 'K6.md')
+    prereg = Path('docs/v26/prereg') / ('K1plus.md' if args.item == 'k1plus' else args.item.upper()+'.md')
     files = {'fresh_stage_worker.py': Path('scripts/v26/fresh_stage_worker.py').read_text(),
              'train_stage_worker.py': Path('scripts/v25/train_stage_worker.py').read_text()}
     for name, source in files.items():

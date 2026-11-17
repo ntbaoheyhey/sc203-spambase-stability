@@ -1,5 +1,5 @@
 """Allocate K1+/K6 from frozen Kaggle domain labels, never restoration scores."""
-import csv,hashlib,json,re
+import argparse,csv,hashlib,json,re
 from collections import Counter
 from datetime import datetime,timezone
 from pathlib import Path
@@ -57,9 +57,59 @@ def assign(ids,options,quotas):
     assert not any(remaining.values()) and len(result)==len(ids)
     return result
 
+def select_feasible(available,labels,options,per_domain,quotas):
+    """Lexicographically earliest hash-ranked metadata-feasible source subset."""
+    ranked=sorted(available,key=rank)
+    domains={d:per_domain for d in ['vocal','no_vocal']}
+    def can_fill(remaining,chosen):
+        # Integral max-flow checks domain quotas and one stratum per source.
+        graph={}
+        def edge(a,b,c):
+            graph.setdefault(a,{})[b]=c;graph.setdefault(b,{})[a]=0
+        def path(a,seen):
+            if a=='sink':return []
+            seen.add(a)
+            for b,c in graph[a].items():
+                if c>0 and b not in seen:
+                    tail=path(b,seen)
+                    if tail is not None:return [(a,b)]+tail
+            return None
+        counts=Counter(labels[s]['vocal_class'] for s in chosen)
+        if any(counts[d]>domains[d] for d in domains):return False
+        # Force chosen sources by giving each one its own source-edge unit.
+        for d,n in domains.items():edge('root','domain:'+d,n-counts[d])
+        for sid in chosen:
+            edge('root','id:'+sid,1)
+        for sid in remaining:
+            edge('domain:'+labels[sid]['vocal_class'],'id:'+sid,1)
+        for sid in list(chosen)+list(remaining):
+            for g in sorted({r['stratum'] for r in options[sid]}):edge('id:'+sid,'group:'+g,1)
+        for g,n in quotas.items():edge('group:'+g,'sink',n)
+        total=sum(quotas.values());flow=0
+        while flow<total:
+            route=path('root',set())
+            if route is None:return False
+            for a,b in route:graph[a][b]-=1;graph[b][a]+=1
+            flow+=1
+        return True
+    assert can_fill(ranked,[]),'Entire remaining frame cannot meet domain/stratum quotas'
+    selected=[]
+    for i,sid in enumerate(ranked):
+        if len(selected)==sum(quotas.values()):break
+        if can_fill(ranked[i+1:],selected+[sid]):selected.append(sid)
+    assert len(selected)==sum(quotas.values()) and Counter(labels[s]['vocal_class'] for s in selected)==domains
+    return selected
+
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--next-pair',action='store_true',help='Allocate K2 then K3 without touching locked K1+/K6')
+    args=parser.parse_args()
+    names=['k2','k3'] if args.next_pair else ['k1plus','k6']
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
-    targets={name:Path('outputs/v26/cohorts')/(name+'_train64.json') for name in ['k1plus','k6']}
+    targets={name:Path('outputs/v26/cohorts')/(name+'_train64.json') for name in names}
+    if args.next_pair:
+        assert all((Path('outputs/v26/cohorts')/(name+'_train64.json')).exists() for name in ['k1plus','k6'])
+        assert all((Path('docs/v26/prereg')/(name.upper()+'.md')).exists() for name in names)
     assert not any(p.exists() for p in targets.values()),'Never overwrite a locked cohort'
     cp=Path('outputs/v26/cohorts/train_pool_extension.json');frame=json.loads(cp.read_text())
     excluded=set(frame['excluded_source_ids']);inputs=[dict(ref=str(cp),sha256=sha(cp))]
@@ -113,17 +163,22 @@ def main():
         if sid in available:options[sid].append(dict(row,**clean[sid],vocal_class=labels[sid]['vocal_class'],stratum='Combined' if '+' in row['group'] else row['group']))
     quotas16=dict(Amplitude=3,Dynamics=3,EQ=3,Reverb=3,Stereo=2,Combined=2);quotas48={k:8 for k in quotas16}
     payloads={}
-    for name in ['k1plus','k6']:
+    for name in names:
         ranked={d:sorted([s for s in available if labels[s]['vocal_class']==d],key=rank) for d in ['vocal','no_vocal']}
-        pilot=sorted(ranked['vocal'][:8]+ranked['no_vocal'][:8],key=rank)
-        scale=sorted(ranked['vocal'][8:32]+ranked['no_vocal'][8:32],key=rank)
+        if args.next_pair:
+            pilot=select_feasible(available,labels,options,8,quotas16)
+            scale=select_feasible(available-set(pilot),labels,options,24,quotas48)
+        else:
+            pilot=sorted(ranked['vocal'][:8]+ranked['no_vocal'][:8],key=rank)
+            scale=sorted(ranked['vocal'][8:32]+ranked['no_vocal'][8:32],key=rank)
         ids=pilot+scale;rows=assign(pilot,options,quotas16)+assign(scale,options,quotas48)
         assert len(ids)==64 and len(set(ids))==64 and Counter(r['vocal_class'] for r in rows)==dict(vocal=32,no_vocal=32)
         assert not set(ids).intersection(excluded);available.difference_update(ids)
-        note=Path('docs/v26/prereg')/('K1plus.md' if name=='k1plus' else 'K6.md')
-        payloads[name]=dict(status='LOCKED_FRESH_TRAIN_PAIRED_COHORT',item=name,utc=datetime.now(timezone.utc).isoformat(),dataset_revision=frame['dataset_revision'],seed=20261117,source_ids=ids,pilot_source_ids=pilot,rows=rows,selection='SHA256 rank within domain; balanced pilot16 prefix then48; K1+ allocated before disjoint K6',groups=dict(Counter(r['stratum'] for r in rows)),excluded_source_ids=sorted(excluded),input_pins=inputs+[dict(ref=str(note),sha256=sha(note))],sampling_frame_sha256=sha(cp),restoration_scores_read=0,metric_calls=0)
+        note=Path('docs/v26/prereg')/('K1plus.md' if name=='k1plus' else name.upper()+'.md')
+        payloads[name]=dict(status='LOCKED_FRESH_TRAIN_PAIRED_COHORT',item=name,utc=datetime.now(timezone.utc).isoformat(),dataset_revision=frame['dataset_revision'],seed=20261117,source_ids=ids,pilot_source_ids=pilot,rows=rows,selection='SHA256 rank within domain; balanced pilot16 prefix then48; allocate '+names[0]+' then disjoint '+names[1],groups=dict(Counter(r['stratum'] for r in rows)),excluded_source_ids=sorted(excluded),input_pins=inputs+[dict(ref=str(note),sha256=sha(note))],sampling_frame_sha256=sha(cp),restoration_scores_read=0,metric_calls=0)
+        if args.next_pair:payloads[name]['selection']='Lexicographically first SHA256-ranked source subset satisfying fixed domain and stratum quotas, pilot16 then48; metadata max-flow only; '+names[0]+' before '+names[1]
         if name=='k1plus':payloads[name]['long_proxy_rows']=[dict(row,**clean[sid],vocal_class=labels[sid]['vocal_class']) for sid in pilot for row in sorted([r for r in frame['rows'] if r['source_id']==sid],key=lambda r:rank(r['id']))[:3]]
-    assert not set(payloads['k1plus']['source_ids']).intersection(payloads['k6']['source_ids'])
+    assert not set(payloads[names[0]]['source_ids']).intersection(payloads[names[1]]['source_ids'])
     for name,payload in payloads.items():targets[name].write_text(json.dumps(payload,indent=2)+'\n')
     print(json.dumps({name:dict(path=str(p),sha256=sha(p),sources=64,pilot=16) for name,p in targets.items()}))
 
