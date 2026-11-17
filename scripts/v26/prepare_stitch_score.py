@@ -1,0 +1,87 @@
+"""Package one source per CPU job for the frozen 90-second K7 pilot."""
+import ast,base64,hashlib,json,subprocess,sys,zlib
+from datetime import datetime,timezone
+from pathlib import Path
+sys.path.insert(0,'scripts/v25')
+from prepare_t0 import unpack
+from prepare_ear_pair import verified
+
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def main():
+    assert not Path('STOP').exists() and not Path('../../STOP').exists()
+    cp=Path('outputs/v26/cohorts/k7_train64.json');cohort=json.loads(cp.read_text())
+    ids=cohort['pilot_source_ids'];assert len(ids)==len(set(ids))==16
+    assert subprocess.check_output(['git','show','HEAD:'+str(cp)])==cp.read_bytes()
+    ip,im,ir=verified('v26-k7-inference-pilot-r1','stitch-inference/result.json')
+    assert ir['status']=='COMPLETE_K7_WAVEFORM_PILOT_INFERENCE' and ir['cohort_sha256']==sha(cp)
+    assert ir['n_sources']==16 and ir['source_ids']==ids and im['account']=='lquangnhtt'
+    assert len(ir['identity_checks'])==2 and all(r['all_pass'] for r in ir['identity_checks'])
+    sp,sm,sr=verified('v26-k7-stage-long-proxy-r1','fresh-stage/result.json')
+    assert sr['cohort_sha256']==sha(cp) and sr['n_items']==48 and sr['n_sources']==16
+    assert ir['stage_sha256']==sha(sp)
+    for pin in im['outputs']+sm['outputs']:assert sha(pin['path'])==pin['sha256']
+    inputs=[cp,ip,sp,Path('docs/v26/prereg/K7.md'),Path('docs/v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md')]
+    fp,fm,fr=verified('v26-k7-score-tests-r1','stitch-score-tests/result.json')
+    assert fr['all_pass'] and fr['tests']==9;inputs.append(fp)
+    for n,p in [('stitch_contract.py','scripts/v26/stitch_contract.py'),('k4_contract.py','scripts/v26/k4_contract.py'),
+                ('pilot_contract.py','scripts/v26/pilot_contract.py'),('test_stitch_score.py','tests/v26/test_stitch_score.py')]:
+        assert sha(p)==fm['source_hashes'][n]
+    old=unpack(Path('outputs/v25/jobs/t0-score-r2/run.py'))
+    files={n:s for n,s in old['files'].items() if n!='t0_score_worker.py'}
+    paths={n:'scripts/v26/'+n for n in ['stitch_score_worker.py','stitch_contract.py','pilot_contract.py','k4_contract.py']}
+    paths.update({'test_stitch_score.py':'tests/v26/test_stitch_score.py','segments.py':'src/v25/toolkit/segments.py','align.py':'src/v25/toolkit/align.py'})
+    files.update({n:Path(p).read_text() for n,p in paths.items()})
+    for n,s in files.items():
+        if n.endswith('.py'):ast.parse(s,filename=n)
+    arms=['C','X','O','L10','E10','L5','L15','N10'];rows={r['source_id']:r for r in ir['rows']}
+    stage={r['id']:r for r in sr['rows']};commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+    packages=[]
+    for part,sid in enumerate(ids):
+        row=rows[sid];assert row['common_frames']==3966960 and not row['natural_contiguous_90s']
+        pins={p['path']:p for p in row['files']};first=stage[row['item_ids'][0]]
+        entry=dict(source_id=sid,item_id=row['item_id'],official_split='train',domain=row['vocal_class'],
+                   group=first['stratum'],input_group=first['group'],input_groups=row['input_groups'],arms={})
+        for arm in arms:
+            if arm in ['C','X']:pin=pins[f'audio/{sid}/{arm}.wav'];relative=pin['path']
+            else:
+                pin=row['arms'][arm];relative=pin['file']
+                assert row['arms'][arm]['record']['valid_support'][0]==0 and row['arms'][arm]['record']['valid_support'][1]>=3966960
+                assert pins[relative]['sha256']==pin['sha256']
+            entry['arms'][arm]=dict(path='stitch-inference/'+relative,sha256=pin['sha256'],source_id=sid,
+                                   source_ref=im['kernel_ref'],frames=3969000)
+        job=f'v26-k7-score-pilot-p{part:02d}-r1';owner='lquangnhtt';ref=owner+'/sc203-'+job
+        spec=dict(old['spec'],job=job,account=owner,kernel_ref=ref,code_commit=commit,item='k7',phase='pilot',
+            part=part,entries=[entry],source_ids=[sid],cohort_sha256=sha(cp),arms=arms,
+            source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})
+        spec['offline_bootstrap']=dict(spec['offline_bootstrap'],account=owner)
+        blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
+        code=('import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="'+blob+'"\n'
+            'if __name__=="__main__":\n'
+            '    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n'
+            '    for n,s in b["files"].items():\n'
+            '        p=Path(n);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s)\n'
+            '    sys.path.insert(0,str(Path.cwd()))\n'
+            '    from offline_bootstrap_worker import main as bootstrap\n    bootstrap(b["spec"]["offline_bootstrap"])\n'
+            '    from stage_metric_cache import main as stage\n    stage(b["spec"])\n'
+            '    from stitch_score_worker import main\n    main(b["spec"])\n')
+        ast.parse(code);assert len(code.encode())<1_000_000
+        meta=dict(id=ref,title='SC203 '+job,code_file='run.py',language='python',kernel_type='script',is_private=True,
+            enable_gpu=False,enable_internet=False,dataset_sources=['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'],
+            kernel_sources=[im['kernel_ref'],'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'])
+        m=dict(account=owner,kernel_ref=ref,code_commit=commit,inputs=[dict(ref=str(p),sha256=sha(p)) for p in inputs],
+            source_hashes=spec['source_hashes'],script_sha256=hashlib.sha256(code.encode()).hexdigest(),outputs=[],
+            start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,timeout_s=43200,
+            attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),result_path='stitch-score/result.json',
+            collect_roots=['stitch-score','runtime-lock.json'],source_ids=[sid],phase='pilot')
+        packages.append((job,code,meta,m))
+    assert all(not (Path('outputs/v25/jobs')/p[0]).exists() for p in packages)
+    for job,code,meta,m in packages:
+        folder=Path('outputs/v25/jobs')/job;folder.mkdir();(folder/'run.py').write_text(code)
+        for name,obj in [('manifest.json',m),('kernel-metadata.json',meta)]:(folder/name).write_text(json.dumps(obj,indent=2)+'\n')
+    print(json.dumps(dict(item='k7',parts=16,sources=16,submitted=False)))
+
+
+if __name__=='__main__':main()
