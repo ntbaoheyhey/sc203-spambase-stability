@@ -23,3 +23,8 @@ CPU dispatcher bỏ qua ba package enable_gpu; Codex phải poll/collect thủ c
 
 ## K7: chuẩn bị queue trước khi gate mở
 Rà factory thấy allocator/staging/inference K7 đã có gate pilot và long-proxy, nhưng CPU dispatcher chưa nhận prefix v26-k7. Thêm prefix/rank cho package đã commit; không mở cohort hoặc launch K7 trước prerequisite. Helper reload lấy PID từ process thật và nay yêu cầu receipt mới, tránh ghi đè bằng chứng lần V0. Hai file chỉ AST-check trên Mac; chưa reload phiên bản mới trước commit.
+
+Đã nạp code ở commit cabd81c32d; receipt `outputs/v28/provenance/dispatcher_k7_queue.json` xác nhận một dispatcher, chuyển trong idle window và không hủy job Kaggle.
+
+## K7b: giữ controls trên cùng lưới trước dữ liệu
+K7.md yêu cầu latent-overlap arm nhưng chưa có implementation. L_grid/W_grid dùng chung frame-aligned starts, initial consensus, zero reference và decoder/stitch; chỉ fusion sau mỗi Euler update khác nhau. Không gán chênh lệch với L10 cho riêng fusion. Addendum `docs/v26/prereg/K7_LATENT_IMPLEMENTATION.md` khóa trước cohort/outcomes K7. Fixture mới chỉ synthetic trên Kaggle; không mở cohort hoặc inference trước K1+ pilot/long diagnostics. No-fusion GPU identity cả hai workers vẫn là gate riêng, chưa được thay bởi AST/CPU fixtures.
