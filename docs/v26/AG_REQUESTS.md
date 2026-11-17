@@ -117,3 +117,5 @@ Output chính xác: `AGR27_V0_VERDICT_CONSISTENCY.md`; tối đa 5 claims, file:
 ## AGR28 (P2) — AGR26 sửa vòng duy nhất 1/1
 Câu hỏi duy nhất: có nguồn audio gốc nào thực sự so clean reference với degraded input/output pass đầu trên cùng mô hình, thay vì chỉ dùng thuật ngữ oracle/self-conditioning không?
 Output chính xác: `AGR26_AUDIO_REFERENCE_PRIOR_ART_CORRECTED.md`; tối đa 3 claims, URL/version/section đã mở và arms thực so. AGR26 không có source cho oracle “theoretical ceiling”; Analog Bits v2 là ảnh/captioning và đổi training, không chứng minh temporal coherence audio. K6 design fact không chứng minh novelty. K6 đã KILL oracle; không đề xuất retry hoặc đổi gate. Nếu không tìm thấy, ghi truy vấn/phạm vi thật, không claim không tồn tại. Đây là vòng sửa cuối; claim còn không được hỗ trợ bị loại. Không compute/listening, không viết repo; AGR27 vẫn làm consistency V0.
+
+AGR27 cập nhật 2026-11-17T18:24:07.848676+00:00: V_TRACK thêm bảng controls raw/aligned từ cùng aggregate đã khóa, SHA256 `13cfee1124099b66eb5af69510015f41c6189108f43e899de9c1293fee272d28`. R2 §6 thêm diễn giải controls; verdict/gate không đổi. Dùng bản mới nhất và ghi SHA thực đọc.

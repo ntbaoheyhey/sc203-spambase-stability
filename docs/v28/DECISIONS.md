@@ -76,3 +76,6 @@ Ba preparer profile từng mặc định parity-r2 dù ref này SUBMISSION_REJEC
 
 ## 2026-11-17T18:21:11.293607+00:00 — K5 scale chỉ đúng arms đã chọn
 Stage p0 COMPLETE và hai output hashes PASS; package inference p0 dùng U10/R10,16 nguồn mới cùng owner lquangnhtt và nguyên core/adapter pilot. Stage p1/p2 do dispatcher đang chạy, không trùng refs. Inference không giải phóng profile hoặc aggregate FAD transport. Commit package trước GPU; job.py đọc quota thật/cap/exact-ref từng lần.
+
+## 2026-11-17T18:37:46.712743+00:00 — chuẩn bị aggregate K5 cùng owner
+Đã kiểm bốn scorer K5 pilot cùng source map/common support; model/core/adapter trong pilot và ba package scale giữ nguyên. Route mới mount trực tiếp score parts trên lquangnhtt và gọi nguyên heldout_scalar_worker, heldout_fad_shard, heldout_finish_worker. Giữ confirmation56 ngoài selection8, all64 chỉ mô tả, profile head/tail/whole, raw/aligned, estimator, seed và gate. Chỉ AST/hash/source review trên Mac; không numerical test hoặc fixture mới. Chưa tạo package aggregate hay submit: phải có parity PASS thật và đủ score64. Entry cũ đã chặn automatic embedding transport. Khả thi runtime chưa được chứng minh bằng job thật; không tự fallback hoặc thêm remedy parity. Chi tiết `K5_OWNER_AGGREGATE.md`; receipt `outputs/v28/provenance/k5_owner_aggregate_preparation.json`.

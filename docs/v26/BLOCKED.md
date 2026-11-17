@@ -13,3 +13,6 @@
 
 ### 2026-11-17T18:21:11.293607+00:00 — nhánh sau verdict và các gate còn đóng
 K6 đã KILL oracle, V0 đã KILL tuyến thử; không mở deployable/V1. K5 qua point gate, bắt đầu staging/inference đúng R10/U10; scoring vẫn cần profile PASS, không dùng --profile position để lách v28a. `prepare_heldout_analysis.py` còn bắt source-map byte-identical giữa pilot/scale và tự gọi embedding transport; chưa dùng nó. Route FAD phải cùng owner lquangnhtt trước, transport chỉ sau bằng chứng không thể chạy cùng owner và tối đa một remedy. Profile r4 FAIL vẫn park; các preparer bỏ default r2, nay cần receipt PASS chỉ định tường minh; không đổi các assertions hoặc16 holds.
+
+### 2026-11-17T18:39:28.560139+00:00 — route K5 cùng owner đã chuẩn bị, vẫn giữ parity hold
+Đã viết helper aggregate private lquangnhtt, giữ nguyên contracts/scalar/FAD/merge. AST, source maps và guard từ chối r4 đã kiểm; không có package hoặc job aggregate mới. Entry heldout cũ nay đi route K5 cùng owner, automatic transport bị chặn. Parity và thiếu score64 vẫn chưa giải quyết; không tuyên bố runtime PASS. Receipt `outputs/v28/provenance/k5_owner_aggregate_preparation.json`.

@@ -9,10 +9,13 @@ from heldout_plan import scale_plan
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def main():
+def legacy_transport_main():
     parser=argparse.ArgumentParser();parser.add_argument('item',choices=['k2','k3','k5','k6'])
     parser.add_argument('--pilot-score-attempt',type=int,choices=[1,2,3],default=1);args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
+    raise RuntimeError('v28a: automatic embedding transport is disabled. For K5 use '
+        'scripts/v28/prepare_k5_owner_aggregate.py --parity-job <verified-PASS-job>. '
+        'Other heldout items require a same-owner route before transport can be considered.')
     item=args.item;owner='lquangnhtt' if item=='k5' else 'aajayagh';boundary=item in ['k2','k3']
     cp=Path('outputs/v26/cohorts')/(item+'_train64.json');cohort=json.loads(cp.read_text());ids=cohort['source_ids']
     pilot_phase='deployable-pilot' if item=='k6' else 'pilot'
@@ -108,6 +111,16 @@ def main():
         folder=Path('outputs/v25/jobs')/p['job'];folder.mkdir();(folder/'run.py').write_text(p['code'])
         for n,key in [('manifest.json','manifest'),('kernel-metadata.json','metadata')]:(folder/n).write_text(json.dumps(p[key],indent=2)+'\n')
     print(json.dumps(dict(item=item,packages=len(packages),confirmation_sources=56,all_sources=64,submitted=False)))
+
+
+def main():
+    parser=argparse.ArgumentParser(description='v28a: aggregate on the score-owning account')
+    parser.add_argument('item',choices=['k5'])
+    parser.add_argument('--parity-job',required=True)
+    args=parser.parse_args()
+    sys.path.insert(0,'scripts/v28')
+    from prepare_k5_owner_aggregate import prepare
+    prepare(args.parity_job)
 
 
 if __name__=='__main__':main()

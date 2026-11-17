@@ -1,3 +1,9 @@
+## 2026-11-17T18:39:28.560139+00:00 — R2 controls và chuẩn bị aggregate K5
+Đã kiểm: 24 dòng controls V0 khớp source-contrasts.jsonl; Markdown/PDF R2 khớp receipt build, giữ KILL và giới hạn pseudo-reference.
+Đã kiểm: K5 owner aggregate AST/source maps; r4 FAIL bị chặn trước tạo package. Không tính FAD hoặc transport mới.
+K5 p0/p1 RUNNING, p2 PREPARED; chỉ gửi khi live capacity và quota cho phép. K6/V0 đã KILL, K chưa WIN.
+Nguồn: `outputs/v28/provenance/{v0_controls_text_verified,r2_controls_build_verified,k5_owner_aggregate_preparation}.json`.
+
 ## 2026-11-17T18:16:20.841171+00:00 — K6 KILL; K5 qua point gate, chưa WIN
 - Đã kiểm: hai aggregate COMPLETE, 31 output hashes mỗi job PASS; K6 verdict viết trước K5.
 - K6 confirm8 oracle_g1: ΔViSQOL +0,004671 [−0,001977; +0,012879], ΔPQ −0,003978 [−0,012743; +0,002190]; g2 cũng dưới headroom.
