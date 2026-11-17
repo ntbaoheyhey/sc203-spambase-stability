@@ -119,3 +119,15 @@ Câu hỏi duy nhất: có nguồn audio gốc nào thực sự so clean referen
 Output chính xác: `AGR26_AUDIO_REFERENCE_PRIOR_ART_CORRECTED.md`; tối đa 3 claims, URL/version/section đã mở và arms thực so. AGR26 không có source cho oracle “theoretical ceiling”; Analog Bits v2 là ảnh/captioning và đổi training, không chứng minh temporal coherence audio. K6 design fact không chứng minh novelty. K6 đã KILL oracle; không đề xuất retry hoặc đổi gate. Nếu không tìm thấy, ghi truy vấn/phạm vi thật, không claim không tồn tại. Đây là vòng sửa cuối; claim còn không được hỗ trợ bị loại. Không compute/listening, không viết repo; AGR27 vẫn làm consistency V0.
 
 AGR27 cập nhật 2026-11-17T18:24:07.848676+00:00: V_TRACK thêm bảng controls raw/aligned từ cùng aggregate đã khóa, SHA256 `13cfee1124099b66eb5af69510015f41c6189108f43e899de9c1293fee272d28`. R2 §6 thêm diễn giải controls; verdict/gate không đổi. Dùng bản mới nhất và ghi SHA thực đọc.
+
+## AGR29 (P2) — consistency verdict K6/K5 sau AGR27/28
+Câu hỏi duy nhất: báo cáo K6/K5 và R2 có phân biệt đúng selection/confirmation, point gate, CI và phạm vi kết luận không?
+Output chính xác: `AGR29_K6_K5_VERDICT_CONSISTENCY.md`; tối đa 5 claims, file:line + SHA256/thời điểm thực đọc + evidence path, ghi PASS/FAIL. Đọc `docs/v28/K6_PILOT_VERDICT.md`, `docs/v28/K5_PILOT_VERDICT.md`, các prereg K6/K5, aggregate decision/runtime liên kết trong report và R2 bản mới nhất. Không compute, không bootstrap, không thay gate, không mở input/self K6 hoặc đổi mesh K5. Chỉ kiểm nội dung/nguồn và giới hạn; mỗi file một vòng sửa tối đa. Yêu cầu 2026-11-17T18:41:26.272565+00:00.
+
+## AGR30 (P2) — AGR27 sửa vòng duy nhất 1/1
+Câu hỏi duy nhất: ba claim consistency V0 có thể truy ngược tới đúng bytes báo cáo và evidence gốc nào? Output chính xác `AGR27_V0_VERDICT_CONSISTENCY_CORRECTED.md`, tối đa3claims. Mỗi hàng cần đường dẫn đầy đủ repo, SHA256 và thời điểm thực đọc (không ghi giờ tương lai), file:line/JSON field và kết luận hẹp. Claim controls cần dẫn giá trị từ source-contrasts.jsonl, không chỉ header V_TRACK:30. Claim gate-before-run cần prereg hash tại submission commit, không chỉ line41. Không compute/metric/bootstrap, không sửa gate; nếu chưa kiểm hash thì ghi chưa kiểm thay SELF_CHECK PASS. Đây là vòng sửa cuối.
+
+## AGR31 (P2) — AGR29 sửa vòng duy nhất 1/1
+Câu hỏi duy nhất: hai verdict K6/K5 và evidence31hash có được kiểm từ nguồn gốc thay vì lặp câu trong report không? Output chính xác `AGR29_K6_K5_VERDICT_CONSISTENCY_CORRECTED.md`, tối đa3claims. Ghi đường dẫn/SHA256/thời điểm thực đọc, JSON field decision và phạm vi hash check thật. Chỉ nói đã kiểm31hash nếu thực kiểm; nếu chỉ đọc receipt thì ghi rõ. Đọc lại K5/K6 report và R2 mới nhất đã sửa wording oracle/mesh; không đổi số/gate, không compute hoặc mở experiment. Đây là vòng sửa cuối.
+
+AGR26/28 đã đóng sau vòng sửa1/1; không làm thêm prior-art correction. Sau AGR30/31, chỉ nhận yêu cầu mới từ Codex.

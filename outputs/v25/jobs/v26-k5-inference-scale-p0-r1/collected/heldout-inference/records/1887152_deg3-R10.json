@@ -1,0 +1,116 @@
+{
+  "config": {
+    "mode": "EXACT",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": true,
+    "stitch": "fix",
+    "save_chunks": false,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 1
+  },
+  "input_frames": 1323000,
+  "decoded_frames": [
+    1320960
+  ],
+  "stitched_frames": 1323000,
+  "output_frames": 1323000,
+  "common_frames": 1320960,
+  "starts": [
+    0
+  ],
+  "n_chunks": 1,
+  "gain_db": 0.0,
+  "timings": {
+    "load_s": 0.0,
+    "io_s": 0.0,
+    "vae_encode_s": 1.516093796000007,
+    "inference_s": 1.5675485450000224,
+    "vae_decode_s": 1.8636965860000032,
+    "stitch_s": 0.04222269100000631
+  },
+  "trace": [
+    {
+      "stage": "encoded",
+      "shape": [
+        1,
+        64,
+        645
+      ],
+      "dtype": "torch.float32",
+      "samples": 645,
+      "rms": 1.037013292312622,
+      "peak": 3.9295122623443604,
+      "clamp_hits": 13831,
+      "over_range": 13831,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.10103098303079605,
+      "peak": 0.4665469229221344,
+      "clamp_hits": 0,
+      "over_range": 0,
+      "nonfinite": 0
+    }
+  ],
+  "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+  "wall_s": 5.00075461800003,
+  "run_id": "c5a16ab501e5476485a23f9aa63f736b",
+  "mesh": "R10",
+  "nfe": 10,
+  "timesteps": [
+    1.0,
+    0.829179584980011,
+    0.6937742233276367,
+    0.5780455470085144,
+    0.4753049314022064,
+    0.3819660246372223,
+    0.2958405315876007,
+    0.21547673642635345,
+    0.13985295593738556,
+    0.06821789592504501
+  ],
+  "step_widths": [
+    0.170820415019989,
+    0.13540536165237427,
+    0.11572867631912231,
+    0.10274061560630798,
+    0.09333890676498413,
+    0.08612549304962158,
+    0.08036379516124725,
+    0.0756237804889679,
+    0.07163506001234055,
+    0.06821789592504501
+  ],
+  "sum_dt": 1.0,
+  "method_patch_sha256": "89b27b72fabadad57a695824d733393ea1b4de478e060831d860f7dd1045d792",
+  "method_restored": true,
+  "export_s": 0.06554767099999026,
+  "arm": "R10",
+  "source_id": "1887152",
+  "selection_half": false,
+  "pass1_reused_runtime_s": 0.0,
+  "pipeline_s_including_export": 5.066302289000021,
+  "clean_reference_access": false,
+  "pilot_gate_sha256": "fdb127b3c631196ca88861ee716be2a15384786ad1ed2017055a0955fcfde663",
+  "runtime_scope": "Same pilot pipeline; self reference includes full zero_g1 pass1 and export"
+}

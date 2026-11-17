@@ -1,0 +1,164 @@
+{
+  "observed_utc": "2026-11-17T18:50:05.885439+00:00",
+  "head": "77ab9533f9b5e13d62bd2d90e0bd1b546a2aefc7",
+  "free_bytes": 218703077376,
+  "stops": {
+    "STOP": false,
+    "../../STOP": false
+  },
+  "dispatcher_pid": 10177,
+  "caffeinate_pid": 10178,
+  "live": [
+    {
+      "job": "v26-k6-score-oracle-pilot-p1-r1",
+      "ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p1-r1",
+      "live_status": "COMPLETE",
+      "manifest_status": "COMPLETE",
+      "outputs": 80,
+      "observed_utc": "2026-11-17T18:49:25.382418+00:00"
+    },
+    {
+      "job": "v26-k6-score-oracle-pilot-p2-r1",
+      "ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p2-r1",
+      "live_status": "COMPLETE",
+      "manifest_status": "COMPLETE",
+      "outputs": 80,
+      "observed_utc": "2026-11-17T18:49:26.543837+00:00"
+    },
+    {
+      "job": "v26-k6-score-oracle-pilot-p3-r1",
+      "ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p3-r1",
+      "live_status": "COMPLETE",
+      "manifest_status": "COMPLETE",
+      "outputs": 81,
+      "observed_utc": "2026-11-17T18:49:27.654213+00:00"
+    },
+    {
+      "job": "v26-k2-score-pilot-p0-r1",
+      "ref": "aajayagh/sc203-v26-k2-score-pilot-p0-r1",
+      "live_status": "RUNNING",
+      "manifest_status": "RUNNING",
+      "outputs": 0,
+      "observed_utc": "2026-11-17T18:49:28.730447+00:00"
+    },
+    {
+      "job": "v26-k2-score-pilot-p1-r1",
+      "ref": "aajayagh/sc203-v26-k2-score-pilot-p1-r1",
+      "live_status": "RUNNING",
+      "manifest_status": "RUNNING",
+      "outputs": 0,
+      "observed_utc": "2026-11-17T18:49:29.205021+00:00"
+    },
+    {
+      "job": "v26-k1plus-score-scale-p0-p0-r1",
+      "ref": "aajayagh/sc203-v26-k1plus-score-scale-p0-p0-r1",
+      "live_status": "RUNNING",
+      "manifest_status": "RUNNING",
+      "outputs": 0,
+      "observed_utc": "2026-11-17T18:49:29.621951+00:00"
+    },
+    {
+      "job": "v26-k1plus-score-scale-p0-p1-r1",
+      "ref": "aajayagh/sc203-v26-k1plus-score-scale-p0-p1-r1",
+      "live_status": "RUNNING",
+      "manifest_status": "RUNNING",
+      "outputs": 0,
+      "observed_utc": "2026-11-17T18:49:30.129407+00:00"
+    },
+    {
+      "job": "v26-k5-score-pilot-p3-r1",
+      "ref": "lquangnhtt/sc203-v26-k5-score-pilot-p3-r1",
+      "live_status": "COMPLETE",
+      "manifest_status": "COMPLETE",
+      "outputs": 70,
+      "observed_utc": "2026-11-17T18:49:25.013205+00:00"
+    },
+    {
+      "job": "v26-k5-inference-scale-p0-r1",
+      "ref": "lquangnhtt/sc203-v26-k5-inference-scale-p0-r1",
+      "live_status": "COMPLETE",
+      "manifest_status": "COMPLETE",
+      "outputs": 55,
+      "observed_utc": "2026-11-17T18:49:25.437827+00:00"
+    },
+    {
+      "job": "v26-k5-inference-scale-p1-r1",
+      "ref": "lquangnhtt/sc203-v26-k5-inference-scale-p1-r1",
+      "live_status": "COMPLETE",
+      "manifest_status": "COMPLETE",
+      "outputs": 55,
+      "observed_utc": "2026-11-17T18:49:26.543680+00:00"
+    },
+    {
+      "job": "v26-k5-inference-scale-p2-r1",
+      "ref": "lquangnhtt/sc203-v26-k5-inference-scale-p2-r1",
+      "live_status": "RUNNING",
+      "manifest_status": "QUEUED",
+      "outputs": 0,
+      "observed_utc": "2026-11-17T18:49:27.056288+00:00"
+    }
+  ],
+  "automations": [
+    {
+      "id": "sc203-v28-phi-n-m-i-t-th-c",
+      "name": "SC203 v28 phiên mới tự thức",
+      "status": "ACTIVE",
+      "target_thread_id": "01a1e9cb-72c0-7210-83fb-9039f0a67028",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15"
+    },
+    {
+      "id": "sc203-v27-t-th-c",
+      "name": "SC203 v27 tự thức",
+      "status": "PAUSED",
+      "target_thread_id": "01a1e975-edce-77e3-b34e-71a4f47a6ba7",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15"
+    },
+    {
+      "id": "sc203-msr-l-u-handoff-m-i-30-ph-t",
+      "name": "SC203 MSR — lưu handoff mỗi 30 phút",
+      "status": "PAUSED",
+      "target_thread_id": "01a1957a-bab9-7ce2-a92b-0dfd06c34498",
+      "rrule": "FREQ=MINUTELY;INTERVAL=30"
+    },
+    {
+      "id": "sc203-v5-nh-c-ti-p-t-c-m-i-gi",
+      "name": "SC203 v5 — khôi phục công việc mỗi giờ",
+      "status": "PAUSED",
+      "target_thread_id": "01a1aec2-d280-7af0-b6a1-3c526bf6fa4d",
+      "rrule": "FREQ=HOURLY;INTERVAL=1"
+    },
+    {
+      "id": "sc203-kaggle-ch-y-v-theo-d-i-th-nghi-m",
+      "name": "SC203 Kaggle — chạy và theo dõi thí nghiệm",
+      "status": "PAUSED",
+      "target_thread_id": "01a1a229-d2a2-7621-a511-15266ab43f8c",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15"
+    }
+  ],
+  "automation_action": "Viewed existing active matching-thread schedule; no duplicate created",
+  "legacy_hashes_verified": [
+    {
+      "path": "docs/v16/figures/v18/comp_envelopes.pdf",
+      "sha256": "f1fbe53bbe4f10543218d62fd9fe01793d32e657738a1a9d30132d9214f954c9"
+    },
+    {
+      "path": "docs/v16/figures/v18/comp_gain.pdf",
+      "sha256": "284719364b786f83d2177a1ce20001fa611be398c33a6e49d32fc87608d8f000"
+    },
+    {
+      "path": "registry/runs.jsonl",
+      "sha256": "7fce64dfc400ac75ba1ffc3bca3adcfcc049cb7d95bc4044eabe1fab04a1928a"
+    },
+    {
+      "path": "registry/v15-runs.jsonl",
+      "sha256": "562274b092a07a3d33904fdd049b9296a00988fbf518d39030cb6578b2e27c64"
+    },
+    {
+      "path": "registry/v16-runs.jsonl",
+      "sha256": "cf8dd15a59f614536a73ad5a0122c842a2b03bb13dc29ef04174824310c55cbb"
+    }
+  ],
+  "k5_outputs_reverified": 110,
+  "r2_scope_receipt_verified": true,
+  "scientific_execution_on_mac": false
+}

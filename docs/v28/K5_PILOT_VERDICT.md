@@ -21,7 +21,7 @@ Delta so U10; source-bootstrap percentile CI95, 10.000 paired draws, seed2026111
 
 ## Raw/aligned all16 mô tả
 
-Bảng dưới dùng whole common support; aligned không thay primary raw hoặc gate confirmation. Các contrast matched-guidance được giữ để tránh quy tác động đổi guidance cho reference.
+Bảng dưới dùng whole common support; aligned không thay primary raw hoặc gate confirmation. Hai mesh được so với cùng U10, giữ conditioning và số bước đã khóa.
 
 | Contrast | Alignment | ΔViSQOL [CI95] | ΔPQ [CI95] |
 |---|---|---|---|
@@ -39,6 +39,6 @@ Nguồn bảng: [PQ](../../outputs/v25/jobs/v26-k5-aggregate-pilot-r1/collected/
 | T10-U10 | +0.020650 [+0.008313; +0.032505] |
 | R10-U10 | +0.050985 [+0.033350; +0.067996] |
 
-Worker inference wall_s=238.60412343900003; model load riêng theo worker=[7.522172275000003, 7.518448379000006]. Scope ghi trong receipt: pipeline gồm reference/policy/export, giữ first-call warmup. Không dùng chênh quota toàn account làm runtime riêng cho job.
+Worker inference wall_s=238.60412343900003; model load riêng theo worker=[7.522172275000003, 7.518448379000006]. Runtime dùng pipeline inference/export ghi cho từng arm, giữ first-call warmup và báo setup riêng. Không dùng chênh quota toàn account làm runtime riêng cho job.
 
 Giữ R10 với U10 và cohort64 đã khóa; scale xác nhận trên 56 nguồn ngoài first8 selection, all64 chỉ mô tả. Cần raw primary CI>0 cùng whole NI cho ViSQOL/PQ/Mel-SSIM/KL/FAD và runtime trước WIN. K5 không tự có ngoại lệ cho profile decision đang FAIL; chuẩn bị stage/inference độc lập không giải phóng scorer hoặc thay evaluator/source binding. Không tăng NFE hoặc đổi lưới theo outcome.

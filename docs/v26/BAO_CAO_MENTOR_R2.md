@@ -43,7 +43,7 @@ Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s.
 | Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | Cohorts riêng 64 đã khóa; fixtures 7/7 PASS; K2/K3 inference COMPLETE 16; identity PASS, K3 shape 646 PASS; chưa verdict |
 | Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 chọn R10; SCALE_TO_64 theo point gate yếu, chưa WIN. K7 đóng tới verdict scale K1+ |
 
-K6 confirm8, oracle_g1−zero_g1 raw whole: ΔViSQOL +0,004671 [−0,001977; +0,012879], ΔPQ −0,003978 [−0,012743; +0,002190]. Oracle_g2 cũng dưới ngưỡng headroom; **KILL**, không chạy input/self-ref. Runtime oracle_g1 tăng +0,5930 s/source [+0,5568; +0,6243]. Đây là upper bound thực dụng clean first10s encoded riêng, không phủ định mọi reference conditioning. [Verdict K6](../v28/K6_PILOT_VERDICT.md).
+K6 confirm8, oracle_g1−zero_g1 raw whole: ΔViSQOL +0,004671 [−0,001977; +0,012879], ΔPQ −0,003978 [−0,012743; +0,002190]. Oracle_g2 cũng dưới ngưỡng headroom; **KILL**, không chạy input/self-ref. Runtime oracle_g1 tăng +0,5930 s/source [+0,5568; +0,6243]. Clean first10s encoded riêng là điều kiện tham chiếu cụ thể đã thử, chưa chứng minh là upper bound của mọi reference conditioning. [Verdict K6](../v28/K6_PILOT_VERDICT.md).
 
 K5 first8 chọn R10; confirm8 ΔViSQOL +0,000318 [−0,005002; +0,004154], ΔPQ −0,004269 [−0,007709; −0,001485]. Một primary point dương đủ gate đã khóa nên **SCALE_TO_64**, nhưng chưa có gain xác nhận; không đổi gate sau số liệu. Runtime tăng +0,050985 s/source [+0,033350; +0,067996]. Scale phải xác nhận trên56 ngoài selection8 và đủ NI. [Verdict K5](../v28/K5_PILOT_VERDICT.md).
 
