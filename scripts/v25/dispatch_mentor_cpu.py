@@ -114,6 +114,8 @@ def candidate(path):
 
 
 def launch_allowed(path):
+    if read_json(path).get('v28a_profile_pending'):
+        return False
     if path.parent.name.startswith('v26-k4-p'):
         proof=Path('outputs/v25/jobs/v26-k4-tests-r1/collected/k4-tests/result.json')
         if not proof.exists() or not read_json(proof).get('all_pass'):

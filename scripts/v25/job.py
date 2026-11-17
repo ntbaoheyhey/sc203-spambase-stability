@@ -33,6 +33,7 @@ def main():
     if args.action == 'submit':
         print((root/'docs/v25/STATE.md').read_text(), flush=True)
         assert manifest['status'] == 'PREPARED'
+        assert not manifest.get('v28a_profile_pending'), 'v28a decision profile parity/repackaging is still pending'
         source = (folder/'run.py').read_text()
         assert hashlib.sha256(source.encode()).hexdigest() == manifest['script_sha256']
         committed = subprocess.check_output(['git','show','HEAD:'+str(folder/'run.py')])
@@ -45,7 +46,7 @@ def main():
             reading=[root/'docs/v26'/n for n in ['REQUEST_v26.md','LEARNING_NOTES.md','STATE.md']]
             if (root/'docs/v28/REQUEST_v28.md').exists():
                 reading.extend(root/p for p in [
-                    'docs/v28/REQUEST_v28.md', 'docs/v27/LEARNING_v27.md',
+                    'docs/v28/REQUEST_v28.md', 'docs/v28/REQUEST_v28a.md', 'docs/v27/LEARNING_v27.md',
                     'docs/v28/LEARNING_v28.md'])
             reading.append(Path.home()/'Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md')
             manifest['v26_pre_submit_readback']=[dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in reading]
@@ -271,10 +272,13 @@ def main():
             result_path = folder/'collected'/manifest.get('result_path','t0/result.json')
             if result_path.exists():
                 result = read_json(result_path)
-                manifest['gpu_hours'] = result.get('gpu_h', result['wall_s']*2/3600)
+                wall_s = result.get('wall_s')
+                manifest['gpu_hours'] = result.get('gpu_h', wall_s*2/3600 if wall_s is not None else None)
                 if not read_json(folder/'kernel-metadata.json')['enable_gpu']:
-                    manifest['cpu_hours'] = result['wall_s']/3600
+                    manifest['cpu_hours'] = wall_s/3600 if wall_s is not None else None
                     manifest['gpu_hours'] = 0
+                if wall_s is None:
+                    manifest['runtime_missing_reason'] = 'Worker result does not report wall_s; runtime remains unknown'
                 manifest['failure_cause'] = None if result['status'].startswith('COMPLETE') else 'See worker JSON and kernel.log'
             elif status in ['ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
                 manifest['failure_cause'] = 'No worker result; inspect kernel.log before retry'

@@ -1,5 +1,7 @@
 # Quy tắc chống dừng và trôi hướng — v28
 
+Bổ sung v28a: mọi lần thức dậy, sau compaction và trước submission đều đọc `docs/v28/REQUEST_v28a.md` cùng resume files. Hold PREPARED có hiệu lực kể cả manifest đã commit. K7 chỉ tiếp tục sau long-proxy đã chấm và verdict scale K1+.
+
 Bảng dưới giữ nguyên văn yêu cầu người dùng; áp dụng từ phiên này. STOP chỉ được xét từ file hiện tồn tại hoặc lệnh người dùng mới hơn lần resume.
 
 | What happened before | Rule now |

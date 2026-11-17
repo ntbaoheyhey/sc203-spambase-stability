@@ -7,3 +7,5 @@ Lịch sử phiên đầu: đã cập nhật và bật lại `sc203-v27-t-th-c` 
 Thông điệp: `Tiếp tục v28: đọc docs/v28/REQUEST_v28.md, docs/v27/LEARNING_v27.md, docs/v28/LEARNING_v28.md và docs/v26/STATE.md, làm tiếp ngay, không hỏi lại.`
 
 Receipt lịch sử: `outputs/v28/provenance/resume_v28.json`. Scheduler tương lai chưa được coi là đã chạy.
+
+Bổ sung v28a 2026-11-17T17:16:33.469908+00:00: lịch hiện hữu đã cập nhật prompt đọc thêm `docs/v28/REQUEST_v28a.md`, ưu tiên K6/K5/K2, giữ hold decision và gate K7 mới.

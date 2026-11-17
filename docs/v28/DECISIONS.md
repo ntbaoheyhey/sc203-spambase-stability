@@ -1,5 +1,10 @@
 # Quyết định v28
 
+## 2026-11-17T17:14Z — v28a: khóa profile decision trước scale outcome
+Đã đọc bản sửa nguyên văn `docs/v28/REQUEST_v28a.md`. Chưa mở số chất lượng scale trong phiên này. Giữ nguyên cohort, gate, estimator, bootstrap và alignment toàn bộ arms. Profile decision chỉ tính head/tail/whole raw/aligned và CLAP; riêng K3 giữ last3 trên full support vì đó là primary đã prereg. Bỏ cửa sổ vị trí, first10 và phase profile; giữ chẩn đoán E3/E5 K2 đã khóa. Chỉ thêm một fixture: một nguồn K1+ pilot đã chấm, so tail/whole với bytes lịch sử trên Kaggle. Các job đã submit giữ nguyên; 16 manifest PREPARED có explicit hold ở cả dispatcher và submit helper đến parity PASS và package mới được commit. Không mở thêm K7 trước long-proxy và verdict scale. Ưu tiên FAD CI cùng owner, không mặc định chạy transport.
+
+Đã tái hiện lỗi collector: fixture K7 đã COMPLETE nhưng result không có wall_s, collector truy cập trực tiếp gây KeyError. Remedy1 chỉ chấp nhận runtime thiếu và ghi unknown, không bịa 0 CPU-h, không đổi science hoặc rerun fixture. Lịch v28 hiện hữu đã thêm REQUEST_v28a vào prompt; không tạo lịch trùng. Bằng chứng trạng thái: `outputs/v28/provenance/v28a_resume_refs.json`.
+
 ## Reconcile phiên đầu
 - Đã kiểm HEAD mới hơn mốc prompt; giữ toàn bộ kết quả đã DONE và C1–C9 đã viết. Không chạy lại Phase A hoặc fixtures cũ.
 - Bật lại automation hiện có theo lệnh resume; không thay target chat hoặc chu kỳ.

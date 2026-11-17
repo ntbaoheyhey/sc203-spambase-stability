@@ -22,6 +22,7 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3', 'k5'])
+    parser.add_argument('--profile',choices=['decision','position'],default='decision')
     phases=parser.add_mutually_exclusive_group()
     phases.add_argument('--scale-part',type=int,choices=range(3))
     phases.add_argument('--deployable',action='store_true')
@@ -140,7 +141,7 @@ def main():
         folder = Path('outputs/v25/jobs')/job
         folder.mkdir(exist_ok=False)
         spec = dict(old['spec'], job=job, account=owner, kernel_ref=ref, code_commit=commit,
-                    part=part, item=args.item, phase=phase, entries=selected,
+                    part=part, item=args.item, phase=phase, entries=selected,scoring_profile=args.profile,
                     source_ids=[r['source_id'] for r in selected], cohort_sha256=sha(cp),
                     arms=['C', 'X']+model_arms,
                     source_hashes={n: hashlib.sha256(s.encode()).hexdigest() for n, s in files.items()})
