@@ -1,7 +1,7 @@
-2026-11-17 13:26:35 VN — HEAD 7c85f02540100b2f595931f7816195523ebacdd2
+2026-11-17 13:26:35 VN — HEAD 2de6bff217bb6bd0fcfeef7e2e6ff98045c1abb5
 Mục tiêu: cải thiện SonicMaster và viết bài báo qua audit inference TRAIN, paired arms và source CI.
 Milestone: T6 đủ510 nhãn/hash PASS; K1+64 và K6 riêng64 đã khóa trước metric; M1 freeze sau23:59 VN.
-K hiện tại: K4 fixtures6/6 PASS; 4 scorer parts PREPARED; pilot K1+/K6 chưa staging/inference.
+K hiện tại: K4 fixtures6/6 PASS; 4 scorer parts PREPARED; K1+/K6 stage-pilot PREPARED, chưa submit/inference.
 Dispatcher: một PID25817, mã mới chưa reload; live API đã kiểm13:23 VN, sáu CPU jobs RUNNING.
 RUNNING: lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p5-r1; lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p6-r1
 RUNNING: lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p7-r1; lquangnhtt/sc203-v25-a-sweep-p09-lquangnhtt-score-p8-r1
