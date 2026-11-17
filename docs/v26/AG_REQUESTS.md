@@ -1,0 +1,15 @@
+# Yêu cầu đọc cho Antigravity — v26
+
+Codex là bên chạy Kaggle, sửa repo và git. Antigravity chỉ đọc repo/PDF/web; chỉ ghi `~/Documents/ChatGPT/sc203-ag-v26/`. Không chạy Kaggle, không sửa repo, không dùng git để ghi. Cập nhật OUTBOX_AG.md ở thư mục đó với tên output, nguồn đã thực sự mở, phần chưa kiểm. Các kết luận chỉ được Codex dùng sau import SHA và tự kiểm ≥3 claims/file. Root nghiên cứu: `/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel`.
+
+## AGR-01 — P1: audit SonicMaster
+Câu hỏi: mọi mismatch train/inference và lỗi kiểu SkipChunk ở bản ghim ab32b2d và upstream HEAD hiện hành là gì? Đọc toàn bộ repo chính thức (inference, training, loader, configs, README), GitHub issues; mở đầu bằng `docs/v25/PIPELINE_MAP.md`, `src/v25/engine/core.py`, `outputs/v25/provenance/upstream/`, `docs/v26/REQUEST_v26.md` §5. Ghim SHA HEAD/thời điểm; mỗi claim có file:line, đoạn code ngắn, cơ chế, confidence, cheap paired test; phân biệt fact/hypothesis và vấn đề đã biết. Output: `AUDIT_SONICMASTER.md`.
+
+## AGR-02 — P1: audit liên repo
+Câu hỏi: chunk/carry/pad/decode/stitch có cùng mẫu lỗi ở mô hình mở nào? Đọc TangoFlux, stable-audio-tools, AudioSR, Apollo, AudioCraft/MusicGen, Demucs (đối chứng overlap-add đúng), thêm mô hình music restoration/mastering mở nếu có. Ghim commit, entrypoint, file:line và code, độ dài hỗ trợ, precision/export; không suy từ README. Đề xuất ≤2 phép thử cùng Kaggle setup, <1 GPU-h/model; chưa được chạy. Output: `CROSS_REPO_AUDIT.md`.
+
+## AGR-03 — P1: dataset và degradation
+Câu hỏi: dataset SonicMaster có các đoạn liên tiếp thật của cùng bài (song id, offset) không; code degradation có public không? Đọc dataset card/schema/metadata ở revision ghim và bản mới; `docs/v25/learn/K1.md:17–25`, `outputs/v25/provenance/longform_metadata_audit.json` (tìm đường đúng nếu khác). Cũ đã báo mỗi source một interval30s: kiểm lại, không biến ba degradation cùng interval thành long-form thật. Trả URL/revision, keys, ví dụ identity/offset, phạm vi đã mở, phương án 60–120s hoặc proxy trung thực. Output: `DATASET_FACTS.md`.
+
+## AGR-04 — P2: literature
+Câu hỏi: đóng góp audit/fix inference không retrain đặt ở đâu trong related work? Mở ≥25 nguồn, ≥10 năm2024–2026: long-form chunked diffusion/flow audio, training-free fixes, reference conditioning, artifact đánh giá (clean-fid aliased resizing), audit/reproducibility, music restoration/mastering. Mỗi paper có URL/DOI, năm, phần/trang thực sự đã đọc, claim + giới hạn, implementation nếu có; không ghi đã đọc PDF khi chỉ đọc abstract. Output: `LIT_MAP.md` và một note/paper trong thư mục riêng cùng OUTBOX.

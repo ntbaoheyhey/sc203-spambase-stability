@@ -344,3 +344,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 - 17/11/2026 09:57 VN — recovery16 logical attempt 3 đóng gói từ acceptance 9/9 và probe J15; cùng metadata, đúng 16 joint. Commit trước dispatcher, không gửi lại ref cũ. PDF 6/13, visual trang 4/8 đạt.
 
 - 17/11/2026 10:06 VN — PAUSED_BY_USER: STOP, CPU 28295 đã dừng; không đọc API/hủy Kaggle sau STOP. Lưu recovery3 RUNNING snapshot và score p6 đã thu; registry 52282 hàng đã kiểm. Handoff/receipt và freeze helper chưa chạy đã bảo toàn.
+
+- 2026-11-17T05:19:49.694566+00:00 — v26 resume theo yêu cầu mới: receipt trước gỡ STOP, 5 legacy SHA đúng; poll 10 exact refs, thu 9 terminal/hash/registry; không resubmit. Ưu tiên mới inference-pipeline audit; receipt outputs/v26/provenance/resume_v26_20261117T051819Z.json.
