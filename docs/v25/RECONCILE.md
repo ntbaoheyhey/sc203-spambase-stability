@@ -352,3 +352,5 @@ RESEARCH_NOTEBOOK, PAPER_ANATOMY (6bài), K1_SKIPCHUNK, METHOD_CANDIDATES và SC
 - 2026-11-17 13:00 VN v26: live poll 6 RUNNING; 4 C-stage COMPLETE/12 hashes PASS/510 eligible; K4 fixtures6/6 PASS; đúng một dispatcher25817; T6 packages4 PREPARED, chưa label/inference mới.
 
 - 17/11/2026 13:26 VN v26: T6 extension4/4 COMPLETE,510 labels/24 hashes verified; registry54113/11 files; K1+64/K6 disjoint64 locked before metrics, no inference yet.
+
+- 2026-11-17T14:34:55.478158+07:00 — v26 resume: 11 exact refs đều RUNNING, một dispatcher PID83696; expansion TRAIN đã duyệt. K5 fixture package đã review AST/hash, chưa numerical execution; bổ sung candidate CPU cho K5. Receipt `outputs/v26/provenance/resume_check_20261117T073332Z.json`.
