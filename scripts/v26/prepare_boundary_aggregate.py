@@ -55,6 +55,7 @@ def main():
     spec=dict(job=job,kernel_ref=ref,account='aajayagh',code_commit=commit,item=args.item,phase='pilot',
               cohort=cohort,cohort_sha256=sha(cp),parts_by_support=parts,arms=['C','X']+model_arms,contrasts=pairs,baseline_arm=baseline,
               offline_bootstrap=dict(prior['spec']['offline_bootstrap'],account='aajayagh'))
+    spec['analysis_regions']=['head','tail','whole']+(['last3'] if args.item=='k3' else [])
     spec['inference_runtime']=dict(arms=model_arms,model_load_s_by_worker=ir['model_load_s_by_worker'],worker_wall_s=ir['wall_s'],
         rows=[dict(source_id=r['source_id'],arms={a:r['arms'][a]['record']['pipeline_s_including_export'] for a in model_arms}) for r in ir['rows']])
     if args.item=='k2':

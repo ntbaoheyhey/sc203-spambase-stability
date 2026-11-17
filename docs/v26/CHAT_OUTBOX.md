@@ -1,3 +1,10 @@
+## 18/11 — M2 đóng DONE WITH GAPS
+Đã kiểm: W4 COMPLETE/hash PASS; 192 nguồn mô tả, 0 nhóm xác nhận và không mã measured.
+Hai CSV đã xuất: 16.896/2.112 hàng, giữ NA; 0 metric mới, không fit ngưỡng/chọn phương pháp.
+R2 và TAXONOMY đã cập nhật; freeze M1 bất biến đã push.
+Nguồn: `outputs/v25/provenance/mentor_tables_export.json`, W4 result/manifest.
+Không suy rằng SonicMaster không có lỗi; E1 chưa là detector robotic validated.
+
 ## 2026-11-17T17:01:01.517868+00:00 — M1 đã chốt DONE WITH GAPS
 Đã kiểm: frozen_utc=2026-11-17T16:59:22.404940+00:00; không gia hạn, không có adopted pair ở vocal/no-vocal.
 Nguồn: `outputs/v25/provenance/m1_freeze.json`; helper ghim chạy nguyên byte, không scientific computation.

@@ -32,6 +32,7 @@ def main(spec):
     scale=len(ids)==64
     if scale:assert ids==spec['cohort']['source_ids'] and spec.get('decision_override') is not None
     primary=spec['primary_arm'];baseline=spec['baseline_arm'];PAIRS=spec['contrasts']
+    analysis_regions=spec.get('analysis_regions')
     rows={};embeddings={};profiles={};seen=set();bindings=set();regions={}
     for pin in spec['parts']:
         hits=[p for p in Path('/kaggle/input').rglob(pin.get('result_path','paired-score/result.json')) if sha(p)==pin['sha256']];assert len(hits)==1
@@ -41,12 +42,17 @@ def main(spec):
         for f in r['files']:assert sha(base/f['path'])==f['sha256']
         for p in sorted((base/'rows').glob('*.jsonl')):
             for line in p.read_text().splitlines():
-                x=json.loads(line);key=(x['source_id'],x['arm'],x['aligned'],x['region']);assert key not in rows;rows[key]=x
+                x=json.loads(line)
+                if analysis_regions is not None and x['region'] not in analysis_regions:continue
+                key=(x['source_id'],x['arm'],x['aligned'],x['region']);assert key not in rows;rows[key]=x
                 regions[x['region']]={k:x[k] for k in ['region','kind','start','stop']}
         for p in sorted((base/'embeddings').glob('*.jsonl')):
             for line in p.read_text().splitlines():
-                x=json.loads(line);key=(x['source_id'],x['arm'],x['aligned'],x['region']);assert key not in embeddings;embeddings[key]=x['embedding']
+                x=json.loads(line)
+                if analysis_regions is not None and x['region'] not in analysis_regions:continue
+                key=(x['source_id'],x['arm'],x['aligned'],x['region']);assert key not in embeddings;embeddings[key]=x['embedding']
         for p in sorted((base/'phase').glob('*.jsonl')):
+            if analysis_regions is not None:continue
             for line in p.read_text().splitlines():
                 x=json.loads(line);key=(x['source_id'],x['arm'],x['aligned']);assert key not in profiles;profiles[key]=x['phase_mse']
     assert seen==set(ids) and len(bindings)==1
@@ -110,6 +116,7 @@ def main(spec):
     heatmaps=[('native1s',['mel_ssim','kl','pq']),('context10s',['pq','visqol','mel_ssim']),('block2048',['kl','mse','stereo_abs_error'])]
     for kind,metrics in heatmaps:
         reglist=sorted([k for k,v in regions.items() if v['kind']==kind],key=lambda k:regions[k]['start'])
+        if len(reglist)<2:continue
         fig,axes=plt.subplots(2,len(metrics),figsize=(14,6),squeeze=False)
         for i,aligned in enumerate([False,True]):
             for j,metric in enumerate(metrics):

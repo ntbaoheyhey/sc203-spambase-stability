@@ -30,10 +30,20 @@ def main(spec):
     assert old_hashes.keys() == new_hashes.keys()
     assert [k for k in old_hashes if old_hashes[k] != new_hashes[k]] == ['paired_score_worker.py']
     started = time.perf_counter()
-    from paired_score_worker import main as score
-    score(spec)
-    actual_root = Path('paired-score')
+    if spec.get('parity_scored'):
+        reuse = spec['parity_scored']
+        matches = [p for p in Path('/kaggle/input').rglob('paired-score/result.json')
+                   if sha(p) == reuse['sha256']]
+        assert len(matches) == 1
+        actual_root = matches[0].parent
+    else:
+        from paired_score_worker import main as score
+        score(spec)
+        actual_root = Path('paired-score')
     actual = json.loads((actual_root/'result.json').read_text())
+    for entry in actual['files']:assert sha(actual_root/entry['path']) == entry['sha256']
+    assert actual['source_ids'] == spec['source_ids']
+    assert {k:v for k,v in actual['source_hashes'].items() if k != 'decision_profile_parity.py'} == new_hashes
     assert actual['evaluator_binding'] == historical['evaluator_binding']
     assert actual['scoring_profile'] == 'decision'
     sid = spec['source_ids'][0]
@@ -49,7 +59,11 @@ def main(spec):
             assert len(current) == len(observed) == 6
             assert observed.keys() == expected.keys()
             for key in expected:
-                assert observed[key] == expected[key], (directory, arm, key)
+                row = dict(observed[key])
+                # Historical pilot predates the explicit common-support label.
+                # Every scalar, embedding and numeric support field still matches exactly.
+                if 'support_id' not in expected[key]:assert row.pop('support_id') == 'common'
+                assert row == expected[key], (directory, arm, key)
                 comparisons.append(dict(directory=directory, arm=arm, aligned=key[0],
                                         region=key[1], exact_match=True))
     assert not (actual_root/'phase').exists()
@@ -62,8 +76,8 @@ def main(spec):
                   evaluator_binding=actual['evaluator_binding'],
                   historical_score_source_hashes=old_hashes, decision_score_source_hashes=new_hashes,
                   comparisons=comparisons, tolerance=0, fixture_sources=1,
+                  reused_score=spec.get('parity_scored'),metric_recomputed=not bool(spec.get('parity_scored')),
                   wall_s=time.perf_counter()-started, gpu_h=0,
                   fresh_test_accessed=False, new_inference_calls=0)
     out = Path('decision-parity'); out.mkdir()
     (out/'result.json').write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
-

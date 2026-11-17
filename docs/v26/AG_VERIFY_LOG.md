@@ -194,3 +194,6 @@ Ngoài mẫu, V0 inference result thực có 8 source IDs và toàn bộ 14 coll
 
 ## AGR23 — đóng sau vòng sửa 1/1
 Đã nhập `docs/v26/ag_import/20261117_v28_k7/AGR22_AUDIO_LATENT_CONSENSUS_CORRECTED.md`, SHA256 `f8feecdc2e8b7bc79261f91fbdb3080ef93c832092f50328d68e8a343b68d60c`. Mẫu SHA-rank seed20261117: 3, 4, 1. Cả ba FAIL về evidence: chỉ có tên GitHub/Stability-AI, ISCA Archive hoặc ArXiv chung, không URL, commit/version hay section để mở. Không nhận SELF_CHECK3/3 hoặc UNVERIFIED=N/A; không suy không tồn tại paper từ search không có log. Không nhận claim nào, không yêu cầu sửa tiếp. Facts A²SB Codex đã kiểm độc lập ở `learn/K7_PRIOR_ART_UPDATE.md` vẫn giữ nguyên. Receipt `outputs/v28/provenance/agr23_import_checked.json`.
+
+## AGR24 — kiểm cả ba hàng ứng viên, v28a
+Đã import nguyên bytes/SHA256 theo `outputs/v28/provenance/agr24_checks.json`. Hai URL không truy cập được bằng GitHub connector; README MSR đã mở không hỗ trợ OLA50%/licence. Không nhận claim nào vào lựa chọn model. AGR25 yêu cầu một vòng sửa duy nhất; không lặp D1–D3.

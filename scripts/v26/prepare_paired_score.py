@@ -23,6 +23,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3', 'k5'])
     parser.add_argument('--profile',choices=['decision','position'],default='decision')
+    parser.add_argument('--parity-job',default='v26-k1plus-decision-parity-r2')
     phases=parser.add_mutually_exclusive_group()
     phases.add_argument('--scale-part',type=int,choices=range(3))
     phases.add_argument('--deployable',action='store_true')
@@ -129,6 +130,11 @@ def main():
             diagnostic_inputs.append(old_manifest)
         diagnostic_inputs.append(Path('docs/v26/prereg/K2_DIAGNOSTIC_FEATURES.md'))
     files.update({n: Path(p).read_text() for n, p in paths.items()})
+    if args.profile=='decision':
+        parity,_,checked=verified(args.parity_job,'decision-parity/result.json')
+        assert checked['all_pass'] and checked['tests']==checked['fixture_sources']==1 and checked['tolerance']==0
+        assert checked['decision_score_source_hashes']['paired_score_worker.py']==sha(paths['paired_score_worker.py'])
+        diagnostic_inputs.extend([parity,Path('docs/v28/REQUEST_v28a.md')])
     for n, source in files.items():
         if n.endswith('.py'):
             ast.parse(source, filename=n)
@@ -173,7 +179,7 @@ def main():
                         status='PREPARED', failure_cause=None, timeout_s=43200, attempt=1,
                         created_utc=datetime.now(timezone.utc).isoformat(),
                         result_path=('boundary-score' if boundary else 'paired-score')+'/result.json', collect_roots=['boundary-score' if boundary else 'paired-score', 'runtime-lock.json'],
-                        source_ids=spec['source_ids'], phase=phase)
+                        source_ids=spec['source_ids'], phase=phase,scoring_profile=args.profile)
         if args.item=='k5':manifest['collect_roots'].append('schedule-score-fixtures')
         for name, value in [('kernel-metadata.json', metadata), ('manifest.json', manifest)]:
             (folder/name).write_text(json.dumps(value, indent=2)+'\n')

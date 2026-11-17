@@ -25,7 +25,7 @@ def package(job,owner,files,spec,inputs,root,refs=(),extra=()):
             'boundary-workspace-tests':'boundary_workspace_test_worker',
             'embedding-transport':'embedding_transport_worker',
             'embedding-transport-tests':'embedding_transport_test_worker',
-            'k7-embedding-tests':'k7_embedding_test_worker'}[root]
+            'k7-embedding-tests':'k7_embedding_test_worker','owner-aggregate':'k1plus_owner_aggregate'}[root]
     code=('import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="'+blob+'"\n'
         'if __name__=="__main__":\n'
         '    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n'
@@ -46,7 +46,7 @@ def package(job,owner,files,spec,inputs,root,refs=(),extra=()):
     return dict(job=job,code=code,manifest=manifest,metadata=meta)
 
 
-def main():
+def legacy_transport_main():
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp=Path('outputs/v26/cohorts/k1plus_train64.json');cohort=json.loads(cp.read_text());ids=cohort['source_ids']
     assert len(ids)==len(set(ids))==64 and ids[:16]==cohort['pilot_source_ids']
@@ -128,6 +128,12 @@ def main():
         (folder/'run.py').write_text(p['code'])
         for name,key in [('manifest.json','manifest'),('kernel-metadata.json','metadata')]:(folder/name).write_text(json.dumps(p[key],indent=2)+'\n')
     print(json.dumps(dict(packages=[p['job'] for p in packages],sources=64,numerical_execution=False,submitted=False)))
+
+
+def main():
+    sys.path.insert(0,'scripts/v28')
+    from prepare_k1plus_owner_aggregate import main as prepare_owner
+    prepare_owner()
 
 
 if __name__=='__main__':main()

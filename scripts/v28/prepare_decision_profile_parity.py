@@ -1,4 +1,5 @@
 """Package the one-source, same-owner v28a parity fixture; no local metric execution."""
+import argparse
 import ast
 import base64
 from datetime import datetime, timezone
@@ -18,6 +19,10 @@ def sha(path):
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--reuse-scored-job')
+    parser.add_argument('--attempt',type=int,choices=[1,2,3],default=1)
+    args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     name = 'v26-k1plus-score-pilot-p0-r1'
     prior = Path('outputs/v25/jobs')/name
@@ -29,7 +34,7 @@ def main():
     assert spec['source_hashes'] == m['source_hashes']
     for filename, source in files.items():
         assert hashlib.sha256(source.encode()).hexdigest() == m['source_hashes'][filename]
-    job = 'v26-k1plus-decision-parity-r1'
+    job = f'v26-k1plus-decision-parity-r{args.attempt}'
     ref = 'aajayagh/sc203-'+job
     for filename, path in [('paired_score_worker.py', 'scripts/v26/paired_score_worker.py'),
                            ('decision_profile_parity.py', 'scripts/v28/decision_profile_parity.py')]:
@@ -41,6 +46,19 @@ def main():
                 parity_baseline=dict(kernel_ref=m['kernel_ref'], result_sha256=sha(p),
                                      source_hashes=m['source_hashes']),
                 source_hashes={n: hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})
+    reuse_path=None;reuse_ref=None
+    if args.reuse_scored_job:
+        assert args.attempt>1
+        rf=Path('outputs/v25/jobs')/args.reuse_scored_job
+        rm=json.loads((rf/'manifest.json').read_text())
+        assert rm['status']=='ERROR' and rm['end_utc'] and rm['account']=='aajayagh'
+        reuse_path=rf/'collected/paired-score/result.json'
+        assert any(o['path']==str(reuse_path) and o['sha256']==sha(reuse_path) for o in rm['outputs'])
+        rr=json.loads(reuse_path.read_text());assert rr['status']=='COMPLETE_FRESH_PAIRED_SCORE_PART'
+        assert rr['source_ids']==spec['source_ids'] and rr['scoring_profile']=='decision'
+        assert {k:v for k,v in rr['source_hashes'].items() if k!='decision_profile_parity.py'}=={
+            k:v for k,v in spec['source_hashes'].items() if k!='decision_profile_parity.py'}
+        reuse_ref=rm['kernel_ref'];spec['parity_scored']=dict(ref=reuse_ref,sha256=sha(reuse_path))
     for n,s in files.items():
         if n.endswith('.py'): ast.parse(s, filename=n)
     blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
@@ -49,20 +67,24 @@ def main():
     end = old_code.index('"', begin)
     code = (old_code[:begin]+blob+old_code[end:]).replace(
         'from paired_score_worker import main', 'from decision_profile_parity import main')
+    if reuse_path:
+        code=code.replace('    from stage_metric_cache import main as stage\n    stage(b["spec"])\n','')
     ast.parse(code)
     assert len(code.encode()) < 1_000_000
     metadata = json.loads((prior/'kernel-metadata.json').read_text())
     metadata.update(id=ref,title='SC203 '+job)
     metadata['kernel_sources'].append(m['kernel_ref'])
+    if reuse_ref:metadata['kernel_sources']=[m['kernel_ref'],reuse_ref]
     assert metadata['is_private'] and not metadata['enable_gpu']
     inputs = [p, prior/'run.py', Path('docs/v28/REQUEST_v28a.md'), Path('docs/v28/DECISIONS.md'),
               Path('docs/v26/prereg/K1plus.md'), Path('scripts/v26/paired_score_worker.py'),
               Path('scripts/v28/decision_profile_parity.py')]
+    if reuse_path:inputs.append(reuse_path)
     manifest = dict(account='aajayagh',kernel_ref=ref,code_commit=spec['code_commit'],
                     inputs=[dict(ref=str(x),sha256=sha(x)) for x in inputs],
                     source_hashes=spec['source_hashes'],script_sha256=hashlib.sha256(code.encode()).hexdigest(),
                     outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,
-                    status='PREPARED',failure_cause=None,timeout_s=43200,attempt=1,
+                    status='PREPARED',failure_cause=None,timeout_s=43200,attempt=args.attempt,
                     created_utc=datetime.now(timezone.utc).isoformat(),
                     result_path='decision-parity/result.json',
                     collect_roots=['decision-parity','paired-score','runtime-lock.json'],

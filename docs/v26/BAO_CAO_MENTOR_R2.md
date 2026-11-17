@@ -1,7 +1,7 @@
 ---
 title: "SonicMaster — kiểm toán và sửa pipeline suy luận"
 subtitle: "R2 đang soạn · K1+ inference đủ 64 nguồn · V0 diagnostic đang chấm"
-date: "17/11/2026 · giờ Việt Nam"
+date: "18/11/2026 · giờ Việt Nam"
 lang: vi
 fontsize: 11pt
 geometry: margin=19mm
@@ -85,12 +85,12 @@ Gate V0 chỉ screen bằng raw whole points: clean pseudo-vocal cần headroom 
 
 # Phụ lục A. Taxonomy đóng gọn và giới hạn nhãn
 
-Đã kiểm: M1 đã chốt DONE WITH GAPS lúc 17/11/2026 23:59:22 giờ Việt Nam, không gia hạn. Không có cặp tai adopted ở vocal hoặc no-vocal; E1–E9/E2m đã có aggregate đầy đủ TRAIN40 nhưng không đạt điều kiện ghép hai tai. EINT chỉ pilot4, E10 chỉ fixtures và no-vocal chưa validate. [Receipt freeze bất biến](../../outputs/v25/provenance/m1_freeze.json). W4 full đã PREPARED để xuất phần mô tả cuối; khi chưa có detector adopted, present=NA, không có nghĩa là không có lỗi. Sau W4/export đóng hướng taxonomy, không thêm detector hoặc ngưỡng.
+Đã kiểm: M1 đã chốt DONE WITH GAPS lúc 17/11/2026 23:59:22 giờ Việt Nam, không gia hạn. Không có cặp tai adopted ở vocal hoặc no-vocal; E1–E9/E2m đã có aggregate đầy đủ TRAIN40 nhưng không đạt điều kiện ghép hai tai. EINT chỉ pilot4, E10 chỉ fixtures và no-vocal chưa validate. [Receipt freeze bất biến](../../outputs/v25/provenance/m1_freeze.json). W4 full đã COMPLETE: 192 nguồn mô tả, 0 nhóm lỗi được xác nhận. M2 đóng DONE WITH GAPS; present=NA không có nghĩa là không có lỗi. Không mở thêm detector, ngưỡng hoặc taxonomy.
 
 **Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.** Nghiên cứu không thực hiện nghe bằng người.
 
-Bảng taxonomy cuối chưa xuất; caption sẽ giữ nguyên câu cảnh báo trên. Panel192 chỉ mô tả, không chọn bản sửa. Official test chưa được phép đánh giá vì F8 còn trống. Các kết quả thiếu, âm hoặc inconclusive được giữ trong báo cáo.
+Đã xuất [bảng hiện diện](../../outputs/v25/w2_presence.csv) (16896 hàng) và [bảng input/output](../../outputs/v25/w2_input_vs_output.csv) (2112 hàng); [receipt xuất metadata](../../outputs/v25/provenance/mentor_tables_export.json) xác nhận không tính metric, fit ngưỡng hoặc chọn phương pháp. Không có mã measured; mọi giá trị thiếu giữ NA, caption giữ cảnh báo trên. Panel192 chỉ mô tả, không chọn bản sửa. Official test chưa được phép đánh giá vì F8 còn trống. Các kết quả thiếu, âm hoặc inconclusive được giữ trong báo cáo.
 
 # Phụ lục B. Phần còn thiếu trước giao R2
 
-K1+ scoring/analysis 64 nguồn và proxy; K6 oracle rồi deployable arms nếu có headroom; K2/K3/K5 verdict; K7 sau đủ diagnostics; V0 verdict rồi pilot chỉ khi GO; W4/export appendix sau M1 đã chốt; quyết định K, V hay K+V với giới hạn novelty và venue; PDF kiểm giới hạn 8 trang chính/14 tổng. K4 và Phase A đã hoàn tất trong phạm vi đã khóa. Bản R2 hiện tại được cập nhật từ kết quả đã thu, chưa phải dấu hoàn thành toàn bộ chương trình nghiên cứu.
+K1+ scoring/analysis 64 nguồn và proxy; K6 oracle rồi deployable arms nếu có headroom; K2/K3/K5 verdict; K7 chỉ sau long-proxy và verdict scale K1+; V0 verdict rồi pilot chỉ khi GO; quyết định K, V hay K+V với giới hạn novelty và venue; PDF kiểm giới hạn 8 trang chính/14 tổng. K4 và Phase A đã hoàn tất trong phạm vi đã khóa. Bản R2 hiện tại được cập nhật từ kết quả đã thu, chưa phải dấu hoàn thành toàn bộ chương trình nghiên cứu.

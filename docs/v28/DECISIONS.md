@@ -47,3 +47,8 @@ K7.md yêu cầu latent-overlap arm nhưng chưa có implementation. L_grid/W_gr
 
 ## 17/11 — K7 dùng transport đã kiểm
 K7 cũng có payload whole56 float64 vượt rủi ro source1MB. Đổi loader sang hai shard cùng owner; giữ nguyên k7_scale_contract/heldout_scale_contract. Fixture bổ sung chỉ một entrypoint, không chạy lại13 numerical fixtures đã DONE. W4 full đã được dispatcher submit private một lần trên tietietie.
+
+## v28a — source binding và FAD cùng owner
+Rà byte đã thấy pilot cũ thiếu nhãn metadata support_id, trong khi các package scale đã có nhãn common/full. Thân tính metric từng vùng giống hệt sau chuẩn hóa duy nhất nhãn common; bằng chứng và ba hash worker ở `outputs/v28/provenance/v28a_profile_source_bindings.json`. Giữ kiểm exact toàn bộ source map cho từng phiên bản, không bỏ assertion hash chung. Fixture một nguồn đang chạy có comparator quá chặt ở nhãn này; nếu ERROR sau scoring, remedy1 chỉ kiểm lại chính output đã chấm trên Kaggle, không chạy lại audio/model và không thêm fixture/source. Mọi giá trị metric/embedding/support số vẫn phải trùng tuyệt đối.
+
+Đã chuẩn bị đường aggregate K1+ trên aajayagh, mount trực tiếp các score parts; FAD dùng nguyên scale_contract/pinned_fad, 10.000 paired draws/seed cũ và hàm merge/gate cũ. Không submit khi thiếu part/parity, không tạo transport. Khả thi runtime chỉ được xác nhận sau job thật; giữ output block để có evidence nếu vượt platform timeout.
