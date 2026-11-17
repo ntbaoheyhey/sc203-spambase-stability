@@ -1,6 +1,6 @@
 ---
 title: "SonicMaster — kiểm toán và sửa pipeline suy luận"
-subtitle: "R2 đang soạn · chưa giao bản cuối · chưa có kết quả K mới"
+subtitle: "R2 đang soạn · chưa giao bản cuối · chưa có verdict K mới"
 date: "17/11/2026 · giờ Việt Nam"
 lang: vi
 fontsize: 11pt
@@ -13,19 +13,19 @@ colorlinks: true
 
 # 1. Kết quả đã có và câu hỏi đang kiểm
 
-Hướng nghiên cứu hiện tại là tìm sai khác giữa pipeline suy luận chính thức và điều kiện huấn luyện, sửa bằng mã suy luận mà không huấn luyện lại, rồi kiểm tra bằng phép so ghép cặp trên TRAIN. Theo thông tin người dùng cung cấp từ buổi gặp 16/11, mentor đề nghị tiếp tục SkipChunk và mở rộng các kiểm tra cùng kiểu. Ngày họp tiếp theo 23/11 hiện là giả định; hạn R2 là 22/11 lúc23:59 giờ Việt Nam.
+Hướng nghiên cứu hiện tại là tìm sai khác giữa pipeline suy luận chính thức và điều kiện huấn luyện, sửa bằng mã suy luận mà không huấn luyện lại, rồi kiểm tra bằng phép so ghép cặp trên TRAIN. Theo thông tin người dùng cung cấp từ buổi gặp 16/11, mentor đề nghị tiếp tục SkipChunk và mở rộng các kiểm tra cùng kiểu. Ngày họp tiếp theo 23/11 hiện là giả định; hạn R2 là 22/11 lúc 23:59 giờ Việt Nam.
 
-**Đã kiểm:** pipeline chính thức tiếp tục chia chunk khi chunk đầu đã phủ đủ clip30s. Chunk thứ hai chỉ có10s dữ liệu thật và20s zero padding. Trong phép thử TRAIN12 nguồn trước đây, chênh lệch official loop trừ single pass ở vùng đuôi là PQ−0,2931, CI95[−0,4689;−0,1402], và ViSQOL−0,1660, CI95[−0,2269;−0,1127]. Đây là kết quả kế thừa, không phải replication v26 và không phải cải thiện mới trên baseline nghiên cứu vốn đã dùng single pass. [Bằng chứng K1](../v25/K1_SKIPCHUNK.md).
+**Đã kiểm:** pipeline chính thức tiếp tục chia chunk khi chunk đầu đã phủ đủ clip 30 s. Chunk thứ hai chỉ có 10 s dữ liệu thật và 20 s zero padding. Trong phép thử TRAIN 12 nguồn trước đây, chênh lệch official loop trừ single pass ở vùng đuôi là PQ−0,2931, CI95[−0,4689;−0,1402], và ViSQOL−0,1660, CI95[−0,2269;−0,1127]. Đây là kết quả kế thừa, không phải replication v26 và không phải cải thiện mới trên baseline nghiên cứu vốn đã dùng single pass. [Bằng chứng K1](../v25/K1_SKIPCHUNK.md).
 
-**Đang kiểm:** replication64 nguồn mới, vị trí lỗi theo thời gian, lợi ích của pooled audio reference và các cơ chế clamp/decode/stitch. Chưa có số liệu mới để kết luận các bản sửa này hữu ích. Bản nháp giữ các ô chưa đo trống, không thay bằng dự đoán.
+**Đang kiểm:** replication 64 nguồn mới, vị trí lỗi theo thời gian, lợi ích của pooled audio reference và các cơ chế clamp/decode/stitch. Chưa có số liệu mới để kết luận các bản sửa này hữu ích. Bản nháp giữ các ô chưa đo trống, không thay bằng dự đoán.
 
 # 2. SkipChunk ở quy mô lớn và long-form
 
-Cohort mới được tuyển từ official TRAIN cùng revision ghim. Pool200 cũ không còn đủ nguồn mới có nhãn cân bằng; người dùng đã duyệt bổ sung sampling frame512 nguồn, chọn bằng SHA256 với seed20261117. Nhãn vocal/no-vocal dùng quy tắc T6 cố định trên Kaggle trước khi khóa cohort và trước metric phục hồi. K1+ và pooled-reference dùng nguồn riêng. [Phương án đã duyệt](prereg/TRAIN_POOL_EXTENSION.md).
+Cohort mới được tuyển từ official TRAIN cùng revision ghim. Pool 200 cũ không còn đủ nguồn mới có nhãn cân bằng; người dùng đã duyệt bổ sung sampling frame 512 nguồn, chọn bằng SHA256 với seed 20261117. Nhãn vocal/no-vocal dùng quy tắc T6 cố định trên Kaggle trước khi khóa cohort và trước metric phục hồi. K1+ và pooled-reference dùng nguồn riêng. Batch 2 tiếp theo dùng cùng rank/revision đã duyệt để tuyển K5; chưa chọn theo metric phục hồi. [Phương án đã duyệt](prereg/TRAIN_POOL_EXTENSION.md).
 
-Replication so single pass, official loop, ghép lại cùng chunks theo input start thật và chunk thứ hai riêng. Vùng đích là20s đến hết common support. Báo raw và lag-aligned song song, runtime và tất cả whole-clip non-inferiority gates. **Kết quả64 nguồn: chưa có.**
+Replication so single pass, official loop, ghép lại cùng chunks theo input start thật và chunk thứ hai riêng. Vùng đích là 20 s đến hết common support. Báo raw và lag-aligned song song, runtime và tất cả whole-clip non-inferiority gates. **Kết quả 64 nguồn: chưa có.**
 
-Metadata ghim có23500 nguồn TRAIN, mỗi nguồn chỉ một interval30s. Vì vậy các đoạn sẵn có không ghép thành60–120s nhạc liên tục thật. Proxy cũ lặp cùng interval qua ba degradation; lag span xấp xỉ8160 samples qua bốn seams phù hợp dự đoán hình học, nhưng không chứng minh cải thiện trên full-song tự nhiên. R2 sẽ giữ giới hạn này và tách clock drift của wrapper khỏi thay đổi nội dung mô hình. [Audit metadata](../../outputs/v25/provenance/longform_metadata_audit.json).
+Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s. Vì vậy các đoạn sẵn có không ghép thành 60–120 s nhạc liên tục thật. Proxy cũ lặp cùng interval qua ba degradation; lag span xấp xỉ 8160 samples qua bốn seams phù hợp dự đoán hình học, nhưng không chứng minh cải thiện trên full-song tự nhiên. R2 sẽ giữ giới hạn này và tách clock drift của wrapper khỏi thay đổi nội dung mô hình. [Audit metadata](../../outputs/v25/provenance/longform_metadata_audit.json).
 
 # 3. Bảng audit pipeline
 
@@ -33,35 +33,35 @@ Metadata ghim có23500 nguồn TRAIN, mỗi nguồn chỉ một interval30s. Vì
 
 | Mục | Câu hỏi | Trạng thái đã kiểm |
 |---|---|---|
-| Microscope vị trí | Lỗi tập trung ở biên clip hoặc chu kỳ2048 samples? | TRAIN16; fixtures Kaggle6/6 PASS; bốn scorer đang chạy |
-| SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Cohort64 khóa; inference pilot16 và proxy16 COMPLETE,53/21 metadata hashes PASS; đang chấm |
-| Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle pilot16/64 arms COMPLETE,87 hashes và hai identity checks PASS; đang chấm, chưa input/self-ref |
-| Clamp và decode length | Over-range/carry và shortfall2040 samples có ảnh hưởng đo được? | Cohorts riêng64 đã khóa; fixtures7/7 PASS; K2/K3 inference COMPLETE16; identity PASS, K3 shape646 PASS; chưa verdict |
-| Lưới bước Euler/stitching | Phân bố10NFE hoặc xử lý overlap có cải thiện được không? | K5 tám fixtures Kaggle PASS; uniform adapter bitwise bằng method gốc trong fixture; chưa GPU identity/inference. K7 chưa chạy |
+| Microscope vị trí | Lỗi tập trung ở biên clip hoặc chu kỳ2048 samples? | TRAIN 16; fixtures Kaggle 6/6 PASS; bốn scorer đang chạy |
+| SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Cohort 64 khóa; inference pilot 16 và proxy 16 COMPLETE, 53/21 metadata hashes PASS; đang chấm |
+| Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle pilot 16/64 arms COMPLETE, 87 hashes và hai identity checks PASS; gate fixtures 8/8 PASS; đang chấm, chưa input/self-ref |
+| Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | Cohorts riêng 64 đã khóa; fixtures 7/7 PASS; K2/K3 inference COMPLETE 16; identity PASS, K3 shape 646 PASS; chưa verdict |
+| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 tám fixtures Kaggle PASS; uniform adapter bitwise bằng method gốc trong fixture; chưa GPU identity/inference. K7 learn note đã đọc; chưa inference |
 
-Metric ngắn phải phản ánh giới hạn thật: ViSQOL dưới3s là NA; block2048 samples không đủ7 time bins cho Mel-SSIM ghim. PQ/CLAP trên đoạn1s là exploratory với padding/masking của evaluator; điểm dùng context10s không được gọi là điểm native1s. CI theo vị trí chưa hiệu chỉnh đa kiểm định, chỉ tạo ứng viên cho cohort xác nhận độc lập.
+Metric ngắn phải phản ánh giới hạn thật: ViSQOL dưới 3 s là NA; block 2048 samples không đủ 7 time bins cho Mel-SSIM ghim. PQ/CLAP trên đoạn 1 s là exploratory với padding/masking của evaluator; điểm dùng context 10 s không được gọi là điểm native 1 s. CI theo vị trí chưa hiệu chỉnh đa kiểm định, chỉ tạo ứng viên cho cohort xác nhận độc lập.
 
 # 4. Related work đã kiểm
 
-[Stable Audio Open](https://arxiv.org/abs/2407.14358) cung cấp bối cảnh mô hình mở cho stereo44,1kHz; hiện mới xác minh abstract, không nhận câu trích kiến trúc chưa tự kiểm. [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598) giải thích việc phối hợp nhánh conditional/unconditional; điều đó không chứng minh guidance cao hơn sẽ cải thiện restoration. [MultiDiffusion](https://arxiv.org/abs/2302.08113) đề xuất gắn nhiều quá trình diffusion bằng ràng buộc chung cho ảnh; áp dụng sang audio mới là giả thuyết K7.
+[Stable Audio Open](https://arxiv.org/abs/2407.14358) cung cấp bối cảnh mô hình mở cho stereo 44,1 kHz; hiện mới xác minh abstract, không nhận câu trích kiến trúc chưa tự kiểm. [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598) giải thích việc phối hợp nhánh conditional/unconditional; điều đó không chứng minh guidance cao hơn sẽ cải thiện restoration. [MultiDiffusion](https://arxiv.org/abs/2302.08113) đề xuất gắn nhiều quá trình diffusion bằng ràng buộc chung cho ảnh; áp dụng sang audio mới là giả thuyết K7.
 
-[Apollo](https://arxiv.org/abs/2409.08514v2), của Kai Li và Yi Luo (ICASSP2025), nghiên cứu phục hồi audio; implementation ghim dừng chia chunk khi đã phủ tín hiệu. Đây là đối chiếu logic hữu ích, chưa phải replication thực nghiệm SC203 trên Apollo. [Resemble Enhance](https://github.com/resemble-ai/resemble-enhance/blob/8e978149bfe8abab3eb77d965d579a111afdb0ff/resemble_enhance/inference.py#L39) ước lượng offset bằng correlation trên log-mel và dịch vị trí ghép. Cơ chế này khác phép đo lag waveform dùng trong SC203; chưa có kết quả so sánh hai cách.
+[Apollo](https://arxiv.org/abs/2409.08514v2), của Kai Li và Yi Luo (ICASSP 2025), nghiên cứu phục hồi audio; implementation ghim dừng chia chunk khi đã phủ tín hiệu. Đây là đối chiếu logic hữu ích, chưa phải replication thực nghiệm SC203 trên Apollo. [Resemble Enhance](https://github.com/resemble-ai/resemble-enhance/blob/8e978149bfe8abab3eb77d965d579a111afdb0ff/resemble_enhance/inference.py#L39) ước lượng offset bằng correlation trên log-mel và dịch vị trí ghép. Cơ chế này khác phép đo lag waveform dùng trong SC203; chưa có kết quả so sánh hai cách.
 
-[MusicGen](https://arxiv.org/pdf/2306.05284v3) nêu khó khăn mô hình hóa chuỗi nhạc dài; [Noise2Music](https://arxiv.org/abs/2302.03917v2) mô tả sinh clips30s. [SyncDiffusion](https://proceedings.neurips.cc/paper_files/paper/2023/hash/9ee3a664ccfeabc0da16ac6f1f1cfe59-Abstract-Conference.html) xử lý panorama ảnh; chuyển ý tưởng đồng bộ vùng chồng lấn sang âm thanh là giả thuyết, chưa có bảo đảm về harmonic continuity. [Sculley et al.](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf), §5, cung cấp bối cảnh về rủi ro bảo trì của glue code và pipeline; không chứng minh novelty hoặc tỷ lệ lỗi của SC203.
+[MusicGen](https://arxiv.org/pdf/2306.05284v3) nêu khó khăn mô hình hóa chuỗi nhạc dài; [Noise2Music](https://arxiv.org/abs/2302.03917v2) mô tả sinh clips 30 s. [SyncDiffusion](https://proceedings.neurips.cc/paper_files/paper/2023/hash/9ee3a664ccfeabc0da16ac6f1f1cfe59-Abstract-Conference.html) xử lý panorama ảnh; chuyển ý tưởng đồng bộ vùng chồng lấn sang âm thanh là giả thuyết, chưa có bảo đảm về harmonic continuity. [Sculley et al.](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf), §5, cung cấp bối cảnh về rủi ro bảo trì của glue code và pipeline; không chứng minh novelty hoặc tỷ lệ lỗi của SC203.
 
-Antigravity đã gửi literature map và draft cùng các bản sửa; mỗi file nhập có ít nhất ba claim được kiểm độc lập. AGR09 đã được kiểm thêm chín claims; AGR10 đã sửa caller và phân biệt shortfall/clock, nhưng bibliography SyncDiffusion vẫn sai title/authors. Ba nguồn mẫu AGR10 đã tự mở; không coi bản sửa là xác nhận toàn bộ bibliography. Chỉ các facts đã tự kiểm được dùng. [Log kiểm chứng](AG_VERIFY_LOG.md) ghi rõ phạm vi abstract/trang/code đã mở; không nhận tuyên bố đã đọc27 paper hoặc đã xác nhận toàn bộ draft.
+Antigravity đã gửi literature map và draft cùng các bản sửa; mỗi file nhập có ít nhất ba claim được kiểm độc lập. AGR09 đã được kiểm thêm chín claims; AGR10 đã sửa caller và phân biệt shortfall/clock, nhưng bibliography SyncDiffusion vẫn sai title/authors. Ba nguồn mẫu AGR10 đã tự mở; không coi bản sửa là xác nhận toàn bộ bibliography. Chỉ các facts đã tự kiểm được dùng. [Log kiểm chứng](AG_VERIFY_LOG.md) ghi rõ phạm vi abstract/trang/code đã mở; không nhận tuyên bố đã đọc 27 paper hoặc đã xác nhận toàn bộ draft.
 
 # 5. Phase A cho trợ giảng
 
-Đã hoàn tất phân tích57 cấu hình, trong đó35 cấu hình joint; recovery16 đã đủ16/16 và batch9 đã đủ chín cấu hình yêu cầu,11 metadata hashes PASS. 40/40 joint đã score đủ trước cutoff; gói phân tích J26/J27/J29/J31/J35 đang chạy. Chưa đủ40/40 joint summaries phân tích nên chưa đưa ra importance cuối. Chỉ chạy fANOVA/PED-ANOVA nếu đủ40 joint scoring trước19/11 lúc18:00; nếu không, báo mô tả và “importance pending”.
+Đã hoàn tất phân tích 57 cấu hình, trong đó 35 cấu hình joint; recovery 16 đã đủ 16/16 và batch 9 đã đủ chín cấu hình yêu cầu, 11 metadata hashes PASS. 40/40 joint đã score đủ trước cutoff; gói phân tích J26/J27/J29/J31/J35 đang chạy. Chưa đủ 40/40 joint summaries phân tích nên chưa đưa ra importance cuối. Chỉ chạy fANOVA/PED-ANOVA nếu đủ40 joint scoring trước 19/11 lúc 18:00; nếu không, báo mô tả và “importance pending”.
 
-Inference này là tất định: seed floor bằng0 không phải ước lượng noise. Độ bất định cần báo là source-bootstrap CI, không thay bằng phương sai giữa seeds. Các so sánh nhiều cấu hình có phạm vi mô tả; không chọn phương pháp bằng official test hoặc panel192.
+Inference này là tất định: seed floor bằng 0 không phải ước lượng noise. Độ bất định cần báo là source-bootstrap CI, không thay bằng phương sai giữa seeds. Các so sánh nhiều cấu hình có phạm vi mô tả; không chọn phương pháp bằng official test hoặc panel192.
 
 \newpage
 
 # Phụ lục A. Taxonomy đóng gọn và giới hạn nhãn
 
-Đã kiểm: hiện có0 cặp tai được adopted. M1 chưa frozen tại thời điểm bản nháp; helper chỉ được chạy sau17/11 lúc23:59 giờ Việt Nam. Sau freeze, W4 full chạy một lần, xuất bảng và appendix mô tả rồi dừng hướng taxonomy. Khi không có detector adopted, present=NA; NA không có nghĩa là không có lỗi.
+Đã kiểm: hiện có 0 cặp tai được adopted. M1 chưa frozen tại thời điểm bản nháp; helper chỉ được chạy sau 17/11 lúc 23:59 giờ Việt Nam. Sau freeze, W4 full chạy một lần, xuất bảng và appendix mô tả rồi dừng hướng taxonomy. Khi không có detector adopted, present=NA; NA không có nghĩa là không có lỗi.
 
 **Error labels are automatic. The detectors were validated only on synthetic artifacts injected into TRAIN audio; they are not validated against human listeners.** Nghiên cứu không thực hiện nghe bằng người.
 
@@ -69,4 +69,4 @@ Bảng taxonomy cuối chưa xuất; caption sẽ giữ nguyên câu cảnh báo
 
 # Phụ lục B. Phần còn thiếu trước giao R2
 
-K4 heatmaps và source CIs; K1+64 và proxy; K6 oracle/self-ref verdict; K2/K3/K5 nếu hoàn tất; Phase A cutoff; M1 freeze/W4 appendix; related work đã kiểm; PDF kiểm giới hạn8 trang chính/14 tổng. Bản Markdown hiện tại là nội dung soạn sớm, không phải dấu hoàn thành các hạng mục này.
+K4 heatmaps và source CIs; K1+ 64 và proxy; K6 oracle/self-ref verdict; K2/K3/K5 nếu hoàn tất; Phase A cutoff; M1 freeze/W4 appendix; related work đã kiểm; PDF kiểm giới hạn 8 trang chính/14 tổng. Bản Markdown hiện tại là nội dung soạn sớm, không phải dấu hoàn thành các hạng mục này.

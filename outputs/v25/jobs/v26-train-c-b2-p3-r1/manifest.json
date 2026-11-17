@@ -20,12 +20,28 @@
     "train_stage_worker.py": "920c9671b4a24d90969cd75a26371f00511585ab492d4d2155603f28bfc1f8e3"
   },
   "script_sha256": "6d7780080c3eb51784c880dc907ff5cd60be1ee6b9dbaf6af83e3eb30b1b869a",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-train-c-b2-p3-r1/collected/train-stage/network-events.jsonl",
+      "bytes": 706,
+      "sha256": "aab8e5fca15f480539ca99f54ba39a7d4b48a9c975a5242bef495fbeb67b61d6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-train-c-b2-p3-r1/collected/train-stage/per_item.jsonl",
+      "bytes": 114737,
+      "sha256": "2784d9cc108512353852ebdf9fd224458e03f5dd7892738a77642c30f774f6f6"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-train-c-b2-p3-r1/collected/train-stage/result.json",
+      "bytes": 139465,
+      "sha256": "331d4229e7cf259003c4aec7ddfdb69b912a05927515c04e19b36546aafdb13a"
+    }
+  ],
+  "start_utc": "2026-11-17T08:02:41.837350+00:00",
+  "end_utc": "2026-11-17T08:12:30.911004+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.1496385981663889,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 7200,
   "attempt": 1,
@@ -164,5 +180,75 @@
     "2138827",
     "1666924"
   ],
-  "new_inference_calls": 0
+  "new_inference_calls": 0,
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "e4e6de791b894f6371b8fd5ef6018fe4e4291f7b090447ab5e600cd7fbefff49"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "04dd3da8df53c5f1d95116fb4d19ded88fe226ca244eda3a3eeb981b0f1f7e02"
+    }
+  ],
+  "submission_commit": "50e52e44b07af8f3de164ffa7b0f100504096aea",
+  "capacity_before": {
+    "observed_utc": "2026-11-17T08:02:36.528106+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "lquangnhtt/sc203-v26-k4-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v26-k4-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v26-k4-p2-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "lquangnhtt/sc203-v26-k4-p3-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-17T08:02:41.837341+00:00",
+    "kernel_ref": "lquangnhtt/sc203-v26-train-c-b2-p3-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "lquangnhtt",
+      "pages": 4,
+      "scoped_refs": 245,
+      "dropped_out_of_scope": 15,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145561600,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T08:12:27.530839+00:00",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v26-train-c-b2-p3-r1",
+    "bytes": 13228,
+    "sha256": "23fc6c201663ada72ba894cfdd5b247efbc9771ffd0d5970097c1d56bc2b671d",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }
