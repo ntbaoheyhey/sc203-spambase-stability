@@ -1,3 +1,10 @@
+## 2026-11-17T18:55:02.358984+00:00 — K5 inference đủ cohort; R2 bỏ bước đã đóng
+Đã kiểm: K5 inference đủ 64 nguồn, U10/R10 cho 48 nguồn bổ sung; hashes và identity PASS; 102 registry rows scale đã nhập.
+Nguồn: `outputs/v28/provenance/k5_inference64_verified.json`; không có metric scale hoặc WIN mới.
+R2/PDF giữ 4 trang chính + 1 phụ lục, bỏ next steps K6 deployable/V0 pilot đã KILL; receipt `r2_inference64_build_verified.json`.
+Giữ exact parity FAIL, 16 holds, K7/generalization/F8; không gửi lại hoặc hủy job.
+A: AGR30/31 đã giao đúng vòng sửa 1/1; chưa có output mới khi đọc outbox.
+
 ## 2026-11-17T18:39:28.560139+00:00 — R2 controls và chuẩn bị aggregate K5
 Đã kiểm: 24 dòng controls V0 khớp source-contrasts.jsonl; Markdown/PDF R2 khớp receipt build, giữ KILL và giới hạn pseudo-reference.
 Đã kiểm: K5 owner aggregate AST/source maps; r4 FAIL bị chặn trước tạo package. Không tính FAD hoặc transport mới.

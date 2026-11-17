@@ -16,3 +16,6 @@ K6 đã KILL oracle, V0 đã KILL tuyến thử; không mở deployable/V1. K5 q
 
 ### 2026-11-17T18:39:28.560139+00:00 — route K5 cùng owner đã chuẩn bị, vẫn giữ parity hold
 Đã viết helper aggregate private lquangnhtt, giữ nguyên contracts/scalar/FAD/merge. AST, source maps và guard từ chối r4 đã kiểm; không có package hoặc job aggregate mới. Entry heldout cũ nay đi route K5 cùng owner, automatic transport bị chặn. Parity và thiếu score64 vẫn chưa giải quyết; không tuyên bố runtime PASS. Receipt `outputs/v28/provenance/k5_owner_aggregate_preparation.json`.
+
+### 2026-11-17T18:55:02.358984+00:00 — K5 inference đủ cohort, scoring vẫn khóa
+Đã thu p2, kiểm hashes và identity, nhập registry: K5 inference đủ 64 nguồn; receipt `outputs/v28/provenance/k5_inference64_verified.json`. Không có scorer scale được gửi. Profile exact parity vẫn FAIL; không dùng profile position, nới tolerance hoặc thêm remedy để lách giới hạn. K1+/K2 đã gửi vẫn chạy, K3 còn hold/mount ERROR chưa được giải quyết. Kaggle trả 503 một lần khi đọc output-list của K2 p1 đang chạy; không coi là job ERROR và không retry submit. Trạng thái tiếp theo do API/dispatcher xác nhận.

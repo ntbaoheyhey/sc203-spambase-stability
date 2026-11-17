@@ -131,3 +131,5 @@ Câu hỏi duy nhất: ba claim consistency V0 có thể truy ngược tới đ�
 Câu hỏi duy nhất: hai verdict K6/K5 và evidence31hash có được kiểm từ nguồn gốc thay vì lặp câu trong report không? Output chính xác `AGR29_K6_K5_VERDICT_CONSISTENCY_CORRECTED.md`, tối đa3claims. Ghi đường dẫn/SHA256/thời điểm thực đọc, JSON field decision và phạm vi hash check thật. Chỉ nói đã kiểm31hash nếu thực kiểm; nếu chỉ đọc receipt thì ghi rõ. Đọc lại K5/K6 report và R2 mới nhất đã sửa wording oracle/mesh; không đổi số/gate, không compute hoặc mở experiment. Đây là vòng sửa cuối.
 
 AGR26/28 đã đóng sau vòng sửa1/1; không làm thêm prior-art correction. Sau AGR30/31, chỉ nhận yêu cầu mới từ Codex.
+
+AGR30/31 cập nhật nguồn 2026-11-17T18:55:02.358984+00:00: R2 SHA256 `612b7831de69cf29aae14c4cca4fab1c0f1e9623d9fd410a07b8f478e3e42fd9` đã bổ sung inference K5 đủ cohort và bỏ NEXT_ACTIONS K6/V0 đã đóng ở Phụ lục B. Đây chỉ là readback bản mới cho cùng vòng sửa 1/1; không tạo yêu cầu hoặc vòng sửa mới.

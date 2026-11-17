@@ -1,6 +1,6 @@
 ---
 title: "SonicMaster — kiểm toán và sửa pipeline suy luận"
-subtitle: "R2 đang soạn · K1+ inference đủ 64 nguồn · V0 đóng tuyến đã thử"
+subtitle: "R2 đang soạn · K1+/K5 inference đủ 64 nguồn mỗi mục · V0 đóng tuyến đã thử"
 date: "18/11/2026 · giờ Việt Nam"
 lang: vi
 fontsize: 11pt
@@ -41,7 +41,7 @@ Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s.
 | SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Pilot16 qua gate SCALE_TO_64; inference đủ 64 nguồn, hash PASS; chưa scale verdict. Proxy16 diagnostics COMPLETE; không chứng minh full-song tự nhiên |
 | Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle KILL trên confirm8 ở cả guidance; không mở input/self-ref; aggregate đã thu/hash PASS |
 | Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | Cohorts riêng 64 đã khóa; fixtures 7/7 PASS; K2/K3 inference COMPLETE 16; identity PASS, K3 shape 646 PASS; chưa verdict |
-| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 chọn R10; SCALE_TO_64 theo point gate yếu, chưa WIN. K7 đóng tới verdict scale K1+ |
+| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 chọn R10; inference đủ 64 nguồn COMPLETE, scoring scale còn khóa bởi parity; chưa WIN. K7 đóng tới verdict scale K1+ |
 
 K6 confirm8, oracle_g1−zero_g1 raw whole: ΔViSQOL +0,004671 [−0,001977; +0,012879], ΔPQ −0,003978 [−0,012743; +0,002190]. Oracle_g2 cũng dưới ngưỡng headroom; **KILL**, không chạy input/self-ref. Runtime oracle_g1 tăng +0,5930 s/source [+0,5568; +0,6243]. Clean first10s encoded riêng là điều kiện tham chiếu cụ thể đã thử, chưa chứng minh là upper bound của mọi reference conditioning. [Verdict K6](../v28/K6_PILOT_VERDICT.md).
 
@@ -95,4 +95,4 @@ Controls cho thấy codec trên clean làm giảm reconstruction/proxy và nativ
 
 # Phụ lục B. Phần còn thiếu trước giao R2
 
-K1+ scoring/analysis 64 nguồn; proxy đã đóng phần chẩn đoán; K6 oracle rồi deployable arms nếu có headroom; K2/K3/K5 verdict; K7 chỉ sau long-proxy và verdict scale K1+; V0 verdict rồi pilot chỉ khi GO; quyết định K, V hay K+V với giới hạn novelty và venue; PDF kiểm giới hạn 8 trang chính/14 tổng. K4 và Phase A đã hoàn tất trong phạm vi đã khóa. Bản R2 hiện tại được cập nhật từ kết quả đã thu, chưa phải dấu hoàn thành toàn bộ chương trình nghiên cứu.
+K1+/K5 còn scoring và analysis scale; K2/K3 chưa đủ pilot verdict. K5 inference đủ 64 nguồn đã kiểm hash/identity, gồm 48 nguồn bổ sung với U10/R10; tập xác nhận 56 nguồn loại 8 nguồn chọn arm. [Receipt inference 64 nguồn](../../outputs/v28/provenance/k5_inference64_verified.json). Profile decision chưa qua exact parity; không đổi gate hoặc chạy thêm remedy để mở scoring. K7 chỉ sau verdict scale K1+; generality chỉ sau K WIN. K6 oracle và V0 đã KILL trong phạm vi thử, không còn là việc cần chạy. K4, long-proxy, Phase A và M1/M2 đã đóng theo phạm vi đã báo. Paper tạm ưu tiên K với V0 âm; chưa đủ scale/generality để kết luận đạt mục tiêu venue. Bản R2 này chưa phải dấu hoàn thành toàn bộ nghiên cứu.
