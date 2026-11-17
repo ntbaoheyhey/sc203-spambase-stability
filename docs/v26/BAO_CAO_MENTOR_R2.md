@@ -1,6 +1,6 @@
 ---
 title: "SonicMaster — kiểm toán và sửa pipeline suy luận"
-subtitle: "R2 đang soạn · chưa giao bản cuối · chưa có verdict K mới"
+subtitle: "R2 đang soạn · K1+ pilot cho phép scale64 · K4 khám phá hoàn tất"
 date: "17/11/2026 · giờ Việt Nam"
 lang: vi
 fontsize: 11pt
@@ -13,11 +13,11 @@ colorlinks: true
 
 # 1. Kết quả đã có và câu hỏi đang kiểm
 
-Hướng nghiên cứu hiện tại là tìm sai khác giữa pipeline suy luận chính thức và điều kiện huấn luyện, sửa bằng mã suy luận mà không huấn luyện lại, rồi kiểm tra bằng phép so ghép cặp trên TRAIN. Theo thông tin người dùng cung cấp từ buổi gặp 16/11, mentor đề nghị tiếp tục SkipChunk và mở rộng các kiểm tra cùng kiểu. Ngày họp tiếp theo 23/11 hiện là giả định; hạn R2 là 22/11 lúc 23:59 giờ Việt Nam.
+Hướng nghiên cứu hiện tại là tìm sai khác giữa pipeline suy luận chính thức và điều kiện huấn luyện, sửa bằng mã suy luận mà không huấn luyện lại, rồi kiểm tra bằng phép so ghép cặp trên TRAIN. Theo thông tin người dùng cung cấp từ buổi gặp 16/11, mentor đề nghị tiếp tục SkipChunk và mở rộng các kiểm tra cùng kiểu. Theo yêu cầu v27, R2 được cập nhật sau mỗi verdict và không còn hạn giao cố định; ngày họp tiếp theo chưa được xác nhận.
 
 **Đã kiểm:** pipeline chính thức tiếp tục chia chunk khi chunk đầu đã phủ đủ clip 30 s. Chunk thứ hai chỉ có 10 s dữ liệu thật và 20 s zero padding. Trong phép thử TRAIN 12 nguồn trước đây, chênh lệch official loop trừ single pass ở vùng đuôi là PQ−0,2931, CI95[−0,4689;−0,1402], và ViSQOL−0,1660, CI95[−0,2269;−0,1127]. Đây là kết quả kế thừa, không phải replication v26 và không phải cải thiện mới trên baseline nghiên cứu vốn đã dùng single pass. [Bằng chứng K1](../v25/K1_SKIPCHUNK.md).
 
-**Đang kiểm:** replication 64 nguồn mới, vị trí lỗi theo thời gian, lợi ích của pooled audio reference và các cơ chế clamp/decode/stitch. Chưa có số liệu mới để kết luận các bản sửa này hữu ích. Bản nháp giữ các ô chưa đo trống, không thay bằng dự đoán.
+**Đã kiểm mới:** pilot K1+ trên 16 nguồn mới lặp lại lợi ích ở đuôi và qua gate tiếp tục lên 64 nguồn; chưa là WIN xác nhận. K4 hoàn tất phép đo khám phá archived TRAIN16. **Đang kiểm:** kết quả scale64, long proxy, pooled audio reference và clamp/decode/timestep. Các mục chưa có metric giữ trạng thái chưa kết luận.
 
 # 2. SkipChunk ở quy mô lớn và long-form
 
@@ -25,19 +25,25 @@ Cohort mới được tuyển từ official TRAIN cùng revision ghim. Pool 200 
 
 Replication so single pass, official loop, ghép lại cùng chunks theo input start thật và chunk thứ hai riêng. Vùng đích là 20 s đến hết common support. Báo raw và lag-aligned song song, runtime và tất cả whole-clip non-inferiority gates. **Kết quả 64 nguồn: chưa có.**
 
+Pilot16, single pass trừ official loop ở tail: raw ΔPQ +0,2662, CI95 [0,1816; 0,3529]; raw ΔViSQOL +0,2252 [0,1628; 0,2918]. Aligned tương ứng +0,2632 [0,1781; 0,3498] và +0,2249 [0,1627; 0,2909]. Bootstrap ghép cặp theo nguồn, 10.000 draws, seed 20261117. Quyết định prereg là **CONTINUE / SCALE_TO_64**; còn thiếu scale và CI FAD whole-clip trước WIN. Ba package stage ×16 cho đúng 48 nguồn còn lại đã chuẩn bị. [Verdict và bằng chứng](../v27/K1PLUS_PILOT_VERDICT.md).
+
+Runtime pipeline pilot giảm 5,2469 s/source, CI95 [4,1707; 6,0185]; relative delta −45,58% [−51,95%; −36,26%]. S_on trung bình 6,1485 s/source, S_off 11,3953; model setup tách riêng, first-call warmup vẫn được giữ. True-start restitch của cùng chunks cũng tăng raw tail PQ +0,2394 [0,1586; 0,3220] và ViSQOL +0,1618 [0,1086; 0,2147], nhưng là contrast cơ chế, không chọn lại fix sau dữ liệu.
+
 Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s. Vì vậy các đoạn sẵn có không ghép thành 60–120 s nhạc liên tục thật. Proxy cũ lặp cùng interval qua ba degradation; lag span xấp xỉ 8160 samples qua bốn seams phù hợp dự đoán hình học, nhưng không chứng minh cải thiện trên full-song tự nhiên. R2 sẽ giữ giới hạn này và tách clock drift của wrapper khỏi thay đổi nội dung mô hình. [Audit metadata](../../outputs/v25/provenance/longform_metadata_audit.json).
 
 # 3. Bảng audit pipeline
 
-[Bảng audit đầy đủ](PIPELINE_AUDIT.md) giữ cả kết quả âm và thiếu bằng chứng. Hiện chưa có verdict v26 mới.
+[Bảng audit đầy đủ](PIPELINE_AUDIT.md) giữ cả kết quả âm và thiếu bằng chứng. Hiện có quyết định pilot K1+ và verdict khám phá K4; chưa có WIN ở scale.
 
 | Mục | Câu hỏi | Trạng thái đã kiểm |
 |---|---|---|
-| Microscope vị trí | Lỗi tập trung ở biên clip hoặc chu kỳ2048 samples? | TRAIN 16; fixtures Kaggle 6/6 PASS; bốn scorer đang chạy |
-| SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Cohort 64 khóa; inference pilot 16 và proxy 16 COMPLETE, 53/21 metadata hashes PASS; đang chấm |
+| Microscope vị trí | Lỗi tập trung ở biên clip hoặc chu kỳ2048 samples? | Archived TRAIN16 aggregate COMPLETE; INCONCLUSIVE khám phá; heatmaps và CI đã có |
+| SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Pilot16 qua gate SCALE_TO_64; 48 nguồn còn lại đã chuẩn bị stage; proxy16 inference COMPLETE, chưa scored |
 | Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle pilot 16/64 arms COMPLETE, 87 hashes và hai identity checks PASS; gate fixtures 8/8 PASS; đang chấm, chưa input/self-ref |
 | Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | Cohorts riêng 64 đã khóa; fixtures 7/7 PASS; K2/K3 inference COMPLETE 16; identity PASS, K3 shape 646 PASS; chưa verdict |
-| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 tám fixtures Kaggle PASS; uniform adapter bitwise bằng method gốc trong fixture; chưa GPU identity/inference. K7 waveform fixtures8/8 Kaggle PASS; allocator/inference đã viết nhưng chưa chạy vì gate K1+ chưa đủ |
+| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 pilot16 inference COMPLETE, 72 hashes PASS, uniform identity trên hai GPU maxdiff0; bốn scorer RUNNING. K7 fixtures PASS; còn chờ long-proxy diagnostics K1+ theo prereg |
+
+K4 whole raw S−Cv: ViSQOL −0,1426 [−0,2366; −0,0595], PQ −0,0367 [−0,1022; 0,0152]. Contrast phase2048 định trước, boundary64−middle64 của MSE(S−Cv), là −0,000469 [−0,001981; 0,000618] raw và +0,000178 [−0,000508; 0,000735] aligned. Cả hai CI phase cắt 0; chưa có bằng chứng xác nhận cơ chế tuần hoàn này. Có 1.086 candidate rows pointwise trong 13.940 interaction rows, không phải 1.086 phát hiện độc lập. [K4 report và heatmaps](../v27/K4_POSITION_REPORT.md). Aggregate 227,326 s CPU, không inference mới.
 
 Metric ngắn phải phản ánh giới hạn thật: ViSQOL dưới 3 s là NA; block 2048 samples không đủ 7 time bins cho Mel-SSIM ghim. PQ/CLAP trên đoạn 1 s là exploratory với padding/masking của evaluator; điểm dùng context 10 s không được gọi là điểm native 1 s. CI theo vị trí chưa hiệu chỉnh đa kiểm định, chỉ tạo ứng viên cho cohort xác nhận độc lập.
 
@@ -53,7 +59,7 @@ Antigravity đã gửi literature map và draft cùng các bản sửa; mỗi fi
 
 # 5. Phase A cho trợ giảng
 
-Đã hoàn tất phân tích 62 cấu hình, trong đó đủ40 joint. Năm cấu hình cuối J26/J27/J29/J31/J35 COMPLETE; bảy file kết quả đã kiểm hash. Guard importance đã xác minh đúng2.560 identities (40 cấu hình×64 nguồn), tất cả scoring collected trước cutoff19/11 lúc18:00; lần collection cuối17/11 07:16:13 UTC. Gói fANOVA/PED-ANOVA full40 đã COMPLETE trên cementtttt, chín file kiểm hash; cả sáu outcome vượt baseline mean39 theo MAE/MSE LOOCV đã khóa. Worker thống kê22,961s CPU. Không chạy lại scoring hoặc summaries đã DONE.
+Đã hoàn tất phân tích 62 cấu hình, trong đó đủ40 joint. Năm cấu hình cuối J26/J27/J29/J31/J35 COMPLETE; bảy file kết quả đã kiểm hash. Guard importance đã xác minh đúng2.560 identities (40 cấu hình×64 nguồn); lần collection cuối17/11 07:16:13 UTC. Gói fANOVA/PED-ANOVA full40 đã COMPLETE trên cementtttt, chín file kiểm hash; cả sáu outcome vượt baseline mean39 theo MAE/MSE LOOCV đã khóa. Worker thống kê22,961s CPU. Phase A DONE, không mở lại theo lịch cũ.
 
 Trong surrogate fANOVA, PQ có normalized importance prompt0,4946/guidance0,2853; ViSQOL prompt0,4121/guidance0,3932. Runtime nổi bật solver0,3206/steps0,2957 nhưng LOOCV R² chỉ0,2947. PED-ANOVA top25% cho thứ hạng khác; giữ cả hai, không suy nhân quả hoặc chọn cấu hình từ importance. [Bảng đủ và giới hạn](PHASE_A_IMPORTANCE.md).
 
@@ -71,4 +77,4 @@ Bảng taxonomy cuối chưa xuất; caption sẽ giữ nguyên câu cảnh báo
 
 # Phụ lục B. Phần còn thiếu trước giao R2
 
-K4 heatmaps và source CIs; K1+ 64 và proxy; K6 oracle/self-ref verdict; K2/K3/K5 nếu hoàn tất; Phase A cutoff; M1 freeze/W4 appendix; related work đã kiểm; PDF kiểm giới hạn 8 trang chính/14 tổng. Bản Markdown hiện tại là nội dung soạn sớm, không phải dấu hoàn thành các hạng mục này.
+K1+ 64 và proxy; K6 oracle rồi deployable arms nếu có headroom; K2/K3/K5 verdict; K7 sau đủ diagnostics; M1 freeze/W4 appendix; related work đã kiểm; PDF kiểm giới hạn 8 trang chính/14 tổng. K4 và Phase A đã hoàn tất trong phạm vi đã khóa. Bản R2 hiện tại được cập nhật từ kết quả đã thu, chưa phải dấu hoàn thành toàn bộ chương trình nghiên cứu.

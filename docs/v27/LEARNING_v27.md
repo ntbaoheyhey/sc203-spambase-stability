@@ -23,6 +23,8 @@ C3–C9 học trước công việc tương ứng hoặc trong thời gian Kaggl
 8. Báo raw delta và CI theo đơn vị PQ/ViSQOL trước standardized effect; power từ pilot chỉ là dự báo với effect/variance không chắc chắn, không là phép hợp thức hóa post-hoc.
 9. Câu hỏi mở: n64 có đủ cho CI non-inferiority FAD không? Chỉ tính trên Kaggle từ pilot và nhiều effect giả định; không tự nới margin hoặc chọn tăng n sau mỗi lần nhìn p.
 
+Bổ sung C2 đã kiểm: [implementation ttost_paired](https://www.statsmodels.org/stable/_modules/statsmodels/stats/weightstats.html#ttost_paired) trừ x1−x2, thực hiện hai t-test một phía và lấy max p. Đã mở thân hàm, không chỉ docstring có chữ “independent” chép nhầm ở mô tả tham số.
+
 ## C9 — Yêu cầu đọc có thể kiểm chứng (17/11)
 1. Đã đọc [FActScore](https://arxiv.org/abs/2305.14251), abstract: một đoạn có thể trộn fact đúng và sai, nên đơn vị kiểm là claim nguyên tử, không phải nhãn đúng/sai toàn file.
 2. Đã đọc [ALCE](https://arxiv.org/abs/2305.14627), abstract: tính đúng của nội dung và mức citation hỗ trợ là hai khía cạnh riêng; có URL không tự chứng minh câu viết được hỗ trợ.
@@ -31,5 +33,3 @@ C3–C9 học trước công việc tương ứng hoặc trong thời gian Kaggl
 5. File nhập giữ SHA; lấy ba claim ngẫu nhiên có seed ghi receipt, kiểm thêm claim quyết định hướng nếu cần. Ba PASS không chứng minh phần còn lại đúng.
 6. Tối đa một vòng sửa mỗi file; claim vẫn FAIL bị loại. Không nâng abstract thành đã đọc toàn paper, không mở chuỗi AGR sửa vô hạn.
 7. Câu hỏi mở: tỷ lệ lỗi citation có giảm khi giới hạn mỗi file mười claim có dẫn chứng ngắn? Chưa đo trên Antigravity.
-
-Bổ sung C2 đã kiểm: [implementation ttost_paired](https://www.statsmodels.org/stable/_modules/statsmodels/stats/weightstats.html#ttost_paired) trừ x1−x2, thực hiện hai t-test một phía và lấy max p. Đã mở thân hàm, không chỉ docstring có chữ “independent” chép nhầm ở mô tả tham số.
