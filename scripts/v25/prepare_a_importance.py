@@ -40,7 +40,9 @@ def main():
         result,m,r=verified(path.parent.name,'a-score/result.json')
         assert r['status']=='COMPLETE_A_SCORE' and r['official_split']=='train' and not r['fresh_test_accessed']
         assert r['cohort_sha256']==sha(cohort_path) and r['matrix_sha256']==sha(matrix_path)
-        table,_,_=verified(path.parent.name,'a-score/per_item.jsonl')
+        # verified() parses one JSON object; per_item is newline-delimited JSON.
+        table=path.parent/'collected/a-score/per_item.jsonl'
+        assert any(o['path']==str(table) and o['sha256']==sha(table) for o in m['outputs'])
         assert sha(table)==r['per_item_sha256']
         assert sha(path.parent/'run.py')==m['script_sha256']
         entries=unpack(path.parent/'run.py')['spec']['entries']
@@ -87,6 +89,7 @@ def main():
     for path in load()['paths']:
         m=json.loads(path.read_text())
         if m['status']!='COMPLETE':continue
+        if not expected.intersection(m['config_ids']):continue
         result,_,r=verified(path.parent.name,'a-inference/result.json')
         assert r['cohort_sha256']==sha(cohort_path) and r['matrix_sha256']==sha(matrix_path)
         for row in r['rows']:

@@ -105,23 +105,34 @@ def main():
     choice=parser.add_mutually_exclusive_group()
     choice.add_argument('--next-pair',action='store_true',help='Allocate K2 then K3 without touching locked K1+/K6')
     choice.add_argument('--k5',action='store_true',help='Allocate K5 from batch2 only; preserve all four prior cohorts')
+    choice.add_argument('--k7',action='store_true',help='Allocate K7 after K5 and verified K1+ pilot/long diagnostics')
     args=parser.parse_args()
-    names=['k5'] if args.k5 else (['k2','k3'] if args.next_pair else ['k1plus','k6'])
+    batch2=args.k5 or args.k7
+    names=['k7'] if args.k7 else (['k5'] if args.k5 else (['k2','k3'] if args.next_pair else ['k1plus','k6']))
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     targets={name:Path('outputs/v26/cohorts')/(name+'_train64.json') for name in names}
-    if args.next_pair or args.k5:
-        prior_names=['k1plus','k6','k2','k3'] if args.k5 else ['k1plus','k6']
+    if args.next_pair or batch2:
+        prior_names=['k1plus','k6','k2','k3'] if batch2 else ['k1plus','k6']
+        if args.k7:prior_names.append('k5')
         assert all((Path('outputs/v26/cohorts')/(name+'_train64.json')).exists() for name in prior_names)
         assert all((Path('docs/v26/prereg')/(name.upper()+'.md')).exists() for name in names)
     assert not any(p.exists() for p in targets.values()),'Never overwrite a locked cohort'
-    cp=Path('outputs/v26/cohorts')/('train_pool_extension_b2.json' if args.k5 else 'train_pool_extension.json')
-    frame=json.loads(cp.read_text());jobtag='-b2' if args.k5 else ''
+    cp=Path('outputs/v26/cohorts')/('train_pool_extension_b2.json' if batch2 else 'train_pool_extension.json')
+    frame=json.loads(cp.read_text());jobtag='-b2' if batch2 else ''
     excluded=set(frame['excluded_source_ids']);inputs=[dict(ref=str(cp),sha256=sha(cp))]
+    if args.k7:
+        k1cp=Path('outputs/v26/cohorts/k1plus_train64.json')
+        for job,relative,status in [
+            ('v26-k1plus-aggregate-pilot-r1','pilot-aggregate/result.json','COMPLETE_FRESH_PILOT_AGGREGATE'),
+            ('v26-k1plus-score-long-proxy-r1','long-score/result.json','COMPLETE_K1PLUS_LONG_PROXY_DIAGNOSTICS')]:
+            p,m,r=verified(job,relative)
+            assert r['status']==status and r['n_sources']==16 and r['cohort_sha256']==sha(k1cp)
+            inputs.append(dict(ref=str(p),sha256=sha(p)))
     clean={};labels={};allowed_label_jobs={}
     for i in range(4):
         sp,sm,sr=verified(f'v26-train-c{jobtag}-p{i}-r1','train-stage/result.json')
         lp,lm,lr=verified(f'v26-t6-extension{jobtag}-p{i}-r1','v25-vocals/result.json')
-        assert sm['account']==lm['account']==('lquangnhtt' if args.k5 else 'aajayagh')
+        assert sm['account']==lm['account']==('lquangnhtt' if batch2 else 'aajayagh')
         per=lp.with_name('per_source.jsonl');assert any(o['path']==str(per) and o['sha256']==sha(per) for o in lm['outputs'])
         assert sr['pool_sha256']==sha(cp) and sr['dataset_revision']==frame['dataset_revision']
         assert lr['status']=='COMPLETE_VOCAL_LABELS' and lr['n_sources']==sr['n_eligible']
@@ -170,7 +181,7 @@ def main():
     payloads={}
     for name in names:
         ranked={d:sorted([s for s in available if labels[s]['vocal_class']==d],key=rank) for d in ['vocal','no_vocal']}
-        if args.next_pair or args.k5:
+        if args.next_pair or batch2:
             pilot=select_feasible(available,labels,options,8,quotas16)
             scale=select_feasible(available-set(pilot),labels,options,24,quotas48)
         else:
@@ -181,9 +192,12 @@ def main():
         assert not set(ids).intersection(excluded);available.difference_update(ids)
         note=Path('docs/v26/prereg')/('K1plus.md' if name=='k1plus' else name.upper()+'.md')
         payloads[name]=dict(status='LOCKED_FRESH_TRAIN_PAIRED_COHORT',item=name,utc=datetime.now(timezone.utc).isoformat(),dataset_revision=frame['dataset_revision'],seed=20261117,source_ids=ids,pilot_source_ids=pilot,rows=rows,selection='SHA256 rank within domain; balanced pilot16 prefix then48; allocation order '+', '.join(names),groups=dict(Counter(r['stratum'] for r in rows)),excluded_source_ids=sorted(excluded),input_pins=inputs+[dict(ref=str(note),sha256=sha(note))],sampling_frame_sha256=sha(cp),restoration_scores_read=0,metric_calls=0)
-        if args.next_pair or args.k5:payloads[name]['selection']='Lexicographically first SHA256-ranked source subset satisfying fixed domain and stratum quotas, pilot16 then48; metadata max-flow only; allocation order '+', '.join(names)
-        if args.k5:payloads[name].update(recruitment_batch=2,recruitment_owner='lquangnhtt')
+        if args.next_pair or batch2:payloads[name]['selection']='Lexicographically first SHA256-ranked source subset satisfying fixed domain and stratum quotas, pilot16 then48; metadata max-flow only; allocation order '+', '.join(names)
+        if batch2:payloads[name].update(recruitment_batch=2,recruitment_owner='lquangnhtt')
         if name=='k1plus':payloads[name]['long_proxy_rows']=[dict(row,**clean[sid],vocal_class=labels[sid]['vocal_class']) for sid in pilot for row in sorted([r for r in frame['rows'] if r['source_id']==sid],key=lambda r:rank(r['id']))[:3]]
+        if name=='k7':
+            payloads[name]['long_proxy_rows']=[dict(row,**clean[sid],vocal_class=labels[sid]['vocal_class'],stratum='Combined' if '+' in row['group'] else row['group']) for sid in ids for row in sorted([r for r in frame['rows'] if r['source_id']==sid],key=lambda r:rank(r['id']))[:3]]
+            assert Counter(r['source_id'] for r in payloads[name]['long_proxy_rows'])=={sid:3 for sid in ids}
     if len(names)==2:assert not set(payloads[names[0]]['source_ids']).intersection(payloads[names[1]]['source_ids'])
     for name,payload in payloads.items():targets[name].write_text(json.dumps(payload,indent=2)+'\n')
     print(json.dumps({name:dict(path=str(p),sha256=sha(p),sources=64,pilot=16) for name,p in targets.items()}))

@@ -1,0 +1,63 @@
+"""Package K7 only after K1+ results, frozen cohort, staging and fixtures."""
+import ast,base64,hashlib,json,re,subprocess,sys,zlib
+from datetime import datetime,timezone
+from pathlib import Path
+sys.path.insert(0,'scripts/v25')
+from prepare_t0 import unpack
+from prepare_ear_pair import verified
+
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def main():
+    assert not Path('STOP').exists() and not Path('../../STOP').exists()
+    cp=Path('outputs/v26/cohorts/k7_train64.json');cohort=json.loads(cp.read_text())
+    assert cohort['item']=='k7' and cohort['recruitment_batch']==2 and cohort['recruitment_owner']=='lquangnhtt'
+    assert subprocess.check_output(['git','show','HEAD:'+str(cp)])==cp.read_bytes()
+    inputs=[cp,Path('docs/v26/prereg/K7.md'),Path('docs/v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md')]
+    prerequisite_results=[];k1cp=Path('outputs/v26/cohorts/k1plus_train64.json')
+    for job,relative,status in [
+        ('v26-k1plus-aggregate-pilot-r1','pilot-aggregate/result.json','COMPLETE_FRESH_PILOT_AGGREGATE'),
+        ('v26-k1plus-score-long-proxy-r1','long-score/result.json','COMPLETE_K1PLUS_LONG_PROXY_DIAGNOSTICS')]:
+        p,m,r=verified(job,relative)
+        assert r['status']==status and r['n_sources']==16 and r['cohort_sha256']==sha(k1cp)
+        inputs.append(p);prerequisite_results.append(dict(ref=m['kernel_ref'],sha256=sha(p),status=status))
+    fixture,fm,fr=verified('v26-k7-tests-r1','stitch-tests/result.json')
+    assert fr['status']=='COMPLETE_K7_STITCH_FIXTURES' and fr['all_pass'] and fr['tests']==8
+    for name,path in [('stitch_adapter.py','scripts/v26/stitch_adapter.py'),('test_stitch_adapter.py','tests/v26/test_stitch_adapter.py')]:assert sha(path)==fm['source_hashes'][name]
+    stage,sm,sr=verified('v26-k7-stage-long-proxy-r1','fresh-stage/result.json')
+    assert sr['status']=='COMPLETE_FRESH_TRAIN_STAGING' and sr['item']=='k7' and sr['phase']=='long_proxy'
+    assert sr['n_sources']==16 and sr['n_items']==48 and sr['cohort_sha256']==sha(cp)
+    assert {r['source_id'] for r in sr['rows']}==set(cohort['pilot_source_ids'])
+    runtime,rm,rr=verified('k0-stage-lquangnhtt-r1','k0-stage/result.json')
+    assert rr['status']=='COMPLETE_K0_STAGING' and sm['account']==rm['account']=='lquangnhtt'
+    for pin in fm['outputs']+sm['outputs']:assert sha(pin['path'])==pin['sha256']
+    inputs.extend([fixture,stage,runtime])
+    origin=Path('outputs/v25/jobs/v26-k1plus-inference-pilot-r1/run.py');prior=unpack(origin)
+    files={n:s for n,s in prior['files'].items() if n!='k1plus_inference_worker.py'}
+    assert files['core.py']==Path('src/v25/engine/core.py').read_text()
+    for name in ['stitch_adapter.py','stitch_inference_worker.py']:files[name]=Path('scripts/v26',name).read_text()
+    for name,source in files.items():
+        if name.endswith('.py'):ast.parse(source,filename=name)
+    owner='lquangnhtt';job='v26-k7-inference-pilot-r1';ref=owner+'/sc203-'+job
+    commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+    spec=dict(job=job,kernel_ref=ref,account=owner,code_commit=commit,item='k7',cohort=cohort,
+        source_ids=cohort['pilot_source_ids'],cohort_sha256=sha(cp),stage_sha256=sha(stage),runtime_sha256=sha(runtime),
+        wheels=prior['spec']['wheels'],fixture_sha256=sha(fixture),prerequisite_results=prerequisite_results,runtime_assets_only=True)
+    blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
+    code=re.sub(r'BLOB="[^"]+"','BLOB="'+blob+'"',origin.read_text()).replace('from k1plus_inference_worker import main','from stitch_inference_worker import main')
+    assert 'from stitch_inference_worker import main' in code
+    ast.parse(code);folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=False);(folder/'run.py').write_text(code)
+    meta=dict(id=ref,title='SC203 '+job,code_file='run.py',language='python',kernel_type='script',is_private=True,
+        enable_gpu=True,enable_internet=False,dataset_sources=[],kernel_sources=[sm['kernel_ref'],rm['kernel_ref']])
+    manifest=dict(account=owner,kernel_ref=ref,code_commit=commit,inputs=[dict(ref=str(p),sha256=sha(p)) for p in inputs],
+        source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()},script_sha256=sha(folder/'run.py'),
+        outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,
+        timeout_s=7200,attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),result_path='stitch-inference/result.json',
+        collect_roots=['stitch-inference','runtime-lock.json'],source_ids=cohort['pilot_source_ids'],phase='pilot',runtime_assets_only=True)
+    for name,row in [('manifest.json',manifest),('kernel-metadata.json',meta)]:(folder/name).write_text(json.dumps(row,indent=2)+'\n')
+    print(json.dumps(dict(job=job,sources=16,arms=6,submitted=False)))
+
+
+if __name__=='__main__':main()

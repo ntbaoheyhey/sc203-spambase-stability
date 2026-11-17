@@ -37,7 +37,7 @@ Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s.
 | SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Cohort 64 khóa; inference pilot 16 và proxy 16 COMPLETE, 53/21 metadata hashes PASS; đang chấm |
 | Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle pilot 16/64 arms COMPLETE, 87 hashes và hai identity checks PASS; gate fixtures 8/8 PASS; đang chấm, chưa input/self-ref |
 | Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | Cohorts riêng 64 đã khóa; fixtures 7/7 PASS; K2/K3 inference COMPLETE 16; identity PASS, K3 shape 646 PASS; chưa verdict |
-| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 tám fixtures Kaggle PASS; uniform adapter bitwise bằng method gốc trong fixture; chưa GPU identity/inference. K7 learn note đã đọc; chưa inference |
+| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 tám fixtures Kaggle PASS; uniform adapter bitwise bằng method gốc trong fixture; chưa GPU identity/inference. K7 waveform fixtures8/8 Kaggle PASS; allocator/inference đã viết nhưng chưa chạy vì gate K1+ chưa đủ |
 
 Metric ngắn phải phản ánh giới hạn thật: ViSQOL dưới 3 s là NA; block 2048 samples không đủ 7 time bins cho Mel-SSIM ghim. PQ/CLAP trên đoạn 1 s là exploratory với padding/masking của evaluator; điểm dùng context 10 s không được gọi là điểm native 1 s. CI theo vị trí chưa hiệu chỉnh đa kiểm định, chỉ tạo ứng viên cho cohort xác nhận độc lập.
 
@@ -53,7 +53,7 @@ Antigravity đã gửi literature map và draft cùng các bản sửa; mỗi fi
 
 # 5. Phase A cho trợ giảng
 
-Đã hoàn tất phân tích 57 cấu hình, trong đó 35 cấu hình joint; recovery 16 đã đủ 16/16 và batch 9 đã đủ chín cấu hình yêu cầu, 11 metadata hashes PASS. 40/40 joint đã score đủ trước cutoff; gói phân tích J26/J27/J29/J31/J35 đang chạy. Chưa đủ 40/40 joint summaries phân tích nên chưa đưa ra importance cuối. Chỉ chạy fANOVA/PED-ANOVA nếu đủ40 joint scoring trước 19/11 lúc 18:00; nếu không, báo mô tả và “importance pending”.
+Đã hoàn tất phân tích 62 cấu hình, trong đó đủ40 joint. Năm cấu hình cuối J26/J27/J29/J31/J35 COMPLETE; bảy file kết quả đã kiểm hash. Guard importance đã xác minh đúng2.560 identities (40 cấu hình×64 nguồn), tất cả scoring collected trước cutoff19/11 lúc18:00; lần collection cuối17/11 07:16:13 UTC. Gói fANOVA/PED-ANOVA full40 đã chuẩn bị trên cementtttt; chưa có kết quả importance. Không chạy lại scoring hoặc summaries đã DONE.
 
 Inference này là tất định: seed floor bằng 0 không phải ước lượng noise. Độ bất định cần báo là source-bootstrap CI, không thay bằng phương sai giữa seeds. Các so sánh nhiều cấu hình có phạm vi mô tả; không chọn phương pháp bằng official test hoặc panel192.
 

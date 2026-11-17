@@ -23,7 +23,7 @@ def main(spec):
         assert cohort['item']=='k1plus' and spec['scale_part'] in range(3)
         start=16+16*spec['scale_part'];expected=cohort['rows'][start:start+16]
         assert spec['pilot_gate']['next_action']=='SCALE_TO_64'
-    else:expected = cohort['rows'][:16] if phase == 'pilot' else cohort['long_proxy_rows']
+    else:expected = cohort['rows'][:16] if phase == 'pilot' else [r for r in cohort['long_proxy_rows'] if r['source_id'] in cohort['pilot_source_ids']]
     assert selected == expected and len(selected) == (48 if phase == 'long_proxy' else 16)
     expected_ids=[r['source_id'] for r in expected] if phase=='scale' else cohort['pilot_source_ids']
     assert {r['source_id'] for r in selected} == set(expected_ids)

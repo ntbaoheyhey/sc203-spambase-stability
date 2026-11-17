@@ -19,7 +19,7 @@ def sha(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3', 'k5'])
+    parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3', 'k5', 'k7'])
     phase_args=parser.add_mutually_exclusive_group()
     phase_args.add_argument('--long-proxy', action='store_true')
     phase_args.add_argument('--scale-part',type=int,choices=range(3))
@@ -30,7 +30,8 @@ def main():
     assert cohort['status'] == 'LOCKED_FRESH_TRAIN_PAIRED_COHORT'
     assert cohort['restoration_scores_read'] == cohort['metric_calls'] == 0
     assert subprocess.check_output(['git', 'show', 'HEAD:' + str(cp)]) == cp.read_bytes()
-    assert not args.long_proxy or args.item == 'k1plus'
+    assert not args.long_proxy or args.item in ['k1plus','k7']
+    assert args.item!='k7' or args.long_proxy, 'K7 initial staging uses the locked 90 s proxy'
     phase = 'scale' if args.scale_part is not None else ('long_proxy' if args.long_proxy else 'pilot')
     gate=None
     if phase=='scale':
@@ -41,11 +42,11 @@ def main():
         start=16+16*args.scale_part;rows=cohort['rows'][start:start+16]
         assert not {r['source_id'] for r in rows}.intersection(cohort['pilot_source_ids'])
     else:
-        rows = cohort['long_proxy_rows'] if args.long_proxy else cohort['rows'][:16]
+        rows = [r for r in cohort['long_proxy_rows'] if r['source_id'] in cohort['pilot_source_ids']] if args.long_proxy else cohort['rows'][:16]
         assert {r['source_id'] for r in rows} == set(cohort['pilot_source_ids'])
     assert len({r['source_id'] for r in rows}) == 16
     clean_stages = sorted({(r['clean_stage_ref'], r['clean_stage_sha256']) for r in rows})
-    owner='lquangnhtt' if args.item=='k5' else 'aajayagh'
+    owner='lquangnhtt' if args.item in ['k5','k7'] else 'aajayagh'
     assert all(ref.startswith(owner+'/sc203-') for ref,_ in clean_stages)
     prereg = Path('docs/v26/prereg') / ('K1plus.md' if args.item == 'k1plus' else args.item.upper()+'.md')
     files = {'fresh_stage_worker.py': Path('scripts/v26/fresh_stage_worker.py').read_text(),
