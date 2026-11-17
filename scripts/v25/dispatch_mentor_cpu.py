@@ -56,7 +56,7 @@ def rank(path):
         return (-1,1,name)
     if name.startswith('v26-pilot-tests-'):
         return (-1,0,name)
-    if name.startswith(('v26-k2-stage-','v26-k3-stage-','v26-k5-stage-')):
+    if name.startswith(('v26-k2-stage-','v26-k3-stage-','v26-k5-stage-','v26-k7-stage-')):
         # Short input-only staging frees the GPU lane while K1+/K6 score.
         return (0,-4,name)
     if name.startswith('v26-k1plus-'):
@@ -69,6 +69,8 @@ def rank(path):
         return (0,1,name)
     if name.startswith('v26-k5-'):
         return (0,2,name)
+    if name.startswith('v26-k7-'):
+        return (0,4,name)
     codes=['e1','intelligibility','e2m','e2','e4','e5','e3','e9','e6','e8','e7']
     if name.startswith('ear-pair-'):
         code=name.split('-')[2]
@@ -97,7 +99,7 @@ def rank(path):
 def candidate(path):
     name=path.parent.name
     if name.startswith(('v26-k4-','v26-train-c-','v26-pilot-tests-','v26-k1plus-','v26-k6-',
-                        'v26-boundary-tests-','v26-k2-','v26-k3-','v26-k5-','v28-v0-')):
+                        'v26-boundary-tests-','v26-k2-','v26-k3-','v26-k5-','v26-k7-','v28-v0-')):
         return True
     return (name.startswith(('ear-pair-','w2-score-','w2-aggregate-','w3-score-p','w3-aggregate-','w4-',
                             'r1-examples-','w5-audit-','a-analysis-','a-ofat-','a-importance-','transport-mentor-')) or

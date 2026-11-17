@@ -20,3 +20,6 @@ Chỉ thêm prefix v28-v0 vào dispatcher CPU hiện có. Không thay giới h�
 ## Đưa scorer CPU vào GPU session còn trống
 Đã kiểm metric_runtime trong bundle: PQ và CLAP dùng CPU FP32 tường minh; long-proxy chỉ dùng NumPy/SciPy. Đổi admission enable_gpu cho ba package PREPARED chưa từng submit, giữ exact ref, run.py, source_hashes, cohort, evaluator và private mounts. Đây là cách đã dùng cho stage v28; không migrate owner hoặc đổi sharing. Quota GPU session vẫn bị tính dù worker dùng CPU; đọc quota thật trước từng submit. Receipt `outputs/v28/provenance/score_session_route.json`.
 CPU dispatcher bỏ qua ba package enable_gpu; Codex phải poll/collect thủ công, tối đa hai GPU sessions và năm CPU sessions mỗi account. Không tự resubmit nếu ref đã tồn tại. Khả năng lấy thêm slot được kiểm khi launch; không đổi code khoa học để sử dụng GPU.
+
+## K7: chuẩn bị queue trước khi gate mở
+Rà factory thấy allocator/staging/inference K7 đã có gate pilot và long-proxy, nhưng CPU dispatcher chưa nhận prefix v26-k7. Thêm prefix/rank cho package đã commit; không mở cohort hoặc launch K7 trước prerequisite. Helper reload lấy PID từ process thật và nay yêu cầu receipt mới, tránh ghi đè bằng chứng lần V0. Hai file chỉ AST-check trên Mac; chưa reload phiên bản mới trước commit.

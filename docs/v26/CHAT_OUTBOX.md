@@ -1,3 +1,12 @@
+## 2026-11-17T15:43:11.577302+00:00 — R2 bổ sung thiết kế V0, mở thêm slot scoring
+
+Đã kiểm: commit e3772a0224 đã push vào research-v5-panel/PR4; không mở PR khác.
+R2 PDF có 4 trang chính + 1 phụ lục; thêm controls/gate V0 và giới hạn pseudo-reference, chưa thêm verdict chất lượng.
+K1+ inference đủ 64 nguồn/hash PASS; V0 inference đủ 8 nguồn/hash PASS. Nguồn: hai result/receipt được R2 dẫn.
+Ba exact refs long-proxy, scale-p0-p0 và V0-p2 đã submit version1/private sau commit; worker CPU không đổi, GPU session quota vẫn bị tính.
+PAPER_DECISION mới là khung trước verdict, chưa chọn K/V/K+V; không có WIN hoặc GO mới.
+AGR21 chỉ kiểm phần V0 mới trong R2, không giao lại D1–D3.
+
 ## 2026-11-17T13:26:35.089972+00:00 — kiểm A4 và hoàn thiện checkpoint R2/prior art
 
 Đã kiểm: cả ba claim A4 đối chiếu sai nguồn Phase A; 153 K2 + 29 K4 + 30 K1+ local hashes đều PASS. Đã thêm link manifest trong audit.

@@ -72,3 +72,7 @@
 - 2026-11-17T14:54:23.207826+00:00 — D3_VENUES_CORRECTED.md → `docs/v26/ag_import/20261117_v28/D3_VENUES_CORRECTED.md`; SHA256 `d2f1b48e8c6b9199bfd42fd73d0aeb33022bfefd99deff0f03d307af73f61a01`; mẫu SHA-rank seed20261117: [1, 3, 5]; verification riêng trước dùng.
 
 - 2026-11-17T14:54:23.207826+00:00 — AGR16_CODEC_VOCALS.md → `docs/v26/ag_import/20261117_v28/AGR16_CODEC_VOCALS.md`; SHA256 `44f13036e9a75bad7a9b80a317402b3e3e4dc51a29b8b2d65b5343398defca1b`; mẫu SHA-rank seed20261117: [1, 3, 2]; verification riêng trước dùng.
+
+- 2026-11-17T15:53:30.946327+00:00 — /Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR20_CODEC_VOCALS_CORRECTED.md → docs/v26/ag_import/20261117_v28_resume/AGR20_CODEC_VOCALS_CORRECTED.md; SHA256 `b65c678d423ab1d76d129c103235fd8e73b1aa6217dabde073f92ec2fbbd1651`; nguyên byte; mẫu [3, 1, 2].
+
+- 2026-11-17T15:53:30.946327+00:00 — /Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR21_V0_REPORT_CONSISTENCY.md → docs/v26/ag_import/20261117_v28_resume/AGR21_V0_REPORT_CONSISTENCY.md; SHA256 `98c609c7b501fbfadfce35933f966fe7e690bf6509eb0d8063e0e3cbeeac6b19`; nguyên byte; mẫu [4, 3, 1].

@@ -13,3 +13,9 @@ Gói fixtures V0 chỉ kiểm quyết định và bootstrap bằng dữ liệu g
 ## Tiếp tục sau handoff, 17/11
 
 Đã kiểm chat cũ `paper` idle bằng wait_threads; lịch phiên mới vẫn gắn đúng chat hiện hành. Không tạo schedule/dispatcher thứ hai. Receipt `outputs/v28/provenance/resume_continuous_20261117.json` chứa live refs, disk, legacy hashes và outputs đã thu. Fixture V0 có8 tests, all_pass=true; K1+ inference scale p0/p1 và stage p2 COMPLETE/hash PASS. Không suy các jobs còn RUNNING đã có verdict.
+
+## Tiếp tục sau handoff lần hai
+
+Lệnh trực tiếp hiện hành yêu cầu tiếp tục; câu dừng trong handoff được đánh dấu là bối cảnh lịch sử, không là lệnh mới. `outputs/v28/provenance/resume_live_20261117T1552Z.json` ghi lần đọc API mới: không có STOP hiện tại, legacy hashes nguyên vẹn, lịch v28 vẫn ACTIVE đúng chat, chỉ một dispatcher. Các terminal cũ đã kết thúc; R2 PDF có phần prior art mới và đủ 5 trang. Không gọi lại terminal ID đã thuộc lượt cũ, không reset thay đổi đang có.
+
+AGR20/AGR21 đã có output và đã nhập với SHA, lấy ba claims mỗi file để tự kiểm. AGR20 đóng sau vòng sửa không đủ nguồn; AGR21 chỉ giữ facts đã đối chiếu. Không đổi V0 gate, không mở pilot/scale từ inference COMPLETE. Các scorer còn live giữ exact refs; việc đọc trạng thái không submit hoặc hủy job.

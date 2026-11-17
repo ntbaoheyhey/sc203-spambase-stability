@@ -1,4 +1,5 @@
 """One-time queue extension activation, only in the existing dispatcher's idle window."""
+import argparse
 from datetime import datetime, timezone
 import fcntl
 import json
@@ -24,6 +25,13 @@ def dispatchers(rows):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--receipt', default='outputs/v28/provenance/dispatcher_v0_queue.json')
+    parser.add_argument('--reason', default='Reload the committed SC203 CPU queue extension')
+    args = parser.parse_args()
+    receipt_path = Path(args.receipt)
+    assert receipt_path.parent == Path('outputs/v28/provenance')
+    assert not receipt_path.exists(), 'Preserve prior dispatcher receipts; choose a new path'
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     source = Path('scripts/v25/dispatch_mentor_cpu.py')
     assert subprocess.check_output(['git', 'show', 'HEAD:'+str(source)]) == source.read_bytes()
@@ -70,8 +78,9 @@ def main():
         helper_processes=[r for r in processes() if r[1] == new[0][0]],
         exactly_one_dispatcher=True, idle_window_verified=True, kaggle_jobs_cancelled=0,
         source=str(source), commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
-        reason='Add committed V0 CPU packages to the same capacity/ref-guarded queue', log=str(log))
-    Path('outputs/v28/provenance/dispatcher_v0_queue.json').write_text(json.dumps(receipt, indent=2)+'\n')
+        reason=args.reason, log=str(log))
+    with receipt_path.open('x') as stream:
+        stream.write(json.dumps(receipt, indent=2)+'\n')
     print(json.dumps(receipt))
 
 
