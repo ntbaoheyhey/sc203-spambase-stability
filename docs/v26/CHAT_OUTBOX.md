@@ -1,3 +1,10 @@
+## 2026-11-17T21:05:32.470468+00:00 — K1+ đã có điểm 24/64 nguồn; chưa verdict scale
+Đã kiểm: dispatcher thu p0-p1 COMPLETE, 72 output hashes PASS; bốn nguồn đúng shard, đủ vùng quyết định/embedding, 20 registry rows đã nhập.
+Hai shard scale thêm tám nguồn, không trùng pilot16; 40 nguồn còn lại trong mười shard giữ parity hold.
+Nguồn: `outputs/v28/provenance/k1plus_scale_p0_p1_verified.json` và `k1plus_scale_scoring_coverage_20261117T2103Z.json`.
+R2/PDF vẫn 4 trang chính + 1 phụ lục; receipt `r2_k1second_build_verified.json`. PR4 và lịch hiện hữu đã cập nhật hai shard K1+ đã thu.
+K2 p0/p1 còn RUNNING; K6/V0 đã KILL, K5 scale chưa chấm; không đổi gate hoặc submit mới.
+
 ## 2026-11-17T20:38:50.458907+00:00 — K1+ thu shard scale đầu tiên
 Đã kiểm: p0-p0 COMPLETE, 73 output hashes PASS; bốn nguồn đúng cohort, đủ 120 cells vùng quyết định và 40 embedding whole cells.
 Registry nhập 20 hàng; nguồn `outputs/v28/provenance/k1plus_scale_p0_p0_verified.json`. Chưa đủ scale verdict/FAD CI. R2/PDF 4 trang chính + 1 phụ lục đã kiểm; receipt `r2_k1partial_build_verified.json`.
