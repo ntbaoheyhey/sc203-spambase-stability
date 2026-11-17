@@ -1,0 +1,101 @@
+{
+  "status": "COMPLETE_V0_DIAGNOSTIC_AGGREGATE",
+  "decision": {
+    "next_action": "KILL_V0_TESTED_ROUTE",
+    "candidate": "split_residual",
+    "baseline": "codec_only",
+    "alignment": "raw",
+    "region": "whole",
+    "is_win": false,
+    "gates": {
+      "clean_vocal_headroom": true,
+      "degraded_vocal_positive": true,
+      "degraded_vocal_no_excess_loss": false,
+      "clean_mix_no_excess_loss": true,
+      "degraded_mix_no_excess_loss": true
+    },
+    "means": {
+      "C": {
+        "mix": {
+          "pq": 0.13435375690460205,
+          "visqol": 0.04004620750000015
+        },
+        "vocal": {
+          "pq": 0.21451431512832642,
+          "visqol": 0.27022487083333346
+        }
+      },
+      "X": {
+        "mix": {
+          "pq": 0.1223987340927124,
+          "visqol": 0.036770335416666716
+        },
+        "vocal": {
+          "pq": -0.23112517595291138,
+          "visqol": 0.1701176745833334
+        }
+      }
+    },
+    "reason": "Preregistered point screen; source CI reported separately; never a WIN"
+  },
+  "next_action": "KILL_V0_TESTED_ROUTE",
+  "is_win": false,
+  "source_ids": [
+    "2197370",
+    "1988043",
+    "2016778",
+    "1115930",
+    "1317001",
+    "1555184",
+    "1257015",
+    "1161537"
+  ],
+  "n_sources": 8,
+  "cohort_sha256": "6976c3965670ae1c67f972c4c84463d2fa5130c58292864336aaf31c21d032f6",
+  "inference_sha256": "00de31f71d73abf8d4ed462fcf90d213c705d11b96f09c982c4fccbbe6ed4c88",
+  "evaluator_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+  "bootstrap": {
+    "unit": "source",
+    "paired": true,
+    "draws": 10000,
+    "seed": 20261117
+  },
+  "complete_primary": true,
+  "files": [
+    {
+      "path": "completeness.json",
+      "sha256": "c7fb2b86b8ff4ffdb615876868efe72bfc4f0f97ce2f9d108e6770cb62405e09",
+      "bytes": 256
+    },
+    {
+      "path": "decision.json",
+      "sha256": "86e189cab81d7c834acb9b534ac0831dfb432cfa71e29c471990aedd4fa87f9a",
+      "bytes": 907
+    },
+    {
+      "path": "fad-points.json",
+      "sha256": "a9963afbe988278d6eda9dbdeca8515323ad6b76e8e4af43f6ea5698e8082363",
+      "bytes": 22670
+    },
+    {
+      "path": "inference-record.json",
+      "sha256": "00de31f71d73abf8d4ed462fcf90d213c705d11b96f09c982c4fccbbe6ed4c88",
+      "bytes": 147985
+    },
+    {
+      "path": "primary-contrasts.png",
+      "sha256": "43abbd6c472b0fb2c7c0f9bb8c928757c5dd75af8f4d7e4df479ce5d4e362b08",
+      "bytes": 154053
+    },
+    {
+      "path": "source-contrasts.jsonl",
+      "sha256": "0f6c39295d896e1827232b2426b2962bb85578aaf25a7b06a0728047728477ec",
+      "bytes": 757738
+    }
+  ],
+  "wall_s": 15.047973902000024,
+  "gpu_h": 0,
+  "official_split": "train",
+  "fresh_test_accessed": false,
+  "interpretation": "Frozen separator/codec/EQ-Reverb route; vocal reference is a pseudo-reference; no robotic label validated"
+}

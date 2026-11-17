@@ -64,3 +64,9 @@ Manifest r2 có SUBMISSION_REJECTED, invalid_kernels chỉ ref r1; không có ru
 
 ## 2026-11-17T17:54:05.096215+00:00 — audit parity cuối đã thu: không mở profile
 Đã kiểm hai output hashes của `aajayagh/sc203-v26-k1plus-decision-parity-r4`; result COMPLETE_DECISION_PROFILE_PARITY_AUDIT, all_pass=false, tolerance=0. Audit ghi 15.364 sai khác: bốn PQ (max |Δ| 4,76837158203125e−07) và 15.360 embedding components (max |Δ| 4,044255435750599e−08). Các giá trị lấy nguyên từ result, không tính lại trên Mac. Giữ decision_profile_release_allowed=false và 16 holds; không nới tolerance hoặc chạy remedy tiếp. Roundoff chỉ là giả định, chưa chứng minh. K6 oracle/V0 là nhánh độc lập; K5 đã thu, viết theo thứ tự K6 trước. Bằng chứng: `outputs/v28/provenance/decision_parity_r4_verified.json`.
+
+## 2026-11-17T18:14:36.596999+00:00 — đóng V0 theo gate đã khóa
+Đã kiểm cả 8 output hashes và đủ diagnostic8/primary. KILL_V0_TESTED_ROUTE vì degraded pseudo-vocal PQ point −0,231125 vượt −0,05; CI cắt0 không đổi screen định trước. Giữ candidate, controls, scope và estimator; không mở V1. Paper ưu tiên K tạm thời, V0 là kết quả âm. Bằng chứng `outputs/v28/provenance/v0_aggregate_verified.json` và `docs/v28/V_TRACK.md`.
+
+## 2026-11-17T18:16:20.841171+00:00 — K6 KILL trước, rồi K5 SCALE_TO_64
+Đã kiểm 31 hashes mỗi aggregate. K6 cả hai guidance thiếu oracle headroom confirm8: giữ KILL, không triển khai input/self-ref hoặc đổi guidance. K5 first8 chọn R10, confirm8 ViSQOL point dương rất nhỏ/PQ âm; giữ SCALE_TO_64 theo gate đã khóa, không tự thay bằng KILL hoặc gọi WIN. Stage/inference K5 có thể chuẩn bị riêng; scorer không được lách profile hold hoặc source binding. Verdicts `K6_PILOT_VERDICT.md`, `K5_PILOT_VERDICT.md`. Paper tạm ưu tiên K; chưa đủ scale/generality cho mục tiêu venue.

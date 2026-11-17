@@ -1,3 +1,21 @@
+## 2026-11-17T18:16:20.841171+00:00 — K6 KILL; K5 qua point gate, chưa WIN
+- Đã kiểm: hai aggregate COMPLETE, 31 output hashes mỗi job PASS; K6 verdict viết trước K5.
+- K6 confirm8 oracle_g1: ΔViSQOL +0,004671 [−0,001977; +0,012879], ΔPQ −0,003978 [−0,012743; +0,002190]; g2 cũng dưới headroom.
+- KILL K6; không chạy input/self-ref. Không đổi guidance hoặc oracle definition.
+- K5 first8 chọn R10; confirm8 ViSQOL +0,000318 [−0,005002; +0,004154], PQ −0,004269 [−0,007709; −0,001485].
+- SCALE_TO_64 theo gate point định trước; hiệu ứng rất yếu, chưa WIN. Raw/aligned/runtime đủ trong báo cáo.
+- V0 vẫn KILL tuyến đã thử; paper tạm ưu tiên K nhưng chưa đủ scale/generality.
+- Nguồn: `docs/v28/K6_PILOT_VERDICT.md`, `K5_PILOT_VERDICT.md`; audit/R2/PAPER_DECISION cập nhật.
+
+## 2026-11-17T18:14:36.596999+00:00 — V0 KILL, không mở V1
+- Đã kiểm: aggregate COMPLETE, 8 hashes PASS, đủ diagnostic8 và primary.
+- Split-residual−codec-only: degraded pseudo-vocal raw ΔPQ −0,231125 [−0,514142; +0,055907], ΔViSQOL +0,170118 [+0,082056; +0,301883].
+- PQ point thất bại margin −0,05; CI cắt0 nên không claim harm xác nhận. Gate/arms giữ nguyên.
+- Chỉ đóng tuyến HTDemucs/Oobleck/EQ-Reverb đã thử; pseudo-reference không là true stems hoặc robotic validation.
+- V_TRACK, audit, R2 Markdown và PAPER_DECISION đã cập nhật; PDF sẽ render cùng đợt verdict.
+- Paper tạm ưu tiên K, chưa đủ scale WIN/generality. K6 aggregate vẫn ưu tiên trong K.
+- Nguồn: `outputs/v28/provenance/v0_aggregate_verified.json`, `docs/v28/V_TRACK.md`.
+
 ## 2026-11-17T17:56:20.123993+00:00 — parity đã park, tiếp tục K6/V0
 - Đã kiểm r4: COMPLETE audit, all_pass=false/tolerance0; hai output hashes PASS; 16 profile holds giữ nguyên.
 - Giả định roundoff chưa được chứng minh; không nới gate, không metric rerun hoặc remedy tiếp.

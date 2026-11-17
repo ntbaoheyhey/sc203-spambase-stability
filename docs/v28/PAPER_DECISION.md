@@ -1,12 +1,12 @@
-# Khung quyết định paper — chưa chốt K, V hay K+V
+# Quyết định paper tạm thời — ưu tiên K, V0 là kết quả âm
 
-Đây là khung đọc bằng chứng trước các verdict còn thiếu, không phải quyết định chọn phương pháp. Mục tiêu vẫn là CORE A*/A hoặc SCImago Q1/Q2. Xếp hạng đã kiểm theo năm/ngành ở [VENUE_EVIDENCE.md](VENUE_EVIDENCE.md); đạt mức xếp hạng không dự báo khả năng nhận bài.
+Đã đọc và kiểm hash V0 aggregate: KILL_V0_TESTED_ROUTE. Ưu tiên K cho tuyến can thiệp; giữ V0 như kết quả âm có controls. Chưa có đủ bằng chứng chọn một phương pháp K hoặc cam kết venue; không mở V1 sau gate thất bại. Mục tiêu vẫn là CORE A*/A hoặc SCImago Q1/Q2. Xếp hạng đã kiểm theo năm/ngành ở [VENUE_EVIDENCE.md](VENUE_EVIDENCE.md); đạt mức xếp hạng không dự báo khả năng nhận bài.
 
 ## Bằng chứng hiện có
 
 - K1+ có pilot SCALE_TO_64, chưa WIN; inference đủ cohort đã khóa, scoring và scale non-inferiority chưa đủ. [Receipt inference](../../outputs/v28/provenance/k1plus_inference64_complete.json), [pilot verdict](../v27/K1PLUS_PILOT_VERDICT.md).
-- K4 là kết quả khám phá INCONCLUSIVE; K6/K2/K3/K5 chưa có pilot verdict đầy đủ. [Audit](../v26/PIPELINE_AUDIT.md). Không gộp nhiều cửa sổ hoặc candidate rows thành nguồn độc lập.
-- V0 đã chạy codec/separator diagnostic nhưng chưa có gate verdict. [V_TRACK.md](V_TRACK.md). Không mở pilot bằng giả định rằng tách stem sẽ giúp; không gọi pseudo-vocal gain là chữa robotic.
+- K6 oracle KILL: đóng input/self-ref; K5 chọn R10 và SCALE_TO_64 theo point gate yếu, chưa WIN. [K6](K6_PILOT_VERDICT.md), [K5](K5_PILOT_VERDICT.md). K4 là kết quả khám phá INCONCLUSIVE; K2/K3 chưa đủ pilot verdict. [Audit](../v26/PIPELINE_AUDIT.md). Không gộp nhiều cửa sổ hoặc candidate rows thành nguồn độc lập.
+- V0 đủ diagnostic8, KILL_V0_TESTED_ROUTE: raw degraded pseudo-vocal ΔPQ −0,231125 [−0,514142; +0,055907] vượt point-loss margin −0,05, dù ΔViSQOL +0,170118 [+0,082056; +0,301883]. CI PQ cắt 0; quyết định dùng point gate đã khóa. [V_TRACK và nguồn](V_TRACK.md). Không mở V1 hoặc claim mọi separator thất bại.
 - Clock geometry/shortfall đã có prior art upstream. [Đối chiếu PR5](../v27/UPSTREAM_PRIOR_ART.md). Contribution có thể nằm ở việc cô lập cơ chế, paired evidence và phạm vi tổng quát đã kiểm; không nhận phát hiện đầu tiên của clock fix.
 
 - A²SB đã có stepwise MultiDiffusion cho audio restoration; novelty K7b phải nằm ở evidence hoặc adaptation cụ thể đã chứng minh, không ở ý tưởng consensus chung. [Nguồn/code đã kiểm](../v26/learn/K7_PRIOR_ART_UPDATE.md).
@@ -19,7 +19,7 @@
 | V riêng | Diagnostic GO, pilot độc lập có baseline SonicMaster và scale xác nhận theo prereg mới khóa trước outcome | Separate/process đã có prior art; pseudo-reference không là true stem hoặc perceptual validation |
 | K+V | Cả hai tuyến có bằng chứng góp vào cùng câu hỏi khoa học về pipeline/latent bottleneck, với controls phân biệt cơ chế | Không ghép hai thí nghiệm chỉ để tăng số mục; không bỏ kết quả âm của tuyến không được chọn |
 
-Nếu V0 KILL, đóng đúng tuyến đã thử và xem K với kết quả âm V như giới hạn thiết kế; không kết luận mọi separator vô ích. Nếu không có K đạt WIN và V cũng thiếu gain xác nhận, ghi rõ chưa đủ bằng chứng cho bài can thiệp theo mục tiêu. Một bài audit kết quả âm vẫn cần contribution tổng quát và validation riêng; không tự hạ gate để có paper.
+V0 đã KILL: đóng đúng tuyến đã thử và xem K với kết quả âm V như giới hạn thiết kế. V riêng và K+V như hai phương pháp có lợi chưa được hỗ trợ. Không kết luận mọi separator vô ích. Nếu không có K đạt WIN và V cũng thiếu gain xác nhận, ghi rõ chưa đủ bằng chứng cho bài can thiệp theo mục tiêu. Một bài audit kết quả âm vẫn cần contribution tổng quát và validation riêng; không tự hạ gate để có paper.
 
 ## Phần còn thiếu
 

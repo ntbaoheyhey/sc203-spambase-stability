@@ -1,6 +1,6 @@
 ---
 title: "SonicMaster — kiểm toán và sửa pipeline suy luận"
-subtitle: "R2 đang soạn · K1+ inference đủ 64 nguồn · V0 diagnostic đang chấm"
+subtitle: "R2 đang soạn · K1+ inference đủ 64 nguồn · V0 đóng tuyến đã thử"
 date: "18/11/2026 · giờ Việt Nam"
 lang: vi
 fontsize: 11pt
@@ -17,7 +17,7 @@ Hướng nghiên cứu hiện tại là tìm sai khác giữa pipeline suy luậ
 
 **Đã kiểm:** pipeline chính thức tiếp tục chia chunk khi chunk đầu đã phủ đủ clip 30 s. Chunk thứ hai chỉ có 10 s dữ liệu thật và 20 s zero padding. Trong phép thử TRAIN 12 nguồn trước đây, chênh lệch official loop trừ single pass ở vùng đuôi là PQ−0,2931, CI95[−0,4689;−0,1402], và ViSQOL−0,1660, CI95[−0,2269;−0,1127]. Đây là kết quả kế thừa, không phải replication v26 và không phải cải thiện mới trên baseline nghiên cứu vốn đã dùng single pass. [Bằng chứng K1](../v25/K1_SKIPCHUNK.md).
 
-**Đã kiểm mới:** pilot K1+ trên 16 nguồn mới lặp lại lợi ích ở đuôi và qua gate tiếp tục lên 64 nguồn; chưa là WIN xác nhận. Inference của toàn bộ 64 nguồn đã hoàn tất và kiểm hash; scoring ở scale chưa đủ. K4 hoàn tất phép đo khám phá archived TRAIN16. Long-proxy đã chấm xong trong phạm vi chẩn đoán hình học. **Đang kiểm:** chất lượng ở scale, pooled audio reference và clamp/decode/timestep. V0 đã hoàn tất inference diagnostic trên 8 nguồn TRAIN vocal để kiểm đề nghị tách giọng hát của thầy Triết; chưa có verdict chất lượng. Các mục chưa có metric giữ trạng thái chưa kết luận.
+**Đã kiểm mới:** pilot K1+ trên 16 nguồn mới lặp lại lợi ích ở đuôi và qua gate tiếp tục lên 64 nguồn; chưa là WIN xác nhận. Inference của toàn bộ 64 nguồn đã hoàn tất và kiểm hash; scoring ở scale chưa đủ. K4 hoàn tất phép đo khám phá archived TRAIN16. Long-proxy đã chấm xong trong phạm vi chẩn đoán hình học. **Đã kiểm:** K6 oracle KILL, đóng input/self-ref; K5 chọn R10 để scale theo point gate nhưng chưa WIN. **Đang kiểm:** chất lượng ở scale và clamp/decode. V0 đã hoàn tất diagnostic trên 8 nguồn TRAIN vocal để kiểm đề nghị tách giọng hát của thầy Triết: KILL_V0_TESTED_ROUTE theo gate đã khóa; không mở V1. Các mục chưa có metric giữ trạng thái chưa kết luận.
 
 # 2. SkipChunk ở quy mô lớn và long-form
 
@@ -33,15 +33,19 @@ Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s.
 
 # 3. Bảng audit pipeline
 
-[Bảng audit đầy đủ](PIPELINE_AUDIT.md) giữ cả kết quả âm và thiếu bằng chứng. Hiện có quyết định pilot K1+ và verdict khám phá K4; chưa có WIN ở scale. Profile scorer rút gọn v28a chưa đạt exact parity trên nguồn pilot; các shard chưa gửi vẫn khóa, còn job đã gửi tiếp tục chạy. Đây là blocker kỹ thuật, không phải kết quả âm của phương pháp. [Audit parity](../../outputs/v28/provenance/decision_parity_r4_verified.json).
+[Bảng audit đầy đủ](PIPELINE_AUDIT.md) giữ cả kết quả âm và thiếu bằng chứng. Hiện có K1+/K5 SCALE_TO_64, K6 oracle KILL, V0 KILL tuyến đã thử và K4 INCONCLUSIVE khám phá; chưa có WIN ở scale. Profile scorer rút gọn v28a chưa đạt exact parity trên nguồn pilot; các shard chưa gửi vẫn khóa, còn job đã gửi tiếp tục chạy. Đây là blocker kỹ thuật, không phải kết quả âm của phương pháp. [Audit parity](../../outputs/v28/provenance/decision_parity_r4_verified.json).
 
 | Mục | Câu hỏi | Trạng thái đã kiểm |
 |---|---|---|
 | Microscope vị trí | Lỗi tập trung ở biên clip hoặc chu kỳ2048 samples? | Archived TRAIN16 aggregate COMPLETE; INCONCLUSIVE khám phá; heatmaps và CI đã có |
 | SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Pilot16 qua gate SCALE_TO_64; inference đủ 64 nguồn, hash PASS; chưa scale verdict. Proxy16 diagnostics COMPLETE; không chứng minh full-song tự nhiên |
-| Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle pilot 16/64 arms COMPLETE, 87 hashes và hai identity checks PASS; gate fixtures 8/8 PASS; đang chấm, chưa input/self-ref |
+| Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle KILL trên confirm8 ở cả guidance; không mở input/self-ref; aggregate đã thu/hash PASS |
 | Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | Cohorts riêng 64 đã khóa; fixtures 7/7 PASS; K2/K3 inference COMPLETE 16; identity PASS, K3 shape 646 PASS; chưa verdict |
-| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 pilot16 inference COMPLETE, 72 hashes PASS, uniform identity trên hai GPU maxdiff0; aggregate đã thu; verdict viết sau K6 theo v28a. K7 fixtures PASS; đóng tới verdict scale K1+ |
+| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 chọn R10; SCALE_TO_64 theo point gate yếu, chưa WIN. K7 đóng tới verdict scale K1+ |
+
+K6 confirm8, oracle_g1−zero_g1 raw whole: ΔViSQOL +0,004671 [−0,001977; +0,012879], ΔPQ −0,003978 [−0,012743; +0,002190]. Oracle_g2 cũng dưới ngưỡng headroom; **KILL**, không chạy input/self-ref. Runtime oracle_g1 tăng +0,5930 s/source [+0,5568; +0,6243]. Đây là upper bound thực dụng clean first10s encoded riêng, không phủ định mọi reference conditioning. [Verdict K6](../v28/K6_PILOT_VERDICT.md).
+
+K5 first8 chọn R10; confirm8 ΔViSQOL +0,000318 [−0,005002; +0,004154], ΔPQ −0,004269 [−0,007709; −0,001485]. Một primary point dương đủ gate đã khóa nên **SCALE_TO_64**, nhưng chưa có gain xác nhận; không đổi gate sau số liệu. Runtime tăng +0,050985 s/source [+0,033350; +0,067996]. Scale phải xác nhận trên56 ngoài selection8 và đủ NI. [Verdict K5](../v28/K5_PILOT_VERDICT.md).
 
 K4 whole raw S−Cv: ViSQOL −0,1426 [−0,2366; −0,0595], PQ −0,0367 [−0,1022; 0,0152]. Contrast phase2048 định trước, boundary64−middle64 của MSE(S−Cv), là −0,000469 [−0,001981; 0,000618] raw và +0,000178 [−0,000508; 0,000735] aligned. Cả hai CI phase cắt 0; chưa có bằng chứng xác nhận cơ chế tuần hoàn này. Có 1.086 candidate rows pointwise trong 13.940 interaction rows, không phải 1.086 phát hiện độc lập. [K4 report và heatmaps](../v27/K4_POSITION_REPORT.md). Aggregate 227,326 s CPU, không inference mới.
 
@@ -71,15 +75,13 @@ Trong surrogate fANOVA, PQ có normalized importance prompt0,4946/guidance0,2853
 
 Cấu hình gốc dùng VAE mode là tất định: seed floor bằng 0 không phải ước lượng noise. Độ bất định cần báo là source-bootstrap CI, không thay bằng phương sai giữa seeds. Các so sánh nhiều cấu hình có phạm vi mô tả; không chọn phương pháp bằng official test hoặc panel192.
 
-# 6. Thiết kế kiểm đề nghị tách giọng hát — V0 chưa có verdict
+# 6. Tách giọng hát — V0 đóng tuyến đã thử
 
-Theo thông tin người dùng cung cấp, thầy Triết đề nghị tách giọng hát và thu hẹp loại suy giảm. V-track khóa hai nhóm nominal EQ/Reverb từ metadata TRAIN trước outcome; không chọn bằng panel192, official test hoặc gain mới. Nhãn Reverb có thể kèm hidden clipping theo script degradation. Cohort 72 nguồn vocal gồm diagnostic 8, pilot 16 và scale 48 không giao nhau; các phase sau chưa được mở. [Scope và lý do](../v28/V_SCOPE.md), [prereg V0](../v28/prereg/V0_DIAGNOSTIC.md).
+Theo đề nghị của thầy Triết, V0 khóa scope nominal EQ/Reverb và 8 nguồn TRAIN vocal trước outcome. Trên C/X, so HTDemucs/Oobleck split-residual với codec cả mix; giữ identity, separation-only, codec-after-resum và split-native làm controls. Không diffusion hoặc huấn luyện. Mix dùng C thật; vocal dùng pseudo-reference Sep(C).vocals, không true stem hoặc nhãn robotic validated. [Scope](../v28/V_SCOPE.md), [prereg](../v28/prereg/V0_DIAGNOSTIC.md).
 
-V0 dùng HTDemucs và Oobleck đã ghim, không diffusion hoặc huấn luyện. Trên cả clean C và degraded X, so codec cả mix với codec từng stem rồi cộng lại. Sáu arms gồm identity, separation-only, codec-only, codec-after-resum, split-native và candidate chính split-residual. Separation-only đo lỗi cộng lại các stem native; residual decomposition cộng lại đúng đầu vào theo thiết kế nhưng không chứng minh stem đã sạch. Candidate và các controls giữ nguyên trước scoring.
+**Đã kiểm: KILL_V0_TESTED_ROUTE.** Aggregate đủ nguồn/primary và 1536/1536 cells; 8 output hashes PASS. Trên degraded pseudo-vocal, ΔPQ −0,2311 [−0,5141; +0,0559] vượt point-loss margin −0,05, dù ΔViSQOL +0,1701 [+0,0821; +0,3019]. Clean pseudo-vocal đạt headroom: ΔPQ +0,2145 [+0,0554; +0,3937], ΔViSQOL +0,2702 [+0,1110; +0,4598]. Mix C/X đều qua point margins. CI95 paired theo nguồn, 10.000 draws, seed20261117; PQ degraded CI cắt 0, nên không diễn giải KILL point gate thành harm có ý nghĩa thống kê.
 
-Inference diagnostic đã COMPLETE trên Kaggle, 8 nguồn, common support 1.320.960 samples; wall time 330,684 s, chưa phải chi phí pipeline gồm scoring. [Kết quả inference](../../outputs/v25/jobs/v28-v0-inference-diagnostic-r1/collected/v0-inference/result.json). Mix được so với C thật; vocal dùng pseudo-reference cố định Sep(C).vocals và cùng extractor trên mọi arm. Source-bootstrap đo biến thiên giữa nguồn, không loại bias của separator. Không có true-stem validation, không nghe bằng người và không dùng E1 như nhãn robotic đã validated.
-
-Gate V0 chỉ screen bằng raw whole points: clean pseudo-vocal cần headroom ít nhất +0,05 ViSQOL hoặc +0,10 PQ; degraded pseudo-vocal phải dương trên ít nhất một primary và trong hai loss margins; mix C/X đều trong margins −0,02 ViSQOL và −0,05 PQ. CI raw/aligned vẫn phải báo. Đủ dữ liệu nhưng không qua gate thì KILL_V0_TESTED_ROUTE; missingness thì INCONCLUSIVE_TECHNICAL. GO mới cho phép viết và chạy pilot nguồn mới có official SonicMaster baseline; GO không là WIN. Kết quả này chỉ kết luận cho tuyến separator/codec/scope đã khóa.
+Aligned giữ cùng chiều đánh đổi; [bảng raw/aligned và tất cả nguồn](../v28/V_TRACK.md). Không mở V1, không thay split-residual bằng arm khác sau dữ liệu. Kết luận chỉ cho separator/codec/scope đã thử, chưa kiểm pipeline restoration đầy đủ hoặc chứng minh mọi separator vô ích. Bootstrap không loại bias pseudo-reference. Paper tạm ưu tiên K với V0 là kết quả âm; chưa có K WIN/generality để khẳng định đủ bằng chứng cho A*/A hoặc Q1/Q2. [Quyết định và phần còn thiếu](../v28/PAPER_DECISION.md).
 
 \newpage
 
