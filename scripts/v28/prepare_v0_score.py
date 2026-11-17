@@ -28,6 +28,25 @@ def main():
     assert inference['source_ids'] == ids and [r['source_id'] for r in inference['rows']] == ids
     assert inference['cohort_sha256'] == sha(cp)
     assert inference['support_frames'] == inference['extractor_support_frames'] == 1320960
+    locked = {r['source_id']: r for r in cohort['rows'] if r['source_id'] in ids}
+    arms = {'identity', 'separation_only', 'codec_only', 'codec_after_resum', 'split_native', 'split_residual'}
+    for row in inference['rows']:
+        original = locked[row['source_id']]
+        assert row['item_id'] == original['id'] and row['group'] == original['group']
+        assert row['official_split'] == 'train' and row['extractor_support_frames'] == 1320960
+        assert set(row['references']) == {'mix', 'vocal'} and set(row['branches']) == {'C', 'X'}
+        pins = list(row['references'].values())
+        for branch in ('C', 'X'):
+            assert set(row['branches'][branch]) == arms
+            for pair in row['branches'][branch].values():
+                assert set(pair) == {'mix', 'vocal'}
+                pins.extend(pair.values())
+        for pin in pins:
+            assert pin['frames'] == 1320960 and pin['source_id'] == row['source_id']
+            assert len(pin['sha256']) == 64 and '..' not in Path(pin['path']).parts
+            assert pin['path'].startswith('v0-inference/audio/'+row['item_id']+'/')
+        # WAV containers may carry distinct creation metadata. Sample equality
+        # is checked on Kaggle by the scorer, separately from transport hashes.
     assert fr['all_pass'] and fr['tests'] == 8
     assert sha('scripts/v28/v0_contract.py') == fm['source_hashes']['v0_contract.py']
     old = unpack(Path('outputs/v25/jobs/t0-score-r2/run.py'))

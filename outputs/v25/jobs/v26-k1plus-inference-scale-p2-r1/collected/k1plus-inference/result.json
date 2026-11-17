@@ -1,0 +1,4102 @@
+{
+  "status": "COMPLETE_K1PLUS_SCALE_PART_INFERENCE",
+  "phase": "scale",
+  "scale_part": 2,
+  "rows": [
+    {
+      "item_id": "1934936_deg1",
+      "source_id": "1934936",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1934936_deg1/S_on.wav",
+          "sha256": "9636d05441d29102c7dc82706932b7394b409827b1d72aa7aa5c9109446553be",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.08404353100002027,
+              "vae_encode_s": 5.717765629000041,
+              "inference_s": 2.0967667030000143,
+              "vae_decode_s": 1.8895958589999964,
+              "stitch_s": 0.002583902000026228
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.9875345230102539,
+                "peak": 4.341540813446045,
+                "clamp_hits": 12944,
+                "over_range": 12944,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.2544548213481903,
+                "peak": 1.3369553089141846,
+                "clamp_hits": 572,
+                "over_range": 572,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 9.94955248399998,
+            "run_id": "a779d272dfe74222af5c0beec48e7918",
+            "export_s": 0.05642435300001125,
+            "pipeline_s_including_export": 10.005976836999992
+          }
+        },
+        "S_off": {
+          "file": "audio/1934936_deg1/S_off.wav",
+          "sha256": "940e23309f924f1e6a43c5139d99a357a77facf945144ca904b4155068e0fb6c",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.09207765399997925,
+              "vae_encode_s": 2.9787918729999774,
+              "inference_s": 3.2503135069999303,
+              "vae_decode_s": 3.8070175029999973,
+              "carry_encode_s": 0.534118927999998,
+              "stitch_s": 0.011288942000021507
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.8595223426818848,
+                "peak": 5.02856969833374,
+                "clamp_hits": 18227,
+                "over_range": 18227,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.2544548213481903,
+                "peak": 1.3369553089141846,
+                "clamp_hits": 572,
+                "over_range": 572,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.14938321709632874,
+                "peak": 1.2741308212280273,
+                "clamp_hits": 134,
+                "over_range": 134,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 10.683820244000003,
+            "run_id": "05cfa385ab72441293042c62b8f2dd6a",
+            "export_s": 0.04452351899999485,
+            "pipeline_s_including_export": 10.728343762999998
+          }
+        },
+        "S_fix": {
+          "file": "audio/1934936_deg1/S_fix.wav",
+          "sha256": "b4b04b860a498aca0fdb947d75c481750e6eb120877f765f9eb74b0c04a20747",
+          "record": {
+            "run_id": "bf4575711eb54209a8fa668edec1c0d9",
+            "restitch_and_exports_s": 0.156497867999974,
+            "pipeline_s_including_export": 10.884841630999972,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1934936_deg1/chunk2.wav",
+          "sha256": "88f6ce8078652a58aae6b659321ff5de0154f8e2dab2a518e1bdc28fcc64b88e",
+          "record": {
+            "run_id": "42c9abd594df4b7a8f6df0ef02a41eff",
+            "restitch_and_exports_s": 0.16676224999997658,
+            "pipeline_s_including_export": 10.895106012999975,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1934936_deg1/S_fix.wav",
+          "sha256": "b4b04b860a498aca0fdb947d75c481750e6eb120877f765f9eb74b0c04a20747",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1934936_deg1/S_off-chunks/chunk_0.wav",
+          "sha256": "11f0cce8607393ef218049c28808e930a40b5391015766a49e8b27d641cd1480",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1934936_deg1/S_off-chunks/chunk_1.wav",
+          "sha256": "28dc309c8e8d8a216a68a8646ffb81623088bd9251722787da116607c25724b5",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1934936_deg1/S_off.wav",
+          "sha256": "940e23309f924f1e6a43c5139d99a357a77facf945144ca904b4155068e0fb6c",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1934936_deg1/S_on-chunks/chunk_0.wav",
+          "sha256": "b117760d7144aa5092da5e27d31738648573ed7478961446b33a19f9bebb1d82",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1934936_deg1/S_on.wav",
+          "sha256": "9636d05441d29102c7dc82706932b7394b409827b1d72aa7aa5c9109446553be",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1934936_deg1/chunk2.wav",
+          "sha256": "88f6ce8078652a58aae6b659321ff5de0154f8e2dab2a518e1bdc28fcc64b88e",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1391919_deg7",
+      "source_id": "1391919",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1391919_deg7/S_on.wav",
+          "sha256": "d014f4898136bd85f55f36ccfb834b12c96651ec95fbcdd5a51b3ca31606327c",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.04703173500001867,
+              "vae_encode_s": 1.5544614300000035,
+              "inference_s": 1.6830792499999916,
+              "vae_decode_s": 1.9196694010000215,
+              "stitch_s": 0.0022778470000162088
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.9494215250015259,
+                "peak": 4.1381683349609375,
+                "clamp_hits": 11852,
+                "over_range": 11852,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.4745885729789734,
+                "peak": 1.9161350727081299,
+                "clamp_hits": 34531,
+                "over_range": 34531,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 5.21533610900002,
+            "run_id": "c862f42b7013465fba5b7959ae1e40db",
+            "export_s": 0.055882940999993025,
+            "pipeline_s_including_export": 5.271219050000013
+          }
+        },
+        "S_off": {
+          "file": "audio/1391919_deg7/S_off.wav",
+          "sha256": "743bfbcb174fbb6e68e2f255da47a918b1eb2fe35c9e6a1e3e5947727069d6da",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.09015836699995816,
+              "vae_encode_s": 3.042422711000029,
+              "inference_s": 3.4015387430000033,
+              "vae_decode_s": 3.8713888139999995,
+              "carry_encode_s": 0.544206029999998,
+              "stitch_s": 0.008801014000027862
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.8293810486793518,
+                "peak": 4.5307440757751465,
+                "clamp_hits": 16623,
+                "over_range": 16623,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.47458845376968384,
+                "peak": 1.9161337614059448,
+                "clamp_hits": 34531,
+                "over_range": 34531,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.16095176339149475,
+                "peak": 1.2814680337905884,
+                "clamp_hits": 178,
+                "over_range": 178,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 10.966832100999966,
+            "run_id": "610fa497ce0142ac85c5f177b5b81466",
+            "export_s": 0.04193296199997576,
+            "pipeline_s_including_export": 11.008765062999942
+          }
+        },
+        "S_fix": {
+          "file": "audio/1391919_deg7/S_fix.wav",
+          "sha256": "49c1a9d1eeb8e9a47a04331f4b8069b00e275045ce2768578a9861931f9e4ba7",
+          "record": {
+            "run_id": "6dc99b5e80bd48168293973faf815009",
+            "restitch_and_exports_s": 0.15244381200000134,
+            "pipeline_s_including_export": 11.161208874999943,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1391919_deg7/chunk2.wav",
+          "sha256": "3170a4bc4e805b76812a230c3d643dd3a70a3ed8ae1874f3a9b900f4eacc7879",
+          "record": {
+            "run_id": "80ba744359db40e09bfc671ce9f02dd1",
+            "restitch_and_exports_s": 0.1626348369999846,
+            "pipeline_s_including_export": 11.171399899999926,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1391919_deg7/S_fix.wav",
+          "sha256": "49c1a9d1eeb8e9a47a04331f4b8069b00e275045ce2768578a9861931f9e4ba7",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1391919_deg7/S_off-chunks/chunk_0.wav",
+          "sha256": "b4067d0b272f0a1fcb1567593911e3bc480248acb3d315563af3ecf53947b0ed",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1391919_deg7/S_off-chunks/chunk_1.wav",
+          "sha256": "f46a5fba794fe20e9df5005d0815ef9430c1b49bcd86ebc9d24868d4d0910bd6",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1391919_deg7/S_off.wav",
+          "sha256": "743bfbcb174fbb6e68e2f255da47a918b1eb2fe35c9e6a1e3e5947727069d6da",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1391919_deg7/S_on-chunks/chunk_0.wav",
+          "sha256": "d78cd1a51f6052ff81db2196d1b5c2b445a95a962e3933ebe14dbd8743fbfdd8",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1391919_deg7/S_on.wav",
+          "sha256": "d014f4898136bd85f55f36ccfb834b12c96651ec95fbcdd5a51b3ca31606327c",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1391919_deg7/chunk2.wav",
+          "sha256": "3170a4bc4e805b76812a230c3d643dd3a70a3ed8ae1874f3a9b900f4eacc7879",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1550476_deg2",
+      "source_id": "1550476",
+      "vocal_class": "vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1550476_deg2/S_on.wav",
+          "sha256": "a27c3da6dcd5da714000b80224669af35a06e5a61f01cd384d9a8ddab285b947",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.05487553000000389,
+              "vae_encode_s": 1.5859772389999875,
+              "inference_s": 1.7376260689999867,
+              "vae_decode_s": 1.9659280580000313,
+              "stitch_s": 0.0028484389999903215
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.1277916431427002,
+                "peak": 5.032458305358887,
+                "clamp_hits": 15418,
+                "over_range": 15418,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.18701477348804474,
+                "peak": 1.0016952753067017,
+                "clamp_hits": 1,
+                "over_range": 1,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 5.360653598999988,
+            "run_id": "47351c4fe7384f4e9286e4859c18b878",
+            "export_s": 0.05373226199998271,
+            "pipeline_s_including_export": 5.414385860999971
+          }
+        },
+        "S_off": {
+          "file": "audio/1550476_deg2/S_off.wav",
+          "sha256": "f3c249f7ca24e6e3e4f3042cbb0e37f525779e0df0797a7174a48b78a594a85e",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.10606175999998868,
+              "vae_encode_s": 3.122791198000016,
+              "inference_s": 3.570399688000009,
+              "vae_decode_s": 4.01140064599997,
+              "carry_encode_s": 0.5611385149999819,
+              "stitch_s": 0.006280987999957688
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.9651415944099426,
+                "peak": 5.03245735168457,
+                "clamp_hits": 21465,
+                "over_range": 21465,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.18701478838920593,
+                "peak": 1.001694679260254,
+                "clamp_hits": 1,
+                "over_range": 1,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.14085513353347778,
+                "peak": 0.9993699789047241,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 11.388485022999987,
+            "run_id": "aa6f9c6ea9714731bed2a2487ecbac48",
+            "export_s": 0.05172689099998706,
+            "pipeline_s_including_export": 11.440211913999974
+          }
+        },
+        "S_fix": {
+          "file": "audio/1550476_deg2/S_fix.wav",
+          "sha256": "eab69a2d026983ef562d8782ce84d13b285db75a5e7aed12edcec5d02659f006",
+          "record": {
+            "run_id": "ad5907b2366a4a6aa1cf7ef452aa8905",
+            "restitch_and_exports_s": 0.16537832100004835,
+            "pipeline_s_including_export": 11.605590235000022,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1550476_deg2/chunk2.wav",
+          "sha256": "09e30850637aa000da7f1456e0ec67c435706e972e0607a56411e8a5bddd93d4",
+          "record": {
+            "run_id": "406e37325b9843ecb479b0e6b9c993b9",
+            "restitch_and_exports_s": 0.17552245300004188,
+            "pipeline_s_including_export": 11.615734367000016,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1550476_deg2/S_fix.wav",
+          "sha256": "eab69a2d026983ef562d8782ce84d13b285db75a5e7aed12edcec5d02659f006",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1550476_deg2/S_off-chunks/chunk_0.wav",
+          "sha256": "8ca7c70cc974ba798e3547a66a4229ea4d89b335b6da4155ee600b82a6a6ef39",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1550476_deg2/S_off-chunks/chunk_1.wav",
+          "sha256": "69d5d2c7ec57ca6953f40cb2fb244942f54b54b5a4ceca2f8b2a94204b9973cb",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1550476_deg2/S_off.wav",
+          "sha256": "f3c249f7ca24e6e3e4f3042cbb0e37f525779e0df0797a7174a48b78a594a85e",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1550476_deg2/S_on-chunks/chunk_0.wav",
+          "sha256": "65b09db51068e6890ae0b0217491382f7a267c6d5b8dca4270f68121338e9b39",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1550476_deg2/S_on.wav",
+          "sha256": "a27c3da6dcd5da714000b80224669af35a06e5a61f01cd384d9a8ddab285b947",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1550476_deg2/chunk2.wav",
+          "sha256": "09e30850637aa000da7f1456e0ec67c435706e972e0607a56411e8a5bddd93d4",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1264414_deg4",
+      "source_id": "1264414",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1264414_deg4/S_on.wav",
+          "sha256": "a47ad1e2bfa1b98a744c5e9dbbfc5149617f53860d4e147a4a582e94d7f3d0a1",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.05533816899998101,
+              "vae_encode_s": 1.6418340470000317,
+              "inference_s": 1.8559703939999963,
+              "vae_decode_s": 2.036937309999985,
+              "stitch_s": 0.002771983000002365
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.173546552658081,
+                "peak": 5.426997661590576,
+                "clamp_hits": 15539,
+                "over_range": 15539,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.21347440779209137,
+                "peak": 0.9090487957000732,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 5.601873060000003,
+            "run_id": "d04b7802926f4179980abda41387ccc0",
+            "export_s": 0.05208222499999238,
+            "pipeline_s_including_export": 5.653955284999995
+          }
+        },
+        "S_off": {
+          "file": "audio/1264414_deg4/S_off.wav",
+          "sha256": "1190e7183be696bc6db62774bebfde10c0949e72a16db66b07d7d694452cf04c",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.1117100300000402,
+              "vae_encode_s": 3.240168120000021,
+              "inference_s": 3.8095238890000473,
+              "vae_decode_s": 4.146137481000039,
+              "carry_encode_s": 0.5829085369999802,
+              "stitch_s": 0.004851054000027943
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.0067061185836792,
+                "peak": 5.42699670791626,
+                "clamp_hits": 21747,
+                "over_range": 21747,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.2134743183851242,
+                "peak": 0.9090472459793091,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.13638682663440704,
+                "peak": 1.0613539218902588,
+                "clamp_hits": 2,
+                "over_range": 2,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 11.905892951999988,
+            "run_id": "2ab3f2a7bbd7460aa6a33c5898f5c32a",
+            "export_s": 0.06019401499997912,
+            "pipeline_s_including_export": 11.966086966999967
+          }
+        },
+        "S_fix": {
+          "file": "audio/1264414_deg4/S_fix.wav",
+          "sha256": "9dddc381e93e56e823882c19e1ce59281c3ba374868061234ab9d62c7c141d83",
+          "record": {
+            "run_id": "d3c798dc4b0d4624a917e6239a7d481e",
+            "restitch_and_exports_s": 0.16188966999999366,
+            "pipeline_s_including_export": 12.12797663699996,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1264414_deg4/chunk2.wav",
+          "sha256": "02c5a2a52ba2ce65b90dff0ebfc5d207df7b0d818d0af58de4324f9a7ecffb0e",
+          "record": {
+            "run_id": "3acb7fc01442492791c4d3ae634a2689",
+            "restitch_and_exports_s": 0.1719931370000154,
+            "pipeline_s_including_export": 12.138080103999982,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1264414_deg4/S_fix.wav",
+          "sha256": "9dddc381e93e56e823882c19e1ce59281c3ba374868061234ab9d62c7c141d83",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1264414_deg4/S_off-chunks/chunk_0.wav",
+          "sha256": "73e2b2d1a3531efbea6eb032ae86857cf304037e4c774bee90a5be567ac30eb2",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1264414_deg4/S_off-chunks/chunk_1.wav",
+          "sha256": "4059c94405207835dd7eef21dfaf6ee3d874dde73a4d4a2a7a944a608d6db5b4",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1264414_deg4/S_off.wav",
+          "sha256": "1190e7183be696bc6db62774bebfde10c0949e72a16db66b07d7d694452cf04c",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1264414_deg4/S_on-chunks/chunk_0.wav",
+          "sha256": "ee1402431d86d0c9b8e107e389e8394365b9bb5778add1ed40e43815fe89edf7",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1264414_deg4/S_on.wav",
+          "sha256": "a47ad1e2bfa1b98a744c5e9dbbfc5149617f53860d4e147a4a582e94d7f3d0a1",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1264414_deg4/chunk2.wav",
+          "sha256": "02c5a2a52ba2ce65b90dff0ebfc5d207df7b0d818d0af58de4324f9a7ecffb0e",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1134470_deg1",
+      "source_id": "1134470",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1134470_deg1/S_on.wav",
+          "sha256": "c6b9282a7da296614b8f5ba760de17669ac04211210947cb72e6b22260e1fb63",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.04942722099997354,
+              "vae_encode_s": 1.7189642739999726,
+              "inference_s": 1.9626335280000262,
+              "vae_decode_s": 2.093514187999972,
+              "stitch_s": 0.001960825000026034
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.1354374885559082,
+                "peak": 5.299618721008301,
+                "clamp_hits": 15172,
+                "over_range": 15172,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.07998828589916229,
+                "peak": 0.7901391386985779,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 5.8353573840000195,
+            "run_id": "91ef588de9ee47b39a442b594e7e8a3b",
+            "export_s": 0.048840982999990956,
+            "pipeline_s_including_export": 5.88419836700001
+          }
+        },
+        "S_off": {
+          "file": "audio/1134470_deg1/S_off.wav",
+          "sha256": "fe8abc55d6cfee7f1f76a7de2d5743c25fe3b2fab738480e7ea0979351b3784d",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.134065717999988,
+              "vae_encode_s": 3.352378908999981,
+              "inference_s": 4.090179661999969,
+              "vae_decode_s": 4.341904280999984,
+              "carry_encode_s": 0.6140188450000323,
+              "stitch_s": 0.004987402999972801
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.9740431308746338,
+                "peak": 5.494791030883789,
+                "clamp_hits": 21079,
+                "over_range": 21079,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.0799882635474205,
+                "peak": 0.7901401519775391,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.03734216094017029,
+                "peak": 0.5928889513015747,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 12.545646359999978,
+            "run_id": "c04cffd135ba436092e48d1f145ab2e5",
+            "export_s": 0.05730851200002007,
+            "pipeline_s_including_export": 12.602954871999998
+          }
+        },
+        "S_fix": {
+          "file": "audio/1134470_deg1/S_fix.wav",
+          "sha256": "c0d3e679406aee6e18e69cd698498716d4dee7a53cbbe13ebe795792bcb8a846",
+          "record": {
+            "run_id": "669cfdc039de4bb3a26786af093e1d8d",
+            "restitch_and_exports_s": 0.15135201199996118,
+            "pipeline_s_including_export": 12.75430688399996,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1134470_deg1/chunk2.wav",
+          "sha256": "129b03fe8508d1b0bdaa3d65ac595da876c2ed9a5059a96d76777bcb18023e7d",
+          "record": {
+            "run_id": "3ac326d5b1ff48d988b09447988c1ed5",
+            "restitch_and_exports_s": 0.16145449799995504,
+            "pipeline_s_including_export": 12.764409369999953,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1134470_deg1/S_fix.wav",
+          "sha256": "c0d3e679406aee6e18e69cd698498716d4dee7a53cbbe13ebe795792bcb8a846",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1134470_deg1/S_off-chunks/chunk_0.wav",
+          "sha256": "568cbf7a252b8f7f43bfc3164197775b2148dcdcd2a5f2332f00ac10b1ed5d97",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1134470_deg1/S_off-chunks/chunk_1.wav",
+          "sha256": "c03e5c4d05ad70762bd45f652a758f36e16f4329f58127f5fa97573dd3a6a7fa",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1134470_deg1/S_off.wav",
+          "sha256": "fe8abc55d6cfee7f1f76a7de2d5743c25fe3b2fab738480e7ea0979351b3784d",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1134470_deg1/S_on-chunks/chunk_0.wav",
+          "sha256": "c12b28022fa7056315391bcebbb0e58795a1c1845b395229d2a62418e53a07f2",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1134470_deg1/S_on.wav",
+          "sha256": "c6b9282a7da296614b8f5ba760de17669ac04211210947cb72e6b22260e1fb63",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1134470_deg1/chunk2.wav",
+          "sha256": "129b03fe8508d1b0bdaa3d65ac595da876c2ed9a5059a96d76777bcb18023e7d",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1277444_deg2",
+      "source_id": "1277444",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1277444_deg2/S_on.wav",
+          "sha256": "8bbf3edd95f8b1216e48bef2a58458da3e16f646190df217151a8f59d5ab4993",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.05431220699995265,
+              "vae_encode_s": 1.8586404839999773,
+              "inference_s": 2.144006344999923,
+              "vae_decode_s": 2.2654934390000108,
+              "stitch_s": 0.002908539000031851
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.0367558002471924,
+                "peak": 4.860008716583252,
+                "clamp_hits": 13710,
+                "over_range": 13710,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.27560797333717346,
+                "peak": 1.199852705001831,
+                "clamp_hits": 599,
+                "over_range": 599,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 6.335649541999999,
+            "run_id": "1250e437620741e28eac63fafee20b0c",
+            "export_s": 0.05244791199993415,
+            "pipeline_s_including_export": 6.388097453999933
+          }
+        },
+        "S_off": {
+          "file": "audio/1277444_deg2/S_off.wav",
+          "sha256": "f4b864d93b7f1480beb988be1c7bb5d3c9f2afb88579d3ba08dfb7cc5bf11f05",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.1014632660001098,
+              "vae_encode_s": 3.6343451960000266,
+              "inference_s": 4.304945217000068,
+              "vae_decode_s": 4.47802772700004,
+              "carry_encode_s": 0.6417686019999564,
+              "stitch_s": 0.0041457689999333525
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.8931556940078735,
+                "peak": 5.138117790222168,
+                "clamp_hits": 18982,
+                "over_range": 18982,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.27560800313949585,
+                "peak": 1.1998534202575684,
+                "clamp_hits": 599,
+                "over_range": 599,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.14681856334209442,
+                "peak": 1.1247376203536987,
+                "clamp_hits": 74,
+                "over_range": 74,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 13.178334457999995,
+            "run_id": "54dfaec2e8f0470485204594640cf848",
+            "export_s": 0.048699776000034944,
+            "pipeline_s_including_export": 13.22703423400003
+          }
+        },
+        "S_fix": {
+          "file": "audio/1277444_deg2/S_fix.wav",
+          "sha256": "ce8842880d1782781f7dee76315dee016b913a73768b1dec89fd8088c265d493",
+          "record": {
+            "run_id": "c75776b0010a4c1880320e16eec64ad9",
+            "restitch_and_exports_s": 0.1574983319999319,
+            "pipeline_s_including_export": 13.384532565999962,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1277444_deg2/chunk2.wav",
+          "sha256": "d72522c393e2ed1fc27b20d640248fafd3cdd92723034236d49d5e511ff2a1db",
+          "record": {
+            "run_id": "95ec4e38a95a4e93a770a1253619caf1",
+            "restitch_and_exports_s": 0.16823888599992642,
+            "pipeline_s_including_export": 13.395273119999956,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1277444_deg2/S_fix.wav",
+          "sha256": "ce8842880d1782781f7dee76315dee016b913a73768b1dec89fd8088c265d493",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1277444_deg2/S_off-chunks/chunk_0.wav",
+          "sha256": "8333fcdbfc998122cc165a0812d87d6f2399a3434708de7bc197a5be9ed49ecd",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1277444_deg2/S_off-chunks/chunk_1.wav",
+          "sha256": "f8e041f76e8236d55aec4047aee4f03df92617cdabbd51f4ebebd8d2c1795c32",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1277444_deg2/S_off.wav",
+          "sha256": "f4b864d93b7f1480beb988be1c7bb5d3c9f2afb88579d3ba08dfb7cc5bf11f05",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1277444_deg2/S_on-chunks/chunk_0.wav",
+          "sha256": "df0839ee78e825c27e3f3d35b661d2f991a0f269aa41381e7ac8636766ed66e5",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1277444_deg2/S_on.wav",
+          "sha256": "8bbf3edd95f8b1216e48bef2a58458da3e16f646190df217151a8f59d5ab4993",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1277444_deg2/chunk2.wav",
+          "sha256": "d72522c393e2ed1fc27b20d640248fafd3cdd92723034236d49d5e511ff2a1db",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1706333_deg4",
+      "source_id": "1706333",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1706333_deg4/S_on.wav",
+          "sha256": "f266f2d8cc9a9f3cabf3c618df35a4fb0404c5bdc783581286b695c1fa7f7962",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.05181790599999658,
+              "vae_encode_s": 1.8247358020000775,
+              "inference_s": 2.071311987999934,
+              "vae_decode_s": 2.162524514999973,
+              "stitch_s": 0.0019091130000106205
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.9481090903282166,
+                "peak": 4.303043365478516,
+                "clamp_hits": 12009,
+                "over_range": 12009,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.2149440050125122,
+                "peak": 1.1789073944091797,
+                "clamp_hits": 15,
+                "over_range": 15,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 6.120557432999931,
+            "run_id": "43171ab359d441e8aa49115d01a130f4",
+            "export_s": 0.05005834899998263,
+            "pipeline_s_including_export": 6.1706157819999135
+          }
+        },
+        "S_off": {
+          "file": "audio/1706333_deg4/S_off.wav",
+          "sha256": "05bc01332b03da7e9a17d89e81862a04a7a4584c79bb7a0501f73e81064de77e",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.09952548599983402,
+              "vae_encode_s": 3.4050785719999794,
+              "inference_s": 3.9927357219999067,
+              "vae_decode_s": 4.231800459999931,
+              "carry_encode_s": 0.603279870999927,
+              "stitch_s": 0.004324863999954687
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.8297342658042908,
+                "peak": 5.303340435028076,
+                "clamp_hits": 16894,
+                "over_range": 16894,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.2149440348148346,
+                "peak": 1.1789072751998901,
+                "clamp_hits": 15,
+                "over_range": 15,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.0789017453789711,
+                "peak": 0.7031797766685486,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 12.345239429999992,
+            "run_id": "c7ad28727f274aaf96f547cabff5a3be",
+            "export_s": 0.05156640400002743,
+            "pipeline_s_including_export": 12.39680583400002
+          }
+        },
+        "S_fix": {
+          "file": "audio/1706333_deg4/S_fix.wav",
+          "sha256": "cbf920c1502e820dafc346599500ed3721b6084b38d77528352482046e1d53a4",
+          "record": {
+            "run_id": "5b41fd78a39a43d39ba51d8059fe3ba9",
+            "restitch_and_exports_s": 0.149093467000057,
+            "pipeline_s_including_export": 12.545899301000077,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1706333_deg4/chunk2.wav",
+          "sha256": "045bf66d5cc66ad52ead28cd4efbde59eaf03d2eb47e8412d7e426da5b17dca0",
+          "record": {
+            "run_id": "37c15bf8f1774d03a14f57f7d49cda6d",
+            "restitch_and_exports_s": 0.15933096399999158,
+            "pipeline_s_including_export": 12.556136798000011,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1706333_deg4/S_fix.wav",
+          "sha256": "cbf920c1502e820dafc346599500ed3721b6084b38d77528352482046e1d53a4",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1706333_deg4/S_off-chunks/chunk_0.wav",
+          "sha256": "bee30234959c2e40a5c759550bd2decd5486e06d4feb3696d84ef781134c6301",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1706333_deg4/S_off-chunks/chunk_1.wav",
+          "sha256": "38aeaab0bd065fae608dcf88d8a6997eefa596544881b3c2374a89eb589248e1",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1706333_deg4/S_off.wav",
+          "sha256": "05bc01332b03da7e9a17d89e81862a04a7a4584c79bb7a0501f73e81064de77e",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1706333_deg4/S_on-chunks/chunk_0.wav",
+          "sha256": "53961bbc0eb6ad82986074ea01d68cec8a2f9d490572d2f355cb6c163f7c48e3",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1706333_deg4/S_on.wav",
+          "sha256": "f266f2d8cc9a9f3cabf3c618df35a4fb0404c5bdc783581286b695c1fa7f7962",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1706333_deg4/chunk2.wav",
+          "sha256": "045bf66d5cc66ad52ead28cd4efbde59eaf03d2eb47e8412d7e426da5b17dca0",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1997785_deg4",
+      "source_id": "1997785",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1997785_deg4/S_on.wav",
+          "sha256": "24745648bd2cc0bc86cab14f9f67eb5e121cf8739c2a38a64cc54b7999b4b4f2",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.05794376400001511,
+              "vae_encode_s": 1.7416567049999685,
+              "inference_s": 1.976193477000038,
+              "vae_decode_s": 2.1102658840000004,
+              "stitch_s": 0.002856163999922501
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.1548666954040527,
+                "peak": 4.8279242515563965,
+                "clamp_hits": 15867,
+                "over_range": 15867,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.10517290979623795,
+                "peak": 0.6562279462814331,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 5.89787125099997,
+            "run_id": "85875bdfe1b74c65a5e4a483ac2f151b",
+            "export_s": 0.05131693099997392,
+            "pipeline_s_including_export": 5.9491881819999435
+          }
+        },
+        "S_off": {
+          "file": "audio/1997785_deg4/S_off.wav",
+          "sha256": "c29c94a39c93fcf785296009a3da554cfec4049a4b47a0b8c1067fbb09808d8f",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.10410722599999644,
+              "vae_encode_s": 3.3080572799999572,
+              "inference_s": 3.9061930340000117,
+              "vae_decode_s": 4.176475105000009,
+              "carry_encode_s": 0.5946810780000078,
+              "stitch_s": 0.00456057700000656
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.9887152314186096,
+                "peak": 4.967727184295654,
+                "clamp_hits": 21984,
+                "over_range": 21984,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.10517292469739914,
+                "peak": 0.6562275886535645,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.06388970464468002,
+                "peak": 0.6575063467025757,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 12.104545196000004,
+            "run_id": "287bbdb5e3c44383a416a887629b2783",
+            "export_s": 0.04833425799995439,
+            "pipeline_s_including_export": 12.152879453999958
+          }
+        },
+        "S_fix": {
+          "file": "audio/1997785_deg4/S_fix.wav",
+          "sha256": "4f54616d0dc3a30f0260e84561f4098a92fab63c2bed38db0cefb0a5e8913868",
+          "record": {
+            "run_id": "48245b92685048859730efcf373a9581",
+            "restitch_and_exports_s": 0.1297117800000933,
+            "pipeline_s_including_export": 12.282591234000051,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1997785_deg4/chunk2.wav",
+          "sha256": "ecbf11794087a6bb980a4b3c3e081625dfc3614877c992dba9bf2d80208353ec",
+          "record": {
+            "run_id": "82d1c03ffab34134a0747cb1425d3b44",
+            "restitch_and_exports_s": 0.14100186400003167,
+            "pipeline_s_including_export": 12.29388131799999,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1997785_deg4/S_fix.wav",
+          "sha256": "4f54616d0dc3a30f0260e84561f4098a92fab63c2bed38db0cefb0a5e8913868",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1997785_deg4/S_off-chunks/chunk_0.wav",
+          "sha256": "00ec6b7b44769783a0e40a4309fa23d9aa3b5d01175883526fc4c05fccb0fdd7",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1997785_deg4/S_off-chunks/chunk_1.wav",
+          "sha256": "cd3989583269b1719760e5bfa1b7fafeaeb21b15022f7375cf9153c927d12bc7",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1997785_deg4/S_off.wav",
+          "sha256": "c29c94a39c93fcf785296009a3da554cfec4049a4b47a0b8c1067fbb09808d8f",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1997785_deg4/S_on-chunks/chunk_0.wav",
+          "sha256": "dd1a62a0e1ad3f8c9f35241320fe2f6e01b6b7a3d7719c613919cae7200485a5",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1997785_deg4/S_on.wav",
+          "sha256": "24745648bd2cc0bc86cab14f9f67eb5e121cf8739c2a38a64cc54b7999b4b4f2",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1997785_deg4/chunk2.wav",
+          "sha256": "ecbf11794087a6bb980a4b3c3e081625dfc3614877c992dba9bf2d80208353ec",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1795052_deg4",
+      "source_id": "1795052",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1795052_deg4/S_on.wav",
+          "sha256": "5df5419517d5ce0d5be4c7b13ebb35ad2fcd19f7304bfe0ffd875e657d442aa8",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.0586502570000107,
+              "vae_encode_s": 5.70353051699999,
+              "inference_s": 2.0291630479999867,
+              "vae_decode_s": 1.883547410999995,
+              "stitch_s": 0.004620310999996491
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.0782496929168701,
+                "peak": 5.072752475738525,
+                "clamp_hits": 14328,
+                "over_range": 14328,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.16472767293453217,
+                "peak": 1.1737070083618164,
+                "clamp_hits": 12,
+                "over_range": 12,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 9.84984823100001,
+            "run_id": "b7f9b90d3a284d90963aa9226a1463eb",
+            "export_s": 0.08915696700000808,
+            "pipeline_s_including_export": 9.939005198000018
+          }
+        },
+        "S_off": {
+          "file": "audio/1795052_deg4/S_off.wav",
+          "sha256": "a7686871811f6be6b60852f15e091944c07b5cb93ad950aa98d8a330b1f86c85",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.09631783999998333,
+              "vae_encode_s": 2.8910505150000176,
+              "inference_s": 3.10916086200001,
+              "vae_decode_s": 3.661276524000016,
+              "carry_encode_s": 0.5132272980000039,
+              "stitch_s": 0.011303306000002067
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.9284164905548096,
+                "peak": 5.072751998901367,
+                "clamp_hits": 19971,
+                "over_range": 19971,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.16472767293453217,
+                "peak": 1.173707365989685,
+                "clamp_hits": 12,
+                "over_range": 12,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.09763462096452713,
+                "peak": 0.9816081523895264,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 10.289359148000017,
+            "run_id": "3311366e5e314136be47f783cfe15c9c",
+            "export_s": 0.05471723600004452,
+            "pipeline_s_including_export": 10.344076384000061
+          }
+        },
+        "S_fix": {
+          "file": "audio/1795052_deg4/S_fix.wav",
+          "sha256": "61e9e91f302a2558429ac3c6e6ee724b0552fbaa7fc6cb4ef736407ab0dc2030",
+          "record": {
+            "run_id": "25415d7d912e4e6f8b5fa30069aaab89",
+            "restitch_and_exports_s": 0.18396797899998774,
+            "pipeline_s_including_export": 10.528044363000049,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1795052_deg4/chunk2.wav",
+          "sha256": "b77be901f427857427dfa08ffb0c34f269f637b1f7e8868c3d6c4e8a24dbbff7",
+          "record": {
+            "run_id": "e83e35090bb34e48b9d7fcaff982aaef",
+            "restitch_and_exports_s": 0.1936601720000226,
+            "pipeline_s_including_export": 10.537736556000084,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1795052_deg4/S_fix.wav",
+          "sha256": "61e9e91f302a2558429ac3c6e6ee724b0552fbaa7fc6cb4ef736407ab0dc2030",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1795052_deg4/S_off-chunks/chunk_0.wav",
+          "sha256": "47174c2dde7a439dc2d11c448373e8941539a49f369d207588b5f114e4fc9bd2",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1795052_deg4/S_off-chunks/chunk_1.wav",
+          "sha256": "2085467f272d3bd1ccbea41af9b0d8aebecbd2d61668f3f28d87634974b807af",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1795052_deg4/S_off.wav",
+          "sha256": "a7686871811f6be6b60852f15e091944c07b5cb93ad950aa98d8a330b1f86c85",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1795052_deg4/S_on-chunks/chunk_0.wav",
+          "sha256": "670ca94f4f79f6e5556c1f2f6e54b62f633c808b880e4a7d6eb688dad1df15ee",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1795052_deg4/S_on.wav",
+          "sha256": "5df5419517d5ce0d5be4c7b13ebb35ad2fcd19f7304bfe0ffd875e657d442aa8",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1795052_deg4/chunk2.wav",
+          "sha256": "b77be901f427857427dfa08ffb0c34f269f637b1f7e8868c3d6c4e8a24dbbff7",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1918052_deg2",
+      "source_id": "1918052",
+      "vocal_class": "vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1918052_deg2/S_on.wav",
+          "sha256": "d7379f9ed792c8ab2d1541a7ce3c216402021c7175bc02e990d4e1a69c6ce215",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.04649036899996872,
+              "vae_encode_s": 1.500070132000019,
+              "inference_s": 1.5728819220000219,
+              "vae_decode_s": 1.8485152609999886,
+              "stitch_s": 0.001646283999946263
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.1211531162261963,
+                "peak": 5.1624836921691895,
+                "clamp_hits": 14890,
+                "over_range": 14890,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.44403529167175293,
+                "peak": 1.7359812259674072,
+                "clamp_hits": 10191,
+                "over_range": 10191,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 4.9813208219999865,
+            "run_id": "de1983f506794e518791186721b148df",
+            "export_s": 0.04608679000000393,
+            "pipeline_s_including_export": 5.02740761199999
+          }
+        },
+        "S_off": {
+          "file": "audio/1918052_deg2/S_off.wav",
+          "sha256": "7f724376c508951a86085e40da636daad92dc60fd481fff61c7dc5cc711d810b",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.1089582120000614,
+              "vae_encode_s": 2.926934810999967,
+              "inference_s": 3.1362708949999956,
+              "vae_decode_s": 3.74032618800004,
+              "carry_encode_s": 0.5209146509999982,
+              "stitch_s": 0.006146744000034232
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.9675813913345337,
+                "peak": 5.279184341430664,
+                "clamp_hits": 20913,
+                "over_range": 20913,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.44403529167175293,
+                "peak": 1.7359787225723267,
+                "clamp_hits": 10191,
+                "over_range": 10191,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.25412192940711975,
+                "peak": 1.658842921257019,
+                "clamp_hits": 4139,
+                "over_range": 4139,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 10.447908756999993,
+            "run_id": "bd3ff10e191a4d4a9a8bb494af313543",
+            "export_s": 0.0516571450000356,
+            "pipeline_s_including_export": 10.499565902000029
+          }
+        },
+        "S_fix": {
+          "file": "audio/1918052_deg2/S_fix.wav",
+          "sha256": "53bd87cf2d045c317350ea75a137781fe321f79aba0033de86d3c49d29d70ebb",
+          "record": {
+            "run_id": "0f92b6219e1640b594c5e39f11be08e4",
+            "restitch_and_exports_s": 0.1567650840000283,
+            "pipeline_s_including_export": 10.656330986000057,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1918052_deg2/chunk2.wav",
+          "sha256": "6298315428ddcb35b88138cabd528a8cc2a394a6df8efb91768fcf095de38f7d",
+          "record": {
+            "run_id": "208f86484af8407fb51a5f29241cc6ac",
+            "restitch_and_exports_s": 0.16668588500004944,
+            "pipeline_s_including_export": 10.666251787000078,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1918052_deg2/S_fix.wav",
+          "sha256": "53bd87cf2d045c317350ea75a137781fe321f79aba0033de86d3c49d29d70ebb",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1918052_deg2/S_off-chunks/chunk_0.wav",
+          "sha256": "49bc9303d595b317de9d0141edcbfb59fed7b0f692cc62cd7d2bf2f4b24d1614",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1918052_deg2/S_off-chunks/chunk_1.wav",
+          "sha256": "c5c87d5084a229babec7471deb1d566c40c0df3b8f7cf3f2e9fdbd5e7dcb6f3e",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1918052_deg2/S_off.wav",
+          "sha256": "7f724376c508951a86085e40da636daad92dc60fd481fff61c7dc5cc711d810b",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1918052_deg2/S_on-chunks/chunk_0.wav",
+          "sha256": "5fa135ba847e3dfd83828797ef631f893e482494cb06c08e4462a0710f153cc9",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1918052_deg2/S_on.wav",
+          "sha256": "d7379f9ed792c8ab2d1541a7ce3c216402021c7175bc02e990d4e1a69c6ce215",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1918052_deg2/chunk2.wav",
+          "sha256": "6298315428ddcb35b88138cabd528a8cc2a394a6df8efb91768fcf095de38f7d",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1982435_deg7",
+      "source_id": "1982435",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1982435_deg7/S_on.wav",
+          "sha256": "7b6be330e7ebb3ca85864330ec94bf2ccead4135487d7c76b61fc4b9ceab2381",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.04868084700001418,
+              "vae_encode_s": 1.5183298449999825,
+              "inference_s": 1.6125159659999895,
+              "vae_decode_s": 1.8669983010000237,
+              "stitch_s": 0.001980677000005926
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.1044038534164429,
+                "peak": 6.105705261230469,
+                "clamp_hits": 14065,
+                "over_range": 14065,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.36840420961380005,
+                "peak": 1.6371880769729614,
+                "clamp_hits": 5443,
+                "over_range": 5443,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 5.0592577689999985,
+            "run_id": "a121e08d3f254c19adfadd2de39af15f",
+            "export_s": 0.05013830699999744,
+            "pipeline_s_including_export": 5.109396075999996
+          }
+        },
+        "S_off": {
+          "file": "audio/1982435_deg7/S_off.wav",
+          "sha256": "98e7375689c662d225d7991be51902d81123e372b96621524354846e78d8ce46",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.10111158899997008,
+              "vae_encode_s": 2.968057258999977,
+              "inference_s": 3.2677704399999925,
+              "vae_decode_s": 3.76703342899998,
+              "carry_encode_s": 0.526591236999991,
+              "stitch_s": 0.009177402000034363
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.9516783356666565,
+                "peak": 6.159904479980469,
+                "clamp_hits": 19636,
+                "over_range": 19636,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.3684042990207672,
+                "peak": 1.6371891498565674,
+                "clamp_hits": 5443,
+                "over_range": 5443,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.1652224212884903,
+                "peak": 1.6589274406433105,
+                "clamp_hits": 57,
+                "over_range": 57,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 10.647930790999965,
+            "run_id": "b6994c3cf14e4310ad9fadd3fac733f1",
+            "export_s": 0.04841066699998464,
+            "pipeline_s_including_export": 10.69634145799995
+          }
+        },
+        "S_fix": {
+          "file": "audio/1982435_deg7/S_fix.wav",
+          "sha256": "8cf3a7805c46cdf35f4b35d293dae350e2435487d7403ab5542bd5bdf17373ef",
+          "record": {
+            "run_id": "37bfa71901ef4a9eb54105ff603de883",
+            "restitch_and_exports_s": 0.14644349799999645,
+            "pipeline_s_including_export": 10.842784955999946,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1982435_deg7/chunk2.wav",
+          "sha256": "5bcee20bc534c60b07298e38b4eac6558e3a810b9df167f14bdd785c03971ed2",
+          "record": {
+            "run_id": "71c4d87906b94825b8a784917fb7a4de",
+            "restitch_and_exports_s": 0.15597354499999483,
+            "pipeline_s_including_export": 10.852315002999944,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1982435_deg7/S_fix.wav",
+          "sha256": "8cf3a7805c46cdf35f4b35d293dae350e2435487d7403ab5542bd5bdf17373ef",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1982435_deg7/S_off-chunks/chunk_0.wav",
+          "sha256": "f986b4c157892efd55770181be04f8cf741c519ab2558e186b811ed586f0f6fa",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1982435_deg7/S_off-chunks/chunk_1.wav",
+          "sha256": "6985f243a84aec69a843475c10a427bb44c47980ef3382c7a0cdf4304cbb0949",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1982435_deg7/S_off.wav",
+          "sha256": "98e7375689c662d225d7991be51902d81123e372b96621524354846e78d8ce46",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1982435_deg7/S_on-chunks/chunk_0.wav",
+          "sha256": "e0a7370917a1d8c4f350d97afcb6ff5a32f45cd0b54b8de77b91fd1e8c607a83",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1982435_deg7/S_on.wav",
+          "sha256": "7b6be330e7ebb3ca85864330ec94bf2ccead4135487d7c76b61fc4b9ceab2381",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1982435_deg7/chunk2.wav",
+          "sha256": "5bcee20bc534c60b07298e38b4eac6558e3a810b9df167f14bdd785c03971ed2",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1907096_deg2",
+      "source_id": "1907096",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1907096_deg2/S_on.wav",
+          "sha256": "49571a05b63782dfa12a6c60b14c14c5e7509521f70f63c435da390ce3896951",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.050188298999955805,
+              "vae_encode_s": 1.5443879850000144,
+              "inference_s": 1.6602476790000082,
+              "vae_decode_s": 1.894551937000017,
+              "stitch_s": 0.0019468419999952857
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.0300689935684204,
+                "peak": 4.445416450500488,
+                "clamp_hits": 13544,
+                "over_range": 13544,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.3277784287929535,
+                "peak": 1.903031349182129,
+                "clamp_hits": 28143,
+                "over_range": 28143,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 5.159532221999996,
+            "run_id": "59a1f2afbb0a479481b60652dfc2c50e",
+            "export_s": 0.050760307000018656,
+            "pipeline_s_including_export": 5.210292529000014
+          }
+        },
+        "S_off": {
+          "file": "audio/1907096_deg2/S_off.wav",
+          "sha256": "afaed190f6a20ff3f973e1ed5b6896c1d652635a6e1e185977d7e352c1d881fb",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.0981575619999262,
+              "vae_encode_s": 3.0122478330000035,
+              "inference_s": 3.300806306000027,
+              "vae_decode_s": 3.8164955690000397,
+              "carry_encode_s": 0.5376546269999949,
+              "stitch_s": 0.009160163999979432
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.8936351537704468,
+                "peak": 5.3339338302612305,
+                "clamp_hits": 18955,
+                "over_range": 18955,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.3277784287929535,
+                "peak": 1.9030283689498901,
+                "clamp_hits": 28143,
+                "over_range": 28143,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.23019921779632568,
+                "peak": 1.5254578590393066,
+                "clamp_hits": 13126,
+                "over_range": 13126,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 10.783175782,
+            "run_id": "4764194a85264e4cbd9dafa57f3cb561",
+            "export_s": 0.048805789000027744,
+            "pipeline_s_including_export": 10.831981571000028
+          }
+        },
+        "S_fix": {
+          "file": "audio/1907096_deg2/S_fix.wav",
+          "sha256": "dbec8b1ce394c99a491ea739f5d9da925f1aed01f5fc177881fdedabc23b92bd",
+          "record": {
+            "run_id": "893010311c7b40eaad3ae0a02b0bf26f",
+            "restitch_and_exports_s": 0.14948116499999742,
+            "pipeline_s_including_export": 10.981462736000026,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1907096_deg2/chunk2.wav",
+          "sha256": "1896e109aade4b7ad959fb6dd3da50374a4831651ce8ce25b3fcce012d30ed09",
+          "record": {
+            "run_id": "9180463740f44035980f6807a14feea2",
+            "restitch_and_exports_s": 0.1597502359999794,
+            "pipeline_s_including_export": 10.991731807000008,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1907096_deg2/S_fix.wav",
+          "sha256": "dbec8b1ce394c99a491ea739f5d9da925f1aed01f5fc177881fdedabc23b92bd",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1907096_deg2/S_off-chunks/chunk_0.wav",
+          "sha256": "51fe17a05942caefd48daf213aeaa29936998f5fbc8d296d2e0a1dd3415669b3",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1907096_deg2/S_off-chunks/chunk_1.wav",
+          "sha256": "788c066fec01d3706c957c4cad345a6e613a143555478e29c68c70e2e41f706b",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1907096_deg2/S_off.wav",
+          "sha256": "afaed190f6a20ff3f973e1ed5b6896c1d652635a6e1e185977d7e352c1d881fb",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1907096_deg2/S_on-chunks/chunk_0.wav",
+          "sha256": "a1221c9eb642f680837b979e91744bf50cd85dc7b5d79f6141c3f64f7d3396ff",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1907096_deg2/S_on.wav",
+          "sha256": "49571a05b63782dfa12a6c60b14c14c5e7509521f70f63c435da390ce3896951",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1907096_deg2/chunk2.wav",
+          "sha256": "1896e109aade4b7ad959fb6dd3da50374a4831651ce8ce25b3fcce012d30ed09",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "2131469_deg6",
+      "source_id": "2131469",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/2131469_deg6/S_on.wav",
+          "sha256": "f6ef190af9a2658c100a222fe070b4caf9d1c716157537a857aa5321229e1bba",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.05247912600003701,
+              "vae_encode_s": 1.5701703699999712,
+              "inference_s": 1.6911793579999994,
+              "vae_decode_s": 1.9333898330000352,
+              "stitch_s": 0.002901866999991398
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.029186725616455,
+                "peak": 4.556307315826416,
+                "clamp_hits": 13779,
+                "over_range": 13779,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.22622761130332947,
+                "peak": 1.0699546337127686,
+                "clamp_hits": 64,
+                "over_range": 64,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 5.259040925000022,
+            "run_id": "d70dde10b70644a5bfd204ccfc2279cd",
+            "export_s": 0.05273068699995065,
+            "pipeline_s_including_export": 5.311771611999973
+          }
+        },
+        "S_off": {
+          "file": "audio/2131469_deg6/S_off.wav",
+          "sha256": "9baf0fc699125a70fdcce75856aea2d1ebc2887f994fe10071b633ae81c43c0f",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.10691391499995007,
+              "vae_encode_s": 3.0569839679999973,
+              "inference_s": 3.413858654999956,
+              "vae_decode_s": 3.9059185670000147,
+              "carry_encode_s": 0.5491738559999817,
+              "stitch_s": 0.006532137000021976
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.8834186792373657,
+                "peak": 4.7229390144348145,
+                "clamp_hits": 18973,
+                "over_range": 18973,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.22622761130332947,
+                "peak": 1.069955587387085,
+                "clamp_hits": 64,
+                "over_range": 64,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.09950336068868637,
+                "peak": 0.9927635192871094,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 11.049548846999983,
+            "run_id": "f12bce1bcd8f417a89005ce2253280b9",
+            "export_s": 0.051709840000000895,
+            "pipeline_s_including_export": 11.101258686999984
+          }
+        },
+        "S_fix": {
+          "file": "audio/2131469_deg6/S_fix.wav",
+          "sha256": "8d3c0af50d50fca4b0b79b0e4e1c8fd957112c5b9bdb85a593b18d7d44377125",
+          "record": {
+            "run_id": "99ac66cda21c42c688c23c3a7a2bada4",
+            "restitch_and_exports_s": 0.15221205799997506,
+            "pipeline_s_including_export": 11.253470744999959,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/2131469_deg6/chunk2.wav",
+          "sha256": "2739a022c4d5912f10a1be8276efe4f4b7be364eb3ddd7e89a8d25460a764041",
+          "record": {
+            "run_id": "4b17077e5894447881998c34dd0c58c7",
+            "restitch_and_exports_s": 0.16206442599997217,
+            "pipeline_s_including_export": 11.263323112999956,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/2131469_deg6/S_fix.wav",
+          "sha256": "8d3c0af50d50fca4b0b79b0e4e1c8fd957112c5b9bdb85a593b18d7d44377125",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/2131469_deg6/S_off-chunks/chunk_0.wav",
+          "sha256": "088514898b2d6504ad5d46c0fb20abbb751be73e1d543b950a1dffa4dfdfc83f",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/2131469_deg6/S_off-chunks/chunk_1.wav",
+          "sha256": "26f60b8c1e8d628909ddf69470e8ec3386e1f7e0d338a9b03d725f080d5941ea",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/2131469_deg6/S_off.wav",
+          "sha256": "9baf0fc699125a70fdcce75856aea2d1ebc2887f994fe10071b633ae81c43c0f",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/2131469_deg6/S_on-chunks/chunk_0.wav",
+          "sha256": "a148a27ca75b67b59d53666b104e3f7ac41d26e50838eb8b9d13a472ae4fb79d",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/2131469_deg6/S_on.wav",
+          "sha256": "f6ef190af9a2658c100a222fe070b4caf9d1c716157537a857aa5321229e1bba",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/2131469_deg6/chunk2.wav",
+          "sha256": "2739a022c4d5912f10a1be8276efe4f4b7be364eb3ddd7e89a8d25460a764041",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1444970_deg1",
+      "source_id": "1444970",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1444970_deg1/S_on.wav",
+          "sha256": "619e6b1953c6f51aaee2dd83e14f336525af3bcea50d5c0e73123eea875a5a8d",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.0528074770000444,
+              "vae_encode_s": 1.5940260039999998,
+              "inference_s": 1.723348814000019,
+              "vae_decode_s": 1.9718508540000244,
+              "stitch_s": 0.002034025999989808
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.107483983039856,
+                "peak": 4.715592384338379,
+                "clamp_hits": 15061,
+                "over_range": 15061,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.14651717245578766,
+                "peak": 0.7596544027328491,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 5.354551700999991,
+            "run_id": "ce97faed461443359e0347c98d87b955",
+            "export_s": 0.09242167100001097,
+            "pipeline_s_including_export": 5.446973372000002
+          }
+        },
+        "S_off": {
+          "file": "audio/1444970_deg1/S_off.wav",
+          "sha256": "b95e6b0a12362d9eff9298cc2e54d132f63c595607e4cc553aa46650727d3c25",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.09723938999991333,
+              "vae_encode_s": 3.108463354000037,
+              "inference_s": 3.4638284750001276,
+              "vae_decode_s": 3.9546320710001055,
+              "carry_encode_s": 0.5623482260000401,
+              "stitch_s": 0.008748445000037464
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.9487501382827759,
+                "peak": 4.834268569946289,
+                "clamp_hits": 20946,
+                "over_range": 20946,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.14651721715927124,
+                "peak": 0.7596544623374939,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.07831157743930817,
+                "peak": 0.77693772315979,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 11.202197447999936,
+            "run_id": "b7aa54a0c173463eaf039e2ee1dd58b1",
+            "export_s": 0.041179708000072424,
+            "pipeline_s_including_export": 11.243377156000008
+          }
+        },
+        "S_fix": {
+          "file": "audio/1444970_deg1/S_fix.wav",
+          "sha256": "c94e0581b216ce40ae2d7cf4e5d29f2680476a08886478c4c1f8d28c23fef27c",
+          "record": {
+            "run_id": "8aa4ced7d84b4c0d90e3954c49e646e0",
+            "restitch_and_exports_s": 0.14232925300007082,
+            "pipeline_s_including_export": 11.385706409000079,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1444970_deg1/chunk2.wav",
+          "sha256": "eda301d01c97411375c45b5daf68bce1a171209d3bf842d942414926052677cd",
+          "record": {
+            "run_id": "2f675b83c72648d6984c3fd6f060417b",
+            "restitch_and_exports_s": 0.15241158100002394,
+            "pipeline_s_including_export": 11.395788737000032,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1444970_deg1/S_fix.wav",
+          "sha256": "c94e0581b216ce40ae2d7cf4e5d29f2680476a08886478c4c1f8d28c23fef27c",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1444970_deg1/S_off-chunks/chunk_0.wav",
+          "sha256": "fb63f282f730e955b7cee55789733c4a72d54d9d0ddf8bece2e413c4c65477e7",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1444970_deg1/S_off-chunks/chunk_1.wav",
+          "sha256": "9a1ed0d5caab35e560be8caf80f667ec9262691929685f72edd1029b29601927",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1444970_deg1/S_off.wav",
+          "sha256": "b95e6b0a12362d9eff9298cc2e54d132f63c595607e4cc553aa46650727d3c25",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1444970_deg1/S_on-chunks/chunk_0.wav",
+          "sha256": "ed9eb0ecfa5d49d624dce76932613c23011ae9cabd9fce4f23968971658138c7",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1444970_deg1/S_on.wav",
+          "sha256": "619e6b1953c6f51aaee2dd83e14f336525af3bcea50d5c0e73123eea875a5a8d",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1444970_deg1/chunk2.wav",
+          "sha256": "eda301d01c97411375c45b5daf68bce1a171209d3bf842d942414926052677cd",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1934713_deg2",
+      "source_id": "1934713",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1934713_deg2/S_on.wav",
+          "sha256": "c6332e584eed59810e125a132cfc90f81335e04f0cf8a65bf70b47d9a73b0d26",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.04908991499996773,
+              "vae_encode_s": 1.6247278939999887,
+              "inference_s": 1.7887192979999327,
+              "vae_decode_s": 2.0001314299998967,
+              "stitch_s": 0.001716762999990351
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.9879542589187622,
+                "peak": 4.434200763702393,
+                "clamp_hits": 12294,
+                "over_range": 12294,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.10727760195732117,
+                "peak": 0.6436754465103149,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 5.47280023999997,
+            "run_id": "ab6a1162dda44b03b158b339c7c3094d",
+            "export_s": 0.04859906499996214,
+            "pipeline_s_including_export": 5.521399304999932
+          }
+        },
+        "S_off": {
+          "file": "audio/1934713_deg2/S_off.wav",
+          "sha256": "6a1f453eda35c461be3b96d33f022cb4ce5a74df0487c4c4b8058f8adf220043",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.10097999100003108,
+              "vae_encode_s": 3.1780083890000697,
+              "inference_s": 3.6335234939999737,
+              "vae_decode_s": 4.042365577000055,
+              "carry_encode_s": 0.5668954909999684,
+              "stitch_s": 0.00902307399996971
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.8590195178985596,
+                "peak": 4.957657814025879,
+                "clamp_hits": 17297,
+                "over_range": 17297,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.10727760940790176,
+                "peak": 0.6436759233474731,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.06760603934526443,
+                "peak": 0.6120943427085876,
+                "clamp_hits": 0,
+                "over_range": 0,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 11.538793848999944,
+            "run_id": "6d413566bf70409f9b3059dd2f88b52f",
+            "export_s": 0.048217929999964326,
+            "pipeline_s_including_export": 11.587011778999909
+          }
+        },
+        "S_fix": {
+          "file": "audio/1934713_deg2/S_fix.wav",
+          "sha256": "a4d44a2017f25cfc9b28defd4e6e26a1523b671462952841e246cff9c12f590b",
+          "record": {
+            "run_id": "4ff00f08780d4bdb90f92b23a4bd1526",
+            "restitch_and_exports_s": 0.14814929099998153,
+            "pipeline_s_including_export": 11.73516106999989,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1934713_deg2/chunk2.wav",
+          "sha256": "b4add09496c00d8ed159ced7f301c349d8eb2038dab3f4844ffc12ff2c9718a5",
+          "record": {
+            "run_id": "b04e6355bc974cb381be07197489b871",
+            "restitch_and_exports_s": 0.1582658199999969,
+            "pipeline_s_including_export": 11.745277598999905,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1934713_deg2/S_fix.wav",
+          "sha256": "a4d44a2017f25cfc9b28defd4e6e26a1523b671462952841e246cff9c12f590b",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1934713_deg2/S_off-chunks/chunk_0.wav",
+          "sha256": "6a27ced95b64d206e0ae54d49b558a9a4f73e39fde8cdccc774a9a98eee58b3c",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1934713_deg2/S_off-chunks/chunk_1.wav",
+          "sha256": "99c22d76581e215b1f4f4f3d2054fbc8b2b3e0c7bf41edee2eea062f275aa08f",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1934713_deg2/S_off.wav",
+          "sha256": "6a1f453eda35c461be3b96d33f022cb4ce5a74df0487c4c4b8058f8adf220043",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1934713_deg2/S_on-chunks/chunk_0.wav",
+          "sha256": "c0196f23282ee1177b99e5cf0a58837e3413a926c0c7ffd5f17700ed25996069",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1934713_deg2/S_on.wav",
+          "sha256": "c6332e584eed59810e125a132cfc90f81335e04f0cf8a65bf70b47d9a73b0d26",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1934713_deg2/chunk2.wav",
+          "sha256": "b4add09496c00d8ed159ced7f301c349d8eb2038dab3f4844ffc12ff2c9718a5",
+          "bytes": 3528088
+        }
+      ]
+    },
+    {
+      "item_id": "1716283_deg1",
+      "source_id": "1716283",
+      "vocal_class": "no_vocal",
+      "arms": {
+        "S_on": {
+          "file": "audio/1716283_deg1/S_on.wav",
+          "sha256": "243cb69814201870be67c82c896fed15848c631a782d1650c8c0078765de98c4",
+          "record": {
+            "config": {
+              "mode": "EXACT",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": true,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960
+            ],
+            "stitched_frames": 1320960,
+            "output_frames": 1323000,
+            "common_frames": 1320960,
+            "starts": [
+              0
+            ],
+            "n_chunks": 1,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.04626878199997009,
+              "vae_encode_s": 1.6564109739999822,
+              "inference_s": 1.8508455539999886,
+              "vae_decode_s": 2.025591762999966,
+              "stitch_s": 0.0016896829999950569
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  1,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 1.116448163986206,
+                "peak": 4.376830101013184,
+                "clamp_hits": 15412,
+                "over_range": 15412,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.2889951765537262,
+                "peak": 1.2284408807754517,
+                "clamp_hits": 52,
+                "over_range": 52,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 5.589092979000043,
+            "run_id": "a5751f42bb504f70b7cfedb1fcb35486",
+            "export_s": 0.04146324999999251,
+            "pipeline_s_including_export": 5.630556229000035
+          }
+        },
+        "S_off": {
+          "file": "audio/1716283_deg1/S_off.wav",
+          "sha256": "50fc00e36cd0c4c9eb6be67ff7305290c99ae43d3d261eae0f31d8d7183d9ed4",
+          "record": {
+            "config": {
+              "mode": "OFFICIAL",
+              "persistent": true,
+              "two_gpu": true,
+              "vae_fp16": false,
+              "amp": false,
+              "skip_redundant": false,
+              "stitch": "official",
+              "save_chunks": true,
+              "steps": 10,
+              "solver": "Euler",
+              "guidance": 1.0,
+              "seed": 0,
+              "prompt_mode": "given",
+              "vae_mode": "mode",
+              "input_gain": "none",
+              "clamp": true,
+              "vae_batch_size": 10
+            },
+            "input_frames": 1323000,
+            "decoded_frames": [
+              1320960,
+              1320960
+            ],
+            "stitched_frames": 2200920,
+            "output_frames": 1323000,
+            "common_frames": 1323000,
+            "starts": [
+              0,
+              882000
+            ],
+            "n_chunks": 2,
+            "gain_db": 0.0,
+            "timings": {
+              "load_s": 0.0,
+              "io_s": 0.10546240299993315,
+              "vae_encode_s": 3.25114969699996,
+              "inference_s": 3.7568696209999644,
+              "vae_decode_s": 4.149730915999953,
+              "carry_encode_s": 0.5811180490001107,
+              "stitch_s": 0.010005523000018002
+            },
+            "trace": [
+              {
+                "stage": "encoded",
+                "shape": [
+                  2,
+                  64,
+                  645
+                ],
+                "dtype": "torch.float32",
+                "samples": 645,
+                "rms": 0.9672006964683533,
+                "peak": 4.915465354919434,
+                "clamp_hits": 21647,
+                "over_range": 21647,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 0,
+                "input_start": 0,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.2889951467514038,
+                "peak": 1.228441596031189,
+                "clamp_hits": 52,
+                "over_range": 52,
+                "nonfinite": 0
+              },
+              {
+                "stage": "decoded_preclamp",
+                "chunk": 1,
+                "input_start": 882000,
+                "shape": [
+                  1,
+                  2,
+                  1320960
+                ],
+                "dtype": "torch.float32",
+                "samples": 1320960,
+                "rms": 0.17952832579612732,
+                "peak": 1.1792570352554321,
+                "clamp_hits": 46,
+                "over_range": 46,
+                "nonfinite": 0
+              }
+            ],
+            "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+            "wall_s": 11.862491179000017,
+            "run_id": "a8619707750242639115ab60ecbf6b0a",
+            "export_s": 0.05215350700007093,
+            "pipeline_s_including_export": 11.914644686000088
+          }
+        },
+        "S_fix": {
+          "file": "audio/1716283_deg1/S_fix.wav",
+          "sha256": "55bb897c2c751ae830ecb2981a55961162e8d1a95a85d6b05ae2f9842a658163",
+          "record": {
+            "run_id": "7eef46e572c3400eb2ce27fb673483de",
+            "restitch_and_exports_s": 0.15851220900003682,
+            "pipeline_s_including_export": 12.073156895000125,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        },
+        "chunk2": {
+          "file": "audio/1716283_deg1/chunk2.wav",
+          "sha256": "6b5e5f46e8791e8986c86a4edcff30f920a2ebd5feb9b1274c7a83d037679669",
+          "record": {
+            "run_id": "943305fb6a2f46a1a030a9df87bb560d",
+            "restitch_and_exports_s": 0.16866903300001468,
+            "pipeline_s_including_export": 12.083313719000103,
+            "runtime_scope": "Conservative baseline pipeline plus saved-chunk read/restitch and both diagnostic exports"
+          }
+        }
+      },
+      "common_frames": 1320960,
+      "trim_frames": 2040,
+      "files": [
+        {
+          "path": "audio/1716283_deg1/S_fix.wav",
+          "sha256": "55bb897c2c751ae830ecb2981a55961162e8d1a95a85d6b05ae2f9842a658163",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1716283_deg1/S_off-chunks/chunk_0.wav",
+          "sha256": "bd4780a3121483bcf8a6610237f887e5a5e80742f4fe26ce6d4aba265138dbf7",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1716283_deg1/S_off-chunks/chunk_1.wav",
+          "sha256": "f031bfd4f1fbc89ac4b3bc774fd463a096675d738e60850d6bbd60d80bbf019f",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1716283_deg1/S_off.wav",
+          "sha256": "50fc00e36cd0c4c9eb6be67ff7305290c99ae43d3d261eae0f31d8d7183d9ed4",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1716283_deg1/S_on-chunks/chunk_0.wav",
+          "sha256": "0a785ff2dd7fc5ff3a00dacc1ccd9516d9d165e2440fb63ae587575f0e26771a",
+          "bytes": 10567768
+        },
+        {
+          "path": "audio/1716283_deg1/S_on.wav",
+          "sha256": "243cb69814201870be67c82c896fed15848c631a782d1650c8c0078765de98c4",
+          "bytes": 10584088
+        },
+        {
+          "path": "audio/1716283_deg1/chunk2.wav",
+          "sha256": "6b5e5f46e8791e8986c86a4edcff30f920a2ebd5feb9b1274c7a83d037679669",
+          "bytes": 3528088
+        }
+      ]
+    }
+  ],
+  "n_items": 16,
+  "n_sources": 16,
+  "model_load_s_by_worker": [
+    7.660547098999984,
+    7.662571409000009
+  ],
+  "wall_s": 236.29990556300004,
+  "gpu_h": 0.1312777253127778,
+  "cohort_sha256": "9d3f103ecf3c5483a815f728be2b53c802c346d56dacec86cf2c4321991765fb",
+  "stage_sha256": "335548d654a8eadf0c34272094b814efcdb637e25c10b8f93f7015b582283dca",
+  "registry_sha256": "1f21590d81a2e5da32122647ac07c4571472bdd76ed0b24efc2956c3b23f5518",
+  "training_steps": 0,
+  "longform_status": "SEPARATE_PREREGISTERED_PROXY_NOT_RUN",
+  "source_ids": [
+    "1934936",
+    "1795052",
+    "1391919",
+    "1918052",
+    "1550476",
+    "1982435",
+    "1264414",
+    "1907096",
+    "1134470",
+    "2131469",
+    "1277444",
+    "1444970",
+    "1706333",
+    "1934713",
+    "1997785",
+    "1716283"
+  ]
+}

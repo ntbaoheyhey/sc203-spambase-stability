@@ -79,7 +79,8 @@ def main():
         script_sha256=hashlib.sha256(code.encode()).hexdigest(), outputs=[], start_utc=None, end_utc=None,
         gpu_hours=0, cpu_hours=0, status='PREPARED', failure_cause=None, timeout_s=43200,
         attempt=1, created_utc=datetime.now(timezone.utc).isoformat(), result_path='v0-aggregate/result.json',
-        collect_roots=['v0-aggregate', 'runtime-lock.json'], source_ids=ids, phase='diagnostic')
+        collect_roots=['v0-aggregate', 'runtime-lock.json'],
+        collect_extra_paths=['v0-aggregate/primary-contrasts.png'], source_ids=ids, phase='diagnostic')
     folder.mkdir(); (folder/'run.py').write_text(code)
     for name, value in [('kernel-metadata.json', metadata), ('manifest.json', manifest)]:
         (folder/name).write_text(json.dumps(value, indent=2)+'\n')

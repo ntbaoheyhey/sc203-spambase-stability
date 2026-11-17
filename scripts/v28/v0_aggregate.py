@@ -100,6 +100,32 @@ def main(spec):
     dump(out/'fad-points.json', fad)
     dump(out/'completeness.json', dict(complete=complete, missing=missing, absent_cells=absent,
         observed_cells=len(indexed), expected_cells=len(expected), source_ids=ids))
+    # Render the already computed source intervals on Kaggle, without selecting an arm.
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(2, 4, figsize=(13, 6), constrained_layout=True)
+    columns = [(b, s) for b in BRANCHES for s in SPACES]
+    for mi, metric in enumerate(('pq', 'visqol')):
+        for ci, (b, s) in enumerate(columns):
+            ax = axes[mi, ci]
+            for position, aligned in enumerate((False, True)):
+                row = next(r for r in summaries if r['branch'] == b and r['space'] == s
+                    and r['aligned'] == aligned and r['region'] == 'whole'
+                    and r['contrast'] == 'split_residual-codec_only' and r['metric'] == metric)
+                if row['mean'] is None: continue
+                lo, hi = row['ci95']
+                ax.vlines(position, lo, hi, color='#176b82', linewidth=2)
+                ax.scatter([position], [row['mean']], color='#176b82', s=30, zorder=3)
+            ax.axhline(0, color='black', linewidth=.8)
+            threshold = (.10 if metric == 'pq' else .05) if b == 'C' and s == 'vocal' else (-.05 if metric == 'pq' else -.02)
+            ax.axhline(threshold, color='#b05038', linestyle='--', linewidth=.8)
+            ax.set_xticks([0, 1], ['Raw', 'Aligned']); ax.set_xlim(-.5, 1.5)
+            ax.set_title(('Clean' if b == 'C' else 'Degraded')+' / '+('mix' if s == 'mix' else 'pseudo-vocal'))
+            ax.set_ylabel('Delta '+metric.upper()); ax.grid(axis='y', alpha=.2)
+    fig.suptitle('V0: split_residual minus codec_only; 8 TRAIN sources, source CI95\nRaw points determine the preregistered screen; aligned results are diagnostic')
+    fig.savefig(out/'primary-contrasts.png', dpi=180)
+    plt.close(fig)
     # Preserve inference diagnostics/runtime verbatim; never recompute them on the Mac.
     hits = [p for p in Path('/kaggle/input').rglob(spec['inference_result_path']) if sha(p) == spec['inference_sha256']]
     assert len(hits) == 1

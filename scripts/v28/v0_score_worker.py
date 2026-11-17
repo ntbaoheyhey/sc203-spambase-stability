@@ -83,6 +83,7 @@ def main(spec):
         for space in SPACES:
             reference = load(item['references'][space])
             waves = {(b, a): load(item['branches'][b][a][space]) for b in BRANCHES for a in ARMS}
+            assert np.array_equal(waves['C', 'identity'], reference), 'Clean identity/reference samples differ'
             lag_rows = {f'{b}/{a}': {mode: estimate_lag(w, reference, 4410, mode, SR)
                          for mode in ('xcorr', 'gcc_phat')} for (b, a), w in waves.items()}
             lags = {(b, a): lag_rows[f'{b}/{a}']['xcorr']['lag_samples'] for b, a in waves}
