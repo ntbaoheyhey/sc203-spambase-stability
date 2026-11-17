@@ -87,3 +87,17 @@ Import nguyên byte và SHA tại `outputs/v26/provenance/ag09_import.json`; gi�
 | Notes corrected / Q3 | `U/official_model.py:421–426,524–531`; `infer_single.py:140,150,169–170`. | PASS zero/clean first-third/dropout/carry. |
 
 Kiểm thêm LIT trục(a): câu VAE tạo “độ trễ pha46,26ms per-chunk” FAIL. Thiếu2040 mẫu output không tự chứng minh intrinsic phase delay; dịch origin xuất hiện ở cách ghép theo decoded length. LIT và Notes có FAIL, chỉ dùng claims đã tự kiểm. Ba câu Related được kiểm không xác nhận toàn bộ40 câu; mọi claim khác vẫn cần nguồn độc lập trước khi dùng.
+
+## 17/11/2026 15:02 VN — AGR10
+
+Import nguyên byte `ag_import/20261117/AGR10_CITATION_CHECKS.md`, SHA và mẫu chọn tại `outputs/v26/provenance/ag10_import.json`. Ba hàng bibliography chọn theo SHA256 seed20261117: hàng3/17/13; tự mở nguồn chính thức.
+
+| Claim | Bằng chứng tự mở | Kết luận |
+|---|---|---|
+| SyncDiffusion: title/authors/venue và cơ chế | [arXiv v3](https://arxiv.org/abs/2306.05178v3), title/authors/abstract/comments. Tên đúng là “SyncDiffusion: Coherent Montage via Synchronized Joint Diffusions”; tác giả Yuseung Lee, Kunho Kim, Hyunjin Kim, Minhyuk Sung; NeurIPS2023. | FAIL bibliography của AG; PASS giới hạn cơ chế gradient perceptual trên ảnh. Không suy hiệu quả audio. |
+| Sculley et al., glue code/pipeline jungles | [PDF chính thức](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf), §5 pp.4–5. | PASS bối cảnh chi phí bảo trì; tỷ lệ code minh họa không phải prevalence lỗi. |
+| BS.1534-3, hidden reference/anchors/double-blind | [PDF ITU](https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1534-3-201510-I!!PDF-E.pdf), title10/2015, §5.1/5.3 pp.7–8. | PASS. Chỉ bối cảnh; SC203 không human listening. |
+| Kiểm thêm caller/callee Q6 | `U/infer_single.py:145,147–150`; `U/official_model.py:452–453,467`. | PASS citation đã sửa. Seed-floor bằng0 phải viện dẫn phép đo Phase A; code không tự chứng minh bitwise mọi thiết bị. |
+| Kiểm thêm shortfall vs clock | `U/infer_single.py:163–183`, trace K1/K3. | PASS phân biệt thiếu output và origin ghép sớm; đoạn code đánh số trong AGR10 vẫn sai từ blended (thật179) và cat (180–183). Không coi thiếu2040 là intrinsic phase delay. |
+
+Có FAIL nên file chỉ dùng từng claim đã tự kiểm, không xác nhận cả18 nguồn hoặc phạm vi AG tự khai đã đọc. Giữ nguyên bản import để audit.

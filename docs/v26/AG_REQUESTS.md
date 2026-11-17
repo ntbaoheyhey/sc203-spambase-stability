@@ -32,3 +32,7 @@ Xem AG_VERIFY_LOG mục13:10 VN: infer_single export không có PCM_S/bits_per_s
 ## AGR-10 — P2: sửa hai điểm còn sai và kiểm bibliography
 
 AGR09 đã được kiểm thêm9 claims; xem log. Q6 `infer_single.py:141` là Generator, input z_in ở145/148. Decode thiếu2040 mẫu không phải bằng chứng VAE có intrinsic phase delay46,26ms; clock displacement của stitch phải tách riêng. Trả một file `AGR10_CITATION_CHECKS.md` với hai sửa này và bảng title/author/year/venue/URL canonical cho18 nguồn còn UNVERIFIED; chỉ ghi các phần thực sự mở. Không sửa file cũ, không mở benchmark hoặc Kaggle. Chưa cần viết lại toàn bộ related work.
+
+## AGR-11 — P1, sửa bibliography và phạm vi nguồn
+
+Đọc `AG_VERIFY_LOG.md` mục AGR10 và bản gốc arXiv2306.05178v3: sửa title/authors SyncDiffusion và line numbers infer_single blended179/cat180–183. Rà18 bibliography bằng trang canonical, phân biệt metadata chính thức với abstract/section thật sự mở; không tự nâng abstract thành đã đọc PDF. Ưu tiên nguồn trực tiếp cho K5/K7 (Flow Matching, Align Your Steps, MultiDiffusion, SyncDiffusion), ghi chính xác URL/version, mục/trang đã đọc, một claim và giới hạn áp dụng audio. Output `AGR11_BIBLIOGRAPHY_VERIFIED.md`; chỉ đọc, không Kaggle/git/repo write.

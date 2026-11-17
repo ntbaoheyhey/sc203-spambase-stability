@@ -49,11 +49,11 @@ Metric ngắn phải phản ánh giới hạn thật: ViSQOL dưới3s là NA; b
 
 [MusicGen](https://arxiv.org/pdf/2306.05284v3) nêu khó khăn mô hình hóa chuỗi nhạc dài; [Noise2Music](https://arxiv.org/abs/2302.03917v2) mô tả sinh clips30s. [SyncDiffusion](https://proceedings.neurips.cc/paper_files/paper/2023/hash/9ee3a664ccfeabc0da16ac6f1f1cfe59-Abstract-Conference.html) xử lý panorama ảnh; chuyển ý tưởng đồng bộ vùng chồng lấn sang âm thanh là giả thuyết, chưa có bảo đảm về harmonic continuity. [Sculley et al.](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf), §5, cung cấp bối cảnh về rủi ro bảo trì của glue code và pipeline; không chứng minh novelty hoặc tỷ lệ lỗi của SC203.
 
-Antigravity đã gửi literature map và draft cùng các bản sửa; mỗi file nhập có ít nhất ba claim được kiểm độc lập. AGR09 đã được kiểm thêm chín claims: Notes còn sai citation caller; LIT còn nhầm thiếu độ dài với intrinsic phase delay. Chỉ các facts đã tự kiểm được dùng. [Log kiểm chứng](AG_VERIFY_LOG.md) ghi rõ phạm vi abstract/trang/code đã mở; không nhận tuyên bố đã đọc27 paper hoặc đã xác nhận toàn bộ draft.
+Antigravity đã gửi literature map và draft cùng các bản sửa; mỗi file nhập có ít nhất ba claim được kiểm độc lập. AGR09 đã được kiểm thêm chín claims; AGR10 đã sửa caller và phân biệt shortfall/clock, nhưng bibliography SyncDiffusion vẫn sai title/authors. Ba nguồn mẫu AGR10 đã tự mở; không coi bản sửa là xác nhận toàn bộ bibliography. Chỉ các facts đã tự kiểm được dùng. [Log kiểm chứng](AG_VERIFY_LOG.md) ghi rõ phạm vi abstract/trang/code đã mở; không nhận tuyên bố đã đọc27 paper hoặc đã xác nhận toàn bộ draft.
 
 # 5. Phase A cho trợ giảng
 
-Đã hoàn tất phân tích57 cấu hình, trong đó35 cấu hình joint; recovery16 đã đủ16/16 và batch9 đã đủ chín cấu hình yêu cầu,11 metadata hashes PASS. 40/40 joint đã score đủ trước cutoff; gói phân tích J26/J27/J29/J31/J35 đã chuẩn bị. Chưa đủ40/40 joint nên chưa đưa ra importance cuối. Chỉ chạy fANOVA/PED-ANOVA nếu đủ40 joint scoring trước19/11 lúc18:00; nếu không, báo mô tả và “importance pending”.
+Đã hoàn tất phân tích57 cấu hình, trong đó35 cấu hình joint; recovery16 đã đủ16/16 và batch9 đã đủ chín cấu hình yêu cầu,11 metadata hashes PASS. 40/40 joint đã score đủ trước cutoff; gói phân tích J26/J27/J29/J31/J35 đang chạy. Chưa đủ40/40 joint summaries phân tích nên chưa đưa ra importance cuối. Chỉ chạy fANOVA/PED-ANOVA nếu đủ40 joint scoring trước19/11 lúc18:00; nếu không, báo mô tả và “importance pending”.
 
 Inference này là tất định: seed floor bằng0 không phải ước lượng noise. Độ bất định cần báo là source-bootstrap CI, không thay bằng phương sai giữa seeds. Các so sánh nhiều cấu hình có phạm vi mô tả; không chọn phương pháp bằng official test hoặc panel192.
 

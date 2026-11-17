@@ -21,13 +21,17 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3', 'k5'])
-    parser.add_argument('--scale-part',type=int,choices=range(3))
+    phases=parser.add_mutually_exclusive_group()
+    phases.add_argument('--scale-part',type=int,choices=range(3))
+    phases.add_argument('--deployable',action='store_true')
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp = Path('outputs/v26/cohorts') / (args.item+'_train64.json')
     cohort = json.loads(cp.read_text())
     boundary = args.item in ['k2', 'k3']
     phase = 'oracle-pilot' if args.item == 'k6' else 'pilot'
+    if args.deployable:
+        assert args.item=='k6';phase='deployable-pilot'
     gate=None
     if args.scale_part is not None:
         assert args.item=='k1plus'
@@ -37,6 +41,7 @@ def main():
         source_ids=cohort['source_ids'][16+16*args.scale_part:32+16*args.scale_part]
     else:source_ids=cohort['pilot_source_ids']
     output_root = 'schedule-inference' if args.item=='k5' else ('boundary-inference' if boundary else ('k1plus-inference' if args.item == 'k1plus' else 'k6-oracle'))
+    if args.deployable:output_root='k6-deployable'
     ip, im, inference = verified(f'v26-{args.item}-inference-{phase}-r1', output_root+'/result.json')
     stage_phase=phase if gate else 'pilot'
     sp, sm, stage = verified(f'v26-{args.item}-stage-{stage_phase}-r1', 'fresh-stage/result.json')
@@ -58,10 +63,17 @@ def main():
     for name, path in [('k4_contract.py', 'scripts/v26/k4_contract.py'), ('test_k4.py', 'tests/v26/test_k4.py')]:
         assert sha(path) == fm['source_hashes'][name]
     generated = {r['item_id']: r for r in inference['rows']}
+    prior_generated={};prior_ref=None;prior_inputs=[]
+    if args.deployable:
+        op,om,prior=verified('v26-k6-inference-oracle-pilot-r1','k6-oracle/result.json')
+        assert inference['status']=='COMPLETE_K6_DEPLOYABLE_PILOT_INFERENCE' and inference['oracle_sha256']==sha(op)
+        assert prior['cohort_sha256']==sha(cp) and prior['source_ids']==source_ids
+        prior_generated={r['item_id']:r for r in prior['rows']};prior_ref=om['kernel_ref'];prior_inputs=[op,Path('docs/v26/prereg/K6_DEPLOYABLE_IMPLEMENTATION.md')]
     model_arms = ['S_on', 'S_off', 'S_fix'] if args.item == 'k1plus' else ['zero_g1', 'zero_g2', 'oracle_g1', 'oracle_g2']
     if args.item == 'k2':model_arms = ['hard','peak','L1','L5','carry_hard','carry_peak','carry_L1','carry_L5']
     if args.item == 'k3':model_arms = ['B645','Z646','R646']
     if args.item == 'k5':model_arms = ['U10','T10','R10']
+    if args.deployable:model_arms=['zero_g1','zero_g2','input_g1','input_g2','self_g1','self_g2']
     entries = []
     for row in stage['rows']:
         assert row['official_split'] == 'train'
@@ -72,9 +84,10 @@ def main():
             entry['arms'][arm] = dict(path='fresh-stage/'+row[arm+'_file'], sha256=row[arm+'_sha256'],
                 source_id=sid, frames=1323000, source_ref=sm['kernel_ref'])
         for arm in model_arms:
-            pin = generated[row['id']]['arms'][arm]
-            entry['arms'][arm] = dict(path=output_root+'/'+pin['file'], sha256=pin['sha256'],
-                source_id=sid, frames=1323000, source_ref=im['kernel_ref'])
+            reused=args.deployable and arm.startswith('zero_')
+            pin = (prior_generated if reused else generated)[row['id']]['arms'][arm]
+            entry['arms'][arm] = dict(path=('k6-oracle' if reused else output_root)+'/'+pin['file'], sha256=pin['sha256'],
+                source_id=sid, frames=1323000, source_ref=prior_ref if reused else im['kernel_ref'])
         if args.item == 'k1plus':
             pin = generated[row['id']]['arms']['chunk2']
             entry['chunk2'] = dict(path=output_root+'/'+pin['file'], sha256=pin['sha256'],
@@ -96,7 +109,7 @@ def main():
                       'schedule_contract.py':'scripts/v26/schedule_contract.py',
                       'pilot_contract.py':'scripts/v26/pilot_contract.py',
                       'test_schedule_decision.py':'tests/v26/test_schedule_decision.py'})
-    diagnostic_inputs=[gate] if gate else []
+    diagnostic_inputs=([gate] if gate else [])+prior_inputs
     if args.item=='k2':
         paths['artifact_features.py']='src/v25/toolkit/artifact_features.py'
         for code in ['e3','e5']:
@@ -142,6 +155,7 @@ def main():
                         dataset_sources=['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'],
                         kernel_sources=[im['kernel_ref'], sm['kernel_ref'],
                                         'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'])
+        if prior_ref:metadata['kernel_sources'].append(prior_ref)
         manifest = dict(account=owner, kernel_ref=ref, code_commit=commit,
                         inputs=[dict(ref=str(p), sha256=sha(p)) for p in [cp, ip, sp, prereg, fixture]+diagnostic_inputs],
                         source_hashes=spec['source_hashes'], script_sha256=sha(folder/'run.py'),

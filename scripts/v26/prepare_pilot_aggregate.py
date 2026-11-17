@@ -9,8 +9,9 @@ from prepare_ear_pair import verified
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('item',choices=['k1plus','k6','k5']);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('item',choices=['k1plus','k6','k5']);parser.add_argument('--deployable',action='store_true');args=parser.parse_args()
     phase='oracle-pilot' if args.item=='k6' else 'pilot'
+    if args.deployable:assert args.item=='k6';phase='deployable-pilot'
     owner='lquangnhtt' if args.item=='k5' else 'aajayagh'
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp=Path('outputs/v26/cohorts')/(args.item+'_train64.json');cohort=json.loads(cp.read_text())
@@ -38,6 +39,11 @@ def main():
     for name,path in [('pilot_aggregate.py','scripts/v26/pilot_aggregate.py'),('pilot_contract.py','scripts/v26/pilot_contract.py'),('test_pilot_decision.py','tests/v26/test_pilot_decision.py')]:files[name]=Path(path).read_text()
     if args.item=='k5':
         for name,path in [('schedule_aggregate.py','scripts/v26/schedule_aggregate.py'),('schedule_contract.py','scripts/v26/schedule_contract.py'),('test_schedule_decision.py','tests/v26/test_schedule_decision.py')]:files[name]=Path(path).read_text()
+    if args.deployable:
+        rp,rm,rr=verified('v26-k6-reference-tests-r1','reference-tests/result.json');assert rr['all_pass'] and rr['tests']==8
+        inputs.extend([rp,Path('docs/v26/prereg/K6_DEPLOYABLE_IMPLEMENTATION.md')])
+        for name in ['reference_aggregate.py','reference_contract.py']:files[name]=Path('scripts/v26',name).read_text()
+        for name in ['reference_contract.py','pilot_contract.py']:assert hashlib.sha256(files[name].encode()).hexdigest()==rm['source_hashes'][name]
     test,tm,tr=verified('v26-pilot-tests-r1','pilot-tests/result.json');assert tr['all_pass'] and tr['tests']==7;inputs.append(test)
     for name in ['pilot_contract.py','test_pilot_decision.py']:assert hashlib.sha256(files[name].encode()).hexdigest()==tm['source_hashes'][name]
     for n,s in files.items():
@@ -47,18 +53,28 @@ def main():
     arms=['C','X','S_on','S_off','S_fix'] if args.item=='k1plus' else ['C','X','zero_g1','zero_g2','oracle_g1','oracle_g2']
     pairs=[['S_on','S_off'],['S_fix','S_off'],['chunk2','S_off']] if args.item=='k1plus' else [['oracle_g1','zero_g1'],['oracle_g2','zero_g1'],['zero_g2','zero_g1'],['oracle_g2','zero_g2']]
     if args.item=='k5':arms=['C','X','U10','T10','R10'];pairs=[['T10','U10'],['R10','U10']]
+    if args.deployable:
+        arms=['C','X','zero_g1','zero_g2','input_g1','input_g2','self_g1','self_g2']
+        pairs=[[a,'zero_g1'] for a in arms if a not in ['C','X','zero_g1']]
     primary='T10' if args.item=='k5' else ('S_on' if args.item=='k1plus' else 'oracle_g1')
     baseline='U10' if args.item=='k5' else ('S_off' if args.item=='k1plus' else 'zero_g1')
+    if args.deployable:primary='input_g1'
     spec=dict(job=job,kernel_ref=ref,account=owner,code_commit=commit,item=args.item,phase=phase,cohort=cohort,cohort_sha256=sha(cp),parts=parts,arms=arms,contrasts=pairs,primary_arm=primary,baseline_arm=baseline,offline_bootstrap=dict(old['spec']['offline_bootstrap'],account=owner))
     inference_root='schedule-inference' if args.item=='k5' else ('k1plus-inference' if args.item=='k1plus' else 'k6-oracle')
+    if args.deployable:inference_root='k6-deployable'
     ip,im,ir=verified(f'v26-{args.item}-inference-{phase}-r1',inference_root+'/result.json')
     assert ir['cohort_sha256']==sha(cp) and ir['n_sources']==16;inputs.append(ip)
     runtime_arms=[a for a in arms if a not in ['C','X']]
+    runtime_rows={r['source_id']:dict(r['arms']) for r in ir['rows']}
+    if args.deployable:
+        op,om,prior=verified('v26-k6-inference-oracle-pilot-r1','k6-oracle/result.json');assert ir['oracle_sha256']==sha(op);inputs.append(op)
+        for row in prior['rows']:runtime_rows[row['source_id']].update({a:row['arms'][a] for a in ['zero_g1','zero_g2']})
     spec['inference_runtime']=dict(arms=runtime_arms,model_load_s_by_worker=ir['model_load_s_by_worker'],worker_wall_s=ir['wall_s'],
-        rows=[dict(source_id=r['source_id'],arms={a:r['arms'][a]['record']['pipeline_s_including_export'] for a in runtime_arms}) for r in ir['rows']])
+        rows=[dict(source_id=sid,arms={a:row[a]['record']['pipeline_s_including_export'] for a in runtime_arms}) for sid,row in runtime_rows.items()])
     blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
     code='import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="'+blob+'"\nif __name__=="__main__":\n    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n    for n,s in b["files"].items():Path(n).write_text(s)\n    sys.path.insert(0,str(Path.cwd()))\n    from offline_bootstrap_worker import main as bootstrap\n    bootstrap(b["spec"]["offline_bootstrap"])\n    from pilot_aggregate import main\n    main(b["spec"])\n'
     if args.item=='k5':code=code.replace('from pilot_aggregate import main','from schedule_aggregate import main')
+    if args.deployable:code=code.replace('from pilot_aggregate import main','from reference_aggregate import main')
     ast.parse(code);(folder/'run.py').write_text(code)
     meta=dict(id=ref,title='SC203 '+job,code_file='run.py',language='python',kernel_type='script',is_private=True,enable_gpu=False,enable_internet=False,dataset_sources=['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'],kernel_sources=refs)
     m=dict(account=owner,kernel_ref=ref,code_commit=commit,inputs=[dict(ref=str(p),sha256=sha(p)) for p in inputs],source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()},script_sha256=sha(folder/'run.py'),outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,timeout_s=43200,attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),result_path='pilot-aggregate/result.json',collect_roots=['pilot-aggregate','runtime-lock.json'],collect_extra_paths=['pilot-aggregate/'+n+'.png' for n in ['native1s','context10s','block2048','phase2048']],source_ids=cohort['pilot_source_ids'])
