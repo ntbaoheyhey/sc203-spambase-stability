@@ -1,5 +1,5 @@
 """Package one source per CPU job for the frozen 90-second K7 pilot."""
-import ast,base64,hashlib,json,subprocess,sys,zlib
+import argparse,ast,base64,hashlib,json,subprocess,sys,zlib
 from datetime import datetime,timezone
 from pathlib import Path
 sys.path.insert(0,'scripts/v25')
@@ -11,12 +11,18 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--latent',action='store_true',help='Matched K7b arms; retain existing waveform scores as descriptive anchors')
+    args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp=Path('outputs/v26/cohorts/k7_train64.json');cohort=json.loads(cp.read_text())
     ids=cohort['pilot_source_ids'];assert len(ids)==len(set(ids))==16
     assert subprocess.check_output(['git','show','HEAD:'+str(cp)])==cp.read_bytes()
-    ip,im,ir=verified('v26-k7-inference-pilot-r1','stitch-inference/result.json')
-    assert ir['status']=='COMPLETE_K7_WAVEFORM_PILOT_INFERENCE' and ir['cohort_sha256']==sha(cp)
+    source_root='latent-inference' if args.latent else 'stitch-inference'
+    source_job='v26-k7-latent-inference-pilot-r1' if args.latent else 'v26-k7-inference-pilot-r1'
+    expected_status='COMPLETE_K7_LATENT_PILOT_INFERENCE' if args.latent else 'COMPLETE_K7_WAVEFORM_PILOT_INFERENCE'
+    ip,im,ir=verified(source_job,source_root+'/result.json')
+    assert ir['status']==expected_status and ir['cohort_sha256']==sha(cp)
     assert ir['n_sources']==16 and ir['source_ids']==ids and im['account']=='lquangnhtt'
     assert len(ir['identity_checks'])==2 and all(r['all_pass'] for r in ir['identity_checks'])
     sp,sm,sr=verified('v26-k7-stage-long-proxy-r1','fresh-stage/result.json')
@@ -24,6 +30,12 @@ def main():
     assert ir['stage_sha256']==sha(sp)
     for pin in im['outputs']+sm['outputs']:assert sha(pin['path'])==pin['sha256']
     inputs=[cp,ip,sp,Path('docs/v26/prereg/K7.md'),Path('docs/v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md'),Path('docs/v26/prereg/K7_AGGREGATION_IMPLEMENTATION.md')]
+    if args.latent:
+        inputs.append(Path('docs/v26/prereg/K7_LATENT_IMPLEMENTATION.md'))
+        lp,lm,lr=verified('v26-k7-latent-tests-r1','latent-tests/result.json')
+        assert lr['all_pass'] and lr['tests']==10;inputs.append(lp)
+        assert sha('scripts/v28/k7_latent_adapter.py')==lm['source_hashes']['k7_latent_adapter.py']
+        assert ir['source_hashes']==im['source_hashes']
     fp,fm,fr=verified('v26-k7-score-tests-r1','stitch-score-tests/result.json')
     assert fr['all_pass'] and fr['tests']==9;inputs.append(fp)
     for n,p in [('stitch_contract.py','scripts/v26/stitch_contract.py'),('k4_contract.py','scripts/v26/k4_contract.py'),
@@ -36,7 +48,8 @@ def main():
     files.update({n:Path(p).read_text() for n,p in paths.items()})
     for n,s in files.items():
         if n.endswith('.py'):ast.parse(s,filename=n)
-    arms=['C','X','O','L10','E10','L5','L15','N10'];rows={r['source_id']:r for r in ir['rows']}
+    arms=['C','W_grid','L_grid'] if args.latent else ['C','X','O','L10','E10','L5','L15','N10']
+    rows={r['source_id']:r for r in ir['rows']}
     stage={r['id']:r for r in sr['rows']};commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     packages=[]
     for part,sid in enumerate(ids):
@@ -50,9 +63,10 @@ def main():
                 pin=row['arms'][arm];relative=pin['file']
                 assert row['arms'][arm]['record']['valid_support'][0]==0 and row['arms'][arm]['record']['valid_support'][1]>=3966960
                 assert pins[relative]['sha256']==pin['sha256']
-            entry['arms'][arm]=dict(path='stitch-inference/'+relative,sha256=pin['sha256'],source_id=sid,
+            entry['arms'][arm]=dict(path=source_root+'/'+relative,sha256=pin['sha256'],source_id=sid,
                                    source_ref=im['kernel_ref'],frames=3969000)
-        job=f'v26-k7-score-pilot-p{part:02d}-r1';owner='lquangnhtt';ref=owner+'/sc203-'+job
+        prefix='v26-k7-latent' if args.latent else 'v26-k7'
+        job=f'{prefix}-score-pilot-p{part:02d}-r1';owner='lquangnhtt';ref=owner+'/sc203-'+job
         spec=dict(old['spec'],job=job,account=owner,kernel_ref=ref,code_commit=commit,item='k7',phase='pilot',
             part=part,entries=[entry],source_ids=[sid],cohort_sha256=sha(cp),arms=arms,
             source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})
@@ -81,7 +95,7 @@ def main():
     for job,code,meta,m in packages:
         folder=Path('outputs/v25/jobs')/job;folder.mkdir();(folder/'run.py').write_text(code)
         for name,obj in [('manifest.json',m),('kernel-metadata.json',meta)]:(folder/name).write_text(json.dumps(obj,indent=2)+'\n')
-    print(json.dumps(dict(item='k7',parts=16,sources=16,submitted=False)))
+    print(json.dumps(dict(item='k7b' if args.latent else 'k7',parts=16,sources=16,submitted=False)))
 
 
 if __name__=='__main__':main()

@@ -28,3 +28,6 @@ Rà factory thấy allocator/staging/inference K7 đã có gate pilot và long-p
 
 ## K7b: giữ controls trên cùng lưới trước dữ liệu
 K7.md yêu cầu latent-overlap arm nhưng chưa có implementation. L_grid/W_grid dùng chung frame-aligned starts, initial consensus, zero reference và decoder/stitch; chỉ fusion sau mỗi Euler update khác nhau. Không gán chênh lệch với L10 cho riêng fusion. Addendum `docs/v26/prereg/K7_LATENT_IMPLEMENTATION.md` khóa trước cohort/outcomes K7. Fixture mới chỉ synthetic trên Kaggle; không mở cohort hoặc inference trước K1+ pilot/long diagnostics. No-fusion GPU identity cả hai workers vẫn là gate riêng, chưa được thay bởi AST/CPU fixtures.
+
+## Rà K7b sau resume
+Đã kiểm adapter10/10 PASS trên Kaggle, cùng hashes của ba outputs. Sáu decision fixtures mới giữ confirmation8 độc lập với first8, thiếu/nonfinite primary không mở scale; package chưa chạy, chờ dispatcher sau commit. Source inference/scorer/aggregate đã đọc và AST-check, không execute model/metric trên Mac. GPU no-fusion identity vẫn bắt buộc; chưa khóa K7 hoặc tạo inference package trước long-proxy. Receipt `outputs/v28/provenance/k7_latent_review.json`.

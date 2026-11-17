@@ -1,0 +1,45 @@
+{
+  "utc": "2026-11-17T16:14:56.743084+00:00",
+  "source_files": {
+    "scripts/v28/k7_latent_adapter.py": "630c894a8e61594871a4731f54b024ed347d1e3ff5684023070c8c562a313712",
+    "scripts/v28/k7_latent_aggregate.py": "eddbee2682c9bad5ade46c29902990ef14dd879fb255471827c4a126c8b3af06",
+    "scripts/v28/k7_latent_inference.py": "401b17459b19c1d66ef0650cf645a91a1aa68515fc1a198d2577658e78481bad",
+    "scripts/v28/k7_latent_worker.py": "c0b972901e542cd8f1b73da5709783168ad3223f81017e615de8de089d1979ce",
+    "scripts/v28/prepare_k7_latent_inference.py": "04063859ed0b4f789cd35a0873d86dbf5e7216bc50418b784dc5960de82d24c2",
+    "scripts/v28/prepare_k7_latent_tests.py": "1139601c53694206ce8fbf40346dc1f48357f23dbce700274d096de4f02b0cb7",
+    "tests/v28/test_k7_latent_decision.py": "a9bc3fed4f66be3d333f232fe6d8ba6f04485c7e023d3ccf98a717ae2cede1e5",
+    "scripts/v26/prepare_stitch_score.py": "78901f66ac8940774bf1fed3110f2ef2c754ba423e822224bb91384be84813bd",
+    "scripts/v26/prepare_stitch_aggregate.py": "1a662b9243a95216a418942ef9ab4916e4026429e11fdf8eded284c302feabea"
+  },
+  "ast_pass": true,
+  "reviewed_bindings": [
+    "pristine flow body except Euler yield/send",
+    "canonical initial latent shared by W_grid/L_grid",
+    "both GPU identity workers gate scoring",
+    "same target support and fixed confirmation8 gate"
+  ],
+  "verified_results": [
+    {
+      "job": "v26-k7-latent-tests-r1",
+      "result": "outputs/v25/jobs/v26-k7-latent-tests-r1/collected/latent-tests/result.json",
+      "sha256": "4bf93821aaf7c3d2cb1c17b3ad4ae273fbfc4d3718ea75040bd86335c9cbae9e",
+      "outputs_checked": 3,
+      "status": "COMPLETE_K7_LATENT_FIXTURES"
+    },
+    {
+      "job": "v26-k5-score-pilot-p1-r1",
+      "result": "outputs/v25/jobs/v26-k5-score-pilot-p1-r1/collected/paired-score/result.json",
+      "sha256": "d920eafc735ffd9fb67a58500fb316543cc795136b0ad5c4d8818ced47983aa7",
+      "outputs_checked": 70,
+      "status": "COMPLETE_FRESH_PAIRED_SCORE_PART"
+    }
+  ],
+  "decision_package": {
+    "path": "outputs/v25/jobs/v26-k7-latent-decision-tests-r1",
+    "script_sha256": "1b796b994cb550004f64263a4e1230d08c7829a5543720110489ba1474cc64bc",
+    "tests": 6,
+    "status": "PREPARED"
+  },
+  "local_numerical_execution": false,
+  "k7_audio_inference_launched": false
+}

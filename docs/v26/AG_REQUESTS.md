@@ -84,4 +84,8 @@ Output chính xác: `AGR21_V0_REPORT_CONSISTENCY.md`, tối đa 6 claims; mỗi 
 
 AGR21 cập nhật nguồn: R2 chỉ bổ sung prior art V ở §4; §6 không đổi. SHA256 toàn R2 hiện tại `6612f4550f7b550381dcdf51ac361e00680b64c46fcd6216cdfb85b27ac17805`, lúc 2026-11-17T15:48:07.953665+00:00. Dùng bản này và ghi SHA thực đọc.
 
-AGR20/AGR21 đã nhập và đóng ngày 17/11: xem `AG_VERIFY_LOG.md`, mục “AGR20/AGR21 và khôi phục bản R2 sau handoff”. AGR20 hết một vòng sửa, không nhận các claim thiếu nguồn. AGR21 chỉ giữ facts Codex tự mở lại; không yêu cầu sửa hoặc crawl D1–D3 nữa. Hiện không còn yêu cầu A chưa xử lý; chỉ thực hiện request mới khi được ghi ở đây.
+AGR20/AGR21 đã nhập và đóng ngày 17/11: xem `AG_VERIFY_LOG.md`, mục “AGR20/AGR21 và khôi phục bản R2 sau handoff”. AGR20 hết một vòng sửa, không nhận các claim thiếu nguồn. AGR21 chỉ giữ facts Codex tự mở lại; không yêu cầu sửa hoặc crawl D1–D3 nữa. Các request này đã đóng; AGR22 bên dưới là yêu cầu mới đang mở.
+
+## AGR22 (P2) — prior art hẹp cho K7b
+Câu hỏi duy nhất: có paper hoặc implementation mở nào áp dụng overlap-consensus sau từng diffusion/flow step cho phục hồi audio dài, gần hơn hai prior art ảnh MultiDiffusion/SyncDiffusion không?
+Output chính xác: `AGR22_AUDIO_LATENT_CONSENSUS.md`; tối đa 6 claims. Mỗi claim phải có URL trực tiếp, version/commit, phần thực mở, trích ngắn hoặc mô tả thuật toán đủ kiểm, và phân biệt audio restoration với generation/image. Tìm trong phạm vi này; không crawl lại separator/venue D1–D3, không audit code SC203, không suy bảo đảm continuity/chất lượng. Nếu không tìm thấy, ghi truy vấn/phạm vi và nói “chưa tìm thấy trong phạm vi này”, không claim không tồn tại. Đọc `docs/v26/prereg/K7_LATENT_IMPLEMENTATION.md` để hiểu contrast; Codex tự kiểm nguồn quyết định. Một vòng sửa tối đa; không chặn K1+/V0 scorers hoặc K7a.
