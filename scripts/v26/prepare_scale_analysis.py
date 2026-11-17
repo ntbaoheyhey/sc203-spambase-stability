@@ -18,7 +18,8 @@ def package(job,owner,files,spec,inputs,root,refs=(),extra=()):
         code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         offline_bootstrap=dict(old['spec']['offline_bootstrap'],account=owner))
     blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
-    module={'scale-descriptive':'pilot_aggregate','scale-fad':'scale_fad_worker','scale-finish':'scale_finish_worker'}[root]
+    module={'scale-descriptive':'pilot_aggregate','scale-fad':'scale_fad_worker','scale-finish':'scale_finish_worker',
+            'heldout-scalars':'heldout_scalar_worker','heldout-fad':'heldout_fad_worker','heldout-finish':'heldout_finish_worker'}[root]
     code=('import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="'+blob+'"\n'
         'if __name__=="__main__":\n'
         '    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n'
