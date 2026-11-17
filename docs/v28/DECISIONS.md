@@ -9,3 +9,7 @@
 
 ## K1+ staging vượt nút nghẽn CPU bằng GPU session
 Đã kiểm dispatcher: owner aajayagh đủ5 CPU active trong khi cả3 stage scale còn PREPARED. Giữ exact refs và private owner mounts; chỉ đổi enable_gpu cho stage chưa submit, worker/cohort/science bytes không đổi. Stage không gọi model/metric nhưng sẽ chiếm GPU session và quota thật; dùng tối đa2 session/account, job.py kiểm quota/capacity/ref trước mỗi launch. Receipt `outputs/v28/provenance/k1plus_stage_route.json`. Không migrate owner, không đổi sharing, không resubmit job active.
+
+## V0: giữ separator đã ghim, kiểm tuyến rẻ trước
+Đã đọc tuyên bố tác giả Demucs cho scientific use của weights; MIT chỉ dùng để mô tả licence code. V0 giữ checkpoint T6 đã ghim, không thử nhiều separator. Đã kiểm prior art Restore, Separate, Restore (2610.08284v1); vì thế separate/process không tự là novelty. Chưa có nguồn đã đọc chứng minh Oobleck trên mixture là nguyên nhân robotic; đây là giả thuyết V0 với controls đã khóa.
+Stage V0 chỉ tải 8 diagnostic sources; pilot16 và scale48 được khóa metadata nhưng chưa inference. Owner lquangnhtt có private clean mounts; dùng CPU slot còn trống, không đổi sharing hoặc chuyển account. V0 chưa được xem là GO/WIN trước scoring.

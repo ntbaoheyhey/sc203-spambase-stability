@@ -64,3 +64,11 @@
 - 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/D2_SEPARATE_THEN_PROCESS.md` → `docs/v26/ag_import/20261117_v28/D2_SEPARATE_THEN_PROCESS.md`; SHA256 `c964c0da5ba2dc93cd7589103d2c2c7fd7efb37c73fa86ae1e71d0493cc335eb`; nguyên byte; chưa dùng claim trước spot-check.
 
 - 2026-11-17T13:59:35.842711+00:00 — `/Users/bao/Documents/ChatGPT/sc203-ag-v26/D3_VENUES.md` → `docs/v26/ag_import/20261117_v28/D3_VENUES.md`; SHA256 `45ca498c6f9b0d029da49f6868deedc885eb4ace8851db26b15166e4ac9ba9de`; nguyên byte; chưa dùng claim trước spot-check.
+
+- 2026-11-17T14:54:23.207826+00:00 — D1_SEPARATORS_CORRECTED.md → `docs/v26/ag_import/20261117_v28/D1_SEPARATORS_CORRECTED.md`; SHA256 `0da1099a104318c19d31500d151ac24db20383718175126be7807ebe5ff54ae2`; mẫu SHA-rank seed20261117: [2, 1, 3]; verification riêng trước dùng.
+
+- 2026-11-17T14:54:23.207826+00:00 — D2_SEPARATE_THEN_PROCESS_CORRECTED.md → `docs/v26/ag_import/20261117_v28/D2_SEPARATE_THEN_PROCESS_CORRECTED.md`; SHA256 `5edbe7be10f50112735c74843eeb9cbc145e18cae357c77423114f33854fb850`; mẫu SHA-rank seed20261117: [3, 1, 2]; verification riêng trước dùng.
+
+- 2026-11-17T14:54:23.207826+00:00 — D3_VENUES_CORRECTED.md → `docs/v26/ag_import/20261117_v28/D3_VENUES_CORRECTED.md`; SHA256 `d2f1b48e8c6b9199bfd42fd73d0aeb33022bfefd99deff0f03d307af73f61a01`; mẫu SHA-rank seed20261117: [1, 3, 5]; verification riêng trước dùng.
+
+- 2026-11-17T14:54:23.207826+00:00 — AGR16_CODEC_VOCALS.md → `docs/v26/ag_import/20261117_v28/AGR16_CODEC_VOCALS.md`; SHA256 `44f13036e9a75bad7a9b80a317402b3e3e4dc51a29b8b2d65b5343398defca1b`; mẫu SHA-rank seed20261117: [1, 3, 2]; verification riêng trước dùng.

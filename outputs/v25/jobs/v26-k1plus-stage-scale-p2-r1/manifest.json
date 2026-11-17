@@ -21,12 +21,28 @@
     "train_stage_worker.py": "920c9671b4a24d90969cd75a26371f00511585ab492d4d2155603f28bfc1f8e3"
   },
   "script_sha256": "b15891f2f38c12a2e9bc88574a7c172e7f81f5c778138ffaa8057788718dcfdb",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-stage-scale-p2-r1/collected/fresh-stage/network-events.jsonl",
+      "bytes": 354,
+      "sha256": "def4eb0d8c0db56daf86fb8095dc3bcc2f11fdab5e128eec7d0f4c11576aafcf"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-stage-scale-p2-r1/collected/fresh-stage/per_item.jsonl",
+      "bytes": 18552,
+      "sha256": "55ce147b2dedaa8dc437efabbe13ef858cf4b8bb3341c2d98085c117612607cf"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-stage-scale-p2-r1/collected/fresh-stage/result.json",
+      "bytes": 21976,
+      "sha256": "335548d654a8eadf0c34272094b814efcdb637e25c10b8f93f7015b582283dca"
+    }
+  ],
   "start_utc": "2026-11-17T14:46:58.237110+00:00",
-  "end_utc": null,
+  "end_utc": "2026-11-17T14:56:34.421778+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "SUBMITTED",
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 3600,
   "attempt": 1,
@@ -119,5 +135,21 @@
   },
   "version": 1,
   "kernel_id": 145617478,
-  "private_verified": true
+  "private_verified": true,
+  "last_checked_utc": "2026-11-17T15:06:24.420158+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-17T14:56:31.695662+00:00",
+    "used_hours": 11.775246666666666,
+    "reserved_hours": 0.0,
+    "available_hours": 18.224753333333332
+  },
+  "account_quota_used_delta_hours": 0.1321636111111104,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+    "bytes": 3009,
+    "sha256": "fcbf6798accdce6f7d8d99c566d7a74d9253596f64fce89eef0506e88abfc43c",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

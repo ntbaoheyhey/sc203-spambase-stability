@@ -72,3 +72,7 @@ Output chính xác: `D2_SEPARATE_THEN_PROCESS_CORRECTED.md`. Tối đa 8 claims,
 ## AGR-19 — P2: sửa ranking D3, vòng 1/1
 Câu hỏi: những venue trong D3 đáp ứng chính xác A*/A CORE hoặc Q1/Q2 SCImago ở năm/category nào, với scope phù hợp kết quả audit audio?
 Output chính xác: `D3_VENUES_CORRECTED.md`. Tối đa 8 claims; URL record trực tiếp CORE/ICORE hoặc SCImago, edition/year/category, scope từ trang venue, không lấy quartile từ IEEE homepage, CiteScore hoặc “high impact”. Đã kiểm ICLR A* ICORE2026 và TISMIR best-Q1 2025; category riêng còn phải ghi. Không cần deadlines hoặc review-time đoán. Đây là sửa D3, không crawl lại danh sách.
+
+## AGR-20 — P2: AGR16 sửa đúng một vòng, tìm phép so codec có control
+Câu hỏi: có nguồn gốc nào thực sự so cùng codec trên isolated vocals/stems và mixture, hoặc đo trực tiếp hiệu ứng tương tác codec khi cộng stems?
+Output chính xác: `AGR20_CODEC_VOCALS_CORRECTED.md`, tối đa 4 claim có URL/version/section và phép so thực sự thực hiện. Đọc log kiểm AGR16; bỏ causal sparsity/masking/phase nếu không có đoạn hỗ trợ. Phân biệt continuous VAE với RVQ; nếu không tìm thấy paired study thì ghi rõ không tìm thấy, không lấp bằng suy luận psychoacoustic hoặc abstract khác chủ đề. Đây là vòng sửa 1/1 của AGR16. D1/D2/D3 đã đóng sau vòng sửa; không tự crawl lại hoặc mở bug hunt. Không compute, không nghe audio, không ghi repo.

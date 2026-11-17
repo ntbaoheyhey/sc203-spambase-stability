@@ -1,0 +1,152 @@
+{
+  "utc": "2026-11-17T15:09:39.950836+00:00",
+  "head": "1e2e99a53e9c0fdb1aaed127a7e3b059e0fe1e56",
+  "thread_id": "01a1e9cb-72c0-7210-83fb-9039f0a67028",
+  "old_thread_status": "idle; observed via wait_threads",
+  "stops": {
+    "STOP": false,
+    "../../STOP": false
+  },
+  "disk_free_bytes": 228410212352,
+  "legacy": [
+    {
+      "path": "docs/v16/figures/v18/comp_envelopes.pdf",
+      "sha256": "f1fbe53bbe4f10543218d62fd9fe01793d32e657738a1a9d30132d9214f954c9",
+      "bytes": 335534,
+      "pass_hash": true
+    },
+    {
+      "path": "docs/v16/figures/v18/comp_gain.pdf",
+      "sha256": "284719364b786f83d2177a1ce20001fa611be398c33a6e49d32fc87608d8f000",
+      "bytes": 307670,
+      "pass_hash": true
+    },
+    {
+      "path": "registry/runs.jsonl",
+      "sha256": "7fce64dfc400ac75ba1ffc3bca3adcfcc049cb7d95bc4044eabe1fab04a1928a",
+      "bytes": 1497803,
+      "pass_hash": true
+    },
+    {
+      "path": "registry/v15-runs.jsonl",
+      "sha256": "562274b092a07a3d33904fdd049b9296a00988fbf518d39030cb6578b2e27c64",
+      "bytes": 369955,
+      "pass_hash": true
+    },
+    {
+      "path": "registry/v16-runs.jsonl",
+      "sha256": "cf8dd15a59f614536a73ad5a0122c842a2b03bb13dc29ef04174824310c55cbb",
+      "bytes": 531538,
+      "pass_hash": true
+    }
+  ],
+  "live": [
+    {
+      "ref": "aajayagh/sc203-v26-k2-score-pilot-p0-r1",
+      "status": "RUNNING"
+    },
+    {
+      "ref": "aajayagh/sc203-v26-k3-score-pilot-p0-r1",
+      "status": "RUNNING"
+    },
+    {
+      "ref": "lquangnhtt/sc203-v26-k5-score-pilot-p0-r1",
+      "status": "RUNNING"
+    },
+    {
+      "ref": "lquangnhtt/sc203-v26-k5-score-pilot-p1-r1",
+      "status": "RUNNING"
+    },
+    {
+      "ref": "lquangnhtt/sc203-v26-k5-score-pilot-p2-r1",
+      "status": "RUNNING"
+    },
+    {
+      "ref": "lquangnhtt/sc203-v26-k5-score-pilot-p3-r1",
+      "status": "RUNNING"
+    },
+    {
+      "ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p1-r1",
+      "status": "RUNNING"
+    },
+    {
+      "ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p2-r1",
+      "status": "RUNNING"
+    },
+    {
+      "ref": "aajayagh/sc203-v26-k6-score-oracle-pilot-p3-r1",
+      "status": "RUNNING"
+    }
+  ],
+  "verified_outputs": [
+    {
+      "job": "v28-v0-contract-tests-r1",
+      "result": "outputs/v25/jobs/v28-v0-contract-tests-r1/collected/v0-contract-tests/result.json",
+      "sha256": "2f7312b42bea9afc1c70c703f784ffcea3bac492ec3cbc99308810ae7073cdeb",
+      "status": "COMPLETE_V0_CONTRACT_FIXTURES",
+      "n_sources": null,
+      "tests": 8,
+      "all_pass": true
+    },
+    {
+      "job": "v26-k1plus-stage-scale-p2-r1",
+      "result": "outputs/v25/jobs/v26-k1plus-stage-scale-p2-r1/collected/fresh-stage/result.json",
+      "sha256": "335548d654a8eadf0c34272094b814efcdb637e25c10b8f93f7015b582283dca",
+      "status": "COMPLETE_FRESH_TRAIN_STAGING",
+      "n_sources": 16,
+      "tests": null,
+      "all_pass": null
+    },
+    {
+      "job": "v26-k1plus-inference-scale-p0-r1",
+      "result": "outputs/v25/jobs/v26-k1plus-inference-scale-p0-r1/collected/k1plus-inference/result.json",
+      "sha256": "97afdeed910f51fde824c7d336ae9ff79d8e7ae0c621ac6836f4f04274307050",
+      "status": "COMPLETE_K1PLUS_SCALE_PART_INFERENCE",
+      "n_sources": 16,
+      "tests": null,
+      "all_pass": null
+    },
+    {
+      "job": "v26-k1plus-inference-scale-p1-r1",
+      "result": "outputs/v25/jobs/v26-k1plus-inference-scale-p1-r1/collected/k1plus-inference/result.json",
+      "sha256": "a054d2d218c48545b5372432070203f50355c75840b01d158e40107911dbb203",
+      "status": "COMPLETE_K1PLUS_SCALE_PART_INFERENCE",
+      "n_sources": 16,
+      "tests": null,
+      "all_pass": null
+    }
+  ],
+  "dispatcher_processes": "  PID  PPID  ELAPSED ARGS\n41092     1 01:09:24 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v25/dispatch_mentor_cpu.py --watch --max-hours 48\n41093 41092 01:09:24 /usr/bin/caffeinate -i /Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/.qa/v15-remote/bin/python scripts/v25/dispatch_mentor_cpu.py --watch --max-hours 48\n",
+  "automations": [
+    {
+      "id": "sc203-v28-phi-n-m-i-t-th-c",
+      "status": "ACTIVE",
+      "target_thread_id": "01a1e9cb-72c0-7210-83fb-9039f0a67028",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15"
+    },
+    {
+      "id": "sc203-v27-t-th-c",
+      "status": "PAUSED",
+      "target_thread_id": "01a1e975-edce-77e3-b34e-71a4f47a6ba7",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15"
+    },
+    {
+      "id": "sc203-msr-l-u-handoff-m-i-30-ph-t",
+      "status": "PAUSED",
+      "target_thread_id": "01a1957a-bab9-7ce2-a92b-0dfd06c34498",
+      "rrule": "FREQ=MINUTELY;INTERVAL=30"
+    },
+    {
+      "id": "sc203-v5-nh-c-ti-p-t-c-m-i-gi",
+      "status": "PAUSED",
+      "target_thread_id": "01a1aec2-d280-7af0-b6a1-3c526bf6fa4d",
+      "rrule": "FREQ=HOURLY;INTERVAL=1"
+    },
+    {
+      "id": "sc203-kaggle-ch-y-v-theo-d-i-th-nghi-m",
+      "status": "PAUSED",
+      "target_thread_id": "01a1a229-d2a2-7621-a511-15266ab43f8c",
+      "rrule": "FREQ=MINUTELY;INTERVAL=15"
+    }
+  ]
+}
