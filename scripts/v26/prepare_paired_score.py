@@ -20,21 +20,23 @@ def sha(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3'])
+    parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3', 'k5'])
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp = Path('outputs/v26/cohorts') / (args.item+'_train64.json')
     cohort = json.loads(cp.read_text())
     boundary = args.item in ['k2', 'k3']
     phase = 'oracle-pilot' if args.item == 'k6' else 'pilot'
-    output_root = 'boundary-inference' if boundary else ('k1plus-inference' if args.item == 'k1plus' else 'k6-oracle')
+    output_root = 'schedule-inference' if args.item=='k5' else ('boundary-inference' if boundary else ('k1plus-inference' if args.item == 'k1plus' else 'k6-oracle'))
     ip, im, inference = verified(f'v26-{args.item}-inference-{phase}-r1', output_root+'/result.json')
     sp, sm, stage = verified(f'v26-{args.item}-stage-pilot-r1', 'fresh-stage/result.json')
     assert inference['n_sources'] == stage['n_sources'] == 16
     assert inference['cohort_sha256'] == stage['cohort_sha256'] == sha(cp)
     assert set(inference['source_ids']) == set(cohort['pilot_source_ids'])
-    assert im['account'] == sm['account'] == 'aajayagh'
-    if args.item == 'k6' or boundary:
+    owner='lquangnhtt' if args.item=='k5' else 'aajayagh'
+    assert im['account'] == sm['account'] == owner
+    if args.item in ['k6','k5'] or boundary:
+        assert len(inference['identity_checks'])==2
         assert all(r['all_pass'] for r in inference['identity_checks'])
     if args.item == 'k3':
         assert len(inference['shape_checks'])==2 and all(r['all_pass'] for r in inference['shape_checks'])
@@ -46,6 +48,7 @@ def main():
     model_arms = ['S_on', 'S_off', 'S_fix'] if args.item == 'k1plus' else ['zero_g1', 'zero_g2', 'oracle_g1', 'oracle_g2']
     if args.item == 'k2':model_arms = ['hard','peak','L1','L5','carry_hard','carry_peak','carry_L1','carry_L5']
     if args.item == 'k3':model_arms = ['B645','Z646','R646']
+    if args.item == 'k5':model_arms = ['U10','T10','R10']
     entries = []
     for row in stage['rows']:
         assert row['official_split'] == 'train'
@@ -75,6 +78,11 @@ def main():
                       'boundary_contract.py':'scripts/v26/boundary_contract.py',
                       'pilot_contract.py':'scripts/v26/pilot_contract.py',
                       'test_boundary_score.py':'tests/v26/test_boundary_score.py'})
+    if args.item=='k5':
+        paths.update({'schedule_score_worker.py':'scripts/v26/schedule_score_worker.py',
+                      'schedule_contract.py':'scripts/v26/schedule_contract.py',
+                      'pilot_contract.py':'scripts/v26/pilot_contract.py',
+                      'test_schedule_decision.py':'tests/v26/test_schedule_decision.py'})
     diagnostic_inputs=[]
     if args.item=='k2':
         paths['artifact_features.py']='src/v25/toolkit/artifact_features.py'
@@ -93,15 +101,15 @@ def main():
     for part in range(4):
         selected = entries[part::4]
         job = f'v26-{args.item}-score-{phase}-p{part}-r1'
-        ref = 'aajayagh/sc203-' + job
+        ref = owner+'/sc203-' + job
         folder = Path('outputs/v25/jobs')/job
         folder.mkdir(exist_ok=False)
-        spec = dict(old['spec'], job=job, account='aajayagh', kernel_ref=ref, code_commit=commit,
+        spec = dict(old['spec'], job=job, account=owner, kernel_ref=ref, code_commit=commit,
                     part=part, item=args.item, phase=phase, entries=selected,
                     source_ids=[r['source_id'] for r in selected], cohort_sha256=sha(cp),
                     arms=['C', 'X']+model_arms,
                     source_hashes={n: hashlib.sha256(s.encode()).hexdigest() for n, s in files.items()})
-        spec['offline_bootstrap'] = dict(spec['offline_bootstrap'], account='aajayagh')
+        spec['offline_bootstrap'] = dict(spec['offline_bootstrap'], account=owner)
         blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files, spec=spec)).encode(), 9)).decode()
         code = ('import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="' + blob + '"\n'
                 'if __name__=="__main__":\n'
@@ -113,6 +121,7 @@ def main():
                 '    from stage_metric_cache import main as stage\n    stage(b["spec"])\n'
                 '    from paired_score_worker import main\n    main(b["spec"])\n')
         if boundary:code=code.replace('from paired_score_worker import main','from boundary_score_worker import main')
+        if args.item=='k5':code=code.replace('from paired_score_worker import main','from schedule_score_worker import main')
         ast.parse(code)
         (folder/'run.py').write_text(code)
         metadata = dict(id=ref, title='SC203 '+job, code_file='run.py', language='python',
@@ -120,7 +129,7 @@ def main():
                         dataset_sources=['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'],
                         kernel_sources=[im['kernel_ref'], sm['kernel_ref'],
                                         'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'])
-        manifest = dict(account='aajayagh', kernel_ref=ref, code_commit=commit,
+        manifest = dict(account=owner, kernel_ref=ref, code_commit=commit,
                         inputs=[dict(ref=str(p), sha256=sha(p)) for p in [cp, ip, sp, prereg, fixture]+diagnostic_inputs],
                         source_hashes=spec['source_hashes'], script_sha256=sha(folder/'run.py'),
                         outputs=[], start_utc=None, end_utc=None, gpu_hours=0, cpu_hours=0,
@@ -128,6 +137,7 @@ def main():
                         created_utc=datetime.now(timezone.utc).isoformat(),
                         result_path=('boundary-score' if boundary else 'paired-score')+'/result.json', collect_roots=['boundary-score' if boundary else 'paired-score', 'runtime-lock.json'],
                         source_ids=spec['source_ids'], phase=phase)
+        if args.item=='k5':manifest['collect_roots'].append('schedule-score-fixtures')
         for name, value in [('kernel-metadata.json', metadata), ('manifest.json', manifest)]:
             (folder/name).write_text(json.dumps(value, indent=2)+'\n')
     print(json.dumps(dict(item=args.item, parts=4, sources=16, submitted=False)))

@@ -16,7 +16,7 @@ def sha(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3'])
+    parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3', 'k5'])
     parser.add_argument('--long-proxy', action='store_true')
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
@@ -31,6 +31,8 @@ def main():
     assert {r['source_id'] for r in rows} == set(cohort['pilot_source_ids'])
     assert len({r['source_id'] for r in rows}) == 16
     clean_stages = sorted({(r['clean_stage_ref'], r['clean_stage_sha256']) for r in rows})
+    owner='lquangnhtt' if args.item=='k5' else 'aajayagh'
+    assert all(ref.startswith(owner+'/sc203-') for ref,_ in clean_stages)
     prereg = Path('docs/v26/prereg') / ('K1plus.md' if args.item == 'k1plus' else args.item.upper()+'.md')
     files = {'fresh_stage_worker.py': Path('scripts/v26/fresh_stage_worker.py').read_text(),
              'train_stage_worker.py': Path('scripts/v25/train_stage_worker.py').read_text()}
@@ -40,7 +42,7 @@ def main():
                 clean_stages=[dict(ref=ref, sha256=digest) for ref, digest in clean_stages],
                 max_transfer_bytes=1_000_000_000)
     job = f'v26-{args.item}-stage-' + ('long-proxy' if args.long_proxy else 'pilot') + '-r1'
-    ref = 'aajayagh/sc203-' + job
+    ref = owner+'/sc203-' + job
     folder = Path('outputs/v25/jobs') / job
     folder.mkdir(exist_ok=False)
     blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files, spec=spec)).encode(), 9)).decode()
@@ -56,7 +58,7 @@ def main():
                     kernel_type='script', is_private=True, enable_gpu=False,
                     enable_internet=True, dataset_sources=[],
                     kernel_sources=[ref for ref, _ in clean_stages])
-    manifest = dict(account='aajayagh', kernel_ref=ref,
+    manifest = dict(account=owner, kernel_ref=ref,
                     code_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
                     inputs=[dict(ref=str(p), sha256=sha(p)) for p in [cp, prereg]],
                     source_hashes={n: hashlib.sha256(s.encode()).hexdigest() for n, s in files.items()},

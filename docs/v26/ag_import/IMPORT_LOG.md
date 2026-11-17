@@ -20,3 +20,9 @@
 - 2026-11-17T07:04:26.662624+00:00 /Users/bao/Documents/ChatGPT/sc203-ag-v26/LIT_MAP.md → docs/v26/ag_import/20261117/LIT_MAP.md; SHA256 2ddbb114b2943246c202c4bb3cadea0b5e78e789df943b9fc060579584efdcfe; nguyên byte, verification pending.
 
 - 2026-11-17T07:04:26.662997+00:00 /Users/bao/Documents/ChatGPT/sc203-ag-v26/RELATED_WORK_DRAFT.md → docs/v26/ag_import/20261117/RELATED_WORK_DRAFT.md; SHA256 c567baf0f24fba3c030afc99e961e4103503d370ed04560a47ac417235bc754b; nguyên byte, verification pending.
+
+- 2026-11-17T07:39:44.466163+00:00 — AGR09 `LIT_MAP_CORRECTED.md` → `20261117/LIT_MAP_CORRECTED.md`; SHA256 `390cd44faf51681499a3b02374798a10465a55b6b0f6332680faa3c44e71df4c`; copied byte-identical; verification pending.
+
+- 2026-11-17T07:39:44.466970+00:00 — AGR09 `RELATED_WORK_CORRECTED.md` → `20261117/RELATED_WORK_CORRECTED.md`; SHA256 `99149ffa400fb3730e98c545ca4bc595fb1f19cca7a69dafc4cf28f4ac356f1f`; copied byte-identical; verification pending.
+
+- 2026-11-17T07:39:44.467536+00:00 — AGR09 `AG_LEARNING_NOTES_r2.md` → `20261117/AG_LEARNING_NOTES_r2_AGR09.md`; SHA256 `2343602adfa6c981d74cbd4d5cf7667a18c8b7fbf60b8c6a6e1dc1bc0d132a43`; copied byte-identical; verification pending.

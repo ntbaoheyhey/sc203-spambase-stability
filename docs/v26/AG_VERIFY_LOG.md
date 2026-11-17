@@ -69,3 +69,21 @@ Ba bản import nguyên byte, SHA/ba claim ngẫu nhiên đã khóa trong `outpu
 | Related draft / claim35 | Hai citations SonicMaster/Sculley không cung cấp khảo sát đủ để chứng minh giao điểm “crucial, underexplored”. | FAIL novelty claim; giữ như câu hỏi nghiên cứu, bỏ kết luận novelty khỏi R2. |
 
 Kiểm bổ sung: [SyncDiffusion](https://proceedings.neurips.cc/paper_files/paper/2023/hash/9ee3a664ccfeabc0da16ac6f1f1cfe59-Abstract-Conference.html) nghiên cứu panorama ảnh; câu “guaranteeing coherent harmonic continuity” FAIL về modality và bảo đảm. LIT_MAP vẫn đề xuất sửa endpoint Euler đã bị bác trong log trước: N updates với dt=1/N đi hết khoảng, không cần thêm update tại0. Cả ba file có FAIL nên chỉ các facts tự kiểm được đưa vào related work; không chép nguyên draft.
+
+## 17/11/2026 — AGR09, kiểm ba bản mới
+
+Import nguyên byte và SHA tại `outputs/v26/provenance/ag09_import.json`; giữ riêng Notes r2_AGR09, không ghi đè bản trước. Chọn bằng seed SHA như trước: LIT_MAP ba hàng3/23/1; RELATED ba câu8/30/12; Notes Q1/Q6/Q3. Parser đầu của LIT_MAP bắt nhầm heading, đã ghi lại và bỏ mẫu không phải claim trước khi kiểm; mẫu chính lấy từ27 hàng bibliography. Không nhận tuyên bố đọc27 paper.
+
+| File/claim | Bằng chứng tự mở | Kết luận |
+|---|---|---|
+| LIT corrected / MultiDiffusion | [PMLR ICML2023](https://proceedings.mlr.press/v202/bar-tal23a.html), abstract: ghép các quá trình diffusion theo ràng buộc chung cho ảnh/panorama. | PASS phạm vi này; audio còn là giả thuyết. |
+| LIT corrected / VoiceFixer | Source ghim `VoiceFixer/voicefixer/base.py:117–138`: scale chỉ khi peak>1, trim rồi cat. | PASS code; chưa kiểm riêng venue. |
+| LIT corrected / SonicMaster | [arXiv v5](https://arxiv.org/abs/2508.03448v5), abstract và journal reference ghi ICML2026; code loop và trace K1+ có decoded1320960. | PASS giới hạn; shortfall là audit/trace SC203, không gán cho paper. |
+| Related corrected / câu8 | AudioCraft `genmodel.py:243–266`; Demucs `apply.py:257–301`. | PASS bối cảnh xử lý biên; không suy artifact-free. |
+| Related corrected / câu30 | [BS.1387-1](https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1387-1-200111-S!!PDF-E.pdf), Annex1 §3.5/§5 và Annex2 §3; [BS.1534-3](https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1534-3-201510-I!!PDF-E.pdf) §5.1/5.3. | PASS masking/ODG và hidden reference/low-pass anchors/double blind; SC203 không chạy human listening. |
+| Related corrected / câu12 | Stable Audio Open abstract44,1kHz stereo; config ghim `stable_audio_2_0_vae.json:4–5,13,24,34`; trace K1+. | PASS implementation cụ thể; tỷ lệ2048 đơn thuần không chứng minh output length của mọi pipeline. |
+| Notes corrected / Q1 | `U/infer_single.py:107–124`, trace K1+ starts0/882000. | PASS. |
+| Notes corrected / Q6 | `U/official_model.py:356,452–453,467`; ptload:280 đúng. `infer_single.py:141` là Generator; z_in ở145/148. | FAIL citation mới vẫn sai; chỉ dùng các dòng đúng và seed-floor evidence đã có. |
+| Notes corrected / Q3 | `U/official_model.py:421–426,524–531`; `infer_single.py:140,150,169–170`. | PASS zero/clean first-third/dropout/carry. |
+
+Kiểm thêm LIT trục(a): câu VAE tạo “độ trễ pha46,26ms per-chunk” FAIL. Thiếu2040 mẫu output không tự chứng minh intrinsic phase delay; dịch origin xuất hiện ở cách ghép theo decoded length. LIT và Notes có FAIL, chỉ dùng claims đã tự kiểm. Ba câu Related được kiểm không xác nhận toàn bộ40 câu; mọi claim khác vẫn cần nguồn độc lập trước khi dùng.

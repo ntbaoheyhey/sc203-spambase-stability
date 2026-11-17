@@ -37,7 +37,7 @@ Metadata ghim có23500 nguồn TRAIN, mỗi nguồn chỉ một interval30s. Vì
 | SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | Cohort64 khóa; inference pilot16 và proxy16 COMPLETE,53/21 metadata hashes PASS; đang chấm |
 | Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle pilot16/64 arms COMPLETE,87 hashes và hai identity checks PASS; đang chấm, chưa input/self-ref |
 | Clamp và decode length | Over-range/carry và shortfall2040 samples có ảnh hưởng đo được? | Cohorts riêng64 đã khóa; fixtures7/7 PASS; K2/K3 inference COMPLETE16; identity PASS, K3 shape646 PASS; chưa verdict |
-| Mismatches khác/stitching | Prompt, schedules, padding, carry có fix rẻ nào? | Chỉ tiếp nhận claims AG đã tự kiểm; chưa mở test từ comment Euler sai |
+| Lưới bước Euler/stitching | Phân bố10NFE hoặc xử lý overlap có cải thiện được không? | K5 tám fixtures Kaggle PASS; uniform adapter bitwise bằng method gốc trong fixture; chưa GPU identity/inference. K7 chưa chạy |
 
 Metric ngắn phải phản ánh giới hạn thật: ViSQOL dưới3s là NA; block2048 samples không đủ7 time bins cho Mel-SSIM ghim. PQ/CLAP trên đoạn1s là exploratory với padding/masking của evaluator; điểm dùng context10s không được gọi là điểm native1s. CI theo vị trí chưa hiệu chỉnh đa kiểm định, chỉ tạo ứng viên cho cohort xác nhận độc lập.
 
@@ -49,7 +49,7 @@ Metric ngắn phải phản ánh giới hạn thật: ViSQOL dưới3s là NA; b
 
 [MusicGen](https://arxiv.org/pdf/2306.05284v3) nêu khó khăn mô hình hóa chuỗi nhạc dài; [Noise2Music](https://arxiv.org/abs/2302.03917v2) mô tả sinh clips30s. [SyncDiffusion](https://proceedings.neurips.cc/paper_files/paper/2023/hash/9ee3a664ccfeabc0da16ac6f1f1cfe59-Abstract-Conference.html) xử lý panorama ảnh; chuyển ý tưởng đồng bộ vùng chồng lấn sang âm thanh là giả thuyết, chưa có bảo đảm về harmonic continuity. [Sculley et al.](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf), §5, cung cấp bối cảnh về rủi ro bảo trì của glue code và pipeline; không chứng minh novelty hoặc tỷ lệ lỗi của SC203.
 
-Antigravity đã gửi literature map và draft; chín claim ngẫu nhiên trên ba file đã được kiểm độc lập. Cả ba file còn FAIL nên chỉ các facts đã tự kiểm được dùng. [Log kiểm chứng](AG_VERIFY_LOG.md) ghi rõ phạm vi abstract/trang/code đã mở; không nhận tuyên bố đã đọc27 paper.
+Antigravity đã gửi literature map và draft cùng các bản sửa; mỗi file nhập có ít nhất ba claim được kiểm độc lập. AGR09 đã được kiểm thêm chín claims: Notes còn sai citation caller; LIT còn nhầm thiếu độ dài với intrinsic phase delay. Chỉ các facts đã tự kiểm được dùng. [Log kiểm chứng](AG_VERIFY_LOG.md) ghi rõ phạm vi abstract/trang/code đã mở; không nhận tuyên bố đã đọc27 paper hoặc đã xác nhận toàn bộ draft.
 
 # 5. Phase A cho trợ giảng
 

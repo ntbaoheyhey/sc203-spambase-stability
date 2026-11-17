@@ -1,0 +1,189 @@
+{
+  "utc": "2026-11-17T07:39:44.467583+00:00",
+  "files": [
+    {
+      "source": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/LIT_MAP_CORRECTED.md",
+      "path": "docs/v26/ag_import/20261117/LIT_MAP_CORRECTED.md",
+      "sha256": "390cd44faf51681499a3b02374798a10465a55b6b0f6332680faa3c44e71df4c",
+      "bytes": 16327,
+      "claim_count": 27,
+      "sample_indices": [
+        3,
+        23,
+        1
+      ],
+      "sample_claims": [
+        "| `bartal2023multidiffusion` | Bar-Tal et al. (ICML 2023) | [arXiv:2302.08113](https://arxiv.org/abs/2302.08113) | `abstract`, secondary cite | **UNVERIFIED** (Abstract) | MultiDiffusion: hòa trộn các đường diffusion trong latent space cho ảnh panorama; ý niệm đồng bộ latent cho cửa sổ lân cận. | K7 |",
+        "| `liu2022voicefixer` | Liu et al. (Interspeech 2022) | [arXiv:2109.13731](https://arxiv.org/abs/2109.13731) | `code` (`aae2253`: `base.py`) | **VERIFIED** | VoiceFixer: Phục hồi tiếng nói; cắt căn khung và chuẩn hóa peak-scale trước khi nối tuần tự bằng `torch.cat`. | K7 |",
+        "| `melechovsky2026sonicmaster` | Melechovsky et al. (ICML 2026) | [arXiv:2508.03448](https://arxiv.org/abs/2508.03448) | `code` (`ab32b2d`), `abstract` | **VERIFIED** | Unified Flow Matching transformer phục hồi âm nhạc; code inference có vòng lặp SkipChunk và decode shortfall $2.040$ mẫu. | K1, K3, K5, K7 |"
+      ],
+      "status": "VERIFIED_CLAIMS_ONLY",
+      "discarded_nonclaim_sampling": {
+        "indices": [
+          6,
+          45,
+          2
+        ],
+        "claims": [
+          "2. **Xử lý biên trong mô hình sinh (Boundary Handling & Seams)**: Các phương pháp ghép nối bao gồm: neo biên không pad (Apollo: Li & Luo, ICASSP 2025), chuẩn hóa OLA chia trọng số `sum_weight` (Demucs: Défossez et al., 2021), bù trễ thời gian bằng tương quan chéo (Resemble Enhance, 2023), hoặc nối tiếp chuỗi token rời rạc (MusicGen: Copet et al., 2024). Trong miền ảnh, MultiDiffusion (Bar-Tal et al., 2023) và SyncDiffusion (Kim et al., 2023) đưa ra ý niệm đồng bộ hóa không gian latent cho các cửa sổ chồng lấn.",
+          "- **Đính chính về Bộ giải Euler:**",
+          "*Scope: 27 academic sources reviewed across 5 core research axes.*  "
+        ],
+        "reason": "Parser fallback included section headings; use all27 explicit bibliography rows before verification"
+      },
+      "checks": [
+        {
+          "claim": 3,
+          "verdict": "PASS_LIMITED",
+          "evidence": "PMLR v202/bar-tal23a abstract; image diffusion processes with shared constraints, ICML2023; no audio guarantee"
+        },
+        {
+          "claim": 23,
+          "verdict": "PASS_CODE",
+          "evidence": "VoiceFixer/base.py:117-138 at aae2253; peak-scale conditional on >1, trim then concatenation; publication metadata not independently checked"
+        },
+        {
+          "claim": 1,
+          "verdict": "PASS_LIMITED",
+          "evidence": "arXiv2508.03448v5 abstract/journal reference ICML2026; infer_single.py:113-124 and verified K1+ decoded_frames1320960; shortfall is our code/trace finding, not attributed to paper"
+        },
+        {
+          "claim": "additional_axis_a",
+          "verdict": "FAIL",
+          "evidence": "Length shortfall2040 samples is not evidence of intrinsic VAE phase delay46.26ms; stitch clock displacement is separate"
+        }
+      ],
+      "contains_fail": true
+    },
+    {
+      "source": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/RELATED_WORK_CORRECTED.md",
+      "path": "docs/v26/ag_import/20261117/RELATED_WORK_CORRECTED.md",
+      "sha256": "99149ffa400fb3730e98c545ca4bc595fb1f19cca7a69dafc4cf28f4ac356f1f",
+      "bytes": 10174,
+      "claim_count": 40,
+      "sample_indices": [
+        8,
+        30,
+        12
+      ],
+      "sample_claims": [
+        "Audio Chunking Mechanisms, Boundary Artifacts, and Latent Continuity\n\nGenerating and restoring audio signals through chunked processing requires careful management of temporal boundaries \\cite{copet2024musicgen, defossez2021demucs}.",
+        "Standardized perceptual metrics like PEAQ (ITU-R BS.1387-1) model psychoacoustic masking to predict Objective Difference Grades, while MUSHRA (ITU-R BS.1534-3) establishes strict double-blind listening test methodologies anchored by hidden references and low-pass anchors \\cite{itur1387peaq, itur1534mushra}.",
+        "High-fidelity latent autoencoders such as AutoencoderOobleck downsample 44.1 kHz stereo audio by a factor of 2,048, which introduces frame-quantization constraints at temporal boundaries when audio lengths do not divide evenly \\cite{evans2024stableaudio}."
+      ],
+      "status": "VERIFIED_CLAIMS_ONLY",
+      "checks": [
+        {
+          "claim": 8,
+          "verdict": "PASS_LIMITED",
+          "evidence": "AudioCraft genmodel.py:243-266 and Demucs apply.py:257-301 explicitly handle segment/token boundaries; conceptual context, no general artifact-free guarantee"
+        },
+        {
+          "claim": 30,
+          "verdict": "PASS",
+          "evidence": "ITU-R BS.1387-1 Annex1 section3.5 and section5/Annex2 section3; MUSHRA BS.1534-3 sections5.1,5.3; standards are literature only"
+        },
+        {
+          "claim": 12,
+          "verdict": "PASS_IMPLEMENTATION_LIMIT",
+          "evidence": "Stable Audio Open abstract44.1kHz stereo; pinned stable_audio_2_0_vae.json:4,5,13,24,34; K1+ trace validates this pipeline; downsampling ratio alone does not prove universal output lengths"
+        }
+      ],
+      "contains_fail": false
+    },
+    {
+      "source": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/AG_LEARNING_NOTES_r2.md",
+      "path": "docs/v26/ag_import/20261117/AG_LEARNING_NOTES_r2_AGR09.md",
+      "sha256": "2343602adfa6c981d74cbd4d5cf7667a18c8b7fbf60b8c6a6e1dc1bc0d132a43",
+      "bytes": 11987,
+      "claim_count": 6,
+      "sample_indices": [
+        1,
+        6,
+        3
+      ],
+      "sample_claims": [
+        "### Q1: Why does a 30s clip get two chunks?\n- **File & Lines:** `U/infer_single.py:110–125` (also `U/inference_fullsong.py:173–188`).\n- **Exact Verbatim Code (`nl -ba`):**\n```python\n   110\t    overlap = args.overlap_duration * fs\n   111\t    if overlap <= 0 or overlap >= chunk_size:\n   112\t        raise ValueError(\"overlap_duration must be >0 and smaller than chunk_duration.\")\n   113\t    stride = chunk_size - overlap\n   114\t\n   115\t    chunks = []\n   116\t    start = 0\n   117\t    T = audio.shape[1]\n   118\t    while start < T:\n   119\t        end = min(start + chunk_size, T)\n   120\t        ch = audio[:, start:end]\n   121\t        if ch.shape[1] < chunk_size:\n   122\t            ch = torch.nn.functional.pad(ch, (0, chunk_size - ch.shape[1]))\n   123\t        chunks.append(ch)\n   124\t        start += stride\n```\n- **Mechanism:** For a 30s audio at $f_s = 44,100$ Hz, $T = 1,323,000$ samples. With `chunk_size = 1,323,000` (30s) and `overlap = 441,000` (10s), `stride = 882,000` (20s).\n  - Iteration 1: `start = 0 < 1,323,000`. `ch = audio[:, 0:1,323,000]`. Full chunk appended. `start` advances to $0 + 882,000 = 882,000$.\n  - Iteration 2: `start = 882,000 < 1,323,000` is **True**. `ch = audio[:, 882,000:1,323,000]` has 441,000 samples (10s). It is zero-padded with 882,000 zeros (20s) up to `chunk_size`.\n  - Iteration 3: `start` becomes $882,000 + 882,000 = 1,764,000 \\ge 1,323,000$, terminating the loop.\n  - Result: Exactly 2 chunks generated instead of 1.\n\n---\n\n",
+        "### Q6: Which inference line comments out the random latent?\n- **File & Lines:** `U/official_model.py:452–453`.\n- **Exact Verbatim Code (`nl -ba`):**\n```python\n   452\t        # latents = torch.randn(num_samples_per_prompt, self.audio_seq_len, 64)\n   453\t        # weight_dtype = latents.dtype\n```\n- **Mechanism:** In `official_model.py:356`, `latents` is the formal parameter passed into `inference_flow` (representing `chunk_latent` in `infer_single.py:141` or `deg_audio_latent` in `inference_ptload_batch.py:280`). Lines 452–453 comment out Gaussian noise latent initialization (`# latents = torch.randn(...)`). Consequently, the flow trajectory starts directly from the caller's input latent (transferred to device at line 467: `latents = latents.to(device)`). Under deterministic ODE solvers (Euler) and VAE `mode()`, inference across random seeds produces identical output (zero seed variance).\n\n---\n\n## 5. Summary of Citation Revisions (AGR-05 Compliance)\n\n| Item | Previous Citation (`AG_LEARNING_NOTES.md`) | Verified Citation (`AG_LEARNING_NOTES_r2.md`) | Correction Applied |\n|---|---|---|---|\n| Q1 | `infer_single.py:112–125` | `U/infer_single.py:110–125` | Includes full stride and while condition definition |\n| Q2 | `infer_single.py:134,163` | `U/infer_single.py:163` + config trace | Added `stable_audio_2_0_vae.json` strides `[2,4,4,8,8]` downsampling ratio 2048 & `tangoflux_config.yaml:29–30` |\n| Q3 | `official_model.py:422–427` vs `524–531` | `U/official_model.py:421–426` vs `524–531` | Fixed line offset (lines 421–426) |\n| Q4 | `inference_ptload_batch.py:277–292` | `U/inference_ptload_batch.py:277–293` | Verified exact line bounds (277 empty text, 284 steps, 292 solver) |\n| Q5 | `infer_single.py:165–168` | `U/infer_single.py:163–171` vs `fullsong:255–261` | Clarified line 165 clamp, line 169 slice, line 170 encode |\n| Q6 | `official_model.py:452–453` | `U/official_model.py:452–453` | Verified exact line numbers |\n",
+        "### Q3: What does the pooled audio branch receive in training vs inference?\n- **File & Lines:**\n  - Inference: `U/official_model.py:421–426`.\n  - Training: `U/official_model.py:524–531`.\n- **Exact Verbatim Code (`nl -ba`):**\nInference (`U/official_model.py:421–426`):\n```python\n   421\t        if audiocond_latents==None:\n   422\t            pooled_projection_audio=torch.zeros_like(pooled_projection_text)\n   423\t        else:\n   424\t            pooled_projection_audio = self.audio_cond(audiocond_latents[:,:audio_seq_length // 3,:].transpose(1,2)) # audio part of pooling, input [B,64,T]\n   425\t            if classifier_free_guidance: #CFG stack zeros with condition\n   426\t                pooled_projection_audio=torch.cat([torch.zeros_like(pooled_projection_audio),pooled_projection_audio],dim=0) #CFG\n```\nTraining (`U/official_model.py:524–531`):\n```python\n   524\t        audio_cond_input=latents[:,:audio_seq_length // 3,:]\n   525\t\n   526\t        pooled_projection_audio = self.audio_cond(audio_cond_input.transpose(1,2)) # audio part of pooling, input [B,64,T]\n   527\t\n   528\t\n   529\t        if self.training: #75% to drop the audio condition - we want the model to work with text primarily so it can get the first prediction very accurate\n   530\t            mask = (torch.rand(pooled_projection_audio.size(0), device=pooled_projection_audio.device) > 0.75).float().unsqueeze(1)\n   531\t            pooled_projection_audio = pooled_projection_audio * mask\n```\n- **Discrepancy:**\n  - Training feeds `latents` (the ground-truth **clean** target latent), taking the first third ($645 // 3 = 215$ frames, ~10s). With probability 0.75, it drops it to zero (only 25% kept).\n  - Inference chunk 1 passes `audiocond_latents=None`, generating all zeros.\n  - Inference chunk 2+ passes `prev_cond`, which is the **tail** (last 10s) of previous decoded output, re-encoded.\n\n---\n\n"
+      ],
+      "status": "VERIFIED_CLAIMS_ONLY",
+      "checks": [
+        {
+          "claim": "Q1",
+          "verdict": "PASS",
+          "evidence": "infer_single.py:107-124 with default30s/10s; starts0/882000 verified K1+ trace"
+        },
+        {
+          "claim": "Q6",
+          "verdict": "FAIL_CITATION",
+          "evidence": "official_model.py:356,452-453,467 and ptload:280 are correct, but infer_single.py:141 is torch.Generator; caller z_in is145/148, not chunk_latent at141; seed claims limited to inherited deterministic evidence"
+        },
+        {
+          "claim": "Q3",
+          "verdict": "PASS",
+          "evidence": "official_model.py:421-426,524-531; first-chunk None at infer_single.py:140,150 and carry169-170"
+        }
+      ],
+      "contains_fail": true
+    }
+  ],
+  "verified_utc": "2026-11-17T07:43:45.145863+00:00",
+  "full_papers_read_claimed": 0,
+  "web_sources": [
+    {
+      "url": "https://proceedings.mlr.press/v202/bar-tal23a.html",
+      "opened": "abstract and venue"
+    },
+    {
+      "url": "https://arxiv.org/abs/2508.03448v5",
+      "opened": "abstract and journal reference"
+    },
+    {
+      "url": "https://arxiv.org/abs/2407.14358v2",
+      "opened": "abstract"
+    },
+    {
+      "url": "https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1387-1-200111-S!!PDF-E.pdf",
+      "opened": "Annex1 section3.5/section5; Annex2 section3, targeted passages only"
+    },
+    {
+      "url": "https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1534-3-201510-I!!PDF-E.pdf",
+      "opened": "sections5.1/5.3"
+    }
+  ],
+  "local_evidence": [
+    {
+      "path": "outputs/v25/provenance/upstream/infer_single.py",
+      "sha256": "3640281917e2dfe5f0aa29a03881a34600b0fc6506964eff5c57e30904abc55d"
+    },
+    {
+      "path": "outputs/v25/provenance/upstream/official_model.py",
+      "sha256": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde"
+    },
+    {
+      "path": "outputs/v25/provenance/upstream/inference_ptload_batch.py",
+      "sha256": "2483ca271c5d962709e7b0860bff7c38089212fcd0397b134d74fa0a4a00f6bf"
+    },
+    {
+      "path": "outputs/v26/provenance/ag_sources/VoiceFixer/voicefixer/base.py",
+      "sha256": "2925cd4a6788859b34ef669c0aa820981e02a4959b6b060f207a381346094074"
+    },
+    {
+      "path": "outputs/v26/provenance/ag_sources/audiocraft/audiocraft/models/genmodel.py",
+      "sha256": "eeeee7c8c32f4bd6577b049e351c4c7feee769a9a2038f102baf03b20400d839"
+    },
+    {
+      "path": "outputs/v26/provenance/ag_sources/demucs/demucs/apply.py",
+      "sha256": "b626af3b659a91aaa8386550690e0795c314e90ff64dee7a73deeaaee1275840"
+    },
+    {
+      "path": "outputs/v26/provenance/ag_sources/StableAudio/stable_audio_tools/configs/model_configs/autoencoders/stable_audio_2_0_vae.json",
+      "sha256": "c849f28e405907006d7625558c06d2dc8791fcb7d3b28d689c57bf1e8f6a37a0"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-inference-pilot-r1/collected/k1plus-inference/result.json",
+      "sha256": "2487338dac5119b6aa22fc4f2116ad9a353b6b41238a145949852cc240a071ae"
+    }
+  ]
+}

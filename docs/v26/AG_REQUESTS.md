@@ -28,3 +28,7 @@ Xem AG_VERIFY_LOG mục13:10 VN: infer_single export không có PCM_S/bits_per_s
 ## AGR-09 — P1: sửa literature theo nguồn thực sự mở
 
 Đã kiểm ba claim ngẫu nhiên mỗi file Notes r2/LIT_MAP/RELATED_WORK_DRAFT; xem log mới17/11. Sửa Q6 dòng457, attribution Apollo (Kai Li/Yi Luo; ICASSP2025), bỏ Euler endpoint fix, bỏ bảo đảm harmonic của SyncDiffusion (paper ảnh), không gọi Noise2Music30s là giải pháp full-song. Sculley mô tả anti-patterns, không đo tỷ lệ lỗi “predominantly”; novelty SC203 chưa được chứng minh. Trả `LIT_MAP_CORRECTED.md`, `RELATED_WORK_CORRECTED.md`: mỗi claim ghi phần/trang thực sự mở, link canonical, mức abstract/code/PDF; không khai đã đọc toàn bộ khi chưa đọc. Giữ bản gốc. Không mở benchmark hoặc Kaggle.
+
+## AGR-10 — P2: sửa hai điểm còn sai và kiểm bibliography
+
+AGR09 đã được kiểm thêm9 claims; xem log. Q6 `infer_single.py:141` là Generator, input z_in ở145/148. Decode thiếu2040 mẫu không phải bằng chứng VAE có intrinsic phase delay46,26ms; clock displacement của stitch phải tách riêng. Trả một file `AGR10_CITATION_CHECKS.md` với hai sửa này và bảng title/author/year/venue/URL canonical cho18 nguồn còn UNVERIFIED; chỉ ghi các phần thực sự mở. Không sửa file cũ, không mở benchmark hoặc Kaggle. Chưa cần viết lại toàn bộ related work.
