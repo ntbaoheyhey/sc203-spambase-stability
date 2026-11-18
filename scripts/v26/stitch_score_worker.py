@@ -39,7 +39,12 @@ def main(spec):
     pq_source=inspect.getsource(pq_module);assert md.version('audiobox-aesthetics')=='0.0.4'
     (out/'audiobox-infer-source.txt').write_text(pq_source)
     (out/'runtime.json').write_text(json.dumps(dict(binding=evaluator.binding,pq_version=md.version('audiobox-aesthetics'),pq_source_sha256=sha(out/'audiobox-infer-source.txt'),device='cpu',dtype='float32',source_hashes=spec['source_hashes']),indent=2)+'\n')
+    profile=spec.get('scoring_profile','position')
+    assert profile in ['position','decision']
     regions=windows(N)
+    if profile=='decision':
+        regions=[r for r in regions if r['kind'] in ['target','whole']]
+        assert len(regions)==10 and sum(r['kind']=='target' for r in regions)==9
     (out/'windows.json').write_text(json.dumps(regions,indent=2)+'\n')
     index={}
     for pin in [p for row in spec['entries'] for p in row['arms'].values()]:
@@ -66,15 +71,16 @@ def main(spec):
                 if aligned and limits is None:
                     write_line(out/'missing.jsonl',dict(source_id=sid,arm=arm,aligned=True,reason='one_or_more_undefined_global_lags'));continue
                 lag=lags[arm] if aligned else 0;lim=limits if aligned else (0,N)
-                # Preserve the reference clock when folding errors modulo the VAE hop.
-                aa,bb,ss=crop(waves[arm],clean,dict(start=0,stop=N),lag,lim)
-                clock=np.arange(ss['reference_start'],ss['reference_stop'])
-                mask=((clock<29*SR)|(clock>=31*SR))&((clock<59*SR)|(clock>=61*SR))
-                phase=clock[mask]%2048
-                count=np.bincount(phase,minlength=2048)
-                mse=np.mean((aa[mask]-bb[mask])**2,axis=1)
-                profile=np.bincount(phase,weights=mse,minlength=2048)/count
-                write_line(out/'phase'/f'{sid}-{arm}.jsonl',dict(source_id=sid,arm=arm,aligned=aligned,support=ss,phase_mse=profile.tolist(),phase_counts=count.tolist(),period_samples=2048,excluded_splices_s=[[29,31],[59,61]]))
+                if profile=='position':
+                    # Preserve the reference clock when folding errors modulo the VAE hop.
+                    aa,bb,ss=crop(waves[arm],clean,dict(start=0,stop=N),lag,lim)
+                    clock=np.arange(ss['reference_start'],ss['reference_stop'])
+                    mask=((clock<29*SR)|(clock>=31*SR))&((clock<59*SR)|(clock>=61*SR))
+                    phase=clock[mask]%2048
+                    count=np.bincount(phase,minlength=2048)
+                    mse=np.mean((aa[mask]-bb[mask])**2,axis=1)
+                    phase_profile=np.bincount(phase,weights=mse,minlength=2048)/count
+                    write_line(out/'phase'/f'{sid}-{arm}.jsonl',dict(source_id=sid,arm=arm,aligned=aligned,support=ss,phase_mse=phase_profile.tolist(),phase_counts=count.tolist(),period_samples=2048,excluded_splices_s=[[29,31],[59,61]]))
                 for region in regions:
                     a,b,support=crop(waves[arm],clean,region,lag,lim)
                     identity=dict(source_id=sid,item_id=item['item_id'],domain=item['domain'],group=item['group'],input_group=item['input_group'],arm=arm,aligned=aligned,**region,support=support,support_id=support_id)
@@ -106,7 +112,8 @@ def main(spec):
                             else:
                                 values['pq']=pq_score(a)
                                 if n>=3*SR:values['visqol']=vis(a,b,SR)
-                                embed=evaluator.clap(a)
+                                if profile=='position':embed=evaluator.clap(a)
+                                else:values['metric_status']['clap']='NOT_RUN_DECISION_PROFILE_TARGET'
                         for k,v in values.items():
                             if isinstance(v,float):assert np.isfinite(v),k
                         cache[key]=(values,embed)
@@ -129,6 +136,7 @@ def main(spec):
         w=csv.DictWriter(f,fieldnames=FIELDS);w.writeheader();w.writerows(registry)
     pins=[dict(path=str(p.relative_to(out)),sha256=sha(p),bytes=p.stat().st_size) for p in sorted(out.rglob('*')) if p.is_file()]
     result=dict(status='COMPLETE_K7_PAIRED_SCORE_PART',part=spec['part'],source_ids=completed,n_sources=len(completed),counts=all_counts,cohort_sha256=spec['cohort_sha256'],evaluator_binding=evaluator.binding,wall_s=time.perf_counter()-started,gpu_h=0,official_split='train',fresh_test_accessed=False,new_inference_calls=0,item=spec['item'],arms=list(ARMS),files=pins,source_bootstrap='separate aggregate after16/16 collected',limitations=['Pilot only; no scale WIN verdict','Native1s PQ/CLAP exploratory; block PQ/ViSQOL/CLAP NA','Aligned uses intersection across all arms; raw retained'])
-    result.update(support_id=support_id,support_frames=N,natural_contiguous_90s=False,whole_embedding='mean of 3 pinned 30s segment vectors; no renormalization',excluded_mechanism_splices_s=[[29,31],[59,61]])
+    result.update(support_id=support_id,support_frames=N,natural_contiguous_90s=False,whole_embedding='mean of 3 pinned 30s segment vectors; no renormalization',excluded_mechanism_splices_s=[[29,31],[59,61]],scoring_profile=profile,
+        exploratory_position_status='NOT_RUN_DECISION_PROFILE' if profile=='decision' else 'COMPUTED')
     (out/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k not in ['files','counts']}),flush=True)

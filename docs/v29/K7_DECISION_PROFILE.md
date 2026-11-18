@@ -1,0 +1,9 @@
+# K7 — chỉ chấm vùng quyết định trước scorer đầu tiên
+
+Quyết định 2026-11-18T07:16:47.510331+00:00, khi inference pilot đang RUNNING và chưa có package/scorer/metric K7. K1+ scale WIN và long-proxy đã hoàn tất; điều kiện mở K7 của v28b đã thỏa. Tiếp nguyên tắc v28a bỏ microscope K4 khỏi các scorer phục vụ quyết định để tránh lặp nút cổ chai CPU.
+
+K7 khác K1+/K2: primary là chín cửa sổ blend đã prereg, không head/tail. Profile decision giữ đúng chín targets và whole, raw/aligned, mọi metric scalar hiện có trên các vùng đó; whole CLAP giữ mean ba vectors30s như contract. Bỏ native1s/context10s/block2048, phase profile và embedding CLAP từng target vì chúng không vào selection, confirmation hoặc NI/FAD whole. Không bỏ target nào hoặc đổi support/alignment/crop/PQ/ViSQOL/whole embedding; không đổi arms/cohort/order, estimator, 10000 draws/seed20261117, primary reduction hoặc scientific gates.
+
+Chưa tồn tại score K7 legacy để trộn hoặc chấm lại. Tất cả pilot và scale sau này dùng cùng profile. Không thêm parity/comparator/fixture. Fixture contracts đã PASS vẫn bất biến và các job thật chạy lại đúng tests đi kèm như worker cũ; chỉ kiểm AST/source metadata trên Mac. Adapter và inference đã submit không sửa. Aggregate bỏ heatmap khi không có vùng exploratory; giữ đầy đủ source coverage, primary và whole/FAD/runtime code. Phase-summary rỗng phải ghi rõ NOT_RUN_DECISION_PROFILE, không gọi là không có effect.
+
+Đây là sửa triển khai trước outcome, không nới gate. Source receipt ghim worker/aggregate cũ và mới; các hàm whole_values, add_target_mean, stitch_decision, index_rows, delta_summary, summary_scope và các statistical contracts phải byte-identical. Nếu thiếu một target bắt buộc hoặc một nguồn thì vẫn INCONCLUSIVE; không suy giá trị NA từ các vùng đã bỏ. Route cùng owner tietietie, không embedding transport. Chưa có claim runtime mới; sau scorer thật mới đo wall.

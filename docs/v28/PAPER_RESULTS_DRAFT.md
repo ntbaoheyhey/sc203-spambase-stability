@@ -38,7 +38,7 @@ Trên fixture một nguồn pilot, decision profile tái lập profile cũ tới
 
 Các scorer đã gửi giữ nguyên. Aggregate chỉ dùng vùng chung, source weights và paired source bootstrap không đổi; registry ghi profile từng source/run. Một nguồn parity không chứng minh bound toàn cohort hoặc bound cho FAD phi tuyến; CI không bao gồm systematic scorer-version error. [Ghi chú phương pháp](NUMERICAL_REPRODUCIBILITY.md).
 
-K1+ WIN đã xác nhận; K3 cần đủ full16, K5 WIN nhỏ, K2 mở scale theo arm đã chọn. Hồ sơ chưa đủ cho A*/A hoặc Q1/Q2: còn thiếu contribution vượt một implementation, generality và diễn giải effect có ý nghĩa. V0 được giữ như diagnostic âm; không ghép thành phương pháp có lợi hoặc suy robotic quality.
+K1+ WIN đã xác nhận; K3 pilot mở scale với Z646, K5 WIN nhỏ, K2 mở scale theo arm đã chọn. Hồ sơ chưa đủ cho A*/A hoặc Q1/Q2: còn thiếu contribution vượt một implementation, generality và diễn giải effect có ý nghĩa. V0 được giữ như diagnostic âm; không ghép thành phương pháp có lợi hoặc suy robotic quality.
 
 ## K5: gain xác nhận nhỏ với đánh đổi FAD
 
@@ -58,6 +58,12 @@ Selection r2 đã COMPLETE, kiểm một output selection và 93 screen metadata
 
 Những native-resum maxima vượt gate là kết quả TRAIN dưới screen đã khóa, không chứng minh separator sai hơn VAE hoặc transformer trên test. Resum residual không bound true-stem error, empirical calibration không loại shared model bias. Không có số ViSQOL/PQ/SI-SDR/features, raw/aligned hoặc subgroup trên test để diễn giải; bootstrap localisation chưa chạy. Đề xuất xử lý vocal riêng qua codec hay stem-aware restoration chỉ là phương án cho nghiên cứu TRAIN/fresh sau này, chưa được chọn từ bằng chứng hiện tại. V0 vẫn KILL.
 
-## K3/K7: tiến độ thực thi, chưa là kết quả chất lượng
+## K3: zero padding qua point gate, common diagnostics chưa đủ
 
-K3 đủ full16 từ bốn scorer r2 đã kiểm; aggregate primary full/last3 PREPARED. Common p0 bất biến, pooled common chưa aggregate; không recompute/transport hoặc subset verdict. K7 khóa64 nguồn/192 variants, stage r2 khớp16 C whole-file hashes sau timestamp-only repair và48 X bindings. Inference pilot16/sáu arms đang chạy, chưa score/verdict. [Snapshot hiện hành](../../outputs/v29/provenance/track_progress_20261118T0712Z.json).
+K3 aggregate full16 COMPLETE,30 output hashes PASS. Selection8 chọn Z646; confirm8 raw last3 ΔViSQOL +0,009372751 [+0,001716758; +0,018520259], ΔPQ -0,037626684 [-0,095030785; +0,017978919]. **INCONCLUSIVE_PILOT / SCALE_TO_64**: chỉ B645/Z646 cho48 nguồn còn lại, xác nhận56 loại selection8. Common p0 bất biến, pooled common INCOMPLETE; không recompute/transport. [Verdict và receipt](../v29/K3_PILOT_VERDICT.md).
+
+All16 raw last3 và aligned chỉ mô tả; aligned ViSQOL có10/16 nguồn vì6 last3 crop dưới3s giữ NA. Không pad hoặc chấm lại. FAD pilot chỉ point, không thay CI scale.
+
+## K7: chưa có score
+
+K7 khóa64 nguồn/192 variants, stage r2 khớp16 C whole-file hashes và48 X bindings. Pilot16/sáu arms inference RUNNING trên tietietie. Decision profile giữ chín targets/whole raw/aligned và whole CLAP; không thêm comparator hoặc đổi gates. [Profile và source bindings](../v29/K7_DECISION_PROFILE.md).

@@ -161,3 +161,12 @@ Dùng route K5 đã COMPLETE cho K2 trên aajayagh, đổi bindings item/common-
 ### 2026-11-18T06:54:58.365561+00:00 — K7 stage r1 lỗi container hash, remedy metadata có giới hạn
 
 16 FLAC hashes/header/size trùng nhưng WAV hashes khác; libsndfile ghi timestamp hiện tại vào PEAK. R2 chỉ khôi phục bốn byte timestamp trên copy, phải đạt chính whole-file SHA đã khóa, mọi byte khác bất biến. Chưa chứng minh hypothesis trên output tại thời điểm quyết định. Giữ r1 ERROR, không waveform/scorer comparator hoặc nới gate; `docs/v29/K7_STAGE_REMEDY.md`.
+
+
+### 2026-11-18T07:16:47.510331+00:00 — K7 decision profile trước scorer đầu tiên
+
+Giữ chín blend targets và whole raw/aligned, whole CLAP theo contract, bỏ microscope K4 và target embeddings không vào gate; chưa có score K7. Không numerical parity/fixture mới, không đổi scientific contracts. Source bindings/AST kiểm cục bộ; audio/metric vẫn Kaggle. Chi tiết `docs/v29/K7_DECISION_PROFILE.md`.
+
+
+## 2026-11-18 — K7 collection/mount trước scoring và K3 scale
+K3 full pilot đã kiểm theo receipt k3_pilot_verdict_verified.json; point gate SCALE_TO_64 chọn Z646, chỉ B645/Z646 trên48 đã khóa. Common diagnostics còn INCOMPLETE, không recompute/transport. K7 dùng audit schema riêng để kiểm chín targets/whole, source/output/registry hashes và NA theo contract; không chạy metric/comparator mới. Tietietie đã đọc được metric dataset và ViSQOL private hiện có; aggregate dùng wheels private cùng owner sẵn có, không tạo transport hay đổi sharing. Lần gọi dataset API cũ AttributeError không là access failure/launch attempt; SDK readback sau đó PASS.

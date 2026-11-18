@@ -20,7 +20,7 @@ Theo chỉ thị mentor ngày 18/11, ưu tiên số 1 là định vị lỗi voc
 
 **Đã kiểm:** pipeline chính thức tiếp tục chia chunk khi chunk đầu đã phủ đủ clip 30 s. Chunk thứ hai chỉ có 10 s dữ liệu thật và 20 s zero padding. Trong phép thử TRAIN 12 nguồn trước đây, chênh lệch official loop trừ single pass ở vùng đuôi là PQ−0,2931, CI95[−0,4689;−0,1402], và ViSQOL−0,1660, CI95[−0,2269;−0,1127]. Đây là kết quả kế thừa, không phải replication v26 và không phải cải thiện mới trên baseline nghiên cứu vốn đã dùng single pass. [Bằng chứng K1](../v25/K1_SKIPCHUNK.md).
 
-**Đã kiểm mới:** K1+ WIN trên đủ 64 nguồn, cả quality ở đuôi và runtime; K5 R10 WIN nhỏ trên confirmation 56 với FAD tăng trong NI. K2 pilot chọn peak, SCALE_TO_64; K3 đủ full16, chuẩn bị aggregate. K6 oracle và V0 KILL trong phạm vi đã thử; không mở input/self-ref hoặc V1. K4 và long-proxy giữ phạm vi khám phá, không suy natural full-song.
+**Đã kiểm mới:** K1+ WIN trên đủ 64 nguồn, cả quality ở đuôi và runtime; K5 R10 WIN nhỏ trên confirmation 56 với FAD tăng trong NI. K2 pilot chọn peak, SCALE_TO_64; K3 pilot chọn Z646, SCALE_TO_64. K6 oracle và V0 KILL trong phạm vi đã thử; không mở input/self-ref hoặc V1. K4 và long-proxy giữ phạm vi khám phá, không suy natural full-song.
 
 # 2. SkipChunk ở quy mô lớn và long-form
 
@@ -41,7 +41,7 @@ Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s.
 | Microscope vị trí | Lỗi tập trung ở biên clip hoặc chu kỳ2048 samples? | Archived TRAIN 16 aggregate COMPLETE; INCONCLUSIVE khám phá; heatmaps và CI đã có |
 | SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | WIN trên64, cả hai tail metrics và năm whole NI gates PASS; runtime giảm. Proxy vẫn không chứng minh full-song tự nhiên |
 | Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle KILL trên confirm 8 ở cả guidance; không mở input/self-ref; aggregate đã thu/hash PASS |
-| Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | K2 pilot chọn peak, SCALE_TO_64; K3 đủ full16, aggregate chuẩn bị; common pooled chưa đủ; identity/shape giữ nguyên |
+| Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | K2 pilot chọn peak, SCALE_TO_64; K3 pilot chọn Z646, SCALE_TO_64; common pooled INCOMPLETE |
 | Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 R10 WIN nhỏ trên confirm 56; FAD tăng trong NI, runtime tăng. K7 cohort64 khóa, stage r2 hash PASS; inference pilot đang chạy |
 
 K6 confirm 8, oracle_g1−zero_g1 raw whole: ΔViSQOL +0,004671 [−0,001977; +0,012879], ΔPQ −0,003978 [−0,012743; +0,002190]. Oracle_g2 cũng dưới ngưỡng headroom; **KILL**, không chạy input/self-ref. Runtime oracle_g1 tăng +0,5930 s/source [+0,5568; +0,6243]. Clean first10s encoded riêng là điều kiện tham chiếu cụ thể đã thử, chưa chứng minh là upper bound của mọi reference conditioning. [Verdict K6](../v28/K6_PILOT_VERDICT.md).
@@ -98,6 +98,6 @@ Controls cho thấy codec trên clean làm giảm reconstruction/proxy và nativ
 
 # Phụ lục B. Phần còn thiếu trước kết luận nghiên cứu
 
-K1+ aggregate COMPLETE/WIN. K2 inference64 đủ, 12 scorer scale đã commit; confirmation56 chưa có verdict. K3 full16 đã kiểm cả bốn r2, aggregate chuẩn bị cùng owner; ViSQOL last3 dưới 3 s giữ NA theo contract. Common p0 không recompute; pooled common vẫn INCOMPLETE_COMMON_AGGREGATION. [Độ phủ và receipts hiện hành](../../outputs/v29/provenance/track_progress_20261118T0712Z.json).
+K1+ aggregate COMPLETE/WIN. K2 inference64 đủ, 12 scorer scale đã commit, bốn p0 đã kiểm; confirmation56 chưa có verdict. K3 pilot chọn Z646, SCALE_TO_64; confirm8 last3 ΔViSQOL +0,009373 [0,001717;0,018520], ΔPQ −0,037627 [−0,095031;0,017979]. ViSQOL dưới3s giữ NA. Common p0 không recompute; pooled common vẫn INCOMPLETE_COMMON_AGGREGATION. [Độ phủ và receipts hiện hành](../../outputs/v29/provenance/track_progress_20261118T0732Z.json).
 
 K5 scale WIN nhỏ đã báo đầy đủ superiority/NI, FAD trade-off và runtime. Generality chỉ được thực thi sau kiểm cùng defect pattern/chi phí rẻ trên model mở khác; chưa có replication đó. K7 khóa cohort64/192 variants; stage r2 tái tạo đúng16 C hashes và48 X bindings bằng timestamp-only remedy. Inference pilot16/sáu arms đang chạy trên tietietie; chưa score/verdict. [Receipt](../../outputs/v29/provenance/k7_stage_r2_verified.json). v29 đóng vòng này với TRAIN_SELECTION_INSUFFICIENT, test 60 bất biến và chưa thực thi; không có contrasts để quy lỗi codec hay restoration path. K6/V0, K4/long-proxy, Phase A/M1/M2 đã đóng theo phạm vi báo cáo. Hồ sơ chưa đủ để cam kết venue A*/A hoặc Q1/Q2; bản R2 không là dấu hoàn thành toàn bộ nghiên cứu.

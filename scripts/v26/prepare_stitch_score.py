@@ -65,6 +65,19 @@ def main():
     paths={n:'scripts/v26/'+n for n in ['stitch_score_worker.py','stitch_contract.py','pilot_contract.py','k4_contract.py']}
     paths.update({'test_stitch_score.py':'tests/v26/test_stitch_score.py','segments.py':'src/v25/toolkit/segments.py','align.py':'src/v25/toolkit/align.py'})
     files.update({n:Path(p).read_text() for n,p in paths.items()})
+    profile_receipt=Path('outputs/v29/provenance/k7_decision_source_bindings.json')
+    profile_binding=json.loads(profile_receipt.read_text())
+    assert profile_binding['scientific_contracts_unchanged'] and profile_binding['metric_outputs_compared'] is False
+    assert hashlib.sha256(files['stitch_score_worker.py'].encode()).hexdigest()==profile_binding['current']['stitch_score_worker.py']
+    inputs.extend([profile_receipt,Path('docs/v29/K7_DECISION_PROFILE.md')])
+    if owner=='tietietie':
+        access_path=Path('outputs/v29/provenance/k7_metric_mount_readback.json')
+        access=json.loads(access_path.read_text())
+        assert access['account']==owner and access['read_only'] and not access['sharing_changes']
+        required={'lquangnhtt/sc203-v21-pinned-metric-wheels-20261110',
+                  'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'}
+        assert required<={r['ref'] for r in access['assets'] if r['readable'] and r['private']}
+        inputs.append(access_path)
     for n,s in files.items():
         if n.endswith('.py'):ast.parse(s,filename=n)
     arms=['C','W_grid','L_grid'] if args.latent else ['C','X','O','L10','E10','L5','L15','N10']
@@ -89,7 +102,7 @@ def main():
         phase_tag=f'scale-p{args.scale_part}' if plan else 'pilot'
         job=f'{prefix}-score-{phase_tag}-p{part:02d}-r1';ref=owner+'/sc203-'+job
         spec=dict(old['spec'],job=job,account=owner,kernel_ref=ref,code_commit=commit,item='k7',phase='scale' if plan else 'pilot',
-            part=part,entries=[entry],source_ids=[sid],cohort_sha256=sha(cp),arms=arms,
+            part=part,entries=[entry],source_ids=[sid],cohort_sha256=sha(cp),arms=arms,scoring_profile='decision',
             source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})
         spec['offline_bootstrap']=dict(spec['offline_bootstrap'],account=owner)
         blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
@@ -110,7 +123,7 @@ def main():
             source_hashes=spec['source_hashes'],script_sha256=hashlib.sha256(code.encode()).hexdigest(),outputs=[],
             start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,timeout_s=43200,
             attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),result_path='stitch-score/result.json',
-            collect_roots=['stitch-score','runtime-lock.json'],source_ids=[sid],phase='scale' if plan else 'pilot')
+            collect_roots=['stitch-score','runtime-lock.json'],source_ids=[sid],phase='scale' if plan else 'pilot',scoring_profile='decision')
         packages.append((job,code,meta,m))
     assert all(not (Path('outputs/v25/jobs')/p[0]).exists() for p in packages)
     for job,code,meta,m in packages:

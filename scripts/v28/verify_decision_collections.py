@@ -103,6 +103,8 @@ def main():
     _,_,authority=accepted_parity(ruling_path='outputs/v28/provenance/decision_parity_v28b_ruling.json')
     done=[]
     for path in sorted(Path('outputs/v25/jobs').glob('v26-*-score-*/manifest.json')):
+        # K7 has its own locked nine-target/whole schema and collection audit.
+        if path.parent.name.startswith('v26-k7-'):continue
         m=read(path)
         if m.get('scoring_profile')!='decision' or m['status']!='COMPLETE' or not m.get('end_utc'):continue
         target=Path('outputs/v28/provenance/decision_collections')/(path.parent.name+'.json')

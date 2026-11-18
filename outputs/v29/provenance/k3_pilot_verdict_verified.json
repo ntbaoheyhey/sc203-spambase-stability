@@ -1,0 +1,283 @@
+{
+  "utc": "2026-11-18T07:27:02.833291+00:00",
+  "ref": "aajayagh/sc203-v26-k3-aggregate-pilot-r1",
+  "submission_commit": "119f6b4d2a996f72236b2b72547dbedf3dcd00e5",
+  "manifest_sha256": "d6ecce0932014ce99abdb29a26198485ab5eb03974d829b907f7e5afe1fdda52",
+  "result_sha256": "4e8e78a8c6b550b89075f4e8a75d4425bec20e447b7b77c3c28748d9289b734a",
+  "cohort_sha256": "8d8986a339b7ca8c28190d99fd9fbf25ec4f2e2a4f1416dc677e81246986e059",
+  "n_sources": 16,
+  "output_hashes": 30,
+  "result_file_pins": 28,
+  "full_file_pins": 26,
+  "full_score_parts": [
+    {
+      "job": "v26-k3-score-pilot-p0-r2",
+      "result_sha256": "3b5088f649397c3f3683c623634fa306bf5b68d65cb5f0ea189aa4b771fb70e3",
+      "collection_audit_sha256": "f6d91e862c850787f2f6c68c63c46eb7208914974c18efc05950ee014c353cf7"
+    },
+    {
+      "job": "v26-k3-score-pilot-p1-r2",
+      "result_sha256": "a50fa465e7ca6246365df595162347d9d3d7f34738737f4504e5042fa8dcb0bd",
+      "collection_audit_sha256": "cb78aac10cf65aa642b11e62559e0b1e69af479bf18de7be28d277d44a7bf026"
+    },
+    {
+      "job": "v26-k3-score-pilot-p2-r2",
+      "result_sha256": "23e51297e7ceafaebd8017f6b2ab3021d6600afecfb7f92d87d1a6c365b44cba",
+      "collection_audit_sha256": "e70b7ea1c4af2d762c9c84a1389a93a11293e2c685b33e560c0988492c11a1d5"
+    },
+    {
+      "job": "v26-k3-score-pilot-p3-r2",
+      "result_sha256": "8dd7cd29d9485c46f37f9edc2f272b28fbf50873e5d02150e09ff2362052800f",
+      "collection_audit_sha256": "5a2f5be67c0f390592fbba7886773913770515e1fe1dc7425340b84bbcaa4cf8"
+    }
+  ],
+  "preserved_common": {
+    "status": "COMPLETE_FRESH_PAIRED_SCORE_PART",
+    "source_ids": [
+      "2204494",
+      "1473920",
+      "1569413",
+      "1371811"
+    ],
+    "cohort_sha256": "8d8986a339b7ca8c28190d99fd9fbf25ec4f2e2a4f1416dc677e81246986e059",
+    "support_id": "common",
+    "support_frames": 1320960,
+    "path": "outputs/v25/jobs/v26-k3-score-pilot-p0-r1/collected/boundary-score/common/result.json",
+    "sha256": "9b3a89939c4c917f26bb6d6c5a002aa006524c74ec10a82b22b1867e6bfc323b",
+    "kernel_ref": "aajayagh/sc203-v26-k3-score-pilot-p0-r1",
+    "recompute": false
+  },
+  "common_diagnostics": "INCOMPLETE_COMMON_AGGREGATION",
+  "decision": {
+    "next_action": "SCALE_TO_64",
+    "verdict": "INCONCLUSIVE_PILOT",
+    "item": "k3",
+    "target": "last3",
+    "baseline": "B645",
+    "chosen_on_selection": "Z646",
+    "selection_sources": [
+      "2204494",
+      "1177388",
+      "1289215",
+      "1121592",
+      "1473920",
+      "1849173",
+      "1371820",
+      "988643"
+    ],
+    "confirmation_sources": [
+      "1569413",
+      "344576",
+      "1482823",
+      "2130887",
+      "1371811",
+      "1700410",
+      "1611941",
+      "1681533"
+    ],
+    "selection": {
+      "Z646": {
+        "visqol": {
+          "n": 8,
+          "mean": -0.007388357500000053,
+          "ci95": [
+            -0.014415308750000133,
+            -0.0005937312500000624
+          ],
+          "missing_sources": []
+        },
+        "pq": {
+          "n": 8,
+          "mean": 0.09069180488586426,
+          "ci95": [
+            -0.07774476557970046,
+            0.2508160948753356
+          ],
+          "missing_sources": []
+        }
+      },
+      "R646": {
+        "visqol": {
+          "n": 8,
+          "mean": -0.007566713750000009,
+          "ci95": [
+            -0.014716356062499972,
+            -0.0007027525000000701
+          ],
+          "missing_sources": []
+        },
+        "pq": {
+          "n": 8,
+          "mean": 0.09191000461578369,
+          "ci95": [
+            -0.06938707828521729,
+            0.24419492483139038
+          ],
+          "missing_sources": []
+        }
+      }
+    },
+    "confirmation": {
+      "Z646": {
+        "visqol": {
+          "n": 8,
+          "mean": 0.009372751250000144,
+          "ci95": [
+            0.0017167575000001656,
+            0.018520259312500113
+          ],
+          "missing_sources": []
+        },
+        "pq": {
+          "n": 8,
+          "mean": -0.037626683712005615,
+          "ci95": [
+            -0.0950307846069336,
+            0.017978918552398578
+          ],
+          "missing_sources": []
+        }
+      },
+      "R646": {
+        "visqol": {
+          "n": 8,
+          "mean": 0.008991086250000113,
+          "ci95": [
+            0.0011608737500001243,
+            0.01828082943750015
+          ],
+          "missing_sources": []
+        },
+        "pq": {
+          "n": 8,
+          "mean": -0.041629135608673096,
+          "ci95": [
+            -0.10068521350622177,
+            0.015880897641181897
+          ],
+          "missing_sources": []
+        }
+      }
+    },
+    "all16": {
+      "Z646": {
+        "visqol": {
+          "n": 16,
+          "mean": 0.0009921968750000454,
+          "ci95": [
+            -0.005744522125000011,
+            0.008052998640625088
+          ],
+          "missing_sources": []
+        },
+        "pq": {
+          "n": 16,
+          "mean": 0.02653256058692932,
+          "ci95": [
+            -0.06114060655236244,
+            0.12295867726206779
+          ],
+          "missing_sources": []
+        }
+      },
+      "R646": {
+        "visqol": {
+          "n": 16,
+          "mean": 0.000712186250000052,
+          "ci95": [
+            -0.006068419796874989,
+            0.007819746703125074
+          ],
+          "missing_sources": []
+        },
+        "pq": {
+          "n": 16,
+          "mean": 0.025140434503555298,
+          "ci95": [
+            -0.06042843535542488,
+            0.11969635635614392
+          ],
+          "missing_sources": []
+        }
+      }
+    },
+    "raw": true,
+    "confirmatory_WIN": false,
+    "decision_support": "full",
+    "scale_confirmatory_sources": "56 excluding first8 used for selection; all64 descriptive"
+  },
+  "runtime": {
+    "per_arm": {
+      "B645": {
+        "n": 16,
+        "mean": 5.31361927699999,
+        "ci95": [
+          5.199066073321857,
+          5.447587358609388
+        ]
+      },
+      "Z646": {
+        "n": 16,
+        "mean": 5.2945887490000025,
+        "ci95": [
+          5.184897355587504,
+          5.4227236012125015
+        ]
+      },
+      "R646": {
+        "n": 16,
+        "mean": 5.30663128437503,
+        "ci95": [
+          5.191022481101588,
+          5.439363279840662
+        ]
+      }
+    },
+    "contrasts": {
+      "Z646-B645": {
+        "seconds": {
+          "n": 16,
+          "mean": -0.019030527999987612,
+          "ci95": [
+            -0.03631687765470408,
+            -0.004453623295302838
+          ]
+        },
+        "relative_delta": {
+          "n": 16,
+          "mean": -0.0034751792832344378,
+          "ci95": [
+            -0.006538292590956191,
+            -0.0008271581664194755
+          ]
+        }
+      },
+      "R646-B645": {
+        "seconds": {
+          "n": 16,
+          "mean": -0.006987992624960526,
+          "ci95": [
+            -0.03327812355152968,
+            0.01594230963752059
+          ]
+        },
+        "relative_delta": {
+          "n": 16,
+          "mean": -0.0012671761492136849,
+          "ci95": [
+            -0.005907522958536375,
+            0.002865230569164921
+          ]
+        }
+      }
+    },
+    "model_load_s_by_worker": [
+      8.07755303600004,
+      8.078016515000002
+    ],
+    "worker_wall_s": 260.37339859699995,
+    "scope": "Recorded inference pipeline including reference/policy and export; model setup listed separately; first-call warmup retained"
+  },
+  "scientific_compute_local": false,
+  "primary_gate_changed": false
+}

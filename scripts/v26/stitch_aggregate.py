@@ -81,6 +81,7 @@ def main(spec):
         result = json.loads(hits[0].read_text()); base = hits[0].parent
         assert result['status'] == 'COMPLETE_K7_PAIRED_SCORE_PART'
         assert result['n_sources'] == 1 and result['support_frames'] == N
+        assert result.get('scoring_profile', 'position') == spec.get('scoring_profile', 'position')
         assert result['cohort_sha256'] == spec['cohort_sha256'] and result['arms'] == arms
         assert not seen.intersection(result['source_ids']); seen.update(result['source_ids'])
         bindings.add(result['evaluator_binding'])
@@ -150,6 +151,9 @@ def main(spec):
     dump(out/'phase-summary.json', phase)
     for kind, metrics in [('native1s', ['mel_ssim', 'pq']), ('context10s', ['pq', 'visqol']), ('block2048', ['mse', 'kl'])]:
         reglist = sorted([r for r in regions.values() if r['kind'] == kind], key=lambda r:r['start'])
+        if not reglist:
+            assert spec.get('scoring_profile') == 'decision'
+            continue
         fig, axes = plt.subplots(2, len(metrics), figsize=(13, 6), squeeze=False)
         lookup = {(r['aligned'], r['contrast'], r['metric'], r['region']):r for r in summaries if r['kind'] == kind}
         centers = np.array([(r['start']+r['stop'])/(2*44100) for r in reglist])
@@ -182,5 +186,7 @@ def main(spec):
         next_action=decision['next_action'], verdict='KILL' if decision['next_action']=='KILL' else 'INCONCLUSIVE',
         bootstrap_draws=10000, seed=20261117, evaluator_binding=next(iter(bindings)),
         natural_contiguous_90s=False, official_split='train', fresh_test_accessed=False,
+        scoring_profile=spec.get('scoring_profile', 'position'),
+        exploratory_position_status='NOT_RUN_DECISION_PROFILE' if spec.get('scoring_profile')=='decision' else 'COMPUTED',
         wall_s=time.perf_counter()-start, gpu_h=0, confirmatory_WIN=False,
         files=[dict(path=p.name,sha256=sha(p),bytes=p.stat().st_size) for p in sorted(out.iterdir()) if p.is_file()]))

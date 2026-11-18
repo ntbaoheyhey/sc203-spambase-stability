@@ -1,3 +1,8 @@
+## 2026-11-18T07:32:07.917370+00:00 — K3 pilot, chưa WIN
+Đã kiểm: aggregate full16 COMPLETE;30 output hashes/28 result pins PASS. Selection8 chọn Z646; confirm8 raw last3 ΔViSQOL +0,009372751 [+0,001716758; +0,018520259], ΔPQ −0,037626684 [−0,095030785; +0,017978919].
+Verdict INCONCLUSIVE_PILOT / SCALE_TO_64; chỉ B645/Z646 trên48 nguồn còn lại, confirmation56 loại selection8. Common pooled vẫn INCOMPLETE, không recompute/transport.
+Bằng chứng: docs/v29/K3_PILOT_VERDICT.md và outputs/v29/provenance/k3_pilot_verdict_verified.json. Không thay gate/test60/F8.
+
 ## 2026-11-18T06:27:24.042026+00:00 — K1+ scale WIN đã kiểm
 - Exact owner aggregate COMPLETE,49 local hashes/47 result pins PASS; nguyên cohort64.
 - Raw tail PQ +0,307054 [+0,229557; +0,395787], ViSQOL +0,220620 [+0,184964; +0,257675]; cả năm whole NI PASS.

@@ -28,7 +28,7 @@ def main():
             continue
         assert sha(path.with_name('run.py')) == manifest['script_sha256']
         spec = unpack(path.with_name('run.py'))['spec']
-        if spec.get('item') not in ['k1plus', 'k2', 'k3', 'k5', 'k6']:
+        if spec.get('item') not in ['k1plus', 'k2', 'k3', 'k5', 'k6', 'k7']:
             continue
         profile = spec.get('scoring_profile', 'position')
         assert profile in ['position', 'decision']

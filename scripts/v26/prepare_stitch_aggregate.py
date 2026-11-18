@@ -16,11 +16,20 @@ def main():
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp=Path('outputs/v26/cohorts/k7_train64.json');cohort=json.loads(cp.read_text());ids=cohort['pilot_source_ids']
     inputs=[cp,Path('docs/v26/prereg/K7.md'),Path('docs/v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md'),Path('docs/v26/prereg/K7_AGGREGATION_IMPLEMENTATION.md')]
+    profile_receipt=Path('outputs/v29/provenance/k7_decision_source_bindings.json')
+    profile_binding=json.loads(profile_receipt.read_text())
+    assert profile_binding['scientific_contracts_unchanged'] and profile_binding['metric_outputs_compared'] is False
+    inputs.extend([profile_receipt,Path('docs/v29/K7_DECISION_PROFILE.md')])
     if args.latent:inputs.append(Path('docs/v26/prereg/K7_LATENT_IMPLEMENTATION.md'))
     parts=[];refs=[];seen=set();source_binding=None;owner=None
     for part,sid in enumerate(ids):
         p,m,r=verified(f'{prefix}-score-pilot-p{part:02d}-r1','stitch-score/result.json')
         assert r['status']=='COMPLETE_K7_PAIRED_SCORE_PART' and r['source_ids']==[sid] and r['n_sources']==1
+        assert r['scoring_profile']==m['scoring_profile']=='decision'
+        audit=Path('outputs/v29/provenance/k7_collections')/(f'{prefix}-score-pilot-p{part:02d}-r1.json')
+        checked=json.loads(audit.read_text())
+        assert checked['result_sha256']==sha(p) and checked['source_ids']==[sid]
+        inputs.append(audit)
         if owner is None: owner = m['account']
         assert owner in ['lquangnhtt', 'aajayagh', 'tietietie']
         assert r['cohort_sha256']==sha(cp) and m['account']==owner
@@ -30,6 +39,10 @@ def main():
         assert sid not in seen;seen.add(sid);parts.append(dict(ref=m['kernel_ref'],sha256=sha(p)))
         inputs.append(p);refs.append(m['kernel_ref'])
     assert len(seen)==16
+    wheels_path=Path('outputs/v25/provenance')/f'wheels_{owner}.json'
+    wheels=json.loads(wheels_path.read_text())
+    assert wheels['owner']==owner and wheels['private_verified'] and not wheels['error']
+    inputs.append(wheels_path)
     ip,im,ir=verified(prefix+'-inference-pilot-r1',('latent-inference' if args.latent else 'stitch-inference')+'/result.json')
     assert ir['cohort_sha256']==sha(cp) and ir['source_ids']==ids and im['account']==owner;inputs.append(ip)
     old=unpack(Path('outputs/v25/jobs/t0-score-r2/run.py'));fad=unpack(Path('outputs/v25/jobs/a-analysis-joint-reference16-r1/run.py'))
@@ -50,14 +63,18 @@ def main():
     for job,root,count,names in [('v26-k7-score-tests-r1','stitch-score-tests',9,['stitch_contract.py','pilot_contract.py','k4_contract.py','test_stitch_score.py']),
         ('v26-k7-aggregate-tests-r1','stitch-aggregate-tests',4,['stitch_aggregate.py','test_stitch_aggregate.py'])]:
         p,m,r=verified(job,root+'/result.json');assert r['all_pass'] and r['tests']==count;inputs.append(p)
-        for n in names:assert hashlib.sha256(files[n].encode()).hexdigest()==m['source_hashes'][n]
+        for n in names:
+            actual=hashlib.sha256(files[n].encode()).hexdigest()
+            if n=='stitch_aggregate.py':
+                assert m['source_hashes'][n]==profile_binding['legacy'][n] and actual==profile_binding['current'][n]
+            else:assert actual==m['source_hashes'][n]
     for n,s in files.items():
         if n.endswith('.py'):ast.parse(s,filename=n)
     arms=['W_grid','L_grid'] if args.latent else ['O','L10','E10','L5','L15','N10']
     job=prefix+'-aggregate-pilot-r1';ref=owner+'/sc203-'+job
     commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     spec=dict(job=job,account=owner,kernel_ref=ref,code_commit=commit,item='k7b' if args.latent else 'k7',phase='pilot',
-        cohort=cohort,cohort_sha256=sha(cp),parts=parts,arms=(['C'] if args.latent else ['C','X'])+arms,
+        cohort=cohort,cohort_sha256=sha(cp),parts=parts,scoring_profile='decision',arms=(['C'] if args.latent else ['C','X'])+arms,
         contrasts=[['L_grid','W_grid']] if args.latent else [[a,'L10'] for a in ['O','E10','L5','L15','N10']],
         offline_bootstrap=dict(old['spec']['offline_bootstrap'],account=owner),
         inference_runtime=dict(arms=arms,model_load_s_by_worker=ir['model_load_s_by_worker'],worker_wall_s=ir['wall_s'],
@@ -74,12 +91,12 @@ def main():
     ast.parse(code);assert len(code.encode())<1_000_000
     folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=False);(folder/'run.py').write_text(code)
     meta=dict(id=ref,title='SC203 '+job,code_file='run.py',language='python',kernel_type='script',is_private=True,
-        enable_gpu=False,enable_internet=False,dataset_sources=['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'],kernel_sources=refs)
+        enable_gpu=False,enable_internet=False,dataset_sources=[wheels['ref']],kernel_sources=refs)
     m=dict(account=owner,kernel_ref=ref,code_commit=commit,inputs=[dict(ref=str(p),sha256=sha(p)) for p in inputs],
         source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()},script_sha256=sha(folder/'run.py'),
         outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,timeout_s=43200,
         attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),result_path='stitch-aggregate/result.json',
-        collect_roots=['stitch-aggregate','runtime-lock.json'],collect_extra_paths=['stitch-aggregate/'+n+'.png' for n in ['native1s','context10s','block2048']],source_ids=ids)
+        collect_roots=['stitch-aggregate','runtime-lock.json'],collect_extra_paths=[],source_ids=ids,scoring_profile='decision')
     if args.latent:m.update(result_path='latent-aggregate/result.json',
         collect_roots=['latent-aggregate','runtime-lock.json'],collect_extra_paths=['latent-aggregate/primary-contrasts.png'])
     for n,obj in [('manifest.json',m),('kernel-metadata.json',meta)]:(folder/n).write_text(json.dumps(obj,indent=2)+'\n')

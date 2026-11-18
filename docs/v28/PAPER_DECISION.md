@@ -1,6 +1,6 @@
 # Quyết định paper hiện hành — K có gain nhỏ, localisation chưa qua gate
 
-Ưu tiên mentor về định vị lỗi đã được thực hiện tới selection TRAIN và verdict v29. **Không đủ separator để định vị VAE/transformer**; test60 giữ đóng, không nới gate. K-track có K1+ WIN, K5 WIN nhỏ, K2 scale đang chấm và K3 đã đủ full16 để aggregate. Mục tiêu A*/A hoặc Q1/Q2 không đổi; chưa cam kết venue hoặc gọi hồ sơ đã đủ. [Venue facts theo năm/ngành](VENUE_EVIDENCE.md).
+Ưu tiên mentor về định vị lỗi đã được thực hiện tới selection TRAIN và verdict v29. **Không đủ separator để định vị VAE/transformer**; test60 giữ đóng, không nới gate. K-track có K1+ WIN, K5 WIN nhỏ, K2 scale đang chấm và K3 pilot mở scale với Z646. Mục tiêu A*/A hoặc Q1/Q2 không đổi; chưa cam kết venue hoặc gọi hồ sơ đã đủ. [Venue facts theo năm/ngành](VENUE_EVIDENCE.md).
 
 ## Bằng chứng hiện có
 
@@ -10,7 +10,7 @@ K2 đủ pilot16; selection8 chọn peak, confirm8 peak−hard raw whole ΔViSQO
 
 K1+ **WIN** trên đủ 64 nguồn TRAIN đã khóa: raw tail S_on−S_off ΔPQ +0,307054 [+0,229557; +0,395787], ΔViSQOL +0,220620 [+0,184964; +0,257675]. Cả năm whole NI gates PASS; aligned sensitivity cũng WIN. FAD -0,005218 [-0,013908; +0,002060]: CI cắt 0, chỉ kết luận NI. Runtime giảm -5,233744 [-5,668052; -4,732741] s/source theo chiều fix−baseline. [Verdict và bảng đầy đủ](K1PLUS_SCALE_VERDICT.md).
 
-K3 đã đủ full16 qua bốn scorer r2 và kiểm hashes/coverage; aggregate chuẩn bị trên aajayagh, chưa verdict pilot. Common p0 đã DONE giữ nguyên, pooled common INCOMPLETE_COMMON_AGGREGATION do ERROR output không mount được. Không recompute, transport hoặc subset verdict. [Audit](../v26/PIPELINE_AUDIT.md).
+K3 aggregate full16 COMPLETE,30 output hashes PASS. Selection8 chọn Z646; confirm8 raw last3 ΔViSQOL +0,009372751 [+0,001716758; +0,018520259], ΔPQ -0,037626684 [-0,095030785; +0,017978919]. **INCONCLUSIVE_PILOT / SCALE_TO_64**: chỉ B645/Z646 cho48 nguồn còn lại, xác nhận56 loại selection8. Common p0 bất biến, pooled common INCOMPLETE; không recompute/transport. [Verdict và receipt](../v29/K3_PILOT_VERDICT.md).
 
 K6 oracle KILL đóng input/self-ref, V0 KILL đóng tuyến split-before-codec đã thử; K4 exploratory INCONCLUSIVE, long proxy INCONCLUSIVE_FULLSONG_GENERALITY. Phase A và M1/M2 đóng với zero adopted detector pairs. Giữ kết quả âm, missingness và giới hạn nhãn; không human listening.
 
@@ -30,9 +30,9 @@ Clock fix/shortfall đã có trước ở [SonicMaster PR5](../v27/UPSTREAM_PRIO
 
 ## Công việc được phép tiếp tục
 
-- K1+ aggregate đã xác minh; K3 full16 đã kiểm, aggregate PREPARED; K2 đủ inference64 và 12 scorers đã commit, giữ hard/peak, cùng cohort/gates/estimator/bootstrap. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T0712Z.json).
+- K1+ aggregate đã xác minh; K3 pilot SCALE_TO_64/Z646, ba stage scale PREPARED; K2 đủ inference64 và 12 scorers đã commit, giữ hard/peak, cùng cohort/gates/estimator/bootstrap. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T0732Z.json).
 - K5 WIN cho phép xét một model mở khác có cùng defect pattern. Phải kiểm mã và chi phí rẻ trên cùng Kaggle setup trước prereg/compute; không chọn model theo metric đẹp. K7 đã đủ prerequisite scale verdict/long-proxy; tiếp prereg hiện có, chưa generality nhạc thật.
-- AGR33–38 đã đóng sau một vòng sửa; AGR40 là correction duy nhất của AGR39. Các claim chưa kiểm hoặc không có nguồn không đi vào paper. [Review](AG34_AG35_REVIEW.md), [AGR36–39](../v29/AG36_39_FINAL_REVIEW.md).
+- AGR33–38 đã đóng sau một vòng sửa; AGR39/40 đã đóng correction1/1; AGR41 đang tìm resource evidence AudioSR. Các claim chưa kiểm hoặc không có nguồn không đi vào paper. [Review](AG34_AG35_REVIEW.md), [AGR36–39](../v29/AG36_39_FINAL_REVIEW.md).
 - Giữ test60 bất biến/không chạy do selection fail. F8 trống; test ngoài subset không chạm. Không tìm thêm separator/ngưỡng, không mở V0/V1 hoặc taxonomy.
 
 [Ghi chú reproducibility](NUMERICAL_REPRODUCIBILITY.md) giữ numerical 1-ULP đã quan sát ở fixture, atol/scorer profiles theo từng nguồn và giới hạn FAD phi tuyến. [Bản nháp kết quả](PAPER_RESULTS_DRAFT.md) ghi riêng K5 superiority/NI/trade-off, K2 point gate và v29 chưa có contrasts. Không dùng lịch venue edition cũ như cửa nộp hiện tại.

@@ -1,0 +1,70 @@
+{
+  "utc": "2026-11-18T07:18:33.453472+00:00",
+  "authority": "docs/v29/K7_DECISION_PROFILE.md",
+  "authority_sha256": "ba1dd3e39d7aeec136e794f600f5ffa26536ca90bea98a643ba3f149f9583a82",
+  "legacy": {
+    "stitch_score_worker.py": "1b33333b957b997feba30fe5369fa4e8c53f9a8a46b47ce7a8f174872d81f2ae",
+    "stitch_aggregate.py": "d7b624ee9466c986d1c73feafa1b5e8ae41c0f00fdab6068f1f4c85a0f680fae",
+    "stitch_contract.py": "5bed647d8cdd8bd969460fbf7603f6d29f05a9206d1a9ec29d4310f63bd54c18",
+    "pilot_contract.py": "67fd1762c832845f11e429d61d1c0d8765f4f41051650b62c68346d3b07264ab",
+    "k4_contract.py": "5205698f5e8d878dded54beb448031656e2860a9deecda0c98d9a989100da3c9",
+    "k7_latent_aggregate.py": "eddbee2682c9bad5ade46c29902990ef14dd879fb255471827c4a126c8b3af06",
+    "k7_scale_contract.py": "104ec2a7dc009342778cff206ee5da21df903a97b203f2483a457bb647f8222c"
+  },
+  "current": {
+    "stitch_score_worker.py": "9ac862f5515a7ea97e168cab07af707bcc13b237facfdb7c80655fbfd0a706fa",
+    "stitch_aggregate.py": "58040faa14f2eec78a6d0bee10067aa50e422141f3b83521f8df02f62d0ce7b6",
+    "stitch_contract.py": "5bed647d8cdd8bd969460fbf7603f6d29f05a9206d1a9ec29d4310f63bd54c18",
+    "pilot_contract.py": "67fd1762c832845f11e429d61d1c0d8765f4f41051650b62c68346d3b07264ab",
+    "k4_contract.py": "5205698f5e8d878dded54beb448031656e2860a9deecda0c98d9a989100da3c9",
+    "k7_latent_aggregate.py": "eddbee2682c9bad5ade46c29902990ef14dd879fb255471827c4a126c8b3af06",
+    "k7_scale_contract.py": "104ec2a7dc009342778cff206ee5da21df903a97b203f2483a457bb647f8222c"
+  },
+  "checks": [
+    {
+      "path": "scripts/v26/stitch_score_worker.py",
+      "retained_metric_body_unchanged_except_skipped_target_embedding": true
+    },
+    {
+      "path": "scripts/v26/stitch_aggregate.py",
+      "function": "index_rows",
+      "bytes_unchanged": true
+    },
+    {
+      "path": "scripts/v26/stitch_aggregate.py",
+      "function": "delta_summary",
+      "bytes_unchanged": true
+    },
+    {
+      "path": "scripts/v26/stitch_aggregate.py",
+      "function": "summary_scope",
+      "bytes_unchanged": true
+    },
+    {
+      "path": "scripts/v26/stitch_contract.py",
+      "whole_file_unchanged": true
+    },
+    {
+      "path": "scripts/v26/pilot_contract.py",
+      "whole_file_unchanged": true
+    },
+    {
+      "path": "scripts/v26/k4_contract.py",
+      "whole_file_unchanged": true
+    },
+    {
+      "path": "scripts/v28/k7_latent_aggregate.py",
+      "whole_file_unchanged": true
+    },
+    {
+      "path": "scripts/v28/k7_scale_contract.py",
+      "whole_file_unchanged": true
+    }
+  ],
+  "scientific_contracts_unchanged": true,
+  "metric_outputs_compared": false,
+  "scientific_compute_local": false,
+  "new_fixture": false,
+  "new_parity_job": false,
+  "scope": "Source/AST metadata only before any K7 scorer; retain nine locked targets and whole raw/aligned"
+}
