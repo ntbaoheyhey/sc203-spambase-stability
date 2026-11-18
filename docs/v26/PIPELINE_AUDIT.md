@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T12:35:04.295081+00:00 — K7a p1 verified, đủ inference48
+
+K7a p1 COMPLETE: 23 output hashes, 128 remote audio metadata pins, hai GPU identities và 36 registry rows đã kiểm; đủ inference48 tính cả pilot16. Thêm16 scorer decision N10/L10 chuẩn bị, chỉ admission sau commit. P2 RUNNING theo exact-ref12:33 UTC. K7b 22/48 scorer scale đã kiểm; K3 aggregate RUNNING, không verdict subset. [Receipt p1](../../outputs/v29/provenance/k7_waveform_scale_p1_inference_verified.json).
+
 ## Cập nhật 2026-11-18T12:11:01.479303+00:00 — K7a scale p0 qua kiểm độc lập
 
 K7a scale p0 đã COMPLETE, kiểm 23 output hashes, 128 remote audio metadata pins, hai GPU identities và 36 registry rows; không tải audio hoặc tính metric trên Mac. Đã chuẩn bị 16 scorer decision N10/L10 cùng owner, chỉ admission sau commit. P2 đã submit đúng một lần sau quota/exact-ref/capacity checks; p1 vẫn theo exact ref riêng. K7b 14/48 scale scorers đã kiểm tại snapshot12:07 UTC; K3 aggregate đang RUNNING, không verdict subset. [Inference p0](../../outputs/v29/provenance/k7_waveform_scale_p0_inference_verified.json), [launch p2](../../outputs/v29/provenance/k7a_scale_p2_launch_verified.json).

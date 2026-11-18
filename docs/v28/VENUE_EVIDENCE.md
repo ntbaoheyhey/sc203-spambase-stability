@@ -1,4 +1,8 @@
-# Bằng chứng venue cho quyết định paper, chưa chọn tuyến K/V
+# Bằng chứng xếp hạng venue cho quyết định paper
+
+Kiểm lại 18/11/2026 12:19 UTC: bản trích xuất search của chính trang SCImago vẫn ghi Music Q1 và Electrical and Electronic Engineering Q2 cho năm 2025. Direct open tiếp tục trả 403; không nhận trang tổng hợp bên thứ ba làm authority. [Receipt kiểm lại](../../outputs/v29/provenance/venue_category_recheck_20261118.json). Quyết định khoa học hiện hành ở [PAPER_DECISION](PAPER_DECISION.md): K1+/K2/K5 đã có scale verdict, localisation thiếu điều kiện TRAIN, AudioSR quality park theo gate bộ nhớ; K3/K7 tiếp tục. Ranking phù hợp mức mục tiêu không chứng minh hồ sơ đã đủ để nộp hoặc sẽ được nhận.
+
+Phần dưới giữ diễn giải và lần đọc trước, ngày 17/11; các trạng thái pilot chưa hoàn tất trong đó là lịch sử.
 
 Đã kiểm ngày17/11/2026 từ kết quả tìm kiếm của chính [SCImago record TISMIR](https://www.scimagojr.com/journalsearch.php?q=21101092537&tip=sid), bảng Quartiles năm2025: Music Q1; Electrical and Electronic Engineering Q2. Đây là category/year cụ thể, không phải Q1 cho mọi ngành. Lần mở trực tiếp ngay sau đó trả403; receipt ghi rõ dùng bản trích xuất search của trang gốc, không tuyên bố đã tải được HTML trực tiếp. Không dùng CiteScore, Qualis hoặc trang xếp hạng bên thứ ba để thay SCImago.
 
