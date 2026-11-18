@@ -249,3 +249,7 @@ Bốn bundle đã COMPLETE/verified; đủ64 score receipts từ spec aggregate-
 ## 2026-11-18T17:02:19.058546+00:00 — làm rõ phạm vi runtime K7a, không sửa phép đo
 
 Đã kiểm bốn submitted source packages và flags64 nguồn: L10 lưu decoded chunks trong wall_s; N10 không lưu nhưng vẫn encode carry. Delta runtime sau aggregate báo nguyên đường chạy đầy đủ, không được quy toàn bộ cho conditioning hoặc một fast path bỏ encode. Không trừ I/O, đổi gate/cohort/estimator, thêm comparator/fixture hoặc chạy lại inference. [Receipt](../../outputs/v29/provenance/k7a_runtime_scope_reading.json); phạm vi này được ghi trước aggregate scale K7a.
+
+## 2026-11-18T19:08:07.496707+00:00 — hoàn thiện diễn giải sau verdict, không mở nghiên cứu mới
+
+Sau khi kiểm sáu aggregate COMPLETE, bổ sung abstract/discussion bằng các report và receipt hiện có. Mục đích là diễn giải rõ đối tượng can thiệp K1+, trade-off K2/K5/K7a, kết quả âm và giới hạn localisation; không nhận một nhãn WIN là validity cảm nhận hoặc generality. Chỉ làm tròn số đã có cho abstract, không tính lại metric/estimator/CI; R2/PDF và figures giữ nguyên. Readiness NOT_READY_FOR_TARGET_SUBMISSION, test60/F8, K3 common và AudioSR quality giữ phán quyết hiện hành. AGR43-C1 chưa giao nên tiếp giữ request duy nhất; không tạo task/correction mới. [Tóm tắt](../v29/PAPER_ABSTRACT_DRAFT.md), [thảo luận](../v29/PAPER_DISCUSSION_DRAFT.md).

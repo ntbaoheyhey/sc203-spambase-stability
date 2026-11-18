@@ -1,3 +1,9 @@
+## Bổ sung bản thảo — 2026-11-18T19:08:07.496707+00:00
+
+Đã viết [tóm tắt](../v29/PAPER_ABSTRACT_DRAFT.md) và [thảo luận](../v29/PAPER_DISCUSSION_DRAFT.md) từ evidence hiện có: K1+ là can thiệp lên chính sách dừng đầy đủ; K2/K5/K7a giữ gain nhỏ và trade-off; localisation chưa nhận dạng VAE/transformer. Không thay outcome, readiness, scientific gate hoặc R2/PDF. [Kiểm nội dung và artifact](../../outputs/v29/provenance/paper_sections_reviewed.json).
+
+Read-only lúc 19:04 UTC: sáu aggregate exact refs COMPLETE; 749 manifests không live/duplicate. STOP root/W vắng, disk trên 50 GB; dispatcher 25825/caffeinate 25827 và automation 15 phút giữ nguyên. GitHub đã xác nhận 780b0eeece trước bổ sung bản thảo; PR4 OPEN/draft, base research-v4-rescope. AGR43-C1 vẫn chưa giao ở hai thư mục A, request hiện có giữ nguyên; AGR46-C1 đã đóng 1/1. Không có compute hoặc submission mới.
+
 ## AGR46-C1 đóng — 2026-11-18T18:54:06.990932+00:00
 
 Đã nhập nguyên bytes và kiểm lại mẫu 4/1/2. Chỉ nhận phạm vi hẹp của mir_eval/mir_ref, metadata workshop đã sửa; các quy tắc chung và suy luận peer review thiếu nguồn bị loại, không C2. Đưa hai nguồn tự kiểm vào mở đầu/BibTeX, không thay kết quả, readiness hoặc gate. Chỉ AGR43-C1 còn mở: OUTBOX chưa ghi delivery và exact file vắng ở hai thư mục A; chỉ mục request được làm rõ, không giao task trùng. [Review](../v29/AGR46_C1_REVIEW.md), [receipt](../../outputs/v29/provenance/agr46_c1_review.json), [A delivery check](../../outputs/v29/provenance/a_corrections_after_agr46_c1.json).

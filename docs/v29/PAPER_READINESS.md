@@ -18,7 +18,7 @@ Framing phù hợp là **audit các chính sách suy luận trong một pipeline
 | Attribution vocal | Screen TRAIN đủ và có verdict thiếu separator | Không có test localisation contrasts hoặc bằng chứng quy lỗi VAE/transformer. Tăng chất lượng mix của V0 không thay gate vocal. |
 | Cơ chế và runtime | Chính sách dừng có geometry/code rõ; runtime là đường chạy thực | K1+ không tách riêng padding khỏi mọi hệ quả policy; K7a runtime chứa chênh chunk I/O. Không dùng delta này làm chi phí conditioning riêng. |
 | Suy luận thống kê | Paired source-bootstrap 10.000 draws với seed/gate khóa; raw quyết định | CI pointwise chưa hiệu chuẩn conditional/family-wise coverage. NULL không là equivalence; NI không là superiority. |
-| Hồ sơ bài viết | Draft intro/methods/results, R2, figures và bibliography cốt lõi | Evidence K7a đã nối vào các bản nháp; chưa có manuscript venue hoàn chỉnh hoặc bibliography đầy đủ. Claim-to-evidence và hash checks không tự bảo đảm giá trị khoa học. |
+| Hồ sơ bài viết | Draft abstract/intro/methods/results/discussion, R2, figures và bibliography cốt lõi | Các phần đã nối với evidence của vòng hiện hành; chưa có manuscript venue hoàn chỉnh hoặc bibliography đầy đủ. Claim-to-evidence và hash checks không tự bảo đảm giá trị khoa học. |
 
 K3 pooled common vẫn INCOMPLETE là giới hạn của diagnostic; primary raw NULL đã có authority riêng. AudioSR reserved-memory fail không là OOM hoặc quality fail. Các giới hạn này không được sửa bằng cách đổi cohort, endpoint, estimator, gate, model hoặc chọn số sau outcome.
 
@@ -26,7 +26,7 @@ K3 pooled common vẫn INCOMPLETE là giới hạn của diagnostic; primary raw
 
 [TISMIR guidelines](https://transactions.ismir.net/about/submissions) đặt yêu cầu đóng góp đáng kể và thực nghiệm mạnh; quy cách/ranking không chứng minh hồ sơ đã đủ. [Venue evidence](../v28/VENUE_EVIDENCE.md) giữ category/year và ngày kiểm riêng, không coi Q1 là nhãn chung cho mọi ngành hoặc thay A*/A bằng Q1/Q2. TISMIR có scope liên quan, nhưng chưa chọn venue hoặc hứa mức nhận bài.
 
-Aggregate K7a, bản thảo, figure và R2 đã đồng bộ với evidence vòng này; xử lý các correction A đã giao khi có delivery mới. Các nghiên cứu để giải quyết generality, attribution hoặc calibration là công việc khoa học mới cần thiết kế độc lập; không tự mở bằng việc viết danh sách khoảng trống. Không rerun K3, đổi AudioSR settings, tìm thêm separator, mở V0/V1 hoặc chạm test. F8 còn trống.
+Aggregate K7a, bản thảo, figure và R2 đã đồng bộ với evidence vòng này. [Tóm tắt](PAPER_ABSTRACT_DRAFT.md) và [thảo luận](PAPER_DISCUSSION_DRAFT.md) bổ sung cách diễn giải kết quả và giới hạn; không thay mức sẵn sàng. Xử lý các correction A đã giao khi có delivery mới. Các nghiên cứu để giải quyết generality, attribution hoặc calibration là công việc khoa học mới cần thiết kế độc lập; không tự mở bằng việc viết danh sách khoảng trống. Không rerun K3, đổi AudioSR settings, tìm thêm separator, mở V0/V1 hoặc chạm test. F8 còn trống.
 
 Nếu chỉ dùng evidence hiện có, bản thảo phải giữ câu hỏi hẹp về hành vi implementation và giới hạn phép đo. Giữ kết quả âm cạnh gain và nói rõ miền áp dụng là giá trị của audit; thêm chữ “WIN” hoặc hoàn tất mọi job không tự nâng mức đóng góp. AGR43-C1 giữ request hiện có. AGR46-C1 đã nhập và đóng correction 1/1, giữ mẫu 4/1/2: chỉ nhận phạm vi hẹp của mir_eval/mir_ref tự kiểm; metadata workshop 2023 đã đúng, các phát biểu chung và suy luận về peer review vẫn thiếu nguồn nên bị loại. Không C2. [Review AGR46-C1](AGR46_C1_REVIEW.md). Không phụ thuộc SELF_CHECK của A để quyết định claim.
 

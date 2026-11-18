@@ -1,3 +1,12 @@
+## 2026-11-18T19:08:07.496707+00:00 — tóm tắt và thảo luận từ evidence đã kiểm
+Đã bổ sung hai phần bản thảo và nối vào chỉ mục; NOT_READY_FOR_TARGET_SUBMISSION giữ nguyên.
+K1+ là kết quả chính; K7a PQ nhỏ, không speedup; v29 chưa có attribution vocal.
+Số làm tròn đối chiếu receipt; R2/PDF và hình giữ artifact đã kiểm, không tính metric/bootstrap.
+Sáu aggregate COMPLETE lúc 19:04 UTC; không live/duplicate ref trong 749 manifests.
+AGR43-C1 chưa có delivery; AGR46-C1 đóng 1/1, không tạo request trùng.
+GitHub 780b0eeece/PR4 đã kiểm trước bổ sung; dispatcher và automation 15 phút không đổi.
+[Tóm tắt](../v29/PAPER_ABSTRACT_DRAFT.md), [thảo luận](../v29/PAPER_DISCUSSION_DRAFT.md), [review](../../outputs/v29/provenance/paper_sections_reviewed.json).
+
 ## 2026-11-18T18:54:06.990932+00:00 — AGR46-C1 đóng 1/1
 Đã nhập SHA a5ae57fac05a85ac99e75f198f40e9ada517841ab4e290ae88d0f397e5d4e8ee và kiểm lại mẫu 4/1/2.
 Chỉ nhận phạm vi hẹp claims 1/2; loại phát biểu chung/peer review thiếu nguồn, không C2.

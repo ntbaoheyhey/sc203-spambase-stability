@@ -1,6 +1,8 @@
 # Chỉ mục evidence cho bản thảo SC203
 
-Đường đọc ngắn: [mở đầu](PAPER_INTRO_DRAFT.md) → [phương pháp](PAPER_METHODS_DRAFT.md) → [kết quả](../v28/PAPER_RESULTS_DRAFT.md) → [quyết định paper](../v28/PAPER_DECISION.md). [R2](../v26/BAO_CAO_MENTOR_R2.md) là báo cáo mentor; [PDF](../v26/BAO_CAO_MENTOR_R2.pdf) giữ cùng nội dung. Đây là tài liệu nội bộ của draft PR #4, chưa là bản nộp venue hoặc công bố artifact.
+Đường đọc ngắn: [tóm tắt](PAPER_ABSTRACT_DRAFT.md) → [mở đầu](PAPER_INTRO_DRAFT.md) → [phương pháp](PAPER_METHODS_DRAFT.md) → [kết quả](../v28/PAPER_RESULTS_DRAFT.md) → [thảo luận](PAPER_DISCUSSION_DRAFT.md) → [quyết định paper](../v28/PAPER_DECISION.md). [R2](../v26/BAO_CAO_MENTOR_R2.md) là báo cáo mentor; [PDF](../v26/BAO_CAO_MENTOR_R2.pdf) giữ cùng nội dung. Đây là tài liệu nội bộ của draft PR #4, chưa là bản nộp venue hoặc công bố artifact.
+
+Tóm tắt và thảo luận bổ sung ngày 19/11 giờ Việt Nam chỉ diễn giải evidence hiện có. Số làm tròn trong tóm tắt được đối chiếu trực tiếp receipt; kết quả, R2/PDF và hình giữ nguyên. [Kiểm nội dung, liên kết và hashes](../../outputs/v29/provenance/paper_sections_reviewed.json).
 
 ## Kết luận và authority
 
