@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T13:42:49.286048+00:00 — R2 đồng bộ K7b 42/48
+
+K7b 42/48 scale scorers đã kiểm; K7a 0/48, không partial verdict. R2 cập nhật snapshot có ngày giờ và nguồn receipts; PDF giữ năm trang A4, chỉ trang 5 đổi và đã kiểm trực quan, các trang khác giữ text/layout. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T134249Z.json), [receipt render](../../outputs/v29/provenance/r2_agr44_progress_verified.json). AGR44-C1 đã đóng 1/1; K3 NULL, localisation test60 đóng và AudioSR quality park giữ nguyên.
+
 ## Cập nhật 2026-11-18T13:28:40.526332+00:00 — AGR44-C1 đóng, K7 tiếp đúng cohort
 
 K7a 0/48 và K7b 39/48 scale scorer đã kiểm độc lập; không verdict subset. [Snapshot và exact refs](../../outputs/v29/provenance/track_progress_20261118T132840Z.json). AGR44-C1 nhập đúng SHA, giữ mẫu 2/6/5, chỉ nhận nghĩa NI và phạm vi chưa attribution; loại claim thiếu superiority/OOM và cách gán subreason tổng hợp cho từng separator. Đóng 1/1, không C2. [Review](../v29/AGR44_REVIEW.md). K3 primary NULL đã hoàn tất; localisation test60 đóng và AudioSR quality park giữ nguyên.
