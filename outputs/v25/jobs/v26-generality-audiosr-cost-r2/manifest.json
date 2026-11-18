@@ -1,0 +1,87 @@
+{
+  "account": "mnhcutephoomaique",
+  "kernel_ref": "mnhcutephoomaique/sc203-v26-generality-audiosr-cost-r2",
+  "code_commit": "bdf6a50f11b0c8e416672765bf86cf6b37153385",
+  "inputs": [
+    {
+      "ref": "outputs/v29/provenance/audiosr_dependency_remedy_verified.json",
+      "sha256": "ab3d2a017ce4043637a47f8d40fe25e43e185651bd008604967c845364767111"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-generality-audiosr-env-r2/collected/audiosr-env/result.json",
+      "sha256": "2c6f295aef80e6c104e68784003d30825f14e796c7ec547a22cf89575e5b290c"
+    },
+    {
+      "ref": "outputs/v26/cohorts/k1plus_train64.json",
+      "sha256": "9d3f103ecf3c5483a815f728be2b53c802c346d56dacec86cf2c4321991765fb"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-stage-pilot-r1/collected/fresh-stage/result.json",
+      "sha256": "62419e4b6d12da2385190c7247bbbdd05b6875a71892f170e7d0f9290ccaee2e"
+    },
+    {
+      "ref": "outputs/v29/provenance/generality_model_cards.json",
+      "sha256": "cc87616a4ad19d2cc1d930d8c7916c3ae0e5ff7d578ec35f33f0a1e4052b3b1e"
+    },
+    {
+      "ref": "docs/v26/prereg/AUDIOSR_COST_PROBE.md",
+      "sha256": "2796843ebc4d3aef8ad179a63fa6582128b7679fa0f14fe3d4b4685d7a65c3e6"
+    },
+    {
+      "ref": "docs/v26/prereg/AUDIOSR_FEASIBILITY.md",
+      "sha256": "faa9f3c83d79685ffd84dc823b33a74a091f2f8950591acc0e75973f6b1f6709"
+    },
+    {
+      "ref": "outputs/v29/provenance/audiosr_environment_assets.json",
+      "sha256": "0c1396a39178aa5906b5b499f439e6efca1b0ac58d9dbe4dafdce4cf718b0007"
+    },
+    {
+      "ref": "scripts/v29/audiosr_cost_worker.py",
+      "sha256": "4bfcd53ee622588d7c6cb86a3af8f29d516b9a915f76f602ff899a5c27e51de0"
+    },
+    {
+      "ref": "scripts/v29/audiosr_cost_model.py",
+      "sha256": "74a0d61594154cfd1c8d6e9b975c8099eeb9a8de283dad503dc86b1dae77e60d"
+    },
+    {
+      "ref": "src/v25/engine/runlog.py",
+      "sha256": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
+    },
+    {
+      "ref": "outputs/v29/provenance/v26-generality-audiosr-cost-r1_verified.json",
+      "sha256": "152fe136211b49d99b3cae6142f3b2faae8e9c400f5d6eac3a79cbd57890e6d3"
+    },
+    {
+      "ref": "docs/v29/AUDIOSR_DEPENDENCY_REMEDY.md",
+      "sha256": "e6154bf88fbddda7bfef5a912527b370594d966833555a3edd83026954d984f8"
+    }
+  ],
+  "source_hashes": {
+    "audiosr_cost_worker.py": "4bfcd53ee622588d7c6cb86a3af8f29d516b9a915f76f602ff899a5c27e51de0",
+    "audiosr_cost_model.py": "74a0d61594154cfd1c8d6e9b975c8099eeb9a8de283dad503dc86b1dae77e60d",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
+  },
+  "script_sha256": "8480a5a55279045c40573ce6e3566e25e6c996e44df33b1df5c273a372b75cfe",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "PREPARED",
+  "failure_cause": null,
+  "timeout_s": 1800,
+  "attempt": 2,
+  "created_utc": "2026-11-18T10:18:25.720296+00:00",
+  "result_path": "audiosr-cost/result.json",
+  "collect_roots": [
+    "audiosr-cost"
+  ],
+  "source_ids": [
+    "1430325"
+  ],
+  "phase": "generality_cost_probe",
+  "scientific_scope": "one fixed TRAIN chunk; cost only; no quality metrics",
+  "model_calls_planned": 1,
+  "new_test_compute": false,
+  "quality_experiment_authorized_by_probe": false
+}

@@ -1,0 +1,41 @@
+{
+  "utc": "2026-11-18T10:18:25.632232+00:00",
+  "status": "PASS_CPU_CONFIG_IMPORT_ONLY",
+  "job": "v26-generality-audiosr-env-r2",
+  "ref": "mnhcutephoomaique/sc203-v26-generality-audiosr-env-r2",
+  "submission_commit": "6f66ed62d3153cf7a3ebf0eebbf357928e6ec177",
+  "script_sha256": "32ab8e2cb65dd6a000ec3ddd49a444c1e19882aa8f930a7acf189ce2accda410",
+  "result_sha256": "2c6f295aef80e6c104e68784003d30825f14e796c7ec547a22cf89575e5b290c",
+  "source_commit": "d312fbab9f0e94087d9f2802d03cf184353cc805",
+  "output_hashes": 8,
+  "result_file_hashes": 7,
+  "requirements_lock_sha256": "e670f9b54d171f3aacc2dbb9a7eb202f8e74e0b4dbbfc088bb9eef8d025fd4ba",
+  "environment_archive": {
+    "path": "runtime.tar.gz",
+    "sha256": "e9572207e297b9c95d60279d331a75c356a8158f34f85ea05b8977caae03920c",
+    "bytes": 2923367519
+  },
+  "base_packages_unchanged": true,
+  "base_packages_count": 107,
+  "added_packages": {
+    "matplotlib": "3.7.5",
+    "contourpy": "1.1.1",
+    "cycler": "0.12.1",
+    "fonttools": "4.53.1",
+    "kiwisolver": "1.4.5",
+    "pyparsing": "3.1.4"
+  },
+  "config_targets": [
+    "audiosr.latent_diffusion.models.ddpm.LatentDiffusion",
+    "audiosr.latent_diffusion.modules.diffusionmodules.openaimodel.UNetModel",
+    "audiosr.latent_diffusion.modules.encoders.modules.VAEFeatureExtract",
+    "audiosr.latent_encoder.autoencoder.AutoencoderKL"
+  ],
+  "worker_wall_s": 431.663626743,
+  "remedy": 1,
+  "scientific_compute_local": false,
+  "model_calls": 0,
+  "audio_accessed": false,
+  "gpu_fit_or_cost_measured": false,
+  "quality_measured": false
+}
