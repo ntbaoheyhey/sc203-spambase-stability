@@ -1,3 +1,7 @@
+# Hiệu lực v28b
+
+`--ruling outputs/v28/provenance/decision_parity_v28b_ruling.json` thay yêu cầu exact PASS trong mô tả lịch sử bên dưới. Worker/estimator/FAD same-owner và mọi source pins giữ nguyên; vẫn phải đủ64 scores trước aggregate. Không embedding transport.
+
 # K5 — aggregate trên tài khoản sở hữu score
 
 Chuẩn bị theo v28a trước khi đọc chất lượng scale K5. Đây là đường thực thi, không đổi prereg `docs/v26/prereg/K5.md` hoặc `HELDOUT_SCALE_IMPLEMENTATION.md`.
