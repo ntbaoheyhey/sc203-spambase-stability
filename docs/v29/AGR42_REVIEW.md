@@ -9,3 +9,7 @@
 | 5: LSD/SDR đều nhạy gain | REJECT dạng không định nghĩa SDR. [Le Roux và cộng sự](https://arxiv.org/pdf/1811.02508v1), trang 2 §2.3, tách SI-SDR và metric phụ thuộc scale. | Không nhập các họ SDR thành một; phần perception chưa có nguồn. |
 
 Đã yêu cầu correction1/1 qua AG_REQUESTS. Không đổi metric, gain preprocessing hoặc gate K/AudioSR từ file A. Cách kiểm này không chạy audio/metric; source PDF chỉ đọc văn bản. [Receipt](../../outputs/v29/provenance/agr42_review.json).
+
+## 2026-11-18T09:55:26.897833+00:00 — correction1/1 đã đóng
+
+Bản sửa nhập nguyên bytes SHA `7d954f582a3e2faa20bdbef2506aa1914a0bedde3a12cad901dde15e7cb6f61f`; OUTBOX cùng SHA, folder A không bị ghi. Mẫu SHA lại chọn1/3/5. Claim1 giữ gain sensitivity và giả định low-frequency invariance của demo; claim3 UNKNOWN đúng phạm vi vì demo không đo chunk boundary. Claim5 chỉ giữ SI-SDR loại global scale và SD-SDR có penalty scale theo [Le Roux §2.3](https://arxiv.org/html/1811.02508v1); bỏ mô tả spectral shape vì đây là waveform projection, không spectral metric. Perception/CI vẫn UNKNOWN. File sửa vẫn thiếu canonical URLs trực tiếp; review này cung cấp nguồn đã kiểm, không nhận SELF_CHECK. Không sửa lần hai, không đổi preprocessing/metrics/gate hoặc dùng claims ngoài phạm vi đã kiểm. [Receipt](../../outputs/v29/provenance/agr42_c1_review.json).

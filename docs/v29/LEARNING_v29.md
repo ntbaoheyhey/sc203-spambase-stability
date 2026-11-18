@@ -70,3 +70,5 @@ AGR41 correction1/1 đã đóng: UNKNOWN resource không là bằng chứng khô
 2026-11-18T09:15:29.805734+00:00: AGR42 sample1/3/5 kiểm độc lập: chỉ giữ LSD sensitivity với gain; normalization trong ví dụ dựa vào giả định dải thấp không đổi, không quy tắc chung. Không có nguồn nhận dạng cho boundary claim. SI-SDR và SD-SDR phải phân biệt; không thêm gain-match hoặc LSD vào gate K. [Review](AGR42_REVIEW.md). Một correction1/1 đã giao, không tự nhận SELF_CHECK.
 
 2026-11-18T09:49:16.364706+00:00: Import pipeline không bảo đảm các module/class config lazy-load đã được kiểm. AudioSR r1 gặp matplotlib ở utilities/tools qua AutoencoderKL; remedy chỉ bổ sung dependency có hash và kiểm all config targets trên CPU. Không có generate_batch/metric, không sửa scientific settings. [Nguồn, giới hạn và remedy](AUDIOSR_DEPENDENCY_REMEDY.md).
+
+2026-11-18T09:57:54.077954+00:00: AGR42-C1 đóng correction1/1, sample1/3/5; giữ LSD gain sensitivity và SI-SDR global-scale invariance, loại spectral-shape wording/unsupported claims. Không đổi gate/normalization. [Review cuối](AGR42_REVIEW.md).

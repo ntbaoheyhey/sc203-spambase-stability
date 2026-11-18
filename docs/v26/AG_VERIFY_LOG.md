@@ -250,3 +250,5 @@ Hai SHA nhập khớp file A. Mẫu xác định trước: AGR34 C-05/C-03/C-01;
 ## 2026-11-18T07:06:29.223571+00:00 — AGR36–39
 
 Nhập bốn file với SHA256 và ba mẫu ngẫu nhiên/file tại outputs/v29/provenance/agr36_39_import.json. Kết quả và nguồn trực tiếp tại docs/v29/AG36_39_FINAL_REVIEW.md. AGR36–38 đóng1/1; chỉ giữ default Demucs và nhận diện MusicGen đã kiểm độc lập, không nhận bảng licence/causal taxonomy của A. AGR39 còn đúng một correction AGR40; không đổi gates hoặc mở test.
+
+2026-11-18T09:55:26.897833+00:00 — AGR42-C1 SHA7d954f58 đã nhập, sample1/3/5 kiểm nguồn gốc. CLOSED correction1/1; PARTIAL claim5, không đổi gate. [Review](../v29/AGR42_REVIEW.md).

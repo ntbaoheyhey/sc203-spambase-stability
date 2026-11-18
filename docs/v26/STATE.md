@@ -10,7 +10,7 @@ K7 waveform p00–p04 verified; tietietie/sc203-v26-k7-score-pilot-p05..p09-r1 a
 K7 tổng21/32 scorer verified; không subset verdict, không mở scale trước pilot gate.
 K7 scale routing sửa có điều kiện theo owner pilot; ba worker files bất biến, chưa package scale.
 AudioSR cost-r1 ERROR verified; mnhcutephoomaique/sc203-v26-generality-audiosr-env-r2 RUNNING.
-AGR42 correction1/1 đã giao; chưa nhận bản sửa. Automation15 phút giữ nguyên.
+AGR42 correction1/1 đã nhập/kiểm và đóng; không đổi preprocessing/gate. Automation15 phút giữ nguyên.
 STOP root/W vắng; dispatcher26965/caffeinate26967; disk trên50GB.
 NEXT_ACTIONS:
 1. `.qa/v15-remote/bin/python scripts/v25/job.py status outputs/v25/jobs/v26-generality-audiosr-env-r2`

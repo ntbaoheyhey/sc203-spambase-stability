@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-18T09:54:15.784227+00:00",
+  "source": "/Users/bao/.gemini/antigravity/brain/a9ae4435-d676-4e7f-8e9e-3248c4385f59/AGR42_AUDIOSR_EVALUATION_SCOPE_CORRECTED.md",
+  "destination": "docs/v26/ag_import/AGR42_AUDIOSR_EVALUATION_SCOPE_CORRECTED.md",
+  "sha256": "7d954f582a3e2faa20bdbef2506aa1914a0bedde3a12cad901dde15e7cb6f61f",
+  "bytes": 1947,
+  "sampling": "random.Random(full SHA256 hex).sample(1..6,3)",
+  "sampled_claims": [
+    1,
+    3,
+    5
+  ],
+  "correction_rounds_used": 1,
+  "source_folder_written": false,
+  "scientific_compute_local": false,
+  "reviewed_utc": "2026-11-18T09:55:26.897833+00:00",
+  "status": "CLOSED_AFTER_ONE_CORRECTION",
+  "independent_checks": [
+    {
+      "claim": 1,
+      "status": "ACCEPT_SCOPED_SENSITIVITY",
+      "source": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/d312fbab9f0e94087d9f2802d03cf184353cc805/example/lsd_calculation_pitfall/README.md",
+      "read": "Key Concepts and Scaling Approach",
+      "finding": "Gain can change LSD; normalization example assumes unchanged low-frequency information. Not a universal gain-normalization rule."
+    },
+    {
+      "claim": 3,
+      "status": "ACCEPT_UNKNOWN",
+      "source": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/d312fbab9f0e94087d9f2802d03cf184353cc805/example/lsd_calculation_pitfall/README.md",
+      "read": "Full example, including Audio Files Used and Results",
+      "finding": "Example contains no chunk-boundary experiment; UNKNOWN is appropriate and is not negative experimental evidence."
+    },
+    {
+      "claim": 5,
+      "status": "PARTIAL_SCALE_ONLY",
+      "source": "https://arxiv.org/html/1811.02508v1",
+      "read": "Section2.3, equations2-8",
+      "finding": "SI-SDR removes global scaling, SD-SDR retains a scaling penalty. These are waveform projection measures, not spectral-shape measures; discard the spectral-shape wording and perception/CI claims."
+    }
+  ],
+  "accepted_scope": "Gain sensitivity and defined SDR variants only; no new metric/preprocessing/gate.",
+  "canonical_urls_missing_in_delivery": true,
+  "scientific_settings_changed": false
+}
