@@ -17,4 +17,18 @@
 
 Metadata citation và phạm vi đọc nội dung là hai loại evidence. Bản thảo tiếp tục dẫn trực tiếp prereg/result/receipt cho mọi số SC203. Danh sách này không nâng claim chưa kiểm từ Antigravity thành fact, không đổi đánh giá venue và không công bố artifact. Các nguồn về selection/continuation, separation và venue vẫn được dẫn tại phần tương ứng trong bản nháp; không gọi bộ cốt lõi này là danh mục hoàn tất.
 
+## Bổ sung nguồn đã dùng cho phạm vi CI và đóng góp audit
+
+Metadata được kiểm lại ngày 19/11/2026 giờ Việt Nam. Các mục dưới nối với Learning L7–L8; không là một khảo sát mới, estimator mới hoặc phép hiệu chuẩn SC203.
+
+| Khóa | Nguồn và phiên bản | Vai trò, giới hạn |
+|---|---|---|
+| koopmeiners2012conditional | [Koopmeiners, Feng và Pepe, Statistics in Medicine 31(5), 420–435 (2012)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3641588/), DOI 10.1002/sim.4430 | Metadata, abstract và §1–2.1 đã mở lại. Conditional estimation sau futility khác tính chất trung bình qua stopping times; mô hình normal/independent increments không tự cho coverage của bootstrap SC203. |
+| chang2020futility | [Chang, Song, Monaco và Ivanova, Journal of Biopharmaceutical Statistics 30(6), 1050–1059 (2020)](https://pubmed.ncbi.nlm.nih.gov/32926648/), DOI 10.1080/10543406.2020.1818253 | Tên/thứ tự tác giả và citation từ PubMed/publisher; §1 của bản PMC qua search extraction. Phân biệt futility và early efficacy, không suy false-positive của quy tắc SC203. Direct open PMC/PubMed bị chặn trong lần này; không nhận là đã mở toàn bài mới. |
+| howard2018confidence | [Howard, Ramdas, McAuliffe và Sekhon, arXiv1810.08240v9](https://arxiv.org/abs/1810.08240v9), 06/08/2022 | Metadata/abstract xác nhận khái niệm confidence sequence với coverage theo thời gian. SC203 không dùng phương pháp này; entry trích bản arXiv đã đọc, không nhập nhằng với bản journal năm 2021. |
+| parmar2022cleanfid | [Parmar, Zhang và Zhu, CVPR 2022, 11410–11420](https://openaccess.thecvf.com/content/CVPR2022/html/Parmar_On_Aliased_Resizing_and_Surprising_Subtleties_in_GAN_Evaluation_CVPR_2022_paper.html) | Metadata/BibTeX của CVF qua search extraction; direct open trả 403. Nội dung dùng ở L8 dựa vào trang dự án đã đọc. Đây là tiền lệ audit ảnh, không là validation audio hoặc yêu cầu chính thức của venue SC203. |
+| engstrom2020implementation | [Engstrom và cộng sự, arXiv2005.12729v1](https://arxiv.org/abs/2005.12729v1), 25/05/2020 | Metadata/abstract đã mở lại; record ghi ICLR 2020 version. Minh họa vấn đề attribution cho chi tiết implementation trong RL; không chứng minh giá trị của một fix SonicMaster hoặc bảo đảm acceptance. |
+
+[Receipt bổ sung](../../outputs/v29/provenance/paper_reference_extension_verified.json) ghi nguồn, trường đã kiểm và giới hạn truy cập. Bibliography vẫn là bộ phục vụ bản nháp: chưa thay toàn bộ citations riêng về separator, weights, tooling và venue thành entries.
+
 Cập nhật phạm vi đọc SonicMaster v5: đã mở thêm §3.2, §4, §5.1, §A.9 và §A.10 để đối chiếu conditioning, evaluation và giới hạn được tác giả nêu. Không nhận đây là tái lập các bảng của paper hoặc đã đọc toàn bài. [Receipt](../../outputs/v29/provenance/sonicmaster_scope_reading.json).
