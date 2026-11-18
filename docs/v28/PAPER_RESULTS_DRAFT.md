@@ -1,6 +1,6 @@
 # Bản nháp kết quả và giới hạn — ưu tiên K
 
-Bản nội bộ ngày 18/11/2026, sau scale K1+/K2/K3/K5/K7b và selection v29; K7a chưa có verdict scale. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed 20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test 60 đã khóa, mọi lựa chọn trên TRAIN; selection v29 không đủ hai separator nên không mở test.
+Bản nội bộ ngày 19/11/2026 giờ Việt Nam, sau scale K1+/K2/K3/K5/K7a/K7b và selection v29; mọi primary scale được phép đã có verdict độc lập. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed 20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test 60 đã khóa, mọi lựa chọn trên TRAIN; selection v29 không đủ hai separator nên không mở test.
 
 [Bản nháp phương pháp](../v29/PAPER_METHODS_DRAFT.md) mô tả đối chứng, selection/confirmation, supports và phạm vi CI từ các protocol đã khóa.
 
@@ -74,9 +74,11 @@ Whole raw FAD Δ-0.011747278 [-0.017495391; -0.005008712]; đây là endpoint ph
 
 Primary dùng full 1323000/last3; common 1320960 chỉ diagnostic chưa aggregate được. Aligned last3 ViSQOL dưới 3 s giữ NA, không pad/chấm lại; raw đủ 56 nguồn. NULL không là equivalence và không xác nhận padding khôi phục true tail hoặc cải thiện cảm nhận.
 
-## K7a: carry OFF qua point gate, chưa xác nhận gain
+## K7a: carry OFF có gain PQ nhỏ theo prereg
 
-K7a waveform pilot đủ 16 nguồn: **INCONCLUSIVE_PILOT / SCALE_TO_64**, selection 8 chọn N10 (carry OFF) so L10. Confirmation 8 ΔPQ +0.005624188 [-0.008067034; +0.019423789], ΔViSQOL -0.002735404 [-0.006069583; +0.000471003]; cả hai CI cắt 0. Chỉ point gate cho phép scale, chưa gain/WIN. Ba shared stages dùng lại, N10/L10 giữ nguyên. [Verdict và evidence](../v29/K7A_PILOT_VERDICT.md).
+K7a **WIN trên confirmation 56**, N10−L10 (carry OFF−ON), primary raw blend_mean: ΔPQ +0.010451608 [+0.001462799; +0.021424768], ΔViSQOL +0.001846464 [-0.002020856; +0.006082729]. Chỉ PQ đạt superiority; CI ViSQOL cắt 0. Cả năm whole NI gates PASS; aligned sensitivity cũng WIN, không required missingness. Whole raw FAD +0.000547174 [-0.002094088; +0.002226215] chỉ NI. Runtime -0.046233640 [-0.132388239; +0.051280342] s/source, CI cắt 0, chưa xác nhận speedup. Gain PQ nhỏ trên proxy ghép variants, không là cải thiện cảm nhận/robotic hoặc natural-song generality. [Verdict và evidence](../v29/K7A_SCALE_VERDICT.md).
+
+L10 ghi decoded chunks trong wall_s, N10 không ghi; cả hai giữ carry encoding. Runtime gồm chênh I/O, không tách riêng chi phí conditioning; không trừ I/O, tính CI điều chỉnh hoặc chạy lại inference. [Source và flags](../../outputs/v29/provenance/k7a_runtime_scope_reading.json). Confirmation 56 loại selection 8, giữ confirmation 8 của pilot; chín cửa sổ được giảm trong từng nguồn trước bootstrap. Pilot từng mở scale bằng point gate, không là phép xác nhận độc lập. [Lịch sử pilot](../v29/K7A_PILOT_VERDICT.md).
 
 ## K7b: latent consensus không đạt WIN trên proxy
 
@@ -115,7 +117,7 @@ K3 last3 và K7 blend windows dùng 3 s theo contract đã khóa. Ngưỡng này
 
 K1+ cô lập một quyết định của vòng lặp trên implementation ghim: xử lý thêm chunk khi đã phủ đủ tín hiệu có thể đổi phần đuôi và chi phí. Đây là bằng chứng can thiệp trong setup đã thử; không tự chứng minh cùng chính sách dừng sẽ đem lại gain cho mọi model hoặc bài nhạc dài. Clock geometry đã có upstream PR5, nên đóng góp dự kiến là phép cô lập và đo ghép cặp, không nhận phát hiện shortfall là mới. [Đối chiếu mã upstream](../v27/UPSTREAM_PRIOR_ART.md).
 
-K3 phân biệt hoàn thiện chiều dài decode với cải thiện endpoint đã chọn. Việc whole FAD giảm không thay được primary full/last3 chưa đạt WIN; aligned thiếu support cũng không thành bằng chứng không có effect. K7b giữ cùng lưới và initialization nhưng không xác nhận gain của fusion latent trong proxy này. Kết quả đó không kiểm trực tiếp A²SB, vốn khác representation và thuật toán; cũng không cho phép gán cơ chế gây giảm metric nếu chưa có thí nghiệm nhận dạng cơ chế. [K3](../v29/K3_SCALE_VERDICT.md), [K7b](../v29/K7B_SCALE_VERDICT.md), [prior art audio consensus](../v26/learn/K7_PRIOR_ART_UPDATE.md). K7a được giữ như giả thuyết riêng cho tới verdict đầy đủ.
+K3 phân biệt hoàn thiện chiều dài decode với cải thiện endpoint đã chọn. Việc whole FAD giảm không thay được primary full/last3 chưa đạt WIN; aligned thiếu support cũng không thành bằng chứng không có effect. K7b giữ cùng lưới và initialization nhưng không xác nhận gain của fusion latent trong proxy này. Kết quả đó không kiểm trực tiếp A²SB, vốn khác representation và thuật toán; cũng không cho phép gán cơ chế gây giảm metric nếu chưa có thí nghiệm nhận dạng cơ chế. [K3](../v29/K3_SCALE_VERDICT.md), [K7b](../v29/K7B_SCALE_VERDICT.md), [prior art audio consensus](../v26/learn/K7_PRIOR_ART_UPDATE.md). K7a xác nhận gain PQ nhỏ của carry OFF dưới gate và proxy riêng, không xác nhận gain ViSQOL hoặc speedup; kết quả này không quy lỗi cho transformer nói chung.
 
 K6 KILL loại tuyến clean-first10s reference dưới headroom gate đã khóa; đây không phải upper bound đã chứng minh cho mọi reference conditioning. V0 KILL loại split-residual trong separator/codec/scope đã thử; sự tăng metric ở mix không thay gate degraded pseudo-vocal. Localisation v29 thiếu hai separator qua TRAIN nên chưa có phép đo để quy lỗi cho VAE hoặc transformer. Ba kết quả trả lời ba câu hỏi khác nhau, không gộp thành kết luận rằng vocal separation nói chung không có ích. [K6](K6_PILOT_VERDICT.md), [V0](V_TRACK.md), [localisation](../v29/LOCALISATION_REPORT.md).
 

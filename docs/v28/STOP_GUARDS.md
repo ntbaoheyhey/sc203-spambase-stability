@@ -18,3 +18,7 @@ Bảng dưới giữ nguyên văn yêu cầu người dùng; áp dụng từ phi
 | Gate deadlock: gate kỹ thuật do Codex đặt khóa toàn bộ thực nghiệm, remedies hết rồi dừng. | Phân biệt gate khoa học và gate kỹ thuật; release kỹ thuật có bằng chứng theo PRE-APPROVAL 11/11, ghi lý do/ngưỡng/thời điểm trước outcome phụ thuộc gate rồi làm tiếp. |
 
 Gate khoa học (margin prereg, WIN/KILL, cohort, estimator, seed, F8) không bao giờ được nới. Gate kỹ thuật chỉ kiểm hạ tầng: được gỡ nếu sai khác số học nhỏ hơn margin prereg nhỏ nhất ít nhất 1000 lần, hoặc lỗi nằm ở harness/comparator thay vì dữ liệu. Ruling v28b là preapproval cụ thể cho r4; không mở thêm parity. Không kết thúc với “không còn hành động hợp lệ” khi còn PREPARED. Khi thật sự vướng gate khoa học/người dùng, ghi DECISION_REQUEST với phương án vào CHAT_OUTBOX và tiếp tục paper/A/learning còn hợp lệ.
+
+## Trạng thái sau K7a scale — 18/11/2026 UTC
+
+K7a COMPLETE/verified: WIN qua PQ nhỏ trên confirmation 56; ViSQOL/runtime CI cắt 0, năm whole NI PASS. Sáu primary scale đã hoàn tất. Không chạy lại preparer/verifier/reporter có receipt hoặc mở compute mới. Test60/F8, V0, AudioSR quality và K3 common giữ gate/phạm vi cũ. Tiếp xử lý correction A đã giao và cập nhật hồ sơ khi có evidence mới. [Verdict](../v29/K7A_SCALE_VERDICT.md), [readiness](../v29/PAPER_READINESS.md).

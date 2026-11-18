@@ -1,6 +1,6 @@
 # Bản nháp mở đầu — audit pipeline phục hồi âm nhạc
 
-Bản làm việc nội bộ, nối với [phương pháp](PAPER_METHODS_DRAFT.md) và [kết quả](../v28/PAPER_RESULTS_DRAFT.md). Bộ [trích dẫn cốt lõi và phạm vi đọc](PAPER_REFERENCES.md) đi kèm bản BibTeX. K7a chưa có verdict scale; phần tóm tắt cuối phải được hoàn thiện sau aggregate đủ cohort. Không dùng bản này để thay protocol hoặc mở thêm thực nghiệm.
+Bản làm việc nội bộ, nối với [phương pháp](PAPER_METHODS_DRAFT.md) và [kết quả](../v28/PAPER_RESULTS_DRAFT.md). Bộ [trích dẫn cốt lõi và phạm vi đọc](PAPER_REFERENCES.md) đi kèm bản BibTeX. Sáu primary scale đã có verdict độc lập; K7a bổ sung gain PQ nhỏ trên proxy, không xác nhận gain ViSQOL hoặc speedup. Không dùng bản này để thay protocol hoặc mở thêm thực nghiệm.
 
 ## Vấn đề và câu hỏi nghiên cứu
 
@@ -10,7 +10,7 @@ Nghiên cứu giữ weights cố định và thay từng cơ chế theo các đ�
 
 ## Phần đóng góp có bằng chứng
 
-Kết quả chính là phép cô lập chunk dư cùng so sánh quality/runtime theo nguồn trên cohort TRAIN đã khóa. K1+ cho thấy chính sách dừng trong cấu hình này cải thiện các endpoint đuôi đã chọn và giảm chi phí suy luận. K2 và K5 cho gain metric nhỏ với chi phí/trade-off riêng. K3 và K7b không đạt quy tắc WIN trên endpoint chính; các kết quả âm được giữ cạnh kết quả dương. K7a được hoàn tất theo protocol riêng trước khi viết kết luận đầy đủ. [Các verdict và CI](../v28/PAPER_RESULTS_DRAFT.md).
+Kết quả chính là phép cô lập chunk dư cùng so sánh quality/runtime theo nguồn trên cohort TRAIN đã khóa. K1+ cho thấy chính sách dừng trong cấu hình này cải thiện các endpoint đuôi đã chọn và giảm chi phí suy luận. K2 và K5 cho gain metric nhỏ với chi phí/trade-off riêng; K7a đạt WIN qua PQ nhỏ khi bỏ carry trên proxy, với ViSQOL và runtime CI cắt 0. K3 và K7b không đạt quy tắc WIN trên endpoint chính; các kết quả âm được giữ cạnh kết quả dương. [Các verdict và CI](../v28/PAPER_RESULTS_DRAFT.md).
 
 Phần phương pháp báo tường minh đơn vị nguồn, support của metric, lựa chọn pilot, continuation, missingness và phạm vi bootstrap. Đây là cách làm cho bằng chứng có thể kiểm lại, chưa phải một estimator mới hoặc chứng minh coverage sau mọi bước chọn. Các receipt nối package đã commit với source/cohort hashes và kết quả Kaggle; lịch sử này không được gọi là đăng ký trước qua một registry độc lập. [Phương pháp và chronology](PAPER_METHODS_DRAFT.md).
 

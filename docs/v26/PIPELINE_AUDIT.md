@@ -1,3 +1,21 @@
+## Cập nhật 2026-11-18T18:34:26.406568+00:00 — K7a WIN qua PQ nhỏ; K7b NULL; sáu primary scale hoàn tất.
+
+K7a WIN confirmation56 đã kiểm; report/figure/R2 theo receipt đầy đủ. Latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local 7c37ccd6bd; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR45-C1 đóng1/1; AGR46 đã kiểm và giao C1, AGR43-C1 giữ request hiện có. [K7a verdict](../v29/K7A_SCALE_VERDICT.md), [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T183426Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T183426Z.json).
+
+## Cập nhật 2026-11-18T18:32:53.232798+00:00 — K7a 48/48 scale đã kiểm
+
+Waveform 48/48 scale scorer verified; latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local 7c37ccd6bd; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR45-C1 đóng1/1; AGR43-C1/AGR46 giữ request hiện có. [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T183253Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T183253Z.json).
+
+## Cập nhật 2026-11-18T18:31:21.328276+00:00 — K7a WIN nhỏ đã kiểm, primary K hoàn tất
+
+K7a **WIN trên confirmation 56**, N10−L10 (carry OFF−ON), primary raw blend_mean: ΔPQ +0.010451608 [+0.001462799; +0.021424768], ΔViSQOL +0.001846464 [-0.002020856; +0.006082729]. Chỉ PQ đạt superiority; CI ViSQOL cắt 0. Cả năm whole NI gates PASS; aligned sensitivity cũng WIN, không required missingness. Whole raw FAD +0.000547174 [-0.002094088; +0.002226215] chỉ NI. Runtime -0.046233640 [-0.132388239; +0.051280342] s/source, CI cắt 0, chưa xác nhận speedup. Gain PQ nhỏ trên proxy ghép variants, không là cải thiện cảm nhận/robotic hoặc natural-song generality. [Verdict và evidence](../v29/K7A_SCALE_VERDICT.md).
+
+L10 ghi decoded chunks trong wall_s, N10 không ghi; cả hai giữ carry encoding. Runtime gồm chênh I/O, không tách riêng chi phí conditioning; không trừ I/O, tính CI điều chỉnh hoặc chạy lại inference. Test 60 giữ đóng, F8 trống; AudioSR quality park, K3 common INCOMPLETE. Không còn job K đang chạy hoặc cần submit. Readiness vẫn NOT_READY_FOR_TARGET_SUBMISSION; AGR46 đã kiểm và giao C1, AGR43-C1 giữ request. [Receipt](../../outputs/v29/provenance/k7_scale_verdict_verified.json).
+
+## Cập nhật 2026-11-18T18:29:13.630910+00:00 — K7a 48/48 scale đã kiểm
+
+Waveform 48/48 scale scorer verified; latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local 7c37ccd6bd; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR45-C1 đóng1/1; AGR43-C1/AGR46 giữ request hiện có. [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T182913Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T182913Z.json).
+
 ## Cập nhật 2026-11-18T18:21:31.276331+00:00 — K7a 48/48 scale đã kiểm
 
 Waveform 48/48 scale scorer verified; latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local b32eb80cd3; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR45-C1 đóng1/1; AGR43-C1/AGR46 giữ request hiện có. [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T182131Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T182131Z.json).

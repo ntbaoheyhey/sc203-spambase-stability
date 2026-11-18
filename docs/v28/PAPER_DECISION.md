@@ -1,8 +1,12 @@
 # Quyết định paper hiện hành — K có gain nhỏ, localisation chưa qua gate
 
-Ưu tiên mentor về định vị lỗi đã được thực hiện tới selection TRAIN và verdict v29. **Không đủ separator để định vị VAE/transformer**; test60 giữ đóng, không nới gate. K-track có K1+ WIN, K5 WIN nhỏ, K2 WIN nhỏ trên confirmation56 và K3 Z646 NULL trên confirmation 56; K7b latent scale cũng NULL, cả hai primary CIs âm. Mục tiêu A*/A hoặc Q1/Q2 không đổi; chưa cam kết venue hoặc gọi hồ sơ đã đủ. [Venue facts theo năm/ngành](VENUE_EVIDENCE.md).
+Ưu tiên mentor về định vị lỗi đã được thực hiện tới selection TRAIN và verdict v29. **Không đủ separator để định vị VAE/transformer**; test60 giữ đóng, không nới gate. K-track có K1+ WIN, K5 WIN nhỏ, K2 WIN nhỏ trên confirmation56 và K3 Z646 NULL trên confirmation 56; K7b latent scale cũng NULL, cả hai primary CIs âm. K7a waveform WIN nhỏ qua PQ trên confirmation 56; ViSQOL/runtime CI cắt 0. Mục tiêu A*/A hoặc Q1/Q2 không đổi; chưa cam kết venue hoặc gọi hồ sơ đã đủ. [Venue facts theo năm/ngành](VENUE_EVIDENCE.md).
 
 ## Bằng chứng hiện có
+
+K7a **WIN trên confirmation 56**, N10−L10 (carry OFF−ON), primary raw blend_mean: ΔPQ +0.010451608 [+0.001462799; +0.021424768], ΔViSQOL +0.001846464 [-0.002020856; +0.006082729]. Chỉ PQ đạt superiority; CI ViSQOL cắt 0. Cả năm whole NI gates PASS; aligned sensitivity cũng WIN, không required missingness. Whole raw FAD +0.000547174 [-0.002094088; +0.002226215] chỉ NI. Runtime -0.046233640 [-0.132388239; +0.051280342] s/source, CI cắt 0, chưa xác nhận speedup. Gain PQ nhỏ trên proxy ghép variants, không là cải thiện cảm nhận/robotic hoặc natural-song generality. [Verdict và evidence](../v29/K7A_SCALE_VERDICT.md).
+
+L10 ghi decoded chunks trong wall_s, N10 không ghi; cả hai giữ carry encoding. Runtime gồm chênh I/O, không tách riêng chi phí conditioning; không trừ I/O, tính CI điều chỉnh hoặc chạy lại inference.
 
 K5 R10−U10, xác nhận 56 nguồn ngoài selection8: raw whole ΔViSQOL +0,003278766 [+0,001168030; +0,005522116], ΔPQ +0,000511323 [−0,001978128; +0,003138721]. **WIN theo prereg**, cả năm CI-bound NI gates PASS. FAD tăng +0,003457225 [+0,000042735; +0,006936562], xấu đi nhưng vẫn trong margin +0,02; gain ViSQOL rất nhỏ, không có claim cảm nhận/robotic. Runtime tăng +0,039770706 s/source [+0,028565042; +0,050153054], cùng 10 NFE; aligned cũng WIN. [Verdict và evidence](K5_SCALE_VERDICT.md).
 
@@ -22,7 +26,7 @@ Selection r2 đã COMPLETE, kiểm một output selection và 93 screen metadata
 
 | Framing | Đánh giá hiện tại | Bằng chứng còn thiếu |
 |---|---|---|
-| K: audit pipeline và can thiệp không retrain | K1+ có quality/runtime gain; K2/K5 có gain nhỏ với FAD trade-off và runtime tăng | K7a scale verdict, same-defect generality trên model mở khác, cơ chế và phạm vi có ý nghĩa |
+| K: audit pipeline và can thiệp không retrain | K1+ có quality/runtime gain; K2/K5 có gain nhỏ với FAD trade-off và runtime tăng | Same-defect quality generality trên model mở khác, cơ chế và ý nghĩa cảm nhận; K7a đã hoàn tất với gain PQ nhỏ trên proxy |
 | v29 localisation | Vòng này không định vị được; kết quả phương pháp âm do TRAIN_SELECTION_INSUFFICIENT | Không thể lấp bằng model duy nhất hoặc threshold search; muốn tiếp cần thiết kế độc lập trên TRAIN/fresh |
 | K+V như phương pháp có lợi | Chưa được hỗ trợ | Không ghép V0/v29 âm thành gain; có thể dùng như giới hạn thiết kế nếu câu hỏi paper mạch lạc |
 
@@ -34,8 +38,8 @@ Clock fix/shortfall đã có trước ở [SonicMaster PR5](../v27/UPSTREAM_PRIO
 
 ## Công việc được phép tiếp tục
 
-- K1+/K2/K5/K3 primary scale đã xác minh; K3 NULL và pooled common INCOMPLETE giữ riêng. K7b scale NULL đã xác minh; chỉ K7a tiếp scorer/aggregate cùng owner theo cohort và gate đã khóa. [K3 verdict](../v29/K3_SCALE_VERDICT.md).
-- AudioSR là model bổ sung duy nhất đã chọn trước outcome. Cost-r2 chạy thành công nhưng reserved memory vượt gate 14 GiB, nên quality park; không thay bằng allocated memory, đổi settings hoặc chọn model khác sau kết quả. K7a tiếp theo gate riêng đã khóa trên proxy; K7b đã có NULL; không suy generality nhạc thật.
+- K1+/K2/K3/K5/K7a/K7b primary scale đã xác minh. K3 NULL/common INCOMPLETE giữ riêng; K7a WIN qua PQ và K7b NULL trên proxy. Không còn compute K được phép cần chạy; chỉ đồng bộ hồ sơ và kiểm claim. [K7a](../v29/K7A_SCALE_VERDICT.md), [K3](../v29/K3_SCALE_VERDICT.md).
+- AudioSR là model bổ sung duy nhất đã chọn trước outcome. Cost-r2 chạy thành công nhưng reserved memory vượt gate 14 GiB, nên quality park; không thay bằng allocated memory, đổi settings hoặc chọn model khác sau kết quả. K7a đã WIN nhỏ trên proxy, K7b NULL; cả hai không chứng minh generality nhạc thật.
 - AGR33–38 đã đóng sau một vòng sửa; AGR39/40 đã đóng correction1/1; AGR41 correction1/1 đã đóng, resource UNKNOWN và dependency claim sai bị loại. Các claim chưa kiểm hoặc không có nguồn không đi vào paper. [Review](AG34_AG35_REVIEW.md), [AGR36–39](../v29/AG36_39_FINAL_REVIEW.md).
 - Giữ test60 bất biến/không chạy do selection fail. F8 trống; test ngoài subset không chạm. Không tìm thêm separator/ngưỡng, không mở V0/V1 hoặc taxonomy.
 
@@ -44,7 +48,7 @@ Clock fix/shortfall đã có trước ở [SonicMaster PR5](../v27/UPSTREAM_PRIO
 K7b đã hoàn tất scale qua route cùng owner; không chạy lại preparer/verifier/reporter đã có receipt. Pilot INCONCLUSIVE_PILOT / SCALE_TO_64 là lịch sử, không kết luận gain. [Pilot](../v29/K7B_PILOT_VERDICT.md), [scale](../v29/K7B_SCALE_VERDICT.md). AudioSR cost-r2 giữ NOT_CHEAP_AT_LOCKED_SETTINGS; quality chưa đo và park. [Bằng chứng](../v29/AUDIOSR_COST_VERDICT.md).
 
 
-K7a waveform pilot đủ 16 nguồn: **INCONCLUSIVE_PILOT / SCALE_TO_64**, selection 8 chọn N10 (carry OFF) so L10. Confirmation 8 ΔPQ +0.005624188 [-0.008067034; +0.019423789], ΔViSQOL -0.002735404 [-0.006069583; +0.000471003]; cả hai CI cắt 0. Chỉ point gate cho phép scale, chưa gain/WIN. Ba shared stages dùng lại, N10/L10 giữ nguyên. [Verdict và evidence](../v29/K7A_PILOT_VERDICT.md).
+Lịch sử trước scale: K7a waveform pilot đủ 16 nguồn: **INCONCLUSIVE_PILOT / SCALE_TO_64**, selection 8 chọn N10 (carry OFF) so L10. Confirmation 8 ΔPQ +0.005624188 [-0.008067034; +0.019423789], ΔViSQOL -0.002735404 [-0.006069583; +0.000471003]; cả hai CI cắt 0. Khi đó chỉ point gate cho phép scale, chưa có gain xác nhận. Ba shared stages dùng lại, N10/L10 giữ nguyên. [Verdict và evidence](../v29/K7A_PILOT_VERDICT.md).
 
 
 ## Đánh giá mức sẵn sàng cho venue — 2026-11-18T11:59:46.755705+00:00
@@ -57,12 +61,17 @@ K7a waveform pilot đủ 16 nguồn: **INCONCLUSIVE_PILOT / SCALE_TO_64**, selec
 | Có cơ chế/ý tưởng mới độc lập prior art? | Clock geometry có upstream PR5; mỗi-step audio consensus có A²SB | Novelty chỉ ở cô lập chunk dư và bằng chứng cụ thể; không nhận ý tưởng cũ là mới |
 | Có tổng quát ngoài setup chính? | AudioSR code pattern đã đọc, cost gate không qua; quality NOT_MEASURED | Chưa có experimental generality; giữ park, không đổi settings/model |
 | Có định vị lỗi vocal? | TRAIN_SELECTION_INSUFFICIENT, test 60 chưa chạy | Báo giới hạn phương pháp; không quy lỗi VAE/transformer |
-| Có kết luận đầy đủ của các K được phép? | K3 và K7b primary NULL đã kiểm; K7a scale theo gate riêng | Hoàn tất K7a trước đánh giá cuối, giữ cả NULL/KILL/INCONCLUSIVE |
+| Có kết luận đầy đủ của các K được phép? | K7a WIN qua PQ; K3/K7b primary NULL; các scale đã kiểm đủ | Giữ cả WIN/NULL/KILL/INCONCLUSIVE; không suy hoàn tất compute là đủ đóng góp |
 | CI có bao trùm mọi bước chọn/tiếp tục? | Pointwise source bootstrap; chưa hiệu chuẩn conditional/family-wise coverage | Hạn chế diễn giải, không tự gọi toàn bộ confirmation 56 độc lập với pilot gate |
 
 [Đọc so sánh Clean-FID và Implementation Matters](../v29/LEARNING_v29.md) giúp đánh giá mức hiểu biết mà audit đem lại. Đây không là yêu cầu chạy thêm hoặc thay scientific gate; chưa chọn venue, gửi bài hoặc công bố artifact.
 
 
-## Cập nhật sau K7b scale — 2026-11-18T15:55:54.284069+00:00
+## Lịch sử trước K7a: cập nhật sau K7b scale — 2026-11-18T15:55:54.284069+00:00
 
 K7b đóng thêm một hướng can thiệp đã thử: latent consensus không xác nhận gain trên proxy khóa, cả PQ và ViSQOL primary giảm. Không chọn lại arm, endpoint hoặc cửa sổ từ các bảng mô tả. Kết quả này không giải quyết khoảng trống generality, ý nghĩa cảm nhận hoặc attribution vocal; đánh giá mức sẵn sàng A*/A hay Q1/Q2 vẫn chưa đủ cơ sở cam kết. K7a còn 28/48 scorer scale đã kiểm tại snapshot; tiếp đúng protocol trước kết luận cuối. [Evidence K7b](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T155432Z.json).
+
+
+## Đánh giá sau toàn bộ primary scale — 2026-11-18T18:31:21.328276+00:00
+
+**NOT_READY_FOR_TARGET_SUBMISSION**. K7a bổ sung một hiệu ứng PQ nhỏ khi bỏ carry conditioning trong proxy đã khóa, không giải quyết generality, attribution vocal hoặc validation cảm nhận. K1+ vẫn là kết quả chính; K2/K5/K7a là các can thiệp bổ sung có phạm vi/trade-off riêng. Giữ framing audit pipeline, chưa nhận đây là phương pháp tổng quát K+V. [Đánh giá cuối cho evidence vòng này](../v29/PAPER_READINESS.md), [chỉ mục](../v29/PAPER_EVIDENCE_INDEX.md). Không mở thêm compute, model, separator, cohort, metric hoặc gate để cải thiện nhãn venue.

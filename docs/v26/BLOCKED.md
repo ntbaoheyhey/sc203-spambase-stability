@@ -1,3 +1,9 @@
+## Cập nhật 2026-11-18T18:31:21.328276+00:00 — K7a WIN nhỏ đã kiểm, primary K hoàn tất
+
+K7a **WIN trên confirmation 56**, N10−L10 (carry OFF−ON), primary raw blend_mean: ΔPQ +0.010451608 [+0.001462799; +0.021424768], ΔViSQOL +0.001846464 [-0.002020856; +0.006082729]. Chỉ PQ đạt superiority; CI ViSQOL cắt 0. Cả năm whole NI gates PASS; aligned sensitivity cũng WIN, không required missingness. Whole raw FAD +0.000547174 [-0.002094088; +0.002226215] chỉ NI. Runtime -0.046233640 [-0.132388239; +0.051280342] s/source, CI cắt 0, chưa xác nhận speedup. Gain PQ nhỏ trên proxy ghép variants, không là cải thiện cảm nhận/robotic hoặc natural-song generality. [Verdict và evidence](../v29/K7A_SCALE_VERDICT.md).
+
+L10 ghi decoded chunks trong wall_s, N10 không ghi; cả hai giữ carry encoding. Runtime gồm chênh I/O, không tách riêng chi phí conditioning; không trừ I/O, tính CI điều chỉnh hoặc chạy lại inference. Test 60 giữ đóng, F8 trống; AudioSR quality park, K3 common INCOMPLETE. Không còn job K đang chạy hoặc cần submit. Readiness vẫn NOT_READY_FOR_TARGET_SUBMISSION; AGR46 đã kiểm và giao C1, AGR43-C1 giữ request. [Receipt](../../outputs/v29/provenance/k7_scale_verdict_verified.json).
+
 ## Hiệu lực 2026-11-18T17:27:56.967347+00:00 — K7a aggregate đã admission
 
 Waveform đủ64 score receipts và bốn bundle COMPLETE/verified. Aggregate cùng owner RUNNING từ commit10ed7761c9; không còn blocker hạ tầng cho route này, chưa có verdict scale. Giữ K7b NULL, K3 primary NULL/common INCOMPLETE và các scientific gates đóng. [Launch](../../outputs/v29/provenance/k7a_owner_aggregate_launch_verified.json). R2 năm trang đã cập nhật, sơ đồ coverage chỉ render geometry có sẵn; đánh giá readiness trước K7a chưa là kết luận cuối. [Assessment](../v29/PAPER_READINESS.md).

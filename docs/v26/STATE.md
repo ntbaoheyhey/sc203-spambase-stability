@@ -1,4 +1,4 @@
-2026-11-18T18:21:31.276331+00:00 — K7b NULL đã kiểm; K7a 48/48 scale verified.
+2026-11-18T18:34:26.406568+00:00 — K7a WIN qua PQ nhỏ; K7b NULL; sáu primary scale hoàn tất.
 DRIFT mục tiêu v29: định vị lỗi bằng tách vocal
 V29 SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT; test60 đóng, F8 trống.
 K1+ WIN64; K2/K5 WIN confirmation56 nhỏ; K6/V0 KILL; không claim robotic/generality.
@@ -7,13 +7,13 @@ K7b L_grid−W_grid NULL confirmation56; raw PQ/ViSQOL âm; năm whole NI PASS, 
 Aligned NULL; proxy ghép variants, không natural-song; không chọn lại arm/gate.
 Aggregate tietietie/sc203-v26-k7-latent-owner-aggregate-r2 COMPLETE/verified, private.
 27 output hashes, 25 result pins, đủ 64 score receipts và 10.000 FAD draw IDs.
-K7a score64/bundle4 verified; aggregate RUNNING; chưa verdict được kiểm độc lập.
-CPU exact refs 18:21 UTC: tietietie/sc203-v26-k7-owner-aggregate-r1.
+K7a WIN confirmation56 đã kiểm; report/figure/R2 theo receipt đầy đủ.
+CPU exact refs 18:34 UTC: không có trong snapshot.
 A: AGR45-C1 đóng1/1; AGR46 đã kiểm mẫu4/1/2 và giao C1; AGR43-C1 chưa giao.
 AudioSR NOT_CHEAP, quality park; target venue chưa đủ cơ sở cam kết.
-PR4 draft; HEAD local b32eb80cd3; đồng bộ R2/PDF và PR theo receipt, không suy đã push.
-STOP root/W vắng; disk 140.92 GiB; dispatcher25825/caffeinate25827, automation giữ nguyên.
+PR4 draft; HEAD local 7c37ccd6bd; đồng bộ R2/PDF và PR theo receipt, không suy đã push.
+STOP root/W vắng; disk 140.56 GiB; dispatcher25825/caffeinate25827, automation giữ nguyên.
 NEXT_ACTIONS:
-1. `.qa/v15-remote/bin/python scripts/v29/verify_k7_owner_aggregate.py` sau COMPLETE/collection, chỉ khi receipt chưa tồn tại.
-2. `.qa/v15-remote/bin/python scripts/v29/report_k7_scale.py` sau receipt, chỉ khi report chưa tồn tại.
-3. `.qa/v15-remote/bin/python scripts/v29/render_k_scale_evidence.py` sau verdict, backup artifacts cũ trước render.
+1. `cat /Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md` để nhận correction AGR43-C1/AGR46-C1, chỉ nhập file mới.
+2. `git diff --check -- docs/v26 docs/v28 docs/v29` trước commit các cập nhật hồ sơ thực chất; không chạy lại K.
+3. `gh pr view 4 --repo ntbaoheyhey/sc203-spambase-stability --json headRefOid,isDraft,baseRefName,body` để kiểm đồng bộ.

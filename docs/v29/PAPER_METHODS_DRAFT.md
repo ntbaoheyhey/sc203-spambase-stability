@@ -1,6 +1,6 @@
 # Bản nháp phương pháp — audit các can thiệp đã khóa
 
-Bản nội bộ dựa trên các prereg và receipt hiện có; không mở thí nghiệm, thay estimator hoặc sửa gate. Bối cảnh và contribution ở [bản nháp mở đầu](PAPER_INTRO_DRAFT.md). Kết quả nằm ở [bản nháp results](../v28/PAPER_RESULTS_DRAFT.md); trạng thái thực thi có thời điểm ở [STATE](../v26/STATE.md). K7a chưa có verdict scale khi viết bản này.
+Bản nội bộ dựa trên các prereg và receipt hiện có; không mở thí nghiệm, thay estimator hoặc sửa gate. Bối cảnh và contribution ở [bản nháp mở đầu](PAPER_INTRO_DRAFT.md). Kết quả nằm ở [bản nháp results](../v28/PAPER_RESULTS_DRAFT.md); trạng thái thực thi có thời điểm ở [STATE](../v26/STATE.md). K1+/K2/K3/K5/K7a/K7b primary scale đều đã kiểm đủ cohort; [receipt K7a](../../outputs/v29/provenance/k7_scale_verdict_verified.json) bổ sung vào provenance cùng các verdict riêng.
 
 ## Câu hỏi, đối chứng và đơn vị phân tích
 

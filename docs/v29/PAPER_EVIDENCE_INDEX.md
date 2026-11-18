@@ -10,7 +10,7 @@
 | K2: peak scaling | WIN confirmation 56; gain metric nhỏ, runtime tăng. | [K2](K2_SCALE_VERDICT.md) | [Receipt](../../outputs/v29/provenance/k2_scale_verdict_verified.json) |
 | K3: decode support | Raw NULL; aligned INCONCLUSIVE. Pooled common vẫn INCOMPLETE, p0 bất biến. | [K3](K3_SCALE_VERDICT.md) | [Receipt primary](../../outputs/v29/provenance/k3_scale_verdict_verified.json) |
 | K5: lưới Euler | WIN confirmation 56; gain nhỏ, FAD xấu đi trong NI, runtime tăng. | [K5](../v28/K5_SCALE_VERDICT.md) | [Receipt](../../outputs/v28/provenance/k5_scale_verdict_verified.json) |
-| K7a: carry OFF | Đủ score 64 và bundle 4; aggregate N10−L10 đang chạy, chưa verdict. | [Pilot](K7A_PILOT_VERDICT.md), [STATE](../v26/STATE.md) | [Launch](../../outputs/v29/provenance/k7a_owner_aggregate_launch_verified.json) |
+| K7a: carry OFF | WIN confirmation 56 qua PQ nhỏ; ViSQOL/runtime CI cắt 0; proxy và I/O caveat giữ nguyên. | [K7a](K7A_SCALE_VERDICT.md) | [Receipt](../../outputs/v29/provenance/k7_scale_verdict_verified.json) |
 | K7b: latent consensus | NULL confirmation 56; hai primary CIs âm; không là equivalence hay benchmark phủ định A²SB. | [K7b](K7B_SCALE_VERDICT.md) | [Receipt](../../outputs/v29/provenance/k7b_scale_verdict_verified.json) |
 | K6: oracle conditioning | KILL tuyến đã thử; không mở input/self-reference. | [K6](../v28/K6_PILOT_VERDICT.md) | [Decision](../../outputs/v25/jobs/v26-k6-aggregate-oracle-pilot-r1/collected/pilot-aggregate/pilot-decision.json) |
 | K4 và long proxy | Exploratory INCONCLUSIVE; proxy không là nhạc liên tục thật. | [K4](../v27/K4_POSITION_REPORT.md), [long proxy](../v28/K1PLUS_LONG_PROXY_REPORT.md) | Các report dẫn hash/result gốc riêng; không gộp vào scale |
