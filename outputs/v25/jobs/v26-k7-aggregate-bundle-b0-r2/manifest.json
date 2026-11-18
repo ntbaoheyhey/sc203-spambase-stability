@@ -212,12 +212,18 @@
     "k7_score_bundle.py": "757c58a81d5f2a01fdcc8d69d758ed764c01cd8d8d22c09ce2f352109923808f"
   },
   "script_sha256": "ca6150a7c2200eb635a4f338d45d326cd9c2a3ef0071647499180f3a3a5c5a6a",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k7-aggregate-bundle-b0-r2/collected/k7-score-bundle/result.json",
+      "bytes": 115801,
+      "sha256": "5e740b824db9da8a67cbfa1db5ff11b109771009e1ad732257b3b6bd5ac4e773"
+    }
+  ],
+  "start_utc": "2026-11-18T17:11:27.720159+00:00",
+  "end_utc": "2026-11-18T17:13:14.380739+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.006011335193333333,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -245,5 +251,86 @@
     "4246"
   ],
   "phase": "scale",
-  "same_owner_mount_remedy": 1
+  "same_owner_mount_remedy": 1,
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "b2cdc7ab04aaf449a7cfb132d03e301730ae09621ddb072de3a5912e3e4c20e0"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28.md",
+      "sha256": "b3f4295ee54e7d46174c365c013edd0fe7e26ef47943de587e84a129ac4c16dd"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28a.md",
+      "sha256": "a564db99539ad874843d06c269d7984e6ba7f7e036e4443dcb1a45863709cf22"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28b.md",
+      "sha256": "effe7f3e745f018cb9646ff66f2a3502fe1876071de8fb193d1bae16720ca545"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v27/LEARNING_v27.md",
+      "sha256": "86c30c343d17632e94fd97a5d008ab682423588470bd6b741819c43d1c7e3162"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/LEARNING_v28.md",
+      "sha256": "ef5946ef3ce7d606db8ee8eafdfd484c85cafb41b7b92d9ac8c2a081a1d05e1a"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v29/LEARNING_v29.md",
+      "sha256": "14d1e9049a365228c1ff97308cfc2b3a930bcd69b1ed0d6ab9fa0eb7b6cb1d0f"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "07c4a82a2da94ed2d47d6d534fe72363819da01af2c603ad10c11894f6584943"
+    }
+  ],
+  "submission_commit": "4c09d63efce46e2640eca7959f2dea0af07d6ef4",
+  "capacity_before": {
+    "observed_utc": "2026-11-18T17:11:22.083363+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-18T17:11:27.720147+00:00",
+    "kernel_ref": "tietietie/sc203-v26-k7-aggregate-bundle-b0-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "tietietie",
+      "pages": 4,
+      "scoped_refs": 223,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145826781,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-18T17:13:12.014460+00:00",
+  "remote_log": {
+    "kernel_ref": "tietietie/sc203-v26-k7-aggregate-bundle-b0-r2",
+    "bytes": 804,
+    "sha256": "cac806f2af1cc5eb49638af0dfbe92e149966c5c869bb32c167c372f9877fa09",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

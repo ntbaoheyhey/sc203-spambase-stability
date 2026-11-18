@@ -11,7 +11,7 @@ directions <- c(pq = 'Dương: điểm dự đoán tăng', visqol = 'Dương: MO
 regions <- c(tail = 'tail', whole = 'whole', last3 = 'last3', blend_mean = 'blend mean')
 
 draw <- function() {
-  par(mfrow = c(2, 2), oma = c(5.3, 0.4, 3.3, 0.4), mar = c(4.2, 7.6, 3.2, 1.1),
+  par(mfrow = c(2, 2), oma = c(6.3, 0.4, 3.3, 0.4), mar = c(4.2, 7.6, 3.2, 1.1),
       family = 'Arial', las = 1, cex = 0.89, col.axis = '#344352', col.lab = '#344352')
   for (metric in c('pq', 'visqol', 'runtime', 'fad')) {
     r <- d[d$metric == metric, ]
@@ -47,7 +47,8 @@ draw <- function() {
     if (any(!c('K7a', 'K7b') %in% items))
       paste0(paste(c('K7a', 'K7b')[!c('K7a', 'K7b') %in% items], collapse = ', '),
              ' chưa có verdict scale. K7 là proxy ghép variants, không phải nhạc liên tục tự nhiên.') else
-      'K7 dùng proxy ghép variants, không phải bài nhạc 90 s liên tục tự nhiên.'
+      'K7 dùng proxy ghép variants, không phải bài nhạc 90 s liên tục tự nhiên.',
+    'K7a runtime gồm chênh I/O: L10 ghi chunks, N10 không ghi; cả hai giữ carry encoding.'
   )
   for (i in seq_along(notes)) mtext(notes[i], side = 1, outer = TRUE, line = i + 0.1,
                                   adj = 0.02, cex = 0.72, col = '#52616e')
