@@ -121,6 +121,10 @@ def main():
     frame=json.loads(cp.read_text());jobtag='-b2' if batch2 else ''
     excluded=set(frame['excluded_source_ids']);inputs=[dict(ref=str(cp),sha256=sha(cp))]
     if args.k7:
+        sys.path.insert(0, 'scripts/v28')
+        from k7_prerequisites import scale_prerequisite
+        scale_inputs, _ = scale_prerequisite()
+        inputs.extend(dict(ref=str(p), sha256=sha(p)) for p in scale_inputs)
         k1cp=Path('outputs/v26/cohorts/k1plus_train64.json')
         for job,relative,status in [
             ('v26-k1plus-aggregate-pilot-r1','pilot-aggregate/result.json','COMPLETE_FRESH_PILOT_AGGREGATE'),

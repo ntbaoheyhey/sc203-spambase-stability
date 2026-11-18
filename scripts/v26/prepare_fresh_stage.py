@@ -21,6 +21,7 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3', 'k5', 'k7'])
+    parser.add_argument('--owner', choices=['aajayagh', 'lquangnhtt'])
     phase_args=parser.add_mutually_exclusive_group()
     phase_args.add_argument('--long-proxy', action='store_true')
     phase_args.add_argument('--scale-part',type=int,choices=range(3))
@@ -28,6 +29,11 @@ def main():
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp = Path('outputs/v26/cohorts') / (args.item + '_train64.json')
     cohort = json.loads(cp.read_text())
+    extra_inputs = []
+    if args.item == 'k7':
+        sys.path.insert(0, 'scripts/v28')
+        from k7_prerequisites import scale_prerequisite
+        extra_inputs, _ = scale_prerequisite()
     assert cohort['status'] == 'LOCKED_FRESH_TRAIN_PAIRED_COHORT'
     assert cohort['restoration_scores_read'] == cohort['metric_calls'] == 0
     assert subprocess.check_output(['git', 'show', 'HEAD:' + str(cp)]) == cp.read_bytes()
@@ -57,7 +63,11 @@ def main():
     assert len({r['source_id'] for r in rows}) == 16
     clean_stages = sorted({(r['clean_stage_ref'], r['clean_stage_sha256']) for r in rows})
     owner='lquangnhtt' if args.item in ['k5','k7'] else 'aajayagh'
-    assert all(ref.startswith(owner+'/sc203-') for ref,_ in clean_stages)
+    recruitment_owner = owner
+    if args.owner:
+        assert args.item == 'k7', 'Owner routing is scoped to the unsubmitted K7 cohort'
+        owner = args.owner
+    assert all(ref.startswith(recruitment_owner+'/sc203-') for ref,_ in clean_stages)
     prereg = Path('docs/v26/prereg') / ('K1plus.md' if args.item == 'k1plus' else args.item.upper()+'.md')
     files = {'fresh_stage_worker.py': Path('scripts/v26/fresh_stage_worker.py').read_text(),
              'train_stage_worker.py': Path('scripts/v25/train_stage_worker.py').read_text()}
@@ -67,6 +77,19 @@ def main():
     spec = dict(cohort=cohort, cohort_sha256=sha(cp), rows=rows, phase=phase,
                 clean_stages=[dict(ref=ref, sha256=digest) for ref, digest in clean_stages],
                 max_transfer_bytes=1_000_000_000)
+    if owner != recruitment_owner:
+        # Reuse the existing pinned Hugging Face C-staging route. No sharing or
+        # cross-owner transport is introduced; every C hash must match on Kaggle.
+        original = {}
+        for ref, digest in clean_stages:
+            path, _, result = verified(ref.split('/sc203-')[1], 'train-stage/result.json')
+            assert sha(path) == digest
+            extra_inputs.append(path)
+            original.update({r['source_id']: r for r in result['rows'] if r['eligible_for_cohort']})
+        ids = list(dict.fromkeys(r['source_id'] for r in rows))
+        spec['native_clean_restage'] = dict(items=[original[s] for s in ids],
+            dataset_revision=cohort['dataset_revision'], pool_sha256=cohort['sampling_frame_sha256'],
+            max_transfer_bytes=1_000_000_000)
     if phase=='scale':spec.update(scale_part=args.scale_part,pilot_gate=dict(sha256=sha(gate),next_action=gr['next_action']))
     if heldout:spec.update(heldout_plan=heldout,pilot_gate_result=gr)
     phase_tag=f'scale-p{args.scale_part}' if phase=='scale' else ('long-proxy' if args.long_proxy else 'pilot')
@@ -82,21 +105,30 @@ def main():
             '    sys.path.insert(0,str(Path.cwd()))\n'
             '    from fresh_stage_worker import main\n    main(b["spec"])\n')
     ast.parse(code)
+    if 'native_clean_restage' in spec:
+        code = code.replace('    from fresh_stage_worker import main',
+            '    from train_stage_worker import main as stage_clean\n'
+            '    stage_clean(b["spec"]["native_clean_restage"])\n'
+            '    from fresh_stage_worker import main')
+        ast.parse(code)
     (folder / 'run.py').write_text(code)
     metadata = dict(id=ref, title='SC203 ' + job, code_file='run.py', language='python',
                     kernel_type='script', is_private=True, enable_gpu=False,
                     enable_internet=True, dataset_sources=[],
-                    kernel_sources=[ref for ref, _ in clean_stages])
+                    kernel_sources=[] if 'native_clean_restage' in spec else [ref for ref, _ in clean_stages])
     manifest = dict(account=owner, kernel_ref=ref,
                     code_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
-                    inputs=[dict(ref=str(p), sha256=sha(p)) for p in [cp, prereg]+([gate] if gate else [])+
+                    inputs=[dict(ref=str(p), sha256=sha(p)) for p in [cp, prereg]+extra_inputs+([gate] if gate else [])+
                             ([fixture,Path('docs/v26/prereg/HELDOUT_SCALE_IMPLEMENTATION.md')] if fixture else [])],
                     source_hashes={n: hashlib.sha256(s.encode()).hexdigest() for n, s in files.items()},
                     script_sha256=sha(folder/'run.py'), outputs=[], start_utc=None, end_utc=None,
                     gpu_hours=0, cpu_hours=0, status='PREPARED', failure_cause=None,
                     timeout_s=3600, attempt=1, created_utc=datetime.now(timezone.utc).isoformat(),
                     result_path='fresh-stage/result.json', collect_roots=['fresh-stage'],
-                    source_ids=sorted({r['source_id'] for r in rows}),phase=phase)
+                    source_ids=sorted({r['source_id'] for r in rows}),phase=phase,
+                    native_clean_restage=owner != recruitment_owner)
+    if 'native_clean_restage' in spec:
+        manifest['collect_roots'].append('train-stage')
     for name, value in [('kernel-metadata.json', metadata), ('manifest.json', manifest)]:
         (folder/name).write_text(json.dumps(value, indent=2) + '\n')
     print(json.dumps(dict(job=job, sources=16, phase=phase, submitted=False)))

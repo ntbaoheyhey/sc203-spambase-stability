@@ -42,7 +42,19 @@ def main(spec):
     if phase in ['scale', 'scale_proxy']:assert not set(expected_ids).intersection(cohort['pilot_source_ids'])
     assert all(r['official_split'] == 'train' for r in selected)
     clean_roots = {}
-    for pin in spec['clean_stages']:
+    restaged_clean = {}
+    if spec.get('native_clean_restage'):
+        assert cohort['item'] == 'k7'
+        clean_result = json.loads(Path('train-stage/result.json').read_text())
+        assert clean_result['status'] == 'COMPLETE_VERIFIED_TRAIN_C'
+        assert clean_result['dataset_revision'] == cohort['dataset_revision']
+        assert clean_result['pool_sha256'] == cohort['sampling_frame_sha256']
+        assert clean_result['n_sources'] == len(expected_ids) == clean_result['n_eligible']
+        restaged_clean = {r['source_id']: Path('train-stage') / r['C_file'] for r in clean_result['rows']}
+        assert set(restaged_clean) == set(expected_ids)
+        for item in selected:
+            assert sha(restaged_clean[item['source_id']]) == item['C_sha256'], 'Restaged clean hash differs'
+    for pin in ([] if restaged_clean else spec['clean_stages']):
         hits = [p for p in Path('/kaggle/input').rglob('train-stage/result.json')
                 if sha(p) == pin['sha256']]
         assert len(hits) == 1, 'C-stage mount missing or ambiguous'
@@ -54,7 +66,8 @@ def main(spec):
     dataset = 'amaai-lab/SonicMasterDataset'
     revision = cohort['dataset_revision']
     for item in selected:
-        clean = clean_roots[item['clean_stage_sha256']] / item['C_file']
+        clean = (restaged_clean[item['source_id']] if restaged_clean else
+                 clean_roots[item['clean_stage_sha256']] / item['C_file'])
         assert sha(clean) == item['C_sha256']
         query = urlencode(dict(dataset=dataset, config='default', split='train',
                                offset=item['global_index'], length=1))
@@ -104,6 +117,11 @@ def main(spec):
                   phase=phase, rows=rows, n_items=len(rows), n_sources=len({r['source_id'] for r in rows}),
                   cohort_sha256=spec['cohort_sha256'], wall_s=time.perf_counter()-started,
                   gpu_h=0, transferred_bytes=transferred, metric_calls=0, model_calls=0)
+    if restaged_clean:
+        result['native_clean_restage'] = dict(result_sha256=sha('train-stage/result.json'),
+            all_clean_hashes_match=True, source_count=len(restaged_clean), sharing_changed=False,
+            route='Existing revision-pinned Hugging Face train_stage_worker',
+            clean_transfer_bytes=clean_result['transfer_bytes'])
     if phase in ['scale', 'scale_proxy']:
         result.update(scale_part=spec['scale_part'],pilot_gate_sha256=spec['pilot_gate']['sha256'])
     (out / 'result.json').write_text(json.dumps(result, indent=2) + '\n')

@@ -147,3 +147,7 @@ Selection r2 COMPLETE, receipt train_selection_verified.json kiểm một select
 ## 2026-11-18T06:26:07.635794+00:00 — K1+ WIN đủ64, mở xem xét K7
 
 K1+ owner aggregate COMPLETE, 49 output hashes/47 result file pins PASS; cả tail PQ/ViSQOL và năm whole NI gates PASS, aligned cũng WIN. Giữ fixed S_on và cohort64; không dùng S_fix thay primary hoặc subset. Long proxy đã chấm với giới hạn INCONCLUSIVE_FULLSONG_GENERALITY, nên các prerequisite v28a cho K7 đã xong; chỉ tiếp theo prereg/fixtures hiện có và quota thực, không suy natural-song quality. Metadata exporter ci_scope/raw-label được giữ nguyên, receipt ghi diễn giải từ worker đã commit. Generality chỉ sau kiểm cùng defect pattern/weights/chi phí.
+
+### 2026-11-18T06:43:50.046263+00:00 — K7 mở sau scale; route input cùng owner mới
+
+K1+ scale verdict/receipt được ghim trước cohort mới. Native owner hết quota thực tế; chọn aajayagh, tái dùng đường staging Hugging Face đã pin và bắt toàn bộ16 clean hashes trùng recruitment trước inference. Không đổi cohort policy/gates/metrics, sharing hoặc transport; chưa có số K7. Chi tiết và giả định chưa kiểm tại `docs/v29/K7_OWNER_ROUTING.md`.

@@ -17,6 +17,9 @@ def main():
     assert cohort['item']=='k7' and cohort['recruitment_batch']==2 and cohort['recruitment_owner']=='lquangnhtt'
     assert subprocess.check_output(['git','show','HEAD:'+str(cp)])==cp.read_bytes()
     inputs=[cp,Path('docs/v26/prereg/K7.md'),Path('docs/v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md')]
+    from k7_prerequisites import scale_prerequisite
+    scale_inputs, scale_binding = scale_prerequisite()
+    inputs.extend(scale_inputs)
     plan=None;gate=None
     ids=cohort['pilot_source_ids']
     if args.scale_part is not None:
@@ -28,7 +31,7 @@ def main():
         assert sr['all_pass'] and sr['tests']==8
         assert sha('scripts/v28/k7_scale_plan.py')==sm['source_hashes']['k7_scale_plan.py']
         inputs.extend([gate,sp,Path('docs/v26/prereg/K7_SCALE_IMPLEMENTATION.md')])
-    prerequisite_results=[];k1cp=Path('outputs/v26/cohorts/k1plus_train64.json')
+    prerequisite_results=[scale_binding];k1cp=Path('outputs/v26/cohorts/k1plus_train64.json')
     for job,relative,status in [
         ('v26-k1plus-aggregate-pilot-r1','pilot-aggregate/result.json','COMPLETE_FRESH_PILOT_AGGREGATE'),
         ('v26-k1plus-score-long-proxy-r1','long-score/result.json','COMPLETE_K1PLUS_LONG_PROXY_DIAGNOSTICS')]:
@@ -45,8 +48,13 @@ def main():
     if plan:assert sr['scale_part']==args.scale_part
     assert sr['n_sources']==16 and sr['n_items']==48 and sr['cohort_sha256']==sha(cp)
     assert {r['source_id'] for r in sr['rows']}==set(ids)
-    runtime,rm,rr=verified('k0-stage-lquangnhtt-r1','k0-stage/result.json')
-    assert rr['status']=='COMPLETE_K0_STAGING' and sm['account']==rm['account']=='lquangnhtt'
+    owner = sm['account']
+    assert owner in ['lquangnhtt', 'aajayagh']
+    if owner != cohort['recruitment_owner']:
+        assert sr['native_clean_restage']['all_clean_hashes_match']
+        assert sr['native_clean_restage']['source_count'] == 16
+    runtime,rm,rr=verified('k0-stage-'+owner+'-r1','k0-stage/result.json')
+    assert rr['status']=='COMPLETE_K0_STAGING' and sm['account']==rm['account']==owner
     for pin in fm['outputs']+sm['outputs']:assert sha(pin['path'])==pin['sha256']
     inputs.extend([fixture,stage,runtime])
     origin=Path('outputs/v25/jobs/v26-k1plus-inference-pilot-r1/run.py');prior=unpack(origin)
@@ -56,7 +64,7 @@ def main():
     if plan:files['k7_scale_plan.py']=Path('scripts/v28/k7_scale_plan.py').read_text()
     for name,source in files.items():
         if name.endswith('.py'):ast.parse(source,filename=name)
-    owner='lquangnhtt';job=f'v26-k7-inference-scale-p{args.scale_part}-r1' if plan else 'v26-k7-inference-pilot-r1';ref=owner+'/sc203-'+job
+    job=f'v26-k7-inference-scale-p{args.scale_part}-r1' if plan else 'v26-k7-inference-pilot-r1';ref=owner+'/sc203-'+job
     commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     spec=dict(job=job,kernel_ref=ref,account=owner,code_commit=commit,item='k7',cohort=cohort,
         source_ids=ids,cohort_sha256=sha(cp),stage_sha256=sha(stage),runtime_sha256=sha(runtime),
