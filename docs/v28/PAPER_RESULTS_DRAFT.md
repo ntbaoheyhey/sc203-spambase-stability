@@ -80,6 +80,8 @@ K7b latent pilot đủ16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo poin
 
 Target raw all16 PQ −0,033309489 [−0,060556345; −0,006868814], ViSQOL −0,010923523 [−0,032035185; +0,005274237]. Aligned cùng dấu. Đây là pilot mô tả; giữ confirmation56 cho scale và không điều chỉnh rule theo kết quả. FAD pilot chỉ point, không CI. Phạm vi proxy không natural full-song; A²SB đã có stepwise audio consensus.
 
+K7b đã đủ score64, nhưng chưa có aggregate verdict scale. Bốn bundle cùng owner sao chép nguyên bytes đã được kiểm; aggregate-r2 giữ nguyên contracts và confirmation56. Các kết quả pilot phía trên không thay cho kết luận scale. [Provenance](../../outputs/v29/provenance/k7b_owner_aggregate_r2_package_verified.json).
+
 ## Generality: AudioSR không qua gate bộ nhớ
 
 AudioSR cost-r2 COMPLETE, **NOT_CHEAP_AT_LOCKED_SETTINGS**: chunk đầu mất 71,010 s, qua ngưỡng 180 s; peak reserved 14,264 GiB vượt ngưỡng 14 GiB. Output đủ mẫu, checkpoint đầy đủ, không OOM; chưa gọi metric hoặc chấm chất lượng. Đã kiểm sáu output hashes và một registry row. Park quality theo prereg, không hạ precision/steps hoặc nới gate; chưa có generality outcome. [Verdict và evidence](../v29/AUDIOSR_COST_VERDICT.md). [Remedy đã khóa](../v29/AUDIOSR_DEPENDENCY_REMEDY.md).

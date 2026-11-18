@@ -98,7 +98,7 @@ Controls cho thấy codec trên clean làm giảm reconstruction/proxy và nativ
 
 # Phụ lục B. Phần còn thiếu trước kết luận nghiên cứu
 
-K1+/K2/K5/K3 primary scale verdict đã kiểm; K3 raw NULL, aligned INCONCLUSIVE và pooled common INCOMPLETE giữ riêng. K7 inference64 mỗi nhánh đã kiểm. Tại 14:21 UTC, K7a 4/48 và K7b 48/48 scale scorer verified; chưa verdict K7 scale. Latent aggregate r1 gặp HTTP400, ref absent đã kiểm; remedy bốn bundle cùng owner giữ nguyên scores/statistics, không transport. [K3](../v29/K3_SCALE_VERDICT.md), [ruling](../v29/K7_MOUNT_REMEDY.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T142115Z.json).
+K1+/K2/K5/K3 primary scale đã kiểm; K3 raw NULL, aligned INCONCLUSIVE và pooled common INCOMPLETE giữ riêng. Tại 14:44 UTC, K7a 10/48 và K7b 48/48 scale scorer verified; chưa verdict K7 scale. Bốn bundle latent-r2 COMPLETE/verified; aggregate-r2 RUNNING, giữ nguyên 64 score pins và 15 worker gốc. [K3](../v29/K3_SCALE_VERDICT.md), [gói 235 pins](../../outputs/v29/provenance/k7b_owner_aggregate_r2_package_verified.json), [snapshot](../../outputs/v29/provenance/track_progress_20261118T144412Z.json).
 
 K5 scale WIN nhỏ đã báo superiority/NI, FAD trade-off và runtime. AudioSR cost-r2 COMPLETE, **NOT_CHEAP_AT_LOCKED_SETTINGS**: chunk đầu mất 71,010 s, qua ngưỡng 180 s; peak reserved 14,264 GiB vượt ngưỡng 14 GiB. Output đủ mẫu, checkpoint đầy đủ, không OOM; chưa gọi metric hoặc chấm chất lượng. Đã kiểm sáu output hashes và một registry row. Park quality theo prereg, không hạ precision/steps hoặc nới gate; chưa có generality outcome. [Verdict và evidence](../v29/AUDIOSR_COST_VERDICT.md). AGR42 correction1/1 đã nhập/kiểm và đóng; chỉ giữ gain sensitivity/global-scale distinction, không đổi preprocessing/gate.
 

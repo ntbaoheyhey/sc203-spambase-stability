@@ -1,3 +1,11 @@
+## 2026-11-18T14:45:51.251698+00:00 — K7b aggregate-r2 đã chạy
+Đã kiểm: bốn bundle-r2 COMPLETE, aggregate-r2 private RUNNING từ commit43e32b6f; không duplicate hoặc đổi statistics.
+K7a 10/48, K7b 48/48 scale scorers verified tại14:44 UTC; chưa verdict scale.
+R2/PDF năm trang A4 đã đồng bộ và kiểm trang5; draft giữ giới hạn CI/perception/generality.
+AGR45 review1/6/3 đã commit, C1 duy nhất đã giao; AGR43-C1 chưa có file.
+K3 NULL, localisation TRAIN_SELECTION_INSUFFICIENT, test60 đóng/F8 trống và AudioSR quality park giữ nguyên.
+Evidence: [launch](../../outputs/v29/provenance/k7b_owner_aggregate_r2_launch_verified.json), [R2](BAO_CAO_MENTOR_R2.md).
+
 ## Cập nhật 2026-11-18T14:25:05.416707+00:00 — sửa wrapper bundle K7
 
 API nhận16 mounts; b0/b1/b2-r1 ERROR trước worker vì thiếu cwd trên sys.path. Đây là lỗi wrapper của Codex, không score/statistics hoặc lỗi dữ liệu. Giữ ba log/error; b3-r1 chưa submit được supersede. Bốn r2 packages giữ nguyên64 score pins và worker copy/hash, thêm sys.path theo wrapper đang dùng; metadata/AST PASS, admission sau commit. K7a 6/48 scale scorer verified. AGR45 đã giao và nhập SHA, mẫu1/6/3 đang kiểm; AGR43-C1 vẫn chưa giao. [Remedy2](../v29/K7_MOUNT_REMEDY.md), [receipt](../../outputs/v29/provenance/k7b_bundle_r2_packages_verified.json).

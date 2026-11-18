@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T14:45:51.251698+00:00 — aggregate K7b-r2 đã RUNNING
+
+Exact ref `tietietie/sc203-v26-k7-latent-owner-aggregate-r2` RUNNING lúc 14:43:36 UTC, private và submission commit `43e32b6f8155d6b748941c161e745354c8453c97` đã được GitHub kiểm độc lập. Bốn bundle-r2 đã COMPLETE/verified; không resubmit ref cũ. R2/PDF và bản nháp đồng bộ snapshot 14:44 UTC: waveform 10/48, latent 48/48 scale scorers verified; chưa có scale verdict. PDF giữ năm trang A4, trang 5 đã kiểm trực quan, trang 1–4 giữ text/layout. [Launch](../../outputs/v29/provenance/k7b_owner_aggregate_r2_launch_verified.json), [render](../../outputs/v29/provenance/r2_k7b_aggregate_running_verified.json).
+
 ## Cập nhật 2026-11-18T14:40:07.889385+00:00 — K7b bundle route đã xác minh
 
 Cả bốn bundle latent-r2 COMPLETE và kiểm độc lập, mỗi bundle208 hash records, không model/metric/bootstrap. Package `tietietie/sc203-v26-k7-latent-owner-aggregate-r2` PREPARED với235 input hashes; giữ nguyên15 worker gốc và64 score pins, confirmation56 loại selection8. Chỉ thêm bốn mounts và kiểm payload trước worker gốc; admission sau commit. R1/rejection và các bundle ERROR được giữ nguyên. Chưa có scale verdict K7. Waveform 9/48 scale scorer đã kiểm. [Package](../../outputs/v29/provenance/k7b_owner_aggregate_r2_package_verified.json), [snapshot](../../outputs/v29/provenance/track_progress_20261118T144007Z.json).
