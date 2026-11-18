@@ -1,3 +1,11 @@
+## 2026-11-18T18:46:16.749671+00:00 — đã đồng bộ toàn bộ scale với GitHub/PR4
+Đã kiểm: push 8edfdf0dce exit 0, GitHub commit/remote branch khớp; PR4 title/body exact readback, giữ draft/base.
+Sáu primary scale có verdict; K7a PQ WIN nhỏ, ViSQOL/runtime CI cắt 0 và giữ I/O caveat.
+R2/PDF năm trang, figure sáu mục và bản nháp khớp final review; NOT_READY_FOR_TARGET_SUBMISSION.
+Scan 749 manifests không live/duplicate; sáu aggregate exact refs COMPLETE; không compute/submit mới.
+AGR46 đã kiểm; AGR43-C1/AGR46-C1 chưa giao file correction, giữ request 1/1 và automation 15 phút.
+[GitHub](../../outputs/v29/provenance/github_8edf_verified.json), [PR4](../../outputs/v29/provenance/pr4_final_scale_readback.json), [guards và pins](../../outputs/v29/provenance/final_sync_preflight.json).
+
 ## 2026-11-18T18:31:21.328276+00:00 — K7a WIN nhỏ và đánh giá paper sau scale
 Đã kiểm: confirmation 56 N10−L10 WIN qua PQ +0.010451608 [+0.001462799; +0.021424768]; ViSQOL CI cắt 0.
 Năm whole NI PASS, aligned WIN; runtime CI cắt 0 và chứa chênh I/O.

@@ -22,3 +22,5 @@ Gate khoa học (margin prereg, WIN/KILL, cohort, estimator, seed, F8) không ba
 ## Trạng thái sau K7a scale — 18/11/2026 UTC
 
 K7a COMPLETE/verified: WIN qua PQ nhỏ trên confirmation 56; ViSQOL/runtime CI cắt 0, năm whole NI PASS. Sáu primary scale đã hoàn tất. Không chạy lại preparer/verifier/reporter có receipt hoặc mở compute mới. Test60/F8, V0, AudioSR quality và K3 common giữ gate/phạm vi cũ. Tiếp xử lý correction A đã giao và cập nhật hồ sơ khi có evidence mới. [Verdict](../v29/K7A_SCALE_VERDICT.md), [readiness](../v29/PAPER_READINESS.md).
+
+Đồng bộ 2026-11-18T18:46:16.749671+00:00: push 8edf đã xác nhận và PR4 đã readback; không còn push session chưa quan sát. STOP root/W vắng, controller/automation giữ nguyên. Chỉ nhận correction A mới và sửa hồ sơ theo evidence; không chạy lại K hoặc dùng nội dung dừng trong handoff lịch sử làm lệnh mới. [Receipt](../../outputs/v29/provenance/final_sync_preflight.json).
