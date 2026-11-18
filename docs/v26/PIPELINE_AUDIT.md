@@ -2,6 +2,10 @@
 
 Ưu tiên hiện hành v29: định vị lỗi bằng tách vocal; K-track tiếp tục nền. Đã kiểm và giả định được tách trong từng hàng. K1+ đã WIN ở scale64; K4 đã hoàn tất khám phá. K5 đã WIN trên confirmation56 với hiệu ứng nhỏ và FAD tăng trong NI; K1+ cũng đã WIN trên đủ64. INCONCLUSIVE khi thiếu bằng chứng không phải kết quả chạy âm tính.
 
+## Tiến độ hiện hành 2026-11-18T09:25:53.417779+00:00
+
+2026-11-18T09:25:53.417779+00:00: K2 score64 đã kiểm, aggregate confirmation56 RUNNING trên aajayagh. K3 1/12 scorer scale đã kiểm; full/last3 tiếp tục, common pooled INCOMPLETE và không recompute. K7 17/32 scorer pilot đã kiểm (waveform p00–p04, latent p00–p11); không verdict subset. AudioSR cost probe RUNNING theo exact ref lúc09:23 UTC; chưa có output GPU/quality. AGR42 đã nhập và kiểm claims1/3/5, correction1/1 đã giao. [Snapshot và receipts](../../outputs/v29/provenance/track_progress_20261118T092553Z.json).
+
 | Finding | Code evidence | Cơ chế / phép thử | Verdict | Hiệu ứng và CI95 | Runtime |
 |---|---|---|---|---|---|
 | K1 đã có: chunk dư | `outputs/v25/provenance/upstream/infer_single.py:113–124` | TRAIN12, paired S_on/S_off, tail20–30s | INCONCLUSIVE theo gate tổng cũ; hai metric có CI khác0 | S_off−S_on: PQ−0,2931 [−0,4689;−0,1402]; ViSQOL−0,1660 [−0,2269;−0,1127]. Kế thừa `docs/v25/K1_SKIPCHUNK.md`, không chạy lại | Xem trace K1; replication v26 được báo riêng ở hàng K1+ |
@@ -85,3 +89,8 @@ K2 score64/aggregate package đã commit4e3b0c3682; chưa slot/scale verdict. K7
 ## Tiến độ thực thi 2026-11-18T08:58:19.508046+00:00
 
 K2 score64 đã kiểm; aggregate PREPARED cùng owner. K3 full/last3 tiếp scoring, common pooled INCOMPLETE, không recompute. K7 waveform p00–p04 và latent p00/p05 đã kiểm,7/32 scorer; không verdict subset. AudioSR CPU import PASS; cost probe PREPARED đã kiểm11 input hashes, thêm một dòng registry và partial log để không ghi nhầm zero-call khi timeout; giữ nguyên cấu hình/gate. STOP root/W vắng, dispatcher duy nhất và automation15 phút ACTIVE giữ nguyên. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T085819Z.json).
+
+
+## 2026-11-18T09:16:58.079650+00:00 — generality và review
+
+AudioSR cost probe đã submit private từ commit72f696df246e62a98738759fd34a9ce1ba9c2652 sau exact-ref absence và quota mới; hiện QUEUED, chưa output GPU/quality. Registry/partial log đã pin trước launch. AGR42 nhập SHA/kiểm ngẫu nhiên1/3/5, chỉ giữ LSD gain sensitivity trong phạm vi; correction1/1 đã giao. [Launch](../../outputs/v29/provenance/audiosr_cost_launch_verified.json), [review](../v29/AGR42_REVIEW.md).

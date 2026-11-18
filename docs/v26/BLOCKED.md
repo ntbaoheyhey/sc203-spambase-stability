@@ -1,3 +1,7 @@
+# Hiệu lực 2026-11-18T09:25:53.417779+00:00 — tiếp tục các job đã khóa
+
+2026-11-18T09:25:53.417779+00:00: K2 score64 đã kiểm, aggregate confirmation56 RUNNING trên aajayagh. K3 1/12 scorer scale đã kiểm; full/last3 tiếp tục, common pooled INCOMPLETE và không recompute. K7 17/32 scorer pilot đã kiểm (waveform p00–p04, latent p00–p11); không verdict subset. AudioSR cost probe RUNNING theo exact ref lúc09:23 UTC; chưa có output GPU/quality. AGR42 đã nhập và kiểm claims1/3/5, correction1/1 đã giao. [Snapshot và receipts](../../outputs/v29/provenance/track_progress_20261118T092553Z.json). Không có STOP; scientific gate v29 giữ nguyên.
+
 # Hiệu lực 2026-11-18T08:58:19.508046+00:00 — package cost sẵn sàng commit
 
 K2 score64 đã kiểm; aggregate PREPARED cùng owner. K3 full/last3 tiếp scoring, common pooled INCOMPLETE, không recompute. K7 waveform p00–p04 và latent p00/p05 đã kiểm,7/32 scorer; không verdict subset. AudioSR CPU import PASS; cost probe PREPARED đã kiểm11 input hashes, thêm một dòng registry và partial log để không ghi nhầm zero-call khi timeout; giữ nguyên cấu hình/gate. STOP root/W vắng, dispatcher duy nhất và automation15 phút ACTIVE giữ nguyên. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T085819Z.json).

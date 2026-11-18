@@ -65,3 +65,6 @@ AGR41 correction1/1 đã đóng: UNKNOWN resource không là bằng chứng khô
 
 
 2026-11-18T08:48:47.601189+00:00: Kaggle CPU import đã PASS; kiểm11 output hashes/10 file pins, versions ghim và nguyên source. Worker240,6695s gồm cài/đóng archive, không chi phí model; archive2.898.759.600 bytes ở cùng owner, sẽ rehash trước GPU load. Prereg AUDIOSR_COST_PROBE khóa một first chunk15s, không chạy hai arms hoặc quality metrics. Native long-loop15s tự sinh chunk dư nên không dùng nó làm phép đo một call. Giữ peak rescale/crop/clamp, state key coverage, backend flags và first-call timing tách model-load; không dùng kết quả nhanh nhất trong nhiều lần. [Receipt](../../outputs/v29/provenance/audiosr_environment_verified.json).
+
+
+2026-11-18T09:15:29.805734+00:00: AGR42 sample1/3/5 kiểm độc lập: chỉ giữ LSD sensitivity với gain; normalization trong ví dụ dựa vào giả định dải thấp không đổi, không quy tắc chung. Không có nguồn nhận dạng cho boundary claim. SI-SDR và SD-SDR phải phân biệt; không thêm gain-match hoặc LSD vào gate K. [Review](AGR42_REVIEW.md). Một correction1/1 đã giao, không tự nhận SELF_CHECK.
