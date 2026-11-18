@@ -1,18 +1,18 @@
-2026-11-18T12:46:41.366691+00:00 — K7a đủ inference 64; K7b 26/48 scale scorers đã kiểm.
+2026-11-18T13:03:20.839319+00:00 — K3 primary NULL; K7a 0/48, K7b 31/48 scale scorer verified.
 DRIFT mục tiêu v29: định vị lỗi bằng tách vocal
 V29 SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT; test 60 đóng, F8 trống.
 K1+ WIN64; K2/K5 WIN confirmation56 nhỏ; K6/V0 KILL; không claim robotic/generality.
-K3 đủ 12/12 scale scorer; aajayagh/sc203-v26-k3-owner-aggregate-r1 RUNNING.
-K3 primary full/last3; pooled common INCOMPLETE, p0 bất biến, không recompute/transport.
-K7a pilot INCONCLUSIVE/SCALE_TO_64, N10−L10; inference 64 đã kiểm, 48 scorers chuẩn bị.
-K7a p0/p1 đã commit; p2 thêm 16 scorer, chỉ admission sau commit.
-K7b inference 64 đã kiểm; 26/48 scale scorers verified; không verdict subset.
-GPU K7a p2 COMPLETE/verified; không có GPU job mới cần submit.
+K3 Z646−B645 NULL confirmation56; primary raw full/last3, cả năm whole NI PASS.
+K3 aligned INCONCLUSIVE: ViSQOL 37/56; pooled common INCOMPLETE, p0 bất biến.
+K3 aggregate 53 output hashes/51 result pins đã kiểm; không recompute/transport.
+K7a N10−L10; K7b latent matched contrast; cả hai pilot INCONCLUSIVE/SCALE_TO_64.
+Hai nhánh inference64 verified, đủ 48 scorer scale/nhánh đã commit; chưa verdict scale.
+GPU không có job mới cần submit; CPU do dispatcher duy nhất admission/collection.
 AudioSR NOT_CHEAP, quality park; không OOM hoặc quality fail.
-AGR43-C1/AGR44 chưa giao; đánh giá venue chưa đủ bằng chứng, không đổi gate.
-Automation 15 phút ACTIVE giữ nguyên; dispatcher 68307/caffeinate 68308 duy nhất.
-STOP root/W vắng; disk 156.23 GiB; khoa học/gates giữ nguyên.
+AGR43-C1/AGR44-C1/AGR45 chưa giao; AGR44 mẫu 3/1/2 FAIL, correction1/1 đã yêu cầu.
+Automation 15 phút giữ nguyên; dispatcher 68307/caffeinate 68308 duy nhất.
+STOP root/W vắng; disk 154.36 GiB; gate khoa học giữ nguyên.
 NEXT_ACTIONS:
-1. `.qa/v15-remote/bin/python .qa/v29/commit_k7a_scores.py 2` sau review PDF và package.
-2. `.qa/v15-remote/bin/python scripts/v29/verify_k7_collections.py` kiểm collection mới.
-3. `.qa/v15-remote/bin/python scripts/v29/verify_heldout_aggregate.py k3` sau collection COMPLETE.
+1. `.qa/v15-remote/bin/python scripts/v29/verify_k7_collections.py` kiểm collection mới.
+2. `.qa/v15-remote/bin/python scripts/v29/prepare_k7_owner_aggregate.py --latent` sau đủ score64 verified.
+3. `.qa/v15-remote/bin/python scripts/v29/prepare_k7_owner_aggregate.py` sau đủ waveform score64 verified.

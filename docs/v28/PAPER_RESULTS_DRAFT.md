@@ -2,13 +2,17 @@
 
 Bản nội bộ ngày 18/11/2026, sau K1+/K5 scale và selection v29. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test60 đã khóa, mọi lựa chọn trên TRAIN; selection v29 không đủ hai separator nên không mở test.
 
+## Đơn vị bằng chứng và miền áp dụng
+
+Nguồn được gọi là fresh khi chưa thuộc các lượt SC203 đã loại trừ trước lúc khóa cohort; đó vẫn là official TRAIN. Không diễn giải fresh là dữ liệu SonicMaster chắc chắn chưa gặp khi huấn luyện. K4 dùng archived TRAIN và được ghi riêng là khám phá. K7 dùng proxy ghép degraded variants của cùng excerpt; nhiều cửa sổ của một nguồn không phải các nguồn độc lập. Các phép xác nhận báo theo nguồn và can thiệp đã pin, không là đánh giá official test hoặc bài nhạc liên tục tự nhiên.
+
 ## Bỏ chunk dư: replication đã xác nhận tại64
 
 Trên16 nguồn TRAIN mới của K1+, single-pass S_on so với official-loop S_off tăng PQ ở tail20s–hết common support: Δ+0.2662, CI95[+0.1816;+0.3529]; ViSQOL Δ+0.2252,[+0.1628;+0.2918]. Whole-clip tương ứng là PQ+0.0885,[+0.0604;+0.1173] và ViSQOL+0.0750,[+0.0552;+0.0957]. Các khoảng này là pilot theo nguồn, chưa là xác nhận ở scale. [PQ](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/contrasts-pq.jsonl), [ViSQOL](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/contrasts-visqol.jsonl).
 
 Runtime pipeline trung bình S_on6.1485s/source so S_off11.3953s/source; paired delta−5.2469s, CI95[−6.0185;−4.1707], relative delta−45.58%,[−51.95%;−36.26%]. Trace gồm policy/export và first-call warmup, tách model setup. Đây là runtime inference, không phải thời gian scorer. [Runtime](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/inference-runtime.json).
 
-K1+ **WIN** trên đủ 64 nguồn TRAIN đã khóa: raw tail S_on−S_off ΔPQ +0,307054 [+0,229557; +0,395787], ΔViSQOL +0,220620 [+0,184964; +0,257675]. Cả năm whole NI gates PASS; aligned sensitivity cũng WIN. FAD -0,005218 [-0,013908; +0,002060]: CI cắt 0, chỉ kết luận NI. Runtime giảm -5,233744 [-5,668052; -4,732741] s/source theo chiều fix−baseline. [Verdict và bảng đầy đủ](K1PLUS_SCALE_VERDICT.md).
+K1+ **WIN** trên đủ 64 nguồn TRAIN đã khóa: raw tail S_on−S_off ΔPQ +0,307054 [+0,229557; +0,395787], ΔViSQOL +0,220620 [+0,184964; +0,257675]. Cả năm whole NI gates PASS; aligned sensitivity cũng WIN. FAD -0,005218 [-0,013908; +0,002060]: NI theo margin +0,02; CI cắt 0 nên chưa có superiority. Runtime giảm -5,233744 [-5,668052; -4,732741] s/source theo chiều fix−baseline. [Verdict và bảng đầy đủ](K1PLUS_SCALE_VERDICT.md).
 
 Scale giữ toàn bộ64 theo prereg fixed S_on; không có arm selection như K2/K5. Pilot16 phía trên là lịch sử nhất quán, không thêm nguồn hoặc phép kiểm độc lập. Scorer trộn position/decision nhưng estimator/source weighting và vùng quyết định chung giữ nguyên. Không missing source ở primary/whole; không inference/embedding transport mới ở aggregate. Long proxy vẫn chỉ chẩn đoán hình học, không natural-song quality.
 
@@ -38,7 +42,7 @@ Trên fixture một nguồn pilot, decision profile tái lập profile cũ tới
 
 Các scorer đã gửi giữ nguyên. Aggregate chỉ dùng vùng chung, source weights và paired source bootstrap không đổi; registry ghi profile từng source/run. Một nguồn parity không chứng minh bound toàn cohort hoặc bound cho FAD phi tuyến; CI không bao gồm systematic scorer-version error. [Ghi chú phương pháp](NUMERICAL_REPRODUCIBILITY.md).
 
-K1+ WIN đã xác nhận; K3 pilot mở scale với Z646, K5 WIN nhỏ, K2 WIN nhỏ với peak. Hồ sơ chưa đủ cho A*/A hoặc Q1/Q2: còn thiếu contribution vượt một implementation, generality và diễn giải effect có ý nghĩa. V0 được giữ như diagnostic âm; không ghép thành phương pháp có lợi hoặc suy robotic quality.
+K1+ WIN đã xác nhận; K3 Z646 NULL confirmation 56, K5 WIN nhỏ, K2 WIN nhỏ với peak. Hồ sơ chưa đủ cho A*/A hoặc Q1/Q2: còn thiếu contribution vượt một implementation, generality và diễn giải effect có ý nghĩa. V0 được giữ như diagnostic âm; không ghép thành phương pháp có lợi hoặc suy robotic quality.
 
 ## K5: gain xác nhận nhỏ với đánh đổi FAD
 
@@ -58,11 +62,13 @@ Selection r2 đã COMPLETE, kiểm một output selection và 93 screen metadata
 
 Những native-resum maxima vượt gate là kết quả TRAIN dưới screen đã khóa, không chứng minh separator sai hơn VAE hoặc transformer trên test. Resum residual không bound true-stem error, empirical calibration không loại shared model bias. Không có số ViSQOL/PQ/SI-SDR/features, raw/aligned hoặc subgroup trên test để diễn giải; bootstrap localisation chưa chạy. Đề xuất xử lý vocal riêng qua codec hay stem-aware restoration chỉ là phương án cho nghiên cứu TRAIN/fresh sau này, chưa được chọn từ bằng chứng hiện tại. V0 vẫn KILL.
 
-## K3: zero padding qua point gate, common diagnostics chưa đủ
+## K3: primary NULL, common diagnostics chưa đủ
 
-K3 aggregate full16 COMPLETE,30 output hashes PASS. Selection8 chọn Z646; confirm8 raw last3 ΔViSQOL +0,009372751 [+0,001716758; +0,018520259], ΔPQ -0,037626684 [-0,095030785; +0,017978919]. **INCONCLUSIVE_PILOT / SCALE_TO_64**: chỉ B645/Z646 cho48 nguồn còn lại, xác nhận56 loại selection8. Common p0 bất biến, pooled common INCOMPLETE; không recompute/transport. [Verdict và receipt](../v29/K3_PILOT_VERDICT.md).
+K3 **NULL trên confirmation 56**, Z646−B645, primary raw full/last3: ΔPQ +0.015462543 [-0.013532146; +0.045534429], ΔViSQOL -0.003309075 [-0.006048500; -0.000541434]. PQ chưa có superiority, ViSQOL giảm nhẹ; cả năm whole NI gates PASS. Aligned sensitivity INCONCLUSIVE vì last3 ViSQOL chỉ có 37/56 nguồn; 19 cửa sổ dưới 3 s giữ NA. NULL nghĩa là không đạt WIN theo gate, không chứng minh effect bằng 0. Pooled common vẫn INCOMPLETE_COMMON_AGGREGATION; p0 bất biến, không recompute hoặc transport. [Verdict, runtime và hashes](../v29/K3_SCALE_VERDICT.md).
 
-All16 raw last3 và aligned chỉ mô tả; aligned ViSQOL có10/16 nguồn vì6 last3 crop dưới3s giữ NA. Không pad hoặc chấm lại. FAD pilot chỉ point, không thay CI scale.
+Whole raw FAD Δ-0.011747278 [-0.017495391; -0.005008712]; đây là endpoint phụ, không thay hai primary endpoints để mở WIN. Runtime Z646−B645 +0.002047516 [-0.014488471; +0.016800656] s/source, CI cắt 0. Selection 8 đã chọn Z646 trước scale và loại khỏi confirmation 56; không chọn lại reflect. Confirmation 8 pilot từng mở scale bằng ViSQOL point dương; kết quả scale không xác nhận hướng đó. Giữ pilot như lịch sử, không gộp thành phép kiểm độc lập.
+
+Primary dùng full 1323000/last3; common 1320960 chỉ diagnostic chưa aggregate được. Aligned last3 ViSQOL dưới 3 s giữ NA, không pad/chấm lại; raw đủ 56 nguồn. NULL không là equivalence và không xác nhận padding khôi phục true tail hoặc cải thiện cảm nhận.
 
 ## K7a: carry OFF qua point gate, chưa xác nhận gain
 
@@ -89,3 +95,6 @@ Tập confirmation56 loại tám nguồn chọn arm, nhưng vẫn gồm tám ngu
 ## Ý nghĩa của metric và độ lớn effect
 
 PQ ở đây là điểm **Production Quality** do Audiobox dự đoán, không phải tỷ lệ preference hoặc Content Enjoyment; [nguồn định nghĩa](https://arxiv.org/html/2502.05139v1). ViSQOL là MOS-LQO dự đoán với support/mode đã pin, không phải MOS đo bằng người. Các delta nhỏ chỉ được báo theo đơn vị và CI; chưa có calibration đúng miền để gọi chúng là mức cải thiện cảm nhận tối thiểu. Cùng cỡ cohort và bootstrap ghép cặp không chứng minh bias FAD triệt tiêu; [nguồn FAD](https://arxiv.org/html/2311.01616v2). Vì vậy kết luận chính giới hạn ở metric và runtime của pipeline đã kiểm. [Đọc nguồn và phạm vi áp dụng](../v29/LEARNING_v29.md).
+
+
+NI là non-inferiority: loại trừ mức suy giảm vượt biên đã khóa theo CI, không có nghĩa No Improvement hoặc tương đương tuyệt đối. Một CI cắt 0 chưa đủ xác lập NI; phải đối chiếu đúng cận CI với margin của metric. WIN còn cần ít nhất một primary endpoint có CI hoàn toàn dương và đủ evidence/runtime. [Contract đã khóa](../../scripts/v26/scale_contract.py), [receipt K1+](../../outputs/v28/provenance/k1plus_scale_verdict_verified.json).

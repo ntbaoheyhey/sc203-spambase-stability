@@ -1,3 +1,9 @@
+## Cập nhật 2026-11-18T13:03:20.839319+00:00 — K3 primary NULL đã kiểm độc lập
+
+K3 **NULL trên confirmation 56**, Z646−B645, primary raw full/last3: ΔPQ +0.015462543 [-0.013532146; +0.045534429], ΔViSQOL -0.003309075 [-0.006048500; -0.000541434]. PQ chưa có superiority, ViSQOL giảm nhẹ; cả năm whole NI gates PASS. Aligned sensitivity INCONCLUSIVE vì last3 ViSQOL chỉ có 37/56 nguồn; 19 cửa sổ dưới 3 s giữ NA. NULL nghĩa là không đạt WIN theo gate, không chứng minh effect bằng 0. Pooled common vẫn INCOMPLETE_COMMON_AGGREGATION; p0 bất biến, không recompute hoặc transport. [Verdict, runtime và hashes](../v29/K3_SCALE_VERDICT.md).
+
+Aggregate kiểm 53 output hashes, 51 result metadata pins và đủ 10.000 FAD draw IDs; không tính lại metric/bootstrap trên Mac. K7a/K7b inference đủ 64, mỗi nhánh có 48 scorer scale đã commit; đã kiểm lần lượt 0/48 và 31/48. Dispatcher duy nhất tiếp admission/collection, không subset verdict. Test 60 giữ đóng, AudioSR quality park. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T130320Z.json).
+
 ## Cập nhật 2026-11-18T11:53:47.410623+00:00 — K7a pilot chọn N10
 
 K7a waveform pilot đủ 16 nguồn: **INCONCLUSIVE_PILOT / SCALE_TO_64**, selection 8 chọn N10 (carry OFF) so L10. Confirmation 8 ΔPQ +0.005624188 [-0.008067034; +0.019423789], ΔViSQOL -0.002735404 [-0.006069583; +0.000471003]; cả hai CI cắt 0. Chỉ point gate cho phép scale, chưa gain/WIN. Ba shared stages dùng lại, N10/L10 giữ nguyên. [Verdict và evidence](../v29/K7A_PILOT_VERDICT.md).
