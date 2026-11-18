@@ -115,3 +115,10 @@ Kiểm lại 18/11 12:19 UTC từ [SCImago primary record](https://www.scimagojr
 4. [Jeong, arXiv2602.23958v3](https://arxiv.org/abs/2602.23958v3), chỉ abstract và metadata ngày 06/10/2026 đã mở: tác giả báo encoder task dẫn tới các trade-off đánh giá. Chưa đọc experimental sections nên không dùng các số hoặc suy CLAP của SC203 có một mức bias cụ thể. Đây là nguồn để A kiểm phạm vi sâu hơn, không thay kết quả SC203.
 
 Suy luận áp dụng của Codex: báo effect cùng CI theo đúng đơn vị, phân biệt superiority endpoint, whole non-inferiority và runtime. Một WIN theo prereg không tự là cải thiện cảm nhận, giảm robotic hoặc phương pháp đã tổng quát. Không có human listening trong SC203; giữ giới hạn đó thay vì suy benefit từ nguồn validation khác miền. Câu hỏi mở: có validation đúng miền cho độ lớn effect và các supports của nghiên cứu này hay không? AGR45 chỉ tìm evidence/giới hạn; không thêm metric, model, threshold hoặc thí nghiệm.
+
+
+## L10 — 2026-11-18T13:14:44.824036+00:00, miền độ dài và ý nghĩa validation
+
+[ViSQOL Guidelines](https://github.com/google/visqol/blob/master/README.md#guidelines) khuyến nghị input khoảng 8–10 s. [Audiobox v1](https://arxiv.org/html/2502.05139v1), §2.3/4.3, mô tả phần lớn clip huấn luyện và AES-Natural dài 10–30 s. Các mục đã đọc không cung cấp validation riêng cho target 3 s của SC203.
+
+Đối chiếu source ghim: K3 raw last3 và chín cửa sổ blend K7 dài 3 s; ngưỡng ViSQOL ≥3 s là contract thực thi. Suy luận của Codex: qua ngưỡng này không tự chứng minh validity cảm nhận ở độ dài đó. Whole K7 dùng chín crop gần 10 s cho ViSQOL và ba đoạn gần 30 s cho PQ/CLAP; không đánh đồng hợp đồng whole với target. Giữ nguyên gates, NA, scorer và verdict; chỉ giới hạn diễn giải. Không chạy fixture/comparator hoặc calibration mới. [Receipt và source hashes](../../outputs/v29/provenance/short_window_metric_scope_reading.json).

@@ -32,3 +32,5 @@ Aggregate `aajayagh/sc203-v26-k3-owner-aggregate-r1` COMPLETE cùng owner, submi
 Common p0-r1 giữ nguyên; một remedy chỉ chấm full còn thiếu từ COMPLETE mounts. Common pooled không có CI/FAD aggregate do ERROR output cũ không mount được. Các output common riêng giữ làm bằng chứng; không recompute, transport, subset verdict hoặc nói đã hoàn tất mọi diagnostic. [Ruling trước release](../v28/K3_MOUNT_REMEDY_v28b.md).
 
 CI là paired source-bootstrap pointwise theo prereg, chưa hiệu chuẩn có điều kiện qua pilot hoặc đồng thời trên nhiều K/OR endpoints. Kết luận chỉ cho can thiệp và pipeline ghim; không chứng minh padding tái tạo true tail, sửa robotic hoặc cải thiện cảm nhận. Upstream PR5 đã nêu shortfall/clock geometry; không nhận phần đó là phát hiện mới. Test60 v29 vẫn đóng, F8 trống; không nghe bằng người hoặc chọn lại cohort/gate.
+
+Raw last3 đủ điều kiện thực thi ≥3 s trong contract; đây chưa là validation cảm nhận ở độ dài đó. Miền độ dài upstream và giới hạn diễn giải được ghi tại [Learning L10](LEARNING_v29.md). Không đổi scorer/gate hoặc chấm lại.

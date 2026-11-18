@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T13:17:09.532712+00:00 — giới hạn độ dài metric và K7b 34/48
+
+K3 primary NULL đã push tại 6e14030521 và PR4 đã đọc lại; pooled common INCOMPLETE vẫn giữ nguyên. K7b 34/48 scale scorer đã kiểm, K7a 0/48; không partial verdict. L10 đối chiếu source ghim với phạm vi độ dài upstream, chỉ sửa diễn giải. Formatter K7 chỉ đọc receipt aggregate đầy đủ, đã kiểm AST nhưng chưa chạy vì chưa có aggregate; không fixture hoặc gate mới. R2 vẫn năm trang A4, chỉ trang 3 đổi và đã kiểm trực quan. [Nguồn và hashes](../../outputs/v29/provenance/short_window_metric_scope_reading.json).
+
 ## Cập nhật 2026-11-18T13:03:20.839319+00:00 — K3 primary NULL đã kiểm độc lập
 
 K3 **NULL trên confirmation 56**, Z646−B645, primary raw full/last3: ΔPQ +0.015462543 [-0.013532146; +0.045534429], ΔViSQOL -0.003309075 [-0.006048500; -0.000541434]. PQ chưa có superiority, ViSQOL giảm nhẹ; cả năm whole NI gates PASS. Aligned sensitivity INCONCLUSIVE vì last3 ViSQOL chỉ có 37/56 nguồn; 19 cửa sổ dưới 3 s giữ NA. NULL nghĩa là không đạt WIN theo gate, không chứng minh effect bằng 0. Pooled common vẫn INCOMPLETE_COMMON_AGGREGATION; p0 bất biến, không recompute hoặc transport. [Verdict, runtime và hashes](../v29/K3_SCALE_VERDICT.md).

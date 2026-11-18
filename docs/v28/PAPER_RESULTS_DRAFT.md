@@ -98,3 +98,8 @@ PQ ở đây là điểm **Production Quality** do Audiobox dự đoán, không 
 
 
 NI là non-inferiority: loại trừ mức suy giảm vượt biên đã khóa theo CI, không có nghĩa No Improvement hoặc tương đương tuyệt đối. Một CI cắt 0 chưa đủ xác lập NI; phải đối chiếu đúng cận CI với margin của metric. WIN còn cần ít nhất một primary endpoint có CI hoàn toàn dương và đủ evidence/runtime. [Contract đã khóa](../../scripts/v26/scale_contract.py), [receipt K1+](../../outputs/v28/provenance/k1plus_scale_verdict_verified.json).
+
+
+## Miền độ dài của các target ngắn
+
+K3 last3 và K7 blend windows dùng 3 s theo contract đã khóa. Ngưỡng này là điều kiện thực thi, chưa là validation cảm nhận: [ViSQOL](https://github.com/google/visqol/blob/master/README.md#guidelines) khuyến nghị khoảng 8–10 s, còn [Audiobox v1](https://arxiv.org/html/2502.05139v1) §2.3/4.3 chủ yếu mô tả clip 10–30 s. Giữ verdict theo prereg và n/NA thực tế; không suy lợi ích cảm nhận từ một CI hoặc nới gate sau outcome. [Đối chiếu code và nguồn](../v29/LEARNING_v29.md).

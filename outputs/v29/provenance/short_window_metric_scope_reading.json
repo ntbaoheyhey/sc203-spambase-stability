@@ -1,0 +1,43 @@
+{
+  "utc": "2026-11-18T13:14:44.824036+00:00",
+  "status": "SOURCE_READING_AND_CODE_SCOPE_ONLY",
+  "sources": [
+    {
+      "url": "https://github.com/google/visqol/blob/master/README.md",
+      "section": "Guidelines: general input / output",
+      "observed": "Recommended input duration approximately 8\u201310 seconds; pooled treatment interpretation."
+    },
+    {
+      "url": "https://arxiv.org/html/2502.05139v1",
+      "section": "2.3 and 4.3",
+      "observed": "Most training and AES-Natural annotation clips are 10\u201330 seconds."
+    },
+    {
+      "url": "https://arxiv.org/html/2311.01616v2",
+      "section": "3.3",
+      "observed": "Finite-sample bias may differ across models; same N alone does not establish cancellation."
+    }
+  ],
+  "local_source_pins": [
+    {
+      "path": "scripts/v26/stitch_contract.py",
+      "sha256": "5bed647d8cdd8bd969460fbf7603f6d29f05a9206d1a9ec29d4310f63bd54c18"
+    },
+    {
+      "path": "scripts/v26/stitch_score_worker.py",
+      "sha256": "9ac862f5515a7ea97e168cab07af707bcc13b237facfdb7c80655fbfd0a706fa"
+    },
+    {
+      "path": "scripts/v26/paired_score_worker.py",
+      "sha256": "cb7c2843688253a2f916897ac50b6d41cc42e475def7f0c35e0b144c705a20fc"
+    },
+    {
+      "path": "scripts/v26/k4_contract.py",
+      "sha256": "5205698f5e8d878dded54beb448031656e2860a9deecda0c98d9a989100da3c9"
+    }
+  ],
+  "implementation_observed": "K3 raw last3 and nine K7 blend windows use 3 seconds; local validity floor is not upstream perceptual validation.",
+  "scientific_gate_changed": false,
+  "new_fixture": false,
+  "scientific_compute_local": false
+}
