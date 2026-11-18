@@ -201,3 +201,7 @@ Sửa routing stage có điều kiện để lấy owner của pilot thay hardco
 ## 2026-11-18T09:49:16.364706+00:00 — AudioSR dependency remedy1
 
 Cost r1 verified ERROR thiếu matplotlib trong construction; không generate_batch/quality. Dùng CPU same-owner archive repair, sáu wheels pinned và all config-target imports, giữ toàn bộ existing packages/source/settings. Không retry GPU trước independent PASS/commit/quota. [Phán quyết và nguồn](../v29/AUDIOSR_DEPENDENCY_REMEDY.md).
+
+## 2026-11-18T10:02:37.604968+00:00 — K7 verifier và ảnh giữ trên Kaggle
+
+Đọc aggregate worker và collector trước outcome: result.files chứa PNG, collector mặc định chỉ lấy metadata/text. Verifier ghi riêng uncollected_plot_pins và chỉ đếm file đã thực kiểm hash; thiếu JSON/CSV/log vẫn lỗi. Không tải audio/ảnh scientific hoặc thay package/gate/estimator. Cùng cách ghi phạm vi đã dùng cho K1+/K5/K2. Không job/parity/fixture mới.

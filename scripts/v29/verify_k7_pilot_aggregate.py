@@ -55,9 +55,15 @@ def main():
     assert seen == set(ids) and len(spec['parts']) == 16 and len(bindings) == 1
     result_path = folder / 'collected' / manifest['result_path']; result = read(result_path)
     assert any(p['path'] == str(result_path) for p in manifest['outputs'])
+    checked, remote_plots = 0, []
     for pin in result['files']:
         path = result_path.parent / pin['path']
+        if not path.exists():
+            assert path.suffix == '.png', str(path)
+            remote_plots.append(pin)
+            continue
         assert sha(path) == pin['sha256'] and path.stat().st_size == pin['bytes']
+        checked += 1
     assert result['status'] == ('COMPLETE_K7_LATENT_PILOT_AGGREGATE' if args.latent else 'COMPLETE_K7_PILOT_AGGREGATE')
     assert result['item'] == item and result['cohort_sha256'] == sha(cp)
     assert result['source_ids'] == ids and result['n_sources'] == 16
@@ -93,7 +99,8 @@ def main():
     assert all(row['n'] == 16 for row in runtime['per_arm'].values())
     receipt = dict(utc=datetime.now(timezone.utc).isoformat(), status='VERIFIED_FULL_PILOT_AGGREGATE',
         job=folder.name, ref=manifest['kernel_ref'], submission_commit=manifest['submission_commit'],
-        result_sha256=sha(result_path), output_hashes=len(manifest['outputs']), result_file_hashes=len(result['files']),
+        result_sha256=sha(result_path), output_hashes=len(manifest['outputs']), result_file_hashes=checked,
+        uncollected_plot_pins=remote_plots,
         source_ids=ids, cohort_sha256=sha(cp), source_hashes=manifest['source_hashes'], decision=decision,
         verdict=result['verdict'], next_action=result['next_action'], runtime=runtime,
         scientific_compute_local=False, bootstrap_recomputed=False, confirmatory_WIN=False,
