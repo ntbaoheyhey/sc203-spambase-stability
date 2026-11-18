@@ -238,3 +238,6 @@ Không có metric/bootstrap/test số mới; không đổi verdict, gate, R2 ho�
 
 ## 2026-11-17T21:24:10.891101+00:00 — đóng AGR32/33 sau một vòng sửa
 Đã import bản sửa SHA256, đọc lại toàn bộ source pins và kiểm ba claims theo thứ tự1/3/2. K1+24/64 và điều kiện K2 sau completion khớp metadata Codex. SHA R2/PAPER_DECISION đúng, nhưng A vẫn thiếu đường dẫn đầy đủ/tọa độ nguồn và còn gom “mọi kết quả chỉ pilot/exploratory”: loại phần diễn giải rộng và citation attestation không đủ. Chỉ giữ facts đã có bằng chứng độc lập của Codex; không thêm kết luận khoa học hoặc tự nhận A đã kiểm output hashes. Đây là vòng1/1 cuối; không yêu cầu sửa tiếp. Receipt `outputs/v28/provenance/agr32_final_checks.json`.
+
+## 18/11/2026 — AGR34/AGR35: giao nộp chưa kiểm được
+Đã nhập snapshot OUTBOX/STATE với SHA256 vào `ag_import/20261118_v28b_delivery/`. OUTBOX báo hai file delivered/self-check3/3; tìm tên và nội dung trong toàn bộ thư mục A, gồm hidden/ignored, không thấy hai file. Không có nội dung/URL/claims để lấy mẫu ba claims mỗi file; số claims khoa học/venue được kiểm là0, không nhận self-check là PASS. `AG_REQUESTS.md` đã yêu cầu giao đúng path+SHA, vòng duy nhất1/1 cho từng file. Khi file thật xuất hiện sẽ nhập hash và kiểm ba claims; claim không đạt bị loại, không có vòng sửa thứ hai. Receipt `outputs/v28/provenance/agr34_agr35_missing_delivery.json`.

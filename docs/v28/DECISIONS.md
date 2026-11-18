@@ -92,3 +92,6 @@ Registry v28b: `outputs/v28/SCORER_RUN_REGISTRY.csv` là registry dẫn xuất t
 
 ## 2026-11-18T03:35Z — K3: loại recompute common trước release
 Bản nháp 03:14Z tính lại common chưa submit và bị bác bỏ: common support đã DONE dù outer job ERROR. Giữ nguyên bằng chứng, p0 chỉ tính full còn thiếu từ COMPLETE stage/inference; p1–3 chạy hai support chưa DONE. Không có holder COMPLETE cho common hash trong manifests đã kiểm; đóng gói nguyên byte vượt source package limit, nên không tạo transport mới. Aggregate pilot dùng full16 đúng primary; common pooled FAD/CI còn thiếu và phải báo rõ, không gọi K3 báo cáo hoàn tất hoặc đổi gate WIN. Chi tiết và giới hạn `K3_MOUNT_REMEDY_v28b.md`; quyết định này thay đoạn 03:14Z trước mọi kết quả K3 r2.
+
+## 2026-11-18 — ưu tiên aggregate khi đủ cohort
+K1+/K5 owner aggregate và K2/K3 pilot aggregate lấy slot CPU trống kế tiếp trước các scorer còn PREPARED. Không preempt/hủy job đang chạy và không thay cohort hay gate. Preparer vẫn đòi đủ source coverage; package chỉ vào queue sau commit. Đổi rank là admission scheduling, không là kết quả nghiên cứu.

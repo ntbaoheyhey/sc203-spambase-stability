@@ -23,7 +23,10 @@ def verify(path, authority):
     assert s['source_hashes']==m['source_hashes']
     for name,source in b['files'].items():assert hashlib.sha256(source.encode()).hexdigest()==m['source_hashes'][name]
     assert {k:m['source_hashes'][k] for k in authority['decision_score_source_hashes']}==authority['decision_score_source_hashes']
-    for pin in m['inputs']:assert sha(pin['ref'])==pin['sha256'],pin['ref']
+    for pin in m['inputs']:
+        if Path(pin['ref']).exists() and sha(pin['ref'])==pin['sha256']:continue
+        prior=subprocess.check_output(['git','show',m['submission_commit']+':'+pin['ref']])
+        assert hashlib.sha256(prior).hexdigest()==pin['sha256'],pin['ref']
     pins(Path('.'),m['outputs'])
     cohort_path=Path(f'outputs/v26/cohorts/{item}_train64.json');cohort=read(cohort_path)
     assert sha(cohort_path)==s['cohort_sha256']

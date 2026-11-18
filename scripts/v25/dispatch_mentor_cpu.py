@@ -38,6 +38,10 @@ def score_configs(script_path, modified_ns):
 
 def rank(path):
     name=path.parent.name
+    # Completed-cohort aggregates take the next free slot; never preempt a job.
+    if name.startswith(('v26-k1plus-owner-aggregate-', 'v26-k5-owner-aggregate-',
+                        'v26-k2-aggregate-', 'v26-k3-aggregate-')):
+        return (-3,0,name)
     # v28b: decision-scale evidence first; scheduling never changes science.
     if name.startswith('v26-k1plus-score-scale-'):
         return (-2,0,name)
