@@ -1,0 +1,406 @@
+{
+  "source_id": "1938796",
+  "item_id": "1938796-long-proxy",
+  "item_ids": [
+    "1938796_deg3",
+    "1938796_deg7",
+    "1938796_deg2"
+  ],
+  "vocal_class": "no_vocal",
+  "prompt": "Clean up the noisiness in the audio.",
+  "input_groups": [
+    "Amplitude",
+    "EQ+Reverb+Stereo",
+    "Stereo"
+  ],
+  "arms": {
+    "W_grid": {
+      "file": "audio/1938796/W_grid.wav",
+      "sha256": "f131f9fd5fa0f2e6c37227268ac36fe1686b309c97698e4feab9bdfd0df2c9ee",
+      "record": {
+        "arm": "W_grid",
+        "flow": {
+          "nfe": 40,
+          "timesteps": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.8999999761581421,
+            0.8999999761581421,
+            0.8999999761581421,
+            0.8999999761581421,
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            0.699999988079071,
+            0.699999988079071,
+            0.699999988079071,
+            0.699999988079071,
+            0.6000000238418579,
+            0.6000000238418579,
+            0.6000000238418579,
+            0.6000000238418579,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.4000000059604645,
+            0.4000000059604645,
+            0.4000000059604645,
+            0.4000000059604645,
+            0.30000001192092896,
+            0.30000001192092896,
+            0.30000001192092896,
+            0.30000001192092896,
+            0.20000000298023224,
+            0.20000000298023224,
+            0.20000000298023224,
+            0.20000000298023224,
+            0.10000000149011612,
+            0.10000000149011612,
+            0.10000000149011612,
+            0.10000000149011612
+          ],
+          "counter_restored": true
+        },
+        "flow_s": 7.610139425000057,
+        "decode_stitch_s": 8.463990185000057,
+        "shared_initialization_s": 6.748791444999938,
+        "initial_hashes": [
+          "f6ed1945f563c0255a718a89e81082bb7e94be37adf21a27e0f444eeb6dda83d",
+          "c65eff62ed4da92c371c7dec0ff7412bf112ada82f3b9e9b3a9ab3069dae1acf",
+          "dfcb99e1540f0ea58d1fd453f00b3999792fa9d02e786f6b95d70434e25e1460",
+          "dd6d3d253c9f69938ccbcc357c823a4d06441191c1fb732d219cb33b70462a02"
+        ],
+        "starts": [
+          0,
+          880640,
+          1761280,
+          2648064
+        ],
+        "decoded_frames": [
+          1320960,
+          1320960,
+          1320960,
+          1320960
+        ],
+        "valid_support": [
+          0,
+          3969000
+        ],
+        "common_scoring_support": [
+          0,
+          3966960
+        ],
+        "preclamp": [
+          {
+            "shape": [
+              1,
+              2,
+              1320960
+            ],
+            "dtype": "torch.float32",
+            "samples": 1320960,
+            "rms": 0.16909049451351166,
+            "peak": 0.8600343465805054,
+            "clamp_hits": 0,
+            "over_range": 0,
+            "nonfinite": 0
+          },
+          {
+            "shape": [
+              1,
+              2,
+              1320960
+            ],
+            "dtype": "torch.float32",
+            "samples": 1320960,
+            "rms": 0.12214922904968262,
+            "peak": 0.9144240617752075,
+            "clamp_hits": 0,
+            "over_range": 0,
+            "nonfinite": 0
+          },
+          {
+            "shape": [
+              1,
+              2,
+              1320960
+            ],
+            "dtype": "torch.float32",
+            "samples": 1320960,
+            "rms": 0.08015388250350952,
+            "peak": 0.46268996596336365,
+            "clamp_hits": 0,
+            "over_range": 0,
+            "nonfinite": 0
+          },
+          {
+            "shape": [
+              1,
+              2,
+              1320960
+            ],
+            "dtype": "torch.float32",
+            "samples": 1320960,
+            "rms": 0.13584406673908234,
+            "peak": 0.7870937585830688,
+            "clamp_hits": 0,
+            "over_range": 0,
+            "nonfinite": 0
+          }
+        ],
+        "output_stats": {
+          "shape": [
+            1,
+            2,
+            3969000
+          ],
+          "dtype": "torch.float32",
+          "samples": 3969000,
+          "rms": 0.13070029020309448,
+          "peak": 0.9119547605514526,
+          "clamp_hits": 0,
+          "over_range": 0,
+          "nonfinite": 0
+        },
+        "measured_arm_s": 16.074129610000114,
+        "pipeline_s_before_export": 22.82292105500005,
+        "runtime_scope": "Shared initialization charged once per arm plus measured flow/decode/stitch; final export added separately",
+        "audio_reference": "zero at all windows",
+        "duration_token": 30,
+        "initialization": "shared canonical latent",
+        "export_s": 0.1635080519999974,
+        "pipeline_s_including_export": 22.98642910700005,
+        "run_id": "08b07bc68ecd46c8a1ac15ca9c72a8b0"
+      }
+    },
+    "L_grid": {
+      "file": "audio/1938796/L_grid.wav",
+      "sha256": "61c633c62a604eb44c91bb24f07a96b434811462391de5a9243355c5d45f98ee",
+      "record": {
+        "arm": "L_grid",
+        "flow": {
+          "nfe": 40,
+          "timesteps": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.8999999761581421,
+            0.8999999761581421,
+            0.8999999761581421,
+            0.8999999761581421,
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            0.699999988079071,
+            0.699999988079071,
+            0.699999988079071,
+            0.699999988079071,
+            0.6000000238418579,
+            0.6000000238418579,
+            0.6000000238418579,
+            0.6000000238418579,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.4000000059604645,
+            0.4000000059604645,
+            0.4000000059604645,
+            0.4000000059604645,
+            0.30000001192092896,
+            0.30000001192092896,
+            0.30000001192092896,
+            0.30000001192092896,
+            0.20000000298023224,
+            0.20000000298023224,
+            0.20000000298023224,
+            0.20000000298023224,
+            0.10000000149011612,
+            0.10000000149011612,
+            0.10000000149011612,
+            0.10000000149011612
+          ],
+          "counter_restored": true
+        },
+        "flow_s": 7.4982302739999795,
+        "decode_stitch_s": 8.464658885999938,
+        "shared_initialization_s": 6.748791444999938,
+        "initial_hashes": [
+          "f6ed1945f563c0255a718a89e81082bb7e94be37adf21a27e0f444eeb6dda83d",
+          "c65eff62ed4da92c371c7dec0ff7412bf112ada82f3b9e9b3a9ab3069dae1acf",
+          "dfcb99e1540f0ea58d1fd453f00b3999792fa9d02e786f6b95d70434e25e1460",
+          "dd6d3d253c9f69938ccbcc357c823a4d06441191c1fb732d219cb33b70462a02"
+        ],
+        "starts": [
+          0,
+          880640,
+          1761280,
+          2648064
+        ],
+        "decoded_frames": [
+          1320960,
+          1320960,
+          1320960,
+          1320960
+        ],
+        "valid_support": [
+          0,
+          3969000
+        ],
+        "common_scoring_support": [
+          0,
+          3966960
+        ],
+        "preclamp": [
+          {
+            "shape": [
+              1,
+              2,
+              1320960
+            ],
+            "dtype": "torch.float32",
+            "samples": 1320960,
+            "rms": 0.17404618859291077,
+            "peak": 0.9097118377685547,
+            "clamp_hits": 0,
+            "over_range": 0,
+            "nonfinite": 0
+          },
+          {
+            "shape": [
+              1,
+              2,
+              1320960
+            ],
+            "dtype": "torch.float32",
+            "samples": 1320960,
+            "rms": 0.11845624446868896,
+            "peak": 0.9097118377685547,
+            "clamp_hits": 0,
+            "over_range": 0,
+            "nonfinite": 0
+          },
+          {
+            "shape": [
+              1,
+              2,
+              1320960
+            ],
+            "dtype": "torch.float32",
+            "samples": 1320960,
+            "rms": 0.08692261576652527,
+            "peak": 0.5556254982948303,
+            "clamp_hits": 0,
+            "over_range": 0,
+            "nonfinite": 0
+          },
+          {
+            "shape": [
+              1,
+              2,
+              1320960
+            ],
+            "dtype": "torch.float32",
+            "samples": 1320960,
+            "rms": 0.1333659291267395,
+            "peak": 0.7894144058227539,
+            "clamp_hits": 0,
+            "over_range": 0,
+            "nonfinite": 0
+          }
+        ],
+        "output_stats": {
+          "shape": [
+            1,
+            2,
+            3969000
+          ],
+          "dtype": "torch.float32",
+          "samples": 3969000,
+          "rms": 0.1318902224302292,
+          "peak": 0.9097118377685547,
+          "clamp_hits": 0,
+          "over_range": 0,
+          "nonfinite": 0
+        },
+        "measured_arm_s": 15.962889159999918,
+        "pipeline_s_before_export": 22.711680604999856,
+        "runtime_scope": "Shared initialization charged once per arm plus measured flow/decode/stitch; final export added separately",
+        "audio_reference": "zero at all windows",
+        "duration_token": 30,
+        "initialization": "shared canonical latent",
+        "export_s": 0.15960342100004254,
+        "pipeline_s_including_export": 22.8712840259999,
+        "run_id": "3ece9490f32c41728347cca5c18af599"
+      }
+    }
+  },
+  "initialization": {
+    "plan": {
+      "starts": [
+        0,
+        430,
+        860,
+        1293
+      ],
+      "window": 645,
+      "total": 1938,
+      "hop": 2048,
+      "samples": 3969000,
+      "padded_samples": 3969024,
+      "sample_starts": [
+        0,
+        880640,
+        1761280,
+        2648064
+      ]
+    },
+    "local_hashes": [
+      "914f3554f1ed40e96879222bf91340755eb14eef3d361544ed0c4feb4e472757",
+      "1d92824300b11097d9e76b86a8cc1aa45547423ff6ac9c3834333d7788768545",
+      "70f03b440aaa819859e930427dd0a3e482196c89e1f5811b6c272a90dd626502",
+      "e77e07b77364c524e93ccc302c4e0f67b2e0310f2743ca3e1c07276ed4ebdc74"
+    ],
+    "initial_hashes": [
+      "f6ed1945f563c0255a718a89e81082bb7e94be37adf21a27e0f444eeb6dda83d",
+      "c65eff62ed4da92c371c7dec0ff7412bf112ada82f3b9e9b3a9ab3069dae1acf",
+      "dfcb99e1540f0ea58d1fd453f00b3999792fa9d02e786f6b95d70434e25e1460",
+      "dd6d3d253c9f69938ccbcc357c823a4d06441191c1fb732d219cb33b70462a02"
+    ],
+    "initialization_s": 6.748791444999938,
+    "source": "local VAE mode encodes, normalized latent consensus",
+    "runtime_scope": "One shared initialization measured once; charged equally to each arm pipeline"
+  },
+  "input_assembly_s": 1.5498969889999898,
+  "common_frames": 3966960,
+  "original_frames": 3969000,
+  "natural_contiguous_90s": false,
+  "files": [
+    {
+      "path": "audio/1938796/C.wav",
+      "sha256": "97dcaebfa4c53c586e9e139920a8556600f2e175a797f1491c1987d4afd86620",
+      "bytes": 31752088
+    },
+    {
+      "path": "audio/1938796/L_grid.wav",
+      "sha256": "61c633c62a604eb44c91bb24f07a96b434811462391de5a9243355c5d45f98ee",
+      "bytes": 31752088
+    },
+    {
+      "path": "audio/1938796/W_grid.wav",
+      "sha256": "f131f9fd5fa0f2e6c37227268ac36fe1686b309c97698e4feab9bdfd0df2c9ee",
+      "bytes": 31752088
+    },
+    {
+      "path": "audio/1938796/X.wav",
+      "sha256": "1cf7a85299bc15c47973bd269541fa317b25915f0b0fe54251544708196e669d",
+      "bytes": 31752088
+    }
+  ]
+}

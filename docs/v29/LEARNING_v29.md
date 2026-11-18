@@ -72,3 +72,8 @@ AGR41 correction1/1 đã đóng: UNKNOWN resource không là bằng chứng khô
 2026-11-18T09:49:16.364706+00:00: Import pipeline không bảo đảm các module/class config lazy-load đã được kiểm. AudioSR r1 gặp matplotlib ở utilities/tools qua AutoencoderKL; remedy chỉ bổ sung dependency có hash và kiểm all config targets trên CPU. Không có generate_batch/metric, không sửa scientific settings. [Nguồn, giới hạn và remedy](AUDIOSR_DEPENDENCY_REMEDY.md).
 
 2026-11-18T09:57:54.077954+00:00: AGR42-C1 đóng correction1/1, sample1/3/5; giữ LSD gain sensitivity và SI-SDR global-scale invariance, loại spectral-shape wording/unsupported claims. Không đổi gate/normalization. [Review cuối](AGR42_REVIEW.md).
+
+
+## L6 — 2026-11-18T11:10:19.411266+00:00, chạy được không đồng nghĩa qua gate chi phí
+
+AudioSR cost-r2 COMPLETE, **NOT_CHEAP_AT_LOCKED_SETTINGS**: chunk đầu mất 71,010 s, qua ngưỡng 180 s; peak reserved 14,264 GiB vượt ngưỡng 14 GiB. Output đủ mẫu, checkpoint đầy đủ, không OOM; chưa gọi metric hoặc chấm chất lượng. Đã kiểm sáu output hashes và một registry row. Park quality theo prereg, không hạ precision/steps hoặc nới gate; chưa có generality outcome. [Verdict và evidence](AUDIOSR_COST_VERDICT.md). Runtime first-call qua, reserved-memory không qua; allocated memory không thay cho tiêu chí reserved đã khóa. Đây là một phép đo trên một T4/source, không suy upper bound toàn cohort hoặc performance distribution. Source code vẫn cho pattern chunk dư, nhưng chưa có paired quality/runtime evidence ở model thứ hai. Câu hỏi chất lượng vẫn chưa trả lời và tuyến quality park dưới cấu hình hiện hành; không tìm settings/model khác sau kết quả này.

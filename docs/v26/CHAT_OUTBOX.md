@@ -1,3 +1,10 @@
+## 2026-11-18T11:10:19.411266+00:00 — AudioSR quality park theo cost gate
+Đã kiểm: cost-r2 COMPLETE, NOT_CHEAP_AT_LOCKED_SETTINGS; sáu output hashes và global registry row PASS.
+First chunk 71.010s ≤180s; peak reserved 14.264GiB >14GiB. Output đầy đủ, không OOM, không quality metric.
+Park quality theo prereg; không đổi precision/steps/gate hoặc chuyển model. K3/K7 tiếp tục; test60 đóng, F8 trống.
+Giới hạn: chưa có generality outcome hoặc kết luận về chất lượng AudioSR; một source/call chỉ là feasibility.
+[Verdict](../v29/AUDIOSR_COST_VERDICT.md), [receipt](../../outputs/v29/provenance/v26-generality-audiosr-cost-r2_verified.json).
+
 ## 2026-11-18T10:29:25.822444+00:00 — K2 scale WIN
 Đã kiểm: confirmation56 loại selection8;53 output hashes/51 result pins, raw/aligned WIN.
 K2 **WIN trên confirmation56**, peak−hard: raw whole ΔPQ +0.008421821 [+0.004246652; +0.012658242], ΔViSQOL +0.003301656 [+0.001601818; +0.005266608]. Cả năm whole CI-bound NI gates PASS; aligned sensitivity cũng WIN. FAD +0.000005069 [-0.004776638; +0.005459695] chỉ NI, không superiority. Runtime tăng +0.025690855 [+0.012568213; +0.039273866] s/source. Selection8 đã loại khỏi xác nhận; gain nhỏ, không claim cảm nhận/robotic hoặc generality. [Verdict và hashes](../v29/K2_SCALE_VERDICT.md).

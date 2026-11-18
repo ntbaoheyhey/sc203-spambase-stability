@@ -70,6 +70,6 @@ K7b latent pilot đủ16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo poin
 
 Target raw all16 PQ −0,033309489 [−0,060556345; −0,006868814], ViSQOL −0,010923523 [−0,032035185; +0,005274237]. Aligned cùng dấu. Đây là pilot mô tả; giữ confirmation56 cho scale và không điều chỉnh rule theo kết quả. FAD pilot chỉ point, không CI. Phạm vi proxy không natural full-song; A²SB đã có stepwise audio consensus.
 
-## Generality: AudioSR chưa có cost verdict
+## Generality: AudioSR không qua gate bộ nhớ
 
-AudioSR cost r1 ERROR đã thu và kiểm: thiếu matplotlib khi dựng model trên CUDA, chưa generate_batch hoặc metric. Đây là lỗi hạ tầng, chưa có first-chunk cost/quality verdict. CPU remedy1 đã PASS_CPU_CONFIG_IMPORT_ONLY, kiểm tám output hashes và bốn config-target imports. Cost-r2 đã submit một lần, exact-ref audit10:53UTC đã RUNNING; source, weights, settings và cost gate giữ nguyên. [Remedy đã khóa](../v29/AUDIOSR_DEPENDENCY_REMEDY.md).
+AudioSR cost-r2 COMPLETE, **NOT_CHEAP_AT_LOCKED_SETTINGS**: chunk đầu mất 71,010 s, qua ngưỡng 180 s; peak reserved 14,264 GiB vượt ngưỡng 14 GiB. Output đủ mẫu, checkpoint đầy đủ, không OOM; chưa gọi metric hoặc chấm chất lượng. Đã kiểm sáu output hashes và một registry row. Park quality theo prereg, không hạ precision/steps hoặc nới gate; chưa có generality outcome. [Verdict và evidence](../v29/AUDIOSR_COST_VERDICT.md). [Remedy đã khóa](../v29/AUDIOSR_DEPENDENCY_REMEDY.md).

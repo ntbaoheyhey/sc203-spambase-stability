@@ -1,3 +1,11 @@
+## Cập nhật 2026-11-18T11:20:22.100750+00:00 — K7b scale p1 qua kiểm độc lập
+
+K3 9/12 scorer scale và waveform K7 15/16 scorer pilot đã kiểm; K7b 1/48 scorer scale đã kiểm. Latent scale p1 COMPLETE: 16 nguồn, 23 output hashes, 64 remote audio pins, hai GPU identities và 34 registry rows đã kiểm; 16 scorer p1 PREPARED, chỉ admission sau commit. P2 đang RUNNING theo exact-ref 11:18 UTC. Không aggregate subset. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T112022Z.json). AudioSR quality park theo gate bộ nhớ đã khóa; test60 v29 tiếp tục đóng.
+
+# Hiệu lực 2026-11-18T11:10:19.411266+00:00 — park AudioSR quality theo gate đã khóa
+
+AudioSR cost-r2 COMPLETE, **NOT_CHEAP_AT_LOCKED_SETTINGS**: chunk đầu mất 71,010 s, qua ngưỡng 180 s; peak reserved 14,264 GiB vượt ngưỡng 14 GiB. Output đủ mẫu, checkpoint đầy đủ, không OOM; chưa gọi metric hoặc chấm chất lượng. Đã kiểm sáu output hashes và một registry row. Park quality theo prereg, không hạ precision/steps hoặc nới gate; chưa có generality outcome. [Verdict và evidence](../v29/AUDIOSR_COST_VERDICT.md). K3/K7 tiếp tục theo cohorts và contracts đã khóa. Test60 v29 vẫn đóng do TRAIN_SELECTION_INSUFFICIENT.
+
 # Hiệu lực 2026-11-18T10:58:28.855766+00:00 — kiểm live jobs và queue K7
 
 K3 8/12 scorer scale đã kiểm; waveform K7 11/16 scorer pilot đã kiểm. AudioSR cost-r2 RUNNING theo exact-ref10:53UTC; K7b inference p1/p2 QUEUED, đã gửi đúng một lần. Chỉ đổi thứ tự admission để shard pilot cuối có slot trước scale; không duplicate/cancel. AGR43 cần sửa attribution SHA một vòng, không là scientific blocker. Test60 giữ đóng theo TRAIN gate.

@@ -220,3 +220,8 @@ Không thay lựa chọn peak, cohort, bootstrap hoặc gate; báo runtime tăng
 ## 2026-11-18T10:56:21.783321+00:00 — hoàn tất pilot K7 trước scale cùng owner
 
 Đã kiểm rank dispatcher: p15 waveform pilot PREPARED bị xếp sau latent scale theo tên dù thiếu đúng shard này để mở aggregate đầy đủ. Bổ sung hai prefix pilot K7 vào ưu tiên pilot có sẵn; không đổi scientific package, cohort, gate hoặc giới hạn5 CPU/2GPU, không hủy/rerun job đã gửi. Chỉ reload controller duy nhất khi log xác nhận idle giữa hai cycle; giữ remote jobs. AST và thứ tự hai tên cụ thể đã kiểm, không thêm numerical fixture. [Receipt](../../outputs/v29/provenance/k7_pilot_queue_priority.json).
+
+
+## 2026-11-18T11:10:19.411266+00:00 — áp dụng cost gate AudioSR, không mở quality
+
+AudioSR cost-r2 COMPLETE, **NOT_CHEAP_AT_LOCKED_SETTINGS**: chunk đầu mất 71,010 s, qua ngưỡng 180 s; peak reserved 14,264 GiB vượt ngưỡng 14 GiB. Output đủ mẫu, checkpoint đầy đủ, không OOM; chưa gọi metric hoặc chấm chất lượng. Đã kiểm sáu output hashes và một registry row. Park quality theo prereg, không hạ precision/steps hoặc nới gate; chưa có generality outcome. [Verdict và evidence](../v29/AUDIOSR_COST_VERDICT.md). Đây là áp dụng ngưỡng đã khóa trước GPU; không sửa threshold, đổi reserved thành allocated, đổi settings hoặc tính như một lỗi hạ tầng mới.
