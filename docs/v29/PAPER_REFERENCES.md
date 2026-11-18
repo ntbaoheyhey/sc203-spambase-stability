@@ -32,3 +32,12 @@ Metadata được kiểm lại ngày 19/11/2026 giờ Việt Nam. Các mục dư
 [Receipt bổ sung](../../outputs/v29/provenance/paper_reference_extension_verified.json) ghi nguồn, trường đã kiểm và giới hạn truy cập. Bibliography vẫn là bộ phục vụ bản nháp: chưa thay toàn bộ citations riêng về separator, weights, tooling và venue thành entries.
 
 Cập nhật phạm vi đọc SonicMaster v5: đã mở thêm §3.2, §4, §5.1, §A.9 và §A.10 để đối chiếu conditioning, evaluation và giới hạn được tác giả nêu. Không nhận đây là tái lập các bảng của paper hoặc đã đọc toàn bài. [Receipt](../../outputs/v29/provenance/sonicmaster_scope_reading.json).
+
+## Hai tiền lệ MIR đã kiểm qua AGR46-C1
+
+Chỉ bổ sung phần tự kiểm trong [review cuối](AGR46_C1_REVIEW.md); không nhận các quy tắc chung thiếu nguồn từ A. Bộ bibliography vẫn chưa đầy đủ.
+
+| Khóa | Nguồn | Phạm vi đọc |
+|---|---|---|
+| raffel2014mireval | [mir_eval, Raffel và cộng sự, ISMIR 2014](https://colinraffel.com/publications/ismir2014mir_eval.pdf) | §1–2, §4–5; implementation và phép đối chiếu. |
+| plachouras2023mirref | [mir_ref, Plachouras, Alonso-Jiménez và Bogdanov, arXiv2312.05994v1](https://arxiv.org/html/2312.05994v1) | §2–4; [metadata workshop NeurIPS 2023](https://arxiv.org/abs/2312.05994), không main conference. |

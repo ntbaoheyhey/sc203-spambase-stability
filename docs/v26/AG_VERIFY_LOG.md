@@ -1,3 +1,7 @@
+## AGR46-C1 — 2026-11-18T18:51:29.501396+00:00, đóng correction 1/1
+
+Nhập SHA `a5ae57fac05a85ac99e75f198f40e9ada517841ab4e290ae88d0f397e5d4e8ee`, giữ mẫu 4/1/2. Claim 4 vẫn thiếu nguồn và bị loại; claim 1/2 chỉ nhận phạm vi implementation/framework tự kiểm ở paper gốc, metadata workshop 2023 đã đúng. Claim 3 UNKNOWN, claim 5/6 không nhận. Delivery thiếu canonical URL/version; SELF_CHECK không thay kiểm độc lập. Không C2. [Review cuối](../v29/AGR46_C1_REVIEW.md), [receipt](../../outputs/v29/provenance/agr46_c1_review.json).
+
 ## AGR46 — mẫu 4/1/2, kiểm ngày 18/11/2026 UTC
 
 SHA nhập `4d2ead0c9dd63d60f62a0e7d763ffe82d0093a55f6898b33989b237743cc21a3`; giữ mẫu khóa trước kiểm nguồn. Claim4 UNSUPPORTED (universal không nguồn); claim1 PARTIAL (mir_eval không chứng minh chuẩn hóa toàn ngành); claim2 PARTIAL/METADATA_ERROR (mir_ref là workshop NeurIPS 2023). Chỉ dùng phạm vi tự kiểm, không chấp nhận toàn file hoặc SELF_CHECK. Đã giao AGR46-C1, correction duy nhất 1/1. [Review và URL/sections](../v29/AGR46_REVIEW.md), [receipt](../../outputs/v29/provenance/agr46_review.json).

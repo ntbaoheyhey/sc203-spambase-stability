@@ -1,3 +1,9 @@
+## AGR46-C1 đóng — 2026-11-18T18:54:06.990932+00:00
+
+Đã nhập nguyên bytes và kiểm lại mẫu 4/1/2. Chỉ nhận phạm vi hẹp của mir_eval/mir_ref, metadata workshop đã sửa; các quy tắc chung và suy luận peer review thiếu nguồn bị loại, không C2. Đưa hai nguồn tự kiểm vào mở đầu/BibTeX, không thay kết quả, readiness hoặc gate. Chỉ AGR43-C1 còn mở: OUTBOX chưa ghi delivery và exact file vắng ở hai thư mục A; chỉ mục request được làm rõ, không giao task trùng. [Review](../v29/AGR46_C1_REVIEW.md), [receipt](../../outputs/v29/provenance/agr46_c1_review.json), [A delivery check](../../outputs/v29/provenance/a_corrections_after_agr46_c1.json).
+
+GitHub đã xác nhận commit đồng bộ 5c70bd16fc; PR4 head/body/draft/base khớp qua readback độc lập. [Receipt](../../outputs/v29/provenance/github_5c70_verified.json). R2/PDF và outcome K giữ nguyên; không compute hoặc submission mới.
+
 ## Đồng bộ GitHub/PR4 — 2026-11-18T18:46:16.749671+00:00
 
 Push của snapshot khoa học `8edfdf0dce375e606aa546c62fb155c9a369ef53` đã kết thúc thành công (session 14750, exit 0), được đọc lại qua GitHub và remote branch. PR4 đã thay title/body, kiểm độc lập exact body bằng `gh pr view`, vẫn OPEN/draft và base `research-v4-rescope`. Sáu primary scale giữ verdict đã kiểm; K7a chỉ superiority PQ nhỏ, runtime CI cắt 0 và chứa chênh I/O. R2/PDF năm trang, hình sáu mục và bản nháp giữ SHA của final review; readiness NOT_READY_FOR_TARGET_SUBMISSION.

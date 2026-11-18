@@ -1,3 +1,11 @@
+## 2026-11-18T18:54:06.990932+00:00 — AGR46-C1 đóng 1/1
+Đã nhập SHA a5ae57fac05a85ac99e75f198f40e9ada517841ab4e290ae88d0f397e5d4e8ee và kiểm lại mẫu 4/1/2.
+Chỉ nhận phạm vi hẹp claims 1/2; loại phát biểu chung/peer review thiếu nguồn, không C2.
+Hai nguồn đã tự kiểm nối vào intro/BibTeX; không thay outcome, readiness hoặc gate.
+AGR43-C1 còn request duy nhất, chưa có file delivery; không tạo request trùng.
+GitHub/PR4 đã đồng bộ 5c70bd16fc; R2/PDF giữ artifact đã kiểm.
+[Review](../v29/AGR46_C1_REVIEW.md), [receipt](../../outputs/v29/provenance/agr46_c1_review.json).
+
 ## 2026-11-18T18:46:16.749671+00:00 — đã đồng bộ toàn bộ scale với GitHub/PR4
 Đã kiểm: push 8edfdf0dce exit 0, GitHub commit/remote branch khớp; PR4 title/body exact readback, giữ draft/base.
 Sáu primary scale có verdict; K7a PQ WIN nhỏ, ViSQOL/runtime CI cắt 0 và giữ I/O caveat.

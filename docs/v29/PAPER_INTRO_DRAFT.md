@@ -24,4 +24,6 @@ Paper SonicMaster cũng đã đặt vấn đề latent artifacts và độ nhấ
 
 [A²SB v2, §3.6](https://arxiv.org/html/2501.11311v2) đã dùng các cửa sổ chồng lấn và gộp output trong từng bước sampling. K7b là một adaptation với matched controls trên latent SonicMaster, không là phát minh consensus cho audio. NULL của K7b cũng không phải replication phủ định A²SB: representation và thuật toán khác nhau. [Đối chiếu mã và phạm vi](../v26/learn/K7_PRIOR_ART_UPDATE.md).
 
+Trong MIR, [mir_eval](https://colinraffel.com/publications/ismir2014mir_eval.pdf) đối chiếu các implementation metric; [mir_ref](https://arxiv.org/html/2312.05994v1) làm minh bạch các thành phần đánh giá representation. Đây là các tiền lệ phần mềm có phạm vi riêng, không chứng minh contribution hoặc mức sẵn sàng của SC203. [Kiểm nguồn độc lập](AGR46_C1_REVIEW.md).
+
 Các kết luận hiện tại giới hạn ở metric dự đoán và runtime của setup đã kiểm. K7 sử dụng proxy ghép variants, không nhạc liên tục tự nhiên. Generality AudioSR chỉ tới cost probe và chưa đo quality; không có listening hoặc detector robotic đã validate. Framing thích hợp để tiếp tục bản thảo là audit pipeline có controls và kết quả âm. Mức sẵn sàng cho A*/A hoặc Q1/Q2 phải được đánh giá từ độ rộng đóng góp và giới hạn này, không suy từ một nhãn WIN. [Quyết định paper](../v28/PAPER_DECISION.md).
