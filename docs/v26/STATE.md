@@ -1,17 +1,17 @@
-2026-11-18T11:30:51.787494+00:00 — K7b inference64 verified, p2 score16 chuẩn bị.
+2026-11-18T11:47:25.771250+00:00 — K3 score64 verified; aggregate chuẩn bị admission sau commit.
 DRIFT mục tiêu v29: định vị lỗi bằng tách vocal
 V29 SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT; test60 đóng, F8 trống.
 K1+ WIN64; K2/K5 WIN confirm56 nhỏ; K6/V0 KILL; không claim robotic/generality.
-K3 10/12 scale scorer verified; waveform K7 16/16 pilot verified, aggregate PREPARED.
-K3 common pooled INCOMPLETE; không recompute/transport, full/last3 giữ nguyên.
-K7b INCONCLUSIVE_PILOT / SCALE_TO_64; PQ giảm, ViSQOL point>0/CI cắt0.
-K7 stages cả3 và inference64 verified; identity8, registry136;4/48 scale scorer verified.
-K7b 48 scorers đã commit 258bdc3603; không còn GPU inference cần thu.
-AudioSR NOT_CHEAP:71.010s PASS, reserved14.264GiB FAIL; quality park, không OOM.
-AGR33–42 đóng; AGR43-C1 chưa giao; AGR44 kiểm claim scope bản thảo c12fd40674.
-Automation15 phút ACTIVE giữ nguyên; STOP root/W vắng, disk>161GiB.
-Dispatcher68307 duy nhất có caffeinate; không cancel/duplicate.
+K3 12/12 scale scorer verified; aajayagh/sc203-v26-k3-owner-aggregate-r1 PREPARED.
+K3 primary full/last3; common pooled INCOMPLETE, không recompute/transport.
+K7 waveform16/16 pilot verified; tietietie/sc203-v26-k7-aggregate-pilot-r1 RUNNING.
+K7b INCONCLUSIVE_PILOT / SCALE_TO_64; inference64 verified, 7/48 scale scorer verified.
+K7b active: tietietie/sc203-v26-k7-latent-score-scale-p0-p{06,07,09,10}-r1.
+AudioSR NOT_CHEAP, quality park; không OOM hoặc quality fail.
+AGR43-C1 và AGR44 chưa có file mới; mỗi file tối đa1 correction.
+Automation15 phút ACTIVE giữ nguyên; STOP root/W vắng, disk 158.65GiB.
+Dispatcher68307 duy nhất có caffeinate68308; không duplicate/cancel.
 NEXT_ACTIONS:
-1. `.qa/v15-remote/bin/python scripts/v28/verify_decision_collections.py`
-2. `.qa/v15-remote/bin/python scripts/v29/verify_k7_collections.py`
-3. `.qa/v15-remote/bin/python scripts/v26/prepare_heldout_analysis.py k3 --ruling outputs/v28/provenance/decision_parity_v28b_ruling.json` khi đủ score64.
+1. `.qa/v15-remote/bin/python scripts/v29/verify_heldout_aggregate.py k3` sau collection COMPLETE.
+2. `.qa/v15-remote/bin/python scripts/v29/verify_k7_pilot_aggregate.py` sau waveform COMPLETE.
+3. `.qa/v15-remote/bin/python scripts/v29/verify_k7_collections.py`
