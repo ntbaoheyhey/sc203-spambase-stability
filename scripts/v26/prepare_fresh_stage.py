@@ -21,7 +21,7 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3', 'k5', 'k7'])
-    parser.add_argument('--owner', choices=['aajayagh', 'lquangnhtt'])
+    parser.add_argument('--owner', choices=['aajayagh', 'lquangnhtt', 'tietietie'])
     phase_args=parser.add_mutually_exclusive_group()
     phase_args.add_argument('--long-proxy', action='store_true')
     phase_args.add_argument('--scale-part',type=int,choices=range(3))
@@ -34,6 +34,8 @@ def main():
         sys.path.insert(0, 'scripts/v28')
         from k7_prerequisites import scale_prerequisite
         extra_inputs, _ = scale_prerequisite()
+        extra_inputs.extend([Path('docs/v29/K7_OWNER_ROUTING.md'),
+                             Path('outputs/v29/provenance/k7_owner_quota_readback.json')])
     assert cohort['status'] == 'LOCKED_FRESH_TRAIN_PAIRED_COHORT'
     assert cohort['restoration_scores_read'] == cohort['metric_calls'] == 0
     assert subprocess.check_output(['git', 'show', 'HEAD:' + str(cp)]) == cp.read_bytes()

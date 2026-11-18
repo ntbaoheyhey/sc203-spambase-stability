@@ -49,7 +49,7 @@ def main():
     assert sr['n_sources']==16 and sr['n_items']==48 and sr['cohort_sha256']==sha(cp)
     assert {r['source_id'] for r in sr['rows']}==set(ids)
     owner = sm['account']
-    assert owner in ['lquangnhtt', 'aajayagh']
+    assert owner in ['lquangnhtt', 'aajayagh', 'tietietie']
     if owner != cohort['recruitment_owner']:
         assert sr['native_clean_restage']['all_clean_hashes_match']
         assert sr['native_clean_restage']['source_count'] == 16

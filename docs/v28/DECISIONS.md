@@ -151,3 +151,5 @@ K1+ owner aggregate COMPLETE, 49 output hashes/47 result file pins PASS; cả ta
 ### 2026-11-18T06:43:50.046263+00:00 — K7 mở sau scale; route input cùng owner mới
 
 K1+ scale verdict/receipt được ghim trước cohort mới. Native owner hết quota thực tế; chọn aajayagh, tái dùng đường staging Hugging Face đã pin và bắt toàn bộ16 clean hashes trùng recruitment trước inference. Không đổi cohort policy/gates/metrics, sharing hoặc transport; chưa có số K7. Chi tiết và giả định chưa kiểm tại `docs/v29/K7_OWNER_ROUTING.md`.
+
+- 2026-11-18T06:45:04.515848+00:00: trước package/submit K7, chốt execution owner tietietie để tránh năm CPU slots aajayagh đang chạy K2/K3. Route restage/C hash giữ nguyên; recruitment owner không đổi, không job K7 nào từng được submit trên aajayagh. Quota receipt ghi tietietie8.532927155h; launch vẫn đọc lại quota.
