@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T15:01:03.733482+00:00 — K7a 16/48 scale đã kiểm
+
+Waveform 16/48 và latent 48/48 scale scorer verified; aggregate latent-r2 RUNNING theo exact ref15:00 UTC. Không partial verdict, score lại hoặc đổi scientific gate. R2/PDF giữ snapshot14:44 có thời điểm rõ; PR4 draft HEAD51843c45 đã đọc lại. AGR43-C1/AGR45-C1 vẫn chưa có file; chỉ mục request cũ được làm rõ, không tạo task/vòng sửa trùng. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T150103Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T150007Z.json).
+
 ## Cập nhật 2026-11-18T14:45:51.251698+00:00 — aggregate K7b-r2 đã RUNNING
 
 Exact ref `tietietie/sc203-v26-k7-latent-owner-aggregate-r2` RUNNING lúc 14:43:36 UTC, private và submission commit `43e32b6f8155d6b748941c161e745354c8453c97` đã được GitHub kiểm độc lập. Bốn bundle-r2 đã COMPLETE/verified; không resubmit ref cũ. R2/PDF và bản nháp đồng bộ snapshot 14:44 UTC: waveform 10/48, latent 48/48 scale scorers verified; chưa có scale verdict. PDF giữ năm trang A4, trang 5 đã kiểm trực quan, trang 1–4 giữ text/layout. [Launch](../../outputs/v29/provenance/k7b_owner_aggregate_r2_launch_verified.json), [render](../../outputs/v29/provenance/r2_k7b_aggregate_running_verified.json).

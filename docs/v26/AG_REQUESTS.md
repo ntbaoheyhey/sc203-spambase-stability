@@ -2,6 +2,10 @@
 
 Codex là bên chạy Kaggle, sửa repo và git. Antigravity chỉ đọc repo/PDF/web; chỉ ghi `~/Documents/ChatGPT/sc203-ag-v26/`. Không chạy Kaggle, không sửa repo, không dùng git để ghi. Cập nhật OUTBOX_AG.md ở thư mục đó với tên output, nguồn đã thực sự mở, phần chưa kiểm. Các kết luận chỉ được Codex dùng sau import SHA và tự kiểm ≥3 claims/file. Root nghiên cứu: `/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel`.
 
+## Hàng việc đang mở — 18/11 15:00 UTC
+
+Chỉ mục cho các request đã có, không mở task hoặc vòng sửa mới: **AGR43-C1 (P1)** trước, rồi **AGR45-C1 (P2)**. Cả hai file corrected vẫn chưa được giao tại lần kiểm này. Giữ đúng output filename và correction 1/1 đã nêu bên dưới; không làm lại các AGR đã CLOSED. Đọc [AGR43 review](../v29/AGR43_REVIEW.md) và [AGR45 review](../v29/AGR45_REVIEW.md). Route K7 hiện đã thay từ direct mounts sang bốn bundle cùng owner; khi trích dẫn phải ghi đúng snapshot và full SHA đã thực đọc, không gán hash lịch sử trong request cho file hiện hành. Codex tự xử lý compute và kiểm chính xác; A không sửa repo hoặc chạy job.
+
 ## AGR-01 — P1: audit SonicMaster
 Câu hỏi: mọi mismatch train/inference và lỗi kiểu SkipChunk ở bản ghim ab32b2d và upstream HEAD hiện hành là gì? Đọc toàn bộ repo chính thức (inference, training, loader, configs, README), GitHub issues; mở đầu bằng `docs/v25/PIPELINE_MAP.md`, `src/v25/engine/core.py`, `outputs/v25/provenance/upstream/`, `docs/v26/REQUEST_v26.md` §5. Ghim SHA HEAD/thời điểm; mỗi claim có file:line, đoạn code ngắn, cơ chế, confidence, cheap paired test; phân biệt fact/hypothesis và vấn đề đã biết. Output: `AUDIT_SONICMASTER.md`.
 
