@@ -241,3 +241,7 @@ Không có metric/bootstrap/test số mới; không đổi verdict, gate, R2 ho�
 
 ## 18/11/2026 — AGR34/AGR35: giao nộp chưa kiểm được
 Đã nhập snapshot OUTBOX/STATE với SHA256 vào `ag_import/20261118_v28b_delivery/`. OUTBOX báo hai file delivered/self-check3/3; tìm tên và nội dung trong toàn bộ thư mục A, gồm hidden/ignored, không thấy hai file. Không có nội dung/URL/claims để lấy mẫu ba claims mỗi file; số claims khoa học/venue được kiểm là0, không nhận self-check là PASS. `AG_REQUESTS.md` đã yêu cầu giao đúng path+SHA, vòng duy nhất1/1 cho từng file. Khi file thật xuất hiện sẽ nhập hash và kiểm ba claims; claim không đạt bị loại, không có vòng sửa thứ hai. Receipt `outputs/v28/provenance/agr34_agr35_missing_delivery.json`.
+
+
+## 2026-11-18T04:10:51.743134+00:00 — AGR34/35: đã nhập, kiểm và đóng
+Hai SHA nhập khớp file A. Mẫu xác định trước: AGR34 C-05/C-03/C-01; AGR35 ISMIR/WASPAA/JAES. Đã mở nguồn canonical độc lập: ACE-Step1235, Audiocraft531+comment, stable-audio-tools decode_audio; ISMIR2026 guidelines, WASPAA2025/2027, JAES guidelines. Giữ report stall/câu hỏi tempo/cảnh báo overlap, loại fix/stateful/OLA chưa được chứng minh. Giữ page policy đúng edition ISMIR2026 và WASPAA2025; loại JAES8trang chưa có nguồn. Không xác nhận attestation SELF_CHECK hoặc các claim chưa lấy mẫu. Review đầy đủ: `docs/v28/AG34_AG35_REVIEW.md`; receipt `outputs/v28/provenance/ag34_ag35_final_checks.json`. Không có vòng sửa thứ hai.

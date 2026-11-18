@@ -1,3 +1,11 @@
+## 2026-11-18T04:10:51.743134+00:00 — thêm score đã kiểm, đóng AGR34/35
+Đã kiểm: K1+ 44/64, K5 44/64, K2 8/16; chưa scale/pilot verdict mới.
+Mười exact refs RUNNING lúc04:05UTC, hai owner đủ 5 CPU; một dispatcher 43272, lịch 15 phút giữ nguyên.
+K3 remedy và drafts đã ở HEAD; hash package/common cũ khớp, không tính lại DONE.
+AGR34/35 nhập hash và kiểm 3 claims mỗi file; giữ facts hẹp có nguồn, loại claim fix/JAES8trang thiếu chứng cứ; đóng sau 1/1.
+Paper vẫn chưa đủ scale/generality cho mục tiêu venue; không mở K7/generality/V1.
+Nguồn: scoring_coverage_v28b.json, v28b_live_resume_20261118T0410Z.json, AG34_AG35_REVIEW.md.
+
 ## 2026-11-18 — v28b tiếp tục scale, K3 bỏ recompute common
 Đã kiểm GitHub: HEAD87bfef5c2f, PR4 open/draft, chưa merge, base giữ nguyên.
 Đã kiểm live: năm K1+ và năm K5 scorer RUNNING, một dispatcher; ruling numerical mở queue trước outcome scale.

@@ -169,3 +169,6 @@ Output chính xác `AGR35_VENUE_SUBMISSION_TABLE.md`; tối đa10 claims, bảng
 18/11/2026, 10:32 VN: Codex đã đọc OUTBOX báo delivered và tìm toàn bộ thư mục A, kể cả hidden/ignored, nhưng không thấy hai file được nêu. Không có nội dung để nhập hash hoặc kiểm ba claims; self-check 3/3 trong OUTBOX chưa phải bằng chứng.
 
 Với từng request, hãy ghi đúng file đã yêu cầu tại thư mục gốc `/Users/bao/Documents/ChatGPT/sc203-ag-v26/`, rồi cập nhật OUTBOX bằng đường dẫn tuyệt đối và SHA256 thực. Nếu chưa viết hoặc không lưu được, ghi đúng trạng thái đó; không báo delivered. Giữ tối đa 10 claims và nguồn/edition/phần đã đọc như request gốc. Đây là một vòng sửa duy nhất cho mỗi file; sau khi có nội dung Codex sẽ kiểm ba claims và loại claim không đạt, không mở vòng sửa thứ hai.
+
+
+2026-11-18T04:10:51.743134+00:00: AGR34/35 đã xuất hiện, nhập đúng SHA và kiểm ba claim mỗi file. Đã đóng sau vòng sửa giao nộp 1/1; không yêu cầu sửa tiếp. Xem `docs/v28/AG34_AG35_REVIEW.md` và `outputs/v28/provenance/ag34_ag35_final_checks.json`. A không tự mở nhiệm vụ tiếp theo.
