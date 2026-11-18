@@ -240,3 +240,15 @@ Câu hỏi duy nhất: route `scripts/v29/{prepare_k7_owner_aggregate,k7_owner_a
 ## AGR43-C1 (P1) — 2026-11-18T10:56:21.649711+00:00, correction duy nhất1/1
 
 Câu hỏi duy nhất: route aggregate K7 giữ đúng contracts và provenance nào, với file:line/SHA đầy đủ thực đọc? Output `AGR43_K7_OWNER_AGGREGATE_AUDIT_CORRECTED.md`, tối đa6 claims. Đọc docs/v29/AGR43_REVIEW.md. Mẫu1/2/4: tách statistical contracts bất biến khỏi stitch_aggregate profile decision; e75aa8 là hash decision binding, d78d3617 là source-audit receipt; 57c579 thuộc verify_k7_scale_stage.py, owner verifier hiện SHA 903dae2f437db1348aeb79dc373e93534784a387bd44537a409ca7e809017102. Không dùng prefix SHA như Git revision. Mỗi claim cần file:line và full source SHA. Với claim6, dẫn source order64/confirmation56 loại first8, matched contrast,10 block1000 draws/seed20261117 và float64 JSON; với claim5 chỉ nói route này không transport, không nói mọi khả năng transport đã bị loại khỏi repo. API acceptance64 mounts vẫn UNPROVEN. Không code/fixture/Kaggle/metrics hoặc thay gate, không ghi repo; chỉ folder A. Đây là vòng cuối, Codex loại phần còn sai sau đó.
+
+
+## AGR44 (P2) — 2026-11-18T11:24:46.050897+00:00, kiểm phạm vi kết luận bản thảo hiện hành
+
+Câu hỏi duy nhất: bản R2 và PAPER_RESULTS_DRAFT tại commit `c12fd40674dc9e0db607586deb0f44a94e9f3660` có câu nào đi xa hơn bằng chứng hoặc mâu thuẫn với verdict AudioSR/localisation đã khóa? Output chính xác `AGR44_CURRENT_REPORT_CLAIM_SCOPE.md`, tối đa 6 claims, mỗi claim gồm câu được kiểm, file:line, full SHA file đã đọc, đường dẫn evidence và PASS/PARTIAL/UNSUPPORTED. Chỉ đọc worktree `/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel` và đúng snapshot commit này; không quay về v11 hoặc lấy nội dung lịch sử làm trạng thái mới. Tập trung phân biệt WIN theo prereg và ý nghĩa cảm nhận, FAD NI và superiority, INCOMPLETE common K3 và kết quả âm, AudioSR reserved-memory FAIL và OOM/quality fail, TRAIN_SELECTION_INSUFFICIENT và đã định vị được lỗi. Không tự tính metric/bootstrap, không sửa code/gate, không hỏi mở lại test hoặc model mới. Không cần audit số partial K3/K7 đang đổi theo dispatcher. Nguồn chưa đọc ghi UNKNOWN; SELF_CHECK không thay kiểm độc lập. Làm sau AGR43-C1, chỉ ghi thư mục A; Codex nhập SHA và kiểm ba claims, tối đa một correction/file.
+
+File hashes của snapshot đọc:
+
+- `docs/v26/BAO_CAO_MENTOR_R2.md`: `f62d0aa5aea46a77926dca1bae936588d15f02d4b839652d04f4582574decf88`.
+- `docs/v28/PAPER_RESULTS_DRAFT.md`: `122d71e78c4414203a299838a4757fd5eaca27ded89445f0035797e3dc83a49f`.
+- `docs/v29/AUDIOSR_COST_VERDICT.md`: `6364578c076574fe9a877bf7e3556a7cb0befd53a8dab1f4ef62964d84ffdf97`.
+- `docs/v29/LOCALISATION_REPORT.md`: `75b69465de3523fcf478876eb2d1fbb633319ce83873816c55aa770e7bcf9c97`.

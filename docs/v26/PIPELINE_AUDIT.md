@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T11:30:51.787494+00:00 — K7b inference đủ 64 nguồn
+
+K7b inference đủ 64 nguồn: bốn block đã kiểm hashes/identity, tám GPU identity controls và 136 registry rows. Đủ 48 scorer scale đã chuẩn bị trên cùng owner; p2 là 16 gói mới, admission sau commit. K3 10/12 scorer scale, waveform K7 15/16 pilot và K7b 4/48 scale scorer đã kiểm. Chưa aggregate subset hoặc quality verdict scale K3/K7. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T113051Z.json). Test60 giữ đóng, AudioSR quality park theo gate đã khóa.
+
 ## Cập nhật 2026-11-18T11:20:22.100750+00:00 — K7b scale p1 qua kiểm độc lập
 
 K3 9/12 scorer scale và waveform K7 15/16 scorer pilot đã kiểm; K7b 1/48 scorer scale đã kiểm. Latent scale p1 COMPLETE: 16 nguồn, 23 output hashes, 64 remote audio pins, hai GPU identities và 34 registry rows đã kiểm; 16 scorer p1 PREPARED, chỉ admission sau commit. P2 đang RUNNING theo exact-ref 11:18 UTC. Không aggregate subset. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T112022Z.json). AudioSR quality park theo gate bộ nhớ đã khóa; test60 v29 tiếp tục đóng.
