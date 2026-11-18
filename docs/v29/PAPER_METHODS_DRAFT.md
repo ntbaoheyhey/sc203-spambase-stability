@@ -25,6 +25,8 @@ Input coverage không đồng nghĩa decoder trả đủ mẫu. Engine lưu chi�
 
 ## Cohort, selection và proxy
 
+Phạm vi runtime K7a cần đọc cùng implementation: L10 đặt `save_chunks=True`, ghi decoded chunks bên trong `wall_s`; N10 không ghi các chunk này nhưng vẫn encode carry trước khi bỏ conditioning trong flow. Đã đối chiếu source của bốn package inference và flags của đủ cohort trong [receipt runtime scope](../../outputs/v29/provenance/k7a_runtime_scope_reading.json). Vì vậy delta runtime báo đường chạy đầy đủ đã khóa, bao gồm chênh I/O, không phải ước lượng riêng chi phí carry conditioning hoặc một fast path bỏ encode. Không trừ I/O, dựng CI điều chỉnh hay chạy lại inference sau outcome. Model load/common assembly được báo riêng; final export thuộc runtime của cả hai arm.
+
 Các thí nghiệm K sử dụng official TRAIN được khóa bằng ID/hash trước metric phục hồi. “Fresh” chỉ nghĩa chưa thuộc các lượt SC203 bị loại trừ theo protocol; không chứng minh model chưa từng thấy dữ liệu khi huấn luyện. Nhãn vocal/no-vocal tự động và cân bằng tuyển chọn không phải human ground truth.
 
 K1+ phân tích đủ 64 theo prereg, gồm pilot 16. K2/K3/K5/K7 báo confirmation 56 loại selection 8; 56 vẫn gồm confirmation 8 đã quyết định mở scale. Bảng all64 và các arm không được chọn giữ tính mô tả. Không gọi toàn bộ confirmation cohort độc lập với pilot continuation; không đổi cohort hoặc loại thêm pilot sau outcome.

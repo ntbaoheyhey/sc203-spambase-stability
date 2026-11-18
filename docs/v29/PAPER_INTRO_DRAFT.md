@@ -1,6 +1,6 @@
 # Bản nháp mở đầu — audit pipeline phục hồi âm nhạc
 
-Bản làm việc nội bộ, nối với [phương pháp](PAPER_METHODS_DRAFT.md) và [kết quả](../v28/PAPER_RESULTS_DRAFT.md). K7a chưa có verdict scale; phần tóm tắt cuối phải được hoàn thiện sau aggregate đủ cohort. Không dùng bản này để thay protocol hoặc mở thêm thực nghiệm.
+Bản làm việc nội bộ, nối với [phương pháp](PAPER_METHODS_DRAFT.md) và [kết quả](../v28/PAPER_RESULTS_DRAFT.md). Bộ [trích dẫn cốt lõi và phạm vi đọc](PAPER_REFERENCES.md) đi kèm bản BibTeX. K7a chưa có verdict scale; phần tóm tắt cuối phải được hoàn thiện sau aggregate đủ cohort. Không dùng bản này để thay protocol hoặc mở thêm thực nghiệm.
 
 ## Vấn đề và câu hỏi nghiên cứu
 

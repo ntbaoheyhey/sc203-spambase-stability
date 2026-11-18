@@ -252,3 +252,7 @@ Hai SHA nhập khớp file A. Mẫu xác định trước: AGR34 C-05/C-03/C-01;
 Nhập bốn file với SHA256 và ba mẫu ngẫu nhiên/file tại outputs/v29/provenance/agr36_39_import.json. Kết quả và nguồn trực tiếp tại docs/v29/AG36_39_FINAL_REVIEW.md. AGR36–38 đóng1/1; chỉ giữ default Demucs và nhận diện MusicGen đã kiểm độc lập, không nhận bảng licence/causal taxonomy của A. AGR39 còn đúng một correction AGR40; không đổi gates hoặc mở test.
 
 2026-11-18T09:55:26.897833+00:00 — AGR42-C1 SHA7d954f58 đã nhập, sample1/3/5 kiểm nguồn gốc. CLOSED correction1/1; PARTIAL claim5, không đổi gate. [Review](../v29/AGR42_REVIEW.md).
+
+## 2026-11-18T16:51:08.737264+00:00 — AGR45-C1 đã đóng1/1
+
+Giữ mẫu1/6/3; bản sửa đổi thứ tự chủ đề nên mapping gốc3→2 và6→4 được ghi riêng. Đã đọc Audiobox v1 §2.1–2.2/5.5, ViSQOL Guidelines và ví dụ LSD AudioSR tại full revision ghim. Giữ các phát biểu hẹp, loại threshold-absence universal và claim5 thiếu citation; SELF_CHECK/canonical URL attestation không đạt. Không C2, metric/gate/cohort hoặc compute mới. [Review](../v29/AGR45_REVIEW.md), [receipt](../../outputs/v29/provenance/agr45_c1_review.json).

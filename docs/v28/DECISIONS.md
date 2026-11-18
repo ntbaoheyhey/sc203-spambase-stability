@@ -244,3 +244,8 @@ API nhận16 mounts; b0-r1 lỗi import trước worker do cwd không có trên 
 ## 2026-11-18T14:40:07.889385+00:00 — K7b route bundle-r2 hoàn tất kiểm metadata
 
 Bốn bundle đã COMPLETE/verified; đủ64 score receipts từ spec aggregate-r1 bất biến. Chuẩn bị aggregate-r2 đúng một lần, bốn mounts,235 input pins,15 worker gốc giữ byte nguyên. Bước verify_mounts rehash trên Kaggle trước worker thống kê, không transport/fixture/score lại hoặc đổi scientific rule. [Package receipt](../../outputs/v29/provenance/k7b_owner_aggregate_r2_package_verified.json). Admission chỉ sau commit; chưa outcome aggregate. Review AGR45 chỉ sửa diễn giải paper, không normalization hoặc metric/gate mới.
+
+
+## 2026-11-18T17:02:19.058546+00:00 — làm rõ phạm vi runtime K7a, không sửa phép đo
+
+Đã kiểm bốn submitted source packages và flags64 nguồn: L10 lưu decoded chunks trong wall_s; N10 không lưu nhưng vẫn encode carry. Delta runtime sau aggregate báo nguyên đường chạy đầy đủ, không được quy toàn bộ cho conditioning hoặc một fast path bỏ encode. Không trừ I/O, đổi gate/cohort/estimator, thêm comparator/fixture hoặc chạy lại inference. [Receipt](../../outputs/v29/provenance/k7a_runtime_scope_reading.json); phạm vi này được ghi trước aggregate scale K7a.

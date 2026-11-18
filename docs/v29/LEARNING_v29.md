@@ -135,3 +135,10 @@ Suy luận áp dụng của Codex: báo effect cùng CI theo đúng đơn vị, 
 Suy luận của Codex: một phát hiện implementation có thể tạo bài học hữu ích nếu nêu chính xác cơ chế, đối chứng, miền áp dụng và điều chưa kiểm. SC203 đã có can thiệp ghép cặp trong một pipeline; chưa có evidence về perceptual validity hay chất lượng ở model thứ hai. Các tiền lệ trên không là checklist bảo đảm được nhận hoặc lý do thêm benchmark sau outcome. Không dùng NULL của một adaptation để bác bỏ toàn bộ prior art.
 
 Áp dụng vào bản thảo: [mở đầu](PAPER_INTRO_DRAFT.md) đặt contribution ở phép cô lập chunk dư và audit có controls, ghi credit upstream/A²SB, giữ các kết quả âm. [Phương pháp](PAPER_METHODS_DRAFT.md) tách input coverage, output support và phạm vi CI. Câu hỏi mở cho đánh giá cuối: evidence hiện có hỗ trợ bài học nào vượt lên trên khuyến nghị sửa riêng SonicMaster? Hoàn tất K7a để trả lời trong phạm vi đã khóa, không mở hướng hoặc gate mới. AGR46 vẫn là breadth request hiện có; không giao task trùng.
+
+
+## L12 — 2026-11-18T17:02:19.058546+00:00, runtime của đường chạy và effect riêng của conditioning
+
+Đọc source ghim trong bốn package waveform K7: [stitch_inference_worker](../../scripts/v26/stitch_inference_worker.py) đặt save_chunks cho L10 và cộng export vào engine wall_s; [stitch_adapter](../../scripts/v26/stitch_adapter.py) bỏ audiocond_latents ở N10 nhưng giữ đường encode carry; [core](../../src/v25/engine/core.py) ghi chunks và encode carry bên trong vùng wall_s. Runtime config của đủ64 nguồn xác nhận L10 save_chunks=true và N10=false. [Receipt source/metadata](../../outputs/v29/provenance/k7a_runtime_scope_reading.json). Đây là đọc metadata/code, không tính metric hoặc thời gian mới.
+
+Suy luận: delta runtime đo đường chạy đầy đủ đã triển khai, bao gồm bất đối xứng I/O; không nhận nó là effect riêng của carry conditioning hoặc tốc độ fast path đã bỏ encode. Giữ estimator và runtime đã prereg, không trừ I/O, bootstrap lại hoặc chạy thêm benchmark. Chưa có aggregate scale K7a khi ghi nhận phạm vi này. Bản thảo và report waveform cần giữ lưu ý cạnh runtime dù verdict nào xuất hiện.

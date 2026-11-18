@@ -99,3 +99,5 @@
 - 2026-11-17T21:21:59.165189+00:00: `docs/v26/ag_import/20261117/AGR32_SCORING_COVERAGE_CONSISTENCY.md`, SHA256 `bcbcccbca5e1fce2046a1b0a03f9b6c1266a22b2fb85d20146d4739dbe615e79`; nguồn read-only `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR32_SCORING_COVERAGE_CONSISTENCY.md`; AGR32, ba claims kiểm tại `outputs/v28/provenance/agr32_checks.json`.
 
 - 2026-11-17T21:24:10.891101+00:00: `docs/v26/ag_import/20261117/AGR32_SCORING_COVERAGE_CONSISTENCY_CORRECTED.md`, SHA256 `da06a7d04ea6d1b571d40c6d88b32260a0b944fe489605c26e96ea3583513e4c`; nguồn read-only `/Users/bao/Documents/ChatGPT/sc203-ag-v26/AGR32_SCORING_COVERAGE_CONSISTENCY_CORRECTED.md`; AGR33 sửa1/1, đóng tại `outputs/v28/provenance/agr32_final_checks.json`.
+
+- 2026-11-18T16:51:08.737264+00:00 | `/Users/bao/.gemini/antigravity/brain/a9ae4435-d676-4e7f-8e9e-3248c4385f59/AGR45_METRIC_EFFECT_INTERPRETATION_CORRECTED.md` → `docs/v26/ag_import/20261118_v29/AGR45_METRIC_EFFECT_INTERPRETATION_CORRECTED.md` | SHA256 `ffd6fc2fcf746098c2423a31434ff47ebe5fd390a5ff3096e8ab66be078755cb` | nhập nguyên bytes, kiểm mẫu1/6/3; correction1/1 CLOSED tại `outputs/v29/provenance/agr45_c1_review.json`.
