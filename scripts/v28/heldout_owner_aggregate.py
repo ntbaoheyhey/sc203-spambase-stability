@@ -1,4 +1,4 @@
-"""Run frozen K2/K5 scalar/FAD/decision contracts beside private score inputs."""
+"""Run frozen K2/K3/K5 scalar/FAD/decision contracts beside private scores."""
 import hashlib
 import json
 from pathlib import Path
@@ -11,7 +11,7 @@ def sha(path):
 
 def main(spec):
     assert Path('/kaggle/input').exists()
-    assert (spec['item'], spec['account']) in [('k2', 'aajayagh'), ('k5', 'lquangnhtt')]
+    assert (spec['item'], spec['account']) in [('k2', 'aajayagh'), ('k3', 'aajayagh'), ('k5', 'lquangnhtt')]
     import numpy as np
     from threadpoolctl import threadpool_limits
     from heldout_plan import scale_plan
@@ -25,11 +25,16 @@ def main(spec):
     ids = plan['confirmation_source_ids']
     assert ids == spec['source_ids'] and len(ids) == len(set(ids)) == 56
     assert not set(ids).intersection(plan['selection_source_ids'])
-    assert spec['analysis_regions'] == ['head', 'tail', 'whole']
-    assert set(spec['parts_by_support']) == {'common'}
+    support = plan['decision_support']
+    assert support == ('full' if spec['item'] == 'k3' else 'common')
+    assert spec['analysis_regions'] == ['head', 'tail', 'whole']+(['last3'] if spec['item'] == 'k3' else [])
+    assert set(spec['parts_by_support']) == {support}
+    if spec['item'] == 'k3':
+        assert spec['common_diagnostics']['status'] == 'INCOMPLETE_COMMON_AGGREGATION'
+        assert spec['common_diagnostics']['preserved_p0']['recompute'] is False
     whole, bindings, seen = {}, set(), set()
     score_bindings = {row['ref']: row for row in spec['score_bindings']}
-    for pin in spec['parts_by_support']['common']:
+    for pin in spec['parts_by_support'][support]:
         assert pin['ref'].startswith(spec['account'] + '/sc203-')
         hits = [p for p in Path('/kaggle/input').rglob(pin['result_path'])
                 if sha(p) == pin['sha256']]
@@ -37,7 +42,8 @@ def main(spec):
         base = hits[0].parent
         result = json.loads(hits[0].read_text())
         assert result['status'] == 'COMPLETE_FRESH_PAIRED_SCORE_PART'
-        assert result['item'] == spec['item'] and result['support_id'] == 'common'
+        assert result['item'] == spec['item'] and result['support_id'] == support
+        assert result['support_frames'] == (1323000 if support == 'full' else 1320960)
         assert result['cohort_sha256'] == spec['cohort_sha256']
         assert not seen.intersection(result['source_ids'])
         seen.update(result['source_ids'])
@@ -102,9 +108,11 @@ def main(spec):
     finish(dict(expected=expected, payload_hashes={name: sha(name) for name in payload},
         provenance=dict(owner=spec['account'], data_transfer=False,
             score_parts=spec['parts_by_support'], parity_proof=spec['parity_proof'],
+            common_diagnostics=spec.get('common_diagnostics'),
             score_bindings=spec['score_bindings'], contract_source_hashes=spec['contract_source_hashes'])))
     result = json.loads(Path('heldout-finish/result.json').read_text())
     result.update(owner=spec['account'], embedding_transport=False, wall_s=time.perf_counter()-started,
+        common_diagnostics=spec.get('common_diagnostics'),
         files=[dict(path=str(path), sha256=sha(path), bytes=path.stat().st_size)
                for folder in [scalar_root, out, Path('heldout-finish')]
                for path in sorted(folder.rglob('*')) if path.is_file()])

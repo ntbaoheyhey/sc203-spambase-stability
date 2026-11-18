@@ -170,3 +170,10 @@ Giữ chín blend targets và whole raw/aligned, whole CLAP theo contract, bỏ 
 
 ## 2026-11-18 — K7 collection/mount trước scoring và K3 scale
 K3 full pilot đã kiểm theo receipt k3_pilot_verdict_verified.json; point gate SCALE_TO_64 chọn Z646, chỉ B645/Z646 trên48 đã khóa. Common diagnostics còn INCOMPLETE, không recompute/transport. K7 dùng audit schema riêng để kiểm chín targets/whole, source/output/registry hashes và NA theo contract; không chạy metric/comparator mới. Tietietie đã đọc được metric dataset và ViSQOL private hiện có; aggregate dùng wheels private cùng owner sẵn có, không tạo transport hay đổi sharing. Lần gọi dataset API cũ AttributeError không là access failure/launch attempt; SDK readback sau đó PASS.
+
+
+## 2026-11-18T07:46:23.404301+00:00 — K3 full scale cùng owner; sửa binding wrapper K2
+
+Trước score scale K3, dùng aggregate cùng aajayagh với full1323000/last3, confirmation56 ngoài selection8 và giữ common INCOMPLETE_COMMON_AGGREGATION. Không recompute common p0, không mount ERROR, không transport hoặc subset verdict. Scalar/FAD/finish/plan, bootstrap10000/seed20261117 và gates giữ nguyên byte.
+
+Đọc source map phát hiện preparer K2 cũ chỉ cho khác paired_score_worker, trong khi scale đã dùng boundary wrapper sửa write-once setup/reuse từ remedy K3. Đây là lỗi guard của preparer, chưa phải lỗi Kaggle hoặc numerical parity. Chấp nhận đúng hai wrapper hashes đã có package/collection: pilot K2 cũ và wrapper hiện hành đã kiểm K3. Hai đường đều gọi paired_main với cùng support/frames/output root; wrapper mới chuyển setup receipt vào từng support và giữ common p0, không đổi metric. Ghim từng map theo phase, không bỏ assert toàn bộ source map, không comparator/fixture mới. Bổ sung source audit trước package aggregate.

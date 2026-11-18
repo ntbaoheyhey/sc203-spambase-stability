@@ -115,7 +115,7 @@ def legacy_transport_main():
 
 def main():
     parser=argparse.ArgumentParser(description='v28a: aggregate on the score-owning account')
-    parser.add_argument('item',choices=['k2','k5'])
+    parser.add_argument('item',choices=['k2','k3','k5'])
     sys.path.insert(0,'scripts/v28')
     from decision_parity_acceptance import proof_arguments
     proof_arguments(parser)
