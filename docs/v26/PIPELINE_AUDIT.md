@@ -1,6 +1,6 @@
 # Audit inference SonicMaster — bảng bằng chứng
 
-Đã kiểm và giả định được tách trong từng hàng. K1+ pilot đã cho phép scale64; K4 đã hoàn tất khám phá. Chưa có WIN xác nhận ở scale; INCONCLUSIVE của các mục còn chờ không phải kết quả chạy âm tính.
+Ưu tiên hiện hành v29: định vị lỗi bằng tách vocal; K-track tiếp tục nền. Đã kiểm và giả định được tách trong từng hàng. K1+ pilot đã cho phép scale64; K4 đã hoàn tất khám phá. Chưa có WIN xác nhận ở scale; INCONCLUSIVE của các mục còn chờ không phải kết quả chạy âm tính.
 
 | Finding | Code evidence | Cơ chế / phép thử | Verdict | Hiệu ứng và CI95 | Runtime |
 |---|---|---|---|---|---|
@@ -23,6 +23,10 @@ K3 cập nhật kỹ thuật 17/11 16:40 UTC: p0 common support COMPLETE bốn n
 
 Đã kiểm aggregate COMPLETE, 8 output hashes PASS, đủ 8 nguồn và primary. **KILL_V0_TESTED_ROUTE**: split_residual−codec_only raw degraded pseudo-vocal PQ −0,231125 [−0,514142; +0,055907], ViSQOL +0,170118 [+0,082056; +0,301883]. PQ point vượt loss margin −0,05; CI cắt 0 nên không gọi harm có ý nghĩa thống kê. Mix C/X qua point margins. Đóng tuyến đã khóa, không mở V1, không thay candidate từ controls. [Bảng raw/aligned, giới hạn và nguồn](../v28/V_TRACK.md).
 
+## V29 — localisation có điều kiện, chưa outcome
+
+Mentor ưu tiên separator/VAE/transformer, không mở lại V0. Đã khóa TRAIN24 và test60 từ panel192 (48 vocal+12 no-vocal), audit192 nguồn/960 version records; [metadata](../../outputs/v29/provenance/cohort_metadata_audit.json), [prereg](../v29/PREREG_LOCALISATION.md). Mọi lựa chọn trên TRAIN; chỉ60 ID được phép test localisation, F8 vẫn trống và không WIN. S sẵn có là EXACT FP32 SkipChunk single chunk, không official-loop. Empirical separator envelope không bound true-stem bias; S−Cv không can thiệp riêng transformer. Chưa chạy separator v29 hoặc có localisation verdict.
+
 ## M1 chốt; W4 chỉ mô tả
 Đã kiểm `outputs/v25/provenance/m1_freeze.json`: frozen=true, DONE_WITH_GAPS, frozen_utc=2026-11-17T16:59:22.404940+00:00, adopted_pairs rỗng. Không dùng E1 như detector robotic đã validated; present=NA không là absent. W4 full metadata-only đã COMPLETE trên tietietie, 192 nguồn và 0 nhóm được xác nhận; hai CSV đã xuất, M2 đóng DONE WITH GAPS; không có inference/scoring mới trên official test, F8 vẫn trống. K/V gates và cohort không đổi.
 
@@ -30,7 +34,7 @@ K3 cập nhật kỹ thuật 17/11 16:40 UTC: p0 common support COMPLETE bốn n
 
 Ruling PASS_NUMERICAL đã release decision profile; exact FAIL v28a vẫn là lịch sử. Scalar atol1e−5, CLAP component atol1e−6, identity/count/support/flags/order exact; không comparator mới. [Ruling](../../outputs/v28/provenance/decision_parity_v28b_ruling.json). Cohort, gate, estimator và bootstrap giữ nguyên.
 
-Đã kiểm đủ K1+ 64/64 nguồn; aggregate cùng owner đã PREPARED, chỉ dispatcher nhận sau commit. K5 56/64; K2 8/16 gồm 4/8 selection và 4/8 confirmation. [Độ phủ](../../outputs/v28/provenance/scoring_coverage_v28b.json). [Exact-ref readback](../../outputs/v28/provenance/resume_v28b_live_20261118T0439Z.json) lúc 04:39 UTC: K2 p2/p3 và K3 p0/p1/p2-r2 RUNNING trên aajayagh; K5 p2-p2/p2-p3 RUNNING trên lquangnhtt. Một dispatcher 43272/caffeinate 43275; không submit trùng. Chưa scale hoặc K2/K3 pilot verdict.
+Đã kiểm đủ K1+ 64/64 nguồn; aggregate cùng owner đã PREPARED, chỉ dispatcher nhận sau commit. K5 64/64; K2 8/16 gồm 4/8 selection và 4/8 confirmation. [Độ phủ](../../outputs/v28/provenance/scoring_coverage_v28b.json). [Exact-ref readback v29](../../outputs/v29/provenance/resume_live_readback.json): K5 owner aggregate RUNNING trên lquangnhtt; K2 p2/p3 và K3 p0/p1/p2-r2 RUNNING trên aajayagh. K1+ aggregate PREPARED chờ slot owner. Một dispatcher/caffeinate; không submit trùng. Chưa scale hoặc K2/K3 pilot verdict.
 
 K3: bác bỏ recompute common trong bản nháp chưa submit. P0 chỉ tính full còn thiếu từ COMPLETE stage/inference; p1–3 chấm common/full chưa DONE. Common p0 giữ nguyên output và hash, không transport. Full16/last3 vẫn là primary; common pooled FAD/CI chưa thể tổng hợp do ERROR output không mount được, phải báo INCOMPLETE_COMMON_AGGREGATION. [Quyết định trước release](../v28/K3_MOUNT_REMEDY_v28b.md). Không gọi K3 báo cáo hoàn tất hoặc nới gate WIN.
 

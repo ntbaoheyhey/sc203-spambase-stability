@@ -101,3 +101,11 @@ Nguồn người dùng nguyên văn `docs/v29/REQUEST_v29.md`: mentor ưu tiên 
 
 ## 2026-11-18T04:53:00.436652+00:00 — K5 dùng wheel dataset hiện có
 Preparer dừng trước tạo package vì thiếu receipt wheels_lquangnhtt.json; đây là lỗi metadata, chưa có Kaggle attempt. Đã kiểm API dataset private hiện hữu, chính dependency của K5 pilot aggregate COMPLETE. Receipt dẫn pinned bootstrap spec/result hash; runtime vẫn assert archive byte/hash trên Kaggle. Không tạo dataset, transport, hoặc đổi worker/cohort/estimator/tolerance. Aggregate K5 đã PREPARED cùng owner cho confirmation56 từ score64.
+
+## 2026-11-18T05:10:47.024128+00:00 — khóa cohort và prereg localisation trước outcome
+Đã đọc L1–L4 độc lập và lưu LEARNING_v29 trước mã thí nghiệm. Metadata audit PASS192 nguồn/960 records; khóa test60 (48 vocal+12 no-vocal) và TRAIN24 (12+12, sáu nhóm) bằng SHA-rank, không score/audio trên Mac. Cohort/prereg phải commit trước separator. Scope S là EXACT FP32 SkipChunk single-chunk, không official-loop. PQ là no-reference; resum identity không bound stem error; đồng thuận separator không proof nhân quả. Prereg khóa TRAIN screens, empirical envelope, raw/aligned, missingness và source-bootstrap10000 seed20261118. V0 KILL/F8 trống/K gates bất biến.
+
+Audit ban đầu gặp khác hash CSV vì W1 packager dùng read_text() đổi CRLF→LF. Đã kiểm cả raw SHA theo manifest và text nhúng đúng SHA runtime, không sửa CSV, cohort hoặc evidence cũ. Đây là serialization metadata, không numerical remedy. Authority cohort_metadata_audit.json lưu cả hai digests.
+
+## 2026-11-18T05:15:44.258645+00:00 — stage TRAIN v29 và admission
+Chuẩn bị stage24 TRAIN cùng owner lquangnhtt, mount clean stage COMPLETE; chỉ tải X đã khóa và public separator assets trên Kaggle, không load model hoặc test. Mel checkpoint ghim HF LFS SHA; release SCNet không có digest upstream nên hash stage phải được commit trước inference, không gọi đó là author checksum. CPU dispatcher nhận prefix v29 với phase=train_selection, authority đúng prereg và new_test_compute=false; chưa mở bất kỳ test job nào. v29 priority theo mentor, không preempt K; cap/exact-ref/commit guards giữ nguyên.

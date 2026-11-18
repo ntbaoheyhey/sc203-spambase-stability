@@ -38,6 +38,8 @@ def score_configs(script_path, modified_ns):
 
 def rank(path):
     name=path.parent.name
+    if name.startswith('v29-'):
+        return (-4, 0, name)
     # Completed-cohort aggregates take the next free slot; never preempt a job.
     if name.startswith(('v26-k1plus-owner-aggregate-', 'v26-k5-owner-aggregate-',
                         'v26-k2-aggregate-', 'v26-k3-aggregate-')):
@@ -119,7 +121,7 @@ def rank(path):
 def candidate(path):
     name=path.parent.name
     if name.startswith(('v26-k4-','v26-train-c-','v26-pilot-tests-','v26-k1plus-','v26-k6-',
-                        'v26-boundary-tests-','v26-k2-','v26-k3-','v26-k5-','v26-k7-','v28-v0-')):
+                        'v26-boundary-tests-','v26-k2-','v26-k3-','v26-k5-','v26-k7-','v28-v0-','v29-')):
         return True
     return (name.startswith(('ear-pair-','w2-score-','w2-aggregate-','w3-score-p','w3-aggregate-','w4-',
                             'r1-examples-','w5-audit-','a-analysis-','a-ofat-','a-importance-','transport-mentor-')) or
@@ -127,6 +129,15 @@ def candidate(path):
 
 
 def launch_allowed(path):
+    if path.parent.name.startswith('v29-'):
+        manifest = read_json(path)
+        # Test compute requires a separate committed TRAIN selection authority.
+        if manifest.get('phase') != 'train_selection':
+            return False
+        if manifest.get('new_test_compute') is not False:
+            return False
+        if manifest.get('v29_authority') != 'docs/v29/PREREG_LOCALISATION.md':
+            return False
     if read_json(path).get('v28a_profile_pending'):
         return False
     if path.parent.name.startswith('v26-k4-p'):

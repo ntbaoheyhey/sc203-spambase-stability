@@ -1,3 +1,7 @@
+# v29 — 2026-11-18T05:10:47.024128+00:00
+
+Ưu tiên localisation theo mentor; K1+/K5 score64/64, aggregate K1+ PREPARED/K5 RUNNING ở lần exact-ref kiểm. Đã khóa TRAIN24 và test60 (48+12), audit metadata192/960, học L1–L4 và prereg trước model. Chưa có outcome/selection v29; F8 vẫn trống, test ngoài60 không chạm, V0 KILL. AGR37/38 P0 đã giao; OUTBOX A chưa giao mới. Không cần quyết định mới từ người dùng.
+
 ## 2026-11-18T04:41:27.218949+00:00 — K1+ đủ score64, chuẩn bị aggregate
 Đã kiểm: K1+64/64, K556/64, K2 8/16; chưa có verdict scale mới.
 Aggregate K1+ private cùng owner đã PREPARED; giữ bootstrap/seed/gate, commit trước dispatcher.
