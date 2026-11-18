@@ -95,3 +95,9 @@ Bản nháp 03:14Z tính lại common chưa submit và bị bác bỏ: common su
 
 ## 2026-11-18 — ưu tiên aggregate khi đủ cohort
 K1+/K5 owner aggregate và K2/K3 pilot aggregate lấy slot CPU trống kế tiếp trước các scorer còn PREPARED. Không preempt/hủy job đang chạy và không thay cohort hay gate. Preparer vẫn đòi đủ source coverage; package chỉ vào queue sau commit. Đổi rank là admission scheduling, không là kết quả nghiên cứu.
+
+## 2026-11-18T04:49:27.033145+00:00 — v29 đổi ưu tiên và duyệt subset định vị lỗi
+Nguồn người dùng nguyên văn `docs/v29/REQUEST_v29.md`: mentor ưu tiên tách vocal lúc 11:39 VN; người dùng duyệt test subset lúc 11:42 VN ngày 18/11. Ghi scope ở `docs/v29/TEST_SUBSET_RULING.md` trước mọi chọn/compute mới: đề xuất panel192 vocal48/no-vocal12 chia sáu nhóm, SHA-rank seed20261118, kiểm khả thi rồi khóa ID/hash/commit trước separator. Không tune/chọn arm/separator/ngưỡng hoặc WIN trên subset. F8 vẫn trống, test ngoài subset không được chạm; lựa chọn chỉ TRAIN. V0 KILL giữ nguyên; v29 là localisation mới. K chạy nền với scientific gates cũ. AGR37/38 P0 đã giao, học/prereg trước code và dữ liệu.
+
+## 2026-11-18T04:53:00.436652+00:00 — K5 dùng wheel dataset hiện có
+Preparer dừng trước tạo package vì thiếu receipt wheels_lquangnhtt.json; đây là lỗi metadata, chưa có Kaggle attempt. Đã kiểm API dataset private hiện hữu, chính dependency của K5 pilot aggregate COMPLETE. Receipt dẫn pinned bootstrap spec/result hash; runtime vẫn assert archive byte/hash trên Kaggle. Không tạo dataset, transport, hoặc đổi worker/cohort/estimator/tolerance. Aggregate K5 đã PREPARED cùng owner cho confirmation56 từ score64.

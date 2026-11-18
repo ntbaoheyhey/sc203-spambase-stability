@@ -1,3 +1,6 @@
+# Hiệu lực v29 — 2026-11-18T04:53:00.436652+00:00
+Localisation ưu tiên; subset chỉ theo TEST_SUBSET_RULING, chưa khóa/chạy. K5 thiếu wheel receipt đã xử lý bằng dataset private sẵn có, aggregate PREPARED; không attempt/transport mới.
+
 # Cập nhật hiệu lực v28b
 
 2026-11-18T02:59:39.677062+00:00: v28b thay deadlock v28a bên dưới. K1+/K5/K2 scorer được release theo receipt numerical đã pin; K3 được đúng một mount remedy từ COMPLETE. Không còn blocker parity. K7/generality/F8 vẫn giữ gate khoa học.
