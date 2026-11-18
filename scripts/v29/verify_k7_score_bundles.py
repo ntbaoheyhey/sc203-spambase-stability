@@ -76,7 +76,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--latent',action='store_true');args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     prefix='v26-k7-latent' if args.latent else 'v26-k7'; verified=[]
-    for folder in sorted(Path('outputs/v25/jobs').glob(prefix+'-aggregate-bundle-b*-r1')):
+    for folder in sorted(Path('outputs/v25/jobs').glob(prefix+'-aggregate-bundle-b*-r2')):
         manifest=read(folder/'manifest.json')
         if manifest['status']!='COMPLETE' or not manifest.get('end_utc'):continue
         path=Path('outputs/v29/provenance/k7_bundles')/(folder.name+'.json')

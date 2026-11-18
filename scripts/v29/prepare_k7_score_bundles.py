@@ -31,7 +31,7 @@ def bundle_route(latent, parts):
     """Require four independently checked bundles, preserving original order."""
     prefix = prefix_for(latent); pins, inputs, all_parts = [], [], []
     for block in range(4):
-        job = f'{prefix}-aggregate-bundle-b{block}-r1'
+        job = f'{prefix}-aggregate-bundle-b{block}-r2'
         rp, manifest, result = verified(job, 'k7-score-bundle/result.json')
         proof_path = Path('outputs/v29/provenance/k7_bundles') / (job + '.json')
         proof = read(proof_path)
@@ -67,6 +67,7 @@ def routed_aggregate(job, owner, files, spec, inputs, latent):
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('--latent', action='store_true')
+    parser.add_argument('--attempt', type=int, choices=[2], required=True)
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     assert shutil.disk_usage('.').free >= 50_000_000_000
@@ -76,7 +77,14 @@ def main():
     worker = Path('scripts/v29/k7_score_bundle.py'); ast.parse(worker.read_text())
     packages = []
     for block, phase in enumerate(['pilot', 'scale-p0', 'scale-p1', 'scale-p2']):
-        job = f'{prefix}-aggregate-bundle-b{block}-r1'
+        job = f'{prefix}-aggregate-bundle-b{block}-r{args.attempt}'
+        previous = Path('outputs/v25/jobs') / f'{prefix}-aggregate-bundle-b{block}-r1'
+        if args.latent:
+            old = read(previous / 'manifest.json')
+            assert old['status'] in ['ERROR', 'SUPERSEDED_PRE_SUBMIT']
+            if old['status'] == 'ERROR':
+                assert old['end_utc'] and not old['outputs']
+                assert "No module named 'k7_score_bundle'" in (previous / 'kernel.log').read_text()
         assert not (Path('outputs/v25/jobs') / job).exists(), 'Never overwrite/reprepare a bundle'
         ids = cohort['source_ids'][16*block:16*(block+1)]
         parts, inputs = [], [cp, worker, ruling]
@@ -108,10 +116,11 @@ def main():
                     parts=parts, score_source_hashes=source_hashes, same_owner_mount_remedy=1)
         files = {worker.name: worker.read_text()}
         blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
-        code = ('import base64,json,zlib\nfrom pathlib import Path\nBLOB="'+blob+'"\n'
+        code = ('import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="'+blob+'"\n'
                 'if __name__=="__main__":\n'
                 '    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n'
                 '    for n,s in b["files"].items():Path(n).write_text(s)\n'
+                '    sys.path.insert(0,str(Path.cwd()))\n'
                 '    from k7_score_bundle import main\n    main(b["spec"])\n')
         ast.parse(code); assert len(code.encode()) < 1_000_000
         metadata = dict(id=spec['kernel_ref'], title='SC203 '+job, code_file='run.py', language='python',
@@ -121,7 +130,7 @@ def main():
             inputs=[dict(ref=str(p),sha256=sha(p)) for p in inputs],
             source_hashes={worker.name:sha(worker)}, script_sha256=hashlib.sha256(code.encode()).hexdigest(),
             outputs=[], start_utc=None, end_utc=None, gpu_hours=0, cpu_hours=0, status='PREPARED',
-            failure_cause=None, timeout_s=43200, attempt=1, created_utc=datetime.now(timezone.utc).isoformat(),
+            failure_cause=None, timeout_s=43200, attempt=args.attempt if args.latent and block<3 else 1, created_utc=datetime.now(timezone.utc).isoformat(),
             result_path='k7-score-bundle/result.json', collect_roots=['k7-score-bundle'],
             source_ids=ids, phase='scale', same_owner_mount_remedy=1)
         packages.append((job,code,metadata,manifest))

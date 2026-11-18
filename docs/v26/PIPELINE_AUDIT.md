@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T14:25:05.416707+00:00 — sửa wrapper bundle K7
+
+API nhận16 mounts; b0/b1/b2-r1 ERROR trước worker vì thiếu cwd trên sys.path. Đây là lỗi wrapper của Codex, không score/statistics hoặc lỗi dữ liệu. Giữ ba log/error; b3-r1 chưa submit được supersede. Bốn r2 packages giữ nguyên64 score pins và worker copy/hash, thêm sys.path theo wrapper đang dùng; metadata/AST PASS, admission sau commit. K7a 6/48 scale scorer verified. AGR45 đã giao và nhập SHA, mẫu1/6/3 đang kiểm; AGR43-C1 vẫn chưa giao. [Remedy2](../v29/K7_MOUNT_REMEDY.md), [receipt](../../outputs/v29/provenance/k7b_bundle_r2_packages_verified.json).
+
 ## Cập nhật 2026-11-18T14:17:31.359984+00:00 — remedy K7 cùng owner
 
 Latent score64 đã kiểm; aggregate r1 save HTTP400 và authenticated exact-ref/profile readback xác nhận absent. Giữ manifest/rejection, không resubmit r1 hoặc nhận nguyên nhân mount count là fact. Bốn bundle16 PREPARED copy nguyên bytes trên tietietie, aggregate sau đó giữ nguyên worker/statistics; không transport hoặc fixture mới. Dispatcher chết sau lỗi đã được khôi phục duy nhất25825/caffeinate25827; automation không đổi. K7a 2/48 scale scorer verified. [Ruling](../v29/K7_MOUNT_REMEDY.md), [package audit](../../outputs/v29/provenance/k7b_bundle_packages_verified.json).

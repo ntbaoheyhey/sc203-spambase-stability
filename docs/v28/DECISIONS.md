@@ -235,3 +235,8 @@ Pilot đã đủ 16 nguồn, hashes và source bindings đã kiểm. Selection 8
 ## 2026-11-18T14:13:42.605303+00:00 — K7 same-owner mount remedy 1
 
 HTTP400 + authenticated absence của latent aggregate r1 đã kiểm; nguyên nhân mount count chưa xác nhận. Khóa route bốn bundle16 cùng owner, copy nguyên bytes và rehash trước aggregate; nguyên worker/statistics/gates. Không resubmit r1, không transport/fixture/comparator. [Quyết định và bằng chứng](../v29/K7_MOUNT_REMEDY.md).
+
+
+## 2026-11-18T14:23:08.276628+00:00 — K7 bundle import-path remedy 2
+
+API nhận16 mounts; b0-r1 lỗi import trước worker do cwd không có trên sys.path. Sửa duy nhất wrapper path, giữ source copy/hash và scientific contracts; r1 logs bất biến, r2 refs mới. b3 chưa submit được supersede, không hủy remote. [Bằng chứng và phạm vi](../v29/K7_MOUNT_REMEDY.md).
