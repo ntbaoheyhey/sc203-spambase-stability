@@ -197,3 +197,7 @@ Package r1 còn PREPARED, chưa model call hoặc GPU outcome. Bổ sung một d
 ## 2026-11-18T09:33:31.550391+00:00 — K7 scale owner trước outcomes
 
 Sửa routing stage có điều kiện để lấy owner của pilot thay hardcode lquangnhtt; tái dùng exact-hash/PEAK remedy r2 đã kiểm, không đổi worker hoặc gate. Chưa package/submit khi pilot chưa SCALE_TO_64. Aggregate tương lai phải cùng owner, không gọi transport tự động cũ. [Chi tiết](../v29/K7_SCALE_OWNER_ROUTING.md).
+
+## 2026-11-18T09:49:16.364706+00:00 — AudioSR dependency remedy1
+
+Cost r1 verified ERROR thiếu matplotlib trong construction; không generate_batch/quality. Dùng CPU same-owner archive repair, sáu wheels pinned và all config-target imports, giữ toàn bộ existing packages/source/settings. Không retry GPU trước independent PASS/commit/quota. [Phán quyết và nguồn](../v29/AUDIOSR_DEPENDENCY_REMEDY.md).
