@@ -38,7 +38,7 @@ Trên fixture một nguồn pilot, decision profile tái lập profile cũ tới
 
 Các scorer đã gửi giữ nguyên. Aggregate chỉ dùng vùng chung, source weights và paired source bootstrap không đổi; registry ghi profile từng source/run. Một nguồn parity không chứng minh bound toàn cohort hoặc bound cho FAD phi tuyến; CI không bao gồm systematic scorer-version error. [Ghi chú phương pháp](NUMERICAL_REPRODUCIBILITY.md).
 
-K1+ WIN đã xác nhận; K3 pilot mở scale với Z646, K5 WIN nhỏ, K2 mở scale theo arm đã chọn. Hồ sơ chưa đủ cho A*/A hoặc Q1/Q2: còn thiếu contribution vượt một implementation, generality và diễn giải effect có ý nghĩa. V0 được giữ như diagnostic âm; không ghép thành phương pháp có lợi hoặc suy robotic quality.
+K1+ WIN đã xác nhận; K3 pilot mở scale với Z646, K5 WIN nhỏ, K2 WIN nhỏ với peak. Hồ sơ chưa đủ cho A*/A hoặc Q1/Q2: còn thiếu contribution vượt một implementation, generality và diễn giải effect có ý nghĩa. V0 được giữ như diagnostic âm; không ghép thành phương pháp có lợi hoặc suy robotic quality.
 
 ## K5: gain xác nhận nhỏ với đánh đổi FAD
 
@@ -46,9 +46,9 @@ K5 R10−U10, xác nhận 56 nguồn ngoài selection8: raw whole ΔViSQOL +0,00
 
 R10 đã chọn trước scale; không chọn lại từ confirmation56. Source-bootstrap 10.000 draws, seed 20261117; raw quyết định và aligned sensitivity dùng cùng nguyên tắc cohort. FAD là cohort distance, không trung bình từng clip. OR giữa hai endpoint superiority và CI pointwise giữ nguyên prereg; không tự nhận multiplicity control. WIN không có nghĩa mọi metric đều tốt lên.
 
-## K2: peak được chọn trên TRAIN, mới qua point gate
+## K2: gain nhỏ xác nhận với peak scaling
 
-K2 đủ pilot16; selection8 chọn peak, confirm8 peak−hard raw whole ΔViSQOL +0,002419400 [0; +0,005462836], ΔPQ +0,009071231 [+0,001323223; +0,018106103]. **INCONCLUSIVE_PILOT / SCALE_TO_64**, chưa WIN. Giữ hard/peak cho 48 nguồn mới, xác nhận 56 ngoài selection8. Ba phần inference scale đã COMPLETE và kiểm đủ 48 nguồn mới; cùng pilot có inference64. 171 inference metadata output hashes và sáu identity checks PASS; 12/12 scorer scale đã thu và kiểm, đủ score64. Aggregate confirmation56 RUNNING cùng owner aajayagh, không transport hoặc chấm lại pilot. [Package audit](../../outputs/v29/provenance/k2_scale_aggregate_package_verified.json). [Verdict K2](K2_PILOT_VERDICT.md).
+K2 **WIN trên confirmation56**, peak−hard: raw whole ΔPQ +0.008421821 [+0.004246652; +0.012658242], ΔViSQOL +0.003301656 [+0.001601818; +0.005266608]. Cả năm whole CI-bound NI gates PASS; aligned sensitivity cũng WIN. FAD +0.000005069 [-0.004776638; +0.005459695] chỉ NI, không superiority. Runtime tăng +0.025690855 [+0.012568213; +0.039273866] s/source. Selection8 đã loại khỏi xác nhận; gain nhỏ, không claim cảm nhận/robotic hoặc generality. [Verdict và hashes](../v29/K2_SCALE_VERDICT.md).
 
 Không dùng confirmation8 để thay peak bằng limiter có số đẹp hơn. Carry factorial vẫn diagnostic; E3/E5 chưa là validated crackle labels. Tập xác nhận scale cố định, không dùng partial scores làm verdict.
 
@@ -72,4 +72,4 @@ Target raw all16 PQ −0,033309489 [−0,060556345; −0,006868814], ViSQOL −0
 
 ## Generality: AudioSR chưa có cost verdict
 
-AudioSR cost r1 ERROR đã thu và kiểm: thiếu matplotlib khi dựng model trên CUDA, chưa generate_batch hoặc metric. Đây là lỗi hạ tầng, chưa có first-chunk cost/quality verdict. CPU remedy1 cùng owner đang RUNNING, thêm sáu dependency có hash và kiểm bốn config-target imports; source, weights, settings và cost gate giữ nguyên. [Remedy đã khóa](../v29/AUDIOSR_DEPENDENCY_REMEDY.md).
+AudioSR cost r1 ERROR đã thu và kiểm: thiếu matplotlib khi dựng model trên CUDA, chưa generate_batch hoặc metric. Đây là lỗi hạ tầng, chưa có first-chunk cost/quality verdict. CPU remedy1 đã PASS_CPU_CONFIG_IMPORT_ONLY, kiểm tám output hashes và bốn config-target imports. Cost-r2 đã submit một lần, exact-ref audit10:27UTC còn QUEUED; source, weights, settings và cost gate giữ nguyên. [Remedy đã khóa](../v29/AUDIOSR_DEPENDENCY_REMEDY.md).

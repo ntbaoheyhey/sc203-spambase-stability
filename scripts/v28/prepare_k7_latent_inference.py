@@ -64,6 +64,12 @@ def main():
     assert sr['status'] == 'COMPLETE_FRESH_TRAIN_STAGING'
     assert sr['phase'] == ('scale_proxy' if plan else 'long_proxy')
     if plan: assert sr['scale_part'] == args.scale_part
+    if plan:
+        stage_proof = Path(f'outputs/v29/provenance/k7_stage_scale_p{args.scale_part}_verified.json')
+        audit = json.loads(stage_proof.read_text())
+        assert audit['status'] == 'VERIFIED_K7_SCALE_STAGE' and audit['result_sha256'] == sha(stage)
+        assert audit['all_expected_whole_file_hashes_match']
+        inputs.append(stage_proof)
     assert sr['item'] == 'k7' and sr['n_sources'] == 16 and sr['n_items'] == 48
     assert sr['cohort_sha256'] == sha(cp) and {r['source_id'] for r in sr['rows']} == set(ids)
     owner = sm['account']

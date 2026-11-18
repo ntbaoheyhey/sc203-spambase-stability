@@ -1,4 +1,5 @@
 """Verify collected K7b pilot metadata; no waveform, metric or model execution."""
+import argparse
 import csv
 from datetime import datetime, timezone
 import fcntl
@@ -8,7 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-sys.path[:0] = ['scripts/v25', 'scripts/v24', '.']
+sys.path[:0] = ['scripts/v25', 'scripts/v24', 'scripts/v28', '.']
 from prepare_t0 import unpack
 from src.v25.toolkit.registry import import_manifest
 
@@ -22,8 +23,12 @@ def sha(path):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--scale-part', type=int, choices=range(3))
+    args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
-    folder = Path('outputs/v25/jobs/v26-k7-latent-inference-pilot-r1')
+    phase = 'pilot' if args.scale_part is None else f'scale-p{args.scale_part}'
+    folder = Path('outputs/v25/jobs') / ('v26-k7-latent-inference-' + phase + '-r1')
     manifest_path = folder / 'manifest.json'
     manifest = read(manifest_path)
     result_path = folder / 'collected/latent-inference/result.json'
@@ -48,11 +53,24 @@ def main():
     waveform = read('outputs/v25/jobs/v26-k7-inference-pilot-r1/manifest.json')
     for name in ['core.py', 'model.py', 'utils.py', 'configs/tangoflux_config.yaml']:
         assert manifest['source_hashes'][name] == waveform['source_hashes'][name]
-    assert result['status'] == 'COMPLETE_K7_LATENT_PILOT_INFERENCE' and result['item'] == 'k7b'
-    assert result['n_sources'] == 16 and result['phase'] == 'pilot'
-    assert result['source_ids'] == manifest['source_ids'] == spec['source_ids'] == cohort['pilot_source_ids']
+    expected_ids = cohort['pilot_source_ids']
+    status = 'COMPLETE_K7_LATENT_PILOT_INFERENCE'
+    stage_job = 'v26-k7-stage-long-proxy-r2'
+    if args.scale_part is not None:
+        from k7_scale_plan import scale_plan
+        gp = Path('outputs/v25/jobs/v26-k7-latent-aggregate-pilot-r1/collected/latent-aggregate/result.json')
+        plan = scale_plan(cohort, read(gp), args.scale_part)
+        expected_ids = plan['source_ids']; status = 'COMPLETE_K7_LATENT_SCALE_PART_INFERENCE'
+        stage_job = f'v26-k7-stage-scale-p{args.scale_part}-r1'
+        assert result['plan'] == spec['plan'] == plan and result['pilot_gate_sha256'] == sha(gp)
+        assert result['scale_part'] == args.scale_part
+        prior = read('outputs/v25/jobs/v26-k7-latent-inference-pilot-r1/manifest.json')
+        assert {k: v for k, v in manifest['source_hashes'].items() if k != 'k7_scale_plan.py'} == prior['source_hashes']
+    assert result['status'] == status and result['item'] == 'k7b'
+    assert result['n_sources'] == 16 and result['phase'] == ('pilot' if args.scale_part is None else 'scale')
+    assert result['source_ids'] == manifest['source_ids'] == spec['source_ids'] == expected_ids
     assert result['cohort_sha256'] == spec['cohort_sha256'] == sha(cohort_path)
-    assert result['stage_sha256'] == spec['stage_sha256'] == sha('outputs/v25/jobs/v26-k7-stage-long-proxy-r2/collected/fresh-stage/result.json')
+    assert result['stage_sha256'] == spec['stage_sha256'] == sha(Path('outputs/v25/jobs') / stage_job / 'collected/fresh-stage/result.json')
     assert result['official_split'] == 'train' and result['training_steps'] == 0
     assert result['natural_contiguous_90s'] is False and result['quality_verdict'] == 'NOT_SCORED'
     proofs = result['identity_checks']
@@ -112,7 +130,8 @@ def main():
         arms=['W_grid', 'L_grid'], exact_gpu_identities=2, registry_rows=len(found),
         registry_import_verified=True, wall_s=result['wall_s'], scientific_compute_local=False,
         quality_verdict='NOT_SCORED', row_order='keyed bijection; frozen declared source_ids order')
-    target = Path('outputs/v29/provenance/k7_latent_inference_verified.json')
+    name = 'k7_latent_inference_verified.json' if args.scale_part is None else f'k7_latent_scale_p{args.scale_part}_inference_verified.json'
+    target = Path('outputs/v29/provenance') / name
     assert not target.exists(), 'Preserve the prior verification receipt'
     target.write_text(json.dumps(receipt, indent=2) + '\n')
     print(json.dumps(receipt))

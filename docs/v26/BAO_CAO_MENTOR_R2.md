@@ -1,6 +1,6 @@
 ---
 title: "SonicMaster — kiểm toán và sửa pipeline suy luận"
-subtitle: "K1+ WIN · v29 thiếu separator qua TRAIN · K5 WIN nhỏ"
+subtitle: "K1+ WIN · K2/K5 gain nhỏ · v29 thiếu separator qua TRAIN"
 date: "18/11/2026 · giờ Việt Nam"
 lang: vi
 fontsize: 11pt
@@ -20,7 +20,7 @@ Theo chỉ thị mentor ngày 18/11, ưu tiên số 1 là định vị lỗi voc
 
 **Đã kiểm:** pipeline chính thức tiếp tục chia chunk khi chunk đầu đã phủ đủ clip 30 s. Chunk thứ hai chỉ có 10 s dữ liệu thật và 20 s zero padding. Trong phép thử TRAIN 12 nguồn trước đây, chênh lệch official loop trừ single pass ở vùng đuôi là PQ−0,2931, CI95[−0,4689;−0,1402], và ViSQOL−0,1660, CI95[−0,2269;−0,1127]. Đây là kết quả kế thừa, không phải replication v26 và không phải cải thiện mới trên baseline nghiên cứu vốn đã dùng single pass. [Bằng chứng K1](../v25/K1_SKIPCHUNK.md).
 
-**Đã kiểm mới:** K1+ WIN trên đủ 64 nguồn, cả quality ở đuôi và runtime; K5 R10 WIN nhỏ trên confirmation 56 với FAD tăng trong NI. K2 pilot chọn peak, SCALE_TO_64; K3 pilot chọn Z646, SCALE_TO_64. K6 oracle và V0 KILL trong phạm vi đã thử; không mở input/self-ref hoặc V1. K4 và long-proxy giữ phạm vi khám phá, không suy natural full-song.
+**Đã kiểm mới:** K1+ WIN trên đủ 64 nguồn, cả quality ở đuôi và runtime; K5 R10 WIN nhỏ trên confirmation 56 với FAD tăng trong NI. K2 peak WIN nhỏ trên confirmation56; K3 pilot chọn Z646, SCALE_TO_64. K6 oracle và V0 KILL trong phạm vi đã thử; không mở input/self-ref hoặc V1. K4 và long-proxy giữ phạm vi khám phá, không suy natural full-song.
 
 # 2. SkipChunk ở quy mô lớn và long-form
 
@@ -34,21 +34,21 @@ Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s.
 
 # 3. Bảng audit pipeline
 
-[Bảng audit đầy đủ](PIPELINE_AUDIT.md) giữ cả kết quả âm và thiếu bằng chứng. Hiện có K5 WIN nhỏ, K2 SCALE_TO_64, K1+ WIN, K6 oracle KILL, V0 KILL tuyến đã thử và K4 INCONCLUSIVE khám phá. Ruling v28b chấp nhận PASS_NUMERICAL: scalar atol1e−5, CLAP component atol1e−6, các field nhận dạng/count/support vẫn exact. Giữ exact FAIL lịch sử; không chạy comparator mới. K1+/K5 scale và K2 còn thiếu đã được release; gate khoa học giữ nguyên. [Ruling](../../outputs/v28/provenance/decision_parity_v28b_ruling.json).
+[Bảng audit đầy đủ](PIPELINE_AUDIT.md) giữ cả kết quả âm và thiếu bằng chứng. Hiện có K5 WIN nhỏ, K2 WIN nhỏ, K1+ WIN, K6 oracle KILL, V0 KILL tuyến đã thử và K4 INCONCLUSIVE khám phá. Ruling v28b chấp nhận PASS_NUMERICAL: scalar atol1e−5, CLAP component atol1e−6, các field nhận dạng/count/support vẫn exact. Giữ exact FAIL lịch sử; không chạy comparator mới. K1+/K5/K2 đã hoàn tất scale; gate khoa học giữ nguyên. [Ruling](../../outputs/v28/provenance/decision_parity_v28b_ruling.json).
 
 | Mục | Câu hỏi | Trạng thái đã kiểm |
 |---|---|---|
 | Microscope vị trí | Lỗi tập trung ở biên clip hoặc chu kỳ2048 samples? | Archived TRAIN 16 aggregate COMPLETE; INCONCLUSIVE khám phá; heatmaps và CI đã có |
 | SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | WIN trên64, cả hai tail metrics và năm whole NI gates PASS; runtime giảm. Proxy vẫn không chứng minh full-song tự nhiên |
 | Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle KILL trên confirm 8 ở cả guidance; không mở input/self-ref; aggregate đã thu/hash PASS |
-| Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | K2 pilot chọn peak, SCALE_TO_64; K3 pilot chọn Z646, SCALE_TO_64; common pooled INCOMPLETE |
+| Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | K2 peak WIN nhỏ trên confirmation56; K3 pilot chọn Z646, SCALE_TO_64; common pooled INCOMPLETE |
 | Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 R10 WIN nhỏ trên confirm 56; FAD tăng trong NI, runtime tăng. K7b pilot INCONCLUSIVE_PILOT / SCALE_TO_64; confirmation8 ViSQOL point dương, CI cắt0; PQ giảm |
 
 K6 confirm 8, oracle_g1−zero_g1 raw whole: ΔViSQOL +0,004671 [−0,001977; +0,012879], ΔPQ −0,003978 [−0,012743; +0,002190]. Oracle_g2 cũng dưới ngưỡng headroom; **KILL**, không chạy input/self-ref. Runtime oracle_g1 tăng +0,5930 s/source [+0,5568; +0,6243]. Clean first10s encoded riêng là điều kiện tham chiếu cụ thể đã thử, chưa chứng minh là upper bound của mọi reference conditioning. [Verdict K6](../v28/K6_PILOT_VERDICT.md).
 
 K5 R10−U10, xác nhận 56 nguồn ngoài selection 8: raw whole ΔViSQOL +0,003278766 [+0,001168030; +0,005522116], ΔPQ +0,000511323 [−0,001978128; +0,003138721]. **WIN theo prereg**, cả năm CI-bound NI gates PASS. FAD tăng +0,003457225 [+0,000042735; +0,006936562], xấu đi nhưng vẫn trong margin +0,02; gain ViSQOL rất nhỏ, không có claim cảm nhận/robotic. Runtime tăng +0,039770706 s/source [+0,028565042; +0,050153054], cùng 10 NFE; aligned cũng WIN. [Verdict và evidence](../v28/K5_SCALE_VERDICT.md).
 
-K2 đủ pilot 16; selection 8 chọn peak, confirm 8 peak−hard raw whole ΔViSQOL +0,002419400 [0; +0,005462836], ΔPQ +0,009071231 [+0,001323223; +0,018106103]. **INCONCLUSIVE_PILOT / SCALE_TO_64**, chưa WIN. Giữ hard/peak cho 48 nguồn mới, xác nhận 56 ngoài selection 8. Ba phần inference scale đã COMPLETE và kiểm đủ 48 nguồn mới; cùng pilot có inference64. 171 inference metadata output hashes và sáu identity checks PASS; 12/12 scorer scale đã thu và kiểm. Aggregate confirmation56 đang RUNNING cùng owner aajayagh, chưa verdict scale; không transport hoặc chấm lại pilot. [Verdict K2](../v28/K2_PILOT_VERDICT.md).
+K2 **WIN trên confirmation56**, peak−hard: raw whole ΔPQ +0.008421821 [+0.004246652; +0.012658242], ΔViSQOL +0.003301656 [+0.001601818; +0.005266608]. Cả năm whole CI-bound NI gates PASS; aligned sensitivity cũng WIN. FAD +0.000005069 [-0.004776638; +0.005459695] chỉ NI, không superiority. Runtime tăng +0.025690855 [+0.012568213; +0.039273866] s/source. Selection8 đã loại khỏi xác nhận; gain nhỏ, không claim cảm nhận/robotic hoặc generality. [Verdict và hashes](../v29/K2_SCALE_VERDICT.md).
 
 K4 giữ INCONCLUSIVE khám phá: CI phase2048 cắt0, không biến1.086 candidate rows thành phát hiện độc lập. ViSQOL<3s và Mel-SSIM block2048 không đủ support đều NA; metric có padding/context phải ghi đúng miền hiệu lực. [Bảng số, heatmaps và giới hạn](../v27/K4_POSITION_REPORT.md).
 
@@ -62,7 +62,7 @@ K4 giữ INCONCLUSIVE khám phá: CI phase2048 cắt0, không biến1.086 candid
 
 [Apollo](https://arxiv.org/abs/2409.08514v2), của Kai Li và Yi Luo (ICASSP 2025), nghiên cứu phục hồi audio; implementation ghim dừng chia chunk khi đã phủ tín hiệu. Đây là đối chiếu logic hữu ích, chưa phải replication thực nghiệm SC203 trên Apollo. [Resemble Enhance](https://github.com/resemble-ai/resemble-enhance/blob/8e978149bfe8abab3eb77d965d579a111afdb0ff/resemble_enhance/inference.py#L39) ước lượng offset bằng correlation trên log-mel và dịch vị trí ghép. Cơ chế này khác phép đo lag waveform dùng trong SC203; chưa có kết quả so sánh hai cách.
 
-[Đọc mã generality](../v29/GENERALITY_CODE_READING.md): AudioSR chunking là ứng viên gần hơn; Resemble còn khác fade/padding. AudioSR cost r1 ERROR đã thu và kiểm: thiếu matplotlib khi dựng model trên CUDA, chưa generate_batch hoặc metric. Đây là lỗi hạ tầng, chưa có first-chunk cost/quality verdict. CPU remedy1 cùng owner đang RUNNING, thêm sáu dependency có hash và kiểm bốn config-target imports; source, weights, settings và cost gate giữ nguyên.
+[Đọc mã generality](../v29/GENERALITY_CODE_READING.md): AudioSR chunking là ứng viên gần hơn; Resemble còn khác fade/padding. AudioSR cost r1 ERROR đã thu và kiểm: thiếu matplotlib khi dựng model trên CUDA, chưa generate_batch hoặc metric. Đây là lỗi hạ tầng, chưa có first-chunk cost/quality verdict. CPU remedy1 đã PASS, cost-r2 đã submit riêng và đang QUEUED theo exact-ref10:27UTC; source, weights, settings và cost gate giữ nguyên.
 
 Antigravity hỗ trợ literature và venue crawling; các file nhập giữ SHA và kiểm ba claim mẫu. Chỉ facts đã kiểm độc lập được dùng, không nhận SELF_CHECK là chứng cứ. AGR34/35 đã đóng sau một vòng sửa; loại claim fix chưa được chứng minh và quy cách venue thiếu nguồn. [Review mới](../v28/AG34_AG35_REVIEW.md), [log kiểm các bản trước](AG_VERIFY_LOG.md).
 
@@ -98,8 +98,8 @@ Controls cho thấy codec trên clean làm giảm reconstruction/proxy và nativ
 
 # Phụ lục B. Phần còn thiếu trước kết luận nghiên cứu
 
-K1+ aggregate COMPLETE/WIN. K2 score64 đủ, 12/12 scorer scale đã kiểm; aggregate confirmation56 RUNNING cùng owner, chưa có scale verdict. K3 pilot chọn Z646, SCALE_TO_64; inference 64 đã kiểm, 4/12 scorer scale đã kiểm. Common p0 không recompute; pooled common vẫn INCOMPLETE_COMMON_AGGREGATION, ViSQOL dưới 3 s giữ NA. [Snapshot và receipts](../../outputs/v29/provenance/track_progress_20261118T095212Z.json).
+K1+/K2/K5 scale verdict đã kiểm và báo đủ gain/NI/runtime. K3 inference64 đã kiểm,6/12 scale scorer đã kiểm; full/last3 là primary, pooled common vẫn INCOMPLETE_COMMON_AGGREGATION và common p0 không recompute. ViSQOL dưới3s giữ NA. K7 scale stage p1 verified, latent inference part1 PREPARED; waveform10/16 scorers đã kiểm, chưa aggregate subset. [K2](../v29/K2_SCALE_VERDICT.md), [trạng thái hiện hành](STATE.md).
 
-K5 scale WIN nhỏ đã báo superiority/NI, FAD trade-off và runtime. AudioSR cost r1 ERROR đã thu và kiểm: thiếu matplotlib khi dựng model trên CUDA, chưa generate_batch hoặc metric. Đây là lỗi hạ tầng, chưa có first-chunk cost/quality verdict. CPU remedy1 cùng owner đang RUNNING, thêm sáu dependency có hash và kiểm bốn config-target imports; source, weights, settings và cost gate giữ nguyên. AGR42 correction1/1 đã nhập/kiểm và đóng; chỉ giữ gain sensitivity/global-scale distinction, không đổi preprocessing/gate.
+K5 scale WIN nhỏ đã báo superiority/NI, FAD trade-off và runtime. AudioSR cost r1 ERROR đã thu và kiểm: thiếu matplotlib khi dựng model trên CUDA, chưa generate_batch hoặc metric. Đây là lỗi hạ tầng, chưa có first-chunk cost/quality verdict. CPU remedy1 đã PASS, cost-r2 đã submit riêng và đang QUEUED theo exact-ref10:27UTC; source, weights, settings và cost gate giữ nguyên. AGR42 correction1/1 đã nhập/kiểm và đóng; chỉ giữ gain sensitivity/global-scale distinction, không đổi preprocessing/gate.
 
 K7b latent pilot đủ16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo point gate; confirmation8 PQ −0,034053485 với CI dưới0, ViSQOL +0,002725177 với CI cắt0. Không gain/WIN claim. Ba shared stage scale16 đã chuẩn bị trên tietietie; waveform chưa có pilot gate. [Verdict và evidence](../v29/K7B_PILOT_VERDICT.md). [Snapshot và receipts](../../outputs/v29/provenance/track_progress_20261118T095212Z.json). v29 test60 giữ đóng do TRAIN_SELECTION_INSUFFICIENT; không quy lỗi codec/restoration. Chưa đủ để cam kết venue A*/A hoặc Q1/Q2.

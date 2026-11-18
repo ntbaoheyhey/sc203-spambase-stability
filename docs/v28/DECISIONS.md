@@ -205,3 +205,13 @@ Cost r1 verified ERROR thiếu matplotlib trong construction; không generate_ba
 ## 2026-11-18T10:02:37.604968+00:00 — K7 verifier và ảnh giữ trên Kaggle
 
 Đọc aggregate worker và collector trước outcome: result.files chứa PNG, collector mặc định chỉ lấy metadata/text. Verifier ghi riêng uncollected_plot_pins và chỉ đếm file đã thực kiểm hash; thiếu JSON/CSV/log vẫn lỗi. Không tải audio/ảnh scientific hoặc thay package/gate/estimator. Cùng cách ghi phạm vi đã dùng cho K1+/K5/K2. Không job/parity/fixture mới.
+
+## 2026-11-18T10:12:00+00:00 — K7b mở scale; aggregate ở owner
+
+K7b pilot INCONCLUSIVE_PILOT / SCALE_TO_64 theo rule đã khóa: confirmation8 ViSQOL point dương nhưng CI cắt0, PQ giảm. Không thay pilot gate bằng all16 hoặc coi đây là gain. Stage48 đã commit bdf6a50f11, giữ cohort/arms/profile. Triển khai aggregate trên tietietie với mounts score64 và nguyên scalar/FAD/finish contracts; JSON float64 không ép dtype, không embedding transport. Chặn entrypoint transport cũ. [Quyết định triển khai](../v29/K7_OWNER_SCALE_AGGREGATE.md).
+
+
+## 2026-11-18T10:29:25.822444+00:00 — K2 scale đã kiểm, giữ nguyên scientific rule
+
+K2 **WIN trên confirmation56**, peak−hard: raw whole ΔPQ +0.008421821 [+0.004246652; +0.012658242], ΔViSQOL +0.003301656 [+0.001601818; +0.005266608]. Cả năm whole CI-bound NI gates PASS; aligned sensitivity cũng WIN. FAD +0.000005069 [-0.004776638; +0.005459695] chỉ NI, không superiority. Runtime tăng +0.025690855 [+0.012568213; +0.039273866] s/source. Selection8 đã loại khỏi xác nhận; gain nhỏ, không claim cảm nhận/robotic hoặc generality. [Verdict và hashes](../v29/K2_SCALE_VERDICT.md).
+Không thay lựa chọn peak, cohort, bootstrap hoặc gate; báo runtime tăng và FAD NI-only. K7 owner-route/source audit đã đối chiếu bảy Python hashes/AST và14 nguồn statistical/runtime bất biến trước package scale tiếp. Stage K7 p1 đã kiểm exact hashes, chỉ prepare inference part1 từ receipt; không submit trước commit và quota/exact-ref guard.

@@ -26,7 +26,8 @@ def package(job,owner,files,spec,inputs,root,refs=(),extra=()):
             'embedding-transport':'embedding_transport_worker',
             'embedding-transport-tests':'embedding_transport_test_worker',
             'k7-embedding-tests':'k7_embedding_test_worker','owner-aggregate':'k1plus_owner_aggregate',
-            'heldout-owner-aggregate':'heldout_owner_aggregate'}[root]
+            'heldout-owner-aggregate':'heldout_owner_aggregate',
+            'k7-owner-aggregate':'k7_owner_aggregate'}[root]
     code=('import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="'+blob+'"\n'
         'if __name__=="__main__":\n'
         '    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n'

@@ -1,3 +1,9 @@
+## 2026-11-18T10:29:25.822444+00:00 — K2 scale WIN
+Đã kiểm: confirmation56 loại selection8;53 output hashes/51 result pins, raw/aligned WIN.
+K2 **WIN trên confirmation56**, peak−hard: raw whole ΔPQ +0.008421821 [+0.004246652; +0.012658242], ΔViSQOL +0.003301656 [+0.001601818; +0.005266608]. Cả năm whole CI-bound NI gates PASS; aligned sensitivity cũng WIN. FAD +0.000005069 [-0.004776638; +0.005459695] chỉ NI, không superiority. Runtime tăng +0.025690855 [+0.012568213; +0.039273866] s/source. Selection8 đã loại khỏi xác nhận; gain nhỏ, không claim cảm nhận/robotic hoặc generality. [Verdict và hashes](../v29/K2_SCALE_VERDICT.md).
+Giả định/chưa có: ý nghĩa cảm nhận, giảm robotic và generality; không suy từ WIN.
+Tiếp: K3/K7 qua dispatcher, AudioSR cost-r2; test60 vẫn đóng/F8 trống.
+
 ## 2026-11-18T10:09:52.612290+00:00 — K7b pilot
 Đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64; đủ16, chín output hashes PASS.
 Confirmation8 PQ giảm; ViSQOL point dương nhưng CI cắt0. Mở scale là rule đã khóa, không WIN.
