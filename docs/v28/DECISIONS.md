@@ -135,3 +135,7 @@ HTDemucs r2 và SCNet-small r1 đã COMPLETE đủ24 nguồn, mỗi job31 output
 ## 2026-11-18T06:04:42.636911+00:00 — worker Mel hoàn tất dù platform cancellation
 
 Nhận đúng complete worker evidence của Mel r1 để aggregate selection; giữ status platform và không rerun. Mọi hash/source/settings đã kiểm; lý do/giới hạn ở `docs/v29/TRAIN_COMPLETION_RULING.md`, lập trước submit. Không đổi scientific screens; test vẫn đóng vì chỉ một separator qua.
+
+## 2026-11-18T06:07:57.668597+00:00 — selection r1 mount Mel bị từ chối
+
+Giữ rejection r1; remedy r2 đóng đúng ba JSON metadata Mel vào code package private hiện có, sau khi đã thử mount cùng owner. Không audio/weights/embedding/dataset/sharing hoặc model/metric rerun. Hai COMPLETE screens tiếp tục mount. Theo TRAIN_COMPLETION_RULING.md, gate khoa học và test admission không đổi.

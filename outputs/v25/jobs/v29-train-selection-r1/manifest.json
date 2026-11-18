@@ -85,12 +85,18 @@
   },
   "script_sha256": "f36496bacc406b85c3e86e519f136353447ab44a0715d0fc4ff1509e48bfca66",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-18T06:05:58.796885+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "SUBMISSION_REJECTED",
+  "failure_cause": {
+    "error": "",
+    "invalid_kernels": [
+      "lquangnhtt/sc203-v29-train-melband-kj-r1"
+    ],
+    "invalid_datasets": []
+  },
   "timeout_s": 600,
   "attempt": 1,
   "created_utc": "2026-11-18T06:05:47.245213+00:00",
@@ -126,5 +132,53 @@
   ],
   "phase": "train_selection",
   "new_test_compute": false,
-  "v29_authority": "docs/v29/PREREG_LOCALISATION.md"
+  "v29_authority": "docs/v29/PREREG_LOCALISATION.md",
+  "v29_pre_submit_readback": [
+    {
+      "path": "docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "docs/v29/LEARNING_v29.md",
+      "sha256": "e95b2841d28820732afa5b38a0abe6a50aac6309ecb6af5f45e46233435c0247"
+    },
+    {
+      "path": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "106845e7e7b92f283aa6a974bbf868910e9f911daedd7933cae6d2651c5a9df7"
+    },
+    {
+      "path": "docs/v29/TEST_SUBSET_RULING.md",
+      "sha256": "abfbe591f5d802bc5e60afd4a7dc029c3bff73e903cb348efcb95c7e186a3fc2"
+    },
+    {
+      "path": "docs/v26/STATE.md",
+      "sha256": "2b2dded410ac1b8ba706ff41747b45454848fdba1ae5180848b8f5f501f1fadd"
+    }
+  ],
+  "submission_commit": "3e5134b0a67945906c5f3d9c6dd4b8f694e9e584",
+  "capacity_before": {
+    "observed_utc": "2026-11-18T06:05:54.458380+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-18T06:05:58.796873+00:00",
+    "kernel_ref": "lquangnhtt/sc203-v29-train-selection-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "lquangnhtt",
+      "pages": 5,
+      "scoped_refs": 287,
+      "dropped_out_of_scope": 15,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145727973
 }

@@ -7,3 +7,9 @@ Lập 18/11/2026 sau collection và trước package/submit selection aggregate.
 Helper chung yêu cầu platform COMPLETE sẽ bỏ một worker đã hoàn tất. Chỉ preparer v29 selection được nhận ngoại lệ exact ref này khi receipt đã commit, mọi output hash và 24 records khớp, worker status COMPLETE và settings giữ nguyên. Đây là sửa gate hạ tầng, không nới gate khoa học. Giữ nguyên gate, calibration và kết quả FAIL của hai native separators. Mel có residual accompaniment; native_resum là NOT_APPLICABLE_IDENTITY, không bằng chứng stem quality.
 
 Selection thử mount đúng owner trước, chỉ đọc metadata và ghi quyết định, không model/metric/bootstrap mới. Không có test package hoặc đổi admission guard. Nếu mount nguồn terminal này bị từ chối, giữ rejection evidence trước khi thiết kế một remedy metadata; không recompute DONE hoặc dựng kênh truyền audio/embedding.
+
+## Remedy sau rejection cùng owner
+
+Lần submit selection r1 lúc 06:05 UTC bị server từ chối; manifest giữ `SUBMISSION_REJECTED`, `invalid_kernels` chỉ đúng Mel r1, không invalid dataset. Không có selection runtime hoặc metric của r1. Hai COMPLETE screens vẫn có thể mount đúng owner.
+
+R2 giữ hai mounts COMPLETE; ba file metadata Mel (result và hai environments) được đóng nguyên bytes vào chính code package private dùng sẵn, hash đối chiếu với collection và commit. Không có audio, weights hoặc CLAP embedding trong ba file; không dataset mới, không đổi sharing, không job transport hoặc tài khoản khác. Đây là chuyển lại metadata qua đường package hiện có sau khi mount cùng owner đã thất bại. Không chạy lại bất kỳ separator hoặc metric nào. Worker vẫn kiểm result/cohort/prereg/settings/hash trước cùng luật chọn tối thiểu hai. Chỉ một remedy này; không đổi kết quả TRAIN hoặc mở test.

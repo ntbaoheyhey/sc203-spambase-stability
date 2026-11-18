@@ -1,4 +1,5 @@
 """Package only complete, hashed TRAIN screens; no local scientific evaluation."""
+import argparse
 import ast
 import base64
 from datetime import datetime, timezone
@@ -17,6 +18,9 @@ def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--attempt',type=int,choices=[1,2],default=1)
+    args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     assert shutil.disk_usage('.').free>=50_000_000_000
     models=['htdemucs','scnet_small','melband_kj']
@@ -24,8 +28,16 @@ def main():
     cp=Path('outputs/v29/cohorts/train24.json');cohort=json.loads(cp.read_text())
     prereg=Path('docs/v29/PREREG_LOCALISATION.md')
     inputs=[cp,prereg,Path('docs/v29/REQUEST_v29.md'),Path('docs/v29/LEARNING_v29.md'),
-        Path('docs/v29/TRAIN_IMPLEMENTATION.md'),Path('scripts/v29/train_selection_worker.py')]
-    screens=[];refs=[]
+        Path('docs/v29/TRAIN_IMPLEMENTATION.md'),Path('scripts/v29/train_selection_worker.py'),
+        Path('scripts/v29/prepare_train_selection.py')]
+    if args.attempt==2:
+        rejected=Path('outputs/v25/jobs/v29-train-selection-r1/manifest.json')
+        rejection=json.loads(rejected.read_text())
+        assert rejection['status']=='SUBMISSION_REJECTED'
+        assert rejection['failure_cause']['invalid_kernels']==['lquangnhtt/sc203-v29-train-melband-kj-r1']
+        assert not rejection['failure_cause']['invalid_datasets']
+        inputs.append(rejected)
+    screens=[];refs=[];metadata_files={}
     for model,job in zip(models,jobs):
         folder=Path('outputs/v25/jobs')/job
         m=json.loads((folder/'manifest.json').read_text())
@@ -55,13 +67,23 @@ def main():
         for rank in range(2):
             env=p.parent/f'environment-{rank}.json'
             assert any(o['path']==str(env) and o['sha256']==sha(env) for o in m['outputs'])
-            envs.append(dict(filename=env.name,sha256=sha(env)));inputs.append(env)
-        inputs.append(p);refs.append(m['kernel_ref'])
-        screens.append(dict(separator=model,kernel_ref=m['kernel_ref'],result_sha256=sha(p),environments=envs,
-            platform_status=m['status'],complete_worker_evidence_accepted=proof.get('complete_worker_evidence_accepted',False)))
+            filename=env.name
+            if args.attempt==2 and model=='melband_kj':
+                filename=f'melband-environment-{rank}.json'
+                metadata_files[filename]=env.read_text()
+            envs.append(dict(filename=filename,sha256=sha(env)));inputs.append(env)
+        inputs.append(p)
+        screen=dict(separator=model,kernel_ref=m['kernel_ref'],result_sha256=sha(p),environments=envs,
+            platform_status=m['status'],complete_worker_evidence_accepted=proof.get('complete_worker_evidence_accepted',False))
+        if args.attempt==2 and model=='melband_kj':
+            metadata_files['melband-result.json']=p.read_text()
+            screen['metadata_result_file']='melband-result.json'
+        else:
+            refs.append(m['kernel_ref'])
+        screens.append(screen)
     for p in inputs: assert subprocess.check_output(['git','show','HEAD:'+str(p)])==p.read_bytes(),str(p)
     source=Path('scripts/v29/train_selection_worker.py').read_text();ast.parse(source)
-    files={'train_selection_worker.py':source}
+    files={'train_selection_worker.py':source,**metadata_files}
     spec=dict(models=models,screens=screens,source_ids=cohort['source_ids'],cohort_sha256=sha(cp),
         prereg_sha256=sha(prereg),source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})
     blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
@@ -71,7 +93,7 @@ def main():
         '    sys.path.insert(0,str(Path.cwd()))\n'
         '    from train_selection_worker import main\n    main(b["spec"])\n')
     ast.parse(code)
-    job='v29-train-selection-r1';owner='lquangnhtt';ref=owner+'/sc203-'+job
+    job=f'v29-train-selection-r{args.attempt}';owner='lquangnhtt';ref=owner+'/sc203-'+job
     assert all(r.startswith(owner+'/') for r in refs)
     folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=False);(folder/'run.py').write_text(code)
     meta=dict(id=ref,title='SC203 '+job,code_file='run.py',language='python',kernel_type='script',
@@ -79,7 +101,7 @@ def main():
     manifest=dict(account=owner,kernel_ref=ref,code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         inputs=[dict(ref=str(p),sha256=sha(p)) for p in inputs],source_hashes=spec['source_hashes'],
         script_sha256=sha(folder/'run.py'),outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,
-        status='PREPARED',failure_cause=None,timeout_s=600,attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),
+        status='PREPARED',failure_cause=None,timeout_s=600,attempt=args.attempt,created_utc=datetime.now(timezone.utc).isoformat(),
         result_path='v29-train-selection/result.json',collect_roots=['v29-train-selection'],
         source_ids=cohort['source_ids'],phase='train_selection',new_test_compute=False,v29_authority=str(prereg))
     for name,value in [('kernel-metadata.json',meta),('manifest.json',manifest)]:

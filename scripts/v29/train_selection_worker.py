@@ -16,7 +16,12 @@ def main(spec):
         assert pin['platform_status']=='COMPLETE' or (
             pin['platform_status']=='CANCEL_ACKNOWLEDGED' and
             pin['complete_worker_evidence_accepted'] is True and pin['separator']=='melband_kj')
-        hits=[p for p in Path('/kaggle/input').rglob('v29-train-screen/result.json') if sha(p)==pin['result_sha256']]
+        if 'metadata_result_file' in pin:
+            assert pin['separator']=='melband_kj' and pin['metadata_result_file']=='melband-result.json'
+            hits=[Path(pin['metadata_result_file'])]
+            assert sha(hits[0])==pin['result_sha256']
+        else:
+            hits=[p for p in Path('/kaggle/input').rglob('v29-train-screen/result.json') if sha(p)==pin['result_sha256']]
         assert len(hits)==1
         path=hits[0]; result=json.loads(path.read_text())
         assert result['status']=='COMPLETE_V29_TRAIN_SCREEN' and result['separator']==pin['separator']
