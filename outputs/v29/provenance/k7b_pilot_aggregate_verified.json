@@ -1,0 +1,205 @@
+{
+  "utc": "2026-11-18T10:07:13.886393+00:00",
+  "status": "VERIFIED_FULL_PILOT_AGGREGATE",
+  "job": "v26-k7-latent-aggregate-pilot-r1",
+  "ref": "tietietie/sc203-v26-k7-latent-aggregate-pilot-r1",
+  "submission_commit": "0528db376f3b385a754f0cac0a02c9144e8697d9",
+  "result_sha256": "d094298e34a981c0608379f2fc11adc929f9b0a052d139de2bc0a70aa8c3234a",
+  "output_hashes": 9,
+  "result_file_hashes": 7,
+  "uncollected_plot_pins": [],
+  "source_ids": [
+    "1292338",
+    "1087021",
+    "1195369",
+    "1825057",
+    "1539927",
+    "1247022",
+    "1256121",
+    "1506239",
+    "1605126",
+    "1929978",
+    "1211484",
+    "2042644",
+    "1357553",
+    "1113623",
+    "966748",
+    "4246"
+  ],
+  "cohort_sha256": "104c6916e6c0e06103987ac4d8ac9a07217cd11513eb03a7aef6072711c099ef",
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "pinned_fad.py": "1254703c13b182adb00cce42bba755181cb0d40c93f146b050abbd9f2524e1be",
+    "stitch_aggregate.py": "58040faa14f2eec78a6d0bee10067aa50e422141f3b83521f8df02f62d0ce7b6",
+    "stitch_contract.py": "5bed647d8cdd8bd969460fbf7603f6d29f05a9206d1a9ec29d4310f63bd54c18",
+    "pilot_contract.py": "67fd1762c832845f11e429d61d1c0d8765f4f41051650b62c68346d3b07264ab",
+    "k4_contract.py": "5205698f5e8d878dded54beb448031656e2860a9deecda0c98d9a989100da3c9",
+    "test_stitch_score.py": "e09bcfae4118e0dfbcc2f40a87b2f097b6daad230f64ac3c0aa6613bab5aafa7",
+    "test_stitch_aggregate.py": "b3f1bcaaccbf03313a6cafd6ca2f3098dac31567c657342699e988eb614b4f38",
+    "k7_latent_aggregate.py": "eddbee2682c9bad5ade46c29902990ef14dd879fb255471827c4a126c8b3af06",
+    "test_k7_latent_decision.py": "a9bc3fed4f66be3d333f232fe6d8ba6f04485c7e023d3ccf98a717ae2cede1e5"
+  },
+  "decision": {
+    "item": "k7b",
+    "primary": "L_grid",
+    "baseline": "W_grid",
+    "variant_selection": false,
+    "next_action": "SCALE_TO_64",
+    "verdict": "INCONCLUSIVE_PILOT",
+    "first8_sources": [
+      "1292338",
+      "1087021",
+      "1195369",
+      "1825057",
+      "1539927",
+      "1247022",
+      "1256121",
+      "1506239"
+    ],
+    "confirmation_sources": [
+      "1605126",
+      "1929978",
+      "1211484",
+      "2042644",
+      "1357553",
+      "1113623",
+      "966748",
+      "4246"
+    ],
+    "summaries": {
+      "first8": {
+        "pq": {
+          "n": 8,
+          "mean": -0.03256549437840772,
+          "ci95": [
+            -0.07785060008366884,
+            0.008222970863183443
+          ],
+          "missing_sources": [],
+          "unit": "source",
+          "bootstrap_draws": 10000,
+          "seed": 20261117
+        },
+        "visqol": {
+          "n": 8,
+          "mean": -0.02457222333333331,
+          "ci95": [
+            -0.06233263569444453,
+            0.0032437960729167557
+          ],
+          "missing_sources": [],
+          "unit": "source",
+          "bootstrap_draws": 10000,
+          "seed": 20261117
+        }
+      },
+      "confirmation8": {
+        "pq": {
+          "n": 8,
+          "mean": -0.03405348459879565,
+          "ci95": [
+            -0.06436328192551975,
+            -0.0026854938930936934
+          ],
+          "missing_sources": [],
+          "unit": "source",
+          "bootstrap_draws": 10000,
+          "seed": 20261117
+        },
+        "visqol": {
+          "n": 8,
+          "mean": 0.00272517694444413,
+          "ci95": [
+            -0.009615640809028147,
+            0.01579137942013896
+          ],
+          "missing_sources": [],
+          "unit": "source",
+          "bootstrap_draws": 10000,
+          "seed": 20261117
+        }
+      },
+      "all16": {
+        "pq": {
+          "n": 16,
+          "mean": -0.033309489488601685,
+          "ci95": [
+            -0.060556344770722886,
+            -0.006868814097510679
+          ],
+          "missing_sources": [],
+          "unit": "source",
+          "bootstrap_draws": 10000,
+          "seed": 20261117
+        },
+        "visqol": {
+          "n": 16,
+          "mean": -0.01092352319444459,
+          "ci95": [
+            -0.032035184772569655,
+            0.005274236567708097
+          ],
+          "missing_sources": [],
+          "unit": "source",
+          "bootstrap_draws": 10000,
+          "seed": 20261117
+        }
+      }
+    },
+    "target": "blend_mean",
+    "raw": true,
+    "confirmatory_WIN": false,
+    "natural_contiguous_90s": false,
+    "scale_confirmatory_sources": "56 excluding first8; all64 descriptive"
+  },
+  "verdict": "INCONCLUSIVE_PILOT",
+  "next_action": "SCALE_TO_64",
+  "runtime": {
+    "per_arm": {
+      "W_grid": {
+        "n": 16,
+        "mean": 22.391440658499995,
+        "ci95": [
+          22.129083029810925,
+          22.601810579406248
+        ]
+      },
+      "L_grid": {
+        "n": 16,
+        "mean": 22.45710106512501,
+        "ci95": [
+          22.2694352268766,
+          22.61993604831095
+        ]
+      }
+    },
+    "contrast": {
+      "n": 16,
+      "mean": 0.06566040662501393,
+      "ci95": [
+        -0.007616411040605264,
+        0.15788738135155822
+      ]
+    },
+    "model_load_s_by_worker": [
+      7.551564062000011,
+      7.550831243999994
+    ],
+    "worker_wall_s": 438.18639144099996,
+    "assembly_s": {
+      "n": 16,
+      "mean": 1.374678854374995,
+      "ci95": [
+        1.2280417954546832,
+        1.498169988190628
+      ]
+    },
+    "scope": "Same measured initialization charged once to each arm; includes flow/decode/stitch/export; identity tests and model load separate"
+  },
+  "scientific_compute_local": false,
+  "bootstrap_recomputed": false,
+  "confirmatory_WIN": false,
+  "claim_scope": "Locked concatenation proxy only; not natural full-song generality"
+}

@@ -1,3 +1,10 @@
+## 2026-11-18T10:09:52.612290+00:00 — K7b pilot
+Đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64; đủ16, chín output hashes PASS.
+Confirmation8 PQ giảm; ViSQOL point dương nhưng CI cắt0. Mở scale là rule đã khóa, không WIN.
+Giữ L_grid−W_grid, cohort64/confirm56, source/bootstrap/NI, proxy-only.
+Ba stage scale16 chuẩn bị cùng owner, chưa inference scale. Waveform theo gate riêng.
+V29 test60 đóng; F8 trống, không nghe. [Report](../v29/K7B_PILOT_VERDICT.md).
+
 ## 2026-11-18T07:32:07.917370+00:00 — K3 pilot, chưa WIN
 Đã kiểm: aggregate full16 COMPLETE;30 output hashes/28 result pins PASS. Selection8 chọn Z646; confirm8 raw last3 ΔViSQOL +0,009372751 [+0,001716758; +0,018520259], ΔPQ −0,037626684 [−0,095030785; +0,017978919].
 Verdict INCONCLUSIVE_PILOT / SCALE_TO_64; chỉ B645/Z646 trên48 nguồn còn lại, confirmation56 loại selection8. Common pooled vẫn INCOMPLETE, không recompute/transport.

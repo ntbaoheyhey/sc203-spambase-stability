@@ -1,0 +1,122 @@
+{
+  "account": "tietietie",
+  "kernel_ref": "tietietie/sc203-v26-k7-stage-scale-p0-r1",
+  "code_commit": "8880ab0d3895a237880da750dafe5449c3e64a0c",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k7_train64.json",
+      "sha256": "104c6916e6c0e06103987ac4d8ac9a07217cd11513eb03a7aef6072711c099ef"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k7-latent-aggregate-pilot-r1/collected/latent-aggregate/result.json",
+      "sha256": "d094298e34a981c0608379f2fc11adc929f9b0a052d139de2bc0a70aa8c3234a"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k7-scale-plan-tests-r1/collected/scale-plan-tests/result.json",
+      "sha256": "da32bc6da6d783de9ed0d3a3e9e8039f39964130a8bfa9aa150609fa2b66d42c"
+    },
+    {
+      "ref": "docs/v26/prereg/K7_SCALE_IMPLEMENTATION.md",
+      "sha256": "c7a62c329620ef034d8539871e6b928be8a2698c34d0e936fe82bb8644b76f01"
+    },
+    {
+      "ref": "scripts/v26/fresh_stage_worker.py",
+      "sha256": "eb926cc5fb5dba2a7c34c2394681ea38076f30393614d7b271370718230da377"
+    },
+    {
+      "ref": "scripts/v25/train_stage_worker.py",
+      "sha256": "920c9671b4a24d90969cd75a26371f00511585ab492d4d2155603f28bfc1f8e3"
+    },
+    {
+      "ref": "scripts/v28/k7_scale_plan.py",
+      "sha256": "3a9c177bc38baa8cbb461dc03a62d26225d70ff6b75de25cff1d49c682881a1b"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k1plus-owner-aggregate-r1/collected/owner-aggregate/result.json",
+      "sha256": "9e16e6b83d0e63517d3a22c070a9970db1d564eb10b3dd6dcad14cdef63bb806"
+    },
+    {
+      "ref": "outputs/v28/provenance/k1plus_scale_verdict_verified.json",
+      "sha256": "694771042e777e2de301c5a9ca306b882dbe41bb622daca64f3edd541c6aa673"
+    },
+    {
+      "ref": "docs/v29/K7_SCALE_OWNER_ROUTING.md",
+      "sha256": "450eb676ee7600d0ab8b24ae29fd101ebd07c51e5dae7ac6ece807896383de66"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-train-c-b2-p0-r1/collected/train-stage/result.json",
+      "sha256": "281f8fc052a9741c8a2f33d111666e682e2c9711d63385210e34b59c331e659c"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-train-c-b2-p0-r1/manifest.json",
+      "sha256": "c6220438566cbf928d360e1d405d6457d9bacc82d236e45f4e350a3fc0ffb173"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-train-c-b2-p1-r1/collected/train-stage/result.json",
+      "sha256": "aa458e1e1e19c84df4a700de4a6330597424354110cd2891ea44eb42006ab7ad"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-train-c-b2-p1-r1/manifest.json",
+      "sha256": "ce675e5cf3f711be3be2e018cb62511252d99a17aad06c11208ad98c3e92387f"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k7-stage-long-proxy-r2/collected/fresh-stage/result.json",
+      "sha256": "b2f20566c13d449b649831853c8923948ef6d5cadde3c4fbcea49b6f3434b8ab"
+    },
+    {
+      "ref": "outputs/v29/provenance/k7_stage_r2_verified.json",
+      "sha256": "6ebb46f6dd5d0333a653471d2abfc190932b735d02c003db5330e5f81dbf802d"
+    },
+    {
+      "ref": "scripts/v29/restore_wav_container.py",
+      "sha256": "00101ecfeff38b76787c1fea08e938c995c2724a5e6d204f1ef7e4c817ce02aa"
+    },
+    {
+      "ref": "docs/v29/K7_STAGE_REMEDY.md",
+      "sha256": "951a0a20d1134dded3261df93a347986f6aaed960a526220d83003d1016ee969"
+    }
+  ],
+  "source_hashes": {
+    "fresh_stage_worker.py": "eb926cc5fb5dba2a7c34c2394681ea38076f30393614d7b271370718230da377",
+    "train_stage_worker.py": "920c9671b4a24d90969cd75a26371f00511585ab492d4d2155603f28bfc1f8e3",
+    "k7_scale_plan.py": "3a9c177bc38baa8cbb461dc03a62d26225d70ff6b75de25cff1d49c682881a1b",
+    "restore_wav_container.py": "00101ecfeff38b76787c1fea08e938c995c2724a5e6d204f1ef7e4c817ce02aa"
+  },
+  "script_sha256": "c24f39c11e3023ea0ac081473a3607767d1326e5778377db9378c211238f73aa",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "PREPARED",
+  "failure_cause": null,
+  "timeout_s": 3600,
+  "attempt": 1,
+  "created_utc": "2026-11-18T10:08:44.143573+00:00",
+  "result_path": "fresh-stage/result.json",
+  "collect_roots": [
+    "fresh-stage",
+    "train-stage"
+  ],
+  "source_ids": [
+    "1947170",
+    "1716181",
+    "1994584",
+    "1231679",
+    "1268829",
+    "1930189",
+    "1965390",
+    "1224762",
+    "1849311",
+    "1393343",
+    "1712102",
+    "1779998",
+    "1205489",
+    "1291588",
+    "1874433",
+    "1231920"
+  ],
+  "phase": "scale_proxy",
+  "scale_part": 0,
+  "native_clean_restage": true
+}

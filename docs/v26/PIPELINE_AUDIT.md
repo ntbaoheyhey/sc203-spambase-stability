@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T10:09:52.612290+00:00 — K7b point gate mở scale
+
+K7b latent pilot đủ16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo point gate; confirmation8 PQ −0,034053485 với CI dưới0, ViSQOL +0,002725177 với CI cắt0. Không gain/WIN claim. Ba shared stage scale16 đã chuẩn bị trên tietietie; waveform chưa có pilot gate. [Verdict và evidence](../v29/K7B_PILOT_VERDICT.md).
+
 ## Cập nhật 2026-11-18T09:58:51.575470+00:00 — remedy1 đã admission, AGR42 đóng
 
 AudioSR environment-r2 CPU đã submit từ6f66ed62d3, cùng owner và RUNNING; chỉ kiểm dependency/config-class imports, chưa GPU retry hoặc quality. AGR42-C1 SHA7d954f58 đã nhập/kiểm1/3/5, đóng correction1/1 với giới hạn claim5. K2 aggregate/K3 scale/K7 waveform vẫn chạy; K7b aggregate đủ16 đã commit và nhận slot kế tiếp. [Remedy](../v29/AUDIOSR_DEPENDENCY_REMEDY.md), [review cuối](../v29/AGR42_REVIEW.md).

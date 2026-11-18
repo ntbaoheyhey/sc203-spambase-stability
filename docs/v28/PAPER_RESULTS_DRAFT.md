@@ -64,12 +64,11 @@ K3 aggregate full16 COMPLETE,30 output hashes PASS. Selection8 chọn Z646; conf
 
 All16 raw last3 và aligned chỉ mô tả; aligned ViSQOL có10/16 nguồn vì6 last3 crop dưới3s giữ NA. Không pad hoặc chấm lại. FAD pilot chỉ point, không thay CI scale.
 
-## K7: latent đủ pilot, aggregate chưa có verdict
+## K7b: point gate cho phép scale, chưa có gain xác nhận
 
-K7 khóa64 nguồn/192 variants, stage r2 khớp16 C whole-file hashes và48 X bindings. Waveform16/sáu arms và latent16/two matched arms COMPLETE/verified trên tietietie; registry100/34 rows và hai GPU identities mỗi nhánh PASS.32 scorer packages đã commit; tại08:20 UTC đã kiểm waveform p04:24 hashes,160 cells,16 whole embeddings,8 registry rows, không missing/NA. Chưa aggregate hoặc đọc contrast từ nguồn đơn để gọi verdict. Decision profile giữ chín targets/whole raw/aligned và whole CLAP; không thêm comparator hoặc đổi gates. [Profile](../v29/K7_DECISION_PROFILE.md), [receipt nguồn đầu](../../outputs/v29/provenance/k7_collections/v26-k7-score-pilot-p04-r1.json).
+K7b latent pilot đủ16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo point gate; confirmation8 PQ −0,034053485 với CI dưới0, ViSQOL +0,002725177 với CI cắt0. Không gain/WIN claim. Ba shared stage scale16 đã chuẩn bị trên tietietie; waveform chưa có pilot gate. [Verdict và evidence](../v29/K7B_PILOT_VERDICT.md).
 
-
-Cập nhật 2026-11-18T09:52:12.895026+00:00: K7 waveform 5/16 và latent 16/16 scorer đã thu/kiểm; tổng 21/32. Aggregate latent đã commit, PREPARED trên tietietie để nhận slot CPU kế tiếp; chưa pilot verdict hoặc mở scale. Không subset verdict hay natural full-song claim. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T095212Z.json).
+Target raw all16 PQ −0,033309489 [−0,060556345; −0,006868814], ViSQOL −0,010923523 [−0,032035185; +0,005274237]. Aligned cùng dấu. Đây là pilot mô tả; giữ confirmation56 cho scale và không điều chỉnh rule theo kết quả. FAD pilot chỉ point, không CI. Phạm vi proxy không natural full-song; A²SB đã có stepwise audio consensus.
 
 ## Generality: AudioSR chưa có cost verdict
 
