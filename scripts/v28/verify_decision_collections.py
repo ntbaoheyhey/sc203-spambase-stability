@@ -56,12 +56,18 @@ def verify(path, authority):
         assert runtime['source_hashes']==m['source_hashes'] and runtime['device']=='cpu' and runtime['dtype']=='float32'
         regions=['head','tail','whole']+(['last3'] if item=='k3' else [])
         wanted={(sid,a,z,g) for sid in expected for a in s['arms'] for z in [False,True] for g in regions}
-        seen=set();emb=set();dims=set()
+        seen=set();emb=set();dims=set();valid_na=[]
         for p in (root/'rows').glob('*.jsonl'):
             for line in p.read_text().splitlines():
                 v=json.loads(line);key=(v['source_id'],v['arm'],v['aligned'],v['region'])
                 assert key in wanted and key not in seen and v['support_id']==sr['support_id'];seen.add(key)
-                assert all(v.get(k) is not None for k in ['pq','visqol','mel_ssim','kl','stereo_abs_error'])
+                assert all(v.get(k) is not None for k in ['pq','mel_ssim','kl','stereo_abs_error'])
+                if v.get('visqol') is None:
+                    assert item=='k3' and v['region']=='last3'
+                    assert 0 < v['support']['frames'] < 3*44100
+                    assert v['metric_status']['visqol']=='NA_below_3s'
+                    valid_na.append(dict(source_id=v['source_id'],arm=v['arm'],aligned=v['aligned'],
+                        region=v['region'],metric='visqol',frames=v['support']['frames'],reason='NA_below_3s'))
         assert seen==wanted
         for p in (root/'embeddings').glob('*.jsonl'):
             for line in p.read_text().splitlines():
@@ -78,7 +84,8 @@ def verify(path, authority):
             params=json.loads(row['other_params_json'])
             assert row['account']==m['account'] and row['code_commit']==m['code_commit'] and row['split']=='train'
             assert params['cohort_sha256']==sha(cohort_path) and params['evaluator_binding']==runtime['binding']
-        reports.append(dict(support=sr['support_id'],cells=len(seen),whole_embeddings=len(emb),dimensions=sorted(dims)))
+        reports.append(dict(support=sr['support_id'],cells=len(seen),whole_embeddings=len(emb),
+            dimensions=sorted(dims),contract_valid_na=valid_na))
     found={}
     for pin in read('outputs/v25/RUN_REGISTRY.index.json')['files']:
         with Path(pin['path']).open() as f:matches=[r for r in csv.DictReader(f) if r['job']==folder.name]

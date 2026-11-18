@@ -21,6 +21,8 @@ def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('separator', choices=['htdemucs','scnet_small','melband_kj'])
+    parser.add_argument('--attempt', type=int, choices=[1,2,3], default=1)
+    parser.add_argument('--refresh-prepared', action='store_true')
     args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     assert shutil.disk_usage('.').free>=50_000_000_000
@@ -73,7 +75,13 @@ def main():
         Path('docs/v29/TEST_SUBSET_RULING.md'),Path('docs/v29/TRAIN_IMPLEMENTATION.md'),
         Path('outputs/v28/provenance/demucs_weights_permission.json'),*local_sources.values()]
     for p in inputs:assert subprocess.check_output(['git','show','HEAD:'+str(p)])==p.read_bytes(),str(p)
-    owner='lquangnhtt'; job='v29-train-'+args.separator.replace('_','-')+'-r1'; ref=owner+'/sc203-'+job
+    owner='lquangnhtt'; stem='v29-train-'+args.separator.replace('_','-')
+    job=stem+f'-r{args.attempt}'; ref=owner+'/sc203-'+job
+    if args.attempt>1:
+        prior=Path('outputs/v25/jobs')/(stem+f'-r{args.attempt-1}')/'manifest.json'
+        previous=json.loads(prior.read_text())
+        assert previous['status']=='ERROR' and previous['end_utc'], 'Collect failed attempt before remedy'
+        assert not (prior.parent/'collected/v29-train-screen/result.json').exists(), 'Do not rerun completed evidence'
     commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     spec=dict(job=job,kernel_ref=ref,account=owner,code_commit=commit,separator=args.separator,
         source_ids=cohort['source_ids'],cohort_sha256=sha(cp),stage_sha256=sha(sp),
@@ -90,7 +98,14 @@ def main():
         '    sys.path.insert(0,str(Path.cwd()))\n'
         '    from train_screen_worker import main\n    main(b["spec"])\n')
     ast.parse(code)
-    folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=False);(folder/'run.py').write_text(code)
+    folder=Path('outputs/v25/jobs')/job
+    if args.refresh_prepared:
+        old=json.loads((folder/'manifest.json').read_text())
+        assert old['status']=='PREPARED' and not old['start_utc'] and not old.get('submission_commit')
+        assert old['kernel_ref']==ref
+    else:
+        folder.mkdir(exist_ok=False)
+    (folder/'run.py').write_text(code)
     metadata=dict(id=ref,title='SC203 '+job,code_file='run.py',language='python',kernel_type='script',
         is_private=True,enable_gpu=True,enable_internet=False,dataset_sources=[analysis['ref']],
         kernel_sources=[sm['kernel_ref'],rm['kernel_ref'],t6m['kernel_ref']])
@@ -99,7 +114,7 @@ def main():
         inputs=[dict(ref=str(p),sha256=sha(p)) for p in inputs],source_hashes=spec['source_hashes'],
         script_sha256=sha(folder/'run.py'),outputs=[],start_utc=None,end_utc=None,
         gpu_hours=0,cpu_hours=0,status='PREPARED',failure_cause=None,timeout_s=7200,
-        attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),
+        attempt=args.attempt,created_utc=datetime.now(timezone.utc).isoformat(),
         result_path='v29-train-screen/result.json',collect_roots=['v29-train-screen','runtime-lock.json'],
         source_ids=cohort['source_ids'],phase='train_selection',new_test_compute=False,
         v29_authority=str(prereg),scientific_split='train',separator=args.separator)

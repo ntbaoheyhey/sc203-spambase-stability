@@ -119,3 +119,11 @@ Thêm guard v29 ở entry submit: chỉ train_selection, new_test_compute=false,
 ## 2026-11-18T05:30:03.423385+00:00 — assets TRAIN đã thu, khóa adapter trước separator
 
 Stage v29 COMPLETE, bốn output metadata hashes PASS và đủ TRAIN24. Đã lưu digest SCNet quan sát, không phải author checksum, tại `outputs/v29/provenance/separator_assets_observed.json`; commit receipt trước load checkpoint. `docs/v29/TRAIN_IMPLEMENTATION.md` khóa math flags, adapter chunking và phép đo screen theo prereg, chưa xem separator outcome. Các thresholds giữ nguyên. Runtime model dùng bootstrap cũ; pYIN/flatness 0.10.2 tương lai phải tách môi trường để không đổi evaluator chính. HTDemucs weights chỉ scientific use theo issue327, sửa mô tả licence chưa chính xác trong learning.
+
+## 2026-11-18T05:32:23.843161+00:00 — sửa guard collection K3 theo contract NA đã có
+
+Verifier collection mới gặp assertion ở p0-r2 full: 10 hàng aligned last3 có ViSQOL=None, status `NA_below_3s`, ví dụ support 132294 samples sau alignment. Mã scorer đã pin chỉ chạy ViSQOL khi frames≥132300. Đây là missingness hợp lệ theo contract, không phải hỏng output hoặc phép chấm cần chạy lại. Sửa verifier metadata hiện hữu để chỉ chấp nhận ViSQOL NA ở K3 last3 khi 0<frames<132300 và reason đúng; ghi các hàng NA vào receipt. Mọi metric khác, raw full last3 đủ 3 s, IDs/support/hash/evaluator guards giữ nguyên. Không sửa score, không pad, không chạy comparator/parity hoặc recompute common. Aggregate vẫn phải áp dụng gate prereg và báo missingness; collection PASS không là verdict khoa học. Quyết định này lập trước đọc outcome aggregate K3.
+
+## 2026-11-18T05:36:08.628704+00:00 — HTDemucs r1 lỗi serialization metadata, remedy r2
+
+Đã thu ERROR và giữ log/hash: `outputs/v29/provenance/train_htdemucs_r1_remedy.json`. Model load qua; `segment` là Fraction nên JSON environment lỗi trước vòng waveform, chưa có source/screen outcome. Sửa duy nhất cách ghi segment: exact rational string cộng seconds float, không đổi tham số inference. Giữ ref r1 và tạo r2 sau commit; bounded attempt 2/3. Mel r1 còn PREPARED được refresh binding của adapter, không hủy/resubmit job đã chạy. SCNet r1 giữ nguyên đang chạy.

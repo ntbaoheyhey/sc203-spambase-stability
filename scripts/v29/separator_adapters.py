@@ -68,7 +68,8 @@ class Separator:
                 torch.load = original_load
             assert self.model.samplerate == SR and self.model.audio_channels == 2
             self.settings.update(demucs='4.0.1', normalization='mono_mean_std',
-                overlap=.25, split=True, segment=[m.segment for m in self.model.models],
+                overlap=.25, split=True, segment=[str(m.segment) for m in self.model.models],
+                segment_seconds=[float(m.segment) for m in self.model.models],
                 accompaniment='sum_native_nonvocal', sources=self.model.sources)
         elif name == 'scnet_small':
             from scnet.SCNet import SCNet
