@@ -54,3 +54,5 @@ Kiểm code ghim `paired_score_worker.py` và `metric_runtime.py`: **PQ là no-r
 
 
 Bổ sung đã đọc [uv0.9.13 Python guide](https://github.com/astral-sh/uv/blob/0.9.13/docs/guides/install-python.md): uv dùng python-build-standalone, hỗ trợ explicit versions. Metadata chính thức cùng tag ghim CPython3.10.19/build20251120 và checksum; wheel uv/PyTorch lấy metadata PyPI/chỉ mục PyTorch. Đây là lựa chọn runtime trước outcome, không measurement AudioSR. Static import path còn tạo RobertaTokenizer ở global scope trong clap/training/data.py; probe phải pin tokenizer/config và đặt offline, không mặc nhiên xem import là không có download. AGR41 sample3/4/5 chưa kiểm được; correction1/1, không nhận khuyến nghị đổi precision/steps/backend.
+
+AGR41 correction1/1 đã đóng: UNKNOWN resource không là bằng chứng không tồn tại measurement toàn cục. Kiểm độc lập requirements.txt tại revision ghim dùng torch2.0.1, setup.py dùng torch>=1.13.0; claim torch>=2.6 của A bị loại. Package CPU dùng list setup.py và constraints đã commit, không tự đổi dependency hoặc scientific settings theo file A.

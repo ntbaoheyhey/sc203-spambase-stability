@@ -217,3 +217,6 @@ Câu hỏi duy nhất: nguồn gốc nào báo chi phí/bộ nhớ hoặc lỗi 
 ## AGR41-C1 (P2) — 2026-11-18T07:59:34.291552+00:00, vòng sửa duy nhất1/1
 
 Câu hỏi duy nhất: có nguồn gốc đọc được nào báo runtime/VRAM/dependency của AudioSR-basic ở settings cụ thể? Output `AGR41_AUDIOSR_RESOURCE_EVIDENCE_CORRECTED.md`, tối đa6 claims. Đọc docs/v29/AGR41_REVIEW.md: #45 thực là Gradio app, #112/#98 trả404, Optimization-Report không URL. Mỗi claim cần canonical URL, ngày/revision, phần thực mở và hardware/precision/length/steps; số không có nguồn ghi UNKNOWN. Không suy weight size là peak VRAM, không đề xuất FP16/BF16/SDPA/Sage/compile hoặc đổi50steps/15s theo outcome. Dependency đọc setup.py ở commitd312fbab9f0e94087d9f2802d03cf184353cc805; không tự gán tài liệu Sec3.2. Không code/compute/weights/audio, không mở model khác hoặc ghi repo; chỉ thư mục A. Đây là correction cuối, không có vòng2.
+
+
+2026-11-18T08:17:18.174868+00:00: AGR41-C1 đã nhập SHA, kiểm sample2/5/6 và extra dependency claim1. Đóng1/1; resource giữ UNKNOWN, loại torch>=2.6, zero resource claims adopted. Không yêu cầu correction2; xem docs/v29/AGR41_REVIEW.md.
