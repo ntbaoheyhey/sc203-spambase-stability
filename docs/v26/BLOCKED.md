@@ -1,3 +1,7 @@
+## Hiệu lực 2026-11-18T17:27:56.967347+00:00 — K7a aggregate đã admission
+
+Waveform đủ64 score receipts và bốn bundle COMPLETE/verified. Aggregate cùng owner RUNNING từ commit10ed7761c9; không còn blocker hạ tầng cho route này, chưa có verdict scale. Giữ K7b NULL, K3 primary NULL/common INCOMPLETE và các scientific gates đóng. [Launch](../../outputs/v29/provenance/k7a_owner_aggregate_launch_verified.json). R2 năm trang đã cập nhật, sơ đồ coverage chỉ render geometry có sẵn; đánh giá readiness trước K7a chưa là kết luận cuối. [Assessment](../v29/PAPER_READINESS.md).
+
 ## Hiệu lực 2026-11-18T15:55:54.284069+00:00 — K7b hoàn tất, K7a tiếp scale
 
 K7b aggregate-r2 COMPLETE và NULL đã kiểm độc lập; blocker route same-owner đã giải quyết. Giữ r1 SUBMISSION_ABSENT_READBACK và các bundle-r1 ERROR lịch sử, không retry hoặc đổi scientific gate. K7a 28/48 scale scorer verified; tiếp dispatcher duy nhất tới đủ cohort rồi bundle/aggregate. Không còn compute K7b cần chạy. [Verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T155432Z.json).

@@ -1,0 +1,31 @@
+# Mức sẵn sàng của hồ sơ SC203 — đánh giá trước verdict K7a
+
+Đánh giá hiện tại của Codex: **NOT_READY_FOR_TARGET_SUBMISSION**. Bằng chứng đã đủ để viết một bài audit pipeline có đối chứng và kết quả âm, nhưng chưa đủ để khẳng định hồ sơ đáp ứng mức đóng góp A*/A hoặc Q1/Q2. Đây là nhận định khoa học, không dự báo acceptance hay tiêu chí chính thức mới. K7a aggregate đang chạy; phần kết luận sau đủ K phải cập nhật từ receipt, không từ pilot hoặc score lẻ. [Chỉ mục evidence](PAPER_EVIDENCE_INDEX.md), [quyết định paper](../v28/PAPER_DECISION.md).
+
+## Câu chuyện được bằng chứng hỗ trợ
+
+Framing phù hợp là **audit các chính sách suy luận trong một pipeline phục hồi âm nhạc đã ghim**. K1+ cho can thiệp có paired metric/runtime evidence; K2/K5 cho thấy những thay đổi nhỏ có trade-off; K3 và K7b phân biệt cải thiện một endpoint phụ với đạt quy tắc quyết định. V0 và localisation là các kết quả phương pháp âm, không là thành phần đã chứng minh có lợi của một phương pháp K+V.
+
+Điểm mới có thể biện luận nằm ở việc cô lập chunk dư và đo hệ quả dưới các controls/supports được công bố rõ. Clock geometry đã có upstream PR5; stepwise audio consensus đã có A²SB; chính SonicMaster đã thảo luận latent artifacts và segment consistency. Không nhận các ý tưởng/vấn đề đó là mới. [Mở đầu](PAPER_INTRO_DRAFT.md), [methods](PAPER_METHODS_DRAFT.md), [kết quả](../v28/PAPER_RESULTS_DRAFT.md).
+
+## Những khoảng trống thực chất
+
+| Khía cạnh | Bằng chứng hiện có | Điều chưa thể kết luận |
+|---|---|---|
+| Khả năng tổng quát | Các K ghép cặp trong SonicMaster; AudioSR tới cost probe, quality park | Chưa có replication quality ở model thứ hai hoặc nhạc dài liên tục tự nhiên. Không coi số model là yêu cầu chính thức cố định của venue. |
+| Dữ liệu xác nhận | Cohort TRAIN khóa trước metric, K1+ đủ 64; các K có selection dùng confirmation 56 | Không là đánh giá official test hay bảo đảm model-unseen. Confirmation 56 còn gồm pilot confirmation 8 đã mở scale. |
+| Ý nghĩa metric | Đủ effect/CI và NI theo contract, giữ các trade-off | Chưa có validation đúng miền cho các gain nhỏ/target ngắn hoặc robotic. Không có human listening; giới hạn này phải giữ trong claim. |
+| Attribution vocal | Screen TRAIN đủ và có verdict thiếu separator | Không có test localisation contrasts hoặc bằng chứng quy lỗi VAE/transformer. Tăng chất lượng mix của V0 không thay gate vocal. |
+| Cơ chế và runtime | Chính sách dừng có geometry/code rõ; runtime là đường chạy thực | K1+ không tách riêng padding khỏi mọi hệ quả policy; K7a runtime chứa chênh chunk I/O. Không dùng delta này làm chi phí conditioning riêng. |
+| Suy luận thống kê | Paired source-bootstrap 10.000 draws với seed/gate khóa; raw quyết định | CI pointwise chưa hiệu chuẩn conditional/family-wise coverage. NULL không là equivalence; NI không là superiority. |
+| Hồ sơ bài viết | Draft intro/methods/results, R2, figures và bibliography cốt lõi | Chưa có manuscript venue hoàn chỉnh, bibliography đầy đủ và claim-to-evidence review cuối sau K7a. Hash checks không tự bảo đảm giá trị khoa học. |
+
+K3 pooled common vẫn INCOMPLETE là giới hạn của diagnostic; primary raw NULL đã có authority riêng. AudioSR reserved-memory fail không là OOM hoặc quality fail. Các giới hạn này không được sửa bằng cách đổi cohort, endpoint, estimator, gate, model hoặc chọn số sau outcome.
+
+## Venue và quyết định hành động
+
+[TISMIR guidelines](https://transactions.ismir.net/about/submissions) đặt yêu cầu đóng góp đáng kể và thực nghiệm mạnh; quy cách/ranking không chứng minh hồ sơ đã đủ. [Venue evidence](../v28/VENUE_EVIDENCE.md) giữ category/year và ngày kiểm riêng, không coi Q1 là nhãn chung cho mọi ngành hoặc thay A*/A bằng Q1/Q2. TISMIR có scope liên quan, nhưng chưa chọn venue hoặc hứa mức nhận bài.
+
+Việc được phép trong vòng hiện tại là hoàn tất aggregate K7a đúng protocol, kiểm receipt, đồng bộ bản thảo/figure/R2 và hoàn thiện đánh giá này. Các nghiên cứu để giải quyết generality, attribution hoặc calibration là công việc khoa học mới cần thiết kế độc lập; không tự mở bằng việc viết danh sách khoảng trống. Không rerun K3, đổi AudioSR settings, tìm thêm separator, mở V0/V1 hoặc chạm test. F8 còn trống.
+
+Nếu chỉ dùng evidence hiện có, bản thảo phải giữ câu hỏi hẹp về hành vi implementation và giới hạn phép đo. Giữ kết quả âm cạnh gain và nói rõ miền áp dụng là giá trị của audit; thêm chữ “WIN” hoặc hoàn tất mọi job không tự nâng mức đóng góp. AGR43-C1/AGR46 là nguồn bổ trợ đang được yêu cầu, chưa có delivery được nhận; không phụ thuộc SELF_CHECK của A để quyết định claim.

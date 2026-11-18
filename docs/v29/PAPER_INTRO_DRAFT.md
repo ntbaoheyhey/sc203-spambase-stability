@@ -20,6 +20,8 @@ Theo câu hỏi của mentor về vocal, nghiên cứu còn kiểm điều kiệ
 
 Upstream SonicMaster PR5 đã nêu shortfall và đề xuất clock geometry trước SC203. Đóng góp dự kiến của SC203 là cô lập chính sách chunk dư và đo tác động ghép cặp trong implementation đã thử; không nhận phát hiện hình học đó là mới. [Đối chiếu revision đã ghim](../v27/UPSTREAM_PRIOR_ART.md).
 
+Paper SonicMaster cũng đã đặt vấn đề latent artifacts và độ nhất quán khi nối đoạn. SC203 không nhận phát hiện vấn đề này là mới hoặc dùng nhận định của tác giả thay bằng chứng attribution; [đối chiếu phạm vi với v5](LEARNING_v29.md).
+
 [A²SB v2, §3.6](https://arxiv.org/html/2501.11311v2) đã dùng các cửa sổ chồng lấn và gộp output trong từng bước sampling. K7b là một adaptation với matched controls trên latent SonicMaster, không là phát minh consensus cho audio. NULL của K7b cũng không phải replication phủ định A²SB: representation và thuật toán khác nhau. [Đối chiếu mã và phạm vi](../v26/learn/K7_PRIOR_ART_UPDATE.md).
 
 Các kết luận hiện tại giới hạn ở metric dự đoán và runtime của setup đã kiểm. K7 sử dụng proxy ghép variants, không nhạc liên tục tự nhiên. Generality AudioSR chỉ tới cost probe và chưa đo quality; không có listening hoặc detector robotic đã validate. Framing thích hợp để tiếp tục bản thảo là audit pipeline có controls và kết quả âm. Mức sẵn sàng cho A*/A hoặc Q1/Q2 phải được đánh giá từ độ rộng đóng góp và giới hạn này, không suy từ một nhãn WIN. [Quyết định paper](../v28/PAPER_DECISION.md).

@@ -1,0 +1,30 @@
+# Chỉ mục evidence cho bản thảo SC203
+
+Đường đọc ngắn: [mở đầu](PAPER_INTRO_DRAFT.md) → [phương pháp](PAPER_METHODS_DRAFT.md) → [kết quả](../v28/PAPER_RESULTS_DRAFT.md) → [quyết định paper](../v28/PAPER_DECISION.md). [R2](../v26/BAO_CAO_MENTOR_R2.md) là báo cáo mentor; [PDF](../v26/BAO_CAO_MENTOR_R2.pdf) giữ cùng nội dung. Đây là tài liệu nội bộ của draft PR #4, chưa là bản nộp venue hoặc công bố artifact.
+
+## Kết luận và authority
+
+| Câu hỏi | Kết quả và phạm vi | Report | Receipt/result authority |
+|---|---|---|---|
+| K1+: bỏ chunk dư | WIN trên TRAIN 64; tail primary, whole NI và runtime. Không natural-song/general model claim. | [K1+](../v28/K1PLUS_SCALE_VERDICT.md) | [Receipt](../../outputs/v28/provenance/k1plus_scale_verdict_verified.json) |
+| K2: peak scaling | WIN confirmation 56; gain metric nhỏ, runtime tăng. | [K2](K2_SCALE_VERDICT.md) | [Receipt](../../outputs/v29/provenance/k2_scale_verdict_verified.json) |
+| K3: decode support | Raw NULL; aligned INCONCLUSIVE. Pooled common vẫn INCOMPLETE, p0 bất biến. | [K3](K3_SCALE_VERDICT.md) | [Receipt primary](../../outputs/v29/provenance/k3_scale_verdict_verified.json) |
+| K5: lưới Euler | WIN confirmation 56; gain nhỏ, FAD xấu đi trong NI, runtime tăng. | [K5](../v28/K5_SCALE_VERDICT.md) | [Receipt](../../outputs/v28/provenance/k5_scale_verdict_verified.json) |
+| K7a: carry OFF | Đủ score 64 và bundle 4; aggregate N10−L10 đang chạy, chưa verdict. | [Pilot](K7A_PILOT_VERDICT.md), [STATE](../v26/STATE.md) | [Launch](../../outputs/v29/provenance/k7a_owner_aggregate_launch_verified.json) |
+| K7b: latent consensus | NULL confirmation 56; hai primary CIs âm; không là equivalence hay benchmark phủ định A²SB. | [K7b](K7B_SCALE_VERDICT.md) | [Receipt](../../outputs/v29/provenance/k7b_scale_verdict_verified.json) |
+| K6: oracle conditioning | KILL tuyến đã thử; không mở input/self-reference. | [K6](../v28/K6_PILOT_VERDICT.md) | [Decision](../../outputs/v25/jobs/v26-k6-aggregate-oracle-pilot-r1/collected/pilot-aggregate/pilot-decision.json) |
+| K4 và long proxy | Exploratory INCONCLUSIVE; proxy không là nhạc liên tục thật. | [K4](../v27/K4_POSITION_REPORT.md), [long proxy](../v28/K1PLUS_LONG_PROXY_REPORT.md) | Các report dẫn hash/result gốc riêng; không gộp vào scale |
+| V0: split-before-codec | KILL theo degraded pseudo-vocal point gate; CI PQ cắt 0, không suy harm được xác nhận. | [V0](../v28/V_TRACK.md) | [Decision](../../outputs/v25/jobs/v28-v0-aggregate-diagnostic-r1/collected/v0-aggregate/decision.json) |
+| v29: định vị lỗi | TRAIN_SELECTION_INSUFFICIENT; test 60 chưa thực thi; không attribution VAE/transformer. | [Localisation](LOCALISATION_REPORT.md) | [Receipt](../../outputs/v29/provenance/train_selection_verified.json) |
+| AudioSR: generality | NOT_CHEAP_AT_LOCKED_SETTINGS; reserved-memory gate fail, không OOM, quality chưa đo. | [Cost probe](AUDIOSR_COST_VERDICT.md) | Report dẫn result/checkpoint/receipt đã kiểm; không là replication quality |
+
+## Hình, methods và giới hạn
+
+- [Hình scale](K_SCALE_FIGURE.md) chỉ render mean/CI từ receipts hoàn tất; mỗi K có cohort và vùng primary riêng, không gộp effect. [Sơ đồ coverage](CHUNK_COVERAGE_FIGURE.md) chỉ vẽ geometry có sẵn, tách input coverage khỏi output support.
+- [Chronology K7](../../outputs/v29/provenance/k7_protocol_chronology_verified.json) kiểm các byte và thời điểm commit/submission; không nhận đây là registry prereg độc lập.
+- [Numerical ruling](../../outputs/v28/provenance/decision_parity_v28b_ruling.json) giữ atol scalar/embedding và exact identity, cùng exact FAIL lịch sử. [Ghi chú](../v28/NUMERICAL_REPRODUCIBILITY.md) không mở comparator hoặc suy bound toàn cohort từ một fixture.
+- [Runtime K7a](../../outputs/v29/provenance/k7a_runtime_scope_reading.json) có bất đối xứng chunk I/O và carry encoding được giữ; không suy isolated conditioning cost hoặc điều chỉnh số sau outcome.
+- [Learning](LEARNING_v29.md) ghi miền hiệu lực metric, CI pointwise và giới hạn selection/continuation. NULL không là equivalence; NI không là No Improvement. Không có listening hoặc validated robotic detector.
+- [Bibliography cốt lõi](PAPER_REFERENCES.md) ghi đúng phạm vi đọc; [upstream PR5](../v27/UPSTREAM_PRIOR_ART.md) và [A²SB](../v26/learn/K7_PRIOR_ART_UPDATE.md) được credit riêng. Claims chưa kiểm của A không đi vào paper.
+
+Các kết quả K nằm trên official TRAIN; “fresh” chỉ nói về lịch sử tuyển chọn SC203. Test 60 giữ đóng theo TRAIN gate, phần test còn lại chưa có F8. Không dùng bảng này để phát lệnh chạy lại, mở arm/model/cohort mới, đổi gate hoặc công bố dữ liệu. Manifest/result lịch sử và các lỗi hạ tầng vẫn bất biến.

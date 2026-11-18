@@ -1,3 +1,11 @@
+## 2026-11-18T17:27:56.967347+00:00 — waveform aggregate và hồ sơ paper
+Đã kiểm: score64 và bundle4 đủ; aggregate K7a RUNNING cùng owner từ commit10ed7761c9 đã push/kiểm GitHub.
+R2/PDF giữ năm trang A4, cập nhật đủ score và runtime caveat, kiểm trực quan các trang đổi.
+Sơ đồ K1+ tách input coverage/output support từ metadata64; không tạo metric hoặc numerical fixture.
+Chỉ mục evidence nối từng kết luận tới authority; readiness hiện chưa đủ target, còn verdict K7a để hoàn thiện.
+AGR43-C1/AGR46 chưa giao, giữ request hiện có; automation15 phút không đổi.
+[Launch](../../outputs/v29/provenance/k7a_owner_aggregate_launch_verified.json), [R2 review](../../outputs/v29/provenance/r2_k7a_aggregate_running_verified.json), [index](../v29/PAPER_EVIDENCE_INDEX.md).
+
 ## 2026-11-18T16:15:43.115158+00:00 — phương pháp, diễn giải và K7a scale
 Đã kiểm: K7b NULL đã push tại 5a03a428d1, GitHub xác minh; PR4 đọc lại đúng body, vẫn draft.
 K7a 35/48 scorer scale verified; đủ cohort mới bundle/aggregate, không partial verdict.

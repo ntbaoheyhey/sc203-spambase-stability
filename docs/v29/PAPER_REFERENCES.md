@@ -16,3 +16,5 @@
 | leroux2018sdr | [SDR — half-baked or well done?, arXiv1811.02508v1](https://arxiv.org/abs/1811.02508v1), Le Roux, Wisdom, Erdogan và Hershey | §2–4 đã đọc trong Learning L11; phân biệt định nghĩa metric và mục tiêu đo. Không dùng để gọi SI-SDR là detector robotic hoặc true-stem ground truth. |
 
 Metadata citation và phạm vi đọc nội dung là hai loại evidence. Bản thảo tiếp tục dẫn trực tiếp prereg/result/receipt cho mọi số SC203. Danh sách này không nâng claim chưa kiểm từ Antigravity thành fact, không đổi đánh giá venue và không công bố artifact. Các nguồn về selection/continuation, separation và venue vẫn được dẫn tại phần tương ứng trong bản nháp; không gọi bộ cốt lõi này là danh mục hoàn tất.
+
+Cập nhật phạm vi đọc SonicMaster v5: đã mở thêm §3.2, §4, §5.1, §A.9 và §A.10 để đối chiếu conditioning, evaluation và giới hạn được tác giả nêu. Không nhận đây là tái lập các bảng của paper hoặc đã đọc toàn bài. [Receipt](../../outputs/v29/provenance/sonicmaster_scope_reading.json).

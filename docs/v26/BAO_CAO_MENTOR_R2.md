@@ -1,7 +1,7 @@
 ---
 title: "SonicMaster — kiểm toán và sửa pipeline suy luận"
 subtitle: "K1+ WIN · K2/K5 gain nhỏ · K3/K7b NULL · v29 thiếu separator"
-date: "18/11/2026 · giờ Việt Nam"
+date: "19/11/2026 · giờ Việt Nam"
 lang: vi
 fontsize: 11pt
 papersize: a4
@@ -42,7 +42,7 @@ Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s.
 | SkipChunk quy mô lớn | Hiệu ứng đuôi có lặp lại trên nguồn mới? | WIN trên64, cả hai tail metrics và năm whole NI gates PASS; runtime giảm. Proxy vẫn không chứng minh full-song tự nhiên |
 | Pooled reference | Oracle có headroom, self-ref có thu hồi được phần nào? | Oracle KILL trên confirm 8 ở cả guidance; không mở input/self-ref; aggregate đã thu/hash PASS |
 | Clamp và decode length | Over-range/carry và shortfall 2040 samples có ảnh hưởng đo được? | K2 peak WIN nhỏ trên confirmation56; K3 Z646 NULL trên confirmation 56; common pooled INCOMPLETE |
-| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 R10 WIN nhỏ trên confirm 56; FAD tăng trong NI, runtime tăng. K7b scale NULL: cả hai primary CIs âm. K7a chọn N10, scale còn chấm, chưa verdict |
+| Lưới bước Euler/stitching | Phân bố 10 NFE hoặc xử lý overlap có cải thiện được không? | K5 R10 WIN nhỏ trên confirm 56; FAD tăng trong NI, runtime tăng. K7b scale NULL: cả hai primary CIs âm. K7a đủ 64 scores; aggregate đang chạy, chưa verdict |
 
 K6 confirm 8, oracle_g1−zero_g1 raw whole: ΔViSQOL +0,004671 [−0,001977; +0,012879], ΔPQ −0,003978 [−0,012743; +0,002190]. Oracle_g2 cũng dưới ngưỡng headroom; **KILL**, không chạy input/self-ref. Runtime oracle_g1 tăng +0,5930 s/source [+0,5568; +0,6243]. Clean first10s encoded riêng là điều kiện tham chiếu cụ thể đã thử, chưa chứng minh là upper bound của mọi reference conditioning. [Verdict K6](../v28/K6_PILOT_VERDICT.md).
 
@@ -100,7 +100,9 @@ Controls cho thấy codec trên clean làm giảm reconstruction/proxy và nativ
 
 # Phụ lục B. Phần còn thiếu trước kết luận nghiên cứu
 
-K1+/K2/K5/K3/K7b primary scale đã kiểm. K3 raw NULL, aligned INCONCLUSIVE và pooled common INCOMPLETE giữ riêng. K7b raw/aligned NULL, aggregate-r2 COMPLETE cùng owner, 27 output hashes/25 result pins đã kiểm. K7a 28/48 scale scorer verified tại 2026-11-18T15:54 UTC; đủ pilot 16 và inference 64, chưa verdict waveform. N10−L10 giữ carry-encode overhead và confirmation 56 loại selection 8. [K7b](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T155432Z.json).
+K1+/K2/K5/K3/K7b primary scale đã kiểm. K3 raw NULL, aligned INCONCLUSIVE và pooled common INCOMPLETE giữ riêng. K7b raw/aligned NULL, aggregate-r2 COMPLETE cùng owner. K7a đủ 64 score receipts và bốn bundle verified; aggregate N10−L10 RUNNING lúc 17:16 UTC, 18/11, từ commit 10ed7761c9. Confirmation 56 loại selection 8; chưa verdict waveform. [K7b](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T171648Z.json).
+
+Runtime K7a gồm chênh I/O: L10 ghi decoded chunks trong wall_s, N10 không ghi; cả hai giữ carry encoding. Delta của đường chạy không tách riêng chi phí conditioning. Không trừ I/O hoặc chạy lại inference. [Source đủ cohort](../../outputs/v29/provenance/k7a_runtime_scope_reading.json). [Sơ đồ K1+](../v29/CHUNK_COVERAGE_FIGURE.md) tách input coverage khỏi decoded support; clock geometry vẫn ghi credit upstream.
 
 K5 scale WIN nhỏ đã báo superiority/NI, FAD trade-off và runtime. AudioSR cost-r2 COMPLETE, **NOT_CHEAP_AT_LOCKED_SETTINGS**: chunk đầu mất 71,010 s, qua ngưỡng 180 s; peak reserved 14,264 GiB vượt ngưỡng 14 GiB. Output đủ mẫu, checkpoint đầy đủ, không OOM; chưa gọi metric hoặc chấm chất lượng. Đã kiểm sáu output hashes và một registry row. Park quality theo prereg, không hạ precision/steps hoặc nới gate; chưa có generality outcome. [Verdict và evidence](../v29/AUDIOSR_COST_VERDICT.md). AGR42 correction1/1 đã nhập/kiểm và đóng; chỉ giữ gain sensitivity/global-scale distinction, không đổi preprocessing/gate.
 
