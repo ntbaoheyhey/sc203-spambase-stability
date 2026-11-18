@@ -2,6 +2,8 @@
 
 Bản nội bộ ngày 18/11/2026, sau scale K1+/K2/K3/K5/K7b và selection v29; K7a chưa có verdict scale. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed 20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test 60 đã khóa, mọi lựa chọn trên TRAIN; selection v29 không đủ hai separator nên không mở test.
 
+[Bản nháp phương pháp](../v29/PAPER_METHODS_DRAFT.md) mô tả đối chứng, selection/confirmation, supports và phạm vi CI từ các protocol đã khóa.
+
 ## Đơn vị bằng chứng và miền áp dụng
 
 Nguồn được gọi là fresh khi chưa thuộc các lượt SC203 đã loại trừ trước lúc khóa cohort; đó vẫn là official TRAIN. Không diễn giải fresh là dữ liệu SonicMaster chắc chắn chưa gặp khi huấn luyện. K4 dùng archived TRAIN và được ghi riêng là khám phá. K7 dùng proxy ghép degraded variants của cùng excerpt; nhiều cửa sổ của một nguồn không phải các nguồn độc lập. Các phép xác nhận báo theo nguồn và can thiệp đã pin, không là đánh giá official test hoặc bài nhạc liên tục tự nhiên.
@@ -107,3 +109,14 @@ NI là non-inferiority: loại trừ mức suy giảm vượt biên đã khóa t
 ## Miền độ dài của các target ngắn
 
 K3 last3 và K7 blend windows dùng 3 s theo contract đã khóa. Ngưỡng này là điều kiện thực thi, chưa là validation cảm nhận: [ViSQOL](https://github.com/google/visqol/blob/master/README.md#guidelines) khuyến nghị khoảng 8–10 s, còn [Audiobox v1](https://arxiv.org/html/2502.05139v1) §2.3/4.3 chủ yếu mô tả clip 10–30 s. Giữ verdict theo prereg và n/NA thực tế; không suy lợi ích cảm nhận từ một CI hoặc nới gate sau outcome. [Đối chiếu code và nguồn](../v29/LEARNING_v29.md).
+
+
+## Diễn giải kết quả âm và phạm vi cơ chế
+
+K1+ cô lập một quyết định của vòng lặp trên implementation ghim: xử lý thêm chunk khi đã phủ đủ tín hiệu có thể đổi phần đuôi và chi phí. Đây là bằng chứng can thiệp trong setup đã thử; không tự chứng minh cùng chính sách dừng sẽ đem lại gain cho mọi model hoặc bài nhạc dài. Clock geometry đã có upstream PR5, nên đóng góp dự kiến là phép cô lập và đo ghép cặp, không nhận phát hiện shortfall là mới. [Đối chiếu mã upstream](../v27/UPSTREAM_PRIOR_ART.md).
+
+K3 phân biệt hoàn thiện chiều dài decode với cải thiện endpoint đã chọn. Việc whole FAD giảm không thay được primary full/last3 chưa đạt WIN; aligned thiếu support cũng không thành bằng chứng không có effect. K7b giữ cùng lưới và initialization nhưng không xác nhận gain của fusion latent trong proxy này. Kết quả đó không kiểm trực tiếp A²SB, vốn khác representation và thuật toán; cũng không cho phép gán cơ chế gây giảm metric nếu chưa có thí nghiệm nhận dạng cơ chế. [K3](../v29/K3_SCALE_VERDICT.md), [K7b](../v29/K7B_SCALE_VERDICT.md), [prior art audio consensus](../v26/learn/K7_PRIOR_ART_UPDATE.md). K7a được giữ như giả thuyết riêng cho tới verdict đầy đủ.
+
+K6 KILL loại tuyến clean-first10s reference dưới headroom gate đã khóa; đây không phải upper bound đã chứng minh cho mọi reference conditioning. V0 KILL loại split-residual trong separator/codec/scope đã thử; sự tăng metric ở mix không thay gate degraded pseudo-vocal. Localisation v29 thiếu hai separator qua TRAIN nên chưa có phép đo để quy lỗi cho VAE hoặc transformer. Ba kết quả trả lời ba câu hỏi khác nhau, không gộp thành kết luận rằng vocal separation nói chung không có ích. [K6](K6_PILOT_VERDICT.md), [V0](V_TRACK.md), [localisation](../v29/LOCALISATION_REPORT.md).
+
+AudioSR chạy được ở cấu hình đã khóa nhưng không qua headroom bộ nhớ; quality chưa đo. Vì vậy việc đọc thấy pattern chunk dư ở code model thứ hai chỉ hỗ trợ câu hỏi về khả năng tổng quát, chưa là replication thực nghiệm. Bài hiện có thể mô tả audit có controls và các giới hạn này; claim về cải thiện cảm nhận, robotic, natural-song generality hoặc định vị nguyên nhân vẫn chưa được hỗ trợ. Không đổi model, metric hoặc gate để lấp các khoảng trống sau outcome. [Cost verdict](../v29/AUDIOSR_COST_VERDICT.md), [paper decision](PAPER_DECISION.md).

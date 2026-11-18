@@ -1,3 +1,11 @@
+## 2026-11-18T16:15:43.115158+00:00 — phương pháp, diễn giải và K7a scale
+Đã kiểm: K7b NULL đã push tại 5a03a428d1, GitHub xác minh; PR4 đọc lại đúng body, vẫn draft.
+K7a 35/48 scorer scale verified; đủ cohort mới bundle/aggregate, không partial verdict.
+Bản phương pháp phân biệt controls, support và CI; N10 giữ carry-encode overhead, K7b không là benchmark A²SB.
+Phần discussion giữ K6/V0/K3/localisation và AudioSR đúng phạm vi, không nới gate hoặc mở compute mới.
+AGR46 P3 đã giao tìm tiền lệ bài audit audio, sau AGR43-C1/AGR45-C1; chưa có delivery mới ở lần kiểm này.
+[Phương pháp](../v29/PAPER_METHODS_DRAFT.md), [kiểm links/phạm vi](../../outputs/v29/provenance/paper_methods_discussion_review.json), [snapshot](../../outputs/v29/provenance/track_progress_20261118T161542Z.json).
+
 ## 2026-11-18T15:55:54.284069+00:00 — K7b scale NULL đã kiểm
 Đã kiểm: L_grid−W_grid confirmation 56, raw PQ -0.019908603 [-0.038256978; -0.001890174], ViSQOL -0.021316428 [-0.039906314; -0.005152602]; cả hai CIs âm.
 Năm whole NI PASS; aligned NULL; FAD chỉ NI, runtime tăng. Không superiority hoặc equivalence.

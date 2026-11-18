@@ -1,0 +1,40 @@
+# Bản nháp phương pháp — audit các can thiệp đã khóa
+
+Bản nội bộ dựa trên các prereg và receipt hiện có; không mở thí nghiệm, thay estimator hoặc sửa gate. Kết quả nằm ở [bản nháp results](../v28/PAPER_RESULTS_DRAFT.md); trạng thái thực thi có thời điểm ở [STATE](../v26/STATE.md). K7a chưa có verdict scale khi viết bản này.
+
+## Câu hỏi, đối chứng và đơn vị phân tích
+
+SC203 kiểm các thay đổi cụ thể trong pipeline suy luận SonicMaster đã ghim, giữ model weights cố định. Đơn vị phân tích là nguồn âm thanh, không phải chunk, cửa sổ metric hoặc dòng registry. Một can thiệp được so với baseline tương ứng trên cùng nguồn; các K không được gộp thành một effect chung. Các đối chứng xác định phạm vi điều có thể suy ra:
+
+| Mục | Contrast đã khóa | Nội dung can thiệp và giới hạn đối chứng |
+|---|---|---|
+| K1+ | S_on − S_off | Dừng khi chunk đã phủ đủ input so với vòng lặp chính thức còn chạy chunk dư; primary là tail trên common support. Clock geometry upstream và bỏ chunk dư là hai thay đổi riêng. |
+| K2 | peak − hard | Chính sách peak rescale so với clamp cứng sau decode; arm đã chọn bằng selection pilot, primary whole. Không chọn lại limiter từ confirmation. |
+| K3 | Z646 − B645 | Pad zero 8 samples trước encode và decode 646 frames so với baseline 645 frames; trim export về chiều dài input. Primary full/last3, không suy phục hồi true tail chỉ từ output dài hơn. |
+| K5 | R10 − U10 | Phân bổ lại lưới Euler với cùng 10 NFE; không đổi weights hoặc chọn grid từ confirmation. Primary whole. |
+| K7a | N10 − L10 | Bỏ việc dùng carry latent trong flow, giữ geometry linear overlap và chi phí encode carry. Đây là kiểm vai trò conditioning; không đo một fast path đã loại việc encode không dùng. |
+| K7b | L_grid − W_grid | Bật fusion latent sau mỗi Euler update so với paths độc lập trên cùng lưới. Cùng canonical initialization, prompt, reference policy và luật waveform stitch; không dùng L10 làm đối chứng quy riêng effect cho fusion. |
+
+Các lựa chọn và giới hạn được khóa trong [K2](../v26/prereg/K2.md), [K3](../v26/prereg/K3.md), [K5](../v26/prereg/K5.md), [K7](../v26/prereg/K7.md), [waveform implementation](../v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md) và [latent implementation](../v26/prereg/K7_LATENT_IMPLEMENTATION.md). K1+ có cohort/protocol và bảng support trong [report scale](../v28/K1PLUS_SCALE_VERDICT.md). Identity checks xác nhận adapter baseline trong runtime đã thử, không là bằng chứng hiệu quả của arm can thiệp.
+
+## Cohort, selection và proxy
+
+Các thí nghiệm K sử dụng official TRAIN được khóa bằng ID/hash trước metric phục hồi. “Fresh” chỉ nghĩa chưa thuộc các lượt SC203 bị loại trừ theo protocol; không chứng minh model chưa từng thấy dữ liệu khi huấn luyện. Nhãn vocal/no-vocal tự động và cân bằng tuyển chọn không phải human ground truth.
+
+K1+ phân tích đủ 64 theo prereg, gồm pilot 16. K2/K3/K5/K7 báo confirmation 56 loại selection 8; 56 vẫn gồm confirmation 8 đã quyết định mở scale. Bảng all64 và các arm không được chọn giữ tính mô tả. Không gọi toàn bộ confirmation cohort độc lập với pilot continuation; không đổi cohort hoặc loại thêm pilot sau outcome.
+
+K7 ghép ba degraded variants của cùng excerpt với clean reference lặp tương ứng. Đây là proxy để kiểm overlap/carry, không phải nhạc liên tục tự nhiên. Chín cửa sổ blend đã khóa được giảm thành mean trong từng nguồn trước bootstrap. Artificial splices được loại khỏi target theo geometry trước outcome nhưng vẫn ở whole. Việc các cửa sổ phụ thuộc nhau không làm tăng cỡ mẫu nguồn. [Scale protocol](../v26/prereg/K7_SCALE_ANALYSIS.md), [implementation](../v26/prereg/K7_SCALE_IMPLEMENTATION.md).
+
+## Scoring và suy luận thống kê
+
+Raw quyết định; aligned là sensitivity trên support thực tế. Không thêm local alignment, gain-fit, pad hoặc thay NA để cứu endpoint. K3 giữ riêng full primary và common diagnostic chưa aggregate; aligned last3 ViSQOL dưới độ dài thực thi vẫn NA. Các metric dự đoán không thay đánh giá cảm nhận hoặc validated robotic detector.
+
+Decision profile giữ vùng đi vào gate và whole raw/aligned, bỏ microscope khám phá đã tách khỏi quyết định. K7 dùng cùng profile cho pilot/scale, giữ chín targets và whole; không chấm lại pilot. Whole K7 dùng các crops và phép gộp CLAP đã khóa; không gọi evaluator chỉ đọc phần đầu clip rồi gán nhãn whole. Với K có cả profile cũ và decision, registry ghi profile từng source/run; estimator dùng các field chung, không trung bình shard means hoặc reweight theo profile. [Profile K7](K7_DECISION_PROFILE.md), [numerical reproducibility](../v28/NUMERICAL_REPRODUCIBILITY.md).
+
+K dùng percentile paired source-bootstrap 10.000 draws, seed 20261117. FAD là khoảng cách cohort của whole embeddings, dùng cùng chỉ số resampling cho reference/candidate/baseline; không lấy mean FAD từng nguồn hoặc từng shard. Estimator đã pin không loại finite-sample bias. WIN cần ít nhất một primary raw CI hoàn toàn dương, tất cả whole CI-bound non-inferiority gates và đủ evidence/runtime. NULL là đủ evidence nhưng không đạt WIN; INCONCLUSIVE giữ thiếu evidence. NI và NULL không là equivalence. CI là pointwise, chưa hiệu chuẩn conditional/family-wise coverage cho selection/continuation hoặc nhiều K/OR endpoints. [Contract K7](../../scripts/v28/k7_scale_contract.py), [giới hạn đo lường và CI](LEARNING_v29.md).
+
+## Localisation và provenance
+
+Localisation v29 là thiết kế riêng, yêu cầu ít nhất hai separator qua TRAIN trước khi mở subset test 60 đã khóa. Điều kiện đó không đạt; không có phép đo localisation test hoặc attribution VAE/transformer. Sep(C) chỉ là pseudo-reference; resum identity và agreement giữa separators không chứng minh true-stem accuracy. F8 vẫn trống, phần test còn lại chưa được đánh giá. [Ruling](TEST_SUBSET_RULING.md), [kết quả TRAIN và phạm vi kết luận](LOCALISATION_REPORT.md).
+
+Audio/model/metric/bootstrap thực hiện trên Kaggle; máy điều phối chỉ đóng gói, kiểm metadata/hash/identity và render số đã có. Package và cohort được commit trước admission. K7 giữ score outputs trên cùng owner, bundle sao chép nguyên bytes và aggregate kiểm lại payload trước worker thống kê ghim; không vận chuyển embeddings qua tài khoản khác. Các lỗi hạ tầng và receipt exact FAIL vẫn được giữ cạnh remedy/ruling. Một fixture numerical không là bound đã chứng minh cho mọi nguồn hoặc backend. [Route](K7_OWNER_SCALE_AGGREGATE.md), [remedy](K7_MOUNT_REMEDY.md), [K7b receipt](../../outputs/v29/provenance/k7b_scale_verdict_verified.json).

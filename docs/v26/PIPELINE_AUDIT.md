@@ -1,3 +1,15 @@
+## Cập nhật 2026-11-18T16:15:42.947983+00:00 — K7a 35/48 scale đã kiểm
+
+Waveform 35/48 scale scorer verified; latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local 5a03a428d1; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR43-C1/AGR45-C1 giữ request; AGR46 P3 tìm tiền lệ bài audit audio. [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T161542Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T161542Z.json).
+
+## Cập nhật 2026-11-18T16:11:34.087599+00:00 — K7a 35/48 scale đã kiểm
+
+Waveform 35/48 scale scorer verified; latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local 5a03a428d1; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR43-C1/AGR45-C1 giữ request; AGR46 P3 tìm tiền lệ bài audit audio. [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T161134Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T161134Z.json).
+
+## Cập nhật 2026-11-18T16:06:18.581930+00:00 — K7a 31/48 scale đã kiểm
+
+Waveform 31/48 scale scorer verified; latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local 5a03a428d1; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR43-C1/AGR45-C1 giữ request hiện có. [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T160618Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T160618Z.json).
+
 ## Cập nhật 2026-11-18T15:57:42.177305+00:00 — K7a 30/48 scale đã kiểm
 
 Waveform 30/48 scale scorer verified; latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local bed4e5b346; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR43-C1/AGR45-C1 giữ request hiện có. [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T155742Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T155742Z.json).
