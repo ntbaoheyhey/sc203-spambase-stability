@@ -1,4 +1,4 @@
-"""Run the frozen K5 scalar/FAD/decision contracts beside their private score inputs."""
+"""Run frozen K2/K5 scalar/FAD/decision contracts beside private score inputs."""
 import hashlib
 import json
 from pathlib import Path
@@ -11,7 +11,7 @@ def sha(path):
 
 def main(spec):
     assert Path('/kaggle/input').exists()
-    assert spec['item'] == 'k5' and spec['account'] == 'lquangnhtt'
+    assert (spec['item'], spec['account']) in [('k2', 'aajayagh'), ('k5', 'lquangnhtt')]
     import numpy as np
     from threadpoolctl import threadpool_limits
     from heldout_plan import scale_plan
@@ -37,7 +37,7 @@ def main(spec):
         base = hits[0].parent
         result = json.loads(hits[0].read_text())
         assert result['status'] == 'COMPLETE_FRESH_PAIRED_SCORE_PART'
-        assert result['item'] == 'k5' and result['support_id'] == 'common'
+        assert result['item'] == spec['item'] and result['support_id'] == 'common'
         assert result['cohort_sha256'] == spec['cohort_sha256']
         assert not seen.intersection(result['source_ids'])
         seen.update(result['source_ids'])
@@ -69,7 +69,7 @@ def main(spec):
         for vectors in group.values():
             assert len(vectors) == 56 and all(len(v) == 512 for v in vectors)
     encoded = json.dumps(embeddings, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
-    expected = dict(item='k5', source_ids=ids, selection_source_ids=plan['selection_source_ids'],
+    expected = dict(item=spec['item'], source_ids=ids, selection_source_ids=plan['selection_source_ids'],
         chosen=plan['chosen'], baseline=plan['baseline'], pilot_gate_sha256=spec['pilot_gate_sha256'],
         cohort_sha256=spec['cohort_sha256'], evaluator_binding=spec['evaluator_binding'],
         embeddings_sha256=hashlib.sha256(encoded).hexdigest(),

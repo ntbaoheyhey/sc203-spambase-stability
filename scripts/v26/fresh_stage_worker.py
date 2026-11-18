@@ -43,6 +43,7 @@ def main(spec):
     assert all(r['official_split'] == 'train' for r in selected)
     clean_roots = {}
     restaged_clean = {}
+    restored_metadata = []
     if spec.get('native_clean_restage'):
         assert cohort['item'] == 'k7'
         clean_result = json.loads(Path('train-stage/result.json').read_text())
@@ -52,6 +53,22 @@ def main(spec):
         assert clean_result['n_sources'] == len(expected_ids) == clean_result['n_eligible']
         restaged_clean = {r['source_id']: Path('train-stage') / r['C_file'] for r in clean_result['rows']}
         assert set(restaged_clean) == set(expected_ids)
+        if spec.get('restore_peak_timestamps'):
+            from restore_wav_container import restore_peak_timestamp
+            expected_clean = {r['source_id']: r for r in spec['native_clean_restage']['items']}
+            replicas = out/'clean-replicas'
+            replicas.mkdir()
+            for row in clean_result['rows']:
+                sid = row['source_id']
+                old = expected_clean[sid]
+                assert row['flac_sha256'] == old['flac_sha256']
+                assert all(row[k] == old[k] for k in ['frames', 'sample_rate', 'channels', 'original_subtype', 'export_subtype'])
+                replica = replicas/(sid+'.wav')
+                shutil.copyfile(restaged_clean[sid], replica)
+                proof = restore_peak_timestamp(replica, old['C_sha256'], spec['restore_peak_timestamps'][sid])
+                restored_metadata.append(dict(source_id=sid, **proof))
+                restaged_clean[sid] = replica
+                (out/'container-metadata-restoration.json').write_text(json.dumps(restored_metadata, indent=2)+'\n')
         for item in selected:
             assert sha(restaged_clean[item['source_id']]) == item['C_sha256'], 'Restaged clean hash differs'
     for pin in ([] if restaged_clean else spec['clean_stages']):
@@ -122,6 +139,8 @@ def main(spec):
             all_clean_hashes_match=True, source_count=len(restaged_clean), sharing_changed=False,
             route='Existing revision-pinned Hugging Face train_stage_worker',
             clean_transfer_bytes=clean_result['transfer_bytes'])
+        if restored_metadata:
+            result['native_clean_restage']['container_metadata_restoration'] = restored_metadata
     if phase in ['scale', 'scale_proxy']:
         result.update(scale_part=spec['scale_part'],pilot_gate_sha256=spec['pilot_gate']['sha256'])
     (out / 'result.json').write_text(json.dumps(result, indent=2) + '\n')

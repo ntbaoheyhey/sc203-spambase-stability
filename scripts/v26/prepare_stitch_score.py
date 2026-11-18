@@ -14,6 +14,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--latent',action='store_true',help='Matched K7b arms; retain existing waveform scores as descriptive anchors')
     parser.add_argument('--scale-part',type=int,choices=range(3))
+    parser.add_argument('--stage-attempt',type=int,choices=[1,2,3],default=1)
     args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp=Path('outputs/v26/cohorts/k7_train64.json');cohort=json.loads(cp.read_text())
@@ -34,14 +35,17 @@ def main():
         expected_status=expected_status.replace('PILOT','SCALE_PART')
     ip,im,ir=verified(source_job,source_root+'/result.json')
     assert ir['status']==expected_status and ir['cohort_sha256']==sha(cp)
-    assert ir['n_sources']==16 and ir['source_ids']==ids and im['account']=='lquangnhtt'
+    owner = im['account']
+    assert owner in ['lquangnhtt', 'aajayagh', 'tietietie']
+    assert ir['n_sources']==16 and ir['source_ids']==ids
     assert len(ir['identity_checks'])==2 and all(r['all_pass'] for r in ir['identity_checks'])
     if plan:assert ir['plan']==plan and ir['pilot_gate_sha256']==sha(gate)
-    stage_job=f'v26-k7-stage-scale-p{args.scale_part}-r1' if plan else 'v26-k7-stage-long-proxy-r1'
+    stage_job=f'v26-k7-stage-scale-p{args.scale_part}-r1' if plan else f'v26-k7-stage-long-proxy-r{args.stage_attempt}'
     sp,sm,sr=verified(stage_job,'fresh-stage/result.json')
     assert sr['phase']==('scale_proxy' if plan else 'long_proxy')
     assert sr['cohort_sha256']==sha(cp) and sr['n_items']==48 and sr['n_sources']==16
     assert ir['stage_sha256']==sha(sp)
+    assert sm['account'] == owner
     for pin in im['outputs']+sm['outputs']:assert sha(pin['path'])==pin['sha256']
     inputs=[cp,ip,sp,Path('docs/v26/prereg/K7.md'),Path('docs/v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md'),Path('docs/v26/prereg/K7_AGGREGATION_IMPLEMENTATION.md')]
     if plan:inputs.extend([gate,Path('docs/v26/prereg/K7_SCALE_IMPLEMENTATION.md')])
@@ -83,7 +87,7 @@ def main():
                                    source_ref=im['kernel_ref'],frames=3969000)
         prefix='v26-k7-latent' if args.latent else 'v26-k7'
         phase_tag=f'scale-p{args.scale_part}' if plan else 'pilot'
-        job=f'{prefix}-score-{phase_tag}-p{part:02d}-r1';owner='lquangnhtt';ref=owner+'/sc203-'+job
+        job=f'{prefix}-score-{phase_tag}-p{part:02d}-r1';ref=owner+'/sc203-'+job
         spec=dict(old['spec'],job=job,account=owner,kernel_ref=ref,code_commit=commit,item='k7',phase='scale' if plan else 'pilot',
             part=part,entries=[entry],source_ids=[sid],cohort_sha256=sha(cp),arms=arms,
             source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})

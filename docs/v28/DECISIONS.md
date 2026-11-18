@@ -153,3 +153,11 @@ K1+ owner aggregate COMPLETE, 49 output hashes/47 result file pins PASS; cả ta
 K1+ scale verdict/receipt được ghim trước cohort mới. Native owner hết quota thực tế; chọn aajayagh, tái dùng đường staging Hugging Face đã pin và bắt toàn bộ16 clean hashes trùng recruitment trước inference. Không đổi cohort policy/gates/metrics, sharing hoặc transport; chưa có số K7. Chi tiết và giả định chưa kiểm tại `docs/v29/K7_OWNER_ROUTING.md`.
 
 - 2026-11-18T06:45:04.515848+00:00: trước package/submit K7, chốt execution owner tietietie để tránh năm CPU slots aajayagh đang chạy K2/K3. Route restage/C hash giữ nguyên; recruitment owner không đổi, không job K7 nào từng được submit trên aajayagh. Quota receipt ghi tietietie8.532927155h; launch vẫn đọc lại quota.
+
+### 2026-11-18T06:50:53.926806+00:00 — K2 FAD/CI cùng owner trước số scale
+
+Dùng route K5 đã COMPLETE cho K2 trên aajayagh, đổi bindings item/common-wrapper, giữ nguyên mọi scalar/FAD/bootstrap/finish operations. Confirmation56 ngoài selection8; mixed profiles theo ruling v28b, source hashes giữ nguyên ngoài paired_score_worker đã duyệt. Không transport hoặc comparator mới. Chi tiết `K2_OWNER_AGGREGATE.md`; chưa đọc scale metrics.
+
+### 2026-11-18T06:54:58.365561+00:00 — K7 stage r1 lỗi container hash, remedy metadata có giới hạn
+
+16 FLAC hashes/header/size trùng nhưng WAV hashes khác; libsndfile ghi timestamp hiện tại vào PEAK. R2 chỉ khôi phục bốn byte timestamp trên copy, phải đạt chính whole-file SHA đã khóa, mọi byte khác bất biến. Chưa chứng minh hypothesis trên output tại thời điểm quyết định. Giữ r1 ERROR, không waveform/scorer comparator hoặc nới gate; `docs/v29/K7_STAGE_REMEDY.md`.

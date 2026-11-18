@@ -1,4 +1,4 @@
-"""Package K5 on lquangnhtt after complete scores and an accepted parity authority."""
+"""Package K2/K5 beside complete scores with an accepted parity authority."""
 import argparse
 import hashlib
 import json
@@ -14,13 +14,16 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def prepare(parity_job=None, ruling_path=None):
+def prepare(parity_job=None, ruling_path=None, item='k5'):
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
-    owner = 'lquangnhtt'
-    cp = Path('outputs/v26/cohorts/k5_train64.json')
+    assert item in ['k2', 'k5']
+    boundary = item == 'k2'
+    owner = 'aajayagh' if boundary else 'lquangnhtt'
+    cp = Path(f'outputs/v26/cohorts/{item}_train64.json')
     cohort = json.loads(cp.read_text())
     ids = cohort['source_ids']
-    gp, _, gr = verified('v26-k5-aggregate-pilot-r1', 'pilot-aggregate/result.json')
+    gp, _, gr = verified(f'v26-{item}-aggregate-pilot-r1',
+                        ('boundary-aggregate' if boundary else 'pilot-aggregate')+'/result.json')
     assert gr['cohort_sha256'] == sha(cp)
     plan = scale_plan(cohort, gr, 0)
     fp, fm, fr = verified('v26-heldout-stat-tests-r1', 'heldout-stat-tests/result.json')
@@ -37,30 +40,31 @@ def prepare(parity_job=None, ruling_path=None):
     assert binding['region_body_exact'] and sha(binding['diff_path']) == binding['diff_sha256']
     assert binding['historical_score_source_hashes'] == pr['historical_score_source_hashes']
     assert binding['decision_worker_sha256'] == pr['decision_score_source_hashes']['paired_score_worker.py']
-    _, pilot_manifest, _ = verified('v26-k5-score-pilot-p0-r1', 'paired-score/result.json')
+    score_root = 'boundary-score' if boundary else 'paired-score'
+    _, pilot_manifest, _ = verified(f'v26-{item}-score-pilot-p0-r1', score_root+'/result.json')
     historical = pilot_manifest['source_hashes']
     common = binding['legacy_support_score_source_hashes']
     assert {name: historical[name] for name in common} == common
     expected_decision = dict(historical, **{'paired_score_worker.py': binding['decision_worker_sha256']})
     assert {name: expected_decision[name] for name in pr['decision_score_source_hashes']} == pr['decision_score_source_hashes']
-    inputs = [cp, gp, fp, pp, bp, Path('docs/v26/prereg/K5.md'),
+    inputs = [cp, gp, fp, pp, bp, Path(f'docs/v26/prereg/{item.upper()}.md'),
               Path('docs/v26/prereg/HELDOUT_SCALE_IMPLEMENTATION.md'),
-              Path('docs/v28/REQUEST_v28a.md'), Path('docs/v28/K5_OWNER_AGGREGATE.md')]
+              Path('docs/v28/REQUEST_v28a.md'), Path(f'docs/v28/{item.upper()}_OWNER_AGGREGATE.md')]
     parts, refs, score_bindings, runtime_rows, loads, walls = [], [], [], [], [], []
     seen, evaluators, inference_binding = set(), set(), None
     for phase in ['pilot', 'scale-p0', 'scale-p1', 'scale-p2']:
         pilot = phase == 'pilot'
-        root = 'schedule-inference' if pilot else 'heldout-inference'
-        ip, im, ir = verified(f'v26-k5-inference-{phase}-r1', root+'/result.json')
+        root = ('boundary-inference' if boundary else 'schedule-inference') if pilot else 'heldout-inference'
+        ip, im, ir = verified(f'v26-{item}-inference-{phase}-r1', root+'/result.json')
         expected_ids = ids[:16] if pilot else ids[16+16*int(phase[-1]):32+16*int(phase[-1])]
         assert im['account'] == owner and ir['cohort_sha256'] == sha(cp)
         assert ir['source_ids'] == expected_ids and ir['n_sources'] == 16
         if not pilot:
             assert ir['pilot_gate_sha256'] == sha(gp)
             assert ir['plan'] == scale_plan(cohort, gr, int(phase[-1]))
+        adapter_names = ['boundary_adapters.py'] if boundary else ['schedule_adapter.py', 'scheduled_flow_source.txt']
         current = {name: im['source_hashes'][name] for name in [
-            'core.py', 'model.py', 'utils.py', 'configs/tangoflux_config.yaml',
-            'schedule_adapter.py', 'scheduled_flow_source.txt']}
+            'core.py', 'model.py', 'utils.py', 'configs/tangoflux_config.yaml', *adapter_names]}
         if inference_binding is None:
             inference_binding = current
         assert current == inference_binding
@@ -72,13 +76,26 @@ def prepare(parity_job=None, ruling_path=None):
             arm: row['arms'][arm]['record']['pipeline_s_including_export']
             for arm in [plan['chosen'], plan['baseline']]}) for row in ir['rows'])
         for part in range(4):
-            p, m, r = verified(f'v26-k5-score-{phase}-p{part}-r1', 'paired-score/result.json')
-            assert m['account'] == owner and r['item'] == 'k5' and r['support_id'] == 'common'
+            p, m, r = verified(f'v26-{item}-score-{phase}-p{part}-r1', score_root+'/result.json')
+            if boundary:
+                assert r['status'] == 'COMPLETE_BOUNDARY_PILOT_SCORE_PART'
+                assert r['item'] == item and r['source_ids'] == expected_ids[part::4]
+                assert r['cohort_sha256'] == sha(cp)
+                assert len(r['supports']) == 1 and r['supports'][0]['support_id'] == 'common'
+                pin = r['supports'][0]
+                inputs.append(p)
+                p = p.parent / pin['result_path']
+                assert sha(p) == pin['sha256']
+                assert any(o['path'] == str(p) and o['sha256'] == sha(p) for o in m['outputs'])
+                r = json.loads(p.read_text())
+            assert m['account'] == owner and r['item'] == item and r['support_id'] == 'common'
             assert r['status'] == 'COMPLETE_FRESH_PAIRED_SCORE_PART' and r['n_sources'] == 4
             assert r['cohort_sha256'] == sha(cp) and r['source_ids'] == expected_ids[part::4]
-            profile = 'position' if pilot else 'decision'
+            profile = m.get('scoring_profile', 'position')
+            assert profile in ['position', 'decision']
+            if not pilot: assert profile == 'decision'
             assert r.get('scoring_profile', 'position') == profile
-            assert m['source_hashes'] == (historical if pilot else expected_decision)
+            assert m['source_hashes'] == (historical if profile == 'position' else expected_decision)
             for pin in m['outputs']:
                 assert sha(pin['path']) == pin['sha256']
             runtime = p.parent/'runtime.json'
@@ -87,7 +104,9 @@ def prepare(parity_job=None, ruling_path=None):
             assert not seen.intersection(r['source_ids'])
             seen.update(r['source_ids'])
             evaluators.add(r['evaluator_binding'])
-            parts.append(dict(ref=m['kernel_ref'], sha256=sha(p), result_path='paired-score/result.json'))
+            relative = 'boundary-score/common/result.json' if boundary else 'paired-score/result.json'
+            assert p.as_posix().endswith('/collected/'+relative)
+            parts.append(dict(ref=m['kernel_ref'], sha256=sha(p), result_path=relative))
             refs.append(m['kernel_ref'])
             inputs.extend([p, runtime])
             score_bindings.append(dict(ref=m['kernel_ref'], profile=profile,
@@ -108,7 +127,7 @@ def prepare(parity_job=None, ruling_path=None):
         inputs.append(path)
     files['test_pilot_decision.py'] = Path('tests/v26/test_pilot_decision.py').read_text()
     files['heldout_owner_aggregate.py'] = Path('scripts/v28/heldout_owner_aggregate.py').read_text()
-    spec = dict(item='k5', phase='scale', cohort=cohort, cohort_sha256=sha(cp),
+    spec = dict(item=item, phase='scale', cohort=cohort, cohort_sha256=sha(cp),
         pilot_gate=gr, pilot_gate_sha256=sha(gp), parts_by_support={'common': parts},
         analysis_source_ids=ids, source_ids=plan['confirmation_source_ids'],
         analysis_regions=['head', 'tail', 'whole'], evaluator_binding=pr['evaluator_binding'],
@@ -117,7 +136,7 @@ def prepare(parity_job=None, ruling_path=None):
         parity_proof=dict(path=str(pp), sha256=sha(pp)), score_bindings=score_bindings,
         contract_source_hashes={name: hashlib.sha256(files[name].encode()).hexdigest()
                                for name in [*contracts, 'pinned_fad.py']})
-    prepared = package('v26-k5-owner-aggregate-r1', owner, files, spec, inputs,
+    prepared = package(f'v26-{item}-owner-aggregate-r1', owner, files, spec, inputs,
                        'heldout-owner-aggregate', refs)
     prepared['manifest']['collect_roots'] += ['heldout-scalars', 'heldout-finish']
     folder = Path('outputs/v25/jobs')/prepared['job']
@@ -131,9 +150,10 @@ def prepare(parity_job=None, ruling_path=None):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--item', choices=['k2', 'k5'], default='k5')
     proof_arguments(parser)
     args = parser.parse_args()
-    prepare(args.parity_job, args.ruling)
+    prepare(args.parity_job, args.ruling, args.item)
 
 
 if __name__ == '__main__':

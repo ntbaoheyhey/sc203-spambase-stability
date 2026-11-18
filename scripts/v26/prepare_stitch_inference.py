@@ -11,7 +11,8 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--scale-part',type=int,choices=range(3));args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--scale-part',type=int,choices=range(3))
+    parser.add_argument('--stage-attempt', type=int, choices=[1,2,3], default=1);args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp=Path('outputs/v26/cohorts/k7_train64.json');cohort=json.loads(cp.read_text())
     assert cohort['item']=='k7' and cohort['recruitment_batch']==2 and cohort['recruitment_owner']=='lquangnhtt'
@@ -41,7 +42,7 @@ def main():
     fixture,fm,fr=verified('v26-k7-tests-r1','stitch-tests/result.json')
     assert fr['status']=='COMPLETE_K7_STITCH_FIXTURES' and fr['all_pass'] and fr['tests']==8
     for name,path in [('stitch_adapter.py','scripts/v26/stitch_adapter.py'),('test_stitch_adapter.py','tests/v26/test_stitch_adapter.py')]:assert sha(path)==fm['source_hashes'][name]
-    stage_name=f'v26-k7-stage-scale-p{args.scale_part}-r1' if plan else 'v26-k7-stage-long-proxy-r1'
+    stage_name=f'v26-k7-stage-scale-p{args.scale_part}-r1' if plan else f'v26-k7-stage-long-proxy-r{args.stage_attempt}'
     stage,sm,sr=verified(stage_name,'fresh-stage/result.json')
     assert sr['status']=='COMPLETE_FRESH_TRAIN_STAGING' and sr['item']=='k7'
     assert sr['phase']==('scale_proxy' if plan else 'long_proxy')

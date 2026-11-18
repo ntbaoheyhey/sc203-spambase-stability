@@ -17,11 +17,13 @@ def main():
     cp=Path('outputs/v26/cohorts/k7_train64.json');cohort=json.loads(cp.read_text());ids=cohort['pilot_source_ids']
     inputs=[cp,Path('docs/v26/prereg/K7.md'),Path('docs/v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md'),Path('docs/v26/prereg/K7_AGGREGATION_IMPLEMENTATION.md')]
     if args.latent:inputs.append(Path('docs/v26/prereg/K7_LATENT_IMPLEMENTATION.md'))
-    parts=[];refs=[];seen=set();source_binding=None
+    parts=[];refs=[];seen=set();source_binding=None;owner=None
     for part,sid in enumerate(ids):
         p,m,r=verified(f'{prefix}-score-pilot-p{part:02d}-r1','stitch-score/result.json')
         assert r['status']=='COMPLETE_K7_PAIRED_SCORE_PART' and r['source_ids']==[sid] and r['n_sources']==1
-        assert r['cohort_sha256']==sha(cp) and m['account']=='lquangnhtt'
+        if owner is None: owner = m['account']
+        assert owner in ['lquangnhtt', 'aajayagh', 'tietietie']
+        assert r['cohort_sha256']==sha(cp) and m['account']==owner
         if source_binding is None:source_binding=m['source_hashes']
         assert m['source_hashes']==source_binding
         for pin in m['outputs']:assert sha(pin['path'])==pin['sha256']
@@ -29,7 +31,7 @@ def main():
         inputs.append(p);refs.append(m['kernel_ref'])
     assert len(seen)==16
     ip,im,ir=verified(prefix+'-inference-pilot-r1',('latent-inference' if args.latent else 'stitch-inference')+'/result.json')
-    assert ir['cohort_sha256']==sha(cp) and ir['source_ids']==ids;inputs.append(ip)
+    assert ir['cohort_sha256']==sha(cp) and ir['source_ids']==ids and im['account']==owner;inputs.append(ip)
     old=unpack(Path('outputs/v25/jobs/t0-score-r2/run.py'));fad=unpack(Path('outputs/v25/jobs/a-analysis-joint-reference16-r1/run.py'))
     files={n:old['files'][n] for n in ['offline_bootstrap_worker.py','kaggle_runtime.py','wheels-expected.json']}
     files['pinned_fad.py']=fad['files']['pinned_fad.py']
@@ -52,7 +54,7 @@ def main():
     for n,s in files.items():
         if n.endswith('.py'):ast.parse(s,filename=n)
     arms=['W_grid','L_grid'] if args.latent else ['O','L10','E10','L5','L15','N10']
-    owner='lquangnhtt';job=prefix+'-aggregate-pilot-r1';ref=owner+'/sc203-'+job
+    job=prefix+'-aggregate-pilot-r1';ref=owner+'/sc203-'+job
     commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     spec=dict(job=job,account=owner,kernel_ref=ref,code_commit=commit,item='k7b' if args.latent else 'k7',phase='pilot',
         cohort=cohort,cohort_sha256=sha(cp),parts=parts,arms=(['C'] if args.latent else ['C','X'])+arms,

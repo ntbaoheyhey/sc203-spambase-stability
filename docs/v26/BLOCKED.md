@@ -1,3 +1,7 @@
+# Hiệu lực 2026-11-18T06:54:58.365561+00:00 — K7 staging remedy có giới hạn
+
+K7 r1 ERROR ở container C hash, trước X/inference. Cả16 FLAC hashes và header/size khớp recruitment; hypothesis PEAK timestamp theo libsndfile. R2 chỉ sửa field timestamp để phải tái tạo exact SHA cũ, không đổi waveform/hash target hoặc gate. K2/K3 tiếp tục, v29 test60 vẫn đóng. Xem docs/v29/K7_STAGE_REMEDY.md.
+
 # Hiệu lực 2026-11-18T06:17:02.053925+00:00 — v29 gate khoa học đóng test
 
 Selection r2 COMPLETE và đã kiểm output/source/settings/cohort hashes. Verdict SEPARATOR_FLOOR_TOO_HIGH, subreason TRAIN_SELECTION_INSUFFICIENT: chỉ Mel qua, cần tối thiểu hai. Không mở test60 hoặc search thêm separator/ngưỡng; báo cáo LOCALISATION_REPORT đã có. Mel platform CANCEL_ACKNOWLEDGED giữ nguyên cùng worker COMPLETE. K5 WIN cho phép xét generality riêng; K2 pilot SCALE_TO_64, tiếp stage/inference/scoring theo prereg. K1+ aggregate và K3 full đang chạy; pooled common K3 INCOMPLETE không recompute/transport.
