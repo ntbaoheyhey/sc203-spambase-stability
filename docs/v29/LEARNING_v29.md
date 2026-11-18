@@ -88,3 +88,16 @@ AudioSR cost-r2 COMPLETE, **NOT_CHEAP_AT_LOCKED_SETTINGS**: chunk đầu mất 7
 Đối chiếu protocol/code SC203: first8 selection bị loại khỏi confirmation56, nhưng confirmation8 của pilot vừa quyết định SCALE_TO_64 vừa nằm trong56. K1+ giữ toàn64 theo prereg, có pilot16 quyết định scale. Các draw IDs hiện tại là bootstrap nguồn thông thường của cohort cuối, không tái hiện go/no-go hoặc arm selection trong từng draw. Đây là mô tả thiết kế/mã đã đọc, không tính lại số và không chứng minh mức bias/coverage cụ thể.
 
 Áp dụng vào cách viết: gọi CI là paired source-bootstrap pointwise theo prereg; chưa kiểm coverage có điều kiện trên việc qua gate pilot, chưa có family-wise guarantee cho OR endpoints/nhiều K. Giữ và báo cả KILL/NULL/INCONCLUSIVE. Không thay cohort, estimator, seed, gate hoặc thêm simulation/comparator theo các outcome đã có. Câu hỏi mở cho thiết kế độc lập sau này: coverage có điều kiện và sai số toàn họ dưới đầy đủ cơ chế tuyển/chọn/tiếp tục là bao nhiêu? Vòng hiện tại không chạy nghiên cứu hiệu chuẩn đó.
+
+
+## L8 — 2026-11-18T11:59:46.755705+00:00, mức đóng góp của bài audit và tiêu chí venue
+
+Đọc lại sau các verdict đã có, chỉ để đánh giá/báo cáo, không đổi thiết kế hoặc mở compute mới.
+
+1. [TISMIR Focus and Scope](https://transactions.ismir.net/about), mục Focus and Scope, và [Publication Types](https://transactions.ismir.net/about/submissions), mục Research Article: phạm vi gồm audio processing, evaluation methodology, separation và music transformation. Research article cần đóng góp đáng kể và kết quả thực nghiệm mạnh; không có quy tắc trong phần đã đọc bắt buộc đúng hai model. Code/data reproducibility được khuyến khích. Xếp hạng category/year là bằng chứng riêng, không suy từ scope.
+2. [Clean-FID, Parmar và cộng sự](https://www.cs.cmu.edu/~clean-fid/), abstract/leaderboard/aliasing/JPEG: bài audit nối chi tiết preprocessing với cơ chế biến thiên metric và implementation tham chiếu. Đây là ví dụ cách biến lỗi triển khai thành hiểu biết, không phải phép chứng minh mọi fix một implementation đều đủ venue.
+3. [Implementation Matters, Engstrom và cộng sự](https://arxiv.org/abs/2005.12729v1), abstract/metadata ICLR 2020: các code-level optimizations làm thay đổi kết quả và cách hiểu tiến bộ PPO/TRPO. Phần đã đọc không đưa checklist định lượng áp dụng trực tiếp cho SC203.
+
+Nhận định của Codex: K1+ cung cấp can thiệp ghép cặp rõ trong pipeline ghim; K2/K5 có gain nhỏ và trade-off; không đồng nghĩa chất lượng cảm nhận hoặc đóng góp phương pháp rộng. Localisation TRAIN thất bại và AudioSR quality chưa chạy làm hai câu hỏi chính còn thiếu bằng chứng. K3/K7 đang hoàn tất đúng gate, nhưng thêm một WIN proxy cũng không tự giải quyết generality hoặc attribution.
+
+Áp dụng: giữ bài theo framing audit pipeline, tách novelty khỏi upstream PR5 và A²SB, giữ kết quả âm và CI pointwise. Nêu rõ kết luận chưa đủ cơ sở cam kết mức A*/A hoặc Q1/Q2 là đánh giá của Codex, không phải quyết định editor hay một gate mới để nới thí nghiệm. Câu hỏi mở: sau verdict K3/K7, bài học cơ chế nào thật sự vượt cấu hình SonicMaster đã thử? Vòng hiện tại không mở model, separator, cohort hoặc metric mới để lấp chỗ trống này.

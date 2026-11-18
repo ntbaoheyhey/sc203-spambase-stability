@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T12:07:40.072653+00:00 — tiếp tục K7 scale và kiểm scope paper
+
+K7b 14/48 scorer scale đã kiểm độc lập; K7a hai GPU jobs đã submit một lần từ0513014525, p2 giữ PREPARED theo cap2. K3 aggregate vẫn RUNNING; không verdict subset. L8/PAPER_DECISION bổ sung nguồn chính về mức đóng góp, giữ đánh giá của Codex chưa đủ cơ sở cam kết A*/A hoặc Q1/Q2; không là gate mới. Test60 đóng, AudioSR quality park. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T120740Z.json), [launches](../../outputs/v29/provenance/k7a_scale_launches_01_verified.json).
+
 ## 2026-11-18T11:53:47.410623+00:00 — K7a pilot
 Đã kiểm: đủ 16 nguồn, chín output hashes; INCONCLUSIVE_PILOT / SCALE_TO_64.
 K7a waveform pilot đủ 16 nguồn: **INCONCLUSIVE_PILOT / SCALE_TO_64**, selection 8 chọn N10 (carry OFF) so L10. Confirmation 8 ΔPQ +0.005624188 [-0.008067034; +0.019423789], ΔViSQOL -0.002735404 [-0.006069583; +0.000471003]; cả hai CI cắt 0. Chỉ point gate cho phép scale, chưa gain/WIN. Ba shared stages dùng lại, N10/L10 giữ nguyên. [Verdict và evidence](../v29/K7A_PILOT_VERDICT.md).

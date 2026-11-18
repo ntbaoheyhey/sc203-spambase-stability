@@ -41,3 +41,19 @@ K7b latent pilot đủ16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo poin
 
 
 K7a waveform pilot đủ 16 nguồn: **INCONCLUSIVE_PILOT / SCALE_TO_64**, selection 8 chọn N10 (carry OFF) so L10. Confirmation 8 ΔPQ +0.005624188 [-0.008067034; +0.019423789], ΔViSQOL -0.002735404 [-0.006069583; +0.000471003]; cả hai CI cắt 0. Chỉ point gate cho phép scale, chưa gain/WIN. Ba shared stages dùng lại, N10/L10 giữ nguyên. [Verdict và evidence](../v29/K7A_PILOT_VERDICT.md).
+
+
+## Đánh giá mức sẵn sàng cho venue — 2026-11-18T11:59:46.755705+00:00
+
+**Chưa đủ cơ sở cam kết A*/A hoặc Q1/Q2.** Đây là đánh giá khoa học của Codex trên bằng chứng hiện có, không phải quyết định của venue. [TISMIR](https://transactions.ismir.net/about) có scope phù hợp xử lý và đánh giá âm nhạc; [research-article guidelines](https://transactions.ismir.net/about/submissions) yêu cầu đóng góp đáng kể và kết quả thực nghiệm mạnh. Phần hướng dẫn đã đọc không bắt buộc một số lượng model cụ thể. Category/year ranking vẫn theo [receipt đã kiểm](VENUE_EVIDENCE.md), không thay bằng nhãn chung Q1 cho mọi ngành.
+
+| Câu hỏi cần trả lời | Bằng chứng hiện hành | Hệ quả đối với cách viết |
+|---|---|---|
+| Có defect và can thiệp ghép cặp xác nhận? | K1+ có WIN trên cohort đã khóa; K2/K5 có gain nhỏ/trade-off | Có thể viết audit một pipeline; chưa suy perceptual benefit |
+| Có cơ chế/ý tưởng mới độc lập prior art? | Clock geometry có upstream PR5; mỗi-step audio consensus có A²SB | Novelty chỉ ở cô lập chunk dư và bằng chứng cụ thể; không nhận ý tưởng cũ là mới |
+| Có tổng quát ngoài setup chính? | AudioSR code pattern đã đọc, cost gate không qua; quality NOT_MEASURED | Chưa có experimental generality; giữ park, không đổi settings/model |
+| Có định vị lỗi vocal? | TRAIN_SELECTION_INSUFFICIENT, test 60 chưa chạy | Báo giới hạn phương pháp; không quy lỗi VAE/transformer |
+| Có kết luận đầy đủ của các K được phép? | K3 aggregate đang chạy; K7a/K7b scale theo gate riêng | Hoàn tất các verdict này trước đánh giá cuối, giữ cả NULL/KILL/INCONCLUSIVE |
+| CI có bao trùm mọi bước chọn/tiếp tục? | Pointwise source bootstrap; chưa hiệu chuẩn conditional/family-wise coverage | Hạn chế diễn giải, không tự gọi toàn bộ confirmation 56 độc lập với pilot gate |
+
+[Đọc so sánh Clean-FID và Implementation Matters](../v29/LEARNING_v29.md) giúp đánh giá mức hiểu biết mà audit đem lại. Đây không là yêu cầu chạy thêm hoặc thay scientific gate; chưa chọn venue, gửi bài hoặc công bố artifact.
