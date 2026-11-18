@@ -220,3 +220,7 @@ Câu hỏi duy nhất: có nguồn gốc đọc được nào báo runtime/VRAM/
 
 
 2026-11-18T08:17:18.174868+00:00: AGR41-C1 đã nhập SHA, kiểm sample2/5/6 và extra dependency claim1. Đóng1/1; resource giữ UNKNOWN, loại torch>=2.6, zero resource claims adopted. Không yêu cầu correction2; xem docs/v29/AGR41_REVIEW.md.
+
+## AGR42 (P2) — 2026-11-18T08:31Z, bằng chứng đánh giá AudioSR
+
+Câu hỏi duy nhất: các nguồn gốc của AudioSR và nghiên cứu audio super-resolution liên quan phân biệt cải thiện phổ, thay đổi mức âm và chất lượng dự đoán như thế nào khi đánh giá đầu ra chia chunk? Output `AGR42_AUDIOSR_EVALUATION_SCOPE.md`, tối đa6 claims; mỗi claim có canonical URL, revision/ngày, phần thực đọc và giới hạn diễn giải. Ưu tiên paper/repo tác giả, gồm ví dụ `example/lsd_calculation_pitfall` tại AudioSR revision `d312fbab9f0e94087d9f2802d03cf184353cc805`; forum chỉ là đầu mối. Tìm bằng chứng về sensitivity của metric với gain/normalization và đánh giá boundary, không suy từ benchmark SDR hoặc tự nhận có CI nếu nguồn không báo. Không lặp bảng chi phí AGR41, không đề xuất thêm model, đổi gate/metric K, code, audio/weights hoặc compute. Codex tự đọc mã và quyết định thiết kế; A chỉ đọc/crawl trong thư mục A. Tối đa một vòng sửa sau kiểm độc lập ba claims.
