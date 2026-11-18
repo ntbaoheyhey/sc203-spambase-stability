@@ -34,8 +34,10 @@ def main():
     assert sha('scripts/v28/k7_scale_plan.py') == pm['source_hashes']['k7_scale_plan.py']
     rows = [r for r in cohort['long_proxy_rows'] if r['source_id'] in plan['source_ids']]
     clean_stages = sorted({(r['clean_stage_ref'], r['clean_stage_sha256']) for r in rows})
-    owner = 'lquangnhtt'; job = f'v26-k7-stage-scale-p{args.part}-r1'; ref = owner+'/sc203-'+job
-    assert all(r.startswith(owner+'/sc203-') for r, _ in clean_stages)
+    owner = gm['account']
+    assert owner in ['lquangnhtt', 'aajayagh', 'tietietie']
+    job = f'v26-k7-stage-scale-p{args.part}-r1'; ref = owner+'/sc203-'+job
+    assert all(r.startswith(cohort['recruitment_owner']+'/sc203-') for r, _ in clean_stages)
     folder = Path('outputs/v25/jobs')/job
     assert not folder.exists(), 'Reuse existing shared staging; never replace or relaunch it'
     sources = {'fresh_stage_worker.py': 'scripts/v26/fresh_stage_worker.py',
@@ -47,6 +49,43 @@ def main():
         scale_part=args.part, k7_scale_plan=plan, pilot_gate_result=gr,
         pilot_gate=dict(sha256=sha(gate), next_action=gr['next_action']),
         clean_stages=[dict(ref=r, sha256=h) for r, h in clean_stages], max_transfer_bytes=1_000_000_000)
+    from k7_prerequisites import scale_prerequisite
+    extra_inputs, _ = scale_prerequisite()
+    extra_inputs.append(Path('docs/v29/K7_SCALE_OWNER_ROUTING.md'))
+    if owner != cohort['recruitment_owner']:
+        pilot_stage, pilot_manifest, pilot_result = verified(
+            'v26-k7-stage-long-proxy-r2', 'fresh-stage/result.json')
+        audit_path = Path('outputs/v29/provenance/k7_stage_r2_verified.json')
+        audit = json.loads(audit_path.read_text())
+        assert pilot_manifest['account'] == owner
+        assert pilot_result['native_clean_restage']['all_clean_hashes_match']
+        assert audit['result_sha256'] == sha(pilot_stage)
+        helper = Path('scripts/v29/restore_wav_container.py')
+        files[helper.name] = helper.read_text()
+        for name in ['fresh_stage_worker.py', 'train_stage_worker.py', helper.name]:
+            assert hashlib.sha256(files[name].encode()).hexdigest() == pilot_manifest['source_hashes'][name]
+        originals, bounds = {}, {}
+        for clean_ref, digest in clean_stages:
+            original_path, original_manifest, original = verified(
+                clean_ref.split('/sc203-')[1], 'train-stage/result.json')
+            assert sha(original_path) == digest
+            begin = int(datetime.fromisoformat(original_manifest['start_utc']).timestamp()) - 5
+            end = int(datetime.fromisoformat(original_manifest['end_utc']).timestamp()) + 6
+            assert 0 < end-begin <= 1800
+            for row in original['rows']:
+                if row['eligible_for_cohort']:
+                    originals[row['source_id']] = row
+                    bounds[row['source_id']] = [begin, end]
+            extra_inputs.extend([original_path, original_path.parents[2]/'manifest.json'])
+        ids = list(dict.fromkeys(row['source_id'] for row in rows))
+        assert ids == plan['source_ids']
+        spec['native_clean_restage'] = dict(items=[originals[sid] for sid in ids],
+            dataset_revision=cohort['dataset_revision'], pool_sha256=cohort['sampling_frame_sha256'],
+            max_transfer_bytes=1_000_000_000)
+        spec['restore_peak_timestamps'] = {sid: bounds[sid] for sid in ids}
+        extra_inputs.extend([pilot_stage, audit_path, helper, Path('docs/v29/K7_STAGE_REMEDY.md')])
+    for name, source in files.items():
+        ast.parse(source, filename=name)
     blob = base64.b64encode(zlib.compress(json.dumps(dict(files=files, spec=spec)).encode(), 9)).decode()
     code = ('import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="'+blob+'"\n'
         'if __name__=="__main__":\n'
@@ -54,12 +93,17 @@ def main():
         '    for n,s in b["files"].items():Path(n).write_text(s)\n'
         '    sys.path.insert(0,str(Path.cwd()))\n'
         '    from fresh_stage_worker import main\n    main(b["spec"])\n')
+    if 'native_clean_restage' in spec:
+        code = code.replace('    from fresh_stage_worker import main',
+            '    from train_stage_worker import main as stage_clean\n'
+            '    stage_clean(b["spec"]["native_clean_restage"])\n'
+            '    from fresh_stage_worker import main')
     ast.parse(code)
     inputs = [cp, gate, proof, Path('docs/v26/prereg/K7_SCALE_IMPLEMENTATION.md'),
-              *map(Path, sources.values())]
+              *map(Path, sources.values()), *extra_inputs]
     metadata = dict(id=ref, title='SC203 '+job, code_file='run.py', language='python',
         kernel_type='script', is_private=True, enable_gpu=False, enable_internet=True,
-        dataset_sources=[], kernel_sources=[r for r, _ in clean_stages])
+        dataset_sources=[], kernel_sources=[] if 'native_clean_restage' in spec else [r for r, _ in clean_stages])
     manifest = dict(account=owner, kernel_ref=ref,
         code_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
         inputs=[dict(ref=str(p), sha256=sha(p)) for p in inputs],
@@ -69,6 +113,9 @@ def main():
         timeout_s=3600, attempt=1, created_utc=datetime.now(timezone.utc).isoformat(),
         result_path='fresh-stage/result.json', collect_roots=['fresh-stage'],
         source_ids=plan['source_ids'], phase='scale_proxy', scale_part=args.part)
+    if 'native_clean_restage' in spec:
+        manifest['collect_roots'].append('train-stage')
+        manifest['native_clean_restage'] = True
     folder.mkdir(); (folder/'run.py').write_text(code)
     for n, obj in [('manifest.json', manifest), ('kernel-metadata.json', metadata)]:
         (folder/n).write_text(json.dumps(obj, indent=2)+'\n')

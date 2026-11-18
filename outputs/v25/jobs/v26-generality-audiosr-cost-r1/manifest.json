@@ -54,13 +54,44 @@
     "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
   },
   "script_sha256": "202a7559f870da4bfcb5fe763199a9581f2379a525d246b0adf89eab5553444c",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-generality-audiosr-cost-r1/collected/audiosr-cost/RUN_REGISTRY.csv",
+      "bytes": 1566,
+      "sha256": "b8f02e9f93b5e31d5d76305742619d6b868205019f28965d4f9ea5bcbb7e2f05"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-generality-audiosr-cost-r1/collected/audiosr-cost/model-progress.json",
+      "bytes": 1347,
+      "sha256": "aeba2fafb16cda164977f4dde493f057620c74c623c0210f28b2a464a5c17b24"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-generality-audiosr-cost-r1/collected/audiosr-cost/model-result.json",
+      "bytes": 1475,
+      "sha256": "28b597b074a10b2cd07693cc05ebe51f224495286d7fcab63ea7a7bb35756aef"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-generality-audiosr-cost-r1/collected/audiosr-cost/model-spec.json",
+      "bytes": 15262,
+      "sha256": "ecdba4ac31ac831b77392bff5d821ea7c58393a511ce5f89b1cfd150019641d7"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-generality-audiosr-cost-r1/collected/audiosr-cost/model.log",
+      "bytes": 1025,
+      "sha256": "13661babed2d1cb3baada0d88916027c15b13cb6e3d093cbe0c67836a24b7e84"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-generality-audiosr-cost-r1/collected/audiosr-cost/result.json",
+      "bytes": 5569,
+      "sha256": "66c99219583d2a974f1f86d5af99c7bb15db414f624ff841df4276e2d8045638"
+    }
+  ],
   "start_utc": "2026-11-18T09:02:42.575890+00:00",
-  "end_utc": null,
-  "gpu_hours": 0,
+  "end_utc": "2026-11-18T09:39:02.736624+00:00",
+  "gpu_hours": 0.2510750687222222,
   "cpu_hours": 0,
-  "status": "RUNNING",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "See worker JSON and kernel.log",
   "timeout_s": 1800,
   "attempt": 1,
   "created_utc": "2026-11-18T08:46:48.728290+00:00",
@@ -161,5 +192,20 @@
   "version": 1,
   "kernel_id": 145754379,
   "private_verified": true,
-  "last_checked_utc": "2026-11-18T09:26:22.513244+00:00"
+  "last_checked_utc": "2026-11-18T09:37:24.441509+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-18T09:37:24.441998+00:00",
+    "used_hours": 26.16758388888889,
+    "reserved_hours": 0.0,
+    "available_hours": 3.8324161111111112
+  },
+  "account_quota_used_delta_hours": 0.12744722222222293,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "mnhcutephoomaique/sc203-v26-generality-audiosr-cost-r1",
+    "bytes": 114119,
+    "sha256": "67c4f6e404efd98ab9f71b604c62bd8548e2919204d501848ee971466f62d371",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

@@ -48,7 +48,7 @@ R10 đã chọn trước scale; không chọn lại từ confirmation56. Source-
 
 ## K2: peak được chọn trên TRAIN, mới qua point gate
 
-K2 đủ pilot16; selection8 chọn peak, confirm8 peak−hard raw whole ΔViSQOL +0,002419400 [0; +0,005462836], ΔPQ +0,009071231 [+0,001323223; +0,018106103]. **INCONCLUSIVE_PILOT / SCALE_TO_64**, chưa WIN. Giữ hard/peak cho 48 nguồn mới, xác nhận 56 ngoài selection8. Ba phần inference scale đã COMPLETE và kiểm đủ 48 nguồn mới; cùng pilot có inference64. 171 inference metadata output hashes và sáu identity checks PASS; 12/12 scorer scale đã thu và kiểm, đủ score64. Aggregate confirmation56 PREPARED cùng owner aajayagh, không transport hoặc chấm lại pilot. [Package audit](../../outputs/v29/provenance/k2_scale_aggregate_package_verified.json). [Verdict K2](K2_PILOT_VERDICT.md).
+K2 đủ pilot16; selection8 chọn peak, confirm8 peak−hard raw whole ΔViSQOL +0,002419400 [0; +0,005462836], ΔPQ +0,009071231 [+0,001323223; +0,018106103]. **INCONCLUSIVE_PILOT / SCALE_TO_64**, chưa WIN. Giữ hard/peak cho 48 nguồn mới, xác nhận 56 ngoài selection8. Ba phần inference scale đã COMPLETE và kiểm đủ 48 nguồn mới; cùng pilot có inference64. 171 inference metadata output hashes và sáu identity checks PASS; 12/12 scorer scale đã thu và kiểm, đủ score64. Aggregate confirmation56 RUNNING cùng owner aajayagh, không transport hoặc chấm lại pilot. [Package audit](../../outputs/v29/provenance/k2_scale_aggregate_package_verified.json). [Verdict K2](K2_PILOT_VERDICT.md).
 
 Không dùng confirmation8 để thay peak bằng limiter có số đẹp hơn. Carry factorial vẫn diagnostic; E3/E5 chưa là validated crackle labels. Tập xác nhận scale cố định, không dùng partial scores làm verdict.
 
@@ -67,3 +67,6 @@ All16 raw last3 và aligned chỉ mô tả; aligned ViSQOL có10/16 nguồn vì6
 ## K7: đã có score đầu, chưa đủ cohort để kết luận
 
 K7 khóa64 nguồn/192 variants, stage r2 khớp16 C whole-file hashes và48 X bindings. Waveform16/sáu arms và latent16/two matched arms COMPLETE/verified trên tietietie; registry100/34 rows và hai GPU identities mỗi nhánh PASS.32 scorer packages đã commit; tại08:20 UTC đã kiểm waveform p04:24 hashes,160 cells,16 whole embeddings,8 registry rows, không missing/NA. Chưa aggregate hoặc đọc contrast từ nguồn đơn để gọi verdict. Decision profile giữ chín targets/whole raw/aligned và whole CLAP; không thêm comparator hoặc đổi gates. [Profile](../v29/K7_DECISION_PROFILE.md), [receipt nguồn đầu](../../outputs/v29/provenance/k7_collections/v26-k7-score-pilot-p04-r1.json).
+
+
+Cập nhật 2026-11-18T09:37:11.884226+00:00: K7b đã đủ16 scorer/hash/coverage, aggregate đang chuẩn bị trên tietietie, chưa pilot verdict. Waveform có5/16 scorer đã kiểm. Không dùng từng nguồn để chọn variant hoặc gọi WIN. [Package và coverage](../../outputs/v29/provenance/k7b_pilot_aggregate_package_verified.json).

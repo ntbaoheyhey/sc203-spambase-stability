@@ -192,3 +192,8 @@ Không suy fit T4 từ weights hoặc AGR41 thiếu nguồn. Kiểm riêng môi 
 ## 2026-11-18T08:55:25.052566+00:00 — AudioSR cost probe: logging trước submit
 
 Package r1 còn PREPARED, chưa model call hoặc GPU outcome. Bổ sung một dòng RUN_REGISTRY.csv theo schema hiện hành cho cost probe, tách model sử dụng một GPU khỏi allocation dual-T4 và ghi chi phí toàn job; các trường SonicMaster không áp dụng giữ trống. Log partial trước generate_batch và đọc lại partial khi child timeout, không mặc định model_calls=0 khi không biết. Đây là provenance/ghi lỗi, giữ nguyên source, weights, cohort, FP32, 50steps, seed42 và gate chi phí180s/14GiB. Không thêm numerical fixture/comparator. Package cũ và receipt lưu tại .qa/v29/audiosr_cost_precommit_v1 trước repack; không xóa bằng chứng.
+
+
+## 2026-11-18T09:33:31.550391+00:00 — K7 scale owner trước outcomes
+
+Sửa routing stage có điều kiện để lấy owner của pilot thay hardcode lquangnhtt; tái dùng exact-hash/PEAK remedy r2 đã kiểm, không đổi worker hoặc gate. Chưa package/submit khi pilot chưa SCALE_TO_64. Aggregate tương lai phải cùng owner, không gọi transport tự động cũ. [Chi tiết](../v29/K7_SCALE_OWNER_ROUTING.md).

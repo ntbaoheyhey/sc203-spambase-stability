@@ -1,3 +1,9 @@
+## Cập nhật 2026-11-18T09:45:09.791716+00:00 — K7b đủ pilot, AudioSR lỗi dependency
+
+Đã kiểm độc lập 16/16 scorer latent K7 và 5/16 scorer waveform; aggregate latent `tietietie/sc203-v26-k7-latent-aggregate-pilot-r1` PREPARED, 45 input hashes, cùng owner và không transport. Chưa có pilot verdict hoặc mở scale. K3 có 4/12 scorer scale đã kiểm; K2 aggregate vẫn RUNNING theo exact-ref audit 09:44 UTC. [Package K7b](../../outputs/v29/provenance/k7b_pilot_aggregate_package_verified.json).
+
+AudioSR cost r1 terminal ERROR đã thu, sáu output hashes đã kiểm; thiếu `matplotlib` khi dựng model trên CUDA, zero generate_batch và zero metric calls. Đây là lỗi hạ tầng, không OOM/NOT_CHEAP hoặc kết quả chất lượng. CPU import cũ chỉ import pipeline, chưa kiểm các class config được tải động. [Receipt](../../outputs/v29/provenance/v26-generality-audiosr-cost-r1_verified.json). V29 test60 tiếp tục đóng theo TRAIN_SELECTION_INSUFFICIENT.
+
 # Audit inference SonicMaster — bảng bằng chứng
 
 Ưu tiên hiện hành v29: định vị lỗi bằng tách vocal; K-track tiếp tục nền. Đã kiểm và giả định được tách trong từng hàng. K1+ đã WIN ở scale64; K4 đã hoàn tất khám phá. K5 đã WIN trên confirmation56 với hiệu ứng nhỏ và FAD tăng trong NI; K1+ cũng đã WIN trên đủ64. INCONCLUSIVE khi thiếu bằng chứng không phải kết quả chạy âm tính.
@@ -94,3 +100,8 @@ K2 score64 đã kiểm; aggregate PREPARED cùng owner. K3 full/last3 tiếp sco
 ## 2026-11-18T09:16:58.079650+00:00 — generality và review
 
 AudioSR cost probe đã submit private từ commit72f696df246e62a98738759fd34a9ce1ba9c2652 sau exact-ref absence và quota mới; hiện QUEUED, chưa output GPU/quality. Registry/partial log đã pin trước launch. AGR42 nhập SHA/kiểm ngẫu nhiên1/3/5, chỉ giữ LSD gain sensitivity trong phạm vi; correction1/1 đã giao. [Launch](../../outputs/v29/provenance/audiosr_cost_launch_verified.json), [review](../v29/AGR42_REVIEW.md).
+
+
+## 2026-11-18T09:37:11.884226+00:00 — K7b đủ score pilot
+
+Đã kiểm đủ16/16 latent scorers; aggregate cùng owner tietietie đã chuẩn bị với16 mounts và các input/source hashes PASS, chưa outcome. K3 4/12 scale scorer đã kiểm. AudioSR cost vẫn RUNNING. K7 scale chỉ sửa routing có điều kiện trước outcome, không đổi contracts hoặc mở gate. [Package audit](../../outputs/v29/provenance/k7b_pilot_aggregate_package_verified.json).

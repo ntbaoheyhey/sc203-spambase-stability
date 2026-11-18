@@ -1,3 +1,7 @@
+# Hiệu lực 2026-11-18T09:45:09.791716+00:00 — AudioSR dependency failure đã kiểm
+
+Cost r1 ERROR đã thu và kiểm sáu output hashes. Thiếu matplotlib trong lazy import lúc model construction; chưa generate_batch/metric, không có cost verdict. Sẽ dùng một remedy dependency có pin và kiểm class imports trên CPU cùng owner trước retry GPU. Không đổi scientific settings, source, weights hoặc gate; giữ environment r1 và cost r1. K2 aggregate/K3 scale/K7 pilot tiếp tục, v29 test60 đóng. [Receipt](../../outputs/v29/provenance/v26-generality-audiosr-cost-r1_verified.json).
+
 # Hiệu lực 2026-11-18T09:25:53.417779+00:00 — tiếp tục các job đã khóa
 
 2026-11-18T09:25:53.417779+00:00: K2 score64 đã kiểm, aggregate confirmation56 RUNNING trên aajayagh. K3 1/12 scorer scale đã kiểm; full/last3 tiếp tục, common pooled INCOMPLETE và không recompute. K7 17/32 scorer pilot đã kiểm (waveform p00–p04, latent p00–p11); không verdict subset. AudioSR cost probe RUNNING theo exact ref lúc09:23 UTC; chưa có output GPU/quality. AGR42 đã nhập và kiểm claims1/3/5, correction1/1 đã giao. [Snapshot và receipts](../../outputs/v29/provenance/track_progress_20261118T092553Z.json). Không có STOP; scientific gate v29 giữ nguyên.

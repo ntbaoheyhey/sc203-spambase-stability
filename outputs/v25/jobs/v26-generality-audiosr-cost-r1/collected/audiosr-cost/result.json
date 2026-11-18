@@ -1,0 +1,179 @@
+{
+  "status": "ERROR_AUDIOSR_COST_PROBE",
+  "utc": "2026-11-18T09:22:41.430503+00:00",
+  "model_calls": 0,
+  "metric_calls": 0,
+  "official_test_accessed": false,
+  "quality_verdict": "NOT_MEASURED",
+  "source_hashes": {
+    "audiosr_cost_worker.py": "4bfcd53ee622588d7c6cb86a3af8f29d516b9a915f76f602ff899a5c27e51de0",
+    "audiosr_cost_model.py": "74a0d61594154cfd1c8d6e9b975c8099eeb9a8de283dad503dc86b1dae77e60d",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f"
+  },
+  "environment_result_sha256": "875671c5ffed2873a6356413daa4ccb8e3ee2181f8b16842a2728e2cf760d847",
+  "archive_verified": {
+    "path": "runtime.tar.gz",
+    "sha256": "f453717e73925fbe09ca5761993eb4f1e52ccf6ecc7c0ff20d359fb2ad60f22b",
+    "bytes": 2898759600
+  },
+  "upstream_source_hashes_verified": 101,
+  "input_download": {
+    "path": "/kaggle/working/audiosr-cost/X.flac",
+    "sha256": "491387fe579d11dbf3420a9b7da17272db702ccd28cf9afa621153c2cff8b009",
+    "bytes": 1904675
+  },
+  "checkpoint_download": {
+    "path": "/kaggle/working/audiosr-runtime/pytorch_model.bin",
+    "sha256": "8a3506b9619ed32435ce2c115604750c7bddb5ad8502be7b1a3131bde878aa01",
+    "bytes": 6178189563
+  },
+  "setup_wall_s": 422.940294384,
+  "model_result": {
+    "status": "ERROR_AUDIOSR_COST_PROBE",
+    "utc": "2026-11-18T09:29:49.523839+00:00",
+    "model_calls": 0,
+    "metric_calls": 0,
+    "quality_verdict": "NOT_MEASURED",
+    "official_test_accessed": false,
+    "source_id": "1430325",
+    "selected_from": "first locked K1+ TRAIN source; not quality-ranked",
+    "settings": {
+      "dtype": "float32",
+      "device": "cuda:0",
+      "seed": 42,
+      "ddim_steps": 50,
+      "guidance_scale": 3.5,
+      "ddim_eta": 1.0,
+      "n_gen": 1,
+      "use_plms": false,
+      "chunk_seconds": 15,
+      "overlap_seconds": 2,
+      "autocast": false,
+      "tf32": false,
+      "matmul_precision": "highest",
+      "cpu_threads": 2,
+      "cost_gate": {
+        "first_chunk_wall_s_max": 180,
+        "peak_reserved_bytes_max": 15032385536
+      }
+    },
+    "source_commit": "d312fbab9f0e94087d9f2802d03cf184353cc805",
+    "runtime": {
+      "python": "3.10.19 (main, Nov 19 2025, 22:43:44) [Clang 21.1.4 ]",
+      "torch": "2.1.2+cu118",
+      "torchaudio": "2.1.2+cu118",
+      "numpy": "1.23.5",
+      "cuda": "11.8",
+      "cudnn": 8700,
+      "device": "Tesla T4",
+      "total_memory_bytes": 15636037632,
+      "used_gpu_indices": [
+        0
+      ],
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": true,
+      "cudnn_allow_tf32": false,
+      "matmul_allow_tf32": false,
+      "float32_matmul_precision": "highest",
+      "cpu_threads": 2
+    },
+    "phase": "finished",
+    "error": {
+      "type": "ModuleNotFoundError",
+      "detail": "No module named 'matplotlib'"
+    },
+    "wall_s": 22.794320958999947
+  },
+  "child_returncode": 1,
+  "partial_model_result": {
+    "status": "ERROR_AUDIOSR_COST_PROBE",
+    "utc": "2026-11-18T09:29:49.523839+00:00",
+    "model_calls": 0,
+    "metric_calls": 0,
+    "quality_verdict": "NOT_MEASURED",
+    "official_test_accessed": false,
+    "source_id": "1430325",
+    "selected_from": "first locked K1+ TRAIN source; not quality-ranked",
+    "settings": {
+      "dtype": "float32",
+      "device": "cuda:0",
+      "seed": 42,
+      "ddim_steps": 50,
+      "guidance_scale": 3.5,
+      "ddim_eta": 1.0,
+      "n_gen": 1,
+      "use_plms": false,
+      "chunk_seconds": 15,
+      "overlap_seconds": 2,
+      "autocast": false,
+      "tf32": false,
+      "matmul_precision": "highest",
+      "cpu_threads": 2,
+      "cost_gate": {
+        "first_chunk_wall_s_max": 180,
+        "peak_reserved_bytes_max": 15032385536
+      }
+    },
+    "source_commit": "d312fbab9f0e94087d9f2802d03cf184353cc805",
+    "runtime": {
+      "python": "3.10.19 (main, Nov 19 2025, 22:43:44) [Clang 21.1.4 ]",
+      "torch": "2.1.2+cu118",
+      "torchaudio": "2.1.2+cu118",
+      "numpy": "1.23.5",
+      "cuda": "11.8",
+      "cudnn": 8700,
+      "device": "Tesla T4",
+      "total_memory_bytes": 15636037632,
+      "used_gpu_indices": [
+        0
+      ],
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": true,
+      "cudnn_allow_tf32": false,
+      "matmul_allow_tf32": false,
+      "float32_matmul_precision": "highest",
+      "cpu_threads": 2
+    },
+    "phase": "finished",
+    "error": {
+      "type": "ModuleNotFoundError",
+      "detail": "No module named 'matplotlib'"
+    },
+    "wall_s": 22.794320958999947
+  },
+  "error": {
+    "type": "AssertionError",
+    "detail": "Model worker failure; retained log and result"
+  },
+  "wall_s": 451.93512369999996,
+  "gpu_h": 0.2510750687222222,
+  "gpu_h_scope": "Dual-T4 session wall x2; model uses only cuda:0",
+  "registry_sha256": "b8f02e9f93b5e31d5d76305742619d6b868205019f28965d4f9ea5bcbb7e2f05",
+  "files": [
+    {
+      "path": "RUN_REGISTRY.csv",
+      "sha256": "b8f02e9f93b5e31d5d76305742619d6b868205019f28965d4f9ea5bcbb7e2f05",
+      "bytes": 1566
+    },
+    {
+      "path": "model-progress.json",
+      "sha256": "aeba2fafb16cda164977f4dde493f057620c74c623c0210f28b2a464a5c17b24",
+      "bytes": 1347
+    },
+    {
+      "path": "model-result.json",
+      "sha256": "28b597b074a10b2cd07693cc05ebe51f224495286d7fcab63ea7a7bb35756aef",
+      "bytes": 1475
+    },
+    {
+      "path": "model-spec.json",
+      "sha256": "ecdba4ac31ac831b77392bff5d821ea7c58393a511ce5f89b1cfd150019641d7",
+      "bytes": 15262
+    },
+    {
+      "path": "model.log",
+      "sha256": "13661babed2d1cb3baada0d88916027c15b13cb6e3d093cbe0c67836a24b7e84",
+      "bytes": 1025
+    }
+  ]
+}
