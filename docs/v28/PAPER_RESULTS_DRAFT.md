@@ -1,6 +1,6 @@
 # Bản nháp kết quả và giới hạn — ưu tiên K
 
-Bản nội bộ ngày 18/11/2026, sau K1+/K5 scale và selection v29. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test60 đã khóa, mọi lựa chọn trên TRAIN; selection v29 không đủ hai separator nên không mở test.
+Bản nội bộ ngày 18/11/2026, sau scale K1+/K2/K3/K5 và selection v29; K7 chưa có verdict scale. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed 20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test 60 đã khóa, mọi lựa chọn trên TRAIN; selection v29 không đủ hai separator nên không mở test.
 
 ## Đơn vị bằng chứng và miền áp dụng
 
@@ -76,7 +76,7 @@ K7a waveform pilot đủ 16 nguồn: **INCONCLUSIVE_PILOT / SCALE_TO_64**, selec
 
 ## K7b: point gate cho phép scale, chưa có gain xác nhận
 
-K7b latent pilot đủ16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo point gate; confirmation8 PQ −0,034053485 với CI dưới0, ViSQOL +0,002725177 với CI cắt0. Không gain/WIN claim. Ba shared stage scale16 đã kiểm trên tietietie; latent inference64 đã qua hash và tám GPU identities; scoring scale tiếp qua dispatcher. Waveform đã có gate riêng chọn N10; xem K7A_PILOT_VERDICT. [Verdict và evidence](../v29/K7B_PILOT_VERDICT.md).
+K7b latent pilot đủ 16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo point gate; confirmation 8 PQ −0,034053485 với CI dưới 0, ViSQOL +0,002725177 với CI cắt 0. Không gain/WIN claim. Ba shared stage scale 16 đã kiểm trên tietietie; latent inference 64 đã qua hash và tám GPU identities. Scoring đủ 64 đã kiểm; aggregate scale đang chạy qua route cùng owner được mô tả bên dưới. Waveform đã có gate riêng chọn N10; xem K7A_PILOT_VERDICT. [Verdict pilot và evidence](../v29/K7B_PILOT_VERDICT.md).
 
 Target raw all16 PQ −0,033309489 [−0,060556345; −0,006868814], ViSQOL −0,010923523 [−0,032035185; +0,005274237]. Aligned cùng dấu. Đây là pilot mô tả; giữ confirmation56 cho scale và không điều chỉnh rule theo kết quả. FAD pilot chỉ point, không CI. Phạm vi proxy không natural full-song; A²SB đã có stepwise audio consensus.
 
