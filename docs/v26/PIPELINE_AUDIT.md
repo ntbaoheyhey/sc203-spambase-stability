@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T13:28:40.526332+00:00 — AGR44-C1 đóng, K7 tiếp đúng cohort
+
+K7a 0/48 và K7b 39/48 scale scorer đã kiểm độc lập; không verdict subset. [Snapshot và exact refs](../../outputs/v29/provenance/track_progress_20261118T132840Z.json). AGR44-C1 nhập đúng SHA, giữ mẫu 2/6/5, chỉ nhận nghĩa NI và phạm vi chưa attribution; loại claim thiếu superiority/OOM và cách gán subreason tổng hợp cho từng separator. Đóng 1/1, không C2. [Review](../v29/AGR44_REVIEW.md). K3 primary NULL đã hoàn tất; localisation test60 đóng và AudioSR quality park giữ nguyên.
+
 ## Cập nhật 2026-11-18T13:17:09.532712+00:00 — giới hạn độ dài metric và K7b 34/48
 
 K3 primary NULL đã push tại 6e14030521 và PR4 đã đọc lại; pooled common INCOMPLETE vẫn giữ nguyên. K7b 34/48 scale scorer đã kiểm, K7a 0/48; không partial verdict. L10 đối chiếu source ghim với phạm vi độ dài upstream, chỉ sửa diễn giải. Formatter K7 chỉ đọc receipt aggregate đầy đủ, đã kiểm AST nhưng chưa chạy vì chưa có aggregate; không fixture hoặc gate mới. R2 vẫn năm trang A4, chỉ trang 3 đổi và đã kiểm trực quan. [Nguồn và hashes](../../outputs/v29/provenance/short_window_metric_scope_reading.json).

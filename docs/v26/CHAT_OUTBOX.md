@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T13:28:40.526332+00:00 — AGR44-C1 đóng, K7 tiếp đúng cohort
+
+K7a 0/48 và K7b 39/48 scale scorer đã kiểm độc lập; không verdict subset. [Snapshot và exact refs](../../outputs/v29/provenance/track_progress_20261118T132840Z.json). AGR44-C1 nhập đúng SHA, giữ mẫu 2/6/5, chỉ nhận nghĩa NI và phạm vi chưa attribution; loại claim thiếu superiority/OOM và cách gán subreason tổng hợp cho từng separator. Đóng 1/1, không C2. [Review](../v29/AGR44_REVIEW.md). K3 primary NULL đã hoàn tất; localisation test60 đóng và AudioSR quality park giữ nguyên.
+
 ## Cập nhật 2026-11-18T13:03:20.839319+00:00 — K3 primary NULL đã kiểm độc lập
 
 K3 **NULL trên confirmation 56**, Z646−B645, primary raw full/last3: ΔPQ +0.015462543 [-0.013532146; +0.045534429], ΔViSQOL -0.003309075 [-0.006048500; -0.000541434]. PQ chưa có superiority, ViSQOL giảm nhẹ; cả năm whole NI gates PASS. Aligned sensitivity INCONCLUSIVE vì last3 ViSQOL chỉ có 37/56 nguồn; 19 cửa sổ dưới 3 s giữ NA. NULL nghĩa là không đạt WIN theo gate, không chứng minh effect bằng 0. Pooled common vẫn INCOMPLETE_COMMON_AGGREGATION; p0 bất biến, không recompute hoặc transport. [Verdict, runtime và hashes](../v29/K3_SCALE_VERDICT.md).
