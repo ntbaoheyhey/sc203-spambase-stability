@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T11:34:32.291806+00:00 — waveform K7 đủ pilot
+
+Đã kiểm độc lập 16/16 scorer waveform; aggregate `tietietie/sc203-v26-k7-aggregate-pilot-r1` PREPARED, đủ 16 mounts cùng owner và 43 input hashes. Admission sau commit, ưu tiên theo dispatcher hiện có; chưa có pilot gate hoặc mở waveform scale. K7b inference64 và 48 scorer scale đã commit tại 258bdc3603.
+
 ## Cập nhật 2026-11-18T11:30:51.787494+00:00 — K7b inference đủ 64 nguồn
 
 K7b inference đủ 64 nguồn: bốn block đã kiểm hashes/identity, tám GPU identity controls và 136 registry rows. Đủ 48 scorer scale đã chuẩn bị trên cùng owner; p2 là 16 gói mới, admission sau commit. K3 10/12 scorer scale, waveform K7 15/16 pilot và K7b 4/48 scale scorer đã kiểm. Chưa aggregate subset hoặc quality verdict scale K3/K7. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T113051Z.json). Test60 giữ đóng, AudioSR quality park theo gate đã khóa.

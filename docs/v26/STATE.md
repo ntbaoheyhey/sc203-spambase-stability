@@ -2,11 +2,11 @@
 DRIFT mục tiêu v29: định vị lỗi bằng tách vocal
 V29 SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT; test60 đóng, F8 trống.
 K1+ WIN64; K2/K5 WIN confirm56 nhỏ; K6/V0 KILL; không claim robotic/generality.
-K3 10/12 scale scorer verified; waveform K7 15/16 pilot verified, còn p15.
+K3 10/12 scale scorer verified; waveform K7 16/16 pilot verified, aggregate PREPARED.
 K3 common pooled INCOMPLETE; không recompute/transport, full/last3 giữ nguyên.
 K7b INCONCLUSIVE_PILOT / SCALE_TO_64; PQ giảm, ViSQOL point>0/CI cắt0.
 K7 stages cả3 và inference64 verified; identity8, registry136;4/48 scale scorer verified.
-K7b p2 score16 PREPARED, commit trước admission; không còn GPU inference cần thu.
+K7b 48 scorers đã commit 258bdc3603; không còn GPU inference cần thu.
 AudioSR NOT_CHEAP:71.010s PASS, reserved14.264GiB FAIL; quality park, không OOM.
 AGR33–42 đóng; AGR43-C1 chưa giao; AGR44 kiểm claim scope bản thảo c12fd40674.
 Automation15 phút ACTIVE giữ nguyên; STOP root/W vắng, disk>161GiB.
