@@ -230,3 +230,8 @@ AudioSR cost-r2 COMPLETE, **NOT_CHEAP_AT_LOCKED_SETTINGS**: chunk đầu mất 7
 ## 2026-11-18T11:55:54.714558+00:00 — K7a pilot và release scale theo gate bất biến
 
 Pilot đã đủ 16 nguồn, hashes và source bindings đã kiểm. Selection 8 chọn N10; confirmation 8 PQ point dương nên SCALE_TO_64, dù cả hai CI cắt 0. Giữ INCONCLUSIVE_PILOT; không đổi sang variant khác theo confirmation. Ba inference packages chỉ N10/L10, tái dùng stages COMPLETE cùng owner; không fixture, cohort, metric hoặc gate mới. Chỉ submit sau commit, quota mới và exact-ref/cap guard. [Verdict](../v29/K7A_PILOT_VERDICT.md).
+
+
+## 2026-11-18T14:13:42.605303+00:00 — K7 same-owner mount remedy 1
+
+HTTP400 + authenticated absence của latent aggregate r1 đã kiểm; nguyên nhân mount count chưa xác nhận. Khóa route bốn bundle16 cùng owner, copy nguyên bytes và rehash trước aggregate; nguyên worker/statistics/gates. Không resubmit r1, không transport/fixture/comparator. [Quyết định và bằng chứng](../v29/K7_MOUNT_REMEDY.md).

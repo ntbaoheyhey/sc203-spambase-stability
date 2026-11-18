@@ -31,7 +31,9 @@ def main():
     proof_path = Path('outputs/v29/provenance') / (item + '_scale_verdict_verified.json')
     proof = read(proof_path)
     assert proof['status'] == 'VERIFIED_K7_OWNER_SCALE_AGGREGATE'
-    folder = Path('outputs/v25/jobs') / (prefix + '-owner-aggregate-r1')
+    job = proof['ref'].split('/')[1].removeprefix('sc203-')
+    assert job in [prefix + '-owner-aggregate-r1', prefix + '-owner-aggregate-r2']
+    folder = Path('outputs/v25/jobs') / job
     manifest = read(folder / 'manifest.json')
     assert manifest['status'] == 'COMPLETE' and manifest['end_utc']
     result_path = folder / 'collected' / manifest['result_path']

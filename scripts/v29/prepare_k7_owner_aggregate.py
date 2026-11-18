@@ -142,15 +142,18 @@ def main():
         source_acceptance=acceptance, contract_source_hashes=contract_hashes,
         inference_runtime=dict(rows=runtime, model_load_s_by_worker=loads, worker_wall_s_by_job=walls,
             scope='Full pipeline including export; E10 includes L10 plus restitch; latent shared initialization charged once per arm; setup separate'))
-    prepared = package(prefix + '-owner-aggregate-r1', owner, files, spec, inputs,
-        'k7-owner-aggregate', [p['ref'] for p in parts])
+    # The direct64 latent package is immutable after its HTTP400. New waveform
+    # aggregation requires the same-owner byte bundles, never another64 save.
+    assert not args.latent, 'Use prepare_k7_owner_aggregate_remedy.py for rejected latent r1'
+    from prepare_k7_score_bundles import routed_aggregate
+    prepared = routed_aggregate(prefix + '-owner-aggregate-r1', owner, files, spec, inputs, False)
     prepared['manifest']['collect_roots'] += ['k7-scale-scalars', 'k7-scale-finish']
     folder = Path('outputs/v25/jobs') / prepared['job']; folder.mkdir(exist_ok=False)
     (folder / 'run.py').write_text(prepared['code'])
     for name, key in [('manifest.json', 'manifest'), ('kernel-metadata.json', 'metadata')]:
         (folder / name).write_text(json.dumps(prepared[key], indent=2) + '\n')
     print(json.dumps(dict(job=prepared['job'], owner=owner, confirmation_sources=56,
-        score_mounts=64, embedding_transport=False, submitted=False)))
+        score_mounts=4, original_scores=64, embedding_transport=False, submitted=False)))
 
 
 if __name__ == '__main__':

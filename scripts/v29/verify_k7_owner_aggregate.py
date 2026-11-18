@@ -23,10 +23,13 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--latent', action='store_true')
+    parser.add_argument('--job')
     args = parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     prefix, item = ('v26-k7-latent', 'k7b') if args.latent else ('v26-k7', 'k7')
-    folder = Path('outputs/v25/jobs') / (prefix + '-owner-aggregate-r1')
+    job = args.job or prefix + '-owner-aggregate-r1'
+    assert job in [prefix + '-owner-aggregate-r1', prefix + '-owner-aggregate-r2']
+    folder = Path('outputs/v25/jobs') / job
     manifest = read(folder / 'manifest.json')
     assert manifest['status'] == 'COMPLETE' and manifest['end_utc'] and manifest['private_verified']
     assert sha(folder / 'run.py') == manifest['script_sha256']
@@ -52,6 +55,13 @@ def main():
     assert spec['source_acceptance']['statistical_sources_unchanged']
     assert spec['source_acceptance']['metrics_recomputed_locally'] is False
     assert len(spec['parts']) == 64
+    if spec.get('same_owner_mount_remedy'):
+        from prepare_k7_score_bundles import bundle_route
+        mounts, _ = bundle_route(args.latent, spec['parts'])
+        assert spec['same_owner_mount_remedy'] == 1 and spec['score_bundles'] == mounts
+        metadata = read(folder / 'kernel-metadata.json')
+        assert metadata['kernel_sources'] == [p['ref'] for p in mounts]
+        assert '    verify_mounts(b["spec"])\n' in (folder / 'run.py').read_text()
     assert [p['source_id'] for p in spec['parts']] == cohort['source_ids']
     for pin in spec['parts']:
         assert pin['ref'].startswith(manifest['account'] + '/sc203-')

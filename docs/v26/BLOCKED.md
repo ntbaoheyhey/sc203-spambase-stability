@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T14:17:31.359984+00:00 — remedy K7 cùng owner
+
+Latent score64 đã kiểm; aggregate r1 save HTTP400 và authenticated exact-ref/profile readback xác nhận absent. Giữ manifest/rejection, không resubmit r1 hoặc nhận nguyên nhân mount count là fact. Bốn bundle16 PREPARED copy nguyên bytes trên tietietie, aggregate sau đó giữ nguyên worker/statistics; không transport hoặc fixture mới. Dispatcher chết sau lỗi đã được khôi phục duy nhất25825/caffeinate25827; automation không đổi. K7a 2/48 scale scorer verified. [Ruling](../v29/K7_MOUNT_REMEDY.md), [package audit](../../outputs/v29/provenance/k7b_bundle_packages_verified.json).
+
 ## Cập nhật 2026-11-18T13:03:20.839319+00:00 — K3 primary NULL đã kiểm độc lập
 
 K3 **NULL trên confirmation 56**, Z646−B645, primary raw full/last3: ΔPQ +0.015462543 [-0.013532146; +0.045534429], ΔViSQOL -0.003309075 [-0.006048500; -0.000541434]. PQ chưa có superiority, ViSQOL giảm nhẹ; cả năm whole NI gates PASS. Aligned sensitivity INCONCLUSIVE vì last3 ViSQOL chỉ có 37/56 nguồn; 19 cửa sổ dưới 3 s giữ NA. NULL nghĩa là không đạt WIN theo gate, không chứng minh effect bằng 0. Pooled common vẫn INCOMPLETE_COMMON_AGGREGATION; p0 bất biến, không recompute hoặc transport. [Verdict, runtime và hashes](../v29/K3_SCALE_VERDICT.md).
