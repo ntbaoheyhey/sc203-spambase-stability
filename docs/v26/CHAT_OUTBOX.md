@@ -1,3 +1,10 @@
+## 2026-11-18T06:17:02.053925+00:00 — v29 không đủ separator, K5 WIN nhỏ, K2 scale
+- Đã kiểm selection r2 COMPLETE: chỉ Mel PASS; SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT.
+- Test60 giữ đóng; chưa có contrasts hoặc quy lỗi VAE/transformer. Báo cáo docs/v29/LOCALISATION_REPORT.md.
+- K5 WIN confirm56 theo prereg; ViSQOL tăng nhỏ, PQ CI cắt0, FAD tăng trong NI; không robotic/generality claim.
+- K2 INCONCLUSIVE_PILOT / SCALE_TO_64 với peak đã chọn; ba stage sẵn có sẽ được admission sau commit.
+- K1+ aggregate, K3 p1/p3 còn RUNNING; common K3 không tính lại. A corrections chưa giao.
+
 # 2026-11-18T06:05:21.388284+00:00 — K5 WIN và v29 không đủ separator
 Đã kiểm K5 aggregate53 hashes, confirmation56 loại selection8: WIN theo prereg ở ViSQOL; hiệu ứng nhỏ.
 Raw ΔViSQOL +0,003278766 [0,001168030;0,005522116]; FAD tăng nhưng còn trong NI margin.

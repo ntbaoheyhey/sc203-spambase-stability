@@ -1,3 +1,9 @@
+# Hiệu lực 2026-11-18T06:17:02.053925+00:00 — v29 gate khoa học đóng test
+
+Selection r2 COMPLETE và đã kiểm output/source/settings/cohort hashes. Verdict SEPARATOR_FLOOR_TOO_HIGH, subreason TRAIN_SELECTION_INSUFFICIENT: chỉ Mel qua, cần tối thiểu hai. Không mở test60 hoặc search thêm separator/ngưỡng; báo cáo LOCALISATION_REPORT đã có. Mel platform CANCEL_ACKNOWLEDGED giữ nguyên cùng worker COMPLETE. K5 WIN cho phép xét generality riêng; K2 pilot SCALE_TO_64, tiếp stage/inference/scoring theo prereg. K1+ aggregate và K3 full đang chạy; pooled common K3 INCOMPLETE không recompute/transport.
+
+## Lịch sử dưới đây, đọc theo thời điểm
+
 # Hiệu lực 2026-11-18T05:54:57.594550+00:00 — TRAIN selection thiếu separator
 
 HTDemucs r2 và SCNet-small r1 đã COMPLETE đủ24 nguồn, mỗi job31 output hashes PASS. Cả hai chỉ FAIL native_resum: max d lần lượt 0.650959 và 0.637129, vượt ngưỡng0,30 đã khóa; các screen khác PASS. Mel-RoFormer r1 đang chạy. Không thể có ít nhất hai separator qua screen trong shortlist này, nên test60 giữ đóng; chưa có aggregate selection receipt hoặc localisation contrast. Không nới ngưỡng, đổi checkpoint hoặc ép mixture consistency sau outcome. Đây là gate khoa học; tiếp tục thu Mel, làm selection receipt/report và K aggregates.

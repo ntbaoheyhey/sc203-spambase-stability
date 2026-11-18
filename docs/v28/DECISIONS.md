@@ -139,3 +139,7 @@ Nhận đúng complete worker evidence của Mel r1 để aggregate selection; g
 ## 2026-11-18T06:07:57.668597+00:00 — selection r1 mount Mel bị từ chối
 
 Giữ rejection r1; remedy r2 đóng đúng ba JSON metadata Mel vào code package private hiện có, sau khi đã thử mount cùng owner. Không audio/weights/embedding/dataset/sharing hoặc model/metric rerun. Hai COMPLETE screens tiếp tục mount. Theo TRAIN_COMPLETION_RULING.md, gate khoa học và test admission không đổi.
+
+## 2026-11-18T06:17:02.053925+00:00 — đóng selection v29 theo gate đã khóa
+
+Selection r2 COMPLETE, receipt train_selection_verified.json kiểm một selection output và 93 screen hashes/settings/cohort; chỉ Mel PASS, dưới tối thiểu hai. Ghi SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT, không mở test60, không đổi ngưỡng/checkpoint hoặc chạy search mới. Không có localisation contrast; không quy nguyên nhân VAE/transformer. Mel platform cancellation giữ nguyên và bằng chứng worker COMPLETE được nhận đúng ruling trước submit. K2 pilot đã chọn peak trên selection8, confirm8 qua point gate; commit ba stage scale sẵn có để dispatcher nhận, không tạo lại package. K5 WIN giữ effect nhỏ và FAD trade-off trong mọi báo cáo.
