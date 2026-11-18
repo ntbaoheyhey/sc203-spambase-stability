@@ -40,6 +40,19 @@ def main():
         assert committed == source.encode(), 'Commit the exact script before GPU'
         committed_manifest = subprocess.check_output(['git','show','HEAD:'+str(path)])
         assert committed_manifest == path.read_bytes(), 'Commit the exact manifest before submission'
+        if folder.name.startswith('v29-'):
+            assert manifest.get('phase') == 'train_selection', 'Test needs a committed TRAIN selection authority'
+            assert manifest.get('new_test_compute') is False
+            assert manifest.get('v29_authority') == 'docs/v29/PREREG_LOCALISATION.md'
+            reading = [Path(p) for p in ['docs/v29/REQUEST_v29.md',
+                'docs/v29/LEARNING_v29.md', 'docs/v29/PREREG_LOCALISATION.md',
+                'docs/v29/TEST_SUBSET_RULING.md', 'docs/v26/STATE.md']]
+            manifest['v29_pre_submit_readback'] = [dict(path=str(p),
+                sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in reading]
+            for pin in manifest['inputs']:
+                local = Path(pin['ref']); raw = local.read_bytes()
+                assert hashlib.sha256(raw).hexdigest() == pin['sha256'], str(local)
+                assert subprocess.check_output(['git', 'show', 'HEAD:'+str(local)]) == raw, str(local)
         if folder.name.startswith(('v26-', 'v28-')):
             # v26 jobs share the established queue/capacity/exact-ref guard.
             # Bind current instructions and require committed prereg bytes.

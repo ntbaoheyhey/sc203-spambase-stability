@@ -109,3 +109,9 @@ Audit ban đầu gặp khác hash CSV vì W1 packager dùng read_text() đổi C
 
 ## 2026-11-18T05:15:44.258645+00:00 — stage TRAIN v29 và admission
 Chuẩn bị stage24 TRAIN cùng owner lquangnhtt, mount clean stage COMPLETE; chỉ tải X đã khóa và public separator assets trên Kaggle, không load model hoặc test. Mel checkpoint ghim HF LFS SHA; release SCNet không có digest upstream nên hash stage phải được commit trước inference, không gọi đó là author checksum. CPU dispatcher nhận prefix v29 với phase=train_selection, authority đúng prereg và new_test_compute=false; chưa mở bất kỳ test job nào. v29 priority theo mentor, không preempt K; cap/exact-ref/commit guards giữ nguyên.
+
+## 2026-11-18T05:23:06.204136+00:00 — kích hoạt staging TRAIN v29
+
+Đã kiểm GitHub commit `696bbf1edb`, STOP W/root đều vắng và disk trên 50 GB. Review package `v29-train-stage-r1` chỉ lấy C/X của TRAIN24 đã khóa cùng owner lquangnhtt, kiểm lineage/hash và tải assets công khai có pin; không load model, tính metric hoặc mở test. Receipt `outputs/v29/provenance/train_stage_package_review.json`. SCNet chưa có author digest: hash trên Kaggle và commit digest quan sát trước inference; chưa gọi checkpoint tương thích khi chưa load.
+
+Thêm guard v29 ở entry submit: chỉ train_selection, new_test_compute=false, authority đúng prereg và mọi input trùng bytes đã commit. Reload đúng một dispatcher tại cửa sổ idle sau commit để nhận priority v29; không hủy job hoặc thay automation. K1+/K5 aggregate đang RUNNING; K2 p3 COMPLETE cần kiểm collection. K3 giữ full-only p0, không recompute common.
