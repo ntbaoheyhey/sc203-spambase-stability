@@ -1,0 +1,101 @@
+{
+  "config": {
+    "mode": "EXACT",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": true,
+    "stitch": "fix",
+    "save_chunks": false,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 1
+  },
+  "input_frames": 1323000,
+  "decoded_frames": [
+    1323008
+  ],
+  "stitched_frames": 1323000,
+  "output_frames": 1323000,
+  "common_frames": 1323000,
+  "starts": [
+    0
+  ],
+  "n_chunks": 1,
+  "gain_db": 0.0,
+  "timings": {
+    "load_s": 0.0,
+    "io_s": 0.0,
+    "vae_encode_s": 1.50528481799995,
+    "inference_s": 1.6910655540000334,
+    "vae_decode_s": 1.9112933289999887,
+    "stitch_s": 0.0653990330000056
+  },
+  "trace": [
+    {
+      "stage": "encoded",
+      "shape": [
+        1,
+        64,
+        646
+      ],
+      "dtype": "torch.float32",
+      "samples": 646,
+      "rms": 1.1772851943969727,
+      "peak": 6.229389667510986,
+      "clamp_hits": 15773,
+      "over_range": 15773,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1323008
+      ],
+      "dtype": "torch.float32",
+      "samples": 1323008,
+      "rms": 0.19353510439395905,
+      "peak": 1.1399571895599365,
+      "clamp_hits": 86,
+      "over_range": 86,
+      "nonfinite": 0
+    }
+  ],
+  "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+  "wall_s": 5.183604675000026,
+  "run_id": "f7df727500224b49a496574e941a4b23",
+  "pad_trace": [
+    {
+      "input_frames": 1323008,
+      "latent_shape": [
+        1,
+        64,
+        646
+      ],
+      "padding": "zero"
+    }
+  ],
+  "padding": "zero",
+  "audio_ids_length": 646,
+  "original_audio_ids_restored": true,
+  "export_s": 0.05391528499995957,
+  "arm": "Z646",
+  "source_id": "1125420",
+  "selection_half": false,
+  "pass1_reused_runtime_s": 0.0,
+  "pipeline_s_including_export": 5.237519959999986,
+  "clean_reference_access": false,
+  "pilot_gate_sha256": "4e8e78a8c6b550b89075f4e8a75d4425bec20e447b7b77c3c28748d9289b734a",
+  "runtime_scope": "Same pilot pipeline; self reference includes full zero_g1 pass1 and export"
+}

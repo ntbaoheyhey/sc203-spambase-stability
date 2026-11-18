@@ -177,3 +177,8 @@ K3 full pilot đã kiểm theo receipt k3_pilot_verdict_verified.json; point gat
 Trước score scale K3, dùng aggregate cùng aajayagh với full1323000/last3, confirmation56 ngoài selection8 và giữ common INCOMPLETE_COMMON_AGGREGATION. Không recompute common p0, không mount ERROR, không transport hoặc subset verdict. Scalar/FAD/finish/plan, bootstrap10000/seed20261117 và gates giữ nguyên byte.
 
 Đọc source map phát hiện preparer K2 cũ chỉ cho khác paired_score_worker, trong khi scale đã dùng boundary wrapper sửa write-once setup/reuse từ remedy K3. Đây là lỗi guard của preparer, chưa phải lỗi Kaggle hoặc numerical parity. Chấp nhận đúng hai wrapper hashes đã có package/collection: pilot K2 cũ và wrapper hiện hành đã kiểm K3. Hai đường đều gọi paired_main với cùng support/frames/output root; wrapper mới chuyển setup receipt vào từng support và giữ common p0, không đổi metric. Ghim từng map theo phase, không bỏ assert toàn bộ source map, không comparator/fixture mới. Bổ sung source audit trước package aggregate.
+
+
+## 2026-11-18T08:00:52.263944+00:00 — AudioSR CPU import feasibility có giới hạn
+
+Không suy fit T4 từ weights hoặc AGR41 thiếu nguồn. Kiểm riêng môi trường upstream Python3.10.19, pinned PyTorch CUDA11.8 và dependencies trên CPU Kaggle mnhcutephoomaique; không audio/model weights/inference. Source/tokenizer/runtime assets pin trước package; source bất biến, chỉ local tokenizer directory để import offline. Sau khi đủ dependency/import mới lập cost probe riêng. Dispatcher thêm đúng prefix v26-generality, cùng lock/cap và commit trước admission; không thêm dispatcher/automation. [Kế hoạch](../v26/prereg/AUDIOSR_FEASIBILITY.md).

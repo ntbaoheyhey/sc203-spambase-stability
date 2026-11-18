@@ -121,7 +121,7 @@ def rank(path):
 def candidate(path):
     name=path.parent.name
     if name.startswith(('v26-k4-','v26-train-c-','v26-pilot-tests-','v26-k1plus-','v26-k6-',
-                        'v26-boundary-tests-','v26-k2-','v26-k3-','v26-k5-','v26-k7-','v28-v0-','v29-')):
+                        'v26-boundary-tests-','v26-k2-','v26-k3-','v26-k5-','v26-k7-','v26-generality-','v28-v0-','v29-')):
         return True
     return (name.startswith(('ear-pair-','w2-score-','w2-aggregate-','w3-score-p','w3-aggregate-','w4-',
                             'r1-examples-','w5-audit-','a-analysis-','a-ofat-','a-importance-','transport-mentor-')) or
