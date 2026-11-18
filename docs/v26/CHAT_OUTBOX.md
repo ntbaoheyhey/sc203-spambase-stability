@@ -1,3 +1,9 @@
+## 2026-11-18T15:39:22.324641+00:00 — hình scale từ kết quả đã kiểm
+
+Đã render K1+/K2/K3/K5 từ mean/CI sẵn có, không tính lại metric/bootstrap. PDF/SVG/PNG có hash; kiểm trực quan labels, CI, số và giới hạn không bị cắt. Vùng primary, pipeline runtime và whole FAD tách rõ; WIN/NULL là verdict toàn prereg, không riêng từng panel. [Hình và caption](../v29/K_SCALE_FIGURE.md), [receipt](../../outputs/v29/provenance/k_scale_figure_review.json).
+
+K7a 25/48 scale scorer đã kiểm; latent score64 đủ, aggregate-r2 RUNNING theo exact ref lúc 15:39 UTC. Không đưa pilot/partial K7 vào hình. Commit f905f3ce52 đã push/kiểm GitHub; R2 giữ snapshot14:44. Đã kiểm lại 110 link và hashes kết quả cũ, K3/localisation giữ nguyên. [Audit evidence](../../outputs/v29/provenance/paper_existing_evidence_20261118T153139Z.json).
+
 ## 2026-11-18T14:45:51.251698+00:00 — K7b aggregate-r2 đã chạy
 Đã kiểm: bốn bundle-r2 COMPLETE, aggregate-r2 private RUNNING từ commit43e32b6f; không duplicate hoặc đổi statistics.
 K7a 10/48, K7b 48/48 scale scorers verified tại14:44 UTC; chưa verdict scale.

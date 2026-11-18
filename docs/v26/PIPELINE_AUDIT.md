@@ -1,3 +1,13 @@
+## 2026-11-18T15:39:22.324641+00:00 — hình scale từ kết quả đã kiểm
+
+Đã render K1+/K2/K3/K5 từ mean/CI sẵn có, không tính lại metric/bootstrap. PDF/SVG/PNG có hash; kiểm trực quan labels, CI, số và giới hạn không bị cắt. Vùng primary, pipeline runtime và whole FAD tách rõ; WIN/NULL là verdict toàn prereg, không riêng từng panel. [Hình và caption](../v29/K_SCALE_FIGURE.md), [receipt](../../outputs/v29/provenance/k_scale_figure_review.json).
+
+K7a 25/48 scale scorer đã kiểm; latent score64 đủ, aggregate-r2 RUNNING theo exact ref lúc 15:39 UTC. Không đưa pilot/partial K7 vào hình. Commit f905f3ce52 đã push/kiểm GitHub; R2 giữ snapshot14:44. Đã kiểm lại 110 link và hashes kết quả cũ, K3/localisation giữ nguyên. [Audit evidence](../../outputs/v29/provenance/paper_existing_evidence_20261118T153139Z.json).
+
+## Cập nhật 2026-11-18T15:39:12.108734+00:00 — K7a 25/48 scale đã kiểm
+
+Waveform 25/48 và latent 48/48 scale scorer verified; latent aggregate-r2 RUNNING lúc 2026-11-18T15:39:09.041670+00:00. Không subset verdict hoặc đổi scientific gate. Dispatcher25825/caffeinate25827 duy nhất; exact refs không trùng. Commit f905f3ce52 đã push/kiểm GitHub; PR4 giữ draft và R2 giữ snapshot14:44 có nhãn thời điểm rõ. AGR43-C1/AGR45-C1 chưa giao. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T153912Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T153912Z.json).
+
 ## Cập nhật 2026-11-18T15:33:16.229238+00:00 — K7a 24/48 scale đã kiểm
 
 Waveform 24/48 và latent 48/48 scale scorer verified; latent aggregate-r2 RUNNING lúc 2026-11-18T15:33:13.853487+00:00. Không subset verdict hoặc đổi scientific gate. Dispatcher25825/caffeinate25827 duy nhất; exact refs không trùng. Commit7e6da41147 đã push/kiểm GitHub; PR4 giữ draft và R2 giữ snapshot14:44 có nhãn thời điểm rõ. AGR43-C1/AGR45-C1 chưa giao. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T153316Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T153316Z.json).

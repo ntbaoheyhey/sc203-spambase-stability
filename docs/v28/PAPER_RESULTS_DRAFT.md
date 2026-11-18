@@ -6,6 +6,8 @@ Bản nội bộ ngày 18/11/2026, sau scale K1+/K2/K3/K5 và selection v29; K7 
 
 Nguồn được gọi là fresh khi chưa thuộc các lượt SC203 đã loại trừ trước lúc khóa cohort; đó vẫn là official TRAIN. Không diễn giải fresh là dữ liệu SonicMaster chắc chắn chưa gặp khi huấn luyện. K4 dùng archived TRAIN và được ghi riêng là khám phá. K7 dùng proxy ghép degraded variants của cùng excerpt; nhiều cửa sổ của một nguồn không phải các nguồn độc lập. Các phép xác nhận báo theo nguồn và can thiệp đã pin, không là đánh giá official test hoặc bài nhạc liên tục tự nhiên.
 
+[Hình mean/CI và bảng provenance](../v29/K_SCALE_FIGURE.md) trình bày các aggregate scale đã kiểm, giữ riêng vùng primary, cohort và chiều delta; không gộp các K thành một effect.
+
 ## Bỏ chunk dư: replication đã xác nhận tại64
 
 Trên16 nguồn TRAIN mới của K1+, single-pass S_on so với official-loop S_off tăng PQ ở tail20s–hết common support: Δ+0.2662, CI95[+0.1816;+0.3529]; ViSQOL Δ+0.2252,[+0.1628;+0.2918]. Whole-clip tương ứng là PQ+0.0885,[+0.0604;+0.1173] và ViSQOL+0.0750,[+0.0552;+0.0957]. Các khoảng này là pilot theo nguồn, chưa là xác nhận ở scale. [PQ](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/contrasts-pq.jsonl), [ViSQOL](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/contrasts-visqol.jsonl).
