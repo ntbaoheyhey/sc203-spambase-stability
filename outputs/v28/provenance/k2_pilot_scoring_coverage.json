@@ -1,5 +1,5 @@
 {
-  "observed_utc": "2026-11-17T22:06:34.212563+00:00",
+  "observed_utc": "2026-11-18T02:24:11.604677+00:00",
   "cohort_path": "outputs/v26/cohorts/k2_train64.json",
   "cohort_sha256": "2ae74b3596de32f120f0bf20a361415d0eadba5c2639786da0e5d5661c089817",
   "shard_allocation": "pilot_source_ids[part::4]",
@@ -26,8 +26,8 @@
     },
     {
       "kernel_ref": "aajayagh/sc203-v26-k2-score-pilot-p1-r1",
-      "status": "RUNNING",
-      "collected": false,
+      "status": "COMPLETE",
+      "collected": true,
       "held": false,
       "source_ids": [
         "2066581",
@@ -87,31 +87,41 @@
   ],
   "verified_score_sources": [
     "43883",
+    "2066581",
     "1954581",
+    "1257057",
     "1407896",
-    "850704"
+    "1107893",
+    "850704",
+    "1387619"
   ],
   "verified_selection_sources": [
     "43883",
-    "1954581"
+    "2066581",
+    "1954581",
+    "1257057"
   ],
   "verified_confirmation_sources": [
     "1407896",
-    "850704"
+    "1107893",
+    "850704",
+    "1387619"
   ],
-  "scored_pilot_n": 4,
+  "scored_pilot_n": 8,
   "pilot_n": 16,
-  "scored_selection_n": 2,
+  "scored_selection_n": 4,
   "selection_n": 8,
-  "scored_confirmation_n": 2,
+  "scored_confirmation_n": 4,
   "confirmation_n": 8,
   "p0_verification": "outputs/v28/provenance/k2_pilot_p0_verified.json",
-  "both_submitted_parts_would_cover": {
-    "selection_n": 4,
-    "confirmation_n": 4
-  },
   "held_job_count": 16,
   "arm_selection_allowed": false,
   "pilot_aggregate_allowed": false,
-  "scientific_computation_on_mac": false
+  "scientific_computation_on_mac": false,
+  "p1_verification": "outputs/v28/provenance/k2_pilot_p1_verified.json",
+  "both_completed_parts_cover": {
+    "selection_n": 4,
+    "confirmation_n": 4
+  },
+  "active_score_refs": []
 }

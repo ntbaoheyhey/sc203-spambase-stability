@@ -1,3 +1,11 @@
+## 2026-11-18T02:25:29.275756+00:00 — K2 p1 COMPLETE, độ phủ pilot 8/16
+Đã kiểm: 132 output hashes, 24 source hashes, 8 input hashes; đủ 240 cells quyết định/80 whole embeddings.
+40 registry rows do dispatcher nhập khớp nguyên bản; nguồn `outputs/v28/provenance/k2_pilot_p1_verified.json`.
+K2 có điểm 8/16, gồm 4/8 selection và 4/8 confirmation; p0/p1 đã thu, p2/p3 giữ khóa. Không chọn limiter hoặc viết pilot verdict.
+Hàng đợi SC203 đã kiểm không còn job hoạt động; 16 holds giữ nguyên. Blocker không thể tự hết bằng cách poll các refs đã COMPLETE.
+R2/audit/PAPER_DECISION cập nhật bằng chứng; hồ sơ vẫn chưa đủ cho mục tiêu venue. Research chưa hoàn thành.
+Không submit/hủy/thu trùng, không tính metric trên Mac; A/learning đã đóng, K7/generality/F8 không đổi.
+
 ## 2026-11-17T22:06:34.212563+00:00 — K2 p0 COMPLETE, bằng chứng đã kiểm
 Đã kiểm: 132 output hashes, 24 source hashes, 8 input hashes; đủ 240 cells quyết định/80 whole embeddings, không thiếu metric quyết định.
 40 registry rows do dispatcher nhập khớp nguyên bản; nguồn `outputs/v28/provenance/k2_pilot_p0_verified.json`.

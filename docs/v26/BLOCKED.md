@@ -27,3 +27,8 @@ K6 đã KILL oracle, V0 đã KILL tuyến thử; không mở deployable/V1. K5 q
 
 ## 2026-11-17T22:06:34.212563+00:00 — K2 p0 đã thu, blocker độ phủ còn nguyên
 Đã kiểm receipt `outputs/v28/provenance/k2_pilot_p0_verified.json`: p0 đủ bốn nguồn/132 hashes/40 registry rows, không missing metric ở head/tail/whole. Độ phủ mới là 2/8 selection và 2/8 confirmation; p1 còn RUNNING. Khi p1 xong cũng chỉ 4/8 mỗi nửa, không mở pilot aggregate hoặc chọn limiter. Giữ 16 holds và giới hạn parity remedies; không nới tolerance, position fallback hay mở K5 scorer. [Độ phủ](../../outputs/v28/provenance/k2_pilot_scoring_coverage.json).
+
+## 2026-11-18T02:25:29.275756+00:00 — K2 p1 đã thu; không còn job hoạt động để gỡ blocker
+Đã kiểm `outputs/v28/provenance/k2_pilot_p1_verified.json`: p1 đủ bốn nguồn/132 hashes/40 registry rows, không missing metric ở head/tail/whole. p0/p1 đã hoàn tất nhưng chỉ phủ 8/16, gồm 4/8 selection và 4/8 confirmation; p2/p3 còn khóa. Không chọn limiter hoặc aggregate subset.
+
+`outputs/v28/provenance/k2_p1_collection_controls.json` xác nhận exact p1 COMPLETE, đã thu, không còn active ref trong các manifests SC203 đã kiểm và đủ 16 holds PREPARED. Không còn một job ngoài đang chạy mà hoàn tất sẽ tự mở parity. Mọi learning item và request A tới AGR33 đều đã đóng. Phần thực nghiệm còn lại đang bế tắc dưới gate hiện hành; không được gọi đó là KILL khoa học hoặc hoàn thành nghiên cứu. Muốn thực thi thêm cần chỉ thị mới cho đường chấm điểm hợp lệ; Codex không tự nới tolerance, thêm remedy, đổi profile hoặc bỏ hold.

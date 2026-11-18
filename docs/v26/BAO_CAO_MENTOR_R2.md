@@ -33,7 +33,7 @@ Metadata ghim có 23.500 nguồn TRAIN, mỗi nguồn chỉ một interval 30 s.
 
 # 3. Bảng audit pipeline
 
-[Bảng audit đầy đủ](PIPELINE_AUDIT.md) giữ cả kết quả âm và thiếu bằng chứng. Hiện có K1+/K5 SCALE_TO_64, K6 oracle KILL, V0 KILL tuyến đã thử và K4 INCONCLUSIVE khám phá; chưa có WIN ở scale. Profile scorer rút gọn v28a chưa đạt exact parity trên nguồn pilot; các shard chưa gửi vẫn khóa, còn job đã gửi tiếp tục chạy. Đây là blocker kỹ thuật, không phải kết quả âm của phương pháp. [Audit parity](../../outputs/v28/provenance/decision_parity_r4_verified.json).
+[Bảng audit đầy đủ](PIPELINE_AUDIT.md) giữ cả kết quả âm và thiếu bằng chứng. Hiện có K1+/K5 SCALE_TO_64, K6 oracle KILL, V0 KILL tuyến đã thử và K4 INCONCLUSIVE khám phá; chưa có WIN ở scale. Profile scorer rút gọn v28a chưa đạt exact parity trên nguồn pilot; các shard chưa gửi vẫn khóa. Các scorer K1+/K2 đã gửi trước hold đã hoàn tất và được thu nguyên trạng. Đây là blocker kỹ thuật, không phải kết quả âm của phương pháp. [Audit parity](../../outputs/v28/provenance/decision_parity_r4_verified.json).
 
 | Mục | Câu hỏi | Trạng thái đã kiểm |
 |---|---|---|
@@ -95,6 +95,6 @@ Controls cho thấy codec trên clean làm giảm reconstruction/proxy và nativ
 
 # Phụ lục B. Phần còn thiếu trước giao R2
 
-K2 chia shard đan xen. p0 đã COMPLETE, kiểm đủ 132 output hashes và 40 registry rows: có điểm cho 4/16 nguồn, gồm 2/8 chọn biến thể và 2/8 xác nhận. p1 còn chạy; khi cả hai xong cũng chỉ đủ 4/8 mỗi nửa, phần thiếu ở p2/p3 đang khóa. Chưa được chọn limiter hoặc viết verdict pilot từ tập này. [Độ phủ và receipt p0 đã kiểm](../../outputs/v28/provenance/k2_pilot_scoring_coverage.json).
+K2 chia shard đan xen. p0/p1 đều COMPLETE và đã kiểm; mỗi shard có 132 output hashes và 40 registry rows khớp. Có điểm cho 8/16 nguồn, gồm 4/8 chọn biến thể và 4/8 xác nhận; phần thiếu ở p2/p3 đang khóa. Chưa được chọn limiter hoặc viết verdict pilot từ tập này. [Độ phủ và hai receipt đã kiểm](../../outputs/v28/provenance/k2_pilot_scoring_coverage.json). Hàng đợi SC203 đã kiểm không còn job hoạt động; thời gian trôi qua không tự mở khóa parity.
 
 K1+/K5 còn scoring và analysis scale; K2/K3 chưa đủ pilot verdict. K5 inference đủ 64 nguồn đã kiểm hash/identity, gồm 48 nguồn bổ sung với U10/R10; tập xác nhận 56 nguồn loại 8 nguồn chọn arm. [Receipt inference 64 nguồn](../../outputs/v28/provenance/k5_inference64_verified.json). Profile decision chưa qua exact parity; không đổi gate hoặc chạy thêm remedy để mở scoring. K7 chỉ sau verdict scale K1+; generality chỉ sau K WIN. K6 oracle và V0 đã KILL trong phạm vi thử, không còn là việc cần chạy. K4, long-proxy, Phase A và M1/M2 đã đóng theo phạm vi đã báo. Paper tạm ưu tiên K với V0 âm; chưa đủ scale/generality để kết luận đạt mục tiêu venue. Bản R2 này chưa phải dấu hoàn thành toàn bộ nghiên cứu.
