@@ -1,3 +1,7 @@
+# Cập nhật hiệu lực v28b
+
+2026-11-18T02:59:39.677062+00:00: exact FAIL bên dưới là lịch sử. Ruling `decision_parity_v28b_ruling.json` cho PASS_NUMERICAL và cho phép release decision profile; không thêm parity/comparator. PQ quan sát tái lập tới 1 ULP float32; embedding theo atol1e-6. Gate khoa học giữ nguyên.
+
 # Giới hạn diễn giải parity v28a
 
 Đã mở lại audit r4 và source diff; không chạy thêm fixture, metric hoặc comparator. `outputs/v25/jobs/v26-k1plus-decision-parity-r4/collected/decision-parity/result.json` ghi tolerance0/all_pass=false: bốn giá trị PQ lệch tối đa 4,76837158203125e−07 và 15.360 thành phần embedding lệch tối đa 4,044255435750599e−08. Các mismatch scalar nằm ở S_on raw/aligned whole/tail. Đây là output Kaggle đã có, không tính lại sai khác trên Mac.

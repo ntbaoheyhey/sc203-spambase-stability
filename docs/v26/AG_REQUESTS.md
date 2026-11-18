@@ -154,3 +154,12 @@ Output chính xác `AGR32_SCORING_COVERAGE_CONSISTENCY_CORRECTED.md`, tối đa 
 
 
 2026-11-17T21:24:10.891101+00:00: AGR32/33 đã đóng sau vòng sửa1/1. Giữ facts độ phủ đã kiểm độc lập; loại diễn giải rộng và citation thiếu nguồn theo AG_VERIFY_LOG. Không sửa tiếp hoặc tự mở nhiệm vụ mới; hiện không có request A còn mở.
+
+
+## AGR34 (P1) — 2026-11-18T02:59:39.677062+00:00, crawl lỗi chunked audio ngoài SonicMaster
+Câu hỏi duy nhất: trong Stable Audio Open, AudioLDM2, MusicGen, DiffRhythm và ACE-Step, nguồn công khai nào báo lỗi chunked inference/padding/overlap-add/clock tương tự SkipChunk?
+Output chính xác `AGR34_CROSS_PIPELINE_CHUNK_ISSUES.md`; tối đa10 claims. Mỗi claim cần URL canonical, commit/version hoặc ngày issue/PR, phần thực mở và đoạn evidence ngắn; phân biệt reported/confirmed/fixed, generation/restoration và geometry/redundant compute. Crawl GitHub issues/PR, Reddit, Zhihu, CSDN, Bilibili; ghi truy vấn và giới hạn truy cập khi không có nguồn. Không biến forum report thành lỗi đã xác nhận; không claim novelty hoặc chạy model/code. Đọc `docs/v28/REQUEST_v28b.md`; upstream SonicMaster PR5 clock fix đã biết, không gọi là phát hiện mới. Chỉ ghi thư mục A; mỗi file tối đa một vòng sửa; requests tới AGR33 vẫn đóng.
+
+## AGR35 (P2) — 2026-11-18T02:59:39.677062+00:00, lịch và quy cách venue
+Câu hỏi duy nhất: các đợt nộp phù hợp kế tiếp của ICASSP, Interspeech, ISMIR, WASPAA, TASLP, JAES có deadline, page limit và artifact/evaluation track nào?
+Output chính xác `AGR35_VENUE_SUBMISSION_TABLE.md`; tối đa10 claims, bảng6 venues. Mỗi hàng dẫn URL CFP/author instructions chính thức, edition/year, thời điểm đọc, phần thực mở; deadline có timezone và loại abstract/full/rebuttal, page limit tách references, artifact track ghi Yes/No/Not announced theo nguồn. Journal rolling submission ghi rõ; không dùng deadline năm cũ cho edition chưa công bố. Ranking chỉ thêm nếu nguồn/version được mở trực tiếp, không suy từ D3. Không tự gửi liên hệ/submission, không code/compute, không ghi repo. Mỗi file tối đa một vòng sửa, không mở lại corrections cũ.

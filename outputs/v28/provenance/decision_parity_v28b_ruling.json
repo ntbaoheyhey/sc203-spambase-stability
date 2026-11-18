@@ -1,0 +1,61 @@
+{
+  "schema": "sc203.v28b.decision_parity_ruling.v1",
+  "utc": "2026-11-18T02:59:39.677062+00:00",
+  "status": "PASS_NUMERICAL",
+  "r4_ref": "aajayagh/sc203-v26-k1plus-decision-parity-r4",
+  "r4_job": "v26-k1plus-decision-parity-r4",
+  "r4_outputs": [
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-decision-parity-r4/collected/decision-parity/exact-differences.json",
+      "bytes": 4322731,
+      "sha256": "1bcd0876ed676a96563de7a6393ef21ab9b399d1f9359fd04f606b6e1c2de31d"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-decision-parity-r4/collected/decision-parity/result.json",
+      "bytes": 13155,
+      "sha256": "2eb555e8595ff91669fdd2084bf16fd8d1274fb84504e10399a285964b142c33"
+    }
+  ],
+  "r4_verified_path": "outputs/v28/provenance/decision_parity_r4_verified.json",
+  "r4_verified_sha256": "394233cb961e30d3f7407a3709d0d7eb54ad265c875a2bcc2baea0b6dcb8ff23",
+  "request_path": "docs/v28/REQUEST_v28b.md",
+  "request_sha256": "effe7f3e745f018cb9646ff66f2a3502fe1876071de8fb193d1bae16720ca545",
+  "binding_path": "outputs/v28/provenance/v28a_profile_source_bindings.json",
+  "binding_sha256": "dce184f12cf0e9a1272dc78ba18f5e48db04350451e659793ef2be7151b1b819",
+  "scalar_atol": 1e-05,
+  "clap_component_atol": 1e-06,
+  "rtol": 0,
+  "non_floating_fields_exact": true,
+  "exact_fields": [
+    "source_id",
+    "counts",
+    "support",
+    "flags",
+    "row_order",
+    "NaN_pattern"
+  ],
+  "mismatch_summary": {
+    "rows:pq": {
+      "count": 4,
+      "max_absolute_difference": 4.76837158203125e-07
+    },
+    "embeddings:embedding": {
+      "count": 15360,
+      "max_absolute_difference": 4.044255435750599e-08
+    }
+  },
+  "max_absolute_difference": {
+    "scalar": 4.76837158203125e-07,
+    "clap_component": 4.044255435750599e-08
+  },
+  "decision_profile_release_allowed": true,
+  "basis": "reviewer ruling v28b, float32 1-ULP",
+  "original_exact_all_pass": false,
+  "original_exact_tolerance": 0,
+  "new_parity_job": false,
+  "new_comparator": false,
+  "differences_recomputed": false,
+  "numerical_compute_local": false,
+  "scope_note": "Observed PQ differences are one float32 ULP near 7.87; CLAP reproducibility is bounded separately by the stated absolute tolerance.",
+  "scientific_gate_changes": 0
+}

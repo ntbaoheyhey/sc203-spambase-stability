@@ -38,6 +38,15 @@ def score_configs(script_path, modified_ns):
 
 def rank(path):
     name=path.parent.name
+    # v28b: decision-scale evidence first; scheduling never changes science.
+    if name.startswith('v26-k1plus-score-scale-'):
+        return (-2,0,name)
+    if name.startswith('v26-k5-score-scale-'):
+        return (-2,1,name)
+    if name.startswith('v26-k2-score-pilot-'):
+        return (-2,2,name)
+    if name.startswith('v26-k3-score-pilot-'):
+        return (-2,3,name)
     # Finish frozen pilot decisions before admitting further scale scorers.
     # Scheduling only: never interrupt or duplicate an active exact ref.
     if name.startswith(('v26-', 'v28-')) and '-aggregate-' in name:
@@ -159,6 +168,8 @@ def cycle(held_accounts=()):
                 row=read_json(path)
                 if row['status']=='COMPLETE' and any(Path(o['path']).name=='RUN_REGISTRY.csv' for o in row.get('outputs',[])):
                     command('-m','src.v25.toolkit.registry',str(path))
+                    if path.parent.name.startswith('v26-') and '-score-' in path.parent.name:
+                        command('scripts/v28/update_scorer_registry.py')
                 print(json.dumps(dict(event='CPU_COLLECTED',job=path.parent.name,status=row['status'])),flush=True)
     for path in sorted(targets,key=rank):
         row=read_json(path)

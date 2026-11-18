@@ -1,3 +1,7 @@
+# Cập nhật hiệu lực v28b
+
+2026-11-18T02:59:39.677062+00:00: v28b thay deadlock v28a bên dưới. K1+/K5/K2 scorer được release theo receipt numerical đã pin; K3 được đúng một mount remedy từ COMPLETE. Không còn blocker parity. K7/generality/F8 vẫn giữ gate khoa học.
+
 # Blocker v26 và nhánh tiếp tục
 
 - 17/11 12:23 VN — Sampling frame K1+/K6: receipt fresh_pool_audit với hợp toàn bộ cohort metadata/registry chỉ còn2 nguồn unknown (kiểm selected-only trước đó:68 nguồn, chỉ3 no_vocal), không đủ pilot16 mới. Phương án cụ thể ở prereg/TRAIN_POOL_EXTENSION.md; người dùng đã duyệt mở rộng sampling frame §5.1, receipt train_pool_extension_approval.json. Tiếp bổ sung metadata/label trong khi K4 archived TRAIN và Phase A/M1 chạy; không reuse nguồn cũ để gọi fresh.

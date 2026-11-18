@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 sys.path[:0] = ['scripts/v25','scripts/v26']
 from prepare_scale_analysis import package,unpack,verified
+from decision_parity_acceptance import accepted_parity, proof_arguments
 
 
 def sha(path):
@@ -13,7 +14,7 @@ def sha(path):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--parity-job',required=True,help='Explicit hash-verified PASS receipt; no implicit rejected parity attempt');args=parser.parse_args()
+    parser=argparse.ArgumentParser();proof_arguments(parser);args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp = Path('outputs/v26/cohorts/k1plus_train64.json'); cohort = json.loads(cp.read_text()); ids = cohort['source_ids']
     assert len(ids) == len(set(ids)) == 64 and ids[:16] == cohort['pilot_source_ids']
@@ -23,8 +24,7 @@ def main():
     assert fr['all_pass'] and fr['tests'] == 17
     for name,path in [('scale_contract.py','scripts/v26/scale_contract.py'),('test_scale_contract.py','tests/v26/test_scale_contract.py')]:
         assert sha(path) == fm['source_hashes'][name]
-    pp,pm,pr = verified(args.parity_job,'decision-parity/result.json')
-    assert pr['all_pass'] and pr['tests'] == pr['fixture_sources'] == 1 and pr['tolerance'] == 0
+    pp,pm,pr = accepted_parity(args.parity_job,args.ruling)
     accepted = {label:pr[key] for label,key in [('position','historical_score_source_hashes'),('decision','decision_score_source_hashes')]}
     assert [k for k in accepted['position'] if accepted['position'][k] != accepted['decision'][k]] == ['paired_score_worker.py']
     bp=Path('outputs/v28/provenance/v28a_profile_source_bindings.json');bound=json.loads(bp.read_text())

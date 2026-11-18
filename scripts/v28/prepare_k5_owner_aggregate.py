@@ -1,4 +1,4 @@
-"""Package K5 on lquangnhtt only after complete scores and a genuine parity PASS."""
+"""Package K5 on lquangnhtt after complete scores and an accepted parity authority."""
 import argparse
 import hashlib
 import json
@@ -7,13 +7,14 @@ import sys
 sys.path[:0] = ['scripts/v25', 'scripts/v26']
 from prepare_scale_analysis import package, unpack, verified
 from heldout_plan import scale_plan
+from decision_parity_acceptance import accepted_parity, proof_arguments
 
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def prepare(parity_job):
+def prepare(parity_job=None, ruling_path=None):
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     owner = 'lquangnhtt'
     cp = Path('outputs/v26/cohorts/k5_train64.json')
@@ -28,9 +29,7 @@ def prepare(parity_job):
                        ('heldout_plan.py', 'scripts/v26/heldout_plan.py'),
                        ('test_heldout_scale_contract.py', 'tests/v26/test_heldout_scale_contract.py')]:
         assert sha(path) == fm['source_hashes'][name]
-    pp, pm, pr = verified(parity_job, 'decision-parity/result.json')
-    assert pr['status'] == 'COMPLETE_DECISION_PROFILE_PARITY' and pr['all_pass']
-    assert pr['tests'] == pr['fixture_sources'] == 1 and pr['tolerance'] == 0
+    pp, pm, pr = accepted_parity(parity_job, ruling_path)
     for pin in pm['outputs']:
         assert sha(pin['path']) == pin['sha256']
     bp = Path('outputs/v28/provenance/v28a_profile_source_bindings.json')
@@ -132,8 +131,9 @@ def prepare(parity_job):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--parity-job', required=True, help='Explicit verified PASS; failed audits do not release the gate')
-    prepare(parser.parse_args().parity_job)
+    proof_arguments(parser)
+    args = parser.parse_args()
+    prepare(args.parity_job, args.ruling)
 
 
 if __name__ == '__main__':

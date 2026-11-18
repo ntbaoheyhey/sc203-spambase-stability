@@ -1,4 +1,4 @@
-"""Replace held, never-submitted packages only after the single parity fixture passes."""
+"""Replace held, never-submitted packages after exact PASS or the v28b ruling."""
 import argparse
 import ast
 import base64
@@ -14,6 +14,7 @@ sys.path[:0] = ['scripts/v25', 'scripts/v24']
 from prepare_t0 import unpack
 from prepare_ear_pair import verified
 from dispatch_io import exact_ref_before_submit, write_json
+from decision_parity_acceptance import accepted_parity, proof_arguments
 
 
 def sha(path):
@@ -21,11 +22,11 @@ def sha(path):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--parity-job',required=True,help='Explicit hash-verified PASS receipt; no implicit rejected parity attempt');args=parser.parse_args()
+    parser=argparse.ArgumentParser();proof_arguments(parser)
+    parser.add_argument('--item', required=True, choices=['k1plus','k2','k3'])
+    args=parser.parse_args()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
-    proof, pm, pr = verified(args.parity_job, 'decision-parity/result.json')
-    assert pr['status'] == 'COMPLETE_DECISION_PROFILE_PARITY' and pr['all_pass']
-    assert pr['tests'] == pr['fixture_sources'] == 1 and pr['tolerance'] == 0
+    proof, pm, pr = accepted_parity(args.parity_job, args.ruling)
     for pin in pm['outputs']:
         assert sha(pin['path']) == pin['sha256']
     worker = Path('scripts/v26/paired_score_worker.py')
@@ -39,7 +40,7 @@ def main():
     plans = []
     commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     # Validate every candidate before changing any package.
-    for job in hold['jobs']:
+    for job in sorted(j for j in hold['jobs'] if j.startswith('v26-'+args.item+'-')):
         folder = Path('outputs/v25/jobs')/job
         m = json.loads((folder/'manifest.json').read_text())
         assert m['status'] == 'PREPARED' and m.get('v28a_profile_pending')
@@ -82,11 +83,12 @@ def main():
         m['code_commit'] = commit
         m['scoring_profile'] = 'decision'
         m['script_sha256'] = hashlib.sha256(code.encode()).hexdigest()
-        m['inputs'].extend(dict(ref=str(p),sha256=sha(p)) for p in [proof,worker,binding_path,Path('docs/v28/REQUEST_v28a.md')])
+        m['inputs'].extend(dict(ref=str(p),sha256=sha(p)) for p in [proof,worker,binding_path,Path('docs/v28/REQUEST_v28a.md'),Path('docs/v28/REQUEST_v28b.md')])
         del m['v28a_profile_pending']
         (folder/'run.py').write_text(code); write_json(folder/'manifest.json',m)
         receipts.append(dict(job=folder.name,script_sha256=m['script_sha256'],transition=m['profile_transition']))
-    path = Path('outputs/v28/provenance/v28a_decision_packages.json')
+    path = Path('outputs/v28/provenance')/('v28b_decision_packages_'+args.item+'.json')
+    assert not path.exists(), 'Retain the previous transition receipt'
     write_json(path,dict(utc=datetime.now(timezone.utc).isoformat(),jobs=receipts,submitted=False,
                         active_jobs_changed=0,cohorts_changed=0,gate_changes=0))
     print(json.dumps(dict(repackaged=len(receipts),submitted=False,receipt=str(path))))

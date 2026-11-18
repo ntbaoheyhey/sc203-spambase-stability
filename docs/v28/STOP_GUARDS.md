@@ -1,6 +1,6 @@
 # Quy tắc chống dừng và trôi hướng — v28
 
-Bổ sung v28a: mọi lần thức dậy, sau compaction và trước submission đều đọc `docs/v28/REQUEST_v28a.md` cùng resume files. Hold PREPARED có hiệu lực kể cả manifest đã commit. K7 chỉ tiếp tục sau long-proxy đã chấm và verdict scale K1+.
+Bổ sung v28b: mọi lần thức dậy, sau compaction và trước submission đều đọc `docs/v28/REQUEST_v28a.md` và `docs/v28/REQUEST_v28b.md` cùng resume files. Hold v28a được mở bằng ruling v28b đã pin; không chạy parity mới. K7 chỉ tiếp tục sau long-proxy đã chấm và verdict scale K1+.
 
 Bảng dưới giữ nguyên văn yêu cầu người dùng; áp dụng từ phiên này. STOP chỉ được xét từ file hiện tồn tại hoặc lệnh người dùng mới hơn lần resume.
 
@@ -14,3 +14,7 @@ Bảng dưới giữ nguyên văn yêu cầu người dùng; áp dụng từ phi
 | You asked the user something you could decide yourself. | Decide, write the choice and your reason in `docs/v28/DECISIONS.md`, and continue. Ask only for hard stops and F8. |
 | The dispatcher died when the Mac slept. | Start the single dispatcher as `caffeinate -i <dispatcher command>` so the Mac stays awake while it runs. This is not a watchdog. At each wake, check that exactly one dispatcher PID is alive. |
 | You spent hours on infrastructure loops (recovery, CRLF, parity) with no verdict. | After 3 failed remedies on the same infrastructure problem, park it in BLOCKED.md and move to an item that gives a verdict. |
+
+| Gate deadlock: gate kỹ thuật do Codex đặt khóa toàn bộ thực nghiệm, remedies hết rồi dừng. | Phân biệt gate khoa học và gate kỹ thuật; release kỹ thuật có bằng chứng theo PRE-APPROVAL 11/11, ghi lý do/ngưỡng/thời điểm trước outcome phụ thuộc gate rồi làm tiếp. |
+
+Gate khoa học (margin prereg, WIN/KILL, cohort, estimator, seed, F8) không bao giờ được nới. Gate kỹ thuật chỉ kiểm hạ tầng: được gỡ nếu sai khác số học nhỏ hơn margin prereg nhỏ nhất ít nhất 1000 lần, hoặc lỗi nằm ở harness/comparator thay vì dữ liệu. Ruling v28b là preapproval cụ thể cho r4; không mở thêm parity. Không kết thúc với “không còn hành động hợp lệ” khi còn PREPARED. Khi thật sự vướng gate khoa học/người dùng, ghi DECISION_REQUEST với phương án vào CHAT_OUTBOX và tiếp tục paper/A/learning còn hợp lệ.

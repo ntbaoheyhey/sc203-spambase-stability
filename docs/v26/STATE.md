@@ -1,20 +1,18 @@
-2026-11-18T02:27:28.806849+00:00 — v28a; base HEAD bc19d9b399 đã push; K2 p1 đã thu/kiểm, R2 PDF5 trang đã kiểm.
-Mục tiêu: paper A*/A hoặc Q1/Q2; research chưa hoàn thành, chưa có scale WIN.
-K2 aajayagh/sc203-v26-k2-score-pilot-p0-r1 và -p1-r1 COMPLETE/đã thu/kiểm; không thu lại.
-K2 scored8/16 = 4/8 selection + 4/8 confirmation; p2/p3 giữ khóa, không chọn limiter/verdict.
-K1+ scored24/64; hai scale shards đã thu; K5 inference64 verified, chưa score scale.
-K6 oracle KILL; V0 KILL_V0_TESTED_ROUTE; không input/self-ref hoặc V1.
-Parity r4 exact FAIL; 16 holds; không remedy/tolerance/position fallback; K3 ERROR-mount park.
-Không còn active ref trong manifests SC203; không job ngoài nào đang chạy để tự mở hold.
-Dispatcher duy nhất PID10177/caffeinate10178; lịch v28 ACTIVE/15 phút, đúng chat, không tạo trùng.
-K7 tới K1+ scale verdict; generality tới K WIN; F8 trống; same-owner FAD chưa chạy.
-Phase A, C1–C9, V-learning, M1/M2 DONE; A tới AGR33 đã đóng, không request còn mở.
-DRIFT mục tiêu: paired TRAIN CI/NI/runtime; current evidence chưa đủ mục tiêu venue.
-DRIFT hiện tại: hoàn tất xác minh/ghi nhận K2 p1 và R2; mọi thực nghiệm còn lại bị gate khóa.
-DRIFT phạm vi: v28 §5/v28a collection/report; không mở nhánh hoặc nới gate.
+2026-11-18T02:59:39.677062+00:00 — v28b đang thực thi; HEAD0951a95096 đã push trước ruling.
+Mục tiêu: kết thúc K-track, giữ V0 diagnostic, đánh giá paper A*/A hoặc Q1/Q2.
+STOP W/root không tồn tại; disk205GB; dispatcher duy nhất10177/caffeinate10178.
+Lịch v28 ACTIVE15phút cùng chat đã đọc REQUEST_v28b; không tạo lịch trùng.
+Ruling r4 PASS_NUMERICAL đã lưu hash-bound; exact FAIL giữ lịch sử; không parity/comparator mới.
+K1+ scored24/64; ưu tiên release10 scale shards theo decision profile.
+K5 inference64 verified; chuẩn bị12 scale scores sau K1+ release.
+K2 p0/p1 COMPLETE verified;8/16 =4 selection+4 confirmation, tiếp p2/p3.
+K3 đúng1 mount remedy mới từ COMPLETE; K7 tới K1+ scale verdict; generality tới K WIN.
+K6 oracle KILL; V0 KILL; Phase A/M1/M2 đóng; F8 trống, không nghe.
+A: AGR34 cross-pipeline issues và AGR35 venue table vừa giao; tớiAGR33 vẫn đóng.
+DRIFT mục tiêu: paired TRAIN CI/NI/runtime và evidence venue, chưa có scale WIN.
+DRIFT hiện tại: release kỹ thuật theo ruling trước decision-scale outcome.
+DRIFT phạm vi: v28b§1–4, khoa học/estimator/seed không đổi.
 NEXT_ACTIONS:
-1. `cat docs/v28/REQUEST_v28a.md docs/v26/BLOCKED.md`; khi có chỉ thị mới, xác định đường chấm hợp lệ trước hành động.
-2. `cat outputs/v28/provenance/k2_p1_collection_controls.json`; không poll/thu lại refs COMPLETE hoặc chạy verifier đã xong.
-3. `cat outputs/v28/provenance/k2_pilot_scoring_coverage.json`; chỉ cập nhật verdict sau đủ nguồn và gate, không dùng subset.
-Handoff: docs/v28/HANDOFF_20261118T0225Z.md; receipt p1: k2_pilot_p1_verified.json.
-END_REASON: không còn hành động hợp lệ dưới gate hiện tại; parity remedies đã hết, không active job hoặc learning/A mở.
+1. `.qa/v15-remote/bin/python scripts/v28/apply_decision_profile.py --ruling outputs/v28/provenance/decision_parity_v28b_ruling.json --item k1plus` sau sửa preparer.
+2. `.qa/v15-remote/bin/python scripts/v26/prepare_paired_score.py k5 --scale-part 0 --ruling outputs/v28/provenance/decision_parity_v28b_ruling.json` sau kiểm acceptance.
+3. `tail -n 12 .qa/v28/cpu_dispatch.log`; commit package trước dispatch, giữ đúng1 dispatcher.

@@ -9,10 +9,11 @@ from pathlib import Path
 import subprocess
 import sys
 import zlib
-sys.path[:0]=['scripts/v25','scripts/v26']
+sys.path[:0]=['scripts/v25','scripts/v26','scripts/v28']
 from prepare_t0 import unpack
 from prepare_ear_pair import verified
 from heldout_plan import scale_plan
+from decision_parity_acceptance import accepted_parity, proof_arguments
 
 
 def sha(path):
@@ -23,13 +24,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('item', choices=['k1plus', 'k6', 'k2', 'k3', 'k5'])
     parser.add_argument('--profile',choices=['decision','position'],default='decision')
-    parser.add_argument('--parity-job',help='Explicit hash-verified PASS receipt required for decision profile')
+    proof_arguments(parser, required=False)
     phases=parser.add_mutually_exclusive_group()
     phases.add_argument('--scale-part',type=int,choices=range(3))
     phases.add_argument('--deployable',action='store_true')
     args = parser.parse_args()
-    if args.profile == 'decision' and not args.parity_job:
-        parser.error('--profile decision requires an explicit --parity-job with a verified PASS')
+    if args.profile == 'decision' and not (args.parity_job or args.ruling):
+        parser.error('--profile decision requires an exact PASS or hash-bound reviewer ruling')
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     cp = Path('outputs/v26/cohorts') / (args.item+'_train64.json')
     cohort = json.loads(cp.read_text())
@@ -133,10 +134,9 @@ def main():
         diagnostic_inputs.append(Path('docs/v26/prereg/K2_DIAGNOSTIC_FEATURES.md'))
     files.update({n: Path(p).read_text() for n, p in paths.items()})
     if args.profile=='decision':
-        parity,_,checked=verified(args.parity_job,'decision-parity/result.json')
-        assert checked['all_pass'] and checked['tests']==checked['fixture_sources']==1 and checked['tolerance']==0
+        parity,_,checked=accepted_parity(args.parity_job,args.ruling)
         assert checked['decision_score_source_hashes']['paired_score_worker.py']==sha(paths['paired_score_worker.py'])
-        diagnostic_inputs.extend([parity,Path('docs/v28/REQUEST_v28a.md')])
+        diagnostic_inputs.extend([parity,Path('docs/v28/REQUEST_v28a.md'),Path('docs/v28/REQUEST_v28b.md')])
     for n, source in files.items():
         if n.endswith('.py'):
             ast.parse(source, filename=n)
