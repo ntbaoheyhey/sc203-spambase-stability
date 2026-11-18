@@ -98,7 +98,7 @@ Controls cho thấy codec trên clean làm giảm reconstruction/proxy và nativ
 
 # Phụ lục B. Phần còn thiếu trước kết luận nghiên cứu
 
-K1+/K2/K5 scale verdict đã kiểm và báo đủ gain/NI/runtime. K3 inference64 đã kiểm,6/12 scale scorer đã kiểm; full/last3 là primary, pooled common vẫn INCOMPLETE_COMMON_AGGREGATION và common p0 không recompute. ViSQOL dưới3s giữ NA. K7 scale stage p1 verified, latent inference part1 PREPARED; waveform10/16 scorers đã kiểm, chưa aggregate subset. [K2](../v29/K2_SCALE_VERDICT.md), [trạng thái hiện hành](STATE.md).
+K1+/K2/K5 scale verdict đã kiểm và báo đủ gain/NI/runtime. K3 inference64 đã kiểm,7/12 scale scorer đã kiểm; full/last3 là primary, pooled common vẫn INCOMPLETE_COMMON_AGGREGATION và common p0 không recompute. ViSQOL dưới3s giữ NA. K7 scale stages cả3 verified; latent part0 verified16 nguồn/identity2,16 scorers đã chuẩn bị; part1/2 đã submit; waveform10/16 scorers đã kiểm, chưa aggregate subset. [K2](../v29/K2_SCALE_VERDICT.md), [trạng thái hiện hành](STATE.md).
 
 K5 scale WIN nhỏ đã báo superiority/NI, FAD trade-off và runtime. AudioSR cost r1 ERROR đã thu và kiểm: thiếu matplotlib khi dựng model trên CUDA, chưa generate_batch hoặc metric. Đây là lỗi hạ tầng, chưa có first-chunk cost/quality verdict. CPU remedy1 đã PASS, cost-r2 đã submit riêng và đang QUEUED theo exact-ref10:27UTC; source, weights, settings và cost gate giữ nguyên. AGR42 correction1/1 đã nhập/kiểm và đóng; chỉ giữ gain sensitivity/global-scale distinction, không đổi preprocessing/gate.
 

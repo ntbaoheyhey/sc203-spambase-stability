@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T10:47:47.336418+00:00 — K7b scale p0 qua identity/hash
+
+K7b scale p0 COMPLETE và kiểm23 output hashes,64 remote audio pins, hai GPU identities,34 registry rows;16 nguồn với W_grid/L_grid. Không tải audio hoặc tính metric trên Mac.16 scorer decision đã chuẩn bị, source hashes trùng pilot; admission chỉ sau commit và slot CPU. Part1/2 đã submit private, không duplicate. K3 vẫn7/12 scorer scale verified, không subset verdict; waveform K7 còn scoring. [Receipt p0](../../outputs/v29/provenance/k7_latent_scale_p0_inference_verified.json).
+
 ## Cập nhật 2026-11-18T10:29:25.822444+00:00 — K2 scale WIN đã kiểm
 
 K2 **WIN trên confirmation56**, peak−hard: raw whole ΔPQ +0.008421821 [+0.004246652; +0.012658242], ΔViSQOL +0.003301656 [+0.001601818; +0.005266608]. Cả năm whole CI-bound NI gates PASS; aligned sensitivity cũng WIN. FAD +0.000005069 [-0.004776638; +0.005459695] chỉ NI, không superiority. Runtime tăng +0.025690855 [+0.012568213; +0.039273866] s/source. Selection8 đã loại khỏi xác nhận; gain nhỏ, không claim cảm nhận/robotic hoặc generality. [Verdict và hashes](../v29/K2_SCALE_VERDICT.md).

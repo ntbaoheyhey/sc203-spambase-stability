@@ -1,3 +1,7 @@
+# Hiệu lực 2026-11-18T10:47:47.336418+00:00 — dependency AudioSR đã giải quyết, compute tiếp tục
+
+Env-r2 PASS_CPU_CONFIG_IMPORT_ONLY, cost-r2 đã submit một lần và còn QUEUED theo exact-ref10:45UTC. Chưa first-chunk/quality verdict. K2 scale WIN đã kiểm/ghi báo cáo; K3/K7 tiếp đúng gate, K7 latent p0 qua identity/hash và chuẩn bị scoring. Không có blocker hạ tầng mới; v29 test60 vẫn đóng theo TRAIN_SELECTION_INSUFFICIENT, không nới scientific gate.
+
 # Hiệu lực 2026-11-18T09:45:09.791716+00:00 — AudioSR dependency failure đã kiểm
 
 Cost r1 ERROR đã thu và kiểm sáu output hashes. Thiếu matplotlib trong lazy import lúc model construction; chưa generate_batch/metric, không có cost verdict. Sẽ dùng một remedy dependency có pin và kiểm class imports trên CPU cùng owner trước retry GPU. Không đổi scientific settings, source, weights hoặc gate; giữ environment r1 và cost r1. K2 aggregate/K3 scale/K7 pilot tiếp tục, v29 test60 đóng. [Receipt](../../outputs/v29/provenance/v26-generality-audiosr-cost-r1_verified.json).

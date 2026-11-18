@@ -1,0 +1,87 @@
+{
+  "utc": "2026-11-18T10:40:39.605508+00:00",
+  "status": "VERIFIED_LAUNCHES",
+  "launches": [
+    {
+      "kernel_ref": "tietietie/sc203-v26-k7-latent-inference-scale-p0-r1",
+      "submission_commit": "18251c763a76ae095b29db314f00ef8a55c5aaaa",
+      "private_verified": true,
+      "quota_before": {
+        "observed_utc": "2026-11-18T10:36:01.773633+00:00",
+        "used_hours": 22.023527289444445,
+        "reserved_hours": 0.0,
+        "available_hours": 7.976472710555556
+      },
+      "capacity_before": {
+        "observed_utc": "2026-11-18T10:36:00.652736+00:00",
+        "known_active": [
+          {
+            "kernel_ref": "tietietie/sc203-v26-k7-latent-inference-scale-p1-r1",
+            "status": "QUEUED"
+          }
+        ],
+        "limit": 2,
+        "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+      },
+      "exact_ref_pre_submit": {
+        "observed_utc": "2026-11-18T10:36:04.223523+00:00",
+        "kernel_ref": "tietietie/sc203-v26-k7-latent-inference-scale-p0-r1",
+        "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+        "status_http": 403,
+        "profile": {
+          "account": "tietietie",
+          "pages": 3,
+          "scoped_refs": 110,
+          "dropped_out_of_scope": 1,
+          "fully_paginated": true
+        },
+        "read_only": true
+      }
+    },
+    {
+      "kernel_ref": "tietietie/sc203-v26-k7-latent-inference-scale-p1-r1",
+      "submission_commit": "a95828f3fa283e9043e927cd0bf532f4a010e39c",
+      "private_verified": true,
+      "quota_before": {
+        "observed_utc": "2026-11-18T10:33:10.375702+00:00",
+        "used_hours": 22.023527289444445,
+        "reserved_hours": 0.0,
+        "available_hours": 7.976472710555556
+      },
+      "capacity_before": {
+        "observed_utc": "2026-11-18T10:33:09.947770+00:00",
+        "known_active": [],
+        "limit": 2,
+        "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+      },
+      "exact_ref_pre_submit": {
+        "observed_utc": "2026-11-18T10:33:12.889916+00:00",
+        "kernel_ref": "tietietie/sc203-v26-k7-latent-inference-scale-p1-r1",
+        "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+        "status_http": 403,
+        "profile": {
+          "account": "tietietie",
+          "pages": 3,
+          "scoped_refs": 110,
+          "dropped_out_of_scope": 1,
+          "fully_paginated": true
+        },
+        "read_only": true
+      }
+    }
+  ],
+  "processes": [
+    {
+      "pid": 26965,
+      "parent": 1,
+      "kind": "dispatcher"
+    },
+    {
+      "pid": 26967,
+      "parent": 26965,
+      "kind": "caffeinate"
+    }
+  ],
+  "automation_unchanged": true,
+  "scientific_compute_local": false
+}

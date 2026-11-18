@@ -8,11 +8,11 @@ Selection8 trong pilot chọn peak bằng rule cố định; không chọn lại
 
 | Metric whole, peak−hard | Raw delta [CI95] | Aligned delta [CI95] | Gate whole |
 |---|---|---|---|
-| PQ | +0.008421821 [+0.004246652; +0.012658242] | +0.008367104 [+0.004181837; +0.012626095] | PASS: lower > −0,05 |
-| ViSQOL | +0.003301656 [+0.001601818; +0.005266608] | +0.003308226 [+0.001611702; +0.005282014] | PASS: lower > −0,02 |
-| Mel-SSIM | +0.001025767 [+0.000498606; +0.001679411] | +0.001025845 [+0.000498654; +0.001679466] | PASS: lower > −0,005 |
-| KL | -0.000002254 [-0.000005924; -0.000000005] | -0.000002248 [-0.000005918; +0.000000006] | PASS: upper < +0,05 |
-| FAD | +0.000005069 [-0.004776638; +0.005459695] | +0.000362457 [-0.004315625; +0.005809741] | PASS: upper < +0,02 |
+| PQ | +0.008421821 [+0.004246652; +0.012658242] | +0.008367104 [+0.004181837; +0.012626095] | PASS: lower ≥ −0,05 |
+| ViSQOL | +0.003301656 [+0.001601818; +0.005266608] | +0.003308226 [+0.001611702; +0.005282014] | PASS: lower ≥ −0,02 |
+| Mel-SSIM | +0.001025767 [+0.000498606; +0.001679411] | +0.001025845 [+0.000498654; +0.001679466] | PASS: lower ≥ −0,005 |
+| KL | -0.000002254 [-0.000005924; -0.000000005] | -0.000002248 [-0.000005918; +0.000000006] | PASS: upper ≤ +0,05 |
+| FAD | +0.000005069 [-0.004776638; +0.005459695] | +0.000362457 [-0.004315625; +0.005809741] | PASS: upper ≤ +0,02 |
 
 Tất cả scalar endpoints có n56, không missing source. FAD là hiệu hai cohort distances trên whole CLAP, không mean per-clip: raw candidate 0.358955644, baseline 0.358950575; CI cắt0, không superiority. FAD finite-sample bias chưa loại. Bốn pilot scorer position/decision và12 scale scorers dùng vùng chung theo ruling v28b; profile nguồn giữ trong registry, không chấm lại pilot. Một parity source không bound systematic scorer-version error toàn cohort.
 
