@@ -1,3 +1,11 @@
+## 2026-11-18T06:27:24.042026+00:00 — K1+ scale WIN đã kiểm
+- Exact owner aggregate COMPLETE,49 local hashes/47 result pins PASS; nguyên cohort64.
+- Raw tail PQ +0,307054 [+0,229557; +0,395787], ViSQOL +0,220620 [+0,184964; +0,257675]; cả năm whole NI PASS.
+- Runtime fix−baseline -5,233744 [-5,668052; -4,732741] s/source; aligned sensitivity cũng WIN.
+- K7 prerequisite đã đủ; long proxy vẫn INCONCLUSIVE_FULLSONG_GENERALITY.
+- V29 vẫn TRAIN_SELECTION_INSUFFICIENT/test60 đóng; K5 WIN nhỏ/FAD trade-off giữ nguyên.
+- K2 ba stage COMPLETE/verified, ba hard/peak GPU packages PREPARED; A nhận AGR39 code-pattern breadth.
+
 ## 2026-11-18T06:17:02.053925+00:00 — v29 không đủ separator, K5 WIN nhỏ, K2 scale
 - Đã kiểm selection r2 COMPLETE: chỉ Mel PASS; SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT.
 - Test60 giữ đóng; chưa có contrasts hoặc quy lỗi VAE/transformer. Báo cáo docs/v29/LOCALISATION_REPORT.md.

@@ -61,6 +61,9 @@ def main():
                 reading.extend(root/p for p in [
                     'docs/v28/REQUEST_v28.md', 'docs/v28/REQUEST_v28a.md', 'docs/v28/REQUEST_v28b.md', 'docs/v27/LEARNING_v27.md',
                     'docs/v28/LEARNING_v28.md'])
+            if (root/'docs/v29/REQUEST_v29.md').exists():
+                reading.extend(root/p for p in [
+                    'docs/v29/REQUEST_v29.md', 'docs/v29/LEARNING_v29.md'])
             reading.append(Path.home()/'Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md')
             manifest['v26_pre_submit_readback']=[dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in reading]
             for pin in manifest['inputs']:

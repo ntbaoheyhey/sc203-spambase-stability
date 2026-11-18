@@ -1,0 +1,511 @@
+{
+  "utc": "2026-11-18T06:25:16.410066+00:00",
+  "status": "VERIFIED_K1PLUS_SCALE_AGGREGATE",
+  "job": "aajayagh/sc203-v26-k1plus-owner-aggregate-r1",
+  "submission_commit": "696bbf1edbb05dfa0f836e4b3f00d27ef27dba69",
+  "result_sha256": "9e16e6b83d0e63517d3a22c070a9970db1d564eb10b3dd6dcad14cdef63bb806",
+  "output_hashes": 49,
+  "verified_result_file_pins": 47,
+  "uncollected_plot_pins": [
+    {
+      "path": "scale-descriptive/phase2048.png",
+      "sha256": "1fbb1020646eb8214c564c0085c75d888be80c592e9b5af91398c010463e2728",
+      "bytes": 30614
+    }
+  ],
+  "decision": {
+    "verdict": "WIN",
+    "reason": "target_superiority_and_all_whole_clip_noninferiority",
+    "winning_endpoints": [
+      "pq",
+      "visqol"
+    ],
+    "noninferiority": {
+      "visqol": true,
+      "pq": true,
+      "mel_ssim": true,
+      "kl": true,
+      "fad": true
+    },
+    "all_noninferiority_pass": true,
+    "margins": {
+      "visqol": -0.02,
+      "pq": -0.05,
+      "mel_ssim": -0.005,
+      "kl": 0.05,
+      "fad": 0.02
+    },
+    "raw": true,
+    "source_count": 64,
+    "bootstrap_draws": 10000,
+    "primary_fix": "S_on",
+    "baseline": "S_off",
+    "target_region": "tail",
+    "multiplicity": "OR of two preregistered primary endpoints; no extra claims"
+  },
+  "aligned_sensitivity": {
+    "verdict": "WIN",
+    "reason": "target_superiority_and_all_whole_clip_noninferiority",
+    "winning_endpoints": [
+      "pq",
+      "visqol"
+    ],
+    "noninferiority": {
+      "visqol": true,
+      "pq": true,
+      "mel_ssim": true,
+      "kl": true,
+      "fad": true
+    },
+    "all_noninferiority_pass": true,
+    "margins": {
+      "visqol": -0.02,
+      "pq": -0.05,
+      "mel_ssim": -0.005,
+      "kl": 0.05,
+      "fad": 0.02
+    },
+    "raw": true,
+    "source_count": 64,
+    "bootstrap_draws": 10000,
+    "primary_fix": "S_on",
+    "baseline": "S_off",
+    "target_region": "tail",
+    "multiplicity": "OR of two preregistered primary endpoints; no extra claims"
+  },
+  "primary_scalars": {
+    "aligned": {
+      "tail": {
+        "pq": {
+          "aligned": true,
+          "bootstrap_draws": 10000,
+          "ci95": [
+            0.22915931437164544,
+            0.392044547572732
+          ],
+          "ci_scope": "pointwise exploratory",
+          "contrast": "S_on-S_off",
+          "kind": "target",
+          "mean": 0.3057318702340126,
+          "metric": "pq",
+          "missing_sources": [],
+          "n": 64,
+          "region": "tail",
+          "start": 882000,
+          "stop": 1320960,
+          "unit": "source"
+        },
+        "visqol": {
+          "aligned": true,
+          "bootstrap_draws": 10000,
+          "ci95": [
+            0.18519018156250003,
+            0.25784654425781245
+          ],
+          "ci_scope": "pointwise exploratory",
+          "contrast": "S_on-S_off",
+          "kind": "target",
+          "mean": 0.2207757625,
+          "metric": "visqol",
+          "missing_sources": [],
+          "n": 64,
+          "region": "tail",
+          "start": 882000,
+          "stop": 1320960,
+          "unit": "source"
+        }
+      },
+      "whole": {
+        "kl": {
+          "aligned": true,
+          "bootstrap_draws": 10000,
+          "ci95": [
+            -0.0001796748598508202,
+            -7.245541803513336e-05
+          ],
+          "ci_scope": "pointwise exploratory",
+          "contrast": "S_on-S_off",
+          "kind": "whole",
+          "mean": -0.00012220896269354853,
+          "metric": "kl",
+          "missing_sources": [],
+          "n": 64,
+          "region": "whole",
+          "start": 0,
+          "stop": 1320960,
+          "unit": "source"
+        },
+        "mel_ssim": {
+          "aligned": true,
+          "bootstrap_draws": 10000,
+          "ci95": [
+            0.03712523706468746,
+            0.04783493008300546
+          ],
+          "ci_scope": "pointwise exploratory",
+          "contrast": "S_on-S_off",
+          "kind": "whole",
+          "mean": 0.04237821011268306,
+          "metric": "mel_ssim",
+          "missing_sources": [],
+          "n": 64,
+          "region": "whole",
+          "start": 0,
+          "stop": 1320960,
+          "unit": "source"
+        },
+        "pq": {
+          "aligned": true,
+          "bootstrap_draws": 10000,
+          "ci95": [
+            0.07304286286234855,
+            0.12678438611328602
+          ],
+          "ci_scope": "pointwise exploratory",
+          "contrast": "S_on-S_off",
+          "kind": "whole",
+          "mean": 0.09829086810350418,
+          "metric": "pq",
+          "missing_sources": [],
+          "n": 64,
+          "region": "whole",
+          "start": 0,
+          "stop": 1320960,
+          "unit": "source"
+        },
+        "visqol": {
+          "aligned": true,
+          "bootstrap_draws": 10000,
+          "ci95": [
+            0.059067283764322916,
+            0.08224348311067706
+          ],
+          "ci_scope": "pointwise exploratory",
+          "contrast": "S_on-S_off",
+          "kind": "whole",
+          "mean": 0.07045966770833331,
+          "metric": "visqol",
+          "missing_sources": [],
+          "n": 64,
+          "region": "whole",
+          "start": 0,
+          "stop": 1320960,
+          "unit": "source"
+        }
+      }
+    },
+    "raw": {
+      "tail": {
+        "pq": {
+          "aligned": false,
+          "bootstrap_draws": 10000,
+          "ci95": [
+            0.22955695148557426,
+            0.3957866257056593
+          ],
+          "ci_scope": "pointwise exploratory",
+          "contrast": "S_on-S_off",
+          "kind": "target",
+          "mean": 0.30705371499061584,
+          "metric": "pq",
+          "missing_sources": [],
+          "n": 64,
+          "region": "tail",
+          "start": 882000,
+          "stop": 1320960,
+          "unit": "source"
+        },
+        "visqol": {
+          "aligned": false,
+          "bootstrap_draws": 10000,
+          "ci95": [
+            0.1849635953984375,
+            0.25767523525390623
+          ],
+          "ci_scope": "pointwise exploratory",
+          "contrast": "S_on-S_off",
+          "kind": "target",
+          "mean": 0.22061964343749998,
+          "metric": "visqol",
+          "missing_sources": [],
+          "n": 64,
+          "region": "tail",
+          "start": 882000,
+          "stop": 1320960,
+          "unit": "source"
+        }
+      },
+      "whole": {
+        "kl": {
+          "aligned": false,
+          "bootstrap_draws": 10000,
+          "ci95": [
+            -0.0001794573888105333,
+            -7.185233032487305e-05
+          ],
+          "ci_scope": "pointwise exploratory",
+          "contrast": "S_on-S_off",
+          "kind": "whole",
+          "mean": -0.00012171842718089465,
+          "metric": "kl",
+          "missing_sources": [],
+          "n": 64,
+          "region": "whole",
+          "start": 0,
+          "stop": 1320960,
+          "unit": "source"
+        },
+        "mel_ssim": {
+          "aligned": false,
+          "bootstrap_draws": 10000,
+          "ci95": [
+            0.03707532721560623,
+            0.04777874043931651
+          ],
+          "ci_scope": "pointwise exploratory",
+          "contrast": "S_on-S_off",
+          "kind": "whole",
+          "mean": 0.042313366558947324,
+          "metric": "mel_ssim",
+          "missing_sources": [],
+          "n": 64,
+          "region": "whole",
+          "start": 0,
+          "stop": 1320960,
+          "unit": "source"
+        },
+        "pq": {
+          "aligned": false,
+          "bootstrap_draws": 10000,
+          "ci95": [
+            0.07629844192415476,
+            0.13165244590491054
+          ],
+          "ci_scope": "pointwise exploratory",
+          "contrast": "S_on-S_off",
+          "kind": "whole",
+          "mean": 0.10210306197404861,
+          "metric": "pq",
+          "missing_sources": [],
+          "n": 64,
+          "region": "whole",
+          "start": 0,
+          "stop": 1320960,
+          "unit": "source"
+        },
+        "visqol": {
+          "aligned": false,
+          "bootstrap_draws": 10000,
+          "ci95": [
+            0.05841365364843736,
+            0.0817231711002603
+          ],
+          "ci_scope": "pointwise exploratory",
+          "contrast": "S_on-S_off",
+          "kind": "whole",
+          "mean": 0.06988483531249998,
+          "metric": "visqol",
+          "missing_sources": [],
+          "n": 64,
+          "region": "whole",
+          "start": 0,
+          "stop": 1320960,
+          "unit": "source"
+        }
+      }
+    }
+  },
+  "fad": {
+    "raw": {
+      "n": 64,
+      "mean": -0.005217892543606273,
+      "estimate_kind": "cohort_FAD_difference",
+      "ci95": [
+        -0.013907926360839607,
+        0.002059772921801427
+      ],
+      "draws": 10000,
+      "seed": 20261117,
+      "engine": "pinned_reference",
+      "arm_points": {
+        "S_on": 0.3506164374080666,
+        "S_off": 0.35583432995167286
+      },
+      "indices_sha256": "e7131aa22d6e24956cb9dca55cfb2b1ef330af630a4142a934d854dbd21a0b52",
+      "unit": "source",
+      "bootstrap_scope": "paired C/S_on/S_off; identical raw/aligned draws",
+      "finite_sample_bias_removed": false
+    },
+    "aligned": {
+      "n": 64,
+      "mean": -0.004371149989164824,
+      "estimate_kind": "cohort_FAD_difference",
+      "ci95": [
+        -0.01301037905680193,
+        0.0028811427579876767
+      ],
+      "draws": 10000,
+      "seed": 20261117,
+      "engine": "pinned_reference",
+      "arm_points": {
+        "S_on": 0.35022778639752733,
+        "S_off": 0.35459893638669215
+      },
+      "indices_sha256": "e7131aa22d6e24956cb9dca55cfb2b1ef330af630a4142a934d854dbd21a0b52",
+      "unit": "source",
+      "bootstrap_scope": "paired C/S_on/S_off; identical raw/aligned draws",
+      "finite_sample_bias_removed": false
+    }
+  },
+  "runtime": {
+    "per_arm": {
+      "S_on": {
+        "n": 64,
+        "mean": 6.123454396703124,
+        "ci95": [
+          5.752357956863672,
+          6.552782810298046
+        ]
+      },
+      "S_off": {
+        "n": 64,
+        "mean": 11.35719882723437,
+        "ci95": [
+          11.209021981119522,
+          11.510520397189453
+        ]
+      },
+      "S_fix": {
+        "n": 64,
+        "mean": 11.518097658999999,
+        "ci95": [
+          11.371760460782047,
+          11.66959156137969
+        ]
+      }
+    },
+    "contrasts": {
+      "S_on-S_off": {
+        "seconds": {
+          "n": 64,
+          "mean": -5.233744430531245,
+          "ci95": [
+            -5.6680518353625,
+            -4.7327410600117155
+          ]
+        },
+        "relative_delta": {
+          "n": 64,
+          "mean": -0.4564472417917234,
+          "ci95": [
+            -0.4950100432316892,
+            -0.4128066349741528
+          ]
+        }
+      },
+      "S_fix-S_off": {
+        "seconds": {
+          "n": 64,
+          "mean": 0.16089883176563013,
+          "ci95": [
+            0.1564382464343761,
+            0.1658304614710992
+          ]
+        },
+        "relative_delta": {
+          "n": 64,
+          "mean": 0.014246495762366987,
+          "ci95": [
+            0.013740512299902906,
+            0.01479891886393154
+          ]
+        }
+      }
+    },
+    "model_load_s_by_worker": [
+      7.710989050000023,
+      7.709271890000025,
+      7.913961690000008,
+      7.9131196239999895,
+      7.485103035999998,
+      7.483510496000008,
+      7.660547098999984,
+      7.662571409000009
+    ],
+    "worker_wall_s": 958.550217297,
+    "scope": "Recorded inference pipeline including reference/policy and export; model setup listed separately; first-call warmup retained"
+  },
+  "cohort_sha256": "9d3f103ecf3c5483a815f728be2b53c802c346d56dacec86cf2c4321991765fb",
+  "source_ids": [
+    "1430325",
+    "1622914",
+    "890569",
+    "1718641",
+    "2063159",
+    "1342380",
+    "1341421",
+    "1238649",
+    "2036622",
+    "1470877",
+    "1919656",
+    "1885277",
+    "2026464",
+    "1355330",
+    "1808120",
+    "1307788",
+    "2018903",
+    "1222140",
+    "1940114",
+    "1615734",
+    "1873277",
+    "1518890",
+    "1359873",
+    "93009",
+    "1360511",
+    "2200642",
+    "1458750",
+    "2135331",
+    "900238",
+    "1354142",
+    "2222151",
+    "1331179",
+    "2067206",
+    "2130949",
+    "1273825",
+    "1164046",
+    "1921068",
+    "1510131",
+    "2144033",
+    "1208446",
+    "1366096",
+    "2128564",
+    "1238291",
+    "1322555",
+    "2125022",
+    "1544188",
+    "1879171",
+    "1755301",
+    "1934936",
+    "1795052",
+    "1391919",
+    "1918052",
+    "1550476",
+    "1982435",
+    "1264414",
+    "1907096",
+    "1134470",
+    "2131469",
+    "1277444",
+    "1444970",
+    "1706333",
+    "1934713",
+    "1997785",
+    "1716283"
+  ],
+  "seed": 20261117,
+  "bootstrap_draws": 10000,
+  "embedding_transport": false,
+  "local_metric_calls": 0,
+  "local_bootstrap_calls": 0,
+  "metadata_note": "aligned_sensitivity.raw is the shared contract label; scale_finish_worker uses aligned rows/FAD and validates aligned=True"
+}

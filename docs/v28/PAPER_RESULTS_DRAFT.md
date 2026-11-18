@@ -1,14 +1,16 @@
 # Bản nháp kết quả và giới hạn — ưu tiên K
 
-Bản nội bộ ngày18/11/2026, trước verdict scale. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test60 đã khóa, mọi lựa chọn trên TRAIN; chưa có localisation outcome.
+Bản nội bộ ngày 18/11/2026, sau K1+/K5 scale và selection v29. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test60 đã khóa, mọi lựa chọn trên TRAIN; selection v29 không đủ hai separator nên không mở test.
 
-## Bỏ chunk dư: bằng chứng pilot và câu hỏi xác nhận
+## Bỏ chunk dư: replication đã xác nhận tại64
 
 Trên16 nguồn TRAIN mới của K1+, single-pass S_on so với official-loop S_off tăng PQ ở tail20s–hết common support: Δ+0.2662, CI95[+0.1816;+0.3529]; ViSQOL Δ+0.2252,[+0.1628;+0.2918]. Whole-clip tương ứng là PQ+0.0885,[+0.0604;+0.1173] và ViSQOL+0.0750,[+0.0552;+0.0957]. Các khoảng này là pilot theo nguồn, chưa là xác nhận ở scale. [PQ](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/contrasts-pq.jsonl), [ViSQOL](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/contrasts-visqol.jsonl).
 
 Runtime pipeline trung bình S_on6.1485s/source so S_off11.3953s/source; paired delta−5.2469s, CI95[−6.0185;−4.1707], relative delta−45.58%,[−51.95%;−36.26%]. Trace gồm policy/export và first-call warmup, tách model setup. Đây là runtime inference, không phải thời gian scorer. [Runtime](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/inference-runtime.json).
 
-Pilot cho SCALE_TO_64, chưa WIN. Inference và scoring đã kiểm đủ 64/64 nguồn; owner aggregate đang chạy. Verdict cần đủ cohort và whole-clip non-inferiority, gồm FAD CI trên cùng owner. Không thay arm chính bằng contrast cơ chế có điểm thuận lợi hơn. Kết quả clip30s và proxy đoạn lặp không chứng minh chất lượng full-song tự nhiên. [Gate pilot](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/pilot-decision.json), [long proxy](K1PLUS_LONG_PROXY_REPORT.md).
+K1+ **WIN** trên đủ 64 nguồn TRAIN đã khóa: raw tail S_on−S_off ΔPQ +0,307054 [+0,229557; +0,395787], ΔViSQOL +0,220620 [+0,184964; +0,257675]. Cả năm whole NI gates PASS; aligned sensitivity cũng WIN. FAD -0,005218 [-0,013908; +0,002060]: CI cắt 0, chỉ kết luận NI. Runtime giảm -5,233744 [-5,668052; -4,732741] s/source theo chiều fix−baseline. [Verdict và bảng đầy đủ](K1PLUS_SCALE_VERDICT.md).
+
+Scale giữ toàn bộ64 theo prereg fixed S_on; không có arm selection như K2/K5. Pilot16 phía trên là lịch sử nhất quán, không thêm nguồn hoặc phép kiểm độc lập. Scorer trộn position/decision nhưng estimator/source weighting và vùng quyết định chung giữ nguyên. Không missing source ở primary/whole; không inference/embedding transport mới ở aggregate. Long proxy vẫn chỉ chẩn đoán hình học, không natural-song quality.
 
 ## K6: cấu hình oracle được thử không đủ headroom
 
@@ -36,8 +38,22 @@ Trên fixture một nguồn pilot, decision profile tái lập profile cũ tới
 
 Các scorer đã gửi giữ nguyên. Aggregate chỉ dùng vùng chung, source weights và paired source bootstrap không đổi; registry ghi profile từng source/run. Một nguồn parity không chứng minh bound toàn cohort hoặc bound cho FAD phi tuyến; CI không bao gồm systematic scorer-version error. [Ghi chú phương pháp](NUMERICAL_REPRODUCIBILITY.md).
 
-K1+/K5 chưa có scale verdict, K2/K3 chưa đủ pilot; K7 và generality còn theo gate. Bản nháp chưa đủ hồ sơ cho A*/A hoặc Q1/Q2: cần effect xác nhận, non-inferiority, runtime, contribution vượt một implementation và generality được phép sau K WIN. V0 được giữ như diagnostic âm có giới hạn, không ghép thành một phương pháp đã có lợi.
+K1+ WIN đã xác nhận; K3 cần đủ full16, K5 WIN nhỏ, K2 mở scale theo arm đã chọn. Hồ sơ chưa đủ cho A*/A hoặc Q1/Q2: còn thiếu contribution vượt một implementation, generality và diễn giải effect có ý nghĩa. V0 được giữ như diagnostic âm; không ghép thành phương pháp có lợi hoặc suy robotic quality.
 
-## Hướng localisation v29 — chưa kết quả
+## K5: gain xác nhận nhỏ với đánh đổi FAD
 
-Mentor ưu tiên định vị separator/Oobleck VAE/restoration path. Cohort test60 bất biến lấy từ panel192 đã chạm, chỉ localisation và không WIN/tune; TRAIN24 chọn tất cả separator qua screen đã prereg, cần ít nhất hai. Stage TRAIN đã kiểm metadata/asset hashes; HTDemucs/SCNet đã đủ24 nguồn nhưng đều FAIL native-resum max≤0,30. Mel còn chạy; chưa selection receipt. V0 KILL giữ nguyên. Cross-separator agreement và empirical envelope không là bound true-stem error hoặc chứng minh transformer-only causality. [Prereg](../v29/PREREG_LOCALISATION.md), [ruling](../v29/TEST_SUBSET_RULING.md).
+K5 R10−U10, xác nhận 56 nguồn ngoài selection8: raw whole ΔViSQOL +0,003278766 [+0,001168030; +0,005522116], ΔPQ +0,000511323 [−0,001978128; +0,003138721]. **WIN theo prereg**, cả năm CI-bound NI gates PASS. FAD tăng +0,003457225 [+0,000042735; +0,006936562], xấu đi nhưng vẫn trong margin +0,02; gain ViSQOL rất nhỏ, không có claim cảm nhận/robotic. Runtime tăng +0,039770706 s/source [+0,028565042; +0,050153054], cùng 10 NFE; aligned cũng WIN. [Verdict và evidence](K5_SCALE_VERDICT.md).
+
+R10 đã chọn trước scale; không chọn lại từ confirmation56. Source-bootstrap 10.000 draws, seed 20261117; raw quyết định và aligned sensitivity dùng cùng nguyên tắc cohort. FAD là cohort distance, không trung bình từng clip. OR giữa hai endpoint superiority và CI pointwise giữ nguyên prereg; không tự nhận multiplicity control. WIN không có nghĩa mọi metric đều tốt lên.
+
+## K2: peak được chọn trên TRAIN, mới qua point gate
+
+K2 đủ pilot16; selection8 chọn peak, confirm8 peak−hard raw whole ΔViSQOL +0,002419400 [0; +0,005462836], ΔPQ +0,009071231 [+0,001323223; +0,018106103]. **INCONCLUSIVE_PILOT / SCALE_TO_64**, chưa WIN. Giữ hard/peak cho 48 nguồn mới, xác nhận 56 ngoài selection8. Ba stage đã commit để dispatcher nhận. [Verdict K2](K2_PILOT_VERDICT.md).
+
+Không dùng confirmation8 để thay peak bằng limiter có số đẹp hơn. Carry factorial vẫn diagnostic; E3/E5 chưa là validated crackle labels. Tập xác nhận scale cố định, không dùng partial scores làm verdict.
+
+## Localisation v29: không đủ điều kiện định vị
+
+Selection r2 đã COMPLETE, kiểm một output selection và 93 screen metadata hashes/settings/cohort. Chỉ Mel-Band RoFormer PASS; HTDemucs và SCNet-small chỉ FAIL native-resum max > 0,30. Verdict **SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT** theo ngưỡng tối thiểu hai. Test60 giữ đóng: chưa có contrasts/CI, không quy lỗi VAE hay transformer và không search thêm separator/ngưỡng. Mel platform vẫn CANCEL_ACKNOWLEDGED, worker COMPLETE đủ 24 nguồn; không rerun. [Báo cáo localisation và hashes](../v29/LOCALISATION_REPORT.md).
+
+Những native-resum maxima vượt gate là kết quả TRAIN dưới screen đã khóa, không chứng minh separator sai hơn VAE hoặc transformer trên test. Resum residual không bound true-stem error, empirical calibration không loại shared model bias. Không có số ViSQOL/PQ/SI-SDR/features, raw/aligned hoặc subgroup trên test để diễn giải; bootstrap localisation chưa chạy. Đề xuất xử lý vocal riêng qua codec hay stem-aware restoration chỉ là phương án cho nghiên cứu TRAIN/fresh sau này, chưa được chọn từ bằng chứng hiện tại. V0 vẫn KILL.

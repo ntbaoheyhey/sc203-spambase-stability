@@ -1,0 +1,87 @@
+{
+  "account": "aajayagh",
+  "kernel_ref": "aajayagh/sc203-v26-k2-inference-scale-p0-r1",
+  "code_commit": "6e58abb7aec17e20eac022c5def31c0f53198dc2",
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k2_train64.json",
+      "sha256": "2ae74b3596de32f120f0bf20a361415d0eadba5c2639786da0e5d5661c089817"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-aggregate-pilot-r1/collected/boundary-aggregate/result.json",
+      "sha256": "18431b2177734de1605ee54aa37d9f5ea5b0fd5c034739dfb77a7ba491917337"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-heldout-scale-tests-r1/collected/heldout-tests/result.json",
+      "sha256": "d9a35a8e571cb0aade025e480f03104db15e67c6d479d19ae957afe863ead9c4"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-stage-scale-p0-r1/collected/fresh-stage/result.json",
+      "sha256": "4a33224a360bf8c10a96e848c03d514910b832cb42496fbd0ad771d704e4c3f8"
+    },
+    {
+      "ref": "outputs/v25/jobs/v26-k2-inference-pilot-r1/collected/boundary-inference/result.json",
+      "sha256": "f53136b5109e11d05b44cf2153894631b575d94c7adaaab7793ade4f5e890357"
+    },
+    {
+      "ref": "outputs/v25/jobs/k0-stage-aajayagh-r1/collected/k0-stage/result.json",
+      "sha256": "471b783b1eb2bea86cdf2bfcef70c3789632e8794c2013a26c7250c749925c99"
+    },
+    {
+      "ref": "docs/v26/prereg/K2.md",
+      "sha256": "dec6353ff2b004f27344191365fe9b8ab2da88d9b79a261c78310083d8de99c5"
+    },
+    {
+      "ref": "docs/v26/prereg/HELDOUT_SCALE_IMPLEMENTATION.md",
+      "sha256": "324316bb1f010fe2467e327f2b18e6f66844784a87d7f39841cbda015d32a179"
+    }
+  ],
+  "source_hashes": {
+    "model.py": "874682816e536839b76b7ae893320d029a514264e3b868581bfab5ea8f5842d1",
+    "utils.py": "184250cfe7ecae75225b8c5bbf6ab843b3df973ef774f672f17293a96a6cd2ac",
+    "configs/tangoflux_config.yaml": "99b887a6a4124fde93df185b937c075b7f5ed502fb234302c8893245017fe884",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "core.py": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb",
+    "runlog.py": "1f3ff889635dde644c1fdab0e7fcc3b67875f325912989bc19c916cf0b1db30f",
+    "k0_regeneration_worker.py": "90ecec668e733157710d58c67866f681c0c7ccb8ea8383da0a6b2b099502d6a1",
+    "boundary_adapters.py": "6b21e688063aa29d31eca7491f31d0543c2d9943d2e7ef8f3b09a10782648f6b",
+    "heldout_plan.py": "d99bf846575aeb3745be27e0a8d27bf604a66e6db2b7cbe3b08bec9fdfeed914",
+    "heldout_scale_worker.py": "929886d791573d105dcda0e2102160b76c64fc426173629756106737f12f87c0"
+  },
+  "script_sha256": "d6d7e0a0c6b79d30439f6b63c69a2290ed68ef0cea1c1faaaada02ebed9b45c7",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "gpu_hours": 0,
+  "cpu_hours": 0,
+  "status": "PREPARED",
+  "failure_cause": null,
+  "timeout_s": 3600,
+  "attempt": 1,
+  "created_utc": "2026-11-18T06:26:07.415748+00:00",
+  "result_path": "heldout-inference/result.json",
+  "collect_roots": [
+    "heldout-inference",
+    "runtime-lock.json"
+  ],
+  "source_ids": [
+    "1695300",
+    "1533187",
+    "1205550",
+    "1348733",
+    "1640101",
+    "1368508",
+    "1910755",
+    "1466391",
+    "1140614",
+    "1379399",
+    "1131596",
+    "1754519",
+    "1480088",
+    "1517872",
+    "950361",
+    "1320428"
+  ],
+  "phase": "scale",
+  "runtime_assets_only": true
+}

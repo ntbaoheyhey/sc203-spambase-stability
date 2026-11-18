@@ -143,3 +143,7 @@ Giữ rejection r1; remedy r2 đóng đúng ba JSON metadata Mel vào code packa
 ## 2026-11-18T06:17:02.053925+00:00 — đóng selection v29 theo gate đã khóa
 
 Selection r2 COMPLETE, receipt train_selection_verified.json kiểm một selection output và 93 screen hashes/settings/cohort; chỉ Mel PASS, dưới tối thiểu hai. Ghi SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT, không mở test60, không đổi ngưỡng/checkpoint hoặc chạy search mới. Không có localisation contrast; không quy nguyên nhân VAE/transformer. Mel platform cancellation giữ nguyên và bằng chứng worker COMPLETE được nhận đúng ruling trước submit. K2 pilot đã chọn peak trên selection8, confirm8 qua point gate; commit ba stage scale sẵn có để dispatcher nhận, không tạo lại package. K5 WIN giữ effect nhỏ và FAD trade-off trong mọi báo cáo.
+
+## 2026-11-18T06:26:07.635794+00:00 — K1+ WIN đủ64, mở xem xét K7
+
+K1+ owner aggregate COMPLETE, 49 output hashes/47 result file pins PASS; cả tail PQ/ViSQOL và năm whole NI gates PASS, aligned cũng WIN. Giữ fixed S_on và cohort64; không dùng S_fix thay primary hoặc subset. Long proxy đã chấm với giới hạn INCONCLUSIVE_FULLSONG_GENERALITY, nên các prerequisite v28a cho K7 đã xong; chỉ tiếp theo prereg/fixtures hiện có và quota thực, không suy natural-song quality. Metadata exporter ci_scope/raw-label được giữ nguyên, receipt ghi diễn giải từ worker đã commit. Generality chỉ sau kiểm cùng defect pattern/weights/chi phí.
