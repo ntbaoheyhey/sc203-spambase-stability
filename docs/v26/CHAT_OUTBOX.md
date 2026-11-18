@@ -1,3 +1,12 @@
+## 2026-11-18T19:28:31.727519+00:00 — bản đọc nội bộ đã kiểm toàn bộ
+Đã ghép [PDF](../v29/PAPER_READING_COPY.pdf) / [Markdown](../v29/PAPER_READING_COPY.md) từ snapshot 905d5028ca; giữ prose nguồn, số và hai hình vector.
+Đã xem đủ 16 trang; 117 khối văn bản và 87 URL khớp; 129 lượt liên kết tới 63 file đã commit đều có.
+Đã hết overfull/underfull; warning còn lại chỉ caption bảng không dùng, cross-reference đã hội tụ.
+R2/PDF và figures giữ nguyên hashes; năm legacy files không đổi, không metric/bootstrap hoặc submission.
+Sáu aggregate vẫn COMPLETE; không live/duplicate trong 749 manifests v25; dispatcher và automation 15 phút giữ nguyên.
+Readiness NOT_READY_FOR_TARGET_SUBMISSION, F8/test và scientific gates giữ nguyên; AGR43-C1 chưa giao.
+[Review cuối](../../outputs/v29/provenance/paper_reading_copy_reviewed.json); GitHub/PR4 kiểm lại sau commit bản đọc.
+
 ## 2026-11-18T19:08:07.496707+00:00 — tóm tắt và thảo luận từ evidence đã kiểm
 Đã bổ sung hai phần bản thảo và nối vào chỉ mục; NOT_READY_FOR_TARGET_SUBMISSION giữ nguyên.
 K1+ là kết quả chính; K7a PQ nhỏ, không speedup; v29 chưa có attribution vocal.

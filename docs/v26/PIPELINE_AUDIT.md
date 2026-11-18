@@ -1,3 +1,9 @@
+## Bản đọc nội bộ đã kiểm — 2026-11-18T19:28:31.727519+00:00
+
+Đã ghép abstract, intro, methods, results và discussion tại snapshot `905d5028ca`, giữ nguyên prose/số và hai hình vector có sẵn. [PDF 16 trang](../v29/PAPER_READING_COPY.pdf) đã kiểm trực quan toàn bộ; 117 khối văn bản, 87 URL và 129 lượt liên kết tới 63 file đã commit đều khớp. Căn trái prose giải quyết overflow ở các đoạn số dài; không còn overfull/underfull, warning caption bảng không dùng được ghi rõ. R2/PDF mentor, figures và năm legacy hashes giữ nguyên. [Receipt review cuối](../../outputs/v29/provenance/paper_reading_copy_reviewed.json); không tính metric/bootstrap, không đổi readiness hoặc scientific gate.
+
+Read-only lúc 19:24 UTC: sáu aggregate exact refs vẫn COMPLETE; 749 manifests v25 không live/duplicate. Kiểm rộng thêm chín manifests v24 chỉ là inventory lịch sử, không admission các PREPARED cũ. STOP root/W vắng, disk 140.65 GiB; đúng một dispatcher 25825 có caffeinate 25827, automation 15 phút và hash cấu hình không đổi. GitHub/PR4 đã xác nhận `905d5028ca` trước commit bản đọc; readback sau push có receipt local riêng. AGR43-C1 vẫn vắng trong hai thư mục A, nguyên bản giữ SHA đã kiểm; request và giới hạn correction 1/1 không đổi.
+
 ## Bổ sung bản thảo — 2026-11-18T19:08:07.496707+00:00
 
 Đã viết [tóm tắt](../v29/PAPER_ABSTRACT_DRAFT.md) và [thảo luận](../v29/PAPER_DISCUSSION_DRAFT.md) từ evidence hiện có: K1+ là can thiệp lên chính sách dừng đầy đủ; K2/K5/K7a giữ gain nhỏ và trade-off; localisation chưa nhận dạng VAE/transformer. Không thay outcome, readiness, scientific gate hoặc R2/PDF. [Kiểm nội dung và artifact](../../outputs/v29/provenance/paper_sections_reviewed.json).

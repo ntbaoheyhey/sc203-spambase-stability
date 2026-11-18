@@ -23,10 +23,13 @@ R2/PDF đã cập nhật K7a và đánh giá cuối, giữ năm trang A4; cả n
 
 Bản nháp đã bổ sung abstract và discussion từ evidence đã kiểm: giữ đối tượng can thiệp K1+, các trade-off, kết quả âm và giới hạn attribution vocal. Số làm tròn được đối chiếu receipt; không thay scientific outcomes hoặc readiness, không thêm compute.
 
+Bản đọc nội bộ đã ghép năm phần, hai hình vector sẵn có và 17 entry bibliography từ snapshot `905d5028ca`. PDF 16 trang A4 đã kiểm trực quan toàn bộ, gồm hai trang xoay ngang; 117 khối văn bản và 87 URL khớp, 129 lượt liên kết tới 63 file đều có ở commit nguồn. Không còn overfull/underfull boxes; warning còn lại chỉ là cấu hình caption bảng không dùng. Các cảnh báo cross-reference ở pass đầu đã hết ở pass cuối. R2/PDF, figures và năm file legacy giữ nguyên hashes; không thay prose nguồn hoặc tính lại thống kê. Bản đọc này chưa phải bản nộp venue, readiness giữ nguyên.
+
 WIN chỉ là quy tắc prereg; NULL không là equivalence, NI không là superiority. CI source-bootstrap pointwise chưa hiệu chuẩn conditional/family-wise coverage; confirmation 56 chứa confirmation 8 dùng mở scale. Target 3 s chưa có validation cảm nhận riêng. K bootstrap 10.000 draws/seed 20261117; v29 seed 20261118. PASS_NUMERICAL giữ scalar atol1e−5, CLAP1e−6, rtol0 và exact identity fields; exact FAIL lịch sử được giữ.
 
 Tài liệu:
 
+- [Bản đọc nội bộ PDF](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/PAPER_READING_COPY.pdf), [Markdown](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/PAPER_READING_COPY.md), [review cuối](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/outputs/v29/provenance/paper_reading_copy_reviewed.json)
 - [Chỉ mục evidence](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/PAPER_EVIDENCE_INDEX.md), [readiness](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/PAPER_READINESS.md)
 - [Tóm tắt](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/PAPER_ABSTRACT_DRAFT.md), [thảo luận](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/PAPER_DISCUSSION_DRAFT.md)
 - [Phương pháp](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/PAPER_METHODS_DRAFT.md), [kết quả](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v28/PAPER_RESULTS_DRAFT.md), [quyết định paper](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v28/PAPER_DECISION.md)

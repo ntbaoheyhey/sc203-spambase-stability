@@ -1,5 +1,7 @@
 # Chỉ mục evidence cho bản thảo SC203
 
+Đọc liền mạch: [bản đọc nội bộ PDF](PAPER_READING_COPY.pdf) hoặc [Markdown](PAPER_READING_COPY.md). Bản ghép từ snapshot `905d5028ca` có 16 trang A4, đã kiểm trực quan toàn bộ, gồm hai trang hình vector xoay ngang. Kiểm 117 khối văn bản, 87 URL trong PDF và 129 lượt liên kết tới 63 file đã commit; không thiếu nội dung hoặc liên kết. Không thay prose nguồn, số liệu, R2/PDF mentor hoặc mức sẵn sàng. [Receipt review cuối](../../outputs/v29/provenance/paper_reading_copy_reviewed.json) tách riêng khỏi receipt render.
+
 Đường đọc ngắn: [tóm tắt](PAPER_ABSTRACT_DRAFT.md) → [mở đầu](PAPER_INTRO_DRAFT.md) → [phương pháp](PAPER_METHODS_DRAFT.md) → [kết quả](../v28/PAPER_RESULTS_DRAFT.md) → [thảo luận](PAPER_DISCUSSION_DRAFT.md) → [quyết định paper](../v28/PAPER_DECISION.md). [R2](../v26/BAO_CAO_MENTOR_R2.md) là báo cáo mentor; [PDF](../v26/BAO_CAO_MENTOR_R2.pdf) giữ cùng nội dung. Đây là tài liệu nội bộ của draft PR #4, chưa là bản nộp venue hoặc công bố artifact.
 
 Tóm tắt và thảo luận bổ sung ngày 19/11 giờ Việt Nam chỉ diễn giải evidence hiện có. Số làm tròn trong tóm tắt được đối chiếu trực tiếp receipt; kết quả, R2/PDF và hình giữ nguyên. [Kiểm nội dung, liên kết và hashes](../../outputs/v29/provenance/paper_sections_reviewed.json).

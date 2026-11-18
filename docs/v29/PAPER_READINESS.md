@@ -1,5 +1,7 @@
 # Mức sẵn sàng của hồ sơ SC203 — sau toàn bộ primary scale
 
+Đã ghép [bản đọc nội bộ PDF](PAPER_READING_COPY.pdf) / [Markdown](PAPER_READING_COPY.md) từ các phần tại snapshot `905d5028ca`. Toàn bộ 16 trang đã kiểm trực quan; [review](../../outputs/v29/provenance/paper_reading_copy_reviewed.json) ghi hashes, nội dung và liên kết. Đây là bản để đọc và góp ý trong nhóm, chưa là manuscript theo template venue; việc hoàn thiện trình bày không thay đánh giá khoa học bên dưới.
+
 Đánh giá hiện tại của Codex: **NOT_READY_FOR_TARGET_SUBMISSION**. Bằng chứng đã đủ để viết một bài audit pipeline có đối chứng và kết quả âm, nhưng chưa đủ để khẳng định hồ sơ đáp ứng mức đóng góp A*/A hoặc Q1/Q2. Đây là nhận định khoa học, không dự báo acceptance hay tiêu chí chính thức mới. K7a đã WIN qua PQ trên confirmation 56, với ViSQOL và runtime CI cắt 0; sáu primary scale đã đủ verdict. Đánh giá này chốt evidence của vòng hiện hành, không dựa trên pilot hoặc score lẻ. [Chỉ mục evidence](PAPER_EVIDENCE_INDEX.md), [quyết định paper](../v28/PAPER_DECISION.md).
 
 ## Câu chuyện được bằng chứng hỗ trợ
