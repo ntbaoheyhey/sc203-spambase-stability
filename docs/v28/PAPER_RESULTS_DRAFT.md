@@ -64,12 +64,23 @@ K3 aggregate full16 COMPLETE,30 output hashes PASS. Selection8 chọn Z646; conf
 
 All16 raw last3 và aligned chỉ mô tả; aligned ViSQOL có10/16 nguồn vì6 last3 crop dưới3s giữ NA. Không pad hoặc chấm lại. FAD pilot chỉ point, không thay CI scale.
 
+## K7a: carry OFF qua point gate, chưa xác nhận gain
+
+K7a waveform pilot đủ 16 nguồn: **INCONCLUSIVE_PILOT / SCALE_TO_64**, selection 8 chọn N10 (carry OFF) so L10. Confirmation 8 ΔPQ +0.005624188 [-0.008067034; +0.019423789], ΔViSQOL -0.002735404 [-0.006069583; +0.000471003]; cả hai CI cắt 0. Chỉ point gate cho phép scale, chưa gain/WIN. Ba shared stages dùng lại, N10/L10 giữ nguyên. [Verdict và evidence](../v29/K7A_PILOT_VERDICT.md).
+
 ## K7b: point gate cho phép scale, chưa có gain xác nhận
 
-K7b latent pilot đủ16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo point gate; confirmation8 PQ −0,034053485 với CI dưới0, ViSQOL +0,002725177 với CI cắt0. Không gain/WIN claim. Ba shared stage scale16 đã kiểm trên tietietie; latent inference64 đã qua hash và tám GPU identities; scoring scale tiếp qua dispatcher. Waveform chưa có pilot gate riêng. [Verdict và evidence](../v29/K7B_PILOT_VERDICT.md).
+K7b latent pilot đủ16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo point gate; confirmation8 PQ −0,034053485 với CI dưới0, ViSQOL +0,002725177 với CI cắt0. Không gain/WIN claim. Ba shared stage scale16 đã kiểm trên tietietie; latent inference64 đã qua hash và tám GPU identities; scoring scale tiếp qua dispatcher. Waveform đã có gate riêng chọn N10; xem K7A_PILOT_VERDICT. [Verdict và evidence](../v29/K7B_PILOT_VERDICT.md).
 
 Target raw all16 PQ −0,033309489 [−0,060556345; −0,006868814], ViSQOL −0,010923523 [−0,032035185; +0,005274237]. Aligned cùng dấu. Đây là pilot mô tả; giữ confirmation56 cho scale và không điều chỉnh rule theo kết quả. FAD pilot chỉ point, không CI. Phạm vi proxy không natural full-song; A²SB đã có stepwise audio consensus.
 
 ## Generality: AudioSR không qua gate bộ nhớ
 
 AudioSR cost-r2 COMPLETE, **NOT_CHEAP_AT_LOCKED_SETTINGS**: chunk đầu mất 71,010 s, qua ngưỡng 180 s; peak reserved 14,264 GiB vượt ngưỡng 14 GiB. Output đủ mẫu, checkpoint đầy đủ, không OOM; chưa gọi metric hoặc chấm chất lượng. Đã kiểm sáu output hashes và một registry row. Park quality theo prereg, không hạ precision/steps hoặc nới gate; chưa có generality outcome. [Verdict và evidence](../v29/AUDIOSR_COST_VERDICT.md). [Remedy đã khóa](../v29/AUDIOSR_DEPENDENCY_REMEDY.md).
+
+
+## Phạm vi CI sau gate pilot
+
+Tập confirmation56 loại tám nguồn chọn arm, nhưng vẫn gồm tám nguồn xác nhận pilot đã quyết định có scale hay không; vì vậy không gọi toàn bộ56 là độc lập với quyết định tiếp tục. K1+ dùng toàn64 theo prereg với pilot16 nằm trong đó. Các CI là paired source-bootstrap pointwise của cohort cuối; chưa hiệu chuẩn coverage có điều kiện trên việc qua gate pilot hoặc đồng thời trên nhiều K và OR endpoints. WIN giữ đúng nghĩa quy tắc đã khóa.
+
+[Koopmeiners và cộng sự](https://pmc.ncbi.nlm.nih.gov/articles/PMC3641588/) phân biệt conditional estimation sau futility với tính chất trung bình qua stopping times. Đây là căn cứ để giới hạn diễn giải, không cho biết độ lớn bias của SC203. [Chang và cộng sự](https://pmc.ncbi.nlm.nih.gov/articles/PMC7954786/) cũng phân biệt futility với early efficacy; không tự suy false-positive tăng chỉ vì có pilot gate. Không chạy lại/bootstrap lại, đổi estimand hoặc loại thêm pilot sau outcome. [Learning và phần mã đã đọc](../v29/LEARNING_v29.md).

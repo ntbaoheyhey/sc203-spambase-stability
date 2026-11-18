@@ -1,3 +1,9 @@
+## 2026-11-18T11:53:47.410623+00:00 — K7a pilot
+Đã kiểm: đủ 16 nguồn, chín output hashes; INCONCLUSIVE_PILOT / SCALE_TO_64.
+K7a waveform pilot đủ 16 nguồn: **INCONCLUSIVE_PILOT / SCALE_TO_64**, selection 8 chọn N10 (carry OFF) so L10. Confirmation 8 ΔPQ +0.005624188 [-0.008067034; +0.019423789], ΔViSQOL -0.002735404 [-0.006069583; +0.000471003]; cả hai CI cắt 0. Chỉ point gate cho phép scale, chưa gain/WIN. Ba shared stages dùng lại, N10/L10 giữ nguyên. [Verdict và evidence](../v29/K7A_PILOT_VERDICT.md).
+Giả định/chưa đo: gain scale, FAD CI và natural full-song generality.
+Không chọn lại arm từ confirmation; giữ test 60 đóng và AudioSR quality park.
+
 ## 2026-11-18T11:10:19.411266+00:00 — AudioSR quality park theo cost gate
 Đã kiểm: cost-r2 COMPLETE, NOT_CHEAP_AT_LOCKED_SETTINGS; sáu output hashes và global registry row PASS.
 First chunk 71.010s ≤180s; peak reserved 14.264GiB >14GiB. Output đầy đủ, không OOM, không quality metric.

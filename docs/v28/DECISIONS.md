@@ -225,3 +225,8 @@ Không thay lựa chọn peak, cohort, bootstrap hoặc gate; báo runtime tăng
 ## 2026-11-18T11:10:19.411266+00:00 — áp dụng cost gate AudioSR, không mở quality
 
 AudioSR cost-r2 COMPLETE, **NOT_CHEAP_AT_LOCKED_SETTINGS**: chunk đầu mất 71,010 s, qua ngưỡng 180 s; peak reserved 14,264 GiB vượt ngưỡng 14 GiB. Output đủ mẫu, checkpoint đầy đủ, không OOM; chưa gọi metric hoặc chấm chất lượng. Đã kiểm sáu output hashes và một registry row. Park quality theo prereg, không hạ precision/steps hoặc nới gate; chưa có generality outcome. [Verdict và evidence](../v29/AUDIOSR_COST_VERDICT.md). Đây là áp dụng ngưỡng đã khóa trước GPU; không sửa threshold, đổi reserved thành allocated, đổi settings hoặc tính như một lỗi hạ tầng mới.
+
+
+## 2026-11-18T11:55:54.714558+00:00 — K7a pilot và release scale theo gate bất biến
+
+Pilot đã đủ 16 nguồn, hashes và source bindings đã kiểm. Selection 8 chọn N10; confirmation 8 PQ point dương nên SCALE_TO_64, dù cả hai CI cắt 0. Giữ INCONCLUSIVE_PILOT; không đổi sang variant khác theo confirmation. Ba inference packages chỉ N10/L10, tái dùng stages COMPLETE cùng owner; không fixture, cohort, metric hoặc gate mới. Chỉ submit sau commit, quota mới và exact-ref/cap guard. [Verdict](../v29/K7A_PILOT_VERDICT.md).

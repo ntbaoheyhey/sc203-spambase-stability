@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T11:53:47.410623+00:00 — K7a pilot chọn N10
+
+K7a waveform pilot đủ 16 nguồn: **INCONCLUSIVE_PILOT / SCALE_TO_64**, selection 8 chọn N10 (carry OFF) so L10. Confirmation 8 ΔPQ +0.005624188 [-0.008067034; +0.019423789], ΔViSQOL -0.002735404 [-0.006069583; +0.000471003]; cả hai CI cắt 0. Chỉ point gate cho phép scale, chưa gain/WIN. Ba shared stages dùng lại, N10/L10 giữ nguyên. [Verdict và evidence](../v29/K7A_PILOT_VERDICT.md).
+
 ## Cập nhật 2026-11-18T11:47:25.771250+00:00 — K3 đủ score64, chuẩn bị aggregate
 
 K3 đủ12/12 scorer scale đã kiểm; aggregate confirmation56 cùng owner aajayagh PREPARED, 71 input hashes và16 mounts PASS. Primary full/last3, selection8 loại khỏi xác nhận, common pooled INCOMPLETE và p0 bất biến; không recompute/transport. Waveform K7 đủ16/16 pilot, aggregate đã RUNNING qua dispatcher; chưa mở waveform scale. K7b 7/48 scorer scale đã kiểm. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T114725Z.json). Test60 giữ đóng; AudioSR quality park.
@@ -63,7 +67,7 @@ AudioSR cost r1 terminal ERROR đã thu, sáu output hashes đã kiểm; thiếu
 | K2 clamp/carry | upstream infer_single.py | Score64 đủ, confirmation56 loại selection8 | **WIN peak−hard**; raw/aligned đều qua | PQ +0,008421821; ViSQOL +0,003301656, cả hai CI>0; năm NI PASS, FAD CI cắt0. [Verdict](../v29/K2_SCALE_VERDICT.md) | Runtime tăng +0,025690855s/source; không speedup |
 | K3 decode support | upstream `infer_single.py:129–163`; trace K1 | Pad8 zero/reflect; primary full last3s context | **INCONCLUSIVE_PILOT / SCALE_TO_64**; chọn Z646 trên selection8;30 output hashes PASS | Confirm8 ΔViSQOL +0,009372751 [0,001716758;0,018520259], PQ −0,037626684 [−0,095030785;0,017978919]. Common pooled INCOMPLETE. [Verdict](../v29/K3_PILOT_VERDICT.md) | All16 Z646−B645 −0,019031 [−0,036317;−0,004454] s/source; pilot descriptive |
 | K5 timestep mesh | upstream `official_model.py:444–497,563–586`; `official_utils.py:15–47` | R10 chọn trên selection8, confirm56 loại selection; 53 local hashes/51 file pins PASS | **WIN**, raw quyết định, aligned sensitivity cũng WIN | Whole ViSQOL +0,003278766 [+0,001168030; +0,005522116]; PQ CI cắt 0; FAD tăng +0,003457225 trong NI +0,02. Hiệu ứng nhỏ. [Verdict](../v28/K5_SCALE_VERDICT.md) | R10−U10 +0,039770706 s/source [+0,028565042; +0,050153054], không speedup |
-| K7 stitching | `core.py:81–111`, matched latent adapter | Waveform và latent có identity/hash, scoring decision trên proxy cố định | K7b INCONCLUSIVE_PILOT / SCALE_TO_64; waveform chưa đủ pilot | Confirmation8 K7b PQ âm/CI<0, ViSQOL point>0/CI cắt0; không gain claim. [Verdict](../v29/K7B_PILOT_VERDICT.md) | Inference scale p0 đã kiểm; các parts và scorer còn lại tiếp tục, không natural full-song claim |
+| K7 stitching | core.py:81–111, matched latent adapter | Waveform/latent identities và proxy cố định | **K7a và K7b INCONCLUSIVE_PILOT / SCALE_TO_64** | K7a chọn N10, hai CI confirm 8 cắt 0; K7b PQ giảm, ViSQOL point dương/CI cắt 0. [K7a](../v29/K7A_PILOT_VERDICT.md), [K7b](../v29/K7B_PILOT_VERDICT.md) | K7b inference 64 đã kiểm, scoring scale; K7a ba inference packages dùng lại shared stages; không natural full-song claim |
 
 Tất cả nhãn tự động; không human listening. F8 chưa được duyệt; official test/panel192 không dùng để chọn phương pháp. Các gate WIN/KILL xác nhận theo REQUEST §5.1 giữ nguyên.
 
