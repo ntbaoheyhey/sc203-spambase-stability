@@ -1,3 +1,11 @@
+# Hiệu lực 2026-11-18T08:58:19.508046+00:00 — package cost sẵn sàng commit
+
+K2 score64 đã kiểm; aggregate PREPARED cùng owner. K3 full/last3 tiếp scoring, common pooled INCOMPLETE, không recompute. K7 waveform p00–p04 và latent p00/p05 đã kiểm,7/32 scorer; không verdict subset. AudioSR CPU import PASS; cost probe PREPARED đã kiểm11 input hashes, thêm một dòng registry và partial log để không ghi nhầm zero-call khi timeout; giữ nguyên cấu hình/gate. STOP root/W vắng, dispatcher duy nhất và automation15 phút ACTIVE giữ nguyên. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T085819Z.json).
+
+# Hiệu lực 2026-11-18T08:48:47.601189+00:00 — AudioSR import PASS, cost chưa đo
+
+CPU environment11 output hashes/10 result pins và dependencies/import PASS; chỉ đủ mở thiết kế cost probe riêng. Package một chunk15s FP32/50steps đã chuẩn bị, chưa submit, không quality experiment. K2 aggregate PREPARED theo slot, K3/K7 tiếp tục scoring. V29 test60 đóng theo scientific gate, không nới hoặc search thêm.
+
 # Hiệu lực 2026-11-18T08:33:57.470060+00:00 — K2 đủ score64, aggregate chưa chạy
 
 K2 đã đủ12/12 score scale và giữ aggregate confirmation56 trên aajayagh; package PREPARED, admission sau commit và slot trống. Không aggregate subset hoặc transport. K3/K7 scoring tiếp qua dispatcher duy nhất. AudioSR đang kiểm import CPU; cost probe chỉ lập sau audit PASS. Test60 v29 giữ đóng theo gate khoa học, không search thêm separator/ngưỡng.

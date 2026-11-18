@@ -75,3 +75,13 @@ K2 9/12 scale scorer verified. K3 inference64 đủ;12 scorers đã commit, hai 
 ## Tiến độ thực thi 2026-11-18T08:33:57.470060+00:00
 
 K2 đủ64 scored và12/12 scale scorer verified; package `aajayagh/sc203-v26-k2-owner-aggregate-r1` PREPARED, AST/70 input hashes/16 scoring mounts và exclusion selection8 PASS. Chưa có scale verdict. K3 có5 scorers active,7 PREPARED; full/last3 giữ nguyên, common pooled INCOMPLETE. K7 waveform p04 đã kiểm24 hashes/160 cells/16 whole embeddings/8 registry rows, không missing/NA;31 scorers còn lại chưa thu, không verdict subset. AudioSR CPU environment RUNNING, chưa audio/weights/GPU. AGR42 mới tìm nguồn về phạm vi metric/normalization; AGR41 đã đóng. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T0833Z.json).
+
+
+## Tiến độ thực thi 2026-11-18T08:48:47.601189+00:00
+
+K2 score64/aggregate package đã commit4e3b0c3682; chưa slot/scale verdict. K7 waveform p00–p04 và latent p00 đã kiểm,6/32 scorer; không partial-cohort verdict. AudioSR CPU environment PASS11 hashes/10 file pins, dependency versions ghim và import thành công; worker240,6695s, không model/audio/GPU. Cost probe một nguồn TRAIN đã prereg/prepare, chưa submit, không quality outcome. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T0848Z.json), [environment audit](../../outputs/v29/provenance/audiosr_environment_verified.json).
+
+
+## Tiến độ thực thi 2026-11-18T08:58:19.508046+00:00
+
+K2 score64 đã kiểm; aggregate PREPARED cùng owner. K3 full/last3 tiếp scoring, common pooled INCOMPLETE, không recompute. K7 waveform p00–p04 và latent p00/p05 đã kiểm,7/32 scorer; không verdict subset. AudioSR CPU import PASS; cost probe PREPARED đã kiểm11 input hashes, thêm một dòng registry và partial log để không ghi nhầm zero-call khi timeout; giữ nguyên cấu hình/gate. STOP root/W vắng, dispatcher duy nhất và automation15 phút ACTIVE giữ nguyên. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T085819Z.json).

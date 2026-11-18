@@ -182,3 +182,13 @@ Trước score scale K3, dùng aggregate cùng aajayagh với full1323000/last3,
 ## 2026-11-18T08:00:52.263944+00:00 — AudioSR CPU import feasibility có giới hạn
 
 Không suy fit T4 từ weights hoặc AGR41 thiếu nguồn. Kiểm riêng môi trường upstream Python3.10.19, pinned PyTorch CUDA11.8 và dependencies trên CPU Kaggle mnhcutephoomaique; không audio/model weights/inference. Source/tokenizer/runtime assets pin trước package; source bất biến, chỉ local tokenizer directory để import offline. Sau khi đủ dependency/import mới lập cost probe riêng. Dispatcher thêm đúng prefix v26-generality, cùng lock/cap và commit trước admission; không thêm dispatcher/automation. [Kế hoạch](../v26/prereg/AUDIOSR_FEASIBILITY.md).
+
+
+## 2026-11-18T08:43:29.845727+00:00 — AudioSR CPU import PASS, khóa cost probe
+
+Đã kiểm11 output hashes/10 file pins, Python3.10.19 và các dependency constraints, source/archive receipts; chưa GPU/model/audio. Chỉ một chunk15s từ nguồn TRAIN1430325 đã khóa theo thứ tự, FP32/50steps/guidance3,5/seed42. Gate chi phí first-call≤180s và reserved≤14GiB trước outcome; state missing/unexpected phải rỗng. Rehash same-owner runtime trước load, pin checkpoint downloader, không metric/quality verdict hoặc auto pilot. [Prereg](../v26/prereg/AUDIOSR_COST_PROBE.md).
+
+
+## 2026-11-18T08:55:25.052566+00:00 — AudioSR cost probe: logging trước submit
+
+Package r1 còn PREPARED, chưa model call hoặc GPU outcome. Bổ sung một dòng RUN_REGISTRY.csv theo schema hiện hành cho cost probe, tách model sử dụng một GPU khỏi allocation dual-T4 và ghi chi phí toàn job; các trường SonicMaster không áp dụng giữ trống. Log partial trước generate_batch và đọc lại partial khi child timeout, không mặc định model_calls=0 khi không biết. Đây là provenance/ghi lỗi, giữ nguyên source, weights, cohort, FP32, 50steps, seed42 và gate chi phí180s/14GiB. Không thêm numerical fixture/comparator. Package cũ và receipt lưu tại .qa/v29/audiosr_cost_precommit_v1 trước repack; không xóa bằng chứng.
