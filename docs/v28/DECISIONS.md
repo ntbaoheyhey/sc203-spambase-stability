@@ -240,3 +240,7 @@ HTTP400 + authenticated absence của latent aggregate r1 đã kiểm; nguyên n
 ## 2026-11-18T14:23:08.276628+00:00 — K7 bundle import-path remedy 2
 
 API nhận16 mounts; b0-r1 lỗi import trước worker do cwd không có trên sys.path. Sửa duy nhất wrapper path, giữ source copy/hash và scientific contracts; r1 logs bất biến, r2 refs mới. b3 chưa submit được supersede, không hủy remote. [Bằng chứng và phạm vi](../v29/K7_MOUNT_REMEDY.md).
+
+## 2026-11-18T14:40:07.889385+00:00 — K7b route bundle-r2 hoàn tất kiểm metadata
+
+Bốn bundle đã COMPLETE/verified; đủ64 score receipts từ spec aggregate-r1 bất biến. Chuẩn bị aggregate-r2 đúng một lần, bốn mounts,235 input pins,15 worker gốc giữ byte nguyên. Bước verify_mounts rehash trên Kaggle trước worker thống kê, không transport/fixture/score lại hoặc đổi scientific rule. [Package receipt](../../outputs/v29/provenance/k7b_owner_aggregate_r2_package_verified.json). Admission chỉ sau commit; chưa outcome aggregate. Review AGR45 chỉ sửa diễn giải paper, không normalization hoặc metric/gate mới.

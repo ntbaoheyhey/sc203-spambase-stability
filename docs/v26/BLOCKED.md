@@ -1,3 +1,9 @@
+## Cập nhật 2026-11-18T14:40:07.889385+00:00 — K7b bundle route đã xác minh
+
+Cả bốn bundle latent-r2 COMPLETE và kiểm độc lập, mỗi bundle208 hash records, không model/metric/bootstrap. Package `tietietie/sc203-v26-k7-latent-owner-aggregate-r2` PREPARED với235 input hashes; giữ nguyên15 worker gốc và64 score pins, confirmation56 loại selection8. Chỉ thêm bốn mounts và kiểm payload trước worker gốc; admission sau commit. R1/rejection và các bundle ERROR được giữ nguyên. Chưa có scale verdict K7. Waveform 9/48 scale scorer đã kiểm. [Package](../../outputs/v29/provenance/k7b_owner_aggregate_r2_package_verified.json), [snapshot](../../outputs/v29/provenance/track_progress_20261118T144007Z.json).
+
+AGR45 đã kiểm mẫu1/6/3: giữ FAD embedding/sample-size dependence với phạm vi hẹp, sửa PQ/CE wording và loại suy CI metric là perceptual validation. Một correction đã giao; AGR43-C1 chưa có file, không request trùng. [Review](../v29/AGR45_REVIEW.md).
+
 ## Cập nhật 2026-11-18T14:25:05.416707+00:00 — sửa wrapper bundle K7
 
 API nhận16 mounts; b0/b1/b2-r1 ERROR trước worker vì thiếu cwd trên sys.path. Đây là lỗi wrapper của Codex, không score/statistics hoặc lỗi dữ liệu. Giữ ba log/error; b3-r1 chưa submit được supersede. Bốn r2 packages giữ nguyên64 score pins và worker copy/hash, thêm sys.path theo wrapper đang dùng; metadata/AST PASS, admission sau commit. K7a 6/48 scale scorer verified. AGR45 đã giao và nhập SHA, mẫu1/6/3 đang kiểm; AGR43-C1 vẫn chưa giao. [Remedy2](../v29/K7_MOUNT_REMEDY.md), [receipt](../../outputs/v29/provenance/k7b_bundle_r2_packages_verified.json).
