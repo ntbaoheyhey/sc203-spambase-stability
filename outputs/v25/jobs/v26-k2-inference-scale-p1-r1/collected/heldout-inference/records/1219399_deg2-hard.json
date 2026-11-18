@@ -1,0 +1,126 @@
+{
+  "config": {
+    "mode": "EXACT",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": true,
+    "stitch": "fix",
+    "save_chunks": false,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 1
+  },
+  "input_frames": 1323000,
+  "decoded_frames": [
+    1320960
+  ],
+  "stitched_frames": 1323000,
+  "output_frames": 1323000,
+  "common_frames": 1320960,
+  "starts": [
+    0
+  ],
+  "n_chunks": 1,
+  "gain_db": 0.0,
+  "timings": {
+    "load_s": 0.0,
+    "io_s": 0.0,
+    "vae_encode_s": 1.5519948710000335,
+    "inference_s": 1.6508943060000547,
+    "vae_decode_s": 2.04464771399995,
+    "stitch_s": 0.061584776999950464
+  },
+  "trace": [
+    {
+      "stage": "encoded",
+      "shape": [
+        1,
+        64,
+        645
+      ],
+      "dtype": "torch.float32",
+      "samples": 645,
+      "rms": 1.0248051881790161,
+      "peak": 4.282510757446289,
+      "clamp_hits": 13238,
+      "over_range": 13238,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.18465885519981384,
+      "peak": 1.0,
+      "clamp_hits": 2,
+      "over_range": 0,
+      "nonfinite": 0
+    }
+  ],
+  "output_length_rule": "right_pad_zero_or_trim_to_input; score_common_valid_support",
+  "wall_s": 5.31772952,
+  "run_id": "3cdb9cf6da514ecc944237490665232b",
+  "policy": "hard",
+  "policy_s": 0.00619075999998131,
+  "raw_decoder_ranges": [
+    {
+      "chunk": 0,
+      "raw": {
+        "whole": {
+          "samples": 2641920,
+          "over_range": 2,
+          "at_or_above_one": 2,
+          "peak": 1.0259289741516113,
+          "excess_squared_sum": 0.0008486519800499082
+        },
+        "carry_tail": {
+          "samples": 882000,
+          "over_range": 1,
+          "at_or_above_one": 1,
+          "peak": 1.0132793188095093,
+          "excess_squared_sum": 0.0001763403124641627
+        }
+      },
+      "post_policy": {
+        "whole": {
+          "samples": 2641920,
+          "over_range": 0,
+          "at_or_above_one": 2,
+          "peak": 1.0,
+          "excess_squared_sum": 0.0
+        },
+        "carry_tail": {
+          "samples": 882000,
+          "over_range": 0,
+          "at_or_above_one": 1,
+          "peak": 1.0,
+          "excess_squared_sum": 0.0
+        }
+      }
+    }
+  ],
+  "runtime_scope": "Same pilot pipeline; self reference includes full zero_g1 pass1 and export",
+  "export_s": 0.046207819000017025,
+  "arm": "hard",
+  "source_id": "1219399",
+  "selection_half": false,
+  "pass1_reused_runtime_s": 0.0,
+  "pipeline_s_including_export": 5.363937339000017,
+  "clean_reference_access": false,
+  "pilot_gate_sha256": "18431b2177734de1605ee54aa37d9f5ea5b0fd5c034739dfb77a7ba491917337"
+}
