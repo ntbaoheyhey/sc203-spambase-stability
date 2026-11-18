@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T10:58:28.855766+00:00 — thêm coverage và kiểm AGR43
+
+K3 8/12 scorer scale đã kiểm; waveform K7 11/16 scorer pilot đã kiểm. Không aggregate subset. AudioSR cost-r2 RUNNING theo exact-ref10:53UTC; K7b inference p1/p2 QUEUED, đã gửi đúng một lần. K7b p0 đã kiểm16 nguồn/23 output hashes/identity2,16 scorer đã commit. AGR43 đã nhập SHA và kiểm mẫu1/2/4: statistical bindings đúng; hai attribution hash cần sửa1/1, không nhận SELF_CHECK. Ưu tiên shard waveform pilot cuối trước latent scale trong dispatcher; không hủy job hoặc đổi science. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T1058Z.json), [review](../v29/AGR43_REVIEW.md).
+
 ## Cập nhật 2026-11-18T10:47:47.336418+00:00 — K7b scale p0 qua identity/hash
 
 K7b scale p0 COMPLETE và kiểm23 output hashes,64 remote audio pins, hai GPU identities,34 registry rows;16 nguồn với W_grid/L_grid. Không tải audio hoặc tính metric trên Mac.16 scorer decision đã chuẩn bị, source hashes trùng pilot; admission chỉ sau commit và slot CPU. Part1/2 đã submit private, không duplicate. K3 vẫn7/12 scorer scale verified, không subset verdict; waveform K7 còn scoring. [Receipt p0](../../outputs/v29/provenance/k7_latent_scale_p0_inference_verified.json).
@@ -24,7 +28,7 @@ AudioSR cost r1 terminal ERROR đã thu, sáu output hashes đã kiểm; thiếu
 
 Ưu tiên hiện hành v29: định vị lỗi bằng tách vocal; K-track tiếp tục nền. Đã kiểm và giả định được tách trong từng hàng. K1+ đã WIN ở scale64; K4 đã hoàn tất khám phá. K5 đã WIN trên confirmation56 với hiệu ứng nhỏ và FAD tăng trong NI; K1+ cũng đã WIN trên đủ64. INCONCLUSIVE khi thiếu bằng chứng không phải kết quả chạy âm tính.
 
-## Tiến độ hiện hành 2026-11-18T09:25:53.417779+00:00
+## Mốc lịch sử 2026-11-18T09:25:53.417779+00:00
 
 2026-11-18T09:25:53.417779+00:00: K2 score64 đã kiểm, aggregate confirmation56 RUNNING trên aajayagh. K3 1/12 scorer scale đã kiểm; full/last3 tiếp tục, common pooled INCOMPLETE và không recompute. K7 17/32 scorer pilot đã kiểm (waveform p00–p04, latent p00–p11); không verdict subset. AudioSR cost probe RUNNING theo exact ref lúc09:23 UTC; chưa có output GPU/quality. AGR42 đã nhập và kiểm claims1/3/5, correction1/1 đã giao. [Snapshot và receipts](../../outputs/v29/provenance/track_progress_20261118T092553Z.json).
 
@@ -37,7 +41,7 @@ AudioSR cost r1 terminal ERROR đã thu, sáu output hashes đã kiểm; thiếu
 | K2 clamp/carry | upstream infer_single.py | Score64 đủ, confirmation56 loại selection8 | **WIN peak−hard**; raw/aligned đều qua | PQ +0,008421821; ViSQOL +0,003301656, cả hai CI>0; năm NI PASS, FAD CI cắt0. [Verdict](../v29/K2_SCALE_VERDICT.md) | Runtime tăng +0,025690855s/source; không speedup |
 | K3 decode support | upstream `infer_single.py:129–163`; trace K1 | Pad8 zero/reflect; primary full last3s context | **INCONCLUSIVE_PILOT / SCALE_TO_64**; chọn Z646 trên selection8;30 output hashes PASS | Confirm8 ΔViSQOL +0,009372751 [0,001716758;0,018520259], PQ −0,037626684 [−0,095030785;0,017978919]. Common pooled INCOMPLETE. [Verdict](../v29/K3_PILOT_VERDICT.md) | All16 Z646−B645 −0,019031 [−0,036317;−0,004454] s/source; pilot descriptive |
 | K5 timestep mesh | upstream `official_model.py:444–497,563–586`; `official_utils.py:15–47` | R10 chọn trên selection8, confirm56 loại selection; 53 local hashes/51 file pins PASS | **WIN**, raw quyết định, aligned sensitivity cũng WIN | Whole ViSQOL +0,003278766 [+0,001168030; +0,005522116]; PQ CI cắt 0; FAD tăng +0,003457225 trong NI +0,02. Hiệu ứng nhỏ. [Verdict](../v28/K5_SCALE_VERDICT.md) | R10−U10 +0,039770706 s/source [+0,028565042; +0,050153054], không speedup |
-| K7 stitching | engine `core.py:81–111` | K1+ scale/long prerequisites đã đủ: waveform/latent overlap, carry | INCONCLUSIVE — waveform8/8, scoring9/9 và aggregation4/4 fixtures Kaggle PASS; latent adapter10/10 và decision6/6 PASS; cohort64/192 variants khóa, stage r2 hashes PASS, waveform16/sáu arms COMPLETE:23 hashes/identity2/100 registry rows PASS; latent16/two matched arms COMPLETE:23 hashes/identity2/34 rows PASS;32 scorers đã commit | Latent grid đã khóa matched waveform control; A²SB có prior art mỗi-step audio consensus; chưa có quality verdict | Waveform wall1421,908s; latent438,186s gồm setup/identities; chưa quality metrics |
+| K7 stitching | `core.py:81–111`, matched latent adapter | Waveform và latent có identity/hash, scoring decision trên proxy cố định | K7b INCONCLUSIVE_PILOT / SCALE_TO_64; waveform chưa đủ pilot | Confirmation8 K7b PQ âm/CI<0, ViSQOL point>0/CI cắt0; không gain claim. [Verdict](../v29/K7B_PILOT_VERDICT.md) | Inference scale p0 đã kiểm; các parts và scorer còn lại tiếp tục, không natural full-song claim |
 
 Tất cả nhãn tự động; không human listening. F8 chưa được duyệt; official test/panel192 không dùng để chọn phương pháp. Các gate WIN/KILL xác nhận theo REQUEST §5.1 giữ nguyên.
 

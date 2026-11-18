@@ -66,10 +66,10 @@ All16 raw last3 và aligned chỉ mô tả; aligned ViSQOL có10/16 nguồn vì6
 
 ## K7b: point gate cho phép scale, chưa có gain xác nhận
 
-K7b latent pilot đủ16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo point gate; confirmation8 PQ −0,034053485 với CI dưới0, ViSQOL +0,002725177 với CI cắt0. Không gain/WIN claim. Ba shared stage scale16 đã chuẩn bị trên tietietie; waveform chưa có pilot gate. [Verdict và evidence](../v29/K7B_PILOT_VERDICT.md).
+K7b latent pilot đủ16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo point gate; confirmation8 PQ −0,034053485 với CI dưới0, ViSQOL +0,002725177 với CI cắt0. Không gain/WIN claim. Ba shared stage scale16 đã kiểm trên tietietie; latent p0 đã inference và qua identity/hash, p1/p2 đã submit. Waveform chưa có pilot gate riêng. [Verdict và evidence](../v29/K7B_PILOT_VERDICT.md).
 
 Target raw all16 PQ −0,033309489 [−0,060556345; −0,006868814], ViSQOL −0,010923523 [−0,032035185; +0,005274237]. Aligned cùng dấu. Đây là pilot mô tả; giữ confirmation56 cho scale và không điều chỉnh rule theo kết quả. FAD pilot chỉ point, không CI. Phạm vi proxy không natural full-song; A²SB đã có stepwise audio consensus.
 
 ## Generality: AudioSR chưa có cost verdict
 
-AudioSR cost r1 ERROR đã thu và kiểm: thiếu matplotlib khi dựng model trên CUDA, chưa generate_batch hoặc metric. Đây là lỗi hạ tầng, chưa có first-chunk cost/quality verdict. CPU remedy1 đã PASS_CPU_CONFIG_IMPORT_ONLY, kiểm tám output hashes và bốn config-target imports. Cost-r2 đã submit một lần, exact-ref audit10:27UTC còn QUEUED; source, weights, settings và cost gate giữ nguyên. [Remedy đã khóa](../v29/AUDIOSR_DEPENDENCY_REMEDY.md).
+AudioSR cost r1 ERROR đã thu và kiểm: thiếu matplotlib khi dựng model trên CUDA, chưa generate_batch hoặc metric. Đây là lỗi hạ tầng, chưa có first-chunk cost/quality verdict. CPU remedy1 đã PASS_CPU_CONFIG_IMPORT_ONLY, kiểm tám output hashes và bốn config-target imports. Cost-r2 đã submit một lần, exact-ref audit10:53UTC đã RUNNING; source, weights, settings và cost gate giữ nguyên. [Remedy đã khóa](../v29/AUDIOSR_DEPENDENCY_REMEDY.md).

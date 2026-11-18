@@ -1,3 +1,7 @@
+# Hiệu lực 2026-11-18T10:58:28.855766+00:00 — kiểm live jobs và queue K7
+
+K3 8/12 scorer scale đã kiểm; waveform K7 11/16 scorer pilot đã kiểm. AudioSR cost-r2 RUNNING theo exact-ref10:53UTC; K7b inference p1/p2 QUEUED, đã gửi đúng một lần. Chỉ đổi thứ tự admission để shard pilot cuối có slot trước scale; không duplicate/cancel. AGR43 cần sửa attribution SHA một vòng, không là scientific blocker. Test60 giữ đóng theo TRAIN gate.
+
 # Hiệu lực 2026-11-18T10:47:47.336418+00:00 — dependency AudioSR đã giải quyết, compute tiếp tục
 
 Env-r2 PASS_CPU_CONFIG_IMPORT_ONLY, cost-r2 đã submit một lần và còn QUEUED theo exact-ref10:45UTC. Chưa first-chunk/quality verdict. K2 scale WIN đã kiểm/ghi báo cáo; K3/K7 tiếp đúng gate, K7 latent p0 qua identity/hash và chuẩn bị scoring. Không có blocker hạ tầng mới; v29 test60 vẫn đóng theo TRAIN_SELECTION_INSUFFICIENT, không nới scientific gate.

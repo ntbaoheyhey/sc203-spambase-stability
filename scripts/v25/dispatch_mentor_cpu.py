@@ -58,7 +58,8 @@ def rank(path):
     if name.startswith(('v26-', 'v28-')) and '-aggregate-' in name:
         return (0,-8,name)
     if name.startswith(('v26-k2-score-pilot-', 'v26-k3-score-pilot-',
-                        'v26-k5-score-pilot-')):
+                        'v26-k5-score-pilot-', 'v26-k7-score-pilot-',
+                        'v26-k7-latent-score-pilot-')):
         return (0,-7,name)
     if name.startswith('v28-v0-'):
         return (0,-4,name)

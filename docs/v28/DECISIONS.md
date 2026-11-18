@@ -215,3 +215,8 @@ K7b pilot INCONCLUSIVE_PILOT / SCALE_TO_64 theo rule đã khóa: confirmation8 V
 
 K2 **WIN trên confirmation56**, peak−hard: raw whole ΔPQ +0.008421821 [+0.004246652; +0.012658242], ΔViSQOL +0.003301656 [+0.001601818; +0.005266608]. Cả năm whole CI-bound NI gates PASS; aligned sensitivity cũng WIN. FAD +0.000005069 [-0.004776638; +0.005459695] chỉ NI, không superiority. Runtime tăng +0.025690855 [+0.012568213; +0.039273866] s/source. Selection8 đã loại khỏi xác nhận; gain nhỏ, không claim cảm nhận/robotic hoặc generality. [Verdict và hashes](../v29/K2_SCALE_VERDICT.md).
 Không thay lựa chọn peak, cohort, bootstrap hoặc gate; báo runtime tăng và FAD NI-only. K7 owner-route/source audit đã đối chiếu bảy Python hashes/AST và14 nguồn statistical/runtime bất biến trước package scale tiếp. Stage K7 p1 đã kiểm exact hashes, chỉ prepare inference part1 từ receipt; không submit trước commit và quota/exact-ref guard.
+
+
+## 2026-11-18T10:56:21.783321+00:00 — hoàn tất pilot K7 trước scale cùng owner
+
+Đã kiểm rank dispatcher: p15 waveform pilot PREPARED bị xếp sau latent scale theo tên dù thiếu đúng shard này để mở aggregate đầy đủ. Bổ sung hai prefix pilot K7 vào ưu tiên pilot có sẵn; không đổi scientific package, cohort, gate hoặc giới hạn5 CPU/2GPU, không hủy/rerun job đã gửi. Chỉ reload controller duy nhất khi log xác nhận idle giữa hai cycle; giữ remote jobs. AST và thứ tự hai tên cụ thể đã kiểm, không thêm numerical fixture. [Receipt](../../outputs/v29/provenance/k7_pilot_queue_priority.json).
