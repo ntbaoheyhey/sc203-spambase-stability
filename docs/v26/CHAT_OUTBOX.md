@@ -1,3 +1,10 @@
+# 2026-11-18T06:05:21.388284+00:00 — K5 WIN và v29 không đủ separator
+Đã kiểm K5 aggregate53 hashes, confirmation56 loại selection8: WIN theo prereg ở ViSQOL; hiệu ứng nhỏ.
+Raw ΔViSQOL +0,003278766 [0,001168030;0,005522116]; FAD tăng nhưng còn trong NI margin.
+Mel worker COMPLETE/PASS24 dù platform cancellation;31 metadata hashes và source/settings đã kiểm.
+HTDemucs/SCNet chỉ FAIL native-resum, nên còn1 PASS, test60 không mở; không nới gate/rerun.
+Nguồn: k5_scale_verdict_verified.json, melband_kj_screen_verified.json, TRAIN_COMPLETION_RULING.md.
+
 # v29 — 2026-11-18T05:10:47.024128+00:00
 
 Ưu tiên localisation theo mentor; K1+/K5 score64/64, aggregate K1+ PREPARED/K5 RUNNING ở lần exact-ref kiểm. Đã khóa TRAIN24 và test60 (48+12), audit metadata192/960, học L1–L4 và prereg trước model. Chưa có outcome/selection v29; F8 vẫn trống, test ngoài60 không chạm, V0 KILL. AGR37/38 P0 đã giao; OUTBOX A chưa giao mới. Không cần quyết định mới từ người dùng.

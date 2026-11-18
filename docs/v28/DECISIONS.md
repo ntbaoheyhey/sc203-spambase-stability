@@ -131,3 +131,7 @@ Verifier collection mới gặp assertion ở p0-r2 full: 10 hàng aligned last3
 ## 2026-11-18T05:54:57.594550+00:00 — hai native TRAIN screens không qua gate
 
 HTDemucs r2 và SCNet-small r1 đã COMPLETE đủ24 nguồn, mỗi job31 output hashes PASS. Cả hai chỉ FAIL native_resum: max d lần lượt 0.650959 và 0.637129, vượt ngưỡng0,30 đã khóa; các screen khác PASS. Mel-RoFormer r1 đang chạy. Không thể có ít nhất hai separator qua screen trong shortlist này, nên test60 giữ đóng; chưa có aggregate selection receipt hoặc localisation contrast. Không nới ngưỡng, đổi checkpoint hoặc ép mixture consistency sau outcome. Đây là kết quả khoa học theo gate đã prereg, không gate kỹ thuật để nới. Selection worker chỉ kiểm receipts cùng owner và chọn tất cả PASS, không chạy metric/model; AST-only trên Mac. Giữ test admission đóng.
+
+## 2026-11-18T06:04:42.636911+00:00 — worker Mel hoàn tất dù platform cancellation
+
+Nhận đúng complete worker evidence của Mel r1 để aggregate selection; giữ status platform và không rerun. Mọi hash/source/settings đã kiểm; lý do/giới hạn ở `docs/v29/TRAIN_COMPLETION_RULING.md`, lập trước submit. Không đổi scientific screens; test vẫn đóng vì chỉ một separator qua.

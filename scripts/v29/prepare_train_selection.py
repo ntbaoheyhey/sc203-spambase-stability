@@ -27,7 +27,27 @@ def main():
         Path('docs/v29/TRAIN_IMPLEMENTATION.md'),Path('scripts/v29/train_selection_worker.py')]
     screens=[];refs=[]
     for model,job in zip(models,jobs):
-        p,m,r=verified(job,'v29-train-screen/result.json')
+        folder=Path('outputs/v25/jobs')/job
+        m=json.loads((folder/'manifest.json').read_text())
+        proof_path=Path('outputs/v29/provenance')/(model+'_screen_verified.json')
+        proof=json.loads(proof_path.read_text());inputs.append(proof_path)
+        if m['status']=='COMPLETE':
+            p,m,r=verified(job,'v29-train-screen/result.json')
+        else:
+            # Preserve the platform status. Accept only the independently
+            # verified complete worker output, never an incomplete screen.
+            assert job=='v29-train-melband-kj-r1'
+            assert m['status']=='CANCEL_ACKNOWLEDGED' and m['end_utc']
+            assert proof['complete_worker_evidence_accepted'] is True
+            assert proof['all_24_records_verified'] is True
+            p=folder/'collected/v29-train-screen/result.json'
+            r=json.loads(p.read_text())
+            ruling=Path('docs/v29/TRAIN_COMPLETION_RULING.md');inputs.append(ruling)
+        assert proof['job']==m['kernel_ref'] and proof['result_sha256']==sha(p)
+        assert proof['source_ids']==cohort['source_ids']
+        for output in m['outputs']:
+            assert sha(output['path'])==output['sha256']
+        assert any(o['path']==str(p) and o['sha256']==sha(p) for o in m['outputs'])
         assert r['status']=='COMPLETE_V29_TRAIN_SCREEN' and r['separator']==model
         assert r['source_ids']==cohort['source_ids'] and r['cohort_sha256']==sha(cp)
         assert r['prereg_sha256']==sha(prereg) and r['source_hashes']==m['source_hashes']
@@ -37,7 +57,8 @@ def main():
             assert any(o['path']==str(env) and o['sha256']==sha(env) for o in m['outputs'])
             envs.append(dict(filename=env.name,sha256=sha(env)));inputs.append(env)
         inputs.append(p);refs.append(m['kernel_ref'])
-        screens.append(dict(separator=model,kernel_ref=m['kernel_ref'],result_sha256=sha(p),environments=envs))
+        screens.append(dict(separator=model,kernel_ref=m['kernel_ref'],result_sha256=sha(p),environments=envs,
+            platform_status=m['status'],complete_worker_evidence_accepted=proof.get('complete_worker_evidence_accepted',False)))
     for p in inputs: assert subprocess.check_output(['git','show','HEAD:'+str(p)])==p.read_bytes(),str(p)
     source=Path('scripts/v29/train_selection_worker.py').read_text();ast.parse(source)
     files={'train_selection_worker.py':source}

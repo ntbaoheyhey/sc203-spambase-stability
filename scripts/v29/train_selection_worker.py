@@ -13,6 +13,9 @@ def main(spec):
     assert spec['models']==['htdemucs','scnet_small','melband_kj']
     rows=[]
     for pin in spec['screens']:
+        assert pin['platform_status']=='COMPLETE' or (
+            pin['platform_status']=='CANCEL_ACKNOWLEDGED' and
+            pin['complete_worker_evidence_accepted'] is True and pin['separator']=='melband_kj')
         hits=[p for p in Path('/kaggle/input').rglob('v29-train-screen/result.json') if sha(p)==pin['result_sha256']]
         assert len(hits)==1
         path=hits[0]; result=json.loads(path.read_text())
@@ -41,7 +44,8 @@ def main(spec):
             assert screen['calibration_f_s'] is None
         rows.append(dict(separator=pin['separator'],result_sha256=pin['result_sha256'],
             kernel_ref=pin['kernel_ref'],screen=screen,settings=settings,
-            source_hashes=result['source_hashes'],gpu_names=screen['statistics']['gpu_names']))
+            source_hashes=result['source_hashes'],gpu_names=screen['statistics']['gpu_names'],
+            platform_status=pin['platform_status'],worker_status=result['status']))
     assert [r['separator'] for r in rows]==spec['models']
     selected=[r['separator'] for r in rows if r['screen']['passed']]
     hardware={tuple(r['gpu_names']) for r in rows}
