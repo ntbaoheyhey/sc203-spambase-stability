@@ -64,9 +64,13 @@ K3 aggregate full16 COMPLETE,30 output hashes PASS. Selection8 chọn Z646; conf
 
 All16 raw last3 và aligned chỉ mô tả; aligned ViSQOL có10/16 nguồn vì6 last3 crop dưới3s giữ NA. Không pad hoặc chấm lại. FAD pilot chỉ point, không thay CI scale.
 
-## K7: đã có score đầu, chưa đủ cohort để kết luận
+## K7: latent đủ pilot, aggregate chưa có verdict
 
 K7 khóa64 nguồn/192 variants, stage r2 khớp16 C whole-file hashes và48 X bindings. Waveform16/sáu arms và latent16/two matched arms COMPLETE/verified trên tietietie; registry100/34 rows và hai GPU identities mỗi nhánh PASS.32 scorer packages đã commit; tại08:20 UTC đã kiểm waveform p04:24 hashes,160 cells,16 whole embeddings,8 registry rows, không missing/NA. Chưa aggregate hoặc đọc contrast từ nguồn đơn để gọi verdict. Decision profile giữ chín targets/whole raw/aligned và whole CLAP; không thêm comparator hoặc đổi gates. [Profile](../v29/K7_DECISION_PROFILE.md), [receipt nguồn đầu](../../outputs/v29/provenance/k7_collections/v26-k7-score-pilot-p04-r1.json).
 
 
-Cập nhật 2026-11-18T09:37:11.884226+00:00: K7b đã đủ16 scorer/hash/coverage, aggregate đang chuẩn bị trên tietietie, chưa pilot verdict. Waveform có5/16 scorer đã kiểm. Không dùng từng nguồn để chọn variant hoặc gọi WIN. [Package và coverage](../../outputs/v29/provenance/k7b_pilot_aggregate_package_verified.json).
+Cập nhật 2026-11-18T09:52:12.895026+00:00: K7 waveform 5/16 và latent 16/16 scorer đã thu/kiểm; tổng 21/32. Aggregate latent đã commit, PREPARED trên tietietie để nhận slot CPU kế tiếp; chưa pilot verdict hoặc mở scale. Không subset verdict hay natural full-song claim. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T095212Z.json).
+
+## Generality: AudioSR chưa có cost verdict
+
+AudioSR cost r1 ERROR đã thu và kiểm: thiếu matplotlib khi dựng model trên CUDA, chưa generate_batch hoặc metric. Đây là lỗi hạ tầng, chưa có first-chunk cost/quality verdict. CPU remedy1 cùng owner đang RUNNING, thêm sáu dependency có hash và kiểm bốn config-target imports; source, weights, settings và cost gate giữ nguyên. [Remedy đã khóa](../v29/AUDIOSR_DEPENDENCY_REMEDY.md).
