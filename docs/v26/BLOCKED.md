@@ -1,3 +1,7 @@
+# Hiệu lực 2026-11-18T05:54:57.594550+00:00 — TRAIN selection thiếu separator
+
+HTDemucs r2 và SCNet-small r1 đã COMPLETE đủ24 nguồn, mỗi job31 output hashes PASS. Cả hai chỉ FAIL native_resum: max d lần lượt 0.650959 và 0.637129, vượt ngưỡng0,30 đã khóa; các screen khác PASS. Mel-RoFormer r1 đang chạy. Không thể có ít nhất hai separator qua screen trong shortlist này, nên test60 giữ đóng; chưa có aggregate selection receipt hoặc localisation contrast. Không nới ngưỡng, đổi checkpoint hoặc ép mixture consistency sau outcome. Đây là gate khoa học; tiếp tục thu Mel, làm selection receipt/report và K aggregates.
+
 # Hiệu lực v29 — 2026-11-18T04:53:00.436652+00:00
 Localisation ưu tiên; subset chỉ theo TEST_SUBSET_RULING, chưa khóa/chạy. K5 thiếu wheel receipt đã xử lý bằng dataset private sẵn có, aggregate PREPARED; không attempt/transport mới.
 

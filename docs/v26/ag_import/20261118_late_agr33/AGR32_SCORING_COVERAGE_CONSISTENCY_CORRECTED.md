@@ -1,0 +1,13 @@
+# AGR32_SCORING_COVERAGE_CONSISTENCY_CORRECTED.md
+
+## Audit kết quả (Sửa đổi)
+Sau khi kiểm tra lại các dữ liệu metadata và báo cáo, dưới đây là các sửa đổi để làm rõ độ phủ và tình trạng các job:
+
+1. **K1+ Độ phủ**: 24/64 nguồn đã hoàn tất scoring và thu kết quả, xác nhận trong `k1plus_scale_scoring_coverage_20261117T2103Z.json` (SHA256: `be2e51f22a3ea09f1bf2fe52a25ff59e603005f57c3a14910a8e939b2f38397e`).
+2. **K2 Độ phủ**: Theo `k2_pilot_source_coverage_20261117T2115Z.json` (SHA256: `edc2bc9708d0cab8f211175ed6784c51baa04ed4e49c22e7f6a11382637a4c60`), các job (p0 và p1) đang ở trạng thái `RUNNING`. Hiện tại mới chỉ ghi nhận refs RUNNING, chưa có score được thu. Chỉ sau khi cả p0/p1 hoàn tất mới có 4/8 selection và 4/8 confirmation cho mỗi nửa.
+3. **Giới hạn kết luận R2**: Các báo cáo trong `BAO_CAO_MENTOR_R2.md` (SHA256: `4b7ee1e394cd314aadfe667acfec949a8b7e9ee60586107f2dfa108401fabb76`) và `PAPER_DECISION.md` (SHA256: `780b2f3ac31974abb0d4456cc6066100af551462489fd13658269d453d32eb70`) đều thống nhất: chưa có scale WIN và chưa đủ hồ sơ venue. Các kết quả này hiện chỉ dừng ở mức pilot/exploratory.
+
+## SELF_CHECK
+1. K1+ 24/64 nguồn covered (dẫn từ JSON SHA)? PASS.
+2. K2 p0/p1 RUNNING, chưa có score thu, cần hoàn tất để có 4/8 selection/confirmation? PASS.
+3. R2/PAPER_DECISION kết luận chưa có scale WIN/chưa đủ hồ sơ venue, dừng ở pilot/exploratory? PASS.

@@ -185,3 +185,15 @@ Output chính xác `AGR37_OPEN_SEPARATOR_TABLE.md`; tối đa 10 claims, mỗi c
 ## AGR38 (P0) — 2026-11-18T04:49:27.033145+00:00, bằng chứng định vị lỗi và codec vocal
 Câu hỏi duy nhất: paper hoặc báo cáo gốc nào giúp phân biệt lỗi separator, codec/VAE và transformer khi không có vocal stem thật, và những giới hạn nào ngăn quy lỗi nhân quả?
 Output chính xác `AGR38_SEPARATION_LOCALISATION_CODEC.md`; tối đa 10 claims có URL canonical, tác giả, version/commit, section/trang thực đọc. Ưu tiên pseudo-reference Sep(C), resum error so với stem error, agreement giữa separators, codec/Oobleck vocal artifacts, pitch/harmonic/noise/formant features không dùng human listening. Tách reconstruction/generation/restoration, measured/hypothesis/anecdote; không suy mixture consistency là bound sai số stem, hoặc 2 separator cùng hướng là chứng minh nguyên nhân. Tìm paper, GitHub issues, Reddit/X/Zhihu/CSDN/Bilibili có nguồn mở được; không đủ nguồn thì UNKNOWN. Chỉ crawling, không đề xuất tune trên test, không code/metric/Kaggle. Ghi chỉ thư mục A; mỗi file tối đa một vòng sửa. AGR34/35 vẫn đóng, AGR36 P2 sau hai yêu cầu này.
+
+## AGR37-C1 (P0) — 2026-11-18T05:53:05.714582+00:00, vòng sửa duy nhất 1/1
+
+Câu hỏi: thông tin nào kiểm được ở đúng checkpoint cho năm separator? Output `AGR37_OPEN_SEPARATOR_TABLE_CORRECTED.md`, tối đa10 claims. Đọc `docs/v29/AG36_38_REVIEW.md`. Thay link profile bằng weight/config canonical có revision; tách licence code/weights, dùng UNKNOWN khi không kiểm được. Sửa SCNet license; chỉ ghi T4/P100/CPU cost khi nguồn có cấu hình và đo thật. Chunk/overlap phải theo checkpoint, không dải tùy ý. Không khuyến nghị đổi FP32/overlap của prereg hiện hành. Mỗi anecdote cần URL issue/post cụ thể; cài đặt phải có lệnh nguồn hỗ trợ. Không code/compute/listening/tune. Chỉ ghi thư mục A.
+
+## AGR38-C1 (P0) — 2026-11-18T05:53:05.714582+00:00, vòng sửa duy nhất 1/1
+
+Câu hỏi: nguồn nào thực sự hỗ trợ từng giới hạn định vị lỗi khi không có stems thật? Output `AGR38_SEPARATION_LOCALISATION_CODEC_CORRECTED.md`, tối đa10 claims. Hiện không có citation nào; bổ sung URL canonical, tác giả, version, section thực mở. Bỏ causal taxonomy quantization/attention/autoregressive nếu không đúng Oobleck/SonicMaster. Claim2 dùng định nghĩa mixture consistency và tách suy luận đại số khỏi paper; claim3 ghi giới hạn logic, không measurement; claim7 bỏ hoặc dẫn nguồn trực tiếp. Không tìm được nguồn thì UNKNOWN. Không code/Kaggle/listening/tune. Chỉ ghi thư mục A.
+
+## AGR36-C1 (P2) — 2026-11-18T05:53:05.714582+00:00, vòng sửa duy nhất 1/1
+
+Câu hỏi: prior art inference overlap nào có đúng title, setup và phạm vi? Output `AGR36_INFERENCE_SETTINGS_RELATED_WORK_CORRECTED.md`, tối đa5 claims. Sửa paper Khera theo QMRO112457/DOI10.1109/WASPAA66052.2025.11230966, range và cost theo section thực đọc. Demucs default overlap0.25, không0.75. arXiv2306.05284 là MusicGen; bỏ title và experiment liên hệ SkipChunk thiếu nguồn. Các claim speech/SDX cần paper cụ thể, không homepage. Không mở K7/generality hoặc code/metric. Chỉ ghi thư mục A; sau vòng này drop claim còn sai, không vòng2.

@@ -1,6 +1,6 @@
 # Bản nháp kết quả và giới hạn — ưu tiên K
 
-Bản nội bộ ngày18/11/2026, trước verdict scale. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed20261117. Raw là phép quyết định; aligned là kiểm nhạy. Official test chưa mở vì F8 trống.
+Bản nội bộ ngày18/11/2026, trước verdict scale. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test60 đã khóa, mọi lựa chọn trên TRAIN; chưa có localisation outcome.
 
 ## Bỏ chunk dư: bằng chứng pilot và câu hỏi xác nhận
 
@@ -8,7 +8,7 @@ Trên16 nguồn TRAIN mới của K1+, single-pass S_on so với official-loop S
 
 Runtime pipeline trung bình S_on6.1485s/source so S_off11.3953s/source; paired delta−5.2469s, CI95[−6.0185;−4.1707], relative delta−45.58%,[−51.95%;−36.26%]. Trace gồm policy/export và first-call warmup, tách model setup. Đây là runtime inference, không phải thời gian scorer. [Runtime](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/inference-runtime.json).
 
-Pilot cho SCALE_TO_64, chưa WIN. Inference64 đã đủ; trước đợt decision-score hiện tại mới24/64 nguồn được chấm. Verdict cần đủ cohort và whole-clip non-inferiority, gồm FAD CI trên cùng owner. Không thay arm chính bằng contrast cơ chế có điểm thuận lợi hơn. Kết quả clip30s và proxy đoạn lặp không chứng minh chất lượng full-song tự nhiên. [Gate pilot](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/pilot-decision.json), [long proxy](K1PLUS_LONG_PROXY_REPORT.md).
+Pilot cho SCALE_TO_64, chưa WIN. Inference và scoring đã kiểm đủ 64/64 nguồn; owner aggregate đang chạy. Verdict cần đủ cohort và whole-clip non-inferiority, gồm FAD CI trên cùng owner. Không thay arm chính bằng contrast cơ chế có điểm thuận lợi hơn. Kết quả clip30s và proxy đoạn lặp không chứng minh chất lượng full-song tự nhiên. [Gate pilot](../../outputs/v25/jobs/v26-k1plus-aggregate-pilot-r1/collected/pilot-aggregate/pilot-decision.json), [long proxy](K1PLUS_LONG_PROXY_REPORT.md).
 
 ## K6: cấu hình oracle được thử không đủ headroom
 
@@ -37,3 +37,7 @@ Trên fixture một nguồn pilot, decision profile tái lập profile cũ tới
 Các scorer đã gửi giữ nguyên. Aggregate chỉ dùng vùng chung, source weights và paired source bootstrap không đổi; registry ghi profile từng source/run. Một nguồn parity không chứng minh bound toàn cohort hoặc bound cho FAD phi tuyến; CI không bao gồm systematic scorer-version error. [Ghi chú phương pháp](NUMERICAL_REPRODUCIBILITY.md).
 
 K1+/K5 chưa có scale verdict, K2/K3 chưa đủ pilot; K7 và generality còn theo gate. Bản nháp chưa đủ hồ sơ cho A*/A hoặc Q1/Q2: cần effect xác nhận, non-inferiority, runtime, contribution vượt một implementation và generality được phép sau K WIN. V0 được giữ như diagnostic âm có giới hạn, không ghép thành một phương pháp đã có lợi.
+
+## Hướng localisation v29 — chưa kết quả
+
+Mentor ưu tiên định vị separator/Oobleck VAE/restoration path. Cohort test60 bất biến lấy từ panel192 đã chạm, chỉ localisation và không WIN/tune; TRAIN24 chọn tất cả separator qua screen đã prereg, cần ít nhất hai. Stage TRAIN đã kiểm metadata/asset hashes; HTDemucs/SCNet đã đủ24 nguồn nhưng đều FAIL native-resum max≤0,30. Mel còn chạy; chưa selection receipt. V0 KILL giữ nguyên. Cross-separator agreement và empirical envelope không là bound true-stem error hoặc chứng minh transformer-only causality. [Prereg](../v29/PREREG_LOCALISATION.md), [ruling](../v29/TEST_SUBSET_RULING.md).

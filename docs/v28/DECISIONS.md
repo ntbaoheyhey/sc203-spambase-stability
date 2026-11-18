@@ -127,3 +127,7 @@ Verifier collection mới gặp assertion ở p0-r2 full: 10 hàng aligned last3
 ## 2026-11-18T05:36:08.628704+00:00 — HTDemucs r1 lỗi serialization metadata, remedy r2
 
 Đã thu ERROR và giữ log/hash: `outputs/v29/provenance/train_htdemucs_r1_remedy.json`. Model load qua; `segment` là Fraction nên JSON environment lỗi trước vòng waveform, chưa có source/screen outcome. Sửa duy nhất cách ghi segment: exact rational string cộng seconds float, không đổi tham số inference. Giữ ref r1 và tạo r2 sau commit; bounded attempt 2/3. Mel r1 còn PREPARED được refresh binding của adapter, không hủy/resubmit job đã chạy. SCNet r1 giữ nguyên đang chạy.
+
+## 2026-11-18T05:54:57.594550+00:00 — hai native TRAIN screens không qua gate
+
+HTDemucs r2 và SCNet-small r1 đã COMPLETE đủ24 nguồn, mỗi job31 output hashes PASS. Cả hai chỉ FAIL native_resum: max d lần lượt 0.650959 và 0.637129, vượt ngưỡng0,30 đã khóa; các screen khác PASS. Mel-RoFormer r1 đang chạy. Không thể có ít nhất hai separator qua screen trong shortlist này, nên test60 giữ đóng; chưa có aggregate selection receipt hoặc localisation contrast. Không nới ngưỡng, đổi checkpoint hoặc ép mixture consistency sau outcome. Đây là kết quả khoa học theo gate đã prereg, không gate kỹ thuật để nới. Selection worker chỉ kiểm receipts cùng owner và chọn tất cả PASS, không chạy metric/model; AST-only trên Mac. Giữ test admission đóng.

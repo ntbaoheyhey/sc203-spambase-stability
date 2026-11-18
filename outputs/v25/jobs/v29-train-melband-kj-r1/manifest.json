@@ -128,11 +128,11 @@
   },
   "script_sha256": "36ca986e139a4bd6e88e7d7c4e075f3a9f8a3bc78c3ecb87238c2d5500a844bb",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-18T05:42:07.985200+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 7200,
   "attempt": 1,
@@ -172,5 +172,68 @@
   "new_test_compute": false,
   "v29_authority": "docs/v29/PREREG_LOCALISATION.md",
   "scientific_split": "train",
-  "separator": "melband_kj"
+  "separator": "melband_kj",
+  "v29_pre_submit_readback": [
+    {
+      "path": "docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "docs/v29/LEARNING_v29.md",
+      "sha256": "e95b2841d28820732afa5b38a0abe6a50aac6309ecb6af5f45e46233435c0247"
+    },
+    {
+      "path": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "106845e7e7b92f283aa6a974bbf868910e9f911daedd7933cae6d2651c5a9df7"
+    },
+    {
+      "path": "docs/v29/TEST_SUBSET_RULING.md",
+      "sha256": "abfbe591f5d802bc5e60afd4a7dc029c3bff73e903cb348efcb95c7e186a3fc2"
+    },
+    {
+      "path": "docs/v26/STATE.md",
+      "sha256": "5d57e384341ab0b691e8fb021a7d7fe21169cb22ba4f1d15acb1521d5b37f1c2"
+    }
+  ],
+  "submission_commit": "96619e7cda891b49fe9001bbef8ebcb7b01ec4b0",
+  "capacity_before": {
+    "observed_utc": "2026-11-18T05:42:00.319711+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "lquangnhtt/sc203-v29-train-htdemucs-r2",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-18T05:42:00.724155+00:00",
+    "used_hours": 29.72362293666667,
+    "reserved_hours": 0.0,
+    "available_hours": 0.27637706333333334
+  },
+  "forecast_quota_hours": 2.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 994,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-18T05:42:07.985192+00:00",
+    "kernel_ref": "lquangnhtt/sc203-v29-train-melband-kj-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "lquangnhtt",
+      "pages": 5,
+      "scoped_refs": 286,
+      "dropped_out_of_scope": 15,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145724380,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-18T05:56:28.403792+00:00"
 }

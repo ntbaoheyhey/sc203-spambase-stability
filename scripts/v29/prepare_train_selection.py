@@ -1,0 +1,69 @@
+"""Package only complete, hashed TRAIN screens; no local scientific evaluation."""
+import ast
+import base64
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import zlib
+sys.path[:0]=['scripts/v25']
+from prepare_ear_pair import verified
+
+
+def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def main():
+    assert not Path('STOP').exists() and not Path('../../STOP').exists()
+    assert shutil.disk_usage('.').free>=50_000_000_000
+    models=['htdemucs','scnet_small','melband_kj']
+    jobs=['v29-train-htdemucs-r2','v29-train-scnet-small-r1','v29-train-melband-kj-r1']
+    cp=Path('outputs/v29/cohorts/train24.json');cohort=json.loads(cp.read_text())
+    prereg=Path('docs/v29/PREREG_LOCALISATION.md')
+    inputs=[cp,prereg,Path('docs/v29/REQUEST_v29.md'),Path('docs/v29/LEARNING_v29.md'),
+        Path('docs/v29/TRAIN_IMPLEMENTATION.md'),Path('scripts/v29/train_selection_worker.py')]
+    screens=[];refs=[]
+    for model,job in zip(models,jobs):
+        p,m,r=verified(job,'v29-train-screen/result.json')
+        assert r['status']=='COMPLETE_V29_TRAIN_SCREEN' and r['separator']==model
+        assert r['source_ids']==cohort['source_ids'] and r['cohort_sha256']==sha(cp)
+        assert r['prereg_sha256']==sha(prereg) and r['source_hashes']==m['source_hashes']
+        envs=[]
+        for rank in range(2):
+            env=p.parent/f'environment-{rank}.json'
+            assert any(o['path']==str(env) and o['sha256']==sha(env) for o in m['outputs'])
+            envs.append(dict(filename=env.name,sha256=sha(env)));inputs.append(env)
+        inputs.append(p);refs.append(m['kernel_ref'])
+        screens.append(dict(separator=model,kernel_ref=m['kernel_ref'],result_sha256=sha(p),environments=envs))
+    for p in inputs: assert subprocess.check_output(['git','show','HEAD:'+str(p)])==p.read_bytes(),str(p)
+    source=Path('scripts/v29/train_selection_worker.py').read_text();ast.parse(source)
+    files={'train_selection_worker.py':source}
+    spec=dict(models=models,screens=screens,source_ids=cohort['source_ids'],cohort_sha256=sha(cp),
+        prereg_sha256=sha(prereg),source_hashes={n:hashlib.sha256(s.encode()).hexdigest() for n,s in files.items()})
+    blob=base64.b64encode(zlib.compress(json.dumps(dict(files=files,spec=spec)).encode(),9)).decode()
+    code=('import base64,json,sys,zlib\nfrom pathlib import Path\nBLOB="'+blob+'"\n'
+        'if __name__=="__main__":\n    b=json.loads(zlib.decompress(base64.b64decode(BLOB)))\n'
+        '    for n,s in b["files"].items():Path(n).write_text(s)\n'
+        '    sys.path.insert(0,str(Path.cwd()))\n'
+        '    from train_selection_worker import main\n    main(b["spec"])\n')
+    ast.parse(code)
+    job='v29-train-selection-r1';owner='lquangnhtt';ref=owner+'/sc203-'+job
+    assert all(r.startswith(owner+'/') for r in refs)
+    folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=False);(folder/'run.py').write_text(code)
+    meta=dict(id=ref,title='SC203 '+job,code_file='run.py',language='python',kernel_type='script',
+        is_private=True,enable_gpu=False,enable_internet=False,dataset_sources=[],kernel_sources=refs)
+    manifest=dict(account=owner,kernel_ref=ref,code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+        inputs=[dict(ref=str(p),sha256=sha(p)) for p in inputs],source_hashes=spec['source_hashes'],
+        script_sha256=sha(folder/'run.py'),outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,
+        status='PREPARED',failure_cause=None,timeout_s=600,attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),
+        result_path='v29-train-selection/result.json',collect_roots=['v29-train-selection'],
+        source_ids=cohort['source_ids'],phase='train_selection',new_test_compute=False,v29_authority=str(prereg))
+    for name,value in [('kernel-metadata.json',meta),('manifest.json',manifest)]:
+        (folder/name).write_text(json.dumps(value,indent=2)+'\n')
+    print(json.dumps(dict(job=job,submitted=False,model_calls_local=0)))
+
+
+if __name__=='__main__':main()
