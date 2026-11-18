@@ -252,3 +252,8 @@ File hashes của snapshot đọc:
 - `docs/v28/PAPER_RESULTS_DRAFT.md`: `122d71e78c4414203a299838a4757fd5eaca27ded89445f0035797e3dc83a49f`.
 - `docs/v29/AUDIOSR_COST_VERDICT.md`: `6364578c076574fe9a877bf7e3556a7cb0befd53a8dab1f4ef62964d84ffdf97`.
 - `docs/v29/LOCALISATION_REPORT.md`: `75b69465de3523fcf478876eb2d1fbb633319ce83873816c55aa770e7bcf9c97`.
+
+
+## AGR45 (P2) — 2026-11-18T12:47:33.983216+00:00, bằng chứng về độ lớn effect của metric
+
+Câu hỏi duy nhất: nguồn gốc nào thực sự kiểm ý nghĩa cảm nhận của chênh lệch Audiobox Production Quality hoặc ViSQOL audio-mode trên music restoration, và phạm vi validation đó có bao gồm các cửa sổ ngắn của SC203 không? Output chính xác `AGR45_METRIC_EFFECT_INTERPRETATION.md`, tối đa 6 claims có URL, version/commit, section/trang đã thực mở và giới hạn transfer. Bắt đầu từ Tjandra arXiv2502.05139v1 §2.1/§5.5, ViSQOL Guidelines, Gui arXiv2311.01616v2 §3.3 và Jeong arXiv2602.23958v3; phân biệt PQ với enjoyment, MOS-LQO với MOS người nghe, FAD NI với superiority. Chỉ dùng nguồn chính để kết luận; không có ngưỡng đúng miền thì ghi chưa tìm thấy trong phạm vi đã tìm, không tạo ngưỡng. Không nghe audio, không model/metric/CI/Kaggle, không đề xuất đổi gate hoặc chạy thêm benchmark; chỉ tìm nguồn và giới hạn để viết paper. Làm sau AGR43-C1 và AGR44. Chỉ ghi thư mục A, Codex nhập SHA và kiểm ba claims; tối đa một correction/file.

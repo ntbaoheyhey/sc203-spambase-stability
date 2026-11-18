@@ -84,3 +84,8 @@ AudioSR cost-r2 COMPLETE, **NOT_CHEAP_AT_LOCKED_SETTINGS**: chunk đầu mất 7
 Tập confirmation56 loại tám nguồn chọn arm, nhưng vẫn gồm tám nguồn xác nhận pilot đã quyết định có scale hay không; vì vậy không gọi toàn bộ56 là độc lập với quyết định tiếp tục. K1+ dùng toàn64 theo prereg với pilot16 nằm trong đó. Các CI là paired source-bootstrap pointwise của cohort cuối; chưa hiệu chuẩn coverage có điều kiện trên việc qua gate pilot hoặc đồng thời trên nhiều K và OR endpoints. WIN giữ đúng nghĩa quy tắc đã khóa.
 
 [Koopmeiners và cộng sự](https://pmc.ncbi.nlm.nih.gov/articles/PMC3641588/) phân biệt conditional estimation sau futility với tính chất trung bình qua stopping times. Đây là căn cứ để giới hạn diễn giải, không cho biết độ lớn bias của SC203. [Chang và cộng sự](https://pmc.ncbi.nlm.nih.gov/articles/PMC7954786/) cũng phân biệt futility với early efficacy; không tự suy false-positive tăng chỉ vì có pilot gate. Không chạy lại/bootstrap lại, đổi estimand hoặc loại thêm pilot sau outcome. [Learning và phần mã đã đọc](../v29/LEARNING_v29.md).
+
+
+## Ý nghĩa của metric và độ lớn effect
+
+PQ ở đây là điểm **Production Quality** do Audiobox dự đoán, không phải tỷ lệ preference hoặc Content Enjoyment; [nguồn định nghĩa](https://arxiv.org/html/2502.05139v1). ViSQOL là MOS-LQO dự đoán với support/mode đã pin, không phải MOS đo bằng người. Các delta nhỏ chỉ được báo theo đơn vị và CI; chưa có calibration đúng miền để gọi chúng là mức cải thiện cảm nhận tối thiểu. Cùng cỡ cohort và bootstrap ghép cặp không chứng minh bias FAD triệt tiêu; [nguồn FAD](https://arxiv.org/html/2311.01616v2). Vì vậy kết luận chính giới hạn ở metric và runtime của pipeline đã kiểm. [Đọc nguồn và phạm vi áp dụng](../v29/LEARNING_v29.md).
