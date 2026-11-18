@@ -44,7 +44,9 @@ draw <- function() {
     'Mỗi K dùng cohort và vùng quyết định riêng; không gộp effect hoặc kiểm định giữa các K.',
     'CI pointwise chưa hiệu chuẩn sau pilot continuation hoặc đồng thời nhiều endpoint; WIN theo toàn bộ prereg.',
     'FAD chỉ là một trong năm whole NI gates. NULL không là equivalence. Metric không thay human listening.',
-    if (any(!c('K7a', 'K7b') %in% items)) 'K7 chưa đủ verdict scale: không vẽ số pilot hoặc partial cohort thay thế.' else
+    if (any(!c('K7a', 'K7b') %in% items))
+      paste0(paste(c('K7a', 'K7b')[!c('K7a', 'K7b') %in% items], collapse = ', '),
+             ' chưa có verdict scale. K7 là proxy ghép variants, không phải nhạc liên tục tự nhiên.') else
       'K7 dùng proxy ghép variants, không phải bài nhạc 90 s liên tục tự nhiên.'
   )
   for (i in seq_along(notes)) mtext(notes[i], side = 1, outer = TRUE, line = i + 0.1,

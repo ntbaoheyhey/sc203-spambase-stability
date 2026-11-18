@@ -1,3 +1,11 @@
+## 2026-11-18T15:55:54.284069+00:00 — K7b scale NULL đã kiểm
+Đã kiểm: L_grid−W_grid confirmation 56, raw PQ -0.019908603 [-0.038256978; -0.001890174], ViSQOL -0.021316428 [-0.039906314; -0.005152602]; cả hai CIs âm.
+Năm whole NI PASS; aligned NULL; FAD chỉ NI, runtime tăng. Không superiority hoặc equivalence.
+Aggregate-r2 COMPLETE: 27 output hashes/25 result pins, 64 score receipts, 10.000 FAD draw IDs.
+K7a 28/48 scale scorer verified; giữ N10−L10, chưa partial verdict.
+PAPER_DECISION giữ framing audit pipeline; K7b âm chưa lấp generality/attribution hoặc mức venue mục tiêu.
+[Verdict](../v29/K7B_SCALE_VERDICT.md), [receipt](../../outputs/v29/provenance/k7b_scale_verdict_verified.json), [snapshot](../../outputs/v29/provenance/track_progress_20261118T155432Z.json).
+
 ## 2026-11-18T15:39:22.324641+00:00 — hình scale từ kết quả đã kiểm
 
 Đã render K1+/K2/K3/K5 từ mean/CI sẵn có, không tính lại metric/bootstrap. PDF/SVG/PNG có hash; kiểm trực quan labels, CI, số và giới hạn không bị cắt. Vùng primary, pipeline runtime và whole FAD tách rõ; WIN/NULL là verdict toàn prereg, không riêng từng panel. [Hình và caption](../v29/K_SCALE_FIGURE.md), [receipt](../../outputs/v29/provenance/k_scale_figure_review.json).

@@ -67,7 +67,7 @@ def main():
         lines.append(f"| {alignment} | {cell(row)} | {row['n']} |")
     decision = proof['decision']
     lines += ['', f"Gate raw từ result: `{decision['reason']}`; primary endpoints đạt superiority: "
-        + (', '.join(decision.get('winning_endpoints', [])) or 'không có hoặc chưa đủ evidence') + '.',
+        + (', '.join(decision.get('winning_endpoints', [])) or ('chưa đủ evidence' if decision.get('missing') else 'không có')) + '.',
         'Whole NI từ result: ' + ('; '.join(f"{k}={'PASS' if v else 'không PASS'}" for k, v in decision.get('noninferiority', {}).items()) or 'chưa đủ evidence để quyết định') + '.',
         f"Aligned sensitivity: **{proof['aligned_sensitivity']['verdict']}**. Required evidence thiếu raw: `{json.dumps(decision.get('missing', []))}`; aligned: `{json.dumps(proof['aligned_sensitivity'].get('missing', []))}`.", '',
         'WIN chỉ có nghĩa đạt quy tắc đã khóa, không tự chứng minh cải thiện cảm nhận. NULL là không đạt WIN khi evidence đủ, không phải equivalence hoặc effect bằng 0. INCONCLUSIVE giữ nguyên required missingness. NI là non-inferiority theo cận CI và margin, không phải No Improvement. Không đổi endpoint, arm hoặc gate theo bảng.', '',

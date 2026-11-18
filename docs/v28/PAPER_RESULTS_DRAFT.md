@@ -1,6 +1,6 @@
 # Bản nháp kết quả và giới hạn — ưu tiên K
 
-Bản nội bộ ngày 18/11/2026, sau scale K1+/K2/K3/K5 và selection v29; K7 chưa có verdict scale. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed 20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test 60 đã khóa, mọi lựa chọn trên TRAIN; selection v29 không đủ hai separator nên không mở test.
+Bản nội bộ ngày 18/11/2026, sau scale K1+/K2/K3/K5/K7b và selection v29; K7a chưa có verdict scale. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed 20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test 60 đã khóa, mọi lựa chọn trên TRAIN; selection v29 không đủ hai separator nên không mở test.
 
 ## Đơn vị bằng chứng và miền áp dụng
 
@@ -76,13 +76,13 @@ Primary dùng full 1323000/last3; common 1320960 chỉ diagnostic chưa aggregat
 
 K7a waveform pilot đủ 16 nguồn: **INCONCLUSIVE_PILOT / SCALE_TO_64**, selection 8 chọn N10 (carry OFF) so L10. Confirmation 8 ΔPQ +0.005624188 [-0.008067034; +0.019423789], ΔViSQOL -0.002735404 [-0.006069583; +0.000471003]; cả hai CI cắt 0. Chỉ point gate cho phép scale, chưa gain/WIN. Ba shared stages dùng lại, N10/L10 giữ nguyên. [Verdict và evidence](../v29/K7A_PILOT_VERDICT.md).
 
-## K7b: point gate cho phép scale, chưa có gain xác nhận
+## K7b: latent consensus không đạt WIN trên proxy
 
-K7b latent pilot đủ 16 đã kiểm: INCONCLUSIVE_PILOT / SCALE_TO_64 theo point gate; confirmation 8 PQ −0,034053485 với CI dưới 0, ViSQOL +0,002725177 với CI cắt 0. Không gain/WIN claim. Ba shared stage scale 16 đã kiểm trên tietietie; latent inference 64 đã qua hash và tám GPU identities. Scoring đủ 64 đã kiểm; aggregate scale đang chạy qua route cùng owner được mô tả bên dưới. Waveform đã có gate riêng chọn N10; xem K7A_PILOT_VERDICT. [Verdict pilot và evidence](../v29/K7B_PILOT_VERDICT.md).
+K7b **NULL trên confirmation 56**, L_grid−W_grid, primary raw blend_mean: ΔPQ -0.019908603 [-0.038256978; -0.001890174], ΔViSQOL -0.021316428 [-0.039906314; -0.005152602]. Cả hai primary CIs dưới 0, không có superiority; cả năm whole NI gates PASS. Aligned sensitivity cũng NULL, required missingness rỗng. Whole raw FAD -0.002543418 [-0.005481187; +0.000668698] chỉ NI, chưa superiority. Runtime tăng +0.120248493 [+0.041072072; +0.200472280] s/source. NULL không là equivalence hoặc effect bằng 0. [Verdict và evidence](../v29/K7B_SCALE_VERDICT.md).
 
-Target raw all16 PQ −0,033309489 [−0,060556345; −0,006868814], ViSQOL −0,010923523 [−0,032035185; +0,005274237]. Aligned cùng dấu. Đây là pilot mô tả; giữ confirmation56 cho scale và không điều chỉnh rule theo kết quả. FAD pilot chỉ point, không CI. Phạm vi proxy không natural full-song; A²SB đã có stepwise audio consensus.
+Chín cửa sổ blend được giảm thành mean trong từng nguồn trước source-bootstrap 10.000 draws, seed 20261117; chúng không là chín nguồn độc lập. Confirmation 56 loại selection 8, giữ confirmation 8 của pilot. Whole FAD là khoảng cách cohort với các source draws ghép cặp, không mean FAD từng nguồn; estimator không loại finite-sample bias. Target 3 s chỉ đạt điều kiện thực thi, chưa có validation cảm nhận riêng. Proxy ghép degraded variants của cùng excerpt, không phải bài nhạc liên tục tự nhiên.
 
-K7b đã đủ score64, nhưng chưa có aggregate verdict scale. Bốn bundle cùng owner sao chép nguyên bytes đã được kiểm; aggregate-r2 giữ nguyên contracts và confirmation56. Các kết quả pilot phía trên không thay cho kết luận scale. [Provenance](../../outputs/v29/provenance/k7b_owner_aggregate_r2_package_verified.json).
+Pilot INCONCLUSIVE_PILOT / SCALE_TO_64 đã mở scale bằng point gate; giữ nó như lịch sử, không như gain xác nhận. [Pilot](../v29/K7B_PILOT_VERDICT.md). Aggregate-r2 COMPLETE được kiểm độc lập 27 output hashes, 25 result pins, đủ 64 score receipts và 10.000 FAD draw IDs. Không tính lại metric/bootstrap trên Mac hoặc đổi contracts. Matched canonical initialization vẫn tính một lần mỗi arm; A²SB đã có stepwise audio consensus nên không nhận ý tưởng này là mới. [Receipt](../../outputs/v29/provenance/k7b_scale_verdict_verified.json).
 
 ## Generality: AudioSR không qua gate bộ nhớ
 

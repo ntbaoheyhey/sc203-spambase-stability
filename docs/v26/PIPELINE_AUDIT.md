@@ -1,3 +1,21 @@
+## Cập nhật 2026-11-18T15:57:42.177305+00:00 — K7a 30/48 scale đã kiểm
+
+Waveform 30/48 scale scorer verified; latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local bed4e5b346; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR43-C1/AGR45-C1 giữ request hiện có. [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T155742Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T155742Z.json).
+
+## Verdict K7b scale — 2026-11-18T15:55:54.284069+00:00
+
+K7b **NULL trên confirmation 56**, L_grid−W_grid, primary raw blend_mean: ΔPQ -0.019908603 [-0.038256978; -0.001890174], ΔViSQOL -0.021316428 [-0.039906314; -0.005152602]. Cả hai primary CIs dưới 0, không có superiority; cả năm whole NI gates PASS. Aligned sensitivity cũng NULL, required missingness rỗng. Whole raw FAD -0.002543418 [-0.005481187; +0.000668698] chỉ NI, chưa superiority. Runtime tăng +0.120248493 [+0.041072072; +0.200472280] s/source. NULL không là equivalence hoặc effect bằng 0. [Verdict và evidence](../v29/K7B_SCALE_VERDICT.md).
+
+Aggregate-r2 COMPLETE/verified: 27 output hashes, 25 result pins, 64 score receipts và 10.000 FAD draw IDs. Route bốn bundles cùng owner đã hoàn tất; r1/rejection và lỗi wrapper vẫn giữ nguyên. K7a 28/48 scale scorer verified, chưa verdict. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T155432Z.json).
+
+## Cập nhật 2026-11-18T15:54:32.290751+00:00 — K7a 28/48 scale đã kiểm
+
+Waveform 28/48 scale scorer verified; latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local bed4e5b346; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR43-C1/AGR45-C1 giữ request hiện có. [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T155432Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T155432Z.json).
+
+## Cập nhật 2026-11-18T15:49:16.103129+00:00 — K7a 27/48 scale đã kiểm
+
+Waveform 27/48 và latent 48/48 scale scorer verified; latent aggregate-r2 manifest COMPLETE. Không subset verdict hoặc đổi scientific gate. Dispatcher25825/caffeinate25827 duy nhất; exact refs không trùng. Commit f905f3ce52 đã push/kiểm GitHub; PR4 giữ draft và R2 giữ snapshot14:44 có nhãn thời điểm rõ. AGR43-C1/AGR45-C1 chưa giao. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T154916Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T154916Z.json).
+
 ## 2026-11-18T15:39:22.324641+00:00 — hình scale từ kết quả đã kiểm
 
 Đã render K1+/K2/K3/K5 từ mean/CI sẵn có, không tính lại metric/bootstrap. PDF/SVG/PNG có hash; kiểm trực quan labels, CI, số và giới hạn không bị cắt. Vùng primary, pipeline runtime và whole FAD tách rõ; WIN/NULL là verdict toàn prereg, không riêng từng panel. [Hình và caption](../v29/K_SCALE_FIGURE.md), [receipt](../../outputs/v29/provenance/k_scale_figure_review.json).
@@ -153,7 +171,7 @@ AudioSR cost r1 terminal ERROR đã thu, sáu output hashes đã kiểm; thiếu
 | K2 clamp/carry | upstream infer_single.py | Score64 đủ, confirmation56 loại selection8 | **WIN peak−hard**; raw/aligned đều qua | PQ +0,008421821; ViSQOL +0,003301656, cả hai CI>0; năm NI PASS, FAD CI cắt0. [Verdict](../v29/K2_SCALE_VERDICT.md) | Runtime tăng +0,025690855s/source; không speedup |
 | K3 decode support | upstream `infer_single.py:129–163`; trace K1 | Pad8 zero/reflect; primary full last3s context | **INCONCLUSIVE_PILOT / SCALE_TO_64**; chọn Z646 trên selection8;30 output hashes PASS | Confirm8 ΔViSQOL +0,009372751 [0,001716758;0,018520259], PQ −0,037626684 [−0,095030785;0,017978919]. Common pooled INCOMPLETE. [Verdict](../v29/K3_PILOT_VERDICT.md) | All16 Z646−B645 −0,019031 [−0,036317;−0,004454] s/source; pilot descriptive |
 | K5 timestep mesh | upstream `official_model.py:444–497,563–586`; `official_utils.py:15–47` | R10 chọn trên selection8, confirm56 loại selection; 53 local hashes/51 file pins PASS | **WIN**, raw quyết định, aligned sensitivity cũng WIN | Whole ViSQOL +0,003278766 [+0,001168030; +0,005522116]; PQ CI cắt 0; FAD tăng +0,003457225 trong NI +0,02. Hiệu ứng nhỏ. [Verdict](../v28/K5_SCALE_VERDICT.md) | R10−U10 +0,039770706 s/source [+0,028565042; +0,050153054], không speedup |
-| K7 stitching | core.py:81–111, matched latent adapter | Waveform/latent identities và proxy cố định | **K7a và K7b INCONCLUSIVE_PILOT / SCALE_TO_64** | K7a chọn N10, hai CI confirm 8 cắt 0; K7b PQ giảm, ViSQOL point dương/CI cắt 0. [K7a](../v29/K7A_PILOT_VERDICT.md), [K7b](../v29/K7B_PILOT_VERDICT.md) | K7b inference 64 đã kiểm, scoring scale; K7a ba inference packages dùng lại shared stages; không natural full-song claim |
+| K7 stitching | core.py:81–111, matched latent adapter | Waveform/latent identities và proxy cố định | **K7b NULL confirmation 56; K7a scale chưa verdict** | K7b raw PQ/ViSQOL primary CIs âm, cả năm whole NI PASS, aligned NULL. [Scale K7b](../v29/K7B_SCALE_VERDICT.md) | K7a N10−L10 còn chấm; không natural full-song hoặc perceptual claim |
 
 Tất cả nhãn tự động; không human listening. F8 chưa được duyệt; official test/panel192 không dùng để chọn phương pháp. Các gate WIN/KILL xác nhận theo REQUEST §5.1 giữ nguyên.
 

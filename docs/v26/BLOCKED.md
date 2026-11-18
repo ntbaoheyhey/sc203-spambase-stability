@@ -1,3 +1,9 @@
+## Hiệu lực 2026-11-18T15:55:54.284069+00:00 — K7b hoàn tất, K7a tiếp scale
+
+K7b aggregate-r2 COMPLETE và NULL đã kiểm độc lập; blocker route same-owner đã giải quyết. Giữ r1 SUBMISSION_ABSENT_READBACK và các bundle-r1 ERROR lịch sử, không retry hoặc đổi scientific gate. K7a 28/48 scale scorer verified; tiếp dispatcher duy nhất tới đủ cohort rồi bundle/aggregate. Không còn compute K7b cần chạy. [Verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T155432Z.json).
+
+Test60 đóng theo TRAIN_SELECTION_INSUFFICIENT; AudioSR quality park theo reserved-memory gate. AGR43-C1/AGR45-C1 giữ yêu cầu hiện có, chưa có file correction tại lần kiểm này.
+
 ## Cập nhật 2026-11-18T15:01:03.733482+00:00 — K7a 16/48 scale đã kiểm
 
 Waveform 16/48 và latent 48/48 scale scorer verified; aggregate latent-r2 RUNNING theo exact ref15:00 UTC. Không partial verdict, score lại hoặc đổi scientific gate. R2/PDF giữ snapshot14:44 có thời điểm rõ; PR4 draft HEAD51843c45 đã đọc lại. AGR43-C1/AGR45-C1 vẫn chưa có file; chỉ mục request cũ được làm rõ, không tạo task/vòng sửa trùng. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T150103Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T150007Z.json).
