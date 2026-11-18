@@ -1,0 +1,17 @@
+# Generality — đọc mã trước chọn model
+
+Đọc độc lập 18/11/2026, sau K1+/K5 WIN và trước outcome model thứ hai. [Receipt mã](../../outputs/v29/provenance/generality_code_reading.json) và [model cards](../../outputs/v29/provenance/generality_model_cards.json) ghim revision/blob/weights. Chưa tải weights, chạy model, đo chi phí hoặc lập verdict generality. Đây là suy luận từ mã, không kết quả thực nghiệm.
+
+## Hai ứng viên đã đọc
+
+**Resemble Enhance:** [inference.py tại commit8e978149bfe8abab3eb77d965d579a111afdb0ff](https://github.com/resemble-ai/resemble-enhance/blob/8e978149bfe8abab3eb77d965d579a111afdb0ff/resemble_enhance/inference.py#L123) mặc định chunk30s, overlap1s, lặp mọi start<length, không break khi chunk đã phủ tín hiệu. Input30s tạo hai lần model ở start0/29s. Nhưng inference_chunk chỉ thêm441 mẫu, không zero-pad cả tail thành context30s như SonicMaster. merge_chunks dùng offset log-mel, và nhánh i==0 luôn fadeout kể cả chỉ có một chunk: thêm break đơn độc có thể làm mất đuôi. Vì vậy chưa nhận đây là cùng lỗi với cùng fix. Card revision4e3510ce4a8391159f665903544c5150bee7b2cb ghi MIT; checkpoint713176232 bytes. Đây là speech enhancement, nên còn giới hạn miền dữ liệu nếu dùng music TRAIN.
+
+**AudioSR:** [pipeline.py tại commitd312fbab9f0e94087d9f2802d03cf184353cc805](https://github.com/haoheliu/versatile_audio_super_resolution/blob/d312fbab9f0e94087d9f2802d03cf184353cc805/audiosr/pipeline.py#L205) có super_resolution_long_audio: chunk15s/overlap2s, step13s, zero-pad mỗi tail lên15s; lặp mọi start<total và không dừng sau coverage. Source comment gọi linear nhưng cửa sổ thực là hai nửa Hann, rồi normalize contribution map. Giữ cả peak rescale/clamp khi thiết kế contrast; không gộp những thay đổi đó vào SkipChunk. [CLI cùng commit](https://github.com/haoheliu/versatile_audio_super_resolution/blob/d312fbab9f0e94087d9f2802d03cf184353cc805/audiosr/__main__.py) chỉ gọi đường này khi --chunking, defaults50 DDIM steps/guidance3.5/seed42; function default200 không phải CLI50. Không gọi đây là lỗi của default non-chunked API.
+
+Suy luận geometry: input28s có starts0/13/26s; chunk ở13s đã phủ tới28s, nên lượt26s nằm hoàn toàn trong vùng đã phủ và được pad từ2s lên15s. Với30s, chunk13s chỉ phủ tới28s, nên lượt26s còn cần; không dùng chính30s để tuyên bố bỏ lượt dư. Nếu tail cuối ngắn hơn overlap2s, các phép nhân/assign cửa sổ cố định có thể lệch kích thước; chưa chạy để xác nhận exception. Một fix dừng sau coverage có cơ chế phù hợp hơn Resemble, nhưng quality và cost vẫn UNKNOWN. AudioSR-basic card revision74a47f49061a1e788e968cc43ad45c0b6243f37d ghi Apache2.0; weights6178189563 bytes. Không suy T4 fit/runtime từ kích thước weights.
+
+## Quyết định và giới hạn
+
+Ưu tiên thẩm định AudioSR chunking để xét generality, do cùng redundant-tail/zero-padding và miền audio bao gồm music. Chưa chọn quality arm theo outcome, chưa có package hoặc compute authorization ngoài phạm vi đã cho. Trước experiment cần chốt adapter, cùng RNG/prefix trước break, source/cohort/crop trước số, license/code bindings, resource forecast và cost probe trên Kaggle; Mac chỉ đọc mã/metadata. Chỉ một model được mở nếu chi phí phù hợp; không mở search theo kết quả đẹp hoặc test60/F8.
+
+Không claim bug đã đo, gain, tốc độ hoặc transfer K5 mesh. Apollo đã có early break và không được dùng làm replication dương của lỗi này. Cơ chế Resemble và AudioSR không được nhập nhằng với clock2040 của SonicMaster PR5. [Kiểm AGR39](AG36_39_FINAL_REVIEW.md); A vẫn cần sửa provenance đúng một lần, Codex chịu trách nhiệm code quyết định.

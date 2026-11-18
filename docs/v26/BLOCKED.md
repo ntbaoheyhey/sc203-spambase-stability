@@ -1,3 +1,7 @@
+# Hiệu lực 2026-11-18T07:08:19.395628+00:00 — K7 metadata remedy đã giải quyết
+
+K7 r2 COMPLETE:16 whole-file hashes khớp cohort,48 variant bindings và sáu metadata outputs đã kiểm. Inference package chuẩn bị, chưa quality outcome. Giữ r1 ERROR. K2 scoring/K3 full tiếp tục; v29 test60 vẫn đóng do scientific gate. A36–38 correction đã đóng1/1; AGR40 là correction duy nhất của AGR39.
+
 # Hiệu lực 2026-11-18T06:54:58.365561+00:00 — K7 staging remedy có giới hạn
 
 K7 r1 ERROR ở container C hash, trước X/inference. Cả16 FLAC hashes và header/size khớp recruitment; hypothesis PEAK timestamp theo libsndfile. R2 chỉ sửa field timestamp để phải tái tạo exact SHA cũ, không đổi waveform/hash target hoặc gate. K2/K3 tiếp tục, v29 test60 vẫn đóng. Xem docs/v29/K7_STAGE_REMEDY.md.

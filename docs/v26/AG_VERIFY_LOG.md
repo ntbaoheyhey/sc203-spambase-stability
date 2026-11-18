@@ -245,3 +245,8 @@ Không có metric/bootstrap/test số mới; không đổi verdict, gate, R2 ho�
 
 ## 2026-11-18T04:10:51.743134+00:00 — AGR34/35: đã nhập, kiểm và đóng
 Hai SHA nhập khớp file A. Mẫu xác định trước: AGR34 C-05/C-03/C-01; AGR35 ISMIR/WASPAA/JAES. Đã mở nguồn canonical độc lập: ACE-Step1235, Audiocraft531+comment, stable-audio-tools decode_audio; ISMIR2026 guidelines, WASPAA2025/2027, JAES guidelines. Giữ report stall/câu hỏi tempo/cảnh báo overlap, loại fix/stateful/OLA chưa được chứng minh. Giữ page policy đúng edition ISMIR2026 và WASPAA2025; loại JAES8trang chưa có nguồn. Không xác nhận attestation SELF_CHECK hoặc các claim chưa lấy mẫu. Review đầy đủ: `docs/v28/AG34_AG35_REVIEW.md`; receipt `outputs/v28/provenance/ag34_ag35_final_checks.json`. Không có vòng sửa thứ hai.
+
+
+## 2026-11-18T07:06:29.223571+00:00 — AGR36–39
+
+Nhập bốn file với SHA256 và ba mẫu ngẫu nhiên/file tại outputs/v29/provenance/agr36_39_import.json. Kết quả và nguồn trực tiếp tại docs/v29/AG36_39_FINAL_REVIEW.md. AGR36–38 đóng1/1; chỉ giữ default Demucs và nhận diện MusicGen đã kiểm độc lập, không nhận bảng licence/causal taxonomy của A. AGR39 còn đúng một correction AGR40; không đổi gates hoặc mở test.
