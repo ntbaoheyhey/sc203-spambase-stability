@@ -84,11 +84,11 @@
   },
   "script_sha256": "63460a3ce6bf271d21d0a38adcc7a12643ba9794ba2ba7a5c2feeb6792842a0a",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-18T04:27:40.869335+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -166,5 +166,84 @@
     },
     "utc": "2026-11-18T03:03:45.991291+00:00"
   },
-  "scoring_profile": "decision"
+  "scoring_profile": "decision",
+  "v26_pre_submit_readback": [
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/REQUEST_v26.md",
+      "sha256": "c47cf66a8740ffefc53347d92657b288d576955ffe7d046513f5d3e6a9e10fd2"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/LEARNING_NOTES.md",
+      "sha256": "bca7448f529138e39e882f895310fd6fd5676fcc4e9ad10811723bfafe3e84af"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v26/STATE.md",
+      "sha256": "26ba45f53e80d4df0fc311e28d0906d795a0a697e616e22c705c7b97365a73b4"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28.md",
+      "sha256": "b3f4295ee54e7d46174c365c013edd0fe7e26ef47943de587e84a129ac4c16dd"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28a.md",
+      "sha256": "a564db99539ad874843d06c269d7984e6ba7f7e036e4443dcb1a45863709cf22"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/REQUEST_v28b.md",
+      "sha256": "effe7f3e745f018cb9646ff66f2a3502fe1876071de8fb193d1bae16720ca545"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v27/LEARNING_v27.md",
+      "sha256": "86c30c343d17632e94fd97a5d008ab682423588470bd6b741819c43d1c7e3162"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel/docs/v28/LEARNING_v28.md",
+      "sha256": "ef5946ef3ce7d606db8ee8eafdfd484c85cafb41b7b92d9ac8c2a081a1d05e1a"
+    },
+    {
+      "path": "/Users/bao/Documents/ChatGPT/sc203-ag-v26/OUTBOX_AG.md",
+      "sha256": "92ed875f1dbfe5b1d1f889803d704dea9ed51d1e6cab5be262838cc76f00ea6b"
+    }
+  ],
+  "submission_commit": "f8a4b1754ca1a04c322d13e385002cbea680b20c",
+  "capacity_before": {
+    "observed_utc": "2026-11-18T04:27:35.096896+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-scale-p1-p3-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-scale-p2-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v26-k1plus-score-scale-p2-p3-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-18T04:27:40.869299+00:00",
+    "kernel_ref": "aajayagh/sc203-v26-k2-score-pilot-p2-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 4,
+      "scoped_refs": 270,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145713460,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-18T04:42:05.113453+00:00"
 }

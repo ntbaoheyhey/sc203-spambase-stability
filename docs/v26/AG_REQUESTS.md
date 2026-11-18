@@ -172,3 +172,8 @@ Với từng request, hãy ghi đúng file đã yêu cầu tại thư mục gố
 
 
 2026-11-18T04:10:51.743134+00:00: AGR34/35 đã xuất hiện, nhập đúng SHA và kiểm ba claim mỗi file. Đã đóng sau vòng sửa giao nộp 1/1; không yêu cầu sửa tiếp. Xem `docs/v28/AG34_AG35_REVIEW.md` và `outputs/v28/provenance/ag34_ag35_final_checks.json`. A không tự mở nhiệm vụ tiếp theo.
+
+
+## AGR36 (P2) — 2026-11-18T04:17:53.907306+00:00, related work về cấu hình inference và benchmark
+Câu hỏi duy nhất: nghiên cứu gốc nào đã đo việc thay window/overlap khi inference làm đổi chất lượng, runtime hoặc thứ hạng mô hình audio, và phần nào khác với lỗi chunk dư của SC203?
+Output chính xác `AGR36_INFERENCE_SETTINGS_RELATED_WORK.md`; tối đa 5 claims, mỗi claim có URL canonical, paper version/commit, section hoặc trang thực mở, thiết kế so sánh và giới hạn. Bắt đầu từ ứng viên “Beyond Architecture: The Critical Impact of Inference Overlap on Music Source Separation Benchmarks” (kho tác giả QMUL, record112457); tự kiểm authors/venue/version trước khi ghi. Tách restoration/separation/generation, lỗi code với hyperparameter trade-off, reported với measured, paired quality với speed. Không gọi paper overlap là bằng chứng SkipChunk đã xuất hiện ở model thứ hai, không coi đây là mở K7 hoặc generality; không code, metric, nghe audio hoặc thực nghiệm. Chỉ ghi thư mục A; mỗi file tối đa một vòng sửa. AGR34/35 đã đóng, đây không phải correction của hai file đó.

@@ -1,3 +1,11 @@
+## 2026-11-18T04:41:27.218949+00:00 — K1+ đủ score64, chuẩn bị aggregate
+Đã kiểm: K1+64/64, K556/64, K2 8/16; chưa có verdict scale mới.
+Aggregate K1+ private cùng owner đã PREPARED; giữ bootstrap/seed/gate, commit trước dispatcher.
+K2 p2/p3 và K3 p0–p2 đang chạy; K3 không tính lại common đã DONE.
+Đã đọc lại GitHub commit87bfef5 và HEADf8a4b1754c; lịch15phút giữ nguyên.
+AGR34/35 đã đóng; AGR36 còn yêu cầu breadth, chưa có delivery.
+Nguồn: scoring_coverage_v28b.json, k1plus_owner_aggregate_package.json, resume_v28b_live_20261118T0439Z.json.
+
 ## 2026-11-18T04:10:51.743134+00:00 — thêm score đã kiểm, đóng AGR34/35
 Đã kiểm: K1+ 44/64, K5 44/64, K2 8/16; chưa scale/pilot verdict mới.
 Mười exact refs RUNNING lúc04:05UTC, hai owner đủ 5 CPU; một dispatcher 43272, lịch 15 phút giữ nguyên.
