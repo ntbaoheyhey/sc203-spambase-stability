@@ -116,11 +116,12 @@ def legacy_transport_main():
 def main():
     parser=argparse.ArgumentParser(description='v28a: aggregate on the score-owning account')
     parser.add_argument('item',choices=['k5'])
-    parser.add_argument('--parity-job',required=True)
-    args=parser.parse_args()
     sys.path.insert(0,'scripts/v28')
+    from decision_parity_acceptance import proof_arguments
+    proof_arguments(parser)
+    args=parser.parse_args()
     from prepare_k5_owner_aggregate import prepare
-    prepare(args.parity_job)
+    prepare(args.parity_job,args.ruling)
 
 
 if __name__=='__main__':main()

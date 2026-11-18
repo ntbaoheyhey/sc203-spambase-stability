@@ -1,0 +1,9 @@
+# K3 — remedy v28b chỉ tính full còn thiếu
+
+Quyết định ngày 18/11/2026, trước khi phát hành r2: bác bỏ bản nháp tính lại common. Common p0-r1 đã hoàn tất bốn nguồn và được thu nguyên byte; quy tắc không làm lại DONE áp dụng cho support này dù outer job ERROR. Bản nháp cũ được giữ trong `outputs/v28/superseded_k3_error_mount/K3_MOUNT_REMEDY_rejected_recompute.md` cùng receipt ban đầu, không coi là authorization.
+
+P0-r2 chỉ tính full support1323000 từ stage/inference COMPLETE. Common1320960 cũ giữ nguyên file/hash/source IDs; không copy hoặc tính lại vào r2, không tạo embedding transport, dataset mới hay thay sharing. Bỏ ERROR kernel khỏi mount; result r2 ghim provenance common cũ và ghi rõ không có bản copy trong output r2. Parts1–3 r2 chưa tính support nào nên tiếp tục common/full bằng decision profile. Helper score_support và metric implementation bất biến; wrapper chỉ chọn support cần làm. Không fixture hoặc comparator mới.
+
+Primary K3 vẫn là raw last3 trên full, selection8/confirmation8, cùng estimator/seed/margins. Aggregate primary phải đủ full16; thiếu một nguồn vẫn không mở gate. Common có đủ bốn shard scalar/embedding lưu tại các output gốc sau khi p1–3 xong, nhưng p0 ERROR không mount được vào aggregate cùng owner. Vì vậy không xuất pooled common FAD/CI hoặc giả vờ có common aggregate16; dẫn bốn bộ kết quả riêng và ghi INCOMPLETE_COMMON_AGGREGATION. Đây là thiếu báo cáo diagnostic, không là kết quả âm, không nới gate WIN; không gọi K3 hoàn tất toàn bộ trước khi xử lý phần báo cáo còn thiếu. Không dùng common partial để chọn arm hoặc verdict.
+
+Đây vẫn là đúng một mount remedy v28b, chưa từng submit trước quyết định này. Nếu mount từ COMPLETE vẫn lỗi, park K3; không tạo attempt kế tiếp. Chỉ release package đã kiểm hash/cohort/source map và commit. Full/last3 giữ nguyên, không đổi waveform hoặc gộp support.

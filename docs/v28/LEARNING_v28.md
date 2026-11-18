@@ -2,6 +2,8 @@
 
 Phân biệt đã đọc nguồn với giả định thiết kế. Không nghe audio, không dùng E1 làm nhãn robotic đã validated. V-L1–V-L5 có ghi chú theo phần thực đọc; các câu hỏi thực nghiệm còn mở. Không coi SELF_CHECK của A là bằng chứng.
 
+v28b: đã đọc nguồn và viết [N1 numerical reproducibility, N2 cohort có hai profile scorer](NUMERICAL_REPRODUCIBILITY.md); mỗi mục có ít nhất3 nguồn, cách áp dụng và câu hỏi mở. Không chạy thêm parity hoặc comparator.
+
 ## V-L1 — Separator và lựa chọn runtime
 1. Đã đọc [HTDemucs](https://arxiv.org/abs/2211.08553), abstract: mô hình hybrid dùng attention liên miền; kết quả phụ thuộc dữ liệu bổ sung và fine-tuning. Không gán mọi số benchmark trong paper cho checkpoint htdemucs thường.
 2. Đã đọc [BS-RoFormer](https://arxiv.org/abs/2309.02612v2), abstract: band-split, attention và mask phổ; đứng đầu một challenge cụ thể không chứng minh dẫn đầu mọi dữ liệu degraded hoặc năm 2026. Chưa lập ranking SOTA hiện tại đáng tin.

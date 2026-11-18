@@ -86,6 +86,7 @@ def main(spec):
     result=dict(status='COMPLETE_BOUNDARY_PILOT_AGGREGATE',item=spec['item'],n_sources=16,
                 cohort_sha256=spec['cohort_sha256'],decision=decision,next_action=decision['next_action'],
                 verdict='KILL' if decision['next_action']=='KILL' else 'INCONCLUSIVE',
+                common_diagnostics=spec.get('common_diagnostics'),
                 views=views,wall_s=time.perf_counter()-start,gpu_h=0,official_split='train',
                 files=[dict(path=str(p.relative_to(root)),sha256=sha(p),bytes=p.stat().st_size)
                        for p in sorted(root.rglob('*')) if p.is_file()])

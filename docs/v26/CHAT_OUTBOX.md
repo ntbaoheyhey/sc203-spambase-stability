@@ -1,3 +1,11 @@
+## 2026-11-18 — v28b tiếp tục scale, K3 bỏ recompute common
+Đã kiểm GitHub: HEAD87bfef5c2f, PR4 open/draft, chưa merge, base giữ nguyên.
+Đã kiểm live: năm K1+ và năm K5 scorer RUNNING, một dispatcher; ruling numerical mở queue trước outcome scale.
+K3 p0 chỉ full còn thiếu; common cũ giữ nguyên. Common pooled FAD/CI còn thiếu vì không mount ERROR; gate full/last3 không đổi.
+Paper results và numerical reproducibility đã có bản nháp; chưa có scale WIN hoặc hồ sơ đủ venue mục tiêu.
+A báo AGR34/35 delivered nhưng file không tồn tại; đã giao đúng một vòng sửa giao nộp, chưa nhận claim nào là verified.
+Nguồn: resume_v28b_live_20261118T0330Z.json, github_87bfef5_readback.json, K3_MOUNT_REMEDY_v28b.md.
+
 ## 2026-11-18T02:25:29.275756+00:00 — K2 p1 COMPLETE, độ phủ pilot 8/16
 Đã kiểm: 132 output hashes, 24 source hashes, 8 input hashes; đủ 240 cells quyết định/80 whole embeddings.
 40 registry rows do dispatcher nhập khớp nguyên bản; nguồn `outputs/v28/provenance/k2_pilot_p1_verified.json`.

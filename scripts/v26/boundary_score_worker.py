@@ -52,6 +52,15 @@ def main(spec):
     assert checked.wasSuccessful() and checked.testsRun==7
     start=time.perf_counter()
     supports=[('common',1320960)]+([('full',1323000)] if spec['item']=='k3' else [])
+    preserved = spec.get('preserved_common')
+    if preserved:
+        assert spec['item'] == 'k3' and spec['part'] == 0
+        assert preserved['source_ids'] == spec['source_ids']
+        assert preserved['cohort_sha256'] == spec['cohort_sha256']
+        assert preserved['support_id'] == 'common' and preserved['support_frames'] == 1320960
+        assert preserved['status'] == 'COMPLETE_FRESH_PAIRED_SCORE_PART'
+        assert preserved['recompute'] is False and len(preserved['sha256']) == 64
+        supports = [('full',1323000)]
     parts=[]
     for name,frames in supports:
         parts.append(score_support(spec,name,frames,root))
@@ -61,6 +70,7 @@ def main(spec):
                 wall_s=time.perf_counter()-start,gpu_h=0,official_split='train',
                 decision_support='full' if spec['item']=='k3' else 'common',
                 reused_supports=spec.get('reuse_supports',{}),
+                preserved_common=preserved,
                 files=[dict(path=str(p.relative_to(root)),sha256=sha(p),bytes=p.stat().st_size)
                        for p in sorted(root.rglob('*')) if p.is_file()])
     (root/'result.json').write_text(json.dumps(result,indent=2)+'\n')
