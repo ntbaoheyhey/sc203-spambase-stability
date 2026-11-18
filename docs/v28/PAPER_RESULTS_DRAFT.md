@@ -48,7 +48,7 @@ R10 đã chọn trước scale; không chọn lại từ confirmation56. Source-
 
 ## K2: peak được chọn trên TRAIN, mới qua point gate
 
-K2 đủ pilot16; selection8 chọn peak, confirm8 peak−hard raw whole ΔViSQOL +0,002419400 [0; +0,005462836], ΔPQ +0,009071231 [+0,001323223; +0,018106103]. **INCONCLUSIVE_PILOT / SCALE_TO_64**, chưa WIN. Giữ hard/peak cho 48 nguồn mới, xác nhận 56 ngoài selection8. Ba stage đã commit để dispatcher nhận. [Verdict K2](K2_PILOT_VERDICT.md).
+K2 đủ pilot16; selection8 chọn peak, confirm8 peak−hard raw whole ΔViSQOL +0,002419400 [0; +0,005462836], ΔPQ +0,009071231 [+0,001323223; +0,018106103]. **INCONCLUSIVE_PILOT / SCALE_TO_64**, chưa WIN. Giữ hard/peak cho 48 nguồn mới, xác nhận 56 ngoài selection8. Ba phần inference scale đã COMPLETE và kiểm đủ 48 nguồn mới; cùng pilot có inference64. 171 metadata output hashes và sáu identity checks PASS; 12 scorer scale đã commit, dispatcher thu theo slot. Aggregate confirmation56 giữ cùng owner aajayagh, không transport hoặc chấm lại pilot. [Verdict K2](K2_PILOT_VERDICT.md).
 
 Không dùng confirmation8 để thay peak bằng limiter có số đẹp hơn. Carry factorial vẫn diagnostic; E3/E5 chưa là validated crackle labels. Tập xác nhận scale cố định, không dùng partial scores làm verdict.
 
@@ -57,3 +57,7 @@ Không dùng confirmation8 để thay peak bằng limiter có số đẹp hơn. 
 Selection r2 đã COMPLETE, kiểm một output selection và 93 screen metadata hashes/settings/cohort. Chỉ Mel-Band RoFormer PASS; HTDemucs và SCNet-small chỉ FAIL native-resum max > 0,30. Verdict **SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT** theo ngưỡng tối thiểu hai. Test60 giữ đóng: chưa có contrasts/CI, không quy lỗi VAE hay transformer và không search thêm separator/ngưỡng. Mel platform vẫn CANCEL_ACKNOWLEDGED, worker COMPLETE đủ 24 nguồn; không rerun. [Báo cáo localisation và hashes](../v29/LOCALISATION_REPORT.md).
 
 Những native-resum maxima vượt gate là kết quả TRAIN dưới screen đã khóa, không chứng minh separator sai hơn VAE hoặc transformer trên test. Resum residual không bound true-stem error, empirical calibration không loại shared model bias. Không có số ViSQOL/PQ/SI-SDR/features, raw/aligned hoặc subgroup trên test để diễn giải; bootstrap localisation chưa chạy. Đề xuất xử lý vocal riêng qua codec hay stem-aware restoration chỉ là phương án cho nghiên cứu TRAIN/fresh sau này, chưa được chọn từ bằng chứng hiện tại. V0 vẫn KILL.
+
+## K3/K7: tiến độ thực thi, chưa là kết quả chất lượng
+
+K3 đủ full16 từ bốn scorer r2 đã kiểm; aggregate primary full/last3 PREPARED. Common p0 bất biến, pooled common chưa aggregate; không recompute/transport hoặc subset verdict. K7 khóa64 nguồn/192 variants, stage r2 khớp16 C whole-file hashes sau timestamp-only repair và48 X bindings. Inference pilot16/sáu arms đang chạy, chưa score/verdict. [Snapshot hiện hành](../../outputs/v29/provenance/track_progress_20261118T0712Z.json).
