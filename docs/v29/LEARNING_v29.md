@@ -122,3 +122,16 @@ Suy luận áp dụng của Codex: báo effect cùng CI theo đúng đơn vị, 
 [ViSQOL Guidelines](https://github.com/google/visqol/blob/master/README.md#guidelines) khuyến nghị input khoảng 8–10 s. [Audiobox v1](https://arxiv.org/html/2502.05139v1), §2.3/4.3, mô tả phần lớn clip huấn luyện và AES-Natural dài 10–30 s. Các mục đã đọc không cung cấp validation riêng cho target 3 s của SC203.
 
 Đối chiếu source ghim: K3 raw last3 và chín cửa sổ blend K7 dài 3 s; ngưỡng ViSQOL ≥3 s là contract thực thi. Suy luận của Codex: qua ngưỡng này không tự chứng minh validity cảm nhận ở độ dài đó. Whole K7 dùng chín crop gần 10 s cho ViSQOL và ba đoạn gần 30 s cho PQ/CLAP; không đánh đồng hợp đồng whole với target. Giữ nguyên gates, NA, scorer và verdict; chỉ giới hạn diễn giải. Không chạy fixture/comparator hoặc calibration mới. [Receipt và source hashes](../../outputs/v29/provenance/short_window_metric_scope_reading.json).
+
+
+## L11 — 2026-11-18T16:34:34.765084+00:00, evidence nào làm một audit có ích ngoài một lỗi riêng
+
+Đọc phục vụ đánh giá contribution, không đổi metric hoặc mở compute.
+
+1. [Le Roux và cộng sự, SDR — half-baked or well done? v1](https://arxiv.org/html/1811.02508v1), §2–4: tác giả nối tính chất của reference filtering với các phản ví dụ có kiểm soát, đề xuất SI-SDR/SD-SDR và đặt cạnh kết quả separation đã công bố. Bảng §4 không tự chứng minh mọi thứ hạng đảo ngược. Đây là audit định nghĩa phép đo; không phải validation SI-SDR cho robotic voice hoặc pseudo-stems SC203.
+2. [Gui và cộng sự, Adapting Frechet Audio Distance v2](https://arxiv.org/html/2311.01616v2), §3.1–3.3 và §4.1–4.4: bài xem xét reference set, embedding và sample-size bias, rồi kiểm độ nhạy perturbation và đối chiếu đánh giá chủ quan. Đây là chuỗi evidence cho giới hạn của metric; không chứng minh FAD CLAP trong SC203 đã được debias hoặc có validity ở mọi support. SC203 không sao chép estimator mới hoặc human listening từ paper.
+3. [TISMIR Submission Guidelines](https://transactions.ismir.net/about/submissions), Publication Types/Research Article và Author Guidelines: tiêu chí là đóng góp đáng kể cùng thực nghiệm mạnh, không một số lượng model cố định trong phần đã đọc. Quy cách và ranking là hai loại thông tin khác nhau. [Receipt quy cách hiện hành](../../outputs/v29/provenance/venue_guidelines_20261118T163218Z.json).
+
+Suy luận của Codex: một phát hiện implementation có thể tạo bài học hữu ích nếu nêu chính xác cơ chế, đối chứng, miền áp dụng và điều chưa kiểm. SC203 đã có can thiệp ghép cặp trong một pipeline; chưa có evidence về perceptual validity hay chất lượng ở model thứ hai. Các tiền lệ trên không là checklist bảo đảm được nhận hoặc lý do thêm benchmark sau outcome. Không dùng NULL của một adaptation để bác bỏ toàn bộ prior art.
+
+Áp dụng vào bản thảo: [mở đầu](PAPER_INTRO_DRAFT.md) đặt contribution ở phép cô lập chunk dư và audit có controls, ghi credit upstream/A²SB, giữ các kết quả âm. [Phương pháp](PAPER_METHODS_DRAFT.md) tách input coverage, output support và phạm vi CI. Câu hỏi mở cho đánh giá cuối: evidence hiện có hỗ trợ bài học nào vượt lên trên khuyến nghị sửa riêng SonicMaster? Hoàn tất K7a để trả lời trong phạm vi đã khóa, không mở hướng hoặc gate mới. AGR46 vẫn là breadth request hiện có; không giao task trùng.

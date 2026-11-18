@@ -1,3 +1,11 @@
+## Cập nhật 2026-11-18T16:43:47.660219+00:00 — K7a 41/48 scale đã kiểm
+
+Waveform 41/48 scale scorer verified; latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local 6044eddf60; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR43-C1/AGR45-C1 giữ request; AGR46 P3 tìm tiền lệ bài audit audio. [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T164347Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T164347Z.json).
+
+## Cập nhật 2026-11-18T16:38:48.081546+00:00 — K7a 40/48 scale đã kiểm
+
+Waveform 40/48 scale scorer verified; latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local 6044eddf60; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR43-C1/AGR45-C1 giữ request; AGR46 P3 tìm tiền lệ bài audit audio. [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T163848Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T163848Z.json).
+
 ## Cập nhật 2026-11-18T16:30:00.682286+00:00 — K7a 39/48 scale đã kiểm
 
 Waveform 39/48 scale scorer verified; latent đủ 64 score và aggregate-r2 COMPLETE/verified, verdict NULL trên confirmation 56. Không subset verdict hoặc đổi scientific gate. Dispatcher 25825/caffeinate 25827 duy nhất; exact refs không trùng. HEAD local c04224d1a3; PR4 giữ draft, trạng thái push/readback theo receipt riêng. AGR43-C1/AGR45-C1 giữ request; AGR46 P3 tìm tiền lệ bài audit audio. [K7b verdict](../v29/K7B_SCALE_VERDICT.md), [snapshot](../../outputs/v29/provenance/track_progress_20261118T163000Z.json), [exact refs](../../outputs/v29/provenance/resume_exact_refs_20261118T163000Z.json).

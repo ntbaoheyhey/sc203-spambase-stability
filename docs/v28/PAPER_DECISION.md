@@ -28,6 +28,8 @@ Selection r2 đã COMPLETE, kiểm một output selection và 93 screen metadata
 
 Ưu tiên bản thảo về bằng chứng pipeline K, giữ localisation như giới hạn có prereg. Đây là cách báo cáo dữ liệu hiện có, không tự đổi gate hoặc bỏ ưu tiên mentor. **Chưa đủ bằng chứng để khẳng định đạt mức A*/A hay Q1/Q2.** Một cải thiện ViSQOL nhỏ trên một implementation chưa tự là đóng góp rộng; WIN không thay đánh giá giá trị khoa học/cảm nhận.
 
+[Bản mở đầu](../v29/PAPER_INTRO_DRAFT.md) và [phương pháp](../v29/PAPER_METHODS_DRAFT.md) cụ thể hóa framing này: phân biệt input coverage, decoder support và hệ quả đầy đủ của chính sách dừng; giữ chronology ở phạm vi Git/manifest. [Learning L11](../v29/LEARNING_v29.md) đối chiếu hai audit metric audio để đánh giá loại evidence, không biến tiền lệ thành checklist nhận bài hoặc đổi thực nghiệm.
+
 Clock fix/shortfall đã có trước ở [SonicMaster PR5](../v27/UPSTREAM_PRIOR_ART.md); SC203 chỉ có thể nhận đóng góp cô lập chunk dư cùng paired quality/runtime đã kiểm, không hình học clock. A²SB đã có stepwise audio consensus; không gọi ý tưởng K7b là mới. [Prior art](../v26/learn/K7_PRIOR_ART_UPDATE.md).
 
 ## Công việc được phép tiếp tục

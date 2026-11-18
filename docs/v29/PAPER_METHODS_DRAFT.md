@@ -1,6 +1,6 @@
 # Bản nháp phương pháp — audit các can thiệp đã khóa
 
-Bản nội bộ dựa trên các prereg và receipt hiện có; không mở thí nghiệm, thay estimator hoặc sửa gate. Kết quả nằm ở [bản nháp results](../v28/PAPER_RESULTS_DRAFT.md); trạng thái thực thi có thời điểm ở [STATE](../v26/STATE.md). K7a chưa có verdict scale khi viết bản này.
+Bản nội bộ dựa trên các prereg và receipt hiện có; không mở thí nghiệm, thay estimator hoặc sửa gate. Bối cảnh và contribution ở [bản nháp mở đầu](PAPER_INTRO_DRAFT.md). Kết quả nằm ở [bản nháp results](../v28/PAPER_RESULTS_DRAFT.md); trạng thái thực thi có thời điểm ở [STATE](../v26/STATE.md). K7a chưa có verdict scale khi viết bản này.
 
 ## Câu hỏi, đối chứng và đơn vị phân tích
 
@@ -16,6 +16,12 @@ SC203 kiểm các thay đổi cụ thể trong pipeline suy luận SonicMaster �
 | K7b | L_grid − W_grid | Bật fusion latent sau mỗi Euler update so với paths độc lập trên cùng lưới. Cùng canonical initialization, prompt, reference policy và luật waveform stitch; không dùng L10 làm đối chứng quy riêng effect cho fusion. |
 
 Các lựa chọn và giới hạn được khóa trong [K2](../v26/prereg/K2.md), [K3](../v26/prereg/K3.md), [K5](../v26/prereg/K5.md), [K7](../v26/prereg/K7.md), [waveform implementation](../v26/prereg/K7_WAVEFORM_IMPLEMENTATION.md) và [latent implementation](../v26/prereg/K7_LATENT_IMPLEMENTATION.md). K1+ có cohort/protocol và bảng support trong [report scale](../v28/K1PLUS_SCALE_VERDICT.md). Identity checks xác nhận adapter baseline trong runtime đã thử, không là bằng chứng hiệu quả của arm can thiệp.
+
+## Chính sách dừng, input coverage và output support
+
+Gọi L là chiều dài input, W là cửa sổ input và H là stride, với 0 < H ≤ W. `chunk_starts` giữ các vị trí iH < L và, khi bật SkipChunk, dừng tại vị trí đầu tiên thỏa iH + W ≥ L. Vì các cửa sổ liên tiếp chồng lấn hoặc tiếp giáp, các vị trí sau đó không bổ sung miền input chưa phủ. Đây là mô tả logic coverage; không chứng minh output của các chunk sau giống output trước hoặc không ảnh hưởng chất lượng. Model phi tuyến, carry conditioning và phép trộn vẫn có thể làm thay đổi vùng đã phủ, nên cần so sánh ghép cặp thực nghiệm. [Mã engine](../../src/v25/engine/core.py).
+
+Input coverage không đồng nghĩa decoder trả đủ mẫu. Engine lưu chiều dài decode/stitch trước `fit_length`, còn export được pad phải hoặc trim về chiều dài input. K1+ so trên common valid support; vì vậy gain của SkipChunk không chứng minh đã khôi phục phần đuôi thiếu sau decode. S_fix restitch chính các chunks đã có của S_off trên input starts, không thêm model calls; nó giúp phân biệt clock/stitch placement với chính sách bỏ chunk. S_on−S_off đo toàn bộ hệ quả của việc bật chính sách dừng trong engine đã ghim, không riêng một thành phần số học của blend. K3 kiểm decode support bằng contrast riêng. [Worker K1+](../../scripts/v26/k1plus_inference_worker.py), [scale verdict](../v28/K1PLUS_SCALE_VERDICT.md). [Đối chiếu source tại submission](../../outputs/v29/provenance/k1_methods_source_reading.json) xác nhận core và hàm inference worker giữ nguyên; metadata main được mở rộng cho scale.
 
 ## Cohort, selection và proxy
 

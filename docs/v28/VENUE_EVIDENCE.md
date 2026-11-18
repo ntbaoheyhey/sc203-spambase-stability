@@ -1,5 +1,7 @@
 # Bằng chứng xếp hạng venue cho quyết định paper
 
+Kiểm hướng dẫn tác giả 2026-11-18T16:32:18.761410+00:00: [TISMIR Research Article](https://transactions.ismir.net/about/submissions) yêu cầu đóng góp đáng kể và thực nghiệm mạnh; giới hạn 8.000 từ gồm tài liệu tham khảo/citations/notes, abstract 250 từ, bản PDF bằng tiếng Anh và ẩn danh khi review trừ ngoại lệ được editor duyệt. Đây là quy cách bài, không xác nhận SC203 đã đủ đóng góp; không kiểm lại ranking trong lần đọc này. [Receipt](../../outputs/v29/provenance/venue_guidelines_20261118T163218Z.json).
+
 Kiểm lại 18/11/2026 12:19 UTC: bản trích xuất search của chính trang SCImago vẫn ghi Music Q1 và Electrical and Electronic Engineering Q2 cho năm 2025. Direct open tiếp tục trả 403; không nhận trang tổng hợp bên thứ ba làm authority. [Receipt kiểm lại](../../outputs/v29/provenance/venue_category_recheck_20261118.json). Quyết định khoa học hiện hành ở [PAPER_DECISION](PAPER_DECISION.md): K1+/K2/K3/K5/K7b đã có scale verdict, localisation thiếu điều kiện TRAIN, AudioSR quality park theo gate bộ nhớ; K7a tiếp tục. Đây là cập nhật trạng thái nghiên cứu sau K7b, không phải lần kiểm ranking mới. Ranking phù hợp mức mục tiêu không chứng minh hồ sơ đã đủ để nộp hoặc sẽ được nhận.
 
 Phần dưới giữ diễn giải và lần đọc trước, ngày 17/11; các trạng thái pilot chưa hoàn tất trong đó là lịch sử.

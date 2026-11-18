@@ -1,0 +1,25 @@
+# Bản nháp mở đầu — audit pipeline phục hồi âm nhạc
+
+Bản làm việc nội bộ, nối với [phương pháp](PAPER_METHODS_DRAFT.md) và [kết quả](../v28/PAPER_RESULTS_DRAFT.md). K7a chưa có verdict scale; phần tóm tắt cuối phải được hoàn thiện sau aggregate đủ cohort. Không dùng bản này để thay protocol hoặc mở thêm thực nghiệm.
+
+## Vấn đề và câu hỏi nghiên cứu
+
+Trong pipeline SonicMaster được khảo sát, chất lượng đầu ra phụ thuộc cả vào mô hình đã huấn luyện và cách triển khai suy luận. Vòng lặp chia chunk có thể tiếp tục xử lý khi chunk trước đã phủ hết input; encode/decode có thể tạo support khác chiều dài đầu vào; chính sách biên độ, lưới tích phân và cách truyền thông tin giữa các chunk cũng xác định tín hiệu được xuất. Vì những thao tác này nằm ở các tầng khác nhau, một chênh lệch metric đầu ra chưa đủ để quy lỗi cho một tầng hoặc nhận nó là tiến bộ của mô hình. SC203 đặt câu hỏi cụ thể: trong implementation đã ghim, can thiệp nào có bằng chứng ghép cặp về metric và runtime, và bằng chứng đó cho phép kết luận tới đâu?
+
+Nghiên cứu giữ weights cố định và thay từng cơ chế theo các đối chứng đã khóa. Thay đổi hình học clock được phân biệt với chính sách dừng sau khi đã phủ tín hiệu. Độ dài export đầy đủ được phân biệt với chất lượng ở đuôi. Hiệu ứng conditioning bằng carry latent được phân biệt với fusion trên cùng lưới và initialization. Những phân biệt này xác định contrast cần đo; chúng không tự bảo đảm rằng một can thiệp sẽ có lợi. [Đối chứng và miền áp dụng](PAPER_METHODS_DRAFT.md).
+
+## Phần đóng góp có bằng chứng
+
+Kết quả chính là phép cô lập chunk dư cùng so sánh quality/runtime theo nguồn trên cohort TRAIN đã khóa. K1+ cho thấy chính sách dừng trong cấu hình này cải thiện các endpoint đuôi đã chọn và giảm chi phí suy luận. K2 và K5 cho gain metric nhỏ với chi phí/trade-off riêng. K3 và K7b không đạt quy tắc WIN trên endpoint chính; các kết quả âm được giữ cạnh kết quả dương. K7a được hoàn tất theo protocol riêng trước khi viết kết luận đầy đủ. [Các verdict và CI](../v28/PAPER_RESULTS_DRAFT.md).
+
+Phần phương pháp báo tường minh đơn vị nguồn, support của metric, lựa chọn pilot, continuation, missingness và phạm vi bootstrap. Đây là cách làm cho bằng chứng có thể kiểm lại, chưa phải một estimator mới hoặc chứng minh coverage sau mọi bước chọn. Các receipt nối package đã commit với source/cohort hashes và kết quả Kaggle; lịch sử này không được gọi là đăng ký trước qua một registry độc lập. [Phương pháp và chronology](PAPER_METHODS_DRAFT.md).
+
+Theo câu hỏi của mentor về vocal, nghiên cứu còn kiểm điều kiện dùng separator làm công cụ định vị lỗi. TRAIN selection không đủ separator qua gate, nên không thực thi localisation test hoặc quy lỗi cho VAE/transformer. Kết quả này làm rõ điều chưa nhận dạng được từ thiết kế hiện hành; không chứng minh separation nói chung vô ích hoặc một tầng cụ thể gây giọng robot. [Báo cáo localisation](LOCALISATION_REPORT.md).
+
+## Ranh giới với prior art và kết luận rộng
+
+Upstream SonicMaster PR5 đã nêu shortfall và đề xuất clock geometry trước SC203. Đóng góp dự kiến của SC203 là cô lập chính sách chunk dư và đo tác động ghép cặp trong implementation đã thử; không nhận phát hiện hình học đó là mới. [Đối chiếu revision đã ghim](../v27/UPSTREAM_PRIOR_ART.md).
+
+[A²SB v2, §3.6](https://arxiv.org/html/2501.11311v2) đã dùng các cửa sổ chồng lấn và gộp output trong từng bước sampling. K7b là một adaptation với matched controls trên latent SonicMaster, không là phát minh consensus cho audio. NULL của K7b cũng không phải replication phủ định A²SB: representation và thuật toán khác nhau. [Đối chiếu mã và phạm vi](../v26/learn/K7_PRIOR_ART_UPDATE.md).
+
+Các kết luận hiện tại giới hạn ở metric dự đoán và runtime của setup đã kiểm. K7 sử dụng proxy ghép variants, không nhạc liên tục tự nhiên. Generality AudioSR chỉ tới cost probe và chưa đo quality; không có listening hoặc detector robotic đã validate. Framing thích hợp để tiếp tục bản thảo là audit pipeline có controls và kết quả âm. Mức sẵn sàng cho A*/A hoặc Q1/Q2 phải được đánh giá từ độ rộng đóng góp và giới hạn này, không suy từ một nhãn WIN. [Quyết định paper](../v28/PAPER_DECISION.md).
