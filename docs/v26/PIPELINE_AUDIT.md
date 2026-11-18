@@ -1,3 +1,7 @@
+## Cập nhật 2026-11-18T12:11:01.479303+00:00 — K7a scale p0 qua kiểm độc lập
+
+K7a scale p0 đã COMPLETE, kiểm 23 output hashes, 128 remote audio metadata pins, hai GPU identities và 36 registry rows; không tải audio hoặc tính metric trên Mac. Đã chuẩn bị 16 scorer decision N10/L10 cùng owner, chỉ admission sau commit. P2 đã submit đúng một lần sau quota/exact-ref/capacity checks; p1 vẫn theo exact ref riêng. K7b 14/48 scale scorers đã kiểm tại snapshot12:07 UTC; K3 aggregate đang RUNNING, không verdict subset. [Inference p0](../../outputs/v29/provenance/k7_waveform_scale_p0_inference_verified.json), [launch p2](../../outputs/v29/provenance/k7a_scale_p2_launch_verified.json).
+
 ## Cập nhật 2026-11-18T12:07:40.072653+00:00 — tiếp tục K7 scale và kiểm scope paper
 
 K7b 14/48 scorer scale đã kiểm độc lập; K7a hai GPU jobs đã submit một lần từ0513014525, p2 giữ PREPARED theo cap2. K3 aggregate vẫn RUNNING; không verdict subset. L8/PAPER_DECISION bổ sung nguồn chính về mức đóng góp, giữ đánh giá của Codex chưa đủ cơ sở cam kết A*/A hoặc Q1/Q2; không là gate mới. Test60 đóng, AudioSR quality park. [Snapshot](../../outputs/v29/provenance/track_progress_20261118T120740Z.json), [launches](../../outputs/v29/provenance/k7a_scale_launches_01_verified.json).
