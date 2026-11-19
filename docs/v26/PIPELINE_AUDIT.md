@@ -1,3 +1,7 @@
+## 2026-11-19T06:51:39.194748+00:00 — localisation live, H1 p0 đã kiểm
+
+Mel r2 vẫn RUNNING; HTDemucs/SCNet COMPLETE/verified. H1 p0 COMPLETE/verified16, result SHA d3576c5d910d8c69f09bc741e42a42b591ac45a85226e629986958c5b84b0803,37 output hashes. Chưa có score H1/test60 nên chưa có numerical verdict. P1 đã submit, p2/p3 PREPARED; không ref trùng. H1 scorer/aggregate dùng frozen evaluator và source draws mới20261119, tách khỏi K/v29. Dispatcher25192 reload tại idle boundary, automation15 phút giữ nguyên. Đĩa115GiB, STOP vắng,5 legacy hashes không đổi. [H1 contract](../v30/H1_IMPLEMENTATION.md), [review A](../v30/AGR47_REVIEW.md), [static review](../../outputs/v30/provenance/h1_static_review.json).
+
 ## Bản đọc nội bộ đã kiểm — 2026-11-18T19:28:31.727519+00:00
 
 Đã ghép abstract, intro, methods, results và discussion tại snapshot `905d5028ca`, giữ nguyên prose/số và hai hình vector có sẵn. [PDF 16 trang](../v29/PAPER_READING_COPY.pdf) đã kiểm trực quan toàn bộ; 117 khối văn bản, 87 URL và 129 lượt liên kết tới 63 file đã commit đều khớp. Căn trái prose giải quyết overflow ở các đoạn số dài; không còn overfull/underfull, warning caption bảng không dùng được ghi rõ. R2/PDF mentor, figures và năm legacy hashes giữ nguyên. [Receipt review cuối](../../outputs/v29/provenance/paper_reading_copy_reviewed.json); không tính metric/bootstrap, không đổi readiness hoặc scientific gate.

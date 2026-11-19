@@ -1,0 +1,93 @@
+{
+  "config": {
+    "mode": "CUSTOM",
+    "persistent": true,
+    "two_gpu": true,
+    "vae_fp16": false,
+    "amp": false,
+    "skip_redundant": false,
+    "stitch": "official",
+    "save_chunks": true,
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1.0,
+    "seed": 0,
+    "prompt_mode": "given",
+    "vae_mode": "mode",
+    "input_gain": "none",
+    "clamp": true,
+    "vae_batch_size": 10
+  },
+  "geometry": {
+    "hop_length": 2048,
+    "chunk_size": 1320960,
+    "overlap": 440320,
+    "stride": 880640
+  },
+  "input_frames": 1323000,
+  "output_frames": 1323000,
+  "common_frames": 1320960,
+  "starts": [
+    0,
+    880640
+  ],
+  "strict_coverage_starts": [
+    0,
+    880640
+  ],
+  "n_chunks": 2,
+  "decoded_frames": [
+    1320960,
+    1320960
+  ],
+  "timings": {
+    "vae_encode_s": 2.9820642930000076,
+    "inference_s": 3.169356880999999,
+    "vae_decode_s": 3.767778956999962,
+    "io_s": 0.08676404600004162,
+    "carry_encode_s": 1.0209237700000244,
+    "stitch_s": 0.006406690999995135
+  },
+  "trace": [
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 0,
+      "input_start": 0,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.190924271941185,
+      "peak": 1.0976874828338623,
+      "clamp_hits": 17,
+      "over_range": 17,
+      "nonfinite": 0
+    },
+    {
+      "stage": "decoded_preclamp",
+      "chunk": 1,
+      "input_start": 880640,
+      "shape": [
+        1,
+        2,
+        1320960
+      ],
+      "dtype": "torch.float32",
+      "samples": 1320960,
+      "rms": 0.0757417380809784,
+      "peak": 0.9099736213684082,
+      "clamp_hits": 0,
+      "over_range": 0,
+      "nonfinite": 0
+    }
+  ],
+  "wall_s": 11.034111956999993,
+  "export_s": 0.04741212099997938,
+  "pipeline_s_including_export": 11.081524077999973,
+  "final_unused_carry_preserved": true,
+  "output_length_rule": "PR5 native crossfade and exact full-input trim; no hidden underflow",
+  "run_id": "b46714c3cd974d769c9466bb381e9b75"
+}

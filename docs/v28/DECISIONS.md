@@ -291,3 +291,8 @@ Chưa có scorer test60 được chuẩn bị/submit. Đối chiếu prereg §5:
 ## 2026-11-19T06:36:22.176180+00:00 — H1 native-clock policy, trước outcome mới
 
 Đọc exact PR5cdf43061…: input TRAIN64 dài1323000, nativechunk1320960. Strict coverage early-stop và PR5 đều starts[0,880640], nên hai arm mới là identical plan. Khóa docs/v30/prereg/H1.md: bốn nhãn, reuse S_off/S_on và deduplicate P5K1 qua execution P5; không chạy inference trùng hoặc đổi thành nominal/trim để tạo gain. Đây là giới hạn miền H1, không kết luận chất lượng từ code. H1 vẫn đo PR5−baseline, H2 kiểm các độ dài khác. Không đổi K verdict, F8 hoặc ưu tiên localisation.
+
+
+## 2026-11-19T06:51:39.194748+00:00 — H1 scorer/aggregate, trước mọi outcome chất lượng H1
+
+Khóa docs/v30/H1_IMPLEMENTATION.md:16 shards×4 nguồn, exact decision evaluator từ K1+, source bootstrap10000/seed20261119 và pinned FAD cùng owner. Reuse baseline/K1+ inference, chấm support aligned mới có P5; không đổi hoặc rerun K verdict. H1 p0 inference COMPLETE/verified16, chưa scorer nên không chọn thiết kế theo số chất lượng. P5K1 alias chỉ được kết luận toàn64 sau đủ plan receipts. Runtime hardware cũ thiếu trong result thì không claim speedup cùng hardware. Không numerical fixture mới. Một dispatcher đã reload ở idle boundary, receipt riêng outputs/v30/provenance/dispatcher_reload.json; automation cùng ID giữ nguyên.

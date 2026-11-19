@@ -31,7 +31,12 @@ Chưa hoàn tất; D8 được giao breadth. Chưa chọn hoặc chạy phương
 Mới kiểm phạm vi challenge ở L3; chưa chọn H7. Cần đọc validation gốc từng metric đúng domain, phân biệt hệ-level ranking với clip-level correlation. D9 không lặp AGR45 đã đóng.
 
 ## L6 — Holm/Hochberg với paired bootstrap
-Chưa hoàn tất. Không lấy CI95 endpoints làm p-value. H5 chỉ phụ lục hồi cứu trên receipt K, giữ verdict prereg và giới hạn selection/pointwise; khóa family/định nghĩa p-value trước adjusted analysis.
+
+Câu hỏi: hiệu chỉnh họ sáu claim K thế nào khi metric/nguồn phụ thuộc? Đã mở [R stats4.6.0 p.adjust, Details](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html), 19/11/2026: Holm cho strong FWER với p-values hợp lệ và không đòi independence; Hochberg cần điều kiện dependence. Vì cùng nguồn/metric, chọn Holm cho phụ lục H5; không suy Holm làm p-values sai trở thành đúng. Không lấy CI95 endpoints làm p-value hoặc sửa verdict prereg.
+
+Đã đọc [Hall–Wilson, Biometrics47(2), 1991, §2 pp758–759](https://ruc-econometrics.weebly.com/uploads/2/3/3/8/23387606/two_guidelines_for_bootstrap_hypothesis_testing.pdf): phân bố bootstrap cho kiểm định phải phản ánh null; centered statistic và studentization có vai trò khác nhau. Áp dụng: với mean paired deltas có source rows, H5 dùng null-centered, studentized source bootstrap; cùng indices cho endpoints, không bootstrap cửa sổ. Receipt chỉ có CI endpoints không đủ; báo INCOMPLETE thay suy p.
+
+H5 là hồi cứu sau kết quả K, không confirmatory FWER cho toàn lịch sử tìm kiếm. Cần khóa sáu family members, cách hợp nhất OR superiority/AND NI và missingness trước tính; FAD phi tuyến cần phân phối gốc và phép kiểm null phù hợp, không tự studentize bằng scalar nguồn. Đây là điểm chưa giải quyết trước prereg H5; không mở lại K để đổi kết luận.
 
 
 ## L2 bổ sung 2026-11-19T06:36:22.176180+00:00 — PR5 native coverage và MultiDiffusion gốc
