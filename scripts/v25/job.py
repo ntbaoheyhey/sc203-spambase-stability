@@ -41,10 +41,9 @@ def main():
         committed_manifest = subprocess.check_output(['git','show','HEAD:'+str(path)])
         assert committed_manifest == path.read_bytes(), 'Commit the exact manifest before submission'
         if folder.name.startswith('v29-'):
-            assert manifest.get('phase') == 'train_selection', 'Test needs a committed TRAIN selection authority'
-            assert manifest.get('new_test_compute') is False
-            assert manifest.get('v29_authority') == 'docs/v29/PREREG_LOCALISATION.md'
-            reading = [Path(p) for p in ['docs/v29/REQUEST_v29.md',
+            from v29_authority import allowed
+            assert allowed(manifest), 'v29 needs committed selection, ruling and fixed test cohort'
+            reading = [Path(p) for p in ['docs/v29/REQUEST_v29b.md','docs/v29/REQUEST_v29.md',
                 'docs/v29/LEARNING_v29.md', 'docs/v29/PREREG_LOCALISATION.md',
                 'docs/v29/TEST_SUBSET_RULING.md', 'docs/v26/STATE.md']]
             manifest['v29_pre_submit_readback'] = [dict(path=str(p),

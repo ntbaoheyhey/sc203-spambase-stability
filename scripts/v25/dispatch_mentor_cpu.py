@@ -12,7 +12,7 @@ import sys
 import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'v24'))
 from dispatch_io import read_json,write_json,read_status
-from kaggle_access import authenticate
+from kaggle_access import authenticate, quota
 from prepare_t0 import unpack
 
 ACTIVE = {'QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED'}
@@ -131,13 +131,8 @@ def candidate(path):
 
 def launch_allowed(path):
     if path.parent.name.startswith('v29-'):
-        manifest = read_json(path)
-        # Test compute requires a separate committed TRAIN selection authority.
-        if manifest.get('phase') != 'train_selection':
-            return False
-        if manifest.get('new_test_compute') is not False:
-            return False
-        if manifest.get('v29_authority') != 'docs/v29/PREREG_LOCALISATION.md':
+        from v29_authority import allowed
+        if not allowed(read_json(path)):
             return False
     if read_json(path).get('v28a_profile_pending'):
         return False
@@ -163,10 +158,11 @@ def launch_allowed(path):
 def cycle(held_accounts=()):
     check()
     held_accounts=set(held_accounts)
-    root=Path('outputs/v25/jobs'); counts=Counter(); targets=[]
+    root=Path('outputs/v25/jobs'); counts=Counter(); gpu_counts=Counter(); targets=[]
     for path in sorted(root.glob('*/manifest.json')):
         row=read_json(path)
-        if read_json(path.with_name('kernel-metadata.json'))['enable_gpu']:
+        gpu=read_json(path.with_name('kernel-metadata.json'))['enable_gpu']
+        if gpu and not path.parent.name.startswith('v29-'):
             continue
         assert row['kernel_ref'].startswith(row['account']+'/sc203-')
         # An uncertain save stays intact while its owner is explicitly held.
@@ -176,7 +172,7 @@ def cycle(held_accounts=()):
             row['last_checked_utc']=datetime.now(timezone.utc).isoformat()
             write_json(path,row)
         if row['status'] in ACTIVE:
-            counts[row['account']]+=1
+            (gpu_counts if gpu else counts)[row['account']]+=1
         if candidate(path):
             targets.append(path)
             if row['status'] in TERMINAL and not row.get('end_utc'):
@@ -189,33 +185,40 @@ def cycle(held_accounts=()):
                 print(json.dumps(dict(event='CPU_COLLECTED',job=path.parent.name,status=row['status'])),flush=True)
     for path in sorted(targets,key=rank):
         row=read_json(path)
-        if row['status']!='PREPARED' or row['account'] in held_accounts or counts[row['account']]>=5 or not launch_allowed(path):
+        gpu=read_json(path.with_name('kernel-metadata.json'))['enable_gpu']
+        capacity=gpu_counts if gpu else counts
+        limit=2 if gpu else 5
+        if row['status']!='PREPARED' or row['account'] in held_accounts or capacity[row['account']]>=limit or not launch_allowed(path):
             continue
         # A newly edited/uncommitted package waits for its exact manifest commit.
         committed=subprocess.run(['git','show','HEAD:'+str(path)],capture_output=True)
         if committed.returncode or committed.stdout!=path.read_bytes():
             continue
         check()
+        if gpu and quota(authenticate(row['account']))['available_hours']<=0:
+            capacity[row['account']]=limit
+            print(json.dumps(dict(event='GPU_QUOTA_EMPTY',account=row['account'])),flush=True)
+            continue
         command('scripts/v25/job.py','submit',str(path.parent))
         row=read_json(path)
         if row['status']=='SUBMITTED':
             assert row['private_verified']
-            counts[row['account']]+=1
+            capacity[row['account']]+=1
             print(json.dumps(dict(event='CPU_SUBMITTED',job=path.parent.name,account=row['account'])),flush=True)
         elif row['status']=='SUBMISSION_REJECTED':
             # Preserve rejection evidence; never retry uncertain acceptance.
-            counts[row['account']]=5
+            capacity[row['account']]=limit
             print(json.dumps(dict(event='CPU_REJECTED',job=path.parent.name)),flush=True)
         elif row.get('submission_skipped_existing_ref') and row['status'] in ACTIVE|TERMINAL:
             if row['status'] in ACTIVE:
-                counts[row['account']]+=1
+                capacity[row['account']]+=1
             print(json.dumps(dict(event='CPU_EXISTING_REF_RECONCILED',
                 job=path.parent.name,status=row['status'])),flush=True)
         else:
             raise RuntimeError('Uncertain submission state: '+path.parent.name)
     states=Counter(read_json(p)['status'] for p in targets)
     print(json.dumps(dict(event='CPU_QUEUE',utc=datetime.now(timezone.utc).isoformat(),
-        states=dict(states),known_active=dict(counts),held_accounts=sorted(held_accounts))),flush=True)
+        states=dict(states),known_active=dict(counts),known_gpu_active=dict(gpu_counts),held_accounts=sorted(held_accounts))),flush=True)
     return not any(s in states for s in ['PREPARED',*ACTIVE])
 
 
