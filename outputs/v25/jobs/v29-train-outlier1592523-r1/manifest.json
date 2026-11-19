@@ -41,12 +41,12 @@
   },
   "script_sha256": "15bbb807a0da26603b71c7db69d6aeca426bf7b7940d2a55841e7f2e227edc40",
   "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "start_utc": "2026-11-19T05:55:54.982806+00:00",
+  "end_utc": "2026-11-19T05:57:03.878577+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
   "timeout_s": 600,
   "attempt": 1,
   "created_utc": "2026-11-19T05:54:45.603065+00:00",
@@ -59,5 +59,62 @@
   ],
   "phase": "train_selection",
   "new_test_compute": false,
-  "v29_authority": "docs/v29/PREREG_LOCALISATION.md"
+  "v29_authority": "docs/v29/PREREG_LOCALISATION.md",
+  "v29_pre_submit_readback": [
+    {
+      "path": "docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "docs/v29/LEARNING_v29.md",
+      "sha256": "77c5f10cec413901a6d2f4c40e036b77e7785587454dd95dc2b7a4e4b7e4e991"
+    },
+    {
+      "path": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "75a1ae133581f55a40dfb230c55c3e746c70b2b3e43122c4d2dd530021c84693"
+    },
+    {
+      "path": "docs/v29/TEST_SUBSET_RULING.md",
+      "sha256": "e271449a04208cdac56c870c52495345d15dfd4687c1cb134cdefc1bd9efb137"
+    },
+    {
+      "path": "docs/v26/STATE.md",
+      "sha256": "21dbd990f5945a5442974304fa444bb843ed33cdf5a9a3b4985575e68631a12f"
+    }
+  ],
+  "submission_commit": "d4d8c532c26bbf9052b101b34789bc734c363782",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T05:55:49.108604+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T05:55:54.982771+00:00",
+    "kernel_ref": "lquangnhtt/sc203-v29-train-outlier1592523-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "lquangnhtt",
+      "pages": 5,
+      "scoped_refs": 288,
+      "dropped_out_of_scope": 15,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145923216,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T05:57:03.145314+00:00",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v29-train-outlier1592523-r1",
+    "bytes": 1232,
+    "sha256": "37e055a7fc526cac92b7a570ed1fdb133d11edb0622888455a9e7c2e2341f805",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }
