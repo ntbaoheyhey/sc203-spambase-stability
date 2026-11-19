@@ -6,6 +6,25 @@ import subprocess
 
 
 def allowed(manifest):
+    if manifest.get('study') == 'H7':
+        prereg = Path('docs/v30/prereg/H7.md')
+        cohort = Path('outputs/v26/cohorts/k1plus_train64.json')
+        ids = json.loads(cohort.read_text())['source_ids']
+        parts = {'hoangan269/sc203-v30-h7-environment-r1': ('environment', []),
+                 'hoangan269/sc203-v30-h7-aggregate-r1': ('aggregate', ids)}
+        parts.update({f'hoangan269/sc203-v30-h7-score-p{p}-r1':('scoring',ids[16*p:16*(p+1)]) for p in range(4)})
+        expected = parts.get(manifest.get('kernel_ref'))
+        if (expected is None or manifest.get('account') != 'hoangan269'
+            or (manifest.get('phase'),manifest.get('source_ids')) != expected
+            or manifest.get('new_test_compute') is not False
+            or manifest.get('v30_authority') != str(prereg)
+            or manifest.get('data_scope') != ('pinned_metric_environment_no_audio' if expected[0]=='environment'
+                                              else 'train64_existing_outputs_secondary')): return False
+        for path in [prereg,cohort,Path('docs/v30/REQUEST_v30.md')]:
+            result = subprocess.run(['git','show','HEAD:'+str(path)],capture_output=True)
+            if result.returncode or result.stdout != path.read_bytes(): return False
+        return (manifest.get('prereg_sha256') == hashlib.sha256(prereg.read_bytes()).hexdigest()
+                and manifest.get('cohort_sha256') == hashlib.sha256(cohort.read_bytes()).hexdigest())
     if manifest.get('study') == 'H5':
         prereg = Path('docs/v30/prereg/H5.md')
         if (manifest.get('kernel_ref') != 'hoangan269/sc203-v30-h5-holm-r1'

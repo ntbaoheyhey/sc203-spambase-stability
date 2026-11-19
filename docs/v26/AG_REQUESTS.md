@@ -323,3 +323,8 @@ D4-C1 CLOSED 2026-11-19T09:00:53.242415+00:00: nhập SHA ef447054820f9380ad858b
 - D7-C1: đọc docs/v30/D7_REVIEW.md; output D7_MSR_PRIOR_WORK_CORRECTED.md. Giữ mẫu1/6/8; bỏ HTDemucs không nguồn, phủ định phổ quát về SonicMaster và licence suy đoán; ghi UNKNOWN resource cụ thể. Tách paraphrase khỏi quote.
 
 Đã nhập bytes/hash nguyên bản và kiểm3claims/file độc lập; không có C2 cho ba file này.
+
+
+## D10-C1 — correction duy nhất1/1, 19/11/2026
+
+Sau D6-C1→D9-C1→D7-C1, làm D10-C1 rồi D8→D5; không đợi Codex. Output `D10_LONGFORM_CHUNK_PRIOR_WORK_CORRECTED.md`, đọc docs/v30/D10_REVIEW.md, giữ mẫu8/2/4. Sửa SaFa v1 section2/3 và evaluation cửa sổ10s/Intra-metrics; FreeAudio long-form dùng subwindows/CLAP fusion và subjective temporal coherence. Phân biệt acoustic tail/overlap với final redundant input chunk. Loại “zero published works”/“unexplored” và quote paraphrase; absence chỉ trong đúng phần đã mở. Stable helper anchor/crop đúng phạm vi, không suy toàn repo. Mỗi claim URL/version/section hoặc exact source lines, không code/compute/listening hoặc sửa repo. Không C2.

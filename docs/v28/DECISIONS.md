@@ -322,3 +322,8 @@ H2-Q inference16×sáu length đã verified; khóa scoring/aggregate theo H2_IMP
 ## 2026-11-19T09:14:03.379795+00:00 — H5 khóa phụ lục target-superiority trước p mới
 
 Đã đọc Hall–Wilson và R p.adjust. Chọn bootstrap-t null-centered10000/seed20261117, Bonferroni2 endpoint trong mỗi claim rồi Holm6. Giữ cả sáu K/cohort/support/raw/arm từ receipt gốc; không chọn theo p mới. Whole NI/FAD không có null test đã validated nên giữ CI/gate gốc và ghi COMPOSITE_WIN_FWER_NOT_ESTABLISHED; H5 không đổi WIN hoặc nhận FWER toàn lịch sử pilot/selection. Một CPU private hoangan269 ngoài owner localisation, không waveform/model/metric/embedding mới; payload chỉ copy scalar bytes/metadata. Prereg docs/v30/prereg/H5.md, trước package/submit. Không fixture thêm.
+
+
+## 2026-11-19T09:29:58.348733+00:00 — H7 secondary và build pin trước outcome
+
+Chọn một metric Zimtohrli cho TRAIN64 outputs C/S_off/S_on/P5 đã có, không test60 hoặc inference mới. Native Python/C++ setting78.3dB được khóa dù docstring80; internal DTW/energy matching và RMS stereo ghi rõ, source/Highway/archive pins đã kiểm metadata. Prereg H7 khóa trước metric; environment job chỉ compile/import metadata, không fixture waveform/numerical. Dùng CPU hoangan269 còn trống, không đổi routing localisation/H1/H2 hoặc hủy job. Dispatcher chỉ thêm exact whitelist H7; package phải commit trước admission.

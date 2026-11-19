@@ -62,3 +62,10 @@ L3 bổ sung: [MSR v1](https://arxiv.org/html/2505.21827v1), §4.3–5 đã đ�
 H5 đã khóa trước p mới: Bonferroni hai endpoint rồi Holm sáu target claims, bootstrap-t null-centered; báo riêng khỏi whole NI/FAD và verdict gốc. [Prereg](prereg/H5.md), [report](H5_REPORT.md). H6 đối chiếu REQUEST_v25j §4.8 với M1 receipt: detector freeze không phải G3/method freeze; gói F8 giữ trạng thái chưa executable.
 
 D6 kiểm exact source1/6/13: DAC hop theo valid output nên input-window coverage chưa chứng minh redundant inference; decoder stable-audio anchor cuối chỉ chứng minh scope helper đó. D7 kiểm1/6/8: prior art separation→BSRNN có thật, universal non-use/licence chưa được chứng minh. D9 kiểm1/3/5 phát hiện nhầm PAM với Audiobox và Pearson với Spearman; Zimtohrli correlation đúng trong corpus nhỏ, chưa transfer validation. Các review có nguồn/version và một correction/file; không đổi test protocol hoặc gate.
+
+
+## L5/H7 implementation đã đọc trước score — 19/11/2026
+
+Đã mở source [Zimtohrli exact commit bca3c9c](https://github.com/google/zimtohrli/tree/bca3c9cdaa505b2c1c2c4ef083c514db9f5f1d94), cpp/zimt/{zimtohrli.h,zimtohrli.cc,pyohrli.py,pyohrli.cc,compare.cc}. C++ default full_scale_sine_db78.3 khác Python docstring80 và CLI flag80; H7 chọn native Python/C++78.3 tường minh trước outcome. Distance energy-matches spectrogram rồi DTW; CLI stereo dùng RMS distance kênh. Không gọi đây raw-clock metric hoặc predicted MOS người nghe. Highway gitlink và hai archive SHA đã khóa, không chạy metric tại Mac. H7 chỉ64 TRAIN output đã có, bootstrap source10000/seed20261119, whole/tail, ba contrasts cố định; mọi outcome secondary và không đổi verdict K/H1.
+
+D10 mẫu8/2/4 đã kiểm: SaFa/FreeAudio có sliding-window evaluation và cross-view coherence; không nhận claim toàn literature chưa có đánh giá tail/boundary. Acoustic decay tails không tự là chunk cuối dư. [Review](D10_REVIEW.md) ghi chính xác phần đã mở, correction1/1.
