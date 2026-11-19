@@ -6,13 +6,13 @@ Readiness: NOT_READY_FOR_TARGET_SUBMISSION. Bài A là audit stopping policy; b�
 |---|---|---|---|
 | Bỏ chunk dư cải thiện tail trong setup SonicMaster ghim | K1+ scale/prereg/CI/runtime; H1 đủ64 cho PR5+K1+=PR5 về cấu trúc trên30s | H1 numerical hoàn tất: PR5−baseline WIN; incremental structural NULL; không claim thêm gain trênPR5 ở30s | H1 bốn arms |
 | Là lỗi policy có miền áp dụng đo được | H2-G census106558 duration hợp lệ; khoảng49–50% catalog có chunk dư theo hai clock | Inference grid16×6 đã kiểm;24/24 scores verified, aggregate full16×6 RUNNING; chưa quality verdict; không suy census là quality/speedup | H2-Q |
-| Không chỉ một repo | AudioSR/Resemble code reading; Apollo early break | Prereg/cohort16/source pins đã khóa; Apollo structural NULL; AudioSR full16 NULL raw/aligned, whole NI PASS/runtime giảm; Resemble aggregate và H3 summary chưa hoàn tất; không generality quality claim | H3, sau D6 kiểm3 dòng |
+| Stopping policy có tác động phụ thuộc implementation | H3 full16 COMPLETE: AudioSR/Resemble đều NULL raw/aligned; Apollo structural NULL; hai ứng viên runtime giảm | POLICY_CLASS_OBSERVED_QUALITY_MIXED; không có replicated quality benefit; Resemble whole ViSQOL NI FAIL. Giới hạn hai cấu hình/TRAIN tái dùng giữ nguyên | H3 hoàn tất |
 | Có cơ chế giải thích | Can thiệp stopping policy thay nhiều thành phần | Factorial pad×carry TRAIN16 đã khóa/code/package; r1 quota-cancel giữ; r2 đủ16nguồn/48calls verified, bốn scorers verified, aggregate RUNNING; chưa mechanism verdict | H4 |
 | K gains chịu kiểm tra multiplicity | Sáu verdict khóa; CI pointwise | H5 target Holm hoàn tất:4/6survive; compound WIN FWER chưa xác lập | H5 secondary, không đổi verdict |
 | Kết quả có xác nhận cuối | Reading copy16 trang đã kiểm | G3/final FREEZE/budget/F8 chưa đủ; gói dự thảo đã pin | H6 không execution |
 | Metric có miền diễn giải rõ | PQ/ViSQOL + giới hạn đã báo | H7 COMPLETE_SECONDARY64; cả12 đối chiếu dấu cùng H1 raw PQ/ViSQOL; restoration/vocal validity vẫn chưa xác lập | L5/H7 |
 | Định vị vocal giúp định hướng B | Residual ruling; native FAIL/diagnosis lưu riêng | Test60 đủ cohort, floor/CI/concordance | v29b ưu tiên1 |
 
-H1 numerical/structural và H2-G descriptive đã ghi riêng tại [H1](H1_REPORT.md), [H2](H2_REPORT.md); H2-G không đổi thành quality verdict. Không rerender reading copy chỉ vì wake; không gọi đủ hồ sơ trước H3 và official test. Các limitation selection TRAIN, nhãn tự động, pseudo-reference, metric không thay người nghe và CI pointwise giữ nguyên.
+H1 numerical/structural và H2-G descriptive đã ghi riêng tại [H1](H1_REPORT.md), [H2](H2_REPORT.md); H2-G không đổi thành quality verdict. Không rerender reading copy chỉ vì wake; H3 hoàn tất với hai NULL không cung cấp quality replication; official test/F8 còn thiếu nên hồ sơ chưa ready. Các limitation selection TRAIN, nhãn tự động, pseudo-reference, metric không thay người nghe và CI pointwise giữ nguyên.
 
 [Phương pháp bài A](PAPER_METHODS_v30.md) phân biệt input coverage, valid output/native clock và effect của toàn stopping policy; không dùng geometry thay quality evidence.

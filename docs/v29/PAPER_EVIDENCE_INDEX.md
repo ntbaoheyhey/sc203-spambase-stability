@@ -2,7 +2,7 @@
 
 Đọc liền mạch: [bản đọc nội bộ PDF](PAPER_READING_COPY.pdf) hoặc [Markdown](PAPER_READING_COPY.md). Bản ghép từ snapshot `905d5028ca` có 16 trang A4, đã kiểm trực quan toàn bộ, gồm hai trang hình vector xoay ngang. Kiểm 117 khối văn bản, 87 URL trong PDF và 129 lượt liên kết tới 63 file đã commit; không thiếu nội dung hoặc liên kết. Không thay prose nguồn, số liệu, R2/PDF mentor hoặc mức sẵn sàng. [Receipt review cuối](../../outputs/v29/provenance/paper_reading_copy_reviewed.json) tách riêng khỏi receipt render.
 
-Đường đọc ngắn: [tóm tắt](PAPER_ABSTRACT_DRAFT.md) → [mở đầu](PAPER_INTRO_DRAFT.md) → [phương pháp](PAPER_METHODS_DRAFT.md) → [kết quả](../v28/PAPER_RESULTS_DRAFT.md) → [thảo luận](PAPER_DISCUSSION_DRAFT.md) → [quyết định paper](../v28/PAPER_DECISION.md). [R2](../v26/BAO_CAO_MENTOR_R2.md) là báo cáo mentor; [PDF](../v26/BAO_CAO_MENTOR_R2.pdf) giữ cùng nội dung. Đây là tài liệu nội bộ của draft PR #4, chưa là bản nộp venue hoặc công bố artifact.
+Đường đọc ngắn: [tóm tắt](PAPER_ABSTRACT_DRAFT.md) → [mở đầu](PAPER_INTRO_DRAFT.md) → [phương pháp](PAPER_METHODS_DRAFT.md) → [kết quả K](../v28/PAPER_RESULTS_DRAFT.md) và các report H bên dưới → [thảo luận](PAPER_DISCUSSION_DRAFT.md) → [readiness hiện hành](PAPER_READINESS.md). [R2](../v26/BAO_CAO_MENTOR_R2.md) là báo cáo mentor cập nhật; [PDF R2](../v26/BAO_CAO_MENTOR_R2.pdf) và reading copy giữ snapshot lịch sử, chưa gồm kết quả H mới. Đây là tài liệu nội bộ của draft PR #4, chưa là bản nộp venue hoặc công bố artifact.
 
 Tóm tắt và thảo luận bổ sung ngày 19/11 giờ Việt Nam chỉ diễn giải evidence hiện có. Số làm tròn trong tóm tắt được đối chiếu trực tiếp receipt; kết quả, R2/PDF và hình giữ nguyên. [Kiểm nội dung, liên kết và hashes](../../outputs/v29/provenance/paper_sections_reviewed.json).
 
@@ -19,8 +19,14 @@ Tóm tắt và thảo luận bổ sung ngày 19/11 giờ Việt Nam chỉ diễn
 | K6: oracle conditioning | KILL tuyến đã thử; không mở input/self-reference. | [K6](../v28/K6_PILOT_VERDICT.md) | [Decision](../../outputs/v25/jobs/v26-k6-aggregate-oracle-pilot-r1/collected/pilot-aggregate/pilot-decision.json) |
 | K4 và long proxy | Exploratory INCONCLUSIVE; proxy không là nhạc liên tục thật. | [K4](../v27/K4_POSITION_REPORT.md), [long proxy](../v28/K1PLUS_LONG_PROXY_REPORT.md) | Các report dẫn hash/result gốc riêng; không gộp vào scale |
 | V0: split-before-codec | KILL theo degraded pseudo-vocal point gate; CI PQ cắt 0, không suy harm được xác nhận. | [V0](../v28/V_TRACK.md) | [Decision](../../outputs/v25/jobs/v28-v0-aggregate-diagnostic-r1/collected/v0-aggregate/decision.json) |
-| v29: định vị lỗi | TRAIN_SELECTION_INSUFFICIENT; test 60 chưa thực thi; không attribution VAE/transformer. | [Localisation](LOCALISATION_REPORT.md) | [Receipt](../../outputs/v29/provenance/train_selection_verified.json) |
-| AudioSR: generality | NOT_CHEAP_AT_LOCKED_SETTINGS; reserved-memory gate fail, không OOM, quality chưa đo. | [Cost probe](AUDIOSR_COST_VERDICT.md) | Report dẫn result/checkpoint/receipt đã kiểm; không là replication quality |
+| v29: định vị lỗi | Native TRAIN FAIL giữ nguyên; ruling residual v29b đã mở test60. Ba inference verified; core19/30, supplement60/60, bundles4/6 tại snapshot19:33 UTC19/11; chưa full verdict. | [Localisation](LOCALISATION_REPORT.md), [ruling](PREREG_LOCALISATION.md) | [Snapshot](../../outputs/v31/provenance/progress_20261119T193353Z.json); chỉ aggregate đủ90proof/sáu bundles mới quyết định |
+| AudioSR: study cũ | NOT_CHEAP_AT_LOCKED_SETTINGS; reserved-memory gate fail, không OOM; study cũ không quality. | [Cost probe](AUDIOSR_COST_VERDICT.md) | Giữ park; H3 là nghiên cứu mới với gate phần cứng khóa trước quality |
+| H1: đối chứng PR5 | Full64: PR5−baseline WIN raw/aligned; PR5+K1+−PR5 structural NULL ở30s. Không hardware-matched baseline speedup. | [H1](../v30/H1_REPORT.md) | [Proof](../../outputs/v30/provenance/v30-h1-aggregate-r1_verified.json) |
+| H2: độ dài | Census geometry hoàn tất; Q đủ24/24 score proofs, aggregate còn chạy; chưa quality verdict. | [H2](../v30/H2_REPORT.md) | Geometry và chất lượng là hai câu hỏi riêng; không suy số calls thành speedup |
+| H3: ba implementation | Full16 COMPLETE: AudioSR/Resemble đều NULL raw/aligned; Apollo structural alias NULL. Formal MIXED không ngầm có một quality WIN. | [H3](../v30/H3_REPORT.md), [bảng đầy đủ](../v30/results/H3_AGGREGATE.md) | [Summary proof](../../outputs/v30/provenance/v30-h3-summary-r1_verified.json); runtime giảm ở hai ứng viên, Resemble whole ViSQOL NI FAIL |
+| H4: pad × carry | Inference16/48calls và bốn scores verified; aggregate còn chạy, chưa mechanism verdict. | [H4 prereg](../v30/prereg/H4.md) | Không chọn cell hoặc đổi K1+ từ partial outcomes |
+| H5: multiplicity | Bốn target claims K1+/K2/K5/K7a survive Holm6; composite WIN FWER chưa xác lập. | [H5](../v30/H5_REPORT.md) | [Proof](../../outputs/v30/provenance/h5_verified.json) |
+| H7: metric secondary | Full64 COMPLETE_SECONDARY;12 CONCORDANT_SIGN với H1; không perceptual validation. | [H7](../v30/H7_REPORT.md) | [Proof](../../outputs/v30/provenance/v30-h7-aggregate-r1_verified.json) |
 
 ## Hình, methods và giới hạn
 
@@ -31,4 +37,4 @@ Tóm tắt và thảo luận bổ sung ngày 19/11 giờ Việt Nam chỉ diễn
 - [Learning](LEARNING_v29.md) ghi miền hiệu lực metric, CI pointwise và giới hạn selection/continuation. NULL không là equivalence; NI không là No Improvement. Không có listening hoặc validated robotic detector.
 - [Bibliography cốt lõi](PAPER_REFERENCES.md) ghi đúng phạm vi đọc; [upstream PR5](../v27/UPSTREAM_PRIOR_ART.md) và [A²SB](../v26/learn/K7_PRIOR_ART_UPDATE.md) được credit riêng. Claims chưa kiểm của A không đi vào paper.
 
-Các kết quả K nằm trên official TRAIN; “fresh” chỉ nói về lịch sử tuyển chọn SC203. Test 60 giữ đóng theo TRAIN gate, phần test còn lại chưa có F8. Không dùng bảng này để phát lệnh chạy lại, mở arm/model/cohort mới, đổi gate hoặc công bố dữ liệu. Manifest/result lịch sử và các lỗi hạ tầng vẫn bất biến.
+Các kết quả K nằm trên official TRAIN; “fresh” chỉ nói về lịch sử tuyển chọn SC203. Test60 chỉ localisation theo ruling v29b, không chọn hoặc tune; phần test còn lại chưa có F8. Không dùng bảng này để phát lệnh chạy lại, mở arm/model/cohort mới, đổi gate hoặc công bố dữ liệu. Manifest/result lịch sử và các lỗi hạ tầng vẫn bất biến.
