@@ -1,4 +1,12 @@
 ## 2026-11-18T19:28:31.727519+00:00 — bản đọc nội bộ đã kiểm toàn bộ
+
+## 2026-11-19T06:02:50.524228+00:00 — v29b diagnostic và mở residual
+Đã kiểm output TRAIN1592523: C peak0,339508, không samples abs≥0,999; DC chiếm0,994572/0,998431 năng lượng lỗi resum HTDemucs/SCNet.
+Giả thuyết clipping/limiter chưa giải thích gate trên C; code cộng mean vào cả4 stems phù hợp với DC quan sát.
+Verdict test residual: PENDING_TEST60_RESULTS; A/B/floor trên vocal chưa có số.
+Staging test60 đang chạy; cohort/gate khoa học không đổi, không loại nguồn; native FAIL giữ phụ lục.
+Giới hạn: không true stems, nhãn tự động; ba non-vocal stems riêng không được lưu.
+Bằng chứng: docs/v29/TRAIN_OUTLIER_1592523.md và LOCALISATION_REPORT.md.
 Đã ghép [PDF](../v29/PAPER_READING_COPY.pdf) / [Markdown](../v29/PAPER_READING_COPY.md) từ snapshot 905d5028ca; giữ prose nguồn, số và hai hình vector.
 Đã xem đủ 16 trang; 117 khối văn bản và 87 URL khớp; 129 lượt liên kết tới 63 file đã commit đều có.
 Đã hết overfull/underfull; warning còn lại chỉ caption bảng không dùng, cross-reference đã hội tụ.

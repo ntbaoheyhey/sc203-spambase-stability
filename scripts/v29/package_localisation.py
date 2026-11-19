@@ -39,7 +39,11 @@ def package(job,phase,files,spec,inputs,kernels,datasets=(),gpu=False,internet=F
         '    for n,s in b["files"].items():\n        p=Path(n);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s)\n'
         '    sys.path.insert(0,str(Path.cwd()))\n    from '+entry+' import main\n    main(b["spec"])\n')
     ast.parse(code);ref=owner+'/sc203-'+job
-    assert all(k.startswith(owner+'/') for k in kernels),'Same owner before transport'
+    # This exact shared metric binary was already mounted by completed K scorers.
+    # Audio/stem sources still stay on their owner; no sharing changes.
+    shared_metric='lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'
+    assert all(k.startswith(owner+'/') or (phase=='test_scoring' and k==shared_metric)
+        for k in kernels),'Same-owner audio; only the established metric binary exception'
     folder=Path('outputs/v25/jobs')/job;folder.mkdir(exist_ok=False);(folder/'run.py').write_text(code)
     meta=dict(id=ref,title='SC203 '+job,code_file='run.py',language='python',kernel_type='script',
         is_private=True,enable_gpu=gpu,enable_internet=internet,dataset_sources=list(datasets),kernel_sources=list(kernels))
