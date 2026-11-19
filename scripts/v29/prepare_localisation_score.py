@@ -7,6 +7,7 @@ sys.path[:0]=['scripts/v29','scripts/v25']
 from package_localisation import package,sha
 from prepare_t0 import unpack
 from prepare_ear_pair import verified
+from localisation_routing import PLAN, owner_for
 
 
 def main():
@@ -47,11 +48,11 @@ def main():
         spec['feature_wheel']=json.loads(pin.read_text())['wheel']
     kernels.append('lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110')
     package(f'v29-test-{args.kind}-p{args.part:02d}-r1','test_scoring',files,spec,
-        [*inputs,*paths,template_path,Path('scripts/v29/prepare_localisation_score.py'),
+        [*inputs,*paths,template_path,PLAN,Path('scripts/v29/localisation_routing.py'),Path('scripts/v29/prepare_localisation_score.py'),
          Path('docs/v29/LOCALISATION_IMPLEMENTATION.md')],
         kernels,['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'],
         result_root='v29-localisation-'+args.kind,timeout=43200,source_ids=source_ids,
-        internet=args.kind=='supplement',owner='aajayagh')
+        internet=args.kind=='supplement',owner=owner_for(args.kind,args.part))
 
 
 if __name__=='__main__':main()

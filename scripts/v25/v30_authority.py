@@ -6,6 +6,17 @@ import subprocess
 
 
 def allowed(manifest):
+    if manifest.get('study') == 'H2':
+        prereg = Path('docs/v30/prereg/H2.md')
+        if (manifest.get('phase') != 'geometry' or manifest.get('new_test_compute') is not False
+            or manifest.get('v30_authority') != str(prereg)
+            or manifest.get('kernel_ref') != 'hoangan269/sc203-v30-h2-geometry-r1'
+            or manifest.get('data_scope') != 'external_duration_metadata'
+            or manifest.get('source_ids') != []): return False
+        for path in [prereg, Path('docs/v30/REQUEST_v30.md')]:
+            result = subprocess.run(['git', 'show', 'HEAD:' + str(path)], capture_output=True)
+            if result.returncode or result.stdout != path.read_bytes(): return False
+        return manifest.get('prereg_sha256') == hashlib.sha256(prereg.read_bytes()).hexdigest()
     if manifest.get('study') != 'H1' or manifest.get('new_test_compute') is not False:
         return False
     if manifest.get('v30_authority') != 'docs/v30/prereg/H1.md':

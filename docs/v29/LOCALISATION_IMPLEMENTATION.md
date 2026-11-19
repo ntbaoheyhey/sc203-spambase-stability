@@ -31,3 +31,8 @@ Leakage báo riêng raw whole 10log10((energy vocal+1e−12)/(energy mixture+1e�
 30 core shards×2 nguồn và60 supplement shards×1 nguồn, theo thứ tự cohort (không nhìn score). Mỗi nguồn chấm ba model×vocal/acc cộng mixture, raw/aligned, whole/head/tail, A/B/I/J. Sáu bundle cùng owner, mỗi bundle15 scalar result JSON, chỉ copy bytes/hash để tránh giới hạn số mounts; không transport sang account khác. Aggregate chỉ admit đủ90 shards, đủ60 mỗi kind, không partial-cohort verdict. Một dispatcher submit/collect private packages đã commit; giữ≤5CPU/2GPU gồm QUEUED. Không rerun COMPLETE ref.
 
 Báo cáo phải có bảng A/B/F, raw/aligned, class/stem/group, missingness/leakage và native appendix. Giới hạn bắt buộc: không true stems; HTDemucs-derived labels; pseudo-reference/shared separator bias; C/Cv không causal intervention tách riêng transformer; CI pointwise không FWER; test60 chỉ định vị, không chọn/tune/WIN, F8 vẫn trống.
+
+
+## Routing pool trước score — 2026-11-19T07:01:04.681321+00:00
+
+Theo authority mở rộng tài khoản trong docs/KAGGLE_POOL.md,90 scorer mới phân sáu owner READY,15 jobs/owner; mapping đã khóa tại outputs/v29/provenance/scoring_account_plan.json. Sáu bundle giữ cùng owner với scorers tương ứng; aggregate nthkhanh chỉ mount scalar bundles qua private grants đã có, không transport hoặc waveform cục bộ. Các inference đã submit giữ aajayagh; H1 không đổi. Đây là thay orchestration trước outcome, không sửa các worker/hash metric hoặc contract thống kê. Chỉ prepare sau ba inference COMPLETE/verified và sealed index đã commit.

@@ -50,3 +50,8 @@ H5 là hồi cứu sau kết quả K, không confirmatory FWER cho toàn lịch 
 Đã mở [MultiDiffusion ICML2023 bản PMLR](https://proceedings.mlr.press/v202/bar-tal23a/bar-tal23a.pdf), §3 pp3–4, equations3–6/Algorithm1: tối ưu least-squares các crop updates từng denoising step; direct crops có nghiệm weighted average. Proposition3.1 đòi đúng marginal noise và zero objective, không unconditional quality guarantee. Phân biệt với waveform crossfade sau decode và policy quyết định số chunks. Không dùng paper ảnh để suy audio gain hoặc mở lại K7b.
 
 L3 bổ sung: [MSR v1](https://arxiv.org/html/2505.21827v1), §4.3–5 đã đọc: per-stem heldout songs, synthetic degradations heuristic và single-stem models; author nhận metric disagreement/phase ambiguity. Đây không phải validation human-listening cho pseudo-stem của SC203. Không dùng kết quả VoiceFixer trong task có stem để nhận là baseline trực tiếp đủ cho mixture restoration.
+
+
+## H2 — đọc nguồn duration trước census (2026-11-19T07:04:38.783495+00:00)
+
+[FMA README](https://github.com/mdeff/fma/blob/607364e7d8263f890d23c838802f29637600611f/README.md), Data/Download, đã mở: metadata tracks.csv thuộc catalog106574 tracks; full track durations khác audio snippets30s của small/medium. Metadata archive có SHA1 tác giả công bố. Áp dụng: H2-G dùng census catalog và sensitivity±1s, không gọi mẫu đại diện mọi nhạc hoặc dùng geometry làm quality gain. src/v25/engine/core.py chunk_starts và exact PR5 helper cho hai clock riêng; không thay nominal stop bằng native coverage sau khi thấy kết quả. Grid chất lượng H2-Q khóa trong prereg trước đọc duration census.

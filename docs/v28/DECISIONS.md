@@ -296,3 +296,10 @@ Chưa có scorer test60 được chuẩn bị/submit. Đối chiếu prereg §5:
 ## 2026-11-19T06:51:39.194748+00:00 — H1 scorer/aggregate, trước mọi outcome chất lượng H1
 
 Khóa docs/v30/H1_IMPLEMENTATION.md:16 shards×4 nguồn, exact decision evaluator từ K1+, source bootstrap10000/seed20261119 và pinned FAD cùng owner. Reuse baseline/K1+ inference, chấm support aligned mới có P5; không đổi hoặc rerun K verdict. H1 p0 inference COMPLETE/verified16, chưa scorer nên không chọn thiết kế theo số chất lượng. P5K1 alias chỉ được kết luận toàn64 sau đủ plan receipts. Runtime hardware cũ thiếu trong result thì không claim speedup cùng hardware. Không numerical fixture mới. Một dispatcher đã reload ở idle boundary, receipt riêng outputs/v30/provenance/dispatcher_reload.json; automation cùng ID giữ nguyên.
+
+
+## 2026-11-19T07:01:04.681321+00:00 — dùng pool đã được duyệt cho scorer localisation mới
+
+Trước mọi score test60: chưa có package core/supplement, Mel r2 còn chạy. Pool onboarding19/11 đã xác minh9 tài khoản READY và quyền input private; docs/KAGGLE_POOL.md ghi authority mở rộng của người dùng. Để90 scorer không bị nối hàng qua5 CPU của một owner, khóa sáu nhóm15 job theo scoring_account_plan.json: core nthkhanh/maitvng; supplement hngnguynqucc/vyonle/doanemily/vanthinhh. Mỗi bundle chạy trên chính owner của15 score outputs; full aggregate trên nthkhanh, mount sáu bundle qua cùng cơ chế private input grants đã được duyệt. Không dataset/embedding transport mới, không waveform qua Mac.
+
+Chỉ đổi orchestration cho package chưa tồn tại; inference/test60/H1 hiện có giữ owner/ref. Native audio vẫn aajayagh; chỉ mount original pinned COMPLETE outputs sau sealed index, không rerun. package_localisation.ensure_inputs được dùng có chủ ý với READY recipients; recheck private/version/source hash trước packaging. Cap5 CPU/account gồmQUEUED, sole dispatcher và commit trước admission giữ nguyên. Worker/evaluator/seed/cohort/calibration/gates/supports không đổi; không parity/fixture mới. Nếu mount không được thì ghi lỗi kỹ thuật, không nhân bản inference hoặc chuyển output qua kênh mới.
