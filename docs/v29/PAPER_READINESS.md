@@ -15,7 +15,7 @@ Framing phù hợp là **audit các chính sách suy luận trong một pipeline
 | Khía cạnh | Bằng chứng hiện có | Điều chưa thể kết luận |
 |---|---|---|
 | Đối chứng upstream | H1 full64: PR5−baseline WIN; PR5+K1+−PR5 structural NULL | Không claim thêm gain khi áp strict stop lên PR5 ở30s; contrast nominal chỉ mô tả common prefix. [H1](../v30/H1_REPORT.md). |
-| Khả năng tổng quát | Các K trong SonicMaster; H3 ba inference mới đủ16, quality aggregate chưa có; AudioSR cũ vẫn park | Chưa có replication quality ở model thứ hai hoặc nhạc dài liên tục tự nhiên. Không coi số model là yêu cầu chính thức cố định của venue. |
+| Khả năng tổng quát | Các K trong SonicMaster; H3 Apollo full16 structural NULL; hai positive aggregate chưa có verdict; AudioSR cũ vẫn park | Chưa có replication quality ở model thứ hai hoặc nhạc dài liên tục tự nhiên. Không coi số model là yêu cầu chính thức cố định của venue. |
 | Dữ liệu xác nhận | Cohort TRAIN khóa trước metric, K1+ đủ 64; các K có selection dùng confirmation 56 | Không là đánh giá official test hay bảo đảm model-unseen. Confirmation 56 còn gồm pilot confirmation 8 đã mở scale. |
 | Ý nghĩa metric | Đủ effect/CI và NI theo contract, giữ các trade-off | Chưa có validation đúng miền cho các gain nhỏ/target ngắn hoặc robotic. Không có human listening; giới hạn này phải giữ trong claim. |
 | Attribution vocal | Native TRAIN thiếu separator; residual ruling giữ ba model, test60 đang chạy | Chưa có full-cohort test localisation verdict hoặc bằng chứng quy lỗi VAE/transformer. Tăng chất lượng mix của V0 không thay gate vocal. |

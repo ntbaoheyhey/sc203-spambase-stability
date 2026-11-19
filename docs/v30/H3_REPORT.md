@@ -1,12 +1,20 @@
 # H3 — generality trên ba implementation đã khóa
 
-Trạng thái ngày19/11/2026: **chưa có verdict quality hoặc verdict H3 tổng**. Cả AudioSR, Resemble và Apollo inference đều đủ 16 nguồn đã COMPLETE/verified; Apollo đã đủ 4/4 score proofs, aggregate RUNNING; AudioSR4/4scores đãverified vàaggregate RUNNING; Resemble4/4scorers verified, aggregateRUNNING. Không đọc subset để chọn model, độ dài hoặc endpoint. [Prereg](prereg/H3.md) và [pins](../../outputs/v30/provenance/h3_source_pins.json) khóa trước outcome.
+Trạng thái ngày19/11/2026: **chưa có verdict quality hoặc verdict H3 tổng**. Cả ba inference và 12/12 score proofs đã verified. Apollo aggregate đủ16 nguồn đã COMPLETE/verified: **NULL_STRUCTURAL_IDENTICAL_PLAN**. AudioSR và Resemble aggregates còn RUNNING; H3 tổng chưa có verdict. Không đọc subset để chọn model, độ dài hoặc endpoint. [Prereg](prereg/H3.md) và [pins](../../outputs/v30/provenance/h3_source_pins.json) khóa trước outcome.
 
 | Model / vai trò | Source commit | Geometry cấu hình | Bằng chứng hiện tại |
 |---|---|---|---|
 | AudioSR basic / positive | `d312fbab9f0e94087d9f2802d03cf184353cc805` | 28s input;15s chunk/2s overlap; starts0/13/26→0/13s | Inference16/16,24metadata hashes verified; 4/4score proofs verified, aggregate RUNNING; chưa paired verdict |
 | Resemble Enhance / positive | `8e978149bfe8abab3eb77d965d579a111afdb0ff` | Cùng geometry; low-level API khác wrapper mặc định | Inference16/16,24metadata hashes verified; 4/4scores verified; aggregateRUNNING; chưa paired quality verdict |
-| Apollo / negative control | `e84bcacc59d5455f05d86a5c97dd4aeb3c14dbb6` | Hai plans đều0/13s | Inference16/16 và4/4scores verified; aggregate RUNNING trên khanhvyk; S_on alias waveform/record S_off |
+| Apollo / negative control | `e84bcacc59d5455f05d86a5c97dd4aeb3c14dbb6` | Hai plans đều0/13s | Full aggregate16 COMPLETE/verified; NULL_STRUCTURAL_IDENTICAL_PLAN; S_on alias waveform/record S_off |
+
+## Đối chứng Apollo đủ16 nguồn — 2026-11-19T18:35:56.705769+00:00
+
+Aggregate `khanhvyk/sc203-v30-h3-apollo-aggregate-r1` có result SHA `943ac9ebddba7dfb499cfc5b52232d70994ebfc7d224c584ef0c345d482f5c32`; proof và toàn bộ5 output hashes đã kiểm, không missing records. [Bảng đầy đủ](results/H3-APOLLO_AGGREGATE.md), [proof](../../outputs/v30/provenance/v30-h3-apollo-aggregate-r1_verified.json), [exact-ref readback](../../outputs/v31/provenance/h3_apollo_full_readback_20261119T183520Z.json). Bootstrap10000/seed20261119 giữ nguyên worker, không tính lại tại Mac.
+
+Worker ghi tail PQ/ViSQOL và mọi scalar contrast head/tail/whole raw/aligned bằng0, CI[0;0]; cohort FAD delta và runtime delta cũng0. Đây là hệ quả của **cùng một waveform và timing record được alias**, không hai lần inference độc lập, không phép thử equivalence hoặc bằng chứng không có nhiễu. Native chunk option đã có cùng starts0/13s cho cả hai plans. Năm whole NI flags trong worker không biến identity thành quality replication; `speedup_confirmed=false` giữ nguyên.
+
+Mean runtime4.192669470562521s/source, CI[3.9553972541328375;4.53723751113436], mô tả một execution có export; hai arm trong bảng là cùng record. Hai worker dùng T4/FP32. Control này chỉ kiểm đúng policy adapter của Apollo ở28s/15s/2s, không chứng minh estimator có type-I error đã hiệu chuẩn hoặc mọi chunk implementation an toàn. Hai positive model và full H3 summary vẫn cần hoàn tất trước claim generality.
 
 Apollo result SHA `bd9717ca8e4fd0df5fab5a8549abaddf3c0f84f0a9c16a9d6f2b4fa308a4797c`, submission commit `7c2c55137d4cabf45d642051f9ca63d717e21071`. [Proof](../../outputs/v30/provenance/v30-h3-apollo-infer-r1_verified.json) kiểm source IDs, pins, plans, native output frames và alias; chưa thay cho đủ ba aggregate. Không tạo noise bootstrap hoặc fake replicate cho structural control.
 

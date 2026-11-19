@@ -1,3 +1,9 @@
+## Hiệu lực 2026-11-19T18:37:07.243650+00:00 — Apollo đã hoàn tất; dependencies còn lại
+
+Localisation core11/30, supplement60/60 và4/6bundles verified; core10RUNNING/9PREPARED, giữ routing và khôngsubset verdict. H1/H7 full reports đã verified. H2-Q24/24score proofs, aggregate RUNNING. H3 Apollo full16 structural NULL đãverified; AudioSR/Resemble aggregates RUNNING, chưa verdict H3 tổng. H4 aggregate RUNNING, chưa mechanism verdict. F8 trống/H6 DRAFT; K không chạy lại. [Snapshot](../../outputs/v31/provenance/progress_20261119T183707Z.json), [Apollo exact-ref/proof](../../outputs/v31/provenance/h3_apollo_full_readback_20261119T183520Z.json).
+
+H3 summary cần đủ ba aggregate proofs; hai core bundles cần đủ15proof/block và localisation final cần90proof/sáu bundles. A không có correction mở; L1–L6 có nguồn/giới hạn đã ghi. Không tạo numerical fixture hoặc đổi model/cohort từ kết quả Apollo.
+
 ## Hiệu lực 2026-11-19T18:33:36.317724+00:00 — localisation đã mở theo v29b; các mục cũ là lịch sử
 
 Localisation core 11/30, supplement 60/60 và 4/6 bundles verified; core 10 RUNNING/9 PREPARED. Hai owner core đều 5/5 CPU; giữ routing 15 proof/bundle và final nthkhanh, không verdict subset. H2-Q đủ 24/24 score proofs, aggregate RUNNING; H3 ba aggregate và H4 aggregate RUNNING. H1/H7 đã có full report; K không chạy lại. Chưa có verdict H2/H3/H4 hoặc test60. [Snapshot](../../outputs/v31/provenance/progress_20261119T183336Z.json), [15 exact refs](../../outputs/v31/provenance/wake_reconcile_20261119T183206Z.json), [GitHub/PR4](../../outputs/v31/provenance/pr4_readback_20261119T183336Z.json).
