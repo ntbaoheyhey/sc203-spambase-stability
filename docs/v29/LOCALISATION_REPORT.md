@@ -13,7 +13,7 @@ HTDemucs, SCNet và Mel r2 đều COMPLETE/verified, mỗi model đủ60 nguồn
 [Hợp đồng scorer/aggregate](LOCALISATION_IMPLEMENTATION.md) khóa trước outcomes. 30 core×2 nguồn và60 supplement×1 nguồn chuẩn bị theo [mapping sáu owner](../../outputs/v29/provenance/scoring_account_plan.json), batch6 commit trước admission. Các job đầu đã được dispatcher duy nhất submit; giữ inference owneraajayagh và private input grants đã duyệt. Sáu bundle cùng owner với scorers, aggregate nthkhanh chỉ khi đủ90 proof. Chưa có aggregate A/B/F đủ cohort hoặc test verdict; không chọn/tune từ score từng phần.
 
 
-Tiến độ hiện hành 2026-11-19T16:49:36.054755+00:00: core11/30 và supplement60/60 verified; bốn supplement bundles COMPLETE/verified, hai core bundles chưa đủ dependency. Core10RUNNING/9PREPARED theo mapping, không đổi routing hoặc verdict từ subset. [Snapshot](../../outputs/v31/provenance/progress_20261119T165450Z.json).
+Tiến độ hiện hành 2026-11-19T16:54:50.622972+00:00: core11/30 và supplement60/60 verified; bốn supplement bundles COMPLETE/verified, hai core bundles chưa đủ dependency. Core10RUNNING/9PREPARED theo mapping, không đổi routing hoặc verdict từ subset. [Snapshot](../../outputs/v31/provenance/progress_20261119T165450Z.json).
 
 Các mốc dưới đây là lịch sử.
 

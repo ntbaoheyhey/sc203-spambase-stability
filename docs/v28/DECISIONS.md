@@ -354,3 +354,8 @@ PID86325 còn sống nhưng child89226 collect H1-p15 treo hơn5giờ, không ou
 ## 2026-11-19T16:51:54.760253+00:00 — H4 quota remedy trước outcome
 
 H4 r1 CANCEL_ACKNOWLEDGED, không worker result; available0.0026095h dẫn session timeout9s. Giữ exactref/log; remedy vận hành1 trên hoangan269 READY, quota3.60368h đã đọc. Scientific prereg/cohort/worker/metrics/gates không đổi; chỉ owner/ref/bindings, không fixture. [Quyết định và nguồn](../v30/H4_QUOTA_REMEDY.md). Localisation routing và ưu tiên1 giữ nguyên.
+
+
+## 2026-11-19T16:59:17.934351+00:00 — chuẩn bị report localisation đủ cohort
+
+Chỉ bổ sung serialization các summaries đã tính và renderer; canonical tables/hash giữ nguyên. Fixed1000row parts cho collector5MB; không thay rows/statistics/draws/gates hoặc mở aggregate trước90proof+sáu bundle. Renderer từ chối nếu thiếu proof/pin; không thực thi numerical trên Mac.

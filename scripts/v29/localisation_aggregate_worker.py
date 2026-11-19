@@ -198,6 +198,15 @@ def main(spec):
         else: reason = 'NO_DOMINANT_STAGE'
     out = Path('v29-localisation-aggregate'); out.mkdir(exist_ok=False)
     write_json(out/'tables.json', tables); write_json(out/'missing.json', missing_records)
+    # Copy already-computed rows into bounded metadata files for the collector.
+    # The canonical table, statistics, source draws and verdict remain unchanged.
+    table_partitions = []
+    for start in range(0, len(tables), 1000):
+        path = out / f'tables-part-{start // 1000:03d}.json'
+        write_json(path, tables[start:start + 1000])
+        assert path.stat().st_size < 5_000_000
+        table_partitions.append(dict(path=path.name, start=start,
+            rows=len(tables[start:start + 1000]), sha256=sha(path)))
     write_json(out/'leakage.json', dict(rows=list(leakage_rows.values()), tables=leakage_tables))
     write_json(out/'draws.json', dict(seed=20261118, draws=10000, stratified=True, classes=draw_receipt,
         source_order=ids, secondary_missingness='Same full-cohort draws; finite values only, counts reported; never used to admit a primary verdict'))
@@ -208,7 +217,9 @@ def main(spec):
         selection_sha256=spec['selection_sha256'], prereg_sha256=spec['prereg_sha256'],
         evaluator_binding=spec['evaluator_binding'], residual_mode=True,
         native_resum_status='NOT_APPLICABLE_IDENTITY', test_outside_subset_accessed=False,
-        files=[dict(path=p.name, sha256=sha(p)) for p in [out/'tables.json', out/'missing.json', out/'draws.json', out/'leakage.json']],
+        table_partitions=table_partitions,
+        files=[dict(path=p.name, sha256=sha(p)) for p in [out/'tables.json', out/'missing.json', out/'draws.json', out/'leakage.json',
+            *[out/p['path'] for p in table_partitions]]],
         model_calls=0, metric_calls=0, bootstrap_calls=1, wall_s=time.perf_counter()-started,
         limitations=['No true stems', 'Automatic HTDemucs-derived labels', 'Pseudo-reference and shared separator bias',
             'Operational path dominance, not causal attribution', 'Pointwise intervals, not family-wise coverage']))
