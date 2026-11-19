@@ -99,3 +99,14 @@ Câu hỏi: reviewer có chấp nhận đóng góp kiểm toán thực nghiệm,
 Suy luận áp dụng của Codex: bài A phải trả lời một câu hỏi khoa học tái sử dụng được về stopping policy, có miền áp dụng và đối chứng, thay vì lấy quy mô hạ tầng làm đóng góp. Phân biệt rõ ba tầng: hash/metadata đúng; metric tái lập trong tolerance; và claim khoa học qua gate. Một source-bootstrap CI trong setup ghim không đo biến động giữa checkpoint, seed sinh hoặc quần thể nhạc khác. Bảng results phải giữ NULL/KILL/missingness, compute scope và các kết quả giới hạn khái quát hóa. H1–H4 đã có thiết kế phù hợp để kiểm những điểm này, nhưng chưa được gọi là đã trả lời khi aggregate chưa đủ.
 
 Chưa biết: public review cụ thể của Implementation Matters/Clean-FID vẫn chưa đọc được; không nhập lời reviewer từ hai bài đó. Không C2 cho AGR47, không đổi cohort/gate hoặc phát sinh thí nghiệm để khớp một review lịch sử.
+
+
+## L3 bổ sung — baseline MSR và resource thực mở, 19/11/2026 17:39 UTC
+
+Câu hỏi: baseline nào có đủ mô tả để đối chiếu B, và đã có bằng chứng tái lập đến đâu? Đọc thêm [MSR v1 §4–5](https://arxiv.org/html/2505.21827v1#S4): U-Former được train85.000steps, tác giả báo khoảng24h trên mộtH20 với clip10s. Đây không là budget Oobleck/T4. Table1/§4.4 cho thấy kết quả waveform và mel khác nhau; VoiceFixer kém trong chính vocal task của paper. Không suy mọi speech model thất bại trên music hoặc lấy số này làm baseline SC203.
+
+Đọc [README CUPAudioGroup tại commit3f397ce](https://github.com/xinghour/Music-source-restoration-CUPAudioGroup/blob/3f397ce126647abf25e55dc9f02b3c4fc9ddfe05/README.md) và hai launcher: tách source rồi BSRNN, môi trường riêng; launcher percussion đi MDX23C. Có bất nhất đường dẫn giữa README/scripts và giữa hai bước; chưa execute nên không gọi là lỗi runtime đã đo. Tree đầy đủ không có file tên licence; không nhận MIT toàn repository từ code upstream.
+
+Hai model cards [UFormers](https://huggingface.co/yongyizang/MSR_UFormers/blob/ae66d47313592d1c1e1d1ff8c977dcae5a037e6a/README.md) và [MSRChallengeBaseline](https://huggingface.co/yongyizang/MSRChallengeBaseline/blob/e3d2e56b96ff861468492a0eac1b7694edb83a9d/README.md) đều khai báo Apache2.0; card baseline chỉ có metadata, các URL LICENSE tại pin trả404. Repo underscore trong paper cũng404. Đây là readback resource cụ thể, không xác nhận licence mọi checkpoint separator hoặc khả năng chạy T4. [Receipt HTTP/hash/revisions và phạm vi](../../outputs/v31/provenance/msr_resources_readback.json).
+
+Áp dụng: giữ ensemble→targeted restoration là prior art gần, phân biệt U-Former paper gốc với BSRNN challenge; B cần comparator phù hợp target có true stems thay vì coi pseudo-stem metric tương đương. Chưa chọn B, chưa lấy weights/audio hoặc chạy baseline; design vẫn sau verdict test60. Chưa biết chi phí adaptation Oobleck, compatibility và hash của từng checkpoint sẽ dùng.
