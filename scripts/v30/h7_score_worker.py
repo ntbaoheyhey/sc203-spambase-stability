@@ -41,8 +41,10 @@ def main(spec):
             stdout=log,stderr=subprocess.STDOUT,check=True,timeout=120)
     sys.path.insert(0,str(target))
     import pyohrli
-    metric=pyohrli.Pyohrli();metric.full_scale_sine_db=78.3
-    metric.nsim_step_window=8;metric.nsim_channel_window=5
+    assert environment['settings']==dict(sample_rate=48000,full_scale_sine_db=78.3,nsim_step_window=8,nsim_channel_window=5)
+    # Constructor defaults are pinned and verified by the environment receipt.
+    # Upstream Python property setters are not implemented in this C++ binding.
+    metric=pyohrli.Pyohrli()
     assert metric.sample_rate==48000
     started=time.perf_counter();rows=[];missing=[];calls=0
     assert [r['source_id'] for r in spec['entries']]==spec['source_ids'] and len(spec['source_ids'])==16

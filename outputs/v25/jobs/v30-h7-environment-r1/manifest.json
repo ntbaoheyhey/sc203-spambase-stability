@@ -43,13 +43,29 @@
     "h7_environment_worker.py": "7d3d6dcdac9d0539bd9f2ba6720bfb479dab3c82c6a5c402570aeb0fffe44bb5"
   },
   "script_sha256": "fa4411a80b428c2e5b664b595e464ef9e6f547fb3a3a3c2dc94fe5bbb3ba1b13",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v30-h7-environment-r1/collected/h7-environment/build.log",
+      "bytes": 753,
+      "sha256": "bdd016fdf67f4aa954353511b5d76478bc7f9ddbb105a1c8c027f1c9a13c80bb"
+    },
+    {
+      "path": "outputs/v25/jobs/v30-h7-environment-r1/collected/h7-environment/install.log",
+      "bytes": 212,
+      "sha256": "86ec7005514e92529d47df933244a5088a25a96714f442f36b8b14cbe7611e2b"
+    },
+    {
+      "path": "outputs/v25/jobs/v30-h7-environment-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-19T09:31:23.274150+00:00",
+  "end_utc": "2026-11-19T09:35:04.952367+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
   "timeout_s": 43200,
   "attempt": 1,
   "created_utc": "2026-11-19T09:30:10.348789+00:00",
@@ -76,5 +92,40 @@
       "private": true,
       "version": 1
     }
-  ]
+  ],
+  "submission_commit": "b703ba4bc377b803f6dc1ff572956b5fd46807db",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T09:31:21.211694+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T09:31:23.274113+00:00",
+    "kernel_ref": "hoangan269/sc203-v30-h7-environment-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 3,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145958877,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T09:35:03.171475+00:00",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-v30-h7-environment-r1",
+    "bytes": 2259,
+    "sha256": "05e6d6d7628ec5a54a72e9696ae8c6dc247753674e73b15809bfb593c316d26c",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

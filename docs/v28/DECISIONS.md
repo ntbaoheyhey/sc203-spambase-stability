@@ -327,3 +327,8 @@ H2-Q inference16×sáu length đã verified; khóa scoring/aggregate theo H2_IMP
 ## 2026-11-19T09:29:58.348733+00:00 — H7 secondary và build pin trước outcome
 
 Chọn một metric Zimtohrli cho TRAIN64 outputs C/S_off/S_on/P5 đã có, không test60 hoặc inference mới. Native Python/C++ setting78.3dB được khóa dù docstring80; internal DTW/energy matching và RMS stereo ghi rõ, source/Highway/archive pins đã kiểm metadata. Prereg H7 khóa trước metric; environment job chỉ compile/import metadata, không fixture waveform/numerical. Dùng CPU hoangan269 còn trống, không đổi routing localisation/H1/H2 hoặc hủy job. Dispatcher chỉ thêm exact whitelist H7; package phải commit trước admission.
+
+
+## 2026-11-19T09:37:35.645864+00:00 — H7 environment remedy1
+
+R1 build thành công nhưng Python wrapper getter không được C++ binding cung cấp. Không có audio/model/metric. R2 kiểm defaults từ exact pinned header/constructor và dùng API sample_rate thật; bỏ gọi getter/setter lỗi, giữ metric78.3/8/5/source/Highway/prereg. Không fixture hay scientific change; giữ ERROR và commit trước admission. Xem docs/v30/H7_ENVIRONMENT_REMEDY.md và failure receipt.

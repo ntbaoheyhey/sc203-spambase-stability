@@ -64,11 +64,16 @@ def main(spec):
     sys.path.insert(0, str(target))
     import pyohrli
     metric = pyohrli.Pyohrli()
-    settings = dict(sample_rate=metric.sample_rate, full_scale_sine_db=metric.full_scale_sine_db,
-                    nsim_step_window=metric.nsim_step_window, nsim_channel_window=metric.nsim_channel_window)
-    assert settings['sample_rate'] == 48000
-    assert abs(settings['full_scale_sine_db'] - 78.3) < 1e-4
-    assert settings['nsim_step_window'] == 8 and settings['nsim_channel_window'] == 5
+    # The pinned Python properties refer to getters absent from this C++ binding.
+    # Its constructor uses the exact pinned defaults; do not patch metric code.
+    header = (source/'cpp/zimt/zimtohrli.h').read_text()
+    binding = (source/'cpp/zimt/pyohrli.cc').read_text()
+    for declaration in ['float full_scale_sine_db = 78.3;',
+                        'size_t nsim_step_window = 8;', 'size_t nsim_channel_window = 5;']:
+        assert declaration in header
+    assert 'new zimtohrli::Zimtohrli{}' in binding
+    assert metric.sample_rate == 48000
+    settings = dict(sample_rate=48000,full_scale_sine_db=78.3,nsim_step_window=8,nsim_channel_window=5)
     result = dict(status='COMPLETE_H7_ENVIRONMENT', study='H7', utc=datetime.now(timezone.utc).isoformat(),
         source_ids=[], n_sources=0, source_hashes=spec['source_hashes'], prereg_sha256=spec['prereg_sha256'],
         source_pin_sha256=spec['source_pin_sha256'], source_commit=pins['commit'], downloads=downloads,
@@ -76,7 +81,8 @@ def main(spec):
         build_packages={name:md.version(name) for name in ['pip','setuptools','wheel']},
         compiler=subprocess.check_output(['c++','--version'],text=True).splitlines()[0],
         wheel=dict(path=str(built[0].relative_to(out)),sha256=sha(built[0]),bytes=built[0].stat().st_size),
-        settings=settings, audio_accessed=False, model_calls=0, metric_calls=0, bootstrap_calls=0,
+        settings=settings, settings_evidence='Pinned C++ default constructor; Python getters unavailable',
+        audio_accessed=False, model_calls=0, metric_calls=0, bootstrap_calls=0,
         test_accessed=False, wall_s=time.perf_counter()-started)
     (out/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     print(json.dumps(dict(status=result['status'],wheel=result['wheel'])),flush=True)

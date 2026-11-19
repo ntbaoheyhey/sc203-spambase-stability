@@ -11,6 +11,7 @@ def allowed(manifest):
         cohort = Path('outputs/v26/cohorts/k1plus_train64.json')
         ids = json.loads(cohort.read_text())['source_ids']
         parts = {'hoangan269/sc203-v30-h7-environment-r1': ('environment', []),
+                 'hoangan269/sc203-v30-h7-environment-r2': ('environment', []),
                  'hoangan269/sc203-v30-h7-aggregate-r1': ('aggregate', ids)}
         parts.update({f'hoangan269/sc203-v30-h7-score-p{p}-r1':('scoring',ids[16*p:16*(p+1)]) for p in range(4)})
         expected = parts.get(manifest.get('kernel_ref'))

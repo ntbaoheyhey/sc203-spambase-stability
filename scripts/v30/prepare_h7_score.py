@@ -12,8 +12,8 @@ from account_pool import ensure_inputs
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--part',type=int,choices=range(4),required=True);args=p.parse_args()
-    ep,em,environment=verified('v30-h7-environment-r1','h7-environment/result.json')
-    proof=Path('outputs/v30/provenance/v30-h7-environment-r1_verified.json')
+    ep,em,environment=verified('v30-h7-environment-r2','h7-environment/result.json')
+    proof=Path('outputs/v30/provenance/v30-h7-environment-r2_verified.json')
     assert json.loads(proof.read_text())['result_sha256']==sha(ep)
     assert environment['status']=='COMPLETE_H7_ENVIRONMENT'
     entries=[];inputs=[ep,proof];kernels={em['kernel_ref']}
