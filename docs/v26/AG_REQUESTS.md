@@ -354,3 +354,7 @@ D5-C1 CLOSED 19/11/2026: SHA1b3c12625b6e, mẫu5/3/12 kiểm trực tiếp, cậ
 ## D11-C1 — correction duy nhất1/1
 
 Sau AGR48, sửa D11 thành `D11_GENERALITY_CANDIDATES_FACTS_CORRECTED.md`; đọc docs/v30/D11_REVIEW.md, giữ mẫu4/9/3. Cả raw source và commit URL của ba SHA đã ghi đều404. Cần repo/commit/file/section thực mở, exact command và weight URL/licence riêng; không đủ thì UNKNOWN. Bỏ các số VRAM/checkpoint size, “tất cả10model chạy T4”, và defect labels không có evidence tương ứng. Tách input coverage/valid output/chunk padding; không chọn lại H3 hoặc tuyên bố quality. Chỉ ghi folderA; không code/compute/listening/repo/gate. Không C2, không làm lại D5-C1 hoặc các correction đã đóng.
+
+## AGR48-C1 — correction duy nhất1/1, 19/11/2026 UTC
+
+Sau D11-C1, sửa thành `AGR48_TAIL_PADDING_CARRY_MECHANISMS_CORRECTED.md`; đọc `docs/v30/AGR48_REVIEW.md`, giữ mẫu1/6/4. Source index thực pin `ab32b2d`, không phải revisions đã ghi; cần exact URL/revision/file:line thực mở. Claim6 là báo cáo lịch sử64clips/10sources, không K1+64; giữ các hạn chế TRAIN, metric, lag và46ms. Claim4 phân biệt upstream không trim với engine SC203 `fit_length` và decoded clock/common support. Chuyển distribution shift/phase drift/audible harm thành giả thuyết chưa đo; không claim mechanism causal. Các nguồn chưa mở hoặc chưa đủ thì UNKNOWN. Chỉ ghi folderA, không code/compute/listening, không sửa repo hoặc H4 đã khóa. Không C2.
