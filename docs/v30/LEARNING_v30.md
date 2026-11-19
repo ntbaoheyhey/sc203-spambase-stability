@@ -32,3 +32,12 @@ Mới kiểm phạm vi challenge ở L3; chưa chọn H7. Cần đọc validatio
 
 ## L6 — Holm/Hochberg với paired bootstrap
 Chưa hoàn tất. Không lấy CI95 endpoints làm p-value. H5 chỉ phụ lục hồi cứu trên receipt K, giữ verdict prereg và giới hạn selection/pointwise; khóa family/định nghĩa p-value trước adjusted analysis.
+
+
+## L2 bổ sung 2026-11-19T06:36:22.176180+00:00 — PR5 native coverage và MultiDiffusion gốc
+
+Đã đọc exact PR5 helper/infer_single/inference_fullsong qua GitHub API và lưu full SHA tại `outputs/v30/provenance/upstream_pr5/readback.json`. PR vẫn open, headcdf43061f2474e54ec91bd0b4903eb3e5d15a229. Helper chia theo start<total; strict coverage stop trên30s vẫn cần hai chunks vì native chunk thiếu2040 so input. Đây là suy luận integer geometry của Codex, không quality measurement. H1 khóa alias P5K1=P5 ở miền này và không cắt input để tạo gain; H2 sẽ cần length grid độc lập. Câu hỏi còn mở: PR5 clock/carry geometry thay score trong common support bao nhiêu?
+
+Đã mở [MultiDiffusion ICML2023 bản PMLR](https://proceedings.mlr.press/v202/bar-tal23a/bar-tal23a.pdf), §3 pp3–4, equations3–6/Algorithm1: tối ưu least-squares các crop updates từng denoising step; direct crops có nghiệm weighted average. Proposition3.1 đòi đúng marginal noise và zero objective, không unconditional quality guarantee. Phân biệt với waveform crossfade sau decode và policy quyết định số chunks. Không dùng paper ảnh để suy audio gain hoặc mở lại K7b.
+
+L3 bổ sung: [MSR v1](https://arxiv.org/html/2505.21827v1), §4.3–5 đã đọc: per-stem heldout songs, synthetic degradations heuristic và single-stem models; author nhận metric disagreement/phase ambiguity. Đây không phải validation human-listening cho pseudo-stem của SC203. Không dùng kết quả VoiceFixer trong task có stem để nhận là baseline trực tiếp đủ cho mixture restoration.

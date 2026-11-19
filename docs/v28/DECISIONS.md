@@ -286,3 +286,8 @@ Xem docs/v29/MEL_TEST_METADATA_REMEDY.md: tuple/list sau JSON là khác biệt b
 ## 2026-11-19T06:29:10.322508+00:00 — khóa triển khai scorer v29 trước outcome
 
 Chưa có scorer test60 được chuẩn bị/submit. Đối chiếu prereg §5: bỏ điều kiện CI aligned>0 do draft aggregator thêm ngoài văn bản; “cùng hướng” là mean aligned cùng dấu/vượt F, còn CI raw, concordance và veto giữ nguyên. Khóa thứ tự source draws, cách báo secondary missingness, leakage và routing30 core/60 supplement/sáu bundles cùng owner tại docs/v29/LOCALISATION_IMPLEMENTATION.md. Không fixture mới hoặc sửa threshold khoa học. Mel r2 chỉ canonicalize tuple/list cho settings comparison; r1 ERROR giữ evidence.
+
+
+## 2026-11-19T06:36:22.176180+00:00 — H1 native-clock policy, trước outcome mới
+
+Đọc exact PR5cdf43061…: input TRAIN64 dài1323000, nativechunk1320960. Strict coverage early-stop và PR5 đều starts[0,880640], nên hai arm mới là identical plan. Khóa docs/v30/prereg/H1.md: bốn nhãn, reuse S_off/S_on và deduplicate P5K1 qua execution P5; không chạy inference trùng hoặc đổi thành nominal/trim để tạo gain. Đây là giới hạn miền H1, không kết luận chất lượng từ code. H1 vẫn đo PR5−baseline, H2 kiểm các độ dài khác. Không đổi K verdict, F8 hoặc ưu tiên localisation.
