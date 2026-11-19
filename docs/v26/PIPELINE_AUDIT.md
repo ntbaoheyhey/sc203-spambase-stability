@@ -1,3 +1,9 @@
+## 2026-11-19T17:35:14.129586+00:00 — đối soát 34 refs, Apollo full16 aggregate đang chạy
+
+Localisation core 11/30, supplement 60/60 và 4/6 bundles verified; core còn 10 RUNNING và 9 PREPARED, giữ routing và không verdict subset. H1 đủ 16/16 score proofs, aggregate RUNNING. H2-Q 17/24 score proofs; states={"COMPLETE": 17, "RUNNING": 3, "SUBMITTED": 1, "PREPARED": 3}. H7 đủ 4/4 proofs, aggregate sau H1. H3 Apollo đủ 4/4 score proofs; aggregate đã commit b8118bb44c và RUNNING trên khanhvyk. AudioSR/Resemble mỗi model bốn scorers RUNNING; chưa có paired quality verdict. H4 bốn scorers RUNNING sau inference r2 verified16nguồn/48calls. H5 COMPLETE; H6 DRAFT/F8 trống, K không chạy lại.
+
+Audit mới kiểm28RUNNING/6COMPLETE đãverified, không duplicate, trong cap5CPU/2GPU mỗi owner; không activeGPU. Giữ dispatcher7600/caffeinate7602, automation cũ15phút. STOP vắng, disk≥50GB,5legacyhash nguyên. Head GitHub e3ad59048a đúng local; PR4 OPEN/draft/base/body đã đọc lại. [Snapshot](../../outputs/v31/provenance/progress_20261119T173550Z.json), [audit 34 exact refs](../../outputs/v31/provenance/wake_reconcile_20261119T173319Z.json), [GitHub/PR4 readback](../../outputs/v31/provenance/pr4_body_readback_1734.json).
+
 ## 2026-11-19T17:22:44.098285+00:00 — H3 đủ ba inference; H2 14/24 và Apollo p1 đã kiểm
 
 Localisation core 11/30, supplement 60/60 và 4/6 bundles verified; core còn 10 RUNNING và 9 PREPARED, giữ routing. H1 đủ 16/16 score proofs, aggregate đang chạy; H2-Q 14/24 score proofs, chưa quality verdict. H7 đủ 4/4 score proofs, aggregate sau H1. H3 cả AudioSR, Resemble và Apollo đều inference 16/16 verified, mỗi job kiểm 24 hashes; đủ 12 scorer đã submit, Apollo p1 vừa verified 39 output hashes. H4 r2 đủ 16 nguồn/48 final-chunk calls/21 hashes verified; bốn CPU scorer trên hoangan269 đang chạy. R1 quota-cancel/timeout 9s giữ evidence. D11-C1/AGR48-C1 đóng 1/1 có exclusions. H5 COMPLETE; H6 DRAFT/F8 trống, K không chạy lại.
