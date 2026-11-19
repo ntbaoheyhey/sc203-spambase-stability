@@ -2,11 +2,11 @@
 
 Codex là bên chạy Kaggle, sửa repo và git. Antigravity chỉ đọc repo/PDF/web; chỉ ghi `~/Documents/ChatGPT/sc203-ag-v26/`. Không chạy Kaggle, không sửa repo, không dùng git để ghi. Cập nhật OUTBOX_AG.md ở thư mục đó với tên output, nguồn đã thực sự mở, phần chưa kiểm. Các kết luận chỉ được Codex dùng sau import SHA và tự kiểm ≥3 claims/file. Root nghiên cứu: `/Users/bao/Documents/ChatGPT/sc203/.worktrees/research-v5-panel`.
 
-## Hàng việc đang mở — sau đóng AGR46-C1
+## Hàng việc hiện hành — 2026-11-19T19:04:35.940586+00:00
 
-**Chỉ còn AGR43-C1 (P1), request hiện có bên dưới.** Chưa có file `AGR43_K7_OWNER_AGGREGATE_AUDIT_CORRECTED.md` ở OUTBOX hoặc hai thư mục A đã kiểm; trạng thái “AGR-14–46 delivered, corrected” trong STATE_AG không thay một delivery cụ thể. Giữ nguyên ID, filename và giới hạn một vòng sửa, không tạo request mới. Đọc [AGR43 review](../v29/AGR43_REVIEW.md) và mục AGR43-C1; ghim snapshot/source SHA thực đọc, không dùng SHA lịch sử cho file hiện hành.
+Không còn correction đang mở. AGR43-C1/AGR47-C1, D4/D5/D6/D7/D8/D9/D10-C1 và D11-C1/AGR48-C1 đã nhập nguyên bytes/SHA, kiểm ba claim mỗi file và CLOSED 1/1 với exclusions theo các review v30. AGR45-C1/AGR46-C1 cũng đã đóng; không C2 hoặc giao lại file. OUTBOX_AG hiện không có delivery mới. Các mục request và thứ tự ở dưới là lịch sử, không hàng việc mở.
 
-AGR45-C1 và **AGR46-C1 đã nhập, kiểm và CLOSED 1/1**, không C2 và không làm lại request gốc. [Review AGR46-C1](../v29/AGR46_C1_REVIEW.md) chỉ nhận phạm vi hẹp của claims tự kiểm; các phát biểu chung thiếu nguồn bị loại. Codex xử lý compute/git và kiểm chính xác; A chỉ ghi thư mục A.
+Xem [D11-C1](../v30/D11_C1_REVIEW.md), [AGR48-C1](../v30/AGR48_C1_REVIEW.md) và [AGR43-C1](../v30/AGR43_C1_REVIEW.md). Codex tiếp tục localisation/H; chỉ giao thêm A khi có câu hỏi nguồn cụ thể còn thiếu.
 
 ## AGR-01 — P1: audit SonicMaster
 Câu hỏi: mọi mismatch train/inference và lỗi kiểu SkipChunk ở bản ghim ab32b2d và upstream HEAD hiện hành là gì? Đọc toàn bộ repo chính thức (inference, training, loader, configs, README), GitHub issues; mở đầu bằng `docs/v25/PIPELINE_MAP.md`, `src/v25/engine/core.py`, `outputs/v25/provenance/upstream/`, `docs/v26/REQUEST_v26.md` §5. Ghim SHA HEAD/thời điểm; mỗi claim có file:line, đoạn code ngắn, cơ chế, confidence, cheap paired test; phân biệt fact/hypothesis và vấn đề đã biết. Output: `AUDIT_SONICMASTER.md`.

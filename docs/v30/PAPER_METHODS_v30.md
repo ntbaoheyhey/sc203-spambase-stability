@@ -1,6 +1,6 @@
 # Phương pháp bài A — miền áp dụng của chính sách dừng
 
-Bản thảo ngày20/11/2026 giờ Việt Nam; H1 và H7 đã có full-cohort kết quả, Apollo đã có full16 structural NULL; H2-Q/hai positive H3/H4 còn aggregate. Các biểu thức dưới đây là phân tích source và hình học, không là thí nghiệm mới hoặc thay đổi prereg. [Kế hoạch bằng chứng](PAPER_PLAN_v30.md) giữ trạng thái NOT_READY_FOR_TARGET_SUBMISSION. Bài B chỉ được thiết kế sau verdict localisation test60.
+Bản thảo ngày20/11/2026 giờ Việt Nam; H1 và H7 đã có full-cohort kết quả, Apollo đã có full16 structural NULL, AudioSR full16 NULL raw/aligned; H2-Q/Resemble/H4 còn aggregate và H3 summary chưa đủ dependencies. Các biểu thức dưới đây là phân tích source và hình học, không là thí nghiệm mới hoặc thay đổi prereg. [Kế hoạch bằng chứng](PAPER_PLAN_v30.md) giữ trạng thái NOT_READY_FOR_TARGET_SUBMISSION. Bài B chỉ được thiết kế sau verdict localisation test60.
 
 ## 1. Input coverage và valid output là hai điều kiện riêng
 
@@ -28,7 +28,7 @@ H1 đối chiếu PR5 nhằm tách credit clock fix upstream khỏi bằng chứ
 
 H3 chọn AudioSR/Resemble và Apollo trước outcome, cùng16 TRAIN sources/prefix28s và chunk15s/overlap2s. Hai positive plans0/13/26s so0/13s; Apollo vốn có0/13s và ghi structural alias. Không chạy hai output giống nhau rồi giả chúng là replication độc lập. Apollo aggregate đã verified ghi chênh0/CI[0;0] do alias; control này không hiệu chuẩn false-positive rate của metric hoặc bootstrap. [Kết quả và phạm vi](H3_REPORT.md). Giữ native preprocessing/stitch; mono conversion và resampling đã pin theo model. Vì representation khác nhau, chỉ đọc paired deltas trong mỗi model.
 
-Resemble dùng low-level context khác defaults wrapper và speech enhancer được thử trên music; Apollo chỉ là option chunk của source đã pin. AudioSR study cũ vượt gate reserved14GiB vẫn giữ nguyên; H3 là nghiên cứu mới dùng actual-device feasibility trước quality. Ba source commits/weights/runtime pins và giới hạn đều ở [H3 prereg](prereg/H3.md). Hai model cùng thắng có thể đáp ứng rule H3 đã khóa, không chứng minh một luật phổ quát.
+Resemble dùng low-level context khác defaults wrapper và speech enhancer được thử trên music; Apollo chỉ là option chunk của source đã pin. AudioSR study cũ vượt gate reserved14GiB vẫn giữ nguyên; H3 là nghiên cứu mới dùng actual-device feasibility trước quality. Ba source commits/weights/runtime pins và giới hạn đều ở [H3 prereg](prereg/H3.md). AudioSR full16 đã NULL raw/aligned dù runtime giảm; kết quả này không hỗ trợ quality benefit ở mọi implementation. Verdict tổng chỉ đọc khi Resemble và summary đủ; giữ nguyên rule H3 đã khóa.
 
 ## 4. Cơ chế và phép đo
 
