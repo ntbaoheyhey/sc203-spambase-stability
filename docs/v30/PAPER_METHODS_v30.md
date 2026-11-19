@@ -43,3 +43,16 @@ Localisation v29 là nghiên cứu riêng: test60 khóa để định vị opera
 Source-bootstrap mô tả biến động giữa các nguồn trong cohort tái dùng, có điều kiện trên checkpoint, seed và settings ghim. Nó không phải phân phối qua lần train, seed sinh hoặc hardware. Replication của policy giữa hai model H3 là hai phép đo trong cấu hình cụ thể; không biến n=16 thành mẫu đại diện mọi implementation.
 
 H3 counterbalance arm order theo cohort index, đồng thời chia worker theo chính parity đó: worker0 S_off→S_on, worker1 S_on→S_off. Mỗi source pair ở cùng GPU nhưng order gắn với worker; không nhận dạng riêng order effect. Timing giữ export/setup scope đã prereg, không hậu kiểm để trừ chi phí hoặc sửa CI. Apollo chỉ một execution với alias; structural NULL không là hai timing replicates. [Evidence metadata](../../outputs/v31/provenance/h3_runtime_design_readback.json).
+
+## 6. Bản đồ uncertainty của từng nghiên cứu
+
+| Nghiên cứu | Đơn vị và phạm vi bất định | Điều giữ ngoài claim |
+|---|---|---|
+| H1 | Source-bootstrap64, CI pointwise; incremental alias là identity đại số | Không FWER chung, không equivalence từ alias |
+| H2-Q | Source-bootstrap16, cùng draws cho sáu lengths; gate grid riêng | Không coi sáu prefixes là sáu cohort độc lập hoặc prevalence quality |
+| H3 | Source-bootstrap16/model, cùng nguồn và recipe đã khóa | Không prevalence ecosystem hoặc sampling qua checkpoints/seeds |
+| H4 | Sáu raw endpoints P/C/I×PQ/ViSQOL; percentile adjusted0.05/12 và1−0.05/12, thêm aligned agreement | Bootstrap không có finite-sample exact FWER; không chọn cell |
+| H5 | Bonferroni2 trong mỗi target claim, Holm trên sáu claims | Calibration p xấp xỉ; whole NI/FAD và selection history chưa được bảo đảm cùng |
+| H7 | Source-bootstrap64, sáu secondary contrasts/vùng;12 sign comparisons với hai metrics H1 | Không12 replication hoặc perceptual validation |
+
+Bảng đọc theo các prereg đã commit, không tạo phép kiểm mới. [H5](H5_REPORT.md), [H7](H7_REPORT.md), [nguồn và suy luận L6](LEARNING_v30.md).

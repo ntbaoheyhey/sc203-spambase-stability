@@ -30,3 +30,5 @@ H2-Q inference đã COMPLETE/verified trên đúng16 nguồn TRAIN, grid10/20/20
 Tiến độ 2026-11-19T17:22:44.098285+00:00: 14/24 score proofs đã verified, bốn scorer RUNNING và sáu PREPARED theo snapshot. Giữ đủ sáu độ dài ×16 nguồn trước aggregate, không đọc subset để đổi grid/gate. [Snapshot trước proof Apollo p1](../../outputs/v31/provenance/progress_20261119T172124Z.json), [proof Apollo p1](../../outputs/v30/provenance/v30-h3-apollo-score-p1-r1_verified.json), [audit exact refs](../../outputs/v31/provenance/wake_reconcile_20261119T171914Z.json).
 
 Tiến độ 2026-11-19T17:52:52.491009+00:00:20/24score proofs verified; {"COMPLETE": 20, "RUNNING": 4}. Full16/sáu độ dài giữ nguyên; chưa quality verdict. [Snapshot](../../outputs/v31/provenance/progress_20261119T175252Z.json), [audit25exactrefs](../../outputs/v31/provenance/wake_reconcile_20261119T175017Z.json).
+
+Tiến độ2026-11-19T18:10:11.038198+00:00:21/24 score proofs đã verified; ba scorer l30-p1/p2/p3 còn chạy, chưa aggregate. Cần đủ24proof trước khi đóng gói full16×sáu lengths, không chấm subset hoặc sửa grid. [Snapshot](../../outputs/v31/provenance/progress_20261119T180707Z.json).

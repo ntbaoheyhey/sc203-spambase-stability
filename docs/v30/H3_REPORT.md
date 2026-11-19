@@ -1,11 +1,11 @@
 # H3 — generality trên ba implementation đã khóa
 
-Trạng thái ngày19/11/2026: **chưa có verdict quality hoặc verdict H3 tổng**. Cả AudioSR, Resemble và Apollo inference đều đủ 16 nguồn đã COMPLETE/verified; Apollo đã đủ 4/4 score proofs, aggregate RUNNING; AudioSR4/4scores đãverified vàaggregate RUNNING; Resemble4/4scorers verified, aggregatePREPARED. Không đọc subset để chọn model, độ dài hoặc endpoint. [Prereg](prereg/H3.md) và [pins](../../outputs/v30/provenance/h3_source_pins.json) khóa trước outcome.
+Trạng thái ngày19/11/2026: **chưa có verdict quality hoặc verdict H3 tổng**. Cả AudioSR, Resemble và Apollo inference đều đủ 16 nguồn đã COMPLETE/verified; Apollo đã đủ 4/4 score proofs, aggregate RUNNING; AudioSR4/4scores đãverified vàaggregate RUNNING; Resemble4/4scorers verified, aggregateRUNNING. Không đọc subset để chọn model, độ dài hoặc endpoint. [Prereg](prereg/H3.md) và [pins](../../outputs/v30/provenance/h3_source_pins.json) khóa trước outcome.
 
 | Model / vai trò | Source commit | Geometry cấu hình | Bằng chứng hiện tại |
 |---|---|---|---|
 | AudioSR basic / positive | `d312fbab9f0e94087d9f2802d03cf184353cc805` | 28s input;15s chunk/2s overlap; starts0/13/26→0/13s | Inference16/16,24metadata hashes verified; 4/4score proofs verified, aggregate RUNNING; chưa paired verdict |
-| Resemble Enhance / positive | `8e978149bfe8abab3eb77d965d579a111afdb0ff` | Cùng geometry; low-level API khác wrapper mặc định | Inference16/16,24metadata hashes verified; 4/4scores verified; aggregatePREPARED; chưa paired quality verdict |
+| Resemble Enhance / positive | `8e978149bfe8abab3eb77d965d579a111afdb0ff` | Cùng geometry; low-level API khác wrapper mặc định | Inference16/16,24metadata hashes verified; 4/4scores verified; aggregateRUNNING; chưa paired quality verdict |
 | Apollo / negative control | `e84bcacc59d5455f05d86a5c97dd4aeb3c14dbb6` | Hai plans đều0/13s | Inference16/16 và4/4scores verified; aggregate RUNNING trên khanhvyk; S_on alias waveform/record S_off |
 
 Apollo result SHA `bd9717ca8e4fd0df5fab5a8549abaddf3c0f84f0a9c16a9d6f2b4fa308a4797c`, submission commit `7c2c55137d4cabf45d642051f9ca63d717e21071`. [Proof](../../outputs/v30/provenance/v30-h3-apollo-infer-r1_verified.json) kiểm source IDs, pins, plans, native output frames và alias; chưa thay cho đủ ba aggregate. Không tạo noise bootstrap hoặc fake replicate cho structural control.
@@ -26,4 +26,4 @@ Tiến độ 2026-11-19T17:35:14.129586+00:00: Apollo đủ bốn score proofs, 
 
 Tiến độ 2026-11-19T17:57:15.242512+00:00: AudioSR đủ4/4score proofs, mỗi proof39output hashes; aggregate16nguồn đãcommit91bc56864b và exact refRUNNING. [Snapshot](../../outputs/v31/provenance/progress_20261119T175715Z.json), [AudioSR exact ref](../../outputs/v31/provenance/admission_audiosr_20261119T175715Z.json), [GitHub/PR4 readback](../../outputs/v31/provenance/pr4_body_readback_1754.json).
 
-Cập nhật2026-11-19T18:07:07.703294+00:00: Resemble đủ4/4score proofs; aggregate package3f77548292 đãpush, trạng tháiPREPARED. Không rerun inference hoặc score. [Snapshot](../../outputs/v31/provenance/progress_20261119T180707Z.json).
+Cập nhật2026-11-19T18:07:07.703294+00:00: Resemble đủ4/4score proofs; aggregate package3f77548292 đãpush, trạng tháiRUNNING. Không rerun inference hoặc score. [Snapshot](../../outputs/v31/provenance/progress_20261119T180707Z.json).
