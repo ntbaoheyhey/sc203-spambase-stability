@@ -83,12 +83,38 @@
     "h7_aggregate_worker.py": "cbd367231fd8ee8061830dde59b842cb0d32575e3d37646402753ff7ce6e51ce"
   },
   "script_sha256": "a9d517ec5ade48981ad5eb402da820c66ca6bf040fe1bccb006336bccc695f3a",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v30-h7-aggregate-r1/collected/h7-aggregate/concordance.json",
+      "bytes": 13088,
+      "sha256": "e71186f086021b9f1a4b28ee2e4ed9c7455f07722b0975dfe8bf23fbd494f53e"
+    },
+    {
+      "path": "outputs/v25/jobs/v30-h7-aggregate-r1/collected/h7-aggregate/missing.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "outputs/v25/jobs/v30-h7-aggregate-r1/collected/h7-aggregate/result.json",
+      "bytes": 11225,
+      "sha256": "aed324327227163a1000db446831c09d4cb1e71135b582e39ca88bb60748889f"
+    },
+    {
+      "path": "outputs/v25/jobs/v30-h7-aggregate-r1/collected/h7-aggregate/source-rows.json",
+      "bytes": 232028,
+      "sha256": "bd0e25460f75c920c3cbcaca731e19c1d3fa19f1205c23e1463a4ca4014d465b"
+    },
+    {
+      "path": "outputs/v25/jobs/v30-h7-aggregate-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-19T17:58:24.379944+00:00",
+  "end_utc": "2026-11-19T17:59:57.565069+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.000310776290277788,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -176,5 +202,45 @@
     "status": "EXISTING_SAME_OWNER_INPUTS",
     "owner": "hoangan269",
     "new_grants": 0
-  }
+  },
+  "submission_commit": "b63ed535af8a260f7706fad5ba7ab0dd600a4b5d",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T17:58:21.431408+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "hoangan269/sc203-v30-h4-aggregate-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T17:58:24.379913+00:00",
+    "kernel_ref": "hoangan269/sc203-v30-h7-aggregate-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 15,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 146045298,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T17:59:53.470382+00:00",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-v30-h7-aggregate-r1",
+    "bytes": 950,
+    "sha256": "3a4ac4250c48649ace8f35d6084fe864bc068cca7731073abcbf6c932840fb36",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }
