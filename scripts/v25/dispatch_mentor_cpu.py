@@ -12,7 +12,7 @@ import sys
 import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'v24'))
 from dispatch_io import read_json,write_json,read_status
-from kaggle_access import authenticate, quota
+from kaggle_access import ALLOWED, authenticate, quota
 from prepare_t0 import unpack
 
 ACTIVE = {'QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED'}
@@ -224,9 +224,7 @@ def cycle(held_accounts=()):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--watch',action='store_true')
-    parser.add_argument('--hold-account',action='append',default=[],choices=[
-        'aajayagh','lquangnhtt','sirvesta128','mnhcutephoomaique',
-        'vientaifjs','tietietie','cementtttt','tnpham1710'])
+    parser.add_argument('--hold-account',action='append',default=[],choices=sorted(ALLOWED))
     parser.add_argument('--max-hours',type=float,default=72);args=parser.parse_args()
     assert 0<args.max_hours<=72
     Path('.qa/v25j').mkdir(parents=True,exist_ok=True)

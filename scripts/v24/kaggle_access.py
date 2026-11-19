@@ -6,7 +6,10 @@ import os
 from pathlib import Path
 
 ALLOWED = {"aajayagh", "lquangnhtt", "sirvesta128", "mnhcutephoomaique",
-           "vientaifjs", "tietietie", "cementtttt", "tnpham1710"}
+           "vientaifjs", "tietietie", "cementtttt", "tnpham1710",
+           # Explicit user expansion, identity/API verified 2026-11-19.
+           "doanemily", "hngnguynqucc", "vyonle", "khanhvyk", "vanthinhh",
+           "nthkhanh", "maitvng", "gianghuongtruong", "hoangan269"}
 
 
 def authenticate(account):
