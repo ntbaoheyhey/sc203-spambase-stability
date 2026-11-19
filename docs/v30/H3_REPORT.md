@@ -1,12 +1,30 @@
 # H3 — generality trên ba implementation đã khóa
 
-Trạng thái ngày20/11/2026 giờ Việt Nam: **AudioSR full16 NULL raw/aligned; H3 tổng chưa có verdict**. Cả ba inference và 12/12 score proofs đã verified. Apollo full16 giữ **NULL_STRUCTURAL_IDENTICAL_PLAN**. AudioSR full16 đã COMPLETE/verified, whole NI PASS và runtime giảm; Resemble aggregate còn RUNNING. Không đọc subset để chọn model, độ dài hoặc endpoint. [Prereg](prereg/H3.md) và [pins](../../outputs/v30/provenance/h3_source_pins.json) khóa trước outcome.
+Trạng thái ngày20/11/2026 giờ Việt Nam: **AudioSR và Resemble full16 NULL raw/aligned; H3 summary đã chuẩn bị**. Cả ba inference và 12/12 score proofs đã verified. Apollo full16 giữ **NULL_STRUCTURAL_IDENTICAL_PLAN**. AudioSR full16 đã COMPLETE/verified, whole NI PASS và runtime giảm; Resemble full16 COMPLETE/verified, whole ViSQOL NI FAIL; summary áp rule prereg sau đủ ba proof. Không đọc subset để chọn model, độ dài hoặc endpoint. [Prereg](prereg/H3.md) và [pins](../../outputs/v30/provenance/h3_source_pins.json) khóa trước outcome.
 
 | Model / vai trò | Source commit | Geometry cấu hình | Bằng chứng hiện tại |
 |---|---|---|---|
 | AudioSR basic / positive | `d312fbab9f0e94087d9f2802d03cf184353cc805` | 28s input;15s chunk/2s overlap; starts0/13/26→0/13s | Full16 aggregate verified: NULL raw/aligned, tail ViSQOL âm; năm whole NI PASS; paired runtime giảm |
-| Resemble Enhance / positive | `8e978149bfe8abab3eb77d965d579a111afdb0ff` | Cùng geometry; low-level API khác wrapper mặc định | Inference16/16,24metadata hashes verified; 4/4scores verified; aggregateRUNNING; chưa paired quality verdict |
+| Resemble Enhance / positive | `8e978149bfe8abab3eb77d965d579a111afdb0ff` | Cùng geometry; low-level API khác wrapper mặc định | Full16 aggregate verified: NULL raw/aligned; tail CIs cắt0, whole ViSQOL NI FAIL; paired runtime giảm |
 | Apollo / negative control | `e84bcacc59d5455f05d86a5c97dd4aeb3c14dbb6` | Hai plans đều0/13s | Full aggregate16 COMPLETE/verified; NULL_STRUCTURAL_IDENTICAL_PLAN; S_on alias waveform/record S_off |
+
+## Resemble Enhance đủ16 nguồn — 2026-11-19T19:16:10.934824+00:00
+
+Verdict **NULL** raw và aligned. Cả hai tail superiority endpoints đều có CI cắt0. Whole ViSQOL không đạt NI margin−0.02: raw lowerCI−0.090095305, aligned lowerCI−0.090536299; bốn gate whole còn lại PASS. Whole ViSQOL mean âm với CI loại0, nên không diễn giải NULL thành không có tác động hoặc equivalence.
+
+| Vùng / metric | Raw mean [CI95] | Aligned mean [CI95] |
+|---|---|---|
+| tail / pq | +0.064807147 [-0.006067438; +0.146603892] | +0.053379029 [-0.030098404; +0.154976783] |
+| tail / visqol | -0.085185422 [-0.255901368; +0.004825628] | -0.085745835 [-0.255447153; +0.003254411] |
+| whole / pq | +0.017973632 [-0.006072537; +0.049719612] | +0.015587032 [-0.009599102; +0.047877008] |
+| whole / visqol | -0.031072097 [-0.090095305; -0.000096797] | -0.031312452 [-0.090536299; -0.000244301] |
+| whole / mel_ssim | -0.000500543 [-0.001840647; +0.000566435] | -0.001135405 [-0.002215326; -0.000287781] |
+| whole / kl | +0.000043005 [-0.000096108; +0.000239002] | +0.000039788 [-0.000105073; +0.000237529] |
+| whole / FAD | +0.004003090 [-0.009943415; +0.017638099] | +0.002869477 [-0.012189536; +0.018534802] |
+
+Runtime S_off 57.466195017 → S_on 40.926741994 s/source; paired Δ -16.539453023 [-17.053510330; -16.181563997] s/source. Mean thay đổi tương đối từng nguồn -0.287671101 [-0.294078403; -0.282677931] (tỷ lệ, không ratio của hai mean). Worker speedup_confirmed=true/hardware_valid=true, calls3→2; giữ timing gồm export và order gắn worker. Tiết kiệm thời gian không đáp ứng quality gate.
+
+Ref `gianghuongtruong/sc203-v30-h3-resemble-aggregate-r1`, result SHA `89d754b43d09f7decb97b80fcfa28b06bcc1e3ad852a62585bbd9b1986bb5829`;5 output hashes/10000 FAD draw IDs/đủ16 nguồn/missing=[] đã kiểm. [Bảng đầy đủ](results/H3-RESEMBLE_AGGREGATE.md), [proof](../../outputs/v30/provenance/v30-h3-resemble-aggregate-r1_verified.json), [readback](../../outputs/v31/provenance/h3_resemble_full_readback_20261119T191610Z.json). Giữ speech→music shift, context low-level khác defaults, TRAIN tái dùng/CI pointwise/FAD16 bias/no listening. Không thay config hoặc chọn endpoint theo PQ point estimate dương.
 
 ## AudioSR đủ16 nguồn — 2026-11-19T19:04:35.940586+00:00
 
@@ -24,7 +42,7 @@ Verdict **NULL** cho S_on−S_off, raw primary và aligned sensitivity. Không e
 
 Mean runtime S_off 64.887553468 → S_on 44.682865945 s/source; paired Δ -20.204687523 [-29.746861938; -10.557538510] s/source. Mean của thay đổi tương đối theo từng source -0.295035680 [-0.384115150; -0.171271613] (đơn vị tỷ lệ, không ratio của hai mean). Worker ghi hardware_valid=true và speedup_confirmed=true; calls3→2, hai worker T4/FP32. Timing gồm native inference/stitch/export, setup riêng. Order gắn với worker như giới hạn bên dưới; đây không phải quality gain hoặc benchmark mọi phần cứng.
 
-Result SHA `6747dcca489ac0c5ccc32fed2803ca7cab984de7c5da7226309b48fd161cb292`, ref `mnhcutephoomaique/sc203-v30-h3-audiosr-aggregate-r1`; đủ16 nguồn,5 output hashes,10000 FAD draw IDs raw/aligned và missing=[] đã kiểm. [Bảng đầy đủ](results/H3-AUDIOSR_AGGREGATE.md), [proof](../../outputs/v30/provenance/v30-h3-audiosr-aggregate-r1_verified.json), [readback](../../outputs/v31/provenance/h3_audiosr_full_readback_20261119T190435Z.json). Mac chỉ kiểm metadata/hash và render số có sẵn, không tính lại metric/CI/verdict. TRAIN tái dùng, CI pointwise/FAD16 bias và no-listening giữ nguyên. Resemble và summary H3 chưa hoàn tất; không đổi model, gate, endpoint hoặc chạy thêm để cứu quality claim.
+Result SHA `6747dcca489ac0c5ccc32fed2803ca7cab984de7c5da7226309b48fd161cb292`, ref `mnhcutephoomaique/sc203-v30-h3-audiosr-aggregate-r1`; đủ16 nguồn,5 output hashes,10000 FAD draw IDs raw/aligned và missing=[] đã kiểm. [Bảng đầy đủ](results/H3-AUDIOSR_AGGREGATE.md), [proof](../../outputs/v30/provenance/v30-h3-audiosr-aggregate-r1_verified.json), [readback](../../outputs/v31/provenance/h3_audiosr_full_readback_20261119T190435Z.json). Mac chỉ kiểm metadata/hash và render số có sẵn, không tính lại metric/CI/verdict. TRAIN tái dùng, CI pointwise/FAD16 bias và no-listening giữ nguyên. Resemble đã full16 NULL; summary H3 chưa hoàn tất; không đổi model, gate, endpoint hoặc chạy thêm để cứu quality claim.
 
 ## Đối chứng Apollo đủ16 nguồn — 2026-11-19T18:35:56.705769+00:00
 
@@ -32,7 +50,7 @@ Aggregate `khanhvyk/sc203-v30-h3-apollo-aggregate-r1` có result SHA `943ac9ebdd
 
 Worker ghi tail PQ/ViSQOL và mọi scalar contrast head/tail/whole raw/aligned bằng0, CI[0;0]; cohort FAD delta và runtime delta cũng0. Đây là hệ quả của **cùng một waveform và timing record được alias**, không hai lần inference độc lập, không phép thử equivalence hoặc bằng chứng không có nhiễu. Native chunk option đã có cùng starts0/13s cho cả hai plans. Năm whole NI flags trong worker không biến identity thành quality replication; `speedup_confirmed=false` giữ nguyên.
 
-Mean runtime4.192669470562521s/source, CI[3.9553972541328375;4.53723751113436], mô tả một execution có export; hai arm trong bảng là cùng record. Hai worker dùng T4/FP32. Control này chỉ kiểm đúng policy adapter của Apollo ở28s/15s/2s, không chứng minh estimator có type-I error đã hiệu chuẩn hoặc mọi chunk implementation an toàn. AudioSR đã có full16 NULL; Resemble và full H3 summary vẫn cần hoàn tất trước verdict tổng.
+Mean runtime4.192669470562521s/source, CI[3.9553972541328375;4.53723751113436], mô tả một execution có export; hai arm trong bảng là cùng record. Hai worker dùng T4/FP32. Control này chỉ kiểm đúng policy adapter của Apollo ở28s/15s/2s, không chứng minh estimator có type-I error đã hiệu chuẩn hoặc mọi chunk implementation an toàn. AudioSR đã có full16 NULL; Resemble đã full16 NULL; full H3 summary cần hoàn tất trước verdict tổng.
 
 Apollo result SHA `bd9717ca8e4fd0df5fab5a8549abaddf3c0f84f0a9c16a9d6f2b4fa308a4797c`, submission commit `7c2c55137d4cabf45d642051f9ca63d717e21071`. [Proof](../../outputs/v30/provenance/v30-h3-apollo-infer-r1_verified.json) kiểm source IDs, pins, plans, native output frames và alias; chưa thay cho đủ ba aggregate. Không tạo noise bootstrap hoặc fake replicate cho structural control.
 
