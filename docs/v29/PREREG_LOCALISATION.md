@@ -77,3 +77,12 @@ CI pointwise cho từng metric/model, không xác nhận mọi subgroup. Chỉ p
 Mọi model/audio/metric/bootstrap trên Kaggle. Mac chỉ metadata/AST/hash/render. Stage TRAIN trên lquangnhtt mount clean TRAIN cùng owner; test trên aajayagh mount W1 cùng owner. Không tạo transport hay dataset/sharing mới trước thử mount cùng owner. Check quota thật ngay trước GPU; cap2GPU/5CPU gồm QUEUED. Exact-ref guard, commit package trước submit, một CPU dispatcher/caffeinate. Stage chỉ thu audio/weights; chưa mở test inference khi thiếu TRAIN selection receipt.
 
 Report `LOCALISATION_REPORT.md`: actual selected models/config/hashes, cohort/list/commit, full missingness, raw/aligned tables by stem/class/group, floor/calibration, CI/verdict/subreason, không causal/robotic claim quá bằng chứng. Đề xuất VAE xử lý vocal riêng hoặc transformer stem-aware chỉ viết, chưa chạy; phải kiểm trên TRAIN/fresh trong prereg sau, không tune test60. Không mở lại V0 do kết quả v29.
+
+
+## Phụ lục deviation — reviewer ruling v29a/v29b, trước test
+
+Khóa 2026-11-19T05:53:02.406548+00:00, theo REQUEST_v29b §3 và mục "v29a reviewer ruling: residual mode, trước test" trong docs/v28/DECISIONS.md. Toàn bộ nội dung prereg phía trên là bản gốc, native FAIL giữ nguyên. Ruling được ban hành sau TRAIN, trước mọi outcome test60.
+
+Cả HTDemucs, SCNet-small và Mel-Band dùng native vocal nguyên trạng và accompaniment=mixture−vocal. Native resum screen không áp dụng cho residual: NOT_APPLICABLE_IDENTITY, không phải accuracy PASS bằng0. Receipt mới train_selection_residual_v29b.json dùng lại mọi screen khác và f_s=consistency_p95 đã lưu, không chạy lại TRAIN hoặc thay calibration. Ba model được giữ; không ranking. F_i,s=max(f_s,mọi d(z_s(C),z_r(C))) ở chế độ residual. Phần native resum được giữ trong phụ lục native FAIL, không trộn vào residual floor.
+
+Các contrast vocal, thresholds khác, cohort60, support1320960, metrics/raw-aligned/missingness, estimator, stratified bootstrap10000/seed20261118, cùng draws và luật≥2/3/veto/metric agreement ở §5 giữ nguyên. Test chỉ localisation, không tune/chọn/WIN; không loại nguồn dựa diagnostic1592523; F8 trống. Việc đổi accompaniment được gắn nhãn deviation và controls phải báo đúng residual. Chẩn đoán TRAIN chỉ đọc output sẵn trên Kaggle; không rerun model.

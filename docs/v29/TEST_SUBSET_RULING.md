@@ -1,5 +1,7 @@
 # Phán quyết dùng test subset để định vị lỗi — v29
 
+Cập nhật 2026-11-19T05:53:02.406548+00:00: REQUEST_v29b đã duyệt residual mode cho cả ba separator. Gate mở theo receipt residual riêng sau kiểm metadata; native TRAIN_SELECTION_INSUFFICIENT dưới đây là lịch sử được bảo toàn. Test60/list/hash không đổi; chưa có outcome test mới.
+
 Cập nhật 2026-11-18T11:20:22.100750+00:00: TRAIN selection đã COMPLETE và kiểm độc lập; chỉ một separator PASS nên **TRAIN_SELECTION_INSUFFICIENT**. Cohort60 giữ nguyên nhưng execution gate đóng, chưa chạy separator/metric trên test. Không search thêm separator/ngưỡng hoặc quy lỗi VAE/transformer. [Báo cáo và receipt](LOCALISATION_REPORT.md). Phần dưới ghi lại phán quyết/khóa cohort trước outcome.
 
 Nhận chỉ thị v29 lúc 2026-11-18T04:49:27.033145+00:00. Người dùng đã duyệt theo thông điệp reviewer: 18/11/2026 11:42 giờ Việt Nam (04:42 UTC). Minh Quân đặt định vị lỗi bằng tách vocal là ưu tiên chính; K-track chạy song song. Nguồn nguyên văn: [REQUEST_v29.md](REQUEST_v29.md).
