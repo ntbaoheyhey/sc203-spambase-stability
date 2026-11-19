@@ -348,3 +348,9 @@ D8-C1 CLOSED 2026-11-19T16:15:21.725318+00:00: SHA 03a7c0e7d35862bad1333c1898f5e
 ## AGR48 — H4 cơ chế padding/carry, nguồn trước thí nghiệm
 
 Câu hỏi: trong exact SonicMaster source và prior work đã mở, padding ở chunk cuối và context/carry có thể làm thay đổi tail qua cơ chế nào? Output `AGR48_TAIL_PADDING_CARRY_MECHANISMS.md`, tối đa6claims, URL/commit/file:line hoặc section thực đọc. Phân biệt giả thuyết với kết quả đo, tail padding với overlap stitch và carry latent với conditioning. Không đề xuất tune/test, không nhận correlation thành causality. Chỉ tìm nguồn trong folderA; không code/compute/listening/repo/gate. Thứ tự D5-C1 → AGR48 → D11; không đợi Codex.
+
+D5-C1 CLOSED 19/11/2026: SHA1b3c12625b6e, mẫu5/3/12 kiểm trực tiếp, cập nhật Dates/CFP hiện hành; ranking chưa đủ evidence bị loại. Xem docs/v30/D5_C1_REVIEW.md. Hết1/1, khôngC2.
+
+## D11-C1 — correction duy nhất1/1
+
+Sau AGR48, sửa D11 thành `D11_GENERALITY_CANDIDATES_FACTS_CORRECTED.md`; đọc docs/v30/D11_REVIEW.md, giữ mẫu4/9/3. Cả raw source và commit URL của ba SHA đã ghi đều404. Cần repo/commit/file/section thực mở, exact command và weight URL/licence riêng; không đủ thì UNKNOWN. Bỏ các số VRAM/checkpoint size, “tất cả10model chạy T4”, và defect labels không có evidence tương ứng. Tách input coverage/valid output/chunk padding; không chọn lại H3 hoặc tuyên bố quality. Chỉ ghi folderA; không code/compute/listening/repo/gate. Không C2, không làm lại D5-C1 hoặc các correction đã đóng.

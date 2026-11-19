@@ -40,3 +40,6 @@ Nếu H5 không có phép kiểm hợp lệ cho một claim, ghi INCOMPLETE ho�
 | Paper khó tái lập | Khóa commits, data/weight/evaluator hashes, source units, supports và receipts | Không xuất waveform/weights hoặc mở quyền mới chỉ để tiện reviewer |
 
 Sau verdict localisation mới thiết kế B trên TRAIN; prior art MSR và postfilter phải đứng cạnh proposed method. Một kết quả âm hợp lệ có thể thu hẹp câu hỏi, không buộc phải tạo phương pháp mới bằng tuning test.
+
+
+Cập nhật v31 2026-11-19T16:28:55.851596+00:00: H1 đủ16/16score proofs, H7 đủ4/4; aggregate chưa verdict. H3 đã khóa model/settings/cohort và environment verified, chưa paired quality. Tiến độ thực thi không trả lời thay các phản biện R1–R3; readiness giữ nguyên.

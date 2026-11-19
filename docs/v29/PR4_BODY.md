@@ -1,27 +1,30 @@
-SC203 kiểm toán chính sách chunk của SonicMaster bằng can thiệp giữ weights và phép đo ghép cặp theo nguồn. K1+ cho bằng chứng cải thiện tail và runtime trong implementation ghim; sáu primary scale đã hoàn tất. v29b đang định vị lỗi vocal trên đúng test60 đã khóa. v30 bổ sung nghiên cứu PR5, độ dài/generality/cơ chế; chưa có H outcome.
+SC203 kiểm toán chính sách chia chunk của SonicMaster bằng can thiệp giữ weights và phép đo ghép cặp theo nguồn. Sáu primary scale K đã hoàn tất; v29b ưu tiên định vị lỗi vocal trên test60 khóa trước outcome. v30 bổ sung đối chứng PR5, độ dài, generality và cơ chế. Hồ sơ vẫn **NOT_READY_FOR_TARGET_SUBMISSION**.
 
-| Track | Verdict và phạm vi đã khóa |
+| Track | Kết quả và phạm vi |
 |---|---|
-| K1+ | WIN TRAIN64; hai tail endpoints và năm whole NI gates PASS, runtime giảm. FAD chỉ NI. |
-| K2 / K5 | WIN confirmation56, gain nhỏ và runtime tăng; K5 FAD xấu đi trong margin NI. |
-| K3 | Raw NULL; aligned INCONCLUSIVE do last3 ViSQOL37/56. Pooled common INCOMPLETE, p0 không recompute. |
-| K7a | WIN qua gain PQ nhỏ; ViSQOL/runtime CI cắt0. Runtime có bất đối xứng I/O, không xác nhận speedup. |
-| K7b | NULL; hai primary CI âm, whole NI PASS, runtime tăng. |
-| K6 / V0 / K4 | KILL oracle / KILL tested route / exploratory INCONCLUSIVE. |
+| K1+ | WIN TRAIN64; tail PQ/ViSQOL và năm whole NI PASS; runtime giảm. FAD chỉ NI. |
+| K2 / K5 | WIN confirmation56, gain nhỏ, runtime tăng; K5 FAD tăng trong margin NI. |
+| K3 | Raw NULL; aligned INCONCLUSIVE do last3 ViSQOL37/56. Pooled common INCOMPLETE; p0 không recompute. |
+| K7a / K7b | PQ WIN nhỏ, speedup chưa xác nhận / NULL. K7a runtime có bất đối xứng export. |
+| K6 / V0 / K4 | KILL oracle / KILL tuyến đã thử / exploratory INCONCLUSIVE. |
+| H1 | PR5+K1+=PR5 về cấu trúc trên64 input30s;16/16score shards verified, aggregate64 đã submit; chưa quality verdict. |
+| H2 | Geometry106558duration hợp lệ:49,2980% nominal/50,1924% native có chunk dư; không phải quality/speedup. Q inference16×6 verified,8/24scores verified. |
+| H3 / H4 | H3 hai positive+Apollo khóa trước outcome, environment verified, ba inference packages committed; chưa quality. H4 đang thiết kế pad/carry. |
+| H5 / H7 | Target-superiority K1+/K2/K5/K7a còn qua Holm6; compound WIN FWER chưa xác lập. H7 scores4/4 verified, chỉ secondary, aggregate sauH1. |
 
-K bootstrap10000/seed20261117, source units và estimator giữ nguyên. WIN không là perceptual preference; NULL không là equivalence; NI không là superiority. CI pointwise chưa có conditional/family-wise coverage, confirmation56 chứa confirmation8 từng mở scale. Target3s chưa có validation cảm nhận riêng. Không chạy lại K đã COMPLETE.
+Localisation có ba inference test60 verified, core11/30 và supplement60/60 score proofs. Bốn supplement bundles đã submit; final chỉ sau đủ90proof và sáu bundles, không verdict subset. Routing core nthkhanh/maitvng, supplement bốn owners đã khóa, final nthkhanh. Giữ12 core ERROR r1,8superseded và bundleb0-r1ERROR; remedy owner b0-r2 không đổi metric/gate/cohort.
 
-Ruling v29a/v29b trước test giữ native vocal, dựng accompaniment=mixture−vocal cho cả ba separator; native FAIL được bảo toàn, resum ghi NOT_APPLICABLE_IDENTITY. Diagnostic TRAIN1592523 cho thấy C không clipping ở ngưỡng đã kiểm và residual native chủ yếu DC; không loại nguồn hoặc sửa native vocal. HTDemucs/SCNet test60 COMPLETE và đã kiểm hashes; Mel r1 ERROR tuple/list settings trước input loop, remedy r2 đang RUNNING. Index/scoring chỉ mở sau đủ ba inference verified. Chưa có test60 A/B/F hoặc verdict. Scorer/aggregate khóa tại4c781f4644 trước outcomes: raw primary, aligned same-direction,≥2/3 concordance/veto, đủ48 vocal và bootstrap10000/seed20261118. Không true stems; nhãn tự động và pseudo-reference có bias; attribution chỉ operational.
+Ruling v29b trước test giữ native vocal và accompaniment=mixture−vocal; resum là NOT_APPLICABLE_IDENTITY, native FAIL bảo toàn. Test60 chỉ localisation:48vocal+12no-vocal, common1320960, stratified bootstrap10000/seed20261118, raw primary/aligned sensitivity/≥2 trong3 đồng thuận và veto đã prereg. Không true stems; nhãn tự động/pseudo-reference có bias; attribution chỉ operational. TRAIN1592523 chủ yếu residual DC, chưa xác nhận clipping causality; không loại nguồn.
 
-Readiness vẫn **NOT_READY_FOR_TARGET_SUBMISSION**. H1 đang đọc exact upstream PR5 `cdf43061f2474e54ec91bd0b4903eb3e5d15a229`, giữ credit clock geometry; chưa claim incremental benefit. AudioSR cũ park ở reserved-memory gate, không OOM hoặc quality verdict; H3 nếu mở là nghiên cứu mới. Method B chỉ thiết kế sau verdict test60. F8 trống; official test không chạy, ngoài60 không chạm.
+K giữ bootstrap10000/seed20261117 và verdict gốc. WIN không là human preference; NULL không là equivalence; NI không là superiority. Confirmation56 gồm confirmation8 từng mở scale, TRAIN reuse không đảm bảo model-unseen. H1 không nhận hardware-matched speedup từ baseline thiếu hardware pins; PR5 giữ credit clock geometry và final unused carry. AudioSR cũ vẫn parked; H3 là nghiên cứu mới. Method B chỉ thiết kế sau verdict test60. F8 trống, H6 chỉ DRAFT, official evaluation không chạy.
 
-Kiểm hiện hành: AST/scorer contract, hai inference60×5 metadata/hashes, exact refs và không duplicate; mọi numerical execution chỉ Kaggle. Một dispatcher có caffeinate; automation cùng ID/15 phút giữ nguyên. Account-pool cập nhật đồng thời được bảo toàn; localisation giữ owneraajayagh. Năm legacy dirty files không đổi. AGR43-C1 đóng1/1 với phạm vi được kiểm; D4 đã nhập/kiểm3 claims và giao correction1/1, AGR47/default queue tiếp tục.
+v31 đã đối soát34exactrefs:33COMPLETE đều verified/1ERROR giữ evidence. Commit trước admission, exact-ref guard trước mỗi submit; một dispatcher dưới caffeinate, automation cũ15phút cùngID. Mọi numerical execution trên Kaggle; Mac chỉ orchestration/metadata/hash/AST. D8-C1/D5-C1 đóng có exclusions; D11 correction1/1, AGR48 mở. Năm legacy dirty files giữ nguyên.
 
-Tài liệu chính:
+Tài liệu:
 
-- [R2 Markdown hiện hành](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v26/BAO_CAO_MENTOR_R2.md), [pipeline audit](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v26/PIPELINE_AUDIT.md)
-- [Localisation và native appendix](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/LOCALISATION_REPORT.md), [hợp đồng scorer/aggregate](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/LOCALISATION_IMPLEMENTATION.md)
-- [Verdicts và evidence K](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/PAPER_EVIDENCE_INDEX.md), [kế hoạch v30](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v30/PAPER_PLAN_v30.md)
-- [Bản đọc PDF16 trang, snapshot khoa học18/11](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/PAPER_READING_COPY.pdf): chưa cập nhật tiến độ v29b/v30; không là bản nộp venue.
+- [R2 hiện hành](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v26/BAO_CAO_MENTOR_R2.md), [pipeline audit](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v26/PIPELINE_AUDIT.md)
+- [Localisation/prereg](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/PREREG_LOCALISATION.md), [kế hoạch paper](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v30/PAPER_PLAN_v30.md)
+- [Đối soát v31](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/outputs/v31/provenance/wake_reconcile_20261119T162305Z.json), [evidence K](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/PAPER_EVIDENCE_INDEX.md)
+- [PDF16trang](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/research-v5-panel/docs/v29/PAPER_READING_COPY.pdf) là snapshot18/11, chưa cập nhật tiến độ v29b/v30; không phải bản nộp venue.
 
 PR#4 giữ draft, base `research-v4-rescope`. Không merge, publish, PR thứ hai hoặc listening.

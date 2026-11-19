@@ -13,7 +13,7 @@ H1 đủ16/16scores; aggregate package PREPARED; structural64NULL_IDENTICAL_PLAN
 H2-G COMPLETE; Q8/24verified+16PREPARED; H7 scores4/4verified, aggregate sauH1.
 H3 environment verified; ba inference packages đã pin; dispatcher kiểm quota trước GPU; H4 tiếp prereg.
 H5 COMPLETE; H6DRAFT/F8trống; K đã COMPLETE không chạy lại; MethodB sau verdicttest60.
-A:D8-C1đóng1/1; D5-C1+D11 đã giao chờ kiểm độc lập; AGR48 mở; khôngC2.
+A:D8-C1/D5-C1đóng1/1; D11kiểm4/9/3 đều404, correction1/1 đã giao; AGR48 mở.
 NEXT_ACTIONS:
 1. `.qa/v15-remote/bin/python scripts/v25/dispatch_mentor_cpu.py --watch` dưới caffeinate duy nhất sau push receipt đối soát.
 2. `.qa/v15-remote/bin/python scripts/v30/verify_h3.py <job>` sau COMPLETE; tiếp H4prereg và D5-C1/D11.
