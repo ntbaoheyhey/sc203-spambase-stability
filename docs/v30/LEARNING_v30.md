@@ -25,10 +25,14 @@ Nguồn đã mở: [ISMIR reviewer guidelines](https://ismir.net/conferences/rev
 [CUPAudioGroup v1](https://arxiv.org/html/2603.16926v1), §2–3/Table1: ensemble separation rồi targeted BSRNN restoration đã có. Vocals MMSNR trong bảng validation không tăng so baseline; percussion bypass được chọn sau validation. Không copy selection đó vào test60. Áp dụng: B phải so với prior art này và chứng minh điểm khác; sau verdict mới thiết kế TRAIN pilot. Chưa biết: pin/licence weights/chi phí tái lập và domain overlap với SonicMaster. D7 nhận phần khảo sát rộng.
 
 ## L4 — Decoder/VAE ceiling
-Chưa hoàn tất; D8 được giao breadth. Chưa chọn hoặc chạy phương pháp B.
+Câu hỏi: có tiền lệ sửa codec hoặc output sau decoder, với chi phí nào? Đã mở [Code Drift v2](https://interactiveaudiolab.github.io/assets/papers/oreilly2025icassp.pdf), §III–IV, 19/11/2026: tác giả nghiên cứu độ ổn định qua nhiều lần mã hóa, tái train DAC500k steps rồi freeze quantizer và fine-tune50k steps. Đây không phải decoder-only, không phải Oobleck, cũng không kiểm riêng vocal restoration. Số steps không đủ đổi thành GPU-hours trên T4.
+
+Đã đọc [FlowDec v1](https://arxiv.org/html/2503.01485v1), §3.3–4.4: codec NDAC bỏ adversarial loss, thêm CQT/waveform loss; postfilter flow26M tham số được train800k iterations, batch64, snippets2s. Có đánh giá người nghe riêng; không suy metric của SC203 đã validated. Paper là tiền lệ rõ cho post-decoder enhancement, không chứng minh một enhancer nhỏ có thể sửa Oobleck với budget hiện có. Áp dụng: nếu verdict test60 nghiêng VAE, thiết kế B phải phân biệt fine-tuning codec, postfilter và bypass B1 đã âm. Chưa chọn phương pháp B, chưa có pin/chi phí cho một adaptation Oobleck; D8 bổ sung breadth.
 
 ## L5 — Metric và bằng chứng người nghe
-Mới kiểm phạm vi challenge ở L3; chưa chọn H7. Cần đọc validation gốc từng metric đúng domain, phân biệt hệ-level ranking với clip-level correlation. D9 không lặp AGR45 đã đóng.
+Câu hỏi: metric bổ sung nào có validation human trên âm nhạc? Đã mở [Zimtohrli v1](https://arxiv.org/html/2509.26133v1), §3–4/Table1, 19/11/2026. SQAM-POP-MUSIC có30 cặp,15 người chấm, stimuli10s, Opus/DAC; tác giả báo tương quan trên corpus đó. Miền nhỏ, codec distortion và sự phụ thuộc nội dung không tự chuyển thành validation SonicMaster hoặc pseudo-vocal. Thuật toán có gain adjustment/DTW nội bộ; phải giữ rõ khi so với raw metrics SC203.
+
+[Repository chính thức](https://github.com/google/zimtohrli), README/Build/Compatibility, đã mở: C++17,48kHz, distance từ spectrogram; command-line hỗ trợ stereo qua gộp khoảng cách kênh. Chọn một metric Zimtohrli cho H7 trước số mới, sau khi pin exact implementation và quy tắc preprocessing. Chỉ secondary trên TRAIN output đã có; không thay primary/WIN, không tự đặt ngưỡng ý nghĩa cảm nhận. Chưa biết transfer sang restoration artifacts. Multi-Mel-SNR/FAD-CLAP trong challenge có đánh giá thứ hạng hệ, chưa đủ coi từng metric được human-validated clip-level; PQ/ViSQOL đã là primary nên không giả thành metric mới.
 
 ## L6 — Holm/Hochberg với paired bootstrap
 

@@ -1,6 +1,6 @@
 # Bản nháp kết quả và giới hạn — ưu tiên K
 
-Bản nội bộ ngày 19/11/2026 giờ Việt Nam, sau scale K1+/K2/K3/K5/K7a/K7b và selection v29; mọi primary scale được phép đã có verdict độc lập. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed 20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test 60 đã khóa, mọi lựa chọn trên TRAIN; selection v29 không đủ hai separator nên không mở test.
+Bản nội bộ ngày 19/11/2026 giờ Việt Nam, sau scale K1+/K2/K3/K5/K7a/K7b và selection v29; mọi primary scale được phép đã có verdict độc lập. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed 20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test 60 đã khóa, mọi lựa chọn trên TRAIN; native selection v29 ban đầu không đủ hai separator; ruling v29b trước test đã mở residual mode cho cả ba. Test60 đang thực thi, chưa có verdict test.
 
 [Bản nháp phương pháp](../v29/PAPER_METHODS_DRAFT.md) mô tả đối chứng, selection/confirmation, supports và phạm vi CI từ các protocol đã khóa.
 

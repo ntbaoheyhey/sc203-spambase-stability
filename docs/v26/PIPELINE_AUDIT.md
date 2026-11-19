@@ -1,3 +1,7 @@
+## 2026-11-19T06:59:17.479217+00:00 — tiếp tục v30, H1 đã verified32 và mở scoring
+
+STOP root/W vắng, disk115GiB; dispatcher25192/caffeinate25193 duy nhất, automation cùng ID15phút ACTIVE. Exact Mel r2 RUNNING, H1 p1 COMPLETE được dispatcher thu và kiểm37 output hashes; H1 p0/p1 đủ32 nguồn. Bốn scorer p00–p03 đã commit2445c95db9 và được dispatcher gửi; p04–p07 vừa chuẩn bị sau commit p1 proof6ede82fa50. GitHub xác nhận87bfef5c2f, PR4 vẫn draft/base research-v4-rescope. Không submit tay/rerun COMPLETE. L4/L5 đã ghi nguồn gốc, mock reviews là giả lập; sửa các câu stale “test60 đóng” trong R2/results/readiness theo ruling v29b. Không đổi verdict K hoặc metric gate.
+
 ## 2026-11-19T06:51:39.194748+00:00 — localisation live, H1 p0 đã kiểm
 
 Mel r2 vẫn RUNNING; HTDemucs/SCNet COMPLETE/verified. H1 p0 COMPLETE/verified16, result SHA d3576c5d910d8c69f09bc741e42a42b591ac45a85226e629986958c5b84b0803,37 output hashes. Chưa có score H1/test60 nên chưa có numerical verdict. P1 đã submit, p2/p3 PREPARED; không ref trùng. H1 scorer/aggregate dùng frozen evaluator và source draws mới20261119, tách khỏi K/v29. Dispatcher25192 reload tại idle boundary, automation15 phút giữ nguyên. Đĩa115GiB, STOP vắng,5 legacy hashes không đổi. [H1 contract](../v30/H1_IMPLEMENTATION.md), [review A](../v30/AGR47_REVIEW.md), [static review](../../outputs/v30/provenance/h1_static_review.json).
