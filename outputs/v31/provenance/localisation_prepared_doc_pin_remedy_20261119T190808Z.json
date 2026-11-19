@@ -1,0 +1,116 @@
+{
+  "utc": "2026-11-19T19:08:08.934020+00:00",
+  "technical_remedy": 1,
+  "reason": "Dispatcher7600 tho\u00e1t sau khi thu p08, v\u1edbi l\u1ed7i Metadata command failed; stderr g\u1ed1c kh\u00f4ng \u0111\u01b0\u1ee3c dispatcher l\u01b0u n\u00ean kh\u00f4ng g\u00e1n nguy\u00ean nh\u00e2n \u0111\u1ed9c nh\u1ea5t t\u1eeb log. Audit admission c\u1ee5c b\u1ed9 x\u00e1c nh\u1eadn ch\u00edn PREPARED c\u00f9ng pin b\u1ea3n LOCALISATION_IMPLEMENTATION tr\u01b0\u1edbc ph\u1ee5 l\u1ee5c export/renderer16:59; t\u00e0i li\u1ec7u hi\u1ec7n t\u1ea1i \u0111\u00e3 th\u00eam ph\u1ee5 l\u1ee5c, khi\u1ebfn assert hash tr\u01b0\u1edbc submit th\u1ea5t b\u1ea1i. Exact-ref audit x\u00e1c nh\u1eadn ch\u00edn ref ch\u01b0a t\u1ed3n t\u1ea1i,12 ref RUNNING v\u00e02 COMPLETE; kh\u00f4ng SUBMITTING ho\u1eb7c duplicate. Remedy k\u1ef9 thu\u1eadt duy nh\u1ea5t: l\u01b0u nguy\u00ean bytes t\u00e0i li\u1ec7u \u1edf commit5e18edd106, gi\u1eef nguy\u00ean SHA ca7807e3\u2026, \u0111\u1ed5i ri\u00eang input ref c\u1ee7a ch\u00edn PREPARED sang snapshot b\u1ea5t bi\u1ebfn. Kh\u00f4ng n\u1edbi so kh\u1edbp hash, kh\u00f4ng \u0111\u1ed5i run.py/kernel metadata/cohort/owner/source map/metric/estimator/gate ho\u1eb7c ref, kh\u00f4ng h\u1ee7y hay submit l\u1ea1i job \u0111\u00e3 ch\u1ea1y. Commit/push snapshot v\u00e0 manifest tr\u01b0\u1edbc khi kh\u00f4i ph\u1ee5c \u0111\u00fang m\u1ed9t dispatcher. Audit bindings90 tr\u01b0\u1edbc ch\u1ec9 ki\u1ec3m c\u00e1c binding \u0111\u01b0\u1ee3c n\u00eau, kh\u00f4ng ch\u1ee9ng minh m\u1ecdi admission input v\u1eabn kh\u1edbp t\u00e0i li\u1ec7u mutable.",
+  "exact_ref_receipt": "outputs/v31/provenance/dispatcher_recovery_exact_refs_20261119T190631Z.json",
+  "original_ref": "docs/v29/LOCALISATION_IMPLEMENTATION.md",
+  "original_commit": "5e18edd106eac1718b0038bad4cf9084dd8b47cb",
+  "snapshot": "outputs/v31/provenance/LOCALISATION_IMPLEMENTATION_ca7807e37a35.md",
+  "preserved_sha256": "ca7807e37a352c7f3e62b1ff8002fe32a8a769c1af8dfecbb550f9e24a8d3027",
+  "jobs": [
+    {
+      "job": "v29-test-core-p10-r1",
+      "kernel_ref": "nthkhanh/sc203-v29-test-core-p10-r1",
+      "account": "nthkhanh",
+      "status": "PREPARED",
+      "manifest_before": "c330f3fd900cc59a50c831c18934bb0ce8b35797cd2947d7c0842f1b091b0ca2",
+      "manifest_after": "e466f380d564e39678c8f1d96ebdeaaf03416f67f6ec7abb7d79a8079693cd92",
+      "script_sha256": "97817a00568e4817af767c3ee08d0be4120ecf58741eb5bb6ecbb9603195f587",
+      "only_change": "inputs[].ref for historical implementation documentation",
+      "all_input_hashes_match": true
+    },
+    {
+      "job": "v29-test-core-p11-r1",
+      "kernel_ref": "nthkhanh/sc203-v29-test-core-p11-r1",
+      "account": "nthkhanh",
+      "status": "PREPARED",
+      "manifest_before": "8779807afb87554cd4912a93470601dacb6c91188145b006a967c41177d9db75",
+      "manifest_after": "da062edaeb43cc5a8bbd2f8b3b44d01393b35a99e2d085ee117bc6294dd61e21",
+      "script_sha256": "e2bf73afe0410a197012ebe329ecb474e2f2ace6aafa3662f8260644b124d5ba",
+      "only_change": "inputs[].ref for historical implementation documentation",
+      "all_input_hashes_match": true
+    },
+    {
+      "job": "v29-test-core-p12-r1",
+      "kernel_ref": "nthkhanh/sc203-v29-test-core-p12-r1",
+      "account": "nthkhanh",
+      "status": "PREPARED",
+      "manifest_before": "140deef907e3ce401ea43ad533aae2e1f9cd8f99f1edc1d0ebb4a108ab6362f5",
+      "manifest_after": "e66f2fd8cbde3bc2a591b92bc96ac3f1f15f2348f183a0e25e92c1dd319816d2",
+      "script_sha256": "efa6e9a4e8bbcc20439e1ae80d1d23b356ab4802920af93b77adc29c3511f100",
+      "only_change": "inputs[].ref for historical implementation documentation",
+      "all_input_hashes_match": true
+    },
+    {
+      "job": "v29-test-core-p13-r1",
+      "kernel_ref": "nthkhanh/sc203-v29-test-core-p13-r1",
+      "account": "nthkhanh",
+      "status": "PREPARED",
+      "manifest_before": "1c9fda7a6e13b3574b08e6061db8119b2c63d511e1eaa8fe370d031c6522f118",
+      "manifest_after": "e15dfe302dad4109486f24a4d154e46feef28d060b3f47e0a7b3d684edd35c8f",
+      "script_sha256": "8db3b849ceffcb808c428d0a175d8848a0b5b45bc4ba6a28f134c7d5f2e0cc6b",
+      "only_change": "inputs[].ref for historical implementation documentation",
+      "all_input_hashes_match": true
+    },
+    {
+      "job": "v29-test-core-p14-r1",
+      "kernel_ref": "nthkhanh/sc203-v29-test-core-p14-r1",
+      "account": "nthkhanh",
+      "status": "PREPARED",
+      "manifest_before": "3fc0aaf379affb098accedec84a33fc047158f0bf0c5219ee9232720d8156a68",
+      "manifest_after": "8cef600e46c7461346a40bd4b8d46bf90317798ef1ee64d397907762dd86d14f",
+      "script_sha256": "c184083986e31a6d5619f45f6a038e428c29d09d2ba6c89fa894d559a100812c",
+      "only_change": "inputs[].ref for historical implementation documentation",
+      "all_input_hashes_match": true
+    },
+    {
+      "job": "v29-test-core-p26-r1",
+      "kernel_ref": "maitvng/sc203-v29-test-core-p26-r1",
+      "account": "maitvng",
+      "status": "PREPARED",
+      "manifest_before": "cd003f969677932ee49863ce3a898595208f55cbd64e9cb906ccb4115a9740bd",
+      "manifest_after": "c54b72f1536e316892379097bfc79bff1221ff1247a458d2f88ea13f755f3d99",
+      "script_sha256": "dc5bca47a8cf460a474914344d0b092126e09aaaf5456a06fd0b42e6bb34ded5",
+      "only_change": "inputs[].ref for historical implementation documentation",
+      "all_input_hashes_match": true
+    },
+    {
+      "job": "v29-test-core-p27-r1",
+      "kernel_ref": "maitvng/sc203-v29-test-core-p27-r1",
+      "account": "maitvng",
+      "status": "PREPARED",
+      "manifest_before": "e4e09d27e5f34daba0db4e0e31805a8bac1cc813710c41bab71f4a49cba8f5e0",
+      "manifest_after": "b9a013e70fd2ecb3a3321be4843e4e004e2ca562317a116eee278ba7f00387b5",
+      "script_sha256": "121525572590e0c10ba2fdcfe24ffe60972d86923711c4d1cbfcec73821efced",
+      "only_change": "inputs[].ref for historical implementation documentation",
+      "all_input_hashes_match": true
+    },
+    {
+      "job": "v29-test-core-p28-r1",
+      "kernel_ref": "maitvng/sc203-v29-test-core-p28-r1",
+      "account": "maitvng",
+      "status": "PREPARED",
+      "manifest_before": "7d467341b92d5a4137e608d1607e9d49f0ff54b30069303158223174cbc9d551",
+      "manifest_after": "35c4dc733290e7f6b8e148e75a947dc6d5e4c6ef8b05d8d0ffcacb7fa51fa5c1",
+      "script_sha256": "72ce2a2938cd166d0aed365b35ea1b0c89380aea65ab7003880df1ab63272784",
+      "only_change": "inputs[].ref for historical implementation documentation",
+      "all_input_hashes_match": true
+    },
+    {
+      "job": "v29-test-core-p29-r1",
+      "kernel_ref": "maitvng/sc203-v29-test-core-p29-r1",
+      "account": "maitvng",
+      "status": "PREPARED",
+      "manifest_before": "b7abc5934f7ed8655d10a1f0e2f0d50eed65c4a4116b80ca96043743ea67f44a",
+      "manifest_after": "d79e208aa7cdbc295542562027e0deae56ce4b31ea2d0876cccc37307cac812a",
+      "script_sha256": "e9d86a547a6e5c2623a75f1a49cd2c9c2ee173da5838ed6c143ef6a2b1018121",
+      "only_change": "inputs[].ref for historical implementation documentation",
+      "all_input_hashes_match": true
+    }
+  ],
+  "submission_calls": 0,
+  "collection_calls": 0,
+  "model_calls_local": 0,
+  "metric_calls_local": 0,
+  "bootstrap_calls_local": 0
+}
