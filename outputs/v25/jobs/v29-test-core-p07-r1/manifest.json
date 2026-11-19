@@ -116,13 +116,19 @@
     "localisation_core_worker.py": "f56abb18eb07961937ebc7fd3cda7d1351e2b8a448dda0ac759c23f5276a0d35"
   },
   "script_sha256": "da12cd70319e9a4e973c5ee4306da49a0b1cbf0e5e7ecbaa970cffc34ddc054d",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v29-test-core-p07-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-19T07:24:00.953441+00:00",
+  "end_utc": "2026-11-19T07:27:11.469506+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
   "timeout_s": 43200,
   "attempt": 1,
   "created_utc": "2026-11-19T07:21:55.870988+00:00",
@@ -196,5 +202,79 @@
       "source_sha256": "0c5c4295a7c88576b52b02ed464aaa22e671e123051d622eafd9d54524122727"
     }
   ],
-  "previous_failed_ref": null
+  "previous_failed_ref": null,
+  "v29_pre_submit_readback": [
+    {
+      "path": "docs/v29/REQUEST_v29b.md",
+      "sha256": "b833bcb6358d54ffbaab53ec81a058a911d636a74be3e9868ea2836387559b59"
+    },
+    {
+      "path": "docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "docs/v29/LEARNING_v29.md",
+      "sha256": "77c5f10cec413901a6d2f4c40e036b77e7785587454dd95dc2b7a4e4b7e4e991"
+    },
+    {
+      "path": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "75a1ae133581f55a40dfb230c55c3e746c70b2b3e43122c4d2dd530021c84693"
+    },
+    {
+      "path": "docs/v29/TEST_SUBSET_RULING.md",
+      "sha256": "e271449a04208cdac56c870c52495345d15dfd4687c1cb134cdefc1bd9efb137"
+    },
+    {
+      "path": "docs/v26/STATE.md",
+      "sha256": "26d8ecc736294f6d103e8d98a522749b066f3bf041889cb66ed4599f185cf726"
+    }
+  ],
+  "submission_commit": "14ecf2d043af48226c066479481a3f3a9e0d996c",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T07:23:59.434705+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "nthkhanh/sc203-v29-test-core-p04-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "nthkhanh/sc203-v29-test-core-p05-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "nthkhanh/sc203-v29-test-core-p06-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T07:24:00.953424+00:00",
+    "kernel_ref": "nthkhanh/sc203-v29-test-core-p07-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "nthkhanh",
+      "pages": 2,
+      "scoped_refs": 8,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145937551,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T07:27:10.221480+00:00",
+  "remote_log": {
+    "kernel_ref": "nthkhanh/sc203-v29-test-core-p07-r1",
+    "bytes": 2548,
+    "sha256": "9ac6982e015aea31e0c51158e3594408b65b36a7eda8733c93da87827bb66ec1",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

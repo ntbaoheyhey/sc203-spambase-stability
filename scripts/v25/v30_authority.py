@@ -14,10 +14,16 @@ def allowed(manifest):
             if (manifest.get('kernel_ref') != 'hoangan269/sc203-v30-h2-geometry-r1'
                 or manifest.get('data_scope') != 'external_duration_metadata'
                 or manifest.get('source_ids') != []): return False
-        elif manifest.get('phase') == 'inference':
+        elif manifest.get('phase') in ['inference', 'scoring', 'aggregate']:
             cohort = Path('outputs/v26/cohorts/k1plus_train64.json')
             ids = json.loads(cohort.read_text())['source_ids'][:16]
-            parts = {f'aajayagh/sc203-v30-h2-length-infer-p{p}-r1': ids[8*p:8*(p+1)] for p in range(2)}
+            if manifest['phase'] == 'inference':
+                parts = {f'aajayagh/sc203-v30-h2-length-infer-p{p}-r1': ids[8*p:8*(p+1)] for p in range(2)}
+            elif manifest['phase'] == 'scoring':
+                parts = {f'aajayagh/sc203-v30-h2-length-score-l{label}-p{p}-r1': ids[4*p:4*(p+1)]
+                    for label in ['10', '20', '20p1', '25', '29p9', '30'] for p in range(4)}
+            else:
+                parts = {'aajayagh/sc203-v30-h2-length-aggregate-r1': ids}
             if (manifest.get('account') != 'aajayagh'
                 or manifest.get('data_scope') != 'train16_length_grid'
                 or manifest.get('kernel_ref') not in parts

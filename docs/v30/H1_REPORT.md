@@ -9,3 +9,5 @@ Ngày19/11/2026. [Prereg](prereg/H1.md) giữ bốn arm khái niệm trên TRAIN
 Exact upstream PR5 head `cdf43061f2474e54ec91bd0b4903eb3e5d15a229`; giữ credit clock fix của upstream. PR5 trả đủ1323000 samples; scoring common bỏ2040 mẫu ngoài support chung, nên chưa chứng minh chất lượng toàn input hoặc khắc phục shortfall của K1+. Adapter giữ final unused carry encode; baseline lịch sử thiếu hardware pins. Runtime, khi có, chỉ mô tả đường thực thi đã đo, không claim hardware-matched speedup hoặc riêng chi phí clock.
 
 K1+ WIN64 và các K khác không đổi; H2 sẽ kiểm miền độ dài riêng. Localisation test60 vẫn ưu tiên1. F8 trống, readiness NOT_READY_FOR_TARGET_SUBMISSION.
+
+Tiến độ 2026-11-19T09:01:30.004985+00:00: 9/16shards scoring COMPLETE/verified; đủ16packages đã commit, dispatcher tiếp tục. Chưa đủ64/aggregate, chưa quality verdict.

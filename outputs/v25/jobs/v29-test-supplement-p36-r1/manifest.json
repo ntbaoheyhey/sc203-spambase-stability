@@ -125,12 +125,33 @@
     "localisation_features.py": "fc46d99554bd33a6197f0295711889c381cc4123c7aa16714b6fbcc1b7c97643"
   },
   "script_sha256": "822f6cd930a6c3607a303c0999a7b0b3a5e76a24eedafeede2196acffe25a2b2",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v29-test-supplement-p36-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-supplement-p36-r1/collected/v29-localisation-supplement/1449375.json",
+      "bytes": 149517,
+      "sha256": "bc3a552bc3e7d21938f0e368f1d9ebffa7ee7b4bd625c0c3ce9ac62f008ec410"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-supplement-p36-r1/collected/v29-localisation-supplement/features-subprocess.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-supplement-p36-r1/collected/v29-localisation-supplement/result.json",
+      "bytes": 152591,
+      "sha256": "515094446d589c76dd54425aaeb2399908636f229e66cfac0a98e2fab6704368"
+    }
+  ],
+  "start_utc": "2026-11-19T07:54:45.555861+00:00",
+  "end_utc": "2026-11-19T08:55:41.255837+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.4621538909675,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -227,5 +248,83 @@
     ],
     "script_unchanged": true,
     "scientific_sources_unchanged": true
-  }
+  },
+  "v29_pre_submit_readback": [
+    {
+      "path": "docs/v29/REQUEST_v29b.md",
+      "sha256": "b833bcb6358d54ffbaab53ec81a058a911d636a74be3e9868ea2836387559b59"
+    },
+    {
+      "path": "docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "docs/v29/LEARNING_v29.md",
+      "sha256": "77c5f10cec413901a6d2f4c40e036b77e7785587454dd95dc2b7a4e4b7e4e991"
+    },
+    {
+      "path": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "75a1ae133581f55a40dfb230c55c3e746c70b2b3e43122c4d2dd530021c84693"
+    },
+    {
+      "path": "docs/v29/TEST_SUBSET_RULING.md",
+      "sha256": "e271449a04208cdac56c870c52495345d15dfd4687c1cb134cdefc1bd9efb137"
+    },
+    {
+      "path": "docs/v26/STATE.md",
+      "sha256": "26d8ecc736294f6d103e8d98a522749b066f3bf041889cb66ed4599f185cf726"
+    }
+  ],
+  "submission_commit": "29d12e1fa2ebb3207e19fd295698f350e9f4b805",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T07:54:42.618052+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "doanemily/sc203-v29-test-supplement-p32-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "doanemily/sc203-v29-test-supplement-p33-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "doanemily/sc203-v29-test-supplement-p34-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "doanemily/sc203-v29-test-supplement-p35-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T07:54:45.555824+00:00",
+    "kernel_ref": "doanemily/sc203-v29-test-supplement-p36-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "doanemily",
+      "pages": 2,
+      "scoped_refs": 7,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145942205,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T08:55:37.532073+00:00",
+  "remote_log": {
+    "kernel_ref": "doanemily/sc203-v29-test-supplement-p36-r1",
+    "bytes": 6800,
+    "sha256": "4842af2adff11c337c1a37f25228256445612ade83cde863240dda9f791a2989",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

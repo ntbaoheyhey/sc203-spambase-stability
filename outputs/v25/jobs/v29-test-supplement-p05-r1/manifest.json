@@ -125,12 +125,33 @@
     "localisation_features.py": "fc46d99554bd33a6197f0295711889c381cc4123c7aa16714b6fbcc1b7c97643"
   },
   "script_sha256": "5c6cfdf22e05d7e85c53d1a0bd3401406f1b9c881edf58856b4ea114073913b1",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v29-test-supplement-p05-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-supplement-p05-r1/collected/v29-localisation-supplement/1995219.json",
+      "bytes": 152431,
+      "sha256": "14a2ac1b167b101dbf305261e7257e7cd4075600371bf42694f9b132eac8786f"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-supplement-p05-r1/collected/v29-localisation-supplement/features-subprocess.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-supplement-p05-r1/collected/v29-localisation-supplement/result.json",
+      "bytes": 155505,
+      "sha256": "1556d21e039b6c5c951467f78e887341ffc19f8b50d901d9864adf75ac1e0499"
+    }
+  ],
+  "start_utc": "2026-11-19T07:43:13.223335+00:00",
+  "end_utc": "2026-11-19T08:54:50.061559+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 0.5119597475183333,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -227,5 +248,83 @@
     ],
     "script_unchanged": true,
     "scientific_sources_unchanged": true
-  }
+  },
+  "v29_pre_submit_readback": [
+    {
+      "path": "docs/v29/REQUEST_v29b.md",
+      "sha256": "b833bcb6358d54ffbaab53ec81a058a911d636a74be3e9868ea2836387559b59"
+    },
+    {
+      "path": "docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "docs/v29/LEARNING_v29.md",
+      "sha256": "77c5f10cec413901a6d2f4c40e036b77e7785587454dd95dc2b7a4e4b7e4e991"
+    },
+    {
+      "path": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "75a1ae133581f55a40dfb230c55c3e746c70b2b3e43122c4d2dd530021c84693"
+    },
+    {
+      "path": "docs/v29/TEST_SUBSET_RULING.md",
+      "sha256": "e271449a04208cdac56c870c52495345d15dfd4687c1cb134cdefc1bd9efb137"
+    },
+    {
+      "path": "docs/v26/STATE.md",
+      "sha256": "26d8ecc736294f6d103e8d98a522749b066f3bf041889cb66ed4599f185cf726"
+    }
+  ],
+  "submission_commit": "29d12e1fa2ebb3207e19fd295698f350e9f4b805",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T07:43:11.818140+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "hngnguynqucc/sc203-v29-test-supplement-p00-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "hngnguynqucc/sc203-v29-test-supplement-p02-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "hngnguynqucc/sc203-v29-test-supplement-p03-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "hngnguynqucc/sc203-v29-test-supplement-p04-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T07:43:13.223305+00:00",
+    "kernel_ref": "hngnguynqucc/sc203-v29-test-supplement-p05-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hngnguynqucc",
+      "pages": 2,
+      "scoped_refs": 6,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145940483,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T08:54:46.962525+00:00",
+  "remote_log": {
+    "kernel_ref": "hngnguynqucc/sc203-v29-test-supplement-p05-r1",
+    "bytes": 6804,
+    "sha256": "f9e68801de3ecf5c5a9c53cebcd309e11a8af179e5a1f0d11e2f9626032aaf7a",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

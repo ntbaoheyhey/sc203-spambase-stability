@@ -309,3 +309,6 @@ AGR43-C1 CLOSED 2026-11-19T06:33:05.638327+00:00: SHA03f8f990…, giữ mẫu1/2
 
 
 AGR47-C1 CLOSED 2026-11-19: đã nhập SHA cd35c0903daeb7dbc315ead10f5c24441ec9f98a3524d1b73ba0a915ff27f003, kiểm lại3/4/5 trên nguồn gốc. Giữ phạm vi hẹp, loại attribution review ởclaim1 và phân loại không nguồn ởclaim8; khôngC2. Xem docs/v30/AGR47_C1_REVIEW.md. Thứ tự còn lại D4-C1→D6→D7→D9→D10→D8→D5; không giao lại file đã xong.
+
+
+D4-C1 CLOSED 2026-11-19T09:00:53.242415+00:00: nhập SHA ef447054820f9380ad858b1a4c8538e947ebf5639be858bd450a6e7eeaaffe06; kiểm lại1/2/4. Loại attribution residual cho Demucs4.0.1 và nguồn a1b2c3d trả404; chỉ nhận output export rescale/clamp. KhôngC2, xem docs/v30/D4_C1_REVIEW.md. D6→D7→D9→D10→D8→D5 tiếp tục; không giao lại hoặc đợi Codex.

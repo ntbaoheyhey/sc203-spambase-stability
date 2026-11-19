@@ -310,3 +310,10 @@ Chỉ đổi orchestration cho package chưa tồn tại; inference/test60/H1 hi
 Hai exact refs nthkhanh/sc203-v29-test-core-p00-r1 và maitvng/sc203-v29-test-core-p15-r1 ERROR ở Extras.__init__: /kaggle/temp/v20-visqol thiếu parent, sau bootstrap PASS và trước vòng nguồn/metric. Đây là lỗi wrapper của Codex. Bounded preparer cũ đã kết thúc; dispatcher/remote jobs không hủy. R1 PREPARED được giữ và đánh dấu SUPERSEDED_PRE_SUBMIT; các ref đã submit tiếp tục tới terminal và được dispatcher thu trước tạo replacement. Một remedy: tạo /kaggle/temp bằng mkdir(parents=True,exist_ok=True) trước Extras; không thay evaluator, source/cohort, floor, thresholds, bootstrap hoặc dữ liệu. Không fixture/parity.
 
 Mapping attempt cố định tại outputs/v29/provenance/core_scoring_attempts.json:20packages core cũ chuyểnr2 sau ERROR/thu hoặc superseded;10core chưa tạo dùngr1 sửa wrapper. Supplementr1 và six-owner routing giữ nguyên. Aggregate lấy exact attempts từ mapping, không subset/quality selection. Trường previous_failed_ref cũng trỏ package superseded trước submit; không tuyên bố chúng đã chạy/lỗi. Dùng nguồn sửa giống nhau cho cả30 core, không thay metric theo outcomes.
+
+
+## 2026-11-19T09:00:53.242415+00:00 — tiếp tục v30: phục hồi controller và khóa H2-Q scorer
+
+Người dùng xác nhận tiếp tục; STOP root/W hiện vắng, disk113GiB. Dispatcher40141 đã mất tiến trình; khởi động đúng một dispatcher48170/caffeinate48172 sau kiểm committed input pins và live exactrefs, không hủy/resubmit. Automation cùngID giữ nguyên. Kiểm kê49packages còn thiếu:28core và21supplement; khác handoff20supplement vì p54 chưa có package. Chuẩn bị đúng mapping, commit batch6 rồi sole dispatcher admit. Giữ12original core ERROR và8superseded; lỗi temp trước metric có proof, remedy1 đã khóa không đổi.
+
+H2-Q inference16×sáu length đã verified; khóa scoring/aggregate theo H2_IMPLEMENTATION trước quality outcome. Tái dùng evaluator/cache/bootstrap, tail10s đúng common;10000draws/seed20261119 và margins không đổi. Không fixture mới, không local numerical compute, không K rerun hoặc official test. D4-C1 đóng1/1 với exclusions đã kiểm.

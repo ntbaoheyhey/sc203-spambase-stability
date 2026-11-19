@@ -1,6 +1,6 @@
-# H2 — census độ dài hoàn tất; quality grid chưa chạy
+# H2 — census độ dài hoàn tất; inference grid đã kiểm, đang chuẩn bị scoring
 
-H2-G: **COMPLETE_DESCRIPTIVE_GEOMETRY**. H2 toàn bộ: **INCOMPLETE_H2_Q_NOT_RUN**. Đây là bảng dựng từ số đã tính trên Kaggle, không tính lại census trên Mac. [Prereg](prereg/H2.md), [receipt kiểm](../../outputs/v30/provenance/v30-h2-geometry-r1_verified.json), [result gốc](../../outputs/v25/jobs/v30-h2-geometry-r1/collected/h2-geometry/result.json).
+H2-G: **COMPLETE_DESCRIPTIVE_GEOMETRY**. H2 toàn bộ: **INCOMPLETE_H2_Q_SCORING**. Đây là bảng dựng từ số đã tính trên Kaggle, không tính lại census trên Mac. [Prereg](prereg/H2.md), [receipt kiểm](../../outputs/v30/provenance/v30-h2-geometry-r1_verified.json), [result gốc](../../outputs/v25/jobs/v30-h2-geometry-r1/collected/h2-geometry/result.json).
 
 Catalog FMA có106574 ID;106558 duration hợp lệ,16 duration bằng0 được giữ trong danh sách invalid. Không dùng audio. Archive SHA1 tác giả đã được worker kiểm; SHA256 archive `d9527a5297a65da31c5676484d5047c3e2b8a8060ce72a46e26158be736bf265`, tracks.csv `f73260fd112b8cd42bcd4f7c8918fc66b19d9d4c7b97f4faedce524b59e95d6b`. Census CSV8.509.495 bytes giữ trên Kaggle; dispatcher đã stream kiểm SHA256 `09d8e8bfce2a3c8eb96fff44af3572de525f695cbe42bf4013f707432727080f`, khớp result.
 
@@ -25,4 +25,4 @@ Nominal clock chunk1323000/stride882000; native PR5 clock1320960/880640. Tỷ l�
 
 Đây là census một catalog, không mẫu đại diện mọi nhạc hoặc mọi input SonicMaster; duration metadata không là số mẫu chính xác. Sensitivity±1s không là confidence interval. Bins giữ theo duration gốc khi dịch. Count hình học không đo chất lượng hoặc GPU speedup. Không có audio access/model/metric/bootstrap ở H2-G.
 
-H2-Q còn phải thực hiện đúng16 nguồn TRAIN và grid10/20/20.1/25/29.9/30s đã khóa trước census, reuse30s, controls alias10/20s; không chọn grid từ bảng trên. Chưa có quality verdict hoặc generality full-song.
+H2-Q inference đã COMPLETE/verified trên đúng16 nguồn TRAIN, grid10/20/20.1/25/29.9/30s đã khóa trước census. Mỗi part kiểm77 output hashes; reuse30s, controls alias10/20s, tám execution mới/source. [Part0](../../outputs/v30/provenance/v30-h2-length-infer-p0-r1_verified.json), [part1](../../outputs/v30/provenance/v30-h2-length-infer-p1-r1_verified.json). Scoring24shards/aggregatefull16 đã viết và rà soát metadata/AST, cần chạy trên Kaggle. Chưa có quality verdict hoặc generality full-song; không chọn grid từ census.
