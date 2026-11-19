@@ -1,3 +1,9 @@
+## 2026-11-19T17:52:52.491009+00:00 — H4 đủ score16, mở aggregate; H2 đạt20/24
+
+Localisation core11/30, supplement60/60 và4/6bundles verified; core10RUNNING/9PREPARED, giữ routing và không verdict subset. H1 đủ16/16scores verified, aggregate RUNNING; H7 đủ4/4scores, aggregate sauH1. H2-Q20/24scores verified; states={"COMPLETE": 20, "RUNNING": 4}. H3 Apollo4/4scores verified/aggregate RUNNING, AudioSR3/4scores verified/p3 RUNNING, Resemble4scorers RUNNING. H4 đủ4/4scores verified, aggregateSUBMITTED cùng ownerhoangan269, package1b65202346 đã push. Chưa quality verdict H1/H2/H3 hoặc mechanism verdict H4. H5 COMPLETE; H6DRAFT/F8trống; K không chạy lại.
+
+Audit25refs gồm H5 đãverified từ trước (tên proof riêng h5_verified.json);19RUNNING/6COMPLETE, khôngduplicate, khôngactiveGPU, cap giữ. Snapshot tuần tự trong lúc dispatcher hoạt động. Năm proof mới đãpushf0d1c77ba3; helper không submit/collect/numerical execution. [Snapshot](../../outputs/v31/provenance/progress_20261119T175252Z.json), [audit25exactrefs](../../outputs/v31/provenance/wake_reconcile_20261119T175017Z.json).
+
 ## 2026-11-19T17:35:14.129586+00:00 — đối soát 34 refs, Apollo full16 aggregate đang chạy
 
 Localisation core 11/30, supplement 60/60 và 4/6 bundles verified; core còn 10 RUNNING và 9 PREPARED, giữ routing và không verdict subset. H1 đủ 16/16 score proofs, aggregate RUNNING. H2-Q 17/24 score proofs; states={"COMPLETE": 17, "RUNNING": 3, "SUBMITTED": 1, "PREPARED": 3}. H7 đủ 4/4 proofs, aggregate sau H1. H3 Apollo đủ 4/4 score proofs; aggregate đã commit b8118bb44c và RUNNING trên khanhvyk. AudioSR/Resemble mỗi model bốn scorers RUNNING; chưa có paired quality verdict. H4 bốn scorers RUNNING sau inference r2 verified16nguồn/48calls. H5 COMPLETE; H6 DRAFT/F8 trống, K không chạy lại.

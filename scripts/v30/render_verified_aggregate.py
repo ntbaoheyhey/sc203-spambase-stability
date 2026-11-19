@@ -124,7 +124,7 @@ def main():
         for key in ['contrasts', 'fad', 'whole_tradeoffs', 'runtime', 'per_arm']:
             if key in block:
                 table(lines, name + ' / ' + key, block[key])
-        for key in ['runtime_hardware', 'model_load_s', 'limitations']:
+        for key in ['runtime_hardware', 'model_load_s', 'runtime_records', 'limitations']:
             if key in block:
                 copied_json(lines, name + ' / ' + key, block[key])
         if 'runtime' in block:

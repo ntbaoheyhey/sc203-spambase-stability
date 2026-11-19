@@ -1,10 +1,10 @@
 # H3 — generality trên ba implementation đã khóa
 
-Trạng thái ngày19/11/2026: **chưa có verdict quality hoặc verdict H3 tổng**. Cả AudioSR, Resemble và Apollo inference đều đủ 16 nguồn đã COMPLETE/verified; Apollo đã đủ 4/4 score proofs, aggregate RUNNING; AudioSR/Resemble còn tám scorers RUNNING. Không đọc subset để chọn model, độ dài hoặc endpoint. [Prereg](prereg/H3.md) và [pins](../../outputs/v30/provenance/h3_source_pins.json) khóa trước outcome.
+Trạng thái ngày19/11/2026: **chưa có verdict quality hoặc verdict H3 tổng**. Cả AudioSR, Resemble và Apollo inference đều đủ 16 nguồn đã COMPLETE/verified; Apollo đã đủ 4/4 score proofs, aggregate RUNNING; AudioSR3/4scores đãverified, p3 và bốn Resemble scorers RUNNING. Không đọc subset để chọn model, độ dài hoặc endpoint. [Prereg](prereg/H3.md) và [pins](../../outputs/v30/provenance/h3_source_pins.json) khóa trước outcome.
 
 | Model / vai trò | Source commit | Geometry cấu hình | Bằng chứng hiện tại |
 |---|---|---|---|
-| AudioSR basic / positive | `d312fbab9f0e94087d9f2802d03cf184353cc805` | 28s input;15s chunk/2s overlap; starts0/13/26→0/13s | Inference16/16,24metadata hashes verified; bốn scorer RUNNING, chưa paired verdict |
+| AudioSR basic / positive | `d312fbab9f0e94087d9f2802d03cf184353cc805` | 28s input;15s chunk/2s overlap; starts0/13/26→0/13s | Inference16/16,24metadata hashes verified; 3/4score proofs verified, p3 RUNNING; chưa paired verdict |
 | Resemble Enhance / positive | `8e978149bfe8abab3eb77d965d579a111afdb0ff` | Cùng geometry; low-level API khác wrapper mặc định | Inference16/16,24metadata hashes verified; bốn scorer đã submit, chưa paired score16 aggregate |
 | Apollo / negative control | `e84bcacc59d5455f05d86a5c97dd4aeb3c14dbb6` | Hai plans đều0/13s | Inference16/16 và4/4scores verified; aggregate RUNNING trên khanhvyk; S_on alias waveform/record S_off |
 
