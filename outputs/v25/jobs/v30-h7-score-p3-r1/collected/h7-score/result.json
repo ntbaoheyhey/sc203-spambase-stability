@@ -1,0 +1,2187 @@
+{
+  "status": "COMPLETE_H7_SCORE",
+  "study": "H7",
+  "source_ids": [
+    "1934936",
+    "1795052",
+    "1391919",
+    "1918052",
+    "1550476",
+    "1982435",
+    "1264414",
+    "1907096",
+    "1134470",
+    "2131469",
+    "1277444",
+    "1444970",
+    "1706333",
+    "1934713",
+    "1997785",
+    "1716283"
+  ],
+  "n_sources": 16,
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "h7_score_worker.py": "e43790e5c403ad9102a65915f0d8c8a3931edf2a9433ec527ddbb19f723776ef"
+  },
+  "cohort_sha256": "9d3f103ecf3c5483a815f728be2b53c802c346d56dacec86cf2c4321991765fb",
+  "prereg_sha256": "171b5fe147d5f6c380dc060c9a21bd94125c3ee7c013d58c06f913012fa16d76",
+  "source_pin_sha256": "688e3bf24827626e124cb0631664aad6754feb3c18dc9154d5906925d870a024",
+  "environment": {
+    "kernel_ref": "hoangan269/sc203-v30-h7-environment-r2",
+    "sha256": "af9dd7a011c28603aae324c8098c9a77dd5f944b265d1788acb568f0d0d1d981"
+  },
+  "packages": {
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "soundfile": "0.14.0"
+  },
+  "source_commit": "bca3c9cdaa505b2c1c2c4ef083c514db9f5f1d94",
+  "regions": {
+    "whole": [
+      0,
+      1320960
+    ],
+    "tail": [
+      882000,
+      1320960
+    ]
+  },
+  "settings": {
+    "sample_rate": 48000,
+    "full_scale_sine_db": 78.3,
+    "nsim_step_window": 8,
+    "nsim_channel_window": 5
+  },
+  "rows": [
+    {
+      "source_id": "1934936",
+      "item_id": "1934936_deg1",
+      "group": "Reverb",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1934936_deg1/C.wav",
+          "sha256": "d3a5334aaa2e9211f733eec2d792ef3d08dfb8e988b6f8e843ac94c07fa8df10",
+          "source_id": "1934936",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1934936_deg1/S_off.wav",
+          "sha256": "940e23309f924f1e6a43c5139d99a357a77facf945144ca904b4155068e0fb6c",
+          "source_id": "1934936",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1934936_deg1/S_on.wav",
+          "sha256": "9636d05441d29102c7dc82706932b7394b409827b1d72aa7aa5c9109446553be",
+          "source_id": "1934936",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1934936_deg1/P5.wav",
+          "sha256": "d2024873e7b649920d3d56f2aa5b13e8f8056ee6a158f013901e5433c947f8a5",
+          "source_id": "1934936",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.017771244049072266,
+              0.01794511079788208
+            ],
+            "distance": 0.0178583890174891,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.015703439712524414,
+              0.01604938507080078
+            ],
+            "distance": 0.015877354627829722,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.0157393217086792,
+              0.016238272190093994
+            ],
+            "distance": 0.015990743127961258,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.021571874618530273,
+              0.021540045738220215
+            ],
+            "distance": 0.021555966053069964,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.015558958053588867,
+              0.015497028827667236
+            ],
+            "distance": 0.015528024314105243,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.015067815780639648,
+              0.015007972717285156
+            ],
+            "distance": 0.01503792401699897,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 1.0823915004730225,
+            "outside_unit": 136
+          },
+          "S_off": {
+            "max_abs": 1.1079144477844238,
+            "outside_unit": 270
+          },
+          "S_on": {
+            "max_abs": 1.1079144477844238,
+            "outside_unit": 357
+          },
+          "P5": {
+            "max_abs": 1.1076565980911255,
+            "outside_unit": 295
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 1.056413173675537,
+            "outside_unit": 44
+          },
+          "S_off": {
+            "max_abs": 0.9981836676597595,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 1.0349565744400024,
+            "outside_unit": 87
+          },
+          "P5": {
+            "max_abs": 1.0269793272018433,
+            "outside_unit": 45
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1795052",
+      "item_id": "1795052_deg4",
+      "group": "Dynamics",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1795052_deg4/C.wav",
+          "sha256": "9140493ab5a81d3bbccbbf96364ffa06d0a24dca6c4df52c186b6974f40b752b",
+          "source_id": "1795052",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1795052_deg4/S_off.wav",
+          "sha256": "a7686871811f6be6b60852f15e091944c07b5cb93ad950aa98d8a330b1f86c85",
+          "source_id": "1795052",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1795052_deg4/S_on.wav",
+          "sha256": "5df5419517d5ce0d5be4c7b13ebb35ad2fcd19f7304bfe0ffd875e657d442aa8",
+          "source_id": "1795052",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1795052_deg4/P5.wav",
+          "sha256": "986d896a78544026190a5bac4e536068a14ebe0f76a98be11d2361a6de888815",
+          "source_id": "1795052",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.013052880764007568,
+              0.012662291526794434
+            ],
+            "distance": 0.012859069230487269,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.009638309478759766,
+              0.00928950309753418
+            ],
+            "distance": 0.009465513124164148,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.009672582149505615,
+              0.009272336959838867
+            ],
+            "distance": 0.00947457329212584,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.018149375915527344,
+              0.017852723598480225
+            ],
+            "distance": 0.018001660840139957,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.009101390838623047,
+              0.008808672428131104
+            ],
+            "distance": 0.008956227585973031,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.009106993675231934,
+              0.00878000259399414
+            ],
+            "distance": 0.008944992435750247,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 0.9914513230323792,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 1.0120933055877686,
+            "outside_unit": 6
+          },
+          "S_on": {
+            "max_abs": 1.012093186378479,
+            "outside_unit": 7
+          },
+          "P5": {
+            "max_abs": 1.0120948553085327,
+            "outside_unit": 6
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 0.980437695980072,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 0.9196788668632507,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 1.003752589225769,
+            "outside_unit": 1
+          },
+          "P5": {
+            "max_abs": 0.9989196062088013,
+            "outside_unit": 0
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1391919",
+      "item_id": "1391919_deg7",
+      "group": "Dynamics+EQ+Stereo",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1391919_deg7/C.wav",
+          "sha256": "0b42f1b19a8338c10b7c06fa58555e446fcceb2d5baf8876cfb7ac1f5f4dc18a",
+          "source_id": "1391919",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1391919_deg7/S_off.wav",
+          "sha256": "743bfbcb174fbb6e68e2f255da47a918b1eb2fe35c9e6a1e3e5947727069d6da",
+          "source_id": "1391919",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1391919_deg7/S_on.wav",
+          "sha256": "d014f4898136bd85f55f36ccfb834b12c96651ec95fbcdd5a51b3ca31606327c",
+          "source_id": "1391919",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1391919_deg7/P5.wav",
+          "sha256": "29c05260acd10f7272e8e7ae8f9e891b33856664720a2e84cdd23bce686d4c79",
+          "source_id": "1391919",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.013112187385559082,
+              0.013570725917816162
+            ],
+            "distance": 0.013343426470935081,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.012569725513458252,
+              0.01293933391571045
+            ],
+            "distance": 0.01275586848603297,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.013150334358215332,
+              0.013356566429138184
+            ],
+            "distance": 0.013253851525289542,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.013486027717590332,
+              0.01430821418762207
+            ],
+            "distance": 0.013903199934520187,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.012263774871826172,
+              0.012829065322875977
+            ],
+            "distance": 0.012549603403403909,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.013605296611785889,
+              0.01396864652633667
+            ],
+            "distance": 0.013788168509131482,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 1.0556995868682861,
+            "outside_unit": 2624
+          },
+          "S_off": {
+            "max_abs": 1.1044166088104248,
+            "outside_unit": 18006
+          },
+          "S_on": {
+            "max_abs": 1.1044161319732666,
+            "outside_unit": 22540
+          },
+          "P5": {
+            "max_abs": 1.1776623725891113,
+            "outside_unit": 17438
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 1.054162621498108,
+            "outside_unit": 662
+          },
+          "S_off": {
+            "max_abs": 1.0358824729919434,
+            "outside_unit": 17
+          },
+          "S_on": {
+            "max_abs": 1.0971697568893433,
+            "outside_unit": 4533
+          },
+          "P5": {
+            "max_abs": 1.0421196222305298,
+            "outside_unit": 74
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1918052",
+      "item_id": "1918052_deg2",
+      "group": "EQ",
+      "vocal_class": "vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1918052_deg2/C.wav",
+          "sha256": "be23627733299eb39c0576cae9215f4e302b86965295ed0814121ae5cae56599",
+          "source_id": "1918052",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1918052_deg2/S_off.wav",
+          "sha256": "7f724376c508951a86085e40da636daad92dc60fd481fff61c7dc5cc711d810b",
+          "source_id": "1918052",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1918052_deg2/S_on.wav",
+          "sha256": "d7379f9ed792c8ab2d1541a7ce3c216402021c7175bc02e990d4e1a69c6ce215",
+          "source_id": "1918052",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1918052_deg2/P5.wav",
+          "sha256": "5eb60289d13fed6e387e7628bfb14eb0f93040f9c0347332ac4f34afdf38da7f",
+          "source_id": "1918052",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.013924181461334229,
+              0.014322280883789062
+            ],
+            "distance": 0.0141246337843201,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.011204719543457031,
+              0.011168718338012695
+            ],
+            "distance": 0.011186733423153272,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.011159718036651611,
+              0.01117098331451416
+            ],
+            "distance": 0.011165352096345216,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.0179365873336792,
+              0.018656015396118164
+            ],
+            "distance": 0.01829983709816701,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.010307371616363525,
+              0.010239183902740479
+            ],
+            "distance": 0.010273334332921229,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.010242700576782227,
+              0.010243237018585205
+            ],
+            "distance": 0.010242968801195513,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 1.119438648223877,
+            "outside_unit": 1182
+          },
+          "S_off": {
+            "max_abs": 1.162056803703308,
+            "outside_unit": 4396
+          },
+          "S_on": {
+            "max_abs": 1.2275662422180176,
+            "outside_unit": 6701
+          },
+          "P5": {
+            "max_abs": 1.228074550628662,
+            "outside_unit": 6732
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 1.0986391305923462,
+            "outside_unit": 446
+          },
+          "S_off": {
+            "max_abs": 1.061721920967102,
+            "outside_unit": 50
+          },
+          "S_on": {
+            "max_abs": 1.2275662422180176,
+            "outside_unit": 2355
+          },
+          "P5": {
+            "max_abs": 1.228074550628662,
+            "outside_unit": 2382
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1550476",
+      "item_id": "1550476_deg2",
+      "group": "Stereo",
+      "vocal_class": "vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1550476_deg2/C.wav",
+          "sha256": "7d00d2ccbc16ad5bda9f655fb6290d110af3c630ab0f31af6bedd8cac8761d1e",
+          "source_id": "1550476",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1550476_deg2/S_off.wav",
+          "sha256": "f3c249f7ca24e6e3e4f3042cbb0e37f525779e0df0797a7174a48b78a594a85e",
+          "source_id": "1550476",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1550476_deg2/S_on.wav",
+          "sha256": "a27c3da6dcd5da714000b80224669af35a06e5a61f01cd384d9a8ddab285b947",
+          "source_id": "1550476",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1550476_deg2/P5.wav",
+          "sha256": "bb297817676e828d5b21ed15f844c3cc9b1e8b549d220db4e1adbe2b71fca8c2",
+          "source_id": "1550476",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.01600426435470581,
+              0.015976428985595703
+            ],
+            "distance": 0.01599035272698963,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.014022767543792725,
+              0.013865351676940918
+            ],
+            "distance": 0.01394428174400702,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.014155983924865723,
+              0.014043033123016357
+            ],
+            "distance": 0.01409962162923515,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.01788705587387085,
+              0.018226981163024902
+            ],
+            "distance": 0.01805781839193542,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.012436866760253906,
+              0.012798964977264404
+            ],
+            "distance": 0.012619214700240846,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.012767910957336426,
+              0.013116717338562012
+            ],
+            "distance": 0.012943489173213784,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 1.0035768747329712,
+            "outside_unit": 2
+          },
+          "S_off": {
+            "max_abs": 0.9943322539329529,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 1.000747561454773,
+            "outside_unit": 1
+          },
+          "P5": {
+            "max_abs": 0.9874382019042969,
+            "outside_unit": 0
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 1.0035768747329712,
+            "outside_unit": 2
+          },
+          "S_off": {
+            "max_abs": 0.9943322539329529,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 1.000747561454773,
+            "outside_unit": 1
+          },
+          "P5": {
+            "max_abs": 0.9874382019042969,
+            "outside_unit": 0
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1982435",
+      "item_id": "1982435_deg7",
+      "group": "Amplitude+EQ+Reverb",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1982435_deg7/C.wav",
+          "sha256": "ae237286819898ebaeee38e9116a8c68ea436ccf0f6bead18a3e6b78f21d6d6c",
+          "source_id": "1982435",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1982435_deg7/S_off.wav",
+          "sha256": "98e7375689c662d225d7991be51902d81123e372b96621524354846e78d8ce46",
+          "source_id": "1982435",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1982435_deg7/S_on.wav",
+          "sha256": "7b6be330e7ebb3ca85864330ec94bf2ccead4135487d7c76b61fc4b9ceab2381",
+          "source_id": "1982435",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1982435_deg7/P5.wav",
+          "sha256": "7abf5403b95ac3d6d1afcf9ec809c4308b0cd014a41d29148e0f54bbc50c416b",
+          "source_id": "1982435",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.02334880828857422,
+              0.02346128225326538
+            ],
+            "distance": 0.02340511283313944,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.022889792919158936,
+              0.022914588451385498
+            ],
+            "distance": 0.02290219404094669,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.022924304008483887,
+              0.023113012313842773
+            ],
+            "distance": 0.02301885154056603,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.02285480499267578,
+              0.022621631622314453
+            ],
+            "distance": 0.022738517195597156,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.02129662036895752,
+              0.021318495273590088
+            ],
+            "distance": 0.02130756062844336,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.021281957626342773,
+              0.021584749221801758
+            ],
+            "distance": 0.021433888114123403,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 1.141783356666565,
+            "outside_unit": 2052
+          },
+          "S_off": {
+            "max_abs": 1.0874160528182983,
+            "outside_unit": 2457
+          },
+          "S_on": {
+            "max_abs": 1.1100215911865234,
+            "outside_unit": 3605
+          },
+          "P5": {
+            "max_abs": 1.087836503982544,
+            "outside_unit": 2763
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 1.141783356666565,
+            "outside_unit": 783
+          },
+          "S_off": {
+            "max_abs": 1.0010926723480225,
+            "outside_unit": 1
+          },
+          "S_on": {
+            "max_abs": 1.1100215911865234,
+            "outside_unit": 1144
+          },
+          "P5": {
+            "max_abs": 1.039442539215088,
+            "outside_unit": 229
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1264414",
+      "item_id": "1264414_deg4",
+      "group": "Amplitude",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1264414_deg4/C.wav",
+          "sha256": "54c55106b9932a87993a0e461939c35ee9d230e4bb7119b322b3a4698a47da09",
+          "source_id": "1264414",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1264414_deg4/S_off.wav",
+          "sha256": "1190e7183be696bc6db62774bebfde10c0949e72a16db66b07d7d694452cf04c",
+          "source_id": "1264414",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1264414_deg4/S_on.wav",
+          "sha256": "a47ad1e2bfa1b98a744c5e9dbbfc5149617f53860d4e147a4a582e94d7f3d0a1",
+          "source_id": "1264414",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1264414_deg4/P5.wav",
+          "sha256": "ba9df0ccccca1537c2357a21534e221c71b7622cf3b1ae09eac84de626ce9b16",
+          "source_id": "1264414",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.012798428535461426,
+              0.012085020542144775
+            ],
+            "distance": 0.012446836836750422,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.011410713195800781,
+              0.010575592517852783
+            ],
+            "distance": 0.01100108023651509,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.011532843112945557,
+              0.01070857048034668
+            ],
+            "distance": 0.01112834111627533,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.014918267726898193,
+              0.01497960090637207
+            ],
+            "distance": 0.014948965771677905,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.010870575904846191,
+              0.010759890079498291
+            ],
+            "distance": 0.010815374589580989,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.01073753833770752,
+              0.010647356510162354
+            ],
+            "distance": 0.010692542499523568,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 1.0255236625671387,
+            "outside_unit": 206
+          },
+          "S_off": {
+            "max_abs": 0.9105675220489502,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 0.9105690121650696,
+            "outside_unit": 0
+          },
+          "P5": {
+            "max_abs": 0.99177086353302,
+            "outside_unit": 0
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 1.0255236625671387,
+            "outside_unit": 52
+          },
+          "S_off": {
+            "max_abs": 0.8744213581085205,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 0.8896569013595581,
+            "outside_unit": 0
+          },
+          "P5": {
+            "max_abs": 0.99177086353302,
+            "outside_unit": 0
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1907096",
+      "item_id": "1907096_deg2",
+      "group": "Reverb",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1907096_deg2/C.wav",
+          "sha256": "5c231092bfe897afd31231251fb5157a9189bfed49d078fdd2ee85a617a33e39",
+          "source_id": "1907096",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1907096_deg2/S_off.wav",
+          "sha256": "afaed190f6a20ff3f973e1ed5b6896c1d652635a6e1e185977d7e352c1d881fb",
+          "source_id": "1907096",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1907096_deg2/S_on.wav",
+          "sha256": "49571a05b63782dfa12a6c60b14c14c5e7509521f70f63c435da390ce3896951",
+          "source_id": "1907096",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1907096_deg2/P5.wav",
+          "sha256": "1faa1871ef79f8a0fba48fe388e7320d35c80f5c12c6467a4a049936aa75d118",
+          "source_id": "1907096",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.028317630290985107,
+              0.029123544692993164
+            ],
+            "distance": 0.028723414149276264,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.02529376745223999,
+              0.024679601192474365
+            ],
+            "distance": 0.024988571257152512,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.026249349117279053,
+              0.02651512622833252
+            ],
+            "distance": 0.02638257235359363,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.03750663995742798,
+              0.03981137275695801
+            ],
+            "distance": 0.03867617769176261,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.025604546070098877,
+              0.024959981441497803
+            ],
+            "distance": 0.025284317797952652,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.028574466705322266,
+              0.02908480167388916
+            ],
+            "distance": 0.028830763395226257,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 1.073026180267334,
+            "outside_unit": 212
+          },
+          "S_off": {
+            "max_abs": 1.1387910842895508,
+            "outside_unit": 11672
+          },
+          "S_on": {
+            "max_abs": 1.138790488243103,
+            "outside_unit": 16445
+          },
+          "P5": {
+            "max_abs": 1.1388882398605347,
+            "outside_unit": 15102
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 1.0361638069152832,
+            "outside_unit": 83
+          },
+          "S_off": {
+            "max_abs": 1.0837730169296265,
+            "outside_unit": 262
+          },
+          "S_on": {
+            "max_abs": 1.1003081798553467,
+            "outside_unit": 5035
+          },
+          "P5": {
+            "max_abs": 1.0619382858276367,
+            "outside_unit": 3630
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1134470",
+      "item_id": "1134470_deg1",
+      "group": "Dynamics",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1134470_deg1/C.wav",
+          "sha256": "e623fa921fc27e9ba27fd1526aaf005107178b8a737a3566a44a67ce6a73783b",
+          "source_id": "1134470",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1134470_deg1/S_off.wav",
+          "sha256": "fe8abc55d6cfee7f1f76a7de2d5743c25fe3b2fab738480e7ea0979351b3784d",
+          "source_id": "1134470",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1134470_deg1/S_on.wav",
+          "sha256": "c6b9282a7da296614b8f5ba760de17669ac04211210947cb72e6b22260e1fb63",
+          "source_id": "1134470",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1134470_deg1/P5.wav",
+          "sha256": "dd314c0109ebcd7da7d1eb7f8c927342a2e9bb3fcd18f10bc9072fa4b6978670",
+          "source_id": "1134470",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.016138136386871338,
+              0.01600062847137451
+            ],
+            "distance": 0.01606952951271787,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.013309299945831299,
+              0.013682186603546143
+            ],
+            "distance": 0.013497031068023118,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.01329660415649414,
+              0.013670206069946289
+            ],
+            "distance": 0.013484699034262753,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.019868850708007812,
+              0.01977306604385376
+            ],
+            "distance": 0.01982101623569923,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.011864125728607178,
+              0.012586474418640137
+            ],
+            "distance": 0.012230634030893112,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.011664271354675293,
+              0.012450039386749268
+            ],
+            "distance": 0.012063554761493536,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 0.6819018721580505,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 0.8399187922477722,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 0.8399178385734558,
+            "outside_unit": 0
+          },
+          "P5": {
+            "max_abs": 0.8398298621177673,
+            "outside_unit": 0
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 0.6532860398292542,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 0.5542047619819641,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 0.7804047465324402,
+            "outside_unit": 0
+          },
+          "P5": {
+            "max_abs": 0.7701767086982727,
+            "outside_unit": 0
+          }
+        }
+      }
+    },
+    {
+      "source_id": "2131469",
+      "item_id": "2131469_deg6",
+      "group": "EQ+Reverb",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/2131469_deg6/C.wav",
+          "sha256": "e908152ea4ae9f3084283f8c18259c4b193b47394a587ee51ee9af84c60d8213",
+          "source_id": "2131469",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/2131469_deg6/S_off.wav",
+          "sha256": "9baf0fc699125a70fdcce75856aea2d1ebc2887f994fe10071b633ae81c43c0f",
+          "source_id": "2131469",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/2131469_deg6/S_on.wav",
+          "sha256": "f6ef190af9a2658c100a222fe070b4caf9d1c716157537a857aa5321229e1bba",
+          "source_id": "2131469",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/2131469_deg6/P5.wav",
+          "sha256": "2bcb03d5320fe794dd4205e9d393b3603413111667b110c3a59d169b0d34c89d",
+          "source_id": "2131469",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.017869532108306885,
+              0.017833948135375977
+            ],
+            "distance": 0.017851748988055638,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.013333022594451904,
+              0.013338327407836914
+            ],
+            "distance": 0.013335675264920379,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.013765692710876465,
+              0.013783514499664307
+            ],
+            "distance": 0.013774606487532296,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.02634716033935547,
+              0.025678396224975586
+            ],
+            "distance": 0.026014927355602457,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.011677145957946777,
+              0.01148378849029541
+            ],
+            "distance": 0.011580870774968393,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.013045191764831543,
+              0.012683451175689697
+            ],
+            "distance": 0.012865592911081344,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 1.0099087953567505,
+            "outside_unit": 2
+          },
+          "S_off": {
+            "max_abs": 1.0055791139602661,
+            "outside_unit": 19
+          },
+          "S_on": {
+            "max_abs": 1.0055791139602661,
+            "outside_unit": 45
+          },
+          "P5": {
+            "max_abs": 1.005411148071289,
+            "outside_unit": 47
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 0.9998414516448975,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 0.9332647323608398,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 1.0025216341018677,
+            "outside_unit": 26
+          },
+          "P5": {
+            "max_abs": 1.002294659614563,
+            "outside_unit": 25
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1277444",
+      "item_id": "1277444_deg2",
+      "group": "Dynamics",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1277444_deg2/C.wav",
+          "sha256": "69e3a40130e75ed37d8c2d3f7ee0283e78aa777843e9f0c57fd5ad51fa276abc",
+          "source_id": "1277444",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1277444_deg2/S_off.wav",
+          "sha256": "f4b864d93b7f1480beb988be1c7bb5d3c9f2afb88579d3ba08dfb7cc5bf11f05",
+          "source_id": "1277444",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1277444_deg2/S_on.wav",
+          "sha256": "8bbf3edd95f8b1216e48bef2a58458da3e16f646190df217151a8f59d5ab4993",
+          "source_id": "1277444",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1277444_deg2/P5.wav",
+          "sha256": "fed88e0f47782308516c242357f7349b52b9eb2425822b526cab62ac3fb416f1",
+          "source_id": "1277444",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.015110790729522705,
+              0.014201343059539795
+            ],
+            "distance": 0.014663119401514952,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.01102679967880249,
+              0.010408103466033936
+            ],
+            "distance": 0.010721915148799359,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.011012792587280273,
+              0.010442018508911133
+            ],
+            "distance": 0.010731201030427536,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.02161860466003418,
+              0.020596623420715332
+            ],
+            "distance": 0.021113798376673144,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.010399341583251953,
+              0.00941532850265503
+            ],
+            "distance": 0.009919544248050447,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.010214269161224365,
+              0.009487807750701904
+            ],
+            "distance": 0.0098577327619544,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 0.8096139430999756,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 1.0194144248962402,
+            "outside_unit": 312
+          },
+          "S_on": {
+            "max_abs": 1.0194144248962402,
+            "outside_unit": 376
+          },
+          "P5": {
+            "max_abs": 1.020749807357788,
+            "outside_unit": 406
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 0.7348774671554565,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 0.9377992153167725,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 1.0153058767318726,
+            "outside_unit": 64
+          },
+          "P5": {
+            "max_abs": 1.004335880279541,
+            "outside_unit": 65
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1444970",
+      "item_id": "1444970_deg1",
+      "group": "Stereo",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1444970_deg1/C.wav",
+          "sha256": "957005e0691b0fed5f8aff6f68ab3eec7f144bc142b266bf934a03183067c31d",
+          "source_id": "1444970",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1444970_deg1/S_off.wav",
+          "sha256": "b95e6b0a12362d9eff9298cc2e54d132f63c595607e4cc553aa46650727d3c25",
+          "source_id": "1444970",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1444970_deg1/S_on.wav",
+          "sha256": "619e6b1953c6f51aaee2dd83e14f336525af3bcea50d5c0e73123eea875a5a8d",
+          "source_id": "1444970",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1444970_deg1/P5.wav",
+          "sha256": "0b02e63ffeaa85e824d6b49fea6ccf9dbbe2f9f438f3d41dd097c3add58840cc",
+          "source_id": "1444970",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.0160558819770813,
+              0.016317784786224365
+            ],
+            "distance": 0.016187363071104254,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.015363514423370361,
+              0.015393197536468506
+            ],
+            "distance": 0.01537836314166513,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.015267908573150635,
+              0.015603959560394287
+            ],
+            "distance": 0.015436848547558321,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.01713848114013672,
+              0.01723402738571167
+            ],
+            "distance": 0.017186320660954192,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.015059947967529297,
+              0.014980971813201904
+            ],
+            "distance": 0.015020511796417587,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.014894604682922363,
+              0.015076756477355957
+            ],
+            "distance": 0.014985957335753156,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 0.7937858700752258,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 0.7199866771697998,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 0.7604364156723022,
+            "outside_unit": 0
+          },
+          "P5": {
+            "max_abs": 0.7252645492553711,
+            "outside_unit": 0
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 0.7937858700752258,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 0.6988630890846252,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 0.7604364156723022,
+            "outside_unit": 0
+          },
+          "P5": {
+            "max_abs": 0.6904675364494324,
+            "outside_unit": 0
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1706333",
+      "item_id": "1706333_deg4",
+      "group": "Reverb",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1706333_deg4/C.wav",
+          "sha256": "9164093c54e685901d1165fbc0b908f2e6ee131274ab8599e9c92dc6b61e7e5d",
+          "source_id": "1706333",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1706333_deg4/S_off.wav",
+          "sha256": "05bc01332b03da7e9a17d89e81862a04a7a4584c79bb7a0501f73e81064de77e",
+          "source_id": "1706333",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1706333_deg4/S_on.wav",
+          "sha256": "f266f2d8cc9a9f3cabf3c618df35a4fb0404c5bdc783581286b695c1fa7f7962",
+          "source_id": "1706333",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1706333_deg4/P5.wav",
+          "sha256": "16f7a504b3b9478d434b5f307a41fc04d46ea62bd743fc4c12fa5257792fe546",
+          "source_id": "1706333",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.015727221965789795,
+              0.015207111835479736
+            ],
+            "distance": 0.015469352946035088,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.01505500078201294,
+              0.01440662145614624
+            ],
+            "distance": 0.01473437800395903,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.015367507934570312,
+              0.014804720878601074
+            ],
+            "distance": 0.01508873852269248,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.01599264144897461,
+              0.015876829624176025
+            ],
+            "distance": 0.01593484074960547,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.014414727687835693,
+              0.013739585876464844
+            ],
+            "distance": 0.014081203683833445,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.014476895332336426,
+              0.014607429504394531
+            ],
+            "distance": 0.014542308881145388,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 1.0175591707229614,
+            "outside_unit": 16
+          },
+          "S_off": {
+            "max_abs": 1.0146147012710571,
+            "outside_unit": 1
+          },
+          "S_on": {
+            "max_abs": 1.071384310722351,
+            "outside_unit": 8
+          },
+          "P5": {
+            "max_abs": 0.9878222942352295,
+            "outside_unit": 0
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 1.017285704612732,
+            "outside_unit": 9
+          },
+          "S_off": {
+            "max_abs": 0.8847870230674744,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 1.071384310722351,
+            "outside_unit": 7
+          },
+          "P5": {
+            "max_abs": 0.8870030641555786,
+            "outside_unit": 0
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1934713",
+      "item_id": "1934713_deg2",
+      "group": "EQ",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1934713_deg2/C.wav",
+          "sha256": "b7a12949129cd83f0d0f017293f9ad410c3e309a9abe60b7a8f9999f8281e176",
+          "source_id": "1934713",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1934713_deg2/S_off.wav",
+          "sha256": "6a1f453eda35c461be3b96d33f022cb4ce5a74df0487c4c4b8058f8adf220043",
+          "source_id": "1934713",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1934713_deg2/S_on.wav",
+          "sha256": "c6332e584eed59810e125a132cfc90f81335e04f0cf8a65bf70b47d9a73b0d26",
+          "source_id": "1934713",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1934713_deg2/P5.wav",
+          "sha256": "0dd6b03c4e8242b2a68c94ba0f30f9d540be46797ad579985cd69bf4589c6b35",
+          "source_id": "1934713",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.011558949947357178,
+              0.011598408222198486
+            ],
+            "distance": 0.011578695893196909,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.010493695735931396,
+              0.010842740535736084
+            ],
+            "distance": 0.010669645554647052,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.010686099529266357,
+              0.010935187339782715
+            ],
+            "distance": 0.010811360814105013,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.01333397626876831,
+              0.013492107391357422
+            ],
+            "distance": 0.013413274861047134,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.010478317737579346,
+              0.012560546398162842
+            ],
+            "distance": 0.011566383800265135,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.010813415050506592,
+              0.012868046760559082
+            ],
+            "distance": 0.011885212923764925,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 0.894071638584137,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 0.5717654824256897,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 0.6429428458213806,
+            "outside_unit": 0
+          },
+          "P5": {
+            "max_abs": 0.622742772102356,
+            "outside_unit": 0
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 0.894071638584137,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 0.4965355694293976,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 0.6429428458213806,
+            "outside_unit": 0
+          },
+          "P5": {
+            "max_abs": 0.622742772102356,
+            "outside_unit": 0
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1997785",
+      "item_id": "1997785_deg4",
+      "group": "Amplitude",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1997785_deg4/C.wav",
+          "sha256": "26177e3cd19c2c14b12af0522630b71894e2aa292ee2fa489686b4827d8940b5",
+          "source_id": "1997785",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1997785_deg4/S_off.wav",
+          "sha256": "c29c94a39c93fcf785296009a3da554cfec4049a4b47a0b8c1067fbb09808d8f",
+          "source_id": "1997785",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1997785_deg4/S_on.wav",
+          "sha256": "24745648bd2cc0bc86cab14f9f67eb5e121cf8739c2a38a64cc54b7999b4b4f2",
+          "source_id": "1997785",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1997785_deg4/P5.wav",
+          "sha256": "5707b5455eb226c9cfd266b6d83b0272790988c4e30231f88203bb2965213503",
+          "source_id": "1997785",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.013772189617156982,
+              0.012827634811401367
+            ],
+            "distance": 0.01330829481386708,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.012235283851623535,
+              0.010448038578033447
+            ],
+            "distance": 0.011376811527354112,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.012095034122467041,
+              0.010451912879943848
+            ],
+            "distance": 0.011303369702738607,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.016848087310791016,
+              0.016440868377685547
+            ],
+            "distance": 0.016645723160085564,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.01174163818359375,
+              0.01136082410812378
+            ],
+            "distance": 0.011552800345590527,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.01177901029586792,
+              0.011393606662750244
+            ],
+            "distance": 0.01158791086295604,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 0.9983698725700378,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 0.6556433439254761,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 0.6556437015533447,
+            "outside_unit": 0
+          },
+          "P5": {
+            "max_abs": 0.6633580327033997,
+            "outside_unit": 0
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 0.9071821570396423,
+            "outside_unit": 0
+          },
+          "S_off": {
+            "max_abs": 0.5510430932044983,
+            "outside_unit": 0
+          },
+          "S_on": {
+            "max_abs": 0.5741910338401794,
+            "outside_unit": 0
+          },
+          "P5": {
+            "max_abs": 0.6258652210235596,
+            "outside_unit": 0
+          }
+        }
+      }
+    },
+    {
+      "source_id": "1716283",
+      "item_id": "1716283_deg1",
+      "group": "Stereo",
+      "vocal_class": "no_vocal",
+      "input_pins": {
+        "C": {
+          "path": "fresh-stage/audio/1716283_deg1/C.wav",
+          "sha256": "38157eb3d83b4e9245f58b34310a22b1f07d65645a3495ca9d89066b8a670736",
+          "source_id": "1716283",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-stage-scale-p2-r1",
+          "verified": true
+        },
+        "S_off": {
+          "path": "k1plus-inference/audio/1716283_deg1/S_off.wav",
+          "sha256": "50fc00e36cd0c4c9eb6be67ff7305290c99ae43d3d261eae0f31d8d7183d9ed4",
+          "source_id": "1716283",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "S_on": {
+          "path": "k1plus-inference/audio/1716283_deg1/S_on.wav",
+          "sha256": "243cb69814201870be67c82c896fed15848c631a782d1650c8c0078765de98c4",
+          "source_id": "1716283",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v26-k1plus-inference-scale-p2-r1",
+          "verified": true
+        },
+        "P5": {
+          "path": "h1-inference/audio/1716283_deg1/P5.wav",
+          "sha256": "4a0e38156717c77e8ecd547391e412d6b6e9629069261aa65b3094bf64e03908",
+          "source_id": "1716283",
+          "frames": 1323000,
+          "source_ref": "aajayagh/sc203-v30-h1-infer-p3-r1",
+          "verified": true
+        }
+      },
+      "scores": {
+        "whole": {
+          "S_off": {
+            "channel_distances": [
+              0.01442861557006836,
+              0.014011383056640625
+            ],
+            "distance": 0.01422152949630832,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.012375712394714355,
+              0.012056052684783936
+            ],
+            "distance": 0.012216928083912348,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.012367725372314453,
+              0.01201474666595459
+            ],
+            "distance": 0.012192513447440967,
+            "error": null
+          }
+        },
+        "tail": {
+          "S_off": {
+            "channel_distances": [
+              0.018434882164001465,
+              0.01733982563018799
+            ],
+            "distance": 0.017895731799593216,
+            "error": null
+          },
+          "S_on": {
+            "channel_distances": [
+              0.01249992847442627,
+              0.012295424938201904
+            ],
+            "distance": 0.012398098367829034,
+            "error": null
+          },
+          "P5": {
+            "channel_distances": [
+              0.012441933155059814,
+              0.012111961841583252
+            ],
+            "distance": 0.012278056040899663,
+            "error": null
+          }
+        }
+      },
+      "resampled_amplitude": {
+        "whole": {
+          "C": {
+            "max_abs": 1.0615646839141846,
+            "outside_unit": 34
+          },
+          "S_off": {
+            "max_abs": 1.0366756916046143,
+            "outside_unit": 32
+          },
+          "S_on": {
+            "max_abs": 1.0379412174224854,
+            "outside_unit": 43
+          },
+          "P5": {
+            "max_abs": 1.0697261095046997,
+            "outside_unit": 48
+          }
+        },
+        "tail": {
+          "C": {
+            "max_abs": 1.0615646839141846,
+            "outside_unit": 18
+          },
+          "S_off": {
+            "max_abs": 1.01788330078125,
+            "outside_unit": 1
+          },
+          "S_on": {
+            "max_abs": 1.0379412174224854,
+            "outside_unit": 12
+          },
+          "P5": {
+            "max_abs": 1.0697261095046997,
+            "outside_unit": 10
+          }
+        }
+      }
+    }
+  ],
+  "missing": [],
+  "coverage_complete": true,
+  "metric_calls": 192,
+  "model_calls": 0,
+  "new_inference_calls": 0,
+  "bootstrap_calls": 0,
+  "official_split": "train",
+  "test_accessed": false,
+  "internal_dtw": true,
+  "internal_energy_matching": true,
+  "external_alignment": false,
+  "external_normalization": false,
+  "stereo_aggregation": "RMS channel distances",
+  "predicted_mos": false,
+  "wall_s": 159.56993463100002
+}

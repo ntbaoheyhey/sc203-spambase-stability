@@ -6,6 +6,30 @@ import subprocess
 
 
 def allowed(manifest):
+    if manifest.get('study') == 'H3':
+        prereg = Path('docs/v30/prereg/H3.md')
+        cohort = Path('outputs/v30/cohorts/h3_train16.json')
+        if not prereg.is_file() or not cohort.is_file(): return False
+        ids = json.loads(cohort.read_text())['source_ids']
+        owners = {'audiosr':'mnhcutephoomaique','resemble':'gianghuongtruong','apollo':'khanhvyk'}
+        parts = {'gianghuongtruong/sc203-v30-h3-environment-r1':('resemble','environment',[])}
+        for model, owner in owners.items():
+            parts[owner+'/sc203-v30-h3-'+model+'-infer-r1'] = (model,'inference',ids)
+            parts[owner+'/sc203-v30-h3-'+model+'-aggregate-r1'] = (model,'aggregate',ids)
+            for part in range(4):
+                parts[f'{owner}/sc203-v30-h3-{model}-score-p{part}-r1'] = (model,'scoring',ids[4*part:4*(part+1)])
+        expected = parts.get(manifest.get('kernel_ref'))
+        if (expected is None or manifest.get('account') != owners[expected[0]]
+            or (manifest.get('model'),manifest.get('phase'),manifest.get('source_ids')) != expected
+            or manifest.get('new_test_compute') is not False
+            or manifest.get('v30_authority') != str(prereg)
+            or manifest.get('data_scope') != ('no_audio_environment' if expected[1]=='environment'
+                                              else 'h3_reused_train16_28s')): return False
+        for path in [prereg,cohort,Path('docs/v30/REQUEST_v30.md')]:
+            result = subprocess.run(['git','show','HEAD:'+str(path)],capture_output=True)
+            if result.returncode or result.stdout != path.read_bytes(): return False
+        return (manifest.get('prereg_sha256') == hashlib.sha256(prereg.read_bytes()).hexdigest()
+                and manifest.get('cohort_sha256') == hashlib.sha256(cohort.read_bytes()).hexdigest())
     if manifest.get('study') == 'H7':
         prereg = Path('docs/v30/prereg/H7.md')
         cohort = Path('outputs/v26/cohorts/k1plus_train64.json')

@@ -337,3 +337,8 @@ R1 build thành công nhưng Python wrapper getter không được C++ binding c
 ## 2026-11-19T09:49:59.189079+00:00 — H7 aggregate và concordance trước metric
 
 Bổ sung đúng contrast mô tả S_on−S_off vào H1 aggregate chưa được chuẩn bị/chạy để H7 có đủ ba cặp đã khóa. Dùng nguyên64nguồn, evaluator, bootstrap10000/seed20261119/draws; không thêm model/metric hoặc đổi hai primary/gates H1. K1+ verdict cũ vẫn nguyên; contrast này chỉ mô tả hậu K, không một kiểm định xác nhận mới. H7 aggregate đòi đủ bốn score receipts và full H1 aggregate verified; chỉ embed scalar JSON đã thu, không waveform/embedding transport. Positive/negative/uncertain báo song song PQ/ViSQOL với Zimtohrli, giữ khác biệt raw-clock với internal DTW/energy matching, không majority vote hoặc đổi primary. Chỉ kiểm AST/metadata cục bộ, không numerical fixture.
+
+
+## 2026-11-19T10:09:36.988569+00:00 — H3 mới: actual-device feasibility và phạm vi configured chunking
+
+Theo REQUEST_v30§H3, chọn AudioSR/Resemble positive và Apollo negative trước quality; giữ AudioSR cũ parked NOT_CHEAP_AT_LOCKED_SETTINGS. Receipt cost-r2 cho actual T4 total15636037632/reserved15315501056bytes và execution hữu hạn, không OOM/metric. H3 bỏ reserved14GiB gate của nghiên cứu cũ, dùng hoàn tất/finite/full support/peak≤actual total của GPU, không đổi precision/model/steps. Không probe/fixture mới. Full16 TRAIN reused,28s/15s/2s và source-bootstrap10000/20261119 đã khóa trong docs/v30/prereg/H3.md; Resemble low-level settings và speech→music scope khai báo rõ. Scientific gates trong prereg không được nới. Localisation routing/priority không đổi; quota mới đọc, không reservation.
