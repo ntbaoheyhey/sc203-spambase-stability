@@ -16,3 +16,5 @@ Readiness: NOT_READY_FOR_TARGET_SUBMISSION. Bài A là audit stopping policy; b�
 H1 numerical/structural và H2-G descriptive đã ghi riêng tại [H1](H1_REPORT.md), [H2](H2_REPORT.md); H2-G không đổi thành quality verdict. Không rerender reading copy chỉ vì wake; H3 hoàn tất với hai NULL không cung cấp quality replication; official test/F8 còn thiếu nên hồ sơ chưa ready. Các limitation selection TRAIN, nhãn tự động, pseudo-reference, metric không thay người nghe và CI pointwise giữ nguyên.
 
 [Phương pháp bài A](PAPER_METHODS_v30.md) phân biệt input coverage, valid output/native clock và effect của toàn stopping policy; không dùng geometry thay quality evidence.
+
+[Kết quả bài A](PAPER_RESULTS_v30.md) nối H1/H2-G/H3/H4/H5/H7 thành phần Results, giữ các kết quả âm cạnh gain và phân biệt quality với timing. H2-Q và localisation chỉ được bổ sung sau aggregate đủ cohort; không thay các report/receipt đã render.

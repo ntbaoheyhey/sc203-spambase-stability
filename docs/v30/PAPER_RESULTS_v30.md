@@ -1,0 +1,53 @@
+# Kết quả bài A — đối chứng upstream, miền áp dụng và kết quả âm
+
+Bản thảo20/11/2026, chỉ tổng hợp các aggregate đủ cohort đã verified. Các số dưới đây được chép và làm tròn từ báo cáo Kaggle; không chạy lại metric hoặc bootstrap. [Kết quả K](../v28/PAPER_RESULTS_DRAFT.md) giữ verdict gốc; [methods v30](PAPER_METHODS_v30.md) mô tả các nghiên cứu bổ sung. H2-Q chưa có aggregate hoàn chỉnh, localisation test60 chưa có verdict và H6/F8 chưa cho phép official evaluation. Vì vậy đây chưa là kết quả xác nhận cuối của phương pháp.
+
+## 1. Đối chứng upstream thu hẹp claim incremental
+
+Trên64 nguồn TRAIN tái dùng, PR5 cải thiện so với baseline theo cả primary raw và aligned sensitivity. Raw tail PQ tăng0,250546 [CI95:0,183708;0,327760] và tail ViSQOL tăng0,196547 [0,162861;0,232092]. Cả năm whole non-inferiority gates đều đạt. Whole FAD có delta−0,001353 [−0,008967;0,005101]: đạt NI theo margin đã khóa, chưa có superiority. Các endpoint/runtime đủ64, không missing. [H1: bảng đầy đủ và proof](H1_REPORT.md).
+
+Tuy nhiên, strict stopping thêm vào PR5 không đổi execution plan ở input30s đã khóa. Native clock của PR5 dùng chunk1320960 và stride880640; input1323000 vẫn cần hai starts0/880640. PR5+K1+ alias chính waveform và timing record của PR5 trên64 nguồn, cho `NULL_STRUCTURAL_IDENTICAL_PLAN`. Delta0 và CI[0;0] biểu diễn identity cấu trúc, không phải hai execution độc lập hoặc kiểm định equivalence.
+
+Contrast K1+ nominal−PR5 đã prereg cho mục đích mô tả: raw tail PQ+0,056507 [0,014000;0,108347], ViSQOL+0,024073 [0,007869;0,042346]. Các khoảng này không đo lợi ích incremental của PR5+K1+−PR5. Common support1320960 loại2040 mẫu cuối mà K1+ nominal không có valid output; kết quả không chứng minh fidelity toàn input. Runtime PR5−baseline là+0,548976 [0,036904;1,167875] s/source, nhưng baseline lịch sử thiếu hardware pins và PR5 giữ final unused carry/export. Không nhận hardware-matched speedup hoặc tác dụng riêng của clock từ timing này.
+
+## 2. Prevalence hình học có mẫu số riêng
+
+H2-G đọc duration metadata của catalog FMA:106558/106574 ID hợp lệ;16 duration bằng0 được giữ trong danh sách invalid. Với nominal clock,52531 tracks (49,2980%) có một chunk dư theo quy tắc input coverage. Với native PR5 clock, con số là53484 (50,1924%). Tỷ lệ calls dư tương ứng chỉ3,4316% và3,4779% trên tổng calls gốc. [H2-G: census, bins, sensitivity±1s và hashes](H2_REPORT.md).
+
+Hai mẫu số trả lời hai câu hỏi khác nhau. Tỷ lệ tracks có extra start không phải tỷ lệ audio bị suy giảm, tỷ lệ người dùng được lợi hoặc phần trăm GPU runtime tiết kiệm. Duration catalog có độ phân giải hữu hạn; sensitivity±1s đã khóa không là confidence bound cho độ dài thật. H2-Q kiểm sáu prefixes10/20/20.1/25/29.9/30s trên16 TRAIN nguồn, với24/24 score proofs đã đủ; chỉ aggregate toàn grid mới quyết định `WIN_SHORT_GRID`, `NULL_SHORT_GRID` hoặc `INCOMPLETE`. Không diễn giải score từng length trong bản thảo này.
+
+## 3. Generality của pattern không đồng nghĩa replication chất lượng
+
+H3 chọn trước outcome hai configured implementations có cùng pattern input coverage (AudioSR và Resemble Enhance), cùng Apollo làm đối chứng cấu trúc. Input28s, chunk15s và overlap2s cho hai candidates giảm starts0/13/26s xuống0/13s. Apollo có cùng plan0/13s cho cả hai policy và dùng alias. Mỗi model có đủ16 TRAIN nguồn tái dùng, full aggregate không missing; bootstrap10000/seed20261119, CI pointwise. [H3: prereg, pins, tất cả NI và raw/aligned](H3_REPORT.md).
+
+| Model | Raw tail PQ Δ [CI95] | Raw tail ViSQOL Δ [CI95] | Quality verdict raw/aligned | Paired runtime Δ s/source [CI95] |
+|---|---|---|---|---|
+| AudioSR | −0,024562 [−0,073109;0,004172] | −0,033970 [−0,050477;−0,018130] | NULL / NULL; whole NI5/5 PASS | −20,204688 [−29,746862;−10,557539] |
+| Resemble Enhance | 0,064807 [−0,006067;0,146604] | −0,085185 [−0,255901;0,004826] | NULL / NULL; whole ViSQOL NI FAIL | −16,539453 [−17,053510;−16,181564] |
+| Apollo | 0 [0;0], alias | 0 [0;0], alias | Structural identity | 0 [0;0], cùng timing record |
+
+AudioSR giảm thời gian nhưng tail ViSQOL giảm với CI loại0. Năm whole NI đạt không chứng nhận tail được bảo toàn. Resemble có tail PQ point estimate dương nhưng CI cắt0, còn whole ViSQOL lowerCI−0,090095 thấp hơn margin−0,02. Runtime giảm không đáp ứng quality gate của hai model.
+
+Summary H3 là `POLICY_CLASS_OBSERVED_QUALITY_MIXED`, tên nhánh prereg bao gồm trường hợp ít nhất một candidate NULL. Ở đây cả hai đều NULL; nhãn MIXED không hàm ý có một quality WIN. Pattern input coverage xuất hiện ở các implementations đã kiểm, nhưng cải thiện quality không được replication trong hai cấu hình này. Apollo chỉ xác nhận adapter có cùng plan; alias không hiệu chuẩn false-positive rate, equivalence hoặc independent replication.
+
+Phạm vi gồm context low-level không mặc định và speech→music của Resemble, native preprocessing/stitch riêng từng model, TRAIN reuse, FAD16 bias và timing có export. Arm order gắn với worker; không nhận dạng riêng order effect. Các kết quả không xếp hạng absolute quality giữa models hoặc cho phép thay model/length/endpoint để tìm kết quả dương.
+
+## 4. Padding và carry chưa giải quyết cơ chế
+
+H4 giữ saved first decoded chunk và baseline Z1, chỉ chạy48 final-chunk calls mới cho factorial zero/reflect×carryON/OFF trên16 TRAIN nguồn. P là reflect−zero, C là carryOFF−ON và I là tương tác. Rule đã khóa yêu cầu hai tail metrics PQ/ViSQOL và raw/aligned cùng dấu, với adjusted intervals loại0. Full aggregate cho `NO_RESOLVED_MECHANISM`; cả P/C/I đều `UNRESOLVED`. [H4: toàn bộ12 hàng primary và các whole trade-offs](H4_REPORT.md).
+
+| Contrast raw | PQ mean / adjusted interval | ViSQOL mean / adjusted interval |
+|---|---|---|
+| P | 0,005809 / [−0,055043;0,057090] | 0,004317 / [−0,013117;0,020252] |
+| C | 0,010225 / [−0,001736;0,029312] | −0,000531 / [−0,003788;0,002574] |
+| I | 0,003710 / [−0,006752;0,015547] | −0,003044 / [−0,010309;0,003103] |
+
+Adjusted intervals dùng quantiles0.05/12 và1−0.05/12; mọi interval raw/aligned đều chứa0. Aligned carry PQ CI95 riêng lẻ là[0,000202;0,023892], nhưng adjusted interval[−0,001559;0,029372] và ViSQOL không resolve. Chọn endpoint này sẽ bỏ rule prereg. Kết quả không chứng minh pad/carry vô tác động hoặc tương đương, cũng không phân rã toàn bộ nguyên nhân của K1+. Nominal clock, first chunk cố định và TRAIN reuse giới hạn diễn giải. Runtime chỉ phản ánh phần execution mới; không so với full baseline để nhận speedup.
+
+## 5. Multiplicity và metric bổ sung giữ vai trò giới hạn
+
+H5 kiểm sáu target-superiority claims hồi cứu, Bonferroni2 trong mỗi OR claim rồi Holm6. K1+/K2/K5/K7a còn qua điều chỉnh, p Holm lần lượt0,00119988/0,00119988/0,00639936/0,03479652; K3 và K7b không reject. Đây không là verdict WIN mới. Whole NI/FAD và lịch sử pilot/selection chưa có family-wise guarantee chung: `COMPOSITE_WIN_FWER_NOT_ESTABLISHED`. P nhỏ không thay effect size hoặc xác nhận ý nghĩa cảm nhận. [H5](H5_REPORT.md).
+
+H7 Zimtohrli đủ64 nguồn cho ba contrasts K1+ nominal−baseline, PR5−baseline và K1+ nominal−PR5, ở whole/tail. Cả sáu endpoint có CI theo chiều distance giảm;12 đối chiếu dấu với H1 raw PQ/ViSQOL là `CONCORDANT_SIGN`. Đây là đồng thuận mô tả trên cùng outputs, không12 replication độc lập hoặc human validation. Zimtohrli có internal DTW/energy matching; contrast nominal−PR5 vẫn chỉ mô tả trên common support. [H7: toàn bộ CI và settings](H7_REPORT.md).
+
+Các nghiên cứu hoàn tất hỗ trợ câu chuyện hẹp về tác động phụ thuộc implementation của stopping policy. H1 thu hẹp claim incremental sau upstream fix; H3 không cho replicated quality benefit; H4 giữ cơ chế chưa giải quyết. Localisation chỉ được diễn giải khi đủ60 nguồn/90 score proofs/sáu bundles; test60 không là final official evaluation. H6/F8 còn DRAFT và đánh giá `NOT_READY_FOR_TARGET_SUBMISSION` giữ nguyên. [Claim-to-evidence và các phần còn thiếu](PAPER_PLAN_v30.md).
