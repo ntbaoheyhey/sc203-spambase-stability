@@ -166,3 +166,5 @@ K6 đã KILL oracle, V0 đã KILL tuyến thử; không mở deployable/V1. K5 q
 ## 2026-11-19T06:31:12.371383+00:00 — trạng thái hiện hành v29b/v30
 
 Localisation không còn bị chặn bởi native resum: ruling v29b giữ native vocal/residual acc đã áp dụng trước test. HTDemucs/SCNet test60 đủ60 verified. Mel r1 ERROR ở tuple/list settings comparison, không phải chất lượng; remedy r2 đã submit theo dispatcher, mọi source/model setting giữ nguyên. Chưa test score/verdict; bước tiếp là verify Mel/index/scoring, không quay về historical TRAIN_SELECTION_INSUFFICIENT như gate hiện tại.
+
+- 2026-11-19T17:15:09.434623+00:00 — L1 public-review text chưa xác minh: forum challenge và public API403; giữ attribution review ngoài paper, khôngC2AGR47. Không chặn localisation/H1–H7 hoặc đổi gate. Evidence: outputs/v31/provenance/public_review_source_readback.json.

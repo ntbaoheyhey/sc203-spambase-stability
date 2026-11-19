@@ -1,4 +1,4 @@
-# H2 — census độ dài hoàn tất; inference grid đã kiểm, đang chuẩn bị scoring
+# H2 — census độ dài hoàn tất; inference grid đã kiểm, đang chấm scoring
 
 H2-G: **COMPLETE_DESCRIPTIVE_GEOMETRY**. H2 toàn bộ: **INCOMPLETE_H2_Q_SCORING**. Đây là bảng dựng từ số đã tính trên Kaggle, không tính lại census trên Mac. [Prereg](prereg/H2.md), [receipt kiểm](../../outputs/v30/provenance/v30-h2-geometry-r1_verified.json), [result gốc](../../outputs/v25/jobs/v30-h2-geometry-r1/collected/h2-geometry/result.json).
 
@@ -26,3 +26,5 @@ Nominal clock chunk1323000/stride882000; native PR5 clock1320960/880640. Tỷ l�
 Đây là census một catalog, không mẫu đại diện mọi nhạc hoặc mọi input SonicMaster; duration metadata không là số mẫu chính xác. Sensitivity±1s không là confidence interval. Bins giữ theo duration gốc khi dịch. Count hình học không đo chất lượng hoặc GPU speedup. Không có audio access/model/metric/bootstrap ở H2-G.
 
 H2-Q inference đã COMPLETE/verified trên đúng16 nguồn TRAIN, grid10/20/20.1/25/29.9/30s đã khóa trước census. Mỗi part kiểm77 output hashes; reuse30s, controls alias10/20s, tám execution mới/source. [Part0](../../outputs/v30/provenance/v30-h2-length-infer-p0-r1_verified.json), [part1](../../outputs/v30/provenance/v30-h2-length-infer-p1-r1_verified.json). Scoring24shards đã commitc81ca03d22; dispatcher sẽ admit khi còn slot sau H1. Aggregatefull16 đã viết và rà soát metadata/AST, chỉ mở sau đủ24proof. Chưa có quality verdict hoặc generality full-song; không chọn grid từ census.
+
+Tiến độ 2026-11-19T17:22:44.098285+00:00: 14/24 score proofs đã verified, bốn scorer RUNNING và sáu PREPARED theo snapshot. Giữ đủ sáu độ dài ×16 nguồn trước aggregate, không đọc subset để đổi grid/gate. [Snapshot trước proof Apollo p1](../../outputs/v31/provenance/progress_20261119T172124Z.json), [proof Apollo p1](../../outputs/v30/provenance/v30-h3-apollo-score-p1-r1_verified.json), [audit exact refs](../../outputs/v31/provenance/wake_reconcile_20261119T171914Z.json).

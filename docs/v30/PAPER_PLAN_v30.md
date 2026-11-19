@@ -5,8 +5,8 @@ Readiness: NOT_READY_FOR_TARGET_SUBMISSION. Bài A là audit stopping policy; b�
 | Claim dự kiến | Bằng chứng hiện có | Còn thiếu | Track lấp |
 |---|---|---|---|
 | Bỏ chunk dư cải thiện tail trong setup SonicMaster ghim | K1+ scale/prereg/CI/runtime; H1 đủ64 cho PR5+K1+=PR5 về cấu trúc trên30s | Score16/16 đã kiểm; PR5 so baseline còn aggregate64 | H1 bốn arms |
-| Là lỗi policy có miền áp dụng đo được | H2-G census106558 duration hợp lệ; khoảng49–50% catalog có chunk dư theo hai clock | Inference grid16×6 đã kiểm;12/24scores verified, còn scoring/aggregate; không suy census là quality/speedup | H2-Q |
-| Không chỉ một repo | AudioSR/Resemble code reading; Apollo early break | Prereg/cohort16/source pins đã khóa; Apollo/AudioSR inference16/16verified; Apollo scorer RUNNING, AudioSR scores đã đóng gói; Resemble inference đang chạy, chưa paired quality | H3, sau D6 kiểm3 dòng |
+| Là lỗi policy có miền áp dụng đo được | H2-G census106558 duration hợp lệ; khoảng49–50% catalog có chunk dư theo hai clock | Inference grid16×6 đã kiểm;14/24 scores verified, còn scoring/aggregate; không suy census là quality/speedup | H2-Q |
+| Không chỉ một repo | AudioSR/Resemble code reading; Apollo early break | Prereg/cohort16/source pins đã khóa; Cả ba inference 16/16 verified; 12 scorer đã submit, Apollo p1 verified; chưa paired quality aggregate | H3, sau D6 kiểm3 dòng |
 | Có cơ chế giải thích | Can thiệp stopping policy thay nhiều thành phần | Factorial pad×carry TRAIN16 đã khóa/code/package; r1 quota-cancel giữ; r2 đủ16nguồn/48calls verified, bốn scorers đã admit; chưa mechanism verdict | H4 |
 | K gains chịu kiểm tra multiplicity | Sáu verdict khóa; CI pointwise | H5 target Holm hoàn tất:4/6survive; compound WIN FWER chưa xác lập | H5 secondary, không đổi verdict |
 | Kết quả có xác nhận cuối | Reading copy16 trang đã kiểm | G3/final FREEZE/budget/F8 chưa đủ; gói dự thảo đã pin | H6 không execution |

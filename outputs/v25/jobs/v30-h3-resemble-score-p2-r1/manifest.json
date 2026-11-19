@@ -77,11 +77,11 @@
   },
   "script_sha256": "e0879acbe215df547203a9219f5a07eea4deef7a886760cd55c1a205b54b97de",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-19T17:18:29.273587+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -204,5 +204,42 @@
         "source_sha256": "0c5c4295a7c88576b52b02ed464aaa22e671e123051d622eafd9d54524122727"
       }
     }
-  ]
+  ],
+  "submission_commit": "5cf5784fe82312cabcd65b12c71d35a7d8be607c",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T17:18:27.024925+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "gianghuongtruong/sc203-v30-h3-resemble-score-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "gianghuongtruong/sc203-v30-h3-resemble-score-p1-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T17:18:29.273578+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-v30-h3-resemble-score-p2-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 5,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 146039388,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T17:22:54.386467+00:00"
 }
