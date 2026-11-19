@@ -317,3 +317,8 @@ Mapping attempt cố định tại outputs/v29/provenance/core_scoring_attempts.
 Người dùng xác nhận tiếp tục; STOP root/W hiện vắng, disk113GiB. Dispatcher40141 đã mất tiến trình; khởi động đúng một dispatcher48170/caffeinate48172 sau kiểm committed input pins và live exactrefs, không hủy/resubmit. Automation cùngID giữ nguyên. Kiểm kê49packages còn thiếu:28core và21supplement; khác handoff20supplement vì p54 chưa có package. Chuẩn bị đúng mapping, commit batch6 rồi sole dispatcher admit. Giữ12original core ERROR và8superseded; lỗi temp trước metric có proof, remedy1 đã khóa không đổi.
 
 H2-Q inference16×sáu length đã verified; khóa scoring/aggregate theo H2_IMPLEMENTATION trước quality outcome. Tái dùng evaluator/cache/bootstrap, tail10s đúng common;10000draws/seed20261119 và margins không đổi. Không fixture mới, không local numerical compute, không K rerun hoặc official test. D4-C1 đóng1/1 với exclusions đã kiểm.
+
+
+## 2026-11-19T09:14:03.379795+00:00 — H5 khóa phụ lục target-superiority trước p mới
+
+Đã đọc Hall–Wilson và R p.adjust. Chọn bootstrap-t null-centered10000/seed20261117, Bonferroni2 endpoint trong mỗi claim rồi Holm6. Giữ cả sáu K/cohort/support/raw/arm từ receipt gốc; không chọn theo p mới. Whole NI/FAD không có null test đã validated nên giữ CI/gate gốc và ghi COMPOSITE_WIN_FWER_NOT_ESTABLISHED; H5 không đổi WIN hoặc nhận FWER toàn lịch sử pilot/selection. Một CPU private hoangan269 ngoài owner localisation, không waveform/model/metric/embedding mới; payload chỉ copy scalar bytes/metadata. Prereg docs/v30/prereg/H5.md, trước package/submit. Không fixture thêm.

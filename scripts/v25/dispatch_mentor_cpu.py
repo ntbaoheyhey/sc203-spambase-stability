@@ -121,7 +121,7 @@ def rank(path):
 
 def candidate(path):
     name=path.parent.name
-    if name.startswith(('v30-h1-', 'v30-h2-')):
+    if name.startswith(('v30-h1-', 'v30-h2-', 'v30-h5-')):
         return True
     if name.startswith(('v26-k4-','v26-train-c-','v26-pilot-tests-','v26-k1plus-','v26-k6-',
                         'v26-boundary-tests-','v26-k2-','v26-k3-','v26-k5-','v26-k7-','v26-generality-','v28-v0-','v29-')):
@@ -132,7 +132,7 @@ def candidate(path):
 
 
 def launch_allowed(path):
-    if path.parent.name.startswith(('v30-h1-', 'v30-h2-')):
+    if path.parent.name.startswith(('v30-h1-', 'v30-h2-', 'v30-h5-')):
         from v30_authority import allowed
         if not allowed(read_json(path)):
             return False
