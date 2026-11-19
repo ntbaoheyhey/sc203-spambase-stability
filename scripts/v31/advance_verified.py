@@ -154,8 +154,28 @@ def main():
         execute(*command)
         commit(package_paths(job), 'Prepare verified v31 dependency ' + job)
         prepared.append(job)
+    # Existing renderers copy only full verified Kaggle results. Their receipts
+    # prevent repeated rendering, just as proofs prevent repeated verification.
+    reports = [
+        (f'v30-{track}-' + ('length-' if track == 'h2' else '') + 'aggregate-r1',
+         f'outputs/v30/provenance/{track}_report_rendered.json',
+         ['scripts/v30/render_verified_aggregate.py', track],
+         [f'docs/v30/results/{track.upper()}_AGGREGATE.md'])
+        for track in ['h2', 'h4']
+    ]
+    reports.append(('v29-test-aggregate-r1',
+        'outputs/v29/provenance/localisation_report_rendered.json',
+        ['scripts/v29/report_localisation.py'],
+        ['docs/v29/LOCALISATION_REPORT.md', 'docs/v26/CHAT_OUTBOX.md']))
+    rendered = []
+    for job, receipt, command, documents in reports:
+        if not proof(job).exists() or Path(receipt).exists():
+            continue
+        execute(*command)
+        commit([receipt, *documents], 'Report verified v31 aggregate ' + job)
+        rendered.append(job)
     print(json.dumps(dict(utc=datetime.now(timezone.utc).isoformat(),
-        verified=verified, prepared=prepared, alerts=alerts,
+        verified=verified, prepared=prepared, rendered=rendered, alerts=alerts,
         submission_calls=0, collection_calls=0, numerical_calls_local=0)), flush=True)
 
 

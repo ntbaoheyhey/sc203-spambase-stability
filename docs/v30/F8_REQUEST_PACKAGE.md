@@ -1,6 +1,6 @@
 # Gói chuẩn bị F8 — DRAFT_G3_FREEZE_F8_PENDING
 
-Ngày19/11/2026. Gói này chuẩn bị quyết định của nhóm cho Bài A; **chưa xin thực thi ngay**. Chưa có G3 PASS, `docs/v25/FREEZE.md` hoặc F8 được điền. H1 full64 đã verified (PR5−baseline WIN, incremental structural NULL); H3 generality và lựa chọn cuối còn thiếu. `m1_freeze.json` là detector freeze, không phải method freeze. [Prereg H6](prereg/H6.md), [snapshot ứng viên và pins](../../outputs/v30/f8/candidate_plan.json), [script kiểm metadata](../../scripts/v30/f8_readiness.py).
+Ngày19/11/2026, cập nhật20/11. Gói này chuẩn bị quyết định của nhóm cho Bài A; **chưa xin thực thi ngay**. Chưa có G3 PASS, `docs/v25/FREEZE.md` hoặc F8 được điền. H1 full64 đã verified (PR5−baseline WIN, incremental structural NULL); H3 full16 đã COMPLETE nhưng hai ứng viên đều quality NULL, không có replicated quality benefit. Lựa chọn cuối, protocol và tổng budget vẫn chưa chốt. `m1_freeze.json` là detector freeze, không phải method freeze. [Prereg H6](prereg/H6.md), [snapshot ứng viên và pins](../../outputs/v30/f8/candidate_plan.json), [script kiểm metadata](../../scripts/v30/f8_readiness.py).
 
 ## Cấu hình ứng viên cụ thể
 
@@ -30,4 +30,4 @@ Trước admission: G3 receipt PASS và committed FREEZE chứa code/config/weig
 
 Script hiện tại chỉ đọc snapshot/pins, không tạo ledger hoặc job. Nhóm có thể xét scope/cost assumptions trong gói này; quyết định thực thi chỉ có nghĩa khi G3/FREEZE/budget được hoàn chỉnh. Các phần thiếu được giữ hiển thị để không nhầm chuẩn bị H6 với quyền chạy official test.
 
-Cập nhật20/11/2026: snapshot candidate_plan.json giữ nguyên chronology và pins trước H1. Script metadata phân biệt danh sách thiếu lịch sử với current_train_evidence đã kiểm hash; H1 không còn là evidence thiếu. Điều này không chọn lại candidate/comparator, mở G3/F8 hoặc tạo official package. H3 chỉ được ghi hoàn tất khi full summary có proof hợp lệ; mọi thiếu hụt final protocol/budget vẫn giữ. [H1 report](H1_REPORT.md).
+Cập nhật20/11/2026: snapshot candidate_plan.json giữ nguyên chronology và pins trước H1. Script metadata phân biệt danh sách thiếu lịch sử với current_train_evidence đã kiểm hash; H1 và H3 không còn thiếu kết quả. H3 COMPLETE không có nghĩa generality quality PASS: formal POLICY_CLASS_OBSERVED_QUALITY_MIXED bao gồm AudioSR/Resemble đều NULL và Apollo structural NULL. Điều này không chọn lại candidate/comparator, mở G3/F8 hoặc tạo official package; mọi thiếu hụt final protocol/budget vẫn giữ. [H1 report](H1_REPORT.md), [H3 report](H3_REPORT.md).

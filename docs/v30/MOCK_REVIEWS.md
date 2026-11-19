@@ -10,7 +10,7 @@ Ngày19/11/2026. Đây là phản biện do Codex tự viết để kiểm claim
 |---|---|---|
 | K1+ có thêm gì sau PR5? | H1 đã có upstream-fix WIN/incremental structural NULL; contrast nominal−PR5 giữ mô tả | Đủ64 plan proofs, score/FAD/runtime và exact PR5 commit |
 | Lỗi xảy ra bao nhiêu và ở độ dài nào? | H2 khóa length grid, phân bố metadata thật và mẫu số; tách geometry khỏi quality | Bảng miền có chunk dư và paired outcome theo length |
-| Chỉ là bug một repo? | H3 chọn hai positive models và đối chứng âm trước outcome, kiểm D6 độc lập | Same-defect code pins và paired measurements; cost fail không thay quality evidence |
+| Chỉ là bug một repo? | H3 đã hoàn tất: cùng pattern input coverage ở hai implementation, cả hai quality NULL dù runtime giảm; Apollo là structural control | Không trả lời bằng claim replicated quality benefit; giữ paired negative outcomes và whole ViSQOL NI FAIL của Resemble |
 | Cơ chế bị nhập nhằng | H4 tách pad/carry theo giả thuyết trước outcome | Ablation đủ cohort, không chọn arm đẹp sau số |
 
 AudioSR đã thu hẹp thêm claim: full16 NULL raw/aligned, tail ViSQOL âm dù whole NI đạt và runtime giảm. Phải báo negative quality evidence cạnh timing; không dùng calls3→2 để suy mọi model cải thiện. Resemble cũng NULL raw/aligned, whole ViSQOL NI FAIL; H3 tổng đã COMPLETE với hai NULL. Không thay model hoặc threshold sau số.
@@ -23,12 +23,12 @@ H1 đãthu hẹp claim: không có incremental gain khi thêm strict stop vàoPR
 
 | Phản biện | Kế hoạch trả lời | Giới hạn phải giữ |
 |---|---|---|
-| Nhiều phép thử | H5 khóa họ sáu target-superiority claims, xử lý OR endpoints và Holm, đặt cạnh verdict gốc | Hồi cứu; không hiệu chuẩn toàn lịch sử selection/pilot, không nhận CI endpoints là p-values |
+| Nhiều phép thử | H5 đã hoàn tất: K1+/K2/K5/K7a target claims survive Holm6, K3/K7b NOT_REJECTED; đặt cạnh verdict gốc | Hồi cứu; composite WIN FWER chưa xác lập, không hiệu chuẩn toàn lịch sử selection/pilot |
 | Thiếu xác nhận độc lập | H6 chuẩn bị cấu hình/script/compute và F8 để nhóm quyết | Không chạy khi F8 trống, không gọi test60 localisation là final test |
 | Không đủ primary/CI | Giữ missingness/INCONCLUSIVE/INCOMPLETE và tất cả NULL/KILL | Không điền NA=0, không đổi cohort hoặc gom windows thành n |
 | Reuse TRAIN | Ghi rõ cohort recruitment, pilot overlap và model-training exposure chưa biết | Không gọi H1 fresh confirmation |
 
-Nếu H5 không có phép kiểm hợp lệ cho một claim, ghi INCOMPLETE hoặc phạm vi hẹp thay vì dựng p-value từ CI. FAD NI và target superiority là câu hỏi khác nhau; không gọi bảng superiority đã điều chỉnh là toàn bộ WIN đã kiểm FWER.
+H5 chỉ bổ sung evidence cho target-superiority trong họ đã khóa; không dựng p-value từ CI. FAD NI và target superiority là câu hỏi khác nhau; không gọi bảng superiority đã điều chỉnh là toàn bộ WIN đã kiểm FWER. Kết quả H3 âm không được khắc phục bằng thử thêm model, độ dài hoặc endpoint trong nghiên cứu đã đóng.
 
 ## R3 — Ý nghĩa chất lượng, localisation và tái lập
 
@@ -37,7 +37,7 @@ Nếu H5 không có phép kiểm hợp lệ cho một claim, ghi INCOMPLETE ho�
 | Phản biện | Kế hoạch trả lời | Evidence/giới hạn |
 |---|---|---|
 | Attribution chưa nhận dạng nguyên nhân | Test60 dùng floor,48 vocal đầy đủ,≥2/3 đồng thuận, aligned và metric veto đã khóa | Chỉ operational dominance; native FAIL giữ phụ lục, residual identity không là accuracy |
-| Metric không thay người nghe | H7 secondary đã chọn trước số, báo concordance và bất đồng | Validation music-codec không tự chuyển sang restoration; không listening trong SC203 |
+| Metric không thay người nghe | H7 full64 đã có12 CONCORDANT_SIGN với H1 raw PQ/ViSQOL; báo như secondary, không12 replication độc lập | Validation music-codec không tự chuyển sang restoration; không listening trong SC203 |
 | Speedup lẫn I/O/hardware | Báo actual timing scope, source code và hardware metadata | PR5 giữ final carry; baseline cũ thiếu pin hardware, K7a có bất đối xứng export |
 | Paper khó tái lập | Khóa commits, data/weight/evaluator hashes, source units, supports và receipts | Không xuất waveform/weights hoặc mở quyền mới chỉ để tiện reviewer |
 
