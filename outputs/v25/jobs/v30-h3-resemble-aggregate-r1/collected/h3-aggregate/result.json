@@ -1,0 +1,641 @@
+{
+  "status": "COMPLETE_H3_MODEL_AGGREGATE",
+  "study": "H3",
+  "model": "resemble",
+  "source_pin_sha256": "fce10a2fc53a5c0429a6601adefe810a4eee35be665e0d138263dd2e4d70a877",
+  "source_ids": [
+    "1430325",
+    "1622914",
+    "890569",
+    "1718641",
+    "2063159",
+    "1342380",
+    "1341421",
+    "1238649",
+    "2036622",
+    "1470877",
+    "1919656",
+    "1885277",
+    "2026464",
+    "1355330",
+    "1808120",
+    "1307788"
+  ],
+  "n_sources": 16,
+  "source_hashes": {
+    "offline_bootstrap_worker.py": "c157035e3dff12137afc828ad5f1c3c9ba28dfb3f2f486c6811b368b5b2da8d8",
+    "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+    "wheels-expected.json": "cf519eca1e371554912899b05159d628033f716e73dfdcbf5c3f54c67f4d1441",
+    "pinned_fad.py": "1254703c13b182adb00cce42bba755181cb0d40c93f146b050abbd9f2524e1be",
+    "h3_aggregate_worker.py": "7e8742c6bdcb167ffc62373569f04d40920da0df0b6f53c805c25b2756c61114",
+    "package_h3.py": "2c55e2b184e50e22cf26f3509bbcaee29f5359d6047e77798b97227f3cad2392"
+  },
+  "cohort_sha256": "37abaaafa22f98f9f4d1355170be894c7211640296c9a358c20dcecd4e9e33b0",
+  "prereg_sha256": "f41dabf60b6a2b9c6691e298a710e89a27013e8422d5770532abad6796afccb2",
+  "evaluator_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+  "bootstrap_draws": 10000,
+  "seed": 20261119,
+  "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+  "official_split": "train",
+  "fresh_test_accessed": false,
+  "embedding_transport": false,
+  "verdict": "NULL",
+  "decisions": {
+    "resemble": {
+      "raw": {
+        "verdict": "NULL",
+        "winning_endpoints": [],
+        "whole_noninferiority": {
+          "pq": true,
+          "visqol": false,
+          "mel_ssim": true,
+          "kl": true,
+          "fad": true
+        },
+        "margins": {
+          "pq": -0.05,
+          "visqol": -0.02,
+          "mel_ssim": -0.005,
+          "kl": 0.05,
+          "fad": 0.02
+        }
+      },
+      "aligned": {
+        "verdict": "NULL",
+        "winning_endpoints": [],
+        "whole_noninferiority": {
+          "pq": true,
+          "visqol": false,
+          "mel_ssim": true,
+          "kl": true,
+          "fad": true
+        },
+        "margins": {
+          "pq": -0.05,
+          "visqol": -0.02,
+          "mel_ssim": -0.005,
+          "kl": 0.05,
+          "fad": 0.02
+        }
+      }
+    }
+  },
+  "contrasts": {
+    "resemble": {
+      "raw": {
+        "head": {
+          "pq": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "visqol": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "mel_ssim": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          },
+          "kl": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "status": "COMPLETE"
+          }
+        },
+        "tail": {
+          "pq": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.06480714678764343,
+            "ci95": [
+              -0.0060674376785755145,
+              0.14660389199852938
+            ],
+            "status": "COMPLETE"
+          },
+          "visqol": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": -0.08518542187499997,
+            "ci95": [
+              -0.255901368421875,
+              0.004825628000000065
+            ],
+            "status": "COMPLETE"
+          },
+          "mel_ssim": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 3.232999158450244e-05,
+            "ci95": [
+              -0.00503959169616231,
+              0.005300070667198597
+            ],
+            "status": "COMPLETE"
+          },
+          "kl": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": -0.0012956801510881633,
+            "ci95": [
+              -0.003908206788764801,
+              0.00017873280448839053
+            ],
+            "status": "COMPLETE"
+          }
+        },
+        "whole": {
+          "pq": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.017973631620407104,
+            "ci95": [
+              -0.00607253685593605,
+              0.04971961155533789
+            ],
+            "status": "COMPLETE"
+          },
+          "visqol": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": -0.031072096874999955,
+            "ci95": [
+              -0.09009530478124994,
+              -9.679745833333686e-05
+            ],
+            "status": "COMPLETE"
+          },
+          "mel_ssim": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": -0.0005005426168827446,
+            "ci95": [
+              -0.0018406472982881931,
+              0.0005664352312562778
+            ],
+            "status": "COMPLETE"
+          },
+          "kl": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 4.300480941310525e-05,
+            "ci95": [
+              -9.61084573646076e-05,
+              0.00023900196101749312
+            ],
+            "status": "COMPLETE"
+          }
+        }
+      },
+      "aligned": {
+        "head": {
+          "pq": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": -0.01465502381324768,
+            "ci95": [
+              -0.03530173748731613,
+              0.00036213248968123993
+            ],
+            "status": "COMPLETE"
+          },
+          "visqol": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": -4.881250000060566e-06,
+            "ci95": [
+              -4.560950000011485e-05,
+              2.4433749999941412e-05
+            ],
+            "status": "COMPLETE"
+          },
+          "mel_ssim": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": -0.00037949196498610884,
+            "ci95": [
+              -0.0011409545926236455,
+              1.3465313615338301e-05
+            ],
+            "status": "COMPLETE"
+          },
+          "kl": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 2.803828101605177e-05,
+            "ci95": [
+              3.0360533855855463e-07,
+              7.346082420554011e-05
+            ],
+            "status": "COMPLETE"
+          }
+        },
+        "tail": {
+          "pq": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.05337902903556824,
+            "ci95": [
+              -0.030098403990268707,
+              0.15497678294777867
+            ],
+            "status": "COMPLETE"
+          },
+          "visqol": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": -0.08574583499999999,
+            "ci95": [
+              -0.25544715292187503,
+              0.0032544109062500426
+            ],
+            "status": "COMPLETE"
+          },
+          "mel_ssim": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": -0.0011937576637053153,
+            "ci95": [
+              -0.0057936303139057115,
+              0.0037833569720678107
+            ],
+            "status": "COMPLETE"
+          },
+          "kl": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": -0.001292546046897769,
+            "ci95": [
+              -0.003929655032698065,
+              0.0002008239855058488
+            ],
+            "status": "COMPLETE"
+          }
+        },
+        "whole": {
+          "pq": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 0.015587031841278076,
+            "ci95": [
+              -0.009599102288484573,
+              0.047877007722854595
+            ],
+            "status": "COMPLETE"
+          },
+          "visqol": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": -0.03131245166666666,
+            "ci95": [
+              -0.09053629877604165,
+              -0.00024430089583332633
+            ],
+            "status": "COMPLETE"
+          },
+          "mel_ssim": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": -0.0011354045057328141,
+            "ci95": [
+              -0.0022153263439877663,
+              -0.0002877813501498189
+            ],
+            "status": "COMPLETE"
+          },
+          "kl": {
+            "n": 16,
+            "expected_n": 16,
+            "missing_ids": [],
+            "seed": 20261119,
+            "bootstrap_draws": 10000,
+            "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+            "unit": "source",
+            "mean": 3.9788486901670694e-05,
+            "ci95": [
+              -0.00010507267870707437,
+              0.00023752909037284551
+            ],
+            "status": "COMPLETE"
+          }
+        }
+      }
+    }
+  },
+  "fad": {
+    "resemble": {
+      "raw": {
+        "n": 16,
+        "mean": 0.00400308970085872,
+        "ci95": [
+          -0.009943415230925661,
+          0.017638098961021784
+        ],
+        "arm_points": {
+          "S_off": 1.4040164297691478,
+          "S_on": 1.4080195194700065
+        },
+        "status": "COMPLETE",
+        "draws": 10000,
+        "seed": 20261119,
+        "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+        "estimate_kind": "cohort_FAD_difference",
+        "engine": "pinned_reference",
+        "finite_sample_bias_removed": false
+      },
+      "aligned": {
+        "n": 16,
+        "mean": 0.002869476794285619,
+        "ci95": [
+          -0.012189536022621749,
+          0.018534802312156574
+        ],
+        "arm_points": {
+          "S_off": 1.412945852328856,
+          "S_on": 1.4158153291231417
+        },
+        "status": "COMPLETE",
+        "draws": 10000,
+        "seed": 20261119,
+        "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+        "estimate_kind": "cohort_FAD_difference",
+        "engine": "pinned_reference",
+        "finite_sample_bias_removed": false
+      }
+    }
+  },
+  "runtime": {
+    "resemble": {
+      "per_arm": {
+        "S_off": {
+          "n": 16,
+          "expected_n": 16,
+          "missing_ids": [],
+          "seed": 20261119,
+          "bootstrap_draws": 10000,
+          "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+          "unit": "source",
+          "mean": 57.466195017249944,
+          "ci95": [
+            57.05771898473122,
+            57.984642050904654
+          ],
+          "status": "COMPLETE"
+        },
+        "S_on": {
+          "n": 16,
+          "expected_n": 16,
+          "missing_ids": [],
+          "seed": 20261119,
+          "bootstrap_draws": 10000,
+          "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+          "unit": "source",
+          "mean": 40.92674199437497,
+          "ci95": [
+            40.67872446357655,
+            41.18295129722187
+          ],
+          "status": "COMPLETE"
+        }
+      },
+      "difference": {
+        "n": 16,
+        "expected_n": 16,
+        "missing_ids": [],
+        "seed": 20261119,
+        "bootstrap_draws": 10000,
+        "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+        "unit": "source",
+        "mean": -16.539453022874973,
+        "ci95": [
+          -17.05351033043124,
+          -16.181563997331192
+        ],
+        "status": "COMPLETE"
+      },
+      "relative_change": {
+        "n": 16,
+        "expected_n": 16,
+        "missing_ids": [],
+        "seed": 20261119,
+        "bootstrap_draws": 10000,
+        "indices_sha256": "8f0131688484f26758a721a81072f12727bedb8727559746589a4dfb3141c6fd",
+        "unit": "source",
+        "mean": -0.2876711009370549,
+        "ci95": [
+          -0.2940784026190229,
+          -0.2826779311196342
+        ],
+        "status": "COMPLETE"
+      },
+      "interpretation": "Same worker/GPU source pairs, balanced order; setup reported separately",
+      "speedup_confirmed": true,
+      "hardware_valid": true
+    }
+  },
+  "control_alias_verified_source_ids": [],
+  "runtime_hardware": [
+    {
+      "gpu": "Tesla T4",
+      "total_memory_bytes": 15636037632,
+      "torch": "2.1.2+cu118",
+      "cuda": "11.8",
+      "cudnn": 8700,
+      "python": "3.10.19 (main, Nov 19 2025, 22:43:44) [Clang 21.1.4 ]",
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "visible_gpu": "0",
+      "cpu_threads": 2,
+      "tf32": false,
+      "dtype": "float32",
+      "free_memory_bytes_before_load": 15526068224,
+      "load_peak_allocated_bytes": 1598588928,
+      "load_peak_reserved_bytes": 1621098496
+    },
+    {
+      "gpu": "Tesla T4",
+      "total_memory_bytes": 15636037632,
+      "torch": "2.1.2+cu118",
+      "cuda": "11.8",
+      "cudnn": 8700,
+      "python": "3.10.19 (main, Nov 19 2025, 22:43:44) [Clang 21.1.4 ]",
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "visible_gpu": "1",
+      "cpu_threads": 2,
+      "tf32": false,
+      "dtype": "float32",
+      "free_memory_bytes_before_load": 15526068224,
+      "load_peak_allocated_bytes": 1598588928,
+      "load_peak_reserved_bytes": 1621098496
+    }
+  ],
+  "model_load_s": [
+    8.301767630000086,
+    8.04560144900006
+  ],
+  "files": [
+    {
+      "path": "fad-draws-resemble.jsonl",
+      "sha256": "dfa37c9238c7408e13cf4624613efd5236a704ed7b1a2f169c8bca7108dc9cfb"
+    },
+    {
+      "path": "missing.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "scalar-tables.json",
+      "sha256": "14e9eb6783bb2aafe18754e8fb3ddc6952f2690d30b2e7a0dde6181ffa952e1f"
+    }
+  ],
+  "model_calls": 0,
+  "metric_calls": 0,
+  "bootstrap_calls": 1,
+  "wall_s": 3865.480221159,
+  "limitations": [
+    "Reused TRAIN16, not fresh confirmation",
+    "Pointwise CIs; FAD16 retains finite-sample bias",
+    "Configured28s/15s/2s; no full-song or ecosystem prevalence claim",
+    "Predicted metrics, no human listening",
+    "Native preprocessing differs by model",
+    "Resemble speech-to-music domain shift; low-level settings differ from wrapper defaults"
+  ]
+}
