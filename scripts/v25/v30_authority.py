@@ -6,6 +6,20 @@ import subprocess
 
 
 def allowed(manifest):
+    if manifest.get('study') == 'H3' and manifest.get('phase') == 'summary':
+        prereg = Path('docs/v30/prereg/H3.md')
+        cohort = Path('outputs/v30/cohorts/h3_train16.json')
+        if (manifest.get('kernel_ref') != 'hoangan269/sc203-v30-h3-summary-r1'
+            or manifest.get('account') != 'hoangan269'
+            or manifest.get('source_ids') != json.loads(cohort.read_text())['source_ids']
+            or manifest.get('data_scope') != 'h3_existing_scalar_receipts'
+            or manifest.get('new_test_compute') is not False
+            or manifest.get('v30_authority') != str(prereg)): return False
+        for path in [prereg,cohort,Path('docs/v30/REQUEST_v30.md')]:
+            result = subprocess.run(['git','show','HEAD:'+str(path)],capture_output=True)
+            if result.returncode or result.stdout != path.read_bytes(): return False
+        return (manifest.get('prereg_sha256') == hashlib.sha256(prereg.read_bytes()).hexdigest()
+                and manifest.get('cohort_sha256') == hashlib.sha256(cohort.read_bytes()).hexdigest())
     if manifest.get('study') == 'H3':
         prereg = Path('docs/v30/prereg/H3.md')
         cohort = Path('outputs/v30/cohorts/h3_train16.json')
