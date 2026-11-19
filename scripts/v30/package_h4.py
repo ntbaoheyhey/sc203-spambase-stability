@@ -10,7 +10,7 @@ import subprocess
 import sys
 import zlib
 
-OWNERS = {'sonicmaster': 'lquangnhtt'}
+OWNERS = {'sonicmaster': 'hoangan269'}
 
 
 def sha(path):
@@ -35,7 +35,7 @@ def package(job, phase, model, files, spec, inputs, kernels, result_root, entryp
     assert len(ids) == len(set(ids)) and set(ids) <= set(all_ids)
     assert bool(ids) == (phase != 'environment')
     inputs = list(dict.fromkeys(Path(p) for p in [*inputs, cp, prereg, pins,
-        'docs/v30/REQUEST_v30.md', 'scripts/v30/package_h4.py']))
+        'docs/v30/REQUEST_v30.md', 'docs/v30/H4_QUOTA_REMEDY.md', 'scripts/v30/package_h4.py']))
     for path in inputs:
         assert subprocess.check_output(['git', 'show', 'HEAD:' + str(path)]) == path.read_bytes(), str(path)
     for name, source in files.items():
@@ -67,7 +67,7 @@ def package(job, phase, model, files, spec, inputs, kernels, result_root, entryp
         inputs=[dict(ref=str(p), sha256=sha(p)) for p in inputs], source_hashes=spec['source_hashes'],
         script_sha256=sha(folder/'run.py'), outputs=[], start_utc=None, end_utc=None,
         gpu_hours=0, cpu_hours=0, status='PREPARED', failure_cause=None, timeout_s=14400 if gpu else 43200,
-        attempt=1, created_utc=datetime.now(timezone.utc).isoformat(), source_ids=ids,
+        attempt=int(job.rsplit('-r', 1)[1]), created_utc=datetime.now(timezone.utc).isoformat(), source_ids=ids,
         result_path=result_root+'/result.json', collect_roots=[result_root, 'runtime-lock.json'],
         study='H4', phase=phase, model=model, v30_authority=str(prereg), prereg_sha256=sha(prereg),
         cohort_sha256=sha(cp), new_test_compute=False,

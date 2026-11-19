@@ -65,12 +65,12 @@
   },
   "script_sha256": "c92403275a5db6d574c6cd9f17f2f3542fab526922ab8c87320e934cf31bfe05",
   "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "start_utc": "2026-11-19T16:48:31.322745+00:00",
+  "end_utc": "2026-11-19T16:50:21.030938+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "CANCEL_ACKNOWLEDGED",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
   "timeout_s": 14400,
   "attempt": 1,
   "created_utc": "2026-11-19T16:41:58.663427+00:00",
@@ -207,5 +207,56 @@
         "source_sha256": "395960e98a525d7554ed73bbc1fce18b03358975ffa4895728ce8f54b0da4f41"
       }
     }
-  ]
+  ],
+  "submission_commit": "0a89dee2e9a76594b06d67db395a1fb9b595a825",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T16:48:23.198605+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-19T16:48:24.269577+00:00",
+    "used_hours": 29.99739050138889,
+    "reserved_hours": 0.0,
+    "available_hours": 0.002609498611111111
+  },
+  "forecast_quota_hours": 4.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 9,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T16:48:31.322706+00:00",
+    "kernel_ref": "lquangnhtt/sc203-v30-h4-infer-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "lquangnhtt",
+      "pages": 5,
+      "scoped_refs": 291,
+      "dropped_out_of_scope": 15,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 146034537,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T16:50:19.230464+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-19T16:50:19.230899+00:00",
+    "used_hours": 30.003465501388888,
+    "reserved_hours": 0.0,
+    "available_hours": -0.0034655013888888887
+  },
+  "account_quota_used_delta_hours": 0.006074999999999164,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "lquangnhtt/sc203-v30-h4-infer-r1",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

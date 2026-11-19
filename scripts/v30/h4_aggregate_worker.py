@@ -13,7 +13,7 @@ METRICS = ['pq','visqol','mel_ssim','kl']
 
 
 def main(spec):
-    assert Path('/kaggle/input').is_dir() and spec['account'] == 'lquangnhtt'
+    assert Path('/kaggle/input').is_dir() and spec['account'] == 'hoangan269'
     for name,digest in spec['source_hashes'].items(): assert sha(name) == digest
     from offline_bootstrap_worker import main as bootstrap
     bootstrap(spec['offline_bootstrap'])

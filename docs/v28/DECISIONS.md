@@ -349,3 +349,8 @@ Theo REQUEST_v30§H3, chọn AudioSR/Resemble positive và Apollo negative trư�
 Bundle supplement b0-r1 ERROR trước copy/metric/bootstrap: assertion còn ghim aajayagh, trái routing đã khóa hngnguynqucc. Giữ r1 và log; b0-r2 attempt2/previous_failed_ref khóa trong bundle_attempts.json. Preparer truyền account trước đóng BLOB; final aggregate dùng ledger sáu bundle. Bundle chưa gửi giữ r1. Không sửa package_localisation.py, routing, helper/scorer đã pin; cohort60/gate/metric/estimator/bootstrap10000/seed20261118 và điều kiện90proof+sáu bundle giữ nguyên. Sửa harness trước outcome aggregate, không numerical fixture.
 
 PID86325 còn sống nhưng child89226 collect H1-p15 treo hơn5giờ, không output local và log queue cuối10:21:44UTC. Exact-ref p15 COMPLETE. Audit34refs đã xong trước khôi phục. Kết thúc riêng child thu treo, giữ mọi file/remote job; dispatcher cũ tự thoát. Chỉ sau xác nhận không còn process/lock mới chạy một dispatcher collect-only dưới caffeinate. Thêm timeout900s cho subprocess collect; collect-only không submit để thu/verify/commit/push trước admission. Đây là khôi phục I/O, không chạy lại compute/ref hoặc đổi gate.
+
+
+## 2026-11-19T16:51:54.760253+00:00 — H4 quota remedy trước outcome
+
+H4 r1 CANCEL_ACKNOWLEDGED, không worker result; available0.0026095h dẫn session timeout9s. Giữ exactref/log; remedy vận hành1 trên hoangan269 READY, quota3.60368h đã đọc. Scientific prereg/cohort/worker/metrics/gates không đổi; chỉ owner/ref/bindings, không fixture. [Quyết định và nguồn](../v30/H4_QUOTA_REMEDY.md). Localisation routing và ưu tiên1 giữ nguyên.

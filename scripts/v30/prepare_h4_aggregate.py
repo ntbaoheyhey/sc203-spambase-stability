@@ -15,14 +15,14 @@ def main():
         job = f'v30-h4-score-p{part}-r1'; path,manifest,result = verified(job,'h4-score/result.json')
         proof = Path('outputs/v30/provenance')/(job+'_verified.json')
         assert json.loads(proof.read_text())['result_sha256'] == sha(path)
-        assert result['source_ids'] == ids[4*part:4*(part+1)] and manifest['account'] == 'lquangnhtt'
+        assert result['source_ids'] == ids[4*part:4*(part+1)] and manifest['account'] == 'hoangan269'
         if sources is None: sources = result['source_hashes']
         assert result['source_hashes'] == sources; bindings.add(result['evaluator_binding'])
         inputs += [path,proof]
         parts.append(dict(kernel_ref=manifest['kernel_ref'],sha256=sha(path),source_ids=result['source_ids']))
     assert len(bindings) == 1
-    ip,im,inference = verified('v30-h4-infer-r1','h4-inference/result.json')
-    proof = Path('outputs/v30/provenance/v30-h4-infer-r1_verified.json')
+    ip,im,inference = verified('v30-h4-infer-r2','h4-inference/result.json')
+    proof = Path('outputs/v30/provenance/v30-h4-infer-r2_verified.json')
     assert json.loads(proof.read_text())['result_sha256'] == sha(ip) and inference['source_ids'] == ids
     inputs += [ip,proof]
     tp = Path('outputs/v25/jobs/v26-k1plus-owner-aggregate-r1/run.py'); template = unpack(tp)

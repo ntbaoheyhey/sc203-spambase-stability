@@ -9,17 +9,17 @@ def allowed(manifest):
     if manifest.get('study') == 'H4':
         prereg = Path('docs/v30/prereg/H4.md'); cohort = Path('outputs/v30/cohorts/h4_train16.json')
         ids = json.loads(cohort.read_text())['source_ids']
-        parts = {'lquangnhtt/sc203-v30-h4-infer-r1':('inference',ids),
-                 'lquangnhtt/sc203-v30-h4-aggregate-r1':('aggregate',ids)}
-        parts.update({f'lquangnhtt/sc203-v30-h4-score-p{p}-r1':('scoring',ids[4*p:4*(p+1)]) for p in range(4)})
+        parts = {'hoangan269/sc203-v30-h4-infer-r2':('inference',ids),
+                 'hoangan269/sc203-v30-h4-aggregate-r1':('aggregate',ids)}
+        parts.update({f'hoangan269/sc203-v30-h4-score-p{p}-r1':('scoring',ids[4*p:4*(p+1)]) for p in range(4)})
         expected = parts.get(manifest.get('kernel_ref'))
-        if (expected is None or manifest.get('account') != 'lquangnhtt'
+        if (expected is None or manifest.get('account') != 'hoangan269'
             or (manifest.get('phase'),manifest.get('source_ids')) != expected
             or manifest.get('model') != 'sonicmaster'
             or manifest.get('data_scope') != 'h4_reused_train16_30s'
             or manifest.get('new_test_compute') is not False
             or manifest.get('v30_authority') != str(prereg)): return False
-        for path in [prereg,cohort,Path('docs/v30/REQUEST_v30.md')]:
+        for path in [prereg,cohort,Path('docs/v30/REQUEST_v30.md'),Path('docs/v30/H4_QUOTA_REMEDY.md')]:
             result = subprocess.run(['git','show','HEAD:'+str(path)],capture_output=True)
             if result.returncode or result.stdout != path.read_bytes(): return False
         return (manifest.get('prereg_sha256') == hashlib.sha256(prereg.read_bytes()).hexdigest()

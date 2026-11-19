@@ -21,7 +21,7 @@ def main():
     files.update({p.name:p.read_text() for p in paths})
     spec = dict(source_ids=cohort['source_ids'],parent_cohort_sha256=cohort['parent_sha256'],
         stage_sha256=sha(sp),baseline_sha256=sha(bp),runtime_sha256=sha(rp),wheels=template['spec']['wheels'])
-    package('v30-h4-infer-r1','inference','sonicmaster',files,spec,
+    package('v30-h4-infer-r2','inference','sonicmaster',files,spec,
         [cp,sp,bp,rp,template_path,*paths,Path('scripts/v30/prepare_h4_inference.py')],
         [sm['kernel_ref'],bm['kernel_ref'],rm['kernel_ref']],
         'h4-inference','h4_inference_entry',gpu=True)

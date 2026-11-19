@@ -14,8 +14,8 @@ def main():
     args = parser.parse_args()
     cp = Path('outputs/v30/cohorts/h4_train16.json'); cohort = json.loads(cp.read_text())
     ids = cohort['source_ids'][4*args.part:4*(args.part+1)]
-    ip, im, inference = verified('v30-h4-infer-r1','h4-inference/result.json')
-    proof = Path('outputs/v30/provenance/v30-h4-infer-r1_verified.json')
+    ip, im, inference = verified('v30-h4-infer-r2','h4-inference/result.json')
+    proof = Path('outputs/v30/provenance/v30-h4-infer-r2_verified.json')
     assert json.loads(proof.read_text())['result_sha256'] == sha(ip)
     assert inference['source_ids'] == cohort['source_ids'] and inference['n_sources'] == 16
     sp, sm, stage = verified('v26-k1plus-stage-pilot-r1','fresh-stage/result.json')

@@ -15,7 +15,7 @@ def main():
     assert args.job.startswith('v30-h4-')
     folder = Path('outputs/v25/jobs')/args.job; manifest = json.loads((folder/'manifest.json').read_text())
     assert manifest['status'] == 'COMPLETE' and manifest['end_utc'] and manifest['private_verified']
-    assert manifest['study'] == 'H4' and manifest['account'] == 'lquangnhtt'
+    assert manifest['study'] == 'H4' and manifest['account'] == 'hoangan269'
     assert manifest['new_test_compute'] is False and sha(folder/'run.py') == manifest['script_sha256']
     bundle = unpack(folder/'run.py'); spec = bundle['spec']
     for name,source in bundle['files'].items():
