@@ -1,10 +1,10 @@
-2026-11-19T18:23:56.267004+00:00 — v31; localisation ưu tiên 1.
+2026-11-19T18:33:36.317724+00:00 — v31; localisation ưu tiên 1.
 DRIFT v29: định vị lỗi bằng tách vocal; không chọn hoặc tune trên test60.
 DRIFT v30: audit stopping policy + generality; NOT_READY_FOR_TARGET_SUBMISSION.
 17:04–23:00 VN19/11: commit local17:11/17:12 chưa push; queue cuối17:21; collector H1-p15 treo≈17:47; không evidence công việc khác.
-GitHub e89aaf3b1c/PR4 OPEN draft/base/body đúng; session94377 đã xong; STOP vắng/disk≥50GB/5legacy nguyên.
+GitHub f151e5ac6e/PR4 OPEN draft/base/body đúng; STOP root/W vắng, disk≥50GB, 5 legacy hashes nguyên.
 Automation sc203-v28-phi-n-m-i-t-th-c ACTIVE15phút/promptv31; cùng ID.
-Dispatcher7600/caffeinate7602 duy nhất; audit18:21UTC14RUNNING+2COMPLETE, H2aggregate mớiRUNNING; cap đúng.
+Dispatcher7600/caffeinate7602 duy nhất; audit18:32UTC:15RUNNING, 0lỗi mới/duplicate/GPU, cap đúng.
 Test60:48vocal+12no-vocal/sáu nhóm/X-C-Cv-V-S/support1320960; nativeFAIL giữ/resum NOT_APPLICABLE_IDENTITY.
 Core11/30verified;10RUNNING/9PREPARED; supplement60/60verified; khôngsubset verdict.
 Bundles4/6verified; hai core bundles cần15proof/block; final cần90proof+sáu bundle.

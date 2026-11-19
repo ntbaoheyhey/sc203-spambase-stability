@@ -1,3 +1,9 @@
+## Hiệu lực 2026-11-19T18:33:36.317724+00:00 — localisation đã mở theo v29b; các mục cũ là lịch sử
+
+Localisation core 11/30, supplement 60/60 và 4/6 bundles verified; core 10 RUNNING/9 PREPARED. Hai owner core đều 5/5 CPU; giữ routing 15 proof/bundle và final nthkhanh, không verdict subset. H2-Q đủ 24/24 score proofs, aggregate RUNNING; H3 ba aggregate và H4 aggregate RUNNING. H1/H7 đã có full report; K không chạy lại. Chưa có verdict H2/H3/H4 hoặc test60. [Snapshot](../../outputs/v31/provenance/progress_20261119T183336Z.json), [15 exact refs](../../outputs/v31/provenance/wake_reconcile_20261119T183206Z.json), [GitHub/PR4](../../outputs/v31/provenance/pr4_readback_20261119T183336Z.json).
+
+Gate native TRAIN FAIL bên dưới được bảo toàn như evidence lịch sử. Ruling residual v29b đã mở test60 trước outcome: native vocal giữ nguyên, accompaniment=mixture−vocal, resum NOT_APPLICABLE_IDENTITY; đây không là accuracy evidence. F8 trống: H6 giữ DRAFT và không chạy official test. Method B chỉ thiết kế sau verdict đủ test60. A hiện không có correction mở; không C2. Các tạm dừng trong handoff cũ không thay lệnh resume hiện hành.
+
 ## Cập nhật 2026-11-18T18:31:21.328276+00:00 — K7a WIN nhỏ đã kiểm, primary K hoàn tất
 
 K7a **WIN trên confirmation 56**, N10−L10 (carry OFF−ON), primary raw blend_mean: ΔPQ +0.010451608 [+0.001462799; +0.021424768], ΔViSQOL +0.001846464 [-0.002020856; +0.006082729]. Chỉ PQ đạt superiority; CI ViSQOL cắt 0. Cả năm whole NI gates PASS; aligned sensitivity cũng WIN, không required missingness. Whole raw FAD +0.000547174 [-0.002094088; +0.002226215] chỉ NI. Runtime -0.046233640 [-0.132388239; +0.051280342] s/source, CI cắt 0, chưa xác nhận speedup. Gain PQ nhỏ trên proxy ghép variants, không là cải thiện cảm nhận/robotic hoặc natural-song generality. [Verdict và evidence](../v29/K7A_SCALE_VERDICT.md).
