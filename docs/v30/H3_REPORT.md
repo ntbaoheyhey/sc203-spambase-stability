@@ -1,0 +1,17 @@
+# H3 — generality trên ba implementation đã khóa
+
+Trạng thái ngày19/11/2026: **chưa có verdict quality hoặc verdict H3 tổng**. Apollo inference đủ16 nguồn đã COMPLETE/verified; AudioSR và Resemble tiếp tục qua dispatcher. Không đọc subset để chọn model, độ dài hoặc endpoint. [Prereg](prereg/H3.md) và [pins](../../outputs/v30/provenance/h3_source_pins.json) khóa trước outcome.
+
+| Model / vai trò | Source commit | Geometry cấu hình | Bằng chứng hiện tại |
+|---|---|---|---|
+| AudioSR basic / positive | `d312fbab9f0e94087d9f2802d03cf184353cc805` | 28s input;15s chunk/2s overlap; starts0/13/26→0/13s | Package inference đã submit; chưa đủ paired score16 |
+| Resemble Enhance / positive | `8e978149bfe8abab3eb77d965d579a111afdb0ff` | Cùng geometry; low-level API khác wrapper mặc định | Environment COMPLETE/verified; inference đã submit; chưa đủ paired score16 |
+| Apollo / negative control | `e84bcacc59d5455f05d86a5c97dd4aeb3c14dbb6` | Hai plans đều0/13s | Inference16/16,24metadata hashes verified; S_on alias waveform/record của S_off; không execution trùng |
+
+Apollo result SHA `bd9717ca8e4fd0df5fab5a8549abaddf3c0f84f0a9c16a9d6f2b4fa308a4797c`, submission commit `7c2c55137d4cabf45d642051f9ca63d717e21071`. [Proof](../../outputs/v30/provenance/v30-h3-apollo-infer-r1_verified.json) kiểm source IDs, pins, plans, native output frames và alias; chưa thay cho đủ ba aggregate. Không tạo noise bootstrap hoặc fake replicate cho structural control.
+
+Cohort là16 TRAIN tái dùng,8vocal/8no-vocal, prefix28s/common1234800; không fresh confirmation hoặc test60. Hai positive giữ native preprocessing/stitch và chỉ đổi start list. Scoring decision raw/aligned, primary tail18–28s; whole năm NI gates; paired source-bootstrap10000/seed20261119. Chỉ đọc các CI/verdict sau đủ16 nguồn và mọi required outputs; không numerical execution tại Mac.
+
+Bảng cuối cần trình bày từng model: tail PQ/ViSQOL raw và aligned, cả năm whole NI, runtime paired CI/hardware scope, missingness và call counts. H3 summary chỉ dùng ba aggregate đã verified, giữ `REPLICATED_PAIRED_BENEFIT`, `POLICY_CLASS_OBSERVED_QUALITY_MIXED` hoặc `INCOMPLETE_GENERALITY` đúng prereg. Không xếp hạng absolute quality giữa ba model.
+
+Giới hạn cố định: hai configured implementations không đo prevalence toàn hệ sinh thái; Resemble speech→music và context không mặc định; Apollo chỉ kiểm option chunk; TRAIN đã xem, CI pointwise/FAD16 bias; metric không thay người nghe. AudioSR study cũ vẫn parked theo14GiB; actual-device gate của H3 không biến fit thành cheap hoặc thay kết quả cũ. Không mở MethodB/F8 hoặc gọi hồ sơ ready từ tiến độ này.
