@@ -4,16 +4,16 @@ Ngày19/11/2026. Đây là phản biện do Codex tự viết để kiểm claim
 
 ## R1 — Đóng góp mới và miền áp dụng
 
-**Đánh giá giả lập: reject, confidence cao về thiếu đối chứng.** Bỏ một vòng lặp dư có ích, nhưng bản thảo chưa phân biệt đầy đủ hiệu quả với PR5 upstream. Sáu nhánh trong một pipeline không tạo sáu replication độc lập. Proxy dài ghép variant không đại diện bài nhạc dài tự nhiên. Cụm “lớp lỗi phổ biến” hiện vượt evidence.
+**Đánh giá giả lập sauH1: reject, confidence cao về khoảng trống generality.** Đối chứng upstream đã có: PR5 thắng baseline; strict stopping thêm vàoPR5 có structural NULL ở30s. Sáu nhánh trong một pipeline không tạo sáu replication độc lập. Proxy dài ghép variant không đại diện bài nhạc dài tự nhiên. Cụm “lớp lỗi phổ biến” hiện vượt evidence.
 
 | Phản biện | Kế hoạch trả lời | Evidence cần trước claim |
 |---|---|---|
-| K1+ có thêm gì sau PR5? | H1 báo riêng incremental và upstream-fix; giữ NULL structural nếu plan giống nhau | Đủ64 plan proofs, score/FAD/runtime và exact PR5 commit |
+| K1+ có thêm gì sau PR5? | H1 đã có upstream-fix WIN/incremental structural NULL; contrast nominal−PR5 giữ mô tả | Đủ64 plan proofs, score/FAD/runtime và exact PR5 commit |
 | Lỗi xảy ra bao nhiêu và ở độ dài nào? | H2 khóa length grid, phân bố metadata thật và mẫu số; tách geometry khỏi quality | Bảng miền có chunk dư và paired outcome theo length |
 | Chỉ là bug một repo? | H3 chọn hai positive models và đối chứng âm trước outcome, kiểm D6 độc lập | Same-defect code pins và paired measurements; cost fail không thay quality evidence |
 | Cơ chế bị nhập nhằng | H4 tách pad/carry theo giả thuyết trước outcome | Ablation đủ cohort, không chọn arm đẹp sau số |
 
-Nếu H1 chỉ cho thấy PR5 đã bao phủ lợi ích trên miền30s, sửa claim thành audit và miền áp dụng; không cố giữ claim vượt upstream. Không dùng số commit, fixtures hoặc acceptance của paper khác để trả lời novelty.
+H1 đãthu hẹp claim: không có incremental gain khi thêm strict stop vàoPR5 ở30s. Tail delta nominal−PR5 dương trên common prefix không cho phép khôi phục claim incremental hoặc toàninput. Không dùng số commit, fixtures hoặc acceptance của paper khác để trả lời novelty.
 
 ## R2 — Thống kê và dữ liệu xác nhận
 
@@ -42,6 +42,6 @@ Nếu H5 không có phép kiểm hợp lệ cho một claim, ghi INCOMPLETE ho�
 Sau verdict localisation mới thiết kế B trên TRAIN; prior art MSR và postfilter phải đứng cạnh proposed method. Một kết quả âm hợp lệ có thể thu hẹp câu hỏi, không buộc phải tạo phương pháp mới bằng tuning test.
 
 
-Cập nhật v31 2026-11-19T17:52:52.491009+00:00: Localisation core11/30, supplement60/60 và4/6bundles verified; core10RUNNING/9PREPARED, giữ routing và không verdict subset. H1 đủ16/16scores verified, aggregate RUNNING; H7 đủ4/4scores, aggregate sauH1. H2-Q20/24scores verified; states={"COMPLETE": 20, "RUNNING": 4}. H3 Apollo4/4scores verified/aggregate RUNNING, AudioSR3/4scores verified/p3 RUNNING, Resemble4scorers RUNNING. H4 đủ4/4scores verified, aggregateSUBMITTED cùng ownerhoangan269, package1b65202346 đã push. Chưa quality verdict H1/H2/H3 hoặc mechanism verdict H4. H5 COMPLETE; H6DRAFT/F8trống; K không chạy lại. Không đổi các đánh giá/giới hạn ở trên. [Snapshot](../../outputs/v31/provenance/progress_20261119T175252Z.json), [audit25exactrefs](../../outputs/v31/provenance/wake_reconcile_20261119T175017Z.json).
+Cập nhật v31 2026-11-19T18:07:07.703294+00:00: Localisation core11/30, supplement60/60 và4/6 bundles verified; core states={"COMPLETE": 11, "RUNNING": 10, "PREPARED": 9}, giữ routing và không verdict subset. H1 full64 verified: PR5−baseline WIN raw/aligned, incremental NULL_STRUCTURAL_IDENTICAL_PLAN; H7 COMPLETE_SECONDARY trên64 với12 CONCORDANT_SIGN, không đổi primary. H2-Q21/24 scores verified; states={"COMPLETE": 21, "RUNNING": 3}. H3 Apollo/AudioSR đủ4/4 scores và aggregate RUNNING; Resemble4/4 scores verified, aggregatePREPARED. H4 đủ4/4 scores, aggregate RUNNING. Chưa quality verdict H2/H3 hoặc mechanism verdict H4. H5 COMPLETE; H6 DRAFT/F8 trống; K không chạy lại. [Snapshot](../../outputs/v31/provenance/progress_20261119T180707Z.json), [audit exact refs](../../outputs/v31/provenance/wake_reconcile_20261119T180156Z.json), [H1](../v30/H1_REPORT.md), [H7](../v30/H7_REPORT.md). Không đổi các giới hạn reviewer ở trên.
 
 Cơ sở hiệu chuẩn phản biện: [L1 và ba bộ review công khai đã đọc](LEARNING_v30.md) cho thấy các reviewer cụ thể hỏi về miền khái quát hóa, định nghĩa tái lập và đóng góp nghiên cứu; không dùng chúng dự đoán acceptance. Bổ sung câu trả lời bắt buộc: source-bootstrap có điều kiện trên seed/checkpoint, H3 arm order gắn với worker, và hash PASS không đồng nghĩa quality claim PASS. Những giới hạn này được giữ khi điền aggregate, không mở thêm seed/cell/endpoint sau outcome.

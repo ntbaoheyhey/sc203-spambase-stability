@@ -1,3 +1,12 @@
+## 20/11/2026 — H1 và H7 hoàn tất, localisation tiếp tục ưu tiên1
+
+Đã kiểm full64: PR5−baseline WIN; raw tail PQ+0.250546 [0.183708;0.327760], ViSQOL+0.196547 [0.162861;0.232092], năm whole NI PASS.
+PR5+K1+−PR5 là NULL_STRUCTURAL_IDENTICAL_PLAN ở30s; nominal K1+−PR5 chỉ descriptive trên common prefix, không incremental gain.
+H7 COMPLETE_SECONDARY64:12 đối chiếu dấu cùng H1 raw PQ/ViSQOL, không đổi primary hoặc chứng minh cảm nhận.
+Localisation core còn thiếu proof; chưa có test60 verdict hoặc thiết kế MethodB. F8 trống, hồ sơ NOT_READY.
+Giới hạn: TRAIN tái dùng, common bỏ2040 mẫu cuối, baseline thiếu hardware pins, metric không thay người nghe.
+[Bằng chứng H1](../v30/H1_REPORT.md), [H7](../v30/H7_REPORT.md); không gửi thông điệp ra ngoài.
+
 ## 19/11/2026 — H6: gói F8 dự thảo đã chuẩn bị, chưa đủ mở execution
 
 Đã kiểm: K1+ candidate/config và script metadata được pin; M1 freeze không phải final-method freeze. Gói có comparator candidates, Table3 metrics, one-evaluation rule và công thức compute từ timing đã có. Còn thiếu G3, FREEZE, H1/H3, final baselines/protocol bindings và total budget; F8 trống. Không official job/metric/waveform mới. Nhóm xét scope khi TRAIN evidence hoàn tất; không yêu cầu dừng localisation. [Gói](../v30/F8_REQUEST_PACKAGE.md), [prereg](../v30/prereg/H6.md).

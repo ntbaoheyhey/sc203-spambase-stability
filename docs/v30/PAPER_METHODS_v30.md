@@ -1,6 +1,6 @@
 # Phương pháp bài A — miền áp dụng của chính sách dừng
 
-Bản thảo ngày19/11/2026, trước verdict H1 quality/H3/H4. Các biểu thức dưới đây là phân tích source và hình học, không là thí nghiệm mới hoặc thay đổi prereg. [Kế hoạch bằng chứng](PAPER_PLAN_v30.md) giữ trạng thái NOT_READY_FOR_TARGET_SUBMISSION. Bài B chỉ được thiết kế sau verdict localisation test60.
+Bản thảo ngày20/11/2026 giờ Việt Nam; H1 và H7 đã có full-cohort kết quả, H2-Q/H3/H4 còn aggregate. Các biểu thức dưới đây là phân tích source và hình học, không là thí nghiệm mới hoặc thay đổi prereg. [Kế hoạch bằng chứng](PAPER_PLAN_v30.md) giữ trạng thái NOT_READY_FOR_TARGET_SUBMISSION. Bài B chỉ được thiết kế sau verdict localisation test60.
 
 ## 1. Input coverage và valid output là hai điều kiện riêng
 

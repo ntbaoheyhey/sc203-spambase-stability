@@ -1,6 +1,6 @@
 # Bản nháp kết quả và giới hạn — ưu tiên K
 
-Cập nhật v30 ngày19/11: localisation đủ ba separator test60 COMPLETE/verified và đã mở scoring, chưa verdict A/B/floor. H1 đủ64 nguồn xác nhận **NULL_STRUCTURAL_IDENTICAL_PLAN** cho PR5+K1+ so PR5 ở input30s; PR5 so baseline còn full aggregate. H2-G census106558 duration FMA hợp lệ:49,2980% có chunk dư theo nominal clock,50,1924% theo native PR5; đây là geometry, không quality/speedup. H2-Q inference đủ16 nguồn×sáu độ dài đã COMPLETE/verified; scoring/quality verdict còn thiếu. Xem [H1](../v30/H1_REPORT.md), [H2](../v30/H2_REPORT.md), [localisation](../v29/LOCALISATION_REPORT.md). Mọi verdict K/readiness/F8 giữ nguyên; PDF là snapshot lịch sử chưa cập nhật các tiến độ này.
+Cập nhật v30 ngày19/11: localisation đủ ba separator test60 COMPLETE/verified và đã mở scoring, chưa verdict A/B/floor. H1 đủ64 nguồn xác nhận **NULL_STRUCTURAL_IDENTICAL_PLAN** cho PR5+K1+ so PR5 ở input30s; PR5 so baseline đãWIN raw/aligned trênfull64. H2-G census106558 duration FMA hợp lệ:49,2980% có chunk dư theo nominal clock,50,1924% theo native PR5; đây là geometry, không quality/speedup. H2-Q inference đủ16 nguồn×sáu độ dài đã COMPLETE/verified; scoring/quality verdict còn thiếu. Xem [H1](../v30/H1_REPORT.md), [H2](../v30/H2_REPORT.md), [localisation](../v29/LOCALISATION_REPORT.md). Mọi verdict K/readiness/F8 giữ nguyên; PDF là snapshot lịch sử chưa cập nhật các tiến độ này.
 
 Bản nội bộ ngày 19/11/2026 giờ Việt Nam, sau scale K1+/K2/K3/K5/K7a/K7b và selection v29; mọi primary scale được phép đã có verdict độc lập. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed 20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test 60 đã khóa, mọi lựa chọn trên TRAIN; native selection v29 ban đầu không đủ hai separator; ruling v29b trước test đã mở residual mode cho cả ba. Test60 đang thực thi, chưa có verdict test.
 
@@ -127,3 +127,11 @@ Trong nghiên cứu AudioSR cũ, model chạy được nhưng không qua headroo
 
 
 Nghiên cứu H3 mới đã hoàn tất inference16/16 cho AudioSR/Resemble/Apollo theo gate actual-device đặt trước quality. Điều này không sửa AudioSR cost verdict cũ hoặc tạo quality verdict mới. H5 target-superiority của K1+/K2/K5/K7a còn qua Holm6; composite WIN FWER chưa xác lập. [H3](../v30/H3_REPORT.md), [H5](../v30/H5_REPORT.md).
+
+## H1: đối chứng upstream đã hoàn tất
+
+PR5−baseline đạt WIN trên64 TRAIN tái dùng: raw tail PQ+0,250546 [0,183708;0,327760], ViSQOL+0,196547 [0,162861;0,232092]; cả năm whole NI đềuPASS, aligned cũngWIN. Whole FAD−0,001353 [−0,008967;0,005101] chỉ NI. PR5+K1+−PR5 là NULL_STRUCTURAL_IDENTICAL_PLAN, không thêm execution/gain ởinput30s. Contrast mô tả K1+ nominal−PR5 có tail PQ+0,056507 [0,014000;0,108347] và ViSQOL+0,024073 [0,007869;0,042346], nhưng không là incremental effect trênPR5 hoặc WIN mới. Common support loại2040 mẫu cuối; timing thiếu matched hardware baseline. [Report/bảng raw-aligned/coverage](../v30/H1_REPORT.md). SeedH1=20261119, verdict và CI K gốc giữ nguyên.
+
+## H7: metric secondary đã hoàn tất
+
+Zimtohrli COMPLETE_SECONDARY trên64 TRAIN, không missing. Improvement tail K1+ nominal−baseline +0.003772866 [0.003084526;0.004534082], PR5−baseline +0.003409334 [0.002734561;0.004144394], K1+ nominal−PR5 +0.000363531 [0.000176408;0.000588490]. Cả ba whole CI cũng dương và12 đối chiếu dấu với H1 raw PQ/ViSQOL đều concordant. Giữ internal DTW/energy matching, CI pointwise và mọi giới hạn validation; không WIN mới hoặc thay primary. [Bảng đủ whole/tail, missingness và provenance](../v30/H7_REPORT.md).

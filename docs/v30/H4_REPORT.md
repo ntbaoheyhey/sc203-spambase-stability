@@ -1,6 +1,6 @@
 # H4 — sensitivity của padding và carry ở chunk cuối
 
-Trạng thái ngày19/11/2026: **4/4 scorer đã verified; aggregateSUBMITTED; chưa verdict cơ chế**. Prereg/cohort khóa tại `9200d9f39c`; implementation tại `ccff0beb55`; gói inference đã kiểm12input hashes/9source files và commit tại `989fb82499`. [Prereg](prereg/H4.md), [implementation](H4_IMPLEMENTATION.md), [package proof](../../outputs/v30/provenance/h4_inference_package_verified.json). Kiểm tại Mac chỉ metadata/hash/AST, không numerical PASS hoặc fixture.
+Trạng thái ngày19/11/2026: **4/4 scorer đã verified; aggregate RUNNING; chưa verdict cơ chế**. Prereg/cohort khóa tại `9200d9f39c`; implementation tại `ccff0beb55`; gói inference đã kiểm12input hashes/9source files và commit tại `989fb82499`. [Prereg](prereg/H4.md), [implementation](H4_IMPLEMENTATION.md), [package proof](../../outputs/v30/provenance/h4_inference_package_verified.json). Kiểm tại Mac chỉ metadata/hash/AST, không numerical PASS hoặc fixture.
 
 | Cell | Padding | Carry | Nguồn output |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Whole trade-offs PQ/ViSQOL/Mel-SSIM/KL/FAD chỉ descriptive; không đổi thà
 
 Remedy quota: r1 CANCEL_ACKNOWLEDGED với requested timeout9s, không result; không gọi là mechanism FAIL hoặc chắc chắn zero calls. R2 `hoangan269/sc203-v30-h4-infer-r2` đã commit6655640fab,13input hashes và toàn bộ worker/scientific spec trùng r1; chỉ owner/ref/commit đổi. [Quyết định trước outcome](H4_QUOTA_REMEDY.md), [proof](../../outputs/v30/provenance/h4_inference_r2_package_verified.json). Scoring/aggregate cùng owner mới; prereg khoa học giữ nguyên.
 
-Inference r2 hoàn tất lúc17:01:58UTC ngày19/11, verified17:03:17UTC; result SHA256 `93ca2f25e9e93cd52a44cbae6ed3ae19cbf9edd7a2aea8ca4e1b85d23c9f28d9`. [Proof](../../outputs/v30/provenance/v30-h4-infer-r2_verified.json). Cả bốn scorer đã COMPLETE/verified, mỗi proof55output hashes; full16 aggregateSUBMITTED, chưa verdict. Bốn CPU scorer cùng ownerhoangan269 đã commitbcc65a9402 và được sole dispatcher admit. [Package proof](../../outputs/v30/provenance/h4_score_packages_verified.json).
+Inference r2 hoàn tất lúc17:01:58UTC ngày19/11, verified17:03:17UTC; result SHA256 `93ca2f25e9e93cd52a44cbae6ed3ae19cbf9edd7a2aea8ca4e1b85d23c9f28d9`. [Proof](../../outputs/v30/provenance/v30-h4-infer-r2_verified.json). Cả bốn scorer đã COMPLETE/verified, mỗi proof55output hashes; full16 aggregate RUNNING, chưa verdict. Bốn CPU scorer cùng ownerhoangan269 đã commitbcc65a9402 và được sole dispatcher admit. [Package proof](../../outputs/v30/provenance/h4_score_packages_verified.json).
 
 Lịch sử proof đầu tiên: [p1](../../outputs/v30/provenance/v30-h4-score-p1-r1_verified.json), verified17:37:58UTC và pushabd9889f3b. Không diễn giải subset outcome.
 

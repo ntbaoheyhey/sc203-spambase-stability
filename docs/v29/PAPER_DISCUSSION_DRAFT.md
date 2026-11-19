@@ -48,8 +48,10 @@ Framing phù hợp là audit pipeline trong miền đã kiểm. Attribution voca
 
 ## Đối chứng upstream, census và đa so sánh trong v30
 
-H1 phát hiện giới hạn quan trọng cho claim incremental: PR5 dùng native chunk1320960/stride880640 nên input1323000 vẫn cần hai starts[0,880640]. Strict stop không bỏ call nào; alias P5K1=P5 đã kiểm trên64 nguồn. K1+ nominal WIN không tự chứng minh tốt hơn clock fix upstream. So quality trong common1320960 vẫn cần aggregate; final2040 nằm ngoài support chung và baseline thiếu hardware pins. [H1](../v30/H1_REPORT.md).
+H1 phát hiện giới hạn quan trọng cho claim incremental: PR5 dùng native chunk1320960/stride880640 nên input1323000 vẫn cần hai starts[0,880640]. Strict stop không bỏ call nào; alias P5K1=P5 đã kiểm trên64 nguồn. K1+ nominal WIN không tự chứng minh tốt hơn clock fix upstream. Full64 aggregate cho PR5−baseline WIN (raw/aligned). Contrast mô tả K1+ nominal−PR5 có tail PQ+0,0565 [0,0140;0,1083] và ViSQOL+0,0241 [0,0079;0,0423] trên common1320960; đây không phải incremental effect của P5K1−P5. Final2040 nằm ngoài support chung và baseline thiếu hardware pins, nên không nhận fidelity toàn input hoặc hardware-matched speedup. [H1](../v30/H1_REPORT.md).
 
 H2-G đo hai mẫu số khác nhau:49,2980%/50,1924% tracks có extra starts theo nominal/native clock, nhưng tỷ lệ calls dư chỉ3,4316%/3,4779%. Không suy runtime giảm một nửa hoặc chất lượng xấu trên nửa catalog; duration metadata và corpus FMA giới hạn external validity. H2-Q giữ lưới prefix10–30s trên16 TRAIN, chưa thay natural full-song validation. [H2](../v30/H2_REPORT.md).
 
 H5 đã kiểm sáu target-superiority claims: K1+/K2/K5/K7a còn qua Holm6, K3/K7b không reject. Whole NI/FAD và chuỗi selection/continuation chưa có FWER chung; COMPOSITE_WIN_FWER_NOT_ESTABLISHED giữ nguyên. Phân tích hồi cứu này không biến gains nhỏ thành perceptual benefit, không đổi verdict K. [H5 và p-values gốc](../v30/H5_REPORT.md).
+
+H7 Zimtohrli đủ64 nguồn cho cả ba contrast ở whole/tail theo chiều improvement dương;12 đối chiếu dấu với H1 raw PQ/ViSQOL đều concordant. Đồng thuận này chỉ mô tả các metric trên cùng output, không là12 replication độc lập hoặc perceptual validation. Internal DTW/energy matching cũng làm H7 khác sensitivity raw clock. K1+ nominal−PR5 vẫn là contrast mô tả; structural NULL của incremental P5K1−P5 không đổi. [H7 và toàn bộ CI](../v30/H7_REPORT.md).

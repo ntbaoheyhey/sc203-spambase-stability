@@ -1,6 +1,6 @@
 # Gói chuẩn bị F8 — DRAFT_G3_FREEZE_F8_PENDING
 
-Ngày19/11/2026. Gói này chuẩn bị quyết định của nhóm cho Bài A; **chưa xin thực thi ngay**. Chưa có G3 PASS, `docs/v25/FREEZE.md` hoặc F8 được điền. H1 quality, H3 generality và lựa chọn cuối còn thiếu. `m1_freeze.json` là detector freeze, không phải method freeze. [Prereg H6](prereg/H6.md), [snapshot ứng viên và pins](../../outputs/v30/f8/candidate_plan.json), [script kiểm metadata](../../scripts/v30/f8_readiness.py).
+Ngày19/11/2026. Gói này chuẩn bị quyết định của nhóm cho Bài A; **chưa xin thực thi ngay**. Chưa có G3 PASS, `docs/v25/FREEZE.md` hoặc F8 được điền. H1 full64 đã verified (PR5−baseline WIN, incremental structural NULL); H3 generality và lựa chọn cuối còn thiếu. `m1_freeze.json` là detector freeze, không phải method freeze. [Prereg H6](prereg/H6.md), [snapshot ứng viên và pins](../../outputs/v30/f8/candidate_plan.json), [script kiểm metadata](../../scripts/v30/f8_readiness.py).
 
 ## Cấu hình ứng viên cụ thể
 
@@ -20,12 +20,14 @@ Bootstrap dự kiến giữ10000source draws/seed20261117, mọi7variants của 
 
 ## Compute để nhóm xét
 
-Planning anchors từ aggregate K1+ đã đo trên TRAIN64: S_on mean6.1234543967s/source, S_off11.3571988272s/source, gồm pipeline/export; model setup báo riêng. Nếu cùng tốc độ/hardware và phải infer toàn7000, các hạng chi phí là `7000×6.1234543967/3600` và `7000×11.3571988272/3600` worker-GPU-hours. Đây là phép ngoại suy kế hoạch, không benchmark final hoặc bảo đảm quota; thiếu historical hardware pin khiến không dùng nó làm so tốc độ. PR5 thêm `7000×mean_H1_P5_seconds/3600` sau aggregate; V/Cv/setup/transfer/recovery được cộng riêng. Reuse hợp lệ sẽ giảm compute, không giảm số item phải kiểm.
+Planning anchors từ aggregate K1+ đã đo trên TRAIN64: S_on mean6.1234543967s/source, S_off11.3571988272s/source, gồm pipeline/export; model setup báo riêng. Nếu cùng tốc độ/hardware và phải infer toàn7000, các hạng chi phí là `7000×6.1234543967/3600` và `7000×11.3571988272/3600` worker-GPU-hours. Đây là phép ngoại suy kế hoạch, không benchmark final hoặc bảo đảm quota; thiếu historical hardware pin khiến không dùng nó làm so tốc độ. PR5 dùng mean H1 đã verified11.9061753066s/source, nên hạng dự toán là `7000×11.9061753066/3600`; V/Cv/setup/transfer/recovery được cộng riêng. Reuse hợp lệ sẽ giảm compute, không giảm số item phải kiểm.
 
-Scoring mới là hạng lớn: decision scorer K1+ bốn nguồn mất37–57phút theo receipt cũ. Nếu workload final bằng package đó,7000clips tương ứng1750packages×[37,57]phút CPU-session time, chưa FAD/bootstrap hoặc thêm PR5/baseline. Không lấy đây làm upper bound của protocol nhiều arm. Cần chốt tổng dự toán sau H1 và final baseline list, kiểm quota live của từng owner; tối đa2GPU/5CPU gồmQUEUED, locality/no-duplicate/private giữ nguyên. Gói còn thiếu total budget, không ghi số tổng giả.
+Scoring mới là hạng lớn: decision scorer K1+ bốn nguồn mất37–57phút theo receipt cũ. Nếu workload final bằng package đó,7000clips tương ứng1750packages×[37,57]phút CPU-session time, chưa FAD/bootstrap hoặc thêm PR5/baseline. Không lấy đây làm upper bound của protocol nhiều arm. Cần chốt tổng dự toán sau final baseline list, kiểm quota live của từng owner; tối đa2GPU/5CPU gồmQUEUED, locality/no-duplicate/private giữ nguyên. Gói còn thiếu total budget, không ghi số tổng giả.
 
 ## Chạy đúng một lần và điều kiện mở
 
 Trước admission: G3 receipt PASS và committed FREEZE chứa code/config/weights/evaluator/cohort/analysis/tables; F8 do nhóm điền và tham chiếu đúng hash FREEZE; exact-ref inventory; ledger một evaluation với mọi shard/ref/attempt. Dispatcher duy nhất kiểm từng ref trước submit. Sau COMPLETE không chạy lại. Recovery chỉ khi platform failure có evidence, cùng bytes/config/source/seed/support, ghi nguyên failure; không đọc kết quả rồi đổi thiết kế.
 
 Script hiện tại chỉ đọc snapshot/pins, không tạo ledger hoặc job. Nhóm có thể xét scope/cost assumptions trong gói này; quyết định thực thi chỉ có nghĩa khi G3/FREEZE/budget được hoàn chỉnh. Các phần thiếu được giữ hiển thị để không nhầm chuẩn bị H6 với quyền chạy official test.
+
+Cập nhật20/11/2026: snapshot candidate_plan.json giữ nguyên chronology và pins trước H1. Script metadata phân biệt danh sách thiếu lịch sử với current_train_evidence đã kiểm hash; H1 không còn là evidence thiếu. Điều này không chọn lại candidate/comparator, mở G3/F8 hoặc tạo official package. H3 chỉ được ghi hoàn tất khi full summary có proof hợp lệ; mọi thiếu hụt final protocol/budget vẫn giữ. [H1 report](H1_REPORT.md).

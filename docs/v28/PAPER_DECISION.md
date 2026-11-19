@@ -1,4 +1,10 @@
-# Quyết định paper hiện hành — K có gain nhỏ, localisation chưa qua gate
+# Quyết định paper hiện hành — sau H1 full64, v29b/v30 tiếp tục
+
+Ngày20/11/2026 giờViệt Nam: NOT_READY_FOR_TARGET_SUBMISSION. Localisation residual test60 đã mở theo v29b và là ưu tiên1; ba inference/supplement đãverified, core còn chạy, chưa verdict đủcohort. H1 full64 xác nhận PR5−baseline WIN và PR5+K1+−PR5 NULL_STRUCTURAL_IDENTICAL_PLAN. Giữ credit upstream và common1320960/final2040 exclusion; không claim incremental gain sauPR5 ở30s. H3/H4 aggregates tiếp tục theo prereg mới, AudioSR study cũ vẫnpark. H5 hoàn tất; H7 COMPLETE_SECONDARY64,12 đối chiếu dấu cùng PQ/ViSQOL nhưng không đổi primary/perceptual claim; MethodB sau verdict test60, F8trống. [H1](../v30/H1_REPORT.md), [H7](../v30/H7_REPORT.md), [kế hoạch hiện hành](../v30/PAPER_PLAN_v30.md), [readiness](../v29/PAPER_READINESS.md).
+
+Phần dưới là snapshot18/11 trước ruling v29b/v30, giữ để bảo toàn chronology; các dòng test60đóng/không mởH là lịch sử, không gate hiện hành.
+
+# Snapshot18/11 — K có gain nhỏ, native localisation chưa qua gate
 
 Ưu tiên mentor về định vị lỗi đã được thực hiện tới selection TRAIN và verdict v29. **Không đủ separator để định vị VAE/transformer**; test60 giữ đóng, không nới gate. K-track có K1+ WIN, K5 WIN nhỏ, K2 WIN nhỏ trên confirmation56 và K3 Z646 NULL trên confirmation 56; K7b latent scale cũng NULL, cả hai primary CIs âm. K7a waveform WIN nhỏ qua PQ trên confirmation 56; ViSQOL/runtime CI cắt 0. Mục tiêu A*/A hoặc Q1/Q2 không đổi; chưa cam kết venue hoặc gọi hồ sơ đã đủ. [Venue facts theo năm/ngành](VENUE_EVIDENCE.md).
 
