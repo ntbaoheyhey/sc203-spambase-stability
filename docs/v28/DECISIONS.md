@@ -363,3 +363,8 @@ Chỉ bổ sung serialization các summaries đã tính và renderer; canonical 
 ## 2026-11-19T17:13:34.048439+00:00 — v31 mở dependency theo proof đã commit
 
 Thêm scripts/v31/advance_verified.py để chạy từng pass trong chat: ưu tiên core/bundle/full localisation, verify output đã sole collector thu, commit/push proof rồi gọi preparer hiện có khi đủ mọi dependency. Script bỏ qua toàn bộ proof/package đã tồn tại; không query/submit/collect Kaggle, không tạo dispatcher hoặc automation mới. Giữ STOP/disk/branch/legacy hashes, CPU private/source/input hashes và gate khoa học. Mọi nhánh lỗi phải trả về chat, không tự remedy/cancel. scripts/v30/render_verified_aggregate.py chỉ sao chép số/CI/quyết định từ full aggregate đã verified ra Markdown; không tính lại thống kê. Chỉ kiểm AST/schema từ source, không fixture hoặc numerical execution.
+
+
+## 2026-11-19 17:42 UTC — giữ routing localisation đã khóa, kiểm thời gian worker
+
+Chín core PREPARED vẫn thuộc nthkhanh/maitvng; mỗi owner đang đủ5CPU. LOCALISATION_IMPLEMENTATION và scoring_account_plan khóa sáu bundle cùng owner với15score parts/block. Không chuyển package đã tạo hoặc tạo thêm transport/bundle để tận dụng owner khác. Các worker core thành công trước có wall9273–12681s; mười ref đang chạy mới khoảng1,26h tại lần kiểm, chưa có evidence bất thường hoặc lỗi kỹ thuật. Collection wall có thể chứa thời gian Mac tắt nên không dùng làm worker runtime. [Readback exact jobs/routing/timing metadata](../../outputs/v31/provenance/localisation_route_readback.json). Dispatcher tiếp tục admit chín package theo cap khi có slot; gate khoa học, source/hash và cấu trúc90proof/sáu bundle giữ nguyên.
