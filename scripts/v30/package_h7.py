@@ -49,12 +49,15 @@ def package(job, phase, files, spec, inputs, kernels, result_root, entrypoint, a
     manifest = dict(account=owner,kernel_ref=ref,code_commit=commit,
         inputs=[dict(ref=str(p),sha256=sha(p)) for p in inputs],source_hashes=spec['source_hashes'],
         script_sha256=sha(folder/'run.py'),outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,
-        status='PREPARED',failure_cause=None,timeout_s=43200,attempt=1,
+        status='PREPARED',failure_cause=None,timeout_s=43200,attempt=int(job.rsplit('-r',1)[1]),
         created_utc=datetime.now(timezone.utc).isoformat(),source_ids=ids,
         result_path=result_root+'/result.json',collect_roots=[result_root,'runtime-lock.json'],
         study='H7',phase=phase,v30_authority=str(prereg),prereg_sha256=sha(prereg),cohort_sha256=sha(cp),
         data_scope='train64_existing_outputs_secondary' if ids else 'pinned_metric_environment_no_audio',
         new_test_compute=False,audio_access=phase=='scoring',account_pool_input_access=access)
+    if job=='v30-h7-environment-r2':
+        manifest['previous_failed_ref']='hoangan269/sc203-v30-h7-environment-r1'
+        manifest['remedy_number']=1
     for name,value in [('kernel-metadata.json',metadata),('manifest.json',manifest)]:
         (folder/name).write_text(json.dumps(value,indent=2)+'\n')
     print(json.dumps(dict(job=job,phase=phase,n_sources=len(ids),submitted=False)))
