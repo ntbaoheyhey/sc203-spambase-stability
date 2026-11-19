@@ -45,7 +45,7 @@ K dùng percentile paired source-bootstrap 10.000 draws, seed 20261117. FAD là 
 
 ## Localisation và provenance
 
-Localisation v29 là thiết kế riêng, yêu cầu ít nhất hai separator qua TRAIN trước khi mở subset test 60 đã khóa. Điều kiện đó không đạt; không có phép đo localisation test hoặc attribution VAE/transformer. Sep(C) chỉ là pseudo-reference; resum identity và agreement giữa separators không chứng minh true-stem accuracy. F8 vẫn trống, phần test còn lại chưa được đánh giá. [Ruling](TEST_SUBSET_RULING.md), [kết quả TRAIN và phạm vi kết luận](LOCALISATION_REPORT.md).
+Localisation v29 là thiết kế riêng trên test60 khóa trước outcome, gồm48 vocal+12 no-vocal. Native TRAIN screen thiếu hai separator PASS; ruling v29b trước test giữ native vocal/residual accompaniment ở cả ba model và giữ nguyên calibration, cohort, contrast, estimator/gates. Resum NOT_APPLICABLE_IDENTITY không là true-stem accuracy. Full90proof/sáu bundle mới mở aggregate với stratified source-bootstrap10000/seed20261118; raw primary, aligned sensitivity,≥2/3 cùng hướng vượt floor và veto đã prereg. Sep(C) là pseudo-reference, không causal identification. F8 trống, ngoài60 không mở waveform để đánh giá official. [Ruling](TEST_SUBSET_RULING.md), [prereg/deviation](PREREG_LOCALISATION.md).
 
 Audio/model/metric/bootstrap thực hiện trên Kaggle; máy điều phối chỉ đóng gói, kiểm metadata/hash/identity và render số đã có. Package và cohort được commit trước admission. K7 giữ score outputs trên cùng owner, bundle sao chép nguyên bytes và aggregate kiểm lại payload trước worker thống kê ghim; không vận chuyển embeddings qua tài khoản khác. Các lỗi hạ tầng và receipt exact FAIL vẫn được giữ cạnh remedy/ruling. Một fixture numerical không là bound đã chứng minh cho mọi nguồn hoặc backend. [Route](K7_OWNER_SCALE_AGGREGATE.md), [remedy](K7_MOUNT_REMEDY.md), [K7b receipt](../../outputs/v29/provenance/k7b_scale_verdict_verified.json).
 
@@ -53,3 +53,6 @@ Audio/model/metric/bootstrap thực hiện trên Kaggle; máy điều phối ch�
 ## Thời điểm khóa và giới hạn chứng cứ
 
 Đã đối chiếu hashes cohort/protocol tại đúng submission commits của sáu package đầu: inference pilot hai nhánh, scorer pilot p00 hai nhánh và inference scale p0 hai nhánh. Các commit có trước start được manifest ghi nhận; receipt kiểm pilot cũng có trước lúc tạo package scale tương ứng. Profile decision được ghim trong scorer, không suy từ file hiện tại rằng byte cũ giống nhau. [Receipt chronology](../../outputs/v29/provenance/k7_protocol_chronology_verified.json) lưu commit đầy đủ, thời điểm và hashes từng input. Đây là lịch sử Git/manifest/receipt của repo, không phải chứng nhận đăng ký trước bởi một registry độc lập. Các thay đổi hạ tầng về owner/bundle được giữ trong decision/remedy riêng; không trình bày toàn bộ hạ tầng hiện nay như đã có từ ngày thiết kế ban đầu.
+
+
+Các nghiên cứu H dùng prereg riêng. H1/H2/H3/H4/H7 bootstrap10000/seed20261119, không đổi seed K. H5 hồi cứu dùng seed20261117, Bonferroni hai target endpoints rồi Holm sáu claims; chưa kiểm FWER cho composite WIN gồm NI/FAD hoặc lịch sử selection. [Phương pháp v30](../v30/PAPER_METHODS_v30.md), [H5](../v30/H5_REPORT.md).

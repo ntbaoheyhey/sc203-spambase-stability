@@ -1,6 +1,6 @@
 # Bản nháp tóm tắt — chính sách suy luận và giới hạn định vị vocal
 
-Bản nội bộ ngày 19/11/2026 giờ Việt Nam, dựa trên evidence đã khóa của vòng v29. Đọc cùng [mở đầu](PAPER_INTRO_DRAFT.md), [phương pháp](PAPER_METHODS_DRAFT.md), [kết quả](../v28/PAPER_RESULTS_DRAFT.md) và [thảo luận](PAPER_DISCUSSION_DRAFT.md). Đây chưa phải bản nộp venue; đánh giá hiện hành vẫn là [NOT_READY_FOR_TARGET_SUBMISSION](PAPER_READINESS.md).
+Bản nội bộ cập nhật ngày 20/11/2026 giờ Việt Nam, theo evidence v31. Đọc cùng [mở đầu](PAPER_INTRO_DRAFT.md), [phương pháp K](PAPER_METHODS_DRAFT.md), [phương pháp v30](../v30/PAPER_METHODS_v30.md), [kết quả](../v28/PAPER_RESULTS_DRAFT.md) và [thảo luận](PAPER_DISCUSSION_DRAFT.md). PDF16 trang là snapshot18/11 riêng; hồ sơ hiện hành vẫn [NOT_READY_FOR_TARGET_SUBMISSION](PAPER_READINESS.md).
 
 ## Tóm tắt
 
@@ -10,7 +10,9 @@ Kết quả chính là việc dừng xử lý khi chunk đã phủ hết input. 
 
 Trên các cohort xác nhận 56 nguồn, peak scaling và lưới Euler được chọn đạt gain metric nhỏ kèm runtime tăng; bỏ carry conditioning đạt gain PQ nhỏ trên proxy ghép variants, chưa xác nhận gain ViSQOL hoặc speedup. Can thiệp decode support và latent consensus không đạt quy tắc WIN. Các CI là pointwise và chưa hiệu chuẩn cho toàn bộ quá trình lựa chọn, tiếp tục từ pilot hoặc nhiều phép kiểm; các gain metric không được diễn giải thành lợi ích cảm nhận. [Evidence các scale](PAPER_EVIDENCE_INDEX.md).
 
-Để xét khả năng định vị lỗi vocal, chúng tôi sàng lọc ba separator trên TRAIN theo tiêu chí downstream đã khóa. Chỉ một separator đạt, thiếu điều kiện tối thiểu hai để mở tập test cố định; vì vậy chưa quy được lỗi cho VAE hoặc transformer. Generality ở model thứ hai chưa có phép đo chất lượng. Bằng chứng hiện tại hỗ trợ một audit có đối chứng về hành vi implementation, với kết quả âm và giới hạn nhận dạng rõ ràng; chưa xác lập khả năng tổng quát, cải thiện cảm nhận hoặc giảm giọng robotic. [Localisation](LOCALISATION_REPORT.md), [phạm vi generality](AUDIOSR_COST_VERDICT.md).
+Đối chứng PR5 cho thấy strict stopping trên native clock có cùng execution plan với PR5 ở cả64 input30s; không có incremental gain ở miền cấu trúc này, còn so chất lượng PR5–baseline cần aggregate đầy đủ. Census duration FMA ghi khoảng49–50% catalog có extra starts theo hai clock; đó là prevalence hình học, không tỉ lệ bài được cải thiện. H3 đã hoàn tất inference cho hai positive implementations và Apollo negative control, chưa có full-model paired quality verdict. [H1](../v30/H1_REPORT.md), [H2](../v30/H2_REPORT.md), [H3](../v30/H3_REPORT.md).
+
+Localisation giữ native TRAIN FAIL, đồng thời ghi deviation v29b trước test: native vocal không đổi, accompaniment dựng residual và resum là identity. Cả ba separator đã chạy test60 khóa trước outcome; chưa có aggregate đủ cohort để quy lỗi cho VAE/restoration path. Bằng chứng hiện tại hỗ trợ audit implementation có đối chứng; chưa xác lập generality chất lượng, causal attribution hoặc cải thiện cảm nhận. [Localisation và giới hạn](LOCALISATION_REPORT.md).
 
 ## Ghi chú biên tập
 
