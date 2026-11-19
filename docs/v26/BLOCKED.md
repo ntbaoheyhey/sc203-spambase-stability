@@ -161,3 +161,8 @@ K6 đã KILL oracle, V0 đã KILL tuyến thử; không mở deployable/V1. K5 q
 `outputs/v28/provenance/k2_p1_collection_controls.json` xác nhận exact p1 COMPLETE, đã thu, không còn active ref trong các manifests SC203 đã kiểm và đủ 16 holds PREPARED. Không còn một job ngoài đang chạy mà hoàn tất sẽ tự mở parity. Mọi learning item và request A tới AGR33 đều đã đóng. Phần thực nghiệm còn lại đang bế tắc dưới gate hiện hành; không được gọi đó là KILL khoa học hoặc hoàn thành nghiên cứu. Muốn thực thi thêm cần chỉ thị mới cho đường chấm điểm hợp lệ; Codex không tự nới tolerance, thêm remedy, đổi profile hoặc bỏ hold.
 
 - 2026-11-18T05:36:08.628704+00:00 — v29 HTDemucs r1: lỗi JSON Fraction trước waveform; đã giữ ERROR/log và chuẩn bị remedy metadata r2, không phải FAIL khoa học. SCNet r1 tiếp tục; không đổi screen hoặc mở test.
+
+
+## 2026-11-19T06:31:12.371383+00:00 — trạng thái hiện hành v29b/v30
+
+Localisation không còn bị chặn bởi native resum: ruling v29b giữ native vocal/residual acc đã áp dụng trước test. HTDemucs/SCNet test60 đủ60 verified. Mel r1 ERROR ở tuple/list settings comparison, không phải chất lượng; remedy r2 đã submit theo dispatcher, mọi source/model setting giữ nguyên. Chưa test score/verdict; bước tiếp là verify Mel/index/scoring, không quay về historical TRAIN_SELECTION_INSUFFICIENT như gate hiện tại.

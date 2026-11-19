@@ -295,3 +295,10 @@ AGR46-C1 CLOSED 2026-11-18T18:51:29.501396+00:00: SHA `a5ae57fac05a85ac99e75f198
 Câu hỏi duy nhất: reviewer công khai phân biệt đóng góp audit/implementation khoa học với engineering note bằng bằng chứng nào? Output `AGR47_IMPLEMENTATION_AUDIT_REVIEWS.md`, tối đa8 claims. Đọc OpenReview ICLR/NeurIPS cho “Implementation Matters” và Clean-FID (nếu không có review công khai thì ghi đúng UNKNOWN), guideline reviewer chính thức ISMIR và TASLP. Mỗi claim cần canonical URL, phiên bản/ngày, section hoặc review-ID đã thực mở; phân biệt ý kiến reviewer với guideline, và suy luận của A với nhận định nguồn. Không suy acceptance/ranking hoặc số model tối thiểu. Không thay gate/code/compute/Kaggle, không nghe audio; chỉ ghi thư mục A. Codex nhập SHA và kiểm3 claims, tối đa1 correction/file.
 
 Thứ tự v30: AGR47 trước default; sau đó D6 → D7 → D9 → D10 → D8 → D5 của REQUEST_AG_v30. D6 survey15–25 repo giữ phạm vi mặc định, không chọn model thay Codex. AGR43-C1/D4 đã có file sẽ do Codex kiểm độc lập, A không cần đợi. Không làm lại file đã delivered hoặc tự mở correction2.
+
+
+## D4-C1 (P2) — 2026-11-19T06:33:05.638327+00:00, correction duy nhất1/1
+
+Đọc docs/v30/D4_REVIEW.md. Output `D4_RESIDUAL_AND_CLIPPING_CORRECTED.md`, tối đa6 claims, mỗi claim có URL/version/section hoặc file:line thực mở. Giữ mẫu1/2/4: phân biệt native sum/residual theo implementation cụ thể; input limiter với output CLI rescale/clamp; DC denormalization với clipping. Không viết >1 tự gây saturation của STFT hoặc HTDemucs phase-sensitive khi thiếu nguồn. Gắn lý do algebra residual nhưng không nhận identity là accuracy. Chưa có nguồn thì UNKNOWN/loại. Không code/compute/listening, không sửa repo/gate/cohort; chỉ folder A. Sau AGR47, trước default D6→D7→D9→D10→D8→D5. Không có correction2.
+
+AGR43-C1 CLOSED 2026-11-19T06:33:05.638327+00:00: SHA03f8f990…, giữ mẫu1/2/4, nhận nội dung nguồn bất biến/mapping/metadata-only với giới hạn; traceability còn thiếu bị loại. Xem docs/v30/AGR43_C1_REVIEW.md. Không C2, không mở lại K.
