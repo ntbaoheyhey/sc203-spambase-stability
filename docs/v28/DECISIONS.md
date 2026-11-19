@@ -359,3 +359,7 @@ H4 r1 CANCEL_ACKNOWLEDGED, không worker result; available0.0026095h dẫn sessi
 ## 2026-11-19T16:59:17.934351+00:00 — chuẩn bị report localisation đủ cohort
 
 Chỉ bổ sung serialization các summaries đã tính và renderer; canonical tables/hash giữ nguyên. Fixed1000row parts cho collector5MB; không thay rows/statistics/draws/gates hoặc mở aggregate trước90proof+sáu bundle. Renderer từ chối nếu thiếu proof/pin; không thực thi numerical trên Mac.
+
+## 2026-11-19T17:13:34.048439+00:00 — v31 mở dependency theo proof đã commit
+
+Thêm scripts/v31/advance_verified.py để chạy từng pass trong chat: ưu tiên core/bundle/full localisation, verify output đã sole collector thu, commit/push proof rồi gọi preparer hiện có khi đủ mọi dependency. Script bỏ qua toàn bộ proof/package đã tồn tại; không query/submit/collect Kaggle, không tạo dispatcher hoặc automation mới. Giữ STOP/disk/branch/legacy hashes, CPU private/source/input hashes và gate khoa học. Mọi nhánh lỗi phải trả về chat, không tự remedy/cancel. scripts/v30/render_verified_aggregate.py chỉ sao chép số/CI/quyết định từ full aggregate đã verified ra Markdown; không tính lại thống kê. Chỉ kiểm AST/schema từ source, không fixture hoặc numerical execution.
