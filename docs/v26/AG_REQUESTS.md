@@ -341,3 +341,10 @@ D6-C1/D9-C1/D7-C1/D10-C1 CLOSED 2026-11-19T09:51:45.184884+00:00: đã nhập ng
 - D5-C1: đọc docs/v30/D5_REVIEW.md, giữ mẫu5/3/12. Output D5_VENUES_RANKING_2027_CORRECTED.md. Giữ ICML/Interspeech homepage facts, tách CFP/TZ chưa có; thêm exact edition/catalogue entry cho CORE/CCF và SCImago year/category. JAES403 chưa là xác minh Q1/Q2; thiếu primary evidence ghi UNKNOWN. Không lấy best quartile thay mọi ngành, không suy acceptance hoặc readiness.
 
 Giao lúc 2026-11-19T09:55:11.462893+00:00.
+
+
+D8-C1 CLOSED 2026-11-19T16:15:21.725318+00:00: SHA 03a7c0e7d35862bad1333c1898f5e3598aae69f632acf6a94525b53faf0493fb, mẫu7/5/4 kiểm nguồn trực tiếp; nhận phạm vi hẹp và loại sai lệch theo docs/v30/D8_C1_REVIEW.md. Hết1/1, khôngC2. D5-C1 vẫn mở; sau đó D11 facts theo REQUEST_v31_WAKE, không chọn model thay Codex.
+
+## AGR48 — H4 cơ chế padding/carry, nguồn trước thí nghiệm
+
+Câu hỏi: trong exact SonicMaster source và prior work đã mở, padding ở chunk cuối và context/carry có thể làm thay đổi tail qua cơ chế nào? Output `AGR48_TAIL_PADDING_CARRY_MECHANISMS.md`, tối đa6claims, URL/commit/file:line hoặc section thực đọc. Phân biệt giả thuyết với kết quả đo, tail padding với overlap stitch và carry latent với conditioning. Không đề xuất tune/test, không nhận correlation thành causality. Chỉ tìm nguồn trong folderA; không code/compute/listening/repo/gate. Thứ tự D5-C1 → AGR48 → D11; không đợi Codex.
