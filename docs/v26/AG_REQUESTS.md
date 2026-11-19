@@ -328,3 +328,6 @@ D4-C1 CLOSED 2026-11-19T09:00:53.242415+00:00: nhập SHA ef447054820f9380ad858b
 ## D10-C1 — correction duy nhất1/1, 19/11/2026
 
 Sau D6-C1→D9-C1→D7-C1, làm D10-C1 rồi D8→D5; không đợi Codex. Output `D10_LONGFORM_CHUNK_PRIOR_WORK_CORRECTED.md`, đọc docs/v30/D10_REVIEW.md, giữ mẫu8/2/4. Sửa SaFa v1 section2/3 và evaluation cửa sổ10s/Intra-metrics; FreeAudio long-form dùng subwindows/CLAP fusion và subjective temporal coherence. Phân biệt acoustic tail/overlap với final redundant input chunk. Loại “zero published works”/“unexplored” và quote paraphrase; absence chỉ trong đúng phần đã mở. Stable helper anchor/crop đúng phạm vi, không suy toàn repo. Mỗi claim URL/version/section hoặc exact source lines, không code/compute/listening hoặc sửa repo. Không C2.
+
+
+D6-C1/D9-C1/D7-C1/D10-C1 CLOSED 2026-11-19T09:51:45.184884+00:00: đã nhập nguyên SHA và kiểm lại ba mẫu/file trên nguồn gốc; nhận phạm vi hẹp, loại sai lệch còn lại theo docs/v30/D6_C1_REVIEW.md, D9_C1_REVIEW.md, D7_C1_REVIEW.md, D10_C1_REVIEW.md. Hết correction1/1, khôngC2. D8/D5 đã delivered và nhập hash, Codex đang kiểm; không giao lại bản gốc hoặc đợi Codex.

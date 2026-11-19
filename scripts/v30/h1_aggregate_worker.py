@@ -9,7 +9,8 @@ from package_h1 import sha
 ARMS = ['C', 'X', 'S_off', 'S_on', 'P5']
 REGIONS = ['head', 'tail', 'whole']
 METRICS = ['pq', 'visqol', 'mel_ssim', 'kl']
-CONTRASTS = {'P5_minus_S_off': ('P5', 'S_off'), 'S_on_minus_P5': ('S_on', 'P5')}
+CONTRASTS = {'P5_minus_S_off': ('P5', 'S_off'), 'S_on_minus_P5': ('S_on', 'P5'),
+             'S_on_minus_S_off': ('S_on', 'S_off')}
 MARGINS = dict(visqol=-.02, pq=-.05, mel_ssim=-.005, kl=.05, fad=.02)
 
 

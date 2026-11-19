@@ -332,3 +332,8 @@ Chọn một metric Zimtohrli cho TRAIN64 outputs C/S_off/S_on/P5 đã có, khô
 ## 2026-11-19T09:37:35.645864+00:00 — H7 environment remedy1
 
 R1 build thành công nhưng Python wrapper getter không được C++ binding cung cấp. Không có audio/model/metric. R2 kiểm defaults từ exact pinned header/constructor và dùng API sample_rate thật; bỏ gọi getter/setter lỗi, giữ metric78.3/8/5/source/Highway/prereg. Không fixture hay scientific change; giữ ERROR và commit trước admission. Xem docs/v30/H7_ENVIRONMENT_REMEDY.md và failure receipt.
+
+
+## 2026-11-19T09:49:59.189079+00:00 — H7 aggregate và concordance trước metric
+
+Bổ sung đúng contrast mô tả S_on−S_off vào H1 aggregate chưa được chuẩn bị/chạy để H7 có đủ ba cặp đã khóa. Dùng nguyên64nguồn, evaluator, bootstrap10000/seed20261119/draws; không thêm model/metric hoặc đổi hai primary/gates H1. K1+ verdict cũ vẫn nguyên; contrast này chỉ mô tả hậu K, không một kiểm định xác nhận mới. H7 aggregate đòi đủ bốn score receipts và full H1 aggregate verified; chỉ embed scalar JSON đã thu, không waveform/embedding transport. Positive/negative/uncertain báo song song PQ/ViSQOL với Zimtohrli, giữ khác biệt raw-clock với internal DTW/energy matching, không majority vote hoặc đổi primary. Chỉ kiểm AST/metadata cục bộ, không numerical fixture.
