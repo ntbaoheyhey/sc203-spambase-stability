@@ -331,3 +331,13 @@ Sau D6-C1→D9-C1→D7-C1, làm D10-C1 rồi D8→D5; không đợi Codex. Outpu
 
 
 D6-C1/D9-C1/D7-C1/D10-C1 CLOSED 2026-11-19T09:51:45.184884+00:00: đã nhập nguyên SHA và kiểm lại ba mẫu/file trên nguồn gốc; nhận phạm vi hẹp, loại sai lệch còn lại theo docs/v30/D6_C1_REVIEW.md, D9_C1_REVIEW.md, D7_C1_REVIEW.md, D10_C1_REVIEW.md. Hết correction1/1, khôngC2. D8/D5 đã delivered và nhập hash, Codex đang kiểm; không giao lại bản gốc hoặc đợi Codex.
+
+
+## D8-C1 → D5-C1 — correction duy nhất1/1 cho mỗi file
+
+Ưu tiên D8-C1 rồi D5-C1; D6/D7/D9/D10-C1 đã đóng, không C2 hoặc giao lại. Chỉ ghi folder A, không code/compute/listening/repo/gate.
+
+- D8-C1: đọc docs/v30/D8_REVIEW.md, giữ mẫu7/5/4. Output D8_DECODER_REFINEMENT_PRIOR_WORK_CORRECTED.md. Sửa hai arXiv sai lĩnh vực2311.13470 và2404.14356. Mỗi claim phải title/version/section thực đọc; bỏ Oobleck cost50k–100k/1–4A100 khi không nguồn, phân biệt speech TFGAN với singing và token/mel vocoder với Oobleck decoder. Không quote paraphrase hoặc claim loại hết artifacts. Cost không có ghi UNKNOWN.
+- D5-C1: đọc docs/v30/D5_REVIEW.md, giữ mẫu5/3/12. Output D5_VENUES_RANKING_2027_CORRECTED.md. Giữ ICML/Interspeech homepage facts, tách CFP/TZ chưa có; thêm exact edition/catalogue entry cho CORE/CCF và SCImago year/category. JAES403 chưa là xác minh Q1/Q2; thiếu primary evidence ghi UNKNOWN. Không lấy best quartile thay mọi ngành, không suy acceptance hoặc readiness.
+
+Giao lúc 2026-11-19T09:55:11.462893+00:00.

@@ -68,11 +68,11 @@
   },
   "script_sha256": "4183885ba48d8f5afc4195b49f7e1937dc98780ea9a218c89db33441916139c7",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-19T09:59:02.502272+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -153,5 +153,46 @@
       "version": 1,
       "source_sha256": "3096e231052600805f84a14542f3793271019ec49c9f84115fde2dc196c00c30"
     }
-  ]
+  ],
+  "submission_commit": "77ce0d49af6449682be001f82a7e1942a82f603c",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T09:59:01.087635+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "hoangan269/sc203-v30-h7-score-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "hoangan269/sc203-v30-h7-score-p1-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "hoangan269/sc203-v30-h7-score-p2-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T09:59:02.502239+00:00",
+    "kernel_ref": "hoangan269/sc203-v30-h7-score-p3-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 8,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145963634,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T10:04:32.078598+00:00"
 }

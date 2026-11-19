@@ -14,6 +14,8 @@ colorlinks: true
 
 Cập nhật v30 ngày19/11: localisation đủ ba separator test60 COMPLETE/verified và đã mở scoring, chưa verdict A/B/floor. H1 đủ64 nguồn xác nhận **NULL_STRUCTURAL_IDENTICAL_PLAN** cho PR5+K1+ so PR5 ở input30s; PR5 so baseline vẫn INCOMPLETE_SCORING. H2-G census106558 duration FMA hợp lệ:49,2980% có chunk dư theo nominal clock,50,1924% theo native PR5; đây là geometry, không quality/speedup. H2-Q inference đủ16 nguồn×sáu độ dài đã COMPLETE/verified; scoring/quality verdict còn thiếu. Xem [H1](../v30/H1_REPORT.md), [H2](../v30/H2_REPORT.md), [localisation](../v29/LOCALISATION_REPORT.md). Mọi verdict K/readiness/F8 giữ nguyên; PDF là snapshot lịch sử chưa cập nhật các tiến độ này.
 
+Tiến độ kiểm độc lập lúc 2026-11-19T10:04:37.906979+00:00: localisation core0/30, supplement52/60; H1 14/16 scorer, H7 1/4 secondary scorer. Chưa full-cohort aggregate nên chưa thêm verdict chất lượng. H7 environment-r2 verified, giữ r1ERROR. D6/D7/D9/D10-C1 đóng có exclusions; D8/D5 đang ở correction duy nhất. [Snapshot metadata](../../outputs/v30/provenance/resume_progress_20261119T1005Z.json).
+
 # 1. Kết quả đã có và câu hỏi đang kiểm
 
 Theo chỉ thị mentor ngày 18/11, ưu tiên số 1 là định vị lỗi vocal giữa separator, Oobleck VAE và restoration transformer; K-track chạy nền. v29 là thí nghiệm localisation mới, V0 KILL giữ nguyên. Đã khóa TRAIN 24 để chọn 2–3 separator và test 60 từ panel192 đã chạm (48 vocal + 12 no-vocal); chỉ ngoại lệ localisation này được duyệt. Không tune/chọn phương pháp trên test, không WIN; F8 vẫn trống. [Prereg và giới hạn attribution](../v29/PREREG_LOCALISATION.md).

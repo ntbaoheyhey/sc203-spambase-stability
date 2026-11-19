@@ -14,3 +14,5 @@ HTDemucs, SCNet và Mel r2 đều COMPLETE/verified, mỗi model đủ60 nguồn
 
 
 Tiến độ 2026-11-19T09:01:30.004985+00:00: đủ90packages theo mapping,49packages thiếu đã được chuẩn bị/commit9lô. Core {'RUNNING': 2, 'PREPARED': 28}; supplement {'COMPLETE': 26, 'RUNNING': 9, 'SUBMITTED': 4, 'PREPARED': 21}. Đã kiểm0/30core và26/60supplement; chưa full-cohort aggregate.12core r1 ERROR do parent thư mục tạm trước metric;8r1 superseded trước submit, giữ toàn bộ evidence. Remedy1 tạo parent trước Extras, không đổi metric/gate; mapped attempts ở core_scoring_attempts.json. Không lập verdict từ subset. [Inventory](../../outputs/v30/provenance/resume_scoring_inventory.json).
+
+Tiến độ 2026-11-19T10:04:37.906979+00:00: Core0/30, supplement52/60 verified; chưa đủ90proof và sáu bundle, chưa test verdict. [Snapshot](../../outputs/v30/provenance/resume_progress_20261119T1005Z.json).

@@ -11,3 +11,5 @@ Exact upstream PR5 head `cdf43061f2474e54ec91bd0b4903eb3e5d15a229`; giữ credit
 K1+ WIN64 và các K khác không đổi; H2 sẽ kiểm miền độ dài riêng. Localisation test60 vẫn ưu tiên1. F8 trống, readiness NOT_READY_FOR_TARGET_SUBMISSION.
 
 Tiến độ 2026-11-19T09:01:30.004985+00:00: 9/16shards scoring COMPLETE/verified; đủ16packages đã commit, dispatcher tiếp tục. Chưa đủ64/aggregate, chưa quality verdict.
+
+Tiến độ 2026-11-19T10:04:37.906979+00:00: Scoring14/16verified; chưa aggregate64, chưa quality verdict. [Snapshot](../../outputs/v30/provenance/resume_progress_20261119T1005Z.json).
