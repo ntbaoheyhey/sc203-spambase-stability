@@ -53,6 +53,6 @@ H3 counterbalance arm order theo cohort index, đồng thời chia worker theo c
 | H3 | Source-bootstrap16/model, cùng nguồn và recipe đã khóa | Không prevalence ecosystem hoặc sampling qua checkpoints/seeds |
 | H4 | Sáu raw endpoints P/C/I×PQ/ViSQOL; percentile adjusted0.05/12 và1−0.05/12, thêm aligned agreement | Bootstrap không có finite-sample exact FWER; không chọn cell |
 | H5 | Bonferroni2 trong mỗi target claim, Holm trên sáu claims | Calibration p xấp xỉ; whole NI/FAD và selection history chưa được bảo đảm cùng |
-| H7 | Source-bootstrap64, sáu secondary contrasts/vùng;12 sign comparisons với hai metrics H1 | Không12 replication hoặc perceptual validation |
+| H7 | Source-bootstrap64, ba contrasts×hai vùng (6 endpoints);12 sign comparisons với hai metrics H1 | Không12 replication hoặc perceptual validation |
 
 Bảng đọc theo các prereg đã commit, không tạo phép kiểm mới. [H5](H5_REPORT.md), [H7](H7_REPORT.md), [nguồn và suy luận L6](LEARNING_v30.md).
