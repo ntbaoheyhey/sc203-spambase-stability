@@ -56,3 +56,5 @@ H3 counterbalance arm order theo cohort index, đồng thời chia worker theo c
 | H7 | Source-bootstrap64, ba contrasts×hai vùng (6 endpoints);12 sign comparisons với hai metrics H1 | Không12 replication hoặc perceptual validation |
 
 Bảng đọc theo các prereg đã commit, không tạo phép kiểm mới. [H5](H5_REPORT.md), [H7](H7_REPORT.md), [nguồn và suy luận L6](LEARNING_v30.md).
+
+FAD dùng đúng cohort size và pinned estimator của từng prereg. Cùng nguồn/cùng draws giúp giữ cặp, nhưng không chứng minh bias hữu hạn triệt tiêu giữa arms;10000draws không tăng số nguồn hoặc thực hiện FAD∞. Vì vậy FAD NI là kết luận theo margin của estimator đã khóa, không chứng nhận perceptual equivalence. [Nguồn và suy luận L5/L6](LEARNING_v30.md).
