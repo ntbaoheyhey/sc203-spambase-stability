@@ -12,10 +12,11 @@ def main(spec):
     for name, digest in spec['source_hashes'].items():
         assert sha(name) == digest
     assert 1 <= len(spec['parts']) <= 15
+    assert isinstance(spec['account'], str) and spec['account']
     out = Path('v29-localisation-bundle'); out.mkdir(exist_ok=False)
     records = []
     for pin in spec['parts']:
-        assert pin['kernel_ref'].startswith('aajayagh/sc203-v29-test-')
+        assert pin['kernel_ref'].startswith(spec['account'] + '/sc203-v29-test-')
         source = mounted('v29-localisation-' + pin['kind'] + '/result.json', pin['sha256'])
         result = json.loads(source.read_text())
         assert result['source_ids'] == pin['source_ids']

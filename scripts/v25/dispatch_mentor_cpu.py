@@ -26,7 +26,12 @@ def check():
 
 
 def command(*args):
-    result = subprocess.run([sys.executable,*args],capture_output=True,text=True)
+    # A stalled read-only collector must not hold all admission indefinitely.
+    timeout = 900 if args[:2] == ('scripts/v25/job.py', 'collect') else None
+    try:
+        result = subprocess.run([sys.executable,*args],capture_output=True,text=True,timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError('Metadata collection exceeded 900s; no resubmission; inspect partial files') from None
     if result.returncode:
         raise RuntimeError('Metadata command failed: '+args[0]+'; inspect manifest/log')
 
@@ -161,7 +166,7 @@ def launch_allowed(path):
     return True
 
 
-def cycle(held_accounts=()):
+def cycle(held_accounts=(), collect_only=False):
     check()
     held_accounts=set(held_accounts)
     root=Path('outputs/v25/jobs'); counts=Counter(); gpu_counts=Counter(); targets=[]
@@ -189,6 +194,10 @@ def cycle(held_accounts=()):
                     if path.parent.name.startswith('v26-') and '-score-' in path.parent.name:
                         command('scripts/v28/update_scorer_registry.py')
                 print(json.dumps(dict(event='CPU_COLLECTED',job=path.parent.name,status=row['status'])),flush=True)
+    if collect_only:
+        print(json.dumps(dict(event='CPU_RECONCILED_NO_SUBMISSIONS',
+            utc=datetime.now(timezone.utc).isoformat(),jobs=len(targets))),flush=True)
+        return True
     for path in sorted(targets,key=rank):
         row=read_json(path)
         gpu=read_json(path.with_name('kernel-metadata.json'))['enable_gpu']
@@ -230,6 +239,7 @@ def cycle(held_accounts=()):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--watch',action='store_true')
+    parser.add_argument('--collect-only',action='store_true')
     parser.add_argument('--hold-account',action='append',default=[],choices=sorted(ALLOWED))
     parser.add_argument('--max-hours',type=float,default=72);args=parser.parse_args()
     assert 0<args.max_hours<=72
@@ -239,7 +249,7 @@ def main():
         deadline=time.monotonic()+args.max_hours*3600
         while True:
             try:
-                done=cycle(args.hold_account)
+                done=cycle(args.hold_account,collect_only=args.collect_only)
             except Exception as error:
                 print(json.dumps(dict(event='CPU_DISPATCH_STOP',error_type=type(error).__name__,
                     reason=str(error) if isinstance(error,(AssertionError,RuntimeError)) else 'Platform API; inspect before resume')),flush=True)

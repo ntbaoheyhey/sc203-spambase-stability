@@ -342,3 +342,10 @@ Bổ sung đúng contrast mô tả S_on−S_off vào H1 aggregate chưa được
 ## 2026-11-19T10:09:36.988569+00:00 — H3 mới: actual-device feasibility và phạm vi configured chunking
 
 Theo REQUEST_v30§H3, chọn AudioSR/Resemble positive và Apollo negative trước quality; giữ AudioSR cũ parked NOT_CHEAP_AT_LOCKED_SETTINGS. Receipt cost-r2 cho actual T4 total15636037632/reserved15315501056bytes và execution hữu hạn, không OOM/metric. H3 bỏ reserved14GiB gate của nghiên cứu cũ, dùng hoàn tất/finite/full support/peak≤actual total của GPU, không đổi precision/model/steps. Không probe/fixture mới. Full16 TRAIN reused,28s/15s/2s và source-bootstrap10000/20261119 đã khóa trong docs/v30/prereg/H3.md; Resemble low-level settings và speech→music scope khai báo rõ. Scientific gates trong prereg không được nới. Localisation routing/priority không đổi; quota mới đọc, không reservation.
+
+
+## 2026-11-19T16:13:13.724801+00:00 — remedy owner bundle localisation và collector v31
+
+Bundle supplement b0-r1 ERROR trước copy/metric/bootstrap: assertion còn ghim aajayagh, trái routing đã khóa hngnguynqucc. Giữ r1 và log; b0-r2 attempt2/previous_failed_ref khóa trong bundle_attempts.json. Preparer truyền account trước đóng BLOB; final aggregate dùng ledger sáu bundle. Bundle chưa gửi giữ r1. Không sửa package_localisation.py, routing, helper/scorer đã pin; cohort60/gate/metric/estimator/bootstrap10000/seed20261118 và điều kiện90proof+sáu bundle giữ nguyên. Sửa harness trước outcome aggregate, không numerical fixture.
+
+PID86325 còn sống nhưng child89226 collect H1-p15 treo hơn5giờ, không output local và log queue cuối10:21:44UTC. Exact-ref p15 COMPLETE. Audit34refs đã xong trước khôi phục. Kết thúc riêng child thu treo, giữ mọi file/remote job; dispatcher cũ tự thoát. Chỉ sau xác nhận không còn process/lock mới chạy một dispatcher collect-only dưới caffeinate. Thêm timeout900s cho subprocess collect; collect-only không submit để thu/verify/commit/push trước admission. Đây là khôi phục I/O, không chạy lại compute/ref hoặc đổi gate.
