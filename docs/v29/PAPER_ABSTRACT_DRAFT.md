@@ -12,6 +12,8 @@ Trên các cohort xác nhận 56 nguồn, peak scaling và lưới Euler đượ
 
 Đối chứng PR5 cho thấy strict stopping trên native clock có cùng execution plan với PR5 ở cả64 input30s; không có incremental gain ở miền cấu trúc này, PR5 so baseline đã đạt WIN trên64 nguồn với tail PQ+0,251 [0,184;0,328], ViSQOL+0,197 [0,163;0,232] và đủ năm whole NI. Census duration FMA ghi khoảng49–50% catalog có extra starts theo hai clock; đó là prevalence hình học, không tỉ lệ bài được cải thiện. H3 AudioSR đủ16 TRAIN cho quality NULL raw/aligned: tail ViSQOL −0,0340 [−0,0505;−0,0181], dù cả năm whole NI đạt và runtime giảm20,20 [10,56;29,75] giây/nguồn. Resemble cũng NULL raw/aligned và không đạt whole ViSQOL NI, dù runtime giảm16,54 [16,18;17,05] giây/nguồn. Apollo là structural alias NULL. H3 hoàn tất không cho replicated quality benefit ở hai implementation đã cấu hình. [H1](../v30/H1_REPORT.md), [H2](../v30/H2_REPORT.md), [H3](../v30/H3_REPORT.md).
 
+Factorial pad×carry trên16 TRAIN cho NO_RESOLVED_MECHANISM: cả ba contrasts chưa qua quy tắc adjusted intervals và đồng thuận PQ/ViSQOL raw/aligned. Kết quả chưa giải thích trọn hiệu ứng chính sách dừng và không chứng minh hai yếu tố vô tác động. [H4](../v30/H4_REPORT.md).
+
 Localisation giữ native TRAIN FAIL, đồng thời ghi deviation v29b trước test: native vocal không đổi, accompaniment dựng residual và resum là identity. Cả ba separator đã chạy test60 khóa trước outcome; chưa có aggregate đủ cohort để quy lỗi cho VAE/restoration path. Bằng chứng hiện tại hỗ trợ audit implementation có đối chứng; chưa xác lập generality chất lượng, causal attribution hoặc cải thiện cảm nhận. [Localisation và giới hạn](LOCALISATION_REPORT.md).
 
 ## Ghi chú biên tập

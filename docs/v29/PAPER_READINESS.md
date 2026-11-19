@@ -19,7 +19,7 @@ Framing phù hợp là **audit các chính sách suy luận trong một pipeline
 | Dữ liệu xác nhận | Cohort TRAIN khóa trước metric, K1+ đủ 64; các K có selection dùng confirmation 56 | Không là đánh giá official test hay bảo đảm model-unseen. Confirmation 56 còn gồm pilot confirmation 8 đã mở scale. |
 | Ý nghĩa metric | Đủ effect/CI và NI theo contract, giữ các trade-off | Chưa có validation đúng miền cho các gain nhỏ/target ngắn hoặc robotic. Không có human listening; giới hạn này phải giữ trong claim. |
 | Attribution vocal | Native TRAIN thiếu separator; residual ruling giữ ba model, test60 đang chạy | Chưa có full-cohort test localisation verdict hoặc bằng chứng quy lỗi VAE/transformer. Tăng chất lượng mix của V0 không thay gate vocal. |
-| Cơ chế và runtime | Chính sách dừng có geometry/code rõ; runtime là đường chạy thực | K1+ không tách riêng padding khỏi mọi hệ quả policy; K7a runtime chứa chênh chunk I/O. Không dùng delta này làm chi phí conditioning riêng. |
+| Cơ chế và runtime | H4 full16 NO_RESOLVED_MECHANISM; P/C/I đều UNRESOLVED; runtime là đường chạy thực | Chưa phân rã nguyên nhân K1+; H4 không chứng minh padding/carry vô tác động. K7a runtime chứa chênh chunk I/O. Không suy chi phí conditioning riêng. [H4](../v30/H4_REPORT.md). |
 | Suy luận thống kê | Paired source-bootstrap với seed/gate khóa; H5 bốn target claims qua Holm6 | CI pointwise chưa hiệu chuẩn conditional/family-wise coverage. NULL không là equivalence; NI không là superiority. |
 | Hồ sơ bài viết | Draft abstract/intro/methods/results/discussion, R2, figures và bibliography cốt lõi | Các phần đã nối với evidence của vòng hiện hành; chưa có manuscript venue hoàn chỉnh hoặc bibliography đầy đủ. Claim-to-evidence và hash checks không tự bảo đảm giá trị khoa học. |
 

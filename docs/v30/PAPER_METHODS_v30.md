@@ -1,6 +1,6 @@
 # Phương pháp bài A — miền áp dụng của chính sách dừng
 
-Bản thảo ngày20/11/2026 giờ Việt Nam; H1 và H7 đã có full-cohort kết quả, H3 full16 đã hoàn tất: AudioSR/Resemble NULL raw/aligned, Apollo structural NULL và summary POLICY_CLASS_OBSERVED_QUALITY_MIXED; H2-Q/H4 còn aggregate. Các biểu thức dưới đây là phân tích source và hình học, không là thí nghiệm mới hoặc thay đổi prereg. [Kế hoạch bằng chứng](PAPER_PLAN_v30.md) giữ trạng thái NOT_READY_FOR_TARGET_SUBMISSION. Bài B chỉ được thiết kế sau verdict localisation test60.
+Bản thảo ngày20/11/2026 giờ Việt Nam; H1 và H7 đã có full-cohort kết quả, H3 full16 đã hoàn tất: AudioSR/Resemble NULL raw/aligned, Apollo structural NULL và summary POLICY_CLASS_OBSERVED_QUALITY_MIXED. H4 full16 NO_RESOLVED_MECHANISM; H2-Q còn aggregate. Các biểu thức dưới đây là phân tích source và hình học, không là thí nghiệm mới hoặc thay đổi prereg. [Kế hoạch bằng chứng](PAPER_PLAN_v30.md) giữ trạng thái NOT_READY_FOR_TARGET_SUBMISSION. Bài B chỉ được thiết kế sau verdict localisation test60.
 
 ## 1. Input coverage và valid output là hai điều kiện riêng
 
@@ -32,7 +32,7 @@ Resemble dùng low-level context khác defaults wrapper và speech enhancer đư
 
 ## 4. Cơ chế và phép đo
 
-H4 cố định saved first decoded chunk và baseline Z1; ba cells còn lại thay reflect/zero và carry ON/OFF ở final chunk. P/C/I là các contrast factorial trên metric, không tham số VAE/transformer được nhận dạng trực tiếp. Chiều effect được khóa để đọc theo đúng sign; cả PQ/ViSQOL và raw/aligned phải qua adjusted intervals mới resolved. Các whole trade-offs không dùng chọn cell đẹp. H4 không so runtime reuse-first-chunk với full baseline để nhận speedup. [H4 prereg](prereg/H4.md).
+H4 cố định saved first decoded chunk và baseline Z1; ba cells còn lại thay reflect/zero và carry ON/OFF ở final chunk. P/C/I là các contrast factorial trên metric, không tham số VAE/transformer được nhận dạng trực tiếp. Chiều effect được khóa để đọc theo đúng sign; cả PQ/ViSQOL và raw/aligned phải qua adjusted intervals mới resolved. Full16 cho NO_RESOLVED_MECHANISM: cả ba contrasts đều UNRESOLVED; aligned carry PQ CI95 dương riêng lẻ không qua adjusted rule và không cùng ViSQOL. Các whole trade-offs không dùng chọn cell đẹp. H4 không so runtime reuse-first-chunk với full baseline để nhận speedup. [H4 prereg](prereg/H4.md), [kết quả](H4_REPORT.md).
 
 Nhãn WIN của K/H3 là quy tắc metric và non-inferiority đã prereg, không human preference. Các CI dùng đơn vị nguồn; windows, variants và embedding dimensions không làm tăng n. H5 chỉ hiệu chỉnh sáu target-superiority claims hồi cứu, không xác lập FWER cho composite WIN hoặc toàn lịch sử pilot/selection. H7 Zimtohrli là secondary, có DTW/energy adjustment nội bộ; nó không thay raw primary hoặc tự xác nhận perceptual gain.
 

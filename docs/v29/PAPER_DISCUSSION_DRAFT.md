@@ -44,6 +44,8 @@ Provenance ghi package, cohort, evaluator, source hashes và kết quả cùng e
 
 Resemble bổ sung một giới hạn khác: tail PQ point estimate dương nhưng CI cắt0, tail ViSQOL CI cũng cắt0; whole ViSQOL NI thất bại, raw lowerCI−0,090095 dưới margin−0,02. Runtime giảm16,539453 [16,181564;17,053510] s/source chỉ là lợi ích thời gian của setup này. Cùng hình học calls3→2 không tạo replicated quality benefit. Giữ speech enhancer trên music và context low-level khác defaults; không suy kết quả cho native speech hoặc mọi cấu hình. [Resemble và summary](../v30/H3_REPORT.md).
 
+H4 cho NO_RESOLVED_MECHANISM trên full16: P/C/I đều UNRESOLVED, mọi adjusted tail PQ/ViSQOL interval ở cả raw/aligned chứa0. Carry OFF có aligned PQ CI95 dương, nhưng adjusted interval cắt0 và ViSQOL không resolved; lấy riêng endpoint này sẽ bỏ quy tắc đã khóa. Kết quả giữ mở vấn đề cơ chế, không xác nhận zero-padding/carry gây toàn bộ suy giảm K1+ hoặc chứng minh chúng vô tác động. Can thiệp chỉ trên nominal final chunk, first chunk cố định và TRAIN tái dùng; không đổi cell, cohort hoặc gate sau số. [Bảng và scope H4](../v30/H4_REPORT.md).
+
 ## Đóng góp hiện tại và khoảng trống của bài
 
 Bằng chứng mạnh nhất hiện tại là can thiệp chính sách dừng có đối chứng trong một implementation và báo cáo các trade-off cùng kết quả âm. Clock geometry của upstream PR5, stepwise audio consensus của A²SB và thảo luận latent artifacts/segment consistency trong SonicMaster được credit như prior art. Phần thảo luận này không nhận các ý tưởng đó là mới và không suy tính mới chỉ từ việc hoàn tất các job. [Mở đầu và prior art](PAPER_INTRO_DRAFT.md).
