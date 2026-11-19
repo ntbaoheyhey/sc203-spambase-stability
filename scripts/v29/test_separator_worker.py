@@ -21,7 +21,11 @@ def worker(rank,spec,stage_root,stage_rows):
     out=Path('v29-test-separation');stage_root=Path(stage_root)
     assets={a['model']:str(stage_root/a['path']) for a in spec['assets'] if a['kind']=='checkpoint'}
     separator=Separator(spec['separator'],assets,Path.cwd())
-    assert separator.settings==spec['native_settings'],'Keep exact TRAIN settings'
+    # TRAIN receipts are JSON: YAML !!python/tuple is represented as an array.
+    # Canonicalize only the comparison; never mutate the live model settings.
+    observed_settings=json.loads(json.dumps(separator.settings))
+    dump(out/f'settings-{rank}.json',dict(observed=observed_settings,expected=spec['native_settings']))
+    assert observed_settings==spec['native_settings'],'Keep exact TRAIN settings'
     env=dict(native_settings=separator.settings,accompaniment='mixture_minus_native_vocal',
         native_resum_status='NOT_APPLICABLE_IDENTITY',gpu=torch.cuda.get_device_name(0),
         packages={p:md.version(p) for p in ['torch','numpy','soundfile','demucs','librosa']},

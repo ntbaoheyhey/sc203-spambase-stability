@@ -10,7 +10,17 @@ from prepare_ear_pair import verified
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('separator',choices=['htdemucs','scnet_small','melband_kj']);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('separator',choices=['htdemucs','scnet_small','melband_kj'])
+    p.add_argument('--attempt',type=int,choices=[1,2],default=1);args=p.parse_args()
+    remedy=[]
+    if args.attempt==2:
+        assert args.separator=='melband_kj'
+        previous=Path('outputs/v25/jobs/v29-test-melband-kj-r1')
+        old=json.loads((previous/'manifest.json').read_text())
+        assert old['status']=='ERROR' and old['end_utc']
+        assert 'Keep exact TRAIN settings' in (previous/'kernel.log').read_text()
+        assert not any('-record.json' in o['path'] or 'stems/' in o['path'] for o in old['outputs'])
+        remedy=[previous/'manifest.json',previous/'kernel.log',Path('docs/v29/MEL_TEST_METADATA_REMEDY.md')]
     sp,sm,stage=verified('v29-test-stage-r1','v29-test-stage/result.json')
     rp,rm,runtime=verified('k0-stage-aajayagh-r1','k0-stage/result.json')
     proof_path=Path('outputs/v29/provenance/train_selection_residual_v29b.json')
@@ -25,8 +35,8 @@ def main():
     spec=dict(entrypoint=worker.stem,separator=args.separator,source_ids=stage['source_ids'],
         stage_sha256=sha(sp),runtime_sha256=sha(rp),assets=stage['assets'],
         native_settings=candidate['settings'],wheels=template['spec']['wheels'],analysis_wheels=template['spec']['analysis_wheels'])
-    package('v29-test-'+args.separator.replace('_','-')+'-r1','test_separation',files,spec,
-        [worker,Path('scripts/v29/prepare_test_separation.py'),sp,rp,template_path,analysis],
+    package('v29-test-'+args.separator.replace('_','-')+'-r'+str(args.attempt),'test_separation',files,spec,
+        [worker,Path('scripts/v29/prepare_test_separation.py'),sp,rp,template_path,analysis,*remedy],
         [sm['kernel_ref'],rm['kernel_ref']],[a['ref']],gpu=True,result_root='v29-test-separation',timeout=7200)
 
 

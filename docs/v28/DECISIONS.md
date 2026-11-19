@@ -276,3 +276,8 @@ Localisation test60 là GPU ưu tiên1. Sáu K scale đã hoàn tất; AudioSR p
 ## 2026-11-19T06:15:14.553996+00:00 — v30, binding SCNet test theo đúng package TRAIN
 
 Preparer phát hiện source hash của adapter SCNet TRAIN khác template Mel: khác duy nhất serialization segment của nhánh HTDemucs (Fraction thành str/float), chưa tạo package SCNet hoặc chạy SCNet test. Chọn template từ screen_result_path của chính candidate, giữ nguyên mọi source SHA/settings TRAIN thay vì nới hash. Hai package HTDemucs/Mel đã submit từ9699f34a2e, không sửa/rerun. Đây là remedy metadata trước compute SCNet, không thay vocal, checkpoint, cohort, f_s hoặc gate khoa học.
+
+
+## 2026-11-19T06:19:10.027909+00:00 — Mel test metadata representation remedy1
+
+Xem docs/v29/MEL_TEST_METADATA_REMEDY.md: tuple/list sau JSON là khác biệt biểu diễn, giữ exact equality sau canonical JSON và giữ nguyên model. R1 ERROR trước inference được bảo toàn, r2 chỉ sửa guard/diagnostic metadata.

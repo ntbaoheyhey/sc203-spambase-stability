@@ -72,13 +72,24 @@
     "test_separator_worker.py": "dcafb79ef7297bbe2a7941960181dbab6c96dd49913f4fc9ad453b3ad229b26b"
   },
   "script_sha256": "9f013ed796c15229a8d392a981422267f4d8fd0921424cc09a64c1d8ee18ca64",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    },
+    {
+      "path": "outputs/v25/jobs/v29-test-melband-kj-r1/collected/v29-test-separation/wheels/wheel-lock.json",
+      "bytes": 1692,
+      "sha256": "63f915768e56dca1914c6bace30cf2bf89b4064afdce3f0cec6138840c4919d5"
+    }
+  ],
+  "start_utc": "2026-11-19T06:14:33.249581+00:00",
+  "end_utc": "2026-11-19T06:16:44.440120+00:00",
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "ERROR",
+  "failure_cause": "No worker result; inspect kernel.log before retry",
   "timeout_s": 7200,
   "attempt": 1,
   "created_utc": "2026-11-19T06:12:35.747282+00:00",
@@ -154,5 +165,87 @@
   "v29_authority": "docs/v29/PREREG_LOCALISATION.md",
   "cohort_sha256": "3b81e33b3b50da96c8635e70d02bfdae260d9e9f7d6d82c66e1d9e8beb6a36ba",
   "selection_sha256": "580f257ea0c869cd28346ebb352024fab502abffe57f5ba08bbb2375a098f1d6",
-  "residual_mode": true
+  "residual_mode": true,
+  "v29_pre_submit_readback": [
+    {
+      "path": "docs/v29/REQUEST_v29b.md",
+      "sha256": "b833bcb6358d54ffbaab53ec81a058a911d636a74be3e9868ea2836387559b59"
+    },
+    {
+      "path": "docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "docs/v29/LEARNING_v29.md",
+      "sha256": "77c5f10cec413901a6d2f4c40e036b77e7785587454dd95dc2b7a4e4b7e4e991"
+    },
+    {
+      "path": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "75a1ae133581f55a40dfb230c55c3e746c70b2b3e43122c4d2dd530021c84693"
+    },
+    {
+      "path": "docs/v29/TEST_SUBSET_RULING.md",
+      "sha256": "e271449a04208cdac56c870c52495345d15dfd4687c1cb134cdefc1bd9efb137"
+    },
+    {
+      "path": "docs/v26/STATE.md",
+      "sha256": "9c3e69f2c1655a9eeee825600db34d496141d7d07f8014d5fa8a694a1d829e99"
+    }
+  ],
+  "submission_commit": "9699f34a2e2da2375d0a27d86201cf09bd4a3eca",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T06:14:25.670418+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v29-test-htdemucs-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-19T06:14:26.064441+00:00",
+    "used_hours": 15.86540923638889,
+    "reserved_hours": 0.0,
+    "available_hours": 14.13459076361111
+  },
+  "forecast_quota_hours": 2.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T06:14:33.249572+00:00",
+    "kernel_ref": "aajayagh/sc203-v29-test-melband-kj-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 5,
+      "scoped_refs": 319,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145926028,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T06:16:41.584560+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-19T06:16:41.584845+00:00",
+    "used_hours": 15.927759105555557,
+    "reserved_hours": 0.0,
+    "available_hours": 14.072240894444443
+  },
+  "account_quota_used_delta_hours": 0.06234986916666685,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "aajayagh/sc203-v29-test-melband-kj-r1",
+    "bytes": 4530,
+    "sha256": "f777c6f9fe145441588fe23606cedf557a7b9e150d84ae74f419ceab5b5e7378",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }
