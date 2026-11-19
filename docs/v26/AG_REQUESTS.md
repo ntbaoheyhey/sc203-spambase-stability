@@ -306,3 +306,6 @@ AGR43-C1 CLOSED 2026-11-19T06:33:05.638327+00:00: SHA03f8f990…, giữ mẫu1/2
 ## AGR47-C1 (P1) — 19/11/2026 UTC, correction duy nhất1/1
 
 Đọc `docs/v30/AGR47_REVIEW.md`; giữ mẫu3/4/5. Output `AGR47_IMPLEMENTATION_AUDIT_REVIEWS_CORRECTED.md`, tối đa8 claims. Câu hỏi vẫn là evidence từ review công khai cho đóng góp audit/implementation. Với Implementation Matters, cần canonical forum URL, review-ID/ngày và đoạn thực mở; không đọc được thì UNKNOWN, bỏ quote chưa kiểm. Với Clean-FID, ghi rõ có tìm được review công khai hay không. Tách paper mir_ref/mir_eval, guideline ISMIR/SPS và suy luận của A; peer review không bảo đảm correctness. Mỗi claim cần URL/version/section thực đọc. Không viết phân loại reviewer từ suy luận không nguồn. Chỉ ghi folder A; không code/compute/listening/gate/cohort/repo. Đây là vòng cuối. Thứ tự: AGR47-C1 → D4-C1 → D6 → D7 → D9 → D10 → D8 → D5; không đợi Codex và không làm lại file đã giao.
+
+
+AGR47-C1 CLOSED 2026-11-19: đã nhập SHA cd35c0903daeb7dbc315ead10f5c24441ec9f98a3524d1b73ba0a915ff27f003, kiểm lại3/4/5 trên nguồn gốc. Giữ phạm vi hẹp, loại attribution review ởclaim1 và phân loại không nguồn ởclaim8; khôngC2. Xem docs/v30/AGR47_C1_REVIEW.md. Thứ tự còn lại D4-C1→D6→D7→D9→D10→D8→D5; không giao lại file đã xong.

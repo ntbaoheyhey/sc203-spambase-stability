@@ -7,7 +7,7 @@ sys.path[:0]=['scripts/v29','scripts/v25']
 from package_localisation import package,sha
 from prepare_t0 import unpack
 from prepare_ear_pair import verified
-from localisation_routing import PLAN, owner_for
+from localisation_routing import PLAN, ATTEMPTS, owner_for, score_job
 
 
 def main():
@@ -47,12 +47,20 @@ def main():
         pin=Path('outputs/v29/provenance/librosa0102_wheel.json');inputs.append(pin)
         spec['feature_wheel']=json.loads(pin.read_text())['wheel']
     kernels.append('lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110')
-    package(f'v29-test-{args.kind}-p{args.part:02d}-r1','test_scoring',files,spec,
-        [*inputs,*paths,template_path,PLAN,Path('scripts/v29/localisation_routing.py'),Path('scripts/v29/prepare_localisation_score.py'),
+    job=score_job(args.kind,args.part)
+    previous=None;attempt=1
+    if job.endswith('-r2'):
+        old=json.loads((Path('outputs/v25/jobs')/(job[:-2]+'r1')/'manifest.json').read_text())
+        assert old['status'] in ['ERROR','SUPERSEDED_PRE_SUBMIT'], 'Wait for original exact ref to terminate'
+        assert old['status']=='SUPERSEDED_PRE_SUBMIT' or old['end_utc'], 'Dispatcher must collect failure first'
+        previous=old['kernel_ref'];attempt=2
+    package(job,'test_scoring',files,spec,
+        [*inputs,*paths,template_path,PLAN,ATTEMPTS,Path('scripts/v29/localisation_routing.py'),Path('scripts/v29/prepare_localisation_score.py'),
          Path('docs/v29/LOCALISATION_IMPLEMENTATION.md')],
         kernels,['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'],
         result_root='v29-localisation-'+args.kind,timeout=43200,source_ids=source_ids,
-        internet=args.kind=='supplement',owner=owner_for(args.kind,args.part))
+        internet=args.kind=='supplement',owner=owner_for(args.kind,args.part),
+        attempt=attempt,previous_failed_ref=previous)
 
 
 if __name__=='__main__':main()

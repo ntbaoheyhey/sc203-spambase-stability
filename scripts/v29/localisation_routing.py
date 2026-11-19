@@ -3,6 +3,14 @@ import json
 from pathlib import Path
 
 PLAN = Path('outputs/v29/provenance/scoring_account_plan.json')
+ATTEMPTS = Path('outputs/v29/provenance/core_scoring_attempts.json')
+
+
+def score_job(kind, part):
+    if kind == 'core':
+        return json.loads(ATTEMPTS.read_text())['jobs'][part]
+    assert kind == 'supplement' and 0 <= part < 60
+    return f'v29-test-supplement-p{part:02d}-r1'
 
 
 def owner_for(kind, part):

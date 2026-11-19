@@ -8,11 +8,24 @@ import subprocess
 def allowed(manifest):
     if manifest.get('study') == 'H2':
         prereg = Path('docs/v30/prereg/H2.md')
-        if (manifest.get('phase') != 'geometry' or manifest.get('new_test_compute') is not False
-            or manifest.get('v30_authority') != str(prereg)
-            or manifest.get('kernel_ref') != 'hoangan269/sc203-v30-h2-geometry-r1'
-            or manifest.get('data_scope') != 'external_duration_metadata'
-            or manifest.get('source_ids') != []): return False
+        if (manifest.get('new_test_compute') is not False
+            or manifest.get('v30_authority') != str(prereg)): return False
+        if manifest.get('phase') == 'geometry':
+            if (manifest.get('kernel_ref') != 'hoangan269/sc203-v30-h2-geometry-r1'
+                or manifest.get('data_scope') != 'external_duration_metadata'
+                or manifest.get('source_ids') != []): return False
+        elif manifest.get('phase') == 'inference':
+            cohort = Path('outputs/v26/cohorts/k1plus_train64.json')
+            ids = json.loads(cohort.read_text())['source_ids'][:16]
+            parts = {f'aajayagh/sc203-v30-h2-length-infer-p{p}-r1': ids[8*p:8*(p+1)] for p in range(2)}
+            if (manifest.get('account') != 'aajayagh'
+                or manifest.get('data_scope') != 'train16_length_grid'
+                or manifest.get('kernel_ref') not in parts
+                or manifest.get('source_ids') != parts[manifest['kernel_ref']]
+                or manifest.get('cohort_sha256') != hashlib.sha256(cohort.read_bytes()).hexdigest()): return False
+            committed = subprocess.run(['git','show','HEAD:'+str(cohort)],capture_output=True)
+            if committed.returncode or committed.stdout != cohort.read_bytes(): return False
+        else: return False
         for path in [prereg, Path('docs/v30/REQUEST_v30.md')]:
             result = subprocess.run(['git', 'show', 'HEAD:' + str(path)], capture_output=True)
             if result.returncode or result.stdout != path.read_bytes(): return False

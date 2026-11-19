@@ -121,7 +121,7 @@ def rank(path):
 
 def candidate(path):
     name=path.parent.name
-    if name.startswith(('v30-h1-', 'v30-h2-geometry-')):
+    if name.startswith(('v30-h1-', 'v30-h2-')):
         return True
     if name.startswith(('v26-k4-','v26-train-c-','v26-pilot-tests-','v26-k1plus-','v26-k6-',
                         'v26-boundary-tests-','v26-k2-','v26-k3-','v26-k5-','v26-k7-','v26-generality-','v28-v0-','v29-')):
@@ -132,7 +132,7 @@ def candidate(path):
 
 
 def launch_allowed(path):
-    if path.parent.name.startswith(('v30-h1-', 'v30-h2-geometry-')):
+    if path.parent.name.startswith(('v30-h1-', 'v30-h2-')):
         from v30_authority import allowed
         if not allowed(read_json(path)):
             return False
@@ -168,7 +168,7 @@ def cycle(held_accounts=()):
     for path in sorted(root.glob('*/manifest.json')):
         row=read_json(path)
         gpu=read_json(path.with_name('kernel-metadata.json'))['enable_gpu']
-        if gpu and not path.parent.name.startswith(('v29-', 'v30-h1-')):
+        if gpu and not path.parent.name.startswith(('v29-', 'v30-h1-', 'v30-h2-length-infer-')):
             continue
         assert row['kernel_ref'].startswith(row['account']+'/sc203-')
         # An uncertain save stays intact while its owner is explicitly held.

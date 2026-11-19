@@ -1,6 +1,6 @@
 ---
 title: "SonicMaster — kiểm toán và sửa pipeline suy luận"
-subtitle: "K1+ WIN · K2/K5/K7a gain nhỏ · K3/K7b NULL · v29 thiếu separator"
+subtitle: "K1+ WIN · K2/K5/K7a gain nhỏ · K3/K7b NULL · v29 đang chấm test60"
 date: "19/11/2026 · giờ Việt Nam"
 lang: vi
 fontsize: 11pt
@@ -11,6 +11,8 @@ sansfont: Arial
 monofont: Menlo
 colorlinks: true
 ---
+
+Cập nhật v30 ngày19/11: localisation đủ ba separator test60 COMPLETE/verified và đã mở scoring, chưa verdict A/B/floor. H1 đủ64 nguồn xác nhận **NULL_STRUCTURAL_IDENTICAL_PLAN** cho PR5+K1+ so PR5 ở input30s; PR5 so baseline vẫn INCOMPLETE_SCORING. H2-G census106558 duration FMA hợp lệ:49,2980% có chunk dư theo nominal clock,50,1924% theo native PR5; đây là geometry, không quality/speedup. H2-Q chưa có kết quả. Xem [H1](../v30/H1_REPORT.md), [H2](../v30/H2_REPORT.md), [localisation](../v29/LOCALISATION_REPORT.md). Mọi verdict K/readiness/F8 giữ nguyên; PDF là snapshot lịch sử chưa cập nhật các tiến độ này.
 
 # 1. Kết quả đã có và câu hỏi đang kiểm
 

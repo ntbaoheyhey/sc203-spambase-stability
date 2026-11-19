@@ -4,8 +4,8 @@ Readiness: NOT_READY_FOR_TARGET_SUBMISSION. Bài A là audit stopping policy; b�
 
 | Claim dự kiến | Bằng chứng hiện có | Còn thiếu | Track lấp |
 |---|---|---|---|
-| Bỏ chunk dư cải thiện tail trong setup SonicMaster ghim | K1+ scale/prereg/CI/runtime đã khóa | Gain có còn sau fix upstream? | H1 bốn arms |
-| Là lỗi policy có miền áp dụng đo được | Code geometry và audit một pipeline | Effect theo length; tỷ lệ trong phân bố bài thực | H2 |
+| Bỏ chunk dư cải thiện tail trong setup SonicMaster ghim | K1+ scale/prereg/CI/runtime; H1 đủ64 cho PR5+K1+=PR5 về cấu trúc trên30s | PR5 so baseline còn cần đủ score/aggregate | H1 bốn arms |
+| Là lỗi policy có miền áp dụng đo được | H2-G census106558 duration hợp lệ; khoảng49–50% catalog có chunk dư theo hai clock | Paired quality theo grid; không suy census là quality/speedup | H2-Q |
 | Không chỉ một repo | AudioSR/Resemble code reading; Apollo early break | Hai positive models và negative control có measurements | H3, sau D6 kiểm3 dòng |
 | Có cơ chế giải thích | Can thiệp stopping policy thay nhiều thành phần | Pad/carry ablation có giả thuyết trước outcome | H4 |
 | K gains chịu kiểm tra multiplicity | Sáu verdict khóa; CI pointwise | Family/table điều chỉnh minh bạch | H5 secondary, không đổi verdict |
@@ -13,4 +13,4 @@ Readiness: NOT_READY_FOR_TARGET_SUBMISSION. Bài A là audit stopping policy; b�
 | Metric có miền diễn giải rõ | PQ/ViSQOL + giới hạn đã báo | Secondary validated-domain và concordance | L5/H7 |
 | Định vị vocal giúp định hướng B | Residual ruling; native FAIL/diagnosis lưu riêng | Test60 đủ cohort, floor/CI/concordance | v29b ưu tiên1 |
 
-Chưa cập nhật claim kết quả H vào manuscript vì chưa có H verdict. Không rerender reading copy chỉ vì wake; không gọi đủ hồ sơ trước H1, H3 và official test. Các limitation selection TRAIN, nhãn tự động, pseudo-reference, metric không thay người nghe và CI pointwise giữ nguyên.
+H1 structural verdict và H2-G descriptive đã ghi riêng tại [H1](H1_REPORT.md), [H2](H2_REPORT.md); không đổi thành numerical quality verdict. Không rerender reading copy chỉ vì wake; không gọi đủ hồ sơ trước H1 numerical, H3 và official test. Các limitation selection TRAIN, nhãn tự động, pseudo-reference, metric không thay người nghe và CI pointwise giữ nguyên.

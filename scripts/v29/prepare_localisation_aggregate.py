@@ -7,13 +7,13 @@ sys.path[:0] = ['scripts/v29', 'scripts/v25']
 from package_localisation import package, sha
 from prepare_ear_pair import verified
 from prepare_t0 import unpack
-from localisation_routing import PLAN, owner_for, aggregate_owner
+from localisation_routing import PLAN, ATTEMPTS, owner_for, aggregate_owner, score_job
 
 
 def score_pins(kind, indices):
     parts, inputs = [], []
     for part in indices:
-        job = f'v29-test-{kind}-p{part:02d}-r1'
+        job = score_job(kind,part)
         p, m, r = verified(job, 'v29-localisation-' + kind + '/result.json')
         proof = Path('outputs/v29/provenance') / (job + '_verified.json')
         assert json.loads(proof.read_text())['result_sha256'] == sha(p)
@@ -40,7 +40,7 @@ def main():
         spec = dict(entrypoint=worker.stem, parts=parts, source_ids=ids)
         package(f'v29-test-bundle-{args.kind}-b{args.block}-r1', 'test_aggregate',
             {x.name: x.read_text() for x in [worker, helper]}, spec,
-            [*inputs, worker, helper, contract, PLAN, Path('scripts/v29/localisation_routing.py'), Path('scripts/v29/prepare_localisation_aggregate.py')], [p['kernel_ref'] for p in parts],
+            [*inputs, worker, helper, contract, PLAN, ATTEMPTS, Path('scripts/v29/localisation_routing.py'), Path('scripts/v29/prepare_localisation_aggregate.py')], [p['kernel_ref'] for p in parts],
             result_root='v29-localisation-bundle', source_ids=ids, owner=owner_for(args.kind,15*args.block))
         return
     assert args.kind is None and args.block is None
@@ -75,7 +75,7 @@ def main():
         evaluator_binding=next(iter(bindings)), scorer_source_hashes=source_maps,
         offline_bootstrap=template['spec']['offline_bootstrap'])
     package('v29-test-aggregate-r1', 'test_aggregate', files, spec,
-        [*inputs, cohort_path, template_path, worker, helper, contract, PLAN, Path('scripts/v29/localisation_routing.py'), Path('scripts/v29/prepare_localisation_aggregate.py')],
+        [*inputs, cohort_path, template_path, worker, helper, contract, PLAN, ATTEMPTS, Path('scripts/v29/localisation_routing.py'), Path('scripts/v29/prepare_localisation_aggregate.py')],
         [b['kernel_ref'] for b in bundles], ['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'],
         result_root='v29-localisation-aggregate', timeout=43200, owner=aggregate_owner())
 

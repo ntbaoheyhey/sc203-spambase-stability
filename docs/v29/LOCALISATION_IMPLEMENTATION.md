@@ -36,3 +36,10 @@ Báo cáo phải có bảng A/B/F, raw/aligned, class/stem/group, missingness/le
 ## Routing pool trước score — 2026-11-19T07:01:04.681321+00:00
 
 Theo authority mở rộng tài khoản trong docs/KAGGLE_POOL.md,90 scorer mới phân sáu owner READY,15 jobs/owner; mapping đã khóa tại outputs/v29/provenance/scoring_account_plan.json. Sáu bundle giữ cùng owner với scorers tương ứng; aggregate nthkhanh chỉ mount scalar bundles qua private grants đã có, không transport hoặc waveform cục bộ. Các inference đã submit giữ aajayagh; H1 không đổi. Đây là thay orchestration trước outcome, không sửa các worker/hash metric hoặc contract thống kê. Chỉ prepare sau ba inference COMPLETE/verified và sealed index đã commit.
+
+
+## 2026-11-19T07:24:37.263946+00:00 — localisation core remedy1: thư mục tạm, không đổi metric
+
+Hai exact refs nthkhanh/sc203-v29-test-core-p00-r1 và maitvng/sc203-v29-test-core-p15-r1 ERROR ở Extras.__init__: /kaggle/temp/v20-visqol thiếu parent, sau bootstrap PASS và trước vòng nguồn/metric. Đây là lỗi wrapper của Codex. Bounded preparer cũ đã kết thúc; dispatcher/remote jobs không hủy. R1 PREPARED được giữ và đánh dấu SUPERSEDED_PRE_SUBMIT; các ref đã submit tiếp tục tới terminal và được dispatcher thu trước tạo replacement. Một remedy: tạo /kaggle/temp bằng mkdir(parents=True,exist_ok=True) trước Extras; không thay evaluator, source/cohort, floor, thresholds, bootstrap hoặc dữ liệu. Không fixture/parity.
+
+Mapping attempt cố định tại outputs/v29/provenance/core_scoring_attempts.json:20packages core cũ chuyểnr2 sau ERROR/thu hoặc superseded;10core chưa tạo dùngr1 sửa wrapper. Supplementr1 và six-owner routing giữ nguyên. Aggregate lấy exact attempts từ mapping, không subset/quality selection. Trường previous_failed_ref cũng trỏ package superseded trước submit; không tuyên bố chúng đã chạy/lỗi. Dùng nguồn sửa giống nhau cho cả30 core, không thay metric theo outcomes.

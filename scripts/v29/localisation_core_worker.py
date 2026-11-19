@@ -18,6 +18,7 @@ def main(spec):
     torch.set_num_threads(2)
     start=time.perf_counter()
     for name,digest in spec['source_hashes'].items():assert sha(name)==digest
+    Path('/kaggle/temp').mkdir(parents=True,exist_ok=True)
     engine=Metrics(spec,learned=False);extra=Extras(engine,spec);vis=WindowVisqol(extra.binary,extra.model)
     out=Path('v29-localisation-core');out.mkdir(exist_ok=False)
     roots={};records={}

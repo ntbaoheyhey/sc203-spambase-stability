@@ -1,0 +1,28 @@
+# H2 — census độ dài hoàn tất; quality grid chưa chạy
+
+H2-G: **COMPLETE_DESCRIPTIVE_GEOMETRY**. H2 toàn bộ: **INCOMPLETE_H2_Q_NOT_RUN**. Đây là bảng dựng từ số đã tính trên Kaggle, không tính lại census trên Mac. [Prereg](prereg/H2.md), [receipt kiểm](../../outputs/v30/provenance/v30-h2-geometry-r1_verified.json), [result gốc](../../outputs/v25/jobs/v30-h2-geometry-r1/collected/h2-geometry/result.json).
+
+Catalog FMA có106574 ID;106558 duration hợp lệ,16 duration bằng0 được giữ trong danh sách invalid. Không dùng audio. Archive SHA1 tác giả đã được worker kiểm; SHA256 archive `d9527a5297a65da31c5676484d5047c3e2b8a8060ce72a46e26158be736bf265`, tracks.csv `f73260fd112b8cd42bcd4f7c8918fc66b19d9d4c7b97f4faedce524b59e95d6b`. Census CSV8.509.495 bytes giữ trên Kaggle; dispatcher đã stream kiểm SHA256 `09d8e8bfce2a3c8eb96fff44af3572de525f695cbe42bf4013f707432727080f`, khớp result.
+
+| Clock | Dịch duration | Có chunk dư /106558 | Tỷ lệ | Calls dư / calls gốc | Tỷ lệ calls dư |
+|---|---:|---:|---:|---:|---:|
+| legacy_nominal | −1s | 52263 | 49.0465% | 52263/1525588 | 3.4258% |
+| pr5_native | −1s | 52554 | 49.3196% | 52554/1531247 | 3.4321% |
+| legacy_nominal | 0 | 52531 | 49.2980% | 52531/1530782 | 3.4316% |
+| pr5_native | 0 | 53484 | 50.1924% | 53484/1537835 | 3.4779% |
+| legacy_nominal | +1s | 53505 | 50.2121% | 53505/1537430 | 3.4802% |
+| pr5_native | +1s | 53650 | 50.3482% | 53650/1542759 | 3.4775% |
+
+Nominal clock chunk1323000/stride882000; native PR5 clock1320960/880640. Tỷ lệ chính lần lượt49,2980% và50,1924% catalog có một chunk dư; tỷ lệ calls dư chỉ khoảng3,43% và3,48%. Không biến tỷ lệ bài bị ảnh hưởng thành tỷ lệ runtime tiết kiệm. Nominal geometry không chữa decoded shortfall2040.
+
+| Bin duration gốc | n | Nominal bị ảnh hưởng | Native PR5 bị ảnh hưởng |
+|---|---:|---:|---:|
+| (0,30] | 2140 | 693 (32.3832%) | 658 (30.7477%) |
+| (30,60] | 3446 | 1008 (29.2513%) | 1483 (43.0354%) |
+| (60,180] | 32959 | 15925 (48.3176%) | 16195 (49.1368%) |
+| (180,300] | 40290 | 20542 (50.9854%) | 20667 (51.2956%) |
+| (300,inf) | 27723 | 14363 (51.8090%) | 14481 (52.2346%) |
+
+Đây là census một catalog, không mẫu đại diện mọi nhạc hoặc mọi input SonicMaster; duration metadata không là số mẫu chính xác. Sensitivity±1s không là confidence interval. Bins giữ theo duration gốc khi dịch. Count hình học không đo chất lượng hoặc GPU speedup. Không có audio access/model/metric/bootstrap ở H2-G.
+
+H2-Q còn phải thực hiện đúng16 nguồn TRAIN và grid10/20/20.1/25/29.9/30s đã khóa trước census, reuse30s, controls alias10/20s; không chọn grid từ bảng trên. Chưa có quality verdict hoặc generality full-song.
