@@ -37,7 +37,8 @@ def main():
         native_settings=candidate['settings'],wheels=template['spec']['wheels'],analysis_wheels=template['spec']['analysis_wheels'])
     package('v29-test-'+args.separator.replace('_','-')+'-r'+str(args.attempt),'test_separation',files,spec,
         [worker,Path('scripts/v29/prepare_test_separation.py'),sp,rp,template_path,analysis,*remedy],
-        [sm['kernel_ref'],rm['kernel_ref']],[a['ref']],gpu=True,owner='aajayagh',result_root='v29-test-separation',timeout=7200)
+        [sm['kernel_ref'],rm['kernel_ref']],[a['ref']],gpu=True,owner='aajayagh',result_root='v29-test-separation',timeout=7200,
+        attempt=args.attempt,previous_failed_ref=old['kernel_ref'] if args.attempt>1 else None)
 
 
 if __name__=='__main__':main()

@@ -17,8 +17,10 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 def package(job,phase,files,spec,inputs,kernels,datasets=(),gpu=False,internet=False,
-            owner=None,result_root=None,timeout=7200,source_ids=None):
+            owner=None,result_root=None,timeout=7200,source_ids=None,attempt=1,previous_failed_ref=None):
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
+    assert isinstance(attempt,int) and attempt>=1
+    assert (attempt==1 and previous_failed_ref is None) or (attempt>1 and previous_failed_ref)
     assert shutil.disk_usage('.').free>=50_000_000_000
     cohort_path=Path('outputs/v29/cohorts/test60.json')
     selection_path=Path('outputs/v29/provenance/train_selection_residual_v29b.json')
@@ -58,11 +60,11 @@ def package(job,phase,files,spec,inputs,kernels,datasets=(),gpu=False,internet=F
     manifest=dict(account=owner,kernel_ref=ref,code_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         inputs=[dict(ref=str(p),sha256=sha(p)) for p in inputs],source_hashes=spec['source_hashes'],
         script_sha256=sha(folder/'run.py'),outputs=[],start_utc=None,end_utc=None,gpu_hours=0,cpu_hours=0,
-        status='PREPARED',failure_cause=None,timeout_s=timeout,attempt=1,created_utc=datetime.now(timezone.utc).isoformat(),
+        status='PREPARED',failure_cause=None,timeout_s=timeout,attempt=attempt,created_utc=datetime.now(timezone.utc).isoformat(),
         result_path=result_root+'/result.json',collect_roots=[result_root,'runtime-lock.json'],
         source_ids=source_ids if source_ids is not None else cohort['source_ids'],phase=phase,new_test_compute=True,
         v29_authority=str(prereg_path),cohort_sha256=sha(cohort_path),selection_sha256=sha(selection_path),residual_mode=True,
-        account_pool_input_access=input_access)
+        account_pool_input_access=input_access,previous_failed_ref=previous_failed_ref)
     for name,value in [('kernel-metadata.json',meta),('manifest.json',manifest)]:
         (folder/name).write_text(json.dumps(value,indent=2)+'\n')
     print(json.dumps({'job':job,'phase':phase,'submitted':False}))
