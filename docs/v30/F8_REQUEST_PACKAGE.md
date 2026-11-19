@@ -1,0 +1,31 @@
+# Gói chuẩn bị F8 — DRAFT_G3_FREEZE_F8_PENDING
+
+Ngày19/11/2026. Gói này chuẩn bị quyết định của nhóm cho Bài A; **chưa xin thực thi ngay**. Chưa có G3 PASS, `docs/v25/FREEZE.md` hoặc F8 được điền. H1 quality, H3 generality và lựa chọn cuối còn thiếu. `m1_freeze.json` là detector freeze, không phải method freeze. [Prereg H6](prereg/H6.md), [snapshot ứng viên và pins](../../outputs/v30/f8/candidate_plan.json), [script kiểm metadata](../../scripts/v30/f8_readiness.py).
+
+## Cấu hình ứng viên cụ thể
+
+K1+ S_on: engine FP32, VAE mode, Euler10, guidance1, seed0, given prompt, input_gain=none, clamp=true, official stitch, nominal chunk1323000/stride882000, skip_redundant=true, FLOAT export. Giữ valid support1320960; 2040 zero-fill ngoài support được báo riêng. Không thêm K2/K5/K7 chỉ vì chúng có WIN nhỏ. Snapshot này pin code hiện hành; không giả rằng phương pháp cuối đã được chọn qua G3.
+
+Các comparator đã có triển khai/pins để đưa vào final freeze: S_off với duy nhất stop=false; PR5 exact headcdf43061f2474e54ec91bd0b4903eb3e5d15a229 cùng adapter H1; degraded X, VAE-only V, clean reconstruction Cv và clean C. PR5 giữ final unused carry/export contract đã khai báo. Baseline lịch sử thiếu hardware pin nên không đưa so runtime lịch sử vào claim matched hardware. Các baseline rộng hơn theo v25j §4.7 (DSP, best Phase A, codec/prior-art nếu tương thích) cần chốt inclusion/exclusion có lý do trên TRAIN trước FREEZE; gói này chưa tự nhận bảng baseline đã hoàn chỉnh.
+
+## Phạm vi và bảng đầu ra dự kiến
+
+Một evaluation của frozen method và frozen baselines trên toàn bộ1000source×7variant=7000clips. Không mở waveform ngoài test60 trước F8. Test đã được xem trong run7000/panel192; subset60 chỉ localisation, không pristine confirmation. Freeze cuối phải pin exact1000source/7000item list, source/variant/reference mapping và mọi artifact được phép reuse. Dữ liệu COMPLETE phù hợp exact config được reuse theo hash; không tự chạy lại để có receipt mới.
+
+[SonicMaster v5, Table3/§5.1](https://arxiv.org/html/2508.03448v5#S5) dùng FAD-CLAP, KL (display×1000), Mel-SSIM và Audiobox Production Quality. SC203 giữ evaluator đã pin; thêm ViSQOL theo v25j. Bộ ears chỉ được dùng nếu adopted pair đã frozen; M1 hiện0adopted nên ghi NA kèm lý do, không nâng single-family thành validation. Không nghe bằng tai.
+
+Các bảng cần freeze: (T1) whole scores/CI theo arm và Single/Double+Triple/All; (T2) paired S_on−S_off, P5−S_off và S_on−P5, cùng head/tail đã khóa; (T3) per-degradation/vocal-class mô tả và missingness; (T4) inference/runtime/memory/quota, hardware/setup riêng; (T5) failure/shortfall/NA và test-exposure disclosure. Không nhận bảng snippet thành full-song natural evaluation. Quy tắc mapping bảy variants sang Single/Double+Triple, reference multiplicity của FAD và các contrast/gates cuối phải được pin trong FREEZE, không suy ra chỉ từ tên Table3.
+
+Bootstrap dự kiến giữ10000source draws/seed20261117, mọi7variants của một source đi cùng nhau, cùng indices cho các arm. Không lấy7000clip làm7000nguồn độc lập. FAD tính ở collection level với reference/candidate/baseline bindings và full draw coverage; không mean per-source FAD. CI pointwise và hiệu chỉnh family phải ghi riêng; H5 hồi cứu không tự cung cấp FWER cho final protocol. Không đổi margin K theo test.
+
+## Compute để nhóm xét
+
+Planning anchors từ aggregate K1+ đã đo trên TRAIN64: S_on mean6.1234543967s/source, S_off11.3571988272s/source, gồm pipeline/export; model setup báo riêng. Nếu cùng tốc độ/hardware và phải infer toàn7000, các hạng chi phí là `7000×6.1234543967/3600` và `7000×11.3571988272/3600` worker-GPU-hours. Đây là phép ngoại suy kế hoạch, không benchmark final hoặc bảo đảm quota; thiếu historical hardware pin khiến không dùng nó làm so tốc độ. PR5 thêm `7000×mean_H1_P5_seconds/3600` sau aggregate; V/Cv/setup/transfer/recovery được cộng riêng. Reuse hợp lệ sẽ giảm compute, không giảm số item phải kiểm.
+
+Scoring mới là hạng lớn: decision scorer K1+ bốn nguồn mất37–57phút theo receipt cũ. Nếu workload final bằng package đó,7000clips tương ứng1750packages×[37,57]phút CPU-session time, chưa FAD/bootstrap hoặc thêm PR5/baseline. Không lấy đây làm upper bound của protocol nhiều arm. Cần chốt tổng dự toán sau H1 và final baseline list, kiểm quota live của từng owner; tối đa2GPU/5CPU gồmQUEUED, locality/no-duplicate/private giữ nguyên. Gói còn thiếu total budget, không ghi số tổng giả.
+
+## Chạy đúng một lần và điều kiện mở
+
+Trước admission: G3 receipt PASS và committed FREEZE chứa code/config/weights/evaluator/cohort/analysis/tables; F8 do nhóm điền và tham chiếu đúng hash FREEZE; exact-ref inventory; ledger một evaluation với mọi shard/ref/attempt. Dispatcher duy nhất kiểm từng ref trước submit. Sau COMPLETE không chạy lại. Recovery chỉ khi platform failure có evidence, cùng bytes/config/source/seed/support, ghi nguyên failure; không đọc kết quả rồi đổi thiết kế.
+
+Script hiện tại chỉ đọc snapshot/pins, không tạo ledger hoặc job. Nhóm có thể xét scope/cost assumptions trong gói này; quyết định thực thi chỉ có nghĩa khi G3/FREEZE/budget được hoàn chỉnh. Các phần thiếu được giữ hiển thị để không nhầm chuẩn bị H6 với quyền chạy official test.

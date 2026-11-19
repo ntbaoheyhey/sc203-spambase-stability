@@ -55,3 +55,10 @@ L3 bổ sung: [MSR v1](https://arxiv.org/html/2505.21827v1), §4.3–5 đã đ�
 ## H2 — đọc nguồn duration trước census (2026-11-19T07:04:38.783495+00:00)
 
 [FMA README](https://github.com/mdeff/fma/blob/607364e7d8263f890d23c838802f29637600611f/README.md), Data/Download, đã mở: metadata tracks.csv thuộc catalog106574 tracks; full track durations khác audio snippets30s của small/medium. Metadata archive có SHA1 tác giả công bố. Áp dụng: H2-G dùng census catalog và sensitivity±1s, không gọi mẫu đại diện mọi nhạc hoặc dùng geometry làm quality gain. src/v25/engine/core.py chunk_starts và exact PR5 helper cho hai clock riêng; không thay nominal stop bằng native coverage sau khi thấy kết quả. Grid chất lượng H2-Q khóa trong prereg trước đọc duration census.
+
+
+## H5/H6 và review A — 19/11/2026
+
+H5 đã khóa trước p mới: Bonferroni hai endpoint rồi Holm sáu target claims, bootstrap-t null-centered; báo riêng khỏi whole NI/FAD và verdict gốc. [Prereg](prereg/H5.md), [report](H5_REPORT.md). H6 đối chiếu REQUEST_v25j §4.8 với M1 receipt: detector freeze không phải G3/method freeze; gói F8 giữ trạng thái chưa executable.
+
+D6 kiểm exact source1/6/13: DAC hop theo valid output nên input-window coverage chưa chứng minh redundant inference; decoder stable-audio anchor cuối chỉ chứng minh scope helper đó. D7 kiểm1/6/8: prior art separation→BSRNN có thật, universal non-use/licence chưa được chứng minh. D9 kiểm1/3/5 phát hiện nhầm PAM với Audiobox và Pearson với Spearman; Zimtohrli correlation đúng trong corpus nhỏ, chưa transfer validation. Các review có nguồn/version và một correction/file; không đổi test protocol hoặc gate.

@@ -130,11 +130,11 @@
   },
   "script_sha256": "056c8fe6607d2aaeaaa27716f62424ea0798bdd3aee6951e1e1bea69bec62827",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-19T09:04:36.442948+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -208,5 +208,76 @@
       "source_sha256": "0c5c4295a7c88576b52b02ed464aaa22e671e123051d622eafd9d54524122727"
     }
   ],
-  "previous_failed_ref": null
+  "previous_failed_ref": null,
+  "v29_pre_submit_readback": [
+    {
+      "path": "docs/v29/REQUEST_v29b.md",
+      "sha256": "b833bcb6358d54ffbaab53ec81a058a911d636a74be3e9868ea2836387559b59"
+    },
+    {
+      "path": "docs/v29/REQUEST_v29.md",
+      "sha256": "8e71a15c1a14558ac1c26d5fef6e4b5f8c771c84559a85d3c3cf62983225b04f"
+    },
+    {
+      "path": "docs/v29/LEARNING_v29.md",
+      "sha256": "77c5f10cec413901a6d2f4c40e036b77e7785587454dd95dc2b7a4e4b7e4e991"
+    },
+    {
+      "path": "docs/v29/PREREG_LOCALISATION.md",
+      "sha256": "75a1ae133581f55a40dfb230c55c3e746c70b2b3e43122c4d2dd530021c84693"
+    },
+    {
+      "path": "docs/v29/TEST_SUBSET_RULING.md",
+      "sha256": "e271449a04208cdac56c870c52495345d15dfd4687c1cb134cdefc1bd9efb137"
+    },
+    {
+      "path": "docs/v26/STATE.md",
+      "sha256": "434d1ee720f210f089c918c9fd715e5df3a498d2df9a8bc6122f7a22fa292d20"
+    }
+  ],
+  "submission_commit": "a217dee7ba5f601e14c0df63309566a6e2534426",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T09:04:35.005381+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "doanemily/sc203-v29-test-supplement-p37-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "doanemily/sc203-v29-test-supplement-p38-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "doanemily/sc203-v29-test-supplement-p39-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "doanemily/sc203-v29-test-supplement-p40-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T09:04:36.442936+00:00",
+    "kernel_ref": "doanemily/sc203-v29-test-supplement-p41-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "doanemily",
+      "pages": 2,
+      "scoped_refs": 12,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145954280,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T09:21:32.757363+00:00"
 }

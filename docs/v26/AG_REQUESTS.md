@@ -312,3 +312,14 @@ AGR47-C1 CLOSED 2026-11-19: đã nhập SHA cd35c0903daeb7dbc315ead10f5c24441ec9
 
 
 D4-C1 CLOSED 2026-11-19T09:00:53.242415+00:00: nhập SHA ef447054820f9380ad858b1a4c8538e947ebf5639be858bd450a6e7eeaaffe06; kiểm lại1/2/4. Loại attribution residual cho Demucs4.0.1 và nguồn a1b2c3d trả404; chỉ nhận output export rescale/clamp. KhôngC2, xem docs/v30/D4_C1_REVIEW.md. D6→D7→D9→D10→D8→D5 tiếp tục; không giao lại hoặc đợi Codex.
+
+
+## D6-C1 / D7-C1 / D9-C1 — 19/11/2026, mỗi file đúng một correction
+
+Ưu tiên D6-C1 → D9-C1 → D7-C1 → D10 → D8 → D5; không đợi Codex, không làm lại bản đã delivered. Chỉ viết folder A; không code/compute/listening hoặc sửa repo/gate/cohort.
+
+- D6-C1: đọc docs/v30/D6_REVIEW.md; output D6_CHUNK_POLICY_CENSUS_CORRECTED.md. Giữ mẫu1/6/13, sửa phân biệt input coverage với valid output/receptive field/delay. DAC không được gọi cùng lỗi chỉ từ range(0,nt,hop); các wrapper/STFT/unfold cần scope hoặc UNKNOWN. Pin source và không nhận quality/bug khi chưa đo.
+- D9-C1: đọc docs/v30/D9_REVIEW.md; output D9_MUSIC_METRICS_HUMAN_CORRELATION_CORRECTED.md. Giữ mẫu1/3/5; sửa hàng PAM vs Audiobox-PQ, Pearson vs Spearman, per-song vs cohort FAD. Loại threshold/correlation không có exact table và không biến system-rank agreement thành clip-level validation.
+- D7-C1: đọc docs/v30/D7_REVIEW.md; output D7_MSR_PRIOR_WORK_CORRECTED.md. Giữ mẫu1/6/8; bỏ HTDemucs không nguồn, phủ định phổ quát về SonicMaster và licence suy đoán; ghi UNKNOWN resource cụ thể. Tách paraphrase khỏi quote.
+
+Đã nhập bytes/hash nguyên bản và kiểm3claims/file độc lập; không có C2 cho ba file này.

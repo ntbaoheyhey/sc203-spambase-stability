@@ -77,11 +77,11 @@
   },
   "script_sha256": "e2b3bbbc4c20aedcba4e3c5556de22ac060b4a774674de3722fdfe15fb07d957",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-19T09:02:12.358914+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -102,5 +102,50 @@
   "v30_authority": "docs/v30/prereg/H1.md",
   "prereg_sha256": "78f9a7bf76e030ca41fe45888c4f8d598345304c39960fc863212146d31442e8",
   "cohort_sha256": "9d3f103ecf3c5483a815f728be2b53c802c346d56dacec86cf2c4321991765fb",
-  "new_test_compute": false
+  "new_test_compute": false,
+  "submission_commit": "7ca933c41318b138041e6239b023eda0f2a740c8",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T09:02:07.143338+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v30-h1-score-p09-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v30-h1-score-p10-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v30-h1-score-p11-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v30-h1-score-p12-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T09:02:12.358897+00:00",
+    "kernel_ref": "aajayagh/sc203-v30-h1-score-p13-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 5,
+      "scoped_refs": 341,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145953841,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T09:21:46.172226+00:00"
 }

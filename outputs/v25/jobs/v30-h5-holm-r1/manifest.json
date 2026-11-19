@@ -3596,12 +3596,33 @@
     "h5-payload.json": "a6b0232ae43a82777f92d073fc7f82feebb494c971e540b0ff8a334865becc88"
   },
   "script_sha256": "0db5c07e58d67a7b88bf546a7b3d16a9abb2fabf6f764485df38c515a62647bc",
-  "outputs": [],
-  "start_utc": null,
-  "end_utc": null,
+  "outputs": [
+    {
+      "path": "outputs/v25/jobs/v30-h5-holm-r1/collected/h5-holm/result.json",
+      "bytes": 44564,
+      "sha256": "e1b54821b76b9a179136130f86aa000c3bb2867655e9cd48de32ab28c11bcf27"
+    },
+    {
+      "path": "outputs/v25/jobs/v30-h5-holm-r1/collected/h5-holm/source-deltas.json",
+      "bytes": 76855,
+      "sha256": "64bf3e02fe680a0836c0df94d9c9d48cf29d854da9fa762e87d4af157bbf033a"
+    },
+    {
+      "path": "outputs/v25/jobs/v30-h5-holm-r1/collected/h5-holm/table.json",
+      "bytes": 39431,
+      "sha256": "844711fc2d85b2170d397dc1dab3f3b4949e3ca17b0327f7bad6e706075f0c55"
+    },
+    {
+      "path": "outputs/v25/jobs/v30-h5-holm-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "start_utc": "2026-11-19T09:15:28.366106+00:00",
+  "end_utc": "2026-11-19T09:18:31.474289+00:00",
   "gpu_hours": 0,
-  "cpu_hours": 0,
-  "status": "PREPARED",
+  "cpu_hours": 3.6993726666689024e-05,
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 7200,
   "attempt": 1,
@@ -3619,5 +3640,40 @@
   "new_test_compute": false,
   "data_scope": "existing_k_train_scalar_receipts",
   "model_calls": 0,
-  "metric_calls": 0
+  "metric_calls": 0,
+  "submission_commit": "0312f24e0a1d0192b0995553d70daed64072c0e3",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T09:15:26.948991+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T09:15:28.366059+00:00",
+    "kernel_ref": "hoangan269/sc203-v30-h5-holm-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 2,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 145956156,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T09:18:28.763132+00:00",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-v30-h5-holm-r1",
+    "bytes": 949,
+    "sha256": "0e353401324b34a4711fa306856f39361c451b238e7abbc14825f7cb2027e457",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "remote_only_outputs": []
 }

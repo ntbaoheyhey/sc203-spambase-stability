@@ -1,0 +1,92 @@
+{
+  "created_utc": "2026-11-19T09:17:10.158751+00:00",
+  "status": "CANDIDATE_SNAPSHOT_NOT_FINAL_METHOD_FREEZE",
+  "official_test_execution_authorized": false,
+  "candidate": {
+    "name": "K1plus_S_on",
+    "precision": "FP32",
+    "vae_mode": "mode",
+    "steps": 10,
+    "solver": "Euler",
+    "guidance": 1,
+    "seed": 0,
+    "prompt_mode": "given",
+    "skip_redundant": true,
+    "stitch": "official",
+    "input_gain": "none",
+    "clamp": true,
+    "export": "FLOAT",
+    "sample_rate": 44100,
+    "nominal_chunk": 1323000,
+    "nominal_stride": 882000,
+    "common_valid_support": 1320960
+  },
+  "comparator_candidates": [
+    "S_off",
+    "P5",
+    "X",
+    "V",
+    "Cv",
+    "C"
+  ],
+  "expected_source_count": 1000,
+  "expected_variants_per_source": 7,
+  "expected_item_count": 7000,
+  "primary_metrics": [
+    "FAD_CLAP",
+    "KL",
+    "Mel_SSIM",
+    "Audiobox_PQ"
+  ],
+  "additional_metric": "ViSQOL",
+  "validated_ears": "NONE_ADOPTED_NA",
+  "missing_before_final_freeze": [
+    "H1 full quality verdict",
+    "H3 measured generality",
+    "G3 holdout confirmation",
+    "Final baseline inclusion/exclusion",
+    "Exact official source/item list and reuse bindings",
+    "FAD reference multiplicity/group mapping",
+    "Frozen final analysis/tables and total compute budget",
+    "Committed docs/v25/FREEZE.md",
+    "Team-filled F8 tied to FREEZE hash"
+  ],
+  "pins": [
+    {
+      "path": "src/v25/engine/core.py",
+      "sha256": "15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-inference-pilot-r1/run.py",
+      "sha256": "d8858327b748db6b7087aa11523e831f57af23a9d395cbb0b0c87715a2325f15"
+    },
+    {
+      "path": "outputs/v25/jobs/v26-k1plus-owner-aggregate-r1/collected/owner-aggregate/result.json",
+      "sha256": "9e16e6b83d0e63517d3a22c070a9970db1d564eb10b3dd6dcad14cdef63bb806"
+    },
+    {
+      "path": "scripts/v30/h1_inference_worker.py",
+      "sha256": "586fa229c7aa03f568d5032ebde5742ab8f31c057fafbe7de74378a38314f961"
+    },
+    {
+      "path": "outputs/v30/provenance/upstream_pr5/readback.json",
+      "sha256": "b0d35f81d87ad56df18285a9f7804053bcab6b8ceffd50f8e5ad410f5ba88ce9"
+    },
+    {
+      "path": "outputs/v28/provenance/decision_parity_v28b_ruling.json",
+      "sha256": "b14945b6fb4d87a2c3713ec25aa053774d6f7f5a18c54d1c29fddd270c1e1c3a"
+    },
+    {
+      "path": "outputs/v25/provenance/m1_freeze.json",
+      "sha256": "9656479bcf9a2ad3e26f4855a12021ecadb438325eee15a3e07ee2b3d3f77a98"
+    },
+    {
+      "path": "docs/v25/REQUEST_v25j.md",
+      "sha256": "b985870e23ae44b44fa360a7438db1e460e418eec93617952337019f63d28dea"
+    },
+    {
+      "path": "docs/v30/prereg/H6.md",
+      "sha256": "47a74b8a1b07868b2fb09236458a5259163a9f1b1c74b998f121d4f46d86a570"
+    }
+  ]
+}

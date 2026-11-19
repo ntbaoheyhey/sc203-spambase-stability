@@ -109,3 +109,8 @@ Sáu primary scale đã kiểm đủ: K1+/K2/K3/K5/K7a/K7b. K3 aligned INCONCLUS
 Runtime K7a gồm chênh I/O: L10 ghi chunks, N10 không ghi; cả hai giữ carry encoding. Không tách chi phí conditioning hoặc điều chỉnh số. [Source](../../outputs/v29/provenance/k7a_runtime_scope_reading.json). [Sơ đồ K1+](../v29/CHUNK_COVERAGE_FIGURE.md) tách input coverage khỏi decoded support, giữ credit clock upstream.
 
 **NOT_READY_FOR_TARGET_SUBMISSION**: thiếu generality, attribution và validation cảm nhận. AudioSR cũ quality park; test60 residual-mode đang chạy theo ruling v29b, F8 trống. K7 là proxy ghép variants; target 3 s chưa được validate riêng. CI pointwise chưa hiệu chuẩn conditional/family-wise coverage; confirmation 56 vẫn gồm confirmation 8 dùng mở scale. [Readiness](../v29/PAPER_READINESS.md), [giới hạn](../v29/LEARNING_v29.md).
+
+
+### Cập nhật v30 — H5 hồi cứu và gói F8 dự thảo (19/11)
+
+[H5](../v30/H5_REPORT.md) đã hoàn tất: sau Bonferroni2 endpoint/claim và Holm6, target-superiority của K1+, K2, K5, K7a còn đạtalpha0.05; K3/K7b không đạt. Không đổi verdict prereg, effect nhỏ hoặc giới hạn cảm nhận; chưa xác lập FWER cho compound WIN gồm NI/FAD và lịch sử selection. [Gói F8](../v30/F8_REQUEST_PACKAGE.md) đã chuẩn bị candidate/pins/script metadata, còn thiếu G3/finalFREEZE/finalbudget/F8. Localisation test60 vẫn đang chấm và ưu tiên1; chưa có test verdict.

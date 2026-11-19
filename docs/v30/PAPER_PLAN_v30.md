@@ -8,8 +8,8 @@ Readiness: NOT_READY_FOR_TARGET_SUBMISSION. Bài A là audit stopping policy; b�
 | Là lỗi policy có miền áp dụng đo được | H2-G census106558 duration hợp lệ; khoảng49–50% catalog có chunk dư theo hai clock | Inference grid16×6 đã kiểm; còn scoring/aggregate; không suy census là quality/speedup | H2-Q |
 | Không chỉ một repo | AudioSR/Resemble code reading; Apollo early break | Hai positive models và negative control có measurements | H3, sau D6 kiểm3 dòng |
 | Có cơ chế giải thích | Can thiệp stopping policy thay nhiều thành phần | Pad/carry ablation có giả thuyết trước outcome | H4 |
-| K gains chịu kiểm tra multiplicity | Sáu verdict khóa; CI pointwise | Family/table điều chỉnh minh bạch | H5 secondary, không đổi verdict |
-| Kết quả có xác nhận cuối | Reading copy16 trang đã kiểm | Official test một lần, F8 còn trống | H6 chỉ gói xin phép |
+| K gains chịu kiểm tra multiplicity | Sáu verdict khóa; CI pointwise | H5 target Holm hoàn tất:4/6survive; compound WIN FWER chưa xác lập | H5 secondary, không đổi verdict |
+| Kết quả có xác nhận cuối | Reading copy16 trang đã kiểm | G3/final FREEZE/budget/F8 chưa đủ; gói dự thảo đã pin | H6 không execution |
 | Metric có miền diễn giải rõ | PQ/ViSQOL + giới hạn đã báo | Secondary validated-domain và concordance | L5/H7 |
 | Định vị vocal giúp định hướng B | Residual ruling; native FAIL/diagnosis lưu riêng | Test60 đủ cohort, floor/CI/concordance | v29b ưu tiên1 |
 
