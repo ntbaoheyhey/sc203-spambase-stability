@@ -281,3 +281,8 @@ Preparer phát hiện source hash của adapter SCNet TRAIN khác template Mel: 
 ## 2026-11-19T06:19:10.027909+00:00 — Mel test metadata representation remedy1
 
 Xem docs/v29/MEL_TEST_METADATA_REMEDY.md: tuple/list sau JSON là khác biệt biểu diễn, giữ exact equality sau canonical JSON và giữ nguyên model. R1 ERROR trước inference được bảo toàn, r2 chỉ sửa guard/diagnostic metadata.
+
+
+## 2026-11-19T06:29:10.322508+00:00 — khóa triển khai scorer v29 trước outcome
+
+Chưa có scorer test60 được chuẩn bị/submit. Đối chiếu prereg §5: bỏ điều kiện CI aligned>0 do draft aggregator thêm ngoài văn bản; “cùng hướng” là mean aligned cùng dấu/vượt F, còn CI raw, concordance và veto giữ nguyên. Khóa thứ tự source draws, cách báo secondary missingness, leakage và routing30 core/60 supplement/sáu bundles cùng owner tại docs/v29/LOCALISATION_IMPLEMENTATION.md. Không fixture mới hoặc sửa threshold khoa học. Mel r2 chỉ canonicalize tuple/list cho settings comparison; r1 ERROR giữ evidence.
