@@ -8,8 +8,8 @@ SC203 kiểm toán chính sách chia chunk của SonicMaster bằng can thiệp 
 | K7a / K7b | PQ WIN nhỏ, speedup chưa xác nhận / NULL. K7a runtime có bất đối xứng export. |
 | K6 / V0 / K4 | KILL oracle / KILL tuyến đã thử / exploratory INCONCLUSIVE. |
 | H1 | PR5+K1+=PR5 về cấu trúc trên64 input30s;16/16score shards verified, aggregate64 đã submit; chưa quality verdict. |
-| H2 | Geometry106558duration hợp lệ:49,2980% nominal/50,1924% native có chunk dư; không phải quality/speedup. Q inference16×6 verified,14/24 scores verified. |
-| H3 / H4 | H3 hai positive+Apollo khóa trước outcome; cả ba inference16/16verified; 12scorers đã submit, Apollo p1 verified; chưa paired aggregate. H4 factorial TRAIN16 đã khóa; r1 quota-cancel/timeout9s, r2 trên hoangan269 đã COMPLETE/verified16nguồn/48calls/21hashes; bốn CPUscorers đã admit; chưa mechanism verdict. |
+| H2 | Geometry106558duration hợp lệ:49,2980% nominal/50,1924% native có chunk dư; không phải quality/speedup. Q inference16×6 verified,16/24 scores verified. |
+| H3 / H4 | H3 hai positive+Apollo khóa trước outcome; cả ba inference16/16verified; 12scorers đã submit, Apollo p1/p3 verified; chưa paired aggregate. H4 factorial TRAIN16 đã khóa; r1 quota-cancel/timeout9s, r2 trên hoangan269 đã COMPLETE/verified16nguồn/48calls/21hashes; bốn CPUscorers đã admit; chưa mechanism verdict. |
 | H5 / H7 | Target-superiority K1+/K2/K5/K7a còn qua Holm6; compound WIN FWER chưa xác lập. H7 scores4/4 verified, chỉ secondary, aggregate sauH1. |
 
 Localisation có ba inference test60 verified, core11/30 và supplement60/60 score proofs. Bốn supplement bundles COMPLETE/verified; final chỉ sau đủ90proof và sáu bundles, không verdict subset. Routing core nthkhanh/maitvng, supplement bốn owners đã khóa, final nthkhanh. Giữ12 core ERROR r1,8superseded và bundleb0-r1ERROR; remedy owner b0-r2 không đổi metric/gate/cohort.

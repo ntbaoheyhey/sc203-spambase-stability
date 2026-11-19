@@ -37,3 +37,9 @@ H4 cố định saved first decoded chunk và baseline Z1; ba cells còn lại t
 Nhãn WIN của K/H3 là quy tắc metric và non-inferiority đã prereg, không human preference. Các CI dùng đơn vị nguồn; windows, variants và embedding dimensions không làm tăng n. H5 chỉ hiệu chỉnh sáu target-superiority claims hồi cứu, không xác lập FWER cho composite WIN hoặc toàn lịch sử pilot/selection. H7 Zimtohrli là secondary, có DTW/energy adjustment nội bộ; nó không thay raw primary hoặc tự xác nhận perceptual gain.
 
 Localisation v29 là nghiên cứu riêng: test60 khóa để định vị operational paths bằng pseudo-stems. Native FAIL, nhãn tự động, shared separator bias và thiếu true stems được giữ. Resum identity từ residual accompaniment không đo stem accuracy. Không dùng test60 chọn cấu hình bài A hoặc coi nó là official evaluation; F8 vẫn trống.
+
+## 5. Đơn vị bất định và timing
+
+Source-bootstrap mô tả biến động giữa các nguồn trong cohort tái dùng, có điều kiện trên checkpoint, seed và settings ghim. Nó không phải phân phối qua lần train, seed sinh hoặc hardware. Replication của policy giữa hai model H3 là hai phép đo trong cấu hình cụ thể; không biến n=16 thành mẫu đại diện mọi implementation.
+
+H3 counterbalance arm order theo cohort index, đồng thời chia worker theo chính parity đó: worker0 S_off→S_on, worker1 S_on→S_off. Mỗi source pair ở cùng GPU nhưng order gắn với worker; không nhận dạng riêng order effect. Timing giữ export/setup scope đã prereg, không hậu kiểm để trừ chi phí hoặc sửa CI. Apollo chỉ một execution với alias; structural NULL không là hai timing replicates. [Evidence metadata](../../outputs/v31/provenance/h3_runtime_design_readback.json).

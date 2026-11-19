@@ -87,3 +87,15 @@ Suy luận để kiểm, chưa là kết quả: loại zero continuation có th�
 ## L1 follow-up 2026-11-19T17:15:09.434623+00:00 — public review chưa truy cập được
 
 OpenReview forum r1etN1rtPB vẫn trả browser verification; endpoint public API `https://api.openreview.net/notes?forum=r1etN1rtPB&limit=1000` đọc trực tiếp trả HTTP403. [Receipt](../../outputs/v31/provenance/public_review_source_readback.json) giữ URL/status/hash; không có review-ID hoặc nội dung review được nhận. Giữ exclusions AGR47-C1, không trích ý kiến reviewer chưa đọc và không suy review không tồn tại. Guideline/paper đã mở tiếp tục là cơ sở framing; chưa cần nguồn này để chạy các prereg hiện hành. Không yêu cầu A sửa vòng2.
+
+## L1 — review công khai đã đọc trực tiếp, 19/11/2026 17:25 UTC
+
+Câu hỏi: reviewer có chấp nhận đóng góp kiểm toán thực nghiệm, và đòi giới hạn nào? Đã mở ba trang proceedings, HTTP200 và SHA ở [receipt](../../outputs/v31/provenance/public_reviews_verified.json); trang không hiển thị thời điểm riêng từng review, nên chỉ ghi năm hội nghị/paper ID/nhãn reviewer. Đây là nguồn tự tìm, không xác nhận những attribution OpenReview chưa đọc của AGR47.
+
+- [Are GANs Created Equal?, NeurIPS2018, paper397](https://proceedings.neurips.cc/paper/2018/file/e46de7e1bcaaced9a54f1e9d0d2f800d-Reviews.html), R1/R2/R3 và cập nhật R2: R2 nhận giá trị của phương pháp so sánh, nhưng phản đối kết luận vượt một architecture; R1 hỏi định nghĩa compute budget và khả năng tái lập. Đây là ý kiến của các reviewer cụ thể, không tiêu chuẩn đủ để được nhận.
+- [A Step Toward Quantifying Independently Reproducible ML Research, NeurIPS2019, paper2932](https://proceedings.neurips.cc/paper/2019/file/c429429bf1f2af051f2021dc92a8ebea-Reviews.html), R1/R2/R3: R1 coi dữ liệu thực nghiệm hữu ích dù sample bias; R2/R3 yêu cầu định nghĩa rõ thành công tái lập và mức gần của kết quả. Reviewers bất đồng về venue fit, không cho phép suy một nghiên cứu audit chắc được nhận.
+- [NEXT, NIPS2015, paper1545](https://proceedings.neurips.cc/paper_files/paper/2015/file/89ae0fe22c47d374bc9350ef99e01685-Reviews.html), Assigned_Reviewer1–4 và Author Feedback: R1/R2 nghi ngờ novelty/generalisation; R3 công nhận hạ tầng hữu ích nhưng hỏi đóng góp nghiên cứu; R4 đánh giá cao thực nghiệm thật. Phản hồi tác giả là lập luận của tác giả, không đồng nhất quyết định reviewer.
+
+Suy luận áp dụng của Codex: bài A phải trả lời một câu hỏi khoa học tái sử dụng được về stopping policy, có miền áp dụng và đối chứng, thay vì lấy quy mô hạ tầng làm đóng góp. Phân biệt rõ ba tầng: hash/metadata đúng; metric tái lập trong tolerance; và claim khoa học qua gate. Một source-bootstrap CI trong setup ghim không đo biến động giữa checkpoint, seed sinh hoặc quần thể nhạc khác. Bảng results phải giữ NULL/KILL/missingness, compute scope và các kết quả giới hạn khái quát hóa. H1–H4 đã có thiết kế phù hợp để kiểm những điểm này, nhưng chưa được gọi là đã trả lời khi aggregate chưa đủ.
+
+Chưa biết: public review cụ thể của Implementation Matters/Clean-FID vẫn chưa đọc được; không nhập lời reviewer từ hai bài đó. Không C2 cho AGR47, không đổi cohort/gate hoặc phát sinh thí nghiệm để khớp một review lịch sử.
