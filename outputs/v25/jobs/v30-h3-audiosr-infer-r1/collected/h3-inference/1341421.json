@@ -1,0 +1,152 @@
+{
+  "source_id": "1341421",
+  "item_id": "1341421_deg6",
+  "group": "Dynamics+Stereo",
+  "vocal_class": "vocal",
+  "cohort_index": 6,
+  "input_hashes": {
+    "C": "f53349d1f33d9bbbec074e76b739876912046f21338fbb2844c5838ccd2afc3e",
+    "X": "8ffced415fc009e9c6a77df42cec80df4f1f56beebc31d1afaa0a4b9db6b2af8"
+  },
+  "reference_pins": {
+    "C": {
+      "file": "audio/1341421/C.wav",
+      "sha256": "9a0332008ca248342b2195c01544219109082fa462771e806f4c60d0660cc415",
+      "frames": 1234800,
+      "sample_rate": 44100,
+      "channels": 2,
+      "mono_duplicated": true
+    },
+    "X": {
+      "file": "audio/1341421/X.wav",
+      "sha256": "e39f8f784056972b1d04b0261e34c14db815e10217e9ad00e4d4e304c3bc5ecc",
+      "frames": 1234800,
+      "sample_rate": 44100,
+      "channels": 2,
+      "mono_duplicated": true
+    }
+  },
+  "arms": {
+    "S_off": {
+      "file": "audio/1341421/S_off.wav",
+      "sha256": "d42275e60a1c83b22370f4b454f6b868edac4796a3694b336bb456d6ab1e4f6b",
+      "frames": 1234800,
+      "sample_rate": 44100,
+      "channels": 2,
+      "mono_duplicated": true,
+      "record": {
+        "starts": [
+          0,
+          624000,
+          1248000
+        ],
+        "calls": [
+          {
+            "duration": 15.0,
+            "input_shape": [
+              1,
+              1,
+              737280
+            ]
+          },
+          {
+            "duration": 15.0,
+            "input_shape": [
+              1,
+              1,
+              737280
+            ]
+          },
+          {
+            "duration": 15.0,
+            "input_shape": [
+              1,
+              1,
+              737280
+            ]
+          }
+        ],
+        "model_calls": 3,
+        "inference_s": 61.908130909999954,
+        "export_s": 0.07622662200014929,
+        "pipeline_s_including_export": 61.984357532000104,
+        "peak_allocated_bytes": 9068727296,
+        "peak_reserved_bytes": 13876854784,
+        "policy": {
+          "original_source_sha256": "1fa2eba0e544473383534d7a64b29f1d2d0c50a9e7e9d1b7760b6b5c1da4201f",
+          "execution_source_sha256": "1fa2eba0e544473383534d7a64b29f1d2d0c50a9e7e9d1b7760b6b5c1da4201f",
+          "strict_coverage": false
+        },
+        "seed": 42,
+        "cudnn_deterministic": true,
+        "cudnn_benchmark": true,
+        "output_frames": 1234800,
+        "actual_device_fit": true
+      }
+    },
+    "S_on": {
+      "file": "audio/1341421/S_on.wav",
+      "sha256": "eee362b9b04bef7201e4dcca8c3c7e5d36a9bff3541b5caa364feac5fd58319e",
+      "frames": 1234800,
+      "sample_rate": 44100,
+      "channels": 2,
+      "mono_duplicated": true,
+      "record": {
+        "starts": [
+          0,
+          624000
+        ],
+        "calls": [
+          {
+            "duration": 15.0,
+            "input_shape": [
+              1,
+              1,
+              737280
+            ]
+          },
+          {
+            "duration": 15.0,
+            "input_shape": [
+              1,
+              1,
+              737280
+            ]
+          }
+        ],
+        "model_calls": 2,
+        "inference_s": 41.396591443000034,
+        "export_s": 0.07635399600007986,
+        "pipeline_s_including_export": 41.472945439000114,
+        "peak_allocated_bytes": 9068727296,
+        "peak_reserved_bytes": 13876854784,
+        "policy": {
+          "original_source_sha256": "1fa2eba0e544473383534d7a64b29f1d2d0c50a9e7e9d1b7760b6b5c1da4201f",
+          "execution_source_sha256": "3cbc1f66cca350eab7a72ef451e9333729bea104861e48e5093b0f50bf370576",
+          "strict_coverage": true
+        },
+        "seed": 42,
+        "cudnn_deterministic": true,
+        "cudnn_benchmark": true,
+        "output_frames": 1234800,
+        "actual_device_fit": true
+      }
+    }
+  },
+  "execution_order": [
+    "S_off",
+    "S_on"
+  ],
+  "plans": {
+    "S_off": [
+      0,
+      624000,
+      1248000
+    ],
+    "S_on": [
+      0,
+      624000
+    ]
+  },
+  "input_seconds": 28
+}

@@ -358,3 +358,5 @@ Sau AGR48, sửa D11 thành `D11_GENERALITY_CANDIDATES_FACTS_CORRECTED.md`; đ�
 ## AGR48-C1 — correction duy nhất1/1, 19/11/2026 UTC
 
 Sau D11-C1, sửa thành `AGR48_TAIL_PADDING_CARRY_MECHANISMS_CORRECTED.md`; đọc `docs/v30/AGR48_REVIEW.md`, giữ mẫu1/6/4. Source index thực pin `ab32b2d`, không phải revisions đã ghi; cần exact URL/revision/file:line thực mở. Claim6 là báo cáo lịch sử64clips/10sources, không K1+64; giữ các hạn chế TRAIN, metric, lag và46ms. Claim4 phân biệt upstream không trim với engine SC203 `fit_length` và decoded clock/common support. Chuyển distribution shift/phase drift/audible harm thành giả thuyết chưa đo; không claim mechanism causal. Các nguồn chưa mở hoặc chưa đủ thì UNKNOWN. Chỉ ghi folderA, không code/compute/listening, không sửa repo hoặc H4 đã khóa. Không C2.
+
+D11-C1 và AGR48-C1 CLOSED 2026-11-19T17:05:46.036382+00:00: nhập nguyên bytes, giữ mẫu4/9/3 và1/6/4, ba claims/file kiểm độc lập. D11 loại khẳng định MP-SENet không có licence (exact pin có MIT LICENSE); AGR48 nhận phạm vi code/history, không causal/perceptual claim. Xem docs/v30/D11_C1_REVIEW.md và AGR48_C1_REVIEW.md. Hết1/1, khôngC2; H3/H4 đã khóa không đổi.
