@@ -1,0 +1,132 @@
+{
+  "source_id": "1919656",
+  "item_id": "1919656_deg4",
+  "group": "Amplitude",
+  "vocal_class": "no_vocal",
+  "cohort_index": 10,
+  "input_hashes": {
+    "C": "1ea7ffecee878756925018bf991850b830782a6d310da695e804198a3053d3f9",
+    "X": "c9628ed86267f150a2231856fed1990c3982570813c0dbf6f083e522d7b96f26"
+  },
+  "reference_pins": {
+    "C": {
+      "file": "audio/1919656/C.wav",
+      "sha256": "9bedaaccaa1fb9778e57def9e170100a7f50fdbea9240b8cfa4499866f3eb4be",
+      "frames": 1234800,
+      "sample_rate": 44100,
+      "channels": 2,
+      "mono_duplicated": true
+    },
+    "X": {
+      "file": "audio/1919656/X.wav",
+      "sha256": "f37026dc6574c483ab9013e3c0edd10cfac13ed18394919d60b9ee3d029e720d",
+      "frames": 1234800,
+      "sample_rate": 44100,
+      "channels": 2,
+      "mono_duplicated": true
+    }
+  },
+  "arms": {
+    "S_off": {
+      "file": "audio/1919656/S_off.wav",
+      "sha256": "8c7f5ebf0321ab74e36393b5731cd89e654e63cb75e28c9a81e811f571325455",
+      "frames": 1234800,
+      "sample_rate": 44100,
+      "channels": 2,
+      "mono_duplicated": true,
+      "record": {
+        "starts": [
+          0,
+          573300,
+          1146600
+        ],
+        "calls": [
+          {
+            "input_frames": 661500,
+            "sample_rate": 44100
+          },
+          {
+            "input_frames": 661500,
+            "sample_rate": 44100
+          },
+          {
+            "input_frames": 88200,
+            "sample_rate": 44100
+          }
+        ],
+        "model_calls": 3,
+        "inference_s": 57.45959680199985,
+        "export_s": 0.06612290899988693,
+        "pipeline_s_including_export": 57.52571971099974,
+        "peak_allocated_bytes": 5332586496,
+        "peak_reserved_bytes": 7006584832,
+        "policy": {
+          "original_source_sha256": "607b464c5d60e8c1dfc9bd6961a31076c01e74508f790463dd58d923d660d81c",
+          "execution_source_sha256": "607b464c5d60e8c1dfc9bd6961a31076c01e74508f790463dd58d923d660d81c",
+          "strict_coverage": false
+        },
+        "seed": 42,
+        "cudnn_deterministic": true,
+        "cudnn_benchmark": false,
+        "output_frames": 1234800,
+        "actual_device_fit": true
+      }
+    },
+    "S_on": {
+      "file": "audio/1919656/S_on.wav",
+      "sha256": "66b0aaf1486a20b4b3c295895b91b997f2279f915473021412923e5493caa849",
+      "frames": 1234800,
+      "sample_rate": 44100,
+      "channels": 2,
+      "mono_duplicated": true,
+      "record": {
+        "starts": [
+          0,
+          573300
+        ],
+        "calls": [
+          {
+            "input_frames": 661500,
+            "sample_rate": 44100
+          },
+          {
+            "input_frames": 661500,
+            "sample_rate": 44100
+          }
+        ],
+        "model_calls": 2,
+        "inference_s": 40.965937881999935,
+        "export_s": 0.07210907699982272,
+        "pipeline_s_including_export": 41.03804695899976,
+        "peak_allocated_bytes": 5332586496,
+        "peak_reserved_bytes": 6977224704,
+        "policy": {
+          "original_source_sha256": "607b464c5d60e8c1dfc9bd6961a31076c01e74508f790463dd58d923d660d81c",
+          "execution_source_sha256": "1f0de9fd5d056b3cdeb2dcb2277645907632028cfdf89e122830cb5c79396c77",
+          "strict_coverage": true
+        },
+        "seed": 42,
+        "cudnn_deterministic": true,
+        "cudnn_benchmark": false,
+        "output_frames": 1234800,
+        "actual_device_fit": true
+      }
+    }
+  },
+  "execution_order": [
+    "S_off",
+    "S_on"
+  ],
+  "plans": {
+    "S_off": [
+      0,
+      573300,
+      1146600
+    ],
+    "S_on": [
+      0,
+      573300
+    ]
+  },
+  "input_seconds": 28
+}
