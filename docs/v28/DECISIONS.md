@@ -271,3 +271,8 @@ Localisation test60 là GPU ưu tiên1. Sáu K scale đã hoàn tất; AudioSR p
 
 
 2026-11-19T05:58:58.420749+00:00 — diagnostic TRAIN1592523 r1 ERROR avant waveform: import worker thiếu cwd trong sys.path. Không có output/metric/model calls; giữ log và manifest, một remedy r2 chỉ sửa loader. Gate khoa học không đổi. Chấm localisation sẽ tách core d/ViSQOL/Mel-SSIM/KL và supplement PQ/SI-SDR/pYIN/flatness để primary không bị chặn bởi learned metrics; cùng cohort/support/alignment/pins, không thêm fixture hoặc thay estimator. Chỉ aggregate đủ cohort mới có verdict. CLAP/FAD là tùy chọn descriptive theo prereg, không thêm transport.
+
+
+## 2026-11-19T06:15:14.553996+00:00 — v30, binding SCNet test theo đúng package TRAIN
+
+Preparer phát hiện source hash của adapter SCNet TRAIN khác template Mel: khác duy nhất serialization segment của nhánh HTDemucs (Fraction thành str/float), chưa tạo package SCNet hoặc chạy SCNet test. Chọn template từ screen_result_path của chính candidate, giữ nguyên mọi source SHA/settings TRAIN thay vì nới hash. Hai package HTDemucs/Mel đã submit từ9699f34a2e, không sửa/rerun. Đây là remedy metadata trước compute SCNet, không thay vocal, checkpoint, cohort, f_s hoặc gate khoa học.

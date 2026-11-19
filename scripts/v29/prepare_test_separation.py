@@ -13,9 +13,10 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('separator',choices=['htdemucs','scnet_small','melband_kj']);args=p.parse_args()
     sp,sm,stage=verified('v29-test-stage-r1','v29-test-stage/result.json')
     rp,rm,runtime=verified('k0-stage-aajayagh-r1','k0-stage/result.json')
-    template_path=Path('outputs/v25/jobs/v29-train-melband-kj-r1/run.py');template=unpack(template_path)
     proof_path=Path('outputs/v29/provenance/train_selection_residual_v29b.json')
     proof=json.loads(proof_path.read_text());candidate=next(r for r in proof['candidates'] if r['separator']==args.separator)
+    template_path=Path(candidate['screen_result_path']).parents[2]/'run.py'
+    template=unpack(template_path)
     files=template['files'].copy();worker=Path('scripts/v29/test_separator_worker.py');files[worker.name]=worker.read_text()
     assert all(files[name] and candidate['source_hashes'][name]==template['spec']['source_hashes'][name]
         for name in ['separator_adapters.py','scnet/SCNet.py','models/bs_roformer/mel_band_roformer.py'])
