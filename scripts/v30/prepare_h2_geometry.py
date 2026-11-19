@@ -21,7 +21,7 @@ def main():
     assert shutil.disk_usage('.').free >= 50_000_000_000
     owner = 'hoangan269'; assert owner in ready_accounts()
     prereg = Path('docs/v30/prereg/H2.md'); worker = Path('scripts/v30/h2_geometry_worker.py')
-    inputs = [prereg, worker, Path(__file__), Path('docs/v30/REQUEST_v30.md'),
+    inputs = [prereg, worker, Path('scripts/v30/prepare_h2_geometry.py'), Path('docs/v30/REQUEST_v30.md'),
         Path('src/v25/engine/core.py'), Path('outputs/v30/provenance/upstream_pr5/readback.json')]
     for path in inputs: assert subprocess.check_output(['git', 'show', 'HEAD:'+str(path)]) == path.read_bytes(), str(path)
     ast.parse(worker.read_text()); files = {worker.name: worker.read_text()}
