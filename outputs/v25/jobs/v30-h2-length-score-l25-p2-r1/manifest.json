@@ -81,11 +81,11 @@
   },
   "script_sha256": "6dd95f19dcbb132ffe83b43631569fce5f59be6cef09a8b51097652bd45b41cb",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-19T16:50:29.330916+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -107,5 +107,46 @@
   "prereg_sha256": "a922df68918d41fd2e7840437b19cff221c6c148666c233617c85642b81104fa",
   "cohort_sha256": "9d3f103ecf3c5483a815f728be2b53c802c346d56dacec86cf2c4321991765fb",
   "new_test_compute": false,
-  "data_scope": "train16_length_grid"
+  "data_scope": "train16_length_grid",
+  "submission_commit": "b3794a35fe224b61e4f299cf3b14e2d9356f79f9",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T16:50:23.845239+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "aajayagh/sc203-v30-h1-aggregate-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v30-h2-length-score-l25-p0-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "aajayagh/sc203-v30-h2-length-score-l25-p1-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T16:50:29.330887+00:00",
+    "kernel_ref": "aajayagh/sc203-v30-h2-length-score-l25-p2-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "aajayagh",
+      "pages": 5,
+      "scoped_refs": 358,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 146034878,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T16:54:38.888764+00:00"
 }

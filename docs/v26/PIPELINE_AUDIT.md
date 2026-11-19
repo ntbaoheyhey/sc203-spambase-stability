@@ -1,3 +1,9 @@
+## 2026-11-19T16:49:36.054755+00:00 — H4 admission, Apollo verified và dispatcher reload
+
+Localisation core11/30, supplement60/60 và4/6bundles verified; core10RUNNING/9PREPARED, giữ routing. H1 đủ16/16scores, aggregate chưa verdict; H2-Q12/24verified; H7 đủ4/4scores, aggregate sauH1. Apollo inference16/16 đã kiểm24hashes, bốn scorer RUNNING; AudioSR/Resemble inference tiếp tục. H4 r1 CANCEL_ACKNOWLEDGED/timeout9s, không result; r2hoangan269 đã commit, worker/scientific spec nguyên byte, quota3.60368h trước remedy. H5 completed; H6 DRAFT/F8trống; K không chạy lại.
+
+Đối soát18refs trước reload:16RUNNING/2COMPLETE; reload tại idle16:47:25UTC, dispatcher7600/caffeinate7602 sau reload thứ hai tại idle16:54:22UTC, không remote cancel. H4 live quota trước submit chỉ0.0026095h; đã bị platform cancellation, giữ r1 và mở remedy owner theo H4_QUOTA_REMEDY; không rerun exactref. D11-C1 và AGR48-C1 là correction1/1; ba mẫu AGR48 đã kiểm, không đổi H4. [Snapshot](../../outputs/v31/provenance/progress_20261119T165450Z.json), [reload](../../outputs/v31/provenance/dispatcher_reload_h4.json).
+
 ## 2026-11-19T16:28:55.851596+00:00 — v31 đối soát và tiếp tục admission
 
 34exactrefs:33COMPLETE đã verified và1ERROR (bundleb0-r1, remedyb0-r2); không duplicate hoặc submit lại COMPLETE. Collector kết thúc16:20UTC; dispatcher98058/caffeinate98060 duy nhất đã mở sau commit/push receipt. Automation cùngID15phút ACTIVE; STOP vắng, disk102GiB,5legacyhash nguyên.

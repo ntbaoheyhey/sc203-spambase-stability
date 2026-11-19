@@ -62,9 +62,9 @@ K2 **WIN trên confirmation56**, peak−hard: raw whole ΔPQ +0.008421821 [+0.00
 
 Không dùng confirmation8 để thay peak bằng limiter có số đẹp hơn. Carry factorial vẫn diagnostic; E3/E5 chưa là validated crackle labels. Tập xác nhận scale cố định, không dùng partial scores làm verdict.
 
-## Localisation v29: không đủ điều kiện định vị
+## Localisation v29: native screen lịch sử và residual test đang thực thi
 
-Selection r2 đã COMPLETE, kiểm một output selection và 93 screen metadata hashes/settings/cohort. Chỉ Mel-Band RoFormer PASS; HTDemucs và SCNet-small chỉ FAIL native-resum max > 0,30. Verdict **SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT** theo ngưỡng tối thiểu hai. Test60 giữ đóng: chưa có contrasts/CI, không quy lỗi VAE hay transformer và không search thêm separator/ngưỡng. Mel platform vẫn CANCEL_ACKNOWLEDGED, worker COMPLETE đủ 24 nguồn; không rerun. [Báo cáo localisation và hashes](../v29/LOCALISATION_REPORT.md).
+**Lịch sử native, không phải gate hiện hành sau v29b:** Selection r2 đã COMPLETE, kiểm một output selection và 93 screen metadata hashes/settings/cohort. Chỉ Mel-Band RoFormer PASS; HTDemucs và SCNet-small chỉ FAIL native-resum max > 0,30. Verdict **SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT** theo ngưỡng tối thiểu hai. Test60 giữ đóng: chưa có contrasts/CI, không quy lỗi VAE hay transformer và không search thêm separator/ngưỡng. Mel platform vẫn CANCEL_ACKNOWLEDGED, worker COMPLETE đủ 24 nguồn; không rerun. [Báo cáo localisation và hashes](../v29/LOCALISATION_REPORT.md).
 
 Những native-resum maxima vượt gate là kết quả TRAIN dưới screen đã khóa, không chứng minh separator sai hơn VAE hoặc transformer trên test. Resum residual không bound true-stem error, empirical calibration không loại shared model bias. Không có số ViSQOL/PQ/SI-SDR/features, raw/aligned hoặc subgroup trên test để diễn giải; bootstrap localisation chưa chạy. Đề xuất xử lý vocal riêng qua codec hay stem-aware restoration chỉ là phương án cho nghiên cứu TRAIN/fresh sau này, chưa được chọn từ bằng chứng hiện tại. V0 vẫn KILL.
 

@@ -42,4 +42,4 @@ Nếu H5 không có phép kiểm hợp lệ cho một claim, ghi INCOMPLETE ho�
 Sau verdict localisation mới thiết kế B trên TRAIN; prior art MSR và postfilter phải đứng cạnh proposed method. Một kết quả âm hợp lệ có thể thu hẹp câu hỏi, không buộc phải tạo phương pháp mới bằng tuning test.
 
 
-Cập nhật v31 2026-11-19T16:28:55.851596+00:00: H1 đủ16/16score proofs, H7 đủ4/4; aggregate chưa verdict. H3 đã khóa model/settings/cohort và environment verified, chưa paired quality. Tiến độ thực thi không trả lời thay các phản biện R1–R3; readiness giữ nguyên.
+Cập nhật v31 2026-11-19T16:49:36.054755+00:00: Localisation core11/30, supplement60/60 và4/6bundles verified; core10RUNNING/9PREPARED, giữ routing. H1 đủ16/16scores, aggregate chưa verdict; H2-Q12/24verified; H7 đủ4/4scores, aggregate sauH1. Apollo inference16/16 đã kiểm24hashes, bốn scorer RUNNING; AudioSR/Resemble inference tiếp tục. H4 r1 hết quota/timeout9s, không result; r2 trên hoangan269 đã commit với worker/scientific spec nguyên byte; chưa outcome. H5 completed; H6 DRAFT/F8trống; K không chạy lại. Chưa có paired quality H3 hoặc cơ chế H4 để trả lời thay R1–R3; readiness giữ nguyên.

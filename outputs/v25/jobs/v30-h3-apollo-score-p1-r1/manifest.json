@@ -77,11 +77,11 @@
   },
   "script_sha256": "d7486c7d4abcf4055a87977e099613d8831ca4453031cc616e710504f2df9cf9",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-19T16:50:43.434519+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -204,5 +204,38 @@
         "source_sha256": "0c5c4295a7c88576b52b02ed464aaa22e671e123051d622eafd9d54524122727"
       }
     }
-  ]
+  ],
+  "submission_commit": "b3794a35fe224b61e4f299cf3b14e2d9356f79f9",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T16:50:41.768756+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "khanhvyk/sc203-v30-h3-apollo-score-p0-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T16:50:43.434476+00:00",
+    "kernel_ref": "khanhvyk/sc203-v30-h3-apollo-score-p1-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "khanhvyk",
+      "pages": 2,
+      "scoped_refs": 3,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 146034917,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T16:54:41.343216+00:00"
 }

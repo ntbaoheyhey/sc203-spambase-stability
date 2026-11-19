@@ -59,11 +59,11 @@
   },
   "script_sha256": "df0ac402a9537d05618bda40d78b8857e6b0775a24eedc6d77311c6334d412f1",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-19T16:28:06.473255+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 14400,
   "attempt": 1,
@@ -168,5 +168,41 @@
         "source_sha256": "8f42e77853d365f6e59c970fe334d7f3241e1faab26a2c680a77cd910a30a18c"
       }
     }
-  ]
+  ],
+  "submission_commit": "7c2c55137d4cabf45d642051f9ca63d717e21071",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T16:28:03.939007+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-19T16:28:04.371699+00:00",
+    "used_hours": 27.21294295166667,
+    "reserved_hours": 0.0,
+    "available_hours": 2.7870570483333332
+  },
+  "forecast_quota_hours": 4.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 10033,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T16:28:06.473217+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-v30-h3-resemble-infer-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 2,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 146031061,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T16:54:46.182657+00:00"
 }

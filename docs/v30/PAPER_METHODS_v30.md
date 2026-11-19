@@ -1,0 +1,39 @@
+# Phương pháp bài A — miền áp dụng của chính sách dừng
+
+Bản thảo ngày19/11/2026, trước verdict H1 quality/H3/H4. Các biểu thức dưới đây là phân tích source và hình học, không là thí nghiệm mới hoặc thay đổi prereg. [Kế hoạch bằng chứng](PAPER_PLAN_v30.md) giữ trạng thái NOT_READY_FOR_TARGET_SUBMISSION. Bài B chỉ được thiết kế sau verdict localisation test60.
+
+## 1. Input coverage và valid output là hai điều kiện riêng
+
+Xét input dài T mẫu, cửa sổ input L mẫu và stride S với0<S<L. Vòng lặp lấy mọi start<T tạo `ceil(T/S)` chunks. Nếu mỗi chunk thực sự tạo valid output trên toàn cửa sổ tương ứng, số chunks tối thiểu phủ input là `1 + ceil(max(0,T−L)/S)`. Chênh giữa hai số chỉ mô tả các calls dư về **input coverage**. Nó chưa chứng minh có thể bỏ call mà vẫn bảo toàn valid output, reference clock hoặc stitch.
+
+Ví dụ source đã khóa, không phải phép đo mới: nominal SonicMaster30s/stride20s với input30s cho hai starts0/20s, dù cửa sổ đầu đã phủ input. Nhưng decoder thực của setup này trả1320960 mẫu thay vì nominal1323000. PR5 đặt chunk/stride theo native clock1320960/880640; input30s vẫn cần hai chunks để phủ2040 mẫu cuối. Vì vậy H1 không crop input để tạo incremental gain: PR5+K1+ và PR5 có cùng plan trên miền đã khóa. [H1 prereg](prereg/H1.md), [PR5 source readback](../../outputs/v30/provenance/upstream_pr5/readback.json).
+
+Điều kiện loại một chunk phải xét hợp các vùng output hợp lệ theo cùng clock, không chỉ `start+input_window>=T`. Delay, crop vùng context, resampling và fixed-size decoder output có thể làm hai điều kiện khác nhau. Đây là lý do audit code trong D6 không coi mọi `range(0,T,hop)` là defect. Một source pattern chỉ tạo candidate cho can thiệp ghép cặp; bằng chứng về hại/lợi phải đến từ outcome đã khóa.
+
+## 2. Can thiệp là chính sách thực thi đầy đủ
+
+K1+ so S_on với S_off giữ weights và settings ghim. Loại một start làm thay đổi số flow/decode calls, việc pad phần input cuối, carry đi vào call đó và các phép stitch phụ thuộc chunk cuối. Runtime và quality là effect của toàn policy trong implementation, không tự là effect riêng của FLOPs hoặc zero-padding. Quy tắc common support giúp tránh chấm phần không có ở một arm, nhưng không xóa khác biệt clock hoặc làm hai policy đồng nhất.
+
+H1 đối chiếu PR5 nhằm tách credit clock fix upstream khỏi bằng chứng stopping-policy. PR5 giữ unused final carry trong code ghim; báo timing scope này. Baseline cũ thiếu hardware pins nên không gọi so sánh PR5–baseline là hardware-matched speedup. H2-Q giữ lưới độ dài khóa trước số, còn H2-G chỉ tính prevalence hình học từ duration metadata FMA; tỉ lệ catalog có extra starts không phải tỉ lệ người dùng được cải thiện hoặc tỉ lệ audio bị lỗi.
+
+| Nghiên cứu | Can thiệp / đối chứng | Điều có thể kết luận khi đủ evidence | Điều không được suy |
+|---|---|---|---|
+| K1+ | Nominal full loop→coverage stopping trong setup ghim | Paired tail/whole quality và runtime trên TRAIN64 | Natural full-song hoặc mọi codec |
+| H1 | Baseline, PR5, K1+, PR5+K1+ | Vai trò clock và phần thêm của K1+ trong miền30s | Clock fix là novelty SC203 |
+| H2 | Sáu độ dài TRAIN16; census metadata riêng | Effect theo độ dài; prevalence của plan theo clock | Geometry là quality gain |
+| H3 | Hai configured positives và Apollo negative | Paired replication hoặc mixed outcomes đúng rule | Prevalence toàn audio ecosystem hoặc ranking model |
+| H4 | Pad×carry ở final chunk, first chunk cố định | Conditional sensitivity P/C/I | Phân rã toàn bộ nguyên nhân K1+ hoặc causal perception |
+
+## 3. Generality có đối chứng và phạm vi cấu hình
+
+H3 chọn AudioSR/Resemble và Apollo trước outcome, cùng16 TRAIN sources/prefix28s và chunk15s/overlap2s. Hai positive plans0/13/26s so0/13s; Apollo vốn có0/13s và ghi structural alias. Không chạy hai output giống nhau rồi giả chúng là replication độc lập. Giữ native preprocessing/stitch; mono conversion và resampling đã pin theo model. Vì representation khác nhau, chỉ đọc paired deltas trong mỗi model.
+
+Resemble dùng low-level context khác defaults wrapper và speech enhancer được thử trên music; Apollo chỉ là option chunk của source đã pin. AudioSR study cũ vượt gate reserved14GiB vẫn giữ nguyên; H3 là nghiên cứu mới dùng actual-device feasibility trước quality. Ba source commits/weights/runtime pins và giới hạn đều ở [H3 prereg](prereg/H3.md). Hai model cùng thắng có thể đáp ứng rule H3 đã khóa, không chứng minh một luật phổ quát.
+
+## 4. Cơ chế và phép đo
+
+H4 cố định saved first decoded chunk và baseline Z1; ba cells còn lại thay reflect/zero và carry ON/OFF ở final chunk. P/C/I là các contrast factorial trên metric, không tham số VAE/transformer được nhận dạng trực tiếp. Chiều effect được khóa để đọc theo đúng sign; cả PQ/ViSQOL và raw/aligned phải qua adjusted intervals mới resolved. Các whole trade-offs không dùng chọn cell đẹp. H4 không so runtime reuse-first-chunk với full baseline để nhận speedup. [H4 prereg](prereg/H4.md).
+
+Nhãn WIN của K/H3 là quy tắc metric và non-inferiority đã prereg, không human preference. Các CI dùng đơn vị nguồn; windows, variants và embedding dimensions không làm tăng n. H5 chỉ hiệu chỉnh sáu target-superiority claims hồi cứu, không xác lập FWER cho composite WIN hoặc toàn lịch sử pilot/selection. H7 Zimtohrli là secondary, có DTW/energy adjustment nội bộ; nó không thay raw primary hoặc tự xác nhận perceptual gain.
+
+Localisation v29 là nghiên cứu riêng: test60 khóa để định vị operational paths bằng pseudo-stems. Native FAIL, nhãn tự động, shared separator bias và thiếu true stems được giữ. Resum identity từ residual accompaniment không đo stem accuracy. Không dùng test60 chọn cấu hình bài A hoặc coi nó là official evaluation; F8 vẫn trống.

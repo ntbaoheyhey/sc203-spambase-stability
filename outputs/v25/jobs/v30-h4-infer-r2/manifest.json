@@ -69,11 +69,11 @@
   },
   "script_sha256": "a58af1bc3d2dcab5dcb9e983da7762aa99e41c85f442f8c6b3de6f5344ded1a0",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-19T16:54:51.421645+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "SUBMITTED",
   "failure_cause": null,
   "timeout_s": 14400,
   "attempt": 2,
@@ -211,5 +211,40 @@
         "source_sha256": "395960e98a525d7554ed73bbc1fce18b03358975ffa4895728ce8f54b0da4f41"
       }
     }
-  ]
+  ],
+  "submission_commit": "6655640fab4d78a98d3cf88ed1b6d145488a5b8a",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T16:54:48.735832+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-19T16:54:49.850967+00:00",
+    "used_hours": 26.396320277777775,
+    "reserved_hours": 0.0,
+    "available_hours": 3.603679722222222
+  },
+  "forecast_quota_hours": 4.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 12973,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T16:54:51.421626+00:00",
+    "kernel_ref": "hoangan269/sc203-v30-h4-infer-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 9,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 146035633,
+  "private_verified": true
 }

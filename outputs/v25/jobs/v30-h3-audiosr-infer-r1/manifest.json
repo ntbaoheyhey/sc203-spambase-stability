@@ -55,11 +55,11 @@
   },
   "script_sha256": "a74fe4bcb0d699678d4976fee7bf824ed25e31086ee2383c45b40e8aaee1b539",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-19T16:27:57.630065+00:00",
   "end_utc": null,
   "gpu_hours": 0,
   "cpu_hours": 0,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 14400,
   "attempt": 1,
@@ -164,5 +164,41 @@
         "source_sha256": "32ab8e2cb65dd6a000ec3ddd49a444c1e19882aa8f930a7acf189ce2accda410"
       }
     }
-  ]
+  ],
+  "submission_commit": "7c2c55137d4cabf45d642051f9ca63d717e21071",
+  "capacity_before": {
+    "observed_utc": "2026-11-19T16:27:54.558281+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-19T16:27:54.977253+00:00",
+    "used_hours": 26.33926194444444,
+    "reserved_hours": 0.0,
+    "available_hours": 3.6607380555555555
+  },
+  "forecast_quota_hours": 4.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 13178,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-19T16:27:57.630028+00:00",
+    "kernel_ref": "mnhcutephoomaique/sc203-v30-h3-audiosr-infer-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "mnhcutephoomaique",
+      "pages": 2,
+      "scoped_refs": 93,
+      "dropped_out_of_scope": 1,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "version": 1,
+  "kernel_id": 146031031,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-19T16:54:44.609976+00:00"
 }
