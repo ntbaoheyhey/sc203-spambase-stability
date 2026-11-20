@@ -82,7 +82,23 @@ def build(jobs, *, include_original):
     if x_source == 'x':
         comparisons['baselines'] = ['S','X','Cv_FLOAT','DFT0_SONIC','M1','BLEND at matched PQ']
     else:
-        comparisons['reference'] = 'Previously rendered correct-X E3 at the same w and on the same source'
+        reference_path = OUT/'requests/v34_e3_iad_devfit32_full.json'
+        reference = read_json(reference_path)
+        correct_items = {row['row_id']:row for row in reference['items']}
+        correct_arms = {arm.rsplit('_w',1)[1]:arm for arm in reference['candidate_arms']}
+        pairing = {arm:correct_arms[arm.rsplit('_w',1)[1]] for arm in arms}
+        if set(correct_items) != set(joined) or reference['split_lock_sha256'] != release['split_lock_sha256']:
+            raise ValueError('Correct-X request differs from the control cohort')
+        if x_source == 'shuffled' and reference['renderer_provenance']['checkpoint_sha256'] != checkpoint:
+            raise ValueError('Shuffled and correct-X rendering must use the same weights')
+        for key,item in joined.items():
+            correct = correct_items[key]
+            if correct['arms']['C'] != item['arms']['C'] or correct['arms']['X'] != item['arms']['X']:
+                raise ValueError('Correct-X target differs for '+key)
+            item['paired_correct_x'] = {arm:correct['arms'][other] for arm,other in pairing.items()}
+        comparisons['reference'] = dict(request=reference_path.relative_to(ROOT).as_posix(),
+            sha256=sha256(reference_path.read_bytes()).hexdigest(), per_strength=pairing,
+            raw_comparison_mounts=reference['kernel_sources'], reuse_existing_scores=True)
     if x_source == 'shuffled':
         comparisons['donor_copy'] = dict(
             coefficient='dot(Y_shuffle - Y_X, X_donor - X_target) / squared_norm(X_donor - X_target)',

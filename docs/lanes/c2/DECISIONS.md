@@ -191,3 +191,11 @@ C2 đã đọc P1_PARETO ở nhánh tích hợp 1a5106fa6f và tin C1-089. Trong
 ## 2026-11-20T18:45:29Z — Đủ DEV_FIT32 cho C1b, H-A và H-B
 
 E3 thực dụng có đủ 32 nguồn với 224 cặp và 1.120 waveform. Bảy nhóm của job mở rộng hoàn tất trong 6.098,44 giây worker trên hai T4 được cấp, tạo 980 waveform. Gộp với 140 waveform của job gốc, dùng chung stage C/X để tránh hai mount cùng khớp một file. C3 chấm cả lưới và bootstrap theo nguồn. Chưa chọn điểm vận hành. [Output của worker](../../../outputs/lanes/c2/jobs/c2-v34-iad-fit196-r1/collected/iad-render-runtime/result.json) · [Gói C3](../../../outputs/lanes/c2/requests/v34_e3_iad_devfit32_full.json)
+
+## 2026-11-20T19:05:04Z — Hai đầu đường blend trên DEV_FIT32
+
+C1-097 báo S trừ X trên cùng 32 nguồn có PQ tăng 0,5864 (CI95 0,3871 đến 0,7605), Mel-SSIM giảm 0,1540 và Multi-Mel-SNR giảm 3,902 dB. Hai đầu này xác định khoảng PQ quan sát của S và X. Để chọn w thực dụng, C2 dùng các nội điểm blend đo trên cùng nguồn cùng với điểm E3, M1 và DFT0 do C3 giao.
+
+## 2026-11-20T19:23:04Z — Đối chứng X sai đã đủ 32 nguồn
+
+Checkpoint E3 và ẑ của clip đích giữ cố định. Mỗi nguồn dùng X của một nguồn khác trong cùng cohort, seed 20333. Đủ 224 biến thể cho cả năm w. So hash PCM giữa hai output ghép cùng clip, cả 224 cặp trùng ở w = 0. Ở mỗi w dương, cả 224 cặp khác nhau. Kết quả xác nhận thay X làm đổi output. Mức hại và dấu hiệu chép nội dung cần C3 đo trên cùng waveform. Gói đã ghép sẵn reference đúng, X nguồn cho và năm cặp arm cùng w. [Gói chấm](../../../outputs/lanes/c2/requests/v34_shuffle_devfit32_full.json) · [Kết quả renderer](../../../outputs/lanes/c2/jobs/c2-v34-shuffle-fit32-r1/collected/iad-render-runtime/result.json)
