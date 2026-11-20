@@ -1,0 +1,15 @@
+# C2 decisions
+## C2-D001 — 2026-11-20T01:47:12.335527+00:00 — checkout and scope
+Full checkout selected with 73.67 GB available (above the 70 GB user threshold), avoiding any sparse/shared-config change. The create_worktree service did not return an operation ID; its pending cell was terminated after checking that no checkout process had started. Used the explicitly requested Git worktree creation command and attached the resulting lane with attach_worktree. C1 independently advanced while this ran; no C1 working file or branch was modified by C2. No original evidence deleted.
+
+## C2-D002 — original request and repository hook
+REQUEST_C2_v32.md is the byte-exact local request, SHA256 cef56c242979b2d61c376f344b6e0d65401b69f6ac657568d4e0a37a978dd32c. It remains untracked because its text contains the literal home-path placeholder prohibited by the repository hook. REQUEST_C2_v32_REPO.md is the tracked recovery copy; exactly that single placeholder is normalized to tilde. This preserves the original locally without weakening the hook. All substantive instructions are identical.
+
+## C2-D003 — blind receipt
+Do not expose a VERDICT body before the prereg commit has been pushed. Request delayed delivery from C1; inbox header metadata may be checked for other messages. Do not infer a branch from manifest progress or partial outcomes. No method or degradation selection has occurred.
+
+## Pending decisions
+Data split exposure, degradation selection, metrics, sample-size/power, and compute budgets remain open until LEARNING and source inventory are complete. No scientific gate has been set or loosened.
+
+## C2-D004 — standing wake
+Created exactly one heartbeat automation SC203 C2 tự thức, ID sc203-c2-t-th-c, every 15 minutes, with the verbatim resume message. Existing C1/C3 automations untouched.
