@@ -54,3 +54,9 @@ C3-045 đúng: actual smoke dùng shifts0/seed20261118/segment7.8/TF32FalseFalse
 ## 2026-11-20 — POST p001 transport trước submit
 
 POST config2 giữ nguyên source/weights/chunk/batch/FP32 và bảy input. Bật internet ở metadata như runtime C2-r2 đã báo hai T4 thực; worker Apollo vẫn chỉ đọc weights đã hash từ private mount, không đổi phép tính hoặc tải model mới. Đây là transport prospective trước mọi POST outcome.
+
+## 2026-11-20T11:21:16.481842+00:00 — D3 p001 và full E2 prospective
+
+C3-047 đã pin metric vocal tại a5979fffed; delivery D3 p001 gắn nguyên pin trước outcome. Sinh đúng SEP_SM/SEP_SM_V trên source1492585/all7variants, shifts1/seed0 giữ nguyên. C3 metric measured shifts0/seed20261118 vẫn khác generator. Private mounts đã readback bằng khanhvyk. Bật internet ở metadata để dùng runtime allocation đã kiểm; installer vẫn offline/hash-pinned, không đổi SM5/HTDemucs/config. Full scorer còn thiếu supplement nên chỉ render, chưa verdict.
+
+C4-056 ACK recipe full E2 4c3f190f135c640ccda7d401cf4eb0be0b0c132b9cecb0f3946007dc515ae23c tại C2 ea80603f57 sau throughput DFT0 200steps/1150.356s; fresh400steps/64sources là lựa chọn prospective trước quality DEV_FIT. Không warm-start smoke, không sửa original code c2e18eb14b. C4 intake stage64 và resume packaging trước full submission.
