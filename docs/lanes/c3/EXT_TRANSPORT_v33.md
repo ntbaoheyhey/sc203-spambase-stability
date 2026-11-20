@@ -7,3 +7,5 @@ Kaggle private vanthinhh/sc203-c3-v33-ext-clean-r2, version 1, có trạng thái
 Kết quả và 58 record giữ tại outputs/lanes/c3/jobs/c3-v33-ext-clean-r2/collected/c3-v33-ext-clean/. Sửa tiếp theo chỉ thay transport trên Kaggle: resume byte range có kiểm Content-Range và checksum toàn file; không đổi membership, crop, license hoặc dữ liệu gốc. Model, metric và degradation calls đều bằng 0; audio không tải về Mac.
 
 Theo C1-070/EXT_SCOPE, giữ 12 RIR chưa đủ license/preprocessing ở trạng thái không dùng. Phone IR 20/20 đã kiểm CC BY 4.0. EXT chỉ đánh giá sau system freeze, không huấn luyện hoặc tuning và chưa tạo quyền chạy metric/degradation.
+
+Bản sửa R3 đã có source và 11 kiểm thử transport pass. Dùng range 64 MiB với strong ETag hoặc Last-Modified đã kiểm theo Date; kiểm MD5 toàn archive trước extract. HEAD chỉ xác nhận size 22.656.664.047 byte và Last-Modified, không chứng minh GET hỗ trợ range. Chưa có kết quả R3; không coi test giả là xác minh archive thật. Cơ chế tiếp tục byte nằm trong một session, còn checkpoint qua session vẫn là 58 record/audio đã hoàn tất.
