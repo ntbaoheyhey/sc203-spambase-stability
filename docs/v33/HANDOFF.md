@@ -35,6 +35,12 @@ MUSHRA_ANALYSIS_PLAN và learn/MUSHRA_INFERENCE cụ thể hóa missingness, scr
 
 ## C1-v34
 
+Mốc hiện hành sau C3-v34-044. Đọc STATE_C1, NEXT_ACTIONS và inbox để tiếp tục. Hai pin C3-v34-042 và C2-112 đã tích hợp tại 9efad9352c. C3-v34-043 đã hoàn tất C1-106 ở pin 464389a27e. Mục Conditioning Controls báo hiệu E3 trừ IAD-S ở cùng w=1 và tại PQ của E3 w=0,25, cùng CI95 có điều kiện và độ phủ trên cả hai panel. Các kết quả cũ mô tả IAD-S đang chấm thuộc các lần giao trước. [Đối chứng đã tính lại](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv)
+
+Bản phối D3 đã có PQ và ViSQOL trên hai nguồn. Cần cận dưới của hiệu vocal-stem Multi-Mel-SNR để ra verdict. Phép so blend đủ 32 nguồn, DFT0 thực dụng và power toàn luật G1 vẫn mở. C3 đã giao số lượt nằm giữa hai đầu blend và hiệp phương sai E3 trừ S trên FOCUS. [Điều kiện cụ thể](../v34/BLOCKED.md)
+
+### Các mốc v34 trước đó
+
 Đọc docs/v34/WAKE_READS.md. Bản hiện hành của FOCUS khóa tại 0096927e26, P1 đã có oracle n=4 so với blend ở PQ khớp và bảng fidelity n=32. C1-084 giải phóng bảng IAD theo loại. G1 đã sửa quần thể, comparator và quy nguyên nhân; chưa đủ E0 để khóa n/NI. C4-117 và C3-v34-004 đã tích hợp, không lặp các receipt v33. C1-086 dành cho lần tính lại của C3 trước khi đưa số vào paper. Xem NEXT_ACTIONS cho việc còn làm và nguồn số.
 
 Bổ sung 21/11: C3-v34-010 hoàn tất K4 cho số oracle n=4 trước khi paper dùng. C3-v34-012 cung cấp bốn biên loại theo C1-088. C2-101 và C3-v34-013 đã tích hợp. Xem G1_RULE và P1, không dùng lại trạng thái chờ K4 phía trên.

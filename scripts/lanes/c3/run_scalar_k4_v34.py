@@ -45,13 +45,23 @@ if __name__ == '__main__':
     parser.add_argument('action',choices=('submit','collect'))
     parser.add_argument('owner')
     parser.add_argument('name')
+    parser.add_argument('--iad-s',action='store_true',help='Check C1-106 against the original IAD-S and correct-X batches')
     args=parser.parse_args()
     if args.action=='collect':
-        collect(args.owner,args.name,{'scalar_k4.csv'},'k4',OUT/'devfit32_v34'/args.name)
+        table='iad_s_k4.csv' if args.iad_s else 'scalar_k4.csv'
+        collect(args.owner,args.name,{table},'k4',OUT/'devfit32_v34'/args.name)
     else:
         lock,members=cohort()
         original='vanthinhh/sc203-c3-v34-e3-pq-fast32-r2'
-        published='vanthinhh/sc203-c3-v34-e3-scalar32-r1'
-        spec=dict(lock=lock,members=members,reference=original_s(members,lock),original=original,published=published)
-        submit(args.owner,args.name,program(Path('src/lanes/c3/scalar_k4_v34.py'),spec,'k4'),
-               [original,published],timeout=900)
+        if args.iad_s:
+            control='cementtttt/sc203-c3-v34-iads-pq-fast32-r1'
+            published='vanthinhh/sc203-c3-v34-e3-iads-scalar32-r1'
+            spec=dict(lock=lock,members=members,original=original,control=control,published=published)
+            worker=Path('src/lanes/c3/iad_s_k4_v34.py')
+            kernels=[original,control,published]
+        else:
+            published='vanthinhh/sc203-c3-v34-e3-scalar32-r1'
+            spec=dict(lock=lock,members=members,reference=original_s(members,lock),original=original,published=published)
+            worker=Path('src/lanes/c3/scalar_k4_v34.py')
+            kernels=[original,published]
+        submit(args.owner,args.name,program(worker,spec,'k4'),kernels,timeout=900)

@@ -1,13 +1,15 @@
-C1-v34 đã có đường E3 trên đủ 32 nguồn DEV_FIT32. Ở cùng PQ với blend, hiện bốn nguồn đủ toàn lưới. G1 DRAFT_E0_REQUIRED, gate count 0.
-UTC 2026-11-20T22:13:20+00:00
-Đọc docs/v34/WAKE_READS.md. C3-v34-031/032 tại 524682e766 giao scalar cho năm w, 224 cặp mỗi mức.
-w=1 so S, n=32: Mel-SSIM +0,14525 [0,12772 đến 0,16138], Multi-Mel-SNR +0,6341 [0,3018 đến 0,9785] dB, PQ −0,16773 [−0,26043 đến −0,06742].
-w=1 so blend ở PQ khớp, 4 nguồn/28 cặp: +0,08678 Mel-SSIM [0,02799 đến 0,13583] và +0,977 dB [0,282 đến 1,886]. Đủ giao 10.000/10.000 draw. Pilot E2 oracle n=4 báo riêng.
-Trên FOCUS 28 nguồn, KL thô E3 trừ S ở w=0,75 và 1 có cả CI95 trên biên +0,0002743315. Sai số xband ở w=1 tăng +0,01442 [0,00451 đến 0,02921], n=8.
-FAD E3 trừ S ở w=1, n=28: +0,00227 [−0,03004 đến +0,03590]. Ở w=0 là −0,05193 [−0,07717 đến −0,02179]. K4 khớp cả 15 hiệu so với S. Ở w=1 trừ w=0 là +0,05421 [+0,00785 đến +0,09867] trên FOCUS.
-C2-110 tại bb8920e728: RMS giữa E3 w=0 và S FLOAT 9,23×10⁻⁸ [7,49×10⁻⁸ đến 1,11×10⁻⁷], n=32. C3-v34-035 tái hiện L2 0,479833 ở clip cực đại 1656490_deg6 khi đổi sang S PCM16, S lặp có L2=0 trên cả hai clip được chọn.
-C1-099 hoàn tất cho cả 15 ước lượng shuffle (32 nguồn), đã vào Bảng 3 của paper. C3-v34-034 khớp cả 21 ước lượng scalar; 033 tái lập FAD. Bảng 2 và Q đã có trong paper 6+1 trang.
-FOCUS khóa 0096927e26 cho dark, xband, comp, volume và vocal. Hợp 28/32 FIT, 256/300 GATE và 522/600 CONFIRM. EXT stage 94/100, 10/11 cặp trùng tên có nghệ sĩ khác, một cặp còn thiếu.
-IAD-S đã render đủ 1.120 waveform và đang chấm. Để khóa G1 cần blend đủ nguồn, E3/DFT0 trên cùng mask, hiệu chuẩn ghép PQ và power toàn luật.
-NEXT nhận kết quả C3 theo docs/v34/BLOCKED.md. C2-111 ưu tiên xét w=0,25 khi có đủ blend/IAD-S ở PQ khớp, chưa FREEZE.
-END_REASON=ALL_WORK_BLOCKED_SEE_BLOCKED_MD
+C1-v34 · E3 trừ IAD-S có hiệu fidelity dương ở PQ của w=0,25. Mọi w dương còn thiếu CI95 vô điều kiện. G1 DRAFT_E0_REQUIRED, 0 lần mở.
+UTC 2026-11-20T23:46:24+00:00
+Đọc docs/v34/WAKE_READS.md. FOCUS khóa 0096927e26 cho dark, xband, comp, volume và panel vocal. Hợp 28/32 FIT, 256/300 GATE, 522/600 CONFIRM.
+C3-v34-042 và C2-112 đã tích hợp tại 9efad9352c. C3-v34-044 pin 464389a27e giao lần tính lại C1-106, 26/26 ước lượng khớp từ đầu ra gốc.
+DEV_FIT32 gồm 4 nguồn E2 và 28 nguồn bổ sung, 224 cặp từ danh mục huấn luyện SonicMaster. E3, IAD-S và shuffle mỗi hệ có 1.120 waveform.
+Cùng w=1 trên 32 nguồn, E3 trừ IAD-S đạt +0,13725 Mel [CI95 0,12024 đến 0,15271], +0,6364 dB [0,3842 đến 0,9027] và −0,10115 PQ [−0,22810 đến +0,02962].
+Tại PQ của w=0,25, E3 trừ IAD-S trên 32 nguồn đạt +0,03883 Mel [0,03228 đến 0,04746] và +0,53714 dB [0,41553 đến 0,67202]. Hai CI95 có điều kiện trên 8.701/10.000 lượt.
+Trên FOCUS (28 nguồn/140 cặp), hai hiệu là +0,03294 Mel [0,02645 đến 0,04165] và +0,56102 dB [0,39634 đến 0,75309], CI95 có điều kiện trên 7.586/10.000 lượt.
+Ở w=0,75 và 1, PQ trung bình nằm ngoài miền IAD-S trên cả hai quần thể. C2 ưu tiên xét w=0,25 trên DEV_FIT, chưa FREEZE.
+Blend đủ lưới trên bốn nguồn. Ở w=1, PQ đích nằm giữa S và X ở 9.992/10.000 lượt toàn tập và 9.915/10.000 lượt FOCUS. P1 có số đếm cho cả năm w.
+D3 thăm dò hai nguồn, 14 cặp. ΔPQ bản phối so S của SEP_SM là +0,04298 [−0,07421 đến +0,16018], SEP_SM_V là +0,13517 [+0,01860 đến +0,25174]. Cả hai đạt ngưỡng mean −0,05. Còn thiếu cận dưới CI95 trên stem vocal.
+Paper 6+1 trang. Mục Conditioning Controls báo CI95 và độ phủ IAD-S. K4 scalar E3, FAD và shuffle đã có trước đó. Báo cáo thầy đã cập nhật D3, M1, IAD-S và blend.
+Để khóa G1 cần blend toàn panel, DFT0 thực dụng, các guard còn thiếu và power toàn luật. C3 đã giao covariance E3 trừ S cho bốn metric trên FOCUS. EXT stage 94/100, chưa có điểm.
+NEXT tích hợp C2-113 về hoán vị khi nhãn lỗi trùng nhau. Các phụ thuộc còn lại ghi trong docs/v34/BLOCKED.md.
+END_REASON=ACTIVE_WORK

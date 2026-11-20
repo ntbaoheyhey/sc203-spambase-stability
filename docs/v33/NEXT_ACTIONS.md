@@ -17,12 +17,15 @@
 
 - C1-100/102/103 đã hoàn tất. C3-v34-033/034/035 giao FAD với hai mốc, K4 scalar và phép kiểm CLAP cùng model. Bản thảo có các điểm E3 ở Bảng 2, FAD ở Bảng Q, cùng hai guard KL/xband. C2-111 giao kết quả waveform và chuẩn bị các biến thể vòng hai. [K4 scalar](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar-k4-r1/scalar_k4.csv) · [K4 FAD](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-fad-k4-r1/fad_k4.csv)
 
+- C1-105 và C1-106 đã hoàn tất. P1 có số lượt PQ của E3 nằm giữa hai đầu blend, cùng các phép so trực tiếp với M1 và IAD-S và so với IAD-S tại PQ khớp. C3 tính lại đủ 26/26 ước lượng IAD-S từ đầu ra gốc. Bản thảo báo cả giới hạn do thiếu giao. Báo cáo thầy có PQ và ViSQOL bản phối D3 trên hai nguồn. [K4 IAD-S](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv) · [Ước lượng D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_paired.csv)
+
 ## IN PROGRESS
 
-- C3 giao E0 theo mask FOCUS/vocal (đơn lỗi không hidden clipping, hợp panel nguồn vocal), gồm PQ, SD/covariance, matched-PQ, type NI và cỡ mẫu. C3-v34-012 đã giao đủ bốn biên theo loại; C3-v34-017 cho joint power một phần 17,89–29,35% ở n=256 dựa trên bốn nguồn oracle. C1 đã ghi biên chất lượng và điều kiện ITERATE. Cần E0 thực dụng để cố định n, hiệu chuẩn matched-PQ và viết SHA luật; trong lúc này G1 DRAFT, gate count 0.
-- Cập nhật P1 khi C3 giao PQ của các nội điểm blend trên toàn DEV_FIT32, cùng DFT0, IAD-S và shuffle. Hiện có đường E3 trên 32 nguồn, hiệu ghép với blend trên bốn nguồn và pilot E2 oracle riêng.
-- C3 đã giao PQ và fast của E3, còn chấm IAD-shuffle, blend và ViSQOL. IAD-S đã giao đủ cho C3. Công cụ tạo P1 đọc e3_paired.csv cùng thư mục với arm_summary.csv. Khi C3 giao, hiển thị hiệu E3 trừ blend và IAD-S ở PQ khớp, độ phủ nguồn/cặp, số lượt thiếu giao và CI95 có điều kiện. DFT0 dùng phép so trực tiếp. DFT0, D3, vocal ba separator và EXT còn tiếp tục theo lane sở hữu. GATE_LOG 0.
-- Bản sửa duy nhất của AT1 và AT4 đã được đối chiếu. Theo dõi outbox và ghi các yêu cầu quá 24 giờ khi có.
+- Với blend, C3 giao PQ của các nội điểm trên cùng 32 nguồn (28 nguồn trong hợp FOCUS). C1 bổ sung số lượt chỉ giao ở nội điểm, số lượt mất giao và khoảng của hiệu fidelity khi có đủ lưới. Hiện chỉ bốn nguồn có đủ 11 mức. [Số đếm từ hai đầu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)
+- Với DFT0 thực dụng, cần C4 giao đầu ra và C3 giao phép so trực tiếp với E3 trên cùng mask. Với E3 trừ S, C3 đã giao hiệp phương sai bốn metric trên 28 nguồn. Cỡ mẫu và chia panel G1 còn cần hiệu chuẩn ghép PQ, các điều kiện chất lượng và power toàn luật. Bốn biên theo loại đã có. Mô phỏng oracle trên bốn nguồn chỉ ước lượng power một phần. [Luật G1](G1_RULE.md)
+- Với các đối chứng, tiếp nhận các phép đo ViSQOL, FAD và vocal còn lại khi C3 giao. C2 đã ưu tiên xét w=0,25 trên DEV_FIT. Ở PQ này, CI95 so với IAD-S vẫn có điều kiện. C2/C4 phụ trách FREEZE. [P1](../v34/P1_PARETO.md)
+- D3 còn cần cận dưới CI95 của ΔMulti-Mel-SNR trên stem vocal của hai nguồn. Endpoint vocal chính của IAD cần kết quả ba separator. EXT tiếp tục theo phạm vi và điều kiện sử dụng đã ghi. [Các phụ thuộc](../v34/BLOCKED.md)
+- AT1, AT4 và AT6 đã xử lý. Theo dõi thẻ mới trong outbox và ghi yêu cầu quá 24 giờ nếu có.
 
 ## NOT STARTED
 

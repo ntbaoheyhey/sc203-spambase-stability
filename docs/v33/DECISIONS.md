@@ -89,3 +89,6 @@ C3-v34-020/021 và C2-104: P1 dùng bản tham chiếu 32 nguồn tách khỏi h
 C3-v34-024 chứng minh sự nhạy của đầu ra E3 với waveform nguồn cho ở bốn w dương, thăm dò trên 32 nguồn và một hoán vị cố định. C1 ghi A0/C1b ở mức này. Điều kiện so IAD-S ở PQ khớp cho câu chữ về lợi ích của thông tin X vẫn giữ nguyên. C1-099 yêu cầu lần tính lại cho paper.
 
 Trước lần mở G1 đầu tiên, C1 đã đồng bộ STATS_PLAN, E0_INTAKE và mục ghép PQ trong bản thảo với phép so đã ghi tại 1a5106fa6f. Bốn phép kiểm dùng blend ở PQ khớp và DFT0 thực dụng. Mỗi endpoint lấy fidelity blend cao nhất trong các đoạn có giao trong từng lượt lấy mẫu nguồn. Cỡ mẫu dựa trên power toàn luật, còn việc freeze hệ thuộc bước mở sự kiện.
+
+
+C3-v34-039/040/041/043. C1 dùng số đếm hai đầu blend làm cận dưới độ phủ của đường đủ lưới. CI95 của E3 trừ IAD-S tại PQ của w=0,25 có điều kiện trên 8.701/10.000 lượt ở DEV_FIT32 và 7.586/10.000 ở FOCUS. C1 dùng bản tính lại C1-106 cho bài, giữ câu hỏi quy lợi ích cho X còn mở. D3 đạt tiêu chí PQ trung bình trên hai nguồn nhưng verdict còn phụ thuộc cận dưới của hiệu Multi-Mel-SNR trên stem vocal. Các phép đo này thuộc DEV_FIT. G1 vẫn DRAFT_E0_REQUIRED với 0 lần mở. [K4 IAD-S](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv) · [Kết quả D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_paired.csv)

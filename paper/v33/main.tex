@@ -47,10 +47,11 @@ exceeded blending on both fidelity measures at matched predicted
 quality at one strength. With predicted latents held fixed on 32
 development tracks, swapping the degraded input between tracks moved
 the output toward the donor on average and increased clean-target
-error at all four positive strengths. At full strength, E3 improved
-both fidelity measures over frozen restoration while predicted quality
-fell. The comparison with blending at matched quality remains open
-on the full panel.
+error at all four positive strengths. Full-strength E3 improved fidelity
+over frozen restoration and lowered predicted quality. A control trained
+on the restored signal had lower fidelity at the matched quality of
+$w=0.25$, with intervals conditional on finding a quality match.
+The full-panel comparison with blending remains open.
 \end{abstract}
 
 \section{Introduction}
@@ -337,22 +338,25 @@ scored support, precision, and gain. The historical panel is
 reserved for this analysis.
 
 \subsection{Metrics and Evaluator Status}
-Fidelity endpoints include Mel-SSIM, Multi-Mel-SNR, ViSQOL, LSD,
-and explicitly qualified vocal proxies. Quality endpoints include
-Audiobox PQ, FAD-CLAP, and KL. The original task-specific metrics
-for all 19 degradations are required to detect corruption copied
-from $X$. Raw alignment is primary; any aligned analysis is a
-separately specified sensitivity check.
+We measure fidelity with Mel-SSIM, Multi-Mel-SNR, ViSQOL,
+LSD, and vocal proxies. Quality measures are Audiobox PQ,
+FAD-CLAP, and KL. The 19 degradation metrics check for
+corruption copied from $X$. Primary scores use raw alignment.
+Aligned scores serve as a sensitivity check.
 
 Reference checks cover 28 items from four sources and eight
-fast/full-prefix comparisons. PQ and fidelity cover all 32
-development sources for $C$, $X$, $D(E(X))$, $S$, and
-the practical IAD sweep. At $w=1$, E3 minus $S$ was $+0.14525$
-Mel-SSIM (95\% CI $[0.12772,0.16138]$), $+0.6341$ dB
-Multi-Mel-SNR ($[0.3018,0.9785]$), and $-0.16773$ Audiobox PQ
-($[-0.26043,-0.06742]$). These differences use the same 224
-paired variants. Matching blend quality on the full panel still
-requires scores for the interior blend settings.
+fast/full-prefix comparisons. On 32 tracks (224 pairs), PQ and
+fidelity cover $C$, $X$, $D(E(X))$, $S$, E3, and IAD-$S$.
+At $w=1$, E3 minus $S$ was $+0.14525$ Mel-SSIM (95\% CI
+$[0.12772,0.16138]$), $+0.6341$ dB Multi-Mel-SNR
+($[0.3018,0.9785]$), and $-0.16773$ PQ ($[-0.26043,-0.06742]$).
+The full panel still lacks interior blend PQ scores.
+
+D3 compares mixture PQ and vocal-stem Multi-Mel-SNR against $S$.
+For IAD, vocal recovery is mean $[d(S)-d(Y)]$ over mean
+$[d(S)-F]$, where $d$ is distance to the estimated clean vocal
+and $F$ is the separator floor. We report clean codec distance.
+Unsupported denominators leave the ratio undefined.
 
 \clearpage
 \section{Frontier Evaluation and Decision Rule}
@@ -535,12 +539,10 @@ FAD remains unresolved.
 
 \subsection{Conditioning Controls}
 \label{sec:conditioning}
-For each target track, we kept the E3 weights and its predicted
-latent fixed. We decoded it with its own degraded waveform $X_t$
-and again with a different track's degraded waveform $X_d$.
-One length-compatible donor assignment was held fixed across all
-five strengths. The 32 target tracks come from SonicMaster's
-training catalog.
+We held the E3 weights and predicted latents fixed and swapped
+each track's degraded input $X_t$ for a length-compatible donor
+$X_d$. The same assignment covered all five strengths on 32
+tracks from SonicMaster's training catalog.
 
 Let $\Delta Y$ be the shuffled output minus the correctly
 conditioned output at the same $w$, and let $v=X_d-X_t$.
@@ -579,23 +581,27 @@ donor permutation (seed 20333).}
 \label{tab:donor}
 \end{table}
 
-At $w=0$ all three contrasts were zero (Table~\ref{tab:donor}).
-At every positive strength the mean projection pointed toward the
-degraded donor and the mean MSE to the clean target increased.
-This tests whether the decoder responds to the identity of the
-conditioning track. To establish that $X$ adds useful detail at
-matched predicted quality, we compare correct-$X$ E3 with the
-same adapter architecture trained on features re-encoded from $S$
-(IAD-$S$). That comparison is pending.
+At every positive strength the swap moved the output toward the donor
+on average and increased clean-target MSE (Table~\ref{tab:donor}).
 
-\subsection{Bounded Stem-Restoration Probe}
+% C3-v34-043, independently recomputed from the original component scores.
+% outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv
+IAD-$S$ uses the same adapter and training recipe with features
+re-encoded from $S$. At equal $w=1$ on 32 tracks (224 pairs),
+E3 minus IAD-$S$ was $+0.1373$ Mel-SSIM (95\% CI
+$[0.1202,0.1527]$), $+0.636$ dB Multi-Mel-SNR
+($[0.384,0.903]$), and $-0.101$ PQ ($[-0.228,0.030]$).
 
-D3 separates, restores, and remixes stems. Its comparison uses
-mixture PQ and vocal fidelity. For each separator, recovery by
-$Y$ is mean $[d(S)-d(Y)]$ divided by mean $[d(S)-F]$, where
-$d$ is distance to the estimated clean vocal and $F$ the
-separator floor. We report the clean codec distance and leave
-ratios with unsupported denominators undefined.
+At the PQ of E3 at $w=0.25$, the paired gains over IAD-$S$ were
+$+0.0388$ Mel-SSIM ($[0.0323,0.0475]$) and $+0.537$ dB
+($[0.416,0.672]$). These pointwise 95\% intervals use the
+8,701 of 10,000 track-bootstrap draws with a match. On 28
+FOCUS/vocal tracks (140 pairs), gains were $+0.0329$
+($[0.0264,0.0417]$) and $+0.561$ dB ($[0.396,0.753]$),
+with matches in 7,586 of 10,000 draws.
+At $w=0.75$ and $1$ the mean target PQ fell outside the control
+curve on both panels. Every positive strength lacked an
+unconditional matched-PQ interval.
 
 \clearpage
 \section{Confirmation, Listening, and Reporting}
@@ -695,12 +701,10 @@ screened analyses retained. Deviations from the assessor and
 environment requirements are described as MUSHRA-style testing.
 
 \subsection{Limitations and Interpretation}
-This study concerns one frozen restorer and one codec; even a
-positive result would not prove general benefit for all latent
-audio models. Synthetic degradations may not reproduce historical
-recordings, and the original checkpoint's exposure to training
-music limits generalization claims. Source disjointness also
-does not prove artist or album independence.
+The experiment covers one restorer and one codec. Synthetic
+degradations may differ from those in historical recordings.
+The restorer's training exposure and possible artist or album
+overlap limit generalization beyond this catalog.
 
 The fidelity gains in Table~\ref{tab:primary} came with quality
 and degradation-specific costs. On 28 FOCUS/vocal tracks (140
@@ -714,12 +718,12 @@ inform the planned safeguards. Listener preference requires
 human ratings.
 
 \section{Conclusion}
-On four clean-latent pilot tracks, IAD exceeded blending at
-matched PQ at one strength. On 32 tracks with predicted latents,
-full-strength E3 improved fidelity over $S$ and lowered predicted
-quality. Swapping the conditioning track increased clean-target
-error at every positive strength. The full-panel comparisons with
-blend and IAD-$S$ at matched PQ and with practical DFT0 remain open.
+IAD exceeded blending at matched PQ at one strength on four
+clean-latent tracks. On 32 predicted-latent tracks, full-strength
+E3 gained fidelity and lost PQ against $S$. Swapping inputs raised
+clean-target error. Limited PQ overlap with IAD-$S$ leaves the
+benefit specific to $X$ unresolved. Full-panel blend and practical
+DFT0 comparisons remain open.
 
 \clearpage
 \bibliography{references}

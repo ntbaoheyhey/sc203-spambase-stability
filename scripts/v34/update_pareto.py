@@ -368,6 +368,8 @@ def practical_comparisons(path, paired):
         "IAD_S_AT_MATCHED_PQ": "IAD-S, PQ khớp",
         "DFT0_SONIC": "DFT0 thực dụng",
         "S": "S",
+        "M1": "M1",
+        **{a: f"IAD-S, w={w/1000:g}" for a, w in zip(IAD_S, WEIGHTS)},
     }
     metrics = {
         "mel_ssim": "Mel-SSIM",
@@ -385,19 +387,20 @@ def practical_comparisons(path, paired):
         "## Hiệu ghép theo nguồn của E3 dùng đúng X",
         "",
         "Hiệu là E3 trừ hệ so sánh. C3 ghép lại PQ trong mỗi lượt bootstrap cho blend và IAD-S. "
-        "S và DFT0 được so trực tiếp trên các cặp đã chấm. Độ phủ ghi số nguồn và số cặp có kết quả trên số dự kiến của từng quần thể.",
+        "S, M1, DFT0 và IAD-S ở w ghi cụ thể được so trực tiếp trên các cặp đã chấm. Độ phủ ghi số nguồn và số cặp có kết quả trên số dự kiến của từng quần thể.",
         "",
         "| Quần thể | w | Hệ so sánh | Metric | Nguồn · cặp | Hiệu [CI95] | CI95 trên lượt có giao | Lượt thiếu giao / tổng |",
         "|---|---:|---|---|---:|---|---|---:|",
     ]
     for row in rows:
         matched = row["reference"] in ("BLEND_AT_MATCHED_PQ", "IAD_S_AT_MATCHED_PQ")
-        missing = int(row.get("undefined_draws") or 0)
+        missing_cell = row.get("undefined_draws")
+        missing = int(missing_cell) if missing_cell else None
         draws = int(row.get("draws") or 0)
         point = row["mean_delta"]
         ci = "[—]"
         conditional = "—"
-        if row["lo"] and row["hi"] and (not matched or (point and not missing)):
+        if row["lo"] and row["hi"] and (not matched or (point and missing == 0)):
             ci = f"[{float(row['lo']):+.4f}, {float(row['hi']):+.4f}]"
         if (
             matched
@@ -409,7 +412,7 @@ def practical_comparisons(path, paired):
         estimate = "Ngoài miền PQ" if row.get("status") == "OUTSIDE_SUPPORT" else "—"
         if point:
             estimate = f"{float(point):+.4f} {ci}"
-        missing_label = f"{missing} / {draws}" if matched and draws else "—"
+        missing_label = f"{missing} / {draws}" if matched and draws and missing is not None else "—"
         strength = int(row["arm"][-4:]) / 1000
         lines.append(
             f"| {scopes[row['scope']]} | {strength:g} | {references[row['reference']]} | {metrics[row['metric']]} "
@@ -424,6 +427,44 @@ def practical_comparisons(path, paired):
             f"[Hiệu ghép, độ phủ và miền PQ của C3]({report_link(path)})",
         )
     )
+    if any(r["reference"] == "IAD_S_AT_MATCHED_PQ" and r["mean_delta"] for r in rows):
+        lines.extend((
+            "",
+            "Khi tắt adapter, E3 và IAD-S cho cùng PCM ở cùng w=0. "
+            "Một đoạn khác trên đường IAD-S có thể đạt cùng PQ với fidelity cao hơn. "
+            "Phép ghép chọn giá trị cao nhất cho từng metric trong các đoạn có giao.",
+        ))
+    return lines
+
+
+def blend_endpoint_support(path):
+    """Report the observed endpoint counts and any counts C3 obtained on a complete grid."""
+    if not path.is_file():
+        return []
+    scopes = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal"}
+    with path.open(newline="") as src:
+        rows = [r for r in csv.DictReader(src) if r.get("scope") in scopes and r.get("arm") in PRACTICAL]
+    if not rows:
+        return []
+    lines = [
+        "", "## Miền PQ của blend trên cùng panel", "",
+        "Trong mỗi lượt bootstrap theo nguồn, C3 đếm PQ của E3 nằm giữa hai đầu S và X, kể cả bằng đầu mút. "
+        "Đây là số lượt chắc chắn có ít nhất một điểm giao khi nối đủ lưới theo α trên cùng hàng. "
+        "Một đường không đơn điệu còn có thể giao ở nội điểm dù PQ đích nằm ngoài hai đầu.", "",
+        "| Quần thể | w | Nguồn / cặp | Giữa hai đầu / tổng lượt | Dưới cả hai | Trên cả hai | Nguồn / cặp đủ lưới | Chỉ giao ở nội điểm | Không giao toàn lưới |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for row in rows:
+        w = int(row["arm"][-4:]) / 1000
+        lines.append(
+            f"| {scopes[row['scope']]} | {w:g} | {row['n_sources']} / {row['n_pairs']} "
+            f"| {row['endpoint_supported_draws']} / {row['draws']} | {row['below_both']} | {row['above_both']} "
+            f"| {row['n_full_grid_sources']} / {row['n_full_grid_pairs']} "
+            f"| {row.get('interior_only_draws') or '—'} | {row.get('no_crossing_draws') or '—'} |"
+        )
+    lines.extend(("", "Các cột nội điểm và không giao dùng toàn quần thể của hàng. Dấu gạch chỉ số đếm chưa có. "
+                  "Điểm fidelity của blend tại PQ đích còn phụ thuộc vị trí và giá trị của các giao điểm. "
+                  f"[Số đếm ghép theo nguồn của C3]({report_link(path)})"))
     return lines
 
 
@@ -666,6 +707,18 @@ def main():
             f"Trên 32 nguồn, hiệu S − X là {q_s-q_x:+.3f} PQ và {mel_gap:+.3f} Mel-SSIM, "
             "còn phép so IAD với đường blend tại cùng PQ mới có trên bốn nguồn E2."
         )
+    control_match = next((
+        r for r in paired
+        if r.get("scope") == "DEV_FIT32" and r.get("arm") == "IAD_SONIC_w0250"
+        and r["reference"] == "IAD_S_AT_MATCHED_PQ" and r["metric"] == "mel_ssim"
+        and r["n_sources"] == "32" and r["n_pairs"] == "224" and r["mean_delta"]
+    ), None)
+    if n != 32 and control_match and match and control_match.get("supported_draws"):
+        lead = (
+            f"Trên 32 nguồn DEV_FIT32, ở PQ của E3 w=0,25, IAD-S có điểm giao trong "
+            f"{control_match['supported_draws']}/{control_match['draws']} lượt bootstrap, "
+            f"còn tại w=1 phép so với blend đủ lưới trên {match['n_sources']}/{match['target_sources']} nguồn."
+        )
     lines = [
         lead,
         "",
@@ -845,6 +898,7 @@ def main():
             f"Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS]({report_link(focus_file)})",
         ]
     if paired:
+        lines.extend(blend_endpoint_support(args.csv.with_name("e3_pq_support.csv")))
         lines.extend(practical_comparisons(paired_file, paired))
         lines.extend(focus_safeguards(args.csv.parent, paired))
     fad = args.fad_summary
