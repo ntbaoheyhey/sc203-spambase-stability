@@ -19,6 +19,8 @@
 
 - C1-105 và C1-106 đã hoàn tất. P1 có số lượt PQ của E3 nằm giữa hai đầu blend, cùng các phép so trực tiếp với M1 và IAD-S và so với IAD-S tại PQ khớp. C3 tính lại đủ 26/26 ước lượng IAD-S từ đầu ra gốc. Bản thảo báo cả giới hạn do thiếu giao. Báo cáo thầy có PQ và ViSQOL bản phối D3 trên hai nguồn. [K4 IAD-S](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-iads-k4-r1/iad_s_k4.csv) · [Ước lượng D3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-d3-mix-r1/d3_mix_paired.csv)
 
+- C2-113 đã giao phân tích shuffle theo nhãn và cập nhật mô tả hai đối chứng. Bảy cặp trùng nhãn vẫn dịch về nguồn cho ở w=1. CI95 của ΔMSE đến bản sạch đích trong nhóm này còn chứa 0. [Kết quả thăm dò của C2](../../outputs/lanes/c2/v34_shuffle_label_overlap.csv)
+
 ## IN PROGRESS
 
 - Với blend, C3 giao PQ của các nội điểm trên cùng 32 nguồn (28 nguồn trong hợp FOCUS). C1 bổ sung số lượt chỉ giao ở nội điểm, số lượt mất giao và khoảng của hiệu fidelity khi có đủ lưới. Hiện chỉ bốn nguồn có đủ 11 mức. [Số đếm từ hai đầu](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)

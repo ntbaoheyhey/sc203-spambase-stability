@@ -6,12 +6,13 @@ C2 đã huấn luyện, render và giao cả ba hệ E3 đúng X, IAD-S và IAD-
 |---|---|
 | DONE | C1 khóa split theo nguồn và G0 DIFFERENTIATE. E0, E2 oracle và POST có số thăm dò trên bốn nguồn trong các review v33. |
 | DONE | E3 dùng latent dự đoán, 2.000 bước trên 147 TRAIN, checkpoint `6794d3ff`. Bốn nguồn gốc đã verify một lần. C2-103 giao cả 224 cặp × 5 w. [Gói E3](../../../outputs/lanes/c2/requests/v34_e3_iad_devfit32_full.json) |
-| DONE | C2-105 giao IAD-shuffle. C3-v34-024 và K4 đã đo dấu vết nguồn cho và thay đổi MSE trên 32 nguồn. [Gói shuffle](../../../outputs/lanes/c2/requests/v34_shuffle_devfit32_full.json) |
-| DONE | IAD-S đủ 2.000 bước trên 147 TRAIN và 229.856 tham số, checkpoint `3620ef3b`. C2-108 giao 1.120 waveform. C3-v34-041 đã báo hiệu E3 đúng X trừ IAD-S ở cùng w và tại PQ khớp, kèm số lượt thiếu giao. [Gói IAD-S](../../../outputs/lanes/c2/requests/v34_iads_devfit32_full.json) |
+| DONE | C2-105 giao IAD-shuffle. C3-v34-024 và K4 đã đo dấu vết nguồn cho trên 32 nguồn. C2 đã phân tích theo bộ nhãn lỗi. Ở w = 1, cả bảy cặp trùng nhãn đều có MSE tới nguồn cho giảm. [Số cho cả năm w](../../../outputs/lanes/c2/v34_shuffle_label_overlap.csv) [Gói shuffle](../../../outputs/lanes/c2/requests/v34_shuffle_devfit32_full.json) |
+| DONE | IAD-S đủ 2.000 bước trên 147 TRAIN và 229.856 tham số, checkpoint `3620ef3b`. C2-108 giao 1.120 waveform. C3-v34-041/043 đã giao và tính lại hiệu E3 đúng X trừ IAD-S ở cùng w và tại PQ khớp, kèm số lượt thiếu giao. [Gói IAD-S](../../../outputs/lanes/c2/requests/v34_iads_devfit32_full.json) |
 | DONE | C3 đã giao đường E3 PQ/fidelity và bảng từng lỗi. C2-110 và C3-v34-033/035 đã làm rõ mốc FAD khi adapter tắt. Có bảng FAD so S và so chính w = 0. [Các số và CI95](DECISIONS.md) |
 | DONE | Cổng prompt, nhánh vocal và feature matching đã smoke trên hai TRAIN và hai DEV_FIT. Ba cấu hình prompt/vocal có cùng 459.812 tham số. Packager hỗ trợ huấn luyện, resume và render toàn DEV_FIT32 cho từng cấu hình. [Thiết kế và cách đóng gói](IAD_DESIGN.md) |
+| DONE | [Bản Method cho C1](METHOD_DRAFT_v33.md) đã mô tả hai nguồn latent, các mốc S, hai đối chứng quy nguyên nhân, so fidelity tại cùng PQ và các ablation đã chạy smoke. |
 | IN PROGRESS (C3/C4) | PQ của các nội điểm blend và M1 trên toàn DEV_FIT32, DFT0 thực dụng, ViSQOL, FAD đối chứng và endpoint vocal theo ba separator. Phần D3, EXT, MUSHRA và F8 thuộc các lane phụ trách. |
-| NOT STARTED | Huấn luyện đầy đủ vòng thiết kế 2. Khi C3 giao đường blend đủ nguồn, đối chiếu w = 0,25 trước và đọc đủ năm w. Ghi lý do dùng checkpoint hiện tại hoặc chọn cấu hình vòng 2 theo FOCUS và vocal. |
+| NOT STARTED | Huấn luyện đầy đủ vòng thiết kế 2. Khi C3 giao đường blend đủ nguồn, đối chiếu w = 0,25 trước và đọc đủ năm w. Tại w = 0,25, hai đầu blend đã kẹp PQ trong 9.032/10.000 lượt trên 32 nguồn và 7.619 trên FOCUS. Ghi lý do dùng checkpoint hiện tại hoặc chọn cấu hình vòng 2 theo FOCUS và vocal. |
 | NOT STARTED | FREEZE. Khi C1 khóa G1 và đã chọn ứng viên trên DEV_FIT32, giao C1/C3 commit, SHA256 checkpoint và w vận hành. |
 
 Điều kiện để tiếp tục được ghi trong [BLOCKED.md](BLOCKED.md). Bảng run thuộc C2 có một dòng cho mỗi thí nghiệm. [RUNS.csv](../../../outputs/lanes/c2/RUNS.csv)

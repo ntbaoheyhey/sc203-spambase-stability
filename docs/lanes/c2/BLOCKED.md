@@ -1,6 +1,6 @@
 # Điều kiện để C2 chọn cấu hình
 
-Điểm chặn hiện tại là phép so E3 với blend tại cùng Audiobox PQ trên đủ DEV_FIT32. C3 đã giao fidelity, PQ và đối chứng IAD-S trên 32 nguồn. Đường blend đủ cả lưới hiện chỉ có 4 nguồn. DFT0 thực dụng trên cùng 224 cặp thuộc C4. Luật G1 của C1 vẫn ở trạng thái `DRAFT_E0_REQUIRED`.
+Điểm chặn hiện tại là phép so E3 với blend tại cùng Audiobox PQ trên đủ DEV_FIT32. C3 đã giao fidelity, PQ và đối chứng IAD-S trên 32 nguồn. Đường blend đủ cả lưới hiện có 4 nguồn. Ở w = 0,25, hai đầu S và X đã kẹp PQ trong 9.032/10.000 lượt trên 32 nguồn và 7.619 lượt trên FOCUS. Hiệu fidelity trên toàn bộ 32 nguồn còn cần các α ở giữa. DFT0 thực dụng trên cùng 224 cặp thuộc C4. Luật G1 của C1 vẫn ở trạng thái `DRAFT_E0_REQUIRED`. [Miền PQ do C3 đo](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/fd747f7ba9049d84686a4302660e103bd10116ab/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e0-pq-support32-r1/e3_pq_support.csv)
 
 | Đầu vào mới | Hành động của C2 khi có đầu vào |
 |---|---|

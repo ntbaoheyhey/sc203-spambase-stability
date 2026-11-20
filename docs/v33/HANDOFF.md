@@ -39,6 +39,8 @@ Mốc hiện hành sau C3-v34-044. Đọc STATE_C1, NEXT_ACTIONS và inbox để
 
 Bản phối D3 đã có PQ và ViSQOL trên hai nguồn. Cần cận dưới của hiệu vocal-stem Multi-Mel-SNR để ra verdict. Phép so blend đủ 32 nguồn, DFT0 thực dụng và power toàn luật G1 vẫn mở. C3 đã giao số lượt nằm giữa hai đầu blend và hiệp phương sai E3 trừ S trên FOCUS. [Điều kiện cụ thể](../v34/BLOCKED.md)
 
+Bản thảo có 6 trang nội dung và 1 trang tài liệu/đạo đức tại cca1f724f4. C2-113 (bca25f976b) bổ sung nhóm shuffle trùng nhãn trên bảy nguồn vào báo cáo nội bộ. Việc chọn vòng hai còn phụ thuộc phép so với blend đủ nguồn. [Ước lượng theo nhóm nhãn](../../outputs/lanes/c2/v34_shuffle_label_overlap.csv)
+
 ### Các mốc v34 trước đó
 
 Đọc docs/v34/WAKE_READS.md. Bản hiện hành của FOCUS khóa tại 0096927e26, P1 đã có oracle n=4 so với blend ở PQ khớp và bảng fidelity n=32. C1-084 giải phóng bảng IAD theo loại. G1 đã sửa quần thể, comparator và quy nguyên nhân; chưa đủ E0 để khóa n/NI. C4-117 và C3-v34-004 đã tích hợp, không lặp các receipt v33. C1-086 dành cho lần tính lại của C3 trước khi đưa số vào paper. Xem NEXT_ACTIONS cho việc còn làm và nguồn số.
