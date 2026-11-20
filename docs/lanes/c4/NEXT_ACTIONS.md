@@ -1,7 +1,6 @@
 # C4 next actions
-1. Follow the sole watcher20198/caffeinate and current .qa/c4/dispatcher.json. All earlier TRAIN receipts are verified or retain original failures. New guardr5 passed12 remote tests. Public archive intake is PREPARED; verify exact remote version and metadata when terminal, without audio downloads.
-2. Complete explicit public-validation E3 reproduction planning. The inventory authority permits no waveform decoding, model or metric calls. Review PUBLIC_BSR_PROTOCOL.md and draft worker/SI-SNR sources; bind a verified full250 DT0 cohort and separate tested admission before execution. No relabeling as TRAIN, score tuning or C2-dependent work.
-3. Send next partial MERGE_READY for immutable pin4a3f911edf73caa19cfdd9452c07941b85c12576 using next_partial_merge_prefix receipt, at next nonblocking batch no earlier than05:14:01UTC. This scope is FAD saved-vector points, source records, feasibility and tested inventory authority, not full harness or validation scoring.
-4. Track C3 PQ/ViSQOL at immutable scalar07ee6d87/8c0027 pin. C3 raw Mel/KL is independently verified; new FAD/pseudo-vocal/aligned checks remain separate.
-5. Keep two unreadable-capacity accounts parked. Before every save require exact-ref reconciliation, committed inputs, full owner capacity, fresh quota/lease and no STOP. Unknown save acceptance never retries automatically.
-6. N remains binding: no V/T, C2 dev/confirm, full FREEZE, test60/C2 quality result reads or official test. Continue receipt-linked E1-E3 work only.
+1. Verify/collect exact public-intake privatev1 through the sole watcher. Do not duplicate its save; return only small JSON metadata.
+2. Run committed synthetic SI-SNR controls on Kaggle, preserving failures. Review the public-BSR worker, bind all250 DT0 cohort hashes and a separate prospective tested baseline authority before any public inference.
+3. Send C4-013 nonblocking MERGE_READY for6718d1a841 with the corrected255-path receipt against C1remote66fc8fcf. Earliest merge05:14:01UTC; scope is partial fixed-TRAIN infrastructure plus inventory authority, no full harness/public inference.
+4. Track C3 PQ/ViSQOL at scalar07ee6d87/8c0027 pin; retain independent raw Mel/KL and separate FAD limitations.
+5. Keep N/no V/T/C2 dev-confirm/FREEZE/test60/official boundaries; preserve every attempt and exact outputs. Continue independent E1-E3 receipts and reporting.
