@@ -36,11 +36,19 @@ class CollectorAccountIsolation(unittest.TestCase):
             self.assertTrue(dispatch.cycle(collect_only=True))
         self.assertEqual(command.call_args_list, [unittest.mock.call('scripts/lanes/c3/job_c3.py', 'status', str(p.parent)) for p in self.paths])
 
-    def test_failed_poll_does_not_infer_state_or_continue(self):
+    def test_collect_only_failed_poll_preserves_state_and_continues_other_owner(self):
+        before = [p.read_bytes() for p in self.paths]
+        with patch.object(dispatch, 'guard'), patch.object(dispatch, 'command', side_effect=[RuntimeError('read failed'), None]) as command:
+            self.assertTrue(dispatch.cycle(collect_only=True))
+        self.assertEqual(command.call_count, 2)
+        self.assertTrue(all(call.args[1] == 'status' for call in command.call_args_list))
+        self.assertEqual(before, [p.read_bytes() for p in self.paths])
+
+    def test_admitting_dispatcher_still_fails_closed_on_unknown_session(self):
         before = [p.read_bytes() for p in self.paths]
         with patch.object(dispatch, 'guard'), patch.object(dispatch, 'command', side_effect=RuntimeError('read failed')) as command:
             with self.assertRaisesRegex(RuntimeError, 'read failed'):
-                dispatch.cycle(collect_only=True)
+                dispatch.cycle(collect_only=False)
         self.assertEqual(command.call_count, 1)
         self.assertEqual(before, [p.read_bytes() for p in self.paths])
 

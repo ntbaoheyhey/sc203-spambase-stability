@@ -27,11 +27,13 @@ def check():
 
 def command(*args):
     # A stalled read-only collector must not hold all admission indefinitely.
-    timeout = 900 if args[:2] == ('scripts/lanes/c3/job_c3.py', 'collect') else None
+    action = args[1] if args[:1] == ('scripts/lanes/c3/job_c3.py',) else None
+    timeout = {'collect': 900, 'status': 120}.get(action)
     try:
         result = subprocess.run([sys.executable,*args],capture_output=True,text=True,timeout=timeout)
     except subprocess.TimeoutExpired:
-        raise RuntimeError('Metadata collection exceeded 900s; no resubmission; inspect partial files') from None
+        raise RuntimeError('Metadata ' + str(action) + ' exceeded ' + str(timeout) +
+                           's; no resubmission; inspect manifest and partial files') from None
     if result.returncode:
         # Preserve useful diagnostics without logging API URLs, tokens or bodies.
         types=re.findall(r'^([A-Za-z_][A-Za-z0-9_.]*(?:Error|Exception)):',result.stderr,re.M)
@@ -64,6 +66,7 @@ def cycle(held_accounts=(), collect_only=False):
     check()
     held_accounts=set(held_accounts)
     root=Path('outputs/lanes/c3/jobs'); counts=Counter(); gpu_counts=Counter(); targets=[]
+    deferred_reads = []
     for path in sorted(root.glob('*/manifest.json')):
         row=read_json(path)
         gpu=read_json(path.with_name('kernel-metadata.json'))['enable_gpu']
@@ -74,20 +77,34 @@ def cycle(held_accounts=(), collect_only=False):
             # Kaggle authentication owns process-global environment/singletons.
             # Each owner poll gets a fresh process; never switch account state in
             # this long-lived collector or infer a remote state after a failed read.
-            command('scripts/lanes/c3/job_c3.py','status',str(path.parent))
+            try:
+                command('scripts/lanes/c3/job_c3.py','status',str(path.parent))
+            except RuntimeError:
+                if not collect_only:
+                    raise
+                # An unreadable session remains unknown. Preserve its manifest,
+                # continue other independent reads, and retry in the next cycle.
+                deferred_reads.append(dict(job=path.parent.name, action='status'))
+                continue
             row=read_json(path)
         if row['status'] in ACTIVE:
             (gpu_counts if gpu else counts)[row['account']]+=1
         if candidate(path):
             targets.append(path)
             if row['status'] in TERMINAL and not row.get('end_utc'):
-                command('scripts/lanes/c3/job_c3.py','collect',str(path.parent))
+                try:
+                    command('scripts/lanes/c3/job_c3.py','collect',str(path.parent))
+                except RuntimeError:
+                    if not collect_only:
+                        raise
+                    deferred_reads.append(dict(job=path.parent.name, action='collect'))
+                    continue
                 row=read_json(path)
                 command('scripts/lanes/c3/registry_c3.py',str(path))
                 print(json.dumps(dict(event='CPU_COLLECTED',job=path.parent.name,status=row['status'])),flush=True)
     if collect_only:
         print(json.dumps(dict(event='CPU_RECONCILED_NO_SUBMISSIONS',
-            utc=datetime.now(timezone.utc).isoformat(),jobs=len(targets))),flush=True)
+            utc=datetime.now(timezone.utc).isoformat(),jobs=len(targets), deferred_reads=deferred_reads)),flush=True)
         return True
     for path in sorted(targets,key=rank):
         row=read_json(path)
