@@ -1,11 +1,10 @@
 # C3-v33 next actions
 
-1. Sessions94581 and65955 resolved: diagnostic COMPLETE/verified; p002–006 accepted privatev1. Pipeline75763 now owns p007/p008/EXT-r3 admission; reconcile before repeat. Sole collector65266/caffeinate65267.
-2. POST/EXT published c1735e80fc with C3-081; raw diagnostics3bcc7bad published ec4c2a5dc5/C3-082. C1-077 accepts corrected MUSHRA metadata; no P3 release.
-3. Collect E2 full/vocal hardware and partials without save; C2 already counts4GPUh reservation. Prepare verification and rendering for FAD functional result.
-4. All14 fast/full requests intaken, p007/008 private readbacks verified on cementtttt/vanthinhh. Collect/verify all7fast shards; C1-078/C4-107 authorize equal-source summary10000draw/seed20261120 with all19types/5groups/vocal and original bindings. New28source cohort separate from originalE2four; no alpha/Pareto/GPU expansion.
-5. EXT-r3 source/package committed with11 transport tests, strong validator/Content-Range/full MD5. Follow admission75763; retain58-record original provenance. Keep12RIR unavailable.
-6. Commit/package/run FAD cached-embedding CPU worker: full functional/source bootstrap and reference-weight/size/anchor-repeat sensitivity. Numerical controls run only on Kaggle. Joint-GO/matched-PQ/null calibration remain open.
-7. TRAIN-r3 retains148 original records and staged52; PREPARED until fresh inventory/quota covers deadline. E3 frozen147.
-8. C3-077 target321b22762c merged at a85f45b395 per C1-070. Prepare cumulative new exact scope against current origin/research-v5-panel; do not resend old scope.
-9. Leasev4 applies; check STOP/disk/inbox before GPU/results, preserve historical dirty evidence/raw mount-audit JSON, exclude operation locks, keep current-chat15min heartbeat and push promptly.
+1. Resolve session75763 first: p007 accepted; p008 still in preflight and same chain owns EXT-r3. Reconcile exact refs before any repeat. Sole collector65266/caffeinate65267 stays collect-only.
+2. FAD functional package/verifier/renderer committed at ec81bc94de. After chain resolves, fresh inventory/input checks and CPU admission, then verify/render. Primary retains seven variants and repeated source draws; deduplicated clean/source mean are separately labelled sensitivities, not estimator replacements.
+3. p002/p003 fast scores VERIFIED336rows each. Collect/verify p004–008. Commit all seven exact results/proofs, then prepare cohort28 summary only. Metadata join/partition/verifier/renderer completed with eight controls; source aggregation block unchanged.
+4. Keep cohort28/196 separate from original E2four. C1-078/C4-107 authorize equal-source bootstrap10000/seed20261120 and all19types/5groups/vocal; no alpha/Pareto/full GPU expansion.
+5. Collect E2 full-vocal and BLEND full-s1/hardware without save. Reservation already accounted by C2; no extra charge.
+6. C3-083 MERGE_READY fixed target e807c64bdd68f6425c11372b987648d63a21648a, exact215paths. Delivery ec81bc94 is not substitute target. Handle ACK without resending C3-077.
+7. EXT-r3 transport preserves58 records; actual GET range handling still needs remote evidence. Keep12RIR unused. TRAIN-r3 remains PREPARED148+52 until fresh GPU quota covers committed deadline; E3 frozen147.
+8. Corrected MUSHRA draft accepted; retain P3/power/consent/audio/browser/export limits. Read current STOP/lease/disk/inbox and maintain current-chat heartbeat; preserve historical dirty evidence, exclude operation locks, push promptly.

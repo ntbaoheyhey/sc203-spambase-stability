@@ -149,3 +149,7 @@ Commit hook rejected mount-audit raw JSON because it contains runtime absolute m
 
 ## 2026-11-20T14:01:18.166739+00:00: read throttling and collector recovery
 Kaggle live status returned HTTP429/Retry-After10. Prior collector82817 exited after read-only failure; it was already absent before replacement. Three infrastructure tests verify separate owner processes, no inferred state after an unreadable job, continued independent collect-only reads, and fail-closed admission. New collector65266/caffeinate65267 uses pushed75b972039aef167e921b1d7bb7c67442c2789db8; no remote cancellation/save in recovery. E2 admission C3-079 was delivered at e96b0b6a0f. Existing session91939 still owns the POST admission; never repeat save.
+
+## 2026-11-20T14:41:32.931428+00:00: continuation, cohort bindings and FAD layout
+
+Prompt bytes and current-chat heartbeat reverified. Historical handoff boundary is context, current continuation remains active. Preserve ongoing admission75763; p008 still preflight and no repeat save. p002/p003 scores are verified against committed sources and exact request/result/audio bindings. Seven-shard adapter retains original row objects/requests, rejects overlapping sources and writes bounded metadata partitions; eight metadata controls PASS and the statistical aggregation block is byte-identical. C2-093 FAD note read at4b4c32a959: primary is28clean/28candidate with whole-source repeated draws; no deduplication or source averaging in primary. Separately named sensitivities explicitly change covariance/estimand.

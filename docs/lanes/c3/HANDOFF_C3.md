@@ -1,8 +1,8 @@
 # Current handoff: C3-v33 P0
 
-Active at 2026-11-20T14:29:38.321673+00:00; Antigravity unavailable. Prompt and current-chat heartbeat checked, same ID ACTIVE15min; no new delivery observed. STATE/NEXT_ACTIONS govern. Exact pushed HEAD before this checkpoint 3ee41977fc60b7264a7e92bf95da55cc3572bffa.
+Active at 2026-11-20T14:41:32.931428+00:00. User explicitly continued; archived handoff-only instruction is not a stop. Prompt bytes and ACTIVE15-minute current-chat heartbeat reverified; no new reminder delivery observed. Latest pushed ec81bc94de6b3373e9a8eb4d385bc10258ec64a1. C3-083 fixed MERGE_READY target e807c64bdd/215paths, no ACK yet.
 
-Inherited sessions94581/65955 resolved. POST and EXT-r2 delivered C3-081, diagnostics and final intake C3-082. Five fast CPU jobs accepted privatev1. Pipeline75763 owns p007/p008/EXT-r3 admissions; do not repeat saves. Collector65266/caffeinate65267 sole. FAD source worker AST-checked, numerical controls/analysis must run on Kaggle after commit/package. C1-077 accepted corrected MUSHRA draft; C1-078 authorizes seven-shard source bootstrap after complete verified scores. C3-077 merged at a85f45b395; next cumulative MERGE_READY pending.
+Session75763 still owns p008 preflight and EXT-r3; never repeat saves. Collector65266/caffeinate65267 alive. p002/p003 verified336rows each. Cohort source adapter/verifier/renderer has eight passing metadata tests; statistical block byte-identical to prior pinned source. New package requires all seven verified results. FAD package committed but not admitted; C2-093 note read and primary seven-variant/repeated-source layout confirmed by code inspection. No numerical work on Mac.
 
 Archival history below is not an active stop or task instruction.
 
