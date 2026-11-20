@@ -39,7 +39,9 @@ def main():
     pin = json.loads(Path('src/lanes/c3/eval/separator_pins.json').read_text())
     for name, digest in spec['vocal_pin']['source_files_sha256'].items():
         assert hashlib.sha256(Path('src/lanes/c3/eval', name).read_bytes()).hexdigest() == digest
-    kernels = sorted(set(spec.pop('kernel_sources') + pin['kernel_sources']))
+    metric_only = {'vanthinhh/sc203-c3-v33-metric-assets-r1',
+                   'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'}
+    kernels = sorted(set(spec.pop('kernel_sources') + pin['kernel_sources']) - metric_only)
     spec.pop('dataset_sources', None)
     package(args.name, args.account, files, spec,
             [str(request), str(rows), str(lock), str(vocal_path), 'scripts/lanes/c3/prepare_vocal_v33.py',
