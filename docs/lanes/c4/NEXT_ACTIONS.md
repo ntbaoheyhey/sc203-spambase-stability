@@ -10,3 +10,5 @@
 8. C1-075 đã merge C4-104 cf56296292/exact150paths tại4224267178. Clean CLAP/collector tại49e146910c và POST summary tại899689f5f7 đã giao C4-106/108; C4-109 đã gửi MERGE_READY pin4768cd92f8/exact28paths/base19b0beab24, gồm diagnostic vừa verified. C4-110 giao diagnostic C2/C3. Pin merge này không tự thay theo work tiếp. Chỉ C1 merge; push sau mỗi kết quả. FREEZE trước DEV_GATE, CONFIRM một lần, OFFICIAL cần F8; không test60 selection hoặc nghe audio.
 
 9. Script intake_v33_completed_scores.py đã thêm delivery blend-fast-2..8 và blend-full-s1; chỉ AST trước outcome. C3 dùng tên request c4_v33_blend_m1_pNNN_fast.json, C4 gốc không có prefix c4_. Chỉ thực thi với immutable C3 COMPLETE và private/source/result readback; giữ original request hash, không gộp cohort E2.
+
+10. FAD reference intake đã chuẩn bị tại scripts/lanes/c4/intake_v33_reference_fad.py, chỉ AST/metadata sources trước outcome; nhận --pin và --result-sha256 immutable COMPLETE. Giữ paired_variants primary, hai sensitivity riêng, n4 và84 bindings; không tải NPZ/embedding hoặc tính statistics tại Mac. C4-111 đã giao D3 bounded main/vocal request tại2704a6f115; không thay pin merge109.
