@@ -1,0 +1,54 @@
+{
+  "job": "c3-v33-mount-audit-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-mount-audit-r1",
+  "status": "PREPARED",
+  "campaign": "v33",
+  "task": "D.3",
+  "created_utc": "2026-11-20T11:39:52.935923+00:00",
+  "timeout_s": 43200,
+  "private_verified": false,
+  "script_sha256": "b85e2956c69f539a422c020d11212294f053e62d312e46f015586fb7da70e2f9",
+  "clean_room_commit": "1750f59ba18819b61a1eb6646250d36a8a5d5d8a",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-reference28-full-r2/kernel-metadata.json",
+      "sha256": "3c72636fabf958b5f1e82ce4ba1671f61adb20b2d492fb38f86127db39c59510"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/metric_assets_v33_verified.json",
+      "sha256": "671d7d0fa0e7a79bc6004789335646194adbd5ebc495293ffe68dec157d82968"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_mount_audit_v33.py",
+      "sha256": "4e3665c0750d90f68bedcf6a9278c464480041b6bfb88568e01be04ea82c9397"
+    },
+    {
+      "ref": "src/lanes/c3/inspect_metric_mounts_v33.py",
+      "sha256": "71a5e4e5375e63890ad51854b6c8294123bb5c4f04e9220c12ea4e9d4fad754a"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_mount_audit_v33.py": "4e3665c0750d90f68bedcf6a9278c464480041b6bfb88568e01be04ea82c9397",
+    "src/lanes/c3/inspect_metric_mounts_v33.py": "71a5e4e5375e63890ad51854b6c8294123bb5c4f04e9220c12ea4e9d4fad754a"
+  },
+  "collect_roots": [
+    "c3-v33-mount-audit",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-mount-audit/result.json",
+  "collect_paths": [
+    "c3-v33-mount-audit/result.json",
+    "c3-v33-mount-audit/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json"
+  ]
+}
