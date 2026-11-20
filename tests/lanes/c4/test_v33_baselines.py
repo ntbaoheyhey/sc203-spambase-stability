@@ -1,0 +1,172 @@
+"""Scientific controls: mix endpoints, residual semantics, fixed M1 and fair budgets."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+import numpy as np
+from src.lanes.c4.baselines.v33_contract import BUDGET_FIELDS, SM5_COMMIT, validate_budget, validate_fit
+from src.lanes.c4.baselines.v33_transforms import blend, compose_d3, m1, residual
+
+
+def input_manifest():
+    pins = {arm: dict(path=f"synthetic/{arm}.wav", sha256="a"*64, frames=88200,
+                     sample_rate=44100, channels=2) for arm in ("X", "S", "V")}
+    return dict(schema="sc203-c4-fit-input-v1", study="v33", data_owner="C3", split="DEV_FIT",
+                official_split="train", c3_contract_sha256="b"*64, cohort_sha256="c"*64,
+                c3_commit="d"*40, harness_commit="e"*40, sm5_commit=SM5_COMMIT,
+                waveform=dict(sample_rate=44100, channels=2, frames=88200, export="FLOAT", confirmed_by="C3"),
+                rows=[dict(pair_id="synthetic_01", source_id="synthetic", degradations=["volume"],
+                           prompt="synthetic-control-only", seed=0, inputs=pins)])
+
+
+def budget():
+    recipe = {key: "fixed" for key in BUDGET_FIELDS}
+    recipe.update(iad_commit="a"*40, latent_kind="E3_REALISTIC", latent_manifest_sha256="b"*64,
+                  pool_train_manifest_sha256="c"*64, sample_order_sha256="d"*64,
+                  initial_decoder_sha256="e"*64, optimizer_steps=100, learning_rate=0.0001,
+                  batch_size=2, gradient_accumulation=4, no_x=False,
+                  trainable_parameters={"decoder_adapter": 100})
+    return recipe
+
+
+class WaveformControls(unittest.TestCase):
+    def setUp(self):
+        t = np.arange(1024, dtype=np.float32) / 44100
+        self.x = np.stack([0.7*np.sin(440*2*np.pi*t), 0.2*np.cos(660*2*np.pi*t)], axis=1)
+        self.s = self.x[::-1].copy()
+
+    def test_endpoints_are_exact_and_do_not_alias(self):
+        for alpha, expected in ((0, self.s), (10, self.x)):
+            value = blend(self.x, self.s, alpha)
+            np.testing.assert_array_equal(value, expected)
+            self.assertFalse(np.shares_memory(value, expected))
+
+    def test_blend_matches_error_cross_term(self):
+        # Opposed errors cancel at alpha=.5; quality cannot be interpolated from endpoints.
+        c = np.zeros_like(self.x)
+        s = -self.x
+        value = blend(self.x, s, 5)
+        np.testing.assert_array_equal(value, c)
+        for a in range(11):
+            alpha = a/10
+            observed = np.mean(blend(self.x, s, a).astype(np.float64)**2)
+            expected = (2*alpha-1)**2*np.mean(self.x.astype(np.float64)**2)
+            self.assertAlmostEqual(observed, expected, places=7)
+
+    def test_no_silent_peak_normalization(self):
+        x = self.x*4
+        np.testing.assert_allclose(blend(x, x, 4), x, rtol=1e-7, atol=1e-7)
+        self.assertGreater(np.abs(blend(x, x, 4)).max(), 1)
+
+    def test_shape_and_nonfinite_are_rejected(self):
+        for bad in (self.x[:-1], self.x[:, :1], np.full_like(self.x, np.nan)):
+            with self.assertRaises(ValueError):
+                blend(bad, self.s, 5)
+
+    def test_only_fixed_alpha_grid(self):
+        for alpha in (-1, 11, 0.5, True):
+            with self.assertRaises(ValueError):
+                blend(self.x, self.s, alpha)
+
+    def test_d3_replaces_vocal_of_s(self):
+        vx = self.x*0.2
+        vs = self.s*0.7
+        rv, ra = self.x*0.3, self.s*0.8
+        values = compose_d3(self.s, vs, rv, ra)
+        np.testing.assert_allclose(values["SEP_SM"], rv+ra, atol=1e-7)
+        np.testing.assert_allclose(values["SEP_SM_V"], self.s-vs+rv, atol=1e-7)
+        self.assertGreater(np.max(np.abs(values["SEP_SM_V"]-(self.s-vx+rv))), 0.01)
+
+    def test_separator_residual_conserves_input(self):
+        vocal = self.x*1.3
+        np.testing.assert_allclose(vocal+residual(self.x, vocal), self.x, atol=1e-7)
+
+    def test_float_export_preserves_superunit_peaks(self):
+        import soundfile as sf
+        value = self.x*4
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder)/"float.wav"
+            sf.write(target, value, 44100, subtype="FLOAT")
+            reloaded, sr = sf.read(target, dtype="float32", always_2d=True)
+        self.assertEqual(sr, 44100)
+        np.testing.assert_array_equal(reloaded, value)
+
+
+class M1Controls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import torch
+        torch.set_num_threads(2)
+
+    def test_pinned_legacy_bytes(self):
+        pin = json.loads(Path("src/lanes/c4/baselines/m1_v33_pin.json").read_text())
+        self.assertEqual(hashlib.sha256(Path(pin["copied_path"]).read_bytes()).hexdigest(), pin["sha256"])
+
+    def test_noninvertible_route_returns_s(self):
+        value = np.zeros((88200, 2), dtype=np.float32)
+        s = np.full_like(value, 0.1)
+        result, record = m1(value, value, s, ["big"])
+        np.testing.assert_array_equal(result, s)
+        self.assertFalse(record["fitted"])
+
+    def test_fixed_gain_fit_uses_v_s_and_applies_to_x(self):
+        t = np.arange(88200, dtype=np.float32)/44100
+        v = np.stack([0.1*np.sin(2*np.pi*440*t), 0.1*np.cos(2*np.pi*660*t)], axis=1)
+        x, s = v*3, v*2
+        output, record = m1(x, v, s, ["volume"])
+        self.assertEqual(record["steps"], 40)
+        self.assertLess(record["final_loss"], record["initial_loss"])
+        self.assertFalse(record["clean_accessed"])
+        np.testing.assert_allclose(output, x*np.exp(record["parameters"]["gain"]), atol=2e-7, rtol=2e-6)
+
+
+class ContractControls(unittest.TestCase):
+    def test_only_dev_fit_from_train(self):
+        validate_fit(input_manifest())
+        for split in ("DEV_GATE", "CONFIRM", "OFFICIAL", "EXT", "test60"):
+            record = input_manifest(); record["split"] = split
+            with self.assertRaises(ValueError):
+                validate_fit(record)
+
+    def test_duplicate_short_or_changed_sample_is_rejected(self):
+        record = input_manifest(); record["rows"].append(copy.deepcopy(record["rows"][0]))
+        with self.assertRaises(ValueError):
+            validate_fit(record)
+        record = input_manifest(); record["rows"][0]["inputs"]["V"]["frames"] -= 1
+        with self.assertRaises(ValueError):
+            validate_fit(record)
+        record = input_manifest(); record["sm5_commit"] = "f"*40
+        with self.assertRaises(ValueError):
+            validate_fit(record)
+
+    def test_missing_c3_export_contract_is_rejected(self):
+        record = input_manifest(); record["waveform"].pop("confirmed_by")
+        with self.assertRaises(ValueError):
+            validate_fit(record)
+
+    def test_matching_budget_and_trainable_asymmetry_are_reported(self):
+        iad = budget(); dft0 = copy.deepcopy(iad); dft0["no_x"] = True
+        result = validate_budget(iad, dft0)
+        self.assertTrue(result["trainable_parameters_equal"])
+        dft0["trainable_parameters"] = {"decoder": 200}
+        self.assertFalse(validate_budget(iad, dft0)["trainable_parameters_equal"])
+
+    def test_budget_mismatch_cannot_hide_behind_same_steps(self):
+        iad = budget()
+        for key, value in (("learning_rate", 0.1), ("pool_train_manifest_sha256", "f"*64),
+                           ("latent_kind", "E2_ORACLE"), ("losses", {"changed": 1}),
+                           ("gradient_accumulation", 8), ("checkpoint_policy", "best_on_gate")):
+            dft0 = copy.deepcopy(iad); dft0.update(no_x=True); dft0[key] = value
+            with self.assertRaises(ValueError):
+                validate_budget(iad, dft0)
+
+    def test_no_x_flag_required(self):
+        iad = budget()
+        with self.assertRaises(ValueError):
+            validate_budget(iad, copy.deepcopy(iad))
+
+
+if __name__ == "__main__":
+    unittest.main()

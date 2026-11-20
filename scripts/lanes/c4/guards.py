@@ -146,8 +146,8 @@ def pre_submit(root, folder, manifest):
         require(sha(root/path) == pin['sha256'], 'Source pin changed: '+str(path))
         committed = subprocess.check_output(['git', 'show', 'HEAD:'+path.as_posix()], cwd=root)
         require(committed == (root/path).read_bytes(), 'Uncommitted source pin: '+str(path))
-    reading = [root/'docs/lanes/c4'/n for n in ['REQUEST_C4_v32.md', 'WAKE_READS.md',
-               'STATE_C4.md', 'BASELINE_PLAN.md', 'EVAL_CONTRACT.md']]
+    reading = [root/'docs/lanes/c4'/n for n in ['REQUEST_C4_v33.md', 'WAKE_READS.md',
+               'STATE_C4.md', 'BASELINE_PLAN_v33.md', 'EVAL_CONTRACT.md']]
     reading.append(LANES/'INBOX_C4.md')
     manifest['c4_pre_submit_readback'] = [
         dict(name=p.name, sha256=sha(p)) for p in reading]
