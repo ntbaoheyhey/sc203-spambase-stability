@@ -1,0 +1,80 @@
+{
+  "job": "c3-v33-fad-functional-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-fad-functional-r1",
+  "status": "PREPARED",
+  "campaign": "v33",
+  "task": "D.4",
+  "created_utc": "2026-11-20T14:30:36.922716+00:00",
+  "timeout_s": 43200,
+  "private_verified": false,
+  "script_sha256": "1ea6135e6c7b08d1da8c2066559868baab33064b72255f56d51184b6d0d30aba",
+  "clean_room_commit": "e807c64bdd68f6425c11372b987648d63a21648a",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/FAD_FUNCTIONAL_PLAN_v33.md",
+      "sha256": "20f2042ea44977a7919205ed3e2cb960bc7505211e63692aff34d9a6d190bc03"
+    },
+    {
+      "ref": "docs/lanes/c3/learn/D4_FAD_functional.md",
+      "sha256": "3dbab8fe00566a2b470eb4a583bd170c009fefd49cd9605e15fbccc15a3ac936"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-clean-clap-r1/collected/c3-v33-clean-clap/result.json",
+      "sha256": "9c3e024fccb3f44c5c8195c7b343de4e768a8ad5c05700518c84e48e2f1a2712"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-reference28-full-r3/collected/c3-v33-devfit-scores/result.json",
+      "sha256": "eb5a058571c903109227de027f3d902540fe09bb4478292dabfe4908881ca628"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/c3-v33-clean-clap-r1_verified.json",
+      "sha256": "446e0c3abbb8c3ab216ff06a490e8c0c88dab0d9b5ee94a5f92c7094c555db22"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/c3-v33-reference28-full-r3_verified.json",
+      "sha256": "cd08a6b7b1da327a6c44447f3d3d7fde11b984e964c7ba1b97ea62e2b6e051ff"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_fad_functional_v33.py",
+      "sha256": "c915508cfc4328224b1d9cd2d1e4f24e3fa1393df658e1486063904d4b6f90ed"
+    },
+    {
+      "ref": "src/lanes/c3/fad_cutoff_diagnostic.py",
+      "sha256": "680f37783021e74f23cc4b037da417c0a227946a265f3278b96fa5526e908f32"
+    },
+    {
+      "ref": "src/lanes/c3/fad_functional_v33.py",
+      "sha256": "1ec12c7bd2cf349ce54004f426e12a6b47b3a00708f892009b78a7af4f8f1350"
+    },
+    {
+      "ref": "src/lanes/c3/independent_fad.py",
+      "sha256": "73545ff4eaf30f1d69cdb398e72ccf86b558d2f6adc99139b93bbd03819c7d00"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_fad_functional_v33.py": "c915508cfc4328224b1d9cd2d1e4f24e3fa1393df658e1486063904d4b6f90ed",
+    "src/lanes/c3/fad_cutoff_diagnostic.py": "680f37783021e74f23cc4b037da417c0a227946a265f3278b96fa5526e908f32",
+    "src/lanes/c3/fad_functional_v33.py": "1ec12c7bd2cf349ce54004f426e12a6b47b3a00708f892009b78a7af4f8f1350",
+    "src/lanes/c3/independent_fad.py": "73545ff4eaf30f1d69cdb398e72ccf86b558d2f6adc99139b93bbd03819c7d00"
+  },
+  "collect_roots": [
+    "c3-v33-fad-functional",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-fad-functional/result.json",
+  "collect_paths": [
+    "c3-v33-fad-functional/result.json",
+    "c3-v33-fad-functional/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json"
+  ]
+}
