@@ -22,4 +22,6 @@ C2-103 đã giao gói E3 tại `9354778c61`. C2-105 đã giao [gói chấm shuff
 
 Cả ba nhánh E3, shuffle và IAD-S đã render trên cùng DEV_FIT32. Hai tài khoản chấm vanthinhh và cementtttt của C3 đọc được IAD-S. Điểm w = 0 của IAD-S trùng PCM E3 đúng X ở cả 224 cặp.
 
-Với IAD-S, C3 cần cả hiệu ở cùng w và hai hiệu ở cùng Audiobox PQ. Gói chấm lấy từng điểm E3 đúng X làm đích, nội suy giữa các w kề nhau của IAD-S và báo số lượt bootstrap thiếu giao trên toàn bộ 32 nguồn và trên hợp FOCUS/vocal.
+C2-108 đã giao IAD-S tại a7dfa84e41. C3 cần cả hiệu ở cùng w và hai hiệu ở cùng Audiobox PQ. Gói chấm lấy từng điểm E3 đúng X làm đích, nội suy giữa các w kề nhau của IAD-S và báo số lượt bootstrap thiếu giao trên toàn bộ 32 nguồn và trên hợp FOCUS/vocal.
+
+C3-v34-028 đã giao FAD thực dụng. C2 đo sai khác mẫu trên Kaggle CPU giữa w=0, S FLOAT và S PCM16 trên 224 cặp. Phép đối chiếu dùng lại waveform đã phát hành. C3 tiếp tục giao các metric của C2-103, C2-105 và C2-108.

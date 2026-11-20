@@ -68,6 +68,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
         purpose = 'Render ' + spec.get('conditioning',{}).get('x_source','x') + ' at five strengths'
     elif entry == 'main_sonic':
         planned_sources, purpose = spec['recipe']['require_sources'], 'Train matched IAD-S'
+    elif entry == 'main_w0_reference':
+        planned_sources, purpose = 32, 'Compare off-path PCM with the FLOAT and PCM16 references'
     else:
         planned_sources = 4
         purpose = 'TRAIN and DEV_FIT mechanics: ' + spec.get('smoke_kind','prompt_vocal')
@@ -89,6 +91,30 @@ def pinned_control_code(files, commit):
             files[name[len(prefix):]] = subprocess.check_output(['git','show',commit+':'+name], cwd=ROOT).decode()
     test = 'tests/lanes/c2/test_iad_attribution.py'
     files[Path(test).name] = subprocess.check_output(['git','show',commit+':'+test], cwd=ROOT).decode()
+
+
+def w0_reference(args):
+    request = read_json(OUT/'requests/v34_iads_devfit32_full.json')
+    if request['split'] != 'DEV_FIT' or request['n_pairs'] != 224:
+        raise ValueError('The completed IAD-S release is required')
+    off = 'IAD_S_SONIC_w0000'
+    items = []
+    for row in request['items']:
+        pin = row['arms'][off]
+        if pin['pcm_float32_sha256'] != row['paired_correct_x'][off]['pcm_float32_sha256']:
+            raise ValueError('Expected an identical off output across both systems')
+        single = (len(row['types']) == 1 and row['types'][0] in {'dark','xband','comp','volume'}
+                  and not row['hidden_clipping'][0])
+        items.append(dict(row_id=row['row_id'], source_id=row['source_id'], off_path=pin['path'],
+                          s_float_sha256=row['conditioning']['sha256'], focus=single or row['vocal_label']=='vocal'))
+    render = [r for r in request['kernel_sources'] if r != WAVES]
+    _, original = read_spec((BASE_RENDER/'run.py').read_text())
+    mounts = [*render, original['latent']['kernel_ref'], LATENTS]
+    spec = dict(items=items, checkpoint_sha256=request['renderer_provenance']['checkpoint_sha256'],
+                code_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())
+    result = 'w0-reference/result.json'
+    package_job(args, spec, {}, ['w0_reference_worker.py'], 'main_w0_reference', mounts, 'DEV_FIT',
+                result, [result], gpu=False)
 
 
 def train_s(args):
@@ -231,7 +257,7 @@ if __name__ == '__main__':
     parser.add_argument('--timeout', type=int, default=10800)
     parser.add_argument('--claim-id', default='C1b')
     parser.add_argument('--resume-job')
-    parser.add_argument('--task', choices=('render','train-s','round2-smoke','feature-smoke'), default='render')
+    parser.add_argument('--task', choices=('render','train-s','round2-smoke','feature-smoke','w0-reference'), default='render')
     parser.add_argument('--x-source', choices=('x','s_reencode','shuffled'), default='x')
     parser.add_argument('--training-job')
     parser.add_argument('--render-devices',type=int,choices=(1,2),default=1)
@@ -244,5 +270,7 @@ if __name__ == '__main__':
         train_s(args)
     elif args.task in ('round2-smoke','feature-smoke'):
         round2_smoke(args)
+    elif args.task == 'w0-reference':
+        w0_reference(args)
     else:
         expand_render(args)
