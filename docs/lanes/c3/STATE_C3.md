@@ -1,13 +1,15 @@
 PHASE: v33 P0
-UTC: 2026-11-20T07:35:24.992410+00:00
-TASK: D1 source-isolated splits, latent data and independent evaluation
-ANTIGRAVITY: unavailable; C3 handles A3 tasks directly
-DISK: recovered above 50 GB; only small local artifacts
-STOP: no current C3/shared control file
-GIT: lane/c3-verify; previous v32 dirty evidence preserved
-V32: collect existing jobs only; no new submissions
-LEASE: version 3; lquangnhtt transferred, fresh capacity/quota required
-DISPATCHER: one collect-only process; v32 submit guard enforced
-D.1: IDs locked 150/300/600 plus 600 reserve; 5k/20k manifest verified; C1 ACK pending
-NEXT: push split hashes; exact SM5 latent staging and harness intake
+UTC: 2026-11-20T08:01:10.202940+00:00
+TASK: D1 source-isolated splits, SM5 data and independent evaluation
+ANTIGRAVITY: unavailable; C3 handles A3 research directly
+STOP: current C3/shared guards clear
+DISK: 289658314752 bytes free; audio/latents stay on Kaggle
+GIT: 241fd9c2edd393e2717d10d2e2d4b095fded91a9 confirmed pushed; historical dirty v32 evidence preserved
+V32: all prior jobs terminal; 24 PREPARED packages retired from admission
+LEASE: version 3; fresh capacity/quota required before every submission
+DISPATCHER: one live collect-only process under caffeinate
+D.1: C1 ACK C3-024; split lock 6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571
+D.2: stage8 next; latent implementation pushed, GPU/runtime unvalidated
+D.3: C1 merge 212b6b0a21c238a053232a8c2e1780177e3aa76b authorized intake
+NEXT: stage paired C/X for C2, then latent8 runtime and private readback
 END_REASON=ACTIVE_WORK

@@ -1,0 +1,63 @@
+{
+  "job": "c3-v33-stage8-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+  "status": "PREPARED",
+  "campaign": "v33",
+  "task": "D.2",
+  "created_utc": "2026-11-20T08:01:10.393144+00:00",
+  "timeout_s": 43200,
+  "private_verified": false,
+  "script_sha256": "fc6e5d013d352ea23afa16fb800e8f16970a1f98da1b36fa33bd1c508e9df91d",
+  "clean_room_commit": "241fd9c2edd393e2717d10d2e2d4b095fded91a9",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/provenance/splits_v33_transport_index.jsonl",
+      "sha256": "5923f20c0a69337bc608b01d34556616fe7dce23ce3a96201c022a0744b0f582"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/POOL_TRAIN_5000.jsonl",
+      "sha256": "2c62100dc6fcce116db53914a22c4e6eb6005bd7f400a1786a724c8f56d036aa"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/lock.json",
+      "sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "d3a208f3fb1272f1fa72af8b9e5d19f9ad3063efee74e043374c8856e39a8f8c"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_latents_v33.py",
+      "sha256": "f613fdef191e53226c3cabd53e8729deb72d6b963e050b45a7dff2acf7eea7aa"
+    },
+    {
+      "ref": "src/lanes/c3/latent/worker.py",
+      "sha256": "7d8182c52688c279643e5d901a4756bca8787c26d257654193835017c6252cd6"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "d3a208f3fb1272f1fa72af8b9e5d19f9ad3063efee74e043374c8856e39a8f8c",
+    "scripts/lanes/c3/prepare_latents_v33.py": "f613fdef191e53226c3cabd53e8729deb72d6b963e050b45a7dff2acf7eea7aa",
+    "src/lanes/c3/latent/worker.py": "7d8182c52688c279643e5d901a4756bca8787c26d257654193835017c6252cd6"
+  },
+  "collect_roots": [
+    "c3-v33-waveforms",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-waveforms/result.json",
+  "collect_paths": [
+    "c3-v33-waveforms/result.json",
+    "c3-v33-waveforms/items/1407898_deg3/record.json",
+    "c3-v33-waveforms/items/1842372_deg4/record.json",
+    "c3-v33-waveforms/items/1754589_deg5/record.json",
+    "c3-v33-waveforms/items/967230_deg6/record.json",
+    "c3-v33-waveforms/items/2237887_deg3/record.json",
+    "c3-v33-waveforms/items/1693080_deg3/record.json",
+    "c3-v33-waveforms/items/2214470_deg1/record.json",
+    "c3-v33-waveforms/items/1655766_deg4/record.json"
+  ]
+}
