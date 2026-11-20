@@ -26,3 +26,5 @@
 - D017 (2026-11-20T07:35:38.700647+00:00): REQUEST_C4_v33 thay v32; Antigravity/A4 không khả dụng nên C4 tự nghiên cứu. Nhánh N lịch sử không chặn D1 mới; không mở lại Method B. STOP lưu trữ ở docs/v24/archived_pause_20261112 không là control tác nghiệp. Đĩa đã hồi phục 289251946496 byte. Park public-benchmark intake/reproduction; giữ nguyên bằng chứng, không chạy thêm để tái lập số công bố.
 
 - D018 (v33, trước mọi DEV_FIT): giữ 11 alpha đúng yêu cầu; không biến nội suy matched-PQ thành điểm waveform đã chấm. Đồng bộ bootstrap D3 seed20261120 với STATS_PLAN C1; C3 thực hiện thống kê. Draft C2 --no-x train full decoder, phải báo khác tham số với IAD adapter và đợi pin/recipe chính thức trước train.
+
+- D019 (trước train): C2 ACK C4-017 đề xuất IAD lr1e-4/DFT0 lr1e-5. C4 REJECT phần này vì B.1/B.3 v33 yêu cầu cùng lr; đã báo C1 C4-023. Không chạy DFT0 với ngân sách bất đối xứng hoặc tự hạ lr sau failure. Full decoder khác số tham số vẫn được báo riêng.

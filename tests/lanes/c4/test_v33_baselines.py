@@ -123,6 +123,23 @@ class M1Controls(unittest.TestCase):
 
 
 class ContractControls(unittest.TestCase):
+    def test_dft0_command_preserves_lr_data_and_every_explicit_budget(self):
+        from src.lanes.c4.baselines.dft0_command import REQUIRED, derive_dft0, parse_options
+        tokens = []
+        for name in sorted(REQUIRED):
+            tokens += [name, 'c2-output' if name == '--output' else '1e-4' if name == '--lr' else 'fixed']
+        tokens += ['--gradient-checkpointing']
+        result = derive_dft0(tokens, output='c4-dft0-e2')
+        expected = parse_options(tokens)
+        actual = parse_options(result)
+        self.assertTrue(actual.pop('--no-x'))
+        actual['--output'] = expected['--output']
+        self.assertEqual(actual, expected)
+        with self.assertRaises(ValueError):
+            derive_dft0(tokens+['--lr', '1e-5'], output='c4-dft0-e2')
+        with self.assertRaises(ValueError):
+            derive_dft0(tokens+['--resume', 'iad.pt', '--resume-sha256', 'a'*64], output='c4-dft0-e2')
+
     def test_actual_admission_guard_binds_split_and_manifest(self):
         from guards import science_allowed
         data = input_manifest()
