@@ -7,3 +7,5 @@ Mỗi job giữ nguyên SM5 PR5 FP32, TF32 true/true, Euler 10, guidance 1, seed
 Resume kiểm split/config/source hashes và từng file trước khi copy vào output mới. Record gốc giữ nguyên byte, output mới không phụ thuộc symlink tới mount tạm. Hai test mới bảo vệ tính đầy đủ của bản copy và từ chối file bị sửa; tổng 5 test metadata/infrastructure pass. Tensor/audio/model vẫn chỉ xử lý trên Kaggle.
 
 Các shard DEV_FIT dùng offset/count chia hết cho 7 để giữ trọn biến thể từng nguồn. Chưa tạo shard DEV_GATE/CONFIRM hoặc dùng POWER_RESERVE. Các gói cũ v32 không được submit.
+
+Ngày 20/11, tiếp tục D.2 bằng CPU stage đúng shard kế tiếp offset200/count200 trên cementtttt; không đổi membership hoặc đưa vào E3 frozen147. Giữ shard đầu148records+52staged chờ quota GPU đủ5400s. Quota cementtttt14:51UTC còn0.9556997083session-hours, dưới deadline+flush của latent và dưới phương án D3 mộtgiờ; đây chỉ readiness snapshot, không admission. StageCPU không gọi model/metric và giữ dữ liệu lớn trênKaggle. Chỉ chuẩn bị một shard kế tiếp để tránh dồn dữ liệu trước GPU.
