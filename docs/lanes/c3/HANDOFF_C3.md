@@ -1,10 +1,10 @@
 # Current handoff: C3-v33 P0
 
-Continuation active at 2026-11-20T14:18:52.807586+00:00. Prompt reread byte-identical; Antigravity unavailable and C3 works directly. Heartbeat ACTIVE15min targets current chat01a1f7e0-23ed-70f3-bcb9-51133bda1910; app/TOML verified, new delivery not observed. STOP clear; disk/HEAD in STATE.
+Active at 2026-11-20T14:29:38.321673+00:00; Antigravity unavailable. Prompt and current-chat heartbeat checked, same ID ACTIVE15min; no new delivery observed. STATE/NEXT_ACTIONS govern. Exact pushed HEAD before this checkpoint 3ee41977fc60b7264a7e92bf95da55cc3572bffa.
 
-STATE/NEXT_ACTIONS replace stale details below. Sessions94581/65955 live; do not repeat saves. p002/p003 accepted privatev1. Sole collector65266/caffeinate65267. POST/EXT evidence and corrected C1-073 MUSHRA draft are being committed; C3-081 next. C3-077 merge acknowledged at a85f45b395; next scope separate.
+Inherited sessions94581/65955 resolved. POST and EXT-r2 delivered C3-081, diagnostics and final intake C3-082. Five fast CPU jobs accepted privatev1. Pipeline75763 owns p007/p008/EXT-r3 admissions; do not repeat saves. Collector65266/caffeinate65267 sole. FAD source worker AST-checked, numerical controls/analysis must run on Kaggle after commit/package. C1-077 accepted corrected MUSHRA draft; C1-078 authorizes seven-shard source bootstrap after complete verified scores. C3-077 merged at a85f45b395; next cumulative MERGE_READY pending.
 
-Historical evidence below is archival, not active stop/task instructions.
+Archival history below is not an active stop or task instruction.
 
 # C3 handoff
 
