@@ -63,3 +63,7 @@ C4-056 đã ACK exact recipe SHA4c3f190f135c640ccda7d401cf4eb0be0b0c132b9cecb0f3
 ## 2026-11-20T11:27:57.360290+00:00 — Nạp checkpoint thật và chuẩn bị E3
 
 Kaggle CPU readback COMPLETE: smoke checkpoint byte-pinned nạp được bằng render loader thật, 40 learned tensors khớp, 229856 parameters, 120 optimizer tensors hữu hạn; probe không đổi. Đây chưa phải GPU resume hoặc real audio inference. E2b-r1 đã RUNNING, full timeout2GPU-h đưa E2b lên10/10; không retry tự động. Worker E3 mới dùng đúng NCT manifest/contract và giữ science sources đã được12/12+TRAIN8 kiểm; chưa có E3 recipe/delivery hoàn chỉnh hay submit. C3 train-p000 là PARTIAL147/200, có đủ64 nguồn stage64; cần C3 xuất release COMPLETE trước khi dùng, không tự đổi evidence C3.
+
+## 2026-11-20T11:35:01.526973+00:00 — tiếp tục sau handoff
+
+Prompt mới có SHA1cce31fc... trùng bản v33 đã lưu. Commit4385e8f002 hoàn tất và push/readback sau lỗi remote được khắc phục bằng HTTP/1.1, không force. Cập nhật trạng thái cũ để không submit lại E2b. Heartbeat vẫn ACTIVE15min đúng current chat, chưa quan sát delivery. C3 usable prefix147 có quyền dùng nhưng shard gốc PARTIAL_CHECKPOINT; yêu cầu manifest chọn prefix do C3 sở hữu để giữ loader khoa học nguyên bytes. Chuẩn bị DEV_FIT4/28 pairs và metadata verifier bảo vệ đủ sweep/hash/support trước request C3. CLAIMS_MAP: công việc phục vụ C1a/C1b/A0/R0; không thêm arm hoặc mở protected gate.

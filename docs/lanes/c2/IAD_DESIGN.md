@@ -54,7 +54,7 @@ Ngân sách P1 tối đa 100 GPU-giờ và hai vòng thiết kế. Phân bổ k�
 
 Tính GPU-giờ theo toàn session × số GPU được cấp, không chỉ kernel train. job_c2.py cần bỏ ngoại lệ v25 FOCUS đối với v33 để server timeout không vượt forecast. Submit phải qua lease/capacity gồm QUEUED/quota/exact-ref guards.
 
-Ledger tính bảo thủ toàn bộ timeout × 2 T4 cho từng intent đã submit, kể cả failure/acceptance chưa rõ; chưa hoàn lại phần không dùng khi chưa có thời gian session chính xác. Policy ở outputs/lanes/c2/v33_budget.json. Wheel runtime dùng archive private hoặc cùng năm wheel byte-identical sẵn trong K0, kiểm hash/size rồi cài offline. Mechanics r1 lỗi DNS trước test; smoke GPU r1 không thấy driver trước training. Hai lỗi không là scientific failure. Smoke r2 giữ nguyên recipe/code khoa học, đổi bootstrap/account và kiểm hai T4 sớm; hiện chưa có kết quả.
+Ledger tính bảo thủ toàn bộ timeout × 2 T4 cho từng intent đã submit, kể cả failure/acceptance chưa rõ; chưa hoàn lại phần không dùng khi chưa có thời gian session chính xác. Policy ở outputs/lanes/c2/v33_budget.json. Wheel runtime dùng archive private hoặc cùng năm wheel byte-identical sẵn trong K0, kiểm hash/size rồi cài offline. Mechanics r1 lỗi DNS trước test; smoke GPU r1 không thấy driver trước training. Hai lỗi không là scientific failure. Smoke r2 giữ nguyên recipe/code khoa học và đã VERIFIED200 bước/8 nguồn trên hai T4. Fixed TRAIN probe giảm; không phải chất lượng held-out. Full E2b400/64 khởi tạo mới đã RUNNING sau C4-056 ACK; E2b charged/reserved10/10, không được tự thêm session.
 
 ## 6. Đánh giá và rủi ro
 
@@ -66,6 +66,6 @@ Checkpoint SM đã thấy TRAIN: không claim unseen music. Yêu cầu C1 tóm t
 
 ## 7. Điều còn cần kiểm
 
-Kaggle CPU đã qua7 mechanics tests cộng VAE pin thật; renderer synthetic nâng tổng lên9, w0 max error0. NCT trainer/probe/render đã qua consumer Kaggle CPU: 12/12 tests và byte/tensor/native-crop verification tám nguồn thật, result9830700d801353aa19006e895bf2bc8bc6ff2a857f04395b73c5328fd7e25440. Không model/quality call trên dữ liệu thật trong consumer. Smoke T4 200 bước/tám nguồn, resume GPU, rendering/scoring thật và bảng E2 vẫn chưa hoàn thành.
+Kaggle CPU đã qua7 mechanics tests cộng VAE pin thật; renderer synthetic nâng tổng lên9, w0 max error0. NCT trainer/probe/render đã qua consumer Kaggle CPU: 12/12 tests và byte/tensor/native-crop verification tám nguồn thật, result9830700d801353aa19006e895bf2bc8bc6ff2a857f04395b73c5328fd7e25440. Không model/quality call trên dữ liệu thật trong consumer. Smoke T4 200 bước/tám nguồn đã hoàn thành và được kiểm. CPU checkpoint readback khôi phục chính xác40 learned tensors/229856 tham số và optimizer/scaler; chưa GPU resume hoặc forward audio thật. Rendering/scoring DEV_FIT và bảng E2 còn mở. Proof: outputs/lanes/c2/iad_smoke_verified_v33.json và iad_checkpoint_verified_v33.json.
 
 G0 của C1 là DIFFERENTIATE: FlashSR đã đưa LR waveform feature nhiều tầng vào decoder để phục hồi audio/music; BaME dùng degraded phase và chọn theo quality. Không claim first input-aware/music decoder hoặc novelty của multilevel injection. Phân biệt cần chứng minh là frozen SonicMaster/Oobleck adapter, phục hồi đa lỗi và frontier ở cùng PQ kèm kiểm sao chép lỗi X; prompt/vocal chỉ sau GO. G1 chưa mở.
