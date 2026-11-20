@@ -23,3 +23,5 @@ DFT0-r2 COMPLETE và VERIFIED200 optimizer steps trên8 nguồn POOL_TRAIN, hai 
 Theo throughput này,400steps trong3420s của C2-052 có vẻ khả thi; đây là dự phóng, không bảo đảm64sources có cùng tốc độ. Giữ shared recipe fresh initialization; không warm-start smoke, không đổi steps hay LR khi chấm. Resume packaging còn phải hoàn thiện trước run dài.
 
 CPU resume-controls-r1 đã package tại940fbcbd15; đã SUBMITTED/private v1 lúc11:34:43Z. Cần proof synthetic no-X next-step/optimizer/Python+CPU RNG/fixed-probe restoration trước C4 full E2; CUDA RNG không được chạy ở CPU control. Delivery full E2 C4 đã pin TRAIN64 source order và remote metadata; wrapper kiểm128FLAC/PCM trước model trên Kaggle. Full session reserve thêm2GPU-h, tổng E2a6/10 nếu được admit; giữ4GPU-h smoke và mọi failure.
+
+Resume-controls-r1 COMPLETE và VERIFIED:5/5 metadata controls, synthetic no-X next-step/loss/model weights chính xác sau restore optimizer và Python/CPU Torch RNG; fixed-probe progress khôi phục. Runtime74.774645575s,0GPU-h,0audio/metric calls. Không test CUDA RNG ở CPU. Proof tại outputs/lanes/c4/provenance/c4-v33-resume-controls-r1_verified.json.
