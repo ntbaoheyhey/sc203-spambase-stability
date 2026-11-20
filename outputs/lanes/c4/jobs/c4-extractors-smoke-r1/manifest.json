@@ -53,10 +53,21 @@
     "scripts/lanes/c4/extractors_smoke_worker.py": "44fd4ec603f44fd2a58f2425284b5f75b309bd23da5a983e9ff31804d2f4e742"
   },
   "script_sha256": "23a20e69e9f3de65cd72cbd7c1a194abb4292776f951ea4296e059a08414e3f4",
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-extractors-smoke-r1/collected/c4-extractors-smoke/result.json",
+      "bytes": 22217,
+      "sha256": "e8db10ec20f384130edc19cc48d2bd0304949cffcc7a6ab8a8d0f77a1100d5df"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-extractors-smoke-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
   "start_utc": "2026-11-20T03:14:40.978402+00:00",
-  "end_utc": null,
-  "status": "RUNNING",
+  "end_utc": "2026-11-20T03:19:09.334714+00:00",
+  "status": "COMPLETE",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -199,5 +210,22 @@
   "version": 1,
   "kernel_id": 146112995,
   "private_verified": true,
-  "last_checked_utc": "2026-11-20T03:17:57.504106+00:00"
+  "last_checked_utc": "2026-11-20T03:19:06.659454+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T03:19:06.659557+00:00",
+    "used_hours": 27.62061489611111,
+    "reserved_hours": 0.0,
+    "available_hours": 2.3793851038888887
+  },
+  "account_quota_used_delta_hours": 0.04124444444444464,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "gianghuongtruong/sc203-c4-extractors-smoke-r1",
+    "bytes": 3337,
+    "sha256": "ab6bee317fc4c0879c0fced69dcdd1a83e622c815a54f126ff034f1ab11a40f1",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": null,
+  "gpu_hours_note": "Unknown unless worker reports attributable GPU-hours; quota delta is account-wide"
 }

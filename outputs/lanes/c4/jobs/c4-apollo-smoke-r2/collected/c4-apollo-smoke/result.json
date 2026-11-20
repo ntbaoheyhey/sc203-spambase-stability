@@ -1,0 +1,97 @@
+{
+  "status": "COMPLETE_C4_APOLLO_SMOKE",
+  "all_pass": true,
+  "source_hashes": {
+    "src/lanes/c4/baselines/apollo_pins.json": "b38e3e585709f65547da05543152baaf884a9280ab3ae1a97094e55b14c2001f",
+    "src/lanes/c4/baselines/vendor/apollo/LICENSE": "eb8364a4474d5b6e207f3800c75b04070dde1f4ea9c210c38cd836f7a3f24203",
+    "src/lanes/c4/baselines/vendor/apollo/README.md": "2d84169543dbfccbee5c563f18097635256ede59620c3e1b061a0128676bdc99",
+    "src/lanes/c4/baselines/vendor/apollo/configs/apollo.yaml": "27a428650ede81dc77cefee56f196d4e9f8ab169fb481178eb282192ac98bf91",
+    "src/lanes/c4/baselines/vendor/apollo/inference.py": "6410cae56d31fe0e802f0995c14ce390b4256bf5207311cf67db4fbac3bab8c7",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/__init__.py": "c78eaabe6c0bba559596118d61fbe96289fd8f279f056533a53f9bfc568d157e",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/apollo.py": "e34d96c2f0320f34f1297023652b741b7e5e1028fe12a946cbf9faf95f442e89",
+    "src/lanes/c4/baselines/vendor/apollo/look2hear/models/base_model.py": "8fc90f5af762ae1d0d26cc51ec03ef4a2f956483d63d72e0d39b040f90e7c598",
+    "scripts/lanes/c4/apollo_smoke_worker.py": "f813c9db91e6714975b570a1fc4ad40e29bfe49db2d615862212628cc517e0c1"
+  },
+  "source_commit": "e84bcacc59d5455f05d86a5c97dd4aeb3c14dbb6",
+  "model_revision": "c68bd80fdd9c0d93d2f4a833cb154624f660a561",
+  "checkpoint_sha256": "99d9af7f1ff20e63c393035513a655392818d66b4d7fc23d658175c1f15e8d76",
+  "license": "CC-BY-SA-4.0",
+  "params": {
+    "sr": 44100,
+    "win": 20,
+    "feature_dim": 256,
+    "layer": 6
+  },
+  "results": [
+    {
+      "source_id": "1430325",
+      "input_sha256": "c081a725d4f694eb7adecdc70982dcb8086dd8b3aa1f76922bdb8b647dfe7013",
+      "input_frames": 1323000,
+      "output_frames": 1323000,
+      "channels": 2,
+      "inference_s": 23.147915602000012,
+      "output_finite": true,
+      "export_exact": true,
+      "output": {
+        "path": "1430325-apollo-44100.wav",
+        "sha256": "4355d0a6a338fd43c426e8eac87243f76d0283fddf82ca7dc745494686d84a20",
+        "bytes": 10584088
+      }
+    },
+    {
+      "source_id": "1622914",
+      "input_sha256": "231ba4a0e9ceb18d7079ea318ed1b69113c68f561d628e194cc1ba385f65e44b",
+      "input_frames": 1323000,
+      "output_frames": 1323000,
+      "channels": 2,
+      "inference_s": 11.943820063999965,
+      "output_finite": true,
+      "export_exact": true,
+      "output": {
+        "path": "1622914-apollo-44100.wav",
+        "sha256": "f36ea70bfebb6621a989dbb330f3b2dcf0d62bb760c8d90a90024f7b013ffa03",
+        "bytes": 10584088
+      }
+    }
+  ],
+  "author_profile": "published_chunk",
+  "author_profile_config": {
+    "chunk_seconds": 6.0,
+    "overlap_seconds": 1.0,
+    "chunk_pad_seconds": 1.0,
+    "chunk_batch_size": 2
+  },
+  "inference_config": {
+    "chunk_samples": 264600,
+    "overlap_samples": 44100,
+    "chunk_batch_size": 2,
+    "chunk_pad_samples": 44100,
+    "precision": "FP32",
+    "export": "FLOAT",
+    "gain_normalization": false
+  },
+  "tf32": {
+    "matmul": false,
+    "cudnn": true
+  },
+  "setup_s": 19.532758441,
+  "wall_s": 56.99239270200002,
+  "gpu_h": null,
+  "gpu_hours_scope": "One visible T4 used; full Kaggle reservation duration unavailable",
+  "gpu": "Tesla T4",
+  "used_gpus": 1,
+  "peak_allocated_bytes": 6896290816,
+  "peak_reserved_bytes": 9592373248,
+  "python": "3.13.16",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "soundfile": "0.14.0",
+    "huggingface-hub": "1.33.0"
+  },
+  "output_semantics": "Full-mixture restoration; no quality selection in smoke",
+  "author_benchmark_reproduction": "NOT_VALIDATED",
+  "metric_calls": 0,
+  "training_steps": 0,
+  "official_split": "train"
+}
