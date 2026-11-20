@@ -9,3 +9,7 @@ Mọi record ghi z_hat/z_x float32, shape `[2,64,645]`, starts `[0,880640]`, val
 Runtime: Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0, Tesla T4, FP32/no autocast, TF32 matmul/cudnn True/True. Worker wall time 343.874 s; quy đổi hai GPU được cấp 0.191041 GPU-h, không phải tổng thời gian session gồm startup. Job chỉ dùng CUDA device 0. Account quota delta không quy trách nhiệm riêng cho job.
 
 Còn mở: consumer kiểm từng file/tensor trên Kaggle, numerical reload/resume và private dataset delivery. Không tải tensor về Mac để kiểm. Receipt: `outputs/lanes/c3/provenance/c3-v33-latent8-r2_verified.json`.
+
+## 2026-11-20T09:18:07.096723+00:00: DEV_FIT four-source release
+
+Đủ28/28 biến thể của4 nguồn đầu, artifact remote920166125 byte. Result SHA256 4d46fc059129354c99dc217e85f93b367ace3e4ad6d315dff6043d456f4e4d9c; receipt outputs/lanes/c3/provenance/c3-v33-latent-fit4-r1_verified.json. Tensors FP32 [2,64,645], geometry/recipe/source bindings đã kiểm bằng metadata. Author CLI và persistent extraction khớp PCM chính xác trên một mục1184762_deg1; không suy cho toàn bộ28 mục. Consumer kiểm tensor/audio còn phải chạy trên Kaggle.
