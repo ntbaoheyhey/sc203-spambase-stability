@@ -85,3 +85,7 @@ Package093965630e đã hook/push/readback trước save. Live owned inventory48 
 C4-073 báo mọi account C4 dưới 4 giờ session. C2 đã audit chỉ đọc hai account còn lease C2. vyonle có 40 kernel sở hữu, 0 session GPU/CPU đang hoạt động và 6,199029722222223 giờ quota; không có C2 job hiện hành, K0 private v1 đọc được, nhưng C3 latent TRAIN trả403 và cần grant sau điều phối. sirvesta128 có 111 kernel, 0 session và30 giờ quota, đủ private inputs; song smoke GPU cũ không thấy NVIDIA driver và chưa có GPU-success proof, nên không trình bày như CUDA-ready. Hai audit lưu tại outputs/lanes/c2/*_transfer_audit_v33.json.
 
 Đề xuất C1 chuyển vyonle cho C4 sau audit/lease update, giữ recipe E3 và ngân sách cũ; sirvesta là phương án dự phòng có giới hạn đã nêu. C2 không submit job mới lên hai account này trong lúc C1 quyết định, không tự sửa ACCOUNT_LEASES.json. Đây là khắc phục capacity, không thay design hoặc xin tăng cap.
+
+## 2026-11-20T12:13:18.211020+00:00 — Full E2b đã có checkpoint hoàn chỉnh
+
+Verifier xác nhận đủ400 bước/64 nguồn và actual2T4, tất cả loss/gradient hữu hạn, n8 fixed probe giữ tọa độ và giảm. Không lấy TRAIN probe làm kết luận chất lượng. Giữ10/10 charge dù worker ngắn hơn timeout; không lặp save. Tiến hành render DEV_FIT4 sau khi commit/push kết quả, trước mọi lựa chọn w/quality. E3 không warm-start từ checkpoint E2.

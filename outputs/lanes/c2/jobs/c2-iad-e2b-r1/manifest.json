@@ -6,7 +6,7 @@
   "authority_path": "docs/lanes/c2/REQUEST_C2_v33.md",
   "account": "hngnguynqucc",
   "kernel_ref": "hngnguynqucc/sc203-c2-iad-e2b-r1",
-  "status": "RUNNING",
+  "status": "COMPLETE",
   "timeout_s": 3600,
   "created_utc": "2026-11-20T11:16:55.291565+00:00",
   "code_commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
@@ -208,5 +208,68 @@
   "version": 1,
   "kernel_id": 146187554,
   "private_verified": true,
-  "last_checked_utc": "2026-11-20T11:27:11.373710+00:00"
+  "last_checked_utc": "2026-11-20T12:11:55.327907+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T12:11:55.328458+00:00",
+    "used_hours": 23.332495014166668,
+    "reserved_hours": 0.0,
+    "available_hours": 6.667504985833333
+  },
+  "account_quota_used_delta_hours": 0.9992236252777786,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "hngnguynqucc/sc203-c2-iad-e2b-r1",
+    "bytes": 12109,
+    "sha256": "5fcd48c9baeb645fbf917f6770aa737742b8e10bb65c306056cf3e01d5680315",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-e2b-r1/collected/iad-train/gpu_preflight.json",
+      "bytes": 312,
+      "sha256": "1e0ad9380fb5193df7dfad8d9fe9c247231475b8c729bc6d3a5cb4af68d79aee"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-e2b-r1/collected/iad-train/mechanics.json",
+      "bytes": 2076,
+      "sha256": "2d66c4b23338cceaa784de583be3db0c0031063793de140fb2a29e45ec053573"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-e2b-r1/collected/iad-train/probe_after.json",
+      "bytes": 2031,
+      "sha256": "c63f430ab99b410efa7dbe494025175a8a2ff210c3c57e5bc744735a1abe8283"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-e2b-r1/collected/iad-train/probe_before.json",
+      "bytes": 2027,
+      "sha256": "b31a8966f528b0e5246f8beac453f75adbcd75f4f9f45e2984f920cb8cbc2f2b"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-e2b-r1/collected/iad-train/recipe.json",
+      "bytes": 1291,
+      "sha256": "5b0b91d70ab41afa2f393054d91bb3418b2ca30a6bd406f40e998ce7fdfe2146"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-e2b-r1/collected/iad-train/result.json",
+      "bytes": 6489,
+      "sha256": "ddcee8a55305a167da9d255afe08e9587c76fbe844f3d9be1e39eeff873ea60a"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-e2b-r1/collected/iad-train/runtime.json",
+      "bytes": 1217,
+      "sha256": "24bce12d5ea61d7c5619be1fe73b15d33939e8b9c1619b9b5aad462b0e38633c"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-e2b-r1/collected/iad-train/train.jsonl",
+      "bytes": 228228,
+      "sha256": "f48a4bcd21eca7104086705c087a0ee8dd597b1d91660fe7eb2f09df1a8e8526"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T12:12:01.143588+00:00",
+  "gpu_hours": 2.0,
+  "gpu_hours_basis": "Conservative full server timeout times two allocated T4s",
+  "worker_gpu_hours_lower_bound": 1.5763350550616666,
+  "runtime_missing_reason": "Worker result does not report wall_s; runtime remains unknown",
+  "failure_cause": null
 }
