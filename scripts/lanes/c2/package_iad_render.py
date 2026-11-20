@@ -41,6 +41,15 @@ def package(args):
     files={'iad/'+path.relative_to(source).as_posix():path.read_text() for path in paths}
     license_path=source/'vendor/LICENSE';paths.append(license_path);files['iad/vendor/LICENSE']=license_path.read_text()
     files['DEV_FIT_rows.jsonl']=membership.read_text()
+    binding=ROOT/'scripts/lanes/c2/bind_latent_release.py';paths.append(binding)
+    files['bind_latent_release.py']=binding.read_text()
+    if train['c3_data'].get('mounted_result_sha256'):
+        from bind_latent_release import validate_projection
+        selected_path=ROOT/train['c3_data']['result_path']
+        mounted_path=ROOT/train['c3_data']['mounted_result_path'];paths.append(mounted_path)
+        assert sha(mounted_path)==train['c3_data']['mounted_result_sha256']
+        validate_projection(json.loads(selected_path.read_text()),json.loads(mounted_path.read_text()))
+        files['C3_TRAIN_manifest.json']=selected_path.read_text()
     worker=ROOT/'scripts/lanes/c2/iad_render_worker.py'
     bootstrap=ROOT/'scripts/lanes/c2/k0_wheel_runtime.py';gpu=ROOT/'scripts/lanes/c2/gpu_preflight.py'
     runtime_path=ROOT/'outputs/lanes/c2/v33_runtime.json'
@@ -69,6 +78,7 @@ def package(args):
     spec=dict(kernel_ref=ref,code_commit=commit,runtime=json.loads(runtime_path.read_text()),
         training=dict(kernel_ref=train['kernel_ref'],checkpoint_sha256=result['checkpoint_sha256'],
             steps=result['step'],latent_source=result['latent_source'],manifest_sha256=train['c3_data']['result_sha256'],
+            c3_data=train['c3_data'],
             manifest_relative=('c3-v33-waveforms' if result['latent_source']=='oracle' else 'c3-v33-latents')+'/result.json'),
         dev=dict(kernel_ref=args.dev_ref,result_sha256=sha(dev_path),split_lock_sha256=dev['split_lock_sha256']),
         latent=latent,membership_sha256=sha(membership),profile=args.profile,

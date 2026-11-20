@@ -1,0 +1,261 @@
+{
+  "lane": "C2",
+  "purpose": "iad-consumer",
+  "data_scope": "POOL_TRAIN",
+  "synthetic_only": false,
+  "authority_path": "docs/lanes/c2/REQUEST_C2_v33.md",
+  "account": "hngnguynqucc",
+  "kernel_ref": "hngnguynqucc/sc203-c2-iad-consumer-e3-r1",
+  "status": "COMPLETE",
+  "timeout_s": 1800,
+  "created_utc": "2026-11-20T11:43:19.483113+00:00",
+  "code_commit": "3856176180a3f83c8fa30b54ce8b3a3e6a937d15",
+  "real_data_model_calls": 0,
+  "quality_metrics_computed": 0,
+  "c3_data": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-latent-train-p000-r1",
+    "split": "POOL_TRAIN",
+    "result_path": "outputs/lanes/c2/c3_train_prefix147_v33.json",
+    "result_sha256": "0e123ce98eeedba12e6912a680951023c8d4e368c5066d05e3a7f3ab9b93e9ee",
+    "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+    "contract_sha256": "dea74aace2f8d6df6441180431afc9988cc76ed97dd03cc09e110cf9408bfd81",
+    "mounted_result_path": "outputs/lanes/c2/c3_train_parent147_v33.json",
+    "mounted_result_sha256": "8ac81e656e6c1214caadeb7982015c75c5760e95e6abb64b8022b78f8fbeb42d",
+    "c3_release_commit": "76f472851afe396660902e5dc0397a653b55b1af"
+  },
+  "shared_recipe_path": "outputs/lanes/c2/shared_e3_recipe_v33.json",
+  "expected_sources": 147,
+  "expected_rows": 147,
+  "runtime_transport": "k0-individual-wheels",
+  "runtime_bootstrap_path": "scripts/lanes/c2/k0_wheel_runtime.py",
+  "collect_roots": [
+    "iad-consumer"
+  ],
+  "result_path": "iad-consumer/result.json",
+  "script_sha256": "d8d1d2610d73405c07441792b1e7f87b9d7b72ec8b14713ceac8361993d168a4",
+  "source_hashes": {
+    "src/lanes/c2/iad/__init__.py": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb",
+    "src/lanes/c2/iad/c3_request.py": "99619206bced5f659b3bc056e96dd1d862a49594a6e3569fc09ef68fcffefb49",
+    "src/lanes/c2/iad/checkpoint.py": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00",
+    "src/lanes/c2/iad/chunked_data.py": "6575cada51f591cbc8592d3d974649380973c7975892c5d5eff6fe0280aa196d",
+    "src/lanes/c2/iad/data.py": "f4a74bc2081db03789d6ab39f3deeaac5fb245808e6767c10e4b8d92a75e2a73",
+    "src/lanes/c2/iad/losses.py": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3",
+    "src/lanes/c2/iad/model.py": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083",
+    "src/lanes/c2/iad/nct_contract.py": "7707ee500cc923390cbb66936a584231597866ba73cbc4782e3d9bc4edb713e3",
+    "src/lanes/c2/iad/render.py": "dcab63d81a031708d63cb49ce8f64fb92d64540225d102cdce39f223b8dfbef5",
+    "src/lanes/c2/iad/train.py": "ae9825c5643f1cd97ce61905516461be7ebd2042b314b7ea899389f84a2375ed",
+    "src/lanes/c2/iad/vendor/__init__.py": "cde55d00fd9af85ec05e1bb593450e8dbd826d035f98bce7d7e269c7415c2880",
+    "src/lanes/c2/iad/vendor/fullsong_chunking.py": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb",
+    "tests/lanes/c2/test_iad.py": "80907d55061a69dc64610e20e1072d30f309a5e56890e8a04df87c3968ed6b2b",
+    "tests/lanes/c2/test_iad_render.py": "d24d5dc1f06ca7d53a6468d69ce6dd5ded4a536ac3cd11a12693110b4900c396",
+    "tests/lanes/c2/test_iad_nct.py": "f9aae0b34e02c470d690eb97b15eb43c9b874b3298a2b8cfaa5c6bd5ef4f9d6c",
+    "src/lanes/c2/iad/vendor/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "scripts/lanes/c2/bind_latent_release.py": "fc6c0a08da97bf474d45c3bc07a578d0cc645588b35213d6c2a535e51586cfca",
+    "outputs/lanes/c2/shared_e3_recipe_v33.json": "a571502d37c369ab3cdbb1e808a60e6a5e4aa01ba55b241fe802087c0a2080cc",
+    "outputs/lanes/c2/shared_smoke_recipe_v33.json": "0bb468b40b67ddfd219dfa82509dba8634dfe507e0bf619a36a87c2d275aca4e",
+    "scripts/lanes/c2/sonic_training_contract.py": "9d3d0139fc5dae77952978c98540343b6e32f0a606396cb02a72a6ad2f07eaa3",
+    "outputs/lanes/c2/c3_train_parent147_v33.json": "8ac81e656e6c1214caadeb7982015c75c5760e95e6abb64b8022b78f8fbeb42d",
+    "outputs/lanes/c2/v33_runtime.json": "e123b25f7d17715f214754f2afe91a9cb81f814c22adc63c7ae7dc5906c4dfdc",
+    "outputs/lanes/c2/c3_train_prefix147_v33.json": "0e123ce98eeedba12e6912a680951023c8d4e368c5066d05e3a7f3ab9b93e9ee",
+    "scripts/lanes/c2/k0_wheel_runtime.py": "f5fc0139aebd1b2c2e6fc6c29182d561cd92e821a4bc21baede257893f7cf5d5",
+    "scripts/lanes/c2/iad_consumer_worker.py": "6e2e2b86da5e2f8d3ea7b3ca68457cf455d668cbd327546988779db31647a3ca",
+    "scripts/lanes/c2/package_iad_consumer.py": "966d379953e048f0fac1302742eba7b314823b4f78292d339e8889bb7b072f3b",
+    "docs/lanes/c2/REQUEST_C2_v33.md": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b"
+  },
+  "inputs": [
+    {
+      "ref": "src/lanes/c2/iad/__init__.py",
+      "sha256": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb"
+    },
+    {
+      "ref": "src/lanes/c2/iad/c3_request.py",
+      "sha256": "99619206bced5f659b3bc056e96dd1d862a49594a6e3569fc09ef68fcffefb49"
+    },
+    {
+      "ref": "src/lanes/c2/iad/checkpoint.py",
+      "sha256": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00"
+    },
+    {
+      "ref": "src/lanes/c2/iad/chunked_data.py",
+      "sha256": "6575cada51f591cbc8592d3d974649380973c7975892c5d5eff6fe0280aa196d"
+    },
+    {
+      "ref": "src/lanes/c2/iad/data.py",
+      "sha256": "f4a74bc2081db03789d6ab39f3deeaac5fb245808e6767c10e4b8d92a75e2a73"
+    },
+    {
+      "ref": "src/lanes/c2/iad/losses.py",
+      "sha256": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3"
+    },
+    {
+      "ref": "src/lanes/c2/iad/model.py",
+      "sha256": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083"
+    },
+    {
+      "ref": "src/lanes/c2/iad/nct_contract.py",
+      "sha256": "7707ee500cc923390cbb66936a584231597866ba73cbc4782e3d9bc4edb713e3"
+    },
+    {
+      "ref": "src/lanes/c2/iad/render.py",
+      "sha256": "dcab63d81a031708d63cb49ce8f64fb92d64540225d102cdce39f223b8dfbef5"
+    },
+    {
+      "ref": "src/lanes/c2/iad/train.py",
+      "sha256": "ae9825c5643f1cd97ce61905516461be7ebd2042b314b7ea899389f84a2375ed"
+    },
+    {
+      "ref": "src/lanes/c2/iad/vendor/__init__.py",
+      "sha256": "cde55d00fd9af85ec05e1bb593450e8dbd826d035f98bce7d7e269c7415c2880"
+    },
+    {
+      "ref": "src/lanes/c2/iad/vendor/fullsong_chunking.py",
+      "sha256": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb"
+    },
+    {
+      "ref": "tests/lanes/c2/test_iad.py",
+      "sha256": "80907d55061a69dc64610e20e1072d30f309a5e56890e8a04df87c3968ed6b2b"
+    },
+    {
+      "ref": "tests/lanes/c2/test_iad_render.py",
+      "sha256": "d24d5dc1f06ca7d53a6468d69ce6dd5ded4a536ac3cd11a12693110b4900c396"
+    },
+    {
+      "ref": "tests/lanes/c2/test_iad_nct.py",
+      "sha256": "f9aae0b34e02c470d690eb97b15eb43c9b874b3298a2b8cfaa5c6bd5ef4f9d6c"
+    },
+    {
+      "ref": "src/lanes/c2/iad/vendor/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "ref": "scripts/lanes/c2/bind_latent_release.py",
+      "sha256": "fc6c0a08da97bf474d45c3bc07a578d0cc645588b35213d6c2a535e51586cfca"
+    },
+    {
+      "ref": "outputs/lanes/c2/shared_e3_recipe_v33.json",
+      "sha256": "a571502d37c369ab3cdbb1e808a60e6a5e4aa01ba55b241fe802087c0a2080cc"
+    },
+    {
+      "ref": "outputs/lanes/c2/shared_smoke_recipe_v33.json",
+      "sha256": "0bb468b40b67ddfd219dfa82509dba8634dfe507e0bf619a36a87c2d275aca4e"
+    },
+    {
+      "ref": "scripts/lanes/c2/sonic_training_contract.py",
+      "sha256": "9d3d0139fc5dae77952978c98540343b6e32f0a606396cb02a72a6ad2f07eaa3"
+    },
+    {
+      "ref": "outputs/lanes/c2/c3_train_parent147_v33.json",
+      "sha256": "8ac81e656e6c1214caadeb7982015c75c5760e95e6abb64b8022b78f8fbeb42d"
+    },
+    {
+      "ref": "outputs/lanes/c2/v33_runtime.json",
+      "sha256": "e123b25f7d17715f214754f2afe91a9cb81f814c22adc63c7ae7dc5906c4dfdc"
+    },
+    {
+      "ref": "outputs/lanes/c2/c3_train_prefix147_v33.json",
+      "sha256": "0e123ce98eeedba12e6912a680951023c8d4e368c5066d05e3a7f3ab9b93e9ee"
+    },
+    {
+      "ref": "scripts/lanes/c2/k0_wheel_runtime.py",
+      "sha256": "f5fc0139aebd1b2c2e6fc6c29182d561cd92e821a4bc21baede257893f7cf5d5"
+    },
+    {
+      "ref": "scripts/lanes/c2/iad_consumer_worker.py",
+      "sha256": "6e2e2b86da5e2f8d3ea7b3ca68457cf455d668cbd327546988779db31647a3ca"
+    },
+    {
+      "ref": "scripts/lanes/c2/package_iad_consumer.py",
+      "sha256": "966d379953e048f0fac1302742eba7b314823b4f78292d339e8889bb7b072f3b"
+    },
+    {
+      "ref": "docs/lanes/c2/REQUEST_C2_v33.md",
+      "sha256": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b"
+    }
+  ],
+  "submission_commit": "8f46dcf9bba7e365df4e0424067cfa79d482470f",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T11:45:41.500968+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 1800,
+  "session_limit_basis": "v33 declared run budget / actual quota / 11-hour resume margin",
+  "project_quota_cap": "P1 100 allocated GPU-hours, including failures",
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T11:45:42.987763+00:00",
+    "kernel_ref": "hngnguynqucc/sc203-c2-iad-consumer-e3-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hngnguynqucc",
+      "pages": 2,
+      "scoped_refs": 21,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T11:46:39.260453+00:00",
+    "started_utc": "2026-11-20T11:45:42.990055+00:00",
+    "read_retries": 0,
+    "account": "hngnguynqucc",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 47,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "hngnguynqucc/sc203-c2-iad-e2b-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T11:46:39.260702+00:00",
+  "save_response": {
+    "observed_utc": "2026-11-20T11:46:41.166410+00:00",
+    "returned_ref": "hngnguynqucc/sc203-c2-iad-consumer-e3-r1",
+    "version": 1,
+    "kernel_id": 146190954,
+    "automatic_retry": false
+  },
+  "version": 1,
+  "kernel_id": 146190954,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T11:50:30.833436+00:00",
+  "remote_log": {
+    "kernel_ref": "hngnguynqucc/sc203-c2-iad-consumer-e3-r1",
+    "bytes": 42354,
+    "sha256": "cb5ed89238ac24dbc6ad62925f79da70dab56997ba8ed00e3d4cc64b51725f0d",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-consumer-e3-r1/collected/iad-consumer/result.json",
+      "bytes": 58263,
+      "sha256": "04d02d75e31f80d071406552d8d7ed861ae50089526fe2634c6c88b6b5450256"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-consumer-e3-r1/collected/iad-consumer/runtime.json",
+      "bytes": 1217,
+      "sha256": "24bce12d5ea61d7c5619be1fe73b15d33939e8b9c1619b9b5aad462b0e38633c"
+    },
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-consumer-e3-r1/collected/iad-consumer/tests.json",
+      "bytes": 2521,
+      "sha256": "7caaf599b4679e2ff19776b0e821021afac27243c3b364fb52c955856ab4e464"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T11:50:32.725239+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.0512671338575,
+  "failure_cause": null
+}

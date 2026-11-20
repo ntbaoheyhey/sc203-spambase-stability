@@ -219,6 +219,29 @@ class GuardTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             authority.admission(self.root, folder, row)
 
+    def test_checkpoint_readback_is_cpu_only_and_bound_to_owned_training(self):
+        folder,row,metadata=self.fixture(purpose='iad-checkpoint')
+        self.record['version']=3;self.lease_path.write_text(json.dumps(self.record))
+        ref='sirvesta128/sc203-c2-smoke-control'
+        row.update(authority_path='docs/lanes/c2/REQUEST_C2_v33.md',
+            real_data_model_calls=0,quality_metrics_computed=0,training_ref=ref,
+            training_manifest_path='training.json',smoke_proof_path='proof.json',checkpoint_sha256='a'*64)
+        (self.root/'training.json').write_text(json.dumps(dict(status='COMPLETE',kernel_ref=ref,
+            account='sirvesta128',data_scope='POOL_TRAIN')))
+        (self.root/'proof.json').write_text(json.dumps(dict(train_200_step_smoke_complete=True,
+            kernel_ref=ref,checkpoint_sha256='a'*64)))
+        metadata['kernel_sources']=['aajayagh/sc203-v25-k0-stage-aajayagh-r1',ref]
+        (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
+        with patch.object(authority,'validate_iad_runtime'):
+            authority.admission(self.root,folder,row)
+            row['checkpoint_sha256']='b'*64
+            with self.assertRaises(AssertionError):authority.admission(self.root,folder,row)
+            row['checkpoint_sha256']='a'*64;row['quality_metrics_computed']=1
+            with self.assertRaises(AssertionError):authority.admission(self.root,folder,row)
+            row['quality_metrics_computed']=0;metadata['enable_gpu']=True
+            (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
+            with self.assertRaises(AssertionError):authority.admission(self.root,folder,row)
+
     def test_dispatcher_preserves_rejected_and_uncertain_manifest_bytes(self):
         for state in ['SUBMITTING', 'SUBMISSION_REJECTED']:
             folder, _, _ = self.fixture(status=state)
@@ -331,6 +354,31 @@ class GuardTests(unittest.TestCase):
         policy['limit_gpu_hours']=101
         with self.assertRaisesRegex(ValueError,'extended'):
             budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy)
+
+    def test_c3_scoring_and_c2_renders_share_the_ten_hour_cap(self):
+        folder,row,metadata=self.fixture(status='ERROR')
+        row.update(authority_path=budget.AUTHORITY,timeout_s=1800,gpu_count=2,
+                   budget_bucket='render_eval',start_utc='2026-11-20T00:00:00Z')
+        metadata['enable_gpu']=True
+        (folder/'manifest.json').write_text(json.dumps(row))
+        (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
+        reservations=[dict(reservation_id='full-'+stage,owner='C3',stage=stage,
+            campaign='C2-v33-E2-E3-render-eval',budget_bucket='render_eval',
+            allocated_gpu_count=2,server_timeout_seconds=7200,reserved_gpu_hours=4,
+            failure_refund_allowed=False,status='FAILED') for stage in ('E2','E3')]
+        policy=dict(authority=budget.AUTHORITY,limit_gpu_hours=100,maximum_design_rounds=2,
+            external_reserved_gpu_hours=30,c2_bucket_limits={'render_eval':10},
+            delegated_gpu_reservations=reservations)
+        candidate=dict(timeout_s=1800,budget_bucket='render_eval',design_round=1)
+        proof=budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy)
+        self.assertEqual(proof['bucket_total_gpu_hours'],10)
+        self.assertEqual(proof['delegated_reserved_gpu_hours'],8)
+        candidate['timeout_s']=3600
+        with self.assertRaisesRegex(ValueError,'budget exhausted'):
+            budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy)
+        reservations.append(dict(reservations[0]))
+        with self.assertRaisesRegex(ValueError,'duplicate'):
+            budget.delegated_reservations(policy)
 
 
 if __name__ == '__main__':

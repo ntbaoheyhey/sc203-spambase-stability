@@ -34,15 +34,14 @@ def main_consumer(spec, files):
         assert all(row.get('pass',row.get('pass_',False)) for row in tests), 'Inspect tests.json'
         stage='REAL_NCT_CONSUMER'
         data=spec['c3_data']
-        candidates=[path for path in (Path('/')/'kaggle'/'input').rglob('c3-v33-latents/result.json')
-                    if hashlib.sha256(path.read_bytes()).hexdigest()==data['result_sha256']]
-        assert len(candidates)==1, 'Expected exact C3 NCT release'
+        from bind_latent_release import bind_manifest
+        manifest_path,data_root=bind_manifest(data,files,Path('/')/'kaggle'/'input',working/'iad-inputs')
         from iad.data import load_manifest
-        manifest=load_manifest(candidates[0],data['result_sha256'],'POOL_TRAIN',candidates[0].parent,
+        manifest=load_manifest(manifest_path,data['result_sha256'],'POOL_TRAIN',data_root,
             latent_source='sonic',split_lock_sha256=data['split_lock_sha256'],
             contract_sha256=data['contract_sha256'])
         consumer=consume_release(manifest)
-        assert consumer['n_sources']==consumer['n_rows']==8
+        assert consumer['n_sources']==spec['expected_sources'] and consumer['n_rows']==spec['expected_rows']
         result=dict(status='COMPLETE_IAD_NCT_CONSUMER',all_pass=True,tests=tests,consumer=consumer,
                     runtime=runtime,wall_s=time.monotonic()-started,gpu_hours=0,
                     code_commit=spec['code_commit'],real_data_model_calls=0,quality_metrics_computed=0)

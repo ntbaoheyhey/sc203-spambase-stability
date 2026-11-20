@@ -55,3 +55,65 @@ Smoke r2 được xác minh lại sau source-membership guard: đủ200 bước/
 ## 2026-11-20T11:15:22.440839+00:00 — Sửa heartbeat theo yêu cầu người dùng
 
 Đọc lại prompt mới: nguyên bytes trùng REQUEST_C2_v33.md, SHA1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b. Automation sc203-c2-t-th-c trước đây PAUSED và trỏ chat cũ; đã cập nhật bằng app tool thành ACTIVE, mỗi15phút, target current chat01a1f7df-2165-71f3-baa4-eaafffa2abb4, giữ nguyên resume prompt. Đọc lại cấu hình xác nhận đúng; chưa quan sát lượt tick mới. Antigravity không khả dụng; C2 tự làm A2.
+
+## 2026-11-20T11:21:17.011572+00:00 — Full E2 paired ACK trước submit
+
+C4-056 đã ACK exact recipe SHA4c3f190f135c640ccda7d401cf4eb0be0b0c132b9cecb0f3946007dc515ae23c, fresh400steps/stage64. DFT0 smoke200 mất1150.355924443 giây; throughput64 nguồn vẫn là dự phóng. Giữ nguyên code/data/order/lr/seed/crop/loss/precision, chỉ no-X/output khác. E2b-r1 dùng final2GPU-h; không tự retry khi hết cap. CPU readback nạp checkpoint smoke bằng render loader và optimizer nhưng không audio inference/quality hay GPU resume; dùng để bắt lỗi vận chuyển trước render thật.
+
+## 2026-11-20T11:27:57.360290+00:00 — Nạp checkpoint thật và chuẩn bị E3
+
+Kaggle CPU readback COMPLETE: smoke checkpoint byte-pinned nạp được bằng render loader thật, 40 learned tensors khớp, 229856 parameters, 120 optimizer tensors hữu hạn; probe không đổi. Đây chưa phải GPU resume hoặc real audio inference. E2b-r1 đã RUNNING, full timeout2GPU-h đưa E2b lên10/10; không retry tự động. Worker E3 mới dùng đúng NCT manifest/contract và giữ science sources đã được12/12+TRAIN8 kiểm; chưa có E3 recipe/delivery hoàn chỉnh hay submit. C3 train-p000 là PARTIAL147/200, có đủ64 nguồn stage64; cần C3 xuất release COMPLETE trước khi dùng, không tự đổi evidence C3.
+
+## 2026-11-20T11:35:01.526973+00:00 — tiếp tục sau handoff
+
+Prompt mới có SHA1cce31fc... trùng bản v33 đã lưu. Commit4385e8f002 hoàn tất và push/readback sau lỗi remote được khắc phục bằng HTTP/1.1, không force. Cập nhật trạng thái cũ để không submit lại E2b. Heartbeat vẫn ACTIVE15min đúng current chat, chưa quan sát delivery. C3 usable prefix147 có quyền dùng nhưng shard gốc PARTIAL_CHECKPOINT; yêu cầu manifest chọn prefix do C3 sở hữu để giữ loader khoa học nguyên bytes. Chuẩn bị DEV_FIT4/28 pairs và metadata verifier bảo vệ đủ sweep/hash/support trước request C3. CLAIMS_MAP: công việc phục vụ C1a/C1b/A0/R0; không thêm arm hoặc mở protected gate.
+
+## 2026-11-20T11:41:55.503756+00:00 — E3 prefix và recipe đối xứng
+
+C3-053 đã tạo manifest COMPLETE riêng147 mục, SHA0e123ce98eeedba12e6912a680951023c8d4e368c5066d05e3a7f3ab9b93e9ee; parent147/200 giữ PARTIAL_CHECKPOINT. C2 chỉ nhúng nguyên bytes và giữ data_root tại mount gốc, không sửa loader/train/model đã numerical verify. C4-064 ACK prospective2000steps/147sources/server14400/trainer14220; exact shared recipe a571502d37c369ab3cdbb1e808a60e6a5e4aa01ba55b241fe802087c0a2080cc cần ACK sau push. Trước GPU sẽ kiểm147 tensor/PCM/native crops trên Kaggle CPU. Metadata controls41/41 pass sau sửa vị trí hai dòng trong test; không chạy tensor/audio trên Mac. Phần transport mới được kiểm riêng với metadata, không tuyên bố đó là consumer thật.
+
+## 2026-11-20T11:52:20.257947+00:00 — consumer E3 thật đã đạt
+
+Kaggle CPU xác minh toàn147 mục canonical, giữ ordered item IDs và original hashes;12/12 tests, C/X PCM, z_hat NCT [2,64,645], native windows [550,120] đều pass. Result04d02d75e31f80d071406552d8d7ed861ae50089526fe2634c6c88b6b5450256; GPU0, chưa inference/quality thật. C4-067 exact recipe ACK được lưu shared_e3_ack_v33.json trước GPU. Đủ điều kiện đóng gói E3, vẫn cần fresh lease/live sessions/quota/budget và private/source readback trước save.
+
+## 2026-11-20T12:01:12.201274+00:00 — E3 single-save sau verified consumer147
+
+Package093965630e đã hook/push/readback trước save. Live owned inventory48 refs kiểm đủ, chỉ E2b RUNNING dùng1GPU session,0CPU; quota ngay trước save7.065798853611112h. E3-r1 accepted privatev1 từ11:59:35Z, requested14400s, charged/reserved8/20 GPU-h; total P1 reservation48/100 gồm C4 reserved30. Không suy actual CUDA từ metadata. C2-063 gửi C1 exact immutable54path delivery; C2-062 giao C4 CPU147/source proof. Giữ E2b10/10 và không submit lại. Read-only status helper lỗi import path đã sửa bằng import account_pool_c2 trước; không save/compute hoặc thay science source trong lần lỗi.
+
+## 2026-11-20T12:09:33.935794+00:00 — Gỡ thiếu quota của đối chứng E3 bằng đề xuất lease
+
+C4-073 báo mọi account C4 dưới 4 giờ session. C2 đã audit chỉ đọc hai account còn lease C2. vyonle có 40 kernel sở hữu, 0 session GPU/CPU đang hoạt động và 6,199029722222223 giờ quota; không có C2 job hiện hành, K0 private v1 đọc được, nhưng C3 latent TRAIN trả403 và cần grant sau điều phối. sirvesta128 có 111 kernel, 0 session và30 giờ quota, đủ private inputs; song smoke GPU cũ không thấy NVIDIA driver và chưa có GPU-success proof, nên không trình bày như CUDA-ready. Hai audit lưu tại outputs/lanes/c2/*_transfer_audit_v33.json.
+
+Đề xuất C1 chuyển vyonle cho C4 sau audit/lease update, giữ recipe E3 và ngân sách cũ; sirvesta là phương án dự phòng có giới hạn đã nêu. C2 không submit job mới lên hai account này trong lúc C1 quyết định, không tự sửa ACCOUNT_LEASES.json. Đây là khắc phục capacity, không thay design hoặc xin tăng cap.
+
+## 2026-11-20T12:13:18.211020+00:00 — Full E2b đã có checkpoint hoàn chỉnh
+
+Verifier xác nhận đủ400 bước/64 nguồn và actual2T4, tất cả loss/gradient hữu hạn, n8 fixed probe giữ tọa độ và giảm. Không lấy TRAIN probe làm kết luận chất lượng. Giữ10/10 charge dù worker ngắn hơn timeout; không lặp save. Tiến hành render DEV_FIT4 sau khi commit/push kết quả, trước mọi lựa chọn w/quality. E3 không warm-start từ checkpoint E2.
+
+## 2026-11-20T12:26:17.744902+00:00 — Render E2 từ checkpoint đầy đủ và kiểm cap scorer
+
+Full E2b đã hook PASS, push/readback fc00886143612c8bbe60612423e33ff43e4449ed; C2-068 gửi C1/C4. Gói render 28 cặp × 5 w giữ PR5 geometry/common support, pin checkpoint và API v1.1, đã hook/push/readback daf8787474e2e5c669558e56eba2bad484a07b4d. Static admission và embedded AST/hash kiểm PASS, dự kiến thêm 1 GPU-giờ trong cap render/eval 10. Không suy chất lượng từ TRAIN probe.
+
+Lần gọi đầu bị lớp bọc ngoài giữ cùng v33_submission.lock mà job_c2 tự lấy ở entrypoint. Manifest vẫn PREPARED, không start/save intent, tiến trình con đứng ở flock trước main/authenticate. Đã kết thúc riêng tiến trình con đang chờ khóa, rồi gọi job_c2 trực tiếp để dùng khóa có sẵn; không bỏ guard hoặc repeat một save đã gửi. Không có GPU charge cho bước khóa cục bộ. Các lần submit sau không được bọc thêm chính khóa này.
+
+C2-069 gửi C3/C1 vì nhánh FOCUS cũ trong job_c3 có thể cấp tới 12 giờ cho full scoring, vượt cap IAD. Fast là CPU; full phải có hard server timeout và reservation trong tổng render/eval 10 trước save. Chưa đổi scorer math/pin hoặc tự cấp thêm ngân sách. DEV_FIT pilot đủ năm nhóm nhưng số nguồn theo nhóm là EQ4, Dynamics3, Reverb3, Amplitude4, Stereo2; metadata inventory devfit4_coverage_v33.json không dùng quality outcome và không đổi membership.
+
+## 2026-11-20T12:37:59.912990+00:00 — Đối soát paired E2 và lời nhắc
+
+C2 kiểm độc lập immutable C4 E2a6f8fc0541f bằng verify_paired_e2.py: toàn1600 lượt source/variant/crop theo400 bước trùng E2b, recipe chỉ khác no-X/architecture, source và10artifact hashes khớp. Cần báo capacity asymmetry78122626 versus229856params; đây chưa cô lập hiệu ứng X và chưa quality. Công việc phục vụ C1a/H0/R0 trong CLAIMS_MAP. Không đổi training hoặc ngân sách.
+
+App/TOML reconfirm heartbeat ACTIVE15min đúng chat01a1f7df-2165-71f3-baa4-eaafffa2abb4; thread hiện vẫn inProgress. Chưa quan sát tick tự động tiếp theo; không gán nguyên nhân thiếu delivery khi chưa có log scheduler. Không tạo automation trùng. E2 render/E3 fresh API vẫn RUNNING.
+
+## 2026-11-20T12:41:50.692521+00:00 — Khóa source evaluator ở đúng trường API
+
+C3 prepare_scores_v33.py chỉ enforce requested_harness_commit, không dùng trường scorer_commit của renderer C2. Đã bổ sung trường được enforce cho future requests và kiểm3 metadata tests với validator pinned C3;12 source files của scorer hiện khớp aa1b21ce31. E2 đã submit giữ nguyên raw scoring_request/hash; lúc collect tạo request dẫn xuất chỉ thêm trường pin và origin hash. Đây là sửa transport, không sửa audio/model/metric hoặc repeat save. Full budget authorization vẫn chưa cấp.
+
+## 2026-11-20T12:49:23.351681+00:00 — Giữ bundle E3 bất biến và ghép charge của C3
+
+Metadata c3_request.py nằm trong16 hash của proof NCT dùng cho E3 resume. Vì vậy đã giữ file nguyên bytes trở lại và chuyển việc bổ sung requested_harness_commit sang prepare_c3_request.py đứng ngoài bundle. Kiểm cả16hash khớp; không đổi/giả proof hoặc sửa code train/render. Request sau render vẫn khóa evaluator bằng field C3 thực thi.
+
+Budget C2 trước đây chỉ cộng job của C2 và30GPU-h C4, chưa cộng chấm IAD do C3 thực hiện. Đã thêm delegated_gpu_reservations trong policy, hiện rỗng; charge cụ thể sẽ commit trước authorization và không tự hoàn khi failed/unknown. Guard C2 nay cộng vào cùng render_eval10 và P1 total100, kiểm mỗi stage≤4; C3 vẫn có ledger single-save riêng. Đây là đối soát một khoản charge giữa hai lane, không tăng cap hoặc authorize job mới.
+
+## 2026-11-20T12:52:14.903717+00:00 — E2 render thật đã hoàn tất
+
+Đủ140waveforms/28pairs/4sources/5w, full400step checkpoint đã nạp trênactual2T4. Verifiermetadata và C3validator cho derivative fastPASS; raw request và audio giữ nguyên, no local science. Worker1231s không hoàn charge1GPU-h. Ưu tiên immutable deliveryC3 trước full; full vẫn phải ghép main+vocal trongstage4. Đây phục vụ C1a/A0/R0, chưa efficacy hoặc G1.
