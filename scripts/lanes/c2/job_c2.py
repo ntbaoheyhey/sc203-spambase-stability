@@ -52,6 +52,10 @@ def main():
     c2_guard()
     assert shutil.disk_usage(root).free >= 50_000_000_000
     api = authenticate(account)
+    if args.action == 'submit' and manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v34.md':
+        from v34_submit import submit
+        submit(api, folder, manifest, IMAGE)
+        return
     if args.action == 'submit':
         from account_pool_c2 import c2_guard
         c2_guard(account, manifest['kernel_ref'])

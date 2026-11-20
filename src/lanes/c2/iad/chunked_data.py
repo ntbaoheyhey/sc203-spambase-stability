@@ -11,7 +11,10 @@ from .nct_contract import HOP, SHAPE, validate_record, crop_counts
 
 class ChunkedAudioManifest(AudioManifest):
     def __init__(self,path,expected_hash,split,root,*,split_lock_sha256,
-                 contract_sha256,cache_items=8):
+                 contract_sha256,cache_items=8,x_source="x"):
+        if x_source not in ("x", "s_reencode"):
+            raise ValueError("Native training crops support X or the released S_FLOAT waveform")
+        self.x_source = x_source
         self.path=Path(path);self.root=Path(root).resolve();self.digest=expected_hash
         if file_hash(path)!=expected_hash:
             raise ValueError('C3 latent release SHA256 mismatch')
@@ -42,10 +45,13 @@ class ChunkedAudioManifest(AudioManifest):
                 return dict(path=(relative/entry['name']).as_posix(),sha256=entry['sha256'],
                     bytes=entry['bytes'],frames=record['input_frames'],
                     pcm_float32_sha256=record[role+'_pcm_float32_sha256'])
+            reconstruction = files['S_FLOAT.wav']
+            s_float = dict(path=(relative/'S_FLOAT.wav').as_posix(), sha256=reconstruction['sha256'],
+                           bytes=reconstruction['bytes'], frames=record['input_frames'])
             entry=files['latents.npz']
             row=dict(source_id=str(record['source_id']),variant_id=row_id,row_id=row_id,
                 group='+'.join(record['groups']),groups=record['groups'],degradations=record['types'],
-                support_samples=record['score_support'][1],clean=wave('C'),degraded=wave('X'),
+                support_samples=record['score_support'][1],clean=wave('C'),degraded=wave('X'),s_float=s_float,
                 latent=dict(path=(relative/'latents.npz').as_posix(),sha256=entry['sha256'],
                             bytes=entry['bytes'],layout='NCT',shape=SHAPE,hop=HOP),
                 c3_record=record,record_sha256=item['record_sha256'])
@@ -79,7 +85,9 @@ class ChunkedAudioManifest(AudioManifest):
         offset=start-record['starts'][chunk_index]
         if offset<0 or offset%HOP or offset//HOP>=counts[chunk_index]:
             raise ValueError('Crop crosses original chunk/native scoring support')
-        c=self._read(row['clean']);x=None if no_x else self._read(row['degraded'])
+        c=self._read(row['clean'])
+        condition_key = 's_float' if self.x_source == 's_reencode' else 'degraded'
+        x = None if no_x else self._read(row[condition_key])
         z=self.latent_chunks(row);end=start+frames*HOP
         if end>c.shape[-1] or (x is not None and end>x.shape[-1]):
             raise ValueError('C/X waveform lacks native crop support')

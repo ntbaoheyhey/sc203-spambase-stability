@@ -10,6 +10,7 @@ import time
 import torch
 from diffusers import AutoencoderOobleck
 from .model import IADDecoder
+from .conditioning import SOURCES, validate_condition
 from .losses import ReconstructionLoss
 from .data import load_manifest, file_hash
 from .checkpoint import load_checkpoint, save_checkpoint
@@ -37,6 +38,7 @@ def arguments():
     p.add_argument("--output", required=True)
     p.add_argument("--code-commit", required=True)
     p.add_argument("--no-x", action="store_true")
+    p.add_argument("--x-source", choices=SOURCES, default="x")
     p.add_argument("--latent-source", choices=["oracle", "sonic"], required=True)
     p.add_argument("--latent-contract-sha256")
     p.add_argument("--steps", type=int, default=200)
@@ -89,6 +91,8 @@ def evaluate_probes(model, objective, data, probes, latent_source, no_x, halo_fr
 
 
 def train(args):
+    x_source = getattr(args, "x_source", "x")
+    validate_condition(x_source, args.latent_source, args.no_x, training=True)
     if not (Path("/")/"kaggle"/"working").is_dir() or not torch.cuda.is_available():
         raise RuntimeError("Scientific training runs only on Kaggle CUDA")
     if not 0 < args.session_seconds <= 11*3600 or not 0 < args.run_gpu_hours <= 100:
@@ -109,7 +113,7 @@ def train(args):
     data = load_manifest(args.manifest, args.manifest_sha256, "POOL_TRAIN", args.data_root,
                          latent_source=args.latent_source,
                          split_lock_sha256=args.split_lock_sha256,
-                         contract_sha256=getattr(args, "latent_contract_sha256", None))
+                         contract_sha256=getattr(args, "latent_contract_sha256", None), x_source=x_source)
     if args.require_sources is not None and len(data.sources) != args.require_sources:
         raise ValueError("Smoke source count differs from declared eight-source panel")
     device = torch.device("cuda:0")
@@ -120,6 +124,8 @@ def train(args):
     scaler = torch.amp.GradScaler("cuda", enabled=args.precision == "fp16")
     recipe = {k: v for k, v in vars(args).items() if k not in {
         "resume", "resume_sha256", "output", "data_root", "vae_dir", "manifest", "session_seconds"}}
+    if x_source == "x":
+        recipe.pop("x_source", None)  # Existing X checkpoints predate this option.
     recipe.update(vae_config_sha256=VAE_CONFIG_SHA, vae_weights_sha256=VAE_WEIGHTS_SHA,
                   architecture=model.architecture(), torch_version=torch.__version__,
                   cuda_version=torch.version.cuda, cudnn_version=torch.backends.cudnn.version(),
@@ -206,7 +212,7 @@ def train(args):
     result = dict(status="COMPLETE" if step == args.steps else "RESUME_REQUIRED", step=step,
                   sources=len(data.sources), checkpoint_sha256=file_hash(checkpoint_path),
                   architecture=model.architecture(), latent_source=args.latent_source,
-                  no_x=args.no_x, elapsed_training_seconds=previous_seconds+time.monotonic()-started,
+                  no_x=args.no_x, x_source=x_source, elapsed_training_seconds=previous_seconds+time.monotonic()-started,
                   allocated_gpus=allocated_gpus,
                   max_cuda_memory_bytes=torch.cuda.max_memory_allocated(),
                   scientific_quality_evaluated=False,

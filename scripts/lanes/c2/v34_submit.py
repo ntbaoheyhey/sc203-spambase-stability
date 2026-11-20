@@ -1,0 +1,70 @@
+"""Submit a private TRAIN or DEV_FIT experiment under the C2 lease."""
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+from account_pool_c2 import c2_guard
+from dispatch_io_c2 import exact_ref_before_submit, read_json, write_json
+from kaggle_access import quota
+from live_capacity_c2 import live_capacity
+
+
+def submit(api, folder, manifest, image):
+    from kagglesdk.kernels.types.kernels_api_service import ApiSaveKernelRequest
+
+    path = folder / 'manifest.json'
+    meta = read_json(folder / 'kernel-metadata.json')
+    account, ref = manifest['account'], manifest['kernel_ref']
+    c2_guard(account, ref)
+    if (manifest['status'] != 'PREPARED' or manifest['data_scope'] not in ('POOL_TRAIN', 'DEV_FIT')
+            or meta['id'] != ref or meta['title'] != ref.split('/')[1] or not meta['is_private']
+            or meta['competition_sources'] or meta['dataset_sources'] or meta['enable_internet']):
+        raise ValueError('Expected a fresh private, offline C2 experiment on TRAIN or DEV_FIT')
+    if subprocess.check_output(['git', 'branch', '--show-current'], text=True).strip() != 'lane/c2-method-b':
+        raise ValueError('Wrong lane worktree')
+    source = (folder / 'run.py').read_text()
+    if hashlib.sha256(source.encode()).hexdigest() != manifest['script_sha256']:
+        raise ValueError('Packaged script differs from its experiment manifest')
+    gpu = meta['enable_gpu']
+    active = live_capacity(account, api)
+    if active['gpu' if gpu else 'cpu'] >= (2 if gpu else 5):
+        raise RuntimeError('Account already at its live resource limit, including queued sessions')
+    existing, _ = exact_ref_before_submit(account, ref)
+    if existing is not None:
+        raise RuntimeError('Ref already exists (' + existing + '); no new version submitted')
+    duration = manifest['timeout_s']
+    if not 0 < duration <= 39600 or (gpu and quota(api)['available_hours'] * 3600 < duration):
+        raise RuntimeError('Insufficient available session time for this experiment')
+    c2_guard(account, ref)
+    if shutil.disk_usage(Path.cwd()).free < 50_000_000_000:
+        raise RuntimeError('Less than 50 GB available')
+    request = ApiSaveKernelRequest()
+    request.slug, request.new_title = ref, meta['title']
+    request.text, request.language, request.kernel_type = source, 'python', 'script'
+    request.is_private, request.enable_gpu, request.enable_internet = True, gpu, False
+    request.docker_image, request.docker_image_pinning_type = image, 'original'
+    if gpu:
+        request.machine_shape = 'NvidiaTeslaT4'
+    request.kernel_data_sources = meta['kernel_sources']
+    request.session_timeout_seconds = duration
+    manifest.update(status='SUBMITTING', start_utc=datetime.now(timezone.utc).isoformat())
+    write_json(path, manifest)
+    try:
+        with api.build_kaggle_client() as client:
+            saved = client.kernels.kernels_api_client.save_kernel(request)
+    except Exception as exc:
+        raise RuntimeError('Save response unavailable; reconcile the ref before further action') from None
+    if saved.error or saved.invalid_kernel_sources or saved.invalid_dataset_sources:
+        manifest.update(status='SUBMISSION_REJECTED', failure_cause=str(saved.error),
+                        invalid_kernel_sources=list(saved.invalid_kernel_sources))
+    elif (saved.ref or ref).removeprefix('/code/') != ref:
+        raise RuntimeError('Unexpected returned kernel ref; reconcile before further action')
+    else:
+        manifest.update(status='SUBMITTED', version=saved.version_number, kernel_id=saved.kernel_id)
+    write_json(path, manifest)
+    print(json.dumps({k: manifest.get(k) for k in ('kernel_ref', 'status', 'version', 'failure_cause')}), flush=True)
+    if manifest['status'] != 'SUBMITTED':
+        raise RuntimeError('Kaggle rejected this experiment')

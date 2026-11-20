@@ -10,6 +10,7 @@ import soundfile as sf
 import torch
 from .data import AudioManifest, assert_source_disjoint, file_hash, load_manifest
 from .model import IADDecoder
+from .conditioning import SOURCES, SHUFFLE_SEED, shuffled_donors, validate_condition
 from .train import load_vae, VAE_CONFIG_SHA, VAE_WEIGHTS_SHA
 from .c3_request import C3_SCORER_PIN, load_membership, reference_item, scoring_request
 from .vendor.fullsong_chunking import make_vae_native_geometry, make_overlapping_chunks, crossfade_and_trim
@@ -67,14 +68,15 @@ def load_render_checkpoint(path, expected_sha256, vae_directory, device):
     return model,recipe,state['step']
 
 
-def arm_name(no_x, latent_source, strength):
+def arm_name(no_x, latent_source, strength, x_source='x'):
     if latent_source not in ('oracle', 'sonic'):
         raise ValueError('Unknown decoder latent source')
     if no_x:
         return 'DFT0_'+latent_source.upper()
     if latent_source == 'oracle' and strength == 0:
         return 'C_ORACLE_ROUNDTRIP'
-    return f'IAD_{latent_source.upper()}_w{int(round(strength*1000)):04d}'
+    prefix = {'x': 'IAD', 's_reencode': 'IAD_S', 'shuffled': 'IAD_SHUFFLE'}[x_source]
+    return f'{prefix}_{latent_source.upper()}_w{int(round(strength*1000)):04d}'
 
 
 def arguments():
@@ -87,6 +89,8 @@ def arguments():
     p.add_argument('--strengths',default='0,0.25,0.5,0.75,1')
     p.add_argument('--row-start',type=int,default=0)
     p.add_argument('--row-count',type=int,required=True)
+    p.add_argument('--x-source', choices=SOURCES, default='x')
+    p.add_argument('--shuffle-seed', type=int, default=SHUFFLE_SEED)
     p.add_argument('--training-data-root')
     for name in ('latent-manifest', 'latent-manifest-sha256', 'latent-data-root',
                  'latent-contract-sha256', 'latent-kernel-ref'):
@@ -116,6 +120,17 @@ def render(args):
     if recipe['manifest_sha256']!=args.training_manifest_sha256:
         raise ValueError('Training membership differs from checkpoint')
     latent_source=recipe['latent_source']
+    x_source = getattr(args, 'x_source', 'x')
+    validate_condition(x_source, latent_source, model.no_x, checkpoint_source=recipe.get('x_source', 'x'))
+    donors = {}
+    seed = getattr(args, 'shuffle_seed', SHUFFLE_SEED)
+    if x_source == 'shuffled':
+        cohort_ids = list(membership)[:224]
+        by_id = {row['row_id']: row for row in data.rows}
+        cohort = [by_id[row_id] for row_id in cohort_ids]
+        if len(cohort) != 224 or len({r['source_id'] for r in cohort}) != 32:
+            raise ValueError('Shuffling requires the complete DEV_FIT32 donor pool')
+        donors = shuffled_donors(cohort, seed)
     train=load_manifest(args.training_manifest,args.training_manifest_sha256,'POOL_TRAIN',
         args.training_data_root or Path(args.training_manifest).parent,
         latent_source=latent_source,split_lock_sha256=args.split_lock_sha256,
@@ -138,19 +153,28 @@ def render(args):
     geometry=make_vae_native_geometry(model.hop,645,44100)
     output=Path(args.output);output.mkdir(parents=True,exist_ok=False)
     rows=[];items=[];started=time.monotonic()
-    candidate_arms=[arm_name(model.no_x,latent_source,w) for w in strengths]
+    candidate_arms=[arm_name(model.no_x,latent_source,w,x_source) for w in strengths]
     if len(set(candidate_arms))!=len(candidate_arms):
         raise ValueError('Requested strengths collide at arm-name precision')
     for row in data.rows[args.row_start:args.row_start+args.row_count]:
         item=reference_item(data.root,row['c3_record'],membership[row['row_id']],
                             args.split_lock_sha256)
         clean=data._read(row['clean']).to('cuda:0')
-        x=None if model.no_x or strengths==[0.0] else data._read(row['degraded']).to('cuda:0')
         latent_row=latents.bind_waveform_row(row) if latents is not None else None
+        condition_row = donors[row['row_id']] if x_source == 'shuffled' else row
+        if x_source == 's_reencode':
+            condition_data, condition_pin = latents, latent_row['s_float']
+        else:
+            condition_data, condition_pin = data, condition_row['degraded']
+        x = None if model.no_x or strengths == [0.0] else condition_data._read(condition_pin).to('cuda:0')
+        condition = dict(x_source=x_source, source_id=condition_row['source_id'],
+                         row_id=condition_row['row_id'], sha256=condition_pin['sha256'])
+        if x_source != 'x':
+            item['conditioning'] = condition
         z=latents.latent_chunks(latent_row) if latent_row is not None else None
         rendered=render_waveform(model,clean,x,geometry,strengths,latent_chunks=z)
         for w,(wave,diagnostic) in rendered.items():
-            arm=arm_name(model.no_x,latent_source,w)
+            arm=arm_name(model.no_x,latent_source,w,x_source)
             relative=Path('items')/row['variant_id']/(arm+'.wav')
             target=output/relative;target.parent.mkdir(parents=True,exist_ok=True)
             sf.write(target,wave,44100,subtype='FLOAT')
@@ -166,7 +190,8 @@ def render(args):
                 bytes=target.stat().st_size,
                 frames=len(wave),sample_rate=44100,channels=2,export='FLOAT',
                 score_support=[0,row['support_samples']],checkpoint_sha256=args.checkpoint_sha256,
-                input_c=row['clean'],input_x=None if model.no_x else row['degraded'],
+                input_c=row['clean'],input_x=None if model.no_x or x_source=='s_reencode' else condition_pin,
+                conditioning=None if model.no_x else condition,
                 latent=None if latent_row is None else latent_row['latent'],**diagnostic))
         # Durable per-source progress; waveform artifacts stay private on Kaggle.
         (output/'rows.json').write_text(json.dumps(rows,indent=2)+'\n')
@@ -176,6 +201,7 @@ def render(args):
         dev_manifest_sha256=args.manifest_sha256,training_manifest_sha256=args.training_manifest_sha256,
         split_lock_sha256=args.split_lock_sha256,checkpoint_sha256=args.checkpoint_sha256,
         checkpoint_step=step,training_code_commit=recipe['code_commit'],render_code_commit=args.code_commit,
+        x_source=x_source,shuffle_seed=seed if x_source=='shuffled' else None,
         latent_source=latent_source,latent_manifest_sha256=args.latent_manifest_sha256,
         latent_contract_sha256=args.latent_contract_sha256,
         pr5_helper_sha256=PR5_HELPER_SHA,scorer_commit=C3_SCORER_PIN,

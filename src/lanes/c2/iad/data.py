@@ -179,9 +179,11 @@ def assert_source_disjoint(train, dev):
 
 
 def load_manifest(path, expected_hash, split, root, *, latent_source,
-                  split_lock_sha256, contract_sha256=None):
+                  split_lock_sha256, contract_sha256=None, x_source="x"):
     """Select a released schema explicitly; never reinterpret overlapping NCT as CT."""
     if latent_source == "oracle":
+        if x_source != "x":
+            raise ValueError("Oracle manifest requires the original input condition")
         if contract_sha256 is not None:
             raise ValueError("Oracle training uses waveform releases, without a latent contract")
         return AudioManifest(path, expected_hash, split, root,
@@ -191,4 +193,4 @@ def load_manifest(path, expected_hash, split, root, *, latent_source,
     from .chunked_data import ChunkedAudioManifest
     return ChunkedAudioManifest(path, expected_hash, split, root,
                                split_lock_sha256=split_lock_sha256,
-                               contract_sha256=contract_sha256)
+                               contract_sha256=contract_sha256, x_source=x_source)

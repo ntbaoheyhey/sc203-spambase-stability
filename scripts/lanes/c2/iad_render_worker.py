@@ -71,13 +71,17 @@ def main_render(spec,files):
                 latent_data_root=str(latents.parent),latent_contract_sha256=latent['contract_sha256'],
                 latent_kernel_ref=latent['kernel_ref'])
         stage='RENDER'
-        result=render(Namespace(**args))
-        assert result['checkpoint_step']==train['steps'] and result['latent_source']==train['latent_source']
-        result=dict(status='COMPLETE_IAD_RENDER',n_sources=result['n_sources'],
-            n_rows=len(result['rows']),checkpoint_sha256=train['checkpoint_sha256'],
-            manifest_sha256=digest(working/'iad-render/manifest.json'),
-            scoring_request_sha256=digest(working/'iad-render/scoring_request.json'),
-            wall_s=time.monotonic()-started,quality_metrics_computed=0,code_commit=spec['code_commit'])
+        if spec.get('segments'):
+            args.update(spec.get('conditioning', {}))
+            result = render_segments(spec, args, working, render, started)
+        else:
+            result=render(Namespace(**args))
+            assert result['checkpoint_step']==train['steps'] and result['latent_source']==train['latent_source']
+            result=dict(status='COMPLETE_IAD_RENDER',n_sources=result['n_sources'],
+                n_rows=len(result['rows']),checkpoint_sha256=train['checkpoint_sha256'],
+                manifest_sha256=digest(working/'iad-render/manifest.json'),
+                scoring_request_sha256=digest(working/'iad-render/scoring_request.json'),
+                wall_s=time.monotonic()-started,quality_metrics_computed=0,code_commit=spec['code_commit'])
     except Exception as error:
         result=dict(status='ERROR',stage=stage,error=repr(error),wall_s=time.monotonic()-started,
                     quality_metrics_computed=0)
