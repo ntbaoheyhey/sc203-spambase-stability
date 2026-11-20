@@ -39,3 +39,8 @@ The original collector mutates manifests and account grant receipts under C1 pat
 
 ## Worktree isolation
 Opened [Git sparse-checkout](https://git-scm.com/docs/git-sparse-checkout): set enables worktree-specific configuration. Tested per-worktree scope and C1 file count; proof outputs/lanes/c3/provenance/worktree_setup.json.
+
+## S5 update: task-specific validity and independent FAD
+Opened [Audiobox paper v1](https://arxiv.org/html/2502.05139v1), Tables4 and7. PQ-to-GT-PQ Pearson correlation is0.587 on PAM-music and0.887 on AES-Natural music; PQ-to-overall quality is0.464 on PAM-music. These are different targets/distributions, not an SC203 effect threshold or proof of listener preference. For V3 preserve the original weighting/cropping and distinguish PQ from enjoyment.
+Opened [Kilgour et al.2019](https://www.isca-archive.org/interspeech_2019/kilgour19_interspeech.pdf), §3.1 and abstract: FAD compares Gaussian embedding statistics over sets. Their0.52 perceptual correlation uses VGGish/artificial distortions and does not transfer numerically to CLAP-512 on64 SC203 sources.
+Opened [Mathiasen and Hvilshoj2021](https://arxiv.org/html/2009.14075v2), §2 equations4–5 and small-matrix derivation. Inference from its covariance factorization: for centered row matrices A,B scaled by sqrt(n−1), the cross term equals the nuclear norm of A@B.T. This supports an independent double-precision SVD implementation without C1 code. Validate actual numerical differences on Kaggle; mathematical equivalence does not guarantee the locked1e-9 point tolerance. Never substitute this implementation into C1 gates.

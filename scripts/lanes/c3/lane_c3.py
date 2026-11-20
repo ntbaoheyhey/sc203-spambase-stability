@@ -7,8 +7,8 @@ import subprocess
 from guard_c3 import ROOT, LANES, lease_record
 
 def send(to,message_id,kind,body):
-    assert to in {"C1","C2"} and len(body.splitlines())<=15
-    assert kind in {"INFO","FINDING","CHANGE_REQUEST","LEASE_REQUEST","MERGE_READY","ACK","REJECT"}
+    assert to in {"C1","C2","C4"} and len(body.splitlines())<=15
+    assert kind in {"INFO","FINDING","CHANGE_REQUEST","LEASE_REQUEST","MERGE_READY","ACK","REJECT","FREEZE"}
     with (LANES/("INBOX_"+to+".md")).open("a+") as f:
         fcntl.flock(f,fcntl.LOCK_EX);f.seek(0)
         marker=f"FROM C3 TO {to} ID {message_id} TYPE {kind}"
@@ -25,5 +25,5 @@ def update_status(pushed_head,work,need="none"):
     lines=[datetime.now(timezone.utc).isoformat(),"HEAD_PUSHED "+pushed_head,
            "BRANCH lane/c3-verify; lease version "+str(lease_record()["version"]),
            work,"KAGGLE "+(",".join(active) or "none"),"NEEDS "+need,
-           "AUTOMATION sc203-c3-t-th-c / 15min","Test60 sealed until C1 VERDICT; official test closed."]
+           "AUTOMATION sc203-c3-t-th-c / 15min","Test60 released by C1-006 for verification only; official test closed."]
     (LANES/"STATUS_C3.md").write_text("\n".join(lines)+"\n")

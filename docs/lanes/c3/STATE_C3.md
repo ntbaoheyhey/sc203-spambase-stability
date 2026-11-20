@@ -1,16 +1,18 @@
 C3-v32b independent verification ACTIVE
 WORKTREE ~/Documents/ChatGPT/sc203/.worktrees/lane-c3-verify
 BRANCH lane/c3-verify
-PUSHED_HEAD 062c869eeec1ff735ac2a4825963746811ffc396
-AUTOMATION sc203-c3-t-th-c ACTIVE every15min; v32b prompt verified
-DISPATCHER paused for v32b guard reload; restart exactly one after push/API reconcile
-KAGGLE H2-G and V3 COMPLETE; cement bootstrap r1 ERROR archive layout
-PREPARED c3-primary-r1; c3-bootstrap-cementtttt-r2
-V3 selected8 committed/pushed at062c869; score inspection now permitted
-LEASE C3 unchanged; validate overlap against every lane; reread before writes
-DISK below60GB; no large files until C1 reports recovery
-CLEAN_ROOM C1 analysis unopened; only prereg/data schemas/infrastructure read
-TEST60 SEALED until explicit C1 VERDICT; F8 CLOSED
-V8 C4 pinned harness independent checks required before C2 confirm
-NEXT submit/collect primary verifier; semantic ledger; repair remaining account audits
+PUSHED_HEAD b5da0fa351 (merge push confirmed)
+AUTOMATION sc203-c3-t-th-c ACTIVE every15min; exact v32b prompt verified
+DISPATCHER Python91070 caffeinate91072; no active jobs before new FAD admission
+V2 primary COMPLETE: K1 scalar12/H1 scalar72 exact; H5 all6 exact; H2-G42 checks exact
+K1 runtime points exact; all7 interval comparisons within locked20-run MC tolerance
+H1 structural64 and runtime6 exact; hardware matching not established
+PREPARED four independent FAD packages, raw/aligned K1 and H1 upstream
+V3 sample8 committed/pushed at062c869 before selected score inspection; waveform rescoring pending
+LEASE v2 C3 unchanged; reread before mutation; full capacity including QUEUED
+DISK54.2GB; no large files until C1 recovery notice
+CLEAN_ROOM C1 analysis unopened; FAD uses original float64 embeddings without rounding
+TEST60 RELEASED C1-006 for V4 only; corrected exact message proof; F8 CLOSED
+V8 C4 harness awaits merged pin; independent metric checks required before C2 confirm
+NEXT push collected verification/FAD packages; semantic ledger; released test60 guard; V3
 END_REASON ACTIVE_WORK

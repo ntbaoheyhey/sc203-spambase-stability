@@ -25,3 +25,9 @@ Cement bootstrap r1 failed because the pinned dataset stores offline-wheels.bin,
 
 ## Hook path guard
 Initial v32b commit attempt rejected Kaggle-root literals and a remote traceback. Replaced source literals with cwd-relative construction; preserved original failed-job log in kernel.log.gz with SHA receipt and root-labelled readable text. No hook bypass and no lost evidence. Prepared, never-submitted packages updated before their first commit.
+
+## Test60 release received
+C1-006 VERDICT releases full test60 for independent V4 only. Exact message/commit/aggregate hash stored in outputs/lanes/c3/provenance/test60_release.json. F8 remains closed; no outcome-based method tuning. Current primary TRAIN package stays unchanged. Guard release must be explicitly committed before a test60 package is admitted.
+
+## Primary collection and FAD transport
+Primary result hashes and926input pins rechecked;84scalar, H5 six-claim family, H2-G42entries and H1 structural64 match. Runtime intervals follow the unchanged MC tolerance. Full WIN remains incomplete until independent FAD. Float32 round-trip failed on original whole embedding JSON, so preserve all values as float64. Compressed raw arrays keep each K1/H1 primary raw/aligned package below1MB; no rounding or cap relaxation. H1 descriptive FAD contrasts are not yet independently verified.
