@@ -1,0 +1,76 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-v33-controls-r1",
+  "code_commit": "4e63a01fc579529b0782a55774ef2ff9ff68c16e",
+  "account_lease_version": 3,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/baselines/v33_transforms.py",
+      "sha256": "2bf47746217ee7b5ca567702ea7515a078d9d0b6bc11f93178f011b40bdc75c7"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_contract.py",
+      "sha256": "af59b5837f5904e82a934654c47f6d720cd99a1ef04621d8abcf6ffb1a806432"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/m1_v33_pin.json",
+      "sha256": "25116d4b14f0b51ffba68c926b7a947417dedaddf40170d4c4856ca2844bbde0"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/vendor/sc203/m1.py",
+      "sha256": "b2aecc7cf5a556f49df4942ad5ce2055f8f797bab5aa9cacd6c19c8d24ff02b5"
+    },
+    {
+      "ref": "tests/lanes/c4/test_v33_baselines.py",
+      "sha256": "4fe09e12c4781b32e0ca032f2aa0c3600b0ff0c586a386924f19e8a7cb2926e6"
+    },
+    {
+      "ref": "scripts/lanes/c4/v33_controls_worker.py",
+      "sha256": "9dded7e0b0a7ee1b0da7aa4d2c26e705f40a3971bd3f062bd0f52b74a1cd4561"
+    },
+    {
+      "ref": "docs/lanes/c4/BASELINE_PLAN_v33.md",
+      "sha256": "0b2ae430acf3dd482cefa0c6585b44459dbc48b043013816d2309a08772a3618"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_v33_controls.py",
+      "sha256": "3bc2e862630bd8074931eeaadb0d2ed25bdb810c4a5a0ed08bb869e4cf78d005"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "b41da4eb285196b0703d2c0d708ab7a129087b4d6960bc702ed3ea91276e1f4c"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/baselines/v33_transforms.py": "2bf47746217ee7b5ca567702ea7515a078d9d0b6bc11f93178f011b40bdc75c7",
+    "src/lanes/c4/baselines/v33_contract.py": "af59b5837f5904e82a934654c47f6d720cd99a1ef04621d8abcf6ffb1a806432",
+    "src/lanes/c4/baselines/m1_v33_pin.json": "25116d4b14f0b51ffba68c926b7a947417dedaddf40170d4c4856ca2844bbde0",
+    "src/lanes/c4/baselines/vendor/sc203/m1.py": "b2aecc7cf5a556f49df4942ad5ce2055f8f797bab5aa9cacd6c19c8d24ff02b5",
+    "tests/lanes/c4/test_v33_baselines.py": "4fe09e12c4781b32e0ca032f2aa0c3600b0ff0c586a386924f19e8a7cb2926e6",
+    "scripts/lanes/c4/v33_controls_worker.py": "9dded7e0b0a7ee1b0da7aa4d2c26e705f40a3971bd3f062bd0f52b74a1cd4561"
+  },
+  "script_sha256": "1a6a7bd23ec62dad147c65b648a7770541433c81f66cb512b61c0698a09cf91e",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "status": "PREPARED",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T07:47:54.463534+00:00",
+  "result_path": "c4-v33-controls/result.json",
+  "collect_roots": [
+    "c4-v33-controls",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "guard-test",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "collect_paths": [
+    "c4-v33-controls/result.json",
+    "c4-v33-controls/tests.log"
+  ]
+}
