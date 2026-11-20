@@ -24,3 +24,33 @@
 - D016: Add only the separate fixed public-reproduction-baseline authority after the layout r2 save is accepted under unchanged guardr5. Require all250 pre-outcome DT0 pairs, current SI-SNR proof, current remote guards/helper/tests proof and exact public-intake/runtime-wheel mounts. No C2 cohort, extra condition, quality selection or train/test relabeling. Guardr6 must execute nineteen tests remotely before admission; the existing watcher must load tested authority before any baseline package is prepared.
 
 - D017 (2026-11-20T07:35:38.700647+00:00): REQUEST_C4_v33 thay v32; Antigravity/A4 không khả dụng nên C4 tự nghiên cứu. Nhánh N lịch sử không chặn D1 mới; không mở lại Method B. STOP lưu trữ ở docs/v24/archived_pause_20261112 không là control tác nghiệp. Đĩa đã hồi phục 289251946496 byte. Park public-benchmark intake/reproduction; giữ nguyên bằng chứng, không chạy thêm để tái lập số công bố.
+
+- D018 (v33, trước mọi DEV_FIT): giữ 11 alpha đúng yêu cầu; không biến nội suy matched-PQ thành điểm waveform đã chấm. Đồng bộ bootstrap D3 seed20261120 với STATS_PLAN C1; C3 thực hiện thống kê. Draft C2 --no-x train full decoder, phải báo khác tham số với IAD adapter và đợi pin/recipe chính thức trước train.
+
+- D019 (trước train): C2 ACK C4-017 đề xuất IAD lr1e-4/DFT0 lr1e-5. C4 REJECT phần này vì B.1/B.3 v33 yêu cầu cùng lr; đã báo C1 C4-023. Không chạy DFT0 với ngân sách bất đối xứng hoặc tự hạ lr sau failure. Full decoder khác số tham số vẫn được báo riêng.
+
+- D020 (2026-11-20T08:05:24.727180+00:00): HEAD1fe65c1076c đã push; package controls-r2 giữ nguyên. Automation thực đọc PAUSED, không ghi ACTIVE hoặc tự bật lại. C1/C3 có bất nhất TF32; C4-025 yêu cầu hợp đồng hai cờ và representation trước GPU, giữ luồng công việc CPU độc lập. Vocal MMSNR đã được C3 ACK, seed20261120 theo C1.
+
+- D021: C4-033 rút diễn giải false/false sau khi kiểm source author PR5 và historical T0 EXACT đều true/true. B.1 yêu cầu cấu hình tác giả, C1 ACK C4-023 canonical theo C3; giữ FP32/no autocast/true,true và nguyên AST. Không có run khoa học dùng override. Controls-r3 không chứng nhận source mới; remote controls-r4 sẽ kiểm lại. Evidence precision_author_resolution_v33.json.
+
+- D022: Stage8 verify r1 trên khanhvyk bị chặn full live capacity HTTP404 trước save. Không bỏ session unreadable. Giữ manifest/log, chuyển r2 sang hoangan269 thuộc lease C4 và cấp viewer private qua canonical lock nếu cần; source/version/hash giữ nguyên. Không có compute r1.
+
+## 2026-11-20T09:25:05.717249+00:00 — tiếp tục độc lập và thay transport wheel
+
+REQUEST_C4_v33 thay lệnh dừng lịch sử; Antigravity không khả dụng. Session79860 đã kết thúc HTTP403 tại grant; chưa ghi C4-045/046 và không submit GPU. Readback chỉ đọc xác nhận original recipient còn403, mirror privatev1 và K0/stage8 khớp source/version. Chọn mirror archive đồng SHA; giữ nguyên code C2 và recipe, park r1 chưa submit. R2 ghi CUDA thật trước model và bật internet theo allocation C2-r2/C3, không đổi pip offline. C3 đã có latent-fit4 metadata28/28; ưu tiên BLEND/M1 đủ bốn nguồn theo shard đã khóa.
+
+## 2026-11-20T09:31:06.094499+00:00 — trạng thái package chưa submit
+
+DFT0-r2 bị chặn trước save tại atomic reservation vì r1 dùng status PARKED_SUPERSEDED ngoài schema sổ ngân sách. Giữ guard11-test nguyên byte. R1 vẫn là package PREPARED về transport, thêm lifecycle PARKED_BEFORE_SUBMISSION/superseded_by; authenticated absence và không start/reservation đã kiểm. Pre-submit nguyên bản từ chối r1 vì source/input đã đổi. Không có refund hay bỏ charge của attempted job. Sau correction reserved_totals vẫn E2a0/E3 0. Evidence admission-errors.jsonl của r2 giữ nguyên, chưa save hoặc charge.
+
+## 2026-11-20T09:34:11.194060+00:00 — intake DEV_FIT bốn nguồn
+
+C3 release67fdfef62d và consumer source8f7dc4d3 đã đọc lại trên Kaggle, private/version/source hashes khớp. Consumer28/28 và8 full/prefix controls PASS; C/X/S PCM16, Cv FLOAT thực. Pinned worker payload hashes là tập source runtime; manifest còn hai packaging scripts, nên đối chiếu exact payload bytes thay vì đồng nhất sai hai tập. Intake giữ đủ28pair theo shard1 trước số, dùng C3 raw PCM/file hashes. Không tải waveform/tensor; không tự tính metric trên Mac. Tiếp tục BLEND/M1 CPU với đúng11alpha và40bước M1.
+
+## 2026-11-20T09:39:53.903091+00:00 — đính chính scope HTDemucs smoke
+
+C3-045 đúng: actual smoke dùng shifts0/seed20261118/segment7.8/TF32FalseFalse. C4-047 đã gán nhầm planned D3 shifts1/seed0 là đã smoke; rút claim đó trước mọi D3 run/outcome. C4 giữ đúng generation recipe trước số, scorer dùng recipe độc lập do C3 pin; không sửa evaluator và không lựa chọn theo outcome. C3 vocal_extractor_v33.json đang working tree, chưa có tại bbc15bab; chờ immutable pin trong khi BLEND/M1 và DFT0 chạy. Đã gửi correction C4-050. Primary MMSNR/pseudo-reference/support/kill rule giữ nguyên.
+
+## 2026-11-20 — POST p001 transport trước submit
+
+POST config2 giữ nguyên source/weights/chunk/batch/FP32 và bảy input. Bật internet ở metadata như runtime C2-r2 đã báo hai T4 thực; worker Apollo vẫn chỉ đọc weights đã hash từ private mount, không đổi phép tính hoặc tải model mới. Đây là transport prospective trước mọi POST outcome.

@@ -1,0 +1,253 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-v33-dft0-e2a-smoke-r1",
+  "code_commit": "8e5c695c6f521e1583882bf9684a605db199dd03",
+  "account_lease_version": 3,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/baselines/v33_training.py",
+      "sha256": "819c3d37dcc913851012065d347affd38f04e9a6139720061272969aa0a735b9"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_contract.py",
+      "sha256": "b8d731de621e0ee6e3b03113bd2b922ca109c43daf12698690d555dd813f3ec9"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_precision.py",
+      "sha256": "7a6f7e59b97e59993b618beb14376d853fd65a301f0b5f7c91d4f000955165aa"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/dft0_command.py",
+      "sha256": "4eca5d66272479b6012ab8dc56e57e1a5592cdc0efb65e658c2f911c93e17976"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_dft0_delivery.py",
+      "sha256": "78917042ac530a48d88894b9dcb7a96519ce4038b903691bd159cb7b87c3664c"
+    },
+    {
+      "ref": "scripts/lanes/c4/v33_dft0_worker.py",
+      "sha256": "9f0a87a99b28728e50f7bd131a9e06d6a12722fba7a4644234bb0cc752cb420e"
+    },
+    {
+      "ref": "scripts/lanes/c4/v33_stage8_verify_worker.py",
+      "sha256": "819c7bb60819b9ca7ea924bfd60c088220b4c4d505b6c92f354abd3b50523a80"
+    },
+    {
+      "ref": "outputs/lanes/c4/inputs/v33/dft0_e2a_smoke_delivery.json",
+      "sha256": "851986e4388c59fac64c93df5553f1bd668c782259ce0a198169e1ea4223f0cb"
+    },
+    {
+      "ref": "outputs/lanes/c4/provenance/c4-v33-training-controls-r2_verified.json",
+      "sha256": "2ca19f8521719c2673357bba8a641c2b403549f078630cbbeccb64e25efbaf4c"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_v33_dft0.py",
+      "sha256": "6f564134e23165097171481ae58b96d033255d6ce82e21dd88069f1dac3d9622"
+    },
+    {
+      "ref": "scripts/lanes/c4/guards.py",
+      "sha256": "3c4d574d2e277c68e3627fec73daf1fdc6f170a901e66b027300a9babc784c64"
+    },
+    {
+      "ref": "scripts/lanes/c4/job_c4.py",
+      "sha256": "cba4d779f1630513414809a0548f77e1a76a302052a8615e65141844b184f0fb"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "86467ff58613f4d568caf3659d4abc6a89e79a24d486421cdd1a1993f61cc80a"
+    },
+    {
+      "ref": "docs/lanes/c4/DFT0_EXECUTION_v33.md",
+      "sha256": "708bdaa2e5c4e9b4991a912585601f1605af1698fb91f59744996661766e62d9"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/baselines/v33_training.py": "819c3d37dcc913851012065d347affd38f04e9a6139720061272969aa0a735b9",
+    "src/lanes/c4/baselines/v33_contract.py": "b8d731de621e0ee6e3b03113bd2b922ca109c43daf12698690d555dd813f3ec9",
+    "src/lanes/c4/baselines/v33_precision.py": "7a6f7e59b97e59993b618beb14376d853fd65a301f0b5f7c91d4f000955165aa",
+    "src/lanes/c4/baselines/dft0_command.py": "4eca5d66272479b6012ab8dc56e57e1a5592cdc0efb65e658c2f911c93e17976",
+    "src/lanes/c4/baselines/v33_dft0_delivery.py": "78917042ac530a48d88894b9dcb7a96519ce4038b903691bd159cb7b87c3664c",
+    "scripts/lanes/c4/v33_dft0_worker.py": "9f0a87a99b28728e50f7bd131a9e06d6a12722fba7a4644234bb0cc752cb420e",
+    "scripts/lanes/c4/v33_stage8_verify_worker.py": "819c7bb60819b9ca7ea924bfd60c088220b4c4d505b6c92f354abd3b50523a80",
+    "outputs/lanes/c4/inputs/v33/dft0_e2a_smoke_delivery.json": "851986e4388c59fac64c93df5553f1bd668c782259ce0a198169e1ea4223f0cb"
+  },
+  "script_sha256": "9c33ede548d6828a66aacef3378e4333589ac0bc6e978ffdd959a8ddebc58f29",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "status": "PREPARED",
+  "failure_cause": null,
+  "timeout_s": 7200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T09:08:27.437120+00:00",
+  "result_path": "c4-v33-dft0-e2a/result.json",
+  "collect_roots": [
+    "c4-v33-dft0-e2a",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "v33-pool-train",
+    "study": "v33",
+    "split": "POOL_TRAIN",
+    "official_split": "train",
+    "arm": "DFT0",
+    "bucket": "E2a",
+    "training_contract_sha256": "b930699473d9342f89dc3efd7e8d33e380d3a4ddfb7abc2751d94cda6b7936c4"
+  },
+  "new_test_compute": false,
+  "training_contract": {
+    "schema": "sc203-c4-training-v1",
+    "study": "v33",
+    "split": "POOL_TRAIN",
+    "official_split": "train",
+    "bucket": "E2a",
+    "allocated_gpus": 2,
+    "c2_commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+    "c3_commit": "6a6e3847683fc79997ffba6d55fc38b2d407f97d",
+    "manifest_sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+    "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+    "mechanics_result_sha256": "7d6da3effb22746cdaa7a9d2a3291c79c5ba89f661a28e964a6f30694fa266ec",
+    "c2_ack_message": "C2-039",
+    "c2_file_hashes": {
+      "src/lanes/c2/iad/__init__.py": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb",
+      "src/lanes/c2/iad/checkpoint.py": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00",
+      "src/lanes/c2/iad/data.py": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b",
+      "src/lanes/c2/iad/losses.py": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3",
+      "src/lanes/c2/iad/model.py": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083",
+      "src/lanes/c2/iad/train.py": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50"
+    },
+    "iad_argv": [
+      "--manifest",
+      "C3_MANIFEST_BY_SHA256",
+      "--manifest-sha256",
+      "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+      "--split-lock-sha256",
+      "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "--data-root",
+      "C3_MANIFEST_PARENT",
+      "--vae-dir",
+      "PINNED_VAE_DIRECTORY",
+      "--output",
+      "iad-train",
+      "--code-commit",
+      "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+      "--latent-source",
+      "oracle",
+      "--steps",
+      "200",
+      "--frames",
+      "96",
+      "--halo-frames",
+      "16",
+      "--width",
+      "32",
+      "--accumulation",
+      "4",
+      "--lr",
+      "0.0001",
+      "--seed",
+      "20333",
+      "--precision",
+      "fp32",
+      "--save-every",
+      "50",
+      "--session-seconds",
+      "7020",
+      "--run-gpu-hours",
+      "10",
+      "--require-sources",
+      "8",
+      "--probe-sources",
+      "8",
+      "--gradient-checkpointing"
+    ],
+    "dft0_argv": [
+      "--manifest",
+      "C3_MANIFEST_BY_SHA256",
+      "--manifest-sha256",
+      "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+      "--split-lock-sha256",
+      "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "--data-root",
+      "C3_MANIFEST_PARENT",
+      "--vae-dir",
+      "PINNED_VAE_DIRECTORY",
+      "--output",
+      "c4-v33-dft0-e2a",
+      "--code-commit",
+      "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+      "--latent-source",
+      "oracle",
+      "--steps",
+      "200",
+      "--frames",
+      "96",
+      "--halo-frames",
+      "16",
+      "--width",
+      "32",
+      "--accumulation",
+      "4",
+      "--lr",
+      "0.0001",
+      "--seed",
+      "20333",
+      "--precision",
+      "fp32",
+      "--save-every",
+      "50",
+      "--session-seconds",
+      "7020",
+      "--run-gpu-hours",
+      "10",
+      "--require-sources",
+      "8",
+      "--probe-sources",
+      "8",
+      "--gradient-checkpointing",
+      "--no-x"
+    ],
+    "server_timeout_s": 7200,
+    "setup_allowance_s": 180
+  },
+  "delivery_path": "outputs/lanes/c4/inputs/v33/dft0_e2a_smoke_delivery.json",
+  "training_guard_proof": {
+    "path": "outputs/lanes/c4/provenance/c4-v33-training-controls-r2_verified.json",
+    "sha256": "2ca19f8521719c2673357bba8a641c2b403549f078630cbbeccb64e25efbaf4c"
+  },
+  "kernel_source_pins": [
+    {
+      "ref": "aajayagh/sc203-v25-k0-stage-aajayagh-r1",
+      "id": 145180069,
+      "private": true,
+      "version": 1,
+      "source_sha256": "395960e98a525d7554ed73bbc1fce18b03358975ffa4895728ce8f54b0da4f41"
+    },
+    {
+      "ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+      "id": 146154831,
+      "private": true,
+      "version": 1,
+      "source_sha256": "fc6e5d013d352ea23afa16fb800e8f16970a1f98da1b36fa33bd1c508e9df91d"
+    }
+  ],
+  "collect_paths": [
+    "c4-v33-dft0-e2a/result.json",
+    "c4-v33-dft0-e2a/c2-worker-result.json",
+    "c4-v33-dft0-e2a/recipe.json",
+    "c4-v33-dft0-e2a/probe_before.json",
+    "c4-v33-dft0-e2a/probe_after.json",
+    "c4-v33-dft0-e2a/mechanics.json",
+    "c4-v33-dft0-e2a/runtime.json",
+    "c4-v33-dft0-e2a/train.jsonl",
+    "c4-v33-dft0-e2a/failure.json"
+  ],
+  "parked_utc": "2026-11-20T09:25:05.717249+00:00",
+  "park_reason": "Never submitted; retain original package. r2 adds actual accelerator receipts and identical private C4 wheel transport.",
+  "remote_absence_proof": "outputs/lanes/c4/provenance/dft0_r1_not_submitted.json",
+  "gpu_hours": 0,
+  "lifecycle": "PARKED_BEFORE_SUBMISSION",
+  "superseded_by": "hoangan269/sc203-c4-v33-dft0-e2a-smoke-r2",
+  "admission_ineligibility": "Historical worker and preparer hashes differ from current committed sources; never submit this package"
+}

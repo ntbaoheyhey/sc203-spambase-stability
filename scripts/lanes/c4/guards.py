@@ -5,8 +5,11 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[3]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 LANES = Path.home() / 'Documents/ChatGPT/sc203-lanes'
 LEASES = LANES / 'ACCOUNT_LEASES.json'
 JOBS = Path('outputs/lanes/c4/jobs')
@@ -32,7 +35,8 @@ def sha(path):
 
 
 def stop_guard(root=ROOT, lanes=LANES):
-    require(not any(p.is_file() for p in [root/'STOP', lanes/'STOP_ALL', lanes/'STOP_C4']),
+    project = root.parent.parent if root.parent.name == '.worktrees' else root
+    require(not any(p.is_file() for p in [root/'STOP', project/'STOP', lanes/'STOP_ALL', lanes/'STOP_C4']),
             'Active C4 STOP file')
 
 
@@ -81,6 +85,19 @@ def science_allowed(manifest):
     authority = manifest.get('authority', {})
     phase = authority.get('phase')
     require(manifest.get('new_test_compute') is False, 'Official test compute is forbidden')
+    if phase == 'v33-pool-train':
+        from src.lanes.c4.baselines.v33_training import training_authority
+        training_authority(manifest)
+        return True
+    if phase == 'v33-dev-fit':
+        from src.lanes.c4.baselines.v33_contract import validate_fit, canonical_hash
+        inputs = validate_fit(manifest.get('v33_input_manifest', {}))
+        require(canonical_hash(inputs) == authority.get('input_manifest_sha256'),
+                'v33 input manifest changed')
+        require(authority.get('study') == 'v33' and authority.get('split') == 'DEV_FIT'
+                and authority.get('official_split') == 'train', 'v33 DEV_FIT authority required')
+        require(authority.get('arm') in {'BLEND_M1', 'POST', 'D3'}, 'Unknown fixed v33 arm')
+        return True
     # C1-012/C2-020 bind prereg3e9226296718fe2bfca42ed3be90e636d5daee23 to N.
     # A separately authorized future study needs a prospective admission revision;
     # adding cohort/freeze metadata alone must never reopen the killed experiment.
@@ -134,6 +151,28 @@ def pre_submit(root, folder, manifest):
     job_folder(root, folder)
     c4_guard(manifest['account'], manifest['kernel_ref'])
     science_allowed(manifest)
+    if manifest['authority']['phase'] == 'v33-pool-train':
+        from package_c4 import unpack
+        from src.lanes.c4.baselines.v33_dft0_delivery import validate_delivery
+        payload = unpack(root/folder/'run.py')
+        delivery_path = manifest['delivery_path']
+        require(delivery_path.startswith('outputs/lanes/c4/') and '..' not in Path(delivery_path).parts,
+                'Training delivery must remain in the C4 prefix')
+        delivery = validate_delivery(json.loads(payload['files'][delivery_path]))
+        require(delivery['training_contract'] == manifest['training_contract']
+                == payload['spec']['training_contract'], 'Executable training contract mismatch')
+        require(payload['files'][delivery_path] == (root/delivery_path).read_text(), 'Training delivery bytes changed')
+        pin = manifest['training_guard_proof']; proof_path = Path(pin['path'])
+        require(proof_path.parent == Path('outputs/lanes/c4/provenance')
+                and sha(root/proof_path) == pin['sha256'], 'Training proof missing or changed')
+        proof = json.loads((root/proof_path).read_text())
+        require(proof.get('all_pass') is True and proof.get('private_verified') is True
+                and proof.get('phase') == 'guard-test', 'Verified remote training controls required')
+        for name in ['scripts/lanes/c4/guards.py', 'scripts/lanes/c4/job_c4.py',
+                     'src/lanes/c4/baselines/v33_training.py',
+                     'src/lanes/c4/baselines/v33_dft0_delivery.py',
+                     'src/lanes/c4/baselines/dft0_command.py']:
+            require(proof['source_hashes'].get(name) == sha(root/name), 'Training controls are stale: '+name)
     if manifest['authority']['phase'] in {'public-reproduction-intake', 'public-reproduction-baseline'}:
         validate_public_intake_proof(root, manifest)
     if manifest['authority']['phase'] == 'public-reproduction-baseline':
@@ -146,8 +185,8 @@ def pre_submit(root, folder, manifest):
         require(sha(root/path) == pin['sha256'], 'Source pin changed: '+str(path))
         committed = subprocess.check_output(['git', 'show', 'HEAD:'+path.as_posix()], cwd=root)
         require(committed == (root/path).read_bytes(), 'Uncommitted source pin: '+str(path))
-    reading = [root/'docs/lanes/c4'/n for n in ['REQUEST_C4_v32.md', 'WAKE_READS.md',
-               'STATE_C4.md', 'BASELINE_PLAN.md', 'EVAL_CONTRACT.md']]
+    reading = [root/'docs/lanes/c4'/n for n in ['REQUEST_C4_v33.md', 'WAKE_READS.md',
+               'STATE_C4.md', 'BASELINE_PLAN_v33.md', 'EVAL_CONTRACT.md']]
     reading.append(LANES/'INBOX_C4.md')
     manifest['c4_pre_submit_readback'] = [
         dict(name=p.name, sha256=sha(p)) for p in reading]

@@ -1,0 +1,9 @@
+# Precision v33: cờ phần mềm và phần cứng
+
+Ghi rõ dtype, autocast và hai cờ TF32 trước run; không dùng nhãn FP32 đơn lẻ để coi hai recipe giống nhau. C4 tự tra ngày20/11/2026 vì A4 không khả dụng; chưa có phép đo GPU mới.
+
+- [PyTorch2.11, numerical accuracy](https://docs.pytorch.org/docs/2.11/notes/numerical_accuracy.html#tensorfloat-32-tf32-on-nvidia-ampere-and-later-devices) mô tả TF32 cho Ampere và đời sau; phép nhân và convolution có cờ riêng. Dtype float32 không tự bảo đảm mantissa đầy đủ khi TF32 hoạt động. API allow_tf32 đang được thay bởi fp32_precision; giữ API đã pin trong code hiện tại, không trộn hai cách cấu hình.
+- [NVIDIA T4](https://www.nvidia.com/en-us/data-center/tesla-t4/) xác định T4 dùng kiến trúc Turing. Suy luận từ hai nguồn: khi runtime đúng T4, bật cờ TF32 không tạo ra khả năng Tensor Core TF32 của Ampere. Đây là lý do tránh biến khác biệt tên cờ thành một gate khoa học; chưa là receipt numerical parity hay bảo đảm mọi backend cho kết quả bitwise như nhau.
+- [SM5 PR5 implementation](https://github.com/AMAAI-Lab/SonicMaster/blob/cdf43061f2474e54ec91bd0b4903eb3e5d15a229/infer_single.py) đặt cả matmul.allow_tf32 và cudnn.allow_tf32 thành true trong main. C4 đã kiểm local source pin, SHA d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee. Vì vậy đặt false trước khi gọi CLI không đủ: CLI sẽ bật lại.
+
+Áp dụng theo C4-033: giữ nguyên author AST và true/true, FP32 không autocast. Historical T0 EXACT tại c67d2d10f7493543cbf8e4627192cc76973be565, src/v25/engine/core.py, SHA256 15dca85c0b26f72794f3c8730f1c60afd831ec7c2b7df5c0b617872d46e145eb cũng true/true. C1 ACK C4-023 theo canonical C3 không ra lệnh false/false; C3-027/032 giải thích source authority. Rút diễn giải override cũ trước mọi run khoa học, giữ evidence. C2 oracle training precision là hợp đồng đối xứng riêng với IAD; không dùng nó để đổi S. Không suy numerical parity từ phần cứng hoặc bỏ kiểm dtype/hash/runtime.

@@ -1,0 +1,173 @@
+{
+  "account": "hoangan269",
+  "kernel_ref": "hoangan269/sc203-c4-v33-training-controls-r1",
+  "code_commit": "e28606c3e78d1f3a6928002e2d9a2cb9724af074",
+  "account_lease_version": 3,
+  "inputs": [
+    {
+      "ref": "src/lanes/c4/baselines/v33_training.py",
+      "sha256": "819c3d37dcc913851012065d347affd38f04e9a6139720061272969aa0a735b9"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_contract.py",
+      "sha256": "b8d731de621e0ee6e3b03113bd2b922ca109c43daf12698690d555dd813f3ec9"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/v33_precision.py",
+      "sha256": "7a6f7e59b97e59993b618beb14376d853fd65a301f0b5f7c91d4f000955165aa"
+    },
+    {
+      "ref": "src/lanes/c4/baselines/dft0_command.py",
+      "sha256": "4eca5d66272479b6012ab8dc56e57e1a5592cdc0efb65e658c2f911c93e17976"
+    },
+    {
+      "ref": "scripts/lanes/c4/guards.py",
+      "sha256": "02019444bc189003e9f640405227dbfa4245701ec96562ae1067871df406ca31"
+    },
+    {
+      "ref": "scripts/lanes/c4/job_c4.py",
+      "sha256": "cba4d779f1630513414809a0548f77e1a76a302052a8615e65141844b184f0fb"
+    },
+    {
+      "ref": "scripts/lanes/c4/v33_training_controls_worker.py",
+      "sha256": "92e92c3042a7c76da01e7bedc1f1927139228cc06cec9aa33e4bbfd3e34e9e1f"
+    },
+    {
+      "ref": "tests/lanes/c4/test_v33_training.py",
+      "sha256": "c0bce6d3cafcb87a9082d7d0bd5f81ca85512cbadfeb95d08b98baaa8080b17c"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_v33_training_controls.py",
+      "sha256": "150892111e74f3d3bb1e43e85aa03ede0a73d35055c022cc70017c76ca0abf0f"
+    },
+    {
+      "ref": "docs/lanes/c4/DFT0_EXECUTION_v33.md",
+      "sha256": "7f814a7e7e6dac8b1e6d84c70263a1988b8c40ae35cebde7dad5119410784eb4"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c4/baselines/v33_training.py": "819c3d37dcc913851012065d347affd38f04e9a6139720061272969aa0a735b9",
+    "src/lanes/c4/baselines/v33_contract.py": "b8d731de621e0ee6e3b03113bd2b922ca109c43daf12698690d555dd813f3ec9",
+    "src/lanes/c4/baselines/v33_precision.py": "7a6f7e59b97e59993b618beb14376d853fd65a301f0b5f7c91d4f000955165aa",
+    "src/lanes/c4/baselines/dft0_command.py": "4eca5d66272479b6012ab8dc56e57e1a5592cdc0efb65e658c2f911c93e17976",
+    "scripts/lanes/c4/guards.py": "02019444bc189003e9f640405227dbfa4245701ec96562ae1067871df406ca31",
+    "scripts/lanes/c4/job_c4.py": "cba4d779f1630513414809a0548f77e1a76a302052a8615e65141844b184f0fb",
+    "scripts/lanes/c4/v33_training_controls_worker.py": "92e92c3042a7c76da01e7bedc1f1927139228cc06cec9aa33e4bbfd3e34e9e1f",
+    "tests/lanes/c4/test_v33_training.py": "c0bce6d3cafcb87a9082d7d0bd5f81ca85512cbadfeb95d08b98baaa8080b17c"
+  },
+  "script_sha256": "a450b3bd480fcc7b1c8c1e18e38d511bc3dfee2741239fde213f9c5a78a00bac",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-training-controls-r1/collected/c4-v33-training-controls/result.json",
+      "bytes": 1284,
+      "sha256": "e4be13bdb0879949bbd56c962ff7dd21646b8696f768d244a08561cc0f481ad8"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-training-controls-r1/collected/c4-v33-training-controls/tests.log",
+      "bytes": 1475,
+      "sha256": "98d0bac52025e136a8270933fc7d3548c47725081cbba0218e9c4c5f4f6c5e8a"
+    }
+  ],
+  "start_utc": "2026-11-20T08:41:30.390457+00:00",
+  "end_utc": "2026-11-20T08:41:57.824754+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T08:38:39.952365+00:00",
+  "result_path": "c4-v33-training-controls/result.json",
+  "collect_roots": [
+    "c4-v33-training-controls",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "guard-test",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "collect_paths": [
+    "c4-v33-training-controls/result.json",
+    "c4-v33-training-controls/tests.log"
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v33.md",
+      "sha256": "3f0a4fc274762a86df588683ec9303002c3bc912a038d0fb493e9487b3b0440f"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "7c3fffc03713cec27b26cffb703fd840c48f8aa6adb60429732aea63c3fc1865"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "93ded6024d8e3d228a102b0e66ad3106ebc273450c6a61a86bdaecb0c95d45f9"
+    },
+    {
+      "name": "BASELINE_PLAN_v33.md",
+      "sha256": "f2c2d731c120923ecff575c1f32d8fa02806b5b33c1d5f43ca2a2249295e50af"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "68cd670288c5d834a357a69e60945b5aa7fd455365f564b83df7c0710c4ef6b2"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T08:40:22.329988+00:00",
+  "submission_commit": "97059085f9fc4929fa771df21d0239fab077a7af",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T08:40:18.806699+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T08:40:22.243590+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-v33-training-controls-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 30,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T08:41:30.389980+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 74,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146160217,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T08:41:55.547856+00:00",
+  "remote_log": {
+    "kernel_ref": "hoangan269/sc203-c4-v33-training-controls-r1",
+    "bytes": 796,
+    "sha256": "b199ea264dca17152b510434d9581e55dd22c005e1c01c115f0cc63a6027e496",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": 0,
+  "cpu_hours": 6.519998166666596e-05
+}

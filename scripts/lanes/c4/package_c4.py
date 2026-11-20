@@ -67,6 +67,11 @@ def package(name, account, files, spec, inputs, *, phase, result_root,
         result_path=result_root+'/result.json',collect_roots=[result_root,'runtime-lock.json'],
         study='C4',authority=dict(authority) if authority is not None else
             dict(phase=phase,official_split='train'),new_test_compute=False)
+    if phase == 'v33-dev-fit':
+        manifest['v33_input_manifest'] = spec['input_manifest']
+    if phase == 'v33-pool-train':
+        manifest['training_contract'] = spec['training_contract']
+        manifest['timeout_s'] = spec['training_contract']['server_timeout_s']
     assert manifest['authority']['phase'] == phase
     science_allowed(manifest)
     for name_,value in [('kernel-metadata.json',meta),('manifest.json',manifest)]:

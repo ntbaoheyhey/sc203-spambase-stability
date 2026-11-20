@@ -1,0 +1,432 @@
+{
+  "schema": "sc203-c4-dft0-delivery-v1",
+  "utc": "2026-11-20T08:58:09.797081+00:00",
+  "c2_delivery_commit": "6c632823c02d8d8ed967e76b40751445189f17d2",
+  "c2_remote_head_at_read": "6c632823c02d8d8ed967e76b40751445189f17d2",
+  "c2_official_recipe_path": "outputs/lanes/c2/shared_smoke_recipe_v33.json",
+  "c2_official_recipe_sha256": "0bb468b40b67ddfd219dfa82509dba8634dfe507e0bf619a36a87c2d275aca4e",
+  "c2_spec": {
+    "mode": "train",
+    "output_name": "iad-train",
+    "runtime": {
+      "dataset_ref": "sirvesta128/sc203-v25-offline-wheels-20261115",
+      "archive_sha256": "9d2fd976c0eb7c40f5117d591c295579a80a03c248237f1f917d6afd137ce352",
+      "archive_bytes": 25876480,
+      "wheels": [
+        {
+          "package": "transformers",
+          "version": "4.57.1",
+          "filename": "transformers-4.57.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/71/d3/c16c3b3cf7655a67db1144da94b021c200ac1303f82428f2beef6c2e72bb/transformers-4.57.1-py3-none-any.whl",
+          "size": 11990925,
+          "sha256": "b10d05da8fa67dc41644dbbf9bc45a44cb86ae33da6f9295f5fbf5b7890bd267",
+          "upstream_metadata_sha256": "7578836774f9bbc5cc6f048cb49782b566d36843ef7962ba258fde29dc22fe90",
+          "source": "https://pypi.org/pypi/transformers/4.57.1/json"
+        },
+        {
+          "package": "diffusers",
+          "version": "0.35.1",
+          "filename": "diffusers-0.35.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/06/a7/c53f294f34d9e1584388721b3d7aa024ea1ac46e86d0c302fc3db40ed960/diffusers-0.35.1-py3-none-any.whl",
+          "size": 4121424,
+          "sha256": "fe29ff10200970c7c5934c6488c213e2a77a03dad5e6fa00bbd8e1d04234cb0e",
+          "upstream_metadata_sha256": "081aa046d81b7c1cca567e31e7dce0b05427ae3da34711c3a9061afcda1fd0f0",
+          "source": "https://pypi.org/pypi/diffusers/0.35.1/json"
+        },
+        {
+          "package": "accelerate",
+          "version": "1.11.0",
+          "filename": "accelerate-1.11.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/77/85/85951bc0f9843e2c10baaa1b6657227056095de08f4d1eea7d8b423a6832/accelerate-1.11.0-py3-none-any.whl",
+          "size": 375777,
+          "sha256": "a628fa6beb069b8e549460fc449135d5bd8d73e7a11fd09f0bc9fc4ace7f06f1",
+          "upstream_metadata_sha256": "7c502da6eb0970a5f09a5a51ee43963eec84bc0961b1c5f74750b42b3d941001",
+          "source": "https://pypi.org/pypi/accelerate/1.11.0/json"
+        },
+        {
+          "package": "huggingface-hub",
+          "version": "0.36.0",
+          "filename": "huggingface_hub-0.36.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/cb/bd/1a875e0d592d447cbc02805fd3fe0f497714d6a2583f59d14fa9ebad96eb/huggingface_hub-0.36.0-py3-none-any.whl",
+          "size": 566094,
+          "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d",
+          "upstream_metadata_sha256": "43e675d47840ae02ba3507750b371722a11b665861751a47f4475f0488c97f1c",
+          "source": "https://pypi.org/pypi/huggingface-hub/0.36.0/json"
+        },
+        {
+          "package": "tokenizers",
+          "version": "0.22.1",
+          "filename": "tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/d0/c6/dc3a0db5a6766416c32c034286d7c2d406da1f498e4de04ab1b8959edd00/tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "size": 3250221,
+          "sha256": "e2ef6063d7a84994129732b47e7915e8710f27f99f3a3260b8a38fc7ccd083f4",
+          "upstream_metadata_sha256": "5d6fd3c3adcd691247f9aaf656d27cf8e1f092c75ac038e102d48adea74b0f2e",
+          "source": "https://pypi.org/pypi/tokenizers/0.22.1/json"
+        }
+      ]
+    },
+    "code_commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+    "recipe": {
+      "no_x": false,
+      "latent_source": "oracle",
+      "steps": 200,
+      "frames": 96,
+      "halo_frames": 16,
+      "width": 32,
+      "accumulation": 4,
+      "lr": 0.0001,
+      "seed": 20333,
+      "precision": "fp32",
+      "gradient_checkpointing": true,
+      "disable_cudnn": false,
+      "save_every": 50,
+      "session_seconds": 7020,
+      "run_gpu_hours": 10,
+      "resume": null,
+      "resume_sha256": null,
+      "require_sources": 8,
+      "probe_sources": 8
+    },
+    "c3_data": {
+      "kernel_ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+      "split": "POOL_TRAIN",
+      "result_path": "outputs/lanes/c2/c3_stage8_v33.json",
+      "result_sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    "embedded_hashes": {
+      "iad/__init__.py": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb",
+      "iad/checkpoint.py": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00",
+      "iad/data.py": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b",
+      "iad/losses.py": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3",
+      "iad/model.py": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083",
+      "iad/train.py": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50",
+      "test_iad.py": "80907d55061a69dc64610e20e1072d30f309a5e56890e8a04df87c3968ed6b2b"
+    }
+  },
+  "dft0_spec": {
+    "mode": "train",
+    "output_name": "c4-v33-dft0-e2a",
+    "runtime": {
+      "dataset_ref": "sirvesta128/sc203-v25-offline-wheels-20261115",
+      "archive_sha256": "9d2fd976c0eb7c40f5117d591c295579a80a03c248237f1f917d6afd137ce352",
+      "archive_bytes": 25876480,
+      "wheels": [
+        {
+          "package": "transformers",
+          "version": "4.57.1",
+          "filename": "transformers-4.57.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/71/d3/c16c3b3cf7655a67db1144da94b021c200ac1303f82428f2beef6c2e72bb/transformers-4.57.1-py3-none-any.whl",
+          "size": 11990925,
+          "sha256": "b10d05da8fa67dc41644dbbf9bc45a44cb86ae33da6f9295f5fbf5b7890bd267",
+          "upstream_metadata_sha256": "7578836774f9bbc5cc6f048cb49782b566d36843ef7962ba258fde29dc22fe90",
+          "source": "https://pypi.org/pypi/transformers/4.57.1/json"
+        },
+        {
+          "package": "diffusers",
+          "version": "0.35.1",
+          "filename": "diffusers-0.35.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/06/a7/c53f294f34d9e1584388721b3d7aa024ea1ac46e86d0c302fc3db40ed960/diffusers-0.35.1-py3-none-any.whl",
+          "size": 4121424,
+          "sha256": "fe29ff10200970c7c5934c6488c213e2a77a03dad5e6fa00bbd8e1d04234cb0e",
+          "upstream_metadata_sha256": "081aa046d81b7c1cca567e31e7dce0b05427ae3da34711c3a9061afcda1fd0f0",
+          "source": "https://pypi.org/pypi/diffusers/0.35.1/json"
+        },
+        {
+          "package": "accelerate",
+          "version": "1.11.0",
+          "filename": "accelerate-1.11.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/77/85/85951bc0f9843e2c10baaa1b6657227056095de08f4d1eea7d8b423a6832/accelerate-1.11.0-py3-none-any.whl",
+          "size": 375777,
+          "sha256": "a628fa6beb069b8e549460fc449135d5bd8d73e7a11fd09f0bc9fc4ace7f06f1",
+          "upstream_metadata_sha256": "7c502da6eb0970a5f09a5a51ee43963eec84bc0961b1c5f74750b42b3d941001",
+          "source": "https://pypi.org/pypi/accelerate/1.11.0/json"
+        },
+        {
+          "package": "huggingface-hub",
+          "version": "0.36.0",
+          "filename": "huggingface_hub-0.36.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/cb/bd/1a875e0d592d447cbc02805fd3fe0f497714d6a2583f59d14fa9ebad96eb/huggingface_hub-0.36.0-py3-none-any.whl",
+          "size": 566094,
+          "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d",
+          "upstream_metadata_sha256": "43e675d47840ae02ba3507750b371722a11b665861751a47f4475f0488c97f1c",
+          "source": "https://pypi.org/pypi/huggingface-hub/0.36.0/json"
+        },
+        {
+          "package": "tokenizers",
+          "version": "0.22.1",
+          "filename": "tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/d0/c6/dc3a0db5a6766416c32c034286d7c2d406da1f498e4de04ab1b8959edd00/tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "size": 3250221,
+          "sha256": "e2ef6063d7a84994129732b47e7915e8710f27f99f3a3260b8a38fc7ccd083f4",
+          "upstream_metadata_sha256": "5d6fd3c3adcd691247f9aaf656d27cf8e1f092c75ac038e102d48adea74b0f2e",
+          "source": "https://pypi.org/pypi/tokenizers/0.22.1/json"
+        }
+      ]
+    },
+    "code_commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+    "recipe": {
+      "no_x": true,
+      "latent_source": "oracle",
+      "steps": 200,
+      "frames": 96,
+      "halo_frames": 16,
+      "width": 32,
+      "accumulation": 4,
+      "lr": 0.0001,
+      "seed": 20333,
+      "precision": "fp32",
+      "gradient_checkpointing": true,
+      "disable_cudnn": false,
+      "save_every": 50,
+      "session_seconds": 7020,
+      "run_gpu_hours": 10,
+      "resume": null,
+      "resume_sha256": null,
+      "require_sources": 8,
+      "probe_sources": 8
+    },
+    "c3_data": {
+      "kernel_ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+      "split": "POOL_TRAIN",
+      "result_path": "outputs/lanes/c2/c3_stage8_v33.json",
+      "result_sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    "embedded_hashes": {
+      "iad/__init__.py": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb",
+      "iad/checkpoint.py": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00",
+      "iad/data.py": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b",
+      "iad/losses.py": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3",
+      "iad/model.py": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083",
+      "iad/train.py": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50",
+      "test_iad.py": "80907d55061a69dc64610e20e1072d30f309a5e56890e8a04df87c3968ed6b2b"
+    }
+  },
+  "c2_files": {
+    "iad/__init__.py": "\"\"\"Input-aware Oobleck decoding. Scientific data and checkpoints stay on Kaggle.\"\"\"\n",
+    "iad/checkpoint.py": "\"\"\"Atomic resume of learned state, optimizer, scaler, RNG and recipe.\"\"\"\nfrom pathlib import Path\nimport os\nimport random\nimport torch\n\n\ndef save_checkpoint(path, model, optimizer, scaler, *, recipe, step, elapsed_seconds, progress=None):\n    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)\n    state = dict(schema=1, learned=model.learned_state(), optimizer=optimizer.state_dict(),\n                 scaler=scaler.state_dict(), recipe=recipe, step=step, progress=progress or {},\n                 elapsed_seconds=elapsed_seconds, rng_torch=torch.get_rng_state(),\n                 rng_python=random.getstate(),\n                 rng_cuda=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [])\n    temp = path.with_suffix(path.suffix + \".tmp\")\n    with temp.open(\"wb\") as stream:\n        torch.save(state, stream)\n        stream.flush()\n        os.fsync(stream.fileno())\n    os.replace(temp, path)\n\n\ndef load_checkpoint(path, model, optimizer, scaler, *, recipe, expected_sha256, progress=None):\n    from .data import file_hash\n    if file_hash(path) != expected_sha256:\n        raise ValueError(\"Resume checkpoint hash mismatch\")\n    # Only our own hash-bound checkpoint; never load an untrusted pickle.\n    state = torch.load(path, map_location=\"cpu\", weights_only=False)\n    if state[\"schema\"] != 1 or state[\"recipe\"] != recipe:\n        raise ValueError(\"Resume recipe differs: create an explicit new run instead\")\n    model.load_learned_state(state[\"learned\"])\n    optimizer.load_state_dict(state[\"optimizer\"])\n    scaler.load_state_dict(state[\"scaler\"])\n    torch.set_rng_state(state[\"rng_torch\"])\n    random.setstate(state[\"rng_python\"])\n    if progress is not None:\n        progress.update(state.get(\"progress\", {}))\n    if state[\"rng_cuda\"]:\n        if not torch.cuda.is_available() or len(state[\"rng_cuda\"]) != torch.cuda.device_count():\n            raise ValueError(\"Resume CUDA device topology differs\")\n        torch.cuda.set_rng_state_all(state[\"rng_cuda\"])\n    return state[\"step\"], state[\"elapsed_seconds\"]\n",
+    "iad/data.py": "\"\"\"C3-owned manifests; source-balanced, stateless sampling across resumes.\"\"\"\nfrom __future__ import annotations\nfrom collections import OrderedDict, defaultdict\nfrom hashlib import sha256\nimport json\nfrom pathlib import Path\nimport random\nimport numpy as np\nimport soundfile as sf\nimport torch\n\n\ndef file_hash(path):\n    h = sha256()\n    with Path(path).open(\"rb\") as f:\n        for chunk in iter(lambda: f.read(1024*1024), b\"\"):\n            h.update(chunk)\n    return h.hexdigest()\n\n\ndef c3_waveform_rows(spec, split, split_lock_sha256):\n    \"\"\"Read C3's released stage result without rewriting its membership or hashes.\"\"\"\n    if (spec.get(\"campaign\") != \"v33\" or spec.get(\"status\") != \"COMPLETE\"\n            or spec.get(\"failures\") or not split_lock_sha256\n            or spec.get(\"split_lock_sha256\") != split_lock_sha256):\n        raise ValueError(\"Incomplete C3 waveform release or different split lock\")\n    records = spec[\"rows\"]\n    if not records or spec[\"n_complete\"] != len(records) or spec[\"n_requested\"] != len(records):\n        raise ValueError(\"C3 release membership is incomplete\")\n    rows = []\n    for record in records:\n        if (record[\"split\"] != split or record[\"inner_split\"] != \"train\"\n                or record[\"split_lock_sha256\"] != split_lock_sha256\n                or record[\"sample_rate\"] != 44100 or record[\"channels\"] != 2):\n            raise ValueError(\"C3 record violates split or native audio contract\")\n        row_id = record[\"row_id\"]\n        if Path(row_id).name != row_id or row_id in (\"\", \".\", \"..\"):\n            raise ValueError(\"Unsafe C3 row ID\")\n        start, end = record[\"score_support\"]\n        if start != 0 or end <= start or end > record[\"frames\"] or end % 2048:\n            raise ValueError(\"C3 support must be native, unpadded and aligned to the latent hop\")\n        files = {item[\"name\"]: item for item in record[\"files\"]}\n        if len(files) != len(record[\"files\"]):\n            raise ValueError(\"Duplicate C3 files\")\n        def item(arm):\n            source = files[arm+\".flac\"]\n            if source[\"sha256\"] != record[arm+\"_flac_sha256\"]:\n                raise ValueError(\"C3 file and record hashes differ\")\n            return dict(path=str(Path(\"items\")/row_id/source[\"name\"]),\n                        sha256=source[\"sha256\"], bytes=source[\"bytes\"],\n                        frames=record[\"frames\"], pcm_float32_sha256=record[arm+\"_pcm_float32_sha256\"])\n        rows.append(dict(source_id=str(record[\"source_id\"]), variant_id=row_id,\n                         row_id=row_id, group=\"+\".join(record[\"groups\"]), groups=record[\"groups\"],\n                         degradations=record[\"types\"], support_samples=end,\n                         clean=item(\"C\"), degraded=item(\"X\"), c3_record=record))\n    return rows\n\n\nclass AudioManifest:\n    def __init__(self, path, expected_hash, split, root, cache_items=8, split_lock_sha256=None):\n        self.path = Path(path)\n        if file_hash(path) != expected_hash:\n            raise ValueError(\"C3 manifest SHA256 mismatch\")\n        self.digest = expected_hash\n        self.spec = json.loads(self.path.read_text())\n        if split not in (\"POOL_TRAIN\", \"DEV_FIT\"):\n            raise ValueError(\"C2 only reads POOL_TRAIN/DEV_FIT\")\n        if self.spec.get(\"campaign\") == \"v33\":\n            self.rows = c3_waveform_rows(self.spec, split, split_lock_sha256)\n        else:\n            # Synthetic fixtures and the earlier explicit tensor contract only.\n            if self.spec.get(\"owner\") != \"C3\" or self.spec.get(\"schema\") != 1 or self.spec[\"split\"] != split:\n                raise ValueError(\"Expected C3 manifest for the requested split\")\n            if self.spec[\"sample_rate\"] != 44100 or self.spec[\"latent_hop\"] != 2048:\n                raise ValueError(\"Pinned stereo 44.1 kHz / hop 2048 required\")\n            self.rows = self.spec[\"rows\"]\n        self.root = Path(root).resolve()\n        if not self.rows:\n            raise ValueError(\"Empty split\")\n        self.by_source = defaultdict(list)\n        ids = set()\n        for row in self.rows:\n            key = (str(row[\"source_id\"]), str(row[\"variant_id\"]))\n            if key in ids or not row[\"group\"] or not row[\"degradations\"]:\n                raise ValueError(\"Duplicate pair or missing C3 degradation labels\")\n            ids.add(key)\n            self.by_source[key[0]].append(row)\n        self.sources = sorted(self.by_source)\n        self.cache = OrderedDict()\n        self.cache_items = cache_items\n\n    def _path(self, item):\n        p = (self.root / item[\"path\"]).resolve()\n        if not p.is_relative_to(self.root):\n            raise ValueError(\"Manifest path escapes dataset root\")\n        return p\n\n    def _read(self, item, latent=False):\n        p = self._path(item)\n        key = (str(p), item[\"sha256\"], latent)\n        if key in self.cache:\n            self.cache.move_to_end(key)\n            return self.cache[key]\n        if file_hash(p) != item[\"sha256\"]:\n            raise ValueError(\"Mounted file hash mismatch\")\n        if \"bytes\" in item and p.stat().st_size != item[\"bytes\"]:\n            raise ValueError(\"Mounted file byte count differs\")\n        if latent:\n            if item.get(\"layout\") != \"CT\" or item.get(\"hop\") != 2048:\n                raise ValueError(\"Latent must explicitly bind CT layout and hop\")\n            value = np.load(p, allow_pickle=False)\n            if value.ndim != 2 or value.shape[0] != 64:\n                raise ValueError(\"Expected 64,T latent .npy\")\n        else:\n            value, sr = sf.read(p, dtype=\"float32\", always_2d=True)\n            if sr != 44100 or value.shape[1] != 2:\n                raise ValueError(\"No implicit resampling, mono duplication or normalization\")\n            if \"frames\" in item and value.shape[0] != item[\"frames\"]:\n                raise ValueError(\"Decoded native length differs from C3 record\")\n            if \"pcm_float32_sha256\" in item and sha256(value.tobytes()).hexdigest() != item[\"pcm_float32_sha256\"]:\n                raise ValueError(\"Decoded float32 waveform differs from C3 hash\")\n            value = value.T\n        if not np.isfinite(value).all():\n            raise ValueError(\"Nonfinite input\")\n        result = torch.from_numpy(np.array(value, dtype=np.float32, copy=True))\n        self.cache[key] = result\n        while len(self.cache) > self.cache_items:\n            self.cache.popitem(last=False)\n        return result\n\n    def crop(self, row, *, start, frames, latent_source, no_x):\n        c = self._read(row[\"clean\"])\n        x = None if no_x else self._read(row[\"degraded\"])\n        z = self._read(row[\"latent\"], latent=True) if latent_source == \"sonic\" else None\n        supports = [c.shape[-1], row[\"support_samples\"]]\n        if x is not None:\n            supports.append(x.shape[-1])\n        if z is not None:\n            supports.append(z.shape[-1] * 2048)\n        length = frames * 2048\n        if start < 0 or start % 2048 or start + length > min(supports):\n            raise ValueError(\"Crop exceeds common native support\")\n        sl = slice(start, start+length)\n        return (c[:, sl].clone(), None if x is None else x[:, sl].clone(),\n                None if z is None else z[:, start//2048:start//2048+frames].clone())\n\n    def sample(self, seed, index, *, frames, latent_source, no_x):\n        rng = random.Random(f\"{seed}:{index}\")\n        source = self.sources[rng.randrange(len(self.sources))]\n        rows = self.by_source[source]\n        row = rows[rng.randrange(len(rows))]\n        support = int(row[\"support_samples\"])\n        maximum = support//2048 - frames\n        if maximum < 0:\n            raise ValueError(\"Source too short: C3 must declare eligibility, no silent replacement\")\n        start = rng.randrange(maximum+1)*2048\n        values = self.crop(row, start=start, frames=frames, latent_source=latent_source, no_x=no_x)\n        return values, dict(source_id=source, variant_id=row[\"variant_id\"],\n                            start_sample=start, frames=frames, group=row[\"group\"])\n\n    def fixed_probes(self, seed, frames, maximum_sources=8):\n        \"\"\"One fixed window per source; fixed before training and unchanged on resume.\"\"\"\n        probes = []\n        for source in self.sources[:maximum_sources]:\n            rng = random.Random(f\"probe:{seed}:{source}\")\n            rows = self.by_source[source]\n            row = rows[rng.randrange(len(rows))]\n            maximum = int(row[\"support_samples\"])//2048 - frames\n            if maximum < 0:\n                raise ValueError(\"Fixed probe source is too short\")\n            probes.append(dict(source_id=source, variant_id=row[\"variant_id\"],\n                               start_sample=rng.randrange(maximum+1)*2048, frames=frames))\n        return probes\n\n\ndef assert_source_disjoint(train, dev):\n    if set(train.sources) & set(dev.sources):\n        raise ValueError(\"POOL_TRAIN and DEV_FIT overlap by source\")\n",
+    "iad/losses.py": "\"\"\"Reconstruction objectives; no perceptual evaluator is optimized.\"\"\"\nimport torch\nfrom torch import nn\n\n\nclass ReconstructionLoss(nn.Module):\n    def __init__(self, fft_sizes=(512, 1024, 2048), waveform_weight=1.0, spectral_weight=1.0):\n        super().__init__()\n        self.fft_sizes = tuple(fft_sizes)\n        self.waveform_weight = waveform_weight\n        self.spectral_weight = spectral_weight\n        for n in self.fft_sizes:\n            self.register_buffer(f\"window_{n}\", torch.hann_window(n), persistent=False)\n\n    def forward(self, predicted, target):\n        if predicted.shape != target.shape or predicted.ndim != 3:\n            raise ValueError(\"Loss requires aligned B,C,T without gain/lag fitting\")\n        # STFT/log/norm stay FP32 under AMP.\n        with torch.autocast(device_type=predicted.device.type, enabled=False):\n            p, t = predicted.float(), target.float()\n            wave = (p - t).abs().mean()\n            p, t = p.flatten(0, 1), t.flatten(0, 1)\n            spectral = p.new_zeros(())\n            for n in self.fft_sizes:\n                if p.shape[-1] < n:\n                    raise ValueError(\"Scored crop is shorter than STFT window\")\n                args = dict(n_fft=n, hop_length=n//4, win_length=n,\n                            window=getattr(self, f\"window_{n}\"), center=False, return_complex=True)\n                a = torch.stft(p, **args).abs().clamp_min(1e-5)\n                b = torch.stft(t, **args).abs().clamp_min(1e-5)\n                sc = (a-b).flatten(1).norm(dim=1) / b.flatten(1).norm(dim=1).clamp_min(1e-5)\n                spectral = spectral + sc.mean() + (a.log()-b.log()).abs().mean()\n            spectral = spectral / len(self.fft_sizes)\n            loss = self.waveform_weight * wave + self.spectral_weight * spectral\n        return loss, {\"wave_l1\": wave.detach(), \"mrstft\": spectral.detach()}\n",
+    "iad/model.py": "\"\"\"CFW-style 1-D residuals around the pinned Diffusers Oobleck decoder.\"\"\"\nfrom __future__ import annotations\nimport math\nimport torch\nfrom torch import nn\nfrom torch.utils.checkpoint import checkpoint\n\n\nclass Fusion(nn.Module):\n    def __init__(self, channels: int, width: int):\n        super().__init__()\n        self.x_proj = nn.Conv1d(channels, width, 1)\n        self.d_proj = nn.Conv1d(channels, width, 1)\n        self.mix = nn.Sequential(nn.Conv1d(width * 2, width, 3, padding=1), nn.SiLU())\n        self.out = nn.Conv1d(width, channels, 1)\n        nn.init.zeros_(self.out.weight)\n        nn.init.zeros_(self.out.bias)\n\n    def forward(self, x, h):\n        if x.shape != h.shape:\n            raise ValueError(\"X and decoder features must have identical shape; no interpolation\")\n        return self.out(self.mix(torch.cat((self.x_proj(x), self.d_proj(h)), dim=1)))\n\n\nclass IADDecoder(nn.Module):\n    \"\"\"No hooks or copy of weight_norm modules. w=0 calls the original decoder.\n\n    no_x=True is full-decoder fine-tuning (DFT0), not parameter-matched PEFT.\n    It never consumes X. Strength control applies only to the frozen-base IAD.\n    \"\"\"\n    def __init__(self, vae, width=32, no_x=False, gradient_checkpointing=False):\n        super().__init__()\n        if width < 1 or not hasattr(vae.decoder, \"block\"):\n            raise ValueError(\"Expected Diffusers Oobleck with positive adapter width\")\n        self.vae = vae.requires_grad_(False).eval()\n        self.no_x = bool(no_x)\n        self.width = width\n        self.gradient_checkpointing = gradient_checkpointing\n        self.hop = math.prod(int(b.conv_t1.stride[0]) for b in vae.decoder.block)\n        self.channels = [int(b.conv_t1.out_channels) for b in vae.decoder.block]\n        if len(vae.encoder.block) != len(self.channels):\n            raise ValueError(\"Encoder/decoder depth mismatch\")\n        if self.no_x:\n            self.vae.decoder.requires_grad_(True)\n            self.adapters = nn.ModuleList()\n        else:\n            self.adapters = nn.ModuleList(Fusion(c, width) for c in self.channels)\n\n    def train(self, mode=True):\n        super().train(mode)\n        self.vae.eval()\n        self.vae.decoder.train(mode and self.no_x)\n        return self\n\n    @torch.no_grad()\n    def encode_clean(self, clean):\n        return self.vae.encode(clean).latent_dist.mode().detach()\n\n    @torch.no_grad()\n    def x_features(self, x):\n        h = self.vae.encoder.conv1(x)\n        features = [h]\n        # Stop before the latent bottleneck: all five decoder scales have a match.\n        for block in list(self.vae.encoder.block)[:-1]:\n            h = block(h)\n            features.append(h)\n        return list(reversed(features))\n\n    def forward(self, z, x=None, *, w=1.0):\n        if not isinstance(w, (int, float)) or not math.isfinite(w) or not 0 <= w <= 1:\n            raise ValueError(\"w must be finite and in [0, 1]\")\n        if self.no_x:\n            if x is not None:\n                raise ValueError(\"--no-x forbids passing X\")\n            if w != 1:\n                raise ValueError(\"DFT0 has no frozen reference for a w sweep\")\n        elif w == 0:\n            return self.vae.decoder(z)\n        if z.ndim != 3 or z.shape[0] < 1 or not torch.isfinite(z).all():\n            raise ValueError(\"Expected finite nonempty B,C,T latents\")\n        features = None\n        if not self.no_x:\n            expected = (z.shape[0], self.vae.config.audio_channels, z.shape[-1] * self.hop)\n            if x is None or tuple(x.shape) != expected or not torch.isfinite(x).all():\n                raise ValueError(\"X must match exact latent support and audio channels\")\n            if x.device != z.device or x.dtype != z.dtype:\n                raise ValueError(\"X and z dtype/device differ\")\n            features = self.x_features(x)\n        decoder = self.vae.decoder\n        h = decoder.conv1(z)\n        for i, block in enumerate(decoder.block):\n            if self.gradient_checkpointing and self.training and torch.is_grad_enabled():\n                # non-reentrant preserves gradients to adapters even when z is detached.\n                h = checkpoint(block, h, use_reentrant=False)\n            else:\n                h = block(h)\n            if features is not None:\n                h = h + w * self.adapters[i](features[i], h)\n        return decoder.conv2(decoder.snake1(h))\n\n    def trainable_parameters(self):\n        return (p for p in self.parameters() if p.requires_grad)\n\n    def learned_state(self):\n        module = self.vae.decoder if self.no_x else self.adapters\n        return {k: v.detach().cpu().clone() for k, v in module.state_dict().items()}\n\n    def load_learned_state(self, state):\n        module = self.vae.decoder if self.no_x else self.adapters\n        module.load_state_dict(state, strict=True)\n\n    def architecture(self):\n        return dict(no_x=self.no_x, width=self.width, hop=self.hop, channels=self.channels,\n                    trainable_parameters=sum(p.numel() for p in self.trainable_parameters()),\n                    encoder_frozen=not any(p.requires_grad for p in self.vae.encoder.parameters()),\n                    decoder_frozen=not any(p.requires_grad for p in self.vae.decoder.parameters()))\n",
+    "iad/train.py": "\"\"\"Kaggle-only training entry point shared with C4 DFT0.\"\"\"\nfrom __future__ import annotations\nimport argparse\nfrom contextlib import nullcontext\nimport json\nfrom pathlib import Path\nimport random\nimport signal\nimport time\nimport torch\nfrom diffusers import AutoencoderOobleck\nfrom .model import IADDecoder\nfrom .losses import ReconstructionLoss\nfrom .data import AudioManifest, file_hash\nfrom .checkpoint import load_checkpoint, save_checkpoint\n\nVAE_CONFIG_SHA = \"858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9\"\nVAE_WEIGHTS_SHA = \"2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b\"\n\n\ndef load_vae(directory, device):\n    directory = Path(directory)\n    for filename, expected in [(\"config.json\", VAE_CONFIG_SHA),\n                               (\"diffusion_pytorch_model.safetensors\", VAE_WEIGHTS_SHA)]:\n        if file_hash(directory/filename) != expected:\n            raise ValueError(\"Pinned Oobleck asset changed: \" + filename)\n    return AutoencoderOobleck.from_pretrained(str(directory), local_files_only=True).to(device).eval()\n\n\ndef arguments():\n    p = argparse.ArgumentParser(description=__doc__)\n    p.add_argument(\"--manifest\", required=True)\n    p.add_argument(\"--manifest-sha256\", required=True)\n    p.add_argument(\"--split-lock-sha256\", required=True)\n    p.add_argument(\"--data-root\", required=True)\n    p.add_argument(\"--vae-dir\", required=True)\n    p.add_argument(\"--output\", required=True)\n    p.add_argument(\"--code-commit\", required=True)\n    p.add_argument(\"--no-x\", action=\"store_true\")\n    p.add_argument(\"--latent-source\", choices=[\"oracle\", \"sonic\"], required=True)\n    p.add_argument(\"--steps\", type=int, default=200)\n    p.add_argument(\"--frames\", type=int, default=96)\n    p.add_argument(\"--halo-frames\", type=int, default=16)\n    p.add_argument(\"--width\", type=int, default=32)\n    p.add_argument(\"--accumulation\", type=int, default=4)\n    p.add_argument(\"--lr\", type=float, default=1e-4)\n    p.add_argument(\"--seed\", type=int, default=20333)\n    p.add_argument(\"--precision\", choices=[\"fp32\", \"fp16\"], default=\"fp32\")\n    p.add_argument(\"--gradient-checkpointing\", action=\"store_true\")\n    p.add_argument(\"--disable-cudnn\", action=\"store_true\")\n    p.add_argument(\"--save-every\", type=int, default=50)\n    p.add_argument(\"--session-seconds\", type=int, default=3600)\n    p.add_argument(\"--run-gpu-hours\", type=float, required=True)\n    p.add_argument(\"--resume\")\n    p.add_argument(\"--resume-sha256\")\n    p.add_argument(\"--require-sources\", type=int)\n    p.add_argument(\"--probe-sources\", type=int, default=8)\n    return p.parse_args()\n\n\n@torch.no_grad()\ndef evaluate_probes(model, objective, data, probes, latent_source, no_x, halo_frames, device):\n    \"\"\"A fixed source-level TRAIN diagnostic, never a DEV_FIT quality score.\"\"\"\n    rows = []\n    was_training = model.training\n    model.eval()\n    try:\n        for coord in probes:\n            row = next(r for r in data.by_source[coord[\"source_id\"]]\n                       if r[\"variant_id\"] == coord[\"variant_id\"])\n            values = data.crop(row, start=coord[\"start_sample\"], frames=coord[\"frames\"],\n                               latent_source=latent_source, no_x=no_x)\n            c, x, z = [None if v is None else v.unsqueeze(0).to(device) for v in values]\n            if z is None:\n                z = model.encode_clean(c)\n            y = model(z, x)\n            halo = halo_frames*model.hop\n            center = slice(halo, -halo if halo else None)\n            loss, parts = objective(y[..., center], c[..., center])\n            if not torch.isfinite(loss):\n                raise FloatingPointError(\"Nonfinite fixed-probe objective\")\n            rows.append(dict(**coord, loss=float(loss), **{k: float(v) for k,v in parts.items()}))\n    finally:\n        model.train(was_training)\n    return dict(n_sources=len(rows), mean_loss=sum(r[\"loss\"] for r in rows)/len(rows), rows=rows,\n                scope=\"Fixed TRAIN windows; not held-out quality or generalization\")\n\n\ndef train(args):\n    if not (Path(\"/\")/\"kaggle\"/\"working\").is_dir() or not torch.cuda.is_available():\n        raise RuntimeError(\"Scientific training runs only on Kaggle CUDA\")\n    if not 0 < args.session_seconds <= 11*3600 or not 0 < args.run_gpu_hours <= 100:\n        raise ValueError(\"Bound session and run budget before launch\")\n    if args.frames <= 2*args.halo_frames or args.halo_frames < 0:\n        raise ValueError(\"Scored interior must have positive support\")\n    if min(args.steps, args.accumulation, args.save_every, args.lr, args.probe_sources) <= 0:\n        raise ValueError(\"Positive steps, accumulation, save interval and learning rate required\")\n    if bool(args.resume) != bool(args.resume_sha256):\n        raise ValueError(\"Resume needs both file and SHA256\")\n    started = time.monotonic()\n    torch.manual_seed(args.seed); random.seed(args.seed)\n    # C1 canonical PR5 recipe: FP32/no autocast with both TF32 flags enabled.\n    torch.backends.cuda.matmul.allow_tf32 = True\n    torch.backends.cudnn.allow_tf32 = True\n    torch.backends.cudnn.benchmark = False\n    torch.backends.cudnn.enabled = not args.disable_cudnn\n    data = AudioManifest(args.manifest, args.manifest_sha256, \"POOL_TRAIN\", args.data_root,\n                         split_lock_sha256=args.split_lock_sha256)\n    if args.require_sources is not None and len(data.sources) != args.require_sources:\n        raise ValueError(\"Smoke source count differs from declared eight-source panel\")\n    device = torch.device(\"cuda:0\")\n    model = IADDecoder(load_vae(args.vae_dir, device), width=args.width, no_x=args.no_x,\n                       gradient_checkpointing=args.gradient_checkpointing).to(device).train()\n    objective = ReconstructionLoss().to(device)\n    optimizer = torch.optim.AdamW(model.trainable_parameters(), lr=args.lr, weight_decay=0.0)\n    scaler = torch.amp.GradScaler(\"cuda\", enabled=args.precision == \"fp16\")\n    recipe = {k: v for k, v in vars(args).items() if k not in {\n        \"resume\", \"resume_sha256\", \"output\", \"data_root\", \"vae_dir\", \"manifest\", \"session_seconds\"}}\n    recipe.update(vae_config_sha256=VAE_CONFIG_SHA, vae_weights_sha256=VAE_WEIGHTS_SHA,\n                  architecture=model.architecture(), torch_version=torch.__version__,\n                  cuda_version=torch.version.cuda, cudnn_version=torch.backends.cudnn.version(),\n                  gpu_model=torch.cuda.get_device_name(0),\n                  tf32_matmul=torch.backends.cuda.matmul.allow_tf32,\n                  tf32_cudnn=torch.backends.cudnn.allow_tf32,\n                  loss={\"wave_l1\": 1.0, \"mrstft\": 1.0, \"fft_sizes\": [512,1024,2048]})\n    step, previous_seconds = 0, 0.0\n    progress = {}\n    if args.resume:\n        step, previous_seconds = load_checkpoint(args.resume, model, optimizer, scaler,\n                                                  recipe=recipe, expected_sha256=args.resume_sha256,\n                                                  progress=progress)\n    out = Path(args.output); out.mkdir(parents=True, exist_ok=True)\n    (out/\"recipe.json\").write_text(json.dumps(recipe, indent=2)+\"\\n\")\n    stop = [False]\n    def request_stop(signum, frame):\n        stop[0] = True\n    for sig in (signal.SIGTERM, signal.SIGINT):\n        signal.signal(sig, request_stop)\n    # Allocated GPU count, including an unused second T4, is charged conservatively.\n    allocated_gpus = torch.cuda.device_count()\n    history = []\n    halo = args.halo_frames * model.hop\n    remaining = args.run_gpu_hours*3600/allocated_gpus - previous_seconds\n    if remaining <= 0:\n        raise RuntimeError(\"Run budget exhausted; no automatic extension\")\n    deadline_seconds = min(args.session_seconds, remaining)\n    checkpoint_path = out/\"latest.pt\"\n    probes = data.fixed_probes(args.seed, args.frames, args.probe_sources)\n    if step and (progress.get(\"probes\") != probes or \"initial_probe\" not in progress):\n        raise ValueError(\"Resume lacks the original fixed-probe baseline\")\n    if not step:\n        progress.update(probes=probes, initial_probe=evaluate_probes(\n            model, objective, data, probes, args.latent_source, args.no_x, args.halo_frames, device))\n    (out/\"probe_before.json\").write_text(json.dumps(progress[\"initial_probe\"], indent=2)+\"\\n\")\n    save_checkpoint(checkpoint_path, model, optimizer, scaler, recipe=recipe, step=step,\n                    elapsed_seconds=previous_seconds+time.monotonic()-started, progress=progress)\n    with (out/\"train.jsonl\").open(\"a\", buffering=1) as log:\n        while step < args.steps:\n            # Leave 120 seconds for a checkpoint and output finalization.\n            if stop[0] or time.monotonic()-started >= max(0, deadline_seconds-120):\n                break\n            optimizer.zero_grad(set_to_none=True)\n            accumulated = 0.0\n            coordinates = []\n            for micro in range(args.accumulation):\n                values, coord = data.sample(args.seed, step*args.accumulation+micro,\n                                            frames=args.frames, latent_source=args.latent_source,\n                                            no_x=args.no_x)\n                c, x, z = [None if v is None else v.unsqueeze(0).to(device) for v in values]\n                # Oracle latents use deterministic full-precision mode, never posterior samples.\n                if z is None:\n                    z = model.encode_clean(c)\n                context = torch.autocast(\"cuda\", dtype=torch.float16) if args.precision == \"fp16\" else nullcontext()\n                with context:\n                    y = model(z, x)\n                center = slice(halo, -halo if halo else None)\n                loss, parts = objective(y[..., center], c[..., center])\n                if not torch.isfinite(loss):\n                    raise FloatingPointError(\"Nonfinite objective; preserve latest checkpoint and diagnose\")\n                scaler.scale(loss/args.accumulation).backward()\n                accumulated += float(loss.detach())/args.accumulation\n                coordinates.append(coord)\n            scaler.unscale_(optimizer)\n            norm = torch.nn.utils.clip_grad_norm_(list(model.trainable_parameters()), 1.0,\n                                                  error_if_nonfinite=True)\n            scaler.step(optimizer); scaler.update()\n            step += 1\n            row = dict(step=step, loss=accumulated, grad_norm=float(norm), samples=coordinates,\n                       seconds=previous_seconds+time.monotonic()-started)\n            log.write(json.dumps(row)+\"\\n\"); history.append(accumulated)\n            if step % args.save_every == 0 or step == args.steps:\n                save_checkpoint(checkpoint_path, model, optimizer, scaler, recipe=recipe,\n                                step=step, elapsed_seconds=previous_seconds+time.monotonic()-started,\n                                progress=progress)\n        save_checkpoint(checkpoint_path, model, optimizer, scaler, recipe=recipe, step=step,\n                        elapsed_seconds=previous_seconds+time.monotonic()-started, progress=progress)\n    final_probe = None\n    if step == args.steps:\n        final_probe = evaluate_probes(model, objective, data, probes, args.latent_source,\n                                     args.no_x, args.halo_frames, device)\n        (out/\"probe_after.json\").write_text(json.dumps(final_probe, indent=2)+\"\\n\")\n    result = dict(status=\"COMPLETE\" if step == args.steps else \"RESUME_REQUIRED\", step=step,\n                  sources=len(data.sources), checkpoint_sha256=file_hash(checkpoint_path),\n                  architecture=model.architecture(), latent_source=args.latent_source,\n                  no_x=args.no_x, elapsed_training_seconds=previous_seconds+time.monotonic()-started,\n                  allocated_gpus=allocated_gpus,\n                  max_cuda_memory_bytes=torch.cuda.max_memory_allocated(),\n                  scientific_quality_evaluated=False,\n                  fixed_probe_before=progress[\"initial_probe\"], fixed_probe_after=final_probe,\n                  fixed_probe_loss_decreased=(final_probe[\"mean_loss\"] < progress[\"initial_probe\"][\"mean_loss\"]\n                                             if final_probe else None),\n                  recent_loss_first10=sum(history[:10])/len(history[:10]) if history else None,\n                  recent_loss_last10=sum(history[-10:])/len(history[-10:]) if history else None)\n    (out/\"result.json\").write_text(json.dumps(result, indent=2)+\"\\n\")\n    print(json.dumps(result), flush=True)\n    return result\n\n\nif __name__ == \"__main__\":\n    train(arguments())\n",
+    "test_iad.py": "\"\"\"Numerical mechanics only; run on Kaggle, never as TRAIN quality evidence.\"\"\"\nimport json\nfrom pathlib import Path\nimport tempfile\nimport torch\nfrom diffusers import AutoencoderOobleck\nfrom iad.model import IADDecoder\nfrom iad.losses import ReconstructionLoss\nfrom iad.checkpoint import save_checkpoint, load_checkpoint\nfrom iad.data import AudioManifest, assert_source_disjoint, file_hash\nfrom iad.train import evaluate_probes\n\n\ndef tiny(no_x=False, checkpointing=False):\n    torch.manual_seed(41)\n    vae = AutoencoderOobleck(encoder_hidden_size=4, decoder_channels=4,\n        decoder_input_channels=2, channel_multiples=[1,2], downsampling_ratios=[2,4])\n    return IADDecoder(vae, width=4, no_x=no_x, gradient_checkpointing=checkpointing)\n\n\ndef inputs():\n    g = torch.Generator().manual_seed(203)\n    return torch.randn(1,2,16,generator=g)*0.1, torch.randn(1,2,128,generator=g)*0.1\n\n\ndef one_step(model, optimizer, z, x):\n    optimizer.zero_grad()\n    y = model(z, None if model.no_x else x)\n    loss = (y-x).square().mean()\n    loss.backward(); optimizer.step()\n    return float(loss.detach())\n\n\ndef test_zero_and_off():\n    m=tiny(); z,x=inputs()\n    with torch.no_grad():\n        expected=m.vae.decoder(z)\n        assert torch.equal(expected,m(z,x)), \"Zero-init changed original decoder\"\n        for a in m.adapters:\n            a.out.weight.fill_(0.01)\n        assert torch.equal(expected,m(z,None,w=0)), \"w=0 failed exact reference bypass\"\n        assert not torch.equal(m(z,x),m(z,-x)), \"Trained residual ignores X\"\n    return {\"zero_max_abs\":0.0,\"off_max_abs\":0.0}\n\n\ndef test_gradient_and_no_x():\n    z,x=inputs(); m=tiny(checkpointing=True)\n    (m(z,x)-x).square().mean().backward()\n    assert all(p.grad is None for p in m.vae.parameters())\n    assert all(a.out.weight.grad is not None and a.out.weight.grad.abs().sum()>0 for a in m.adapters)\n    d=tiny(no_x=True)\n    d(z).square().mean().backward()\n    assert any(p.grad is not None for p in d.vae.decoder.parameters())\n    assert all(p.grad is None for p in d.vae.encoder.parameters())\n    try: d(z,x)\n    except ValueError: pass\n    else: raise AssertionError(\"No-X accepted X\")\n    return {\"frozen_base\":True,\"adapter_gradients\":True,\"no_x_is_decoder_ft\":True}\n\n\ndef test_checkpoint_parity():\n    z,x=inputs()\n    a=tiny(checkpointing=False); b=tiny(checkpointing=True)\n    # Identical post-init learned weights exercise gradients through every block.\n    for m in (a,b):\n        for adapter in m.adapters:\n            torch.nn.init.constant_(adapter.out.weight,0.01)\n    ya=a(z,x); yb=b(z,x)\n    assert torch.equal(ya,yb)\n    ya.square().mean().backward(); yb.square().mean().backward()\n    err=max(float((pa.grad-pb.grad).abs().max())\n            for pa,pb in zip(a.trainable_parameters(),b.trainable_parameters()))\n    assert err<1e-7, err\n    return {\"gradient_max_abs\":err}\n\n\ndef test_resume_and_loss():\n    z,x=inputs(); m=tiny(); opt=torch.optim.AdamW(m.trainable_parameters(),lr=0.01)\n    scaler=torch.amp.GradScaler(\"cuda\",enabled=False)\n    losses=[one_step(m,opt,z,x) for _ in range(12)]\n    with tempfile.TemporaryDirectory() as directory:\n        p=Path(directory)/\"resume.pt\"; recipe={\"test\":\"synthetic-only\",\"seed\":41}\n        progress={\"initial_probe\":{\"mean_loss\":1.0},\"probes\":[{\"source_id\":\"synthetic\"}]}\n        save_checkpoint(p,m,opt,scaler,recipe=recipe,step=12,elapsed_seconds=1,progress=progress)\n        expected=one_step(m,opt,z,x)\n        state=m.learned_state()\n        other=tiny(); oo=torch.optim.AdamW(other.trainable_parameters(),lr=0.01)\n        ss=torch.amp.GradScaler(\"cuda\",enabled=False)\n        restored={}\n        step,elapsed=load_checkpoint(p,other,oo,ss,recipe=recipe,expected_sha256=file_hash(p),progress=restored)\n        assert restored==progress\n        actual=one_step(other,oo,z,x)\n        assert step==12 and elapsed==1\n        assert expected==actual, (expected,actual)\n        assert all(torch.equal(v,other.learned_state()[k]) for k,v in state.items())\n        try: load_checkpoint(p,other,oo,ss,recipe={\"changed\":True},expected_sha256=file_hash(p))\n        except ValueError: pass\n        else: raise AssertionError(\"Changed recipe accepted\")\n    assert losses[-1]<losses[0],losses\n    return {\"synthetic_loss_first\":losses[0],\"synthetic_loss_last\":losses[-1],\n            \"resume_loss_abs_error\":abs(expected-actual),\"not_train_smoke\":True}\n\n\ndef test_loss_finite():\n    z,x=inputs(); y=x.clone().requires_grad_()\n    loss,parts=ReconstructionLoss((16,32))(y,x)\n    assert float(loss)==0\n    loss.backward(); assert torch.isfinite(y.grad).all()\n    silence=torch.zeros_like(x,requires_grad=True)\n    loss,_=ReconstructionLoss((16,32))(silence,torch.zeros_like(x))\n    loss.backward(); assert torch.isfinite(silence.grad).all()\n    return {\"identity_loss\":0.0,\"silence_gradients_finite\":True}\n\n\ndef test_manifest_guards():\n    import numpy as np\n    import soundfile as sf\n    with tempfile.TemporaryDirectory() as directory:\n        root=Path(directory); audio=root/\"clean.wav\"\n        sf.write(audio,np.zeros((8192,2),dtype=np.float32),44100,subtype=\"FLOAT\")\n        row={\"source_id\":\"synthetic-1\",\"variant_id\":\"0\",\"group\":\"synthetic\",\n             \"degradations\":[\"synthetic\"],\"support_samples\":8192,\n             \"clean\":{\"path\":\"clean.wav\",\"sha256\":file_hash(audio)},\n             \"degraded\":{\"path\":\"missing-X.wav\",\"sha256\":\"0\"*64}}\n        spec={\"owner\":\"C3\",\"schema\":1,\"split\":\"POOL_TRAIN\",\"sample_rate\":44100,\n              \"latent_hop\":2048,\"rows\":[row]}\n        p=root/\"manifest.json\";p.write_text(json.dumps(spec))\n        train=AudioManifest(p,file_hash(p),\"POOL_TRAIN\",root)\n        values,_=train.sample(3,5,frames=2,latent_source=\"oracle\",no_x=True)\n        assert values[1] is None and values[0].shape==(2,4096)\n        a,ca=train.sample(3,5,frames=2,latent_source=\"oracle\",no_x=True)\n        b,cb=train.sample(3,5,frames=2,latent_source=\"oracle\",no_x=True)\n        assert ca==cb and torch.equal(a[0],b[0])\n        spec[\"split\"]=\"DEV_FIT\";p.write_text(json.dumps(spec))\n        dev=AudioManifest(p,file_hash(p),\"DEV_FIT\",root)\n        try: assert_source_disjoint(train,dev)\n        except ValueError: pass\n        else: raise AssertionError(\"Source leakage accepted\")\n        spec[\"split\"]=\"DEV_GATE\";p.write_text(json.dumps(spec))\n        try: AudioManifest(p,file_hash(p),\"DEV_GATE\",root)\n        except ValueError: pass\n        else: raise AssertionError(\"DEV_GATE accepted by C2\")\n    return {\"no_x_loader_does_not_read_X\":True,\"source_overlap_rejected\":True,\n            \"gate_rejected\":True,\"stateless_sampling\":True}\n\n\ndef test_c3_release_and_fixed_probe():\n    import hashlib\n    import numpy as np\n    import soundfile as sf\n    with tempfile.TemporaryDirectory() as directory:\n        root=Path(directory); item=root/\"items\"/\"synthetic_deg1\";item.mkdir(parents=True)\n        audio=item/\"C.flac\"\n        sf.write(audio,np.zeros((8192,2),dtype=np.float32),44100,subtype=\"PCM_16\")\n        decoded,_=sf.read(audio,dtype=\"float32\",always_2d=True)\n        lock=\"a\"*64\n        record=dict(source_id=\"synthetic\",row_id=item.name,split=\"POOL_TRAIN\",inner_split=\"train\",\n            sample_rate=44100,channels=2,frames=8192,score_support=[0,8192],split_lock_sha256=lock,\n            types=[\"synthetic\"],groups=[\"synthetic\"],C_flac_sha256=file_hash(audio),\n            C_pcm_float32_sha256=hashlib.sha256(decoded.tobytes()).hexdigest(),\n            X_flac_sha256=\"0\"*64,X_pcm_float32_sha256=\"0\"*64,\n            files=[dict(name=\"C.flac\",sha256=file_hash(audio),bytes=audio.stat().st_size),\n                   dict(name=\"X.flac\",sha256=\"0\"*64,bytes=1)])\n        spec=dict(status=\"COMPLETE\",campaign=\"v33\",rows=[record],failures=[],n_requested=1,\n                  n_complete=1,split_lock_sha256=lock)\n        p=root/\"result.json\";p.write_text(json.dumps(spec))\n        data=AudioManifest(p,file_hash(p),\"POOL_TRAIN\",root,split_lock_sha256=lock)\n        probes=data.fixed_probes(20333,2)\n        assert probes==data.fixed_probes(20333,2)\n        model=tiny(no_x=True); model.train()\n        objective=ReconstructionLoss((16,32))\n        before={k:v.clone() for k,v in model.state_dict().items()}\n        a=evaluate_probes(model,objective,data,probes,\"oracle\",True,0,\"cpu\")\n        b=evaluate_probes(model,objective,data,probes,\"oracle\",True,0,\"cpu\")\n        assert a==b and a[\"n_sources\"]==1 and model.training\n        assert all(torch.equal(v,model.state_dict()[k]) for k,v in before.items())\n        try: AudioManifest(p,file_hash(p),\"DEV_FIT\",root,split_lock_sha256=lock)\n        except ValueError: pass\n        else: raise AssertionError(\"Wrong split accepted\")\n        try: AudioManifest(p,file_hash(p),\"POOL_TRAIN\",root,split_lock_sha256=\"b\"*64)\n        except ValueError: pass\n        else: raise AssertionError(\"Wrong split lock accepted\")\n        record[\"C_pcm_float32_sha256\"]=\"0\"*64;p.write_text(json.dumps(spec))\n        invalid=AudioManifest(p,file_hash(p),\"POOL_TRAIN\",root,split_lock_sha256=lock)\n        try: invalid.sample(1,1,frames=2,latent_source=\"oracle\",no_x=True)\n        except ValueError: pass\n        else: raise AssertionError(\"Wrong decoded waveform hash accepted\")\n    return {\"c3_stage_schema\":True,\"no_x_does_not_open_X\":True,\"fixed_probe_repeatable\":True,\n            \"probe_preserves_weights_and_mode\":True,\"split_and_pcm_hash_guards\":True}\n\n\ndef run_all():\n    torch.set_num_threads(2)\n    tests=[test_zero_and_off,test_gradient_and_no_x,test_checkpoint_parity,\n           test_resume_and_loss,test_loss_finite,test_manifest_guards,test_c3_release_and_fixed_probe]\n    rows=[]\n    for test in tests:\n        try: rows.append({\"test\":test.__name__,\"pass\":True,\"details\":test()})\n        except Exception as e: rows.append({\"test\":test.__name__,\"pass\":False,\"error\":repr(e)})\n    return rows\n"
+  },
+  "c2_worker_source": "\"\"\"Kaggle worker for IAD mechanics and the real TRAIN smoke; inputs are embedded pins.\"\"\"\nimport hashlib\nimport importlib.metadata as metadata\nimport importlib.util\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tarfile\nimport time\n\n\ndef digest(path):\n    h = hashlib.sha256()\n    with Path(path).open('rb') as stream:\n        for block in iter(lambda: stream.read(1024*1024), b''):\n            h.update(block)\n    return h.hexdigest()\n\n\ndef offline_runtime(spec):\n    pins = spec['runtime']\n    candidates = list((Path('/')/'kaggle'/'input').rglob('offline-wheels.bin'))\n    assert len(candidates) == 1, 'Expected one pinned offline wheel archive'\n    archive = candidates[0]\n    assert archive.stat().st_size == pins['archive_bytes'] and digest(archive) == pins['archive_sha256']\n    destination = Path.cwd()/'iad-wheels'; destination.mkdir(exist_ok=True)\n    files = {row['filename']:row for row in pins['wheels']}\n    with tarfile.open(archive) as tar:\n        members = {item.name:item for item in tar.getmembers()}\n        for name, row in files.items():\n            item = members[name]\n            assert item.isfile() and item.size == row['size'] and Path(name).name == name\n            path = destination/name\n            with tar.extractfile(item) as source, path.open('wb') as target:\n                target.write(source.read())\n            assert digest(path) == row['sha256']\n    install = []\n    for row in files.values():\n        try:\n            installed = metadata.version(row['package'])\n        except metadata.PackageNotFoundError:\n            installed = None\n        if installed != row['version']:\n            install.append(str(destination/row['filename']))\n    if install:\n        subprocess.run([sys.executable,'-m','pip','install','--quiet','--disable-pip-version-check',\n                        '--no-index','--no-deps',*install],check=True)\n    for row in files.values():\n        assert metadata.version(row['package']) == row['version']\n    return dict(transport='hash-verified offline wheels; no index',\n                archive_sha256=pins['archive_sha256'],\n                packages={name:metadata.version(name) for name in\n                          ['torch','numpy','soundfile','safetensors','diffusers','huggingface-hub']})\n\n\ndef mechanics(code, device='cpu'):\n    import torch\n    from iad.train import load_vae\n    from iad.model import IADDecoder\n    module_spec = importlib.util.spec_from_file_location('test_iad',code/'test_iad.py')\n    tests = importlib.util.module_from_spec(module_spec);module_spec.loader.exec_module(tests)\n    rows = tests.run_all()\n    candidates = list((Path('/')/'kaggle'/'input').glob('**/runtime/vae/vae/config.json'))\n    assert len(candidates) == 1, {'vae_config_mounts':len(candidates)}\n    vae = load_vae(candidates[0].parent, device)\n    model = IADDecoder(vae).to(device).eval()\n    torch.manual_seed(20333)\n    with torch.no_grad():\n        z = torch.randn(1,64,4,device=device)*0.1\n        x = torch.randn(1,2,4*model.hop,device=device)*0.05\n        baseline = vae.decoder(z)\n        zero_error = float((model(z,x)-baseline).abs().max())\n        for adapter in model.adapters:\n            adapter.out.weight.fill_(1e-5)\n        off_error = float((model(z,None,w=0)-baseline).abs().max())\n        changed = model(z,x,w=0.5)\n        full = dict(pass_=zero_error<=1e-6 and off_error<=1e-6\n                    and changed.shape==baseline.shape and bool(torch.isfinite(changed).all()),\n                    architecture=model.architecture(),zero_max_abs=zero_error,\n                    w0_after_update_max_abs=off_error,output_shape=list(baseline.shape),\n                    synthetic_inputs=True,config_sha256=digest(candidates[0]))\n    del model,vae\n    if device != 'cpu':\n        torch.cuda.empty_cache()\n    return dict(all_pass=all(r['pass'] for r in rows) and full['pass_'],tests=rows,full_vae=full),candidates[0].parent\n\n\ndef main(spec, files):\n    working = Path('/')/'kaggle'/'working'\n    assert working.is_dir(), 'Kaggle only'\n    started = time.monotonic()\n    out = working/spec['output_name']; out.mkdir(exist_ok=True)\n    code = working/'iad-code'; code.mkdir(exist_ok=True)\n    stage = 'SOURCE_SETUP'\n    try:\n        for name,body in files.items():\n            relative = Path(name)\n            assert not relative.is_absolute() and '..' not in relative.parts\n            assert hashlib.sha256(body.encode()).hexdigest() == spec['embedded_hashes'][name]\n            path = code/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(body)\n        sys.path.insert(0,str(code))\n        stage = 'OFFLINE_RUNTIME'\n        runtime = offline_runtime(spec)\n        (out/'runtime.json').write_text(json.dumps(runtime,indent=2)+'\\n')\n        import torch\n        torch.set_num_threads(2)\n        torch.backends.cuda.matmul.allow_tf32=True\n        torch.backends.cudnn.allow_tf32=True\n        stage = 'MECHANICS'\n        proof,vae_dir = mechanics(code, 'cuda:0' if spec['mode']=='train' else 'cpu')\n        (out/'mechanics.json').write_text(json.dumps(proof,indent=2)+'\\n')\n        assert proof['all_pass'], 'Inspect retained mechanics.json'\n        if spec['mode'] == 'mechanics':\n            result = dict(status='COMPLETE_IAD_MECHANICS',**proof,runtime=runtime,\n                          wall_s=time.monotonic()-started,gpu_hours=0,scientific_compute=False,\n                          real_train_sources=0,train_200_step_smoke_complete=False,dev_fit_metrics=None)\n        else:\n            from argparse import Namespace\n            from iad.train import train\n            stage = 'TRAIN'\n            data = spec['c3_data']\n            matches = [p for p in (Path('/')/'kaggle'/'input').rglob('c3-v33-waveforms/result.json')\n                       if digest(p)==data['result_sha256']]\n            assert len(matches)==1, 'Exact C3 waveform release not mounted'\n            args = dict(spec['recipe'],manifest=str(matches[0]),manifest_sha256=data['result_sha256'],\n                        split_lock_sha256=data['split_lock_sha256'],data_root=str(matches[0].parent),\n                        vae_dir=str(vae_dir),output=str(out),code_commit=spec['code_commit'])\n            result = train(Namespace(**args))\n            result['wall_worker_seconds']=time.monotonic()-started\n            result['runtime']=runtime\n        (out/'result.json').write_text(json.dumps(result,indent=2)+'\\n')\n        print(json.dumps(result),flush=True)\n    except Exception as error:\n        failure = dict(status='ERROR',stage=stage,error_type=type(error).__name__,\n                       error=str(error),wall_s=time.monotonic()-started,\n                       scientific_quality_evaluated=False)\n        (out/'failure.json').write_text(json.dumps(failure,indent=2)+'\\n')\n        if not (out/'result.json').exists():\n            (out/'result.json').write_text(json.dumps(failure,indent=2)+'\\n')\n        print(json.dumps(failure),flush=True)\n        raise\n",
+  "c2_worker_sha256": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500",
+  "mechanics_result_text": "{\n  \"status\": \"COMPLETE_IAD_MECHANICS\",\n  \"all_pass\": true,\n  \"tests\": [\n    {\n      \"test\": \"test_zero_and_off\",\n      \"pass\": true,\n      \"details\": {\n        \"zero_max_abs\": 0.0,\n        \"off_max_abs\": 0.0\n      }\n    },\n    {\n      \"test\": \"test_gradient_and_no_x\",\n      \"pass\": true,\n      \"details\": {\n        \"frozen_base\": true,\n        \"adapter_gradients\": true,\n        \"no_x_is_decoder_ft\": true\n      }\n    },\n    {\n      \"test\": \"test_checkpoint_parity\",\n      \"pass\": true,\n      \"details\": {\n        \"gradient_max_abs\": 0.0\n      }\n    },\n    {\n      \"test\": \"test_resume_and_loss\",\n      \"pass\": true,\n      \"details\": {\n        \"synthetic_loss_first\": 0.632654070854187,\n        \"synthetic_loss_last\": 0.22124187648296356,\n        \"resume_loss_abs_error\": 0.0,\n        \"not_train_smoke\": true\n      }\n    },\n    {\n      \"test\": \"test_loss_finite\",\n      \"pass\": true,\n      \"details\": {\n        \"identity_loss\": 0.0,\n        \"silence_gradients_finite\": true\n      }\n    },\n    {\n      \"test\": \"test_manifest_guards\",\n      \"pass\": true,\n      \"details\": {\n        \"no_x_loader_does_not_read_X\": true,\n        \"source_overlap_rejected\": true,\n        \"gate_rejected\": true,\n        \"stateless_sampling\": true\n      }\n    },\n    {\n      \"test\": \"test_c3_release_and_fixed_probe\",\n      \"pass\": true,\n      \"details\": {\n        \"c3_stage_schema\": true,\n        \"no_x_does_not_open_X\": true,\n        \"fixed_probe_repeatable\": true,\n        \"probe_preserves_weights_and_mode\": true,\n        \"split_and_pcm_hash_guards\": true\n      }\n    }\n  ],\n  \"full_vae\": {\n    \"pass_\": true,\n    \"architecture\": {\n      \"no_x\": false,\n      \"width\": 32,\n      \"hop\": 2048,\n      \"channels\": [\n        1024,\n        512,\n        256,\n        128,\n        128\n      ],\n      \"trainable_parameters\": 229856,\n      \"encoder_frozen\": true,\n      \"decoder_frozen\": true\n    },\n    \"zero_max_abs\": 0.0,\n    \"w0_after_update_max_abs\": 0.0,\n    \"output_shape\": [\n      1,\n      2,\n      8192\n    ],\n    \"synthetic_inputs\": true,\n    \"config_sha256\": \"858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9\"\n  },\n  \"runtime\": {\n    \"transport\": \"hash-verified offline wheels; no index\",\n    \"archive_sha256\": \"9d2fd976c0eb7c40f5117d591c295579a80a03c248237f1f917d6afd137ce352\",\n    \"packages\": {\n      \"torch\": \"2.11.0+cu130\",\n      \"numpy\": \"2.1.3\",\n      \"soundfile\": \"0.14.0\",\n      \"safetensors\": \"0.8.0\",\n      \"diffusers\": \"0.35.1\",\n      \"huggingface-hub\": \"0.36.0\"\n    }\n  },\n  \"wall_s\": 87.52982551000002,\n  \"gpu_hours\": 0,\n  \"scientific_compute\": false,\n  \"real_train_sources\": 0,\n  \"train_200_step_smoke_complete\": false,\n  \"dev_fit_metrics\": null\n}\n",
+  "mechanics_source_hashes": {
+    "src/lanes/c2/iad/__init__.py": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb",
+    "src/lanes/c2/iad/checkpoint.py": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00",
+    "src/lanes/c2/iad/data.py": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b",
+    "src/lanes/c2/iad/losses.py": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3",
+    "src/lanes/c2/iad/model.py": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083",
+    "src/lanes/c2/iad/train.py": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50",
+    "tests/lanes/c2/test_iad.py": "80907d55061a69dc64610e20e1072d30f309a5e56890e8a04df87c3968ed6b2b",
+    "scripts/lanes/c2/iad_worker.py": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500",
+    "outputs/lanes/c2/v33_runtime.json": "e123b25f7d17715f214754f2afe91a9cb81f814c22adc63c7ae7dc5906c4dfdc",
+    "docs/lanes/c2/IAD_DESIGN.md": "853bbec2c6e9004a69f94c0645ede786b0528df0847be914a2b0079bca6282d2",
+    "docs/lanes/c2/REQUEST_C2_v33.md": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b"
+  },
+  "mechanics_remote_verification": {
+    "ref": "sirvesta128/sc203-c2-iad-mechanics-r2",
+    "id": 146160595,
+    "private": true,
+    "version": 1,
+    "source_sha256": "f6aea377ea17f27eda5e944af4cad21c4fbf2081eae9cabfaf6c7eb8f4728ebf",
+    "result_sha256": "7d6da3effb22746cdaa7a9d2a3291c79c5ba89f661a28e964a6f30694fa266ec",
+    "independent_readback": true
+  },
+  "training_contract": {
+    "schema": "sc203-c4-training-v1",
+    "study": "v33",
+    "split": "POOL_TRAIN",
+    "official_split": "train",
+    "bucket": "E2a",
+    "allocated_gpus": 2,
+    "c2_commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+    "c3_commit": "6a6e3847683fc79997ffba6d55fc38b2d407f97d",
+    "manifest_sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+    "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+    "mechanics_result_sha256": "7d6da3effb22746cdaa7a9d2a3291c79c5ba89f661a28e964a6f30694fa266ec",
+    "c2_ack_message": "C2-039",
+    "c2_file_hashes": {
+      "src/lanes/c2/iad/__init__.py": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb",
+      "src/lanes/c2/iad/checkpoint.py": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00",
+      "src/lanes/c2/iad/data.py": "2b443534eacf03eebcdfa0fd5977900fb157c69b746d2ea66e00df6f06b6c85b",
+      "src/lanes/c2/iad/losses.py": "c8db3ccc42aeafa9cbd12a9bf587c9f07eb36f733ce8cc95202a993bf5f2a8a3",
+      "src/lanes/c2/iad/model.py": "41900de84922d5de643b5a265d6f75ebd881242aa1a372717e5e2f05e0fb8083",
+      "src/lanes/c2/iad/train.py": "bd59034da1bc9347e24c4e6b2c0b78f92b1cd90aa004735820a07a337e072e50"
+    },
+    "iad_argv": [
+      "--manifest",
+      "C3_MANIFEST_BY_SHA256",
+      "--manifest-sha256",
+      "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+      "--split-lock-sha256",
+      "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "--data-root",
+      "C3_MANIFEST_PARENT",
+      "--vae-dir",
+      "PINNED_VAE_DIRECTORY",
+      "--output",
+      "iad-train",
+      "--code-commit",
+      "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+      "--latent-source",
+      "oracle",
+      "--steps",
+      "200",
+      "--frames",
+      "96",
+      "--halo-frames",
+      "16",
+      "--width",
+      "32",
+      "--accumulation",
+      "4",
+      "--lr",
+      "0.0001",
+      "--seed",
+      "20333",
+      "--precision",
+      "fp32",
+      "--save-every",
+      "50",
+      "--session-seconds",
+      "7020",
+      "--run-gpu-hours",
+      "10",
+      "--require-sources",
+      "8",
+      "--probe-sources",
+      "8",
+      "--gradient-checkpointing"
+    ],
+    "dft0_argv": [
+      "--manifest",
+      "C3_MANIFEST_BY_SHA256",
+      "--manifest-sha256",
+      "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+      "--split-lock-sha256",
+      "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "--data-root",
+      "C3_MANIFEST_PARENT",
+      "--vae-dir",
+      "PINNED_VAE_DIRECTORY",
+      "--output",
+      "c4-v33-dft0-e2a",
+      "--code-commit",
+      "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
+      "--latent-source",
+      "oracle",
+      "--steps",
+      "200",
+      "--frames",
+      "96",
+      "--halo-frames",
+      "16",
+      "--width",
+      "32",
+      "--accumulation",
+      "4",
+      "--lr",
+      "0.0001",
+      "--seed",
+      "20333",
+      "--precision",
+      "fp32",
+      "--save-every",
+      "50",
+      "--session-seconds",
+      "7020",
+      "--run-gpu-hours",
+      "10",
+      "--require-sources",
+      "8",
+      "--probe-sources",
+      "8",
+      "--gradient-checkpointing",
+      "--no-x"
+    ],
+    "server_timeout_s": 7200,
+    "setup_allowance_s": 180
+  },
+  "stage8_binding": {
+    "result_sha256": "4438040c67648879d070c368beb965a90dd7a906b9858d2ce01fc72652f0f909",
+    "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+    "source_ids": [
+      "1407898",
+      "1842372",
+      "1754589",
+      "967230",
+      "2237887",
+      "1693080",
+      "2214470",
+      "1655766"
+    ],
+    "pool_commit": "6a6e3847683fc79997ffba6d55fc38b2d407f97d",
+    "pool_path": "outputs/lanes/c3/splits_v33/POOL_TRAIN.json",
+    "pool_file_sha256": "8671f421d62b0bffc9415959e518ed29e6a2b4e3217e5b211cca14665c6888df",
+    "source": {
+      "ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+      "version": 1,
+      "private": true,
+      "source_sha256": "fc6e5d013d352ea23afa16fb800e8f16970a1f98da1b36fa33bd1c508e9df91d"
+    }
+  },
+  "stage8_proof": {
+    "path": "outputs/lanes/c4/provenance/c4-v33-stage8-verify-r2_verified.json",
+    "sha256": "bf29eee315ff063fe813ecc8fd9e582e7e2768355fa049b0ccbea5d423323b21"
+  },
+  "kernel_sources": [
+    "aajayagh/sc203-v25-k0-stage-aajayagh-r1",
+    "vanthinhh/sc203-c3-v33-stage8-r1"
+  ],
+  "kernel_source_pins": [
+    {
+      "ref": "aajayagh/sc203-v25-k0-stage-aajayagh-r1",
+      "id": 145180069,
+      "private": true,
+      "version": 1,
+      "source_sha256": "395960e98a525d7554ed73bbc1fce18b03358975ffa4895728ce8f54b0da4f41"
+    },
+    {
+      "ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+      "id": 146154831,
+      "private": true,
+      "version": 1,
+      "source_sha256": "fc6e5d013d352ea23afa16fb800e8f16970a1f98da1b36fa33bd1c508e9df91d"
+    }
+  ],
+  "dataset_sources": [
+    "hoangan269/sc203-c4-v33-wheels-r1"
+  ],
+  "dataset_source_pins": [
+    {
+      "ref": "hoangan269/sc203-c4-v33-wheels-r1",
+      "id": 13511158,
+      "private": true,
+      "version": 1
+    }
+  ],
+  "local_audio_reads": 0,
+  "local_model_calls": 0,
+  "scientific_quality_evaluated": false,
+  "runtime_transport_override": {
+    "utc": "2026-11-20T09:25:05.717249+00:00",
+    "original_delivery_path": "outputs/lanes/c4/inputs/v33/dft0_e2a_smoke_delivery.json",
+    "original_delivery_sha256": "851986e4388c59fac64c93df5553f1bd668c782259ce0a198169e1ea4223f0cb",
+    "receipt_path": "outputs/lanes/c4/provenance/dft0_wheels_hoangan269.json",
+    "receipt_sha256": "e5e628c9ec8205ec906a0269a3e989b6c407e0b48390e56ef5b2e20f7238952b",
+    "reason": "Original private dataset viewer grant HTTP403; identical archive on own private C4 dataset",
+    "archive_sha256": "9d2fd976c0eb7c40f5117d591c295579a80a03c248237f1f917d6afd137ce352",
+    "archive_bytes": 25876480,
+    "runtime_spec_unchanged": true,
+    "worker_unchanged": true,
+    "recipe_unchanged": true,
+    "source_name": "offline-wheels.bin",
+    "internet_enabled": true,
+    "installer": "Unchanged pinned C2 --no-index --no-deps"
+  }
+}

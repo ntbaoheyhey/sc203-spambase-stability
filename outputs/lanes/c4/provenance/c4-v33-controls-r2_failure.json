@@ -1,0 +1,42 @@
+{
+  "utc": "2026-11-20T08:10:32.584554+00:00",
+  "kernel_ref": "hoangan269/sc203-c4-v33-controls-r2",
+  "version": 1,
+  "submission_commit": "1fe65c1076c13bb980a5adda2488bb0194f145cd",
+  "status": "ERROR",
+  "passed_tests": 18,
+  "import_errors": 2,
+  "reason": "unittest subprocess sys.path does not inherit launcher sys.path; bare guards import failed",
+  "repair": "Import scripts.lanes.c4.guards by package namespace; preserve original result and log",
+  "gpu_hours": 0,
+  "real_audio_reads": 0,
+  "metric_calls": 0,
+  "source_hashes": {
+    "src/lanes/c4/baselines/v33_transforms.py": "2bf47746217ee7b5ca567702ea7515a078d9d0b6bc11f93178f011b40bdc75c7",
+    "src/lanes/c4/baselines/v33_contract.py": "41ef3d05425887d4bcfba8bb56f6ca99529c058e7f920633cb8655e9cb308953",
+    "src/lanes/c4/baselines/dft0_command.py": "b0bc9e406335fef2f6fe592940a23f86dc72af2743aa3596192ada551a8c43f7",
+    "src/lanes/c4/baselines/m1_v33_pin.json": "25116d4b14f0b51ffba68c926b7a947417dedaddf40170d4c4856ca2844bbde0",
+    "src/lanes/c4/baselines/vendor/sc203/m1.py": "b2aecc7cf5a556f49df4942ad5ce2055f8f797bab5aa9cacd6c19c8d24ff02b5",
+    "tests/lanes/c4/test_v33_baselines.py": "f4fbb2bc38f6fd6d23540cff0aa93bd66f5b406668f1b1049573e9df85958c59",
+    "scripts/lanes/c4/v33_controls_worker.py": "9dded7e0b0a7ee1b0da7aa4d2c26e705f40a3971bd3f062bd0f52b74a1cd4561",
+    "scripts/lanes/c4/guards.py": "0e42033e230753ee61579013bf71dba5bce473df72b9ac10971bcca51e6d58e8"
+  },
+  "output_pins": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-controls-r2/collected/c4-v33-controls/result.json",
+      "bytes": 1345,
+      "sha256": "e143809fe61e40927b40df8e30368f453f66d219ff6beaa34c45f624fcec5064"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-v33-controls-r2/collected/c4-v33-controls/tests.log",
+      "bytes": 3716,
+      "sha256": "d325a6ab33223a4dbfb895e2ff8eed1e1e67e6a326614b9ccb9fa45c078ada01",
+      "transport_original": {
+        "bytes": 3704,
+        "sha256": "bf2f726b67523535d8910d47b2804b70679508e7b3b1abb48104958ee1a2b5a1",
+        "normalization": "Ephemeral absolute runtime prefixes replaced with portable root labels",
+        "original_preserved": "Exact private Kaggle output version"
+      }
+    }
+  ]
+}

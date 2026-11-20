@@ -121,6 +121,9 @@ def main():
         assert subprocess.check_output(['git','show','HEAD:'+str(folder/'kernel-metadata.json')]) == (folder/'kernel-metadata.json').read_bytes(), 'Commit exact kernel metadata before submission'
         assert metadata['is_private'] is True and metadata['id'] == manifest['kernel_ref'] and metadata['id'].startswith(account+'/sc203-c4-')
         gpu = metadata['enable_gpu']
+        v33_training = manifest['authority']['phase'] == 'v33-pool-train'
+        if v33_training:
+            assert gpu, 'DFT0 training must run on allocated Kaggle GPUs'
         if not gpu:
             active = []
             for other in sorted((root/'outputs/lanes/c4/jobs').glob('*/manifest.json')):
@@ -171,7 +174,12 @@ def main():
         if gpu:
             request.machine_shape = 'NvidiaTeslaT4'
         request.docker_image = IMAGE; request.docker_image_pinning_type = 'original'
-        if (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
+        if v33_training:
+            from src.lanes.c4.baselines.v33_training import session_timeout
+            runtime_limit = session_timeout(manifest, fresh['available_hours'])
+            manifest['requested_session_timeout_s'] = runtime_limit
+            manifest['session_limit_basis'] = 'v33 matched recipe; full requested duration times both allocated T4s'
+        elif (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
             # Existing timeout_s remains historical forecast metadata. New
             # sessions use only the platform ceiling and actual available quota.
             runtime_limit=min(43200,int(fresh['available_hours']*3600)) if gpu else 43200
@@ -211,6 +219,9 @@ def main():
         from live_capacity_c4 import live_capacity
         admission_stage('input_access')
         manifest['input_access'] = ensure_inputs(account, kernels=metadata['kernel_sources'], datasets=metadata['dataset_sources'])
+        for pin in manifest.get('kernel_source_pins', []):
+            observed = [r for r in manifest['input_access'] if r['kind'] == 'kernel' and r['ref'] == pin['ref']]
+            assert len(observed) == 1 and all(observed[0].get(k) == v for k, v in pin.items()), 'Mounted kernel source/version changed'
         admission_stage('final_package_and_science_guards')
         pre_submit(root, folder, manifest)
         admission_stage('full_live_capacity_final')
@@ -223,12 +234,20 @@ def main():
             fresh = quota(api)
             assert fresh['available_hours'] > 0, 'No actual Kaggle quota available'
             manifest['quota_before'] = dict(observed_utc=now(), **fresh)
-            request.session_timeout_seconds = min(request.session_timeout_seconds, int(fresh['available_hours']*3600))
+            if v33_training:
+                request.session_timeout_seconds = session_timeout(manifest, fresh['available_hours'])
+            else:
+                request.session_timeout_seconds = min(request.session_timeout_seconds, int(fresh['available_hours']*3600))
             assert request.session_timeout_seconds > 0
         admission_stage('fresh_lease')
         lease = c4_guard(account, manifest['kernel_ref'])
         manifest['account_lease_version'] = lease['version']
-        manifest['status'] = 'SUBMITTING'; manifest['start_utc'] = now(); write(path, manifest)
+        if v33_training:
+            from src.lanes.c4.baselines.v33_training import reserve_training
+            admission_stage('atomic_v33_training_reservation')
+            assert reserve_training(root, path, manifest, fresh['available_hours']) == request.session_timeout_seconds
+        else:
+            manifest['status'] = 'SUBMITTING'; manifest['start_utc'] = now(); write(path, manifest)
         admission_stage('save_acceptance')
         try:
             with api.build_kaggle_client() as client:
