@@ -43,10 +43,16 @@
   },
   "script_sha256": "e0d9f9101a7ead4a05f6f56eb810182b0776c39d4e7f78dc327a3b39e58a8b1d",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-20T04:28:05.302733+00:00",
   "end_utc": null,
-  "status": "PREPARED",
-  "failure_cause": null,
+  "status": "SUBMISSION_REJECTED",
+  "failure_cause": {
+    "error": "",
+    "invalid_kernels": [
+      "gianghuongtruong/sc203-c4-msrbench-intake-r1"
+    ],
+    "invalid_datasets": []
+  },
   "timeout_s": 43200,
   "attempt": 1,
   "created_utc": "2026-11-20T04:25:05.574088+00:00",
@@ -80,5 +86,84 @@
     "c4-msrbench-layout/result.json",
     "c4-msrbench-layout/members.json"
   ],
-  "diagnostic_only": true
+  "diagnostic_only": true,
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "658eb4802aec85cf203d0bf6e97a728d4e30c4e01786e79d6d23cc9e95802a99"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "eaedc2ec1b44e7152e1084b843f56e206b3ac909a16546fcf08a3935b39e15e3"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "aebc3ca1fb0fe7fc5b5e79a731e86710fa4e51e02eed4081db9e58a33e2e43bd"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T04:27:02.324991+00:00",
+  "submission_commit": "92f29fb526c8a55115551086dd2ad63f3306e25c",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T04:26:58.944243+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T04:27:01.076113+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-c4-msrbench-layout-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 26,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "kernel",
+      "recipient": "gianghuongtruong",
+      "ref": "gianghuongtruong/sc203-c4-msrbench-intake-r1",
+      "id": 146120630,
+      "private": true,
+      "version": 1,
+      "source_sha256": "609665f62d373f1fc695f514b0b27df3e0e5cb4ad4d60a0b3e8c72165281ae1c"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T04:28:05.302524+00:00",
+    "account": "gianghuongtruong",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 60,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146122392
 }

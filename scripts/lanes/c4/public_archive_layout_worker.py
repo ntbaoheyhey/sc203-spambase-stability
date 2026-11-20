@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import time
+import urllib.request
 import zipfile
 
 
@@ -23,20 +24,34 @@ def main(spec):
     from guards import PUBLIC_INTAKE_AUTHORITY, science_allowed
     assert spec['authority'] == PUBLIC_INTAKE_AUTHORITY
     science_allowed(dict(authority=spec['authority'], new_test_compute=False))
-    matches = [p for p in (Path('/')/'kaggle/input').rglob('c4-msrbench-intake/Vocals.zip')
-               if p.is_file() and p.stat().st_size == PUBLIC_INTAKE_AUTHORITY['archive_bytes']]
-    assert len(matches) == 1 and sha(matches[0]) == PUBLIC_INTAKE_AUTHORITY['archive_sha256']
-    with zipfile.ZipFile(matches[0]) as archive:
+    out = Path('c4-msrbench-layout'); out.mkdir(exist_ok=False)
+    if spec.get('download_archive') is True:
+        archive_path = out/'Vocals.zip'
+        url = ('https://huggingface.co/datasets/'+PUBLIC_INTAKE_AUTHORITY['dataset_repo']+'/resolve/'
+               +PUBLIC_INTAKE_AUTHORITY['dataset_revision']+'/'+PUBLIC_INTAKE_AUTHORITY['archive'])
+        total = 0
+        with urllib.request.urlopen(url,timeout=120) as source, archive_path.open('xb') as target:
+            for chunk in iter(lambda: source.read(1048576), b''):
+                total += len(chunk)
+                assert total <= PUBLIC_INTAKE_AUTHORITY['archive_bytes']
+                target.write(chunk)
+    else:
+        matches = [p for p in (Path('/')/'kaggle/input').rglob('c4-msrbench-intake/Vocals.zip')
+                   if p.is_file() and p.stat().st_size == PUBLIC_INTAKE_AUTHORITY['archive_bytes']]
+        assert len(matches) == 1
+        archive_path = matches[0]
+    assert archive_path.stat().st_size == PUBLIC_INTAKE_AUTHORITY['archive_bytes']
+    assert sha(archive_path) == PUBLIC_INTAKE_AUTHORITY['archive_sha256']
+    with zipfile.ZipFile(archive_path) as archive:
         members = [dict(path=e.filename, bytes=e.file_size, compressed_bytes=e.compress_size,
                         crc32=e.CRC, directory=e.is_dir(), encrypted=bool(e.flag_bits & 1))
                    for e in archive.infolist()]
-    out = Path('c4-msrbench-layout'); out.mkdir(exist_ok=False)
     path = out/'members.json'
     path.write_text(json.dumps(members, indent=2)+'\n')
     result = dict(status='COMPLETE_C4_PUBLIC_LAYOUT', all_pass=True,
                   source_hashes=spec['source_hashes'], authority=spec['authority'],
                   archive_sha256=PUBLIC_INTAKE_AUTHORITY['archive_sha256'],
-                  archive_bytes=matches[0].stat().st_size, member_count=len(members),
+                  archive_bytes=archive_path.stat().st_size, member_count=len(members),
                   parents=dict(Counter(str(Path(r['path']).parent) for r in members if not r['directory'])),
                   members_sha256=sha(path), source_count=None, cohort_admission=False,
                   source_kernel=spec['source_kernel'], waveform_decode_calls=0,
