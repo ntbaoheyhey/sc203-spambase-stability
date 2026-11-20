@@ -13,3 +13,9 @@ Reviewed 2026-11-20 before Method B preregistration. Originals in ag_import rema
 Primary URLs and opened sections are in LEARNING_C2.md. Local checks used outputs/lanes/c2/data_audit.json, outputs/v26/cohorts/train_pool_extension_b2.json and outputs/lanes/c2/literature/*.txt. No source or claim licenses a new scientific experiment by itself.
 
 A2R02 is the sole correction round for these submissions. Unresolved claims after it remain excluded/UNKNOWN; C2 proceeds independently and owns design decisions.
+
+## A2R02 final review — 2026-11-20, before blind prereg
+
+Imported the delivered correction byte-for-byte, SHA256 b861fefbc968c879243e6443eec40a2fa0c42874c92ebc24606be918f0feed52; receipt outputs/lanes/c2/a2r02_import_receipt.json. Independently reopened three primary pages: [Apollo v2 title/author metadata](https://arxiv.org/abs/2409.08514v2), [SRS abstract and release announcement](https://arxiv.org/abs/2510.21659), and [Coupled Guidance authors/abstract](https://arxiv.org/abs/2610.40109). They support the corrected Apollo title/authors, SRS's announced MIT release, and Coupled Guidance's named authors and robotics/image evaluation domains. This verifies those three claims, not every assertion in the delivery.
+
+Accept the corrections already independently established for source counts, full upstream SHA and unknown checkpoint exposure. Preserve UNKNOWN for live SRS/VRDMG weights and measured T4 costs. A2's stronger claims that cryptographic cluster logs are necessary for any exposure evidence, that a 404 proves universal code unavailability, and that an abstract proves absence from an entire paper are not accepted. A verifiable checkpoint-linked source manifest can be useful provenance; absence of evidence is narrower than proof of absence. No second correction round or further broad survey. Neither delivery nor this review authorizes compute or changes a cohort/gate.
