@@ -1,4 +1,4 @@
-2026-11-20T03:39:16.111918+00:00 — v32b C1; đãpush2c0d95ec85; tích hợp C3 cutoff đầy đủ và audit N.
+2026-11-20T03:47:29.284979+00:00 — v32b C1; đãpush98cca5e59f; tiếp nhận secondary C3 và gỡ C4 original locks.
 DRIFT v29: full test60 đã chốt; không chọn/tune/WIN/causal attribution.
 DRIFT v32b: B thuộc C2; N/no V/T search; positive-method objective chưa đạt; A audit.
 03:06–08:38 VN20/11: dispatcher collect đủ10refs; foreground verify/progression không chạy.
@@ -9,7 +9,7 @@ Core30/30 + supplement60/60 + bundles6/6 verified; NO_DOMINANT_STAGE; paired A�
 Bản đọc v32 REVIEWED14trang/119khối/82URL; prose7cf11c6344/rendererdc6e472fef; PDF/report giữ nguyên.
 C2 finalN c65619341a verified;queue C2-025 f6114c88e7 trước05:02:08UTC chưađượcmerge;0fit/confirm.
 C3 ca4be529ae:3cutoff khớp C1;3point MISMATCH/4CI withinMC giữ;N18contrasts/54values audit khớp;ACK010/011.
-C4 merged8c0027edf4 tại07ee6d87fb;60scalar rows/19source bytes;C3 đã nhận pin;chưa full harness/FREEZE.
+C4 merged8c0027edf4 tại07ee6d87fb;C4-011 tạo16original locks/giữ59inode;C3 audit/full harness/FREEZE còn mở.
 Exact-ref7:6aggregate COMPLETE;0activeC1;W5 PREPARED authenticated-absent, khôngsubmit.
 H6 identity1000/7000/cache798/5586 khớp; reuse/FREEZE/F8 còn mở; K/H verdict bất biến.
 NEXT_ACTIONS:

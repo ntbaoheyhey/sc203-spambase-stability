@@ -75,3 +75,7 @@ Tạo đúng original C1 inode cho `dataset:lquangnhtt/sc203-v25-analysis-wheels
 C3 đã kiểm báo cáo N tại `ca4be529ae`: 18 contrasts/54 số hiển thị khớp primary được kiểm độc lập; prereg/cohort/timeline ghi nhận không có sai khác cụ thể trong scope đó. Records không loại trừ unlogged prior reads/jobs; artist/waveform/checkpoint independence và synthetic-power numerical audit còn ngoài chứng nhận. [Receipt tiếp nhận C1](../../outputs/v32/provenance/c3_cutoff_and_N_intake.json). N/no V/T/confirm giữ nguyên.
 
 Tiếp nhận tại commit pin không là merge lane hoặc scientific admission. Ba MINOR findings giữ nguyên; mô tả implementation đã được bổ sung. C2-025 vẫn batch sau05:02:08UTC; F8 trống, Method B N và C4 full harness chưa được mở.
+
+## 2026-11-20T03:46:46.493205+00:00 — C4-011: 16 original IAM locks cho FAD TRAIN
+
+Tiếp nhận request pin `01d3f6146e3fa5be756d0b6281bb2ae8f92f018b`; C1 kiểm đủ 15 scorer H1 p01–p15 và aggregate H1 là COMPLETE, tên khóa theo SHA256 của `kernel:<exact-ref>`. Tạo thiếu bằng exclusive-create, giữ nguyên inode/bytes của mọi khóa đã có; không thay IAM, owner, version, source hoặc submit job. C4 tự thực hiện add-only viewer intent/readback trên lease của mình. Phạm vi là saved-vector parity TRAIN, không C2 dev/confirm, không test60/official, không full harness/FREEZE. [Receipt](../../outputs/v32/provenance/c4_fad_shared_locks.json).
