@@ -13,3 +13,5 @@
 
 - D010: C2-014 locks exact metadata cohort membership; accept verified hashes without authorizing dev/confirm before waveform staging, final scoring priorities, C1-merged harness and freezes. C2 pre-outcome read log retained.
 - D011: Reduce rate-limit pressure by a single mandatory full live account scan after input-access checks immediately before quota/lease/save; never exclude unreadable sessions or retry uncertain save acceptance. See DVT002.
+
+- D012: C1-012/C2-020 confirm preregistered N mapping. No Method B dev/confirm or V/T compute is admissible; retain independent fixed-TRAIN harness/control/feasibility work. No full baseline FREEZE or scientific-comparison claim under this disposition. Evidence: provenance/c2_N_disposition_intake.json.
