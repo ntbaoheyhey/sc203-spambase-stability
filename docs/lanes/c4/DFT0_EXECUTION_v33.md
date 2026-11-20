@@ -43,3 +43,11 @@ Bộ CPU controls mới bảo vệ30 trường hợp training/render/resume/E3, 
 Checkpoint SHA a34c4c088f9a50091deeaba0accb902faabd967841eba94207e2a8777e56ad08 còn trên Kaggle private; không tải về Mac. Result SHA 4c112b508f119cee3b93ea68d27a1ce8f5390ac8cb45766d3393530a3fc01eac. Fixed TRAIN probe n8 cùng tọa độ: 1.5716936886310577 → 1.1292415633797646; không phải held-out/DEV_FIT quality. Giữ 2 GPU-h full cộng 4 GPU-h smoke, E2a 6/10. Proof: outputs/lanes/c4/provenance/dft0_full_e2_verified_v33.json.
 
 E3 CPU controls-r1 đã chạy 30/30 cùng exact synthetic no-X next-step/optimizer/Python và CPU Torch RNG restore; không có CUDA RNG claim. Renderer DFT0_ORACLE sẽ dùng checkpoint full này, strengths=[1], không X, đủ 28 cặp DEV_FIT.
+
+## Đối chiếu hai nhánh E2
+
+C4 đã chạy lại verifier metadata nguyên bytes của C2 tại 841e2f5fc32ead960bc081d80cd38cfe7be64ec1. Toàn bộ source/artifact bindings khớp: 400 bước, 64 nguồn TRAIN, 1.600 mẫu theo đúng thứ tự và cùng native crop; tám fixed probes giữ nguyên cửa sổ và giá trị ban đầu. Recipe thực tế chỉ khác no_x và kiến trúc. Evidence: outputs/lanes/c4/provenance/paired_e2_intake_v33.json.
+
+DFT0 có 78.122.626 tham số train, IAD có 229.856. Đây là đối chứng cùng dữ liệu, số bước và hyperparameters; chưa cô lập riêng ảnh hưởng của X ở cùng năng lực mô hình. Không suy chất lượng DEV_FIT từ TRAIN probe.
+
+Renderer full E2 hoangan269/sc203-c4-v33-dft0-render-e2-p001-r1 đã được Kaggle nhận private v1, source readback khớp commit ad57d3971362d90f66075eee05b782dec0937f67. Phiên yêu cầu 1.800 giây, strengths=[1], không đưa X vào decoder, đủ 28 cặp trên bốn nguồn; chưa có kết quả render tại thời điểm ghi. Verifier metadata riêng sẽ kiểm checkpoint, FLOAT hashes, geometry và request C3 trước bàn giao.
