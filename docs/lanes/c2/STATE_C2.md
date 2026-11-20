@@ -1,20 +1,20 @@
 # C2-v33
-UTC: 2026-11-20T12:27:57.503468+00:00
-PHASE: v33 P1; E2b verified; E2 render and E3 active
+UTC: 2026-11-20T12:37:59.912990+00:00
+PHASE: v33 P1; paired E2 training verified; render/E3 active
 BRANCH: lane/c2-method-b
-PUSHED_HEAD: daf8787474e2e5c669558e56eba2bad484a07b4d
-TASK: Collect E2 render; C3 fast scoring; monitor existing E3
+PUSHED_HEAD: 246896b29b29647d9f7ce33892a3b0c59261c04f
+TASK: Collect E2 render and deliver C3 fast request; monitor E3
 ANTIGRAVITY: unavailable; C2 performs A2 research
-DISK_FREE_BYTES: 287365947392
+DISK_FREE_BYTES: 287382220800
 METHOD_B: N closed; no V/T or protected outcomes
 LEASE: v3; STOP absent; vyonle/sirvesta held for C1 transfer
 KAGGLE: E2 render RUNNING/private v1; E3-r1 RUNNING/private v1
 BUDGET: E2b10/10; E3 charged8/20; render1/10; P1 ledger49/100
-E2b: 400 steps / 64 TRAIN sources; actual2T4; finite loss/gradient
-DEV_FIT: 28pairs/4sources/5w; no rendered or quality result yet
+PAIRED_E2: verified400/64 and all1600 native crops/order; no quality
+DEV_FIT: expected28pairs/4sources/5w; no rendered result yet
 DISPATCHER: collect-only81959 under caffeinate81960; one watcher
-HEARTBEAT: ACTIVE15min current chat; subsequent delivery unobserved
-C3: C2-069 requests bounded full scoring; fast CPU available
-C4: exact E3 ACK; C4-075 supports transfer; C1 decides lease
-NEXT: Push render receipt -> verify140records -> C3; existing E3 only
+HEARTBEAT: ACTIVE15min target current chat; delivery unobserved
+C3: c728277fac budget guard ACK; full submission not authorized
+C4: DFT0 E2a verified6f8fc0541f; full-decoder capacity differs
+NEXT: Verify140 render records -> immutable C3 request; existing E3
 END_REASON=ACTIVE_WORK

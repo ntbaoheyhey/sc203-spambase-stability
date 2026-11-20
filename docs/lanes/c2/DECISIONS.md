@@ -97,3 +97,9 @@ Full E2b đã hook PASS, push/readback fc00886143612c8bbe60612423e33ff43e4449ed;
 Lần gọi đầu bị lớp bọc ngoài giữ cùng v33_submission.lock mà job_c2 tự lấy ở entrypoint. Manifest vẫn PREPARED, không start/save intent, tiến trình con đứng ở flock trước main/authenticate. Đã kết thúc riêng tiến trình con đang chờ khóa, rồi gọi job_c2 trực tiếp để dùng khóa có sẵn; không bỏ guard hoặc repeat một save đã gửi. Không có GPU charge cho bước khóa cục bộ. Các lần submit sau không được bọc thêm chính khóa này.
 
 C2-069 gửi C3/C1 vì nhánh FOCUS cũ trong job_c3 có thể cấp tới 12 giờ cho full scoring, vượt cap IAD. Fast là CPU; full phải có hard server timeout và reservation trong tổng render/eval 10 trước save. Chưa đổi scorer math/pin hoặc tự cấp thêm ngân sách. DEV_FIT pilot đủ năm nhóm nhưng số nguồn theo nhóm là EQ4, Dynamics3, Reverb3, Amplitude4, Stereo2; metadata inventory devfit4_coverage_v33.json không dùng quality outcome và không đổi membership.
+
+## 2026-11-20T12:37:59.912990+00:00 — Đối soát paired E2 và lời nhắc
+
+C2 kiểm độc lập immutable C4 E2a6f8fc0541f bằng verify_paired_e2.py: toàn1600 lượt source/variant/crop theo400 bước trùng E2b, recipe chỉ khác no-X/architecture, source và10artifact hashes khớp. Cần báo capacity asymmetry78122626 versus229856params; đây chưa cô lập hiệu ứng X và chưa quality. Công việc phục vụ C1a/H0/R0 trong CLAIMS_MAP. Không đổi training hoặc ngân sách.
+
+App/TOML reconfirm heartbeat ACTIVE15min đúng chat01a1f7df-2165-71f3-baa4-eaafffa2abb4; thread hiện vẫn inProgress. Chưa quan sát tick tự động tiếp theo; không gán nguyên nhân thiếu delivery khi chưa có log scheduler. Không tạo automation trùng. E2 render/E3 fresh API vẫn RUNNING.
