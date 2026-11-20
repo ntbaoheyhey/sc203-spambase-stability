@@ -382,7 +382,8 @@ def main():
                     manifest['gpu_hours'] = 0
                 if wall_s is None:
                     manifest['runtime_missing_reason'] = 'Worker result does not report wall_s; runtime remains unknown'
-                manifest['failure_cause'] = None if result['status'].startswith('COMPLETE') else 'See worker JSON and kernel.log'
+                passed = status == 'COMPLETE' and result['status'].startswith('COMPLETE') and result.get('all_pass', True)
+                manifest['failure_cause'] = None if passed else 'See worker JSON and kernel.log'
             elif status in ['ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
                 manifest['failure_cause'] = 'No worker result; inspect kernel.log before retry'
         write(path,manifest)

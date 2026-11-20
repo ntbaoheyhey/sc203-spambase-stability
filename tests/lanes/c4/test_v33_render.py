@@ -35,7 +35,7 @@ class RenderControls(unittest.TestCase):
         c,t,r,f,m = fixture()
         self.assertEqual(validate_render_inputs(c,t,r,f),c)
         self.assertEqual(render_authority(m),c)
-        from guards import science_allowed
+        from scripts.lanes.c4.guards import science_allowed
         self.assertTrue(science_allowed(m))
 
     def test_smoke_incomplete_and_iad_cannot_be_full_dft0(self):
