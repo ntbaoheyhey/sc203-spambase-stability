@@ -59,3 +59,7 @@ Smoke r2 được xác minh lại sau source-membership guard: đủ200 bước/
 ## 2026-11-20T11:21:17.011572+00:00 — Full E2 paired ACK trước submit
 
 C4-056 đã ACK exact recipe SHA4c3f190f135c640ccda7d401cf4eb0be0b0c132b9cecb0f3946007dc515ae23c, fresh400steps/stage64. DFT0 smoke200 mất1150.355924443 giây; throughput64 nguồn vẫn là dự phóng. Giữ nguyên code/data/order/lr/seed/crop/loss/precision, chỉ no-X/output khác. E2b-r1 dùng final2GPU-h; không tự retry khi hết cap. CPU readback nạp checkpoint smoke bằng render loader và optimizer nhưng không audio inference/quality hay GPU resume; dùng để bắt lỗi vận chuyển trước render thật.
+
+## 2026-11-20T11:27:57.360290+00:00 — Nạp checkpoint thật và chuẩn bị E3
+
+Kaggle CPU readback COMPLETE: smoke checkpoint byte-pinned nạp được bằng render loader thật, 40 learned tensors khớp, 229856 parameters, 120 optimizer tensors hữu hạn; probe không đổi. Đây chưa phải GPU resume hoặc real audio inference. E2b-r1 đã RUNNING, full timeout2GPU-h đưa E2b lên10/10; không retry tự động. Worker E3 mới dùng đúng NCT manifest/contract và giữ science sources đã được12/12+TRAIN8 kiểm; chưa có E3 recipe/delivery hoàn chỉnh hay submit. C3 train-p000 là PARTIAL147/200, có đủ64 nguồn stage64; cần C3 xuất release COMPLETE trước khi dùng, không tự đổi evidence C3.

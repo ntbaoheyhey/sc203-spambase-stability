@@ -95,7 +95,7 @@ def verify(folder):
         if key not in ('resume','resume_sha256','session_seconds') and recipe[key]!=value:
             raise ValueError('Runtime recipe differs from submitted field: '+key)
     checked=verify_records(job['recipe'],result,read('gpu_preflight.json'),history,before,after,
-                           initial_step=job.get('resume_from',{}).get('step',0))
+                           initial_step=(job.get('resume_from') or {}).get('step',0))
     return dict(status='VERIFIED_IAD_TRAINING_METADATA',utc=datetime.now(timezone.utc).isoformat(),
         kernel_ref=job['kernel_ref'],version=job['version'],code_commit=job['code_commit'],
         result_sha256=hashlib.sha256((output/'result.json').read_bytes()).hexdigest(),

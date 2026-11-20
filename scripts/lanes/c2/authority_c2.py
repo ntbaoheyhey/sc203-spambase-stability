@@ -11,6 +11,7 @@ SCIENCE = {'iad-train'}
 CONSUMER = {'iad-consumer'}
 RENDER = {'iad-render'}
 FULL_E2 = {'iad-e2-full'}
+SONIC_TRAIN = {'iad-e3-train'}
 
 
 def validate_iad_runtime(manifest, metadata):
@@ -32,7 +33,7 @@ def admission(root, folder, manifest):
     c2_guard(manifest['account'], manifest['kernel_ref'])
     assert manifest.get('lane') == 'C2', 'Explicit C2 ownership required'
     purpose = manifest.get('purpose')
-    assert purpose in INFRASTRUCTURE | SCIENCE | CONSUMER | RENDER | FULL_E2, 'Unknown C2 run purpose'
+    assert purpose in INFRASTRUCTURE | SCIENCE | CONSUMER | RENDER | FULL_E2 | SONIC_TRAIN, 'Unknown C2 run purpose'
     metadata = read_json(folder/'kernel-metadata.json')
     assert metadata['id'] == manifest['kernel_ref'] and metadata['is_private'] is True
     assert metadata['title'] == metadata['id'].split('/')[1], 'New-kernel title must equal exact slug; Kaggle derives initial ref from title'
@@ -80,6 +81,40 @@ def admission(root, folder, manifest):
             assert manifest['latent_ref'].startswith(tuple(account+'/' for account in c3_accounts))
             expected.add(manifest['latent_ref'])
         assert set(metadata['kernel_sources'])==expected
+        assert manifest['budget_policy_path']=='outputs/lanes/c2/v33_budget.json'
+        from budget_c2 import admission as budget_admission
+        budget_admission(root,root/folder,manifest,read_json(root/manifest['budget_policy_path']))
+    elif purpose in SONIC_TRAIN:
+        assert manifest.get('authority_path')=='docs/lanes/c2/REQUEST_C2_v33.md'
+        assert c2_guard()['version']>=3 and metadata['enable_gpu'] is True
+        assert manifest['data_scope']=='POOL_TRAIN' and manifest['budget_bucket']=='E3_round1'
+        assert manifest['design_round']==1
+        validate_iad_runtime(manifest,metadata)
+        from sonic_training_contract import validate_shared,validate_resume
+        from frozen_training import read_spec
+        shared=read_json(root/manifest['shared_recipe_path']);data=manifest['c3_data']
+        release=read_json(root/data['result_path'])
+        validate_shared(shared,release,read_json(root/manifest['smoke_recipe_path'])['recipe'])
+        assert hashlib.sha256((root/data['result_path']).read_bytes()).hexdigest()==data['result_sha256']
+        assert manifest['recipe']==shared['recipe'] and data==shared['c3_data']
+        assert manifest['code_commit']==shared['code_commit'] and manifest['timeout_s']==shared['server_timeout_s']
+        _,spec=read_spec((folder/'run.py').read_text())
+        assert spec['recipe']==shared['recipe'] and spec['c3_data']==data and spec['code_commit']==shared['code_commit']
+        proof=read_json(root/manifest['nct_proof_path'])
+        assert proof['status']=='VERIFIED_IAD_NCT_CONSUMER' and proof['tests_passed']==12
+        for relative,value in proof['source_hashes'].items():
+            assert hashlib.sha256((root/relative).read_bytes()).hexdigest()==value
+            assert hashlib.sha256(subprocess.check_output(['git','show',shared['code_commit']+':'+relative],cwd=root)).hexdigest()==value
+        assert data['kernel_ref'].startswith(tuple(account+'/' for account in c2_guard()['leases']['C3']))
+        expected={'aajayagh/sc203-v25-k0-stage-aajayagh-r1',data['kernel_ref']}
+        resume=manifest.get('resume_from')
+        if resume:
+            previous=read_json(root/manifest['resume_manifest_path'])
+            prior_result=read_json(root/manifest['resume_result_path'])
+            assert validate_resume(previous,prior_result,shared)==resume
+            assert resume['kernel_ref'].startswith(tuple(account+'/sc203-c2-' for account in c2_guard()['leases']['C2']))
+            expected.add(resume['kernel_ref'])
+        assert spec.get('resume')==resume and set(metadata['kernel_sources'])==expected
         assert manifest['budget_policy_path']=='outputs/lanes/c2/v33_budget.json'
         from budget_c2 import admission as budget_admission
         budget_admission(root,root/folder,manifest,read_json(root/manifest['budget_policy_path']))

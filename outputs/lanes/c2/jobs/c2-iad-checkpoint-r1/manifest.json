@@ -4,7 +4,7 @@
   "data_scope": "NONE",
   "account": "hngnguynqucc",
   "kernel_ref": "hngnguynqucc/sc203-c2-iad-checkpoint-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "authority_path": "docs/lanes/c2/REQUEST_C2_v33.md",
   "timeout_s": 900,
   "created_utc": "2026-11-20T11:21:03.120726+00:00",
@@ -140,5 +140,81 @@
       "ref": "docs/lanes/c2/REQUEST_C2_v33.md",
       "sha256": "1cce31fc9733399db856bf4d50d00b1a9d66c4f8ed7c3b517a8c6aebc254910b"
     }
-  ]
+  ],
+  "submission_commit": "27adeee0ca2c7bc39a70e8ad5a0a31f0c7df245f",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T11:24:01.690159+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 900,
+  "session_limit_basis": "v33 declared run budget / actual quota / 11-hour resume margin",
+  "project_quota_cap": "P1 100 allocated GPU-hours, including failures",
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T11:24:03.857256+00:00",
+    "kernel_ref": "hngnguynqucc/sc203-c2-iad-checkpoint-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hngnguynqucc",
+      "pages": 2,
+      "scoped_refs": 20,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T11:24:57.850805+00:00",
+    "started_utc": "2026-11-20T11:24:03.860055+00:00",
+    "read_retries": 0,
+    "account": "hngnguynqucc",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 46,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "hngnguynqucc/sc203-c2-iad-e2b-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T11:24:57.851004+00:00",
+  "save_response": {
+    "observed_utc": "2026-11-20T11:24:59.672332+00:00",
+    "returned_ref": "hngnguynqucc/sc203-c2-iad-checkpoint-r1",
+    "version": 1,
+    "kernel_id": 146187777,
+    "automatic_retry": false
+  },
+  "version": 1,
+  "kernel_id": 146187777,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T11:27:08.923196+00:00",
+  "remote_log": {
+    "kernel_ref": "hngnguynqucc/sc203-c2-iad-checkpoint-r1",
+    "bytes": 3250,
+    "sha256": "7009db4c605123991b7833628406c3c1f04444fad723c2e745e28b669d7848e6",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c2/jobs/c2-iad-checkpoint-r1/collected/iad-checkpoint/result.json",
+      "bytes": 1881,
+      "sha256": "cdb55103eb3ba99c2207f410483322060ed3fdc8c4b746bc095b394fa16ba3a9"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T11:27:10.870353+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.027682741644166686,
+  "failure_cause": null
 }
