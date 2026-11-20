@@ -20,9 +20,8 @@ LANES = Path.home()/'Documents/ChatGPT/sc203-lanes'
 LEASES = LANES/'ACCOUNT_LEASES.json'
 
 def lease_record():
-    record = read_json(LEASES)
-    assert record['authority'] == 'C1' and record['version'] >= 1
-    accounts = [a for lane in ('C1', 'C2', 'C3') for a in record['leases'][lane]]
+    record = c4_guard()
+    accounts = [a for values in record['leases'].values() for a in values]
     assert len(accounts) == len(set(accounts)) and set(accounts) <= ALLOWED
     return record
 

@@ -184,6 +184,8 @@ def main():
             assert remote.metadata.is_private, 'Existing kernel must remain private'
             assert hashlib.sha256(remote.blob.source.encode()).hexdigest() == manifest['script_sha256'], 'Existing ref has different code; no submission'
             manifest['status'] = existing
+            manifest['version'] = remote.metadata.current_version_number
+            manifest['kernel_id'] = remote.metadata.id
             manifest['last_checked_utc'] = now()
             manifest['private_verified'] = True
             manifest['submission_skipped_existing_ref'] = True
