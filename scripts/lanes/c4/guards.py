@@ -85,6 +85,10 @@ def science_allowed(manifest):
     authority = manifest.get('authority', {})
     phase = authority.get('phase')
     require(manifest.get('new_test_compute') is False, 'Official test compute is forbidden')
+    if phase == 'v33-pool-train':
+        from src.lanes.c4.baselines.v33_training import training_authority
+        training_authority(manifest)
+        return True
     if phase == 'v33-dev-fit':
         from src.lanes.c4.baselines.v33_contract import validate_fit, canonical_hash
         inputs = validate_fit(manifest.get('v33_input_manifest', {}))

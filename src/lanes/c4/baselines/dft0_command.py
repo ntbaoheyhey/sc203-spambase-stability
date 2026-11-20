@@ -1,12 +1,12 @@
 """Derive DFT0 from C2's explicit training arguments without changing its budget."""
 from pathlib import PurePosixPath
 
-# Read from C2's current train parser; a changed parser must be reviewed at its pin.
+# Reviewed draft parser. Science additionally requires the immutable C2 delivery.
 VALUE_OPTIONS = {
-    '--manifest', '--manifest-sha256', '--data-root', '--vae-dir', '--output', '--code-commit',
+    '--manifest', '--manifest-sha256', '--split-lock-sha256', '--data-root', '--vae-dir', '--output', '--code-commit',
     '--latent-source', '--steps', '--frames', '--halo-frames', '--width', '--accumulation', '--lr',
     '--seed', '--precision', '--save-every', '--session-seconds', '--run-gpu-hours',
-    '--resume', '--resume-sha256', '--require-sources',
+    '--resume', '--resume-sha256', '--require-sources', '--probe-sources',
 }
 FLAG_OPTIONS = {'--no-x', '--gradient-checkpointing', '--disable-cudnn'}
 REQUIRED = VALUE_OPTIONS - {'--resume', '--resume-sha256', '--require-sources'}
