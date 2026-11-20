@@ -169,3 +169,7 @@ Tiếp tục yêu cầu hiện hành sau khi đọc lại attachment; handoff ch
 ## 2026-11-20T14:39:38.609398+00:00 — Thu kết quả chịu được lỗi đọc API
 
 Áp dụng sửa collector đã được C3/C4 kiểm sau HTTP429: status process riêng, timeout hữu hạn, collect-only giữ last-known manifest và báo deferred_reads khi không đọc được. Admission vẫn fail-closed; SUBMITTING không retry và STOP vẫn dừng. Sáu metadata regressions PASS; job_c2.py,16 E3 source hashes, recipe, cap và active kernels không đổi. Hash ledger trong manifest E3 được kiểm ở submission commit; ledger hiện hành đã có reservation C2-086, không ép nó quay lại giá trị cũ. Commit/push code trước khi thay đúng một dispatcher C2; dispatcher hiện tại chưa bị dừng tại checkpoint này. C2-093/094 đã gửi pin4b4c32a959,26paths; không tự thay pin đang review.
+
+## 2026-11-20T14:52:15.181867+00:00 — Tiếp tục C2 và đóng câu hỏi layout FAD
+
+Đã đọc lại prompt gốc, guards, lease v4 và inbox. Antigravity không khả dụng nên C2 tự làm phần A2. C3-084/C1-079 đã trả lời câu hỏi layout; package ec81bc94 giữ đủ variant và số lần xuất hiện của mỗi nguồn trong bootstrap, hai sensitivity có estimand riêng. Chưa có kết quả FAD hoặc full E2/E3 để kết luận chất lượng. Lịch 15 phút đã đúng chat nhưng chưa xác minh được một delivery mới; giữ nguyên ID và cấu hình, không tạo bản trùng.
