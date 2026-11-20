@@ -3,10 +3,12 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import fcntl
+import hashlib
 from functools import lru_cache
 import json
 from pathlib import Path
 import shutil
+import re
 import subprocess
 import sys
 import time
@@ -31,7 +33,15 @@ def command(*args):
     except subprocess.TimeoutExpired:
         raise RuntimeError('Metadata collection exceeded 900s; no resubmission; inspect partial files') from None
     if result.returncode:
-        raise RuntimeError('Metadata command failed: '+args[0]+'; inspect manifest/log')
+        # Preserve useful diagnostics without logging API URLs, tokens or bodies.
+        types=re.findall(r'^([A-Za-z_][A-Za-z0-9_.]*(?:Error|Exception)):',result.stderr,re.M)
+        diagnostic=dict(utc=datetime.now(timezone.utc).isoformat(),command=list(args),
+            returncode=result.returncode,exception_type=types[-1] if types else 'Unknown',
+            stdout_sha256=hashlib.sha256(result.stdout.encode()).hexdigest(),
+            stderr_sha256=hashlib.sha256(result.stderr.encode()).hexdigest(),raw_api_output_saved=False)
+        Path('outputs/lanes/c3/process').mkdir(parents=True,exist_ok=True)
+        with Path('outputs/lanes/c3/process/command_failures.jsonl').open('a') as f: f.write(json.dumps(diagnostic)+'\n')
+        raise RuntimeError('Metadata command failed: '+args[0]+'; type='+diagnostic['exception_type']+'; inspect manifest')
 
 
 def rank(path):

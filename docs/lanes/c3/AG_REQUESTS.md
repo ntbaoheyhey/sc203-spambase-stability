@@ -1,5 +1,15 @@
 # A3 assignments
 A3 writes only ~/Documents/ChatGPT/sc203-ag-c3 and reads this file. Facts only; C3 concludes. No test60 partial scores, no execution, no repo changes.
+## A3R02 — single correction round for delivered files (priority)
+C3 independently checked3 claims per file; see A3_DELIVERY_AUDIT.md. This is the only correction round.
+Deliver A3R02_CORRECTIONS.md in your own folder. Table: file | original row | old claim | corrected scoped claim | exact primary URL/version/section/page | opened_utc | unresolved.
+D1: repair arXiv-v1 versus journal page/line locators; qualify blanket BCa recommendation and universal strict Holm power improvement; retain14982 only with its stated precision criterion.
+D2: provide an exact primary passage for universal FAD N>=1000 or mark unsupported/remove it; fix ViSQOL v3 gammatone/ERB versus21 Bark claim and mismatched ACM citation. Scope generalized failure/JND claims to actually searched sources; correct Audiobox first-author attribution to Tjandra et al.
+D4: replace universal AI disclosure with the2026 policy's substantive-research requirements and explicit programming/editing exemptions; use direct guideline URLs. Do not label2027 rules confirmed.
+MVP: retain checked Table4 correlations; change global never/no-publication claims to no matching validation found in the named searched sources. Explain original ViSQOL silence context/improvements. State MSR objective and subjective rankings use different test sets, not paired clip validation.
+D3: the three checked bibliography entries4/15/17 match; no mir_ref spelling correction is needed. Do not extend C3 certification to all17 entries.
+Do not rewrite C3 originals or alter locked scientific verdicts. No execution, listening, test60 reading, or Method B outcomes. Facts only; unresolved stays unverified.
+
 ## A3R01 — metric validity and reproducibility evidence (priority)
 Question: which original-paper results validate Audiobox PQ, ViSQOL audio-mode and CLAP-FAD for music restoration, and which do not?
 Scope: original papers and official repositories only; inspect original tables, not search snippets; distinguish speech/music/generated-music/codec/restoration.

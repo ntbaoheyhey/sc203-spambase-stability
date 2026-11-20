@@ -2,11 +2,11 @@
   "job": "c3-fad-third-k1-raw-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-fad-third-k1-raw-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "created_utc": "2026-11-20T02:47:07.495552+00:00",
   "timeout_s": 3600,
   "script_sha256": "d687c5ee1deaa4fd1eff147a8eed5fb6067459377a4468985638e7c382ea3dc8",
-  "private_verified": false,
+  "private_verified": true,
   "inputs": [
     {
       "ref": "outputs/lanes/c3/jobs/c3-fad-k1-raw-r1/payload.json.gz",
@@ -32,5 +32,47 @@
     "c3-fad-third"
   ],
   "result_path": "c3-fad-third/result.json",
-  "task": "C3 independent verification; TRAIN/metadata only"
+  "task": "C3 independent verification; TRAIN/metadata only",
+  "submission_commit": "64e0c66e20dd42d81e11e727d841583bdb2958fc",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T02:51:23.565879+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T02:51:25.736059+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-fad-third-k1-raw-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 28,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T02:52:08.471254+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 58,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T02:52:08.491424+00:00",
+  "version": 1,
+  "kernel_id": 146110161,
+  "last_checked_utc": "2026-11-20T02:53:09.283225+00:00"
 }

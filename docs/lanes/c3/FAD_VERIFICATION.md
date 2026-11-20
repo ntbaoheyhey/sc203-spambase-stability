@@ -13,8 +13,8 @@ H1 covers P5 minus S_off only. Outside-tolerance points require the third calcul
 
 ## Third minimal covariance calculation
 
-h1/raw: pending.
-h1/aligned: pending.
+h1/raw: third point -0.0013536188535460125; matches C3 SVD=True; matches C1 point=False; absolute C1 difference=4.6716826024306712e-07.
+h1/aligned: third point -0.00058406752424611241; matches C3 SVD=True; matches C1 point=False; absolute C1 difference=7.6947731375565098e-07.
 k1/raw: pending.
 
 The original C1 FAD estimator applies an eigenvalue cutoff. Mathematical-formula agreement and reproduction of that pinned numerical cutoff are separate checks. No original verdict has been changed.
@@ -25,3 +25,5 @@ The original C1 FAD estimator applies an eigenvalue cutoff. Mathematical-formula
 - outputs/lanes/c3/jobs/c3-fad-k1-aligned-r1/collected/c3-fad/result.json; SHA256 e2a660589a71098e87afe658edbe80506e5bf2e6d5348d6989d6ddb97adc0b69; source commit b4815782254b4bc0f667b719122b1174da41bec3.
 - outputs/lanes/c3/jobs/c3-fad-h1-raw-r1/collected/c3-fad/result.json; SHA256 1c943d998fbc5fe2d7c40476be5849cf8532099ec7e0097fb4f020a204b29a91; source commit b4815782254b4bc0f667b719122b1174da41bec3.
 - outputs/lanes/c3/jobs/c3-fad-h1-aligned-r1/collected/c3-fad/result.json; SHA256 0eff3ba9cc5842bb4e945c708aa554a8c7dd8d32482d331676942724e621787e; source commit b4815782254b4bc0f667b719122b1174da41bec3.
+- outputs/lanes/c3/jobs/c3-fad-third-h1-raw-r1/collected/c3-fad-third/result.json; SHA256 323548c3379d41493253499461f7c9cd3643e64a1983b145dd8d0d6bb35ce226; source commit 4915f20007060d639290dca419b8b28df0008580.
+- outputs/lanes/c3/jobs/c3-fad-third-h1-aligned-r1/collected/c3-fad-third/result.json; SHA256 f172131a7084f085da86f864f144c93881a22c6ba3bdb4622946f0ad7d88f002; source commit 4915f20007060d639290dca419b8b28df0008580.

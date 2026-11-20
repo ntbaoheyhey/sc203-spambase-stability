@@ -2,11 +2,11 @@
   "job": "c3-test60-primary-r2",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-test60-primary-r2",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "created_utc": "2026-11-20T02:42:57.180006+00:00",
   "timeout_s": 3600,
   "script_sha256": "ba9eb7aaab59c74cce540465e7a0e00d6657d8bbdb95940c544e98619ea2cb29",
-  "private_verified": false,
+  "private_verified": true,
   "inputs": [
     {
       "ref": "docs/lanes/c3/V4_PLAN.md",
@@ -170,5 +170,65 @@
   "result_path": "c3-test60/result.json",
   "task": "Independent verification of released test60 primary only; no tuning",
   "science_scope": "released_test60_independent_verification",
-  "test60_authorization_sha256": "0bc5836f8025f917526c245f4d68b4ae6a189715a3d24632119d89c3b22dcb44"
+  "test60_authorization_sha256": "0bc5836f8025f917526c245f4d68b4ae6a189715a3d24632119d89c3b22dcb44",
+  "submission_commit": "64e0c66e20dd42d81e11e727d841583bdb2958fc",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T02:49:48.555896+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T02:49:50.677476+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-test60-primary-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 27,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T02:50:34.700076+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 57,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T02:50:34.712539+00:00",
+  "version": 1,
+  "kernel_id": 146109924,
+  "last_checked_utc": "2026-11-20T02:51:20.646740+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-test60-primary-r2",
+    "bytes": 960,
+    "sha256": "ae82c18b4f3ebcc15435d3b3f9105dcc297a40da54e09597738dbe3f984f223c",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-primary-r2/collected/c3-test60/result.json",
+      "bytes": 158675,
+      "sha256": "e7ad0a553d21a0400b4726bde75cfc4125ac474fb08b3554594c27a074f08080"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T02:51:22.149866+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 5.129061805555403e-05,
+  "failure_cause": null
 }
