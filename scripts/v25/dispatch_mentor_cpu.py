@@ -20,6 +20,8 @@ TERMINAL = {'COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED'}
 
 
 def check():
+    from account_pool import c1_guard
+    c1_guard()
     assert not Path('STOP').exists() and not Path('../../STOP').exists()
     assert shutil.disk_usage('.').free >= 50_000_000_000
     assert subprocess.check_output(['git','branch','--show-current'],text=True).strip() == 'research-v5-panel'
@@ -166,7 +168,7 @@ def launch_allowed(path):
     return True
 
 
-def cycle(held_accounts=(), collect_only=False):
+def cycle(held_accounts=(), collect_only=False, observe_only=False):
     check()
     held_accounts=set(held_accounts)
     root=Path('outputs/v25/jobs'); counts=Counter(); gpu_counts=Counter(); targets=[]
@@ -186,6 +188,8 @@ def cycle(held_accounts=(), collect_only=False):
             (gpu_counts if gpu else counts)[row['account']]+=1
         if candidate(path):
             targets.append(path)
+            if observe_only:
+                continue
             if row['status'] in TERMINAL and not row.get('end_utc'):
                 command('scripts/v25/job.py','collect',str(path.parent))
                 row=read_json(path)
@@ -194,9 +198,11 @@ def cycle(held_accounts=(), collect_only=False):
                     if path.parent.name.startswith('v26-') and '-score-' in path.parent.name:
                         command('scripts/v28/update_scorer_registry.py')
                 print(json.dumps(dict(event='CPU_COLLECTED',job=path.parent.name,status=row['status'])),flush=True)
-    if collect_only:
+    if collect_only or observe_only:
         print(json.dumps(dict(event='CPU_RECONCILED_NO_SUBMISSIONS',
-            utc=datetime.now(timezone.utc).isoformat(),jobs=len(targets))),flush=True)
+            utc=datetime.now(timezone.utc).isoformat(),jobs=len(targets),
+            observe_only=observe_only,known_active=dict(counts),
+            known_gpu_active=dict(gpu_counts))),flush=True)
         return True
     for path in sorted(targets,key=rank):
         row=read_json(path)
@@ -240,21 +246,28 @@ def cycle(held_accounts=(), collect_only=False):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--watch',action='store_true')
     parser.add_argument('--collect-only',action='store_true')
+    parser.add_argument('--observe-only',action='store_true',
+        help='Reconcile active references without collecting or admitting jobs')
     parser.add_argument('--hold-account',action='append',default=[],choices=sorted(ALLOWED))
     parser.add_argument('--max-hours',type=float,default=72);args=parser.parse_args()
     assert 0<args.max_hours<=72
+    # v33 closes the legacy science queue. Explicit new packages use the guarded
+    # admission path; a resumed watcher must not launch old PREPARED work.
+    if Path('docs/v33/REQUEST_C1_v33.md').is_file():
+        args.observe_only = True
     Path('.qa/v25j').mkdir(parents=True,exist_ok=True)
     with Path('.qa/v25j/cpu_dispatch.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         deadline=time.monotonic()+args.max_hours*3600
         while True:
             try:
-                done=cycle(args.hold_account,collect_only=args.collect_only)
+                done=cycle(args.hold_account,collect_only=args.collect_only,
+                    observe_only=args.observe_only)
             except Exception as error:
                 print(json.dumps(dict(event='CPU_DISPATCH_STOP',error_type=type(error).__name__,
                     reason=str(error) if isinstance(error,(AssertionError,RuntimeError)) else 'Platform API; inspect before resume')),flush=True)
                 raise SystemExit(1) from None
-            if done or not args.watch or time.monotonic()>=deadline:
+            if (done and not args.observe_only) or not args.watch or time.monotonic()>=deadline:
                 return
             time.sleep(60)
 

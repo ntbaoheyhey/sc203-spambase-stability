@@ -1,0 +1,9 @@
+# Đoạn audit để tích hợp vào bài D1
+
+Audit trước đây cho thấy lựa chọn chunk và vùng chấm có thể tạo ra hiệu ứng lớn hơn một thay đổi phương pháp nhỏ, vì vậy D1 phải dùng cùng pipeline đã khóa cho mọi arm. Trên 64 nguồn TRAIN, sửa chunk dư K1+ tăng tail PQ 0,307054 (CI95 [0,229557; 0,395787]) và tail ViSQOL 0,220620 ([0,184964; 0,257675]). Khi đối chiếu implementation PR5 riêng, thêm strict stopping vào PR5 ở độ dài đã xét tạo lịch chunk đồng nhất; đây là NULL cấu trúc, không là bằng chứng hai phương pháp tương đương ở mọi độ dài. [K1+](../v28/K1PLUS_SCALE_VERDICT.md), [H1 và kết quả gốc](../v30/H1_REPORT.md).
+
+Hiệu ứng còn phụ thuộc độ dài và cách chấm: H2 có gain ở một phần lưới ngắn, trong khi H4 không phân giải được cơ chế pad/carry. H5 chỉ điều chỉnh sáu target claims hồi cứu; không kiểm soát toàn bộ lịch sử chọn thử hoặc quyết định WIN gồm nhiều điều kiện. FAD có sai khác do estimator/cutoff trong kiểm độc lập, dù các phân tích cutoff đã tái lập cách tính C1. Bản thảo giữ cả hạn chế này, không gọi toàn bộ pipeline đã được xác nhận độc lập. [H2](../v30/H2_REPORT.md), [H4](../v30/H4_REPORT.md), [H5](../v30/H5_REPORT.md), [FAD audit](../v32/C3_FAD_INTAKE.md).
+
+Phân tích định vị lỗi đã phát hành cho thấy cả chuỗi codec và biến đổi latent đều liên quan đến loss trên vocal proxy; CI của chênh lệch hai đóng góp chứa 0. Kết quả không chứng minh hai cơ chế bằng nhau, và separator có sai số riêng. D1 giữ đây là phân tích lịch sử, không dùng test60 để thiết kế hoặc chỉnh adapter. C3 chấm D1 trên tập mới tách theo nguồn, giữ vùng hỗ trợ, resampling, loudness, precision và estimator nhất quán giữa X, S, IAD và baseline. [Diễn giải đã chốt](../v32/LOCALISATION_INTERPRETATION.md).
+
+Bài A đóng ở mức tích hợp bằng chứng hiện có. Không mở thêm thí nghiệm K/H, test60 hay reproduction benchmark để hoàn thiện đoạn này. Giá trị của audit là loại confound khi đo lợi ích của đường input trong decoder; claim phương pháp D1 vẫn cần bằng chứng riêng.
