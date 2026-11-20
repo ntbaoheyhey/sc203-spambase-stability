@@ -2,12 +2,12 @@
   "job": "c3-v33-d3-p002-fast-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-v33-d3-p002-fast-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "campaign": "v33",
   "task": "D.7",
   "created_utc": "2026-11-20T12:42:11.035594+00:00",
   "timeout_s": 43200,
-  "private_verified": false,
+  "private_verified": true,
   "script_sha256": "47523f3e62e8627c974b890ec50bb3d674e6d4c152b7f2eb57c02c99a56aa8d6",
   "clean_room_commit": "14e861814be5a2ffbe2d8361881194866f2237a9",
   "bootstrap": false,
@@ -120,5 +120,110 @@
     "c3-v33-devfit-scores/items/1683638_deg5/record.json",
     "c3-v33-devfit-scores/items/1683638_deg6/record.json",
     "c3-v33-devfit-scores/items/1683638_deg7/record.json"
-  ]
+  ],
+  "submission_commit": "184597a7614d897a0c3338a99d8159ca05630f5f",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T13:15:09.591199+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-d3-p001-fast-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-dft0-e2-fast-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-ext-clean-r2",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T13:15:12.131513+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-d3-p002-fast-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 85,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T13:18:02.460155+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 115,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-blend-m1-full-s0-r1",
+        "status": "RUNNING",
+        "enable_gpu": true
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-d3-p001-fast-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-ext-clean-r2",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 2,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T13:18:02.468013+00:00",
+  "version": 1,
+  "kernel_id": 146204522,
+  "last_checked_utc": "2026-11-20T13:21:10.018192+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-d3-p002-fast-r1",
+    "bytes": 2795,
+    "sha256": "b307a094c1341bab329f6defc28a69d0bb546e6c228a9402bf74144cd32c2f60",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 2795,
+    "sha256": "b307a094c1341bab329f6defc28a69d0bb546e6c228a9402bf74144cd32c2f60",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-d3-p002-fast-r1/collected/c3-v33-devfit-scores/result.json",
+      "bytes": 176972,
+      "sha256": "5f138098e78555a3a80c2639e823d205d7d4afe0bf19cb0c651d561fd4fa44c7"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-d3-p002-fast-r1/collected/offline-bootstrap/result.json",
+      "bytes": 1252,
+      "sha256": "6115bf809cb26beb5f2ba39b573893f30cb8e0617970fe12388e8a456e0fd045"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-d3-p002-fast-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T13:21:12.704299+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.02110883230222222,
+  "worker_status": "COMPLETE",
+  "failure_cause": null
 }
