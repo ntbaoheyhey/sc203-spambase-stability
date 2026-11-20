@@ -15,3 +15,6 @@ V3r2 ERROR Armadillo404 before scoring. Original gzip log retained. V3r3 PREPARE
 A3R02 imported unchanged;three claims checked;sole correction round closed. ViSQOL locators II-C/III-D corrected. MOCK_REVIEWS unopened.
 
 Dispatcher74578/caffeinate74579 and automation sc203-c3-t-th-c ACTIVE15min. Recheck API/PIDs. Remaining V3/C4PQViSQOL;V6 internal audit/V7clean Kaggle reproduction;H1descriptive FAD, secondary runtime/structural/test60secondary.
+
+## New checkpoint after b4586170
+C1f29384cf merged locally at e87b4a04bd; no C1 worktree modified and no MOCK_REVIEW contents read. Refreshed ledger5268occurrences/32docs preserves686mapped statuses and adds128 explicit manuscript bindings:771MATCH,12MC,5MISMATCH occurrences,26PROVENANCE,4454NOT_TRACEABLE. Five mismatch occurrences refer to original3FAD findings, not new findings. RED_TEAM_REVIEW.md is internal author-side audit; V6numeric trace remains partial. REPRO_GAPS.md records legacy README/private access/ABI/build limitations. Prepared V7H5 snapshot-clone exact-source replay and C4PQ/ViSQOL30raw-row independent job. V3r3 currently RUNNING. C1 ACKed C3-013/014; C2 ACKed prior N audit. Next collect/verify these jobs, then remaining aggregate/waveform scopes. Full private GitHub clone is not certified by the snapshot replay.
