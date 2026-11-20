@@ -31,6 +31,7 @@ def main(args):
     check_local(ROOT)
     pin, result_sha = args.c3_commit, args.expected_result_sha256
     assert len(pin) == 40 and len(result_sha) == 64
+    c4_request_pin = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     dest = Path('outputs/lanes/c4/scores/v33_post_summary_fast')
     assert not dest.exists(), 'Preserve the prior intake'
     remote = subprocess.check_output(['git', 'ls-remote', 'origin',
@@ -68,7 +69,11 @@ def main(args):
         prior = json.loads(Path('outputs/lanes/c4/scores/v33_post_fast_p%03d/intake.json' % shard).read_text())
         assert score_pin['job'] == 'c3-v33-post-p%03d-fast-r1' % shard
         assert score_pin['candidate_arms'] == ['S', 'POST']
-        original_raw = read(prior['c3_commit'], prior['request_path'])
+        if prior['request_path'].startswith('outputs/lanes/c4/requests/'):
+            original_raw = read(c4_request_pin, prior['request_path'])
+        else:
+            assert prior['request_path'].startswith('outputs/lanes/c3/requests/')
+            original_raw = read(prior['c3_commit'], prior['request_path'])
         assert sha(original_raw) == prior['request_sha256']
         original_request = json.loads(original_raw)
         for item in original_request['items']:
@@ -164,6 +169,7 @@ def main(args):
         n_sources=4, n_pairs=28, tables=320, source_rows=604, bootstrap_draws=10000, seed=20261120,
         controls=result['controls'], missing_full_endpoints=result['missing_full_endpoints'],
         c3_proof_path=c3_proof_path, c3_proof_sha256=sha(c3_proof_raw), summary_kind='POST',
+        c4_original_request_commit=c4_request_pin,
         files={p.name: sha(p.read_bytes()) for p in dest.iterdir()},
         numerical_aggregation_performed=False, local_audio_reads=0, gate_eligible=False, pareto_claim=False,
         interval_scope='Exploratory n4 source bootstrap, pointwise; not a simultaneous Pareto band')
