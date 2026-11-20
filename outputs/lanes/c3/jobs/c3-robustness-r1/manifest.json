@@ -1,0 +1,53 @@
+{
+  "job": "c3-robustness-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-robustness-r1",
+  "status": "PREPARED",
+  "created_utc": "2026-11-20T03:43:04.157231+00:00",
+  "timeout_s": 3600,
+  "script_sha256": "73b0828337d0f1dfd98a90b0b2fc4a7a3dcf91dda290d5beaa6b59fb1d44eb02",
+  "private_verified": false,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-primary-r1/payload.json.gz",
+      "sha256": "bf66673fdf4fbd4bf825b6c7ee84dc5acdab0b936e4aee1c00ed0dad4d35568f"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-primary-r1/payload-provenance.json",
+      "sha256": "4bd42db7d0080422ebdcdb45c9401791f74856ed29e5ecb4e6978bcf6c88c702"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-primary-r1/collected/c3-primary/result.json",
+      "sha256": "9cabbd76607c1cd7aeaada756fa0b205709304baad131ec38e2dafcf0374b37f"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/primary_verified.json",
+      "sha256": "dabb35e2c3f0653aca0ea48a84d05a96b35c0d3b785be768b577e70feabb0fd6"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/dependence_metadata.json",
+      "sha256": "eb41c7d89d1f4c1d0f1656c7d68fa7a84c1188925a90993f6b0a3f0a7a3f1ac3"
+    },
+    {
+      "ref": "outputs/v26/cohorts/k1plus_train64.json",
+      "sha256": "9d3f103ecf3c5483a815f728be2b53c802c346d56dacec86cf2c4321991765fb"
+    },
+    {
+      "ref": "docs/lanes/c3/V5_CONTRACT.md",
+      "sha256": "56ae8056fea53d61f0a78894a73f198f0bb42d7f479362d8004a942a40c15002"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c3/independent_stats.py": "5adcc45a00e6756f22be03e3468dc64dc8070fb290c679e4f803081ae2f66fae",
+    "src/lanes/c3/robustness.py": "f95363800d7e799da58c8193703f6d9161d81c285885314d684aaa6ccdd989d2",
+    "scripts/lanes/c3/prepare_robustness.py": "82f15bc213611d0a42b32d21859f7d027d1d668c09474565f8670a920be0747d"
+  },
+  "clean_room_commit": "acee90574a40fba0bfebd1ddcae15524f1118bc3",
+  "bootstrap": false,
+  "priority": 4,
+  "collect_roots": [
+    "c3-robustness"
+  ],
+  "result_path": "c3-robustness/result.json",
+  "task": "C3 independent verification; TRAIN/metadata only"
+}
