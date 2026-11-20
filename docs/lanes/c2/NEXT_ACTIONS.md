@@ -11,3 +11,5 @@
 
 8. Sau verify render, chạy prepare_c3_request.py để tạo derivative fast có requested_harness_commit và source_render_request_sha256; giữ raw request nguyên bytes. Science bundle NCT16hash giữ nguyên; không sửa c3_request.py đã khóa để tránh phá exact E3 resume. C3-066 full reference84rows có timing main2609s/vocal281s; C2-076 yêu cầu main+vocal cùng stage4GPU-h, chưa authorization. Trước authorization, commit khoản C3 vào delegated_gpu_reservations trong v33_budget.json; failures/unknown giữ charge ở cả hai ledger, không cộng hai lần trong C2 ledger.
 9. Baseline fast intake đã kiểm C3 pin71551e21/C4 pin6f8fc0541f, cùng4 nguồn/28 cặp,336 score rows. Bản overall nguyên bytes và proof ở outputs/lanes/c2/baseline_reference_v33/. Không chọn alpha, không Pareto claim từ fast-only.
+
+10. E2 render đã COMPLETE/VERIFIED lúc12:51Z, đủ140waveforms/28pairs/4sources vàactual2T4. Result65e7d3fd4cc9e2c69fae88b054751191e060a9db1e56d544bc48e39d76b1f349, raw requestedca2095..., derivative fastd13065e7... đã C3 pinned validator PASS. Commit/push toàn bộ metadata/proof/request rồi gửi C3; không render lại. Quality vẫn chưa có.

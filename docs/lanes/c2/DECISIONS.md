@@ -113,3 +113,7 @@ C3 prepare_scores_v33.py chỉ enforce requested_harness_commit, không dùng tr
 Metadata c3_request.py nằm trong16 hash của proof NCT dùng cho E3 resume. Vì vậy đã giữ file nguyên bytes trở lại và chuyển việc bổ sung requested_harness_commit sang prepare_c3_request.py đứng ngoài bundle. Kiểm cả16hash khớp; không đổi/giả proof hoặc sửa code train/render. Request sau render vẫn khóa evaluator bằng field C3 thực thi.
 
 Budget C2 trước đây chỉ cộng job của C2 và30GPU-h C4, chưa cộng chấm IAD do C3 thực hiện. Đã thêm delegated_gpu_reservations trong policy, hiện rỗng; charge cụ thể sẽ commit trước authorization và không tự hoàn khi failed/unknown. Guard C2 nay cộng vào cùng render_eval10 và P1 total100, kiểm mỗi stage≤4; C3 vẫn có ledger single-save riêng. Đây là đối soát một khoản charge giữa hai lane, không tăng cap hoặc authorize job mới.
+
+## 2026-11-20T12:52:14.903717+00:00 — E2 render thật đã hoàn tất
+
+Đủ140waveforms/28pairs/4sources/5w, full400step checkpoint đã nạp trênactual2T4. Verifiermetadata và C3validator cho derivative fastPASS; raw request và audio giữ nguyên, no local science. Worker1231s không hoàn charge1GPU-h. Ưu tiên immutable deliveryC3 trước full; full vẫn phải ghép main+vocal trongstage4. Đây phục vụ C1a/A0/R0, chưa efficacy hoặc G1.

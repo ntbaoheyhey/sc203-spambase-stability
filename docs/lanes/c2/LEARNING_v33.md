@@ -8,4 +8,4 @@ VAE config/weights đã kiểm từ mount Kaggle và numerical mechanics, khắc
 
 G0 của C1 là DIFFERENTIATE. FlashSR đã có decoder nhận input waveform đa tầng và đánh giá music; BaME dùng degraded phase. Không claim first input-aware/music decoder hoặc novelty riêng của multilevel injection. Giả thuyết cần kiểm là frozen SonicMaster/Oobleck adapter cho đa lỗi và frontier ở PQ khớp, kèm metric bắt sao chép lỗi X; prompt/vocal chỉ sau GO.
 
-Matched E2/E3 vòng1 giữ FP32/no-autocast/TF32TrueTrue/LR1e-4, không đổi loss hay crop sau outcome. Actual GPU resume, render checkpoint thật và C3 DEV_FIT quality còn cần kiểm. Học không chặn pipeline đã được cấp quyền.
+Matched E2/E3 vòng1 giữ FP32/no-autocast/TF32TrueTrue/LR1e-4, không đổi loss hay crop sau outcome. Real full-checkpoint render nay đã VERIFIED140waveforms/28pairs/4sources; actual GPU resume và C3 DEV_FIT quality còn cần kiểm. Học không chặn pipeline đã được cấp quyền.
