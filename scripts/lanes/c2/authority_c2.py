@@ -8,6 +8,7 @@ from dispatch_io_c2 import read_json
 
 INFRASTRUCTURE = {'bootstrap', 'guard-tests', 'metadata-audit', 'design-power', 'iad-mechanics'}
 SCIENCE = {'iad-train'}
+CONSUMER = {'iad-consumer'}
 
 
 def validate_iad_runtime(manifest, metadata):
@@ -29,7 +30,7 @@ def admission(root, folder, manifest):
     c2_guard(manifest['account'], manifest['kernel_ref'])
     assert manifest.get('lane') == 'C2', 'Explicit C2 ownership required'
     purpose = manifest.get('purpose')
-    assert purpose in INFRASTRUCTURE | SCIENCE, 'Unknown C2 run purpose'
+    assert purpose in INFRASTRUCTURE | SCIENCE | CONSUMER, 'Unknown C2 run purpose'
     metadata = read_json(folder/'kernel-metadata.json')
     assert metadata['id'] == manifest['kernel_ref'] and metadata['is_private'] is True
     assert metadata['title'] == metadata['id'].split('/')[1], 'New-kernel title must equal exact slug; Kaggle derives initial ref from title'
@@ -38,6 +39,26 @@ def admission(root, folder, manifest):
     if purpose in INFRASTRUCTURE:
         assert manifest.get('data_scope') == 'NONE', 'Infrastructure cannot expose audio outcomes'
         assert metadata['enable_gpu'] is False, 'Infrastructure packages are CPU only'
+    elif purpose in CONSUMER:
+        assert manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md'
+        assert c2_guard()['version'] >= 3
+        assert manifest['data_scope'] == 'POOL_TRAIN' and metadata['enable_gpu'] is False
+        assert manifest.get('real_data_model_calls') == 0
+        assert manifest.get('quality_metrics_computed') == 0
+        validate_iad_runtime(manifest,metadata)
+        data=manifest['c3_data']
+        assert data['split']=='POOL_TRAIN'
+        assert data['kernel_ref'].startswith(tuple(a+'/' for a in c2_guard()['leases']['C3']))
+        assert set(metadata['kernel_sources']) == {'aajayagh/sc203-v25-k0-stage-aajayagh-r1',data['kernel_ref']}
+        c3=read_json(root/data['result_path'])
+        assert hashlib.sha256((root/data['result_path']).read_bytes()).hexdigest()==data['result_sha256']
+        assert c3['status']=='COMPLETE' and c3['engine']=='SM5_PR5_FP32'
+        assert not c3['failures'] and not c3['remaining_ids']
+        assert c3['n_complete']==c3['n_requested']==len(c3['items'])==8
+        assert len({item['source_id'] for item in c3['items']})==8
+        assert c3['split_lock_sha256']==data['split_lock_sha256']
+        assert c3['contract_sha256']==data['contract_sha256']
+        assert all(item['split']=='POOL_TRAIN' for item in c3['items'])
     else:
         assert manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md'
         assert c2_guard()['version'] >= 3, 'v33 lease required'

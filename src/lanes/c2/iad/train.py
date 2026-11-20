@@ -11,7 +11,7 @@ import torch
 from diffusers import AutoencoderOobleck
 from .model import IADDecoder
 from .losses import ReconstructionLoss
-from .data import AudioManifest, file_hash
+from .data import load_manifest, file_hash
 from .checkpoint import load_checkpoint, save_checkpoint
 
 VAE_CONFIG_SHA = "858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9"
@@ -38,6 +38,7 @@ def arguments():
     p.add_argument("--code-commit", required=True)
     p.add_argument("--no-x", action="store_true")
     p.add_argument("--latent-source", choices=["oracle", "sonic"], required=True)
+    p.add_argument("--latent-contract-sha256")
     p.add_argument("--steps", type=int, default=200)
     p.add_argument("--frames", type=int, default=96)
     p.add_argument("--halo-frames", type=int, default=16)
@@ -68,8 +69,9 @@ def evaluate_probes(model, objective, data, probes, latent_source, no_x, halo_fr
         for coord in probes:
             row = next(r for r in data.by_source[coord["source_id"]]
                        if r["variant_id"] == coord["variant_id"])
+            chunk = {"chunk_index": coord["chunk_index"]} if "chunk_index" in coord else {}
             values = data.crop(row, start=coord["start_sample"], frames=coord["frames"],
-                               latent_source=latent_source, no_x=no_x)
+                               latent_source=latent_source, no_x=no_x, **chunk)
             c, x, z = [None if v is None else v.unsqueeze(0).to(device) for v in values]
             if z is None:
                 z = model.encode_clean(c)
@@ -104,8 +106,10 @@ def train(args):
     torch.backends.cudnn.allow_tf32 = True
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.enabled = not args.disable_cudnn
-    data = AudioManifest(args.manifest, args.manifest_sha256, "POOL_TRAIN", args.data_root,
-                         split_lock_sha256=args.split_lock_sha256)
+    data = load_manifest(args.manifest, args.manifest_sha256, "POOL_TRAIN", args.data_root,
+                         latent_source=args.latent_source,
+                         split_lock_sha256=args.split_lock_sha256,
+                         contract_sha256=getattr(args, "latent_contract_sha256", None))
     if args.require_sources is not None and len(data.sources) != args.require_sources:
         raise ValueError("Smoke source count differs from declared eight-source panel")
     device = torch.device("cuda:0")

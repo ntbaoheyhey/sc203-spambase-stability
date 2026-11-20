@@ -8,7 +8,7 @@ import time
 import numpy as np
 import soundfile as sf
 import torch
-from .data import AudioManifest, assert_source_disjoint, file_hash
+from .data import AudioManifest, assert_source_disjoint, file_hash, load_manifest
 from .model import IADDecoder
 from .train import load_vae, VAE_CONFIG_SHA, VAE_WEIGHTS_SHA
 from .c3_request import C3_SCORER_PIN, load_membership, reference_item, scoring_request
@@ -67,6 +67,16 @@ def load_render_checkpoint(path, expected_sha256, vae_directory, device):
     return model,recipe,state['step']
 
 
+def arm_name(no_x, latent_source, strength):
+    if latent_source not in ('oracle', 'sonic'):
+        raise ValueError('Unknown decoder latent source')
+    if no_x:
+        return 'DFT0_'+latent_source.upper()
+    if latent_source == 'oracle' and strength == 0:
+        return 'C_ORACLE_ROUNDTRIP'
+    return f'IAD_{latent_source.upper()}_w{int(round(strength*1000)):04d}'
+
+
 def arguments():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('manifest','manifest-sha256','split-lock-sha256','data-root','training-manifest',
@@ -77,6 +87,10 @@ def arguments():
     p.add_argument('--strengths',default='0,0.25,0.5,0.75,1')
     p.add_argument('--row-start',type=int,default=0)
     p.add_argument('--row-count',type=int,required=True)
+    p.add_argument('--training-data-root')
+    for name in ('latent-manifest', 'latent-manifest-sha256', 'latent-data-root',
+                 'latent-contract-sha256', 'latent-kernel-ref'):
+        p.add_argument('--'+name)
     return p.parse_args()
 
 
@@ -92,9 +106,6 @@ def render(args):
     torch.set_num_threads(2)
     data=AudioManifest(args.manifest,args.manifest_sha256,'DEV_FIT',args.data_root,
                        split_lock_sha256=args.split_lock_sha256)
-    train=AudioManifest(args.training_manifest,args.training_manifest_sha256,'POOL_TRAIN',
-                        Path(args.training_manifest).parent,split_lock_sha256=args.split_lock_sha256)
-    assert_source_disjoint(train,data)
     membership=load_membership(args.membership,args.membership_sha256)
     strengths=[float(w) for w in args.strengths.split(',')]
     if len(set(strengths))!=len(strengths) or not strengths or any(not 0<=w<=1 for w in strengths):
@@ -104,16 +115,30 @@ def render(args):
     model,recipe,step=load_render_checkpoint(args.checkpoint,args.checkpoint_sha256,args.vae_dir,'cuda:0')
     if recipe['manifest_sha256']!=args.training_manifest_sha256:
         raise ValueError('Training membership differs from checkpoint')
-    if recipe['latent_source']!='oracle':
-        raise ValueError('Sonic NCT release must be bound before practical rendering')
+    latent_source=recipe['latent_source']
+    train=load_manifest(args.training_manifest,args.training_manifest_sha256,'POOL_TRAIN',
+        args.training_data_root or Path(args.training_manifest).parent,
+        latent_source=latent_source,split_lock_sha256=args.split_lock_sha256,
+        contract_sha256=recipe.get('latent_contract_sha256'))
+    assert_source_disjoint(train,data)
+    latent_args=[args.latent_manifest,args.latent_manifest_sha256,args.latent_data_root,
+                 args.latent_contract_sha256,args.latent_kernel_ref]
+    latents=None
+    if latent_source=='sonic':
+        if not all(latent_args) or args.latent_contract_sha256!=recipe['latent_contract_sha256']:
+            raise ValueError('Sonic rendering requires the same pinned NCT contract and a DEV_FIT release')
+        latents=load_manifest(args.latent_manifest,args.latent_manifest_sha256,'DEV_FIT',
+            args.latent_data_root,latent_source='sonic',split_lock_sha256=args.split_lock_sha256,
+            contract_sha256=args.latent_contract_sha256)
+        assert_source_disjoint(train,latents)
+    elif any(latent_args):
+        raise ValueError('Oracle rendering cannot silently ignore supplied Sonic latents')
     if model.no_x and strengths != [1.0]:
         raise ValueError('Full-decoder DFT0 must render only w=1 without X')
     geometry=make_vae_native_geometry(model.hop,645,44100)
     output=Path(args.output);output.mkdir(parents=True,exist_ok=False)
     rows=[];items=[];started=time.monotonic()
-    candidate_arms=['DFT0_ORACLE' if model.no_x else
-                    ('C_ORACLE_ROUNDTRIP' if w==0 else f'IAD_ORACLE_w{int(round(w*1000)):04d}')
-                    for w in strengths]
+    candidate_arms=[arm_name(model.no_x,latent_source,w) for w in strengths]
     if len(set(candidate_arms))!=len(candidate_arms):
         raise ValueError('Requested strengths collide at arm-name precision')
     for row in data.rows[args.row_start:args.row_start+args.row_count]:
@@ -121,9 +146,11 @@ def render(args):
                             args.split_lock_sha256)
         clean=data._read(row['clean']).to('cuda:0')
         x=None if model.no_x or strengths==[0.0] else data._read(row['degraded']).to('cuda:0')
-        rendered=render_waveform(model,clean,x,geometry,strengths)
+        latent_row=latents.bind_waveform_row(row) if latents is not None else None
+        z=latents.latent_chunks(latent_row) if latent_row is not None else None
+        rendered=render_waveform(model,clean,x,geometry,strengths,latent_chunks=z)
         for w,(wave,diagnostic) in rendered.items():
-            arm='DFT0_ORACLE' if model.no_x else ('C_ORACLE_ROUNDTRIP' if w==0 else f'IAD_ORACLE_w{int(round(w*1000)):04d}')
+            arm=arm_name(model.no_x,latent_source,w)
             relative=Path('items')/row['variant_id']/(arm+'.wav')
             target=output/relative;target.parent.mkdir(parents=True,exist_ok=True)
             sf.write(target,wave,44100,subtype='FLOAT')
@@ -139,7 +166,8 @@ def render(args):
                 bytes=target.stat().st_size,
                 frames=len(wave),sample_rate=44100,channels=2,export='FLOAT',
                 score_support=[0,row['support_samples']],checkpoint_sha256=args.checkpoint_sha256,
-                input_c=row['clean'],input_x=None if model.no_x else row['degraded'],**diagnostic))
+                input_c=row['clean'],input_x=None if model.no_x else row['degraded'],
+                latent=None if latent_row is None else latent_row['latent'],**diagnostic))
         # Durable per-source progress; waveform artifacts stay private on Kaggle.
         (output/'rows.json').write_text(json.dumps(rows,indent=2)+'\n')
         items.append(item)
@@ -148,14 +176,17 @@ def render(args):
         dev_manifest_sha256=args.manifest_sha256,training_manifest_sha256=args.training_manifest_sha256,
         split_lock_sha256=args.split_lock_sha256,checkpoint_sha256=args.checkpoint_sha256,
         checkpoint_step=step,training_code_commit=recipe['code_commit'],render_code_commit=args.code_commit,
-        latent_source='oracle',pr5_helper_sha256=PR5_HELPER_SHA,scorer_commit=C3_SCORER_PIN,
+        latent_source=latent_source,latent_manifest_sha256=args.latent_manifest_sha256,
+        latent_contract_sha256=args.latent_contract_sha256,
+        pr5_helper_sha256=PR5_HELPER_SHA,scorer_commit=C3_SCORER_PIN,
         membership_sha256=args.membership_sha256,scoring='C3 pinned harness, not executed here',
         runtime=dict(torch=torch.__version__,cuda=torch.version.cuda,cudnn=torch.backends.cudnn.version(),
                      gpu=torch.cuda.get_device_name(0),tf32_matmul=True,tf32_cudnn=True),
         wall_s=time.monotonic()-started)
     (output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     request=scoring_request(items,candidate_arms,split_lock_sha256=args.split_lock_sha256,
-        kernel_sources=[args.waveform_kernel_ref,args.render_kernel_ref],profile=args.profile,
+        kernel_sources=[ref for ref in [args.waveform_kernel_ref,args.render_kernel_ref,
+                                        args.latent_kernel_ref] if ref],profile=args.profile,
         provenance=dict(manifest_path=f'{output.name}/manifest.json',
             manifest_sha256=file_hash(output/'manifest.json'),render_code_commit=args.code_commit,
             checkpoint_sha256=args.checkpoint_sha256,training_code_commit=recipe['code_commit'],

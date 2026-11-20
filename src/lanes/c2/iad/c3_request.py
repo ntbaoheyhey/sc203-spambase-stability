@@ -3,8 +3,8 @@ from hashlib import sha256
 import json
 from pathlib import Path, PurePosixPath
 
-C3_SCORER_PIN = '891ca3bf4eba11483ea0c76f4e56011718217148'
-API = 'c3-v33-devfit-v1'
+C3_SCORER_PIN = 'aa1b21ce3106d75e6d771af9cf671dc9d2008ecc'
+API = 'c3-v33-devfit-v1.1'
 
 
 def digest(path):

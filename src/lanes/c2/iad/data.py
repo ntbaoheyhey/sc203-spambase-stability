@@ -176,3 +176,19 @@ class AudioManifest:
 def assert_source_disjoint(train, dev):
     if set(train.sources) & set(dev.sources):
         raise ValueError("POOL_TRAIN and DEV_FIT overlap by source")
+
+
+def load_manifest(path, expected_hash, split, root, *, latent_source,
+                  split_lock_sha256, contract_sha256=None):
+    """Select a released schema explicitly; never reinterpret overlapping NCT as CT."""
+    if latent_source == "oracle":
+        if contract_sha256 is not None:
+            raise ValueError("Oracle training uses waveform releases, without a latent contract")
+        return AudioManifest(path, expected_hash, split, root,
+                             split_lock_sha256=split_lock_sha256)
+    if latent_source != "sonic" or not contract_sha256:
+        raise ValueError("Practical Sonic training requires a pinned NCT contract")
+    from .chunked_data import ChunkedAudioManifest
+    return ChunkedAudioManifest(path, expected_hash, split, root,
+                               split_lock_sha256=split_lock_sha256,
+                               contract_sha256=contract_sha256)
