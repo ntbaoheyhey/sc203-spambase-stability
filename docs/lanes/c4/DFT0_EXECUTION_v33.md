@@ -59,3 +59,9 @@ DFT0_ORACLE đã tạo đủ 28 waveform FLOAT cho bốn nguồn DEV_FIT. Checkp
 Result SHA 8a00ba9621b02e682077c637aeb3f835b2a041f45cd6c9cbd9428de1ba489b1e. C4 đối chiếu source/private version, result và manifest/request trực tiếp với Kaggle; kiểm presence 28 waveform nhưng không tải audio. Hash và FLOAT reload do renderer C2 nguyên bytes xác minh từ xa. Proof: outputs/lanes/c4/provenance/dft0_render_e2_verified_v33.json.
 
 Hai requests outputs/lanes/c4/requests/v33_dft0_render_e2_p001_fast.json và v33_dft0_render_e2_p001_full.json đã qua validator C3 pin aa1b21ce31. Derivative giữ origin hash, bổ sung requested_harness_commit theo C2-074; không đổi candidate hoặc scorer. Full request chỉ là metadata để C2/C3 ghép kế hoạch 168 records dưới cap E2 4 GPU-h, chưa cấp authorization mới. Chưa có điểm chất lượng hoặc CI; E2 oracle không thay baseline E3 thực tế.
+
+## Đối chiếu ghép hai renderer E2
+
+C4 đã chạy lại verifier metadata của C2 tại `2502e7c1e6942f5ac9f5c9b7371bb95fc03ad447` và nhận đúng nguyên bytes request ghép SHA `e307a4c7c13282a40e82d680d4410adc4107ce4d95163fbff8e33c5c5e50497d`. Đủ 168 candidate records trên 28 cặp/bốn nguồn, gồm IAD 140 và DFT0 28; thứ tự canonical, C/X file và PCM bindings cùng 13 file khoa học của renderer đều khớp. C4 cũng đọc lại private version 1/source và bốn metadata artifacts của renderer IAD trên Kaggle. Bằng chứng: `outputs/lanes/c4/provenance/paired_e2_render_intake_v33.json`; script: `scripts/lanes/c4/intake_v33_paired_e2_render.py`.
+
+Request này vẫn là draft với `submission_authorized=false`, chưa có GPU budget. C3 phải gửi package cụ thể cho main và vocal trong cùng giới hạn 7200 giây/T4×2; C2 cấp authorization và reservation trước save, stage cap 4 GPU-giờ/tổng render-eval 10. Không tải waveform/checkpoint về Mac, không coi đối chiếu metadata là numerical waveform verification hoặc kết quả chất lượng.
