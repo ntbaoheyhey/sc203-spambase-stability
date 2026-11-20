@@ -27,20 +27,32 @@ def read(commit, name):
 
 def remote_small(api, ref, relative, expected):
     import requests
-    found = []
-    for page in output_pages(api, ref):
-        for entry in page.files:
-            if entry.file_name != relative:
-                continue
-            with requests.get(entry.url, stream=True, timeout=60) as response:
+    import time
+    for attempt in range(3):
+        try:
+            # Refresh signed URLs after transport failure; never repeat a save.
+            found = [entry for page in output_pages(api, ref) for entry in page.files
+                     if entry.file_name == relative]
+            assert len(found) == 1, 'Expected exactly one bounded metadata output'
+            with requests.get(found[0].url, stream=True, timeout=(20, 45)) as response:
                 response.raise_for_status()
                 value = bytearray()
                 for chunk in response.iter_content(65536):
                     value.extend(chunk)
                     assert len(value) < 5_000_000, 'Metadata exceeded the bounded intake'
-            found.append(bytes(value))
-    assert len(found) == 1 and sha(found[0]) == expected
-    return found[0]
+            value = bytes(value)
+            assert sha(value) == expected, 'Metadata hash mismatch'
+            return value
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout,
+                requests.exceptions.ChunkedEncodingError, requests.exceptions.HTTPError) as error:
+            status = getattr(getattr(error, 'response', None), 'status_code', None)
+            if isinstance(error, requests.exceptions.HTTPError) and status not in (408, 429, 500, 502, 503, 504):
+                raise
+            if attempt == 2:
+                raise
+            print(json.dumps(dict(event='BOUNDED_METADATA_READ_RETRY', kernel_ref=ref,
+                path=relative, attempt=attempt + 1, error=type(error).__name__, http_status=status)), flush=True)
+            time.sleep((5, 15)[attempt])
 
 
 def main():

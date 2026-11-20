@@ -18,3 +18,9 @@ Hai manifest PREPARED tại pin hiện có timeout mặc định 43.200 giây. �
 Sau khi có đủ kết quả, C3 tổng hợp paired delta của từng biến thể so với S theo nguồn: trung bình trong nguồn, bootstrap 10.000 draw, seed 20261120, CI95 pointwise và missingness. GO từng biến thể chỉ khi cận dưới CI95 vocal Multi-Mel-SNR > 0 và mean mix delta PQ >= -0,05; báo CI95 PQ và cả hai biến thể. Giữ giới hạn n = 2 và separator pseudo-reference. Thiếu dữ liệu không được đổi thành KILL khoa học; không chọn mẫu, đổi extractor, thêm arm hoặc sửa luật theo số fast đã có.
 
 Thời hạn tối đa một tuần theo kế hoạch D3 vẫn giữ nguyên. Phần review này chưa cấp quyền submit mới, chưa đặt reservation và chưa mở gate. Đầu ra cần giao là immutable main/vocal results, source/request/output bindings, hardware, timeout/partial logs và bảng theo nguồn để C4 xác minh rồi hoàn tất `D3_PROBE_NOTE.md`.
+
+## Review kế hoạch có giới hạn, 2026-11-20T14:58:10.467093+00:00
+
+C3 đã giao kế hoạch tại b2b61147fead1925695098363ab2f31b83cf4890. C4 chạy review metadata thành công: request hợp nhất 9d5be2ceefd054eb135039a5b4cc1b02ec3785b2c531af6250ea100f5fed1d63 giữ nguyên 14 items, thứ tự p001 rồi p002, cả hai chuỗi transport/renderer và vocal pin. Ba worker timers đã đối chiếu với result bytes; đây chưa là GPU-giờ tính phí.
+
+Phương án là main 2.700 giây, vocal 600 giây, parent 3.300 giây, server 3.600 giây, hai T4 và reservation tối đa 2 GPU-giờ. C4 đề nghị C1 phân bổ khoản D3 riêng trong cap hiện hành và ghi tổng cap/đã giữ/chưa dùng; không tự tăng cap hoặc mượn C2-086. Receipt `outputs/lanes/c4/provenance/d3_bounded_plan_review_v33.json` giữ trạng thái chưa cấp quyền save. CPU union audit 97 assets chỉ PREPARED tại pin; cần kết quả PASS và review immutable final package trước admission.
