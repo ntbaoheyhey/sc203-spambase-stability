@@ -1,3 +1,21 @@
+## 2026-11-20T03:53:00.034987+00:00 — kiểm chứng scalar H đã đủ trong scope
+
+C3 đã kiểm các aggregate H2-Q/H3/H4/H7 tại `c7679aaab5a`: 144/48/72/12 đối chiếu, tổng276 MATCH_INDEPENDENT. C1 kiểm669 input pins, AST/payload nguyên bytes, bốn exact refs COMPLETE/private-v1/source và output hashes. H3 giữ hai NULL và Resemble whole ViSQOL NI FAIL; H4 giữ NO_RESOLVED_MECHANISM; H7 có384channel-RMS/12sign labels khớp. Phạm vi là saved scalar aggregation/decision logic; không chứng nhận FAD/runtime/structural aliases/waveform scoring hoặc secondary test60. [Intake](../v32/C3_SECONDARY_INTAKE.md), [receipt](../../outputs/v32/provenance/c3_secondary_intake.json).
+
+C4-011 không còn thiếu original locks; FAD parity/full harness cần evidence riêng của lane. C2-026 vẫn bị giới hạn batching tới05:02:08UTC; Method B N và F8 không đổi. Các mốc pending phía dưới là lịch sử.
+
+## 2026-11-20T03:39:16.111918+00:00 — chẩn đoán cutoff đã đủ, các gate khoa học giữ nguyên
+
+C3 đã có đủ ba cutoff diagnostics tái lập point C1 và audit N18contrasts/54values. [Receipt](../../outputs/v32/provenance/c3_cutoff_and_N_intake.json). Các dòng raw-cutoff pending phía dưới là lịch sử; point MISMATCH so independent formula vẫn giữ, không là gate failure đã chứng minh. C4 independent/full harness, C2 batching, positive-method authority và F8 còn các giới hạn đã ghi. Không mở study/job mới hoặc đổi verdict.
+
+## 2026-11-20T03:26:24.141072+00:00 — giới hạn hiện hành sau test60 và nhánh N
+
+Test60/K/H đã hoàn tất trong scope khóa; không mở lại do các blocker lịch sử bên dưới. [C2 final N](../v32/C2_N_DISPOSITION.md) đóng route chọn V/T trong registration hiện tại; mục tiêu phương pháp mới chưa đạt. Không method fitting/scientific GPU/confirm hoặc official test/F8.
+
+[C4 partial scalar merge](../v32/C4_SCALAR_INTAKE.md) không mở full harness; C3 independent audit/FAD distribution/vocal còn thiếu. [Ba FAD findings](../v32/C3_FAD_INTAKE.md) đã có third confirmation, H1aligned cutoff diagnostic khớp; hai raw cutoff còn mở. Đây là giới hạn reporting, không lý do đổi verdict.
+
+Đĩa còn 54.157GB, dưới60GB chỉ file nhỏ; mục tiêu65GB chưa đạt và backup destination chưa xác định. Không xóa output/evidence/git objects. C2 final merge bị giới hạn batching tới05:02:08UTC20/11; không phải thất bại nghiên cứu hoặc lý do submit lại.
+
 ## 2026-11-19T20:03:02.525382+00:00 — xác nhận H4 đã push; core p24 đã verified
 
 Localisation core21/30, supplement60/60 và bundles4/6 verified; core states={"COMPLETE": 21, "RUNNING": 9}. H3 full16 COMPLETE: AudioSR/Resemble đều NULL raw/aligned, Apollo structural NULL; formal MIXED không ngầm có quality WIN. H4 full16 COMPLETE: NO_RESOLVED_MECHANISM, P/C/I đều UNRESOLVED; mọi adjusted primary interval raw/aligned cắt0, không equivalence hoặc cell selection. H2-Q aggregate RUNNING; H1/H5/H7 hoàn tất. F8 trống, H6 DRAFT; Method B chỉ sau full test60 verdict. [Snapshot](../../outputs/v31/provenance/progress_20261119T200302Z.json), [exact refs](../../outputs/v31/provenance/wake_reconcile_20261119T200032Z.json), [H3](../v30/H3_REPORT.md), [H4](../v30/H4_REPORT.md).

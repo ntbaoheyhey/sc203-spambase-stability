@@ -1,6 +1,6 @@
 # Phương pháp bài A — miền áp dụng của chính sách dừng
 
-Bản thảo ngày20/11/2026 giờ Việt Nam; H1 và H7 đã có full-cohort kết quả, H3 full16 đã hoàn tất: AudioSR/Resemble NULL raw/aligned, Apollo structural NULL và summary POLICY_CLASS_OBSERVED_QUALITY_MIXED. H4 full16 NO_RESOLVED_MECHANISM; H2-Q full16×6 WIN_SHORT_GRID. Các biểu thức dưới đây là phân tích source và hình học, không là thí nghiệm mới hoặc thay đổi prereg. [Kế hoạch bằng chứng](PAPER_PLAN_v30.md) giữ trạng thái NOT_READY_FOR_TARGET_SUBMISSION. Bài B thuộc C2 theo v32; prereg mù của C2 phải commit/push trước khi C1 gửi verdict localisation test60.
+Bản thảo ngày20/11/2026 giờ Việt Nam; H1 và H7 đã có full-cohort kết quả, H3 full16 đã hoàn tất: AudioSR/Resemble NULL raw/aligned, Apollo structural NULL và summary POLICY_CLASS_OBSERVED_QUALITY_MIXED. H4 full16 NO_RESOLVED_MECHANISM; H2-Q full16×6 WIN_SHORT_GRID. Các biểu thức dưới đây là phân tích source và hình học, không là thí nghiệm mới hoặc thay đổi prereg. [Kế hoạch bằng chứng](PAPER_PLAN_v30.md) giữ trạng thái NOT_READY_FOR_TARGET_SUBMISSION. Bài B thuộc C2 theo v32; blind prereg đã push trước VERDICT C1-012 và dẫn tới N/no V/T search. Báo cáo N đã hoàn tất; chưa có phương pháp B được fit/đánh giá.
 
 ## 1. Input coverage và valid output là hai điều kiện riêng
 
@@ -58,3 +58,11 @@ H3 counterbalance arm order theo cohort index, đồng thời chia worker theo c
 Bảng đọc theo các prereg đã commit, không tạo phép kiểm mới. [H5](H5_REPORT.md), [H7](H7_REPORT.md), [nguồn và suy luận L6](LEARNING_v30.md).
 
 FAD dùng đúng cohort size và pinned estimator của từng prereg. Cùng nguồn/cùng draws giúp giữ cặp, nhưng không chứng minh bias hữu hạn triệt tiêu giữa arms;10000draws không tăng số nguồn hoặc thực hiện FAD∞. Vì vậy FAD NI là kết luận theo margin của estimator đã khóa, không chứng nhận perceptual equivalence. [Nguồn và suy luận L5/L6](LEARNING_v30.md).
+
+## 7. Triển khai số học FAD và kiểm chứng độc lập
+
+Các số FAD C1 được báo theo pinned estimator: float64, sample covariance ddof1, đối xứng hóa ma trận rồi eigendecomposition. Mỗi căn ma trận PSD cắt eigenvalues dưới `10*eps64*d*max(lambda_max,1)` về0. Code gốc `pinned_fad.py` SHA256 `1254703c13b182adb00cce42bba755181cb0d40c93f146b050abbd9f2524e1be` được giải mã/kiểm bằng AST, không chạy trên Mac.
+
+C3 có ba point ngoài tolerance tương đối đã khóa, xác nhận bằng phép tính thứ ba; bốn CI vẫn MATCH_WITHIN_MC và NI upper PASS. Cả ba diagnostic tại ca4be529ae tái lập số C1 khi áp cutoff quan sát; đây là kiểm implementation, không phải evidence thống kê độc lập. Vì vậy mathematical-formula agreement không được mô tả là machine-point identity. Giữ point/CI/verdict C1 gốc, ghi riêng point C3 tại [intake](../v32/C3_FAD_INTAKE.md) và [deviation](../v32/DEVIATIONS.md). Không hậu kiểm đổi cutoff, tolerance hoặc estimator để làm PASS.
+
+Kiểm chứng scalar bổ sung của C3 ghim mã trước execution, dùng source-bootstrap10.000 draws/seed20261119, mean/CI và gate đã khóa cho H2-Q/H3/H4/H7. C1 kiểm exact source, input/output hashes và payload bằng AST; không thực thi numerical code trên Mac. Phạm vi kết quả và phần chưa chứng nhận được ghi tại [intake](../v32/C3_SECONDARY_INTAKE.md). Đây là audit của nghiên cứu đã hoàn tất, không thiết kế lại estimator hoặc cohort.

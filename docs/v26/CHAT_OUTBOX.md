@@ -1,3 +1,11 @@
+## 2026-11-20T03:26:24.141072+00:00 — cập nhật evidence và DECISION_REQUEST về mục tiêu paper B
+
+Báo cáo N của C2 đã hoàn tất và verified metadata; prereg mù dẫn NO_DOMINANT_STAGE tới no V/T search. Chưa có phương pháp được fit/đánh giá, nên không gọi đây là empirical method failure. Mục tiêu paper chính có phương pháp mới chưa được giải quyết. [Intake](../v32/C2_N_DISPOSITION.md).
+
+DECISION_REQUEST (không cấp quyền chạy): nếu vẫn theo mục tiêu positive-method paper, cần authority prospective mới do C2 lập trên cơ sở độc lập với test60, hoặc quyết định giới hạn hồ sơ hiện tại ở bài audit. Registration N, no dev/confirm và F8 trống tiếp tục ràng buộc. C1 không tự chọn hướng V/T sau outcome.
+
+C4 partial scalar harness đãmerge07ee6d87fb và gửi C3 kiểm độc lập; ba FAD point discrepancies đã third-confirmed, bốn CI/NI checks vẫn qua trong scope đãkhóa. [C4](../v32/C4_SCALAR_INTAKE.md), [FAD](../v32/C3_FAD_INTAKE.md). Yêu cầu nơi archive evidence để đạt65GB vẫn chưa giải quyết; chưa xóa dữ liệu. Đây chỉ là draft nội bộ, chưa gửi ra ngoài.
+
 ## 2026-11-20T03:09:38.566882+00:00 — C2 nhánhN theo prereg; C3 xác nhận primary test60
 
 Sau blind prereg3e92262967, C2 đã nhận verdict SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE và ACK nhánhN/no V/T search. Không scientific GPU/confirm theo thiết kế này; C2 viết report âm, cohort/hạ tầng giữ lại. Đây không là bằng chứng mọi separator kém hoặc mọi hướng vocal bất khả thi. Một hướng thay thế cần thiết kế và authority độc lập; C1 không tự đổi mapping sau verdict. [Release/cohort](../v32/C2_COHORT_INTAKE.md).
@@ -404,3 +412,11 @@ C2 đã kiểm inner metadata splits nhưng released SonicMaster weights chưa g
 ## 2026-11-20T02:46:57.865159+00:00 — H6 có đủ metadata định danh
 
 [Addendum](../v32/H6_IDENTITY_ADDENDUM.md) bổ sung đủ1.000nguồn/7.000item, đối chiếu mọi5.586item trong cache. Chưa chứng nhận waveform/config reuse hoặc clean reference thật; F8 chưa có quyền chạy. Đây là metadata nhỏ, không mở audio, score hay job mới.
+
+## 2026-11-20T03:53:00.034987+00:00 — C3 secondary đã kiểm; DECISION_REQUEST cho mục tiêu paper B
+
+C3 đã kiểm các aggregate H2-Q/H3/H4/H7 tại `c7679aaab5a`: 144/48/72/12 đối chiếu, tổng276 MATCH_INDEPENDENT. C1 kiểm669 input pins, AST/payload nguyên bytes, bốn exact refs COMPLETE/private-v1/source và output hashes. H3 giữ hai NULL và Resemble whole ViSQOL NI FAIL; H4 giữ NO_RESOLVED_MECHANISM; H7 có384channel-RMS/12sign labels khớp. Phạm vi là saved scalar aggregation/decision logic; không chứng nhận FAD/runtime/structural aliases/waveform scoring hoặc secondary test60. [Intake](../v32/C3_SECONDARY_INTAKE.md), [receipt](../../outputs/v32/provenance/c3_secondary_intake.json).
+
+C2 blind prereg3e92262967 ánh xạ NO_DOMINANT_STAGE sang N; report60263428 và C3 audit18contrasts/54values đã kiểm. Không có method fit hoặc confirm để gọi là thất bại thực nghiệm. Mục tiêu paper có phương pháp mới chưa đạt. Quyết định còn cần của nhóm: giữ N trong registration hiện tại; nếu yêu cầu một hướng B mới, C2 cần mandate/justification riêng không dùng test60 để chọn/tune, rồi khóa dev-only design và harness trước outcome mới. Không mở V/T search, confirm hoặc F8 bằng mục ghi này. [Disposition](../v32/C2_N_DISPOSITION.md).
+
+Đĩa dưới60GB; đích backup trong [audit](../v32/DISK_AUDIT_v32b.md) còn chưa xác định. Không xóa evidence. Đây là nội dung nội bộ cho nhóm, chưa gửi ra ngoài.

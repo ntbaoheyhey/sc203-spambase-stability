@@ -1,3 +1,23 @@
+## 2026-11-20T03:39:16.111918+00:00 — C3 hoàn tất cutoff và audit báo cáo N
+
+[FAD intake C3](../v32/C3_FAD_INTAKE.md): tại `ca4be529ae`, ba point MISMATCH (K1 raw, H1 raw/aligned) vẫn được phép tính thứ ba xác nhận; K1 aligned MATCH_INDEPENDENT. Bốn CI MATCH_WITHIN_MC và NI upper PASS theo tolerance đã khóa. Cả ba diagnostic dùng cutoff gốc đều tái lập point C1; đây là kiểm implementation sau quan sát, không là evidence thống kê độc lập. Giữ số C1 gốc có nhãn pinned estimator và số C3 riêng; không đổi estimator, tolerance, verdict hoặc chứng nhận full five-gate WIN. [Receipt cập nhật](../../outputs/v32/provenance/c3_cutoff_and_N_intake.json), [deviation](../v32/DEVIATIONS.md).
+
+C3 đã kiểm báo cáo N tại `ca4be529ae`: 18 contrasts/54 số hiển thị khớp primary được kiểm độc lập; prereg/cohort/timeline ghi nhận không có sai khác cụ thể trong scope đó. Records không loại trừ unlogged prior reads/jobs; artist/waveform/checkpoint independence và synthetic-power numerical audit còn ngoài chứng nhận. [Receipt tiếp nhận C1](../../outputs/v32/provenance/c3_cutoff_and_N_intake.json). N/no V/T/confirm giữ nguyên.
+
+C3-010/011 đã ACK; C3 đã nhận/merge pin C4 qua C1-015 nhưng independent harness audit vẫn chưa giao. Không lane merge mới trước batching, không C1 submit hoặc rerender. STOP vắng; disk 54.117GB, chỉ file nhỏ; dispatcher/lease/automation giữ nguyên. Inbox đã đọc tới340.
+
+## 2026-11-20T03:26:24.141072+00:00 — C4 partial merge, C2 final N và ba FAD FINDING
+
+[Báo cáo N của C2](../v32/C2_N_DISPOSITION.md) đã hoàn tất tại `c65619341a` (report commit `96786d3168`), C1 đã kiểm SHA/timing/copied primary và gates. Blind prereg `3e92262967` có trước VERDICT C1-012 và ánh xạ SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE sang **N / no V/T search**. Không method fit, scientific GPU hay confirm; đây là disposition của gate, không là thất bại thực nghiệm của một phương pháp đã đánh giá. Mục tiêu paper có phương pháp mới chưa đạt. Cohort144/240 giữ nguyên; checkpoint exposure UNKNOWN, artist/album independence UNPROVED, waveform hashes pending. Bản final N chưa merge vào C1; C2-022 NONBLOCKING không merge trước `2026-11-20T05:02:08+00:00`. F8 vẫn trống.
+
+[C4 scalar harness](../v32/C4_SCALAR_INTAKE.md) đã merge tại `07ee6d87fb` từ lane pin `8c0027edf4`: 189 path đúng prefix, 19 source bundled trùng từng byte với package H1 gốc. Hai nguồn TRAIN cố định, năm arm × sáu hàng mỗi nguồn = 60 scalar rows; receipts Kaggle ghi sai khác tối đa 0 cho PQ/ViSQOL/Mel-SSIM/directional KL và exact support/lag/evaluator binding. C3 đã nhận pin C1 để kiểm độc lập. FAD distribution, vocal scoring, full harness admission và FREEZE còn mở; không C2 dev/confirm theo nhánh N.
+
+[FAD intake C3](../v32/C3_FAD_INTAKE.md): tại `0f4f5e376a`, cả ba point MISMATCH (K1 raw, H1 raw/aligned) đã có phép tính thứ ba xác nhận. K1 aligned MATCH_INDEPENDENT; bốn CI MATCH_WITHIN_MC và NI upper PASS theo tolerance đã khóa. H1 aligned tái lập được point C1 khi dùng cutoff gốc; chẩn đoán cutoff của hai mode raw chưa hoàn tất. Giữ số C1 gốc với nhãn pinned estimator, báo riêng số độc lập; không đổi estimator, tolerance, verdict hoặc chứng nhận full five-gate WIN. [Deviation về báo cáo](../v32/DEVIATIONS.md).
+
+[Exact-ref readback](../../outputs/v32/provenance/resume_integrator_20261120T032059Z.json): sáu aggregate COMPLETE; W5 PREPARED authenticated-absent;0 active C1 và không submit. Dispatcher25688/caffeinate25690 duy nhất, automation ACTIVE15phút cùngID/promptv32b; leasev2/c1_residual=[] giữ nguyên. Đĩa 54.157GB, chỉ file nhỏ. Bốn STOP vắng; không xóa evidence hoặc đổi process/automation của lane.
+
+C4-009 đã ACK; C3 nhận pin qua C1-015 và cả C3-007/008/009 đã ACK. Không merge lane lần hai trước batching, không rerender completed reports/PDF. Inbox đã xử lý tới308 tại lần intake này.
+
 ## 2026-11-20T03:08:19.434814+00:00 — cohort/prereg C2 và primary test60 C3 đã tích hợp
 
 [Cohort Method B](../v32/C2_COHORT_INTAKE.md) tại `29abee2612` được C1 kiểm 384 hàng/352 shard, 110 identity pins và 4.374 exclusions. Blind prereg `3e92262967` đã push/kiểm trước khi C1 gửi verdict qua C1-012; C2 ACK ánh xạ **N / no V/T search** vì SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE. Chưa mở scientific GPU/confirm/F8. Cohort144/240 giữ nguyên; checkpoint exposure UNKNOWN, artist/album independence UNPROVED và waveform hashes pending.
@@ -552,3 +572,9 @@ AudioSR cost probe đã submit private từ commit72f696df246e62a98738759fd34a9c
 ## 2026-11-19T06:31:12.371383+00:00 — trạng thái hiện hành v29b/v30
 
 v29b residual ruling đã mở test60; stage và HTDemucs/SCNet COMPLETE/verified, Mel r1 ERROR settings serialization trước waveform, r2 RUNNING. Không có duplicate refs. Scoring/aggregation source4c781f4644 đã khóa trước outcomes; chưa scorer job. Một dispatcher17735/caffeinate17736, automation cũ giữ15 phút. PR4 readback headf9dd3be671, draft/base đúng; GitHub xác nhận87bfef5c2fc55bd99ca120d0a332c5770ba9dddd. K verdict không thay, F8 trống. Account-pool thay đổi đồng thời được bảo toàn; localisation giữ owneraajayagh.
+
+## 2026-11-20T03:53:00.034987+00:00 — C3 secondary scope và C4 input locks
+
+C3 đã kiểm các aggregate H2-Q/H3/H4/H7 tại `c7679aaab5a`: 144/48/72/12 đối chiếu, tổng276 MATCH_INDEPENDENT. C1 kiểm669 input pins, AST/payload nguyên bytes, bốn exact refs COMPLETE/private-v1/source và output hashes. H3 giữ hai NULL và Resemble whole ViSQOL NI FAIL; H4 giữ NO_RESOLVED_MECHANISM; H7 có384channel-RMS/12sign labels khớp. Phạm vi là saved scalar aggregation/decision logic; không chứng nhận FAD/runtime/structural aliases/waveform scoring hoặc secondary test60. [Intake](../v32/C3_SECONDARY_INTAKE.md), [receipt](../../outputs/v32/provenance/c3_secondary_intake.json).
+
+C4-011 đãpush7763a78987:16original locks mới,59inode nguyên; không IAM/source/version mutation hoặc submit. C2-026 replacement13cb5d1b4b đã kiểm21prefix paths/sáu metadata changes;report/cohorts/disposition bất biến, chưa merge trước05:02:08UTC.

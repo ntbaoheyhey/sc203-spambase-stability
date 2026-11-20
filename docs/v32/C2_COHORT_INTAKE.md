@@ -19,3 +19,7 @@ Theo prereg §9, C2 viết report âm và khuyến nghị về nghiên cứu mec
 MERGE_READY C2-018 giao riêng và đã được C1 kiểm đủ 100 path đúng prefix, merge/push tại `b83c15553f452b5516730d01e802e2c68bc7e17d`. [Receipt merge](../../outputs/v32/provenance/lane_merges_reviewed.json). C2 sở hữu phương pháp, C4 sở hữu comparator/harness; merge không mở scientific admission hoặc F8.
 
 [Nguồn cohort C2 đã ghim](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/29abee26123fb19bb0c621e3db27d7ba922b8639/docs/lanes/c2/COHORTS.md).
+
+## Báo cáo N đã hoàn tất
+
+[Bản final và receipt tiếp nhận](C2_N_DISPOSITION.md) tại c65619341a giữ nguyên cohort/prereg; đây là gate disposition, không là empirical failure của một phương pháp đã đánh giá. Merge final được batch theo C2-022, không trước05:02:08UTC20/11.

@@ -18,13 +18,16 @@ def update_status():
             active.append(row['kernel_ref'])
     state = (ROOT/'docs/v26/STATE.md').read_text()
     match = re.search(r'INBOX_C1_READ_LINES=(\d+)', state)
+    lane_lines = [next((line for line in state.splitlines() if line.startswith(lane+' ')),
+                       lane+': xem docs/v26/STATE.md') for lane in ('C2', 'C3', 'C4')]
     lines = [datetime.now(timezone.utc).isoformat(), 'HEAD_PUSHED '+head,
         'C1 tích hợp; leases v'+str(lease_record()['version'])+'; disk '+format(shutil.disk_usage(ROOT).free/1e9, '.3f')+' GB',
         'P1 COMPLETE: test60 NO_DOMINANT_STAGE; tích hợp bản thảo và kiểm chứng của C3.',
         'Active C1 refs: '+(', '.join(active) or 'none'),
         'INBOX_C1_READ_LINES='+ (match.group(1) if match else '0'),
         'Method B thuộc C2; baseline/harness thuộc C4; F8 trống, official test đóng.',
-        'Cần từ lane: SHA prereg mù C2, findings C3, FREEZE/MERGE_READY C4; C1 xử lý theo protocol.']
+        *lane_lines]
+    assert len(lines) <= 10
     (LANES/'STATUS_C1.md').write_text('\n'.join(lines)+'\n')
 
 

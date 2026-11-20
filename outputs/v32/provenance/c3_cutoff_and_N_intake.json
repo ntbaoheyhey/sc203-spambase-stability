@@ -1,0 +1,112 @@
+{
+  "utc": "2026-11-20T03:37:38.460054+00:00",
+  "status": "PASS_C3_CUTOFF_AND_N_AUDIT_METADATA",
+  "lane_commit": "ca4be529ae126259dccb36ec2cb973b28c5c7c17",
+  "cutoff_proof_path": "outputs/lanes/c3/provenance/fad_verified.json",
+  "cutoff_proof_sha256": "aa2528eda3ea0dace4a46efa88f96c9350347fb4665b4c553de500bea2b233c3",
+  "cutoff_rows": [
+    {
+      "job": "c3-fad-cutoff-h1-raw-r1",
+      "study": "h1",
+      "mode": "raw",
+      "manifest": "outputs/lanes/c3/jobs/c3-fad-cutoff-h1-raw-r1/manifest.json",
+      "manifest_sha256": "d677eb6e230be317b469d04be3a23ee79943983151f4c1caccf98c3e55df0d4d",
+      "result_path": "outputs/lanes/c3/jobs/c3-fad-cutoff-h1-raw-r1/collected/c3-fad-cutoff/result.json",
+      "result_sha256": "55804011c2affb35eec263ec737055c1d228f3bbf91c69b57107e01defb26e45",
+      "comparison": {
+        "contrast": "P5_minus_S_off",
+        "cutoff_delta": -0.0013531516852903769,
+        "c1_delta": -0.0013531516852857695,
+        "cutoff_matches_c1": true,
+        "absolute_delta_from_c1": 4.6074255521944e-15,
+        "reversed_orientation_delta": -0.0013531516852983705
+      },
+      "source_hashes_verified": 2,
+      "input_hashes_verified": 2,
+      "output_hashes_verified": 1,
+      "remote_private_version_source": {
+        "ref": "vanthinhh/sc203-c3-fad-cutoff-h1-raw-r1",
+        "id": 146111230,
+        "private": true,
+        "version": 1,
+        "source_sha256": "79d58f5661d70614401c8c5cfab06224c7ee70ec9ebb22f57f031fb81e60c283"
+      }
+    },
+    {
+      "job": "c3-fad-cutoff-h1-aligned-r1",
+      "study": "h1",
+      "mode": "aligned",
+      "manifest": "outputs/lanes/c3/jobs/c3-fad-cutoff-h1-aligned-r1/manifest.json",
+      "manifest_sha256": "72e7a2c9de0c5fe9c395293499e8dc928a38ac6e473f325b70ffbeeedd3991c0",
+      "result_path": "outputs/lanes/c3/jobs/c3-fad-cutoff-h1-aligned-r1/collected/c3-fad-cutoff/result.json",
+      "result_sha256": "7d6e43e0f458808a2ac52f1cf7defe946d1f3a1a3650c1b026d8cad2f7630c20",
+      "comparison": {
+        "contrast": "P5_minus_S_off",
+        "cutoff_delta": -0.0005832980469338556,
+        "c1_delta": -0.0005832980469323568,
+        "cutoff_matches_c1": true,
+        "absolute_delta_from_c1": 1.4988010832439613e-15,
+        "reversed_orientation_delta": -0.0005832980469321902
+      },
+      "source_hashes_verified": 2,
+      "input_hashes_verified": 2,
+      "output_hashes_verified": 1
+    },
+    {
+      "job": "c3-fad-cutoff-k1-raw-r1",
+      "study": "k1",
+      "mode": "raw",
+      "manifest": "outputs/lanes/c3/jobs/c3-fad-cutoff-k1-raw-r1/manifest.json",
+      "manifest_sha256": "96bb02dbc600c62fb2a7b798a198dd8e14d4d6fad1137cdeab2b74ba4d6fb6f7",
+      "result_path": "outputs/lanes/c3/jobs/c3-fad-cutoff-k1-raw-r1/collected/c3-fad-cutoff/result.json",
+      "result_sha256": "28ca0ce3d499da7a3d6c37b4af964dfedd4d248b2c78614b9c769e77f56bb58b",
+      "comparison": {
+        "contrast": "S_on-S_off",
+        "cutoff_delta": -0.005217892543606273,
+        "c1_delta": -0.005217892543606273,
+        "cutoff_matches_c1": true,
+        "absolute_delta_from_c1": 0.0,
+        "reversed_orientation_delta": -0.005217892543607161
+      },
+      "source_hashes_verified": 2,
+      "input_hashes_verified": 3,
+      "output_hashes_verified": 1,
+      "remote_private_version_source": {
+        "ref": "vanthinhh/sc203-c3-fad-cutoff-k1-raw-r1",
+        "id": 146111315,
+        "private": true,
+        "version": 1,
+        "source_sha256": "d6a32ee626503abfb9c7f710bd6d8677e591f48437194a4289bf10ba728af5f5"
+      }
+    }
+  ],
+  "N_audit": {
+    "path": "outputs/lanes/c3/provenance/c2_negative_audit.json",
+    "sha256": "c4a1ea31255385cd4b5c34cf7005d0487aea8b8be627aef7879f4804bb3cca1e",
+    "C2_commit": "c65619341a20f6bd1dffd387250acb227ec6fc88",
+    "prereg_commit": "3e9226296718fe2bfca42ed3be90e636d5daee23",
+    "checked_pins": 26,
+    "reported_independent_contrasts": 18,
+    "reported_displayed_numbers": 54,
+    "chronology_scope": "Committed receipts plus exact C1 inbox delivery; cannot rule out unlogged reads or hidden/unrecorded jobs",
+    "limitations": [
+      "No universal blinding claim; C2-DEV001 remains disclosed",
+      "Metadata disjointness is not waveform/artist/checkpoint-training independence",
+      "Synthetic power not independently recomputed in this audit",
+      "N closes the registered mechanism route; it does not prove no useful method can exist"
+    ]
+  },
+  "C3_report_paths": [
+    "docs/lanes/c3/FAD_VERIFICATION.md",
+    "docs/lanes/c3/C2_NEGATIVE_AUDIT.md"
+  ],
+  "C3_report_sha256": {
+    "docs/lanes/c3/FAD_VERIFICATION.md": "a70c7709e0601e3958595b6af6757584cb802eb1e00c3fab13ff0699f9a76ae8",
+    "docs/lanes/c3/C2_NEGATIVE_AUDIT.md": "4899a01cb7a6e8e916452302e212a73edecb17d2f781a24bcba07cb82b7ddd89"
+  },
+  "point_mismatches_remain": true,
+  "all_three_observed_cutoffs_reproduce_C1": true,
+  "gate_estimator_tolerance_verdict_changed": false,
+  "local_scientific_compute": false,
+  "lane_merge_performed": false
+}

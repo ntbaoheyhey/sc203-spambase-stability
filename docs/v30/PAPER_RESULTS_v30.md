@@ -2,9 +2,11 @@
 
 Bản thảo20/11/2026, chỉ tổng hợp các aggregate đủ cohort đã verified. Các số dưới đây được chép và làm tròn từ báo cáo Kaggle; không chạy lại metric hoặc bootstrap. [Kết quả K](../v28/PAPER_RESULTS_DRAFT.md) giữ verdict gốc; [methods v30](PAPER_METHODS_v30.md) mô tả các nghiên cứu bổ sung. H2-Q đã có aggregate WIN_SHORT_GRID; localisation test60 đã cho NO_DOMINANT_STAGE và H6/F8 chưa cho phép official evaluation. Vì vậy đây chưa là kết quả xác nhận cuối của phương pháp.
 
+C3 đã kiểm các aggregate H2-Q/H3/H4/H7 tại `c7679aaab5a`: 144/48/72/12 đối chiếu, tổng276 MATCH_INDEPENDENT. C1 kiểm669 input pins, AST/payload nguyên bytes, bốn exact refs COMPLETE/private-v1/source và output hashes. H3 giữ hai NULL và Resemble whole ViSQOL NI FAIL; H4 giữ NO_RESOLVED_MECHANISM; H7 có384channel-RMS/12sign labels khớp. Phạm vi là saved scalar aggregation/decision logic; không chứng nhận FAD/runtime/structural aliases/waveform scoring hoặc secondary test60. [Intake](../v32/C3_SECONDARY_INTAKE.md), [receipt](../../outputs/v32/provenance/c3_secondary_intake.json).
+
 ## 1. Đối chứng upstream thu hẹp claim incremental
 
-Kiểm chứng C3 tại5332cfc7a1: scalar/runtime/structural H1 đã khớp trong phạm vi đã khóa, nhưng FAD point raw/aligned có sai khác ngoài tolerance được hai phép tính thứ ba xác nhận. FAD CIs vẫn MATCH_WITHIN_MC và NI upper PASS. Các số/verdict gốc giữ nguyên trong lúc chẩn đoán cutoff; chưa gọi full five-gate WIN đã được tái lập độc lập. [Phạm vi và hashes](../v32/C3_FAD_INTAKE.md).
+Kiểm chứng C3 tạica4be529ae: scalar/runtime/structural H1 đã khớp trong phạm vi đã khóa, nhưng FAD point raw/aligned có sai khác ngoài tolerance được hai phép tính thứ ba xác nhận. Diagnostic cutoff gốc đã tái lập cả H1 raw/aligned; đây là kiểm implementation sau quan sát. FAD CIs vẫn MATCH_WITHIN_MC và NI upper PASS. Các số FAD dưới đây là pinned estimator C1, giữ nguyên cùng verdict; point độc lập được báo riêng. Chưa gọi full five-gate WIN đã được tái lập độc lập. [Phạm vi và hashes](../v32/C3_FAD_INTAKE.md), [deviation](../v32/DEVIATIONS.md).
 
 Trên64 nguồn TRAIN tái dùng, PR5 cải thiện so với baseline theo cả primary raw và aligned sensitivity. Raw tail PQ tăng0,250546 [CI95:0,183708;0,327760] và tail ViSQOL tăng0,196547 [0,162861;0,232092]. Cả năm whole non-inferiority gates đều đạt. Whole FAD có delta−0,001353 [−0,008967;0,005101]: đạt NI theo margin đã khóa, chưa có superiority. Các endpoint/runtime đủ64, không missing. [H1: bảng đầy đủ và proof](H1_REPORT.md).
 
