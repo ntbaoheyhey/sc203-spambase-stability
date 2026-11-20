@@ -10,6 +10,10 @@ if __name__=='__main__':
     owner='vanthinhh';name='sc203-c3-v34-ext-resume-r1'
     if sys.argv[1]=='collect':
         collect(owner,name,{'result.json'},'c3-v33-ext-clean',OUT/'ext_v34'/name)
+        result = OUT/'ext_v34'/name/'result.json'
+        if result.exists():
+            from ext_catalog_v34 import update_catalog
+            update_catalog(result, OUT/'ext_v34'/'license_retained.csv')
     else:
         folder=OUT/'jobs/c3-v33-ext-clean-r3'
         p=folder/'collected/c3-v33-ext-clean/result.json'
