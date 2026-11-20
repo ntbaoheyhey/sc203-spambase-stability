@@ -16,6 +16,15 @@ POOL = ROOT/'outputs/account-onboarding/20261119/pool.json'
 ACTIVE = {'QUEUED','RUNNING','SUBMITTED','SUBMITTING','CANCEL_REQUESTED'}
 LANES = Path.home()/'Documents/ChatGPT/sc203-lanes'
 LEASES = LANES/'ACCOUNT_LEASES.json'
+IAM_LOCKS = Path.home()/'Documents/ChatGPT/sc203/.worktrees/research-v5-panel/outputs/account-onboarding/20261119/access'
+
+
+def iam_lock_path(kind, ref):
+    """C1 owns canonical locks; C2 opens existing inodes read-only."""
+    key = hashlib.sha256((kind+':'+ref).encode()).hexdigest()[:20]
+    path = IAM_LOCKS/(key+'.lock')
+    assert path.is_file() and not path.is_symlink(), 'Missing canonical IAM lock; request creation from C1'
+    return path
 
 def lease_record():
     record = read_json(LEASES)
@@ -69,7 +78,7 @@ def grant_inputs(recipients, kernels=(), datasets=()):
             owner=ref.split('/')[0]
             assert owner in ALLOWED and ('sc203' in ref or '/sonicmaster' in ref)
             key=hashlib.sha256((kind+':'+ref).encode()).hexdigest()[:20]
-            with (directory/(key+'.lock')).open('a') as lock:
+            with iam_lock_path(kind, ref).open('r') as lock:
                 fcntl.flock(lock,fcntl.LOCK_EX)
                 api=authenticate(owner)
                 before_meta=metadata(api,kind,ref)

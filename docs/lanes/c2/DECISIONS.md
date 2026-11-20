@@ -16,3 +16,6 @@ Created exactly one heartbeat automation SC203 C2 tự thức, ID sc203-c2-t-th-
 
 ## C2-D005 — infrastructure admission and disk
 Current shared disk is below 60 GB and above 50 GB. Only small code/metadata files are created. No evidence deletion. Admission initially permits only bootstrap/guard-tests/metadata-audit with data_scope NONE, CPU and no test kernel mounts. Scientific work remains locked until blind prereg/cohort authority is implemented. New-account CPU bootstraps prove identity/private mounts/manifest hashes, not CUDA fitness.
+
+## C2-D006 — canonical IAM serialization
+C1-005 authorizes read-only open and exclusive flock on existing C1-owned resource lock inodes. C2 now fails closed if a canonical lock is missing; C1 must create it. Earlier C2-local lock files remain historical evidence and are no longer used. No IAM mutation has occurred during this correction. Fifteen metadata-only tests pass, including inode/byte preservation and missing-lock refusal.

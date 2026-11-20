@@ -74,6 +74,26 @@ class GuardTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             pool.c2_guard()
 
+    def test_missing_shared_iam_lock_is_not_created(self):
+        with patch.object(pool, 'IAM_LOCKS', self.root):
+            with self.assertRaises(AssertionError):
+                pool.iam_lock_path('dataset', 'aajayagh/sc203-fixture')
+        self.assertEqual(list(self.root.glob('*.lock')), [])
+
+    def test_shared_iam_lock_identity_and_bytes_are_preserved(self):
+        import hashlib
+        import fcntl
+        ref = 'aajayagh/sc203-fixture'
+        key = hashlib.sha256(('dataset:'+ref).encode()).hexdigest()[:20]
+        path = self.root/(key+'.lock')
+        path.write_text('canonical')
+        before = path.stat().st_ino
+        with patch.object(pool, 'IAM_LOCKS', self.root):
+            with pool.iam_lock_path('dataset', ref).open('r') as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        self.assertEqual(path.stat().st_ino, before)
+        self.assertEqual(path.read_text(), 'canonical')
+
     def test_folder_escape_and_c1_job_rejected(self):
         for path in ['outputs/v25/jobs/c2-fixture', 'outputs/lanes/c2/jobs/../../outside',
                      'outputs/lanes/c2/jobs/not-c2']:

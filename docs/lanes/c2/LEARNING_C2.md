@@ -29,3 +29,6 @@ Five actual quota reads and thirty private resource metadata readbacks are saved
 
 ### L2 exposure warning under investigation
 Actually opened Hugging Face dataset revision 04cc0dd51ff748b41373308d9ee152796c840233 through its API and the live splits endpoint. Both advertise only a single train split. A2-D1 claims three published splits and a fresh validation set; these claims are not accepted. Its cited upstream source revision returned HTTPError for both training/config files; this alone does not prove the code does not exist. Independent exact-source follow-up is required before cohort design.
+
+### L5 shared IAM correction
+Canonical IAM locks must serialize all lanes on the same resource inode. Per-lane locks cannot do that. Adopted C1-005: read-only open of C1-owned existing lock plus exclusive flock; missing lock requires C1 creation. Evidence: outputs/lanes/c2/guard_tests_receipt_20261120T0202.json (15 tests PASS).
