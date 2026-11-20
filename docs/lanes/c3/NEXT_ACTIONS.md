@@ -1,10 +1,11 @@
 # C3-v33 next actions
 
-1. Push verified phone IR20/20 and staged TRAIN-r3 package. Refresh MERGE_READY against fetched C1 base; C3-062 only covers c728277fac.
-2. Collect full-reference-r3 and EXT-clean-r2. No repeat save. Verify source/result/record bindings before reporting; report actual eligible EXT count, preserve58 originals.
-3. C1 canonical locks needed: D3p0017ad3c048dbe059a545d4; DEV_FIT-r27af725a8b85a1ba87143; TRAIN stage52c08a675078803af05fe5; D3p002f5348537a7b77e681a1a. Grant/readback only after locks exist.
-4. Commit/prepare D3p002 fast/full-runtime requests from immutableb896e907ee. Score both D3 shards when access allows. BLEND/POST/full jobs require measured reference-runtime readiness.
-5. C2 renderer vanthinhh viewer delivered C3-064. Intake immutable result/request when delivered; fast CPU first. Full IAD requires concrete C1/C2 budget reservation plus feasibility evidence; no authorization yet.
-6. Validate/submit TRAIN-r3 only after stage access and fresh GPU admission; keep original148 records and frozen E3 membership147. DEV_FIT196 release awaits recipient readback.
-7. Direct research: OpenAIR per-location licenses and exact preprocessing remain open; original20 POLIPHONE NPYs staged on Kaggle. Private dataset transport and MUSHRA preparation remain open.
-8. Keep one collect-only dispatcher under caffeinate; active15min heartbeat in this chat. Re-read wake/state/inbox before GPU/report and after15min. Preserve historical dirty evidence and omit runtime locks from commits.
+1. Reconcile current CPU diagnostic admission session5524 and input grants92854; no repeated save or IAM write without readback. Both BLEND full shards accepted privatev1. Keep exactly one collect-only dispatcher.
+2. IAD E2 immutable2d9fa08be8: request140 outputs intake done. Commit/prepare fast CPU and raw waveform sidecar; consumer file/PCM checks occur on Kaggle. DFT028 and D3 two shards proceed after recipient readback.
+3. C1-061 locks now exist for D3p001/p002, DFT0 E2, DEV_FIT196, stagedTRAIN52. Grant/readback/release. POSTp002/p003/p004 request locks in C3-068; immutable d5d92a6daa requests intaken.
+4. Full E2 paired168 main+vocal: implement sequential isolated subprocess plan with unchanged numerical sources, CPU union mount audit, explicit7200s maximum including setup; send concrete plan to C2 for reservation. No full IAD save authorized yet.
+5. PQ E0 supplement verified81tables/27covariance/159source rows and pushed2660ea5c01. Preserve old324tables, use n4 only as exploratory sensitivity; no gate/reserve change.
+6. Collect EXT-clean-r2 and BLEND source shards; verify bindings. Join separate vocal and full rows explicitly; FAD/matched-PQ/joint-GO calculations stay on Kaggle.
+7. TRAIN-r3 input-transport adapter retains148 originals; frozen E3 membership147 unchanged. Submit only after access and fresh quota/inventory. Continue canonical200 to5000 prefix thereafter.
+8. Direct research: OpenAIR per-location licenses await C1 evidence route;20 POLIPHONE NPY verified. Private dataset transport and MUSHRA browser/audio QA remain open.
+9. Re-read wake/state/inbox before GPU/report and after15min; current chat heartbeat ACTIVE. Preserve historical dirty evidence, omit runtime locks, push after results and within60min.
