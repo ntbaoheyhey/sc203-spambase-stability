@@ -11,3 +11,5 @@ VoiceBridge post-train đồng thời bridge và decoder, encoder cố định. 
 DisCoder là vocoder nhạc dùng DAC và skip encoder–decoder; C1 xử lý G0. C2 phải nêu khác biệt về input bị degradation, latent SonicMaster cố định, base decoder đóng băng và Pareto theo nhóm lỗi.
 
 Áp dụng: báo cả E2 và E3; không tối ưu PQ/ViSQOL/PESQ trực tiếp. Dữ liệu TRAIN đã được SM nhìn thấy là giới hạn, EXT chỉ đánh giá.
+
+Đối chiếu lại ngày20/11: [VoiceBridge v5](https://arxiv.org/html/2509.25275v5), ngày10/03/2026, có tên mới *General Speech Restoration with One-step Latent Bridge Models*. §3.4/4.4 vẫn xác nhận joint bridge–decoder post-training và overfit PESQ/UTMOS khi chỉ thêm perceptual loss. [Demo chính chủ](https://voicebridgedemo.github.io/) chỉ hiện hai nhóm demo, chưa cung cấp liên kết training code trong trang đã đọc; đây là giới hạn truy xuất, không chứng minh code không tồn tại. Không đổi recipe C2 từ quan sát này.

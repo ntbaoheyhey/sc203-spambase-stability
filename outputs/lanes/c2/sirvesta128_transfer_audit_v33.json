@@ -1,0 +1,96 @@
+{
+  "utc": "2026-11-20T12:07:33.793846+00:00",
+  "account": "sirvesta128",
+  "lease_version": 3,
+  "current_owner": "C2",
+  "proposed_recipient": "C4",
+  "read_only_audit": true,
+  "live_capacity": {
+    "observed_utc": "2026-11-20T12:07:30.827793+00:00",
+    "started_utc": "2026-11-20T12:05:24.355326+00:00",
+    "read_retries": 0,
+    "account": "sirvesta128",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 111,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "quota": {
+    "used_hours": 0.0,
+    "reserved_hours": 0.0,
+    "available_hours": 30.0
+  },
+  "known_c2_jobs": [
+    {
+      "ref": "sirvesta128/sc203-c2-private-cpu-bootstrap",
+      "state": "COMPLETE",
+      "start_utc": "2026-11-20T02:09:27.503287+00:00"
+    },
+    {
+      "ref": "sirvesta128/sc203-c2-design-power-r1",
+      "state": "COMPLETE",
+      "start_utc": "2026-11-20T02:40:28.437142+00:00"
+    },
+    {
+      "ref": "sirvesta128/sc203-c2-iad-consumer-r1",
+      "state": "COMPLETE",
+      "start_utc": "2026-11-20T09:33:49.227035+00:00"
+    },
+    {
+      "ref": "sirvesta128/sc203-c2-iad-mechanics-r1",
+      "state": "ERROR",
+      "start_utc": "2026-11-20T08:12:45.464387+00:00"
+    },
+    {
+      "ref": "sirvesta128/sc203-c2-iad-mechanics-r2",
+      "state": "COMPLETE",
+      "start_utc": "2026-11-20T08:43:54.039007+00:00"
+    },
+    {
+      "ref": "sirvesta128/sc203-c2-iad-render-mechanics-r1",
+      "state": "COMPLETE",
+      "start_utc": "2026-11-20T09:05:37.524399+00:00"
+    },
+    {
+      "ref": "sirvesta128/sc203-c2-iad-smoke-r1",
+      "state": "ERROR",
+      "start_utc": "2026-11-20T08:58:50.955787+00:00"
+    }
+  ],
+  "private_inputs_readback": [
+    {
+      "kind": "kernel",
+      "recipient": "sirvesta128",
+      "ref": "aajayagh/sc203-v25-k0-stage-aajayagh-r1",
+      "id": 145180069,
+      "private": true,
+      "version": 1,
+      "source_sha256": "395960e98a525d7554ed73bbc1fce18b03358975ffa4895728ce8f54b0da4f41"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "sirvesta128",
+      "ref": "vanthinhh/sc203-c3-v33-latent-train-p000-r1",
+      "id": 146168262,
+      "private": true,
+      "version": 1,
+      "source_sha256": "8e1f5fcfde6d12f85f785cf1f60a0eb64a1d6872a96a378e5ead4e023214645d"
+    }
+  ],
+  "lease_mutation_performed": false,
+  "submission_performed": false,
+  "c2_holds_new_submissions_pending_C1_decision": true,
+  "gpu_readiness": "NOT_PROVEN: prior requested-T4 smoke failed before training with no NVIDIA driver; API quota remained unused",
+  "prior_gpu_failure": {
+    "kernel_ref": "sirvesta128/sc203-c2-iad-smoke-r1",
+    "result_path": "outputs/lanes/c2/jobs/c2-iad-smoke-r1/collected/iad-train/failure.json",
+    "sha256": "44ab4215ea9763bd8a849995b90fb28cdfefbfd7b84fddea15f63cdd683c2d3e",
+    "charged_gpu_hours_retained": 4
+  },
+  "recommendation": "Keep as capacity fallback; audit vyonle before recommending a first E3 baseline GPU session"
+}

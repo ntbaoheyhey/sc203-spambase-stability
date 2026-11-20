@@ -13,3 +13,7 @@ CPU package: package_iad_consumer.py c2-iad-consumer-e3-r1 --account hngnguynquc
 C2 E2b400/64 vẫn là experiment oracle độc lập, science pin c2e18eb14b không đổi. E3 render về sau dùng cùng manifest TRAIN được nhúng cho source-disjointness và checkpoint hash; DEV_FIT4 latent release riêng. Metadata support không thay numerical consumer, GPU resume hoặc C3 quality scoring.
 
 Cập nhật 2026-11-20T12:01:12.201274+00:00: C2 E3-r1 đã accepted privatev1 và RUNNING, submit11:59:35Z từ093965630e8dae61e299f6906c386f588042cf3d sau fresh guards. Server14400s giữ8GPU-h trong cap20; actual CUDA/result chưa có. Không submit lại. C2-063 gửi C1 immutable package/CPU147 proof, C2-062 gửi C4 proof/source.
+
+DEV_FIT4 latent metadata đã sao chép nguyên bytes từ C3 commit76f472851afe396660902e5dc0397a653b55b1af vào outputs/lanes/c2/c3_devfit4_latents_v33.json, SHA4d46fc059129354c99dc217e85f93b367ace3e4ad6d315dff6043d456f4e4d9c. COMPLETE28pairs/4sources theo đúng thứ tự waveform DEV_FIT4; membership/source-disjointness với TRAIN147 và split/contract hashes khớp. Account hng đã privatev1/source readback vanthinhh/sc203-c3-v33-latent-fit4-r1. Chỉ nhận metadata trên Mac; actual tensor/PCM checks thực hiện khi render trên Kaggle.
+
+Đã đối chiếu thêm 28 record JSON tại chính pin C3: mỗi record hash khớp manifest, hợp đồng NCT hợp lệ và toàn bộ C/X FLAC cùng decoded-PCM hashes khớp waveform stage. Đây là kiểm metadata; không đọc tensor hoặc audio trên Mac.
