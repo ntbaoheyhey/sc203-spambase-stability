@@ -1,0 +1,121 @@
+{
+  "job": "c3-v33-score-fast-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-score-fast-r1",
+  "status": "PREPARED",
+  "campaign": "v33",
+  "task": "D.7",
+  "created_utc": "2026-11-20T08:56:51.821768+00:00",
+  "timeout_s": 43200,
+  "private_verified": false,
+  "script_sha256": "25a4d58c364a75f4c30600412cec7458ce2608d7b70b7dfc93e76672bf25594c",
+  "clean_room_commit": "b82ff7a660534579274759bee6978e3dc88a8137",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/SCORING_API_v33.md",
+      "sha256": "e7e6523a3c2adc77ffa75a6dff81c216b0cafb4f7142bad15333b6e050dc7e4a"
+    },
+    {
+      "ref": "outputs/lanes/c3/requests/devfit_fast_smoke_r1.json",
+      "sha256": "1e251e1e180816fca4b19f2b147615bd1e532e057d5e87a79d4f52b24e9adaa4"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/DEV_FIT_rows.jsonl",
+      "sha256": "3c40f1455422084de00e006c1127303f4a4b30b1a674a19390faee03abbb30bc"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/lock.json",
+      "sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_scores_v33.py",
+      "sha256": "12d92b15c310b3f68d8a9eeb291779a0fcecc31f561bd6ec01fd091d976fcc79"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c3/eval/devfit_score_worker.py",
+      "sha256": "835db3246d547ed1f8262a50f728ea57e89bb64b0fb56e64b4cf5dfb16d34574"
+    },
+    {
+      "ref": "src/lanes/c3/eval/lsd.py",
+      "sha256": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7"
+    },
+    {
+      "ref": "src/lanes/c3/eval/manifest_v33.py",
+      "sha256": "790ac2354c37e59fe3cfe4dea308aea7eb4e33b7da4d8a4bda5d5b61cbdfc4fe"
+    },
+    {
+      "ref": "src/lanes/c3/eval/msr.py",
+      "sha256": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3"
+    },
+    {
+      "ref": "src/lanes/c3/eval/scorer_v33.py",
+      "sha256": "3be94cc1713e1b4d564d18ca7cd63f10ee5f2af615c9acd8c6a29232d4168d59"
+    },
+    {
+      "ref": "src/lanes/c3/eval/sonicmaster_types.py",
+      "sha256": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce"
+    },
+    {
+      "ref": "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py",
+      "sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+    },
+    {
+      "ref": "src/lanes/c3/latent/transport.py",
+      "sha256": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+    },
+    {
+      "ref": "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py",
+      "sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_scores_v33.py": "12d92b15c310b3f68d8a9eeb291779a0fcecc31f561bd6ec01fd091d976fcc79",
+    "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/eval/devfit_score_worker.py": "835db3246d547ed1f8262a50f728ea57e89bb64b0fb56e64b4cf5dfb16d34574",
+    "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+    "src/lanes/c3/eval/manifest_v33.py": "790ac2354c37e59fe3cfe4dea308aea7eb4e33b7da4d8a4bda5d5b61cbdfc4fe",
+    "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+    "src/lanes/c3/eval/scorer_v33.py": "3be94cc1713e1b4d564d18ca7cd63f10ee5f2af615c9acd8c6a29232d4168d59",
+    "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+    "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456"
+  },
+  "collect_roots": [
+    "c3-v33-devfit-scores",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-devfit-scores/result.json",
+  "collect_paths": [
+    "c3-v33-devfit-scores/result.json",
+    "c3-v33-devfit-scores/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-devfit-scores/items/1184762_deg1/record.json",
+    "c3-v33-devfit-scores/items/1290444_deg1/record.json",
+    "c3-v33-devfit-scores/items/1492585_deg1/record.json",
+    "c3-v33-devfit-scores/items/1683638_deg1/record.json"
+  ]
+}

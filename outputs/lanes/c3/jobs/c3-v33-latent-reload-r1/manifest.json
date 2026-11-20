@@ -1,0 +1,129 @@
+{
+  "job": "c3-v33-latent-reload-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-latent-reload-r1",
+  "status": "PREPARED",
+  "campaign": "v33",
+  "task": "D.2",
+  "created_utc": "2026-11-20T08:56:52.362804+00:00",
+  "timeout_s": 43200,
+  "private_verified": false,
+  "script_sha256": "3cb7c93cf32c00c79ccfc2aeaa2c7c8ee94cb6bafb4e8709a865389629b534ac",
+  "clean_room_commit": "b82ff7a660534579274759bee6978e3dc88a8137",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-latent8-r2/collected/c3-v33-latents/result.json",
+      "sha256": "5d50bc223bfce5df7724ec406fe005be86fc8063d3cd101cd2cd72dc0418d7ff"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/c3-v33-latent8-r2_verified.json",
+      "sha256": "7247b9147091ccf1f91333cf4f9a4c750dac898e8eb0dd8ba0cc9e34e227bb36"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_latent_reload_v33.py",
+      "sha256": "918ae3b6579fefab28506408f930318764bfe0eee844a37fd53ee26def84ea32"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c3/latent/reload_worker.py",
+      "sha256": "dc2ea390fcecab7ffde880bc8e41016cf3c973ce9d332a8ab39447fe10da157d"
+    },
+    {
+      "ref": "src/lanes/c3/latent/resume.py",
+      "sha256": "5f658351df196397ebc370a1cf4232932a18a668c44b6dcb5b5c605bb9bf7359"
+    },
+    {
+      "ref": "src/lanes/c3/latent/sonicmaster_pins.json",
+      "sha256": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2"
+    },
+    {
+      "ref": "src/lanes/c3/latent/transport.py",
+      "sha256": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/README.md",
+      "sha256": "ebe332869967a4a87b9088d05350615b82bcd84dea15438e3e3c9d68050d3912"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/configs/tangoflux_config.yaml",
+      "sha256": "1517de3d342d23fe0e10b801d6bf7b823e7f49ecd48583b44eee9080b85f0200"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/fullsong_chunking.py",
+      "sha256": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/infer_single.py",
+      "sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/model.py",
+      "sha256": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/requirements_sonic.txt",
+      "sha256": "6ea3b529d4f918e4d14bfc1084e140012cb2c3800ac09b69612d4773364b5f99"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/utils.py",
+      "sha256": "b3472274f579492ccae71fe8e706d7725525f69b84c33086beb4a67e7e6595cb"
+    },
+    {
+      "ref": "src/lanes/c3/latent/worker.py",
+      "sha256": "eb4c91e56e91a329f57672e4a26657b677c344c67eb128f933ff92183f60d486"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_latent_reload_v33.py": "918ae3b6579fefab28506408f930318764bfe0eee844a37fd53ee26def84ea32",
+    "src/lanes/c3/latent/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/latent/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c3/latent/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/latent/reload_worker.py": "dc2ea390fcecab7ffde880bc8e41016cf3c973ce9d332a8ab39447fe10da157d",
+    "src/lanes/c3/latent/resume.py": "5f658351df196397ebc370a1cf4232932a18a668c44b6dcb5b5c605bb9bf7359",
+    "src/lanes/c3/latent/sonicmaster_pins.json": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/latent/vendor/SM5/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "src/lanes/c3/latent/vendor/SM5/README.md": "ebe332869967a4a87b9088d05350615b82bcd84dea15438e3e3c9d68050d3912",
+    "src/lanes/c3/latent/vendor/SM5/configs/tangoflux_config.yaml": "1517de3d342d23fe0e10b801d6bf7b823e7f49ecd48583b44eee9080b85f0200",
+    "src/lanes/c3/latent/vendor/SM5/fullsong_chunking.py": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb",
+    "src/lanes/c3/latent/vendor/SM5/infer_single.py": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+    "src/lanes/c3/latent/vendor/SM5/model.py": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde",
+    "src/lanes/c3/latent/vendor/SM5/requirements_sonic.txt": "6ea3b529d4f918e4d14bfc1084e140012cb2c3800ac09b69612d4773364b5f99",
+    "src/lanes/c3/latent/vendor/SM5/utils.py": "b3472274f579492ccae71fe8e706d7725525f69b84c33086beb4a67e7e6595cb",
+    "src/lanes/c3/latent/worker.py": "eb4c91e56e91a329f57672e4a26657b677c344c67eb128f933ff92183f60d486"
+  },
+  "collect_roots": [
+    "c3-v33-latent-reload",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-latent-reload/result.json",
+  "collect_paths": [
+    "c3-v33-latent-reload/result.json",
+    "c3-v33-latent-reload/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json"
+  ]
+}
