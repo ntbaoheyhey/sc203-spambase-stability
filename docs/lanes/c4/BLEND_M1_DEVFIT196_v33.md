@@ -14,3 +14,31 @@ Mọi job nằm trên vyonle ở private version1; ref Kaggle dùng blend-m1, c�
 Có 14 request fast/full dưới outputs/lanes/c4/requests/v33_blend_m1_p002_fast.json đến p008_full.json, từng request đã qua pinned C3 validator aa1b21ce3106d75e6d771af9cf671dc9d2008ecc. Các request full là giao diện dữ liệu, không tự mở thêm GPU budget. C3 giữ scorer và mọi thống kê.
 
 Bằng chứng tổng: outputs/lanes/c4/provenance/devfit196_baseline_complete_v33.json; từng shard giữ coverage proof, verified receipt, manifest và result nguyên bytes. Audio vẫn trên Kaggle; Mac chỉ nhận metadata. CI95 chưa có vì chưa có điểm của cohort này.
+
+## Phủ loại lỗi theo metadata
+
+Các nhãn lỗi và nhóm có thể chồng lấp trên cùng nguồn; không cộng các hàng thành n độc lập. Đây là đếm membership đã khóa, chưa là bảng metric hoặc kiểm định.
+
+| Loại lỗi | Nguồn | Cặp |
+|---|---:|---:|
+| airy | 9 | 13 |
+| big | 8 | 10 |
+| boom | 4 | 4 |
+| bright | 8 | 10 |
+| clarity | 10 | 14 |
+| clip | 18 | 28 |
+| comp | 21 | 32 |
+| dark | 8 | 9 |
+| mic | 15 | 19 |
+| mix | 13 | 17 |
+| mud | 6 | 7 |
+| punch | 6 | 7 |
+| real | 23 | 41 |
+| small | 10 | 10 |
+| stereo | 15 | 28 |
+| vocal | 7 | 8 |
+| volume | 18 | 28 |
+| warm | 4 | 5 |
+| xband | 15 | 18 |
+
+Cohort mở rộng phủ 19 loại lỗi và 5 nhóm. Coverage chi tiết nằm trong outputs/lanes/c4/provenance/devfit196_type_coverage_v33.json.
