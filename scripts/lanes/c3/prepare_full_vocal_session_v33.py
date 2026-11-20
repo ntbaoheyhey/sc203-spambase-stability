@@ -114,7 +114,7 @@ def main():
                      task='D.7', kernels=kernels, datasets=datasets, gpu=True)
     manifest_path = folder / 'manifest.json'; manifest = json.loads(manifest_path.read_text())
     manifest.update(timeout_s=7200, gpu_budget=budget, submission_requires_budget_authorization=True)
-    manifest['collect_paths'] += ['c3-v33-full-vocal/progress.json']
+    manifest['collect_paths'] += ['c3-v33-full-vocal/progress.json', 'c3-v33-full-vocal/physical-gpus.json']
     for name, root in [('main', 'c3-v33-devfit-scores'), ('vocal', 'c3-v33-vocal')]:
         prefix = 'c3-v33-full-vocal/' + name + '/'
         manifest['collect_paths'] += [prefix + root + '/result.json', prefix + root + '/rows.jsonl',

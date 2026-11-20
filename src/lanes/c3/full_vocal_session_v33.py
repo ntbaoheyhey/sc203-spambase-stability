@@ -18,6 +18,28 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def physical_gpu_inventory():
+    """Observe hardware without importing torch or creating a CUDA context."""
+    try:
+        probe = subprocess.run(
+            ['nvidia-smi', '--query-gpu=index,name', '--format=csv,noheader,nounits'],
+            check=True, capture_output=True, text=True, timeout=15)
+        devices = []
+        for line in probe.stdout.splitlines():
+            index, model = line.split(',', 1)
+            devices.append(dict(index=int(index.strip()), model=model.strip()))
+        assert len({device['index'] for device in devices}) == len(devices)
+        matches = len(devices) == 2 and all(
+            device['model'] in {'Tesla T4', 'NVIDIA T4'} for device in devices)
+        return dict(status='PASS' if matches else 'HARDWARE_MISMATCH',
+                    physical_gpu_count=len(devices), devices=devices,
+                    method='nvidia-smi index,name; no parent CUDA initialization')
+    except (OSError, subprocess.SubprocessError, ValueError, AssertionError) as error:
+        return dict(status='PROBE_FAILED', physical_gpu_count=None, devices=[],
+                    error_type=type(error).__name__,
+                    method='nvidia-smi index,name; no parent CUDA initialization')
+
+
 def launch_component(name, spec, source_root, destination, timeout_s):
     module, result_root = COMPONENTS[name]
     destination = Path(destination).resolve()
@@ -57,14 +79,44 @@ def launch_component(name, spec, source_root, destination, timeout_s):
             process.wait()
     path = destination / result_root / 'result.json'
     rows = destination / result_root / 'rows.jsonl'
-    result = json.loads(path.read_text()) if path.exists() else None
+    result, raw_digest, result_error = None, None, None
+    if path.exists():
+        try:
+            raw = path.read_bytes()
+            raw_digest = hashlib.sha256(raw).hexdigest()
+            result = json.loads(raw)
+            if not isinstance(result, dict):
+                raise ValueError('Component result must be a JSON object')
+        except (OSError, UnicodeError, ValueError) as error:
+            result = None
+            result_error = dict(status='INVALID_RESULT', error_type=type(error).__name__)
+    else:
+        result_error = dict(status='MISSING_RESULT')
     return dict(component=name, process_id=process.pid, returncode=process.returncode,
                 timed_out=timed_out, process_wall_s=time.monotonic() - started,
-                timeout_s=timeout_s, result_status=result.get('status') if result else None,
-                result_sha256=sha(path) if result else None,
+                timeout_s=timeout_s, result_status=result.get('status') if result is not None else result_error['status'],
+                result_sha256=raw_digest, result_error=result_error,
                 n_score_rows=result.get('n_score_rows') if result else None,
                 rows_sha256=sha(rows) if rows.exists() else None,
+                log_sha256=sha(destination / 'worker.log'),
                 separate_process=True, numerical_sources_unchanged=True)
+
+
+def run_components(spec, source_root, output, started):
+    limits = spec['component_timeout_seconds']
+    components = []
+    for name in ['main', 'vocal']:
+        remaining = spec['worker_deadline_seconds'] - (time.monotonic() - started) - 30
+        if remaining <= 0:
+            components.append(dict(component=name, result_status='NOT_STARTED_DEADLINE',
+                                   timed_out=True, n_score_rows=0))
+            continue
+        component = dict(spec['components'][name], account=spec['account'], code_commit=spec['code_commit'])
+        report = launch_component(name, component, source_root, output / name, min(limits[name], remaining))
+        components.append(report)
+        print(json.dumps(report), flush=True)
+        (output / 'progress.json').write_text(json.dumps(components, indent=2) + '\n')
+    return components
 
 
 def main(spec):
@@ -81,23 +133,14 @@ def main(spec):
     assert limits == {'main': 6000, 'vocal': 900}
     assert spec['worker_deadline_seconds'] == 6900
     output = Path('c3-v33-full-vocal'); output.mkdir(exist_ok=False)
-    components = []
-    for name in ['main', 'vocal']:
-        remaining = spec['worker_deadline_seconds'] - (time.monotonic() - started) - 30
-        if remaining <= 0:
-            components.append(dict(component=name, result_status='NOT_STARTED_DEADLINE',
-                                   timed_out=True, n_score_rows=0))
-            continue
-        component = dict(spec['components'][name], account=spec['account'], code_commit=spec['code_commit'])
-        report = launch_component(name, component, source_root, output / name, min(limits[name], remaining))
-        components.append(report)
-        print(json.dumps(report), flush=True)
-        (output / 'progress.json').write_text(json.dumps(components, indent=2) + '\n')
+    hardware = physical_gpu_inventory()
+    (output / 'physical-gpus.json').write_text(json.dumps(hardware, indent=2) + '\n')
+    components = run_components(spec, source_root, output, started) if hardware['status'] == 'PASS' else []
     expected = len(spec['items']) * len(spec['candidate_arms'])
-    complete = all(c.get('returncode') == 0 and c['result_status'] == 'COMPLETE'
+    complete = len(components) == 2 and all(c.get('returncode') == 0 and c['result_status'] == 'COMPLETE'
                    and c['n_score_rows'] == expected and not c['timed_out'] for c in components)
     result = dict(status='COMPLETE_COMPONENT_RUNS' if complete else 'PARTIAL_CHECKPOINT',
-                  components=components, expected_rows_per_component=expected,
+                  components=components, physical_gpu_inventory=hardware, expected_rows_per_component=expected,
                   split_lock_sha256=spec['split_lock_sha256'], request_sha256=spec['request_sha256'],
                   source_hashes=spec['source_hashes'], gpu_budget=budget,
                   component_timeout_seconds=limits, worker_deadline_seconds=spec['worker_deadline_seconds'],

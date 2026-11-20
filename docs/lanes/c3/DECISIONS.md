@@ -134,3 +134,6 @@ Current user continuation is active. Prompt and ACTIVE15-minute heartbeat in thi
 
 ## 2026-11-20T12:56:39.218542+00:00: continuation and non-destructive E0 supplement
 Current user continuation overrides archived handoff-only prose. Prompt byte-identical; heartbeat ACTIVE15min in this chat. All four inherited sessions resolved without repeated saves. Keep expanded E0 contrasts and publish the full-reference PQ supplement separately; repeated sources are not independent replication. Main/vocal timing is only feasibility evidence, not full IAD submission authorization.
+
+## 2026-11-20T13:16:26.456002+00:00: explicit continuation, verified IAD and wrapper recovery
+Prompt bytes and current-chat heartbeat reverified. Session23406 and message IDs069/070 resolved. IAD fast140 and waveform diagnostics140/n4 independently bound; nine controls pass. Wrapper now records malformed-result raw hash/error and continues vocal within deadline; nvidia-smi records actual physical GPU count/model before child workers without parent CUDA. Six metadata/process tests pass. Numerical scorer and pinned vocal source remain unchanged. Full draft remains unauthorized.
