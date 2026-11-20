@@ -17,3 +17,24 @@ Disposition: implementation table quarantined; no source replacement for C1 Mel-
 Disposition: numbers quarantined. Reject A4's proposed Method B score targets and tune-to-match instructions; A4 supplies facts only. No official test executed or local scientific computation.
 ## Correction policy
 A4R02 requests one corrected delivery per file. After that, C4 resolves remaining gaps independently; no further revision cycle.
+
+## A4R02 final correction review — 2026-11-20
+All three corrected files and the separate R01 delivery exist and match OUTBOX hashes; see a4_correction_import.json. This closes the single correction round. Retain exact originals; accept only the individually checked claims below.
+### Corrected D1: three checks
+1. Resemble weight card MIT: PASS against the pinned official model card linked above.
+2. Apollo weight card CC-BY-SA-4.0: PASS against its pinned card linked above.
+3. CUP README entrypoints start_script.sh / scripts/infer_vocal.sh: FAIL. The [pinned README](https://raw.githubusercontent.com/xinghour/Music-source-restoration-CUPAudioGroup/3f397ce126647abf25e55dc9f02b3c4fc9ddfe05/README.md) names AoMSS/BSRoformer_infer.sh and MSRKit/Baseline_infer.sh. Do not execute invented CLI paths.
+Additional eligibility discrepancy: public_model_metadata.json pins the official AMAAI-Lab/SonicMaster model card to Apache-2.0; D1's CC-BY-NC assertion is not accepted.
+### Corrected D2: three checks
+1. MMSNR scaling and three FFT/hop/mel configurations: PASS against the pinned MSRKit function linked above.
+2. FAD-CLAP model identity and stereo-channel embeddings: PASS; exact classes are ClapModel/ClapProcessor. The proposed AutoModel/AutoProcessor names are not a source-exact pin.
+3. PyPI package named zimtohrli: FAIL. [Pinned setup.py](https://raw.githubusercontent.com/google/zimtohrli/bca3c9cdaa505b2c1c2c4ef083c514db9f5f1d94/setup.py) declares pyohrli 0.2.1. Challenge-era revision remains unknown.
+### Corrected D3: three checks
+1. CUP validation vocal MMSNR1.3298/FAD0.2680: PASS against [Table1/section3](https://arxiv.org/html/2603.16926v1).
+2. cp-jku attribution of 0.83/0.381: PASS against the independently checked challenge summary Table1 linked in the initial review.
+3. CUP validation overall2.41/Zimt0.015/FAD0.218 in section4: FAIL; section4 is the conclusion and the paper does not report that validation row. Do not use it as a reproduction target.
+### R01: three checks
+1. Official MSRKit FAD uses laion-clap music_speech checkpoint: FAIL against calculate_metrics.py; it uses transformers laion/clap-htsat-unfused.
+2. CUP BSRNN checkpoint only Google Drive/Baidu with unknown official HF: FAIL; the pinned README links yongyizang/MSRChallengeBaseline.
+3. CUP validation vocal1.42/Zimt0.015: FAIL against Table1; the vocal value is1.3298 and that table has no Zimtohrli column.
+Disposition: R01 and all unchecked corrected rows remain quarantined. No further A4 revision round; C4 proceeds from source pins. Published challenge scores are context only, never SC203 selection targets.

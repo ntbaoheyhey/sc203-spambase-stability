@@ -20,3 +20,9 @@ Consequence: fail on invalid/missing audio, resample explicitly to48kHz once wit
 Opened google/zimtohrli README at bca3c9cdaa505b2c1c2c4ef083c514db9f5f1d94: float samples[-1,1],48kHz; current implementation has internal temporal warping. Challenge-era revision remains unknown; report this, do not assume current package reproduces challenge values.
 ## E-L2 — assistant cross-check
 Imported three A4 files with matching SHA, checked three claims each against primary sources. Found code/weight license confusion, wrong CLAP identity, and validation/test attribution errors. AG_REVIEW.md documents exact dispositions; one correction round only.
+
+## E-L1 — reporting fair search budgets
+Opened [Dodge et al., Show Your Work, abstract](https://aclanthology.org/D19-1224/). A best test score alone hides how much validation search produced it; ranking may depend on search budget.
+Consequence: log every default/alternative attempt, dev-selection rule and elapsed compute. Keep the predeclared maximum3 author configurations per eligible arm, report C2's method search effort separately, and never tune to a published number or inspect confirm while choosing.
+## A4 final correction review
+Imported the three corrected deliveries and R01 with matching hashes. Checked three claims/file. Corrected license/CLAP/validation attribution partly improved; invented entrypoints, the wrong Zimtohrli package, and unsupported validation numbers remain. AG_REVIEW.md is the acceptance ledger; there will be no second correction loop.

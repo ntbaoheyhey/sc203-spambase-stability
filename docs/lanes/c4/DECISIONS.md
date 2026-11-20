@@ -5,3 +5,5 @@
 - D004: Raw request saved byte-identically. Current C1 integrity hook explicitly permits the literal instructional host-path placeholder.
 - D005: Local tests limited to AST/metadata; numerical metrics and executable guard suite packaged for Kaggle CPU.
 - D006: A4 exists, so publish focused requests and keep researching independently. No claim accepted from a nonexistent delivery.
+
+- D007: Keep full-owner capacity fail-closed on HTTP404. Do not exclude unreadable non-SC203 entries; preserve r1 as pre-save admission block and use freshly verified gianghuongtruong for guard r2.
