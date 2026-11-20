@@ -12,7 +12,7 @@ C4 đọc lại private version 1, source và trạng thái COMPLETE của hai k
 
 Vocal là Multi-Mel-SNR trên pseudo-reference của cùng HTDemucs được pin: shifts 0, seed 20261118, segment 7.8 giây, FP32, TF32 false/false. Không coi đây là stem thật hoặc nhãn nghe. Recipe khác generator D3; kết quả reference này không là verdict của SEP_SM hoặc SEP_SM_V.
 
-Giữ trạng thái MAIN_AND_VOCAL_JOINED_DISTRIBUTION_FAD_PENDING. FAD còn MISSING_CLEAN_REFERENCE_EMBEDDINGS; C4 không tính lại thống kê, không đọc audio/tensor và không lưu embedding vectors. Raw alignment và gain_fit=false giữ nguyên. Không chọn alpha/w hoặc mở gate.
+Giữ trạng thái MAIN_AND_VOCAL_JOINED_DISTRIBUTION_FAD_PENDING. Delivery lịch sử ghi MISSING_CLEAN_REFERENCE_EMBEDDINGS; bản bổ sung C3 `02b035a9cd` nay đã được C4 xác minh đủ clean CLAP bốn nguồn, xem CLEAN_CLAP_INTAKE_v33.md. Chưa có FAD hoặc CI; không sửa các giá trị hay provenance của bảng ghép gốc. C4 không tính lại thống kê, không đọc audio/tensor và không lưu embedding vectors. Raw alignment và gain_fit=false giữ nguyên. Không chọn alpha/w hoặc mở gate.
 
 Pin C3: 75b972039aef167e921b1d7bb7c67442c2789db8. Main result eb5a058571c903109227de027f3d902540fe09bb4478292dabfe4908881ca628; vocal result 53f7e8833c965bed5c1b1f1c5cf25eecc9835701baed409267cbf1d7252bc072; joined rows SHA ed42e42728700a789819710c52af4dcd5db1907caff909cec16e35f67c1be49e.
 
