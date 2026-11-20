@@ -10,6 +10,21 @@ INFRASTRUCTURE = {'bootstrap', 'guard-tests', 'metadata-audit', 'design-power', 
 SCIENCE = {'iad-train'}
 
 
+def validate_iad_runtime(manifest, metadata):
+    transport=manifest.get('runtime_transport','archive')
+    if transport=='archive':
+        assert metadata['dataset_sources']==[manifest['offline_wheels_ref']]
+        assert manifest['offline_wheels_ref']=='sirvesta128/sc203-v25-offline-wheels-20261115'
+    elif transport=='k0-individual-wheels':
+        assert metadata['dataset_sources']==[], 'K0 wheel transport needs no private wheel dataset'
+        bootstrap='scripts/lanes/c2/k0_wheel_runtime.py'
+        assert manifest.get('runtime_bootstrap_path')==bootstrap
+        assert any(pin['ref']==bootstrap for pin in manifest['inputs'])
+        assert any(pin['ref']=='outputs/lanes/c2/v33_runtime.json' for pin in manifest['inputs'])
+    else:
+        raise AssertionError('Unrecognized IAD runtime transport')
+
+
 def admission(root, folder, manifest):
     c2_guard(manifest['account'], manifest['kernel_ref'])
     assert manifest.get('lane') == 'C2', 'Explicit C2 ownership required'
@@ -28,8 +43,7 @@ def admission(root, folder, manifest):
         assert c2_guard()['version'] >= 3, 'v33 lease required'
         assert manifest['data_scope'] == 'POOL_TRAIN', 'Training uses POOL_TRAIN only'
         assert metadata['enable_gpu'] is True
-        assert metadata['dataset_sources'] == [manifest['offline_wheels_ref']]
-        assert manifest['offline_wheels_ref'] == 'sirvesta128/sc203-v25-offline-wheels-20261115'
+        validate_iad_runtime(manifest,metadata)
         assert manifest['c3_data']['split'] == 'POOL_TRAIN'
         assert manifest['c3_data']['kernel_ref'].startswith(tuple(a+'/' for a in c2_guard()['leases']['C3']))
         assert set(metadata['kernel_sources']) == {

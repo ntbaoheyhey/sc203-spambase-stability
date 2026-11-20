@@ -47,7 +47,7 @@
   "budget_bucket": "E2b",
   "budget_policy_path": "outputs/lanes/c2/v33_budget.json",
   "mechanics_proof_path": "outputs/lanes/c2/iad_mechanics_verified_v33.json",
-  "script_sha256": "6e4b9c7352c1df98607c33c7e2bb8ef58e3bdb976e944a52da6bafe769fa58c0",
+  "script_sha256": "a2ca87def49e323bb63bb4e7c3f8ce997b676e4c20ba13d247fd2b915806476f",
   "source_hashes": {
     "src/lanes/c2/iad/__init__.py": "9cfc4f4eea4530f8a7b7140cbcf8ca6f7b6b7cf279c4cdc757dfff4bd93e8abb",
     "src/lanes/c2/iad/checkpoint.py": "44753c68d3594370ac72ccb2f8949aa9df0cb82d93ebe477eabec9683bbbac00",
@@ -63,7 +63,8 @@
     "outputs/lanes/c2/v33_budget.json": "1da39a85235c678e5f41cb29716ae1233bf2a1f42ec0393a7dd95d336e8a5615",
     "outputs/lanes/c2/iad_mechanics_verified_v33.json": "f054858cf522cee7f130777a1179ae6c02a1dab8626fcda7f6976822c24dd266",
     "scripts/lanes/c2/gpu_preflight.py": "4e8565af9556a53d3f79c99bf15514963641e52194d5c928cfd474513ed3bb34",
-    "outputs/lanes/c2/runtime/iad_worker_smoke_v33.py": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500"
+    "outputs/lanes/c2/runtime/iad_worker_smoke_v33.py": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500",
+    "scripts/lanes/c2/k0_wheel_runtime.py": "f5fc0139aebd1b2c2e6fc6c29182d561cd92e821a4bc21baede257893f7cf5d5"
   },
   "inputs": [
     {
@@ -125,18 +126,26 @@
     {
       "ref": "scripts/lanes/c2/gpu_preflight.py",
       "sha256": "4e8565af9556a53d3f79c99bf15514963641e52194d5c928cfd474513ed3bb34"
+    },
+    {
+      "ref": "scripts/lanes/c2/k0_wheel_runtime.py",
+      "sha256": "f5fc0139aebd1b2c2e6fc6c29182d561cd92e821a4bc21baede257893f7cf5d5"
     }
   ],
   "infrastructure_repair": {
     "previous_ref": "sirvesta128/sc203-c2-iad-smoke-r1",
     "failure": "No NVIDIA driver before training",
     "change": "GPU-bootstrapped C2 account; internet enabled like successful C3 runtime; early accelerator receipt",
-    "scientific_recipe_changed": false
+    "scientific_recipe_changed": false,
+    "runtime_transport": "Same five individual wheel bytes from existing K0 mount; no dataset grant needed",
+    "wheel_versions_or_hashes_changed": false
   },
   "frozen_worker": {
     "original_path": "scripts/lanes/c2/iad_worker.py",
     "commit": "c2e18eb14ba516ceff9942aa42082f7cf0e971a7",
     "snapshot": "outputs/lanes/c2/runtime/iad_worker_smoke_v33.py",
     "sha256": "845c8f28b10e80e5c5794b817974718bc1be962ed110be29d611365431e40500"
-  }
+  },
+  "runtime_transport": "k0-individual-wheels",
+  "runtime_bootstrap_path": "scripts/lanes/c2/k0_wheel_runtime.py"
 }
