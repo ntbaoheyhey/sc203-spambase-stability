@@ -15,3 +15,7 @@ Matched E2/E3 vòng1 giữ FP32/no-autocast/TF32TrueTrue/LR1e-4, không đổi l
 Bản S_FLOAT trong release của C3 cho phép đổi duy nhất tín hiệu ở encoder của adapter. Cả IAD và IAD-S dùng cùng tọa độ native và cùng lượng tính toán mỗi bước. Với IAD-shuffle, một cặp nguồn cố định làm đơn vị diễn giải cho cả năm w. Độ hại lên clip đích và mức dịch về phía nguồn cho là hai đại lượng riêng. [Ghi chú đối chứng](learn/attribution_controls.md)
 
 Smoke H-C1/H-C2 đã chạy được ba arm cùng 459.812 tham số trên 2 nguồn TRAIN và 2 nguồn DEV_FIT. Chi phí tạo bốn cache HTDemucs trên CPU là 136,32 giây tính cả I/O. Có thể dùng lại cache giữa các ablation và giữ nguyên crop, đồng thời đo vocal bằng ba separator của C3. [Ghi chú vocal](learn/vocal_features.md)
+
+## V34 · Đọc đường chất lượng của decoder có điều kiện
+
+Cùng hệ số w bảo toàn cường độ adapter, còn cùng Audiobox PQ mới trả lời câu hỏi hệ nào giữ fidelity tốt hơn ở chất lượng cảm nhận tương đương. Trên 32 nguồn E3, w = 1 tăng Mel-SSIM so với cả S và M1, nhưng Multi-Mel-SNR chỉ tăng so với S và giảm so với M1. Trên bốn nguồn có đủ lưới blend, hai hiệu fidelity tại cùng PQ đều dương. Vì vậy cần giữ cả hai fidelity, mỗi cỡ mẫu thực và hai đối chứng. Để đọc FAD, đối chiếu thêm với w = 0 vì điểm gốc đã khác S trong không gian embedding dù sai khác PCM rất nhỏ. [Số và CI95 trong quyết định](DECISIONS.md) · [Phép so điều kiện](learn/attribution_controls.md)

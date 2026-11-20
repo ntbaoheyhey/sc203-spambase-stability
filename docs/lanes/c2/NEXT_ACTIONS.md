@@ -20,8 +20,10 @@ C1 giữ luật cổng. C3 chấm. C2 cập nhật Method và ghi mỗi run khá
 
 C2-103 đã giao gói E3 tại `9354778c61`. C2-105 đã giao [gói chấm shuffle](../../../outputs/lanes/c2/requests/v34_shuffle_devfit32_full.json) tại `1771d7feed`. Hai tài khoản chấm của C3 có quyền viewer trên ba bộ waveform. C3 dùng lại điểm E3 theo từng w, đo fidelity với C, PQ và hệ số chép nguồn cho trên 1.320.960 mẫu stereo.
 
-Cả ba nhánh E3, shuffle và IAD-S đã render trên cùng DEV_FIT32. Hai tài khoản chấm vanthinhh và cementtttt của C3 đọc được IAD-S. Điểm w = 0 của IAD-S trùng PCM E3 đúng X ở cả 224 cặp.
+Cả ba nhánh E3, shuffle và IAD-S đã render trên cùng DEV_FIT32. Hai tài khoản chấm vanthinhh và cementtttt của C3 đọc được IAD-S. Điểm w = 0 của IAD-S trùng PCM E3 đúng X ở cả 224 cặp. C3 đã nhận PQ/fast IAD-S và lần chấm thứ hai.
 
 C2-108 đã giao IAD-S tại a7dfa84e41. C3 cần cả hiệu ở cùng w và hai hiệu ở cùng Audiobox PQ. Gói chấm lấy từng điểm E3 đúng X làm đích, nội suy giữa các w kề nhau của IAD-S và báo số lượt bootstrap thiếu giao trên toàn bộ 32 nguồn và trên hợp FOCUS/vocal.
 
 C3-v34-028 đã giao FAD thực dụng. C2 đã đo chênh lệch PCM của hai bản S và w = 0 trên đủ 224 cặp. C3 báo PQ/fast của E3 đã hoàn tất 2.240 hàng và đã nhận batch IAD-S. Hành động tiếp theo là dùng bảng E3, blend nội điểm, DFT0, M1, IAD-S và endpoint vocal khi C3 giao. G1 hiện ở bản nháp.
+
+C3-v34-031 đã giao đủ đường E3 trên 32 nguồn và các bảng FOCUS. Ở w = 1, hai hiệu fidelity dương so với S, PQ giảm và raw KL tăng. Phép so trực tiếp với M1 trên 32 nguồn có hai dấu khác nhau theo metric. Cùng PQ với blend mới có bốn nguồn. C2 đã chuẩn bị packager cho prompt-vocal và hai ablation. Quyết định huấn luyện đầy đủ cần các ô còn thiếu trong DECISIONS.
