@@ -51,9 +51,9 @@ def complete(rows, arm, n):
     )
 
 
-def interpolate(rows, q):
+def interpolate(rows, q, curve=BLEND):
     matches = []
-    for a, b in zip(BLEND, BLEND[1:]):
+    for a, b in zip(curve, curve[1:]):
         qa, qb = (value(rows["pq"], x)[0] for x in (a, b))
         if min(qa, qb) <= q <= max(qa, qb):
             if qa == qb:
@@ -198,15 +198,55 @@ def plot(rows, n, path):
     plt.close(fig)
 
 
+def plot_paper_oracle(rows, output):
+    """Draw the verified pilot from its four-source cohort regardless of later releases."""
+    if not all(complete(rows, arm, 4) for arm in BLEND + ORACLE):
+        raise ValueError("Incomplete E2 pilot")
+    style = {"font.size": 7, "font.family": "DejaVu Sans", "pdf.fonttype": 42}
+    with plt.rc_context(style):
+        fig, axes = plt.subplots(1, 2, figsize=(3.45, 1.68), sharex=True)
+        for ax, metric, title in zip(
+            axes, METRICS[1:], ["Mel-SSIM", "Multi-Mel-SNR (dB)"]
+        ):
+            for arms, name, color, marker in [
+                (BLEND, "Blend", "#17736c", "o"),
+                (ORACLE, "IAD oracle", "#ae4b24", "D"),
+            ]:
+                xs = [value(rows["pq"], arm)[0] for arm in arms]
+                ys = [value(rows[metric], arm)[0] for arm in arms]
+                ax.plot(xs, ys, color=color, marker=marker, ms=2.3, lw=0.85, label=name)
+            ax.set_title(title, size=7)
+            ax.set_xlabel("Audiobox PQ", fontsize=6.5)
+            ax.tick_params(labelsize=6, width=0.5, length=2)
+            ax.spines[["top", "right"]].set_visible(False)
+            for side in ("left", "bottom"):
+                ax.spines[side].set_linewidth(0.5)
+            ax.grid(alpha=0.16, linewidth=0.45)
+        handles, labels = axes[0].get_legend_handles_labels()
+        fig.legend(
+            handles, labels, ncol=2, loc="lower center", frameon=False, fontsize=6
+        )
+        fig.subplots_adjust(left=0.11, right=0.98, bottom=0.33, top=0.85, wspace=0.35)
+        fig.savefig(output)
+        plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
     parser.add_argument("--output", type=Path, default=Path("docs/v34"))
+    parser.add_argument(
+        "--paper-figure",
+        type=Path,
+        help="Export the verified four-source E2 curves in English.",
+    )
     args = parser.parse_args()
     panels = {}
     with args.csv.open(newline="") as src:
         for row in csv.DictReader(src):
             panels.setdefault(row["cohort"], {})[row["metric"]] = row
+    if args.paper_figure:
+        plot_paper_oracle(panels["DEV_FIT_E2_4"], args.paper_figure)
     # E2 and the full cohort are distinct. Never draw a point with PQ from a subset.
     full = panels["DEV_FIT32"]
     if all(complete(full, a, 32) for a in BLEND):
@@ -254,7 +294,7 @@ def main():
         "",
         "# P1 · Đường biên fidelity–quality",
         "",
-        "Kết luận trên dùng nội suy các trung bình thăm dò. CSV của C3 cung cấp CI95 pointwise của từng tọa độ. CI cho **hiệu ở PQ khớp** cần dựng lại đường blend trong cùng lượt bootstrap theo nguồn. Chưa có CI này hoặc verdict G1. DEV_FIT32 thuộc tập nhạc SonicMaster đã thấy trong huấn luyện.",
+        "Kết luận trên dùng nội suy các trung bình thăm dò. CSV của C3 cung cấp CI95 pointwise của từng tọa độ. CI cho **hiệu ở PQ khớp** cần dựng lại đường blend trong cùng lượt bootstrap theo nguồn. Độ phủ của phép ghép được trình bày riêng bên dưới. G1 chưa mở. DEV_FIT32 thuộc tập nhạc SonicMaster đã thấy trong huấn luyện.",
         "",
         f"![Hai đường fidelity tại cùng PQ, trên {n} nguồn]({fig_name})",
         "",
@@ -291,7 +331,7 @@ def main():
         lines.append(f"| {LABELS[arm]} | {q:.3f} | {ms:+.4f} | {snr:+.3f} |")
     lines += [
         "",
-        "Các điểm ngoài miền blend không được ngoại suy. Bảng trình bày toàn bộ các mức w có thể ghép. Sai số nội suy và độ bất định của hiệu còn mở. M1 và DFT0 trên hình là các điểm đo trực tiếp.",
+        "Các điểm ngoài miền blend không được ngoại suy. Bảng trình bày toàn bộ các mức w có thể ghép. Đường nội suy nối các cấu hình đã chấm; nó không tạo waveform ở alpha trung gian. M1 và DFT0 trên hình là các điểm đo trực tiếp.",
         "",
         "## Fidelity trên cả DEV_FIT32",
         "",
@@ -310,6 +350,100 @@ def main():
         "",
         "Nguồn là CSV tổng hợp C3. Hình dùng nguyên mean và CI95 đã giao, không chạy lại bootstrap. [Bảng điểm và độ phủ](../../outputs/lanes/c3/devfit32_v34/arm_summary.csv) · [Bản giải thích của C3](../lanes/c3/DEV_FIT32_v34.md)",
     ]
+    if all(complete(rows, a, n) for a in curve) and complete(rows, "M1", n):
+        q_m1 = value(rows["pq"], "M1")[0]
+        iad_at_m1 = interpolate(rows, q_m1, curve)
+        if iad_at_m1 is not None:
+            delta_mel = iad_at_m1[0] - value(rows["mel_ssim"], "M1")[0]
+            delta_snr = iad_at_m1[1] - value(rows["mmsnr"], "M1")[0]
+            lines.extend(
+                (
+                    "",
+                    "## Đối chiếu M1 và DFT0",
+                    "",
+                    f"Tại PQ trung bình của M1 ({q_m1:.3f}, n={n}), nội suy các trung bình trên đường "
+                    f"{method} cho hiệu so với M1 là {delta_mel:+.4f} Mel-SSIM và {delta_snr:+.3f} dB "
+                    "Multi-Mel-SNR. CI cho hai hiệu này chưa có.",
+                )
+            )
+        dft = "DFT0_SONIC" if curve == PRACTICAL else "DFT0_ORACLE"
+        if complete(rows, dft, n):
+            q_dft = value(rows["pq"], dft)[0]
+            if interpolate(rows, q_dft, curve) is None:
+                lines.extend(
+                    (
+                        "",
+                        f"{LABELS[dft]} có PQ {q_dft:.3f}, ngoài miền PQ của đường {method}. "
+                        "Có thể báo các điểm đo và contrast ghép từng w, nhưng chưa có phép so "
+                        "hai hệ ở đúng cùng PQ trên lưới này.",
+                    )
+                )
+    k4_file = args.csv.with_name("e2_matched_pq_k4.csv")
+    if k4_file.is_file():
+        with k4_file.open(newline="") as src:
+            verified = list(csv.DictReader(src))
+        lines.extend(
+            (
+                "",
+                "## Kiểm lại từ output gốc của E2",
+                "",
+                "C3 tái lập đường blend qua mọi cặp alpha kề trong từng draw trên bốn nguồn và 28 cặp. Khi nhiều đoạn giao, lấy fidelity cao nhất cho từng metric. CI95 ở đây là khoảng pointwise của hiệu ghép PQ. Khoảng chỉ tính trên draw có giao không thay thế CI95 đầy đủ.",
+                "",
+                "| Arm E2 | Metric | n nguồn | Hiệu [CI95 đầy đủ] | Draw thiếu giao / 10.000 |",
+                "|---|---|---:|---:|---:|",
+            )
+        )
+        for row in verified:
+            name = LABELS.get(row["arm"], row["arm"])
+            gap = f"{float(row['point']):+.4f}" if row["point"] else "—"
+            ci = (
+                f"[{float(row['ci95_lo']):+.4f}, {float(row['ci95_hi']):+.4f}]"
+                if row["ci95_lo"] and row["ci95_hi"]
+                else "[—]"
+            )
+            lines.append(
+                f"| {name} | {row['metric']} | {row['n_sources']} | {gap} {ci} | "
+                f"{row['no_intersection_draws']} |"
+            )
+        lines.extend(
+            (
+                "",
+                "Kết quả n=4 dùng latent sạch, tất cả bảy biến thể mỗi nguồn. "
+                "[Kết quả C3 từ output gốc](../../outputs/lanes/c3/devfit32_v34/e2_matched_pq_k4.csv)",
+            )
+        )
+    focus_file = args.csv.with_name("matched_pq.csv")
+    if focus_file.is_file():
+        with focus_file.open(newline="") as src:
+            focus = list(csv.DictReader(src))
+        lines.extend(
+            (
+                "",
+                "## Phép ghép trên đúng mask FOCUS/vocal",
+                "",
+                "Bảng riêng này dùng hợp các biến thể FOCUS và panel vocal. C3 khóa một đoạn blend trong mỗi phép ước lượng dưới đây. Mỗi CI được chép nguyên từ kết quả, ô trống nghĩa là phép ghép mất support.",
+                "",
+                "| Điểm | n nguồn | Metric | Hiệu trung bình | CI95 | Draw thiếu giao |",
+                "|---|---:|---|---:|---|---:|",
+            )
+        )
+        for result in focus:
+            if not result["mean_gap"]:
+                continue
+            ci = (
+                f"[{float(result['lo']):.4f}, {float(result['hi']):.4f}]"
+                if result["lo"] and result["hi"]
+                else "—"
+            )
+            arm = LABELS.get(result["arm"], result["arm"])
+            lines.append(
+                f"| {arm} | {result['n_sources']} | {result['metric']} | "
+                f"{float(result['mean_gap']):+.4f} | {ci} | {result['undefined_draws']} |"
+            )
+        lines += [
+            "",
+            "Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS](../../outputs/lanes/c3/devfit32_v34/matched_pq.csv)",
+        ]
     (out / "P1_PARETO.md").write_text("\n".join(lines) + "\n")
 
 

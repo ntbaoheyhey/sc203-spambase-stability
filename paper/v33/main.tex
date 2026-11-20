@@ -2,17 +2,19 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[submission]{ismir}
+% The anonymous template otherwise prints an inaccurate submission notice.
+\renewcommand{\permission}{}
 \usepackage{amsmath,amssymb,cite,url,graphicx}
 \usepackage{booktabs,tabularx,array}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage[bookmarks=false,hidelinks,
   pdftitle={Input-Aware Decoding for Frozen Latent Music Restoration},
-  pdfsubject={SC203 v33 exploratory oracle pilot, not a submission},
+  pdfsubject={SC203 v34 exploratory oracle pilot},
   pdfauthor={Anonymous Authors}]{hyperref}
 \renewcommand{\theHtable}{\thetable}
 \title{Input-Aware Decoding for Frozen Latent Music Restoration}
-\oneauthor{Anonymous Authors}{Internal research draft --- 20 November 2026}
+\oneauthor{Anonymous Authors}{Internal research draft --- 21 November 2026}
 \def\authorname{Anonymous Authors}
 \newcommand{\pending}{\textemdash}
 \newcommand{\splitname}[1]{\textsc{#1}}
@@ -42,10 +44,9 @@ The evaluation design combines source-disjoint development and confirmation
 sets, degradation-specific safeguards, cost reporting, and a planned
 human listening study. Input-conditioned vocoders and decoder adaptation
 already exist; the proposed contribution is a controlled test of their
-value in this frozen, multi-degradation setting. A preliminary
-clean-latent pilot reports fidelity on four development sources.
-Practical restoration, matched-quality superiority, and perceptual
-improvement remain unestablished.
+value in this frozen, multi-degradation setting. A four-source clean-latent pilot showed positive exploratory
+matched-quality contrasts against blending at one strength.
+Practical restoration and perceptual benefit require confirmation.
 \end{abstract}
 
 \section{Introduction}
@@ -373,39 +374,21 @@ frozen before a gate. The entire measured curve is retained.
 
 \begin{table}[ht]
 \centering
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabularx}{\columnwidth}{@{}l Y@{}}
 \toprule
-Arm & $n$ & $\Delta$Mel & $\Delta$MMSNR & $\Delta$PQ\\
+Reference & Prespecified use at the gate\\
 \midrule
-$X$ & \pending & \pending & \pending & \pending\\
-$X_v$ & \pending & \pending & \pending & \pending\\
-$S$ & \pending & \pending & \pending & \pending\\
-SM5 & \pending & \pending & \pending & \pending\\
-Blend & \pending & \pending & \pending & \pending\\
-M1 & \pending & \pending & \pending & \pending\\
-Post-filter & \pending & \pending & \pending & \pending\\
-DFT0 & \pending & \pending & \pending & \pending\\
-Strong baseline & \pending & \pending & \pending & \pending\\
-Oracle no-X & \pending & \pending & \pending & \pending\\
-Oracle IAD & \pending & \pending & \pending & \pending\\
-Practical IAD & \pending & \pending & \pending & \pending\\
+Matched-PQ blend & Superiority on both fidelity endpoints.\\
+Practical DFT0 & Superiority on both endpoints, with PQ
+non-inferiority.\\
+Frozen $S$ & Change in each retained degradation attribute;
+descriptive fidelity and quality.\\
+Matched IAD-$S$ & Attribution to information specific to $X$.\\
 \bottomrule
-\end{tabular}
-\par\smallskip
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Frozen contrast & ViSQOL & KL & FAD & Matched PQ\\
-\midrule
-IAD vs.\ $S$ & \pending & \pending & \pending & \pending\\
-IAD vs.\ blend & \pending & \pending & \pending & \pending\\
-IAD vs.\ DFT0 & \pending & \pending & \pending & \pending\\
-\bottomrule
-\end{tabular}
-\caption{T2. Reserved gate and full-quality results. Deltas are relative
-to $S$ unless the contrast says otherwise; every eventual estimate
-needs a source count and paired interval. The exploratory oracle
-pilot is reported in Table~\ref{tab:e2pilot}; it cannot fill a gate
-or practical-restoration cell. A dash means not yet reported.}
+\end{tabularx}
+\caption{G1 comparisons on the FOCUS/vocal population.
+The gate is closed. Source-paired estimates and intervals will
+be reported for each frozen comparison.}
 \label{tab:primary}
 \end{table}
 
@@ -427,16 +410,19 @@ interpolation error before making a frontier claim.
 
 \begin{figure}[ht]
 \centering
-\slot{3.0cm}{\textbf{F2: reserved frontier plot}\\[6pt]
-PQ on the horizontal axis; fidelity on the vertical axis.\\[4pt]
-Measured IAD and blend points, source-bootstrap bands,
-and the frozen comparison point.\\[4pt]
-\emph{No curves or synthetic outcomes drawn.}}
-\caption{F2. Planned fidelity--quality comparison. Separate panels
-will show Mel-SSIM and Multi-Mel-SNR, with fixed support and
-clearly distinguished exploration and gate cohorts.}
+\includegraphics[width=\columnwidth]{e2_frontier.pdf}
+\caption{E2 oracle and blend point means, four sources. Lines
+follow the measured strengths. Three of the five oracle points
+fall in the blend's mean PQ range.}
 \label{fig:frontier}
 \end{figure}
+
+On all four E2 sources, matched-PQ gains at $w=1$ were $+0.0622$
+Mel-SSIM (pointwise 95\% CI $[0.0144,0.1007]$) and $+4.83$ dB
+Multi-Mel-SNR ($[2.77,7.34]$). All 10,000 paired source draws
+had a blend match at this setting. At $w=0.5$ and $0.75$, 1,239
+and 34 draws lacked a crossing. For these settings, intervals
+conditional on a match cannot establish full-sample superiority.
 
 \subsection{Inference and Gate Status}
 The independent sampling unit is the source. Variants are first
@@ -684,8 +670,9 @@ All failures and non-improvements remain reportable.
 The proposed experiment asks whether degraded-input features add
 useful information to a frozen music restoration decoder beyond
 decoder adaptation and waveform blending. The oracle pilot shows
-fidelity signals alongside adverse metric shifts; practical and
-matched-quality validation remain open. G0 requires differentiation from existing
+a matched-quality advantage over blending at one strength on
+four sources, alongside adverse metric shifts at others.
+Validation with predicted latents remains open. G0 requires differentiation from existing
 input-conditioned vocoders; G1 is still a draft pending E0 and
 valid event-level inference. No method-success, perceptual, or
 submission-readiness claim is made at this stage.

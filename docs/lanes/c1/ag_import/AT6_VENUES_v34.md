@@ -8,3 +8,7 @@ C1 đối chiếu trực tiếp lịch dự kiến của ban tổ chức và ghi
 | ACM Multimedia | Record 37 ghi A* ở ICORE2026 và CORE2023. ISMIR là hội nghị riêng. [Bản ghi CORE](https://portal.core.edu.au/conf-ranks/37/) |
 
 Định dạng 6+N của bản thảo đang theo hướng dẫn ISMIR 2026. Gắn deadline hoặc thể lệ 2027 vào kế hoạch sau khi trang năm đó công bố chính thức. Phần MUSHRA và quyền bản ghi EXT trong thẻ AT6 thuộc công việc C3. [Hướng dẫn tác giả 2026](https://ismir2026.ismir.net/authors/author-guidelines)
+
+### Thẻ của A đã dùng
+
+- **AT6-01**. ISMIR không có bản ghi xếp hạng trên cổng tra cứu chính thức của CORE, trong khi ACM Multimedia được xếp hạng A* trên cả ICORE2026 và CORE2023. [Nguồn của thẻ](http://portal.core.edu.au/conf-ranks/)
