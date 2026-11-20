@@ -13,8 +13,12 @@ def interval(value):
     return '—' if value is None else '[' + '; '.join(map(number, value)) + ']'
 
 
-def main(job):
+def main(job, output='docs/lanes/c3/E0_POWER.md'):
     assert job.startswith('c3-v33-e0-') and '/' not in job
+    destination = Path(output)
+    assert str(destination).startswith('docs/lanes/c3/') and '..' not in destination.parts
+    if destination.exists():
+        assert job in destination.read_text(), 'Use a separate report for a different E0 input; preserve existing contrasts'
     folder = Path('outputs/lanes/c3/jobs') / job
     manifest = json.loads((folder / 'manifest.json').read_text())
     path = folder / 'collected' / manifest['result_path']
@@ -90,17 +94,20 @@ def main(job):
     lines += ['', 'Đây là biến thiên giữa nguồn của baseline proxy, chưa phải repeat/numerical noise. '
               'Các bootstrap SD bằng 0 được giữ và đếm trong `zero_sd_bootstrap_draws`; '
               'draw undefined và missingness không bị loại âm thầm.', '',
-              'Joint-GO, whole-functional FAD và matched-PQ chưa ước lượng. Cần bổ sung PQ/full, '
+              'Joint-GO, whole-functional FAD và matched-PQ chưa ước lượng. PQ chỉ có số ở những ô ghi n dương; '
+              'cần bổ sung các endpoint còn thiếu, '
               'mở rộng nguồn DEV_FIT theo thứ tự đã khóa và có vector hiệu thực/covariance cho simulation toàn quy tắc. '
               'Ở true effect đúng mean threshold, không hứa 80% GO chỉ bằng tăng n. '
               'FAD phải tính lại functional theo source draws; matched-PQ phải nội suy lại target và alpha trong mỗi draw.', '',
               'Đề xuất hành động là hoàn thiện full endpoint và E0 trên DEV_FIT trước khi C1 quyết panel. '
               'POWER_RESERVE, DEV_GATE, CONFIRM và OFFICIAL chưa được dùng; không đổi membership hoặc margin. '
               'Đây không phải chứng nhận metric đầy đủ hay kết luận efficacy IAD.', '']
-    Path('docs/lanes/c3/E0_POWER.md').write_text('\n'.join(lines))
-    print(json.dumps(dict(rendered='docs/lanes/c3/E0_POWER.md', result_sha256=digest, statistical_computation=False)))
+    destination.write_text('\n'.join(lines))
+    print(json.dumps(dict(rendered=str(destination), result_sha256=digest, statistical_computation=False)))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(); parser.add_argument('job')
-    main(parser.parse_args().job)
+    parser.add_argument('--output', default='docs/lanes/c3/E0_POWER.md')
+    args = parser.parse_args()
+    main(args.job, args.output)

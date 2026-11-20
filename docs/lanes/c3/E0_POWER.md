@@ -8,6 +8,12 @@ Split lock `6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571`. S
 
 Đơn vị độc lập là nguồn: trung bình đều các variant có cặp trong nguồn, rồi trung bình đều nguồn. Trong từng nhóm/loại chỉ lấy variant đủ điều kiện; nhóm/loại đồng xuất hiện có thể dùng chung nguồn, không cộng các n thành tổng độc lập. Bootstrap percentile 95%, 10.000 draw, seed 20261120; các endpoint có cùng membership dùng cùng chỉ số nguồn.
 
+## Bổ sung PQ từ full reference
+
+Đã có PQ cho Cv_FLOAT−S trên cùng 4 nguồn/28 cặp trong [E0_REFERENCE_FULL_v33.md](E0_REFERENCE_FULL_v33.md), result `31dfe57800ecc848472a4261efda0d692162e73e99cff534f94caf657ffda4d6`. Mean delta −0,679323 [CI95 −0,932318; −0,375273], paired SD 0,309133 [0,000889182; 0,37166]. Với giả định true delta PQ=0 và NI margin −0,05, n80 lần lượt là 238/366/493 ở alpha 0,05/0,0125/0,003125. Đây là sensitivity từ 4 nguồn, không phải cỡ panel được chấp thuận; mean quan sát không được thay bằng giả định 0 để kết luận NI.
+
+Báo cáo bên dưới giữ nguyên 324 bảng/54 covariance của fast E0 và các contrast BLEND_01, BLEND_02, M1. Các ô PQ trống bên dưới thuộc phiên fast lịch sử; PQ Cv_FLOAT hiện dùng báo cáo bổ sung. Hai báo cáo dùng cùng nguồn nên không gộp như mẫu độc lập. PQ BLEND/M1, matched-PQ, whole-functional FAD và joint-GO vẫn chưa có.
+
 ## Endpoint toàn bộ nguồn
 
 | Contrast | Metric | n nguồn / variant có cặp | Mean delta [CI95] | Paired SD [CI95] |
