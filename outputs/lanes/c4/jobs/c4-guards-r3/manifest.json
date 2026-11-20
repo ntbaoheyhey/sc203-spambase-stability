@@ -1,0 +1,163 @@
+{
+  "account": "gianghuongtruong",
+  "kernel_ref": "gianghuongtruong/sc203-c4-guards-r3",
+  "code_commit": "6ba9e024186735b54b40efc83aa1abd4f3d79c7f",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c4/guards.py",
+      "sha256": "8f607c45bb228a3ae42ccd853b55ebdb6d03663d130af4c61aac1c49fa5cfd28"
+    },
+    {
+      "ref": "scripts/lanes/c4/guard_worker.py",
+      "sha256": "a265539838a4938ca06d7c1735a250ba00456fba356757ebfe79bb314a780edb"
+    },
+    {
+      "ref": "scripts/lanes/c4/live_capacity_c4.py",
+      "sha256": "46205f919da6b133afaadb7ad37113c72c10d56d2e82997833a5733b80f10941"
+    },
+    {
+      "ref": "scripts/lanes/c4/kaggle_access.py",
+      "sha256": "7255aaf1bcb5651adf1e4d8923c91c271c6b9b842b39aa83ea0c60d9c2ce6830"
+    },
+    {
+      "ref": "scripts/lanes/c4/dispatch_io.py",
+      "sha256": "3a16a7f972addf65b39aceaf77ee8ccdca6622241ed3f72a41caf6f5810f3bad"
+    },
+    {
+      "ref": "tests/lanes/c4/test_guards.py",
+      "sha256": "467f5abaa75483bab11d40360e073d530dba4ce339133dd70ffe0b87757eb300"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_guards.py",
+      "sha256": "9b790523d92b695b8efe2bbaa72632b95ad24ec88b91c3fab05588cb24b51f21"
+    },
+    {
+      "ref": "docs/lanes/c4/EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c4/guards.py": "8f607c45bb228a3ae42ccd853b55ebdb6d03663d130af4c61aac1c49fa5cfd28",
+    "scripts/lanes/c4/guard_worker.py": "a265539838a4938ca06d7c1735a250ba00456fba356757ebfe79bb314a780edb",
+    "scripts/lanes/c4/live_capacity_c4.py": "46205f919da6b133afaadb7ad37113c72c10d56d2e82997833a5733b80f10941",
+    "scripts/lanes/c4/kaggle_access.py": "7255aaf1bcb5651adf1e4d8923c91c271c6b9b842b39aa83ea0c60d9c2ce6830",
+    "scripts/lanes/c4/dispatch_io.py": "3a16a7f972addf65b39aceaf77ee8ccdca6622241ed3f72a41caf6f5810f3bad",
+    "tests/lanes/c4/test_guards.py": "467f5abaa75483bab11d40360e073d530dba4ce339133dd70ffe0b87757eb300"
+  },
+  "script_sha256": "65daa39fad079cba5a39f3abf1c7e9c00b231c4e497860b747dd0344c60d1f72",
+  "outputs": [
+    {
+      "path": "outputs/lanes/c4/jobs/c4-guards-r3/collected/c4-guards/result.json",
+      "bytes": 939,
+      "sha256": "d3e6d41b237944a8b2bbcca6dd48e0a691ce8b28e0606a19c7701fb61f203e27"
+    },
+    {
+      "path": "outputs/lanes/c4/jobs/c4-guards-r3/collected/c4-guards/tests.log",
+      "bytes": 1110,
+      "sha256": "e4de703b478846bd76337f2037275064ec989afa21198a5e1cc2bdf7dd391776"
+    }
+  ],
+  "start_utc": "2026-11-20T03:03:54.964701+00:00",
+  "end_utc": "2026-11-20T03:06:38.196554+00:00",
+  "status": "COMPLETE",
+  "failure_cause": null,
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T02:59:37.508040+00:00",
+  "result_path": "c4-guards/result.json",
+  "collect_roots": [
+    "c4-guards",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "guard-test",
+    "official_split": "train"
+  },
+  "new_test_compute": false,
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "9edb976806e445d3364ea273f9c994f970717c801b451c76c4fa644315be5d03"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "20e617e8838efb0d8df12970b7e1acd1b5ebb8aaaaf4cd5e3effa7191a0c8847"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "8c40c6305a7484bdec1a5831f9442e7dde0e741016d41a3d2ac661eb6f576dc2"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T03:03:12.443061+00:00",
+  "submission_commit": "09778da1712827d35003e191b7ee878a45a71a03",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T03:03:10.660289+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T03:03:12.369456+00:00",
+    "kernel_ref": "gianghuongtruong/sc203-c4-guards-r3",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "gianghuongtruong",
+      "pages": 2,
+      "scoped_refs": 12,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T03:03:54.964220+00:00",
+    "account": "gianghuongtruong",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 46,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "version": 1,
+  "kernel_id": 146111569,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T03:06:36.059288+00:00",
+  "remote_log": {
+    "kernel_ref": "gianghuongtruong/sc203-c4-guards-r3",
+    "bytes": 804,
+    "sha256": "3cae1da594169bb2e7be5a04471676850e6bc373640a028a71100d266aa9ca3a",
+    "normalization": "URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline"
+  },
+  "remote_only_outputs": [],
+  "gpu_hours": 0,
+  "cpu_hours": 0.00023246568111110676
+}

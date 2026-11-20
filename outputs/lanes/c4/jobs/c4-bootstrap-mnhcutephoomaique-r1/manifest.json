@@ -1,0 +1,43 @@
+{
+  "account": "mnhcutephoomaique",
+  "kernel_ref": "mnhcutephoomaique/sc203-c4-bootstrap-mnhcutephoomaique-r1",
+  "code_commit": "b843c222cbf905b1683520b674d143ff31f33914",
+  "account_lease_version": 2,
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c4/bootstrap_worker.py",
+      "sha256": "eed09a005513ab25d07652f041bf3fd12330eabb315bb415b89ab75dca34b5ce"
+    },
+    {
+      "ref": "scripts/lanes/c4/package_c4.py",
+      "sha256": "cb31a6f0b0e36cb2bab7ee14d9e790bdb0cb2397f2d1ea40298992d7af5ac93e"
+    },
+    {
+      "ref": "scripts/lanes/c4/prepare_bootstrap.py",
+      "sha256": "725b1baad055a25ce3b60cb7e98627e9666844561ecb6e9c4e26fbc0be201d85"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c4/bootstrap_worker.py": "eed09a005513ab25d07652f041bf3fd12330eabb315bb415b89ab75dca34b5ce"
+  },
+  "script_sha256": "8253d61c458167da8987dab8cc19fcd1bc2cde8a6869a814ec0db8830d902fe4",
+  "outputs": [],
+  "start_utc": null,
+  "end_utc": null,
+  "status": "PARKED_ADMISSION",
+  "failure_cause": "Full account scan hit429; bootstrap waits for fresh complete capacity readback, not for quota reset.",
+  "timeout_s": 43200,
+  "attempt": 1,
+  "created_utc": "2026-11-20T02:25:41.788940+00:00",
+  "result_path": "c4-bootstrap/result.json",
+  "collect_roots": [
+    "c4-bootstrap",
+    "runtime-lock.json"
+  ],
+  "study": "C4",
+  "authority": {
+    "phase": "bootstrap",
+    "official_split": "train"
+  },
+  "new_test_compute": false
+}
