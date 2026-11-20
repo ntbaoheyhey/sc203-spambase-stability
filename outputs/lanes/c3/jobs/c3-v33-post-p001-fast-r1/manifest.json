@@ -2,12 +2,12 @@
   "job": "c3-v33-post-p001-fast-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-v33-post-p001-fast-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "campaign": "v33",
   "task": "D.7",
   "created_utc": "2026-11-20T11:49:40.059196+00:00",
   "timeout_s": 43200,
-  "private_verified": false,
+  "private_verified": true,
   "script_sha256": "0bf8af904b399b6d330c3059cbd9a689bab0337afe5ffbdd3f1e90cc3b571282",
   "clean_room_commit": "10ec3eafa325fbe298697853ed1d8f2a55cf1dad",
   "bootstrap": false,
@@ -120,5 +120,101 @@
     "c3-v33-devfit-scores/items/1184762_deg5/record.json",
     "c3-v33-devfit-scores/items/1184762_deg6/record.json",
     "c3-v33-devfit-scores/items/1184762_deg7/record.json"
-  ]
+  ],
+  "submission_commit": "33a8a96c09a7607014d1138eebaaceef2d40e0ab",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T11:54:55.162865+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-e0-baselines-fast-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-ext-clean-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T11:54:58.203620+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-post-p001-fast-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 75,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T11:57:19.767198+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 105,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-ext-clean-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-v33-reference28-full-r3",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 1,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T11:57:19.774328+00:00",
+  "version": 1,
+  "kernel_id": 146192468,
+  "last_checked_utc": "2026-11-20T11:59:59.635497+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-post-p001-fast-r1",
+    "bytes": 2794,
+    "sha256": "e067a9ff43e066a275926836766fab3683abcb8289290d88915ef35249a230af",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 2794,
+    "sha256": "e067a9ff43e066a275926836766fab3683abcb8289290d88915ef35249a230af",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-post-p001-fast-r1/collected/c3-v33-devfit-scores/result.json",
+      "bytes": 113363,
+      "sha256": "0a952c4bf60810ba1a9ae1c649ab5d71b47c36c82597a562f1b67fbd6a2fbd04"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-post-p001-fast-r1/collected/offline-bootstrap/result.json",
+      "bytes": 1252,
+      "sha256": "6115bf809cb26beb5f2ba39b573893f30cb8e0617970fe12388e8a456e0fd045"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-post-p001-fast-r1/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T12:00:02.049865+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.016580345332222225,
+  "worker_status": "COMPLETE",
+  "failure_cause": null
 }

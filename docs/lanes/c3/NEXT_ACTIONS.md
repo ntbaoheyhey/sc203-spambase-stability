@@ -1,9 +1,9 @@
 # C3-v33 next actions
 
-1. D.4: push and deliver PARTIAL_E0 from four DEV_FIT sources with endpoint means/SD/CI, coverage and n sensitivity. PQ/joint-GO/FAD/matched-PQ remain unestimated. Package BLEND_01/02/M1 plus Cv E0 from verified score outputs.
-2. D.3/D.7: CPU mount audit proved two byte-identical model copies from wheel dataset plus added metric-assets kernel. Remove only the redundant kernel source in new reference/BLEND full requests; evaluator pin aa1b21ce31 unchanged. Fresh quota/session guards before GPU. Vocal supplement remains a separate process.
-3. D.2: collect TRAIN p000-r2 (reuse147/generate53) and DEV_FIT p001-r2 (reuse191/generate5); verify and release complete self-contained shards. C2-061 ACKed prefix147 and prepared CPU consumer. Continue canonical5000 then20000 and full DEV_FIT within actual quota.
-4. D.7: POST requests copied byte-for-byte from C4 pin6ca04c9f; perform guarded scorer viewer/readback, then fast/full. Paired C2 E2 render/request still pending; no gate outcome access.
-5. D.6/D.8: monitor licensed EXT clean staging admission; missing microphone/RIR assets, private dataset transport and MUSHRA browser/audio controls remain. No listening labels or model selection on EXT.
-6. One collect-only dispatcher PID82817/caffeinate82818; ACTIVE15min heartbeat targets current chat01a1f7e0-23ed-70f3-bcb9-51133bda1910. Reconcile any stopped process before restart; do not repeat an uncertain save.
-7. Send immutable MERGE_READY with exact C3-only triple-dot diff against explicitly refreshed origin/research-v5-panel. v32 only collect; protected gates/reserve/OFFICIAL remain closed.
+1. Run C4-069 aggregation on Kaggle CPU from verified BLEND/M1 score rows: all11 alpha endpoints plus M1, equal-source means/deltas/CI95, complete missingness/type tables. No alpha selection or fast-only Pareto claim.
+2. Collect reference-full-r3 and EXT-clean; inspect outcomes before admitting further full GPU scoring. Expanded E0 now verified at1c95a071fb24,324 tables; PQ/joint-GO/whole-functional FAD remain open. Deliver immutable results to C1/C4.
+3. DEV_FIT p001-r2 is COMPLETE196/196, result77a04d664e7a; private release/readback next. TRAIN resume retained148/200 with transport502/503, resultf1d83716ab13. Stage the missing52 inputs on CPU before another inference resume, preserve147-source frozen E3 recipe.
+4. POST-fast verified14rows/1source; full still prepared. D3 requests from C4 pin c34f9e739c need canonical-lock guarded scorer access, then fast/full/vocal. C2 E2 renderer/request remains pending.
+5. Repair submission/status lost-update race with per-job operation lock; one concurrency test and two account-isolation tests PASS. Collector remains exactly one process under caffeinate. Resolve tietietie out-of-scope unreadable status conservatively; no admission until inventory is readable.
+6. Direct A3 research: missing EXT microphone/RIR assets and per-asset licenses, private Kaggle dataset transport, MUSHRA browser controls. No listening labels or model selection on EXT.
+7. Push each verified result; MERGE_READY against explicitly refreshed C1 base, exact C3-only diff. ACTIVE15min heartbeat targets this chat. Historical v32 evidence retained, never submit its prepared packages. Protected gates/reserve/OFFICIAL remain closed.

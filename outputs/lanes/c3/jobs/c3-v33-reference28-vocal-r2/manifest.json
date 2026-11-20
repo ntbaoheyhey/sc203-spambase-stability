@@ -2,12 +2,12 @@
   "job": "c3-v33-reference28-vocal-r2",
   "account": "cementtttt",
   "kernel_ref": "cementtttt/sc203-c3-v33-reference28-vocal-r2",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "campaign": "v33",
   "task": "D.3",
   "created_utc": "2026-11-20T11:22:22.665409+00:00",
   "timeout_s": 43200,
-  "private_verified": false,
+  "private_verified": true,
   "script_sha256": "7a7eba5cb7753c42403e9ce220308e1319a4a12080701fc5d7e7f2dce68beb73",
   "clean_room_commit": "79c68206980ae4fed95a22c8c5f707eda13dbed4",
   "bootstrap": false,
@@ -135,5 +135,102 @@
     "c3-v33-vocal/items/1683638_deg5/record.json",
     "c3-v33-vocal/items/1683638_deg6/record.json",
     "c3-v33-vocal/items/1683638_deg7/record.json"
-  ]
+  ],
+  "submission_commit": "33a8a96c09a7607014d1138eebaaceef2d40e0ab",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T11:51:45.277634+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "cementtttt/sc203-c3-v33-latent-fit-p001-r2",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 2,
+    "scope": "C3 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T11:51:46.352625+00:00",
+    "used_hours": 26.946862423333332,
+    "reserved_hours": 0.0,
+    "available_hours": 3.053137576666667
+  },
+  "forecast_quota_hours": 12.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 10991,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T11:51:49.408850+00:00",
+    "kernel_ref": "cementtttt/sc203-c3-v33-reference28-vocal-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "cementtttt",
+      "pages": 2,
+      "scoped_refs": 86,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T11:53:14.110178+00:00",
+    "account": "cementtttt",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 112,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "cementtttt/sc203-c3-v33-latent-fit-p001-r2",
+        "status": "RUNNING",
+        "enable_gpu": true
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 1,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T11:53:14.117599+00:00",
+  "version": 1,
+  "kernel_id": 146191913,
+  "last_checked_utc": "2026-11-20T11:58:51.683440+00:00",
+  "quota_after": {
+    "observed_utc": "2026-11-20T11:58:51.684093+00:00",
+    "used_hours": 27.08914854861111,
+    "reserved_hours": 0.0,
+    "available_hours": 2.910851451388889
+  },
+  "account_quota_used_delta_hours": 0.14228612527777784,
+  "quota_delta_scope": "account; may include concurrent jobs, not attributable to this job alone",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-c3-v33-reference28-vocal-r2",
+    "bytes": 5839,
+    "sha256": "e3ac44a929cd28260d93a47d6959d705a29fa99ff25a7d177a3b8b7959644c49",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 5839,
+    "sha256": "e3ac44a929cd28260d93a47d6959d705a29fa99ff25a7d177a3b8b7959644c49",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-reference28-vocal-r2/collected/c3-v33-vocal/result.json",
+      "bytes": 699236,
+      "sha256": "53f7e8833c965bed5c1b1f1c5cf25eecc9835701baed409267cbf1d7252bc072"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-reference28-vocal-r2/collected/runtime-lock.json",
+      "bytes": 758,
+      "sha256": "2830c4b6032def7fcb7c9efb4711d5162998db92512934a6ece27c6d2b1f34f8"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T11:58:54.720344+00:00",
+  "gpu_hours": 0.15601338727555553,
+  "worker_status": "COMPLETE",
+  "failure_cause": null
 }
