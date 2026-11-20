@@ -1,0 +1,232 @@
+{
+  "split": "DEV_FIT",
+  "profile": "fast",
+  "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+  "candidate_arms": [
+    "X",
+    "C"
+  ],
+  "kernel_sources": [
+    "vanthinhh/sc203-c3-v33-stage-fit4-r1"
+  ],
+  "dataset_sources": [],
+  "items": [
+    {
+      "source_id": "1184762",
+      "row_id": "1184762_deg1",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 128,
+      "clip_end": 158,
+      "types": [
+        "clip"
+      ],
+      "groups": [
+        "Amplitude"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Clean up the noisiness in the audio.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [
+          "clip",
+          [
+            3
+          ]
+        ],
+        "Stereo": []
+      },
+      "metadata_shard": "00188.json",
+      "row_ordinal_zero_based": 77,
+      "metadata_row_sha256": "dbce9e48e230cd3276ac8a6a32d021ce19208654b635ba7ae122b7f724309be5",
+      "split": "DEV_FIT",
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1184762_deg1/C.flac",
+          "sha256": "033acaba85cfa9f2fa7d7d7ae834510e056b05c4959a316cb02d2a30d2deec64",
+          "pcm_float32_sha256": "9176ff70270ba08593de3e17ed59a7181981d02cf2518d3572ed8c17381fd556"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1184762_deg1/X.flac",
+          "sha256": "af3ec38a54e5e444d206532c69adf010863d5a0bb1e86edf81fa8f4bb110b6c2",
+          "pcm_float32_sha256": "454596ed9b0e8518fa8640c4783662732c4fee06bdde919d5e15f50e03155151"
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1184762_deg1/record.json",
+        "sha256": "272de2d84ff7b5160c4e011985916469d299e25bbe75b1e69e22821bdd5faa08"
+      }
+    },
+    {
+      "source_id": "1290444",
+      "row_id": "1290444_deg1",
+      "inner_split": "train",
+      "vocal_label": "instrumental",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 92,
+      "clip_end": 122,
+      "types": [
+        "mud"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Improve definition by reducing mud.",
+      "degradation_tracking": {
+        "EQ": [
+          "mud",
+          [
+            7
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00336.json",
+      "row_ordinal_zero_based": 53,
+      "metadata_row_sha256": "a6daf848465662a9e6cb02d2dac842aaeee3bc27306bf2fc7a16957a35dd76c3",
+      "split": "DEV_FIT",
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1290444_deg1/C.flac",
+          "sha256": "40660fa69073c3acb54e1a259f4382a6b69c92dc4cce4a791d65b4f3de45a264",
+          "pcm_float32_sha256": "456613f6da818be69454e98469044334936c029cae511f64eb6c82b655bbb569"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1290444_deg1/X.flac",
+          "sha256": "b57a32fe658b65fc648e2f43caaea736ad39b8cff2d961603013fb6fed3773a1",
+          "pcm_float32_sha256": "dfa22517116418a7d8b0776e55436659547a83296415330738c6b3f9b7aaf532"
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1290444_deg1/record.json",
+        "sha256": "96b7ccb19726e8d51f2dee29470b493fe5902b849684f6afeec1af56e778e140"
+      }
+    },
+    {
+      "source_id": "1492585",
+      "row_id": "1492585_deg1",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 164,
+      "clip_end": 194,
+      "types": [
+        "punch"
+      ],
+      "groups": [
+        "Dynamics"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Bring back the snap and attack of transients.",
+      "degradation_tracking": {
+        "EQ": [],
+        "Dynamics": [
+          "punch",
+          [
+            -3.070490823207404,
+            8,
+            3,
+            150,
+            10
+          ]
+        ],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00676.json",
+      "row_ordinal_zero_based": 13,
+      "metadata_row_sha256": "4c4dee2fe9616553f3cae64605e9db474a2a6eeeb1b4c134a00afeff9320e011",
+      "split": "DEV_FIT",
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1492585_deg1/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1492585_deg1/X.flac",
+          "sha256": "cb6ccef7ad0b61488900603d114b99380933d262686fe160967f9f51b5373351",
+          "pcm_float32_sha256": "5eabf0466ad5297dd41e65ec79d30b8d5e2c26aecb6a2889160999a2d9282432"
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg1/record.json",
+        "sha256": "aa155842fa979c83ccaa9ad0ffd133eaa7db2b16173d118fc652870bb8f4e530"
+      }
+    },
+    {
+      "source_id": "1683638",
+      "row_id": "1683638_deg1",
+      "inner_split": "train",
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "target_sample_rate": 44100,
+      "clip_start": 117,
+      "clip_end": 147,
+      "types": [
+        "mud"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "prompt": "Decrease the muddiness!",
+      "degradation_tracking": {
+        "EQ": [
+          "mud",
+          [
+            10
+          ]
+        ],
+        "Dynamics": [],
+        "Reverb": [],
+        "Amplitude": [],
+        "Stereo": []
+      },
+      "metadata_shard": "00962.json",
+      "row_ordinal_zero_based": 25,
+      "metadata_row_sha256": "70a227408bb226e05ccd4f1f2efc49f269cd4aba229cd2c9da8ccf10f97d78f2",
+      "split": "DEV_FIT",
+      "arms": {
+        "C": {
+          "path": "c3-v33-waveforms/items/1683638_deg1/C.flac",
+          "sha256": "dea2a31998946640c410cce7061c33e5897e5701696653f8b9743d6cb397ca93",
+          "pcm_float32_sha256": "594e89c1cf1536c84598417fd5e5e08ab9e3edd797117d58a4a0039a63e1307d"
+        },
+        "X": {
+          "path": "c3-v33-waveforms/items/1683638_deg1/X.flac",
+          "sha256": "9c335e3b232a34b01547ea390e10f02c47c294d25ff1d3af833c12fef20283a2",
+          "pcm_float32_sha256": "5901f9b3f1bcd0a6fa1f34b444ad722dc1f9114789e762b3f0b1a2ece690cec6"
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1683638_deg1/record.json",
+        "sha256": "d8d2f2716c2767aa6021ce664b7e82a2ac03fc4b686ad5ff36cee19a40d8bba6"
+      }
+    }
+  ],
+  "purpose": "Four-source arbitrary-arm runtime/identity smoke; not E0 or method evaluation"
+}
