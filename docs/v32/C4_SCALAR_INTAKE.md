@@ -9,3 +9,5 @@ C1 đã kiểm private version1, source/result/proof hashes và toàn bộ sáu 
 C3 đã nhận C1 pin `07ee6d87fb44b01ccc1d66aaf038aa7866607ef1` qua C1-015 để làm independent audit; C2/C3 dùng harness tại pin đã merge, không tự sửa. FAD distribution parity, vocal scoring/extractor parity, kiểm chứng C3 và full harness admission chưa hoàn tất. MMSNR controls và admission guards có receipt riêng, không chứng nhận mọi extension. Không baseline FREEZE hoặc C2 dev/confirm dưới disposition N.
 
 Merge tiếp theo của C4 là NONBLOCKING thì không trước `2026-11-20T05:14:01+00:00`. Các thay đổi của lane sau pin này nằm ngoài intake. [Audit C4 tại pin](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/8c0027edf41313208c5c379edeabaf7f7b20fd73/docs/lanes/c4/SCALAR_PARITY_AUDIT.md).
+
+Hạ tầng C4-011 đã được gỡ ở commit C1 `7763a78987`: tạo16 original IAM lock cho H1 score-p01–p15 và aggregate, giữ nguyên59inode đã có. [Receipt](../../outputs/v32/provenance/c4_fad_shared_locks.json). C1 không sửa IAM/kernel/source/version hoặc submit; C4 tự dùng guard add-only viewer/readback. Việc này không chứng nhận FAD parity hay full harness.

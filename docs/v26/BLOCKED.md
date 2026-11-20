@@ -1,3 +1,9 @@
+## 2026-11-20T03:53:00.034987+00:00 — kiểm chứng scalar H đã đủ trong scope
+
+C3 đã kiểm các aggregate H2-Q/H3/H4/H7 tại `c7679aaab5a`: 144/48/72/12 đối chiếu, tổng276 MATCH_INDEPENDENT. C1 kiểm669 input pins, AST/payload nguyên bytes, bốn exact refs COMPLETE/private-v1/source và output hashes. H3 giữ hai NULL và Resemble whole ViSQOL NI FAIL; H4 giữ NO_RESOLVED_MECHANISM; H7 có384channel-RMS/12sign labels khớp. Phạm vi là saved scalar aggregation/decision logic; không chứng nhận FAD/runtime/structural aliases/waveform scoring hoặc secondary test60. [Intake](../v32/C3_SECONDARY_INTAKE.md), [receipt](../../outputs/v32/provenance/c3_secondary_intake.json).
+
+C4-011 không còn thiếu original locks; FAD parity/full harness cần evidence riêng của lane. C2-026 vẫn bị giới hạn batching tới05:02:08UTC; Method B N và F8 không đổi. Các mốc pending phía dưới là lịch sử.
+
 ## 2026-11-20T03:39:16.111918+00:00 — chẩn đoán cutoff đã đủ, các gate khoa học giữ nguyên
 
 C3 đã có đủ ba cutoff diagnostics tái lập point C1 và audit N18contrasts/54values. [Receipt](../../outputs/v32/provenance/c3_cutoff_and_N_intake.json). Các dòng raw-cutoff pending phía dưới là lịch sử; point MISMATCH so independent formula vẫn giữ, không là gate failure đã chứng minh. C4 independent/full harness, C2 batching, positive-method authority và F8 còn các giới hạn đã ghi. Không mở study/job mới hoặc đổi verdict.

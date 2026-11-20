@@ -572,3 +572,9 @@ AudioSR cost probe đã submit private từ commit72f696df246e62a98738759fd34a9c
 ## 2026-11-19T06:31:12.371383+00:00 — trạng thái hiện hành v29b/v30
 
 v29b residual ruling đã mở test60; stage và HTDemucs/SCNet COMPLETE/verified, Mel r1 ERROR settings serialization trước waveform, r2 RUNNING. Không có duplicate refs. Scoring/aggregation source4c781f4644 đã khóa trước outcomes; chưa scorer job. Một dispatcher17735/caffeinate17736, automation cũ giữ15 phút. PR4 readback headf9dd3be671, draft/base đúng; GitHub xác nhận87bfef5c2fc55bd99ca120d0a332c5770ba9dddd. K verdict không thay, F8 trống. Account-pool thay đổi đồng thời được bảo toàn; localisation giữ owneraajayagh.
+
+## 2026-11-20T03:53:00.034987+00:00 — C3 secondary scope và C4 input locks
+
+C3 đã kiểm các aggregate H2-Q/H3/H4/H7 tại `c7679aaab5a`: 144/48/72/12 đối chiếu, tổng276 MATCH_INDEPENDENT. C1 kiểm669 input pins, AST/payload nguyên bytes, bốn exact refs COMPLETE/private-v1/source và output hashes. H3 giữ hai NULL và Resemble whole ViSQOL NI FAIL; H4 giữ NO_RESOLVED_MECHANISM; H7 có384channel-RMS/12sign labels khớp. Phạm vi là saved scalar aggregation/decision logic; không chứng nhận FAD/runtime/structural aliases/waveform scoring hoặc secondary test60. [Intake](../v32/C3_SECONDARY_INTAKE.md), [receipt](../../outputs/v32/provenance/c3_secondary_intake.json).
+
+C4-011 đãpush7763a78987:16original locks mới,59inode nguyên; không IAM/source/version mutation hoặc submit. C2-026 replacement13cb5d1b4b đã kiểm21prefix paths/sáu metadata changes;report/cohorts/disposition bất biến, chưa merge trước05:02:08UTC.

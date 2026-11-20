@@ -79,3 +79,9 @@ Tiếp nhận tại commit pin không là merge lane hoặc scientific admission
 ## 2026-11-20T03:46:46.493205+00:00 — C4-011: 16 original IAM locks cho FAD TRAIN
 
 Tiếp nhận request pin `01d3f6146e3fa5be756d0b6281bb2ae8f92f018b`; C1 kiểm đủ 15 scorer H1 p01–p15 và aggregate H1 là COMPLETE, tên khóa theo SHA256 của `kernel:<exact-ref>`. Tạo thiếu bằng exclusive-create, giữ nguyên inode/bytes của mọi khóa đã có; không thay IAM, owner, version, source hoặc submit job. C4 tự thực hiện add-only viewer intent/readback trên lease của mình. Phạm vi là saved-vector parity TRAIN, không C2 dev/confirm, không test60/official, không full harness/FREEZE. [Receipt](../../outputs/v32/provenance/c4_fad_shared_locks.json).
+
+## 2026-11-20T03:53:00.034987+00:00 — nhận C3 secondary scope, giữ N và batching
+
+C3 đã kiểm các aggregate H2-Q/H3/H4/H7 tại `c7679aaab5a`: 144/48/72/12 đối chiếu, tổng276 MATCH_INDEPENDENT. C1 kiểm669 input pins, AST/payload nguyên bytes, bốn exact refs COMPLETE/private-v1/source và output hashes. H3 giữ hai NULL và Resemble whole ViSQOL NI FAIL; H4 giữ NO_RESOLVED_MECHANISM; H7 có384channel-RMS/12sign labels khớp. Phạm vi là saved scalar aggregation/decision logic; không chứng nhận FAD/runtime/structural aliases/waveform scoring hoặc secondary test60. [Intake](C3_SECONDARY_INTAKE.md), [receipt](../../outputs/v32/provenance/c3_secondary_intake.json).
+
+C2-026 thay C2-025 trong cùng batch bằng13cb5d1b4b; giữ earliest05:02:08UTC. Không sửa completed report/PDF, gate hoặc mở K/H. Method B vẫn N/no V/T search; mục tiêu phương pháp mới cần authority/thiết kế prospective độc lập của C2, không chọn lại từ test60.
