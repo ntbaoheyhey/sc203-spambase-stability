@@ -10,3 +10,6 @@
 - NOT STARTED. Chấm G1 cần luật khóa và FREEZE từ C2/C4. CONFIRM, OFFICIAL và MUSHRA thực địa theo các điều kiện của từng giai đoạn. Giữ bản nháp MUSHRA.
 
 - IN PROGRESS. C1-094/095 quy định joint-GO khi đủ E3/DFT0 và trọng số cho FAD trên tập FOCUS. Đưa matched_power.csv, bảng IAD theo loại và vocal đã xong vào lần MERGE_READY theo C1-096.
+
+- DONE. Đã giao C1-096 qua C3-v34-019. C3-v34-020 có PQ của bốn tham chiếu ở đủ 32 nguồn và bảng độ chính xác của safeguard. Các kết quả mới nằm trong sc203-c3-v34-refpq-summary-r1.
+- IN PROGRESS. Thu reference32-complements, hai batch blend, EXT và request E3/DFT0. Vocal r2 có 333 khoảng cách, latent tích lũy 123 hàng. Nếu chạy lại latent/vocal, chỉ tính phần thiếu và kiểm quota thật.

@@ -1,0 +1,144 @@
+"""Plan the complete G1 AND rule on observed practical E3, blended and DFT0 outputs."""
+import csv
+
+import numpy as np
+
+from devfit32_fad_v34 import PairedFAD
+from matched_power_v34 import GRID, METRICS, endpoints
+
+TYPE_ENDPOINTS = {
+    'dark': 'attr.dark.abs_error_after',
+    'xband': 'attr.xband.cosine_abs_error_after',
+    'comp': 'attr.comp.abs_error_after',
+    'volume': 'attr.volume.abs_error_after',
+}
+DRAWS = 10000
+SEED = 20261120
+ALPHA = .0125
+
+
+def trial_counts(n_sources, n_planned):
+    rng = np.random.default_rng(np.random.SeedSequence([SEED, n_planned]))
+    p = np.full(n_sources, 1/n_sources)
+    return [rng.multinomial(n_planned, p, size=DRAWS) for _ in range(2)]
+
+
+def joint_inputs(members, values, vectors, arm, control):
+    focus = {k for k,r in members.items() if r['vocal_label']=='vocal' or
+             (len(r['types'])==1 and r['types'][0] in TYPE_ENDPOINTS and not r['hidden_clipping'][0])}
+    sources = sorted({members[k]['source_id'] for k in focus})
+    assert len(sources) == 28
+    groups = [[k for k in sorted(focus) if members[k]['source_id']==s] for s in sources]
+    operating_arms = [arm, control] + GRID
+    required = []
+    for k in sorted(focus):
+        required.extend((k, a, m) for a in operating_arms for m in METRICS)
+        required.extend((k, a, m) for a in (arm,'S') for m in ('visqol','kl'))
+        labels = members[k]['types']
+        if len(labels)==1 and labels[0] in TYPE_ENDPOINTS and not members[k]['hidden_clipping'][0]:
+            required.extend((k,a,TYPE_ENDPOINTS[labels[0]]) for a in (arm,'S'))
+    missing = sum(values.get((k,a),{}).get(m) is None for k,a,m in required)
+    missing_vectors = sum((k,a) not in vectors for k in focus for a in (arm,'S','C'))
+    if missing or missing_vectors:
+        return None, dict(missing_scalar_cells=missing, missing_embedding_cells=missing_vectors)
+    curve = np.array([[[np.mean([values[k,a][m] for k in group]) for m in METRICS]
+                       for a in operating_arms] for group in groups])
+    quality = np.array([[np.mean([values[k,arm]['visqol']-values[k,'S']['visqol'] for k in group]),
+                         np.mean([values[k,'S']['kl']-values[k,arm]['kl'] for k in group])] for group in groups])
+    type_diff = np.full((len(sources),len(TYPE_ENDPOINTS)),np.nan)
+    for j,(label,metric) in enumerate(TYPE_ENDPOINTS.items()):
+        for i,group in enumerate(groups):
+            subset = [k for k in group if members[k]['types']==[label] and not members[k]['hidden_clipping'][0]]
+            if subset:
+                type_diff[i,j] = np.mean([values[k,'S'][metric]-values[k,arm][metric] for k in subset])
+    clean = []
+    for group in groups:
+        ref = vectors[group[0],'C']
+        assert all(np.array_equal(ref,vectors[k,'C']) for k in group)
+        clean.append(ref)
+    fad = {a:PairedFAD([[vectors[k,a] for k in group] for group in groups],clean) for a in (arm,'S')}
+    return (curve, quality, type_diff, fad), {}
+
+
+def guards(counts, quality, type_diff):
+    weights = counts / counts.sum(axis=1,keepdims=True)
+    denom = counts @ np.isfinite(type_diff).astype(float)
+    typed = np.divide(counts @ np.nan_to_num(type_diff),denom,
+                      out=np.full(denom.shape,np.nan),where=denom>0)
+    return np.column_stack((weights @ quality, typed))
+
+
+def p_values(null_dev, simulated_dev, true_distance):
+    """One-sided empirical planning tests; unsupported null draws count against passing."""
+    p = np.empty_like(simulated_dev)
+    for j,effect in enumerate(true_distance):
+        finite = np.sort(null_dev[np.isfinite(null_dev[:,j]),j])
+        ranks = np.searchsorted(finite, simulated_dev[:,j]+effect, side='left')
+        p[:,j] = (DRAWS+1-ranks)/(DRAWS+1)
+    return p
+
+
+def summarize(spec, vectors, out):
+    from threadpoolctl import threadpool_limits
+    members=spec['rows']; values={(k,a):v for k,a,v in spec['data']}
+    with (out/'focus_type_margins.csv').open() as stream:
+        margin={r['type']:float(r['ni_margin']) for r in csv.DictReader(stream)}
+    assert set(margin)==set(TYPE_ENDPOINTS)
+    practical=sorted({a for _,a in values if a.startswith('IAD_SONIC_w')})
+    results=[]
+    baseline_fad = {}
+    with threadpool_limits(limits=1):
+        for arm in practical or ['IAD_SONIC_PENDING']:
+            model, missing=joint_inputs(members,values,vectors,arm,'DFT0_SONIC')
+            if model is None:
+                results.append(dict(arm=arm,status='NEED_COMMON_E3_DFT0_BLEND_AND_GUARDS',**missing))
+                continue
+            curve,quality,type_diff,fad=model
+            n=len(curve); original=curve.mean(axis=0)
+            empirical_pq=original[0,0]-original[1,0]
+            at_base=np.ones((1,n),dtype=int)
+            base_guards=guards(at_base,quality,type_diff)[0]
+            base_fad=fad['S'].point(at_base[0])-fad[arm].point(at_base[0])
+            for total in (64,90,128,192,256):
+                counts=trial_counts(n,total)
+                scalar=[np.einsum('dn,nak->dak',c/total,curve,optimize=True) for c in counts]
+                extra=[guards(c,quality,type_diff)-base_guards for c in counts]
+                if total not in baseline_fad:
+                    baseline_fad[total]=[np.array([fad['S'].point(row) for row in c]) for c in counts]
+                fad_diff=[baseline_fad[total][i]-np.array([fad[arm].point(row) for row in c])-base_fad
+                          for i,c in enumerate(counts)]
+                for true_pq in (0.,-.025):
+                    # Move the IAD quality coordinate for the assumed IAD-minus-DFT0
+                    # difference, then genuinely reconstruct the new PQ crossings.
+                    shift=true_pq-empirical_pq
+                    base=original.copy();base[0,0]+=shift
+                    location=endpoints(base[None,:,:])[0]
+                    if not np.isfinite(location).all():
+                        results.append(dict(arm=arm,total=total,assumed_pq_vs_dft=true_pq,
+                            status='ASSUMED_PQ_OUTSIDE_FOCUS_BLEND_SUPPORT'));continue
+                    deviations=[]
+                    for i,means in enumerate(scalar):
+                        shifted=means.copy();shifted[:,0,0]+=shift
+                        deviations.append(np.column_stack((endpoints(shifted)-location,extra[i],fad_diff[i])))
+                    null_dev,test_dev=deviations;valid=np.isfinite(test_dev).all(axis=1)
+                    for mel,snr in ((.03,.5),(.015,.25)):
+                        distance=[mel,snr,mel,snr,.05+true_pq,.02,.0002743315,
+                                  *[margin[label] for label in TYPE_ENDPOINTS],.02]
+                        p=p_values(null_dev,test_dev,distance)
+                        order=np.sort(p[:,:4],axis=1)
+                        sup=(order<=ALPHA/np.arange(4,0,-1)).all(axis=1)
+                        full=valid & sup & (p[:,4:]<=ALPHA).all(axis=1)
+                        rate=float(full.mean()); mc=float(np.sqrt(rate*(1-rate)/DRAWS))
+                        # Wilson interval gives nonzero Monte Carlo width at 0 and 1.
+                        z=1.959963984540054;den=1+z*z/DRAWS
+                        rad=z*np.sqrt(rate*(1-rate)/DRAWS+z*z/(4*DRAWS**2))/den
+                        center=(rate+z*z/(2*DRAWS))/den
+                        results.append(dict(arm=arm,status='EMPIRICAL_FULL_RULE_SCENARIO',
+                            n_fit=n,total=total,assumed_mel=mel,assumed_mmsnr=snr,
+                            assumed_pq_vs_dft=true_pq,assumed_other_guard_deltas=0,draws=DRAWS,seed=SEED,
+                            undefined_draws=int((~valid).sum()),joint_power=rate,mcse=mc,
+                            mc_lo=max(0.,center-rad),mc_hi=min(1.,center+rad)))
+                print('G1 joint power',arm,total,flush=True)
+    with (out/'joint_power.csv').open('w',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(dict.fromkeys(k for r in results for k in r)))
+        writer.writeheader();writer.writerows(results)

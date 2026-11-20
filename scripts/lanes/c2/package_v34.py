@@ -69,7 +69,8 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
     elif entry == 'main_sonic':
         planned_sources, purpose = spec['recipe']['require_sources'], 'Train matched IAD-S'
     else:
-        planned_sources, purpose = 4, 'TRAIN and DEV_FIT mechanics for prompt and vocal ablations'
+        planned_sources = 4
+        purpose = 'TRAIN and DEV_FIT mechanics: ' + spec.get('smoke_kind','prompt_vocal')
     write_json(folder / 'manifest.json', dict(
         lane='C2', authority_path='docs/lanes/c2/REQUEST_C2_v34.md', account=args.account, kernel_ref=ref,
         purpose=purpose, planned_sources=planned_sources, data_scope=scope, claim_id=args.claim_id, code_commit=spec['code_commit'],
@@ -124,20 +125,30 @@ def round2_smoke(args):
     files, base = bundle_files(BASE_RENDER)
     commit = subprocess.check_output(['git','rev-parse','HEAD'], cwd=ROOT, text=True).strip()
     pinned_control_code(files, commit)
-    test = 'tests/lanes/c2/test_round2_method.py'
+    feature = args.task == 'feature-smoke'
+    test = 'tests/lanes/c2/' + ('test_feature_matching_v34.py' if feature else 'test_round2_method.py')
     files[Path(test).name] = subprocess.check_output(['git','show',commit+':'+test], cwd=ROOT).decode()
-    pin_path = 'ddc0f72a61a2cb8a05534eb97afb392c5a61f7da:src/lanes/c4/eval/separator_pins.json'
-    c4 = json.loads(subprocess.check_output(['git','show',pin_path], cwd=ROOT))
-    separator = dict(c4['analysis_wheels'])
-    separator['submitit'] = next(w for w in c4['wheels']['files'] if w['package']=='submitit')
     spec = dict(runtime=base['runtime'], c3_data=base['training']['c3_data'], dev_latent=base['latent'],
                 vae_config_sha256='858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9',
-                code_commit=commit, separator=separator)
+                code_commit=commit, smoke_kind='feature_matching' if feature else 'prompt_vocal')
     mounts = [read_json(BASE_RENDER/'kernel-metadata.json')['kernel_sources'][0], spec['c3_data']['kernel_ref'],
-              spec['dev_latent']['kernel_ref'], 'lquangnhtt/sc203-v25-t6-vocals-train198-r1']
-    result = 'iad-round2-smoke/result.json'
-    package_job(args,spec,files,['k0_wheel_runtime.py','iad_render_worker.py','round2_smoke_worker.py'],
-                'main_round2_smoke',mounts,'POOL_TRAIN+DEV_FIT',result,[result],gpu=False,datasets=c4['dataset_sources'])
+              spec['dev_latent']['kernel_ref']]
+    datasets = []
+    workers = ['k0_wheel_runtime.py','iad_render_worker.py','round2_smoke_worker.py']
+    if feature:
+        workers.append('feature_smoke_worker.py')
+        result='iad-feature-smoke/result.json'
+    else:
+        pin_path = 'ddc0f72a61a2cb8a05534eb97afb392c5a61f7da:src/lanes/c4/eval/separator_pins.json'
+        c4 = json.loads(subprocess.check_output(['git','show',pin_path], cwd=ROOT))
+        separator = dict(c4['analysis_wheels'])
+        separator['submitit'] = next(w for w in c4['wheels']['files'] if w['package']=='submitit')
+        spec['separator']=separator
+        mounts.append('lquangnhtt/sc203-v25-t6-vocals-train198-r1')
+        datasets=c4['dataset_sources']
+        result='iad-round2-smoke/result.json'
+    package_job(args,spec,files,workers,'main_round2_smoke',mounts,'POOL_TRAIN+DEV_FIT',result,[result],
+                gpu=False,datasets=datasets)
 
 
 def expand_render(args):
@@ -157,13 +168,12 @@ def expand_render(args):
     spec['dev'].update(kernel_ref=WAVES, result_sha256=wave_sha)
     first_latent = spec['latent'].copy()
     spec['latent'].update(kernel_ref=LATENTS, result_sha256=latent_sha)
-    spec.update(profile='full', timeout_s=args.timeout, row_start=28, row_count=196)
+    spec.update(profile='full', timeout_s=args.timeout, row_start=28, row_count=196, render_devices=args.render_devices)
     mounts = read_json(BASE_RENDER / 'kernel-metadata.json')['kernel_sources'][:3] + [WAVES, LATENTS]
     first_shard = 2
     if args.x_source != 'x':
         first_shard = 1
         spec['code_commit'] = subprocess.check_output(['git','rev-parse','HEAD'], cwd=ROOT, text=True).strip()
-        pinned_control_code(files, spec['code_commit'])
         spec['conditioning'] = {'x_source': args.x_source, 'shuffle_seed': 20333}
         mounts.append(first_latent['kernel_ref'])
         if args.x_source == 's_reencode':
@@ -178,6 +188,8 @@ def expand_render(args):
                 raise ValueError('IAD-S training checkpoint differs from the E3 cohort or budget')
             spec['training'].update(kernel_ref=training_spec['kernel_ref'], checkpoint_sha256=result['checkpoint_sha256'])
             mounts[1] = training_spec['kernel_ref']
+            spec['code_commit'] = training_spec['code_commit']
+        pinned_control_code(files, spec['code_commit'])
     segments = []
     for shard in range(first_shard, 9):
         index = (shard - 1) * 28
@@ -190,9 +202,15 @@ def expand_render(args):
         previous = read_json(prior/'collected/iad-render-runtime/progress.json')
         if previous['checkpoint_sha256'] != spec['training']['checkpoint_sha256'] or previous['x_source'] != args.x_source:
             raise ValueError('Resume checkpoint or condition differs')
-        _, prior_spec = read_spec((prior/'run.py').read_text())
-        if prior_spec['kernel_ref'] != previous['kernel_ref']:
-            raise ValueError('Progress belongs to a different render job')
+        prior_files, prior_spec = bundle_files(prior)
+        if (prior_spec['kernel_ref'] != previous['kernel_ref']
+                or prior_spec['training'] != spec['training'] or prior_spec['dev'] != spec['dev']
+                or prior_spec['latent'] != spec['latent'] or prior_spec['strengths'] != spec['strengths']
+                or prior_spec.get('conditioning', {}) != spec.get('conditioning', {})):
+            raise ValueError('Resume requires the original model inputs, condition and strength grid')
+        # The remaining source groups run the same numerical code as the finished groups.
+        files = prior_files
+        spec['code_commit'] = prior_spec['code_commit']
         proposed = {p['name']:p['row_ids'] for p in prior_spec['segments']}
         done = {p['name'] for p in previous['segments']}
         segments = [p for p in segments if proposed.get(p['name']) == p['row_ids'] and p['name'] not in done]
@@ -213,9 +231,10 @@ if __name__ == '__main__':
     parser.add_argument('--timeout', type=int, default=10800)
     parser.add_argument('--claim-id', default='C1b')
     parser.add_argument('--resume-job')
-    parser.add_argument('--task', choices=('render','train-s','round2-smoke'), default='render')
+    parser.add_argument('--task', choices=('render','train-s','round2-smoke','feature-smoke'), default='render')
     parser.add_argument('--x-source', choices=('x','s_reencode','shuffled'), default='x')
     parser.add_argument('--training-job')
+    parser.add_argument('--render-devices',type=int,choices=(1,2),default=1)
     args = parser.parse_args()
     if not args.job_id.startswith('c2-v34-') or Path(args.job_id).name != args.job_id:
         parser.error('Expected a C2 v34 job ID')
@@ -223,7 +242,7 @@ if __name__ == '__main__':
         if args.timeout <= 360:
             parser.error('Allow time for a training checkpoint and output finalization')
         train_s(args)
-    elif args.task == 'round2-smoke':
+    elif args.task in ('round2-smoke','feature-smoke'):
         round2_smoke(args)
     else:
         expand_render(args)

@@ -165,3 +165,7 @@ Tách coverage 32 nguồn của fast khỏi coverage thực đo của PQ. C là 
 ## FOCUS và chấm E0 ngày 21/11/2026
 
 C1 khóa bốn loại đơn không hidden clipping và panel vocal ở 0096927e26. Bảng r1 giữ cả biến thể có nhiều loại cho phụ liệu. E0 lọc theo đúng từng loại đơn, đồng thời lấy hợp các hàng của nguồn vocal và hàng FOCUS để tính hiệu chung. Có 28 nguồn ở hợp FOCUS. Ở E2 dùng toàn bốn nguồn cho phép kiểm K4 của P1. Nếu draw không có giao PQ, giữ mẫu số 10.000 và số draw thiếu giao. Chỉ báo khoảng có điều kiện kèm mẫu số khi thiếu giao.
+
+## 2026-11-20T18:44:35.498488+00:00 · Khôi phục PQ và phạm vi G1
+
+Job tham chiếu dừng ở khởi tạo ViSQOL sau khi ghi đủ 812 bản ghi PQ và 392 bản ghi fast mới. Đã dùng 1.204 bản ghi này để ghép đúng 224 cặp trên 32 nguồn. Job bổ sung chỉ chạy ViSQOL và CLAP. C1-094/095 chốt các biên joint-GO và trọng số FAD bằng nhau theo nguồn, chia theo số hàng đủ điều kiện; khi bootstrap, hệ số covariance tính trên từng lần xuất hiện của hàng. K4 E2 trước đó có bảy hàng cho mọi nguồn.

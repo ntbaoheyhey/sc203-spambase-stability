@@ -80,6 +80,6 @@ Bảng này chẩn đoán đầu mút đã khai báo, không chọn cấu hình.
 
 Proxy mix/reverb (n=2) và xband (n=3) có hiệu lỗi dương với CI không chứa 0 tại w=1, trong khi punch và stereo có hiệu âm ở n=2. Clipping, compression và volume chưa tách rõ khỏi 0. Những điểm này cho thấy cần tiếp tục theo dõi lỗi được chép từ X; chưa xác nhận cơ chế chỉ từ một pilot.
 
-PQ/CE/CU/PC, ViSQOL, stem-vocal và FAD trên toàn cohort còn thiếu. Nhãn vocal trong phân tầng là metadata, không thay cho metric stem. Raw diagnostics 140 hàng và 9 controls đã được kiểm, nhưng phân bố lag/gain chưa được tổng hợp; không suy mọi waveform đều hoàn hảo về thời gian.
+Bảng fast dùng các metric fidelity. Các endpoint chất lượng, ViSQOL và vocal dùng kết quả C3 giao riêng. Nhãn vocal trong phân tầng là metadata, không thay cho metric stem. Raw diagnostics 140 hàng và 9 controls đã được kiểm, nhưng phân bố lag/gain chưa được tổng hợp; không suy mọi waveform đều hoàn hảo về thời gian.
 
-Bước tiếp theo là C3 chấm main+vocal E2 trong reservation 4 GPU-giờ đã commit, rồi ghép đầy đủ coverage. E3 vẫn đang train với recipe đã khóa. Không đổi thiết kế/recipe, chọn w, mở gate hay tăng ngân sách từ các kết quả fast này.
+Cập nhật v34. C1-089 giao hiệu E2 oracle so với blend ở cùng PQ trên bốn nguồn. Tại w = 1, Mel-SSIM tăng 0,0622 (CI95 0,0144 đến 0,1007) và Multi-Mel-SNR tăng 4,834 dB (CI95 2,774 đến 7,338). Hai thước đo khác dấu khi so oracle với M1 tại PQ của M1. E3 dùng latent dự đoán, đã train 2.000 bước trên 147 nguồn và render bốn nguồn đầu. Phép so sánh vận hành cần đủ các arm trên DEV_FIT32. [P1 Pareto](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/e8dce31f361dc2c00c3766c6585f701452f86f7d/docs/v34/P1_PARETO.md)

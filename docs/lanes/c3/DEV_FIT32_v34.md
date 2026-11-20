@@ -1,4 +1,15 @@
-Blend α = 0,2 tăng fidelity so với S trên cả 32 nguồn DEV_FIT, còn phép so AudioBox PQ của lượt đầu chỉ có bốn nguồn E2.
+Trên 32 nguồn DEV_FIT, Audiobox PQ của S thấp hơn C trung bình 0,228 điểm (CI95 −0,418 đến −0,097).
+
+| Phiên bản | Nguồn | PQ trung bình | CI95 theo nguồn |
+|---|---:|---:|---:|
+| C sạch | 32 | 7,864 | [7,683, 8,010] |
+| X | 32 | 7,049 | [6,784, 7,299] |
+| Cv của X | 32 | 6,970 | [6,674, 7,248] |
+| S | 32 | 7,636 | [7,391, 7,840] |
+
+Cả bốn phiên bản có PQ trên 224 cặp. PQ của M1, blend ở các alpha giữa hai đầu mút và IAD oracle trong lượt này vẫn có bốn nguồn. Các hiệu S − C, Cv_FLOAT − C và X − C dùng cùng hàng trong từng nguồn. [Bảng baseline 19 loại và 5 nhóm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/baseline_by_type.csv) · [Mean, CI95 và n theo arm](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/arm_summary.csv) · [Điểm theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/source_arm_metric.csv)
+
+## Các hiệu ghép với S và kiểm E2
 
 | Hiệu blend α = 0,2 trừ S | Nguồn | Trung bình | CI95 theo nguồn |
 |---|---:|---:|---:|

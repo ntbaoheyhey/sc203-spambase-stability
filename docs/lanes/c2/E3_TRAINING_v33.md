@@ -20,4 +20,4 @@ Code khoa học dae668e5c6314fb41081e9305cefb302917c974b và recipe a571502d37c3
 
 Bằng chứng: outputs/lanes/c2/iad_e3_verified_v33.json, iad_e3_terminal_readback_v33.json, iad_e3_native_coordinates_v33.json và jobs/c2-iad-e3-r1/collected/iad-train/. Không tính lại loss, metric hoặc thống kê trên Mac.
 
-Bước kế tiếp là render cùng 28 cặp DEV_FIT/bốn nguồn ở w = 0; 0,25; 0,5; 0,75; 1, giữ native latents/checkpoint/support và ngân sách render một GPU-giờ. Chỉ đóng gói sau khi evidence được commit/push; fresh admission vẫn bắt buộc. Không cần session resume thứ hai.
+Checkpoint E3 đã render đủ 28 cặp của bốn nguồn DEV_FIT ở năm mức w. Verifier xác nhận 140 waveform. C2 dùng lại đúng checkpoint này cho 28 nguồn bổ sung. [Output gốc](../../../outputs/lanes/c2/jobs/c2-iad-render-e3-p001-r1/collected/iad-render-runtime/result.json)

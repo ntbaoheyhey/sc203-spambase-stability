@@ -81,6 +81,28 @@ def load_scores(extra_files=()):
                     clean_by_hash.setdefault(clean, {}).setdefault(metric, value)
     for key, clean in clean_hash.items():
         scores.setdefault((key, 'C'), {}).update(clean_by_hash.get(clean, {}))
+    # The reference job completed its entire PQ and fast passes before ViSQOL setup failed.
+    checkpoint = OUT / 'devfit32_v34/sc203-c3-v34-reference32-r1/scores.jsonl'
+    if checkpoint.is_file():
+        seen = set()
+        plan_id = None
+        with checkpoint.open() as fp:
+            for line in fp:
+                row = json.loads(line)
+                key, arm, component = row['row_id'], row['arm'], row['component']
+                assert key in metadata and row['source_id'] == metadata[key]['source_id']
+                assert arm in ('C','X','S','Cv_FLOAT') and component in ('pq','fast')
+                if (key,arm,component) in seen:
+                    raise ValueError('Repeated reference checkpoint row')
+                seen.add((key,arm,component))
+                if plan_id is None: plan_id = row['plan_id']
+                assert row['plan_id'] == plan_id
+                output = scores.setdefault((key,arm),{})
+                for name, value in row['values'].items():
+                    if value is not None:
+                        assert math.isfinite(value)
+                        output.setdefault(name,value)
+        assert len(seen) == 1204
     assert set(clean_hash) == set(metadata)
     return dict(lock=lock, rows=metadata, baseline=BASE, expected=BASE+ORACLE,
                 data=[[key, arm, vals] for (key, arm), vals in sorted(scores.items())],
