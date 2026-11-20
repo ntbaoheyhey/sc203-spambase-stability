@@ -73,9 +73,9 @@
   },
   "script_sha256": "dc1027bcc263eb9185ab81e09628540661caddbc27881d897d388ee7f17a079b",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-20T09:33:42.560091+00:00",
   "end_utc": null,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 7200,
   "attempt": 1,
@@ -244,5 +244,124 @@
     "c4-v33-dft0-e2a/failure.json",
     "c4-v33-dft0-e2a/accelerator.json",
     "c4-v33-dft0-e2a/stage8-verify.json"
-  ]
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v33.md",
+      "sha256": "3f0a4fc274762a86df588683ec9303002c3bc912a038d0fb493e9487b3b0440f"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "7c3fffc03713cec27b26cffb703fd840c48f8aa6adb60429732aea63c3fc1865"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "ceb21a8fa9f4ae45592e5ac394a4b809bcc5cd761c160dd7748c7caf3c2d6906"
+    },
+    {
+      "name": "BASELINE_PLAN_v33.md",
+      "sha256": "a1d8055242543f78bfe6855aabf8e4146095710aa51a315b3c7a00167075e65b"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "4f88d21b34505ed0b723e8f8d0c5219830c72a93d990dbb659ead4cf0465dd24"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T09:32:28.762320+00:00",
+  "submission_commit": "cd296178213860acfa37c06ca1669cf8ede9dc57",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T09:32:22.871333+00:00",
+    "known_active": [],
+    "limit": 2,
+    "scope": "v25 SC203 manifests refreshed; server remains authoritative for other sessions"
+  },
+  "quota_before": {
+    "observed_utc": "2026-11-20T09:33:42.541931+00:00",
+    "used_hours": 26.68395888888889,
+    "reserved_hours": 0.0,
+    "available_hours": 3.316041111111111
+  },
+  "forecast_quota_hours": 2.0,
+  "gpu_count": 2,
+  "requested_session_timeout_s": 7200,
+  "session_limit_basis": "v33 matched recipe; full requested duration times both allocated T4s",
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T09:32:26.119475+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-v33-dft0-e2a-smoke-r2",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 33,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "input_access": [
+    {
+      "kind": "dataset",
+      "recipient": "hoangan269",
+      "ref": "hoangan269/sc203-c4-v33-wheels-r1",
+      "id": 13511158,
+      "private": true,
+      "version": 1
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "aajayagh/sc203-v25-k0-stage-aajayagh-r1",
+      "id": 145180069,
+      "private": true,
+      "version": 1,
+      "source_sha256": "395960e98a525d7554ed73bbc1fce18b03358975ffa4895728ce8f54b0da4f41"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "vanthinhh/sc203-c3-v33-stage8-r1",
+      "id": 146154831,
+      "private": true,
+      "version": 1,
+      "source_sha256": "fc6e5d013d352ea23afa16fb800e8f16970a1f98da1b36fa33bd1c508e9df91d"
+    }
+  ],
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T09:33:42.139401+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 77,
+    "pages": 2,
+    "fully_paginated": true,
+    "every_listed_status_read": true,
+    "read_retry_policy": "At most3 transient read attempts;15/45s; unreadable remains fail-closed",
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "training_reservation": {
+    "utc": "2026-11-20T09:33:42.560091+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-v33-dft0-e2a-smoke-r2",
+    "bucket": "E2a",
+    "server_timeout_s": 7200,
+    "allocated_gpus": 2,
+    "gpu_hours": 4.0,
+    "basis": "full_requested_session_times_allocated_gpus",
+    "prior_reserved_gpu_hours": {
+      "E2a": 0.0,
+      "E3_DFT0_R1": 0.0
+    },
+    "failures_and_unknown_acceptance_charged": true
+  },
+  "version": 1,
+  "kernel_id": 146168090,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T09:34:54.224266+00:00"
 }

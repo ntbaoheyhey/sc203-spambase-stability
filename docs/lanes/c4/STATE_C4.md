@@ -1,4 +1,4 @@
-UTC: 2026-11-20T09:34:11.183364+00:00
+UTC: 2026-11-20T09:35:29.342849+00:00
 PHASE: v33 P0
 ROLE: baseline D1/probe D3; A4 không khả dụng, C4 tự nghiên cứu
 BRANCH: lane/c4-baselines
@@ -10,10 +10,10 @@ DISPATCHER: PID61837/caffeinate61838; một collect-only
 CONTROLS: training-r2 VERIFIED11/11; author-r4 VERIFIED24/24
 DATA: stage8-r2 VERIFIED16/16; POOL_TRAIN8, chưa train
 C2: delivery6c632823c0/code c2e18eb14b; giữ nguyên recipe200steps/lr1e-4
-DFT0: r2 retry admission sau sửa lifecycle r1; chưa có bằng chứng save trong lần đọc này
+DFT0: r2 RUNNING/privatev1; submit cd29617821; reserve4GPU-h; actual CUDA/train result pending
 INPUT_ACCESS: original grant403 đã readback; mirror/K0/stage8 private/version verified
 PRECISION: FP32/no autocast/TF32 true,true; S PCM16 reload
 C3: intake28/28 verified; consumer PASS28 và8 full/prefix controls; bundle devfit_p001
 SCORING: C3 APIv1.1; transport controls8/8 PASS; BLEND/M1 chưa render/score
-NEXT: package BLEND/M1 CPU; theo dõi DFT0; chuẩn bị POST/D3 theo pin
+NEXT: BLEND/M1 p001 PREPARED → submit CPU; theo dõi DFT0; POST/D3 inputs
 END_REASON=ACTIVE_WORK
