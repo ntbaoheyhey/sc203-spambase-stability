@@ -1,0 +1,48 @@
+{
+  "job": "c3-v33-ext-clean-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-ext-clean-r1",
+  "status": "PREPARED",
+  "campaign": "v33",
+  "task": "D.6",
+  "created_utc": "2026-11-20T11:40:48.759783+00:00",
+  "timeout_s": 43200,
+  "private_verified": false,
+  "script_sha256": "23fef74aec792a8ad24e790efe48d8f48cc56ca6aea6d593d9ac96a209e52fd4",
+  "clean_room_commit": "d422f88a9579fd35979746f6a5b66a80a6d3d5ca",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/EXT_LICENSE_v33.md",
+      "sha256": "b8f304005a7ab17cdad983a4d922fd32d060a05d696e3114b4e489e06460270c"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/ext_sources_v33.json",
+      "sha256": "2eafbfd0fde9f788a99055a4c9f9d8f6d82140bbac59d503453902776c422b49"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_ext_v33.py",
+      "sha256": "dab0717d3d86fdec38ce413d0e324c4d44afb40fd58766b990726d19245761aa"
+    },
+    {
+      "ref": "src/lanes/c3/stage_ext_v33.py",
+      "sha256": "7547a0924a272993b77f8905ed91173d33ac35bcb46c2f8b9e2989cbbdeda1d4"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_ext_v33.py": "dab0717d3d86fdec38ce413d0e324c4d44afb40fd58766b990726d19245761aa",
+    "src/lanes/c3/stage_ext_v33.py": "7547a0924a272993b77f8905ed91173d33ac35bcb46c2f8b9e2989cbbdeda1d4"
+  },
+  "collect_roots": [
+    "c3-v33-ext-clean",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-ext-clean/result.json"
+}
