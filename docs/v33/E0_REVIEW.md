@@ -31,3 +31,9 @@ Paired SD của PQ trong contrast Cv_FLOAT − S là 0,309133. Trong scenario gi
 5. Không đổi scorer, chọn w/alpha, thay cấu hình hoặc cấp thêm GPU từ nhận xét này. Các điểm CI đẹp trong mẫu bốn nguồn chưa là WIN. G1 chỉ được mở sau E0 đủ căn cứ và các FREEZE tương ứng.
 
 Tham chiếu quy tắc: [E0_INTAKE](E0_INTAKE.md), [STATS_PLAN](STATS_PLAN.md), [G1_RULE](G1_RULE.md). Nội dung này lấp E0/T0 và điều kiện suy luận H-B trong CLAIMS_MAP; chưa điền ô kết quả khẳng định của paper.
+
+## Bổ sung clean CLAP, chưa có FAD
+
+C1 đã kiểm bytes gốc và source/C/S bindings của clean CLAP C3 `02b035a9cdb0ab8efd591b2548b571426b2616d2`, được tích hợp qua C2-092 tại `19b0beab246285b50f591f96351efd44bbfbaec6`. Bốn clean embedding và bốn S repeat có 512 chiều, tám CPU model calls trên Kaggle; không thêm nguồn độc lập. Anchor không bit-exact: maximum absolute drift do Kaggle báo nằm từ 9,070083e−8 đến 1,462860e−7. C1 chỉ kiểm schema/binding và giữ nguyên vector, không tính sai lệch hoặc FAD trên Mac.
+
+Đây là đầu vào để C3 kiểm whole-functional FAD và sensitivity theo kế hoạch hiện có. Đơn vị embedding không phải đơn vị biên NI của FAD; không suy FAD đạt parity/NI từ drift nhỏ, không hạ ngưỡng hoặc chạy lại model. G1 vẫn DRAFT_E0_REQUIRED/gate0. Receipt `outputs/v33/provenance/c2_clean_clap_e3_checker_merge_intake_v33.json`.

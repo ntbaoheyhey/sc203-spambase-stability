@@ -37,3 +37,15 @@ Package cần source/system/config hashes, waveform hashes (trên Kaggle), manif
 **Phiếu đồng ý dự thảo:** “Tôi được giải thích rằng nghiên cứu so sánh chất lượng các bản nhạc được xử lý bằng máy tính. Tôi từ 18 tuổi, tham gia tự nguyện và có thể dừng bất kỳ lúc nào. Thời lượng dự kiến 30–45 phút, có nghỉ; tôi giữ âm lượng thoải mái và dừng nếu khó chịu. Nghiên cứu lưu mã ngẫu nhiên, đánh giá chất lượng, thông tin thiết bị và kinh nghiệm nghe; không cần tên thật trong dữ liệu phân tích. Điểm của tôi được báo tổng hợp. Tôi được biết đầu mối liên hệ, cách yêu cầu xóa dữ liệu trước khi dữ liệu được ẩn danh tổng hợp, thời hạn lưu giữ và mức hỗ trợ chi phí trước khi đồng ý.”
 
 Nhóm điền đầu mối, thời hạn lưu, khoản hỗ trợ và yêu cầu phê duyệt của trường trước khi dùng phiếu. Đây là chỗ cần quyết định tổ chức ở P3, không tự nhận nghiên cứu đã được xét duyệt. Không gửi lời mời trong giai đoạn chuẩn bị này.
+
+## Đối chiếu cấu hình C3 ngày 20/11
+
+C1 đã kiểm hash và metadata của hai cấu hình Việt/Anh tại C3 `02b035a9cdb0ab8efd591b2548b571426b2616d2`. Gói chưa có audio/source ID thật hoặc chức năng gửi kết quả, nhưng chưa khớp thiết kế ở trên: C3 dùng 20 nguồn, đoạn 12 giây và crop ngẫu nhiên; thiếu hai trial lặp; bốn candidate X/S/BASELINE/IAD không giữ BLEND riêng nếu baseline được chọn là hệ khác. Đây là khác biệt thiết kế cần sửa trước khi gọi gói đã sẵn sàng.
+
+C1 giữ đề xuất 12 nguồn, đoạn 10 giây/crop ở tâm, hai luyện và hai trial lặp; yêu cầu C3 đồng bộ template và hướng dẫn, đồng thời có BLEND rõ ràng. Nếu hai hệ thống đã freeze tạo chính xác cùng stimulus thì chỉ giữ một, khai báo family contrast đã rút gọn trước P3. Không tính hai contrast trùng như hai bằng chứng. Mọi n và thời lượng vẫn là đề xuất cần pilot/power và duyệt tổ chức; không mở CONFIRM, tuyển hoặc nghe từ thay đổi template này. Xem [receipt review](../../outputs/v33/provenance/mushra_c1_draft_review_v33.json).
+
+## Bản sửa C3 đã kiểm metadata
+
+C1 đã kiểm lại bản C3 `c1735e80fc69d4c74308a933b4131934afdfaf6b`: dựng trong sandbox riêng cho kết quả byte-identical với cả hai cấu hình và layout receipt. Bản sửa có hai bài luyện, 12 nguồn unique và hai repeat, chia hai block bảy trial; crop 10 giây ở tâm; đủ X/S/IAD/BLEND/BASELINE. Hai repeat dùng đúng placeholder của nguồn gốc ở block còn lại, không tăng n. Reference ẩn và hai anchor do upstream đã pin bổ sung; trang cuối generic không gửi kết quả.
+
+Các khác biệt ghi ở mục trước đã được giải quyết ở mức cấu trúc draft. Chưa chọn nguồn CONFIRM hoặc audio, chưa có browser/audio QA, recruitment hay chấp thuận P3. Nhóm vẫn phải khóa power, consent, gain/anchor, endpoint riêng tư và export bằng dữ liệu giả trước main. [Receipt C1 của bản sửa](../../outputs/v33/provenance/mushra_c1_revision_review_v33.json).

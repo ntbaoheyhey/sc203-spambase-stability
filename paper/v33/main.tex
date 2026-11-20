@@ -344,10 +344,15 @@ Joint-GO sensitivity, embedding bootstrap, and vocal validity remain open.
 The baseline set contains degraded input $X$, input-codec reconstruction
 $X_v$, frozen restoration $S$, the SM5 implementation comparator,
 DSP projection M1, a post-filter, DFT0, and an applicable strong
-restoration baseline. Their implementation, development budget,
-and failure cases must be specified before gate evaluation.
-The scope of a bandwidth-extension model, for example, does not
-automatically extend to every distortion.
+restoration baseline. Scope, budget, and failures must be specified
+before gate evaluation.
+
+% POST source: C3 c1735e80fc69d4c74308a933b4131934afdfaf6b; result 4cfc9b7a.
+On four development sources (28 pairs), the frozen post-filter
+changes Mel-SSIM by $-0.02665$ (95\% CI [$-0.03322,-0.01881$])
+versus $S$. LSD and raw KL worsen; the Multi-Mel-SNR interval
+crosses zero. These pointwise exploratory intervals do not establish
+matched-quality behavior; PQ and FAD remain pending.
 
 For waveform blending,
 \begin{equation}
@@ -636,7 +641,8 @@ chosen by a fixed metadata rule before outcomes. A public
 reference, hidden reference, and 3.5/7 kHz low-pass anchors
 accompany blinded systems. Randomization, calibration,
 training, consent, and technical screening are part of the
-package.
+package. Two practice trials precede two seven-trial blocks:
+12 unique sources plus two repeats used only to describe reliability.
 
 The systems are $X$, $S$, frozen IAD, a frozen blend point, and
 the strongest eligible non-IAD baseline selected on development.

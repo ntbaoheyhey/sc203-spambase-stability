@@ -12,7 +12,7 @@ E2 hiện có kết quả thăm dò trên bốn nguồn DEV_FIT; E3, Pareto và 
 | C1b: input hữu ích với latent dự đoán | E3 IAD trên zhat của SonicMaster đóng băng | T2 IAD; F2 đường w | C2 tạo; C3 chấm | IAD và DFT0 E3 được lane báo RUNNING theo recipe 2.000/147; chưa outcome |
 | H-A: lợi ích thay đổi theo loại lỗi | 19 loại, 5 nhóm; tương tác và mức lỗi | T3; F3 nhóm lỗi | C3 chấm; C2 mô hình | Chưa có số; không dùng test60 để chọn |
 | H-B: IAD vượt blend X/S ở PQ khớp | Lưới w và alpha, điểm vận hành khóa trước gate | F2; T2 matched-PQ | C2/C4 tạo; C3 chấm; C1 thống kê | Chưa có số |
-| B1: so hệ cơ sở và baseline rẻ | X, Cv, S, SM5, M1, blend, post-filter | T2 mỗi arm; T4 chi phí | C4; C3 chấm | Blend/M1 336 outputs/28 cặp/4 nguồn; all-alpha fast summary và PQ reference đã kiểm riêng. POST28/n4 đã merge ed6e09270e; chưa baseline FREEZE hoặc matched-PQ claim |
+| B1: so hệ cơ sở và baseline rẻ | X, Cv, S, SM5, M1, blend, post-filter | T2 mỗi arm; T4 chi phí | C4; C3 chấm | Blend/M1 cohort mới 2.352 outputs/196 cặp/28 nguồn, 19-type/5-group metadata đã merge 4224267178; tách E2 n4. POST paired summary 320 bảng/604 source rows từ C3 c1735e8 đã metadata review: Mel-SSIM giảm, LSD/KL bất lợi; chưa PQ/FAD, selection hoặc FREEZE |
 | B2: so baseline mạnh với ngân sách công bằng | Baseline phục hồi mạnh C4 chọn từ DEV_FIT, ghi thất bại | T2 Strong baseline; T4 | C4; C3 chấm | C4 đề xuất theo G0 và feasibility |
 | H-C1: prompt gate có ích | IAD đầy đủ trừ prompt; cùng training budget | T3 ablation prompt | C2; C3 chấm | Chưa có số |
 | H-C2: vocal features có ích | IAD đầy đủ trừ vocal; lỗi vocal và mixture | T3 ablation vocal | C2; C3 chấm | Chưa có số; separator không là ground truth |
@@ -24,7 +24,7 @@ E2 hiện có kết quả thăm dò trên bốn nguồn DEV_FIT; E3, Pareto và 
 | C2: confirm cùng dấu với dev | CONFIRM một lần, cấu hình khóa | T5 Confirm | C3; C1 G3 | Chưa mở |
 | C3: transfer ra nhạc ngoài | EXT chỉ đánh giá; không gradient/tuning | T5 EXT | C3 | Chỉ metadata/clean staging; EXT_SCOPE giữ 12 RIR chưa đủ license/preprocessing, không claim full 19-type; model/metric sau freeze, không tuning |
 | C4: official test một lần | F8 chữ ký nhóm và config/scorer freeze | T5 Official | C3; C1 chuẩn bị F8 | Chưa được phép chạy |
-| C5: lợi ích người nghe | MUSHRA P3, người ngoài nhóm, hệ thống khóa | T5 Listening | C3 gói; người thật chạy; C1 thống kê | Chỉ kế hoạch |
+| C5: lợi ích người nghe | MUSHRA P3, người ngoài nhóm, hệ thống khóa | T5 Listening | C3 gói; người thật chạy; C1 thống kê | Draft C3 c1735e8 đã C1 rebuild byte-identical: 2 practice/12 unique/2 repeat, center10s, năm candidate; chỉ cấu trúc, P3/power/audio/consent chưa khóa |
 | R0: chi phí và tái lập | RUNS.csv, GPU-hour, parameters, RTF, session/checkpoint hashes | T4; phụ liệu | C2/C3/C4 | Mỗi run ghi một dòng; phân biệt worker time với GPU-hour reservation. C2 E2b 10/10; C2-086 đã cấp quyền một save, C3-079 private v1 RUNNING theo immutable admission; reserve4 full E2 nằm trong ledger53/100 và render_eval5/10; C4 E3 reserve8/20. Không suy refund hoặc cộng hai lần delegated reservation |
 
 Nếu có đề xuất thí nghiệm mới, lane ghi ID claim và ô tương ứng trước khi tiêu GPU. C1 không mở thêm việc bài A. G1 KILL mới tạo D2_PLAN; hiện chưa tạo vì chưa có verdict.

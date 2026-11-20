@@ -47,3 +47,9 @@ C3-077 đã merge/push a85f45b39522bed302c8c6465599e511b068c558, exact1.246paths
 ## 2026-11-20T14:05:40.713889+00:00 — Bản thảo E2 và trạng thái đã đối chiếu
 
 C1 hoàn tất QA bản thảo với Table P đủ bốn w và kết quả bất lợi; giữ T1–T5 cho các đánh giá còn thiếu. C1 đã kiểm immutable admission C3-079 và quyền C2-086; source/17 science files không đổi so draft đã review. C2-088 chứa trạng thái ngân sách lịch sử, không hủy quyền phát hành sau đó. Lịch nhắc vẫn ACTIVE15 phút đúng chat; lỗi model capacity không được mô tả là hoàn thành công việc. C2-090 mới xếp hàng review29 paths; C4-103 chỉ FINDING, cohort28 nguồn mới không gộp E2.
+
+## 2026-11-20T14:27:58.780310+00:00 — Hai delivery mới và bản sửa MUSHRA
+
+C4-104 đã merge4224267178 và C2-092 đã merge19b0beab24 sau kiểm exact path, source/result bindings, metadata controls và remote readback. C4 baseline cohort28 nguồn/196 cặp giữ riêng E2 n4. Clean CLAP có đầu vào sạch đã kiểm nhưng chưa FAD; không đổi G1 hoặc reserve. C3 POST summary và MUSHRA sửa đã được C1 kiểm trong sandbox; chưa merge khi chưa có cumulative MERGE_READY. C1-076–078 đã ACK phạm vi, giữ CPU continuation và giới hạn hiện có.
+
+Lịch nhắc đúng chatc1, ACTIVE15 phút, giữ nguyên ID. Read-thread cho thấy các invocation trước lỗi model capacity; không sửa lịch đang đúng để che lỗi execution. C1 tiếp tục tự làm A1; không tạo subagent, không dùng Antigravity, không science/audio/tensor trên Mac.

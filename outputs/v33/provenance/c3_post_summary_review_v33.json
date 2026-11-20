@@ -1,0 +1,165 @@
+{
+  "utc": "2026-11-20T14:26:23.509763+00:00",
+  "c3_pin": "c1735e80fc69d4c74308a933b4131934afdfaf6b",
+  "status": "IMMUTABLE_METADATA_REVIEW_PASS_NOT_MERGE_AUTHORITY",
+  "result_sha256": "4cfc9b7a7014a49e316036c5932bbce61de8a742f514f0a3f73d70eba110ca5d",
+  "submission_commit": "ee3b4f5d08db14d778c050b3a329639735e0ec65",
+  "tables": 320,
+  "source_rows": 604,
+  "bound_score_rows": 56,
+  "metadata_verifier": "scripts/lanes/c3/verify_paired_e2_v33.py",
+  "metadata_verifier_sha256": "73a4947379819713fa1d62bdbfb52f158ffd949ef606dbab29aa564d4f7faa45",
+  "metadata_verifier_stdout": "{\"status\": \"VERIFIED_BOUND_PAIRED_POST_SUMMARIES\", \"verified_utc\": \"2026-11-20T14:26:23.489080+00:00\", \"kernel_ref\": \"vanthinhh/sc203-c3-v33-post-summary-fast-r1\", \"version\": 1, \"submission_commit\": \"ee3b4f5d08db14d778c050b3a329639735e0ec65\", \"result_sha256\": \"4cfc9b7a7014a49e316036c5932bbce61de8a742f514f0a3f73d70eba110ca5d\", \"tables\": 320, \"source_rows\": 604, \"bound_score_rows\": 56, \"same_baseline_cohort_rows\": 336, \"arms\": [\"S\", \"POST\"], \"contrasts\": [{\"candidate\": \"S\", \"reference\": \"S\"}, {\"candidate\": \"POST\", \"reference\": \"S\"}], \"local_statistical_execution\": false, \"gate_eligible\": false, \"pareto_claim\": false}\n",
+  "verified_input_hashes": 21,
+  "verified_source_hashes": 4,
+  "selected_report_rows": [
+    {
+      "candidate": "POST",
+      "reference": "S",
+      "metric": "mel_ssim",
+      "stratum_kind": "all",
+      "stratum": "all",
+      "eligible_sources": 4,
+      "eligible_variants": 28,
+      "n_sources": 4,
+      "n_variants": 28,
+      "n_pairs": 28,
+      "source_ids": [
+        "1184762",
+        "1290444",
+        "1492585",
+        "1683638"
+      ],
+      "missing": [],
+      "mean": 0.5925371003375602,
+      "reference_mean": 0.6191897805424641,
+      "paired_delta": -0.02665268020490367,
+      "mean_ci95": [
+        0.5594413184015339,
+        0.6256328822735866
+      ],
+      "reference_mean_ci95": [
+        0.5795288590722024,
+        0.6588507020127257
+      ],
+      "paired_delta_ci95": [
+        -0.033217819739138905,
+        -0.018813473857886984
+      ],
+      "undefined_bootstrap_draws": 0,
+      "status": "EXPLORATORY_SOURCE_BOOTSTRAP"
+    },
+    {
+      "candidate": "POST",
+      "reference": "S",
+      "metric": "mmsnr",
+      "stratum_kind": "all",
+      "stratum": "all",
+      "eligible_sources": 4,
+      "eligible_variants": 28,
+      "n_sources": 4,
+      "n_variants": 28,
+      "n_pairs": 28,
+      "source_ids": [
+        "1184762",
+        "1290444",
+        "1492585",
+        "1683638"
+      ],
+      "missing": [],
+      "mean": 5.420814788235085,
+      "reference_mean": 5.627546850414504,
+      "paired_delta": -0.20673206217941803,
+      "mean_ci95": [
+        3.7924762274182973,
+        6.907517234484354
+      ],
+      "reference_mean_ci95": [
+        4.146792480633373,
+        6.899993670838221
+      ],
+      "paired_delta_ci95": [
+        -0.42098768800497066,
+        0.019382397333780735
+      ],
+      "undefined_bootstrap_draws": 0,
+      "status": "EXPLORATORY_SOURCE_BOOTSTRAP"
+    },
+    {
+      "candidate": "POST",
+      "reference": "S",
+      "metric": "lsd",
+      "stratum_kind": "all",
+      "stratum": "all",
+      "eligible_sources": 4,
+      "eligible_variants": 28,
+      "n_sources": 4,
+      "n_variants": 28,
+      "n_pairs": 28,
+      "source_ids": [
+        "1184762",
+        "1290444",
+        "1492585",
+        "1683638"
+      ],
+      "missing": [],
+      "mean": 20.164520971375115,
+      "reference_mean": 14.431955790877723,
+      "paired_delta": 5.732565180497392,
+      "mean_ci95": [
+        18.88864694726198,
+        21.672476058601315
+      ],
+      "reference_mean_ci95": [
+        12.568816763097713,
+        16.211694759859334
+      ],
+      "paired_delta_ci95": [
+        4.715449063161504,
+        7.396819609591589
+      ],
+      "undefined_bootstrap_draws": 0,
+      "status": "EXPLORATORY_SOURCE_BOOTSTRAP"
+    },
+    {
+      "candidate": "POST",
+      "reference": "S",
+      "metric": "kl",
+      "stratum_kind": "all",
+      "stratum": "all",
+      "eligible_sources": 4,
+      "eligible_variants": 28,
+      "n_sources": 4,
+      "n_variants": 28,
+      "n_pairs": 28,
+      "source_ids": [
+        "1184762",
+        "1290444",
+        "1492585",
+        "1683638"
+      ],
+      "missing": [],
+      "mean": 0.0008849151900836399,
+      "reference_mean": 0.0006274627803691796,
+      "paired_delta": 0.00025745240971446036,
+      "mean_ci95": [
+        0.0007146927065082957,
+        0.0011217228333864893
+      ],
+      "reference_mean_ci95": [
+        0.0005500340057270868,
+        0.0007082598140197141
+      ],
+      "paired_delta_ci95": [
+        0.00010223601439169472,
+        0.00041266880503722605
+      ],
+      "undefined_bootstrap_draws": 0,
+      "status": "EXPLORATORY_SOURCE_BOOTSTRAP"
+    }
+  ],
+  "local_statistical_execution": false,
+  "intervals": "Pointwise exploratory source bootstrap; n4/28",
+  "gate_eligible": false,
+  "pareto_claim": false
+}
