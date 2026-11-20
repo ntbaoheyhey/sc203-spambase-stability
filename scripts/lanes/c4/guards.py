@@ -1,0 +1,106 @@
+"""Fail-closed C4 authority, filesystem, science and source-byte guards."""
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[3]
+LANES = Path.home() / 'Documents/ChatGPT/sc203-lanes'
+LEASES = LANES / 'ACCOUNT_LEASES.json'
+JOBS = Path('outputs/lanes/c4/jobs')
+BRANCH = 'lane/c4-baselines'
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def stop_guard(root=ROOT, lanes=LANES):
+    require(not any(p.is_file() for p in [root/'STOP', lanes/'STOP_ALL', lanes/'STOP_C4']),
+            'Active C4 STOP file')
+
+
+def validate_lease(record, account=None, kernel_ref=None):
+    require(record.get('authority') == 'C1' and isinstance(record.get('version'), int)
+            and record['version'] >= 1, 'Invalid lease authority/version')
+    leases = record.get('leases', {})
+    require('C4' in leases and isinstance(leases['C4'], list), 'C4 lease not assigned')
+    all_accounts = [a for values in leases.values() for a in values]
+    require(len(all_accounts) == len(set(all_accounts)), 'Overlapping account leases')
+    if account is not None:
+        require(account in leases['C4'], 'Account is not leased to C4')
+    if kernel_ref is not None:
+        require(account is not None and kernel_ref.startswith(account+'/sc203-c4-')
+                and kernel_ref.count('/') == 1, 'Kernel is outside C4 prefix')
+        require(not any(r.get('kernel_ref') == kernel_ref for r in record.get('c1_residual', [])),
+                'C1 residual cannot be mutated by C4')
+    return record
+
+
+def c4_guard(account=None, kernel_ref=None):
+    stop_guard()
+    # Never cache this file: C1 is the sole lease authority.
+    return validate_lease(json.loads(LEASES.read_text()), account, kernel_ref)
+
+
+def check_local(root):
+    root = Path(root).resolve()
+    stop_guard(root)
+    require(shutil.disk_usage(root).free >= 50_000_000_000, 'Disk below 50 GB hard stop')
+    require(Path.cwd().resolve() == root, 'Run from the C4 worktree root')
+    branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=root, text=True).strip()
+    require(branch == BRANCH, 'Wrong branch for C4 mutation')
+
+
+def job_folder(root, folder):
+    root = Path(root).resolve()
+    absolute = (root/folder).resolve()
+    relative = absolute.relative_to(root)
+    require(relative.parent == JOBS and relative.name.startswith('c4-'), 'Outside C4 job root')
+    require(not (root/relative).is_symlink(), 'Symlinked job folder')
+    return relative
+
+
+def science_allowed(manifest):
+    authority = manifest.get('authority', {})
+    phase = authority.get('phase')
+    require(manifest.get('new_test_compute') is False, 'Official test compute is forbidden')
+    require(authority.get('official_split') == 'train', 'Only official TRAIN inputs are admitted')
+    require(phase in {'guard-test', 'bootstrap', 'parity', 'smoke', 'dev', 'confirm'}, 'Unknown C4 phase')
+    if phase in {'dev', 'confirm'}:
+        require(authority.get('cohort_locked') is True and len(authority.get('cohort_sha256', '')) == 64,
+                'C2 cohort pin missing')
+        require(authority.get('harness_merged') is True and len(authority.get('harness_commit', '')) == 40,
+                'C1-merged harness pin missing')
+    if phase == 'confirm':
+        require(authority.get('c4_freeze') and authority.get('c2_freeze')
+                and authority.get('confirm_once_receipt'), 'Both freezes and confirm-once reservation required')
+        # Confirmation admission is intentionally not implemented before freezes.
+        raise RuntimeError('Confirm admission remains locked pending reviewed one-pass ledger')
+    return True
+
+
+def pre_submit(root, folder, manifest):
+    check_local(root)
+    job_folder(root, folder)
+    c4_guard(manifest['account'], manifest['kernel_ref'])
+    science_allowed(manifest)
+    for pin in manifest.get('inputs', []):
+        path = Path(pin['ref'])
+        require(not path.is_absolute() and '..' not in path.parts, 'Nonrelative source pin')
+        require(sha(root/path) == pin['sha256'], 'Source pin changed: '+str(path))
+        committed = subprocess.check_output(['git', 'show', 'HEAD:'+path.as_posix()], cwd=root)
+        require(committed == (root/path).read_bytes(), 'Uncommitted source pin: '+str(path))
+    reading = [root/'docs/lanes/c4'/n for n in ['REQUEST_C4_v32.md', 'WAKE_READS.md',
+               'STATE_C4.md', 'BASELINE_PLAN.md', 'EVAL_CONTRACT.md']]
+    reading.append(LANES/'INBOX_C4.md')
+    manifest['c4_pre_submit_readback'] = [
+        dict(name=p.name, sha256=sha(p)) for p in reading]
+    manifest['c4_readback_utc'] = datetime.now(timezone.utc).isoformat()
