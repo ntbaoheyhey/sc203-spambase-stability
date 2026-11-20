@@ -1,6 +1,6 @@
 # E2 oracle: waveform DEV_FIT đã sẵn sàng chấm
 
-Renderer đã hoàn tất 140 waveform trên 28 cặp của bốn nguồn DEV_FIT, đủ w = 0, 0.25, 0.5, 0.75, 1. Đây là kết quả render và metadata; C3 chưa trả điểm IAD nên chưa có CI chất lượng hoặc kết luận hiệu quả.
+Renderer đã hoàn tất 140 waveform trên 28 cặp của bốn nguồn DEV_FIT, đủ w = 0, 0.25, 0.5, 0.75, 1. Đây là kết quả render và metadata; C3 đã trả điểm fast cho 168 hàng IAD/oracle/DFT0 và C2 xác minh độc lập; xem E2_FAST_v33.md. Bảng tổng hợp theo nguồn và các endpoint full còn thiếu, chưa có kết luận hiệu quả.
 
 Kernel hngnguynqucc/sc203-c2-iad-render-e2-p001-r1, private v1, actual hai Tesla T4. Submission daf8787474e2e5c669558e56eba2bad484a07b4d; source renderer fc00886143612c8bbe60612423e33ff43e4449ed. Checkpoint E2b đầy đủ 400 bước/64 TRAIN, SHA eb6b71ecd60803a4ac2e58a0300d751d5d0dd1794a8674050f23d468d02de120, đã được nạp và dùng để render thật trên Kaggle. Thời gian worker 1231.259449273 giây; charge vẫn 1 GPU-giờ theo timeout 1.800 giây × 2, không hoàn giờ suy từ worker. E2b10/10, E3 đã charge8/20, render_eval1/10; P1 ledger49/100 gồm C4 reserved30, chưa có full-scoring reservation.
 

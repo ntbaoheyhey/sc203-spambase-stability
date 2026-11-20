@@ -131,3 +131,7 @@ Heartbeat cùng ID vẫn ACTIVE15min đúng CODEX_THREAD_ID qua app/TOML/SQLite 
 ## 2026-11-20T13:11:14.812245+00:00 — Tiếp tục và review chấm đầy đủ
 
 Đọc lại REQUEST_C2_v33; STOP absent/đĩa267GiB/leasev3. Paired168 đã push/giao C2-079 tại2502e7c1e6; sửa memory cũ. C3 fast140 RUNNING, E3 fresh API RUNNING; không repeated save. Reminder view/TOML ACTIVE15min khớp current chat, chưa delivery mới. C2-082 yêu cầu sửa truncated-result JSON và ghi actual GPU allocation; ba process tests PASS, fault injection metadata-only tái hiện JSONDecodeError khiến parent bỏ vocal. Chưa reservation/authorization; scorer math nguyên.
+
+## 2026-11-20T13:21:04.992882+00:00 — Điểm fast E2 có đủ sáu arm
+
+C2 đã xác minh độc lập trên Kaggle và immutable C3 f966382c65: 140 hàng IAD/oracle, 28 hàng DFT0, cùng 28 cặp/bốn nguồn. Chẩn đoán waveform 140 hàng và chín controls cũng khớp source/result/PCM bindings. Giữ nguyên raw results trong scores/, không tính thống kê trên Mac. C3 tiếp tục paired source summaries; chưa chọn w hoặc nhận Pareto. Sáu tests của wrapper đã sửa đều PASS trong C2 .qa; cần union audit và final diff trước reservation cụ thể. Hai audit tài nguyên chỉ đọc xác nhận doanemily/vientaifjs có phiên trống và hơn4quota-h, dự phòng nếu E3 cần exact resume; không chuyển phiên đang chạy hoặc tiêu GPU mới.
