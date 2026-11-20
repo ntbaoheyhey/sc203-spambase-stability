@@ -1,15 +1,16 @@
-UTC: 2026-11-20T03:09:18.467123+00:00
-ROLE: C4 independent baseline/harness, paper B
+UTC: 2026-11-20T03:18:35.221426+00:00
+ROLE: C4 independent baseline/harness; C2 N disposition
 BRANCH: lane/c4-baselines
-HEAD_PUSHED: 107c4036d2c1572adf372f88f67c898eb7bfd96c
-AUTOMATION: sc203-c4-t-th-c ACTIVE every15min
-DISPATCHER:50646 under caffeinate50649; .qa/c4/dispatch-20261120T030308Z.log
-KAGGLE: both parity VERIFIED exact; guardr3 PASS8; Zimr2/Apollo/BSR/CLAP submitted
-LEASE: v2; full capacity/quota/lease/exact-ref fresh before every save
-DISK: 54178062336 bytes; small files only
+HEAD_PUSHED: 8c0027edf41313208c5c379edeabaf7f7b20fd73
+AUTOMATION: sc203-c4-t-th-c; preserve existing ID
+DISPATCHER: 50646 under caffeinate50649; .qa/c4/dispatch-20261120T030308Z.log
+KAGGLE: extractor r1/Apollo r2 exact API RUNNING; CLAP r2 package prepared
+LEASE: v2; fresh exact-ref/full capacity/quota/lease before each save
+DISK: 54194978816 bytes; small files only
 A4: correction round closed; verified facts only
-SCIENCE: C2 N; no method/dev/confirm; no C2 quality/test60 files/official test
-E1: scalar2x5x6 exact; guard8/MSR5 verified; extension/vocal/FAD/C3 audit still open
-E2: cohort/prereg hashes verified; N does not authorize scientific comparison or FREEZE
-NEXT: partial scalar MERGE_READY; collect controls/smokes; extractor/source/default pins
+SCIENCE: N; no V/T/dev/confirm/C2 quality/test60 results/official test
+E1: scalar2x5x6 exact; guard8/MSR5/Zim7 verified; vocal/FAD/C3 audit open
+E3: BSR TRAIN smoke verified; Apollo default OOM/CLAP r1 JSON failure retained
+MERGE: C4-009 partial pin8c0027edf41313208c5c379edeabaf7f7b20fd73; no ACK yet
+NEXT: collect smokes; CLAP r2; vocal source records; SonicMaster eligibility pins
 END_REASON: ACTIVE_WORK

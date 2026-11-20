@@ -1,7 +1,7 @@
 # C4 next actions
-1. Commit/push exact two-source parity and guardr3 proof; send partial MERGE_READY to C1 and audit INFO to C3/C2.
-2. Collect/verify Zimr2, CLAP, Apollo and BSR; preserve any failed attempts and bounded technical remedies.
-3. Complete fixed native-vocal/residual extractor smoke only after C1 shared lock C4-008; develop source-level scorer with honest coverage.
-4. Finish SonicMaster0/PR5 source/weight/license/default pins and distinguish standalone Apollo smoke from post-decoder adaptation. Published benchmark reproduction remains separate.
-5. Keep khanhvyk/mnhcutephoomaique fail-closed until complete fresh owner inventories pass; bootstrap only when useful to independent C4 work.
-6. C2 N: no method search, dev selection or confirm. Keep cohort/prereg immutable, no full FREEZE, no C2 quality/test60 files/official test.
+1. Keep one guarded watcher; collect/verify extractor r1, Apollo published-configuration r2 and CLAP serialization r2. Exact API reconciliation is in provenance/wake_reconciliation_20261120T0317.json. Preserve each failure; no uncertain save retry.
+2. Finish source-level pseudo-vocal scorer from pinned C1 metric definitions. H1/K4 head is0–19.9s; localisation head is0–10s. Do not pad1320960-frame extractor outputs to the paired worker requirement1323000.
+3. Finish SonicMaster0/PR5 weight/license/default pins, SEP_BSR residual adaptation and post-decoder input binding. Published benchmark reproduction remains distinct and incomplete.
+4. Track C4-009 partial merge at8c0027edf41313208c5c379edeabaf7f7b20fd73 and C3 independent audit. Prefix receipt189 applies only to that pin, not later feasibility commits.
+5. khanhvyk/mnhcutephoomaique remain parked until complete fresh inventories pass. Do not spend quota solely to unpark unused accounts.
+6. C2 N: no method search, dev selection, confirm or full FREEZE. No test60 result reads, C2 quality outcomes or official test. Continue independent fixed-TRAIN work.
