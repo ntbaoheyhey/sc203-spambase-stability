@@ -1,0 +1,7 @@
+# C4 decisions
+- D001: Apply C4 scope only; no Method B design, test60 scores, or official test.
+- D002: Safe sparse setup uses explicit no-checkout CLI because app create_worktree schema lacks sparse/no-checkout controls. Attach resulting existing checkout. Preserve before/after inventory.
+- D003: Existing lease without C4 is not authority; request C1 and continue E1/E2.
+- D004: Raw request saved byte-identically. Current C1 integrity hook explicitly permits the literal instructional host-path placeholder.
+- D005: Local tests limited to AST/metadata; numerical metrics and executable guard suite packaged for Kaggle CPU.
+- D006: A4 exists, so publish focused requests and keep researching independently. No claim accepted from a nonexistent delivery.
