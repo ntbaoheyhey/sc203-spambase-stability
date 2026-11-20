@@ -1,0 +1,61 @@
+{
+  "utc": "2026-11-20T15:04:38.828105+00:00",
+  "status": "PREPARED_E3_RENDER",
+  "training_evidence_pin": "cbfc8625cf29ee769a62068306e180639d9700d1",
+  "script_sha256": "7dde19a33acee28c9bb409a08f510fcaf0a384f92b856892003f14bdbab30b11",
+  "kernel_ref": "hngnguynqucc/sc203-c2-iad-render-e3-p001-r1",
+  "checkpoint_sha256": "6794d3ffc3a7765340c016d1f430ad41f3dbba1ca36f8f125d6003c90b439563",
+  "n_pairs": 28,
+  "n_sources": 4,
+  "n_strengths": 5,
+  "n_waveforms": 140,
+  "server_timeout_seconds": 1800,
+  "budget_if_submitted": {
+    "limit_gpu_hours": 100,
+    "external_reserved_gpu_hours": 30.0,
+    "delegated_reserved_gpu_hours": 4,
+    "previous_c2_reserved_gpu_hours": 23.0,
+    "candidate_gpu_hours": 1.0,
+    "total_reserved_gpu_hours": 54.0,
+    "bucket": "render_eval",
+    "bucket_total_gpu_hours": 6.0,
+    "previous_runs": [
+      {
+        "id": "C2-v33-E2-full-vocal-r1",
+        "owner": "C3",
+        "stage": "E2",
+        "bucket": "render_eval",
+        "gpu_hours": 4
+      },
+      {
+        "id": "c2-iad-e2b-r1",
+        "bucket": "E2b",
+        "gpu_hours": 2.0
+      },
+      {
+        "id": "c2-iad-e3-r1",
+        "bucket": "E3_round1",
+        "gpu_hours": 8.0
+      },
+      {
+        "id": "c2-iad-render-e2-p001-r1",
+        "bucket": "render_eval",
+        "gpu_hours": 1.0
+      },
+      {
+        "id": "c2-iad-smoke-r1",
+        "bucket": "E2b",
+        "gpu_hours": 4.0
+      },
+      {
+        "id": "c2-iad-smoke-r2",
+        "bucket": "E2b",
+        "gpu_hours": 4.0
+      }
+    ],
+    "accounting": "Full requested dual-T4 allocation, including failures; no inferred refunds"
+  },
+  "submission_performed": false,
+  "numerical_sources_changed": false,
+  "physical_render_gpu_observed": false
+}
