@@ -1,11 +1,11 @@
 E3 w=1 so với S trên DEV_FIT32 tăng Mel-SSIM +0,14525 [0,12772 đến 0,16138] và Multi-Mel-SNR +0,634 dB [0,302 đến 0,978], giảm PQ −0,16773 [−0,26043 đến −0,06742].
-UTC 2026-11-20T23:24:36Z
+UTC 2026-11-20T23:45:26Z
 Đã thu e3-pq-fast32-r2 đủ 2.240/2.240 thành phần và e3-scalar32-r1 đủ 15 bảng. Đường E3 đủ 32 nguồn/224 cặp cho cả năm w, FOCUS đã khóa ở 0096927e26 có 28 nguồn/140 cặp.
 So tại PQ khớp với blend mới có bốn nguồn/28 cặp. Ở w=1 có 10.000/10.000 draw có giao, hiệu +0,08678 Mel [0,02799 đến 0,13583] và +0,977 dB [0,282 đến 1,886]. FOCUS của bốn nguồn có 18 cặp.
 C1-105, w=1 có ít nhất 9.992/10.000 draw với giao PQ trên 32 nguồn và 9.915/10.000 trên FOCUS từ hai đầu S/X. Có 80 ô hiệp phương sai E3−S trên FOCUS. Bảng e3_pq_support.csv ghi đủ năm w, không ngoại suy.
 FOCUS w=1 so S có PQ −0,14025 [−0,25013 đến −0,02722] và KL thô +0,000825 [0,000610 đến 0,001058]. Bảng sai số từng loại và số nguồn nằm cùng gói scalar.
 C1-106 đã kiểm lại 26/26 hàng IAD-S từ hai output scalar gốc, sai khác lớn nhất 5,50 × 10⁻¹⁵. Ở w=0,25 FOCUS có 7.586/10.000 draw có giao. Bảng iad_s_k4.csv giữ mọi khoảng có điều kiện.
-Hai batch blend và hai batch ViSQOL gốc vẫn chạy, thu theo thành phần trước mọi retry. M1 có fidelity trên 32 nguồn, PQ nội điểm blend và M1 đã giao mới có bốn nguồn.
+Hai batch blend và E3 ViSQOL gốc đang chạy. Reference32-complements-r1 đã kết thúc, giữ 563/812 ViSQOL (162 C, 134 X, 134 S, 133 Cv), 0 lỗi. Kaggle đã nhận reference-visqol-resume-r1 v1, tiếp 249 hàng còn thiếu và giữ nguyên CLAP đã chấm.
 C2-108 đã có đủ IAD-S PQ/fast trên 32 nguồn. Cùng w=1, E3 đúng X trừ IAD-S cho Mel +0,13725 [0,12024 đến 0,15271] và Multi-Mel-SNR +0,6364 dB [0,3842 đến 0,9027]. Tại cùng PQ, w=0,75 và 1 ngoài miền IAD-S trên cả hai panel. Shuffle và IAD-S CLAP/ViSQOL còn chạy.
 C1-099, C1-100 đã hoàn tất K4 donor (15/15) và K4 FAD (15/15 so S, 12 hiệu so off). Trên FOCUS 28 nguồn, FAD w=1 trừ off +0,05421 [0,00785 đến 0,09867]. C1/C2 đã nhận C3-v34-033.
 FAD thăm dò E3 trừ S trên FOCUS ở w=0,25 là −0,0560 [−0,1037 đến −0,0155], ở w=1 là +0,0023 [−0,0300 đến +0,0359]. C1 đã tích hợp d7ab51bdc9.

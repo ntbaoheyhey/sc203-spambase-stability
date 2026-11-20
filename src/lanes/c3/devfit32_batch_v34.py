@@ -15,6 +15,10 @@ def load_quality_model(component, pins):
     return factory(resolve_weights(pin))
 
 
+def visqol_pair(row, arm):
+    return row['clean']['sha256'], row['arms'][arm]['sha256']
+
+
 def waveform_reader(input_root, rate, frames):
     """Read raw stereo audio on the scoring support, resolving each declared file by digest."""
     import numpy as np
@@ -78,6 +82,9 @@ def main(spec, out):
     planned={(k,a,c) for k,item in rows.items() for a,pin in item['arms'].items() for c in pin['components']}
     expected={slot for slot in planned if slot[2] in active}
     finished=set()
+    visqol_cache={}
+    inconsistent_pairs=set()
+    reused_visqol=0
     if spec.get('resume'):
         slug=spec['resume'].split('/')[1]
         hits=[p for p in input_root.rglob('batch_v34/scores.jsonl') if slug in p.parts]
@@ -94,6 +101,15 @@ def main(spec, out):
                     raise ValueError('Repeated component in the original checkpoint')
                 fp.write(line)
                 finished.add(slot)
+                if slot[2]=='visqol':
+                    value=r['values']['visqol']
+                    if value is not None and np.isfinite(value):
+                        pair=visqol_pair(rows[slot[0]],slot[1])
+                        if visqol_cache.setdefault(pair,r['values'])!=r['values']:
+                            inconsistent_pairs.add(pair)
+    for pair in inconsistent_pairs:
+        del visqol_cache[pair]
+    inherited=len(finished)
     failures=[]
     def save_progress():
         result=dict(status='COMPLETE' if finished==expected else 'PARTIAL',requested=len(expected),
@@ -105,6 +121,10 @@ def main(spec, out):
             result['pcm_aliases'] = spec['pcm_aliases']
         if spec.get('run_components'):
             result['run_components'] = spec['run_components']
+        if spec.get('resume'):
+            result['inherited_components']=inherited
+        if reused_visqol:
+            result['new_rows_reusing_identical_visqol_pair']=reused_visqol
         tmp=out/'result.tmp'
         tmp.write_text(json.dumps(result,allow_nan=False))
         tmp.replace(out/'result.json')
@@ -134,12 +154,13 @@ def main(spec, out):
                 if fast_scorer is None:
                     fast_scorer = Scorer(pins,profile='fast')
                 model = Extras(fast_scorer.engine,pins)
-            cache={}
+            cache=visqol_cache if component=='visqol' else {}
             for key,arm in work:
                 if time.monotonic()-started>=spec.get('worker_seconds',float('inf')):break
-                item=rows[key];pin=item['arms'][arm]; ident=(pin['sha256'],component)
+                item=rows[key];pin=item['arms'][arm]
+                ident=visqol_pair(item,arm) if component=='visqol' else (pin['sha256'],component)
                 try:
-                    if component in ('fast','visqol') or ident not in cache or arm=='C3_REPEAT_S':
+                    if component=='fast' or ident not in cache or arm=='C3_REPEAT_S':
                         wave=read(pin)
                         if component=='fast':
                             meta=dict(members[key],row_id=key,split='DEV_FIT',inner_split='train')
@@ -158,9 +179,14 @@ def main(spec, out):
                             else:
                                 sf.write(clean_target,read(item['clean']),RATE,subtype='FLOAT')
                                 vals={'visqol':model.visqol(target,clean_target)['value']}
-                        if component in ('pq','clap'):
+                                if vals['visqol'] is None or not np.isfinite(vals['visqol']):
+                                    raise ValueError('ViSQOL did not return a finite score')
+                        if component in ('pq','clap') or (component=='visqol' and ident not in inconsistent_pairs):
                             cache[ident]=vals
-                    else: vals=cache[ident]
+                    else:
+                        vals=cache[ident]
+                        if component=='visqol':
+                            reused_visqol+=1
                     assert all(v is None or np.isfinite(v).all() for v in vals.values())
                     record=dict(row_id=key,source_id=members[key]['source_id'],arm=arm,component=component,
                                 plan_id=spec['plan_id'],values=vals)
