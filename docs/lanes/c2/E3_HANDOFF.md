@@ -57,3 +57,5 @@ Renderer E3 phải nạp z_hat NCT gốc, đối chiếu C/X waveform pins, gi�
 chunk và giữ support hiện hành. Sau khi xác minh 140 waveform, dùng
 `prepare_c3_request.py` để thêm field API harness đã pin; giữ request render
 gốc và provenance. Giao C3 điểm fast/full và phối hợp DFT0 C4 trên cùng cohort.
+
+Kiểm đối xứng sau khi cả hai arm hoàn tất: `verify_paired_e3.py` nhận hai commit và danh sách `--c2-job`/`--c4-job` theo thứ tự session. Nó kiểm chuỗi checkpoint riêng, đủ 2.000 bước, 8.000 tọa độ native gồm chunk_index, tám probe cố định, code/data/recipe và capacity. Bốn test metadata đã PASS; chưa có kết quả chạy checker trên E3 thật. Mã trainer/renderer không đổi.
