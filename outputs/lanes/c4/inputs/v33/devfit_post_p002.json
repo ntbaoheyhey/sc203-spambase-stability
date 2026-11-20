@@ -1,0 +1,391 @@
+{
+  "schema": "sc203-c4-fit-input-v1",
+  "study": "v33",
+  "data_owner": "C3",
+  "split": "DEV_FIT",
+  "official_split": "train",
+  "c3_contract_sha256": "dea74aace2f8d6df6441180431afc9988cc76ed97dd03cc09e110cf9408bfd81",
+  "cohort_sha256": "0ecb7c724e050f32d61b739dbef2d1fcf7f843b743cb2d2691a9751f536411fd",
+  "c3_commit": "67fdfef62d7f4e5a3962e794bcfedcdb2e0527d7",
+  "harness_commit": "aa1b21ce3106d75e6d771af9cf671dc9d2008ecc",
+  "sm5_commit": "cdf43061f2474e54ec91bd0b4903eb3e5d15a229",
+  "sm5_precision": {
+    "dtype": "float32",
+    "autocast": false,
+    "matmul_allow_tf32": true,
+    "cudnn_allow_tf32": true,
+    "c1_ack_message": "C1 ACK C4-025 2026-11-20T08:36:25Z",
+    "c3_ack_message": "C3-027/032"
+  },
+  "waveform": {
+    "sample_rate": 44100,
+    "channels": 2,
+    "frames": 1320960,
+    "input_frames": 1323000,
+    "export": "FLOAT",
+    "confirmed_by": "C3"
+  },
+  "rows": [
+    {
+      "pair_id": "1290444_deg1",
+      "source_id": "1290444",
+      "degradations": [
+        "mud"
+      ],
+      "prompt": "Improve definition by reducing mud.",
+      "seed": 0,
+      "vocal_panel": false,
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1290444_deg1/X.flac",
+          "sha256": "b57a32fe658b65fc648e2f43caaea736ad39b8cff2d961603013fb6fed3773a1",
+          "pcm_float32_sha256": "dfa22517116418a7d8b0776e55436659547a83296415330738c6b3f9b7aaf532",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1290444_deg1/S.wav",
+          "sha256": "d57ff6a12fc533544a5971cf0aea3cb0da2b7eb41586befc1303b7660aeed7a6",
+          "pcm_float32_sha256": "f286d25a55a43a6bb7f83f5d0393a6fe808fe4a21894e8e65ac280f4a20c81b3",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "V": {
+          "path": "c3-v33-latents/items/1290444_deg1/Cv_FLOAT.wav",
+          "sha256": "3f7666bde69924ea980537b615dae4b6448f5dae54877e8b8c228589289102a4",
+          "pcm_float32_sha256": "8ddcd684c012b4c619636f69d052c976732c1607bb523a91d9a4282d1f888d1c",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "FLOAT",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      }
+    },
+    {
+      "pair_id": "1290444_deg2",
+      "source_id": "1290444",
+      "degradations": [
+        "xband"
+      ],
+      "prompt": "Can you please correct the equalization?",
+      "seed": 0,
+      "vocal_panel": false,
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1290444_deg2/X.flac",
+          "sha256": "69eb773f4b4ddbd73790927327634f7cd5032bb3f23ee288cd424e6f4e007923",
+          "pcm_float32_sha256": "2b2d815409423792fef491d5d8184f2d542c5ef92335ed9966add79e4c2ed8d7",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1290444_deg2/S.wav",
+          "sha256": "5ee671320171601033cc6f945823fbfce781bf1bb3f190f4a01972dde745be8b",
+          "pcm_float32_sha256": "7d948ac8199402f922da8f393950aae2b83a0702532680ced1c9d4dff805b2e7",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "V": {
+          "path": "c3-v33-latents/items/1290444_deg2/Cv_FLOAT.wav",
+          "sha256": "b31d8e3abdf7d21afdfc52ad39fea08efd5dfac501d5dca231efd22973c0cbf7",
+          "pcm_float32_sha256": "e864dc49f840c7d7a10fdd311797459112cc9392b09d9ab3d1fdac7e80d44c9f",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "FLOAT",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      }
+    },
+    {
+      "pair_id": "1290444_deg3",
+      "source_id": "1290444",
+      "degradations": [
+        "mix"
+      ],
+      "prompt": "Please, reduce the strong echo in this song.",
+      "seed": 0,
+      "vocal_panel": false,
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1290444_deg3/X.flac",
+          "sha256": "46ace9d35600241786149c0bb4fb3cb3699b05bda55a872b91846c9e787e306d",
+          "pcm_float32_sha256": "827c66c51ffcb5b470d20713e7013f097163fdd26e837a725cada15aaeb59ff6",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1290444_deg3/S.wav",
+          "sha256": "0e6140d13b7eead4e73425ffaaf3045723a57821b306ddcdc1d08a1caec65815",
+          "pcm_float32_sha256": "6082808ab8771c6a97653be524c941f9f2d2ab6483ef3066df1ba4025407643e",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "V": {
+          "path": "c3-v33-latents/items/1290444_deg3/Cv_FLOAT.wav",
+          "sha256": "eac6d49eb0cec881121091cfb57909ef552e39d24c2f719e17b7d82764ab974a",
+          "pcm_float32_sha256": "f5d398ef295d949eae0f08458bd593ab9f7bd59ffb801661e55357f6a12e060f",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "FLOAT",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      }
+    },
+    {
+      "pair_id": "1290444_deg4",
+      "source_id": "1290444",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "This audio is clipping, can you please remove it?",
+      "seed": 0,
+      "vocal_panel": false,
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1290444_deg4/X.flac",
+          "sha256": "0092ef8c8c734c6876facb2c1083cd38b364c438759218621794bef3b980d4c7",
+          "pcm_float32_sha256": "23f94d89564c3f103072bc36aad03ddf04255bdcc1213667534e956bd0719a43",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1290444_deg4/S.wav",
+          "sha256": "92b357c07af09cfb1700407735c3c4c60f6dae3b69b308e35c8ae8f056b676c3",
+          "pcm_float32_sha256": "778de48d2d5498c42e8fd535426f0628127d741ed182701f69a33e684f82c73e",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "V": {
+          "path": "c3-v33-latents/items/1290444_deg4/Cv_FLOAT.wav",
+          "sha256": "e266f30cf113c9cd8f8665e60f702de1aabd766285e7ec7bc0990aedb0194f91",
+          "pcm_float32_sha256": "eee80a0b3dd6ad5157033e6da5f659b3096ceb9e5a0ee34ea2d68ef3c5679f67",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "FLOAT",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      }
+    },
+    {
+      "pair_id": "1290444_deg5",
+      "source_id": "1290444",
+      "degradations": [
+        "mud",
+        "small"
+      ],
+      "prompt": "Tighten the spatial feel of the audio. Reduce the level of muddiness in this audio by lowering the low-mid frequencies.",
+      "seed": 0,
+      "vocal_panel": false,
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1290444_deg5/X.flac",
+          "sha256": "9bbd4d7896e9e07c6b4a340612955cddcab2bfb1abc8f57ec958fe79e2ea0048",
+          "pcm_float32_sha256": "b6c79e251528a2d125d490e9ea9cd47542c195557ba7874f4d61c45fa7305c72",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1290444_deg5/S.wav",
+          "sha256": "f0c44f320fa3d0a9bb678d074375688903448bb6bf1d4a2c4fa43544328ecafb",
+          "pcm_float32_sha256": "dce82a08506ce1505fd1759e796d79ddbb3cfb3c7aeac35c47b4281c465299b4",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "V": {
+          "path": "c3-v33-latents/items/1290444_deg5/Cv_FLOAT.wav",
+          "sha256": "4c372e23a0abdb273440a34a89437c5bc84620b852da1b80735085c6ded605ab",
+          "pcm_float32_sha256": "06dcf49b77af0225b0822a15fb4f726d398203b5982cc517f3f0e0e6496f841b",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "FLOAT",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      }
+    },
+    {
+      "pair_id": "1290444_deg6",
+      "source_id": "1290444",
+      "degradations": [
+        "stereo",
+        "mix"
+      ],
+      "prompt": "This song has too much of reverb present, can you please reduce it? Make it sound spacious!",
+      "seed": 0,
+      "vocal_panel": false,
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1290444_deg6/X.flac",
+          "sha256": "245a8723c3ccc7de443b78c66a9b143a5c1291794c415f3bb1d59fdbfa42cef0",
+          "pcm_float32_sha256": "30cd9b8eaa2dcee58a31d96016e3a2c880b1f8c6d557bf08b0942fe15cb6bbb5",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1290444_deg6/S.wav",
+          "sha256": "0aa3bbedb74f5e1b721858a25af6ea5fbd6a255fa56a25f37c81fe381df8dc05",
+          "pcm_float32_sha256": "ce79aa77dd8ab109c411847ac9f21d2c7863a0185bc3e414085b5baf6771c974",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "V": {
+          "path": "c3-v33-latents/items/1290444_deg6/Cv_FLOAT.wav",
+          "sha256": "c593e8f1a4e20f1413452637ff0afc33d3198603a78e4ce96d6664cbdd07cc46",
+          "pcm_float32_sha256": "255c2494e02d195cad0e5dfa14ad1053910f1f5cf765d30fa1f25d84697fdf55",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "FLOAT",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      }
+    },
+    {
+      "pair_id": "1290444_deg7",
+      "source_id": "1290444",
+      "degradations": [
+        "stereo",
+        "xband",
+        "volume"
+      ],
+      "prompt": "Increase the amplitude. Make it sound spacious! Make the EQ curve smoother and more natural.",
+      "seed": 0,
+      "vocal_panel": false,
+      "inputs": {
+        "X": {
+          "path": "c3-v33-latents/items/1290444_deg7/X.flac",
+          "sha256": "fbb16f50dd2e0e859e41ba50690747b01f401b35e6d4e8b75c62e29c8496ae82",
+          "pcm_float32_sha256": "91702f6489c1011e01130fe9d244aa7ec9f9b38b1a7f4e18087b7aceb5aeddb2",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1290444_deg7/S.wav",
+          "sha256": "7e4d3f5b02a3ac29e77b286e0b79c04961bef2408262abe2c727a38f880eba64",
+          "pcm_float32_sha256": "e33e5e25701e1801f2e5d1ba0ae5e85edfeff10a119dea6f0b964a2bd857f0c7",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "V": {
+          "path": "c3-v33-latents/items/1290444_deg7/Cv_FLOAT.wav",
+          "sha256": "0a79ee96f00a24348e92e38c853febd182d2e7864e85fd854af9696f5d84a5f1",
+          "pcm_float32_sha256": "d1ee209c76e4f58088678545002a2b0da407dd06dcf22b12db08098f485cac79",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "FLOAT",
+          "sample_rate": 44100,
+          "channels": 2
+        }
+      }
+    }
+  ]
+}

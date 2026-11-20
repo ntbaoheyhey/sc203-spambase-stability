@@ -61,7 +61,7 @@ def main():
                           c3_cohort_binding=cohort_binding), inputs,
                      phase='v33-dev-fit', result_root=result_root, entrypoint=entrypoint,
                      kernels=list(dict.fromkeys(kernels)), datasets=list(dict.fromkeys(datasets)),
-                     gpu=args.arm != 'BLEND_M1', internet=False,
+                     gpu=args.arm != 'BLEND_M1', internet=delivery.get('enable_internet', False),
                      authority=dict(phase='v33-dev-fit', study='v33', split='DEV_FIT', official_split='train',
                                     arm=args.arm, input_manifest_sha256=canonical_hash(manifest)))
     path = folder/'manifest.json'; record = json.loads(path.read_text())
