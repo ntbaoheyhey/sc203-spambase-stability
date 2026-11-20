@@ -157,3 +157,7 @@ Prompt bytes and current-chat heartbeat reverified. Historical handoff boundary 
 ## 2026-11-20T15:01:45.673821+00:00: continuation and tracking-ref repair
 
 Current attachment remains byte-identical to REQUEST_C3_v33. Existing heartbeat is ACTIVE every 15 minutes in this chat; new automatic delivery is not observed. EXT-r3 inherited admission completed private v1. Explicit lane/C1 fetch repaired the stale tracking-ref ancestry guard without changing any safety check. TRAIN retry remains an exact-ref guarded first save after the earlier local pre-save failure. p007 independently verified all 336 score rows and bindings. RUNS entry was appended with the existing CSV line endings; all seven metadata columns were checked.
+
+## Tiếp quản C3-v34, 2026-11-20T16:55:30.317234+00:00
+
+Tách coverage 32 nguồn của fast khỏi coverage thực đo của PQ. C là clean, Cv_FLOAT là codec của X, còn Cv sạch dùng cho khoanh vùng là codec của C. Định nghĩa endpoint trước khi mở điểm vocal IAD của job E2 đã chạy. Dùng lại ID automation cũ, chuyển từ chat v33 PAUSED sang chat v34.

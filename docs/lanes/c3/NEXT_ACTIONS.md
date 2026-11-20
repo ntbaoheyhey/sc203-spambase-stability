@@ -1,11 +1,9 @@
-# C3-v33 next actions
+# Công việc C3-v34
 
-1. Inherited admission75763 is COMPLETE: p007/p008 and EXT-r3 accepted private v1. EXT-r3 is now RUNNING. Session66928 owns FAD admission; session25750/PID30397 follows verified FAD acceptance with the D3 CPU audit. Never repeat uncertain saves.
-2. Explicit lane and C1 tracking refs are fetched. The stale ancestry guard passed without modification. Session2656 owns the first TRAIN next200 CPU save after the earlier local pre-save failure. Reconcile before any further action on that ref.
-3. p002–007 fast scores are independently VERIFIED: 2016 rows / 168 pairs / 24 new sources. Collect and verify p008, commit all seven results, then prepare, commit and admit cohort28 summary. Existing adapter/verifier/renderer has eight metadata controls; the statistical block is unchanged. Keep cohort28 separate from original E2 n4.
-4. Collect, verify and render FAD functional results. Primary retains all seven variants and repeated source draws; two sensitivities remain separately labelled. No new model/audio/GPU use.
-5. D3 bounded plan: 42 main + 42 vocal rows, n2, proposed 2700/600/3300/3600 seconds and 2 GPU-hours. Dedicated reservation is absent. Collect the CPU union mount audit before final package/review; do not borrow C2-086 or submit historical full-r2 packages.
-6. Collect E2 full-vocal and BLEND full-s1 without retries or extra charges. Use the full-vocal complete/partial verifier with eight metadata controls and existing 84+84 reference-row regressions.
-7. TRAIN-r3 retains 148 records + 52 staged inputs; E3 is frozen at147. Next stage is canonical offset200/count200 on cementtttt. Last quota0.9557 hours is insufficient for latent5400s; refresh actual quota before any GPU admission.
-8. C3-083 fixed targete807c64bdd/215paths is merged. Prepare the next cumulative scope against fresh C1 tracking base, excluding merged scopes. C3-086 is next unused inbox ID.
-9. Maintain sole collect-only collector65266/caffeinate65267 and the same current-chat15-minute heartbeat. Keep12 unlicensed/underspecified RIR unused and58 EXT records preserved. P3 consent/audio/listening/browser checks remain open. Preserve historical dirty evidence and exclude operation locks; push each result promptly.
+- DONE. C1 đã xác nhận split theo nguồn và chốt G0 DIFFERENTIATE. Có E0 bốn nguồn, fast E2 IAD/DFT0 bốn nguồn, E3 IAD 2.000 bước trên 147 nguồn TRAIN và POST fast bốn nguồn. Đã thu bảy shard BLEND/M1 của 28 nguồn mới. Bản nháp MUSHRA đã có.
+- DONE. Đã đối soát năm account lease v4, không có ref active hoặc COMPLETE chưa thu. E2 full-vocal đã thu, FAD lỗi serialize JSON, EXT 58/100, D3 MOUNT_FAILURE, staging TRAIN 0/200. BLEND s1 thiếu file điểm trong thư mục thu.
+- IN PROGRESS. Ưu tiên bảng baseline 19 loại và 5 nhóm trên danh sách 4 + 28 nguồn. Ghi mẫu số riêng từng metric, các khoảng trống và độ chênh với C. Gửi FINDING cho C1.
+- IN PROGRESS. C2 đã giao training E3 IAD, trạng thái render E3 IAD và training E3 DFT0 lấy từ lane sở hữu. D3 đã có fast hai nguồn, cặp vocal/PQ còn mở. EXT chỉ dành đánh giá, kiểm license từng nguồn.
+- NOT STARTED. Bảng Pareto có PQ cho các arm trên cùng DEV_FIT32, runner chấm nhiều arm, điểm vocal ba separator và E0 khớp PQ trên FOCUS. Định nghĩa endpoint đã ghi trong VOCAL_ENDPOINT_v34.md trước khi xem số vocal IAD. Bảng theo loại của IAD chỉ giao sau FOCUS LOCKED.
+- NOT STARTED. Latent DEV_GATE theo split đã khóa, ưu tiên FOCUS khi có. G1_RULE đang ở DRAFT_E0_REQUIRED, số lần mở cổng là 0. Cần FOCUS và FREEZE của C2/C4 cho bước chấm cổng tương ứng.
+- NOT STARTED. Các đối chứng IAD không dùng thông tin X trên cùng 32 nguồn phụ thuộc waveform C2 giao. CONFIRM và MUSHRA thực địa để sau.
