@@ -15,11 +15,22 @@ def correct_input_arm(arm):
     return None
 
 
-def practical_references(arm):
-    references = ['S', 'X', 'Cv_FLOAT', 'M1', 'DFT0_SONIC']
+def attribution_reference(arm, declared):
     correct = correct_input_arm(arm)
     if correct:
-        references.append(correct)
+        return correct
+    if arm.startswith('IAD_SONIC_w'):
+        control = arm.replace('IAD_SONIC_w','IAD_S_SONIC_w',1)
+        if declared is None or control in declared:
+            return control
+    return None
+
+
+def practical_references(arm, declared=None):
+    references = ['S', 'X', 'Cv_FLOAT', 'M1', 'DFT0_SONIC']
+    counterpart = attribution_reference(arm,declared)
+    if counterpart:
+        references.append(counterpart)
     family, marker, strength = arm.rpartition('_w')
     if marker and strength.isdigit() and strength != '0000':
         references.append(family+'_w0000')
@@ -49,7 +60,7 @@ def summarize(spec, out):
                 return dict(scope=scope, label=label, arm=arm, coverage=coverage_status, n_sources=len(sources), target_sources=len(count_by_source),
                             n_pairs=sum(count_by_source[s] for s in sources), target_pairs=len(ids))
 
-            for reference in practical_references(arm):
+            for reference in practical_references(arm,declared):
                 for metric in ('mel_ssim','mmsnr','lsd','kl','pq','visqol'):
                     data, sources = paired_matrix(members,scores,ids,[arm,reference],[metric],return_sources=True)
                     diff = data[:,0,0] - data[:,1,0]
@@ -104,9 +115,9 @@ def summarize(spec, out):
             target = len({members[k]['source_id'] for k in ids})
             for arm in arms:
                 references = ['S']
-                correct = correct_input_arm(arm)
-                if correct:
-                    references.append(correct)
+                counterpart = attribution_reference(arm,declared)
+                if counterpart:
+                    references.append(counterpart)
                 for reference in references:
                     data, sources = paired_matrix(members,scores,ids,[arm,reference],[metric],return_sources=True)
                     n = len(sources)

@@ -397,20 +397,18 @@ be reported for each frozen comparison.}
 \end{table}
 
 \subsection{Matched-Quality Comparison}
-For a frozen IAD point, the primary comparison uses the fidelity
-of blending at its predicted quality $q$. Interpolation follows
-adjacent points in \emph{alpha order}; it must not sort points by
-their observed fidelity. The relevant branch, quality range,
-and handling of multiple crossings are fixed from development.
-No extrapolation is permitted. A target outside the supported
-range does not establish matched-quality superiority.
+For each source bootstrap draw, we recompute the predicted
+quality of frozen IAD and the blend curve. We interpolate on
+every segment between consecutive $\alpha$ values that brackets
+the IAD quality. For each fidelity measure, the comparator is
+the highest blend value at any such crossing. On a flat segment
+at the target quality, we take the better endpoint. The two
+fidelity maxima can occur at different blend settings.
 
-Each source bootstrap draw reconstructs the quality match and
-the fidelity contrast. Holding the fitted alpha fixed would omit
-its uncertainty. Interpolated values are approximations, not
-waveforms that have actually been generated and scored.
-A development diagnostic must estimate
-interpolation error before making a frontier claim.
+We report how many draws have no crossing. Intervals computed
+from draws with a crossing are conditional on that match.
+A blend rendered at an interpolated setting on development
+data can measure the error of the linear approximation.
 
 \begin{figure}[ht]
 \centering

@@ -85,6 +85,12 @@ K4 trên toàn bộ bốn nguồn E2 (28 cặp) đã dựng lại tất cả cá
 
 FAD-CLAP đã có phép tính tham chiếu `paired_variants` trên bốn nguồn. Cv_FLOAT trừ S bằng +0,3114 [CI95 +0,0738, +0,5776], X trừ S bằng +0,0356 [−0,1311, +0,2352]. Đây là biến thiên giữa các hệ ở cohort nhỏ. Không dùng các giá trị đó như sai số số học hoặc coi chúng là biên NI của IAD. [Kết quả FAD toàn functional](../../outputs/lanes/c3/devfit32_v34/fad_e2_reference.csv)
 
+### E3 với latent dự đoán trên DEV_FIT32
+
+C3-v34-031 giao đủ năm mức w trên 32 nguồn, 224 cặp. Ở w=1, hiệu E3 trừ S là +0,14525 Mel-SSIM [CI95 +0,12772 đến +0,16138], +0,6341 dB Multi-Mel-SNR [+0,3018 đến +0,9785] và −0,16773 Audiobox PQ [−0,26043 đến −0,06742]. Hiệu E3 trừ blend ở cùng PQ hiện dùng bốn nguồn đủ toàn lưới, với 28 cặp toàn panel và 18 cặp trong hợp FOCUS. Còn thiếu kết quả ghép trên toàn quần thể chính và DFT0 thực dụng để hiệu chuẩn power. [Hiệu ghép theo nguồn của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv)
+
+Trên 28 nguồn FOCUS/vocal, cận dưới CI95 pointwise của KL thô trừ S đã vượt biên lập kế hoạch +0,0002743315 ở w=0,75 (+0,000433) và w=1 (+0,000610). Với xband đơn lỗi, hiệu ở w=1 là +0,01442 [+0,00451 đến +0,02921] trên 8 nguồn. Biên xband +0,005076 nằm trong CI95. Các số DEV_FIT này cung cấp bằng chứng cho lựa chọn của C2/C4 trước freeze. G1 còn đóng. [Sai số theo loại đã khóa](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_type_errors.csv)
+
 ### FAD của E3 trên DEV_FIT trước cổng
 
 Trên hợp FOCUS/vocal (28 nguồn, 140 cặp), CI95 pointwise của FAD-CLAP E3 trừ S ở w=1 là [−0,03004 đến +0,03590], với hiệu +0,00227. Cận trên vượt biên lập kế hoạch +0,02. Khi adapter tắt (w=0), hiệu đã là −0,05193 [−0,07717 đến −0,02179] giữa E3 FLOAT và S PCM16. Với mỗi lượt bootstrap, C3 lấy cùng nguồn để tính lại cả hai FAD, chia đều trọng số của nguồn cho những biến thể đủ điều kiện. Đây là số thăm dò của DEV_FIT. Quyết định G1 dùng cận một phía và toàn bộ luật trên panel gate sau freeze. C1-100 yêu cầu thêm hiệu so với E3 w=0 và lần tính lại dành cho bản thảo. [FAD theo năm mức w và ba quần thể](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv)

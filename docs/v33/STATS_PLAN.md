@@ -1,10 +1,10 @@
-# Kế hoạch thống kê v33 — bản trước E0
+# Kế hoạch thống kê v34 trước DEV_GATE
 
-Kế hoạch phân biệt mô tả khám phá trên DEV_FIT với suy luận ở gate/xác nhận. Chưa có số IAD DEV_GATE khi viết. Cỡ mẫu và biên riêng loại lỗi chỉ được khóa sau E0; không được chỉnh theo outcome gate. C3 là người chạy thống kê trên Kaggle; C1 đọc kết quả và áp luật.
+G1 còn ở DRAFT_E0_REQUIRED. C3 ước lượng trên DEV_FIT, C1 dùng E0 để chốt cỡ mẫu và commit luật trước lần chấm DEV_GATE đầu tiên. Các biên NI về chất lượng và bốn thuộc tính FOCUS đã có trong luật G1. C2/C4 freeze hệ và C3 pin scorer trước khi mở sự kiện. [Luật G1 hiện hành](G1_RULE.md)
 
 ## Đơn vị và estimand
 
-Đơn vị độc lập là **nguồn nhạc**, không phải variant, crop, stem hay frame. Tính trung bình các variant đủ điều kiện trong từng nguồn trước khi lấy trung bình giữa nguồn; báo số nguồn và số variant riêng cho toàn bộ, 5 nhóm và 19 loại. C3 khóa trọng số nhóm ở manifest; panel vocal được báo riêng, không gộp đếm trùng. So sánh luôn dùng cùng nguồn, crop, reference và scorer commit. Nguồn thiếu endpoint không biến thành 0; báo missingness/coverage theo arm và lý do.
+Đơn vị độc lập là **nguồn nhạc**. Quần thể chính là hợp các biến thể đơn lỗi dark, xband, comp hoặc volume đủ điều kiện với mọi biến thể của nguồn vocal. Mỗi hàng xuất hiện một lần. Lấy trung bình các biến thể đủ điều kiện trong nguồn rồi cân đều các nguồn. Dùng cùng crop, reference, support và scorer cho hai arm của mỗi phép so. Báo độ phủ theo nguồn và biến thể, lý do thiếu, panel vocal và bảng mô tả đủ 19 loại. [Mask FOCUS đã khóa](../v34/FOCUS_v34.md)
 
 ## Bootstrap và kiểm định
 
@@ -14,17 +14,17 @@ FAD là thống kê cấp phân phối: bootstrap cụm nguồn và tính lại 
 
 ## Họ claim và các lần nhìn dữ liệu
 
-G1 có bốn claim superiority: Mel-SSIM và Multi-Mel-SNR so với S; hai metric đó so với blend tại PQ khớp. Holm cho bốn p một phía, đồng thời phải đạt ngưỡng effect trong G1_RULE. Giữ cả p raw, p điều chỉnh và CI95; không gọi CI95 pointwise là CI simultaneous. PQ/quality/type-specific NI là điều kiện giao nhau bắt buộc, kiểm cận CI một phía ở alpha đã cấp; không lấy việc một metric tốt bù metric lỗi xấu.
+G1 dùng bốn phép kiểm superiority một phía. Với mỗi endpoint Mel-SSIM và Multi-Mel-SNR, kiểm hiệu E3 trừ blend ở PQ khớp và hiệu E3 trừ DFT0 thực dụng. Áp Holm cho bốn p trong cùng sự kiện. Báo hiệu, p gốc, p sau Holm và CI95 mô tả. GO còn cần PQ không kém hơn DFT0, cùng các điều kiện ViSQOL, FAD-CLAP, raw KL và bốn thuộc tính FOCUS so với S theo chiều và biên trong G1_RULE. Fidelity so với S được báo mô tả. Điều kiện để quy lợi ích cho X là E3 hơn IAD-S ở cùng PQ trên cả hai endpoint. [Các phép so và biên G1](G1_RULE.md)
 
-DEV_GATE được mở tối đa bốn sự kiện cả dự án, mỗi sự kiện tối đa alpha 0,0125 theo phân bổ Bonferroni trước; G1 dùng tối đa hai vòng thiết kế, phần còn lại dành G2. Phân bổ này chỉ hợp lệ khi p của từng event còn được hiệu chỉnh đúng dưới null. Dùng lại cùng nguồn sau khi sửa thiết kế theo verdict có thể phá điều kiện đó; Bonferroni đơn thuần không sửa adaptive reuse. Đề xuất trước LOCKED: mỗi event dùng một panel nguồn mới, tách nhau; E0 xác định n mỗi panel rồi C3 đề xuất thêm nguồn chưa huấn luyện/chấm nếu 300 nguồn hiện có không đủ. Chưa tự chia 300 thành bốn panel thiếu power, chưa mở POWER_RESERVE hoặc chuyển nguồn. Nếu dùng lại panel, phải khóa một họ thiết kế hữu hạn trước mọi outcome và điều chỉnh theo toàn họ, hoặc có phương pháp suy luận thích ứng được kiểm riêng. Không mặc định đã bảo đảm FWER. CONFIRM là tập độc lập, một lần, Holm alpha 0,05 cho họ claim xác nhận đã liệt kê khi freeze. Ablation prompt/vocal và tương tác theo nhóm là họ riêng khóa trước G2; 19-type breakdown còn lại mô tả với CI, không quảng bá từng p đẹp.
+Dự án có tối đa bốn sự kiện DEV_GATE, với alpha tối đa 0,0125 mỗi sự kiện. G1 có tối đa hai vòng thiết kế. C1 và C3 xác định n và panel trước sự kiện đầu tiên. Trong 300 nguồn DEV_GATE hiện có 256 nguồn thuộc hợp FOCUS/vocal. Mỗi nguồn chỉ thuộc một panel sự kiện. C3 cân bằng các panel theo nhãn vocal và bốn loại lỗi trước khi mở outcome. Cần power toàn luật để quyết định cách chia panel và việc dùng nguồn dự phòng còn mù. CONFIRM dùng một lần, với Holm ở alpha 0,05 cho họ claim đã khóa. Ablation prompt/vocal và tương tác theo nhóm thuộc họ G2. Bảng 19 loại dùng CI mô tả.
 
 ## So đường biên tại PQ khớp
 
-Khóa lưới w và alpha, nhánh/đoạn nội suy, phạm vi PQ và cách xử lý không đơn điệu từ DEV_FIT. C2 freeze đúng một w vận hành cho G1; đường toàn bộ được báo mô tả. Với PQ của IAD tại w đó, tìm alpha trên các đoạn kề nhau trong **thứ tự alpha**, không sắp xếp điểm theo fidelity. C4/C3 khóa đoạn chính từ DEV_FIT; nội suy tuyến tính quality/fidelity trong đoạn, dựng lại phép ghép PQ trong từng bootstrap.
+C2 freeze một w cho G1. C4 freeze lưới blend gồm 11 alpha từ 0 đến 1, bước 0,1, cùng cách render. Ở điểm ước lượng và trong từng lượt bootstrap nguồn, tính lại PQ của E3 và toàn bộ lưới. Xét mọi đoạn nối hai alpha kề nhau có giao với PQ đích. Nội suy tuyến tính tại mỗi giao điểm. Với từng endpoint, lấy fidelity cao nhất của blend trong tất cả các giao điểm, rồi lấy E3 trừ giá trị đó. Hai endpoint có thể đạt cực đại ở hai alpha khác nhau. Đoạn phẳng đúng PQ đích dùng đầu mút có fidelity cao hơn cho từng endpoint.
 
-Lưới blend chính gồm đúng 11 alpha từ 0 đến 1 bước 0,1. Diagnostic actual matched-point theo ACK C1/C4-021 được phép tối đa một điểm mỗi vòng thiết kế, hai điểm tổng, chỉ DEV_FIT và budget riêng. C1/C3 pin w/target/đoạn trước run; endpoint thì reuse, đoạn phẳng hoặc ngoài support thì NOT_IDENTIFIABLE, không chạy đuổi target. Đây không phải mở rộng lưới chính. CI conditional ở alpha đã freeze chỉ mô tả sai số nội suy; không thay bootstrap whole-functional của matched-PQ claim.
+Phép kiểm sai số nội suy trên DEV_FIT dùng tối đa một điểm blend thực mỗi vòng thiết kế và hai điểm tổng theo thiết kế đã ghi. C2 chọn w, C4 xác định điểm blend để render, C3 chấm và báo chênh với giá trị nội suy. Dùng lại đầu mút đã đo khi phù hợp. Nếu không xác định được một alpha cho phép đo đó, ghi rõ lý do. CI tại alpha cố định mô tả sai số của phép đo này.
 
-Không ngoại suy. Nếu PQ không nằm trong support baseline đã khóa, matched-PQ superiority chưa chứng minh; dùng nhánh ITERATE/KILL theo luật, không chọn w khác từ DEV_GATE. Báo đường blend đầy đủ để thấy nhánh không đơn điệu. Nếu nhiều đoạn giao cùng PQ, baseline chính phải là nhánh mạnh nhất được xác định trên DEV_FIT; kiểm nhạy cảm với mọi nhánh trên gate, điều chỉnh họ comparisons trước khi claim vượt toàn bộ frontier. Nội suy là xấp xỉ giữa điểm đã chấm, không là kết quả waveform mới; cần actual matched-point trên DEV_FIT để lượng hóa sai số nội suy so với ngưỡng khoa học.
+Khi PQ đích nằm ngoài miền của toàn bộ lưới, hiệu tại PQ khớp để trống. Báo số lượt không có giao trên tổng số lượt, cùng CI có điều kiện nếu có. Phép so thiếu support được xử lý theo nhánh hành động của G1_RULE. C3 hiệu chuẩn suy luận cho toàn phép ghép trước LOCKED. [Bảng hiệu và độ phủ](../v34/P1_PARETO.md)
 
 ## E0 và cỡ mẫu
 
@@ -34,7 +34,7 @@ C3 cung cấp SD của paired source contrasts, covariance giữa endpoints, đ�
 
 Power cho MUSHRA phải dùng người nghe và đoạn làm hai nguồn biến thiên; không nhân ratings thành n độc lập. Kế hoạch P3 sẽ được khóa riêng trước tuyển người. Đủ power không bảo đảm gain cảm nhận; không dùng metric có training loss làm bằng chứng duy nhất.
 
-**Phân biệt detect power với power toàn GO (ACK C3-040, trước outcome):** công thức n ở trên ước tính khả năng bác bỏ delta=0 khi true effect bằng delta mục tiêu; nó không cho power 80% của quy tắc còn yêu cầu sample mean >= chính ngưỡng +0,03/+0,5. Nếu true mean nằm đúng biên đó và phân bố lấy mẫu xấp xỉ đối xứng, xác suất qua riêng điều kiện sample mean chỉ xấp xỉ 50%, dù n tăng. E0 phải báo riêng (i) detect>0 ở effect mục tiêu và (ii) joint-GO sensitivity trên lưới true effects được định trước, gồm các mức cao hơn ngưỡng, cùng PQ/type NI và covariance assumptions. Không hứa đạt 80% toàn AND tại biên, không hạ ngưỡng sau khi nhìn outcome.
+**Cỡ mẫu theo xác suất qua toàn luật.** Trong kịch bản làm việc, hiệu thật là +0,03 Mel-SSIM và +0,5 dB so với cả blend lẫn DFT0, PQ ngang DFT0 và các sai số thuộc tính/chất lượng ngang S. Hai mức fidelity là đầu vào của mô phỏng. GO dùng bốn kiểm superiority với mốc 0, Holm, support PQ và đầy đủ điều kiện NI. Mô phỏng thêm kịch bản giảm một nửa hiệu fidelity và kịch bản PQ −0,025 theo G1_RULE. Với mỗi n, báo power từng phần, power toàn luật, sai số Monte Carlo và độ nhạy với phương sai DEV_FIT. C1 chọn n nhỏ nhất khả thi đạt mục tiêu 80% cho toàn luật trong kịch bản làm việc. [Kịch bản và hành động GO, ITERATE, KILL](G1_RULE.md)
 
 ## Đóng băng và báo cáo
 

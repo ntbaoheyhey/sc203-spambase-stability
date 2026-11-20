@@ -1,3 +1,21 @@
+Trên 32 nguồn DEV_FIT, E3 ở w = 1 tăng Mel-SSIM và Multi-Mel-SNR so với S, đồng thời giảm Audiobox PQ. Ở cùng PQ với blend, bốn nguồn có đủ lưới cho hiệu dương trên cả hai thước đo tại w = 1. Phép so trên đủ 32 nguồn còn thiếu PQ của các mức α ở giữa.
+
+## E3 thực dụng trên DEV_FIT32
+
+| w | Nguồn / cặp | Audiobox PQ | Mel-SSIM | Multi-Mel-SNR (dB) | LSD | KL thô |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0,00 | 32 / 224 | 7,636 [7,391 đến 7,840] | 0,630 [0,608 đến 0,653] | 5,37 [4,74 đến 5,98] | 15,09 [14,43 đến 15,81] | 0,000633 [0,000540 đến 0,000740] |
+| 0,25 | 32 / 224 | 7,619 [7,375 đến 7,826] | 0,679 [0,658 đến 0,700] | 5,95 [5,33 đến 6,54] | 13,14 [12,58 đến 13,77] | 0,000723 [0,000617 đến 0,000843] |
+| 0,50 | 32 / 224 | 7,570 [7,327 đến 7,784] | 0,733 [0,714 đến 0,751] | 6,14 [5,54 đến 6,73] | 11,81 [11,30 đến 12,39] | 0,000902 [0,000784 đến 0,001034] |
+| 0,75 | 32 / 224 | 7,523 [7,277 đến 7,746] | 0,763 [0,744 đến 0,780] | 6,11 [5,51 đến 6,70] | 11,17 [10,67 đến 11,75] | 0,001135 [0,000991 đến 0,001291] |
+| 1,00 | 32 / 224 | 7,468 [7,215 đến 7,700] | 0,775 [0,756 đến 0,792] | 6,00 [5,39 đến 6,60] | 10,90 [10,39 đến 11,50] | 0,001322 [0,001146 đến 0,001516] |
+
+Mỗi ô ghi trung bình và CI95 pointwise từ 10.000 lần lấy mẫu theo nguồn, seed 20261120. Mỗi nguồn đóng góp trung bình của bảy biến thể. Đây là các nguồn SonicMaster đã thấy khi huấn luyện. [Bảng theo nguồn](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/source_arm_metric.csv) · [Mọi arm và metric theo cohort](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/arm_summary.csv)
+
+Trên FOCUS (28 nguồn, 140 cặp), ở w = 0,25, hiệu E3 trừ S là +0,0429 Mel-SSIM [0,0350 đến 0,0509], +0,581 dB [0,381 đến 0,821] và −0,0107 PQ [−0,0402 đến +0,0180]. Ở w = 1, các hiệu tương ứng là +0,1405 [0,1169 đến 0,1640], +0,828 dB [0,386 đến 1,320] và −0,1403 [−0,2501 đến −0,0272]. KL thô tăng +0,000825 [0,000610 đến 0,001058] ở w = 1, so với biên lập kế hoạch +0,00027433. Trong nhóm chỉ có lỗi xband (8 nguồn, 9 cặp), lỗi cosin ở w = 1 tăng +0,01442 [0,00451 đến 0,02921] so với S. Đây là CI95 thăm dò. [Các hiệu ghép từng w](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv) · [Sai số theo loại lỗi](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_type_errors.csv) · [Biên theo loại đã ấn định](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/focus_type_margins.csv)
+
+**Blend tại PQ khớp.** Trên bốn nguồn có đủ 11 điểm blend (28 cặp), PQ đích ở w = 1 là 7,0720. E3 trừ blend đạt +0,08678 Mel-SSIM [0,02799 đến 0,13583] và +0,977 dB [0,282 đến 1,886]. Trong FOCUS của cùng bốn nguồn (18 cặp), PQ đích là 7,0818, các hiệu là +0,08083 [0,02438 đến 0,14594] và +1,073 dB [0,638 đến 2,647]. Cả 10.000 lần lấy mẫu đều có giao ở w = 1. Với w = 0 / 0,25 / 0,50 / 0,75 / 1, số lần thiếu giao trên 28 cặp là 3.266 / 1.865 / 197 / 0 / 0, còn trên 18 cặp FOCUS là 6.756 / 369 / 0 / 47 / 0. Từng lần lấy mẫu dùng cùng nguồn cho cả hai đường và chọn fidelity cao nhất của các đoạn α kề nhau có giao cho từng endpoint. Điểm E3 dùng latent dự đoán. Các mốc PQ này chỉ đại diện cho bốn nguồn có đủ lưới. [Bảng miền PQ, độ phủ và khoảng có điều kiện](../../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv)
+
 Trên 28 nguồn FOCUS, FAD-CLAP của E3 ở w = 0,25 thấp hơn S 0,0560 đơn vị. Ở w = 1, CI95 của hiệu E3 trừ S kéo tới +0,0359 và bao gồm mức xấu đi vượt biên +0,02 đang dùng để lập kế hoạch G1.
 
 ## FAD-CLAP của E3 thực dụng

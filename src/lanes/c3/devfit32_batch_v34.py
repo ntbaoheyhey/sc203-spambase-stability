@@ -109,7 +109,9 @@ def main(spec, out):
     with rows_path.open('a',buffering=1) as fp, tempfile.TemporaryDirectory() as tmp:
         target=Path(tmp)/'candidate.wav'
         clean_target=Path(tmp)/'clean.wav'
-        for component in ('pq','fast','visqol','clap'):
+        # Complete PQ and fast first. Let the complementary batch choose CLAP before a longer ViSQOL pass.
+        order = ['pq', 'fast', *(c for c in spec['components'] if c in ('visqol','clap'))]
+        for component in dict.fromkeys(order):
             if component not in active: continue
             if time.monotonic()-started>=spec.get('worker_seconds',float('inf')):break
             work=[(key,arm) for key in rows for arm,pin in rows[key]['arms'].items()

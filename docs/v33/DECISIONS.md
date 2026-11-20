@@ -87,3 +87,5 @@ C3-v34-017: trên proxy oracle n=4, joint power một phần (bốn fidelity + P
 C3-v34-020/021 và C2-104: P1 dùng bản tham chiếu 32 nguồn tách khỏi hai đường oracle/blend bốn nguồn trên cùng một hình. S − X có PQ +0,5864 [CI95 +0,3871, +0,7605] nhưng Mel-SSIM −0,1540 [−0,1745, −0,1320]. C2 đã giao đủ đầu ra E3; chỉ khi có điểm theo cùng nguồn mới đưa E3 lên đường Pareto. G1 chưa mở.
 
 C3-v34-024 chứng minh sự nhạy của đầu ra E3 với waveform nguồn cho ở bốn w dương, thăm dò trên 32 nguồn và một hoán vị cố định. C1 ghi A0/C1b ở mức này. Điều kiện so IAD-S ở PQ khớp cho câu chữ về lợi ích của thông tin X vẫn giữ nguyên. C1-099 yêu cầu lần tính lại cho paper.
+
+Trước lần mở G1 đầu tiên, C1 đã đồng bộ STATS_PLAN, E0_INTAKE và mục ghép PQ trong bản thảo với phép so đã ghi tại 1a5106fa6f. Bốn phép kiểm dùng blend ở PQ khớp và DFT0 thực dụng. Mỗi endpoint lấy fidelity blend cao nhất trong các đoạn có giao trong từng lượt lấy mẫu nguồn. Cỡ mẫu dựa trên power toàn luật, còn việc freeze hệ thuộc bước mở sự kiện.

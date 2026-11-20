@@ -47,6 +47,66 @@ def summarize(records,models,out,reference='S'):
             w=csv.DictWriter(fp,fieldnames=summary[0]);w.writeheader();w.writerows(summary)
 
 
+def summarize_controls(records,models,rows,out):
+    import numpy as np
+    from collections import defaultdict
+    by_source=defaultdict(list)
+    for r in rows:
+        by_source[r['source_id']].append(r['row_id'])
+    controls=sorted({a for r in rows for a in r['arms'] if a.startswith(('IAD_S_SONIC_w','IAD_SHUFFLE_SONIC_w'))})
+    if not controls:
+        return
+    measured={(r['row_id'],r['arm'],r['model']):r for r in records}
+    table=[]
+    for model in models:
+        for control in controls:
+            target='IAD_SONIC_w'+control.rsplit('_w',1)[1]
+            delta, ratio_inputs = [], []
+            for sid,keys in sorted(by_source.items()):
+                assert len(keys)==7
+                pairs=[(measured.get((k,target,model),{}),measured.get((k,control,model),{})) for k in keys]
+                if any(a.get('distance') is None or b.get('distance') is None for a,b in pairs):
+                    continue
+                change=float(np.mean([a['distance']-b['distance'] for a,b in pairs]))
+                delta.append(change)
+                base=[measured.get((k,'S',model),{}) for k in keys]
+                if all(r.get('floor') is not None and r.get('distance') is not None for r in base):
+                    denom=float(np.mean([r['distance']-r['floor'] for r in base]))
+                    ratio_inputs.append([-change,denom])
+            prefix=dict(model=model,arm=target,reference_arm=control,target_sources=len(by_source),seed=20261120)
+            for metric,values in [('distance_delta',delta),('recovery_delta',ratio_inputs)]:
+                n=len(values)
+                row=dict(prefix,metric=metric,n_sources=n,n_pairs=7*n,mean=None,lo=None,hi=None,
+                         numerator=None,denominator=None,draws=0,undefined_draws=None)
+                if n:
+                    array=np.asarray(values)
+                    point=array.mean(axis=0)
+                    if metric=='distance_delta':
+                        row['mean']=float(point)
+                    else:
+                        num,den=map(float,point)
+                        row.update(mean=num/den if den>0 else None,numerator=num,denominator=den)
+                    if n>=2:
+                        draw=np.random.default_rng(20261120).integers(n,size=(10000,n))
+                        sample=array[draw].mean(axis=1)
+                        row.update(draws=len(draw),undefined_draws=0)
+                        if metric=='recovery_delta':
+                            den=sample[:,1]
+                            row['undefined_draws']=int((den<=0).sum())
+                            sample=np.divide(sample[:,0],den,out=np.full(len(den),np.nan),where=den>0)
+                        if row['mean'] is not None and row['undefined_draws']==0:
+                            row['lo'],row['hi']=np.quantile(sample,[.025,.975])
+                table.append(row)
+    with (out/'vocal_paired.csv').open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=table[0]);w.writeheader();w.writerows(table)
+
+
+def waveform_key(pin):
+    if pin.get('pcm_float32_sha256'):
+        return 'pcm:'+pin['pcm_float32_sha256']
+    return 'file:'+pin['sha256']
+
+
 def main(spec,out):
     started=time.monotonic();out.mkdir(exist_ok=True)
     for name,body in spec['files'].items():
@@ -97,7 +157,8 @@ def main(spec,out):
         if (k,a,m) not in seen:
             records.append(rec)
             seen.add((k,a,m))
-        known_distances[rec['clean_sha'],m,rec['arm_sha']] = rec['distance']
+        assert m in models
+        known_distances[rec['clean_sha'],m,waveform_key(lookup[k]['arms'][a])] = rec['distance']
     expected={(r['row_id'],a,m) for r in rows for a in r['arms'] if a!='C' for m in models}
     last_clean=None
     with (out/'distances.jsonl').open('w',buffering=1) as fp:
@@ -121,12 +182,13 @@ def main(spec,out):
                 todo=[m for m in models if (k,a,m) not in seen]
                 if not todo:continue
                 try:
-                    y=wave(p)
-                    uncached=[m for m in todo if (m,p['sha256']) not in cached_distances]
-                    for m,v in vocals(y,uncached).items():
-                        cached_distances[m,p['sha256']]=distance(v,stems[m])
+                    identity=waveform_key(p)
+                    uncached=[m for m in todo if (m,identity) not in cached_distances]
+                    if uncached:
+                        for m,v in vocals(wave(p),uncached).items():
+                            cached_distances[m,identity]=distance(v,stems[m])
                     for m in todo:
-                        key=(m,p['sha256'])
+                        key=(m,identity)
                         rec=dict(recipe=spec['recipe'],source_id=sid,row_id=k,model=m,arm=a,arm_sha=p['sha256'],
                                  clean_sha=clean['sha256'],distance=cached_distances[key],floor=floors[m])
                         fp.write(json.dumps(rec,allow_nan=False)+'\n');records.append(rec);seen.add((k,a,m))
@@ -136,6 +198,7 @@ def main(spec,out):
     pool.shutdown()
     summarize(records,models,out)
     summarize(records,models,out,reference='C_ORACLE_ROUNDTRIP')
+    summarize_controls(records,models,rows,out)
     result=dict(status='COMPLETE' if seen==expected else 'PARTIAL',expected=len(expected),complete=len(seen),
                 source_count=17,models=models,failures=failures,gpus=ngpu,wall_s=time.monotonic()-started)
     (out/'result.json').write_text(json.dumps(result))

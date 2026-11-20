@@ -1,13 +1,14 @@
-E3 thực dụng đã có FAD trên đủ 32 nguồn. Trên FOCUS n28, E3 trừ S ở w=0,25 là −0,0560 [−0,1037 đến −0,0155]; ở w=1 là +0,0023 [−0,0300 đến +0,0359]. Pareto cùng PQ còn cần batch scalar.
-UTC 2026-11-20T21:09:09.776133+00:00
-C2-103 ở 9354778c61 và C2-105 ở 1771d7feed. Mỗi gói có 224 cặp × 5 w, gồm 17 nguồn vocal. C1 khóa FOCUS ở 0096927e26, hợp FOCUS có 28 nguồn.
-K4 C1-099 đã thu đủ 15/15 contrast donor, n32, sai khác mean và CI95 tối đa 2,22 × 10⁻¹⁶. Bảng donor_k4.csv ở sc203-c3-v34-donor-k4-r1. C1 đã merge kết quả thăm dò 08def8d97d.
-Hai batch blend ở vanthinhh và cementtttt giữ nguyên. Batch cementtttt chấm phần p002–006. Reference32-complements còn chạy ViSQOL. EXT-resume đã COMPLETE.
-Đã thu C2-105 đủ 1.120/1.120 phép so trên 32 nguồn. w=1 có hệ số chiếu 0,671 [0,342 đến 1,132], ΔMSE tới C đích +0,00600 [0,00395 đến 0,00846]. w=0 cho hiệu 0 ở 224 cặp. Shuffle32-r1 tiếp tục chấm PQ, fast, ViSQOL và CLAP.
-Đã thu 1.904 embedding mới và 112 ô v33 cho chín arm. FAD có đủ 5 w trên 32/28/17 nguồn. Bảng fad32.csv ở sc203-c3-v34-e3-reference-fad32-r1; các draw giữ private để dùng tiếp.
-PQ tham chiếu C, X, Cv_FLOAT, S có đủ 32 nguồn/224 cặp. S−C −0,228 [−0,418, −0,097]. Nội điểm blend và M1 trong bảng đã giao mới có PQ bốn nguồn.
-E0, K4 E2, bốn biên NI theo loại và power thăm dò đã giao C1. DFT0 thực dụng, IAD-S và POST mở rộng còn thiếu request đủ 32 nguồn.
-Vocal r2 có 333 khoảng cách tích lũy và một nguồn E2 đủ bảy biến thể cho ba separator. DEV_GATE có đầu vào 2.100/2.100 cặp, 123 latent trên 18 nguồn. G1 DRAFT, số điểm gate bằng 0.
-EXT100 đã kết thúc staging, 94 bài đủ 30 giây, 6 bài ngắn. Có 40 bài MedleyDB CC BY-NC-SA 4.0 và 54 DSD cần xác nhận quyền nghiên cứu. Hai stem vocal có lẫn nhạc cụ theo SigSep. Chưa chấm EXT. Đối chiếu TRAIN23.500 có 85/94 không trùng tên, chín bài/11 cặp cần diễn giải; tám bài thiếu nghệ sĩ ở ứng viên.
-Lease v4. Hai account READY còn 0,0121 và 0,0431 GPU-giờ. Ba account kia trả HTTP 404 ở bước đọc trạng thái toàn bộ session. Dispatcher 96845/caffeinate 96846. Một lịch sc203-c3-t-th-c ACTIVE mỗi 15 phút.
+E3 w=1 so với S trên DEV_FIT32 tăng Mel-SSIM +0,14525 [0,12772 đến 0,16138] và Multi-Mel-SNR +0,634 dB [0,302 đến 0,978], giảm PQ −0,16773 [−0,26043 đến −0,06742].
+UTC 2026-11-20T21:38:54Z
+Đã thu e3-pq-fast32-r2 đủ 2.240/2.240 thành phần và e3-scalar32-r1 đủ 15 bảng. Đường E3 đủ 32 nguồn/224 cặp cho cả năm w, FOCUS đã khóa ở 0096927e26 có 28 nguồn/140 cặp.
+So tại PQ khớp với blend mới có bốn nguồn/28 cặp. Ở w=1 có 10.000/10.000 draw có giao, hiệu +0,08678 Mel [0,02799 đến 0,13583] và +0,977 dB [0,282 đến 1,886]. FOCUS của bốn nguồn có 18 cặp.
+FOCUS w=1 so S có PQ −0,14025 [−0,25013 đến −0,02722] và KL thô +0,000825 [0,000610 đến 0,001058]. Bảng sai số từng loại và số nguồn nằm cùng gói scalar.
+Hai batch blend và hai batch ViSQOL gốc vẫn chạy, thu theo thành phần trước mọi retry. M1 có fidelity trên 32 nguồn, PQ nội điểm blend và M1 đã giao mới có bốn nguồn.
+C2-103, C2-105 và C2-108 đã giao đủ 224 cặp × 5 w cho E3 đúng X, IAD-shuffle và IAD-S. Hai batch IAD-S, shuffle32-r1 của cementtttt đang chạy. Dùng lại 224 PCM ở w=0.
+C1-099 đã hoàn tất K4 donor trên 32 nguồn (15/15). C1-100 cần K4 từ embedding gốc cho 15 hiệu FAD so S và 12 hiệu so E3 w=0. Ref fad-k4-r1 đang chạy. C2-110 đề nghị chẩn đoán CLAP của 1683638_deg7.
+FAD thăm dò E3 trừ S trên FOCUS ở w=0,25 là −0,0560 [−0,1037 đến −0,0155], ở w=1 là +0,0023 [−0,0300 đến +0,0359]. C1 đã tích hợp d7ab51bdc9.
+Vocal r2 đã giữ 333 khoảng cách trên panel mục tiêu 17 nguồn. Còn một nguồn E2 đủ bảy biến thể cho ba separator. DFT0 thực dụng và POST mở rộng còn thiếu gói waveform.
+DEV_GATE có đủ 2.100 đầu vào, 123 latent trên 18 nguồn (17 nguồn đủ bảy biến thể). G1 còn DRAFT, số điểm gate bằng 0.
+EXT đã stage 94/100 bài, loại sáu bài quá ngắn. Có 40 bài MedleyDB CC BY-NC-SA 4.0 và 54 bài DSD cần xác nhận quyền. Trong 94 bài, 85 không trùng tên TRAIN23.500, chín bài có ứng viên. Chưa chấm EXT.
+Lease v4. Hai tài khoản đang chạy còn 0,0121 và 0,0431 GPU-giờ. Dispatcher 96845 với caffeinate 96846. Đúng một lịch sc203-c3-t-th-c ACTIVE mỗi 15 phút.
 END_REASON=ACTIVE_WORK
