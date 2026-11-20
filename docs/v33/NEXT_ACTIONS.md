@@ -15,11 +15,13 @@
 
 - C3-v34-031/032 tại 524682e766 đã giao toàn bộ đường E3 trên 32 nguồn, hiệu so với S và các guard FOCUS. P1, báo cáo và G1 đã cập nhật. Ở w=1, phép ghép blend đủ lưới trên 4/32 nguồn, 4/28 nguồn FOCUS. [Hiệu ghép theo nguồn của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv)
 
+- C1-100/102/103 đã hoàn tất. C3-v34-033/034/035 giao FAD với hai mốc, K4 scalar và phép kiểm CLAP cùng model. Bản thảo có các điểm E3 ở Bảng 2, FAD ở Bảng Q, cùng hai guard KL/xband. C2-111 giao kết quả waveform và chuẩn bị các biến thể vòng hai. [K4 scalar](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar-k4-r1/scalar_k4.csv) · [K4 FAD](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-fad-k4-r1/fad_k4.csv)
+
 ## IN PROGRESS
 
 - C3 giao E0 theo mask FOCUS/vocal (đơn lỗi không hidden clipping, hợp panel nguồn vocal), gồm PQ, SD/covariance, matched-PQ, type NI và cỡ mẫu. C3-v34-012 đã giao đủ bốn biên theo loại; C3-v34-017 cho joint power một phần 17,89–29,35% ở n=256 dựa trên bốn nguồn oracle. C1 đã ghi biên chất lượng và điều kiện ITERATE. Cần E0 thực dụng để cố định n, hiệu chuẩn matched-PQ và viết SHA luật; trong lúc này G1 DRAFT, gate count 0.
-- Cập nhật P1 khi C3 giao PQ của các nội điểm blend trên toàn DEV_FIT32, cùng DFT0, IAD-S và shuffle. Hiện có đường E3 trên 32 nguồn, hiệu ghép với blend trên bốn nguồn và pilot E2 oracle riêng. C1-103 yêu cầu lần tính lại E3 cho bài.
-- C3 đã giao PQ và fast của E3, còn chấm IAD-shuffle, blend và ViSQOL. IAD-S đã giao đủ cho C3. C1-100 yêu cầu một lần tính lại FAD cho paper và hiệu khi bật adapter so với w=0. C1-102 bổ sung phép so vector CLAP đã lưu với vector trích lại cho chẩn đoán w=0 của C2-110. Công cụ tạo P1 đọc e3_paired.csv cùng thư mục với arm_summary.csv. Khi C3 giao, hiển thị hiệu E3 trừ blend và IAD-S ở PQ khớp, độ phủ nguồn/cặp, số lượt thiếu giao và CI95 có điều kiện. DFT0 dùng phép so trực tiếp. DFT0, D3, vocal ba separator và EXT còn tiếp tục theo lane sở hữu. GATE_LOG 0.
+- Cập nhật P1 khi C3 giao PQ của các nội điểm blend trên toàn DEV_FIT32, cùng DFT0, IAD-S và shuffle. Hiện có đường E3 trên 32 nguồn, hiệu ghép với blend trên bốn nguồn và pilot E2 oracle riêng.
+- C3 đã giao PQ và fast của E3, còn chấm IAD-shuffle, blend và ViSQOL. IAD-S đã giao đủ cho C3. Công cụ tạo P1 đọc e3_paired.csv cùng thư mục với arm_summary.csv. Khi C3 giao, hiển thị hiệu E3 trừ blend và IAD-S ở PQ khớp, độ phủ nguồn/cặp, số lượt thiếu giao và CI95 có điều kiện. DFT0 dùng phép so trực tiếp. DFT0, D3, vocal ba separator và EXT còn tiếp tục theo lane sở hữu. GATE_LOG 0.
 - Bản sửa duy nhất của AT1 và AT4 đã được đối chiếu. Theo dõi outbox và ghi các yêu cầu quá 24 giờ khi có.
 
 ## NOT STARTED

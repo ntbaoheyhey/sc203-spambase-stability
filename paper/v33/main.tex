@@ -10,7 +10,7 @@
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage[bookmarks=false,hidelinks,
   pdftitle={Input-Aware Decoding for Frozen Latent Music Restoration},
-  pdfsubject={Exploratory oracle pilot and predicted-latent conditioning control},
+  pdfsubject={Exploratory oracle and practical music restoration results},
   pdfauthor={Anonymous Authors}]{hyperref}
 \renewcommand{\theHtable}{\thetable}
 \title{Input-Aware Decoding for Frozen Latent Music Restoration}
@@ -47,8 +47,10 @@ exceeded blending on both fidelity measures at matched predicted
 quality at one strength. With predicted latents held fixed on 32
 development tracks, swapping the degraded input between tracks moved
 the output toward the donor on average and increased clean-target
-error at all four positive strengths. Whether correctly paired input improves
-restoration at matched quality remains open.
+error at all four positive strengths. At full strength, E3 improved
+both fidelity measures over frozen restoration while predicted quality
+fell. The comparison with blending at matched quality remains open
+on the full panel.
 \end{abstract}
 
 \section{Introduction}
@@ -342,13 +344,15 @@ for all 19 degradations are required to detect corruption copied
 from $X$. Raw alignment is primary; any aligned analysis is a
 separately specified sensitivity check.
 
-The evaluator remains partial. Reference checks cover 28 items
-from four sources and eight fast full/prefix comparisons; reference
-PQ/ViSQOL and vocal-proxy rows are available. Reference PQ and fidelity now cover all 32 development
-sources for $C$, $X$, $D(E(X))$, and $S$. The measured oracle
-and blend curves remain paired on four sources. The practical
-conditioning control covers 32 sources. Matched-quality comparisons
-with predicted latents and the vocal endpoints remain open.
+Reference checks cover 28 items from four sources and eight
+fast/full-prefix comparisons. PQ and fidelity cover all 32
+development sources for $C$, $X$, $D(E(X))$, $S$, and
+the practical IAD sweep. At $w=1$, E3 minus $S$ was $+0.14525$
+Mel-SSIM (95\% CI $[0.12772,0.16138]$), $+0.6341$ dB
+Multi-Mel-SNR ($[0.3018,0.9785]$), and $-0.16773$ Audiobox PQ
+($[-0.26043,-0.06742]$). These differences use the same 224
+paired variants. Matching blend quality on the full panel still
+requires scores for the interior blend settings.
 
 \clearpage
 \section{Frontier Evaluation and Decision Rule}
@@ -376,23 +380,29 @@ Neither sweep is assumed monotonic in quality or fidelity.
 One IAD operating point is selected on development data and
 frozen before a gate. The entire measured curve is retained.
 
+% C3-v34-034, sc203-c3-v34-e3-scalar-k4-r1/scalar_k4.csv.
 \begin{table}[ht]
 \centering
-\begin{tabularx}{\columnwidth}{@{}l Y@{}}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\newcommand{\scoreci}[3]{\begin{tabular}{@{}c@{}}$#1$\\$[#2,#3]$\end{tabular}}
+\begin{tabular}{@{}rccc@{}}
 \toprule
-Reference & Prespecified use at the gate\\
+$w$ & Audiobox PQ & Mel-SSIM & MMSNR (dB)\\
 \midrule
-Matched-PQ blend & Superiority on both fidelity endpoints.\\
-Practical DFT0 & Superiority on both endpoints, with PQ
-non-inferiority.\\
-Frozen $S$ & Change in each retained degradation attribute;
-descriptive fidelity and quality.\\
-Matched IAD-$S$ & Attribution to information specific to $X$.\\
+0.00 & \scoreci{7.636}{7.391}{7.840} & \scoreci{0.630}{0.608}{0.653} & \scoreci{5.370}{4.739}{5.980}\\[1pt]
+0.25 & \scoreci{7.619}{7.375}{7.826} & \scoreci{0.679}{0.658}{0.700} & \scoreci{5.950}{5.328}{6.541}\\[1pt]
+0.50 & \scoreci{7.570}{7.327}{7.784} & \scoreci{0.733}{0.714}{0.751} & \scoreci{6.141}{5.536}{6.726}\\[1pt]
+0.75 & \scoreci{7.523}{7.277}{7.746} & \scoreci{0.763}{0.744}{0.780} & \scoreci{6.113}{5.510}{6.699}\\[1pt]
+1.00 & \scoreci{7.468}{7.215}{7.700} & \scoreci{0.775}{0.756}{0.792} & \scoreci{6.004}{5.390}{6.601}\\[1pt]
 \bottomrule
-\end{tabularx}
-\caption{G1 comparisons on the FOCUS/vocal population.
-The gate is closed. Source-paired estimates and intervals will
-be reported for each frozen comparison.}
+\end{tabular}
+\endgroup
+\caption{Practical E3 on predicted latents, 32 development
+tracks and 224 paired variants at each strength. Brackets show
+pointwise 95\% intervals from 10,000 paired source draws. MMSNR
+denotes Multi-Mel-SNR.}
 \label{tab:primary}
 \end{table}
 
@@ -473,24 +483,55 @@ and $0.5$. At $w=1$, raw KL increased by $0.000358$ versus the
 clean oracle (95\% CI $[0.000172,0.000518]$). The blend
 comparison in Figure~\ref{fig:frontier} uses a different reference.
 
-Raw waveform diagnostics cover the clean oracle and four IAD
-strengths on the same four sources; DFT0 is not included.
-Signed and absolute lag estimates and their source-bootstrap
-intervals are zero at eight-sample resolution. RMS ratios to
-the clean reference vary with $w$, and nonzero full-scale sample
-fractions remain. No alignment, gain fit, or exclusion is applied.
-Zero diagnostic flags therefore do not establish perceptual
-transparency or remove the need for quality evaluation.
+On the four oracle tracks, signed and absolute lag estimates
+and their source-bootstrap intervals were zero at eight-sample
+resolution. RMS ratios varied with $w$, and some samples reached
+full scale. These diagnostics used raw waveforms without alignment,
+gain fitting, or exclusions.
 
-\subsection{Where Input Information Helps}
-An adapter may preserve degradation along with useful detail.
-We report fidelity and task metrics for every corruption, with
-fixed-weight group summaries. Greater gains on reversible
-distortions require a prespecified interaction, not a selected
-subgroup. Comparing clean-latent and predicted-latent IAD with
-their no-X baselines separates oracle capacity from practical
-benefit. Oracle gain alone remains compatible with a latent or
-context mismatch; similar DFT0 gains weaken attribution to input.
+\subsection{Distributional Quality with Predicted Latents}
+We compared each E3 output's FAD-CLAP to clean music with the
+corresponding distance for two reference systems. The released
+$S$ uses PCM16, while $Y_0$ is rendered with the adapter off.
+An independent calculation from the original embeddings reproduced
+the contrasts against $S$. The same reconstructed draws supplied
+the paired contrasts against $Y_0$ (Table~\ref{tab:fad}).
+
+% C3-v34-033, vanthinhh/sc203-c3-v34-fad-k4-r1.
+% outputs/lanes/c3/devfit32_v34/sc203-c3-v34-fad-k4-r1/fad_k4.csv
+\begin{table}[ht]
+\centering
+\begingroup
+\renewcommand{\thetable}{Q}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\newcommand{\fadci}[3]{$#1\,[#2,#3]$}
+\begin{tabular}{@{}rcc@{}}
+\toprule
+$w$ & E3 minus $S$ & E3 minus $Y_0$\\
+\midrule
+0    & \fadci{-0.0519}{-0.0772}{-0.0218} & \textemdash\\
+0.25 & \fadci{-0.0560}{-0.1037}{-0.0155} & \fadci{-0.0041}{-0.0397}{0.0179}\\
+0.50 & \fadci{-0.0480}{-0.0908}{-0.0094} & \fadci{0.0039}{-0.0276}{0.0287}\\
+0.75 & \fadci{-0.0290}{-0.0587}{0.0007} & \fadci{0.0230}{-0.0060}{0.0508}\\
+1.00 & \fadci{0.0023}{-0.0300}{0.0359} & \fadci{0.0542}{0.0078}{0.0987}\\
+\bottomrule
+\end{tabular}
+\caption{FAD-CLAP differences on 28 FOCUS/vocal tracks (140
+pairs). Lower values favor E3. Tracks have equal weight, divided
+among eligible variants. Brackets give pointwise 95\% intervals
+from 10,000 paired track-bootstrap draws. The dash marks the
+self-comparison.}
+\label{tab:fad}
+\addtocounter{table}{-1}
+\endgroup
+\end{table}
+
+At $w=0.25$, the FAD interval against $Y_0$ included zero.
+At $w=1$, FAD increased relative to $Y_0$. Re-extraction with
+the same model reproduced the largest saved embedding gap when
+switching from FLOAT to PCM16. Its contribution to the panel
+FAD remains unresolved.
 
 \subsection{Conditioning Controls}
 \label{sec:conditioning}
@@ -549,17 +590,12 @@ same adapter architecture trained on features re-encoded from $S$
 
 \subsection{Bounded Stem-Restoration Probe}
 
-D3 separates the mixture, restores the stems and remixes them.
-Mixture and identity controls quantify the added effect of stem
-processing. Its decision uses both vocal fidelity and mixture PQ.
-
-In the five-version vocal endpoint, the same separator measures
-distance $d$ to its own estimate of the clean vocal. For each
-separator, recovery by system $Y$ is the ratio of the mean paired
-improvement $d(S)-d(Y)$ to the mean excess $d(S)-F$ above its
-floor $F$. The clean codec distance is reported alongside this
-ratio. Ratios with an unsupported denominator remain undefined.
-Robotic voice is a listening question.
+D3 separates, restores, and remixes stems. Its comparison uses
+mixture PQ and vocal fidelity. For each separator, recovery by
+$Y$ is mean $[d(S)-d(Y)]$ divided by mean $[d(S)-F]$, where
+$d$ is distance to the estimated clean vocal and $F$ the
+separator floor. We report the clean codec distance and leave
+ratios with unsupported denominators undefined.
 
 \clearpage
 \section{Confirmation, Listening, and Reporting}
@@ -666,20 +702,24 @@ recordings, and the original checkpoint's exposure to training
 music limits generalization claims. Source disjointness also
 does not prove artist or album independence.
 
-Predicted quality is a proxy, and winning its matched frontier
-does not establish listener preference. Shared structure between
-training losses and metrics can favor some endpoints.
-Small type panels, finite-sample FAD, missing outputs, and
-separator errors require explicit uncertainty and coverage.
-All failures and non-improvements remain reportable.
+The fidelity gains in Table~\ref{tab:primary} came with quality
+and degradation-specific costs. On 28 FOCUS/vocal tracks (140
+pairs), raw KL increased over $S$ by $0.000595$ at $w=0.75$
+(95\% CI $[0.000433,0.000775]$) and by $0.000825$ at $w=1$
+($[0.000610,0.001058]$). Both intervals exceeded the planning
+margin of $0.00027433$. On eight single-effect multiband EQ
+tracks (nine pairs), cosine error increased by $0.01442$
+($[0.00451,0.02921]$) at $w=1$. These development intervals
+inform the planned safeguards. Listener preference requires
+human ratings.
 
 \section{Conclusion}
 On four clean-latent pilot tracks, IAD exceeded blending at
 matched PQ at one strength. On 32 tracks with predicted latents,
-swapping in another track's input increased clean-target error
-at every positive $w$. E3 still needs comparison with blending
-and IAD-$S$ at matched PQ and with practical DFT0 under the PQ
-non-inferiority rule. G1 awaits power estimates for the full rule.
+full-strength E3 improved fidelity over $S$ and lowered predicted
+quality. Swapping the conditioning track increased clean-target
+error at every positive strength. The full-panel comparisons with
+blend and IAD-$S$ at matched PQ and with practical DFT0 remain open.
 
 \clearpage
 \bibliography{references}

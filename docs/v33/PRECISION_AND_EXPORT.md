@@ -12,7 +12,7 @@ Tên arm phải chỉ rõ input của codec: C3 `Cv_FLOAT` là `D(E(X))`, trong 
 
 ## E3 ở w=0 trên DEV_FIT32
 
-C2-110 đã đo trực tiếp miền mẫu stereo trên support [0, 1.320.960). Bảng lấy RMS của từng cặp, trung bình trong nguồn rồi cân đều 32 nguồn (224 cặp). Cột cực đại là sai khác tuyệt đối lớn nhất của một mẫu trên toàn panel. [Kết quả C2 ở bb8920e728](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/bb8920e728d6e8c5e7da811e9e113b522a7a8796/outputs/lanes/c2/jobs/c2-v34-w0-reference32-r1/collected/w0-reference/result.json)
+C2-110 đã đo trực tiếp miền mẫu stereo trên support [0, 1.320.960). Bảng lấy RMS của từng cặp, trung bình trong nguồn rồi cân đều 32 nguồn (224 cặp). Cột cực đại là sai khác tuyệt đối lớn nhất của một mẫu trên toàn panel. [Kết quả C2 ở bb8920e728](../../outputs/lanes/c2/jobs/c2-v34-w0-reference32-r1/collected/w0-reference/result.json)
 
 | Hai waveform được so | RMS trung bình [CI95 theo nguồn] | Sai khác mẫu lớn nhất |
 |---|---:|---:|
@@ -22,4 +22,11 @@ C2-110 đã đo trực tiếp miền mẫu stereo trên support [0, 1.320.960). 
 
 Với S FLOAT, cực đại ở 1683638_deg7 bằng 0,102 bước PCM16 trên thang waveform chuẩn hóa (một bước là 1/32768). Nhóm điều kiện FOCUS gồm 28 nguồn, 140 cặp, có cùng cực đại. Khi so E3 w=0 với S PCM16, cả 224 cặp đều có ít nhất một mẫu vượt một bước. Hai phép so dùng hai tham chiếu khác nhau.
 
-Scorer FAD chính trộn hai kênh, lấy mẫu lại ở 48 kHz, tạo ba cửa sổ liên tiếp 480.000 mẫu và lượng tử hóa đầu vào CLAP sang int16. FAD so phân phối các vector của cả panel. C2-110 xác định mức lệch waveform, còn nguyên nhân của chênh FAD giữa E3 w=0 và S vẫn đang được kiểm tra. C1-102 đề nghị so đầu vào sau tiền xử lý, vector trích lại trong cùng lượt nạp mô hình và vector đã dùng cho FAD. [Hàm trích CLAP của C1](../../outputs/v25/provenance/pinned_scorer/metric_runtime.py) · [Cách gọi trong batch v34](../../src/lanes/c3/devfit32_batch_v34.py) · [FAD theo panel](../v34/P1_PARETO.md)
+Scorer FAD chính trộn hai kênh, lấy mẫu lại ở 48 kHz, chia ba cửa sổ liên tiếp 480.000 mẫu và lượng tử hóa đầu vào CLAP sang int16. C3-v34-035 đã nạp CLAP một lần để so các waveform trên cùng support. [Hàm trích CLAP](../../outputs/v25/provenance/pinned_scorer/metric_runtime.py) · [Kết quả C3 theo từng cửa sổ](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-clap-export-probe-r1/clap_probe.csv)
+
+| Clip chẩn đoán (mỗi hàng 1 nguồn, 1 cặp) | Lý do chọn trên DEV_FIT | L2 E3 w=0 với S FLOAT | L2 E3 w=0 với S PCM16 | L2 S FLOAT với S PCM16 | L2 hai lượt đọc S PCM16 |
+|---|---|---:|---:|---:|---:|
+| 1683638_deg7 | Chênh mẫu lớn nhất giữa E3 off và S FLOAT | 0,0000382 | 0,0005349 | 0,0005550 | 0 |
+| 1656490_deg6 | Chênh vector E3 off với S lớn nhất trong 224 cặp đã lưu | 0,0033961 | 0,4798333 | 0,4821161 | 0 |
+
+Trên 1656490_deg6, cả hai vector đã lưu đều khớp lần trích lại. Sau tiền xử lý, E3 off và S FLOAT khác ở 1.835/1.440.000 giá trị int16, còn S FLOAT và S PCM16 khác ở 719.175 giá trị. Chuyển bản xuất đã tái hiện độ lệch vector trên clip này. Hai clip được chọn theo cực đại và chỉ dùng cho chẩn đoán. Đóng góp của riêng cách xuất lên FAD của toàn panel còn chưa xác định. [FAD và CI95 theo quần thể](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-fad-k4-r1/fad_k4.csv)

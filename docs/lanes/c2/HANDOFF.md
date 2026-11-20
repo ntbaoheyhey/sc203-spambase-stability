@@ -55,3 +55,11 @@ IAD-S r1 trên sirvesta128 trả ERROR_GPU_ALLOCATION, không chạy bước nà
 ## C2-v34, 2026-11-20T20:08:09Z
 
 E3 và shuffle đã giao C3 qua C2-103/C2-105. C3-v34-024 đã trả hệ số chiếu và hiệu MSE trên đủ 32 nguồn, xem DECISIONS. IAD-S đã hoàn tất 2.000 bước/147 TRAIN, checkpoint 3620ef3b47140978942af96c4a9176fb72b5c4d0949a12d24e1d0f34ef72c31c ở doanemily/sc203-c2-v34-iads-train-r3. Kaggle đã nhận render hngnguynqucc/sc203-c2-v34-iads-fit32-r1 với hai thiết bị và tám nhóm nguồn. NEXT_ACTIONS có cách ghép toàn bộ phần render và yêu cầu chấm tại cùng PQ. Chưa chọn w hoặc vòng 2.
+
+## C2-v34, 2026-11-20T21:22:49Z
+
+Ba hệ đã đủ DEV_FIT32. C2-108 giao IAD-S lúc 21:16 UTC cho C3 và C2-109 giao C1 tại a7dfa84e41. C3-v34-024 đã giao dấu vết nguồn cho trên 32 nguồn. C3-v34-028 đã giao FAD E3. Phép so tại cùng PQ với IAD-S và blend còn cần output C3. Đối chiếu PCM w=0 giúp đọc mốc FAD khi adapter tắt.
+
+## C2-v34, 2026-11-20T21:56:09Z
+
+C2-110 đã giao C1/C3 kết quả PCM ở w = 0 tại bb8920e728. C3-v34-031 có đủ E3 đúng X trên 32 nguồn. C1-104 đã cập nhật P1 tại 9d9cb5b3e0. C3-v34-033 đã giao FAD tại w dương so với chính renderer ở w = 0. Các hiệu ghép và lý do ưu tiên kiểm w = 0,25 có trong DECISIONS. C3 đang chấm IAD-S, blend và endpoint vocal. DFT0 thực dụng thuộc C4. Packager prompt/vocal đã qua kiểm thử trên metadata của cả ba cấu hình đã smoke.

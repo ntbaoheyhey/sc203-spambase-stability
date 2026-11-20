@@ -34,7 +34,7 @@ def matched_iad_s_request(paired_arms):
     )
 
 
-def build(jobs, *, include_original):
+def build(jobs, *, include_original, correct_x_request='v34_e3_iad_devfit32_full.json'):
     release, _ = cohort_release(WAVES, 'c3-v33-waveforms')
     cohort = release['rows'][:224]
     records = {r['row_id']: r for r in cohort}
@@ -112,8 +112,12 @@ def build(jobs, *, include_original):
     if x_source == 'x':
         comparisons['baselines'] = ['S','X','Cv_FLOAT','DFT0_SONIC','M1','BLEND at matched PQ']
     else:
-        reference_path = OUT/'requests/v34_e3_iad_devfit32_full.json'
+        if Path(correct_x_request).name != correct_x_request or not correct_x_request.endswith('.json'):
+            raise ValueError('Expected a released correct-X request name')
+        reference_path = OUT/'requests'/correct_x_request
         reference = read_json(reference_path)
+        if any(row.get('conditioning', {}).get('x_source', 'x') != 'x' for row in reference['items']):
+            raise ValueError('The comparison must use a correct-X reference')
         correct_items = {row['row_id']:row for row in reference['items']}
         correct_arms = {arm.rsplit('_w',1)[1]:arm for arm in reference['candidate_arms']}
         pairing = {arm:correct_arms[arm.rsplit('_w',1)[1]] for arm in arms}
@@ -152,11 +156,12 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('jobs',nargs='+')
     p.add_argument('--include-original',action='store_true')
+    p.add_argument('--correct-x-request',default='v34_e3_iad_devfit32_full.json')
     p.add_argument('--output-name',required=True)
     args=p.parse_args()
     if Path(args.output_name).name!=args.output_name or not args.output_name.endswith('.json'):
         p.error('Expected a JSON filename in the lane request directory')
-    request=build(args.jobs,include_original=args.include_original)
+    request=build(args.jobs,include_original=args.include_original,correct_x_request=args.correct_x_request)
     target=OUT/'requests'/args.output_name
     write_json(target,request)
     print(target.relative_to(ROOT),len(request['items']),len(request['candidate_arms']))

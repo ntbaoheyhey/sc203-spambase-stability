@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import time
+import tempfile
 
 
 def digest(path):
@@ -26,6 +27,7 @@ def main_render(spec,files):
     receipt=working/'iad-render-runtime';receipt.mkdir(exist_ok=False)
     code=working/'iad-code';code.mkdir(exist_ok=False)
     started=time.monotonic();stage='SOURCE_SETUP'
+    vocal_runtime = None
     try:
         for name,body in files.items():
             relative=Path(name)
@@ -37,6 +39,10 @@ def main_render(spec,files):
         gpu_preflight()
         stage='OFFLINE_RUNTIME'
         runtime=k0_wheel_runtime(spec)
+        if spec.get('separator'):
+            stage = 'VOCAL_RUNTIME'
+            vocal_runtime = tempfile.TemporaryDirectory(prefix='iad-vocal-runtime-')
+            install_vocal_runtime(spec['separator'], Path(vocal_runtime.name), find_input)
         (receipt/'runtime.json').write_text(json.dumps(runtime,indent=2)+'\n')
         from argparse import Namespace
         from iad.render import render
@@ -87,5 +93,8 @@ def main_render(spec,files):
                     quality_metrics_computed=0)
         (receipt/'result.json').write_text(json.dumps(result,indent=2)+'\n')
         raise
+    finally:
+        if vocal_runtime is not None:
+            vocal_runtime.cleanup()
     (receipt/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result),flush=True)

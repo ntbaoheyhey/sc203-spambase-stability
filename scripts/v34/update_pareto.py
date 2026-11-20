@@ -477,127 +477,96 @@ def focus_safeguards(folder, paired):
 
 
 def fad_results(path, out):
-    """Display E3 minus S using the paired FAD estimates delivered by C3."""
-    scopes = {
-        "DEV_FIT32": "DEV_FIT32",
-        "FOCUS_union": "FOCUS/vocal",
-        "vocal_panel": "Bản phối có giọng",
-    }
+    """Show paired differences in distance to clean music for each delivered reference."""
+    scopes = {"DEV_FIT32": "DEV_FIT32", "FOCUS_union": "FOCUS/vocal", "vocal_panel": "Bản phối có giọng"}
+    off = PRACTICAL[0]
+    names = {"S": "S (PCM16)", off: "E3 w=0 (FLOAT)"}
     with path.open(newline="") as src:
-        by_arm = {
-            (r["scope"], r["arm"]): r
-            for r in csv.DictReader(src)
-            if r.get("scope") in scopes
-            and r.get("arm") in PRACTICAL
-            and r.get("reference") == "S"
-        }
-    if not by_arm:
+        results = {(r.get("reference"), r.get("scope"), r.get("arm")): r for r in csv.DictReader(src)
+                   if r.get("scope") in scopes and r.get("arm") in PRACTICAL and r.get("reference") in names}
+    if not results:
         return []
-
-    fig, axes = plt.subplots(1, len(scopes), figsize=(11, 3.5), sharey=True)
-    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.20, top=0.78, wspace=0.16)
-    fig.suptitle(
-        "FAD-CLAP của E3 so với SonicMaster", x=0.085, ha="left", weight="bold"
-    )
-    fig.text(
-        0.085,
-        0.86,
-        "Thanh dọc là CI95 theo nguồn. Giá trị âm nghiêng về E3.",
-        fontsize=9,
-    )
-    table = {arm: [] for arm in PRACTICAL}
+    references = [key for key in names if any(r[0] == key for r in results)]
     headings = []
-    for ax, (scope, name) in zip(axes, scopes.items()):
-        rows = [by_arm.get((scope, a)) for a in PRACTICAL]
-        counts = next((r for r in rows if r), None)
-        coverage = (
-            f"{counts['target_sources']} nguồn, {counts['target_pairs']} cặp"
-            if counts
-            else "chưa có số"
-        )
-        headings.append(f"{name} · {coverage}")
-        ax.axhline(0, color="#606970", linewidth=0.8)
-        if scope == "FOCUS_union":
-            ax.axhline(0.02, color="#a85118", linestyle="--", linewidth=1)
-            ax.annotate(
-                "Biên +0,02",
-                (0.02, 0.02),
-                xycoords=("axes fraction", "data"),
-                xytext=(0, 3),
-                textcoords="offset points",
-                color="#894215",
-                fontsize=8,
-            )
-        means = []
-        for arm, strength, row in zip(PRACTICAL, WEIGHTS, rows):
-            x = strength / 1000
-            if not row or not row["mean"]:
-                table[arm].append("—")
-                means.append(float("nan"))
-                continue
-            point = float(row["mean"])
-            interval = "[—]"
-            if row["lo"] and row["hi"]:
-                low, high = float(row["lo"]), float(row["hi"])
-                interval = f"[{low:+.5f}, {high:+.5f}]"
-                if row["status"] == "COMPLETE":
-                    ax.vlines(x, low, high, color="#246d70", linewidth=1.3)
-                    ax.hlines(
-                        (low, high),
-                        x - 0.018,
-                        x + 0.018,
-                        color="#246d70",
-                        linewidth=1.3,
-                    )
-            cell = f"{point:+.5f} {interval}"
-            if row["status"] != "COMPLETE":
-                cell += f" ({row['n_sources']} nguồn, {row['n_pairs']} cặp)"
-            table[arm].append(cell)
-            means.append(point if row["status"] == "COMPLETE" else float("nan"))
-        ax.plot(
-            [w / 1000 for w in WEIGHTS],
-            means,
-            "-o",
-            color="#185b60",
-            linewidth=1.2,
-            markersize=4,
-        )
-        ax.set_title(f"{name} · {coverage}", fontsize=10, loc="left")
-        ax.set(xlabel="Mức w", xlim=(-0.065, 1.065))
-        ax.set_xticks([w / 1000 for w in WEIGHTS], ["0", "0,25", "0,50", "0,75", "1"])
-        ax.spines[["top", "right"]].set_visible(False)
-    axes[0].set_ylabel("Hiệu FAD-CLAP (E3 − S)")
+    for scope, name in scopes.items():
+        row = next((v for (_, k, _), v in results.items() if k == scope), None)
+        if row:
+            n = row.get("target_sources") or row["n_sources"]
+            pairs = row.get("target_pairs") or row["n_pairs"]
+            name += f" · {n} nguồn, {pairs} cặp"
+        headings.append(name)
+    fig, axes = plt.subplots(len(references), len(scopes), figsize=(11, 3.6 if len(references) == 1 else 6.3),
+                             sharey=True, squeeze=False)
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.14, top=0.79 if len(references) == 1 else 0.86,
+                        wspace=0.14, hspace=0.37)
+    fig.suptitle("FAD-CLAP của E3 theo hệ tham chiếu", x=0.085, ha="left", weight="bold")
+    fig.text(0.085, 0.875 if len(references) == 1 else 0.925,
+             "Hiệu khoảng cách đến phân phối sạch. Thanh dọc là CI95 theo nguồn.", fontsize=9)
+    lines = [
+        "", "## FAD-CLAP của E3 trên latent dự đoán", "",
+        "Mỗi hiệu lấy FAD của E3 đến phân phối sạch trừ FAD của hệ tham chiếu đến cùng phân phối. "
+        "C3 cân đều nguồn và chia trọng số cho các biến thể đủ điều kiện trong từng nguồn. "
+        "Cả hai FAD được tính lại trong mỗi lượt bootstrap. CI95 pointwise dùng 10.000 lượt theo nguồn, seed 20261120.",
+        "", "| Hệ tham chiếu | w | " + " | ".join(headings) + " |", "|---|---:|---:|---:|---:|",
+    ]
+    for i, reference in enumerate(references):
+        arms = PRACTICAL[1:] if reference == off else PRACTICAL
+        strengths = [int(a[-4:]) / 1000 for a in arms]
+        cells = {a: [] for a in arms}
+        color = "#185b60" if reference == "S" else "#644d88"
+        for j, scope in enumerate(scopes):
+            ax = axes[i, j]
+            ax.axhline(0, color="#67737a", linewidth=0.8)
+            if reference == "S" and scope == "FOCUS_union":
+                ax.axhline(0.02, color="#a85118", linestyle="--", linewidth=1)
+                ax.annotate("Biên +0,02", (0.02, 0.02), xycoords=("axes fraction", "data"),
+                            xytext=(0, 3), textcoords="offset points", color="#894215", fontsize=8)
+            means = []
+            for arm, x in zip(arms, strengths):
+                r = results.get((reference, scope, arm))
+                if not r or not r["mean"]:
+                    cells[arm].append("—")
+                    means.append(float("nan"))
+                    continue
+                point = float(r["mean"])
+                complete_row = r["status"] in ("COMPLETE", "MATCH", "INDEPENDENT_ESTIMATE") and r.get("coverage", "FULL") == "FULL"
+                interval = "[—]"
+                if r["lo"] and r["hi"]:
+                    low, high = float(r["lo"]), float(r["hi"])
+                    interval = f"[{low:+.5f}, {high:+.5f}]"
+                    if complete_row:
+                        ax.vlines(x, low, high, color=color, linewidth=1.3)
+                        ax.hlines((low, high), x-0.017, x+0.017, color=color, linewidth=1.3)
+                note = "" if complete_row else f" ({r['status']}, {r['n_sources']} nguồn, {r['n_pairs']} cặp)"
+                cells[arm].append(f"{point:+.5f} {interval}{note}")
+                means.append(point if complete_row else float("nan"))
+            ax.plot(strengths, means, "-o", color=color, linewidth=1.2, markersize=4)
+            if i == 0:
+                ax.set_title(headings[j], fontsize=10, loc="left")
+            if j == 0:
+                ax.set_ylabel(f"FAD E3 − {names[reference]}")
+            if i == len(references)-1:
+                ax.set_xlabel("Mức w")
+            ax.set_xlim(-0.065, 1.065)
+            ax.set_xticks([w/1000 for w in WEIGHTS], ["0", "0,25", "0,50", "0,75", "1"])
+            ax.spines[["top", "right"]].set_visible(False)
+        for arm, x in zip(arms, strengths):
+            lines.append(f"| {names[reference]} | {x:g} | " + " | ".join(cells[arm]) + " |")
     figure = "P1_FAD_E3.png"
     fig.savefig(out / figure, dpi=160)
     plt.close(fig)
-    focus = by_arm.get(("FOCUS_union", "IAD_SONIC_w1000"))
-    focus_text = ""
-    if focus and focus["hi"]:
-        upper = f"{float(focus['hi']):+.5f}".replace(".", ",")
-        focus_text = f"Ở w=1 trên {focus['n_sources']} nguồn FOCUS/vocal, cận trên CI95 của hiệu là {upper}. "
-    return [
-        "",
-        "## FAD-CLAP của E3 trên latent dự đoán",
-        "",
-        "Giá trị âm cho biết phân phối embedding của E3 gần phân phối sạch hơn theo FAD. "
-        "C3 cân đều nguồn, chia trọng số cho các biến thể đủ điều kiện rồi tính lại cả hai FAD trong mỗi lượt bootstrap. "
-        "Các cột dùng CI95 pointwise từ 10.000 lượt theo nguồn (seed 20261120). Các panel có nguồn chồng lấn.",
-        "",
-        "| w | " + " | ".join(headings) + " |",
-        "|---:|---:|---:|---:|",
-        *(
-            f"| {w/1000:g} | " + " | ".join(table[a]) + " |"
-            for w, a in zip(WEIGHTS, PRACTICAL)
-        ),
-        "",
-        f"![Hiệu FAD-CLAP E3 trừ S và CI95 theo nguồn qua năm mức w]({figure})",
-        "",
-        focus_text
-        + "Ở w=0, E3 tắt adapter và render FLOAT, còn S là bản tham chiếu PCM16. Chênh lệch giữa hai đầu ra ở w=0 "
-        "đã xuất hiện trước khi bật adapter. Đường ngang +0,02 là biên lập kế hoạch trên hợp FOCUS/vocal. "
-        "Cột bản phối có giọng dùng embedding của cả bản phối. "
-        f"[Bảng FAD-CLAP của C3]({report_link(path)}) · [Hai tham chiếu waveform tại w=0](../v33/PRECISION_AND_EXPORT.md)",
-    ]
+    verification = ""
+    if off in references:
+        reproduced = sum(r["status"] == "MATCH" for r in results.values())
+        added = sum(r["status"] == "INDEPENDENT_ESTIMATE" for r in results.values())
+        verification = (f"C3 đã tái lập {reproduced} hiệu so với S từ embedding gốc bằng SVD và ước lượng thêm "
+                        f"{added} hiệu so với E3 w=0 bằng cùng lượt lấy mẫu. ")
+    lines.extend(["", f"![Các hiệu FAD-CLAP theo hệ tham chiếu và CI95]({figure})", "",
+                  verification + "Biên lập kế hoạch +0,02 áp dụng cho hiệu E3 trừ S trên hợp FOCUS/vocal. "
+                  "E3 w=0 dùng cùng renderer FLOAT với các mức w dương. S là tham chiếu PCM16. "
+                  "Các panel chồng lấn theo nguồn. Cột bản phối có giọng dùng embedding của cả bản phối. "
+                  f"[FAD-CLAP của C3]({report_link(path)}) · [Hai tham chiếu waveform tại w=0](../v33/PRECISION_AND_EXPORT.md)"])
+    return lines
 
 
 def main():
@@ -619,8 +588,6 @@ def main():
     parser.add_argument(
         "--fad-summary",
         type=Path,
-        default=Path(__file__).resolve().parents[2]
-        / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv",
         help="C3's completed paired FAD analysis, delivered separately from the scalar scores",
     )
     args = parser.parse_args()
@@ -880,8 +847,14 @@ def main():
     if paired:
         lines.extend(practical_comparisons(paired_file, paired))
         lines.extend(focus_safeguards(args.csv.parent, paired))
-    if args.fad_summary.is_file():
-        lines.extend(fad_results(args.fad_summary, out))
+    fad = args.fad_summary
+    if fad is None:
+        base = Path(__file__).resolve().parents[2] / "outputs/lanes/c3/devfit32_v34"
+        fad = base / "sc203-c3-v34-fad-k4-r1/fad_k4.csv"
+        if not fad.is_file():
+            fad = base / "sc203-c3-v34-e3-reference-fad32-r1/fad32.csv"
+    if fad.is_file():
+        lines.extend(fad_results(fad, out))
     if args.donor_summary.is_file():
         lines.extend(donor_diagnostic(args.donor_summary))
     (out / "P1_PARETO.md").write_text("\n".join(lines) + "\n")

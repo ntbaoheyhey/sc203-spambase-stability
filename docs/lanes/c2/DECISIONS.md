@@ -233,3 +233,34 @@ R2 dừng đúng thời hạn sau 1.938 bước, trạng thái RESUME_REQUIRED. 
 IAD-S đủ 32 nguồn, 224 cặp và năm w, tổng 1.120 waveform. Cả 224 PCM tại w = 0 trùng E3 đúng X. Ở mỗi w dương, hai hệ cho PCM khác nhau trên cả 224 cặp. C3 có thể dùng lại điểm w = 0 theo từng cặp và giữ danh tính hai hệ. Diễn giải lợi ích riêng của X dựa trên hai hiệu fidelity tại cùng Audiobox PQ. [Gói IAD-S](../../../outputs/lanes/c2/requests/v34_iads_devfit32_full.json) · [Kết quả renderer](../../../outputs/lanes/c2/jobs/c2-v34-iads-fit32-r1/collected/iad-render-runtime/result.json)
 
 C3-v34-028 đã giao FAD-CLAP thực dụng trên hợp FOCUS/vocal, 28 nguồn và 140 cặp. FAD thấp hơn có lợi. Hiệu E3 trừ S là −0,05600 [CI95 −0,10373 đến −0,01555] ở w = 0,25 và +0,00227 [−0,03004 đến +0,03590] ở w = 1. Cận trên mô tả ở w = 1 cao hơn biên lập kế hoạch +0,02. Ở w = 0, hiệu là −0,05193 giữa output FLOAT của renderer và S tham chiếu PCM16. Mốc này giúp phân biệt chênh lệch đã có khi nhánh adapter tắt với chênh lệch khi tăng w. G1 dùng luật riêng sau khi khóa. Việc chọn w và có dùng loss cảm nhận hay không còn phụ thuộc PQ, fidelity, các baseline thực dụng và IAD-S. [Bảng FAD của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/d7ab51bdc90ae9edf83f1647f2087f17ffead30e/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv)
+
+## 2026-11-20T21:32:16Z — So waveform ở w = 0 với hai bản S
+
+C2 đã đối chiếu 32 nguồn, 224 cặp trên hai kênh của 1.320.960 mẫu đầu. So với S FLOAT cùng latent, sai khác tuyệt đối lớn nhất của w = 0 là 3,09944 × 10⁻⁶, bằng 0,102 bước PCM16. RMS trung bình cân đều nguồn là 9,23106 × 10⁻⁸ [CI95 7,49352 × 10⁻⁸ đến 1,10610 × 10⁻⁷]. Trên hợp FOCUS/vocal gồm 28 nguồn, 140 cặp, RMS là 9,86239 × 10⁻⁸ [7,90417 × 10⁻⁸ đến 1,19136 × 10⁻⁷].
+
+So với S PCM16 trên đủ 32 nguồn, RMS của w = 0 là 1,759643 × 10⁻⁵ [1,756120 × 10⁻⁵ đến 1,761445 × 10⁻⁵], so với 1,759613 × 10⁻⁵ [1,756088 × 10⁻⁵ đến 1,761417 × 10⁻⁵] giữa hai bản xuất S. Sai khác cực đại của w = 0 so với S PCM16 là 3,25292 × 10⁻⁵. Đơn vị PCM16 là 3,05176 × 10⁻⁵. Các khoảng dùng bootstrap theo nguồn. C3 cần đọc hiệu FAD tại w dương cùng với mốc w = 0 của chính renderer. Nguyên nhân của chênh lệch ở không gian embedding cần đối chiếu đường trích CLAP. [Kết quả CPU của C2](../../../outputs/lanes/c2/jobs/c2-v34-w0-reference32-r1/collected/w0-reference/result.json) · [Bảng FAD do C3 giao](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/d7ab51bdc90ae9edf83f1647f2087f17ffead30e/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv)
+
+## 2026-11-20T21:44:36Z — Đọc đường E3 thực dụng trước khi chọn vòng 2
+
+C3-v34-031 cho thấy E3 tăng fidelity so với S nhưng mất Audiobox PQ khi tăng w. Trên 32 nguồn, 224 cặp ở w = 1, Mel-SSIM tăng 0,14525 [CI95 0,12772 đến 0,16138], Multi-Mel-SNR tăng 0,6341 dB [0,3018 đến 0,9785] và PQ giảm 0,16773 [hiệu −0,26043 đến −0,06742]. Chênh lệch trực tiếp với M1 trên cùng 32 nguồn có hai hướng khác nhau. E3 tăng 0,02588 Mel-SSIM [0,00735 đến 0,04514] và giảm 3,416 dB Multi-Mel-SNR [hiệu −5,107 đến −1,693]. Phép so PQ với M1 mới có bốn nguồn.
+
+Tại w = 1, trên bốn nguồn đã có toàn lưới blend (28 cặp), hiệu E3 trừ blend tại PQ 7,0720 là +0,08678 Mel-SSIM [0,02799 đến 0,13583] và +0,9772 dB [0,2823 đến 1,8864]. Đủ giao ở 10.000 lượt bootstrap. Kết quả này dùng latent dự đoán của E3. Cần đủ lưới blend trên 32 nguồn để đọc hiệu cùng PQ cho toàn DEV_FIT32. [Bảng hiệu ghép của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/524682e76635d2d71937fd7a06ec5ab2a60a5058/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_paired.csv)
+
+Ở w = 0,25 trên hợp FOCUS/vocal, 28 nguồn và 140 cặp, PQ trừ S là −0,0107 [−0,0402 đến 0,0180], Mel-SSIM +0,04285 [0,03501 đến 0,05092] và Multi-Mel-SNR +0,5807 dB [0,3813 đến 0,8210]. Raw KL trừ S là +0,0000776 [0,0000383 đến 0,0001199]. Ở w = 1, raw KL tăng +0,000825 [0,000610 đến 0,001058], vượt biên lập kế hoạch +0,0002743315 ngay cả ở cận dưới mô tả.
+
+Sai số thuộc tính E3 trừ S trên các hàng đơn lỗi đủ điều kiện được ghi dưới đây. Giá trị dương nghĩa là sai số tăng. Mỗi cột dùng CI95 theo nguồn.
+
+| Loại | n nguồn | w = 0,25 | w = 1 |
+|---|---:|---:|---:|
+| dark | 8 | −0,00023 [−0,00147 đến 0,00104] | −0,00018 [−0,00152 đến 0,00093] |
+| xband | 8 | 0,00432 [0,00047 đến 0,01153] | 0,01442 [0,00451 đến 0,02921] |
+| comp | 5 | −0,00194 [−0,00326 đến −0,00054] | −0,00472 [−0,01244 đến 0,00301] |
+| volume | 17 | −0,00059 [−0,00176 đến 0,00045] | 0,00134 [−0,00531 đến 0,00840] |
+
+Trên xband ở w = 1, sai số cosin tăng so với S. Dấu này phù hợp với giả thuyết một phần lỗi phổ của X trở lại output. Ba loại còn lại có các khoảng chứa 0 ở mức này. Cổng theo nhãn là giả thuyết phù hợp với sự khác nhau này. PQ giảm ở w lớn cũng đáp ứng điều kiện chuẩn bị loss cảm nhận. C2 giữ cả hai phương án ở mức chuẩn bị. Quyết định dùng lượt huấn luyện vòng 2 cần thêm đường blend, IAD-S tại PQ khớp, DFT0 và endpoint vocal. [Bảng lỗi theo loại của C3](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/524682e76635d2d71937fd7a06ec5ab2a60a5058/outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-scalar32-r1/e3_type_errors.csv)
+
+## 2026-11-20T21:56:09Z — Ưu tiên đối chiếu w = 0,25 trên đường PQ đầy đủ
+
+C2 đã đọc P1 tại 9d9cb5b3e0. Trên hợp FOCUS/vocal, w = 0,25 là mức dương duy nhất mà toàn bộ CI95 của hiệu KL nằm dưới biên lập kế hoạch +0,0002743315. Ở w = 0,50, khoảng [0,000217 đến 0,000413] cắt biên. Ở w = 0,75 và 1, cả khoảng nằm trên biên. C2 ưu tiên kiểm w = 0,25 khi đủ các nội điểm PQ. Trên bốn nguồn hiện có, phép ghép với blend ở mức này mất giao trong 1.865/10.000 lượt. Tại PQ trung bình của M1 trên bốn nguồn, C1 báo hiệu E3 nội suy +0,0165 Mel-SSIM và −0,787 dB Multi-Mel-SNR, chưa có CI. [P1 của C1](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/9d9cb5b3e0ef62ba0de376fb55f6e4d823bbd302/docs/v34/P1_PARETO.md)
+
+Theo C3-v34-033, trên 28 nguồn FOCUS/140 cặp, FAD của E3 trừ chính renderer khi tắt adapter là −0,00407 [CI95 −0,03970 đến +0,01790] ở w = 0,25 và +0,05421 [+0,00785 đến +0,09867] ở w = 1. Ở w = 1, hiệu là +0,06800 [+0,03632 đến +0,10691] trên toàn bộ 32 nguồn và +0,06732 [+0,00981 đến +0,12374] trên 17 bản phối vocal. C3 dùng cùng lượt bootstrap cho cả hai FAD. C2 dành lượt thiết kế còn lại đến khi IAD-S và blend đủ nguồn cho phép đọc hiệu ở cùng PQ. Hai so sánh này có thể đổi quyết định dùng checkpoint vòng 1, học cổng theo lỗi, hay đổi loss. Bằng chứng để chọn nhánh stem phụ thuộc thêm endpoint của ba separator. [Bảng K4 của C3](https://www.kaggle.com/code/vanthinhh/sc203-c3-v34-fad-k4-r1/output)

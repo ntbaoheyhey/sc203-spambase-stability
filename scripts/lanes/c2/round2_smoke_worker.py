@@ -3,39 +3,9 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
-import subprocess
 import sys
-import tarfile
 import tempfile
 import time
-
-
-def install_vocal_runtime(pins, work):
-    from iad.round2 import HTDEMUCS_FILE, HTDEMUCS_SHA
-    archive = find_input('analysis-wheels.bin', pins['archive_sha256'])
-    wheels = []
-    with tarfile.open(archive) as source:
-        for entry in pins['files']:
-            name = entry['filename']
-            if Path(name).name != name:
-                raise ValueError('Invalid wheel name')
-            member = source.getmember(name)
-            if not member.isfile() or member.size != entry['bytes']:
-                raise ValueError('Incorrect wheel in the private runtime')
-            path = work/name
-            with source.extractfile(member) as stream, path.open('wb') as target:
-                shutil.copyfileobj(stream, target)
-            if digest(path) != entry['sha256']:
-                raise ValueError('Wheel differs from the C4 runtime')
-            wheels.append(str(path))
-    submitit = pins['submitit']
-    wheels.append(str(find_input('k0-stage/wheels/'+submitit['filename'],submitit['sha256'])))
-    subprocess.run([sys.executable,'-m','pip','install','-q','--no-index','--no-deps',*wheels],check=True)
-    cache = work/'torch'/'hub'/'checkpoints'
-    cache.mkdir(parents=True)
-    os.environ['TORCH_HOME'] = str(work/'torch')
-    (cache/HTDEMUCS_FILE).symlink_to(find_input(HTDEMUCS_FILE,HTDEMUCS_SHA))
 
 
 def smoke_rows(data):
@@ -141,7 +111,7 @@ def main_round2_smoke(spec, files):
         with tempfile.TemporaryDirectory(prefix='iad-smoke-') as temporary:
             stage='separator runtime'
             if not feature_smoke:
-                install_vocal_runtime(spec['separator'], Path(temporary))
+                install_vocal_runtime(spec['separator'], Path(temporary), find_input)
             data=spec['c3_data']
             train_path,train_root=bind_manifest(data,files,mounts,working/'iad-inputs')
             dev_path=find_input('c3-v33-latents/result.json',spec['dev_latent']['result_sha256'])

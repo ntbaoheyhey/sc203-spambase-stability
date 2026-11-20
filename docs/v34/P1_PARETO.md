@@ -240,19 +240,23 @@ Biên áp dụng cho cận trên, riêng ViSQOL dùng cận dưới. Ô trống 
 
 ## FAD-CLAP của E3 trên latent dự đoán
 
-Giá trị âm cho biết phân phối embedding của E3 gần phân phối sạch hơn theo FAD. C3 cân đều nguồn, chia trọng số cho các biến thể đủ điều kiện rồi tính lại cả hai FAD trong mỗi lượt bootstrap. Các cột dùng CI95 pointwise từ 10.000 lượt theo nguồn (seed 20261120). Các panel có nguồn chồng lấn.
+Mỗi hiệu lấy FAD của E3 đến phân phối sạch trừ FAD của hệ tham chiếu đến cùng phân phối. C3 cân đều nguồn và chia trọng số cho các biến thể đủ điều kiện trong từng nguồn. Cả hai FAD được tính lại trong mỗi lượt bootstrap. CI95 pointwise dùng 10.000 lượt theo nguồn, seed 20261120.
 
-| w | DEV_FIT32 · 32 nguồn, 224 cặp | FOCUS/vocal · 28 nguồn, 140 cặp | Bản phối có giọng · 17 nguồn, 119 cặp |
-|---:|---:|---:|---:|
-| 0 | -0.05131 [-0.07596, -0.02542] | -0.05193 [-0.07717, -0.02179] | -0.03879 [-0.06969, +0.00353] |
-| 0.25 | -0.04407 [-0.07207, -0.01641] | -0.05600 [-0.10373, -0.01555] | -0.02382 [-0.05504, +0.01417] |
-| 0.5 | -0.03759 [-0.06029, -0.00975] | -0.04803 [-0.09084, -0.00938] | -0.01804 [-0.04463, +0.01893] |
-| 0.75 | -0.01890 [-0.03645, +0.00613] | -0.02898 [-0.05867, +0.00071] | -0.00329 [-0.02695, +0.02791] |
-| 1 | +0.01669 [-0.00197, +0.04304] | +0.00227 [-0.03004, +0.03590] | +0.02853 [-0.00126, +0.06353] |
+| Hệ tham chiếu | w | DEV_FIT32 · 32 nguồn, 224 cặp | FOCUS/vocal · 28 nguồn, 140 cặp | Bản phối có giọng · 17 nguồn, 119 cặp |
+|---|---:|---:|---:|---:|
+| S (PCM16) | 0 | -0.05131 [-0.07596, -0.02542] | -0.05193 [-0.07717, -0.02179] | -0.03879 [-0.06969, +0.00353] |
+| S (PCM16) | 0.25 | -0.04407 [-0.07207, -0.01641] | -0.05600 [-0.10373, -0.01555] | -0.02382 [-0.05504, +0.01417] |
+| S (PCM16) | 0.5 | -0.03759 [-0.06029, -0.00975] | -0.04803 [-0.09084, -0.00938] | -0.01804 [-0.04463, +0.01893] |
+| S (PCM16) | 0.75 | -0.01890 [-0.03645, +0.00613] | -0.02898 [-0.05867, +0.00071] | -0.00329 [-0.02695, +0.02791] |
+| S (PCM16) | 1 | +0.01669 [-0.00197, +0.04304] | +0.00227 [-0.03004, +0.03590] | +0.02853 [-0.00126, +0.06353] |
+| E3 w=0 (FLOAT) | 0.25 | +0.00724 [-0.00317, +0.01814] | -0.00407 [-0.03970, +0.01790] | +0.01497 [+0.00014, +0.03059] |
+| E3 w=0 (FLOAT) | 0.5 | +0.01372 [-0.00000, +0.03209] | +0.00391 [-0.02765, +0.02867] | +0.02075 [-0.00352, +0.04800] |
+| E3 w=0 (FLOAT) | 0.75 | +0.03241 [+0.01260, +0.05853] | +0.02296 [-0.00604, +0.05084] | +0.03550 [-0.00103, +0.07235] |
+| E3 w=0 (FLOAT) | 1 | +0.06800 [+0.03632, +0.10691] | +0.05421 [+0.00785, +0.09867] | +0.06732 [+0.00981, +0.12374] |
 
-![Hiệu FAD-CLAP E3 trừ S và CI95 theo nguồn qua năm mức w](P1_FAD_E3.png)
+![Các hiệu FAD-CLAP theo hệ tham chiếu và CI95](P1_FAD_E3.png)
 
-Ở w=1 trên 28 nguồn FOCUS/vocal, cận trên CI95 của hiệu là +0,03590. Ở w=0, E3 tắt adapter và render FLOAT, còn S là bản tham chiếu PCM16. Chênh lệch giữa hai đầu ra ở w=0 đã xuất hiện trước khi bật adapter. Đường ngang +0,02 là biên lập kế hoạch trên hợp FOCUS/vocal. Cột bản phối có giọng dùng embedding của cả bản phối. [Bảng FAD-CLAP của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv) · [Hai tham chiếu waveform tại w=0](../v33/PRECISION_AND_EXPORT.md)
+C3 đã tái lập 15 hiệu so với S từ embedding gốc bằng SVD và ước lượng thêm 12 hiệu so với E3 w=0 bằng cùng lượt lấy mẫu. Biên lập kế hoạch +0,02 áp dụng cho hiệu E3 trừ S trên hợp FOCUS/vocal. E3 w=0 dùng cùng renderer FLOAT với các mức w dương. S là tham chiếu PCM16. Các panel chồng lấn theo nguồn. Cột bản phối có giọng dùng embedding của cả bản phối. [FAD-CLAP của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-fad-k4-r1/fad_k4.csv) · [Hai tham chiếu waveform tại w=0](../v33/PRECISION_AND_EXPORT.md)
 
 ## IAD-shuffle trên latent dự đoán
 

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import time
+import tempfile
 
 
 def sonic_input(relative,expected_hash):
@@ -20,6 +21,7 @@ def main_sonic(spec,files):
     out=working/'iad-train';out.mkdir(exist_ok=True)
     code=working/'iad-code';code.mkdir(exist_ok=False)
     started=time.monotonic();stage='SOURCE_SETUP'
+    vocal_runtime = None
     try:
         for name,body in files.items():
             relative=Path(name)
@@ -28,6 +30,10 @@ def main_sonic(spec,files):
             target=code/relative;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(body)
         sys.path.insert(0,str(code));stage='GPU_PREFLIGHT';gpu_preflight()
         stage='OFFLINE_RUNTIME';runtime=k0_wheel_runtime(spec)
+        if spec.get('separator'):
+            stage = 'VOCAL_RUNTIME'
+            vocal_runtime = tempfile.TemporaryDirectory(prefix='iad-vocal-runtime-')
+            install_vocal_runtime(spec['separator'], Path(vocal_runtime.name), sonic_input)
         (out/'runtime.json').write_text(json.dumps(runtime,indent=2)+'\n')
         import torch
         torch.set_num_threads(2)
@@ -88,5 +94,8 @@ def main_sonic(spec,files):
         (out/'failure.json').write_text(json.dumps(result,indent=2)+'\n')
         if not (out/'result.json').exists():(out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
         raise
+    finally:
+        if vocal_runtime is not None:
+            vocal_runtime.cleanup()
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result),flush=True)

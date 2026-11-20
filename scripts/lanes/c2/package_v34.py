@@ -21,6 +21,8 @@ BASE_RENDER = JOBS / 'c2-iad-render-e3-p001-r1'
 C3_PIN = 'a99d3003627b1c4c4ebfed32b5bed1f661c405bc'
 WAVES = 'vanthinhh/sc203-c3-v33-stage-fit-r3'
 LATENTS = 'cementtttt/sc203-c3-v33-latent-fit-p001-r2'
+ROUND2_VARIANTS = {'prompt-vocal': ('labels', 'stem'), 'no-prompt': ('null', 'stem'),
+                   'no-vocal': ('labels', 'null')}
 
 
 def sha(data):
@@ -65,9 +67,13 @@ def package_job(args, spec, files, workers, entry, mounts, scope, result, collec
         kernel_sources=list(dict.fromkeys(mounts))))
     if entry == 'main_render':
         planned_sources = sum(part['n_sources'] for part in spec['segments'])
-        purpose = 'Render ' + spec.get('conditioning',{}).get('x_source','x') + ' at five strengths'
+        condition = spec.get('round2_variant', spec.get('conditioning',{}).get('x_source','x'))
+        purpose = 'Render ' + condition + ' at five strengths'
     elif entry == 'main_sonic':
-        planned_sources, purpose = spec['recipe']['require_sources'], 'Train matched IAD-S'
+        planned_sources = spec['recipe']['require_sources']
+        purpose = 'Train ' + spec.get('round2_variant', 'matched IAD-S')
+    elif entry == 'main_w0_reference':
+        planned_sources, purpose = 32, 'Compare off-path PCM with the FLOAT and PCM16 references'
     else:
         planned_sources = 4
         purpose = 'TRAIN and DEV_FIT mechanics: ' + spec.get('smoke_kind','prompt_vocal')
@@ -91,34 +97,81 @@ def pinned_control_code(files, commit):
     files[Path(test).name] = subprocess.check_output(['git','show',commit+':'+test], cwd=ROOT).decode()
 
 
-def train_s(args):
+def w0_reference(args):
+    request = read_json(OUT/'requests/v34_iads_devfit32_full.json')
+    if request['split'] != 'DEV_FIT' or request['n_pairs'] != 224:
+        raise ValueError('The completed IAD-S release is required')
+    off = 'IAD_S_SONIC_w0000'
+    items = []
+    for row in request['items']:
+        pin = row['arms'][off]
+        if pin['pcm_float32_sha256'] != row['paired_correct_x'][off]['pcm_float32_sha256']:
+            raise ValueError('Expected an identical off output across both systems')
+        single = (len(row['types']) == 1 and row['types'][0] in {'dark','xband','comp','volume'}
+                  and not row['hidden_clipping'][0])
+        items.append(dict(row_id=row['row_id'], source_id=row['source_id'], off_path=pin['path'],
+                          s_float_sha256=row['conditioning']['sha256'], focus=single or row['vocal_label']=='vocal'))
+    render = [r for r in request['kernel_sources'] if r != WAVES]
+    _, original = read_spec((BASE_RENDER/'run.py').read_text())
+    mounts = [*render, original['latent']['kernel_ref'], LATENTS]
+    spec = dict(items=items, checkpoint_sha256=request['renderer_provenance']['checkpoint_sha256'],
+                code_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())
+    result = 'w0-reference/result.json'
+    package_job(args, spec, {}, ['w0_reference_worker.py'], 'main_w0_reference', mounts, 'DEV_FIT',
+                result, [result], gpu=False)
+
+
+def add_separator_runtime(spec, mounts, workers):
+    pin_path = 'ddc0f72a61a2cb8a05534eb97afb392c5a61f7da:src/lanes/c4/eval/separator_pins.json'
+    c4 = json.loads(subprocess.check_output(['git', 'show', pin_path], cwd=ROOT))
+    pins = dict(c4['analysis_wheels'])
+    pins['submitit'] = next(w for w in c4['wheels']['files'] if w['package'] == 'submitit')
+    spec['separator'] = pins
+    workers.append('vocal_runtime_worker.py')
+    mounts.append('lquangnhtt/sc203-v25-t6-vocals-train198-r1')
+    return c4['dataset_sources']
+
+
+def train_adapter(args):
     base = JOBS / 'c2-iad-e3-r1'
     files, spec = bundle_files(base)
     spec['code_commit'] = subprocess.check_output(['git','rev-parse','HEAD'], cwd=ROOT, text=True).strip()
-    spec['recipe']['x_source'] = 's_reencode'
     spec['recipe']['session_seconds'] = min(spec['recipe']['session_seconds'], args.timeout - 180)
-    spec['smoke_steps'] = 2
-    observed = read_json(base/'collected/iad-train/result.json')
-    spec['trainable_parameters'] = observed['architecture']['trainable_parameters']
     mounts = read_json(base/'kernel-metadata.json')['kernel_sources']
+    workers = ['k0_wheel_runtime.py', 'gpu_preflight.py', 'iad_sonic_worker.py']
+    datasets = []
+    if args.task == 'train-round2':
+        prompt, vocal = ROUND2_VARIANTS[args.variant]
+        spec['round2_variant'] = args.variant
+        spec['recipe'].update(x_source='x', prompt_mode=prompt, vocal_mode=vocal)
+        smoke = read_json(JOBS/'c2-v34-round2-smoke-r1/collected/iad-round2-smoke/result.json')
+        match, = [v for v in smoke['variants'] if (v['prompt_mode'], v['vocal_mode']) == (prompt, vocal)]
+        spec['trainable_parameters'] = match['trainable_parameters']
+        if vocal == 'stem':
+            datasets = add_separator_runtime(spec, mounts, workers)
+    else:
+        spec['recipe']['x_source'] = 's_reencode'
+        spec['smoke_steps'] = 2
+        observed = read_json(base/'collected/iad-train/result.json')
+        spec['trainable_parameters'] = observed['architecture']['trainable_parameters']
     if args.resume_job:
         previous = JOBS / args.resume_job
         result = read_json(previous/'collected/iad-train/result.json')
         _, previous_spec = read_spec((previous/'run.py').read_text())
-        if (result['status'] != 'RESUME_REQUIRED' or result.get('x_source') != 's_reencode'
+        if (result['status'] != 'RESUME_REQUIRED' or result.get('x_source') != spec['recipe']['x_source']
                 or result['step'] >= spec['recipe']['steps']
+                or previous_spec.get('separator') != spec.get('separator')
                 or {k:v for k,v in previous_spec['recipe'].items() if k != 'session_seconds'}
                 != {k:v for k,v in spec['recipe'].items() if k != 'session_seconds'}
                 or previous_spec['c3_data'] != spec['c3_data']):
-            raise ValueError('Expected a partial matching IAD-S run')
+            raise ValueError('Expected a partial run with the same conditioning, training recipe and release')
         spec['code_commit'] = previous_spec['code_commit']
         spec['resume'] = dict(kernel_ref=previous_spec['kernel_ref'], checkpoint_sha256=result['checkpoint_sha256'])
         mounts.append(previous_spec['kernel_ref'])
     pinned_control_code(files, spec['code_commit'])
-    workers = ['k0_wheel_runtime.py', 'gpu_preflight.py', 'iad_sonic_worker.py']
     result = 'iad-train/result.json'
     collect = [result,'iad-train/control_smoke.json','iad-train/failure.json','iad-train/recipe.json']
-    package_job(args, spec, files, workers, 'main_sonic', mounts, 'POOL_TRAIN', result, collect)
+    package_job(args, spec, files, workers, 'main_sonic', mounts, 'POOL_TRAIN', result, collect, datasets=datasets)
 
 
 def round2_smoke(args):
@@ -139,13 +192,7 @@ def round2_smoke(args):
         workers.append('feature_smoke_worker.py')
         result='iad-feature-smoke/result.json'
     else:
-        pin_path = 'ddc0f72a61a2cb8a05534eb97afb392c5a61f7da:src/lanes/c4/eval/separator_pins.json'
-        c4 = json.loads(subprocess.check_output(['git','show',pin_path], cwd=ROOT))
-        separator = dict(c4['analysis_wheels'])
-        separator['submitit'] = next(w for w in c4['wheels']['files'] if w['package']=='submitit')
-        spec['separator']=separator
-        mounts.append('lquangnhtt/sc203-v25-t6-vocals-train198-r1')
-        datasets=c4['dataset_sources']
+        datasets = add_separator_runtime(spec, mounts, workers)
         result='iad-round2-smoke/result.json'
     package_job(args,spec,files,workers,'main_round2_smoke',mounts,'POOL_TRAIN+DEV_FIT',result,[result],
                 gpu=False,datasets=datasets)
@@ -170,30 +217,48 @@ def expand_render(args):
     spec['latent'].update(kernel_ref=LATENTS, result_sha256=latent_sha)
     spec.update(profile='full', timeout_s=args.timeout, row_start=28, row_count=196, render_devices=args.render_devices)
     mounts = read_json(BASE_RENDER / 'kernel-metadata.json')['kernel_sources'][:3] + [WAVES, LATENTS]
+    workers = ['k0_wheel_runtime.py', 'gpu_preflight.py', 'render_segments.py', 'iad_render_worker.py']
+    datasets = []
     first_shard = 2
-    if args.x_source != 'x':
+    if args.x_source == 's_reencode' and not args.training_job:
+        raise ValueError('An actual completed IAD-S checkpoint is required')
+    if args.x_source != 'x' or args.training_job:
         first_shard = 1
         spec['code_commit'] = subprocess.check_output(['git','rev-parse','HEAD'], cwd=ROOT, text=True).strip()
         spec['conditioning'] = {'x_source': args.x_source, 'shuffle_seed': 20333}
         mounts.append(first_latent['kernel_ref'])
-        if args.x_source == 's_reencode':
-            if not args.training_job:
-                raise ValueError('An actual completed IAD-S checkpoint is required')
+        if args.training_job:
             trained = JOBS / args.training_job
             result = read_json(trained/'collected/iad-train/result.json')
             _, training_spec = read_spec((trained/'run.py').read_text())
+            trained_on = 'x' if args.x_source == 'shuffled' else args.x_source
             if (result['status'] != 'COMPLETE' or result['step'] != spec['training']['steps']
-                    or result.get('x_source') != 's_reencode' or result['sources'] != 147
+                    or result.get('x_source', 'x') != trained_on or result['sources'] != 147
+                    or result['no_x'] or result['latent_source'] != 'sonic'
                     or training_spec['c3_data'] != spec['training']['c3_data']):
-                raise ValueError('IAD-S training checkpoint differs from the E3 cohort or budget')
+                raise ValueError('Training checkpoint differs from the requested condition, cohort or budget')
+            variant = training_spec.get('round2_variant')
+            if variant:
+                arch = result['architecture']
+                if (variant not in ROUND2_VARIANTS
+                        or (arch.get('prompt_mode'), arch.get('vocal_mode')) != ROUND2_VARIANTS[variant]
+                        or arch['trainable_parameters'] != training_spec['trainable_parameters']):
+                    raise ValueError('The trained prompt/vocal branches differ from the selected variant')
+                spec['round2_variant'] = variant
+                if arch['vocal_mode'] == 'stem':
+                    datasets = add_separator_runtime(spec, mounts, workers)
+                    if spec['separator'] != training_spec['separator']:
+                        raise ValueError('The render and training separator pins differ')
             spec['training'].update(kernel_ref=training_spec['kernel_ref'], checkpoint_sha256=result['checkpoint_sha256'])
             mounts[1] = training_spec['kernel_ref']
-            spec['code_commit'] = training_spec['code_commit']
+            if variant or trained_on == 's_reencode':
+                spec['code_commit'] = training_spec['code_commit']
         pinned_control_code(files, spec['code_commit'])
     segments = []
+    condition_name = '-'.join(filter(None, [spec.get('round2_variant'), args.x_source]))
     for shard in range(first_shard, 9):
         index = (shard - 1) * 28
-        segments.append(dict(name=f'iad-{args.x_source}-p{shard:03d}', row_start=index, row_ids=ids[index:index+28],
+        segments.append(dict(name=f'iad-{condition_name}-p{shard:03d}', row_start=index, row_ids=ids[index:index+28],
                              n_sources=len({row['source_id'] for row in rows[index:index+28]})))
     if first_shard == 1:
         segments[0]['latent'] = first_latent
@@ -206,6 +271,7 @@ def expand_render(args):
         if (prior_spec['kernel_ref'] != previous['kernel_ref']
                 or prior_spec['training'] != spec['training'] or prior_spec['dev'] != spec['dev']
                 or prior_spec['latent'] != spec['latent'] or prior_spec['strengths'] != spec['strengths']
+                or prior_spec.get('separator') != spec.get('separator')
                 or prior_spec.get('conditioning', {}) != spec.get('conditioning', {})):
             raise ValueError('Resume requires the original model inputs, condition and strength grid')
         # The remaining source groups run the same numerical code as the finished groups.
@@ -220,8 +286,7 @@ def expand_render(args):
     result = 'iad-render-runtime/result.json'
     collect = [result, 'iad-render-runtime/progress.json']
     collect.extend(p['name']+'/scoring_request.json' for p in segments)
-    workers = ['k0_wheel_runtime.py', 'gpu_preflight.py', 'render_segments.py', 'iad_render_worker.py']
-    package_job(args, spec, files, workers, 'main_render', mounts, 'DEV_FIT', result, collect)
+    package_job(args, spec, files, workers, 'main_render', mounts, 'DEV_FIT', result, collect, datasets=datasets)
 
 
 if __name__ == '__main__':
@@ -231,18 +296,23 @@ if __name__ == '__main__':
     parser.add_argument('--timeout', type=int, default=10800)
     parser.add_argument('--claim-id', default='C1b')
     parser.add_argument('--resume-job')
-    parser.add_argument('--task', choices=('render','train-s','round2-smoke','feature-smoke'), default='render')
+    parser.add_argument('--task', choices=('render','train-s','train-round2','round2-smoke','feature-smoke','w0-reference'), default='render')
+    parser.add_argument('--variant', choices=ROUND2_VARIANTS)
     parser.add_argument('--x-source', choices=('x','s_reencode','shuffled'), default='x')
     parser.add_argument('--training-job')
     parser.add_argument('--render-devices',type=int,choices=(1,2),default=1)
     args = parser.parse_args()
     if not args.job_id.startswith('c2-v34-') or Path(args.job_id).name != args.job_id:
         parser.error('Expected a C2 v34 job ID')
-    if args.task == 'train-s':
+    if (args.task == 'train-round2') != bool(args.variant):
+        parser.error('Choose one --variant for --task train-round2')
+    if args.task in ('train-s', 'train-round2'):
         if args.timeout <= 360:
             parser.error('Allow time for a training checkpoint and output finalization')
-        train_s(args)
+        train_adapter(args)
     elif args.task in ('round2-smoke','feature-smoke'):
         round2_smoke(args)
+    elif args.task == 'w0-reference':
+        w0_reference(args)
     else:
         expand_render(args)

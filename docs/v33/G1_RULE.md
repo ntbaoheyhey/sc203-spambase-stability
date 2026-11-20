@@ -93,7 +93,7 @@ Trên 28 nguồn FOCUS/vocal, cận dưới CI95 pointwise của KL thô trừ S
 
 ### FAD của E3 trên DEV_FIT trước cổng
 
-Trên hợp FOCUS/vocal (28 nguồn, 140 cặp), CI95 pointwise của FAD-CLAP E3 trừ S ở w=1 là [−0,03004 đến +0,03590], với hiệu +0,00227. Cận trên vượt biên lập kế hoạch +0,02. Khi adapter tắt (w=0), hiệu đã là −0,05193 [−0,07717 đến −0,02179] giữa E3 FLOAT và S PCM16. Với mỗi lượt bootstrap, C3 lấy cùng nguồn để tính lại cả hai FAD, chia đều trọng số của nguồn cho những biến thể đủ điều kiện. Đây là số thăm dò của DEV_FIT. Quyết định G1 dùng cận một phía và toàn bộ luật trên panel gate sau freeze. C1-100 yêu cầu thêm hiệu so với E3 w=0 và lần tính lại dành cho bản thảo. [FAD theo năm mức w và ba quần thể](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv)
+Trên hợp FOCUS/vocal (28 nguồn, 140 cặp), CI95 pointwise của FAD-CLAP E3 trừ S ở w=1 là [−0,03004 đến +0,03590], với hiệu +0,00227. Cận trên vượt biên lập kế hoạch +0,02. Khi adapter tắt (w=0), hiệu đã là −0,05193 [−0,07717 đến −0,02179] giữa E3 FLOAT và S PCM16. Với mỗi lượt bootstrap, C3 lấy cùng nguồn để tính lại cả hai FAD, chia đều trọng số của nguồn cho những biến thể đủ điều kiện. Đây là số thăm dò của DEV_FIT. Quyết định G1 dùng cận một phía và toàn bộ luật trên panel gate sau freeze. C3-v34-033 đã tái lập đủ 15 hiệu so với S. Trong cùng lượt tính độc lập, hiệu w=1 trừ w=0 của E3 là +0,05421 [CI95 +0,00785 đến +0,09867] trên hợp FOCUS. Mốc này đo thay đổi khi bật adapter. Biên G1 vẫn áp cho E3 trừ S. [Hai hệ tham chiếu FAD](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-fad-k4-r1/fad_k4.csv) [FAD theo năm mức w và ba quần thể](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-e3-reference-fad32-r1/fad32.csv)
 
 ### Power mô phỏng trên pilot oracle
 
