@@ -86,7 +86,6 @@ monofont: Menlo
 colorlinks: true
 toc-title: "Mục lục"
 header-includes:
-  - \usepackage{seqsplit}
   - \emergencystretch=4em
   - \AtBeginDocument{\raggedright}
   - \setlength{\parskip}{0.35em}
@@ -123,7 +122,13 @@ gốc giữ đầy đủ tables, missingness, prereg và mọi giới hạn khoa
     text = text.rstrip() + '\n'
     output.write_text(text)
     # Long identifiers may wrap in PDF; scientific prose and numbers are unchanged.
-    rendered = re.sub(r'`([^`\n]{30,})`', lambda m: '\\texttt{\\seqsplit{' + m[1].replace('_', r'\_') + '}}', text)
+    def wrap_identifier(match):
+        escaped = {'\\': r'\textbackslash{}', '_': r'\_', '%': r'\%',
+            '&': r'\&', '#': r'\#', '$': r'\$', '{': r'\{', '}': r'\}',
+            '~': r'\textasciitilde{}', '^': r'\textasciicircum{}'}
+        body = r'\allowbreak{}'.join(escaped.get(c, c) for c in match[1])
+        return r'\texttt{' + body + '}'
+    rendered = re.sub(r'`([^`\n]{30,})`', wrap_identifier, text)
     (qa / 'render.md').write_text(rendered)
     command = ['pandoc', str(qa/'render.md'), '--from=markdown', '--pdf-engine=xelatex', '--table-of-contents', '--toc-depth=1', '--verbose', '-o', str(pdf)]
     proc = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
