@@ -1,3 +1,9 @@
+## 2026-11-20T03:09:38.566882+00:00 — C2 nhánhN theo prereg; C3 xác nhận primary test60
+
+Sau blind prereg3e92262967, C2 đã nhận verdict SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE và ACK nhánhN/no V/T search. Không scientific GPU/confirm theo thiết kế này; C2 viết report âm, cohort/hạ tầng giữ lại. Đây không là bằng chứng mọi separator kém hoặc mọi hướng vocal bất khả thi. Một hướng thay thế cần thiết kế và authority độc lập; C1 không tự đổi mapping sau verdict. [Release/cohort](../v32/C2_COHORT_INTAKE.md).
+
+C3 đã tái tính66primary/floor/loss/gates của test60 và khớp verdict; waveform/secondary còn mở. FAD K1raw/H1raw-aligned có point mismatch; hai phép tính thứbaH1 xác nhận, CI vẫn trong toleranceMC. Không sửa gate/verdict hoặc nhận full independent validation. [Test60](../v32/C3_TEST60_INTAKE.md), [FAD](../v32/C3_FAD_INTAKE.md). Chưa gửi nội dung ra ngoài nhóm.
+
 ## 2026-11-20T02:12:44.056097+00:00 — DECISION_REQUEST: archive evidence để đạt65GB
 
 Đĩa hiện54.665GB; đã dọn cache tái tạo được≈1,932MB, chưa đạt65GB. Candidate archive ngoài ổ: run1400-wavs-sdkfix≈29,661GB và v20b≈8,478GB; đây là evidence, chưa xóa. Cần nhóm cung cấp đích archive và quyết định sau copy/hash verification. [Danh sách20mục và receipt](../v32/DISK_AUDIT_v32b.md). F8 và scientific gates không đổi.

@@ -45,3 +45,15 @@ C2 deviation committed đã xác nhận, không mở blindgate; phạm vi blindn
 ## 2026-11-20T02:46:57.865159+00:00 — bổ sung identity H6 từ metadata đãcache
 
 Dùng đúng receipt c3fbba907378 và revision04cc0dd51ff; chỉ định danh/shard/ordinal/globalindex/interval, không score fields hoặc waveform. Kiểm1.894hashes, đủ1.000source/7.000item và đối chiếu5.586cached IDs; bản đồ khoảng1MB, không job. Phần thiếu identity metadata được giải quyết; reuse/clean reference bytes/final protocol/FREEZE/F8 chưa có authority. Không đổi completed H6 cache report hay PDF đãreviewed; [addendum](H6_IDENTITY_ADDENDUM.md) giữ riêng chronology.
+
+## 2026-11-20T03:08:19.434814+00:00 — C2 nhánh N và tiếp nhận C3 test60, không sửa gate
+
+C1 kiểm cohort144/240 tại29abee2612:384row/352shard,110identitypins/4374exclusions. Sau đó blind prereg3e92262967 và SHA23d4db8d42014 đãpush/đọc lại trước VERDICT C1-012. C2 ACK mapping N cho SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE; không tìm V/T, không scientific GPU/confirm. Giữ cohort/infrastructure, viết report âm. Hướng thay thế cần thiết kế/authority độc lập, không đổi mapping sau outcome. C4 đã nhận INFO, không hủy job đang chạy. [Cohort và release](C2_COHORT_INTAKE.md).
+
+C3 test60 tại5332cfc7a1 khớp66primary/floor/loss/gates/verdict. Hai third H1 xác nhận outside-tolerance point; K1third/cutoff chưa đủ evidence, ba point MISMATCH và bốn CI MATCH_WITHIN_MC giữ nguyên. Không đổi estimator/tolerance/verdict hoặc chạy lại K/H; C1 chỉ cập nhật scope manuscript. [Test60](C3_TEST60_INTAKE.md), [FAD](C3_FAD_INTAKE.md).
+
+MERGE_READY C2-018 và C3-006 đã independently prefix-check100/198 paths và merge một lần/lane, hooks PASS, push. Partial merge không chứng nhận pending results, CUDA hoặc scientific admission. Giữ automation cùngID, sole dispatcher và leasesv2; chỉ file nhỏ. [Merge receipt](../../outputs/v32/provenance/lane_merges_reviewed.json), [control](../../outputs/v32/provenance/integration_control_reviewed.json).
+
+## 2026-11-20T03:09:38.566882+00:00 — C4-008 shared lock, không thay IAM
+
+Tạo đúng original C1 inode cho `dataset:lquangnhtt/sc203-v25-analysis-wheels`, tên SHA-prefix `f7f6627ed125fad840e1.lock`; giữ58inode trước đó, không unlink/replace hoặc đổi resource owner/version/roles. C4 tự dùng read-only/flock và intent/readback guard. Request chỉ cho fixed-TRAIN harness smoke đãthuộc phạm viC4, không mở C2 dev/confirm dưới nhánhN. [Receipt](../../outputs/v32/provenance/c4_analysis_wheels_lock.json).

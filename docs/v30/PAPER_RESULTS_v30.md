@@ -4,6 +4,8 @@ Bản thảo20/11/2026, chỉ tổng hợp các aggregate đủ cohort đã veri
 
 ## 1. Đối chứng upstream thu hẹp claim incremental
 
+Kiểm chứng C3 tại5332cfc7a1: scalar/runtime/structural H1 đã khớp trong phạm vi đã khóa, nhưng FAD point raw/aligned có sai khác ngoài tolerance được hai phép tính thứ ba xác nhận. FAD CIs vẫn MATCH_WITHIN_MC và NI upper PASS. Các số/verdict gốc giữ nguyên trong lúc chẩn đoán cutoff; chưa gọi full five-gate WIN đã được tái lập độc lập. [Phạm vi và hashes](../v32/C3_FAD_INTAKE.md).
+
 Trên64 nguồn TRAIN tái dùng, PR5 cải thiện so với baseline theo cả primary raw và aligned sensitivity. Raw tail PQ tăng0,250546 [CI95:0,183708;0,327760] và tail ViSQOL tăng0,196547 [0,162861;0,232092]. Cả năm whole non-inferiority gates đều đạt. Whole FAD có delta−0,001353 [−0,008967;0,005101]: đạt NI theo margin đã khóa, chưa có superiority. Các endpoint/runtime đủ64, không missing. [H1: bảng đầy đủ và proof](H1_REPORT.md).
 
 Tuy nhiên, strict stopping thêm vào PR5 không đổi execution plan ở input30s đã khóa. Native clock của PR5 dùng chunk1320960 và stride880640; input1323000 vẫn cần hai starts0/880640. PR5+K1+ alias chính waveform và timing record của PR5 trên64 nguồn, cho `NULL_STRUCTURAL_IDENTICAL_PLAN`. Delta0 và CI[0;0] biểu diễn identity cấu trúc, không phải hai execution độc lập hoặc kiểm định equivalence.

@@ -1,8 +1,10 @@
 # Bản nháp kết quả và giới hạn — ưu tiên K
 
-Cập nhật v30 ngày20/11: [Results bài A](../v30/PAPER_RESULTS_v30.md) nối các nghiên cứu bổ sung đã đủ cohort. H1 full64 có PR5−baseline WIN và incremental PR5+K1+−PR5 structural NULL; H3 AudioSR/Resemble đều quality NULL; H4 NO_RESOLVED_MECHANISM. H5/H7 hoàn tất, giữ scope multiplicity/secondary. H2-G chỉ là census hình học; H2-Q đã đủ24/24 score proofs nhưng aggregate chưa xong. Localisation test60 còn scoring, chưa verdict A/B/floor. Mọi verdict K/readiness/F8 giữ nguyên; PDF là snapshot lịch sử chưa cập nhật các tiến độ này.
+Kiểm chứng FAD C3 còn point K1 raw MISMATCH; K1 aligned point khớp, hai CI MATCH_WITHIN_MC/NI upper PASS. Tolerance/verdict gốc giữ nguyên; không xem CI match là giải quyết point discrepancy hoặc chứng nhận full WIN độc lập. [FAD intake](../v32/C3_FAD_INTAKE.md).
 
-Bản nội bộ ngày 19/11/2026 giờ Việt Nam, sau scale K1+/K2/K3/K5/K7a/K7b và selection v29; mọi primary scale được phép đã có verdict độc lập. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed 20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test 60 đã khóa, mọi lựa chọn trên TRAIN; native selection v29 ban đầu không đủ hai separator; ruling v29b trước test đã mở residual mode cho cả ba. Test60 đang thực thi, chưa có verdict test.
+Cập nhật v30 ngày20/11: [Results bài A](../v30/PAPER_RESULTS_v30.md) nối các nghiên cứu bổ sung đã đủ cohort. H1 full64 có PR5−baseline WIN và incremental PR5+K1+−PR5 structural NULL; H3 AudioSR/Resemble đều quality NULL; H4 NO_RESOLVED_MECHANISM. H5/H7 hoàn tất, giữ scope multiplicity/secondary. H2-G chỉ là census hình học; H2-Q aggregate đã WIN_SHORT_GRID. Full localisation test60 đã NO_DOMINANT_STAGE; primary C3 khớp66comparisons/floor/loss/gates/verdict, waveform/secondary chưa verified độc lập. Mọi verdict K/readiness/F8 giữ nguyên; PDF là snapshot lịch sử chưa cập nhật các tiến độ này.
+
+Bản nội bộ ngày 19/11/2026 giờ Việt Nam, sau scale K1+/K2/K3/K5/K7a/K7b và selection v29; mọi primary scale được phép đã có verdict độc lập. Các số dưới lấy từ aggregate Kaggle đã có; chưa dùng partial scale để đưa ra kết luận xác nhận. Bootstrap percentile ghép cặp theo nguồn, 10.000 draws, seed 20261117. Raw là phép quyết định; aligned là kiểm nhạy. K-track không mở official test vì F8 trống. v29 có ngoại lệ localisation trên test 60 đã khóa, mọi lựa chọn trên TRAIN; native selection v29 ban đầu không đủ hai separator; ruling v29b trước test đã mở residual mode cho cả ba. Test60 đã COMPLETE/verified với NO_DOMINANT_STAGE; không là xác nhận phương pháp hoặc causal attribution.
 
 [Bản nháp phương pháp](../v29/PAPER_METHODS_DRAFT.md) mô tả đối chứng, selection/confirmation, supports và phạm vi CI từ các protocol đã khóa.
 
@@ -62,11 +64,11 @@ K2 **WIN trên confirmation56**, peak−hard: raw whole ΔPQ +0.008421821 [+0.00
 
 Không dùng confirmation8 để thay peak bằng limiter có số đẹp hơn. Carry factorial vẫn diagnostic; E3/E5 chưa là validated crackle labels. Tập xác nhận scale cố định, không dùng partial scores làm verdict.
 
-## Localisation v29: native screen lịch sử và residual test đang thực thi
+## Localisation v29: native screen lịch sử và full residual verdict
 
 **Lịch sử native, không phải gate hiện hành sau v29b:** Selection r2 đã COMPLETE, kiểm một output selection và 93 screen metadata hashes/settings/cohort. Chỉ Mel-Band RoFormer PASS; HTDemucs và SCNet-small chỉ FAIL native-resum max > 0,30. Verdict **SEPARATOR_FLOOR_TOO_HIGH / TRAIN_SELECTION_INSUFFICIENT** theo ngưỡng tối thiểu hai. Ở thời điểm native selection, test60 còn đóng; sau đó deviation v29b trước test đã mở residual mode, không search thêm separator/ngưỡng. Mel platform vẫn CANCEL_ACKNOWLEDGED, worker COMPLETE đủ 24 nguồn; không rerun. [Báo cáo localisation và hashes](../v29/LOCALISATION_REPORT.md).
 
-Những native-resum maxima vượt gate là kết quả TRAIN dưới screen đã khóa, không chứng minh separator sai hơn VAE hoặc transformer trên test. Resum residual không bound true-stem error, empirical calibration không loại shared model bias. Scoring test60 đang chạy theo ruling v29b; chưa aggregate đủ cohort để diễn giải CI/verdict, không đọc partial scores thành kết luận. Đề xuất xử lý vocal riêng qua codec hay stem-aware restoration chỉ là phương án cho nghiên cứu TRAIN/fresh sau này, chưa được chọn từ bằng chứng hiện tại. V0 vẫn KILL.
+Những native-resum maxima vượt gate là kết quả TRAIN dưới screen đã khóa, không chứng minh separator sai hơn VAE hoặc transformer trên test. Resum residual không bound true-stem error, empirical calibration không loại shared model bias. Full test60 theo ruling v29b cho SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE: A/B vượt envelope nhưng mọi paired A−B CI chứa0; primary48 đầy đủ. C3 đã khớp66primary comparisons cùng floor/loss/gates; waveform và secondary chưa kiểm độc lập. [Intake](../v32/C3_TEST60_INTAKE.md). Đề xuất xử lý vocal riêng qua codec hay stem-aware restoration chỉ là phương án cho nghiên cứu TRAIN/fresh sau này, chưa được chọn từ bằng chứng hiện tại. V0 vẫn KILL.
 
 ## K3: primary NULL, common diagnostics chưa đủ
 

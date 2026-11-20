@@ -1,5 +1,7 @@
 # C1 tiếp nhận kiểm chứng độc lập ban đầu của C3
 
+Cập nhật sau primary intake: [FAD intake](C3_FAD_INTAKE.md) giữ ba point MISMATCH/bốn CI MATCH_WITHIN_MC; tại5332cfc7a1 hai H1 third đã kiểm, K1 third/cutoff chưa đủ. [Test60 primary](C3_TEST60_INTAKE.md) đã khớp66comparisons/floor/loss/gates/verdict. C3-006 đã được partial merge sau kiểm198prefix paths. Tolerance/verdict giữ nguyên; các phần dưới là snapshot primary ban đầu.
+
 C3 đã push [báo cáo](https://github.com/ntbaoheyhey/sc203-spambase-stability/blob/b4815782254b4bc0f667b719122b1174da41bec3/docs/lanes/c3/PRIMARY_VERIFICATION.md) tại commit `b4815782254b4bc0f667b719122b1174da41bec3`. C1 đọc lại report, proof và result nguyên bytes trên GitHub; result SHA256 khớp `9cabbd76607c1cd7aeaada756fa0b205709304baad131ec38e2dafcf0374b37f`. [Receipt tiếp nhận](../../outputs/v32/provenance/c3_primary_intake.json) chỉ kiểm hash, trạng thái và phạm vi; phép tính độc lập do C3 chạy trên Kaggle.
 
 | Phần đã đối chiếu | Bằng chứng C3 | Giới hạn |

@@ -1,5 +1,7 @@
 # Bản nháp thảo luận — điều nhận dạng được từ audit SonicMaster
 
+Kiểm chứng độc lập hiện còn giới hạn: Kiểm chứng C3 tại5332cfc7a1: scalar/runtime/structural H1 đã khớp trong phạm vi đã khóa, nhưng FAD point raw/aligned có sai khác ngoài tolerance được hai phép tính thứ ba xác nhận. FAD CIs vẫn MATCH_WITHIN_MC và NI upper PASS. Các số/verdict gốc giữ nguyên trong lúc chẩn đoán cutoff; chưa gọi full five-gate WIN đã được tái lập độc lập. [Phạm vi và hashes](../v32/C3_FAD_INTAKE.md).
+
 Bản nội bộ ngày 19/11/2026 giờ Việt Nam, nối [tóm tắt](PAPER_ABSTRACT_DRAFT.md), [phương pháp](PAPER_METHODS_DRAFT.md) và [kết quả](../v28/PAPER_RESULTS_DRAFT.md). Phần dưới diễn giải evidence đã kiểm; không mở thí nghiệm hoặc thay quy tắc quyết định.
 
 ## Vị trí bài A sau đối chứng upstream

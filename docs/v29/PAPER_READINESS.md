@@ -1,5 +1,11 @@
 # Mức sẵn sàng của hồ sơ SC203 — sau toàn bộ primary scale
 
+Cập nhật tích hợp 2026-11-20T03:08:19.434814+00:00: [C3 kiểm test60 primary](../v32/C3_TEST60_INTAKE.md) tại `5332cfc7a1`: 60 identities, 66 comparisons, 288 floor checks và 576 loss checks khớp; gates/verdict/subreason khớp. Waveform và bảng secondary chưa được xác minh độc lập. C1 chỉ đối chiếu hash/flags, arithmetic do C3 chạy Kaggle.
+
+[FAD intake C3](../v32/C3_FAD_INTAKE.md): bốn result đã kiểm hash; K1 raw và H1 raw/aligned còn point MISMATCH, K1 aligned MATCH_INDEPENDENT. Bốn CI MATCH_WITHIN_MC/NI upper PASS theo tolerance đã khóa. Tại `5332cfc7a1`, hai phép tính thứ ba H1 có output/proof xác nhận khác point C1; K1 third/cutoff chưa đủ evidence. Không đổi estimator, tolerance hoặc verdict, chưa gọi full five-gate WIN đã kiểm độc lập.
+
+[Cohort Method B](../v32/C2_COHORT_INTAKE.md) tại `29abee2612` được C1 kiểm 384 hàng/352 shard, 110 identity pins và 4.374 exclusions. Blind prereg `3e92262967` đã push/kiểm trước khi C1 gửi verdict qua C1-012; C2 ACK ánh xạ **N / no V/T search** vì SEPARATOR_FLOOR_TOO_HIGH / NO_DOMINANT_STAGE. Chưa mở scientific GPU/confirm/F8. Cohort144/240 giữ nguyên; checkpoint exposure UNKNOWN, artist/album independence UNPROVED và waveform hashes pending.
+
 Bổ sung H6: [identity metadata đầy đủ](../v32/H6_IDENTITY_ADDENDUM.md) đã đối chiếu1.000source/7.000item tại revision đãpin và1.894shard hashes. Inventory cache798source/5.586item khớp toàn bộ;202source/1.414item chưa có trong17cặp cache không đồng nghĩa thiếu trên Kaggle. Chưa waveform/reference bytes, exact-config reuse, final protocol/FREEZE/F8; không official package. PDF v32 giữ snapshot prose trước bổ sung này.
 
 Đã kiểm [bản đọc nội bộ v32 PDF](../v32/PAPER_READING_COPY.pdf) / [Markdown](../v32/PAPER_READING_COPY.md), ghim prose `7cf11c6344fee590a014a5447121fd44b2e97bb6`: 14 trang A4, 119 khối văn bản và 82 URL trong PDF khớp nguồn. [Review](../../outputs/v32/provenance/reading_copy_reviewed.json) ghi hash nguồn, renderer và kiểm trực quan đủ trang. [Bản 16 trang v29](PAPER_READING_COPY.pdf) giữ snapshot lịch sử `905d5028ca`. Đây là tài liệu góp ý nội bộ, chưa là manuscript theo template venue; trình bày hoàn thiện không thay đánh giá khoa học.
