@@ -38,3 +38,9 @@ Uncommitted drafts: src/lanes/c3/fad_third.py now accepts n16/64 with unchanged 
 Cementtttt was inventory/input-access verified but never READY: r1/r2 bootstrap failed. Synthetic infrastructure test shows zipfile can recognize an embedded wheel ZIP inside TAR. New r3 uses exact original TAR size/hash plus all expected wheel hashes; focused test passes. READY must be written only after remote success/hash validation. Other fourteen routing assignments remain unchanged.
 Messages: C1-018/019/020 and C4-013 ACKed; C3-018 lowdisk INFO to C1/C2/C4, C3-019 partial-secondary INFO to C1, C3-020 build INFO to C4. C1 reproduction guide still pending; no later C3 merge by C1 confirmed.
 After disk recovery: reread wake/state/inbox, preserve current dirty tree, verify collected metadata/output hashes and numerical flags, third minimal Kaggle calculation before numerical FINDING, commit/push under prefix guard, reconcile all remote refs, then launch exactly one dispatcher only if absent. Maintain same automation ID; no large local files until C1 reports at least60GB.
+
+## C3-v34
+
+Ưu tiên hiện tại và phiếu theo dõi nằm trong STATE_C3.md và NEXT_ACTIONS.md. Bảng baseline ở commit 341c39b8bc. E0, bốn biên NI, FAD và K4 E2 ở d48a8b1ebf. Từ 0096927e26, C1 đã khóa FOCUS. Đối soát những ref v34 thật trong lease trước khi khởi động batch mới. Bảy shard BLEND/M1 cũ đều có fast, E2 đã có full-vocal. Năm mount C4 thiếu trong blend32-r1 đã được giao thành một batch bổ sung trên cementtttt, nơi có sẵn quyền đọc. Các score do C3 tạo được dùng trong bộ tổng hợp của vanthinhh. REF32 đang chấm cả C và Cv_FLOAT.
+
+DEV_GATE mới chuẩn bị đầu vào và chạy engine latent. Ưu tiên 256 nguồn FOCUS/vocal trong split 300 nguồn. Kiểm G1_RULE và FREEZE của cả hai lane trước mọi yêu cầu chấm gate. Nguồn hồ sơ license của MUSDB18-HQ là Zenodo và danh mục track SigSep. A đã trả đính chính AT5, AT6. MUSHRA vẫn là bản nháp P3.

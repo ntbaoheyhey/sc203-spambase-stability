@@ -181,7 +181,7 @@ def stage_only(spec):
                               n_complete=len(rows),failures=failures)),flush=True)
 
 
-def main(spec, *, stage_input=None):
+def main(spec, *, stage_input=None, prepared_checkpoint=None):
     stage_input = stage if stage_input is None else stage_input
     assert (Path('/') / 'kaggle/input').is_dir(), 'Model/audio work only on Kaggle'
     assert spec['engine'] == 'SM5_PR5_FP32'
@@ -194,7 +194,7 @@ def main(spec, *, stage_input=None):
     started = time.monotonic()
     for name, digest in spec['source_hashes'].items():
         assert sha(name) == digest, name
-    checkpoint = prepare_assets(spec)
+    checkpoint = prepare_assets(spec) if prepared_checkpoint is None else Path(prepared_checkpoint)
     import numpy as np
     import soundfile as sf
     import torch
