@@ -2,11 +2,11 @@
   "job": "c3-test60-secondary-core-htdemucs-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-test60-secondary-core-htdemucs-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "created_utc": "2026-11-20T04:10:22.343139+00:00",
   "timeout_s": 3600,
   "script_sha256": "10aa6a68655f428eb25d337b11ed7be9829e39e161d6d867c714ec5716dbf68a",
-  "private_verified": false,
+  "private_verified": true,
   "inputs": [
     {
       "ref": "docs/lanes/c3/V4_SECONDARY_CONTRACT.md",
@@ -574,5 +574,146 @@
   "result_path": "c3-test60-secondary/result.json",
   "task": "Released test60 secondary verification only; no tuning",
   "science_scope": "released_test60_independent_verification",
-  "test60_authorization_sha256": "0bc5836f8025f917526c245f4d68b4ae6a189715a3d24632119d89c3b22dcb44"
+  "test60_authorization_sha256": "0bc5836f8025f917526c245f4d68b4ae6a189715a3d24632119d89c3b22dcb44",
+  "submission_commit": "edbb89c4743cc5e058514afa332ff18085704321",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T04:20:06.706066+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-c4-pq-visqol-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T04:20:10.266031+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-test60-secondary-core-htdemucs-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 43,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T04:20:56.677168+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 73,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-c4-pq-visqol-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 1,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T04:20:56.697516+00:00",
+  "version": 1,
+  "kernel_id": 146121311,
+  "last_checked_utc": "2026-11-20T04:26:56.781246+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-test60-secondary-core-htdemucs-r1",
+    "bytes": 1899,
+    "sha256": "49f6daa543e96a461782ed56d577411f3e4378d64fd081970f45079b9fbe5193",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-000.json",
+      "bytes": 216026,
+      "sha256": "954e83f066b906fbae9ec9f54ad3309e4ebf5542d5c91c25d81669af23d6eac3"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-001.json",
+      "bytes": 215964,
+      "sha256": "2f8f2c528324ede254942e402c19be6a9272e1e0f1b080ab4c3ecd9635566bab"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-002.json",
+      "bytes": 217213,
+      "sha256": "93b97be611655a5705ad20e14f893f73883a33c11405d2ef48bdaa5e0ea5da3d"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-003.json",
+      "bytes": 216432,
+      "sha256": "2b63a765a9c3bbfdf30f1fb15b25d173d527cee935aad5d1624c216cdee977ba"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-004.json",
+      "bytes": 216229,
+      "sha256": "2b8cb4f3f7373d922375db7f54dfa6eeacd809ef3aa77d7fb4d1a5d49c948bcd"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-005.json",
+      "bytes": 216179,
+      "sha256": "222e0e8a821a54409d036db0a53329e7fa6e683f77558688252e630e93d429c3"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-006.json",
+      "bytes": 215732,
+      "sha256": "3c67a050ec0e52a869b152a07c444db9447fef9f700484f5da65eafb82e9769f"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-007.json",
+      "bytes": 213304,
+      "sha256": "d6e26ef6d06d88f538eed3488e4e256887bdc0e9151321cf7352e4fc5d39478e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-008.json",
+      "bytes": 213096,
+      "sha256": "133a7a264c97f486e4fd6c2669604a9835c47ebbfbf22207dda9950b97d2f84a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-009.json",
+      "bytes": 213866,
+      "sha256": "c3634cae0a4e9142ee3e3796eb016c505bc782d24cfe91cbcd8ff5436a376516"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-010.json",
+      "bytes": 212715,
+      "sha256": "b5fcec02279e67375ed7b48518ab33315cd589ce4146ad3b480c2fcfaab71b92"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-011.json",
+      "bytes": 212636,
+      "sha256": "c2cf65992c9d95517e0b822a4dfdcd05125d55bb2a7fcbf65caec7cf8432cda9"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-012.json",
+      "bytes": 213041,
+      "sha256": "970e7fef154e9a00beb1dcaf4a0ec7ad21a0a7def26e0380f8e8c122d6d1661a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/comparisons-013.json",
+      "bytes": 119406,
+      "sha256": "a9979f1c0cebed6f1de7deba801c1050c09f346733d5e8cdb15625d51e261741"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-core-htdemucs-r1/collected/c3-test60-secondary/result.json",
+      "bytes": 3411,
+      "sha256": "9d305360b58f6765b1e76b6b6ff3e0e22efb7bca06c2c015a60ef8c18cb86e1c"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T04:27:10.572667+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.0031957528297222224,
+  "failure_cause": null
 }

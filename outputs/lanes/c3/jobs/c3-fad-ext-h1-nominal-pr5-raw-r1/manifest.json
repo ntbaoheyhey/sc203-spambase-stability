@@ -2,11 +2,11 @@
   "job": "c3-fad-ext-h1-nominal-pr5-raw-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-fad-ext-h1-nominal-pr5-raw-r1",
-  "status": "PREPARED",
+  "status": "SUBMITTED",
   "created_utc": "2026-11-20T04:14:33.290773+00:00",
   "timeout_s": 3600,
   "script_sha256": "1b0e57cc493d899649e4a04f9c4d19266a862dfee9770d63b1bb3f7d3bed4820",
-  "private_verified": false,
+  "private_verified": true,
   "inputs": [
     {
       "ref": "docs/lanes/c3/CLEAN_ROOM.md",
@@ -873,5 +873,61 @@
     "c3-fad"
   ],
   "result_path": "c3-fad/result.json",
-  "task": "C3 independent verification; TRAIN/metadata only"
+  "task": "C3 independent verification; TRAIN/metadata only",
+  "submission_commit": "73d93bce6cefbe686f34753dc2c9a116b042366c",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T04:28:49.878291+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-fad-ext-h1-nominal-baseline-aligned-r1",
+        "status": "RUNNING"
+      },
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-test60-secondary-core-mixture-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T04:28:53.538853+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-fad-ext-h1-nominal-pr5-raw-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 48,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T04:29:58.664847+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 78,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-fad-ext-h1-nominal-baseline-aligned-r1",
+        "status": "RUNNING",
+        "enable_gpu": false
+      }
+    ],
+    "out_of_scope_active_count": 0,
+    "cpu": 1,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T04:29:58.673362+00:00",
+  "version": 1,
+  "kernel_id": 146122736
 }

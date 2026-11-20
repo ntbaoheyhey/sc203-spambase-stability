@@ -75,3 +75,6 @@ Prepared20 immutable TRAIN packages for four H1 descriptive contrasts/modes, twe
 
 ## 2026-11-20T04:21:54.219680+00:00: move never-submitted packages within C3 lease
 The tnpham1710 full live inventory returned404; tietietie inventory is still pending. Neither account is admitted. Rerouted their14 never-submitted PREPARED packages across the fully enumerated vanthinhh/cementtttt accounts. Existing source/payload bytes and old metadata are preserved at edbb89c474; no kernel version was created under the old refs. Fresh exact-ref/live-capacity checks still run immediately before each new submission. No cancelled/migrated active job or changed guard; both accounts remain held in the sole dispatcher.
+
+## 2026-11-20T04:30:14.517823+00:00: released secondary partial verification and build evidence
+Verified three complete secondary packages with source/input/output and partition hashes, exact submitted payload bytes and recorded comparison flags.12166 saved comparisons MATCH_INDEPENDENT; five packages still open. All numerical work ran on Kaggle. V3r3/C4PQViSQOLr1 original logs confirm the same Abseil compile failure before scoring; gzip bytes match remote log hashes. No numerical FINDING or tolerance change. Runtime/structural source reviewed against saved record schemas before first submission.

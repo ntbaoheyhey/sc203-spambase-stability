@@ -2,11 +2,11 @@
   "job": "c3-fad-ext-h1-nominal-baseline-aligned-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-fad-ext-h1-nominal-baseline-aligned-r1",
-  "status": "PREPARED",
+  "status": "RUNNING",
   "created_utc": "2026-11-20T04:14:34.053662+00:00",
   "timeout_s": 3600,
   "script_sha256": "265303509d1e624c6c37bc8bcfd2bd71470485781edeb760f8723492cfc90747",
-  "private_verified": false,
+  "private_verified": true,
   "inputs": [
     {
       "ref": "docs/lanes/c3/CLEAN_ROOM.md",
@@ -873,5 +873,52 @@
     "c3-fad"
   ],
   "result_path": "c3-fad/result.json",
-  "task": "C3 independent verification; TRAIN/metadata only"
+  "task": "C3 independent verification; TRAIN/metadata only",
+  "submission_commit": "73d93bce6cefbe686f34753dc2c9a116b042366c",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T04:24:32.069220+00:00",
+    "known_active": [
+      {
+        "kernel_ref": "vanthinhh/sc203-c3-test60-secondary-supplement-mixture-r1",
+        "status": "RUNNING"
+      }
+    ],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T04:24:33.745734+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-fad-ext-h1-nominal-baseline-aligned-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 46,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T04:25:45.309736+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 76,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T04:25:45.317474+00:00",
+  "version": 1,
+  "kernel_id": 146122065,
+  "last_checked_utc": "2026-11-20T04:28:49.375775+00:00"
 }

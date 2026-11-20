@@ -2,11 +2,11 @@
   "job": "c3-test60-secondary-supplement-mixture-r1",
   "account": "vanthinhh",
   "kernel_ref": "vanthinhh/sc203-c3-test60-secondary-supplement-mixture-r1",
-  "status": "PREPARED",
+  "status": "COMPLETE",
   "created_utc": "2026-11-20T04:10:23.078041+00:00",
   "timeout_s": 3600,
   "script_sha256": "413a389e48fea25daeef1c18b2cce495ed4457ae27a4349ebeec61d680946e56",
-  "private_verified": false,
+  "private_verified": true,
   "inputs": [
     {
       "ref": "docs/lanes/c3/V4_SECONDARY_CONTRACT.md",
@@ -574,5 +574,80 @@
   "result_path": "c3-test60-secondary/result.json",
   "task": "Released test60 secondary verification only; no tuning",
   "science_scope": "released_test60_independent_verification",
-  "test60_authorization_sha256": "0bc5836f8025f917526c245f4d68b4ae6a189715a3d24632119d89c3b22dcb44"
+  "test60_authorization_sha256": "0bc5836f8025f917526c245f4d68b4ae6a189715a3d24632119d89c3b22dcb44",
+  "submission_commit": "73d93bce6cefbe686f34753dc2c9a116b042366c",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T04:23:32.463589+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T04:23:34.025680+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-test60-secondary-supplement-mixture-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 45,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T04:24:25.571752+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 75,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 2,
+  "start_utc": "2026-11-20T04:24:25.578044+00:00",
+  "version": 1,
+  "kernel_id": 146121844,
+  "last_checked_utc": "2026-11-20T04:27:25.984735+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-test60-secondary-supplement-mixture-r1",
+    "bytes": 1283,
+    "sha256": "fc74334ec7ad1de403d32297124d9119c34f1134dc99a04d72f38b4a19750f46",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-supplement-mixture-r1/collected/c3-test60-secondary/comparisons-000.json",
+      "bytes": 213402,
+      "sha256": "0c59fa5efca669b623b9b80a76d0f1de189c5c89701d86d25d9f3f658b284300"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-supplement-mixture-r1/collected/c3-test60-secondary/comparisons-001.json",
+      "bytes": 213014,
+      "sha256": "5650eea613ddffbeea37723674a1bf8774c83093a7f79327b8e97822b61a5d3c"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-supplement-mixture-r1/collected/c3-test60-secondary/comparisons-002.json",
+      "bytes": 3415,
+      "sha256": "7aedf3fc96910c013f6c180de9bf334cf2048f52b3b3c06882efaf86089aa98d"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-test60-secondary-supplement-mixture-r1/collected/c3-test60-secondary/result.json",
+      "bytes": 1430,
+      "sha256": "608ba0986dddda2976bbaf86fb0840b739902f649d0ed34bf104f62e217f26f4"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T04:27:30.372801+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.0006144390302777777,
+  "failure_cause": null
 }
