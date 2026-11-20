@@ -122,8 +122,11 @@ def main():
         assert metadata['is_private'] is True and metadata['id'] == manifest['kernel_ref'] and metadata['id'].startswith(account+'/sc203-c4-')
         gpu = metadata['enable_gpu']
         v33_training = manifest['authority']['phase'] == 'v33-pool-train'
+        v33_render = manifest['authority']['phase'] == 'v33-dft0-render'
         if v33_training:
             assert gpu, 'DFT0 training must run on allocated Kaggle GPUs'
+        if v33_render:
+            assert gpu, 'DFT0 rendering must run on allocated Kaggle GPUs'
         if not gpu:
             active = []
             for other in sorted((root/'outputs/lanes/c4/jobs').glob('*/manifest.json')):
@@ -179,6 +182,11 @@ def main():
             runtime_limit = session_timeout(manifest, fresh['available_hours'])
             manifest['requested_session_timeout_s'] = runtime_limit
             manifest['session_limit_basis'] = 'v33 matched recipe; full requested duration times both allocated T4s'
+        elif v33_render:
+            from src.lanes.c4.baselines.v33_render_contract import render_session_timeout
+            runtime_limit = render_session_timeout(manifest, fresh['available_hours'])
+            manifest['requested_session_timeout_s'] = runtime_limit
+            manifest['session_limit_basis'] = 'Fixed full-E2 DEV_FIT render; one pass on 28 pairs, no strength sweep'
         elif (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
             # Existing timeout_s remains historical forecast metadata. New
             # sessions use only the platform ceiling and actual available quota.
@@ -236,6 +244,8 @@ def main():
             manifest['quota_before'] = dict(observed_utc=now(), **fresh)
             if v33_training:
                 request.session_timeout_seconds = session_timeout(manifest, fresh['available_hours'])
+            elif v33_render:
+                request.session_timeout_seconds = render_session_timeout(manifest, fresh['available_hours'])
             else:
                 request.session_timeout_seconds = min(request.session_timeout_seconds, int(fresh['available_hours']*3600))
             assert request.session_timeout_seconds > 0

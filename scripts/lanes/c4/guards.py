@@ -89,6 +89,10 @@ def science_allowed(manifest):
         from src.lanes.c4.baselines.v33_training import training_authority
         training_authority(manifest)
         return True
+    if phase == 'v33-dft0-render':
+        from src.lanes.c4.baselines.v33_render_contract import render_authority
+        render_authority(manifest)
+        return True
     if phase == 'v33-dev-fit':
         from src.lanes.c4.baselines.v33_contract import validate_fit, canonical_hash
         inputs = validate_fit(manifest.get('v33_input_manifest', {}))
@@ -151,6 +155,32 @@ def pre_submit(root, folder, manifest):
     job_folder(root, folder)
     c4_guard(manifest['account'], manifest['kernel_ref'])
     science_allowed(manifest)
+    if manifest['authority']['phase'] == 'v33-dft0-render':
+        from package_c4 import unpack
+        from src.lanes.c4.baselines.v33_render_contract import render_authority, validate_render_inputs
+        from src.lanes.c4.baselines.v33_dft0_delivery import validate_delivery
+        payload = unpack(root/folder/'run.py'); spec = payload['spec']
+        contract = render_authority(manifest)
+        require(spec['render_contract'] == contract, 'Executable render contract changed')
+        deliveries = []
+        for field in ['training_delivery_path', 'renderer_delivery_path']:
+            name = spec[field]
+            require(name.startswith('outputs/lanes/c4/') and '..' not in Path(name).parts,
+                    'Renderer delivery must remain inside the C4 prefix')
+            require(payload['files'][name] == (root/name).read_text(), 'Renderer delivery bytes changed')
+            deliveries.append(json.loads(payload['files'][name]))
+        validate_delivery(deliveries[0])
+        validate_render_inputs(contract, *deliveries, spec['input_manifest'])
+        pin = manifest['render_guard_proof']; proof_path = Path(pin['path'])
+        require(proof_path.parent == Path('outputs/lanes/c4/provenance') and sha(root/proof_path) == pin['sha256'],
+                'Renderer proof missing or changed')
+        proof = json.loads((root/proof_path).read_text())
+        require(proof.get('all_pass') is True and proof.get('private_verified') is True
+                and proof.get('phase') == 'guard-test', 'Verified remote render controls required')
+        for name in ['scripts/lanes/c4/guards.py', 'scripts/lanes/c4/job_c4.py',
+                     'scripts/lanes/c4/v33_dft0_render_worker.py',
+                     'src/lanes/c4/baselines/v33_render_contract.py', 'tests/lanes/c4/test_v33_render.py']:
+            require(proof['source_hashes'].get(name) == sha(root/name), 'Renderer controls are stale: '+name)
     if manifest['authority']['phase'] == 'v33-pool-train':
         from package_c4 import unpack
         from src.lanes.c4.baselines.v33_dft0_delivery import validate_delivery
