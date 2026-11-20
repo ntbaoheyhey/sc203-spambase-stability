@@ -1,4 +1,4 @@
-UTC: 2026-11-20T11:42:02.855985+00:00
+UTC: 2026-11-20T11:45:51.738083+00:00
 PHASE: v33 P0
 ROLE: baseline D1 và probe D3; C4 tự làm, Antigravity không khả dụng
 HEAD_PUSHED_AT_READ: 5adb605eacc8abedc1a97ce9533caa07e6766482
@@ -11,9 +11,9 @@ FULL_E2: r1 RUNNING/private v1, fresh400/64; E2a6/10 reserved
 BLEND_M1: VERIFIED 336 outputs/28 pairs/4 sources; C3 fast đang RUNNING theo C3-052
 POST: VERIFIED 7 outputs; requests ở 6ca04c9fa8 đã gửi C3 qua C4-060
 POST_ACCESS: C1-058 canonical lock đã có; C3 đã nhận C4-060/061
-D3: r2 PREPARED hoangan269, source/pairs/recipe giống r1; chưa GPU
+D3: r2 RUNNING/private v1 hoangan269; r1 parked/absent, khoa học nguyên bytes
 MERGE: C1-059 merged20c1f218b4 ->5461491d289ac1f5db59d1fa75804843790078a4
 C3_NEW: TRAIN147 prefix được báo C3-052; chưa C4 consumer, E3 chưa mở
 PRECISION: FP32/no autocast/TF32 true,true; S PCM16 reload
-NEXT: D3 r2 admission; full E2 collection; DFT0 renderer controls; C3 scores
+NEXT: renderer controls; collect full E2/D3; C3 BLEND/POST scores
 END_REASON=ACTIVE_WORK

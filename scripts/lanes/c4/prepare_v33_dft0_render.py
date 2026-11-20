@@ -86,6 +86,7 @@ def main():
                        arm='DFT0_ORACLE', render_contract=contract, render_contract_sha256=canonical_hash(contract)))
     path = output/'manifest.json'; record = json.loads(path.read_text())
     record['timeout_s'] = 1800
+    record['collect_roots'] = ['c4-v33-dft0-render', 'c4-v33-dft0-audio', 'runtime-lock.json']
     record['kernel_source_pins'] = pins
     record['render_guard_proof'] = dict(path=str(args.guard_proof), sha256=sha(args.guard_proof))
     record['collect_paths'] = ['c4-v33-dft0-render/'+name for name in ['result.json','accelerator.json','runtime.json']]
