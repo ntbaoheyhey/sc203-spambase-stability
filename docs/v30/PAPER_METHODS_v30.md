@@ -72,3 +72,7 @@ Kiểm chứng scalar bổ sung của C3 ghim mã trước execution, dùng sour
 C3 tại `b4586170bac3`: tám tail vectors K1/H1 giữ cận dưới dương sau LOO và loại1/2/4/8 effect lớn nhất; chỉ độ nhạy sau outcome, chưa full NI/compound WIN hoặc perceptual validation. Raw C4 có30Mel-SSIM/30KL MATCH_INDEPENDENT ở tolerance đãkhóa; loại PQ/ViSQOL/aligned/FAD/vocal/full harness. [Intake](../v32/C3_ROBUSTNESS_INTAKE.md).
 
 C1 kiểm frozen package theo source/hash tại submission; source revision về sau được ghi riêng, không ép package lịch sử giống mã mới. Không thay estimator, tolerance, cohort hoặc verdict. H6 có một khác biệt export contract trong cached source: PCM_16 so với candidate snapshot FLOAT. Chưa live runtime/output-byte proof, không whole-cohort ruling hoặc quyền reuse/recompute; F8 trống. [Audit nguồn](../v32/H6_EXPORT_COMPATIBILITY.md).
+
+## Điểm vào tái lập hiện hành
+
+[Hướng dẫn Paper A](../v32/PAPER_A_REPRODUCTION.md) khóa riêng commit nguồn H5 và reference outputs, private input/version/hash, CPython3.13.16, ABI/dependencies và expected artifact/scientific-field checks. [Replay đã kiểm](../v32/C3_REPRODUCTION_INTAKE.md) chỉ là nguyên mã từ source snapshot trên Kaggle; private-repository checkout và đường README mới chưa được chạy end-to-end. Source parity FAD C4 không thay các phép tính độc lập C3 hoặc ba point discrepancies. Không rerun completed K/H từ tài liệu này.

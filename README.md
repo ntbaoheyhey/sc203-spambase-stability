@@ -1,5 +1,15 @@
 # SC203 Music Source Restoration
 
+## Hồ sơ hiện hành: audit SonicMaster và localisation
+
+Bắt đầu tại [hướng dẫn tái lập Paper A](docs/v32/PAPER_A_REPRODUCTION.md): commit nguồn, private input/version/hash, CPython3.13.16 trên Kaggle và bảng H5 có artifact hashes. [Kết quả hiện hành](docs/v30/PAPER_RESULTS_v30.md), [evidence index](docs/v29/PAPER_EVIDENCE_INDEX.md) và [trạng thái C1](docs/v26/STATE.md) ghi phạm vi đã kiểm. C3 đã replay một source snapshot H5; chưa chứng nhận toàn bộ private-repository/README route hoặc toàn bộ paper.
+
+Test60 đã chốt NO_DOMINANT_STAGE; Method B theo prereg là N/no V/T search. F8 trống, official evaluation chưa được phép. Công việc hiện hành không dùng các lệnh pilot hoặc demo bên dưới để mở lại nghiên cứu; mọi compute khoa học chạy trên Kaggle.
+
+## Tài liệu pilot v2/v3 được lưu làm lịch sử
+
+Các kết quả, hướng dẫn Python3.11, `make reproduce` và demo bên dưới thuộc pilot cũ. Entry point Paper A hiện hành nằm ở mục trên; không suy các trạng thái pilot này thành trạng thái K/H/test60 hiện nay.
+
 [![MSR CPU tests](https://github.com/ntbaoheyhey/sc203-spambase-stability/actions/workflows/checks.yml/badge.svg?branch=research-v2)](https://github.com/ntbaoheyhey/sc203-spambase-stability/actions/workflows/checks.yml)
 
 V3 protocol đã commit tại `8b32cdd`, test xác nhận vẫn đóng. `make all`

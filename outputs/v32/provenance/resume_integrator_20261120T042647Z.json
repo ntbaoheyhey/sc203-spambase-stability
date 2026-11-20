@@ -1,0 +1,169 @@
+{
+  "utc": "2026-11-20T04:26:47.607566+00:00",
+  "head": "66fc8fcf0feb4bcc47838d92ba783983f3346785",
+  "remote_head": "66fc8fcf0feb4bcc47838d92ba783983f3346785",
+  "pr4": {
+    "baseRefName": "research-v4-rescope",
+    "headRefName": "research-v5-panel",
+    "headRefOid": "66fc8fcf0feb4bcc47838d92ba783983f3346785",
+    "isDraft": true,
+    "state": "OPEN",
+    "url": "https://github.com/ntbaoheyhey/sc203-spambase-stability/pull/4",
+    "body_sha256": "4db9cf5e15a458362dd0b8840c5c8a0b8d371e6f3f9aa6c0b6b39b8de02402eb"
+  },
+  "manifest_counts": {
+    "COMPLETE": 838,
+    "SUBMISSION_REJECTED": 14,
+    "ERROR": 70,
+    "SUPERSEDED_PRE_SUBMIT": 17,
+    "PREPARED": 1,
+    "CANCEL_ACKNOWLEDGED": 14,
+    "SUBMISSION_ABSENT_READBACK": 2,
+    "CANCELLED_BY_USER": 1,
+    "BLOCKED_FEASIBILITY": 1
+  },
+  "rows": [
+    {
+      "manifest": "outputs/v25/jobs/v29-test-aggregate-r1/manifest.json",
+      "manifest_sha256": "bface2227ed1ed24de702bb8d474e9cb0047b0c3ed68964228912809a08091d7",
+      "kernel_ref": "nthkhanh/sc203-v29-test-aggregate-r1",
+      "local_status": "COMPLETE",
+      "api_status": "COMPLETE",
+      "proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "observed_utc": "2026-11-20T04:26:34.511302+00:00"
+    },
+    {
+      "manifest": "outputs/v25/jobs/v30-h1-aggregate-r1/manifest.json",
+      "manifest_sha256": "e44c558e7e41212881a50e500b7e29d0444a6d42bfbe35dc9bd2be5958793d2d",
+      "kernel_ref": "aajayagh/sc203-v30-h1-aggregate-r1",
+      "local_status": "COMPLETE",
+      "api_status": "COMPLETE",
+      "proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "observed_utc": "2026-11-20T04:26:36.040850+00:00"
+    },
+    {
+      "manifest": "outputs/v25/jobs/v30-h2-length-aggregate-r1/manifest.json",
+      "manifest_sha256": "d2e85f1fb06e726f60332cf9fc7918caf266455c9b5b5fe4d970c9a63ee606e2",
+      "kernel_ref": "aajayagh/sc203-v30-h2-length-aggregate-r1",
+      "local_status": "COMPLETE",
+      "api_status": "COMPLETE",
+      "proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "observed_utc": "2026-11-20T04:26:36.461109+00:00"
+    },
+    {
+      "manifest": "outputs/v25/jobs/v30-h4-aggregate-r1/manifest.json",
+      "manifest_sha256": "3854c304bb268e2d33a50a52fd07c2de5789ba89c0f842785c04fdd8f18f46fa",
+      "kernel_ref": "hoangan269/sc203-v30-h4-aggregate-r1",
+      "local_status": "COMPLETE",
+      "api_status": "COMPLETE",
+      "proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "observed_utc": "2026-11-20T04:26:37.985548+00:00"
+    },
+    {
+      "manifest": "outputs/v25/jobs/v30-h5-holm-r1/manifest.json",
+      "manifest_sha256": "94ee812a82feb58a0337cea36c83de79c1496f55d7b88e60b35b24ac980d3856",
+      "kernel_ref": "hoangan269/sc203-v30-h5-holm-r1",
+      "local_status": "COMPLETE",
+      "api_status": "COMPLETE",
+      "proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "observed_utc": "2026-11-20T04:26:38.416528+00:00"
+    },
+    {
+      "manifest": "outputs/v25/jobs/v30-h7-aggregate-r1/manifest.json",
+      "manifest_sha256": "3b02141233f2cc0f8cfa80615c7822425885e21853bc3331e78a4b9d88145864",
+      "kernel_ref": "hoangan269/sc203-v30-h7-aggregate-r1",
+      "local_status": "COMPLETE",
+      "api_status": "COMPLETE",
+      "proof": {
+        "status": "COMPLETE",
+        "status_http": 200
+      },
+      "observed_utc": "2026-11-20T04:26:39.531236+00:00"
+    },
+    {
+      "manifest": "outputs/v25/jobs/w5-audit-inputs-lquangnhtt-r1/manifest.json",
+      "manifest_sha256": "4446d117f3c1cb3efd04ca1fa7f3053514f32510e14249d91b4d1d1e6a3f6517",
+      "kernel_ref": "lquangnhtt/sc203-v25-w5-audit-inputs-lquangnhtt-r1",
+      "local_status": "PREPARED",
+      "api_status": null,
+      "proof": {
+        "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+        "status_http": 403,
+        "profile": {
+          "account": "lquangnhtt",
+          "pages": 5,
+          "scoped_refs": 287,
+          "dropped_out_of_scope": 15,
+          "fully_paginated": true
+        }
+      },
+      "observed_utc": "2026-11-20T04:26:47.559922+00:00"
+    }
+  ],
+  "active_C1_manifest_paths": [],
+  "dispatcher_processes": [
+    "25688 /opt/homebrew/Cellar/python@3.11/3.11.17/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python scripts/v25/dispatch_mentor_cpu.py --watch",
+    "25690 /usr/bin/caffeinate -i .qa/v15-remote/bin/python scripts/v25/dispatch_mentor_cpu.py --watch"
+  ],
+  "disk_free_bytes": 54030274560,
+  "lease_version": 2,
+  "c1_residual": [],
+  "stop_files_present": [],
+  "automation": {
+    "id": "sc203-v28-phi-n-m-i-t-th-c",
+    "status": "ACTIVE",
+    "rrule": "FREQ=MINUTELY;INTERVAL=15",
+    "prompt": "Tiếp tục v32b: đọc docs/v29/WAKE_READS.md (đầu tiên docs/v32/REQUEST_v32b_C4.md, rồi docs/v32/REQUEST_v32_LANES.md), docs/v26/STATE.md, ~/Documents/ChatGPT/sc203-lanes/INBOX_C1.md, rồi làm tiếp ngay, không hỏi lại.",
+    "target_thread_id": "01a1e9cb-72c0-7210-83fb-9039f0a67028"
+  },
+  "legacy_hashes_unchanged": [
+    {
+      "path": "docs/v16/figures/v18/comp_envelopes.pdf",
+      "sha256": "f1fbe53bbe4f10543218d62fd9fe01793d32e657738a1a9d30132d9214f954c9",
+      "bytes": 335534
+    },
+    {
+      "path": "docs/v16/figures/v18/comp_gain.pdf",
+      "sha256": "284719364b786f83d2177a1ce20001fa611be398c33a6e49d32fc87608d8f000",
+      "bytes": 307670
+    },
+    {
+      "path": "registry/runs.jsonl",
+      "sha256": "7fce64dfc400ac75ba1ffc3bca3adcfcc049cb7d95bc4044eabe1fab04a1928a",
+      "bytes": 1497803
+    },
+    {
+      "path": "registry/v15-runs.jsonl",
+      "sha256": "562274b092a07a3d33904fdd049b9296a00988fbf518d39030cb6578b2e27c64",
+      "bytes": 369955
+    },
+    {
+      "path": "registry/v16-runs.jsonl",
+      "sha256": "cf8dd15a59f614536a73ad5a0122c842a2b03bb13dc29ef04174824310c55cbb",
+      "bytes": 531538
+    }
+  ],
+  "frozen_hashes_unchanged": {
+    "outputs/v25/jobs/v29-test-aggregate-r1/collected/v29-localisation-aggregate/result.json": "c9dbfd6bdccf774ddad86a7b87c58cd4fc85174c8edd2e0f69f2f9be240378c8",
+    "docs/v29/LOCALISATION_REPORT.md": "ef01c0aa28d899199066988d60b45ec7d9045f62475facbad21d43abe2570b32",
+    "docs/v32/PAPER_READING_COPY.pdf": "3cb3a0becea64fe39cdf2d6816a09f9954810e4c5e3613ec5d77f1ecce602f96"
+  },
+  "submissions": 0,
+  "local_scientific_compute": false,
+  "scope": "Exact-ref read-only reconciliation; not full-account capacity or admission"
+}

@@ -21,3 +21,7 @@ Review session84338 thoát1 trước khi tạo receipt vì yêu cầu source t�
 ## C1-D003 — 2026-11-20T04:11:23.596066+00:00: in nhầm embedded historical metadata
 
 Khi tìm subtype trong cached auto_s15.py, tìm kiếm rộng đã in literal cases kèm author-provided content-score fields. Không chạy evaluation hoặc dùng metadata đó cho selection/tuning/exclusion; không khẳng định test pristine. Các bước sau chỉ dùng AST export contract. [Disclosure và scope](H6_EXPORT_COMPATIBILITY.md); không mở F8 hoặc thay cohort.
+
+## C1-D004 — 2026-11-20T04:34:28.414804+00:00: sửa vị trí nguồn trong review FAD C4
+
+Lần review dở trước đó dừng ở `KeyError: psd_sqrt` vì tìm trực tiếp định nghĩa hàm trong `distribution_fad.py`. Worker thực tế gọi `pinned_engine` trên `paired_metrics.py` được giải nén từ `c1_sources.json`. C1 sửa reviewer: kiểm payload SHA, đủ19 file hashes, call-site AST rồi hai function ASTs so với nguồn H1 gốc. [Receipt PASS](../../outputs/v32/provenance/c4_fad_cli_sep_intake.json). Không import/thực thi hàm trên Mac, không sửa lane, estimator/tolerance/output hoặc verdict; không Kaggle attempt mới.

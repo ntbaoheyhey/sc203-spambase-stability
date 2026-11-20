@@ -1,3 +1,13 @@
+## 2026-11-20 — v33 gỡ giới hạn đĩa
+
+Đo mới 289.254 GB trống, bốn STOP tác nghiệp vắng. Hard stop ngày 20/11 lúc 11:46–12:03 VN là lịch sử, hiện đã hết điều kiện. Validation r2 PASS. A1 chưa khả dụng nhưng C1 tự làm phần tài liệu nên không chặn công việc. Theo v33, D1 là hướng chính; giữ F8/CONFIRM/DEV_GATE theo cổng mới và nhánh N chỉ để tóm tắt.
+
+## 2026-11-20T04:46:36.198450+00:00 - hard stop dung luong hien hanh
+
+Disk 49.372GB, duoi nguong50GB cua REQUEST_v32b_C4. Guard chan validation r2 truoc khi chay. [Receipt](../../outputs/v32/provenance/hard_stop_disk_20261120T044636Z.json). H5/C3 ledger/C4 FAD-CLI da kiem o local;26paths staged, commit chua thanh cong vi hook absolute_path. Guide da sua relative paths trong working tree, chua stage lai. Chua commit/push moi; giu receipt r1 va moi evidence.
+
+Khi disk cho phep: validate r2, stage lai dung guide/STATE/BLOCKED/receipt cung danh sach explicit, commit/push va readback PR4. Sau do intake C3-019 pin a72173bec8d22d464b98c4b60f73ae510779720f (3/8 secondary packages, chua C1-certified), xu ly C2-026/C4-013 dung batching. Khong rerun K/H, khong submit/cancel/doi lane processes. Backup destination chua xac dinh; DECISION_REQUEST archive van mo.
+
 ## 2026-11-20T04:11:23.596066+00:00 — thêm kiểm chứng có phạm vi, giữ disposition N
 
 C3 tại `b4586170bac3`: tám tail vectors K1/H1 giữ cận dưới dương sau LOO và loại1/2/4/8 effect lớn nhất; chỉ độ nhạy sau outcome, chưa full NI/compound WIN hoặc perceptual validation. Raw C4 có30Mel-SSIM/30KL MATCH_INDEPENDENT ở tolerance đãkhóa; loại PQ/ViSQOL/aligned/FAD/vocal/full harness. [Intake](../v32/C3_ROBUSTNESS_INTAKE.md).
