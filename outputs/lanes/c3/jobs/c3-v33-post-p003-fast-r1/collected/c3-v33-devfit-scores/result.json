@@ -1,0 +1,2861 @@
+{
+  "status": "COMPLETE",
+  "profile": "fast",
+  "campaign": "v33",
+  "task": "D.7",
+  "n_pairs_requested": 7,
+  "n_score_rows": 14,
+  "n_score_rows_requested": 14,
+  "n_sources": 1,
+  "candidate_arms": [
+    "S",
+    "POST"
+  ],
+  "failures": [],
+  "rows_sha256": "eeb4cd4e9eae6c59154cf03259ffcdd1edf5cec8f7e22f5bdc448e22ed145a16",
+  "rows": [
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg1",
+      "split": "DEV_FIT",
+      "types": [
+        "punch"
+      ],
+      "groups": [
+        "Dynamics"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.5968631191254423,
+      "kl": 0.00040588334202766417,
+      "kl_x1000": 0.4058833420276642,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 4.658293883005778,
+        "channels": [
+          4.5891110102335615,
+          4.727476755777995
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 15.43522568837708,
+        "channels": [
+          15.670874360150243,
+          15.199577016603916
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "punch": {
+            "status": "VALID",
+            "values": {
+              "transient_clean": 1.1096141338348389,
+              "transient_degraded": 1.2124229669570923,
+              "transient_output": 1.0363781452178955,
+              "abs_error_before": 0.10280883312225342,
+              "abs_error_after": 0.07323598861694336,
+              "error_before": -0.10280883312225342,
+              "error_after": 0.07323598861694336,
+              "rel_improvement": 0.28764885663986206,
+              "percent_recovered": 28.76488494873047,
+              "rel_error_degraded": 0.09265277534723282,
+              "rel_error_output": 0.06600131094455719,
+              "improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "S",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg1/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg1/X.flac",
+          "sha256": "cb6ccef7ad0b61488900603d114b99380933d262686fe160967f9f51b5373351",
+          "pcm_float32_sha256": "5eabf0466ad5297dd41e65ec79d30b8d5e2c26aecb6a2889160999a2d9282432",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg1/S.wav",
+          "sha256": "61f3ff00a3480f1af24089e9d5025357f5efa969e878f66850e9a0cf734ef978",
+          "pcm_float32_sha256": "cdd1b9377bfa7c1e438e6f02078e9a9eb62cfec87295ac00922f93653bd96961",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg1-POST.wav",
+          "sha256": "462e67ddfa8172a154c411cfccffe537a64297e067ed4cea4442173a23dca96a",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "9f3dab1a23cb587e0733dd067f10f8a198cbc3ed771305091da84742749c756c",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.278060793876648
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg1/record.json",
+        "sha256": "aa155842fa979c83ccaa9ad0ffd133eaa7db2b16173d118fc652870bb8f4e530"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg1",
+      "split": "DEV_FIT",
+      "types": [
+        "punch"
+      ],
+      "groups": [
+        "Dynamics"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.5818265095541427,
+      "kl": 0.0004789448082447052,
+      "kl_x1000": 0.4789448082447052,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 4.133734941482544,
+        "channels": [
+          4.138950904210408,
+          4.12851897875468
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 19.812417124894274,
+        "channels": [
+          19.868549032917933,
+          19.756285216870612
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "punch": {
+            "status": "VALID",
+            "values": {
+              "transient_clean": 1.1096141338348389,
+              "transient_degraded": 1.2124229669570923,
+              "transient_output": 1.0372689962387085,
+              "abs_error_before": 0.10280883312225342,
+              "abs_error_after": 0.07234513759613037,
+              "error_before": -0.10280883312225342,
+              "error_after": 0.07234513759613037,
+              "rel_improvement": 0.296314001083374,
+              "percent_recovered": 29.63140106201172,
+              "rel_error_degraded": 0.09265277534723282,
+              "rel_error_output": 0.06519846618175507,
+              "improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "POST",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg1/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg1/X.flac",
+          "sha256": "cb6ccef7ad0b61488900603d114b99380933d262686fe160967f9f51b5373351",
+          "pcm_float32_sha256": "5eabf0466ad5297dd41e65ec79d30b8d5e2c26aecb6a2889160999a2d9282432",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg1/S.wav",
+          "sha256": "61f3ff00a3480f1af24089e9d5025357f5efa969e878f66850e9a0cf734ef978",
+          "pcm_float32_sha256": "cdd1b9377bfa7c1e438e6f02078e9a9eb62cfec87295ac00922f93653bd96961",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg1-POST.wav",
+          "sha256": "462e67ddfa8172a154c411cfccffe537a64297e067ed4cea4442173a23dca96a",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "9f3dab1a23cb587e0733dd067f10f8a198cbc3ed771305091da84742749c756c",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.278060793876648
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg1/record.json",
+        "sha256": "aa155842fa979c83ccaa9ad0ffd133eaa7db2b16173d118fc652870bb8f4e530"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg2",
+      "split": "DEV_FIT",
+      "types": [
+        "dark"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.5951212927051514,
+      "kl": 0.00042159056663513184,
+      "kl_x1000": 0.42159056663513184,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 4.466832876205444,
+        "channels": [
+          4.460326035817464,
+          4.473339716593425
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 15.79262413469247,
+        "channels": [
+          16.0268421040795,
+          15.55840616530544
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "dark": {
+            "status": "VALID",
+            "values": {
+              "ratio_clean": 0.024706726893782616,
+              "ratio_degr": 0.16897490620613098,
+              "ratio_out": 0.029108330607414246,
+              "abs_error_before": 0.1442681849002838,
+              "abs_error_after": 0.00440160371363163,
+              "error_before": -0.1442681849002838,
+              "error_after": -0.00440160371363163,
+              "rel_improvement": 0.969490110874176,
+              "percent_recovered": 96.94901275634766,
+              "rel_error_degraded": 5.839226722717285,
+              "rel_error_output": 0.17815406620502472,
+              "improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "S",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg2/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg2/X.flac",
+          "sha256": "8043fba45b88c4a314a6d65d533d816c6dbda4b1a1f5da96985eab53920d63de",
+          "pcm_float32_sha256": "4aa5fe499ad602dfbe2edd67e35bedb9bb309fa7b602e5f753637b2f73fd7c1c",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg2/S.wav",
+          "sha256": "8f3618a5f3138f2336e2b01a098ceb5a6c908db78edbc755fa6fb77a976cc4fc",
+          "pcm_float32_sha256": "9d7cd4ddc3781f7d9c8b816e14bab629045ddc3646e83228d5acd498940a6220",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg2-POST.wav",
+          "sha256": "03a266b922f16c2de62ccb35438551c83755bc5b25773b3ea216c5cd7b6b5a57",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "ef4e6d25057f04a1af2790c7f044f043f2bee18bbf8a7cde59c0536f1e6b4c64",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.2681310176849365
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg2/record.json",
+        "sha256": "7ab172a3b46280dbe0bf6a64aba0b766f1ba6935fd2a5ec793278ed4cde8f615"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg2",
+      "split": "DEV_FIT",
+      "types": [
+        "dark"
+      ],
+      "groups": [
+        "EQ"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.5850536686577693,
+      "kl": 0.0004805595874786377,
+      "kl_x1000": 0.4805595874786377,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 3.791010816891988,
+        "channels": [
+          3.840346336364746,
+          3.74167529741923
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 18.426779238483206,
+        "channels": [
+          18.70092222647232,
+          18.152636250494098
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "dark": {
+            "status": "VALID",
+            "values": {
+              "ratio_clean": 0.024706726893782616,
+              "ratio_degr": 0.16897490620613098,
+              "ratio_out": 0.02944774366915226,
+              "abs_error_before": 0.1442681849002838,
+              "abs_error_after": 0.004741016775369644,
+              "error_before": -0.1442681849002838,
+              "error_after": -0.004741016775369644,
+              "rel_improvement": 0.9671375155448914,
+              "percent_recovered": 96.7137451171875,
+              "rel_error_degraded": 5.839226722717285,
+              "rel_error_output": 0.19189174473285675,
+              "improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "POST",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg2/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg2/X.flac",
+          "sha256": "8043fba45b88c4a314a6d65d533d816c6dbda4b1a1f5da96985eab53920d63de",
+          "pcm_float32_sha256": "4aa5fe499ad602dfbe2edd67e35bedb9bb309fa7b602e5f753637b2f73fd7c1c",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg2/S.wav",
+          "sha256": "8f3618a5f3138f2336e2b01a098ceb5a6c908db78edbc755fa6fb77a976cc4fc",
+          "pcm_float32_sha256": "9d7cd4ddc3781f7d9c8b816e14bab629045ddc3646e83228d5acd498940a6220",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg2-POST.wav",
+          "sha256": "03a266b922f16c2de62ccb35438551c83755bc5b25773b3ea216c5cd7b6b5a57",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "ef4e6d25057f04a1af2790c7f044f043f2bee18bbf8a7cde59c0536f1e6b4c64",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.2681310176849365
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg2/record.json",
+        "sha256": "7ab172a3b46280dbe0bf6a64aba0b766f1ba6935fd2a5ec793278ed4cde8f615"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg3",
+      "split": "DEV_FIT",
+      "types": [
+        "comp"
+      ],
+      "groups": [
+        "Dynamics"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.5942309835340733,
+      "kl": 0.00040106520056724547,
+      "kl_x1000": 0.4010652005672455,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 3.957428216934204,
+        "channels": [
+          3.9843623638153076,
+          3.9304940700531006
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 16.95829830845238,
+        "channels": [
+          17.15480786029487,
+          16.761788756609892
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "comp": {
+            "status": "VALID",
+            "values": {
+              "dyn_clean": 0.097523532807827,
+              "dyn_degraded": 0.011918229050934315,
+              "dyn_output": 0.11419127136468887,
+              "abs_error_before": 0.08560530096292496,
+              "abs_error_after": 0.016667738556861877,
+              "error_before": 0.08560530096292496,
+              "error_after": -0.016667738556861877,
+              "rel_improvement": 0.805295467376709,
+              "percent_recovered": 80.52954864501953,
+              "rel_error_degraded": 0.8777912259101868,
+              "rel_error_output": 0.17090991139411926,
+              "improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "S",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg3/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg3/X.flac",
+          "sha256": "8bb02f90007a67d94c7a547832cce1e158a0de064a817543d2a45b81ac5e8b0c",
+          "pcm_float32_sha256": "d8408f62d70d0893eab53a35c0f53fff4d71d9890a965c4b2c2bf4df5a9bf03c",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg3/S.wav",
+          "sha256": "0aa8b78918c37ff66d10d08e638fa361465c25a64e02a448f9267b0de8d5935f",
+          "pcm_float32_sha256": "88eecc3433788576703c5545ce1f21e3c38a0e73c9a778533e269a4e63da34e6",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg3-POST.wav",
+          "sha256": "3f6964681cceec3b6245e58fa05257cd579591d2c667972034493b75d5b8125c",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "e8b8ea13857856adad278d5ec4d70c01cb687421ded0d69d62341cba2c7b5e10",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.3085296154022217
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg3/record.json",
+        "sha256": "35b122cda4b84b5ccb57b84874a73f9a38282e800fc4c3c73163d38c60bcaf57"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg3",
+      "split": "DEV_FIT",
+      "types": [
+        "comp"
+      ],
+      "groups": [
+        "Dynamics"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.5868977702841094,
+      "kl": 0.0005652359724044799,
+      "kl_x1000": 0.56523597240448,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 3.2170597314834595,
+        "channels": [
+          3.3045132160186768,
+          3.129606246948242
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 18.813276704901703,
+        "channels": [
+          18.87390078955863,
+          18.75265262024478
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "comp": {
+            "status": "VALID",
+            "values": {
+              "dyn_clean": 0.097523532807827,
+              "dyn_degraded": 0.011918229050934315,
+              "dyn_output": 0.11482235789299011,
+              "abs_error_before": 0.08560530096292496,
+              "abs_error_after": 0.017298825085163116,
+              "error_before": 0.08560530096292496,
+              "error_after": -0.017298825085163116,
+              "rel_improvement": 0.7979234457015991,
+              "percent_recovered": 79.79234313964844,
+              "rel_error_degraded": 0.8777912259101868,
+              "rel_error_output": 0.17738103866577148,
+              "improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "POST",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg3/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg3/X.flac",
+          "sha256": "8bb02f90007a67d94c7a547832cce1e158a0de064a817543d2a45b81ac5e8b0c",
+          "pcm_float32_sha256": "d8408f62d70d0893eab53a35c0f53fff4d71d9890a965c4b2c2bf4df5a9bf03c",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg3/S.wav",
+          "sha256": "0aa8b78918c37ff66d10d08e638fa361465c25a64e02a448f9267b0de8d5935f",
+          "pcm_float32_sha256": "88eecc3433788576703c5545ce1f21e3c38a0e73c9a778533e269a4e63da34e6",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg3-POST.wav",
+          "sha256": "3f6964681cceec3b6245e58fa05257cd579591d2c667972034493b75d5b8125c",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "e8b8ea13857856adad278d5ec4d70c01cb687421ded0d69d62341cba2c7b5e10",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.3085296154022217
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg3/record.json",
+        "sha256": "35b122cda4b84b5ccb57b84874a73f9a38282e800fc4c3c73163d38c60bcaf57"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg4",
+      "split": "DEV_FIT",
+      "types": [
+        "clip"
+      ],
+      "groups": [
+        "Amplitude"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.55383675209398,
+      "kl": 0.00043694901466369626,
+      "kl_x1000": 0.4369490146636963,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 4.737897555033365,
+        "channels": [
+          4.849368890126546,
+          4.6264262199401855
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 15.869511257733851,
+        "channels": [
+          16.082599868694274,
+          15.65642264677343
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "clip": {
+            "status": "VALID",
+            "values": {
+              "flatness_clean": 8.431344866721702e-08,
+              "flatness_degraded": 7.556799391750246e-05,
+              "flatness_output": 1.7094642146275874e-07,
+              "abs_error_before": 7.54836801206693e-05,
+              "abs_error_after": 8.663297279554172e-08,
+              "error_before": -7.54836801206693e-05,
+              "error_after": -8.663297279554172e-08,
+              "rel_improvement": 0.99885094165802,
+              "percent_recovered": 99.8852310180664,
+              "rel_error_degraded": 894.2138671875,
+              "rel_error_output": 1.0262935161590576,
+              "improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "S",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg4/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg4/X.flac",
+          "sha256": "021c96644823a03c4785f9b3539f5355a170776d5097ab8840b5461862a26111",
+          "pcm_float32_sha256": "9c6d28a44ff02d5ccc110865f8ec21cd6dd10de0e218792c9f7b1c423006c873",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg4/S.wav",
+          "sha256": "9138392bf457f43be5d4bad4f19122a5fc85c1b930e00d5d508e2355820d51dc",
+          "pcm_float32_sha256": "6c83f22fde3b409d33b2b7511d9d762fe2f31d8fd7beccb864d9608ee2c727b5",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg4-POST.wav",
+          "sha256": "dbd4a198c39d058c59eca3f78ed1f1f4dcfd99b95285e05f7d98a231c0480b0c",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "22c1df078b8b932d820dfb45a73419f4db28bc143dd5aff3a2c481067995035a",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.2049696445465088
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg4/record.json",
+        "sha256": "209324bc0362f53ac6cffc387c867b4b18cc1eb7cb2db8020d8b75858e0f7da7"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg4",
+      "split": "DEV_FIT",
+      "types": [
+        "clip"
+      ],
+      "groups": [
+        "Amplitude"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.535996566436428,
+      "kl": 0.0004836593270301819,
+      "kl_x1000": 0.4836593270301819,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 4.389592011769612,
+        "channels": [
+          4.5898512204488116,
+          4.189332803090413
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 20.972894489044315,
+        "channels": [
+          21.24069374469176,
+          20.70509523339687
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "clip": {
+            "status": "VALID",
+            "values": {
+              "flatness_clean": 8.431344866721702e-08,
+              "flatness_degraded": 7.556799391750246e-05,
+              "flatness_output": 5.0070707402483094e-06,
+              "abs_error_before": 7.54836801206693e-05,
+              "abs_error_after": 4.922757398162503e-06,
+              "error_before": -7.54836801206693e-05,
+              "error_after": -4.922757398162503e-06,
+              "rel_improvement": 0.9347825050354004,
+              "percent_recovered": 93.4783935546875,
+              "rel_error_degraded": 894.2138671875,
+              "rel_error_output": 58.31721496582031,
+              "improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "POST",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg4/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg4/X.flac",
+          "sha256": "021c96644823a03c4785f9b3539f5355a170776d5097ab8840b5461862a26111",
+          "pcm_float32_sha256": "9c6d28a44ff02d5ccc110865f8ec21cd6dd10de0e218792c9f7b1c423006c873",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg4/S.wav",
+          "sha256": "9138392bf457f43be5d4bad4f19122a5fc85c1b930e00d5d508e2355820d51dc",
+          "pcm_float32_sha256": "6c83f22fde3b409d33b2b7511d9d762fe2f31d8fd7beccb864d9608ee2c727b5",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg4-POST.wav",
+          "sha256": "dbd4a198c39d058c59eca3f78ed1f1f4dcfd99b95285e05f7d98a231c0480b0c",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "22c1df078b8b932d820dfb45a73419f4db28bc143dd5aff3a2c481067995035a",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.2049696445465088
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg4/record.json",
+        "sha256": "209324bc0362f53ac6cffc387c867b4b18cc1eb7cb2db8020d8b75858e0f7da7"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg5",
+      "split": "DEV_FIT",
+      "types": [
+        "clip",
+        "mix"
+      ],
+      "groups": [
+        "Amplitude",
+        "Reverb"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.5305039777755661,
+      "kl": 0.001084676742553711,
+      "kl_x1000": 1.084676742553711,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 0.5398456454277039,
+        "channels": [
+          0.5706159869829813,
+          0.5090753038724264
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 14.001473092430732,
+        "channels": [
+          14.185992750249138,
+          13.816953434612325
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "clip": {
+            "status": "VALID",
+            "values": {
+              "flatness_clean": 8.431344866721702e-08,
+              "flatness_degraded": 1.0391167961643077e-06,
+              "flatness_output": 1.9069356937961857e-07,
+              "abs_error_before": 9.548033403916634e-07,
+              "abs_error_after": 1.0638012071240155e-07,
+              "error_before": -9.548033403916634e-07,
+              "error_after": -1.0638012071240155e-07,
+              "rel_improvement": 0.888491153717041,
+              "percent_recovered": 88.8595962524414,
+              "rel_error_degraded": 11.311033248901367,
+              "rel_error_output": 1.260227084159851,
+              "improved": true
+            },
+            "undefined_fields": []
+          },
+          "mix": {
+            "status": "VALID",
+            "values": {
+              "rt_clean": 25.323140088857816,
+              "rt_degraded": 25.715185031229037,
+              "rt_output": 27.84178872449929,
+              "rt60_abs_error_before": 0.39204494237122134,
+              "rt60_abs_error_after": 2.5186486356414726,
+              "rt60_error_before": -0.39204494237122134,
+              "rt60_error_after": -2.5186486356414726,
+              "rt60_rel_improvement": -5.424387520128149,
+              "rt60_percent_recovered": -542.4387519873077,
+              "rt60_rel_error_degraded": 0.015481687539302166,
+              "rt60_rel_error_output": 0.09946036023943698,
+              "rt60_improved": false,
+              "modspec_dist_degraded": 0.4648483693599701,
+              "modspec_dist_output": 0.3489226698875427,
+              "msd_abs_error_before": 0.4648483693599701,
+              "msd_abs_error_after": 0.3489226698875427,
+              "msd_error_before": -0.4648483693599701,
+              "msd_error_after": -0.3489226698875427,
+              "msd_rel_improvement": 0.24938390040412992,
+              "msd_percent_recovered": 24.938390061925386,
+              "msd_rel_error_degraded": 4648483693.599701,
+              "msd_rel_error_output": 3489226698.8754272,
+              "msd_improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "S",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg5/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg5/X.flac",
+          "sha256": "aaaaf6fa904183eafd1917a2a9ef5b9b7f3500c0083a15b8697589d8b064c0a2",
+          "pcm_float32_sha256": "5a87f3fd63510a8169c6270b3466ef888135eac5219043ca11aa63a91108dec7",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg5/S.wav",
+          "sha256": "147dbf8aa99045f20bc0353c904790f00fb7bda8c442e8ab7936a13e972eb72e",
+          "pcm_float32_sha256": "9080e12d859a2e55317ea142931f34edb3fd441cb777c9a8e26689eba658c5b1",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg5-POST.wav",
+          "sha256": "c0e61948bece4db5b2c3b0e7b600ba14549de5c2c257eecf242bc297da2ccc69",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "964295878daeb4bf48768775cd8a36f06f36cad0a4aec7dd2e7c6aa911ac07d2",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.1748543977737427
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg5/record.json",
+        "sha256": "bf403f9d39bde6cc520a9df27951355e927523364453a682bc1b80dc987837c7"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg5",
+      "split": "DEV_FIT",
+      "types": [
+        "clip",
+        "mix"
+      ],
+      "groups": [
+        "Amplitude",
+        "Reverb"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.513024338333473,
+      "kl": 0.0014072871208190918,
+      "kl_x1000": 1.4072871208190918,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 0.5048772344986597,
+        "channels": [
+          0.5354799032211304,
+          0.47427456577618915
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 20.3464252173234,
+        "channels": [
+          20.475317280517412,
+          20.217533154129384
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "clip": {
+            "status": "VALID",
+            "values": {
+              "flatness_clean": 8.431344866721702e-08,
+              "flatness_degraded": 1.0391167961643077e-06,
+              "flatness_output": 6.345544989017071e-06,
+              "abs_error_before": 9.548033403916634e-07,
+              "abs_error_after": 6.2612316469312645e-06,
+              "error_before": -9.548033403916634e-07,
+              "error_after": -6.2612316469312645e-06,
+              "rel_improvement": -5.557031631469727,
+              "percent_recovered": -555.6926879882812,
+              "rel_error_degraded": 11.311033248901367,
+              "rel_error_output": 74.17338562011719,
+              "improved": false
+            },
+            "undefined_fields": []
+          },
+          "mix": {
+            "status": "VALID",
+            "values": {
+              "rt_clean": 25.323140088857816,
+              "rt_degraded": 25.715185031229037,
+              "rt_output": 27.59294113253369,
+              "rt60_abs_error_before": 0.39204494237122134,
+              "rt60_abs_error_after": 2.269801043675873,
+              "rt60_error_before": -0.39204494237122134,
+              "rt60_error_after": -2.269801043675873,
+              "rt60_rel_improvement": -4.789645007198355,
+              "rt60_percent_recovered": -478.9645006943282,
+              "rt60_rel_error_degraded": 0.015481687539302166,
+              "rt60_rel_error_output": 0.08963347498383988,
+              "rt60_improved": false,
+              "modspec_dist_degraded": 0.4648483693599701,
+              "modspec_dist_output": 0.3522484600543976,
+              "msd_abs_error_before": 0.4648483693599701,
+              "msd_abs_error_after": 0.3522484600543976,
+              "msd_error_before": -0.4648483693599701,
+              "msd_error_after": -0.3522484600543976,
+              "msd_rel_improvement": 0.24222933047260892,
+              "msd_percent_recovered": 24.22293306877329,
+              "msd_rel_error_degraded": 4648483693.599701,
+              "msd_rel_error_output": 3522484600.543976,
+              "msd_improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "POST",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg5/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg5/X.flac",
+          "sha256": "aaaaf6fa904183eafd1917a2a9ef5b9b7f3500c0083a15b8697589d8b064c0a2",
+          "pcm_float32_sha256": "5a87f3fd63510a8169c6270b3466ef888135eac5219043ca11aa63a91108dec7",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg5/S.wav",
+          "sha256": "147dbf8aa99045f20bc0353c904790f00fb7bda8c442e8ab7936a13e972eb72e",
+          "pcm_float32_sha256": "9080e12d859a2e55317ea142931f34edb3fd441cb777c9a8e26689eba658c5b1",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg5-POST.wav",
+          "sha256": "c0e61948bece4db5b2c3b0e7b600ba14549de5c2c257eecf242bc297da2ccc69",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "964295878daeb4bf48768775cd8a36f06f36cad0a4aec7dd2e7c6aa911ac07d2",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.1748543977737427
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg5/record.json",
+        "sha256": "bf403f9d39bde6cc520a9df27951355e927523364453a682bc1b80dc987837c7"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg6",
+      "split": "DEV_FIT",
+      "types": [
+        "clip",
+        "xband"
+      ],
+      "groups": [
+        "Amplitude",
+        "EQ"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.565067369910454,
+      "kl": 0.0009467362761497498,
+      "kl_x1000": 0.9467362761497498,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 4.0601398547490435,
+        "channels": [
+          4.074840148289998,
+          4.045439561208089
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 14.43616647450667,
+        "channels": [
+          14.711265567290827,
+          14.161067381722516
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "clip": {
+            "status": "VALID",
+            "values": {
+              "flatness_clean": 8.431344866721702e-08,
+              "flatness_degraded": 8.368442081518879e-07,
+              "flatness_output": 1.666462026150839e-07,
+              "abs_error_before": 7.525307523792435e-07,
+              "abs_error_after": 8.233275394786688e-08,
+              "error_before": -7.525307523792435e-07,
+              "error_after": -8.233275394786688e-08,
+              "rel_improvement": 0.8904738426208496,
+              "percent_recovered": 89.0606689453125,
+              "rel_error_degraded": 8.914820671081543,
+              "rel_error_output": 0.9753511548042297,
+              "improved": true
+            },
+            "undefined_fields": []
+          },
+          "xband": {
+            "status": "VALID",
+            "values": {
+              "cosine_clean": 0.0,
+              "cosine_degraded": 0.1431090235710144,
+              "cosine_output": 0.012560725212097168,
+              "cosine_abs_error_before": 0.1431090235710144,
+              "cosine_abs_error_after": 0.012560725212097168,
+              "cosine_rel_error_degraded": 1431090176.0,
+              "cosine_rel_error_output": 125607248.0,
+              "cosine_percent_recovered": 91.22296905517578,
+              "cosine_rel_improvement": 0.9122296571731567,
+              "cosine_improved": true,
+              "euclidean_clean": 0.0,
+              "euclidean_degraded": 0.2874620258808136,
+              "euclidean_output": 0.08872213214635849,
+              "euclidean_abs_error_before": 0.2874620258808136,
+              "euclidean_abs_error_after": 0.08872213214635849,
+              "euclidean_rel_error_degraded": 2874620258.808136,
+              "euclidean_rel_error_output": 887221321.4635849,
+              "euclidean_percent_recovered": 69.1360513293397,
+              "euclidean_rel_improvement": 0.6913605129455249,
+              "euclidean_improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "S",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg6/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg6/X.flac",
+          "sha256": "0475ba6edf4ba6149b2e29d91f2d5f96165f9b65a847d4822e8348357c94343c",
+          "pcm_float32_sha256": "77026aca4cfeb4c705b30b256342406c83c2899605cda265b5699b3ed96d3898",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg6/S.wav",
+          "sha256": "9b648e751e7c4a7aa6be11d78d8b0cb67705fca684428263ecfdc79c3f3075f1",
+          "pcm_float32_sha256": "c7ffa8ba06edefbc439f903573ba8d00e37b44406e552a883d5af8fabaea5f09",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg6-POST.wav",
+          "sha256": "d8a8b7b460195b9bdd7cb16e9b69e9b2fec4d7ada56ceaf79e9fdc5e3f7989df",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "4f6e72339c4f7c94de05bc12a87de5897c1859681a140cad7e4a1f567561ec93",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.2389458417892456
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg6/record.json",
+        "sha256": "2c687bd63e05f93158ec1dd4f682432af57c48a4c649d30b422fea84ce751792"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg6",
+      "split": "DEV_FIT",
+      "types": [
+        "clip",
+        "xband"
+      ],
+      "groups": [
+        "Amplitude",
+        "EQ"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.5481925145999512,
+      "kl": 0.0011268199682235717,
+      "kl_x1000": 1.1268199682235718,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 3.740116755167643,
+        "channels": [
+          3.8036524454752603,
+          3.676581064860026
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 20.254080620131596,
+        "channels": [
+          20.40285593276767,
+          20.10530530749552
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "clip": {
+            "status": "VALID",
+            "values": {
+              "flatness_clean": 8.431344866721702e-08,
+              "flatness_degraded": 8.368442081518879e-07,
+              "flatness_output": 5.0102385102945846e-06,
+              "abs_error_before": 7.525307523792435e-07,
+              "abs_error_after": 4.925925168208778e-06,
+              "error_before": -7.525307523792435e-07,
+              "error_after": -4.925925168208778e-06,
+              "rel_improvement": -5.545075416564941,
+              "percent_recovered": -554.4942626953125,
+              "rel_error_degraded": 8.914820671081543,
+              "rel_error_output": 58.35474395751953,
+              "improved": false
+            },
+            "undefined_fields": []
+          },
+          "xband": {
+            "status": "VALID",
+            "values": {
+              "cosine_clean": 0.0,
+              "cosine_degraded": 0.1431090235710144,
+              "cosine_output": 0.015124142169952393,
+              "cosine_abs_error_before": 0.1431090235710144,
+              "cosine_abs_error_after": 0.015124142169952393,
+              "cosine_rel_error_degraded": 1431090176.0,
+              "cosine_rel_error_output": 151241424.0,
+              "cosine_percent_recovered": 89.43173217773438,
+              "cosine_rel_improvement": 0.8943173289299011,
+              "cosine_improved": true,
+              "euclidean_clean": 0.0,
+              "euclidean_degraded": 0.2874620258808136,
+              "euclidean_output": 0.09737076610326767,
+              "euclidean_abs_error_before": 0.2874620258808136,
+              "euclidean_abs_error_after": 0.09737076610326767,
+              "euclidean_rel_error_degraded": 2874620258.808136,
+              "euclidean_rel_error_output": 973707661.0326767,
+              "euclidean_percent_recovered": 66.12743343367148,
+              "euclidean_rel_improvement": 0.6612743339888427,
+              "euclidean_improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "POST",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg6/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg6/X.flac",
+          "sha256": "0475ba6edf4ba6149b2e29d91f2d5f96165f9b65a847d4822e8348357c94343c",
+          "pcm_float32_sha256": "77026aca4cfeb4c705b30b256342406c83c2899605cda265b5699b3ed96d3898",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg6/S.wav",
+          "sha256": "9b648e751e7c4a7aa6be11d78d8b0cb67705fca684428263ecfdc79c3f3075f1",
+          "pcm_float32_sha256": "c7ffa8ba06edefbc439f903573ba8d00e37b44406e552a883d5af8fabaea5f09",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg6-POST.wav",
+          "sha256": "d8a8b7b460195b9bdd7cb16e9b69e9b2fec4d7ada56ceaf79e9fdc5e3f7989df",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "4f6e72339c4f7c94de05bc12a87de5897c1859681a140cad7e4a1f567561ec93",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.2389458417892456
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg6/record.json",
+        "sha256": "2c687bd63e05f93158ec1dd4f682432af57c48a4c649d30b422fea84ce751792"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg7",
+      "split": "DEV_FIT",
+      "types": [
+        "big",
+        "volume",
+        "warm"
+      ],
+      "groups": [
+        "Reverb",
+        "Amplitude",
+        "EQ"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.5351342244066088,
+      "kl": 0.0009125978946685791,
+      "kl_x1000": 0.9125978946685791,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 1.291813631852468,
+        "channels": [
+          1.300288478533427,
+          1.2833387851715088
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 15.319197382351788,
+        "channels": [
+          15.609616499982558,
+          15.028778264721021
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "big": {
+            "status": "VALID",
+            "values": {
+              "rt_clean": 25.323140088857816,
+              "rt_degraded": 23.015483241275266,
+              "rt_output": 26.69324240924502,
+              "rt60_abs_error_before": 2.3076568475825496,
+              "rt60_abs_error_after": 1.370102320387204,
+              "rt60_error_before": 2.3076568475825496,
+              "rt60_error_after": -1.370102320387204,
+              "rt60_rel_improvement": 0.4062798713495375,
+              "rt60_percent_recovered": 40.62798713928716,
+              "rt60_rel_error_degraded": 0.09112838453193275,
+              "rt60_rel_error_output": 0.05410475618640355,
+              "rt60_improved": true,
+              "modspec_dist_degraded": 0.38098081946372986,
+              "modspec_dist_output": 0.30902233719825745,
+              "msd_abs_error_before": 0.38098081946372986,
+              "msd_abs_error_after": 0.30902233719825745,
+              "msd_error_before": -0.38098081946372986,
+              "msd_error_after": -0.30902233719825745,
+              "msd_rel_improvement": 0.18887691602919476,
+              "msd_percent_recovered": 18.887691629167524,
+              "msd_rel_error_degraded": 3809808194.6372986,
+              "msd_rel_error_output": 3090223371.9825745,
+              "msd_improved": true
+            },
+            "undefined_fields": []
+          },
+          "volume": {
+            "status": "VALID",
+            "values": {
+              "rms_clean": 0.2609870135784149,
+              "rms_degraded": 0.007543946150690317,
+              "rms_output": 0.25160932540893555,
+              "abs_error_before": 0.25344306230545044,
+              "abs_error_after": 0.00937768816947937,
+              "error_before": 0.25344306230545044,
+              "error_after": 0.00937768816947937,
+              "rel_improvement": 0.9629988074302673,
+              "percent_recovered": 96.29988861083984,
+              "rel_error_degraded": 0.97109454870224,
+              "rel_error_output": 0.035931628197431564,
+              "improved": true
+            },
+            "undefined_fields": []
+          },
+          "warm": {
+            "status": "VALID",
+            "values": {
+              "ratio_clean": 0.6127790808677673,
+              "ratio_degr": 0.29124554991722107,
+              "ratio_out": 0.5955771803855896,
+              "abs_error_before": 0.32153353095054626,
+              "abs_error_after": 0.017201900482177734,
+              "error_before": 0.32153353095054626,
+              "error_after": 0.017201900482177734,
+              "rel_improvement": 0.9465004205703735,
+              "percent_recovered": 94.65003967285156,
+              "rel_error_degraded": 0.5247136354446411,
+              "rel_error_output": 0.028071945533156395,
+              "improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "S",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg7/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg7/X.flac",
+          "sha256": "d7120072a98e82bf5aa6b8da8abff47c7015dae26394d39e69a6d631049009aa",
+          "pcm_float32_sha256": "c2aca92ebdbb7464e8a5ff5cd7aadd5feaf01f5e009a9f3ccca31cb88438cd9e",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg7/S.wav",
+          "sha256": "34809d388d43ea866cce72f2981badafd7d722d3a7d6b6d90f7e2745ea253a2c",
+          "pcm_float32_sha256": "837f84c0832857ac87a99cf4c6f21da2e67ea5efad11624f4724aaee81339952",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg7-POST.wav",
+          "sha256": "b7e5a73a646a0cb18c897c2aa02a92a6aeec3f214e68826005f8deaddb1e1c91",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "d2d66317460135f154607cef11724b24af3f84c7c3bab0f8b1241d2eee9f6a04",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.2008336782455444
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg7/record.json",
+        "sha256": "53217b127ef056a8b211d2cba796741828e28bf294ab79e39e844f2395e61480"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    },
+    {
+      "api_version": "c3-v33-devfit-v1.1",
+      "profile": "fast",
+      "source_id": "1492585",
+      "row_id": "1492585_deg7",
+      "split": "DEV_FIT",
+      "types": [
+        "big",
+        "volume",
+        "warm"
+      ],
+      "groups": [
+        "Reverb",
+        "Amplitude",
+        "EQ"
+      ],
+      "vocal_label": "vocal",
+      "sample_rate": 44100,
+      "score_support": [
+        0,
+        1320960
+      ],
+      "alignment": "raw",
+      "gain_fit": false,
+      "mel_ssim": 0.5173019721358766,
+      "kl": 0.0009452700018882751,
+      "kl_x1000": 0.9452700018882751,
+      "mmsnr": {
+        "metric": "msrkit_mmsnr_48k",
+        "status": "VALID",
+        "value": 0.9806076486905416,
+        "channels": [
+          1.0037929217020671,
+          0.9574223756790161
+        ],
+        "input_sample_rate": 44100,
+        "metric_sample_rate": 48000,
+        "frames": 1437780,
+        "source_sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+        "resample": {
+          "lowpass_filter_width": 6,
+          "rolloff": 0.99,
+          "resampling_method": "sinc_interp_hann"
+        },
+        "gain_policy": "Original MSRKit per-channel scale-invariant normalization"
+      },
+      "lsd": {
+        "metric": "c3_lsd_stereo_2048",
+        "value": 21.315610923485686,
+        "channels": [
+          21.763118439253308,
+          20.868103407718067
+        ],
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "config": {
+          "n_fft": 2048,
+          "hop_length": 512,
+          "win_length": 2048,
+          "window": "hann",
+          "center": true,
+          "pad_mode": "constant",
+          "magnitude_floor": 1e-07,
+          "channel_reduce": "arithmetic_mean",
+          "frame_reduce": "mean_of_frequency_rms",
+          "units": "dB"
+        },
+        "gain_fit": false
+      },
+      "attributes": {
+        "metric": "sonicmaster_attribute_v3",
+        "source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "sample_rate": 44100,
+        "frames": 1320960,
+        "mono_policy": "author_arithmetic_stereo_mean",
+        "stereo_policy": "retain_original_two_channels",
+        "metrics": {
+          "big": {
+            "status": "VALID",
+            "values": {
+              "rt_clean": 25.323140088857816,
+              "rt_degraded": 23.015483241275266,
+              "rt_output": 26.468614524447844,
+              "rt60_abs_error_before": 2.3076568475825496,
+              "rt60_abs_error_after": 1.1454744355900282,
+              "rt60_error_before": 2.3076568475825496,
+              "rt60_error_after": -1.1454744355900282,
+              "rt60_rel_improvement": 0.5036201171589425,
+              "rt60_percent_recovered": 50.36201172022765,
+              "rt60_rel_error_degraded": 0.09112838453193275,
+              "rt60_rel_error_output": 0.04523429683546685,
+              "rt60_improved": true,
+              "modspec_dist_degraded": 0.38098081946372986,
+              "modspec_dist_output": 0.30936747789382935,
+              "msd_abs_error_before": 0.38098081946372986,
+              "msd_abs_error_after": 0.30936747789382935,
+              "msd_error_before": -0.38098081946372986,
+              "msd_error_after": -0.30936747789382935,
+              "msd_rel_improvement": 0.18797098933197381,
+              "msd_percent_recovered": 18.797098959445425,
+              "msd_rel_error_degraded": 3809808194.6372986,
+              "msd_rel_error_output": 3093674778.9382935,
+              "msd_improved": true
+            },
+            "undefined_fields": []
+          },
+          "volume": {
+            "status": "VALID",
+            "values": {
+              "rms_clean": 0.2609870135784149,
+              "rms_degraded": 0.007543946150690317,
+              "rms_output": 0.2624662518501282,
+              "abs_error_before": 0.25344306230545044,
+              "abs_error_after": 0.0014792382717132568,
+              "error_before": 0.25344306230545044,
+              "error_after": -0.0014792382717132568,
+              "rel_improvement": 0.994163453578949,
+              "percent_recovered": 99.41634368896484,
+              "rel_error_degraded": 0.97109454870224,
+              "rel_error_output": 0.0056678615510463715,
+              "improved": true
+            },
+            "undefined_fields": []
+          },
+          "warm": {
+            "status": "VALID",
+            "values": {
+              "ratio_clean": 0.6127790808677673,
+              "ratio_degr": 0.29124554991722107,
+              "ratio_out": 0.5695685148239136,
+              "abs_error_before": 0.32153353095054626,
+              "abs_error_after": 0.04321056604385376,
+              "error_before": 0.32153353095054626,
+              "error_after": 0.04321056604385376,
+              "rel_improvement": 0.8656110167503357,
+              "percent_recovered": 86.56110382080078,
+              "rel_error_degraded": 0.5247136354446411,
+              "rel_error_output": 0.07051572948694229,
+              "improved": true
+            },
+            "undefined_fields": []
+          }
+        },
+        "interpretation": "Attribute proxies; music RT60 is not a measured room impulse response"
+      },
+      "hidden_clipping": [
+        false,
+        0
+      ],
+      "secondary_clip": null,
+      "scorer_binding": "5084447f83e7c298bac97d0e425b90513f1f8c03c2bede18cc7315d7f4b62690",
+      "audiobox": null,
+      "visqol": null,
+      "clap_embedding": null,
+      "clap_recipe": "C1_music_audioset_epoch15; separate from MSR_FAD_CLAP",
+      "vocal": {
+        "status": "NOT_REQUESTED_FAST",
+        "reference_kind": "separator_pseudo_reference"
+      },
+      "gate_eligible": false,
+      "coverage_status": "FAST",
+      "arm": "POST",
+      "audio_pins": {
+        "C": {
+          "path": "c3-v33-latents/items/1492585_deg7/C.flac",
+          "sha256": "04415ca67e9b1b970282db5b3dd445f6c529cc93e8d4afa1d231227c8601d487",
+          "pcm_float32_sha256": "1deb3aeeb10d9177c5bec0f8675eaa95a0a9de2be883d3d036cbb658ce3beb2a",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "X": {
+          "path": "c3-v33-latents/items/1492585_deg7/X.flac",
+          "sha256": "d7120072a98e82bf5aa6b8da8abff47c7015dae26394d39e69a6d631049009aa",
+          "pcm_float32_sha256": "c2aca92ebdbb7464e8a5ff5cd7aadd5feaf01f5e009a9f3ccca31cb88438cd9e",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "S": {
+          "path": "c3-v33-latents/items/1492585_deg7/S.wav",
+          "sha256": "34809d388d43ea866cce72f2981badafd7d722d3a7d6b6d90f7e2745ea253a2c",
+          "pcm_float32_sha256": "837f84c0832857ac87a99cf4c6f21da2e67ea5efad11624f4724aaee81339952",
+          "frames": 1323000,
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "subtype": "PCM_16",
+          "sample_rate": 44100,
+          "channels": 2
+        },
+        "POST": {
+          "path": "c4-v33-post/1492585_deg7-POST.wav",
+          "sha256": "b7e5a73a646a0cb18c897c2aa02a92a6aeec3f214e68826005f8deaddb1e1c91",
+          "frames": 1320960,
+          "sample_rate": 44100,
+          "pcm_float32_sha256": "d2d66317460135f154607cef11724b24af3f84c7c3bab0f8b1241d2eee9f6a04",
+          "scoring_support": [
+            0,
+            1320960
+          ],
+          "channels": 2,
+          "subtype": "FLOAT",
+          "peak": 1.2008336782455444
+        }
+      },
+      "reference_record": {
+        "path": "c3-v33-waveforms/items/1492585_deg7/record.json",
+        "sha256": "53217b127ef056a8b211d2cba796741828e28bf294ab79e39e844f2395e61480"
+      },
+      "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+      "source_hashes": {
+        "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+        "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+        "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+        "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+        "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+        "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+        "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+        "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+        "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+        "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+        "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+        "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+      },
+      "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6"
+    }
+  ],
+  "split_lock_sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571",
+  "request_sha256": "7d38b5f6076f7021f7ca5b5c7c8f782e6a707e593229ea8fb1afafd2eba67bb6",
+  "wall_s": 65.57364587700005,
+  "gate_eligible": false,
+  "scope": "DEV_FIT exploration only; not E0 power or full harness certification"
+}

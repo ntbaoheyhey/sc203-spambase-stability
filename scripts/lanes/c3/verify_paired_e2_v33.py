@@ -53,7 +53,8 @@ def verify(job):
             assert len(original['rows']) == 336
             baseline_by_row = {row['row_id']: row for row in original['rows'] if row['arm'] == 'S'}
     provenance = {(row['row_id'], row['arm']): row for row in result['original_row_provenance']}
-    assert len(provenance) == len(result['original_row_provenance']) == len(originals) == 168
+    assert len(provenance) == len(result['original_row_provenance']) == len(originals)
+    assert len(originals) == sum(pin['expected_rows'] for pin in spec['score_results'])
     assert provenance.keys() == originals.keys()
     for key, entry in provenance.items():
         row, pin = originals[key]
@@ -67,7 +68,7 @@ def verify(job):
         assert entry['candidate_audio_pin'] == row['audio_pins'][row['arm']]
     canonical = {item['row_id']: item for item in spec['canonical_items']}
     comparison = {(entry['row_id'], entry['arm']): entry for entry in result['cohort_pin_comparison']}
-    assert len(comparison) == len(result['cohort_pin_comparison']) == 56
+    assert len(comparison) == len(result['cohort_pin_comparison']) == 2 * len(canonical)
     assert comparison.keys() == {(row_id, arm) for row_id in canonical for arm in ['C', 'X']}
     for (row_id, arm), entry in comparison.items():
         observed = baseline_by_row[row_id]['audio_pins'][arm]; expected_pin = canonical[row_id]['arms'][arm]
@@ -119,7 +120,11 @@ def verify(job):
             assert row['paired_delta_ci95'] is None and row['undefined_bootstrap_draws'] is None
         if row['candidate'] == row['reference'] and row['n_sources']:
             assert row['paired_delta'] == 0 and row['paired_delta_ci95'] in (None, [0., 0.])
-    receipt = dict(status='VERIFIED_BOUND_PAIRED_E2_SUMMARIES', verified_utc=datetime.now(timezone.utc).isoformat(),
+    if spec.get('summary_kind'):
+        assert spec['summary_kind'] == result['summary_kind'] == 'POST'
+        assert result['cohort_manifest'] == spec['cohort_manifest']
+        assert sha(json.dumps(spec['cohort_manifest'], sort_keys=True).encode()) == spec['canonical_request_sha256']
+    receipt = dict(status='VERIFIED_BOUND_PAIRED_POST_SUMMARIES' if spec.get('summary_kind') == 'POST' else 'VERIFIED_BOUND_PAIRED_E2_SUMMARIES', verified_utc=datetime.now(timezone.utc).isoformat(),
                    kernel_ref=manifest['kernel_ref'], version=manifest['version'], submission_commit=manifest['submission_commit'],
                    result_sha256=sha(path.read_bytes()), score_results=spec['score_results'],
                    tables=len(tables), source_rows=len(source_rows), bound_score_rows=len(originals),

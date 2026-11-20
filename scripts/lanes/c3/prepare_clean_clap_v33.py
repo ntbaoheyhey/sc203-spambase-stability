@@ -45,11 +45,13 @@ def main(args):
             first = by_source[item['source_id']]['arms']['C']
             assert all(first[key] == item['arms']['C'][key] for key in ['sha256', 'pcm_float32_sha256'])
         else:
-            by_source[item['source_id']] = dict(membership[item['row_id']], **item)
+            by_source[item['source_id']] = item
     assert len(by_source) == result['n_sources'] == 4
     worker = Path('src/lanes/c3/eval/clean_clap_v33.py')
     files[str(worker)] = worker.read_text()
-    spec = dict(items=list(by_source.values()), split_lock_sha256=original['split_lock_sha256'],
+    spec = dict(items=list(by_source.values()),
+                membership=[membership[item['row_id']] for item in by_source.values()],
+                split_lock_sha256=original['split_lock_sha256'],
                 numerical_source_hashes=original['source_hashes'],
                 reference_request_sha256=result['request_sha256'],
                 reference_result=dict(path=manifest['result_path'], sha256=sha(result_path.read_bytes())),

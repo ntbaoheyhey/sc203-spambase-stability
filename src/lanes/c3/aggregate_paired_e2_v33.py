@@ -39,7 +39,9 @@ def load_bound(pin, spec, canonical, inputs=None):
     assert sha(serial) == result['rows_sha256'] == pin['rows_sha256']
     assert result['request_sha256'] == pin['request_sha256']
     assert result['candidate_arms'] == pin['candidate_arms']
-    expected = {(row_id, arm) for row_id in canonical for arm in pin['candidate_arms']}
+    row_ids = set(pin['audio_pins_by_row'])
+    assert row_ids and row_ids <= canonical.keys(), 'Shard outside canonical cohort'
+    expected = {(row_id, arm) for row_id in row_ids for arm in pin['candidate_arms']}
     actual = {(row['row_id'], row['arm']) for row in result['rows']}
     assert len(actual) == len(result['rows']) and actual == expected
     assert result['n_score_rows'] == result['n_score_rows_requested'] == len(expected)
@@ -206,5 +208,8 @@ def main(spec):
                   warning='n4 source bootstrap exploratory; pointwise intervals, not simultaneous Pareto bands',
                   gate_eligible=False, selection_performed=False, pareto_claim=False, protected_data_used=False,
                   wall_s=time.monotonic() - started)
+    if spec.get('summary_kind'):
+        result['summary_kind'] = spec['summary_kind']
+        result['cohort_manifest'] = spec['cohort_manifest']
     (out / 'result.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
     print(json.dumps(dict(status=result['status'], tables=len(summaries), source_rows=len(source_rows))), flush=True)

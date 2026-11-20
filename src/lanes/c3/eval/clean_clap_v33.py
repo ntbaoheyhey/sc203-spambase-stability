@@ -30,10 +30,11 @@ def main(spec):
     out = Path('c3-v33-clean-clap'); out.mkdir(exist_ok=False)
     rows, failures = [], []
     model_calls = 0
+    membership = {row['row_id']: row for row in spec['membership']}
     for item in spec['items']:
         try:
             record = json.loads(mounted(item['reference_record']).read_text())
-            validate_staged_record(record, item, spec['split_lock_sha256'])
+            validate_staged_record(record, membership[item['row_id']], spec['split_lock_sha256'])
             vectors, pcm = {}, {}
             for arm in ['C', 'S']:
                 pin = item['arms'][arm]

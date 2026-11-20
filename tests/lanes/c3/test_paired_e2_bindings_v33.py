@@ -73,6 +73,16 @@ class BindingTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             load_bound(pin, self.spec, {'r1': self.item}, self.root)
 
+    def test_disjoint_shard_keeps_its_membership_and_rejects_unknown_rows(self):
+        result = self.fixture('IAD', 'shard-request')
+        pin = self.write(result, 'shard.json')
+        second = copy.deepcopy(self.item)
+        second.update(row_id='r2', source_id='s2')
+        loaded = load_bound(pin, self.spec, {'r1': self.item, 'r2': second}, self.root)
+        self.assertEqual(loaded, result)
+        with self.assertRaises(AssertionError):
+            load_bound(pin, self.spec, {'r2': second}, self.root)
+
     def test_equal_content_transport_alias_is_preserved_without_normalizing(self):
         result = copy.deepcopy(self.fixture('IAD', 'request-a'))
         result['rows'][0]['audio_pins']['C'].update(path='latent-copy/C.flac', frames=1323000, channels=2)
