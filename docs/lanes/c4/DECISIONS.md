@@ -16,3 +16,5 @@
 
 - D012: C1-012/C2-020 confirm preregistered N mapping. No Method B dev/confirm or V/T compute is admissible; retain independent fixed-TRAIN harness/control/feasibility work. No full baseline FREEZE or scientific-comparison claim under this disposition. Evidence: provenance/c2_N_disposition_intake.json.
 - D013: Enforce the existing N disposition in C4's executable admission guard: dev/confirm are rejected even if a manifest supplies cohort, merged-harness and freeze metadata. Independent TRAIN guard/parity/smoke remains unchanged. A separately authorized future study requires a prospective guard revision; old metadata cannot reopen this one. Remote guardr4 adds this failure case.
+
+- D014: E3 permits independent public-data reproduction work under the original request. Add only a separate, exact public-validation archive-inventory phase; it permits no decoding/model/metric calls and requires a verified remote proof of the current guard source. N still rejects C2 dev/confirm even with complete metadata. Subsequent external inference/scoring needs its own prospective contract/admission revision; no relabeling as TRAIN.

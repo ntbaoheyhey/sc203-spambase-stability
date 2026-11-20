@@ -11,6 +11,15 @@ LANES = Path.home() / 'Documents/ChatGPT/sc203-lanes'
 LEASES = LANES / 'ACCOUNT_LEASES.json'
 JOBS = Path('outputs/lanes/c4/jobs')
 BRANCH = 'lane/c4-baselines'
+PUBLIC_INTAKE_AUTHORITY = dict(
+    phase='public-reproduction-intake', official_split='validation',
+    purpose='E3 released-baseline reproduction input inventory only',
+    dataset_repo='yongyizang/MSRBench',
+    dataset_revision='1b7087548d99cda8cec39be8525532bf67cce2af',
+    archive='Vocals.zip', archive_bytes=3398309544,
+    archive_sha256='3127ab0cb665a95dce7de35b945b40cec36d23c1ff66f764c55f148d4795ff85',
+    selection='all250-vocals-DT0-and-targets',
+    c2_dependent=False, model_calls=0, metric_calls=0, training_steps=0)
 
 
 def require(condition, message):
@@ -72,12 +81,16 @@ def science_allowed(manifest):
     authority = manifest.get('authority', {})
     phase = authority.get('phase')
     require(manifest.get('new_test_compute') is False, 'Official test compute is forbidden')
-    require(authority.get('official_split') == 'train', 'Only official TRAIN inputs are admitted')
-    require(phase in {'guard-test', 'bootstrap', 'parity', 'smoke', 'dev', 'confirm'}, 'Unknown C4 phase')
     # C1-012/C2-020 bind prereg3e9226296718fe2bfca42ed3be90e636d5daee23 to N.
     # A separately authorized future study needs a prospective admission revision;
     # adding cohort/freeze metadata alone must never reopen the killed experiment.
     require(phase not in {'dev', 'confirm'}, 'C2 N disposition prohibits C4 dev/confirm compute')
+    if phase == 'public-reproduction-intake':
+        require(authority == PUBLIC_INTAKE_AUTHORITY,
+                'Public intake must match the exact validation inventory-only authority')
+        return True
+    require(authority.get('official_split') == 'train', 'Only official TRAIN inputs are admitted for this phase')
+    require(phase in {'guard-test', 'bootstrap', 'parity', 'smoke', 'dev', 'confirm'}, 'Unknown C4 phase')
     if phase in {'dev', 'confirm'}:
         require(authority.get('cohort_locked') is True and len(authority.get('cohort_sha256', '')) == 64,
                 'C2 cohort pin missing')
@@ -91,11 +104,29 @@ def science_allowed(manifest):
     return True
 
 
+def validate_public_intake_proof(root, manifest):
+    pin = manifest.get('guard_proof', {})
+    path = Path(pin.get('path', ''))
+    require(not path.is_absolute() and '..' not in path.parts
+            and path.parent == Path('outputs/lanes/c4/provenance'), 'Public intake guard proof missing')
+    require(sha(root/path) == pin.get('sha256'), 'Public intake guard proof changed')
+    proof = json.loads((root/path).read_text())
+    require(proof.get('all_pass') is True and proof.get('private_verified') is True
+            and proof.get('phase') == 'guard-test', 'Public intake requires verified remote guards')
+    for name in ['scripts/lanes/c4/guards.py', 'tests/lanes/c4/test_guards.py']:
+        require(proof['source_hashes'].get(name) == sha(root/name),
+                'Public intake guard tests do not cover current source')
+    require(any(p['ref'] == path.as_posix() and p['sha256'] == pin['sha256']
+                for p in manifest.get('inputs', [])), 'Guard proof must be a committed input pin')
+
+
 def pre_submit(root, folder, manifest):
     check_local(root)
     job_folder(root, folder)
     c4_guard(manifest['account'], manifest['kernel_ref'])
     science_allowed(manifest)
+    if manifest['authority']['phase'] == 'public-reproduction-intake':
+        validate_public_intake_proof(root, manifest)
     for pin in manifest.get('inputs', []):
         path = Path(pin['ref'])
         require(not path.is_absolute() and '..' not in path.parts, 'Nonrelative source pin')
