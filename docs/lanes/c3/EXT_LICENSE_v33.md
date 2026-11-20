@@ -1,6 +1,6 @@
 # EXT v33 — nguồn và giới hạn sử dụng
 
-Chọn MUSDB18-HQ version 1.0.0 làm nguồn dự kiến cho 100 nguồn EXT; chưa tải audio hoặc tạo lỗi. EXT chỉ chấm hệ thống đã khóa, không chọn cấu hình, ngân sách, checkpoint hoặc hyperparameter.
+MUSDB18-HQ version 1.0.0 đã được tải và kiểm checksum trên Kaggle; 58 nguồn EXT đã có crop sạch và vocal stem thật, phần còn lại đang tiếp tục. Chưa tạo lỗi. EXT chỉ chấm hệ thống đã khóa, không chọn cấu hình, ngân sách, checkpoint hoặc hyperparameter.
 
 Nguồn chính thức: [Zenodo MUSDB18-HQ](https://zenodo.org/records/3338373), DOI 10.5281/zenodo.3338373. Archive `musdb18hq.zip`, MD5 công bố `12d4f2ecd55245a4688754dd76363103`. Dataset có stem thật; điều khoản là giáo dục/phi thương mại, một số bài có license riêng. Lưu attribution, tên bài và xuất xứ trong manifest; không tự suy quyền phát hành audio công khai hoặc demo. Bản nghiên cứu này giữ riêng tư. Đây là bản ghi điều khoản được kiểm, không xác nhận quyền cho một mục đích thương mại.
 
@@ -13,3 +13,9 @@ MoisesDB là lựa chọn dự phòng với [CC BY-NC-SA 4.0](https://github.com
 ## 2026-11-20: tiếp tục clean staging sau checkpoint58
 
 Archive22,656,664,047bytes đã khớp MD5 và SHA256baac80d0483c61d74b2e5f3be75fa557eec52898339e6aa45c1fa48833c5d21d. Jobr1 giữ58/100 nguồn rồi dừng ở assertion; chưa xác định assertion cụ thể. Nguyên nhân clip ngắn hơn30s là giả thuyết cần metadata từ job tiếp theo, không phải kết luận. Giữ nguyên58 record/file hashes. Trước mọi model/metric outcome, quy tắc eligibility được ghi rõ: chỉ nguồn có mixture/vocal stereo44.1kHz cùng chiều dài và đủ1,323,000frames mới lấy crop30s; nguồn ngắn hơn được liệt kê riêng, không pad/loop/thay nguồn. R2 ghi geometry/stage/title cho failure, tiếp tục qua nguồn thiếu độ dài và báo số eligible thật, có thể dưới100. Dataset vẫn chỉ dùng đánh giá sau freeze; không huấn luyện, không publish audio.
+
+## 2026-11-20: asset identity recovered before degradation
+
+Metadata POOL_TRAIN_20000 xác định duy nhất tên và thứ tự của20 microphone IR và12 real RIR; bằng chứng outputs/lanes/c3/provenance/ext_asset_names_from_train_v33.json. Đã tìm thấy tên file tương ứng cho12 RIR trong thư mục chính thức OpenAIR; một số tên TRAIN thêm tiền tố địa điểm. Đây mới là đối chiếu tên, chưa xác nhận byte tương đương hoặc phép tiền xử lý của tác giả. Directory hashes và URL được giữ trong openair_files_v33.json. Chưa dùng các asset khi license từng địa điểm và xử lý channel/rate chưa kiểm.
+
+Dataset [POLIPHONE v1.0](https://zenodo.org/records/13903412) khai báo CC BY4.0 qua API Zenodo; archive25385529879bytes, MD5 49e576d241c57c0e4bcd6e6bf8fc0760. Điều khoản này tách biệt với [code extraction](https://github.com/polimi-ispl/POLIPHONE) chỉ cho nghiên cứu phi thương mại. Chưa chứng minh20 file NPY của SonicMaster là byte gốc trong archive hay sản phẩm extraction. Không thay tùy ý rồi gọi là tái lập đúng asset.

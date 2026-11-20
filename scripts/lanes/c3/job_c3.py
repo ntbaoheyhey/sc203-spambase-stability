@@ -57,6 +57,8 @@ def run(args):
         assert metadata['is_private'] is True and metadata['id'].startswith(account+'/sc203-c3-')
         assert metadata['id'] == manifest['kernel_ref']
         gpu = metadata['enable_gpu']
+        from iad_gpu_budget import budget_from_bundle, bounded_timeout, reserve_before_save
+        iad_budget = budget_from_bundle(source, metadata)
         if not gpu:
             active = []
             for other in sorted((root/'outputs/lanes/c3/jobs').glob('*/manifest.json')):
@@ -107,7 +109,13 @@ def run(args):
         if gpu:
             request.machine_shape = 'NvidiaTeslaT4'
         request.docker_image = IMAGE; request.docker_image_pinning_type = 'original'
-        if (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
+        if iad_budget is not None:
+            runtime_limit = bounded_timeout(iad_budget, fresh['available_hours'])
+            manifest['requested_session_timeout_s'] = runtime_limit
+            manifest['gpu_budget'] = iad_budget
+            manifest['session_limit_basis'] = 'C2/C1 explicit IAD scoring reservation; overrides historical FOCUS'
+            manifest['project_quota_cap'] = iad_budget['reserved_gpu_hours']
+        elif (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
             # Existing timeout_s remains historical forecast metadata. New
             # sessions use only the platform ceiling and actual available quota.
             runtime_limit=min(43200,int(fresh['available_hours']*3600)) if gpu else 43200
@@ -150,6 +158,8 @@ def run(args):
         assert live['gpu' if gpu else 'cpu'] < (2 if gpu else 5), 'Live account capacity full'
         lease = c3_guard(account, manifest['kernel_ref'])
         manifest['account_lease_version'] = lease['version']
+        if iad_budget is not None:
+            manifest['gpu_reservation'] = reserve_before_save(iad_budget, manifest, runtime_limit)
         manifest['status'] = 'SUBMITTING'; manifest['start_utc'] = now(); write(path, manifest)
         try:
             with api.build_kaggle_client() as client:
