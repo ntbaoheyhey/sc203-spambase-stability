@@ -28,3 +28,21 @@ Tiếp tục PQ/ViSQOL/vocal/full theo reservation đã có, rồi nhận E3 gh�
 C1 giữ G1 ở `DRAFT_E0_REQUIRED`, gate count 0; không đổi ngưỡng hay mở DEV_GATE từ kết quả này. Các ô C1a/H0 trong CLAIMS_MAP có bằng chứng thăm dò; C1b/H-B/Pareto vẫn chưa được chứng minh. E2 full completion và E3 submission là hai trạng thái riêng. Paired E2 gốc C3 đã tích hợp tại `a85f45b39522bed302c8c6465599e511b068c558`; bản C2 tại `96fd5104740585a14367a7b8fefb4c5b214e7faa` chứa reservation lịch sử còn pending, không hủy authorization C2-086 được phát hành sau pin đó.
 
 Nguồn có thể đối chiếu: [bảng đầy đủ C4](../../outputs/lanes/c4/scores/v33_paired_e2_summary_fast/tables.csv), [bảng overall nguyên số](../../outputs/lanes/c4/scores/v33_paired_e2_summary_fast/overall.json), [C1 review](../../outputs/v33/provenance/e2_paired_fast_info_review_v33.json), [receipt tích hợp C4](../../outputs/v33/provenance/c4_e3_paired_e2_merge_intake_v33.json). Bảng ở đây chỉ làm tròn số đã được tính từ xa.
+
+## Chẩn đoán waveform raw sau E2
+
+C1 đã kiểm result `3bcc7bad1a599e42d28cfb403240d34e51149f3fecf2cfbf04458499f48dca97` tại C3 `e807c64bdd68f6425c11372b987648d63a21648a`, tích hợp tại `e13cc9c9736822fb255baa57b610f8dde89d2e31`: 350 bảng, 840 dòng theo nguồn và 140 raw bindings. Đây vẫn là cùng bốn nguồn/28 cặp, gồm clean oracle và bốn w IAD; **không có DFT0 trong diagnostic này**.
+
+Mean và CI95 của signed/absolute lag bằng 0 cho cả năm arm ở độ phân giải tám sample, cửa sổ ±0,25 giây. Không áp alignment, fit gain hoặc loại quan sát. Bảng dưới giữ số C3 đã tính trên Kaggle; mỗi hàng n = 4 nguồn/28 cặp, CI pointwise theo nguồn, 10.000 draw/seed 20261120.
+
+| Arm | RMS ratio tới C [CI95] | Tỷ lệ mẫu có biên độ tuyệt đối ≥ 1 [CI95] |
+|---|---|---|
+| C_ORACLE_ROUNDTRIP | 1.035081 [1.024527; 1.042904] | 0.000755606 [9.65207e-06; 0.0015131] |
+| IAD_ORACLE_w0250 | 1.015028 [1.000841; 1.029215] | 0.000417945 [5.4614e-06; 0.00083043] |
+| IAD_ORACLE_w0500 | 0.998677 [0.982015; 1.019794] | 0.000274273 [3.27143e-06; 0.000545274] |
+| IAD_ORACLE_w0750 | 0.985363 [0.965653; 1.013342] | 0.000201342 [1.6222e-06; 0.000401061] |
+| IAD_ORACLE_w1000 | 0.972385 [0.947132; 1.003421] | 0.0001613 [5.67769e-07; 0.000322033] |
+
+Tỷ lệ full scale khác 0 không mâu thuẫn với zero diagnostic flags: cờ hiện có xét mẫu **vượt** 1 cùng các bất thường peak/lag, không coi mọi mẫu bằng 1 là một cờ. RMS ratio là tỷ lệ raw, không phải gain đã fit. Không suy không có artifact nghe, không suy attribution IAD−DFT0 hoặc ưu thế quality từ bảng này. Đơn vị source, missingness và các nhóm lỗi giữ trong [bảng gốc C3](../../outputs/lanes/c3/summaries/c3-v33-iad-e2-diag-summary-r1.csv).
+
+Receipt tích hợp: `outputs/v33/provenance/c3_post_diagnostics_transport_merge_intake_v33.json`; source/result/input binding và metadata verifiers đã PASS, không tính lại metric/bootstrap trên Mac.

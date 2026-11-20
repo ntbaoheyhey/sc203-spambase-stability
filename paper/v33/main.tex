@@ -480,21 +480,24 @@ Complete LSD, KL, and type tables are retained in the evidence
 ledger. PQ/full endpoints are absent, so these data establish
 neither a Pareto improvement nor practical E3 performance.
 
-\subsection{Where Input Information Helps}
-The central risk is that an adapter preserves useful detail and
-degradation together. We therefore report both fidelity and the
-task metric within each corruption type, then summarize the five
-groups using fixed weights. The hypothesis of greater gains on
-approximately reversible distortions must be tested as a
-specified interaction; it cannot be established by selecting
-the best-looking subgroup after evaluation.
+Raw waveform diagnostics cover the clean oracle and four IAD
+strengths on the same four sources; DFT0 is not included.
+Signed and absolute lag estimates and their source-bootstrap
+intervals are zero at eight-sample resolution. RMS ratios to
+the clean reference vary with $w$, and nonzero full-scale sample
+fractions remain. No alignment, gain fit, or exclusion is applied.
+Zero diagnostic flags therefore do not establish perceptual
+transparency or remove the need for quality evaluation.
 
-The first comparison separates oracle no-X and oracle IAD from
-practical DFT0 and practical IAD. A large oracle gain with little
-practical gain would be compatible with a latent-distribution or
-context problem. It would not justify declaring the method
-successful under restored latents. Conversely, a DFT0 gain of
-similar size would weaken attribution to input access.
+\subsection{Where Input Information Helps}
+An adapter may preserve degradation along with useful detail.
+We report fidelity and task metrics for every corruption, with
+fixed-weight group summaries. Greater gains on reversible
+distortions require a prespecified interaction, not a selected
+subgroup. Comparing clean-latent and predicted-latent IAD with
+their no-X baselines separates oracle capacity from practical
+benefit. Oracle gain alone remains compatible with a latent or
+context mismatch; similar DFT0 gains weaken attribution to input.
 
 \begin{table}[ht]
 \centering
@@ -521,19 +524,14 @@ NI denotes a prespecified non-inferiority assessment.}
 \end{table}
 
 \subsection{Conditioning Controls}
-The prompt and vocal extensions need comparisons against the
-same basic adapter without each added signal. Matched training
-budgets are essential: extra steps or additional clean supervision
-would confound the conditioning claim. Input or prompt mismatch
-controls, if included, are declared before their gate and used to
-test dependence on the intended information path.
-
-The $w=0$ control tests the decoder bypass on matching numerical
-representations. A separate exported-waveform control quantifies
-the PCM16/FLOAT distinction. These are implementation checks,
-not evidence of improved music restoration. Errors, non-finite
-outputs, support changes, and failed runs remain in the record
-with their cause and compute cost.
+Prompt and vocal ablations remove one signal under matched
+training budgets and supervision. Any input or prompt mismatch
+control is declared before its gate. The $w=0$ bypass check uses
+matching numerical representations; an export control separately
+measures the PCM16/FLOAT distinction. These controls establish
+implementation behavior, not restoration quality. Errors,
+non-finite outputs, support changes, and failures remain in the
+record with their cause and compute cost.
 
 \begin{figure}[ht]
 \centering

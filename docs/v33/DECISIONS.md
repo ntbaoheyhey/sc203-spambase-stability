@@ -53,3 +53,9 @@ C1 hoàn tất QA bản thảo với Table P đủ bốn w và kết quả bất
 C4-104 đã merge4224267178 và C2-092 đã merge19b0beab24 sau kiểm exact path, source/result bindings, metadata controls và remote readback. C4 baseline cohort28 nguồn/196 cặp giữ riêng E2 n4. Clean CLAP có đầu vào sạch đã kiểm nhưng chưa FAD; không đổi G1 hoặc reserve. C3 POST summary và MUSHRA sửa đã được C1 kiểm trong sandbox; chưa merge khi chưa có cumulative MERGE_READY. C1-076–078 đã ACK phạm vi, giữ CPU continuation và giới hạn hiện có.
 
 Lịch nhắc đúng chatc1, ACTIVE15 phút, giữ nguyên ID. Read-thread cho thấy các invocation trước lỗi model capacity; không sửa lịch đang đúng để che lỗi execution. C1 tiếp tục tự làm A1; không tạo subagent, không dùng Antigravity, không science/audio/tensor trên Mac.
+
+## 2026-11-20T14:50:34.486030+00:00 — Tích hợp diagnostic và sửa trạng thái paper
+
+Đã đọc lại attachment/REQUEST và yêu cầu tiếp tục hiện tại; STOP vắng. Reminder app/TOML khớp current thread và15phút, không suy lần delivery mới. C3-083/C4-109/C2-094 merge/push e13cc9c973,78dc204d33,5959d6980c:269lane paths;19C3 tests,5C4tests,16C2science bindings/budget giữ nguyên. Không rerun receipt writer sau merge.
+
+Diagnostic E2 vào E2_REVIEW/paper:350tables/840source rows/140rawbindings,n4/28. Lag0 ở8samples không là nghe sạch; thiếuDFT0 diagnostic; không fitgain/align/loại mẫu. Brief sửa E0 thànhpartial, giữ adversePOST vàparameter mismatch. PDF6+1/15fonts đã xem trang5–7, trang1–4 byte-identical review trước. Không khoa học trênMac,subagent/CUA hoặcsubmit/IAM. C1-079 phân biệt FAD source/outcome và D3 bounded plan trongcap.

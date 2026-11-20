@@ -1,6 +1,6 @@
 # Sổ bằng chứng SC203 v33
 
-Chỉ tóm tắt kết quả đã phát hành; không chấm lại, không lấy kết quả test lịch sử để chọn D1. CI dưới đây là CI95 theo nguồn, trừ khi ghi khác. Những cohort/estimator khác nhau không gộp. Mọi kết quả D1 mới còn trống.
+Chỉ tóm tắt kết quả lịch sử đã phát hành; không chấm lại, không lấy kết quả test lịch sử để chọn D1. CI dưới đây là CI95 theo nguồn, trừ khi ghi khác. Những cohort/estimator khác nhau không gộp. Kết quả D1 mới được báo riêng trong [E2_REVIEW](E2_REVIEW.md) và [BASELINE_REVIEW](BASELINE_REVIEW.md), không trộn vào sổ lịch sử này.
 
 ## Tái lập Bảng 3
 R2-alt chỉ là tái lập một phần, có DEVICE DEVIATION: Bảng 3 khớp 19/24 ô dung sai và 11/12 chiều, verdict không khớp.

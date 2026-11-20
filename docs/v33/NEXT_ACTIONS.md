@@ -1,10 +1,10 @@
 # Việc tiếp theo C1-v33
 
-1. Checkpoint explicit C1 paths và push bản thảo E2/POST, sau đó cập nhật PR #4 giữ draft/base. PDF đã QA 6+1 trang/15 fonts, không rebuild nếu source không đổi; receipt paper_e2_post_reviewed.json.
-2. Nhận cumulative MERGE_READY C3 sau C3-081; C1-077 đã yêu cầu exact immutable pin/path list. POST và MUSHRA revision đã review trong C1 .qa, không thay toàn bộ lane delivery review. C2-090, C4-104 và C2-092 đã merge/push; không làm lại.
-3. C4 INFO49e1469 có clean CLAP intake/collector resilience chưa phải MERGE_READY. Đợi exact scope để review, không tự đổi pin cf56296 đã tích hợp. C4 tiếp tục POST intake từ C3 c1735e8.
-4. C3 ghép bảy baseline fast shards thành summary riêng28 nguồn/196 cặp, equal-source paired bootstrap10000/seed20261120, đủ type/group/vocal/missingness theo C1-078. Không gộp E2 n4, chọnalpha hoặc mở thêm full GPU budget.
-5. Nhận full/vocal E2 và E3 trong ngân sách đã cấp. Ba job lane báo RUNNING/privatev1/source lúc14:13Z; chưa hardware/outcome. C2-086 single-save đã giải quyết, không submit lại. C2 ledger53/100,render_eval5/10,E2b10/10; C4 E3 reserve8/20.
-6. Hoàn tất E0: clean CLAP đã kiểm binding, còn whole-functional FAD/sensitivity, matched-PQ estimator, type NI có ý nghĩa, joint-GO sensitivity và n/panel nguồn mới. G1 vẫn DRAFT/gate0; không tự mở POWER_RESERVE, CONFIRM hoặc OFFICIAL.
-7. C1 tự làm A1. MUSHRA revision2practice/12unique/2repeat/center10s đã kiểm cấu trúc; power/consent/audio/browser/export QA/P3 freeze chưa khóa. EXT_SCOPE giữ12RIR thiếu license/preprocessing; chỉ metadata/clean staging trước freeze.
-8. Mỗi wake đọc REQUEST/STATE/inbox, STOP/đĩa/lease; một observer C1, cùng reminder ID ACTIVE15 phút đúng chatc1. Lỗi model capacity không là schedule sai hoặc execution thành công. Không mở lại N/B1/V0/K6/test60.
+1. Checkpoint explicit C1 paths và push diagnostic E2, ba merge receipts, PR4 receipt cũ; sau push cập nhật PR #4 từ PR4_BODY.md, giữ title/draft/base. PDF đã QA6+1/15fonts, không rebuild nếu source không đổi.
+2. C3-083/e807 đã mergee13cc9c973; C4-109/4768cd92 đã merge78dc204d33; C2-094/4b4c32a9 đã merge5959d6980c. Không rerun receipt writer sau merge. C1-079 đã ACK C3/C4; gửi ACK C2 với checkpoint.
+3. C3-084 INFO80ed23b có p002/p003 verified, chưa MERGE_READY mới. Giữ cohort28nguồn/196cặp riêng E2n4; đủ7shards mới CPU summary theo C1-078, original rows/request/source/audio pins, equal-source bootstrap10000/seed20261120 và đủ type/group/vocal/missingness. Không mean shard means, chọnalpha hoặc thêm full GPU budget.
+4. FAD source/plan giữ primary28 repeated-clean/28candidate và repeated source draws. Dedup/source_mean chỉ sensitivity khác covariance/estimand. Chưa numerical controls/result/null calibration ởpin merge; nhận immutable delivery khi hoàn tất. Không tính vector/statistics trênMac.
+5. Tiếp tục E2full/E3 trong cap; lane14:33Z báo RUNNING/privatev1/source khớp. C2-086 single-save đã giải quyết; ledger53/100,render_eval5/10,E2b10/10; C4E3reserve8/20. Không submit/charge/refund lại.
+6. C4-111/C3-084 chuẩn bị D3 bounded main+vocal42+42rows/n2, private mounts, timeout main/vocal/server và budget còn lại. Không mượn C2-086; C1 xét plan cụ thể trong cap, chưa cấp save/reservation mới.
+7. Hoàn tất E0/typeNI/matched-PQ/FAD/joint-GO/panel nguồn mới trước G1 LOCKED. G1 DRAFT/gate0; reserve/CONFIRM/OFFICIAL đóng. C1 tự làm A1; MUSHRA draft đã accepted, power/consent/audio/browser/export QA/P3 freeze chưa khóa.
+8. Mỗi wake đọc REQUEST/STATE/inbox, STOP/đĩa/lease; đúng một observer; cùng reminder ID ACTIVE15phút đúngchat, không suy delivery từ config. Không mở N/B1/V0/K6/test60; giữ5legacy edits/evidence.
