@@ -19,6 +19,8 @@ ORACLE = [
 ]
 WEIGHTS = (0, 250, 500, 750, 1000)
 PRACTICAL = [f"IAD_SONIC_w{w:04d}" for w in WEIGHTS]
+IAD_S = [f"IAD_S_SONIC_w{w:04d}" for w in WEIGHTS]
+SHUFFLE = [f"IAD_SHUFFLE_SONIC_w{w:04d}" for w in WEIGHTS]
 LABELS = {
     "S": "S",
     "X": "X",
@@ -29,8 +31,13 @@ LABELS = {
     "C_ORACLE_ROUNDTRIP": "IAD oracle w=0 · Cv sạch",
 }
 LABELS["DFT0_SONIC"] = "DFT0 thực dụng"
-for w, arm in zip(WEIGHTS, PRACTICAL):
-    LABELS[arm] = f"IAD thực dụng w={w/1000:g}"
+for family, name in [
+    (PRACTICAL, "IAD thực dụng"),
+    (IAD_S, "IAD-S"),
+    (SHUFFLE, "IAD-shuffle"),
+]:
+    for w, arm in zip(WEIGHTS, family):
+        LABELS[arm] = f"{name} w={w/1000:g}"
 for i, arm in enumerate(BLEND[1:-1], 1):
     LABELS[arm] = f"Blend α={i / 10:g}"
 for i, arm in enumerate(ORACLE[1:], 1):
@@ -93,7 +100,7 @@ def controls(rows):
         a
         for a in arms
         if a.startswith("IAD")
-        and a not in ORACLE + PRACTICAL
+        and a not in ORACLE + PRACTICAL + IAD_S + SHUFFLE
         and a != "IAD_ORACLE_w0000"
     )
 
@@ -107,6 +114,8 @@ def draw_panel(axes, rows, n, title):
         (["DFT0_ORACLE"], "#454952", "P"),
         (["POST"], "#926d27", "v"),
         (PRACTICAL, "#0659a0", "D"),
+        (IAD_S, "#664499", "v"),
+        (SHUFFLE, "#a13064", "X"),
         (["DFT0_SONIC"], "#6c5c50", "X"),
     ]
     family_labels = [
@@ -117,6 +126,8 @@ def draw_panel(axes, rows, n, title):
         "DFT0 oracle",
         "POST",
         "IAD thực dụng",
+        "IAD-S",
+        "IAD-shuffle",
         "DFT0 thực dụng",
     ]
     for arm in controls(rows):
@@ -269,6 +280,71 @@ def plot_paper_oracle(rows, output):
         plt.close(fig)
 
 
+def donor_diagnostic(path):
+    """Report the fixed-donor intervention using C3's paired source intervals."""
+    with path.open(newline="") as src:
+        stats = {(r["scope"], r["arm"], r["metric"]): r for r in csv.DictReader(src)}
+    lines = [
+        "",
+        "## IAD-shuffle trên latent dự đoán",
+        "",
+        "Giữ latent và checkpoint của E3. Tại mỗi w, thay X đích bằng X của một bài khác. Hệ số chiếu đo thay đổi đầu ra theo hướng X nguồn cho trừ X đích. Hiệu MSE lấy output shuffle trừ output đúng X ở cùng w, với cùng một tín hiệu tham chiếu. Hệ số chiếu có thể lớn hơn 1.",
+        "",
+        "| Tập | w | n nguồn / cặp | Hệ số chiếu [CI95] | ΔMSE đến X nguồn cho [CI95] | ΔMSE đến C đích [CI95] |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    metrics = [
+        ("donor_projection", 3),
+        ("delta_mse_to_donor", 5),
+        ("delta_mse_to_clean", 5),
+    ]
+    panels = [
+        ("DEV_FIT32", "DEV_FIT32", WEIGHTS),
+        ("FOCUS_union", "FOCUS/vocal", (1000,)),
+        ("vocal_panel", "Bản phối có giọng", (1000,)),
+    ]
+    for scope, name, weights in panels:
+        for w in weights:
+            arm = f"IAD_SHUFFLE_SONIC_w{w:04d}"
+            cells = []
+            counts = []
+            for metric, digits in metrics:
+                row = stats.get((scope, arm, metric))
+                if not row or not row["mean"]:
+                    cells.append("—")
+                    continue
+                n = f"{row['n_sources']} / {row['n_pairs']}"
+                counts.append(n)
+                interval = "—"
+                if row["lo"] and row["hi"]:
+                    interval = (
+                        f"{float(row['lo']):.{digits}f}, {float(row['hi']):.{digits}f}"
+                    )
+                cells.append(f"{float(row['mean']):.{digits}f} [{interval}]")
+            if not counts:
+                continue
+            if len(set(counts)) == 1:
+                n = counts[0]
+            else:
+                n = "theo từng ô"
+                measured = iter(counts)
+                cells = [
+                    f"{cell} (n={next(measured)})" if cell != "—" else cell
+                    for cell in cells
+                ]
+            lines.append(f"| {name} | {w/1000:g} | {n} | " + " | ".join(cells) + " |")
+    lines.extend(
+        (
+            "",
+            "C3 cân đều nguồn đích, dùng 10.000 draw (seed 20261120) và giữ cố định hoán vị nguồn cho (seed 20333). "
+            "Các hàng FOCUS/vocal và bản phối có giọng chồng lấn với tập đầy đủ. "
+            "Đây là phép đo trên waveform cả bản phối. So IAD với IAD-S tại PQ khớp và endpoint theo separator là hai phép đo riêng. "
+            f"[Bảng donor của C3]({report_link(path)})",
+        )
+    )
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
@@ -277,6 +353,13 @@ def main():
         "--paper-figure",
         type=Path,
         help="Export the verified four-source E2 curves in English.",
+    )
+    parser.add_argument(
+        "--donor-summary",
+        type=Path,
+        default=Path(__file__).resolve().parents[2]
+        / "outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_summary.csv",
+        help="C3 donor-projection and paired MSE summary",
     )
     args = parser.parse_args()
     panels = {}
@@ -362,6 +445,8 @@ def main():
         *ORACLE,
         "DFT0_SONIC",
         *PRACTICAL,
+        *IAD_S,
+        *SHUFFLE,
         *controls(rows),
     ]
     for arm in arms:
@@ -533,6 +618,8 @@ def main():
             "",
             f"Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS]({report_link(focus_file)})",
         ]
+    if args.donor_summary.is_file():
+        lines.extend(donor_diagnostic(args.donor_summary))
     (out / "P1_PARETO.md").write_text("\n".join(lines) + "\n")
 
 

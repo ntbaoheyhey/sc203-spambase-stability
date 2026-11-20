@@ -117,3 +117,19 @@ Bảng riêng này dùng hợp các biến thể FOCUS và panel vocal. C3 khóa
 | IAD oracle w=1 | 4 | mmsnr | +5.1109 | — | 7677 |
 
 Số draw thiếu giao được báo trên 10.000 draw theo nguồn. Giữ nguyên tất cả draw khi xét độ tin cậy. [Kết quả C3 trên mask FOCUS](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-refpq-summary-r1/matched_pq.csv)
+
+## IAD-shuffle trên latent dự đoán
+
+Giữ latent và checkpoint của E3. Tại mỗi w, thay X đích bằng X của một bài khác. Hệ số chiếu đo thay đổi đầu ra theo hướng X nguồn cho trừ X đích. Hiệu MSE lấy output shuffle trừ output đúng X ở cùng w, với cùng một tín hiệu tham chiếu. Hệ số chiếu có thể lớn hơn 1.
+
+| Tập | w | n nguồn / cặp | Hệ số chiếu [CI95] | ΔMSE đến X nguồn cho [CI95] | ΔMSE đến C đích [CI95] |
+|---|---:|---:|---:|---:|---:|
+| DEV_FIT32 | 0 | 32 / 224 | 0.000 [0.000, 0.000] | 0.00000 [0.00000, 0.00000] | 0.00000 [0.00000, 0.00000] |
+| DEV_FIT32 | 0.25 | 32 / 224 | 0.177 [0.107, 0.272] | -0.01218 [-0.01504, -0.00954] | 0.00132 [0.00051, 0.00225] |
+| DEV_FIT32 | 0.5 | 32 / 224 | 0.355 [0.206, 0.562] | -0.02296 [-0.02807, -0.01820] | 0.00270 [0.00143, 0.00420] |
+| DEV_FIT32 | 0.75 | 32 / 224 | 0.526 [0.288, 0.858] | -0.03113 [-0.03775, -0.02489] | 0.00427 [0.00263, 0.00625] |
+| DEV_FIT32 | 1 | 32 / 224 | 0.671 [0.342, 1.132] | -0.03585 [-0.04325, -0.02880] | 0.00600 [0.00395, 0.00846] |
+| FOCUS/vocal | 1 | 28 / 140 | 0.935 [0.317, 2.095] | -0.04546 [-0.05969, -0.03266] | 0.00826 [0.00545, 0.01135] |
+| Bản phối có giọng | 1 | 17 / 119 | 0.393 [0.281, 0.540] | -0.04186 [-0.05253, -0.03144] | 0.00702 [0.00371, 0.01098] |
+
+C3 cân đều nguồn đích, dùng 10.000 draw (seed 20261120) và giữ cố định hoán vị nguồn cho (seed 20333). Các hàng FOCUS/vocal và bản phối có giọng chồng lấn với tập đầy đủ. Đây là phép đo trên waveform cả bản phối. So IAD với IAD-S tại PQ khớp và endpoint theo separator là hai phép đo riêng. [Bảng donor của C3](../../outputs/lanes/c3/devfit32_v34/sc203-c3-v34-shuffle-donor-r1/donor_summary.csv)

@@ -85,3 +85,5 @@ Sau C3-v34-010, báo cáo và paper dùng đủ lưới E2 n=4. Tại w=1 có CI
 C3-v34-017: trên proxy oracle n=4, joint power một phần (bốn fidelity + PQ) chỉ 17,89–29,35% với n=256 trong kịch bản thiết kế. Không lấy n=90, không chọn w từ bảng power và chưa mở G1. C1 dùng cỡ mẫu/NI của E3 từ DEV_FIT32 khi có số.
 
 C3-v34-020/021 và C2-104: P1 dùng bản tham chiếu 32 nguồn tách khỏi hai đường oracle/blend bốn nguồn trên cùng một hình. S − X có PQ +0,5864 [CI95 +0,3871, +0,7605] nhưng Mel-SSIM −0,1540 [−0,1745, −0,1320]. C2 đã giao đủ đầu ra E3; chỉ khi có điểm theo cùng nguồn mới đưa E3 lên đường Pareto. G1 chưa mở.
+
+C3-v34-024 chứng minh sự nhạy của đầu ra E3 với waveform nguồn cho ở bốn w dương, thăm dò trên 32 nguồn và một hoán vị cố định. C1 ghi A0/C1b ở mức này. Điều kiện so IAD-S ở PQ khớp cho câu chữ về lợi ích của thông tin X vẫn giữ nguyên. C1-099 yêu cầu lần tính lại cho paper.
