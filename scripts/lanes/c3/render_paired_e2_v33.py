@@ -16,7 +16,9 @@ def main(job):
     result = json.loads(path.read_text())
     proof_path = Path('outputs/lanes/c3/provenance') / (job + '_verified.json')
     proof = json.loads(proof_path.read_text())
-    assert proof['status'] == 'VERIFIED_BOUND_PAIRED_E2_SUMMARIES' and proof['result_sha256'] == digest
+    is_post = result.get('summary_kind') == 'POST'
+    expected_status = 'VERIFIED_BOUND_PAIRED_POST_SUMMARIES' if is_post else 'VERIFIED_BOUND_PAIRED_E2_SUMMARIES'
+    assert proof['status'] == expected_status and proof['result_sha256'] == digest
     target = Path('outputs/lanes/c3/summaries'); target.mkdir(exist_ok=True)
     csv_path = target / (job + '.csv')
     fields = list(result['tables'][0])
@@ -24,13 +26,15 @@ def main(job):
         writer = csv.DictWriter(stream, fieldnames=fields); writer.writeheader()
         for row in result['tables']:
             writer.writerow({key: json.dumps(row[key]) if isinstance(row[key], (list, dict)) else row[key] for key in fields})
-    lines = ['# So sánh E2 ghép cặp trên DEV_FIT', '',
-             'Đã chấm độc lập sáu arm E2 trên cùng bốn nguồn và 28 cặp; bảng nhanh chỉ mô tả fidelity, '
-             'chưa đủ PQ để kết luận Pareto hay chọn w.', '',
+    title = '# So sánh POST ghép cặp trên DEV_FIT' if is_post else '# So sánh E2 ghép cặp trên DEV_FIT'
+    intro = ('Đã chấm độc lập POST và S từ bốn shard trên cùng bốn nguồn và 28 cặp; bảng nhanh chỉ mô tả fidelity, chưa đủ PQ để kết luận chất lượng hoặc chọn phương pháp.' if is_post else
+             'Đã chấm độc lập sáu arm E2 trên cùng bốn nguồn và 28 cặp; bảng nhanh chỉ mô tả fidelity, chưa đủ PQ để kết luận Pareto hay chọn w.')
+    arm_description = ('POST giữ đúng bốn shard và cấu hình đã giao; reference S là author PCM16 reload. Bốn request gốc được giữ riêng. ' if is_post else
+                       'C_ORACLE_ROUNDTRIP là D(E(C)), khác Cv_FLOAT = D(E(X)). IAD_ORACLE dùng bốn mức w đã khóa; DFT0_ORACLE là decoder không nhìn X. ')
+    lines = [title, '', intro, '',
              f'Kết quả private `{manifest["kernel_ref"]}`, version {manifest["version"]}; '
              f'JSON `{path}`, SHA256 `{digest}`; receipt `{proof_path}`; bảng nhóm/19 loại/nhãn vocal `{csv_path}`.', '',
-             'C_ORACLE_ROUNDTRIP là D(E(C)), khác Cv_FLOAT = D(E(X)). IAD_ORACLE dùng bốn mức w đã khóa; '
-             'DFT0_ORACLE là decoder không nhìn X. Các arm được chấm bằng cùng source scorer aa1b21ce31, '
+             arm_description + 'Các arm được chấm bằng cùng source scorer aa1b21ce31, '
              'support raw [0,1320960), không align hoặc fit gain. Giữ riêng request/source/result/scorer binding '
              'từng arm; C/X/reference và cohort 336 dòng BLEND/M1 đã đối chiếu.', '',
              'Ước lượng trung bình variant hợp lệ trong mỗi nguồn rồi trung bình đều nguồn; delta là candidate trừ '
@@ -50,7 +54,8 @@ def main(job):
               'và attribute absolute-error. Vocal strata là phân tầng theo nhãn metadata; chưa phải metric stem vocal. '
               'PQ/CE/CU/PC, ViSQOL, vocal supplement và whole-functional FAD còn thiếu. Không dùng DEV_GATE, '
               'CONFIRM, OFFICIAL hay reserve. Mac chỉ kiểm binding và định dạng số đã tính trên Kaggle.', '']
-    report = Path('docs/lanes/c3/E2_PAIRED_FAST_v33.md'); report.write_text('\n'.join(lines))
+    report = Path('docs/lanes/c3/POST_PAIRED_FAST_v33.md' if is_post else 'docs/lanes/c3/E2_PAIRED_FAST_v33.md')
+    report.write_text('\n'.join(lines))
     print(json.dumps(dict(report=str(report), csv=str(csv_path), local_statistical_execution=False)))
 
 
