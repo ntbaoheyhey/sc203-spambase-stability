@@ -26,6 +26,6 @@ def distance(reference, candidate, sample_rate):
     if not math.isfinite(value):
         raise ValueError('Nonfinite current Zimtohrli distance')
     return dict(row,status='VALID',value=value,mos_mapping_applied=False,
-                nsim_step_window=metric.nsim_step_window,
-                nsim_channel_window=metric.nsim_channel_window,
-                full_scale_sine_db=metric.full_scale_sine_db)
+                num_rotators=metric.num_rotators,
+                configuration_policy='Unmodified default C++ constructor at the pinned source commit',
+                legacy_parameter_getters='UNAVAILABLE_IN_PINNED_CPP_BINDING')

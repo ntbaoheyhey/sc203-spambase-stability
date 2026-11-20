@@ -45,6 +45,7 @@ def main(spec):
     silent=distance(ref*0,ref,48000);overshoot=distance(ref,ref*10,48000)
     tests=dict(self_zero=own['status']=='VALID' and abs(own['value'])<=1e-6,
         noise_larger=changed['status']=='VALID' and changed['value']>own['value'],
+        unchanged_default_call=changed['value']==pyohrli.Pyohrli().distance(ref[0].numpy(),(ref+noise)[0].numpy()),
         deterministic=own==distance(ref,ref,48000),
         silence_explicit=silent['status']=='UNDEFINED_SILENT_REFERENCE',
         bounds_explicit=overshoot['status']=='OUT_OF_RANGE_NO_CLIPPING')
@@ -56,6 +57,7 @@ def main(spec):
         all_pass=passed,tests=tests,observations=dict(self_reference=own,noise=changed),
         source_pin=pin,source_hashes=spec['source_hashes'],binary_sha256=sha(_pyohrli.__file__),
         wrapper_sha256=sha(pyohrli.__file__),package_version=importlib.metadata.version('pyohrli'),
+        compiler_version=subprocess.check_output(['c++','--version'],text=True).splitlines()[0],
         python=platform.python_version(),torch=torch.__version__,wall_s=time.perf_counter()-started,
         gpu_h=0,challenge_era_parity='NOT_VALIDATED',metric_profile='Current upstream raw distance; arithmetic-mean mono')
     (out/'result.json').write_text(json.dumps(receipt,indent=2)+'\n')

@@ -10,3 +10,6 @@
 
 - D008: Preserve originally committed TRAIN parity thresholds; treat C2-013 provisional absolute KL1e-8 as a separate additional admission check, never retroactively edit parity fixtures or pass criteria. C2-013 ACK sent before viewing parity outputs.
 - D009: Persist only structured admission stage, exception type, HTTP status and save-uncertainty flag. Never record raw API exception text, headers, signed URLs or credentials. A diagnostic does not authorize retry.
+
+- D010: C2-014 locks exact metadata cohort membership; accept verified hashes without authorizing dev/confirm before waveform staging, final scoring priorities, C1-merged harness and freezes. C2 pre-outcome read log retained.
+- D011: Reduce rate-limit pressure by a single mandatory full live account scan after input-access checks immediately before quota/lease/save; never exclude unreadable sessions or retry uncertain save acceptance. See DVT002.

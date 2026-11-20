@@ -29,6 +29,13 @@ def write(path, value):
     write_json(path,value)
 
 
+def portable_log(text):
+    """Normalize ephemeral runtime prefixes; keep transport digests separately."""
+    import re
+    return re.sub(r'/(Users|home|kaggle|private|tmp)/',
+                  lambda match:'<'+match.group(1)+'-root>/',text)
+
+
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('action', choices=['submit','status','collect'])
     parser.add_argument('folder'); args = parser.parse_args()
@@ -202,15 +209,13 @@ def main():
                 kernel_ref=manifest['kernel_ref'], status=existing)), flush=True)
             return
         from live_capacity_c4 import live_capacity
-        admission_stage('full_live_capacity_initial')
-        live = live_capacity(account, api)
-        manifest['live_capacity_before'] = live
-        assert live['gpu' if gpu else 'cpu'] < (2 if gpu else 5), 'Live account capacity full'
         admission_stage('input_access')
         manifest['input_access'] = ensure_inputs(account, kernels=metadata['kernel_sources'], datasets=metadata['dataset_sources'])
         admission_stage('final_package_and_science_guards')
         pre_submit(root, folder, manifest)
         admission_stage('full_live_capacity_final')
+        # One complete scan after mount checks is the authoritative fresh scan.
+        # Avoid a redundant earlier scan that doubled requests and induced429.
         manifest['live_capacity_before'] = live_capacity(account, api)
         assert manifest['live_capacity_before']['gpu' if gpu else 'cpu'] < (2 if gpu else 5), 'Live account capacity full'
         if gpu:
@@ -308,15 +313,27 @@ def main():
                         remote_only.append(dict(path=rel.as_posix(),kernel_ref=manifest['kernel_ref'],
                             bytes=size,sha256=digest.hexdigest(),reason='metadata_at_or_above_5MB_kept_on_Kaggle'))
                         continue
-                    dest = folder/'collected'/rel; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(payload)
-                    outputs.append(dict(path=str(dest),bytes=size,sha256=digest.hexdigest()))
+                    dest = folder/'collected'/rel; dest.parent.mkdir(parents=True,exist_ok=True)
+                    data=bytes(payload); transport=None
+                    if rel.suffix in ['.log','.txt']:
+                        normalized=portable_log(data.decode('utf-8')).encode()
+                        if normalized!=data:
+                            transport=dict(bytes=size,sha256=digest.hexdigest(),
+                                normalization='Ephemeral absolute runtime prefixes replaced with portable root labels',
+                                original_preserved='Exact private Kaggle output version')
+                            data=normalized
+                    dest.write_bytes(data)
+                    output=dict(path=str(dest),bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
+                    if transport:output['transport_original']=transport
+                    outputs.append(output)
             # Kernel logs do not contain credentials; keep only worker output, no signed URLs.
             log = '\n'.join(logs)
             import re
             log = re.sub(r'https?://\S+', '[URL]', log)
+            log = portable_log(log)
             encoded_log = log.encode()
             manifest['remote_log'] = dict(kernel_ref=manifest['kernel_ref'],bytes=len(encoded_log),
-                sha256=hashlib.sha256(encoded_log).hexdigest(),normalization='URLs redacted; output-page logs joined by newline')
+                sha256=hashlib.sha256(encoded_log).hexdigest(),normalization='URLs redacted; ephemeral runtime prefixes portable; output-page logs joined by newline')
             if len(encoded_log) < 5_000_000:
                 (folder/'kernel.log').write_text(log)
             else:

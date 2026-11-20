@@ -81,6 +81,25 @@ class AuthorityTests(unittest.TestCase):
 
 
 class CapacityTests(unittest.TestCase):
+    def test_transient_reads_retry_but_unreadable_status_never_passes(self):
+        from requests.exceptions import HTTPError
+        from live_capacity_c4 import capacity_read
+        blocked=HTTPError('PRIVATE_URL_OR_SECRET_MUST_NOT_BE_RECORDED')
+        blocked.response=types.SimpleNamespace(status_code=429)
+        pauses=[]
+        from unittest.mock import Mock
+        request=Mock(side_effect=[blocked,blocked,'COMPLETE'])
+        self.assertEqual(capacity_read(request,pauses.append),'COMPLETE')
+        self.assertEqual(pauses,[15,45])
+        request=Mock(side_effect=blocked)
+        with self.assertRaises(HTTPError):capacity_read(request,lambda _:None)
+        self.assertEqual(request.call_count,3)
+        missing=HTTPError('UNREADABLE_NON_SC203_REF')
+        missing.response=types.SimpleNamespace(status_code=404)
+        request=Mock(side_effect=missing)
+        with self.assertRaises(HTTPError):capacity_read(request,lambda _:None)
+        self.assertEqual(request.call_count,1)
+
     def test_live_queued_and_residual_gpu_count(self):
         # All active owner sessions count, regardless of lane or manifest ownership.
         module=types.ModuleType('kagglesdk.kernels.types.kernels_api_service')
@@ -97,16 +116,19 @@ class CapacityTests(unittest.TestCase):
                 return types.SimpleNamespace(metadata=types.SimpleNamespace(enable_gpu=True,enable_tpu=False))
         class API:
             def kernels_list(self,**kw):
-                return [types.SimpleNamespace(ref=r) for r in refs] if kw['page']==1 else []
+                return [types.SimpleNamespace(ref=r) for r in refs[:1] if kw['page']==1] + [
+                    types.SimpleNamespace(ref=r) for r in refs[1:] if kw['page']==2]
             def kernels_status(self,ref):
                 return types.SimpleNamespace(status=types.SimpleNamespace(name='QUEUED'))
             def build_kaggle_client(self):return Client()
         with patch.dict(sys.modules,{module.__name__:module}):
             from live_capacity_c4 import live_capacity
-            result=live_capacity('baseline',API())
+            result=live_capacity('baseline',API(),sleep=lambda _:None)
         self.assertEqual(result['gpu'],3)
         self.assertEqual(result['cpu'],1)
         self.assertTrue(result['fully_paginated'])
+        self.assertEqual(result['pages'],3)
+        self.assertTrue(result['every_listed_status_read'])
         self.assertEqual(result['out_of_scope_active_count'],1)
         self.assertNotIn('unrelated',str(result))
 

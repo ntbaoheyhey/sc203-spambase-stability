@@ -1,14 +1,31 @@
 """Read live owned kernel states before admission; never submit or cancel here."""
 from datetime import datetime, timezone
+import time
 from kaggle_access import authenticate
 
 
-def live_capacity(account, api=None):
+def capacity_read(call, sleep=time.sleep):
+    """Retry read-only transient failures; never skip an unreadable session."""
+    from requests.exceptions import ConnectionError, Timeout, HTTPError
+    for attempt in range(3):
+        try:
+            return call()
+        except (ConnectionError, Timeout, HTTPError) as error:
+            status=getattr(getattr(error,'response',None),'status_code',None)
+            if isinstance(error,HTTPError) and status not in [408,429,500,502,503,504]:
+                raise
+            if attempt==2:
+                raise
+            sleep([15,45][attempt])
+
+
+def live_capacity(account, api=None, *, sleep=time.sleep):
     from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
     api = api or authenticate(account)
     refs = set()
     for page in range(1, 101):
-        rows = api.kernels_list(mine=True, user=account, page=page, page_size=100) or []
+        rows = capacity_read(lambda: api.kernels_list(mine=True, user=account,
+                             page=page, page_size=100),sleep) or []
         refs.update(row.ref for row in rows if (row.ref or '').startswith(account+'/'))
         if not rows:
             break
@@ -17,7 +34,8 @@ def live_capacity(account, api=None):
     active = []; outside_active = 0
     for ref in sorted(refs):
         # Ambiguous/draft/status failures fail closed instead of undercounting.
-        status = api.kernels_status(ref).status.name
+        sleep(.25)
+        status = capacity_read(lambda: api.kernels_status(ref),sleep).status.name
         if status in {'COMPLETE', 'ERROR', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'}:
             continue
         if not ref.startswith(account+'/sc203-'):
@@ -26,12 +44,13 @@ def live_capacity(account, api=None):
         request = ApiGetKernelRequest()
         request.user_name, request.kernel_slug = ref.split('/')
         with api.build_kaggle_client() as client:
-            metadata = client.kernels.kernels_api_client.get_kernel(request).metadata
+            metadata = capacity_read(lambda: client.kernels.kernels_api_client.get_kernel(request),sleep).metadata
         active.append(dict(kernel_ref=ref, status=status,
             enable_gpu=bool(metadata.enable_gpu or metadata.enable_tpu)))
     return dict(observed_utc=datetime.now(timezone.utc).isoformat(), account=account,
         scope='Fully paginated owned kernels; live latest-session API states; includes QUEUED',
         inventory_count=len(refs), pages=page, fully_paginated=True,
+        every_listed_status_read=True,read_retry_policy='At most3 transient read attempts;15/45s; unreadable remains fail-closed',
         active=active, out_of_scope_active_count=outside_active,
         cpu=sum(not r['enable_gpu'] for r in active)+outside_active,
         gpu=sum(r['enable_gpu'] for r in active)+outside_active,

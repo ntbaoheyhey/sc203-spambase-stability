@@ -50,9 +50,9 @@
   },
   "script_sha256": "5ee954b2864a10ec5666bd3f2c776592e67b7937b0f0df9e4d05efecee7eb4b4",
   "outputs": [],
-  "start_utc": null,
+  "start_utc": "2026-11-20T02:49:30.625074+00:00",
   "end_utc": null,
-  "status": "PREPARED",
+  "status": "RUNNING",
   "failure_cause": null,
   "timeout_s": 43200,
   "attempt": 1,
@@ -75,5 +75,128 @@
     "c4-parity/windows.json",
     "c4-parity/alignment.jsonl",
     "runtime-lock.json"
-  ]
+  ],
+  "c4_pre_submit_readback": [
+    {
+      "name": "REQUEST_C4_v32.md",
+      "sha256": "9600737e5cf45f9f3c0af273d2d20e12d4cf620f2684031368e16189957a01f9"
+    },
+    {
+      "name": "WAKE_READS.md",
+      "sha256": "c2c7dd6cd09fa1a273f489e4269afabb464499b0624559744c39eb91c5a99641"
+    },
+    {
+      "name": "STATE_C4.md",
+      "sha256": "9d0b3bd3a1b3e8aca0366fcc79e14bb34cfc6a907ad76cefe41b60dafe4d2332"
+    },
+    {
+      "name": "BASELINE_PLAN.md",
+      "sha256": "20e617e8838efb0d8df12970b7e1acd1b5ebb8aaaaf4cd5e3effa7191a0c8847"
+    },
+    {
+      "name": "EVAL_CONTRACT.md",
+      "sha256": "e009972b48749b4a2bd15c09f976e9584c41b79b852d5b7230d9202a1218898f"
+    },
+    {
+      "name": "INBOX_C4.md",
+      "sha256": "790746d92a068f6f2c66fea142311eca41ee3c889124300f0d7c0a010d25ae71"
+    }
+  ],
+  "c4_readback_utc": "2026-11-20T02:48:45.886528+00:00",
+  "submission_commit": "e956bab6d2e618fdc51b6fd3654b0dda6724db16",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T02:47:51.930223+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T02:47:53.982144+00:00",
+    "kernel_ref": "hoangan269/sc203-c4-parity-p1-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "hoangan269",
+      "pages": 2,
+      "scoped_refs": 17,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T02:49:30.624380+00:00",
+    "account": "hoangan269",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 61,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "input_access": [
+    {
+      "kind": "dataset",
+      "recipient": "hoangan269",
+      "ref": "lquangnhtt/sc203-v21-pinned-metric-wheels-20261110",
+      "id": 13243957,
+      "private": true,
+      "version": 1
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "aajayagh/sc203-v26-k1plus-stage-pilot-r1",
+      "id": 145548065,
+      "private": true,
+      "version": 1,
+      "source_sha256": "249b253f1cc3327496126ea626b936a5f5a32fe1a902e4a345b9fe26def73cee"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "aajayagh/sc203-v26-k1plus-inference-pilot-r1",
+      "id": 145548805,
+      "private": true,
+      "version": 1,
+      "source_sha256": "d8858327b748db6b7087aa11523e831f57af23a9d395cbb0b0c87715a2325f15"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "aajayagh/sc203-v30-h1-infer-p0-r1",
+      "id": 145930885,
+      "private": true,
+      "version": 1,
+      "source_sha256": "4a892085cf9dcb4edf8f2c808281984c4e86fae48fefd9c6436b21bf5c6391f0"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110",
+      "id": 144180560,
+      "private": true,
+      "version": 1,
+      "source_sha256": "0c5c4295a7c88576b52b02ed464aaa22e671e123051d622eafd9d54524122727"
+    },
+    {
+      "kind": "kernel",
+      "recipient": "hoangan269",
+      "ref": "aajayagh/sc203-v30-h1-score-p00-r1",
+      "id": 145933311,
+      "private": true,
+      "version": 1,
+      "source_sha256": "8c11b1b2b6e61bfab2f8c8e6248c0e08e9b1fc584719fde16408d1df0fd483ef"
+    }
+  ],
+  "version": 1,
+  "kernel_id": 146109795,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T02:53:29.960353+00:00"
 }
