@@ -1,5 +1,7 @@
 # Chỉ mục evidence cho bản thảo SC203
 
+Bổ sung H6: [identity metadata đầy đủ](../v32/H6_IDENTITY_ADDENDUM.md) đã đối chiếu1.000source/7.000item tại revision đãpin và1.894shard hashes. Inventory cache798source/5.586item khớp toàn bộ;202source/1.414item chưa có trong17cặp cache không đồng nghĩa thiếu trên Kaggle. Chưa waveform/reference bytes, exact-config reuse, final protocol/FREEZE/F8; không official package. PDF v32 giữ snapshot prose trước bổ sung này.
+
 Đọc liền mạch: [bản đọc v32 PDF](../v32/PAPER_READING_COPY.pdf) hoặc [Markdown](../v32/PAPER_READING_COPY.md). Bản ghép từ prose `7cf11c6344fee590a014a5447121fd44b2e97bb6` có 14 trang A4 đã kiểm trực quan; 119 khối văn bản, 130 lượt liên kết Markdown và 82 URL duy nhất trong PDF khớp. [Receipt review](../../outputs/v32/provenance/reading_copy_reviewed.json) tách khỏi render và khỏi recomputation khoa học. [Bản 16 trang v29](PAPER_READING_COPY.pdf) cùng [receipt cũ](../../outputs/v29/provenance/paper_reading_copy_reviewed.json) giữ nguyên lịch sử.
 
 [C3 tiếp nhận lần đầu](../v32/C3_PRIMARY_INTAKE.md) / [receipt](../../outputs/v32/provenance/c3_primary_intake.json) ghim commit `b4815782254b4bc0f667b719122b1174da41bec3`: scalar K1+/H1, runtime, H1 cấu trúc, H2-G và H5 khớp trong phạm vi đã khóa. FAD độc lập, V3 waveform, V4 test60 và kiểm manuscript còn thiếu; không đánh đồng với review metadata C1 hoặc full five-gate WIN. Đây là phần bổ sung sau snapshot prose của PDF.

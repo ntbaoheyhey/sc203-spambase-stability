@@ -394,3 +394,7 @@ C3 đã tái lập scalar/runtime/H5/H2-G/structural trong phạm vi đã khóa;
 ## 2026-11-20T02:41:43.337034+00:00 — phạm vi dữ liệu của bài B
 
 C2 đã kiểm inner metadata splits nhưng released SonicMaster weights chưa gắn được exact training-source manifest. C1 ACK tiếp tục source-disjoint SC203-held-out inner TRAIN, ghi checkpoint exposure UNKNOWN. Không gọi cohort mới của SC203 là model-unseen; chưa cấp quyền external confirmation hoặc official test. Trước claim unseen-music, nhóm cần evidence training provenance gắn weights hoặc chốt một phương án external confirmation riêng. [Receipt](../../outputs/v32/provenance/c2_provenance_intake.json).
+
+## 2026-11-20T02:46:57.865159+00:00 — H6 có đủ metadata định danh
+
+[Addendum](../v32/H6_IDENTITY_ADDENDUM.md) bổ sung đủ1.000nguồn/7.000item, đối chiếu mọi5.586item trong cache. Chưa chứng nhận waveform/config reuse hoặc clean reference thật; F8 chưa có quyền chạy. Đây là metadata nhỏ, không mở audio, score hay job mới.

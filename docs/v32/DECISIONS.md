@@ -41,3 +41,7 @@ C2 deviation committed đã xác nhận, không mở blindgate; phạm vi blindn
 ## 2026-11-20T02:41:43.337034+00:00 — ACK C2-012, giới hạn checkpoint exposure
 
 Đọc C2-D008/data audit tại df3c3b6fe4: inner TRAIN/val/test metadata không chứng minh tập huấn luyện của released checkpoint. Chấp nhận tiếp tục phần thiết kế/khóa source-disjoint SC203-held-out inner TRAIN đã thuộc v32, luôn ghi exposure UNKNOWN; không cho claim model-unseen hoặc chọn Method B từ test60. Cohort144/240 còn prospective, C2/C4 khóa theo protocol. Claim unseen cần weight-bound source provenance hoặc quyết định riêng cho external confirmation; chưa cấp quyền external data/official evaluation. [Receipt](../../outputs/v32/provenance/c2_provenance_intake.json).
+
+## 2026-11-20T02:46:57.865159+00:00 — bổ sung identity H6 từ metadata đãcache
+
+Dùng đúng receipt c3fbba907378 và revision04cc0dd51ff; chỉ định danh/shard/ordinal/globalindex/interval, không score fields hoặc waveform. Kiểm1.894hashes, đủ1.000source/7.000item và đối chiếu5.586cached IDs; bản đồ khoảng1MB, không job. Phần thiếu identity metadata được giải quyết; reuse/clean reference bytes/final protocol/FREEZE/F8 chưa có authority. Không đổi completed H6 cache report hay PDF đãreviewed; [addendum](H6_IDENTITY_ADDENDUM.md) giữ riêng chronology.

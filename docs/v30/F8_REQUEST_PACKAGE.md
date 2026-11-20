@@ -1,5 +1,7 @@
 # Gói chuẩn bị F8 — DRAFT_G3_FREEZE_F8_PENDING
 
+Bổ sung H6: [identity metadata đầy đủ](../v32/H6_IDENTITY_ADDENDUM.md) đã đối chiếu1.000source/7.000item tại revision đãpin và1.894shard hashes. Inventory cache798source/5.586item khớp toàn bộ;202source/1.414item chưa có trong17cặp cache không đồng nghĩa thiếu trên Kaggle. Chưa waveform/reference bytes, exact-config reuse, final protocol/FREEZE/F8; không official package. PDF v32 giữ snapshot prose trước bổ sung này.
+
 Ngày19/11/2026, cập nhật20/11. Gói này chuẩn bị quyết định của nhóm cho Bài A; **chưa xin thực thi ngay**. Chưa có G3 PASS, `docs/v25/FREEZE.md` hoặc F8 được điền. H1 full64 đã verified (PR5−baseline WIN, incremental structural NULL); H3 full16 đã COMPLETE nhưng hai ứng viên đều quality NULL, không có replicated quality benefit. Lựa chọn cuối, protocol và tổng budget vẫn chưa chốt. `m1_freeze.json` là detector freeze, không phải method freeze. [Prereg H6](prereg/H6.md), [snapshot ứng viên và pins](../../outputs/v30/f8/candidate_plan.json), [script kiểm metadata](../../scripts/v30/f8_readiness.py).
 
 Cập nhật v32: B do C2 là paper chính, nên gói A này giữ DRAFT và chưa đại diện final method của bài chính. H2-Q đã WIN_SHORT_GRID full16×6 nhưng không mở G3/FREEZE/F8 hoặc thay baseline table. C1 phối hợp scope cuối sau protocol của C2 và findings của C3; không thêm official job. [Quyết định](../v32/DECISIONS.md).

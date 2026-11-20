@@ -18,6 +18,8 @@ Người dùng quyết B do C2 là paper chính hướng ISMIR2027; A là audit 
 
 Cập nhật kiểm bản đọc 2026-11-20T02:40:24.082407+00:00: [Bản đọc v32 PDF](../v32/PAPER_READING_COPY.pdf) / [Markdown](../v32/PAPER_READING_COPY.md) đã kiểm đủ14 trang,119 khối văn bản và82 URL; [review](../../outputs/v32/provenance/reading_copy_reviewed.json) ghim prose7cf11c6344 và renderer dc6e472fef. Các report khoa học, PDF16trang lịch sử và PDF R2 giữ nguyên. [C3 tiếp nhận](../v32/C3_PRIMARY_INTAKE.md) xác nhận scalar K1+/H1, runtime theo tolerance đã khóa, H1 cấu trúc, H2-G và H5; FAD độc lập/V3/V4 và kiểm manuscript chưa đủ, không gọi full five-gate WIN đã kiểm độc lập.
 
+Bổ sung H6: [identity metadata đầy đủ](../v32/H6_IDENTITY_ADDENDUM.md) đã đối chiếu1.000source/7.000item tại revision đãpin và1.894shard hashes. Inventory cache798source/5.586item khớp toàn bộ;202source/1.414item chưa có trong17cặp cache không đồng nghĩa thiếu trên Kaggle. Chưa waveform/reference bytes, exact-config reuse, final protocol/FREEZE/F8; không official package. PDF v32 giữ snapshot prose trước bổ sung này.
+
 # 1. Kết quả đã có và câu hỏi đang kiểm
 
 Theo chỉ thị mentor ngày 18/11, ưu tiên số 1 là định vị lỗi vocal giữa separator, Oobleck VAE và restoration transformer; K-track chạy nền. v29 là thí nghiệm localisation mới, V0 KILL giữ nguyên. Đã khóa TRAIN 24 để chọn 2–3 separator và test 60 từ panel192 đã chạm (48 vocal + 12 no-vocal); chỉ ngoại lệ localisation này được duyệt. Không tune/chọn phương pháp trên test, không WIN; F8 vẫn trống. [Prereg và giới hạn attribution](../v29/PREREG_LOCALISATION.md).
