@@ -75,6 +75,19 @@ def build(jobs, *, include_original):
             joined[key] = item
     if set(joined) != set(expected):
         raise ValueError(f'Incomplete DEV_FIT32 coverage: {len(joined)} of 224 pairs')
+    x_source = joined[expected[0]].get('conditioning', {}).get('x_source', 'x')
+    comparisons = dict(unit='source', intervals='paired source bootstrap, retain support failures',
+                       fidelity=['Mel-SSIM','Multi-Mel-SNR','ViSQOL','LSD'], quality=['Audiobox PQ','FAD-CLAP','KL'],
+                       panels=['all 32','locked FOCUS','17 upstream vocal sources','every degradation type'])
+    if x_source == 'x':
+        comparisons['baselines'] = ['S','X','Cv_FLOAT','DFT0_SONIC','M1','BLEND at matched PQ']
+    else:
+        comparisons['reference'] = 'Previously rendered correct-X E3 at the same w and on the same source'
+    if x_source == 'shuffled':
+        comparisons['donor_copy'] = dict(
+            coefficient='dot(Y_shuffle - Y_X, X_donor - X_target) / squared_norm(X_donor - X_target)',
+            support=[0,1320960],channels='both',zero_denominator='undefined',
+            secondary='Compare similarity to the donor and fidelity to C separately; include w=0')
     return dict(api=first['api'], split='DEV_FIT', profile='full', gate_eligible=False,
                 scorer_commit=first['scorer_commit'], requested_harness_commit=first['scorer_commit'],
                 split_lock_sha256=release['split_lock_sha256'], candidate_arms=arms,
@@ -82,7 +95,7 @@ def build(jobs, *, include_original):
                 renderer_provenance=dict(checkpoint_sha256=checkpoint, parts=pins),
                 requested_metrics=['Mel-SSIM','Multi-Mel-SNR','ViSQOL','LSD','Audiobox PQ','FAD-CLAP','KL',
                                    'VOCAL_ENDPOINT_v34','SonicMaster per-degradation metrics'],
-                focus_commit='0096927e2665a03bf21786d93b3a0c1c21c72ce6',
+                requested_comparisons=comparisons, focus_commit='0096927e2665a03bf21786d93b3a0c1c21c72ce6',
                 n_sources=32, n_vocal_sources=len({r['source_id'] for r in cohort if r['vocal_label']=='vocal'}), n_pairs=224,
                 scope='Exploratory paired DEV_FIT32. C3 computes the source-level contrasts and coverage.')
 

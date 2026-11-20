@@ -3,6 +3,7 @@ import csv
 import fcntl
 import json
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 
@@ -49,9 +50,16 @@ def record_run(root, folder, manifest):
     elif 'wall_s' in result and (status.startswith('COMPLETE') or status in ('RESUME_REQUIRED','PARTIAL_RENDER')):
         devices = result.get('allocated_gpus',2)
         hours, basis = round(result['wall_s']*devices/3600,6), f'Measured worker wall seconds x {devices} allocated GPUs'
+    if result and status.startswith('ERROR') and status != 'ERROR_GPU_ALLOCATION':
+        progress_path = folder/'collected/iad-render-runtime/progress.json'
+        groups = json.loads(progress_path.read_text())['segments'] if progress_path.is_file() else []
+        count = len({s for group in groups for s in group['sources']}) if groups else ''
     rel = str(result_path.relative_to(root))
+    package = str((folder/'run.py').relative_to(root))
+    package_pin = subprocess.check_output(
+        ['git','log','-1','--format=%H','--',package],cwd=root,text=True).strip()
     new = dict(id=job, claim_id=manifest['claim_id'], n_sources=count, purpose=manifest['purpose'],
-               config='See run.py', commit=manifest['code_commit'], dataset=manifest['data_scope'],
+               config='Numerical code '+manifest['code_commit'], commit=package_pin or manifest['code_commit'], dataset=manifest['data_scope'],
                main_metrics=json.dumps(details,ensure_ascii=False) if details else '', gpu_hours=hours,
                gpu_hours_basis=basis, status=status, kaggle_ref=manifest['kernel_ref'], result_path=rel)
     target = root/'outputs/lanes/c2/RUNS.csv'

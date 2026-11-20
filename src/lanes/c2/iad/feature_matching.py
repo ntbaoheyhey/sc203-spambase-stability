@@ -71,7 +71,7 @@ class FeatureMatchingObjective(nn.Module):
         self.weight = weight
 
     def forward(self,predicted,target):
-        loss, parts = self.base(predicted,target)
+        loss, parts = self.base(predicted,target.detach())
         with torch.autocast(device_type=predicted.device.type,enabled=False):
             with torch.no_grad():
                 _,refs = self.critic(target.detach().float())

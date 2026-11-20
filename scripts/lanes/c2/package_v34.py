@@ -202,9 +202,15 @@ def expand_render(args):
         previous = read_json(prior/'collected/iad-render-runtime/progress.json')
         if previous['checkpoint_sha256'] != spec['training']['checkpoint_sha256'] or previous['x_source'] != args.x_source:
             raise ValueError('Resume checkpoint or condition differs')
-        _, prior_spec = read_spec((prior/'run.py').read_text())
-        if prior_spec['kernel_ref'] != previous['kernel_ref']:
-            raise ValueError('Progress belongs to a different render job')
+        prior_files, prior_spec = bundle_files(prior)
+        if (prior_spec['kernel_ref'] != previous['kernel_ref']
+                or prior_spec['training'] != spec['training'] or prior_spec['dev'] != spec['dev']
+                or prior_spec['latent'] != spec['latent'] or prior_spec['strengths'] != spec['strengths']
+                or prior_spec.get('conditioning', {}) != spec.get('conditioning', {})):
+            raise ValueError('Resume requires the original model inputs, condition and strength grid')
+        # The remaining source groups run the same numerical code as the finished groups.
+        files = prior_files
+        spec['code_commit'] = prior_spec['code_commit']
         proposed = {p['name']:p['row_ids'] for p in prior_spec['segments']}
         done = {p['name'] for p in previous['segments']}
         segments = [p for p in segments if proposed.get(p['name']) == p['row_ids'] and p['name'] not in done]

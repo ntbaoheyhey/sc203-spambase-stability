@@ -26,10 +26,16 @@ class PerceptualOption(unittest.TestCase):
                                  manifest_sha256='a',split_lock_sha256='b')
             objective=load_objective(args)
             predicted=synth.clone().requires_grad_(True)
-            total,parts=objective(predicted,clean)
+            target=clean.clone().requires_grad_(True)
+            total,parts=objective(predicted,target)
+            base,_=objective.base(predicted,target.detach())
+            feature_grad=torch.autograd.grad(total-base,predicted,retain_graph=True)[0]
+            self.assertTrue(torch.isfinite(feature_grad).all())
+            self.assertGreater(feature_grad.abs().sum().item(),0)
             self.assertGreater(parts['feature_matching'].item(),0)
             total.backward()
             self.assertTrue(torch.isfinite(predicted.grad).all())
+            self.assertIsNone(target.grad)
             self.assertTrue(all(p.grad is None and not p.requires_grad for p in objective.critic.parameters()))
             self.assertEqual(objective(clean,clean)[1]['feature_matching'].item(),0)
             args.manifest_sha256='other'
