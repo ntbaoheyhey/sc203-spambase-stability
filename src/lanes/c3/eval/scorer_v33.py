@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 
-API_VERSION = 'c3-v33-devfit-v1'
+API_VERSION = 'c3-v33-devfit-v1.1'
 FRAMES = 1320960
 RATE = 44100
 
@@ -53,11 +53,11 @@ class Scorer:
         from .msr import multi_mel_snr
         from .lsd import log_spectral_distance
         assert item['split']=='DEV_FIT' and item['inner_split']=='train'
-        waves=paired_stereo(clean,degraded,candidate,sample_rate=sample_rate)
-        assert len(waves[0]) in {FRAMES,1323000}
-        full_clean=np.asarray(waves[0],dtype=np.float32)
-        full_candidate=np.asarray(waves[2],dtype=np.float32)
-        clean,degraded,candidate=[np.asarray(w[:FRAMES],dtype=np.float32) for w in waves]
+        arrays=[np.asarray(w) for w in (clean,degraded,candidate)]
+        assert all(len(w) in {FRAMES,1323000} for w in arrays)
+        assert all(w.dtype in (np.float32,np.float64) and np.isfinite(w).all() for w in arrays)
+        waves=paired_stereo(*(w[:FRAMES] for w in arrays),sample_rate=sample_rate)
+        clean,degraded,candidate=[np.asarray(w,dtype=np.float32) for w in waves]
         scalar=self.engine.ns['scalar'](candidate.astype(np.float64),clean.astype(np.float64),[])
         attrs=evaluate(clean,degraded,candidate,item['types'])
         hidden=item.get('hidden_clipping',[False,0])
@@ -84,10 +84,10 @@ class Scorer:
                 result['visqol']=self.extra.visqol(target,reference)
                 result['clap_embedding']=self.engine.clap(candidate.astype(np.float64))
             if self.vocal_extractor:
-                clean_stems,_=self.vocal_extractor(full_clean.T)
-                candidate_stems,_=self.vocal_extractor(full_candidate.T)
+                clean_stems,_=self.vocal_extractor(clean.T)
+                candidate_stems,_=self.vocal_extractor(candidate.T)
                 result['vocal']=dict(status='VALID',reference_kind='separator_pseudo_reference',
-                    extractor=self.vocal_extractor.settings,
+                    extractor=self.vocal_extractor.settings,separation_support=[0,FRAMES],
                     mmsnr=multi_mel_snr(clean_stems[0,:,:FRAMES],candidate_stems[0,:,:FRAMES],RATE),
                     warning='Shared separator bias; not true vocal stems')
         result['coverage_status']='FAST' if self.profile=='fast' else (

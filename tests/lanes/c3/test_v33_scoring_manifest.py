@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
-from src.lanes.c3.eval.manifest_v33 import validate_request
+from src.lanes.c3.eval.manifest_v33 import validate_request,validate_audio_geometry
 
 
 class ScoringRequestTests(unittest.TestCase):
@@ -35,6 +35,17 @@ class ScoringRequestTests(unittest.TestCase):
             with self.subTest(field=field,value=value),self.assertRaises(AssertionError):validate_request(spec,self.membership)
         del self.spec['items'][0]['arms']['X']
         with self.assertRaises(AssertionError):validate_request(self.spec,self.membership)
+
+    def test_prefix_candidate_requires_explicit_support(self):
+        pin=dict(frames=1320960,scoring_support=[0,1320960])
+        validate_audio_geometry('M1',pin,frames=1320960,channels=2,sample_rate=44100)
+        for arm in ['C','X','S']:
+            with self.subTest(arm=arm),self.assertRaises(AssertionError):
+                validate_audio_geometry(arm,pin,frames=1320960,channels=2,sample_rate=44100)
+        with self.assertRaises(AssertionError):
+            validate_audio_geometry('M1',{},frames=1320960,channels=2,sample_rate=44100)
+        with self.assertRaises(AssertionError):
+            validate_audio_geometry('M1',pin,frames=1320959,channels=2,sample_rate=44100)
 
 
 if __name__=='__main__':unittest.main()

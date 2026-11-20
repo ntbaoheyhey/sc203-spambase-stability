@@ -24,7 +24,7 @@ def mounted(pin):
 def main(spec):
     assert (Path('/')/'kaggle/input').is_dir()
     from .scorer_v33 import configure_runtime,Scorer
-    from .manifest_v33 import validate_request
+    from .manifest_v33 import validate_request,validate_audio_geometry
     from src.lanes.c3.latent.transport import validate_staged_record
     membership={r['row_id']:r for r in spec['membership']}
     assert len(membership)==len(spec['membership'])
@@ -50,7 +50,8 @@ def main(spec):
             for arm,pin in item['arms'].items():
                 current_arm=arm;path=mounted(pin)
                 wave,rate=sf.read(path,dtype='float32',always_2d=True)
-                assert rate==44100 and wave.shape==(1323000,2) and np.isfinite(wave).all()
+                validate_audio_geometry(arm,pin,frames=wave.shape[0],channels=wave.shape[1],sample_rate=rate)
+                assert np.isfinite(wave).all()
                 if pin.get('pcm_float32_sha256'):
                     assert hashlib.sha256(wave.astype('<f4').tobytes()).hexdigest()==pin['pcm_float32_sha256']
                 if arm=='S':assert sf.info(path).subtype=='PCM_16'

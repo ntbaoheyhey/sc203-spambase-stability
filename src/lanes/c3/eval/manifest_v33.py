@@ -22,6 +22,18 @@ def validate_identity(item,membership):
         assert item[key]==approved[key], 'Scoring identity mismatch: '+key
 
 
+def validate_audio_geometry(arm,pin,*,frames,channels,sample_rate):
+    assert channels==2 and sample_rate==44100
+    assert frames in {1320960,1323000}
+    if arm in {'C','X','S'}:
+        assert frames==1323000,'Canonical C/X/S endpoint must remain full length'
+    if frames==1320960:
+        assert pin.get('frames')==1320960
+        assert pin.get('scoring_support')==[0,1320960]
+    if 'frames' in pin:assert pin['frames']==frames
+    if 'scoring_support' in pin:assert pin['scoring_support']==[0,1320960]
+
+
 def validate_request(spec,membership):
     assert spec['split']=='DEV_FIT' and spec['profile'] in {'fast','full'}
     assert spec['items'] and len({r['row_id'] for r in spec['items']})==len(spec['items'])
