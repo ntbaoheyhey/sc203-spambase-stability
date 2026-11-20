@@ -22,9 +22,12 @@ def main():
     parser.add_argument('request'); parser.add_argument('--name', required=True)
     parser.add_argument('--account', default='vanthinhh')
     parser.add_argument('--budget'); parser.add_argument('--audit-only', action='store_true')
+    parser.add_argument('--plan-document', default='docs/lanes/c3/E2_FULL_BUDGET_PLAN_v33.md')
     args = parser.parse_args()
     request = Path(args.request)
     assert str(request).startswith('outputs/lanes/c3/') and '..' not in request.parts
+    plan_document = Path(args.plan_document)
+    assert str(plan_document).startswith('docs/lanes/c3/') and '..' not in plan_document.parts
     raw = json.loads(request.read_text())
     assert raw['profile'] == 'full'
     rows = Path('outputs/lanes/c3/splits_v33/DEV_FIT_rows.jsonl')
@@ -64,7 +67,7 @@ def main():
                  vocal_pin=vocal_pin, vocal_pin_sha256=digest(vocal_path))
     inputs = [str(request), str(rows), str(lock), str(vocal_path),
               'scripts/lanes/c3/prepare_full_vocal_session_v33.py', 'scripts/lanes/c3/package_v33.py',
-              'docs/lanes/c3/E2_FULL_BUDGET_PLAN_v33.md']
+              str(plan_document)]
     if args.audit_only:
         metric_path = Path('src/lanes/c3/eval/c1_metric_pins.json')
         bundle_path = Path('src/lanes/c3/eval/c1_sources.json')
