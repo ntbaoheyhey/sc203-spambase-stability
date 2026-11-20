@@ -5,6 +5,38 @@ import sys
 from pathlib import Path
 
 
+def read_prior_clap(root, bindings, members, split_lock):
+    vectors = {}
+    for ref, group in bindings.items():
+        slug = ref.split('/')[1]
+        path, = (p for p in root.rglob(group['path']) if slug in p.parts)
+        body = json.loads(path.read_text())
+        assert body['status']=='COMPLETE' and body['split_lock_sha256']==split_lock
+        rows = {(r['row_id'],r.get('arm','C')):r for r in body['rows']}
+        for key,arm,original_key,digest in group['bindings']:
+            row = rows[original_key,arm]
+            assert row['source_id']==members[key]['source_id'] and row['score_support']==[0,1320960]
+            assert row['clap_recipe'].startswith('C1_music_audioset_epoch15;')
+            if arm == 'C':
+                pin, vector = row['clean_pin'], row['embedding']
+            else:
+                pin, vector = row['audio_pins'][arm], row['clap_embedding']
+            assert pin['sha256']==digest and len(vector)==512 and all(map(math.isfinite,vector))
+            vectors[key,arm] = vector
+    return vectors
+
+
+def apply_pcm_aliases(aliases, scores, embeddings):
+    for (key, arm), original in aliases.items():
+        source = scores.get((key, original), {})
+        if source:
+            destination = scores.setdefault((key, arm), {})
+            for metric, value in source.items():
+                destination.setdefault(metric, value)
+        if (key, original) in embeddings:
+            embeddings.setdefault((key, arm), embeddings[key, original])
+
+
 def main(spec,out):
     source_root=Path.cwd()/'c3_analysis'
     source_root.mkdir(exist_ok=True);sys.path.insert(0,str(source_root))
@@ -17,11 +49,12 @@ def main(spec,out):
     from fad_cutoff_diagnostic import point
     from matched_power_v34 import main as power
     from type_margin_v34 import main as margins
-    repeat_values = {}
-    members=spec['rows'];scores={(k,a):v for k,a,v in spec['data']};embeddings={}
+    repeat_values, aliases = {}, {}
+    members=spec['rows'];scores={(k,a):v for k,a,v in spec['data']}
+    root=Path.cwd().parent/'input'
+    embeddings=read_prior_clap(root, spec.get('prior_clap', {}), members, spec['lock'])
     for ref in spec['batches']:
         slug=ref.split('/')[1]
-        root=Path.cwd().parent/'input'
         matches=[p for p in root.rglob('batch_v34/scores.jsonl') if slug in p.parts]
         if len(matches)!=1:raise ValueError('Missing or ambiguous batch '+ref)
         status_path=matches[0].parent/'result.json'
@@ -29,6 +62,10 @@ def main(spec,out):
         seen=set()
         if status:
             assert status['split_lock']==spec['lock'] and status['status'] in ('COMPLETE','PARTIAL')
+            for key,arm,original in status.get('pcm_aliases', []):
+                assert key in members and arm != original and original.startswith('IAD_SONIC_w')
+                if aliases.setdefault((key,arm),original) != original:
+                    raise ValueError('Conflicting identical-PCM reference for '+key+' '+arm)
         plan_id=status.get('plan_id')
         with matches[0].open() as f:
             for line in f:
@@ -51,7 +88,16 @@ def main(spec,out):
             assert len(seen)==status['complete']==status['requested']
         else:
             print('Partial batch',ref,len(seen),'persisted components',flush=True)
+    apply_pcm_aliases(aliases, scores, embeddings)
     spec['data']=[[k,a,v] for (k,a),v in scores.items()]
+    if spec.get('run_e3'):
+        families = {'IAD_SONIC'}
+        for _, arm in scores.keys() | aliases.keys():
+            family, marker, strength = arm.rpartition('_w')
+            if arm.startswith('IAD') and not arm.startswith('IAD_ORACLE') and marker and strength.isdigit():
+                families.add(family)
+        grid = [f'{family}_w{w:04d}' for family in sorted(families) for w in (0,250,500,750,1000)]
+        spec['expected'] = list(dict.fromkeys([*spec['expected'], *grid]))
     tables(spec,out)
     e0(spec,out)
     power(spec,out)
@@ -72,6 +118,9 @@ def main(spec,out):
                                    max_abs=max(map(abs,diffs)) if diffs else None,
                                    identical=sum(v==0 for v in diffs)))
         write_csv(out/'repeat_noise_32.csv',noise_rows)
+    if spec.get('run_e3'):
+        from e3_comparisons_v34 import summarize as observed_e3
+        observed_e3(spec,out)
     if spec.get('run_fad'):
         fad(embeddings,members,out,point)
     if spec.get('run_joint_power'):

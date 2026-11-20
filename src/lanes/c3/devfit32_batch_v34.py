@@ -8,26 +8,17 @@ from functools import lru_cache
 from pathlib import Path
 
 
-def main(spec, out):
-    started = time.monotonic()
-    for name, text in spec['files'].items():
-        path=Path(name)
-        if not name.startswith('src/lanes/c3/') or '..' in path.parts:
-            raise ValueError('Invalid source path')
-        path.parent.mkdir(parents=True,exist_ok=True)
-        path.write_text(text)
-    sys.path.insert(0,str(Path.cwd()))
-    from src.lanes.c3.eval.scorer_v33 import configure_runtime, Scorer, FRAMES, RATE
-    pins=configure_runtime(spec['account'], full=False)
+def load_quality_model(component, pins):
+    from metric_runtime import checkpoint as resolve_weights, load_clap, load_pq
+    package, factory = {'pq': ('audiobox', load_pq), 'clap': ('clap', load_clap)}[component]
+    pin = next(item for item in pins if package in item['repo'])
+    return factory(resolve_weights(pin))
+
+
+def waveform_reader(input_root, rate, frames):
+    """Read raw stereo audio on the scoring support, resolving each declared file by digest."""
     import numpy as np
     import soundfile as sf
-    import torch
-    from metric_runtime import load_pq, load_clap, checkpoint
-    from stage_metric_cache import main as stage_models
-    torch.set_num_threads(2)
-    if set(spec['components']) & {'pq','clap'}:
-        stage_models(pins)
-    input_root = Path.cwd().parent / 'input'
     @lru_cache(None)
     def roots(name):
         return sorted(input_root.rglob(name))
@@ -45,9 +36,32 @@ def main(spec, out):
     def resolve(path,sha):
         return locate(dict(path=path,sha256=sha))
     def read(pin):
-        wave, rate=sf.read(resolve(pin['path'],pin['sha256']), dtype='float32', always_2d=True)
-        assert rate==RATE and wave.shape in ((FRAMES,2),(1323000,2)) and np.isfinite(wave).all()
-        return wave[:FRAMES]
+        wave, actual_rate=sf.read(resolve(pin['path'],pin['sha256']), dtype='float32', always_2d=True)
+        assert actual_rate==rate and wave.shape in ((frames,2),(1323000,2)) and np.isfinite(wave).all()
+        return wave[:frames]
+    return read
+
+
+def main(spec, out):
+    started = time.monotonic()
+    for name, text in spec['files'].items():
+        path=Path(name)
+        if not name.startswith('src/lanes/c3/') or '..' in path.parts:
+            raise ValueError('Invalid source path')
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text(text)
+    sys.path.insert(0,str(Path.cwd()))
+    from src.lanes.c3.eval.scorer_v33 import configure_runtime, Scorer, FRAMES, RATE
+    pins=configure_runtime(spec['account'], full=False)
+    import numpy as np
+    import soundfile as sf
+    import torch
+    from stage_metric_cache import main as stage_models
+    torch.set_num_threads(2)
+    if set(spec['components']) & {'pq','clap'}:
+        stage_models(pins)
+    input_root = Path.cwd().parent / 'input'
+    read = waveform_reader(input_root, RATE, FRAMES)
 
     out.mkdir(exist_ok=True)
     rows_path=out/'scores.jsonl'
@@ -68,19 +82,19 @@ def main(spec, out):
     expected={(k,a,c) for k,item in rows.items() for a,pin in item['arms'].items() for c in pin['components']}
     assert finished <= expected
     failures=[]
-    def checkpoint():
+    def save_progress():
         result=dict(status='COMPLETE' if finished==expected else 'PARTIAL',requested=len(expected),
                     complete=len(finished),failures=failures,plan_id=spec['plan_id'],split_lock=spec['split_lock'],
                     wall_s=time.monotonic()-started)
+        if spec.get('pcm_aliases'):
+            result['pcm_aliases'] = spec['pcm_aliases']
         tmp=out/'result.tmp'
         tmp.write_text(json.dumps(result,allow_nan=False))
         tmp.replace(out/'result.json')
         return result['status']
-    checkpoint()
+    save_progress()
     fast_scorer = None
     models=pins['metric_pins']
-    def predictor(kind):
-        return next(p for p in models if kind in p['repo'])
     # References and interpolation endpoints are scored first. Every completed item can be resumed.
     with rows_path.open('a',buffering=1) as fp, tempfile.TemporaryDirectory() as tmp:
         target=Path(tmp)/'candidate.wav'
@@ -90,11 +104,11 @@ def main(spec, out):
             work=[(key,arm) for key in rows for arm,pin in rows[key]['arms'].items()
                   if component in pin['components'] and (key,arm,component) not in finished]
             if not work: continue
-            if component=='pq': model=load_pq(checkpoint(predictor('audiobox')))
+            if component in ('pq','clap'):
+                model = load_quality_model(component, models)
             elif component=='fast':
                 fast_scorer = Scorer(pins, profile='fast')
                 model = fast_scorer
-            elif component=='clap': model=load_clap(checkpoint(predictor('clap')))
             else:
                 from ablation_metrics import Extras
                 if fast_scorer is None:
@@ -112,7 +126,7 @@ def main(spec, out):
                             raw=model.score(read(item['clean']),read(item['x']),wave,item=meta)
                             vals=dict(mel_ssim=raw['mel_ssim'],kl=raw['kl'],lsd=raw['lsd']['value'],mmsnr=raw['mmsnr']['value'])
                             for kind,res in raw['attributes']['metrics'].items():
-                                for field,val in res['values'].items():
+                                for field,val in (res['values'] or {}).items():
                                     if field.endswith('abs_error_after'):
                                         vals[f'attr.{kind}.{field}']=val
                         elif component=='clap':
@@ -135,7 +149,7 @@ def main(spec, out):
                 except (FileNotFoundError,ValueError,RuntimeError,AssertionError) as e:
                     failures.append(dict(row_id=key,arm=arm,component=component,reason=type(e).__name__,detail=str(e)[:180]))
                 if (len(finished)+len(failures)) % 100 == 0:
-                    checkpoint()
+                    save_progress()
                     print(component,len(finished),'rows',len(failures),'failures',flush=True)
             del model,cache
-    print(checkpoint(),len(finished),len(failures),flush=True)
+    print(save_progress(),len(finished),len(failures),flush=True)

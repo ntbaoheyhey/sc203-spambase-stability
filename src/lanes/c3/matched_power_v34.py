@@ -7,20 +7,30 @@ METRICS=('pq','mel_ssim','mmsnr')
 GRID=['S',*[f'BLEND_{i:02}' for i in range(1,10)],'X']
 
 
+def matched_fidelity(iad, curve):
+    """Return observed fidelity gaps against the strongest crossing for each endpoint."""
+    best = np.full((len(iad), 2), -np.inf)
+    for left, right in zip(curve.transpose(1, 0, 2)[:-1], curve.transpose(1, 0, 2)[1:]):
+        span = right[:, 0] - left[:, 0]
+        flat = (np.abs(span) < 1e-12) & (np.abs(iad[:, 0] - left[:, 0]) < 1e-12)
+        best[flat] = np.maximum(best[flat], np.maximum(left[flat, 1:], right[flat, 1:]))
+        fraction = np.divide(iad[:, 0] - left[:, 0], span, out=np.full(len(iad), np.nan),
+                             where=np.abs(span) >= 1e-12)
+        inside = (fraction >= 0) & (fraction <= 1)
+        f = fraction[inside, None]
+        interpolated = (1-f)*left[inside, 1:] + f*right[inside, 1:]
+        best[inside] = np.maximum(best[inside], interpolated)
+    # Missing support stays explicit for a point estimate and every individual draw.
+    gaps = iad[:, 1:] - best
+    gaps[~np.isfinite(best)] = np.nan
+    return gaps
+
+
 def endpoints(means):
-    # Order: IAD, its DFT0, 11 blend operating points. Refit crossings in each draw.
-    iad,dft=means[:,0,:],means[:,1,:]
-    curve=means[:,2:,:]
-    best=np.full((len(means),2),-np.inf)
-    for k in range(10):
-        l,r=curve[:,k],curve[:,k+1]
-        den=r[:,0]-l[:,0]
-        flat=(abs(den)<1e-12)&(abs(iad[:,0]-l[:,0])<1e-12)
-        best[flat]=np.maximum(best[flat],np.maximum(l[flat,1:],r[flat,1:]))
-        frac=np.divide(iad[:,0]-l[:,0],den,out=np.full(len(den),np.nan),where=abs(den)>=1e-12)
-        h=(frac>=0)&(frac<=1)
-        best[h]=np.maximum(best[h],l[h,1:]*(1-frac[h,None])+r[h,1:]*frac[h,None])
-    return np.column_stack([iad[:,1:]-best,iad[:,1:]-dft[:,1:],iad[:,0]-dft[:,0]])
+    # Columns are IAD, DFT0, then the ordered blend grid.
+    iad, dft = means[:, 0, :], means[:, 1, :]
+    return np.column_stack((matched_fidelity(iad, means[:, 2:, :]),
+                            iad[:, 1:] - dft[:, 1:], iad[:, 0] - dft[:, 0]))
 
 
 def cube(spec,arm,control):

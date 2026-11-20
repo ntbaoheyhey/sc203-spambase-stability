@@ -169,3 +169,25 @@ C1 khóa bốn loại đơn không hidden clipping và panel vocal ở 0096927e2
 ## 2026-11-20T18:44:35.498488+00:00 · Khôi phục PQ và phạm vi G1
 
 Job tham chiếu dừng ở khởi tạo ViSQOL sau khi ghi đủ 812 bản ghi PQ và 392 bản ghi fast mới. Đã dùng 1.204 bản ghi này để ghép đúng 224 cặp trên 32 nguồn. Job bổ sung chỉ chạy ViSQOL và CLAP. C1-094/095 chốt các biên joint-GO và trọng số FAD bằng nhau theo nguồn, chia theo số hàng đủ điều kiện; khi bootstrap, hệ số covariance tính trên từng lần xuất hiện của hàng. K4 E2 trước đó có bảy hàng cho mọi nguồn.
+
+## 2026-11-20T18:58:31.497445+00:00 · Yêu cầu E3 C2-103
+
+C2 giao một request ở pin 9354778c61 cho 224 cặp, toàn bộ năm w trên 32 nguồn. C3 dùng stage-fit-r3 cho C/X. Hai batch dùng cùng request: một batch PQ và các metric nhanh để giao Pareto sớm, một batch ViSQOL và embedding CLAP. Mỗi batch chứa cả năm arm và toàn bộ cohort, các thành phần chấm tách biệt. Endpoint giọng hát giữ nguyên ba separator của VOCAL_ENDPOINT_v34.
+
+Khi có score, C3 lấy hiệu ghép cặp E3 so S, M1 và DFT0 khi đủ, đồng thời dựng lại toàn đường blend trong mỗi draw, cho cả DEV_FIT32, FOCUS và panel vocal. Các so sánh PQ khớp vẫn có thể tính khi DFT0 chưa giao. CI95 vô điều kiện để trống khi có draw ngoài miền. Bảng theo nguồn và thuộc tính IAD chỉ xuất sau pin FOCUS đã khóa.
+
+## 2026-11-20T19:05:28.102104+00:00 · Khôi phục khởi tạo E3
+
+Trong e3-pq-fast32-r1, hàm ghi tiến độ cục bộ đã trùng tên với hàm nạp checkpoint của model. Job dừng trước hàng điểm đầu tiên. C3 đã tách hai hàm. Kiểm thử chạy xuyên suốt bằng tín hiệu tổng hợp thực hiện đủ bốn thành phần, nạp đúng weights PQ/CLAP và chỉ khởi tạo scorer nhanh một lần. R2 giữ nguyên input và metric. e3-visqol-clap32-r1 đã được nhận v1, cần thu ViSQOL đã sinh và chỉ bù thành phần thiếu khi biết checkpoint cuối.
+
+## Đối chứng IAD-shuffle trên DEV_FIT32, 20/11/2026
+
+C2-105 giao 224 cặp ở năm mức w, cùng checkpoint với E3 đúng X. Mỗi nguồn đích giữ cùng nguồn cho theo hoán vị seed 20333. C3 so shuffle trừ E3 đúng X ở từng w, rồi tính trung bình trong nguồn trên các biến thể chung. Báo riêng toàn bộ 32 nguồn, hợp FOCUS, panel vocal, từng loại lỗi và bốn loại đơn đã khóa. Các điểm tuyệt đối và hiệu so X, Cv_FLOAT, S, M1, DFT0 dùng cùng nguyên tắc ghép. Ở w=0, 224 cặp có cùng digest PCM float32 giải mã. Bộ tổng hợp chỉ dùng lại điểm và embedding khi arm đúng X đã có thành phần tương ứng.
+
+Phép đo nguồn cho chạy trên cả hai kênh của 1.320.960 khung đầu. Tử số là tích vô hướng của thay đổi output với X nguồn cho trừ X đích. Mẫu số là tổng bình phương của chính hiệu X này. C3 giữ dấu hệ số và ghi thiếu nếu mẫu số bằng 0. Hai cột MSE tuyệt đối cho biết khoảng cách từ từng output tới X nguồn cho. Hai hiệu MSE shuffle trừ đúng X lần lượt dùng X nguồn cho và C đích. Hiệu âm nghĩa là gần reference tương ứng hơn. Mỗi kết quả có số nguồn đủ biến thể và CI95 bootstrap theo nguồn qua 10.000 draw, seed 20261120. Suy luận có điều kiện trên cách ghép nguồn đã dùng. DEV_FIT gồm nguồn SonicMaster đã thấy khi huấn luyện.
+
+## Khôi phục CLAP cho E3 và các tham chiếu
+
+Trong source v1 mà Kaggle đã nhận cho e3-visqol-clap32-r1 và reference32-complements-r1, hàm ghi tiến độ `checkpoint()` có 0 đối số. Cả hai worker gọi chính hàm đó với pin weight làm đối số trước lần suy luận CLAP đầu tiên. Đã xác định lỗi từ hai ref của C3 trong lúc ViSQOL còn chạy. Batch blend32-r1 dùng hàm nạp weight ở đúng phạm vi.
+
+C3 giữ toàn bộ ViSQOL trên hai ref gốc và gom CLAP của E3 với C, X, Cv_FLOAT, S vào một batch CPU. Trên 2.016 ô embedding, gói khôi phục yêu cầu 1.904 ô. Trong 112 ô còn lại, 84 vector X/Cv/S đã có trên bốn nguồn E2. Bốn vector C sạch áp cho 28 hàng vì digest file C khớp theo nguồn. Khi tính FAD trên vanthinhh, dùng `--prior-reference-clap` để đọc các vector trực tiếp từ hai output gốc. Mỗi lần xuất hiện của hàng sạch vẫn giữ trọng số tương ứng trong bootstrap.

@@ -12,6 +12,33 @@ BASE = ['C', 'X', 'Cv_FLOAT', 'C_ORACLE_ROUNDTRIP', 'S', *[f'BLEND_{i:02}' for i
 ORACLE = [f'IAD_ORACLE_w{i:04}' for i in (250, 500, 750, 1000)] + ['DFT0_ORACLE']
 
 
+def prior_reference_clap():
+    """Map earlier E2 vectors to input file digests. Vectors stay on Kaggle."""
+    groups, clean_pins = {}, {}
+    for job, folder in [('reference28-full-r3', 'c3-v33-devfit-scores'), ('clean-clap-r1', 'c3-v33-clean-clap')]:
+        job_dir = OUT/'jobs'/('c3-v33-'+job)
+        ref = json.loads((job_dir/'manifest.json').read_text())['kernel_ref']
+        relative = folder + '/result.json'
+        body = json.loads((job_dir/'collected'/relative).read_text())
+        assert body['status'] == 'COMPLETE'
+        bindings = []
+        for row in body['rows']:
+            key, sid = row['row_id'], row['source_id']
+            assert row['score_support'] == [0, 1320960]
+            if 'arm' in row:
+                arm = row['arm']
+                assert arm in ('X', 'S', 'Cv_FLOAT') and len(row['clap_embedding']) == 512
+                bindings.append([key, arm, key, row['audio_pins'][arm]['sha256']])
+                clean = (sid, row['audio_pins']['C']['sha256'])
+                assert clean_pins.setdefault(key, clean) == clean
+            else:
+                digest = row['clean_pin']['sha256']
+                assert len(row['embedding']) == 512
+                bindings.extend([k,'C',key,digest] for k,pin in clean_pins.items() if pin == (sid,digest))
+        groups[ref] = dict(path=relative, bindings=bindings)
+    return groups
+
+
 def cohort():
     folder = OUT / 'splits_v33'
     lock = hashlib.sha256((folder / 'lock.json').read_bytes()).hexdigest()

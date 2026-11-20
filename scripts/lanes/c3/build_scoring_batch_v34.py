@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from devfit32_inputs_v34 import FAST, OUT, cohort, load_scores
+from devfit32_inputs_v34 import FAST, OUT, cohort, load_scores, prior_reference_clap
 from kaggle_v34 import program, submit
 
 KINDS = {'C': 'C.flac', 'X': 'X.flac', 'S': 'S.wav', 'Cv_FLOAT': 'Cv_FLOAT.wav'}
@@ -12,12 +12,20 @@ ASSETS = 'lquangnhtt/sc203-v20-visqol-setup-2-localefix-20261110'
 WHEELS = 'lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'
 
 
-def make_batch(mode, account, requests, components, resume=None, repair_refs=(), seconds=21600, noise_controls=False):
+def make_batch(mode, account, requests, components, resume=None, repair_refs=(), seconds=21600, noise_controls=False,
+               include_reference_clap=False):
     lock, membership = cohort()
     have = {(k,a):v for k,a,v in load_scores()['data']}
     kernels = {ASSETS}
     datasets = {WHEELS}
     candidates = {}
+    pcm_aliases = {}
+    prior_vectors = set()
+    if include_reference_clap:
+        if mode != 'requests' or list(components) != ['clap'] or not requests:
+            raise ValueError('Combine reference embeddings with a delivered CLAP-only request')
+        prior_vectors = {(key,arm,digest) for group in prior_reference_clap().values()
+                         for key,arm,_,digest in group['bindings']}
     repair_refs = set(repair_refs)
     if repair_refs and mode != 'blend':
         raise ValueError('Targeted mount recovery is supported for the blend grid')
@@ -30,7 +38,7 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
         if old['sha256'] != value['sha256'] or row['clean']['sha256'] != clean['sha256']:
             raise ValueError(f'Different waveforms named {arm} for {key}')
 
-    if mode == 'reference':
+    if mode == 'reference' or include_reference_clap:
         for job in ('latent-fit4-r1','latent-fit-p001-r2'):
             folder = OUT/'jobs'/('c3-v33-'+job)
             kernels.add(json.loads((folder/'manifest.json').read_text())['kernel_ref'])
@@ -45,7 +53,7 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
                         for arm,name in KINDS.items()}
                 for arm, pin in pins.items():
                     add(key,arm,pin,pins['C'],pins['X'])
-    else:
+    if mode != 'reference':
         if mode == 'blend':
             base = OUT/'requests'
             requests = [base/'v33_blend_m1_p001_fast.json', *sorted(base.glob('c4_v33_blend_m1_p00[2-8]_fast.json'))]
@@ -67,6 +75,12 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
                     if mode == 'blend' and arm in ('S','X'):
                         continue
                     add(key,arm,pins[arm],pins['C'],pins['X'])
+                    matched = item.get('paired_correct_x', {}).get(arm)
+                    candidate_pcm = pins[arm].get('pcm_float32_sha256')
+                    if matched and candidate_pcm and candidate_pcm == matched.get('pcm_float32_sha256'):
+                        original = r['requested_comparisons']['reference']['per_strength'][arm]
+                        assert original.startswith('IAD_SONIC_w') and original != arm
+                        pcm_aliases[key,arm] = original
     if repair_refs != identified_refs:
         raise ValueError('Unknown component source in recovery request')
     if set(candidates) != set(membership):
@@ -97,14 +111,14 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
         assert sum('C3_REPEAT_S' in r['arms'] for r in candidates.values()) == 32
     for key, item in candidates.items():
         for arm, pin in item['arms'].items():
-            if repair_refs and key not in repair_rows:
+            if (repair_refs and key not in repair_rows) or (key,arm) in pcm_aliases:
                 pin['components'] = []
                 continue
             if arm == 'C3_REPEAT_S':
                 pin['components'] = [c for c in ('pq', 'fast') if c in components]
                 continue
             observed=have.get((key,arm),{})
-            pin['components']=[c for c in components if c=='clap' or
+            pin['components']=[c for c in components if (c=='clap' and (key,arm,pin['sha256']) not in prior_vectors) or
                                (c=='fast' and any(m not in observed for m in FAST)) or
                                (c in ('pq','visqol') and c not in observed)]
     modules=['scorer_v33.py','manifest_v33.py','c1_runtime.py','c1_sources.json','c1_metric_pins.json',
@@ -113,6 +127,8 @@ def make_batch(mode, account, requests, components, resume=None, repair_refs=(),
     files+=['src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py']
     spec=dict(account=account, split_lock=lock, membership=membership, rows=candidates,
               asset_ref=ASSETS, components=components, repair_refs=sorted(repair_refs), files={p:Path(p).read_text() for p in files})
+    if pcm_aliases:
+        spec['pcm_aliases'] = sorted([key, arm, original] for (key, arm), original in pcm_aliases.items())
     spec['plan_id']=hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()
     spec['worker_seconds'] = max(60, seconds - 300)
     if resume:
@@ -132,9 +148,11 @@ if __name__ == '__main__':
     parser.add_argument('--request',type=Path,action='append',default=[])
     parser.add_argument('--components',nargs='+',choices=('pq','fast','visqol','clap'),default=['pq','fast'])
     parser.add_argument('--noise-controls',action='store_true')
+    parser.add_argument('--include-reference-clap',action='store_true')
     parser.add_argument('--resume')
     parser.add_argument('--repair-ref',action='append',default=[])
     parser.add_argument('--seconds',type=int,default=21600)
     args=parser.parse_args()
-    source, kernels, datasets=make_batch(args.mode,args.owner,args.request,args.components,args.resume,args.repair_ref,args.seconds,args.noise_controls)
+    source, kernels, datasets=make_batch(args.mode,args.owner,args.request,args.components,args.resume,
+                                         args.repair_ref,args.seconds,args.noise_controls,args.include_reference_clap)
     submit(args.owner,args.name,source,kernels,datasets,timeout=args.seconds)

@@ -74,6 +74,7 @@ def main(spec, out):
     assert len(e2_sources) == 4
     e2_ids = [k for k in all_ids if members[k]['source_id'] in e2_sources]
     source_rows, summaries, by_type, withheld, paired = [], [], [], [], []
+    release_attributes = spec.get('focus_pin') == '0096927e2665a03bf21786d93b3a0c1c21c72ce6'
     for m in metrics + extra:
         valid_ids = all_ids if m in metrics else [k for k in all_ids if m.split('.')[1] in members[k]['types']]
         if m == 'vocal_mmsnr_htdemucs':
@@ -81,7 +82,7 @@ def main(spec, out):
         srow = dict(metric=m, n_sources_target=len({members[k]['source_id'] for k in valid_ids}))
         for a in arms:
             # Detailed IAD attribute rows stay in the private result until FOCUS is locked.
-            if m in extra and a.startswith('IAD'):
+            if m in extra and a.startswith('IAD') and not release_attributes:
                 continue
             grouped = values(valid_ids, a, m)
             est = stats(grouped)
