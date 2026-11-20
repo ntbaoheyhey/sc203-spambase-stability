@@ -2,6 +2,10 @@
 
 Bản nội bộ ngày 19/11/2026 giờ Việt Nam, nối [tóm tắt](PAPER_ABSTRACT_DRAFT.md), [phương pháp](PAPER_METHODS_DRAFT.md) và [kết quả](../v28/PAPER_RESULTS_DRAFT.md). Phần dưới diễn giải evidence đã kiểm; không mở thí nghiệm hoặc thay quy tắc quyết định.
 
+## Vị trí bài A sau đối chứng upstream
+
+Quyết định v32 đặt bài B do C2 là paper chính; A là audit tích hợp hoặc bài ngắn. H1 không có incremental benefit của K1+ trên PR5 ở30s; H3 hai quality NULL và H4 cơ chế unresolved giữ nguyên. H2 WIN_SHORT_GRID ở25/29.9s là evidence trong grid TRAIN, không cứu claim phương pháp mới hoặc generality full-song. [Quyết định](../v32/DECISIONS.md), [H2](../v30/H2_REPORT.md).
+
 ## Chính sách dừng là đối tượng can thiệp
 
 K1+ cho bằng chứng ghép cặp rằng xử lý thêm chunk sau khi input đã được phủ có thể làm xấu các endpoint đuôi và tăng chi phí trong cấu hình SonicMaster được thử. Việc một chunk không bổ sung coverage chưa đủ để kết luận output của nó không có tác dụng: model phi tuyến, carry conditioning và phép trộn vẫn có thể thay đổi vùng đã phủ. So sánh S_on−S_off cung cấp phép đo cho chính quyết định dừng đó. Kết quả hữu ích ở mức implementation vì nó nối một điều kiện vòng lặp cụ thể với metric và runtime của cùng nguồn. [K1+ scale](../v28/K1PLUS_SCALE_VERDICT.md), [coverage và support](CHUNK_COVERAGE_FIGURE.md).
@@ -24,7 +28,7 @@ Native TRAIN screen chỉ giữ Mel-Band; HTDemucs/SCNet fail resum max. Đây l
 
 Với accompaniment residual, tổng stems đúng mixture do phép dựng ngay cả khi vocal sai. Resum identity không đo accuracy; native resum chỉ phản ánh mixture fidelity. Cross-separator agreement không loại shared bias hoặc biến pseudo-reference thành true stem. Deviation đã ghi trước test dùng floor max(TRAIN consistency,cross-separator C distances), không chọn theo Cv/S. Test60 giữ đủ48 vocal+12 no-vocal và không loại nguồn1592523 từ chẩn đoán TRAIN. [Prereg/deviation](PREREG_LOCALISATION.md), [TRAIN outlier](TRAIN_OUTLIER_1592523.md).
 
-V0 và v29 trả lời hai câu hỏi riêng. V0 KILL tuyến split-before-codec đã thử, không được mở lại từ gain mix. V29 dùng separator như công cụ đo và đang chạy theo residual ruling; chưa có full-cohort localisation verdict. Method B chỉ thiết kế sau verdict đó, trên TRAIN/fresh với gate khóa trước, không chọn từ partial test hoặc nhận separation nói chung vô ích. [V0](../v28/V_TRACK.md), [v29](LOCALISATION_REPORT.md), [authority v30](../v30/REQUEST_v30.md).
+V0 và v29 trả lời hai câu hỏi riêng. V0 KILL tuyến split-before-codec đã thử, không được mở lại từ gain mix. V29 dùng separator như công cụ đo và đang chạy theo residual ruling; chưa có full-cohort localisation verdict. Theo v32, Method B do C2 sở hữu và prereg các nhánh mù trước verdict; C1 chỉ chuyển verdict đầy đủ đã verified/committed. Pilot chỉ trên TRAIN/fresh theo gate khóa trước, không tune từ test60 hoặc nhận separation nói chung vô ích. [V0](../v28/V_TRACK.md), [v29](LOCALISATION_REPORT.md), [authority v30](../v30/REQUEST_v30.md).
 
 ## Kết quả âm giới hạn từng giả thuyết đã thử
 

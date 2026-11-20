@@ -6,6 +6,8 @@
 
 Tóm tắt và thảo luận bổ sung ngày 19/11 giờ Việt Nam chỉ diễn giải evidence hiện có. Số làm tròn trong tóm tắt được đối chiếu trực tiếp receipt; kết quả, R2/PDF và hình giữ nguyên. [Kiểm nội dung, liên kết và hashes](../../outputs/v29/provenance/paper_sections_reviewed.json).
 
+Cập nhật v32: [H2-Q](../v30/H2_REPORT.md) đã WIN_SHORT_GRID full16×6, với proof/result đã commitac10633a83; [bảng đầy đủ](../v30/results/H2_AGGREGATE.md). B do C2 là paper chính; A giữ audit âm theo [quyết định](../v32/DECISIONS.md). PDF16trang ở trên vẫn là snapshot lịch sử.
+
 ## Kết luận và authority
 
 | Câu hỏi | Kết quả và phạm vi | Report | Receipt/result authority |
@@ -19,7 +21,7 @@ Tóm tắt và thảo luận bổ sung ngày 19/11 giờ Việt Nam chỉ diễn
 | K6: oracle conditioning | KILL tuyến đã thử; không mở input/self-reference. | [K6](../v28/K6_PILOT_VERDICT.md) | [Decision](../../outputs/v25/jobs/v26-k6-aggregate-oracle-pilot-r1/collected/pilot-aggregate/pilot-decision.json) |
 | K4 và long proxy | Exploratory INCONCLUSIVE; proxy không là nhạc liên tục thật. | [K4](../v27/K4_POSITION_REPORT.md), [long proxy](../v28/K1PLUS_LONG_PROXY_REPORT.md) | Các report dẫn hash/result gốc riêng; không gộp vào scale |
 | V0: split-before-codec | KILL theo degraded pseudo-vocal point gate; CI PQ cắt 0, không suy harm được xác nhận. | [V0](../v28/V_TRACK.md) | [Decision](../../outputs/v25/jobs/v28-v0-aggregate-diagnostic-r1/collected/v0-aggregate/decision.json) |
-| v29: định vị lỗi | Native TRAIN FAIL giữ nguyên; ruling residual v29b đã mở test60. Ba inference verified; core20/30, supplement60/60, bundles4/6 tại snapshot2026-11-19T19:56:44.583842+00:00; chưa full verdict. | [Localisation](LOCALISATION_REPORT.md), [ruling](PREREG_LOCALISATION.md) | [Snapshot](../../outputs/v31/provenance/progress_20261119T195644Z.json); chỉ aggregate đủ90proof/sáu bundles mới quyết định |
+| v29: định vị lỗi | Native TRAIN FAIL giữ nguyên; ruling residual v29b đã mở test60. Ba inference verified; core30/30, supplement60/60, bundles4/6 tại snapshotv32; chưa full verdict. | [Localisation](LOCALISATION_REPORT.md), [ruling](PREREG_LOCALISATION.md) | [Snapshot](../../outputs/v31/provenance/progress_20261119T195644Z.json); chỉ aggregate đủ90proof/sáu bundles mới quyết định |
 | AudioSR: study cũ | NOT_CHEAP_AT_LOCKED_SETTINGS; reserved-memory gate fail, không OOM; study cũ không quality. | [Cost probe](AUDIOSR_COST_VERDICT.md) | Giữ park; H3 là nghiên cứu mới với gate phần cứng khóa trước quality |
 | H1: đối chứng PR5 | Full64: PR5−baseline WIN raw/aligned; PR5+K1+−PR5 structural NULL ở30s. Không hardware-matched baseline speedup. | [H1](../v30/H1_REPORT.md) | [Proof](../../outputs/v30/provenance/v30-h1-aggregate-r1_verified.json) |
 | H2: độ dài | Census geometry hoàn tất; Q đủ24/24 score proofs, aggregate còn chạy; chưa quality verdict. | [H2](../v30/H2_REPORT.md) | Geometry và chất lượng là hai câu hỏi riêng; không suy số calls thành speedup |

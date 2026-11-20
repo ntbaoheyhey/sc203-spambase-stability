@@ -2,6 +2,8 @@
 
 Ngày19/11/2026. Đây là phản biện do Codex tự viết để kiểm claim, không phải review nhận từ ISMIR hoặc dự đoán acceptance. Trạng thái hiện tại NOT_READY_FOR_TARGET_SUBMISSION; localisation test60 ưu tiên1. Không thay prereg hoặc verdict K để đáp ứng phản biện.
 
+Quyết định v32: B do C2 là paper chính; A là phần audit hoặc bài ngắn. Không tìm thêm model/gate sau H3 để cứu claim. H2 WIN_SHORT_GRID chỉ thu hẹp câu trả lời về length≤30s; không khắc phục novelty sau PR5, cơ chế unresolved hoặc chất lượng không replication. [Quyết định](../v32/DECISIONS.md).
+
 ## R1 — Đóng góp mới và miền áp dụng
 
 **Đánh giá giả lập sauH1: reject, confidence cao về khoảng trống generality.** Đối chứng upstream đã có: PR5 thắng baseline; strict stopping thêm vàoPR5 có structural NULL ở30s. Sáu nhánh trong một pipeline không tạo sáu replication độc lập. Proxy dài ghép variant không đại diện bài nhạc dài tự nhiên. Cụm “lớp lỗi phổ biến” hiện vượt evidence.
@@ -9,7 +11,7 @@ Ngày19/11/2026. Đây là phản biện do Codex tự viết để kiểm claim
 | Phản biện | Kế hoạch trả lời | Evidence cần trước claim |
 |---|---|---|
 | K1+ có thêm gì sau PR5? | H1 đã có upstream-fix WIN/incremental structural NULL; contrast nominal−PR5 giữ mô tả | Đủ64 plan proofs, score/FAD/runtime và exact PR5 commit |
-| Lỗi xảy ra bao nhiêu và ở độ dài nào? | H2 khóa length grid, phân bố metadata thật và mẫu số; tách geometry khỏi quality | Bảng miền có chunk dư và paired outcome theo length |
+| Lỗi xảy ra bao nhiêu và ở độ dài nào? | H2 đã full16×6:25/29.9s WIN,20.1s NULL; controls identity; census tách khỏi quality | Bảng miền có chunk dư và paired outcome theo length |
 | Chỉ là bug một repo? | H3 đã hoàn tất: cùng pattern input coverage ở hai implementation, cả hai quality NULL dù runtime giảm; Apollo là structural control | Không trả lời bằng claim replicated quality benefit; giữ paired negative outcomes và whole ViSQOL NI FAIL của Resemble |
 | Cơ chế bị nhập nhằng | H4 full16 đã có NO_RESOLVED_MECHANISM; P/C/I đều UNRESOLVED | Chưa phân rã nguyên nhân K1+; aligned carry PQ CI95 riêng lẻ không qua adjusted rule; không chọn arm hoặc đổi gate |
 

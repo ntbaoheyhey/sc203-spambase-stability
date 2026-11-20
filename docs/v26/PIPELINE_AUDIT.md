@@ -1,3 +1,9 @@
+## 2026-11-20T01:51:54.889108+00:00 — v32 phục hồi đủ score proofs và H2-Q
+
+Localisation core30/30, supplement60/60, bundles4/6 verified; hai core bundles đã đóng gói/push, final chỉ sau đủ sáu proofs. Chưa verdict test60 và không gửi số từng phần. H2-Q full16×6 WIN_SHORT_GRID:25s/29.9s WIN,20.1s NULL, controls10/20 identity. H1/H3/H4/H5/H7 giữ kết quả đã khóa. [Snapshot](../../outputs/v32/provenance/progress_20261120T015154Z.json), [H2](../v30/H2_REPORT.md), [phân công](../v32/REQUEST_v32_LANES.md).
+
+Đối soát exact ref01:40UTC xác nhận10COMPLETE; đã verify/push ac10633a83. Guard lease/live owner inventory đã push32b56ad54e; dispatcher25688/caffeinate25690 không reload. Core bundles fc0ec5b7f8/e6214b7162; submit guard đọc leasev1 và live sessions gồm QUEUED. Shared disk≈58GB, đã INFO C2/C3, không tạo file lớn. B do C2 là paper chính theo quyết định08:37VN; A audit âm/tích hợp hoặc bài ngắn. H6/F8 DRAFT, official test đóng.
+
 ## 2026-11-19T20:03:02.525382+00:00 — xác nhận H4 đã push; core p24 đã verified
 
 Localisation core21/30, supplement60/60 và bundles4/6 verified; core states={"COMPLETE": 21, "RUNNING": 9}. H3 full16 COMPLETE: AudioSR/Resemble đều NULL raw/aligned, Apollo structural NULL; formal MIXED không ngầm có quality WIN. H4 full16 COMPLETE: NO_RESOLVED_MECHANISM, P/C/I đều UNRESOLVED; mọi adjusted primary interval raw/aligned cắt0, không equivalence hoặc cell selection. H2-Q aggregate RUNNING; H1/H5/H7 hoàn tất. F8 trống, H6 DRAFT; Method B chỉ sau full test60 verdict. [Snapshot](../../outputs/v31/provenance/progress_20261119T200302Z.json), [exact refs](../../outputs/v31/provenance/wake_reconcile_20261119T200032Z.json), [H3](../v30/H3_REPORT.md), [H4](../v30/H4_REPORT.md).

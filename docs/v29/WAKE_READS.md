@@ -15,3 +15,5 @@ Không chạy lại K đã COMPLETE; ưu tiên localisation test60. Không dùng
 Tiếp tục v30: đọc docs/v29/WAKE_READS.md (gồm REQUEST_v29b và REQUEST_v30), docs/v26/STATE.md, rồi làm tiếp ngay, không hỏi lại.
 
 Account expansion 2026-11-19: đọc thêm `docs/KAGGLE_POOL.md` và pool receipt trước khi chọn account cho package mới; chỉ dùng account READY, không đổi job đã chạy.
+
+v32: đọc `docs/v32/DECISIONS.md` và inbox từ offset trong STATE; ACK/FINDING trước khi tiếp P1. Không dùng hold cũ đã bị REQUEST_v32 hủy.
