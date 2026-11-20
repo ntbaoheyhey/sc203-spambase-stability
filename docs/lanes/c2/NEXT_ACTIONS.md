@@ -8,3 +8,6 @@
 6. Infrastructure failure: retain evidence and try three distinct remedies before parking/INFO C1. No self-extension above P1 cap100 or two design rounds. Full checkpoint render and actual GPU resume remain untested; successful smoke CPU reload is narrower evidence.
 
 7. Paired E2 provenance đã kiểm độc lập tại C4 pin6f8fc0541f: source/artifact hashes, identical400step/1600sample metadata, probe coordinates và recipe chỉ khác no-X/architecture. Báo full-decoder78122626 versus adapter229856params; không gọi hiệu số là isolated X effect. Đợi C3 DEV_FIT waveform scoring trước kết luận.
+
+8. Sau verify render, chạy prepare_c3_request.py để tạo derivative fast có requested_harness_commit và source_render_request_sha256; giữ raw request nguyên bytes. Science bundle NCT16hash giữ nguyên; không sửa c3_request.py đã khóa để tránh phá exact E3 resume. C3-066 full reference84rows có timing main2609s/vocal281s; C2-076 yêu cầu main+vocal cùng stage4GPU-h, chưa authorization. Trước authorization, commit khoản C3 vào delegated_gpu_reservations trong v33_budget.json; failures/unknown giữ charge ở cả hai ledger, không cộng hai lần trong C2 ledger.
+9. Baseline fast intake đã kiểm C3 pin71551e21/C4 pin6f8fc0541f, cùng4 nguồn/28 cặp,336 score rows. Bản overall nguyên bytes và proof ở outputs/lanes/c2/baseline_reference_v33/. Không chọn alpha, không Pareto claim từ fast-only.

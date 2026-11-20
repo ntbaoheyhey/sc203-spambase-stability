@@ -355,6 +355,31 @@ class GuardTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'extended'):
             budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy)
 
+    def test_c3_scoring_and_c2_renders_share_the_ten_hour_cap(self):
+        folder,row,metadata=self.fixture(status='ERROR')
+        row.update(authority_path=budget.AUTHORITY,timeout_s=1800,gpu_count=2,
+                   budget_bucket='render_eval',start_utc='2026-11-20T00:00:00Z')
+        metadata['enable_gpu']=True
+        (folder/'manifest.json').write_text(json.dumps(row))
+        (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
+        reservations=[dict(reservation_id='full-'+stage,owner='C3',stage=stage,
+            campaign='C2-v33-E2-E3-render-eval',budget_bucket='render_eval',
+            allocated_gpu_count=2,server_timeout_seconds=7200,reserved_gpu_hours=4,
+            failure_refund_allowed=False,status='FAILED') for stage in ('E2','E3')]
+        policy=dict(authority=budget.AUTHORITY,limit_gpu_hours=100,maximum_design_rounds=2,
+            external_reserved_gpu_hours=30,c2_bucket_limits={'render_eval':10},
+            delegated_gpu_reservations=reservations)
+        candidate=dict(timeout_s=1800,budget_bucket='render_eval',design_round=1)
+        proof=budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy)
+        self.assertEqual(proof['bucket_total_gpu_hours'],10)
+        self.assertEqual(proof['delegated_reserved_gpu_hours'],8)
+        candidate['timeout_s']=3600
+        with self.assertRaisesRegex(ValueError,'budget exhausted'):
+            budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy)
+        reservations.append(dict(reservations[0]))
+        with self.assertRaisesRegex(ValueError,'duplicate'):
+            budget.delegated_reservations(policy)
+
 
 if __name__ == '__main__':
     unittest.main()

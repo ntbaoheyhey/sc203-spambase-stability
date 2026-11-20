@@ -18,6 +18,33 @@ def charged_hours(row):
     return seconds*count/3600
 
 
+def delegated_reservations(policy):
+    """Retain C3 scoring authorizations in the same C2 render/eval budget."""
+    rows = []
+    seen = set()
+    for record in policy.get('delegated_gpu_reservations', []):
+        identity = record['reservation_id']
+        hours = record['reserved_gpu_hours']
+        seconds = record['server_timeout_seconds']
+        if (not isinstance(identity, str) or not identity or identity in seen
+                or record['owner'] != 'C3' or record['stage'] not in ('E2', 'E3')
+                or record['campaign'] != 'C2-v33-E2-E3-render-eval'
+                or record['budget_bucket'] != 'render_eval'
+                or record['allocated_gpu_count'] != 2
+                or record['failure_refund_allowed'] is not False
+                or type(seconds) is not int or not 0 < seconds <= 7200
+                or type(hours) not in (int, float) or not math.isfinite(hours)
+                or not seconds*2/3600 <= hours <= 4):
+            raise ValueError('Invalid or duplicate delegated scoring reservation')
+        seen.add(identity)
+        rows.append(dict(id=identity, owner='C3', stage=record['stage'],
+                         bucket='render_eval', gpu_hours=hours))
+    if any(sum(row['gpu_hours'] for row in rows if row['stage'] == stage) > 4
+           for stage in ('E2', 'E3')):
+        raise ValueError('Delegated IAD stage reservation exceeds its four-hour cap')
+    return rows
+
+
 def admission(root, folder, manifest, policy):
     if (policy['authority'] != AUTHORITY or policy['limit_gpu_hours'] != 100
             or policy['maximum_design_rounds'] != 2):
@@ -30,7 +57,8 @@ def admission(root, folder, manifest, policy):
     bucket = manifest['budget_bucket']
     if bucket not in policy['c2_bucket_limits']:
         raise ValueError('Unknown prospective C2 budget bucket')
-    rows = []
+    delegated = delegated_reservations(policy)
+    rows = list(delegated)
     for path in sorted((root/'outputs/lanes/c2/jobs').glob('*/manifest.json')):
         if path.parent.resolve() == Path(folder).resolve():
             continue
@@ -49,6 +77,7 @@ def admission(root, folder, manifest, policy):
     if own + external + candidate > 100 or used_bucket + candidate > policy['c2_bucket_limits'][bucket]:
         raise ValueError('P1 GPU budget exhausted; notify C1, no self-extension')
     return dict(limit_gpu_hours=100, external_reserved_gpu_hours=external,
+                delegated_reserved_gpu_hours=sum(row['gpu_hours'] for row in delegated),
                 previous_c2_reserved_gpu_hours=own, candidate_gpu_hours=candidate,
                 total_reserved_gpu_hours=own+external+candidate, bucket=bucket,
                 bucket_total_gpu_hours=used_bucket+candidate, previous_runs=rows,

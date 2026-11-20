@@ -107,3 +107,9 @@ App/TOML reconfirm heartbeat ACTIVE15min đúng chat01a1f7df-2165-71f3-baa4-eaaf
 ## 2026-11-20T12:41:50.692521+00:00 — Khóa source evaluator ở đúng trường API
 
 C3 prepare_scores_v33.py chỉ enforce requested_harness_commit, không dùng trường scorer_commit của renderer C2. Đã bổ sung trường được enforce cho future requests và kiểm3 metadata tests với validator pinned C3;12 source files của scorer hiện khớp aa1b21ce31. E2 đã submit giữ nguyên raw scoring_request/hash; lúc collect tạo request dẫn xuất chỉ thêm trường pin và origin hash. Đây là sửa transport, không sửa audio/model/metric hoặc repeat save. Full budget authorization vẫn chưa cấp.
+
+## 2026-11-20T12:49:23.351681+00:00 — Giữ bundle E3 bất biến và ghép charge của C3
+
+Metadata c3_request.py nằm trong16 hash của proof NCT dùng cho E3 resume. Vì vậy đã giữ file nguyên bytes trở lại và chuyển việc bổ sung requested_harness_commit sang prepare_c3_request.py đứng ngoài bundle. Kiểm cả16hash khớp; không đổi/giả proof hoặc sửa code train/render. Request sau render vẫn khóa evaluator bằng field C3 thực thi.
+
+Budget C2 trước đây chỉ cộng job của C2 và30GPU-h C4, chưa cộng chấm IAD do C3 thực hiện. Đã thêm delegated_gpu_reservations trong policy, hiện rỗng; charge cụ thể sẽ commit trước authorization và không tự hoàn khi failed/unknown. Guard C2 nay cộng vào cùng render_eval10 và P1 total100, kiểm mỗi stage≤4; C3 vẫn có ledger single-save riêng. Đây là đối soát một khoản charge giữa hai lane, không tăng cap hoặc authorize job mới.
