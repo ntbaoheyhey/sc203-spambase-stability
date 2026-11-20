@@ -125,3 +125,6 @@ Prompt and current-chat15min heartbeat reverified; no duplicate automation. E0 c
 
 ## 2026-11-20T12:20:12.072148+00:00: continuation and accepted CPU staging
 Prompt reread byte-identical; current-chat heartbeat ACTIVE every15min reverified. Prior exec88434 resolved as accepted privatev1 CPU missing52, now RUNNING; no repeated save. OpenAIR lookup completed. All-alpha summary delivered at immutable71551e21e2. EXT-r2 reviewed to retain58 original records and report short sources prospectively. No current STOP; one collector retained.
+
+## 2026-11-20T12:32:41.663224+00:00: exact source preservation across staged-input resume
+CPU missing52 is verified52/52. A transport adapter will retain all148 original records and all original numerical source bytes; it pins the new adapter separately and validates the exact original receipt before copying. Missing inputs must exactly match the remaining membership and pass file/PCM hashes on Kaggle. Two adapter tests plus five existing resume tests PASS. C1 canonical stage lock c08a675078803af05fe5 requested before cross-account access. Full IAD now requires explicit bounded reservation; no full IAD save authorized. Kaggle browser remains signed out; no credentials exported.\n
