@@ -116,7 +116,7 @@ class GuardTests(unittest.TestCase):
         folder.mkdir(parents=True, exist_ok=True)
         row = dict(account='sirvesta128', kernel_ref='sirvesta128/sc203-c2-fixture',
                    status=status, lane='C2', purpose=purpose, data_scope='NONE', inputs=[])
-        metadata = dict(id=row['kernel_ref'], is_private=True, enable_gpu=False,
+        metadata = dict(id=row['kernel_ref'], title='sc203-c2-fixture', is_private=True, enable_gpu=False,
                         dataset_sources=[], kernel_sources=[], competition_sources=[])
         (folder/'manifest.json').write_text(json.dumps(row))
         (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
@@ -126,6 +126,25 @@ class GuardTests(unittest.TestCase):
         folder, row, _ = self.fixture(purpose='dev-inference')
         with self.assertRaises(AssertionError):
             authority.admission(self.root, folder, row)
+
+    def test_title_ref_mismatch_rejected_before_save(self):
+        folder, row, metadata = self.fixture()
+        metadata['title'] = 'SC203 C2 private CPU bootstrap'
+        (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
+        with self.assertRaises(AssertionError):
+            authority.admission(self.root, folder, row)
+
+    def test_unexpected_save_ref_preserves_intent_and_response(self):
+        folder, row, _ = self.fixture(status='SUBMITTING')
+        saved = SimpleNamespace(ref='sirvesta128/sc203-c2-unexpected',
+                                version_number=1, kernel_id=123)
+        with self.assertRaises(AssertionError):
+            job.save_response_receipt(folder/'manifest.json', row, saved, row['kernel_ref'])
+        after = io.read_json(folder/'manifest.json')
+        self.assertEqual(after['status'], 'SUBMITTING')
+        self.assertEqual(after['kernel_ref'], 'sirvesta128/sc203-c2-fixture')
+        self.assertEqual(after['save_response']['returned_ref'], saved.ref)
+        self.assertFalse(after['save_response']['automatic_retry'])
 
     def test_infrastructure_cannot_enable_gpu_or_mount_test_kernel(self):
         folder, row, metadata = self.fixture()

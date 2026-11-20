@@ -16,6 +16,7 @@ def admission(root, folder, manifest):
     assert manifest.get('data_scope') == 'NONE', 'Infrastructure cannot expose audio outcomes'
     metadata = read_json(folder/'kernel-metadata.json')
     assert metadata['id'] == manifest['kernel_ref'] and metadata['is_private'] is True
+    assert metadata['title'] == metadata['id'].split('/')[1], 'New-kernel title must equal exact slug; Kaggle derives initial ref from title'
     assert metadata['enable_gpu'] is False, 'Initial infrastructure packages are CPU only'
     assert not metadata.get('competition_sources'), 'No official competition test input'
     assert all('test' not in ref.lower() for ref in metadata['kernel_sources']), 'No test kernels in infrastructure'

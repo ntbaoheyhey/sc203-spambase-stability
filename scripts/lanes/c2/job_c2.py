@@ -22,6 +22,17 @@ def write(path, value):
     write_json(path,value)
 
 
+def save_response_receipt(path, manifest, saved, expected_ref):
+    """Preserve a returned ref before validating it; never repeat the save."""
+    returned = (saved.ref or expected_ref).removeprefix('/code/')
+    manifest['save_response'] = dict(observed_utc=now(), returned_ref=returned,
+        version=saved.version_number, kernel_id=saved.kernel_id,
+        automatic_retry=False)
+    write(path, manifest)
+    assert returned == expected_ref, 'Unexpected save ref; response preserved for read-only reconciliation'
+    return returned
+
+
 def validate_folder(root, supplied):
     root = root.resolve()
     assert root == Path(__file__).resolve().parents[3], 'Wrong C2 working directory'
@@ -222,8 +233,7 @@ def main():
                 acceptance='UNKNOWN',automatic_retry=False)
             write(path, manifest)
             raise RuntimeError('Save acceptance unknown; inspect manifest.submission_error') from None
-        returned_ref = (saved.ref or metadata['id']).removeprefix('/code/')
-        assert returned_ref == metadata['id'], 'Unexpected save ref; preserve uncertainty'
+        returned_ref = save_response_receipt(path, manifest, saved, metadata['id'])
         manifest['kernel_ref'] = returned_ref
         manifest['version'] = saved.version_number; manifest['kernel_id'] = saved.kernel_id
         if saved.error or saved.invalid_kernel_sources or saved.invalid_dataset_sources:
