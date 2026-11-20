@@ -249,7 +249,9 @@ def main():
         plot_paper_oracle(panels["DEV_FIT_E2_4"], args.paper_figure)
     # E2 and the full cohort are distinct. Never draw a point with PQ from a subset.
     full = panels["DEV_FIT32"]
-    if all(complete(full, a, 32) for a in BLEND):
+    if all(complete(full, a, 32) for a in BLEND) and any(
+        complete(full, a, 32) for a in PRACTICAL[1:] + ORACLE[1:]
+    ):
         n, cohort = 32, "DEV_FIT32"
     else:
         n, cohort = 4, "DEV_FIT_E2_4"
@@ -333,16 +335,16 @@ def main():
         "",
         "Các điểm ngoài miền blend không được ngoại suy. Bảng trình bày toàn bộ các mức w có thể ghép. Đường nội suy nối các cấu hình đã chấm; nó không tạo waveform ở alpha trung gian. M1 và DFT0 trên hình là các điểm đo trực tiếp.",
         "",
-        "## Fidelity trên cả DEV_FIT32",
+        "## Kết quả đủ 32 nguồn DEV_FIT",
         "",
-        "| Arm | n nguồn | Mel-SSIM [CI95] | Multi-Mel-SNR, dB [CI95] |",
-        "|---|---:|---:|---:|",
+        "| Arm | n nguồn | PQ [CI95] | Mel-SSIM [CI95] | Multi-Mel-SNR, dB [CI95] |",
+        "|---|---:|---:|---:|---:|",
     ]
     full = panels["DEV_FIT32"]
     for arm in arms:
         if int(full["mel_ssim"].get(arm + "_n") or 0) == 32:
             lines.append(
-                f"| {LABELS.get(arm,arm)} | 32 | {format_cell(full['mel_ssim'],arm,32)} | {format_cell(full['mmsnr'],arm,32)} |"
+                f"| {LABELS.get(arm,arm)} | 32 | {format_cell(full['pq'],arm,32)} | {format_cell(full['mel_ssim'],arm,32)} | {format_cell(full['mmsnr'],arm,32)} |"
             )
     lines += [
         "",
@@ -370,10 +372,12 @@ def main():
         if complete(rows, dft, n):
             q_dft = value(rows["pq"], dft)[0]
             if interpolate(rows, q_dft, curve) is None:
+                measured_q = [value(rows["pq"], arm)[0] for arm in curve]
+                closest_gap = min(abs(q - q_dft) for q in measured_q)
                 lines.extend(
                     (
                         "",
-                        f"{LABELS[dft]} có PQ {q_dft:.3f}, ngoài miền PQ của đường {method}. "
+                        f"{LABELS[dft]} có PQ {q_dft:.3f}, miền PQ đo được của {method} là [{min(measured_q):.3f}, {max(measured_q):.3f}]. Khoảng cách nhỏ nhất giữa hai trung bình PQ là {closest_gap:.3f}. "
                         "Có thể báo các điểm đo và contrast ghép từng w, nhưng chưa có phép so "
                         "hai hệ ở đúng cùng PQ trên lưới này.",
                     )

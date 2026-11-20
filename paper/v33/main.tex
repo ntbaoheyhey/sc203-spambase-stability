@@ -465,14 +465,11 @@ pointwise exploratory intervals; no operating point is selected.
 
 \input{e2_pilot_table}
 
-The pilot shows a Mel-SSIM signal, but improvements are not uniform
-across metrics. At $w=1$, the Multi-Mel-SNR interval against DFT0
-crosses zero. LSD is worse than DFT0 at $w=0.25$ and $0.5$.
-Against the clean oracle, raw KL at $w=1$ increases by 0.000358
-(95\% CI [0.000172, 0.000518]), an adverse direction.
-Complete LSD, KL, and type tables are retained in the evidence
-ledger. PQ/full endpoints are absent, so these data establish
-neither a Pareto improvement nor practical E3 performance.
+At $w=1$, IAD improved Mel-SSIM over DFT0 but the paired
+Multi-Mel-SNR interval crossed zero. LSD worsened at $w=0.25$
+and $0.5$. At $w=1$, raw KL increased by $0.000358$ versus the
+clean oracle (95\% CI $[0.000172,0.000518]$). The blend
+comparison in Figure~\ref{fig:frontier} uses a different reference.
 
 Raw waveform diagnostics cover the clean oracle and four IAD
 strengths on the same four sources; DFT0 is not included.
@@ -518,19 +515,19 @@ NI denotes a prespecified non-inferiority assessment.}
 \end{table}
 
 \subsection{Conditioning Controls}
-Prompt and vocal ablations remove one signal under matched
-training budgets and supervision. Any input or prompt mismatch
-control is declared before its gate. The $w=0$ bypass check uses
-matching numerical representations; an export control separately
-measures the PCM16/FLOAT distinction. These controls establish
-implementation behavior, not restoration quality. Errors,
-non-finite outputs, support changes, and failures remain in the
-record with their cause and compute cost.
+IAD-$S$ trains the same adapter on features re-encoded from
+$S$, testing information in $X$ beyond the restorer's output.
+IAD-shuffle keeps the target latent and trained weights fixed,
+assigning a different length-compatible donor per source with
+one seeded cycle across strengths. This inference-only control
+tests sensitivity to source correspondence. Prompt and vocal
+ablations each vary one condition during matched training.
+The $w=0$ and export checks isolate representation effects.
 
 \begin{figure}[ht]
 \centering
 \slot{3.1cm}{\textbf{F3: reserved diagnostic panels}\\[4pt]
-Group effects and uncertainty; all 19 type safeguards.\\[4pt]
+FOCUS safeguards and descriptive effects across 19 types.\\[4pt]
 Vocal/mixture results with separator limitations.\\[4pt]
 Continuous-track and chunk-boundary behavior.\\[4pt]
 \emph{Pilot tables precede these future panels.}}

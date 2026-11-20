@@ -13,7 +13,7 @@ C2 freeze checkpoint, commit và một w vận hành của IAD dùng latent dự
 - **Blend tại PQ khớp.** Ở PQ của điểm IAD đã freeze, so Mel-SSIM và Multi-Mel-SNR với đường blend. Nội suy giữa hai alpha kề trong thứ tự alpha, tính lại PQ và hai phép nội suy trong từng draw theo nguồn. Khi nhiều đoạn cắt mục tiêu, muốn phát biểu vượt đường biên thì đánh bại giá trị fidelity tốt nhất của các đoạn hợp lệ cho từng endpoint. Không ngoại suy. Đoạn phẳng đúng tại PQ mục tiêu thì dùng đầu mút mạnh hơn cho từng endpoint. Thiếu giao hoặc bootstrap mất support phải báo đầy đủ, chưa được tuyên bố superiority. C3 hiệu chuẩn functional và cách xử lý draw không xác định trên E0 trước LOCKED. [Kế hoạch thống kê](STATS_PLAN.md)
 - **DFT0.** Trên cùng nguồn, latent, support và ngân sách huấn luyện, yêu cầu IAD hơn DFT0 trên cả hai endpoint fidelity và giữ PQ trong biên NI đã khóa. DFT0 là điểm vận hành đo thực. Tách nhãn E2 oracle khỏi E3 thực dụng. Báo riêng khác biệt số tham số học.
 - **So với S.** Bỏ hai ngưỡng +0,03 Mel-SSIM và +0,5 dB so với S khỏi GO. Blend alpha 0,2 đã vượt cả hai ngưỡng trên E0 thăm dò bốn nguồn. Vẫn báo các hiệu IAD − S để giải thích độ lớn thực tế. [Số và CI95 của E0](E0_REVIEW.md)
-- **Quy lợi ích cho thông tin trong X.** GO là quyết định thực dụng. Chỉ viết rằng thông tin riêng trong X mang lại lợi ích khi IAD hơn đối chứng IAD-S cùng kiến trúc và recipe trên hai endpoint ở PQ khớp. C2/C4 freeze w hoặc lưới và support trên DEV_FIT; C3 ước lượng với cùng các source draw. Nếu thiếu support hoặc contrast, bài chỉ được nói về lợi ích của cấu hình IAD. IAD-shuffle kiểm tra thông tin gắn đúng với từng nguồn, bổ sung bằng chứng cho diễn giải này. DFT0 có số tham số khác nên không thay IAD-S cho claim cơ chế.
+- **Quy lợi ích cho thông tin trong X.** GO là quyết định thực dụng. Chỉ viết rằng thông tin riêng trong X mang lại lợi ích khi IAD hơn đối chứng IAD-S cùng kiến trúc và recipe trên hai endpoint ở PQ khớp. S được tạo từ X, nên contrast IAD-S kiểm phần dữ liệu waveform có thêm ngoài thông tin đã truyền qua S. C2/C4 freeze w hoặc lưới và support trên DEV_FIT; C3 ước lượng với cùng các source draw. Nếu thiếu support hoặc contrast, bài chỉ được nói về lợi ích của cấu hình IAD. IAD-shuffle kiểm tra thông tin gắn đúng với từng nguồn, bổ sung bằng chứng cho diễn giải này. DFT0 có số tham số khác nên không thay IAD-S cho claim cơ chế.
 
 ### Câu chữ về giọng hát và tầng VAE
 
@@ -23,9 +23,26 @@ R của C3 so với S đo mức giảm sai khác giọng của toàn pipeline tr
 
 Trước lần mở đầu, C3 lập panel event từ các source ID đủ điều kiện theo FOCUS_SHA. Dùng nhãn vocal và vector bốn cờ thuộc loại để cân bằng nguồn giữa các event; một nguồn xuất hiện trong một panel. Ghi seed/hash thứ tự trước outcome. Trên 256 nguồn có thể chia tối đa hai panel 128 nguồn bằng nhau nếu dùng hết cho G1. Ngay cả khi chia cân bằng, dark chỉ có 40 nguồn trên hai panel, volume có 54. Power cho một metric toàn hợp chưa bảo đảm NI bên trong từng loại hoặc chừa đủ panel cho G2. Chỉ xác lập số event, n và nhu cầu nguồn dự phòng sau khi tính đồng thời các điều kiện bằng E0, trước lần mở đầu.
 
-C3 resample nguồn ghép cặp, cùng draw cho mọi arm và điểm lưới, 10.000 draw, seed 20261120. Báo CI95 mô tả và cận dùng để quyết định riêng. Bốn contrast superiority là hai fidelity × hai comparator. Dùng Holm ở mức alpha cho event theo STATS_PLAN, tối đa 0,0125/event trong ngân sách bốn lần mở của dự án. Cận NI phải cùng hướng “giá trị dương có lợi”, hoặc ghi tường minh cận trên khi metric thấp tốt hơn. Với bốn loại FOCUS, giữ metric đúng loại của SonicMaster (dark, xband, comp, volume), ViSQOL, raw KL, FAD-CLAP toàn functional và PQ. Báo LSD cùng endpoint vocal. Các biên ứng viên v33 chỉ để hiệu chuẩn. Không lấy CI thăm dò từ bốn nguồn làm biên có ý nghĩa cảm nhận.
+Đối với bài toán lập kế hoạch, C1 chọn phương án làm việc có hiệu thật +0,03 Mel-SSIM và +0,5 dB Multi-Mel-SNR so với cả blend ở PQ khớp lẫn DFT0, chênh PQ với DFT0 bằng 0, các sai số thuộc tính và quality guard bằng nhau giữa hai hệ. Đây là vector hiệu để ước tính power, không là bốn ngưỡng mean để xử GO. C3 báo thêm kịch bản giảm một nửa hai hiệu fidelity và kịch bản PQ −0,025. Dùng cùng source draw và covariance giữa arms, tái tính FAD và phép ghép trong draw; phần nào chỉ dùng proxy phải ghi tên proxy. C1 sẽ chọn trước n nhỏ nhất khả thi đạt mục tiêu 80% cho cả luật ở kịch bản làm việc, báo sai số Monte Carlo và độ nhạy. Nếu không có n khả thi, xử lý thiết kế khi cổng còn đóng; không tăng n theo outcome.
 
-E0 cần cung cấp độ phân tán và covariance ghép theo nguồn trên DEV_FIT32, support chất lượng, độ ổn định metric, xử lý thiếu và joint-GO power. C1 sẽ ghi vào bản LOCKED cỡ mẫu chính, membership/panel mới cho vòng hai, biên NI theo đơn vị của từng metric, support/interpolation và họ phép kiểm. Nếu n cần lớn hơn 256, chỉ xét nguồn dự phòng mù theo quy tắc đã chốt trước cổng. Không mở outcome để chọn n hoặc biên. Tách quyết định dừng vì độ chính xác không đủ khỏi kết luận khoa học về phương pháp.
+C3 resample nguồn ghép cặp, cùng draw cho mọi arm và điểm lưới, 10.000 draw, seed 20261120. Báo CI95 mô tả và cận dùng để quyết định riêng. Bốn contrast superiority là hai fidelity × hai comparator. Dùng Holm ở mức alpha cho event theo STATS_PLAN, tối đa 0,0125/event trong ngân sách bốn lần mở của dự án. Cận NI phải cùng hướng “giá trị dương có lợi”, hoặc ghi tường minh cận trên khi metric thấp tốt hơn. Với bốn loại FOCUS, giữ metric đúng loại của SonicMaster (dark, xband, comp, volume), ViSQOL, raw KL, FAD-CLAP toàn functional và PQ. Báo LSD cùng endpoint vocal. Các biên vận hành của v34 được ghi ở hai bảng dưới. Không lấy CI thăm dò từ bốn nguồn làm biên có ý nghĩa cảm nhận.
+
+E0 cần cung cấp độ phân tán và covariance ghép theo nguồn trên DEV_FIT32, support chất lượng, độ ổn định metric, xử lý thiếu và joint-GO power. Các biên NI đã có số. Bản LOCKED còn cần n, danh sách nguồn hoặc quy tắc chia panel cho từng event và hiệu chuẩn suy luận của phép ghép PQ trên DEV_FIT thực dụng. Nếu n cần lớn hơn 256, chỉ xét nguồn dự phòng mù theo quy tắc đã chốt trước cổng. Không mở outcome để chọn n hoặc biên. Tách quyết định dừng vì độ chính xác không đủ khỏi kết luận khoa học về phương pháp.
+
+### Biên chất lượng trước khi mở gate
+
+C1 giữ ba mốc vận hành đã đề xuất ở v33 cho PQ, ViSQOL và FAD, đồng thời hiệu chỉnh raw KL theo đơn vị thực đo ở E0. Chúng dùng cho quyết định phát triển hệ thống, chưa phải ngưỡng khác biệt cảm nhận của người nghe.
+
+| Đại lượng ghép trên hợp FOCUS/vocal | Biên và chiều của cận một phía |
+|---|---|
+| Audiobox PQ, IAD − DFT0 | Cận dưới > −0,05 điểm PQ. |
+| ViSQOL, IAD − S | Cận dưới > −0,02 điểm MOS-LQO theo cùng recipe. |
+| FAD-CLAP, IAD − S | Cận trên < +0,02 đơn vị FAD, thiết kế paired_variants, tính lại toàn functional trong từng source draw. |
+| Raw KL, IAD − S | Cận trên < +0.0002743315 theo thang **raw**. Nếu bảng biểu diễn KL × 1.000, phải nhân cả hiệu lẫn biên với 1.000. |
+
+Ở 28 nguồn hợp FOCUS, KL của X có cận thấp CI95 là 0.00352236 và KL của S có cận cao 0.00077904. C1 lấy 10% khoảng dương giữa hai mốc này làm biên vận hành cho KL. Đây là thước chia theo mức hiệu chỉnh baseline; CI của hiệu tại gate vẫn lấy từ source draw ghép. Mốc cũ +0,05 raw lớn hơn cả sai số KL trung bình của X. Với FAD, độ lặp anchor nhỏ hơn nhiều so với 0,02, trong khi các contrast hệ thống ở n=4 còn dao động lớn. Cần power của full functional, kể cả độ nhạy của estimator, trước khi quyết n. [E0 theo đúng mask](../../outputs/lanes/c3/devfit32_v34/focus_scores.csv) · [FAD theo nguồn](../../outputs/lanes/c3/devfit32_v34/fad_e2_reference.csv)
+
+Với FAD trên hợp FOCUS/vocal, số biến thể đủ điều kiện mᵢ thay đổi theo nguồn: nguồn có giọng góp bảy biến thể, nguồn khác có thể chỉ góp một. Mỗi lần rút nguồn i trong một draw n nguồn nhận tổng trọng số 1/n, chia đều thành 1/(n·mᵢ) cho từng embedding của lần rút đó; C lặp đúng cùng hàng và trọng số với candidate. Tính mean và covariance theo các trọng số này cho toàn functional. Nếu recipe dùng covariance mẫu, hệ số chuẩn hóa là 1 − Σw² trên các lần xuất hiện của từng hàng trong draw, kể cả lần rút lặp nguồn. Khi mọi mᵢ bằng nhau công thức trở về covariance mẫu của paired_variants. Tính FAD riêng cho cả bảy hàng của mọi nguồn là một estimand phụ khác.
 
 ### Biên theo loại được định nghĩa trước kết quả G1
 
@@ -49,7 +66,7 @@ Với hiệu IAD − S thật bằng 0, xấp xỉ chuẩn cho riêng một phé
 | Kết cục | Điều kiện áp dụng sau khi luật đã khóa | Hành động |
 |---|---|---|
 | GO | Cả bốn superiority đồng thời đạt sau Holm, match PQ xác định và các điều kiện NI chất lượng/loại FOCUS đều đạt. | Sang P2, đánh giá ablation và tương tác đã định trước. Chỉ dùng câu chữ quy X khi qua IAD-S. |
-| ITERATE, tối đa một lần | Vòng đầu chưa đạt GO, dấu hiệu fidelity thuận lợi so với comparator chính, không có harm đã xác nhận và đạt tiêu chí khả thi/độ bất định mà E0 sẽ cố định bằng số. | C2/C4 sửa trên DEV_FIT, freeze lại. C3 dùng panel độc lập đã pin trước. Không chọn w hoặc alpha từ DEV_GATE. |
+| ITERATE, tối đa một lần | Vòng đầu chưa GO, tất cả điểm ước lượng quality/thuộc tính còn trong biên NI và không có harm đã xác nhận. Nếu blend có giao: cả hai mean fidelity so với blend dương, ít nhất một đạt +0,015 Mel-SSIM hoặc +0,25 dB và ít nhất một mean so với DFT0 dương. Nếu không xác định được hiệu tại PQ khớp: cả hai mean so với DFT0 dương, ít nhất một đạt cùng mức nửa hiệu thiết kế. Trường hợp CI NI còn rộng được ghi là chưa đủ chính xác. | C2/C4 sửa trên DEV_FIT, freeze lại. C3 dùng panel độc lập đã pin trước. Không chọn w hoặc alpha từ DEV_GATE. |
 | KILL → D2 | Đủ điều kiện áp luật mà không thuộc GO/ITERATE, có harm vượt biên theo luật, hoặc vòng sửa vẫn chưa GO. | C1 soạn D2_PLAN với ít nhất hai mô hình khác. Sự cố hạ tầng trước outcome được khắc phục riêng, số đã lộ vẫn tính là một lần mở. |
 
 ### E0 đã giao lần đầu
@@ -60,10 +77,24 @@ C3 đã giao fidelity baseline đủ 32 nguồn. Với blend α=0,2 trừ S, ch�
 
 Theo C3-v34-006, trên 28 nguồn đủ điều kiện của DEV_FIT32, SD cho hiệu blend 0,2 trừ S là 0,01495 Mel-SSIM và 0,47861 dB Multi-Mel-SNR. Với PQ có bốn nguồn, SD bằng 0,15102. Trong phép t ghép một phía của riêng PQ, biên ứng viên −0,05, alpha 0,0125 và power 80% cho n=90 nếu hiệu thật bằng 0, **n=350 nếu hiệu thật −0,025**, n=42 nếu hiệu thật +0,025. Phương sai là proxy của baseline. Mức 350 lớn hơn cả 256 nguồn DEV_GATE đủ điều kiện. 56/56 lặp PQ cùng waveform khớp chỉ kiểm độ lặp scorer.
 
-Trên mask khóa, với ba w có giao ở các trung bình, thử cố định đoạn blend lân cận đã làm 5.919–7.677 trên 10.000 draw mất support. Không loại các draw này để báo CI. C3 tiếp tục xét lại tất cả đoạn theo thứ tự alpha trong từng draw và hiệu chuẩn sai số ở quần thể đúng. C1 giữ n, biên NI cuối cùng và joint power còn mở; con số 90 chỉ là scenario. [Bảng lập kế hoạch](../../outputs/lanes/c3/devfit32_v34/focus_planning.csv) · [Hỗ trợ PQ trên FOCUS](../../outputs/lanes/c3/devfit32_v34/matched_pq.csv)
+Trên mask khóa, với ba w có giao ở các trung bình, thử cố định đoạn blend lân cận đã làm 5.919–7.677 trên 10.000 draw mất support. Không loại các draw này để báo CI. C3 tiếp tục xét lại tất cả đoạn theo thứ tự alpha trong từng draw và hiệu chuẩn sai số ở quần thể đúng. C1 giữ n và joint power thực dụng còn mở. Con số 90 là kịch bản của riêng PQ với phương sai baseline. [Bảng lập kế hoạch](../../outputs/lanes/c3/devfit32_v34/focus_planning.csv) · [Hỗ trợ PQ trên FOCUS](../../outputs/lanes/c3/devfit32_v34/matched_pq.csv)
 
 K4 trên toàn bộ bốn nguồn E2 (28 cặp) đã dựng lại tất cả các đoạn blend ở từng draw. Ở w=0,50/0,75/1,00 có lần lượt 1.239/34/0 draw mất giao. Chỉ w=1 có CI đầy đủ cho cả hai hiệu. Kết quả này thuộc oracle và quần thể bốn nguồn; E0 trên mask FOCUS ở mục trên dùng quần thể hàng khác. [K4 của C3](../../outputs/lanes/c3/devfit32_v34/e2_matched_pq_k4.csv)
 
 FAD-CLAP đã có phép tính tham chiếu `paired_variants` trên bốn nguồn. Cv_FLOAT trừ S bằng +0,3114 [CI95 +0,0738, +0,5776], X trừ S bằng +0,0356 [−0,1311, +0,2352]. Đây là biến thiên giữa các hệ ở cohort nhỏ. Không dùng các giá trị đó như sai số số học hoặc coi chúng là biên NI của IAD. [Kết quả FAD toàn functional](../../outputs/lanes/c3/devfit32_v34/fad_e2_reference.csv)
 
-FOCUS_SHA=`0096927e2665a03bf21786d93b3a0c1c21c72ce6`. SPLIT_SHA=`6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571`. Bốn biên NI theo loại đã có số. E0/PQ đủ nguồn, n theo joint-GO, các biên chất lượng cuối cùng và phương pháp suy luận cho matched-PQ còn mở. Các freeze hệ thống thuộc bước mở event. [Nhật ký cổng](GATE_LOG.md)
+### Power mô phỏng trên pilot oracle
+
+C3-v34-017 đã dựng lại đường blend và áp Holm trong 10.000 thí nghiệm mô phỏng từ bốn nguồn E2 theo mask FOCUS. Trong kịch bản làm việc +0,03 Mel-SSIM, +0,5 dB cho cả hai comparator và chênh PQ thật bằng 0, kết quả ở n=256 như sau. Số nguồn dùng để ước lượng phân phối vẫn là bốn.
+
+| w thăm dò | Qua cả bốn kiểm fidelity và có giao | Qua thêm PQ NI so với DFT0 | Khoảng 95% Monte Carlo xấp xỉ cho cột trước |
+|---:|---:|---:|---:|
+| 0,50 | 100,00% | 29,35% | [28,46%, 30,24%] |
+| 0,75 | 100,00% | 22,32% | [21,50%, 23,14%] |
+| 1,00 | 99,05% | 17,89% | [17,14%, 18,64%] |
+
+Ở w=1, tăng từ n=90 lên 128 rồi 256 cho xác suất qua bốn fidelity cùng PQ lần lượt là 0,62%, 5,40% và 17,89%. Chưa đưa ViSQOL, KL, FAD hoặc bốn guard thuộc tính vào luật mô phỏng. Thêm điều kiện AND chỉ có thể giảm xác suất qua trong cùng kịch bản. Khoảng Monte Carlo dùng xác suất ± 1,96 lần sai số chuẩn do C3 báo. Nó không bao gồm độ bất định do chỉ có bốn nguồn pilot. Không chọn w từ mô phỏng này. C1 giữ nguyên bốn biên loại, chờ phương sai của E3/DFT0 thực dụng trên DEV_FIT32 để quyết n và khả năng chia panel. [Kết quả C3](../../outputs/lanes/c3/devfit32_v34/matched_power.csv)
+
+Ở nhánh KILL vì thiếu bằng chứng, báo nguyên CI và lý do dừng phát triển D1; chỉ gọi là harm khi cả cận phù hợp vượt biên theo hướng bất lợi. Kết cục thiếu support không tự sinh thêm lần thử hoặc điều chỉnh sau khi nhìn số.
+
+FOCUS_SHA=`0096927e2665a03bf21786d93b3a0c1c21c72ce6`. SPLIT_SHA=`6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571`. Bốn biên NI theo loại đã có số. Các biên chất lượng đã có số. E0/PQ đủ nguồn, n theo joint-GO và hiệu chuẩn suy luận cho matched-PQ còn mở. Các freeze hệ thống thuộc bước mở event. [Nhật ký cổng](GATE_LOG.md)

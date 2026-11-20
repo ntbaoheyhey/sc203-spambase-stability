@@ -1,16 +1,13 @@
-C1-v34 đã khóa FOCUS và đưa kết quả oracle đầu tiên lên P1.
-UTC 2026-11-20T17:38:20+00:00
-REQUEST và WAKE_READS nằm trong docs/v34. Mốc tích hợp gần nhất là ae1eaec618 (C3 E0/K4/biên loại).
-STOP vắng. API 417 ref trên ba account lease v4: 372 COMPLETE, 44 ERROR, một cancel đã xác nhận.
-Không có C1 RUNNING/QUEUED/SUBMITTED. 288 COMPLETE trong manifest v25 đã có output, 84 ref thuộc chiến dịch lịch sử.
-Observer 94124 dưới caffeinate 94125; lịch cùng ID ACTIVE mỗi 15 phút, đúng chat v34.
-Phụ lục và hàng đợi A có hiệu lực, các phân bổ GPU khám phá v33 đã hết hiệu lực.
-FOCUS LOCKED 0096927e26: dark, xband, comp, volume + vocal; C2/C3/C4 đã nhận C1-084.
-P1: DEV_FIT32 fidelity n=32, PQ n=4. Ba w oracle trong support có mean trên blend ở cả hai fidelity.
-G1 DRAFT_E0_REQUIRED, gate count 0. E0 đúng mask n=28 fidelity, n=4 PQ; n=90/350 chỉ là hai kịch bản. Bốn biên loại đã có số. Cần PQ đủ nguồn và joint power.
-C3-v34-010 tính lại K4 E2 từ output gốc. w=1: +0,0622 Mel-SSIM và +4,834 dB, CI95 đều dương, n=4.
-Đã tích hợp cả C2-101 (14df17be8e) và C3-v34-013 (ae1eaec618). Lease v4 giữ nguyên.
-Báo cáo cho thầy, Analysis và Related Work đã cập nhật; paper biên dịch 6+1 trang.
-AT1 và AT4 đã được sửa một lần. AT1/AT4/AT6 có phần đã kiểm trong docs/lanes/c1/ag_import.
-NEXT E0, E3 và đường PQ; xem docs/v33/NEXT_ACTIONS.md.
-END_REASON=ACTIVE_WORK
+C1-v34 đã khóa FOCUS, dựng P1 và tích hợp các bằng chứng E0 mới nhất.
+UTC 2026-11-20T18:36:14+00:00
+Đọc docs/v34/WAKE_READS.md. Pin C3 mới nhất đã nhận là 1d6aed3fcd; chỉ C1 merge research-v5-panel.
+Lease v4. API C1 417 ref, 0 active; một observer dưới caffeinate, cùng một automation 15 phút đúng chat.
+Phụ lục v34 có hiệu lực, hàng đợi A đã xử lý AT1/AT4/AT6. C2/C3 đã nhận quyền đọc nội bộ cần thiết.
+FOCUS LOCKED 0096927e26: dark, xband, comp, volume + vocal. Hợp 28/32 FIT, 256/300 GATE và 522/600 CONFIRM.
+C3 baseline fidelity n=32, PQ n=4. K4 E2 w=1 so blend khớp PQ +0,0622 Mel-SSIM, +4,834 dB, cả hai CI95 dương.
+C3-v34-017: mô phỏng oracle n4, ở n=256 xác suất bốn fidelity + PQ chỉ 17,89–29,35%; còn thiếu các guard khác.
+G1 DRAFT, gate count 0. Bốn biên loại và các biên quality đã ghi. Cần E3/DFT0/PQ cùng DEV_FIT32 để chốt n và kiểm định.
+Vocal r1 chỉ một nguồn đủ bảy hàng. DEV_GATE đã stage 2.100 cặp/300 nguồn; C3 báo 0 lần gọi metric.
+P1, báo cáo hai phần và paper 6+1 trang đã cập nhật. C3-v34-019 có E0 power, post-lock IAD theo loại và vocal r1.
+Việc C1 còn phụ thuộc output của C2/C3/C4, xem docs/v34/BLOCKED.md và NEXT_ACTIONS. Mỗi khi có nguồn mới, làm tiếp.
+END_REASON=ALL_WORK_BLOCKED_SEE_BLOCKED_MD

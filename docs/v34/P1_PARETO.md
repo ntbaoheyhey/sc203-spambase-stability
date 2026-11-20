@@ -43,22 +43,22 @@ Kết luận trên dùng nội suy các trung bình thăm dò. CSV của C3 cung
 
 Các điểm ngoài miền blend không được ngoại suy. Bảng trình bày toàn bộ các mức w có thể ghép. Đường nội suy nối các cấu hình đã chấm; nó không tạo waveform ở alpha trung gian. M1 và DFT0 trên hình là các điểm đo trực tiếp.
 
-## Fidelity trên cả DEV_FIT32
+## Kết quả đủ 32 nguồn DEV_FIT
 
-| Arm | n nguồn | Mel-SSIM [CI95] | Multi-Mel-SNR, dB [CI95] |
-|---|---:|---:|---:|
-| S | 32 | 0.630 [0.608, 0.653] | 5.370 [4.739, 5.980] |
-| Blend α=0.1 | 32 | 0.642 [0.619, 0.665] | 5.727 [5.077, 6.373] |
-| Blend α=0.2 | 32 | 0.659 [0.636, 0.681] | 5.881 [5.247, 6.529] |
-| Blend α=0.3 | 32 | 0.676 [0.654, 0.697] | 5.953 [5.331, 6.590] |
-| Blend α=0.4 | 32 | 0.693 [0.672, 0.713] | 5.980 [5.359, 6.616] |
-| Blend α=0.5 | 32 | 0.710 [0.690, 0.729] | 5.975 [5.342, 6.617] |
-| Blend α=0.6 | 32 | 0.726 [0.706, 0.744] | 5.943 [5.294, 6.611] |
-| Blend α=0.7 | 32 | 0.739 [0.720, 0.757] | 5.886 [5.205, 6.584] |
-| Blend α=0.8 | 32 | 0.750 [0.731, 0.767] | 5.790 [5.062, 6.549] |
-| Blend α=0.9 | 32 | 0.757 [0.739, 0.774] | 5.642 [4.818, 6.536] |
-| X | 32 | 0.784 [0.765, 0.802] | 9.271 [7.722, 10.863] |
-| M1 | 32 | 0.749 [0.725, 0.773] | 9.420 [7.926, 10.960] |
+| Arm | n nguồn | PQ [CI95] | Mel-SSIM [CI95] | Multi-Mel-SNR, dB [CI95] |
+|---|---:|---:|---:|---:|
+| S | 32 | — | 0.630 [0.608, 0.653] | 5.370 [4.739, 5.980] |
+| Blend α=0.1 | 32 | — | 0.642 [0.619, 0.665] | 5.727 [5.077, 6.373] |
+| Blend α=0.2 | 32 | — | 0.659 [0.636, 0.681] | 5.881 [5.247, 6.529] |
+| Blend α=0.3 | 32 | — | 0.676 [0.654, 0.697] | 5.953 [5.331, 6.590] |
+| Blend α=0.4 | 32 | — | 0.693 [0.672, 0.713] | 5.980 [5.359, 6.616] |
+| Blend α=0.5 | 32 | — | 0.710 [0.690, 0.729] | 5.975 [5.342, 6.617] |
+| Blend α=0.6 | 32 | — | 0.726 [0.706, 0.744] | 5.943 [5.294, 6.611] |
+| Blend α=0.7 | 32 | — | 0.739 [0.720, 0.757] | 5.886 [5.205, 6.584] |
+| Blend α=0.8 | 32 | — | 0.750 [0.731, 0.767] | 5.790 [5.062, 6.549] |
+| Blend α=0.9 | 32 | — | 0.757 [0.739, 0.774] | 5.642 [4.818, 6.536] |
+| X | 32 | — | 0.784 [0.765, 0.802] | 9.271 [7.722, 10.863] |
+| M1 | 32 | — | 0.749 [0.725, 0.773] | 9.420 [7.926, 10.960] |
 
 Mỗi nguồn có cùng trọng số. Chỉ ghép tọa độ khi arm và nguồn trùng nhau. Ở lần giao đầu, hàng fidelity đủ 32 nguồn và hàng PQ của blend đủ bốn nguồn.
 
@@ -68,7 +68,7 @@ Nguồn là CSV tổng hợp C3. Hình dùng nguyên mean và CI95 đã giao, kh
 
 Tại PQ trung bình của M1 (7.170, n=4), nội suy các trung bình trên đường IAD oracle cho hiệu so với M1 là -0.0031 Mel-SSIM và +3.294 dB Multi-Mel-SNR. CI cho hai hiệu này chưa có.
 
-DFT0 oracle có PQ 7.492, ngoài miền PQ của đường IAD oracle. Có thể báo các điểm đo và contrast ghép từng w, nhưng chưa có phép so hai hệ ở đúng cùng PQ trên lưới này.
+DFT0 oracle có PQ 7.492, miền PQ đo được của IAD oracle là [7.146, 7.378]. Khoảng cách nhỏ nhất giữa hai trung bình PQ là 0.114. Có thể báo các điểm đo và contrast ghép từng w, nhưng chưa có phép so hai hệ ở đúng cùng PQ trên lưới này.
 
 ## Kiểm lại từ output gốc của E2
 

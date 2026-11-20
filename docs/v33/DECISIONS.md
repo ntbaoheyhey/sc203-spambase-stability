@@ -81,3 +81,5 @@ G1 dùng bốn contrast fidelity với blend ở PQ khớp và DFT0. Các ngư�
 C1-087 gỡ chặn H-C2 theo C3-v34-007. C3 dùng account owner trong lease để cấp riêng viewer nội bộ cho C2 trên hai gói weight/wheels v25 được nêu trong yêu cầu. Lease v4 không đổi.
 
 Sau C3-v34-010, báo cáo và paper dùng đủ lưới E2 n=4. Tại w=1 có CI95 của hai hiệu so với blend, còn w=0,50/0,75 có 1.239/34 lượt không giao. G1 vẫn cần E0/PQ trên quần thể chính và arm thực dụng. C1 đề xuất bảo toàn 90% phần sửa lỗi theo loại có bằng chứng, đã giao công thức cho C3 ở C1-088 trước DEV_GATE.
+
+C3-v34-017: trên proxy oracle n=4, joint power một phần (bốn fidelity + PQ) chỉ 17,89–29,35% với n=256 trong kịch bản thiết kế. Không lấy n=90, không chọn w từ bảng power và chưa mở G1. C1 dùng cỡ mẫu/NI của E3 từ DEV_FIT32 khi có số.
