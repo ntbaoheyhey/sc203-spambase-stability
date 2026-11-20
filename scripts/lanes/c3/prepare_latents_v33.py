@@ -1,0 +1,46 @@
+"""Prepare C2's eight-source input release and the first SM5 latent shard."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from package_v33 import package
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('mode',choices=['stage8','latent8'])
+    parser.add_argument('--account',default='vanthinhh')
+    args=parser.parse_args()
+    root=Path('outputs/lanes/c3/splits_v33')
+    manifest=root/'POOL_TRAIN_5000.jsonl'
+    items=[json.loads(line) for line in manifest.read_text().splitlines()[:8]]
+    assert len({r['source_id'] for r in items})==8
+    index={r['row_id']:r for r in map(json.loads,Path('outputs/lanes/c3/provenance/splits_v33_transport_index.jsonl').read_text().splitlines())}
+    items=[dict(row,global_index=index[row['row_id']]['global_index']) for row in items]
+    lock=root/'lock.json'
+    spec=dict(dataset='amaai-lab/SonicMasterDataset',dataset_revision=json.loads(lock.read_text())['dataset_revision'],
+              split_lock_sha256=hashlib.sha256(lock.read_bytes()).hexdigest(),items=items)
+    worker=Path('src/lanes/c3/latent/worker.py')
+    files={str(worker):worker.read_text()}
+    inputs=[str(manifest),str(lock),'outputs/lanes/c3/provenance/splits_v33_transport_index.jsonl',
+            'scripts/lanes/c3/prepare_latents_v33.py','scripts/lanes/c3/package_v33.py']
+    if args.mode=='stage8':
+        package('c3-v33-stage8-r1',args.account,files,spec,inputs,
+                entrypoint='src.lanes.c3.latent.worker',function='stage_only',
+                result_root='c3-v33-waveforms',internet=True)
+        return
+    contract=Path('docs/lanes/c3/LATENT_CONTRACT_v33.md')
+    files={str(p):p.read_text() for p in Path('src/lanes/c3/latent').rglob('*') if p.is_file()}
+    bootstrap=json.loads(Path('src/lanes/c3/latent/c1_metric_pins.json').read_text())['offline_bootstrap']
+    bootstrap=dict(bootstrap,account=args.account)
+    spec.update(engine='SM5_PR5_FP32',offline_bootstrap=bootstrap,
+                runtime_sha256='3e1c83a243629376639aa814aca6f0e896cd0855a9c02ec48cf60520b3bb4edb',
+                contract_sha256=hashlib.sha256(contract.read_bytes()).hexdigest(),verify_author_first=True)
+    inputs.append(str(contract))
+    package('c3-v33-latent8-r1',args.account,files,spec,inputs,
+            entrypoint='src.lanes.c3.latent.worker',result_root='c3-v33-latents',gpu=True,internet=True,
+            kernels=['lquangnhtt/sc203-v25-k0-stage-lquangnhtt-r1'],
+            datasets=['lquangnhtt/sc203-v21-pinned-metric-wheels-20261110'])
+
+
+if __name__=='__main__':main()
