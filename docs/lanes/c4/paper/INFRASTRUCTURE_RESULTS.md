@@ -5,7 +5,7 @@ These are implementation and feasibility findings on fixed historical TRAIN inpu
 | Component | Observed result | Receipt |
 |---|---|---|
 | C1-compatible scalar harness | Two sources × five arms × six raw/aligned regions; maximum absolute error0 for PQ, ViSQOL, Mel-SSIM and KL, with exact support/lag/binding | [Parity audit](../../../../outputs/lanes/c4/provenance/scalar_parity_audit.json) |
-| Admission guards | Nine remote tests passed, including full pagination, QUEUED/residual counting, bounded transient-read retries and N-disposition rejection of dev/confirm | [Guard proof](../../../../outputs/lanes/c4/provenance/c4-guards-r4_verified.json) |
+| Admission guards | Twelve remote tests passed, including capacity/retry/N boundaries and exact inventory-only public-validation authority | [Guard proof](../../../../outputs/lanes/c4/provenance/c4-guards-r5_verified.json) |
 | Multi-Mel-SNR | Five numerical/input controls passed under the pinned MSRKit implementation | [MSR proof](../../../../outputs/lanes/c4/provenance/c4-msr-tests-r1_verified.json) |
 | Current-source Zimtohrli | Seven controls passed; direct upstream-call equality; no challenge-era or MOS calibration claim | [Zimtohrli proof](../../../../outputs/lanes/c4/provenance/c4-zimtohrli-r2_verified.json) |
 | MSR CLAP wrapper | Seven controls passed; repeated embedding and exact official-function parity on fixed seeded FLOAT input; two-source FAD is a numerical control only | [CLAP proof](../../../../outputs/lanes/c4/provenance/c4-msr-clap-r2_verified.json) |
