@@ -1,8 +1,8 @@
 # C2-v33
 
-1. IAD.1: đọc Oobleck pin, SonicMaster encode/decode, CFW StableSR/CodeFormer; sáu ghi chú học và IAD_DESIGN.md.
-2. IAD.2: code zero-init, w, --no-x, oracle/sonic latent, train/checkpoint/resume; parity và smoke 200 bước/8 nguồn TRAIN trên Kaggle.
-3. IAD.3: E2a no-X và E2b có-X trên split C3, báo 5 nhóm lỗi; ghi RUNS.csv và gửi FINDING khi có số.
-4. IAD.4: E3 khi có latent; quét w, đối chiếu baseline DEV_FIT.
-5. IAD.5: FREEZE và GATE_REQUEST; không tự chấm DEV_GATE.
-6. Tối đa hai vòng thiết kế và 100 GPU-giờ P1; không phụ thuộc Antigravity.
+1. Mechanics r1 ERROR: DNS PyPI trước test. Giữ log; r2 dùng archive wheel private đã pin, chạy cả fixed probe/schema/resume tests mới.
+2. Stage8 C3 đã phát hành; lấy private viewer/readback cho account chạy, bind result/FLAC/decoded PCM hashes. Smoke IAD 200 optimizer steps/8 nguồn trên T4; cùng fixed probe trước/sau.
+3. Gửi code/recipe pin đã kiểm cho C4; C4 E2a/DFT0 và C2 E2b theo cùng LR1e-4/order/steps, chốt full recipe trước DEV_FIT. Không chạy lặp E2a.
+4. C3 cần waveform DEV_FIT và scorer v33 cho nhiều arm. C2 thêm render theo PR5 và dùng harness ở pin; IAD.2 chưa hoàn tất trước smoke/harness integration.
+5. E3 theo latent C3 NCT/SM5 PR5; quét w0/0.25/0.5/0.75/1 trên DEV_FIT rồi FREEZE/GATE_REQUEST C1. Không tự đọc DEV_GATE.
+6. P1 tổng100 GPU-giờ/hai vòng, gồm30 dự trữ cho C4; cập nhật RUNS.csv cả failure. Tự làm A2; không đợi Antigravity.

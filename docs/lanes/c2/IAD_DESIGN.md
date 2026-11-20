@@ -48,9 +48,11 @@ Smoke bắt buộc: 200 optimizer steps, đúng tám nguồn từ POOL_TRAIN do 
 
 Trainer lưu model học, AdamW, scaler, RNG, step, recipe/hash và elapsed time nguyên tử. Resume cùng recipe, hash checkpoint đã biết; loader lấy mẫu theo seed+global step. Checkpoint mỗi 50 bước; chừa 120 giây và xử lý SIGTERM. Session tối đa 11 giờ, còn phụ thuộc quota thật. Lưu checkpoint trên output/dataset private Kaggle, không về Mac.
 
-Ngân sách P1 tối đa 100 GPU-giờ và hai vòng thiết kế. Phân bổ kế hoạch: E2a 10, E2b 10, E3 vòng 1 40, render/eval 10, dự phòng vòng 2 30 GPU-giờ. Smoke nằm trong arm tương ứng; failed run vẫn tính. C4 DFT0 được hướng dẫn mức 10 GPU-giờ cho oracle matched budget, còn E3 phối hợp C1/C4 trước submit. Không dùng budget không tiêu của lane khác để tự gia hạn.
+Ngân sách P1 tối đa 100 GPU-giờ và hai vòng thiết kế. Phân bổ kế hoạch: C4 E2a 10, C2 E2b 10; E3 vòng 1 gồm IAD 20 và C4 DFT0 20; render/eval 10, dự phòng vòng 2 30 GPU-giờ. C2 dự trữ 30 GPU-giờ của C4 trong ledger và không dùng phần đó. Quyền chạy E2a gửi C4 để tránh chạy trùng. Smoke nằm trong arm tương ứng; failed run vẫn tính. Trước E2/E3 đầy đủ phải khóa cùng số bước theo throughput smoke; cap giờ không thay cho matched optimizer steps. Không dùng budget không tiêu của lane khác để tự gia hạn.
 
 Tính GPU-giờ theo toàn session × số GPU được cấp, không chỉ kernel train. job_c2.py cần bỏ ngoại lệ v25 FOCUS đối với v33 để server timeout không vượt forecast. Submit phải qua lease/capacity gồm QUEUED/quota/exact-ref guards.
+
+Ledger ban đầu tính bảo thủ toàn bộ timeout × 2 T4 cho từng intent đã submit, kể cả failure/acceptance chưa rõ; chưa hoàn lại phần không dùng khi chưa có thời gian session chính xác. Policy ở outputs/lanes/c2/v33_budget.json. Wheel runtime dùng archive private đã pin; không phụ thuộc PyPI trong worker. Lần mechanics r1 lỗi DNS trước mọi test được giữ nguyên.
 
 ## 6. Đánh giá và rủi ro
 

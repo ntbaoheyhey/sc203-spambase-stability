@@ -6,7 +6,7 @@
   "authority_path": "docs/lanes/c2/REQUEST_C2_v33.md",
   "account": "sirvesta128",
   "kernel_ref": "sirvesta128/sc203-c2-iad-mechanics-r1",
-  "status": "PREPARED",
+  "status": "ERROR",
   "created_utc": "2026-11-20T07:51:53.859619+00:00",
   "script_sha256": "f95b6b45799c6bb18f96a027af02b26c0a566f1f3c6a5822f29d3c303e8e331b",
   "timeout_s": 1800,
@@ -64,5 +64,67 @@
     "src/lanes/c2/iad/train.py": "2a7c3c12abf6741150078d16bae03329c971917eb9c9c834b7951414e4ae3f6d",
     "tests/lanes/c2/test_iad.py": "1380ec6ff2013f690c9ea65b823ece8e1e50703c7ce7f6d7b159187315e91842"
   },
-  "forecast_note": "CPU mechanics only. No real TRAIN, DEV_FIT or protected data, no scientific quality metrics."
+  "forecast_note": "CPU mechanics only. No real TRAIN, DEV_FIT or protected data, no scientific quality metrics.",
+  "submission_commit": "b6195a0db5d46d03168e86602d9829c13928ee6c",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T08:10:40.690542+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known v25 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 1800,
+  "session_limit_basis": "v33 declared run budget / actual quota / 11-hour resume margin",
+  "project_quota_cap": "P1 100 allocated GPU-hours, including failures",
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T08:10:44.402559+00:00",
+    "kernel_ref": "sirvesta128/sc203-c2-iad-mechanics-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "sirvesta128",
+      "pages": 3,
+      "scoped_refs": 102,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T08:12:45.463546+00:00",
+    "started_utc": "2026-11-20T08:10:44.403288+00:00",
+    "read_retries": 0,
+    "account": "sirvesta128",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 106,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T08:12:45.464387+00:00",
+  "save_response": {
+    "observed_utc": "2026-11-20T08:12:47.262911+00:00",
+    "returned_ref": "sirvesta128/sc203-c2-iad-mechanics-r1",
+    "version": 1,
+    "kernel_id": 146156107,
+    "automatic_retry": false
+  },
+  "version": 1,
+  "kernel_id": 146156107,
+  "private_verified": true,
+  "last_checked_utc": "2026-11-20T08:16:46.641220+00:00",
+  "remote_log": {
+    "kernel_ref": "sirvesta128/sc203-c2-iad-mechanics-r1",
+    "bytes": 4187,
+    "sha256": "b9cf22f61d452191975a14abfb0e241f5ab9ee33bc7babd6a201a65a2c7a4518",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "outputs": [],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T08:16:47.990805+00:00",
+  "failure_cause": "No worker result; inspect kernel.log before retry"
 }

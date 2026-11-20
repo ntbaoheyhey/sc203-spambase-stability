@@ -226,6 +226,13 @@ def main():
         assert live['gpu' if gpu else 'cpu'] < (2 if gpu else 5), 'Live account capacity full'
         lease = c2_guard(account, manifest['kernel_ref'])
         manifest['account_lease_version'] = lease['version']
+        if gpu and manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md':
+            from budget_c2 import admission as budget_admission
+            manifest['budget_before'] = budget_admission(root, root/folder, manifest,
+                read_json(root/manifest['budget_policy_path']))
+            fresh = quota(api)
+            assert fresh['available_hours']*3600 >= runtime_limit, 'Quota changed during live capacity scan'
+            manifest['quota_immediately_before_save'] = dict(observed_utc=now(), **fresh)
         manifest['status'] = 'SUBMITTING'; manifest['start_utc'] = now(); write(path, manifest)
         try:
             with api.build_kaggle_client() as client:

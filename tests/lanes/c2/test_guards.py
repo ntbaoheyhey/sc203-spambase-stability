@@ -15,6 +15,7 @@ import dispatch_c2 as dispatcher
 import dispatch_io_c2 as io
 import job_c2 as job
 import live_capacity_c2 as capacity
+import budget_c2 as budget
 
 
 class GuardTests(unittest.TestCase):
@@ -290,6 +291,27 @@ class GuardTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'cooldown'):
             throttle(unittest.mock.Mock(side_effect=error))
         self.assertTrue(all(delay <= 60 for delay in delays))
+
+    def test_v33_budget_counts_failed_and_ambiguous_allocations(self):
+        folder, row, metadata = self.fixture(status='ERROR')
+        row.update(authority_path=budget.AUTHORITY, timeout_s=3600, requested_session_timeout_s=3600,
+                   gpu_count=2, budget_bucket='E2b', start_utc='2026-11-20T00:00:00Z')
+        metadata['enable_gpu']=True
+        (folder/'manifest.json').write_text(json.dumps(row))
+        (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
+        policy=dict(authority=budget.AUTHORITY,limit_gpu_hours=100,maximum_design_rounds=2,
+                    external_reserved_gpu_hours=30,c2_bucket_limits={'E2b':10})
+        candidate=dict(timeout_s=3600,budget_bucket='E2b',design_round=1)
+        proof=budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy)
+        self.assertEqual(proof['total_reserved_gpu_hours'],34)
+        row['status']='SUBMITTING';(folder/'manifest.json').write_text(json.dumps(row))
+        self.assertEqual(budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy),proof)
+        candidate['timeout_s']=18000
+        with self.assertRaisesRegex(ValueError,'budget exhausted'):
+            budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy)
+        policy['limit_gpu_hours']=101
+        with self.assertRaisesRegex(ValueError,'extended'):
+            budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy)
 
 
 if __name__ == '__main__':

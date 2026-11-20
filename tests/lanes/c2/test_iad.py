@@ -8,6 +8,7 @@ from iad.model import IADDecoder
 from iad.losses import ReconstructionLoss
 from iad.checkpoint import save_checkpoint, load_checkpoint
 from iad.data import AudioManifest, assert_source_disjoint, file_hash
+from iad.train import evaluate_probes
 
 
 def tiny(no_x=False, checkpointing=False):
@@ -79,12 +80,15 @@ def test_resume_and_loss():
     losses=[one_step(m,opt,z,x) for _ in range(12)]
     with tempfile.TemporaryDirectory() as directory:
         p=Path(directory)/"resume.pt"; recipe={"test":"synthetic-only","seed":41}
-        save_checkpoint(p,m,opt,scaler,recipe=recipe,step=12,elapsed_seconds=1)
+        progress={"initial_probe":{"mean_loss":1.0},"probes":[{"source_id":"synthetic"}]}
+        save_checkpoint(p,m,opt,scaler,recipe=recipe,step=12,elapsed_seconds=1,progress=progress)
         expected=one_step(m,opt,z,x)
         state=m.learned_state()
         other=tiny(); oo=torch.optim.AdamW(other.trainable_parameters(),lr=0.01)
         ss=torch.amp.GradScaler("cuda",enabled=False)
-        step,elapsed=load_checkpoint(p,other,oo,ss,recipe=recipe,expected_sha256=file_hash(p))
+        restored={}
+        step,elapsed=load_checkpoint(p,other,oo,ss,recipe=recipe,expected_sha256=file_hash(p),progress=restored)
+        assert restored==progress
         actual=one_step(other,oo,z,x)
         assert step==12 and elapsed==1
         assert expected==actual, (expected,actual)
@@ -140,10 +144,55 @@ def test_manifest_guards():
             "gate_rejected":True,"stateless_sampling":True}
 
 
+def test_c3_release_and_fixed_probe():
+    import hashlib
+    import numpy as np
+    import soundfile as sf
+    with tempfile.TemporaryDirectory() as directory:
+        root=Path(directory); item=root/"items"/"synthetic_deg1";item.mkdir(parents=True)
+        audio=item/"C.flac"
+        sf.write(audio,np.zeros((8192,2),dtype=np.float32),44100,subtype="PCM_16")
+        decoded,_=sf.read(audio,dtype="float32",always_2d=True)
+        lock="a"*64
+        record=dict(source_id="synthetic",row_id=item.name,split="POOL_TRAIN",inner_split="train",
+            sample_rate=44100,channels=2,frames=8192,score_support=[0,8192],split_lock_sha256=lock,
+            types=["synthetic"],groups=["synthetic"],C_flac_sha256=file_hash(audio),
+            C_pcm_float32_sha256=hashlib.sha256(decoded.tobytes()).hexdigest(),
+            X_flac_sha256="0"*64,X_pcm_float32_sha256="0"*64,
+            files=[dict(name="C.flac",sha256=file_hash(audio),bytes=audio.stat().st_size),
+                   dict(name="X.flac",sha256="0"*64,bytes=1)])
+        spec=dict(status="COMPLETE",campaign="v33",rows=[record],failures=[],n_requested=1,
+                  n_complete=1,split_lock_sha256=lock)
+        p=root/"result.json";p.write_text(json.dumps(spec))
+        data=AudioManifest(p,file_hash(p),"POOL_TRAIN",root,split_lock_sha256=lock)
+        probes=data.fixed_probes(20333,2)
+        assert probes==data.fixed_probes(20333,2)
+        model=tiny(no_x=True); model.train()
+        objective=ReconstructionLoss((16,32))
+        before={k:v.clone() for k,v in model.state_dict().items()}
+        a=evaluate_probes(model,objective,data,probes,"oracle",True,0,"cpu")
+        b=evaluate_probes(model,objective,data,probes,"oracle",True,0,"cpu")
+        assert a==b and a["n_sources"]==1 and model.training
+        assert all(torch.equal(v,model.state_dict()[k]) for k,v in before.items())
+        try: AudioManifest(p,file_hash(p),"DEV_FIT",root,split_lock_sha256=lock)
+        except ValueError: pass
+        else: raise AssertionError("Wrong split accepted")
+        try: AudioManifest(p,file_hash(p),"POOL_TRAIN",root,split_lock_sha256="b"*64)
+        except ValueError: pass
+        else: raise AssertionError("Wrong split lock accepted")
+        record["C_pcm_float32_sha256"]="0"*64;p.write_text(json.dumps(spec))
+        invalid=AudioManifest(p,file_hash(p),"POOL_TRAIN",root,split_lock_sha256=lock)
+        try: invalid.sample(1,1,frames=2,latent_source="oracle",no_x=True)
+        except ValueError: pass
+        else: raise AssertionError("Wrong decoded waveform hash accepted")
+    return {"c3_stage_schema":True,"no_x_does_not_open_X":True,"fixed_probe_repeatable":True,
+            "probe_preserves_weights_and_mode":True,"split_and_pcm_hash_guards":True}
+
+
 def run_all():
     torch.set_num_threads(2)
     tests=[test_zero_and_off,test_gradient_and_no_x,test_checkpoint_parity,
-           test_resume_and_loss,test_loss_finite,test_manifest_guards]
+           test_resume_and_loss,test_loss_finite,test_manifest_guards,test_c3_release_and_fixed_probe]
     rows=[]
     for test in tests:
         try: rows.append({"test":test.__name__,"pass":True,"details":test()})

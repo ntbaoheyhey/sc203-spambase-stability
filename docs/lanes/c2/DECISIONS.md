@@ -40,3 +40,6 @@ V33 là thẩm quyền mới cho IAD; N vẫn đóng. C2 tự đọc nguồn, th
 
 ## C2-D013 — 2026-11-20T08:09:37.495618+00:00 — LR đối xứng trước run
 C4-017 REJECT và C1-039 được chấp nhận. Đề xuất riêng DFT0 lr 1e-5 chưa từng chạy và đã bị thay thế. IAD/DFT0 cùng AdamW lr 1e-4, steps/data/order/seed/crop/loss/precision; khác số tham số phải báo. Nếu baseline lỗi, giữ failure, không hạ riêng lr. 200 bước chỉ là smoke.
+
+## C2-D014 — 2026-11-20T08:38:14.519709+00:00 — hạ tầng và loss smoke
+Pacing1.1giây đã đọc đủ106 kernel sở hữu, không retry429, mechanics r1 private submit thành công. R1 sau đó lỗi DNS PyPI trước import/test, không có kết quả tensor hoặc chất lượng. R2 giữ nguyên ref mới và dùng archive wheel đã pin offline; không xóa r1. Fixed probe một crop mỗi nguồn được khóa trước training, lưu trong checkpoint để resume không đổi baseline. Loader nhận schema C3 thực, kiểm cả FLAC và decoded float32 hash, no-X không mở X. Budget reserve toàn timeout dualT4 và giữ30 GPU-giờ C4 trước mọi run GPU.
