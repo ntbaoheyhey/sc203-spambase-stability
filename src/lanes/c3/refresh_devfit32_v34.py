@@ -72,6 +72,9 @@ def main(spec,out):
                                    max_abs=max(map(abs,diffs)) if diffs else None,
                                    identical=sum(v==0 for v in diffs)))
         write_csv(out/'repeat_noise_32.csv',noise_rows)
+    if spec.get('run_e3'):
+        from e3_comparisons_v34 import summarize as observed_e3
+        observed_e3(spec,out)
     if spec.get('run_fad'):
         fad(embeddings,members,out,point)
     if spec.get('run_joint_power'):

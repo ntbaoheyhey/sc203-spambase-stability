@@ -6,10 +6,14 @@
 - IN PROGRESS. Endpoint vocal cố định trước khi xem distance IAD và dùng raw whole theo từng separator. Contrast phụ codec sạch theo C1-090 dùng lại distance E2. Giữ CI và mẫu số theo quy tắc trong VOCAL_ENDPOINT_v34.md.
 - IN PROGRESS. DEV_GATE đã stage đủ 300 nguồn, 2.100 cặp. Latent p000-r1 có 93 cặp, r2 tiếp tục phần còn thiếu. Các slice mới tự bỏ hàng đã có trong kết quả thu trước. Gate chưa chấm.
 - IN PROGRESS. EXT giữ riêng dữ liệu đánh giá. Đã đối chiếu 58 track với danh mục SigSep. Thu sc203-c3-v34-ext-resume-r1. D3 có hai nguồn, ba bản checkpoint có cùng digest, khi cần chỉ dùng bản từ mount gốc.
-- NOT STARTED trên đủ 32 nguồn. IAD/DFT0 E3, IAD-S, IAD-shuffle và POST mở rộng cần waveform của C2/C4. Chấm PQ trước rồi hoàn tất các thành phần còn thiếu. Hoàn tất joint power sau khi có dữ liệu và support khớp PQ. Mốc n=90 hiện chỉ cho một giả định về PQ.
+- IN PROGRESS. C2-103 đã giao đủ E3 IAD trên 32 nguồn từ pin 9354778c61. DFT0 E3, IAD-S, IAD-shuffle và POST mở rộng còn cần request của lane tạo arm. Chấm PQ trước rồi hoàn tất các thành phần còn thiếu. Hoàn tất joint power sau khi có dữ liệu và support khớp PQ. Mốc n=90 hiện chỉ cho một giả định về PQ.
 - NOT STARTED. Chấm G1 cần luật khóa và FREEZE từ C2/C4. CONFIRM, OFFICIAL và MUSHRA thực địa theo các điều kiện của từng giai đoạn. Giữ bản nháp MUSHRA.
 
 - IN PROGRESS. C1-094/095 quy định joint-GO khi đủ E3/DFT0 và trọng số cho FAD trên tập FOCUS. Đưa matched_power.csv, bảng IAD theo loại và vocal đã xong vào lần MERGE_READY theo C1-096.
 
 - DONE. Đã giao C1-096 qua C3-v34-019. C3-v34-020 có PQ của bốn tham chiếu ở đủ 32 nguồn và bảng độ chính xác của safeguard. Các kết quả mới nằm trong sc203-c3-v34-refpq-summary-r1.
-- IN PROGRESS. Thu reference32-complements, hai batch blend, EXT và request E3/DFT0. Vocal r2 có 333 khoảng cách, latent tích lũy 123 hàng. Nếu chạy lại latent/vocal, chỉ tính phần thiếu và kiểm quota thật.
+- IN PROGRESS. Thu reference32-complements, hai batch blend, EXT và hai batch E3 của C2-103. Ghép thêm DFT0 khi C4 giao. Vocal r2 có 333 khoảng cách, latent tích lũy 123 hàng. Nếu chạy lại latent/vocal, chỉ tính phần thiếu và kiểm quota thật.
+
+- IN PROGRESS. C2-103 dùng ref e3-pq-fast32-r2 và e3-visqol-clap32-r1 trên vanthinhh; trước mỗi lần tiếp tục, hỏi API trạng thái chính xác. Khi thu batch, dùng refresh_scores_v34.py với --e3 để có bảng e3_paired.csv và e3_type_errors.csv, gồm coverage, n và CI95.
+
+- E3 PQ/fast r1 dừng trước điểm đầu. Bản sửa có kiểm thử đủ bốn thành phần. Với ViSQOL/CLAP E3 và reference32-complements đang chạy code cũ, thu các dòng điểm đã ghi rồi chỉ bổ sung CLAP nếu job dừng ở khâu khởi tạo.

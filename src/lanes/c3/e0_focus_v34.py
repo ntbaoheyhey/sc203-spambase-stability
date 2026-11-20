@@ -3,7 +3,6 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
-from scipy.stats import nct, t
 
 METRICS = ['mel_ssim','mmsnr','pq']
 TYPES = ['dark','xband','comp','volume']
@@ -27,19 +26,24 @@ def population(rows):
     return singles,vocal,focus
 
 
-def paired_matrix(rows,scores,ids,arms,metrics):
-    """Average identical eligible variants per source; exclude incomplete sources."""
-    by_source=defaultdict(list)
-    for key in sorted(ids): by_source[rows[key]['source_id']].append(key)
-    values=[]
-    for keys in by_source.values():
+def paired_matrix(rows, scores, ids, arms, metrics, *, return_sources=False):
+    """Average the same eligible variants for every arm, preserving the source pairing."""
+    by_source = defaultdict(list)
+    for key in ids:
+        by_source[rows[key]['source_id']].append(key)
+    values, sources = [], []
+    for source in sorted(by_source):
+        keys = sorted(by_source[source])
         if any(scores.get((k,a),{}).get(m) is None for k in keys for a in arms for m in metrics):
             continue
         values.append([[np.mean([scores[k,a][m] for k in keys]) for m in metrics] for a in arms])
-    return np.array(values).reshape(-1,len(arms),len(metrics))
+        sources.append(source)
+    matrix = np.array(values).reshape(-1, len(arms), len(metrics))
+    return (matrix, sources) if return_sources else matrix
 
 
 def n_required(sd, margin, alpha):
+    from scipy.stats import nct, t
     if sd<=0 or margin<=0: return None
     def power(n):
         return nct.sf(t.ppf(1-alpha,n-1),n-1,np.sqrt(n)*margin/sd)

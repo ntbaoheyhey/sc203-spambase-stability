@@ -8,6 +8,13 @@ from functools import lru_cache
 from pathlib import Path
 
 
+def load_quality_model(component, pins):
+    from metric_runtime import checkpoint as resolve_weights, load_clap, load_pq
+    package, factory = {'pq': ('audiobox', load_pq), 'clap': ('clap', load_clap)}[component]
+    pin = next(item for item in pins if package in item['repo'])
+    return factory(resolve_weights(pin))
+
+
 def main(spec, out):
     started = time.monotonic()
     for name, text in spec['files'].items():
@@ -22,7 +29,6 @@ def main(spec, out):
     import numpy as np
     import soundfile as sf
     import torch
-    from metric_runtime import load_pq, load_clap, checkpoint
     from stage_metric_cache import main as stage_models
     torch.set_num_threads(2)
     if set(spec['components']) & {'pq','clap'}:
@@ -68,7 +74,7 @@ def main(spec, out):
     expected={(k,a,c) for k,item in rows.items() for a,pin in item['arms'].items() for c in pin['components']}
     assert finished <= expected
     failures=[]
-    def checkpoint():
+    def save_progress():
         result=dict(status='COMPLETE' if finished==expected else 'PARTIAL',requested=len(expected),
                     complete=len(finished),failures=failures,plan_id=spec['plan_id'],split_lock=spec['split_lock'],
                     wall_s=time.monotonic()-started)
@@ -76,11 +82,9 @@ def main(spec, out):
         tmp.write_text(json.dumps(result,allow_nan=False))
         tmp.replace(out/'result.json')
         return result['status']
-    checkpoint()
+    save_progress()
     fast_scorer = None
     models=pins['metric_pins']
-    def predictor(kind):
-        return next(p for p in models if kind in p['repo'])
     # References and interpolation endpoints are scored first. Every completed item can be resumed.
     with rows_path.open('a',buffering=1) as fp, tempfile.TemporaryDirectory() as tmp:
         target=Path(tmp)/'candidate.wav'
@@ -90,11 +94,11 @@ def main(spec, out):
             work=[(key,arm) for key in rows for arm,pin in rows[key]['arms'].items()
                   if component in pin['components'] and (key,arm,component) not in finished]
             if not work: continue
-            if component=='pq': model=load_pq(checkpoint(predictor('audiobox')))
+            if component in ('pq','clap'):
+                model = load_quality_model(component, models)
             elif component=='fast':
                 fast_scorer = Scorer(pins, profile='fast')
                 model = fast_scorer
-            elif component=='clap': model=load_clap(checkpoint(predictor('clap')))
             else:
                 from ablation_metrics import Extras
                 if fast_scorer is None:
@@ -135,7 +139,7 @@ def main(spec, out):
                 except (FileNotFoundError,ValueError,RuntimeError,AssertionError) as e:
                     failures.append(dict(row_id=key,arm=arm,component=component,reason=type(e).__name__,detail=str(e)[:180]))
                 if (len(finished)+len(failures)) % 100 == 0:
-                    checkpoint()
+                    save_progress()
                     print(component,len(finished),'rows',len(failures),'failures',flush=True)
             del model,cache
-    print(checkpoint(),len(finished),len(failures),flush=True)
+    print(save_progress(),len(finished),len(failures),flush=True)
