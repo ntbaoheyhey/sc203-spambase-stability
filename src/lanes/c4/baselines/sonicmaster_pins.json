@@ -207,9 +207,13 @@
   },
   "SM5": {
     "sample_rate": 44100,
-    "chunk_policy": "VAE-native geometry from fullsong_chunking.py; still needs complete source/runtime binding",
+    "chunk_policy": "Pinned fullsong_chunking.py: MAIN645/CARRY215 latent frames times actual VAE hop_length; validated by unchanged CLI guards",
     "final_trim_to_input": true
   },
   "runtime_status": "Independent unchanged-CLI T4 smoke NOT_VALIDATED; C1 H1 adapter is not automatically CLI parity",
-  "scope": "Source/default/license and imported asset hash pins only; no full eligibility or scientific admission"
+  "scope": "Source/default/license and imported asset hash pins only; no full eligibility or scientific admission",
+  "cli_source_binding": {
+    "path": "outputs/lanes/c4/provenance/sonicmaster_cli_source_binding.json",
+    "sha256": "649559c9bc42f7966f3a14d01ae6aa577c7aa7bce94fe8ce5848a53905fed5d1"
+  }
 }
