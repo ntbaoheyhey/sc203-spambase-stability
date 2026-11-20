@@ -1,0 +1,80 @@
+"""Maintain one experimental RUNS.csv row per Kaggle ref."""
+import csv
+import fcntl
+import json
+import os
+from pathlib import Path
+import tempfile
+
+
+def failed_device_count(folder):
+    preflight = folder/'collected/iad-train/gpu_preflight.json'
+    if preflight.is_file():
+        return json.loads(preflight.read_text()).get('device_count')
+    path = folder/'kernel.log'
+    if path.is_file():
+        try:
+            for row in json.loads(path.read_text()):
+                if 'IAD_GPU_PREFLIGHT' in row.get('data',''):
+                    return json.loads(row['data']).get('device_count')
+        except (TypeError, ValueError, KeyError):
+            pass
+    return None
+
+
+def record_run(root, folder, manifest):
+    if manifest.get('authority_path') != 'docs/lanes/c2/REQUEST_C2_v34.md':
+        return
+    root = Path(root)
+    folder = root / folder
+    result_path = folder/'collected'/manifest['result_path']
+    result = json.loads(result_path.read_text()) if result_path.is_file() else {}
+    job = folder.name
+    gpu = json.loads((folder/'kernel-metadata.json').read_text())['enable_gpu']
+    status = result.get('status',manifest['status'])
+    details = {k:result[k] for k in ('n_sources','n_pairs','n_rows','step','sources','x_source',
+                                      'n_train','n_dev_fit','unit_tests','separator_calls','separator_seconds','control_smoke')
+               if k in result}
+    count = result.get('n_sources', result.get('sources', manifest.get('planned_sources','')))
+    if 'n_train' in result and 'n_dev_fit' in result:
+        count = result['n_train'] + result['n_dev_fit']
+    if status == 'ERROR_GPU_ALLOCATION':
+        count = 0
+        details.update(train_steps=result.get('train_steps',0))
+    hours, basis = '', ''
+    if not gpu:
+        hours, basis = 0, 'CPU session'
+    elif status == 'ERROR_GPU_ALLOCATION' and failed_device_count(folder) == 0:
+        hours, basis = 0, 'No CUDA device was allocated'
+    elif 'wall_s' in result and (status.startswith('COMPLETE') or status in ('RESUME_REQUIRED','PARTIAL_RENDER')):
+        devices = result.get('allocated_gpus',2)
+        hours, basis = round(result['wall_s']*devices/3600,6), f'Measured worker wall seconds x {devices} allocated GPUs'
+    rel = str(result_path.relative_to(root))
+    new = dict(id=job, claim_id=manifest['claim_id'], n_sources=count, purpose=manifest['purpose'],
+               config='See run.py', commit=manifest['code_commit'], dataset=manifest['data_scope'],
+               main_metrics=json.dumps(details,ensure_ascii=False) if details else '', gpu_hours=hours,
+               gpu_hours_basis=basis, status=status, kaggle_ref=manifest['kernel_ref'], result_path=rel)
+    target = root/'outputs/lanes/c2/RUNS.csv'
+    with (root/'.qa/c2/runs.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        with target.open(newline='') as stream:
+            reader = csv.DictReader(stream)
+            fields, rows = reader.fieldnames,list(reader)
+        for i,old in enumerate(rows):
+            if old['id']==job:
+                new['purpose'] = old['purpose'] or new['purpose']
+                if not result and old['n_sources']:
+                    new['n_sources'] = old['n_sources']
+                if status == 'ERROR_GPU_ALLOCATION' and not basis:
+                    new['gpu_hours'], new['gpu_hours_basis'] = old['gpu_hours'],old['gpu_hours_basis']
+                rows[i]=new
+                break
+        else:
+            rows.append(new)
+        with tempfile.NamedTemporaryFile('w',dir=target.parent,newline='',delete=False) as stream:
+            writer=csv.DictWriter(stream,fields)
+            writer.writeheader()
+            writer.writerows(rows)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(stream.name,target)

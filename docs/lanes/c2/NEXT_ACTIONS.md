@@ -1,24 +1,17 @@
-# C2-v33
+# C2-v34 — việc tiếp theo
 
-1. C3 E2 full-vocal admission independently VERIFIED at e96b0b6a0f72cfdd6514adb8ec53fe8809c29d57 and by owner API at 13:59Z. Exact approved source9e0349cd, private v1/kernel146209438 RUNNING; single save13:50:59Z and ledger-before-save match C2-086. Proof full_scoring_submission_intake_v33.json. Reservation4 already included in53/100; no additional charge/refund or repeated save. Collect eventual main/vocal/hardware/partial results; actual GPU and numerical outcome not observed yet.
-2. E2 paired source summary independently VERIFIED and pushed1da3b3ea74; C2-087 FINDING delivered; C1-071 merged C2-088 at96fd510474. C1-072 confirms C2-090 pin47874f1b62 merged at c5819d29bc9584365bf5cfd41deb3b43956dbb01. E2_PAIRED_FAST_v33.md covers allfive groups and19types/missingness; no w choice/Pareto. C3-082 raw lag/gain source-summary independently verified:350tables/840source rows/140bindings; report E2_RAW_DIAGNOSTICS_v33.md. No alignment/gain-fit or exclusion.
-3. Monitor/collect E3 hngnguynqucc/sc203-c2-iad-e3-r1 using one collect-only dispatcher. Recipe a571502d37c369ab3cdbb1e808a60e6a5e4aa01ba55b241fe802087c0a2080cc: fresh2000steps/147TRAIN/server14400/trainer14220. Charge8/20. Verify2000steps or exact own-checkpoint resume; preserve16frozen hashes. No warm-start, duplicate save, membership change or cap increase.
-4. After E3 COMPLETE/VERIFIED and pushed, render the same28DEV_FIT pairs with w0/0.25/0.5/0.75/1. C1-062 created render lock bf30c0e3014d9b34ad18. Remaining render_eval5 covers E3render1+E3full4. If fallback becomes necessary, C1-067 lock and guarded viewer/readbacks are verified. doanemily reads K0, TRAIN147 parent and the C2 live training kernel; exact parent-result bytes match. Fresh quota/capacity admission is still required for continuation. Do not migrate active run.
-5. Leasev4 transfers vyonle to C4; never select it as C2. C2 keeps hngnguynqucc/doanemily/sirvesta128/vientaifjs. Historical readiness is not admission or physical GPU proof. C4 E3 single-save onvyonle RUNNING; C2 independently verified19embedded files/12science sources match its live E3 package and no-X/output are the only recipe changes. No shorter unilateral recipe.
-6. C1-063 đã merge C2-078 tại d5164dcfbfdc77351a06b13775cef90c90f4c8c8; không gửi lại pin cũ. Delivery mới cần MERGE_READY mới nếu đề nghị tích hợp. Commit with hooks, await success, then push/readback. Preserve REQUEST_C2_v32.md and raw kernel logs untracked.
-7. Heartbeat sc203-c2-t-th-c ACTIVE every15minutes in current chat; app/TOML/SQLite match. Last_run04:59:37Z unchanged, retry advances during active turn. Postrepair delivery unobserved; static busy deferral verified, runtime blockReason unknown. Do not duplicate/reset or stop research to force tick.
-8. Continue E2/E3 evidence and Method. FREEZE/GATE_REQUEST only through C1/C3 after complete candidate; G0 DIFFERENTIATE, G1 DRAFT_E0_REQUIRED/event0. No protected/test60/OFFICIAL reads or listening labels; EXT evaluation-only. Antigravity unavailable: C2 covers A2. Three remedies before parking infrastructure; P1 cap100/two rounds unchanged.
+C2 mở rộng E3 lên DEV_FIT32 và kiểm tra lợi ích của thông tin riêng trong X bằng hai đối chứng trên cùng tập nguồn.
 
-9. Reference X/S/Cv full+vocal join independently verified: 84 rows, n4/28, same C/X cohort; raw values unchanged. Report REFERENCE_FULL_INTAKE_v33.md. Original flattened intake preserved; metadata shape corrected with backup hash. Pushed6fe57600e7. Reference coverage only; FAD and IAD full result remain pending.
+| Trạng thái | Việc và bằng chứng hiện có |
+|---|---|
+| DONE | C1 đã ACK split theo nguồn và chốt G0 DIFFERENTIATE. E0, E2 oracle nhanh và POST có số thăm dò trên 4 nguồn trong các review v33. |
+| DONE | E3 IAD dùng latent SonicMaster, 2.000 bước trên 147 nguồn TRAIN. Checkpoint 6794d3ff ở Kaggle. |
+| DONE | Theo C3/C4, BLEND và M1 đã render 28 nguồn bổ sung, 196 cặp. C3 có consumer cho đúng cohort này. |
+| DONE | API và verifier xác nhận E3 IAD 4 nguồn, 28 cặp, 140 waveform. Kết quả trong outputs/lanes/c2/jobs/c2-iad-render-e3-p001-r1/collected/. Gộp request cùng phần 28 nguồn. |
+| IN PROGRESS (lane khác) | C3 phụ trách E2 full-vocal, FAD, EXT và chấm baseline. C4 phụ trách DFT0 E3 và D3. MUSHRA, F8 và venues đang ở mức draft theo K2. |
+| IN PROGRESS | Job hngnguynqucc/sc203-c2-v34-iad-fit196-r1 đang render 196 cặp tại năm mức w trên cùng checkpoint. Gộp 224 cặp/32 nguồn thành một REQUEST cho C3, có PQ, ViSQOL, vocal endpoint và metric theo loại lỗi. |
+| IN PROGRESS | Cờ x-source, ghi chú attribution_controls và bốn unit test đã hoàn tất. IAD-S r2 chạy smoke rồi khởi tạo mới theo recipe E3. IAD-shuffle đang render. Khi đủ checkpoint 2.000 bước, render IAD-S trên DEV_FIT32. |
+| IN PROGRESS | Cổng nhãn loại lỗi và nhánh HTDemucs có bốn unit test đạt. Smoke CPU dùng hai nguồn TRAIN và hai nguồn DEV_FIT, giữ cùng số tham số khi bỏ prompt hoặc vocal. Khi có P1_PARETO và FOCUS, ghi quyết định về vòng 2. Phương án loss cảm nhận phụ thuộc đường PQ. |
+| NOT STARTED | Khi C1 khóa G1_RULE và DEV_FIT32 cho phép chọn ứng viên cùng w, giao FREEZE cho C1/C3. Hiện G1 là draft, số lần dùng gate là 0 theo K2. |
 
-10. Paired E3 checker scripts/lanes/c2/verify_paired_e3.py is prepared for immutable complete C2/C4 chains. Four metadata tests cover native chunk mismatch, missing/duplicate/reordered steps and microbatch count. Actual 8000-coordinate/checkpoint/probe comparison has not run; execute only after both arms complete and commit their evidence.
-
-11. Clean CLAP intake verified at C3-080 pin02b035a9; result9c3e024f copied unchanged, n4 clean/4S repeats. Report CLEAN_CLAP_INTAKE_v33.md; eight CPU model calls, no GPU/PQ/FAD/CI. Preserve anchor drift. C3 owns whole-functional FAD and sensitivity.
-
-12. BLEND/M1 and POST summaries independently verified on same original n4/28 C/X cohort, including 336 and56 score rows. Read BASELINE_CONTEXT_v33.md before interpreting E3; preserve full11alpha, missing quality and pointwise-CI limits. C3-084/C1-079 answered FAD layout. Independent source review at ec81bc94 verifies paired variants and repeated source draws; numerical controls/results remain pending.
-
-13. C2-094 pin 4b4c32a95966362dd616be568b9fb5d8d0f93ce2 is merged in remote research-v5-panel at 5959d6980cef1d3cb9b7d7006e0888dcc5043f16. Send a new delta for collector recovery/full-intake readiness/FAD layout closure after push; do not replace or resend C2-094.
-
-14. E2 full intake chuẩn bị ở scripts/lanes/c2/intake_e2_full_v33.py --c3-pin <immutable-result-pin>. Sáu metadata controls PASS,17 approved source files/request168 checked; chưa chạy với outcome thật. Giữ parent/main/vocal nguyên bytes, thiếu thành phần/rows/undefined vocal và physical GPU; C3 tiếp tục source contrasts/FAD. Collector16550/caffeinate16551 thay đúng81959/81960 sau fed344120a push; first cycle và unique process verified, collect-only.
-
-15. Paired E3 request intake prepared in prepare_paired_e3_request.py; seven metadata controls PASS. Execute only on immutable C2/C4 renders and exact completed training chains. Preserve six candidate arms, original 28 DEV_FIT pairs, all source/PCM/latent/checkpoint bindings and full/fast request distinction. Preparation is metadata only; no render or scoring submission until complete evidence and fresh admission.
+C1 giữ luật cổng. C3 chấm. C2 cập nhật Method và ghi mỗi run khám phá một dòng kèm kết quả của worker theo K4.

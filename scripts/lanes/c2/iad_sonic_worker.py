@@ -57,7 +57,30 @@ def main_sonic(spec,files):
             args.update(resume=str(checkpoint),resume_sha256=resume['checkpoint_sha256'])
         else:
             assert args.get('resume') is None and args.get('resume_sha256') is None
+        smoke = None
+        if spec.get('smoke_steps') and not resume:
+            import unittest
+            from test_iad_attribution import AttributionControls
+            stage = 'ATTRIBUTION_UNIT_TESTS'
+            checks = unittest.TextTestRunner(verbosity=2).run(
+                unittest.defaultTestLoader.loadTestsFromTestCase(AttributionControls))
+            if not checks.wasSuccessful():
+                raise RuntimeError('Attribution unit tests failed')
+            stage = 'IAD_S_TRAIN_SMOKE'
+            small = dict(args, steps=spec['smoke_steps'], save_every=1, probe_sources=2,
+                         session_seconds=600, output=str(working/'iad-s-smoke'))
+            observed = train(Namespace(**small))
+            if (observed['status'] != 'COMPLETE' or observed['step'] != small['steps']
+                    or observed['architecture']['trainable_parameters'] != spec['trainable_parameters']):
+                raise ValueError('IAD-S smoke did not finish the matched adapter recipe')
+            smoke = dict(step=observed['step'], trainable_parameters=spec['trainable_parameters'],
+                         unit_tests=checks.testsRun, fixed_probe=observed['fixed_probe_after']['mean_loss'])
+            (out/'control_smoke.json').write_text(json.dumps(smoke, indent=2)+'\n')
         stage='TRAIN';result=train(Namespace(**args))
+        if smoke is not None:
+            result['control_smoke'] = smoke
+        if spec.get('smoke_steps') or spec.get('recipe', {}).get('x_source'):
+            result['wall_s'] = time.monotonic()-started
         result.update(wall_worker_seconds=time.monotonic()-started,runtime=runtime)
     except Exception as error:
         result=dict(status='ERROR',stage=stage,error_type=type(error).__name__,error=str(error),

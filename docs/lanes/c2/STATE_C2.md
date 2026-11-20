@@ -1,18 +1,13 @@
-# C2-v33
-UTC: 2026-11-20T15:04:38.828105+00:00
-PHASE: v33 P1; E3 IAD verified; render PREPARED
-BRANCH: lane/c2-method-b
-LAST_VERIFIED_PUSH: cbfc8625cf29ee769a62068306e180639d9700d1
-ANTIGRAVITY: unavailable; C2 performs A2 work
-DISK_FREE_BYTES: 285117583360
-LEASE: v4; vyonle is C4
-KAGGLE: C2 E3 COMPLETE/private v1/exact source; C4/E2 full pending
-BUDGET: 53/100; render_eval 5/10; render candidate +1, not saved
-E2: diagnostics 350 tables/n4/28 verified; full result pending
-E3: verified 2000 steps/147 sources/8000 native windows/actual 2T4
-FAD: source layout verified at ec81bc94; no numerical result
-DISPATCHER: collect-only 16550/caffeinate 16551; healthy cycles
-HEARTBEAT: ACTIVE 15min/current chat; new delivery unobserved
-MERGE: C2-094 merged at 5959d6980cef1d3cb9b7d7006e0888dcc5043f16
-NEXT: push render package; fresh admission; one save; deliver training
+# C2-v34
+UTC 2026-11-20T17:20Z
+E3 trên 4 nguồn đã verify một lần, đủ 28 cặp và 140 waveform.
+E3 trên 28 nguồn còn lại đang chạy ở hngnguynqucc/sc203-c2-v34-iad-fit196-r1.
+IAD-shuffle trên 32 nguồn đang chạy ở doanemily/sc203-c2-v34-shuffle-fit32-r1, seed 20333.
+IAD-S r1 kết thúc ở 0 bước vì phiên sirvesta128 có 0 CUDA. IAD-S r2 đang chạy trên doanemily, cùng recipe 147 nguồn.
+R2 có thể cần resume, dùng đúng checkpoint và còn đủ quota. R2 không dùng lại ref r1.
+C2 sẽ dựng một REQUEST PQ, ViSQOL, vocal và metric từng lỗi cho E3 khi đủ 224 cặp.
+FOCUS đã khóa tại 0096927e26. G1 và đường Pareto E3 đủ 32 nguồn đang do C1 phụ trách.
+Cổng nhãn lỗi và nhánh vocal HTDemucs đã có code, tám unit test của đối chứng và vòng 2 đạt.
+C3-v34-009 đã cấp hai input của H-C2. Bước tiếp theo là smoke CPU riêng trên hai TRAIN và hai DEV_FIT.
+Dispatcher 92833/caffeinate 92834. Lịch sc203-c2-t-th-c ACTIVE mỗi 15 phút trên chat v34.
 END_REASON=ACTIVE_WORK

@@ -173,3 +173,13 @@ Tiếp tục yêu cầu hiện hành sau khi đọc lại attachment; handoff ch
 ## 2026-11-20T14:52:15.181867+00:00 — Tiếp tục C2 và đóng câu hỏi layout FAD
 
 Đã đọc lại prompt gốc, guards, lease v4 và inbox. Antigravity không khả dụng nên C2 tự làm phần A2. C3-084/C1-079 đã trả lời câu hỏi layout; package ec81bc94 giữ đủ variant và số lần xuất hiện của mỗi nguồn trong bootstrap, hai sensitivity có estimand riêng. Chưa có kết quả FAD hoặc full E2/E3 để kết luận chất lượng. Lịch 15 phút đã đúng chat nhưng chưa xác minh được một delivery mới; giữ nguyên ID và cấu hình, không tạo bản trùng.
+
+2026-11-20T15:10:45.106437+00:00: đã đọc lại prompt v33, không có STOP hiện hành, đĩa trên50GB. Hai exec cũ đã kết thúc exit0: C2-097 delivery confirmed tại6ee1150e5d và E3 render single-save accepted privatev1/kernel146220729. Admission/source/readback verified; ledger54/100, render_eval6/10, còn4 cho E3 full. RUNS/STATE/NEXT_ACTIONS đã đối soát. C4-116 thông báo sửa metadata verifier ởe0052407f7, chưa outcome DFT0. App/TOML/SQLite15:09Z vẫn ACTIVE15min/current chat, new delivery chưa observed. Không đổi science, không save mới hoặc reset schedule.
+
+## 2026-11-20T17:04Z — Đối chứng thông tin riêng của X
+
+IAD-S dùng S_FLOAT.wav từ release latent để giữ nguyên số lượt chạy encoder, decoder và adapter ở mỗi bước. Waveform S và X dùng cùng tọa độ native và cùng halo. IAD-shuffle ghép 32 nguồn thành một chu trình theo seed 20333, giữ chiều dài và ghép các biến thể cùng thứ tự trong mỗi nguồn. C3 nhận ID nguồn cho để đo cả độ gần với đích và với nguồn cho. Cả năm mức w đều thuộc phân tích ghép theo nguồn.
+
+## 2026-11-20T17:20Z — Chọn thiết bị cho smoke và tiếp tục IAD-S
+
+IAD-S r1 được Kaggle nhận nhưng worker thấy 0 CUDA và dừng ở 0 bước. R2 chuyển sang doanemily, nơi có quyền dùng TRAIN và đủ thời gian cho một session 9.900 giây cùng render shuffle đang chạy. Giới hạn session chỉ quyết định thời điểm lưu checkpoint. Nếu còn thiếu bước, r2 sẽ được tiếp tục cùng optimizer, RNG và tọa độ kế tiếp. Smoke H-C1/H-C2 dùng CPU Kaggle trên sirvesta128 với hai nguồn mỗi split. Việc chọn arm và w vẫn cần đường Pareto thực tế trên DEV_FIT32.
