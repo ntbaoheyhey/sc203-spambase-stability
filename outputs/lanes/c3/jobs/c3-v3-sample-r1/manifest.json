@@ -1,0 +1,31 @@
+{
+  "job": "c3-v3-sample-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v3-sample-r1",
+  "status": "PREPARED",
+  "created_utc": "2026-11-20T01:56:33.271024+00:00",
+  "timeout_s": 3600,
+  "script_sha256": "35711f4c945ef3993de008002daf88639b688cbb912d69d62807662fcbe86bdb",
+  "private_verified": false,
+  "inputs": [
+    {
+      "ref": "outputs/v26/cohorts/k1plus_train64.json",
+      "sha256": "9d3f103ecf3c5483a815f728be2b53c802c346d56dacec86cf2c4321991765fb"
+    },
+    {
+      "ref": "docs/lanes/c3/CLEAN_ROOM.md",
+      "sha256": "7614b6a6cd024d2d081a8b76440b3c839306c98d95fd1e4eda9eec7082a3dc70"
+    }
+  ],
+  "source_hashes": {
+    "src/lanes/c3/v3_sample_template.py": "43009fdbcb09b749356a6b23c4b0ef51f4ab4b4bf6d8bc0320e4a2fc77a19918"
+  },
+  "clean_room_commit": "acee90574a40fba0bfebd1ddcae15524f1118bc3",
+  "bootstrap": false,
+  "priority": 0,
+  "collect_roots": [
+    "c3-v3-sample"
+  ],
+  "result_path": "c3-v3-sample/result.json",
+  "task": "C3 independent verification; TRAIN/metadata only"
+}

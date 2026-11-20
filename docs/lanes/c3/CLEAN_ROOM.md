@@ -14,3 +14,6 @@ Scientific arithmetic, source sampling, influence, bootstrap, census and tests i
 Runtime verification checks the chosen estimator and metadata; a numerical match does not establish hardware parity.
 Structural NULL requires verified execution/alias/plan metadata, not merely scores near zero.
 A V3 RNG sample of8 K1+ sources must be generated and committed before reading those selected per-source scores. Seed20263203 and original cohort order; sample will be drawn on Kaggle.
+
+## Committed clean-room boundary
+Independent source and tolerance commit acee90574a40fba0bfebd1ddcae15524f1118bc3 pushed to origin/lane/c3-verify before any C1 analysis implementation read. Infrastructure-copy exceptions listed above.
