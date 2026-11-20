@@ -1,0 +1,77 @@
+{
+  "job": "c3-v33-type-controls-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-type-controls-r1",
+  "status": "PREPARED",
+  "campaign": "v33",
+  "task": "D.3",
+  "created_utc": "2026-11-20T08:21:24.194443+00:00",
+  "timeout_s": 43200,
+  "private_verified": false,
+  "script_sha256": "e167248dad0508f0041b233a499724b7258b6834a2950fd82446b8c3e8a5ada3",
+  "clean_room_commit": "b5c6df419655db6555fca26350a48c0141119405",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/TYPE_METRICS_v33.md",
+      "sha256": "2cf7859972cda10c37c9757e29805fafd23bf5af1925fa7bf68966da5c90c256"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "d3a208f3fb1272f1fa72af8b9e5d19f9ad3063efee74e043374c8856e39a8f8c"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_type_controls_v33.py",
+      "sha256": "a2eceec017cd384fea66e7a136d0597cb5d60eb7ef8532749044edb5ad603874"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c3/eval/lsd.py",
+      "sha256": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7"
+    },
+    {
+      "ref": "src/lanes/c3/eval/sonicmaster_types.py",
+      "sha256": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce"
+    },
+    {
+      "ref": "src/lanes/c3/eval/type_controls_worker.py",
+      "sha256": "fcfd4f9311cae0f67fe8b2b422eba748cb71de8e01a24352245f8b1109780b5e"
+    },
+    {
+      "ref": "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py",
+      "sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "d3a208f3fb1272f1fa72af8b9e5d19f9ad3063efee74e043374c8856e39a8f8c",
+    "scripts/lanes/c3/prepare_type_controls_v33.py": "a2eceec017cd384fea66e7a136d0597cb5d60eb7ef8532749044edb5ad603874",
+    "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+    "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+    "src/lanes/c3/eval/type_controls_worker.py": "fcfd4f9311cae0f67fe8b2b422eba748cb71de8e01a24352245f8b1109780b5e",
+    "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456"
+  },
+  "collect_roots": [
+    "c3-v33-metric-controls",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-metric-controls/result.json",
+  "collect_paths": [
+    "c3-v33-metric-controls/result.json"
+  ]
+}

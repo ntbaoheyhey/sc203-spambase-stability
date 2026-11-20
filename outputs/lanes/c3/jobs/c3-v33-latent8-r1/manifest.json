@@ -1,0 +1,132 @@
+{
+  "job": "c3-v33-latent8-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-latent8-r1",
+  "status": "PREPARED",
+  "campaign": "v33",
+  "task": "D.2",
+  "created_utc": "2026-11-20T08:21:24.521433+00:00",
+  "timeout_s": 43200,
+  "private_verified": false,
+  "script_sha256": "151a658e58cbe31d00b6fa1299af4aa97a748aeb9c65f60b7d5dc74711ce8299",
+  "clean_room_commit": "b5c6df419655db6555fca26350a48c0141119405",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/LATENT_CONTRACT_v33.md",
+      "sha256": "dea74aace2f8d6df6441180431afc9988cc76ed97dd03cc09e110cf9408bfd81"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/splits_v33_transport_index.jsonl",
+      "sha256": "5923f20c0a69337bc608b01d34556616fe7dce23ce3a96201c022a0744b0f582"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/POOL_TRAIN_5000.jsonl",
+      "sha256": "2c62100dc6fcce116db53914a22c4e6eb6005bd7f400a1786a724c8f56d036aa"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/lock.json",
+      "sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "d3a208f3fb1272f1fa72af8b9e5d19f9ad3063efee74e043374c8856e39a8f8c"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_latents_v33.py",
+      "sha256": "86027616bee9d7d0374ea84da7e10a3fb6db9803fd547f2ea113e17838b21066"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c3/latent/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c3/latent/resume.py",
+      "sha256": "5f658351df196397ebc370a1cf4232932a18a668c44b6dcb5b5c605bb9bf7359"
+    },
+    {
+      "ref": "src/lanes/c3/latent/sonicmaster_pins.json",
+      "sha256": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/README.md",
+      "sha256": "ebe332869967a4a87b9088d05350615b82bcd84dea15438e3e3c9d68050d3912"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/configs/tangoflux_config.yaml",
+      "sha256": "1517de3d342d23fe0e10b801d6bf7b823e7f49ecd48583b44eee9080b85f0200"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/fullsong_chunking.py",
+      "sha256": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/infer_single.py",
+      "sha256": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/model.py",
+      "sha256": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/requirements_sonic.txt",
+      "sha256": "6ea3b529d4f918e4d14bfc1084e140012cb2c3800ac09b69612d4773364b5f99"
+    },
+    {
+      "ref": "src/lanes/c3/latent/vendor/SM5/utils.py",
+      "sha256": "b3472274f579492ccae71fe8e706d7725525f69b84c33086beb4a67e7e6595cb"
+    },
+    {
+      "ref": "src/lanes/c3/latent/worker.py",
+      "sha256": "86e1ecdfbfc0638d31eca9e4ba0187066aca424495836f1d30680558abb270b2"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "d3a208f3fb1272f1fa72af8b9e5d19f9ad3063efee74e043374c8856e39a8f8c",
+    "scripts/lanes/c3/prepare_latents_v33.py": "86027616bee9d7d0374ea84da7e10a3fb6db9803fd547f2ea113e17838b21066",
+    "src/lanes/c3/latent/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/latent/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c3/latent/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/latent/resume.py": "5f658351df196397ebc370a1cf4232932a18a668c44b6dcb5b5c605bb9bf7359",
+    "src/lanes/c3/latent/sonicmaster_pins.json": "3048319f9c92e106f49892b3669b2d12ebb8a81ada7d42e5992dfc7b435464a2",
+    "src/lanes/c3/latent/vendor/SM5/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "src/lanes/c3/latent/vendor/SM5/README.md": "ebe332869967a4a87b9088d05350615b82bcd84dea15438e3e3c9d68050d3912",
+    "src/lanes/c3/latent/vendor/SM5/configs/tangoflux_config.yaml": "1517de3d342d23fe0e10b801d6bf7b823e7f49ecd48583b44eee9080b85f0200",
+    "src/lanes/c3/latent/vendor/SM5/fullsong_chunking.py": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb",
+    "src/lanes/c3/latent/vendor/SM5/infer_single.py": "d0219cdbb13b6d7735c31dbbfac40da960c8d4a3a809609fa7a49f23dc9482ee",
+    "src/lanes/c3/latent/vendor/SM5/model.py": "b0c16cb6bf9c32f9106ca9385041ef2994e52e1cc1f571b89a84844af91aebde",
+    "src/lanes/c3/latent/vendor/SM5/requirements_sonic.txt": "6ea3b529d4f918e4d14bfc1084e140012cb2c3800ac09b69612d4773364b5f99",
+    "src/lanes/c3/latent/vendor/SM5/utils.py": "b3472274f579492ccae71fe8e706d7725525f69b84c33086beb4a67e7e6595cb",
+    "src/lanes/c3/latent/worker.py": "86e1ecdfbfc0638d31eca9e4ba0187066aca424495836f1d30680558abb270b2"
+  },
+  "collect_roots": [
+    "c3-v33-latents",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-latents/result.json",
+  "collect_paths": [
+    "c3-v33-latents/result.json",
+    "c3-v33-latents/items/1407898_deg3/record.json",
+    "c3-v33-latents/items/1842372_deg4/record.json",
+    "c3-v33-latents/items/1754589_deg5/record.json",
+    "c3-v33-latents/items/967230_deg6/record.json",
+    "c3-v33-latents/items/2237887_deg3/record.json",
+    "c3-v33-latents/items/1693080_deg3/record.json",
+    "c3-v33-latents/items/2214470_deg1/record.json",
+    "c3-v33-latents/items/1655766_deg4/record.json"
+  ]
+}
