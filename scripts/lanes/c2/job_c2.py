@@ -179,7 +179,14 @@ def main():
         if gpu:
             request.machine_shape = 'NvidiaTeslaT4'
         request.docker_image = IMAGE; request.docker_image_pinning_type = 'original'
-        if (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
+        if manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md':
+            runtime_limit = min(manifest['timeout_s'], 39600,
+                                int(fresh['available_hours']*3600) if gpu else 39600)
+            assert runtime_limit > 0
+            manifest['requested_session_timeout_s'] = runtime_limit
+            manifest['session_limit_basis'] = 'v33 declared run budget / actual quota / 11-hour resume margin'
+            manifest['project_quota_cap'] = 'P1 100 allocated GPU-hours, including failures'
+        elif (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
             # Existing timeout_s remains historical forecast metadata. New
             # sessions use only the platform ceiling and actual available quota.
             runtime_limit=min(43200,int(fresh['available_hours']*3600)) if gpu else 43200
@@ -219,6 +226,13 @@ def main():
         assert live['gpu' if gpu else 'cpu'] < (2 if gpu else 5), 'Live account capacity full'
         lease = c2_guard(account, manifest['kernel_ref'])
         manifest['account_lease_version'] = lease['version']
+        if gpu and manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md':
+            from budget_c2 import admission as budget_admission
+            manifest['budget_before'] = budget_admission(root, root/folder, manifest,
+                read_json(root/manifest['budget_policy_path']))
+            fresh = quota(api)
+            assert fresh['available_hours']*3600 >= runtime_limit, 'Quota changed during live capacity scan'
+            manifest['quota_immediately_before_save'] = dict(observed_utc=now(), **fresh)
         manifest['status'] = 'SUBMITTING'; manifest['start_utc'] = now(); write(path, manifest)
         try:
             with api.build_kaggle_client() as client:
@@ -325,6 +339,13 @@ def main():
                 result = read_json(result_path)
                 wall_s = result.get('wall_s')
                 manifest['gpu_hours'] = result.get('gpu_h', wall_s*2/3600 if wall_s is not None else None)
+                if manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md' and read_json(folder/'kernel-metadata.json')['enable_gpu']:
+                    # Preserve a conservative whole-session charge; worker time
+                    # excludes queue/initialization and cannot establish allocation.
+                    from budget_c2 import charged_hours
+                    manifest['gpu_hours'] = charged_hours(manifest)
+                    manifest['gpu_hours_basis'] = 'Conservative full server timeout times two allocated T4s'
+                    manifest['worker_gpu_hours_lower_bound'] = result.get('wall_worker_seconds',wall_s or 0)*2/3600
                 if not read_json(folder/'kernel-metadata.json')['enable_gpu']:
                     manifest['cpu_hours'] = wall_s/3600 if wall_s is not None else None
                     manifest['gpu_hours'] = 0
@@ -338,4 +359,13 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if len(sys.argv)>1 and sys.argv[1]=='submit':
+        # Serialize all C2 saves across accounts, including the budget reservation.
+        import fcntl
+        directory=Path(__file__).resolve().parents[3]/'.qa/c2'
+        directory.mkdir(parents=True,exist_ok=True)
+        with (directory/'v33_submission.lock').open('a') as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            main()
+    else:
+        main()

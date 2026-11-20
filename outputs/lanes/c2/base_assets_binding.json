@@ -1,0 +1,297 @@
+{
+  "status": "BASE_ASSET_IDENTITIES_PINNED_NOT_SCIENCE_ADMISSION",
+  "created_utc": "2026-11-20T03:00:40.563604+00:00",
+  "prereg_commit": "3e9226296718fe2bfca42ed3be90e636d5daee23",
+  "runtime": {
+    "kernel_ref": "aajayagh/sc203-v25-k0-stage-aajayagh-r1",
+    "result_path": "outputs/v25/jobs/k0-stage-aajayagh-r1/collected/k0-stage/result.json",
+    "result_sha256": "471b783b1eb2bea86cdf2bfcef70c3789632e8794c2013a26c7250c749925c99",
+    "private_verified_in_manifest": true,
+    "asset_pins": [
+      {
+        "path": "runtime/sonicmaster/model.safetensors",
+        "sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+        "bytes": 3452039648
+      },
+      {
+        "path": "runtime/text/config.json",
+        "sha256": "bfa5beeb5a4630a97f043f071b9b5d858c842604cff5db874680f33b56090c8c",
+        "bytes": 662
+      },
+      {
+        "path": "runtime/text/model.safetensors",
+        "sha256": "a9dd06ce490f139af36e9eb77dd3758b4fd07a08a73d5a1abe5ff2591e2d388e",
+        "bytes": 3132668804
+      },
+      {
+        "path": "runtime/text/special_tokens_map.json",
+        "sha256": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+        "bytes": 2201
+      },
+      {
+        "path": "runtime/text/spiece.model",
+        "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+        "bytes": 791656
+      },
+      {
+        "path": "runtime/text/tokenizer.json",
+        "sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a",
+        "bytes": 2424064
+      },
+      {
+        "path": "runtime/text/tokenizer_config.json",
+        "sha256": "5d19985330a9123285cc583fc60616d083aa9df7435812b5d8bb3e749f435d56",
+        "bytes": 2539
+      },
+      {
+        "path": "runtime/vae/vae/config.json",
+        "sha256": "858b6cce27aa1b2d1e8d331734d2d9690d9ea1dad2fb1e6bd23ee67a61058ad9",
+        "bytes": 350
+      },
+      {
+        "path": "runtime/vae/vae/diffusion_pytorch_model.safetensors",
+        "sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b",
+        "bytes": 624490240
+      }
+    ],
+    "audio_item_reuse": false
+  },
+  "pr5": {
+    "commit": "cdf43061f2474e54ec91bd0b4903eb3e5d15a229",
+    "helper_path": "outputs/v30/provenance/upstream_pr5/fullsong_chunking.py",
+    "helper_sha256": "203076095061775920f80de43e3bcc34ef8637f71fb28db54277f00a8de35fcb"
+  },
+  "separator_selection": {
+    "path": "outputs/v29/provenance/train_selection_residual_v29b.json",
+    "sha256": "580f257ea0c869cd28346ebb352024fab502abffe57f5ba08bbb2375a098f1d6",
+    "models": [
+      "htdemucs",
+      "scnet_small",
+      "melband_kj"
+    ],
+    "settings": {
+      "htdemucs": {
+        "model": "htdemucs",
+        "seed": 20261118,
+        "precision": "float32",
+        "batch_size": 1,
+        "shifts": 0,
+        "tta": false,
+        "tf32": false,
+        "cudnn_benchmark": false,
+        "sample_rate": 44100,
+        "output_clamp": false,
+        "device": "cuda:0",
+        "demucs": "4.0.1",
+        "normalization": "mono_mean_std",
+        "overlap": 0.25,
+        "split": true,
+        "segment": [
+          "39/5"
+        ],
+        "segment_seconds": [
+          7.8
+        ],
+        "accompaniment": "mixture_minus_unchanged_native_vocal",
+        "sources": [
+          "drums",
+          "bass",
+          "other",
+          "vocals"
+        ]
+      },
+      "scnet_small": {
+        "model": "scnet_small",
+        "seed": 20261118,
+        "precision": "float32",
+        "batch_size": 1,
+        "shifts": 0,
+        "tta": false,
+        "tf32": false,
+        "cudnn_benchmark": false,
+        "sample_rate": 44100,
+        "output_clamp": false,
+        "device": "cuda:0",
+        "checkpoint_container": [],
+        "tensors": 372,
+        "strict": true,
+        "normalization": "mono_mean_std",
+        "overlap": 0.5,
+        "segment": 20,
+        "split": true,
+        "accompaniment": "mixture_minus_unchanged_native_vocal",
+        "sources": [
+          "drums",
+          "bass",
+          "other",
+          "vocals"
+        ],
+        "config": {
+          "sources": [
+            "drums",
+            "bass",
+            "other",
+            "vocals"
+          ],
+          "audio_channels": 2,
+          "dims": [
+            4,
+            32,
+            64,
+            128
+          ],
+          "nfft": 4096,
+          "hop_size": 1024,
+          "win_size": 4096,
+          "normalized": true,
+          "band_SR": [
+            0.175,
+            0.392,
+            0.433
+          ],
+          "band_stride": [
+            1,
+            4,
+            16
+          ],
+          "band_kernel": [
+            3,
+            4,
+            16
+          ],
+          "conv_depths": [
+            3,
+            2,
+            1
+          ],
+          "compress": 4,
+          "conv_kernel": 3,
+          "num_dplayer": 6,
+          "expand": 1
+        }
+      },
+      "melband_kj": {
+        "model": "melband_kj",
+        "seed": 20261118,
+        "precision": "float32",
+        "batch_size": 1,
+        "shifts": 0,
+        "tta": false,
+        "tf32": false,
+        "cudnn_benchmark": false,
+        "sample_rate": 44100,
+        "output_clamp": false,
+        "device": "cuda:0",
+        "checkpoint_container": [],
+        "tensors": 684,
+        "strict": true,
+        "normalization": "none_per_pinned_config",
+        "chunk_size": 352800,
+        "num_overlap": 2,
+        "fade_size": 35280,
+        "reflect_border": 176400,
+        "accompaniment": "mixture_minus_unchanged_native_vocal",
+        "sources": [
+          "vocals",
+          "residual_accompaniment"
+        ],
+        "config": {
+          "dim": 384,
+          "depth": 6,
+          "stereo": true,
+          "num_stems": 1,
+          "time_transformer_depth": 1,
+          "freq_transformer_depth": 1,
+          "num_bands": 60,
+          "dim_head": 64,
+          "heads": 8,
+          "attn_dropout": 0,
+          "ff_dropout": 0,
+          "flash_attn": true,
+          "dim_freqs_in": 1025,
+          "sample_rate": 44100,
+          "stft_n_fft": 2048,
+          "stft_hop_length": 441,
+          "stft_win_length": 2048,
+          "stft_normalized": false,
+          "mask_estimator_depth": 2,
+          "multi_stft_resolution_loss_weight": 1.0,
+          "multi_stft_resolutions_window_sizes": [
+            4096,
+            2048,
+            1024,
+            512,
+            256
+          ],
+          "multi_stft_hop_size": 147,
+          "multi_stft_normalized": false
+        }
+      }
+    },
+    "source_hashes": {
+      "htdemucs": {
+        "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+        "scnet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "models/bs_roformer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "separator_adapters.py": "98ea9bb791e87a2a00ae658bf5e22b2dff152850d882b1ef97284b7cb1e4a59e",
+        "train_screen_worker.py": "796f58c378b55002211656c93c6aeac389fed3bc784f69aec4f3774458141b2e",
+        "scnet/SCNet.py": "85a15ea5d28285a0cf0a24d6266a28d043c5a655d47aa41684ef256d84e7bc4a",
+        "scnet/separation.py": "43402dc6579436d3b5abb921990572684beed8fa10b377a112892b438f40713b",
+        "scnet/utils.py": "03a6311760dad60d7ccbd1a5416a3c10f613c8b9eb9f08691019589a2f692fdf",
+        "scnet/apply.py": "68b60535ad50b9b6cb0da4e4a0e7a269ff1349d345de30e666bdbda3d8fc8a31",
+        "scnet/config.yaml": "bc16895f69551cd8becbba384ae33e6e615a4792649b866036884f4a9a4bb4b0",
+        "scnet/LICENSE.txt": "0bdf1b69335198118ab16cfc50d337b496b8c6d90e83beeaba4643781ab62513",
+        "models/bs_roformer/mel_band_roformer.py": "a28fce62020faad6461176660e012cf5799ae8a26c76fe4b2bc636f5b44b9fc5",
+        "models/bs_roformer/attend.py": "c7abbc40a3fd20ff7f6001fa9f8ee9ad5df6452272712a5e719b8f8468bf2223",
+        "roformer/config.yaml": "f63f38eb1e6e40a7db0dade714a5ae257555dd8748f4e774eae8679275a81926",
+        "roformer/LICENSE.txt": "3282dc057695ef5b9a64909a7092ca40b2c292c232580fc6ace6e5d665cc0207"
+      },
+      "scnet_small": {
+        "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+        "scnet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "models/bs_roformer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "separator_adapters.py": "5f373c575fc3b57fbee496dfac327cee4660a95d211cebb5902605583b569279",
+        "train_screen_worker.py": "796f58c378b55002211656c93c6aeac389fed3bc784f69aec4f3774458141b2e",
+        "scnet/SCNet.py": "85a15ea5d28285a0cf0a24d6266a28d043c5a655d47aa41684ef256d84e7bc4a",
+        "scnet/separation.py": "43402dc6579436d3b5abb921990572684beed8fa10b377a112892b438f40713b",
+        "scnet/utils.py": "03a6311760dad60d7ccbd1a5416a3c10f613c8b9eb9f08691019589a2f692fdf",
+        "scnet/apply.py": "68b60535ad50b9b6cb0da4e4a0e7a269ff1349d345de30e666bdbda3d8fc8a31",
+        "scnet/config.yaml": "bc16895f69551cd8becbba384ae33e6e615a4792649b866036884f4a9a4bb4b0",
+        "scnet/LICENSE.txt": "0bdf1b69335198118ab16cfc50d337b496b8c6d90e83beeaba4643781ab62513",
+        "models/bs_roformer/mel_band_roformer.py": "a28fce62020faad6461176660e012cf5799ae8a26c76fe4b2bc636f5b44b9fc5",
+        "models/bs_roformer/attend.py": "c7abbc40a3fd20ff7f6001fa9f8ee9ad5df6452272712a5e719b8f8468bf2223",
+        "roformer/config.yaml": "f63f38eb1e6e40a7db0dade714a5ae257555dd8748f4e774eae8679275a81926",
+        "roformer/LICENSE.txt": "3282dc057695ef5b9a64909a7092ca40b2c292c232580fc6ace6e5d665cc0207"
+      },
+      "melband_kj": {
+        "kaggle_runtime.py": "8d5d45ee0fd68415dab21dd572f300f8905c6288152648da7b67cab47365f0cf",
+        "scnet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "models/bs_roformer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "separator_adapters.py": "98ea9bb791e87a2a00ae658bf5e22b2dff152850d882b1ef97284b7cb1e4a59e",
+        "train_screen_worker.py": "796f58c378b55002211656c93c6aeac389fed3bc784f69aec4f3774458141b2e",
+        "scnet/SCNet.py": "85a15ea5d28285a0cf0a24d6266a28d043c5a655d47aa41684ef256d84e7bc4a",
+        "scnet/separation.py": "43402dc6579436d3b5abb921990572684beed8fa10b377a112892b438f40713b",
+        "scnet/utils.py": "03a6311760dad60d7ccbd1a5416a3c10f613c8b9eb9f08691019589a2f692fdf",
+        "scnet/apply.py": "68b60535ad50b9b6cb0da4e4a0e7a269ff1349d345de30e666bdbda3d8fc8a31",
+        "scnet/config.yaml": "bc16895f69551cd8becbba384ae33e6e615a4792649b866036884f4a9a4bb4b0",
+        "scnet/LICENSE.txt": "0bdf1b69335198118ab16cfc50d337b496b8c6d90e83beeaba4643781ab62513",
+        "models/bs_roformer/mel_band_roformer.py": "a28fce62020faad6461176660e012cf5799ae8a26c76fe4b2bc636f5b44b9fc5",
+        "models/bs_roformer/attend.py": "c7abbc40a3fd20ff7f6001fa9f8ee9ad5df6452272712a5e719b8f8468bf2223",
+        "roformer/config.yaml": "f63f38eb1e6e40a7db0dade714a5ae257555dd8748f4e774eae8679275a81926",
+        "roformer/LICENSE.txt": "3282dc057695ef5b9a64909a7092ca40b2c292c232580fc6ace6e5d665cc0207"
+      }
+    }
+  },
+  "pending": [
+    "C1-merged C4 harness commit and complete metric/weight pins",
+    "fixed TRAIN parity including vocal track",
+    "C2 exact-row Kaggle waveform staging and content hashes",
+    "actual CUDA account validation",
+    "verdict mapping"
+  ],
+  "audio_opened": false,
+  "scientific_outcomes_opened": false
+}

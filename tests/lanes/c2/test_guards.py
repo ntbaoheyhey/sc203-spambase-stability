@@ -15,6 +15,7 @@ import dispatch_c2 as dispatcher
 import dispatch_io_c2 as io
 import job_c2 as job
 import live_capacity_c2 as capacity
+import budget_c2 as budget
 
 
 class GuardTests(unittest.TestCase):
@@ -246,11 +247,71 @@ class GuardTests(unittest.TestCase):
                 return SimpleNamespace(status=SimpleNamespace(name='QUEUED'))
             def build_kaggle_client(self):
                 return Client()
-        result = capacity.live_capacity('sirvesta128', API())
+        result = capacity.live_capacity('sirvesta128', API(), reader=capacity.ReadThrottle(interval=0))
         self.assertEqual(result['gpu'], 2)
         self.assertEqual(result['cpu'], 1)
         self.assertTrue(result['fully_paginated'])
         self.assertNotIn('unrelated', json.dumps(result))
+
+    def test_capacity_429_retry_retains_same_read(self):
+        from requests.exceptions import HTTPError
+        delays = []
+        error = HTTPError(response=SimpleNamespace(status_code=429, headers={'Retry-After':'7'}))
+        read = unittest.mock.Mock(side_effect=[error, 'QUEUED'])
+        throttle = capacity.ReadThrottle(interval=0, sleep=delays.append)
+        self.assertEqual(throttle(read), 'QUEUED')
+        self.assertEqual(read.call_count, 2)
+        self.assertEqual(delays, [7.0])
+
+    def test_capacity_unreadable_status_cannot_be_skipped(self):
+        from requests.exceptions import HTTPError
+        error = HTTPError(response=SimpleNamespace(status_code=429, headers={}))
+        throttle = capacity.ReadThrottle(interval=0, sleep=lambda _: None)
+        with self.assertRaisesRegex(RuntimeError, 'no admission'):
+            throttle(unittest.mock.Mock(side_effect=error))
+        self.assertEqual(throttle.retries, 3)
+        forbidden = HTTPError(response=SimpleNamespace(status_code=403, headers={}))
+        read = unittest.mock.Mock(side_effect=forbidden)
+        with self.assertRaises(HTTPError):
+            throttle(read)
+        self.assertEqual(read.call_count, 1)
+
+    def test_capacity_pacing_and_long_retry_after(self):
+        from requests.exceptions import HTTPError
+        clock = [0.0]
+        delays = []
+        def sleep(seconds):
+            delays.append(seconds)
+            clock[0] += seconds
+        throttle = capacity.ReadThrottle(interval=1.1, sleep=sleep, clock=lambda: clock[0])
+        throttle(lambda: 1)
+        throttle(lambda: 2)
+        self.assertEqual(delays, [1.1])
+        error = HTTPError(response=SimpleNamespace(status_code=429, headers={'Retry-After':'120'}))
+        with self.assertRaisesRegex(RuntimeError, 'cooldown'):
+            throttle(unittest.mock.Mock(side_effect=error))
+        self.assertTrue(all(delay <= 60 for delay in delays))
+
+    def test_v33_budget_counts_failed_and_ambiguous_allocations(self):
+        folder, row, metadata = self.fixture(status='ERROR')
+        row.update(authority_path=budget.AUTHORITY, timeout_s=3600, requested_session_timeout_s=3600,
+                   gpu_count=2, budget_bucket='E2b', start_utc='2026-11-20T00:00:00Z')
+        metadata['enable_gpu']=True
+        (folder/'manifest.json').write_text(json.dumps(row))
+        (folder/'kernel-metadata.json').write_text(json.dumps(metadata))
+        policy=dict(authority=budget.AUTHORITY,limit_gpu_hours=100,maximum_design_rounds=2,
+                    external_reserved_gpu_hours=30,c2_bucket_limits={'E2b':10})
+        candidate=dict(timeout_s=3600,budget_bucket='E2b',design_round=1)
+        proof=budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy)
+        self.assertEqual(proof['total_reserved_gpu_hours'],34)
+        row['status']='SUBMITTING';(folder/'manifest.json').write_text(json.dumps(row))
+        self.assertEqual(budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy),proof)
+        candidate['timeout_s']=18000
+        with self.assertRaisesRegex(ValueError,'budget exhausted'):
+            budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy)
+        policy['limit_gpu_hours']=101
+        with self.assertRaisesRegex(ValueError,'extended'):
+            budget.admission(self.root,folder.parent/'c2-candidate',candidate,policy)
 
 
 if __name__ == '__main__':

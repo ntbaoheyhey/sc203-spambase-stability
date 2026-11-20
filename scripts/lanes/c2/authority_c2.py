@@ -6,20 +6,59 @@ import subprocess
 from account_pool_c2 import c2_guard
 from dispatch_io_c2 import read_json
 
-INFRASTRUCTURE = {'bootstrap', 'guard-tests', 'metadata-audit', 'design-power'}
+INFRASTRUCTURE = {'bootstrap', 'guard-tests', 'metadata-audit', 'design-power', 'iad-mechanics'}
+SCIENCE = {'iad-train'}
 
 
 def admission(root, folder, manifest):
     c2_guard(manifest['account'], manifest['kernel_ref'])
     assert manifest.get('lane') == 'C2', 'Explicit C2 ownership required'
-    assert manifest.get('purpose') in INFRASTRUCTURE, 'Science locked until blind prereg and cohort authority exist'
-    assert manifest.get('data_scope') == 'NONE', 'Infrastructure cannot expose audio outcomes'
+    purpose = manifest.get('purpose')
+    assert purpose in INFRASTRUCTURE | SCIENCE, 'Unknown C2 run purpose'
     metadata = read_json(folder/'kernel-metadata.json')
     assert metadata['id'] == manifest['kernel_ref'] and metadata['is_private'] is True
     assert metadata['title'] == metadata['id'].split('/')[1], 'New-kernel title must equal exact slug; Kaggle derives initial ref from title'
-    assert metadata['enable_gpu'] is False, 'Initial infrastructure packages are CPU only'
     assert not metadata.get('competition_sources'), 'No official competition test input'
-    assert all('test' not in ref.lower() for ref in metadata['kernel_sources']), 'No test kernels in infrastructure'
+    assert all('test' not in ref.lower() for ref in metadata['kernel_sources']), 'No test kernels in C2 v33'
+    if purpose in INFRASTRUCTURE:
+        assert manifest.get('data_scope') == 'NONE', 'Infrastructure cannot expose audio outcomes'
+        assert metadata['enable_gpu'] is False, 'Infrastructure packages are CPU only'
+    else:
+        assert manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md'
+        assert c2_guard()['version'] >= 3, 'v33 lease required'
+        assert manifest['data_scope'] == 'POOL_TRAIN', 'Training uses POOL_TRAIN only'
+        assert metadata['enable_gpu'] is True
+        assert metadata['dataset_sources'] == [manifest['offline_wheels_ref']]
+        assert manifest['offline_wheels_ref'] == 'sirvesta128/sc203-v25-offline-wheels-20261115'
+        assert manifest['c3_data']['split'] == 'POOL_TRAIN'
+        assert manifest['c3_data']['kernel_ref'].startswith(tuple(a+'/' for a in c2_guard()['leases']['C3']))
+        assert set(metadata['kernel_sources']) == {
+            'aajayagh/sc203-v25-k0-stage-aajayagh-r1', manifest['c3_data']['kernel_ref']}
+        assert manifest['recipe']['lr'] == 1e-4, 'Locked common LR; change both arms prospectively'
+        assert manifest['recipe']['precision'] == 'fp32'
+        assert manifest['recipe']['latent_source'] == 'oracle', 'Sonic latent contract not yet admitted'
+        assert manifest['recipe']['steps'] == 200 and manifest['recipe']['require_sources'] == 8, 'Only real smoke currently admitted'
+        assert manifest['recipe']['no_x'] is False, 'C4 owns the paired DFT0 allocation'
+        c3 = read_json(root/manifest['c3_data']['result_path'])
+        assert hashlib.sha256((root/manifest['c3_data']['result_path']).read_bytes()).hexdigest() == manifest['c3_data']['result_sha256']
+        assert c3['status'] == 'COMPLETE' and c3['n_complete'] == c3['n_requested'] == len(c3['rows']) == 8
+        assert not c3['failures'] and len({r['source_id'] for r in c3['rows']}) == 8
+        assert c3['split_lock_sha256'] == manifest['c3_data']['split_lock_sha256']
+        assert all(r['split'] == 'POOL_TRAIN' and r['inner_split'] == 'train' for r in c3['rows'])
+        proof = read_json(root/manifest['mechanics_proof_path'])
+        assert proof['status'] == 'VERIFIED_IAD_MECHANICS' and proof['full_vae']['pass_']
+        for path in ['src/lanes/c2/iad/'+name for name in ('model.py','data.py','losses.py','train.py','checkpoint.py')]:
+            assert hashlib.sha256((root/path).read_bytes()).hexdigest() == proof['source_hashes'][path], 'Training mechanics changed after verification'
+        assert manifest['budget_policy_path'] == 'outputs/lanes/c2/v33_budget.json'
+        assert any(p['ref'] == manifest['budget_policy_path'] for p in manifest['inputs'])
+        from budget_c2 import admission as budget_admission
+        budget_admission(root, root/folder, manifest, read_json(root/manifest['budget_policy_path']))
+    if manifest['purpose'] == 'iad-mechanics':
+        assert manifest.get('synthetic_only') is True, 'Mechanics must not read scientific waveforms'
+        assert manifest.get('authority_path') == 'docs/lanes/c2/REQUEST_C2_v33.md'
+        assert metadata['kernel_sources'] == ['aajayagh/sc203-v25-k0-stage-aajayagh-r1']
+        assert metadata['dataset_sources'] in ([], ['sirvesta128/sc203-v25-offline-wheels-20261115']), 'Only pinned runtime/model assets for mechanics'
+        assert any(p['ref'] == manifest['authority_path'] for p in manifest['inputs'])
     if manifest['purpose'] == 'design-power':
         assert not metadata['dataset_sources'] and not metadata['kernel_sources'], 'Synthetic power has no data mounts'
         assert metadata.get('enable_internet') is False, 'Synthetic power is offline'
