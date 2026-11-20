@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 
-from dispatch_io import read_json,write_json,read_status,exact_ref_before_submit
+from dispatch_io import read_json,write_json,read_status,exact_ref_before_submit,job_operation
 from kaggle_access import authenticate, quota, output_pages
 
 IMAGE = 'gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01'
@@ -25,6 +25,13 @@ def write(path, value):
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('action', choices=['submit','status','collect'])
     parser.add_argument('folder'); args = parser.parse_args()
+    from guard_c3 import guard
+    guard(folder=args.folder)
+    with job_operation(args.folder):
+        run(args)
+
+
+def run(args):
     root = Path.cwd(); folder = Path(args.folder); path = folder/'manifest.json'
     from guard_c3 import guard, validate_bundle
     guard(folder=folder)
@@ -50,6 +57,8 @@ def main():
         assert metadata['is_private'] is True and metadata['id'].startswith(account+'/sc203-c3-')
         assert metadata['id'] == manifest['kernel_ref']
         gpu = metadata['enable_gpu']
+        from iad_gpu_budget import budget_from_bundle, bounded_timeout, reserve_before_save
+        iad_budget = budget_from_bundle(source, metadata)
         if not gpu:
             active = []
             for other in sorted((root/'outputs/lanes/c3/jobs').glob('*/manifest.json')):
@@ -62,7 +71,7 @@ def main():
                     continue
                 assert row['kernel_ref'].startswith(account+'/sc203-c3-')
                 row['status'] = read_status(account,row['kernel_ref'])
-                row['last_checked_utc'] = now(); write(other,row)
+                # Admission observes other jobs; their own locked operation writes them.
                 if row['status'] not in ['COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
                     active.append(dict(kernel_ref=row['kernel_ref'],status=row['status']))
             assert len(active)<5, 'Known SC203 CPU capacity full; retain package for next free slot'
@@ -80,7 +89,7 @@ def main():
                 if not other_meta['enable_gpu']:continue
                 assert row['kernel_ref'].startswith(account+'/sc203-c3-')
                 state=read_status(account,row['kernel_ref'])
-                row['status']=state;row['last_checked_utc']=now();write(other,row)
+                row['status']=state
                 if state not in ['COMPLETE','ERROR','CANCELLED','CANCEL_ACKNOWLEDGED']:
                     active.append(dict(kernel_ref=row['kernel_ref'],status=state))
             assert len(active)<2, 'Known SC203 GPU capacity full, including queued sessions; do not duplicate or migrate'
@@ -100,7 +109,13 @@ def main():
         if gpu:
             request.machine_shape = 'NvidiaTeslaT4'
         request.docker_image = IMAGE; request.docker_image_pinning_type = 'original'
-        if (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
+        if iad_budget is not None:
+            runtime_limit = bounded_timeout(iad_budget, fresh['available_hours'])
+            manifest['requested_session_timeout_s'] = runtime_limit
+            manifest['gpu_budget'] = iad_budget
+            manifest['session_limit_basis'] = 'C2/C1 explicit IAD scoring reservation; overrides historical FOCUS'
+            manifest['project_quota_cap'] = iad_budget['reserved_gpu_hours']
+        elif (root/'docs/v25/REQUEST_v25j_FOCUS.md').exists():
             # Existing timeout_s remains historical forecast metadata. New
             # sessions use only the platform ceiling and actual available quota.
             runtime_limit=min(43200,int(fresh['available_hours']*3600)) if gpu else 43200
@@ -143,6 +158,8 @@ def main():
         assert live['gpu' if gpu else 'cpu'] < (2 if gpu else 5), 'Live account capacity full'
         lease = c3_guard(account, manifest['kernel_ref'])
         manifest['account_lease_version'] = lease['version']
+        if iad_budget is not None:
+            manifest['gpu_reservation'] = reserve_before_save(iad_budget, manifest, runtime_limit)
         manifest['status'] = 'SUBMITTING'; manifest['start_utc'] = now(); write(path, manifest)
         try:
             with api.build_kaggle_client() as client:

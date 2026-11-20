@@ -1,0 +1,204 @@
+{
+  "job": "c3-v33-e2-full-vocal-draft-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-e2-full-vocal-draft-r1",
+  "status": "PREPARED",
+  "campaign": "v33",
+  "task": "D.7",
+  "created_utc": "2026-11-20T13:09:00.870163+00:00",
+  "timeout_s": 7200,
+  "private_verified": false,
+  "script_sha256": "c9a16352c436fe5711550b58ff31e2aa6edf9539fa60a4798899abe316e1bc0b",
+  "clean_room_commit": "ee154104920ac97944297496be31172ce6c67607",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/E2_FULL_BUDGET_PLAN_v33.md",
+      "sha256": "aaac3dfe9618320973b01476a3353f151812143e1b8df01d016b5803b8d3a142"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/vocal_extractor_v33.json",
+      "sha256": "0953fdb366a1234b1a42a06d914ad08acce3e2f4e35a2e0925e2db0eb26c97ea"
+    },
+    {
+      "ref": "outputs/lanes/c3/requests/paired_e2_p001_full_draft_v33.json",
+      "sha256": "e307a4c7c13282a40e82d680d4410adc4107ce4d95163fbff8e33c5c5e50497d"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/DEV_FIT_rows.jsonl",
+      "sha256": "3c40f1455422084de00e006c1127303f4a4b30b1a674a19390faee03abbb30bc"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/lock.json",
+      "sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    {
+      "ref": "scripts/lanes/c3/iad_gpu_budget.py",
+      "sha256": "2279a143463594289a102c5e49c73b7ea19cc3d70b5d91355a6d46d570d83c9a"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_full_vocal_session_v33.py",
+      "sha256": "00825cfd5c650329a6c0a5e4b154440e4dd267c806be5bcbba6b521aabb36179"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_runtime.py",
+      "sha256": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c3/eval/devfit_score_worker.py",
+      "sha256": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55"
+    },
+    {
+      "ref": "src/lanes/c3/eval/extractors.py",
+      "sha256": "5a611e5f41ca6601ef2f3f00765eb8edfe07400557fdea1a1bb0a0e6363a9991"
+    },
+    {
+      "ref": "src/lanes/c3/eval/lsd.py",
+      "sha256": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7"
+    },
+    {
+      "ref": "src/lanes/c3/eval/manifest_v33.py",
+      "sha256": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7"
+    },
+    {
+      "ref": "src/lanes/c3/eval/msr.py",
+      "sha256": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3"
+    },
+    {
+      "ref": "src/lanes/c3/eval/scorer_v33.py",
+      "sha256": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc"
+    },
+    {
+      "ref": "src/lanes/c3/eval/separator_pins.json",
+      "sha256": "e1f90a89014dec40aa894016264909e9748835124e52d451849ab427026edc3c"
+    },
+    {
+      "ref": "src/lanes/c3/eval/separator_sources.json",
+      "sha256": "4440ad480f9087b132d787e59859252df6d07b9a8ea292159bbd39f6296e268c"
+    },
+    {
+      "ref": "src/lanes/c3/eval/sonicmaster_types.py",
+      "sha256": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce"
+    },
+    {
+      "ref": "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py",
+      "sha256": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348"
+    },
+    {
+      "ref": "src/lanes/c3/eval/vocal_worker_v33.py",
+      "sha256": "c94b69f21826dd1452b49a31450e454e83d7f95c0a8e621c16a4ce4228e4ce42"
+    },
+    {
+      "ref": "src/lanes/c3/full_vocal_session_v33.py",
+      "sha256": "857c6b9e9cb9cee7b2d1c26909215b5e097d4fd7e909597958cd29cca365ec18"
+    },
+    {
+      "ref": "src/lanes/c3/latent/transport.py",
+      "sha256": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+    },
+    {
+      "ref": "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py",
+      "sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/iad_gpu_budget.py": "2279a143463594289a102c5e49c73b7ea19cc3d70b5d91355a6d46d570d83c9a",
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_full_vocal_session_v33.py": "00825cfd5c650329a6c0a5e4b154440e4dd267c806be5bcbba6b521aabb36179",
+    "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/eval/c1_runtime.py": "503c096c4e79a4768aaa1a79bcd0ee00d43d86469e2cd6a04f59feaeb8a272d1",
+    "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/eval/devfit_score_worker.py": "a5e812453fa51675d4a80231d3e04b1bb944a78e05ad6fa650dd6ae3b71c6a55",
+    "src/lanes/c3/eval/extractors.py": "5a611e5f41ca6601ef2f3f00765eb8edfe07400557fdea1a1bb0a0e6363a9991",
+    "src/lanes/c3/eval/lsd.py": "95ba497acabb5a0de4ef9273ed138a21bf8f6ecba7a42cd3350ee023bbd342c7",
+    "src/lanes/c3/eval/manifest_v33.py": "2646bc3706244bb74ccd5236ac25754e81fadef69dc8564f4d778f6d5f6281c7",
+    "src/lanes/c3/eval/msr.py": "01491f6d9976a5c279447a711cb92477fd6ee7056767b8e5f47762535f6ed1f3",
+    "src/lanes/c3/eval/scorer_v33.py": "2503c17cb9dd21d907eb3befeb94051c0f3974b68ce30af4f4602034814715dc",
+    "src/lanes/c3/eval/separator_pins.json": "e1f90a89014dec40aa894016264909e9748835124e52d451849ab427026edc3c",
+    "src/lanes/c3/eval/separator_sources.json": "4440ad480f9087b132d787e59859252df6d07b9a8ea292159bbd39f6296e268c",
+    "src/lanes/c3/eval/sonicmaster_types.py": "d5b98954283c488e3e171ef88388dc4c53648924627e062d272401aa00a10fce",
+    "src/lanes/c3/eval/vendor/msrkit/calculate_metrics.py": "f4df618294a500a9331e8e6b3e14db03ae9d0a705e417b606cec786fb683f348",
+    "src/lanes/c3/eval/vocal_worker_v33.py": "c94b69f21826dd1452b49a31450e454e83d7f95c0a8e621c16a4ce4228e4ce42",
+    "src/lanes/c3/full_vocal_session_v33.py": "857c6b9e9cb9cee7b2d1c26909215b5e097d4fd7e909597958cd29cca365ec18",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/vendor/sonicmaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456"
+  },
+  "collect_roots": [
+    "c3-v33-full-vocal",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-full-vocal/result.json",
+  "collect_paths": [
+    "c3-v33-full-vocal/result.json",
+    "c3-v33-full-vocal/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-full-vocal/items/1184762_deg1/record.json",
+    "c3-v33-full-vocal/items/1184762_deg2/record.json",
+    "c3-v33-full-vocal/items/1184762_deg3/record.json",
+    "c3-v33-full-vocal/items/1184762_deg4/record.json",
+    "c3-v33-full-vocal/items/1184762_deg5/record.json",
+    "c3-v33-full-vocal/items/1184762_deg6/record.json",
+    "c3-v33-full-vocal/items/1184762_deg7/record.json",
+    "c3-v33-full-vocal/items/1290444_deg1/record.json",
+    "c3-v33-full-vocal/items/1290444_deg2/record.json",
+    "c3-v33-full-vocal/items/1290444_deg3/record.json",
+    "c3-v33-full-vocal/items/1290444_deg4/record.json",
+    "c3-v33-full-vocal/items/1290444_deg5/record.json",
+    "c3-v33-full-vocal/items/1290444_deg6/record.json",
+    "c3-v33-full-vocal/items/1290444_deg7/record.json",
+    "c3-v33-full-vocal/items/1492585_deg1/record.json",
+    "c3-v33-full-vocal/items/1492585_deg2/record.json",
+    "c3-v33-full-vocal/items/1492585_deg3/record.json",
+    "c3-v33-full-vocal/items/1492585_deg4/record.json",
+    "c3-v33-full-vocal/items/1492585_deg5/record.json",
+    "c3-v33-full-vocal/items/1492585_deg6/record.json",
+    "c3-v33-full-vocal/items/1492585_deg7/record.json",
+    "c3-v33-full-vocal/items/1683638_deg1/record.json",
+    "c3-v33-full-vocal/items/1683638_deg2/record.json",
+    "c3-v33-full-vocal/items/1683638_deg3/record.json",
+    "c3-v33-full-vocal/items/1683638_deg4/record.json",
+    "c3-v33-full-vocal/items/1683638_deg5/record.json",
+    "c3-v33-full-vocal/items/1683638_deg6/record.json",
+    "c3-v33-full-vocal/items/1683638_deg7/record.json",
+    "c3-v33-full-vocal/progress.json",
+    "c3-v33-full-vocal/main/c3-v33-devfit-scores/result.json",
+    "c3-v33-full-vocal/main/c3-v33-devfit-scores/rows.jsonl",
+    "c3-v33-full-vocal/main/worker.log",
+    "c3-v33-full-vocal/main/runtime-lock.json",
+    "c3-v33-full-vocal/main/offline-bootstrap/result.json",
+    "c3-v33-full-vocal/vocal/c3-v33-vocal/result.json",
+    "c3-v33-full-vocal/vocal/c3-v33-vocal/rows.jsonl",
+    "c3-v33-full-vocal/vocal/worker.log",
+    "c3-v33-full-vocal/vocal/runtime-lock.json",
+    "c3-v33-full-vocal/vocal/offline-bootstrap/result.json"
+  ],
+  "gpu_budget": {
+    "campaign": "C2-v33-E2-E3-render-eval",
+    "stage": "E2",
+    "submission_authorized": false,
+    "authorized_by": "C2",
+    "authorization_message_id": "PENDING",
+    "reservation_id": "DRAFT-e2-combined",
+    "allocated_gpu_count": 2,
+    "server_timeout_seconds": 7200,
+    "reserved_gpu_hours": 4,
+    "failure_refund_allowed": false,
+    "minimum_session_seconds": 7200
+  },
+  "submission_requires_budget_authorization": true
+}

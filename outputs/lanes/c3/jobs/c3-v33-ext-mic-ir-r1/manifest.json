@@ -1,0 +1,248 @@
+{
+  "job": "c3-v33-ext-mic-ir-r1",
+  "account": "cementtttt",
+  "kernel_ref": "cementtttt/sc203-c3-v33-ext-mic-ir-r1",
+  "status": "COMPLETE",
+  "campaign": "v33",
+  "task": "D.6",
+  "created_utc": "2026-11-20T12:32:05.321201+00:00",
+  "timeout_s": 43200,
+  "private_verified": true,
+  "script_sha256": "c451614bed11a610d6ede06c9bd5f113aa3577802301388e9b9d077440c5e152",
+  "clean_room_commit": "6bd1784357afac9689f6fe200e0c070717e44866",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "docs/lanes/c3/EXT_LICENSE_v33.md",
+      "sha256": "e36704717abbbb1535480fa2af40b48a7e3b43fed6131393931f5ea8774e0207"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/ext_asset_names_from_train_v33.json",
+      "sha256": "a8ea6e98043bc2fa29ff3742e0611a7e61dcb4c1d38342958333f0c6e5775612"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/poliphone_archive_catalog_v33.json",
+      "sha256": "5896f99e034090b8464e6d2312b4bf965fc88ee976dc1c247d42c4e2b24f0a0a"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/poliphone_license_v33.json",
+      "sha256": "9c3de4405a60fa3e120f5bca4ecceaadcd7ffa00fcdeb82edd429875ea1db4c1"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_poliphone_v33.py",
+      "sha256": "658d17a784d4734c7d101a977ec18be63cc4c3e0ae2758aca2f8f2b19978e7f1"
+    },
+    {
+      "ref": "src/lanes/c3/stage_poliphone_v33.py",
+      "sha256": "3e9c69e28dc336f49c5d719fe88748f3934c2d67460464b45e27208f905d5e74"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_poliphone_v33.py": "658d17a784d4734c7d101a977ec18be63cc4c3e0ae2758aca2f8f2b19978e7f1",
+    "src/lanes/c3/stage_poliphone_v33.py": "3e9c69e28dc336f49c5d719fe88748f3934c2d67460464b45e27208f905d5e74"
+  },
+  "collect_roots": [
+    "c3-v33-ext-mic-ir",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-ext-mic-ir/result.json",
+  "collect_paths": [
+    "c3-v33-ext-mic-ir/result.json",
+    "c3-v33-ext-mic-ir/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-ext-mic-ir/items/IR_xiaomi_12_pro/record.json",
+    "c3-v33-ext-mic-ir/items/IR_huawei_nova_9/record.json",
+    "c3-v33-ext-mic-ir/items/IR_iphone_13/record.json",
+    "c3-v33-ext-mic-ir/items/IR_xiaomi_12_x/record.json",
+    "c3-v33-ext-mic-ir/items/IR_rog_phone_3/record.json",
+    "c3-v33-ext-mic-ir/items/IR_moto_edge_20/record.json",
+    "c3-v33-ext-mic-ir/items/IR_moto_g9_power/record.json",
+    "c3-v33-ext-mic-ir/items/IR_rog_phone_5/record.json",
+    "c3-v33-ext-mic-ir/items/IR_iphone_12_mini/record.json",
+    "c3-v33-ext-mic-ir/items/IR_realme_gt/record.json",
+    "c3-v33-ext-mic-ir/items/IR_huawei_p30/record.json",
+    "c3-v33-ext-mic-ir/items/IR_redmagic/record.json",
+    "c3-v33-ext-mic-ir/items/IR_poco_m4_pro/record.json",
+    "c3-v33-ext-mic-ir/items/IR_huawei_nova_9_se/record.json",
+    "c3-v33-ext-mic-ir/items/IR_moto_edge_30/record.json",
+    "c3-v33-ext-mic-ir/items/IR_poco_x4_pro/record.json",
+    "c3-v33-ext-mic-ir/items/IR_redmi_note_11/record.json",
+    "c3-v33-ext-mic-ir/items/IR_xiaomi_12/record.json",
+    "c3-v33-ext-mic-ir/items/IR_iphone_xs_max/record.json",
+    "c3-v33-ext-mic-ir/items/IR_oneplus_nord/record.json"
+  ],
+  "submission_commit": "172ed11241c02d11398ad314d565600b178d8ad9",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T12:33:59.336505+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T12:34:02.729156+00:00",
+    "kernel_ref": "cementtttt/sc203-c3-v33-ext-mic-ir-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "cementtttt",
+      "pages": 2,
+      "scoped_refs": 88,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T12:35:27.926495+00:00",
+    "account": "cementtttt",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 114,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T12:35:27.948266+00:00",
+  "version": 1,
+  "kernel_id": 146197624,
+  "last_checked_utc": "2026-11-20T12:37:05.784333+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-c3-v33-ext-mic-ir-r1",
+    "bytes": 954,
+    "sha256": "9dd3878a0306fd8b6ebfb129a5a622b645bb2dcb15316ce70dcd068d5acedfdf",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 954,
+    "sha256": "9dd3878a0306fd8b6ebfb129a5a622b645bb2dcb15316ce70dcd068d5acedfdf",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_huawei_nova_9/record.json",
+      "bytes": 797,
+      "sha256": "f01ed46fcba6d0d44e9a79a1f263730bb1d89b4450ac33ffae3084ea55640954"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_huawei_nova_9_se/record.json",
+      "bytes": 805,
+      "sha256": "b6cb7fbdb2f4f2a2dab7f5f8db9396400214b4e168e88cfe03cb272fccd32638"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_huawei_p30/record.json",
+      "bytes": 792,
+      "sha256": "3100d622d72249d01442136991970630ff8a4eeb5716cef9a25bd2faec8000f8"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_iphone_12_mini/record.json",
+      "bytes": 800,
+      "sha256": "dd8011504cfa0bbe4122a60966105b5a18dd5101767bd3149504b2ce676707f7"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_iphone_13/record.json",
+      "bytes": 790,
+      "sha256": "7e10df81e8429ef837ec459afe13e9394355faab23df22ff88fee1a4314da9cc"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_iphone_xs_max/record.json",
+      "bytes": 799,
+      "sha256": "d212bad1f8ee69a03ea3ff3a5fbeeaf132b959cb47595771dfbf8748bed5c412"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_moto_edge_20/record.json",
+      "bytes": 793,
+      "sha256": "82a6bd43c6aa1812eaa9e73492153e1cefbc2294f38920bcf560fc803268d528"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_moto_edge_30/record.json",
+      "bytes": 797,
+      "sha256": "8ec57257e8b08f44126a64bfbf92f11ec16b069201b2a8fcabec585111376685"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_moto_g9_power/record.json",
+      "bytes": 797,
+      "sha256": "4b7226ef7949b69f69e6d5843116d4072c34f718ce08b5878d0c2c2ab1645d83"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_oneplus_nord/record.json",
+      "bytes": 797,
+      "sha256": "b8034bcacc9724791a6c292333157d7c1fc2912b5af760833e893e0469e30e7e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_poco_m4_pro/record.json",
+      "bytes": 795,
+      "sha256": "c63726bd7f99ccc82afe77d8818de1112d7bc751bdfbd2d5ae8cc5267250330c"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_poco_x4_pro/record.json",
+      "bytes": 795,
+      "sha256": "b3e2e2675d0763520b1c2cc2bd4cdcedcbc8de82e02f3a19003dadc8543e1ec5"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_realme_gt/record.json",
+      "bytes": 790,
+      "sha256": "c70526b5cb2dae65e78813b1851e588f2989772f8a607c78d8632469e159904b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_redmagic/record.json",
+      "bytes": 788,
+      "sha256": "8b91be568b4638782097bb56af75ab073e34a0c1b22d7b5ca86e062d0a0def1e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_redmi_note_11/record.json",
+      "bytes": 799,
+      "sha256": "1f682ad7982b0aa35d549cc418a5b316a0526e1d03a6ef18f6bb2c328225a868"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_rog_phone_3/record.json",
+      "bytes": 793,
+      "sha256": "25a4788412fdd3e77416afa50b998df7daa65376fb433accf4a5f734aaee3a76"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_rog_phone_5/record.json",
+      "bytes": 794,
+      "sha256": "33b0c00cefb08b215cd32f6d0fcc283630558bc8f0a757d866b040cab696217f"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_xiaomi_12/record.json",
+      "bytes": 790,
+      "sha256": "94ff160d8029425c1f71fb4cdc72dbb59ee6eb2351755db1c69cae57afcd7234"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_xiaomi_12_pro/record.json",
+      "bytes": 798,
+      "sha256": "a329ed8822f4ffa62f1e2bf8acf4dad560e52fd8958b3f13ba1d349ce61e525b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/items/IR_xiaomi_12_x/record.json",
+      "bytes": 794,
+      "sha256": "1e8c01484c2d1abe9784a58cf5443568d5ee0f4bf21829fe549e3dfcc6ff2905"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-ext-mic-ir-r1/collected/c3-v33-ext-mic-ir/result.json",
+      "bytes": 16235,
+      "sha256": "8ec1994f084790a36e7c22e8a665470a070ba6025821124d10ad8df012f1e1c7"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T12:37:13.424544+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.00194693630916665,
+  "worker_status": "COMPLETE",
+  "failure_cause": null
+}

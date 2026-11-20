@@ -71,9 +71,11 @@ def cycle(held_accounts=(), collect_only=False):
         # An uncertain save stays intact while its owner is explicitly held.
         # Other live jobs on that owner may still be polled and collected.
         if row['status'] in ACTIVE and not (row['account'] in held_accounts and row['status']=='SUBMITTING'):
-            row['status']=read_status(row['account'],row['kernel_ref'])
-            row['last_checked_utc']=datetime.now(timezone.utc).isoformat()
-            write_json(path,row)
+            # Kaggle authentication owns process-global environment/singletons.
+            # Each owner poll gets a fresh process; never switch account state in
+            # this long-lived collector or infer a remote state after a failed read.
+            command('scripts/lanes/c3/job_c3.py','status',str(path.parent))
+            row=read_json(path)
         if row['status'] in ACTIVE:
             (gpu_counts if gpu else counts)[row['account']]+=1
         if candidate(path):

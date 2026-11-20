@@ -1,0 +1,128 @@
+{
+  "job": "c3-v33-metric-assets-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-metric-assets-r1",
+  "status": "COMPLETE",
+  "campaign": "v33",
+  "task": "D.3",
+  "created_utc": "2026-11-20T11:14:58.631779+00:00",
+  "timeout_s": 43200,
+  "private_verified": true,
+  "script_sha256": "79c88eb8cc6673ef468a6c3d031d211011553ba4457695d35f0d64a62af7d439",
+  "clean_room_commit": "accfb05b554fe4a2b0834649d5802b69a2844a35",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_metric_assets_v33.py",
+      "sha256": "24cd4404dfb52e9744046f79411726b2e7d20dd056108cf24416397024bbff04"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_metric_pins.json",
+      "sha256": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f"
+    },
+    {
+      "ref": "src/lanes/c3/eval/c1_sources.json",
+      "sha256": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8"
+    },
+    {
+      "ref": "src/lanes/c3/stage_metric_assets_v33.py",
+      "sha256": "0dc9eaa352363f5dcc0921be0f32d41ee4a820842243e10f335854632a2bbd2e"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_metric_assets_v33.py": "24cd4404dfb52e9744046f79411726b2e7d20dd056108cf24416397024bbff04",
+    "src/lanes/c3/eval/c1_metric_pins.json": "6f4eca1f12b97d55d40b959590597925682d60dc103ed2ff0242851855d0c88f",
+    "src/lanes/c3/eval/c1_sources.json": "46ca37a1575731b24f6db1ca8c8f671a5fbae56f77b348407e36c12ac1700ed8",
+    "src/lanes/c3/stage_metric_assets_v33.py": "0dc9eaa352363f5dcc0921be0f32d41ee4a820842243e10f335854632a2bbd2e"
+  },
+  "collect_roots": [
+    "c3-v33-metric-assets",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-metric-assets/result.json",
+  "collect_paths": [
+    "c3-v33-metric-assets/result.json",
+    "c3-v33-metric-assets/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-metric-assets/metric-cache-manifest.json"
+  ],
+  "submission_commit": "02f75ef96b232870ef8387ae9d9824ff7f75c6c9",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T11:16:56.855617+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T11:16:58.802029+00:00",
+    "kernel_ref": "vanthinhh/sc203-c3-v33-metric-assets-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "vanthinhh",
+      "pages": 2,
+      "scoped_refs": 66,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T11:18:01.691500+00:00",
+    "account": "vanthinhh",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 96,
+    "pages": 2,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T11:18:01.699612+00:00",
+  "version": 1,
+  "kernel_id": 146186735,
+  "last_checked_utc": "2026-11-20T11:24:58.904637+00:00",
+  "remote_log": {
+    "kernel_ref": "vanthinhh/sc203-c3-v33-metric-assets-r1",
+    "bytes": 1101,
+    "sha256": "0667e135da8ee1a787a380685e4447d59d2bef2e1dd6b72013baf442a82d5d16",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 1101,
+    "sha256": "0667e135da8ee1a787a380685e4447d59d2bef2e1dd6b72013baf442a82d5d16",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-metric-assets-r1/collected/c3-v33-metric-assets/metric-cache-manifest.json",
+      "bytes": 1394,
+      "sha256": "d3adbd7bcb97f4e399c93d1dcccafa6af3b5a7dd75fdcafa5e99783343f180fd"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-metric-assets-r1/collected/c3-v33-metric-assets/result.json",
+      "bytes": 1228,
+      "sha256": "d764fdfffe50c15f3611a50cbe9c942154f4375ac40b1db8879beaf85d1fe304"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T11:25:00.309913+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.018207704485555552,
+  "worker_status": "COMPLETE",
+  "failure_cause": null
+}

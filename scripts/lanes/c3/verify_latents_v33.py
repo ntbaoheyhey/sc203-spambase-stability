@@ -7,7 +7,10 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 import zlib
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 
 def sha(raw):return hashlib.sha256(raw).hexdigest()
@@ -39,12 +42,21 @@ def main():
     assert result['metrics_computed']==0 and result['audio_or_latents_local_to_mac'] is False
     for key in ['contract_sha256','split_lock_sha256','engine']:assert result[key]==spec[key]
     records=[];total=0;parity=[]
+    retained = {r['row_id']: r['sha256'] for r in spec.get('resume_receipts', [])}
+    if spec.get('parent_source_hashes'):
+        from src.lanes.c3.staged_latents_v33 import validate_extension
+        validate_extension(spec)
     for summary in result['items']:
         expected=requested[summary['row_id']]
         record_path=path.parent/'items'/summary['row_id']/'record.json';data=record_path.read_bytes()
         assert sha(data)==summary['record_sha256'];r=json.loads(data)
         for key,value in expected.items():assert r[key]==value,key
-        for key in ['source_hashes','contract_sha256','split_lock_sha256','dataset_revision','engine']:assert r[key]==spec[key]
+        if spec.get('parent_source_hashes') and r['row_id'] in retained:
+            assert sha(data) == retained[r['row_id']]
+            assert r['source_hashes'] == spec['parent_source_hashes']
+        else:
+            assert r['source_hashes'] == spec['source_hashes']
+        for key in ['contract_sha256','split_lock_sha256','dataset_revision','engine']:assert r[key]==spec[key]
         assert r['latent_shape']==[2,64,645] and r['latent_dtype']=='float32'
         assert r['starts']==[0,880640] and r['valid_samples']==[1320960,442360]
         assert r['input_frames']==1323000 and r['score_support']==[0,1320960]
@@ -69,7 +81,9 @@ def main():
         author_cli_parity=parity,latent_shape=[2,64,645],dtype='float32',runtime=result['runtime'],
         worker_wall_s=result['wall_s'],allocated_two_gpu_hours=m.get('gpu_hours'),
         local_tensor_or_audio_read=False,consumer_file_and_tensor_checks='PENDING_ON_KAGGLE',
-        numerical_resume='PENDING',scope='Runtime/data smoke; not scientific metric or training result')
+        numerical_resume='PENDING',parent_result=spec.get('parent_result'),
+        staged_inputs=spec.get('staged_inputs'),preserved_original_records=len(retained),
+        scope='Runtime/data smoke; not scientific metric or training result')
     dest=Path('outputs/lanes/c3/provenance')/(args.job+'_verified.json')
     dest.write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt))
 

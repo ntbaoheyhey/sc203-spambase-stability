@@ -1,0 +1,445 @@
+{
+  "job": "c3-v33-stage-train-missing52-r1",
+  "account": "cementtttt",
+  "kernel_ref": "cementtttt/sc203-c3-v33-stage-train-missing52-r1",
+  "status": "COMPLETE",
+  "campaign": "v33",
+  "task": "D.2",
+  "created_utc": "2026-11-20T12:09:55.397921+00:00",
+  "timeout_s": 43200,
+  "private_verified": true,
+  "script_sha256": "b83042c0e9299a5f68e0fcd9156fc7bb2edc84d1023ad2c6f4fae99b2cce6d35",
+  "clean_room_commit": "5ae92d0d01572f5083c890803cc17a0b1c20e9e4",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-latent-train-p000-r2/collected/c3-v33-latents/result.json",
+      "sha256": "f1d83716ab1349653ca25f9fc804e17df084a952aa22ff1eb741aeb98d180211"
+    },
+    {
+      "ref": "outputs/lanes/c3/jobs/c3-v33-latent-train-p000-r2/run.py",
+      "sha256": "4badf171a46d61a7fa0f2590dd06605cbb37a5558d89b4e64d84507c5888abc0"
+    },
+    {
+      "ref": "outputs/lanes/c3/provenance/c3-v33-latent-train-p000-r2_verified.json",
+      "sha256": "23831d8390d8d499ba286aaa4e01d45ad170c6dfdae211e267a60c0c2264b2fc"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/lock.json",
+      "sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_missing_inputs_v33.py",
+      "sha256": "91bd0409d86e5d8771fc8fbdb68132edc5042d4a8bf405d94ad6fc958eab3292"
+    },
+    {
+      "ref": "src/lanes/c3/latent/transport.py",
+      "sha256": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+    },
+    {
+      "ref": "src/lanes/c3/latent/worker.py",
+      "sha256": "596850014b74198c8063c80d2f665ae0582a8ebdbce3189f93b6ac973f3ebb1a"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_missing_inputs_v33.py": "91bd0409d86e5d8771fc8fbdb68132edc5042d4a8bf405d94ad6fc958eab3292",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/latent/worker.py": "596850014b74198c8063c80d2f665ae0582a8ebdbce3189f93b6ac973f3ebb1a"
+  },
+  "collect_roots": [
+    "c3-v33-waveforms",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-waveforms/result.json",
+  "collect_paths": [
+    "c3-v33-waveforms/result.json",
+    "c3-v33-waveforms/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-waveforms/items/1885270_deg4/record.json",
+    "c3-v33-waveforms/items/1759035_deg4/record.json",
+    "c3-v33-waveforms/items/1843764_deg2/record.json",
+    "c3-v33-waveforms/items/2028500_deg2/record.json",
+    "c3-v33-waveforms/items/789532_deg6/record.json",
+    "c3-v33-waveforms/items/1686213_deg4/record.json",
+    "c3-v33-waveforms/items/1652980_deg2/record.json",
+    "c3-v33-waveforms/items/1066382_deg6/record.json",
+    "c3-v33-waveforms/items/1767214_deg2/record.json",
+    "c3-v33-waveforms/items/1533783_deg1/record.json",
+    "c3-v33-waveforms/items/1545278_deg3/record.json",
+    "c3-v33-waveforms/items/667603_deg7/record.json",
+    "c3-v33-waveforms/items/661600_deg3/record.json",
+    "c3-v33-waveforms/items/38391_deg3/record.json",
+    "c3-v33-waveforms/items/1309564_deg4/record.json",
+    "c3-v33-waveforms/items/2218197_deg7/record.json",
+    "c3-v33-waveforms/items/2006439_deg6/record.json",
+    "c3-v33-waveforms/items/1539776_deg2/record.json",
+    "c3-v33-waveforms/items/1394454_deg3/record.json",
+    "c3-v33-waveforms/items/1851950_deg4/record.json",
+    "c3-v33-waveforms/items/1803165_deg6/record.json",
+    "c3-v33-waveforms/items/677014_deg3/record.json",
+    "c3-v33-waveforms/items/1850641_deg3/record.json",
+    "c3-v33-waveforms/items/1916154_deg6/record.json",
+    "c3-v33-waveforms/items/2142199_deg6/record.json",
+    "c3-v33-waveforms/items/1118660_deg6/record.json",
+    "c3-v33-waveforms/items/1652633_deg7/record.json",
+    "c3-v33-waveforms/items/1594970_deg3/record.json",
+    "c3-v33-waveforms/items/1610556_deg7/record.json",
+    "c3-v33-waveforms/items/1313429_deg5/record.json",
+    "c3-v33-waveforms/items/1652233_deg5/record.json",
+    "c3-v33-waveforms/items/1482150_deg2/record.json",
+    "c3-v33-waveforms/items/2194987_deg7/record.json",
+    "c3-v33-waveforms/items/318695_deg5/record.json",
+    "c3-v33-waveforms/items/1907871_deg6/record.json",
+    "c3-v33-waveforms/items/1803923_deg1/record.json",
+    "c3-v33-waveforms/items/1476834_deg6/record.json",
+    "c3-v33-waveforms/items/1356548_deg6/record.json",
+    "c3-v33-waveforms/items/1692422_deg1/record.json",
+    "c3-v33-waveforms/items/1280426_deg3/record.json",
+    "c3-v33-waveforms/items/1097503_deg2/record.json",
+    "c3-v33-waveforms/items/1953310_deg7/record.json",
+    "c3-v33-waveforms/items/1920678_deg3/record.json",
+    "c3-v33-waveforms/items/721180_deg2/record.json",
+    "c3-v33-waveforms/items/2138488_deg2/record.json",
+    "c3-v33-waveforms/items/1479659_deg5/record.json",
+    "c3-v33-waveforms/items/1686151_deg5/record.json",
+    "c3-v33-waveforms/items/174000_deg5/record.json",
+    "c3-v33-waveforms/items/1587881_deg6/record.json",
+    "c3-v33-waveforms/items/1533523_deg4/record.json",
+    "c3-v33-waveforms/items/1913447_deg2/record.json",
+    "c3-v33-waveforms/items/1509827_deg7/record.json"
+  ],
+  "submission_commit": "830609b8cd21aff4ea5b9c6954215ceb0239c09b",
+  "capacity_before": {
+    "observed_utc": "2026-11-20T12:14:21.120952+00:00",
+    "known_active": [],
+    "limit": 5,
+    "scope": "known C3 CPU sessions; server remains authoritative"
+  },
+  "requested_session_timeout_s": 43200,
+  "session_limit_basis": "Kaggle platform ceiling / actual quota; no project cap",
+  "project_quota_cap": null,
+  "exact_ref_pre_submit": {
+    "observed_utc": "2026-11-20T12:14:22.787227+00:00",
+    "kernel_ref": "cementtttt/sc203-c3-v33-stage-train-missing52-r1",
+    "status": "ABSENT_IN_AUTHENTICATED_SC203_PROFILE",
+    "status_http": 403,
+    "profile": {
+      "account": "cementtttt",
+      "pages": 2,
+      "scoped_refs": 87,
+      "dropped_out_of_scope": 0,
+      "fully_paginated": true
+    },
+    "read_only": true
+  },
+  "live_capacity_before": {
+    "observed_utc": "2026-11-20T12:15:45.278447+00:00",
+    "account": "cementtttt",
+    "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+    "inventory_count": 113,
+    "pages": 3,
+    "fully_paginated": true,
+    "active": [],
+    "out_of_scope_active_count": 0,
+    "cpu": 0,
+    "gpu": 0,
+    "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+  },
+  "account_lease_version": 3,
+  "start_utc": "2026-11-20T12:15:45.286830+00:00",
+  "version": 1,
+  "kernel_id": 146194941,
+  "last_checked_utc": "2026-11-20T12:22:41.196366+00:00",
+  "remote_log": {
+    "kernel_ref": "cementtttt/sc203-c3-v33-stage-train-missing52-r1",
+    "bytes": 8312,
+    "sha256": "11c6ce07f87083d8507d21944793400b276fdb4bdbbb89fd4695f7369454eb06",
+    "normalization": "URLs redacted; output-page logs joined by newline"
+  },
+  "local_log": {
+    "bytes": 8312,
+    "sha256": "11c6ce07f87083d8507d21944793400b276fdb4bdbbb89fd4695f7369454eb06",
+    "normalization": "remote_log with absolute runtime roots and token-like text redacted; remote original retained"
+  },
+  "outputs": [
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1066382_deg6/record.json",
+      "bytes": 1692,
+      "sha256": "6aed6d21a44c7a2c4c832b04d5006ba7bcbff804d2fc85834170b79bd39d79ae"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1097503_deg2/record.json",
+      "bytes": 1603,
+      "sha256": "b0efd571cc1587c8beeac73bd884e8f966cc520ab86c79a58a1f7b29a01f75a2"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1118660_deg6/record.json",
+      "bytes": 1768,
+      "sha256": "83447bd3719bbcb24f4466903be5d4566e6f76c7207095acf350ee68e1c34a45"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1280426_deg3/record.json",
+      "bytes": 1744,
+      "sha256": "d539061981a2eda520c0201d8f8662c7469c39d01c7abb4b6ce09b78b4233d81"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1309564_deg4/record.json",
+      "bytes": 1653,
+      "sha256": "d528c6259b54f670190ff526fbe8a30faf4086faf8b43ee9666d5324f1b0d27d"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1313429_deg5/record.json",
+      "bytes": 1932,
+      "sha256": "61a550b6c37001c5efc8866567a094c68a42be8dfef7509937cfe7858a4c5dc2"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1356548_deg6/record.json",
+      "bytes": 1765,
+      "sha256": "0fd0022cdc1a730bdf915ea10ccfa12925a20e99beb6fb621cf629e13e382d4b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1394454_deg3/record.json",
+      "bytes": 1644,
+      "sha256": "93d55133ed15303cf1f699214c2dd31b8d081281ea5e2cf27244c4973408b19e"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1476834_deg6/record.json",
+      "bytes": 1727,
+      "sha256": "724296c8c830f40c1b5b7fd1d77cf404fef077c727367ea271c13799867c6a48"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1479659_deg5/record.json",
+      "bytes": 1719,
+      "sha256": "2e889db21ff4c47ea7aeb6529ce76fc90cfa1913b872b43d6ece90a10a599d3a"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1482150_deg2/record.json",
+      "bytes": 1596,
+      "sha256": "303b6c37ed48ca450edde34a265b408b50276f9d3bc709132ca42a85982420ea"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1509827_deg7/record.json",
+      "bytes": 5927,
+      "sha256": "7078bdfb31b9d0c7d6c92cdec291466f6e77a524f2be36e5614921ad1ffd276b"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1533523_deg4/record.json",
+      "bytes": 1654,
+      "sha256": "a5919d402e3a494c532c3ac7f9b20c14bc936f1315bf7a1087b3de3383cba486"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1533783_deg1/record.json",
+      "bytes": 1634,
+      "sha256": "ca019c9ee700d9f60721e4e1084aa8a84228d6de1a3e07a0b37f8249ceb9f5ad"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1539776_deg2/record.json",
+      "bytes": 1595,
+      "sha256": "4e4d3f5c84484dd51b3bb9dcad7b1dbdcfd638a3905d8d2390b7145c1bd5b42c"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1545278_deg3/record.json",
+      "bytes": 1926,
+      "sha256": "91649a60536ce8d3bac3bfab682e7ce4aff336e209fd30384d391144232d7369"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1587881_deg6/record.json",
+      "bytes": 5861,
+      "sha256": "33c3d56e4b7a9cda99e49507b9f25519f912d0f1e1a1e7ea44b5a315059bd957"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1594970_deg3/record.json",
+      "bytes": 1652,
+      "sha256": "5705d629156c8f7f580b1f71d6c066ebfb447d3c25ad9d637d9c76897d4e230f"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1610556_deg7/record.json",
+      "bytes": 5900,
+      "sha256": "97d209f763a19c6e23873efa6ab8b55af43e21bb9da2e7ce543453baa851a517"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1652233_deg5/record.json",
+      "bytes": 1717,
+      "sha256": "1807daff644da80837b39b6ad47c7c8fe3da6fbcfd6f8526cf25fdbbac059462"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1652633_deg7/record.json",
+      "bytes": 2049,
+      "sha256": "c6cd5348ab950c96afb360abf079419fe6443f1dc73524903bbf56ba5e582051"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1652980_deg2/record.json",
+      "bytes": 1723,
+      "sha256": "145fd5a12957428cbc56395fba38340addae155d6eaa88c55ea7a636a4a3c93c"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1686151_deg5/record.json",
+      "bytes": 1749,
+      "sha256": "eb379f9d34d683d09f8884388dc4f72d351d657d174848e98ada3845d46d1fa4"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1686213_deg4/record.json",
+      "bytes": 1592,
+      "sha256": "987ccc96e02aed7de3762ed53a61f37a48e4efb6725fe73a1334540e1f443b14"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1692422_deg1/record.json",
+      "bytes": 1589,
+      "sha256": "d896c1eb352955df53affb246c7a0e89e3d15ee3498ad11be7f3628b3059c336"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/174000_deg5/record.json",
+      "bytes": 1739,
+      "sha256": "c617e94369e1862e86265c8d310f56628d30d50a795085441b9fefb6c5b1c5cc"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1759035_deg4/record.json",
+      "bytes": 1928,
+      "sha256": "0ea301237745b9858bd742e3abf150996ae3a22ed8f69ec01e2b5b6e72528a36"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1767214_deg2/record.json",
+      "bytes": 1590,
+      "sha256": "8f04bd104f8da44da16b675f5f08626287e2e04a604c45ac2ac788a03a93c2cd"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1803165_deg6/record.json",
+      "bytes": 1885,
+      "sha256": "eeb08371d41729be98ace849e002cdeeba20cc104812e58574807104516c86ad"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1803923_deg1/record.json",
+      "bytes": 1649,
+      "sha256": "d65bdcc7a13e9cb7f59112d2c1b3ebde247056a75f6e115dc7d0f4d93828e077"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1843764_deg2/record.json",
+      "bytes": 1573,
+      "sha256": "de85ab71704eb9b2809126710d769bba07510fecdffb4a655eee15622c6b90d0"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1850641_deg3/record.json",
+      "bytes": 1560,
+      "sha256": "2cd95eda82c9818036f4f31d67c142c24aeb6019c1baad081a0b71da5d25eb42"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1851950_deg4/record.json",
+      "bytes": 5619,
+      "sha256": "1f31925ad343a8eaa71c8a1759a35df86474b14101f18808b24c2a6ecde4a793"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1885270_deg4/record.json",
+      "bytes": 1625,
+      "sha256": "cf8463194ae9a14b642ee6f57a69edcf4ee5209c366cd299167b1e7fd75c0bd0"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1907871_deg6/record.json",
+      "bytes": 1844,
+      "sha256": "c7cc785359e7ef115ff5ae69e0fc9c4e364f4e13c3dd3fabfe611fcb40257bfc"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1913447_deg2/record.json",
+      "bytes": 1733,
+      "sha256": "28cd549a8351795231eb1bf714f0edf35be1e52c4551526172f010151a520b55"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1916154_deg6/record.json",
+      "bytes": 5763,
+      "sha256": "e14f2cc484ca2fe7c21e483e5fa2359ced45dc0594cddfe0974ef0eaa8c9b417"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1920678_deg3/record.json",
+      "bytes": 1955,
+      "sha256": "b03b1dfb8fd459f9648a36ae4ce4395caed10539b66560dfe7190ddb53d98412"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/1953310_deg7/record.json",
+      "bytes": 2154,
+      "sha256": "23ee3c1014e50fb004c368bda44a131dab45cce539b0409089063f62b5daab64"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/2006439_deg6/record.json",
+      "bytes": 1736,
+      "sha256": "26d865582ca3e9e6dd66f858332b428038c01843f93e9952b294bc39e5f347d6"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/2028500_deg2/record.json",
+      "bytes": 1577,
+      "sha256": "183c85f0e9776190a800e2b5f229fd45d33433d3ce4f249bc2dfcd12bb73fca2"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/2138488_deg2/record.json",
+      "bytes": 1584,
+      "sha256": "e9ec6bb646f476a2142796b4c8c2515d4d44e331fe0daab5cb76730fa94b4ab1"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/2142199_deg6/record.json",
+      "bytes": 5689,
+      "sha256": "f7b423b0bdf930fefef2dac4cc4e4d86d50f5aca4db67d00e695d2b1b919196f"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/2194987_deg7/record.json",
+      "bytes": 1868,
+      "sha256": "b77f2e8ed9cadb7e445f4840e6cc9ec3b208ca1537a2ce55dd2625b6cb8f5624"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/2218197_deg7/record.json",
+      "bytes": 1874,
+      "sha256": "c191c6002424139a9136bfb6de4307585ac94992cdfd16806e0ffd97b9f562ea"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/318695_deg5/record.json",
+      "bytes": 5798,
+      "sha256": "13a9d894f312c287a39026958a1105eaff02ad3cf9e2be55f91fa850164577b5"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/38391_deg3/record.json",
+      "bytes": 1583,
+      "sha256": "dedea8a22fdaa09b63bc6df1eb211a79322fe65dffb0e3d17dae9d226562a8af"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/661600_deg3/record.json",
+      "bytes": 1587,
+      "sha256": "aa6bfc8ed21652d0cf62d1c8adff5fcb1f6535bdffa3c846e05ecf6b27fff112"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/667603_deg7/record.json",
+      "bytes": 2387,
+      "sha256": "c3b53c0e38fea9bc4dac6e0bcbf795c48cae117b5388bfe6cd0c233eee6e8a92"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/677014_deg3/record.json",
+      "bytes": 1579,
+      "sha256": "8b15c118c336e1d8420d761dedfccfdcd49bcdefed9ee52111a2c08352a4783d"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/721180_deg2/record.json",
+      "bytes": 1635,
+      "sha256": "eb8dff047bb6c9a6451d046a4e641fd52f30e5c1b4d1267147e30fce5febd39c"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/items/789532_deg6/record.json",
+      "bytes": 2060,
+      "sha256": "b0fcc76ea685e5ad0a569eed907332040af0b2a61b5fe89da24975e491179176"
+    },
+    {
+      "path": "outputs/lanes/c3/jobs/c3-v33-stage-train-missing52-r1/collected/c3-v33-waveforms/result.json",
+      "bytes": 138625,
+      "sha256": "288c11fdd3baaafcfa3119f0b01eef144a86ee9befef158abe484cf5d4c3b9a1"
+    }
+  ],
+  "remote_only_outputs": [],
+  "end_utc": "2026-11-20T12:23:01.519059+00:00",
+  "gpu_hours": 0,
+  "cpu_hours": 0.0933307197575,
+  "worker_status": "COMPLETE",
+  "failure_cause": null
+}

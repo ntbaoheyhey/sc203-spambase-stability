@@ -1,6 +1,16 @@
 """Bounded read-only recovery and atomic local manifest snapshots."""
 import json,os,tempfile,time
+from contextlib import contextmanager
+import fcntl
 from pathlib import Path
+
+
+@contextmanager
+def job_operation(folder):
+    """Serialize the full read/change/write operation, including remote reads."""
+    with (Path(folder) / '.operation.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 def read_json(path):
