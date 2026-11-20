@@ -64,3 +64,9 @@ Delta âm là cải thiện cho LSD, raw KL và các attribute absolute-error; d
 Với một nguồn chỉ có điểm mô tả, không xuất CI; ô không đủ cặp giữ missing. Bốn nguồn có thể cho bootstrap CI rất lạc quan. PQ/CE/CU/PC, ViSQOL, vocal supplement và whole-functional FAD còn thiếu trong bảng này. Các phép tính chạy trên Kaggle; Mac chỉ kiểm binding và định dạng lại số đã có.
 
 CI trên từng endpoint/stratum không phải dải tin cậy đồng thời của đường Pareto. C4 giữ toàn bộ11alpha đã khóa và M1, không chọn alpha từ bảng này. POST fast14hàng/7cặp/1nguồn được ghi riêng tại POST_RESULTS_v33.md; chưa PQ/full.
+
+## Endpoints full tham chiếu đã tiếp nhận
+
+C4 đã kiểm độc lập kết quả C3 tại 7ceeee11df694a0f063aae94d6a9c64e5d22cd66: 84 hàng cho X, S và Cv_FLOAT trên 28 cặp/bốn nguồn. Main scorer đã có Audiobox PQ/CE/CU/PC và ViSQOL; metadata xác nhận C1 CLAP embedding đã được tạo, nhưng C4 không lưu vector vào bản sao bảng. Result SHA eb5a058571c903109227de027f3d902540fe09bb4478292dabfe4908881ca628; bản sao và intake ở outputs/lanes/c4/scores/v33_reference_full_p001/.
+
+Coverage vẫn FULL_INCOMPLETE: vocal supplement chưa ghép, FAD toàn cohort chưa tổng hợp. Không gán nhãn complete, không ghép bộ scorer khác và không tính mean/CI trên Mac. C3 đang chấm các điểm BLEND/M1 full theo shard nguồn; PQ của hai endpoint X/S chưa đủ kết luận đường Pareto hay chọn alpha.

@@ -1,18 +1,20 @@
-# POST v33 trên DEV_FIT
+# POST v33: đủ bốn nguồn đã render và xác minh
 
-POST đã có kết quả fast do C3 tính cho bảy cặp của nguồn 1184762; chưa đủ để kết luận chất lượng hay Pareto. C4 đã kiểm độc lập private v1, source, result và mọi binding audio/PCM/request; chỉ sao chép bảng, không tính metric hay thống kê trên Mac.
+POST đã tạo đủ 28 waveform trên bốn nguồn DEV_FIT, giữ nguyên Apollo configuration 2 và S PCM16 đầu vào. C3 mới có điểm fast cho nguồn đầu tiên; chưa đủ số chất lượng/CI để kết luận toàn panel.
 
-| Phạm vi | Bằng chứng |
-|---|---|
-| S và POST | 14 hàng, 7 cặp, 1 nguồn; CI theo nguồn chưa xác định cho panel. |
-| Đã có | Mel-SSIM, Multi-Mel-SNR, LSD, KL và proxy theo loại lỗi. |
-| Còn thiếu | Audiobox PQ, ViSQOL, vocal và FAD-CLAP. |
-| C3 pin | 7a09d9f230d8fb5f18c28b1b57078bb3e90eb4d4. |
-| Result SHA256 | 0a952c4bf60810ba1a9ae1c649ab5d71b47c36c82597a562f1b67fbd6a2fbd04. |
-| Bảng và intake | outputs/lanes/c4/scores/v33_post_fast_p001/{rows.jsonl,intake.json}. |
+Verifier đã đọc lại private version/source/result của cả bốn kernel, đối chiếu nguyên bộ source hashes, weights, cấu hình, precision và đúng thứ tự 28 cặp đã khóa. Xử lý đủ 1.323.000 frames rồi lấy support [0,1.320.960); xuất FLOAT, không chỉnh cấu hình sau outcome.
 
-Cấu hình vẫn Apollo configuration 2 chạy trên S PCM16 đã đọc lại, xử lý đủ 1.323.000 frames trước lấy support [0,1.320.960). Không đổi cấu hình sau số. Ba nguồn còn lại đã đóng gói theo shard plan trước kết quả; admission bị chặn bởi quyền đọc kho Apollo, trước mọi save. C4-074 xin C1 tạo canonical lock; mọi lỗi và package giữ nguyên.
+| Shard | Nguồn | n cặp | Worker giây | Result SHA256 |
+|---|---|---:|---:|---|
+| p001 | 1184762 | 7 | 132.176 | 738fe49c196c76b31c8547a1f488f10542cf7f996bf03f9405a2c8f4da119fd5 |
+| p002 | 1290444 | 7 | 110.388 | 32bb2e9017bf23698951234e9bb0aae22da24e6d8d57ee2c677e64c659db8dc7 |
+| p003 | 1492585 | 7 | 132.890 | d99e51b3400e2ece4173f5fc09dd8a2cc750ddca9bcf8b17bad2097d6bc425ac |
+| p004 | 1683638 | 7 | 116.248 | ad81c6386ab78ab4df59c482aef4eed5667d8414e028479c80f953510f2e4d75 |
 
-Remedy transport: ba ref giang r1 đã authenticated-absent và park; r2 dùng hoangan269 đã có quyền đọc, giữ nguyên shard/source/configuration2. Fresh admission kiểm từng job; không tự retry save.
+Bằng chứng tổng: outputs/lanes/c4/provenance/post_all4_verified_v33.json. Verifier: scripts/lanes/c4/verify_v33_post_coverage.py. Worker wall không phải GPU-giờ quy thuộc; không suy chi phí từ quota account có job đồng thời.
 
-Shard p002-r2 đã COMPLETE/private v1 và VERIFIED bảy outputs của nguồn 1290444, configuration 2 không đổi; wall 110.38771072000003 giây. Result SHA 32bb2e9017bf23698951234e9bb0aae22da24e6d8d57ee2c677e64c659db8dc7. Fast/full requests v33_post_p002 đã qua C3 metadata validator, chưa là scores. P003-r2 đã single-save/private v1; p004-r2 đang fresh admission. Cả bốn nguồn giữ đúng shard plan, không chọn theo chất lượng.
+Các requests outputs/lanes/c4/requests/v33_post_p001 đến v33_post_p004, mỗi shard có fast/full, đều qua metadata validator C3 pin aa1b21ce3106d75e6d771af9cf671dc9d2008ecc. C3 sở hữu việc chấm và ghép paired source statistics.
+
+Kết quả fast hiện có: 14 hàng S/POST, 7 cặp, nguồn 1184762, C3 pin 7a09d9f230d8fb5f18c28b1b57078bb3e90eb4d4; result SHA 0a952c4bf60810ba1a9ae1c649ab5d71b47c36c82597a562f1b67fbd6a2fbd04. Bảng sao đã kiểm ở outputs/lanes/c4/scores/v33_post_fast_p001/. Có Mel-SSIM, Multi-Mel-SNR, LSD, KL và proxy theo lỗi; chưa có PQ/ViSQOL/vocal/FAD cho POST, chưa CI toàn panel.
+
+Giữ nguyên các failure transport: p002–004 r1 trên gianghuongtruong chưa submit và đã authenticated-absent/park; p002-r2 từng bị chặn trước save vì recipient metadata. R2 trên hoangan269 chỉ sửa access context; khoa học nguyên bytes. Không xóa evidence hoặc tạo attempt mới sau save được chấp nhận.
