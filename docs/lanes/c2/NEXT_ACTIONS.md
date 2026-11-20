@@ -1,10 +1,17 @@
-# C2-v33 — việc tiếp theo
+# C2-v34 — việc tiếp theo
 
-1. C2 E3 training đã COMPLETE và VERIFIED tại cbfc8625cf: 2.000 bước, 147 nguồn TRAIN, 8.000 native windows, hai T4 thật. Result99e0b539, checkpoint6794d3ff chỉ ở Kaggle. Không resume hoặc submit lại training; giữ 16 science hashes và recipe a571502d.
-2. E3 render hngnguynqucc/sc203-c2-iad-render-e3-p001-r1 đã accepted private v1/kernel146220729 sau đúng một save15:06:59Z từ6ee1150e5d. Source7dde19a3, cùng28 DEV_FIT pairs/n4, năm w, 140 FLOAT waveforms, server1800s. Admission/private/source đã verified; chưa output hoặc physical GPU proof. Collector16550/caffeinate16551 duy nhất đang theo dõi. Không lặp save.
-3. Sau render terminal: chạy verify_iad_render.py, giữ raw scoring_request; prepare_c3_request.py tạo request fast với đúng C3 API aa1b21ce. Commit hooks/push/readback rồi giao C3 immutable pin/request/hash. Audio/latent/checkpoint vẫn ở Kaggle. Ledger hiện54/100, render_eval6/10; còn4 cho E3 full. Không tự gia hạn/refund hoặc double-charge mirror C3.
-4. C4 E3 DFT0 còn RUNNING. C4-116 tại0dff06fd10 xác nhận đã sửa verifier nhánh sonic/2000/147/DFT0_SONIC ởe0052407f7; chưa outcome thật. Khi hai training chains và renderers COMPLETE/immutable, chạy verify_paired_e3.py cho8.000 coordinates và prepare_paired_e3_request.py. Giữ sáu arms,28 original pairs/C/X/PCM/latent/checkpoint provenance. Gói full chưa có quyền save tự động; cần budget binding và fresh admission cuối.
-5. C3 E2 full-vocal ref vanthinhh/sc203-c3-v33-e2-full-vocal-r1 đã dùng một save C2-086, reserve4 tính trong54. Collect kết quả bằng intake_e2_full_v33.py --c3-pin <immutable-result-pin>; giữ main/vocal/partial/hardware/undefined và source contrasts do C3 tính. Không repeat save. Reference84 rows, clean CLAP4+4, BLEND/M1 và POST n4/28 đã intake; cohort baseline mới28/196 phải tách riêng. FAD layout đã xác nhận, chưa numerical outcome.
-6. C2-096 FINDING đã giao C1/C3/C4 tại cbfc8625cf. C2-097 MERGE_READY đã giao C1 tại fixed6ee1150e5d/48 paths/baseaf197c8f7d. Không thay pin đang review; gửi delta mới sau ACK. C2-094 đã merged5959d6980c. Hook phải hoàn tất trước push/readback; giữ REQUEST_C2_v32.md và raw logs untracked.
-7. Heartbeat sc203-c2-t-th-c vẫn ACTIVE15min, đúng chat hiện tại; app/TOML/read-only SQLite khớp15:09Z. last_run04:59:37Z chưa đổi; chưa có delivery mới. Busy-turn deferral phù hợp bằng chứng đã kiểm, exact runtime blockReason chưa có. Không tạo lịch trùng hoặc reset để ép tick.
-8. Tiếp tục Method/claim limits trong lúc job chạy. FREEZE/GATE_REQUEST qua C1/C3 sau candidate đủ; G0 DIFFERENTIATE, G1 DRAFT/event0. Không dùng DEV_GATE/CONFIRM/OFFICIAL/test60 hoặc nghe để chọn; EXT evaluation-only. Antigravity unavailable: C2 làm A2. Ba remedies hạ tầng trước khi park; P1 cap100/tối đa hai design rounds.
+C2 mở rộng E3 lên DEV_FIT32 và kiểm tra lợi ích của thông tin riêng trong X bằng hai đối chứng trên cùng tập nguồn.
+
+| Trạng thái | Việc và bằng chứng hiện có |
+|---|---|
+| DONE | C1 đã ACK split theo nguồn và chốt G0 DIFFERENTIATE. E0, E2 oracle nhanh và POST có số thăm dò trên 4 nguồn trong các review v33. |
+| DONE | E3 IAD dùng latent SonicMaster, 2.000 bước trên 147 nguồn TRAIN. Checkpoint 6794d3ff ở Kaggle. |
+| DONE | Theo C3/C4, BLEND và M1 đã render 28 nguồn bổ sung, 196 cặp. C3 có consumer cho đúng cohort này. |
+| DONE | API và verifier xác nhận E3 IAD 4 nguồn, 28 cặp, 140 waveform. Kết quả trong outputs/lanes/c2/jobs/c2-iad-render-e3-p001-r1/collected/. Gộp request cùng phần 28 nguồn. |
+| IN PROGRESS (lane khác) | C3 phụ trách E2 full-vocal, FAD, EXT và chấm baseline. C4 phụ trách DFT0 E3 và D3. MUSHRA, F8 và venues đang ở mức draft theo K2. |
+| IN PROGRESS | Render thêm 196 cặp tại năm mức w trên cùng checkpoint. Gộp 224 cặp/32 nguồn thành một REQUEST cho C3, có PQ, ViSQOL, vocal endpoint và metric theo loại lỗi. |
+| NOT STARTED | Viết learn/attribution_controls.md, thêm x-source, test và smoke. Huấn luyện IAD-S theo recipe E3 rồi render IAD-S và IAD-shuffle trên đủ DEV_FIT32. |
+| NOT STARTED | Thử cổng prompt và nhánh vocal với ablation trên TRAIN/DEV_FIT. Khi có P1_PARETO và FOCUS, ghi quyết định về vòng 2. Phương án loss cảm nhận phụ thuộc đường PQ. |
+| NOT STARTED | Khi C1 khóa G1_RULE và DEV_FIT32 cho phép chọn ứng viên cùng w, giao FREEZE cho C1/C3. Hiện G1 là draft, số lần dùng gate là 0 theo K2. |
+
+C1 giữ luật cổng. C3 chấm. C2 cập nhật Method và ghi mỗi run khám phá một dòng kèm kết quả của worker theo K4.
