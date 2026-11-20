@@ -5,14 +5,18 @@ import json
 from pathlib import Path
 from devfit32_inputs_v34 import cohort,OUT
 from kaggle_v34 import program,submit,collect
+from guard_c3 import guard
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('action',choices=('submit','collect'));p.add_argument('owner');p.add_argument('name')
     p.add_argument('--request',type=Path,action='append',default=[])
     p.add_argument('--resume',action='append',default=[]);p.add_argument('--seconds',type=int,default=2100)
+    p.add_argument('--paired-controls',action='store_true',help='Collect same-w vocal contrasts for delivered controls')
     args=p.parse_args()
     if args.action=='collect':
-        collect(args.owner,args.name,{'vocal_summary.csv','result.json','distances.jsonl'},'vocal_panel',OUT/'devfit32_v34'/args.name)
+        files={'vocal_summary.csv','result.json','distances.jsonl'}
+        if args.paired_controls:files.add('vocal_paired.csv')
+        collect(args.owner,args.name,files,'vocal_panel',OUT/'devfit32_v34'/args.name)
     else:
         lock,membership=cohort()
         pin=json.loads(Path('src/lanes/c3/eval/separator_pins.json').read_text())
@@ -29,19 +33,28 @@ if __name__=='__main__':
                 for a,filename in [('C','C.flac'),('S','S.wav'),('X','X.flac'),('Cv_FLOAT','Cv_FLOAT.wav')]:
                     rows[k]['arms'][a]=dict(path=f'c3-v33-latents/items/{k}/{filename}',sha256=files[filename])
         assert all(len(r['arms'])==4 for r in rows.values())
+        def add_pin(arms,name,pin):
+            stored=arms.setdefault(name,{f:pin[f] for f in ('path','sha256')})
+            assert stored['sha256']==pin['sha256']
+            if pin.get('pcm_float32_sha256'):
+                assert stored.setdefault('pcm_float32_sha256',pin['pcm_float32_sha256'])==pin['pcm_float32_sha256']
         for path in args.request:
             request=json.loads(path.read_text());assert request['split_lock_sha256']==lock and request['split']=='DEV_FIT'
             kernels.update(request['kernel_sources']);datasets.update(request.get('dataset_sources',[]))
+            correct=request.get('requested_comparisons',{}).get('reference',{})
+            kernels.update(correct.get('raw_comparison_mounts',[]))
             for item in request['items']:
                 k=item['row_id']
                 if k not in rows:continue
                 for a in request['candidate_arms']:
-                    item_pin=item['arms'][a]
-                    new={f:item_pin[f] for f in ('path','sha256')}
-                    assert rows[k]['arms'].setdefault(a,new)['sha256']==new['sha256']
+                    add_pin(rows[k]['arms'],a,item['arms'][a])
+                    if a in item.get('paired_correct_x',{}):
+                        add_pin(rows[k]['arms'],correct['per_strength'][a],item['paired_correct_x'][a])
         resume_rows = []
         for ref in args.resume:
-            assert ref.startswith(args.owner+'/sc203-c3-v34-vocal')
+            owner,slug=ref.split('/')
+            guard(owner,ref)
+            assert slug.startswith('sc203-c3-v34-vocal')
             previous = OUT/'devfit32_v34'/ref.split('/')[1]
             body = json.loads((previous/'result.json').read_text())
             assert body['status'] in ('PARTIAL', 'COMPLETE')

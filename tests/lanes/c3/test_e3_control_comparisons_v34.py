@@ -10,6 +10,37 @@ from unittest.mock import patch
 import numpy as np
 
 from src.lanes.c3 import devfit32_fad_v34 as fad
+from src.lanes.c3.vocal_panel_v34 import summarize_controls, waveform_key
+
+
+class VocalControl(unittest.TestCase):
+    def test_distance_and_recovery_have_their_declared_sign_and_common_floor(self):
+        target='IAD_SONIC_w0250'
+        control='IAD_S_SONIC_w0250'
+        rows,records=[],[]
+        for i,(dx,ds,baseline,floor) in enumerate([(.3,.7,.9,.1),(.4,.6,1.,.4)]):
+            for j in range(7):
+                k=f'{i}-{j}';sid=str(i)
+                rows.append(dict(row_id=k,source_id=sid,arms={target:{},control:{},'S':{}}))
+                for a,value in [(target,dx),(control,ds),('S',baseline)]:
+                    records.append(dict(row_id=k,source_id=sid,arm=a,model='fixture',distance=value,floor=floor))
+        with tempfile.TemporaryDirectory() as dest:
+            path=Path(dest)
+            summarize_controls(records,['fixture'],rows,path)
+            with (path/'vocal_paired.csv').open() as f:result={r['metric']:r for r in csv.DictReader(f)}
+            self.assertAlmostEqual(float(result['distance_delta']['mean']),-.3)
+            self.assertAlmostEqual(float(result['recovery_delta']['mean']),.3/.7)
+            self.assertEqual(result['distance_delta']['n_pairs'],'14')
+            self.assertEqual(result['recovery_delta']['undefined_draws'],'0')
+            for r in records:
+                if r['source_id']=='1' and r['arm']=='S': r['floor']=1.2
+            summarize_controls(records,['fixture'],rows,path)
+            with (path/'vocal_paired.csv').open() as f:result={r['metric']:r for r in csv.DictReader(f)}
+            self.assertGreater(int(result['recovery_delta']['undefined_draws']),0)
+            self.assertEqual(result['recovery_delta']['lo'],'')
+            self.assertNotEqual(result['distance_delta']['lo'],'')
+        self.assertEqual(waveform_key({'sha256':'a','pcm_float32_sha256':'x'}),
+                         waveform_key({'sha256':'b','pcm_float32_sha256':'x'}))
 
 
 class StrengthMatch(unittest.TestCase):
@@ -32,7 +63,12 @@ class StrengthMatch(unittest.TestCase):
             with patch.object(comparison, 'draws', lambda n:np.random.default_rng(1).integers(n,size=(8,n))):
                 comparison.summarize(dict(rows=members,data=data), Path(dest))
             with (Path(dest)/'e3_paired.csv').open() as fp:
-                rows = [r for r in csv.DictReader(fp) if r['reference']=='IAD_S_AT_MATCHED_PQ']
+                all_rows = list(csv.DictReader(fp))
+                rows = [r for r in all_rows if r['reference']=='IAD_S_AT_MATCHED_PQ']
+        direct, = [r for r in all_rows if r['scope']=='DEV_FIT32' and r['arm']=='IAD_SONIC_w0250'
+                   and r['reference']=='IAD_S_SONIC_w0250' and r['metric']=='mel_ssim']
+        self.assertEqual(direct['n_sources'],'32')
+        self.assertAlmostEqual(float(direct['mean_delta']), .19)
         table = {(r['scope'],r['arm'],r['metric']):r for r in rows}
         self.assertEqual({r['scope'] for r in rows}, {'DEV_FIT32','FOCUS_union'})
         best_mel = table['DEV_FIT32','IAD_SONIC_w0250','mel_ssim']
