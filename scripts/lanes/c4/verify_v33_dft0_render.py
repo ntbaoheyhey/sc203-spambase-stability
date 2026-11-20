@@ -1,4 +1,4 @@
-"""Verify full-E2 render receipts and deliver C3 requests without audio IO."""
+"""Verify matched E2/E3 render receipts and deliver C3 requests without audio IO."""
 import argparse
 import copy
 import hashlib
@@ -12,13 +12,56 @@ from verify_job import verify
 from package_c4 import unpack
 from kaggle_access import authenticate, output_pages
 from intake_v33_dft0_renderer import remote_small
-from src.lanes.c4.baselines.v33_render_contract import validate_render_inputs
+from src.lanes.c4.baselines.v33_render_contract import validate_render_contract, validate_render_inputs
 
 C3_PIN = 'aa1b21ce3106d75e6d771af9cf671dc9d2008ecc'
 
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def native_latent_pins(renderer):
+    """Reconstruct the pinned C2 loader's descriptors from immutable C3 records."""
+    native = renderer['native_inputs']
+    folder = 'outputs/lanes/c3/jobs/c3-v33-latent-fit4-r1/collected/'
+    pins = {}
+    for binding in native['row_bindings']:
+        raw = subprocess.check_output(['git', 'show', native['c3_commit'] + ':' + folder + binding['record_path']])
+        assert hashlib.sha256(raw).hexdigest() == binding['record_sha256']
+        record = json.loads(raw)
+        assert record['row_id'] == binding['row_id'] and record['source_id'] == binding['source_id']
+        assert record['contract_sha256'] == native['latent_contract_sha256']
+        assert record['split_lock_sha256'] == native['split_lock_sha256']
+        assert record['split'] == 'DEV_FIT' and record['latent_shape'] == [2, 64, 645]
+        entry, = [f for f in record['files'] if f['name'] == 'latents.npz']
+        assert entry['sha256'] == binding['latent_sha256']
+        assert binding['row_id'] not in pins
+        pins[binding['row_id']] = dict(path='items/' + binding['row_id'] + '/latents.npz',
+            sha256=entry['sha256'], bytes=entry['bytes'], layout='NCT', shape=[2, 64, 645], hop=2048)
+    assert list(pins) == native['row_ids']
+    return pins
+
+
+def verify_experiment_receipts(contract, renderer, rendered, request, kernel_ref):
+    """Keep oracle and native-Sonic receipts distinct, including every latent pin."""
+    validate_render_contract(contract)
+    sonic = contract['latent_source'] == 'sonic'
+    assert rendered['latent_source'] == contract['latent_source']
+    assert rendered['checkpoint_step'] == contract['training_steps']
+    assert rendered['latent_manifest_sha256'] == contract.get('latent_result_sha256')
+    assert rendered['latent_contract_sha256'] == contract.get('latent_contract_sha256')
+    assert request['candidate_arms'] == [contract['arm']]
+    sources = [renderer['dev_source']['ref'], kernel_ref]
+    latent_pins = native_latent_pins(renderer) if sonic else {}
+    if sonic:
+        sources.append(renderer['native_inputs']['latent_source']['ref'])
+    assert request['kernel_sources'] == sources
+    assert [row['row_id'] for row in rendered['rows']] == contract['row_ids']
+    for row in rendered['rows']:
+        assert row['arm'] == contract['arm'] and row['w'] == 1 and row['input_x'] is None
+        assert row['latent'] == (latent_pins[row['row_id']] if sonic else None)
+    return latent_pins
 
 
 def main():
@@ -56,9 +99,9 @@ def main():
     assert sha(request_path) == result['scoring_request_sha256']
     rendered = json.loads(render_path.read_text())
     request = json.loads(request_path.read_text())
+    latent_pins = verify_experiment_receipts(contract, renderer, rendered, request, manifest['kernel_ref'])
     assert rendered['status'] == 'COMPLETE' and rendered['split'] == 'DEV_FIT'
-    assert rendered['latent_source'] == 'oracle' and rendered['latent_manifest_sha256'] is None
-    assert rendered['checkpoint_step'] == 400 and rendered['n_sources'] == 4
+    assert rendered['n_sources'] == 4
     assert rendered['n_requested_rows'] == 28
     for key in ('checkpoint_sha256', 'split_lock_sha256', 'membership_sha256',
                 'training_code_commit', 'render_code_commit'):
@@ -75,9 +118,8 @@ def main():
     assert [row['row_id'] for row in rows] == contract['row_ids']
     assert list(dict.fromkeys(row['source_id'] for row in rows)) == contract['source_ids']
     assert request['api'] == 'c3-v33-devfit-v1.1' and request['scorer_commit'] == C3_PIN
-    assert request['candidate_arms'] == ['DFT0_ORACLE'] and request['profile'] == 'fast'
+    assert request['profile'] == 'fast'
     assert request['gate_eligible'] is False and request['dataset_sources'] == []
-    assert request['kernel_sources'] == [renderer['dev_source']['ref'], manifest['kernel_ref']]
     assert request['renderer_provenance']['manifest_sha256'] == sha(render_path)
     membership = {row['row_id']: row for row in map(json.loads,
         payload['files'][spec['membership_path']].splitlines())}
@@ -90,12 +132,10 @@ def main():
     expected_paths = set()
     for row, item, original in zip(rows, request['items'], spec['input_manifest']['rows']):
         assert row['row_id'] == original['pair_id'] and row['source_id'] == original['source_id']
-        assert row['arm'] == 'DFT0_ORACLE' and row['w'] == 1
-        assert row['input_x'] is None and row['latent'] is None
         assert row['frames'] == 1323000 and row['score_support'] == [0, 1320960]
         assert row['sample_rate'] == 44100 and row['channels'] == 2 and row['export'] == 'FLOAT'
         assert row['checkpoint_sha256'] == contract['checkpoint_sha256']
-        pin = item['arms']['DFT0_ORACLE']
+        pin = item['arms'][contract['arm']]
         expected_path = 'c4-v33-dft0-audio/'+row['path']
         assert pin['path'] == expected_path
         assert pin['sha256'] == row['sha256'] and pin['pcm_float32_sha256'] == row['pcm_float32_sha256']
@@ -118,15 +158,22 @@ def main():
         namespace['validate_request'](value, membership)
         path.write_text(json.dumps(value, indent=2)+'\n')
         requests[profile] = dict(path=str(path), sha256=sha(path), submitted=False)
-    proof.update(n_pairs=28, n_sources=4, n_outputs=28, arm='DFT0_ORACLE',
-        checkpoint_sha256=contract['checkpoint_sha256'], checkpoint_step=400,
-        training_sources=64, latent_source='oracle', input_x_to_model=False,
+    proof.update(n_pairs=28, n_sources=4, n_outputs=28, arm=contract['arm'],
+        experiment=contract['experiment'],
+        checkpoint_sha256=contract['checkpoint_sha256'], checkpoint_step=contract['training_steps'],
+        training_sources=contract['training_sources'], latent_source=contract['latent_source'], input_x_to_model=False,
+        latent_manifest_sha256=contract.get('latent_result_sha256'),
+        latent_contract_sha256=contract.get('latent_contract_sha256'),
+        native_input_binding_sha256=contract.get('native_input_binding_sha256'),
+        native_latent_bindings_verified=len(latent_pins),
         source_ids=contract['source_ids'], full_frames=1323000, score_support=[0, 1320960],
         allocated_gpus=2, used_gpus=1, wall_s=result['wall_s'], gpu_hours=None,
         remote_waveform_presence_verified=28,
         waveform_hash_scope='Remote pinned renderer checks FLOAT reload and hashes; Mac verifies metadata and presence only',
         requests=requests, c3_validator_sha256=hashlib.sha256(validator).hexdigest(),
-        scope='Full E2 oracle reconstruction; C3 scoring required; no practical E3 or quality claim')
+        scope=('Practical E3 DFT0 using native Sonic latents; C3 scoring required; no quality claim'
+               if contract['latent_source'] == 'sonic' else
+               'Full E2 oracle reconstruction; C3 scoring required; no practical E3 or quality claim'))
     args.output.write_text(json.dumps(proof, indent=2)+'\n')
     print(json.dumps({k: proof[k] for k in ('kernel_ref','result_sha256','n_pairs','n_sources','requests')}))
 

@@ -88,3 +88,9 @@ C4 đã nhận p002–006 từ80ed23b124 vàb2b61147fe, tổng1.680rows/140pairs
 C4-112 xin immutable pin không cần thiết: remote.origin.fetch chỉ main, fetch tên nhánh trước đó không cập nhật tracking ref. Đã sửa bằng explicit forward-only refspec; C3-084/085 đã giao đúng, không yêu cầu republish. C4-109 đã merge78dc204d33. D3 bounded plan đã review, cần C1 phân bổ riêng2GPUh trước final package/save; không đổi scope.
 
 Automation cùngID cập nhật qua app14:54:23Z, giữ prompt/chu kỳ15phút/currentchat; DB read-only xác nhận cấu hình nhưng last_run vẫn13:01:43Z, delivery mới chưa kiểm. C2-095 báo verifier E3 còn nhánhE2; tiếp tục sửa interface trước outcome.
+
+## 2026-11-20T15:02:02.762247+00:00 — sửa verifier nhận kết quả E3 trước outcome
+
+C2-095 được kiểm theo nguồn producer dae668e5c6: E3 thực dùng DFT0_SONIC, native z_hat, checkpoint 2.000 bước và ba mounts. Verifier đã phân nhánh theo contract, kiểm đủ 28 latent descriptors từ C3 records đã pin, giữ E2 thật qua regression. Sáu metadata tests PASS; worker, builder, admission và numerical files không đổi. Không cần rerun numerical controls chỉ vì sửa consumer metadata; chưa xác minh E3 outcome.
+
+Pin giao score/review đúng là c54895ed60. C4-115 đã sửa HEAD cũ trong C4-113/114; từ đây chỉ gửi pin sau checkpoint process hoàn tất và remote readback.

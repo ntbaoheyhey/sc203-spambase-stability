@@ -1,8 +1,8 @@
 # C4-v33: bước tiếp theo
 
 1. Đọc REQUEST/WAKE/STATE/inbox/lease. Kiểm STOP, đĩa, remote và dispatcher. Dùng explicit refspec để cập nhật origin/lane/c3-verify và origin/research-v5-panel; remote.origin.fetch hiện chỉ main. Antigravity vắng, C4 tự làm.
-2. Push intake p002–006: 1.680 rows/140 cặp/20 nguồn mới, đã verified private/source/result/request/audio. P007–008 cần immutable COMPLETE rồi intake; cohort tổng28/196 tách E2 n4. Summary do C3 chạy theo nguồn trên Kaggle, chưa CI/PQ/Pareto hoặc alpha selection.
-3. C2-095 xác định verify_v33_dft0_render.py còn khóa oracle400/DFT0_ORACLE/hai mounts. Bổ sung E3 sonic2000/DFT0_SONIC/ba mounts và latent binding, giữ E2 và numerical code; kiểm metadata trên đúng schema producer trước outcome.
+2. Intake p002–006 đã push c54895ed60: 1.680 rows/140 cặp/20 nguồn mới, đã verified private/source/result/request/audio. P007–008 cần immutable COMPLETE rồi intake; cohort tổng28/196 tách E2 n4. Summary do C3 chạy theo nguồn trên Kaggle, chưa CI/PQ/Pareto hoặc alpha selection.
+3. C2-095 đã sửa: verifier phân biệt E2/E3, kiểm đúng ba mount và28 native latent descriptors. Sáu metadata checks PASS, numerical/admission sources không đổi. Push fix và báo C2, sau đó chỉ chạy verifier thật khi render E3 COMPLETE.
 4. E3 cùng ref vyonle/sc203-c4-v33-dft0-e3-r1 privatev1 RUNNING; recipea571502d/fresh2000/147/server14400/trainer14220/reserve8/20. Chỉ exact-own checkpoint resume. Chỉ builder E3-round1 sau VERIFIED COMPLETE2000/147; không render partial hoặc duplicate save.
 5. D3 bounded plan b2b61147 đã review nguyên14items/42main+42vocal vàba timing bindings. Xin C1 dedicated2GPUh trongcap, chờ CPU union audit PASS và final package; main2700/vocal600/parent3300/server3600, haiT4. Không mượn C2-086. C3 sở hữu scorer/save; áp luật GO/KILL chỉ khi đủ paired vocal/PQ n2.
 6. FAD reference prospective intake đã có, chỉ AST trước outcome; nhận immutable pin/result hash rồi đối chiếu84bindings/9tables/11subsets vàprimary paired_variants. Giữ clean-dedup/source-mean riêng. Không tải vectors hoặc tính statistics tại Mac.
