@@ -1,0 +1,91 @@
+{
+  "job": "c3-v33-stage-fit4-r1",
+  "account": "vanthinhh",
+  "kernel_ref": "vanthinhh/sc203-c3-v33-stage-fit4-r1",
+  "status": "PREPARED",
+  "campaign": "v33",
+  "task": "D.2",
+  "created_utc": "2026-11-20T08:48:18.154226+00:00",
+  "timeout_s": 43200,
+  "private_verified": false,
+  "script_sha256": "e388fe9e2a6d2ac08fa073bd6167fde00e322272257fb50fb1a82771f3543366",
+  "clean_room_commit": "6057cae327f69a9d4e7f159884bb1515462f105a",
+  "bootstrap": false,
+  "priority": 0,
+  "inputs": [
+    {
+      "ref": "outputs/lanes/c3/provenance/splits_v33_transport_index.jsonl",
+      "sha256": "5923f20c0a69337bc608b01d34556616fe7dce23ce3a96201c022a0744b0f582"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/DEV_FIT_rows.jsonl",
+      "sha256": "3c40f1455422084de00e006c1127303f4a4b30b1a674a19390faee03abbb30bc"
+    },
+    {
+      "ref": "outputs/lanes/c3/splits_v33/lock.json",
+      "sha256": "6ad25f1cb7d886edb7010421208c6a81cb4cdd92bb7aa6b7bfc6f63e1308f571"
+    },
+    {
+      "ref": "scripts/lanes/c3/package_v33.py",
+      "sha256": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84"
+    },
+    {
+      "ref": "scripts/lanes/c3/prepare_latents_v33.py",
+      "sha256": "2bfce95db0110ffa93e5323b8b140ee06201e494881000d2c4255b6e867c7405"
+    },
+    {
+      "ref": "src/lanes/c3/latent/transport.py",
+      "sha256": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c"
+    },
+    {
+      "ref": "src/lanes/c3/latent/worker.py",
+      "sha256": "eb4c91e56e91a329f57672e4a26657b677c344c67eb128f933ff92183f60d486"
+    }
+  ],
+  "source_hashes": {
+    "scripts/lanes/c3/package_v33.py": "4138fb60f2f588d409d75b808eb8e009cd6bcc585415e9c2547fa1476cc3bb84",
+    "scripts/lanes/c3/prepare_latents_v33.py": "2bfce95db0110ffa93e5323b8b140ee06201e494881000d2c4255b6e867c7405",
+    "src/lanes/c3/latent/transport.py": "4aa0ce7ed4b3ca0a21ce76f559dd95e3df2400f0a92807a66ab0d2eb018eca0c",
+    "src/lanes/c3/latent/worker.py": "eb4c91e56e91a329f57672e4a26657b677c344c67eb128f933ff92183f60d486"
+  },
+  "collect_roots": [
+    "c3-v33-waveforms",
+    "offline-bootstrap",
+    "runtime-lock.json"
+  ],
+  "result_path": "c3-v33-waveforms/result.json",
+  "collect_paths": [
+    "c3-v33-waveforms/result.json",
+    "c3-v33-waveforms/author_cli.log",
+    "runtime-lock.json",
+    "offline-bootstrap/result.json",
+    "c3-v33-waveforms/items/1184762_deg1/record.json",
+    "c3-v33-waveforms/items/1184762_deg2/record.json",
+    "c3-v33-waveforms/items/1184762_deg3/record.json",
+    "c3-v33-waveforms/items/1184762_deg4/record.json",
+    "c3-v33-waveforms/items/1184762_deg5/record.json",
+    "c3-v33-waveforms/items/1184762_deg6/record.json",
+    "c3-v33-waveforms/items/1184762_deg7/record.json",
+    "c3-v33-waveforms/items/1290444_deg1/record.json",
+    "c3-v33-waveforms/items/1290444_deg2/record.json",
+    "c3-v33-waveforms/items/1290444_deg3/record.json",
+    "c3-v33-waveforms/items/1290444_deg4/record.json",
+    "c3-v33-waveforms/items/1290444_deg5/record.json",
+    "c3-v33-waveforms/items/1290444_deg6/record.json",
+    "c3-v33-waveforms/items/1290444_deg7/record.json",
+    "c3-v33-waveforms/items/1492585_deg1/record.json",
+    "c3-v33-waveforms/items/1492585_deg2/record.json",
+    "c3-v33-waveforms/items/1492585_deg3/record.json",
+    "c3-v33-waveforms/items/1492585_deg4/record.json",
+    "c3-v33-waveforms/items/1492585_deg5/record.json",
+    "c3-v33-waveforms/items/1492585_deg6/record.json",
+    "c3-v33-waveforms/items/1492585_deg7/record.json",
+    "c3-v33-waveforms/items/1683638_deg1/record.json",
+    "c3-v33-waveforms/items/1683638_deg2/record.json",
+    "c3-v33-waveforms/items/1683638_deg3/record.json",
+    "c3-v33-waveforms/items/1683638_deg4/record.json",
+    "c3-v33-waveforms/items/1683638_deg5/record.json",
+    "c3-v33-waveforms/items/1683638_deg6/record.json",
+    "c3-v33-waveforms/items/1683638_deg7/record.json"
+  ]
+}
