@@ -69,3 +69,7 @@ PR4 diagnostic body đã cập nhật 14:53Z và kiểm lại khớp SHA d139b88
 ## 2026-11-20T15:05:21.999017+00:00 — Chuẩn bị suy luận MUSHRA trước outcome
 
 C1 tự làm A1, đọc lại ITU và nguồn gốc về crossed random effects, power, lme4/lmerTest/pbkrtest. Bản DRAFT MUSHRA_ANALYSIS_PLAN cụ thể hóa complete-panel missingness, sàng lọc một lần và mô hình paired difference thay cho đếm rating độc lập. Chưa chạy thống kê/mô phỏng trên Mac hoặc remote, chưa có power và không cấp quyền P3. C1-080 đã giao allocation D3 và ACK C2; STATUS đã đối chiếu checkpoint af197c8f7d.
+
+## C1-v34 ngày 20/11/2026
+
+Từ v34, mọi allocation, reservation và authorization GPU khám phá đang mở đều hết hiệu lực, kể cả D3. Mỗi lane tự kiểm quota và session theo lease.
