@@ -3,7 +3,7 @@
 Đây là bộ nhớ để tiếp tục, không phải lệnh dừng. Làm Git trong .worktrees/research-v5-panel, không dùng wrapper ngoài. Đọc REQUEST/WAKE_READS, STATE và inbox sống trước hành động.
 
 - Người dùng đã yêu cầu tiếp tục D1, Antigravity không khả dụng và reminder vào chính chat c1. Attachment khớp REQUEST SHA e7dcfccc7fa5fbc5f65871733b6da855cee681fc168606ec6d818fd2584f6f0e. C1 tự làm A1, không chờ trợ lí.
-- Automation sc203-v28-phi-n-m-i-t-th-c giữ ID/name; ACTIVE mỗi 15 phút vào chat 01a1f7de-bd9a-7c13-81a4-b36331b96f47. Đã sửa PAUSED/wrong paper chat ở lượt trước và đọc lại cấu hình trong lượt này. Chưa quan sát scheduler firing. Không tạo bản trùng hoặc trỏ lại chat cũ.
+- Automation sc203-v28-phi-n-m-i-t-th-c giữ ID/name; ACTIVE mỗi 15 phút vào chat 01a1f7de-bd9a-7c13-81a4-b36331b96f47. Đã sửa PAUSED/wrong paper chat ở lượt trước và đọc lại cấu hình trong lượt này. Đã quan sát scheduler firing trực tiếp trong chat này từ11:39UTC, tiếp tục mỗi15phút đến13:24UTC. Không tạo bản trùng hoặc trỏ lại chat cũ.
 - Session 26592 đã hoàn tất thành commit 15515703f3a3a283d8ddf1647f5ef6b532cfa92c, hook PASS; đã push/readback. Method/E0/automation không còn treo. Các session merge 71436/48612/84532 cũng đã hoàn tất.
 - LAST_PUSHED_INTEGRATION=5461491d289ac1f5db59d1fa75804843790078a4. C3-049 pin7144d9c52c đã merge4ab14191684c93b182448d9ca0bf6179277284e6; C2-054 pinea80603f57 đã mergee826438ab2699e4de68526984b94b7f20250832a; C4-054 pin20c1f218b4 đã merge5461491d28. Remote khớp, hooks PASS. Xem git log để tìm checkpoint trạng thái tiếp theo.
 - C3 intake: 1.149 paths, 1.114 records khớp membership/source geometry; TRAIN64 64 nguồn/64 cặp, DEV_FIT150 1.050 cặp. Source/result/file hashes, private result readbacks và 24 scoring-source bindings đúng. Không tải/kiểm PCM trên Mac; consumer vẫn trên Kaggle.
@@ -16,6 +16,8 @@
 - Paper Method đã kiểm bảy trang (6+1), 14 font nhúng, template hashes nguyên, không warnings/overfull/undefined; bảy underfull notices đã xem. Paper không đổi trong lượt này; T1–T5/F2–F3 trống. G0 DIFFERENTIATE32 cards; không claim efficacy hoặc first input-aware music decoder.
 - G1 DRAFT_E0_REQUIRED/gate0. E0 cần paired source SD/covariance, type NI, whole-functional FAD/matched-PQ, fresh event panels và detect-versus-joint-GO sensitivity. Reserve/CONFIRM/OFFICIAL còn đóng; F8/MUSHRA chỉ kế hoạch. D2 chỉ sau G1 KILL; N/B1/V0/K6/test60 không mở lại.
 - PR4 giữ draft/base research-v4-rescope/head research-v5-panel. PR4_BODY vừa cập nhật smoke/data/baseline readiness; đọc pr4_v33_readback.json và Git để xác nhận lần cập nhật mới nhất.
-- Observer C1 PID7210 observe-only; leasev3 c1_residual=[]; không C1 science submission. STOP tác nghiệp vắng, đĩa khoảng289GB. Năm legacy PDF/registry hashes vẫn khớp .qa/legacy_uncommitted_20261115T161236Z/SHA256.json; không blanket add/revert. Không nghe hoặc tải audio/latent/checkpoint.
+- Observer C1 PID7210 observe-only; leasev4 c1_residual=[]; vyonle đã chuyển C2→C4 sau fresh API13:26UTC; không C1 science submission. STOP tác nghiệp vắng, đĩa khoảng289GB. Năm legacy PDF/registry hashes vẫn khớp .qa/legacy_uncommitted_20261115T161236Z/SHA256.json; không blanket add/revert. Không nghe hoặc tải audio/latent/checkpoint.
 
 Tiếp tục NEXT_ACTIONS và nhận E0/immutable deliveries. Không đứng chờ Antigravity.
+
+Cập nhật 2026-11-20T13:29:08.929225+00:00: C1-061/062 tạo10 canonical locks; lease v4 chuyển vyonle sang C4, không thay recipe/budget. C2-078 immutable2d9fa08be82237413fc4d0be5151536c8e0b6a47 đang review96paths/50metadata tests PASS; thay queue cũ. C3-062 c728277fac và C4-093 d6b337a582 chờ intake. Mọi INFO mới không tự thay immutable merge request. Reminder đã observed8lần; xem receipt.

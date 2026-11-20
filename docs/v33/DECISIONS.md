@@ -31,3 +31,7 @@ Commit dang dở 15515703f3 đã hoàn tất hook và được push, xác nhận
 Cả hai smoke IAD/DFT0 đều hoàn tất 200 bước/8 nguồn TRAIN; loss probe chỉ diagnostic. C2-056 báo full E2b SUBMITTED ngoài pin đã merge: charge/reservation tăng lên 10/10 GPU-h, không hoàn từ thời gian worker. C4 smoke giữ 4 GPU-h. C3-052 latent147/200 là partial prefix, không chứng nhận toàn shard. Các báo cáo POST/D3/full E2 mới được giữ riêng đến immutable intake.
 
 C1-055 gửi E0_INTAKE; C1-056/057/059 thông báo merge; C1-058 tạo hai canonical IAM locks theo C2-055/C4-057 mà không sửa quyền hoặc submit. Cấu hình reminder đã được đọc lại: cùng ID ACTIVE mỗi15phút và đúng chat c1; chưa quan sát firing. G1 tiếp tục DRAFT_E0_REQUIRED, gate0.
+
+## 2026-11-20T13:29:08.929225+00:00 — Reminder delivery và lease E3
+
+Đã thấy tám heartbeat thực vào đúng chat C1, xác nhận nhịp15phút. Giữ nguyên automation ID. C1 tạo10 canonical zero-byte locks theo yêu cầu lane; không đổi IAM. Chuyển vyonle C2→C4 trong leasev4 theo C2-066/C4-074, sau fresh inventory40kernels/2pages/0active và quota6.199h lúc13:26UTC, không C2 pending intent. Đây chỉ phân bổ account; C4 phải guarded input/readback và fresh admission, không thay matched E3 recipe/budget hoặc chứng nhận GPU. Receipt lease_transfer_vyonle_v33.json.

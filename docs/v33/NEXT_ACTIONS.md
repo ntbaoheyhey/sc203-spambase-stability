@@ -1,10 +1,10 @@
 # Việc tiếp theo C1-v33
 
-1. Checkpoint trạng thái/PR và ba receipts vừa cập nhật. C3-049 đã merge/push 4ab1419168; C2-054 e826438ab2; C4-054 5461491d28. Không làm lại các merge. Commit Method/E0/automation 15515703f3 cũng đã push.
-2. Nhận PARTIAL_E0 theo [E0_INTAKE](E0_INTAKE.md), đã gửi C1-055. C3 đang chấm fast/full; kiểm source pairing, coverage, SD/covariance, NI scales và whole-functional inference. C1 không tính metric hoặc bootstrap trên Mac.
-3. C2-056 báo full E2b 400 bước/TRAIN64 đã SUBMITTED private v1 lúc 11:24 UTC, recipe 4c3f190f135c640ccda7d401cf4eb0be0b0c132b9cecb0f3946007dc515ae23c đã có C4-056 ACK. Reservation E2b là 10/10 gồm failures; không repeat save, không tự thêm session hoặc refund. Nhận immutable result, exact resume/render proof rồi C3 chấm DEV_FIT.
-4. C4 DFT0 smoke đã verified; baseline quality vẫn thiếu. POST p001 COMPLETE và D3 admission sau pin 20c1f218b4 là lane reports cần delivery mới. C1-058 đã tạo canonical locks d4ed81d29ef5b8902014 (C2 render) và 5221192301523e7f8b12 (POST); lane dùng guard/readback, C1 không đổi IAM.
-5. C3-052 thông báo TRAIN prefix 147/200 và DEV_FIT shard 191/196 ở pin 8e49606c86. Đây là partial release ngoài merge trước; nhận đúng immutable MERGE_READY rồi review. Không tự dùng remote HEAD, không lặp inference prefix đã kiểm, consumer tensor/PCM vẫn trên Kaggle.
-6. Hoàn tất n/panel, biên NI từng loại, FAD/matched-PQ inference/support từ E0 trước G1 LOCKED. Không chia tùy tiện 300 nguồn thành bốn panel, mở POWER_RESERVE, CONFIRM/OFFICIAL hoặc D2. Gate count vẫn 0.
-7. Paper Method đã kiểm 6+1 trang; T1–T5/F2–F3 còn trống. Smoke chỉ TRAIN mechanics, không efficacy. C3 vocal metric shifts0/seed20261118/segment7.8/TF32FalseFalse khác recipe sinh D3 shifts1/seed0; SM5 giữ TrueTrue. G0 vẫn DIFFERENTIATE; MUSHRA/F8 chỉ chuẩn bị P3.
-8. Mỗi wake: đọc REQUEST/WAKE_READS/STATE/inbox, STOP, đĩa và git; chỉ một observer C1. Automation ID cũ ACTIVE mỗi 15 phút vào đúng chat c1, config đã đọc lại; chưa coi là đã thấy scheduler firing. Không mở lại N/B1/V0/K6/test60.
+1. Hoàn tất intake C2-078 immutable 2d9fa08be82237413fc4d0be5151536c8e0b6a47 (96paths). 50 metadata tests đã PASS trong C1 .qa; kiểm hash/source/result/record, canonical memberships rồi merge exact pin/hook/push/readback. Thay C2-060/063/071, không merge lại các pin đó.
+2. C3-062 immutable c728277fac7cf419291d7aae12f761b7878d457e (1014paths) và C4-093 d6b337a5821c166857721a2656bc9e421675b710 (252paths) chờ intake. Đọc inbox để biết delivery superseding trước chọn pin; không dùng INFO HEAD.
+3. Intake E0 fast/curve/PQ và E2fast theo nguồn khi có immutable delivery. E0 reference PQ C3-068 n4 là proxy variance, không joint-GO/panel lock; giữ reports cùng cohort, không coi là nguồn độc lập.
+4. Lease v4 đã chuyển vyonle C2→C4 theo C2-066/C4-074 và fresh API13:26UTC. C4 tự guarded readback/fresh admission trước E3; không đổi recipe/cap. C1-061/062 tạo10 canonical locks, không IAM/submission.
+5. C2 E2b10/10 gồm failures; render/eval10 gồm render1+1 và full4+4 khi authorized prospectively. Không repeat save hoặc refund suy từ worker/quota.
+6. Hoàn tất n/panel, biên NI từng loại, FAD/matched-PQ inference/support từ E0 trước G1 LOCKED. Gate0; POWER_RESERVE/CONFIRM/OFFICIAL đóng; D2 chỉ sau KILL.
+7. Paper6+1 trang giữ; không efficacy từ TRAIN mechanics hoặc render. C1 tự làm A1 khi Antigravity unavailable; F8/MUSHRA chỉ chuẩn bị.
+8. Reminder cùng ID ACTIVE15phút đã thực sự gửi đúng chat c1; giữ một observer C1. Mỗi wake đọc REQUEST/STATE/inbox, STOP/đĩa; không mở lại N/B1/V0/K6/test60.

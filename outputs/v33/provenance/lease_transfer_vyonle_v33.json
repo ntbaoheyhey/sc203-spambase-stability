@@ -1,0 +1,182 @@
+{
+  "utc": "2026-11-20T13:27:18.773177+00:00",
+  "status": "LEASE_V4_TRANSFERRED",
+  "account": "vyonle",
+  "from": "C2",
+  "to": "C4",
+  "before": {
+    "version": 3,
+    "created_utc": "2026-11-20T01:40:32.319465+00:00",
+    "authority": "C1",
+    "leases": {
+      "C1": [
+        "aajayagh",
+        "nthkhanh",
+        "maitvng"
+      ],
+      "C2": [
+        "hngnguynqucc",
+        "vyonle",
+        "doanemily",
+        "sirvesta128",
+        "vientaifjs"
+      ],
+      "C3": [
+        "vanthinhh",
+        "tietietie",
+        "cementtttt",
+        "tnpham1710",
+        "lquangnhtt"
+      ],
+      "C4": [
+        "khanhvyk",
+        "gianghuongtruong",
+        "mnhcutephoomaique",
+        "hoangan269"
+      ]
+    },
+    "c1_residual": [],
+    "history": [
+      {
+        "utc": "2026-11-20T02:18:24.303417+00:00",
+        "from_version": 1,
+        "to_version": 2,
+        "authority": "C1",
+        "reason": "REQUEST_v32b_C4: transfer four accounts after fresh exact-ref C1 reconciliation; 71 C1 manifests terminal or authenticated-absent, no ACTIVE/PREPARED residual.",
+        "transferred_from": "C1",
+        "transferred_to": "C4",
+        "accounts": [
+          "khanhvyk",
+          "gianghuongtruong",
+          "mnhcutephoomaique",
+          "hoangan269"
+        ],
+        "evidence": "outputs/v32/provenance/account_leases_v2.json",
+        "submission_admission_granted": false
+      },
+      {
+        "utc": "2026-11-20T07:40:33.338734+00:00",
+        "from_version": 2,
+        "to_version": 3,
+        "authority": "C1",
+        "accounts": [
+          "lquangnhtt"
+        ],
+        "transferred_from": "C1",
+        "transferred_to": "C3",
+        "reason": "REQUEST_C1_v33 K3; 162 exact refs checked, no active C1 sessions. Legacy W5 PREPARED is authenticated-absent and parked by v33; never launch it.",
+        "evidence": "outputs/v33/provenance/lease_transfer_readback.json",
+        "submission_admission_granted": false
+      }
+    ]
+  },
+  "after": {
+    "version": 4,
+    "created_utc": "2026-11-20T01:40:32.319465+00:00",
+    "authority": "C1",
+    "leases": {
+      "C1": [
+        "aajayagh",
+        "nthkhanh",
+        "maitvng"
+      ],
+      "C2": [
+        "hngnguynqucc",
+        "doanemily",
+        "sirvesta128",
+        "vientaifjs"
+      ],
+      "C3": [
+        "vanthinhh",
+        "tietietie",
+        "cementtttt",
+        "tnpham1710",
+        "lquangnhtt"
+      ],
+      "C4": [
+        "khanhvyk",
+        "gianghuongtruong",
+        "mnhcutephoomaique",
+        "hoangan269",
+        "vyonle"
+      ]
+    },
+    "c1_residual": [],
+    "history": [
+      {
+        "utc": "2026-11-20T02:18:24.303417+00:00",
+        "from_version": 1,
+        "to_version": 2,
+        "authority": "C1",
+        "reason": "REQUEST_v32b_C4: transfer four accounts after fresh exact-ref C1 reconciliation; 71 C1 manifests terminal or authenticated-absent, no ACTIVE/PREPARED residual.",
+        "transferred_from": "C1",
+        "transferred_to": "C4",
+        "accounts": [
+          "khanhvyk",
+          "gianghuongtruong",
+          "mnhcutephoomaique",
+          "hoangan269"
+        ],
+        "evidence": "outputs/v32/provenance/account_leases_v2.json",
+        "submission_admission_granted": false
+      },
+      {
+        "utc": "2026-11-20T07:40:33.338734+00:00",
+        "from_version": 2,
+        "to_version": 3,
+        "authority": "C1",
+        "accounts": [
+          "lquangnhtt"
+        ],
+        "transferred_from": "C1",
+        "transferred_to": "C3",
+        "reason": "REQUEST_C1_v33 K3; 162 exact refs checked, no active C1 sessions. Legacy W5 PREPARED is authenticated-absent and parked by v33; never launch it.",
+        "evidence": "outputs/v33/provenance/lease_transfer_readback.json",
+        "submission_admission_granted": false
+      },
+      {
+        "utc": "2026-11-20T13:27:18.773177+00:00",
+        "from_version": 3,
+        "to_version": 4,
+        "authority": "C1",
+        "accounts": [
+          "vyonle"
+        ],
+        "transferred_from": "C2",
+        "transferred_to": "C4",
+        "reason": "C2-066 proposed and C4-074 accepted; fresh full owned inventory 40 kernels/2 pages has zero active including QUEUED; no C2 pending intent. Matched E3 source/recipe/budget unchanged.",
+        "evidence": "outputs/v33/provenance/lease_transfer_vyonle_v33.json",
+        "submission_admission_granted": false
+      }
+    ]
+  },
+  "live_audit": {
+    "utc": "2026-11-20T13:26:36.094722+00:00",
+    "account": "vyonle",
+    "live_capacity": {
+      "observed_utc": "2026-11-20T13:26:34.984537+00:00",
+      "account": "vyonle",
+      "scope": "Fully paginated owned kernels; live latest-session API states; includes QUEUED",
+      "inventory_count": 40,
+      "pages": 2,
+      "fully_paginated": true,
+      "active": [],
+      "out_of_scope_active_count": 0,
+      "cpu": 0,
+      "gpu": 0,
+      "out_of_scope_policy": "Count conservatively toward both limits; no content or identifiers retained"
+    },
+    "quota": {
+      "used_hours": 23.80097027777778,
+      "reserved_hours": 0.0,
+      "available_hours": 6.199029722222223
+    },
+    "read_only": true,
+    "submission": false
+  },
+  "c2_proposal_pin": "0d5bf84df2a24846c9a29c697cb888ddaaf5e049",
+  "pending_c2_jobs": [],
+  "submission_admission_granted": false,
+  "iam_changed": false,
+  "science_or_budget_changed": false
+}
