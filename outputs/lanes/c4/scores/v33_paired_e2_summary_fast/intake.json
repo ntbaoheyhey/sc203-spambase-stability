@@ -1,0 +1,108 @@
+{
+  "utc": "2026-11-20T13:33:40.510808+00:00",
+  "c3_commit": "48f1445cd322bae7a1184728ad45b72eafeb5be6",
+  "private_source": {
+    "ref": "vanthinhh/sc203-c3-v33-paired-e2-summary-fast-r1",
+    "id": 146205710,
+    "private": true,
+    "version": 1,
+    "source_sha256": "d464981356d42f2a28c4555b523cf8c9bf4140d35a3e7aca03e727c013f6ee14"
+  },
+  "result_path": "outputs/lanes/c3/jobs/c3-v33-paired-e2-summary-fast-r1/collected/c3-v33-paired-summary/result.json",
+  "result_sha256": "453e7f5d2cb1106443322e6d2de500c3a1e953767090099f439640db26a374ad",
+  "result_bytes": 3264358,
+  "score_result_hashes": [
+    "89d3512110dc2abb2f3932ffb0695a87d0b78a5c6575900faa32e9f4df4f8bb2",
+    "713a97170b03a44a44e6bb126b3b9ed6d6e5ee25d6ebd27d39db5e5d4e6e3a67"
+  ],
+  "original_row_provenance_sha256": "52cec0d2ea79ebe4b060db5072d19a719572ae55c7aae4884eba4133b7b87012",
+  "original_row_bindings_verified": 168,
+  "same_baseline_cohort_rows": 336,
+  "canonical_request_sha256": "e307a4c7c13282a40e82d680d4410adc4107ce4d95163fbff8e33c5c5e50497d",
+  "numerical_scorer_commit": "aa1b21ce3106d75e6d771af9cf671dc9d2008ecc",
+  "source_hashes": {
+    "src/lanes/c3/aggregate_paired_e2_v33.py": "5e5a8db846deea7e4621e1dc6cd77c2228ffa382e65e9e4c3792f983e4a58eb5"
+  },
+  "arms": [
+    "C_ORACLE_ROUNDTRIP",
+    "IAD_ORACLE_w0250",
+    "IAD_ORACLE_w0500",
+    "IAD_ORACLE_w0750",
+    "IAD_ORACLE_w1000",
+    "DFT0_ORACLE"
+  ],
+  "contrasts": [
+    {
+      "candidate": "C_ORACLE_ROUNDTRIP",
+      "reference": "C_ORACLE_ROUNDTRIP"
+    },
+    {
+      "candidate": "IAD_ORACLE_w0250",
+      "reference": "C_ORACLE_ROUNDTRIP"
+    },
+    {
+      "candidate": "IAD_ORACLE_w0500",
+      "reference": "C_ORACLE_ROUNDTRIP"
+    },
+    {
+      "candidate": "IAD_ORACLE_w0750",
+      "reference": "C_ORACLE_ROUNDTRIP"
+    },
+    {
+      "candidate": "IAD_ORACLE_w1000",
+      "reference": "C_ORACLE_ROUNDTRIP"
+    },
+    {
+      "candidate": "DFT0_ORACLE",
+      "reference": "C_ORACLE_ROUNDTRIP"
+    },
+    {
+      "candidate": "IAD_ORACLE_w0250",
+      "reference": "DFT0_ORACLE"
+    },
+    {
+      "candidate": "IAD_ORACLE_w0500",
+      "reference": "DFT0_ORACLE"
+    },
+    {
+      "candidate": "IAD_ORACLE_w0750",
+      "reference": "DFT0_ORACLE"
+    },
+    {
+      "candidate": "IAD_ORACLE_w1000",
+      "reference": "DFT0_ORACLE"
+    }
+  ],
+  "n_sources": 4,
+  "n_pairs": 28,
+  "tables": 1600,
+  "source_rows": 3020,
+  "bootstrap_draws": 10000,
+  "seed": 20261120,
+  "controls": {
+    "source_balance": true,
+    "oracle_self_difference": true,
+    "same_baseline_cohort": true,
+    "raw_provenance_retained": true,
+    "undefined_draws_not_discarded": true
+  },
+  "missing_full_endpoints": [
+    "PQ",
+    "CE",
+    "CU",
+    "PC",
+    "ViSQOL",
+    "vocal supplement",
+    "whole-functional FAD"
+  ],
+  "files": {
+    "overall.json": "210f7b0769043e0f8b36fc9404ebd3761cd5be8f81c42ce3b6a8b391a3ea881d",
+    "tables.csv": "8e93a57a7f076131bfd0ec61969b7b8e7f1320f5a62956c43506a4495348e5d3",
+    "source_rows.csv": "c5d90718021969f51db4728aaa88dc32ac0ed1609303d574155dcb6f699e8044"
+  },
+  "numerical_aggregation_performed": false,
+  "local_audio_reads": 0,
+  "gate_eligible": false,
+  "pareto_claim": false,
+  "interval_scope": "Exploratory n4 source bootstrap, pointwise; not a simultaneous Pareto band"
+}
