@@ -1,14 +1,15 @@
 E3 w=1 so với S trên DEV_FIT32 tăng Mel-SSIM +0,14525 [0,12772 đến 0,16138] và Multi-Mel-SNR +0,634 dB [0,302 đến 0,978], giảm PQ −0,16773 [−0,26043 đến −0,06742].
-UTC 2026-11-20T21:38:54Z
+UTC 2026-11-20T21:58:07Z
 Đã thu e3-pq-fast32-r2 đủ 2.240/2.240 thành phần và e3-scalar32-r1 đủ 15 bảng. Đường E3 đủ 32 nguồn/224 cặp cho cả năm w, FOCUS đã khóa ở 0096927e26 có 28 nguồn/140 cặp.
 So tại PQ khớp với blend mới có bốn nguồn/28 cặp. Ở w=1 có 10.000/10.000 draw có giao, hiệu +0,08678 Mel [0,02799 đến 0,13583] và +0,977 dB [0,282 đến 1,886]. FOCUS của bốn nguồn có 18 cặp.
 FOCUS w=1 so S có PQ −0,14025 [−0,25013 đến −0,02722] và KL thô +0,000825 [0,000610 đến 0,001058]. Bảng sai số từng loại và số nguồn nằm cùng gói scalar.
 Hai batch blend và hai batch ViSQOL gốc vẫn chạy, thu theo thành phần trước mọi retry. M1 có fidelity trên 32 nguồn, PQ nội điểm blend và M1 đã giao mới có bốn nguồn.
 C2-103, C2-105 và C2-108 đã giao đủ 224 cặp × 5 w cho E3 đúng X, IAD-shuffle và IAD-S. Hai batch IAD-S, shuffle32-r1 của cementtttt đang chạy. Dùng lại 224 PCM ở w=0.
-C1-099 đã hoàn tất K4 donor trên 32 nguồn (15/15). C1-100 cần K4 từ embedding gốc cho 15 hiệu FAD so S và 12 hiệu so E3 w=0. Ref fad-k4-r1 đang chạy. C2-110 đề nghị chẩn đoán CLAP của 1683638_deg7.
+C1-099, C1-100 đã hoàn tất K4 donor (15/15) và K4 FAD (15/15 so S, 12 hiệu so off). Trên FOCUS 28 nguồn, FAD w=1 trừ off +0,05421 [0,00785 đến 0,09867]. C1/C2 đã nhận C3-v34-033.
 FAD thăm dò E3 trừ S trên FOCUS ở w=0,25 là −0,0560 [−0,1037 đến −0,0155], ở w=1 là +0,0023 [−0,0300 đến +0,0359]. C1 đã tích hợp d7ab51bdc9.
 Vocal r2 đã giữ 333 khoảng cách trên panel mục tiêu 17 nguồn. Còn một nguồn E2 đủ bảy biến thể cho ba separator. DFT0 thực dụng và POST mở rộng còn thiếu gói waveform.
 DEV_GATE có đủ 2.100 đầu vào, 123 latent trên 18 nguồn (17 nguồn đủ bảy biến thể). G1 còn DRAFT, số điểm gate bằng 0.
 EXT đã stage 94/100 bài, loại sáu bài quá ngắn. Có 40 bài MedleyDB CC BY-NC-SA 4.0 và 54 bài DSD cần xác nhận quyền. Trong 94 bài, 85 không trùng tên TRAIN23.500, chín bài có ứng viên. Chưa chấm EXT.
-Lease v4. Hai tài khoản đang chạy còn 0,0121 và 0,0431 GPU-giờ. Dispatcher 96845 với caffeinate 96846. Đúng một lịch sc203-c3-t-th-c ACTIVE mỗi 15 phút.
+C1-102/C2-110 đã thu hai clip. 1656490_deg6 tái hiện L2 off–S PCM16 = 0,479833, S FLOAT–PCM16 = 0,482116, đọc S hai lần L2 = 0. C1-103 có 21/21 MATCH (≤8,89 × 10⁻¹⁶). C1 đã tích hợp 524682e766 tại 9d9cb5b3e0.
+Lease v4. Hai tài khoản đang chạy còn 0,0121 và 0,0431 GPU-giờ. tnpham1710 có 75/77 ref terminal và hai ref trả 404, tietietie cũng trả 404 khi đếm toàn bộ session. Dispatcher 96845 và caffeinate 96846. Một lịch C3 ACTIVE mỗi 15 phút.
 END_REASON=ACTIVE_WORK

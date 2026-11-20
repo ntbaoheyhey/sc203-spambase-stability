@@ -199,3 +199,9 @@ Theo thiết kế C2 dd9f0456d7, mỗi w của E3 đúng X đặt một PQ đíc
 ## Phạm vi đối chiếu EXT trước outcome
 
 Danh sách 100 bài được cố định trước khi có điểm. Sáu bài ngắn bị loại đúng luật 30 giây và 94 bài đã stage sạch. Đối chiếu r2 dùng riêng tên, nghệ sĩ có thể nối qua ID và thời lượng gốc. Bản r1 dùng parser CSV khiến dấu nháy nằm trong tên bài gộp 87 ID của TSV. R2 lấy lại đủ 56.639 bản ghi vật lý, xử lý hai hàng có thêm trường trống, và giữ 11 cặp khớp tên để xem lại. Thời lượng chỉ mang tính mô tả. C3 chưa dùng bất kỳ outcome EXT nào. Điều khoản nghiên cứu, đính chính stem vocal và phạm vi nhận dạng ghi trong learn/EXT_license_v34.md.
+
+## Đối chiếu CLAP và kiểm số E3 cho bản thảo
+
+C1-102 và C2-110 chọn trước hai tiêu chí chẩn đoán trên DEV_FIT. Clip thứ nhất là 1683638_deg7. Clip thứ hai có L2 giữa vector E3 w=0 và S đã lưu lớn nhất trong đủ 224 cặp. Khi hai tiêu chí trùng nhau chỉ chạy một clip. Dùng cùng một model đã pin, đọc lại độc lập S PCM16 lần thứ hai và đếm mẫu khác ngay trên tensor đã lượng tử hóa đi vào HTSAT. Kết quả của một clip có độ phủ một nguồn và một biến thể, nên không ước lượng CI theo nguồn.
+
+Theo C1-103, K4 độc lập đọc 2.240 bản ghi PQ/fast gốc của E3. Đối với S, lấy nguyên các trường điểm theo biến thể trong tám job fast của blend, job tham chiếu E2 và checkpoint PQ của 196 cặp còn lại. Tính trung bình ghép theo nguồn, giữ số lần nguồn xuất hiện trong mỗi draw và so với bảng thăm dò sau khi tính xong. Hai mươi mốt điểm cần đối chiếu gồm 15 tọa độ PQ/Mel/Multi-Mel-SNR, ba hiệu E3 w=1 trừ S, hai hiệu KL trên FOCUS và một hiệu lỗi cosin của xband đơn. Tính thêm lỗi cosin tuyệt đối của E3 w=1 trên cùng chín biến thể xband. Hai phép so blend ở bốn nguồn thuộc báo cáo thăm dò nội bộ.
