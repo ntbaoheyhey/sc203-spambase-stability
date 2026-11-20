@@ -22,3 +22,10 @@ Pending paired design, source-level split, power, non-inferiority and distributi
 
 ## L6 — metrics
 Pending exact implementation and applicability audit. No metric selected yet.
+
+### L5 guard implementation readback
+Independent copies now live under scripts/lanes/c2/. Thirteen metadata-only behavioral tests passed (outputs/lanes/c2/guard_tests_receipt.json): reject wrong lane/ref, re-read transferred leases, current STOP files, path escape, duplicate lease, scientific admission before prereg, accidental GPU/test mounts, uncertain intent, existing exact-ref and 403 ambiguity, live QUEUED/C1 residual/foreign-session capacity. Dispatcher preserves SUBMITTING bytes and holds that account; SUBMISSION_REJECTED is not retried. All child Python calls disable bytecode to preserve shared interpreter/code read-only use.
+Five actual quota reads and thirty private resource metadata readbacks are saved in outputs/lanes/c2/account_checks/. New-account bootstrap packages are CPU-only and pin the known K0 stage manifest hash; no audio or score files are opened. CUDA is intentionally not tested by a CPU session and must be checked at first actual GPU use. Input grants retain private owner/version and additive viewer readback guards; only current C2 recipients can be granted.
+
+### L2 exposure warning under investigation
+Actually opened Hugging Face dataset revision 04cc0dd51ff748b41373308d9ee152796c840233 through its API and the live splits endpoint. Both advertise only a single train split. A2-D1 claims three published splits and a fresh validation set; these claims are not accepted. Its cited upstream source revision returned HTTPError for both training/config files; this alone does not prove the code does not exist. Independent exact-source follow-up is required before cohort design.

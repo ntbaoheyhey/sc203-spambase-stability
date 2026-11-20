@@ -13,3 +13,6 @@ Data split exposure, degradation selection, metrics, sample-size/power, and comp
 
 ## C2-D004 — standing wake
 Created exactly one heartbeat automation SC203 C2 tự thức, ID sc203-c2-t-th-c, every 15 minutes, with the verbatim resume message. Existing C1/C3 automations untouched.
+
+## C2-D005 — infrastructure admission and disk
+Current shared disk is below 60 GB and above 50 GB. Only small code/metadata files are created. No evidence deletion. Admission initially permits only bootstrap/guard-tests/metadata-audit with data_scope NONE, CPU and no test kernel mounts. Scientific work remains locked until blind prereg/cohort authority is implemented. New-account CPU bootstraps prove identity/private mounts/manifest hashes, not CUDA fitness.

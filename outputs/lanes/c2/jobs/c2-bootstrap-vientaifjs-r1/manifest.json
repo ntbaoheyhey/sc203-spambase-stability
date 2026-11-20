@@ -1,0 +1,32 @@
+{
+  "lane": "C2",
+  "purpose": "bootstrap",
+  "data_scope": "NONE",
+  "account": "vientaifjs",
+  "kernel_ref": "vientaifjs/sc203-c2-bootstrap-r1",
+  "status": "PREPARED",
+  "created_utc": "2026-11-20T01:54:10.070045+00:00",
+  "script_sha256": "31f6f97da1da42ca603e26573ddc5dcd68d38b754af0d247868909d08b67a385",
+  "timeout_s": 900,
+  "collect_roots": [
+    "c2-bootstrap"
+  ],
+  "collect_paths": [
+    "c2-bootstrap/result.json"
+  ],
+  "result_path": "c2-bootstrap/result.json",
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c2/bootstrap_worker.py",
+      "sha256": "a2ea609ec13623715c49389702f37575c75474ab50e6ca6bcd9a1acbc905c3dd"
+    },
+    {
+      "ref": "outputs/lanes/c2/account_checks/vientaifjs-inputs.json",
+      "sha256": "fe9a100272a7238fa565a8a03043e4b73d6b211797b69f33651a858e602b6ad0"
+    }
+  ],
+  "source_hashes": {
+    "bootstrap_worker.py": "a2ea609ec13623715c49389702f37575c75474ab50e6ca6bcd9a1acbc905c3dd"
+  },
+  "forecast_note": "CPU metadata mount/hash check only; CUDA intentionally not requested."
+}

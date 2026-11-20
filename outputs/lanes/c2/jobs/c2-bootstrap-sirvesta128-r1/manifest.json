@@ -1,0 +1,32 @@
+{
+  "lane": "C2",
+  "purpose": "bootstrap",
+  "data_scope": "NONE",
+  "account": "sirvesta128",
+  "kernel_ref": "sirvesta128/sc203-c2-bootstrap-r1",
+  "status": "PREPARED",
+  "created_utc": "2026-11-20T01:54:10.069244+00:00",
+  "script_sha256": "22fe3891ac43c71329892197116f32adc0ac4dcb6eb27019eb49a82f458d5798",
+  "timeout_s": 900,
+  "collect_roots": [
+    "c2-bootstrap"
+  ],
+  "collect_paths": [
+    "c2-bootstrap/result.json"
+  ],
+  "result_path": "c2-bootstrap/result.json",
+  "inputs": [
+    {
+      "ref": "scripts/lanes/c2/bootstrap_worker.py",
+      "sha256": "a2ea609ec13623715c49389702f37575c75474ab50e6ca6bcd9a1acbc905c3dd"
+    },
+    {
+      "ref": "outputs/lanes/c2/account_checks/sirvesta128-inputs.json",
+      "sha256": "9880cbbb6549eaddfe0872770184378172dbf6269fc33d7cedbfd304275bd7cd"
+    }
+  ],
+  "source_hashes": {
+    "bootstrap_worker.py": "a2ea609ec13623715c49389702f37575c75474ab50e6ca6bcd9a1acbc905c3dd"
+  },
+  "forecast_note": "CPU metadata mount/hash check only; CUDA intentionally not requested."
+}
