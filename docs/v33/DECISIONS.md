@@ -20,7 +20,7 @@ ACK phân biệt power của C3-040 được ghi vào G1_RULE/STATS_PLAN trướ
 
 ## 2026-11-20T11:16Z — Resume mới, sửa đúng chat và giữ checkpoint
 
-Người dùng gửi lại prompt có cùng SHA256 e7dcfccc7fa5fbc5f65871733b6da855cee681fc168606ec6d818fd2584f6f0e, nhắc Antigravity không khả dụng và yêu cầu sửa lịch15phút vào chính chat này. Kiểm cấu hình thật thấy automation ID cũ PAUSED và trỏ chat paper01a1e9cb; đã dùng app tool đổi ACTIVE/15phút sang chat c1 01a1f7de-bd9a-7c13-81a4-b36331b96f47, giữ ID/name, thêm worktree/A1 fallback vào prompt. Readback MATCH, chỉ một C1 automation active; chưa coi là đã quan sát scheduler firing. Receipt automation_c1_chat_retarget.json.
+Người dùng gửi lại prompt có cùng SHA256 e7dcfccc7fa5fbc5f65871733b6da855cee681fc168606ec6d818fd2584f6f0e, nhắc Antigravity không khả dụng và yêu cầu sửa lịch15 phút vào chính chat này. Kiểm cấu hình thật thấy automation ID cũ PAUSED và trỏ chat paper01a1e9cb; đã dùng app tool đổi ACTIVE/15 phút sang chat c1 01a1f7de-bd9a-7c13-81a4-b36331b96f47, giữ ID/name, thêm worktree/A1 fallback vào prompt. Readback MATCH, chỉ một C1 automation active; chưa coi là đã quan sát scheduler firing. Receipt automation_c1_chat_retarget.json.
 
 Trước resume đã push C3-046 thành0c6518c428 và C2-050 thành5df807c109; các sửa Method/E0/PR còn local qua khoảng ngắt tới lần đọc11:16, nên checkpoint ngay, không suy đoán máy ngủ. Paper7 trang đã xem đủ và giữ template hash. C2-051 báo smoke200/8 COMPLETE là evidence ngoài pin merge, chưa quality. C3-049 queued7144d9c52c cần review; không tự lấy remote HEAD02f75ef96b thay pin.
 
@@ -30,12 +30,20 @@ Commit dang dở 15515703f3 đã hoàn tất hook và được push, xác nhận
 
 Cả hai smoke IAD/DFT0 đều hoàn tất 200 bước/8 nguồn TRAIN; loss probe chỉ diagnostic. C2-056 báo full E2b SUBMITTED ngoài pin đã merge: charge/reservation tăng lên 10/10 GPU-h, không hoàn từ thời gian worker. C4 smoke giữ 4 GPU-h. C3-052 latent147/200 là partial prefix, không chứng nhận toàn shard. Các báo cáo POST/D3/full E2 mới được giữ riêng đến immutable intake.
 
-C1-055 gửi E0_INTAKE; C1-056/057/059 thông báo merge; C1-058 tạo hai canonical IAM locks theo C2-055/C4-057 mà không sửa quyền hoặc submit. Cấu hình reminder đã được đọc lại: cùng ID ACTIVE mỗi15phút và đúng chat c1; chưa quan sát firing. G1 tiếp tục DRAFT_E0_REQUIRED, gate0.
+C1-055 gửi E0_INTAKE; C1-056/057/059 thông báo merge; C1-058 tạo hai canonical IAM locks theo C2-055/C4-057 mà không sửa quyền hoặc submit. Cấu hình reminder đã được đọc lại: cùng ID ACTIVE mỗi15 phút và đúng chat c1; chưa quan sát firing. G1 tiếp tục DRAFT_E0_REQUIRED, gate0.
 
 ## 2026-11-20T13:29:08.929225+00:00 — Reminder delivery và lease E3
 
-Đã thấy tám heartbeat thực vào đúng chat C1, xác nhận nhịp15phút. Giữ nguyên automation ID. C1 tạo10 canonical zero-byte locks theo yêu cầu lane; không đổi IAM. Chuyển vyonle C2→C4 trong leasev4 theo C2-066/C4-074, sau fresh inventory40kernels/2pages/0active và quota6.199h lúc13:26UTC, không C2 pending intent. Đây chỉ phân bổ account; C4 phải guarded input/readback và fresh admission, không thay matched E3 recipe/budget hoặc chứng nhận GPU. Receipt lease_transfer_vyonle_v33.json.
+Đã thấy tám heartbeat thực vào đúng chat C1, xác nhận nhịp15 phút. Giữ nguyên automation ID. C1 tạo10 canonical zero-byte locks theo yêu cầu lane; không đổi IAM. Chuyển vyonle C2→C4 trong leasev4 theo C2-066/C4-074, sau fresh inventory40kernels/2pages/0active và quota6.199h lúc13:26UTC, không C2 pending intent. Đây chỉ phân bổ account; C4 phải guarded input/readback và fresh admission, không thay matched E3 recipe/budget hoặc chứng nhận GPU. Receipt lease_transfer_vyonle_v33.json.
 
 ## 2026-11-20T13:46:59.025393+00:00 — C1 tiếp tục sau bàn giao
 
-Theo yêu cầu tiếp tục hiện tại, không áp dòng dừng lịch sử trong handoff. Đã tích hợp C4-097 với exact24paths; E2_REVIEW giữ cả lưới w và kết quả bất lợi, chưa chọn cấu hình hoặc mở G1. C3-077 sửa mount-audit bằng gzip sẽ thay các pin cũ trong review. Lịch15phút đúng chat; lỗi model capacity được ghi riêng với việc scheduler đã gọi.
+Theo yêu cầu tiếp tục hiện tại, không áp dòng dừng lịch sử trong handoff. Đã tích hợp C4-097 với exact24 paths; E2_REVIEW giữ cả lưới w và kết quả bất lợi, chưa chọn cấu hình hoặc mở G1. C3-077 sửa mount-audit bằng gzip sẽ thay các pin cũ trong review. Lịch15 phút đúng chat; lỗi model capacity được ghi riêng với việc scheduler đã gọi.
+
+## 2026-11-20T13:55:38.513370+00:00 — C3 tích hợp và giới hạn EXT
+
+C3-077 đã merge/push a85f45b39522bed302c8c6465599e511b068c558, exact1.246paths,98AST,42packages/354embedded và520collected hashes,20metadata verifiers và16 infrastructure tests PASS. Verifier latent mới thêm parent/staged/preserved-record fields; các field đã có không đổi. C1 quyết giữ giới hạn12realRIR chưa đủ license/preprocessing theo EXT_SCOPE; không thay asset tùy ý hoặc dùng EXT chọn phương pháp.
+
+## 2026-11-20T14:05:40.713889+00:00 — Bản thảo E2 và trạng thái đã đối chiếu
+
+C1 hoàn tất QA bản thảo với Table P đủ bốn w và kết quả bất lợi; giữ T1–T5 cho các đánh giá còn thiếu. C1 đã kiểm immutable admission C3-079 và quyền C2-086; source/17 science files không đổi so draft đã review. C2-088 chứa trạng thái ngân sách lịch sử, không hủy quyền phát hành sau đó. Lịch nhắc vẫn ACTIVE15 phút đúng chat; lỗi model capacity không được mô tả là hoàn thành công việc. C2-090 mới xếp hàng review29 paths; C4-103 chỉ FINDING, cohort28 nguồn mới không gộp E2.

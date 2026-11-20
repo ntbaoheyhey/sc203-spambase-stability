@@ -1,9 +1,9 @@
 # Việc tiếp theo C1-v33
 
-1. Hoàn tất review C3-077 pin321b22762c64b2f500a24f77c6920c474d96e889 (1.246 paths), thay C3-074/067/062. Kiểm gzip mount-audit nguyên SHA, consumer196, source/asset bindings và metadata verifiers; chỉ merge exact pin sau PASS. Không sửa lane.
-2. Review C2-088 pin1da3b3ea749c76db2e14cd088e9db7e0f403d29e (37 paths), gồm paired E2 và reservation pending final. Không nhầm MERGE_READY hoặc ID dự kiến C2-086 là quyền save.
-3. Đưa E2_REVIEW vào bản thảo và PR4 draft: đủ lưới w, n4/28, pointwise CI, kết quả thuận/bất lợi, không chọn w hoặc suy E3/Pareto. Chỉ rebuild/visual QA khi paper thực sự đổi.
-4. Nhận PQ/full/vocal và E3 theo ngân sách hiện có. C2 E2b10/10; render/eval10 gồm delegated cap4 mỗi E2/E3. C4 E3 reserve8/20; không refund hoặc duplicate save.
-5. Hoàn tất n/panel, biên NI từng loại và whole-functional inference/support cho matched-PQ/FAD từ E0 trước LOCKED. Gate0; POWER_RESERVE/CONFIRM/OFFICIAL đóng; D2 chỉ sauKILL.
-6. Quyết định phạm vi EXT cho RIR chưa có bằng chứng license/preprocessing; C3 đã thử ba cách, không dùng asset chưa đủ bằng chứng. C1 tiếp tục A1/literature/venue/MUSHRA khi Antigravity vắng.
-7. Leasev4 và một observer C1 giữ nguyên; reminder cùng ID ACTIVE15phút đúng chat c1. Mỗi wake đọc REQUEST/STATE/inbox, STOP/đĩa và kiểm trạng thái; không mở N/B1/V0/K6/test60.
+1. Review C2-090 pin `47874f1b6225589b77b39998f6372938ed0da14b`, 29 C2-only paths: official C2-086, single-save admission, reference main/vocal join và E3 continuation. Chỉ merge exact pin sau kiểm source/result/budget; không sửa lane.
+2. Commit/push bản thảo E2 và trạng thái mới, rồi cập nhật PR #4 bằng PR4_BODY, giữ draft/base. Paper đã QA 6+1 trang/15 fonts; không rebuild nếu source không đổi.
+3. C4-103 pin `e54de207f903b8fe73264624e5bee6bbdd92dece` báo BLEND/M1 đủ 2.352 outputs/196 pairs/28 nguồn mới. Đây mới là FINDING; nhận immutable MERGE_READY/exact paths trước tích hợp. Không trộn cohort này với E2 n = 4 / 28.
+4. Nhận full/vocal E2 và E3 trong ngân sách đã cấp. C2-086 đã có quyền thực và C3-079 đã single-save; không submit lại. Admission C1 đã kiểm metadata, chưa hardware/outcome. C2 ledger 53/100, render_eval 5/10, E2b 10/10; C4 E3 reserve8/20.
+5. Hoàn tất E0: coverage 19-type/5 nhóm, type NI có ý nghĩa, estimator matched-PQ/FAD, joint-GO sensitivity và n/panel nguồn mới. G1 vẫn DRAFT/gate0; không tự mở POWER_RESERVE, CONFIRM hoặc OFFICIAL.
+6. C1 tiếp tục phần A1 về literature/venue/MUSHRA khi Antigravity vắng. EXT_SCOPE giữ giới hạn 12 RIR; metadata/clean staging tiếp tục, model/metric chỉ sau freeze, không tuning.
+7. Mỗi wake đọc REQUEST/STATE/inbox, STOP/đĩa, lease và trạng thái thực. Một observer C1, reminder cùng ID ACTIVE15 phút đúng chat; không mở lại N/B1/V0/K6/test60.

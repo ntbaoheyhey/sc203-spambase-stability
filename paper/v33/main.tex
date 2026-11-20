@@ -8,8 +8,9 @@
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage[bookmarks=false,hidelinks,
   pdftitle={Input-Aware Decoding for Frozen Latent Music Restoration},
-  pdfsubject={SC203 v33 internal research scaffold, not a submission},
+  pdfsubject={SC203 v33 exploratory oracle pilot, not a submission},
   pdfauthor={Anonymous Authors}]{hyperref}
+\renewcommand{\theHtable}{\thetable}
 \title{Input-Aware Decoding for Frozen Latent Music Restoration}
 \oneauthor{Anonymous Authors}{Internal research draft --- 20 November 2026}
 \def\authorname{Anonymous Authors}
@@ -24,7 +25,7 @@
 \sloppy
 \begin{document}
 \maketitle
-\noindent\textbf{Internal scaffold --- no D1 results.}\par
+\noindent\textbf{Internal draft --- oracle development pilot only.}\par
 \begin{abstract}
 Generative music restoration can improve apparent quality while changing
 details of the original recording. A latent codec introduces an additional
@@ -41,9 +42,10 @@ The evaluation design combines source-disjoint development and confirmation
 sets, degradation-specific safeguards, cost reporting, and a planned
 human listening study. Input-conditioned vocoders and decoder adaptation
 already exist; the proposed contribution is a controlled test of their
-value in this frozen, multi-degradation setting. This internal scaffold
-contains the method and evaluation plan, with experimental result cells
-deliberately empty. No IAD quality improvement is established here.
+value in this frozen, multi-degradation setting. A preliminary
+clean-latent pilot reports fidelity on four development sources.
+Practical restoration, matched-quality superiority, and perceptual
+improvement remain unestablished.
 \end{abstract}
 
 \section{Introduction}
@@ -180,15 +182,16 @@ gain or shift is used; both methods share the loss and crop.
 The initial optimizer is AdamW at $10^{-4}$, zero weight decay,
 batch size one with four-step accumulation, and seed 20333.
 Step budget, data order, crop, loss, and precision are shared.
-The 200-step/eight-source smoke is not a final quality experiment.
-Full budgets remain unfrozen; checkpoint/probe/RNG state is saved
-for resume. Synthetic and transport checks do not establish efficacy.
+The E2 pilot completed 400 steps on 64 training sources per arm;
+its sampled coordinates and recipe match. The first E3 recipe fixes
+2,000 steps and 147 sources, but has no reported outcome here.
+Checkpoint, probe, and RNG state are saved for resume.
 
 \subsection{No-Input Baseline and Later Extensions}
 DFT0 uses the same code path with input access disabled, training the
-full decoder while retaining the frozen encoder and restorer. It is
-a capacity-different baseline, not a parameter-matched ablation;
-trainable weights and GPU-hours must be shown. This comparison tests
+full decoder while retaining the frozen encoder and restorer. Its
+78,122,626 trainable parameters exceed IAD's 229,856, so it is
+not a parameter-matched ablation. This comparison tests
 whether gains can be explained by decoder adaptation alone.
 
 Prompt-conditioned reliability gates and features of a separated
@@ -328,12 +331,12 @@ for all 19 degradations are required to detect corruption copied
 from $X$. Raw alignment is primary; any aligned analysis is a
 separately specified sensitivity check.
 
-The C3 evaluator remains partial: scalar fixtures, saved-vector
-FAD, MMSNR/SI-SNR and 19-type implementation controls are available.
-Reference checks cover 28 items from four sources and eight fast
-full/prefix comparisons. Independent PQ/ViSQOL, embedding bootstrap,
-vocal validity, and full metric certification remain open.
-Technical fixture tests are not scientific restoration results.
+The evaluator remains partial. Reference checks cover 28 items
+from four sources and eight fast full/prefix comparisons; reference
+PQ/ViSQOL and vocal-proxy rows are now available. E0 estimates on
+these same four sources provide baseline variance proxies, not
+independent additional samples or established IAD power.
+Joint-GO sensitivity, embedding bootstrap, and vocal validity remain open.
 
 \clearpage
 \section{Frontier Evaluation and Decision Rule}
@@ -386,10 +389,11 @@ IAD vs.\ blend & \pending & \pending & \pending & \pending\\
 IAD vs.\ DFT0 & \pending & \pending & \pending & \pending\\
 \bottomrule
 \end{tabular}
-\caption{T2. Empty primary and quality results. Deltas are relative
+\caption{T2. Reserved gate and full-quality results. Deltas are relative
 to $S$ unless the contrast says otherwise; every eventual estimate
-needs a source count and paired interval. Oracle rows are diagnostic,
-not substitutes for practical IAD. A dash means not measured.}
+needs a source count and paired interval. The exploratory oracle
+pilot is reported in Table~\ref{tab:e2pilot}; it cannot fill a gate
+or practical-restoration cell. A dash means not yet reported.}
 \label{tab:primary}
 \end{table}
 
@@ -452,6 +456,25 @@ to a separate analysis study. No gate outcome has been observed.
 
 \clearpage
 \section{Degradation Analysis and Ablations}
+\subsection{Preliminary Oracle Pilot}
+Table~\ref{tab:e2pilot} reports the complete prescribed nonzero
+$w$ sweep on four \splitname{Dev\_Fit} sources (28 paired variants).
+All arms use clean latents, raw alignment, and the same scoring
+support. Means average paired variants within source and then
+weight sources equally. The 10,000 source-bootstrap draws yield
+pointwise exploratory intervals; no operating point is selected.
+
+\input{e2_pilot_table}
+
+The pilot shows a Mel-SSIM signal, but improvements are not uniform
+across metrics. At $w=1$, the Multi-Mel-SNR interval against DFT0
+crosses zero. LSD is worse than DFT0 at $w=0.25$ and $0.5$.
+Against the clean oracle, raw KL at $w=1$ increases by 0.000358
+(95\% CI [0.000172, 0.000518]), an adverse direction.
+Complete LSD, KL, and type tables are retained in the evidence
+ledger. PQ/full endpoints are absent, so these data establish
+neither a Pareto improvement nor practical E3 performance.
+
 \subsection{Where Input Information Helps}
 The central risk is that an adapter preserves useful detail and
 degradation together. We therefore report both fidelity and the
@@ -474,23 +497,18 @@ similar size would weaken attribution to input access.
 \toprule
 Comparison / panel & $n$ & Effect [CI] & Type NI\\
 \midrule
-Oracle IAD vs.\ no-X & \pending & \pending & \pending\\
 Practical IAD vs.\ DFT0 & \pending & \pending & \pending\\
 Full vs.\ no prompt gate & \pending & \pending & \pending\\
 Full vs.\ no vocal features & \pending & \pending & \pending\\
 $w=0$ / export control & \pending & \pending & \pending\\
 Input / prompt controls & \pending & \pending & \pending\\
-Equalization & \pending & \pending & \pending\\
-Dynamics & \pending & \pending & \pending\\
-Reverb & \pending & \pending & \pending\\
-Amplitude & \pending & \pending & \pending\\
-Stereo & \pending & \pending & \pending\\
-All 19 type coverage & \pending & \pending & \pending\\
+Five degradation groups & \pending & \pending & \pending\\
+All 19 type safeguards & \pending & \pending & \pending\\
 Vocal panel & \pending & \pending & \pending\\
 D3 stem-restoration probe & \pending & \pending & \pending\\
 \bottomrule
 \end{tabularx}
-\caption{T3. Empty ablation and degradation results. Group labels
+\caption{T3. Reserved ablation and degradation assessments. Group labels
 follow the SonicMaster taxonomy. Interactions, ablations, and
 descriptive type breakdowns have distinct inferential roles.
 NI denotes a prespecified non-inferiority assessment.}
@@ -514,11 +532,11 @@ with their cause and compute cost.
 
 \begin{figure}[ht]
 \centering
-\slot{3.1cm}{\textbf{F3: reserved diagnostic panels}\\[6pt]
+\slot{3.1cm}{\textbf{F3: reserved diagnostic panels}\\[4pt]
 Group effects and uncertainty; all 19 type safeguards.\\[4pt]
 Vocal/mixture results with separator limitations.\\[4pt]
 Continuous-track and chunk-boundary behavior.\\[4pt]
-\emph{No selected examples or outcome traces yet.}}
+\emph{Pilot tables precede these future panels.}}
 \caption{F3. Planned heterogeneity and long-form analysis.
 Sources and crops are fixed by metadata rules before inspecting
 outputs; a favorable example cannot replace cohort inference.}
@@ -539,20 +557,6 @@ vocal label becomes human ground truth. No listening judgment is
 assigned by the software agent. Any interpretation of robotic
 voice artifacts requires the frozen-system human study and
 cannot rest solely on a surrogate metric.
-
-\subsection{Cost and Long-Form Scope}
-Table~\ref{tab:cost} will disclose parameters, allocated GPU-hours
-including failures, and measured real-time factor on named
-hardware. Oracle and practical arms share their declared budget
-with the corresponding no-X comparison. Checkpoint/resume
-behavior is verified before long sessions.
-
-For continuous tracks, the study must preserve source identity,
-native duration, and boundary context. Whole-track and boundary
-metrics answer different questions. Speedup requires matched
-hardware and accounting; fewer nominal calls do not alone
-establish faster inference. Any out-of-domain material remains
-evaluation-only.
 
 \clearpage
 \section{Confirmation, Listening, and Reporting}
@@ -668,9 +672,9 @@ All failures and non-improvements remain reportable.
 \section{Conclusion}
 The proposed experiment asks whether degraded-input features add
 useful information to a frozen music restoration decoder beyond
-decoder adaptation and waveform blending. The scaffold fixes
-the comparisons needed to answer that question and reserves
-the result slots. G0 requires differentiation from existing
+decoder adaptation and waveform blending. The oracle pilot shows
+fidelity signals alongside adverse metric shifts; practical and
+matched-quality validation remain open. G0 requires differentiation from existing
 input-conditioned vocoders; G1 is still a draft pending E0 and
 valid event-level inference. No method-success, perceptual, or
 submission-readiness claim is made at this stage.
@@ -689,7 +693,7 @@ Restoration can alter artistic detail; a plausible output should
 not be represented as an authenticated recovery of the original.
 
 \section{AI Usage Statement}
-AI coding assistants helped organize evidence, draft this scaffold,
+AI coding assistants helped organize evidence, draft this manuscript,
 and prepare implementation and evaluation infrastructure.
 The team remains responsible for verifying sources, code, results,
 and the final manuscript. The assistants did not listen to audio,

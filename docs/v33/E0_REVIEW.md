@@ -8,7 +8,7 @@ E0 đã có bằng chứng định lượng để rà soát kế hoạch, nhưng
 - C3-068, pin `2660ea5c0103021e97723e6d0155a6d072f7b6c3`: E0 reference full có 81 bảng, 27 covariance và 159 dòng theo nguồn. C1 kiểm độc lập source/result/input hashes. Gói này bổ sung PQ trên cùng bốn nguồn, không tăng số nguồn độc lập.
 - Vocal reference có 84 hàng trên 28 cặp thuộc bốn nguồn; các control separator, silence và méo tổng hợp đã có kết quả. Chưa có nhãn người hợp lệ để xác nhận metric nhận ra giọng robot. Không dùng test60 để bổ sung nhãn.
 
-Receipt C1: `outputs/v33/provenance/c3_e0_curve_merge_intake_v33.json` và `c3_e0_pq_info_review_v33.json`. C3-062 chưa được merge vì manifest mount-audit khai báo một result chưa có trong tree; C1-064 đã yêu cầu bổ sung. Thiếu file này không làm vô hiệu các gói E0 đã đối chiếu riêng. C3-068 là INFO review, chưa thay immutable merge request.
+Receipt C1: `outputs/v33/provenance/c3_e0_curve_merge_intake_v33.json` và `c3_e0_pq_info_review_v33.json`. C3-077 đã thay các request cũ và được tích hợp tại `a85f45b39522bed302c8c6465599e511b068c558`. Artifact mount-audit gzip khớp nguyên 2.677 bytes và SHA đã khai báo; manifest đã trỏ đúng archive. E0/PQ cùng paired E2 đã nằm trong bản tích hợp này. Receipt mới: `c3_paired_e2_consumer_merge_intake_v33.json`.
 
 ## Những gì số hiện tại cho phép nói
 

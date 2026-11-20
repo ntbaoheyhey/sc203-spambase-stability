@@ -8,7 +8,7 @@ export TEXMFVAR := $(abspath ../../.qa/v33-texvar)
 endif
 all: main.pdf
 
-main.pdf: main.tex references.bib ismir.sty cite.sty IEEEtran.bst cc_by.pdf
+main.pdf: main.tex e2_pilot_table.tex references.bib ismir.sty cite.sty IEEEtran.bst cc_by.pdf
 	pdflatex -interaction=nonstopmode -halt-on-error main.tex
 	bibtex main
 	pdflatex -interaction=nonstopmode -halt-on-error main.tex
